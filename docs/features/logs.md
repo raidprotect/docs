@@ -38,7 +38,7 @@ Les salons “**Général**”, “**Moderation**” et “**Captcha**” des [l
 
 Un message modifié montre l'avant et l'après. Pour un long message, seules les lignes changées sont affichées.
 
-Quand l'auteur d'une action a donné une **raison** (visible dans le journal d'audit de Discord), elle apparaît dans le log. Les logs liées à un rôle ont un bouton “**Rôle**” qui ouvre sa fiche [`/roleinfo`](./utilities.mdx#roleinfo).
+Quand l'auteur d'une action a donné une **raison** (visible dans le journal d'audit de Discord), elle apparaît dans le log. Les logs liées à un rôle ont un bouton “**Rôle**” qui ouvre sa fiche [`/roleinfo`](./utilities.mdx#roleinfo), celles liées à un salon ou à un fil un bouton “**Salon**” vers [`/channel info`](./utilities.mdx#channel-info), et celles liées à un emoji un bouton “**Emoji**” vers [`/emojis info`](./utilities.mdx#emojis-info).
 
 Les messages supprimés par RaidProtect lui-même (anti-spam, HoneyPot, anti-arnaque, `/clear`) restent dans les logs du module concerné, sans doublon.
 

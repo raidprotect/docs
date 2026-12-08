@@ -52,7 +52,7 @@ Votre propre serveur passe toujours, par n'importe laquelle de ses invitations, 
 
 #### Invitations d'ami et de groupe <span className="badge-premium">Premium</span> {#servers-private}
 
-Une invitation d'ami ou de groupe privé ne mène à aucun serveur. Sous le mode “**Invitation**” (dès qu'il n'est pas sur “**Désactivé**”), le sélecteur “**Invitations d'ami et de groupe**” règle leur sort à part :
+Une invitation d'ami ou de groupe privé ne mène à aucun serveur. En bas de l'écran des [listes](#servers-lists), le sélecteur “**Invitations d'ami et de groupe**” règle leur sort à part, dès que le mode “**Invitation**” n'est pas sur “**Désactivé**” :
 
 - “**Suivre la liste**” *(par défaut)* : elles passent en liste noire, et sont supprimées en liste blanche.
 - “**Toujours autorisées**” : acceptées, quelle que soit la liste.
@@ -84,21 +84,32 @@ Le contrôle du **tag de serveur** affiché reste actif dans les salons ignorés
 
 ### Listes de serveurs {#servers-lists}
 
-Chaque liste a son sélecteur, “**Liste noire**” et “**Liste blanche**”, avec le nombre de serveurs qu'elle contient. Au-delà de 25 serveurs, un second sélecteur “**la suite**” montre les suivants.
+Les listes ont leur propre écran : dans l'écran du filtre, cliquez sur “**Configurer**” à côté de “**Listes**”. Il réunit, de haut en bas, la liste noire et ses deux interrupteurs, la liste blanche et ses deux interrupteurs, puis les [invitations d'ami et de groupe](#servers-private).
 
-1. Dans le sélecteur de la liste, choisissez “**Ajouter**”.
+Chaque liste a son sélecteur, “**Liste noire**” et “**Liste blanche**”, avec le nombre de serveurs qu'elle contient. Un second sélecteur montre la suite de la liste au-delà de 25 serveurs.
+
+1. Dans le sélecteur de la liste, choisissez “**Ajouter des serveurs**”.
 2. Collez une ou plusieurs invitations encore valides (par ex. `discord.gg/exemple`), séparées par des virgules, des espaces ou des retours à la ligne : le nom et l'identifiant de chaque serveur en sont lus. Un identifiant seul n'est pas accepté. Une invitation invalide ou expirée est signalée sans bloquer les autres.
 
 Un serveur déjà présent change simplement de liste. Pour retirer des serveurs, sélectionnez-les dans le sélecteur de leur liste.
 
-**Limites :** 25 serveurs par liste, 50 par liste avec le [Premium](/premium). Une liste pleine sans Premium le propose ; un serveur qui repasse en gratuit garde ses entrées.
+**Limites :** 25 serveurs par liste, 50 par liste avec le [Premium](/premium). Sans Premium, le second sélecteur est grisé et annonce les 25 places en plus ; un serveur qui repasse en gratuit garde ses entrées.
 
-#### Serveurs officiels et serveurs 18+ {#servers-switches}
+#### Interrupteurs des listes {#servers-switches}
 
-Deux interrupteurs gratuits complètent les listes :
+Quatre interrupteurs complètent les listes sans y occuper de place. Chacun se lit comme une entrée de sa liste : “**Inclure**” l'ajoute, “**Retirer**” l'enlève. Sous la liste noire :
 
-- “**Serveurs officiels de Discord**” : autorise Discord Town Hall et Discord Developers, sans occuper de place dans la liste blanche, pour chaque comportement réglé en liste blanche. Sans effet pour un comportement en liste noire ou désactivé.
-- “**Invitations vers des serveurs 18+**” : refuse les invitations vers un serveur que Discord marque 18+, quand “**Invitation**” est en liste noire. Les messages transférés, liens de salon et tags ne portent que l'identifiant du serveur : ils ne sont pas concernés. La liste blanche, votre serveur et ceux de RaidProtect passent toujours.
+- “**Serveurs 18+**” : refuse les invitations vers un serveur que Discord marque 18+.
+- “**Serveurs de moins de 1 000 membres**” : refuse les invitations vers les petits serveurs.
+
+Sous la liste blanche :
+
+- “**Serveurs vérifiés**” : accepte les invitations vers un serveur vérifié par Discord (marques, éditeurs, créateurs) et les serveurs officiels de Discord, comme Discord Town Hall et Discord Developers.
+- “**Serveurs de plus de 10 000 membres**” : accepte les invitations vers les grands serveurs.
+
+Les interrupteurs de la liste noire ne servent que si “**Invitation**” est en liste noire, et ceux de la liste blanche que s'il est en liste blanche (les serveurs vérifiés valent aussi pour les autres comportements réglés en liste blanche). Un interrupteur sans effet le signale sous son nom. Les messages transférés, liens de salon et tags ne portent que l'identifiant du serveur : les seuils de membres et le 18+ ne les concernent pas. Votre serveur et ceux de RaidProtect passent toujours.
+
+Avec le [Premium](/premium), les deux seuils de membres se personnalisent : le bouton “**Configurer**” remplace “**Inclure**” et ouvre une fenêtre où vous cochez l'interrupteur et saisissez le nombre de membres (jusqu'à 1 000 000). Laissé vide, le seuil reprend sa valeur par défaut, 1 000 pour les petits serveurs et 10 000 pour les grands.
 
 :::tip
 Pour n'autoriser que les invitations de vos partenaires, réglez “**Invitation**” sur “**Liste blanche**” et ajoutez vos partenaires à la liste blanche. Une liste blanche vide refuse toutes les invitations vers d'autres serveurs.

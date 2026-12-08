@@ -17,7 +17,7 @@ const sidebars: SidebarsConfig = {
         {
             type: 'doc',
             id: 'changelog',
-            customProps: {anchor: '3-6-0'},
+            customProps: {anchor: '3-7-0'},
         },
         {
             type: 'doc',
@@ -109,6 +109,10 @@ const sidebars: SidebarsConfig = {
                 {
                     type: 'doc',
                     id: 'features/channel-lock',
+                },
+                {
+                    type: 'doc',
+                    id: 'features/invites',
                 },
                 {
                     type: 'doc',

@@ -69,6 +69,7 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
         select(t("captcha.statePh", "Choisir l'état du captcha"), [
           { label: t("disabled", "Désactivé"), description: t("captcha.offDesc", "Aucune vérification, les arrivants accèdent directement au serveur"), emoji: "iconDisable" },
           { label: t("captcha.on", "Activé"), description: t("captcha.onDesc", "Un bouton permanent dans le salon ouvre un puzzle à résoudre dans une Activity Discord"), emoji: "iconDisplay", default: true },
+          { label: t("captcha.keypad", "Pavé dans Discord (déconseillé)"), description: t("captcha.keypadDesc", "Un code en image à taper sur un pavé mélangé, sans Activity"), emoji: "iconWarning" },
           { label: t("delete", "Supprimer"), description: t("captcha.deleteDesc", "Efface la configuration et le rôle de vérification, après confirmation"), emoji: "iconTrash" },
         ]),
         heading("iconAntiraid", t("captcha.trigger", "Déclenchement")),
@@ -184,14 +185,15 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
         heading("iconCustom", t("welcome.content", "Contenu du message")),
         row(
           btn({ label: t("welcome.text", "Texte"), style: 1, emoji: "iconCustomWhite", id: "modal:welcomeText", disabled: !s.welcome }),
-          btn({ label: t("welcome.color", "Couleur"), emoji: "iconPremium", disabled: !s.welcome })
+          btn({ label: t("welcome.color", "Couleur"), emoji: "iconPremium", disabled: !s.welcome }),
+          btn({ label: t("welcome.look", "Apparence"), style: 1, emoji: "iconViewWhite", id: "modal:welcomeLook", disabled: !s.welcome })
         ),
         sep(),
         setting(
-          "iconUser",
-          t("welcome.mention", "Mentionner le membre"),
-          s.welcomeMention ? t("enabled", "Activé") : t("disabled", "Désactivé"),
-          toggle(s.welcomeMention, "toggle:welcomeMention", !s.welcome)
+          "iconSettings",
+          t("welcome.options", "Options"),
+          `${t("welcome.mention", "Mentionner le membre")} « ${s.welcomeMention ? t("enabled", "Activé") : t("disabled", "Désactivé")} »`,
+          btn({ label: t("welcome.optionsBtn", "Régler"), style: 1, emoji: "iconSettingsWhite", id: "modal:welcomeOptions", disabled: !s.welcome })
         ),
         ...(s.welcome
           ? [
@@ -255,10 +257,37 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
         docBlock(
           t(
             "welcome.textDoc",
-            "Variables disponibles : `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{server.name}` · `{server.member_count}` · `{server.id}`\nLaissez le champ vide pour revenir au message par défaut."
-          )
+            "Variables disponibles : `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{user.created}` (création du compte, ex. « il y a 3 ans ») · `{server.name}` · `{server.member_count}` · `{server.id}`\nLaissez le champ vide pour revenir au message par défaut."
+          ) + `\n-# ${t("welcome.textRandom", "Chaque arrivée reçoit un des messages remplis, tiré au hasard.")}`
         ),
-        textField(t("welcome.text", "Texte"), "Bienvenue {user.mention} sur **{server.name}** ! 🎉", undefined, undefined, true),
+        textField(t("welcome.textN1", "Message 1"), "Bienvenue {user.mention} sur **{server.name}** ! 🎉", undefined, t("welcome.textLimit", "400 caractères au plus."), true),
+        textField(t("welcome.textN2", "Message 2"), "{user.mention} vient d'arriver, son compte a été créé {user.created}.", undefined, t("welcome.textLimit", "400 caractères au plus."), true),
+        textField(t("welcome.textN3", "Message 3 (Premium)"), undefined, undefined, t("welcome.textLimit", "400 caractères au plus."), true),
+        textField(t("welcome.textN4", "Message 4 (Premium)"), undefined, undefined, t("welcome.textLimit", "400 caractères au plus."), true),
+      ],
+    }),
+    welcomeLook: () => ({
+      title: t("welcome.look", "Apparence"),
+      items: [
+        selectField(t("welcome.lookFormat", "Format du message"), [
+          { label: t("welcome.formatEmbed", "Embed"), description: t("welcome.formatEmbedDesc", "Le format classique : le texte et la carte dans un embed."), emoji: "iconDocs", default: true },
+          { label: t("welcome.formatV2", "Composants V2"), description: t("welcome.formatV2Desc", "Le texte, la carte et les boutons dans un seul bloc."), emoji: "iconDisplay" },
+        ], t("welcome.lookFormatHint", "La forme du message envoyé à chaque arrivée.")),
+        selectField(t("welcome.lookBackground", "Fond de la carte"), [
+          { label: "RaidProtect", description: t("welcome.bgDefaultDesc", "Le dégradé RaidProtect, par défaut."), emoji: "colorIndigoProtect", default: true },
+          { label: t("welcome.bgLight", "Uni clair"), description: t("welcome.bgLightDesc", "Un fond clair uni, sans dégradé."), emoji: "colorWhiteProtect" },
+          { label: t("welcome.bgDark", "Uni sombre"), description: t("welcome.bgDarkDesc", "Un fond sombre uni, sans dégradé."), emoji: "colorIndigoProtect" },
+          { label: t("welcome.bgCustom", "Couleur personnalisée"), description: t("welcome.bgCustomDesc", "La couleur de votre choix, avec le premium."), emoji: "iconPremium" },
+        ], t("welcome.lookBackgroundHint", "Le fond de l'image de bienvenue envoyée avec le message.")),
+        textField(t("welcome.bgHex", "Couleur du fond (premium)"), "#5865F2", undefined, t("welcome.bgHexHint", "Code hexadécimal, par exemple #5865F2. Rempli, il choisit « Couleur personnalisée ».")),
+      ],
+    }),
+    welcomeOptions: () => ({
+      title: t("welcome.options", "Options"),
+      items: [
+        checkField(t("welcome.options", "Options"), [
+          { label: t("welcome.mention", "Mentionner le membre"), description: t("welcome.mentionDesc", "Sa mention le notifie à l'envoi du message."), checked: true },
+        ]),
       ],
     }),
     minageJail: () => ({

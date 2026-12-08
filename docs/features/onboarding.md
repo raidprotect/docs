@@ -38,9 +38,11 @@ Le salon de bienvenue ne peut pas être celui du captcha, du jail, du HoneyPot o
 2. Ouvrez l'onglet “**Arrivées**”.
 3. Cliquez sur “**Configurer**” à côté de “**Message de bienvenue**”.
 4. Dans “**Contenu du message**”, cliquez sur “**Texte**”.
-5. Écrivez votre message (1 200 caractères maximum), puis validez. Laissez le champ vide pour n'envoyer que la carte : le message part alors sans texte, et la carte et les [boutons](#welcome-buttons) s'affichent seuls, sans la barre de couleur.
+5. Écrivez votre message dans “**Message 1**” (400 caractères au plus par message), puis validez. Laissez tous les champs vides pour n'envoyer que la carte : le message part alors sans texte, et la carte et les [boutons](#welcome-buttons) s'affichent seuls, sans la barre de couleur.
 
 <SettingsModal name="welcomeText" />
+
+**Plusieurs messages tirés au hasard :** remplissez aussi “**Message 2**” pour varier l'accueil. Chaque arrivée reçoit un des messages remplis, tiré au hasard, et l'aperçu de l'écran montre le premier. Vous avez 2 messages en version gratuite, 4 avec le [Premium](/premium) (“**Message 3 (Premium)**” et “**Message 4 (Premium)**”).
 
 Tant que vous n'avez jamais réglé de texte, le message utilise celui par défaut, « Bienvenue `{user.mention}` sur **`{server.name}`** ! 🎉 », dans la langue du serveur. Vous pouvez utiliser ces variables :
 
@@ -50,13 +52,35 @@ Tant que vous n'avez jamais réglé de texte, le message utilise celui par défa
 | `{user.name}` | Son nom d'utilisateur |
 | `{user.displayname}` | Son nom affiché |
 | `{user.id}` | Son [identifiant](../guides/id.mdx) |
+| `{user.created}` | La date de création de son compte, en relatif (par exemple « il y a 3 ans ») |
 | `{server.name}` | Le nom du serveur |
 | `{server.member_count}` | Le nombre de membres du serveur |
 | `{server.id}` | L'identifiant du serveur |
 
-### Mentionner le membre {#welcome-mention}
+:::tip
+`{user.created}` aide votre équipe à repérer d'un coup d'œil un compte créé le jour même, par exemple : « Bienvenue `{user.mention}`, compte créé `{user.created}`. »
+:::
 
-L'option “**Mentionner le membre**”, activée par défaut, notifie le nouveau membre quand son message de bienvenue est posté. Elle ne mentionne que les arrivants, jamais @everyone ni les rôles.
+### Apparence {#welcome-look}
+
+Le bouton “**Apparence**”, dans “**Contenu du message**”, ouvre une fenêtre avec deux réglages :
+
+<SettingsModal name="welcomeLook" />
+
+| Réglage | Choix |
+|---|---|
+| “**Format du message**” | “**Embed**” *(par défaut)* : le format classique, le texte et la carte dans un embed. “**Composants V2**” : le texte, la carte et les boutons dans un seul bloc, avec la nouvelle mise en page de Discord. |
+| “**Fond de la carte**” | “**RaidProtect**” *(par défaut)* : le dégradé RaidProtect. “**Uni clair**” ou “**Uni sombre**” : un fond uni, sans dégradé. “**Couleur personnalisée**” (**Premium**) : la couleur de votre choix, saisie en hexadécimal dans “**Couleur du fond (premium)**” (par exemple `#5865F2`). |
+
+Sans Premium, une couleur personnalisée n'est pas enregistrée, mais vos autres choix le sont.
+
+### Options {#welcome-mention}
+
+La ligne “**Options**” résume les options du message. Cliquez sur “**Régler**” pour les changer dans une fenêtre :
+
+<SettingsModal name="welcomeOptions" />
+
+- “**Mentionner le membre**”, cochée par défaut : sa mention le notifie quand son message de bienvenue est posté. Elle ne mentionne que les arrivants, jamais @everyone ni les rôles.
 
 ### Boutons {#welcome-buttons}
 
@@ -70,7 +94,7 @@ Vous pouvez ajouter sous le message des boutons qui mènent vers un salon du ser
 
 Pour modifier ou supprimer un bouton, sélectionnez-le dans la même liste.
 
-Si votre serveur a un guide du serveur (Server Guide) avec des actions, “**Gérer les boutons**” propose aussi “**Ajouter depuis le guide du serveur**” (« Reprend les actions de votre guide de serveur »). Une fenêtre “**Boutons du guide du serveur**” liste les actions du guide : chaque action cochée devient un bouton vers son salon, avec son intitulé et son emoji. Un bouton déjà présent pour le même salon est remplacé. Le total reste dans la limite ci-dessous : au-delà, rien n'est enregistré et un message indique le maximum.
+Si votre serveur a un guide du serveur (Server Guide) avec des actions, “**Gérer les boutons**” propose aussi “**Ajouter depuis le guide du serveur**” (« Reprend les actions de votre guide de serveur »). Une fenêtre “**Boutons du guide du serveur**” liste les actions du guide : chaque action cochée devient un bouton vers son salon, avec son intitulé et son emoji. Un bouton déjà présent pour le même salon est remplacé. Le total reste dans la limite ci-dessous : au-delà, rien n'est enregistré et un message indique le maximum.
 
 **Limites :** 2 boutons en version gratuite, 4 boutons en version [premium](/premium). Si le Premium expire, seuls les 2 premiers boutons restent affichés.
 
@@ -171,7 +195,7 @@ Quand le membre est admis : dès son arrivée si le captcha ne s'applique pas, 
 
 ### Peut-on retirer la carte de bienvenue ?
 
-Non, la carte de bienvenue est jointe à chaque message de bienvenue. Avec le Premium, vous pouvez changer sa couleur.
+Non, la carte de bienvenue est jointe à chaque message de bienvenue. Vous pouvez en revanche changer son fond dans l'[Apparence](#welcome-look) : le dégradé RaidProtect, un fond uni clair ou sombre, ou une couleur de votre choix avec le Premium.
 
 ### Combien de rôles automatiques peut-on donner ?
 

@@ -6,32 +6,59 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Découvrez la liste détaillée des modifications qui ont été apportées à RaidProtect.
 
-## 3.7.0 Calendrier de l'Avent partie 1 (01/12/2026) {#3-7-0}
+## 3.7 Calendrier de l'Avent (décembre 2026) {#3-7-0}
 
-Depuis le 1er décembre, nous sortons une nouveauté par jour. Elles sont toutes réunies ici, jusqu'à la prochaine grande mise à jour.
+Depuis le 1er décembre, nous sortons une nouveauté par jour : c'est le calendrier de l'Avent de RaidProtect. Elles sont réunies ici jour par jour, des versions 3.7.0 à 3.7.8, jusqu'à la prochaine grande mise à jour.
 
-- [Captcha](./features/captcha.md) :
-  - Fin du captcha classique : toute la vérification passe par le [puzzle dans l'Activity](./features/captcha.md#activity), le captcha interactif.
+- **Jour 1 (01/12)** :
+  - [Automod](./features/automod.md), filtre Autres serveurs : nouvel écran [Exceptions](./features/automod.md#servers-ignored). En plus des salons, le filtre peut ignorer des rôles et des membres, sur tous les serveurs.
+  - L'écran de réglage des [sanctions](./features/sanctions.mdx#config) est plus compact : ses options sont regroupées dans “**Options de synchronisation**” et “**Paramètres de visibilité**”.
+  - Correction :
+    - [Anti-spam](./features/anti-spam.mdx) : plusieurs sections d'une même page ne comptent qu'une fois comme lien, et les salons ignorés le sont aussi par la détection du spam sur plusieurs salons.
+    - Les fichiers `.txt` joints aux logs gardent leurs accents et leurs emojis.
+    - Le [HoneyPot](./features/honeypot.md) et [ScamLens](./features/scam-images.md) ne sanctionnent plus deux fois le même message.
+    - Le [message de bienvenue](./features/onboarding.md#welcome-buttons) ne casse plus quand un de ses emojis a été supprimé.
+    - Les erreurs de `/joinlock` sont plus claires.
+- **Jour 2 (02/12), mise à jour du captcha** :
+  - Fin du captcha classique : toute la vérification passe par le [puzzle dans l'Activity](./features/captcha.md#activity), le captcha interactif. Les serveurs encore sur l'ancien captcha y passent automatiquement, en gardant leurs réglages, et reçoivent un message d'explication dans leurs logs. Le détail est dans [notre article](/blog/3.7.0-interactive-captcha).
   - [Si l'Activity ne s'ouvre pas](./features/captcha.md#fallback), le membre peut se vérifier dans son navigateur, sur une page qui passe par le proxy de Discord.
   - Nouveau réglage du [consentement de l'Activity](./features/captcha.md#consent) : désactivé, demandé aux membres de l'EEE ou à tout le monde.
-  - Un bouton “**Tester le captcha**” en haut de l'écran Captcha ouvre l'[Activity en test](./features/captcha.md#test-mode).
+  - Les [alertes de l'écran Captcha](./features/captcha.md#alerts) sur les permissions du rôle **@Non vérifié** et les salons qu'il voit peuvent être marquées comme OK.
   - Les expulsions prévues par le [délai avant expulsion](./features/captcha.md#timeout) ne se perdent plus quand le bot redémarre.
-- [Automod](./features/automod.md), filtre Autres serveurs :
-  - Nouvel écran [Exceptions](./features/automod.md#servers-ignored) : en plus des salons, le filtre peut ignorer des rôles et des membres.
-  - [Listes de serveurs](./features/automod.md#servers-lists) avec leur sélecteur : 25 serveurs par liste, 50 avec le **Premium**.
-  - Deux [interrupteurs gratuits](./features/automod.md#servers-switches) : autoriser les serveurs officiels de Discord, et refuser les invitations vers des serveurs 18+.
-- [ScamLens](./features/scam-images.md) : chaque liste du catalogue d'images a [sa propre sanction](./features/scam-images.md#list-sanction) (**Premium**).
-- AutoMod de Discord : le motif des [sanctions](./features/sanctions.mdx#working) nomme la règle déclenchée et cite le passage bloqué. Un message déjà bloqué par Discord n'est plus supprimé une seconde fois, et nos filtres ne le sanctionnent que si leur sanction est plus lourde.
-- “**En créer un pour moi**” arrive sur d'autres sélecteurs de salon et de rôle, et un rôle refusé pour ses permissions sensibles se corrige d'un clic avec “**Retirer ces permissions**”.
-- L'écran de réglage des sanctions est plus compact.
-- L'[anti-spam](./features/anti-spam.mdx) est plus tolérant avec les GIF envoyés depuis Discord.
-- La plupart des anciennes commandes passent des embeds aux composants V2 de Discord.
-- Correction :
-  - [Anti-spam](./features/anti-spam.mdx) : plusieurs sections d'une même page ne comptent qu'une fois comme lien, et les salons ignorés le sont aussi par la détection du spam sur plusieurs salons.
-  - Les fichiers `.txt` joints aux logs gardent leurs accents et leurs emojis.
-  - Le [HoneyPot](./features/honeypot.md) et [ScamLens](./features/scam-images.md) ne sanctionnent plus deux fois le même message.
-  - Le [message de bienvenue](./features/onboarding.md#welcome-buttons) ne casse plus quand un de ses emojis a été supprimé.
-  - Les erreurs de `/joinlock` sont plus claires.
+  - L'[anti-spam](./features/anti-spam.mdx) est plus tolérant avec les GIF envoyés depuis Discord.
+  - La plupart des anciennes commandes passent des embeds aux composants V2 de Discord.
+- **Jour 3 (03/12)** :
+  - [Automod](./features/automod.md), filtre Autres serveurs : les [listes de serveurs](./features/automod.md#servers-lists) ont leur propre écran, avec 25 places de plus par liste avec le **Premium** (50 au lieu de 25).
+  - Nouveaux [interrupteurs des listes](./features/automod.md#servers-switches) : autoriser tous les **serveurs vérifiés** par Discord et les **serveurs de plus de 10 000 membres**, refuser les **serveurs 18+** et les **serveurs de moins de 1 000 membres**. Les deux seuils de membres se personnalisent avec le **Premium**.
+  - [ScamLens](./features/scam-images.md) : chaque liste du catalogue d'images a [sa propre sanction](./features/scam-images.md#list-sanction) (**Premium**).
+  - AutoMod de Discord : le motif des [sanctions](./features/sanctions.mdx#working) nomme la règle déclenchée et cite le passage bloqué. Un message déjà bloqué par Discord n'est plus supprimé une seconde fois, et nos filtres ne le sanctionnent que si leur sanction est plus lourde.
+  - Raccourcis dans `/settings` : “**En créer un pour moi**” arrive sur d'autres sélecteurs de salon et de rôle, et un rôle refusé pour ses permissions sensibles se corrige d'un clic avec “**Retirer ces permissions**”.
+  - Un bouton “**Tester le captcha**” en haut de l'écran Captcha ouvre l'[Activity en test](./features/captcha.md#test-mode).
+- **Jour 4 (04/12), refonte du message de bienvenue** :
+  - Nouvelle fenêtre [Apparence](./features/onboarding.md#welcome-look) : le message en embed ou dans la nouvelle mise en page de Discord, et le fond de la carte de bienvenue (dégradé RaidProtect, uni clair ou sombre, ou une couleur de votre choix avec le **Premium**).
+  - [Plusieurs textes de bienvenue](./features/onboarding.md#welcome-text), tirés au hasard à chaque arrivée : 2, ou 4 avec le **Premium**.
+  - Nouvelle variable `{user.created}` : la date de création du compte de l'arrivant.
+  - [Boutons du guide du serveur](./features/onboarding.md#welcome-buttons) : les actions de votre Server Guide deviennent des boutons en un clic.
+  - Le texte est facultatif : la carte peut partir seule.
+  - La mention du membre se règle dans la nouvelle fenêtre [Options](./features/onboarding.md#welcome-mention).
+- **Jour 5 (05/12), captcha** :
+  - Nouveau [captcha dans Discord](./features/captcha.md#keypad), sans l'Activity : le membre tape le code d'une image sur un pavé mélangé.
+  - Nouvelle épreuve dans l'[Activity](./features/captcha.md#activity) : relier les points dans l'ordre, sans lever le doigt.
+  - Le captcha résiste mieux aux attaques, et le log d'une réussite indique l'épreuve passée et le temps mis.
+  - Le message du captcha est reposté automatiquement s'il a été supprimé.
+  - Correction : @everyone n'est plus donné comme [rôle automatique](./features/onboarding.md#autorole), à l'arrivée comme aux bots (Discord le refusait avec une erreur à chaque arrivée).
+- **Jour 6 (06/12), fiches d'information** :
+  - Nouvelle commande [`/roleinfo`](./features/utilities.mdx#roleinfo) : tout sur un rôle, y compris les permissions dangereuses qu'il reçoit dans les overrides des salons. Les modérateurs voient aussi les réglages de RaidProtect qui l'utilisent, et une alerte s'il est au-dessus de RaidProtect ou mentionnable par tous.
+  - Nouvelle commande [`/channel info`](./features/utilities.mdx#channel-info) : qui voit un salon, les overrides de chaque rôle (permissions dangereuses en gras), une alerte si @everyone y a une permission dangereuse, et les modules de RaidProtect qui l'utilisent.
+  - Nouvelle commande [`/emojis info`](./features/utilities.mdx#emojis-info) : un emoji du serveur, d'un autre serveur ou par défaut, avec qui l'a ajouté, les rôles auxquels il est réservé et les emplacements restants du serveur.
+  - Nouvelle commande [`/emojis roles`](./features/utilities.mdx#emojis-roles) : choisissez les rôles qui peuvent utiliser un emoji, ou tous les rôles sauf quelques-uns.
+- **Jour 7 (07/12), invitations** :
+  - Nouvelle commande [`/invites`](./features/invites.md) : les invitations du serveur face à la limite de 1 000 de Discord, avec la part qui expire ou a déjà servi, les 3 invitations les plus utilisées et les 3 principaux créateurs, classés par personnes invitées ou par invitations créées.
+  - Un [graphique](./features/invites.md#chart) des invitations créées sur les 15 derniers jours, invitations supprimées comprises.
+  - [Créez des invitations avancées](./features/invites.md#create) : expiration et nombre d'utilisations proposés ou personnalisés, adhésion temporaire, rôles donnés à l'arrivée, et invitations réservées à une liste d'utilisateurs (identifiants ou fichier).
+  - Une invitation ne donne jamais un rôle avec des permissions sensibles (administrateur, gestion, modération…).
+  - [ScamLens](./features/scam-images.md#working) analyse aussi les images ajoutées à un message en le modifiant.
+  - Correction : l'[anti-spam](./features/anti-spam.mdx) compte au plus 2 liens par message, et un message avec plusieurs liens ne déclenche plus seul le seuil de liens.
 
 ## Logging Update <span className="badge-experiment">Expérimentation</span> {#logging-update}
 
@@ -47,7 +74,7 @@ La Logging Update est en expérimentation et en bêta publique pour les serveurs
 - Trois [formats de logs](./features/logs.md#format) : Défaut, Encadré et Compact.
 - Nouveaux types de logs : règles AutoMod de Discord, événements programmés et membres intéressés, conférences et prises de parole, avatars de serveur et rôles réordonnés.
 - Les logs tirées du journal d'audit affichent la raison donnée par l'auteur de l'action.
-- Nouvelle commande [`/roleinfo`](./features/utilities.mdx#roleinfo) : la fiche d'un rôle (couleur, position, origine, nombre de membres, permissions sensibles), aussi ouverte par le bouton “**Rôle**” des logs liées à un rôle.
+- Les boutons “**Rôle**”, “**Salon**” et “**Emoji**” des logs ouvrent les fiches de [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) et [`/emojis info`](./features/utilities.mdx#emojis-info).
 - Nouvelle case “**Messages sur le serveur**” dans les [signalements](./features/reports.md) : le fil du signalement reprend les derniers messages du salon, messages supprimés compris.
 - Réservé au **Premium** : le format Compact, les logs vocales (conférences comprises), de réactions et des membres intéressés par un événement, la copie des pièces jointes des messages supprimés, [24 heures de messages en mémoire](./features/logs.md#cache) au lieu de 30 minutes et jusqu'à 15 salons de logs au lieu de 3.
 

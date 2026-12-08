@@ -21,13 +21,13 @@ Un raid repose presque toujours sur des comptes jetables, créés en série et q
 
 Le captcha repose sur un rôle **@Non vérifié** et un salon **#vérification**. Lorsqu'un utilisateur rejoint votre serveur :
 - **Mise en attente :** nous lui donnons le rôle **@Non vérifié**, qui limite son accès au seul salon **#vérification**. Il y est mentionné, puis la mention est supprimée : il retrouve ainsi le salon.
-- **Épreuve :** dans le salon, il clique sur le bouton “**Vérifier**” du message “**Système de vérification**” et résout un puzzle dans l'[Activity RaidProtect](#activity), sans quitter Discord.
+- **Épreuve :** dans le salon, il clique sur le bouton “**Vérifier**” du message “**Système de vérification**” et résout un puzzle dans l'[Activity RaidProtect](#activity), sans quitter Discord. Si vous avez choisi le [pavé dans Discord](#keypad), il tape à la place un code affiché dans une image.
 - **Réussite :** le rôle **@Non vérifié** est retiré et le membre accède au serveur. Ses [rôles automatiques](./onboarding.md#autorole) et le [message de bienvenue](./onboarding.md#welcome-message) partent à ce moment-là.
 - **Échec :** quand il épuise ses essais, il est expulsé, mis au jail ou bloqué quelques minutes avant de pouvoir réessayer, selon votre réglage. Il peut revenir et retenter le captcha après une expulsion.
-- **Logs :** chaque arrivée est notée dans le salon de logs avec la date de création du compte, ainsi que les réussites, les échecs et les délais expirés.
+- **Logs :** chaque arrivée est notée dans le salon de logs avec la date de création du compte, ainsi que les réussites, les échecs et les délais expirés. Le log d'une réussite indique l'épreuve passée (“**Puzzle de l'Activity**”, “**Pavé dans Discord**” ou “**Code saisi**”) et le temps mis.
 - **Diagnostic :** RaidProtect repère seul les problèmes de permissions, de visibilité du salon dans le [Processus d'accueil](../guides/onboarding.md) Discord et les fuites du rôle **@Non vérifié**, et propose de les corriger.
 
-Le message “**Système de vérification**” reste en place pour tous les arrivants : un seul message, toujours le même, et personne ne peut écrire dans **#vérification**. Son bouton “**Translate**” le traduit dans la langue du membre.
+Le message “**Système de vérification**” reste en place pour tous les arrivants : un seul message, toujours le même, et personne ne peut écrire dans **#vérification**. Son bouton “**Translate**” le traduit dans la langue du membre. Si le message est supprimé, RaidProtect le reposte de lui-même à la prochaine arrivée, à l'ouverture de l'écran Captcha ou avec `/display`.
 
 :::info
 **Pas d'expulsion par défaut.** Un captcha neuf n'expulse pas les membres qui ne le résolvent pas : ils restent sur le serveur, sans accès, jusqu'à leur vérification. Vous pouvez régler un [délai avant expulsion](#timeout).
@@ -43,6 +43,13 @@ Depuis la 3.7.0, le captcha où l'on recopiait un code affiché dans une image n
 ### Le puzzle dans l'Activity {#activity}
 
 Le bouton “**Vérifier**” ouvre l'**Activity RaidProtect** : le membre résout un petit puzzle directement dans Discord, sur ordinateur comme sur mobile, aux couleurs de votre serveur et avec les liens de salon de votre [Processus d'accueil](../guides/onboarding.md). Sur un serveur [Premium](/premium) qui a une icône, elle s'affiche à la place du logo RaidProtect. Une fois vérifié, il y découvre sa [carte de bienvenue](./onboarding.md#welcome-message).
+
+L'Activity tire au hasard l'une de ses deux épreuves :
+
+- **Glisser la pièce :** le membre fait glisser le logo (ou l'icône de votre serveur) jusqu'à son emplacement.
+- **Relier les points :** le membre trace un trait qui relie les points dans l'ordre (de 1 à 4, par exemple), sans lever le doigt.
+
+Pendant un raid, ou pour un membre qui vient d'échouer, l'Activity peut servir une épreuve plus exigeante. Chaque épreuve vérifie aussi le geste du membre : un tracé trop parfait, rejoué ou produit par un script est repéré, même quand la pièce arrive au bon endroit.
 
 <details>
 <summary>Tous les cas : puzzle raté, robot, revue par l'équipe, accord refusé</summary>
@@ -61,7 +68,22 @@ Le bouton “**Vérifier**” ouvre l'**Activity RaidProtect** : le membre rés
 
 Sur certains appareils, l'Activity ne se lance pas. Au bout de quelques secondes, le membre reçoit alors un bouton “**Vérifier dans le navigateur**” : la même vérification s'ouvre dans son navigateur, où il se connecte avec Discord. Le lien passe par le proxy de Discord, donc RaidProtect n'y voit pas davantage son adresse IP.
 
-En dernier recours, si la page ne s'ouvre pas non plus, un nouveau clic sur “**Vérifier**” propose “**Saisir un code**” : un code correct passe alors en revue par votre équipe avant que le membre entre.
+En dernier recours, si la page ne s'ouvre pas non plus, un nouveau clic sur “**Vérifier**” propose “**Saisir un code**” : le membre tape le code d'une image sur le [pavé dans Discord](#keypad), et un code correct passe alors en revue par votre équipe avant que le membre entre.
+
+### Le pavé dans Discord {#keypad}
+
+Certains membres hésitent à ouvrir une Activity, qu'ils prennent pour une arnaque. Vous pouvez leur proposer à la place un captcha qui reste entièrement dans Discord : dans le sélecteur “**État**”, choisissez “**Pavé dans Discord (déconseillé)**”.
+
+- Le bouton “**Vérifier**” envoie au membre, en message éphémère, une image avec un code de 5 caractères (chiffres et lettres de A à F) et un pavé de 16 touches, mélangées à chaque captcha. “**Effacer**” reprend la saisie.
+- Le code est jugé une fois complet. Un code faux coûte un essai, avec les mêmes [essais et la même action d'échec](#difficulty) que le puzzle.
+- En cas de réussite, le membre voit dans combien de temps il accède au serveur (une quinzaine de secondes) et peut cliquer sur “**Recevoir les notifications de sanctions**” pour ajouter RaidProtect à son compte : il sera prévenu d'une sanction même après avoir quitté le serveur.
+- Le message “**Système de vérification**” reste le même, et le [test de l'équipe](#test-mode) sert le pavé : seul le résultat s'affiche, rien n'est appliqué.
+
+:::warning Pourquoi déconseillé ?
+Le pavé ne repère pas les doubles comptes, et un robot le résout plus facilement que l'Activity. L'écran Captcha le rappelle sous l'état. Gardez l'Activity, sauf si vos membres la refusent vraiment.
+:::
+
+Passer de l'Activity au pavé, ou l'inverse, garde le message du captcha en place. Le [consentement de l'Activity](#consent) ne s'applique pas au pavé : son sélecteur disparaît de l'écran.
 
 ### Vie privée : pas d'adresse IP {#privacy}
 
@@ -119,6 +141,7 @@ Le sélecteur “**État**” allume ou éteint le captcha :
 | Choix | Effet |
 |---|---|
 | “**Activé**” | Le message “**Système de vérification**” est posté dans le salon, et les arrivants passent le captcha selon son [déclenchement](#trigger). |
+| “**Pavé dans Discord (déconseillé)**” | Comme “**Activé**”, mais l'épreuve est un code à taper sur un [pavé dans Discord](#keypad), sans Activity. |
 | “**Désactivé**” | Plus aucune vérification : les arrivants accèdent directement au serveur. Votre configuration est gardée. |
 | “**Supprimer**” | Efface la configuration et le rôle de vérification. RaidProtect vous demande une confirmation. |
 
@@ -259,6 +282,10 @@ Pas sur un captcha neuf : le délai avant expulsion est désactivé par défaut
 ### Et si un membre ne peut pas ouvrir l'Activity ?
 
 Il reçoit un lien pour faire la même vérification dans son navigateur, en se connectant avec Discord. Voir [Si l'Activity ne s'ouvre pas](#fallback).
+
+### Mes membres refusent d'ouvrir l'Activity, que faire ?
+
+Passez l'état du captcha sur “**Pavé dans Discord (déconseillé)**” : l'épreuve devient un code à taper sur un pavé, sans quitter Discord. Le pavé est moins sûr que l'Activity et ne repère pas les doubles comptes. Voir [Le pavé dans Discord](#keypad).
 
 ### Peut-on n'activer le captcha que pendant un raid ?
 

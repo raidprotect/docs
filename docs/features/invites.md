@@ -1,0 +1,74 @@
+---
+title: Invitations
+description: "La commande /invites de RaidProtect montre les invitations de votre serveur Discord face à la limite de 1 000, avec leurs statistiques, et crée des invitations avancées."
+---
+
+Discord n'accepte pas plus de **1 000 invitations** par serveur : une fois ce nombre atteint, plus personne ne peut en créer, ni vos membres ni vos partenaires. La commande `/invites` vous montre où en est votre serveur, qui crée les invitations et lesquelles servent vraiment, et crée des invitations avec des réglages que Discord ne propose pas dans son interface.
+
+Utilisez la commande : ```/invites```
+
+La réponse est éphémère : vous seul la voyez, et rien n'y mentionne personne. La commande demande par défaut la permission **Gérer le serveur**, et RaidProtect en a besoin aussi pour lire les invitations.
+
+## 📊 Statistiques des invitations {#stats}
+
+Le panneau “**Invitations du serveur**” affiche le nombre d'invitations du serveur sur 1 000. Quand le serveur approche de la limite, ou l'a atteinte, un encart le signale et rappelle de supprimer les invitations inutiles dans Paramètres du serveur > Invitations.
+
+En dessous, la section “**Statistiques**” détaille :
+
+| Statistique | Ce qu'elle montre |
+|---|---|
+| “**Expiration**” | La part des invitations sans expiration, en jauge, le nombre d'invitations avec et sans expiration, et combien expirent d'ici 24 heures. |
+| “**Utilisations**” | La part des invitations déjà utilisées, en jauge, le total des utilisations et le nombre d'invitations jamais utilisées. |
+| “**Les plus utilisées**” | Les 3 invitations les plus utilisées, avec leur nombre d'utilisations et leur créateur. |
+| “**Principaux créateurs**” | Les 3 membres qui ont fait venir le plus de monde. Chaque ligne donne les deux chiffres : en gras celui du classement, entre parenthèses l'autre. Le bouton à côté du titre classe soit “**Par personnes invitées**” *(par défaut, la somme des utilisations de leurs invitations)*, soit “**Par invitations**” créées. |
+
+### Graphique sur 15 jours {#chart}
+
+Un graphique montre les invitations créées chaque jour sur les 15 derniers jours, avec le total, la période et le jour du pic. Il est lu dans le journal d'audit de Discord, donc les invitations supprimées depuis comptent aussi. Sans la permission **Voir les logs du serveur**, RaidProtect ne voit que les invitations encore actives, et le graphique l'indique.
+
+:::tip
+Beaucoup d'invitations sans expiration et jamais utilisées ? Ce sont elles qui remplissent la limite. Supprimez-les dans Paramètres du serveur > Invitations, et créez plutôt des invitations qui expirent.
+:::
+
+## ➕ Créer une invitation {#create}
+
+Le bouton “**Créer une invitation**”, à côté du titre du panneau, ouvre un éditeur. Réglez l'invitation avec ses menus, puis cliquez sur “**Créer**”.
+
+| Réglage | Choix |
+|---|---|
+| “**Salon**” | Le salon où arrivent les invités : textuel, d'annonces, vocal, de conférence, forum ou média. |
+| “**Expiration**” | 30 minutes, 1 heure, 6 heures, 12 heures, 1 jour, 7 jours *(par défaut)* ou Jamais, ou “**Personnalisé**” : une durée de 1 minute à 7 jours, par exemple `2h30m` ou `3d`. |
+| “**Nombre d'utilisations max**” | Pas de limite *(par défaut)*, 1, 5, 10, 25, 50 ou 100 utilisations, ou “**Personnalisé**” : un nombre de 1 à 100. |
+| “**Rôles donnés à l'arrivée**” | Les rôles que reçoit un membre qui rejoint par cette invitation. |
+| “**Adhésion temporaire**” | Activée, un membre arrivé par cette invitation est expulsé quand il se déconnecte, sauf s'il a reçu un rôle entre-temps. |
+| “**Liste des utilisateurs**” | Facultative : seuls ces utilisateurs pourront utiliser l'invitation. Elle se remplit en cliquant sur “**Créer**”. |
+
+**Liste des utilisateurs :** dans la fenêtre qui s'ouvre à la création, collez des [identifiants](../guides/id.mdx) séparés par des virgules, ou joignez un fichier `.csv` ou `.txt` avec un identifiant par ligne, même pour des utilisateurs absents du serveur. Laissez vide pour que tout le monde puisse l'utiliser. Discord applique la liste en arrière-plan : elle peut mettre quelques instants à prendre effet.
+
+Une fois l'invitation créée, RaidProtect récapitule ses réglages : salon, expiration, utilisations, rôles et liste d'utilisateurs.
+
+:::warning Rôles refusés
+Une invitation ne donne jamais un rôle qui porte une permission sensible (administrateur, gestion, modération…), même si c'est le propriétaire qui la crée : l'[audit de sécurité](./audit.md) signalerait aussitôt une telle invitation. L'éditeur refuse le rôle et nomme les permissions en cause.
+:::
+
+:::info
+Pour créer une invitation, il vous faut la permission **Créer une invitation** dans le salon choisi, et RaidProtect aussi. Le bouton est grisé quand le serveur a atteint 1 000 invitations.
+:::
+
+## Questions fréquentes {#faq}
+
+### Que se passe-t-il quand un serveur atteint 1 000 invitations ?
+
+Discord refuse toute nouvelle invitation : ni vos membres, ni votre équipe, ni vos partenaires ne peuvent plus en créer tant que vous n'en avez pas supprimé. `/invites` vous prévient à l'approche de la limite.
+
+### Pourquoi le graphique ne montre-t-il pas les invitations supprimées ?
+
+RaidProtect les lit dans le journal d'audit de Discord, ce qui demande la permission **Voir les logs du serveur**. Sans elle, seules les invitations encore actives sont comptées.
+
+### Peut-on réserver une invitation à certaines personnes ?
+
+Oui : à la création, remplissez la liste des utilisateurs avec leurs identifiants, ou joignez un fichier. Seuls ces utilisateurs pourront rejoindre avec cette invitation.
+
+### Comment vérifier une invitation d'un autre serveur ?
+
+Utilisez [`/inviteinfo`](./utilities.mdx#inviteinfo) : la commande analyse une invitation avant que vous ne cliquiez dessus.
