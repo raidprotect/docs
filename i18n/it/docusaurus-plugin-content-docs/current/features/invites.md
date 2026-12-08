@@ -1,6 +1,6 @@
 ---
 title: Inviti
-description: "Il comando /invites di RaidProtect mostra gli inviti del tuo server Discord rispetto al limite di 1.000, con le loro statistiche, e crea inviti avanzati."
+description: "Il comando /invites di RaidProtect mostra gli inviti del tuo server Discord rispetto al limite di 1.000, con le loro statistiche, crea inviti avanzati, li elimina in blocco e mantiene il server sotto il limite."
 ---
 
 Discord non accetta più di **1.000 inviti** per server: raggiunto questo numero, nessuno può più crearne, né i tuoi membri né i tuoi partner. Il comando `/invites` ti mostra a che punto è il tuo server, chi crea gli inviti e quali servono davvero, e crea inviti con impostazioni che Discord non propone nella sua interfaccia.
@@ -11,7 +11,7 @@ La risposta è effimera: la vedi solo tu, e non vi viene menzionato nessuno. Il 
 
 ## 📊 Statistiche degli inviti {#stats}
 
-Il pannello “**Inviti del server**” mostra il numero di inviti del server su 1.000. Quando il server si avvicina al limite, o lo ha raggiunto, un riquadro lo segnala e ricorda di eliminare gli inviti inutili in Impostazioni server > Inviti.
+Il pannello “**Inviti del server**” mostra il numero di inviti del server su 1.000. Quando il server si avvicina al limite, o lo ha raggiunto, un riquadro lo segnala e ricorda di eliminare gli inviti inutili, in Impostazioni server > Inviti o con un [prune](#prune).
 
 Sotto, la sezione “**Statistiche**” riporta nel dettaglio:
 
@@ -27,7 +27,7 @@ Sotto, la sezione “**Statistiche**” riporta nel dettaglio:
 Un grafico mostra gli inviti creati ogni giorno negli ultimi 15 giorni, con il totale, il periodo e il giorno del picco. Viene letto nel registro di controllo di Discord, quindi contano anche gli inviti eliminati nel frattempo. Senza il permesso **Visualizza registro audit**, RaidProtect vede solo gli inviti ancora attivi, e il grafico lo indica.
 
 :::tip
-Molti inviti senza scadenza e mai usati? Sono loro a riempire il limite. Eliminali in Impostazioni server > Inviti, e crea piuttosto inviti che scadono.
+Molti inviti senza scadenza e mai usati? Sono loro a riempire il limite. Eliminali con un [prune](#prune), e crea piuttosto inviti che scadono.
 :::
 
 ## ➕ Creare un invito {#create}
@@ -55,11 +55,56 @@ Un invito non assegna mai un ruolo che ha un permesso sensibile (amministratore,
 Per creare un invito ti serve il permesso **Crea invito** nel canale scelto, e serve anche a RaidProtect. Il pulsante è disattivato quando il server ha raggiunto 1.000 inviti.
 :::
 
+## 🔢 Limite automatico <span className="badge-experiment">Sperimentazione</span> {#auto-limit}
+
+:::info
+Il limite automatico è in test su alcuni server, prima di arrivare sui server Premium.
+:::
+
+Raggiunti i 1.000 inviti, nessuno può più crearne: né il membro che vuole far entrare un amico nel suo canale vocale, né il tuo team, né i tuoi partner. Il limite automatico mantiene il server sotto un numero di inviti a tua scelta, con un margine sotto i 1.000 di Discord: chiunque può sempre creare un invito quando gli serve, senza che nessuno debba fare pulizia.
+
+Nel pannello di `/invites`, la sezione “**Limite automatico**” si attiva con “**Attiva**”. Inserisci il “**Numero massimo di inviti**”, da 100 a 990 *(900 per impostazione predefinita)*. “**Modifica**” cambia il limite, “**Disattiva**” lo spegne.
+
+Oltre il limite, ogni nuovo invito ne elimina uno vecchio, che sia stato creato con `/invites`, da Discord o da un altro bot:
+
+- **i più vecchi e i meno usati se ne vanno per primi.** Un invito di 300 giorni mai usato se ne va molto prima di un invito della stessa età usato 50 volte;
+- **non vengono mai eliminati**: l'URL personalizzato, un invito di meno di un giorno, l'invito di RaidProtect per il tuo server, e quello appena creato.
+
+Ogni eliminazione viene annotata nel registro di controllo di Discord. Se hai un canale di [log](./logs.md) del server, RaidProtect vi riepiloga ogni passaggio: gli inviti eliminati, e quanti restano sopra il limite per mancanza di inviti abbastanza vecchi.
+
+:::tip
+Il server supera già il limite scelto? Il pannello lo indica: alla prossima creazione, RaidProtect eliminerà i più vecchi e i meno usati per rientrarci. Per fare pulizia subito, avvia un [prune](#prune).
+:::
+
+:::warning
+Senza il permesso **Gestire il server**, RaidProtect non può eliminare nessun invito, e il pannello lo segnala.
+:::
+
+## 🧹 Prune degli inviti <span className="badge-experiment">Sperimentazione</span> {#prune}
+
+Il pulsante “**Prune**”, sotto il pannello, elimina in una volta gli inviti che soddisfano **tutte** le condizioni scelte:
+
+| Condizione | Cosa seleziona |
+|---|---|
+| “**Creatore dell'invito**” | “**Ha lasciato il server**”, “**Senza alcun ruolo**”, o “**Senza alcun ruolo di un elenco**”: scegli allora i ruoli. Per impostazione predefinita, “**Qualsiasi creatore**”. |
+| “**Canale dell'invito**” | Solo gli inviti verso questo canale. |
+| “**Mai usato**” | Gli inviti che non sono mai stati usati. |
+| “**Senza scadenza**” | Gli inviti che non scadono mai. |
+| “**Temporaneo**” | Gli inviti con iscrizione temporanea. |
+| “**Età e utilizzi**” | Gli inviti più vecchi di un numero di giorni, o usati più di un numero di volte. |
+
+“**Anteprima**” conta gli inviti interessati e ne mostra alcuni, con il loro creatore, i loro utilizzi e il loro canale. Nulla viene eliminato prima del clic su “**Elimina N inviti**”. L'eliminazione continua anche se chiudi il messaggio: il riepilogo arriva nel messaggio e nei log del server. L'URL personalizzato non viene mai eliminato.
+
+| | Gratuito | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| Frequenza | Un prune a settimana | Un prune al giorno |
+| Inviti per prune | 100 al massimo: i meno usati, poi i più vecchi | Senza limite |
+
 ## Domande frequenti {#faq}
 
 ### Cosa succede quando un server raggiunge 1.000 inviti?
 
-Discord rifiuta ogni nuovo invito: né i tuoi membri, né il tuo team, né i tuoi partner possono più crearne finché non ne hai eliminati. `/invites` ti avvisa quando ti avvicini al limite.
+Discord rifiuta ogni nuovo invito: né i tuoi membri, né il tuo team, né i tuoi partner possono più crearne finché non ne hai eliminati. `/invites` ti avvisa quando ti avvicini al limite. Elimina gli inviti inutili con un [prune](#prune), oppure attiva il [limite automatico](#auto-limit) per non raggiungerlo mai più.
 
 ### Perché il grafico non mostra gli inviti eliminati?
 

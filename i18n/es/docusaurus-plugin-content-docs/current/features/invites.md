@@ -1,6 +1,6 @@
 ---
 title: Invitaciones
-description: "El comando /invites de RaidProtect muestra las invitaciones de tu servidor de Discord frente al límite de 1000, con sus estadísticas, y crea invitaciones avanzadas."
+description: "El comando /invites de RaidProtect muestra las invitaciones de tu servidor de Discord frente al límite de 1000, con sus estadísticas, crea invitaciones avanzadas, las elimina en masa y mantiene el servidor por debajo del límite."
 ---
 
 Discord no admite más de **1000 invitaciones** por servidor: al alcanzar ese número, nadie puede crear más, ni tus miembros ni tus socios. El comando `/invites` te muestra en qué punto está tu servidor, quién crea las invitaciones y cuáles sirven de verdad, y crea invitaciones con ajustes que Discord no ofrece en su interfaz.
@@ -11,7 +11,7 @@ La respuesta es efímera: solo tú la ves, y no menciona a nadie. El comando req
 
 ## 📊 Estadísticas de las invitaciones {#stats}
 
-El panel “**Invitaciones del servidor**” muestra el número de invitaciones del servidor sobre 1000. Cuando el servidor se acerca al límite, o lo ha alcanzado, un recuadro lo indica y recuerda eliminar las invitaciones innecesarias en Ajustes del servidor > Invitaciones.
+El panel “**Invitaciones del servidor**” muestra el número de invitaciones del servidor sobre 1000. Cuando el servidor se acerca al límite, o lo ha alcanzado, un recuadro lo indica y recuerda eliminar las invitaciones innecesarias, en Ajustes del servidor > Invitaciones o con un [prune](#prune).
 
 Debajo, la sección “**Estadísticas**” detalla:
 
@@ -27,7 +27,7 @@ Debajo, la sección “**Estadísticas**” detalla:
 Un gráfico muestra las invitaciones creadas cada día durante los últimos 15 días, con el total, el periodo y el día del pico. Se lee en el registro de auditoría de Discord, así que las invitaciones eliminadas desde entonces también cuentan. Sin el permiso **Ver el registro de auditoría**, RaidProtect solo ve las invitaciones todavía activas, y el gráfico lo indica.
 
 :::tip
-¿Muchas invitaciones sin caducidad y nunca usadas? Son ellas las que llenan el límite. Elimínalas en Ajustes del servidor > Invitaciones, y crea mejor invitaciones que caduquen.
+¿Muchas invitaciones sin caducidad y nunca usadas? Son ellas las que llenan el límite. Elimínalas con un [prune](#prune), y crea mejor invitaciones que caduquen.
 :::
 
 ## ➕ Crear una invitación {#create}
@@ -55,11 +55,56 @@ Una invitación nunca da un rol con un permiso sensible (administrador, gestión
 Para crear una invitación, necesitas el permiso **Crear invitación** en el canal elegido, y RaidProtect también. El botón aparece atenuado cuando el servidor ha alcanzado las 1000 invitaciones.
 :::
 
+## 🔢 Límite automático <span className="badge-experiment">Experimental</span> {#auto-limit}
+
+:::info
+El límite automático está en pruebas en algunos servidores, antes de llegar a los servidores Premium.
+:::
+
+Al alcanzar las 1000 invitaciones, nadie puede crear más: ni el miembro que quiere traer a un amigo a su canal de voz, ni tu equipo, ni tus socios. El límite automático mantiene el servidor por debajo de un número de invitaciones que tú eliges, con margen bajo las 1000 de Discord: cualquiera puede seguir creando una invitación cuando la necesite, sin que nadie tenga que hacer limpieza.
+
+En el panel de `/invites`, la sección “**Límite automático**” se activa con “**Activar**”. Introduce el “**Número máximo de invitaciones**”, de 100 a 990 *(900 por defecto)*. “**Modificar**” cambia el límite, “**Desactivar**” lo apaga.
+
+Por encima del límite, cada invitación nueva elimina una antigua, tanto si se creó con `/invites` como desde Discord o con otro bot:
+
+- **las más antiguas y las menos usadas se van primero.** Una invitación de 300 días nunca usada se va mucho antes que una invitación de la misma antigüedad usada 50 veces;
+- **nunca se eliminan**: la URL personalizada, una invitación de menos de un día, la invitación de RaidProtect para tu servidor y la que se acaba de crear.
+
+Cada eliminación queda anotada en el registro de auditoría de Discord. Si tienes un canal de [logs](./logs.md) del servidor, RaidProtect resume allí cada pasada: las invitaciones eliminadas, y cuántas quedan por encima del límite por falta de invitaciones lo bastante antiguas.
+
+:::tip
+¿El servidor ya supera el límite elegido? El panel lo indica: en la próxima creación, RaidProtect eliminará las más antiguas y las menos usadas para volver por debajo. Para hacer limpieza ya mismo, lanza un [prune](#prune).
+:::
+
+:::warning
+Sin el permiso **Gestionar servidor**, RaidProtect no puede eliminar ninguna invitación, y el panel lo indica.
+:::
+
+## 🧹 Prune de invitaciones <span className="badge-experiment">Experimental</span> {#prune}
+
+El botón “**Prune**”, debajo del panel, elimina de una vez las invitaciones que cumplen **todas** las condiciones elegidas:
+
+| Condición | Qué selecciona |
+|---|---|
+| “**Creador de la invitación**” | “**Ha salido del servidor**”, “**Sin ningún rol**”, o “**Sin ningún rol de una lista**”: elige entonces los roles. Por defecto, “**Cualquier creador**”. |
+| “**Canal de la invitación**” | Solo las invitaciones hacia ese canal. |
+| “**Nunca usada**” | Las invitaciones que nunca se han usado. |
+| “**Sin caducidad**” | Las invitaciones que nunca caducan. |
+| “**Temporal**” | Las invitaciones con membresía temporal. |
+| “**Antigüedad y usos**” | Las invitaciones con más de un número de días, o usadas más de un número de veces. |
+
+“**Vista previa**” cuenta las invitaciones afectadas y muestra algunas, con su creador, sus usos y su canal. No se elimina nada antes del clic en “**Eliminar N invitaciones**”. La eliminación continúa aunque cierres el mensaje: el resumen llega al mensaje y a los logs del servidor. La URL personalizada nunca se elimina.
+
+| | Gratuito | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| Frecuencia | Un prune por semana | Un prune por día |
+| Invitaciones por prune | 100 como máximo: las menos usadas, luego las más antiguas | Sin límite |
+
 ## Preguntas frecuentes {#faq}
 
 ### ¿Qué pasa cuando un servidor alcanza las 1000 invitaciones?
 
-Discord rechaza cualquier invitación nueva: ni tus miembros, ni tu equipo, ni tus socios pueden crear más mientras no hayas eliminado algunas. `/invites` te avisa cuando te acercas al límite.
+Discord rechaza cualquier invitación nueva: ni tus miembros, ni tu equipo, ni tus socios pueden crear más mientras no hayas eliminado algunas. `/invites` te avisa cuando te acercas al límite. Elimina las invitaciones innecesarias con un [prune](#prune), o activa el [límite automático](#auto-limit) para no alcanzarlo nunca más.
 
 ### ¿Por qué el gráfico no muestra las invitaciones eliminadas?
 
