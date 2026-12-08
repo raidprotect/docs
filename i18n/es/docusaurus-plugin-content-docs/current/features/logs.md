@@ -6,7 +6,7 @@ description: "Los logs de RaidProtect siguen todo lo que pasa en tu servidor de 
 Los **logs del servidor** guardan un registro de lo que pasa en tu servidor: quién creó un canal, cambió un rol, eliminó un mensaje o desconectó a un miembro de un canal de voz. Cada log empieza por su autor («@modo ha creado el canal #general.») y muestra el antes y el después de una modificación.
 
 :::info Experimental: Logging Update
-Los logs del servidor forman parte de la **Logging Update**, prevista para la versión 3.8.0. Hasta su lanzamiento, están en fase experimental, en beta pública para los servidores [Premium](/es/premium).
+Los logs del servidor forman parte de la **Logging Update**. Hasta su lanzamiento, están en fase experimental, en beta pública para los servidores [Premium](/es/premium).
 :::
 
 ## ⚙️ Configurar los logs {#config}
@@ -38,7 +38,7 @@ Los canales “**General**”, “**Moderación**” y “**Captcha**” de los 
 
 Un mensaje modificado muestra el antes y el después. Para un mensaje largo, solo se muestran las líneas cambiadas.
 
-Cuando el autor de una acción ha dado una **razón** (visible en el registro de auditoría de Discord), aparece en el log. Los logs relacionados con un rol tienen un botón “**Rol**” que abre su ficha [`/roleinfo`](./utilities.mdx#roleinfo).
+Cuando el autor de una acción ha dado una **razón** (visible en el registro de auditoría de Discord), aparece en el log. Los logs relacionados con un rol tienen un botón “**Rol**” que abre su ficha [`/roleinfo`](./utilities.mdx#roleinfo), los relacionados con un canal o un hilo un botón “**Canal**” hacia [`/channel info`](./utilities.mdx#channel-info), y los relacionados con un emoji un botón “**Emoji**” hacia [`/emojis info`](./utilities.mdx#emojis-info).
 
 Los mensajes eliminados por el propio RaidProtect (anti-spam, HoneyPot, anti-estafa, `/clear`) se quedan en los logs del módulo correspondiente, sin duplicados.
 

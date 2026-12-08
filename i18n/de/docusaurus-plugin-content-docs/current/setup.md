@@ -42,7 +42,7 @@ Bei der Bestätigung führt RaidProtect Folgendes aus:
 
 - Es erstellt den Kanal `#raidprotect-logs`, falls er nicht existiert, sichtbar für die Administratoren und die Person, die den Bot hinzugefügt hat;
 - es entzieht `@everyone` die gefährlichen Berechtigungen (Administrator, Bannen, Kicken, Server verwalten, Kanäle, Rollen, Nachrichten, Webhooks und Threads verwalten, @everyone erwähnen, Timeout);
-- es aktiviert jedes gewählte Modul mit seinen Standardwerten: Präfix `?`, Auto RaidMode bei 10 Mitgliedern in 10 Sekunden, Captcha im Panel-Modus mit dem Kanal `#verifizierung` und der Rolle `@Nicht verifiziert`, Mindestalter von 6 Stunden, Anti-Spam und Meldungen aktiviert, Rolle `@Tag`, DM-Sperre, Fallenkanal des [HoneyPot](./features/honeypot.md).
+- es aktiviert jedes gewählte Modul mit seinen Standardwerten: Präfix `?`, Auto RaidMode bei 10 Mitgliedern in 10 Sekunden, Captcha mit dem Kanal `#verifizierung` und der Rolle `@Nicht verifiziert`, Mindestalter von 6 Stunden, Anti-Spam und Meldungen aktiviert, Rolle `@Tag`, DM-Sperre, Fallenkanal des [HoneyPot](./features/honeypot.md).
 
 :::tip Ein Modul deaktivieren
 Ein Modul in `/setup` abzuwählen, deaktiviert es nicht. Um eine Funktion abzuschalten, gehen Sie über [`/settings`](#settings).
@@ -76,11 +76,11 @@ Die Einstellungen sind in fünf Tabs geordnet:
 - **Moderation**: [Sanktionen](./features/sanctions.mdx), [Zweitkonten](./features/alt-accounts.md)\*, Logs, [Meldungen](./features/reports.md) und [Transparenz](./features/transparency.md).
 - **Werkzeuge**: [Tag-Rolle](./features/tag-role.md), [Kanalsperre](./features/channel-lock.md), [Rolle „im Dienst“](./features/moderation.mdx#onduty) und Zwischenspeicherung von Nachrichten.
 
-\* Neuheit der Version 3.7.0 (Identity Update), bereits als Beta verfügbar.
+\* Teil der Identity Update, die sich in der Experimentierphase befindet und bereits als Beta verfügbar ist.
 
 Jede Zeile zeigt den aktuellen Wert der Einstellung und eine Schaltfläche: „**Konfigurieren**“ öffnet einen eigenen Bildschirm, „**Bearbeiten**“ öffnet ein Eingabefenster. Jede Änderung wird sofort angewendet.
 
-`/settings` öffnet sich auch, wenn RaidProtect die Berechtigungen **Kanäle verwalten** oder **Rollen verwalten** fehlen. Jede Aktion, die sie braucht („**Für mich erstellen**“, das Captcha aktivieren oder seinen Kanal wählen, Anzeigemodus des Captchas, Kanal des HoneyPots, des Jails, der Meldungen), lehnt dann ab und nennt die fehlenden Berechtigungen. Auf dem Captcha-Bildschirm sind die Kanalauswahl und die Schaltflächen „**Erstellen**“ und „**Aktivieren**“ ausgegraut, solange RaidProtect nicht über **Mitglieder kicken** und **Rollen verwalten** verfügt.
+`/settings` öffnet sich auch, wenn RaidProtect die Berechtigungen **Kanäle verwalten** oder **Rollen verwalten** fehlen. Jede Aktion, die sie braucht („**Für mich erstellen**“, das Captcha aktivieren oder seinen Kanal wählen, Kanal des HoneyPots, des Jails, der Meldungen), lehnt dann ab und nennt die fehlenden Berechtigungen. Auf dem Captcha-Bildschirm sind die Kanalauswahl und die Schaltflächen „**Erstellen**“ und „**Aktivieren**“ ausgegraut, solange RaidProtect nicht über **Mitglieder kicken** und **Rollen verwalten** verfügt.
 
 Nach einem Update kennzeichnet ein Hinweis **Neu** zwei Wochen lang die Einstellungen, die gerade hinzugekommen sind, sowie ihren Tab, solange Sie ihn nicht geöffnet haben.
 

@@ -33,7 +33,7 @@ Cada nivel fija el nivel de verificación de Discord de tu servidor: media en lo
 
 - **Nivel 4**: activamos el captcha si está configurado, aunque lo hubieras desactivado, sin tocar su canal ni su rol. Sigue entonces tu ajuste de [activación](./captcha.md#trigger): en **Automática**, todavía no se impone a nadie fuera de un raid.
 - **Nivel 3**: el captcha se impone a todos los que llegan, sea cual sea su activación (ver [prioridad sobre los activadores](#priority)).
-- **Niveles 2 y 1**: pasamos el captcha al modo **Panel** y lo **congelamos**. Los recién llegados reciben el rol de verificación y esperan tras la puerta: no pueden resolver la prueba mientras el nivel se mantenga. Una vez que el nivel sube, pasan el captcha con normalidad, sin tener que volver a unirse. Al bajar de nivel, devolvemos al captcha el modo de visualización que tenía antes.
+- **Niveles 2 y 1**: activamos el captcha y lo **congelamos**. Los recién llegados reciben el rol de verificación y esperan tras la puerta: no pueden resolver la prueba mientras el nivel se mantenga. Una vez que el nivel sube, pasan el captcha con normalidad, sin tener que volver a unirse. Al bajar de nivel, devolvemos al captcha el estado que tenía antes.
 
 ### Bloqueo de MD {#dm-lock}
 

@@ -38,9 +38,11 @@ El canal de bienvenida no puede ser el del captcha, el del jail, el del HoneyPot
 2. Abre la pestaña “**Llegadas**”.
 3. Haz clic en “**Configurar**” junto a “**Mensaje de bienvenida**”.
 4. En “**Contenido del mensaje**”, haz clic en “**Texto**”.
-5. Escribe tu mensaje (1200 caracteres como máximo) y confirma. Deja el campo vacío para enviar solo la tarjeta: el mensaje sale entonces sin texto, y la tarjeta y los [botones](#welcome-buttons) se muestran solos, sin la barra de color.
+5. Escribe tu mensaje en “**Mensaje 1**” (400 caracteres como máximo por mensaje) y confirma. Deja todos los campos vacíos para enviar solo la tarjeta: el mensaje sale entonces sin texto, y la tarjeta y los [botones](#welcome-buttons) se muestran solos, sin la barra de color.
 
 <SettingsModal name="welcomeText" />
+
+**Varios mensajes elegidos al azar:** rellena también “**Mensaje 2**” para variar la bienvenida. Cada llegada recibe uno de los mensajes rellenados, elegido al azar, y la vista previa de la pantalla muestra el primero. Tienes 2 mensajes en la versión gratuita y 4 con [Premium](/es/premium) (“**Mensaje 3 (Premium)**” y “**Mensaje 4 (Premium)**”).
 
 Mientras nunca hayas configurado un texto, el mensaje usa el texto por defecto, “¡Bienvenido `{user.mention}` a **`{server.name}`**! 🎉”, en el idioma del servidor. Puedes usar estas variables:
 
@@ -50,13 +52,35 @@ Mientras nunca hayas configurado un texto, el mensaje usa el texto por defecto, 
 | `{user.name}` | Su nombre de usuario |
 | `{user.displayname}` | Su nombre visible |
 | `{user.id}` | Su [identificador](../guides/id.mdx) |
+| `{user.created}` | La fecha de creación de su cuenta, en relativo (por ejemplo «hace 3 años») |
 | `{server.name}` | El nombre del servidor |
 | `{server.member_count}` | El número de miembros del servidor |
 | `{server.id}` | El identificador del servidor |
 
-### Mencionar al miembro {#welcome-mention}
+:::tip
+`{user.created}` ayuda a tu equipo a detectar de un vistazo una cuenta creada ese mismo día, por ejemplo: «Bienvenido `{user.mention}`, cuenta creada `{user.created}`.»
+:::
 
-La opción “**Mencionar al miembro**”, activada por defecto, notifica al nuevo miembro cuando se publica su mensaje de bienvenida. Solo menciona a los recién llegados, nunca a @everyone ni a los roles.
+### Apariencia {#welcome-look}
+
+El botón “**Apariencia**”, en “**Contenido del mensaje**”, abre una ventana con dos ajustes:
+
+<SettingsModal name="welcomeLook" />
+
+| Ajuste | Opciones |
+|---|---|
+| “**Formato del mensaje**” | “**Embed**” *(por defecto)*: el formato clásico, el texto y la tarjeta en un embed. “**Componentes V2**”: el texto, la tarjeta y los botones en un solo bloque, con el nuevo diseño de Discord. |
+| “**Fondo de la tarjeta**” | “**RaidProtect**” *(por defecto)*: el degradado de RaidProtect. “**Liso claro**” o “**Liso oscuro**”: un fondo liso, sin degradado. “**Color personalizado**” (**Premium**): el color que prefieras, introducido en hexadecimal en “**Color del fondo (premium)**” (por ejemplo `#5865F2`). |
+
+Sin Premium, un color personalizado no se guarda, pero tus demás elecciones sí.
+
+### Opciones {#welcome-mention}
+
+La línea “**Opciones**” resume las opciones del mensaje. Haz clic en “**Ajustar**” para cambiarlas en una ventana:
+
+<SettingsModal name="welcomeOptions" />
+
+- “**Mencionar al miembro**”, marcada por defecto: su mención le notifica cuando se publica su mensaje de bienvenida. Solo menciona a los recién llegados, nunca a @everyone ni a los roles.
 
 ### Botones {#welcome-buttons}
 
@@ -154,7 +178,7 @@ La cuenta recibe un mensaje privado con la fecha en la que tendrá acceso al ser
 
 :::info
 - “**Cuarentena hasta la antigüedad requerida**” requiere un Rol de Jail, configurado en la pestaña “**Moderación**” > “**Sanciones**”. Sin él, RaidProtect te propone configurarlo o recurrir a “**Banear hasta la antigüedad requerida**”: la cuenta sale del servidor y su baneo se levanta automáticamente en la fecha correcta.
-- “**Retener en la entrada**” requiere un captcha activo en modo **Panel (Interactivo)**.
+- “**Retener en la entrada**” requiere un [captcha](./captcha.md) activo.
 :::
 
 ### 🎫 Bypass de la edad mínima {#bypass-minage}
@@ -171,7 +195,7 @@ Cuando el miembro es admitido: desde su llegada si el captcha no se aplica; si n
 
 ### ¿Se puede quitar la tarjeta de bienvenida?
 
-No, la tarjeta de bienvenida se adjunta a cada mensaje de bienvenida. Con el Premium, puedes cambiar su color.
+No, la tarjeta de bienvenida se adjunta a cada mensaje de bienvenida. En cambio, puedes cambiar su fondo en la [Apariencia](#welcome-look): el degradado de RaidProtect, un fondo liso claro u oscuro, o un color que elijas con el Premium.
 
 ### ¿Cuántos roles automáticos se pueden dar?
 

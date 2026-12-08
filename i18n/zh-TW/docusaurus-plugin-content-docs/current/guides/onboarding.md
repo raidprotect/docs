@@ -36,8 +36,6 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
    - 確認 `@未驗證` 角色**具有**「**檢視頻道**」與「**讀取訊息歷史**」權限。
    - `@未驗證` **不可**傳送訊息：驗證是透過「**驗證**」按鈕進行。
 
-{/* ![頻道權限檢查的截圖](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-verification-channel-permissions.webp) : 顯示「傳送訊息」為允許，僅在挑戰模式下才正確 */}
-
 ## 3️⃣ 檢查歡迎分類 {#default-category}
 
 如果您想手動修正：

@@ -7,8 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 Mit den **Zweitkonten** kann Ihr Team festlegen, dass mehrere Discord-Konten zu ein und derselben Person gehören. Die [Sanktionen](./sanctions.mdx) des einen erstrecken sich dann auf die anderen: Ein gebanntes Mitglied kommt nicht mehr mit einem zweiten Konto zurück, um seine Sanktion zu umgehen.
 
-:::info Identity Update (3.7.0)
-Die Zweitkonten gehören zur **Identity Update**, die für Version 3.7.0 vorgesehen und bereits als Beta verfügbar ist.
+:::info Identity Update
+Die Zweitkonten gehören zur **Identity Update**, die sich in der Experimentierphase befindet und bereits als Beta verfügbar ist.
 :::
 
 ## ❓ Wie funktioniert es? {#working}

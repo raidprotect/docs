@@ -16,7 +16,7 @@ ScamLens is **enabled by default the moment RaidProtect joins your server**. You
 
 ## ❓ How does it work? {#working}
 
-ScamLens compares every posted image with known scams. Nothing is read from the messages' text.
+ScamLens compares every posted image with known scams, including images added to a message by editing it: they are analyzed like those of a new message. Nothing is read from the messages' text.
 
 Depending on the match found:
 

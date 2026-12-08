@@ -5122,7 +5122,7 @@
     "description": "Mockup /settings V2"
   },
   "mockup.v2.welcome.textDoc": {
-    "message": "Variabili disponibili: `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{server.name}` · `{server.member_count}` · `{server.id}`\nLascia vuoto il campo per tornare al messaggio predefinito.",
+    "message": "Variabili disponibili: `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{user.created}` (creazione dell'account, es. “3 anni fa”) · `{server.name}` · `{server.member_count}` · `{server.id}`\nLascia vuoto il campo per tornare al messaggio predefinito.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.minage.jailDoc": {
@@ -8247,5 +8247,153 @@
   },
   "mockup.captcha.cardMember": {
     "message": "Membro n°1234"
+  },
+  "learn.captcha-discord.s5.i6": {
+    "message": "Se l'Activity non si apre, il membro può verificarsi nel suo browser: anche la pagina passa dal proxy di Discord, senza rilevare il suo indirizzo IP.",
+    "description": "li"
+  },
+  "mockup.v2.files.desc": {
+    "message": "Blocca alcune estensioni di file o autorizzane solo alcune, su tutto il server o per canale. Il tuo team non viene mai preso di mira."
+  },
+  "mockup.v2.files.channels.hint": {
+    "message": "Una regola di categoria vale per tutti i suoi canali. Un'estensione nominata da una regola segue quella più precisa: canale, poi categoria, poi server."
+  },
+  "mockup.v2.files.channels.premiumRequired": {
+    "message": "Senza premium si applica una sola regola di canale e le categorie non sono disponibili; fino a {max} regole con il premium."
+  },
+  "mockup.v2.files.server.docs": {
+    "message": "Spunta dei gruppi, inserisci delle estensioni separate da virgole (`exe, msi`), o entrambe le cose. Il punto è facoltativo."
+  },
+  "mockup.v2.antiraid.frozenDesc2": {
+    "message": "Chi arriva aspetta dietro il captcha e lo supera dopo l'ondata"
+  },
+  "mockup.v2.captcha.test": {
+    "message": "Testa il captcha"
+  },
+  "mockup.v2.captcha.state": {
+    "message": "Stato"
+  },
+  "mockup.v2.captcha.statePh": {
+    "message": "Scegli lo stato del captcha"
+  },
+  "mockup.v2.captcha.on": {
+    "message": "Attivato"
+  },
+  "mockup.v2.captcha.onDesc": {
+    "message": "Un pulsante permanente nel canale apre un puzzle da risolvere in un'Activity Discord"
+  },
+  "mockup.v2.captcha.keypad": {
+    "message": "Tastierino in Discord (sconsigliato)"
+  },
+  "mockup.v2.captcha.keypadDesc": {
+    "message": "Un codice in immagine da digitare su un tastierino mescolato, senza Activity"
+  },
+  "mockup.v2.captcha.timeoutOffHint": {
+    "message": "Gli account non verificati restano sul server e possono scrivere nei MP ai membri. Imposta un tempo, oppure chiudi i MP con /dmlock."
+  },
+  "mockup.v2.captcha.consent": {
+    "message": "Consenso dell'Activity"
+  },
+  "mockup.v2.captcha.consentHint": {
+    "message": "Il passaggio informativo sui dati, mostrato prima del puzzle. Senza un paese noto, il membro viene trattato come un membro dello Spazio economico europeo (SEE)."
+  },
+  "mockup.v2.captcha.consentPh": {
+    "message": "Scegli chi vede il consenso"
+  },
+  "mockup.v2.captcha.consentOffDesc": {
+    "message": "Il passaggio non viene mostrato a nessuno"
+  },
+  "mockup.v2.captcha.consentEea": {
+    "message": "Membri del SEE"
+  },
+  "mockup.v2.captcha.consentEeaDesc": {
+    "message": "Mostrato ai membri del SEE e di paesi sconosciuti"
+  },
+  "mockup.v2.captcha.consentAll": {
+    "message": "Tutti"
+  },
+  "mockup.v2.captcha.consentAllDesc": {
+    "message": "Mostrato a tutti i membri, qualunque sia il loro paese"
+  },
+  "mockup.v2.welcome.look": {
+    "message": "Aspetto"
+  },
+  "mockup.v2.welcome.options": {
+    "message": "Opzioni"
+  },
+  "mockup.v2.welcome.optionsBtn": {
+    "message": "Imposta"
+  },
+  "mockup.v2.welcome.textRandom": {
+    "message": "Ogni nuovo arrivato riceve uno dei messaggi compilati, scelto a caso."
+  },
+  "mockup.v2.welcome.textN1": {
+    "message": "Messaggio 1"
+  },
+  "mockup.v2.welcome.textLimit": {
+    "message": "Massimo 400 caratteri."
+  },
+  "mockup.v2.welcome.textN2": {
+    "message": "Messaggio 2"
+  },
+  "mockup.v2.welcome.textN3": {
+    "message": "Messaggio 3 (Premium)"
+  },
+  "mockup.v2.welcome.textN4": {
+    "message": "Messaggio 4 (Premium)"
+  },
+  "mockup.v2.welcome.lookFormat": {
+    "message": "Formato del messaggio"
+  },
+  "mockup.v2.welcome.formatEmbed": {
+    "message": "Embed"
+  },
+  "mockup.v2.welcome.formatEmbedDesc": {
+    "message": "Il formato classico: il testo e la scheda in un embed."
+  },
+  "mockup.v2.welcome.formatV2": {
+    "message": "Componenti V2"
+  },
+  "mockup.v2.welcome.formatV2Desc": {
+    "message": "Il testo, la scheda e i pulsanti in un unico blocco."
+  },
+  "mockup.v2.welcome.lookFormatHint": {
+    "message": "La forma del messaggio inviato a ogni arrivo."
+  },
+  "mockup.v2.welcome.lookBackground": {
+    "message": "Sfondo della card"
+  },
+  "mockup.v2.welcome.bgDefaultDesc": {
+    "message": "Il gradiente RaidProtect, predefinito."
+  },
+  "mockup.v2.welcome.bgLight": {
+    "message": "Tinta unita chiara"
+  },
+  "mockup.v2.welcome.bgLightDesc": {
+    "message": "Uno sfondo chiaro a tinta unita, senza gradiente."
+  },
+  "mockup.v2.welcome.bgDark": {
+    "message": "Tinta unita scura"
+  },
+  "mockup.v2.welcome.bgDarkDesc": {
+    "message": "Uno sfondo scuro a tinta unita, senza gradiente."
+  },
+  "mockup.v2.welcome.bgCustom": {
+    "message": "Colore personalizzato"
+  },
+  "mockup.v2.welcome.bgCustomDesc": {
+    "message": "Il colore che preferisci, con il premium."
+  },
+  "mockup.v2.welcome.lookBackgroundHint": {
+    "message": "Lo sfondo dell'immagine di benvenuto inviata con il messaggio."
+  },
+  "mockup.v2.welcome.bgHex": {
+    "message": "Colore dello sfondo (premium)"
+  },
+  "mockup.v2.welcome.bgHexHint": {
+    "message": "Codice esadecimale, per esempio #5865F2. Se compilato, sceglie “Colore personalizzato”."
+  },
+  "mockup.v2.welcome.mentionDesc": {
+    "message": "La sua menzione lo notifica all'invio del messaggio."
   }
 }

@@ -6,10 +6,64 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
-## 3.8.0 Logging Update <span className="badge-experiment">Deneme</span> {#3-8-0}
+## 3.7 Advent Takvimi (Aralık 2026) {#3-7-0}
+
+1 Aralık'tan beri her gün bir yenilik yayınlıyoruz: bu, RaidProtect'in Advent Takvimi. Yenilikler, bir sonraki büyük güncellemeye kadar 3.7.0'dan 3.7.8'e kadarki sürümlerle burada gün gün toplanır.
+
+- **1. gün (01.12)**:
+  - [Automod](./features/automod.md), Diğer sunucular filtresi: yeni [İstisnalar](./features/automod.md#servers-ignored) ekranı. Filtre, kanalların yanı sıra rolleri ve üyeleri de yok sayabilir, tüm sunucularda.
+  - [Yaptırımların](./features/sanctions.mdx#config) ayar ekranı daha derli toplu: seçenekleri “**Senkronizasyon seçenekleri**” ve “**Görünürlük ayarları**” içinde toplanır.
+  - Düzeltme:
+    - [Anti-spam](./features/anti-spam.mdx): aynı sayfanın birkaç bölümü yalnızca bir bağlantı olarak sayılır ve yok sayılan kanallar, birden fazla kanala yayılan spam algılamasında da yok sayılır.
+    - Loglara eklenen `.txt` dosyaları aksanlarını ve emojilerini korur.
+    - [HoneyPot](./features/honeypot.md) ve [ScamLens](./features/scam-images.md) artık aynı mesaj için iki kez yaptırım uygulamaz.
+    - [Karşılama mesajı](./features/onboarding.md#welcome-buttons), emojilerinden biri silindiğinde artık bozulmaz.
+    - `/joinlock` hataları daha anlaşılır.
+- **2. gün (02.12), captcha güncellemesi**:
+  - Klasik captcha'nın sonu: tüm doğrulama artık etkileşimli captcha olan [Activity'deki bulmaca](./features/captcha.md#activity) üzerinden yapılır. Hâlâ eski captcha'yı kullanan sunucular ayarlarını koruyarak otomatik olarak ona geçer ve loglarında bir açıklama mesajı alır. Ayrıntılar [makalemizde](/tr/blog/3.7.0-interactive-captcha).
+  - [Activity açılmazsa](./features/captcha.md#fallback) üye, Discord'un proxy'si üzerinden geçen bir sayfada tarayıcısında doğrulama yapabilir.
+  - [Activity onayı](./features/captcha.md#consent) için yeni ayar: kapalı, AEA üyelerinden istenir veya herkesten istenir.
+  - **@Doğrulanmamış** rolünün izinleri ve gördüğü kanallarla ilgili [Captcha ekranı uyarıları](./features/captcha.md#alerts) Tamam olarak işaretlenebilir.
+  - [Atılmadan önceki süre](./features/captcha.md#timeout) ile planlanan atmalar, bot yeniden başladığında artık kaybolmaz.
+  - [Anti-spam](./features/anti-spam.mdx), Discord'dan gönderilen GIF'lere karşı daha toleranslı.
+  - Eski komutların çoğu embed'lerden Discord'un Bileşenler V2'sine geçer.
+- **3. gün (03.12)**:
+  - [Automod](./features/automod.md), Diğer sunucular filtresi: [sunucu listelerinin](./features/automod.md#servers-lists) kendi ekranı var; **Premium** ile liste başına 25 ek yer (25 yerine 50).
+  - Yeni [liste anahtarları](./features/automod.md#servers-switches): Discord tarafından **doğrulanmış sunuculara** ve **10.000 üyeden büyük sunuculara** izin verin, **18+ sunucuları** ve **1.000 üyeden küçük sunucuları** reddedin. İki üye eşiği **Premium** ile özelleştirilebilir.
+  - [ScamLens](./features/scam-images.md): görsel kataloğundaki her listenin [kendi yaptırımı](./features/scam-images.md#list-sanction) var (**Premium**).
+  - Discord AutoMod: [yaptırımların](./features/sanctions.mdx#working) sebebi tetiklenen kuralı belirtir ve engellenen bölümü alıntılar. Discord tarafından zaten engellenmiş bir mesaj artık ikinci kez silinmez ve filtrelerimiz ona yalnızca kendi yaptırımları daha ağırsa yaptırım uygular.
+  - `/settings` içinde kısayollar: “**Benim için bir tane oluştur**” başka kanal ve rol seçicilerine de geliyor ve hassas izinleri nedeniyle reddedilen bir rol, “**Bu izinleri kaldır**” ile tek tıkla düzeltilir.
+  - Captcha ekranının üstündeki “**Captcha'yı test et**” düğmesi [Activity'yi test modunda](./features/captcha.md#test-mode) açar.
+- **4. gün (04.12), karşılama mesajının yenilenmesi**:
+  - Yeni [Görünüm](./features/onboarding.md#welcome-look) penceresi: mesaj embed olarak veya Discord'un yeni düzeninde, ve karşılama kartının arka planı (RaidProtect gradyanı, düz açık veya koyu ya da **Premium** ile istediğiniz bir renk).
+  - Her katılımda rastgele seçilen [birden fazla karşılama metni](./features/onboarding.md#welcome-text): 2 veya **Premium** ile 4.
+  - Yeni `{user.created}` değişkeni: gelen üyenin hesabının oluşturulma tarihi.
+  - [Sunucu rehberi düğmeleri](./features/onboarding.md#welcome-buttons): Server Guide'ınızın eylemleri tek tıkla düğmelere dönüşür.
+  - Metin isteğe bağlıdır: kart tek başına gönderilebilir.
+  - Üyenin etiketlenmesi yeni [Seçenekler](./features/onboarding.md#welcome-mention) penceresinde ayarlanır.
+- **5. gün (05.12), captcha**:
+  - Activity olmadan yeni [Discord içinde captcha](./features/captcha.md#keypad): üye bir görseldeki kodu karıştırılmış bir tuş takımında yazar.
+  - [Activity'de](./features/captcha.md#activity) yeni sınav: parmağınızı kaldırmadan noktaları sırayla birleştirin.
+  - Captcha saldırılara karşı daha dayanıklı ve bir başarının logu geçilen sınavı ve harcanan süreyi belirtir.
+  - Captcha mesajı silinmişse otomatik olarak yeniden gönderilir.
+  - Düzeltme: @everyone artık ne gelişte ne de botlara [otomatik rol](./features/onboarding.md#autorole) olarak verilir (Discord bunu her katılımda bir hatayla reddediyordu).
+- **6. gün (06.12), bilgi kartları**:
+  - Yeni [`/roleinfo`](./features/utilities.mdx#roleinfo) komutu: bir rol hakkında her şey, kanal geçersiz kılmalarında aldığı tehlikeli izinler dahil. Moderatörler ayrıca onu kullanan RaidProtect ayarlarını ve rol RaidProtect'in üstündeyse veya herkes tarafından etiketlenebiliyorsa bir uyarı görür.
+  - Yeni [`/channel info`](./features/utilities.mdx#channel-info) komutu: bir kanalı kimin gördüğü, her rolün geçersiz kılmaları (tehlikeli izinler kalın), @everyone'ın orada tehlikeli bir izni varsa bir uyarı ve onu kullanan RaidProtect modülleri.
+  - Yeni [`/emojis info`](./features/utilities.mdx#emojis-info) komutu: sunucunun, başka bir sunucunun veya varsayılan bir emoji; onu kimin eklediği, ayrıldığı roller ve sunucuda kalan yuvalarla birlikte.
+  - Yeni [`/emojis roles`](./features/utilities.mdx#emojis-roles) komutu: bir emojiyi kullanabilecek rolleri ya da birkaçı hariç tüm rolleri seçin.
+- **7. gün (07.12), davetler**:
+  - Yeni [`/invites`](./features/invites.md) komutu: Discord'un 1.000 sınırına göre sunucunun davetleri; süresi dolan veya daha önce kullanılmış olanların oranı, en çok kullanılan 3 davet ve davet edilen kişiye ya da oluşturulan davete göre sıralanan en çok davet oluşturan 3 üye ile birlikte.
+  - Silinen davetler dahil, son 15 günde oluşturulan davetlerin bir [grafiği](./features/invites.md#chart).
+  - [Gelişmiş davetler oluşturun](./features/invites.md#create): önerilen veya özel süre sonu ve kullanım sayısı, geçici üyelik, katılımda verilen roller ve bir kullanıcı listesine (kimlikler veya dosya) ayrılmış davetler.
+  - Bir davet, hassas izinleri olan bir rolü (yönetici, yönetim, moderasyon…) asla vermez.
+  - [ScamLens](./features/scam-images.md#working), bir mesaj düzenlenerek eklenen görselleri de analiz eder.
+  - Düzeltme: [anti-spam](./features/anti-spam.mdx) mesaj başına en fazla 2 bağlantı sayar ve birkaç bağlantı içeren bir mesaj artık tek başına bağlantı eşiğini tetiklemez.
+
+## Logging Update <span className="badge-experiment">Deneme</span> {#logging-update}
 
 :::info Deneme
-Logging Update deneme aşamasındadır: 3.8.0 sürümüyle çıkışına kadar [Premium](/tr/premium) sunucular için herkese açık betadır. İçeriği hâlâ değişebilir.
+Logging Update deneme aşamasındadır ve [Premium](/tr/premium) sunucular için herkese açık betadır. İçeriği hâlâ değişebilir.
 :::
 
 - Altı ailede yeni [sunucu logları](./features/logs.md): kanallar ve roller, sunucu, üyeler, mesajlar, ses, emojiler ve tepkiler. Her ailenin kendi kanalı vardır ve her tür kapatılabilir veya [başka bir yere gönderilebilir](./features/logs.md#config).
@@ -20,14 +74,14 @@ Logging Update deneme aşamasındadır: 3.8.0 sürümüyle çıkışına kadar [
 - Üç [log biçimi](./features/logs.md#format): Varsayılan, Çerçeveli ve Kompakt.
 - Yeni log türleri: Discord AutoMod kuralları, planlanmış etkinlikler ve ilgilenen üyeler, sahne etkinlikleri ve söz alma, sunucu avatarları ve yeniden sıralanan roller.
 - Denetim kaydından alınan loglar, eylemi yapanın verdiği sebebi gösterir.
-- Yeni [`/roleinfo`](./features/utilities.mdx#roleinfo) komutu: bir rolün kartı (renk, konum, kaynak, üye sayısı, hassas izinler), bir role bağlı logların “**Rol**” düğmesiyle de açılır.
+- Logların “**Rol**”, “**Kanal**” ve “**Emoji**” düğmeleri [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) ve [`/emojis info`](./features/utilities.mdx#emojis-info) kartlarını açar.
 - [Bildirimlerde](./features/reports.md) yeni “**Sunucudaki mesajlar**” kutusu: bildirimin alt başlığı, silinen mesajlar dahil kanalın son mesajlarını içerir.
 - **Premium**'a ayrılanlar: Kompakt biçim, ses (sahne etkinlikleri dahil), tepki ve bir etkinlikle ilgilenen üyelerin logları, silinen mesajların eklerinin kopyalanması, 30 dakika yerine [24 saat bellekte mesaj](./features/logs.md#cache) ve 3 yerine 15 log kanalına kadar.
 
-## 3.7.0 Identity Update (beta) {#3-7-0}
+## Identity Update <span className="badge-experiment">Deneme</span> {#identity-update}
 
-:::info Beta
-Identity Update 3.7.0 sürümü için planlanmıştır ve şimdiden beta olarak kullanılabilir. İçeriği hâlâ değişebilir.
+:::info Deneme
+Identity Update deneme aşamasındadır ve şimdiden beta olarak kullanılabilir. İçeriği hâlâ değişebilir.
 :::
 
 - Yeni [`/alt`](./features/alt-accounts.md#alt) komutu ve [çift hesaplar](./features/alt-accounts.md): aynı kişiye ait hesapları bağlayın, ana hesabını seçin; yaptırımları (yasaklama, atma, mute, jail, timeout, softban) bağlı hesaplara yayılır. Birinin yaptırımını kaldırmak hepsi için kaldırır. <SuggestionLink id="404" /> <SuggestionLink id="263" />
@@ -37,7 +91,6 @@ Identity Update 3.7.0 sürümü için planlanmıştır ve şimdiden beta olarak 
 - Yaptırım logları bağlı hesapları belirtir; embed biçiminde `/alt` paneline açılan bir “**Bağlı hesaplar**” düğmesi de bulunur.
 - Yeni [Kişi başına tek hesap](./features/alt-accounts.md#single-account) ayarı: ikincil hesaplar karantinaya alınır.
 - [Captcha](./features/captcha.md#activity-alts) çift hesapları tespit eder: aynı kişi olduğundan emin olduğu hesapları kendisi bağlar ve olası bağlantıları ekibinize önerir.
-- Automod'un [Diğer sunucular](./features/automod.md#servers-ignored) filtresi rolleri ve üyeleri de yok sayabilir.
 - [Bağlı hesapların yaptırımları](./features/alt-accounts.md#modes) **Premium**'a ayrılmıştır. Premium olmadan `/alt` hesapları sınırsız bağlar ve görüntüler, Kişi başına tek hesap da kullanılabilir kalır.
 
 ## 3.6.0 Shield Update (28.10.2026) {#3-6-0}

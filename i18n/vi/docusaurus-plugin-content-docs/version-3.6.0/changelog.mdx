@@ -6,6 +6,60 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Khám phá danh sách chi tiết các thay đổi đã được thực hiện trên RaidProtect.
 
+## 3.7 Lịch Mùa Vọng (tháng 12 năm 2026) {#3-7-0}
+
+Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày: đó là lịch Mùa Vọng của RaidProtect. Các tính năng được tập hợp ở đây theo từng ngày, từ phiên bản 3.7.0 đến 3.7.8, cho đến bản cập nhật lớn tiếp theo.
+
+- **Ngày 1 (01/12)**:
+  - [Automod](/docs/beta/features/automod), bộ lọc Máy chủ khác: màn hình mới [Ngoại lệ](/docs/beta/features/automod#servers-ignored). Ngoài các kênh, bộ lọc có thể bỏ qua vai trò và thành viên, trên mọi máy chủ.
+  - Màn hình thiết lập [hình phạt](/docs/beta/features/sanctions#config) gọn hơn: các tùy chọn của nó được gom vào “**Tùy chọn đồng bộ**” và “**Cài đặt hiển thị**”.
+  - Sửa lỗi:
+    - [Chống spam](/docs/beta/features/anti-spam): nhiều phần của cùng một trang chỉ được tính một lần là liên kết, và các kênh bị bỏ qua cũng được bỏ qua bởi tính năng phát hiện spam trên nhiều kênh.
+    - Các tệp `.txt` đính kèm nhật ký giữ nguyên dấu và emoji.
+    - [HoneyPot](/docs/beta/features/honeypot) và [ScamLens](/docs/beta/features/scam-images) không còn xử phạt hai lần cùng một tin nhắn.
+    - [Tin nhắn chào mừng](/docs/beta/features/onboarding#welcome-buttons) không còn bị lỗi khi một trong các emoji của nó đã bị xóa.
+    - Các lỗi của `/joinlock` rõ ràng hơn.
+- **Ngày 2 (02/12), cập nhật captcha**:
+  - Kết thúc captcha cổ điển: mọi bước xác minh đều đi qua [câu đố trong Activity](/docs/beta/features/captcha#activity), tức captcha tương tác. Các máy chủ vẫn dùng captcha cũ được tự động chuyển sang, vẫn giữ các thiết lập của mình, và nhận một tin nhắn giải thích trong nhật ký. Chi tiết có trong [bài viết của chúng tôi](/blog/3.7.0-interactive-captcha).
+  - [Nếu Activity không mở được](/docs/beta/features/captcha#fallback), thành viên có thể xác minh trong trình duyệt của mình, trên một trang đi qua proxy của Discord.
+  - Thiết lập mới về [sự đồng ý của Activity](/docs/beta/features/captcha#consent): tắt, yêu cầu với thành viên EEA hoặc với mọi người.
+  - Các [cảnh báo của màn hình Captcha](/docs/beta/features/captcha#alerts) về quyền của vai trò **@Chưa xác minh** và các kênh mà vai trò này thấy có thể được đánh dấu là OK.
+  - Các lần đuổi được lên lịch bởi [thời gian chờ trước khi đuổi](/docs/beta/features/captcha#timeout) không còn bị mất khi bot khởi động lại.
+  - [Chống spam](/docs/beta/features/anti-spam) dễ dãi hơn với các GIF được gửi từ Discord.
+  - Phần lớn các lệnh cũ chuyển từ embed sang thành phần V2 của Discord.
+- **Ngày 3 (03/12)**:
+  - [Automod](/docs/beta/features/automod), bộ lọc Máy chủ khác: [danh sách máy chủ](/docs/beta/features/automod#servers-lists) có màn hình riêng, với thêm 25 chỗ mỗi danh sách với **Premium** (50 thay vì 25).
+  - [Công tắc của danh sách](/docs/beta/features/automod#servers-switches) mới: cho phép mọi **máy chủ đã xác minh** bởi Discord và các **máy chủ trên 10 000 thành viên**, từ chối các **máy chủ 18+** và các **máy chủ dưới 1 000 thành viên**. Hai ngưỡng thành viên có thể tùy chỉnh với **Premium**.
+  - [ScamLens](/docs/beta/features/scam-images): mỗi danh sách của danh mục hình ảnh có [hình phạt riêng](/docs/beta/features/scam-images#list-sanction) (**Premium**).
+  - AutoMod của Discord: lý do của [hình phạt](/docs/beta/features/sanctions#working) nêu tên quy tắc đã kích hoạt và trích đoạn bị chặn. Một tin nhắn đã bị Discord chặn không còn bị xóa lần thứ hai, và các bộ lọc của chúng tôi chỉ xử phạt nó nếu hình phạt của chúng nặng hơn.
+  - Lối tắt trong `/settings`: “**Tạo một cái cho tôi**” có mặt trên thêm các bộ chọn kênh và vai trò khác, và một vai trò bị từ chối vì quyền nhạy cảm có thể được sửa chỉ với một cú nhấp bằng “**Gỡ các quyền này**”.
+  - Một nút “**Thử captcha**” ở đầu màn hình Captcha mở [Activity ở chế độ thử](/docs/beta/features/captcha#test-mode).
+- **Ngày 4 (04/12), làm mới tin nhắn chào mừng**:
+  - Cửa sổ mới [Giao diện](/docs/beta/features/onboarding#welcome-look): tin nhắn dạng embed hoặc theo bố cục mới của Discord, và nền của thẻ chào mừng (màu chuyển sắc RaidProtect, trơn sáng hoặc tối, hoặc một màu bạn chọn với **Premium**).
+  - [Nhiều văn bản chào mừng](/docs/beta/features/onboarding#welcome-text), chọn ngẫu nhiên cho mỗi người mới vào: 2, hoặc 4 với **Premium**.
+  - Biến mới `{user.created}`: ngày tạo tài khoản của người mới vào.
+  - [Nút từ hướng dẫn máy chủ](/docs/beta/features/onboarding#welcome-buttons): các hành động của Server Guide của bạn trở thành nút chỉ với một cú nhấp.
+  - Văn bản là tùy chọn: thẻ có thể được gửi một mình.
+  - Việc nhắc đến thành viên được chỉnh trong cửa sổ mới [Tùy chọn](/docs/beta/features/onboarding#welcome-mention).
+- **Ngày 5 (05/12), captcha**:
+  - [Captcha trong Discord](/docs/beta/features/captcha#keypad) mới, không cần Activity: thành viên nhập mã của một hình ảnh trên một bàn phím xáo trộn.
+  - Thử thách mới trong [Activity](/docs/beta/features/captcha#activity): nối các điểm theo thứ tự, không nhấc ngón tay.
+  - Captcha chống chịu các cuộc tấn công tốt hơn, và nhật ký của một lần thành công cho biết thử thách đã vượt qua và thời gian đã dùng.
+  - Tin nhắn của captcha được tự động đăng lại nếu nó đã bị xóa.
+  - Sửa lỗi: @everyone không còn được cấp như một [vai trò tự động](/docs/beta/features/onboarding#autorole), cho người mới vào cũng như cho bot (Discord từ chối nó với một lỗi ở mỗi lượt vào).
+- **Ngày 6 (06/12), thông tin chi tiết**:
+  - Lệnh mới [`/roleinfo`](/docs/beta/features/utilities#roleinfo): mọi thông tin về một vai trò, bao gồm cả các quyền nguy hiểm mà nó nhận được trong phần ghi đè quyền của các kênh. Người kiểm duyệt còn thấy các thiết lập của RaidProtect sử dụng nó, và một cảnh báo nếu nó cao hơn RaidProtect hoặc ai cũng có thể nhắc đến.
+  - Lệnh mới [`/channel info`](/docs/beta/features/utilities#channel-info): ai thấy một kênh, ghi đè quyền của từng vai trò (quyền nguy hiểm được in đậm), một cảnh báo nếu @everyone có một quyền nguy hiểm trong đó, và các mô-đun RaidProtect sử dụng kênh.
+  - Lệnh mới [`/emojis info`](/docs/beta/features/utilities#emojis-info): một emoji của máy chủ, của máy chủ khác hoặc mặc định, kèm người đã thêm nó, các vai trò được dành riêng và các ô emoji còn lại của máy chủ.
+  - Lệnh mới [`/emojis roles`](/docs/beta/features/utilities#emojis-roles): chọn các vai trò được dùng một emoji, hoặc mọi vai trò trừ một vài vai trò.
+- **Ngày 7 (07/12), lời mời**:
+  - Lệnh mới [`/invites`](/docs/beta/features/invites): các lời mời của máy chủ so với giới hạn 1 000 của Discord, kèm tỷ lệ lời mời hết hạn hoặc đã được dùng, 3 lời mời được dùng nhiều nhất và 3 người tạo nhiều nhất, xếp theo số người được mời hoặc theo số lời mời đã tạo.
+  - Một [biểu đồ](/docs/beta/features/invites#chart) các lời mời được tạo trong 15 ngày gần nhất, kể cả các lời mời đã bị xóa.
+  - [Tạo lời mời nâng cao](/docs/beta/features/invites#create): thời hạn và số lượt dùng chọn sẵn hoặc tùy chỉnh, tư cách thành viên tạm thời, vai trò cấp khi vào, và lời mời dành riêng cho một danh sách người dùng (ID hoặc tệp).
+  - Một lời mời không bao giờ cấp một vai trò có quyền nhạy cảm (quản trị viên, quản lý, kiểm duyệt…).
+  - [ScamLens](/docs/beta/features/scam-images#working) cũng phân tích các hình ảnh được thêm vào một tin nhắn khi chỉnh sửa nó.
+  - Sửa lỗi: [chống spam](/docs/beta/features/anti-spam) tính tối đa 2 liên kết mỗi tin nhắn, và một tin nhắn có nhiều liên kết không còn tự mình kích hoạt ngưỡng liên kết.
+
 ## 3.8.0 Logging Update <span className="badge-experiment">Thử nghiệm</span> {#3-8-0}
 
 :::info Thử nghiệm
@@ -24,7 +78,7 @@ Logging Update đang thử nghiệm: trong khi chờ phát hành ở phiên bả
 - Ô mới “**Tin nhắn trên máy chủ**” trong [báo cáo](./features/reports.md): luồng của báo cáo hiển thị lại các tin nhắn gần nhất của kênh, kể cả tin nhắn đã bị xóa.
 - Dành riêng cho **Premium**: định dạng Gọn, nhật ký thoại (kể cả sân khấu), biểu cảm và thành viên quan tâm đến một sự kiện, sao chép tệp đính kèm của tin nhắn bị xóa, [6 giờ tin nhắn trong bộ nhớ](./features/logs.md#cache) thay vì 15 phút và tối đa 15 kênh nhật ký thay vì 3.
 
-## 3.7.0 Identity Update <span className="badge-experiment">Thử nghiệm</span> {#3-7-0}
+## Identity Update <span className="badge-experiment">Thử nghiệm</span> {#identity-update}
 
 :::info Thử nghiệm
 Identity Update đang thử nghiệm: trong khi chờ phát hành ở phiên bản 3.7.0, nó ở dạng bản beta công khai cho các máy chủ [Premium](/vi/premium). Nội dung của nó vẫn có thể thay đổi.

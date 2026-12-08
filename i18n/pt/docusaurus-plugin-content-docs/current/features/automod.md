@@ -52,7 +52,7 @@ Seu próprio servidor sempre passa, por qualquer um dos seus convites, e sua equ
 
 #### Convites de amizade e de grupo <span className="badge-premium">Premium</span> {#servers-private}
 
-Um convite de amizade ou de grupo privado não leva a nenhum servidor. No modo “**Convite**” (assim que não estiver em “**Desativado**”), o seletor “**Convites de amizade e de grupo**” define o destino deles à parte:
+Um convite de amizade ou de grupo privado não leva a nenhum servidor. Na parte de baixo da tela das [listas](#servers-lists), o seletor “**Convites de amizade e de grupo**” define o destino deles à parte, assim que o modo “**Convite**” não estiver em “**Desativado**”:
 
 - “**Seguir a lista**” *(padrão)*: eles passam com a lista de bloqueio e são excluídos com a lista de permissão.
 - “**Sempre permitidos**”: aceitos, qualquer que seja a lista.
@@ -70,33 +70,46 @@ Cada mensagem recusada é excluída. Em “**Sanção das mensagens apagadas**�
 
 A sanção se aplica no máximo uma vez por minuto e por membro: um membro que cola vários convites em sequência é sancionado apenas uma vez.
 
-### Canais ignorados {#servers-ignored}
+Se o [AutoMod do Discord](./anti-spam.mdx#automod) já bloqueou a mensagem, não há nada a excluir: só aplicamos a nossa sanção se ela for mais pesada que a do Discord.
 
-Em “**Canais e categorias ignorados**”, escolha até 25 canais ou categorias onde o filtro deixa tudo passar, por exemplo o seu canal de parcerias. Nenhuma mensagem desses canais, dos seus tópicos nem dos canais dessas categorias é excluída ou sancionada. Os canais de anúncios e os fóruns também podem ser escolhidos.
+### Exceções {#servers-ignored}
 
-O controle da **tag de servidor** exibida continua ativo em todo lugar: ele visa o membro, não o canal onde ele escreve.
+A tela “**Exceções**” reúne o que o filtro sempre deixa passar, no máximo 25 em cada seletor:
 
-:::info Identity Update (3.7.0)
-No beta, os canais ignorados passam para uma tela “**Exceções**”, que adiciona **cargos ignorados** e **membros ignorados** (25 no máximo cada). Uma mensagem de um membro ignorado, ou que tem um cargo ignorado, não é excluída nem sancionada. Prático para um membro da sua equipe que publica os convites dos seus parceiros sem ter a permissão Gerenciar mensagens.
-:::
+- “**Canais e categorias ignorados**”: por exemplo o seu canal de parcerias. Nenhuma mensagem desses canais, dos seus tópicos nem dos canais dessas categorias é excluída ou sancionada. Os canais de anúncios e os fóruns também podem ser escolhidos.
+- “**Cargos ignorados**”: nenhuma mensagem de um membro que tenha um desses cargos é excluída ou sancionada.
+- “**Membros ignorados**”: nenhuma mensagem desses membros é excluída ou sancionada. Prático para um membro da sua equipe que publica os convites dos seus parceiros sem ter a permissão Gerenciar mensagens.
+
+O controle da **tag de servidor** exibida continua ativo nos canais ignorados: ele visa o membro, não o canal onde ele escreve.
 
 ### Listas de servidores {#servers-lists}
 
-Cada lista tem seu seletor, “**Lista de bloqueio**” e “**Lista de permissão**”, com o número de servidores que ela contém. Acima de 25 servidores, um segundo seletor “**a continuação**” mostra os seguintes.
+As listas têm a sua própria tela: na tela do filtro, clique em “**Configurar**” ao lado de “**Listas**”. Ela reúne, de cima para baixo, a lista de bloqueio e os seus dois interruptores, a lista de permissão e os seus dois interruptores, e depois os [convites de amizade e de grupo](#servers-private).
 
-1. No seletor da lista, escolha “**Adicionar**”.
+Cada lista tem seu seletor, “**Lista de bloqueio**” e “**Lista de permissão**”, com o número de servidores que ela contém. Um segundo seletor mostra a continuação da lista acima de 25 servidores.
+
+1. No seletor da lista, escolha “**Adicionar servidores**”.
 2. Cole um ou mais convites ainda válidos (por ex. `discord.gg/exemplo`), separados por vírgulas, espaços ou quebras de linha: o nome e o ID de cada servidor são lidos. Um ID sozinho não é aceito. Um convite inválido ou expirado é sinalizado sem bloquear os outros.
 
 Um servidor já presente simplesmente muda de lista. Para remover servidores, selecione-os no seletor da lista deles.
 
-**Limites:** 25 servidores por lista, 50 por lista com o [Premium](/pt/premium). Uma lista cheia sem Premium o oferece; um servidor que volta ao plano gratuito mantém suas entradas.
+**Limites:** 25 servidores por lista, 50 por lista com o [Premium](/pt/premium). Sem Premium, o segundo seletor fica desabilitado e anuncia as 25 vagas a mais; um servidor que volta ao plano gratuito mantém suas entradas.
 
-#### Servidores oficiais e servidores 18+ {#servers-switches}
+#### Interruptores das listas {#servers-switches}
 
-Dois interruptores gratuitos complementam as listas:
+Quatro interruptores complementam as listas sem ocupar espaço nelas. Cada um funciona como uma entrada da sua lista: “**Incluir**” o adiciona, “**Remover**” o retira. Abaixo da lista de bloqueio:
 
-- “**Servidores oficiais do Discord**”: autoriza o Discord Town Hall e o Discord Developers, sem ocupar espaço na lista de permissão, para cada comportamento definido em lista de permissão. Sem efeito para um comportamento em lista de bloqueio ou desativado.
-- “**Convites para servidores 18+**”: recusa os convites para um servidor que o Discord marca como 18+, quando “**Convite**” está em lista de bloqueio. As mensagens encaminhadas, os links de canal e as tags só trazem o ID do servidor: não são afetados. A lista de permissão, o seu servidor e os do RaidProtect sempre passam.
+- “**Servidores 18+**”: recusa os convites para um servidor que o Discord marca como 18+.
+- “**Servidores com menos de 1.000 membros**”: recusa os convites para os servidores pequenos.
+
+Abaixo da lista de permissão:
+
+- “**Servidores verificados**”: aceita os convites para um servidor verificado pelo Discord (marcas, editoras, criadores) e os servidores oficiais do Discord, como o Discord Town Hall e o Discord Developers.
+- “**Servidores com mais de 10.000 membros**”: aceita os convites para os servidores grandes.
+
+Os interruptores da lista de bloqueio só servem se “**Convite**” estiver em lista de bloqueio, e os da lista de permissão só se ele estiver em lista de permissão (os servidores verificados também valem para os outros comportamentos definidos em lista de permissão). Um interruptor sem efeito indica isso abaixo do nome. As mensagens encaminhadas, os links de canal e as tags só trazem o ID do servidor: os limites de membros e o 18+ não se aplicam a eles. O seu servidor e os do RaidProtect sempre passam.
+
+Com o [Premium](/pt/premium), os dois limites de membros podem ser personalizados: o botão “**Configurar**” substitui “**Incluir**” e abre uma janela onde você marca o interruptor e digita o número de membros (até 1.000.000). Se deixado vazio, o limite volta ao valor padrão, 1.000 para os servidores pequenos e 10.000 para os grandes.
 
 :::tip
 Para permitir apenas os convites dos seus parceiros, defina “**Convite**” como “**Lista de permissão**” e adicione seus parceiros à lista de permissão. Uma lista de permissão vazia recusa todos os convites para outros servidores.

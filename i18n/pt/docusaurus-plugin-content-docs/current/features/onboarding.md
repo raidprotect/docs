@@ -38,9 +38,11 @@ O canal de boas-vindas não pode ser o do captcha, do jail, do HoneyPot ou do DI
 2. Abra a aba “**Chegadas**”.
 3. Clique em “**Configurar**” ao lado de “**Mensagem de boas-vindas**”.
 4. Em “**Conteúdo da mensagem**”, clique em “**Texto**”.
-5. Escreva a sua mensagem (no máximo 1.200 caracteres) e confirme. Deixe o campo vazio para enviar apenas o cartão: a mensagem é então enviada sem texto, e o cartão e os [botões](#welcome-buttons) aparecem sozinhos, sem a barra de cor.
+5. Escreva a sua mensagem em “**Mensagem 1**” (no máximo 400 caracteres por mensagem) e confirme. Deixe todos os campos vazios para enviar apenas o cartão: a mensagem é então enviada sem texto, e o cartão e os [botões](#welcome-buttons) aparecem sozinhos, sem a barra de cor.
 
 <SettingsModal name="welcomeText" />
+
+**Várias mensagens sorteadas:** preencha também “**Mensagem 2**” para variar as boas-vindas. Cada chegada recebe uma das mensagens preenchidas, sorteada aleatoriamente, e a prévia da tela mostra a primeira. Você tem 2 mensagens na versão gratuita, 4 com o [Premium](/pt/premium) (“**Mensagem 3 (Premium)**” e “**Mensagem 4 (Premium)**”).
 
 Enquanto você nunca tiver definido um texto, a mensagem usa o padrão, “Bem-vindo(a) `{user.mention}` ao **`{server.name}`**! 🎉”, no idioma do servidor. Você pode usar estas variáveis:
 
@@ -50,13 +52,35 @@ Enquanto você nunca tiver definido um texto, a mensagem usa o padrão, “Bem-v
 | `{user.name}` | Seu nome de usuário |
 | `{user.displayname}` | Seu nome de exibição |
 | `{user.id}` | Seu [ID](../guides/id.mdx) |
+| `{user.created}` | A data de criação da conta, em tempo relativo (por exemplo “há 3 anos”) |
 | `{server.name}` | O nome do servidor |
 | `{server.member_count}` | O número de membros do servidor |
 | `{server.id}` | O ID do servidor |
 
-### Mencionar o membro {#welcome-mention}
+:::tip
+`{user.created}` ajuda a sua equipe a identificar num relance uma conta criada no mesmo dia, por exemplo: “Bem-vindo(a) `{user.mention}`, conta criada `{user.created}`.”
+:::
 
-A opção “**Mencionar membro**”, ativada por padrão, notifica o novo membro quando sua mensagem de boas-vindas é postada. Ela menciona apenas os recém-chegados, nunca @everyone nem os cargos.
+### Aparência {#welcome-look}
+
+O botão “**Aparência**”, em “**Conteúdo da mensagem**”, abre uma janela com duas configurações:
+
+<SettingsModal name="welcomeLook" />
+
+| Configuração | Opções |
+|---|---|
+| “**Formato da mensagem**” | “**Embed**” *(padrão)*: o formato clássico, o texto e o cartão em um embed. “**Componentes V2**”: o texto, o cartão e os botões em um único bloco, com o novo layout do Discord. |
+| “**Fundo do cartão**” | “**RaidProtect**” *(padrão)*: o degradê RaidProtect. “**Liso claro**” ou “**Liso escuro**”: um fundo liso, sem degradê. “**Cor personalizada**” (**Premium**): a cor de sua escolha, digitada em hexadecimal em “**Cor do fundo (premium)**” (por exemplo `#5865F2`). |
+
+Sem Premium, uma cor personalizada não é salva, mas as suas outras escolhas são.
+
+### Opções {#welcome-mention}
+
+A linha “**Opções**” resume as opções da mensagem. Clique em “**Ajustar**” para alterá-las em uma janela:
+
+<SettingsModal name="welcomeOptions" />
+
+- “**Mencionar membro**”, marcada por padrão: a menção notifica o novo membro quando a mensagem de boas-vindas dele é postada. Ela menciona apenas os recém-chegados, nunca @everyone nem os cargos.
 
 ### Botões {#welcome-buttons}
 
@@ -154,7 +178,7 @@ A conta recebe uma mensagem privada com a data em que terá acesso ao servidor. 
 
 :::info
 - “**Quarentena até a idade exigida**” exige um cargo Jail, configurado na aba “**Moderação**” > “**Sanções**”. Sem ele, o RaidProtect propõe que você o configure ou recorra a “**Banir até a idade exigida**”: a conta sai do servidor e seu banimento é removido automaticamente na data certa.
-- “**Reter na entrada**” exige um captcha ativo no modo **Painel (Interativo)**.
+- “**Reter na entrada**” exige um [captcha](./captcha.md) ativo.
 :::
 
 ### 🎫 Bypass da idade mínima {#bypass-minage}
@@ -171,7 +195,7 @@ Quando o membro é admitido: assim que ele chega, se o captcha não se aplica, c
 
 ### É possível remover o cartão de boas-vindas?
 
-Não, o cartão de boas-vindas é anexado a cada mensagem de boas-vindas. Com o Premium, você pode mudar sua cor.
+Não, o cartão de boas-vindas é anexado a cada mensagem de boas-vindas. Por outro lado, você pode mudar o fundo dele na [Aparência](#welcome-look): o degradê RaidProtect, um fundo liso claro ou escuro, ou uma cor de sua escolha com o Premium.
 
 ### Quantos cargos automáticos é possível dar?
 

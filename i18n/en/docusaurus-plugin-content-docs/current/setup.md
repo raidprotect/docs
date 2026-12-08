@@ -42,7 +42,7 @@ On confirmation, RaidProtect:
 
 - creates the `#raidprotect-logs` channel if it does not exist, visible to administrators and to the person who added the bot;
 - removes dangerous permissions from `@everyone` (Administrator, Ban, Kick, Manage Server, Channels, Roles, Messages, Webhooks and Threads, Mention @everyone, Timeout Members);
-- enables each chosen module with its default values: `?` prefix, Auto RaidMode at 10 members in 10 seconds, captcha in Panel mode with the `#verification` channel and the `@Unverified` role, minimum age of 6 hours, anti-spam and reports enabled, `@Tag` role, DM Lock, the [HoneyPot](./features/honeypot.md) trap channel.
+- enables each chosen module with its default values: `?` prefix, Auto RaidMode at 10 members in 10 seconds, captcha with the `#verification` channel and the `@Unverified` role, minimum age of 6 hours, anti-spam and reports enabled, `@Tag` role, DM Lock, the [HoneyPot](./features/honeypot.md) trap channel.
 
 :::tip Disabling a module
 Unchecking a module in `/setup` does not disable it. To turn off a feature, go through [`/settings`](#settings).
@@ -76,11 +76,11 @@ Settings are organized into five tabs:
 - **Moderation**: [sanctions](./features/sanctions.mdx), [alt accounts](./features/alt-accounts.md)\*, logs, [reports](./features/reports.md) and [transparency](./features/transparency.md).
 - **Utilities**: [tag role](./features/tag-role.md), [channel lock](./features/channel-lock.md), [on-duty role](./features/moderation.mdx#onduty) and message caching.
 
-\* New in version 3.7.0 (Identity Update), already available in beta.
+\* Part of the Identity Update, in experimentation and already available in beta.
 
 Each row shows the setting's current value and a button: "**Configure**" opens a dedicated screen, "**Edit**" opens an input window. Every change applies immediately.
 
-`/settings` opens even if RaidProtect lacks the **Manage Channels** or **Manage Roles** permissions. Each action that needs them ("**Create one for me**", enabling the captcha or choosing its channel, the captcha display mode, the HoneyPot, jail and reports channels) then refuses, naming the missing permissions. On the captcha screen, the channel selector and the "**Create**" and "**Enable**" buttons are greyed out until RaidProtect has **Kick Members** and **Manage Roles**.
+`/settings` opens even if RaidProtect lacks the **Manage Channels** or **Manage Roles** permissions. Each action that needs them ("**Create one for me**", enabling the captcha or choosing its channel, the HoneyPot, jail and reports channels) then refuses, naming the missing permissions. On the captcha screen, the channel selector and the "**Create**" and "**Enable**" buttons are greyed out until RaidProtect has **Kick Members** and **Manage Roles**.
 
 After an update, a **New** badge flags for two weeks the settings that have just arrived, as well as their tab until you have opened it.
 

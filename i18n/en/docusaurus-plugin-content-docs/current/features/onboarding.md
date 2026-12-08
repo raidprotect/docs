@@ -38,9 +38,11 @@ The welcome channel cannot be the captcha, jail, HoneyPot or DISCON channel. If 
 2. Open the "**Arrivals**" tab.
 3. Click "**Configure**" next to "**Welcome message**".
 4. In "**Message content**", click "**Text**".
-5. Write your message (1,200 characters maximum), then confirm. Leave the field empty to send only the card: the message is then sent without text, and the card and the [buttons](#welcome-buttons) are shown alone, without the color bar.
+5. Write your message in "**Message 1**" (400 characters at most per message), then confirm. Leave all the fields empty to send only the card: the message is then sent without text, and the card and the [buttons](#welcome-buttons) are shown alone, without the color bar.
 
 <SettingsModal name="welcomeText" />
+
+**Several messages picked at random:** also fill in "**Message 2**" to vary the welcome. Each newcomer receives one of the filled-in messages, picked at random, and the screen's preview shows the first one. You have 2 messages in the free version, 4 with [Premium](/en/premium) ("**Message 3 (Premium)**" and "**Message 4 (Premium)**").
 
 Until you have set a text, the message uses the default one, "Welcome `{user.mention}` to **`{server.name}`**! 🎉", in the server's language. You can use these variables:
 
@@ -50,13 +52,35 @@ Until you have set a text, the message uses the default one, "Welcome `{user.men
 | `{user.name}` | Their username |
 | `{user.displayname}` | Their display name |
 | `{user.id}` | Their [ID](../guides/id.mdx) |
+| `{user.created}` | Their account's creation date, in relative form (for example "3 years ago") |
 | `{server.name}` | The server's name |
 | `{server.member_count}` | The server's member count |
 | `{server.id}` | The server's ID |
 
-### Mention member {#welcome-mention}
+:::tip
+`{user.created}` helps your team spot at a glance an account created the same day, for example: "Welcome `{user.mention}`, account created `{user.created}`."
+:::
 
-The "**Mention member**" option, enabled by default, notifies the new member when their welcome message is posted. It only mentions newcomers, never @everyone or roles.
+### Appearance {#welcome-look}
+
+The "**Appearance**" button, in "**Message content**", opens a window with two settings:
+
+<SettingsModal name="welcomeLook" />
+
+| Setting | Choices |
+|---|---|
+| "**Message format**" | "**Embed**" *(default)*: the classic format, the text and the card in an embed. "**Components V2**": the text, the card and the buttons in a single block, with Discord's new layout. |
+| "**Card background**" | "**RaidProtect**" *(default)*: the RaidProtect gradient. "**Solid light**" or "**Solid dark**": a solid background, without a gradient. "**Custom color**" (**Premium**): the color of your choice, entered in hexadecimal in "**Background color (premium)**" (for example `#5865F2`). |
+
+Without Premium, a custom color is not saved, but your other choices are.
+
+### Options {#welcome-mention}
+
+The "**Options**" row sums up the message's options. Click "**Configure**" to change them in a window:
+
+<SettingsModal name="welcomeOptions" />
+
+- "**Mention member**", checked by default: its mention notifies the newcomer when their welcome message is posted. It only mentions newcomers, never @everyone or roles.
 
 ### Buttons {#welcome-buttons}
 
@@ -154,7 +178,7 @@ The account receives a private message with the date on which it will have acces
 
 :::info
 - "**Quarantine until the required age**" requires a Jail Role, configured in the "**Moderation**" tab > "**Sanctions**". Without it, RaidProtect offers to configure it or to fall back to "**Ban until the required age**": the account leaves the server and its ban is lifted automatically on the right date.
-- "**Hold at the gate**" requires an active captcha in **Panel (Interactive)** mode.
+- "**Hold at the gate**" requires an active [captcha](./captcha.md).
 :::
 
 ### 🎫 Minimum age bypass {#bypass-minage}
@@ -171,7 +195,7 @@ When the member is admitted: as soon as they arrive if the captcha does not appl
 
 ### Can the welcome card be removed?
 
-No, the welcome card is attached to every welcome message. With Premium, you can change its color.
+No, the welcome card is attached to every welcome message. You can however change its background in the [Appearance](#welcome-look): the RaidProtect gradient, a solid light or dark background, or a color of your choice with Premium.
 
 ### How many auto roles can be given?
 

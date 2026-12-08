@@ -77,7 +77,7 @@ RaidProtect 的全部命令，按类别分组。点击命令名称即可查看�
 | [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | 修改现有处罚的原因或时长。 |
 | [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | 从记录中删除一条处罚。 |
 | [`/my-sanctions`](./features/utilities.mdx#my-sanctions) | `/my-sanctions` | 让成员查看自己的处罚。 |
-| [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | 关联同一个人的多个账号，使其共享处罚（3.7.0 的新功能，已在测试版中提供）。 |
+| [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | 关联同一个人的多个账号，使其共享处罚（Identity Update，处于实验阶段，已在测试版中提供）。 |
 
 ## 反突袭 {#antiraid}
 
@@ -113,6 +113,11 @@ RaidProtect 的全部命令，按类别分组。点击命令名称即可查看�
 | [`/serverinfo`](./features/utilities.mdx#serverinfo) | `/serverinfo` | 显示服务器的信息。 |
 | [`/discord-sanctions`](./features/utilities.mdx#discord-sanctions) | `/discord-sanctions [@user]` | 显示用户的 Discord 处罚（DSA）；不指定用户时显示全局统计。 |
 | [`/inviteinfo`](./features/utilities.mdx#inviteinfo) | `/inviteinfo (invite)` | 显示 Discord 邀请的信息（代码或链接）。 |
+| [`/invites`](./features/invites.md) | `/invites` | 显示服务器邀请相对于 1,000 个上限的统计数据，并创建高级邀请。 |
+| [`/roleinfo`](./features/utilities.mdx#roleinfo) | `/roleinfo (@&role)` | 显示角色的信息卡：危险权限、频道覆盖、使用该角色的设置。 |
+| [`/channel info`](./features/utilities.mdx#channel-info) | `/channel info [#channel]` | 显示频道的信息卡：访问权限、角色覆盖、使用该频道的设置。 |
+| [`/emojis info`](./features/utilities.mdx#emojis-info) | `/emojis info (emoji)` | 显示表情的信息卡：创建者、允许使用的角色、在服务器中的使用位置。 |
+| [`/emojis roles`](./features/utilities.mdx#emojis-roles) | `/emojis roles (emoji)` | 选择可以使用某个服务器表情的角色。 |
 | [`/prune`](./features/utilities.mdx#prune) | `/prune [duration]` | 通过交互式菜单清理不活跃成员。 |
 | [`/channel duplicate`](./features/utilities.mdx#channel-duplicate) | `/channel duplicate (#channel)` | 复制频道及其设置和权限。 |
 | [`/channel clear`](./features/utilities.mdx#channel-clear) | `/channel clear (#channel)` | 删除并按原样重新创建频道。 |

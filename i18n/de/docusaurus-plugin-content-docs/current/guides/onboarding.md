@@ -36,8 +36,6 @@ RaidProtect setzt die Berechtigungen des Kanals `#verifizierung` und der Rolle `
    - Überprüfen Sie, dass die Rolle `@Nicht verifiziert` die Berechtigung hat, den **Kanal zu sehen** und **den Nachrichtenverlauf zu lesen**.
    - `@Nicht verifiziert` darf **keine** Nachrichten senden können: Die Verifizierung läuft über die Schaltfläche „**Verifizieren**“.
 
-{/* ![Screenshot Überprüfung der Kanalberechtigungen](../assets/rp-verification-channel-permissions.webp) : zeigt „Nachrichten senden“ als erlaubt, gilt nur im Challenge-Modus */}
-
 ## 3️⃣ Onboarding-Kategorie überprüfen {#default-category}
 
 Wenn Sie lieber von Hand korrigieren:

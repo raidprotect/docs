@@ -5677,7 +5677,7 @@
     "description": "Mockup /settings V2"
   },
   "mockup.v2.welcome.textDoc": {
-    "message": "Kullanılabilir değişkenler: `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{server.name}` · `{server.member_count}` · `{server.id}`\nVarsayılan mesaja dönmek için alanı boş bırakın.",
+    "message": "Kullanılabilir değişkenler: `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{user.created}` (hesabın oluşturulma zamanı, örn. “3 yıl önce”) · `{server.name}` · `{server.member_count}` · `{server.id}`\nVarsayılan mesaja dönmek için alanı boş bırakın.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.minage.jailDoc": {
@@ -8247,5 +8247,153 @@
   },
   "mockup.captcha.cardMember": {
     "message": "1.234. üye"
+  },
+  "learn.captcha-discord.s5.i6": {
+    "message": "Activity açılmazsa üye tarayıcısında doğrulama yapabilir: sayfa da Discord'un proxy'si üzerinden geçer ve IP adresini toplamaz.",
+    "description": "li"
+  },
+  "mockup.v2.files.desc": {
+    "message": "Dosya uzantılarını engelleyin ya da yalnızca bazılarına izin verin; tüm sunucuda veya kanal bazında. Ekibiniz asla hedef alınmaz."
+  },
+  "mockup.v2.files.channels.hint": {
+    "message": "Bir kategori kuralı tüm kanalları için geçerlidir. Bir kuralın adlandırdığı uzantıda en kesin kural uygulanır: önce kanal, sonra kategori, sonra sunucu."
+  },
+  "mockup.v2.files.channels.premiumRequired": {
+    "message": "Premium olmadan yalnızca tek bir kanal kuralı uygulanır ve kategoriler kullanılamaz; premium ile en fazla {max} kural."
+  },
+  "mockup.v2.files.server.docs": {
+    "message": "Grupları işaretleyin, virgülle ayrılmış uzantılar yazın (`exe, msi`) ya da ikisini birden yapın. Nokta isteğe bağlıdır."
+  },
+  "mockup.v2.antiraid.frozenDesc2": {
+    "message": "Gelenler captcha'nın ardında bekler ve dalgadan sonra çözer"
+  },
+  "mockup.v2.captcha.test": {
+    "message": "Captcha'yı test et"
+  },
+  "mockup.v2.captcha.state": {
+    "message": "Durum"
+  },
+  "mockup.v2.captcha.statePh": {
+    "message": "Captcha durumunu seç"
+  },
+  "mockup.v2.captcha.on": {
+    "message": "Etkin"
+  },
+  "mockup.v2.captcha.onDesc": {
+    "message": "Kanaldaki kalıcı bir düğme, bir Discord Activity içinde çözülecek bulmacayı açar"
+  },
+  "mockup.v2.captcha.keypad": {
+    "message": "Discord içinde tuş takımı (önerilmez)"
+  },
+  "mockup.v2.captcha.keypadDesc": {
+    "message": "Karışık bir tuş takımına yazılan görsel kod, Activity gerektirmez"
+  },
+  "mockup.v2.captcha.timeoutOffHint": {
+    "message": "Doğrulanmamış hesaplar sunucuda kalır ve üyelere DM gönderebilir. Bir süre belirleyin veya DM'leri /dmlock ile kapatın."
+  },
+  "mockup.v2.captcha.consent": {
+    "message": "Activity onayı"
+  },
+  "mockup.v2.captcha.consentHint": {
+    "message": "Bulmacadan önce gösterilen veri bilgilendirme adımı. Ülkesi bilinmeyen üye, Avrupa Ekonomik Alanı (AEA) üyesi sayılır."
+  },
+  "mockup.v2.captcha.consentPh": {
+    "message": "Onay adımını kimin göreceğini seçin"
+  },
+  "mockup.v2.captcha.consentOffDesc": {
+    "message": "Adım hiç kimseye gösterilmez"
+  },
+  "mockup.v2.captcha.consentEea": {
+    "message": "AEA üyeleri"
+  },
+  "mockup.v2.captcha.consentEeaDesc": {
+    "message": "AEA'daki ve ülkesi bilinmeyen üyelere gösterilir"
+  },
+  "mockup.v2.captcha.consentAll": {
+    "message": "Herkes"
+  },
+  "mockup.v2.captcha.consentAllDesc": {
+    "message": "Ülkesi ne olursa olsun tüm üyelere gösterilir"
+  },
+  "mockup.v2.welcome.look": {
+    "message": "Görünüm"
+  },
+  "mockup.v2.welcome.options": {
+    "message": "Seçenekler"
+  },
+  "mockup.v2.welcome.optionsBtn": {
+    "message": "Ayarla"
+  },
+  "mockup.v2.welcome.textRandom": {
+    "message": "Her yeni üye, doldurulmuş mesajlardan birini rastgele alır."
+  },
+  "mockup.v2.welcome.textN1": {
+    "message": "Mesaj 1"
+  },
+  "mockup.v2.welcome.textLimit": {
+    "message": "En fazla 400 karakter."
+  },
+  "mockup.v2.welcome.textN2": {
+    "message": "Mesaj 2"
+  },
+  "mockup.v2.welcome.textN3": {
+    "message": "Mesaj 3 (Premium)"
+  },
+  "mockup.v2.welcome.textN4": {
+    "message": "Mesaj 4 (Premium)"
+  },
+  "mockup.v2.welcome.lookFormat": {
+    "message": "Mesaj biçimi"
+  },
+  "mockup.v2.welcome.formatEmbed": {
+    "message": "Embed"
+  },
+  "mockup.v2.welcome.formatEmbedDesc": {
+    "message": "Klasik biçim: metin ve kart bir embed içinde."
+  },
+  "mockup.v2.welcome.formatV2": {
+    "message": "Bileşenler V2"
+  },
+  "mockup.v2.welcome.formatV2Desc": {
+    "message": "Metin, kart ve düğmeler tek bir blokta."
+  },
+  "mockup.v2.welcome.lookFormatHint": {
+    "message": "Her katılımda gönderilen mesajın biçimi."
+  },
+  "mockup.v2.welcome.lookBackground": {
+    "message": "Kart arka planı"
+  },
+  "mockup.v2.welcome.bgDefaultDesc": {
+    "message": "Varsayılan RaidProtect gradyanı."
+  },
+  "mockup.v2.welcome.bgLight": {
+    "message": "Düz açık"
+  },
+  "mockup.v2.welcome.bgLightDesc": {
+    "message": "Gradyansız, düz açık renkli arka plan."
+  },
+  "mockup.v2.welcome.bgDark": {
+    "message": "Düz koyu"
+  },
+  "mockup.v2.welcome.bgDarkDesc": {
+    "message": "Gradyansız, düz koyu renkli arka plan."
+  },
+  "mockup.v2.welcome.bgCustom": {
+    "message": "Özel renk"
+  },
+  "mockup.v2.welcome.bgCustomDesc": {
+    "message": "Premium ile istediğiniz renk."
+  },
+  "mockup.v2.welcome.lookBackgroundHint": {
+    "message": "Mesajla gönderilen karşılama görselinin arka planı."
+  },
+  "mockup.v2.welcome.bgHex": {
+    "message": "Arka plan rengi (premium)"
+  },
+  "mockup.v2.welcome.bgHexHint": {
+    "message": "Onaltılık kod, örneğin #5865F2. Doldurulursa “Özel renk” seçilir."
+  },
+  "mockup.v2.welcome.mentionDesc": {
+    "message": "Etiketleme, mesaj gönderildiğinde üyeye bildirim gönderir."
   }
 }

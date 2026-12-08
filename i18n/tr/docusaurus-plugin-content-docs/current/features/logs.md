@@ -6,7 +6,7 @@ description: "RaidProtect logları Discord sunucunuzda olan her şeyi takip eder
 **Sunucu logları**, sunucunuzda olanların kaydını tutar: kimin bir kanal oluşturduğu, bir rolü değiştirdiği, bir mesajı sildiği veya bir üyenin ses kanalıyla bağlantısını kestiği. Her log, yapanıyla başlar (“@modo #genel kanalını oluşturdu.”) ve bir değişikliğin öncesini ve sonrasını gösterir.
 
 :::info Deneme: Logging Update
-Sunucu logları, 3.8.0 sürümü için planlanan **Logging Update**'in bir parçasıdır. Çıkışına kadar deneme aşamasındadır ve [Premium](/tr/premium) sunucular için herkese açık betadır.
+Sunucu logları, **Logging Update**'in bir parçasıdır. Çıkışına kadar deneme aşamasındadır ve [Premium](/tr/premium) sunucular için herkese açık betadır.
 :::
 
 ## ⚙️ Logları yapılandırma {#config}
@@ -38,7 +38,7 @@ Her ailede iki liste bulunur:
 
 Düzenlenen bir mesaj öncesini ve sonrasını gösterir. Uzun bir mesajda yalnızca değişen satırlar görüntülenir.
 
-Bir eylemin yapanı bir **sebep** verdiğinde (Discord denetim kaydında görünür), bu sebep logda yer alır. Bir role bağlı logların, o rolün [`/roleinfo`](./utilities.mdx#roleinfo) kartını açan bir “**Rol**” düğmesi vardır.
+Bir eylemin yapanı bir **sebep** verdiğinde (Discord denetim kaydında görünür), bu sebep logda yer alır. Bir role bağlı logların, o rolün [`/roleinfo`](./utilities.mdx#roleinfo) kartını açan bir “**Rol**” düğmesi vardır; bir kanala veya bir alt başlığa bağlı olanların [`/channel info`](./utilities.mdx#channel-info) kartına giden bir “**Kanal**” düğmesi, bir emojiye bağlı olanların ise [`/emojis info`](./utilities.mdx#emojis-info) kartına giden bir “**Emoji**” düğmesi vardır.
 
 RaidProtect'in kendisinin sildiği mesajlar (anti-spam, HoneyPot, anti-scam, `/clear`) ilgili modülün loglarında kalır, tekrar edilmez.
 

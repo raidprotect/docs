@@ -16,7 +16,7 @@ ScamLens, **RaidProtect sunucunuza geldiği anda varsayılan olarak etkinleşir*
 
 ## ❓ Nasıl çalışır? {#working}
 
-ScamLens, gönderilen her görseli bilinen dolandırıcılıklarla karşılaştırır. Mesajların metninden hiçbir şey okunmaz.
+ScamLens, gönderilen her görseli bilinen dolandırıcılıklarla karşılaştırır; bir mesaj düzenlenerek eklenen görseller de buna dahildir: bunlar yeni bir mesajınkiler gibi analiz edilir. Mesajların metninden hiçbir şey okunmaz.
 
 Bulunan eşleşmeye göre:
 

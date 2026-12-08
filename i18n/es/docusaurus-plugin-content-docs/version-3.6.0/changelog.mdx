@@ -7,6 +7,60 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descubre la lista detallada de cambios realizados en RaidProtect.
 
+## 3.7 Calendario de Adviento (diciembre de 2026) {#3-7-0}
+
+Desde el 1 de diciembre, publicamos una novedad al día: es el calendario de Adviento de RaidProtect. Se reúnen aquí día a día, de las versiones 3.7.0 a 3.7.8, hasta la próxima gran actualización.
+
+- **Día 1 (01/12)**:
+  - [Automod](/docs/beta/features/automod), filtro Otros servidores: nueva pantalla [Excepciones](/docs/beta/features/automod#servers-ignored). Además de los canales, el filtro puede ignorar roles y miembros, en todos los servidores.
+  - La pantalla de ajuste de las [sanciones](/docs/beta/features/sanctions#config) es más compacta: sus opciones se agrupan en “**Opciones de sincronización**” y “**Ajustes de visibilidad**”.
+  - Corrección:
+    - [Anti-spam](/docs/beta/features/anti-spam): varias secciones de una misma página solo cuentan una vez como enlace, y los canales ignorados también lo son para la detección del spam en varios canales.
+    - Los archivos `.txt` adjuntos a los logs conservan sus acentos y sus emojis.
+    - El [HoneyPot](/docs/beta/features/honeypot) y [ScamLens](/docs/beta/features/scam-images) ya no sancionan dos veces el mismo mensaje.
+    - El [mensaje de bienvenida](/docs/beta/features/onboarding#welcome-buttons) ya no falla cuando se ha eliminado uno de sus emojis.
+    - Los errores de `/joinlock` son más claros.
+- **Día 2 (02/12), actualización del captcha**:
+  - Fin del captcha clásico: toda la verificación pasa por el [puzle en la Activity](/docs/beta/features/captcha#activity), el captcha interactivo. Los servidores que seguían con el antiguo captcha pasan a él automáticamente, conservando sus ajustes, y reciben un mensaje de explicación en sus logs. El detalle está en [nuestro artículo](/es/blog/3.7.0-interactive-captcha).
+  - [Si la Activity no se abre](/docs/beta/features/captcha#fallback), el miembro puede verificarse en su navegador, en una página que pasa por el proxy de Discord.
+  - Nuevo ajuste del [consentimiento de la Activity](/docs/beta/features/captcha#consent): desactivado, pedido a los miembros del EEE o a todo el mundo.
+  - Las [alertas de la pantalla Captcha](/docs/beta/features/captcha#alerts) sobre los permisos del rol **@No verificado** y los canales que ve pueden marcarse como OK.
+  - Las expulsiones previstas por el [plazo antes de la expulsión](/docs/beta/features/captcha#timeout) ya no se pierden cuando el bot se reinicia.
+  - El [anti-spam](/docs/beta/features/anti-spam) es más tolerante con los GIF enviados desde Discord.
+  - La mayoría de los comandos antiguos pasan de los embeds a los componentes V2 de Discord.
+- **Día 3 (03/12)**:
+  - [Automod](/docs/beta/features/automod), filtro Otros servidores: las [listas de servidores](/docs/beta/features/automod#servers-lists) tienen su propia pantalla, con 25 plazas más por lista con **Premium** (50 en lugar de 25).
+  - Nuevos [interruptores de las listas](/docs/beta/features/automod#servers-switches): permitir todos los **servidores verificados** por Discord y los **servidores de más de 10.000 miembros**, rechazar los **servidores +18** y los **servidores de menos de 1000 miembros**. Los dos umbrales de miembros se personalizan con **Premium**.
+  - [ScamLens](/docs/beta/features/scam-images): cada lista del catálogo de imágenes tiene [su propia sanción](/docs/beta/features/scam-images#list-sanction) (**Premium**).
+  - AutoMod de Discord: el motivo de las [sanciones](/docs/beta/features/sanctions#working) nombra la regla activada y cita el fragmento bloqueado. Un mensaje ya bloqueado por Discord ya no se elimina una segunda vez, y nuestros filtros solo lo sancionan si su sanción es más dura.
+  - Atajos en `/settings`: “**Crear uno para mí**” llega a otros selectores de canal y de rol, y un rol rechazado por sus permisos sensibles se corrige con un clic con “**Quitar estos permisos**”.
+  - Un botón “**Probar el captcha**” en la parte superior de la pantalla Captcha abre la [Activity en modo de prueba](/docs/beta/features/captcha#test-mode).
+- **Día 4 (04/12), renovación del mensaje de bienvenida**:
+  - Nueva ventana [Apariencia](/docs/beta/features/onboarding#welcome-look): el mensaje en embed o con el nuevo diseño de Discord, y el fondo de la tarjeta de bienvenida (degradado de RaidProtect, liso claro u oscuro, o un color que elijas con **Premium**).
+  - [Varios textos de bienvenida](/docs/beta/features/onboarding#welcome-text), elegidos al azar en cada llegada: 2, o 4 con **Premium**.
+  - Nueva variable `{user.created}`: la fecha de creación de la cuenta del recién llegado.
+  - [Botones de la guía del servidor](/docs/beta/features/onboarding#welcome-buttons): las acciones de tu Server Guide se convierten en botones con un clic.
+  - El texto es opcional: la tarjeta puede enviarse sola.
+  - La mención del miembro se ajusta en la nueva ventana [Opciones](/docs/beta/features/onboarding#welcome-mention).
+- **Día 5 (05/12), captcha**:
+  - Nuevo [captcha en Discord](/docs/beta/features/captcha#keypad), sin la Activity: el miembro escribe el código de una imagen en un teclado mezclado.
+  - Nueva prueba en la [Activity](/docs/beta/features/captcha#activity): unir los puntos en orden, sin levantar el dedo.
+  - El captcha resiste mejor los ataques, y el log de un éxito indica la prueba superada y el tiempo empleado.
+  - El mensaje del captcha se vuelve a publicar automáticamente si se ha eliminado.
+  - Corrección: @everyone ya no se da como [rol automático](/docs/beta/features/onboarding#autorole), ni a la llegada ni a los bots (Discord lo rechazaba con un error en cada llegada).
+- **Día 6 (06/12), fichas de información**:
+  - Nuevo comando [`/roleinfo`](/docs/beta/features/utilities#roleinfo): todo sobre un rol, incluidos los permisos peligrosos que recibe en los overrides de los canales. Los moderadores ven también los ajustes de RaidProtect que lo usan, y una alerta si está por encima de RaidProtect o es mencionable por todos.
+  - Nuevo comando [`/channel info`](/docs/beta/features/utilities#channel-info): quién ve un canal, los overrides de cada rol (permisos peligrosos en negrita), una alerta si @everyone tiene en él un permiso peligroso, y los módulos de RaidProtect que lo usan.
+  - Nuevo comando [`/emojis info`](/docs/beta/features/utilities#emojis-info): un emoji del servidor, de otro servidor o por defecto, con quién lo añadió, los roles a los que está reservado y los espacios restantes del servidor.
+  - Nuevo comando [`/emojis roles`](/docs/beta/features/utilities#emojis-roles): elige los roles que pueden usar un emoji, o todos los roles salvo algunos.
+- **Día 7 (07/12), invitaciones**:
+  - Nuevo comando [`/invites`](/docs/beta/features/invites): las invitaciones del servidor frente al límite de 1000 de Discord, con la proporción que caduca o ya se ha usado, las 3 invitaciones más usadas y los 3 principales creadores, ordenados por personas invitadas o por invitaciones creadas.
+  - Un [gráfico](/docs/beta/features/invites#chart) de las invitaciones creadas durante los últimos 15 días, invitaciones eliminadas incluidas.
+  - [Crea invitaciones avanzadas](/docs/beta/features/invites#create): caducidad y número de usos predefinidos o personalizados, membresía temporal, roles dados al llegar, e invitaciones reservadas a una lista de usuarios (identificadores o archivo).
+  - Una invitación nunca da un rol con permisos sensibles (administrador, gestión, moderación…).
+  - [ScamLens](/docs/beta/features/scam-images#working) analiza también las imágenes añadidas a un mensaje al editarlo.
+  - Corrección: el [anti-spam](/docs/beta/features/anti-spam) cuenta como máximo 2 enlaces por mensaje, y un mensaje con varios enlaces ya no activa por sí solo el umbral de enlaces.
+
 ## 3.8.0 Logging Update <span className="badge-experiment">Experimental</span> {#3-8-0}
 
 :::info Experimental
@@ -25,7 +79,7 @@ La Logging Update está en fase experimental: hasta su lanzamiento en la 3.8.0, 
 - Nueva casilla “**Mensajes en el servidor**” en los [reportes](./features/reports.md): el hilo del reporte recoge los últimos mensajes del canal, mensajes eliminados incluidos.
 - Reservado a **Premium**: el formato Compacto, los logs de voz (escenarios incluidos), de reacciones y de los miembros interesados en un evento, la copia de los archivos adjuntos de los mensajes eliminados, [6 horas de mensajes en memoria](./features/logs.md#cache) en lugar de 15 minutos y hasta 15 canales de logs en lugar de 3.
 
-## 3.7.0 Identity Update <span className="badge-experiment">Experimental</span> {#3-7-0}
+## Identity Update <span className="badge-experiment">Experimental</span> {#identity-update}
 
 :::info Experimental
 La Identity Update está en fase experimental: hasta su lanzamiento en la 3.7.0, está en beta pública para los servidores [Premium](/es/premium). Su contenido aún puede cambiar.

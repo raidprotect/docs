@@ -6,7 +6,7 @@ description: "RaidProtect 的紀錄會追蹤您 Discord 伺服器上發生的一
 **伺服器紀錄**會記下您伺服器上發生的事：誰建立了頻道、修改了身分組、刪除了訊息，或將成員從語音頻道中斷連線。每則紀錄都以執行者開頭（「@管理員 建立了頻道 #一般。」），並顯示修改前後的內容。
 
 :::info 實驗：Logging Update
-伺服器紀錄屬於 **Logging Update**，預計於 3.8.0 版推出。在正式推出之前，它處於實驗階段，為 [Premium](/zh-TW/premium) 伺服器提供公開測試版。
+伺服器紀錄屬於 **Logging Update**。在正式推出之前，它處於實驗階段，為 [Premium](/zh-TW/premium) 伺服器提供公開測試版。
 :::
 
 ## ⚙️ 設定紀錄 {#config}
@@ -38,7 +38,7 @@ description: "RaidProtect 的紀錄會追蹤您 Discord 伺服器上發生的一
 
 修改的訊息會顯示修改前後的內容。若是長訊息，只會顯示有變更的行。
 
-當動作的執行者提供了**原因**（可在 Discord 的審核日誌中看到），原因會顯示在紀錄中。與身分組相關的紀錄附有「**身分組**」按鈕，可開啟其 [`/roleinfo`](./utilities.mdx#roleinfo) 資訊卡。
+當動作的執行者提供了**原因**（可在 Discord 的審核日誌中看到），原因會顯示在紀錄中。與身分組相關的紀錄附有「**身分組**」按鈕，可開啟其 [`/roleinfo`](./utilities.mdx#roleinfo) 資訊卡；與頻道或討論串相關的紀錄附有「**頻道**」按鈕，可前往 [`/channel info`](./utilities.mdx#channel-info)；與表情符號相關的紀錄則附有「**表情符號**」按鈕，可前往 [`/emojis info`](./utilities.mdx#emojis-info)。
 
 由 RaidProtect 本身刪除的訊息（Antispam、HoneyPot、反詐騙、`/clear`）會保留在相關模組的紀錄中，不會重複記錄。
 

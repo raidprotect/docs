@@ -38,9 +38,11 @@ Der Willkommenskanal darf nicht der Kanal des Captchas, des Jails, des HoneyPots
 2. Öffnen Sie den Tab „**Ankünfte**“.
 3. Klicken Sie neben „**Willkommensnachricht**“ auf „**Konfigurieren**“.
 4. Klicken Sie unter „**Nachrichteninhalt**“ auf „**Text**“.
-5. Schreiben Sie Ihre Nachricht (maximal 1.200 Zeichen) und bestätigen Sie. Lassen Sie das Feld leer, um nur die Karte zu senden: Die Nachricht wird dann ohne Text gesendet, und die Karte und die [Schaltflächen](#welcome-buttons) erscheinen allein, ohne die Farbleiste.
+5. Schreiben Sie Ihre Nachricht in „**Nachricht 1**“ (höchstens 400 Zeichen pro Nachricht) und bestätigen Sie. Lassen Sie alle Felder leer, um nur die Karte zu senden: Die Nachricht wird dann ohne Text gesendet, und die Karte und die [Schaltflächen](#welcome-buttons) erscheinen allein, ohne die Farbleiste.
 
 <SettingsModal name="welcomeText" />
+
+**Mehrere zufällig gewählte Nachrichten:** Füllen Sie auch „**Nachricht 2**“ aus, um die Begrüßung abwechslungsreicher zu gestalten. Jeder Neuankömmling erhält eine der ausgefüllten Nachrichten, zufällig ausgewählt, und die Vorschau des Bildschirms zeigt die erste. Sie haben 2 Nachrichten in der kostenlosen Version, 4 mit [Premium](/de/premium) („**Nachricht 3 (Premium)**“ und „**Nachricht 4 (Premium)**“).
 
 Solange Sie nie einen Text festgelegt haben, verwendet die Nachricht den Standardtext „Willkommen `{user.mention}` auf **`{server.name}`**! 🎉“ in der Sprache des Servers. Sie können diese Variablen verwenden:
 
@@ -50,13 +52,35 @@ Solange Sie nie einen Text festgelegt haben, verwendet die Nachricht den Standar
 | `{user.name}` | Sein Benutzername |
 | `{user.displayname}` | Sein Anzeigename |
 | `{user.id}` | Seine [Kennung](../guides/id.mdx) |
+| `{user.created}` | Das Erstellungsdatum seines Kontos, relativ (zum Beispiel „vor 3 Jahren“) |
 | `{server.name}` | Der Name des Servers |
 | `{server.member_count}` | Die Anzahl der Mitglieder des Servers |
 | `{server.id}` | Die Kennung des Servers |
 
-### Das Mitglied erwähnen {#welcome-mention}
+:::tip
+`{user.created}` hilft Ihrem Team, auf einen Blick ein am selben Tag erstelltes Konto zu erkennen, zum Beispiel: „Willkommen `{user.mention}`, Konto erstellt `{user.created}`.“
+:::
 
-Die standardmäßig aktivierte Option „**Mitglied erwähnen**“ benachrichtigt das neue Mitglied, wenn seine Willkommensnachricht gepostet wird. Sie erwähnt nur die Neuankömmlinge, niemals @everyone oder Rollen.
+### Aussehen {#welcome-look}
+
+Die Schaltfläche „**Aussehen**“ unter „**Nachrichteninhalt**“ öffnet ein Fenster mit zwei Einstellungen:
+
+<SettingsModal name="welcomeLook" />
+
+| Einstellung | Auswahl |
+|---|---|
+| „**Nachrichtenformat**“ | „**Embed**“ *(Standard)*: das klassische Format, der Text und die Karte in einem Embed. „**Komponenten V2**“: der Text, die Karte und die Schaltflächen in einem einzigen Block, mit dem neuen Layout von Discord. |
+| „**Kartenhintergrund**“ | „**RaidProtect**“ *(Standard)*: der RaidProtect-Farbverlauf. „**Einfarbig hell**“ oder „**Einfarbig dunkel**“: ein einfarbiger Hintergrund ohne Farbverlauf. „**Eigene Farbe**“ (**Premium**): die Farbe Ihrer Wahl, als Hexadezimalcode in „**Hintergrundfarbe (Premium)**“ eingegeben (zum Beispiel `#5865F2`). |
+
+Ohne Premium wird eine eigene Farbe nicht gespeichert, Ihre anderen Einstellungen jedoch schon.
+
+### Optionen {#welcome-mention}
+
+Die Zeile „**Optionen**“ fasst die Optionen der Nachricht zusammen. Klicken Sie auf „**Einstellen**“, um sie in einem Fenster zu ändern:
+
+<SettingsModal name="welcomeOptions" />
+
+- „**Mitglied erwähnen**“, standardmäßig angekreuzt: Seine Erwähnung benachrichtigt das Mitglied, wenn seine Willkommensnachricht gepostet wird. Sie erwähnt nur die Neuankömmlinge, niemals @everyone oder Rollen.
 
 ### Schaltflächen {#welcome-buttons}
 
@@ -154,7 +178,7 @@ Das Konto erhält eine Privatnachricht mit dem Datum, ab dem es Zugang zum Serve
 
 :::info
 - „**Quarantäne bis zum erforderlichen Alter**“ erfordert eine Jail-Rolle, die im Tab „**Moderation**“ > „**Sanktionen**“ konfiguriert wird. Ohne sie schlägt RaidProtect Ihnen vor, sie zu konfigurieren oder auf „**Bis zum erforderlichen Alter bannen**“ zurückzufallen: Das Konto verlässt den Server und sein Bann wird zum richtigen Zeitpunkt automatisch aufgehoben.
-- „**Am Eingang festhalten**“ erfordert ein aktives Captcha im Modus **Panel (Interaktiv)**.
+- „**Am Eingang festhalten**“ erfordert ein aktives [Captcha](./captcha.md).
 :::
 
 ### 🎫 Bypass des Mindestalters {#bypass-minage}
@@ -171,7 +195,7 @@ Wenn das Mitglied aufgenommen wird: direkt bei seiner Ankunft, wenn das Captcha 
 
 ### Kann man die Willkommenskarte entfernen?
 
-Nein, die Willkommenskarte ist jeder Willkommensnachricht beigefügt. Mit Premium können Sie ihre Farbe ändern.
+Nein, die Willkommenskarte ist jeder Willkommensnachricht beigefügt. Sie können jedoch ihren Hintergrund im [Aussehen](#welcome-look) ändern: der RaidProtect-Farbverlauf, ein einfarbiger heller oder dunkler Hintergrund oder mit Premium eine Farbe Ihrer Wahl.
 
 ### Wie viele automatische Rollen kann man vergeben?
 

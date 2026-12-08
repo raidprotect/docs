@@ -33,7 +33,7 @@ Ogni livello fissa il livello di verifica Discord del tuo server: media ai livel
 
 - **Livello 4**: attiviamo il captcha se è configurato, anche se lo avevi disattivato, senza toccare il suo canale né il suo ruolo. Segue allora la tua impostazione di [attivazione](./captcha.md#trigger): in **Automatica**, non si impone ancora a nessuno al di fuori di un raid.
 - **Livello 3**: il captcha si impone a tutti i nuovi arrivati, qualunque sia la sua attivazione (vedi [priorità sui trigger](#priority)).
-- **Livelli 2 e 1**: portiamo il captcha in modalità **Pannello** e lo **congeliamo**. I nuovi arrivati ricevono il ruolo di verifica e aspettano dietro la porta: non possono risolvere la prova finché il livello regge. Una volta risalito il livello, superano il captcha normalmente, senza dover entrare di nuovo. Quando scende, restituiamo al captcha la modalità di visualizzazione che aveva prima.
+- **Livelli 2 e 1**: attiviamo il captcha e lo **congeliamo**. I nuovi arrivati ricevono il ruolo di verifica e aspettano dietro la porta: non possono risolvere la prova finché il livello regge. Una volta risalito il livello, superano il captcha normalmente, senza dover entrare di nuovo. Quando scende, restituiamo al captcha lo stato che aveva prima.
 
 ### Chiusura dei MP {#dm-lock}
 

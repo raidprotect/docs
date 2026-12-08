@@ -52,7 +52,7 @@ Tu propio servidor siempre pasa, por cualquiera de sus invitaciones, y tu equipo
 
 #### Invitaciones de amistad y de grupo <span className="badge-premium">Premium</span> {#servers-private}
 
-Una invitación de amistad o de grupo privado no lleva a ningún servidor. Con el modo “**Invitación**” (en cuanto no está en “**Desactivado**”), el selector “**Invitaciones de amistad y de grupo**” regula su suerte por separado:
+Una invitación de amistad o de grupo privado no lleva a ningún servidor. Al final de la pantalla de las [listas](#servers-lists), el selector “**Invitaciones de amistad y de grupo**” regula su suerte por separado, en cuanto el modo “**Invitación**” no está en “**Desactivado**”:
 
 - “**Seguir la lista**” *(por defecto)*: pasan con lista negra y se eliminan con lista blanca.
 - “**Siempre permitidas**”: aceptadas, sea cual sea la lista.
@@ -70,33 +70,46 @@ Cada mensaje rechazado se elimina. En “**Sanción de los mensajes eliminados**
 
 La sanción se aplica como máximo una vez por minuto y por miembro: un miembro que pega varias invitaciones seguidas solo es sancionado una vez.
 
-### Canales ignorados {#servers-ignored}
+Si el [AutoMod de Discord](./anti-spam.mdx#automod) ya ha bloqueado el mensaje, no hay nada que eliminar: solo aplicamos nuestra sanción si es más dura que la de Discord.
 
-En “**Canales y categorías ignorados**”, elige hasta 25 canales o categorías donde el filtro deja pasar todo, por ejemplo tu canal de alianzas. No se elimina ni se sanciona ningún mensaje de esos canales, de sus hilos ni de los canales de esas categorías. También se pueden elegir los canales de anuncios y los foros.
+### Excepciones {#servers-ignored}
 
-El control de la **etiqueta de servidor** mostrada sigue activo en todas partes: se dirige al miembro, no al canal donde escribe.
+La pantalla “**Excepciones**” reúne lo que el filtro siempre deja pasar, 25 como máximo por cada selector:
 
-:::info Identity Update (3.7.0)
-En la beta, los canales ignorados pasan a una pantalla “**Excepciones**”, que añade **roles ignorados** y **miembros ignorados** (25 como máximo cada uno). Un mensaje de un miembro ignorado, o que tiene un rol ignorado, no se elimina ni se sanciona. Práctico para un miembro de tu equipo que publica las invitaciones de tus socios sin tener el permiso Gestionar mensajes.
-:::
+- “**Canales y categorías ignorados**”: por ejemplo tu canal de alianzas. No se elimina ni se sanciona ningún mensaje de esos canales, de sus hilos ni de los canales de esas categorías. También se pueden elegir los canales de anuncios y los foros.
+- “**Roles ignorados**”: no se elimina ni se sanciona ningún mensaje de un miembro que tenga uno de esos roles.
+- “**Miembros ignorados**”: no se elimina ni se sanciona ningún mensaje de esos miembros. Práctico para un miembro de tu equipo que publica las invitaciones de tus socios sin tener el permiso Gestionar mensajes.
+
+El control de la **etiqueta de servidor** mostrada sigue activo en los canales ignorados: se dirige al miembro, no al canal donde escribe.
 
 ### Listas de servidores {#servers-lists}
 
-Cada lista tiene su selector, “**Lista negra**” y “**Lista blanca**”, con el número de servidores que contiene. Pasados 25 servidores, un segundo selector “**la continuación**” muestra los siguientes.
+Las listas tienen su propia pantalla: en la pantalla del filtro, haz clic en “**Configurar**” junto a “**Listas**”. Reúne, de arriba abajo, la lista negra y sus dos interruptores, la lista blanca y sus dos interruptores, y luego las [invitaciones de amistad y de grupo](#servers-private).
 
-1. En el selector de la lista, elige “**Añadir**”.
+Cada lista tiene su selector, “**Lista negra**” y “**Lista blanca**”, con el número de servidores que contiene. Un segundo selector muestra la continuación de la lista pasados 25 servidores.
+
+1. En el selector de la lista, elige “**Añadir servidores**”.
 2. Pega una o varias invitaciones todavía válidas (p. ej. `discord.gg/ejemplo`), separadas por comas, espacios o saltos de línea: se leen el nombre y el identificador de cada servidor. No se acepta un identificador solo. Una invitación inválida o caducada se señala sin bloquear las demás.
 
 Un servidor que ya está en una lista simplemente cambia de lista. Para retirar servidores, selecciónalos en el selector de su lista.
 
-**Límites:** 25 servidores por lista, 50 por lista con [Premium](/es/premium). Una lista llena sin Premium lo propone; un servidor que vuelve a ser gratuito conserva sus entradas.
+**Límites:** 25 servidores por lista, 50 por lista con [Premium](/es/premium). Sin Premium, el segundo selector aparece atenuado y anuncia las 25 plazas adicionales; un servidor que vuelve a ser gratuito conserva sus entradas.
 
-#### Servidores oficiales y servidores 18+ {#servers-switches}
+#### Interruptores de las listas {#servers-switches}
 
-Dos interruptores gratuitos completan las listas:
+Cuatro interruptores completan las listas sin ocupar sitio en ellas. Cada uno se lee como una entrada de su lista: “**Incluir**” la añade, “**Retirar**” la quita. Bajo la lista negra:
 
-- “**Servidores oficiales de Discord**”: permite Discord Town Hall y Discord Developers, sin ocupar sitio en la lista blanca, para cada comportamiento ajustado en lista blanca. Sin efecto para un comportamiento en lista negra o desactivado.
-- “**Invitaciones a servidores 18+**”: rechaza las invitaciones a un servidor que Discord marca como 18+, cuando “**Invitación**” está en lista negra. Los mensajes reenviados, los enlaces de canal y las etiquetas solo llevan el identificador del servidor: no se ven afectados. La lista blanca, tu servidor y los de RaidProtect siempre pasan.
+- “**Servidores +18**”: rechaza las invitaciones a un servidor que Discord marca como 18+.
+- “**Servidores de menos de 1000 miembros**”: rechaza las invitaciones a los servidores pequeños.
+
+Bajo la lista blanca:
+
+- “**Servidores verificados**”: acepta las invitaciones a un servidor verificado por Discord (marcas, editoras, creadores) y a los servidores oficiales de Discord, como Discord Town Hall y Discord Developers.
+- “**Servidores de más de 10.000 miembros**”: acepta las invitaciones a los servidores grandes.
+
+Los interruptores de la lista negra solo sirven si “**Invitación**” está en lista negra, y los de la lista blanca solo si está en lista blanca (los servidores verificados también valen para los demás comportamientos ajustados en lista blanca). Un interruptor sin efecto lo indica bajo su nombre. Los mensajes reenviados, los enlaces de canal y las etiquetas solo llevan el identificador del servidor: los umbrales de miembros y el 18+ no les afectan. Tu servidor y los de RaidProtect siempre pasan.
+
+Con [Premium](/es/premium), los dos umbrales de miembros se personalizan: el botón “**Configurar**” sustituye a “**Incluir**” y abre una ventana donde marcas el interruptor e introduces el número de miembros (hasta 1.000.000). Si se deja vacío, el umbral vuelve a su valor por defecto, 1000 para los servidores pequeños y 10.000 para los grandes.
 
 :::tip
 Para permitir solo las invitaciones de tus socios, ajusta “**Invitación**” en “**Lista blanca**” y añade a tus socios a la lista blanca. Una lista blanca vacía rechaza todas las invitaciones a otros servidores.

@@ -6,7 +6,7 @@ description: "RaidProtect logs track everything that happens on your Discord ser
 **Server logs** keep track of what happens on your server: who created a channel, changed a role, deleted a message or disconnected a member from a voice channel. Each log starts with its author ("@mod created the channel #general.") and shows the before and after of a change.
 
 :::info Experiment: Logging Update
-Server logs are part of the **Logging Update**, planned for version 3.8.0. Until its release, they are an experiment, in public beta for [Premium](/en/premium) servers.
+Server logs are part of the **Logging Update**. Until its release, they are an experiment, in public beta for [Premium](/en/premium) servers.
 :::
 
 ## ⚙️ Configure the logs {#config}
@@ -38,7 +38,7 @@ The "**General**", "**Moderation**" and "**Captcha**" channels of the [moderatio
 
 An edited message shows the before and after. For a long message, only the changed lines are displayed.
 
-When the author of an action gave a **reason** (visible in Discord's audit log), it appears in the log. Role-related logs have a "**Role**" button that opens its [`/roleinfo`](./utilities.mdx#roleinfo) profile.
+When the author of an action gave a **reason** (visible in Discord's audit log), it appears in the log. Role-related logs have a "**Role**" button that opens its [`/roleinfo`](./utilities.mdx#roleinfo) card, those related to a channel or a thread have a "**Channel**" button to [`/channel info`](./utilities.mdx#channel-info), and those related to an emoji have an "**Emoji**" button to [`/emojis info`](./utilities.mdx#emojis-info).
 
 Messages deleted by RaidProtect itself (anti-spam, HoneyPot, anti-scam, `/clear`) stay in the logs of the module concerned, without duplicates.
 

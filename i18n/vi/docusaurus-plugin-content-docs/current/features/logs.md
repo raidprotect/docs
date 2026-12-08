@@ -6,7 +6,7 @@ description: "Nhật ký của RaidProtect theo dõi mọi thứ diễn ra trên
 **Nhật ký máy chủ** lưu lại dấu vết những gì diễn ra trên máy chủ của bạn: ai đã tạo một kênh, đổi một vai trò, xóa một tin nhắn hoặc ngắt kết nối một thành viên khỏi kênh thoại. Mỗi nhật ký bắt đầu bằng người thực hiện (“@modo đã tạo kênh #chung.”) và hiển thị trạng thái trước và sau của một thay đổi.
 
 :::info Thử nghiệm: Logging Update
-Nhật ký máy chủ thuộc **Logging Update**, dự kiến cho phiên bản 3.8.0. Trong khi chờ phát hành, chúng đang thử nghiệm, ở dạng bản beta công khai cho các máy chủ [Premium](/vi/premium).
+Nhật ký máy chủ thuộc **Logging Update**. Trong khi chờ phát hành, chúng đang thử nghiệm, ở dạng bản beta công khai cho các máy chủ [Premium](/vi/premium).
 :::
 
 ## ⚙️ Cấu hình nhật ký {#config}
@@ -38,7 +38,7 @@ Các kênh “**Chung**”, “**Kiểm duyệt**” và “**Captcha**” của
 
 Một tin nhắn được sửa hiển thị trạng thái trước và sau. Với một tin nhắn dài, chỉ những dòng thay đổi được hiển thị.
 
-Khi người thực hiện một hành động đã đưa ra **lý do** (hiển thị trong nhật ký kiểm tra của Discord), lý do đó xuất hiện trong nhật ký. Các nhật ký liên quan đến một vai trò có một nút “**Vai trò**” để mở thông tin [`/roleinfo`](./utilities.mdx#roleinfo) của vai trò đó.
+Khi người thực hiện một hành động đã đưa ra **lý do** (hiển thị trong nhật ký kiểm tra của Discord), lý do đó xuất hiện trong nhật ký. Các nhật ký liên quan đến một vai trò có một nút “**Vai trò**” để mở thông tin [`/roleinfo`](./utilities.mdx#roleinfo) của vai trò đó, các nhật ký liên quan đến một kênh hoặc một chủ đề có một nút “**Kênh**” dẫn tới [`/channel info`](./utilities.mdx#channel-info), và các nhật ký liên quan đến một emoji có một nút “**Emoji**” dẫn tới [`/emojis info`](./utilities.mdx#emojis-info).
 
 Các tin nhắn do chính RaidProtect xóa (chống spam, HoneyPot, chống lừa đảo, `/clear`) vẫn nằm trong nhật ký của mô-đun liên quan, không bị trùng lặp.
 

@@ -7,8 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **多账号**功能让您的团队可以声明多个 Discord 账号属于同一个人。其中一个账号受到的[处罚](./sanctions.mdx)会扩展到其他账号：被封禁的成员无法再用第二个账号回来规避处罚。
 
-:::info Identity Update (3.7.0)
-多账号属于计划在 3.7.0 版本发布的 **Identity Update**，目前已可在测试版中使用。
+:::info Identity Update
+多账号属于 **Identity Update**，目前处于实验阶段，已可在测试版中使用。
 :::
 
 ## ❓ 工作原理 {#working}

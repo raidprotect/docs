@@ -42,7 +42,7 @@ RaidProtect 通过两个命令进行配置：[`/setup`](#install) 是一次性�
 
 - 创建 `#raidprotect-logs` 频道（若不存在），仅对管理员和添加机器人的人可见；
 - 移除 `@everyone` 的危险权限（管理员、封禁、踢出、管理服务器、频道、角色、消息、Webhook 和子区、提及 @everyone、禁言成员）；
-- 以默认值启用所选的每个模块：前缀 `?`、Auto RaidMode 为 10 秒内 10 名成员、面板模式的验证码（使用 `#验证` 频道和 `@未验证` 角色）、账号最短注册时长 6 小时、启用 Antispam 和举报、`@标签` 角色、私信锁定，以及 [HoneyPot](./features/honeypot.md) 的陷阱频道。
+- 以默认值启用所选的每个模块：前缀 `?`、Auto RaidMode 为 10 秒内 10 名成员、验证码（使用 `#验证` 频道和 `@未验证` 角色）、账号最短注册时长 6 小时、启用 Antispam 和举报、`@标签` 角色、私信锁定，以及 [HoneyPot](./features/honeypot.md) 的陷阱频道。
 
 :::tip 停用模块
 在 `/setup` 中取消勾选模块并不会停用它。若要关闭某项功能，请通过 [`/settings`](#settings) 操作。
@@ -76,11 +76,11 @@ RaidProtect 通过两个命令进行配置：[`/setup`](#install) 是一次性�
 - **管理**：[处罚](./features/sanctions.mdx)、[多账号](./features/alt-accounts.md)\*、日志、[举报](./features/reports.md)和[透明度](./features/transparency.md)。
 - **实用工具**：[标签角色](./features/tag-role.md)、[频道锁定重命名](./features/channel-lock.md)、[在勤角色](./features/moderation.mdx#onduty)和消息缓存。
 
-\* 3.7.0 版本（Identity Update）的新功能，目前已有测试版。
+\* 属于 Identity Update，目前处于实验阶段，已有测试版。
 
 每一行都会显示该设置的当前值和一个按钮：“**配置**”会打开专属界面，“**编辑**”会打开输入窗口。所有更改都会立即生效。
 
-即使 RaidProtect 没有**管理频道**或**管理角色**权限，`/settings` 也能打开。每个需要这些权限的操作（“**帮我创建一个**”、启用验证码或选择其频道、验证码的显示模式、HoneyPot、监禁、举报的频道）都会拒绝执行，并指出缺少的权限。在验证码界面，只要 RaidProtect 没有**踢出成员**和**管理角色**权限，频道选择器以及“**创建**”和“**启用**”按钮就会呈灰色。
+即使 RaidProtect 没有**管理频道**或**管理角色**权限，`/settings` 也能打开。每个需要这些权限的操作（“**帮我创建一个**”、启用验证码或选择其频道、HoneyPot、监禁、举报的频道）都会拒绝执行，并指出缺少的权限。在验证码界面，只要 RaidProtect 没有**踢出成员**和**管理角色**权限，频道选择器以及“**创建**”和“**启用**”按钮就会呈灰色。
 
 更新之后的两周内，**新**标记会标出刚刚加入的设置，在您打开其所在选项卡之前，该选项卡上也会有此标记。
 

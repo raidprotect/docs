@@ -77,7 +77,7 @@ Todos os comandos do RaidProtect, agrupados por categoria. Clique no nome de um 
 | [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | Modifica o motivo ou a duração de uma sanção existente. |
 | [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | Exclui uma sanção do histórico. |
 | [`/minhas-sancoes`](./features/utilities.mdx#my-sanctions) | `/minhas-sancoes` | Permite que um membro consulte suas próprias sanções. |
-| [`/alt`](./features/alt-accounts.md) | `/alt [@membro] [@outra]` | Vincula as contas de uma mesma pessoa para que compartilhem suas sanções (novidade da 3.7.0, disponível em beta). |
+| [`/alt`](./features/alt-accounts.md) | `/alt [@membro] [@outra]` | Vincula as contas de uma mesma pessoa para que compartilhem suas sanções (Identity Update, em experimentação, disponível em beta). |
 
 ## Anti-raid {#antiraid}
 
@@ -113,6 +113,11 @@ Todos os comandos do RaidProtect, agrupados por categoria. Clique no nome de um 
 | [`/serverinfo`](./features/utilities.mdx#serverinfo) | `/serverinfo` | Exibe as informações do servidor. |
 | [`/discord-sanctions`](./features/utilities.mdx#discord-sanctions) | `/discord-sanctions [@user]` | Exibe as sanções do Discord (DSA) de um usuário, ou as estatísticas globais sem usuário. |
 | [`/inviteinfo`](./features/utilities.mdx#inviteinfo) | `/inviteinfo (invite)` | Exibe as informações de um convite do Discord (código ou link). |
+| [`/invites`](./features/invites.md) | `/invites` | Exibe as estatísticas dos convites do servidor em relação ao limite de 1.000, e cria convites avançados. |
+| [`/roleinfo`](./features/utilities.mdx#roleinfo) | `/roleinfo (@&role)` | Exibe a ficha de um cargo: permissões perigosas, overrides de canais, configurações que o usam. |
+| [`/channel info`](./features/utilities.mdx#channel-info) | `/channel info [#channel]` | Exibe a ficha de um canal: acesso, overrides dos cargos, configurações que o usam. |
+| [`/emojis info`](./features/utilities.mdx#emojis-info) | `/emojis info (emoji)` | Exibe a ficha de um emoji: autor, cargos autorizados, locais do servidor. |
+| [`/emojis roles`](./features/utilities.mdx#emojis-roles) | `/emojis roles (emoji)` | Escolhe os cargos que podem usar um emoji do servidor. |
 | [`/prune`](./features/utilities.mdx#prune) | `/prune [duration]` | Expulsa os membros inativos através de um menu interativo. |
 | [`/channel duplicate`](./features/utilities.mdx#channel-duplicate) | `/channel duplicate (#channel)` | Duplica um canal com suas configurações e permissões. |
 | [`/channel clear`](./features/utilities.mdx#channel-clear) | `/channel clear (#channel)` | Exclui e recria um canal de forma idêntica. |

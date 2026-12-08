@@ -33,7 +33,7 @@ Each level sets your server's Discord verification level: medium at levels 5 and
 
 - **Level 4**: we enable the captcha if it is configured, even if you had disabled it, without touching its channel or role. It then follows your [trigger](./captcha.md#trigger) setting: on **Automatic**, it still applies to no one outside a raid.
 - **Level 3**: the captcha applies to all newcomers, whatever its trigger (see [priority over triggers](#priority)).
-- **Levels 2 and 1**: we switch the captcha to **Panel** mode and **freeze** it. Newcomers receive the verification role and wait behind the door: they cannot solve the challenge while the level holds. Once the level goes back up, they pass the captcha normally, without having to join again. When going back down, we give the captcha back the display mode it had before.
+- **Levels 2 and 1**: we enable the captcha and **freeze** it. Newcomers receive the verification role and wait behind the door: they cannot solve the challenge while the level holds. Once the level goes back up, they pass the captcha normally, without having to join again. When going back down, we give the captcha back the state it had before.
 
 ### DM Lock {#dm-lock}
 

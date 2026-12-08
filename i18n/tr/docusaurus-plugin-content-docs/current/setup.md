@@ -42,7 +42,7 @@ Onaylandığında RaidProtect:
 
 - yoksa `#raidprotect-logs` kanalını oluşturur; kanal yöneticilere ve botu ekleyen kişiye görünür olur;
 - `@everyone` rolünden tehlikeli izinleri kaldırır (Yönetici, Yasakla, At, Sunucuyu Yönet, kanalları, rolleri, mesajları, webhook'ları ve alt başlıkları yönetme, @everyone etiketleme, Geçici olarak uzaklaştırma);
-- seçilen her modülü varsayılan değerleriyle etkinleştirir: `?` ön eki, 10 saniyede 10 üye eşiğiyle Otomatik RaidMode, `#doğrulama` kanalı ve `@Doğrulanmamış` rolüyle Panel modunda captcha, 6 saatlik minimum yaş, etkin anti-spam ve bildirimler, `@Tag` rolü, DM kapatma, [HoneyPot](./features/honeypot.md)'ın tuzak kanalı.
+- seçilen her modülü varsayılan değerleriyle etkinleştirir: `?` ön eki, 10 saniyede 10 üye eşiğiyle Otomatik RaidMode, `#doğrulama` kanalı ve `@Doğrulanmamış` rolüyle captcha, 6 saatlik minimum yaş, etkin anti-spam ve bildirimler, `@Tag` rolü, DM kapatma, [HoneyPot](./features/honeypot.md)'ın tuzak kanalı.
 
 :::tip Bir modülü devre dışı bırakma
 `/setup` içinde bir modülün işaretini kaldırmak onu devre dışı bırakmaz. Bir özelliği kapatmak için [`/settings`](#settings) üzerinden gidin.
@@ -76,11 +76,11 @@ Ayarlar beş sekmede düzenlenmiştir:
 - **Moderasyon**: [yaptırımlar](./features/sanctions.mdx), [çift hesaplar](./features/alt-accounts.md)\*, loglar, [bildirimler](./features/reports.md) ve [şeffaflık](./features/transparency.md).
 - **Araçlar**: [etiket rolü](./features/tag-role.md), [kanal kilitleme](./features/channel-lock.md), [görevde rolü](./features/moderation.mdx#onduty) ve mesaj önbelleği.
 
-\* 3.7.0 sürümünün (Identity Update) yeniliği, şimdiden beta olarak kullanılabilir.
+\* Identity Update'in parçasıdır, deneme aşamasındadır ve şimdiden beta olarak kullanılabilir.
 
 Her satır ayarın geçerli değerini ve bir düğme gösterir: “**Yapılandır**” özel bir ekran açar, “**Düzenle**” bir giriş penceresi açar. Her değişiklik anında uygulanır.
 
-RaidProtect'in **Kanalları Yönet** veya **Rolleri Yönet** izni olmasa bile `/settings` açılır. Bunlara ihtiyaç duyan her eylem (“**Benim için bir tane oluştur**”, captcha'yı etkinleştirme veya kanalını seçme, captcha görünüm modu, HoneyPot, jail, bildirim kanalı) eksik izinleri belirterek reddeder. Captcha ekranında kanal seçici ile “**Oluştur**” ve “**Etkinleştir**” düğmeleri, RaidProtect'te **Üyeleri At** ve **Rolleri Yönet** izinleri olana kadar devre dışıdır.
+RaidProtect'in **Kanalları Yönet** veya **Rolleri Yönet** izni olmasa bile `/settings` açılır. Bunlara ihtiyaç duyan her eylem (“**Benim için bir tane oluştur**”, captcha'yı etkinleştirme veya kanalını seçme, HoneyPot, jail, bildirim kanalı) eksik izinleri belirterek reddeder. Captcha ekranında kanal seçici ile “**Oluştur**” ve “**Etkinleştir**” düğmeleri, RaidProtect'te **Üyeleri At** ve **Rolleri Yönet** izinleri olana kadar devre dışıdır.
 
 Bir güncellemeden sonra, yeni gelen ayarları ve (siz açana kadar) sekmelerini iki hafta boyunca bir **Yeni** rozeti belirtir.
 

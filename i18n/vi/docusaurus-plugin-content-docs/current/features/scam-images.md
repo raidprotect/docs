@@ -16,7 +16,7 @@ ScamLens được **bật mặc định ngay khi RaidProtect vào máy chủ c�
 
 ## ❓ Cách hoạt động {#working}
 
-ScamLens so sánh mọi hình ảnh được đăng với các vụ lừa đảo đã biết. Không có phần văn bản nào của tin nhắn được đọc.
+ScamLens so sánh mọi hình ảnh được đăng với các vụ lừa đảo đã biết, kể cả những hình ảnh được thêm vào một tin nhắn khi chỉnh sửa nó: chúng được phân tích như hình ảnh của một tin nhắn mới. Không có phần văn bản nào của tin nhắn được đọc.
 
 Tùy theo kết quả khớp tìm được:
 

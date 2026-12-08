@@ -7,8 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Çift hesaplar**, ekibinizin birden fazla Discord hesabının aynı kişiye ait olduğunu bildirmesini sağlar. Birinin [yaptırımları](./sanctions.mdx) böylece diğerlerine de yayılır: yasaklanan bir üye, yaptırımını atlatmak için ikinci bir hesapla geri dönemez.
 
-:::info Identity Update (3.7.0)
-Çift hesaplar, 3.7.0 sürümü için planlanan ve şimdiden beta olarak kullanılabilen **Identity Update**'in parçasıdır.
+:::info Identity Update
+Çift hesaplar, deneme aşamasında olan ve şimdiden beta olarak kullanılabilen **Identity Update**'in parçasıdır.
 :::
 
 ## ❓ Nasıl çalışır? {#working}

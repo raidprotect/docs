@@ -38,9 +38,11 @@ Il canale di benvenuto non può essere quello del captcha, del jail, dell'HoneyP
 2. Apri la scheda “**Arrivi**”.
 3. Clicca su “**Configurare**” accanto a “**Messaggio di benvenuto**”.
 4. In “**Contenuto del messaggio**”, clicca su “**Testo**”.
-5. Scrivi il tuo messaggio (1 200 caratteri al massimo), poi conferma. Lascia vuoto il campo per inviare solo la scheda: il messaggio parte allora senza testo, e la scheda e i [pulsanti](#welcome-buttons) vengono mostrati da soli, senza la barra colorata.
+5. Scrivi il tuo messaggio in “**Messaggio 1**” (al massimo 400 caratteri per messaggio), poi conferma. Lascia vuoti tutti i campi per inviare solo la scheda: il messaggio parte allora senza testo, e la scheda e i [pulsanti](#welcome-buttons) vengono mostrati da soli, senza la barra colorata.
 
 <SettingsModal name="welcomeText" />
+
+**Più messaggi scelti a caso:** compila anche “**Messaggio 2**” per variare l'accoglienza. Ogni nuovo arrivato riceve uno dei messaggi compilati, scelto a caso, e l'anteprima della schermata mostra il primo. Hai 2 messaggi nella versione gratuita, 4 con il [Premium](/it/premium) (“**Messaggio 3 (Premium)**” e “**Messaggio 4 (Premium)**”).
 
 Finché non hai mai impostato un testo, il messaggio usa quello predefinito, “Benvenuto `{user.mention}` su **`{server.name}`**! 🎉”, nella lingua del server. Puoi usare queste variabili:
 
@@ -50,13 +52,35 @@ Finché non hai mai impostato un testo, il messaggio usa quello predefinito, “
 | `{user.name}` | Il suo nome utente |
 | `{user.displayname}` | Il suo nome visualizzato |
 | `{user.id}` | Il suo [ID](../guides/id.mdx) |
+| `{user.created}` | La data di creazione del suo account, in forma relativa (per esempio “3 anni fa”) |
 | `{server.name}` | Il nome del server |
 | `{server.member_count}` | Il numero di membri del server |
 | `{server.id}` | L'ID del server |
 
-### Menzionare il membro {#welcome-mention}
+:::tip
+`{user.created}` aiuta il tuo team a individuare a colpo d'occhio un account creato il giorno stesso, per esempio: “Benvenuto `{user.mention}`, account creato `{user.created}`.”
+:::
 
-L'opzione “**Menziona il membro**”, attivata per impostazione predefinita, notifica il nuovo membro quando il suo messaggio di benvenuto viene pubblicato. Menziona solo chi arriva, mai @everyone né i ruoli.
+### Aspetto {#welcome-look}
+
+Il pulsante “**Aspetto**”, in “**Contenuto del messaggio**”, apre una finestra con due impostazioni:
+
+<SettingsModal name="welcomeLook" />
+
+| Impostazione | Scelte |
+|---|---|
+| “**Formato del messaggio**” | “**Embed**” *(predefinito)*: il formato classico, il testo e la scheda in un embed. “**Componenti V2**”: il testo, la scheda e i pulsanti in un unico blocco, con il nuovo layout di Discord. |
+| “**Sfondo della card**” | “**RaidProtect**” *(predefinito)*: il gradiente RaidProtect. “**Tinta unita chiara**” o “**Tinta unita scura**”: uno sfondo a tinta unita, senza gradiente. “**Colore personalizzato**” (**Premium**): il colore che preferisci, inserito in esadecimale in “**Colore dello sfondo (premium)**” (per esempio `#5865F2`). |
+
+Senza Premium, un colore personalizzato non viene salvato, ma le altre tue scelte sì.
+
+### Opzioni {#welcome-mention}
+
+La riga “**Opzioni**” riassume le opzioni del messaggio. Clicca su “**Imposta**” per cambiarle in una finestra:
+
+<SettingsModal name="welcomeOptions" />
+
+- “**Menziona il membro**”, spuntata per impostazione predefinita: la sua menzione lo notifica quando il suo messaggio di benvenuto viene pubblicato. Menziona solo chi arriva, mai @everyone né i ruoli.
 
 ### Pulsanti {#welcome-buttons}
 
@@ -154,7 +178,7 @@ L'account riceve un messaggio privato con la data in cui avrà accesso al server
 
 :::info
 - “**Quarantena fino all'età richiesta**” richiede un Ruolo Jail, configurato nella scheda “**Moderazione**” > “**Sanzioni**”. Senza di esso, RaidProtect ti propone di configurarlo o di ripiegare su “**Bannare fino all'età richiesta**”: l'account esce dal server e il suo bando viene revocato automaticamente alla data giusta.
-- “**Trattenere all'ingresso**” richiede un captcha attivo in modalità **Pannello (Interattivo)**.
+- “**Trattenere all'ingresso**” richiede un [captcha](./captcha.md) attivo.
 :::
 
 ### 🎫 Bypass dell'età minima {#bypass-minage}
@@ -171,7 +195,7 @@ Quando il membro viene ammesso: fin dal suo arrivo se il captcha non si applica,
 
 ### Si può togliere la scheda di benvenuto?
 
-No, la scheda di benvenuto è allegata a ogni messaggio di benvenuto. Con il Premium, puoi cambiarne il colore.
+No, la scheda di benvenuto è allegata a ogni messaggio di benvenuto. Puoi invece cambiarne lo sfondo nell'[Aspetto](#welcome-look): il gradiente RaidProtect, uno sfondo a tinta unita chiaro o scuro, o un colore a tua scelta con il Premium.
 
 ### Quanti ruoli automatici si possono assegnare?
 

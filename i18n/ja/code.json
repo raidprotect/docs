@@ -5659,8 +5659,89 @@
     "description": "Mockup /settings V2"
   },
   "mockup.v2.welcome.textDoc": {
-    "message": "使える変数：`{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{server.name}` · `{server.member_count}` · `{server.id}`\n空欄にすると既定のメッセージに戻ります。",
+    "message": "使える変数：`{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{user.created}`（アカウントの作成日、例：「3 年前」）· `{server.name}` · `{server.member_count}` · `{server.id}`\n空欄にすると既定のメッセージに戻ります。",
     "description": "Mockup /settings V2"
+  },
+  "mockup.v2.welcome.look": {
+    "message": "外観"
+  },
+  "mockup.v2.welcome.options": {
+    "message": "オプション"
+  },
+  "mockup.v2.welcome.optionsBtn": {
+    "message": "設定"
+  },
+  "mockup.v2.welcome.textRandom": {
+    "message": "参加者ごとに、入力済みのメッセージからランダムに1つが送られます。"
+  },
+  "mockup.v2.welcome.textN1": {
+    "message": "メッセージ 1"
+  },
+  "mockup.v2.welcome.textLimit": {
+    "message": "最大 400 文字。"
+  },
+  "mockup.v2.welcome.textN2": {
+    "message": "メッセージ 2"
+  },
+  "mockup.v2.welcome.textN3": {
+    "message": "メッセージ 3（プレミアム）"
+  },
+  "mockup.v2.welcome.textN4": {
+    "message": "メッセージ 4（プレミアム）"
+  },
+  "mockup.v2.welcome.lookFormat": {
+    "message": "メッセージの形式"
+  },
+  "mockup.v2.welcome.formatEmbed": {
+    "message": "埋め込み"
+  },
+  "mockup.v2.welcome.formatEmbedDesc": {
+    "message": "従来の形式：テキストとカードを埋め込みにまとめます。"
+  },
+  "mockup.v2.welcome.formatV2": {
+    "message": "コンポーネント V2"
+  },
+  "mockup.v2.welcome.formatV2Desc": {
+    "message": "テキスト、カード、ボタンを1つのブロックにまとめます。"
+  },
+  "mockup.v2.welcome.lookFormatHint": {
+    "message": "新しいメンバーが来るたびに送られるメッセージの形式です。"
+  },
+  "mockup.v2.welcome.lookBackground": {
+    "message": "カードの背景"
+  },
+  "mockup.v2.welcome.bgDefaultDesc": {
+    "message": "既定のRaidProtectグラデーションです。"
+  },
+  "mockup.v2.welcome.bgLight": {
+    "message": "無地（明）"
+  },
+  "mockup.v2.welcome.bgLightDesc": {
+    "message": "グラデーションなしの無地の明るい背景です。"
+  },
+  "mockup.v2.welcome.bgDark": {
+    "message": "無地（暗）"
+  },
+  "mockup.v2.welcome.bgDarkDesc": {
+    "message": "グラデーションなしの無地の暗い背景です。"
+  },
+  "mockup.v2.welcome.bgCustom": {
+    "message": "カスタムカラー"
+  },
+  "mockup.v2.welcome.bgCustomDesc": {
+    "message": "好きな色を選べます（プレミアム）。"
+  },
+  "mockup.v2.welcome.lookBackgroundHint": {
+    "message": "メッセージと一緒に送られる歓迎画像の背景です。"
+  },
+  "mockup.v2.welcome.bgHex": {
+    "message": "背景色（プレミアム）"
+  },
+  "mockup.v2.welcome.bgHexHint": {
+    "message": "16進コード（例：#5865F2）。入力すると「カスタムカラー」が選択されます。"
+  },
+  "mockup.v2.welcome.mentionDesc": {
+    "message": "メンションすると、メッセージの送信時にその人へ通知されます。"
   },
   "mockup.v2.minage.jailDoc": {
     "message": "**Jail ロールが設定されていません**\n\nJail は、新しすぎるアカウントを何も見せないままサーバー内に留め、条件を満たす日に自動で解放します。動かすには Jail ロールが必要です。\n\nJail を設定するか、BAN に切り替えてください。同じ日まで入口が閉じるのは同じですが、アカウントはサーバーから出ることになります。",
@@ -6037,6 +6118,9 @@
   "mockup.v2.antiraid.value": {
     "message": "10 秒あたり 10 人",
     "description": "Mockup /settings V2"
+  },
+  "mockup.v2.antiraid.frozenDesc2": {
+    "message": "新規参加者はキャプチャの前で待機し、収束後に解答します"
   },
   "mockup.v2.reports.name": {
     "message": "通報",
@@ -7764,6 +7848,54 @@
     "message": "試行回数超過：10 分ブロック",
     "description": "Mockup v2 — captcha: failure action option \"Block 10 min\""
   },
+  "mockup.v2.captcha.test": {
+    "message": "キャプチャをテスト"
+  },
+  "mockup.v2.captcha.state": {
+    "message": "状態"
+  },
+  "mockup.v2.captcha.statePh": {
+    "message": "キャプチャの状態を選択"
+  },
+  "mockup.v2.captcha.on": {
+    "message": "有効"
+  },
+  "mockup.v2.captcha.onDesc": {
+    "message": "チャンネルの常設ボタンから、Discord のアクティビティ内でパズルを開いて解きます"
+  },
+  "mockup.v2.captcha.keypad": {
+    "message": "Discord 内のパッド（非推奨）"
+  },
+  "mockup.v2.captcha.keypadDesc": {
+    "message": "アクティビティなしで、シャッフルされたパッドに画像のコードを入力します"
+  },
+  "mockup.v2.captcha.timeoutOffHint": {
+    "message": "未認証のアカウントはサーバーに残り、メンバーにDMを送れます。時間を設定するか、/dmlock でDMを閉じてください。"
+  },
+  "mockup.v2.captcha.consent": {
+    "message": "Activityの同意"
+  },
+  "mockup.v2.captcha.consentHint": {
+    "message": "パズルの前に表示される、データに関する案内ステップ。国が不明なメンバーは、欧州経済領域(EEA)のメンバーとして扱われます。"
+  },
+  "mockup.v2.captcha.consentPh": {
+    "message": "同意ステップを表示する対象を選択"
+  },
+  "mockup.v2.captcha.consentOffDesc": {
+    "message": "このステップは誰にも表示されません"
+  },
+  "mockup.v2.captcha.consentEea": {
+    "message": "EEAのメンバー"
+  },
+  "mockup.v2.captcha.consentEeaDesc": {
+    "message": "EEAのメンバーと国が不明なメンバーに表示"
+  },
+  "mockup.v2.captcha.consentAll": {
+    "message": "全員"
+  },
+  "mockup.v2.captcha.consentAllDesc": {
+    "message": "国に関係なく、すべてのメンバーに表示"
+  },
   "premium.compare.row.preventiveSlowmode": {
     "message": "予防スローモード（最大 6 チャンネル）"
   },
@@ -7938,6 +8070,9 @@
   "mockup.v2.files.server.blocked": {
     "message": "ブロックする拡張子"
   },
+  "mockup.v2.files.server.docs": {
+    "message": "グループにチェックを入れるか、カンマ区切りで拡張子を入力します（`exe, msi`）。両方でも構いません。ドットは省略できます。"
+  },
   "mockup.v2.files.disguised.name": {
     "message": "破損したファイルを常に拒否"
   },
@@ -7998,11 +8133,20 @@
   "mockup.v2.files.channels.blockDescription": {
     "message": "これらの拡張子のファイルは削除されます"
   },
+  "mockup.v2.files.channels.hint": {
+    "message": "カテゴリのルールは、その中のすべてのチャンネルに適用されます。ルールで指定された拡張子は、より限定的なルールが優先されます：チャンネル、カテゴリ、サーバーの順です。"
+  },
+  "mockup.v2.files.channels.premiumRequired": {
+    "message": "プレミアムなしではチャンネルのルールは1件のみ適用され、カテゴリは使えません。プレミアムなら最大 {max} 件まで設定できます。"
+  },
   "mockup.v2.files.remove.title": {
     "message": "チャンネルを削除"
   },
   "mockup.v2.files.remove.label": {
     "message": "削除するチャンネル"
+  },
+  "mockup.v2.files.desc": {
+    "message": "特定の拡張子をブロックするか、特定の拡張子のみ許可します。サーバー全体でも、チャンネルごとでも設定できます。運営チームは対象外です。"
   },
   "premium.scene.slowmode.off": {
     "message": "オフ"
@@ -8247,5 +8391,9 @@
   },
   "mockup.captcha.cardMember": {
     "message": "1,234 番目のメンバー"
+  },
+  "learn.captcha-discord.s5.i6": {
+    "message": "Activity が開かない場合、メンバーはブラウザで認証できます。このページも Discord のプロキシを経由するため、IP アドレスは記録されません。",
+    "description": "li"
   }
 }

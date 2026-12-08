@@ -104,7 +104,7 @@ When an earlier, still active sanction is found, you can:
 
 ## ⚙️ Sanctions configuration {#config}
 
-All sanction settings are on a single screen:
+All sanction settings are on a single screen. Its switches are grouped into two rows, each set in a window with "**Edit**": "**Sync options**" (the [Discord quarantine](#discord-quarantine) and the warn for messages blocked by Discord's AutoMod) and "**Visibility settings**" (the [sanctions privacy](#sanctions-privacy) and the [media display](#show-medias)).
 
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Moderation**" tab.
@@ -210,7 +210,7 @@ Configure the sanctions privacy level to control what information members can ac
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Moderation**" tab.
 3. Click "**Configure**" next to "**Sanctions**".
-4. Click "**Edit**" next to "**Sanctions Privacy**".
+4. Click "**Edit**" next to "**Visibility settings**".
 5. In the window, choose the desired "**Access level**":
 
 | **Level**                           | **Description**                                                                                     |
@@ -235,7 +235,8 @@ Configure the display of media in sanction reasons. When this option is disabled
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Moderation**" tab.
 3. Click "**Configure**" next to "**Sanctions**".
-4. Click "**Enable**" or "**Disable**" next to "**Show medias**".
+4. Click "**Edit**" next to "**Visibility settings**".
+5. Check or uncheck "**Show images from the reason**", then confirm.
 
 ## ✨ Sanction names <span className="badge-premium">Premium</span> {#custom-names}
 
@@ -281,7 +282,7 @@ The "**Appeal link**" button only appears on [Premium](/en/premium) servers.
 
 ## 🔗 Alt accounts {#alt}
 
-With the Identity Update (planned for 3.7.0, already in beta), the accounts a single person uses can be linked with the `/alt` command: banning one bans the others, and each sanction extends to the group according to your settings. Everything is explained on the [Alt Accounts](./alt-accounts.md) page.
+With the Identity Update (in experimentation, already in beta), the accounts a single person uses can be linked with the `/alt` command: banning one bans the others, and each sanction extends to the group according to your settings. Everything is explained on the [Alt Accounts](./alt-accounts.md) page.
 
 ## 📊 Sanctions logs {#logs}
 

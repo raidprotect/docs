@@ -5677,7 +5677,7 @@
     "description": "Mockup /settings V2"
   },
   "mockup.v2.welcome.textDoc": {
-    "message": "Các biến khả dụng: `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{server.name}` · `{server.member_count}` · `{server.id}`\nĐể trống ô này để quay lại tin nhắn mặc định.",
+    "message": "Các biến khả dụng: `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{user.created}` (thời điểm tạo tài khoản, ví dụ “3 năm trước”) · `{server.name}` · `{server.member_count}` · `{server.id}`\nĐể trống ô này để quay lại tin nhắn mặc định.",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.minage.jailDoc": {
@@ -8247,5 +8247,153 @@
   },
   "mockup.captcha.cardMember": {
     "message": "Thành viên số 1.234"
+  },
+  "learn.captcha-discord.s5.i6": {
+    "message": "Nếu Activity không mở được, thành viên có thể xác minh trong trình duyệt của mình: trang này cũng đi qua proxy của Discord, mà không ghi nhận địa chỉ IP của họ.",
+    "description": "li"
+  },
+  "mockup.v2.files.desc": {
+    "message": "Chặn một số phần mở rộng tệp hoặc chỉ cho phép một số, trên toàn máy chủ hoặc theo kênh. Đội ngũ của bạn không bao giờ bị nhắm đến."
+  },
+  "mockup.v2.files.channels.hint": {
+    "message": "Quy tắc của một danh mục áp dụng cho mọi kênh trong đó. Một phần mở rộng được nêu trong nhiều quy tắc sẽ theo quy tắc cụ thể nhất: kênh, rồi danh mục, rồi máy chủ."
+  },
+  "mockup.v2.files.channels.premiumRequired": {
+    "message": "Không có premium, chỉ áp dụng một quy tắc kênh và không dùng được danh mục; tối đa {max} quy tắc với premium."
+  },
+  "mockup.v2.files.server.docs": {
+    "message": "Chọn các nhóm, nhập các phần mở rộng cách nhau bằng dấu phẩy (`exe, msi`), hoặc cả hai. Dấu chấm là tùy chọn."
+  },
+  "mockup.v2.antiraid.frozenDesc2": {
+    "message": "Những người vào chờ sau captcha và giải nó sau đợt tấn công"
+  },
+  "mockup.v2.captcha.test": {
+    "message": "Thử captcha"
+  },
+  "mockup.v2.captcha.state": {
+    "message": "Trạng thái"
+  },
+  "mockup.v2.captcha.statePh": {
+    "message": "Chọn trạng thái của captcha"
+  },
+  "mockup.v2.captcha.on": {
+    "message": "Đã bật"
+  },
+  "mockup.v2.captcha.onDesc": {
+    "message": "Một nút cố định trong kênh mở câu đố cần giải trong một Activity Discord"
+  },
+  "mockup.v2.captcha.keypad": {
+    "message": "Bàn phím trong Discord (không khuyến nghị)"
+  },
+  "mockup.v2.captcha.keypadDesc": {
+    "message": "Mã dạng hình ảnh nhập trên bàn phím xáo trộn, không cần Activity"
+  },
+  "mockup.v2.captcha.timeoutOffHint": {
+    "message": "Tài khoản chưa xác minh vẫn ở lại máy chủ và có thể nhắn tin riêng cho thành viên. Hãy đặt một thời hạn, hoặc đóng tin nhắn riêng bằng /dmlock."
+  },
+  "mockup.v2.captcha.consent": {
+    "message": "Đồng ý của Activity"
+  },
+  "mockup.v2.captcha.consentHint": {
+    "message": "Bước thông tin về dữ liệu, hiển thị trước câu đố. Thành viên không rõ quốc gia được coi như thành viên thuộc Khu vực kinh tế châu Âu (EEA)."
+  },
+  "mockup.v2.captcha.consentPh": {
+    "message": "Chọn người thấy bước đồng ý"
+  },
+  "mockup.v2.captcha.consentOffDesc": {
+    "message": "Bước này không hiển thị cho ai"
+  },
+  "mockup.v2.captcha.consentEea": {
+    "message": "Thành viên EEA"
+  },
+  "mockup.v2.captcha.consentEeaDesc": {
+    "message": "Hiển thị cho thành viên EEA và thành viên không rõ quốc gia"
+  },
+  "mockup.v2.captcha.consentAll": {
+    "message": "Mọi người"
+  },
+  "mockup.v2.captcha.consentAllDesc": {
+    "message": "Hiển thị cho mọi thành viên, bất kể quốc gia"
+  },
+  "mockup.v2.welcome.look": {
+    "message": "Giao diện"
+  },
+  "mockup.v2.welcome.options": {
+    "message": "Tùy chọn"
+  },
+  "mockup.v2.welcome.optionsBtn": {
+    "message": "Chỉnh"
+  },
+  "mockup.v2.welcome.textRandom": {
+    "message": "Mỗi thành viên mới nhận một trong các tin nhắn đã điền, chọn ngẫu nhiên."
+  },
+  "mockup.v2.welcome.textN1": {
+    "message": "Tin nhắn 1"
+  },
+  "mockup.v2.welcome.textLimit": {
+    "message": "Tối đa 400 ký tự."
+  },
+  "mockup.v2.welcome.textN2": {
+    "message": "Tin nhắn 2"
+  },
+  "mockup.v2.welcome.textN3": {
+    "message": "Tin nhắn 3 (Premium)"
+  },
+  "mockup.v2.welcome.textN4": {
+    "message": "Tin nhắn 4 (Premium)"
+  },
+  "mockup.v2.welcome.lookFormat": {
+    "message": "Định dạng tin nhắn"
+  },
+  "mockup.v2.welcome.formatEmbed": {
+    "message": "Embed"
+  },
+  "mockup.v2.welcome.formatEmbedDesc": {
+    "message": "Định dạng cổ điển: văn bản và thẻ nằm trong một embed."
+  },
+  "mockup.v2.welcome.formatV2": {
+    "message": "Thành phần V2"
+  },
+  "mockup.v2.welcome.formatV2Desc": {
+    "message": "Văn bản, thẻ và các nút nằm trong một khối duy nhất."
+  },
+  "mockup.v2.welcome.lookFormatHint": {
+    "message": "Hình thức của tin nhắn gửi mỗi khi có thành viên mới."
+  },
+  "mockup.v2.welcome.lookBackground": {
+    "message": "Nền của thẻ"
+  },
+  "mockup.v2.welcome.bgDefaultDesc": {
+    "message": "Màu chuyển sắc RaidProtect, mặc định."
+  },
+  "mockup.v2.welcome.bgLight": {
+    "message": "Trơn sáng"
+  },
+  "mockup.v2.welcome.bgLightDesc": {
+    "message": "Nền sáng đơn sắc, không chuyển sắc."
+  },
+  "mockup.v2.welcome.bgDark": {
+    "message": "Trơn tối"
+  },
+  "mockup.v2.welcome.bgDarkDesc": {
+    "message": "Nền tối đơn sắc, không chuyển sắc."
+  },
+  "mockup.v2.welcome.bgCustom": {
+    "message": "Màu tùy chỉnh"
+  },
+  "mockup.v2.welcome.bgCustomDesc": {
+    "message": "Màu bạn chọn, với premium."
+  },
+  "mockup.v2.welcome.lookBackgroundHint": {
+    "message": "Nền của ảnh chào mừng gửi kèm tin nhắn."
+  },
+  "mockup.v2.welcome.bgHex": {
+    "message": "Màu nền (premium)"
+  },
+  "mockup.v2.welcome.bgHexHint": {
+    "message": "Mã thập lục phân, ví dụ #5865F2. Khi điền, sẽ chọn “Màu tùy chỉnh”."
+  },
+  "mockup.v2.welcome.mentionDesc": {
+    "message": "Việc nhắc đến sẽ thông báo cho thành viên khi tin nhắn được gửi."
   }
 }

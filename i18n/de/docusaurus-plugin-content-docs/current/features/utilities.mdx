@@ -140,7 +140,7 @@ Bei einer Server-Einladung zeigen wir unter anderem an:
 - **Ein Aktivitätsprofil**: Stoßzeiten und Flauten, Regelmäßigkeit.
 - Eine Schaltfläche „**Server beitreten**“.
 
-Freundes-, private Gruppen-, Aktivitäts- und Live-Einladungen werden ebenfalls erkannt.
+Freundes-, private Gruppen-, Aktivitäts- und Live-Einladungen werden ebenfalls erkannt. Für die Einladungen Ihres eigenen Servers siehe [`/invites`](./invites.md).
 
 :::info
 Auf einem Server ist die Antwort ephemer, und der Befehl erfordert standardmäßig die Berechtigung „**Nachrichten verwalten**“. Wenn Sie RaidProtect zu Ihrem Discord-Konto hinzufügen, können Sie `/inviteinfo` auch in DMs und privaten Gruppen verwenden: Die Antwort ist dann in der Unterhaltung sichtbar. Der Befehl `inviteinfo` ist [per Präfix verwendbar](../guides/prefix.md) (Alias `ii`).
@@ -299,26 +299,86 @@ Ist das Ziel ein Servermitglied, umfassen die zusätzlichen Informationen:
 
 ## 🎨 Informationen zu einer Rolle {#roleinfo}
 
-:::info Experiment: Logging Update
-`/roleinfo` ist Teil der **Logging Update**, die für Version 3.8.0 geplant ist. Bis zu ihrer Veröffentlichung befindet sich der Befehl in der Experimentierphase, als öffentliche Beta für [Premium](/de/premium)-Server.
-:::
-
-Der Befehl `/roleinfo` zeigt das Profil einer Rolle des Servers an.
+Der Befehl `/roleinfo` zeigt das Profil einer Rolle des Servers an, einschließlich der gefährlichen Berechtigungen, die sie in den Überschreibungen der Kanäle erhält und die die Rollenliste von Discord nie anzeigt.
 
 Verwenden Sie den Befehl: ```/roleinfo [Rolle]```
 
-- **Name**, Erwähnung und ID
-- **Farbe** oder Farbverlauf, **Symbol** oder Emoji
-- **Erstellungsdatum** und **Position** in der Rollenliste
-- **Separat angezeigt** und **erwähnbar**
-- **Herkunft**: Rolle eines Bots, einer Integration, der Boosts, eines Abonnements oder verknüpfte Rolle
-- **Anzahl der Mitglieder** (bei `@everyone` alle Mitglieder des Servers)
-- **Gefährliche Berechtigungen**: ja oder nein für alle, die Details nur für Moderatoren
+Die Antwort ist ephemer: Nur Sie sehen sie. Jeder kann den Befehl ausführen, aber ein Teil des Profils ist den Moderatoren vorbehalten (dem Eigentümer oder einem Mitglied mit der Berechtigung **Administrator**, einer Verwaltungs- oder einer Moderationsberechtigung).
 
-Die rollenbezogenen [Server-Logs](./logs.md) (Rolle erstellt oder geändert, Rolle einem Mitglied hinzugefügt oder entfernt) haben eine Schaltfläche „**Rolle**“, die dieses Profil öffnet.
+**Für alle:**
+
+- **Name**, Erwähnung und ID, **Symbol** oder Emoji
+- **Erstellungsdatum** und **Anzahl der Mitglieder** (nie die Liste der Mitglieder)
+- **Farbe** oder Farbverlauf
+- **Position** in der Rollenliste, mit „über RaidProtect“ oder „unter RaidProtect“
+- **Herkunft**: Rolle eines Bots, einer Integration, der Boosts, eines Abonnements oder verknüpfte Rolle
+- **Separat angezeigt** und **Erwähnbar**, nur wenn das zutrifft
+- **Gefährliche Berechtigungen**: ihre Anzahl und die Anzahl der Kanäle, in denen die Rolle eine Überschreibung hat
+
+**Für Moderatoren zusätzlich:**
+
+- **Warnungen** oben im Profil: eine **defekte Einstellung** (die Rolle wird von einem Modul von RaidProtect genutzt, steht aber über seiner eigenen, sodass RaidProtect sie weder vergeben noch entfernen kann), eine Rolle **über RaidProtect** (RaidProtect kann ein Mitglied, das sie trägt, nicht sanktionieren), eine Rolle, die **für alle erwähnbar** ist.
+- Die Details der **gefährlichen Berechtigungen** und der **weiteren Berechtigungen**.
+- Die **Kanal-Überschreibungen**: die ersten 3, die mit einer gefährlichen Berechtigung zuerst, dann eine Schaltfläche „**Alle N Überschreibungen anzeigen**“, die die vollständige Liste sendet.
+- **Von RaidProtect verwendet**: die Einstellungen, die die Rolle verwenden (Captcha, automatische Rollen, Rollen der Bots, Jail, Mute, Tag-Rolle, Dienst-Rolle, vertrauenswürdige Rolle der Meldungen, ignorierte Rollen…), jeweils mit einem Link, höchstens 10 Zeilen.
 
 :::info
-Der Befehl `roleinfo` ist [per Präfix verwendbar](../guides/prefix.md) (Alias `ri`), nur auf einem Server.
+Der Befehl `roleinfo` ist [per Präfix verwendbar](../guides/prefix.md) (Alias `ri`), nur auf einem Server. Mit der [Logging Update](./logs.md) haben rollenbezogene Logs eine Schaltfläche „**Rolle**“, die dieses Profil öffnet.
+:::
+
+## 📺 Informationen zu einem Kanal {#channel-info}
+
+Der Befehl `/channel info` zeigt das Profil eines Kanals an: wer ihn sehen kann, die Überschreibungen jeder Rolle und die Module von RaidProtect, die ihn verwenden.
+
+Verwenden Sie den Befehl: ```/channel info [#channel]```
+
+Ohne Kanal wird das Profil des Kanals angezeigt, in dem Sie den Befehl ausführen. Die Antwort ist ephemer. Wie die anderen `/channel`-Befehle erfordert er standardmäßig die Berechtigung **Kanäle verwalten** und ist auf 5 Profile pro Minute und Mitglied begrenzt.
+
+Das Profil zeigt:
+
+- **Die Identität des Kanals**: Typ (Text, Sprache, Ankündigungen, Forum, Medien, Stage, Kategorie oder Thread), Kategorie oder übergeordneter Kanal, Erstellungsdatum, Thema, Langsammodus und je nach Typ das Mitgliederlimit, die Bitrate, die Region, die Tags, die Anzahl der Nachrichten oder die Archivierung eines Threads. Eine deaktivierte Einstellung wird nicht angezeigt.
+- **Archiviert**, **Gesperrt**, **Altersbeschränkt** und **Mit der Kategorie synchronisiert**, nur wenn das zutrifft.
+- **Den Zugriff**: für alle Mitglieder sichtbar oder privat, dann die Überschreibungen der Rollen (gefährliche Berechtigungen fett), die ersten 3 und eine Schaltfläche „**Alle N Überschreibungen anzeigen**“ für den Rest. Die Überschreibungen von Mitgliedern werden nur gezählt.
+- **Die Warnungen**: eine **defekte Einstellung**, wenn RaidProtect den Kanal nutzt, ihn aber nicht sehen oder darin schreiben kann, und eine Warnung, wenn **@everyone** im Kanal eine gefährliche Berechtigung hat.
+- **Von RaidProtect verwendet**: die Einstellungen, die den Kanal verwenden (Captcha, Logs, Willkommen, Meldungen, HoneyPot, DISCON…), und ein laufendes [`/lock`](./channel-lock.md#lock) oder [`/slowmode`](./moderation.mdx#slowmode).
+
+:::info
+Ein Kanal, den Sie nicht sehen können, ein Kanal eines anderen Servers und ein gelöschter Kanal erhalten dieselbe Antwort: RaidProtect verrät nicht, dass ein privater Kanal existiert. Private Threads sind den Moderatoren vorbehalten. Mit der [Logging Update](./logs.md) haben Logs zu einem Kanal oder Thread eine Schaltfläche „**Kanal**“, die dieses Profil öffnet.
+:::
+
+## 😀 Emojis des Servers {#emojis}
+
+Der Befehl `/emojis` zeigt das Profil eines Emojis an und legt fest, welche Rollen es verwenden dürfen. Er folgt der Standardberechtigung von Discord, **Ausdrücke verwalten**, die Sie in den Integrationen des Servers anpassen können. Die Antworten sind ephemer.
+
+### Profil eines Emojis {#emojis-info}
+
+Verwenden Sie den Befehl: ```/emojis info (emoji)```
+
+Ersetzen Sie `(emoji)` durch ein Emoji des Servers (während der Eingabe vorgeschlagen), seinen Namen, seine ID, oder fügen Sie direkt ein Emoji ein. Das Profil zeigt:
+
+- **Das Emoji** in groß, sein Erstellungsdatum und **wer es hinzugefügt hat** (RaidProtect braucht dafür die Berechtigung **Ausdrücke verwalten**).
+- **Animiert** und **Von einer Integration verwaltet**, nur wenn das zutrifft.
+- **Für diese Rollen reserviert**: die Rollen, die es verwenden dürfen, höchstens 10 angezeigt.
+- **Plätze des Servers**: belegte statische und animierte Emojis, von wie vielen, und die freien Plätze, je nach Boost-Stufe.
+- Eine Warnung, wenn das Emoji **nicht verfügbar** ist, weil der Server die Boost-Stufe verloren hat, die seinen Platz freigab.
+- Die Schaltflächen „**Bild öffnen**“ und „**Zugriff verwalten**“, die `/emojis roles` öffnet.
+
+Ein von einem anderen Server eingefügtes Emoji erhält ein reduziertes Profil, ein Standard-Emoji von Discord sein eigenes Profil.
+
+### Rollen eines Emojis {#emojis-roles}
+
+Verwenden Sie den Befehl: ```/emojis roles (emoji)```
+
+Discord erlaubt es, ein benutzerdefiniertes Emoji bestimmten Rollen vorzubehalten, bietet aber keine Oberfläche dafür. Mit `/emojis roles`:
+
+1. Wählen Sie unter „**Wer es nutzen darf**“ die Option „**Nur diese Rollen**“ oder „**Alle außer diesen Rollen**“.
+2. Wählen Sie die Rollen aus.
+3. Klicken Sie auf „**Speichern**“, aktiv, sobald sich die Auswahl ändert.
+
+Mit „**Alle außer diesen Rollen**“ gibt RaidProtect allen anderen Rollen des Servers Zugriff: Ein Mitglied, das auch eine andere Rolle trägt, behält den Zugriff, und ein Mitglied ohne Rolle verliert ihn. Ohne gewählte Rolle kann jeder das Emoji verwenden.
+
+:::info
+Sie brauchen die Berechtigung **Ausdrücke verwalten**, und RaidProtect ebenfalls. Von einer Integration verwaltete Emojis (zum Beispiel Twitch) können nicht reserviert werden: Discord erlaubt es nicht. Mit der [Logging Update](./logs.md) haben Logs zu einem Emoji eine Schaltfläche „**Emoji**“, die sein Profil öffnet.
 :::
 
 ## ⚖️ Discord-Sanktionen {#discord-sanctions}

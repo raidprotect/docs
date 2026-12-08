@@ -6,7 +6,7 @@ description: "RaidProtect 的日志会记录您 Discord 服务器上发生的一
 **服务器日志**会记录您服务器上发生的事情：谁创建了频道、修改了角色、删除了消息，或将成员从语音频道断开。每条日志都以执行者开头（“@modo 创建了频道 #常规。”），并显示修改前后的内容。
 
 :::info 试验中：Logging Update
-服务器日志属于 **Logging Update**，计划在 3.8.0 版本中推出。在正式发布之前，它们处于试验阶段，面向 [Premium](/zh-CN/premium) 服务器开放公开测试。
+服务器日志属于 **Logging Update**。在正式发布之前，它们处于试验阶段，面向 [Premium](/zh-CN/premium) 服务器开放公开测试。
 :::
 
 ## ⚙️ 配置日志 {#config}
@@ -38,7 +38,7 @@ description: "RaidProtect 的日志会记录您 Discord 服务器上发生的一
 
 被编辑的消息会显示编辑前后的内容。对于较长的消息，只显示改动的行。
 
-当操作的执行者填写了**原因**（可在 Discord 的审核日志中查看）时，该原因会显示在日志中。与角色相关的日志带有“**身份组**”按钮，可打开该角色的 [`/roleinfo`](./utilities.mdx#roleinfo) 信息卡。
+当操作的执行者填写了**原因**（可在 Discord 的审核日志中查看）时，该原因会显示在日志中。与角色相关的日志带有“**身份组**”按钮，可打开该角色的 [`/roleinfo`](./utilities.mdx#roleinfo) 信息卡；与频道或子区相关的日志带有“**频道**”按钮，指向 [`/channel info`](./utilities.mdx#channel-info)；与表情相关的日志带有“**表情**”按钮，指向 [`/emojis info`](./utilities.mdx#emojis-info)。
 
 由 RaidProtect 自身删除的消息（Antispam、HoneyPot、反诈骗、`/clear`）会保留在相应模块的日志中，不会重复记录。
 

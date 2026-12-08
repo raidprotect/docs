@@ -7,8 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 As **contas duplicadas** permitem que sua equipe declare que várias contas do Discord pertencem a uma mesma pessoa. As [sanções](./sanctions.mdx) de uma se estendem então às outras: um membro banido não volta mais com uma segunda conta para burlar a sanção.
 
-:::info Identity Update (3.7.0)
-As contas duplicadas fazem parte da **Identity Update**, prevista para a versão 3.7.0 e já disponível em beta.
+:::info Identity Update
+As contas duplicadas fazem parte da **Identity Update**, em experimentação e já disponível em beta.
 :::
 
 ## ❓ Como funciona? {#working}

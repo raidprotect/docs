@@ -36,8 +36,6 @@ RaidProtect, `#doğrulama` kanalının ve `@Doğrulanmamış` rolünün izinleri
    - `@Doğrulanmamış` rolünün **kanalı görme** ve **eski mesajları görme** iznine **sahip olduğunu** doğrulayın.
    - `@Doğrulanmamış` rolü mesaj **gönderememelidir**: doğrulama “**Doğrula**” düğmesiyle yapılır.
 
-{/* ![Kanal izinleri doğrulaması ekran görüntüsü](../assets/rp-verification-channel-permissions.webp) : “Mesaj Gönder” izinli gösteriliyor, yalnızca Meydan okuma modunda doğru */}
-
 ## 3️⃣ Karşılama kategorisini kontrol edin {#default-category}
 
 Elle düzeltmeyi tercih ediyorsanız:

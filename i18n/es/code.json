@@ -5656,7 +5656,7 @@
     "description": "/settings V2 mockup (Arrivals tab). FR source: Temps de résolution"
   },
   "mockup.v2.welcome.textDoc": {
-    "message": "Variables disponibles: `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{server.name}` · `{server.member_count}` · `{server.id}`\nDeja el campo vacío para volver al mensaje predeterminado.",
+    "message": "Variables disponibles: `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{user.created}` (creación de la cuenta, p. ej. «hace 3 años») · `{server.name}` · `{server.member_count}` · `{server.id}`\nDeja el campo vacío para volver al mensaje predeterminado.",
     "description": "/settings V2 mockup (Arrivals tab). FR source: Variables disponibles : `{user.mention}` · `{user.name}` · `…"
   },
   "mockup.v2.minage.jailDoc": {
@@ -8247,5 +8247,153 @@
   },
   "mockup.captcha.cardMember": {
     "message": "Miembro n.º 1234"
+  },
+  "learn.captcha-discord.s5.i6": {
+    "message": "Si la Activity no se abre, el miembro puede verificarse en su navegador: la página también pasa por el proxy de Discord, sin registrar su dirección IP.",
+    "description": "li"
+  },
+  "mockup.v2.files.desc": {
+    "message": "Bloquea extensiones de archivo o permite solo algunas, en todo el servidor o por canal. Tu equipo nunca es objetivo."
+  },
+  "mockup.v2.files.channels.hint": {
+    "message": "Una regla de categoría vale para todos sus canales. Una extensión nombrada por una regla sigue a la más precisa: canal, luego categoría, luego servidor."
+  },
+  "mockup.v2.files.channels.premiumRequired": {
+    "message": "Sin premium, se aplica una sola regla de canal y las categorías no están disponibles; hasta {max} reglas con premium."
+  },
+  "mockup.v2.files.server.docs": {
+    "message": "Marca grupos, escribe extensiones separadas por comas (`exe, msi`), o ambas cosas. El punto es opcional."
+  },
+  "mockup.v2.antiraid.frozenDesc2": {
+    "message": "Los recién llegados esperan tras el captcha y lo pasan después de la oleada"
+  },
+  "mockup.v2.captcha.test": {
+    "message": "Probar el captcha"
+  },
+  "mockup.v2.captcha.state": {
+    "message": "Estado"
+  },
+  "mockup.v2.captcha.statePh": {
+    "message": "Elegir el estado del captcha"
+  },
+  "mockup.v2.captcha.on": {
+    "message": "Activado"
+  },
+  "mockup.v2.captcha.onDesc": {
+    "message": "Un botón permanente en el canal abre un puzle que se resuelve en una Activity de Discord"
+  },
+  "mockup.v2.captcha.keypad": {
+    "message": "Teclado en Discord (no recomendado)"
+  },
+  "mockup.v2.captcha.keypadDesc": {
+    "message": "Un código en imagen que se escribe en un teclado mezclado, sin Activity"
+  },
+  "mockup.v2.captcha.timeoutOffHint": {
+    "message": "Las cuentas no verificadas permanecen en el servidor y pueden escribir por MD a los miembros. Establece un plazo, o cierra los MD con /dmlock."
+  },
+  "mockup.v2.captcha.consent": {
+    "message": "Consentimiento de la Activity"
+  },
+  "mockup.v2.captcha.consentHint": {
+    "message": "El paso de información sobre los datos, mostrado antes del puzle. Si no se conoce su país, el miembro se trata como un miembro del Espacio Económico Europeo (EEE)."
+  },
+  "mockup.v2.captcha.consentPh": {
+    "message": "Elegir quién ve el consentimiento"
+  },
+  "mockup.v2.captcha.consentOffDesc": {
+    "message": "El paso no se muestra a nadie"
+  },
+  "mockup.v2.captcha.consentEea": {
+    "message": "Miembros del EEE"
+  },
+  "mockup.v2.captcha.consentEeaDesc": {
+    "message": "Se muestra a los miembros del EEE y de países desconocidos"
+  },
+  "mockup.v2.captcha.consentAll": {
+    "message": "Todos"
+  },
+  "mockup.v2.captcha.consentAllDesc": {
+    "message": "Se muestra a todos los miembros, sea cual sea su país"
+  },
+  "mockup.v2.welcome.look": {
+    "message": "Apariencia"
+  },
+  "mockup.v2.welcome.options": {
+    "message": "Opciones"
+  },
+  "mockup.v2.welcome.optionsBtn": {
+    "message": "Ajustar"
+  },
+  "mockup.v2.welcome.textRandom": {
+    "message": "Cada llegada recibe uno de los mensajes rellenados, elegido al azar."
+  },
+  "mockup.v2.welcome.textN1": {
+    "message": "Mensaje 1"
+  },
+  "mockup.v2.welcome.textLimit": {
+    "message": "400 caracteres como máximo."
+  },
+  "mockup.v2.welcome.textN2": {
+    "message": "Mensaje 2"
+  },
+  "mockup.v2.welcome.textN3": {
+    "message": "Mensaje 3 (Premium)"
+  },
+  "mockup.v2.welcome.textN4": {
+    "message": "Mensaje 4 (Premium)"
+  },
+  "mockup.v2.welcome.lookFormat": {
+    "message": "Formato del mensaje"
+  },
+  "mockup.v2.welcome.formatEmbed": {
+    "message": "Embed"
+  },
+  "mockup.v2.welcome.formatEmbedDesc": {
+    "message": "El formato clásico: el texto y la tarjeta en un embed."
+  },
+  "mockup.v2.welcome.formatV2": {
+    "message": "Componentes V2"
+  },
+  "mockup.v2.welcome.formatV2Desc": {
+    "message": "El texto, la tarjeta y los botones en un solo bloque."
+  },
+  "mockup.v2.welcome.lookFormatHint": {
+    "message": "La forma del mensaje enviado en cada llegada."
+  },
+  "mockup.v2.welcome.lookBackground": {
+    "message": "Fondo de la tarjeta"
+  },
+  "mockup.v2.welcome.bgDefaultDesc": {
+    "message": "El degradado de RaidProtect, por defecto."
+  },
+  "mockup.v2.welcome.bgLight": {
+    "message": "Liso claro"
+  },
+  "mockup.v2.welcome.bgLightDesc": {
+    "message": "Un fondo claro liso, sin degradado."
+  },
+  "mockup.v2.welcome.bgDark": {
+    "message": "Liso oscuro"
+  },
+  "mockup.v2.welcome.bgDarkDesc": {
+    "message": "Un fondo oscuro liso, sin degradado."
+  },
+  "mockup.v2.welcome.bgCustom": {
+    "message": "Color personalizado"
+  },
+  "mockup.v2.welcome.bgCustomDesc": {
+    "message": "El color que prefieras, con premium."
+  },
+  "mockup.v2.welcome.lookBackgroundHint": {
+    "message": "El fondo de la imagen de bienvenida enviada con el mensaje."
+  },
+  "mockup.v2.welcome.bgHex": {
+    "message": "Color del fondo (premium)"
+  },
+  "mockup.v2.welcome.bgHexHint": {
+    "message": "Código hexadecimal, por ejemplo #5865F2. Si se rellena, elige «Color personalizado»."
+  },
+  "mockup.v2.welcome.mentionDesc": {
+    "message": "Su mención le notifica al enviar el mensaje."
   }
 }

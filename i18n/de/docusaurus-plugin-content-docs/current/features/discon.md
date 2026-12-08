@@ -33,7 +33,7 @@ Jede Stufe legt die Discord-Verifizierungsstufe Ihres Servers fest: mittel bei S
 
 - **Stufe 4**: Wir aktivieren das Captcha, falls es konfiguriert ist, auch wenn Sie es deaktiviert hatten, ohne seinen Kanal oder seine Rolle zu ändern. Es folgt dann Ihrer Einstellung für den [Auslöser](./captcha.md#trigger): Im Modus **Automatisch** wird es außerhalb eines Raids weiterhin niemandem auferlegt.
 - **Stufe 3**: Das Captcha gilt für alle Neuankömmlinge, unabhängig von seinem Auslöser (siehe [Vorrang vor den Auslösern](#priority)).
-- **Stufen 2 und 1**: Wir stellen das Captcha auf den Modus **Panel** und **frieren es ein**. Die Neuankömmlinge erhalten die Verifizierungsrolle und warten hinter der Tür: Sie können die Aufgabe nicht lösen, solange die Stufe gilt. Sobald die Stufe wieder gesenkt ist, durchlaufen sie das Captcha normal, ohne erneut beitreten zu müssen. Beim Herunterstufen geben wir dem Captcha den Anzeigemodus zurück, den es vorher hatte.
+- **Stufen 2 und 1**: Wir aktivieren das Captcha und **frieren es ein**. Die Neuankömmlinge erhalten die Verifizierungsrolle und warten hinter der Tür: Sie können die Aufgabe nicht lösen, solange die Stufe gilt. Sobald die Stufe wieder gesenkt ist, durchlaufen sie das Captcha normal, ohne erneut beitreten zu müssen. Beim Herunterstufen geben wir dem Captcha den Zustand zurück, den es vorher hatte.
 
 ### DM-Sperre {#dm-lock}
 

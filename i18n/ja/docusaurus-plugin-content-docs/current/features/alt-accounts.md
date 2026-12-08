@@ -7,8 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **複数アカウント**機能では、複数の Discord アカウントが同一人物のものであることを、運営チームが宣言できます。一方への[処罰](./sanctions.mdx)は他方にも及ぶため、BAN されたメンバーが 2 つ目のアカウントで戻ってきて処罰を回避することはできなくなります。
 
-:::info Identity Update (3.7.0)
-複数アカウントは、バージョン 3.7.0 に予定されており、すでにベータで利用できる **Identity Update** の一部です。
+:::info Identity Update
+複数アカウントは、試験運用中で、すでにベータで利用できる **Identity Update** の一部です。
 :::
 
 ## ❓ 仕組み {#working}

@@ -36,8 +36,6 @@ RaidProtect establece por sí mismo los permisos del canal `#verificación` y de
    - Verifica que el rol `@No verificado` **tenga** permiso para **ver el canal** y **leer el historial de mensajes**.
    - `@No verificado` **no debe** poder enviar mensajes: la verificación se hace con el botón “**Verificar**”.
 
-{/* ![Captura de pantalla de la verificación de permisos del canal](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-verification-channel-permissions.webp) : muestra “Enviar mensajes” permitido, cierto solo en modo Desafío */}
-
 ## 3️⃣ Verificar la categoría de bienvenida {#default-category}
 
 Si prefieres corregirlo a mano:

@@ -42,7 +42,7 @@ Discord 的[社群模式](./guides/community.md)只有少數設定才需要，�
 
 - 若 `#raidprotect-logs` 頻道不存在就建立它，僅管理員以及新增機器人的人可見；
 - 移除 `@everyone` 的危險權限（管理員、停權成員、踢出成員、管理伺服器、頻道、角色、訊息、Webhook 與討論串、提及 @everyone、使成員暫時禁言）；
-- 以預設值啟用您選擇的每個模組：前綴 `?`、Auto RaidMode 為 10 秒內 10 位成員、驗證碼採面板模式搭配 `#驗證` 頻道與 `@未驗證` 角色、帳號最短註冊時長 6 小時、啟用 Antispam 與檢舉、`@標籤` 角色、私訊鎖定，以及 [HoneyPot](./features/honeypot.md) 的陷阱頻道。
+- 以預設值啟用您選擇的每個模組：前綴 `?`、Auto RaidMode 為 10 秒內 10 位成員、驗證碼搭配 `#驗證` 頻道與 `@未驗證` 角色、帳號最短註冊時長 6 小時、啟用 Antispam 與檢舉、`@標籤` 角色、私訊鎖定，以及 [HoneyPot](./features/honeypot.md) 的陷阱頻道。
 
 :::tip 停用模組
 在 `/setup` 中取消勾選模組並不會停用它。若要關閉某項功能，請透過 [`/settings`](#settings)。
@@ -76,11 +76,11 @@ Discord 的[社群模式](./guides/community.md)只有少數設定才需要，�
 - **管理**：[處罰](./features/sanctions.mdx)、[多帳號](./features/alt-accounts.md)\*、紀錄、[檢舉](./features/reports.md)與[透明度](./features/transparency.md)。
 - **工具**：[標籤角色](./features/tag-role.md)、[頻道鎖定](./features/channel-lock.md)、[在勤角色](./features/moderation.mdx#onduty)與訊息快取。
 
-\* 3.7.0 版（Identity Update）的新功能，目前已有測試版。
+\* 屬於 Identity Update，目前處於實驗階段，且已有測試版。
 
 每一行都會顯示該設定的目前值和一個按鈕：「**設定**」會開啟專屬畫面，「**編輯**」會開啟輸入視窗。任何變更都會立即生效。
 
-即使 RaidProtect 沒有**管理頻道**或**管理角色**權限，`/settings` 仍可開啟。需要這些權限的每個動作（「**幫我建立一個**」、啟用驗證碼或選擇其頻道、驗證碼顯示模式、HoneyPot、監禁與檢舉的頻道）都會拒絕執行，並指出缺少的權限。在驗證碼畫面上，頻道選單與「**建立**」、「**啟用**」按鈕在 RaidProtect 取得**踢出成員**與**管理角色**權限之前會呈灰色。
+即使 RaidProtect 沒有**管理頻道**或**管理角色**權限，`/settings` 仍可開啟。需要這些權限的每個動作（「**幫我建立一個**」、啟用驗證碼或選擇其頻道、HoneyPot、監禁與檢舉的頻道）都會拒絕執行，並指出缺少的權限。在驗證碼畫面上，頻道選單與「**建立**」、「**啟用**」按鈕在 RaidProtect 取得**踢出成員**與**管理角色**權限之前會呈灰色。
 
 更新後，**新**標記會在兩週內提示剛推出的設定，以及在您尚未開啟之前提示其所屬的分頁。
 

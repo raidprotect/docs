@@ -7,8 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Alt accounts** let your team declare that several Discord accounts belong to the same person. The [sanctions](./sanctions.mdx) of one then extend to the others: a banned member can no longer come back with a second account to get around their sanction.
 
-:::info Identity Update (3.7.0)
-Alt accounts are part of the **Identity Update**, planned for version 3.7.0 and already available in beta.
+:::info Identity Update
+Alt accounts are part of the **Identity Update**, in experimentation and already available in beta.
 :::
 
 ## ❓ How does it work? {#working}

@@ -6,7 +6,7 @@ description: "Die Logs von RaidProtect verfolgen alles, was auf Ihrem Discord-Se
 Die **Server-Logs** halten fest, was auf Ihrem Server passiert: wer einen Kanal erstellt, eine Rolle geändert, eine Nachricht gelöscht oder ein Mitglied aus einem Sprachkanal getrennt hat. Jeder Log beginnt mit seinem Urheber („@modo hat den Kanal #allgemein erstellt.“) und zeigt bei einer Änderung den Zustand davor und danach.
 
 :::info Experiment: Logging Update
-Die Server-Logs sind Teil der **Logging Update**, die für Version 3.8.0 geplant ist. Bis zu ihrer Veröffentlichung befinden sie sich in der Experimentierphase, als öffentliche Beta für [Premium](/de/premium)-Server.
+Die Server-Logs sind Teil der **Logging Update**. Bis zu ihrer Veröffentlichung befinden sie sich in der Experimentierphase, als öffentliche Beta für [Premium](/de/premium)-Server.
 :::
 
 ## ⚙️ Logs konfigurieren {#config}
@@ -38,7 +38,7 @@ Die Kanäle „**Allgemein**“, „**Moderation**“ und „**Captcha**“ der 
 
 Eine bearbeitete Nachricht zeigt den Zustand davor und danach. Bei einer langen Nachricht werden nur die geänderten Zeilen angezeigt.
 
-Hat der Urheber einer Aktion einen **Grund** angegeben (sichtbar im Audit-Log von Discord), erscheint er im Log. Rollenbezogene Logs haben eine Schaltfläche „**Rolle**“, die ihr Profil [`/roleinfo`](./utilities.mdx#roleinfo) öffnet.
+Hat der Urheber einer Aktion einen **Grund** angegeben (sichtbar im Audit-Log von Discord), erscheint er im Log. Rollenbezogene Logs haben eine Schaltfläche „**Rolle**“, die ihr Profil [`/roleinfo`](./utilities.mdx#roleinfo) öffnet, Logs zu einem Kanal oder Thread eine Schaltfläche „**Kanal**“ zu [`/channel info`](./utilities.mdx#channel-info) und Logs zu einem Emoji eine Schaltfläche „**Emoji**“ zu [`/emojis info`](./utilities.mdx#emojis-info).
 
 Von RaidProtect selbst gelöschte Nachrichten (Anti-Spam, HoneyPot, Betrugsschutz, `/clear`) bleiben in den Logs des betreffenden Moduls, ohne Dopplung.
 

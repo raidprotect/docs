@@ -42,7 +42,7 @@ Khi bạn xác nhận, RaidProtect:
 
 - tạo kênh `#raidprotect-logs` nếu chưa có, hiển thị với các quản trị viên và người đã thêm bot;
 - gỡ các quyền nguy hiểm khỏi `@everyone` (Quản trị viên, Cấm, Đuổi, Quản lý máy chủ, kênh, vai trò, tin nhắn, webhook và luồng, Nhắc đến @everyone, Loại trừ tạm thời);
-- bật từng mô-đun đã chọn với giá trị mặc định: tiền tố `?`, Auto RaidMode ở mức 10 thành viên trong 10 giây, captcha ở chế độ Bảng với kênh `#xác-minh` và vai trò `@Chưa xác minh`, tuổi tối thiểu 6 giờ, bật chống spam và báo cáo, vai trò `@Tag`, đóng tin nhắn riêng, kênh bẫy của [HoneyPot](./features/honeypot.md).
+- bật từng mô-đun đã chọn với giá trị mặc định: tiền tố `?`, Auto RaidMode ở mức 10 thành viên trong 10 giây, captcha với kênh `#xác-minh` và vai trò `@Chưa xác minh`, tuổi tối thiểu 6 giờ, bật chống spam và báo cáo, vai trò `@Tag`, đóng tin nhắn riêng, kênh bẫy của [HoneyPot](./features/honeypot.md).
 
 :::tip Tắt một mô-đun
 Bỏ chọn một mô-đun trong `/setup` không tắt nó. Để tắt một tính năng, hãy dùng [`/settings`](#settings).
@@ -76,11 +76,11 @@ Các thiết lập được sắp xếp trong năm thẻ:
 - **Kiểm duyệt**: [hình phạt](./features/sanctions.mdx), [tài khoản phụ](./features/alt-accounts.md)\*, nhật ký, [báo cáo](./features/reports.md) và [minh bạch](./features/transparency.md).
 - **Tiện ích**: [vai trò tag](./features/tag-role.md), [khóa kênh](./features/channel-lock.md), [vai trò đang trực](./features/moderation.mdx#onduty) và lưu đệm tin nhắn.
 
-\* Tính năng mới của phiên bản 3.7.0 (Identity Update), đã có sẵn trong bản beta.
+\* Thuộc Identity Update, đang thử nghiệm và đã có sẵn trong bản beta.
 
 Mỗi dòng hiển thị giá trị hiện tại của thiết lập và một nút: “**Cấu hình**” mở một màn hình riêng, “**Chỉnh sửa**” mở một cửa sổ nhập liệu. Mọi thay đổi được áp dụng ngay lập tức.
 
-`/settings` vẫn mở được dù RaidProtect thiếu quyền **Quản lý kênh** hoặc **Quản lý vai trò**. Mỗi hành động cần các quyền này (“**Tạo một cái cho tôi**”, bật captcha hoặc chọn kênh của nó, chế độ hiển thị captcha, kênh HoneyPot, jail, báo cáo) sẽ từ chối và nêu các quyền còn thiếu. Trên màn hình captcha, bộ chọn kênh và các nút “**Tạo**” và “**Bật**” bị làm mờ chừng nào RaidProtect chưa có **Đuổi thành viên** và **Quản lý vai trò**.
+`/settings` vẫn mở được dù RaidProtect thiếu quyền **Quản lý kênh** hoặc **Quản lý vai trò**. Mỗi hành động cần các quyền này (“**Tạo một cái cho tôi**”, bật captcha hoặc chọn kênh của nó, kênh HoneyPot, jail, báo cáo) sẽ từ chối và nêu các quyền còn thiếu. Trên màn hình captcha, bộ chọn kênh và các nút “**Tạo**” và “**Bật**” bị làm mờ chừng nào RaidProtect chưa có **Đuổi thành viên** và **Quản lý vai trò**.
 
 Sau một bản cập nhật, một huy hiệu **Mới** báo trong hai tuần các thiết lập vừa xuất hiện, cũng như thẻ của chúng chừng nào bạn chưa mở nó.
 

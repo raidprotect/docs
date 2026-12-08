@@ -91,7 +91,7 @@ The default duration is 5 minutes.
 | "**Lock invites**" (default) | Discord closes the server's invites, no one new gets in. | Free, community required |
 | "**Kick everyone arriving**" | Each newcomer is kicked and receives a private message inviting them to come back once raid mode is disabled. | [Premium](/en/premium) |
 | "**Send to the captcha**" | Newcomers pass the captcha instead of being kicked. | Free, active captcha required |
-| "**Captcha frozen during the raid**" | Newcomers wait behind the captcha and pass it after the wave. | Free, active captcha in Panel mode required |
+| "**Captcha frozen during the raid**" | Newcomers wait behind the captcha and pass it after the wave. | Free, active captcha required |
 
 :::tip
 With the captcha actions, set the [captcha trigger](./captcha.md#trigger) to **Automatic**: the captcha then only applies during raids, and your newcomers enter directly the rest of the time.

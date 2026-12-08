@@ -38,9 +38,11 @@ Kênh chào mừng không thể là kênh của captcha, của jail, của Honey
 2. Mở thẻ “**Thành viên mới**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn chào mừng**”.
 4. Trong “**Nội dung tin nhắn**”, nhấp vào “**Văn bản**”.
-5. Viết tin nhắn của bạn (tối đa 1 200 ký tự), rồi xác nhận. Để trống trường này để chỉ gửi thẻ: tin nhắn khi ấy được gửi không có văn bản, và thẻ cùng các [nút](#welcome-buttons) hiển thị riêng lẻ, không có thanh màu.
+5. Viết tin nhắn của bạn trong “**Tin nhắn 1**” (tối đa 400 ký tự mỗi tin nhắn), rồi xác nhận. Để trống tất cả các trường để chỉ gửi thẻ: tin nhắn khi ấy được gửi không có văn bản, và thẻ cùng các [nút](#welcome-buttons) hiển thị riêng lẻ, không có thanh màu.
 
 <SettingsModal name="welcomeText" />
+
+**Nhiều tin nhắn chọn ngẫu nhiên:** hãy điền thêm “**Tin nhắn 2**” để thay đổi lời chào. Mỗi thành viên mới nhận một trong các tin nhắn đã điền, chọn ngẫu nhiên, và bản xem trước trên màn hình hiển thị tin nhắn đầu tiên. Bạn có 2 tin nhắn ở phiên bản miễn phí, 4 tin nhắn với [Premium](/vi/premium) (“**Tin nhắn 3 (Premium)**” và “**Tin nhắn 4 (Premium)**”).
 
 Chừng nào bạn chưa từng đặt văn bản, tin nhắn dùng văn bản mặc định, “Chào mừng `{user.mention}` đến với **`{server.name}`**! 🎉”, bằng ngôn ngữ của máy chủ. Bạn có thể dùng các biến sau:
 
@@ -50,13 +52,35 @@ Chừng nào bạn chưa từng đặt văn bản, tin nhắn dùng văn bản m
 | `{user.name}` | Tên người dùng của họ |
 | `{user.displayname}` | Tên hiển thị của họ |
 | `{user.id}` | [ID](../guides/id.mdx) của họ |
+| `{user.created}` | Ngày tạo tài khoản của họ, dạng tương đối (ví dụ “3 năm trước”) |
 | `{server.name}` | Tên máy chủ |
 | `{server.member_count}` | Số thành viên của máy chủ |
 | `{server.id}` | ID của máy chủ |
 
-### Nhắc đến thành viên {#welcome-mention}
+:::tip
+`{user.created}` giúp đội ngũ của bạn nhận ra ngay một tài khoản được tạo trong cùng ngày, ví dụ: “Chào mừng `{user.mention}`, tài khoản được tạo `{user.created}`.”
+:::
 
-Tùy chọn “**Nhắc đến thành viên**”, bật theo mặc định, thông báo cho thành viên mới khi tin nhắn chào mừng của họ được đăng. Nó chỉ nhắc đến những người mới vào, không bao giờ nhắc @everyone hay các vai trò.
+### Giao diện {#welcome-look}
+
+Nút “**Giao diện**”, trong “**Nội dung tin nhắn**”, mở một cửa sổ với hai thiết lập:
+
+<SettingsModal name="welcomeLook" />
+
+| Thiết lập | Lựa chọn |
+|---|---|
+| “**Định dạng tin nhắn**” | “**Embed**” *(mặc định)*: định dạng cổ điển, văn bản và thẻ nằm trong một embed. “**Thành phần V2**”: văn bản, thẻ và các nút nằm trong một khối duy nhất, với bố cục mới của Discord. |
+| “**Nền của thẻ**” | “**RaidProtect**” *(mặc định)*: màu chuyển sắc RaidProtect. “**Trơn sáng**” hoặc “**Trơn tối**”: một nền đơn sắc, không chuyển sắc. “**Màu tùy chỉnh**” (**Premium**): màu bạn chọn, nhập dạng thập lục phân trong “**Màu nền (premium)**” (ví dụ `#5865F2`). |
+
+Nếu không có Premium, màu tùy chỉnh sẽ không được lưu, nhưng các lựa chọn khác của bạn thì có.
+
+### Tùy chọn {#welcome-mention}
+
+Dòng “**Tùy chọn**” tóm tắt các tùy chọn của tin nhắn. Nhấp vào “**Chỉnh**” để thay đổi chúng trong một cửa sổ:
+
+<SettingsModal name="welcomeOptions" />
+
+- “**Nhắc đến thành viên**”, được đánh dấu theo mặc định: lượt nhắc đến sẽ thông báo cho thành viên mới khi tin nhắn chào mừng của họ được đăng. Nó chỉ nhắc đến những người mới vào, không bao giờ nhắc @everyone hay các vai trò.
 
 ### Nút {#welcome-buttons}
 
@@ -154,7 +178,7 @@ Tài khoản nhận một tin nhắn riêng kèm ngày họ sẽ được truy c
 
 :::info
 - “**Cách ly đến khi đủ tuổi**” cần một Vai trò Jail, được cấu hình trong thẻ “**Kiểm duyệt**” > “**Hình phạt**”. Nếu không có, RaidProtect đề nghị bạn cấu hình nó hoặc chuyển sang “**Cấm đến khi đủ tuổi**”: tài khoản bị đưa ra khỏi máy chủ và lệnh cấm được gỡ tự động vào đúng ngày.
-- “**Giữ lại ở cửa**” cần một captcha đang hoạt động ở chế độ **Bảng (Tương tác)**.
+- “**Giữ lại ở cửa**” cần một [captcha](./captcha.md) đang hoạt động.
 :::
 
 ### 🎫 Bypass tuổi tối thiểu {#bypass-minage}
@@ -171,7 +195,7 @@ Khi thành viên được chấp nhận: ngay khi vào nếu captcha không áp 
 
 ### Có thể bỏ thẻ chào mừng không?
 
-Không, thẻ chào mừng được đính kèm vào mỗi tin nhắn chào mừng. Với Premium, bạn có thể đổi màu của nó.
+Không, thẻ chào mừng được đính kèm vào mỗi tin nhắn chào mừng. Tuy nhiên, bạn có thể đổi nền của nó trong [Giao diện](#welcome-look): màu chuyển sắc RaidProtect, một nền đơn sắc sáng hoặc tối, hoặc một màu bạn chọn với Premium.
 
 ### Có thể cấp bao nhiêu vai trò tự động?
 

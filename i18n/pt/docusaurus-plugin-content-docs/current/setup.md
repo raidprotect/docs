@@ -42,7 +42,7 @@ Na validação, o RaidProtect:
 
 - cria o canal `#raidprotect-logs` se ele não existir, visível para os administradores e para a pessoa que adicionou o bot;
 - retira de `@everyone` as permissões perigosas (Administrador, Banir, Expulsar, Gerenciar servidor, canais, cargos, mensagens, webhooks e threads, Mencionar @everyone, Colocar membros em castigo);
-- ativa cada módulo escolhido com seus valores padrão: prefixo `?`, Auto RaidMode com 10 membros em 10 segundos, captcha no modo Painel com o canal `#verificação` e o cargo `@Não verificado`, idade mínima de 6 horas, anti-spam e denúncias ativados, cargo `@Tag`, bloqueio de DMs, canal-armadilha do [HoneyPot](./features/honeypot.md).
+- ativa cada módulo escolhido com seus valores padrão: prefixo `?`, Auto RaidMode com 10 membros em 10 segundos, captcha com o canal `#verificação` e o cargo `@Não verificado`, idade mínima de 6 horas, anti-spam e denúncias ativados, cargo `@Tag`, bloqueio de DMs, canal-armadilha do [HoneyPot](./features/honeypot.md).
 
 :::tip Desativar um módulo
 Desmarcar um módulo em `/setup` não o desativa. Para desativar uma funcionalidade, passe por [`/settings`](#settings).
@@ -76,11 +76,11 @@ As configurações são organizadas em cinco abas:
 - **Moderação**: [sanções](./features/sanctions.mdx), [contas duplicadas](./features/alt-accounts.md)\*, logs, [denúncias](./features/reports.md) e [transparência](./features/transparency.md).
 - **Utilitários**: [Cargo de Tag](./features/tag-role.md), [bloqueio de canal](./features/channel-lock.md), [cargo em serviço](./features/moderation.mdx#onduty) e cache de mensagens.
 
-\* Novidade da versão 3.7.0 (Identity Update), já disponível em beta.
+\* Faz parte da Identity Update, em experimentação e já disponível em beta.
 
 Cada linha exibe o valor atual da configuração e um botão: “**Configurar**” abre uma tela dedicada, “**Editar**” abre uma janela de entrada. Qualquer mudança se aplica imediatamente.
 
-O `/settings` abre mesmo que o RaidProtect não tenha as permissões **Gerenciar canais** ou **Gerenciar cargos**. Cada ação que precisa delas (“**Criar um para mim**”, ativar o captcha ou escolher o canal dele, modo de exibição do captcha, canal do HoneyPot, do jail, das denúncias) recusa então nomeando as permissões ausentes. Na tela do captcha, o seletor de canal e os botões “**Criar**” e “**Ativar**” ficam desabilitados enquanto o RaidProtect não tiver **Expulsar membros** e **Gerenciar cargos**.
+O `/settings` abre mesmo que o RaidProtect não tenha as permissões **Gerenciar canais** ou **Gerenciar cargos**. Cada ação que precisa delas (“**Criar um para mim**”, ativar o captcha ou escolher o canal dele, canal do HoneyPot, do jail, das denúncias) recusa então nomeando as permissões ausentes. Na tela do captcha, o seletor de canal e os botões “**Criar**” e “**Ativar**” ficam desabilitados enquanto o RaidProtect não tiver **Expulsar membros** e **Gerenciar cargos**.
 
 Após uma atualização, um selo **Novo** sinaliza por duas semanas as configurações que acabaram de chegar, bem como a aba delas enquanto você não a tiver aberto.
 

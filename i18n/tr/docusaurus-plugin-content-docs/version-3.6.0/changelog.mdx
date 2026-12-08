@@ -6,6 +6,60 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
+## 3.7 Advent Takvimi (Aralık 2026) {#3-7-0}
+
+1 Aralık'tan beri her gün bir yenilik yayınlıyoruz: bu, RaidProtect'in Advent Takvimi. Yenilikler, bir sonraki büyük güncellemeye kadar 3.7.0'dan 3.7.8'e kadarki sürümlerle burada gün gün toplanır.
+
+- **1. gün (01.12)**:
+  - [Automod](/docs/beta/features/automod), Diğer sunucular filtresi: yeni [İstisnalar](/docs/beta/features/automod#servers-ignored) ekranı. Filtre, kanalların yanı sıra rolleri ve üyeleri de yok sayabilir, tüm sunucularda.
+  - [Yaptırımların](/docs/beta/features/sanctions#config) ayar ekranı daha derli toplu: seçenekleri “**Senkronizasyon seçenekleri**” ve “**Görünürlük ayarları**” içinde toplanır.
+  - Düzeltme:
+    - [Anti-spam](/docs/beta/features/anti-spam): aynı sayfanın birkaç bölümü yalnızca bir bağlantı olarak sayılır ve yok sayılan kanallar, birden fazla kanala yayılan spam algılamasında da yok sayılır.
+    - Loglara eklenen `.txt` dosyaları aksanlarını ve emojilerini korur.
+    - [HoneyPot](/docs/beta/features/honeypot) ve [ScamLens](/docs/beta/features/scam-images) artık aynı mesaj için iki kez yaptırım uygulamaz.
+    - [Karşılama mesajı](/docs/beta/features/onboarding#welcome-buttons), emojilerinden biri silindiğinde artık bozulmaz.
+    - `/joinlock` hataları daha anlaşılır.
+- **2. gün (02.12), captcha güncellemesi**:
+  - Klasik captcha'nın sonu: tüm doğrulama artık etkileşimli captcha olan [Activity'deki bulmaca](/docs/beta/features/captcha#activity) üzerinden yapılır. Hâlâ eski captcha'yı kullanan sunucular ayarlarını koruyarak otomatik olarak ona geçer ve loglarında bir açıklama mesajı alır. Ayrıntılar [makalemizde](/tr/blog/3.7.0-interactive-captcha).
+  - [Activity açılmazsa](/docs/beta/features/captcha#fallback) üye, Discord'un proxy'si üzerinden geçen bir sayfada tarayıcısında doğrulama yapabilir.
+  - [Activity onayı](/docs/beta/features/captcha#consent) için yeni ayar: kapalı, AEA üyelerinden istenir veya herkesten istenir.
+  - **@Doğrulanmamış** rolünün izinleri ve gördüğü kanallarla ilgili [Captcha ekranı uyarıları](/docs/beta/features/captcha#alerts) Tamam olarak işaretlenebilir.
+  - [Atılmadan önceki süre](/docs/beta/features/captcha#timeout) ile planlanan atmalar, bot yeniden başladığında artık kaybolmaz.
+  - [Anti-spam](/docs/beta/features/anti-spam), Discord'dan gönderilen GIF'lere karşı daha toleranslı.
+  - Eski komutların çoğu embed'lerden Discord'un Bileşenler V2'sine geçer.
+- **3. gün (03.12)**:
+  - [Automod](/docs/beta/features/automod), Diğer sunucular filtresi: [sunucu listelerinin](/docs/beta/features/automod#servers-lists) kendi ekranı var; **Premium** ile liste başına 25 ek yer (25 yerine 50).
+  - Yeni [liste anahtarları](/docs/beta/features/automod#servers-switches): Discord tarafından **doğrulanmış sunuculara** ve **10.000 üyeden büyük sunuculara** izin verin, **18+ sunucuları** ve **1.000 üyeden küçük sunucuları** reddedin. İki üye eşiği **Premium** ile özelleştirilebilir.
+  - [ScamLens](/docs/beta/features/scam-images): görsel kataloğundaki her listenin [kendi yaptırımı](/docs/beta/features/scam-images#list-sanction) var (**Premium**).
+  - Discord AutoMod: [yaptırımların](/docs/beta/features/sanctions#working) sebebi tetiklenen kuralı belirtir ve engellenen bölümü alıntılar. Discord tarafından zaten engellenmiş bir mesaj artık ikinci kez silinmez ve filtrelerimiz ona yalnızca kendi yaptırımları daha ağırsa yaptırım uygular.
+  - `/settings` içinde kısayollar: “**Benim için bir tane oluştur**” başka kanal ve rol seçicilerine de geliyor ve hassas izinleri nedeniyle reddedilen bir rol, “**Bu izinleri kaldır**” ile tek tıkla düzeltilir.
+  - Captcha ekranının üstündeki “**Captcha'yı test et**” düğmesi [Activity'yi test modunda](/docs/beta/features/captcha#test-mode) açar.
+- **4. gün (04.12), karşılama mesajının yenilenmesi**:
+  - Yeni [Görünüm](/docs/beta/features/onboarding#welcome-look) penceresi: mesaj embed olarak veya Discord'un yeni düzeninde, ve karşılama kartının arka planı (RaidProtect gradyanı, düz açık veya koyu ya da **Premium** ile istediğiniz bir renk).
+  - Her katılımda rastgele seçilen [birden fazla karşılama metni](/docs/beta/features/onboarding#welcome-text): 2 veya **Premium** ile 4.
+  - Yeni `{user.created}` değişkeni: gelen üyenin hesabının oluşturulma tarihi.
+  - [Sunucu rehberi düğmeleri](/docs/beta/features/onboarding#welcome-buttons): Server Guide'ınızın eylemleri tek tıkla düğmelere dönüşür.
+  - Metin isteğe bağlıdır: kart tek başına gönderilebilir.
+  - Üyenin etiketlenmesi yeni [Seçenekler](/docs/beta/features/onboarding#welcome-mention) penceresinde ayarlanır.
+- **5. gün (05.12), captcha**:
+  - Activity olmadan yeni [Discord içinde captcha](/docs/beta/features/captcha#keypad): üye bir görseldeki kodu karıştırılmış bir tuş takımında yazar.
+  - [Activity'de](/docs/beta/features/captcha#activity) yeni sınav: parmağınızı kaldırmadan noktaları sırayla birleştirin.
+  - Captcha saldırılara karşı daha dayanıklı ve bir başarının logu geçilen sınavı ve harcanan süreyi belirtir.
+  - Captcha mesajı silinmişse otomatik olarak yeniden gönderilir.
+  - Düzeltme: @everyone artık ne gelişte ne de botlara [otomatik rol](/docs/beta/features/onboarding#autorole) olarak verilir (Discord bunu her katılımda bir hatayla reddediyordu).
+- **6. gün (06.12), bilgi kartları**:
+  - Yeni [`/roleinfo`](/docs/beta/features/utilities#roleinfo) komutu: bir rol hakkında her şey, kanal geçersiz kılmalarında aldığı tehlikeli izinler dahil. Moderatörler ayrıca onu kullanan RaidProtect ayarlarını ve rol RaidProtect'in üstündeyse veya herkes tarafından etiketlenebiliyorsa bir uyarı görür.
+  - Yeni [`/channel info`](/docs/beta/features/utilities#channel-info) komutu: bir kanalı kimin gördüğü, her rolün geçersiz kılmaları (tehlikeli izinler kalın), @everyone'ın orada tehlikeli bir izni varsa bir uyarı ve onu kullanan RaidProtect modülleri.
+  - Yeni [`/emojis info`](/docs/beta/features/utilities#emojis-info) komutu: sunucunun, başka bir sunucunun veya varsayılan bir emoji; onu kimin eklediği, ayrıldığı roller ve sunucuda kalan yuvalarla birlikte.
+  - Yeni [`/emojis roles`](/docs/beta/features/utilities#emojis-roles) komutu: bir emojiyi kullanabilecek rolleri ya da birkaçı hariç tüm rolleri seçin.
+- **7. gün (07.12), davetler**:
+  - Yeni [`/invites`](/docs/beta/features/invites) komutu: Discord'un 1.000 sınırına göre sunucunun davetleri; süresi dolan veya daha önce kullanılmış olanların oranı, en çok kullanılan 3 davet ve davet edilen kişiye ya da oluşturulan davete göre sıralanan en çok davet oluşturan 3 üye ile birlikte.
+  - Silinen davetler dahil, son 15 günde oluşturulan davetlerin bir [grafiği](/docs/beta/features/invites#chart).
+  - [Gelişmiş davetler oluşturun](/docs/beta/features/invites#create): önerilen veya özel süre sonu ve kullanım sayısı, geçici üyelik, katılımda verilen roller ve bir kullanıcı listesine (kimlikler veya dosya) ayrılmış davetler.
+  - Bir davet, hassas izinleri olan bir rolü (yönetici, yönetim, moderasyon…) asla vermez.
+  - [ScamLens](/docs/beta/features/scam-images#working), bir mesaj düzenlenerek eklenen görselleri de analiz eder.
+  - Düzeltme: [anti-spam](/docs/beta/features/anti-spam) mesaj başına en fazla 2 bağlantı sayar ve birkaç bağlantı içeren bir mesaj artık tek başına bağlantı eşiğini tetiklemez.
+
 ## 3.8.0 Logging Update <span className="badge-experiment">Deneme</span> {#3-8-0}
 
 :::info Deneme
@@ -24,7 +78,7 @@ Logging Update deneme aşamasındadır: 3.8.0 sürümüyle çıkışına kadar [
 - [Bildirimlerde](./features/reports.md) yeni “**Sunucudaki mesajlar**” kutusu: bildirimin alt başlığı, silinen mesajlar dahil kanalın son mesajlarını içerir.
 - **Premium**'a ayrılanlar: Kompakt biçim, ses (sahne etkinlikleri dahil), tepki ve bir etkinlikle ilgilenen üyelerin logları, silinen mesajların eklerinin kopyalanması, 15 dakika yerine [6 saat bellekte mesaj](./features/logs.md#cache) ve 3 yerine 15 log kanalına kadar.
 
-## 3.7.0 Identity Update <span className="badge-experiment">Deneme</span> {#3-7-0}
+## Identity Update <span className="badge-experiment">Deneme</span> {#identity-update}
 
 :::info Deneme
 Identity Update deneme aşamasındadır: 3.7.0 sürümüyle çıkışına kadar [Premium](/tr/premium) sunucular için herkese açık betadır. İçeriği hâlâ değişebilir.

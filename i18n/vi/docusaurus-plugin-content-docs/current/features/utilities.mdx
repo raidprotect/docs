@@ -140,7 +140,7 @@ Với lời mời vào máy chủ, chúng tôi hiển thị đặc biệt:
 - **Hồ sơ hoạt động**: giờ cao điểm và thấp điểm, độ đều đặn.
 - Một nút “**Tham gia máy chủ**”.
 
-Các lời mời kết bạn, nhóm riêng tư, hoạt động và livestream cũng được nhận diện.
+Các lời mời kết bạn, nhóm riêng tư, hoạt động và livestream cũng được nhận diện. Với các lời mời của chính máy chủ của bạn, hãy xem [`/invites`](./invites.md).
 
 :::info
 Trên một máy chủ, phản hồi là tạm thời và lệnh mặc định yêu cầu quyền “**Quản lý tin nhắn**”. Nếu bạn thêm RaidProtect vào tài khoản Discord của mình, bạn cũng có thể dùng `/inviteinfo` trong tin nhắn riêng và trong các nhóm riêng tư: khi đó phản hồi hiển thị trong cuộc trò chuyện. Lệnh `inviteinfo` có thể [dùng qua tiền tố](../guides/prefix.md) (bí danh `ii`).
@@ -299,26 +299,86 @@ Nếu đối tượng là một thành viên của máy chủ, các thông tin b
 
 ## 🎨 Thông tin của một vai trò {#roleinfo}
 
-:::info Thử nghiệm: Logging Update
-`/roleinfo` thuộc **Logging Update**, dự kiến cho phiên bản 3.8.0. Trong khi chờ phát hành, lệnh đang thử nghiệm, ở dạng bản beta công khai cho các máy chủ [Premium](/vi/premium).
-:::
-
-Lệnh `/roleinfo` hiển thị thông tin của một vai trò trên máy chủ.
+Lệnh `/roleinfo` hiển thị thông tin của một vai trò trên máy chủ, bao gồm cả các quyền nguy hiểm mà vai trò nhận được trong phần ghi đè quyền của các kênh, những quyền mà danh sách vai trò của Discord không bao giờ hiển thị.
 
 Dùng lệnh: ```/roleinfo [role]```
 
-- **Tên**, lượt nhắc đến và ID
-- **Màu** hoặc dải màu, **biểu tượng** hoặc emoji
-- **Ngày tạo** và **vị trí** trong danh sách vai trò
-- **Hiển thị riêng** và **có thể nhắc đến**
-- **Nguồn gốc**: vai trò của một bot, của một tích hợp, của lượt boost, của một gói đăng ký hoặc vai trò liên kết
-- **Số thành viên** (với `@everyone`, tất cả thành viên của máy chủ)
-- **Quyền nhạy cảm**: có hoặc không với mọi người, chi tiết chỉ dành cho người kiểm duyệt
+Phản hồi là tạm thời: chỉ mình bạn thấy. Ai cũng có thể dùng lệnh, nhưng một phần thông tin chỉ dành cho người kiểm duyệt (chủ sở hữu, hoặc một thành viên có quyền **Quản trị viên**, một quyền quản lý hoặc một quyền kiểm duyệt).
 
-Các [nhật ký máy chủ](./logs.md) liên quan đến một vai trò (vai trò được tạo hoặc sửa, vai trò được thêm hoặc gỡ khỏi một thành viên) có một nút “**Vai trò**” để mở thông tin này.
+**Với mọi người:**
+
+- **Tên**, lượt nhắc đến và ID, **biểu tượng** hoặc emoji
+- **Ngày tạo** và **số thành viên** (không bao giờ là danh sách thành viên)
+- **Màu** hoặc dải màu
+- **Vị trí** trong danh sách vai trò, kèm “cao hơn RaidProtect” hoặc “thấp hơn RaidProtect”
+- **Nguồn gốc**: vai trò của một bot, của một tích hợp, của lượt boost, của một gói đăng ký hoặc vai trò liên kết
+- **Hiển thị riêng** và **Có thể nhắc đến**, chỉ khi đúng như vậy
+- **Quyền nguy hiểm**: số lượng của chúng, và số kênh mà vai trò có một ghi đè quyền
+
+**Với người kiểm duyệt, thêm vào đó:**
+
+- **Cảnh báo** ở đầu thông tin: một **cài đặt lỗi** (vai trò được một mô-đun của RaidProtect sử dụng nhưng nằm cao hơn vai trò của RaidProtect, nên RaidProtect không thể cấp hay gỡ nó), một vai trò **cao hơn RaidProtect** (RaidProtect không thể xử phạt một thành viên mang vai trò đó), một vai trò **ai cũng có thể nhắc đến**.
+- Chi tiết các **quyền nguy hiểm** và các **quyền khác**.
+- Các **ghi đè quyền của kênh**: 3 cái đầu tiên, những cái cấp một quyền nguy hiểm được xếp lên đầu, rồi một nút “**Xem N ghi đè quyền**” gửi danh sách đầy đủ.
+- **Được RaidProtect sử dụng**: các thiết lập dùng vai trò này (captcha, vai trò tự động, vai trò của bot, jail, mute, Vai trò Tag, vai trò đang trực, vai trò tin cậy của báo cáo, vai trò được bỏ qua…), kèm một liên kết tới từng thiết lập, tối đa 10 dòng.
 
 :::info
-Lệnh `roleinfo` có thể [dùng qua tiền tố](../guides/prefix.md) (bí danh `ri`), chỉ trên máy chủ.
+Lệnh `roleinfo` có thể [dùng qua tiền tố](../guides/prefix.md) (bí danh `ri`), chỉ trên máy chủ. Với [Logging Update](./logs.md), các nhật ký liên quan đến một vai trò có một nút “**Vai trò**” để mở thông tin này.
+:::
+
+## 📺 Thông tin của một kênh {#channel-info}
+
+Lệnh `/channel info` hiển thị thông tin của một kênh: ai có thể xem kênh, ghi đè quyền của từng vai trò và các mô-đun RaidProtect sử dụng kênh đó.
+
+Dùng lệnh: ```/channel info [#channel]```
+
+Nếu không chọn kênh, thông tin hiển thị là của kênh nơi bạn dùng lệnh. Phản hồi là tạm thời. Giống các lệnh `/channel` khác, lệnh mặc định yêu cầu quyền **Quản lý kênh**, và bị giới hạn ở 5 lần xem mỗi phút cho mỗi thành viên.
+
+Thông tin hiển thị:
+
+- **Danh tính của kênh**: loại (văn bản, thoại, thông báo, diễn đàn, media, sân khấu, danh mục hoặc luồng), danh mục hoặc kênh cha, ngày tạo, chủ đề, chế độ chậm, và tùy theo loại là giới hạn thành viên, bitrate, khu vực, thẻ, số tin nhắn hoặc việc lưu trữ của một luồng. Một thiết lập đang tắt sẽ không được hiển thị.
+- **Đã lưu trữ**, **Đã khóa**, **Giới hạn độ tuổi** và **Đồng bộ với danh mục**, chỉ khi đúng như vậy.
+- **Quyền truy cập**: mọi thành viên đều thấy hoặc riêng tư, rồi các ghi đè quyền của vai trò (quyền nguy hiểm được in đậm), 3 cái đầu tiên và một nút “**Xem N ghi đè quyền**” cho phần còn lại. Ghi đè quyền của thành viên chỉ được đếm.
+- **Cảnh báo**: một **cài đặt lỗi** khi RaidProtect dùng kênh mà không thể xem hoặc gửi tin vào đó, và một cảnh báo khi **@everyone** có một quyền nguy hiểm trong kênh.
+- **Được RaidProtect sử dụng**: các thiết lập dùng kênh này (captcha, nhật ký, chào mừng, báo cáo, HoneyPot, DISCON…), và một [`/lock`](./channel-lock.md#lock) hoặc một [`/slowmode`](./moderation.mdx#slowmode) đang diễn ra.
+
+:::info
+Một kênh bạn không thể xem, một kênh của máy chủ khác và một kênh đã bị xóa đều nhận cùng một phản hồi: RaidProtect không tiết lộ sự tồn tại của một kênh riêng tư. Các luồng riêng tư chỉ dành cho người kiểm duyệt. Với [Logging Update](./logs.md), các nhật ký liên quan đến một kênh hoặc một luồng có một nút “**Kênh**” để mở thông tin này.
+:::
+
+## 😀 Emoji của máy chủ {#emojis}
+
+Lệnh `/emojis` hiển thị thông tin của một emoji và đặt những vai trò nào được dùng emoji đó. Lệnh theo quyền mặc định của Discord, **Quản lý biểu cảm**, mà bạn có thể điều chỉnh trong phần Tích hợp của máy chủ. Các phản hồi là tạm thời.
+
+### Thông tin của một emoji {#emojis-info}
+
+Dùng lệnh: ```/emojis info (emoji)```
+
+Thay `(emoji)` bằng một emoji của máy chủ (được gợi ý khi nhập), tên của nó, ID của nó, hoặc dán trực tiếp một emoji. Thông tin hiển thị:
+
+- **Emoji** ở kích thước lớn, ngày tạo và **người đã thêm nó** (RaidProtect cần quyền **Quản lý biểu cảm** để biết điều này).
+- **Động** và **Được quản lý bởi một tích hợp**, chỉ khi đúng như vậy.
+- **Dành riêng cho các vai trò này**: các vai trò có thể dùng emoji, hiển thị tối đa 10.
+- **Ô emoji của máy chủ**: số emoji tĩnh và động đã dùng, trên tổng bao nhiêu, và số ô còn trống, theo cấp độ boost.
+- Một cảnh báo khi emoji **không khả dụng**, vì máy chủ đã mất cấp độ boost cung cấp ô của nó.
+- Các nút “**Mở hình ảnh**” và “**Quản lý quyền truy cập**”, nút sau mở `/emojis roles`.
+
+Một emoji được dán từ máy chủ khác nhận thông tin rút gọn, và một emoji mặc định của Discord có thông tin riêng của nó.
+
+### Vai trò của một emoji {#emojis-roles}
+
+Dùng lệnh: ```/emojis roles (emoji)```
+
+Discord cho phép dành riêng một emoji tùy chỉnh cho một số vai trò, nhưng không có giao diện để làm việc đó. Với `/emojis roles`:
+
+1. Trong “**Ai được dùng**”, chọn “**Chỉ các vai trò này**” hoặc “**Tất cả trừ các vai trò này**”.
+2. Chọn các vai trò.
+3. Nhấp vào “**Lưu**”, nút này hoạt động ngay khi lựa chọn thay đổi.
+
+Với “**Tất cả trừ các vai trò này**”, RaidProtect cấp quyền truy cập cho mọi vai trò khác của máy chủ: một thành viên có thêm một vai trò khác vẫn giữ quyền truy cập, và một thành viên không có vai trò nào sẽ mất quyền. Nếu không chọn vai trò nào, mọi người đều có thể dùng emoji.
+
+:::info
+Bạn cần quyền **Quản lý biểu cảm**, và RaidProtect cũng vậy. Các emoji được quản lý bởi một tích hợp (ví dụ Twitch) không thể được dành riêng: Discord không cho phép điều đó. Với [Logging Update](./logs.md), các nhật ký liên quan đến một emoji có một nút “**Emoji**” để mở thông tin của nó.
 :::
 
 ## ⚖️ Hình phạt Discord {#discord-sanctions}

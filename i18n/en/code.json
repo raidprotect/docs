@@ -5677,8 +5677,89 @@
     "description": "/settings V2 mockup: Arrivals tab"
   },
   "mockup.v2.welcome.textDoc": {
-    "message": "Available variables: `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{server.name}` · `{server.member_count}` · `{server.id}`\nLeave the field empty to go back to the default message.",
+    "message": "Available variables: `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{user.created}` (account creation, e.g. \"3 years ago\") · `{server.name}` · `{server.member_count}` · `{server.id}`\nLeave the field empty to go back to the default message.",
     "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.welcome.look": {
+    "message": "Appearance"
+  },
+  "mockup.v2.welcome.options": {
+    "message": "Options"
+  },
+  "mockup.v2.welcome.optionsBtn": {
+    "message": "Configure"
+  },
+  "mockup.v2.welcome.textRandom": {
+    "message": "Each newcomer receives one of the filled-in messages, picked at random."
+  },
+  "mockup.v2.welcome.textN1": {
+    "message": "Message 1"
+  },
+  "mockup.v2.welcome.textLimit": {
+    "message": "400 characters at most."
+  },
+  "mockup.v2.welcome.textN2": {
+    "message": "Message 2"
+  },
+  "mockup.v2.welcome.textN3": {
+    "message": "Message 3 (Premium)"
+  },
+  "mockup.v2.welcome.textN4": {
+    "message": "Message 4 (Premium)"
+  },
+  "mockup.v2.welcome.lookFormat": {
+    "message": "Message format"
+  },
+  "mockup.v2.welcome.formatEmbed": {
+    "message": "Embed"
+  },
+  "mockup.v2.welcome.formatEmbedDesc": {
+    "message": "The classic format: the text and the card in an embed."
+  },
+  "mockup.v2.welcome.formatV2": {
+    "message": "Components V2"
+  },
+  "mockup.v2.welcome.formatV2Desc": {
+    "message": "The text, the card and the buttons in a single block."
+  },
+  "mockup.v2.welcome.lookFormatHint": {
+    "message": "The shape of the message sent on every arrival."
+  },
+  "mockup.v2.welcome.lookBackground": {
+    "message": "Card background"
+  },
+  "mockup.v2.welcome.bgDefaultDesc": {
+    "message": "The RaidProtect gradient, by default."
+  },
+  "mockup.v2.welcome.bgLight": {
+    "message": "Solid light"
+  },
+  "mockup.v2.welcome.bgLightDesc": {
+    "message": "A plain light background, no gradient."
+  },
+  "mockup.v2.welcome.bgDark": {
+    "message": "Solid dark"
+  },
+  "mockup.v2.welcome.bgDarkDesc": {
+    "message": "A plain dark background, no gradient."
+  },
+  "mockup.v2.welcome.bgCustom": {
+    "message": "Custom color"
+  },
+  "mockup.v2.welcome.bgCustomDesc": {
+    "message": "The color of your choice, with premium."
+  },
+  "mockup.v2.welcome.lookBackgroundHint": {
+    "message": "The background of the welcome image sent with the message."
+  },
+  "mockup.v2.welcome.bgHex": {
+    "message": "Background color (premium)"
+  },
+  "mockup.v2.welcome.bgHexHint": {
+    "message": "Hex code, for example #5865F2. When filled, it picks “Custom color”."
+  },
+  "mockup.v2.welcome.mentionDesc": {
+    "message": "Mentioning them sends a notification when the message is posted."
   },
   "mockup.v2.minage.jailDoc": {
     "message": "**No jail role is configured**\n\nJail holds an account that is too new in the server without showing it anything, then releases it by itself on the right date. It needs a jail role to work.\n\nSet one up, or fall back to a ban: the door closes until the same date, but the account leaves the server.",
@@ -6055,6 +6136,9 @@
   "mockup.v2.antiraid.value": {
     "message": "10 members / 10 seconds",
     "description": "/settings V2 mockup: Bot customization and /setup"
+  },
+  "mockup.v2.antiraid.frozenDesc2": {
+    "message": "People arriving wait behind the captcha and take it after the wave"
   },
   "mockup.v2.reports.name": {
     "message": "Reports",
@@ -7764,6 +7848,54 @@
     "message": "Attempts exhausted: Block 10 min",
     "description": "Mockup v2 — captcha: failure action option \"Block 10 min\""
   },
+  "mockup.v2.captcha.test": {
+    "message": "Test the captcha"
+  },
+  "mockup.v2.captcha.state": {
+    "message": "State"
+  },
+  "mockup.v2.captcha.statePh": {
+    "message": "Choose the captcha state"
+  },
+  "mockup.v2.captcha.on": {
+    "message": "Enabled"
+  },
+  "mockup.v2.captcha.onDesc": {
+    "message": "A permanent button in the channel opens a puzzle to solve in a Discord Activity"
+  },
+  "mockup.v2.captcha.keypad": {
+    "message": "Keypad in Discord (not recommended)"
+  },
+  "mockup.v2.captcha.keypadDesc": {
+    "message": "An image code to type on a shuffled keypad, no Activity"
+  },
+  "mockup.v2.captcha.timeoutOffHint": {
+    "message": "Unverified accounts stay on the server and can DM members. Set a delay, or close DMs with /dmlock."
+  },
+  "mockup.v2.captcha.consent": {
+    "message": "Activity consent"
+  },
+  "mockup.v2.captcha.consentHint": {
+    "message": "The data information step, shown before the puzzle. Without a known country, the member is treated as a member of the European Economic Area (EEA)."
+  },
+  "mockup.v2.captcha.consentPh": {
+    "message": "Choose who sees the consent step"
+  },
+  "mockup.v2.captcha.consentOffDesc": {
+    "message": "The step is shown to nobody"
+  },
+  "mockup.v2.captcha.consentEea": {
+    "message": "EEA members"
+  },
+  "mockup.v2.captcha.consentEeaDesc": {
+    "message": "Shown to members from the EEA and from unknown countries"
+  },
+  "mockup.v2.captcha.consentAll": {
+    "message": "Everyone"
+  },
+  "mockup.v2.captcha.consentAllDesc": {
+    "message": "Shown to all members, whatever their country"
+  },
   "premium.compare.row.preventiveSlowmode": {
     "message": "Preventive slowmode (up to 6 channels)"
   },
@@ -8003,6 +8135,18 @@
   },
   "mockup.v2.files.remove.label": {
     "message": "Channels to remove"
+  },
+  "mockup.v2.files.desc": {
+    "message": "Block file extensions or allow only some, server-wide or per channel. Your team is never targeted."
+  },
+  "mockup.v2.files.channels.hint": {
+    "message": "A category rule applies to all its channels. An extension named by a rule follows the most specific one: channel, then category, then server."
+  },
+  "mockup.v2.files.channels.premiumRequired": {
+    "message": "Without premium, only one channel rule applies and categories are unavailable; up to {max} rules with premium."
+  },
+  "mockup.v2.files.server.docs": {
+    "message": "Tick groups, enter extensions separated by commas (`exe, msi`), or both. The dot is optional."
   },
   "premium.scene.slowmode.off": {
     "message": "off"
@@ -8247,5 +8391,9 @@
   },
   "mockup.captcha.cardMember": {
     "message": "Member #1,234"
+  },
+  "learn.captcha-discord.s5.i6": {
+    "message": "If the Activity does not open, the member can verify in their browser: the page also goes through Discord's proxy, without collecting their IP address.",
+    "description": "li"
   }
 }

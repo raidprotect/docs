@@ -7,6 +7,60 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Discover the detailed list of changes made to RaidProtect.
 
+## 3.7 Advent Calendar (December 2026) {#3-7-0}
+
+Since December 1st, we have been releasing one new feature a day: this is RaidProtect's Advent Calendar. They are gathered here day by day, from versions 3.7.0 to 3.7.8, until the next major update.
+
+- **Day 1 (12/01)**:
+  - [Automod](/docs/beta/features/automod), Other servers filter: new [Exceptions](/docs/beta/features/automod#servers-ignored) screen. In addition to channels, the filter can ignore roles and members, on every server.
+  - The [sanctions](/docs/beta/features/sanctions#config) settings screen is more compact: its options are grouped into "**Sync options**" and "**Visibility settings**".
+  - Fixes:
+    - [Anti-spam](/docs/beta/features/anti-spam): several sections of the same page only count once as a link, and ignored channels are also ignored by the detection of spam across several channels.
+    - `.txt` files attached to logs keep their accents and emojis.
+    - The [HoneyPot](/docs/beta/features/honeypot) and [ScamLens](/docs/beta/features/scam-images) no longer sanction the same message twice.
+    - The [welcome message](/docs/beta/features/onboarding#welcome-buttons) no longer breaks when one of its emojis has been deleted.
+    - `/joinlock` errors are clearer.
+- **Day 2 (12/02), captcha update**:
+  - End of the classic captcha: all verification goes through the [puzzle in the Activity](/docs/beta/features/captcha#activity), the interactive captcha. Servers still on the old captcha switch to it automatically, keeping their settings, and receive an explanation message in their logs. The details are in [our article](/en/blog/3.7.0-interactive-captcha).
+  - [If the Activity does not open](/docs/beta/features/captcha#fallback), the member can verify in their browser, on a page that goes through Discord's proxy.
+  - New [Activity consent](/docs/beta/features/captcha#consent) setting: disabled, asked of members in the EEA, or asked of everyone.
+  - The [Captcha screen alerts](/docs/beta/features/captcha#alerts) about the permissions of the **@Unverified** role and the channels it sees can be marked as OK.
+  - Kicks scheduled by the [timeout before kick](/docs/beta/features/captcha#timeout) are no longer lost when the bot restarts.
+  - The [anti-spam](/docs/beta/features/anti-spam) is more tolerant of GIFs sent from Discord.
+  - Most of the old commands move from embeds to Discord's components V2.
+- **Day 3 (12/03)**:
+  - [Automod](/docs/beta/features/automod), Other servers filter: the [server lists](/docs/beta/features/automod#servers-lists) have their own screen, with 25 more slots per list with **Premium** (50 instead of 25).
+  - New [list switches](/docs/beta/features/automod#servers-switches): allow all servers **verified** by Discord and **servers over 10,000 members**, deny **18+ servers** and **servers under 1,000 members**. Both member thresholds can be customized with **Premium**.
+  - [ScamLens](/docs/beta/features/scam-images): each list of the image catalog has [its own sanction](/docs/beta/features/scam-images#list-sanction) (**Premium**).
+  - Discord's AutoMod: the reason of [sanctions](/docs/beta/features/sanctions#working) names the triggered rule and quotes the blocked passage. A message already blocked by Discord is no longer deleted a second time, and our filters only sanction it if their sanction is heavier.
+  - Shortcuts in `/settings`: "**Create one for me**" comes to more channel and role selectors, and a role refused for its sensitive permissions is fixed in one click with "**Remove these permissions**".
+  - A "**Test the captcha**" button at the top of the Captcha screen opens the [Activity in test mode](/docs/beta/features/captcha#test-mode).
+- **Day 4 (12/04), welcome message overhaul**:
+  - New [Appearance](/docs/beta/features/onboarding#welcome-look) window: the message as an embed or in Discord's new layout, and the background of the welcome card (RaidProtect gradient, plain light or dark, or a color of your choice with **Premium**).
+  - [Several welcome texts](/docs/beta/features/onboarding#welcome-text), picked at random for each arrival: 2, or 4 with **Premium**.
+  - New `{user.created}` variable: the creation date of the newcomer's account.
+  - [Server guide buttons](/docs/beta/features/onboarding#welcome-buttons): the actions of your Server Guide become one-click buttons.
+  - The text is optional: the card can be sent on its own.
+  - The member mention is set in the new [Options](/docs/beta/features/onboarding#welcome-mention) window.
+- **Day 5 (12/05), captcha**:
+  - New [captcha in Discord](/docs/beta/features/captcha#keypad), without the Activity: the member types the code from an image on a shuffled keypad.
+  - New challenge in the [Activity](/docs/beta/features/captcha#activity): connect the dots in order, without lifting your finger.
+  - The captcha resists attacks better, and the log of a success shows the challenge passed and the time taken.
+  - The captcha message is reposted automatically if it has been deleted.
+  - Fix: @everyone is no longer given as an [automatic role](/docs/beta/features/onboarding#autorole), on arrival or to bots (Discord refused it with an error on every arrival).
+- **Day 6 (12/06), information cards**:
+  - New [`/roleinfo`](/docs/beta/features/utilities#roleinfo) command: everything about a role, including the dangerous permissions it receives in channel overrides. Moderators also see the RaidProtect settings that use it, and an alert if it is above RaidProtect or mentionable by everyone.
+  - New [`/channel info`](/docs/beta/features/utilities#channel-info) command: who sees a channel, each role's overrides (dangerous permissions in bold), an alert if @everyone has a dangerous permission there, and the RaidProtect modules that use it.
+  - New [`/emojis info`](/docs/beta/features/utilities#emojis-info) command: an emoji from the server, from another server or a default one, with who added it, the roles it is reserved for and the server's remaining slots.
+  - New [`/emojis roles`](/docs/beta/features/utilities#emojis-roles) command: choose the roles that can use an emoji, or all roles except a few.
+- **Day 7 (12/07), invites**:
+  - New [`/invites`](/docs/beta/features/invites) command: the server's invites against Discord's 1,000 limit, with the share that expires or has already been used, the 3 most used invites and the top 3 creators, ranked by people invited or by invites created.
+  - A [chart](/docs/beta/features/invites#chart) of the invites created over the last 15 days, deleted invites included.
+  - [Create advanced invites](/docs/beta/features/invites#create): suggested or custom expiration and number of uses, temporary membership, roles given on arrival, and invites reserved for a list of users (IDs or file).
+  - An invite never gives a role with sensitive permissions (administrator, management, moderation...).
+  - [ScamLens](/docs/beta/features/scam-images#working) also analyzes images added to a message by editing it.
+  - Fix: the [anti-spam](/docs/beta/features/anti-spam) counts at most 2 links per message, and a message with several links no longer triggers the links threshold on its own.
+
 ## 3.8.0 Logging Update <span className="badge-experiment">Experiment</span> {#3-8-0}
 
 :::info Experiment
@@ -25,7 +79,7 @@ The Logging Update is an experiment: until its release in 3.8.0, it is in public
 - New "**Server messages**" checkbox in [reports](./features/reports.md): the report thread includes the latest messages of the channel, deleted messages included.
 - Reserved for **Premium**: the Compact format, voice logs (stages included), reaction logs and logs of members interested in an event, copying attachments of deleted messages, [6 hours of messages in memory](./features/logs.md#cache) instead of 15 minutes and up to 15 logs channels instead of 3.
 
-## 3.7.0 Identity Update <span className="badge-experiment">Experiment</span> {#3-7-0}
+## Identity Update <span className="badge-experiment">Experiment</span> {#identity-update}
 
 :::info Experiment
 The Identity Update is an experiment: until its release in 3.7.0, it is in public beta for [Premium](/en/premium) servers. Its content may still change.

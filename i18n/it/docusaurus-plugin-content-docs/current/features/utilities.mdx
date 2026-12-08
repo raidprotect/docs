@@ -140,7 +140,7 @@ Per un invito a un server, mostriamo in particolare:
 - **Un profilo di attività**: ore di picco e di calo, regolarità.
 - Un pulsante “**Unisciti al server**”.
 
-Vengono riconosciuti anche gli inviti di amicizia, di gruppo privato, di attività e di live.
+Vengono riconosciuti anche gli inviti di amicizia, di gruppo privato, di attività e di live. Per gli inviti del tuo server, vedi [`/invites`](./invites.md).
 
 :::info
 Su un server, la risposta è effimera e il comando richiede per impostazione predefinita il permesso “**Gestire i messaggi**”. Se aggiungi RaidProtect al tuo account Discord, puoi usare `/inviteinfo` anche nei MP e nei gruppi privati: la risposta è allora visibile nella conversazione. Il comando `inviteinfo` è [utilizzabile tramite prefisso](../guides/prefix.md) (alias `ii`).
@@ -299,26 +299,86 @@ Se il bersaglio è un membro del server, le informazioni aggiuntive includono:
 
 ## 🎨 Informazioni di un ruolo {#roleinfo}
 
-:::info Sperimentazione: Logging Update
-`/roleinfo` fa parte della **Logging Update**, prevista per la versione 3.8.0. In attesa della sua uscita, il comando è in fase di sperimentazione, in beta pubblica per i server [Premium](/it/premium).
-:::
-
-Il comando `/roleinfo` mostra la scheda di un ruolo del server.
+Il comando `/roleinfo` mostra la scheda di un ruolo del server, compresi i permessi pericolosi che riceve negli override dei canali, quelli che l'elenco dei ruoli di Discord non mostra mai.
 
 Usa il comando: ```/roleinfo [role]```
 
-- **Nome**, menzione e ID
-- **Colore** o sfumatura, **icona** o emoji
-- **Data di creazione** e **posizione** nell'elenco dei ruoli
-- **Mostrato separatamente** e **menzionabile**
-- **Origine**: ruolo di un bot, di un'integrazione, dei boost, di un abbonamento o ruolo collegato
-- **Numero di membri** (per `@everyone`, tutti i membri del server)
-- **Permessi sensibili**: sì o no per tutti, il dettaglio solo per i moderatori
+La risposta è effimera: la vedi solo tu. Tutti possono usare il comando, ma una parte della scheda è riservata ai moderatori (il proprietario, o un membro che ha il permesso **Amministratore**, un permesso di gestione o un permesso di moderazione).
 
-I [log del server](./logs.md) legati a un ruolo (ruolo creato o modificato, ruolo aggiunto o rimosso a un membro) hanno un pulsante “**Ruolo**” che apre questa scheda.
+**Per tutti:**
+
+- **Nome**, menzione e ID, **icona** o emoji
+- **Data di creazione** e **numero di membri** (mai l'elenco dei membri)
+- **Colore** o sfumatura
+- **Posizione** nell'elenco dei ruoli, con « sopra RaidProtect » o « sotto RaidProtect »
+- **Origine**: ruolo di un bot, di un'integrazione, dei boost, di un abbonamento o ruolo collegato
+- **Mostrato separatamente** e **Menzionabile**, solo quando è il caso
+- **Permessi pericolosi**: il loro numero, e il numero di canali in cui il ruolo ha un override
+
+**Per i moderatori, in più:**
+
+- **Avvisi** in cima alla scheda: un'**impostazione errata** (il ruolo serve a un modulo di RaidProtect ma è posizionato sopra il suo, quindi RaidProtect non può né assegnarlo né rimuoverlo), un ruolo **sopra RaidProtect** (RaidProtect non può sanzionare un membro che lo possiede), un ruolo **menzionabile da tutti**.
+- Il dettaglio dei **permessi pericolosi** e degli **altri permessi**.
+- Gli **override dei canali**: i primi 3, con in testa quelli che danno un permesso pericoloso, poi un pulsante “**Mostra i N override**” che invia l'elenco completo.
+- **Usato da RaidProtect**: le impostazioni che usano il ruolo (captcha, ruoli automatici, ruoli dei bot, jail, mute, Ruolo del Tag, ruolo in servizio, ruolo di fiducia delle segnalazioni, ruoli ignorati…), con un link a ciascuna, al massimo 10 righe.
 
 :::info
-Il comando `roleinfo` è [utilizzabile tramite prefisso](../guides/prefix.md) (alias `ri`), solo su un server.
+Il comando `roleinfo` è [utilizzabile tramite prefisso](../guides/prefix.md) (alias `ri`), solo su un server. Con la [Logging Update](./logs.md), i log legati a un ruolo hanno un pulsante “**Ruolo**” che apre questa scheda.
+:::
+
+## 📺 Informazioni di un canale {#channel-info}
+
+Il comando `/channel info` mostra la scheda di un canale: chi può vederlo, gli override di ogni ruolo e i moduli di RaidProtect che lo usano.
+
+Usa il comando: ```/channel info [#channel]```
+
+Senza canale, la scheda è quella del canale in cui esegui il comando. La risposta è effimera. Come gli altri comandi `/channel`, richiede per impostazione predefinita il permesso **Gestire i canali**, ed è limitato a 5 schede al minuto per membro.
+
+La scheda mostra:
+
+- **L'identità del canale**: tipo (testuale, vocale, annunci, forum, media, stage, categoria o thread), categoria o canale padre, data di creazione, argomento, slowmode e, a seconda del tipo, il limite di utenti, il bitrate, la regione, i tag, il numero di messaggi o l'archiviazione di un thread. Un'impostazione disattivata non viene mostrata.
+- **Archiviato**, **Bloccato**, **Con limite di età** e **Sincronizzato con la categoria**, solo quando è il caso.
+- **L'accesso**: visibile a tutti i membri o privato, poi gli override dei ruoli (permessi pericolosi in grassetto), i primi 3 e un pulsante “**Mostra i N override**” per il resto. Gli override dei membri vengono solo contati.
+- **Gli avvisi**: un'**impostazione errata** quando RaidProtect usa il canale senza poterlo vedere o scriverci, e un avviso quando **@everyone** ha un permesso pericoloso nel canale.
+- **Usato da RaidProtect**: le impostazioni che usano il canale (captcha, log, benvenuto, segnalazioni, HoneyPot, DISCON…), e un [`/lock`](./channel-lock.md#lock) o uno [`/slowmode`](./moderation.mdx#slowmode) in corso.
+
+:::info
+Un canale che non puoi vedere, un canale di un altro server e un canale eliminato ricevono la stessa risposta: RaidProtect non rivela che un canale privato esiste. I thread privati sono riservati ai moderatori. Con la [Logging Update](./logs.md), i log legati a un canale o a un thread hanno un pulsante “**Canale**” che apre questa scheda.
+:::
+
+## 😀 Emoji del server {#emojis}
+
+Il comando `/emojis` mostra la scheda di un'emoji e imposta quali ruoli possono usarla. Segue il permesso predefinito di Discord, **Gestire le espressioni**, che puoi modificare nelle Integrazioni del server. Le risposte sono effimere.
+
+### Scheda di un'emoji {#emojis-info}
+
+Usa il comando: ```/emojis info (emoji)```
+
+Sostituisci `(emoji)` con un'emoji del server (proposta durante la digitazione), il suo nome, il suo ID, oppure incolla direttamente un'emoji. La scheda mostra:
+
+- **L'emoji** in grande, la sua data di creazione e **chi l'ha aggiunta** (RaidProtect ha bisogno del permesso **Gestire le espressioni** per saperlo).
+- **Animato** e **Gestito da un'integrazione**, solo quando è il caso.
+- **Riservato a questi ruoli**: i ruoli che possono usarla, al massimo 10 mostrati.
+- **Slot del server**: emoji statiche e animate usate, su quante, e gli slot liberi, in base al livello di boost.
+- Un avviso quando l'emoji è **non disponibile**, perché il server ha perso il livello di boost che dava il suo slot.
+- I pulsanti “**Apri l'immagine**” e “**Gestisci gli accessi**”, che apre `/emojis roles`.
+
+Un'emoji incollata da un altro server riceve una scheda ridotta, e un'emoji predefinita di Discord una scheda propria.
+
+### Ruoli di un'emoji {#emojis-roles}
+
+Usa il comando: ```/emojis roles (emoji)```
+
+Discord permette di riservare un'emoji personalizzata ad alcuni ruoli, ma senza l'interfaccia per farlo. Con `/emojis roles`:
+
+1. In “**Chi può usarlo**”, scegli “**Solo questi ruoli**” o “**Tutti tranne questi ruoli**”.
+2. Seleziona i ruoli.
+3. Clicca su “**Salva**”, attivo non appena la selezione cambia.
+
+Con “**Tutti tranne questi ruoli**”, RaidProtect dà l'accesso a tutti gli altri ruoli del server: un membro che ha anche un altro ruolo mantiene l'accesso, e un membro senza alcun ruolo lo perde. Senza ruoli scelti, tutti possono usare l'emoji.
+
+:::info
+Ti serve il permesso **Gestire le espressioni**, e serve anche a RaidProtect. Le emoji gestite da un'integrazione (Twitch, per esempio) non possono essere riservate: Discord non lo permette. Con la [Logging Update](./logs.md), i log legati a un'emoji hanno un pulsante “**Emoji**” che apre la sua scheda.
 :::
 
 ## ⚖️ Sanzioni Discord {#discord-sanctions}

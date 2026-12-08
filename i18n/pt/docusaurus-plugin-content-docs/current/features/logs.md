@@ -6,7 +6,7 @@ description: "Os logs do RaidProtect acompanham tudo o que acontece no seu servi
 Os **logs do servidor** guardam um registro do que acontece no seu servidor: quem criou um canal, alterou um cargo, excluiu uma mensagem ou desconectou um membro de um canal de voz. Cada log começa pelo seu autor (“@mod criou o canal #geral.”) e mostra o antes e o depois de uma modificação.
 
 :::info Experimentação: Logging Update
-Os logs do servidor fazem parte da **Logging Update**, prevista para a versão 3.8.0. Até o lançamento, eles estão em experimentação, em beta público para os servidores [Premium](/pt/premium).
+Os logs do servidor fazem parte da **Logging Update**. Até o lançamento, eles estão em experimentação, em beta público para os servidores [Premium](/pt/premium).
 :::
 
 ## ⚙️ Configurar os logs {#config}
@@ -38,7 +38,7 @@ Os canais “**Diversos**”, “**Moderação**” e “**Captcha**” dos [log
 
 Uma mensagem editada mostra o antes e o depois. Para uma mensagem longa, só as linhas alteradas são exibidas.
 
-Quando o autor de uma ação deu um **motivo** (visível no registro de auditoria do Discord), ele aparece no log. Os logs ligados a um cargo têm um botão “**Cargo**” que abre a sua ficha [`/roleinfo`](./utilities.mdx#roleinfo).
+Quando o autor de uma ação deu um **motivo** (visível no registro de auditoria do Discord), ele aparece no log. Os logs ligados a um cargo têm um botão “**Cargo**” que abre a sua ficha [`/roleinfo`](./utilities.mdx#roleinfo), os ligados a um canal ou a um tópico, um botão “**Canal**” para [`/channel info`](./utilities.mdx#channel-info), e os ligados a um emoji, um botão “**Emoji**” para [`/emojis info`](./utilities.mdx#emojis-info).
 
 As mensagens excluídas pelo próprio RaidProtect (anti-spam, HoneyPot, antigolpe, `/clear`) ficam nos logs do módulo correspondente, sem duplicata.
 

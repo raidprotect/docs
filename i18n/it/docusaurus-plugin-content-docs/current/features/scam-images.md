@@ -16,7 +16,7 @@ ScamLens è **attivato per impostazione predefinita non appena RaidProtect arriv
 
 ## ❓ Come funziona? {#working}
 
-ScamLens confronta ogni immagine pubblicata con le truffe note. Nulla viene letto del testo dei messaggi.
+ScamLens confronta ogni immagine pubblicata con le truffe note, comprese le immagini aggiunte a un messaggio modificandolo: vengono analizzate come quelle di un nuovo messaggio. Nulla viene letto del testo dei messaggi.
 
 A seconda della corrispondenza trovata:
 

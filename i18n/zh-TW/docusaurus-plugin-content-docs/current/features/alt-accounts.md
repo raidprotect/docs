@@ -7,8 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **多帳號**讓您的團隊可以宣告多個 Discord 帳號屬於同一個人。其中一個帳號的[處罰](./sanctions.mdx)會延伸到其他帳號：被停權的成員無法再用第二個帳號回來規避處罰。
 
-:::info Identity Update (3.7.0)
-多帳號屬於預計於 3.7.0 版推出的 **Identity Update**，目前已可在測試版中使用。
+:::info Identity Update
+多帳號屬於 **Identity Update**，目前處於實驗階段，且已可在測試版中使用。
 :::
 
 ## ❓ 運作方式 {#working}

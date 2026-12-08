@@ -6,10 +6,64 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新內容的詳細清單。
 
-## 3.8.0 Logging Update <span className="badge-experiment">實驗</span> {#3-8-0}
+## 3.7 降臨曆（2026 年 12 月） {#3-7-0}
+
+從 12 月 1 日起，我們每天推出一項新功能：這就是 RaidProtect 的降臨曆。這些新功能會按日彙整在這裡，從 3.7.0 到 3.7.8 版，直到下一次大型更新。
+
+- **第 1 天（12/01）**：
+  - [Automod](./features/automod.md) 的其他伺服器過濾器：新的[例外](./features/automod.md#servers-ignored)畫面。除了頻道之外，此過濾器也可以忽略身分組與成員，適用於所有伺服器。
+  - [處罰](./features/sanctions.mdx#config)的設定畫面更加精簡：其選項集中在「**同步選項**」與「**可見度設定**」中。
+  - 修正：
+    - [Antispam](./features/anti-spam.mdx)：同一頁面的多個區段只會算作一個連結，而忽略的頻道也會被多頻道垃圾訊息偵測忽略。
+    - 附加在紀錄中的 `.txt` 檔案會保留重音符號與表情符號。
+    - [HoneyPot](./features/honeypot.md) 與 [ScamLens](./features/scam-images.md) 不會再對同一則訊息處罰兩次。
+    - 當[歡迎訊息](./features/onboarding.md#welcome-buttons)的某個表情符號被刪除時，訊息不會再因此失效。
+    - `/joinlock` 的錯誤訊息更加清楚。
+- **第 2 天（12/02），驗證碼更新**：
+  - 傳統驗證碼走入歷史：所有驗證都改由 [Activity 中的拼圖](./features/captcha.md#activity)，也就是互動式驗證碼進行。仍使用舊版驗證碼的伺服器會自動切換過去，並保留其設定，同時會在紀錄中收到說明訊息。詳細內容請見[我們的文章](/blog/3.7.0-interactive-captcha)。
+  - [若 Activity 無法開啟](./features/captcha.md#fallback)，成員可以在瀏覽器中完成驗證，該頁面會經過 Discord 的代理伺服器。
+  - [Activity 同意聲明](./features/captcha.md#consent)的新設定：停用、向歐洲經濟區（EEA）成員顯示，或向所有人顯示。
+  - [驗證碼畫面的警示](./features/captcha.md#alerts)（關於 **@未驗證** 身分組的權限以及它能看到的頻道）可以標記為沒問題。
+  - [踢出前的時間](./features/captcha.md#timeout)所排定的踢出，不會再因機器人重新啟動而遺失。
+  - [Antispam](./features/anti-spam.mdx) 對從 Discord 傳送的 GIF 更加寬容。
+  - 大多數舊指令從嵌入框改為 Discord 的元件 V2。
+- **第 3 天（12/03）**：
+  - [Automod](./features/automod.md) 的其他伺服器過濾器：[伺服器清單](./features/automod.md#servers-lists)有了自己的畫面，搭配 **Premium** 時每份清單多 25 個名額（50 個而非 25 個）。
+  - 新的[清單開關](./features/automod.md#servers-switches)：允許所有經 Discord **已驗證的伺服器**與**成員多於 10,000 人的伺服器**，拒絕 **18+ 伺服器**與**成員少於 1,000 人的伺服器**。兩個成員數門檻可搭配 **Premium** 自訂。
+  - [ScamLens](./features/scam-images.md)：圖片目錄的每份清單都有[自己的處罰](./features/scam-images.md#list-sanction)（**Premium**）。
+  - Discord 的 AutoMod：[處罰](./features/sanctions.mdx#working)的原因會指出被觸發的規則，並引用被攔截的內容。已被 Discord 攔截的訊息不會再被刪除第二次，且我們的過濾器只有在其處罰比 Discord 的更重時才會處罰。
+  - `/settings` 中的捷徑：更多頻道與身分組選單提供「**幫我建立一個**」，而因敏感權限被拒絕的身分組可以透過「**移除這些權限**」一鍵修正。
+  - 驗證碼畫面頂端的「**測試驗證碼**」按鈕會開啟[測試中的 Activity](./features/captcha.md#test-mode)。
+- **第 4 天（12/04），歡迎訊息改版**：
+  - 新的[外觀](./features/onboarding.md#welcome-look)視窗：以嵌入框或 Discord 的新版面配置呈現訊息，並可設定歡迎卡片的背景（RaidProtect 漸層、純淺色或純深色，或搭配 **Premium** 使用您選擇的顏色）。
+  - [多則歡迎文字](./features/onboarding.md#welcome-text)，每次有人加入時隨機抽選：2 則，搭配 **Premium** 則為 4 則。
+  - 新變數 `{user.created}`：新加入者帳號的建立日期。
+  - [伺服器指南按鈕](./features/onboarding.md#welcome-buttons)：您 Server Guide 中的操作一鍵即可變成按鈕。
+  - 文字為選填：卡片可以單獨發送。
+  - 成員的提及改在新的[選項](./features/onboarding.md#welcome-mention)視窗中設定。
+- **第 5 天（12/05），驗證碼**：
+  - 新的 [Discord 內驗證碼](./features/captcha.md#keypad)，不需要 Activity：成員在打亂的數字鍵盤上輸入圖片中的驗證碼。
+  - [Activity](./features/captcha.md#activity) 中的新挑戰：依序連接各點，過程中手指不離開螢幕。
+  - 驗證碼更能抵禦攻擊，且成功的紀錄會註明通過的挑戰與所花的時間。
+  - 驗證碼的訊息若被刪除，會自動重新發布。
+  - 修正：@everyone 不會再被當作[自動身分組](./features/onboarding.md#autorole)授予，無論是給新加入者或機器人（Discord 每次有人加入時都會以錯誤拒絕）。
+- **第 6 天（12/06），資訊卡**：
+  - 新增 [`/roleinfo`](./features/utilities.mdx#roleinfo) 指令：身分組的完整資訊，包括它在頻道權限覆寫中獲得的危險權限。管理人員還能看到使用它的 RaidProtect 設定，以及當它高於 RaidProtect 或所有人皆可提及時的警示。
+  - 新增 [`/channel info`](./features/utilities.mdx#channel-info) 指令：誰能看到某個頻道、每個身分組的權限覆寫（危險權限以粗體顯示）、當 @everyone 在其中擁有危險權限時的警示，以及使用它的 RaidProtect 模組。
+  - 新增 [`/emojis info`](./features/utilities.mdx#emojis-info) 指令：伺服器的、其他伺服器的或預設的表情符號，附上新增者、限定使用的身分組，以及伺服器剩餘的欄位。
+  - 新增 [`/emojis roles`](./features/utilities.mdx#emojis-roles) 指令：選擇可以使用某個表情符號的身分組，或除少數身分組外的所有身分組。
+- **第 7 天（12/07），邀請**：
+  - 新增 [`/invites`](./features/invites.md) 指令：伺服器邀請相對於 Discord 1,000 上限的狀況，包含會過期或已被使用的比例、使用最多的 3 個邀請，以及前 3 名建立者（可依邀請人數或建立的邀請數排序）。
+  - 過去 15 天內建立的邀請[圖表](./features/invites.md#chart)，包含已刪除的邀請。
+  - [建立進階邀請](./features/invites.md#create)：從選項中選擇或自訂有效期限與使用次數、臨時成員資格、加入時授予的身分組，以及僅限使用者清單（ID 或檔案）使用的邀請。
+  - 邀請絕不會授予帶有敏感權限（管理員、管理、管制等）的身分組。
+  - [ScamLens](./features/scam-images.md#working) 也會分析透過編輯訊息而新增的圖片。
+  - 修正：[Antispam](./features/anti-spam.mdx) 每則訊息最多計算 2 個連結，含有多個連結的訊息不會再單獨觸發連結閾值。
+
+## Logging Update <span className="badge-experiment">實驗</span> {#logging-update}
 
 :::info 實驗
-Logging Update 處於實驗階段：在 3.8.0 正式推出之前，它為 [Premium](/zh-TW/premium) 伺服器提供公開測試版。其內容仍可能變動。
+Logging Update 處於實驗階段，為 [Premium](/zh-TW/premium) 伺服器提供公開測試版。其內容仍可能變動。
 :::
 
 - 新的[伺服器紀錄](./features/logs.md)分為六個類別：頻道與身分組，伺服器，成員，訊息，語音，表情符號與反應。每個類別都有自己的頻道，每個類型都可以停用或[發送到其他地方](./features/logs.md#config)。
@@ -20,14 +74,14 @@ Logging Update 處於實驗階段：在 3.8.0 正式推出之前，它為 [Premi
 - 三種[紀錄格式](./features/logs.md#format)：預設、嵌入與精簡。
 - 新的紀錄類型：Discord 的 AutoMod 規則、活動與感興趣的成員、舞台與發言、伺服器頭像，以及重新排序的身分組。
 - 取自審核日誌的紀錄會顯示執行者提供的原因。
-- 新增 [`/roleinfo`](./features/utilities.mdx#roleinfo) 指令：顯示身分組的資訊卡（顏色、位置、來源、成員數、敏感權限），也可以透過身分組相關紀錄上的「**身分組**」按鈕開啟。
+- 紀錄上的「**身分組**」、「**頻道**」與「**表情符號**」按鈕會開啟 [`/roleinfo`](./features/utilities.mdx#roleinfo)、[`/channel info`](./features/utilities.mdx#channel-info) 與 [`/emojis info`](./features/utilities.mdx#emojis-info) 的資訊卡。
 - [檢舉](./features/reports.md)新增「**伺服器上的訊息**」選項：檢舉的討論串會附上頻道的最新訊息，包含已刪除的訊息。
 - 僅限 **Premium**：精簡格式、語音紀錄（包含舞台）、反應紀錄與對活動感興趣的成員紀錄、複製已刪除訊息的附件、[記憶體中保留 24 小時的訊息](./features/logs.md#cache)（而非 30 分鐘），以及最多 15 個紀錄頻道（而非 3 個）。
 
-## 3.7.0 Identity Update（測試版） {#3-7-0}
+## Identity Update <span className="badge-experiment">實驗</span> {#identity-update}
 
-:::info 測試版
-Identity Update 預計於 3.7.0 版推出，目前已可在測試版中使用。其內容仍可能變動。
+:::info 實驗
+Identity Update 處於實驗階段，目前已可在測試版中使用。其內容仍可能變動。
 :::
 
 - 新增 [`/alt`](./features/alt-accounts.md#alt) 指令與[多帳號](./features/alt-accounts.md)：關聯同一個人的帳號，選擇其主帳號，其處罰（停權、踢出、禁言、監禁、超時、軟停權）會延伸到關聯帳號。解除其中一個的處罰，就會解除所有帳號的處罰。 <SuggestionLink id="404" /> <SuggestionLink id="263" />
@@ -37,7 +91,6 @@ Identity Update 預計於 3.7.0 版推出，目前已可在測試版中使用。
 - 處罰紀錄會列出關聯帳號，嵌入格式下還附有開啟 `/alt` 面板的「**關聯帳號**」按鈕。
 - 新增[每人僅限一個帳號](./features/alt-accounts.md#single-account)設定：次要帳號會被隔離。
 - [驗證碼](./features/captcha.md#activity-alts)能偵測多帳號：它會自行關聯確定是同一個人的帳號，並向您的團隊提議可能的關聯。
-- Automod 的[其他伺服器](./features/automod.md#servers-ignored)過濾器也可以忽略身分組與成員。
 - [關聯帳號的處罰](./features/alt-accounts.md#modes)僅限 **Premium**。沒有 Premium 時，`/alt` 仍可無限制地關聯與查閱帳號，每人僅限一個帳號也仍可使用。
 
 ## 3.6.0 Shield Update (2026/10/28) {#3-6-0}

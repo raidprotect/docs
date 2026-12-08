@@ -140,7 +140,7 @@ For a server invite, we display in particular:
 - **An activity profile**: peak and low hours, regularity.
 - A "**Join the server**" button.
 
-Friend, private group, activity and live invites are also recognized.
+Friend, private group, activity and live invites are also recognized. For your own server's invites, see [`/invites`](./invites.md).
 
 :::info
 On a server, the response is ephemeral and the command requires the "**Manage Messages**" permission by default. If you add RaidProtect to your Discord account, you can also use `/inviteinfo` in DMs and private groups: the response is then visible in the conversation. The `inviteinfo` command is [usable via prefix](../guides/prefix.md) (alias `ii`).
@@ -299,26 +299,86 @@ If the target is a server member, additional info includes:
 
 ## 🎨 Role information {#roleinfo}
 
-:::info Experiment: Logging Update
-`/roleinfo` is part of the **Logging Update**, planned for version 3.8.0. Until its release, the command is an experiment, in public beta for [Premium](/en/premium) servers.
-:::
-
-The `/roleinfo` command shows the profile of a server role.
+The `/roleinfo` command shows the card of a server role, including the dangerous permissions it receives in channel overrides, which Discord's role list never shows.
 
 Use the command: ```/roleinfo [role]```
 
-- **Name**, mention and ID
-- **Color** or gradient, **icon** or emoji
-- **Creation date** and **position** in the role list
-- **Displayed separately** and **mentionable**
-- **Origin**: role of a bot, an integration, boosts, a subscription, or a linked role
-- **Member count** (for `@everyone`, all the server's members)
-- **Sensitive permissions**: yes or no for everyone, the details only for moderators
+The response is ephemeral: only you see it. Everyone can run the command, but part of the card is reserved for moderators (the owner, or a member who has the **Administrator** permission, a management permission or a moderation permission).
 
-[Server logs](./logs.md) related to a role (role created or edited, role added to or removed from a member) have a "**Role**" button that opens this profile.
+**For everyone:**
+
+- **Name**, mention and ID, **icon** or emoji
+- **Creation date** and **member count** (never the list of members)
+- **Color** or gradient
+- **Position** in the role list, with "above RaidProtect" or "below RaidProtect"
+- **Origin**: role of a bot, an integration, boosts, a subscription, or a linked role
+- **Displayed separately** and **Mentionable**, only when that is the case
+- **Dangerous permissions**: their number, and the number of channels where the role has an override
+
+**For moderators, in addition:**
+
+- **Alerts** at the top of the card: a **broken setting** (the role is used by a RaidProtect module but is placed above RaidProtect's own role, so RaidProtect can neither give nor remove it), a role **above RaidProtect** (RaidProtect cannot sanction a member who has it), a role **mentionable by everyone**.
+- The details of the **dangerous permissions** and the **other permissions**.
+- The **channel overrides**: the first 3, those that give a dangerous permission first, then a "**Show all N overrides**" button that sends the full list.
+- **Used by RaidProtect**: the settings that use the role (captcha, automatic roles, bot roles, jail, mute, Tag Role, on-duty role, reports trusted role, ignored roles...), with a link to each one, 10 lines at most.
 
 :::info
-The `roleinfo` command is [usable via prefix](../guides/prefix.md) (alias `ri`), on a server only.
+The `roleinfo` command is [usable via prefix](../guides/prefix.md) (alias `ri`), on a server only. With the [Logging Update](./logs.md), role-related logs have a "**Role**" button that opens this card.
+:::
+
+## 📺 Channel information {#channel-info}
+
+The `/channel info` command shows the card of a channel: who can see it, each role's overrides and the RaidProtect modules that use it.
+
+Use the command: ```/channel info [#channel]```
+
+Without a channel, the card is the one of the channel where you run the command. The response is ephemeral. Like the other `/channel` commands, it requires the **Manage Channels** permission by default, and it is limited to 5 cards per minute and per member.
+
+The card shows:
+
+- **The channel's identity**: type (text, voice, announcements, forum, media, stage, category or thread), parent category or channel, creation date, topic, slowmode, and depending on the type the user limit, the bitrate, the region, the tags, the number of messages or the archiving of a thread. A disabled setting is not shown.
+- **Archived**, **Locked**, **Age-restricted** and **Synced with the category**, only when that is the case.
+- **The access**: visible to all members or private, then the role overrides (dangerous permissions in bold), the first 3 and a "**Show all N overrides**" button for the rest. Member overrides are only counted.
+- **The alerts**: a **broken setting** when RaidProtect uses the channel without being able to see it or write in it, and an alert when **@everyone** has a dangerous permission in the channel.
+- **Used by RaidProtect**: the settings that use the channel (captcha, logs, welcome, reports, HoneyPot, DISCON...), and a [`/lock`](./channel-lock.md#lock) or a [`/slowmode`](./moderation.mdx#slowmode) in progress.
+
+:::info
+A channel you cannot see, a channel from another server and a deleted channel get the same response: RaidProtect does not reveal that a private channel exists. Private threads are reserved for moderators. With the [Logging Update](./logs.md), logs related to a channel or a thread have a "**Channel**" button that opens this card.
+:::
+
+## 😀 Server emojis {#emojis}
+
+The `/emojis` command shows the card of an emoji and sets which roles can use it. It follows Discord's default permission, **Manage Expressions**, which you can adjust in the server's Integrations. The responses are ephemeral.
+
+### Emoji card {#emojis-info}
+
+Use the command: ```/emojis info (emoji)```
+
+Replace `(emoji)` with a server emoji (suggested as you type), its name, its ID, or paste an emoji directly. The card shows:
+
+- **The emoji** in large, its creation date and **who added it** (RaidProtect needs the **Manage Expressions** permission to know it).
+- **Animated** and **Managed by an integration**, only when that is the case.
+- **Reserved for these roles**: the roles that can use it, 10 at most shown.
+- **Server slots**: static and animated emojis used, out of how many, and the free slots, depending on the boost level.
+- An alert when the emoji is **unavailable**, because the server lost the boost level that gave its slot.
+- The "**Open image**" and "**Manage access**" buttons, the latter opening `/emojis roles`.
+
+An emoji pasted from another server gets a reduced card, and a default Discord emoji its own card.
+
+### Emoji roles {#emojis-roles}
+
+Use the command: ```/emojis roles (emoji)```
+
+Discord lets you reserve a custom emoji for certain roles, but without the interface to do it. With `/emojis roles`:
+
+1. In "**Who can use it**", choose "**Only these roles**" or "**Everyone except these roles**".
+2. Select the roles.
+3. Click "**Save**", active as soon as the selection changes.
+
+With "**Everyone except these roles**", RaidProtect gives access to all the other roles of the server: a member who also has another role keeps access, and a member without any role loses it. Without a chosen role, everyone can use the emoji.
+
+:::info
+You need the **Manage Expressions** permission, and so does RaidProtect. Emojis managed by an integration (Twitch, for example) cannot be reserved: Discord does not allow it. With the [Logging Update](./logs.md), logs related to an emoji have an "**Emoji**" button that opens its card.
 :::
 
 ## ⚖️ Discord sanctions {#discord-sanctions}

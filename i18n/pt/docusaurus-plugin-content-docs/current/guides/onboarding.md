@@ -36,8 +36,6 @@ O RaidProtect define ele mesmo as permissões do canal `#verificação` e do car
    - Verifique se o cargo `@Não verificado` **tem** permissão para **ver o canal** e **ler o histórico de mensagens**.
    - `@Não verificado` **não deve** poder enviar mensagens: a verificação é feita com o botão “**Verificar**”.
 
-{/* ![Capture d'écran vérification des permissions du salon](../assets/rp-verification-channel-permissions.webp) : montre « Envoyer des messages » autorisé, vrai seulement en mode Challenge */}
-
 ## 3️⃣ Verificar a categoria de integração {#default-category}
 
 Se preferir corrigir manualmente:

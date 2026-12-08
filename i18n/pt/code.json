@@ -5656,7 +5656,7 @@
     "description": "Settings V2 mockup (captcha) - fr: Temps de résolution"
   },
   "mockup.v2.welcome.textDoc": {
-    "message": "Variáveis disponíveis: `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{server.name}` · `{server.member_count}` · `{server.id}`\nDeixe o campo vazio para voltar à mensagem padrão.",
+    "message": "Variáveis disponíveis: `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{user.created}` (criação da conta, ex. “há 3 anos”) · `{server.name}` · `{server.member_count}` · `{server.id}`\nDeixe o campo vazio para voltar à mensagem padrão.",
     "description": "Settings V2 mockup (welcome) - fr: Variables disponibles : `{user.mention}` · `{user.name}` ..."
   },
   "mockup.v2.minage.jailDoc": {
@@ -8247,5 +8247,153 @@
   },
   "mockup.captcha.cardMember": {
     "message": "Membro nº1.234"
+  },
+  "learn.captcha-discord.s5.i6": {
+    "message": "Se a Activity não abrir, o membro pode se verificar no navegador: a página também passa pelo proxy do Discord, sem coletar o endereço IP dele.",
+    "description": "li"
+  },
+  "mockup.v2.files.desc": {
+    "message": "Bloqueie extensões de arquivo ou permita apenas algumas, no servidor inteiro ou por canal. Sua equipe nunca é alvo."
+  },
+  "mockup.v2.files.channels.hint": {
+    "message": "Uma regra de categoria vale para todos os canais dela. Uma extensão citada por uma regra segue a mais precisa: canal, depois categoria, depois servidor."
+  },
+  "mockup.v2.files.channels.premiumRequired": {
+    "message": "Sem premium, só uma regra de canal se aplica e as categorias não estão disponíveis; até {max} regras com o premium."
+  },
+  "mockup.v2.files.server.docs": {
+    "message": "Marque grupos, digite extensões separadas por vírgulas (`exe, msi`), ou os dois. O ponto é opcional."
+  },
+  "mockup.v2.antiraid.frozenDesc2": {
+    "message": "Quem chega espera atrás do captcha e o resolve depois da onda"
+  },
+  "mockup.v2.captcha.test": {
+    "message": "Testar o captcha"
+  },
+  "mockup.v2.captcha.state": {
+    "message": "Estado"
+  },
+  "mockup.v2.captcha.statePh": {
+    "message": "Escolher o estado do captcha"
+  },
+  "mockup.v2.captcha.on": {
+    "message": "Ativado"
+  },
+  "mockup.v2.captcha.onDesc": {
+    "message": "Um botão permanente no canal abre um quebra-cabeça a resolver em uma Activity do Discord"
+  },
+  "mockup.v2.captcha.keypad": {
+    "message": "Teclado no Discord (não recomendado)"
+  },
+  "mockup.v2.captcha.keypadDesc": {
+    "message": "Um código em imagem para digitar em um teclado embaralhado, sem Activity"
+  },
+  "mockup.v2.captcha.timeoutOffHint": {
+    "message": "Contas não verificadas permanecem no servidor e podem enviar mensagens privadas aos membros. Defina um prazo ou feche as DMs com /dmlock."
+  },
+  "mockup.v2.captcha.consent": {
+    "message": "Consentimento da Activity"
+  },
+  "mockup.v2.captcha.consentHint": {
+    "message": "A etapa de informação sobre os dados, exibida antes do quebra-cabeça. Sem país conhecido, o membro é tratado como um membro do Espaço Econômico Europeu (EEE)."
+  },
+  "mockup.v2.captcha.consentPh": {
+    "message": "Escolher quem vê o consentimento"
+  },
+  "mockup.v2.captcha.consentOffDesc": {
+    "message": "A etapa não é exibida para ninguém"
+  },
+  "mockup.v2.captcha.consentEea": {
+    "message": "Membros do EEE"
+  },
+  "mockup.v2.captcha.consentEeaDesc": {
+    "message": "Exibida para membros do EEE e de países desconhecidos"
+  },
+  "mockup.v2.captcha.consentAll": {
+    "message": "Todos"
+  },
+  "mockup.v2.captcha.consentAllDesc": {
+    "message": "Exibida para todos os membros, qualquer que seja o país"
+  },
+  "mockup.v2.welcome.look": {
+    "message": "Aparência"
+  },
+  "mockup.v2.welcome.options": {
+    "message": "Opções"
+  },
+  "mockup.v2.welcome.optionsBtn": {
+    "message": "Ajustar"
+  },
+  "mockup.v2.welcome.textRandom": {
+    "message": "Cada chegada recebe uma das mensagens preenchidas, sorteada aleatoriamente."
+  },
+  "mockup.v2.welcome.textN1": {
+    "message": "Mensagem 1"
+  },
+  "mockup.v2.welcome.textLimit": {
+    "message": "No máximo 400 caracteres."
+  },
+  "mockup.v2.welcome.textN2": {
+    "message": "Mensagem 2"
+  },
+  "mockup.v2.welcome.textN3": {
+    "message": "Mensagem 3 (Premium)"
+  },
+  "mockup.v2.welcome.textN4": {
+    "message": "Mensagem 4 (Premium)"
+  },
+  "mockup.v2.welcome.lookFormat": {
+    "message": "Formato da mensagem"
+  },
+  "mockup.v2.welcome.formatEmbed": {
+    "message": "Embed"
+  },
+  "mockup.v2.welcome.formatEmbedDesc": {
+    "message": "O formato clássico: o texto e o cartão em um embed."
+  },
+  "mockup.v2.welcome.formatV2": {
+    "message": "Componentes V2"
+  },
+  "mockup.v2.welcome.formatV2Desc": {
+    "message": "O texto, o cartão e os botões em um único bloco."
+  },
+  "mockup.v2.welcome.lookFormatHint": {
+    "message": "A forma da mensagem enviada a cada chegada."
+  },
+  "mockup.v2.welcome.lookBackground": {
+    "message": "Fundo do cartão"
+  },
+  "mockup.v2.welcome.bgDefaultDesc": {
+    "message": "O degradê RaidProtect, por padrão."
+  },
+  "mockup.v2.welcome.bgLight": {
+    "message": "Liso claro"
+  },
+  "mockup.v2.welcome.bgLightDesc": {
+    "message": "Um fundo claro liso, sem degradê."
+  },
+  "mockup.v2.welcome.bgDark": {
+    "message": "Liso escuro"
+  },
+  "mockup.v2.welcome.bgDarkDesc": {
+    "message": "Um fundo escuro liso, sem degradê."
+  },
+  "mockup.v2.welcome.bgCustom": {
+    "message": "Cor personalizada"
+  },
+  "mockup.v2.welcome.bgCustomDesc": {
+    "message": "A cor de sua escolha, com o premium."
+  },
+  "mockup.v2.welcome.lookBackgroundHint": {
+    "message": "O fundo da imagem de boas-vindas enviada com a mensagem."
+  },
+  "mockup.v2.welcome.bgHex": {
+    "message": "Cor do fundo (premium)"
+  },
+  "mockup.v2.welcome.bgHexHint": {
+    "message": "Código hexadecimal, por exemplo #5865F2. Preenchido, ele escolhe “Cor personalizada”."
+  },
+  "mockup.v2.welcome.mentionDesc": {
+    "message": "A menção notifica o membro quando a mensagem é enviada."
   }
 }

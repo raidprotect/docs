@@ -33,7 +33,7 @@ Mỗi cấp đặt mức độ xác minh Discord của máy chủ bạn: trung b
 
 - **Cấp 4**: chúng tôi bật captcha nếu đã cấu hình, kể cả khi bạn đã tắt nó, mà không động đến kênh hay vai trò của nó. Khi đó nó theo thiết lập [kích hoạt](./captcha.md#trigger) của bạn: ở chế độ **Tự động**, nó vẫn chưa áp dụng cho ai ngoài một đợt raid.
 - **Cấp 3**: captcha áp dụng cho mọi người vào, bất kể kích hoạt của nó (xem [ưu tiên so với các trình kích hoạt](#priority)).
-- **Cấp 2 và 1**: chúng tôi chuyển captcha sang chế độ **Bảng** và **đóng băng** nó. Những người vào nhận vai trò xác minh và chờ sau cánh cửa: họ không thể giải thử thách chừng nào cấp còn giữ. Khi cấp được nâng lên, họ qua captcha bình thường, không cần tham gia lại. Khi hạ cấp, chúng tôi trả lại cho captcha chế độ hiển thị trước đó.
+- **Cấp 2 và 1**: chúng tôi bật captcha và **đóng băng** nó. Những người vào nhận vai trò xác minh và chờ sau cánh cửa: họ không thể giải thử thách chừng nào cấp còn giữ. Khi cấp được nâng lên, họ qua captcha bình thường, không cần tham gia lại. Khi hạ cấp, chúng tôi trả lại cho captcha trạng thái trước đó.
 
 ### Đóng tin nhắn riêng {#dm-lock}
 
