@@ -70,7 +70,7 @@ The `/settings` command opens the RaidProtect dashboard. It is reserved for admi
 
 Settings are organized into five tabs:
 
-- **General**: [language](./language.md), [message commands](./guides/prefix.md), [permissions](./guides/prefix.md#permissions) and the server's time zone.
+- **General**: [language](./language.md), [message commands](./guides/prefix.md), [permissions](./guides/prefix.md#permissions), the server's time zone and [role hierarchy](#hierarchy).
 - **Arrivals**: [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [minimum account age](./features/onboarding.md#minage), [auto roles](./features/onboarding.md#autorole) and [welcome message](./features/onboarding.md#welcome-message).
 - **Protection**: [DISCON](./features/discon.md), [anti-spam](./features/anti-spam.mdx), [Automod](./features/automod.md) ([image filter](./features/scam-images.md), [other servers](./features/automod.md#servers) and [file extensions](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [preventive slowmode](./features/slowmode.md), [Authentification Manager](./features/authentication-manager.mdx) and [DM Lock](./features/dm-lock.mdx).
 - **Moderation**: [sanctions](./features/sanctions.mdx), [alt accounts](./features/alt-accounts.md)\*, logs, [reports](./features/reports.md) and [transparency](./features/transparency.md).
@@ -101,6 +101,27 @@ The time zone is used for everything RaidProtect publishes at a fixed time, such
 3. Choose your UTC offset, or enter a time zone identifier like `Europe/Paris` so that daylight saving time is handled automatically.
 
 Without a setting, the server is in UTC.
+
+### 🪜 Role hierarchy {#hierarchy}
+
+Discord only lets a bot manage roles placed below its highest role. A role above RaidProtect is one it can neither give, nor remove, nor use to sanction a member who has it. The "**Hierarchy**" screen takes stock:
+
+1. Run the `/settings` command.
+2. In the "**General**" tab, click "**Check**" next to "**Hierarchy**".
+
+<Settings start="hierarchy" />
+
+The screen gives the position of RaidProtect's highest role, then:
+
+- **Settings that cannot work**: the roles above RaidProtect that it still has to give or remove, such as the jail role or an automatic role, with the setting that uses them.
+- **Roles above RaidProtect**: each with its member count. RaidProtect cannot sanction these members.
+- **Roles managed by an integration**: those of a bot, of boosts or of a subscription. Nobody gives them by hand; above RaidProtect, they only prevent it from sanctioning the members who have them.
+
+To fix it, open Server Settings > Roles, drag RaidProtect's role above the roles it has to manage, then click "**Check again**". "**How to move RaidProtect up**" goes over these steps.
+
+:::info
+You can only move a role below your own highest role, unless you are the server owner.
+:::
 
 ### 🔄 Resetting a setting {#reset}
 

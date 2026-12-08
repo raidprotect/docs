@@ -37,11 +37,11 @@ Para notificarte sobre las acciones que realiza, RaidProtect necesita un canal d
 
 El [anti-spam](../features/anti-spam.mdx) es una de las funciones principales de RaidProtect, y puede ser frustrante si no funciona. Pero tranquilo, la mayoría de las veces no es nada grave.
 
-- **Si el anti-spam pide que dejen de hacer spam**, pero no sanciona, esto probablemente se debe a la falta de permisos. Recuerda, el bot debe tener el permiso de Administrador y estar al nivel de administrador en la jerarquía de roles.
+- **Si el anti-spam pide que dejen de hacer spam**, pero no sanciona, esto probablemente se debe a la falta de permisos. Recuerda, el bot debe tener el permiso de Administrador y estar al nivel de administrador en la jerarquía de roles. La pantalla [“**Jerarquía**”](../setup.md#hierarchy) de `/settings` lista los roles situados por encima de él.
 
 - **Verifica la configuración del anti-spam.** Suena tonto, pero algunas personas olvidan que han ignorado un canal. Un canal cuyo nombre contiene “spam” también se ignora siempre.
 
-- **Lanza una simulación.** En la pantalla del anti-spam, el botón “**Simular**” te dice, para un miembro, un canal y un tipo de spam dados, si el anti-spam se activaría y, si no, por qué (módulo desactivado, canal o rol ignorado, miembro por encima del bot…). El [comando `/feedback`](../features/utilities.mdx#feedback) también propone este diagnóstico cuando reportas un fallo del anti-spam.
+- **Lanza una simulación.** En la pantalla “**Mensajes**” del anti-spam, el botón “**Simular**” te dice, para un miembro, un canal y un tipo de spam dados, si el anti-spam se activaría y, si no, por qué (módulo desactivado, canal o rol ignorado, miembro por encima del bot…). El [comando `/feedback`](../features/utilities.mdx#feedback) también propone este diagnóstico cuando reportas un fallo del anti-spam.
 
 - **Verifica los permisos del spammer.** Los miembros del staff (Administrador, Gestionar servidor, Gestionar mensajes) son ignorados mientras no hayas ignorado tú ningún rol ni miembro. Si estás probando el anti-spam en tu propio servidor, puede que no te detecte.
 

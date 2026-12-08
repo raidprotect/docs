@@ -60,6 +60,13 @@ Since December 1st, we have been releasing one new feature a day: this is RaidPr
   - An invite never gives a role with sensitive permissions (administrator, management, moderation...).
   - [ScamLens](/docs/beta/features/scam-images#working) also analyzes images added to a message by editing it.
   - Fix: the [anti-spam](/docs/beta/features/anti-spam) counts at most 2 links per message, and a message with several links no longer triggers the links threshold on its own.
+- **Day 8 (12/08)**:
+  - New ["**Hierarchy**"](/docs/beta/setup#hierarchy) screen in the "**General**" tab of `/settings`: the roles RaidProtect can neither give, remove, nor sanction, and why.
+  - The [anti-spam](/docs/beta/features/anti-spam#config) becomes a menu, with one entry per type of spam. Messages come first; the default duration and the public sanction message move to their screen. Under "**Ignore**", the screen shows whether staff are exempt through their permissions.
+  - New `delete-invites` option on `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` and `/tempjail`, and a new checkbox in the right-click Sanction User window: RaidProtect [deletes the invites the member created](/docs/beta/features/sanctions#delete-invites) once the sanction is applied. The sanction log gives the number of invites deleted.
+  - <span className="badge-premium">Premium</span> Or automatically after the sanctions of your choice, bans and kicks made from Discord included. The "**Sanctioned member cleanup**" row of the sanctions groups this setting with the messages deleted on ban.
+  - The vanity URL appears among the [most used invites](/docs/beta/features/invites#stats) once it has been used.
+  - <span className="badge-premium">Premium</span> [Automatic invite limit](/docs/beta/features/invites#auto-limit) in `/invites` (999, 990 or 950): beyond it, the oldest and least used invites are deleted. It is no longer in testing.
 
 ## 3.8.0 Logging Update <span className="badge-experiment">Experiment</span> {#3-8-0}
 

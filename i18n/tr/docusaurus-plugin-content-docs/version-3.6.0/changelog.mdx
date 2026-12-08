@@ -59,6 +59,13 @@ RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
   - Bir davet, hassas izinleri olan bir rolü (yönetici, yönetim, moderasyon…) asla vermez.
   - [ScamLens](/docs/beta/features/scam-images#working), bir mesaj düzenlenerek eklenen görselleri de analiz eder.
   - Düzeltme: [anti-spam](/docs/beta/features/anti-spam) mesaj başına en fazla 2 bağlantı sayar ve birkaç bağlantı içeren bir mesaj artık tek başına bağlantı eşiğini tetiklemez.
+- **8. gün (08.12)**:
+  - `/settings` içindeki “**Genel**” sekmesinde yeni [“**Hiyerarşi**”](/docs/beta/setup#hierarchy) ekranı: RaidProtect'in veremediği, alamadığı ve yaptırım uygulayamadığı roller ve nedenleri.
+  - [Anti-spam](/docs/beta/features/anti-spam#config), her spam türü için bir girişi olan bir menüye dönüşüyor. İlk giriş mesajlardır; varsayılan süre ve herkese açık ceza mesajı onların ekranına taşınır. “**Yok say**” altında ekran, ekibin izinleri sayesinde muaf olup olmadığını belirtir.
+  - `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` ve `/tempjail` komutlarında yeni `delete-invites` seçeneği ve sağ tıkla açılan Yaptırım uygula penceresinde yeni kutu: RaidProtect, yaptırım uygulandıktan sonra [üyenin oluşturduğu davetleri siler](/docs/beta/features/sanctions#delete-invites). Yaptırımın logu silinen davet sayısını belirtir.
+  - <span className="badge-premium">Premium</span> Ya da Discord üzerinden yapılan yasaklamalar ve atmalar dahil, seçtiğiniz yaptırımlardan sonra otomatik olarak. Yaptırımların “**Cezalandırılan üyenin temizliği**” satırı bu ayarı ve yasaklamada silinen mesajları bir araya getirir.
+  - Özel URL, kullanıldığı anda [en çok kullanılan davetler](/docs/beta/features/invites#stats) arasında görünür.
+  - <span className="badge-premium">Premium</span> `/invites` içinde [davetlerin otomatik sınırı](/docs/beta/features/invites#auto-limit) (999, 990 veya 950): sınırın üzerinde en eski ve en az kullanılan davetler silinir. Artık test aşamasında değil.
 
 ## 3.8.0 Logging Update <span className="badge-experiment">Deneme</span> {#3-8-0}
 

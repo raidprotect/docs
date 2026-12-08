@@ -28,7 +28,12 @@ Anti-spam **varsayılan olarak devre dışıdır**. İşaretlerseniz [`/setup` k
 
 ## 🛡️ Anti-spam yapılandırması {#config}
 
-Anti-spam, `/settings` komutunun “**Koruma**” sekmesinde bulunur. Ekranı; anahtarı, cezaları, hazır ayarı, muafiyetleri ve simülasyonu bir araya getirir.
+Anti-spam, `/settings` komutunun “**Koruma**” sekmesinde bulunur. Ekranı, her spam türü için bir girişi olan bir menüdür:
+
+- “**Mesajlar**”: kanallardaki spam (flood, yinelenenler, bağlantılar, bahsetmeler, selfbotlar…). Ekranı; anahtarı, cezaları, hazır ayarı, varsayılan süreyi, herkese açık ceza mesajını ve simülasyonu bir araya getirir.
+- “**Katılımlar**”: toplu katılımları, düğmenin açtığı [Otomatik RaidMode](./raid-mode.md) yönetir.
+
+Girişlerin altında “**Yok say**”, menüdeki hiçbir anti-spam'in denetlemediği kanalları, rolleri ve üyeleri bir araya getirir.
 
 <Settings start="antispam" />
 
@@ -37,7 +42,8 @@ Anti-spam, `/settings` komutunun “**Koruma**” sekmesinde bulunur. Ekranı; a
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Koruma**” sekmesini açın.
 3. “**Anti-spam**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. Ekranın sağ üstündeki “**Etkinleştir**”e (veya “**Devre dışı bırak**”a) tıklayın.
+4. “**Mesajlar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+5. Ekranın sağ üstündeki “**Etkinleştir**”e (veya “**Devre dışı bırak**”a) tıklayın.
 
 ### Bir hazır ayar seçme {#presets}
 
@@ -56,7 +62,8 @@ Varsayılan olarak RaidProtect üyeyi sunucudan göndermeden tutar: yanlış bir
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Koruma**” sekmesini açın.
 3. “**Anti-spam**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Bir hazır ayar seçin**” seçicisinde bir hazır ayar seçin.
+4. “**Mesajlar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+5. “**Bir hazır ayar seçin**” seçicisinde bir hazır ayar seçin.
 
 Ayarlarınız hiçbir hazır ayara karşılık gelmediğinde seçici “**Özel**” gösterir. Bu durumda bir hazır ayar uygulamak ayarlarınızın üzerine yazar: “**Anladım, hazır ayarı uygula**”yı işaretleyerek onaylamanızı isteriz. Bazı tetikleyicilere özel süreler o zaman [varsayılan süreye](#duration) döner.
 
@@ -69,25 +76,26 @@ Bazı kanalları, rolleri veya üyeleri anti-spam denetiminden hariç tutabilirs
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Koruma**” sekmesini açın.
 3. “**Anti-spam**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. Muafiyetlerinizi “**Yok sayılan kanal(lar)**”, “**Yok sayılan rol(ler)**” ve “**Yok sayılan üye(ler)**” seçicilerinde seçin (her biri için en fazla 25).
+4. “**Yok say**” altında, muafiyetlerinizi “**Yok sayılan kanal(lar)**”, “**Yok sayılan rol(ler)**” ve “**Yok sayılan üye(ler)**” seçicilerinde seçin (her biri için en fazla 25).
 
 Kanal seçici **kategorileri** (tüm kanalları o zaman yok sayılır), ayrıca ses kanallarını, sahneleri ve forumları kabul eder. Alt başlıklar üst kanallarını izler.
 
 :::info Kim otomatik olarak yok sayılır?
-- Adında “**spam**” geçen kanallar (bir alt başlık için üst kanalın adı geçerlidir). Anti-spam ekranındaki “**« spam » kanallarını yok say**” anahtarı, bunların da denetlenmesini sağlar.
+- Adında “**spam**” geçen kanallar (bir alt başlık için üst kanalın adı geçerlidir). “**Yok say**” altındaki “**« spam » kanallarını yok say**” anahtarı, bunların da denetlenmesini sağlar.
 - RaidProtect'in modere edemediği üyeler (kendi rolünden yüksek rol).
-- **Ekip** (`Yönetici`, `Sunucuyu Yönet` veya `Mesajları Yönet` izni), **hiçbir rol veya üye yok sayılmadığı sürece**. Listeye bir rol veya üye eklediğiniz anda yalnızca bu liste geçerli olur: listede yer almayan ekip üyelerine o zaman ceza uygulanabilir.
+- **Ekip** (`Yönetici`, `Sunucuyu Yönet` veya `Mesajları Yönet` izni), **hiçbir rol veya üye yok sayılmadığı sürece**. Listeye bir rol veya üye eklediğiniz anda yalnızca bu liste geçerli olur: listede yer almayan ekip üyelerine o zaman ceza uygulanabilir. Seçicilerin altındaki bir satır, bu iki durumdan hangisinin geçerli olduğunu belirtir.
 :::
 
 ### Cezaları tetikleyiciye göre yapılandırma {#triggers}
 
-Cezaların ayrıntıları anti-spam ekranından açılır.
+Cezaların ayrıntıları “**Mesajlar**” ekranından açılır.
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Koruma**” sekmesini açın.
 3. “**Anti-spam**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Cezalar**”ın sağındaki “**Ayrıntıları gör**”e tıklayın.
-5. Ayarlanacak ailenin yanındaki “**Düzenle**”ye tıklayın, ardından “**Ceza**”yı ve gerekirse “**Süre**”yi seçin.
+4. “**Mesajlar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+5. “**Cezalar**”ın sağındaki “**Ayrıntıları gör**”e tıklayın.
+6. Ayarlanacak ailenin yanındaki “**Düzenle**”ye tıklayın, ardından “**Ceza**”yı ve gerekirse “**Süre**”yi seçin.
 
 <Settings start="antispamSanctions" />
 
@@ -134,8 +142,9 @@ Yalnızca bir tetikleyici için farklı bir ceza istiyorsanız (örneğin bağla
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Koruma**” sekmesini açın.
 3. “**Anti-spam**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Ayrıntıları gör**”e, ardından “**Gelişmiş mod**”a tıklayın.
-5. “**Düzenlenecek tetikleyicileri seçin**” içinde bir veya birkaç tetikleyici seçin, ardından cezalarını ve sürelerini ayarlayın.
+4. “**Mesajlar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+5. “**Ayrıntıları gör**”e, ardından “**Gelişmiş mod**”a tıklayın.
+6. “**Düzenlenecek tetikleyicileri seçin**” içinde bir veya birkaç tetikleyici seçin, ardından cezalarını ve sürelerini ayarlayın.
 
 <SettingsModal name="antispamFamily" />
 
@@ -150,7 +159,7 @@ Süresi olan cezalar (mute, timeout, jail) 1 saat olarak belirlenen **varsayıla
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Koruma**” sekmesini açın.
 3. “**Anti-spam**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Ayrıntıları gör**”e tıklayın.
+4. “**Mesajlar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
 5. “**Varsayılan süre**” seçicisinde bir süre seçin (Kalıcı, 5 dakika, 1 saat veya 1 gün) ya da kendi sürenizi girmek için “**Özel değer**”i seçin (örneğin `30m`, `2h`, `7d`).
 
 **Bir aileye veya tetikleyiciye özel süre:** “**Düzenle**”nin (veya gelişmiş modun) açtığı pencerede bir “**Süre**” seçin ya da bir “**Özel süre**” girin. “**Varsayılan (genel süre)**” seçeneği varsayılan süreye döner.
@@ -169,7 +178,7 @@ Varsayılan olarak anti-spam'in her cezası kanalda **herkese açık bir mesajla
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Koruma**” sekmesini açın.
 3. “**Anti-spam**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Ayrıntıları gör**”e tıklayın.
+4. “**Mesajlar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
 5. “**Herkese açık ceza mesajı**” yanındaki “**Devre dışı bırak**”a tıklayın.
 
 :::info
@@ -183,8 +192,9 @@ Bir üye spam yaptığı halde cezalandırılmadı mı, ya da tam tersine bir ü
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Koruma**” sekmesini açın.
 3. “**Anti-spam**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Simüle et**”e tıklayın.
-5. “**Test edilecek üye**”yi, “**Test edilecek kanal**”ı ve “**Spam türü**”nü seçin.
+4. “**Mesajlar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+5. “**Simüle et**”e tıklayın.
+6. “**Test edilecek üye**”yi, “**Test edilecek kanal**”ı ve “**Spam türü**”nü seçin.
 
 <SettingsModal name="antispamSimulate" />
 

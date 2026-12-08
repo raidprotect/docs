@@ -37,15 +37,15 @@ All RaidProtect commands, grouped by category. Click a command name to access it
 
 | Command | Prototype | Description |
 |---|---|---|
-| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--silent] [reason]` | Bans a user, permanently or for the given duration. |
-| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--silent] [reason]` | Bans a user for a defined duration. |
-| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=duration] [--silent] [reason]` | Bans then unbans a member to delete their messages. |
+| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Bans a user, permanently or for the given duration. |
+| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Bans a user for a defined duration. |
+| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Bans then unbans a member to delete their messages. |
 | [`/unban`](./features/moderation.mdx#unban) | `/unban (@user) [--silent] [reason]` | Lifts a ban. |
-| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--silent] [reason]` | Kicks a member from the server. |
+| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--delete-invites] [--silent] [reason]` | Kicks a member from the server. |
 | [`/mute`](./features/moderation.mdx#timeout) | `/mute (@member) (duration) [--force-timeout] [--silent] [reason]` | Mutes a member (Mute role or Discord timeout). |
 | [`/unmute`](./features/moderation.mdx#untimeout) | `/unmute (@member) [--silent] [reason]` | Removes a member's mute / timeout. |
-| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--silent] [reason]` | Jails a member via the Jail role. |
-| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--silent] [reason]` | Jails a member for a defined duration. |
+| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--delete-invites] [--silent] [reason]` | Jails a member via the Jail role. |
+| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]` | Jails a member for a defined duration. |
 | [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@member) [--silent] [reason]` | Releases a member from Jail. |
 | [`/warn`](./features/moderation.mdx#warn) | `/warn (@member) [--silent] [reason]` | Formally warns a member by DM. |
 

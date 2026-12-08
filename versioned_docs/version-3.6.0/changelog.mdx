@@ -59,6 +59,13 @@ Depuis le 1er décembre, nous sortons une nouveauté par jour : c'est le calend
   - Une invitation ne donne jamais un rôle avec des permissions sensibles (administrateur, gestion, modération…).
   - [ScamLens](/docs/beta/features/scam-images#working) analyse aussi les images ajoutées à un message en le modifiant.
   - Correction : l'[anti-spam](/docs/beta/features/anti-spam) compte au plus 2 liens par message, et un message avec plusieurs liens ne déclenche plus seul le seuil de liens.
+- **Jour 8 (08/12)** :
+  - Nouvel écran [“**Hiérarchie**”](/docs/beta/setup#hierarchy) dans l'onglet “**Général**” de `/settings` : les rôles que RaidProtect ne peut ni donner, ni retirer, ni sanctionner, et pourquoi.
+  - L'[anti-spam](/docs/beta/features/anti-spam#config) devient un menu, avec une entrée par type de spam. Les messages sont la première ; la durée par défaut et le message public de sanction passent sur leur écran. Sous “**Ignorer**”, l'écran indique si le staff est exempté par ses permissions.
+  - Nouvelle option `delete-invites` sur `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` et `/tempjail`, et nouvelle case dans la fenêtre Sanctionner du clic droit : RaidProtect [supprime les invitations créées par le membre](/docs/beta/features/sanctions#delete-invites) une fois la sanction appliquée. Le log de la sanction donne le nombre d'invitations supprimées.
+  - <span className="badge-premium">Premium</span> Ou automatiquement après les sanctions de votre choix, bannissements et expulsions faits depuis Discord compris. La ligne “**Nettoyage du membre sanctionné**” des sanctions regroupe ce réglage et les messages supprimés au bannissement.
+  - L'URL personnalisée apparaît parmi les [invitations les plus utilisées](/docs/beta/features/invites#stats) dès qu'elle a servi.
+  - <span className="badge-premium">Premium</span> [Limite automatique des invitations](/docs/beta/features/invites#auto-limit) dans `/invites` (999, 990 ou 950) : au-delà, les invitations les plus anciennes et les moins utilisées sont supprimées. Elle n'est plus en test.
 
 ## 3.8.0 Logging Update <span className="badge-experiment">Expérimentation</span> {#3-8-0}
 

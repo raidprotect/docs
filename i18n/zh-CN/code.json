@@ -534,11 +534,26 @@
   "premium.compare.row.disconVoice": {
     "message": "DISCON 状态语音频道"
   },
+  "premium.compare.row.autoDeleteInvites": {
+    "message": "自动删除被处罚成员的邀请"
+  },
+  "premium.compare.row.inviteAutoLimit": {
+    "message": "邀请自动上限（999、990 或 950）"
+  },
   "premium.compare.cat.automod": {
     "message": "Automod"
   },
   "premium.compare.row.imageCatalog": {
     "message": "ScamLens 自定义图片目录（列表）"
+  },
+  "premium.compare.row.imageListSanction": {
+    "message": "每个 ScamLens 图片列表单独设置处罚"
+  },
+  "premium.compare.row.serverLists": {
+    "message": "每个列表的服务器数量（其他服务器过滤器）"
+  },
+  "premium.compare.row.serverListThresholds": {
+    "message": "自定义服务器列表的成员数阈值"
   },
   "premium.compare.row.fileRules": {
     "message": "按频道设置的文件扩展名规则"
@@ -563,6 +578,12 @@
   },
   "premium.compare.row.welcomeColor": {
     "message": "欢迎消息颜色"
+  },
+  "premium.compare.row.welcomeTexts": {
+    "message": "随机选择的欢迎文本"
+  },
+  "premium.compare.row.welcomeCardColor": {
+    "message": "自选颜色的欢迎卡片背景"
   },
   "premium.compare.row.captchaIcon": {
     "message": "体现您服务器形象的验证码"
@@ -8395,5 +8416,143 @@
   },
   "mockup.v2.welcome.mentionDesc": {
     "message": "提及该成员，发送消息时会通知对方。"
+  },
+  "mockup.v2.hierarchy.title": {
+    "message": "RaidProtect 眼中的身份组层级"
+  },
+  "mockup.v2.hierarchy.name": {
+    "message": "层级"
+  },
+  "mockup.v2.hierarchy.broken": {
+    "message": "**无法生效的设置**\n以下身份组位于 RaidProtect 之上，但 RaidProtect 需要分配或移除它们："
+  },
+  "mockup.v2.hierarchy.brokenJail": {
+    "message": "监禁身份组"
+  },
+  "mockup.v2.hierarchy.description": {
+    "message": "Discord 只允许机器人管理位于其最高身份组之下的身份组。"
+  },
+  "mockup.v2.hierarchy.positionPrefix": {
+    "message": "RaidProtect 的最高身份组："
+  },
+  "mockup.v2.hierarchy.rank": {
+    "message": "第 4"
+  },
+  "mockup.v2.hierarchy.rankOf": {
+    "message": "位，共"
+  },
+  "mockup.v2.hierarchy.aboveTitle": {
+    "message": "2 个身份组位于 RaidProtect 之上"
+  },
+  "mockup.v2.hierarchy.aboveHint": {
+    "message": "RaidProtect 无法分配或移除这些身份组，也无法处罚拥有其中任一身份组的成员。"
+  },
+  "mockup.v2.hierarchy.members2": {
+    "message": "2 名成员"
+  },
+  "mockup.v2.hierarchy.members1": {
+    "message": "1 名成员"
+  },
+  "mockup.v2.hierarchy.managedTitle": {
+    "message": "1 个由集成管理的身份组"
+  },
+  "mockup.v2.hierarchy.managedHint": {
+    "message": "这些身份组属于机器人、服务器加成或订阅，无法手动分配。若位于 RaidProtect 之上，只会使其无法处罚拥有这些身份组的成员。"
+  },
+  "mockup.v2.hierarchy.members14": {
+    "message": "14 名成员"
+  },
+  "mockup.v2.hierarchy.help": {
+    "message": "如何提升 RaidProtect 的位置"
+  },
+  "mockup.v2.hierarchy.recheck": {
+    "message": "重新检查"
+  },
+  "mockup.v2.antispam.hubDesc": {
+    "message": "防止成员在服务器刷屏。每种防刷屏有各自的设置；被忽略的对象对所有防刷屏生效。"
+  },
+  "mockup.v2.antispam.messages": {
+    "message": "消息"
+  },
+  "mockup.v2.antispam.messagesHint": {
+    "message": "频道中的洪水、重复、链接、提及和自助机器人。"
+  },
+  "mockup.v2.antispam.arrivals": {
+    "message": "加入"
+  },
+  "mockup.v2.antispam.openRaid": {
+    "message": "打开 Auto RaidMode"
+  },
+  "mockup.v2.antispam.arrivalsHint": {
+    "message": "大量加入由 Auto RaidMode 处理。"
+  },
+  "mockup.v2.antispam.ignored": {
+    "message": "忽略"
+  },
+  "mockup.v2.antispam.ignoredHint": {
+    "message": "这些频道、角色和成员不会触发本菜单中的任何防刷屏。"
+  },
+  "mockup.v2.antispam.spamChannels": {
+    "message": "忽略“spam”频道"
+  },
+  "mockup.v2.antispam.spamChannelsHint": {
+    "message": "名称包含“spam”的频道将被 Antispam 忽略。"
+  },
+  "mockup.v2.antispam.listsOnly": {
+    "message": "注意：只有所选角色和成员被豁免，不再按权限豁免任何人。"
+  },
+  "mockup.v2.antispam.messagesTitle": {
+    "message": "消息防刷屏"
+  },
+  "mockup.v2.antispam.messagesDesc": {
+    "message": "识别刷屏（洪水、重复、链接、提及、自助机器人等）并处罚发送者。每种刷屏类型有各自的处罚。"
+  },
+  "mockup.v2.antispam.durationHint2": {
+    "message": "适用于有时长的处罚（禁言、超时、监禁），在触发器没有专属时长时使用。"
+  },
+  "mockup.v2.sanctions.cleanup": {
+    "message": "清理被处罚的成员"
+  },
+  "mockup.v2.sanctions.cleanupMessages": {
+    "message": "封禁时删除的消息"
+  },
+  "mockup.v2.sanctions.banDeleteNone": {
+    "message": "不删除"
+  },
+  "mockup.v2.sanctions.cleanupInvites": {
+    "message": "已删除的邀请"
+  },
+  "mockup.v2.sanctions.cleanupInvitesValue": {
+    "message": "封禁、踢出"
+  },
+  "mockup.v2.cleanup.banDelete": {
+    "message": "封禁时删除消息"
+  },
+  "mockup.v2.cleanup.banDeleteHint": {
+    "message": "适用于版主未指定时长的所有封禁：`/ban`、`?ban`、`/tempban`、右键菜单、`/modview`、举报以及关联账号。自动处罚沿用各自的设置。"
+  },
+  "mockup.v2.cleanup.6h": {
+    "message": "6 小时"
+  },
+  "mockup.v2.cleanup.12h": {
+    "message": "12 小时"
+  },
+  "mockup.v2.cleanup.3d": {
+    "message": "3 天"
+  },
+  "mockup.v2.cleanup.7d": {
+    "message": "7 天"
+  },
+  "mockup.v2.cleanup.invites": {
+    "message": "删除被处罚成员的邀请"
+  },
+  "mockup.v2.cleanup.invitesHint": {
+    "message": "每个勾选的处罚执行之后，RaidProtect 会删除该成员创建的邀请。直接在 Discord 中进行的封禁和踢出也算在内。命令的 `delete-invites` 选项和「处罚用户」窗口（右键点击成员）中的复选框优先于此设置。"
+  },
+  "mockup.v2.hierarchy.short": {
+    "message": "RaidProtect 无法分配、移除或用于处罚的身份组。"
+  },
+  "mockup.v2.hierarchy.open": {
+    "message": "检查"
   }
 }

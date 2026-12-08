@@ -1,6 +1,6 @@
 ---
 title: Invites
-description: "RaidProtect's /invites command shows your Discord server's invites against the 1,000 limit, with their statistics, creates advanced invites, deletes them in bulk and keeps the server under the limit."
+description: "RaidProtect's /invites command shows your Discord server's invites against the 1,000 limit, with their statistics, creates advanced invites and keeps the server under the limit."
 ---
 
 Discord allows no more than **1,000 invites** per server: once that number is reached, nobody can create any more, neither your members nor your partners. The `/invites` command shows you where your server stands, who creates the invites and which ones are really used, and creates invites with settings that Discord does not offer in its interface.
@@ -11,7 +11,7 @@ The response is ephemeral: only you see it, and nothing in it mentions anyone. T
 
 ## 📊 Invite statistics {#stats}
 
-The "**Server invites**" panel shows the server's number of invites out of 1,000. When the server is close to the limit, or has reached it, a notice says so and reminds you to delete unused invites, in Server Settings > Invites or with a [prune](#prune).
+The "**Server invites**" panel shows the server's number of invites out of 1,000. When the server is close to the limit, or has reached it, a notice says so and reminds you to delete unused invites in Server Settings > Invites.
 
 Below, the "**Statistics**" section details:
 
@@ -19,7 +19,7 @@ Below, the "**Statistics**" section details:
 |---|---|
 | "**Expiration**" | The share of invites with no expiration, as a gauge, the number of invites with and without expiration, and how many expire within 24 hours. |
 | "**Uses**" | The share of invites already used, as a gauge, the total number of uses and the number of invites never used. |
-| "**Most used**" | The 3 most used invites, with their number of uses and their creator. |
+| "**Most used**" | The 3 most used invites, with their number of uses and their creator. The vanity URL appears there once it has been used at least once. |
 | "**Top creators**" | The 3 members who brought in the most people. Each line gives both figures: in bold the one used for the ranking, in parentheses the other one. The button next to the title ranks either "**By people invited**" *(default, the sum of the uses of their invites)*, or "**By invites**" created. |
 
 ### 15-day chart {#chart}
@@ -27,7 +27,7 @@ Below, the "**Statistics**" section details:
 A chart shows the invites created each day over the last 15 days, with the total, the period and the peak day. It is read from Discord's audit log, so invites deleted since then also count. Without the **View Audit Log** permission, RaidProtect only sees invites that are still active, and the chart says so.
 
 :::tip
-Lots of invites with no expiration that were never used? They are the ones filling up the limit. Delete them with a [prune](#prune), and create invites that expire instead.
+Lots of invites with no expiration that were never used? They are the ones filling up the limit. Delete them in Server Settings > Invites, and create invites that expire instead. The [automatic limit](#auto-limit) takes care of it for you.
 :::
 
 ## ➕ Create an invite {#create}
@@ -55,15 +55,11 @@ An invite never gives a role that carries a sensitive permission (administrator,
 To create an invite, you need the **Create Invite** permission in the chosen channel, and so does RaidProtect. The button is greyed out when the server has reached 1,000 invites.
 :::
 
-## 🔢 Automatic limit <span className="badge-experiment">Experiment</span> {#auto-limit}
+## 🔢 Automatic limit <span className="badge-premium">Premium</span> {#auto-limit}
 
-:::info
-The automatic limit is being tested on a few servers before it comes to Premium servers.
-:::
+Once 1,000 invites are reached, nobody can create any more: not the member who wants to bring a friend into their voice channel, not your team, not your partners. The automatic limit keeps the server under Discord's 1,000: anyone can still create an invite when they need one, without anyone having to clean up.
 
-Once 1,000 invites are reached, nobody can create any more: not the member who wants to bring a friend into their voice channel, not your team, not your partners. The automatic limit keeps the server under a number of invites of your choice, with some margin below Discord's 1,000: anyone can still create an invite when they need one, without anyone having to clean up.
-
-In the `/invites` panel, the "**Automatic limit**" section is turned on with "**Enable**". Enter the "**Maximum number of invites**", from 100 to 990 *(900 by default)*. "**Edit**" changes the limit, "**Disable**" turns it off.
+In the `/invites` panel, choose the limit in the selector of the "**Automatic limit**" section: "**Off**" *(default)*, 999, 990 or 950 invites at most.
 
 Beyond the limit, each new invite deletes an old one, whether it was created with `/invites`, from Discord or by another bot:
 
@@ -73,7 +69,7 @@ Beyond the limit, each new invite deletes an old one, whether it was created wit
 Each deletion is recorded in Discord's audit log. If you have a server [logs](./logs.md) channel, RaidProtect sums up each pass there: the invites deleted, and how many remain above the limit for lack of old enough invites.
 
 :::tip
-The server is already above the chosen limit? The panel says so: on the next creation, RaidProtect will delete the oldest and least used invites to get back under it. To clean up right away, run a [prune](#prune).
+The server is already above the chosen limit? The panel says so: on the next creation, RaidProtect will delete the oldest and least used invites to get back under it.
 :::
 
 :::warning
@@ -82,7 +78,7 @@ Without the **Manage Server** permission, RaidProtect cannot delete any invite, 
 
 ## 🧹 Invite prune <span className="badge-experiment">Experiment</span> {#prune}
 
-The "**Prune**" button, below the panel, deletes at once the invites that meet **all** the chosen conditions:
+The prune is being tested on a few servers. The "**Prune**" button, below the panel, deletes at once the invites that meet **all** the chosen conditions:
 
 | Condition | What it selects |
 |---|---|
@@ -104,7 +100,7 @@ The "**Prune**" button, below the panel, deletes at once the invites that meet *
 
 ### What happens when a server reaches 1,000 invites?
 
-Discord refuses any new invite: neither your members, nor your team, nor your partners can create any more until you have deleted some. `/invites` warns you as the limit approaches. Delete unused invites with a [prune](#prune), or enable the [automatic limit](#auto-limit) so you never reach it again.
+Discord refuses any new invite: neither your members, nor your team, nor your partners can create any more until you have deleted some. `/invites` warns you as the limit approaches. Delete unused invites in Server Settings > Invites, or enable the [automatic limit](#auto-limit) so you never reach it again.
 
 ### Why does the chart not show deleted invites?
 
@@ -113,6 +109,10 @@ RaidProtect reads them from Discord's audit log, which requires the **View Audit
 ### Can an invite be reserved for certain people?
 
 Yes: on creation, fill in the user list with their IDs, or attach a file. Only these users will be able to join with this invite.
+
+### Do a banned member's invites stay active?
+
+Yes, as long as nobody deletes them: they keep bringing people in. RaidProtect can [delete a sanctioned member's invites](./sanctions.mdx#delete-invites), on request or, with Premium, after each sanction of your choice.
 
 ### How do I check an invite from another server?
 

@@ -60,6 +60,13 @@ Desde el 1 de diciembre, publicamos una novedad al día: es el calendario de Adv
   - Una invitación nunca da un rol con permisos sensibles (administrador, gestión, moderación…).
   - [ScamLens](./features/scam-images.md#working) analiza también las imágenes añadidas a un mensaje al editarlo.
   - Corrección: el [anti-spam](./features/anti-spam.mdx) cuenta como máximo 2 enlaces por mensaje, y un mensaje con varios enlaces ya no activa por sí solo el umbral de enlaces.
+- **Día 8 (08/12)**:
+  - Nueva pantalla [“**Jerarquía**”](./setup.md#hierarchy) en la pestaña “**General**” de `/settings`: los roles que RaidProtect no puede dar, quitar ni sancionar, y por qué.
+  - El [anti-spam](./features/anti-spam.mdx#config) se convierte en un menú, con una entrada por tipo de spam. Los mensajes son la primera; la duración predeterminada y el mensaje público de sanción pasan a su pantalla. En “**Ignorar**”, la pantalla indica si el staff está exento por sus permisos.
+  - Nueva opción `delete-invites` en `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` y `/tempjail`, y nueva casilla en la ventana Sancionar del clic derecho: RaidProtect [elimina las invitaciones creadas por el miembro](./features/sanctions.mdx#delete-invites) una vez aplicada la sanción. El log de la sanción indica el número de invitaciones eliminadas.
+  - <span className="badge-premium">Premium</span> O automáticamente tras las sanciones que elijas, incluidos los baneos y expulsiones hechos desde Discord. La línea “**Limpieza del miembro sancionado**” de las sanciones reúne este ajuste y los mensajes eliminados al banear.
+  - La URL personalizada aparece entre las [invitaciones más usadas](./features/invites.md#stats) en cuanto se ha usado.
+  - <span className="badge-premium">Premium</span> [Límite automático de invitaciones](./features/invites.md#auto-limit) en `/invites` (999, 990 o 950): por encima, se eliminan las invitaciones más antiguas y menos usadas. Ya no está en pruebas.
 
 ## Logging Update <span className="badge-experiment">Experimental</span> {#logging-update}
 

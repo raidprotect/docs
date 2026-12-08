@@ -70,7 +70,7 @@ Yeni bir `/setup` sihirbazı, modül listesinin yerine yönlendirmeli bir akış
 
 Ayarlar beş sekmede düzenlenmiştir:
 
-- **Genel**: [dil](./language.md), [mesaj komutları](./guides/prefix.md), [izinler](./guides/prefix.md#permissions) ve sunucunun saat dilimi.
+- **Genel**: [dil](./language.md), [mesaj komutları](./guides/prefix.md), [izinler](./guides/prefix.md#permissions), sunucunun saat dilimi ve [rol hiyerarşisi](#hierarchy).
 - **Katılımlar**: [Otomatik RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [minimum hesap yaşı](./features/onboarding.md#minage), [otomatik roller](./features/onboarding.md#autorole) ve [karşılama mesajı](./features/onboarding.md#welcome-message).
 - **Koruma**: [DISCON](./features/discon.md), [anti-spam](./features/anti-spam.mdx), [Automod](./features/automod.md) ([görsel filtresi](./features/scam-images.md), [diğer sunucular](./features/automod.md#servers) ve [dosya uzantıları](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [önleyici yavaş mod](./features/slowmode.md), [Authentification Manager](./features/authentication-manager.mdx) ve [DM kapatma](./features/dm-lock.mdx).
 - **Moderasyon**: [yaptırımlar](./features/sanctions.mdx), [çift hesaplar](./features/alt-accounts.md)\*, loglar, [bildirimler](./features/reports.md) ve [şeffaflık](./features/transparency.md).
@@ -101,6 +101,27 @@ Saat dilimi, RaidProtect'in belirli bir saatte yayınladığı her şey için ku
 3. UTC farkınızı seçin ya da yaz saati uygulamasının otomatik yönetilmesi için `Europe/Paris` gibi bir saat dilimi tanımlayıcısı girin.
 
 Ayar yapılmazsa sunucu UTC'dedir.
+
+### 🪜 Rol hiyerarşisi {#hierarchy}
+
+Discord, botların yalnızca kendi en yüksek rolünün altındaki rolleri yönetmesine izin verir. RaidProtect'in üstündeki bir rolü RaidProtect ne verebilir ne alabilir, ne de bu role sahip bir üyeye yaptırım uygulayabilir. “**Hiyerarşi**” ekranı durumu özetler:
+
+1. `/settings` komutunu çalıştırın.
+2. “**Genel**” sekmesinde, “**Hiyerarşi**” yanındaki “**Kontrol et**” düğmesine tıklayın.
+
+<Settings start="hierarchy" />
+
+Ekran, RaidProtect'in en yüksek rolünün sırasını, ardından şunları gösterir:
+
+- **Çalışamayan ayarlar**: RaidProtect'in üstünde olduğu hâlde onun vermesi veya alması gereken roller (jail rolü veya bir otomatik rol gibi), bunları kullanan ayarla birlikte.
+- **RaidProtect'in üstündeki roller**: her biri üye sayısıyla. RaidProtect bu üyelere yaptırım uygulayamaz.
+- **Bir entegrasyonun yönettiği roller**: bir bota, boostlara veya bir aboneliğe ait olanlar. Kimse bunları elle vermez; RaidProtect'in üstünde olduklarında yalnızca bu rollere sahip üyelere yaptırım uygulamasını engellerler.
+
+Düzeltmek için Sunucu Ayarları > Roller'i açın, RaidProtect'in rolünü yönetmesi gereken rollerin üstüne sürükleyin, ardından “**Yeniden kontrol et**”e tıklayın. “**RaidProtect nasıl yukarı taşınır**” bu adımları hatırlatır.
+
+:::info
+Sunucu sahibi değilseniz bir rolü yalnızca kendi en yüksek rolünüzün altına taşıyabilirsiniz.
+:::
 
 ### 🔄 Bir ayarı sıfırlama {#reset}
 

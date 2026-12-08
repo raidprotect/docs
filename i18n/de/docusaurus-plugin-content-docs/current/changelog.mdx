@@ -60,6 +60,13 @@ Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der A
   - Eine Einladung vergibt nie eine Rolle mit sensiblen Berechtigungen (Administrator, Verwaltung, Moderation…).
   - [ScamLens](./features/scam-images.md#working) analysiert auch Bilder, die einer Nachricht durch Bearbeiten hinzugefügt werden.
   - Korrektur: Der [Anti-Spam](./features/anti-spam.mdx) zählt höchstens 2 Links pro Nachricht, und eine Nachricht mit mehreren Links löst die Link-Schwelle nicht mehr allein aus.
+- **Tag 8 (08/12)**:
+  - Neuer Bildschirm [„**Hierarchie**“](./setup.md#hierarchy) im Tab „**Allgemein**“ von `/settings`: die Rollen, die RaidProtect weder vergeben noch entfernen noch sanktionieren kann, und warum.
+  - Der [Anti-Spam](./features/anti-spam.mdx#config) wird zu einem Menü mit einem Eintrag pro Spam-Art. Die Nachrichten sind der erste; die Standarddauer und die öffentliche Sanktionsnachricht wandern auf ihren Bildschirm. Unter „**Ignorieren**“ zeigt der Bildschirm an, ob das Staff-Team durch seine Berechtigungen ausgenommen ist.
+  - Neue Option `delete-invites` für `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` und `/tempjail` und neues Kästchen im Fenster Sanktionieren per Rechtsklick: RaidProtect [löscht die vom Mitglied erstellten Einladungen](./features/sanctions.mdx#delete-invites), sobald die Sanktion angewendet wurde. Der Log der Sanktion nennt die Anzahl der gelöschten Einladungen.
+  - <span className="badge-premium">Premium</span> Oder automatisch nach den Sanktionen Ihrer Wahl, Banns und Kicks direkt über Discord eingeschlossen. Die Zeile „**Aufräumen beim sanktionierten Mitglied**“ der Sanktionen fasst diese Einstellung und die beim Bann gelöschten Nachrichten zusammen.
+  - Die eigene URL erscheint unter den [am häufigsten verwendeten Einladungen](./features/invites.md#stats), sobald sie verwendet wurde.
+  - <span className="badge-premium">Premium</span> [Automatisches Limit der Einladungen](./features/invites.md#auto-limit) in `/invites` (999, 990 oder 950): Darüber werden die ältesten und am wenigsten verwendeten Einladungen gelöscht. Es ist nicht mehr im Test.
 
 ## Logging Update <span className="badge-experiment">Experiment</span> {#logging-update}
 

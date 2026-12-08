@@ -70,7 +70,7 @@ Discord 的[社群模式](./guides/community.md)只有少數設定才需要，�
 
 設定被整理成五個分頁：
 
-- **一般**：[語言](./language.md)、[訊息指令](./guides/prefix.md)、[權限](./guides/prefix.md#permissions)以及伺服器時區。
+- **一般**：[語言](./language.md)、[訊息指令](./guides/prefix.md)、[權限](./guides/prefix.md#permissions)、伺服器時區以及[身分組層級](#hierarchy)。
 - **新成員加入**：[Auto RaidMode](./features/raid-mode.md)、[驗證碼](./features/captcha.md)、[帳號最短註冊時長](./features/onboarding.md#minage)、[自動身分組](./features/onboarding.md#autorole)與[歡迎訊息](./features/onboarding.md#welcome-message)。
 - **防護**：[DISCON](./features/discon.md)、[Antispam](./features/anti-spam.mdx)、[Automod](./features/automod.md)（[圖片過濾器](./features/scam-images.md)、[其他伺服器](./features/automod.md#servers)與[副檔名](./features/automod.md#files)）、[HoneyPot](./features/honeypot.md)、[預防性慢速模式](./features/slowmode.md)、[Authentification Manager](./features/authentication-manager.mdx) 與[私訊鎖定](./features/dm-lock.mdx)。
 - **管理**：[處罰](./features/sanctions.mdx)、[多帳號](./features/alt-accounts.md)\*、紀錄、[檢舉](./features/reports.md)與[透明度](./features/transparency.md)。
@@ -101,6 +101,27 @@ Discord 的[社群模式](./guides/community.md)只有少數設定才需要，�
 3. 選擇您的 UTC 時差，或輸入如 `Europe/Paris` 的時區識別碼，讓夏令時間自動處理。
 
 若未設定，伺服器採用 UTC。
+
+### 🪜 身分組層級 {#hierarchy}
+
+Discord 只允許機器人管理位於其最高身分組以下的身分組。對於位於 RaidProtect 之上的身分組，它既無法指派或移除，也無法處罰持有該身分組的成員。「**層級**」畫面會為您整理現況：
+
+1. 執行 `/settings` 指令。
+2. 在「**一般**」分頁中，點擊「**層級**」旁的「**檢查**」。
+
+<Settings start="hierarchy" />
+
+畫面會先顯示 RaidProtect 最高身分組的位置，接著列出：
+
+- **無法運作的設定**：位於 RaidProtect 之上、但它必須指派或移除的身分組，例如監禁身分組或自動身分組，並附上使用該身分組的設定。
+- **位於 RaidProtect 之上的身分組**：各自附上成員數。RaidProtect 無法處罰這些成員。
+- **由整合管理的身分組**：屬於機器人、加成或訂閱的身分組。這些身分組無法手動指派；若位於 RaidProtect 之上，只會使它無法處罰持有這些身分組的成員。
+
+若要修正，請開啟伺服器設定 > 身分組，將 RaidProtect 的身分組拖曳到它需要管理的身分組之上，然後點擊「**重新檢查**」。「**如何提升 RaidProtect 的位置**」會提醒這些步驟。
+
+:::info
+除非您是伺服器擁有者，否則只能將身分組移到您自己的最高身分組之下。
+:::
 
 ### 🔄 重置設定 {#reset}
 

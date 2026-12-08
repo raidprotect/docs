@@ -1,6 +1,6 @@
 ---
 title: Davetler
-description: "RaidProtect'in /invites komutu, Discord sunucunuzun davetlerini 1.000 sınırına göre istatistikleriyle gösterir, gelişmiş davetler oluşturur, davetleri toplu olarak siler ve sunucuyu sınırın altında tutar."
+description: "RaidProtect'in /invites komutu, Discord sunucunuzun davetlerini 1.000 sınırına göre istatistikleriyle gösterir, gelişmiş davetler oluşturur ve sunucuyu sınırın altında tutar."
 ---
 
 Discord sunucu başına **1.000 davetten** fazlasını kabul etmez: bu sayıya ulaşıldığında artık kimse, ne üyeleriniz ne de ortaklarınız, yeni davet oluşturamaz. `/invites` komutu sunucunuzun ne durumda olduğunu, davetleri kimin oluşturduğunu ve hangilerinin gerçekten işe yaradığını gösterir; ayrıca Discord'un arayüzünde sunmadığı ayarlarla davetler oluşturur.
@@ -11,7 +11,7 @@ Yanıt geçicidir: yalnızca siz görürsünüz ve içinde kimse etiketlenmez. K
 
 ## 📊 Davet istatistikleri {#stats}
 
-“**Sunucu davetleri**” paneli, sunucunun davet sayısını 1.000 üzerinden gösterir. Sunucu sınıra yaklaştığında veya ulaştığında bir uyarı kutusu bunu belirtir ve gereksiz davetleri Sunucu Ayarları > Davetler bölümünden ya da bir [prune](#prune) ile silmenizi hatırlatır.
+“**Sunucu davetleri**” paneli, sunucunun davet sayısını 1.000 üzerinden gösterir. Sunucu sınıra yaklaştığında veya ulaştığında bir uyarı kutusu bunu belirtir ve gereksiz davetleri Sunucu Ayarları > Davetler bölümünden silmenizi hatırlatır.
 
 Altındaki “**İstatistikler**” bölümü şunları ayrıntılandırır:
 
@@ -19,7 +19,7 @@ Altındaki “**İstatistikler**” bölümü şunları ayrıntılandırır:
 |---|---|
 | “**Süre sonu**” | Süresiz davetlerin oranı (gösterge olarak), süreli ve süresiz davet sayısı ve 24 saat içinde süresi dolacak davet sayısı. |
 | “**Kullanımlar**” | Daha önce kullanılmış davetlerin oranı (gösterge olarak), toplam kullanım sayısı ve hiç kullanılmamış davet sayısı. |
-| “**En çok kullanılanlar**” | En çok kullanılan 3 davet, kullanım sayıları ve oluşturanlarıyla birlikte. |
+| “**En çok kullanılanlar**” | En çok kullanılan 3 davet, kullanım sayıları ve oluşturanlarıyla birlikte. Özel URL, en az bir kez kullanıldığı anda burada yer alır. |
 | “**En çok davet oluşturanlar**” | En çok kişi getiren 3 üye. Her satır iki sayıyı da verir: sıralamanınki kalın, diğeri parantez içinde. Başlığın yanındaki düğme sıralamayı ya “**Davet edilen kişiye göre**” *(varsayılan, davetlerinin kullanım toplamı)* ya da oluşturulan “**Davet sayısına göre**” yapar. |
 
 ### 15 günlük grafik {#chart}
@@ -27,7 +27,7 @@ Altındaki “**İstatistikler**” bölümü şunları ayrıntılandırır:
 Bir grafik, son 15 günde her gün oluşturulan davetleri toplam, dönem ve zirve günüyle birlikte gösterir. Grafik Discord denetim kaydından okunur, bu yüzden o zamandan beri silinmiş davetler de sayılır. **Denetim Kaydını Görüntüle** izni olmadan RaidProtect yalnızca hâlâ etkin olan davetleri görür ve grafik bunu belirtir.
 
 :::tip
-Çok sayıda süresiz ve hiç kullanılmamış davet mi var? Sınırı dolduranlar onlardır. Onları bir [prune](#prune) ile silin ve bunun yerine süresi dolan davetler oluşturun.
+Çok sayıda süresiz ve hiç kullanılmamış davet mi var? Sınırı dolduranlar onlardır. Onları Sunucu Ayarları > Davetler bölümünden silin ve bunun yerine süresi dolan davetler oluşturun. [Otomatik sınır](#auto-limit) bunu sizin yerinize yapar.
 :::
 
 ## ➕ Davet oluşturma {#create}
@@ -55,15 +55,11 @@ Bir davet, oluşturan sunucu sahibi olsa bile, hassas bir izin (yönetici, yöne
 Bir davet oluşturmak için seçilen kanalda **Davet Oluştur** iznine sizin de, RaidProtect'in de sahip olması gerekir. Sunucu 1.000 davete ulaştığında düğme devre dışıdır.
 :::
 
-## 🔢 Otomatik sınır <span className="badge-experiment">Deneme</span> {#auto-limit}
+## 🔢 Otomatik sınır <span className="badge-premium">Premium</span> {#auto-limit}
 
-:::info
-Otomatik sınır, Premium sunuculara gelmeden önce birkaç sunucuda test ediliyor.
-:::
+1.000 davete ulaşıldığında artık kimse yeni davet oluşturamaz: ne ses kanalına bir arkadaşını çağırmak isteyen üye, ne ekibiniz, ne de ortaklarınız. Otomatik sınır, sunucuyu Discord'un 1.000 sınırının altında tutar: herkes ihtiyaç duyduğunda davet oluşturabilir ve kimsenin temizlik yapması gerekmez.
 
-1.000 davete ulaşıldığında artık kimse yeni davet oluşturamaz: ne ses kanalına bir arkadaşını çağırmak isteyen üye, ne ekibiniz, ne de ortaklarınız. Otomatik sınır, sunucuyu Discord'un 1.000 sınırının altında pay bırakarak, seçtiğiniz bir davet sayısının altında tutar: herkes ihtiyaç duyduğunda davet oluşturabilir ve kimsenin temizlik yapması gerekmez.
-
-`/invites` panelinde “**Otomatik sınır**” bölümü “**Etkinleştir**” ile açılır. 100 ile 990 arasında “**En fazla davet sayısı**” girin *(varsayılan 900)*. “**Düzenle**” sınırı değiştirir, “**Devre dışı bırak**” sınırı kapatır.
+`/invites` panelinde sınırı “**Otomatik sınır**” bölümünün seçicisinden seçin: “**Kapalı**” *(varsayılan)*, en fazla 999, 990 veya 950 davet.
 
 Sınırın üzerinde her yeni davet eski bir daveti siler; davet ister `/invites` ile, ister Discord'dan, ister başka bir bot tarafından oluşturulmuş olsun:
 
@@ -73,7 +69,7 @@ Sınırın üzerinde her yeni davet eski bir daveti siler; davet ister `/invites
 Her silme işlemi Discord denetim kaydına işlenir. Sunucuda bir [log](./logs.md) kanalınız varsa RaidProtect her geçişi orada özetler: silinen davetler ve yeterince eski davet olmadığı için sınırın üzerinde kaç davetin kaldığı.
 
 :::tip
-Sunucu seçilen sınırı zaten aşıyor mu? Panel bunu belirtir: bir sonraki davet oluşturulduğunda RaidProtect, sınıra geri dönmek için en eski ve en az kullanılan davetleri siler. Hemen temizlik yapmak için bir [prune](#prune) başlatın.
+Sunucu seçilen sınırı zaten aşıyor mu? Panel bunu belirtir: bir sonraki davet oluşturulduğunda RaidProtect, sınıra geri dönmek için en eski ve en az kullanılan davetleri siler.
 :::
 
 :::warning
@@ -82,7 +78,7 @@ Sunucu seçilen sınırı zaten aşıyor mu? Panel bunu belirtir: bir sonraki da
 
 ## 🧹 Davet prune <span className="badge-experiment">Deneme</span> {#prune}
 
-Panelin altındaki “**Prune**” düğmesi, seçilen koşulların **tümünü** karşılayan davetleri tek seferde siler:
+Prune birkaç sunucuda test ediliyor. Panelin altındaki “**Prune**” düğmesi, seçilen koşulların **tümünü** karşılayan davetleri tek seferde siler:
 
 | Koşul | Seçtiği davetler |
 |---|---|
@@ -104,7 +100,7 @@ Panelin altındaki “**Prune**” düğmesi, seçilen koşulların **tümünü*
 
 ### Bir sunucu 1.000 davete ulaştığında ne olur?
 
-Discord her yeni daveti reddeder: siz bazılarını silene kadar ne üyeleriniz, ne ekibiniz, ne de ortaklarınız yeni davet oluşturabilir. `/invites` sınıra yaklaşıldığında sizi uyarır. Gereksiz davetleri bir [prune](#prune) ile silin ya da bu sınıra bir daha hiç ulaşmamak için [otomatik sınırı](#auto-limit) etkinleştirin.
+Discord her yeni daveti reddeder: siz bazılarını silene kadar ne üyeleriniz, ne ekibiniz, ne de ortaklarınız yeni davet oluşturabilir. `/invites` sınıra yaklaşıldığında sizi uyarır. Gereksiz davetleri Sunucu Ayarları > Davetler bölümünden silin ya da bu sınıra bir daha hiç ulaşmamak için [otomatik sınırı](#auto-limit) etkinleştirin.
 
 ### Grafik neden silinen davetleri göstermiyor?
 
@@ -113,6 +109,10 @@ RaidProtect bunları Discord denetim kaydından okur; bu da **Denetim Kaydını 
 ### Bir davet belirli kişilere ayrılabilir mi?
 
 Evet: oluşturma sırasında kullanıcı listesini kimlikleriyle doldurun ya da bir dosya ekleyin. Bu davetle yalnızca bu kullanıcılar katılabilir.
+
+### Yasaklanan bir üyenin davetleri etkin kalır mı?
+
+Evet, biri onları silmediği sürece: sunucuya insan getirmeye devam ederler. RaidProtect [cezalandırılan bir üyenin davetlerini silebilir](./sanctions.mdx#delete-invites); istek üzerine ya da Premium ile seçtiğiniz her cezadan sonra.
 
 ### Başka bir sunucunun daveti nasıl doğrulanır?
 

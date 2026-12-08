@@ -59,6 +59,13 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
   - 邀請絕不會授予帶有敏感權限（管理員、管理、管制等）的身分組。
   - [ScamLens](./features/scam-images.md#working) 也會分析透過編輯訊息而新增的圖片。
   - 修正：[Antispam](./features/anti-spam.mdx) 每則訊息最多計算 2 個連結，含有多個連結的訊息不會再單獨觸發連結閾值。
+- **第 8 天（12/08）**：
+  - `/settings` 的「**一般**」分頁中新增[「**層級**」](./setup.md#hierarchy)畫面：列出 RaidProtect 無法指派、移除或處罰的身分組，並說明原因。
+  - [Antispam](./features/anti-spam.mdx#config) 變成一個選單，每種垃圾訊息類型各有一個項目。訊息是第一個項目；預設時長與公開處罰訊息移至其畫面中。在「**忽略**」下方，畫面會說明工作人員是否因其權限而獲得豁免。
+  - `/ban`、`/tempban`、`/softban`、`/kick`、`/jail` 和 `/tempjail` 新增 `delete-invites` 選項，右鍵選單的處罰使用者視窗也新增一個核取方塊：處罰執行後，RaidProtect 會[刪除該成員建立的邀請連結](./features/sanctions.mdx#delete-invites)。處罰紀錄會列出刪除的邀請連結數量。
+  - <span className="badge-premium">Premium</span> 也可以在您選擇的處罰之後自動刪除，包括直接在 Discord 進行的停權與踢出。處罰設定中的「**被處分成員的清理**」這一列整合了此設定與停權時刪除的訊息。
+  - 自訂網址只要被使用過，就會出現在[使用最多的邀請](./features/invites.md#stats)中。
+  - <span className="badge-premium">Premium</span> `/invites` 中的[邀請自動上限](./features/invites.md#auto-limit)（999、990 或 950）：超過上限後，最舊且使用最少的邀請會被刪除。它已不再處於測試階段。
 
 ## Logging Update <span className="badge-experiment">實驗</span> {#logging-update}
 

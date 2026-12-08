@@ -28,7 +28,12 @@ L'anti-spam è **disattivato per impostazione predefinita**. Si attiva durante i
 
 ## 🛡️ Configurazione dell'anti-spam {#config}
 
-L'anti-spam si trova nella scheda “**Protezione**” di `/settings`. La sua schermata raggruppa l'interruttore, le sanzioni, il preset, le esenzioni e la simulazione.
+L'anti-spam si trova nella scheda “**Protezione**” di `/settings`. La sua schermata è un menu, con una voce per ogni tipo di spam:
+
+- “**Messaggi**”: lo spam nei canali (flood, duplicati, link, menzioni, selfbot…). La sua schermata raggruppa l'interruttore, le sanzioni, il preset, la durata predefinita, il messaggio pubblico di sanzione e la simulazione.
+- “**Arrivi**”: gli arrivi in massa sono gestiti dall'[Auto RaidMode](./raid-mode.md), che il pulsante apre.
+
+Sotto le voci, “**Ignora**” riunisce i canali, i ruoli e i membri che nessun anti-spam del menu sorveglia.
 
 <Settings start="antispam" />
 
@@ -37,7 +42,8 @@ L'anti-spam si trova nella scheda “**Protezione**” di `/settings`. La sua sc
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Protezione**”.
 3. Clicca su “**Configurare**” accanto a “**Anti-spam**”.
-4. Clicca su “**Attivare**” (o “**Disattivare**”) in alto a destra della schermata.
+4. Clicca su “**Configurare**” accanto a “**Messaggi**”.
+5. Clicca su “**Attivare**” (o “**Disattivare**”) in alto a destra della schermata.
 
 ### Scegliere un preset {#presets}
 
@@ -56,7 +62,8 @@ Per impostazione predefinita, RaidProtect trattiene il membro senza rimandarlo v
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Protezione**”.
 3. Clicca su “**Configurare**” accanto a “**Anti-spam**”.
-4. Scegli un preset nel selettore “**Scegli un preset**”.
+4. Clicca su “**Configurare**” accanto a “**Messaggi**”.
+5. Scegli un preset nel selettore “**Scegli un preset**”.
 
 Il selettore mostra “**Personalizzato**” quando le tue impostazioni non corrispondono a nessun preset. In tal caso, applicare un preset sovrascrive le tue impostazioni: ti chiediamo di confermare spuntando “**Ho capito, applica il preset**”. Le durate proprie di alcuni trigger ripartono allora dalla [durata predefinita](#duration).
 
@@ -69,25 +76,26 @@ Puoi escludere alcuni canali, ruoli o membri dalla sorveglianza anti-spam.
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Protezione**”.
 3. Clicca su “**Configurare**” accanto a “**Anti-spam**”.
-4. Scegli le tue esenzioni nei selettori “**Canale/i ignorato/i**”, “**Ruolo/i ignorato/i**” e “**Membro/i ignorato/i**” (25 al massimo ciascuno).
+4. Sotto “**Ignora**”, scegli le tue esenzioni nei selettori “**Canale/i ignorato/i**”, “**Ruolo/i ignorato/i**” e “**Membro/i ignorato/i**” (25 al massimo ciascuno).
 
 Il selettore dei canali accetta le **categorie** (tutti i loro canali vengono allora ignorati), oltre ai canali vocali, alle stage e ai forum. I thread seguono il loro canale padre.
 
 :::info Chi viene ignorato automaticamente?
-- I canali il cui nome contiene “**spam**” (per un thread, conta il nome del canale padre). Un interruttore “**Ignorare i canali « spam »**”, nella schermata dell'anti-spam, permette di sorvegliare anche quelli.
+- I canali il cui nome contiene “**spam**” (per un thread, conta il nome del canale padre). L'interruttore “**Ignorare i canali « spam »**”, sotto “**Ignora**”, permette di sorvegliare anche quelli.
 - I membri che RaidProtect non può moderare (ruolo più alto del suo).
-- Lo **staff** (permesso `Amministratore`, `Gestire il server` o `Gestire i messaggi`), **finché nessun ruolo né membro è ignorato**. Non appena aggiungi un ruolo o un membro all'elenco, conta solo quell'elenco: i membri dello staff che non vi figurano possono allora essere sanzionati.
+- Lo **staff** (permesso `Amministratore`, `Gestire il server` o `Gestire i messaggi`), **finché nessun ruolo né membro è ignorato**. Non appena aggiungi un ruolo o un membro all'elenco, conta solo quell'elenco: i membri dello staff che non vi figurano possono allora essere sanzionati. Una riga sotto i selettori indica quale dei due casi si applica.
 :::
 
 ### Configurare le sanzioni per trigger {#triggers}
 
-Il dettaglio delle sanzioni si apre dalla schermata dell'anti-spam.
+Il dettaglio delle sanzioni si apre dalla schermata “**Messaggi**”.
 
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Protezione**”.
 3. Clicca su “**Configurare**” accanto a “**Anti-spam**”.
-4. Clicca su “**Vedi i dettagli**” a destra di “**Sanzioni**”.
-5. Clicca su “**Modifica**” accanto alla famiglia da regolare, poi scegli la “**Sanzione**” e, se serve, la “**Durata**”.
+4. Clicca su “**Configurare**” accanto a “**Messaggi**”.
+5. Clicca su “**Vedi i dettagli**” a destra di “**Sanzioni**”.
+6. Clicca su “**Modifica**” accanto alla famiglia da regolare, poi scegli la “**Sanzione**” e, se serve, la “**Durata**”.
 
 <Settings start="antispamSanctions" />
 
@@ -134,8 +142,9 @@ Se vuoi una sanzione diversa per un solo trigger (per esempio bannare lo spam di
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Protezione**”.
 3. Clicca su “**Configurare**” accanto a “**Anti-spam**”.
-4. Clicca su “**Vedi i dettagli**”, poi su “**Modalità avanzata**”.
-5. Scegli uno o più trigger in “**Seleziona i trigger da modificare**”, poi regola la loro sanzione e la loro durata.
+4. Clicca su “**Configurare**” accanto a “**Messaggi**”.
+5. Clicca su “**Vedi i dettagli**”, poi su “**Modalità avanzata**”.
+6. Scegli uno o più trigger in “**Seleziona i trigger da modificare**”, poi regola la loro sanzione e la loro durata.
 
 <SettingsModal name="antispamFamily" />
 
@@ -150,7 +159,7 @@ Le sanzioni che hanno una durata (mute, timeout, jail) usano la **durata predefi
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Protezione**”.
 3. Clicca su “**Configurare**” accanto a “**Anti-spam**”.
-4. Clicca su “**Vedi i dettagli**”.
+4. Clicca su “**Configurare**” accanto a “**Messaggi**”.
 5. Scegli una durata nel selettore “**Durata predefinita**” (Permanente, 5 minuti, 1 ora o 1 giorno), oppure “**Valore personalizzato**” per inserire la tua (per esempio `30m`, `2h`, `7d`).
 
 **Durata propria di una famiglia o di un trigger:** nella finestra aperta da “**Modifica**” (o dalla modalità avanzata), scegli una “**Durata**”, oppure inserisci una “**Durata personalizzata**”. L'opzione “**Predefinita (durata globale)**” torna alla durata predefinita.
@@ -169,7 +178,7 @@ Per impostazione predefinita, ogni sanzione dell'anti-spam viene annunciata da u
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Protezione**”.
 3. Clicca su “**Configurare**” accanto a “**Anti-spam**”.
-4. Clicca su “**Vedi i dettagli**”.
+4. Clicca su “**Configurare**” accanto a “**Messaggi**”.
 5. Clicca su “**Disattivare**” accanto a “**Messaggio pubblico di sanzione**”.
 
 :::info
@@ -183,8 +192,9 @@ Un membro ha fatto spam senza essere sanzionato, o al contrario un membro è sta
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Protezione**”.
 3. Clicca su “**Configurare**” accanto a “**Anti-spam**”.
-4. Clicca su “**Simula**”.
-5. Scegli il “**Membro da testare**”, il “**Canale da testare**” e il “**Tipo di spam**”.
+4. Clicca su “**Configurare**” accanto a “**Messaggi**”.
+5. Clicca su “**Simula**”.
+6. Scegli il “**Membro da testare**”, il “**Canale da testare**” e il “**Tipo di spam**”.
 
 <SettingsModal name="antispamSimulate" />
 

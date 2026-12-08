@@ -60,6 +60,13 @@ Desde 1º de dezembro, lançamos uma novidade por dia: é o calendário do Adven
   - Um convite nunca dá um cargo com permissões sensíveis (administrador, gerenciamento, moderação…).
   - O [ScamLens](/docs/beta/features/scam-images#working) também analisa as imagens adicionadas a uma mensagem ao editá-la.
   - Correção: o [anti-spam](/docs/beta/features/anti-spam) conta no máximo 2 links por mensagem, e uma mensagem com vários links não aciona mais sozinha o limite de links.
+- **Dia 8 (08/12)**:
+  - Nova tela [“**Hierarquia**”](/docs/beta/setup#hierarchy) na aba “**Geral**” do `/settings`: os cargos que o RaidProtect não pode dar, remover nem sancionar, e por quê.
+  - O [anti-spam](/docs/beta/features/anti-spam#config) vira um menu, com uma entrada por tipo de spam. As mensagens são a primeira; a duração padrão e a mensagem pública de sanção passam para a tela delas. Em “**Ignorar**”, a tela indica se a equipe está isenta pelas suas permissões.
+  - Nova opção `delete-invites` em `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` e `/tempjail`, e nova caixa na janela Sancionar do clique direito: o RaidProtect [exclui os convites criados pelo membro](/docs/beta/features/sanctions#delete-invites) depois que a sanção é aplicada. O log da sanção indica o número de convites excluídos.
+  - <span className="badge-premium">Premium</span> Ou automaticamente depois das sanções que você escolher, incluindo banimentos e expulsões feitos pelo Discord. A linha “**Limpeza do membro sancionado**” das sanções reúne essa configuração e as mensagens excluídas no banimento.
+  - A URL personalizada aparece entre os [convites mais usados](/docs/beta/features/invites#stats) assim que tiver sido usada.
+  - <span className="badge-premium">Premium</span> [Limite automático dos convites](/docs/beta/features/invites#auto-limit) no `/invites` (999, 990 ou 950): acima dele, os convites mais antigos e menos usados são excluídos. Ele não está mais em teste.
 
 ## 3.8.0 Logging Update <span className="badge-experiment">Experimentação</span> {#3-8-0}
 

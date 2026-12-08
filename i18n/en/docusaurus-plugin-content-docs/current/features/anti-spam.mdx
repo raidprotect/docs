@@ -28,7 +28,12 @@ The anti-spam is **disabled by default**. It is enabled during the [`/setup` com
 
 ## 🛡️ Anti-spam configuration {#config}
 
-The anti-spam is in the "**Protection**" tab of `/settings`. Its screen brings together the switch, the sanctions, the preset, the exemptions and the simulation.
+The anti-spam is in the "**Protection**" tab of `/settings`. Its screen is a menu, with one entry per type of spam:
+
+- "**Messages**": spam in channels (flood, duplicates, links, mentions, selfbots...). Its screen brings together the switch, the sanctions, the preset, the default duration, the public sanction message and the simulation.
+- "**Arrivals**": mass arrivals are handled by [Auto RaidMode](./raid-mode.md), which the button opens.
+
+Below the entries, "**Ignore**" groups the channels, roles and members that no anti-spam in the menu monitors.
 
 <Settings start="antispam" />
 
@@ -37,7 +42,8 @@ The anti-spam is in the "**Protection**" tab of `/settings`. Its screen brings t
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Protection**" tab.
 3. Click "**Configure**" next to "**Anti-spam**".
-4. Click "**Enable**" (or "**Disable**") at the top right of the screen.
+4. Click "**Configure**" next to "**Messages**".
+5. Click "**Enable**" (or "**Disable**") at the top right of the screen.
 
 ### Choose a preset {#presets}
 
@@ -56,7 +62,8 @@ By default, RaidProtect holds the member without sending them away: a false posi
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Protection**" tab.
 3. Click "**Configure**" next to "**Anti-spam**".
-4. Choose a preset in the "**Choose a preset**" selector.
+4. Click "**Configure**" next to "**Messages**".
+5. Choose a preset in the "**Choose a preset**" selector.
 
 The selector shows "**Custom**" when your settings match no preset. In that case, applying a preset overwrites your settings: we ask you to confirm by checking "**I understand, apply the preset**". The durations specific to some triggers then go back to the [default duration](#duration).
 
@@ -69,25 +76,26 @@ You can exclude certain channels, roles or members from anti-spam monitoring.
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Protection**" tab.
 3. Click "**Configure**" next to "**Anti-spam**".
-4. Choose your exemptions in the "**Ignored channel(s)**", "**Ignored role(s)**" and "**Ignored member(s)**" selectors (25 maximum each).
+4. Under "**Ignore**", choose your exemptions in the "**Ignored channel(s)**", "**Ignored role(s)**" and "**Ignored member(s)**" selectors (25 maximum each).
 
 The channel selector accepts **categories** (all their channels are then ignored), as well as voice channels, stages and forums. Threads follow their parent channel.
 
 :::info Who is ignored automatically?
-- Channels whose name contains "**spam**" (for a thread, the parent channel's name counts). An "**Ignore 'spam' channels**" switch, in the anti-spam screen, lets you monitor them too.
+- Channels whose name contains "**spam**" (for a thread, the parent channel's name counts). The "**Ignore 'spam' channels**" switch, under "**Ignore**", lets you monitor them too.
 - Members that RaidProtect cannot moderate (role higher than its own).
-- **Staff** (`Administrator`, `Manage Server` or `Manage Messages` permission), **as long as no role or member is ignored**. As soon as you add a role or a member to the list, only this list counts: staff members who are not on it can then be sanctioned.
+- **Staff** (`Administrator`, `Manage Server` or `Manage Messages` permission), **as long as no role or member is ignored**. As soon as you add a role or a member to the list, only this list counts: staff members who are not on it can then be sanctioned. A line below the selectors shows which of the two cases applies.
 :::
 
 ### Configure sanctions by trigger {#triggers}
 
-The sanction details open from the anti-spam screen.
+The sanction details open from the "**Messages**" screen.
 
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Protection**" tab.
 3. Click "**Configure**" next to "**Anti-spam**".
-4. Click "**View details**" to the right of "**Sanctions**".
-5. Click "**Edit**" next to the family to set, then choose the "**Sanction**" and, if needed, the "**Duration**".
+4. Click "**Configure**" next to "**Messages**".
+5. Click "**View details**" to the right of "**Sanctions**".
+6. Click "**Edit**" next to the family to set, then choose the "**Sanction**" and, if needed, the "**Duration**".
 
 <Settings start="antispamSanctions" />
 
@@ -134,8 +142,9 @@ If you want a different sanction for a single trigger (for example banning link 
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Protection**" tab.
 3. Click "**Configure**" next to "**Anti-spam**".
-4. Click "**View details**", then "**Advanced mode**".
-5. Choose one or more triggers in "**Select the triggers to edit**", then set their sanction and duration.
+4. Click "**Configure**" next to "**Messages**".
+5. Click "**View details**", then "**Advanced mode**".
+6. Choose one or more triggers in "**Select the triggers to edit**", then set their sanction and duration.
 
 <SettingsModal name="antispamFamily" />
 
@@ -150,7 +159,7 @@ Sanctions that have a duration (mute, timeout, jail) use the **default duration*
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Protection**" tab.
 3. Click "**Configure**" next to "**Anti-spam**".
-4. Click "**View details**".
+4. Click "**Configure**" next to "**Messages**".
 5. Choose a duration in the "**Default duration**" selector (Permanent, 5 minutes, 1 hour or 1 day), or "**Custom value**" to enter your own (for example `30m`, `2h`, `7d`).
 
 **Duration specific to a family or a trigger:** in the window opened by "**Edit**" (or by advanced mode), choose a "**Duration**", or enter a "**Custom duration**". The "**Default (global duration)**" option goes back to the default duration.
@@ -169,7 +178,7 @@ By default, each anti-spam sanction is announced by a **public message** in the 
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Protection**" tab.
 3. Click "**Configure**" next to "**Anti-spam**".
-4. Click "**View details**".
+4. Click "**Configure**" next to "**Messages**".
 5. Click "**Disable**" next to "**Public sanction message**".
 
 :::info
@@ -183,8 +192,9 @@ A member spammed without being sanctioned, or, on the contrary, a member was wro
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Protection**" tab.
 3. Click "**Configure**" next to "**Anti-spam**".
-4. Click "**Simulate**".
-5. Choose the "**Member to test**", the "**Channel to test**" and the "**Spam type**".
+4. Click "**Configure**" next to "**Messages**".
+5. Click "**Simulate**".
+6. Choose the "**Member to test**", the "**Channel to test**" and the "**Spam type**".
 
 <SettingsModal name="antispamSimulate" />
 

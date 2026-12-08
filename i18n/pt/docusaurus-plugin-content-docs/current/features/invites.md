@@ -1,6 +1,6 @@
 ---
 title: Convites
-description: "O comando /invites do RaidProtect mostra os convites do seu servidor Discord em relação ao limite de 1.000, com as suas estatísticas, cria convites avançados, exclui convites em massa e mantém o servidor abaixo do limite."
+description: "O comando /invites do RaidProtect mostra os convites do seu servidor Discord em relação ao limite de 1.000, com as suas estatísticas, cria convites avançados e mantém o servidor abaixo do limite."
 ---
 
 O Discord não aceita mais de **1.000 convites** por servidor: quando esse número é atingido, ninguém mais consegue criar um, nem os seus membros nem os seus parceiros. O comando `/invites` mostra em que ponto o seu servidor está, quem cria os convites e quais deles realmente são usados, e cria convites com configurações que o Discord não oferece na sua interface.
@@ -11,7 +11,7 @@ A resposta é efêmera: só você a vê, e nada nela menciona ninguém. O comand
 
 ## 📊 Estatísticas dos convites {#stats}
 
-O painel “**Convites do servidor**” exibe o número de convites do servidor de um total de 1.000. Quando o servidor se aproxima do limite, ou o atinge, um aviso indica isso e lembra de excluir os convites desnecessários, em Configurações do servidor > Convites ou com um [prune](#prune).
+O painel “**Convites do servidor**” exibe o número de convites do servidor de um total de 1.000. Quando o servidor se aproxima do limite, ou o atinge, um aviso indica isso e lembra de excluir os convites desnecessários em Configurações do servidor > Convites.
 
 Abaixo, a seção “**Estatísticas**” detalha:
 
@@ -19,7 +19,7 @@ Abaixo, a seção “**Estatísticas**” detalha:
 |---|---|
 | “**Expiração**” | A parte dos convites sem expiração, em um medidor, o número de convites com e sem expiração, e quantos expiram nas próximas 24 horas. |
 | “**Usos**” | A parte dos convites já usados, em um medidor, o total de usos e o número de convites nunca usados. |
-| “**Mais usados**” | Os 3 convites mais usados, com o número de usos e o criador de cada um. |
+| “**Mais usados**” | Os 3 convites mais usados, com o número de usos e o criador de cada um. A URL personalizada aparece ali assim que tiver sido usada pelo menos uma vez. |
 | “**Principais criadores**” | Os 3 membros que trouxeram mais pessoas. Cada linha traz os dois números: em negrito o da classificação, entre parênteses o outro. O botão ao lado do título classifica “**Por pessoas convidadas**” *(padrão, a soma dos usos dos convites deles)* ou “**Por convites**” criados. |
 
 ### Gráfico de 15 dias {#chart}
@@ -27,7 +27,7 @@ Abaixo, a seção “**Estatísticas**” detalha:
 Um gráfico mostra os convites criados a cada dia nos últimos 15 dias, com o total, o período e o dia de pico. Ele é lido no registro de auditoria do Discord, então os convites excluídos desde então também contam. Sem a permissão **Ver registro de auditoria**, o RaidProtect só vê os convites ainda ativos, e o gráfico indica isso.
 
 :::tip
-Muitos convites sem expiração e nunca usados? São eles que enchem o limite. Exclua-os com um [prune](#prune) e prefira criar convites que expiram.
+Muitos convites sem expiração e nunca usados? São eles que enchem o limite. Exclua-os em Configurações do servidor > Convites e prefira criar convites que expiram. O [limite automático](#auto-limit) cuida disso para você.
 :::
 
 ## ➕ Criar um convite {#create}
@@ -55,15 +55,11 @@ Um convite nunca dá um cargo que tenha uma permissão sensível (administrador,
 Para criar um convite, você precisa da permissão **Criar convite** no canal escolhido, e o RaidProtect também. O botão fica desabilitado quando o servidor atinge 1.000 convites.
 :::
 
-## 🔢 Limite automático <span className="badge-experiment">Experimentação</span> {#auto-limit}
+## 🔢 Limite automático <span className="badge-premium">Premium</span> {#auto-limit}
 
-:::info
-O limite automático está em teste em alguns servidores, antes de chegar aos servidores Premium.
-:::
+Quando os 1.000 convites são atingidos, ninguém mais consegue criar um: nem o membro que quer trazer um amigo para o seu canal de voz, nem a sua equipe, nem os seus parceiros. O limite automático mantém o servidor abaixo dos 1.000 do Discord: todos continuam podendo criar um convite quando precisam, sem que ninguém tenha que fazer limpeza.
 
-Quando os 1.000 convites são atingidos, ninguém mais consegue criar um: nem o membro que quer trazer um amigo para o seu canal de voz, nem a sua equipe, nem os seus parceiros. O limite automático mantém o servidor abaixo de um número de convites à sua escolha, com uma margem abaixo dos 1.000 do Discord: todos continuam podendo criar um convite quando precisam, sem que ninguém tenha que fazer limpeza.
-
-No painel do `/invites`, a seção “**Limite automático**” é ativada com “**Ativar**”. Digite o “**Número máximo de convites**”, de 100 a 990 *(900 por padrão)*. “**Editar**” altera o limite, “**Desativar**” o desliga.
+No painel do `/invites`, escolha o limite no seletor da seção “**Limite automático**”: “**Desativado**” *(padrão)*, 999, 990 ou 950 convites no máximo.
 
 Acima do limite, cada novo convite exclui um antigo, tenha ele sido criado com o `/invites`, pelo Discord ou por outro bot:
 
@@ -73,7 +69,7 @@ Acima do limite, cada novo convite exclui um antigo, tenha ele sido criado com o
 Cada exclusão fica anotada no registro de auditoria do Discord. Se você tiver um canal de [logs](./logs.md) do servidor, o RaidProtect resume nele cada passagem: os convites excluídos, e quantos continuam acima do limite por falta de convites antigos o bastante.
 
 :::tip
-O servidor já passa do limite escolhido? O painel indica isso: na próxima criação, o RaidProtect excluirá os mais antigos e os menos usados para voltar a ele. Para fazer a limpeza agora mesmo, inicie um [prune](#prune).
+O servidor já passa do limite escolhido? O painel indica isso: na próxima criação, o RaidProtect excluirá os mais antigos e os menos usados para voltar a ele.
 :::
 
 :::warning
@@ -82,7 +78,7 @@ Sem a permissão **Gerenciar servidor**, o RaidProtect não consegue excluir nen
 
 ## 🧹 Prune de convites <span className="badge-experiment">Experimentação</span> {#prune}
 
-O botão “**Prune**”, abaixo do painel, exclui de uma só vez os convites que atendem a **todas** as condições escolhidas:
+O prune está em teste em alguns servidores. O botão “**Prune**”, abaixo do painel, exclui de uma só vez os convites que atendem a **todas** as condições escolhidas:
 
 | Condição | O que ela seleciona |
 |---|---|
@@ -104,7 +100,7 @@ O botão “**Prune**”, abaixo do painel, exclui de uma só vez os convites qu
 
 ### O que acontece quando um servidor atinge 1.000 convites?
 
-O Discord recusa qualquer novo convite: nem os seus membros, nem a sua equipe, nem os seus parceiros conseguem criar outro enquanto você não excluir alguns. O `/invites` avisa você quando o limite se aproxima. Exclua os convites desnecessários com um [prune](#prune), ou ative o [limite automático](#auto-limit) para nunca mais atingi-lo.
+O Discord recusa qualquer novo convite: nem os seus membros, nem a sua equipe, nem os seus parceiros conseguem criar outro enquanto você não excluir alguns. O `/invites` avisa você quando o limite se aproxima. Exclua os convites desnecessários em Configurações do servidor > Convites, ou ative o [limite automático](#auto-limit) para nunca mais atingi-lo.
 
 ### Por que o gráfico não mostra os convites excluídos?
 
@@ -113,6 +109,10 @@ O RaidProtect os lê no registro de auditoria do Discord, o que exige a permiss�
 ### É possível reservar um convite para certas pessoas?
 
 Sim: na criação, preencha a lista de usuários com os IDs deles, ou anexe um arquivo. Somente esses usuários poderão entrar com este convite.
+
+### Os convites de um membro banido continuam ativos?
+
+Sim, enquanto ninguém os excluir: eles continuam trazendo gente. O RaidProtect pode [excluir os convites de um membro sancionado](./sanctions.mdx#delete-invites), sob pedido ou, com o Premium, depois de cada sanção que você escolher.
 
 ### Como verificar um convite de outro servidor?
 

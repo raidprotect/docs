@@ -59,6 +59,13 @@ RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
   - Bir davet, hassas izinleri olan bir rolü (yönetici, yönetim, moderasyon…) asla vermez.
   - [ScamLens](./features/scam-images.md#working), bir mesaj düzenlenerek eklenen görselleri de analiz eder.
   - Düzeltme: [anti-spam](./features/anti-spam.mdx) mesaj başına en fazla 2 bağlantı sayar ve birkaç bağlantı içeren bir mesaj artık tek başına bağlantı eşiğini tetiklemez.
+- **8. gün (08.12)**:
+  - `/settings` içindeki “**Genel**” sekmesinde yeni [“**Hiyerarşi**”](./setup.md#hierarchy) ekranı: RaidProtect'in veremediği, alamadığı ve yaptırım uygulayamadığı roller ve nedenleri.
+  - [Anti-spam](./features/anti-spam.mdx#config), her spam türü için bir girişi olan bir menüye dönüşüyor. İlk giriş mesajlardır; varsayılan süre ve herkese açık ceza mesajı onların ekranına taşınır. “**Yok say**” altında ekran, ekibin izinleri sayesinde muaf olup olmadığını belirtir.
+  - `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` ve `/tempjail` komutlarında yeni `delete-invites` seçeneği ve sağ tıkla açılan Yaptırım uygula penceresinde yeni kutu: RaidProtect, yaptırım uygulandıktan sonra [üyenin oluşturduğu davetleri siler](./features/sanctions.mdx#delete-invites). Yaptırımın logu silinen davet sayısını belirtir.
+  - <span className="badge-premium">Premium</span> Ya da Discord üzerinden yapılan yasaklamalar ve atmalar dahil, seçtiğiniz yaptırımlardan sonra otomatik olarak. Yaptırımların “**Cezalandırılan üyenin temizliği**” satırı bu ayarı ve yasaklamada silinen mesajları bir araya getirir.
+  - Özel URL, kullanıldığı anda [en çok kullanılan davetler](./features/invites.md#stats) arasında görünür.
+  - <span className="badge-premium">Premium</span> `/invites` içinde [davetlerin otomatik sınırı](./features/invites.md#auto-limit) (999, 990 veya 950): sınırın üzerinde en eski ve en az kullanılan davetler silinir. Artık test aşamasında değil.
 
 ## Logging Update <span className="badge-experiment">Deneme</span> {#logging-update}
 

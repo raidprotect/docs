@@ -7902,11 +7902,26 @@
   "premium.compare.row.disconVoice": {
     "message": "DISCON のステータス用ボイスチャンネル"
   },
+  "premium.compare.row.autoDeleteInvites": {
+    "message": "処罰されたメンバーの招待の自動削除"
+  },
+  "premium.compare.row.inviteAutoLimit": {
+    "message": "招待の自動上限（999、990、950）"
+  },
   "premium.compare.cat.automod": {
     "message": "Automod"
   },
   "premium.compare.row.imageCatalog": {
     "message": "ScamLens のカスタム画像カタログ（リスト）"
+  },
+  "premium.compare.row.imageListSanction": {
+    "message": "ScamLens 画像リストごとの処罰"
+  },
+  "premium.compare.row.serverLists": {
+    "message": "リストあたりのサーバー数（他のサーバーフィルター）"
+  },
+  "premium.compare.row.serverListThresholds": {
+    "message": "サーバーリストのメンバー数しきい値のカスタマイズ"
   },
   "premium.compare.row.fileRules": {
     "message": "チャンネルごとのファイル拡張子ルール"
@@ -7931,6 +7946,12 @@
   },
   "premium.compare.row.welcomeColor": {
     "message": "ようこそメッセージの色"
+  },
+  "premium.compare.row.welcomeTexts": {
+    "message": "ランダムに選ばれるウェルカムテキスト"
+  },
+  "premium.compare.row.welcomeCardColor": {
+    "message": "ウェルカムカードの背景を好きな色に"
   },
   "premium.compare.row.captchaIcon": {
     "message": "サーバーのイメージに合わせたキャプチャ"
@@ -8395,5 +8416,143 @@
   "learn.captcha-discord.s5.i6": {
     "message": "Activity が開かない場合、メンバーはブラウザで認証できます。このページも Discord のプロキシを経由するため、IP アドレスは記録されません。",
     "description": "li"
+  },
+  "mockup.v2.hierarchy.title": {
+    "message": "RaidProtect から見たロール階層"
+  },
+  "mockup.v2.hierarchy.name": {
+    "message": "ロール階層"
+  },
+  "mockup.v2.hierarchy.broken": {
+    "message": "**機能しない設定**\nRaidProtect が付与または削除する必要があるのに、次のロールは RaidProtect より上にあります："
+  },
+  "mockup.v2.hierarchy.brokenJail": {
+    "message": "Jail ロール"
+  },
+  "mockup.v2.hierarchy.description": {
+    "message": "Discord では、ボットは自身の最上位ロールより下にあるロールしか管理できません。"
+  },
+  "mockup.v2.hierarchy.positionPrefix": {
+    "message": "RaidProtect の最上位ロール："
+  },
+  "mockup.v2.hierarchy.rank": {
+    "message": "4 番目"
+  },
+  "mockup.v2.hierarchy.rankOf": {
+    "message": "/"
+  },
+  "mockup.v2.hierarchy.aboveTitle": {
+    "message": "RaidProtect より上のロール：2 件"
+  },
+  "mockup.v2.hierarchy.aboveHint": {
+    "message": "RaidProtect はこれらのロールを付与も削除もできず、持っているメンバーを処罰することもできません。"
+  },
+  "mockup.v2.hierarchy.members2": {
+    "message": "2 人"
+  },
+  "mockup.v2.hierarchy.members1": {
+    "message": "1 人"
+  },
+  "mockup.v2.hierarchy.managedTitle": {
+    "message": "連携サービスが管理するロール：1 件"
+  },
+  "mockup.v2.hierarchy.managedHint": {
+    "message": "これらのロールはボット、ブースト、サブスクリプションに属し、手動で付与することはできません。RaidProtect より上にあると、持っているメンバーを処罰できなくなるだけです。"
+  },
+  "mockup.v2.hierarchy.members14": {
+    "message": "14 人"
+  },
+  "mockup.v2.hierarchy.help": {
+    "message": "RaidProtect のロールを上げるには"
+  },
+  "mockup.v2.hierarchy.recheck": {
+    "message": "再確認"
+  },
+  "mockup.v2.antispam.hubDesc": {
+    "message": "メンバーによるサーバーへのスパムを防ぎます。スパム対策ごとに個別の設定があり、除外の設定はすべてに適用されます。"
+  },
+  "mockup.v2.antispam.messages": {
+    "message": "メッセージ"
+  },
+  "mockup.v2.antispam.messagesHint": {
+    "message": "チャンネル内のフラッド、重複、リンク、メンション、セルフボット。"
+  },
+  "mockup.v2.antispam.arrivals": {
+    "message": "参加"
+  },
+  "mockup.v2.antispam.openRaid": {
+    "message": "Auto RaidMode を開く"
+  },
+  "mockup.v2.antispam.arrivalsHint": {
+    "message": "大量参加は Auto RaidMode が対処します。"
+  },
+  "mockup.v2.antispam.ignored": {
+    "message": "除外"
+  },
+  "mockup.v2.antispam.ignoredHint": {
+    "message": "これらのチャンネル、ロール、メンバーは、このメニューのどのスパム対策も作動させません。"
+  },
+  "mockup.v2.antispam.spamChannels": {
+    "message": "「spam」チャンネルを無視"
+  },
+  "mockup.v2.antispam.spamChannelsHint": {
+    "message": "名前に「spam」を含むチャンネルはスパム対策の対象外になります。"
+  },
+  "mockup.v2.antispam.listsOnly": {
+    "message": "注意：選択したロールとメンバーのみが除外され、権限による除外は誰にも適用されません。"
+  },
+  "mockup.v2.antispam.messagesTitle": {
+    "message": "メッセージのスパム対策"
+  },
+  "mockup.v2.antispam.messagesDesc": {
+    "message": "スパム（フラッド、重複、リンク、メンション、セルフボットなど）を検知し、投稿者を処罰します。処罰はスパムの種類ごとに設定できます。"
+  },
+  "mockup.v2.antispam.durationHint2": {
+    "message": "期間のある処罰（ミュート、タイムアウト、Jail）の期間です。トリガー側に期間がない場合に使われます。"
+  },
+  "mockup.v2.sanctions.cleanup": {
+    "message": "処罰したメンバーの整理"
+  },
+  "mockup.v2.sanctions.cleanupMessages": {
+    "message": "BAN時に削除するメッセージ"
+  },
+  "mockup.v2.sanctions.banDeleteNone": {
+    "message": "削除しない"
+  },
+  "mockup.v2.sanctions.cleanupInvites": {
+    "message": "削除する招待"
+  },
+  "mockup.v2.sanctions.cleanupInvitesValue": {
+    "message": "BAN、キック"
+  },
+  "mockup.v2.cleanup.banDelete": {
+    "message": "BAN 時のメッセージ削除"
+  },
+  "mockup.v2.cleanup.banDeleteHint": {
+    "message": "モデレーターが期間を指定せずに行うすべての BAN に適用されます：`/ban`、`?ban`、`/tempban`、右クリック、`/modview`、通報、連携アカウント。自動処罰はそれぞれの設定を使います。"
+  },
+  "mockup.v2.cleanup.6h": {
+    "message": "6 時間"
+  },
+  "mockup.v2.cleanup.12h": {
+    "message": "12 時間"
+  },
+  "mockup.v2.cleanup.3d": {
+    "message": "3 日"
+  },
+  "mockup.v2.cleanup.7d": {
+    "message": "7 日"
+  },
+  "mockup.v2.cleanup.invites": {
+    "message": "処罰したメンバーの招待を削除"
+  },
+  "mockup.v2.cleanup.invitesHint": {
+    "message": "チェックした処罰が適用されたあと、RaidProtect はメンバーが作成した招待を削除します。Discord から直接行った BAN とキックも対象です。コマンドの `delete-invites` オプションと、「ユーザーを処罰」ウィンドウ（メンバーを右クリック）のチェックボックスが、この設定より優先されます。"
+  },
+  "mockup.v2.hierarchy.short": {
+    "message": "RaidProtect が付与も削除も処罰もできないロールです。"
+  },
+  "mockup.v2.hierarchy.open": {
+    "message": "確認"
   }
 }

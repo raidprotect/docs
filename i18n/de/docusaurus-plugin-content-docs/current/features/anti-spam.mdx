@@ -28,7 +28,12 @@ Der Anti-Spam ist **standardmäßig deaktiviert**. Er wird während des [Befehls
 
 ## 🛡️ Den Anti-Spam einrichten {#config}
 
-Der Anti-Spam befindet sich im Tab „**Schutz**“ von `/settings`. Sein Bildschirm vereint den Schalter, die Sanktionen, die Voreinstellung, die Ausnahmen und die Simulation.
+Der Anti-Spam befindet sich im Tab „**Schutz**“ von `/settings`. Sein Bildschirm ist ein Menü mit einem Eintrag pro Spam-Art:
+
+- „**Nachrichten**“: der Spam in den Kanälen (Flood, Duplikate, Links, Erwähnungen, Selfbots…). Sein Bildschirm vereint den Schalter, die Sanktionen, die Voreinstellung, die Standarddauer, die öffentliche Sanktionsnachricht und die Simulation.
+- „**Beitritte**“: Massenbeitritte übernimmt der [Auto RaidMode](./raid-mode.md), den die Schaltfläche öffnet.
+
+Unter den Einträgen fasst „**Ignorieren**“ die Kanäle, Rollen und Mitglieder zusammen, die kein Anti-Spam des Menüs überwacht.
 
 <Settings start="antispam" />
 
@@ -37,7 +42,8 @@ Der Anti-Spam befindet sich im Tab „**Schutz**“ von `/settings`. Sein Bildsc
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Schutz**“.
 3. Klicken Sie neben „**Anti-Spam**“ auf „**Konfigurieren**“.
-4. Klicken Sie oben rechts auf dem Bildschirm auf „**Aktivieren**“ (oder „**Deaktivieren**“).
+4. Klicken Sie neben „**Nachrichten**“ auf „**Konfigurieren**“.
+5. Klicken Sie oben rechts auf dem Bildschirm auf „**Aktivieren**“ (oder „**Deaktivieren**“).
 
 ### Eine Voreinstellung wählen {#presets}
 
@@ -56,7 +62,8 @@ Standardmäßig hält RaidProtect das Mitglied zurück, ohne es hinauszuwerfen: 
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Schutz**“.
 3. Klicken Sie neben „**Anti-Spam**“ auf „**Konfigurieren**“.
-4. Wählen Sie eine Voreinstellung in der Auswahl „**Voreinstellung wählen**“.
+4. Klicken Sie neben „**Nachrichten**“ auf „**Konfigurieren**“.
+5. Wählen Sie eine Voreinstellung in der Auswahl „**Voreinstellung wählen**“.
 
 Die Auswahl zeigt „**Benutzerdefiniert**“ an, wenn Ihre Einstellungen keiner Voreinstellung entsprechen. In diesem Fall überschreibt das Anwenden einer Voreinstellung Ihre Einstellungen: Wir bitten Sie, zu bestätigen, indem Sie „**Verstanden, Voreinstellung anwenden**“ ankreuzen. Die Dauern, die einzelnen Auslösern eigen sind, kehren dann zur [Standarddauer](#duration) zurück.
 
@@ -69,25 +76,26 @@ Sie können bestimmte Kanäle, Rollen oder Mitglieder von der Anti-Spam-Überwac
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Schutz**“.
 3. Klicken Sie neben „**Anti-Spam**“ auf „**Konfigurieren**“.
-4. Wählen Sie Ihre Ausnahmen in den Auswahlen „**Ignorierter Kanal/Kanäle**“, „**Ignorierte Rolle(n)**“ und „**Ignoriertes Mitglied/Mitglieder**“ (jeweils höchstens 25).
+4. Wählen Sie unter „**Ignorieren**“ Ihre Ausnahmen in den Auswahlen „**Ignorierter Kanal/Kanäle**“, „**Ignorierte Rolle(n)**“ und „**Ignoriertes Mitglied/Mitglieder**“ (jeweils höchstens 25).
 
 Die Kanalauswahl akzeptiert **Kategorien** (alle ihre Kanäle werden dann ignoriert) sowie Sprachkanäle, Bühnen und Foren. Threads folgen ihrem übergeordneten Kanal.
 
 :::info Wer wird automatisch ignoriert?
-- Kanäle, deren Name „**spam**“ enthält (bei einem Thread zählt der Name des übergeordneten Kanals). Ein Schalter „**‚Spam‘-Kanäle ignorieren**“ im Bildschirm des Anti-Spam ermöglicht es, sie ebenfalls zu überwachen.
+- Kanäle, deren Name „**spam**“ enthält (bei einem Thread zählt der Name des übergeordneten Kanals). Der Schalter „**‚Spam‘-Kanäle ignorieren**“ unter „**Ignorieren**“ ermöglicht es, sie ebenfalls zu überwachen.
 - Mitglieder, die RaidProtect nicht moderieren kann (Rolle über seiner eigenen).
-- Das **Staff-Team** (Berechtigung `Administrator`, `Server verwalten` oder `Nachrichten verwalten`), **solange keine Rolle und kein Mitglied ignoriert wird**. Sobald Sie der Liste eine Rolle oder ein Mitglied hinzufügen, zählt nur noch diese Liste: Staff-Mitglieder, die nicht darin stehen, können dann sanktioniert werden.
+- Das **Staff-Team** (Berechtigung `Administrator`, `Server verwalten` oder `Nachrichten verwalten`), **solange keine Rolle und kein Mitglied ignoriert wird**. Sobald Sie der Liste eine Rolle oder ein Mitglied hinzufügen, zählt nur noch diese Liste: Staff-Mitglieder, die nicht darin stehen, können dann sanktioniert werden. Eine Zeile unter den Auswahlen zeigt an, welcher der beiden Fälle gilt.
 :::
 
 ### Die Sanktionen pro Auslöser einstellen {#triggers}
 
-Die Details der Sanktionen öffnen sich vom Bildschirm des Anti-Spam aus.
+Die Details der Sanktionen öffnen sich vom Bildschirm „**Nachrichten**“ aus.
 
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Schutz**“.
 3. Klicken Sie neben „**Anti-Spam**“ auf „**Konfigurieren**“.
-4. Klicken Sie rechts von „**Sanktionen**“ auf „**Details anzeigen**“.
-5. Klicken Sie neben der einzustellenden Familie auf „**Bearbeiten**“ und wählen Sie dann die „**Sanktion**“ und gegebenenfalls die „**Dauer**“.
+4. Klicken Sie neben „**Nachrichten**“ auf „**Konfigurieren**“.
+5. Klicken Sie rechts von „**Sanktionen**“ auf „**Details anzeigen**“.
+6. Klicken Sie neben der einzustellenden Familie auf „**Bearbeiten**“ und wählen Sie dann die „**Sanktion**“ und gegebenenfalls die „**Dauer**“.
 
 <Settings start="antispamSanctions" />
 
@@ -134,8 +142,9 @@ Wenn Sie für einen einzelnen Auslöser eine andere Sanktion möchten (zum Beisp
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Schutz**“.
 3. Klicken Sie neben „**Anti-Spam**“ auf „**Konfigurieren**“.
-4. Klicken Sie auf „**Details anzeigen**“ und dann auf „**Erweiterter Modus**“.
-5. Wählen Sie unter „**Auslöser zum Ändern auswählen**“ einen oder mehrere Auslöser aus und stellen Sie dann ihre Sanktion und Dauer ein.
+4. Klicken Sie neben „**Nachrichten**“ auf „**Konfigurieren**“.
+5. Klicken Sie auf „**Details anzeigen**“ und dann auf „**Erweiterter Modus**“.
+6. Wählen Sie unter „**Auslöser zum Ändern auswählen**“ einen oder mehrere Auslöser aus und stellen Sie dann ihre Sanktion und Dauer ein.
 
 <SettingsModal name="antispamFamily" />
 
@@ -150,7 +159,7 @@ Sanktionen mit einer Dauer (Mute, Timeout, Jail) verwenden die **Standarddauer**
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Schutz**“.
 3. Klicken Sie neben „**Anti-Spam**“ auf „**Konfigurieren**“.
-4. Klicken Sie auf „**Details anzeigen**“.
+4. Klicken Sie neben „**Nachrichten**“ auf „**Konfigurieren**“.
 5. Wählen Sie eine Dauer in der Auswahl „**Standarddauer**“ (Dauerhaft, 5 Minuten, 1 Stunde oder 1 Tag) oder „**Benutzerdefinierter Wert**“, um Ihre eigene einzugeben (zum Beispiel `30m`, `2h`, `7d`).
 
 **Eigene Dauer einer Familie oder eines Auslösers:** Wählen Sie im Fenster, das „**Bearbeiten**“ (oder der erweiterte Modus) öffnet, eine „**Dauer**“ oder geben Sie eine „**Eigene Dauer**“ ein. Die Option „**Standard (globale Dauer)**“ kehrt zur Standarddauer zurück.
@@ -169,7 +178,7 @@ Standardmäßig wird jede Sanktion des Anti-Spam durch eine **öffentliche Nachr
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Schutz**“.
 3. Klicken Sie neben „**Anti-Spam**“ auf „**Konfigurieren**“.
-4. Klicken Sie auf „**Details anzeigen**“.
+4. Klicken Sie neben „**Nachrichten**“ auf „**Konfigurieren**“.
 5. Klicken Sie neben „**Öffentliche Sanktionsnachricht**“ auf „**Deaktivieren**“.
 
 :::info
@@ -183,8 +192,9 @@ Ein Mitglied hat gespammt, ohne sanktioniert zu werden, oder wurde im Gegenteil 
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Schutz**“.
 3. Klicken Sie neben „**Anti-Spam**“ auf „**Konfigurieren**“.
-4. Klicken Sie auf „**Simulieren**“.
-5. Füllen Sie die Felder „**Zu testendes Mitglied**“, „**Zu testender Kanal**“ und „**Spam-Typ**“ aus.
+4. Klicken Sie neben „**Nachrichten**“ auf „**Konfigurieren**“.
+5. Klicken Sie auf „**Simulieren**“.
+6. Füllen Sie die Felder „**Zu testendes Mitglied**“, „**Zu testender Kanal**“ und „**Spam-Typ**“ aus.
 
 <SettingsModal name="antispamSimulate" />
 

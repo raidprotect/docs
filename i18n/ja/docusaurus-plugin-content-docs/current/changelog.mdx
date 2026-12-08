@@ -59,6 +59,13 @@ RaidProtect に加えられた変更の詳細な一覧です。
   - 招待で、機密性の高い権限（管理者、管理、モデレーションなど）を持つロールが付与されることはありません。
   - [ScamLens](./features/scam-images.md#working) は、メッセージを編集して追加された画像も分析します。
   - 修正：[スパム対策](./features/anti-spam.mdx)は 1 メッセージにつき最大 2 つのリンクまでしか数えず、複数のリンクを含むメッセージだけでリンクのしきい値に達することはなくなりました。
+- **8 日目（12/08）**：
+  - `/settings` の「**全般**」タブに新しい[「**ロール階層**」](./setup.md#hierarchy)画面を追加：RaidProtect が付与も削除も処罰もできないロールと、その理由を表示します。
+  - [スパム対策](./features/anti-spam.mdx#config)がメニューになり、スパムの種類ごとに項目ができました。最初の項目はメッセージで、既定の期間と処罰の公開メッセージはその画面に移りました。「**除外**」の下では、運営メンバーが権限によって除外されているかどうかが表示されます。
+  - `/ban`、`/tempban`、`/softban`、`/kick`、`/jail`、`/tempjail` に新しいオプション `delete-invites`、右クリックの「ユーザーを処罰」ウィンドウに新しいチェックボックスを追加：処罰が適用されたあと、RaidProtect が[メンバーが作成した招待を削除](./features/sanctions.mdx#delete-invites)します。処罰のログには、削除した招待の数が表示されます。
+  - <span className="badge-premium">Premium</span> または、選んだ処罰のあとに自動で削除することもできます。Discord から直接行った BAN とキックも対象です。処罰の「**処罰したメンバーの整理**」の行に、この設定と BAN 時に削除するメッセージがまとめられています。
+  - カスタム URL は、一度使われると[使用回数の多い招待](./features/invites.md#stats)に表示されます。
+  - <span className="badge-premium">Premium</span> `/invites` の[招待の自動上限](./features/invites.md#auto-limit)（999 件、990 件、950 件）：上限を超えると、古くて使用回数の少ない招待から削除されます。テスト段階は終了しました。
 
 ## Logging Update <span className="badge-experiment">実験中</span> {#logging-update}
 

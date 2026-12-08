@@ -70,7 +70,7 @@ Lệnh `/settings` mở bảng điều khiển của RaidProtect. Lệnh này ch
 
 Các thiết lập được sắp xếp trong năm thẻ:
 
-- **Chung**: [ngôn ngữ](./language.md), [lệnh bằng tin nhắn](./guides/prefix.md), [quyền](./guides/prefix.md#permissions) và múi giờ của máy chủ.
+- **Chung**: [ngôn ngữ](./language.md), [lệnh bằng tin nhắn](./guides/prefix.md), [quyền](./guides/prefix.md#permissions), múi giờ của máy chủ và [thứ bậc vai trò](#hierarchy).
 - **Thành viên mới**: [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [tuổi tối thiểu của tài khoản](./features/onboarding.md#minage), [vai trò tự động](./features/onboarding.md#autorole) và [tin nhắn chào mừng](./features/onboarding.md#welcome-message).
 - **Bảo vệ**: [DISCON](./features/discon.md), [chống spam](./features/anti-spam.mdx), [Automod](./features/automod.md) ([bộ lọc hình ảnh](./features/scam-images.md), [máy chủ khác](./features/automod.md#servers) và [phần mở rộng tệp](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [slowmode phòng ngừa](./features/slowmode.md), [Authentification Manager](./features/authentication-manager.mdx) và [đóng tin nhắn riêng](./features/dm-lock.mdx).
 - **Kiểm duyệt**: [hình phạt](./features/sanctions.mdx), [tài khoản phụ](./features/alt-accounts.md)\*, nhật ký, [báo cáo](./features/reports.md) và [minh bạch](./features/transparency.md).
@@ -101,6 +101,27 @@ Múi giờ được dùng cho mọi thứ RaidProtect đăng vào giờ cố đ�
 3. Chọn chênh lệch UTC của bạn, hoặc nhập một mã múi giờ như `Europe/Paris` để giờ mùa hè được xử lý tự động.
 
 Nếu không thiết lập, máy chủ dùng UTC.
+
+### 🪜 Thứ bậc vai trò {#hierarchy}
+
+Discord chỉ cho phép bot quản lý các vai trò nằm dưới vai trò cao nhất của nó. Với một vai trò nằm trên RaidProtect, nó không thể cấp, gỡ vai trò đó, cũng không thể xử phạt thành viên đang có vai trò đó. Màn hình “**Thứ bậc vai trò**” giúp bạn nắm rõ tình hình:
+
+1. Dùng lệnh `/settings`.
+2. Trong thẻ “**Chung**”, nhấp vào “**Kiểm tra**” bên cạnh “**Thứ bậc vai trò**”.
+
+<Settings start="hierarchy" />
+
+Màn hình cho biết vị trí của vai trò cao nhất của RaidProtect, sau đó:
+
+- **Cài đặt không thể hoạt động**: các vai trò nằm trên RaidProtect mà nó lại cần cấp hoặc gỡ, như vai trò jail hoặc một vai trò tự động, kèm thiết lập sử dụng vai trò đó.
+- **Vai trò nằm trên RaidProtect**: mỗi vai trò kèm số thành viên của nó. RaidProtect không thể xử phạt các thành viên này.
+- **Vai trò do tích hợp quản lý**: vai trò của một bot, của lượt tăng cường hoặc của một gói đăng ký. Không ai cấp chúng thủ công; khi nằm trên RaidProtect, chúng chỉ khiến RaidProtect không thể xử phạt các thành viên đang có chúng.
+
+Để khắc phục, hãy mở Cài đặt máy chủ > Vai trò, kéo vai trò của RaidProtect lên trên các vai trò nó cần quản lý, rồi nhấp vào “**Kiểm tra lại**”. “**Cách đưa RaidProtect lên cao hơn**” nhắc lại các bước này.
+
+:::info
+Bạn chỉ có thể di chuyển một vai trò xuống dưới vai trò cao nhất của chính mình, trừ khi bạn là chủ sở hữu máy chủ.
+:::
 
 ### 🔄 Đặt lại một tham số {#reset}
 

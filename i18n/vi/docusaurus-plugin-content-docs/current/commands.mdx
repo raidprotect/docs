@@ -37,15 +37,15 @@ Tất cả các lệnh của RaidProtect, được nhóm theo danh mục. Nhấp
 
 | Lệnh | Mẫu lệnh | Mô tả |
 |---|---|---|
-| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--silent] [reason]` | Cấm một người dùng, vĩnh viễn hoặc trong thời lượng đã nêu. |
-| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--silent] [reason]` | Cấm một người dùng trong một thời lượng xác định. |
-| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=duration] [--silent] [reason]` | Cấm rồi bỏ cấm một thành viên để xóa tin nhắn của họ. |
+| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Cấm một người dùng, vĩnh viễn hoặc trong thời lượng đã nêu. |
+| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Cấm một người dùng trong một thời lượng xác định. |
+| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Cấm rồi bỏ cấm một thành viên để xóa tin nhắn của họ. |
 | [`/unban`](./features/moderation.mdx#unban) | `/unban (@user) [--silent] [reason]` | Gỡ một lệnh cấm. |
-| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--silent] [reason]` | Đuổi một thành viên khỏi máy chủ. |
+| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--delete-invites] [--silent] [reason]` | Đuổi một thành viên khỏi máy chủ. |
 | [`/mute`](./features/moderation.mdx#timeout) | `/mute (@member) (duration) [--force-timeout] [--silent] [reason]` | Làm một thành viên im lặng (vai trò Mute hoặc timeout của Discord). |
 | [`/unmute`](./features/moderation.mdx#untimeout) | `/unmute (@member) [--silent] [reason]` | Gỡ mute / timeout của một thành viên. |
-| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--silent] [reason]` | Đưa một thành viên vào jail qua vai trò Jail. |
-| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--silent] [reason]` | Đưa một thành viên vào jail trong một thời lượng xác định. |
+| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--delete-invites] [--silent] [reason]` | Đưa một thành viên vào jail qua vai trò Jail. |
+| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]` | Đưa một thành viên vào jail trong một thời lượng xác định. |
 | [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@member) [--silent] [reason]` | Thả một thành viên khỏi Jail. |
 | [`/warn`](./features/moderation.mdx#warn) | `/warn (@member) [--silent] [reason]` | Cảnh cáo chính thức một thành viên qua tin nhắn riêng. |
 

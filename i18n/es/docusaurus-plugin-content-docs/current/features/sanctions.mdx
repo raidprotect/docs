@@ -104,7 +104,7 @@ Cuando se encuentra una sanción activa y anterior, puedes:
 
 ## ⚙️ Configuración de sanciones {#config}
 
-Todos los ajustes de las sanciones están en una misma pantalla. Los interruptores se agrupan en dos líneas, cada una ajustada en una ventana con “**Editar**”: “**Opciones de sincronización**” (la [cuarentena de Discord](#discord-quarantine) y el warn de los mensajes bloqueados por el AutoMod de Discord) y “**Ajustes de visibilidad**” (la [privacidad de las sanciones](#sanctions-privacy) y la [visualización de medios](#show-medias)).
+Todos los ajustes de las sanciones están en una misma pantalla. Los interruptores se agrupan en dos líneas, cada una ajustada en una ventana con “**Editar**”: “**Opciones de sincronización**” (la [cuarentena de Discord](#discord-quarantine) y el warn de los mensajes bloqueados por el AutoMod de Discord) y “**Ajustes de visibilidad**” (la [privacidad de las sanciones](#sanctions-privacy) y la [visualización de medios](#show-medias)). La línea “**Limpieza del miembro sancionado**” ajusta del mismo modo lo que se elimina tras un miembro sancionado: [sus mensajes](#ban-delete) y [sus invitaciones](#delete-invites).
 
 1. Ejecuta el [comando `/settings`](../setup.md#settings).
 2. Abre la pestaña “**Moderación**”.
@@ -172,9 +172,28 @@ El AutoMod de Discord puede poner en cuarentena a un miembro cuyo perfil infring
 Este ajuste exige un [rol Jail](#jail). Desactivarlo libera las cuarentenas que ha aplicado.
 :::
 
-### Eliminación de los mensajes al banear {#ban-delete}
+### Limpieza del miembro sancionado {#cleanup}
 
-En la pantalla “**Sanciones**”, el selector “**Eliminación de los mensajes al banear**” fija el historial eliminado por defecto cuando un moderador banea sin precisar una ventana, sea cual sea el punto de entrada: `/ban`, `?ban`, `/tempban`, pero también los botones de baneo de las fichas y de los reportes (sin `--delete-messages`), y los baneos extendidos a las [cuentas vinculadas](./alt-accounts.md#modes). Los baneos automáticos (anti-spam, HoneyPot…) no se ven afectados. Elige “**Sin eliminación**” (por defecto), 1 hora, 6 horas, 12 horas, 1 día, 3 días o 7 días. Un valor indicado en el comando tiene prioridad.
+En la pantalla “**Sanciones**”, haz clic en “**Editar**” junto a “**Limpieza del miembro sancionado**”. La ventana que se abre ajusta lo que RaidProtect elimina tras un miembro sancionado: sus mensajes al banear y sus invitaciones.
+
+<SettingsModal name="sanctionsCleanup" />
+
+#### Mensajes eliminados al banear {#ban-delete}
+
+El selector “**Mensajes eliminados al banear**” fija el historial eliminado por defecto cuando un moderador banea sin precisar una ventana, sea cual sea el punto de entrada: `/ban`, `?ban`, `/tempban`, pero también los botones de baneo de las fichas y de los reportes (sin `--delete-messages`), y los baneos extendidos a las [cuentas vinculadas](./alt-accounts.md#modes). Los baneos automáticos (anti-spam, HoneyPot…) no se ven afectados. Elige “**Sin eliminación**” (por defecto), 1 hora, 6 horas, 12 horas, 1 día, 3 días o 7 días. Un valor indicado en el comando tiene prioridad.
+
+#### Invitaciones del miembro sancionado {#delete-invites}
+
+Un miembro baneado o expulsado conserva las invitaciones que ha creado, y siguen trayendo gente. RaidProtect puede eliminarlas una vez aplicada la sanción. Solo toca las invitaciones creadas por el miembro, y las elimina al ritmo que Discord permite. El log de la sanción indica el número de invitaciones eliminadas.
+
+- **Bajo petición**: la opción `delete-invites` de `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` y `/tempjail`, o la casilla “**Eliminar sus invitaciones**” de la ventana [Sancionar](./moderation.mdx#context-menu) del clic derecho.
+- **Automáticamente** <span className="badge-premium">Premium</span>: en la ventana, marca las sanciones tras las cuales RaidProtect elimina las invitaciones (“**Ban**”, “**Softban**”, “**Expulsión**”, “**Cárcel**”). Un baneo o una expulsión hechos desde Discord también cuentan. Ninguna sanción está marcada por defecto. Sin Premium, la línea muestra “**Solo bajo petición (automática con premium)**”.
+
+La opción del comando y la casilla de la ventana Sancionar tienen prioridad sobre este ajuste.
+
+:::info
+RaidProtect necesita el permiso **Gestionar servidor** para leer y eliminar las invitaciones. Sin él, el log de la sanción lo indica.
+:::
 
 ### Silencio {#mute}
 

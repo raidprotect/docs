@@ -59,6 +59,13 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
   - 邀请永远不会授予带有敏感权限（管理员、管理、审核等）的角色。
   - [ScamLens](/docs/beta/features/scam-images#working) 也会分析通过编辑消息添加的图片。
   - 修复：[Antispam](/docs/beta/features/anti-spam) 每条消息最多计算 2 个链接，包含多个链接的单条消息不会再独自触发链接阈值。
+- **第 8 天（12 月 8 日）**：
+  - `/settings` 的“**常规**”选项卡中新增[“**层级**”](/docs/beta/setup#hierarchy)界面：列出 RaidProtect 无法授予、无法移除的角色，以及它无法处罚其持有者的角色，并说明原因。
+  - [Antispam](/docs/beta/features/anti-spam#config) 变为一个菜单，每种垃圾信息类型对应一个入口。消息是第一个入口；默认时长和公开处罚消息移到了它的界面中。在“**忽略**”下，界面会说明工作人员是否因其权限而被豁免。
+  - `/ban`、`/tempban`、`/softban`、`/kick`、`/jail` 和 `/tempjail` 新增 `delete-invites` 选项，右键菜单的“处罚用户”窗口也新增了一个复选框：处罚执行后，RaidProtect 会[删除该成员创建的邀请](/docs/beta/features/sanctions#delete-invites)。处罚日志会给出被删除邀请的数量。
+  - <span className="badge-premium">Premium</span> 也可以在您选择的处罚之后自动删除，包括直接在 Discord 中进行的封禁和踢出。处罚设置中的“**清理被处罚的成员**”一行汇集了这项设置和封禁时删除的消息。
+  - 自定义 URL 一经使用，就会出现在[使用最多的邀请](/docs/beta/features/invites#stats)中。
+  - <span className="badge-premium">Premium</span> `/invites` 中的[邀请自动上限](/docs/beta/features/invites#auto-limit)（999、990 或 950）：超出后，最旧且使用最少的邀请会被删除。它已结束测试。
 
 ## 3.8.0 Logging Update <span className="badge-experiment">试验中</span> {#3-8-0}
 

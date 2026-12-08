@@ -104,7 +104,7 @@ Wird eine aktive und frühere Sanktion gefunden, können Sie:
 
 ## ⚙️ Konfiguration der Sanktionen {#config}
 
-Alle Einstellungen der Sanktionen befinden sich auf einem einzigen Bildschirm. Die Schalter sind dort in zwei Zeilen gruppiert, die jeweils in einem Fenster über „**Bearbeiten**“ eingestellt werden: „**Synchronisierungsoptionen**“ (die [Discord-Quarantäne](#discord-quarantine) und die Verwarnung für Nachrichten, die vom AutoMod von Discord blockiert werden) und „**Sichtbarkeitseinstellungen**“ (der [Datenschutz der Sanktionen](#sanctions-privacy) und die [Anzeige von Medien](#show-medias)).
+Alle Einstellungen der Sanktionen befinden sich auf einem einzigen Bildschirm. Die Schalter sind dort in zwei Zeilen gruppiert, die jeweils in einem Fenster über „**Bearbeiten**“ eingestellt werden: „**Synchronisierungsoptionen**“ (die [Discord-Quarantäne](#discord-quarantine) und die Verwarnung für Nachrichten, die vom AutoMod von Discord blockiert werden) und „**Sichtbarkeitseinstellungen**“ (der [Datenschutz der Sanktionen](#sanctions-privacy) und die [Anzeige von Medien](#show-medias)). Die Zeile „**Aufräumen beim sanktionierten Mitglied**“ legt auf dieselbe Weise fest, was nach einem sanktionierten Mitglied gelöscht wird: [seine Nachrichten](#ban-delete) und [seine Einladungen](#delete-invites).
 
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Moderation**“.
@@ -172,9 +172,28 @@ Der AutoMod von Discord kann ein Mitglied in Quarantäne setzen, dessen Profil g
 Diese Einstellung erfordert eine [Jail-Rolle](#jail). Sie zu deaktivieren hebt die von ihr gesetzten Quarantänen auf.
 :::
 
-### Nachrichtenlöschung beim Bann {#ban-delete}
+### Aufräumen beim sanktionierten Mitglied {#cleanup}
 
-Im Bildschirm „**Sanktionen**“ legt die Auswahl „**Nachrichtenlöschung beim Bann**“ fest, welcher Verlauf standardmäßig gelöscht wird, wenn ein Moderator bannt, ohne ein Zeitfenster anzugeben, unabhängig vom Einstiegspunkt: `/ban`, `?ban`, `/tempban`, aber auch die Bann-Schaltflächen der Karten und Meldungen (ohne `--delete-messages`), und die auf [verknüpfte Konten](./alt-accounts.md#modes) ausgeweiteten Banns. Automatische Banns (Anti-Spam, HoneyPot …) sind nicht betroffen. Wählen Sie „**Keine Löschung**“ (Standard), 1 Stunde, 6 Stunden, 12 Stunden, 1 Tag, 3 Tage oder 7 Tage. Ein im Befehl angegebener Wert hat Vorrang.
+Klicken Sie im Bildschirm „**Sanktionen**“ neben „**Aufräumen beim sanktionierten Mitglied**“ auf „**Bearbeiten**“. Das Fenster, das sich öffnet, legt fest, was RaidProtect nach einem sanktionierten Mitglied löscht: seine Nachrichten beim Bann und seine Einladungen.
+
+<SettingsModal name="sanctionsCleanup" />
+
+#### Beim Bann gelöschte Nachrichten {#ban-delete}
+
+Die Auswahl „**Beim Bann gelöschte Nachrichten**“ legt fest, welcher Verlauf standardmäßig gelöscht wird, wenn ein Moderator bannt, ohne ein Zeitfenster anzugeben, unabhängig vom Einstiegspunkt: `/ban`, `?ban`, `/tempban`, aber auch die Bann-Schaltflächen der Karten und Meldungen (ohne `--delete-messages`), und die auf [verknüpfte Konten](./alt-accounts.md#modes) ausgeweiteten Banns. Automatische Banns (Anti-Spam, HoneyPot …) sind nicht betroffen. Wählen Sie „**Keine Löschung**“ (Standard), 1 Stunde, 6 Stunden, 12 Stunden, 1 Tag, 3 Tage oder 7 Tage. Ein im Befehl angegebener Wert hat Vorrang.
+
+#### Einladungen des sanktionierten Mitglieds {#delete-invites}
+
+Ein gebanntes oder gekicktes Mitglied behält die Einladungen, die es erstellt hat, und über sie kommen weiterhin Leute auf den Server. RaidProtect kann sie löschen, sobald die Sanktion angewendet wurde. Es betrifft nur die vom Mitglied erstellten Einladungen und löscht sie in dem Tempo, das Discord erlaubt. Der Log der Sanktion nennt die Anzahl der gelöschten Einladungen.
+
+- **Auf Anfrage**: die Option `delete-invites` von `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` und `/tempjail` oder das Kästchen „**Seine Einladungen löschen**“ im Fenster [Sanktionieren](./moderation.mdx#context-menu) per Rechtsklick.
+- **Automatisch** <span className="badge-premium">Premium</span>: Kreuzen Sie im Fenster die Sanktionen an, nach denen RaidProtect die Einladungen löscht („**Bann**“, „**Softban**“, „**Kick**“, „**Inhaftierung**“). Ein Bann oder ein Kick direkt über Discord zählt ebenfalls. Standardmäßig ist keine Sanktion angekreuzt. Ohne Premium zeigt die Zeile „**Nur auf Anfrage (automatisch mit Premium)**“ an.
+
+Die Option des Befehls und das Kästchen im Fenster Sanktionieren haben Vorrang vor dieser Einstellung.
+
+:::info
+RaidProtect braucht die Berechtigung **Server verwalten**, um die Einladungen zu lesen und zu löschen. Ohne sie weist der Log der Sanktion darauf hin.
+:::
 
 ### Mute {#mute}
 

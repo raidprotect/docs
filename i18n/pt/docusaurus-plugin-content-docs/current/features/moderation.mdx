@@ -21,6 +21,8 @@ Os comandos de sanção (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`…), assim c
 
 :::info
 Todos os comandos de sanção aceitam a opção `[--silent]` para não notificar o alvo por DM. As DMs de notificação (kick, softban, ban temporário) contêm um botão com um convite para o servidor.
+
+`/ban`, `/tempban`, `/softban`, `/kick`, `/jail` e `/tempjail` também aceitam `[--delete-invites]`: depois que a sanção é aplicada, o RaidProtect [exclui os convites criados pelo membro](./sanctions.mdx#delete-invites). Sem a opção, a configuração do servidor decide.
 :::
 
 ## 🔍 Visualização de moderação de um membro {#modview}
@@ -49,7 +51,7 @@ Uma janela é aberta permitindo que você informe:
 - **Tipo de sanção**: o tipo de sanção a aplicar (obrigatório).
 - **Duração**: uma duração, para um banimento, um timeout ou um jail (opcional, ex.: `1d 2h 30m`).
 - **Motivo**: o motivo da sanção.
-- **Silencioso**: não envia mensagem privada à pessoa sancionada.
+- **Opções**: “**Tornar a punição silenciosa**” não envia mensagem privada à pessoa sancionada. “**Apagar os convites dele**” exclui os convites criados pelo membro, para um banimento, um softban, uma expulsão ou um jail; com a caixa vazia, a [configuração do servidor](./sanctions.mdx#delete-invites) decide.
 
 Os tipos propostos dependem das suas permissões em cada comando (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inclusive as configurações das Integrações do Discord. O jail só aparece se um [cargo Jail](./sanctions.mdx#jail) estiver configurado.
 
@@ -57,12 +59,13 @@ Os tipos propostos dependem das suas permissões em cada comando (`/ban`, `/soft
 
 O comando `/ban` permite que você proíba o acesso de um usuário ao seu servidor, definitivamente ou por uma duração determinada.
 
-Use o comando: ```/ban (user) [duration] [--delete-messages=duration] [--silent] [reason]```
+Use o comando: ```/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 Substitua `(user)` pela menção ou ID desejado e `[reason]` pelo motivo da sanção.
 
 - `[duration]`: se for informada, o banimento se torna temporário (como com [`/tempban`](#tempban)).
 - `[--delete-messages]`: duração do histórico a excluir (por exemplo `1h`, `1d`, `7d`). O Discord limita a exclusão a no máximo 7 dias. Sem essa opção, aplica-se o valor da [exclusão das mensagens no banimento](./sanctions.mdx#ban-delete).
+- `[--delete-invites]`: excluir os convites criados pelo membro, depois que a sanção é aplicada (veja [Convites do membro sancionado](./sanctions.mdx#delete-invites)).
 - `[--silent]`: não enviar DM ao alvo.
 
 :::tip
@@ -73,7 +76,7 @@ Você pode banir um usuário a partir do seu [ID do Discord](../guides/id), mesm
 
 O comando `/tempban` permite que você proíba temporariamente o acesso de um usuário ao seu servidor.
 
-Use o comando: ```/tempban (user) (duration) [--delete-messages=duration] [--silent] [reason]```
+Use o comando: ```/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 Substitua `(user)` pela menção ou ID desejado, `(duration)` pela duração do banimento e `[reason]` pelo motivo da sanção. O parâmetro `[--delete-messages]` permite excluir o histórico de mensagens do membro (até 7 dias).
 
@@ -81,7 +84,7 @@ Substitua `(user)` pela menção ou ID desejado, `(duration)` pela duração do 
 
 O comando `/softban` bane e depois desbane imediatamente um membro. Isso permite **excluir o histórico das suas mensagens** sem excluí-lo definitivamente do servidor: ele pode voltar com um novo convite.
 
-Use o comando: ```/softban (member) [--delete-messages=duration] [--silent] [reason]```
+Use o comando: ```/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 Substitua `(member)` pela menção ou ID desejado e `[reason]` pelo motivo da sanção. O parâmetro `[--delete-messages]` permite escolher a duração das mensagens a excluir.
 
@@ -101,7 +104,7 @@ Substitua `(user)` pelo ID desejado e `[reason]` pelo motivo do desbanimento.
 
 O comando `/kick` permite que você expulse um membro do seu servidor sem bani-lo. O usuário poderá entrar no servidor novamente se tiver um convite válido.
 
-Use o comando: ```/kick (member) [--silent] [reason]```
+Use o comando: ```/kick (member) [--delete-invites] [--silent] [reason]```
 
 Substitua `(member)` pela menção ou ID desejado e `[reason]` pelo motivo da sanção.
 
@@ -131,7 +134,7 @@ Substitua `(member)` pela menção ou ID desejado e `[reason]` pelo motivo da re
 
 O comando `/jail` permite que você isole um membro atribuindo a ele um cargo restritivo. O Jail tem como objetivo oferecer uma alternativa ao ban: o membro mantém um acesso muito limitado ao servidor em vez de ser completamente excluído.
 
-Use o comando: ```/jail (member) [--silent] [reason]```
+Use o comando: ```/jail (member) [--delete-invites] [--silent] [reason]```
 
 Substitua `(member)` pela menção ou ID desejado e `[reason]` pelo motivo da sanção.
 
@@ -143,7 +146,7 @@ O [cargo Jail](./sanctions.mdx#jail) deve ser configurado via `/settings` antes 
 
 O comando `/tempjail` permite que você prenda temporariamente um membro por uma duração definida.
 
-Use o comando: ```/tempjail (member) (duration) [--silent] [reason]```
+Use o comando: ```/tempjail (member) (duration) [--delete-invites] [--silent] [reason]```
 
 Substitua `(member)` pela menção ou ID desejado, `(duration)` pela duração da prisão e `[reason]` pelo motivo da sanção.
 

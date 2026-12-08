@@ -104,7 +104,7 @@ Daha önceki bir aktif yaptırım bulunduğunda şunları yapabilirsiniz:
 
 ## ⚙️ Cezaların yapılandırması {#config}
 
-Cezaların tüm ayarları tek bir ekranda bulunur. Anahtarlar orada iki satırda toplanır ve her biri “**Düzenle**” ile açılan bir pencerede ayarlanır: “**Senkronizasyon seçenekleri**” ([Discord karantinası](#discord-quarantine) ve Discord AutoMod tarafından engellenen mesajların uyarısı) ve “**Görünürlük ayarları**” ([yaptırımların gizliliği](#sanctions-privacy) ve [medyaların gösterimi](#show-medias)).
+Cezaların tüm ayarları tek bir ekranda bulunur. Anahtarlar orada iki satırda toplanır ve her biri “**Düzenle**” ile açılan bir pencerede ayarlanır: “**Senkronizasyon seçenekleri**” ([Discord karantinası](#discord-quarantine) ve Discord AutoMod tarafından engellenen mesajların uyarısı) ve “**Görünürlük ayarları**” ([yaptırımların gizliliği](#sanctions-privacy) ve [medyaların gösterimi](#show-medias)). “**Cezalandırılan üyenin temizliği**” satırı da aynı şekilde, cezalandırılan bir üyenin ardından silinecekleri ayarlar: [mesajları](#ban-delete) ve [davetleri](#delete-invites).
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Moderasyon**” sekmesini açın.
@@ -172,9 +172,28 @@ Discord AutoMod, profili bir kuralı ihlal eden (takma ad, sunucu etiketi) bir �
 Bu ayar bir [Jail rolü](#jail) gerektirir. Devre dışı bırakmak, koyduğu karantinaları serbest bırakır.
 :::
 
-### Yasaklamada mesajların silinmesi {#ban-delete}
+### Cezalandırılan üyenin temizliği {#cleanup}
 
-“**Cezalar**” ekranında, “**Yasaklamada mesajların silinmesi**” seçicisi, bir moderatör pencere belirtmeden yasakladığında, giriş noktası ne olursa olsun, varsayılan olarak silinen geçmişi belirler: `/ban`, `?ban`, `/tempban`, ayrıca kartların ve bildirimlerin yasaklama düğmeleri (`--delete-messages` olmadan) ve [bağlı hesaplara](./alt-accounts.md#modes) genişletilen yasaklamalar. Otomatik yasaklamalar (anti-spam, HoneyPot…) kapsam dışıdır. “**Silme yok**” (varsayılan), 1 saat, 6 saat, 12 saat, 1 gün, 3 gün veya 7 gün seçin. Komutta verilen bir değer önceliklidir.
+“**Cezalar**” ekranında, “**Cezalandırılan üyenin temizliği**” yanındaki “**Düzenle**”ye tıklayın. Açılan pencere, RaidProtect'in cezalandırılan bir üyenin ardından neleri sileceğini ayarlar: yasaklamada mesajlarını ve davetlerini.
+
+<SettingsModal name="sanctionsCleanup" />
+
+#### Yasaklamada silinen mesajlar {#ban-delete}
+
+“**Yasaklamada silinen mesaj süresi**” seçicisi, bir moderatör pencere belirtmeden yasakladığında, giriş noktası ne olursa olsun, varsayılan olarak silinen geçmişi belirler: `/ban`, `?ban`, `/tempban`, ayrıca kartların ve bildirimlerin yasaklama düğmeleri (`--delete-messages` olmadan) ve [bağlı hesaplara](./alt-accounts.md#modes) genişletilen yasaklamalar. Otomatik yasaklamalar (anti-spam, HoneyPot…) kapsam dışıdır. “**Silme yok**” (varsayılan), 1 saat, 6 saat, 12 saat, 1 gün, 3 gün veya 7 gün seçin. Komutta verilen bir değer önceliklidir.
+
+#### Cezalandırılan üyenin davetleri {#delete-invites}
+
+Yasaklanan veya atılan bir üye oluşturduğu davetleri korur ve bu davetler sunucuya insan getirmeye devam eder. RaidProtect, ceza uygulandıktan sonra bunları silebilir. Yalnızca üyenin oluşturduğu davetlere dokunur ve bunları Discord'un izin verdiği hızda siler. Cezanın logu, silinen davet sayısını belirtir.
+
+- **İstek üzerine**: `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` ve `/tempjail` komutlarının `delete-invites` seçeneği ya da sağ tıkla açılan [Yaptırım uygula](./moderation.mdx#context-menu) penceresindeki “**Davetlerini sil**” kutusu.
+- **Otomatik olarak** <span className="badge-premium">Premium</span>: pencerede, RaidProtect'in ardından davetleri sileceği cezaları işaretleyin (“**Yasaklama**”, “**Softban**”, “**Atma**”, “**Hapsetme**”). Discord üzerinden yapılan bir yasaklama veya atma da sayılır. Varsayılan olarak hiçbir ceza işaretli değildir. Premium olmadan satır “**Yalnızca istek üzerine (otomatik silme premium)**” gösterir.
+
+Komut seçeneği ve Yaptırım uygula penceresindeki kutu bu ayardan önceliklidir.
+
+:::info
+RaidProtect'in davetleri okuyup silebilmesi için **Sunucuyu Yönet** iznine ihtiyacı vardır. Bu izin yoksa cezanın logu bunu belirtir.
+:::
 
 ### Mute {#mute}
 

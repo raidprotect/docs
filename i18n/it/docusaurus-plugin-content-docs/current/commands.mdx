@@ -37,15 +37,15 @@ Tutti i comandi di RaidProtect, raggruppati per categoria. Clicca sul nome di un
 
 | Comando | Prototipo | Descrizione |
 |---|---|---|
-| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=durata] [--silent] [reason]` | Banna un utente, definitivamente o per la durata indicata. |
-| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=durata] [--silent] [reason]` | Banna un utente per una durata definita. |
-| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=durata] [--silent] [reason]` | Banna e poi sbanna un membro per eliminarne i messaggi. |
+| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=durata] [--delete-invites] [--silent] [reason]` | Banna un utente, definitivamente o per la durata indicata. |
+| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=durata] [--delete-invites] [--silent] [reason]` | Banna un utente per una durata definita. |
+| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=durata] [--delete-invites] [--silent] [reason]` | Banna e poi sbanna un membro per eliminarne i messaggi. |
 | [`/unban`](./features/moderation.mdx#unban) | `/unban (@user) [--silent] [reason]` | Revoca un bando. |
-| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--silent] [reason]` | Espelle un membro dal server. |
+| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--delete-invites] [--silent] [reason]` | Espelle un membro dal server. |
 | [`/mute`](./features/moderation.mdx#timeout) | `/mute (@member) (duration) [--force-timeout] [--silent] [reason]` | Riduce un membro al silenzio (ruolo Mute o timeout Discord). |
 | [`/unmute`](./features/moderation.mdx#untimeout) | `/unmute (@member) [--silent] [reason]` | Rimuove il mute / timeout di un membro. |
-| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--silent] [reason]` | Mette in prigione un membro tramite il ruolo Jail. |
-| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--silent] [reason]` | Mette in prigione un membro per una durata definita. |
+| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--delete-invites] [--silent] [reason]` | Mette in prigione un membro tramite il ruolo Jail. |
+| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]` | Mette in prigione un membro per una durata definita. |
 | [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@member) [--silent] [reason]` | Libera un membro dal Jail. |
 | [`/warn`](./features/moderation.mdx#warn) | `/warn (@member) [--silent] [reason]` | Avverte formalmente un membro nei MP. |
 

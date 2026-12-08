@@ -21,6 +21,8 @@ Die Sanktionsbefehle (`/ban`, `/kick`, `/mute`, `/jail`, `/warn` …) sowie `/ni
 
 :::info
 Alle Sanktionsbefehle akzeptieren die Option `[--silent]`, um die Zielperson nicht per DM zu benachrichtigen. Die Benachrichtigungs-DMs (Kick, Softban, temporärer Ban) enthalten eine Schaltfläche mit einer Server-Einladung.
+
+`/ban`, `/tempban`, `/softban`, `/kick`, `/jail` und `/tempjail` akzeptieren außerdem `[--delete-invites]`: Sobald die Sanktion angewendet wurde, [löscht RaidProtect die vom Mitglied erstellten Einladungen](./sanctions.mdx#delete-invites). Ohne die Option entscheidet die Einstellung des Servers.
 :::
 
 ## 🔍 Moderationsansicht eines Mitglieds {#modview}
@@ -49,7 +51,7 @@ Es öffnet sich dann ein Fenster, in dem Sie Folgendes angeben können:
 - **Sanktionstyp**: Den Typ der zu verhängenden Sanktion (erforderlich).
 - **Dauer**: Eine Dauer für einen Bann, einen Timeout oder ein Jail (optional, z. B. `1d 2h 30m`).
 - **Grund**: Den Grund der Sanktion.
-- **Stumm**: Sendet der sanktionierten Person keine Privatnachricht.
+- **Optionen**: „**Sanktion stumm ausführen**“ sendet der sanktionierten Person keine Privatnachricht. „**Seine Einladungen löschen**“ löscht die vom Mitglied erstellten Einladungen, bei einem Bann, einem Softban, einem Kick oder einem Jail; ist das Kästchen leer, entscheidet die [Einstellung des Servers](./sanctions.mdx#delete-invites).
 
 Die angebotenen Typen hängen von Ihren Berechtigungen für jeden Befehl ab (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), einschließlich der Einstellungen der Discord-Integrationen. Das Einsperren erscheint nur, wenn eine [Jail-Rolle](./sanctions.mdx#jail) konfiguriert ist.
 
@@ -57,12 +59,13 @@ Die angebotenen Typen hängen von Ihren Berechtigungen für jeden Befehl ab (`/b
 
 Der Befehl `/ban` ermöglicht es Ihnen, einem Benutzer den Zugang zu Ihrem Server dauerhaft oder für eine bestimmte Dauer zu verwehren.
 
-Verwenden Sie den Befehl: ```/ban (@user) [duration] [--delete-messages=dauer] [--silent] [reason]```
+Verwenden Sie den Befehl: ```/ban (@user) [duration] [--delete-messages=dauer] [--delete-invites] [--silent] [reason]```
 
 Ersetzen Sie `(@user)` durch die gewünschte Erwähnung oder ID und `[reason]` durch den Grund der Sanktion.
 
 - `[duration]`: Wird sie angegeben, wird der Bann temporär (wie bei [`/tempban`](#tempban)).
 - `[--delete-messages]`: Dauer des zu löschenden Nachrichtenverlaufs (zum Beispiel `1h`, `1d`, `7d`). Discord begrenzt die Löschung auf maximal 7 Tage. Ohne diese Option gilt der Wert der [Nachrichtenlöschung beim Bann](./sanctions.mdx#ban-delete).
+- `[--delete-invites]`: die vom Mitglied erstellten Einladungen löschen, sobald die Sanktion angewendet wurde (siehe [Einladungen des sanktionierten Mitglieds](./sanctions.mdx#delete-invites)).
 - `[--silent]`: keine DM an die Zielperson senden.
 
 :::tip
@@ -73,7 +76,7 @@ Sie können einen Benutzer über seine [Discord-ID](../guides/id) bannen, selbst
 
 Der Befehl `/tempban` ermöglicht es Ihnen, einem Benutzer den Zugang zu Ihrem Server vorübergehend zu verwehren.
 
-Verwenden Sie den Befehl: ```/tempban (@user) (duration) [--delete-messages=dauer] [--silent] [reason]```
+Verwenden Sie den Befehl: ```/tempban (@user) (duration) [--delete-messages=dauer] [--delete-invites] [--silent] [reason]```
 
 Ersetzen Sie `(@user)` durch die gewünschte Erwähnung oder ID, `(duration)` durch die Dauer der Sperre und `[reason]` durch den Grund der Sanktion. Der Parameter `[--delete-messages]` ermöglicht es, den Nachrichtenverlauf des Mitglieds zu löschen (bis zu 7 Tage).
 
@@ -81,7 +84,7 @@ Ersetzen Sie `(@user)` durch die gewünschte Erwähnung oder ID, `(duration)` du
 
 Der Befehl `/softban` bannt ein Mitglied und entbannt es sofort wieder. Damit können Sie **seinen Nachrichtenverlauf löschen**, ohne es dauerhaft vom Server auszuschließen: Es kann mit einer neuen Einladung zurückkehren.
 
-Verwenden Sie den Befehl: ```/softban (@member) [--delete-messages=dauer] [--silent] [reason]```
+Verwenden Sie den Befehl: ```/softban (@member) [--delete-messages=dauer] [--delete-invites] [--silent] [reason]```
 
 Ersetzen Sie `(@member)` durch die gewünschte Erwähnung oder ID und `[reason]` durch den Grund der Sanktion. Der Parameter `[--delete-messages]` ermöglicht es, die Dauer der zu löschenden Nachrichten zu wählen.
 
@@ -101,7 +104,7 @@ Ersetzen Sie `(@user)` durch die gewünschte Kennung und `[reason]` durch den Gr
 
 Der Befehl `/kick` ermöglicht es Ihnen, ein Mitglied von Ihrem Server zu entfernen, ohne es zu bannen. Der Benutzer kann dem Server erneut beitreten, wenn er über eine gültige Einladung verfügt.
 
-Verwenden Sie den Befehl: ```/kick (@member) [--silent] [reason]```
+Verwenden Sie den Befehl: ```/kick (@member) [--delete-invites] [--silent] [reason]```
 
 Ersetzen Sie `(@member)` durch die gewünschte Erwähnung oder ID und `[reason]` durch den Grund der Sanktion.
 
@@ -131,7 +134,7 @@ Ersetzen Sie `(@member)` durch die gewünschte Erwähnung oder ID und `[reason]`
 
 Der Befehl `/jail` ermöglicht es Ihnen, ein Mitglied zu isolieren, indem ihm eine restriktive Rolle zugewiesen wird. Das Jail soll eine Alternative zum Ban bieten: Das Mitglied behält einen sehr eingeschränkten Zugang zum Server, anstatt vollständig ausgeschlossen zu werden.
 
-Verwenden Sie den Befehl: ```/jail (@member) [--silent] [reason]```
+Verwenden Sie den Befehl: ```/jail (@member) [--delete-invites] [--silent] [reason]```
 
 Ersetzen Sie `(@member)` durch die gewünschte Erwähnung oder ID und `[reason]` durch den Grund der Sanktion.
 
@@ -143,7 +146,7 @@ Die [Jail-Rolle](./sanctions.mdx#jail) muss über `/settings` konfiguriert werde
 
 Der Befehl `/tempjail` ermöglicht es Ihnen, ein Mitglied für eine festgelegte Dauer vorübergehend einzusperren.
 
-Verwenden Sie den Befehl: ```/tempjail (@member) (duration) [--silent] [reason]```
+Verwenden Sie den Befehl: ```/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]```
 
 Ersetzen Sie `(@member)` durch die gewünschte Erwähnung oder ID, `(duration)` durch die Dauer des Einsperrens und `[reason]` durch den Grund der Sanktion.
 

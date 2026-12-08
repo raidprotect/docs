@@ -37,15 +37,15 @@ RaidProtect のすべてのコマンドを、カテゴリー別にまとめて�
 
 | コマンド | プロトタイプ | 説明 |
 |---|---|---|
-| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--silent] [reason]` | ユーザーを、永久に、または指定した期間だけ BAN します。 |
-| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--silent] [reason]` | ユーザーを、指定した期間だけ BAN します。 |
-| [`/softban`](./features/moderation.mdx#softban) | `/softban (@user) [--delete-messages=duration] [--silent] [reason]` | メンバーを BAN してすぐに解除し、そのメッセージを削除します。 |
+| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | ユーザーを、永久に、または指定した期間だけ BAN します。 |
+| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | ユーザーを、指定した期間だけ BAN します。 |
+| [`/softban`](./features/moderation.mdx#softban) | `/softban (@user) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | メンバーを BAN してすぐに解除し、そのメッセージを削除します。 |
 | [`/unban`](./features/moderation.mdx#unban) | `/unban (@user) [--silent] [reason]` | BAN を解除します。 |
-| [`/kick`](./features/moderation.mdx#kick) | `/kick (@user) [--silent] [reason]` | メンバーをサーバーからキックします。 |
+| [`/kick`](./features/moderation.mdx#kick) | `/kick (@user) [--delete-invites] [--silent] [reason]` | メンバーをサーバーからキックします。 |
 | [`/mute`](./features/moderation.mdx#timeout) | `/mute (@user) (duration) [--force-timeout] [--silent] [reason]` | メンバーを黙らせます（ミュートロールまたは Discord のタイムアウト）。 |
 | [`/unmute`](./features/moderation.mdx#untimeout) | `/unmute (@user) [--silent] [reason]` | メンバーのミュート／タイムアウトを解除します。 |
-| [`/jail`](./features/moderation.mdx#jail) | `/jail (@user) [--silent] [reason]` | Jail ロールでメンバーを監禁します。 |
-| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@user) (duration) [--silent] [reason]` | メンバーを、指定した期間だけ監禁します。 |
+| [`/jail`](./features/moderation.mdx#jail) | `/jail (@user) [--delete-invites] [--silent] [reason]` | Jail ロールでメンバーを監禁します。 |
+| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@user) (duration) [--delete-invites] [--silent] [reason]` | メンバーを、指定した期間だけ監禁します。 |
 | [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@user) [--silent] [reason]` | メンバーを Jail から解放します。 |
 | [`/warn`](./features/moderation.mdx#warn) | `/warn (@user) [--silent] [reason]` | DM でメンバーに正式に警告します。 |
 

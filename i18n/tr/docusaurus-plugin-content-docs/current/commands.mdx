@@ -37,15 +37,15 @@ Tüm RaidProtect komutları, kategoriye göre gruplandırılmıştır. Ayrıntı
 
 | Komut | Prototip | Açıklama |
 |---|---|---|
-| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--silent] [reason]` | Bir kullanıcıyı kalıcı olarak veya belirtilen süre için yasaklar. |
-| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--silent] [reason]` | Bir kullanıcıyı belirli bir süre için yasaklar. |
-| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=duration] [--silent] [reason]` | Mesajlarını silmek için bir üyeyi yasaklayıp yasağını kaldırır. |
+| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Bir kullanıcıyı kalıcı olarak veya belirtilen süre için yasaklar. |
+| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Bir kullanıcıyı belirli bir süre için yasaklar. |
+| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Mesajlarını silmek için bir üyeyi yasaklayıp yasağını kaldırır. |
 | [`/unban`](./features/moderation.mdx#unban) | `/unban (@user) [--silent] [reason]` | Bir yasağı kaldırır. |
-| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--silent] [reason]` | Bir üyeyi sunucudan atar. |
+| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--delete-invites] [--silent] [reason]` | Bir üyeyi sunucudan atar. |
 | [`/mute`](./features/moderation.mdx#timeout) | `/mute (@member) (duration) [--force-timeout] [--silent] [reason]` | Bir üyeyi susturur (Mute rolü veya Discord timeout'u). |
 | [`/unmute`](./features/moderation.mdx#untimeout) | `/unmute (@member) [--silent] [reason]` | Bir üyenin mute / timeout'unu kaldırır. |
-| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--silent] [reason]` | Bir üyeyi Jail rolü aracılığıyla hapseder. |
-| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--silent] [reason]` | Bir üyeyi belirli bir süre için hapseder. |
+| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--delete-invites] [--silent] [reason]` | Bir üyeyi Jail rolü aracılığıyla hapseder. |
+| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]` | Bir üyeyi belirli bir süre için hapseder. |
 | [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@member) [--silent] [reason]` | Bir üyeyi Jail'den çıkarır. |
 | [`/warn`](./features/moderation.mdx#warn) | `/warn (@member) [--silent] [reason]` | Bir üyeyi DM ile resmen uyarır. |
 

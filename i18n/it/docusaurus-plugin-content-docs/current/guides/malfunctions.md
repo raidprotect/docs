@@ -37,11 +37,11 @@ Per avvisarti delle azioni che compie, RaidProtect ha bisogno di un canale dei l
 
 L'[anti-spam](../features/anti-spam.mdx) è una delle funzionalità principali di RaidProtect, e può essere fastidioso se non funziona. Ma tranquillo, la maggior parte delle volte non è nulla di grave. 😇 
 
-- **Se l'anti-spam chiede di smettere di fare spam**, ma non sanziona, è probabilmente dovuto a una mancanza di permessi. Ricorda, il bot deve avere il permesso Amministratore e trovarsi allo stesso livello di quello degli amministratori nell'ordine dei ruoli.
+- **Se l'anti-spam chiede di smettere di fare spam**, ma non sanziona, è probabilmente dovuto a una mancanza di permessi. Ricorda, il bot deve avere il permesso Amministratore e trovarsi allo stesso livello di quello degli amministratori nell'ordine dei ruoli. La schermata [“**Gerarchia**”](../setup.md#hierarchy) di `/settings` elenca i ruoli posizionati sopra di lui.
 
 - **Verifica la configurazione dell'anti-spam.** È banale, ma qualcuno dimentica di aver ignorato un canale. Anche un canale il cui nome contiene “spam” è sempre ignorato.
 
-- **Avvia una simulazione.** Nella schermata dell'anti-spam, il pulsante “**Simula**” ti dice, per un membro, un canale e un tipo di spam dati, se l'anti-spam scatterebbe e, in caso contrario, perché (modulo spento, canale o ruolo ignorato, membro sopra il bot…). Anche il [comando `/feedback`](../features/utilities.mdx#feedback) propone questa diagnosi quando segnali un bug dell'anti-spam.
+- **Avvia una simulazione.** Nella schermata “**Messaggi**” dell'anti-spam, il pulsante “**Simula**” ti dice, per un membro, un canale e un tipo di spam dati, se l'anti-spam scatterebbe e, in caso contrario, perché (modulo spento, canale o ruolo ignorato, membro sopra il bot…). Anche il [comando `/feedback`](../features/utilities.mdx#feedback) propone questa diagnosi quando segnali un bug dell'anti-spam.
 
 - **Verifica i permessi di chi ha fatto spam.** I membri dello staff (Amministratore, Gestire il server, Gestire i messaggi) vengono ignorati finché non hai ignorato tu stesso alcun ruolo né membro. Se provi l'anti-spam sul tuo server, rischia quindi di non rilevarti.
 

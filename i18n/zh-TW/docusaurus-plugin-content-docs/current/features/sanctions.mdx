@@ -104,7 +104,7 @@ RaidProtect 的處罰紀錄讓您追蹤並管理伺服器上所有已施加的[�
 
 ## ⚙️ 設定處罰 {#config}
 
-所有處罰設定都在同一個畫面中。其中的開關分為兩列，各自透過「**編輯**」在視窗中設定：「**同步選項**」（[Discord 隔離](#discord-quarantine)與被 Discord AutoMod 攔截之訊息的警告）以及「**可見度設定**」（[處罰隱私](#sanctions-privacy)與[媒體顯示](#show-medias)）。
+所有處罰設定都在同一個畫面中。其中的開關分為兩列，各自透過「**編輯**」在視窗中設定：「**同步選項**」（[Discord 隔離](#discord-quarantine)與被 Discord AutoMod 攔截之訊息的警告）以及「**可見度設定**」（[處罰隱私](#sanctions-privacy)與[媒體顯示](#show-medias)）。「**被處分成員的清理**」這一列也以同樣方式設定成員被處罰後要刪除的內容：[其訊息](#ban-delete)與[其邀請連結](#delete-invites)。
 
 1. 使用 [`/settings` 指令](../setup.md#settings)。
 2. 開啟「**管理**」分頁。
@@ -172,9 +172,28 @@ Discord 的 AutoMod 可以隔離個人檔案違反規則的成員（暱稱、伺
 此設定要求有[監禁角色](#jail)。停用它會釋放它所施加的隔離。
 :::
 
-### 停權時的訊息刪除 {#ban-delete}
+### 被處分成員的清理 {#cleanup}
 
-在「**處罰**」畫面中，「**停權時的訊息刪除**」選單會設定管理員停權且未指定範圍時，預設刪除的歷史訊息範圍，無論從哪個入口：`/ban`、`?ban`、`/tempban`，也包括檔案與檢舉上的停權按鈕（未指定 `--delete-messages`），以及擴及[關聯帳號](./alt-accounts.md#modes)的停權。自動停權（Antispam、HoneyPot……）不受影響。可選擇「**不刪除**」（預設）、1 小時、6 小時、12 小時、1 天、3 天或 7 天。指令中指定的值優先。
+在「**處罰**」畫面中，點擊「**被處分成員的清理**」旁的「**編輯**」。開啟的視窗會設定 RaidProtect 在成員被處罰後刪除哪些內容：停權時的訊息，以及其邀請連結。
+
+<SettingsModal name="sanctionsCleanup" />
+
+#### 停權時刪除的訊息 {#ban-delete}
+
+「**封鎖時刪除的訊息**」選單會設定管理員停權且未指定範圍時，預設刪除的歷史訊息範圍，無論從哪個入口：`/ban`、`?ban`、`/tempban`，也包括檔案與檢舉上的停權按鈕（未指定 `--delete-messages`），以及擴及[關聯帳號](./alt-accounts.md#modes)的停權。自動停權（Antispam、HoneyPot……）不受影響。可選擇「**不刪除**」（預設）、1 小時、6 小時、12 小時、1 天、3 天或 7 天。指令中指定的值優先。
+
+#### 被處罰成員的邀請連結 {#delete-invites}
+
+被停權或踢出的成員仍保有其建立的邀請連結，這些連結會繼續帶人加入。RaidProtect 可以在處罰執行後將其刪除。它只會處理該成員建立的邀請連結，並依 Discord 允許的速度刪除。處罰紀錄會列出刪除的邀請連結數量。
+
+- **手動**：`/ban`、`/tempban`、`/softban`、`/kick`、`/jail` 和 `/tempjail` 的 `delete-invites` 選項，或右鍵選單[處罰使用者](./moderation.mdx#context-menu)視窗中的「**刪除其邀請連結**」核取方塊。
+- **自動** <span className="badge-premium">Premium</span>：在視窗中勾選 RaidProtect 會在其後刪除邀請連結的處罰（「**停權**」、「**軟停權**」、「**踢出**」、「**監禁**」）。直接在 Discord 進行的停權或踢出也算在內。預設不勾選任何處罰。沒有 Premium 時，該列會顯示「**僅限手動（自動刪除需進階版）**」。
+
+指令選項與處罰使用者視窗中的核取方塊優先於此設定。
+
+:::info
+RaidProtect 需要**管理伺服器**權限才能讀取並刪除邀請連結。若沒有此權限，處罰紀錄會註明。
+:::
 
 ### 禁言 {#mute}
 

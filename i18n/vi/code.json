@@ -7770,11 +7770,26 @@
   "premium.compare.row.disconVoice": {
     "message": "Kênh thoại trạng thái DISCON"
   },
+  "premium.compare.row.autoDeleteInvites": {
+    "message": "Tự động xóa lời mời của thành viên bị phạt"
+  },
+  "premium.compare.row.inviteAutoLimit": {
+    "message": "Giới hạn lời mời tự động (999, 990 hoặc 950)"
+  },
   "premium.compare.cat.automod": {
     "message": "Automod"
   },
   "premium.compare.row.imageCatalog": {
     "message": "Danh mục hình ảnh ScamLens tùy chỉnh (danh sách)"
+  },
+  "premium.compare.row.imageListSanction": {
+    "message": "Hình phạt riêng cho từng danh sách ảnh ScamLens"
+  },
+  "premium.compare.row.serverLists": {
+    "message": "Số máy chủ mỗi danh sách (bộ lọc Máy chủ khác)"
+  },
+  "premium.compare.row.serverListThresholds": {
+    "message": "Ngưỡng thành viên tùy chỉnh cho danh sách máy chủ"
   },
   "premium.compare.row.fileRules": {
     "message": "Quy tắc phần mở rộng tệp theo kênh"
@@ -7799,6 +7814,12 @@
   },
   "premium.compare.row.welcomeColor": {
     "message": "Màu của tin nhắn chào mừng"
+  },
+  "premium.compare.row.welcomeTexts": {
+    "message": "Văn bản chào mừng chọn ngẫu nhiên"
+  },
+  "premium.compare.row.welcomeCardColor": {
+    "message": "Nền thẻ chào mừng theo màu của bạn"
   },
   "premium.compare.row.captchaIcon": {
     "message": "Captcha mang hình ảnh máy chủ của bạn"
@@ -8395,5 +8416,143 @@
   },
   "mockup.v2.welcome.mentionDesc": {
     "message": "Việc nhắc đến sẽ thông báo cho thành viên khi tin nhắn được gửi."
+  },
+  "mockup.v2.hierarchy.title": {
+    "message": "Thứ bậc vai trò theo RaidProtect"
+  },
+  "mockup.v2.hierarchy.name": {
+    "message": "Thứ bậc vai trò"
+  },
+  "mockup.v2.hierarchy.broken": {
+    "message": "**Cài đặt không thể hoạt động**\nCác vai trò này nằm trên RaidProtect, nhưng RaidProtect lại cần cấp hoặc gỡ chúng:"
+  },
+  "mockup.v2.hierarchy.brokenJail": {
+    "message": "vai trò jail"
+  },
+  "mockup.v2.hierarchy.description": {
+    "message": "Discord chỉ cho phép bot quản lý các vai trò nằm dưới vai trò cao nhất của nó."
+  },
+  "mockup.v2.hierarchy.positionPrefix": {
+    "message": "Vai trò cao nhất của RaidProtect:"
+  },
+  "mockup.v2.hierarchy.rank": {
+    "message": "hạng 4"
+  },
+  "mockup.v2.hierarchy.rankOf": {
+    "message": "trên"
+  },
+  "mockup.v2.hierarchy.aboveTitle": {
+    "message": "2 vai trò nằm trên RaidProtect"
+  },
+  "mockup.v2.hierarchy.aboveHint": {
+    "message": "RaidProtect không thể cấp hay gỡ các vai trò này, cũng không thể xử phạt thành viên đang có một trong số đó."
+  },
+  "mockup.v2.hierarchy.members2": {
+    "message": "2 thành viên"
+  },
+  "mockup.v2.hierarchy.members1": {
+    "message": "1 thành viên"
+  },
+  "mockup.v2.hierarchy.managedTitle": {
+    "message": "1 vai trò do tích hợp quản lý"
+  },
+  "mockup.v2.hierarchy.managedHint": {
+    "message": "Các vai trò này thuộc về một bot, lượt tăng cường hoặc gói đăng ký: không ai cấp thủ công. Khi nằm trên RaidProtect, chúng chỉ khiến RaidProtect không thể xử phạt các thành viên đang có chúng."
+  },
+  "mockup.v2.hierarchy.members14": {
+    "message": "14 thành viên"
+  },
+  "mockup.v2.hierarchy.help": {
+    "message": "Cách đưa RaidProtect lên cao hơn"
+  },
+  "mockup.v2.hierarchy.recheck": {
+    "message": "Kiểm tra lại"
+  },
+  "mockup.v2.antispam.hubDesc": {
+    "message": "Ngăn thành viên spam máy chủ. Mỗi loại chống spam có cài đặt riêng; mục được bỏ qua áp dụng cho tất cả."
+  },
+  "mockup.v2.antispam.messages": {
+    "message": "Tin nhắn"
+  },
+  "mockup.v2.antispam.messagesHint": {
+    "message": "Flood, trùng lặp, liên kết, đề cập và selfbot trong các kênh."
+  },
+  "mockup.v2.antispam.arrivals": {
+    "message": "Lượt vào"
+  },
+  "mockup.v2.antispam.openRaid": {
+    "message": "Mở Auto RaidMode"
+  },
+  "mockup.v2.antispam.arrivalsHint": {
+    "message": "Lượng lớn thành viên vào cùng lúc do Auto RaidMode xử lý."
+  },
+  "mockup.v2.antispam.ignored": {
+    "message": "Bỏ qua"
+  },
+  "mockup.v2.antispam.ignoredHint": {
+    "message": "Các kênh, vai trò và thành viên này không kích hoạt bất kỳ chống spam nào trong menu này."
+  },
+  "mockup.v2.antispam.spamChannels": {
+    "message": "Bỏ qua các kênh “spam”"
+  },
+  "mockup.v2.antispam.spamChannelsHint": {
+    "message": "Kênh có tên chứa “spam” sẽ được tính năng chống spam bỏ qua."
+  },
+  "mockup.v2.antispam.listsOnly": {
+    "message": "Lưu ý: chỉ các vai trò và thành viên đã chọn được miễn, không ai còn được miễn theo quyền hạn."
+  },
+  "mockup.v2.antispam.messagesTitle": {
+    "message": "Chống spam tin nhắn"
+  },
+  "mockup.v2.antispam.messagesDesc": {
+    "message": "Phát hiện spam (flood, trùng lặp, liên kết, đề cập, selfbot…) và xử phạt tác giả. Mỗi loại spam có hình phạt riêng."
+  },
+  "mockup.v2.antispam.durationHint2": {
+    "message": "Thời lượng của các hình phạt có thời lượng (mute, timeout, jail), khi bộ kích hoạt không có thời lượng riêng."
+  },
+  "mockup.v2.sanctions.cleanup": {
+    "message": "Dọn dẹp thành viên bị phạt"
+  },
+  "mockup.v2.sanctions.cleanupMessages": {
+    "message": "Xóa tin nhắn khi cấm"
+  },
+  "mockup.v2.sanctions.banDeleteNone": {
+    "message": "Không xóa"
+  },
+  "mockup.v2.sanctions.cleanupInvites": {
+    "message": "Lời mời đã xóa"
+  },
+  "mockup.v2.sanctions.cleanupInvitesValue": {
+    "message": "Cấm, Đuổi"
+  },
+  "mockup.v2.cleanup.banDelete": {
+    "message": "Xóa tin nhắn khi cấm"
+  },
+  "mockup.v2.cleanup.banDeleteHint": {
+    "message": "Áp dụng cho mọi lệnh cấm của người kiểm duyệt không chỉ định thời lượng: `/ban`, `?ban`, `/tempban`, nhấp chuột phải, `/modview`, báo cáo và tài khoản liên kết. Các hình phạt tự động giữ thiết lập riêng."
+  },
+  "mockup.v2.cleanup.6h": {
+    "message": "6 giờ"
+  },
+  "mockup.v2.cleanup.12h": {
+    "message": "12 giờ"
+  },
+  "mockup.v2.cleanup.3d": {
+    "message": "3 ngày"
+  },
+  "mockup.v2.cleanup.7d": {
+    "message": "7 ngày"
+  },
+  "mockup.v2.cleanup.invites": {
+    "message": "Xóa lời mời của thành viên bị phạt"
+  },
+  "mockup.v2.cleanup.invitesHint": {
+    "message": "Sau mỗi hình phạt được chọn, khi hình phạt đã được áp dụng, RaidProtect xóa các lời mời do thành viên tạo. Lệnh cấm và đuổi thực hiện trực tiếp trên Discord cũng được tính. Tùy chọn `delete-invites` của lệnh và ô chọn trong cửa sổ Xử phạt (nhấp chuột phải vào thành viên) được ưu tiên hơn cài đặt này."
+  },
+  "mockup.v2.hierarchy.short": {
+    "message": "Các vai trò RaidProtect không thể cấp, gỡ hay xử phạt."
+  },
+  "mockup.v2.hierarchy.open": {
+    "message": "Kiểm tra"
   }
 }

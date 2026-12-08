@@ -70,7 +70,7 @@ RaidProtect 通过两个命令进行配置：[`/setup`](#install) 是一次性�
 
 设置分布在五个选项卡中：
 
-- **常规**：[语言](./language.md)、[消息命令](./guides/prefix.md)、[权限](./guides/prefix.md#permissions)和服务器时区。
+- **常规**：[语言](./language.md)、[消息命令](./guides/prefix.md)、[权限](./guides/prefix.md#permissions)、服务器时区和[角色层级](#hierarchy)。
 - **新成员**：[Auto RaidMode](./features/raid-mode.md)、[验证码](./features/captcha.md)、[账号最短注册时长](./features/onboarding.md#minage)、[自动角色](./features/onboarding.md#autorole)和[欢迎消息](./features/onboarding.md#welcome-message)。
 - **防护**：[DISCON](./features/discon.md)、[Antispam](./features/anti-spam.mdx)、[Automod](./features/automod.md)（[图片过滤器](./features/scam-images.md)、[其他服务器](./features/automod.md#servers)和[文件扩展名](./features/automod.md#files)）、[HoneyPot](./features/honeypot.md)、[预防性慢速模式](./features/slowmode.md)、[Authentification Manager](./features/authentication-manager.mdx) 和[私信锁定](./features/dm-lock.mdx)。
 - **管理**：[处罚](./features/sanctions.mdx)、[多账号](./features/alt-accounts.md)\*、日志、[举报](./features/reports.md)和[透明度](./features/transparency.md)。
@@ -101,6 +101,27 @@ RaidProtect 通过两个命令进行配置：[`/setup`](#install) 是一次性�
 3. 选择您的 UTC 偏移，或输入时区标识（如 `Europe/Paris`），以便自动处理夏令时。
 
 若未设置，服务器使用 UTC。
+
+### 🪜 角色层级 {#hierarchy}
+
+Discord 只允许机器人管理位于其最高角色之下的角色。对于位于 RaidProtect 之上的角色，它既不能授予，也不能移除，也无法处罚拥有该角色的成员。“**层级**”界面会为您进行检查：
+
+1. 使用 `/settings` 命令。
+2. 在“**常规**”选项卡中，点击“**层级**”旁边的“**检查**”。
+
+<Settings start="hierarchy" />
+
+该界面会显示 RaidProtect 最高角色所在的位置，然后列出：
+
+- **无法生效的设置**：位于 RaidProtect 之上、但它需要授予或移除的角色，例如监禁角色或自动角色，并注明使用该角色的设置。
+- **位于 RaidProtect 之上的角色**：每个角色都附有其成员数。RaidProtect 无法处罚这些成员。
+- **由集成管理的角色**：属于机器人、服务器加成或订阅的角色。没有人会手动授予它们；它们位于 RaidProtect 之上时，只会使其无法处罚拥有这些角色的成员。
+
+要修正问题，请打开服务器设置 > 角色，将 RaidProtect 的角色拖到它需要管理的角色之上，然后点击“**重新检查**”。“**如何提升 RaidProtect 的位置**”会提示这些步骤。
+
+:::info
+除非您是服务器所有者，否则您只能将角色移动到您自己的最高角色之下。
+:::
 
 ### 🔄 重置设置 {#reset}
 

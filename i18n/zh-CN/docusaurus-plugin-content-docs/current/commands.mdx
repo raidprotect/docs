@@ -37,15 +37,15 @@ RaidProtect 的全部命令，按类别分组。点击命令名称即可查看�
 
 | 命令 | 格式 | 说明 |
 |---|---|---|
-| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--silent] [reason]` | 封禁用户，永久封禁或按指定时长封禁。 |
-| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--silent] [reason]` | 在指定时长内封禁用户。 |
-| [`/softban`](./features/moderation.mdx#softban) | `/softban (@user) [--delete-messages=duration] [--silent] [reason]` | 先封禁再解封成员，以删除其消息。 |
+| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | 封禁用户，永久封禁或按指定时长封禁。 |
+| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | 在指定时长内封禁用户。 |
+| [`/softban`](./features/moderation.mdx#softban) | `/softban (@user) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | 先封禁再解封成员，以删除其消息。 |
 | [`/unban`](./features/moderation.mdx#unban) | `/unban (@user) [--silent] [reason]` | 解除封禁。 |
-| [`/kick`](./features/moderation.mdx#kick) | `/kick (@user) [--silent] [reason]` | 将成员踢出服务器。 |
+| [`/kick`](./features/moderation.mdx#kick) | `/kick (@user) [--delete-invites] [--silent] [reason]` | 将成员踢出服务器。 |
 | [`/mute`](./features/moderation.mdx#timeout) | `/mute (@user) (duration) [--force-timeout] [--silent] [reason]` | 让成员保持沉默（禁言角色或 Discord 超时）。 |
 | [`/unmute`](./features/moderation.mdx#untimeout) | `/unmute (@user) [--silent] [reason]` | 解除成员的禁言/超时。 |
-| [`/jail`](./features/moderation.mdx#jail) | `/jail (@user) [--silent] [reason]` | 通过监禁角色监禁成员。 |
-| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@user) (duration) [--silent] [reason]` | 在指定时长内监禁成员。 |
+| [`/jail`](./features/moderation.mdx#jail) | `/jail (@user) [--delete-invites] [--silent] [reason]` | 通过监禁角色监禁成员。 |
+| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@user) (duration) [--delete-invites] [--silent] [reason]` | 在指定时长内监禁成员。 |
 | [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@user) [--silent] [reason]` | 将成员从监禁中释放。 |
 | [`/warn`](./features/moderation.mdx#warn) | `/warn (@user) [--silent] [reason]` | 通过私信对成员发出正式警告。 |
 

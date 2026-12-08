@@ -7770,11 +7770,26 @@
   "premium.compare.row.disconVoice": {
     "message": "DISCON durum ses kanalı"
   },
+  "premium.compare.row.autoDeleteInvites": {
+    "message": "Yaptırım uygulanan üyenin davetlerinin otomatik silinmesi"
+  },
+  "premium.compare.row.inviteAutoLimit": {
+    "message": "Otomatik davet sınırı (999, 990 veya 950)"
+  },
   "premium.compare.cat.automod": {
     "message": "Automod"
   },
   "premium.compare.row.imageCatalog": {
     "message": "Özel ScamLens görsel kataloğu (listeler)"
+  },
+  "premium.compare.row.imageListSanction": {
+    "message": "Her ScamLens görsel listesi için ayrı yaptırım"
+  },
+  "premium.compare.row.serverLists": {
+    "message": "Liste başına sunucu (Diğer sunucular filtresi)"
+  },
+  "premium.compare.row.serverListThresholds": {
+    "message": "Sunucu listeleri için özel üye eşikleri"
   },
   "premium.compare.row.fileRules": {
     "message": "Kanal bazında dosya uzantısı kuralları"
@@ -7799,6 +7814,12 @@
   },
   "premium.compare.row.welcomeColor": {
     "message": "Karşılama mesajı rengi"
+  },
+  "premium.compare.row.welcomeTexts": {
+    "message": "Rastgele seçilen karşılama metinleri"
+  },
+  "premium.compare.row.welcomeCardColor": {
+    "message": "Kendi renginizde karşılama kartı arka planı"
   },
   "premium.compare.row.captchaIcon": {
     "message": "Sunucunuzun görünümünde captcha"
@@ -8395,5 +8416,143 @@
   },
   "mockup.v2.welcome.mentionDesc": {
     "message": "Etiketleme, mesaj gönderildiğinde üyeye bildirim gönderir."
+  },
+  "mockup.v2.hierarchy.title": {
+    "message": "RaidProtect'in gördüğü hiyerarşi"
+  },
+  "mockup.v2.hierarchy.name": {
+    "message": "Hiyerarşi"
+  },
+  "mockup.v2.hierarchy.broken": {
+    "message": "**Çalışamayan ayarlar**\nBu roller RaidProtect'in üstünde, oysa RaidProtect'in bunları vermesi veya alması gerekiyor:"
+  },
+  "mockup.v2.hierarchy.brokenJail": {
+    "message": "jail rolü"
+  },
+  "mockup.v2.hierarchy.description": {
+    "message": "Discord, botların yalnızca kendi en yüksek rolünün altındaki rolleri yönetmesine izin verir."
+  },
+  "mockup.v2.hierarchy.positionPrefix": {
+    "message": "RaidProtect'in en yüksek rolü:"
+  },
+  "mockup.v2.hierarchy.rank": {
+    "message": "4."
+  },
+  "mockup.v2.hierarchy.rankOf": {
+    "message": "sırada, toplam"
+  },
+  "mockup.v2.hierarchy.aboveTitle": {
+    "message": "RaidProtect'in üstünde 2 rol"
+  },
+  "mockup.v2.hierarchy.aboveHint": {
+    "message": "RaidProtect bu rolleri veremez, alamaz ve bu rollerden birine sahip bir üyeye yaptırım uygulayamaz."
+  },
+  "mockup.v2.hierarchy.members2": {
+    "message": "2 üye"
+  },
+  "mockup.v2.hierarchy.members1": {
+    "message": "1 üye"
+  },
+  "mockup.v2.hierarchy.managedTitle": {
+    "message": "Bir entegrasyonun yönettiği 1 rol"
+  },
+  "mockup.v2.hierarchy.managedHint": {
+    "message": "Bu roller bir bota, boostlara veya bir aboneliğe aittir: kimse bunları elle vermez. RaidProtect'in üstüne yerleştirildiklerinde yalnızca bu rollere sahip üyelere yaptırım uygulanmasını engellerler."
+  },
+  "mockup.v2.hierarchy.members14": {
+    "message": "14 üye"
+  },
+  "mockup.v2.hierarchy.help": {
+    "message": "RaidProtect nasıl yukarı taşınır"
+  },
+  "mockup.v2.hierarchy.recheck": {
+    "message": "Yeniden kontrol et"
+  },
+  "mockup.v2.antispam.hubDesc": {
+    "message": "Bir üyenin sunucuyu spamlamasını engeller. Her anti-spamın kendi ayarı vardır; yok sayılanlar hepsi için geçerlidir."
+  },
+  "mockup.v2.antispam.messages": {
+    "message": "Mesajlar"
+  },
+  "mockup.v2.antispam.messagesHint": {
+    "message": "Kanallardaki flood, tekrarlar, bağlantılar, bahsetmeler ve selfbotlar."
+  },
+  "mockup.v2.antispam.arrivals": {
+    "message": "Katılımlar"
+  },
+  "mockup.v2.antispam.openRaid": {
+    "message": "Auto RaidMode'u aç"
+  },
+  "mockup.v2.antispam.arrivalsHint": {
+    "message": "Toplu katılımları Auto RaidMode yönetir."
+  },
+  "mockup.v2.antispam.ignored": {
+    "message": "Yok say"
+  },
+  "mockup.v2.antispam.ignoredHint": {
+    "message": "Bu kanallar, roller ve üyeler bu menüdeki hiçbir anti-spamı tetiklemez."
+  },
+  "mockup.v2.antispam.spamChannels": {
+    "message": "“spam” kanallarını yok say"
+  },
+  "mockup.v2.antispam.spamChannelsHint": {
+    "message": "Adında “spam” geçen bir kanal anti-spam tarafından yok sayılır."
+  },
+  "mockup.v2.antispam.listsOnly": {
+    "message": "Dikkat: yalnızca seçilen roller ve üyeler muaftır, artık kimse izinlerine göre muaf değildir."
+  },
+  "mockup.v2.antispam.messagesTitle": {
+    "message": "Mesaj anti-spam"
+  },
+  "mockup.v2.antispam.messagesDesc": {
+    "message": "Spamı (flood, tekrarlar, bağlantılar, bahsetmeler, selfbotlar…) tespit eder ve sahibini cezalandırır. Her spam türünün kendi yaptırımı vardır."
+  },
+  "mockup.v2.antispam.durationHint2": {
+    "message": "Süresi olan yaptırımların (mute, timeout, jail) süresi; tetikleyicinin kendi süresi yoksa uygulanır."
+  },
+  "mockup.v2.sanctions.cleanup": {
+    "message": "Cezalandırılan üyenin temizliği"
+  },
+  "mockup.v2.sanctions.cleanupMessages": {
+    "message": "Yasaklamada silinen mesaj süresi"
+  },
+  "mockup.v2.sanctions.banDeleteNone": {
+    "message": "Silme yok"
+  },
+  "mockup.v2.sanctions.cleanupInvites": {
+    "message": "Silinen davetler"
+  },
+  "mockup.v2.sanctions.cleanupInvitesValue": {
+    "message": "Yasaklama, Atma"
+  },
+  "mockup.v2.cleanup.banDelete": {
+    "message": "Yasaklamada mesaj silme"
+  },
+  "mockup.v2.cleanup.banDeleteHint": {
+    "message": "Süre belirtilmeden bir moderatörün yaptığı her yasaklamaya uygulanır: `/ban`, `?ban`, `/tempban`, sağ tık, `/modview`, bildirimler ve bağlı hesaplar. Otomatik yaptırımlar kendi ayarlarını korur."
+  },
+  "mockup.v2.cleanup.6h": {
+    "message": "6 saat"
+  },
+  "mockup.v2.cleanup.12h": {
+    "message": "12 saat"
+  },
+  "mockup.v2.cleanup.3d": {
+    "message": "3 gün"
+  },
+  "mockup.v2.cleanup.7d": {
+    "message": "7 gün"
+  },
+  "mockup.v2.cleanup.invites": {
+    "message": "Cezalandırılan üyenin davetlerini silme"
+  },
+  "mockup.v2.cleanup.invitesHint": {
+    "message": "İşaretlenen her yaptırım uygulandıktan sonra RaidProtect, üyenin oluşturduğu davetleri siler. Discord üzerinden yapılan yasaklamalar ve atmalar da sayılır. Komutların `delete-invites` seçeneği ve Yaptırım uygula penceresindeki kutu (bir üyeye sağ tık) bu ayardan önceliklidir."
+  },
+  "mockup.v2.hierarchy.short": {
+    "message": "RaidProtect'in veremediği, alamadığı ve yaptırım uygulayamadığı roller."
+  },
+  "mockup.v2.hierarchy.open": {
+    "message": "Kontrol et"
   }
 }

@@ -37,11 +37,11 @@ To notify you of the actions it takes, RaidProtect needs a logs channel. This ch
 
 The [anti-spam](../features/anti-spam.mdx) is one of RaidProtect's main features, and it can be frustrating if it doesn't work. But rest assured, most of the time, it's nothing serious.
 
-- **If the anti-spam asks to stop spamming**, but does not sanction, this is likely due to a lack of permissions. Remember, the bot must have the Administrator permission and must be at the administrator level in the role hierarchy.
+- **If the anti-spam asks to stop spamming**, but does not sanction, this is likely due to a lack of permissions. Remember, the bot must have the Administrator permission and must be at the administrator level in the role hierarchy. The ["**Hierarchy**"](../setup.md#hierarchy) screen of `/settings` lists the roles placed above it.
 
 - **Check the anti-spam configuration.** It sounds silly, but some people forget that they have ignored a channel. A channel whose name contains "spam" is also always ignored.
 
-- **Run a simulation.** In the anti-spam screen, the "**Simulate**" button tells you, for a given member, channel and spam type, whether the anti-spam would trigger and if not why (module off, channel or role ignored, member above the bot...). The [`/feedback` command](../features/utilities.mdx#feedback) also offers this diagnosis when you report an anti-spam bug.
+- **Run a simulation.** In the "**Messages**" screen of the anti-spam, the "**Simulate**" button tells you, for a given member, channel and spam type, whether the anti-spam would trigger and if not why (module off, channel or role ignored, member above the bot...). The [`/feedback` command](../features/utilities.mdx#feedback) also offers this diagnosis when you report an anti-spam bug.
 
 - **Check the spammer's permissions.** Staff members (Administrator, Manage Server, Manage Messages) are ignored as long as you have not ignored any role or member yourself. If you are testing the anti-spam on your own server, it may therefore not detect you.
 

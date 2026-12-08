@@ -59,6 +59,13 @@ Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avven
   - Un invito non assegna mai un ruolo con permessi sensibili (amministratore, gestione, moderazione…).
   - [ScamLens](/docs/beta/features/scam-images#working) analizza anche le immagini aggiunte a un messaggio modificandolo.
   - Correzione: l'[anti-spam](/docs/beta/features/anti-spam) conta al massimo 2 link per messaggio, e un messaggio con più link non fa più scattare da solo la soglia dei link.
+- **Giorno 8 (08/12)**:
+  - Nuova schermata [“**Gerarchia**”](/docs/beta/setup#hierarchy) nella scheda “**Generale**” di `/settings`: i ruoli che RaidProtect non può assegnare, rimuovere né sanzionare, e perché.
+  - L'[anti-spam](/docs/beta/features/anti-spam#config) diventa un menu, con una voce per ogni tipo di spam. I messaggi sono la prima; la durata predefinita e il messaggio pubblico di sanzione passano nella loro schermata. Sotto “**Ignora**”, la schermata indica se lo staff è esentato in base ai suoi permessi.
+  - Nuova opzione `delete-invites` su `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` e `/tempjail`, e nuova casella nella finestra Sanzionare del clic destro: RaidProtect [elimina gli inviti creati dal membro](/docs/beta/features/sanctions#delete-invites) una volta applicata la sanzione. Il log della sanzione indica il numero di inviti eliminati.
+  - <span className="badge-premium">Premium</span> Oppure automaticamente dopo le sanzioni di tua scelta, compresi i ban e le espulsioni fatti da Discord. La riga “**Pulizia del membro sanzionato**” delle sanzioni riunisce questa impostazione e i messaggi eliminati al ban.
+  - L'URL personalizzato compare tra gli [inviti più usati](/docs/beta/features/invites#stats) non appena è stato usato.
+  - <span className="badge-premium">Premium</span> [Limite automatico degli inviti](/docs/beta/features/invites#auto-limit) in `/invites` (999, 990 o 950): oltre il limite, vengono eliminati gli inviti più vecchi e meno usati. Non è più in test.
 
 ## 3.8.0 Logging Update <span className="badge-experiment">Sperimentazione</span> {#3-8-0}
 

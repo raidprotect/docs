@@ -70,7 +70,7 @@ Der Befehl `/settings` öffnet das Dashboard von RaidProtect. Er ist Administrat
 
 Die Einstellungen sind in fünf Tabs geordnet:
 
-- **Allgemein**: [Sprache](./language.md), [Präfixbefehle](./guides/prefix.md), [Berechtigungen](./guides/prefix.md#permissions) und Zeitzone des Servers.
+- **Allgemein**: [Sprache](./language.md), [Präfixbefehle](./guides/prefix.md), [Berechtigungen](./guides/prefix.md#permissions), Zeitzone des Servers und [Rollenhierarchie](#hierarchy).
 - **Ankünfte**: [Auto RaidMode](./features/raid-mode.md), [Captcha](./features/captcha.md), [Mindestalter des Kontos](./features/onboarding.md#minage), [automatische Rollen](./features/onboarding.md#autorole) und [Willkommensnachricht](./features/onboarding.md#welcome-message).
 - **Schutz**: [DISCON](./features/discon.md), [Anti-Spam](./features/anti-spam.mdx), [Automod](./features/automod.md) ([Bilderfilter](./features/scam-images.md), [andere Server](./features/automod.md#servers) und [Dateiendungen](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [präventiver Slowmode](./features/slowmode.md), [Authentification Manager](./features/authentication-manager.mdx) und [DM-Sperre](./features/dm-lock.mdx).
 - **Moderation**: [Sanktionen](./features/sanctions.mdx), [Zweitkonten](./features/alt-accounts.md)\*, Logs, [Meldungen](./features/reports.md) und [Transparenz](./features/transparency.md).
@@ -101,6 +101,27 @@ Die Zeitzone dient für alles, was RaidProtect zu festen Zeiten veröffentlicht,
 3. Wählen Sie Ihren UTC-Versatz oder geben Sie eine Zeitzonen-Kennung wie `Europe/Paris` ein, damit die Sommerzeit automatisch berücksichtigt wird.
 
 Ohne Einstellung steht der Server auf UTC.
+
+### 🪜 Rollenhierarchie {#hierarchy}
+
+Discord erlaubt einem Bot nur die Verwaltung von Rollen, die unter seiner höchsten Rolle stehen. Eine Rolle über RaidProtect kann er weder vergeben noch entfernen, und er kann auch kein Mitglied sanktionieren, das sie hat. Der Bildschirm „**Hierarchie**“ gibt einen Überblick:
+
+1. Führen Sie den Befehl `/settings` aus.
+2. Klicken Sie im Tab „**Allgemein**“ neben „**Hierarchie**“ auf „**Prüfen**“.
+
+<Settings start="hierarchy" />
+
+Der Bildschirm zeigt den Platz der höchsten Rolle von RaidProtect, dann:
+
+- **Einstellungen, die nicht funktionieren können**: die Rollen über RaidProtect, die er dennoch vergeben oder entfernen muss, etwa die Jail-Rolle oder eine automatische Rolle, mit der Einstellung, die sie verwendet.
+- **Rollen über RaidProtect**: jeweils mit der Anzahl ihrer Mitglieder. RaidProtect kann diese Mitglieder nicht sanktionieren.
+- **Von einer Integration verwaltete Rollen**: die eines Bots, der Boosts oder eines Abonnements. Niemand vergibt sie von Hand; über RaidProtect hindern sie ihn nur daran, Mitglieder zu sanktionieren, die sie haben.
+
+Zum Beheben öffnen Sie Servereinstellungen > Rollen, ziehen die Rolle von RaidProtect über die Rollen, die er verwalten soll, und klicken dann auf „**Erneut prüfen**“. „**So rückst du RaidProtect nach oben**“ fasst diese Schritte zusammen.
+
+:::info
+Sie können eine Rolle nur unter Ihre eigene höchste Rolle verschieben, außer Sie sind der Serverbesitzer.
+:::
 
 ### 🔄 Eine Einstellung zurücksetzen {#reset}
 

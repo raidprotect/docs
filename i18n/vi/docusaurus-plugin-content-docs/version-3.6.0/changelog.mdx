@@ -59,6 +59,13 @@ Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày
   - Một lời mời không bao giờ cấp một vai trò có quyền nhạy cảm (quản trị viên, quản lý, kiểm duyệt…).
   - [ScamLens](/docs/beta/features/scam-images#working) cũng phân tích các hình ảnh được thêm vào một tin nhắn khi chỉnh sửa nó.
   - Sửa lỗi: [chống spam](/docs/beta/features/anti-spam) tính tối đa 2 liên kết mỗi tin nhắn, và một tin nhắn có nhiều liên kết không còn tự mình kích hoạt ngưỡng liên kết.
+- **Ngày 8 (08/12)**:
+  - Màn hình mới [“**Thứ bậc vai trò**”](/docs/beta/setup#hierarchy) trong thẻ “**Chung**” của `/settings`: các vai trò mà RaidProtect không thể cấp, gỡ hay xử phạt, và lý do.
+  - [Chống spam](/docs/beta/features/anti-spam#config) trở thành một menu, với một mục cho mỗi loại spam. Tin nhắn là mục đầu tiên; thời lượng mặc định và tin nhắn công khai về hình phạt được chuyển sang màn hình của mục này. Bên dưới “**Bỏ qua**”, màn hình cho biết đội ngũ có được miễn trừ nhờ quyền hạn của họ hay không.
+  - Tùy chọn mới `delete-invites` cho `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` và `/tempjail`, cùng một ô chọn mới trong cửa sổ Xử phạt khi nhấp chuột phải: RaidProtect [xóa các lời mời do thành viên tạo](/docs/beta/features/sanctions#delete-invites) sau khi hình phạt được áp dụng. Nhật ký của hình phạt cho biết số lời mời đã bị xóa.
+  - <span className="badge-premium">Premium</span> Hoặc tự động sau các hình phạt bạn chọn, kể cả lệnh cấm và đuổi thực hiện trực tiếp trên Discord. Dòng “**Dọn dẹp thành viên bị phạt**” của phần hình phạt gom thiết lập này và việc xóa tin nhắn khi cấm.
+  - URL tùy chỉnh xuất hiện trong số [các lời mời được dùng nhiều nhất](/docs/beta/features/invites#stats) ngay khi nó đã được dùng.
+  - <span className="badge-premium">Premium</span> [Giới hạn tự động lời mời](/docs/beta/features/invites#auto-limit) trong `/invites` (999, 990 hoặc 950): vượt mức này, các lời mời cũ nhất và ít được dùng nhất sẽ bị xóa. Tính năng này không còn ở giai đoạn thử nghiệm.
 
 ## 3.8.0 Logging Update <span className="badge-experiment">Thử nghiệm</span> {#3-8-0}
 

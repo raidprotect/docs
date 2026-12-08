@@ -7770,11 +7770,26 @@
   "premium.compare.row.disconVoice": {
     "message": "DISCON-Status-Sprachkanal"
   },
+  "premium.compare.row.autoDeleteInvites": {
+    "message": "Automatisches Löschen der Einladungen sanktionierter Mitglieder"
+  },
+  "premium.compare.row.inviteAutoLimit": {
+    "message": "Automatisches Einladungslimit (999, 990 oder 950)"
+  },
   "premium.compare.cat.automod": {
     "message": "Automod"
   },
   "premium.compare.row.imageCatalog": {
     "message": "Eigener ScamLens-Bilderkatalog (Listen)"
+  },
+  "premium.compare.row.imageListSanction": {
+    "message": "Eigene Sanktion für jede ScamLens-Bilderliste"
+  },
+  "premium.compare.row.serverLists": {
+    "message": "Server pro Liste (Filter Andere Server)"
+  },
+  "premium.compare.row.serverListThresholds": {
+    "message": "Eigene Mitgliederschwellen für Serverlisten"
   },
   "premium.compare.row.fileRules": {
     "message": "Dateiendungsregeln pro Kanal"
@@ -7799,6 +7814,12 @@
   },
   "premium.compare.row.welcomeColor": {
     "message": "Farbe der Willkommensnachricht"
+  },
+  "premium.compare.row.welcomeTexts": {
+    "message": "Zufällig gewählte Willkommenstexte"
+  },
+  "premium.compare.row.welcomeCardColor": {
+    "message": "Hintergrund der Willkommenskarte in Ihrer Farbe"
   },
   "premium.compare.row.captchaIcon": {
     "message": "Captcha im Stil Ihres Servers"
@@ -8395,5 +8416,143 @@
   },
   "mockup.v2.welcome.mentionDesc": {
     "message": "Die Erwähnung benachrichtigt das Mitglied beim Senden der Nachricht."
+  },
+  "mockup.v2.hierarchy.title": {
+    "message": "Die Hierarchie aus Sicht von RaidProtect"
+  },
+  "mockup.v2.hierarchy.name": {
+    "message": "Hierarchie"
+  },
+  "mockup.v2.hierarchy.broken": {
+    "message": "**Einstellungen, die nicht funktionieren können**\nDiese Rollen stehen über RaidProtect, der sie aber vergeben oder entfernen muss:"
+  },
+  "mockup.v2.hierarchy.brokenJail": {
+    "message": "Jail-Rolle"
+  },
+  "mockup.v2.hierarchy.description": {
+    "message": "Discord erlaubt einem Bot nur die Verwaltung von Rollen, die unter seiner höchsten Rolle stehen."
+  },
+  "mockup.v2.hierarchy.positionPrefix": {
+    "message": "Höchste Rolle von RaidProtect:"
+  },
+  "mockup.v2.hierarchy.rank": {
+    "message": "Platz 4"
+  },
+  "mockup.v2.hierarchy.rankOf": {
+    "message": "von"
+  },
+  "mockup.v2.hierarchy.aboveTitle": {
+    "message": "2 Rollen über RaidProtect"
+  },
+  "mockup.v2.hierarchy.aboveHint": {
+    "message": "RaidProtect kann sie weder vergeben noch entfernen und auch kein Mitglied sanktionieren, das eine davon hat."
+  },
+  "mockup.v2.hierarchy.members2": {
+    "message": "2 Mitglieder"
+  },
+  "mockup.v2.hierarchy.members1": {
+    "message": "1 Mitglied"
+  },
+  "mockup.v2.hierarchy.managedTitle": {
+    "message": "1 von einer Integration verwaltete Rolle"
+  },
+  "mockup.v2.hierarchy.managedHint": {
+    "message": "Diese Rollen gehören zu einem Bot, zu Boosts oder zu einem Abonnement: Niemand vergibt sie von Hand. Stehen sie über RaidProtect, hindern sie ihn nur daran, Mitglieder zu sanktionieren, die sie haben."
+  },
+  "mockup.v2.hierarchy.members14": {
+    "message": "14 Mitglieder"
+  },
+  "mockup.v2.hierarchy.help": {
+    "message": "So rückst du RaidProtect nach oben"
+  },
+  "mockup.v2.hierarchy.recheck": {
+    "message": "Erneut prüfen"
+  },
+  "mockup.v2.antispam.hubDesc": {
+    "message": "Verhindert, dass ein Mitglied den Server zuspammt. Jedes Antispam hat seine eigene Einstellung; was ignoriert wird, gilt für alle."
+  },
+  "mockup.v2.antispam.messages": {
+    "message": "Nachrichten"
+  },
+  "mockup.v2.antispam.messagesHint": {
+    "message": "Flood, Duplikate, Links, Erwähnungen und Selfbots in den Kanälen."
+  },
+  "mockup.v2.antispam.arrivals": {
+    "message": "Beitritte"
+  },
+  "mockup.v2.antispam.openRaid": {
+    "message": "Auto RaidMode öffnen"
+  },
+  "mockup.v2.antispam.arrivalsHint": {
+    "message": "Massenbeitritte übernimmt der Auto RaidMode."
+  },
+  "mockup.v2.antispam.ignored": {
+    "message": "Ignorieren"
+  },
+  "mockup.v2.antispam.ignoredHint": {
+    "message": "Diese Kanäle, Rollen und Mitglieder lösen kein Antispam dieses Menüs aus."
+  },
+  "mockup.v2.antispam.spamChannels": {
+    "message": "„Spam“-Kanäle ignorieren"
+  },
+  "mockup.v2.antispam.spamChannelsHint": {
+    "message": "Ein Kanal, dessen Name „spam“ enthält, wird vom Anti-Spam ignoriert."
+  },
+  "mockup.v2.antispam.listsOnly": {
+    "message": "Achtung: Nur die gewählten Rollen und Mitglieder sind ausgenommen, niemand ist es mehr aufgrund seiner Berechtigungen."
+  },
+  "mockup.v2.antispam.messagesTitle": {
+    "message": "Nachrichten-Antispam"
+  },
+  "mockup.v2.antispam.messagesDesc": {
+    "message": "Erkennt Spam (Flood, Duplikate, Links, Erwähnungen, Selfbots …) und sanktioniert den Absender. Jede Spam-Art hat ihre eigene Sanktion."
+  },
+  "mockup.v2.antispam.durationHint2": {
+    "message": "Dauer der Sanktionen, die eine haben (Mute, Timeout, Jail), wenn der Auslöser keine eigene hat."
+  },
+  "mockup.v2.sanctions.cleanup": {
+    "message": "Aufräumen beim sanktionierten Mitglied"
+  },
+  "mockup.v2.sanctions.cleanupMessages": {
+    "message": "Beim Bann gelöschte Nachrichten"
+  },
+  "mockup.v2.sanctions.banDeleteNone": {
+    "message": "Keine Löschung"
+  },
+  "mockup.v2.sanctions.cleanupInvites": {
+    "message": "Gelöschte Einladungen"
+  },
+  "mockup.v2.sanctions.cleanupInvitesValue": {
+    "message": "Bann, Kick"
+  },
+  "mockup.v2.cleanup.banDelete": {
+    "message": "Nachrichtenlöschung beim Bann"
+  },
+  "mockup.v2.cleanup.banDeleteHint": {
+    "message": "Gilt für jeden Bann durch einen Moderator ohne angegebene Dauer: `/ban`, `?ban`, `/tempban`, Rechtsklick, `/modview`, Meldungen und verknüpfte Konten. Automatische Sanktionen behalten ihre eigene."
+  },
+  "mockup.v2.cleanup.6h": {
+    "message": "6 Stunden"
+  },
+  "mockup.v2.cleanup.12h": {
+    "message": "12 Stunden"
+  },
+  "mockup.v2.cleanup.3d": {
+    "message": "3 Tage"
+  },
+  "mockup.v2.cleanup.7d": {
+    "message": "7 Tage"
+  },
+  "mockup.v2.cleanup.invites": {
+    "message": "Einladungen des sanktionierten Mitglieds löschen"
+  },
+  "mockup.v2.cleanup.invitesHint": {
+    "message": "Nach jeder angehakten Sanktion, sobald sie angewendet wurde, löscht RaidProtect die vom Mitglied erstellten Einladungen. Banns und Kicks direkt über Discord zählen ebenfalls. Die Option `delete-invites` der Befehle und das Kontrollkästchen im Fenster Sanktionieren (Rechtsklick auf ein Mitglied) haben Vorrang vor dieser Einstellung."
+  },
+  "mockup.v2.hierarchy.short": {
+    "message": "Die Rollen, die RaidProtect weder vergeben noch entfernen noch sanktionieren kann."
+  },
+  "mockup.v2.hierarchy.open": {
+    "message": "Prüfen"
   }
 }

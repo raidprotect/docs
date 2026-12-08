@@ -70,7 +70,7 @@ Discord の[コミュニティモード](./guides/community.md)が必要なの�
 
 設定は 5 つのタブに整理されています。
 
-- **全般**：[言語](./language.md)、[メッセージコマンド](./guides/prefix.md)、[権限](./guides/prefix.md#permissions)、サーバーのタイムゾーン。
+- **全般**：[言語](./language.md)、[メッセージコマンド](./guides/prefix.md)、[権限](./guides/prefix.md#permissions)、サーバーのタイムゾーン、[ロール階層](#hierarchy)。
 - **参加**：[オート RaidMode](./features/raid-mode.md)、[キャプチャ](./features/captcha.md)、[アカウントの最低作成日数](./features/onboarding.md#minage)、[自動ロール](./features/onboarding.md#autorole)、[ようこそメッセージ](./features/onboarding.md#welcome-message)。
 - **保護**：[DISCON](./features/discon.md)、[スパム対策](./features/anti-spam.mdx)、[Automod](./features/automod.md)（[画像フィルター](./features/scam-images.md)、[他のサーバー](./features/automod.md#servers)、[ファイルの拡張子](./features/automod.md#files)）、[ハニーポット](./features/honeypot.md)、[予防スローモード](./features/slowmode.md)、[Authentification Manager](./features/authentication-manager.mdx)、[DM の遮断](./features/dm-lock.mdx)。
 - **モデレーション**：[処罰](./features/sanctions.mdx)、[複数アカウント](./features/alt-accounts.md)\*、ログ、[通報](./features/reports.md)、[透明性](./features/transparency.md)。
@@ -101,6 +101,27 @@ RaidProtect に**チャンネルの管理**または**ロールの管理**の権
 3. UTC オフセットを選ぶか、`Europe/Paris` のようなタイムゾーン識別子を入力すると、夏時間が自動で処理されます。
 
 設定しない場合、サーバーは UTC になります。
+
+### 🪜 ロール階層 {#hierarchy}
+
+Discord では、ボットは自身の最上位ロールより下にあるロールしか管理できません。RaidProtect より上にあるロールは、付与も削除もできず、そのロールを持つメンバーを処罰することもできません。「**ロール階層**」画面で状況を確認できます。
+
+1. `/settings` コマンドを実行します。
+2. 「**全般**」タブで、「**ロール階層**」の横にある「**確認**」をクリックします。
+
+<Settings start="hierarchy" />
+
+画面には RaidProtect の最上位ロールの位置が表示され、続いて次の項目が表示されます。
+
+- **機能しない設定**：RaidProtect が付与または削除する必要があるのに RaidProtect より上にあるロール（Jail ロールや自動ロールなど）と、それを使っている設定。
+- **RaidProtect より上のロール**：それぞれのメンバー数とともに表示されます。RaidProtect はこれらのメンバーを処罰できません。
+- **連携サービスが管理するロール**：ボット、ブースト、サブスクリプションのロールです。手動で付与されることはなく、RaidProtect より上にあると、そのロールを持つメンバーを処罰できなくなるだけです。
+
+修正するには、サーバー設定 > ロール を開き、RaidProtect のロールを管理が必要なロールより上にドラッグしてから、「**再確認**」をクリックします。「**RaidProtect のロールを上げるには**」でこの手順を確認できます。
+
+:::info
+サーバーの所有者でない限り、ロールは自分の最上位ロールより下にしか移動できません。
+:::
 
 ### 🔄 設定をリセットする {#reset}
 
