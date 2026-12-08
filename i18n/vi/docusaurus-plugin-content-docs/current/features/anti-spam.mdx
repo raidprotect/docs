@@ -28,7 +28,12 @@ Chống spam **bị tắt theo mặc định**. Nó được bật trong lúc ch
 
 ## 🛡️ Cấu hình chống spam {#config}
 
-Chống spam nằm trong thẻ “**Bảo vệ**” của `/settings`. Màn hình của nó gom công tắc, các hình phạt, mẫu có sẵn, các trường hợp miễn trừ và phần mô phỏng.
+Chống spam nằm trong thẻ “**Bảo vệ**” của `/settings`. Màn hình của nó là một menu, với một mục cho mỗi loại spam:
+
+- “**Tin nhắn**”: spam trong các kênh (flood, trùng lặp, liên kết, nhắc đến, selfbot…). Màn hình của mục này gom công tắc, các hình phạt, mẫu có sẵn, thời lượng mặc định, tin nhắn công khai về hình phạt và phần mô phỏng.
+- “**Lượt vào**”: lượng lớn thành viên vào cùng lúc do [Auto RaidMode](./raid-mode.md) xử lý, và nút của mục này sẽ mở nó.
+
+Bên dưới các mục, “**Bỏ qua**” gom các kênh, vai trò và thành viên mà không chống spam nào trong menu giám sát.
 
 <Settings start="antispam" />
 
@@ -37,7 +42,8 @@ Chống spam nằm trong thẻ “**Bảo vệ**” của `/settings`. Màn hìn
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Bảo vệ**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Nhấp vào “**Bật**” (hoặc “**Tắt**”) ở phía trên bên phải màn hình.
+4. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**”.
+5. Nhấp vào “**Bật**” (hoặc “**Tắt**”) ở phía trên bên phải màn hình.
 
 ### Chọn một mẫu có sẵn {#presets}
 
@@ -46,15 +52,18 @@ Cách đơn giản nhất để chỉnh chống spam là chọn một **mẫu c�
 | Mẫu có sẵn | Quá mức | Spam | Tự động | Spam nhiều kênh |
 |---|---|---|---|---|
 | **Nhẹ** | Cảnh cáo | Timeout | Jail | Timeout |
-| **Tiêu chuẩn** *(mặc định)* | Timeout | Softban | Cấm | Jail |
+| **Tiêu chuẩn** *(mặc định)* | Timeout | Timeout | Jail | Jail |
 | **Nghiêm ngặt** *(không khuyến nghị)* | Softban | Cấm | Cấm | Cấm |
 
 Mẫu **Nhẹ** không bao giờ đuổi hay cấm: tối đa chỉ là một timeout hoặc jail.
 
+Theo mặc định, RaidProtect giữ thành viên lại mà không đuổi họ đi: một trường hợp dương tính giả không khiến họ mất chỗ trên máy chủ. Một Jail chưa có vai trò được cấu hình sẽ trở thành Timeout. Máy chủ đã chọn hình phạt riêng thì giữ nguyên, và các máy chủ đang dùng Nghiêm ngặt giữ việc cấm các tài khoản tự động.
+
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Bảo vệ**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Chọn một mẫu trong bộ chọn “**Chọn một mẫu có sẵn**”.
+4. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**”.
+5. Chọn một mẫu trong bộ chọn “**Chọn một mẫu có sẵn**”.
 
 Bộ chọn hiển thị “**Tùy chỉnh**” khi các thiết lập của bạn không khớp với mẫu nào. Trong trường hợp đó, áp dụng một mẫu sẽ ghi đè các thiết lập của bạn: chúng tôi yêu cầu bạn xác nhận bằng cách đánh dấu “**Tôi đã hiểu, áp dụng mẫu**”. Các thời lượng riêng của một số trình kích hoạt khi đó sẽ trở về [thời lượng mặc định](#duration).
 
@@ -67,25 +76,26 @@ Bạn có thể loại một số kênh, vai trò hoặc thành viên khỏi vi�
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Bảo vệ**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Chọn các trường hợp miễn trừ trong các bộ chọn “**Kênh được bỏ qua**”, “**Vai trò được bỏ qua**” và “**Thành viên được bỏ qua**” (tối đa 25 cho mỗi bộ chọn).
+4. Bên dưới “**Bỏ qua**”, chọn các trường hợp miễn trừ trong các bộ chọn “**Kênh được bỏ qua**”, “**Vai trò được bỏ qua**” và “**Thành viên được bỏ qua**” (tối đa 25 cho mỗi bộ chọn).
 
 Bộ chọn kênh chấp nhận cả **danh mục** (khi đó tất cả kênh của chúng đều được bỏ qua), cũng như kênh thoại, kênh sân khấu và diễn đàn. Các luồng theo kênh cha của chúng.
 
 :::info Ai được bỏ qua tự động?
-- Các kênh có tên chứa “**spam**” (với một luồng, tên của kênh cha mới được tính). Một công tắc “**Bỏ qua các kênh « spam »**”, trong màn hình chống spam, cho phép giám sát cả các kênh này.
+- Các kênh có tên chứa “**spam**” (với một luồng, tên của kênh cha mới được tính). Công tắc “**Bỏ qua các kênh « spam »**”, bên dưới “**Bỏ qua**”, cho phép giám sát cả các kênh này.
 - Các thành viên mà RaidProtect không thể kiểm duyệt (vai trò cao hơn vai trò của nó).
-- **Đội ngũ** (quyền `Quản trị viên`, `Quản lý máy chủ` hoặc `Quản lý tin nhắn`), **chừng nào chưa có vai trò hay thành viên nào bị bỏ qua**. Ngay khi bạn thêm một vai trò hoặc thành viên vào danh sách, chỉ danh sách đó được tính: các thành viên đội ngũ không có trong đó khi đó có thể bị xử phạt.
+- **Đội ngũ** (quyền `Quản trị viên`, `Quản lý máy chủ` hoặc `Quản lý tin nhắn`), **chừng nào chưa có vai trò hay thành viên nào bị bỏ qua**. Ngay khi bạn thêm một vai trò hoặc thành viên vào danh sách, chỉ danh sách đó được tính: các thành viên đội ngũ không có trong đó khi đó có thể bị xử phạt. Một dòng bên dưới các bộ chọn cho biết trường hợp nào đang được áp dụng.
 :::
 
 ### Cấu hình hình phạt theo trình kích hoạt {#triggers}
 
-Chi tiết các hình phạt được mở từ màn hình chống spam.
+Chi tiết các hình phạt được mở từ màn hình “**Tin nhắn**”.
 
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Bảo vệ**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Nhấp vào “**Xem chi tiết**” ở bên phải “**Hình phạt**”.
-5. Nhấp vào “**Chỉnh sửa**” bên cạnh nhóm cần chỉnh, rồi chọn “**Hình phạt**” và, nếu cần, “**Thời lượng**”.
+4. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**”.
+5. Nhấp vào “**Xem chi tiết**” ở bên phải “**Hình phạt**”.
+6. Nhấp vào “**Chỉnh sửa**” bên cạnh nhóm cần chỉnh, rồi chọn “**Hình phạt**” và, nếu cần, “**Thời lượng**”.
 
 <Settings start="antispamSanctions" />
 
@@ -96,12 +106,12 @@ Mỗi nhóm gom các trình kích hoạt cùng bản chất. Dưới đây là c
 | **Quá mức** | Spam | Quá nhiều tin nhắn trong thời gian ngắn. Emoji, sticker và các tin nhắn vô nghĩa (ký tự lặp lại, từ lặp vòng) cũng được tính. | Timeout |
 | **Quá mức** | Flood (tràn màn hình) | Tin nhắn làm đầy màn hình: văn bản dài, hình ảnh, bản xem trước liên kết, sticker | Timeout |
 | **Quá mức** | Spam tệp đính kèm | Gửi hàng loạt tệp hoặc hình ảnh | Timeout |
-| **Spam** | Spam trùng lặp | Tin nhắn sao chép dán hoặc gần như giống hệt | Softban |
-| **Spam** | Spam liên kết | Gửi hàng loạt liên kết (một lời mời Discord được tính là một liên kết, kể cả khi không có `https://`; các liên kết Discord khác và GIF không được tính) | Softban |
-| **Spam** | Spam nhắc đến | Nhắc đến hàng loạt | Softban |
-| **Tự động** | Spam bằng selfbot | Dùng [selfbot](/vi/learn/self-bot) để spam | Cấm |
-| **Tự động** | Spam lệnh bên ngoài | Dùng [lệnh bên ngoài](/vi/learn/server-raidable) để spam | Cấm |
-| **Tự động** | Spam tin nhắn bị chặn (AutoMod) | Các tin nhắn lặp lại bị [AutoMod của Discord](#automod) chặn | Cấm |
+| **Spam** | Spam trùng lặp | Tin nhắn sao chép dán hoặc gần như giống hệt | Timeout |
+| **Spam** | Spam liên kết | Gửi hàng loạt liên kết (một lời mời Discord được tính là một liên kết, kể cả khi không có `https://`; nhiều phần của cùng một trang chỉ được tính một lần; các liên kết Discord khác và GIF không được tính) | Timeout |
+| **Spam** | Spam nhắc đến | Nhắc đến hàng loạt | Timeout |
+| **Tự động** | Spam bằng selfbot | Dùng [selfbot](/vi/learn/self-bot) để spam | Jail |
+| **Tự động** | Spam lệnh bên ngoài | Dùng [lệnh bên ngoài](/vi/learn/server-raidable) để spam | Jail |
+| **Tự động** | Spam tin nhắn bị chặn (AutoMod) | Các tin nhắn lặp lại bị [AutoMod của Discord](#automod) chặn | Jail |
 | *(riêng)* | Spam nhiều kênh | Cùng một tin nhắn được đăng trong nhiều kênh trong thời gian ngắn | Jail |
 
 :::info Spam nhiều kênh
@@ -132,8 +142,9 @@ Nếu bạn muốn một hình phạt khác cho riêng một trình kích hoạt
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Bảo vệ**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Nhấp vào “**Xem chi tiết**”, rồi vào “**Chế độ nâng cao**”.
-5. Chọn một hoặc nhiều trình kích hoạt trong “**Chọn các trình kích hoạt cần chỉnh sửa**”, rồi chỉnh hình phạt và thời lượng của chúng.
+4. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**”.
+5. Nhấp vào “**Xem chi tiết**”, rồi vào “**Chế độ nâng cao**”.
+6. Chọn một hoặc nhiều trình kích hoạt trong “**Chọn các trình kích hoạt cần chỉnh sửa**”, rồi chỉnh hình phạt và thời lượng của chúng.
 
 <SettingsModal name="antispamFamily" />
 
@@ -148,7 +159,7 @@ Các hình phạt có thời lượng (mute, timeout, jail) dùng **thời lư�
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Bảo vệ**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Nhấp vào “**Xem chi tiết**”.
+4. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**”.
 5. Chọn một thời lượng trong bộ chọn “**Thời lượng mặc định**” (Vĩnh viễn, 5 phút, 1 giờ hoặc 1 ngày), hoặc “**Giá trị tùy chỉnh**” để nhập thời lượng của riêng bạn (ví dụ `30m`, `2h`, `7d`).
 
 **Thời lượng riêng cho một nhóm hoặc một trình kích hoạt:** trong cửa sổ mở bởi “**Chỉnh sửa**” (hoặc bởi chế độ nâng cao), chọn một “**Thời lượng**”, hoặc nhập một “**Thời lượng tùy chỉnh**”. Tùy chọn “**Mặc định (thời lượng chung)**” quay về thời lượng mặc định.
@@ -167,7 +178,7 @@ Theo mặc định, mỗi hình phạt của chống spam được thông báo b
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Bảo vệ**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Nhấp vào “**Xem chi tiết**”.
+4. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**”.
 5. Nhấp vào “**Tắt**” bên cạnh “**Tin nhắn công khai về hình phạt**”.
 
 :::info
@@ -181,8 +192,9 @@ Một thành viên đã spam mà không bị xử phạt, hoặc ngược lại 
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Bảo vệ**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Nhấp vào “**Mô phỏng**”.
-5. Chọn “**Thành viên cần thử**”, “**Kênh cần thử**” và “**Loại spam**”.
+4. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**”.
+5. Nhấp vào “**Mô phỏng**”.
+6. Chọn “**Thành viên cần thử**”, “**Kênh cần thử**” và “**Loại spam**”.
 
 <SettingsModal name="antispamSimulate" />
 

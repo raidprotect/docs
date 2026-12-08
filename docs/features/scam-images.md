@@ -16,7 +16,7 @@ ScamLens est **activé par défaut dès que RaidProtect arrive sur votre serveur
 
 ## ❓ Comment ça marche ? {#working}
 
-ScamLens compare chaque image postée aux arnaques connues. Rien n'est lu du texte des messages.
+ScamLens compare chaque image postée aux arnaques connues, y compris les images ajoutées à un message en le modifiant : elles sont analysées comme celles d'un nouveau message. Rien n'est lu du texte des messages.
 
 Selon la correspondance trouvée :
 
@@ -76,6 +76,10 @@ Les images d'une liste sont supprimées dès qu'elles réapparaissent sur votre 
 ### Sanction d'une liste {#list-sanction}
 
 Chaque liste a son propre écran. Cliquez sur “**Régler**” à côté de la liste, puis choisissez “**Sanction de cette liste**” et, si besoin, sa durée. “**Comme le filtre**” (par défaut) garde la sanction du filtre Images.
+
+### Supprimer une liste {#delete-list}
+
+Sur l'écran de la liste, “**Supprimer la liste**” l'efface après confirmation : ses images de référence ne sont plus détectées et sa sanction propre disparaît. Les sanctions déjà posées restent. C'est définitif. Une liste créée en Premium se supprime même une fois l'abonnement terminé.
 
 ### Salon de vérification {#review}
 

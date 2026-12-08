@@ -36,8 +36,6 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
    - 确认 `@未验证` 角色**拥有**“查看频道”和“查看历史消息”的权限。
    - `@未验证` **不应**能发送消息：验证通过“**验证**”按钮进行。
 
-{/* ![频道权限检查截图](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-verification-channel-permissions.webp) : montre « Envoyer des messages » autorisé, vrai seulement en mode Challenge */}
-
 ## 3️⃣ 检查欢迎分类 {#default-category}
 
 如果您更想手动修复：

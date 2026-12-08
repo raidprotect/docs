@@ -6,7 +6,7 @@ description: "RaidProtect logs track everything that happens on your Discord ser
 **Server logs** keep track of what happens on your server: who created a channel, changed a role, deleted a message or disconnected a member from a voice channel. Each log starts with its author ("@mod created the channel #general.") and shows the before and after of a change.
 
 :::info Experiment: Logging Update
-Server logs are part of the **Logging Update**, planned for version 3.8.0. Until its release, they are an experiment, in public beta for [Premium](/en/premium) servers.
+Server logs are part of the **Logging Update**. Until its release, they are an experiment, in public beta for [Premium](/en/premium) servers.
 :::
 
 ## ⚙️ Configure the logs {#config}
@@ -29,7 +29,7 @@ The "**General**", "**Moderation**" and "**Captcha**" channels of the [moderatio
 
 | Family | What is recorded |
 | --- | --- |
-| **Channels and roles** | Categories, channels, voice channels and threads created, edited or deleted, permissions included. Roles (and their new order) and webhooks. |
+| **Channels and roles** | Categories, channels, voice channels and threads created, edited, deleted, joined, left or from which a member is removed, permissions included. Roles (and their new order) and webhooks. |
 | **Server** | Bots added or removed with their role, integrations, Discord AutoMod rules (with the words and phrases added or removed) and scheduled events. Members interested in an event are reserved for [Premium](/en/premium). |
 | **Members** | Arrivals (with the account age) and departures (with the join date and roles), invites created or deleted, rules accepted, roles added or removed, nicknames, server avatars, inactive members pruned and boosts. |
 | **Messages** | Deleted messages, with who deleted them, edited messages, bulk deletions, pinned or unpinned messages. |
@@ -38,7 +38,7 @@ The "**General**", "**Moderation**" and "**Captcha**" channels of the [moderatio
 
 An edited message shows the before and after. For a long message, only the changed lines are displayed.
 
-When the author of an action gave a **reason** (visible in Discord's audit log), it appears in the log. Role-related logs have a "**Role**" button that opens its [`/roleinfo`](./utilities.mdx#roleinfo) profile.
+When the author of an action gave a **reason** (visible in Discord's audit log), it appears in the log. Role-related logs have a "**Role**" button that opens its [`/roleinfo`](./utilities.mdx#roleinfo) card, those related to a channel or a thread have a "**Channel**" button to [`/channel info`](./utilities.mdx#channel-info), and those related to an emoji have an "**Emoji**" button to [`/emojis info`](./utilities.mdx#emojis-info).
 
 Messages deleted by RaidProtect itself (anti-spam, HoneyPot, anti-scam, `/clear`) stay in the logs of the module concerned, without duplicates.
 
@@ -54,8 +54,12 @@ Choose the format in "**Log format**", on the same screen.
 
 A server that loses Premium goes back to the Default format. Its choice is kept for when it returns.
 
+## 🔘 Log buttons {#buttons}
+
+Depending on the log type, buttons are attached: "**View channel**", "**View message**", "**View event**", "**View emoji**" (links), and "**Member info**". "**Member info**" opens the member's moderation sheet ([`/modview`](./moderation.mdx)) in a window that reuses its texts; the "**Send me the full sheet, with its actions**" checkbox, at the bottom of the window, sends the whole sheet back in the chat, with its buttons. You need access to the `/modview` command.
+
 ## 💾 Messages in memory {#cache}
 
-To recover the content of a deleted message, RaidProtect keeps recent messages in memory: **15 minutes** in the free version, **6 hours** with [Premium](/en/premium). Beyond that, the log indicates that the content was not kept.
+To recover the content of a deleted message, RaidProtect keeps recent messages in memory: **30 minutes** in the free version, **24 hours** with [Premium](/en/premium). Beyond that, the log indicates that the content was not kept. The same window applies to `/snipe` and to the snipe part of `/modview`: with the Logging Update, they show the messages of this window instead of one hour.
 
 With Premium, attachments of deleted messages are also copied into the log (10 MB per file, 100 MB per server, the oldest are replaced first).

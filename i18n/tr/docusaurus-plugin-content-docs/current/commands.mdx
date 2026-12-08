@@ -37,15 +37,15 @@ Tüm RaidProtect komutları, kategoriye göre gruplandırılmıştır. Ayrıntı
 
 | Komut | Prototip | Açıklama |
 |---|---|---|
-| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--silent] [reason]` | Bir kullanıcıyı kalıcı olarak veya belirtilen süre için yasaklar. |
-| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--silent] [reason]` | Bir kullanıcıyı belirli bir süre için yasaklar. |
-| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=duration] [--silent] [reason]` | Mesajlarını silmek için bir üyeyi yasaklayıp yasağını kaldırır. |
+| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Bir kullanıcıyı kalıcı olarak veya belirtilen süre için yasaklar. |
+| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Bir kullanıcıyı belirli bir süre için yasaklar. |
+| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Mesajlarını silmek için bir üyeyi yasaklayıp yasağını kaldırır. |
 | [`/unban`](./features/moderation.mdx#unban) | `/unban (@user) [--silent] [reason]` | Bir yasağı kaldırır. |
-| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--silent] [reason]` | Bir üyeyi sunucudan atar. |
+| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--delete-invites] [--silent] [reason]` | Bir üyeyi sunucudan atar. |
 | [`/mute`](./features/moderation.mdx#timeout) | `/mute (@member) (duration) [--force-timeout] [--silent] [reason]` | Bir üyeyi susturur (Mute rolü veya Discord timeout'u). |
 | [`/unmute`](./features/moderation.mdx#untimeout) | `/unmute (@member) [--silent] [reason]` | Bir üyenin mute / timeout'unu kaldırır. |
-| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--silent] [reason]` | Bir üyeyi Jail rolü aracılığıyla hapseder. |
-| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--silent] [reason]` | Bir üyeyi belirli bir süre için hapseder. |
+| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--delete-invites] [--silent] [reason]` | Bir üyeyi Jail rolü aracılığıyla hapseder. |
+| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]` | Bir üyeyi belirli bir süre için hapseder. |
 | [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@member) [--silent] [reason]` | Bir üyeyi Jail'den çıkarır. |
 | [`/warn`](./features/moderation.mdx#warn) | `/warn (@member) [--silent] [reason]` | Bir üyeyi DM ile resmen uyarır. |
 
@@ -54,7 +54,7 @@ Tüm RaidProtect komutları, kategoriye göre gruplandırılmıştır. Ayrıntı
 | Komut | Prototip | Açıklama |
 |---|---|---|
 | [`/clear`](./features/moderation.mdx#clear) | `/clear (sayı) [@user]` | Bir kanalda 2 ila 100 mesajı siler. |
-| [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | Kanalda veya bir kullanıcıdan silinen son mesajı getirir (1 saat, mesaj önbelleğinin etkin olmasını gerektirir). |
+| [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | Kanalda veya bir kullanıcıdan silinen son mesajı getirir (1 saat, mesaj önbelleğinin etkin olmasını gerektirir; [Logging Update](./features/logs.md#cache) ile ücretsiz sürümde 30 dk, Premium'da 24 saat). |
 | [`/modview`](./features/moderation.mdx#modview) | `/modview (@user)` | Bir üyenin merkezi moderasyon görünümünü açar (yaptırımlar, not, snipe). |
 | [`/note`](./features/moderation.mdx#note) | `/note (@user)` | Bir üyenin dahili moderasyon notunu ekler veya düzenler. |
 | [`/nick`](./features/moderation.mdx#nick) | `/nick (@member) [takma]` | Bir üyenin sunucudaki takma adını değiştirir (sıfırlamak için boş bırakın). |
@@ -77,7 +77,7 @@ Tüm RaidProtect komutları, kategoriye göre gruplandırılmıştır. Ayrıntı
 | [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | Mevcut bir yaptırımın sebebini veya süresini değiştirir. |
 | [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | Bir yaptırımı geçmişten siler. |
 | [`/yaptirimlarim`](./features/utilities.mdx#my-sanctions) | `/yaptirimlarim` | Bir üyenin kendi yaptırımlarını görüntülemesini sağlar. |
-| [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | Aynı kişiye ait hesapları, yaptırımlarını paylaşmaları için bağlar (3.7.0 yeniliği, beta olarak kullanılabilir). |
+| [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | Aynı kişiye ait hesapları, yaptırımlarını paylaşmaları için bağlar (Identity Update, deneme aşamasında, beta olarak kullanılabilir). |
 
 ## Anti-raid {#antiraid}
 
@@ -113,6 +113,11 @@ Tüm RaidProtect komutları, kategoriye göre gruplandırılmıştır. Ayrıntı
 | [`/serverinfo`](./features/utilities.mdx#serverinfo) | `/serverinfo` | Sunucunun bilgilerini gösterir. |
 | [`/discord-sanctions`](./features/utilities.mdx#discord-sanctions) | `/discord-sanctions [@user]` | Bir kullanıcının Discord yaptırımlarını (DSA) veya kullanıcı belirtilmezse genel istatistikleri gösterir. |
 | [`/inviteinfo`](./features/utilities.mdx#inviteinfo) | `/inviteinfo (invite)` | Bir Discord davetinin bilgilerini gösterir (kod veya bağlantı). |
+| [`/invites`](./features/invites.md) | `/invites` | Sunucunun davet istatistiklerini 1.000 sınırına göre gösterir ve gelişmiş davetler oluşturur. |
+| [`/roleinfo`](./features/utilities.mdx#roleinfo) | `/roleinfo (@&role)` | Bir rolün kartını gösterir: tehlikeli izinler, kanal geçersiz kılmaları, onu kullanan ayarlar. |
+| [`/channel info`](./features/utilities.mdx#channel-info) | `/channel info [#channel]` | Bir kanalın kartını gösterir: erişim, rol geçersiz kılmaları, onu kullanan ayarlar. |
+| [`/emojis info`](./features/utilities.mdx#emojis-info) | `/emojis info (emoji)` | Bir emojinin kartını gösterir: yükleyen, izin verilen roller, sunucudaki kullanım yerleri. |
+| [`/emojis roles`](./features/utilities.mdx#emojis-roles) | `/emojis roles (emoji)` | Bir sunucu emojisini kullanabilecek rolleri seçer. |
 | [`/prune`](./features/utilities.mdx#prune) | `/prune [duration]` | Etkin olmayan üyeleri etkileşimli bir menüyle çıkarır. |
 | [`/channel duplicate`](./features/utilities.mdx#channel-duplicate) | `/channel duplicate (#channel)` | Bir kanalı ayarları ve izinleriyle çoğaltır. |
 | [`/channel clear`](./features/utilities.mdx#channel-clear) | `/channel clear (#channel)` | Bir kanalı silip aynısını yeniden oluşturur. |

@@ -42,7 +42,7 @@ Alla conferma, RaidProtect:
 
 - crea il canale `#raidprotect-logs` se non esiste, visibile agli amministratori e alla persona che ha aggiunto il bot;
 - toglie a `@everyone` i permessi pericolosi (Amministratore, Bannare, Espellere, Gestire il server, i canali, i ruoli, i messaggi, i webhook e i thread, Menzionare @everyone, Escludere temporaneamente);
-- attiva ogni modulo scelto con i suoi valori predefiniti: prefisso `?`, Auto RaidMode a 10 membri in 10 secondi, captcha in modalità Pannello con il canale `#verifica` e il ruolo `@Non verificato`, età minima di 6 ore, anti-spam e segnalazioni attivati, ruolo `@Tag`, chiusura dei MP, canale trappola dell'[HoneyPot](./features/honeypot.md).
+- attiva ogni modulo scelto con i suoi valori predefiniti: prefisso `?`, Auto RaidMode a 10 membri in 10 secondi, captcha con il canale `#verifica` e il ruolo `@Non verificato`, età minima di 6 ore, anti-spam e segnalazioni attivati, ruolo `@Tag`, chiusura dei MP, canale trappola dell'[HoneyPot](./features/honeypot.md).
 
 :::tip Disattivare un modulo
 Deselezionare un modulo in `/setup` non lo disattiva. Per spegnere una funzionalità, passa da [`/settings`](#settings).
@@ -70,15 +70,17 @@ Il comando `/settings` apre la dashboard di RaidProtect. È riservato agli ammin
 
 Le impostazioni sono organizzate in cinque schede:
 
-- **Generale**: [lingua](./language.md), [comandi tramite messaggio](./guides/prefix.md), [permessi](./guides/prefix.md#permissions) e fuso orario del server.
+- **Generale**: [lingua](./language.md), [comandi tramite messaggio](./guides/prefix.md), [permessi](./guides/prefix.md#permissions), fuso orario del server e [gerarchia dei ruoli](#hierarchy).
 - **Arrivi**: [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [età minima dell'account](./features/onboarding.md#minage), [ruoli automatici](./features/onboarding.md#autorole) e [messaggio di benvenuto](./features/onboarding.md#welcome-message).
 - **Protezione**: [DISCON](./features/discon.md), [anti-spam](./features/anti-spam.mdx), [Automod](./features/automod.md) ([filtro immagini](./features/scam-images.md), [altri server](./features/automod.md#servers) ed [estensioni dei file](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [slowmode preventivo](./features/slowmode.md), [Authentification Manager](./features/authentication-manager.mdx) e [chiusura dei MP](./features/dm-lock.mdx).
 - **Moderazione**: [sanzioni](./features/sanctions.mdx), [doppi account](./features/alt-accounts.md)\*, log, [segnalazioni](./features/reports.md) e [trasparenza](./features/transparency.md).
 - **Utilità**: [ruolo del tag](./features/tag-role.md), [blocco canale](./features/channel-lock.md), [ruolo in servizio](./features/moderation.mdx#onduty) e memorizzazione dei messaggi.
 
-\* Novità della versione 3.7.0 (Identity Update), già disponibile in beta.
+\* Fa parte dell'Identity Update, in fase di sperimentazione e già disponibile in beta.
 
 Ogni riga mostra il valore attuale dell'impostazione e un pulsante: “**Configurare**” apre una schermata dedicata, “**Modifica**” apre una finestra di inserimento. Ogni modifica si applica immediatamente.
+
+`/settings` si apre anche se RaidProtect non ha i permessi **Gestire i canali** o **Gestire i ruoli**. Ogni azione che ne ha bisogno (“**Crearne uno per me**”, attivare il captcha o scegliere il suo canale, canale dell'HoneyPot, del jail, delle segnalazioni) rifiuta allora indicando i permessi mancanti. Nella schermata del captcha, il selettore del canale e i pulsanti “**Creare**” e “**Attivare**” sono disattivati finché RaidProtect non ha **Espellere i membri** e **Gestire i ruoli**.
 
 Dopo un aggiornamento, un badge **Nuovo** segnala per due settimane le impostazioni appena arrivate, e anche la loro scheda finché non l'hai aperta.
 
@@ -99,6 +101,27 @@ Il fuso orario serve per tutto ciò che RaidProtect pubblica a un orario fisso, 
 3. Scegli il tuo scostamento UTC, oppure inserisci un identificatore di fuso come `Europe/Rome` perché l'ora legale venga gestita automaticamente.
 
 Senza impostazione, il server è in UTC.
+
+### 🪜 Gerarchia dei ruoli {#hierarchy}
+
+Discord permette a un bot di gestire solo i ruoli sotto il suo ruolo più alto. Un ruolo sopra RaidProtect, il bot non può assegnarlo né rimuoverlo, né sanzionare un membro che lo ha. La schermata “**Gerarchia**” fa il punto:
+
+1. Esegui il comando `/settings`.
+2. Nella scheda “**Generale**”, clicca su “**Verifica**” accanto a “**Gerarchia**”.
+
+<Settings start="hierarchy" />
+
+La schermata indica la posizione del ruolo più alto di RaidProtect, poi:
+
+- **Impostazioni che non possono funzionare**: i ruoli sopra RaidProtect che però deve assegnare o rimuovere, come il ruolo jail o un ruolo automatico, con l'impostazione che li usa.
+- **Ruoli sopra RaidProtect**: ognuno con il suo numero di membri. RaidProtect non può sanzionare questi membri.
+- **Ruoli gestiti da un'integrazione**: quelli di un bot, dei boost o di un abbonamento. Nessuno li assegna a mano; se sono sopra RaidProtect, gli impediscono solo di sanzionare i membri che li hanno.
+
+Per correggere, apri Impostazioni del server > Ruoli, trascina il ruolo di RaidProtect sopra i ruoli che deve gestire, poi clicca su “**Ricontrolla**”. “**Come spostare RaidProtect più in alto**” ricorda questi passaggi.
+
+:::info
+Puoi spostare un ruolo solo sotto il tuo ruolo più alto, a meno che tu non sia il proprietario del server.
+:::
 
 ### 🔄 Reimpostare un'impostazione {#reset}
 

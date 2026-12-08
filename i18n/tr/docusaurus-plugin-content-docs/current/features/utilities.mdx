@@ -140,7 +140,7 @@ Bir sunucu daveti için özellikle şunları gösteririz:
 - **Bir etkinlik profili**: yoğun ve sakin saatler, düzenlilik.
 - Bir “**Sunucuya katıl**” düğmesi.
 
-Arkadaş, özel grup, etkinlik ve canlı yayın davetleri de tanınır.
+Arkadaş, özel grup, etkinlik ve canlı yayın davetleri de tanınır. Kendi sunucunuzun davetleri için [`/invites`](./invites.md) sayfasına bakın.
 
 :::info
 Bir sunucuda yanıt geçicidir ve komut varsayılan olarak “**Mesajları Yönet**” iznini gerektirir. RaidProtect'i Discord hesabınıza eklerseniz `/inviteinfo` komutunu DM'de ve özel gruplarda da kullanabilirsiniz: yanıt bu durumda konuşmada görünür. `inviteinfo` komutu [ön ekle kullanılabilir](../guides/prefix.md) (takma ad `ii`).
@@ -159,7 +159,7 @@ Yanıt, süreleri, paylaşımı ve haklarınızı ayrıntılandıran gizlilik po
 
 ## 🗂️ Mesaj önbelleği {#message-cache}
 
-Önbellek, **kanal başına bir saatlik mesajı bellekte** tutar, asla veritabanına yazılmaz. [`/snipe`](./moderation.mdx#snipe) komutunu ve `/modview`'in snipe bölümünü besler. Onsuz bu komutlar silinmiş hiçbir mesaj bulamaz.
+Önbellek, **kanal başına bir saatlik mesajı bellekte** tutar, asla veritabanına yazılmaz. [`/snipe`](./moderation.mdx#snipe) komutunu ve `/modview`'in snipe bölümünü besler. Onsuz bu komutlar silinmiş hiçbir mesaj bulamaz. [Logging Update](./logs.md#cache) ile pencere, bir saat yerine ücretsiz sürümde **30 dakika**, [Premium](/tr/premium)'da **24 saat**tir.
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Araçlar**” sekmesini açın.
@@ -258,17 +258,20 @@ Hedef sunucunun bir üyesiyse ek bilgiler şunları içerir:
     - `MANAGE_SERVER_EXPRESSIONS`
 
   </TabItem>
-  <TabItem value="admin" label="Yönetici">
+  <TabItem value="supervisor" label="Denetçi">
 
-    **Yönetici** kategorisi **iki olası durumda** gösterilir:
+    **Denetçi** kategorisi, üye `ADMINISTRATOR` iznine sahip olmadan **aşağıdaki üç izne aynı anda** sahipse gösterilir:
 
-    1️⃣ Şu izne sahiptir:
-    - `ADMINISTRATOR`
-
-    2️⃣ **Aşağıdaki üç izne aynı anda** sahiptir:
     - `MANAGE_GUILD`
     - `MANAGE_ROLES`
     - `MANAGE_CHANNELS`
+
+  </TabItem>
+  <TabItem value="admin" label="Yönetici">
+
+    **Yönetici** kategorisi, üye şu izne sahipse gösterilir:
+
+    - `ADMINISTRATOR`
 
   </TabItem>
   <TabItem value="owner" label="Sahip">
@@ -296,26 +299,86 @@ Hedef sunucunun bir üyesiyse ek bilgiler şunları içerir:
 
 ## 🎨 Bir rolün bilgileri {#roleinfo}
 
-:::info Deneme: Logging Update
-`/roleinfo`, 3.8.0 sürümü için planlanan **Logging Update**'in parçasıdır. Çıkışına kadar komut deneme aşamasındadır; [Premium](/tr/premium) sunucular için herkese açık beta olarak sunulur.
-:::
-
-`/roleinfo` komutu, sunucudaki bir rolün kartını görüntüler.
+`/roleinfo` komutu, sunucudaki bir rolün kartını görüntüler; buna rolün kanal geçersiz kılmalarında aldığı, Discord'un rol listesinin hiçbir zaman göstermediği tehlikeli izinler de dahildir.
 
 Şu komutu kullanın: ```/roleinfo [role]```
 
-- **Ad**, etiket ve kimlik
-- **Renk** veya gradyan, **simge** veya emoji
-- **Oluşturulma tarihi** ve rol listesindeki **konumu**
-- **Ayrı gösteriliyor** ve **etiketlenebilir**
-- **Kaynak**: bir botun, bir entegrasyonun, takviyelerin, bir aboneliğin rolü veya bağlantılı rol
-- **Üye sayısı** (`@everyone` için sunucunun tüm üyeleri)
-- **Hassas izinler**: herkes için evet veya hayır, ayrıntı yalnızca moderatörler için
+Yanıt geçicidir: yalnızca siz görürsünüz. Komutu herkes kullanabilir, ancak kartın bir kısmı moderatörlere ayrılmıştır (sunucu sahibi veya **Yönetici** iznine, bir yönetim iznine ya da bir moderasyon iznine sahip bir üye).
 
-Bir role bağlı [sunucu logları](./logs.md) (oluşturulan veya düzenlenen rol, bir üyeye eklenen veya kaldırılan rol), bu kartı açan bir “**Rol**” düğmesine sahiptir.
+**Herkes için:**
+
+- **Ad**, etiket ve kimlik, **simge** veya emoji
+- **Oluşturulma tarihi** ve **üye sayısı** (üye listesi asla gösterilmez)
+- **Renk** veya gradyan
+- Rol listesindeki **konumu**, “RaidProtect'in üstünde” veya “RaidProtect'in altında” ibaresiyle
+- **Kaynak**: bir botun, bir entegrasyonun, takviyelerin, bir aboneliğin rolü veya bağlantılı rol
+- **Ayrı gösterilir** ve **Etiketlenebilir**, yalnızca durum buysa
+- **Tehlikeli izinler**: sayıları ve rolün bir geçersiz kılmaya sahip olduğu kanal sayısı
+
+**Moderatörler için ayrıca:**
+
+- Kartın üstündeki **uyarılar**: **bozuk bir ayar** (rol bir RaidProtect modülünde kullanılıyor ama RaidProtect'in rolünün üstünde yer alıyor, bu yüzden RaidProtect onu ne verebilir ne de alabilir), **RaidProtect'in üstünde** bir rol (RaidProtect bu role sahip bir üyeye yaptırım uygulayamaz), **herkesin etiketleyebildiği** bir rol.
+- **Tehlikeli izinlerin** ve **diğer izinlerin** ayrıntısı.
+- **Kanal geçersiz kılmaları**: ilk 3 tanesi, tehlikeli bir izin verenler başta olmak üzere, ardından tam listeyi gönderen bir “**N geçersiz kılmanın tümünü gör**” düğmesi.
+- **RaidProtect tarafından kullanılıyor**: rolü kullanan ayarlar (captcha, otomatik roller, bot rolleri, jail, mute, Etiket Rolü, görevde rolü, bildirimlerin güvenilir rolü, yok sayılan roller…), her birine bir bağlantıyla, en fazla 10 satır.
 
 :::info
-`roleinfo` komutu [ön ekle kullanılabilir](../guides/prefix.md) (takma ad `ri`), yalnızca bir sunucuda.
+`roleinfo` komutu [ön ekle kullanılabilir](../guides/prefix.md) (takma ad `ri`), yalnızca bir sunucuda. [Logging Update](./logs.md) ile bir role bağlı logların bu kartı açan bir “**Rol**” düğmesi vardır.
+:::
+
+## 📺 Bir kanalın bilgileri {#channel-info}
+
+`/channel info` komutu bir kanalın kartını görüntüler: kanalı kimlerin görebildiği, her rolün geçersiz kılmaları ve onu kullanan RaidProtect modülleri.
+
+Şu komutu kullanın: ```/channel info [#channel]```
+
+Kanal belirtilmezse kart, komutu kullandığınız kanalın kartıdır. Yanıt geçicidir. Diğer `/channel` komutları gibi varsayılan olarak **Kanalları Yönet** iznini gerektirir ve üye başına dakikada 5 kartla sınırlıdır.
+
+Kart şunları gösterir:
+
+- **Kanalın kimliği**: tür (metin, ses, duyuru, forum, medya, sahne, kategori veya alt başlık), kategori veya üst kanal, oluşturulma tarihi, konu, yavaş mod ve türe göre üye sınırı, bit hızı, bölge, etiketler, mesaj sayısı veya bir alt başlığın arşivlenmesi. Devre dışı bir ayar gösterilmez.
+- **Arşivlenmiş**, **Kilitli**, **Yaş sınırlı** ve **Kategoriyle eşitlenmiş**, yalnızca durum buysa.
+- **Erişim**: tüm üyelere görünür veya özel, ardından rollerin geçersiz kılmaları (tehlikeli izinler kalın), ilk 3 tanesi ve geri kalanı için bir “**N geçersiz kılmanın tümünü gör**” düğmesi. Üye geçersiz kılmaları yalnızca sayılır.
+- **Uyarılar**: RaidProtect kanalı göremeden veya ona yazamadan kullandığında **bozuk bir ayar**, ve **@everyone** kanalda tehlikeli bir izne sahip olduğunda bir uyarı.
+- **RaidProtect tarafından kullanılıyor**: kanalı kullanan ayarlar (captcha, loglar, karşılama, bildirimler, HoneyPot, DISCON…) ve devam eden bir [`/lock`](./channel-lock.md#lock) veya [`/slowmode`](./moderation.mdx#slowmode).
+
+:::info
+Göremediğiniz bir kanal, başka bir sunucunun kanalı ve silinmiş bir kanal aynı yanıtı alır: RaidProtect özel bir kanalın var olduğunu açığa çıkarmaz. Özel alt başlıklar moderatörlere ayrılmıştır. [Logging Update](./logs.md) ile bir kanala veya bir alt başlığa bağlı logların bu kartı açan bir “**Kanal**” düğmesi vardır.
+:::
+
+## 😀 Sunucu emojileri {#emojis}
+
+`/emojis` komutu bir emojinin kartını görüntüler ve onu hangi rollerin kullanabileceğini ayarlar. Discord'un varsayılan izni olan **İfadeleri Yönet** iznini izler; bunu sunucunun Entegrasyonlar bölümünden değiştirebilirsiniz. Yanıtlar geçicidir.
+
+### Bir emojinin kartı {#emojis-info}
+
+Şu komutu kullanın: ```/emojis info (emoji)```
+
+`(emoji)` yerine bir sunucu emojisi (yazarken önerilir), adını, kimliğini yazın ya da doğrudan bir emoji yapıştırın. Kart şunları gösterir:
+
+- Büyük boyutta **emoji**, oluşturulma tarihi ve **onu kimin eklediği** (RaidProtect'in bunu bilmek için **İfadeleri Yönet** iznine ihtiyacı vardır).
+- **Animasyonlu** ve **Bir entegrasyon tarafından yönetiliyor**, yalnızca durum buysa.
+- **Yalnızca bu rollere ayrılmış**: onu kullanabilen roller, en fazla 10 tanesi gösterilir.
+- **Sunucu yuvaları**: kullanılan sabit ve animasyonlu emojiler, toplam yuva sayısı ve boş yuvalar, boost seviyesine göre.
+- Sunucu, emojinin yuvasını sağlayan boost seviyesini kaybettiği için emoji **kullanılamıyor** olduğunda bir uyarı.
+- “**Görseli aç**” ve `/emojis roles` komutunu açan “**Erişimi yönet**” düğmeleri.
+
+Başka bir sunucudan yapıştırılan bir emoji kısaltılmış bir kart, Discord'un varsayılan bir emojisi ise kendine özgü bir kart alır.
+
+### Bir emojinin rolleri {#emojis-roles}
+
+Şu komutu kullanın: ```/emojis roles (emoji)```
+
+Discord, özel bir emojiyi belirli rollere ayırmaya izin verir, ancak bunu yapacak bir arayüz sunmaz. `/emojis roles` ile:
+
+1. “**Kimler kullanabilir**” bölümünde “**Yalnızca bu roller**” veya “**Bu roller hariç herkes**” seçeneğini seçin.
+2. Rolleri seçin.
+3. Seçim değiştiği anda etkinleşen “**Kaydet**” düğmesine tıklayın.
+
+“**Bu roller hariç herkes**” ile RaidProtect erişimi sunucunun diğer tüm rollerine verir: başka bir role de sahip olan üye erişimini korur, hiç rolü olmayan üye ise erişimi kaybeder. Hiçbir rol seçilmezse emojiyi herkes kullanabilir.
+
+:::info
+**İfadeleri Yönet** iznine sizin de, RaidProtect'in de sahip olması gerekir. Bir entegrasyon tarafından yönetilen emojiler (örneğin Twitch) ayrılamaz: Discord buna izin vermez. [Logging Update](./logs.md) ile bir emojiye bağlı logların, kartını açan bir “**Emoji**” düğmesi vardır.
 :::
 
 ## ⚖️ Discord yaptırımları {#discord-sanctions}

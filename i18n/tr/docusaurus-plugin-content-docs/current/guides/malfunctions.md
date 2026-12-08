@@ -37,11 +37,11 @@ Gerçekleştirdiği eylemler hakkında sizi bilgilendirmek için RaidProtect'in 
 
 [Anti-spam](../features/anti-spam.mdx), RaidProtect'in ana özelliklerinden biridir ve çalışmaması can sıkıcı olabilir. Ama içiniz rahat olsun, çoğu zaman ciddi bir şey değildir. 😇 
 
-- **Anti-spam spam'i durdurmayı isteyip yaptırım uygulamıyorsa** bu büyük olasılıkla izin eksikliğinden kaynaklanır. Unutmayın, botun Yönetici iznine sahip olması ve rol sıralamasında yöneticilerin seviyesinde olması gerekir.
+- **Anti-spam spam'i durdurmayı isteyip yaptırım uygulamıyorsa** bu büyük olasılıkla izin eksikliğinden kaynaklanır. Unutmayın, botun Yönetici iznine sahip olması ve rol sıralamasında yöneticilerin seviyesinde olması gerekir. `/settings` içindeki [“**Hiyerarşi**”](../setup.md#hierarchy) ekranı, onun üstüne yerleştirilmiş rolleri listeler.
 
 - **Anti-spam yapılandırmasını kontrol edin.** Çok basit bir şey ama bazıları bir kanalı yok saydıklarını unutur. Adında “spam” geçen bir kanal da her zaman yok sayılır.
 
-- **Bir simülasyon başlatın.** Anti-spam ekranındaki “**Simüle et**” düğmesi, verilen bir üye, bir kanal ve bir spam türü için anti-spam'in tetiklenip tetiklenmeyeceğini, tetiklenmeyecekse nedenini söyler (modül kapalı, kanal veya rol yok sayılıyor, üye botun üstünde…). [`/feedback` komutu](../features/utilities.mdx#feedback) da bir anti-spam hatası bildirdiğinizde bu tanıyı sunar.
+- **Bir simülasyon başlatın.** Anti-spam'in “**Mesajlar**” ekranındaki “**Simüle et**” düğmesi, verilen bir üye, bir kanal ve bir spam türü için anti-spam'in tetiklenip tetiklenmeyeceğini, tetiklenmeyecekse nedenini söyler (modül kapalı, kanal veya rol yok sayılıyor, üye botun üstünde…). [`/feedback` komutu](../features/utilities.mdx#feedback) da bir anti-spam hatası bildirdiğinizde bu tanıyı sunar.
 
 - **Spam yapanın izinlerini kontrol edin.** Ekip üyeleri (Yönetici, Sunucuyu Yönet, Mesajları Yönet), siz kendiniz hiçbir rolü ya da üyeyi yok saymadığınız sürece yok sayılır. Anti-spam'i kendi sunucunuzda test ediyorsanız sizi algılamayabilir.
 

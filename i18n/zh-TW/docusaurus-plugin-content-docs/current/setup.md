@@ -42,7 +42,7 @@ Discord 的[社群模式](./guides/community.md)只有少數設定才需要，�
 
 - 若 `#raidprotect-logs` 頻道不存在就建立它，僅管理員以及新增機器人的人可見；
 - 移除 `@everyone` 的危險權限（管理員、停權成員、踢出成員、管理伺服器、頻道、角色、訊息、Webhook 與討論串、提及 @everyone、使成員暫時禁言）；
-- 以預設值啟用您選擇的每個模組：前綴 `?`、Auto RaidMode 為 10 秒內 10 位成員、驗證碼採面板模式搭配 `#驗證` 頻道與 `@未驗證` 角色、帳號最短註冊時長 6 小時、啟用 Antispam 與檢舉、`@標籤` 角色、私訊鎖定，以及 [HoneyPot](./features/honeypot.md) 的陷阱頻道。
+- 以預設值啟用您選擇的每個模組：前綴 `?`、Auto RaidMode 為 10 秒內 10 位成員、驗證碼搭配 `#驗證` 頻道與 `@未驗證` 角色、帳號最短註冊時長 6 小時、啟用 Antispam 與檢舉、`@標籤` 角色、私訊鎖定，以及 [HoneyPot](./features/honeypot.md) 的陷阱頻道。
 
 :::tip 停用模組
 在 `/setup` 中取消勾選模組並不會停用它。若要關閉某項功能，請透過 [`/settings`](#settings)。
@@ -70,15 +70,17 @@ Discord 的[社群模式](./guides/community.md)只有少數設定才需要，�
 
 設定被整理成五個分頁：
 
-- **一般**：[語言](./language.md)、[訊息指令](./guides/prefix.md)、[權限](./guides/prefix.md#permissions)以及伺服器時區。
+- **一般**：[語言](./language.md)、[訊息指令](./guides/prefix.md)、[權限](./guides/prefix.md#permissions)、伺服器時區以及[身分組層級](#hierarchy)。
 - **新成員加入**：[Auto RaidMode](./features/raid-mode.md)、[驗證碼](./features/captcha.md)、[帳號最短註冊時長](./features/onboarding.md#minage)、[自動身分組](./features/onboarding.md#autorole)與[歡迎訊息](./features/onboarding.md#welcome-message)。
 - **防護**：[DISCON](./features/discon.md)、[Antispam](./features/anti-spam.mdx)、[Automod](./features/automod.md)（[圖片過濾器](./features/scam-images.md)、[其他伺服器](./features/automod.md#servers)與[副檔名](./features/automod.md#files)）、[HoneyPot](./features/honeypot.md)、[預防性慢速模式](./features/slowmode.md)、[Authentification Manager](./features/authentication-manager.mdx) 與[私訊鎖定](./features/dm-lock.mdx)。
 - **管理**：[處罰](./features/sanctions.mdx)、[多帳號](./features/alt-accounts.md)\*、紀錄、[檢舉](./features/reports.md)與[透明度](./features/transparency.md)。
 - **工具**：[標籤角色](./features/tag-role.md)、[頻道鎖定](./features/channel-lock.md)、[在勤角色](./features/moderation.mdx#onduty)與訊息快取。
 
-\* 3.7.0 版（Identity Update）的新功能，目前已有測試版。
+\* 屬於 Identity Update，目前處於實驗階段，且已有測試版。
 
 每一行都會顯示該設定的目前值和一個按鈕：「**設定**」會開啟專屬畫面，「**編輯**」會開啟輸入視窗。任何變更都會立即生效。
+
+即使 RaidProtect 沒有**管理頻道**或**管理角色**權限，`/settings` 仍可開啟。需要這些權限的每個動作（「**幫我建立一個**」、啟用驗證碼或選擇其頻道、HoneyPot、監禁與檢舉的頻道）都會拒絕執行，並指出缺少的權限。在驗證碼畫面上，頻道選單與「**建立**」、「**啟用**」按鈕在 RaidProtect 取得**踢出成員**與**管理角色**權限之前會呈灰色。
 
 更新後，**新**標記會在兩週內提示剛推出的設定，以及在您尚未開啟之前提示其所屬的分頁。
 
@@ -99,6 +101,27 @@ Discord 的[社群模式](./guides/community.md)只有少數設定才需要，�
 3. 選擇您的 UTC 時差，或輸入如 `Europe/Paris` 的時區識別碼，讓夏令時間自動處理。
 
 若未設定，伺服器採用 UTC。
+
+### 🪜 身分組層級 {#hierarchy}
+
+Discord 只允許機器人管理位於其最高身分組以下的身分組。對於位於 RaidProtect 之上的身分組，它既無法指派或移除，也無法處罰持有該身分組的成員。「**層級**」畫面會為您整理現況：
+
+1. 執行 `/settings` 指令。
+2. 在「**一般**」分頁中，點擊「**層級**」旁的「**檢查**」。
+
+<Settings start="hierarchy" />
+
+畫面會先顯示 RaidProtect 最高身分組的位置，接著列出：
+
+- **無法運作的設定**：位於 RaidProtect 之上、但它必須指派或移除的身分組，例如監禁身分組或自動身分組，並附上使用該身分組的設定。
+- **位於 RaidProtect 之上的身分組**：各自附上成員數。RaidProtect 無法處罰這些成員。
+- **由整合管理的身分組**：屬於機器人、加成或訂閱的身分組。這些身分組無法手動指派；若位於 RaidProtect 之上，只會使它無法處罰持有這些身分組的成員。
+
+若要修正，請開啟伺服器設定 > 身分組，將 RaidProtect 的身分組拖曳到它需要管理的身分組之上，然後點擊「**重新檢查**」。「**如何提升 RaidProtect 的位置**」會提醒這些步驟。
+
+:::info
+除非您是伺服器擁有者，否則只能將身分組移到您自己的最高身分組之下。
+:::
 
 ### 🔄 重置設定 {#reset}
 

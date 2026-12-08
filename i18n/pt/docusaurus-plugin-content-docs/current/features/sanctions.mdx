@@ -20,7 +20,7 @@ O histórico de sanções registra automaticamente todas as ações de moderaç�
 - **Sanções manuais**: todos os [comandos de moderação](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…) são registrados no histórico.
 - **Sanções automáticas**: as sanções aplicadas pelos nossos módulos de proteção ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) também são adicionadas ao histórico.
 - **Banimentos, expulsões e timeouts**: as sanções aplicadas sem passar pelo RaidProtect são adicionadas ao histórico.
-- **AutoMod do Discord**: os timeouts aplicados pelo AutoMod do Discord são registrados. Cada mensagem bloqueada por uma regra do AutoMod também cria um **aviso** em nome de “**Discord Automod**”, silencioso (nenhuma DM), a menos que a regra já aplique um timeout. Ele também não é dado quando o membro recebe uma sanção mais pesada (timeout, mute, jail, expulsão, softban, banimento, quarentena) nos 10 segundos em torno do bloqueio, por exemplo pelo [HoneyPot](./honeypot.md) ou pelo [anti-spam](./anti-spam.mdx) pela mesma mensagem. Esse warn é ativado por padrão e é desativado com “**Warn das mensagens bloqueadas pelo AutoMod**”: execute o [comando `/settings`](../setup.md#settings), aba “**Moderação**”, “**Sanções**”.
+- **AutoMod do Discord**: os timeouts aplicados pelo AutoMod do Discord são registrados. Cada mensagem bloqueada por uma regra do AutoMod também cria um **aviso** em nome de “**Discord Automod**”, silencioso (nenhuma DM), a menos que a regra já aplique um timeout. Ele também não é dado quando o membro recebe uma sanção mais pesada (timeout, mute, jail, expulsão, softban, banimento, quarentena) nos 10 segundos em torno do bloqueio, por exemplo pelo [HoneyPot](./honeypot.md) ou pelo [anti-spam](./anti-spam.mdx) pela mesma mensagem. O motivo dele nomeia a regra do AutoMod acionada e cita o trecho bloqueado. Esse warn é ativado por padrão e é desativado em “**Opções de sincronização**”: execute o [comando `/settings`](../setup.md#settings), aba “**Moderação**”, “**Sanções**”, “**Editar**”, depois desmarque “**Avisar o autor da mensagem bloqueada**”.
 - **Notificações de sanção**: os membros sancionados recebem uma mensagem privada informando-os sobre a sanção e o seu motivo. O bot também envia um aviso de recebimento detalhado confirmando o status do envio: **recebida**, **DM fechadas**, **expirada** ou **silenciosa** (quando a opção `[--silent]` é usada). Para expulsões, softbans e bans temporários, esta mensagem também contém um **botão com um convite para o servidor** para que o membro possa voltar quando a sanção terminar.
 
 :::info
@@ -104,7 +104,7 @@ Quando uma sanção ativa e anterior é encontrada, você pode:
 
 ## ⚙️ Configuração das sanções {#config}
 
-Todas as configurações das sanções ficam em uma mesma tela:
+Todas as configurações das sanções ficam em uma mesma tela. As alternâncias ficam agrupadas em duas linhas, cada uma configurada em uma janela com “**Editar**”: “**Opções de sincronização**” (a [quarentena do Discord](#discord-quarantine) e o warn das mensagens bloqueadas pelo AutoMod do Discord) e “**Configurações de visibilidade**” (a [privacidade das sanções](#sanctions-privacy) e a [exibição de mídias](#show-medias)). A linha “**Limpeza do membro sancionado**” configura da mesma forma o que é excluído depois que um membro é sancionado: [as mensagens dele](#ban-delete) e [os convites dele](#delete-invites).
 
 1. Use o [comando `/settings`](../setup.md#settings).
 2. Abra a aba “**Moderação**”.
@@ -161,20 +161,39 @@ Na tela Jail, o seletor “**Gestão de cargos ao prender**” controla o que o 
 
 ### Quarentena do Discord sincronizada {#discord-quarantine}
 
-O AutoMod do Discord pode colocar em quarentena um membro cujo perfil infrinja uma regra (apelido, tag de servidor). Com esta configuração, acompanhamos essa quarentena: o membro recebe o **cargo de jail** e uma sanção **Quarentena** é registrada no histórico. Ele sai dela assim que o Discord remove a quarentena.
+O AutoMod do Discord pode colocar em quarentena um membro cujo perfil infrinja uma regra (apelido, tag de servidor). Com esta configuração, acompanhamos essa quarentena: o membro recebe o **cargo de jail** e uma sanção **Quarentena** é registrada no histórico, com o motivo do que o AutoMod bloqueou (apelido no servidor, nome de exibição, nome de usuário ou tag de servidor). Ele sai dela assim que o Discord remove a quarentena.
 
 1. Use o [comando `/settings`](../setup.md#settings).
 2. Abra a aba “**Moderação**”.
 3. Clique em “**Configurar**” ao lado de “**Sanções**”.
-4. Clique em “**Ativar**” ao lado de “**Quarentena do Discord sincronizada**”.
+4. Clique em “**Editar**” ao lado de “**Opções de sincronização**”, depois marque “**Sincronizar a quarentena**” e confirme.
 
 :::info
 Esta configuração exige um [cargo Jail](#jail). Desativá-la libera as quarentenas que ela aplicou.
 :::
 
-### Exclusão das mensagens no banimento {#ban-delete}
+### Limpeza do membro sancionado {#cleanup}
 
-Na tela “**Sanções**”, o seletor “**Exclusão das mensagens no banimento**” define o histórico excluído por padrão quando você bane com `/ban`, `?ban` ou `/tempban` sem informar `--delete-messages`. Escolha “**Nenhuma exclusão**” (padrão), 1 hora, 6 horas, 12 horas, 1 dia, 3 dias ou 7 dias. Um valor informado no comando prevalece.
+Na tela “**Sanções**”, clique em “**Editar**” ao lado de “**Limpeza do membro sancionado**”. A janela que se abre configura o que o RaidProtect exclui depois que um membro é sancionado: as mensagens dele no banimento e os convites dele.
+
+<SettingsModal name="sanctionsCleanup" />
+
+#### Mensagens excluídas ao banir {#ban-delete}
+
+O seletor “**Mensagens excluídas ao banir**” define o histórico excluído por padrão quando um moderador bane sem informar uma janela, qualquer que seja o ponto de entrada: `/ban`, `?ban`, `/tempban`, mas também os botões de banimento das fichas e das denúncias (sem `--delete-messages`), e os banimentos estendidos às [contas vinculadas](./alt-accounts.md#modes). Os banimentos automáticos (anti-spam, HoneyPot…) não são afetados. Escolha “**Nenhuma exclusão**” (padrão), 1 hora, 6 horas, 12 horas, 1 dia, 3 dias ou 7 dias. Um valor informado no comando prevalece.
+
+#### Convites do membro sancionado {#delete-invites}
+
+Um membro banido ou expulso mantém os convites que criou, e eles continuam trazendo gente. O RaidProtect pode excluí-los depois que a sanção é aplicada. Ele só mexe nos convites criados pelo membro, e os exclui no ritmo que o Discord permite. O log da sanção indica o número de convites excluídos.
+
+- **Sob pedido**: a opção `delete-invites` de `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` e `/tempjail`, ou a caixa “**Apagar os convites dele**” da janela [Sancionar](./moderation.mdx#context-menu) do clique direito.
+- **Automaticamente** <span className="badge-premium">Premium</span>: na janela, marque as sanções depois das quais o RaidProtect exclui os convites (“**Banimento**”, “**Softban**”, “**Expulsão**”, “**Prisão**”). Um banimento ou uma expulsão feitos pelo Discord também contam. Nenhuma sanção vem marcada por padrão. Sem Premium, a linha exibe “**Somente sob pedido (automática com premium)**”.
+
+A opção do comando e a caixa da janela Sancionar têm prioridade sobre esta configuração.
+
+:::info
+O RaidProtect precisa da permissão **Gerenciar servidor** para ler e excluir os convites. Sem ela, o log da sanção avisa.
+:::
 
 ### Cargo de Mute {#mute}
 
@@ -210,7 +229,7 @@ Configure o nível de privacidade das sanções para controlar quais informaçõ
 1. Use o [comando `/settings`](../setup.md#settings).
 2. Abra a aba “**Moderação**”.
 3. Clique em “**Configurar**” ao lado de “**Sanções**”.
-4. Clique em “**Editar**” ao lado de “**Privacidade das Sanções**”.
+4. Clique em “**Editar**” ao lado de “**Configurações de visibilidade**”.
 5. Na janela, escolha o “**Nível de acesso**” desejado:
 
 | **Nível**                            | **Descrição**                                                                                       |
@@ -235,7 +254,8 @@ Configure a exibição de mídias nos motivos das sanções. Quando esta opção
 1. Use o [comando `/settings`](../setup.md#settings).
 2. Abra a aba “**Moderação**”.
 3. Clique em “**Configurar**” ao lado de “**Sanções**”.
-4. Clique em “**Ativar**” ou “**Desativar**” ao lado de “**Mostrar mídias**”.
+4. Clique em “**Editar**” ao lado de “**Configurações de visibilidade**”.
+5. Marque ou desmarque “**Mostrar as imagens do motivo**” e confirme.
 
 ## ✨ Nomes das sanções <span className="badge-premium">Premium</span> {#custom-names}
 
@@ -281,7 +301,7 @@ O botão “**Link de apelação**” só aparece nos servidores [Premium](/pt/p
 
 ## 🔗 Contas duplicadas {#alt}
 
-Com a Identity Update (prevista para a 3.7.0, já em beta), as contas que uma mesma pessoa usa podem ser vinculadas com o comando `/alt`: banir uma bane as outras, e cada sanção se estende ao grupo conforme as suas configurações. Tudo é explicado na página [Contas duplicadas](./alt-accounts.md).
+Com a Identity Update (em experimentação, já em beta), as contas que uma mesma pessoa usa podem ser vinculadas com o comando `/alt`: banir uma bane as outras, e cada sanção se estende ao grupo conforme as suas configurações. Tudo é explicado na página [Contas duplicadas](./alt-accounts.md).
 
 ## 📊 Logs das sanções {#logs}
 
@@ -327,4 +347,4 @@ Sim, se você definir a [privacidade das sanções](#sanctions-privacy) com um n
 
 ### As mensagens bloqueadas pelo AutoMod do Discord contam como sanções?
 
-Sim, por padrão: cada mensagem bloqueada cria um aviso silencioso em nome de “**Discord Automod**”, a menos que a regra já aplique um timeout ou que o membro receba ao mesmo tempo uma sanção mais pesada. Você pode desativar esse warn com “**Warn das mensagens bloqueadas pelo AutoMod**” no `/settings`, aba “**Moderação**”, “**Sanções**”. Esses avisos só são registrados nos logs se os logs de moderação passiva estiverem ativados.
+Sim, por padrão: cada mensagem bloqueada cria um aviso silencioso em nome de “**Discord Automod**”, a menos que a regra já aplique um timeout ou que o membro receba ao mesmo tempo uma sanção mais pesada. Você pode desativar esse warn no `/settings`, aba “**Moderação**”, “**Sanções**”, “**Opções de sincronização**”: “**Editar**”, depois desmarque “**Avisar o autor da mensagem bloqueada**”. Esses avisos só são registrados nos logs se os logs de moderação passiva estiverem ativados.

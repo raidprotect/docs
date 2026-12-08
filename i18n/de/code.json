@@ -5656,7 +5656,7 @@
     "description": "Mockup /settings V2 – Captcha"
   },
   "mockup.v2.welcome.textDoc": {
-    "message": "Verfügbare Variablen: `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{server.name}` · `{server.member_count}` · `{server.id}`\nLasse das Feld leer, um zur Standardnachricht zurückzukehren.",
+    "message": "Verfügbare Variablen: `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{user.created}` (Kontoerstellung, z. B. „vor 3 Jahren“) · `{server.name}` · `{server.member_count}` · `{server.id}`\nLasse das Feld leer, um zur Standardnachricht zurückzukehren.",
     "description": "Mockup /settings V2 – Willkommensnachricht"
   },
   "mockup.v2.minage.jailDoc": {
@@ -7770,11 +7770,26 @@
   "premium.compare.row.disconVoice": {
     "message": "DISCON-Status-Sprachkanal"
   },
+  "premium.compare.row.autoDeleteInvites": {
+    "message": "Automatisches Löschen der Einladungen sanktionierter Mitglieder"
+  },
+  "premium.compare.row.inviteAutoLimit": {
+    "message": "Automatisches Einladungslimit (999, 990 oder 950)"
+  },
   "premium.compare.cat.automod": {
     "message": "Automod"
   },
   "premium.compare.row.imageCatalog": {
     "message": "Eigener ScamLens-Bilderkatalog (Listen)"
+  },
+  "premium.compare.row.imageListSanction": {
+    "message": "Eigene Sanktion für jede ScamLens-Bilderliste"
+  },
+  "premium.compare.row.serverLists": {
+    "message": "Server pro Liste (Filter Andere Server)"
+  },
+  "premium.compare.row.serverListThresholds": {
+    "message": "Eigene Mitgliederschwellen für Serverlisten"
   },
   "premium.compare.row.fileRules": {
     "message": "Dateiendungsregeln pro Kanal"
@@ -7799,6 +7814,12 @@
   },
   "premium.compare.row.welcomeColor": {
     "message": "Farbe der Willkommensnachricht"
+  },
+  "premium.compare.row.welcomeTexts": {
+    "message": "Zufällig gewählte Willkommenstexte"
+  },
+  "premium.compare.row.welcomeCardColor": {
+    "message": "Hintergrund der Willkommenskarte in Ihrer Farbe"
   },
   "premium.compare.row.captchaIcon": {
     "message": "Captcha im Stil Ihres Servers"
@@ -8247,5 +8268,291 @@
   },
   "mockup.captcha.cardMember": {
     "message": "Mitglied Nr. 1.234"
+  },
+  "learn.captcha-discord.s5.i6": {
+    "message": "Wenn sich die Activity nicht öffnet, kann sich das Mitglied in seinem Browser verifizieren: Auch diese Seite läuft über den Proxy von Discord, ohne seine IP-Adresse zu erfassen.",
+    "description": "li"
+  },
+  "mockup.v2.files.desc": {
+    "message": "Sperre Dateiendungen oder erlaube nur bestimmte, auf dem ganzen Server oder pro Kanal. Dein Team wird nie erfasst."
+  },
+  "mockup.v2.files.channels.hint": {
+    "message": "Die Regel einer Kategorie gilt für alle ihre Kanäle. Eine Endung, die von einer Regel genannt wird, folgt der genauesten: zuerst Kanal, dann Kategorie, dann Server."
+  },
+  "mockup.v2.files.channels.premiumRequired": {
+    "message": "Ohne Premium gilt nur eine Kanalregel und Kategorien sind nicht verfügbar; mit Premium bis zu {max} Regeln."
+  },
+  "mockup.v2.files.server.docs": {
+    "message": "Hake Gruppen an, gib Endungen durch Kommas getrennt ein (`exe, msi`), oder beides. Der Punkt ist optional."
+  },
+  "mockup.v2.antiraid.frozenDesc2": {
+    "message": "Ankömmlinge warten hinter dem Captcha und lösen es nach der Welle"
+  },
+  "mockup.v2.captcha.test": {
+    "message": "Captcha testen"
+  },
+  "mockup.v2.captcha.state": {
+    "message": "Status"
+  },
+  "mockup.v2.captcha.statePh": {
+    "message": "Captcha-Status wählen"
+  },
+  "mockup.v2.captcha.on": {
+    "message": "Aktiviert"
+  },
+  "mockup.v2.captcha.onDesc": {
+    "message": "Ein dauerhafter Button im Kanal öffnet ein Puzzle in einer Discord-Activity"
+  },
+  "mockup.v2.captcha.keypad": {
+    "message": "Tastenfeld in Discord (nicht empfohlen)"
+  },
+  "mockup.v2.captcha.keypadDesc": {
+    "message": "Ein Bildcode, der auf einem gemischten Tastenfeld getippt wird, ohne Activity"
+  },
+  "mockup.v2.captcha.timeoutOffHint": {
+    "message": "Nicht verifizierte Konten bleiben auf dem Server und können Mitgliedern per DM schreiben. Lege eine Frist fest oder schließe die DMs mit /dmlock."
+  },
+  "mockup.v2.captcha.consent": {
+    "message": "Zustimmung der Activity"
+  },
+  "mockup.v2.captcha.consentHint": {
+    "message": "Der Informationsschritt zu den Daten, der vor dem Puzzle angezeigt wird. Ohne bekanntes Land wird das Mitglied wie ein Mitglied des Europäischen Wirtschaftsraums (EWR) behandelt."
+  },
+  "mockup.v2.captcha.consentPh": {
+    "message": "Wählen, wer die Zustimmung sieht"
+  },
+  "mockup.v2.captcha.consentOffDesc": {
+    "message": "Der Schritt wird niemandem angezeigt"
+  },
+  "mockup.v2.captcha.consentEea": {
+    "message": "EWR-Mitglieder"
+  },
+  "mockup.v2.captcha.consentEeaDesc": {
+    "message": "Angezeigt für Mitglieder aus dem EWR und aus unbekannten Ländern"
+  },
+  "mockup.v2.captcha.consentAll": {
+    "message": "Alle"
+  },
+  "mockup.v2.captcha.consentAllDesc": {
+    "message": "Angezeigt für alle Mitglieder, unabhängig vom Land"
+  },
+  "mockup.v2.welcome.look": {
+    "message": "Aussehen"
+  },
+  "mockup.v2.welcome.options": {
+    "message": "Optionen"
+  },
+  "mockup.v2.welcome.optionsBtn": {
+    "message": "Einstellen"
+  },
+  "mockup.v2.welcome.textRandom": {
+    "message": "Jedes neue Mitglied erhält zufällig eine der ausgefüllten Nachrichten."
+  },
+  "mockup.v2.welcome.textN1": {
+    "message": "Nachricht 1"
+  },
+  "mockup.v2.welcome.textLimit": {
+    "message": "Höchstens 400 Zeichen."
+  },
+  "mockup.v2.welcome.textN2": {
+    "message": "Nachricht 2"
+  },
+  "mockup.v2.welcome.textN3": {
+    "message": "Nachricht 3 (Premium)"
+  },
+  "mockup.v2.welcome.textN4": {
+    "message": "Nachricht 4 (Premium)"
+  },
+  "mockup.v2.welcome.lookFormat": {
+    "message": "Nachrichtenformat"
+  },
+  "mockup.v2.welcome.formatEmbed": {
+    "message": "Embed"
+  },
+  "mockup.v2.welcome.formatEmbedDesc": {
+    "message": "Das klassische Format: Text und Karte in einem Embed."
+  },
+  "mockup.v2.welcome.formatV2": {
+    "message": "Komponenten V2"
+  },
+  "mockup.v2.welcome.formatV2Desc": {
+    "message": "Text, Karte und Buttons in einem einzigen Block."
+  },
+  "mockup.v2.welcome.lookFormatHint": {
+    "message": "Die Form der Nachricht, die bei jedem Beitritt gesendet wird."
+  },
+  "mockup.v2.welcome.lookBackground": {
+    "message": "Kartenhintergrund"
+  },
+  "mockup.v2.welcome.bgDefaultDesc": {
+    "message": "Der RaidProtect-Verlauf, als Standard."
+  },
+  "mockup.v2.welcome.bgLight": {
+    "message": "Einfarbig hell"
+  },
+  "mockup.v2.welcome.bgLightDesc": {
+    "message": "Ein einfarbig heller Hintergrund, ohne Verlauf."
+  },
+  "mockup.v2.welcome.bgDark": {
+    "message": "Einfarbig dunkel"
+  },
+  "mockup.v2.welcome.bgDarkDesc": {
+    "message": "Ein einfarbig dunkler Hintergrund, ohne Verlauf."
+  },
+  "mockup.v2.welcome.bgCustom": {
+    "message": "Eigene Farbe"
+  },
+  "mockup.v2.welcome.bgCustomDesc": {
+    "message": "Eine Farbe deiner Wahl, mit Premium."
+  },
+  "mockup.v2.welcome.lookBackgroundHint": {
+    "message": "Der Hintergrund des Willkommensbilds, das mit der Nachricht gesendet wird."
+  },
+  "mockup.v2.welcome.bgHex": {
+    "message": "Hintergrundfarbe (Premium)"
+  },
+  "mockup.v2.welcome.bgHexHint": {
+    "message": "Hex-Code, zum Beispiel #5865F2. Wenn ausgefüllt, wird „Eigene Farbe“ gewählt."
+  },
+  "mockup.v2.welcome.mentionDesc": {
+    "message": "Die Erwähnung benachrichtigt das Mitglied beim Senden der Nachricht."
+  },
+  "mockup.v2.hierarchy.title": {
+    "message": "Die Hierarchie aus Sicht von RaidProtect"
+  },
+  "mockup.v2.hierarchy.name": {
+    "message": "Hierarchie"
+  },
+  "mockup.v2.hierarchy.broken": {
+    "message": "**Einstellungen, die nicht funktionieren können**\nDiese Rollen stehen über RaidProtect, der sie aber vergeben oder entfernen muss:"
+  },
+  "mockup.v2.hierarchy.brokenJail": {
+    "message": "Jail-Rolle"
+  },
+  "mockup.v2.hierarchy.description": {
+    "message": "Discord erlaubt einem Bot nur die Verwaltung von Rollen, die unter seiner höchsten Rolle stehen."
+  },
+  "mockup.v2.hierarchy.positionPrefix": {
+    "message": "Höchste Rolle von RaidProtect:"
+  },
+  "mockup.v2.hierarchy.rank": {
+    "message": "Platz 4"
+  },
+  "mockup.v2.hierarchy.rankOf": {
+    "message": "von"
+  },
+  "mockup.v2.hierarchy.aboveTitle": {
+    "message": "2 Rollen über RaidProtect"
+  },
+  "mockup.v2.hierarchy.aboveHint": {
+    "message": "RaidProtect kann sie weder vergeben noch entfernen und auch kein Mitglied sanktionieren, das eine davon hat."
+  },
+  "mockup.v2.hierarchy.members2": {
+    "message": "2 Mitglieder"
+  },
+  "mockup.v2.hierarchy.members1": {
+    "message": "1 Mitglied"
+  },
+  "mockup.v2.hierarchy.managedTitle": {
+    "message": "1 von einer Integration verwaltete Rolle"
+  },
+  "mockup.v2.hierarchy.managedHint": {
+    "message": "Diese Rollen gehören zu einem Bot, zu Boosts oder zu einem Abonnement: Niemand vergibt sie von Hand. Stehen sie über RaidProtect, hindern sie ihn nur daran, Mitglieder zu sanktionieren, die sie haben."
+  },
+  "mockup.v2.hierarchy.members14": {
+    "message": "14 Mitglieder"
+  },
+  "mockup.v2.hierarchy.help": {
+    "message": "So rückst du RaidProtect nach oben"
+  },
+  "mockup.v2.hierarchy.recheck": {
+    "message": "Erneut prüfen"
+  },
+  "mockup.v2.antispam.hubDesc": {
+    "message": "Verhindert, dass ein Mitglied den Server zuspammt. Jedes Antispam hat seine eigene Einstellung; was ignoriert wird, gilt für alle."
+  },
+  "mockup.v2.antispam.messages": {
+    "message": "Nachrichten"
+  },
+  "mockup.v2.antispam.messagesHint": {
+    "message": "Flood, Duplikate, Links, Erwähnungen und Selfbots in den Kanälen."
+  },
+  "mockup.v2.antispam.arrivals": {
+    "message": "Beitritte"
+  },
+  "mockup.v2.antispam.openRaid": {
+    "message": "Auto RaidMode öffnen"
+  },
+  "mockup.v2.antispam.arrivalsHint": {
+    "message": "Massenbeitritte übernimmt der Auto RaidMode."
+  },
+  "mockup.v2.antispam.ignored": {
+    "message": "Ignorieren"
+  },
+  "mockup.v2.antispam.ignoredHint": {
+    "message": "Diese Kanäle, Rollen und Mitglieder lösen kein Antispam dieses Menüs aus."
+  },
+  "mockup.v2.antispam.spamChannels": {
+    "message": "„Spam“-Kanäle ignorieren"
+  },
+  "mockup.v2.antispam.spamChannelsHint": {
+    "message": "Ein Kanal, dessen Name „spam“ enthält, wird vom Anti-Spam ignoriert."
+  },
+  "mockup.v2.antispam.listsOnly": {
+    "message": "Achtung: Nur die gewählten Rollen und Mitglieder sind ausgenommen, niemand ist es mehr aufgrund seiner Berechtigungen."
+  },
+  "mockup.v2.antispam.messagesTitle": {
+    "message": "Nachrichten-Antispam"
+  },
+  "mockup.v2.antispam.messagesDesc": {
+    "message": "Erkennt Spam (Flood, Duplikate, Links, Erwähnungen, Selfbots …) und sanktioniert den Absender. Jede Spam-Art hat ihre eigene Sanktion."
+  },
+  "mockup.v2.antispam.durationHint2": {
+    "message": "Dauer der Sanktionen, die eine haben (Mute, Timeout, Jail), wenn der Auslöser keine eigene hat."
+  },
+  "mockup.v2.sanctions.cleanup": {
+    "message": "Aufräumen beim sanktionierten Mitglied"
+  },
+  "mockup.v2.sanctions.cleanupMessages": {
+    "message": "Beim Bann gelöschte Nachrichten"
+  },
+  "mockup.v2.sanctions.banDeleteNone": {
+    "message": "Keine Löschung"
+  },
+  "mockup.v2.sanctions.cleanupInvites": {
+    "message": "Gelöschte Einladungen"
+  },
+  "mockup.v2.sanctions.cleanupInvitesValue": {
+    "message": "Bann, Kick"
+  },
+  "mockup.v2.cleanup.banDelete": {
+    "message": "Nachrichtenlöschung beim Bann"
+  },
+  "mockup.v2.cleanup.banDeleteHint": {
+    "message": "Gilt für jeden Bann durch einen Moderator ohne angegebene Dauer: `/ban`, `?ban`, `/tempban`, Rechtsklick, `/modview`, Meldungen und verknüpfte Konten. Automatische Sanktionen behalten ihre eigene."
+  },
+  "mockup.v2.cleanup.6h": {
+    "message": "6 Stunden"
+  },
+  "mockup.v2.cleanup.12h": {
+    "message": "12 Stunden"
+  },
+  "mockup.v2.cleanup.3d": {
+    "message": "3 Tage"
+  },
+  "mockup.v2.cleanup.7d": {
+    "message": "7 Tage"
+  },
+  "mockup.v2.cleanup.invites": {
+    "message": "Einladungen des sanktionierten Mitglieds löschen"
+  },
+  "mockup.v2.cleanup.invitesHint": {
+    "message": "Nach jeder angehakten Sanktion, sobald sie angewendet wurde, löscht RaidProtect die vom Mitglied erstellten Einladungen. Banns und Kicks direkt über Discord zählen ebenfalls. Die Option `delete-invites` der Befehle und das Kontrollkästchen im Fenster Sanktionieren (Rechtsklick auf ein Mitglied) haben Vorrang vor dieser Einstellung."
+  },
+  "mockup.v2.hierarchy.short": {
+    "message": "Die Rollen, die RaidProtect weder vergeben noch entfernen noch sanktionieren kann."
+  },
+  "mockup.v2.hierarchy.open": {
+    "message": "Prüfen"
   }
 }

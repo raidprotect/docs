@@ -36,8 +36,6 @@ RaidProtect sets the permissions of the `#verification` channel and of the `@Unv
    - Verify that the `@Unverified` role **has** permission to **view the channel** and **read message history**.
    - `@Unverified` **must not** be able to send messages: verification is done with the "**Verify**" button.
 
-{/* ![Channel permissions verification screenshot](../assets/rp-verification-channel-permissions.webp) : shows "Send messages" allowed, only true in Challenge mode */}
-
 ## 3️⃣ Check the onboarding category {#default-category}
 
 If you prefer to fix it by hand:

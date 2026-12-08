@@ -21,6 +21,8 @@ Yaptırım komutları (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`…) ile `/nick
 
 :::info
 Tüm yaptırım komutları, hedefi DM ile bilgilendirmemek için `[--silent]` seçeneğini kabul eder. Bildirim DM'leri (kick, softban, geçici ban) sunucuya bir davet içeren bir düğme barındırır.
+
+`/ban`, `/tempban`, `/softban`, `/kick`, `/jail` ve `/tempjail` ayrıca `[--delete-invites]` seçeneğini kabul eder: yaptırım uygulandıktan sonra RaidProtect [üyenin oluşturduğu davetleri siler](./sanctions.mdx#delete-invites). Seçenek verilmezse sunucunun ayarı geçerli olur.
 :::
 
 ## 🔍 Bir üyenin moderasyon görünümü {#modview}
@@ -49,7 +51,7 @@ Bir pencere açılır ve şunları girmenizi sağlar:
 - **Yaptırım türü**: uygulanacak yaptırım türü (zorunlu).
 - **Süre**: bir yasaklama, timeout veya jail için bir süre (isteğe bağlı, örn.: `1d 2h 30m`).
 - **Sebep**: yaptırımın gerekçesi.
-- **Sessiz**: yaptırım uygulanan kişiye özel mesaj göndermez.
+- **Seçenekler**: “**Yaptırımı sessiz yap**” yaptırım uygulanan kişiye özel mesaj göndermez. “**Davetlerini sil**”, bir yasaklama, softban, atma veya jail için üyenin oluşturduğu davetleri siler; kutu boş bırakılırsa [sunucunun ayarı](./sanctions.mdx#delete-invites) geçerli olur.
 
 Önerilen türler, her komut (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`) üzerindeki izinlerinize, Discord Entegrasyonları ayarları dahil, bağlıdır. Jail yalnızca bir [Jail rolü](./sanctions.mdx#jail) yapılandırılmışsa görünür.
 
@@ -57,12 +59,13 @@ Bir pencere açılır ve şunları girmenizi sağlar:
 
 `/ban` komutu, bir kullanıcının sunucunuza erişimini kalıcı olarak veya belirli bir süre için engellemenizi sağlar.
 
-Şu komutu kullanın: ```/ban (user) [duration] [--delete-messages=duration] [--silent] [reason]```
+Şu komutu kullanın: ```/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 `(user)` yerine istediğiniz etiketi veya kimliği, `[reason]` yerine yaptırımın gerekçesini yazın.
 
 - `[duration]`: belirtilirse yasaklama geçici olur ([`/tempban`](#tempban) ile olduğu gibi).
 - `[--delete-messages]`: silinecek geçmişin süresi (örneğin `1h`, `1d`, `7d`). Discord silmeyi en fazla 7 günle sınırlar. Bu seçenek olmadan [yasaklamada mesajların silinmesi](./sanctions.mdx#ban-delete) değeri uygulanır.
+- `[--delete-invites]`: yaptırım uygulandıktan sonra üyenin oluşturduğu davetleri siler (bkz. [Cezalandırılan üyenin davetleri](./sanctions.mdx#delete-invites)).
 - `[--silent]`: hedefe DM göndermez.
 
 :::tip
@@ -73,7 +76,7 @@ Bir kullanıcıyı, çevrimiçi olmasa veya sunucunuzda bulunmasa bile [Discord 
 
 `/tempban` komutu, bir kullanıcının sunucunuza erişimini geçici olarak engellemenizi sağlar.
 
-Şu komutu kullanın: ```/tempban (user) (duration) [--delete-messages=duration] [--silent] [reason]```
+Şu komutu kullanın: ```/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 `(user)` yerine istediğiniz etiketi veya kimliği, `(duration)` yerine yasaklamanın süresini ve `[reason]` yerine yaptırımın gerekçesini yazın. `[--delete-messages]` parametresi üyenin mesaj geçmişini silmeyi sağlar (en fazla 7 güne kadar).
 
@@ -81,7 +84,7 @@ Bir kullanıcıyı, çevrimiçi olmasa veya sunucunuzda bulunmasa bile [Discord 
 
 `/softban` komutu, bir üyeyi yasaklayıp hemen ardından yasağını kaldırır. Bu, üyeyi sunucudan kalıcı olarak dışlamadan **mesaj geçmişini silmeyi** sağlar: yeni bir davetle geri dönebilir.
 
-Şu komutu kullanın: ```/softban (member) [--delete-messages=duration] [--silent] [reason]```
+Şu komutu kullanın: ```/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 `(member)` yerine istediğiniz etiketi veya kimliği, `[reason]` yerine yaptırımın gerekçesini yazın. `[--delete-messages]` parametresi silinecek mesajların süresini seçmeyi sağlar.
 
@@ -101,7 +104,7 @@ Softban özellikle **ele geçirilmiş hesaplar** için uygundur: spam temizlenir
 
 `/kick` komutu, bir üyeyi yasaklamadan sunucunuzdan atmanızı sağlar. Kullanıcı geçerli bir davetiyle sunucuya yeniden katılabilir.
 
-Şu komutu kullanın: ```/kick (member) [--silent] [reason]```
+Şu komutu kullanın: ```/kick (member) [--delete-invites] [--silent] [reason]```
 
 `(member)` yerine istediğiniz etiketi veya kimliği, `[reason]` yerine yaptırımın gerekçesini yazın.
 
@@ -131,7 +134,7 @@ Softban özellikle **ele geçirilmiş hesaplar** için uygundur: spam temizlenir
 
 `/jail` komutu, bir üyeye kısıtlayıcı bir rol vererek onu izole etmenizi sağlar. Jail'in amacı, yasaklamaya bir alternatif sunmaktır: üye tamamen dışlanmak yerine sunucuya çok sınırlı bir erişimi korur.
 
-Şu komutu kullanın: ```/jail (member) [--silent] [reason]```
+Şu komutu kullanın: ```/jail (member) [--delete-invites] [--silent] [reason]```
 
 `(member)` yerine istediğiniz etiketi veya kimliği, `[reason]` yerine yaptırımın gerekçesini yazın.
 
@@ -143,7 +146,7 @@ Softban özellikle **ele geçirilmiş hesaplar** için uygundur: spam temizlenir
 
 `/tempjail` komutu, bir üyeyi belirli bir süre için geçici olarak hapsetmenizi sağlar.
 
-Şu komutu kullanın: ```/tempjail (member) (duration) [--silent] [reason]```
+Şu komutu kullanın: ```/tempjail (member) (duration) [--delete-invites] [--silent] [reason]```
 
 `(member)` yerine istediğiniz etiketi veya kimliği, `(duration)` yerine hapsin süresini ve `[reason]` yerine yaptırımın gerekçesini yazın.
 
@@ -207,7 +210,7 @@ Komut, Discord'un **Takma Adları Yönet** iznini gerektirir ve [ön ekli komut]
 
 ## 🕵️ Silinen bir mesajı geri alma {#snipe}
 
-`/snipe` komutu, bir kanaldaki **son bir saatte silinen mesajları**, sayfa sayfa, en yeniden en eskiye doğru gösterir.
+`/snipe` komutu, bir kanaldaki **son bir saatte silinen mesajları**, sayfa sayfa, en yeniden en eskiye doğru gösterir. [Logging Update](./logs.md) ile `/snipe` ve `/modview`'in snipe bölümü, bir saat yerine logların süresindeki mesajları gösterir: ücretsiz sürümde **30 dakika**, [Premium](/tr/premium)'da **24 saat**.
 
 Şu komutu kullanın: ```/snipe [user] [--channel=#channel]```
 
@@ -264,6 +267,8 @@ Varsayılan olarak moderasyon logları RaidProtect'in genel log kanalına gönde
 <Settings start="logs" />
 
 “**Loglar**” ekranı üç kanalı bir araya getirir: “**Genel**”, “**Moderasyon**” ve “**Captcha**”. Boş bırakılan bir “**Moderasyon**” veya “**Captcha**” kanalı loglarını genel kanala yönlendirir. “**Pasif moderasyon logları**” anahtarı, RaidProtect'in bot üzerinden geçmeden yapılan eylemleri de kaydedip kaydetmeyeceğini seçer. Kanallar, roller, üyeler, mesajlar ve ses kendi [sunucu loglarına](./logs.md) sahiptir.
+
+`/settings` üzerinden değiştirilen her ayar ayrıca “**Genel**” log kanalında bir iz bırakır: «@modo **Modül › Seçenek** ayarını değiştirdi: önce → sonra.» Diğerlerinin yanı sıra captcha, anti-spam, anti-raid, ScamLens ve görsel listeleri, Diğer sunucular, HoneyPot, önleyici yavaş mod, minimum yaş, yaptırımlar, çift hesaplar, şeffaflık özetleri, saat dilimi ve mesaj önbelleği kapsanır. RaidProtect tarafından otomatik olarak kapatılan bir ayar «otomatik olarak» diye belirtilir. Değer değişmezse hiçbir şey yazılmaz.
 
 ## Sık sorulan sorular {#faq}
 

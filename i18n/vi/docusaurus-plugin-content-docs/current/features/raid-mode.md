@@ -91,7 +91,7 @@ Thời lượng mặc định là 5 phút.
 | “**Khoá lời mời**” (mặc định) | Discord đóng các lời mời của máy chủ, không ai vào được nữa. | Miễn phí, cần cộng đồng |
 | “**Đuổi những người vào**” | Mỗi người vào bị đuổi và nhận một tin nhắn riêng mời họ quay lại khi chế độ raid đã tắt. | [Premium](/vi/premium) |
 | “**Gửi tới captcha**” | Những người vào qua captcha thay vì bị đuổi. | Miễn phí, cần captcha đang hoạt động |
-| “**Captcha bị đóng băng trong đợt tấn công**” | Những người vào chờ sau captcha và qua nó sau đợt sóng. | Miễn phí, cần captcha đang hoạt động ở chế độ Bảng |
+| “**Captcha bị đóng băng trong đợt tấn công**” | Những người vào chờ sau captcha và qua nó sau đợt sóng. | Miễn phí, cần captcha đang hoạt động |
 
 :::tip
 Với các hành động captcha, hãy đặt [kích hoạt của captcha](./captcha.md#trigger) ở **Tự động**: khi đó captcha chỉ được áp dụng trong các đợt raid, và những người vào của bạn vào thẳng phần thời gian còn lại.

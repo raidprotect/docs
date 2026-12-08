@@ -91,7 +91,7 @@ Die Standarddauer beträgt 5 Minuten.
 | „**Einladungen sperren**“ (Standard) | Discord schließt die Einladungen des Servers, niemand tritt mehr bei. | Kostenlos, Community erforderlich |
 | „**Ankömmlinge kicken**“ | Jeder Neuankömmling wird gekickt und erhält eine Privatnachricht, die ihn einlädt, zurückzukehren, sobald der Raid-Modus deaktiviert ist. | [Premium](/de/premium) |
 | „**Zum Captcha schicken**“ | Die Neuankömmlinge durchlaufen das Captcha, statt gekickt zu werden. | Kostenlos, aktives Captcha erforderlich |
-| „**Captcha während des Raids eingefroren**“ | Die Neuankömmlinge warten hinter dem Captcha und durchlaufen es nach der Welle. | Kostenlos, aktives Captcha im Panel-Modus erforderlich |
+| „**Captcha während des Raids eingefroren**“ | Die Neuankömmlinge warten hinter dem Captcha und durchlaufen es nach der Welle. | Kostenlos, aktives Captcha erforderlich |
 
 :::tip
 Stellen Sie bei den Captcha-Aktionen den [Auslöser des Captchas](./captcha.md#trigger) auf **Automatisch**: Das Captcha wird dann nur während Raids verlangt, und Ihre Neuankömmlinge treten in der übrigen Zeit direkt bei.

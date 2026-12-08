@@ -41,7 +41,7 @@ Drei Verhaltensweisen lassen sich getrennt einstellen, jeweils in einem dieser M
 | **Weitergeleitete Nachricht oder Kanallink** | Die von diesem Server weitergeleitete Nachricht oder die Nachricht mit einem Link zu einem seiner Kanäle oder Events wird gelöscht. |
 | **Angezeigter Server-Tag** | Das Mitglied wird mit der [Jail-Rolle](./sanctions.mdx#jail) in **Quarantäne** gesetzt. Sie wird aufgehoben, sobald es den Tag entfernt. |
 
-Ihr eigener Server kommt immer durch, mit jeder seiner Einladungen, und Ihr Team (Berechtigungen **Server verwalten** oder **Nachrichten verwalten**) wird nie erfasst.
+Ihr eigener Server kommt immer durch, mit jeder seiner Einladungen, und Ihr Team (Berechtigungen **Server verwalten** oder **Nachrichten verwalten**) wird nie erfasst. Die Einladungen und Tags der RaidProtect-Server kommen ebenfalls immer durch.
 
 ### Konfiguration {#servers-config}
 
@@ -52,7 +52,7 @@ Ihr eigener Server kommt immer durch, mit jeder seiner Einladungen, und Ihr Team
 
 #### Freundes- und Gruppeneinladungen <span className="badge-premium">Premium</span> {#servers-private}
 
-Eine Freundes- oder private Gruppeneinladung führt zu keinem Server. Unter dem Modus „**Einladung**“ (sobald er nicht auf „**Deaktiviert**“ steht) regelt die Auswahl „**Freundes- und Gruppeneinladungen**“ ihr Schicksal separat:
+Eine Freundes- oder private Gruppeneinladung führt zu keinem Server. Unten auf dem Bildschirm der [Listen](#servers-lists) regelt die Auswahl „**Freundes- und Gruppeneinladungen**“ ihr Schicksal separat, sobald der Modus „**Einladung**“ nicht auf „**Deaktiviert**“ steht:
 
 - „**Liste folgen**“ *(Standard)*: Mit Sperrliste sind sie erlaubt, mit Zulassungsliste werden sie gelöscht.
 - „**Immer erlaubt**“: akzeptiert, unabhängig von der Liste.
@@ -70,25 +70,46 @@ Jede abgelehnte Nachricht wird gelöscht. Wählen Sie unter „**Sanktion für g
 
 Die Sanktion wird höchstens einmal pro Minute und Mitglied angewendet: Ein Mitglied, das mehrere Einladungen hintereinander einfügt, wird nur einmal sanktioniert.
 
-### Ignorierte Kanäle {#servers-ignored}
+Hat der [AutoMod von Discord](./anti-spam.mdx#automod) die Nachricht bereits blockiert, gibt es nichts zu löschen: Wir wenden unsere Sanktion nur an, wenn sie schwerer ist als die von Discord.
 
-Wählen Sie unter „**Ignorierte Kanäle und Kategorien**“ bis zu 25 Kanäle oder Kategorien, in denen der Filter alles durchlässt, zum Beispiel Ihren Partnerschaftskanal. Keine Nachricht aus diesen Kanälen, ihren Threads oder den Kanälen dieser Kategorien wird gelöscht oder sanktioniert. Auch Ankündigungskanäle und Foren können gewählt werden.
+### Ausnahmen {#servers-ignored}
 
-Die Prüfung des angezeigten **Server-Tags** bleibt überall aktiv: Sie betrifft das Mitglied, nicht den Kanal, in dem es schreibt.
+Der Bildschirm „**Ausnahmen**“ fasst zusammen, was der Filter immer durchlässt, höchstens 25 pro Auswahl:
 
-:::info Identity Update (3.7.0)
-In der Beta wandern die ignorierten Kanäle in einen Bildschirm „**Ausnahmen**“, der **ignorierte Rollen** und **ignorierte Mitglieder** hinzufügt (jeweils höchstens 25). Eine Nachricht eines ignorierten Mitglieds oder eines Mitglieds mit einer ignorierten Rolle wird weder gelöscht noch sanktioniert. Praktisch für ein Mitglied Ihres Teams, das die Einladungen Ihrer Partner postet, ohne die Berechtigung „Nachrichten verwalten“ zu haben.
-:::
+- „**Ignorierte Kanäle und Kategorien**“: zum Beispiel Ihr Partnerschaftskanal. Keine Nachricht aus diesen Kanälen, ihren Threads oder den Kanälen dieser Kategorien wird gelöscht oder sanktioniert. Auch Ankündigungskanäle und Foren können gewählt werden.
+- „**Ignorierte Rollen**“: Keine Nachricht eines Mitglieds, das eine dieser Rollen trägt, wird gelöscht oder sanktioniert.
+- „**Ignorierte Mitglieder**“: Keine Nachricht dieser Mitglieder wird gelöscht oder sanktioniert. Praktisch für ein Mitglied Ihres Teams, das die Einladungen Ihrer Partner postet, ohne die Berechtigung „Nachrichten verwalten“ zu haben.
+
+Die Prüfung des angezeigten **Server-Tags** bleibt in den ignorierten Kanälen aktiv: Sie betrifft das Mitglied, nicht den Kanal, in dem es schreibt.
 
 ### Serverlisten {#servers-lists}
 
-1. Klicken Sie auf „**Server hinzufügen**“.
-2. Fügen Sie eine noch gültige Einladung des Servers ein (z. B. `discord.gg/beispiel`): Name und ID werden daraus gelesen. Eine ID allein wird nicht mehr akzeptiert.
-3. Wählen Sie die Liste: Sperrliste oder Zulassungsliste.
+Die Listen haben ihren eigenen Bildschirm: Klicken Sie auf dem Bildschirm des Filters neben „**Listen**“ auf „**Konfigurieren**“. Er vereint von oben nach unten die Sperrliste und ihre zwei Schalter, die Zulassungsliste und ihre zwei Schalter, dann die [Freundes- und Gruppeneinladungen](#servers-private).
 
-Ein bereits vorhandener Server wechselt einfach die Liste. Mit „**Entfernen**“ nehmen Sie einen oder mehrere Server aus den Listen.
+Jede Liste hat ihre eigene Auswahl, „**Sperrliste**“ und „**Zulassungsliste**“, mit der Anzahl der enthaltenen Server. Eine zweite Auswahl zeigt die Fortsetzung der Liste ab 25 Servern.
 
-**Grenzen:** 25 Server insgesamt in beiden Listen.
+1. Wählen Sie in der Auswahl der Liste „**Server hinzufügen**“.
+2. Fügen Sie eine oder mehrere noch gültige Einladungen ein (z. B. `discord.gg/beispiel`), getrennt durch Kommas, Leerzeichen oder Zeilenumbrüche: Name und ID jedes Servers werden daraus gelesen. Eine ID allein wird nicht akzeptiert. Eine ungültige oder abgelaufene Einladung wird gemeldet, ohne die anderen zu blockieren.
+
+Ein bereits vorhandener Server wechselt einfach die Liste. Um Server zu entfernen, wählen Sie sie in der Auswahl ihrer Liste aus.
+
+**Grenzen:** 25 Server pro Liste, 50 pro Liste mit [Premium](/de/premium). Ohne Premium ist die zweite Auswahl ausgegraut und kündigt die 25 zusätzlichen Plätze an; ein Server, der wieder kostenlos wird, behält seine Einträge.
+
+#### Schalter der Listen {#servers-switches}
+
+Vier Schalter ergänzen die Listen, ohne dort Platz zu belegen. Jeder liest sich wie ein Eintrag seiner Liste: „**Einbeziehen**“ fügt ihn hinzu, „**Entfernen**“ nimmt ihn heraus. Unter der Sperrliste:
+
+- „**18+-Server**“: lehnt Einladungen zu einem Server ab, den Discord als 18+ markiert.
+- „**Server mit weniger als 1.000 Mitgliedern**“: lehnt Einladungen zu kleinen Servern ab.
+
+Unter der Zulassungsliste:
+
+- „**Verifizierte Server**“: akzeptiert Einladungen zu einem von Discord verifizierten Server (Marken, Publisher, Creator) und zu den offiziellen Discord-Servern wie Discord Town Hall und Discord Developers.
+- „**Server mit mehr als 10.000 Mitgliedern**“: akzeptiert Einladungen zu großen Servern.
+
+Die Schalter der Sperrliste wirken nur, wenn „**Einladung**“ auf Sperrliste steht, und die der Zulassungsliste nur, wenn es auf Zulassungsliste steht (die verifizierten Server gelten auch für die anderen Verhaltensweisen, die auf Zulassungsliste stehen). Ein wirkungsloser Schalter zeigt das unter seinem Namen an. Weitergeleitete Nachrichten, Kanallinks und Tags tragen nur die ID des Servers: Die Mitgliederschwellen und 18+ betreffen sie nicht. Ihr Server und die Server von RaidProtect werden immer durchgelassen.
+
+Mit [Premium](/de/premium) lassen sich die beiden Mitgliederschwellen anpassen: Die Schaltfläche „**Konfigurieren**“ ersetzt „**Einbeziehen**“ und öffnet ein Fenster, in dem Sie den Schalter ankreuzen und die Mitgliederzahl eingeben (bis zu 1.000.000). Bleibt das Feld leer, nimmt die Schwelle wieder ihren Standardwert an: 1.000 für kleine Server und 10.000 für große.
 
 :::tip
 Um nur die Einladungen Ihrer Partner zuzulassen, stellen Sie „**Einladung**“ auf „**Zulassungsliste**“ und fügen Sie Ihre Partner der Zulassungsliste hinzu. Eine leere Zulassungsliste lehnt alle Einladungen zu anderen Servern ab.

@@ -37,15 +37,15 @@ Tất cả các lệnh của RaidProtect, được nhóm theo danh mục. Nhấp
 
 | Lệnh | Mẫu lệnh | Mô tả |
 |---|---|---|
-| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--silent] [reason]` | Cấm một người dùng, vĩnh viễn hoặc trong thời lượng đã nêu. |
-| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--silent] [reason]` | Cấm một người dùng trong một thời lượng xác định. |
-| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=duration] [--silent] [reason]` | Cấm rồi bỏ cấm một thành viên để xóa tin nhắn của họ. |
+| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Cấm một người dùng, vĩnh viễn hoặc trong thời lượng đã nêu. |
+| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Cấm một người dùng trong một thời lượng xác định. |
+| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Cấm rồi bỏ cấm một thành viên để xóa tin nhắn của họ. |
 | [`/unban`](./features/moderation.mdx#unban) | `/unban (@user) [--silent] [reason]` | Gỡ một lệnh cấm. |
-| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--silent] [reason]` | Đuổi một thành viên khỏi máy chủ. |
+| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--delete-invites] [--silent] [reason]` | Đuổi một thành viên khỏi máy chủ. |
 | [`/mute`](./features/moderation.mdx#timeout) | `/mute (@member) (duration) [--force-timeout] [--silent] [reason]` | Làm một thành viên im lặng (vai trò Mute hoặc timeout của Discord). |
 | [`/unmute`](./features/moderation.mdx#untimeout) | `/unmute (@member) [--silent] [reason]` | Gỡ mute / timeout của một thành viên. |
-| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--silent] [reason]` | Đưa một thành viên vào jail qua vai trò Jail. |
-| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--silent] [reason]` | Đưa một thành viên vào jail trong một thời lượng xác định. |
+| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--delete-invites] [--silent] [reason]` | Đưa một thành viên vào jail qua vai trò Jail. |
+| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]` | Đưa một thành viên vào jail trong một thời lượng xác định. |
 | [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@member) [--silent] [reason]` | Thả một thành viên khỏi Jail. |
 | [`/warn`](./features/moderation.mdx#warn) | `/warn (@member) [--silent] [reason]` | Cảnh cáo chính thức một thành viên qua tin nhắn riêng. |
 
@@ -54,7 +54,7 @@ Tất cả các lệnh của RaidProtect, được nhóm theo danh mục. Nhấp
 | Lệnh | Mẫu lệnh | Mô tả |
 |---|---|---|
 | [`/clear`](./features/moderation.mdx#clear) | `/clear (amount) [@user]` | Xóa từ 2 đến 100 tin nhắn trong một kênh. |
-| [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | Lấy lại tin nhắn bị xóa gần nhất trong kênh hoặc của một người dùng (1 giờ, cần bật lưu đệm tin nhắn). |
+| [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | Lấy lại tin nhắn bị xóa gần nhất trong kênh hoặc của một người dùng (1 giờ, cần bật lưu đệm tin nhắn; 30 phút miễn phí và 24 giờ Premium với [Logging Update](./features/logs.md#cache)). |
 | [`/modview`](./features/moderation.mdx#modview) | `/modview (@user)` | Mở chế độ xem kiểm duyệt tập trung của một thành viên (hình phạt, ghi chú, snipe). |
 | [`/note`](./features/moderation.mdx#note) | `/note (@user)` | Thêm hoặc sửa ghi chú kiểm duyệt nội bộ của một thành viên. |
 | [`/nick`](./features/moderation.mdx#nick) | `/nick (@user) [pseudo]` | Đổi biệt danh của một thành viên trên máy chủ (để trống để đặt lại). |
@@ -77,7 +77,7 @@ Tất cả các lệnh của RaidProtect, được nhóm theo danh mục. Nhấp
 | [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | Sửa lý do hoặc thời lượng của một hình phạt hiện có. |
 | [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | Xóa một hình phạt khỏi lịch sử. |
 | [`/my-sanctions`](./features/utilities.mdx#my-sanctions) | `/my-sanctions` | Cho phép một thành viên xem hình phạt của chính mình. |
-| [`/alt`](./features/alt-accounts.md) | `/alt [@thanhvien] [@khac]` | Liên kết các tài khoản của cùng một người để họ dùng chung hình phạt (tính năng mới của 3.7.0, đã có ở bản beta). |
+| [`/alt`](./features/alt-accounts.md) | `/alt [@thanhvien] [@khac]` | Liên kết các tài khoản của cùng một người để họ dùng chung hình phạt (Identity Update, đang thử nghiệm, đã có ở bản beta). |
 
 ## Chống raid {#antiraid}
 
@@ -113,6 +113,11 @@ Tất cả các lệnh của RaidProtect, được nhóm theo danh mục. Nhấp
 | [`/serverinfo`](./features/utilities.mdx#serverinfo) | `/serverinfo` | Hiển thị thông tin của máy chủ. |
 | [`/discord-sanctions`](./features/utilities.mdx#discord-sanctions) | `/discord-sanctions [@user]` | Hiển thị các hình phạt của Discord (DSA) đối với một người dùng, hoặc thống kê chung nếu không chỉ định người dùng. |
 | [`/inviteinfo`](./features/utilities.mdx#inviteinfo) | `/inviteinfo (invite)` | Hiển thị thông tin của một lời mời Discord (mã hoặc liên kết). |
+| [`/invites`](./features/invites.md) | `/invites` | Hiển thị thống kê lời mời của máy chủ so với giới hạn 1 000, và tạo các lời mời nâng cao. |
+| [`/roleinfo`](./features/utilities.mdx#roleinfo) | `/roleinfo (@&role)` | Hiển thị thông tin của một vai trò: quyền nguy hiểm, ghi đè quyền của kênh, các thiết lập sử dụng vai trò đó. |
+| [`/channel info`](./features/utilities.mdx#channel-info) | `/channel info [#channel]` | Hiển thị thông tin của một kênh: quyền truy cập, ghi đè quyền của vai trò, các thiết lập sử dụng kênh đó. |
+| [`/emojis info`](./features/utilities.mdx#emojis-info) | `/emojis info (emoji)` | Hiển thị thông tin của một emoji: người tạo, vai trò được phép, ô emoji của máy chủ. |
+| [`/emojis roles`](./features/utilities.mdx#emojis-roles) | `/emojis roles (emoji)` | Chọn những vai trò được dùng một emoji của máy chủ. |
 | [`/prune`](./features/utilities.mdx#prune) | `/prune [duration]` | Dọn các thành viên không hoạt động qua một menu tương tác. |
 | [`/channel duplicate`](./features/utilities.mdx#channel-duplicate) | `/channel duplicate (#channel)` | Nhân bản một kênh cùng thiết lập và quyền của nó. |
 | [`/channel clear`](./features/utilities.mdx#channel-clear) | `/channel clear (#channel)` | Xóa và tạo lại một kênh giống hệt. |

@@ -91,7 +91,7 @@ Varsayılan süre 5 dakikadır.
 | “**Davetleri kilitle**” (varsayılan) | Discord sunucunun davetlerini kapatır, yeni kimse giremez. | Ücretsiz, topluluk gerekli |
 | “**Gelenleri at**” | Her gelen atılır ve baskın modu devre dışı kaldıktan sonra geri dönmeye davet eden bir özel mesaj alır. | [Premium](/tr/premium) |
 | “**Captcha'ya gönder**” | Gelenler atılmak yerine captcha'yı geçer. | Ücretsiz, etkin captcha gerekli |
-| “**Baskın boyunca captcha dondurulur**” | Gelenler captcha'nın arkasında bekler ve dalgadan sonra onu geçer. | Ücretsiz, Panel modunda etkin captcha gerekli |
+| “**Baskın boyunca captcha dondurulur**” | Gelenler captcha'nın arkasında bekler ve dalgadan sonra onu geçer. | Ücretsiz, etkin captcha gerekli |
 
 :::tip
 Captcha eylemleriyle [captcha tetiklemesini](./captcha.md#trigger) **Otomatik** olarak ayarlayın: böylece captcha yalnızca baskınlar sırasında uygulanır ve gelenleriniz geri kalan zamanlarda doğrudan girer.

@@ -20,7 +20,7 @@ Yaptırım geçmişi, sunucunuzda yapılan tüm moderasyon eylemlerini otomatik 
 - **Manuel yaptırımlar**: tüm [moderasyon komutları](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…) geçmişe kaydedilir.
 - **Otomatik yaptırımlar**: koruma modüllerimizin ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) uyguladığı yaptırımlar da geçmişe eklenir.
 - **Yasaklamalar, atmalar ve timeout'lar**: RaidProtect üzerinden geçmeden uygulanan yaptırımlar geçmişe eklenir.
-- **Discord AutoMod**: Discord AutoMod'un uyguladığı timeout'lar kaydedilir. Bir AutoMod kuralı tarafından engellenen her mesaj ayrıca “**Discord Automod**” adına, sessiz (DM yok) bir **uyarı** oluşturur; kural zaten bir timeout uygulamıyorsa. Üye, engellemenin öncesi ve sonrasındaki 10 saniye içinde daha ağır bir yaptırım (timeout, mute, jail, atma, softban, yasaklama, karantina) aldığında da verilmez, örneğin aynı mesaj için [HoneyPot](./honeypot.md) veya [anti-spam](./anti-spam.mdx) tarafından. Bu uyarı varsayılan olarak etkindir ve “**AutoMod'un engellediği mesajlar için uyarı**” ile kapatılır: [`/settings` komutunu](../setup.md#settings) çalıştırın, “**Moderasyon**” sekmesi, “**Yaptırımlar**”.
+- **Discord AutoMod**: Discord AutoMod'un uyguladığı timeout'lar kaydedilir. Bir AutoMod kuralı tarafından engellenen her mesaj ayrıca “**Discord Automod**” adına, sessiz (DM yok) bir **uyarı** oluşturur; kural zaten bir timeout uygulamıyorsa. Üye, engellemenin öncesi ve sonrasındaki 10 saniye içinde daha ağır bir yaptırım (timeout, mute, jail, atma, softban, yasaklama, karantina) aldığında da verilmez, örneğin aynı mesaj için [HoneyPot](./honeypot.md) veya [anti-spam](./anti-spam.mdx) tarafından. Sebebi, tetiklenen AutoMod kuralını belirtir ve engellenen bölümü alıntılar. Bu uyarı varsayılan olarak etkindir ve “**Senkronizasyon seçenekleri**” içinden kapatılır: [`/settings` komutunu](../setup.md#settings) çalıştırın, “**Moderasyon**” sekmesi, “**Yaptırımlar**”, “**Düzenle**”, ardından “**Engellenen mesajın yazarını uyar**” seçeneğinin işaretini kaldırın.
 - **Yaptırım bildirimleri**: yaptırım uygulanan üyeler yaptırımı ve sebebini bildiren bir özel mesaj alır. Bot ayrıca gönderim durumunu doğrulayan ayrıntılı bir alındı bildirimi gönderir: **alındı**, **DM kapalı**, **süresi doldu** veya **sessiz** (`[--silent]` seçeneği kullanıldığında). Kick, softban ve geçici ban için bu mesaj ayrıca, üyenin yaptırım bittikten sonra geri dönebilmesi için **sunucuya bir davet içeren bir düğme** de barındırır.
 
 :::info
@@ -104,7 +104,7 @@ Daha önceki bir aktif yaptırım bulunduğunda şunları yapabilirsiniz:
 
 ## ⚙️ Cezaların yapılandırması {#config}
 
-Cezaların tüm ayarları tek bir ekranda bulunur:
+Cezaların tüm ayarları tek bir ekranda bulunur. Anahtarlar orada iki satırda toplanır ve her biri “**Düzenle**” ile açılan bir pencerede ayarlanır: “**Senkronizasyon seçenekleri**” ([Discord karantinası](#discord-quarantine) ve Discord AutoMod tarafından engellenen mesajların uyarısı) ve “**Görünürlük ayarları**” ([yaptırımların gizliliği](#sanctions-privacy) ve [medyaların gösterimi](#show-medias)). “**Cezalandırılan üyenin temizliği**” satırı da aynı şekilde, cezalandırılan bir üyenin ardından silinecekleri ayarlar: [mesajları](#ban-delete) ve [davetleri](#delete-invites).
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Moderasyon**” sekmesini açın.
@@ -161,20 +161,39 @@ Jail ekranında “**Jail sırasında rol yönetimi**” seçicisi, bir üye hap
 
 ### Senkronize Discord karantinası {#discord-quarantine}
 
-Discord AutoMod, profili bir kuralı ihlal eden (takma ad, sunucu etiketi) bir üyeyi karantinaya alabilir. Bu ayarla bu karantinayı izleriz: üye **jail rolünü** alır ve geçmişe bir **Karantina** yaptırımı kaydedilir. Discord karantinayı kaldırdığı anda üye karantinadan çıkar.
+Discord AutoMod, profili bir kuralı ihlal eden (takma ad, sunucu etiketi) bir üyeyi karantinaya alabilir. Bu ayarla bu karantinayı izleriz: üye **jail rolünü** alır ve geçmişe bir **Karantina** yaptırımı kaydedilir, sebep olarak AutoMod'un engellediği şey yazılır (sunucu takma adı, görünen ad, kullanıcı adı veya sunucu etiketi). Discord karantinayı kaldırdığı anda üye karantinadan çıkar.
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Moderasyon**” sekmesini açın.
 3. “**Cezalar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Senkronize Discord karantinası**” yanındaki “**Etkinleştir**”e tıklayın.
+4. “**Senkronizasyon seçenekleri**” yanındaki “**Düzenle**” düğmesine tıklayın, ardından “**Karantinayı senkronize et**” seçeneğini işaretleyip onaylayın.
 
 :::info
 Bu ayar bir [Jail rolü](#jail) gerektirir. Devre dışı bırakmak, koyduğu karantinaları serbest bırakır.
 :::
 
-### Yasaklamada mesajların silinmesi {#ban-delete}
+### Cezalandırılan üyenin temizliği {#cleanup}
 
-“**Cezalar**” ekranında, “**Yasaklamada mesajların silinmesi**” seçicisi `/ban`, `?ban` veya `/tempban` ile `--delete-messages` belirtmeden yasakladığınızda varsayılan olarak silinen geçmişi belirler. “**Silme yok**” (varsayılan), 1 saat, 6 saat, 12 saat, 1 gün, 3 gün veya 7 gün seçin. Komutta verilen bir değer önceliklidir.
+“**Cezalar**” ekranında, “**Cezalandırılan üyenin temizliği**” yanındaki “**Düzenle**”ye tıklayın. Açılan pencere, RaidProtect'in cezalandırılan bir üyenin ardından neleri sileceğini ayarlar: yasaklamada mesajlarını ve davetlerini.
+
+<SettingsModal name="sanctionsCleanup" />
+
+#### Yasaklamada silinen mesajlar {#ban-delete}
+
+“**Yasaklamada silinen mesaj süresi**” seçicisi, bir moderatör pencere belirtmeden yasakladığında, giriş noktası ne olursa olsun, varsayılan olarak silinen geçmişi belirler: `/ban`, `?ban`, `/tempban`, ayrıca kartların ve bildirimlerin yasaklama düğmeleri (`--delete-messages` olmadan) ve [bağlı hesaplara](./alt-accounts.md#modes) genişletilen yasaklamalar. Otomatik yasaklamalar (anti-spam, HoneyPot…) kapsam dışıdır. “**Silme yok**” (varsayılan), 1 saat, 6 saat, 12 saat, 1 gün, 3 gün veya 7 gün seçin. Komutta verilen bir değer önceliklidir.
+
+#### Cezalandırılan üyenin davetleri {#delete-invites}
+
+Yasaklanan veya atılan bir üye oluşturduğu davetleri korur ve bu davetler sunucuya insan getirmeye devam eder. RaidProtect, ceza uygulandıktan sonra bunları silebilir. Yalnızca üyenin oluşturduğu davetlere dokunur ve bunları Discord'un izin verdiği hızda siler. Cezanın logu, silinen davet sayısını belirtir.
+
+- **İstek üzerine**: `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` ve `/tempjail` komutlarının `delete-invites` seçeneği ya da sağ tıkla açılan [Yaptırım uygula](./moderation.mdx#context-menu) penceresindeki “**Davetlerini sil**” kutusu.
+- **Otomatik olarak** <span className="badge-premium">Premium</span>: pencerede, RaidProtect'in ardından davetleri sileceği cezaları işaretleyin (“**Yasaklama**”, “**Softban**”, “**Atma**”, “**Hapsetme**”). Discord üzerinden yapılan bir yasaklama veya atma da sayılır. Varsayılan olarak hiçbir ceza işaretli değildir. Premium olmadan satır “**Yalnızca istek üzerine (otomatik silme premium)**” gösterir.
+
+Komut seçeneği ve Yaptırım uygula penceresindeki kutu bu ayardan önceliklidir.
+
+:::info
+RaidProtect'in davetleri okuyup silebilmesi için **Sunucuyu Yönet** iznine ihtiyacı vardır. Bu izin yoksa cezanın logu bunu belirtir.
+:::
 
 ### Mute {#mute}
 
@@ -210,7 +229,7 @@ Timeout için 28 günlük sınır Discord tarafından dayatılır. Bu sürenin �
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Moderasyon**” sekmesini açın.
 3. “**Cezalar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Cezaların Gizliliği**” yanındaki “**Düzenle**” düğmesine tıklayın.
+4. “**Görünürlük ayarları**” yanındaki “**Düzenle**” düğmesine tıklayın.
 5. Pencerede istediğiniz “**Erişim seviyesi**”ni seçin:
 
 | **Seviye**                           | **Açıklama**                                                                                        |
@@ -235,7 +254,8 @@ Yaptırım sebeplerinde medyaların gösterimini yapılandırın. Bu seçenek de
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Moderasyon**” sekmesini açın.
 3. “**Cezalar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Medyaları göster**” yanındaki “**Etkinleştir**”e veya “**Devre dışı bırak**”a tıklayın.
+4. “**Görünürlük ayarları**” yanındaki “**Düzenle**” düğmesine tıklayın.
+5. “**Gerekçedeki görselleri göster**” seçeneğini işaretleyin veya işaretini kaldırın, ardından onaylayın.
 
 ## ✨ Cezaların isimleri <span className="badge-premium">Premium</span> {#custom-names}
 
@@ -281,7 +301,7 @@ Kabul edilen platformlar: Discord, Google Forms, appeal.gg, Appy, DraftBot ve Fl
 
 ## 🔗 Çift hesaplar {#alt}
 
-Identity Update ile (3.7.0 için planlanmıştır, şimdiden beta olarak kullanılabilir), aynı kişinin kullandığı hesaplar `/alt` komutuyla bağlanabilir: birini yasaklamak diğerlerini de yasaklar ve her yaptırım ayarlarınıza göre gruba yayılır. Her şey [Çift hesaplar](./alt-accounts.md) sayfasında açıklanır.
+Identity Update ile (deneme aşamasında, şimdiden beta olarak kullanılabilir), aynı kişinin kullandığı hesaplar `/alt` komutuyla bağlanabilir: birini yasaklamak diğerlerini de yasaklar ve her yaptırım ayarlarınıza göre gruba yayılır. Her şey [Çift hesaplar](./alt-accounts.md) sayfasında açıklanır.
 
 ## 📊 Yaptırım logları {#logs}
 
@@ -327,4 +347,4 @@ Evet, [yaptırımların gizliliğini](#sanctions-privacy) “**Devre dışı**�
 
 ### Discord AutoMod tarafından engellenen mesajlar yaptırım sayılır mı?
 
-Evet, varsayılan olarak: engellenen her mesaj, kural zaten bir timeout uygulamıyorsa veya üye aynı anda daha ağır bir yaptırım almıyorsa “**Discord Automod**” adına sessiz bir uyarı oluşturur. Bu uyarıyı `/settings` içinde, “**Moderasyon**” sekmesi, “**Yaptırımlar**” altında “**AutoMod'un engellediği mesajlar için uyarı**” ile kapatabilirsiniz. Bu uyarılar yalnızca pasif moderasyon logları etkinse kaydedilir.
+Evet, varsayılan olarak: engellenen her mesaj, kural zaten bir timeout uygulamıyorsa veya üye aynı anda daha ağır bir yaptırım almıyorsa “**Discord Automod**” adına sessiz bir uyarı oluşturur. Bu uyarıyı `/settings` içinde, “**Moderasyon**” sekmesi, “**Yaptırımlar**”, “**Senkronizasyon seçenekleri**” altında kapatabilirsiniz: “**Düzenle**”, ardından “**Engellenen mesajın yazarını uyar**” seçeneğinin işaretini kaldırın. Bu uyarılar yalnızca pasif moderasyon logları etkinse kaydedilir.

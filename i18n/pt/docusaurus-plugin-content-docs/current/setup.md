@@ -42,7 +42,7 @@ Na validação, o RaidProtect:
 
 - cria o canal `#raidprotect-logs` se ele não existir, visível para os administradores e para a pessoa que adicionou o bot;
 - retira de `@everyone` as permissões perigosas (Administrador, Banir, Expulsar, Gerenciar servidor, canais, cargos, mensagens, webhooks e threads, Mencionar @everyone, Colocar membros em castigo);
-- ativa cada módulo escolhido com seus valores padrão: prefixo `?`, Auto RaidMode com 10 membros em 10 segundos, captcha no modo Painel com o canal `#verificação` e o cargo `@Não verificado`, idade mínima de 6 horas, anti-spam e denúncias ativados, cargo `@Tag`, bloqueio de DMs, canal-armadilha do [HoneyPot](./features/honeypot.md).
+- ativa cada módulo escolhido com seus valores padrão: prefixo `?`, Auto RaidMode com 10 membros em 10 segundos, captcha com o canal `#verificação` e o cargo `@Não verificado`, idade mínima de 6 horas, anti-spam e denúncias ativados, cargo `@Tag`, bloqueio de DMs, canal-armadilha do [HoneyPot](./features/honeypot.md).
 
 :::tip Desativar um módulo
 Desmarcar um módulo em `/setup` não o desativa. Para desativar uma funcionalidade, passe por [`/settings`](#settings).
@@ -70,15 +70,17 @@ O comando `/settings` abre o painel de controle do RaidProtect. Ele é reservado
 
 As configurações são organizadas em cinco abas:
 
-- **Geral**: [idioma](./language.md), [comandos por mensagem](./guides/prefix.md), [permissões](./guides/prefix.md#permissions) e fuso horário do servidor.
+- **Geral**: [idioma](./language.md), [comandos por mensagem](./guides/prefix.md), [permissões](./guides/prefix.md#permissions), fuso horário do servidor e [hierarquia de cargos](#hierarchy).
 - **Chegadas**: [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [idade mínima da conta](./features/onboarding.md#minage), [cargos automáticos](./features/onboarding.md#autorole) e [mensagem de boas-vindas](./features/onboarding.md#welcome-message).
 - **Proteção**: [DISCON](./features/discon.md), [anti-spam](./features/anti-spam.mdx), [Automod](./features/automod.md) ([filtro de imagens](./features/scam-images.md), [outros servidores](./features/automod.md#servers) e [extensões de arquivos](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [slowmode preventivo](./features/slowmode.md), [Authentification Manager](./features/authentication-manager.mdx) e [Bloqueio de DMs](./features/dm-lock.mdx).
 - **Moderação**: [sanções](./features/sanctions.mdx), [contas duplicadas](./features/alt-accounts.md)\*, logs, [denúncias](./features/reports.md) e [transparência](./features/transparency.md).
 - **Utilitários**: [Cargo de Tag](./features/tag-role.md), [bloqueio de canal](./features/channel-lock.md), [cargo em serviço](./features/moderation.mdx#onduty) e cache de mensagens.
 
-\* Novidade da versão 3.7.0 (Identity Update), já disponível em beta.
+\* Faz parte da Identity Update, em experimentação e já disponível em beta.
 
 Cada linha exibe o valor atual da configuração e um botão: “**Configurar**” abre uma tela dedicada, “**Editar**” abre uma janela de entrada. Qualquer mudança se aplica imediatamente.
+
+O `/settings` abre mesmo que o RaidProtect não tenha as permissões **Gerenciar canais** ou **Gerenciar cargos**. Cada ação que precisa delas (“**Criar um para mim**”, ativar o captcha ou escolher o canal dele, canal do HoneyPot, do jail, das denúncias) recusa então nomeando as permissões ausentes. Na tela do captcha, o seletor de canal e os botões “**Criar**” e “**Ativar**” ficam desabilitados enquanto o RaidProtect não tiver **Expulsar membros** e **Gerenciar cargos**.
 
 Após uma atualização, um selo **Novo** sinaliza por duas semanas as configurações que acabaram de chegar, bem como a aba delas enquanto você não a tiver aberto.
 
@@ -99,6 +101,27 @@ O fuso horário serve para tudo o que o RaidProtect publica em horário fixo, co
 3. Escolha o seu deslocamento UTC, ou informe um identificador de fuso como `Europe/Paris` para que o horário de verão seja gerenciado automaticamente.
 
 Sem configuração, o servidor fica em UTC.
+
+### 🪜 Hierarquia de cargos {#hierarchy}
+
+O Discord só permite que um bot gerencie os cargos posicionados abaixo do seu cargo mais alto. Um cargo acima do RaidProtect, ele não pode dá-lo, removê-lo nem sancionar um membro que o tenha. A tela “**Hierarquia**” faz um balanço:
+
+1. Use o comando `/settings`.
+2. Na aba “**Geral**”, clique em “**Verificar**” ao lado de “**Hierarquia**”.
+
+<Settings start="hierarchy" />
+
+A tela mostra a posição do cargo mais alto do RaidProtect e, em seguida:
+
+- **Configurações que não podem funcionar**: os cargos acima do RaidProtect que ele precisa dar ou remover, como o cargo de jail ou um cargo automático, com a configuração que o usa.
+- **Cargos acima do RaidProtect**: cada um com o seu número de membros. O RaidProtect não pode sancionar esses membros.
+- **Cargos gerenciados por uma integração**: os de um bot, dos impulsos ou de uma assinatura. Ninguém os dá manualmente; acima do RaidProtect, eles apenas o impedem de sancionar os membros que os têm.
+
+Para corrigir, abra Configurações do servidor > Cargos, arraste o cargo do RaidProtect para cima dos cargos que ele deve gerenciar e clique em “**Verificar novamente**”. “**Como subir o RaidProtect**” lembra essas etapas.
+
+:::info
+Você só pode mover um cargo para abaixo do seu próprio cargo mais alto, exceto se for o dono do servidor.
+:::
 
 ### 🔄 Redefinir uma configuração {#reset}
 

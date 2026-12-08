@@ -22,6 +22,12 @@ function tabRows(tab: Tab, { s, flip }: Ctx): Component[] {
         line("iconPrefix", t("prefix.name", "Commandes par messages"), "`?`", edit("modal:prefix", "iconPrefixWhite"), t("prefix.deleteInvoke", "Suppression à l'invocation")),
         line("iconKey", "Permissions", t("perms.mirror", "Intégrations appliquées partout"), edit("modal:permissions", "iconKeyWhite")),
         line("iconTime", t("timezone.name", "Fuseau horaire"), "Europe/Paris (UTC+2)", edit("modal:timezone", "iconTimeWhite")),
+        line(
+          "iconRole",
+          t("hierarchy.name", "Hiérarchie"),
+          t("hierarchy.short", "Les rôles que RaidProtect ne peut ni donner, ni retirer, ni sanctionner."),
+          btn({ label: t("hierarchy.open", "Vérifier"), emoji: "iconRoleWhite", id: "hierarchy" })
+        ),
       ];
     case "arrivals":
       return [

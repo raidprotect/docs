@@ -534,11 +534,26 @@
   "premium.compare.row.disconVoice": {
     "message": "DISCON 狀態語音頻道"
   },
+  "premium.compare.row.autoDeleteInvites": {
+    "message": "自動刪除被處罰成員的邀請"
+  },
+  "premium.compare.row.inviteAutoLimit": {
+    "message": "邀請自動上限（999、990 或 950）"
+  },
   "premium.compare.cat.automod": {
     "message": "Automod"
   },
   "premium.compare.row.imageCatalog": {
     "message": "ScamLens 自訂圖片目錄（清單）"
+  },
+  "premium.compare.row.imageListSanction": {
+    "message": "每個 ScamLens 圖片清單各自的處罰"
+  },
+  "premium.compare.row.serverLists": {
+    "message": "每個清單的伺服器數量（其他伺服器篩選器）"
+  },
+  "premium.compare.row.serverListThresholds": {
+    "message": "自訂伺服器清單的成員數門檻"
   },
   "premium.compare.row.fileRules": {
     "message": "依頻道設定的副檔名規則"
@@ -563,6 +578,12 @@
   },
   "premium.compare.row.welcomeColor": {
     "message": "歡迎訊息顏色"
+  },
+  "premium.compare.row.welcomeTexts": {
+    "message": "隨機選擇的歡迎文字"
+  },
+  "premium.compare.row.welcomeCardColor": {
+    "message": "自選顏色的歡迎卡片背景"
   },
   "premium.compare.row.captchaIcon": {
     "message": "展現您伺服器形象的驗證碼"
@@ -5170,8 +5191,89 @@
     "description": "Mockup /settings V2"
   },
   "mockup.v2.welcome.textDoc": {
-    "message": "可用變數：`{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{server.name}` · `{server.member_count}` · `{server.id}`\n留空即可恢復預設訊息。",
+    "message": "可用變數：`{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{user.created}`（帳號建立時間，例如「3 年前」） · `{server.name}` · `{server.member_count}` · `{server.id}`\n留空即可恢復預設訊息。",
     "description": "Mockup /settings V2"
+  },
+  "mockup.v2.welcome.look": {
+    "message": "外觀"
+  },
+  "mockup.v2.welcome.options": {
+    "message": "選項"
+  },
+  "mockup.v2.welcome.optionsBtn": {
+    "message": "設定"
+  },
+  "mockup.v2.welcome.textRandom": {
+    "message": "每位新成員會隨機收到其中一則已填寫的訊息。"
+  },
+  "mockup.v2.welcome.textN1": {
+    "message": "訊息 1"
+  },
+  "mockup.v2.welcome.textLimit": {
+    "message": "最多 400 個字元。"
+  },
+  "mockup.v2.welcome.textN2": {
+    "message": "訊息 2"
+  },
+  "mockup.v2.welcome.textN3": {
+    "message": "訊息 3(Premium)"
+  },
+  "mockup.v2.welcome.textN4": {
+    "message": "訊息 4(Premium)"
+  },
+  "mockup.v2.welcome.lookFormat": {
+    "message": "訊息格式"
+  },
+  "mockup.v2.welcome.formatEmbed": {
+    "message": "嵌入框"
+  },
+  "mockup.v2.welcome.formatEmbedDesc": {
+    "message": "經典格式：文字與卡片放在嵌入框中。"
+  },
+  "mockup.v2.welcome.formatV2": {
+    "message": "元件 V2"
+  },
+  "mockup.v2.welcome.formatV2Desc": {
+    "message": "文字、卡片與按鈕合併在同一個區塊中。"
+  },
+  "mockup.v2.welcome.lookFormatHint": {
+    "message": "每次有成員加入時所發送訊息的外觀。"
+  },
+  "mockup.v2.welcome.lookBackground": {
+    "message": "卡片背景"
+  },
+  "mockup.v2.welcome.bgDefaultDesc": {
+    "message": "預設的 RaidProtect 漸層。"
+  },
+  "mockup.v2.welcome.bgLight": {
+    "message": "純淺色"
+  },
+  "mockup.v2.welcome.bgLightDesc": {
+    "message": "純淺色背景，無漸層。"
+  },
+  "mockup.v2.welcome.bgDark": {
+    "message": "純深色"
+  },
+  "mockup.v2.welcome.bgDarkDesc": {
+    "message": "純深色背景，無漸層。"
+  },
+  "mockup.v2.welcome.bgCustom": {
+    "message": "自訂顏色"
+  },
+  "mockup.v2.welcome.bgCustomDesc": {
+    "message": "您選擇的顏色，需使用 Premium。"
+  },
+  "mockup.v2.welcome.lookBackgroundHint": {
+    "message": "隨訊息發送的歡迎圖片背景。"
+  },
+  "mockup.v2.welcome.bgHex": {
+    "message": "背景顏色（Premium）"
+  },
+  "mockup.v2.welcome.bgHexHint": {
+    "message": "十六進位色碼，例如 #5865F2。填寫後會自動選擇「自訂顏色」。"
+  },
+  "mockup.v2.welcome.mentionDesc": {
+    "message": "提及後，訊息發送時會通知該成員。"
   },
   "mockup.v2.minage.jailDoc": {
     "message": "**尚未設定監禁角色**\n\n監禁會把過新的帳號留在伺服器中且看不到任何內容，並在正確的日期自動釋放。它需要監禁角色才能運作。\n\n請先設定，或退而選擇停權：大門同樣關閉到相同的日期，但帳號會離開伺服器。",
@@ -5548,6 +5650,9 @@
   "mockup.v2.antiraid.value": {
     "message": "10 秒內 10 位成員",
     "description": "Mockup /settings V2"
+  },
+  "mockup.v2.antiraid.frozenDesc2": {
+    "message": "新成員在驗證碼後等待，突襲結束後才能解答"
   },
   "mockup.v2.reports.name": {
     "message": "檢舉",
@@ -7812,6 +7917,54 @@
     "message": "嘗試次數用盡：封鎖 10 分鐘",
     "description": "Mockup v2 — captcha: failure action option \"Block 10 min\""
   },
+  "mockup.v2.captcha.test": {
+    "message": "測試驗證碼"
+  },
+  "mockup.v2.captcha.state": {
+    "message": "狀態"
+  },
+  "mockup.v2.captcha.statePh": {
+    "message": "選擇驗證碼狀態"
+  },
+  "mockup.v2.captcha.on": {
+    "message": "已啟用"
+  },
+  "mockup.v2.captcha.onDesc": {
+    "message": "頻道中的常駐按鈕會在 Discord Activity 中開啟謎題，供成員解開"
+  },
+  "mockup.v2.captcha.keypad": {
+    "message": "Discord 按鍵板（不建議）"
+  },
+  "mockup.v2.captcha.keypadDesc": {
+    "message": "在打亂的按鍵板上輸入圖片驗證碼，無需 Activity"
+  },
+  "mockup.v2.captcha.timeoutOffHint": {
+    "message": "未驗證的帳號會留在伺服器內，並可私訊成員。請設定時限，或使用 /dmlock 關閉私訊。"
+  },
+  "mockup.v2.captcha.consent": {
+    "message": "Activity 同意步驟"
+  },
+  "mockup.v2.captcha.consentHint": {
+    "message": "在謎題前顯示的資料告知步驟。國家未知的成員會被視為歐洲經濟區（EEA）的成員。"
+  },
+  "mockup.v2.captcha.consentPh": {
+    "message": "選擇誰會看到同意步驟"
+  },
+  "mockup.v2.captcha.consentOffDesc": {
+    "message": "不向任何人顯示此步驟"
+  },
+  "mockup.v2.captcha.consentEea": {
+    "message": "EEA 成員"
+  },
+  "mockup.v2.captcha.consentEeaDesc": {
+    "message": "向 EEA 成員及國家未知的成員顯示"
+  },
+  "mockup.v2.captcha.consentAll": {
+    "message": "所有人"
+  },
+  "mockup.v2.captcha.consentAllDesc": {
+    "message": "向所有成員顯示，無論其所在國家"
+  },
   "premium.compare.showAll": {
     "message": "查看其餘 {count} 列"
   },
@@ -7938,6 +8091,9 @@
   "mockup.v2.files.server.blocked": {
     "message": "封鎖的副檔名"
   },
+  "mockup.v2.files.server.docs": {
+    "message": "勾選群組、輸入以逗號分隔的副檔名（`exe, msi`），或兩者並用。開頭的句點可省略。"
+  },
   "mockup.v2.files.disguised.name": {
     "message": "一律拒絕損毀的檔案"
   },
@@ -7998,11 +8154,20 @@
   "mockup.v2.files.channels.blockDescription": {
     "message": "這些副檔名的檔案會被刪除"
   },
+  "mockup.v2.files.channels.hint": {
+    "message": "類別規則適用於其底下所有頻道。規則提到的副檔名，以最精確的規則為準：頻道，其次類別，最後伺服器。"
+  },
+  "mockup.v2.files.channels.premiumRequired": {
+    "message": "沒有 Premium 時，只會套用一條頻道規則，且無法使用類別；Premium 最多可設 {max} 條。"
+  },
   "mockup.v2.files.remove.title": {
     "message": "移除頻道"
   },
   "mockup.v2.files.remove.label": {
     "message": "要移除的頻道"
+  },
+  "mockup.v2.files.desc": {
+    "message": "封鎖某些副檔名，或只允許特定副檔名，可套用於整個伺服器或個別頻道。您的團隊不會被針對。"
   },
   "premium.scene.slowmode.off": {
     "message": "已關閉"
@@ -8247,5 +8412,147 @@
   },
   "mockup.captcha.cardMember": {
     "message": "第 1,234 位成員"
+  },
+  "learn.captcha-discord.s5.i6": {
+    "message": "若 Activity 無法開啟，成員可以在瀏覽器中完成驗證：該頁面同樣會經過 Discord 的代理伺服器，不會記錄其 IP 位址。",
+    "description": "li"
+  },
+  "mockup.v2.hierarchy.title": {
+    "message": "RaidProtect 眼中的層級"
+  },
+  "mockup.v2.hierarchy.name": {
+    "message": "層級"
+  },
+  "mockup.v2.hierarchy.broken": {
+    "message": "**無法運作的設定**\n以下身分組位於 RaidProtect 之上，但 RaidProtect 必須指派或移除它們："
+  },
+  "mockup.v2.hierarchy.brokenJail": {
+    "message": "監禁身分組"
+  },
+  "mockup.v2.hierarchy.description": {
+    "message": "Discord 只允許機器人管理位於其最高身分組以下的身分組。"
+  },
+  "mockup.v2.hierarchy.positionPrefix": {
+    "message": "RaidProtect 的最高身分組："
+  },
+  "mockup.v2.hierarchy.rank": {
+    "message": "第 4 位"
+  },
+  "mockup.v2.hierarchy.rankOf": {
+    "message": "共"
+  },
+  "mockup.v2.hierarchy.aboveTitle": {
+    "message": "2 個身分組位於 RaidProtect 之上"
+  },
+  "mockup.v2.hierarchy.aboveHint": {
+    "message": "RaidProtect 無法指派或移除這些身分組，也無法處分持有其中任一身分組的成員。"
+  },
+  "mockup.v2.hierarchy.members2": {
+    "message": "2 位成員"
+  },
+  "mockup.v2.hierarchy.members1": {
+    "message": "1 位成員"
+  },
+  "mockup.v2.hierarchy.managedTitle": {
+    "message": "1 個由整合管理的身分組"
+  },
+  "mockup.v2.hierarchy.managedHint": {
+    "message": "這些身分組屬於機器人、加成或訂閱：無法手動指派。若位於 RaidProtect 之上，只會使它無法處分持有這些身分組的成員。"
+  },
+  "mockup.v2.hierarchy.members14": {
+    "message": "14 位成員"
+  },
+  "mockup.v2.hierarchy.help": {
+    "message": "如何提升 RaidProtect 的位置"
+  },
+  "mockup.v2.hierarchy.recheck": {
+    "message": "重新檢查"
+  },
+  "mockup.v2.antispam.hubDesc": {
+    "message": "防止成員在伺服器中發送垃圾訊息。每個防垃圾功能都有各自的設定；被忽略的對象適用於全部功能。"
+  },
+  "mockup.v2.antispam.messages": {
+    "message": "訊息"
+  },
+  "mockup.v2.antispam.messagesHint": {
+    "message": "頻道中的洗版、重複內容、連結、提及與 selfbot。"
+  },
+  "mockup.v2.antispam.arrivals": {
+    "message": "加入"
+  },
+  "mockup.v2.antispam.openRaid": {
+    "message": "開啟 Auto RaidMode"
+  },
+  "mockup.v2.antispam.arrivalsHint": {
+    "message": "大量加入由 Auto RaidMode 處理。"
+  },
+  "mockup.v2.antispam.ignored": {
+    "message": "忽略"
+  },
+  "mockup.v2.antispam.ignoredHint": {
+    "message": "這些頻道、身分組與成員不會觸發此選單中的任何防垃圾功能。"
+  },
+  "mockup.v2.antispam.spamChannels": {
+    "message": "忽略「spam」頻道"
+  },
+  "mockup.v2.antispam.spamChannelsHint": {
+    "message": "名稱包含「spam」的頻道將被 Antispam 忽略。"
+  },
+  "mockup.v2.antispam.listsOnly": {
+    "message": "注意：只有所選的身分組與成員獲得豁免，不再依權限豁免任何人。"
+  },
+  "mockup.v2.antispam.messagesTitle": {
+    "message": "訊息防垃圾"
+  },
+  "mockup.v2.antispam.messagesDesc": {
+    "message": "偵測垃圾訊息（洗版、重複內容、連結、提及、selfbot 等）並處分發送者。每種垃圾訊息都有各自的處分。"
+  },
+  "mockup.v2.antispam.durationHint2": {
+    "message": "觸發條件沒有專屬時長時，套用於有時長的處罰（禁言、超時、監禁）。"
+  },
+  "mockup.v2.sanctions.cleanup": {
+    "message": "被處分成員的清理"
+  },
+  "mockup.v2.sanctions.cleanupMessages": {
+    "message": "封鎖時刪除的訊息"
+  },
+  "mockup.v2.sanctions.banDeleteNone": {
+    "message": "不刪除"
+  },
+  "mockup.v2.sanctions.cleanupInvites": {
+    "message": "已刪除的邀請連結"
+  },
+  "mockup.v2.sanctions.cleanupInvitesValue": {
+    "message": "停權、踢出"
+  },
+  "mockup.v2.cleanup.banDelete": {
+    "message": "停權時刪除訊息"
+  },
+  "mockup.v2.cleanup.banDeleteHint": {
+    "message": "適用於版主未指定時長的所有停權：`/ban`、`?ban`、`/tempban`、右鍵選單、`/modview`、檢舉以及關聯帳號。自動處分沿用各自的設定。"
+  },
+  "mockup.v2.cleanup.6h": {
+    "message": "6 小時"
+  },
+  "mockup.v2.cleanup.12h": {
+    "message": "12 小時"
+  },
+  "mockup.v2.cleanup.3d": {
+    "message": "3 天"
+  },
+  "mockup.v2.cleanup.7d": {
+    "message": "7 天"
+  },
+  "mockup.v2.cleanup.invites": {
+    "message": "刪除被處分成員的邀請連結"
+  },
+  "mockup.v2.cleanup.invitesHint": {
+    "message": "每個勾選的處分執行之後，RaidProtect 會刪除該成員建立的邀請。直接在 Discord 進行的停權與踢出也算在內。指令的 `delete-invites` 選項，以及「處罰使用者」視窗（在成員上按右鍵）的核取方塊，優先於此設定。"
+  },
+  "mockup.v2.hierarchy.short": {
+    "message": "RaidProtect 無法指派、移除或對其處分的身分組。"
+  },
+  "mockup.v2.hierarchy.open": {
+    "message": "檢查"
   }
 }

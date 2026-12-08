@@ -37,15 +37,15 @@ RaidProtect のすべてのコマンドを、カテゴリー別にまとめて�
 
 | コマンド | プロトタイプ | 説明 |
 |---|---|---|
-| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--silent] [reason]` | ユーザーを、永久に、または指定した期間だけ BAN します。 |
-| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--silent] [reason]` | ユーザーを、指定した期間だけ BAN します。 |
-| [`/softban`](./features/moderation.mdx#softban) | `/softban (@user) [--delete-messages=duration] [--silent] [reason]` | メンバーを BAN してすぐに解除し、そのメッセージを削除します。 |
+| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | ユーザーを、永久に、または指定した期間だけ BAN します。 |
+| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | ユーザーを、指定した期間だけ BAN します。 |
+| [`/softban`](./features/moderation.mdx#softban) | `/softban (@user) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | メンバーを BAN してすぐに解除し、そのメッセージを削除します。 |
 | [`/unban`](./features/moderation.mdx#unban) | `/unban (@user) [--silent] [reason]` | BAN を解除します。 |
-| [`/kick`](./features/moderation.mdx#kick) | `/kick (@user) [--silent] [reason]` | メンバーをサーバーからキックします。 |
+| [`/kick`](./features/moderation.mdx#kick) | `/kick (@user) [--delete-invites] [--silent] [reason]` | メンバーをサーバーからキックします。 |
 | [`/mute`](./features/moderation.mdx#timeout) | `/mute (@user) (duration) [--force-timeout] [--silent] [reason]` | メンバーを黙らせます（ミュートロールまたは Discord のタイムアウト）。 |
 | [`/unmute`](./features/moderation.mdx#untimeout) | `/unmute (@user) [--silent] [reason]` | メンバーのミュート／タイムアウトを解除します。 |
-| [`/jail`](./features/moderation.mdx#jail) | `/jail (@user) [--silent] [reason]` | Jail ロールでメンバーを監禁します。 |
-| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@user) (duration) [--silent] [reason]` | メンバーを、指定した期間だけ監禁します。 |
+| [`/jail`](./features/moderation.mdx#jail) | `/jail (@user) [--delete-invites] [--silent] [reason]` | Jail ロールでメンバーを監禁します。 |
+| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@user) (duration) [--delete-invites] [--silent] [reason]` | メンバーを、指定した期間だけ監禁します。 |
 | [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@user) [--silent] [reason]` | メンバーを Jail から解放します。 |
 | [`/warn`](./features/moderation.mdx#warn) | `/warn (@user) [--silent] [reason]` | DM でメンバーに正式に警告します。 |
 
@@ -54,7 +54,7 @@ RaidProtect のすべてのコマンドを、カテゴリー別にまとめて�
 | コマンド | プロトタイプ | 説明 |
 |---|---|---|
 | [`/clear`](./features/moderation.mdx#clear) | `/clear (amount) [@user]` | チャンネル内のメッセージを 2〜100 件削除します。 |
-| [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | チャンネル内、またはユーザーの最後に削除されたメッセージを取得します（1 時間以内。メッセージのキャッシュが必要）。 |
+| [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | チャンネル内、またはユーザーの最後に削除されたメッセージを取得します（1 時間以内。メッセージのキャッシュが必要。[Logging Update](./features/logs.md#cache) では無料版 30 分、Premium 24 時間）。 |
 | [`/modview`](./features/moderation.mdx#modview) | `/modview (@user)` | メンバーの一元化されたモデレーションビュー（処罰、メモ、snipe）を開きます。 |
 | [`/note`](./features/moderation.mdx#note) | `/note (@user)` | メンバーの内部モデレーションメモを追加または編集します。 |
 | [`/nick`](./features/moderation.mdx#nick) | `/nick (@user) [pseudo]` | サーバーでのメンバーのニックネームを変更します（空欄でリセット）。 |
@@ -77,7 +77,7 @@ RaidProtect のすべてのコマンドを、カテゴリー別にまとめて�
 | [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | 既存の処罰の理由または期間を変更します。 |
 | [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | 履歴から処罰を削除します。 |
 | [`/my-sanctions`](./features/utilities.mdx#my-sanctions) | `/my-sanctions` | メンバーが自分自身の処罰を確認できます。 |
-| [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | 同一人物のアカウントを連携し、処罰を共有させます（3.7.0 の新機能、ベータで利用可能）。 |
+| [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | 同一人物のアカウントを連携し、処罰を共有させます（Identity Update、試験運用中、ベータで利用可能）。 |
 
 ## アンチレイド {#antiraid}
 
@@ -113,6 +113,11 @@ RaidProtect のすべてのコマンドを、カテゴリー別にまとめて�
 | [`/serverinfo`](./features/utilities.mdx#serverinfo) | `/serverinfo` | サーバーの情報を表示します。 |
 | [`/discord-sanctions`](./features/utilities.mdx#discord-sanctions) | `/discord-sanctions [@user]` | ユーザーに対する Discord の処罰（DSA）を表示します。ユーザーを指定しない場合は全体の統計を表示します。 |
 | [`/inviteinfo`](./features/utilities.mdx#inviteinfo) | `/inviteinfo (invite)` | Discord の招待（コードまたはリンク）の情報を表示します。 |
+| [`/invites`](./features/invites.md) | `/invites` | サーバーの招待の統計を 1,000 件の上限と照らし合わせて表示し、高度な招待を作成します。 |
+| [`/roleinfo`](./features/utilities.mdx#roleinfo) | `/roleinfo (@&role)` | ロールの詳細を表示します：危険な権限、チャンネルのオーバーライド、そのロールを使う設定。 |
+| [`/channel info`](./features/utilities.mdx#channel-info) | `/channel info [#channel]` | チャンネルの詳細を表示します：アクセス、ロールのオーバーライド、そのチャンネルを使う設定。 |
+| [`/emojis info`](./features/utilities.mdx#emojis-info) | `/emojis info (emoji)` | 絵文字の詳細を表示します：作成者、許可されたロール、サーバー内の使用箇所。 |
+| [`/emojis roles`](./features/utilities.mdx#emojis-roles) | `/emojis roles (emoji)` | サーバーの絵文字を使えるロールを選びます。 |
 | [`/prune`](./features/utilities.mdx#prune) | `/prune [duration]` | インタラクティブなメニューで、非アクティブなメンバーを整理します。 |
 | [`/channel duplicate`](./features/utilities.mdx#channel-duplicate) | `/channel duplicate (#channel)` | 設定と権限を含めてチャンネルを複製します。 |
 | [`/channel clear`](./features/utilities.mdx#channel-clear) | `/channel clear (#channel)` | チャンネルを削除し、同じ内容で再作成します。 |

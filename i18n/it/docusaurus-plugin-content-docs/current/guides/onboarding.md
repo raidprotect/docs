@@ -36,8 +36,6 @@ RaidProtect imposta da solo i permessi del canale `#verifica` e del ruolo `@Non 
    - Verifica che il ruolo `@Non verificato` **abbia** il permesso di **vedere il canale** e **leggere la cronologia dei messaggi**.
    - `@Non verificato` **non deve** poter inviare messaggi: la verifica si fa con il pulsante “**Verifica**”.
 
-{/* ![Screenshot della verifica dei permessi del canale](../assets/rp-verification-channel-permissions.webp) : mostra “Inviare messaggi” autorizzato, vero solo in modalità Sfida */}
-
 ## 3️⃣ Verificare la categoria di benvenuto {#default-category}
 
 Se preferisci correggere a mano:

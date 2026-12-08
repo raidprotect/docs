@@ -37,15 +37,15 @@ Alle RaidProtect-Befehle, gruppiert nach Kategorie. Klicken Sie auf den Namen ei
 
 | Befehl | Prototyp | Beschreibung |
 |---|---|---|
-| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=dauer] [--silent] [reason]` | Bannt einen Benutzer, dauerhaft oder für die angegebene Dauer. |
-| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=dauer] [--silent] [reason]` | Bannt einen Benutzer für eine festgelegte Dauer. |
-| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=dauer] [--silent] [reason]` | Bannt und entbannt ein Mitglied, um seine Nachrichten zu löschen. |
+| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=dauer] [--delete-invites] [--silent] [reason]` | Bannt einen Benutzer, dauerhaft oder für die angegebene Dauer. |
+| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=dauer] [--delete-invites] [--silent] [reason]` | Bannt einen Benutzer für eine festgelegte Dauer. |
+| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=dauer] [--delete-invites] [--silent] [reason]` | Bannt und entbannt ein Mitglied, um seine Nachrichten zu löschen. |
 | [`/unban`](./features/moderation.mdx#unban) | `/unban (@user) [--silent] [reason]` | Hebt einen Bann auf. |
-| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--silent] [reason]` | Kickt ein Mitglied vom Server. |
+| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--delete-invites] [--silent] [reason]` | Kickt ein Mitglied vom Server. |
 | [`/mute`](./features/moderation.mdx#timeout) | `/mute (@member) (duration) [--force-timeout] [--silent] [reason]` | Schaltet ein Mitglied stumm (Mute-Rolle oder Discord-Timeout). |
 | [`/unmute`](./features/moderation.mdx#untimeout) | `/unmute (@member) [--silent] [reason]` | Hebt das Mute / Timeout eines Mitglieds auf. |
-| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--silent] [reason]` | Sperrt ein Mitglied über die Jail-Rolle ein. |
-| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--silent] [reason]` | Sperrt ein Mitglied für eine festgelegte Dauer ein. |
+| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--delete-invites] [--silent] [reason]` | Sperrt ein Mitglied über die Jail-Rolle ein. |
+| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]` | Sperrt ein Mitglied für eine festgelegte Dauer ein. |
 | [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@member) [--silent] [reason]` | Lässt ein Mitglied aus dem Jail frei. |
 | [`/warn`](./features/moderation.mdx#warn) | `/warn (@member) [--silent] [reason]` | Verwarnt ein Mitglied formell per DM. |
 
@@ -54,7 +54,7 @@ Alle RaidProtect-Befehle, gruppiert nach Kategorie. Klicken Sie auf den Namen ei
 | Befehl | Prototyp | Beschreibung |
 |---|---|---|
 | [`/clear`](./features/moderation.mdx#clear) | `/clear (amount) [@user]` | Löscht 2 bis 100 Nachrichten in einem Kanal. |
-| [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | Ruft die zuletzt gelöschte Nachricht eines Kanals oder eines Benutzers ab (1 Stunde, erfordert die Zwischenspeicherung von Nachrichten). |
+| [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | Ruft die zuletzt gelöschte Nachricht eines Kanals oder eines Benutzers ab (1 Stunde, erfordert die Zwischenspeicherung von Nachrichten; 30 Min. kostenlos und 24 Std. Premium mit dem [Logging Update](./features/logs.md#cache)). |
 | [`/modview`](./features/moderation.mdx#modview) | `/modview (@user)` | Öffnet eine zentrale Moderationsansicht eines Mitglieds (Sanktionen, Notiz, Snipe). |
 | [`/note`](./features/moderation.mdx#note) | `/note (@user)` | Fügt die interne Moderationsnotiz eines Mitglieds hinzu oder ändert sie. |
 | [`/nick`](./features/moderation.mdx#nick) | `/nick (@user) [pseudo]` | Ändert den Spitznamen eines Mitglieds auf dem Server (leer zum Zurücksetzen). |
@@ -77,7 +77,7 @@ Alle RaidProtect-Befehle, gruppiert nach Kategorie. Klicken Sie auf den Namen ei
 | [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | Ändert den Grund oder die Dauer einer bestehenden Sanktion. |
 | [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | Entfernt eine Sanktion aus dem Verlauf. |
 | [`/meine-sanktionen`](./features/utilities.mdx#my-sanctions) | `/meine-sanktionen` | Ermöglicht es einem Mitglied, seine eigenen Sanktionen einzusehen. |
-| [`/alt`](./features/alt-accounts.md) | `/alt [@mitglied] [@anderes]` | Verknüpft die Konten ein und derselben Person, damit sie ihre Sanktionen teilen (Neuheit der Version 3.7.0, als Beta verfügbar). |
+| [`/alt`](./features/alt-accounts.md) | `/alt [@mitglied] [@anderes]` | Verknüpft die Konten ein und derselben Person, damit sie ihre Sanktionen teilen (Identity Update, in der Experimentierphase, als Beta verfügbar). |
 
 ## Anti-Raid {#antiraid}
 
@@ -113,6 +113,11 @@ Alle RaidProtect-Befehle, gruppiert nach Kategorie. Klicken Sie auf den Namen ei
 | [`/serverinfo`](./features/utilities.mdx#serverinfo) | `/serverinfo` | Zeigt Informationen über den Server an. |
 | [`/discord-sanctions`](./features/utilities.mdx#discord-sanctions) | `/discord-sanctions [@user]` | Zeigt die Discord-Sanktionen (DSA) eines Benutzers an, oder ohne Benutzer die globalen Statistiken. |
 | [`/inviteinfo`](./features/utilities.mdx#inviteinfo) | `/inviteinfo (invite)` | Zeigt die Informationen einer Discord-Einladung an (Code oder Link). |
+| [`/invites`](./features/invites.md) | `/invites` | Zeigt die Statistiken der Einladungen des Servers im Verhältnis zum Limit von 1.000 an und erstellt erweiterte Einladungen. |
+| [`/roleinfo`](./features/utilities.mdx#roleinfo) | `/roleinfo (@&role)` | Zeigt das Profil einer Rolle an: gefährliche Berechtigungen, Kanal-Überschreibungen, Einstellungen, die sie verwenden. |
+| [`/channel info`](./features/utilities.mdx#channel-info) | `/channel info [#channel]` | Zeigt das Profil eines Kanals an: Zugriff, Überschreibungen der Rollen, Einstellungen, die ihn verwenden. |
+| [`/emojis info`](./features/utilities.mdx#emojis-info) | `/emojis info (emoji)` | Zeigt das Profil eines Emojis an: Ersteller, erlaubte Rollen, Stellen im Server. |
+| [`/emojis roles`](./features/utilities.mdx#emojis-roles) | `/emojis roles (emoji)` | Wählt die Rollen, die ein Emoji des Servers verwenden dürfen. |
 | [`/prune`](./features/utilities.mdx#prune) | `/prune [duration]` | Entfernt inaktive Mitglieder über ein interaktives Menü. |
 | [`/channel duplicate`](./features/utilities.mdx#channel-duplicate) | `/channel duplicate (#channel)` | Dupliziert einen Kanal mit seinen Einstellungen und Berechtigungen. |
 | [`/channel clear`](./features/utilities.mdx#channel-clear) | `/channel clear (#channel)` | Löscht und erstellt einen Kanal identisch neu. |

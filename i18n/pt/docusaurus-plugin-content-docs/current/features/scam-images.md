@@ -16,7 +16,7 @@ O ScamLens está **ativado por padrão assim que o RaidProtect chega ao seu serv
 
 ## ❓ Como funciona? {#working}
 
-O ScamLens compara cada imagem publicada com os golpes conhecidos. Nada é lido do texto das mensagens.
+O ScamLens compara cada imagem publicada com os golpes conhecidos, incluindo as imagens adicionadas a uma mensagem ao editá-la: elas são analisadas como as de uma nova mensagem. Nada é lido do texto das mensagens.
 
 Conforme a correspondência encontrada:
 
@@ -76,6 +76,10 @@ As imagens de uma lista são excluídas assim que reaparecem no seu servidor, e 
 ### Sanção de uma lista {#list-sanction}
 
 Cada lista tem sua própria tela. Clique em “**Configurar**” ao lado da lista, depois escolha “**Sanção desta lista**” e, se necessário, a duração dela. “**Como o filtro**” (padrão) mantém a sanção do filtro Imagens.
+
+### Excluir uma lista {#delete-list}
+
+Na tela da lista, “**Excluir a lista**” a apaga após confirmação: as imagens de referência dela deixam de ser detectadas e a sanção própria dela desaparece. As sanções já aplicadas permanecem. É definitivo. Uma lista criada no Premium pode ser excluída mesmo depois do fim da assinatura.
 
 ### Canal de verificação {#review}
 

@@ -41,7 +41,7 @@ Tre comportamenti si regolano separatamente, ciascuno su una di queste modalità
 | **Messaggio inoltrato o link di un canale** | Il messaggio inoltrato da quel server, o contenente un link a uno dei suoi canali o dei suoi eventi, viene eliminato. |
 | **Tag del server visualizzato** | Il membro viene messo in **quarantena** con il [ruolo Jail](./sanctions.mdx#jail). Viene revocata non appena toglie il tag. |
 
-Il tuo server passa sempre, con qualsiasi dei suoi inviti, e il tuo team (permessi **Gestire il server** o **Gestire i messaggi**) non viene mai preso di mira.
+Il tuo server passa sempre, con qualsiasi dei suoi inviti, e il tuo team (permessi **Gestire il server** o **Gestire i messaggi**) non viene mai preso di mira. Anche gli inviti e i tag dei server di RaidProtect passano sempre.
 
 ### Configurazione {#servers-config}
 
@@ -52,7 +52,7 @@ Il tuo server passa sempre, con qualsiasi dei suoi inviti, e il tuo team (permes
 
 #### Inviti di amicizia e di gruppo <span className="badge-premium">Premium</span> {#servers-private}
 
-Un invito di amicizia o di gruppo privato non porta a nessun server. Con la modalità “**Invito**” (non appena non è su “**Disattivato**”), il selettore “**Inviti di amicizia e di gruppo**” ne regola la sorte a parte:
+Un invito di amicizia o di gruppo privato non porta a nessun server. In fondo alla schermata degli [elenchi](#servers-lists), il selettore “**Inviti di amicizia e di gruppo**” ne regola la sorte a parte, non appena la modalità “**Invito**” non è su “**Disattivato**”:
 
 - “**Segui la lista**” *(predefinito)*: passano con la blocklist e vengono eliminati con l'allowlist.
 - “**Sempre consentiti**”: accettati, qualunque sia la lista.
@@ -70,25 +70,46 @@ Ogni messaggio rifiutato viene eliminato. In “**Sanzione dei messaggi eliminat
 
 La sanzione si applica al massimo una volta al minuto e per membro: un membro che incolla più inviti di fila viene sanzionato una sola volta.
 
-### Canali ignorati {#servers-ignored}
+Se l'[AutoMod di Discord](./anti-spam.mdx#automod) ha già bloccato il messaggio, non c'è niente da eliminare: applichiamo la nostra sanzione solo se è più pesante di quella di Discord.
 
-In “**Canali e categorie ignorati**”, scegli fino a 25 canali o categorie in cui il filtro lascia passare tutto, per esempio il tuo canale delle partnership. Nessun messaggio di questi canali, dei loro thread o dei canali di queste categorie viene eliminato o sanzionato. Possono essere scelti anche i canali annunci e i forum.
+### Eccezioni {#servers-ignored}
 
-Il controllo del **tag del server** mostrato resta attivo ovunque: riguarda il membro, non il canale in cui scrive.
+La schermata “**Eccezioni**” raggruppa ciò che il filtro lascia sempre passare, 25 al massimo per ogni selettore:
 
-:::info Identity Update (3.7.0)
-Nella beta, i canali ignorati passano in una schermata “**Eccezioni**”, che aggiunge **ruoli ignorati** e **membri ignorati** (25 al massimo ciascuno). Un messaggio di un membro ignorato, o che ha un ruolo ignorato, non viene né eliminato né sanzionato. Comodo per un membro del tuo team che pubblica gli inviti dei tuoi partner senza avere il permesso Gestire i messaggi.
-:::
+- “**Canali e categorie ignorati**”: per esempio il tuo canale delle partnership. Nessun messaggio di questi canali, dei loro thread o dei canali di queste categorie viene eliminato o sanzionato. Possono essere scelti anche i canali annunci e i forum.
+- “**Ruoli ignorati**”: nessun messaggio di un membro che ha uno di questi ruoli viene eliminato o sanzionato.
+- “**Membri ignorati**”: nessun messaggio di questi membri viene eliminato o sanzionato. Comodo per un membro del tuo team che pubblica gli inviti dei tuoi partner senza avere il permesso Gestire i messaggi.
+
+Il controllo del **tag del server** mostrato resta attivo nei canali ignorati: riguarda il membro, non il canale in cui scrive.
 
 ### Elenchi di server {#servers-lists}
 
-1. Clicca su “**Aggiungi un server**”.
-2. Incolla un invito del server ancora valido (ad es. `discord.gg/esempio`): ne vengono letti il nome e l'ID. Un ID da solo non è più accettato.
-3. Scegli l'elenco: blocklist o allowlist.
+Gli elenchi hanno una schermata propria: nella schermata del filtro, clicca su “**Configurare**” accanto a “**Liste**”. Riunisce, dall'alto in basso, la blocklist e i suoi due interruttori, l'allowlist e i suoi due interruttori, poi gli [inviti di amicizia e di gruppo](#servers-private).
 
-Un server già presente cambia semplicemente elenco. “**Rimuovi**” toglie uno o più server dagli elenchi.
+Ogni elenco ha il suo selettore, “**Blocklist**” e “**Allowlist**”, con il numero di server che contiene. Un secondo selettore mostra il seguito dell'elenco oltre i 25 server.
 
-**Limiti:** 25 server in totale nei due elenchi.
+1. Nel selettore dell'elenco, scegli “**Aggiungi server**”.
+2. Incolla uno o più inviti ancora validi (ad es. `discord.gg/esempio`), separati da virgole, spazi o a capo: il nome e l'ID di ogni server ne vengono letti. Un ID da solo non è accettato. Un invito non valido o scaduto viene segnalato senza bloccare gli altri.
+
+Un server già presente cambia semplicemente elenco. Per rimuovere dei server, selezionali nel selettore del loro elenco.
+
+**Limiti:** 25 server per elenco, 50 per elenco con il [Premium](/it/premium). Senza Premium, il secondo selettore è disattivato e annuncia i 25 posti in più; un server che torna al gratuito mantiene le sue voci.
+
+#### Interruttori degli elenchi {#servers-switches}
+
+Quattro interruttori completano gli elenchi senza occuparvi posto. Ognuno si legge come una voce del suo elenco: “**Includi**” la aggiunge, “**Rimuovi**” la toglie. Sotto la blocklist:
+
+- “**Server 18+**”: rifiuta gli inviti verso un server che Discord segna come 18+.
+- “**Server con meno di 1.000 membri**”: rifiuta gli inviti verso i piccoli server.
+
+Sotto l'allowlist:
+
+- “**Server verificati**”: accetta gli inviti verso un server verificato da Discord (marchi, editori, creator) e i server ufficiali di Discord, come Discord Town Hall e Discord Developers.
+- “**Server con più di 10.000 membri**”: accetta gli inviti verso i grandi server.
+
+Gli interruttori della blocklist servono solo se “**Invito**” è in blocklist, e quelli dell'allowlist solo se è in allowlist (i server verificati valgono anche per gli altri comportamenti impostati in allowlist). Un interruttore senza effetto lo segnala sotto il suo nome. I messaggi inoltrati, i link di canale e i tag portano solo l'ID del server: le soglie di membri e il 18+ non li riguardano. Il tuo server e quelli di RaidProtect passano sempre.
+
+Con il [Premium](/it/premium), le due soglie di membri si personalizzano: il pulsante “**Configura**” sostituisce “**Includi**” e apre una finestra in cui spunti l'interruttore e inserisci il numero di membri (fino a 1.000.000). Se lasciata vuota, la soglia riprende il suo valore predefinito, 1.000 per i piccoli server e 10.000 per i grandi.
 
 :::tip
 Per autorizzare solo gli inviti dei tuoi partner, imposta “**Invito**” su “**Allowlist**” e aggiungi i tuoi partner all'allowlist. Un'allowlist vuota rifiuta tutti gli inviti verso altri server.

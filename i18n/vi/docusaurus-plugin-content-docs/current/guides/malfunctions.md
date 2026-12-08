@@ -37,11 +37,11 @@ Nếu bạn vẫn gặp lỗi dù đã làm theo những lời khuyên này, [h�
 
 [Chống spam](../features/anti-spam.mdx) là một trong những tính năng chính của RaidProtect, và sẽ thật phiền nếu nó không hoạt động. Nhưng yên tâm, phần lớn thời gian đó không phải chuyện gì nghiêm trọng. 😇 
 
-- **Nếu chống spam yêu cầu dừng spam** nhưng không xử phạt, nhiều khả năng là do thiếu quyền. Hãy nhớ rằng bot phải có quyền Quản trị viên và nằm ngang với các quản trị viên trong thứ tự vai trò.
+- **Nếu chống spam yêu cầu dừng spam** nhưng không xử phạt, nhiều khả năng là do thiếu quyền. Hãy nhớ rằng bot phải có quyền Quản trị viên và nằm ngang với các quản trị viên trong thứ tự vai trò. Màn hình [“**Thứ bậc vai trò**”](../setup.md#hierarchy) của `/settings` liệt kê các vai trò nằm trên nó.
 
 - **Kiểm tra cấu hình chống spam.** Nghe thì ngớ ngẩn, nhưng có người quên rằng mình đã bỏ qua một kênh. Một kênh có tên chứa “spam” cũng luôn bị bỏ qua.
 
-- **Chạy một lần mô phỏng.** Trong màn hình chống spam, nút “**Mô phỏng**” cho bạn biết, với một thành viên, một kênh và một loại spam nhất định, chống spam có kích hoạt hay không và nếu không thì vì sao (mô-đun bị tắt, kênh hoặc vai trò bị bỏ qua, thành viên ở trên bot…). [Lệnh `/feedback`](../features/utilities.mdx#feedback) cũng đề xuất chẩn đoán này khi bạn báo lỗi chống spam.
+- **Chạy một lần mô phỏng.** Trong màn hình “**Tin nhắn**” của chống spam, nút “**Mô phỏng**” cho bạn biết, với một thành viên, một kênh và một loại spam nhất định, chống spam có kích hoạt hay không và nếu không thì vì sao (mô-đun bị tắt, kênh hoặc vai trò bị bỏ qua, thành viên ở trên bot…). [Lệnh `/feedback`](../features/utilities.mdx#feedback) cũng đề xuất chẩn đoán này khi bạn báo lỗi chống spam.
 
 - **Kiểm tra quyền của người spam.** Các thành viên đội ngũ (Quản trị viên, Quản lý máy chủ, Quản lý tin nhắn) bị bỏ qua chừng nào bạn chưa tự bỏ qua vai trò hay thành viên nào. Nếu bạn thử chống spam trên chính máy chủ của mình, nó có thể sẽ không phát hiện bạn.
 

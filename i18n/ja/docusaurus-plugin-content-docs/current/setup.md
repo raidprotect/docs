@@ -42,7 +42,7 @@ Discord の[コミュニティモード](./guides/community.md)が必要なの�
 
 - `#raidprotect-logs` チャンネルが存在しなければ作成します。管理者とボットを追加した人にだけ表示されます。
 - `@everyone` から危険な権限（管理者、BAN、キック、サーバー管理、チャンネル・ロール・メッセージ・ウェブフック・スレッドの管理、@everyone のメンション、メンバーのタイムアウト）を外します。
-- 選んだ各モジュールを既定値で有効にします。プレフィックス `?`、オート RaidMode は 10 秒間に 10 人、キャプチャはパネルモードで `#認証` チャンネルと `@未認証` ロール、アカウントの最低作成日数は 6 時間、スパム対策と通報を有効化、`@Tag` ロール、DM の遮断、[ハニーポット](./features/honeypot.md)の罠チャンネル。
+- 選んだ各モジュールを既定値で有効にします。プレフィックス `?`、オート RaidMode は 10 秒間に 10 人、キャプチャは `#認証` チャンネルと `@未認証` ロール、アカウントの最低作成日数は 6 時間、スパム対策と通報を有効化、`@Tag` ロール、DM の遮断、[ハニーポット](./features/honeypot.md)の罠チャンネル。
 
 :::tip モジュールを無効にする
 `/setup` でモジュールのチェックを外しても、無効にはなりません。機能を停止するには、[`/settings`](#settings) を使ってください。
@@ -70,15 +70,17 @@ Discord の[コミュニティモード](./guides/community.md)が必要なの�
 
 設定は 5 つのタブに整理されています。
 
-- **全般**：[言語](./language.md)、[メッセージコマンド](./guides/prefix.md)、[権限](./guides/prefix.md#permissions)、サーバーのタイムゾーン。
+- **全般**：[言語](./language.md)、[メッセージコマンド](./guides/prefix.md)、[権限](./guides/prefix.md#permissions)、サーバーのタイムゾーン、[ロール階層](#hierarchy)。
 - **参加**：[オート RaidMode](./features/raid-mode.md)、[キャプチャ](./features/captcha.md)、[アカウントの最低作成日数](./features/onboarding.md#minage)、[自動ロール](./features/onboarding.md#autorole)、[ようこそメッセージ](./features/onboarding.md#welcome-message)。
 - **保護**：[DISCON](./features/discon.md)、[スパム対策](./features/anti-spam.mdx)、[Automod](./features/automod.md)（[画像フィルター](./features/scam-images.md)、[他のサーバー](./features/automod.md#servers)、[ファイルの拡張子](./features/automod.md#files)）、[ハニーポット](./features/honeypot.md)、[予防スローモード](./features/slowmode.md)、[Authentification Manager](./features/authentication-manager.mdx)、[DM の遮断](./features/dm-lock.mdx)。
 - **モデレーション**：[処罰](./features/sanctions.mdx)、[複数アカウント](./features/alt-accounts.md)\*、ログ、[通報](./features/reports.md)、[透明性](./features/transparency.md)。
 - **ユーティリティ**：[タグロール](./features/tag-role.md)、[チャンネルロック](./features/channel-lock.md)、[勤務中ロール](./features/moderation.mdx#onduty)、メッセージのキャッシュ。
 
-\* バージョン 3.7.0（Identity Update）の新機能で、すでにベータで利用できます。
+\* Identity Update の一部で、試験運用中、すでにベータで利用できます。
 
 各行には、設定の現在の値とボタンが表示されます。「**設定**」は専用の画面を開き、「**編集**」は入力ウィンドウを開きます。変更はすべて即座に反映されます。
+
+RaidProtect に**チャンネルの管理**または**ロールの管理**の権限がなくても、`/settings` は開きます。これらが必要な操作（「**代わりに作成する**」、キャプチャの有効化やチャンネルの選択、HoneyPot・Jail・通報のチャンネル）は、不足している権限を示して拒否されます。キャプチャの画面では、RaidProtect に**メンバーをキック**と**ロールの管理**の権限がない間、チャンネルのセレクターと「**作成**」「**有効にする**」ボタンが無効になります。
 
 アップデート後の 2 週間は、追加されたばかりの設定に**新着**バッジが表示されます。そのタブも、開くまでバッジが付きます。
 
@@ -99,6 +101,27 @@ Discord の[コミュニティモード](./guides/community.md)が必要なの�
 3. UTC オフセットを選ぶか、`Europe/Paris` のようなタイムゾーン識別子を入力すると、夏時間が自動で処理されます。
 
 設定しない場合、サーバーは UTC になります。
+
+### 🪜 ロール階層 {#hierarchy}
+
+Discord では、ボットは自身の最上位ロールより下にあるロールしか管理できません。RaidProtect より上にあるロールは、付与も削除もできず、そのロールを持つメンバーを処罰することもできません。「**ロール階層**」画面で状況を確認できます。
+
+1. `/settings` コマンドを実行します。
+2. 「**全般**」タブで、「**ロール階層**」の横にある「**確認**」をクリックします。
+
+<Settings start="hierarchy" />
+
+画面には RaidProtect の最上位ロールの位置が表示され、続いて次の項目が表示されます。
+
+- **機能しない設定**：RaidProtect が付与または削除する必要があるのに RaidProtect より上にあるロール（Jail ロールや自動ロールなど）と、それを使っている設定。
+- **RaidProtect より上のロール**：それぞれのメンバー数とともに表示されます。RaidProtect はこれらのメンバーを処罰できません。
+- **連携サービスが管理するロール**：ボット、ブースト、サブスクリプションのロールです。手動で付与されることはなく、RaidProtect より上にあると、そのロールを持つメンバーを処罰できなくなるだけです。
+
+修正するには、サーバー設定 > ロール を開き、RaidProtect のロールを管理が必要なロールより上にドラッグしてから、「**再確認**」をクリックします。「**RaidProtect のロールを上げるには**」でこの手順を確認できます。
+
+:::info
+サーバーの所有者でない限り、ロールは自分の最上位ロールより下にしか移動できません。
+:::
 
 ### 🔄 設定をリセットする {#reset}
 

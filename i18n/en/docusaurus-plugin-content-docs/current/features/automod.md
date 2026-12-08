@@ -41,7 +41,7 @@ Three behaviors are set separately, each on one of these modes:
 | **Forwarded message or channel link** | The message forwarded from that server, or containing a link to one of its channels or events, is deleted. |
 | **Displayed server tag** | The member is put in **quarantine** with the [Jail role](./sanctions.mdx#jail). It is lifted as soon as they remove the tag. |
 
-Your own server always gets through, by any of its invites, and your team (**Manage Server** or **Manage Messages** permissions) is never targeted.
+Your own server always gets through, by any of its invites, and your team (**Manage Server** or **Manage Messages** permissions) is never targeted. The invites and tags of RaidProtect's servers also always get through.
 
 ### Configuration {#servers-config}
 
@@ -52,7 +52,7 @@ Your own server always gets through, by any of its invites, and your team (**Man
 
 #### Friend and group invites <span className="badge-premium">Premium</span> {#servers-private}
 
-A friend or private group invite leads to no server. Under the "**Invite**" mode (as soon as it is not on "**Disabled**"), the "**Friend and group invites**" selector sets their fate separately:
+A friend or private group invite leads to no server. At the bottom of the [lists](#servers-lists) screen, the "**Friend and group invites**" selector sets their fate separately, as soon as the "**Invite**" mode is not on "**Disabled**":
 
 - "**Follow the list**" *(default)*: they get through with a blocklist and are deleted with an allowlist.
 - "**Always allowed**": accepted, whatever the list.
@@ -70,25 +70,46 @@ Each refused message is deleted. In "**Sanction for deleted messages**", also ch
 
 The sanction applies at most once per minute and per member: a member who pastes several invites in a row is only sanctioned once.
 
-### Ignored channels {#servers-ignored}
+If [Discord's AutoMod](./anti-spam.mdx#automod) has already blocked the message, there is nothing to delete: we only apply our sanction if it is heavier than Discord's.
 
-In "**Ignored channels and categories**", choose up to 25 channels or categories where the filter lets everything through, for example your partnerships channel. No message from these channels, their threads or the channels of these categories is deleted or sanctioned. Announcement channels and forums can also be chosen.
+### Exceptions {#servers-ignored}
 
-The check of the displayed **server tag** stays active everywhere: it targets the member, not the channel they write in.
+The "**Exceptions**" screen gathers what the filter always lets through, 25 at most for each selector:
 
-:::info Identity Update (3.7.0)
-In the beta, ignored channels move to an "**Exceptions**" screen, which adds **ignored roles** and **ignored members** (25 at most each). A message from an ignored member, or from a member with an ignored role, is neither deleted nor sanctioned. Handy for a team member who posts your partners' invites without having the Manage Messages permission.
-:::
+- "**Ignored channels and categories**": for example your partnerships channel. No message from these channels, their threads or the channels of these categories is deleted or sanctioned. Announcement channels and forums can also be chosen.
+- "**Ignored roles**": no message from a member who has one of these roles is deleted or sanctioned.
+- "**Ignored members**": no message from these members is deleted or sanctioned. Handy for a team member who posts your partners' invites without having the Manage Messages permission.
+
+The check of the displayed **server tag** stays active in ignored channels: it targets the member, not the channel they write in.
 
 ### Server lists {#servers-lists}
 
-1. Click "**Add a server**".
-2. Paste a still-valid invite to the server (e.g., `discord.gg/example`): its name and ID are read from it. An ID alone is no longer accepted.
-3. Choose the list: blocklist or allowlist.
+The lists have their own screen: in the filter's screen, click "**Configure**" next to "**Lists**". From top to bottom, it gathers the blocklist and its two switches, the allowlist and its two switches, then the [friend and group invites](#servers-private).
 
-A server that is already present simply changes list. "**Remove**" takes one or more servers off the lists.
+Each list has its own selector, "**Blocklist**" and "**Allowlist**", showing the number of servers it holds. A second selector shows the rest of the list beyond 25 servers.
 
-**Limits:** 25 servers in total across both lists.
+1. In the list's selector, choose "**Add servers**".
+2. Paste one or more still-valid invites (e.g., `discord.gg/example`), separated by commas, spaces or line breaks: the name and ID of each server are read from them. An ID alone is not accepted. An invalid or expired invite is reported without blocking the others.
+
+A server that is already present simply changes list. To remove servers, select them in the selector of their list.
+
+**Limits:** 25 servers per list, 50 per list with [Premium](/en/premium). Without Premium, the second selector is greyed out and announces the 25 extra slots; a server that goes back to free keeps its entries.
+
+#### List switches {#servers-switches}
+
+Four switches complete the lists without taking up any place in them. Each one reads like an entry of its list: "**Include**" adds it, "**Remove**" takes it out. Under the blocklist:
+
+- "**18+ servers**": refuses invites to a server that Discord marks as 18+.
+- "**Servers under 1,000 members**": refuses invites to small servers.
+
+Under the allowlist:
+
+- "**Verified servers**": accepts invites to a server verified by Discord (brands, publishers, creators) and Discord's official servers, such as Discord Town Hall and Discord Developers.
+- "**Servers over 10,000 members**": accepts invites to large servers.
+
+The blocklist switches only matter if "**Invite**" is on blocklist, and the allowlist switches only if it is on allowlist (verified servers also apply to the other behaviors set to allowlist). A switch with no effect says so under its name. Forwarded messages, channel links and tags only carry the server ID: the member thresholds and 18+ do not concern them. Your server and RaidProtect's servers always pass.
+
+With [Premium](/en/premium), the two member thresholds can be customized: the "**Configure**" button replaces "**Include**" and opens a window where you check the switch and enter the number of members (up to 1,000,000). Left empty, the threshold goes back to its default value, 1,000 for small servers and 10,000 for large ones.
 
 :::tip
 To only allow your partners' invites, set "**Invite**" to "**Allowlist**" and add your partners to the allowlist. An empty allowlist refuses all invites to other servers.

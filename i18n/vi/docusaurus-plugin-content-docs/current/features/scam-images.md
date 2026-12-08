@@ -16,7 +16,7 @@ ScamLens được **bật mặc định ngay khi RaidProtect vào máy chủ c�
 
 ## ❓ Cách hoạt động {#working}
 
-ScamLens so sánh mọi hình ảnh được đăng với các vụ lừa đảo đã biết. Không có phần văn bản nào của tin nhắn được đọc.
+ScamLens so sánh mọi hình ảnh được đăng với các vụ lừa đảo đã biết, kể cả những hình ảnh được thêm vào một tin nhắn khi chỉnh sửa nó: chúng được phân tích như hình ảnh của một tin nhắn mới. Không có phần văn bản nào của tin nhắn được đọc.
 
 Tùy theo kết quả khớp tìm được:
 
@@ -76,6 +76,10 @@ Các hình ảnh của một danh sách bị xóa ngay khi chúng xuất hiện 
 ### Hình phạt của một danh sách {#list-sanction}
 
 Mỗi danh sách có màn hình riêng. Nhấp vào “**Chỉnh**” bên cạnh danh sách, rồi chọn “**Hình phạt của danh sách này**” và, nếu cần, thời hạn của nó. “**Như bộ lọc**” (mặc định) giữ hình phạt của bộ lọc Hình ảnh.
+
+### Xóa một danh sách {#delete-list}
+
+Trên màn hình của danh sách, nút “**Xóa danh sách**” sẽ xóa nó sau khi xác nhận: các hình ảnh tham chiếu của nó không còn được phát hiện và hình phạt riêng của nó biến mất. Các hình phạt đã áp dụng vẫn còn. Thao tác này là vĩnh viễn. Một danh sách tạo khi dùng Premium vẫn xóa được ngay cả sau khi gói đăng ký kết thúc.
 
 ### Kênh xác minh {#review}
 

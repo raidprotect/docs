@@ -20,7 +20,7 @@ Der Sanktionsverlauf erfasst automatisch alle auf Ihrem Server durchgeführten M
 - **Manuelle Sanktionen**: Alle [Moderationsbefehle](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn` …) werden im Verlauf erfasst.
 - **Automatische Sanktionen**: Die von unseren Schutzmodulen verhängten Sanktionen ([Anti-Spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md) …) werden ebenfalls dem Verlauf hinzugefügt.
 - **Banns, Kicks und Timeouts**: Ohne RaidProtect verhängte Sanktionen werden dem Verlauf hinzugefügt.
-- **AutoMod von Discord**: Die vom AutoMod von Discord verhängten Timeouts werden erfasst. Außerdem erzeugt jede von einer AutoMod-Regel blockierte Nachricht eine **Verwarnung** im Namen von „**Discord Automod**“, still (keine DM), außer die Regel verhängt bereits einen Timeout. Sie wird auch nicht erteilt, wenn das Mitglied innerhalb von 10 Sekunden um die Blockierung herum eine schwerere Sanktion erhält (Timeout, Mute, Jail, Kick, Softban, Bann, Quarantäne), zum Beispiel durch den [HoneyPot](./honeypot.md) oder den [Anti-Spam](./anti-spam.mdx) für dieselbe Nachricht. Diese Verwarnung ist standardmäßig aktiviert und lässt sich mit „**Verwarnung bei von AutoMod blockierten Nachrichten**“ deaktivieren: Führen Sie den [Befehl `/settings`](../setup.md#settings) aus, Tab „**Moderation**“, „**Sanktionen**“.
+- **AutoMod von Discord**: Die vom AutoMod von Discord verhängten Timeouts werden erfasst. Außerdem erzeugt jede von einer AutoMod-Regel blockierte Nachricht eine **Verwarnung** im Namen von „**Discord Automod**“, still (keine DM), außer die Regel verhängt bereits einen Timeout. Sie wird auch nicht erteilt, wenn das Mitglied innerhalb von 10 Sekunden um die Blockierung herum eine schwerere Sanktion erhält (Timeout, Mute, Jail, Kick, Softban, Bann, Quarantäne), zum Beispiel durch den [HoneyPot](./honeypot.md) oder den [Anti-Spam](./anti-spam.mdx) für dieselbe Nachricht. Ihr Grund nennt die ausgelöste AutoMod-Regel und zitiert die blockierte Stelle. Diese Verwarnung ist standardmäßig aktiviert und lässt sich in „**Synchronisierungsoptionen**“ deaktivieren: Führen Sie den [Befehl `/settings`](../setup.md#settings) aus, Tab „**Moderation**“, „**Sanktionen**“, „**Bearbeiten**“ und deaktivieren Sie dann „**Autor der blockierten Nachricht verwarnen**“.
 - **Benachrichtigungen über Sanktionen**: Sanktionierte Mitglieder erhalten eine Privatnachricht, die sie über die Sanktion und ihren Grund informiert. Der Bot sendet außerdem eine detaillierte Empfangsbestätigung mit dem Zustellstatus: **empfangen**, **DMs geschlossen**, **abgelaufen** oder **still** (wenn die Option `[--silent]` verwendet wird). Bei Kicks, Softbans und temporären Banns enthält diese Nachricht außerdem eine **Schaltfläche mit einer Server-Einladung**, damit das Mitglied nach Ende der Sanktion zurückkehren kann.
 
 :::info
@@ -104,7 +104,7 @@ Wird eine aktive und frühere Sanktion gefunden, können Sie:
 
 ## ⚙️ Konfiguration der Sanktionen {#config}
 
-Alle Einstellungen der Sanktionen befinden sich auf einem einzigen Bildschirm:
+Alle Einstellungen der Sanktionen befinden sich auf einem einzigen Bildschirm. Die Schalter sind dort in zwei Zeilen gruppiert, die jeweils in einem Fenster über „**Bearbeiten**“ eingestellt werden: „**Synchronisierungsoptionen**“ (die [Discord-Quarantäne](#discord-quarantine) und die Verwarnung für Nachrichten, die vom AutoMod von Discord blockiert werden) und „**Sichtbarkeitseinstellungen**“ (der [Datenschutz der Sanktionen](#sanctions-privacy) und die [Anzeige von Medien](#show-medias)). Die Zeile „**Aufräumen beim sanktionierten Mitglied**“ legt auf dieselbe Weise fest, was nach einem sanktionierten Mitglied gelöscht wird: [seine Nachrichten](#ban-delete) und [seine Einladungen](#delete-invites).
 
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Moderation**“.
@@ -161,20 +161,39 @@ Auf dem Jail-Bildschirm steuert die Auswahl „**Rollenverwaltung beim Jail**“
 
 ### Synchronisierte Discord-Quarantäne {#discord-quarantine}
 
-Der AutoMod von Discord kann ein Mitglied in Quarantäne setzen, dessen Profil gegen eine Regel verstößt (Spitzname, Server-Tag). Mit dieser Einstellung folgen wir dieser Quarantäne: Das Mitglied erhält die **Jail-Rolle**, und eine Sanktion **Quarantäne** wird im Verlauf erfasst. Es verlässt sie, sobald Discord die Quarantäne aufhebt.
+Der AutoMod von Discord kann ein Mitglied in Quarantäne setzen, dessen Profil gegen eine Regel verstößt (Spitzname, Server-Tag). Mit dieser Einstellung folgen wir dieser Quarantäne: Das Mitglied erhält die **Jail-Rolle**, und eine Sanktion **Quarantäne** wird im Verlauf erfasst, mit dem vom AutoMod blockierten Inhalt als Grund (Servername, Anzeigename, Benutzername oder Server-Tag). Es verlässt sie, sobald Discord die Quarantäne aufhebt.
 
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Moderation**“.
 3. Klicken Sie neben „**Sanktionen**“ auf „**Konfigurieren**“.
-4. Klicken Sie neben „**Synchronisierte Discord-Quarantäne**“ auf „**Aktivieren**“.
+4. Klicken Sie neben „**Synchronisierungsoptionen**“ auf „**Bearbeiten**“, aktivieren Sie dann „**Quarantäne synchronisieren**“ und bestätigen Sie.
 
 :::info
 Diese Einstellung erfordert eine [Jail-Rolle](#jail). Sie zu deaktivieren hebt die von ihr gesetzten Quarantänen auf.
 :::
 
-### Nachrichtenlöschung beim Bann {#ban-delete}
+### Aufräumen beim sanktionierten Mitglied {#cleanup}
 
-Im Bildschirm „**Sanktionen**“ legt die Auswahl „**Nachrichtenlöschung beim Bann**“ fest, welcher Verlauf standardmäßig gelöscht wird, wenn Sie mit `/ban`, `?ban` oder `/tempban` bannen, ohne `--delete-messages` anzugeben. Wählen Sie „**Keine Löschung**“ (Standard), 1 Stunde, 6 Stunden, 12 Stunden, 1 Tag, 3 Tage oder 7 Tage. Ein im Befehl angegebener Wert hat Vorrang.
+Klicken Sie im Bildschirm „**Sanktionen**“ neben „**Aufräumen beim sanktionierten Mitglied**“ auf „**Bearbeiten**“. Das Fenster, das sich öffnet, legt fest, was RaidProtect nach einem sanktionierten Mitglied löscht: seine Nachrichten beim Bann und seine Einladungen.
+
+<SettingsModal name="sanctionsCleanup" />
+
+#### Beim Bann gelöschte Nachrichten {#ban-delete}
+
+Die Auswahl „**Beim Bann gelöschte Nachrichten**“ legt fest, welcher Verlauf standardmäßig gelöscht wird, wenn ein Moderator bannt, ohne ein Zeitfenster anzugeben, unabhängig vom Einstiegspunkt: `/ban`, `?ban`, `/tempban`, aber auch die Bann-Schaltflächen der Karten und Meldungen (ohne `--delete-messages`), und die auf [verknüpfte Konten](./alt-accounts.md#modes) ausgeweiteten Banns. Automatische Banns (Anti-Spam, HoneyPot …) sind nicht betroffen. Wählen Sie „**Keine Löschung**“ (Standard), 1 Stunde, 6 Stunden, 12 Stunden, 1 Tag, 3 Tage oder 7 Tage. Ein im Befehl angegebener Wert hat Vorrang.
+
+#### Einladungen des sanktionierten Mitglieds {#delete-invites}
+
+Ein gebanntes oder gekicktes Mitglied behält die Einladungen, die es erstellt hat, und über sie kommen weiterhin Leute auf den Server. RaidProtect kann sie löschen, sobald die Sanktion angewendet wurde. Es betrifft nur die vom Mitglied erstellten Einladungen und löscht sie in dem Tempo, das Discord erlaubt. Der Log der Sanktion nennt die Anzahl der gelöschten Einladungen.
+
+- **Auf Anfrage**: die Option `delete-invites` von `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` und `/tempjail` oder das Kästchen „**Seine Einladungen löschen**“ im Fenster [Sanktionieren](./moderation.mdx#context-menu) per Rechtsklick.
+- **Automatisch** <span className="badge-premium">Premium</span>: Kreuzen Sie im Fenster die Sanktionen an, nach denen RaidProtect die Einladungen löscht („**Bann**“, „**Softban**“, „**Kick**“, „**Inhaftierung**“). Ein Bann oder ein Kick direkt über Discord zählt ebenfalls. Standardmäßig ist keine Sanktion angekreuzt. Ohne Premium zeigt die Zeile „**Nur auf Anfrage (automatisch mit Premium)**“ an.
+
+Die Option des Befehls und das Kästchen im Fenster Sanktionieren haben Vorrang vor dieser Einstellung.
+
+:::info
+RaidProtect braucht die Berechtigung **Server verwalten**, um die Einladungen zu lesen und zu löschen. Ohne sie weist der Log der Sanktion darauf hin.
+:::
 
 ### Mute {#mute}
 
@@ -210,7 +229,7 @@ Konfigurieren Sie die Datenschutzstufe der Sanktionen, um zu steuern, auf welche
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Moderation**“.
 3. Klicken Sie neben „**Sanktionen**“ auf „**Konfigurieren**“.
-4. Klicken Sie neben „**Sanktions-Datenschutz**“ auf „**Bearbeiten**“.
+4. Klicken Sie neben „**Sichtbarkeitseinstellungen**“ auf „**Bearbeiten**“.
 5. Wählen Sie im Fenster die gewünschte „**Zugriffsstufe**“:
 
 | **Stufe**                            | **Beschreibung**                                                                                    |
@@ -235,7 +254,8 @@ Konfigurieren Sie die Anzeige von Medien in den Sanktionsgründen. Ist diese Opt
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Moderation**“.
 3. Klicken Sie neben „**Sanktionen**“ auf „**Konfigurieren**“.
-4. Klicken Sie neben „**Medien anzeigen**“ auf „**Aktivieren**“ oder „**Deaktivieren**“.
+4. Klicken Sie neben „**Sichtbarkeitseinstellungen**“ auf „**Bearbeiten**“.
+5. Kreuzen Sie „**Bilder des Grundes anzeigen**“ an oder entfernen Sie das Häkchen, und bestätigen Sie.
 
 ## ✨ Namen der Sanktionen <span className="badge-premium">Premium</span> {#custom-names}
 
@@ -281,7 +301,7 @@ Die Schaltfläche „**Einspruchslink**“ erscheint nur auf [Premium](/de/premi
 
 ## 🔗 Zweitkonten {#alt}
 
-Mit der Identity Update (vorgesehen für 3.7.0, bereits in der Beta) können die Konten, die ein und dieselbe Person nutzt, mit dem Befehl `/alt` verknüpft werden: Wird eines gebannt, werden die anderen mitgebannt, und jede Sanktion erstreckt sich je nach Ihren Einstellungen auf die Gruppe. Alles wird auf der Seite [Zweitkonten](./alt-accounts.md) erklärt.
+Mit der Identity Update (in der Experimentierphase, bereits in der Beta) können die Konten, die ein und dieselbe Person nutzt, mit dem Befehl `/alt` verknüpft werden: Wird eines gebannt, werden die anderen mitgebannt, und jede Sanktion erstreckt sich je nach Ihren Einstellungen auf die Gruppe. Alles wird auf der Seite [Zweitkonten](./alt-accounts.md) erklärt.
 
 ## 📊 Sanktions-Logs {#logs}
 
@@ -327,4 +347,4 @@ Ja, wenn Sie den [Datenschutz der Sanktionen](#sanctions-privacy) auf eine ander
 
 ### Zählen vom AutoMod von Discord blockierte Nachrichten als Sanktionen?
 
-Ja, standardmäßig: Jede blockierte Nachricht erzeugt eine stille Verwarnung im Namen von „**Discord Automod**“, außer die Regel verhängt bereits einen Timeout oder das Mitglied erhält gleichzeitig eine schwerere Sanktion. Sie können diese Verwarnung mit „**Verwarnung bei von AutoMod blockierten Nachrichten**“ in `/settings`, Tab „**Moderation**“, „**Sanktionen**“ deaktivieren. Diese Verwarnungen werden nur protokolliert, wenn die passiven Moderationslogs aktiviert sind.
+Ja, standardmäßig: Jede blockierte Nachricht erzeugt eine stille Verwarnung im Namen von „**Discord Automod**“, außer die Regel verhängt bereits einen Timeout oder das Mitglied erhält gleichzeitig eine schwerere Sanktion. Sie können diese Verwarnung in `/settings` deaktivieren, Tab „**Moderation**“, „**Sanktionen**“, „**Synchronisierungsoptionen**“: „**Bearbeiten**“, dann „**Autor der blockierten Nachricht verwarnen**“ deaktivieren. Diese Verwarnungen werden nur protokolliert, wenn die passiven Moderationslogs aktiviert sind.

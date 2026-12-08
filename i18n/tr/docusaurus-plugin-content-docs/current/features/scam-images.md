@@ -16,7 +16,7 @@ ScamLens, **RaidProtect sunucunuza geldiği anda varsayılan olarak etkinleşir*
 
 ## ❓ Nasıl çalışır? {#working}
 
-ScamLens, gönderilen her görseli bilinen dolandırıcılıklarla karşılaştırır. Mesajların metninden hiçbir şey okunmaz.
+ScamLens, gönderilen her görseli bilinen dolandırıcılıklarla karşılaştırır; bir mesaj düzenlenerek eklenen görseller de buna dahildir: bunlar yeni bir mesajınkiler gibi analiz edilir. Mesajların metninden hiçbir şey okunmaz.
 
 Bulunan eşleşmeye göre:
 
@@ -76,6 +76,10 @@ Bir listedeki görseller sunucunuzda yeniden göründükleri anda silinir ve yaz
 ### Bir listenin yaptırımı {#list-sanction}
 
 Her listenin kendi ekranı vardır. Listenin yanındaki “**Ayarla**”ya tıklayın, ardından “**Bu listenin yaptırımı**”nı ve gerekirse süresini seçin. “**Filtre gibi**” (varsayılan) Görseller filtresinin yaptırımını korur.
+
+### Bir listeyi silme {#delete-list}
+
+Listenin ekranında “**Listeyi sil**” onaydan sonra listeyi siler: referans görselleri artık algılanmaz ve listeye özel yaptırımı kalkar. Uygulanmış yaptırımlar kalır. Bu işlem geri alınamaz. Premium ile oluşturulan bir liste, abonelik bittikten sonra bile silinebilir.
 
 ### Doğrulama kanalı {#review}
 

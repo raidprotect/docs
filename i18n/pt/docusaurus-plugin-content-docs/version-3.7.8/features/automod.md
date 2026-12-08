@@ -1,0 +1,176 @@
+---
+title: Automod
+description: "O Automod do RaidProtect remove automaticamente as imagens de golpe, os arquivos de extensões recusadas e as referências a outros servidores Discord: convites, mensagens encaminhadas, links de canal ou de evento e tags de servidor."
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+O **Automod** do RaidProtect reúne os filtros que removem automaticamente um conteúdo indesejado assim que ele é postado. Cada filtro tem sua própria sanção para o autor da mensagem.
+
+Os filtros aparecem na ordem Arquivos, Imagens e depois Outros servidores.
+
+Para abri-lo:
+
+1. Use o [comando `/settings`](../setup.md#settings).
+2. Abra a aba “**Proteção**”.
+3. Clique em “**Configurar**” ao lado de “**Automod**”.
+
+<Settings start="automod" />
+
+## 🖼️ Imagens de golpe {#images}
+
+O filtro **Imagens** exclui as imagens de golpe conhecidas (golpes de cripto, falsos giveaways, falsas promoções de cassinos) e sanciona seu autor. Ele está **ativo por padrão**, sem nada a configurar.
+
+Todos os detalhes, a sanção e o catálogo de imagens estão na página [Imagens de golpe](./scam-images.md).
+
+## 🔗 Outros servidores {#servers}
+
+O filtro **Outros servidores** controla o que direciona para outros servidores Discord: os **convites**, as **mensagens encaminhadas**, os **links de canal** e os **links de evento**, bem como as **tags de servidor** exibidas pelos seus membros. Ele bloqueia a divulgação não autorizada e os servidores concorrentes ou maliciosos, sem afetar seus parceiros.
+
+### Como funciona? {#servers-working}
+
+Três comportamentos são configurados separadamente, cada um em um destes modos:
+
+- “**Desativado**”: nada é filtrado.
+- “**Lista de bloqueio**”: os servidores da lista são recusados, os outros passam.
+- “**Lista de permissão**”: somente os servidores da lista passam, todos os outros são recusados.
+
+| Comportamento | O que acontece se for recusado |
+|---|---|
+| **Convite** | A mensagem que contém o convite é excluída. Os links `ptb.` e `canary.` também contam, e os convites escondidos em um embed, um componente ou uma mensagem encaminhada são lidos, assim como as mensagens editadas depois. |
+| **Mensagem encaminhada ou link de canal** | A mensagem encaminhada desse servidor, ou que contém um link para um de seus canais ou de seus eventos, é excluída. |
+| **Tag de servidor exibida** | O membro é colocado em **quarentena** com o [cargo Jail](./sanctions.mdx#jail). Ela é removida assim que ele retira a tag. |
+
+Seu próprio servidor sempre passa, por qualquer um dos seus convites, e sua equipe (permissões **Gerenciar servidor** ou **Gerenciar mensagens**) nunca é visada. Os convites e tags dos servidores do RaidProtect também sempre passam.
+
+### Configuração {#servers-config}
+
+1. No Automod, clique em “**Configurar**” ao lado de “**Outros servidores**”.
+2. Ative o filtro com o interruptor no canto superior direito e depois escolha um modo para cada comportamento.
+
+<Settings start="serverRefs" />
+
+#### Convites de amizade e de grupo <span className="badge-premium">Premium</span> {#servers-private}
+
+Um convite de amizade ou de grupo privado não leva a nenhum servidor. Na parte de baixo da tela das [listas](#servers-lists), o seletor “**Convites de amizade e de grupo**” define o destino deles à parte, assim que o modo “**Convite**” não estiver em “**Desativado**”:
+
+- “**Seguir a lista**” *(padrão)*: eles passam com a lista de bloqueio e são excluídos com a lista de permissão.
+- “**Sempre permitidos**”: aceitos, qualquer que seja a lista.
+- “**Sempre removidos**”: excluídos, qualquer que seja a lista.
+
+Sem Premium, eles sempre seguem a lista.
+
+:::tip
+Se você sair da tela de um filtro que modificou sem tê-lo ativado, o RaidProtect propõe ativá-lo antes de sair (“**Deixar desativado**” vem pré-selecionado).
+:::
+
+### Sanção {#servers-sanction}
+
+Cada mensagem recusada é excluída. Em “**Sanção das mensagens apagadas**”, escolha também uma sanção para o autor, ou “**Apenas apagar a mensagem**”. Para um timeout, um mute, um jail ou um banimento, escolha também sua duração.
+
+A sanção se aplica no máximo uma vez por minuto e por membro: um membro que cola vários convites em sequência é sancionado apenas uma vez.
+
+Se o [AutoMod do Discord](./anti-spam.mdx#automod) já bloqueou a mensagem, não há nada a excluir: só aplicamos a nossa sanção se ela for mais pesada que a do Discord.
+
+### Exceções {#servers-ignored}
+
+A tela “**Exceções**” reúne o que o filtro sempre deixa passar, no máximo 25 em cada seletor:
+
+- “**Canais e categorias ignorados**”: por exemplo o seu canal de parcerias. Nenhuma mensagem desses canais, dos seus tópicos nem dos canais dessas categorias é excluída ou sancionada. Os canais de anúncios e os fóruns também podem ser escolhidos.
+- “**Cargos ignorados**”: nenhuma mensagem de um membro que tenha um desses cargos é excluída ou sancionada.
+- “**Membros ignorados**”: nenhuma mensagem desses membros é excluída ou sancionada. Prático para um membro da sua equipe que publica os convites dos seus parceiros sem ter a permissão Gerenciar mensagens.
+
+O controle da **tag de servidor** exibida continua ativo nos canais ignorados: ele visa o membro, não o canal onde ele escreve.
+
+### Listas de servidores {#servers-lists}
+
+As listas têm a sua própria tela: na tela do filtro, clique em “**Configurar**” ao lado de “**Listas**”. Ela reúne, de cima para baixo, a lista de bloqueio e os seus dois interruptores, a lista de permissão e os seus dois interruptores, e depois os [convites de amizade e de grupo](#servers-private).
+
+Cada lista tem seu seletor, “**Lista de bloqueio**” e “**Lista de permissão**”, com o número de servidores que ela contém. Um segundo seletor mostra a continuação da lista acima de 25 servidores.
+
+1. No seletor da lista, escolha “**Adicionar servidores**”.
+2. Cole um ou mais convites ainda válidos (por ex. `discord.gg/exemplo`), separados por vírgulas, espaços ou quebras de linha: o nome e o ID de cada servidor são lidos. Um ID sozinho não é aceito. Um convite inválido ou expirado é sinalizado sem bloquear os outros.
+
+Um servidor já presente simplesmente muda de lista. Para remover servidores, selecione-os no seletor da lista deles.
+
+**Limites:** 25 servidores por lista, 50 por lista com o [Premium](/pt/premium). Sem Premium, o segundo seletor fica desabilitado e anuncia as 25 vagas a mais; um servidor que volta ao plano gratuito mantém suas entradas.
+
+#### Interruptores das listas {#servers-switches}
+
+Quatro interruptores complementam as listas sem ocupar espaço nelas. Cada um funciona como uma entrada da sua lista: “**Incluir**” o adiciona, “**Remover**” o retira. Abaixo da lista de bloqueio:
+
+- “**Servidores 18+**”: recusa os convites para um servidor que o Discord marca como 18+.
+- “**Servidores com menos de 1.000 membros**”: recusa os convites para os servidores pequenos.
+
+Abaixo da lista de permissão:
+
+- “**Servidores verificados**”: aceita os convites para um servidor verificado pelo Discord (marcas, editoras, criadores) e os servidores oficiais do Discord, como o Discord Town Hall e o Discord Developers.
+- “**Servidores com mais de 10.000 membros**”: aceita os convites para os servidores grandes.
+
+Os interruptores da lista de bloqueio só servem se “**Convite**” estiver em lista de bloqueio, e os da lista de permissão só se ele estiver em lista de permissão (os servidores verificados também valem para os outros comportamentos definidos em lista de permissão). Um interruptor sem efeito indica isso abaixo do nome. As mensagens encaminhadas, os links de canal e as tags só trazem o ID do servidor: os limites de membros e o 18+ não se aplicam a eles. O seu servidor e os do RaidProtect sempre passam.
+
+Com o [Premium](/pt/premium), os dois limites de membros podem ser personalizados: o botão “**Configurar**” substitui “**Incluir**” e abre uma janela onde você marca o interruptor e digita o número de membros (até 1.000.000). Se deixado vazio, o limite volta ao valor padrão, 1.000 para os servidores pequenos e 10.000 para os grandes.
+
+:::tip
+Para permitir apenas os convites dos seus parceiros, defina “**Convite**” como “**Lista de permissão**” e adicione seus parceiros à lista de permissão. Uma lista de permissão vazia recusa todos os convites para outros servidores.
+:::
+
+### Logs {#servers-logs}
+
+Cada sanção e cada quarentena são registradas nos seus [logs de moderação](./moderation.mdx#logs), com o servidor e o canal envolvidos. Uma mensagem excluída sem sanção (“**Apenas apagar a mensagem**”) também é registrada. As sanções aparecem no [histórico de sanções](./sanctions.mdx), com os motivos “Convite para um servidor recusado”, “Convite de amizade ou de grupo recusado” (Premium), “Mensagem encaminhada ou link de canal de um servidor recusado” ou “Tag de um servidor recusada”.
+
+## 📎 Extensões de arquivos {#files}
+
+O filtro **Extensões de arquivos** exclui os arquivos cuja extensão é recusada. Você pode bloquear certas extensões (lista de bloqueio) ou permitir apenas algumas (lista de permissão), em todo o servidor ou canal por canal. Sua equipe (permissões **Gerenciar servidor** ou **Gerenciar mensagens**) nunca é visada.
+
+Os arquivos de uma mensagem encaminhada também contam, e uma thread segue as regras do seu canal.
+
+### Configuração {#files-config}
+
+1. No Automod, clique em “**Configurar**” ao lado de “**Arquivos**” (o filtro Extensões de arquivos).
+2. Ative o filtro com o interruptor no canto superior direito.
+3. Em “**Todo o servidor**”, escolha um modo: “**Desativado**”, “**Lista de bloqueio**” ou “**Lista de permissão**”.
+4. Marque **grupos** (Executáveis, Imagens, Vídeos, Áudio, Arquivos compactados, Documentos) e/ou digite outras extensões separadas por vírgulas, por exemplo `exe, msi`. O ponto é opcional. Uma regra aceita no máximo 50 extensões livres, além dos grupos.
+
+<Settings start="files" />
+
+:::warning
+Uma lista de permissão sem extensão não aceita nenhum arquivo: todo arquivo enviado é excluído.
+:::
+
+### Regras por canal e por categoria {#files-channels}
+
+Clique em “**Adicionar um canal**” para dar uma regra a um canal, uma thread ou uma categoria. Uma regra de categoria vale para todos os seus canais.
+
+As regras se somam, exceto para uma extensão citada por várias regras: a regra **mais específica** decide (canal, depois categoria, depois servidor). Por exemplo, um `.exe` permitido em um canal passa apesar da lista de bloqueio do servidor. Uma extensão que nenhuma regra cita passa por todas as regras.
+
+| | Gratuito | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Regras por canal** | 1 (o primeiro canal configurado) | 20 canais ou categorias |
+| **Regra de categoria** | Não | Sim |
+
+Sem Premium, as regras excedentes são mantidas, mas inativas.
+
+### Arquivos corrompidos {#files-disguised}
+
+Um arquivo renomeado para se passar por uma imagem ou um vídeo (um `.exe` renomeado como `.png`) é reconhecido: o Discord não consegue lê-lo como uma imagem de verdade. Uma lista de permissão sempre o recusa. A opção “**Sempre recusar os arquivos corrompidos**” também o exclui em todos os canais, mesmo sem lista de permissão.
+
+### Sanção {#files-sanction}
+
+Cada arquivo recusado é excluído com sua mensagem. Em “**Sanção das mensagens apagadas**”, escolha também uma sanção para o autor, ou “**Apenas apagar a mensagem**”. A sanção se aplica no máximo uma vez por minuto e por membro.
+
+Cada mensagem excluída é registrada nos seus [logs de moderação](./moderation.mdx#logs), com o arquivo, o canal e a extensão envolvidos. As sanções aparecem no [histórico de sanções](./sanctions.mdx) com o motivo “Arquivo de uma extensão recusada”.
+
+## Perguntas frequentes {#faq}
+
+### Meus parceiros ainda podem compartilhar seu convite?
+
+Sim. Adicione-os à lista de permissão do filtro Outros servidores, ou deixe-os fora da lista de bloqueio. Você também pode [ignorar o canal](#servers-ignored) onde publica as suas parcerias.
+
+### O que acontece quando um membro retira a tag recusada?
+
+Sua quarentena é removida automaticamente.
+
+### Os moderadores são filtrados?
+
+Não. Os membros que têm a permissão Gerenciar servidor ou Gerenciar mensagens nunca são visados pelo filtro Outros servidores.

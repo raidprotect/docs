@@ -41,7 +41,7 @@ Ba hành vi được chỉnh riêng, mỗi hành vi ở một trong các chế �
 | **Tin chuyển tiếp hoặc liên kết kênh** | Tin nhắn được chuyển tiếp từ máy chủ đó, hoặc chứa liên kết đến một trong các kênh hoặc sự kiện của nó, bị xóa. |
 | **Tag máy chủ được hiển thị** | Thành viên bị **cách ly** bằng [vai trò Jail](./sanctions.mdx#jail). Việc cách ly được gỡ ngay khi họ bỏ tag. |
 
-Máy chủ của chính bạn luôn được qua, bằng bất kỳ lời mời nào của nó, và đội ngũ của bạn (quyền **Quản lý máy chủ** hoặc **Quản lý tin nhắn**) không bao giờ bị nhắm đến.
+Máy chủ của chính bạn luôn được qua, bằng bất kỳ lời mời nào của nó, và đội ngũ của bạn (quyền **Quản lý máy chủ** hoặc **Quản lý tin nhắn**) không bao giờ bị nhắm đến. Lời mời và tag của các máy chủ của RaidProtect cũng luôn được qua.
 
 ### Cấu hình {#servers-config}
 
@@ -52,7 +52,7 @@ Máy chủ của chính bạn luôn được qua, bằng bất kỳ lời mời 
 
 #### Lời mời kết bạn và nhóm <span className="badge-premium">Premium</span> {#servers-private}
 
-Một lời mời kết bạn hoặc nhóm riêng không dẫn đến máy chủ nào. Ở chế độ “**Lời mời**” (miễn là không để ở “**Tắt**”), bộ chọn “**Lời mời kết bạn và nhóm**” quy định riêng cách xử lý chúng:
+Một lời mời kết bạn hoặc nhóm riêng không dẫn đến máy chủ nào. Ở cuối màn hình [danh sách](#servers-lists), bộ chọn “**Lời mời kết bạn và nhóm**” quy định riêng cách xử lý chúng, miễn là chế độ “**Lời mời**” không để ở “**Tắt**”:
 
 - “**Theo danh sách**” *(mặc định)*: được phép với danh sách chặn, bị xóa với danh sách cho phép.
 - “**Luôn cho phép**”: được chấp nhận, bất kể danh sách.
@@ -70,25 +70,46 @@ Mỗi tin nhắn bị từ chối đều bị xóa. Trong “**Hình phạt cho 
 
 Hình phạt được áp dụng tối đa một lần mỗi phút cho mỗi thành viên: một thành viên dán nhiều lời mời liên tiếp chỉ bị xử phạt một lần.
 
-### Kênh bị bỏ qua {#servers-ignored}
+Nếu [AutoMod của Discord](./anti-spam.mdx#automod) đã chặn tin nhắn, sẽ không còn gì để xóa: chúng tôi chỉ áp dụng hình phạt của mình nếu nó nặng hơn hình phạt của Discord.
 
-Trong “**Kênh và danh mục bị bỏ qua**”, hãy chọn tối đa 25 kênh hoặc danh mục nơi bộ lọc cho mọi thứ đi qua, ví dụ kênh đối tác của bạn. Không tin nhắn nào trong các kênh này, trong các luồng của chúng hay trong các kênh của các danh mục này bị xóa hay bị xử phạt. Các kênh thông báo và diễn đàn cũng có thể được chọn.
+### Ngoại lệ {#servers-ignored}
 
-Việc kiểm tra **tag máy chủ** hiển thị vẫn hoạt động ở mọi nơi: nó nhắm vào thành viên, không phải kênh mà họ viết.
+Màn hình “**Ngoại lệ**” gom những gì bộ lọc luôn cho đi qua, tối đa 25 cho mỗi bộ chọn:
 
-:::info Identity Update (3.7.0)
-Trong bản beta, các kênh bị bỏ qua chuyển sang màn hình “**Ngoại lệ**”, thêm **vai trò bị bỏ qua** và **thành viên bị bỏ qua** (mỗi loại tối đa 25). Tin nhắn của một thành viên bị bỏ qua, hoặc mang một vai trò bị bỏ qua, không bị xóa cũng không bị xử phạt. Tiện cho một thành viên đội ngũ của bạn đăng lời mời của các đối tác mà không có quyền Quản lý tin nhắn.
-:::
+- “**Kênh và danh mục bị bỏ qua**”: ví dụ kênh đối tác của bạn. Không tin nhắn nào trong các kênh này, trong các luồng của chúng hay trong các kênh của các danh mục này bị xóa hay bị xử phạt. Các kênh thông báo và diễn đàn cũng có thể được chọn.
+- “**Vai trò bị bỏ qua**”: không tin nhắn nào của một thành viên mang một trong các vai trò này bị xóa hay bị xử phạt.
+- “**Thành viên bị bỏ qua**”: không tin nhắn nào của các thành viên này bị xóa hay bị xử phạt. Tiện cho một thành viên đội ngũ của bạn đăng lời mời của các đối tác mà không có quyền Quản lý tin nhắn.
+
+Việc kiểm tra **tag máy chủ** hiển thị vẫn hoạt động trong các kênh bị bỏ qua: nó nhắm vào thành viên, không phải kênh mà họ viết.
 
 ### Danh sách máy chủ {#servers-lists}
 
-1. Nhấp vào “**Thêm máy chủ**”.
-2. Dán một lời mời còn hiệu lực của máy chủ (ví dụ `discord.gg/vidu`): tên và ID của máy chủ sẽ được đọc từ đó. ID đơn lẻ không còn được chấp nhận.
-3. Chọn danh sách: chặn hoặc cho phép.
+Các danh sách có màn hình riêng: trong màn hình của bộ lọc, nhấp vào “**Cấu hình**” bên cạnh “**Danh sách**”. Màn hình này gom, từ trên xuống dưới, danh sách chặn và hai công tắc của nó, danh sách cho phép và hai công tắc của nó, rồi đến [lời mời kết bạn và nhóm](#servers-private).
 
-Một máy chủ đã có sẽ đơn giản chuyển sang danh sách khác. “**Gỡ**” loại một hoặc nhiều máy chủ khỏi các danh sách.
+Mỗi danh sách có bộ chọn riêng, “**Danh sách chặn**” và “**Danh sách cho phép**”, kèm số máy chủ nó chứa. Một bộ chọn thứ hai hiển thị phần tiếp theo của danh sách khi vượt quá 25 máy chủ.
 
-**Giới hạn:** tổng cộng 25 máy chủ trong cả hai danh sách.
+1. Trong bộ chọn của danh sách, chọn “**Thêm máy chủ**”.
+2. Dán một hoặc nhiều lời mời còn hiệu lực (ví dụ `discord.gg/vidu`), phân tách bằng dấu phẩy, dấu cách hoặc xuống dòng: tên và ID của từng máy chủ sẽ được đọc từ đó. ID đơn lẻ không được chấp nhận. Một lời mời không hợp lệ hoặc đã hết hạn sẽ được báo mà không chặn các lời mời khác.
+
+Một máy chủ đã có sẽ đơn giản chuyển sang danh sách khác. Để gỡ máy chủ, hãy chọn chúng trong bộ chọn của danh sách chứa chúng.
+
+**Giới hạn:** 25 máy chủ mỗi danh sách, 50 mỗi danh sách với [Premium](/vi/premium). Không có Premium, bộ chọn thứ hai bị làm mờ và thông báo thêm 25 chỗ; một máy chủ trở lại gói miễn phí vẫn giữ các mục của mình.
+
+#### Công tắc của danh sách {#servers-switches}
+
+Bốn công tắc bổ sung cho các danh sách mà không chiếm chỗ trong đó. Mỗi công tắc được hiểu như một mục của danh sách chứa nó: “**Bao gồm**” thêm nó vào, “**Gỡ**” bỏ nó ra. Dưới danh sách chặn:
+
+- “**Máy chủ 18+**”: từ chối các lời mời đến máy chủ mà Discord đánh dấu 18+.
+- “**Máy chủ dưới 1 000 thành viên**”: từ chối các lời mời đến các máy chủ nhỏ.
+
+Dưới danh sách cho phép:
+
+- “**Máy chủ đã xác minh**”: chấp nhận các lời mời đến máy chủ được Discord xác minh (thương hiệu, nhà phát hành, nhà sáng tạo) và các máy chủ chính thức của Discord, như Discord Town Hall và Discord Developers.
+- “**Máy chủ trên 10 000 thành viên**”: chấp nhận các lời mời đến các máy chủ lớn.
+
+Các công tắc của danh sách chặn chỉ có tác dụng nếu “**Lời mời**” ở danh sách chặn, và các công tắc của danh sách cho phép chỉ có tác dụng nếu nó ở danh sách cho phép (máy chủ đã xác minh cũng áp dụng cho các hành vi khác đặt ở danh sách cho phép). Một công tắc không có tác dụng sẽ báo điều đó dưới tên của nó. Tin nhắn chuyển tiếp, liên kết kênh và tag chỉ mang ID của máy chủ: ngưỡng thành viên và 18+ không áp dụng cho chúng. Máy chủ của bạn và các máy chủ của RaidProtect luôn được qua.
+
+Với [Premium](/vi/premium), hai ngưỡng thành viên có thể tùy chỉnh: nút “**Cấu hình**” thay cho “**Bao gồm**” và mở một cửa sổ nơi bạn đánh dấu công tắc và nhập số thành viên (tối đa 1 000 000). Nếu để trống, ngưỡng trở về giá trị mặc định, 1 000 cho máy chủ nhỏ và 10 000 cho máy chủ lớn.
 
 :::tip
 Để chỉ cho phép lời mời của các đối tác, hãy đặt “**Lời mời**” ở “**Danh sách cho phép**” và thêm các đối tác của bạn vào danh sách cho phép. Một danh sách cho phép trống sẽ từ chối mọi lời mời đến các máy chủ khác.

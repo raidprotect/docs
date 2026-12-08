@@ -48,7 +48,7 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
           { label: t("antiraid.inviteLock", "Bloquer les invitations"), description: t("antiraid.inviteLockDesc", "Discord ferme les invitations du serveur, personne de nouveau n'entre"), emoji: "iconInvite", default: true },
           { label: t("antiraid.kick", "Expulser les arrivants"), description: t("antiraid.kickDesc", "Chaque arrivant est expulsé avec une invitation pour revenir après"), emoji: "iconPremium" },
           { label: t("antiraid.captcha", "Envoyer au captcha"), description: t("antiraid.captchaDesc", "Les arrivants passent le captcha au lieu d'être expulsés"), emoji: "iconCaptcha" },
-          { label: t("antiraid.frozen", "Captcha gelé pendant le raid"), description: t("antiraid.frozenDesc", "Les arrivants attendent derrière le captcha et le passent après la vague (mode panneau)"), emoji: "iconLocking" },
+          { label: t("antiraid.frozen", "Captcha gelé pendant le raid"), description: t("antiraid.frozenDesc2", "Les arrivants attendent derrière le captcha et le passent après la vague"), emoji: "iconLocking" },
         ]),
         sep(),
         setting("iconDmlock", t("antiraid.closedm", "Fermer les MP"), s.antiraidCloseDm ? t("enabled", "Activé") : t("disabled", "Désactivé"), toggle(s.antiraidCloseDm, "toggle:antiraidCloseDm")),
@@ -62,13 +62,14 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
       title: t("captcha.title", "Configuration du Captcha"),
       desc: t("captcha.desc", "Configurez le Captcha pour empêcher les selfbots d'accéder à votre serveur Discord et bloquer les raids."),
       crumbs: [{ label: "Captcha" }],
+      accessory: btn({ label: t("captcha.test", "Tester le captcha"), emoji: "iconActivityWhite" }),
       docs: "features/captcha",
       body: [
-        heading("iconView", t("captcha.display", "Mode d'affichage")),
-        select(t("captcha.displayPh", "Sélectionner un mode"), [
+        heading("iconView", t("captcha.state", "État")),
+        select(t("captcha.statePh", "Choisir l'état du captcha"), [
           { label: t("disabled", "Désactivé"), description: t("captcha.offDesc", "Aucune vérification, les arrivants accèdent directement au serveur"), emoji: "iconDisable" },
-          { label: t("captcha.classic", "Challenge (Classique)"), description: t("captcha.classicDesc", "Une image est postée dans le salon à l'arrivée, le code se tape en message"), emoji: "iconView" },
-          { label: t("captcha.panel", "Panneau (Interactif)"), description: t("captcha.panelDesc", "Un panneau permanent : le captcha s'ouvre en privé et le code se saisit dans une fenêtre"), emoji: "iconDisplay", default: true },
+          { label: t("captcha.on", "Activé"), description: t("captcha.onDesc", "Un bouton permanent dans le salon ouvre un puzzle à résoudre dans une Activity Discord"), emoji: "iconDisplay", default: true },
+          { label: t("captcha.keypad", "Pavé dans Discord (déconseillé)"), description: t("captcha.keypadDesc", "Un code en image à taper sur un pavé mélangé, sans Activity"), emoji: "iconWarning" },
           { label: t("delete", "Supprimer"), description: t("captcha.deleteDesc", "Efface la configuration et le rôle de vérification, après confirmation"), emoji: "iconTrash" },
         ]),
         heading("iconAntiraid", t("captcha.trigger", "Déclenchement")),
@@ -91,25 +92,24 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
           ],
           edit("modal:captchaDifficulty")
         ),
-        setting(
-          "iconActivity",
-          t("captcha.testMode", "Mode test"),
-          s.captchaTestMode
-            ? t("captcha.testModeOn", "Activé : votre équipe déjà vérifiée peut relancer le captcha")
-            : t("disabled", "Désactivé"),
-          toggle(s.captchaTestMode, "toggle:captchaTestMode"),
-          t(
-            "captcha.testModeHint",
-            "Un membre de l'équipe (Gérer le serveur) déjà vérifié clique sur « Vérifier » pour refaire le captcha. Les essais et le temps de résolution s'appliquent comme pour un arrivant : le log dit ce qui aurait été fait, rien n'est appliqué."
-          )
-        ),
         heading("iconTime", t("captcha.timeout", "Délai avant expulsion")),
         select(t("captcha.timeoutPh", "Selectionner un délai"), [
-          { label: t("disabled", "Désactivé"), emoji: "iconDisable" },
-          { label: "5 minutes", emoji: "iconTime", default: true },
+          { label: t("disabled", "Désactivé"), emoji: "iconDisable", default: true },
+          { label: "5 minutes", emoji: "iconTime" },
           { label: "15 minutes", emoji: "iconTime" },
           { label: "30 minutes", emoji: "iconTime" },
           custom(),
+        ]),
+        text(`-# ${t("captcha.timeoutOffHint", "Les comptes non vérifiés restent sur le serveur et peuvent écrire en MP aux membres. Mettez un délai, ou fermez les MP avec /dmlock.")}`),
+        heading(
+          "iconView",
+          t("captcha.consent", "Consentement de l'Activity"),
+          t("captcha.consentHint", "L'étape d'information sur les données, affichée avant le puzzle. Sans pays connu, le membre est traité comme un membre de l'Espace économique européen (EEE).")
+        ),
+        select(t("captcha.consentPh", "Choisir qui voit le consentement"), [
+          { label: t("disabled", "Désactivé"), description: t("captcha.consentOffDesc", "L'étape n'est affichée à personne"), emoji: "iconDisable" },
+          { label: t("captcha.consentEea", "Membres de l'EEE"), description: t("captcha.consentEeaDesc", "Affichée aux membres de l'EEE et de pays inconnus"), emoji: "iconView", default: true },
+          { label: t("captcha.consentAll", "Tout le monde"), description: t("captcha.consentAllDesc", "Affichée à tous les membres, quel que soit leur pays"), emoji: "iconView" },
         ]),
         sep(),
         setting("iconLogs", "Logs", CH("raidprotect-logs"), btn({ label: t("edit", "Modifier"), emoji: "iconLogsWhite", id: "logs" })),
@@ -185,14 +185,15 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
         heading("iconCustom", t("welcome.content", "Contenu du message")),
         row(
           btn({ label: t("welcome.text", "Texte"), style: 1, emoji: "iconCustomWhite", id: "modal:welcomeText", disabled: !s.welcome }),
-          btn({ label: t("welcome.color", "Couleur"), emoji: "iconPremium", disabled: !s.welcome })
+          btn({ label: t("welcome.color", "Couleur"), emoji: "iconPremium", disabled: !s.welcome }),
+          btn({ label: t("welcome.look", "Apparence"), style: 1, emoji: "iconViewWhite", id: "modal:welcomeLook", disabled: !s.welcome })
         ),
         sep(),
         setting(
-          "iconUser",
-          t("welcome.mention", "Mentionner le membre"),
-          s.welcomeMention ? t("enabled", "Activé") : t("disabled", "Désactivé"),
-          toggle(s.welcomeMention, "toggle:welcomeMention", !s.welcome)
+          "iconSettings",
+          t("welcome.options", "Options"),
+          `${t("welcome.mention", "Mentionner le membre")} « ${s.welcomeMention ? t("enabled", "Activé") : t("disabled", "Désactivé")} »`,
+          btn({ label: t("welcome.optionsBtn", "Régler"), style: 1, emoji: "iconSettingsWhite", id: "modal:welcomeOptions", disabled: !s.welcome })
         ),
         ...(s.welcome
           ? [
@@ -256,10 +257,37 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
         docBlock(
           t(
             "welcome.textDoc",
-            "Variables disponibles : `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{server.name}` · `{server.member_count}` · `{server.id}`\nLaissez le champ vide pour revenir au message par défaut."
-          )
+            "Variables disponibles : `{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{user.created}` (création du compte, ex. « il y a 3 ans ») · `{server.name}` · `{server.member_count}` · `{server.id}`\nLaissez le champ vide pour revenir au message par défaut."
+          ) + `\n-# ${t("welcome.textRandom", "Chaque arrivée reçoit un des messages remplis, tiré au hasard.")}`
         ),
-        textField(t("welcome.text", "Texte"), "Bienvenue {user.mention} sur **{server.name}** ! 🎉", undefined, undefined, true),
+        textField(t("welcome.textN1", "Message 1"), "Bienvenue {user.mention} sur **{server.name}** ! 🎉", undefined, t("welcome.textLimit", "400 caractères au plus."), true),
+        textField(t("welcome.textN2", "Message 2"), "{user.mention} vient d'arriver, son compte a été créé {user.created}.", undefined, t("welcome.textLimit", "400 caractères au plus."), true),
+        textField(t("welcome.textN3", "Message 3 (Premium)"), undefined, undefined, t("welcome.textLimit", "400 caractères au plus."), true),
+        textField(t("welcome.textN4", "Message 4 (Premium)"), undefined, undefined, t("welcome.textLimit", "400 caractères au plus."), true),
+      ],
+    }),
+    welcomeLook: () => ({
+      title: t("welcome.look", "Apparence"),
+      items: [
+        selectField(t("welcome.lookFormat", "Format du message"), [
+          { label: t("welcome.formatEmbed", "Embed"), description: t("welcome.formatEmbedDesc", "Le format classique : le texte et la carte dans un embed."), emoji: "iconDocs", default: true },
+          { label: t("welcome.formatV2", "Composants V2"), description: t("welcome.formatV2Desc", "Le texte, la carte et les boutons dans un seul bloc."), emoji: "iconDisplay" },
+        ], t("welcome.lookFormatHint", "La forme du message envoyé à chaque arrivée.")),
+        selectField(t("welcome.lookBackground", "Fond de la carte"), [
+          { label: "RaidProtect", description: t("welcome.bgDefaultDesc", "Le dégradé RaidProtect, par défaut."), emoji: "colorIndigoProtect", default: true },
+          { label: t("welcome.bgLight", "Uni clair"), description: t("welcome.bgLightDesc", "Un fond clair uni, sans dégradé."), emoji: "colorWhiteProtect" },
+          { label: t("welcome.bgDark", "Uni sombre"), description: t("welcome.bgDarkDesc", "Un fond sombre uni, sans dégradé."), emoji: "colorIndigoProtect" },
+          { label: t("welcome.bgCustom", "Couleur personnalisée"), description: t("welcome.bgCustomDesc", "La couleur de votre choix, avec le premium."), emoji: "iconPremium" },
+        ], t("welcome.lookBackgroundHint", "Le fond de l'image de bienvenue envoyée avec le message.")),
+        textField(t("welcome.bgHex", "Couleur du fond (premium)"), "#5865F2", undefined, t("welcome.bgHexHint", "Code hexadécimal, par exemple #5865F2. Rempli, il choisit « Couleur personnalisée ».")),
+      ],
+    }),
+    welcomeOptions: () => ({
+      title: t("welcome.options", "Options"),
+      items: [
+        checkField(t("welcome.options", "Options"), [
+          { label: t("welcome.mention", "Mentionner le membre"), description: t("welcome.mentionDesc", "Sa mention le notifie à l'envoi du message."), checked: true },
+        ]),
       ],
     }),
     minageJail: () => ({
@@ -296,7 +324,6 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
       "toggle:antiraidCloseDm": flip("antiraidCloseDm"),
       "toggle:welcome": flip("welcome"),
       "toggle:welcomeMention": flip("welcomeMention"),
-      "toggle:captchaTestMode": flip("captchaTestMode"),
     },
   };
 }

@@ -248,9 +248,10 @@ export default function CaptchaDiscordPage(): ReactNode {
               </Translate>
             </li>
             <li>
-              <Translate id="learn.captcha-discord.s5.i5" description="li">
-                En mode Challenge, le membre recopie un code en message dans le
-                salon, et rien n'est relevé sur son appareil.
+              <Translate id="learn.captcha-discord.s5.i6" description="li">
+                Si l'Activity ne s'ouvre pas, le membre peut se vérifier dans son
+                navigateur : la page passe elle aussi par le proxy de Discord, sans
+                relever son adresse IP.
               </Translate>
             </li>
           </ul>

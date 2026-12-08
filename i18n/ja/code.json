@@ -5659,8 +5659,89 @@
     "description": "Mockup /settings V2"
   },
   "mockup.v2.welcome.textDoc": {
-    "message": "使える変数：`{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{server.name}` · `{server.member_count}` · `{server.id}`\n空欄にすると既定のメッセージに戻ります。",
+    "message": "使える変数：`{user.mention}` · `{user.name}` · `{user.displayname}` · `{user.id}` · `{user.created}`（アカウントの作成日、例：「3 年前」）· `{server.name}` · `{server.member_count}` · `{server.id}`\n空欄にすると既定のメッセージに戻ります。",
     "description": "Mockup /settings V2"
+  },
+  "mockup.v2.welcome.look": {
+    "message": "外観"
+  },
+  "mockup.v2.welcome.options": {
+    "message": "オプション"
+  },
+  "mockup.v2.welcome.optionsBtn": {
+    "message": "設定"
+  },
+  "mockup.v2.welcome.textRandom": {
+    "message": "参加者ごとに、入力済みのメッセージからランダムに1つが送られます。"
+  },
+  "mockup.v2.welcome.textN1": {
+    "message": "メッセージ 1"
+  },
+  "mockup.v2.welcome.textLimit": {
+    "message": "最大 400 文字。"
+  },
+  "mockup.v2.welcome.textN2": {
+    "message": "メッセージ 2"
+  },
+  "mockup.v2.welcome.textN3": {
+    "message": "メッセージ 3（プレミアム）"
+  },
+  "mockup.v2.welcome.textN4": {
+    "message": "メッセージ 4（プレミアム）"
+  },
+  "mockup.v2.welcome.lookFormat": {
+    "message": "メッセージの形式"
+  },
+  "mockup.v2.welcome.formatEmbed": {
+    "message": "埋め込み"
+  },
+  "mockup.v2.welcome.formatEmbedDesc": {
+    "message": "従来の形式：テキストとカードを埋め込みにまとめます。"
+  },
+  "mockup.v2.welcome.formatV2": {
+    "message": "コンポーネント V2"
+  },
+  "mockup.v2.welcome.formatV2Desc": {
+    "message": "テキスト、カード、ボタンを1つのブロックにまとめます。"
+  },
+  "mockup.v2.welcome.lookFormatHint": {
+    "message": "新しいメンバーが来るたびに送られるメッセージの形式です。"
+  },
+  "mockup.v2.welcome.lookBackground": {
+    "message": "カードの背景"
+  },
+  "mockup.v2.welcome.bgDefaultDesc": {
+    "message": "既定のRaidProtectグラデーションです。"
+  },
+  "mockup.v2.welcome.bgLight": {
+    "message": "無地（明）"
+  },
+  "mockup.v2.welcome.bgLightDesc": {
+    "message": "グラデーションなしの無地の明るい背景です。"
+  },
+  "mockup.v2.welcome.bgDark": {
+    "message": "無地（暗）"
+  },
+  "mockup.v2.welcome.bgDarkDesc": {
+    "message": "グラデーションなしの無地の暗い背景です。"
+  },
+  "mockup.v2.welcome.bgCustom": {
+    "message": "カスタムカラー"
+  },
+  "mockup.v2.welcome.bgCustomDesc": {
+    "message": "好きな色を選べます（プレミアム）。"
+  },
+  "mockup.v2.welcome.lookBackgroundHint": {
+    "message": "メッセージと一緒に送られる歓迎画像の背景です。"
+  },
+  "mockup.v2.welcome.bgHex": {
+    "message": "背景色（プレミアム）"
+  },
+  "mockup.v2.welcome.bgHexHint": {
+    "message": "16進コード（例：#5865F2）。入力すると「カスタムカラー」が選択されます。"
+  },
+  "mockup.v2.welcome.mentionDesc": {
+    "message": "メンションすると、メッセージの送信時にその人へ通知されます。"
   },
   "mockup.v2.minage.jailDoc": {
     "message": "**Jail ロールが設定されていません**\n\nJail は、新しすぎるアカウントを何も見せないままサーバー内に留め、条件を満たす日に自動で解放します。動かすには Jail ロールが必要です。\n\nJail を設定するか、BAN に切り替えてください。同じ日まで入口が閉じるのは同じですが、アカウントはサーバーから出ることになります。",
@@ -6037,6 +6118,9 @@
   "mockup.v2.antiraid.value": {
     "message": "10 秒あたり 10 人",
     "description": "Mockup /settings V2"
+  },
+  "mockup.v2.antiraid.frozenDesc2": {
+    "message": "新規参加者はキャプチャの前で待機し、収束後に解答します"
   },
   "mockup.v2.reports.name": {
     "message": "通報",
@@ -7764,17 +7848,80 @@
     "message": "試行回数超過：10 分ブロック",
     "description": "Mockup v2 — captcha: failure action option \"Block 10 min\""
   },
+  "mockup.v2.captcha.test": {
+    "message": "キャプチャをテスト"
+  },
+  "mockup.v2.captcha.state": {
+    "message": "状態"
+  },
+  "mockup.v2.captcha.statePh": {
+    "message": "キャプチャの状態を選択"
+  },
+  "mockup.v2.captcha.on": {
+    "message": "有効"
+  },
+  "mockup.v2.captcha.onDesc": {
+    "message": "チャンネルの常設ボタンから、Discord のアクティビティ内でパズルを開いて解きます"
+  },
+  "mockup.v2.captcha.keypad": {
+    "message": "Discord 内のパッド（非推奨）"
+  },
+  "mockup.v2.captcha.keypadDesc": {
+    "message": "アクティビティなしで、シャッフルされたパッドに画像のコードを入力します"
+  },
+  "mockup.v2.captcha.timeoutOffHint": {
+    "message": "未認証のアカウントはサーバーに残り、メンバーにDMを送れます。時間を設定するか、/dmlock でDMを閉じてください。"
+  },
+  "mockup.v2.captcha.consent": {
+    "message": "Activityの同意"
+  },
+  "mockup.v2.captcha.consentHint": {
+    "message": "パズルの前に表示される、データに関する案内ステップ。国が不明なメンバーは、欧州経済領域(EEA)のメンバーとして扱われます。"
+  },
+  "mockup.v2.captcha.consentPh": {
+    "message": "同意ステップを表示する対象を選択"
+  },
+  "mockup.v2.captcha.consentOffDesc": {
+    "message": "このステップは誰にも表示されません"
+  },
+  "mockup.v2.captcha.consentEea": {
+    "message": "EEAのメンバー"
+  },
+  "mockup.v2.captcha.consentEeaDesc": {
+    "message": "EEAのメンバーと国が不明なメンバーに表示"
+  },
+  "mockup.v2.captcha.consentAll": {
+    "message": "全員"
+  },
+  "mockup.v2.captcha.consentAllDesc": {
+    "message": "国に関係なく、すべてのメンバーに表示"
+  },
   "premium.compare.row.preventiveSlowmode": {
     "message": "予防スローモード（最大 6 チャンネル）"
   },
   "premium.compare.row.disconVoice": {
     "message": "DISCON のステータス用ボイスチャンネル"
   },
+  "premium.compare.row.autoDeleteInvites": {
+    "message": "処罰されたメンバーの招待の自動削除"
+  },
+  "premium.compare.row.inviteAutoLimit": {
+    "message": "招待の自動上限（999、990、950）"
+  },
   "premium.compare.cat.automod": {
     "message": "Automod"
   },
   "premium.compare.row.imageCatalog": {
     "message": "ScamLens のカスタム画像カタログ（リスト）"
+  },
+  "premium.compare.row.imageListSanction": {
+    "message": "ScamLens 画像リストごとの処罰"
+  },
+  "premium.compare.row.serverLists": {
+    "message": "リストあたりのサーバー数（他のサーバーフィルター）"
+  },
+  "premium.compare.row.serverListThresholds": {
+    "message": "サーバーリストのメンバー数しきい値のカスタマイズ"
   },
   "premium.compare.row.fileRules": {
     "message": "チャンネルごとのファイル拡張子ルール"
@@ -7799,6 +7946,12 @@
   },
   "premium.compare.row.welcomeColor": {
     "message": "ようこそメッセージの色"
+  },
+  "premium.compare.row.welcomeTexts": {
+    "message": "ランダムに選ばれるウェルカムテキスト"
+  },
+  "premium.compare.row.welcomeCardColor": {
+    "message": "ウェルカムカードの背景を好きな色に"
   },
   "premium.compare.row.captchaIcon": {
     "message": "サーバーのイメージに合わせたキャプチャ"
@@ -7938,6 +8091,9 @@
   "mockup.v2.files.server.blocked": {
     "message": "ブロックする拡張子"
   },
+  "mockup.v2.files.server.docs": {
+    "message": "グループにチェックを入れるか、カンマ区切りで拡張子を入力します（`exe, msi`）。両方でも構いません。ドットは省略できます。"
+  },
   "mockup.v2.files.disguised.name": {
     "message": "破損したファイルを常に拒否"
   },
@@ -7998,11 +8154,20 @@
   "mockup.v2.files.channels.blockDescription": {
     "message": "これらの拡張子のファイルは削除されます"
   },
+  "mockup.v2.files.channels.hint": {
+    "message": "カテゴリのルールは、その中のすべてのチャンネルに適用されます。ルールで指定された拡張子は、より限定的なルールが優先されます：チャンネル、カテゴリ、サーバーの順です。"
+  },
+  "mockup.v2.files.channels.premiumRequired": {
+    "message": "プレミアムなしではチャンネルのルールは1件のみ適用され、カテゴリは使えません。プレミアムなら最大 {max} 件まで設定できます。"
+  },
   "mockup.v2.files.remove.title": {
     "message": "チャンネルを削除"
   },
   "mockup.v2.files.remove.label": {
     "message": "削除するチャンネル"
+  },
+  "mockup.v2.files.desc": {
+    "message": "特定の拡張子をブロックするか、特定の拡張子のみ許可します。サーバー全体でも、チャンネルごとでも設定できます。運営チームは対象外です。"
   },
   "premium.scene.slowmode.off": {
     "message": "オフ"
@@ -8247,5 +8412,147 @@
   },
   "mockup.captcha.cardMember": {
     "message": "1,234 番目のメンバー"
+  },
+  "learn.captcha-discord.s5.i6": {
+    "message": "Activity が開かない場合、メンバーはブラウザで認証できます。このページも Discord のプロキシを経由するため、IP アドレスは記録されません。",
+    "description": "li"
+  },
+  "mockup.v2.hierarchy.title": {
+    "message": "RaidProtect から見たロール階層"
+  },
+  "mockup.v2.hierarchy.name": {
+    "message": "ロール階層"
+  },
+  "mockup.v2.hierarchy.broken": {
+    "message": "**機能しない設定**\nRaidProtect が付与または削除する必要があるのに、次のロールは RaidProtect より上にあります："
+  },
+  "mockup.v2.hierarchy.brokenJail": {
+    "message": "Jail ロール"
+  },
+  "mockup.v2.hierarchy.description": {
+    "message": "Discord では、ボットは自身の最上位ロールより下にあるロールしか管理できません。"
+  },
+  "mockup.v2.hierarchy.positionPrefix": {
+    "message": "RaidProtect の最上位ロール："
+  },
+  "mockup.v2.hierarchy.rank": {
+    "message": "4 番目"
+  },
+  "mockup.v2.hierarchy.rankOf": {
+    "message": "/"
+  },
+  "mockup.v2.hierarchy.aboveTitle": {
+    "message": "RaidProtect より上のロール：2 件"
+  },
+  "mockup.v2.hierarchy.aboveHint": {
+    "message": "RaidProtect はこれらのロールを付与も削除もできず、持っているメンバーを処罰することもできません。"
+  },
+  "mockup.v2.hierarchy.members2": {
+    "message": "2 人"
+  },
+  "mockup.v2.hierarchy.members1": {
+    "message": "1 人"
+  },
+  "mockup.v2.hierarchy.managedTitle": {
+    "message": "連携サービスが管理するロール：1 件"
+  },
+  "mockup.v2.hierarchy.managedHint": {
+    "message": "これらのロールはボット、ブースト、サブスクリプションに属し、手動で付与することはできません。RaidProtect より上にあると、持っているメンバーを処罰できなくなるだけです。"
+  },
+  "mockup.v2.hierarchy.members14": {
+    "message": "14 人"
+  },
+  "mockup.v2.hierarchy.help": {
+    "message": "RaidProtect のロールを上げるには"
+  },
+  "mockup.v2.hierarchy.recheck": {
+    "message": "再確認"
+  },
+  "mockup.v2.antispam.hubDesc": {
+    "message": "メンバーによるサーバーへのスパムを防ぎます。スパム対策ごとに個別の設定があり、除外の設定はすべてに適用されます。"
+  },
+  "mockup.v2.antispam.messages": {
+    "message": "メッセージ"
+  },
+  "mockup.v2.antispam.messagesHint": {
+    "message": "チャンネル内のフラッド、重複、リンク、メンション、セルフボット。"
+  },
+  "mockup.v2.antispam.arrivals": {
+    "message": "参加"
+  },
+  "mockup.v2.antispam.openRaid": {
+    "message": "Auto RaidMode を開く"
+  },
+  "mockup.v2.antispam.arrivalsHint": {
+    "message": "大量参加は Auto RaidMode が対処します。"
+  },
+  "mockup.v2.antispam.ignored": {
+    "message": "除外"
+  },
+  "mockup.v2.antispam.ignoredHint": {
+    "message": "これらのチャンネル、ロール、メンバーは、このメニューのどのスパム対策も作動させません。"
+  },
+  "mockup.v2.antispam.spamChannels": {
+    "message": "「spam」チャンネルを無視"
+  },
+  "mockup.v2.antispam.spamChannelsHint": {
+    "message": "名前に「spam」を含むチャンネルはスパム対策の対象外になります。"
+  },
+  "mockup.v2.antispam.listsOnly": {
+    "message": "注意：選択したロールとメンバーのみが除外され、権限による除外は誰にも適用されません。"
+  },
+  "mockup.v2.antispam.messagesTitle": {
+    "message": "メッセージのスパム対策"
+  },
+  "mockup.v2.antispam.messagesDesc": {
+    "message": "スパム（フラッド、重複、リンク、メンション、セルフボットなど）を検知し、投稿者を処罰します。処罰はスパムの種類ごとに設定できます。"
+  },
+  "mockup.v2.antispam.durationHint2": {
+    "message": "期間のある処罰（ミュート、タイムアウト、Jail）の期間です。トリガー側に期間がない場合に使われます。"
+  },
+  "mockup.v2.sanctions.cleanup": {
+    "message": "処罰したメンバーの整理"
+  },
+  "mockup.v2.sanctions.cleanupMessages": {
+    "message": "BAN時に削除するメッセージ"
+  },
+  "mockup.v2.sanctions.banDeleteNone": {
+    "message": "削除しない"
+  },
+  "mockup.v2.sanctions.cleanupInvites": {
+    "message": "削除する招待"
+  },
+  "mockup.v2.sanctions.cleanupInvitesValue": {
+    "message": "BAN、キック"
+  },
+  "mockup.v2.cleanup.banDelete": {
+    "message": "BAN 時のメッセージ削除"
+  },
+  "mockup.v2.cleanup.banDeleteHint": {
+    "message": "モデレーターが期間を指定せずに行うすべての BAN に適用されます：`/ban`、`?ban`、`/tempban`、右クリック、`/modview`、通報、連携アカウント。自動処罰はそれぞれの設定を使います。"
+  },
+  "mockup.v2.cleanup.6h": {
+    "message": "6 時間"
+  },
+  "mockup.v2.cleanup.12h": {
+    "message": "12 時間"
+  },
+  "mockup.v2.cleanup.3d": {
+    "message": "3 日"
+  },
+  "mockup.v2.cleanup.7d": {
+    "message": "7 日"
+  },
+  "mockup.v2.cleanup.invites": {
+    "message": "処罰したメンバーの招待を削除"
+  },
+  "mockup.v2.cleanup.invitesHint": {
+    "message": "チェックした処罰が適用されたあと、RaidProtect はメンバーが作成した招待を削除します。Discord から直接行った BAN とキックも対象です。コマンドの `delete-invites` オプションと、「ユーザーを処罰」ウィンドウ（メンバーを右クリック）のチェックボックスが、この設定より優先されます。"
+  },
+  "mockup.v2.hierarchy.short": {
+    "message": "RaidProtect が付与も削除も処罰もできないロールです。"
+  },
+  "mockup.v2.hierarchy.open": {
+    "message": "確認"
   }
 }

@@ -41,7 +41,7 @@ Tüm ayrıntılar, yaptırım ve görsel kataloğu [Dolandırıcılık görselle
 | **İletilen mesaj veya kanal bağlantısı** | O sunucudan iletilen veya kanallarından ya da etkinliklerinden birine bağlantı içeren mesaj silinir. |
 | **Görüntülenen sunucu etiketi** | Üye, [Jail rolüyle](./sanctions.mdx#jail) **karantinaya** alınır. Etiketi kaldırdığı anda karantina kalkar. |
 
-Kendi sunucunuz, davetlerinden herhangi biriyle her zaman geçer ve ekibiniz (**Sunucuyu Yönet** veya **Mesajları Yönet** izinleri) asla hedef alınmaz.
+Kendi sunucunuz, davetlerinden herhangi biriyle her zaman geçer ve ekibiniz (**Sunucuyu Yönet** veya **Mesajları Yönet** izinleri) asla hedef alınmaz. RaidProtect sunucularının davetleri ve etiketleri de her zaman geçer.
 
 ### Yapılandırma {#servers-config}
 
@@ -52,7 +52,7 @@ Kendi sunucunuz, davetlerinden herhangi biriyle her zaman geçer ve ekibiniz (**
 
 #### Arkadaş ve grup davetleri <span className="badge-premium">Premium</span> {#servers-private}
 
-Bir arkadaş veya özel grup daveti hiçbir sunucuya çıkmaz. “**Davet**” modunda (“**Devre dışı**” dışında herhangi bir durumda), “**Arkadaş ve grup davetleri**” seçicisi bunların akıbetini ayrıca belirler:
+Bir arkadaş veya özel grup daveti hiçbir sunucuya çıkmaz. [Listeler](#servers-lists) ekranının altındaki “**Arkadaş ve grup davetleri**” seçicisi, “**Davet**” modu “**Devre dışı**” olmadığı anda bunların akıbetini ayrıca belirler:
 
 - “**Listeye uy**” *(varsayılan)*: kara listede geçer, beyaz listede silinir.
 - “**Her zaman izinli**”: liste ne olursa olsun kabul edilir.
@@ -70,25 +70,46 @@ Reddedilen her mesaj silinir. “**Silinen mesajların yaptırımı**” içinde
 
 Yaptırım, üye başına dakikada en fazla bir kez uygulanır: art arda birkaç davet yapıştıran bir üyeye yalnızca bir kez yaptırım uygulanır.
 
-### Yok sayılan kanallar {#servers-ignored}
+Mesaj [Discord AutoMod](./anti-spam.mdx#automod) tarafından zaten engellendiyse silinecek bir şey kalmaz: yaptırımımızı yalnızca Discord'unkinden daha ağırsa uygularız.
 
-“**Yok sayılan kanallar ve kategoriler**” içinde, filtrenin her şeyin geçmesine izin verdiği en fazla 25 kanal veya kategori seçin, örneğin ortaklık kanalınız. Bu kanallardan, alt başlıklarından veya bu kategorilerin kanallarından gelen hiçbir mesaj silinmez veya cezalandırılmaz. Duyuru kanalları ve forumlar da seçilebilir.
+### İstisnalar {#servers-ignored}
 
-Görüntülenen **sunucu etiketi** denetimi her yerde etkin kalır: yazdığı kanalı değil, üyeyi hedefler.
+“**İstisnalar**” ekranı, filtrenin her zaman geçmesine izin verdiği şeyleri bir araya getirir, her seçici için en fazla 25:
 
-:::info Identity Update (3.7.0)
-Betada, yok sayılan kanallar bir “**İstisnalar**” ekranına taşınır; bu ekran **yok sayılan roller** ve **yok sayılan üyeler** ekler (her biri en fazla 25). Yok sayılan bir üyenin ya da yok sayılan bir role sahip bir üyenin mesajı silinmez ve cezalandırılmaz. Mesajları Yönet iznine sahip olmadan ortaklarınızın davetlerini paylaşan bir ekip üyeniz için kullanışlıdır.
-:::
+- “**Yok sayılan kanallar ve kategoriler**”: örneğin ortaklık kanalınız. Bu kanallardan, alt başlıklarından veya bu kategorilerin kanallarından gelen hiçbir mesaj silinmez veya cezalandırılmaz. Duyuru kanalları ve forumlar da seçilebilir.
+- “**Yok sayılan roller**”: bu rollerden birine sahip bir üyenin hiçbir mesajı silinmez veya cezalandırılmaz.
+- “**Yok sayılan üyeler**”: bu üyelerin hiçbir mesajı silinmez veya cezalandırılmaz. Mesajları Yönet iznine sahip olmadan ortaklarınızın davetlerini paylaşan bir ekip üyeniz için kullanışlıdır.
+
+Görüntülenen **sunucu etiketi** denetimi yok sayılan kanallarda da etkin kalır: yazdığı kanalı değil, üyeyi hedefler.
 
 ### Sunucu listeleri {#servers-lists}
 
-1. “**Sunucu ekle**”ye tıklayın.
-2. Sunucunun hâlâ geçerli bir davetini yapıştırın (örn. `discord.gg/ornek`): adı ve kimliği ondan okunur. Yalnızca kimlik artık kabul edilmez.
-3. Listeyi seçin: kara veya beyaz.
+Listelerin kendi ekranı vardır: filtrenin ekranında “**Listeler**” yanındaki “**Yapılandır**” düğmesine tıklayın. Bu ekran yukarıdan aşağıya kara listeyi ve iki anahtarını, beyaz listeyi ve iki anahtarını, ardından [arkadaş ve grup davetlerini](#servers-private) bir araya getirir.
 
-Zaten listede olan bir sunucu yalnızca liste değiştirir. “**Kaldır**”, bir veya birden fazla sunucuyu listelerden çıkarır.
+Her listenin kendi seçicisi vardır, “**Kara liste**” ve “**Beyaz liste**”; içerdiği sunucu sayısı da gösterilir. İkinci bir seçici, 25 sunucudan sonra listenin devamını gösterir.
 
-**Sınırlar:** iki listede toplam 25 sunucu.
+1. Listenin seçicisinde “**Sunucu ekle**”yi seçin.
+2. Hâlâ geçerli bir veya birkaç davet yapıştırın (örn. `discord.gg/ornek`); virgül, boşluk veya satır sonuyla ayırın: her sunucunun adı ve kimliği davetten okunur. Yalnızca kimlik kabul edilmez. Geçersiz veya süresi dolmuş bir davet, diğerlerini engellemeden bildirilir.
+
+Zaten listede olan bir sunucu yalnızca liste değiştirir. Sunucuları kaldırmak için onları kendi listelerinin seçicisinde seçin.
+
+**Sınırlar:** liste başına 25 sunucu, [Premium](/tr/premium) ile liste başına 50. Premium olmadan ikinci seçici devre dışıdır ve 25 ek yeri duyurur; ücretsiz sürüme dönen bir sunucu girdilerini korur.
+
+#### Listelerin anahtarları {#servers-switches}
+
+Dört anahtar, listelerde yer kaplamadan onları tamamlar. Her biri kendi listesinin bir girdisi gibi okunur: “**Dahil et**” onu ekler, “**Kaldır**” onu çıkarır. Kara listenin altında:
+
+- “**18+ sunucular**”: Discord'un 18+ olarak işaretlediği bir sunucuya giden davetleri reddeder.
+- “**1.000 üyeden küçük sunucular**”: küçük sunuculara giden davetleri reddeder.
+
+Beyaz listenin altında:
+
+- “**Doğrulanmış sunucular**”: Discord tarafından doğrulanmış bir sunucuya (markalar, yayıncılar, içerik üreticileri) ve Discord Town Hall ile Discord Developers gibi Discord'un resmî sunucularına giden davetleri kabul eder.
+- “**10.000 üyeden büyük sunucular**”: büyük sunuculara giden davetleri kabul eder.
+
+Kara listenin anahtarları yalnızca “**Davet**” kara listedeyse, beyaz listeninkiler de yalnızca beyaz listedeyse işe yarar (doğrulanmış sunucular, beyaz listeye ayarlı diğer davranışlar için de geçerlidir). Etkisi olmayan bir anahtar bunu adının altında belirtir. İletilen mesajlar, kanal bağlantıları ve etiketler yalnızca sunucu kimliğini taşır: üye eşikleri ve 18+ bunları kapsamaz. Sunucunuz ve RaidProtect'in sunucuları her zaman geçer.
+
+[Premium](/tr/premium) ile iki üye eşiği özelleştirilebilir: “**Dahil et**”in yerini “**Yapılandır**” düğmesi alır ve anahtarı işaretleyip üye sayısını (en fazla 1.000.000) girdiğiniz bir pencere açar. Boş bırakılırsa eşik varsayılan değerine döner: küçük sunucular için 1.000, büyük sunucular için 10.000.
 
 :::tip
 Yalnızca ortaklarınızın davetlerine izin vermek için “**Davet**”i “**Beyaz liste**” olarak ayarlayın ve ortaklarınızı beyaz listeye ekleyin. Boş bir beyaz liste, diğer sunuculara giden tüm davetleri reddeder.

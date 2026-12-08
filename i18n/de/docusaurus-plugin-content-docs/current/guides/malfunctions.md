@@ -37,11 +37,11 @@ Um Sie über die durchgeführten Aktionen zu informieren, benötigt RaidProtect 
 
 Der [Anti-Spam](../features/anti-spam.mdx) ist eine der Hauptfunktionen von RaidProtect, und es kann ärgerlich sein, wenn er nicht funktioniert. Aber seien Sie beruhigt, meistens ist es nichts Ernstes.
 
-- **Wenn der Anti-Spam auffordert, das Spammen zu stoppen**, aber nicht sanktioniert, liegt dies wahrscheinlich an fehlenden Berechtigungen. Denken Sie daran, der Bot muss die Administrator-Berechtigung haben und sich auf der Ebene der Administratoren in der Rollenhierarchie befinden.
+- **Wenn der Anti-Spam auffordert, das Spammen zu stoppen**, aber nicht sanktioniert, liegt dies wahrscheinlich an fehlenden Berechtigungen. Denken Sie daran, der Bot muss die Administrator-Berechtigung haben und sich auf der Ebene der Administratoren in der Rollenhierarchie befinden. Der Bildschirm [„**Hierarchie**“](../setup.md#hierarchy) von `/settings` listet die Rollen auf, die über ihm stehen.
 
 - **Überprüfen Sie die Anti-Spam-Konfiguration.** Es klingt banal, aber manche vergessen, dass sie einen Kanal ignoriert haben. Ein Kanal, dessen Name „spam“ enthält, wird ebenfalls immer ignoriert.
 
-- **Starten Sie eine Simulation.** Auf dem Anti-Spam-Bildschirm sagt Ihnen die Schaltfläche „**Simulieren**“ für ein bestimmtes Mitglied, einen Kanal und eine Spam-Art, ob der Anti-Spam ausgelöst würde und andernfalls warum (Modul abgeschaltet, Kanal oder Rolle ignoriert, Mitglied über dem Bot …). Der [Befehl `/feedback`](../features/utilities.mdx#feedback) bietet diese Diagnose auch an, wenn Sie einen Anti-Spam-Fehler melden.
+- **Starten Sie eine Simulation.** Auf dem Bildschirm „**Nachrichten**“ des Anti-Spam sagt Ihnen die Schaltfläche „**Simulieren**“ für ein bestimmtes Mitglied, einen Kanal und eine Spam-Art, ob der Anti-Spam ausgelöst würde und andernfalls warum (Modul abgeschaltet, Kanal oder Rolle ignoriert, Mitglied über dem Bot …). Der [Befehl `/feedback`](../features/utilities.mdx#feedback) bietet diese Diagnose auch an, wenn Sie einen Anti-Spam-Fehler melden.
 
 - **Überprüfen Sie die Berechtigungen des Spammers.** Staff-Mitglieder (Administrator, Server verwalten, Nachrichten verwalten) werden ignoriert, solange Sie selbst keine Rolle und kein Mitglied ignoriert haben. Wenn Sie den Anti-Spam auf Ihrem eigenen Server testen, wird er Sie daher möglicherweise nicht erkennen.
 

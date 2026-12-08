@@ -36,8 +36,6 @@ RaidProtect tự đặt quyền cho kênh `#xác-minh` và vai trò `@Chưa xác
    - Kiểm tra rằng vai trò `@Chưa xác minh` **có** quyền **xem kênh** và **xem lịch sử tin nhắn**.
    - `@Chưa xác minh` **không được** gửi tin nhắn: việc xác minh được thực hiện bằng nút “**Xác minh**”.
 
-{/* ![Ảnh chụp màn hình kiểm tra quyền của kênh](../assets/rp-verification-channel-permissions.webp) : cho thấy “Gửi tin nhắn” được cho phép, chỉ đúng ở chế độ Thử thách */}
-
 ## 3️⃣ Kiểm tra danh mục chào đón {#default-category}
 
 Nếu bạn muốn sửa thủ công:

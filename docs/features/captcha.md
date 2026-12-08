@@ -13,50 +13,112 @@ Le **captcha** de RaidProtect demande à chaque nouveau membre de résoudre un p
 
 C'est l'une des fonctionnalités les plus populaires de RaidProtect, et elle reste entièrement optionnelle. Vous choisissez quand l'imposer : à chaque arrivée, seulement pendant un raid, ou aussi pour les comptes suspects.
 
-:::tip Pourquoi un captcha ?
-Un raid repose presque toujours sur des comptes jetables, créés en série et qui rejoignent tous en quelques secondes. Un humain résout un petit puzzle sans effort ; un script n'y arrive pas, ou se fait repérer. Le captcha arrête donc ces comptes **avant** qu'ils puissent écrire un seul message.
+:::tip Pourquoi un captcha ?
+Un raid repose presque toujours sur des comptes jetables, créés en série et qui rejoignent tous en quelques secondes. Un humain résout un petit puzzle sans effort ; un script n'y arrive pas, ou se fait repérer. Le captcha arrête donc ces comptes **avant** qu'ils puissent écrire un seul message.
 :::
 
 ## ❓ Fonctionnement du captcha {#working}
 
 Le captcha repose sur un rôle **@Non vérifié** et un salon **#vérification**. Lorsqu'un utilisateur rejoint votre serveur :
-- **Mise en attente :** nous lui donnons le rôle **@Non vérifié**, qui limite son accès au seul salon **#vérification**.
-- **Épreuve :** il résout un puzzle dans l'[Activity RaidProtect](#activity). Voir les [modes d'affichage](#display-mode).
+- **Mise en attente :** nous lui donnons le rôle **@Non vérifié**, qui limite son accès au seul salon **#vérification**. Il y est mentionné, puis la mention est supprimée : il retrouve ainsi le salon.
+- **Épreuve :** dans le salon, il clique sur le bouton “**Vérifier**” du message “**Système de vérification**” et résout un puzzle dans l'[Activity RaidProtect](#activity), sans quitter Discord. Si vous avez choisi le [pavé dans Discord](#keypad), il tape à la place un code affiché dans une image.
 - **Réussite :** le rôle **@Non vérifié** est retiré et le membre accède au serveur. Ses [rôles automatiques](./onboarding.md#autorole) et le [message de bienvenue](./onboarding.md#welcome-message) partent à ce moment-là.
 - **Échec :** quand il épuise ses essais, il est expulsé, mis au jail ou bloqué quelques minutes avant de pouvoir réessayer, selon votre réglage. Il peut revenir et retenter le captcha après une expulsion.
-- **Logs :** chaque arrivée est notée dans le salon de logs avec la date de création du compte, ainsi que les réussites, les échecs et les délais expirés.
+- **Logs :** chaque arrivée est notée dans le salon de logs avec la date de création du compte, ainsi que les réussites, les échecs et les délais expirés. Le log d'une réussite indique l'épreuve passée (“**Puzzle de l'Activity**”, “**Pavé dans Discord**” ou “**Code saisi**”) et le temps mis.
 - **Diagnostic :** RaidProtect repère seul les problèmes de permissions, de visibilité du salon dans le [Processus d'accueil](../guides/onboarding.md) Discord et les fuites du rôle **@Non vérifié**, et propose de les corriger.
 
+Le message “**Système de vérification**” reste en place pour tous les arrivants : un seul message, toujours le même, et personne ne peut écrire dans **#vérification**. Son bouton “**Translate**” le traduit dans la langue du membre. Si le message est supprimé, RaidProtect le reposte de lui-même à la prochaine arrivée, à l'ouverture de l'écran Captcha ou avec `/display`.
+
 :::info
-**Pas d'expulsion par défaut.** Un captcha neuf n'expulse plus les membres qui ne le résolvent pas : ils restent sur le serveur, sans accès, jusqu'à leur vérification. Vous pouvez régler un [délai avant expulsion](#timeout).
+**Pas d'expulsion par défaut.** Un captcha neuf n'expulse pas les membres qui ne le résolvent pas : ils restent sur le serveur, sans accès, jusqu'à leur vérification. Vous pouvez régler un [délai avant expulsion](#timeout).
 :::
 :::warning
 **Gestion des permissions :** les permissions du rôle **@Non vérifié** sont configurées automatiquement par RaidProtect. Vous pouvez renommer le rôle et le salon, mais ne les supprimez pas. RaidProtect a besoin des permissions `KICK_MEMBERS` et `MANAGE_ROLES`, et doit être placé au-dessus du rôle **@Non vérifié**.
 :::
 
-### Modes d'affichage {#display-mode}
+:::note Fin du captcha par code
+Depuis la 3.7.0, le captcha où l'on recopiait un code affiché dans une image n'existe plus : tous les serveurs sont passés au captcha interactif, automatiquement, en gardant leurs réglages. Le détail est dans [notre article](/blog/3.7.0-interactive-captcha).
+:::
 
-| Mode | Ce que voit le nouveau membre |
-|---|---|
-| **Panneau (Interactif)**, par défaut | Un message permanent “**Système de vérification**” avec un bouton “**Vérifier**”, qui ouvre l'[Activity RaidProtect](#activity). Le membre ne peut pas écrire dans **#vérification**. |
+### Le puzzle dans l'Activity {#activity}
 
-Le panneau porte un bouton “**Translate**” pour le lire dans sa langue, et chaque arrivant y est mentionné dans le salon de vérification, puis le message est supprimé : il retrouve ainsi le salon.
+Le bouton “**Vérifier**” ouvre l'**Activity RaidProtect** : le membre résout un petit puzzle directement dans Discord, sur ordinateur comme sur mobile, aux couleurs de votre serveur et avec les liens de salon de votre [Processus d'accueil](../guides/onboarding.md). Sur un serveur [Premium](/premium) qui a une icône, elle s'affiche à la place du logo RaidProtect. Une fois vérifié, il y découvre sa [carte de bienvenue](./onboarding.md#welcome-message).
 
-Le mode Panneau garde le salon propre et permet des réglages en plus : choix de la sanction quand les essais sont épuisés, [captcha gelé pendant un raid](./raid-mode.md#action), [retenue à l'entrée des comptes trop récents](./onboarding.md#minage). 
+L'Activity tire au hasard l'une de ses deux épreuves :
 
-Le mode **Challenge (Classique)**, où le membre recopiait un code dans le salon, n'est plus proposé. Un serveur qui l'utilisait encore passe automatiquement au mode Panneau à la prochaine arrivée d'un membre. L'image avec un code reste utilisée pour un membre dont l'appareil ne peut pas ouvrir l'Activity.
+- **Glisser la pièce :** le membre fait glisser le logo (ou l'icône de votre serveur) jusqu'à son emplacement.
+- **Relier les points :** le membre trace un trait qui relie les points dans l'ordre (de 1 à 4, par exemple), sans lever le doigt.
 
-### Déclenchement {#trigger}
+Pendant un raid, ou pour un membre qui vient d'échouer, l'Activity peut servir une épreuve plus exigeante. Chaque épreuve vérifie aussi le geste du membre : un tracé trop parfait, rejoué ou produit par un script est repéré, même quand la pièce arrive au bon endroit.
 
-| Déclenchement | Quand le captcha s'applique |
-|---|---|
-| **En permanence**, par défaut | À chaque arrivée, sans condition. |
-| **Automatique** | Seulement pendant un raid ou un niveau DISCON élevé. Les autres arrivants entrent directement. |
-| **Intelligent** | Comme Automatique, plus les comptes qui semblent suspects. |
+<details>
+<summary>Tous les cas : puzzle raté, robot, revue par l'équipe, accord refusé</summary>
 
-Avec **Automatique**, le captcha s'impose pendant un raid seulement si l'[Auto RaidMode](./raid-mode.md#action) est réglé sur “**Envoyer au captcha**” ou “**Captcha gelé pendant le raid**”, et pendant une alerte [DISCON](./discon.md) à partir du niveau 3.
+- **Puzzle raté :** chaque échec consomme un essai, et la sanction prévue tombe quand les essais sont épuisés. L'Activity annonce d'abord l'issue au membre, puis la sanction est appliquée.
+- **Réussite :** le membre est vérifié quand il quitte l'écran de réussite. S'il clique sur “**Vérifier**” entre-temps, sa validation s'applique tout de suite au lieu de relancer l'Activity.
+- **Robot :** un captcha résolu par un automate est sanctionné tout de suite, comme à l'épuisement des essais : expulsion, jail ou blocage selon votre réglage.
+- **Revue par votre équipe :** en cas de doute, le membre reste bloqué à l'entrée, sans délai qui court, et votre équipe reçoit un rapport automatique du captcha. Il arrive dans les [logs du captcha](#logs), à défaut dans le salon des [signalements](./reports.md), à défaut dans les logs du serveur. Une fois le rapport pris en charge, il propose “**Laisser entrer**”, “**Lier à un autre membre**” (avec l'[Identity Update](#activity-alts)) et “**Refuser**”, qui applique votre action d'échec du captcha (expulsion, jail ou blocage) : le menu des sanctions n'y figure pas.
+- **Jail après des essais épuisés :** ce jail n'a pas de durée et ouvre aussi un rapport de revue. “**Laisser entrer**” lève le jail et valide le membre ; sinon sanctionnez-le.
+- **Accord refusé :** si l'étape de [consentement](#consent) est affichée et que le membre refuse que son appareil soit vérifié, il subit l'action d'échec comme après des essais épuisés (expulsion, jail ou blocage).
+- **Effacement des données :** un membre peut demander l'effacement de ses données de vérification à [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Il repasse alors le captcha, et ses sanctions restent.
 
-Le déclenchement **Intelligent** évalue le profil de chaque arrivant. Un membre approuvé à la main par votre équipe n'est jamais considéré comme suspect.
+</details>
+
+### Si l'Activity ne s'ouvre pas {#fallback}
+
+Sur certains appareils, l'Activity ne se lance pas. Au bout de quelques secondes, le membre reçoit alors un bouton “**Vérifier dans le navigateur**” : la même vérification s'ouvre dans son navigateur, où il se connecte avec Discord. Le lien passe par le proxy de Discord, donc RaidProtect n'y voit pas davantage son adresse IP.
+
+En dernier recours, si la page ne s'ouvre pas non plus, un nouveau clic sur “**Vérifier**” propose “**Saisir un code**” : le membre tape le code d'une image sur le [pavé dans Discord](#keypad), et un code correct passe alors en revue par votre équipe avant que le membre entre.
+
+### Le pavé dans Discord {#keypad}
+
+Certains membres hésitent à ouvrir une Activity, qu'ils prennent pour une arnaque. Vous pouvez leur proposer à la place un captcha qui reste entièrement dans Discord : dans le sélecteur “**État**”, choisissez “**Pavé dans Discord (déconseillé)**”.
+
+- Le bouton “**Vérifier**” envoie au membre, en message éphémère, une image avec un code de 5 caractères (chiffres et lettres de A à F) et un pavé de 16 touches, mélangées à chaque captcha. “**Effacer**” reprend la saisie.
+- Le code est jugé une fois complet. Un code faux coûte un essai, avec les mêmes [essais et la même action d'échec](#difficulty) que le puzzle.
+- En cas de réussite, le membre voit dans combien de temps il accède au serveur (une quinzaine de secondes) et peut cliquer sur “**Recevoir les notifications de sanctions**” pour ajouter RaidProtect à son compte : il sera prévenu d'une sanction même après avoir quitté le serveur.
+- Le message “**Système de vérification**” reste le même, et le [test de l'équipe](#test-mode) sert le pavé : seul le résultat s'affiche, rien n'est appliqué.
+
+:::warning Pourquoi déconseillé ?
+Le pavé ne repère pas les doubles comptes, et un robot le résout plus facilement que l'Activity. L'écran Captcha le rappelle sous l'état. Gardez l'Activity, sauf si vos membres la refusent vraiment.
+:::
+
+Passer de l'Activity au pavé, ou l'inverse, garde le message du captcha en place. Le [consentement de l'Activity](#consent) ne s'applique pas au pavé : son sélecteur disparaît de l'écran.
+
+### Vie privée : pas d'adresse IP {#privacy}
+
+RaidProtect ne récupère pas l'adresse IP des membres qui passent le captcha, et l'Activity l'affiche elle-même au membre.
+
+- **Vérification de l'appareil :** pour repérer les automates et les doubles comptes, l'Activity vérifie l'appareil du membre. Ce que nous relevons sert à reconnaître un appareil déjà vu, pas à savoir qui l'utilise. L'étape qui informe le membre et lui demande son accord se règle avec le [consentement](#consent).
+
+<details>
+<summary>Ce que RaidProtect relève, et ce qu'il ne relève pas</summary>
+
+- **Dans Discord, sans site externe :** l'Activity s'ouvre dans Discord, et ses échanges passent par le proxy de Discord, qui ne nous transmet pas l'adresse IP du membre. Nous ne la voyons jamais, donc nous ne pouvons ni la garder ni la comparer. C'est vrai aussi de la [vérification dans le navigateur](#fallback). Le bot lui-même ne la reçoit pas non plus : Discord ne la donne à aucun bot.
+- **Votre équipe ne voit que le résultat :** réussite, échec, revue ou lien de doubles comptes, jamais les caractéristiques de l'appareil.
+
+</details>
+
+Un membre peut demander l'effacement de ses données de vérification à [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Pour comprendre les différentes façons de vérifier les membres, lisez notre article sur [le captcha et la vérification sur Discord](/learn/captcha-discord).
+
+### Doubles comptes repérés par le captcha <span className="badge-experiment">Expérimentation</span> {#activity-alts}
+
+Avec l'[Identity Update](./alt-accounts.md), l'Activity repère aussi les arrivants probablement tenus par la même personne qu'un membre de votre serveur :
+
+<details>
+<summary>Lien sûr, lien probable, lien non appliqué : ce qui se passe dans chaque cas</summary>
+
+- **Lien sûr :** les comptes sont liés automatiquement dans [`/alt`](./alt-accounts.md#alt). Les logs du captcha le signalent, avec “**Délier**” et “**Gardé lié**”. Si le groupe est sanctionné, ou si [Un seul compte par personne](./alt-accounts.md#single-account) retient ses comptes secondaires, l'arrivant reçoit la sanction du groupe ou passe en quarantaine.
+- **Lien probable :** si [Un seul compte par personne](./alt-accounts.md#single-account) est actif, le membre passe en revue. “**Lier à un autre membre**” les lie dans `/alt` et le laisse entrer ; si aucun compte n'a été repéré, une fenêtre vous demande de choisir le membre (“**Compte déjà sur le serveur**”). Sinon, le membre entre, et votre équipe reçoit une [alerte de double compte](./alt-accounts.md#alerts) : chaque compte probable y a sa ligne, avec “**Lier**” et “**Gardé non lié**”. Un clic tranche la ligne et nomme qui l'a fait ; l'alerte est traitée quand toutes ses lignes le sont.
+- **Lien sûr non appliqué :** rien n'est lié d'office si un compte du groupe fait partie de l'équipe du serveur, si l'arrivant est lié à plusieurs groupes `/alt`, ou si les deux comptes ont déjà chacun leur groupe (deux groupes ne sont jamais fusionnés d'office). Le lien vous est alors proposé de la même façon.
+
+</details>
+
+Seuls les comptes de votre serveur vous sont montrés : rien n'est dit des autres serveurs. La confiance à partir de laquelle l'équipe est alertée, et celle à partir de laquelle le captcha lie seul, se règlent dans les [alertes de double compte](./alt-accounts.md#alerts).
+
+:::info Identity Update
+Le repérage des doubles comptes fait partie de l'**Identity Update**, en expérimentation : il n'est pas encore disponible sur tous les serveurs.
+:::
 
 ## 🚪 Comment configurer le captcha ? {#config}
 
@@ -68,165 +130,115 @@ La mise en place du captcha est simple et rapide.
 4. Choisissez le salon dans lequel les captchas seront réalisés, ou utilisez le bouton “**En créer un pour moi**”.
 5. Cliquez sur “**Activer**”. Le rôle **@Non vérifié** est créé et ses permissions sont posées dans tous les salons.
 
-Le captcha démarre en mode **Panneau (Interactif)**, déclenché **En permanence**, avec 3 essais et sans délai avant expulsion. Vous pouvez ensuite ajuster chaque réglage depuis le même écran.
+Le captcha démarre déclenché **En permanence**, avec 3 essais, 30 secondes pour résoudre le puzzle et sans délai avant expulsion. Vous ajustez ensuite chaque réglage depuis l'écran Captcha, dont les sections suivantes suivent l'ordre, de haut en bas.
 
 <Settings start="captcha" />
 
-### Mode d'affichage et déclenchement {#mode}
+### État {#display-mode}
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Arrivées**”.
-3. Cliquez sur “**Configurer**” à côté de “**Captcha**”.
-4. Dans “**Déclenchement**”, choisissez “**En permanence**”, “**Automatique**” ou “**Intelligent**”.
+Le sélecteur “**État**” allume ou éteint le captcha :
 
-Le captcha s'active en mode **Panneau (Interactif)** : le sélecteur “**Mode d'affichage**” ne propose plus que “**Panneau (Interactif)**”, “**Désactivé**” et “**Supprimer**”.
+| Choix | Effet |
+|---|---|
+| “**Activé**” | Le message “**Système de vérification**” est posté dans le salon, et les arrivants passent le captcha selon son [déclenchement](#trigger). |
+| “**Pavé dans Discord (déconseillé)**” | Comme “**Activé**”, mais l'épreuve est un code à taper sur un [pavé dans Discord](#keypad), sans Activity. |
+| “**Désactivé**” | Plus aucune vérification : les arrivants accèdent directement au serveur. Votre configuration est gardée. |
+| “**Supprimer**” | Efface la configuration et le rôle de vérification. RaidProtect vous demande une confirmation. |
 
-### Vérification dans l'Activity {#activity}
-
-En mode **Panneau**, le bouton “**Vérifier**” ouvre l'**Activity RaidProtect** : le membre résout un petit puzzle directement dans Discord, aux couleurs de votre serveur et avec les liens de salon de votre [Processus d'accueil](../guides/onboarding.md). Sur un serveur [Premium](/premium) qui a une icône, elle s'affiche à la place du logo RaidProtect. Une fois vérifié, il y découvre sa [carte de bienvenue](./onboarding.md#welcome-message).
-
-<details>
-<summary>Tous les cas : puzzle raté, robot, revue par l'équipe, Activity qui ne s'ouvre pas</summary>
-
-- **Puzzle raté :** comme un code faux, il consomme un essai, et la sanction prévue tombe quand les essais sont épuisés. L'Activity annonce d'abord l'issue au membre, puis la sanction est appliquée.
-- **Réussite :** le membre est vérifié quand il quitte l'écran de réussite. S'il clique sur “**Vérifier**” entre-temps, sa validation s'applique tout de suite au lieu de relancer l'Activity.
-- **Robot :** un captcha résolu par un automate est sanctionné tout de suite, comme à l'épuisement des essais : expulsion, jail ou blocage selon votre réglage.
-- **Revue par votre équipe :** en cas de doute, le membre reste bloqué à l'entrée, sans délai qui court, et votre équipe reçoit un rapport automatique du captcha. Il arrive dans les [logs du captcha](#logs), à défaut dans le salon des [signalements](./reports.md), à défaut dans les logs du serveur. Une fois le rapport pris en charge, il propose “**Laisser entrer**”, “**Lier à un autre membre**” (avec l'[Identity Update](#activity-alts)) et “**Refuser**”, qui applique votre action d'échec du captcha (expulsion, jail ou blocage) : le menu des sanctions n'y figure pas.
-- **Jail après des essais épuisés :** ce jail n'a pas de durée et ouvre aussi un rapport de revue. “**Laisser entrer**” lève le jail et valide le membre ; sinon sanctionnez-le.
-- **Vérification de l'appareil refusée :** l'Activity demande au membre son accord avant de [vérifier son appareil](#privacy). S'il refuse, il subit l'action d'échec comme après des essais épuisés (expulsion, jail ou blocage).
-- **Activity qui ne s'ouvre pas :** le membre peut cliquer sur “**Saisir un code**”. Un code correct passe alors en revue par votre équipe.
-- **Effacement des données :** un membre peut demander l'effacement de ses données de vérification à [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Il repasse alors le captcha, et ses sanctions restent.
-
-</details>
-
-#### Doubles comptes repérés par le captcha {#activity-alts}
-
-Avec l'[Identity Update](./alt-accounts.md), l'Activity repère aussi les arrivants probablement tenus par la même personne qu'un membre de votre serveur :
-
-<details>
-<summary>Lien sûr, lien probable, lien non appliqué : ce qui se passe dans chaque cas</summary>
-
-- **Lien sûr :** les comptes sont liés automatiquement dans [`/alt`](./alt-accounts.md#alt). Les logs du captcha le signalent, avec un bouton “**Délier**”. Si le groupe est sanctionné, ou si [Un seul compte par personne](./alt-accounts.md#single-account) retient ses comptes secondaires, l'arrivant reçoit la sanction du groupe ou passe en quarantaine.
-- **Lien probable :** si [Un seul compte par personne](./alt-accounts.md#single-account) est actif, le membre passe en revue. “**Lier à un autre membre**” les lie dans `/alt` et le laisse entrer ; si aucun compte n'a été repéré, une fenêtre vous demande de choisir le membre (“**Compte déjà sur le serveur**”). Sinon, le membre entre, et les logs du captcha signalent le lien probable avec un bouton “**Lier**”.
-- **Lien sûr non appliqué :** rien n'est lié d'office si un compte du groupe fait partie de l'équipe du serveur, si l'arrivant est lié à plusieurs groupes `/alt`, ou si les deux comptes ont déjà chacun leur groupe (deux groupes ne sont jamais fusionnés d'office). Le lien vous est alors proposé de la même façon.
-
-</details>
-
-Seuls les comptes de votre serveur vous sont montrés : rien n'est dit des autres serveurs.
-
-:::info Identity Update (3.7.0)
-Le repérage des doubles comptes fait partie de l'**Identity Update**, prévue pour la version 3.7.0 et déjà disponible en bêta.
+:::tip
+Pour que le captcha se fasse discret hors des raids, réglez plutôt son [déclenchement](#trigger) sur **Automatique** que de le désactiver.
 :::
 
-:::tip Pourquoi repérer les doubles comptes ?
-Un membre sanctionné revient souvent avec un autre compte. En reliant les comptes d'une même personne, la sanction peut la suivre (sanctions partagées en Premium), au lieu de s'arrêter au seul compte repéré. Le détail des sanctions et des réglages est dans [Comptes liés](./alt-accounts.md).
-:::
+### Déclenchement {#trigger}
 
-### Vie privée : pas d'adresse IP {#privacy}
+Le sélecteur “**Déclenchement**” choisit quand les arrivants passent le captcha :
 
-RaidProtect ne récupère pas l'adresse IP des membres qui passent le captcha, et l'Activity l'affiche elle-même au membre.
+| Déclenchement | Quand le captcha s'applique |
+|---|---|
+| **En permanence**, par défaut | À chaque arrivée, sans condition. |
+| **Automatique** | Seulement pendant un raid ou un niveau DISCON élevé. Les autres arrivants entrent directement. |
+| **Intelligent** | Comme Automatique, plus les comptes qui semblent suspects. |
 
-- **Vérification de l'appareil, avec son accord :** avant le puzzle, l'Activity demande au membre l'autorisation de vérifier son appareil, pour repérer les automates et les doubles comptes. Ce que nous relevons sert à reconnaître un appareil déjà vu, pas à savoir qui l'utilise.
+Avec **Automatique**, le captcha s'impose pendant un raid seulement si l'[Auto RaidMode](./raid-mode.md#action) est réglé sur “**Envoyer au captcha**” ou “**Captcha gelé pendant le raid**”, et pendant une alerte [DISCON](./discon.md) à partir du niveau 3.
 
-<details>
-<summary>Ce que RaidProtect relève, et ce qu'il ne relève pas</summary>
+Le déclenchement **Intelligent** évalue le profil de chaque arrivant. Un membre approuvé à la main par votre équipe n'est jamais considéré comme suspect.
 
-- **Dans Discord, sans site externe :** l'Activity s'ouvre dans Discord, et ses échanges passent par le proxy de Discord, qui ne nous transmet pas l'adresse IP du membre. Nous ne la voyons jamais, donc nous ne pouvons ni la garder ni la comparer. Le bot lui-même ne la reçoit pas non plus : Discord ne la donne à aucun bot.
-- **Votre équipe ne voit que le résultat :** réussite, échec, revue ou lien de doubles comptes, jamais les caractéristiques de l'appareil.
+### Salon et rôle {#channel}
 
-</details>
-
-Un membre peut demander l'effacement de ses données de vérification à [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Pour comprendre les différentes façons de vérifier les membres, lisez notre article sur [le captcha et la vérification sur Discord](/learn/captcha-discord).
-
-### Tester le captcha {#test-mode}
-
-Il n'y a rien à activer : un membre de votre équipe déjà vérifié (le propriétaire, ou un membre avec la permission **Administrateur** ou **Gérer le serveur**) peut toujours cliquer sur “**Vérifier**” pour refaire le captcha. Les essais et le temps de résolution s'appliquent comme pour un arrivant. Rien n'est appliqué : le log du captcha (“**Test de l'équipe**”) dit ce qui aurait été fait.
-
-Le bouton “**Tester le captcha**” de l'écran Captcha de `/settings` ouvre l'Activity de la même façon, avant même d'avoir choisi un salon de vérification (même permission requise).
+- **Salon de vérification :** le bouton “**Modifier**” change le salon où le message “**Système de vérification**” est posté. Une icône d'alerte s'y affiche quand le salon pose problème, voir les [alertes de l'écran](#alerts).
+- **Rôle des membres en vérification :** le rôle **@Non vérifié**, créé à l'activation. Il ne se change pas depuis l'écran, mais vous pouvez le renommer dans les paramètres du serveur.
 
 ### Difficulté {#difficulty}
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Arrivées**”.
-3. Cliquez sur “**Configurer**” à côté de “**Captcha**”.
-4. Cliquez sur “**Modifier**” à côté de “**Difficulté**”.
-5. Réglez les champs de la fenêtre, puis validez.
+La ligne “**Difficulté**” résume trois réglages. Cliquez sur “**Modifier**” à côté pour les changer dans une fenêtre.
 
 <SettingsModal name="captchaDifficulty" />
 
 | Réglage | Valeurs | Par défaut |
 |---|---|---|
-| “**Essais**” | de 1 à 10 essais | 3 essais |
-| “**Action quand les essais sont épuisés**” (Panneau) | “**Essais épuisés : Expulser**”, “**Essais épuisés : Jail**” ou “**Essais épuisés : Bloquer 10 min**” | Expulser |
-| “**Temps de résolution**” (Panneau) | Désactivé, 15, 30 ou 45 secondes, 1, 2, 3 ou 5 minutes : le temps laissé pour résoudre le puzzle, compté dès la première épreuve (après l'accord du membre). Un code en image garde au moins 2 minutes | 30 secondes |
+| “**Essais**” | de 1 à 10 essais | 3 essais |
+| “**Essais épuisés**” | “**Essais épuisés : Expulser**”, “**Essais épuisés : Jail**” ou “**Essais épuisés : Bloquer 10 min**” | Expulser |
+| “**Temps de résolution**” | Désactivé, 15, 30 ou 45 secondes, 1, 2, 3 ou 5 minutes : le temps laissé pour résoudre le puzzle, compté dès la première épreuve. Un code saisi en dernier recours garde au moins 2 minutes | 30 secondes |
 
 :::info
-Le choix “**Essais épuisés : Jail**” place le membre au [jail](./sanctions.mdx#jail) au lieu de l'expulser. Il faut pour cela un Rôle de Jail configuré dans l'onglet “**Modération**” > “**Sanctions**”. Le choix “**Essais épuisés : Bloquer 10 min**” garde le membre sur le serveur : il attend 10 minutes, puis recommence avec des essais neufs.
+Le choix “**Essais épuisés : Jail**” place le membre au [jail](./sanctions.mdx#jail) au lieu de l'expulser. Il faut pour cela un Rôle de Jail configuré dans l'onglet “**Modération**” > “**Sanctions**”. Le choix “**Essais épuisés : Bloquer 10 min**” garde le membre sur le serveur : il attend 10 minutes, puis recommence avec des essais neufs.
 :::
 
 :::tip Exemple de réglage
-Pour un serveur communautaire ouvert à tous, gardez le mode **Panneau**, le déclenchement **En permanence**, 3 essais et 30 secondes, avec “**Essais épuisés : Bloquer 10 min**” : un vrai membre qui se trompe réessaie vite, alors qu'un script perd son temps. Pour un serveur plus fermé, où l'on entre surtout sur invitation, préférez le déclenchement **Automatique** : le captcha ne s'impose que pendant un raid ou une alerte DISCON élevée, selon l'[Auto RaidMode](./raid-mode.md#action).
+Pour un serveur communautaire ouvert à tous, gardez le déclenchement **En permanence**, 3 essais et 30 secondes, avec “**Essais épuisés : Bloquer 10 min**” : un vrai membre qui se trompe réessaie vite, alors qu'un script perd son temps. Pour un serveur plus fermé, où l'on entre surtout sur invitation, préférez le déclenchement **Automatique** : le captcha ne s'impose que pendant un raid ou une alerte DISCON élevée, selon l'[Auto RaidMode](./raid-mode.md#action).
 :::
 
 ### Délai avant expulsion {#timeout}
 
-Ce délai est compté dès l'arrivée du membre : s'il n'est pas vérifié à temps, il subit votre action d'échec (expulsion, jail ou blocage). L'échéance survit à un redémarrage du bot.
-
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Arrivées**”.
-3. Cliquez sur “**Configurer**” à côté de “**Captcha**”.
-4. Dans “**Délai avant expulsion**”, choisissez “**Désactivé**”, 5, 15 ou 30 minutes, ou une “**Valeur personnalisée**” de 30 secondes à 30 minutes.
+Le sélecteur “**Délai avant expulsion**” propose “**Désactivé**” (par défaut), 5, 15 ou 30 minutes, ou une “**Valeur personnalisée**” de 30 secondes à 30 minutes. Ce délai est compté dès l'arrivée du membre : s'il n'est pas vérifié à temps, il subit votre action d'échec (expulsion, jail ou blocage). L'échéance survit à un redémarrage du bot.
 
 :::warning
 Avec le délai désactivé, les comptes non vérifiés restent sur le serveur et peuvent écrire en MP à vos membres. Mettez un délai, ou fermez les MP avec la [Fermeture des MP](./dm-lock.mdx).
 :::
 
-:::tip Quel délai choisir ?
+:::tip Quel délai choisir ?
 Un délai de 15 à 30 minutes laisse le temps à un vrai membre de revenir sur Discord et de passer le captcha, tout en évacuant les comptes qui ne reviendront jamais.
 :::
 
+### Consentement de l'Activity {#consent}
+
+Avant le puzzle, l'Activity peut afficher une étape qui informe le membre sur les données relevées et lui demande son accord. Le sélecteur “**Consentement de l'Activity**” choisit à qui elle s'affiche :
+
+| Choix | À qui l'étape s'affiche |
+|---|---|
+| “**Membres de l'EEE**”, par défaut | Aux membres de l'Espace économique européen, et à ceux dont le pays est inconnu, traités comme des membres de l'EEE. |
+| “**Tout le monde**” | À tous les membres, quel que soit leur pays. |
+| “**Désactivé**” | À personne. |
+
+Un membre qui refuse subit votre action d'échec, comme après des essais épuisés.
+
+### Logs {#logs}
+
+Si votre serveur est populaire, les logs liés au captcha peuvent encombrer votre salon de logs principal. Le bouton “**Modifier**” de la ligne “**Logs**” les envoie dans un autre salon. Vous retrouvez aussi ce réglage dans l'onglet “**Modération**” > “**Logs**”, à la ligne “**Captcha**”.
+
 ### Alertes de l'écran Captcha {#alerts}
 
-L'écran du captcha affiche des encarts quand quelque chose empêche la vérification de bien fonctionner :
+L'écran Captcha affiche des encarts quand quelque chose empêche la vérification de bien fonctionner :
 
 <details>
 <summary>Les quatre alertes possibles et comment les régler</summary>
 
 - **Salon invisible à l'arrivée :** le salon de vérification n'est dans aucun salon par défaut du Processus d'accueil Discord. Cliquez sur “**Déplacer dans** _catégorie_” ou “**Créer une nouvelle catégorie**” pour que nous le corrigions, ou suivez le [guide du Processus d'accueil](../guides/onboarding.md).
 - **Fuites du rôle @Non vérifié :** des rôles donnés par le Processus d'accueil Discord en même temps que **@Non vérifié** contournent la vérification, le rôle **@Non vérifié** porte des permissions, **@everyone** a la permission `ADMINISTRATOR`, ou des salons restent visibles aux membres en vérification (ou au jail). Le bouton “**Corriger**” ferme les salons concernés. Si c'est voulu, “**Marquer comme OK**” garde l'alerte éteinte, comme les exceptions de l'[audit](./audit.md#ignore).
-- **Niveau de vérification Élevé :** ce niveau Discord fait attendre 10 minutes avant de pouvoir écrire. Le captcha filtre déjà l'entrée : le niveau conseillé avec le captcha est **Moyen**.
+- **Niveau de vérification Élevé :** ce niveau Discord fait attendre 10 minutes avant de pouvoir écrire. Le captcha filtre déjà l'entrée : le niveau conseillé avec le captcha est **Moyen**.
 - **Permissions manquantes :** RaidProtect a besoin de `KICK_MEMBERS` et `MANAGE_ROLES`.
 
 </details>
 
 Une fois le problème réglé, cliquez sur “**Actualiser**”.
 
-### Désactiver ou supprimer le captcha {#disable}
+### Tester le captcha {#test-mode}
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Arrivées**”.
-3. Cliquez sur “**Configurer**” à côté de “**Captcha**”.
-4. Dans “**Mode d'affichage**”, choisissez :
-   - “**Désactivé**” pour suspendre la vérification sans rien perdre de votre configuration ;
-   - “**Supprimer**” pour effacer la configuration et le rôle de vérification. RaidProtect vous demande une confirmation.
+Il n'y a rien à activer : un membre de votre équipe déjà vérifié (le propriétaire, ou un membre avec la permission **Administrateur** ou **Gérer le serveur**) peut toujours cliquer sur “**Vérifier**” pour refaire le captcha. Les essais et le temps de résolution s'appliquent comme pour un arrivant. Rien n'est appliqué : le log du captcha (“**Test de l'équipe**”) dit ce qui aurait été fait.
 
-:::tip
-Pour que le captcha se fasse discret hors des raids, réglez plutôt son [déclenchement](#trigger) sur **Automatique** que de le désactiver.
-:::
+Le bouton “**Tester le captcha**”, en haut de l'écran Captcha, ouvre aussi l'Activity de la même façon (même permission requise), y compris avant d'avoir choisi un salon de vérification.
 
 ## ✨ Fonctionnalités supplémentaires {#additional-features}
-
-### Logs séparés {#logs}
-
-Si votre serveur est populaire, les logs liés au captcha peuvent encombrer votre salon de logs principal. Vous pouvez les déplacer dans un autre salon.
-
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Arrivées**”.
-3. Cliquez sur “**Configurer**” à côté de “**Captcha**”.
-4. Cliquez sur “**Modifier**” à côté de “**Logs**”.
-5. Choisissez le salon dans lequel les logs du captcha seront envoyés.
-
-Vous retrouvez aussi ce réglage dans l'onglet “**Modération**” > “**Logs**”, à la ligne “**Captcha**”.
 
 ### Rôle automatique {#autorole}
 
@@ -240,9 +252,9 @@ Mettez dans les rôles automatiques celui qui ouvre vos salons : il n'est donn�
 
 Utilisez la commande : ```/bypass captcha [utilisateur]```
 
-Remplacez `[utilisateur]` par l'[identifiant](../guides/id.mdx) souhaité, ce dernier disposera de 10 minutes pour rejoindre le serveur sans avoir besoin de résoudre le captcha. Si l'utilisateur est déjà présent, le captcha sera résolu automatiquement. Vous pouvez aussi utiliser la commande sans spécifier d'utilisateur pour connaître la liste actuelle des utilisateurs bypass.
+Remplacez `[utilisateur]` par l'[identifiant](../guides/id.mdx) souhaité, ce dernier disposera de 10 minutes pour rejoindre le serveur sans avoir besoin de résoudre le captcha. Si l'utilisateur est déjà présent, le captcha sera résolu automatiquement. Vous pouvez aussi utiliser la commande sans spécifier d'utilisateur pour connaître la liste actuelle des utilisateurs bypass.
 
-:::tip Pour qui l'utiliser ?
+:::tip Pour qui l'utiliser ?
 Pour une personne de confiance qui doit entrer sans attendre : un partenaire, un invité, un modérateur que vous venez de recruter. Prévenez-la de rejoindre dans les 10 minutes qui suivent la commande.
 :::
 
@@ -257,15 +269,23 @@ Le captcha travaille avec les autres protections des arrivées :
 
 ### Combien de temps a-t-on pour résoudre le captcha ?
 
-Le membre a 3 essais par défaut (1 à 10) et 30 secondes par défaut pour résoudre le puzzle (désactivable, jusqu'à 5 minutes), compté dès la première épreuve. Aucun délai d'expulsion n'est appliqué par défaut, mais vous pouvez en régler un jusqu'à 30 minutes.
+Le membre a 3 essais par défaut (1 à 10) et 30 secondes par défaut pour résoudre le puzzle (désactivable, jusqu'à 5 minutes), compté dès la première épreuve. Aucun délai d'expulsion n'est appliqué par défaut, mais vous pouvez en régler un jusqu'à 30 minutes.
 
 ### Que se passe-t-il si un membre échoue le captcha ?
 
-Quand il épuise ses essais, il est expulsé du serveur ou, en mode Panneau, mis au jail ou bloqué 10 minutes avant de pouvoir réessayer si vous l'avez choisi. Après une expulsion, il peut revenir et retenter le captcha.
+Quand il épuise ses essais, il est expulsé du serveur, ou mis au jail ou bloqué 10 minutes avant de pouvoir réessayer si vous l'avez choisi. Après une expulsion, il peut revenir et retenter le captcha.
 
 ### Les membres non vérifiés sont-ils expulsés automatiquement ?
 
-Pas sur un captcha neuf : en mode Panneau, le délai avant expulsion est désactivé par défaut. Les membres non vérifiés restent sur le serveur sans accès aux salons. Réglez un délai avant expulsion, ou fermez les MP du serveur, pour éviter qu'ils écrivent à vos membres en privé.
+Pas sur un captcha neuf : le délai avant expulsion est désactivé par défaut. Les membres non vérifiés restent sur le serveur sans accès aux salons. Réglez un délai avant expulsion, ou fermez les MP du serveur, pour éviter qu'ils écrivent à vos membres en privé.
+
+### Et si un membre ne peut pas ouvrir l'Activity ?
+
+Il reçoit un lien pour faire la même vérification dans son navigateur, en se connectant avec Discord. Voir [Si l'Activity ne s'ouvre pas](#fallback).
+
+### Mes membres refusent d'ouvrir l'Activity, que faire ?
+
+Passez l'état du captcha sur “**Pavé dans Discord (déconseillé)**” : l'épreuve devient un code à taper sur un pavé, sans quitter Discord. Le pavé est moins sûr que l'Activity et ne repère pas les doubles comptes. Voir [Le pavé dans Discord](#keypad).
 
 ### Peut-on n'activer le captcha que pendant un raid ?
 
@@ -277,7 +297,7 @@ Non, le captcha fonctionne sans la communauté. Si elle est activée, vérifiez 
 
 ### Peut-on exempter un membre du captcha ?
 
-Oui, avec la commande `/bypass captcha [utilisateur]`. Le membre dispose de 10 minutes pour rejoindre sans résoudre le captcha, et s'il est déjà présent, le captcha est résolu automatiquement.
+Oui, avec la commande `/bypass captcha [utilisateur]`. Le membre dispose de 10 minutes pour rejoindre sans résoudre le captcha, et s'il est déjà présent, le captcha est résolu automatiquement.
 
 ### Peut-on renommer le rôle @Non vérifié et le salon #vérification ?
 

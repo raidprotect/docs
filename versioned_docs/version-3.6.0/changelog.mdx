@@ -6,6 +6,67 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Découvrez la liste détaillée des modifications qui ont été apportées à RaidProtect.
 
+## 3.7 Calendrier de l'Avent (décembre 2026) {#3-7-0}
+
+Depuis le 1er décembre, nous sortons une nouveauté par jour : c'est le calendrier de l'Avent de RaidProtect. Elles sont réunies ici jour par jour, des versions 3.7.0 à 3.7.8, jusqu'à la prochaine grande mise à jour.
+
+- **Jour 1 (01/12)** :
+  - [Automod](/docs/beta/features/automod), filtre Autres serveurs : nouvel écran [Exceptions](/docs/beta/features/automod#servers-ignored). En plus des salons, le filtre peut ignorer des rôles et des membres, sur tous les serveurs.
+  - L'écran de réglage des [sanctions](/docs/beta/features/sanctions#config) est plus compact : ses options sont regroupées dans “**Options de synchronisation**” et “**Paramètres de visibilité**”.
+  - Correction :
+    - [Anti-spam](/docs/beta/features/anti-spam) : plusieurs sections d'une même page ne comptent qu'une fois comme lien, et les salons ignorés le sont aussi par la détection du spam sur plusieurs salons.
+    - Les fichiers `.txt` joints aux logs gardent leurs accents et leurs emojis.
+    - Le [HoneyPot](/docs/beta/features/honeypot) et [ScamLens](/docs/beta/features/scam-images) ne sanctionnent plus deux fois le même message.
+    - Le [message de bienvenue](/docs/beta/features/onboarding#welcome-buttons) ne casse plus quand un de ses emojis a été supprimé.
+    - Les erreurs de `/joinlock` sont plus claires.
+- **Jour 2 (02/12), mise à jour du captcha** :
+  - Fin du captcha classique : toute la vérification passe par le [puzzle dans l'Activity](/docs/beta/features/captcha#activity), le captcha interactif. Les serveurs encore sur l'ancien captcha y passent automatiquement, en gardant leurs réglages, et reçoivent un message d'explication dans leurs logs. Le détail est dans [notre article](/blog/3.7.0-interactive-captcha).
+  - [Si l'Activity ne s'ouvre pas](/docs/beta/features/captcha#fallback), le membre peut se vérifier dans son navigateur, sur une page qui passe par le proxy de Discord.
+  - Nouveau réglage du [consentement de l'Activity](/docs/beta/features/captcha#consent) : désactivé, demandé aux membres de l'EEE ou à tout le monde.
+  - Les [alertes de l'écran Captcha](/docs/beta/features/captcha#alerts) sur les permissions du rôle **@Non vérifié** et les salons qu'il voit peuvent être marquées comme OK.
+  - Les expulsions prévues par le [délai avant expulsion](/docs/beta/features/captcha#timeout) ne se perdent plus quand le bot redémarre.
+  - L'[anti-spam](/docs/beta/features/anti-spam) est plus tolérant avec les GIF envoyés depuis Discord.
+  - La plupart des anciennes commandes passent des embeds aux composants V2 de Discord.
+- **Jour 3 (03/12)** :
+  - [Automod](/docs/beta/features/automod), filtre Autres serveurs : les [listes de serveurs](/docs/beta/features/automod#servers-lists) ont leur propre écran, avec 25 places de plus par liste avec le **Premium** (50 au lieu de 25).
+  - Nouveaux [interrupteurs des listes](/docs/beta/features/automod#servers-switches) : autoriser tous les **serveurs vérifiés** par Discord et les **serveurs de plus de 10 000 membres**, refuser les **serveurs 18+** et les **serveurs de moins de 1 000 membres**. Les deux seuils de membres se personnalisent avec le **Premium**.
+  - [ScamLens](/docs/beta/features/scam-images) : chaque liste du catalogue d'images a [sa propre sanction](/docs/beta/features/scam-images#list-sanction) (**Premium**).
+  - AutoMod de Discord : le motif des [sanctions](/docs/beta/features/sanctions#working) nomme la règle déclenchée et cite le passage bloqué. Un message déjà bloqué par Discord n'est plus supprimé une seconde fois, et nos filtres ne le sanctionnent que si leur sanction est plus lourde.
+  - Raccourcis dans `/settings` : “**En créer un pour moi**” arrive sur d'autres sélecteurs de salon et de rôle, et un rôle refusé pour ses permissions sensibles se corrige d'un clic avec “**Retirer ces permissions**”.
+  - Un bouton “**Tester le captcha**” en haut de l'écran Captcha ouvre l'[Activity en test](/docs/beta/features/captcha#test-mode).
+- **Jour 4 (04/12), refonte du message de bienvenue** :
+  - Nouvelle fenêtre [Apparence](/docs/beta/features/onboarding#welcome-look) : le message en embed ou dans la nouvelle mise en page de Discord, et le fond de la carte de bienvenue (dégradé RaidProtect, uni clair ou sombre, ou une couleur de votre choix avec le **Premium**).
+  - [Plusieurs textes de bienvenue](/docs/beta/features/onboarding#welcome-text), tirés au hasard à chaque arrivée : 2, ou 4 avec le **Premium**.
+  - Nouvelle variable `{user.created}` : la date de création du compte de l'arrivant.
+  - [Boutons du guide du serveur](/docs/beta/features/onboarding#welcome-buttons) : les actions de votre Server Guide deviennent des boutons en un clic.
+  - Le texte est facultatif : la carte peut partir seule.
+  - La mention du membre se règle dans la nouvelle fenêtre [Options](/docs/beta/features/onboarding#welcome-mention).
+- **Jour 5 (05/12), captcha** :
+  - Nouveau [captcha dans Discord](/docs/beta/features/captcha#keypad), sans l'Activity : le membre tape le code d'une image sur un pavé mélangé.
+  - Nouvelle épreuve dans l'[Activity](/docs/beta/features/captcha#activity) : relier les points dans l'ordre, sans lever le doigt.
+  - Le captcha résiste mieux aux attaques, et le log d'une réussite indique l'épreuve passée et le temps mis.
+  - Le message du captcha est reposté automatiquement s'il a été supprimé.
+  - Correction : @everyone n'est plus donné comme [rôle automatique](/docs/beta/features/onboarding#autorole), à l'arrivée comme aux bots (Discord le refusait avec une erreur à chaque arrivée).
+- **Jour 6 (06/12), fiches d'information** :
+  - Nouvelle commande [`/roleinfo`](/docs/beta/features/utilities#roleinfo) : tout sur un rôle, y compris les permissions dangereuses qu'il reçoit dans les overrides des salons. Les modérateurs voient aussi les réglages de RaidProtect qui l'utilisent, et une alerte s'il est au-dessus de RaidProtect ou mentionnable par tous.
+  - Nouvelle commande [`/channel info`](/docs/beta/features/utilities#channel-info) : qui voit un salon, les overrides de chaque rôle (permissions dangereuses en gras), une alerte si @everyone y a une permission dangereuse, et les modules de RaidProtect qui l'utilisent.
+  - Nouvelle commande [`/emojis info`](/docs/beta/features/utilities#emojis-info) : un emoji du serveur, d'un autre serveur ou par défaut, avec qui l'a ajouté, les rôles auxquels il est réservé et les emplacements restants du serveur.
+  - Nouvelle commande [`/emojis roles`](/docs/beta/features/utilities#emojis-roles) : choisissez les rôles qui peuvent utiliser un emoji, ou tous les rôles sauf quelques-uns.
+- **Jour 7 (07/12), invitations** :
+  - Nouvelle commande [`/invites`](/docs/beta/features/invites) : les invitations du serveur face à la limite de 1 000 de Discord, avec la part qui expire ou a déjà servi, les 3 invitations les plus utilisées et les 3 principaux créateurs, classés par personnes invitées ou par invitations créées.
+  - Un [graphique](/docs/beta/features/invites#chart) des invitations créées sur les 15 derniers jours, invitations supprimées comprises.
+  - [Créez des invitations avancées](/docs/beta/features/invites#create) : expiration et nombre d'utilisations proposés ou personnalisés, adhésion temporaire, rôles donnés à l'arrivée, et invitations réservées à une liste d'utilisateurs (identifiants ou fichier).
+  - Une invitation ne donne jamais un rôle avec des permissions sensibles (administrateur, gestion, modération…).
+  - [ScamLens](/docs/beta/features/scam-images#working) analyse aussi les images ajoutées à un message en le modifiant.
+  - Correction : l'[anti-spam](/docs/beta/features/anti-spam) compte au plus 2 liens par message, et un message avec plusieurs liens ne déclenche plus seul le seuil de liens.
+- **Jour 8 (08/12)** :
+  - Nouvel écran [“**Hiérarchie**”](/docs/beta/setup#hierarchy) dans l'onglet “**Général**” de `/settings` : les rôles que RaidProtect ne peut ni donner, ni retirer, ni sanctionner, et pourquoi.
+  - L'[anti-spam](/docs/beta/features/anti-spam#config) devient un menu, avec une entrée par type de spam. Les messages sont la première ; la durée par défaut et le message public de sanction passent sur leur écran. Sous “**Ignorer**”, l'écran indique si le staff est exempté par ses permissions.
+  - Nouvelle option `delete-invites` sur `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` et `/tempjail`, et nouvelle case dans la fenêtre Sanctionner du clic droit : RaidProtect [supprime les invitations créées par le membre](/docs/beta/features/sanctions#delete-invites) une fois la sanction appliquée. Le log de la sanction donne le nombre d'invitations supprimées.
+  - <span className="badge-premium">Premium</span> Ou automatiquement après les sanctions de votre choix, bannissements et expulsions faits depuis Discord compris. La ligne “**Nettoyage du membre sanctionné**” des sanctions regroupe ce réglage et les messages supprimés au bannissement.
+  - L'URL personnalisée apparaît parmi les [invitations les plus utilisées](/docs/beta/features/invites#stats) dès qu'elle a servi.
+  - <span className="badge-premium">Premium</span> [Limite automatique des invitations](/docs/beta/features/invites#auto-limit) dans `/invites` (999, 990 ou 950) : au-delà, les invitations les plus anciennes et les moins utilisées sont supprimées. Elle n'est plus en test.
+
 ## 3.8.0 Logging Update <span className="badge-experiment">Expérimentation</span> {#3-8-0}
 
 :::info Expérimentation
@@ -24,7 +85,7 @@ La Logging Update est en expérimentation : en attendant sa sortie en 3.8.0, el
 - Nouvelle case “**Messages sur le serveur**” dans les [signalements](./features/reports.md) : le fil du signalement reprend les derniers messages du salon, messages supprimés compris.
 - Réservé au **Premium** : le format Compact, les logs vocales (conférences comprises), de réactions et des membres intéressés par un événement, la copie des pièces jointes des messages supprimés, [6 heures de messages en mémoire](./features/logs.md#cache) au lieu de 15 minutes et jusqu'à 15 salons de logs au lieu de 3.
 
-## 3.7.0 Identity Update <span className="badge-experiment">Expérimentation</span> {#3-7-0}
+## Identity Update <span className="badge-experiment">Expérimentation</span> {#identity-update}
 
 :::info Expérimentation
 L'Identity Update est en expérimentation : en attendant sa sortie en 3.7.0, elle est en bêta publique pour les serveurs [Premium](/premium). Son contenu peut encore évoluer.

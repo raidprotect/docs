@@ -21,6 +21,8 @@ import Icon from "@site/src/components/Icon";
 
 :::info
 所有處罰指令都接受 `[--silent]` 選項，用以不透過私訊通知對象。通知用的私訊（踢出、軟停權、暫時停權）包含一個附有伺服器邀請的按鈕。
+
+`/ban`、`/tempban`、`/softban`、`/kick`、`/jail` 和 `/tempjail` 也接受 `[--delete-invites]`：處罰執行後，RaidProtect 會[刪除該成員建立的邀請連結](./sanctions.mdx#delete-invites)。未使用此選項時，則由伺服器設定決定。
 :::
 
 ## 🔍 成員的管理檢視 {#modview}
@@ -49,7 +51,7 @@ import Icon from "@site/src/components/Icon";
 - **處罰類型**：要套用的處罰類型（必填）。
 - **時長**：停權、超時或監禁的時長（選填，例如：`1d 2h 30m`）。
 - **原因**：處罰的理由。
-- **靜默**：不傳送私訊給被處罰的人。
+- **選項**：「**靜默執行此處罰**」不傳送私訊給被處罰的人。「**刪除其邀請連結**」會刪除該成員建立的邀請連結，適用於停權、軟停權、踢出或監禁；未勾選時，由[伺服器設定](./sanctions.mdx#delete-invites)決定。
 
 所提供的類型取決於您對每個指令（`/ban`、`/softban`、`/jail`、`/kick`、`/mute`、`/warn`）的權限，包括 Discord 整合設定中的設定。只有在已設定[監禁角色](./sanctions.mdx#jail)時，才會出現監禁選項。
 
@@ -57,12 +59,13 @@ import Icon from "@site/src/components/Icon";
 
 `/ban` 指令讓您禁止某位使用者存取您的伺服器，可永久停權，也可在指定的時間內停權。
 
-使用指令：```/ban (user) [duration] [--delete-messages=duration] [--silent] [reason]```
+使用指令：```/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 將 `(user)` 替換為想要的提及或 ID，並將 `[reason]` 替換為處罰的理由。
 
 - `[duration]`：若有填寫，停權就會變成暫時性（與 [`/tempban`](#tempban) 相同）。
 - `[--delete-messages]`：要刪除的歷史訊息時長（例如 `1h`、`1d`、`7d`）。Discord 限制最多只能刪除 7 天。若未使用此選項，則套用[停權時的訊息刪除](./sanctions.mdx#ban-delete)設定值。
+- `[--delete-invites]`：處罰執行後，刪除該成員建立的邀請連結（請參閱[被處罰成員的邀請連結](./sanctions.mdx#delete-invites)）。
 - `[--silent]`：不傳送私訊給對象。
 
 :::tip
@@ -73,7 +76,7 @@ import Icon from "@site/src/components/Icon";
 
 `/tempban` 指令讓您暫時禁止某位使用者存取您的伺服器。
 
-使用指令：```/tempban (user) (duration) [--delete-messages=duration] [--silent] [reason]```
+使用指令：```/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 將 `(user)` 替換為想要的提及或 ID、`(duration)` 替換為停權的時長，並將 `[reason]` 替換為處罰的理由。`[--delete-messages]` 參數可刪除該成員的歷史訊息（最多 7 天）。
 
@@ -81,7 +84,7 @@ import Icon from "@site/src/components/Icon";
 
 `/softban` 指令會立即先停權再解除停權某位成員。這樣可以**刪除他的歷史訊息**，又不會將他永久逐出伺服器：他可以憑新的邀請回來。
 
-使用指令：```/softban (member) [--delete-messages=duration] [--silent] [reason]```
+使用指令：```/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 將 `(member)` 替換為想要的提及或 ID，並將 `[reason]` 替換為處罰的理由。`[--delete-messages]` 參數可選擇要刪除的訊息時長。
 
@@ -101,7 +104,7 @@ import Icon from "@site/src/components/Icon";
 
 `/kick` 指令讓您將成員逐出伺服器，而不將他停權。使用者只要持有有效的邀請，就能再次加入伺服器。
 
-使用指令：```/kick (member) [--silent] [reason]```
+使用指令：```/kick (member) [--delete-invites] [--silent] [reason]```
 
 將 `(member)` 替換為想要的提及或 ID，並將 `[reason]` 替換為處罰的理由。
 
@@ -131,7 +134,7 @@ import Icon from "@site/src/components/Icon";
 
 `/jail` 指令讓您透過賦予限制性角色來隔離成員。監禁的目的是提供停權以外的替代方案：成員保有對伺服器非常有限的存取權，而不是被完全逐出。
 
-使用指令：```/jail (member) [--silent] [reason]```
+使用指令：```/jail (member) [--delete-invites] [--silent] [reason]```
 
 將 `(member)` 替換為想要的提及或 ID，並將 `[reason]` 替換為處罰的理由。
 
@@ -143,7 +146,7 @@ import Icon from "@site/src/components/Icon";
 
 `/tempjail` 指令讓您在指定的時長內暫時監禁成員。
 
-使用指令：```/tempjail (member) (duration) [--silent] [reason]```
+使用指令：```/tempjail (member) (duration) [--delete-invites] [--silent] [reason]```
 
 將 `(member)` 替換為想要的提及或 ID、`(duration)` 替換為監禁的時長，並將 `[reason]` 替換為處罰的理由。
 
@@ -207,7 +210,7 @@ import Icon from "@site/src/components/Icon";
 
 ## 🕵️ 找回已刪除的訊息 {#snipe}
 
-`/snipe` 指令會逐頁顯示頻道中**最近一小時內被刪除的訊息**，由最新到最舊。
+`/snipe` 指令會逐頁顯示頻道中**最近一小時內被刪除的訊息**，由最新到最舊。搭配 [Logging Update](./logs.md)，`/snipe` 與 `/modview` 的 snipe 部分會顯示紀錄時間窗內的訊息：免費版 **30 分鐘**、[Premium](/zh-TW/premium) 版 **24 小時**，而非一小時。
 
 使用指令：```/snipe [user] [--channel=#channel]```
 
@@ -264,6 +267,8 @@ import Icon from "@site/src/components/Icon";
 <Settings start="logs" />
 
 「**紀錄**」畫面整合了三個頻道：「**一般**」、「**管理**」和「**驗證碼**」。「**管理**」或「**驗證碼**」頻道若留空，其紀錄會轉送到一般頻道。「**被動管理紀錄**」開關決定 RaidProtect 是否也記錄不經過機器人所執行的動作。頻道、身分組、成員、訊息與語音則有各自的[伺服器紀錄](./logs.md)。
+
+從 `/settings` 修改的每個設定，也會在「**一般**」紀錄頻道留下記錄：「@管理員 修改了 **模組 › 選項**：修改前 → 修改後。」涵蓋的設定包括驗證碼、Antispam、Anti-raid、ScamLens 與圖片清單、其他伺服器、HoneyPot、預防性慢速模式、最短註冊時長、處罰、重複帳號、透明度摘要、時區與訊息快取等。由 RaidProtect 自動停用的設定會標註「自動」。若值沒有改變，則不會寫入任何內容。
 
 ## 常見問題 {#faq}
 

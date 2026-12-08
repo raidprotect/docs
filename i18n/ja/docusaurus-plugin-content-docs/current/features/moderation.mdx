@@ -21,6 +21,8 @@ import Icon from "@site/src/components/Icon";
 
 :::info
 処罰のコマンドはすべて、対象に DM で通知しない `[--silent]` オプションに対応しています。通知の DM（キック、ソフトBAN、一時 BAN）には、サーバーへの招待が付いたボタンが含まれます。
+
+`/ban`、`/tempban`、`/softban`、`/kick`、`/jail`、`/tempjail` は `[--delete-invites]` にも対応しています。処罰が適用されたあと、RaidProtect は[メンバーが作成した招待を削除](./sanctions.mdx#delete-invites)します。このオプションがない場合は、サーバーの設定に従います。
 :::
 
 ## 🔍 メンバーのモデレーションビュー {#modview}
@@ -49,7 +51,7 @@ import Icon from "@site/src/components/Icon";
 - **処罰の種類**：適用する処罰の種類（必須）。
 - **期間**：BAN、タイムアウト、監禁の期間（任意。例：`1d 2h 30m`）。
 - **理由**：処罰の理由。
-- **サイレント**：処罰を受けた人に DM を送りません。
+- **オプション**：「**この処罰をサイレントにする**」は、処罰を受けた人に DM を送りません。「**メンバーの招待を削除**」は、BAN、ソフトBAN、キック、監禁のときに、メンバーが作成した招待を削除します。チェックを入れない場合は、[サーバーの設定](./sanctions.mdx#delete-invites)に従います。
 
 選べる種類は、各コマンド（`/ban`、`/softban`、`/jail`、`/kick`、`/mute`、`/warn`）に対するあなたの権限によって決まります。Discord の連携サービスの設定も含まれます。監禁は、[Jail ロール](./sanctions.mdx#jail)が設定されている場合にのみ表示されます。
 
@@ -57,12 +59,13 @@ import Icon from "@site/src/components/Icon";
 
 `/ban` コマンドで、ユーザーのサーバーへのアクセスを、永久に、または指定した期間だけ禁止できます。
 
-次のコマンドを使用します：```/ban (user) [duration] [--delete-messages=duration] [--silent] [reason]```
+次のコマンドを使用します：```/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 `(user)` を対象のメンションまたは ID に、`[reason]` を処罰の理由に置き換えます。
 
 - `[duration]`：指定した場合、BAN は一時的になります（[`/tempban`](#tempban)と同じ）。
 - `[--delete-messages]`：削除する履歴の範囲（例：`1h`、`1d`、`7d`）。Discord の制限により、削除は最大 7 日までです。このオプションがない場合は、[BAN 時のメッセージ削除](./sanctions.mdx#ban-delete)の値が適用されます。
+- `[--delete-invites]`：処罰が適用されたあと、メンバーが作成した招待を削除します（[処罰したメンバーの招待](./sanctions.mdx#delete-invites)を参照）。
 - `[--silent]`：対象に DM を送りません。
 
 :::tip
@@ -73,7 +76,7 @@ import Icon from "@site/src/components/Icon";
 
 `/tempban` コマンドで、ユーザーのサーバーへのアクセスを一時的に禁止できます。
 
-次のコマンドを使用します：```/tempban (user) (duration) [--delete-messages=duration] [--silent] [reason]```
+次のコマンドを使用します：```/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 `(user)` を対象のメンションまたは ID に、`(duration)` を BAN の期間に、`[reason]` を処罰の理由に置き換えます。`[--delete-messages]` パラメーターで、メンバーのメッセージ履歴を削除できます（最大 7 日）。
 
@@ -81,7 +84,7 @@ import Icon from "@site/src/components/Icon";
 
 `/softban` コマンドは、メンバーを BAN して、すぐに BAN を解除します。サーバーから永久に追放することなく、**メッセージの履歴を削除**できます。新しい招待があれば、メンバーは戻れます。
 
-次のコマンドを使用します：```/softban (user) [--delete-messages=duration] [--silent] [reason]```
+次のコマンドを使用します：```/softban (user) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 `(user)` を対象のメンションまたは ID に、`[reason]` を処罰の理由に置き換えます。`--delete-messages` パラメーターで、削除するメッセージの範囲を選べます。
 
@@ -101,7 +104,7 @@ import Icon from "@site/src/components/Icon";
 
 `/kick` コマンドで、BAN せずにメンバーをサーバーから追放できます。有効な招待があれば、ユーザーは再びサーバーに参加できます。
 
-次のコマンドを使用します：```/kick (user) [--silent] [reason]```
+次のコマンドを使用します：```/kick (user) [--delete-invites] [--silent] [reason]```
 
 `(user)` を対象のメンションまたは ID に、`[reason]` を処罰の理由に置き換えます。
 
@@ -131,7 +134,7 @@ import Icon from "@site/src/components/Icon";
 
 `/jail` コマンドで、制限付きのロールを付与してメンバーを隔離できます。Jail は BAN の代替手段として用意されています。メンバーは完全に追放される代わりに、非常に限られたサーバーへのアクセスを維持します。
 
-次のコマンドを使用します：```/jail (user) [--silent] [reason]```
+次のコマンドを使用します：```/jail (user) [--delete-invites] [--silent] [reason]```
 
 `(user)` を対象のメンションまたは ID に、`[reason]` を処罰の理由に置き換えます。
 
@@ -143,7 +146,7 @@ import Icon from "@site/src/components/Icon";
 
 `/tempjail` コマンドで、メンバーを指定した期間だけ一時的に監禁できます。
 
-次のコマンドを使用します：```/tempjail (user) (duration) [--silent] [reason]```
+次のコマンドを使用します：```/tempjail (user) (duration) [--delete-invites] [--silent] [reason]```
 
 `(user)` を対象のメンションまたは ID に、`(duration)` を監禁の期間に、`[reason]` を処罰の理由に置き換えます。
 
@@ -207,7 +210,7 @@ import Icon from "@site/src/components/Icon";
 
 ## 🕵️ 削除されたメッセージを取得する {#snipe}
 
-`/snipe` コマンドは、チャンネルで**直近 1 時間に削除されたメッセージ**を、新しいものから古いものへ、ページごとに表示します。
+`/snipe` コマンドは、チャンネルで**直近 1 時間に削除されたメッセージ**を、新しいものから古いものへ、ページごとに表示します。[Logging Update](./logs.md) では、`/snipe` と `/modview` の snipe の部分に、1 時間ではなくログの期間のメッセージが表示されます：無料版は **30 分**、[Premium](/ja/premium) は **24 時間**です。
 
 次のコマンドを使用します：```/snipe [user] [--channel=#channel]```
 
@@ -264,6 +267,8 @@ import Icon from "@site/src/components/Icon";
 <Settings start="logs" />
 
 「**ログ**」画面には、「**全般**」「**モデレーション**」「**キャプチャ**」の 3 つのチャンネルがまとまっています。「**モデレーション**」または「**キャプチャ**」を空欄にすると、そのログは全般のチャンネルに送られます。「**受動的なモデレーションログ**」の切り替えで、ボットを介さずに行われた操作も RaidProtect が記録するかどうかを選べます。チャンネル、ロール、メンバー、メッセージ、ボイスには、専用の[サーバーログ](./logs.md)があります。
+
+`/settings` で変更した設定はすべて、「**全般**」のログチャンネルにも記録されます：「@モデレーター が **モジュール › 設定** を変更しました：変更前 → 変更後。」対象には、キャプチャ、スパム対策、レイド対策、ScamLens と画像リスト、他のサーバー、HoneyPot、予防的なスローモード、最低アカウント年齢、処罰、複数アカウント、透明性レポート、タイムゾーン、メッセージのキャッシュなどが含まれます。RaidProtect が自動的に無効にした設定は「自動的に」と記されます。値が変わらない場合は何も書き込まれません。
 
 ## よくある質問 {#faq}
 

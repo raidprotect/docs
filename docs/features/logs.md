@@ -6,7 +6,7 @@ description: "Les logs de RaidProtect suivent tout ce qui se passe sur votre ser
 Les **logs du serveur** gardent une trace de ce qui se passe sur votre serveur : qui a créé un salon, changé un rôle, supprimé un message ou déconnecté un membre d'un vocal. Chaque log commence par son auteur (« @modo a créé le salon #général. ») et montre l'avant et l'après d'une modification.
 
 :::info Expérimentation : Logging Update
-Les logs du serveur font partie de la **Logging Update**, prévue pour la version 3.8.0. En attendant sa sortie, elles sont en expérimentation, en bêta publique pour les serveurs [Premium](/premium).
+Les logs du serveur font partie de la **Logging Update**. En attendant sa sortie, elles sont en expérimentation, en bêta publique pour les serveurs [Premium](/premium).
 :::
 
 ## ⚙️ Configurer les logs {#config}
@@ -29,7 +29,7 @@ Les salons “**Général**”, “**Moderation**” et “**Captcha**” des [l
 
 | Famille | Ce qui est enregistré |
 | --- | --- |
-| **Salons et rôles** | Catégories, salons, salons vocaux et fils créés, modifiés ou supprimés, permissions comprises. Rôles (et leur nouvel ordre) et webhooks. |
+| **Salons et rôles** | Catégories, salons, salons vocaux et fils créés, modifiés, supprimés, rejoints, quittés ou dont un membre est retiré, permissions comprises. Rôles (et leur nouvel ordre) et webhooks. |
 | **Serveur** | Bots ajoutés ou retirés avec leur rôle, intégrations, règles AutoMod de Discord (avec les mots et expressions ajoutés ou retirés) et événements programmés. Les membres intéressés par un événement sont réservés au [Premium](/premium). |
 | **Membres** | Arrivées (avec l'âge du compte) et départs (avec la date d'arrivée et les rôles), invitations créées ou supprimées, règlement accepté, rôles ajoutés ou retirés, pseudos, avatars de serveur, membres inactifs retirés et boosts. |
 | **Messages** | Messages supprimés, avec qui les a supprimés, messages modifiés, suppressions en masse, messages épinglés ou désépinglés. |
@@ -38,7 +38,7 @@ Les salons “**Général**”, “**Moderation**” et “**Captcha**” des [l
 
 Un message modifié montre l'avant et l'après. Pour un long message, seules les lignes changées sont affichées.
 
-Quand l'auteur d'une action a donné une **raison** (visible dans le journal d'audit de Discord), elle apparaît dans le log. Les logs liées à un rôle ont un bouton “**Rôle**” qui ouvre sa fiche [`/roleinfo`](./utilities.mdx#roleinfo).
+Quand l'auteur d'une action a donné une **raison** (visible dans le journal d'audit de Discord), elle apparaît dans le log. Les logs liées à un rôle ont un bouton “**Rôle**” qui ouvre sa fiche [`/roleinfo`](./utilities.mdx#roleinfo), celles liées à un salon ou à un fil un bouton “**Salon**” vers [`/channel info`](./utilities.mdx#channel-info), et celles liées à un emoji un bouton “**Emoji**” vers [`/emojis info`](./utilities.mdx#emojis-info).
 
 Les messages supprimés par RaidProtect lui-même (anti-spam, HoneyPot, anti-arnaque, `/clear`) restent dans les logs du module concerné, sans doublon.
 
@@ -54,8 +54,12 @@ Choisissez le format dans “**Format des logs**”, sur le même écran.
 
 Un serveur qui perd le Premium repasse au format Défaut. Son choix est gardé pour son retour.
 
+## 🔘 Boutons des logs {#buttons}
+
+Selon le type de log, des boutons sont joints : “**Voir le salon**”, “**Voir le message**”, “**Voir l'événement**”, “**Voir l'emoji**” (liens), et “**Infos membre**”. “**Infos membre**” ouvre la fiche de modération du membre ([`/modview`](./moderation.mdx)) dans une fenêtre qui reprend ses textes ; la case “**M'envoyer la fiche complète, avec ses actions**”, en bas de la fenêtre, renvoie la fiche entière dans le chat, avec ses boutons. Il faut avoir accès à la commande `/modview`.
+
 ## 💾 Messages en mémoire {#cache}
 
-Pour retrouver le contenu d'un message supprimé, RaidProtect garde les messages récents en mémoire : **15 minutes** en version gratuite, **6 heures** avec le [Premium](/premium). Au-delà, le log indique que le contenu n'a pas été conservé.
+Pour retrouver le contenu d'un message supprimé, RaidProtect garde les messages récents en mémoire : **30 minutes** en version gratuite, **24 heures** avec le [Premium](/premium). Au-delà, le log indique que le contenu n'a pas été conservé. La même fenêtre vaut pour `/snipe` et pour la partie snipe de `/modview` : avec la Logging Update, ils montrent les messages de cette fenêtre au lieu d'une heure.
 
 Avec le Premium, les pièces jointes des messages supprimés sont aussi copiées dans le log (10 Mo par fichier, 100 Mo par serveur, les plus anciennes sont remplacées en premier).

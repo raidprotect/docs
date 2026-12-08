@@ -13,7 +13,7 @@ Quando un utente si unisce al tuo server, la [modalità raid](./raid-mode.md#act
 
 ## 👋 Messaggio di benvenuto {#welcome-message}
 
-Il messaggio di benvenuto viene inviato nel canale che preferisci quando un membro viene ammesso sul server. Contiene il tuo testo e una **scheda di benvenuto** generata per ogni membro: il suo avatar, “Benvenuto su” seguito dal nome del server, e il suo numero di membro.
+Il messaggio di benvenuto viene inviato nel canale che preferisci quando un membro viene ammesso sul server. Contiene una **scheda di benvenuto** generata per ogni membro (il suo avatar, “Benvenuto su” seguito dal nome del server, e il suo numero di membro), preceduta dal tuo testo se ne hai scritto uno.
 
 <Settings start="welcome" />
 
@@ -23,6 +23,8 @@ Il messaggio di benvenuto viene inviato nel canale che preferisci quando un memb
 2. Apri la scheda “**Arrivi**”.
 3. Clicca su “**Configurare**” accanto a “**Messaggio di benvenuto**”.
 4. In “**Canale di benvenuto**”, scegli il canale testuale in cui verrà inviato il messaggio. Scegliere un canale attiva il messaggio.
+
+Il pulsante “**Rimuovi il canale**”, mostrato sotto il selettore quando un canale è scelto, lo rimuove: il messaggio non viene più pubblicato in pubblico, resta attiva solo la carta di benvenuto dell'[Activity del captcha](./captcha.md#activity).
 
 L'interruttore in alto a destra della schermata attiva o disattiva il messaggio di benvenuto. Un'anteprima del messaggio viene mostrata sotto la schermata e si aggiorna a ogni modifica.
 
@@ -36,11 +38,13 @@ Il canale di benvenuto non può essere quello del captcha, del jail, dell'HoneyP
 2. Apri la scheda “**Arrivi**”.
 3. Clicca su “**Configurare**” accanto a “**Messaggio di benvenuto**”.
 4. In “**Contenuto del messaggio**”, clicca su “**Testo**”.
-5. Scrivi il tuo messaggio (1 200 caratteri al massimo), poi conferma. Lascia vuoto il campo per tornare al messaggio predefinito.
+5. Scrivi il tuo messaggio in “**Messaggio 1**” (al massimo 400 caratteri per messaggio), poi conferma. Lascia vuoti tutti i campi per inviare solo la scheda: il messaggio parte allora senza testo, e la scheda e i [pulsanti](#welcome-buttons) vengono mostrati da soli, senza la barra colorata.
 
 <SettingsModal name="welcomeText" />
 
-Il testo predefinito è “Benvenuto `{user.mention}` su **`{server.name}`**! 🎉”, nella lingua del server. Puoi usare queste variabili:
+**Più messaggi scelti a caso:** compila anche “**Messaggio 2**” per variare l'accoglienza. Ogni nuovo arrivato riceve uno dei messaggi compilati, scelto a caso, e l'anteprima della schermata mostra il primo. Hai 2 messaggi nella versione gratuita, 4 con il [Premium](/it/premium) (“**Messaggio 3 (Premium)**” e “**Messaggio 4 (Premium)**”).
+
+Finché non hai mai impostato un testo, il messaggio usa quello predefinito, “Benvenuto `{user.mention}` su **`{server.name}`**! 🎉”, nella lingua del server. Puoi usare queste variabili:
 
 | Variabile | Sostituita da |
 |---|---|
@@ -48,13 +52,35 @@ Il testo predefinito è “Benvenuto `{user.mention}` su **`{server.name}`**! �
 | `{user.name}` | Il suo nome utente |
 | `{user.displayname}` | Il suo nome visualizzato |
 | `{user.id}` | Il suo [ID](../guides/id.mdx) |
+| `{user.created}` | La data di creazione del suo account, in forma relativa (per esempio “3 anni fa”) |
 | `{server.name}` | Il nome del server |
 | `{server.member_count}` | Il numero di membri del server |
 | `{server.id}` | L'ID del server |
 
-### Menzionare il membro {#welcome-mention}
+:::tip
+`{user.created}` aiuta il tuo team a individuare a colpo d'occhio un account creato il giorno stesso, per esempio: “Benvenuto `{user.mention}`, account creato `{user.created}`.”
+:::
 
-L'opzione “**Menziona il membro**”, attivata per impostazione predefinita, notifica il nuovo membro quando il suo messaggio di benvenuto viene pubblicato. Menziona solo chi arriva, mai @everyone né i ruoli.
+### Aspetto {#welcome-look}
+
+Il pulsante “**Aspetto**”, in “**Contenuto del messaggio**”, apre una finestra con due impostazioni:
+
+<SettingsModal name="welcomeLook" />
+
+| Impostazione | Scelte |
+|---|---|
+| “**Formato del messaggio**” | “**Embed**” *(predefinito)*: il formato classico, il testo e la scheda in un embed. “**Componenti V2**”: il testo, la scheda e i pulsanti in un unico blocco, con il nuovo layout di Discord. |
+| “**Sfondo della card**” | “**RaidProtect**” *(predefinito)*: il gradiente RaidProtect. “**Tinta unita chiara**” o “**Tinta unita scura**”: uno sfondo a tinta unita, senza gradiente. “**Colore personalizzato**” (**Premium**): il colore che preferisci, inserito in esadecimale in “**Colore dello sfondo (premium)**” (per esempio `#5865F2`). |
+
+Senza Premium, un colore personalizzato non viene salvato, ma le altre tue scelte sì.
+
+### Opzioni {#welcome-mention}
+
+La riga “**Opzioni**” riassume le opzioni del messaggio. Clicca su “**Imposta**” per cambiarle in una finestra:
+
+<SettingsModal name="welcomeOptions" />
+
+- “**Menziona il membro**”, spuntata per impostazione predefinita: la sua menzione lo notifica quando il suo messaggio di benvenuto viene pubblicato. Menziona solo chi arriva, mai @everyone né i ruoli.
 
 ### Pulsanti {#welcome-buttons}
 
@@ -67,6 +93,8 @@ Puoi aggiungere sotto il messaggio dei pulsanti che portano a un canale del serv
 5. Dai un nome al pulsante, scegli il canale da collegare e, se lo desideri, un'**emoji**: un'emoji standard, o un'emoji di questo server (`<:nome:id>`, `:nome:` o il suo ID). Un'emoji non valida non impedisce il salvataggio: il pulsante viene creato senza emoji.
 
 Per modificare o eliminare un pulsante, selezionalo nella stessa lista.
+
+Se il tuo server ha una guida del server (Server Guide) con delle azioni, “**Gestisci i pulsanti**” propone anche “**Aggiungi dalla guida del server**” (« Riprende le azioni della guida del tuo server »). Una finestra “**Pulsanti della guida del server**” elenca le azioni della guida: ogni azione selezionata diventa un pulsante verso il suo canale, con il suo titolo e la sua emoji. Un pulsante già presente per lo stesso canale viene sostituito. Il totale resta entro il limite qui sotto: oltre, non viene salvato nulla e un messaggio indica il massimo.
 
 **Limiti:** 2 pulsanti nella versione gratuita, 4 pulsanti nella versione [premium](/it/premium). Se il Premium scade, restano visualizzati solo i primi 2 pulsanti.
 
@@ -95,7 +123,7 @@ Per togliere tutti i ruoli automatici, clicca su “**Reimpostare**”.
 **Limiti:** 3 ruoli nella versione gratuita, 10 ruoli nella versione [premium](/it/premium).
 
 :::warning
-Scegli ruoli senza permessi: un ruolo assegnato all'arrivo non dovrebbe concedere alcun potere. RaidProtect rifiuta i ruoli gestiti da un'integrazione, quelli sopra il suo o il tuo, quelli che danno un permesso di moderazione e il ruolo non verificato del captcha. Ti avvisa se un ruolo scelto acquisisce permessi più tardi.
+Scegli ruoli senza permessi: un ruolo assegnato all'arrivo non dovrebbe concedere alcun potere. RaidProtect rifiuta i ruoli gestiti da un'integrazione, quelli sopra il suo o il tuo, quelli che danno un permesso di moderazione e il ruolo non verificato del captcha. Ti avvisa se un ruolo scelto acquisisce permessi più tardi. Quando un ruolo scelto ha dei permessi rifiutati, il riquadro di errore propone un pulsante “**Rimuovi questi permessi**” (“**Correggi @ruolo**” se i ruoli sono più di uno) che li rimuove al posto tuo, con le stesse condizioni del [Ruolo del Tag](./tag-role.md): permesso **Gestire i ruoli**, ruolo posizionato più in alto e nessun permesso che non hai tu stesso.
 :::
 :::info
 Se il tuo server usa un altro bot per il suo ruolo automatico, rischia di assegnare il ruolo prima del captcha. Sostituiscilo con i ruoli automatici di RaidProtect.
@@ -150,7 +178,7 @@ L'account riceve un messaggio privato con la data in cui avrà accesso al server
 
 :::info
 - “**Quarantena fino all'età richiesta**” richiede un Ruolo Jail, configurato nella scheda “**Moderazione**” > “**Sanzioni**”. Senza di esso, RaidProtect ti propone di configurarlo o di ripiegare su “**Bannare fino all'età richiesta**”: l'account esce dal server e il suo bando viene revocato automaticamente alla data giusta.
-- “**Trattenere all'ingresso**” richiede un captcha attivo in modalità **Pannello (Interattivo)**.
+- “**Trattenere all'ingresso**” richiede un [captcha](./captcha.md) attivo.
 :::
 
 ### 🎫 Bypass dell'età minima {#bypass-minage}
@@ -167,7 +195,7 @@ Quando il membro viene ammesso: fin dal suo arrivo se il captcha non si applica,
 
 ### Si può togliere la scheda di benvenuto?
 
-No, la scheda di benvenuto è allegata a ogni messaggio di benvenuto. Con il Premium, puoi cambiarne il colore.
+No, la scheda di benvenuto è allegata a ogni messaggio di benvenuto. Puoi invece cambiarne lo sfondo nell'[Aspetto](#welcome-look): il gradiente RaidProtect, uno sfondo a tinta unita chiaro o scuro, o un colore a tua scelta con il Premium.
 
 ### Quanti ruoli automatici si possono assegnare?
 

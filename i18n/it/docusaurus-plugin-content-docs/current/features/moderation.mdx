@@ -21,6 +21,8 @@ I comandi di sanzione (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`…), così com
 
 :::info
 Tutti i comandi di sanzione accettano l'opzione `[--silent]` per non notificare il bersaglio nei MP. I MP di notifica (kick, softban, ban temporaneo) contengono un pulsante con un invito al server.
+
+`/ban`, `/tempban`, `/softban`, `/kick`, `/jail` e `/tempjail` accettano anche `[--delete-invites]`: una volta applicata la sanzione, RaidProtect [elimina gli inviti creati dal membro](./sanctions.mdx#delete-invites). Senza l'opzione, decide l'impostazione del server.
 :::
 
 ## 🔍 Vista di moderazione di un membro {#modview}
@@ -49,7 +51,7 @@ Si apre allora una finestra che ti permette di indicare:
 - **Tipo di sanzione**: il tipo di sanzione da applicare (obbligatorio).
 - **Durata**: una durata, per un bando, un timeout o un imprigionamento (facoltativo, es.: `1d 2h 30m`).
 - **Motivo**: il motivo della sanzione.
-- **Silenzioso**: non invia un messaggio privato alla persona sanzionata.
+- **Opzioni**: “**Rendere la sanzione silenziosa**” non invia un messaggio privato alla persona sanzionata. “**Elimina i suoi inviti**” elimina gli inviti creati dal membro, per un bando, un softban, un'espulsione o un imprigionamento; con la casella vuota, decide l'[impostazione del server](./sanctions.mdx#delete-invites).
 
 I tipi proposti dipendono dai tuoi permessi su ciascun comando (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), comprese le impostazioni delle Integrazioni Discord. L'imprigionamento compare solo se è configurato un [ruolo Jail](./sanctions.mdx#jail).
 
@@ -57,12 +59,13 @@ I tipi proposti dipendono dai tuoi permessi su ciascun comando (`/ban`, `/softba
 
 Il comando `/ban` ti permette di vietare l'accesso di un utente al tuo server, definitivamente o per una durata data.
 
-Usa il comando: ```/ban (user) [duration] [--delete-messages=durata] [--silent] [reason]```
+Usa il comando: ```/ban (user) [duration] [--delete-messages=durata] [--delete-invites] [--silent] [reason]```
 
 Sostituisci `(user)` con la menzione o l'ID desiderato e `[reason]` con il motivo della sanzione.
 
 - `[duration]`: se indicata, il bando diventa temporaneo (come con [`/tempban`](#tempban)).
 - `[--delete-messages]`: durata della cronologia da eliminare (per esempio `1h`, `1d`, `7d`). Discord limita l'eliminazione a 7 giorni al massimo. Senza questa opzione, si applica il valore dell'[eliminazione dei messaggi al bando](./sanctions.mdx#ban-delete).
+- `[--delete-invites]`: eliminare gli inviti creati dal membro, una volta applicata la sanzione (vedi [Inviti del membro sanzionato](./sanctions.mdx#delete-invites)).
 - `[--silent]`: non inviare un MP al bersaglio.
 
 :::tip
@@ -73,7 +76,7 @@ Puoi bannare un utente a partire dal suo [ID Discord](../guides/id), anche se no
 
 Il comando `/tempban` ti permette di vietare temporaneamente l'accesso di un utente al tuo server.
 
-Usa il comando: ```/tempban (user) (duration) [--delete-messages=durata] [--silent] [reason]```
+Usa il comando: ```/tempban (user) (duration) [--delete-messages=durata] [--delete-invites] [--silent] [reason]```
 
 Sostituisci `(user)` con la menzione o l'ID desiderato, `(duration)` con la durata del bando e `[reason]` con il motivo della sanzione. Il parametro `[--delete-messages]` permette di eliminare la cronologia dei messaggi del membro (fino a 7 giorni).
 
@@ -81,7 +84,7 @@ Sostituisci `(user)` con la menzione o l'ID desiderato, `(duration)` con la dura
 
 Il comando `/softban` banna e sbanna immediatamente un membro. Questo permette di **eliminare la cronologia dei suoi messaggi** senza escluderlo definitivamente dal server: può tornare con un nuovo invito.
 
-Usa il comando: ```/softban (member) [--delete-messages=durata] [--silent] [reason]```
+Usa il comando: ```/softban (member) [--delete-messages=durata] [--delete-invites] [--silent] [reason]```
 
 Sostituisci `(member)` con la menzione o l'ID desiderato e `[reason]` con il motivo della sanzione. Il parametro `[--delete-messages]` permette di scegliere la durata di messaggi da eliminare.
 
@@ -101,7 +104,7 @@ Sostituisci `(user)` con l'ID desiderato e `[reason]` con il motivo dello sbando
 
 Il comando `/kick` ti permette di espellere un membro dal tuo server senza bannarlo. L'utente potrà unirsi di nuovo al server se possiede un invito valido.
 
-Usa il comando: ```/kick (member) [--silent] [reason]```
+Usa il comando: ```/kick (member) [--delete-invites] [--silent] [reason]```
 
 Sostituisci `(member)` con la menzione o l'ID desiderato e `[reason]` con il motivo della sanzione.
 
@@ -131,7 +134,7 @@ Sostituisci `(member)` con la menzione o l'ID desiderato e `[reason]` con il mot
 
 Il comando `/jail` ti permette di isolare un membro assegnandogli un ruolo restrittivo. Il Jail ha lo scopo di proporre un'alternativa al ban: il membro conserva un accesso molto limitato al server invece di esserne totalmente escluso.
 
-Usa il comando: ```/jail (member) [--silent] [reason]```
+Usa il comando: ```/jail (member) [--delete-invites] [--silent] [reason]```
 
 Sostituisci `(member)` con la menzione o l'ID desiderato e `[reason]` con il motivo della sanzione.
 
@@ -143,7 +146,7 @@ Il [ruolo Jail](./sanctions.mdx#jail) deve essere configurato tramite `/settings
 
 Il comando `/tempjail` ti permette di imprigionare temporaneamente un membro per una durata definita.
 
-Usa il comando: ```/tempjail (member) (duration) [--silent] [reason]```
+Usa il comando: ```/tempjail (member) (duration) [--delete-invites] [--silent] [reason]```
 
 Sostituisci `(member)` con la menzione o l'ID desiderato, `(duration)` con la durata dell'imprigionamento e `[reason]` con il motivo della sanzione.
 
@@ -207,7 +210,7 @@ Usa il comando: ```/slowmode (delay) [duration] [channel] [reason] [--silent]```
 
 ## 🕵️ Recuperare un messaggio eliminato {#snipe}
 
-Il comando `/snipe` mostra i **messaggi eliminati dell'ultima ora** in un canale, pagina per pagina, dal più recente al più vecchio.
+Il comando `/snipe` mostra i **messaggi eliminati dell'ultima ora** in un canale, pagina per pagina, dal più recente al più vecchio. Con la [Logging Update](./logs.md), `/snipe` e la parte snipe di `/modview` mostrano i messaggi della finestra dei log: **30 minuti** nella versione gratuita, **24 ore** in [Premium](/it/premium), invece di un'ora.
 
 Usa il comando: ```/snipe [utente] [--channel=#canale]```
 
@@ -264,6 +267,8 @@ Per impostazione predefinita, i log di moderazione vengono inviati nel canale di
 <Settings start="logs" />
 
 La schermata “**Log**” raggruppa tre canali: “**Generale**”, “**Moderazione**” e “**Captcha**”. Un canale “**Moderazione**” o “**Captcha**” lasciato vuoto rimanda i suoi log al canale generale. L'interruttore “**Log di moderazione passivi**” sceglie se RaidProtect registra anche le azioni compiute senza passare dal bot. I canali, i ruoli, i membri, i messaggi e il vocale hanno i loro [log del server](./logs.md).
+
+Ogni impostazione modificata da `/settings` lascia anche una traccia nel canale di log “**Generale**”: « @modo ha modificato **Modulo › Opzione**: prima → dopo. » Sono coperti, tra gli altri, il captcha, l'anti-spam, l'anti-raid, ScamLens e le liste di immagini, Altri server, l'HoneyPot, lo slowmode preventivo, l'età minima, le sanzioni, i doppi account, i recap di trasparenza, il fuso orario e la memorizzazione dei messaggi. Un'impostazione disattivata automaticamente da RaidProtect è annotata « automaticamente ». Non viene scritto nulla se il valore non cambia.
 
 ## Domande frequenti {#faq}
 

@@ -37,11 +37,11 @@ Para avisar você das ações que executa, o RaidProtect precisa de um canal de 
 
 O [anti-spam](../features/anti-spam.mdx) é uma das principais funcionalidades do RaidProtect, e pode ser frustrante se não funcionar. Mas fique tranquilo: na maioria das vezes, não é nada grave. 😇
 
-- **Se o anti-spam pede para parar de fazer spam**, mas não sanciona, isso provavelmente se deve à falta de permissões. Lembre-se: o bot deve ter a permissão de Administrador e estar no nível dos administradores na hierarquia de cargos.
+- **Se o anti-spam pede para parar de fazer spam**, mas não sanciona, isso provavelmente se deve à falta de permissões. Lembre-se: o bot deve ter a permissão de Administrador e estar no nível dos administradores na hierarquia de cargos. A tela [“**Hierarquia**”](../setup.md#hierarchy) do `/settings` lista os cargos posicionados acima dele.
 
 - **Verifique a configuração do anti-spam.** Parece óbvio, mas algumas pessoas se esquecem de que ignoraram um canal. Um canal cujo nome contenha “spam” também é sempre ignorado.
 
-- **Faça uma simulação.** Na tela do anti-spam, o botão “**Simular**” diz, para um membro, um canal e um tipo de spam dados, se o anti-spam seria acionado e, se não, por quê (módulo desativado, canal ou cargo ignorado, membro acima do bot…). O [comando `/feedback`](../features/utilities.mdx#feedback) também oferece esse diagnóstico quando você relata um bug do anti-spam.
+- **Faça uma simulação.** Na tela “**Mensagens**” do anti-spam, o botão “**Simular**” diz, para um membro, um canal e um tipo de spam dados, se o anti-spam seria acionado e, se não, por quê (módulo desativado, canal ou cargo ignorado, membro acima do bot…). O [comando `/feedback`](../features/utilities.mdx#feedback) também oferece esse diagnóstico quando você relata um bug do anti-spam.
 
 - **Verifique as permissões do spammer.** Os membros da equipe (Administrador, Gerenciar servidor, Gerenciar mensagens) são ignorados enquanto você mesmo não tiver ignorado nenhum cargo nem membro. Se você estiver testando o anti-spam no seu próprio servidor, ele pode, portanto, não detectar você.
 

@@ -33,7 +33,7 @@ Chaque niveau fixe le niveau de vérification Discord de votre serveur : moyenn
 
 - **Niveau 4** : nous activons le captcha s'il est configuré, même si vous l'aviez désactivé, sans toucher à son salon ni à son rôle. Il suit alors votre réglage de [déclenchement](./captcha.md#trigger) : en **Automatique**, il ne s'impose encore à personne en dehors d'un raid.
 - **Niveau 3** : le captcha s'impose à tous les arrivants, quel que soit son déclenchement (voir [priorité sur les déclencheurs](#priority)).
-- **Niveaux 2 et 1** : nous passons le captcha en mode **Panneau** et le **gelons**. Les arrivants reçoivent le rôle de vérification et attendent derrière la porte : ils ne peuvent pas résoudre l'épreuve tant que le niveau tient. Une fois le niveau remonté, ils passent le captcha normalement, sans avoir à rejoindre de nouveau. En redescendant, nous rendons au captcha le mode d'affichage qu'il avait avant.
+- **Niveaux 2 et 1** : nous activons le captcha et le **gelons**. Les arrivants reçoivent le rôle de vérification et attendent derrière la porte : ils ne peuvent pas résoudre l'épreuve tant que le niveau tient. Une fois le niveau remonté, ils passent le captcha normalement, sans avoir à rejoindre de nouveau. En redescendant, nous rendons au captcha l'état qu'il avait avant.
 
 ### Fermeture des MP {#dm-lock}
 

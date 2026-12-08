@@ -33,7 +33,7 @@ Her seviye, sunucunuzun Discord doğrulama düzeyini belirler: 5. ve 4. seviyele
 
 - **Seviye 4**: yapılandırılmışsa, devre dışı bırakmış olsanız bile, kanalına ve rolüne dokunmadan captcha'yı etkinleştiririz. Ardından [tetikleme](./captcha.md#trigger) ayarınızı izler: **Otomatik** modda bir baskın dışında hâlâ kimseye uygulanmaz.
 - **Seviye 3**: captcha, tetiklemesi ne olursa olsun tüm gelenlere uygulanır ([tetikleyicilerdeki önceliğe](#priority) bakın).
-- **Seviye 2 ve 1**: captcha'yı **Panel** moduna alır ve **dondururuz**. Gelenler doğrulama rolünü alır ve kapının arkasında bekler: seviye sürdüğü sürece sınavı çözemezler. Seviye yükseldiğinde, yeniden katılmak zorunda kalmadan captcha'yı normal şekilde geçerler. Seviye düşürülürken captcha'ya önceki görüntüleme modunu geri veririz.
+- **Seviye 2 ve 1**: captcha'yı etkinleştirir ve **dondururuz**. Gelenler doğrulama rolünü alır ve kapının arkasında bekler: seviye sürdüğü sürece sınavı çözemezler. Seviye yükseldiğinde, yeniden katılmak zorunda kalmadan captcha'yı normal şekilde geçerler. Seviye düşürülürken captcha'yı önceki durumuna geri getiririz.
 
 ### DM Kapatma {#dm-lock}
 

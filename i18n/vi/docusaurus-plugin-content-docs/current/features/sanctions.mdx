@@ -20,7 +20,7 @@ Lịch sử hình phạt tự động ghi lại mọi hành động kiểm duy�
 - **Hình phạt thủ công**: mọi [lệnh kiểm duyệt](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…) đều được ghi vào lịch sử.
 - **Hình phạt tự động**: các hình phạt do các mô-đun bảo vệ của chúng tôi áp dụng ([chống spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) cũng được thêm vào lịch sử.
 - **Cấm, đuổi và timeout**: các hình phạt được áp dụng mà không qua RaidProtect cũng được thêm vào lịch sử.
-- **AutoMod của Discord**: các timeout do AutoMod của Discord áp dụng được ghi lại. Mỗi tin nhắn bị một quy tắc AutoMod chặn cũng tạo một **cảnh cáo** mang tên “**Discord Automod**”, im lặng (không có tin nhắn riêng), trừ khi quy tắc đã áp dụng một timeout. Cảnh cáo này cũng không được đưa ra khi thành viên nhận một hình phạt nặng hơn (timeout, mute, jail, đuổi, softban, cấm, cách ly) trong vòng 10 giây quanh lần chặn, ví dụ từ [HoneyPot](./honeypot.md) hoặc [chống spam](./anti-spam.mdx) cho cùng tin nhắn đó. Cảnh cáo này được bật theo mặc định và có thể tắt bằng “**Cảnh cáo tin nhắn bị AutoMod chặn**”: dùng [lệnh `/settings`](../setup.md#settings), thẻ “**Kiểm duyệt**”, “**Hình phạt**”.
+- **AutoMod của Discord**: các timeout do AutoMod của Discord áp dụng được ghi lại. Mỗi tin nhắn bị một quy tắc AutoMod chặn cũng tạo một **cảnh cáo** mang tên “**Discord Automod**”, im lặng (không có tin nhắn riêng), trừ khi quy tắc đã áp dụng một timeout. Cảnh cáo này cũng không được đưa ra khi thành viên nhận một hình phạt nặng hơn (timeout, mute, jail, đuổi, softban, cấm, cách ly) trong vòng 10 giây quanh lần chặn, ví dụ từ [HoneyPot](./honeypot.md) hoặc [chống spam](./anti-spam.mdx) cho cùng tin nhắn đó. Lý do của nó nêu tên quy tắc AutoMod đã kích hoạt và trích đoạn bị chặn. Cảnh cáo này được bật theo mặc định và có thể tắt trong “**Tùy chọn đồng bộ**”: dùng [lệnh `/settings`](../setup.md#settings), thẻ “**Kiểm duyệt**”, “**Hình phạt**”, “**Cấu hình**”, rồi bỏ chọn “**Cảnh cáo tác giả tin nhắn bị chặn**”.
 - **Thông báo hình phạt**: các thành viên bị xử phạt nhận một tin nhắn riêng cho biết hình phạt và lý do. Bot cũng gửi một biên nhận chi tiết xác nhận trạng thái gửi: **đã nhận**, **tin nhắn riêng đã đóng**, **hết hạn** hoặc **im lặng** (khi dùng tùy chọn `[--silent]`). Với kick, softban và cấm tạm thời, tin nhắn này còn chứa một **nút kèm lời mời vào máy chủ** để thành viên có thể quay lại khi hình phạt kết thúc.
 
 :::info
@@ -104,7 +104,7 @@ Khi tìm thấy một hình phạt đang hoạt động có trước, bạn có 
 
 ## ⚙️ Cấu hình hình phạt {#config}
 
-Mọi thiết lập của hình phạt nằm trên cùng một màn hình:
+Mọi thiết lập của hình phạt nằm trên cùng một màn hình. Các công tắc ở đó được gom thành hai dòng, mỗi dòng được chỉnh trong một cửa sổ bằng “**Chỉnh sửa**”: “**Tùy chọn đồng bộ**” ([cách ly Discord](#discord-quarantine) và cảnh cáo cho các tin nhắn bị AutoMod của Discord chặn) và “**Cài đặt hiển thị**” ([quyền riêng tư của hình phạt](#sanctions-privacy) và [hiển thị nội dung đa phương tiện](#show-medias)). Dòng “**Dọn dẹp thành viên bị phạt**” chỉnh theo cách tương tự những gì bị xóa theo sau một thành viên bị phạt: [tin nhắn của họ](#ban-delete) và [lời mời của họ](#delete-invites).
 
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Kiểm duyệt**”.
@@ -161,20 +161,39 @@ Trong màn hình Jail, bộ chọn “**Quản lý vai trò khi jail**” điề
 
 ### Đồng bộ cách ly Discord {#discord-quarantine}
 
-AutoMod của Discord có thể cách ly một thành viên có hồ sơ vi phạm một quy tắc (biệt danh, tag máy chủ). Với thiết lập này, chúng tôi theo dõi việc cách ly đó: thành viên nhận **vai trò jail** và một hình phạt **Cách ly** được ghi vào lịch sử. Họ ra khỏi cách ly ngay khi Discord gỡ nó.
+AutoMod của Discord có thể cách ly một thành viên có hồ sơ vi phạm một quy tắc (biệt danh, tag máy chủ). Với thiết lập này, chúng tôi theo dõi việc cách ly đó: thành viên nhận **vai trò jail** và một hình phạt **Cách ly** được ghi vào lịch sử, với lý do là nội dung AutoMod đã chặn (biệt danh trên máy chủ, tên hiển thị, tên người dùng hoặc tag máy chủ). Họ ra khỏi cách ly ngay khi Discord gỡ nó.
 
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Kiểm duyệt**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Hình phạt**”.
-4. Nhấp vào “**Bật**” bên cạnh “**Đồng bộ cách ly Discord**”.
+4. Nhấp vào “**Cấu hình**” bên cạnh “**Tùy chọn đồng bộ**”, rồi chọn “**Đồng bộ cách ly**” và xác nhận.
 
 :::info
 Thiết lập này yêu cầu một [vai trò Jail](#jail). Tắt nó sẽ giải phóng các cách ly mà nó đã đặt.
 :::
 
-### Xóa tin nhắn khi cấm {#ban-delete}
+### Dọn dẹp thành viên bị phạt {#cleanup}
 
-Trong màn hình “**Hình phạt**”, bộ chọn “**Xóa tin nhắn khi cấm**” đặt khoảng lịch sử bị xóa mặc định khi bạn cấm bằng `/ban`, `?ban` hoặc `/tempban` mà không nêu `--delete-messages`. Chọn “**Không xóa**” (mặc định), 1 giờ, 6 giờ, 12 giờ, 1 ngày, 3 ngày hoặc 7 ngày. Giá trị được nêu trong lệnh sẽ được ưu tiên.
+Trong màn hình “**Hình phạt**”, nhấp vào “**Chỉnh sửa**” bên cạnh “**Dọn dẹp thành viên bị phạt**”. Cửa sổ mở ra cho phép chỉnh những gì RaidProtect xóa theo sau một thành viên bị phạt: tin nhắn của họ khi bị cấm và lời mời của họ.
+
+<SettingsModal name="sanctionsCleanup" />
+
+#### Xóa tin nhắn khi cấm {#ban-delete}
+
+Bộ chọn “**Xóa tin nhắn khi cấm**” đặt khoảng lịch sử bị xóa mặc định khi một người kiểm duyệt cấm mà không nêu khoảng thời gian, dù từ điểm vào nào: `/ban`, `?ban`, `/tempban`, và cả các nút cấm của hồ sơ và báo cáo (không có `--delete-messages`), và các lượt cấm mở rộng sang [tài khoản liên kết](./alt-accounts.md#modes). Các lượt cấm tự động (chống spam, HoneyPot…) không bị ảnh hưởng. Chọn “**Không xóa**” (mặc định), 1 giờ, 6 giờ, 12 giờ, 1 ngày, 3 ngày hoặc 7 ngày. Giá trị được nêu trong lệnh sẽ được ưu tiên.
+
+#### Lời mời của thành viên bị phạt {#delete-invites}
+
+Một thành viên bị cấm hoặc bị đuổi vẫn giữ các lời mời họ đã tạo, và các lời mời này tiếp tục đưa người mới vào máy chủ. RaidProtect có thể xóa chúng sau khi hình phạt được áp dụng. Nó chỉ động đến các lời mời do thành viên đó tạo, và xóa chúng theo tốc độ Discord cho phép. Nhật ký của hình phạt cho biết số lời mời đã bị xóa.
+
+- **Khi yêu cầu**: tùy chọn `delete-invites` của `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` và `/tempjail`, hoặc ô “**Xóa lời mời của họ**” trong cửa sổ [Xử phạt](./moderation.mdx#context-menu) khi nhấp chuột phải.
+- **Tự động** <span className="badge-premium">Premium</span>: trong cửa sổ, đánh dấu các hình phạt mà sau đó RaidProtect sẽ xóa lời mời (“**Cấm**”, “**Softban**”, “**Đuổi**”, “**Giam giữ**”). Lệnh cấm hoặc đuổi thực hiện trực tiếp trên Discord cũng được tính. Theo mặc định, không có hình phạt nào được đánh dấu. Nếu không có Premium, dòng này hiển thị “**Chỉ khi yêu cầu (tự động với premium)**”.
+
+Tùy chọn của lệnh và ô chọn trong cửa sổ Xử phạt được ưu tiên hơn thiết lập này.
+
+:::info
+RaidProtect cần quyền **Quản lý máy chủ** để đọc và xóa lời mời. Nếu thiếu quyền này, nhật ký của hình phạt sẽ báo điều đó.
+:::
 
 ### Mute {#mute}
 
@@ -210,7 +229,7 @@ Hãy cấu hình mức riêng tư của hình phạt để kiểm soát những 
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Kiểm duyệt**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Hình phạt**”.
-4. Nhấp vào “**Chỉnh sửa**” bên cạnh “**Quyền riêng tư của Hình phạt**”.
+4. Nhấp vào “**Chỉnh sửa**” bên cạnh “**Cài đặt hiển thị**”.
 5. Trong cửa sổ, chọn “**Mức truy cập**” mong muốn:
 
 | **Mức**                              | **Mô tả**                                                                                           |
@@ -235,7 +254,8 @@ Hãy cấu hình việc hiển thị nội dung đa phương tiện trong lý do
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Kiểm duyệt**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Hình phạt**”.
-4. Nhấp vào “**Bật**” hoặc “**Tắt**” bên cạnh “**Hiển thị nội dung đa phương tiện**”.
+4. Nhấp vào “**Chỉnh sửa**” bên cạnh “**Cài đặt hiển thị**”.
+5. Đánh dấu hoặc bỏ đánh dấu “**Hiện hình ảnh của lý do**”, rồi xác nhận.
 
 ## ✨ Tên các hình phạt <span className="badge-premium">Premium</span> {#custom-names}
 
@@ -281,7 +301,7 @@ Nút “**Liên kết kháng cáo**” chỉ xuất hiện trên các máy chủ
 
 ## 🔗 Tài khoản phụ {#alt}
 
-Với Identity Update (dự kiến ở 3.7.0, đã có ở bản beta), các tài khoản mà cùng một người sử dụng có thể được liên kết bằng lệnh `/alt`: cấm một tài khoản là cấm các tài khoản còn lại, và mỗi hình phạt được mở rộng sang nhóm theo thiết lập của bạn. Mọi thứ được giải thích ở trang [Tài khoản phụ](./alt-accounts.md).
+Với Identity Update (đang thử nghiệm, đã có ở bản beta), các tài khoản mà cùng một người sử dụng có thể được liên kết bằng lệnh `/alt`: cấm một tài khoản là cấm các tài khoản còn lại, và mỗi hình phạt được mở rộng sang nhóm theo thiết lập của bạn. Mọi thứ được giải thích ở trang [Tài khoản phụ](./alt-accounts.md).
 
 ## 📊 Nhật ký hình phạt {#logs}
 
@@ -327,4 +347,4 @@ Có, nếu bạn đặt [quyền riêng tư của hình phạt](#sanctions-priva
 
 ### Các tin nhắn bị AutoMod của Discord chặn có được tính là hình phạt không?
 
-Có, theo mặc định: mỗi tin nhắn bị chặn tạo một cảnh cáo im lặng mang tên “**Discord Automod**”, trừ khi quy tắc đã áp dụng một timeout hoặc thành viên cùng lúc nhận một hình phạt nặng hơn. Bạn có thể tắt cảnh cáo này bằng “**Cảnh cáo tin nhắn bị AutoMod chặn**” trong `/settings`, thẻ “**Kiểm duyệt**”, “**Hình phạt**”. Các cảnh cáo này chỉ được ghi nhật ký nếu nhật ký kiểm duyệt thụ động được bật.
+Có, theo mặc định: mỗi tin nhắn bị chặn tạo một cảnh cáo im lặng mang tên “**Discord Automod**”, trừ khi quy tắc đã áp dụng một timeout hoặc thành viên cùng lúc nhận một hình phạt nặng hơn. Bạn có thể tắt cảnh cáo này trong `/settings`, thẻ “**Kiểm duyệt**”, “**Hình phạt**”, “**Tùy chọn đồng bộ**”: “**Cấu hình**”, rồi bỏ chọn “**Cảnh cáo tác giả tin nhắn bị chặn**”. Các cảnh cáo này chỉ được ghi nhật ký nếu nhật ký kiểm duyệt thụ động được bật.

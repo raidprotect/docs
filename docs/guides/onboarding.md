@@ -36,8 +36,6 @@ RaidProtect pose lui-même les permissions du salon `#vérification` et du rôle
    - Vérifiez que le rôle `@Non vérifié` **a** la permission de **voir le salon** et **voir les anciens messages**.
    - `@Non vérifié` **ne doit pas** pouvoir envoyer de messages : la vérification se fait avec le bouton “**Vérifier**”.
 
-{/* ![Capture d'écran vérification des permissions du salon](../assets/rp-verification-channel-permissions.webp) : montre « Envoyer des messages » autorisé, vrai seulement en mode Challenge */}
-
 ## 3️⃣ Vérifier la catégorie d’accueil {#default-category}
 
 Si vous préférez corriger à la main :

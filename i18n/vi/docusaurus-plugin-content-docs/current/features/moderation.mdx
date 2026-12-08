@@ -21,6 +21,8 @@ Các lệnh xử phạt (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`…), cũng n
 
 :::info
 Tất cả các lệnh xử phạt đều chấp nhận tùy chọn `[--silent]` để không thông báo cho đối tượng qua tin nhắn riêng. Các tin nhắn riêng thông báo (kick, softban, cấm tạm thời) chứa một nút kèm lời mời vào máy chủ.
+
+`/ban`, `/tempban`, `/softban`, `/kick`, `/jail` và `/tempjail` cũng chấp nhận `[--delete-invites]`: sau khi hình phạt được áp dụng, RaidProtect [xóa các lời mời do thành viên tạo](./sanctions.mdx#delete-invites). Không có tùy chọn này, thiết lập của máy chủ sẽ quyết định.
 :::
 
 ## 🔍 Chế độ xem kiểm duyệt của một thành viên {#modview}
@@ -49,7 +51,7 @@ Một cửa sổ mở ra cho phép bạn nhập:
 - **Loại hình phạt**: loại hình phạt cần áp dụng (bắt buộc).
 - **Thời lượng**: một thời lượng, cho cấm, timeout hoặc jail (tùy chọn, ví dụ: `1d 2h 30m`).
 - **Lý do**: lý do của hình phạt.
-- **Im lặng**: không gửi tin nhắn riêng cho người bị xử phạt.
+- **Tùy chọn**: “**Làm cho hình phạt im lặng**” không gửi tin nhắn riêng cho người bị xử phạt. “**Xóa lời mời của họ**” xóa các lời mời do thành viên tạo, với lệnh cấm, softban, đuổi hoặc giam giữ; nếu để trống ô này, [thiết lập của máy chủ](./sanctions.mdx#delete-invites) sẽ quyết định.
 
 Các loại được đề xuất phụ thuộc vào quyền của bạn trên từng lệnh (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), bao gồm cả các thiết lập Tích hợp của Discord. Jail chỉ xuất hiện nếu một [vai trò Jail](./sanctions.mdx#jail) đã được cấu hình.
 
@@ -57,12 +59,13 @@ Các loại được đề xuất phụ thuộc vào quyền của bạn trên t
 
 Lệnh `/ban` cho phép bạn chặn quyền truy cập của một người dùng vào máy chủ, vĩnh viễn hoặc trong một thời gian nhất định.
 
-Dùng lệnh: ```/ban (user) [duration] [--delete-messages=duration] [--silent] [reason]```
+Dùng lệnh: ```/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 Hãy thay `(user)` bằng lượt nhắc đến hoặc ID mong muốn và `[reason]` bằng lý do của hình phạt.
 
 - `[duration]`: nếu được nhập, việc cấm trở thành tạm thời (như với [`/tempban`](#tempban)).
 - `[--delete-messages]`: khoảng lịch sử cần xóa (ví dụ `1h`, `1d`, `7d`). Discord giới hạn việc xóa tối đa 7 ngày. Không có tùy chọn này, giá trị của [xóa tin nhắn khi cấm](./sanctions.mdx#ban-delete) được áp dụng.
+- `[--delete-invites]`: xóa các lời mời do thành viên tạo, sau khi hình phạt được áp dụng (xem [Lời mời của thành viên bị phạt](./sanctions.mdx#delete-invites)).
 - `[--silent]`: không gửi tin nhắn riêng cho đối tượng.
 
 :::tip
@@ -73,7 +76,7 @@ Bạn có thể cấm một người dùng dựa trên [ID Discord](../guides/id
 
 Lệnh `/tempban` cho phép bạn chặn tạm thời quyền truy cập của một người dùng vào máy chủ.
 
-Dùng lệnh: ```/tempban (user) (duration) [--delete-messages=duration] [--silent] [reason]```
+Dùng lệnh: ```/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 Hãy thay `(user)` bằng lượt nhắc đến hoặc ID mong muốn, `(duration)` bằng thời lượng cấm và `[reason]` bằng lý do của hình phạt. Tham số `[--delete-messages]` cho phép xóa lịch sử tin nhắn của thành viên (tối đa 7 ngày).
 
@@ -81,7 +84,7 @@ Hãy thay `(user)` bằng lượt nhắc đến hoặc ID mong muốn, `(duratio
 
 Lệnh `/softban` cấm rồi bỏ cấm một thành viên ngay lập tức. Điều này cho phép **xóa lịch sử tin nhắn của họ** mà không loại họ vĩnh viễn khỏi máy chủ: họ có thể quay lại với một lời mời mới.
 
-Dùng lệnh: ```/softban (member) [--delete-messages=duration] [--silent] [reason]```
+Dùng lệnh: ```/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
 
 Hãy thay `(member)` bằng lượt nhắc đến hoặc ID mong muốn và `[reason]` bằng lý do của hình phạt. Tham số `[--delete-messages]` cho phép chọn khoảng thời gian tin nhắn cần xóa.
 
@@ -101,7 +104,7 @@ Hãy thay `(user)` bằng ID mong muốn và `[reason]` bằng lý do bỏ cấm
 
 Lệnh `/kick` cho phép bạn đuổi một thành viên khỏi máy chủ mà không cấm họ. Người dùng có thể tham gia lại máy chủ nếu có một lời mời hợp lệ.
 
-Dùng lệnh: ```/kick (member) [--silent] [reason]```
+Dùng lệnh: ```/kick (member) [--delete-invites] [--silent] [reason]```
 
 Hãy thay `(member)` bằng lượt nhắc đến hoặc ID mong muốn và `[reason]` bằng lý do của hình phạt.
 
@@ -131,7 +134,7 @@ Hãy thay `(member)` bằng lượt nhắc đến hoặc ID mong muốn và `[re
 
 Lệnh `/jail` cho phép bạn cô lập một thành viên bằng cách gán cho họ một vai trò hạn chế. Jail nhằm đề xuất một lựa chọn thay thế cho cấm: thành viên giữ một quyền truy cập rất hạn chế vào máy chủ thay vì bị loại hoàn toàn.
 
-Dùng lệnh: ```/jail (member) [--silent] [reason]```
+Dùng lệnh: ```/jail (member) [--delete-invites] [--silent] [reason]```
 
 Hãy thay `(member)` bằng lượt nhắc đến hoặc ID mong muốn và `[reason]` bằng lý do của hình phạt.
 
@@ -143,7 +146,7 @@ Hãy thay `(member)` bằng lượt nhắc đến hoặc ID mong muốn và `[re
 
 Lệnh `/tempjail` cho phép bạn đưa tạm thời một thành viên vào jail trong một khoảng thời gian xác định.
 
-Dùng lệnh: ```/tempjail (member) (duration) [--silent] [reason]```
+Dùng lệnh: ```/tempjail (member) (duration) [--delete-invites] [--silent] [reason]```
 
 Hãy thay `(member)` bằng lượt nhắc đến hoặc ID mong muốn, `(duration)` bằng thời lượng ở jail và `[reason]` bằng lý do của hình phạt.
 
@@ -207,7 +210,7 @@ Dùng lệnh: ```/slowmode (delay) [duration] [channel] [reason] [--silent]```
 
 ## 🕵️ Lấy lại một tin nhắn đã xóa {#snipe}
 
-Lệnh `/snipe` hiển thị **các tin nhắn bị xóa trong giờ vừa qua** trong một kênh, từng trang một, từ mới nhất đến cũ nhất.
+Lệnh `/snipe` hiển thị **các tin nhắn bị xóa trong giờ vừa qua** trong một kênh, từng trang một, từ mới nhất đến cũ nhất. Với [Logging Update](./logs.md), `/snipe` và phần snipe của `/modview` hiển thị các tin nhắn trong khoảng thời gian của nhật ký: **30 phút** ở phiên bản miễn phí, **24 giờ** với [Premium](/vi/premium), thay vì một giờ.
 
 Dùng lệnh: ```/snipe [user] [--channel=#channel]```
 
@@ -264,6 +267,8 @@ Theo mặc định, nhật ký kiểm duyệt được gửi vào kênh nhật k
 <Settings start="logs" />
 
 Màn hình “**Nhật ký**” gồm ba kênh: “**Chung**”, “**Kiểm duyệt**” và “**Captcha**”. Một kênh “**Kiểm duyệt**” hoặc “**Captcha**” để trống sẽ chuyển nhật ký của nó về kênh chung. Công tắc “**Nhật ký kiểm duyệt thụ động**” chọn xem RaidProtect có ghi cả những hành động thực hiện mà không qua bot hay không. Kênh, vai trò, thành viên, tin nhắn và thoại có [nhật ký máy chủ](./logs.md) riêng.
+
+Mỗi thiết lập được sửa từ `/settings` cũng để lại dấu vết trong kênh nhật ký “**Chung**”: “@modo đã sửa **Mô-đun › Tùy chọn**: trước → sau.” Được bao gồm, trong số khác, captcha, chống spam, chống raid, ScamLens và các danh sách hình ảnh, Máy chủ khác, HoneyPot, slowmode phòng ngừa, tuổi tối thiểu, hình phạt, tài khoản phụ, bản tóm tắt minh bạch, múi giờ và lưu đệm tin nhắn. Một thiết lập bị RaidProtect tự động tắt được ghi là “tự động”. Không có gì được ghi nếu giá trị không đổi.
 
 ## Câu hỏi thường gặp {#faq}
 

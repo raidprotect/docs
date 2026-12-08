@@ -9,7 +9,7 @@ L'**Automod** de RaidProtect regroupe les filtres qui retirent automatiquement u
 
 Les filtres s'affichent dans l'ordre Fichiers, Images, puis Autres serveurs.
 
-Pour l'ouvrir :
+Pour l'ouvrir :
 
 1. Faites la [commande `/settings`](../setup.md#settings).
 2. Ouvrez l'onglet “**Protection**”.
@@ -41,7 +41,7 @@ Trois comportements se règlent séparément, chacun sur l'un de ces modes :
 | **Message transféré ou lien de salon** | Le message transféré depuis ce serveur, ou contenant un lien vers l'un de ses salons ou de ses événements, est supprimé. |
 | **Tag de serveur affiché** | Le membre est mis en **quarantaine** avec le [rôle Jail](./sanctions.mdx#jail). Elle est levée dès qu'il retire le tag. |
 
-Votre propre serveur passe toujours, par n'importe laquelle de ses invitations, et votre équipe (permissions **Gérer le serveur** ou **Gérer les messages**) n'est jamais visée.
+Votre propre serveur passe toujours, par n'importe laquelle de ses invitations, et votre équipe (permissions **Gérer le serveur** ou **Gérer les messages**) n'est jamais visée. Les invitations et tags des serveurs de RaidProtect passent aussi toujours.
 
 ### Configuration {#servers-config}
 
@@ -52,7 +52,7 @@ Votre propre serveur passe toujours, par n'importe laquelle de ses invitations, 
 
 #### Invitations d'ami et de groupe <span className="badge-premium">Premium</span> {#servers-private}
 
-Une invitation d'ami ou de groupe privé ne mène à aucun serveur. Sous le mode “**Invitation**” (dès qu'il n'est pas sur “**Désactivé**”), le sélecteur “**Invitations d'ami et de groupe**” règle leur sort à part :
+Une invitation d'ami ou de groupe privé ne mène à aucun serveur. En bas de l'écran des [listes](#servers-lists), le sélecteur “**Invitations d'ami et de groupe**” règle leur sort à part, dès que le mode “**Invitation**” n'est pas sur “**Désactivé**” :
 
 - “**Suivre la liste**” *(par défaut)* : elles passent en liste noire, et sont supprimées en liste blanche.
 - “**Toujours autorisées**” : acceptées, quelle que soit la liste.
@@ -70,25 +70,46 @@ Chaque message refusé est supprimé. Dans “**Sanction des messages supprimés
 
 La sanction s'applique au plus une fois par minute et par membre : un membre qui colle plusieurs invitations d'affilée n'est sanctionné qu'une fois.
 
-### Salons ignorés {#servers-ignored}
+Si l'[AutoMod de Discord](./anti-spam.mdx#automod) a déjà bloqué le message, il n'y a rien à supprimer : nous n'appliquons notre sanction que si elle est plus lourde que celle de Discord.
 
-Dans “**Salons et catégories ignorés**”, choisissez jusqu'à 25 salons ou catégories où le filtre laisse tout passer, par exemple votre salon de partenariats. Aucun message de ces salons, de leurs fils ni des salons de ces catégories n'est supprimé ni sanctionné. Les salons d'annonces et les forums peuvent aussi être choisis.
+### Exceptions {#servers-ignored}
 
-Le contrôle du **tag de serveur** affiché reste actif partout : il vise le membre, pas le salon où il écrit.
+L'écran “**Exceptions**” regroupe ce que le filtre laisse toujours passer, 25 au plus pour chaque sélecteur :
 
-:::info Identity Update (3.7.0)
-Dans la bêta, les salons ignorés passent dans un écran “**Exceptions**”, qui ajoute des **rôles ignorés** et des **membres ignorés** (25 au plus chacun). Un message d'un membre ignoré, ou qui porte un rôle ignoré, n'est ni supprimé ni sanctionné. Pratique pour un membre de votre équipe qui poste les invitations de vos partenaires sans avoir la permission Gérer les messages.
-:::
+- “**Salons et catégories ignorés**” : par exemple votre salon de partenariats. Aucun message de ces salons, de leurs fils ni des salons de ces catégories n'est supprimé ni sanctionné. Les salons d'annonces et les forums peuvent aussi être choisis.
+- “**Rôles ignorés**” : aucun message d'un membre qui porte l'un de ces rôles n'est supprimé ni sanctionné.
+- “**Membres ignorés**” : aucun message de ces membres n'est supprimé ni sanctionné. Pratique pour un membre de votre équipe qui poste les invitations de vos partenaires sans avoir la permission Gérer les messages.
+
+Le contrôle du **tag de serveur** affiché reste actif dans les salons ignorés : il vise le membre, pas le salon où il écrit.
 
 ### Listes de serveurs {#servers-lists}
 
-1. Cliquez sur “**Ajouter un serveur**”.
-2. Collez une invitation du serveur encore valide (par ex. `discord.gg/exemple`) : son nom et son identifiant en sont lus. Un identifiant seul n'est plus accepté.
-3. Choisissez la liste : noire ou blanche.
+Les listes ont leur propre écran : dans l'écran du filtre, cliquez sur “**Configurer**” à côté de “**Listes**”. Il réunit, de haut en bas, la liste noire et ses deux interrupteurs, la liste blanche et ses deux interrupteurs, puis les [invitations d'ami et de groupe](#servers-private).
 
-Un serveur déjà présent change simplement de liste. “**Retirer**” enlève un ou plusieurs serveurs des listes.
+Chaque liste a son sélecteur, “**Liste noire**” et “**Liste blanche**”, avec le nombre de serveurs qu'elle contient. Un second sélecteur montre la suite de la liste au-delà de 25 serveurs.
 
-**Limites :** 25 serveurs au total dans les deux listes.
+1. Dans le sélecteur de la liste, choisissez “**Ajouter des serveurs**”.
+2. Collez une ou plusieurs invitations encore valides (par ex. `discord.gg/exemple`), séparées par des virgules, des espaces ou des retours à la ligne : le nom et l'identifiant de chaque serveur en sont lus. Un identifiant seul n'est pas accepté. Une invitation invalide ou expirée est signalée sans bloquer les autres.
+
+Un serveur déjà présent change simplement de liste. Pour retirer des serveurs, sélectionnez-les dans le sélecteur de leur liste.
+
+**Limites :** 25 serveurs par liste, 50 par liste avec le [Premium](/premium). Sans Premium, le second sélecteur est grisé et annonce les 25 places en plus ; un serveur qui repasse en gratuit garde ses entrées.
+
+#### Interrupteurs des listes {#servers-switches}
+
+Quatre interrupteurs complètent les listes sans y occuper de place. Chacun se lit comme une entrée de sa liste : “**Inclure**” l'ajoute, “**Retirer**” l'enlève. Sous la liste noire :
+
+- “**Serveurs 18+**” : refuse les invitations vers un serveur que Discord marque 18+.
+- “**Serveurs de moins de 1 000 membres**” : refuse les invitations vers les petits serveurs.
+
+Sous la liste blanche :
+
+- “**Serveurs vérifiés**” : accepte les invitations vers un serveur vérifié par Discord (marques, éditeurs, créateurs) et les serveurs officiels de Discord, comme Discord Town Hall et Discord Developers.
+- “**Serveurs de plus de 10 000 membres**” : accepte les invitations vers les grands serveurs.
+
+Les interrupteurs de la liste noire ne servent que si “**Invitation**” est en liste noire, et ceux de la liste blanche que s'il est en liste blanche (les serveurs vérifiés valent aussi pour les autres comportements réglés en liste blanche). Un interrupteur sans effet le signale sous son nom. Les messages transférés, liens de salon et tags ne portent que l'identifiant du serveur : les seuils de membres et le 18+ ne les concernent pas. Votre serveur et ceux de RaidProtect passent toujours.
+
+Avec le [Premium](/premium), les deux seuils de membres se personnalisent : le bouton “**Configurer**” remplace “**Inclure**” et ouvre une fenêtre où vous cochez l'interrupteur et saisissez le nombre de membres (jusqu'à 1 000 000). Laissé vide, le seuil reprend sa valeur par défaut, 1 000 pour les petits serveurs et 10 000 pour les grands.
 
 :::tip
 Pour n'autoriser que les invitations de vos partenaires, réglez “**Invitation**” sur “**Liste blanche**” et ajoutez vos partenaires à la liste blanche. Une liste blanche vide refuse toutes les invitations vers d'autres serveurs.
