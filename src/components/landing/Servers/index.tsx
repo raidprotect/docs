@@ -29,6 +29,14 @@ export const SERVERS_FR: Server[] = [
     badge: 'verified',
   },
   {
+    name: 'McLaren',
+    icon: '/img/landing/iconMcLaren.webp',
+    alt: 'McLaren Discord server icon',
+    href: 'https://discord.com/invite/mclaren',
+    members: 118500,
+    badge: 'verified',
+  },
+  {
     name: 'Whiteout Survival',
     icon: '/img/landing/iconWhiteoutSurvival.webp',
     alt: 'Whiteout Survival Discord server icon',
@@ -150,6 +158,14 @@ export const SERVERS_INTL: Server[] = [
     href: 'https://discord.com/invite/seal',
     members: 9000,
     badge: 'partner',
+  },
+  {
+    name: 'McLaren',
+    icon: '/img/landing/iconMcLaren.webp',
+    alt: 'McLaren Discord server icon',
+    href: 'https://discord.com/invite/mclaren',
+    members: 118500,
+    badge: 'verified',
   },
   {
     name: 'Whiteout Survival',
