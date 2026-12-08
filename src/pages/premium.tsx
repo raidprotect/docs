@@ -780,9 +780,14 @@ export default function PremiumPage(): React.ReactNode {
         { type: 'feature', label: translate({ id: 'premium.compare.row.kickMode', message: 'Mode expulsion + DM (Fermeture des Jointures & Mode raid)' }), values: [no, yes, yes], small: true },
         { type: 'feature', label: translate({ id: 'premium.compare.row.preventiveSlowmode', message: 'Slowmode préventif (jusqu\'à 6 salons)' }), values: [no, yes, yes] },
         { type: 'feature', label: translate({ id: 'premium.compare.row.disconVoice', message: 'Salon vocal de statut du DISCON' }), values: [no, yes, yes] },
+        { type: 'feature', label: translate({ id: 'premium.compare.row.autoDeleteInvites', message: 'Suppression automatique des invitations d\'un membre sanctionné' }), values: [no, yes, yes] },
+        { type: 'feature', label: translate({ id: 'premium.compare.row.inviteAutoLimit', message: 'Limite automatique des invitations (999, 990 ou 950)' }), values: [no, yes, yes] },
 
         { type: 'category', label: translate({ id: 'premium.compare.cat.automod', message: 'Automod' }) },
         { type: 'feature', label: translate({ id: 'premium.compare.row.imageCatalog', message: 'Catalogue personnalisé d\'images ScamLens (listes)' }), values: [no, '2', custom] },
+        { type: 'feature', label: translate({ id: 'premium.compare.row.imageListSanction', message: 'Sanction propre à chaque liste d\'images ScamLens' }), values: [no, yes, yes] },
+        { type: 'feature', label: translate({ id: 'premium.compare.row.serverLists', message: 'Serveurs par liste (filtre Autres serveurs)' }), values: ['25', '50', custom] },
+        { type: 'feature', label: translate({ id: 'premium.compare.row.serverListThresholds', message: 'Seuils de membres des listes de serveurs personnalisés' }), values: [no, yes, yes] },
         { type: 'feature', label: translate({ id: 'premium.compare.row.fileRules', message: 'Règles d\'extensions de fichiers par salon' }), values: ['1', '20', custom] },
         { type: 'feature', label: translate({ id: 'premium.compare.row.fileCategories', message: 'Règles d\'extensions par catégorie' }), values: [no, yes, yes] },
         { type: 'feature', label: translate({ id: 'premium.compare.row.privateInvites', message: 'Invitations d\'ami et de groupe réglées à part' }), values: [no, yes, yes] },
@@ -792,6 +797,8 @@ export default function PremiumPage(): React.ReactNode {
         { type: 'feature', label: translate({ id: 'premium.compare.row.botRoles', message: 'Rôles des bots' }), values: ['1', '15', custom] },
         { type: 'feature', label: translate({ id: 'premium.compare.row.welcomeButtons', message: 'Boutons du message de bienvenue' }), values: ['2', '4', custom] },
         { type: 'feature', label: translate({ id: 'premium.compare.row.welcomeColor', message: 'Couleur du message de bienvenue' }), values: [no, yes, yes] },
+        { type: 'feature', label: translate({ id: 'premium.compare.row.welcomeTexts', message: 'Textes de bienvenue tirés au hasard' }), values: ['2', '4', custom] },
+        { type: 'feature', label: translate({ id: 'premium.compare.row.welcomeCardColor', message: 'Fond de la carte de bienvenue à votre couleur' }), values: [no, yes, yes] },
         { type: 'feature', label: translate({ id: 'premium.compare.row.captchaIcon', message: 'Captcha à l\'image de votre serveur' }), values: [no, yes, yes] },
 
         { type: 'category', label: translate({ id: 'premium.compare.cat.reports', message: 'Signalements' }) },
