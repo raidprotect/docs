@@ -53,6 +53,15 @@ export function moderationPart({ s, flip }: Ctx): Part {
             "Un membre que l'AutoMod de Discord met en quarantaine (pseudo, tag de serveur) est mis en quarantaine avec le rôle de jail, et en sort quand Discord la lève. Seules les nouvelles quarantaines comptent."
           )
         ),
+        setting(
+          "iconSanctionsBAN",
+          t("sanctions.cleanup", "Nettoyage du membre sanctionné"),
+          [
+            `${t("sanctions.cleanupMessages", "Messages supprimés au bannissement")} : ${t("sanctions.banDeleteNone", "Aucune suppression")}`,
+            `${t("sanctions.cleanupInvites", "Invitations supprimées")} : ${t("sanctions.cleanupInvitesValue", "Bannissement, Expulsion")}`,
+          ],
+          edit("modal:sanctionsCleanup")
+        ),
         setting("iconSanctionsMUTE", "Mute", RO("Muet"), btn({ label: t("edit", "Modifier"), emoji: "iconRoleWhite", id: "mute" })),
         sep(),
         setting("iconLogs", "Logs", CH("mod-logs"), btn({ label: t("edit", "Modifier"), emoji: "iconLogsWhite", id: "logsMod" })),
@@ -393,6 +402,40 @@ export function moderationPart({ s, flip }: Ctx): Part {
   ];
 
   const modals: Record<string, () => ModalData> = {
+    sanctionsCleanup: () => ({
+      title: t("sanctions.cleanup", "Nettoyage du membre sanctionné"),
+      items: [
+        {
+          type: "text",
+          content: `### ${i("iconSanctionsBAN")} ${t("cleanup.banDelete", "Suppression des messages au bannissement")}\n${t(
+            "cleanup.banDeleteHint",
+            "Appliquée à tout bannissement d'un modérateur sans durée précisée : `/ban`, `?ban`, `/tempban`, clic droit, `/modview`, signalements, et comptes liés. Les sanctions automatiques gardent la leur."
+          )}`,
+        },
+        selectField(t("sanctions.cleanupMessages", "Messages supprimés au bannissement"), [
+          { label: t("sanctions.banDeleteNone", "Aucune suppression"), default: true },
+          { label: t("oneHour", "1 heure") },
+          { label: t("cleanup.6h", "6 heures") },
+          { label: t("cleanup.12h", "12 heures") },
+          { label: t("oneDay", "1 jour") },
+          { label: t("cleanup.3d", "3 jours") },
+          { label: t("cleanup.7d", "7 jours") },
+        ]),
+        {
+          type: "text",
+          content: `### ${i("iconInvite")} ${t("cleanup.invites", "Suppression des invitations du membre sanctionné")}\n${t(
+            "cleanup.invitesHint",
+            "Après chaque sanction cochée, une fois la sanction appliquée, RaidProtect supprime les invitations créées par le membre. Un ban ou une expulsion faits depuis Discord comptent aussi. L'option `delete-invites` des commandes et la case de la fenêtre Sanctionner (clic droit sur un membre) passent avant ce réglage."
+          )}`,
+        },
+        checkField(t("sanctions.cleanupInvites", "Invitations supprimées"), [
+          { label: "Bannissement", checked: true },
+          { label: "Softban" },
+          { label: "Expulsion", checked: true },
+          { label: "Emprisonnement" },
+        ]),
+      ],
+    }),
     sanctionsPrivacy: () => ({
       title: t("sanctions.privacy", "Confidentialité des Sanctions"),
       items: [

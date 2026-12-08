@@ -103,21 +103,78 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
     screen({
       tab: "protection",
       icon: "iconAntispam",
-      title: t("antispam.title", "Configuration de l'Anti-spam"),
-      desc: t("antispam.desc", "Configurez le système anti-spam pour protéger votre serveur Discord contre les actions malveillantes d'utilisateurs."),
-      accessory: toggle(s.antispam, "toggle:antispam"),
+      title: "Anti-spam",
+      desc: t("antispam.hubDesc", "Empêche un membre de spammer le serveur. Chaque antispam a son propre réglage ; ce qui est ignoré vaut pour tous."),
       crumbs: [{ label: "Anti-spam" }],
       docs: "features/anti-spam",
       body: [
-        section(`### ${i("iconSanctions")} Sanctions`, btn({ label: t("antispam.details", "Voir les détails"), emoji: "iconSanctionsWhite", id: "antispamSanctions" })),
-        select(t("antispam.presetPh", "Choisir un préréglage"), PRESETS()),
+        setting(
+          "iconSpam",
+          t("antispam.messages", "Messages"),
+          s.antispam ? t("enabled", "Activé") : t("disabled", "Désactivé"),
+          configure("antispamMessages"),
+          t("antispam.messagesHint", "Flood, doublons, liens, mentions et selfbots dans les salons.")
+        ),
+        setting(
+          "iconAntiraid",
+          t("antispam.arrivals", "Arrivées"),
+          s.antiraid ? t("antiraid.value", "10 membres / 10 secondes") : t("disabled", "Désactivé"),
+          btn({ label: t("antispam.openRaid", "Ouvrir l'Auto RaidMode"), emoji: "iconAntiraidWhite", id: "antiraid" }),
+          t("antispam.arrivalsHint", "Les arrivées en masse sont gérées par l'Auto RaidMode.")
+        ),
         sep(),
+        heading("iconHide", t("antispam.ignored", "Ignorer"), t("antispam.ignoredHint", "Ces salons, rôles et membres ne déclenchent aucun antispam de ce menu.")),
         heading("iconChannelText", t("antispam.channels", "Salon(s) ignoré(s)")),
         channelSelect(t("antispam.channelsPh", "Salon(s) à ignorer (écrire pour chercher)"), [CH("médias")]),
+        setting(
+          "iconChannelText",
+          t("antispam.spamChannels", "Ignorer les salons « spam »"),
+          null,
+          toggle(true),
+          t("antispam.spamChannelsHint", "Un salon dont le nom contient « spam » est ignoré par l'anti-spam.")
+        ),
         heading("iconRole", t("antispam.roles", "Rôle(s) ignoré(s)")),
         roleSelect(t("antispam.rolesPh", "Rôle(s) à ignorer (écrire pour chercher)"), [RO("Modérateurs")]),
         heading("iconMembers", t("antispam.members", "Membre(s) ignoré(s)")),
         userSelect(t("antispam.membersPh", "Membre(s) à ignorer (écrire pour chercher)")),
+        text(`-# ${t("antispam.listsOnly", "Attention : seuls les rôles et membres choisis sont exemptés, plus personne ne l'est selon ses permissions.")}`),
+      ],
+    });
+
+  const antispamMessages = (): Component[] =>
+    screen({
+      tab: "protection",
+      icon: "iconAntispam",
+      title: t("antispam.messagesTitle", "Anti-spam des messages"),
+      desc: t(
+        "antispam.messagesDesc",
+        "Repère le spam (flood, doublons, liens, mentions, selfbots…) et sanctionne son auteur. Chaque type de spam a sa propre sanction."
+      ),
+      accessory: toggle(s.antispam, "toggle:antispam"),
+      crumbs: [{ label: "Anti-spam", id: "antispam" }, { label: t("antispam.messages", "Messages") }],
+      docs: "features/anti-spam",
+      body: [
+        section(`### ${i("iconSanctions")} Sanctions`, btn({ label: t("antispam.details", "Voir les détails"), emoji: "iconSanctionsWhite", id: "antispamSanctions" })),
+        select(t("antispam.presetPh", "Choisir un préréglage"), PRESETS()),
+        heading(
+          "iconTime",
+          t("antispam.duration", "Durée par défaut"),
+          t("antispam.durationHint2", "Durée des sanctions qui en ont une (mute, timeout, jail), quand le déclencheur n'a pas la sienne.")
+        ),
+        select(t("durationPh", "Sélectionner une durée"), [
+          { label: t("permanent", "Permanent"), emoji: "iconTime" },
+          { label: "5 minutes", emoji: "iconTime" },
+          { label: t("oneHour", "1 heure"), emoji: "iconTime", default: true },
+          { label: t("oneDay", "1 jour"), emoji: "iconTime" },
+          custom(),
+        ]),
+        setting(
+          "iconChannelText",
+          t("antispam.publicMsg", "Message public de sanction"),
+          t("enabled", "Activé"),
+          btn({ label: t("disable", "Désactiver"), emoji: "iconPremium" }),
+          t("antispam.publicMsgHint", "Envoie un message dans le salon pour annoncer la sanction (ex. « membre a été mute »). Désactivable en premium.")
+        ),
         sep(),
         setting(
           "iconLoader",
@@ -142,7 +199,7 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
         "Vous pouvez personnaliser les sanctions appliquées selon le type de spam détecté. Cela permet une réponse adaptée à la gravité de l'infraction."
       ),
       accessory: reset(),
-      crumbs: [{ label: "Anti-spam", id: "antispam" }, { label: "Sanctions" }],
+      crumbs: [{ label: "Anti-spam", id: "antispam" }, { label: t("antispam.messages", "Messages"), id: "antispamMessages" }, { label: "Sanctions" }],
       docs: "features/anti-spam#triggers",
       body: [
         section(`### ${i("iconSanctions")} Sanctions`, btn({ label: t("antispam.advanced", "Mode avancé"), emoji: s.antispamAdvanced ? "iconToggleEnable" : "iconToggleDisable", id: "toggle:antispamAdvanced" })),
@@ -182,26 +239,6 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
                 t("family.multiHint", "Remplace la sanction du déclencheur quand le spam touche plusieurs salons, uniquement si elle est plus sévère.")
               ),
             ]),
-        sep(),
-        heading(
-          "iconTime",
-          t("antispam.duration", "Durée par défaut"),
-          t("antispam.durationHint", "Durée appliquée aux déclencheurs sans durée propre, pour les sanctions qui en supportent une (mute, timeout, jail). Ignorée pour les autres sanctions.")
-        ),
-        select(t("durationPh", "Sélectionner une durée"), [
-          { label: t("permanent", "Permanent"), emoji: "iconTime" },
-          { label: "5 minutes", emoji: "iconTime" },
-          { label: t("oneHour", "1 heure"), emoji: "iconTime", default: true },
-          { label: t("oneDay", "1 jour"), emoji: "iconTime" },
-          custom(),
-        ]),
-        setting(
-          "iconChannelText",
-          t("antispam.publicMsg", "Message public de sanction"),
-          t("enabled", "Activé"),
-          btn({ label: t("disable", "Désactiver"), emoji: "iconPremium" }),
-          t("antispam.publicMsgHint", "Envoie un message dans le salon pour annoncer la sanction (ex. « membre a été mute »). Désactivable en premium.")
-        ),
       ],
     });
 
@@ -683,6 +720,7 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       discon: discon(),
       disconCommand: discon(true),
       antispam,
+      antispamMessages,
       antispamSanctions,
       automod,
       imageFilter,

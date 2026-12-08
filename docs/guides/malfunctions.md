@@ -37,11 +37,11 @@ Pour vous avertir des actions qu'il prend, RaidProtect a besoin d'un salon de lo
 
 L'[anti-spam](../features/anti-spam.mdx) est l'une des fonctionnalités principales de RaidProtect, et cela peut être embêtant s’il ne fonctionne pas. Mais rassurez-vous, la plupart du temps, il ne s'agit de rien de grave. 😇 
 
-- **Si l'anti-spam demande d'arrêter le spam**, mais ne sanctionne pas, cela est sûrement dû à un manque de permissions. Rappelez-vous, le bot doit avoir la permission Administrateur et doit être au niveau de celui des administrateurs dans l'ordre des rôles.
+- **Si l'anti-spam demande d'arrêter le spam**, mais ne sanctionne pas, cela est sûrement dû à un manque de permissions. Rappelez-vous, le bot doit avoir la permission Administrateur et doit être au niveau de celui des administrateurs dans l'ordre des rôles. L'écran [“**Hiérarchie**”](../setup.md#hierarchy) de `/settings` liste les rôles placés au-dessus de lui.
 
 - **Vérifiez la configuration de l'anti-spam.** C'est bête comme tout, mais certains oublient qu'ils ont ignoré un salon. Un salon dont le nom contient « spam » est aussi toujours ignoré.
 
-- **Lancez une simulation.** Dans l'écran de l'anti-spam, le bouton “**Simuler**” vous dit, pour un membre, un salon et un type de spam donnés, si l'anti-spam se déclencherait et sinon pourquoi (module coupé, salon ou rôle ignoré, membre au-dessus du bot…). La [commande `/feedback`](../features/utilities.mdx#feedback) propose aussi ce diagnostic quand vous signalez un bug d'anti-spam.
+- **Lancez une simulation.** Dans l'écran “**Messages**” de l'anti-spam, le bouton “**Simuler**” vous dit, pour un membre, un salon et un type de spam donnés, si l'anti-spam se déclencherait et sinon pourquoi (module coupé, salon ou rôle ignoré, membre au-dessus du bot…). La [commande `/feedback`](../features/utilities.mdx#feedback) propose aussi ce diagnostic quand vous signalez un bug d'anti-spam.
 
 - **Vérifiez les permissions du spammeur.** Les membres du staff (Administrateur, Gérer le serveur, Gérer les messages) sont ignorés tant que vous n'avez ignoré aucun rôle ni membre vous-même. Si vous testez l'anti-spam sur votre propre serveur, il risque donc de ne pas vous détecter.
 

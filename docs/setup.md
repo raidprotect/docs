@@ -70,7 +70,7 @@ La commande `/settings` ouvre le tableau de bord de RaidProtect. Elle est réser
 
 Les réglages sont rangés en cinq onglets :
 
-- **Général** : [langue](./language.md), [commandes par messages](./guides/prefix.md), [permissions](./guides/prefix.md#permissions) et fuseau horaire du serveur.
+- **Général** : [langue](./language.md), [commandes par messages](./guides/prefix.md), [permissions](./guides/prefix.md#permissions), fuseau horaire du serveur et [hiérarchie des rôles](#hierarchy).
 - **Arrivées** : [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [âge minimum du compte](./features/onboarding.md#minage), [rôles automatiques](./features/onboarding.md#autorole) et [message de bienvenue](./features/onboarding.md#welcome-message).
 - **Protection** : [DISCON](./features/discon.md), [anti-spam](./features/anti-spam.mdx), [Automod](./features/automod.md) ([filtre d'images](./features/scam-images.md), [autres serveurs](./features/automod.md#servers) et [extensions de fichiers](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [slowmode préventif](./features/slowmode.md), [Authentification Manager](./features/authentication-manager.mdx) et [fermeture des MP](./features/dm-lock.mdx).
 - **Modération** : [sanctions](./features/sanctions.mdx), [doubles comptes](./features/alt-accounts.md)\*, logs, [signalements](./features/reports.md) et [transparence](./features/transparency.md).
@@ -101,6 +101,27 @@ Le fuseau horaire sert à tout ce que RaidProtect publie à heure fixe, comme le
 3. Choisissez votre décalage UTC, ou saisissez un identifiant de fuseau comme `Europe/Paris` pour que l'heure d'été soit gérée automatiquement.
 
 Sans réglage, le serveur est en UTC.
+
+### 🪜 Hiérarchie des rôles {#hierarchy}
+
+Discord ne laisse un bot gérer que les rôles placés sous son plus haut rôle. Un rôle au-dessus de RaidProtect, il ne peut ni le donner, ni le retirer, ni sanctionner un membre qui le porte. L'écran “**Hiérarchie**” fait le point :
+
+1. Faites la commande `/settings`.
+2. Dans l'onglet “**Général**”, cliquez sur “**Vérifier**” à côté de “**Hiérarchie**”.
+
+<Settings start="hierarchy" />
+
+L'écran donne la place du plus haut rôle de RaidProtect, puis :
+
+- **Réglages qui ne peuvent pas fonctionner** : les rôles au-dessus de RaidProtect qu'il doit pourtant donner ou retirer, comme le rôle de jail ou un rôle automatique, avec le réglage qui s'en sert.
+- **Rôles au-dessus de RaidProtect** : chacun avec son nombre de membres. RaidProtect ne peut pas sanctionner ces membres.
+- **Rôles gérés par une intégration** : ceux d'un bot, des boosts ou d'un abonnement. Personne ne les donne à la main ; au-dessus de RaidProtect, ils l'empêchent seulement de sanctionner les membres qui les portent.
+
+Pour corriger, ouvrez Paramètres du serveur > Rôles, faites glisser le rôle de RaidProtect au-dessus des rôles qu'il doit gérer, puis cliquez sur “**Revérifier**”. “**Comment remonter RaidProtect**” rappelle ces étapes.
+
+:::info
+Vous ne pouvez déplacer un rôle qu'en dessous de votre propre plus haut rôle, sauf si vous êtes propriétaire du serveur.
+:::
 
 ### 🔄 Réinitialiser un paramètre {#reset}
 

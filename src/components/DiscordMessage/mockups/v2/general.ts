@@ -1,6 +1,7 @@
 import type { ModalData, ModalItem } from "../../Modal";
-import { t, i, opts, type Opt } from "./kit";
-import type { Part } from "./state";
+import type { Component } from "../../types";
+import { t, i, opts, btn, text, sep, row, screen, COLORS, type Opt } from "./kit";
+import { RO, type Part } from "./state";
 
 /* Onglet Général : chaque réglage s'édite dans une modale. */
 
@@ -137,9 +138,44 @@ export const timezoneModal = (): ModalData => ({
   ],
 });
 
+/* Écran Hiérarchie : le rôle de jail au-dessus de RaidProtect casse un réglage. */
+const hierarchy = (): Component[] =>
+  screen({
+    tab: "general",
+    icon: "iconRole",
+    title: t("hierarchy.title", "La hiérarchie vue par RaidProtect"),
+    crumbs: [{ label: t("hierarchy.name", "Hiérarchie") }],
+    docs: false,
+    notices: [
+      {
+        content: `${i("iconAlert")} ${t("hierarchy.broken", "**Réglages qui ne peuvent pas fonctionner**\nCes rôles sont au-dessus de RaidProtect, qui doit pourtant les donner ou les retirer :")}\n> ${RO("Emprisonné")} · ${t("hierarchy.brokenJail", "rôle de jail")}`,
+      },
+    ],
+    body: [
+      text(
+        `${t("hierarchy.description", "Discord ne laisse un bot gérer que les rôles placés sous son plus haut rôle.")}\n\n${t("hierarchy.positionPrefix", "Plus haut rôle de RaidProtect :")} ${RO("RaidProtect")}, **${t("hierarchy.rank", "4e")}** ${t("hierarchy.rankOf", "sur")} 18.`
+      ),
+      sep(),
+      text(
+        `### ${t("hierarchy.aboveTitle", "2 rôles au-dessus de RaidProtect")}\n-# ${t("hierarchy.aboveHint", "RaidProtect ne peut ni les donner ni les retirer, ni sanctionner un membre qui en porte un.")}\n> ${RO("Fondateur")} · ${t("hierarchy.members2", "2 membres")}\n> ${RO("Emprisonné")} · ${t("hierarchy.members1", "1 membre")}`
+      ),
+      sep(),
+      text(
+        `### ${t("hierarchy.managedTitle", "1 rôle géré par une intégration")}\n-# ${t("hierarchy.managedHint", "Ces rôles appartiennent à un bot, aux boosts ou à un abonnement : personne ne les donne à la main. Placés au-dessus de RaidProtect, ils l'empêchent seulement de sanctionner les membres qui les portent.")}\n> ${RO("Server Booster")} · ${t("hierarchy.members14", "14 membres")}`
+      ),
+    ],
+    rows: [
+      row(
+        btn({ label: t("hierarchy.help", "Comment remonter RaidProtect"), emoji: "iconRoleWhite" }),
+        btn({ label: t("hierarchy.recheck", "Revérifier"), style: 1, emoji: "iconRefreshWhite", id: "hierarchy" })
+      ),
+    ],
+    accent: COLORS.default,
+  });
+
 export function generalPart(): Part {
   return {
-    screens: {},
+    screens: { hierarchy },
     modals: { lang: langModal, prefix: prefixModal, permissions: permissionsModal, timezone: timezoneModal },
   };
 }
