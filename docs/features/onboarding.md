@@ -154,7 +154,7 @@ Le compte reçoit un message privé avec la date à laquelle il aura accès au s
 
 :::info
 - “**Quarantaine jusqu'à l'âge requis**” demande un Rôle de Jail, configuré dans l'onglet “**Modération**” > “**Sanctions**”. Sans lui, RaidProtect vous propose de le configurer ou de vous replier sur “**Bannir jusqu'à l'âge requis**” : le compte sort du serveur et son bannissement est levé automatiquement à la bonne date.
-- “**Retenir à l'entrée**” demande un captcha actif en mode **Panneau (Interactif)**.
+- “**Retenir à l'entrée**” demande un [captcha](./captcha.md) actif.
 :::
 
 ### 🎫 Bypass de l'âge minimum {#bypass-minage}

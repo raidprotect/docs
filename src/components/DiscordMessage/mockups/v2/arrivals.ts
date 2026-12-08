@@ -48,7 +48,7 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
           { label: t("antiraid.inviteLock", "Bloquer les invitations"), description: t("antiraid.inviteLockDesc", "Discord ferme les invitations du serveur, personne de nouveau n'entre"), emoji: "iconInvite", default: true },
           { label: t("antiraid.kick", "Expulser les arrivants"), description: t("antiraid.kickDesc", "Chaque arrivant est expulsé avec une invitation pour revenir après"), emoji: "iconPremium" },
           { label: t("antiraid.captcha", "Envoyer au captcha"), description: t("antiraid.captchaDesc", "Les arrivants passent le captcha au lieu d'être expulsés"), emoji: "iconCaptcha" },
-          { label: t("antiraid.frozen", "Captcha gelé pendant le raid"), description: t("antiraid.frozenDesc", "Les arrivants attendent derrière le captcha et le passent après la vague (mode panneau)"), emoji: "iconLocking" },
+          { label: t("antiraid.frozen", "Captcha gelé pendant le raid"), description: t("antiraid.frozenDesc2", "Les arrivants attendent derrière le captcha et le passent après la vague"), emoji: "iconLocking" },
         ]),
         sep(),
         setting("iconDmlock", t("antiraid.closedm", "Fermer les MP"), s.antiraidCloseDm ? t("enabled", "Activé") : t("disabled", "Désactivé"), toggle(s.antiraidCloseDm, "toggle:antiraidCloseDm")),
@@ -62,13 +62,13 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
       title: t("captcha.title", "Configuration du Captcha"),
       desc: t("captcha.desc", "Configurez le Captcha pour empêcher les selfbots d'accéder à votre serveur Discord et bloquer les raids."),
       crumbs: [{ label: "Captcha" }],
+      accessory: btn({ label: t("captcha.test", "Tester le captcha"), emoji: "iconActivityWhite" }),
       docs: "features/captcha",
       body: [
-        heading("iconView", t("captcha.display", "Mode d'affichage")),
-        select(t("captcha.displayPh", "Sélectionner un mode"), [
+        heading("iconView", t("captcha.state", "État")),
+        select(t("captcha.statePh", "Choisir l'état du captcha"), [
           { label: t("disabled", "Désactivé"), description: t("captcha.offDesc", "Aucune vérification, les arrivants accèdent directement au serveur"), emoji: "iconDisable" },
-          { label: t("captcha.classic", "Challenge (Classique)"), description: t("captcha.classicDesc", "Une image est postée dans le salon à l'arrivée, le code se tape en message"), emoji: "iconView" },
-          { label: t("captcha.panel", "Panneau (Interactif)"), description: t("captcha.panelDesc", "Un panneau permanent : le captcha s'ouvre en privé et le code se saisit dans une fenêtre"), emoji: "iconDisplay", default: true },
+          { label: t("captcha.on", "Activé"), description: t("captcha.onDesc", "Un bouton permanent dans le salon ouvre un puzzle à résoudre dans une Activity Discord"), emoji: "iconDisplay", default: true },
           { label: t("delete", "Supprimer"), description: t("captcha.deleteDesc", "Efface la configuration et le rôle de vérification, après confirmation"), emoji: "iconTrash" },
         ]),
         heading("iconAntiraid", t("captcha.trigger", "Déclenchement")),
@@ -91,25 +91,24 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
           ],
           edit("modal:captchaDifficulty")
         ),
-        setting(
-          "iconActivity",
-          t("captcha.testMode", "Mode test"),
-          s.captchaTestMode
-            ? t("captcha.testModeOn", "Activé : votre équipe déjà vérifiée peut relancer le captcha")
-            : t("disabled", "Désactivé"),
-          toggle(s.captchaTestMode, "toggle:captchaTestMode"),
-          t(
-            "captcha.testModeHint",
-            "Un membre de l'équipe (Gérer le serveur) déjà vérifié clique sur « Vérifier » pour refaire le captcha. Les essais et le temps de résolution s'appliquent comme pour un arrivant : le log dit ce qui aurait été fait, rien n'est appliqué."
-          )
-        ),
         heading("iconTime", t("captcha.timeout", "Délai avant expulsion")),
         select(t("captcha.timeoutPh", "Selectionner un délai"), [
-          { label: t("disabled", "Désactivé"), emoji: "iconDisable" },
-          { label: "5 minutes", emoji: "iconTime", default: true },
+          { label: t("disabled", "Désactivé"), emoji: "iconDisable", default: true },
+          { label: "5 minutes", emoji: "iconTime" },
           { label: "15 minutes", emoji: "iconTime" },
           { label: "30 minutes", emoji: "iconTime" },
           custom(),
+        ]),
+        text(`-# ${t("captcha.timeoutOffHint", "Les comptes non vérifiés restent sur le serveur et peuvent écrire en MP aux membres. Mettez un délai, ou fermez les MP avec /dmlock.")}`),
+        heading(
+          "iconView",
+          t("captcha.consent", "Consentement de l'Activity"),
+          t("captcha.consentHint", "L'étape d'information sur les données, affichée avant le puzzle. Sans pays connu, le membre est traité comme un membre de l'Espace économique européen (EEE).")
+        ),
+        select(t("captcha.consentPh", "Choisir qui voit le consentement"), [
+          { label: t("disabled", "Désactivé"), description: t("captcha.consentOffDesc", "L'étape n'est affichée à personne"), emoji: "iconDisable" },
+          { label: t("captcha.consentEea", "Membres de l'EEE"), description: t("captcha.consentEeaDesc", "Affichée aux membres de l'EEE et de pays inconnus"), emoji: "iconView", default: true },
+          { label: t("captcha.consentAll", "Tout le monde"), description: t("captcha.consentAllDesc", "Affichée à tous les membres, quel que soit leur pays"), emoji: "iconView" },
         ]),
         sep(),
         setting("iconLogs", "Logs", CH("raidprotect-logs"), btn({ label: t("edit", "Modifier"), emoji: "iconLogsWhite", id: "logs" })),
@@ -296,7 +295,6 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
       "toggle:antiraidCloseDm": flip("antiraidCloseDm"),
       "toggle:welcome": flip("welcome"),
       "toggle:welcomeMention": flip("welcomeMention"),
-      "toggle:captchaTestMode": flip("captchaTestMode"),
     },
   };
 }

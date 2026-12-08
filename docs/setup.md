@@ -42,7 +42,7 @@ La commande `/setup` est réservée aux administrateurs. Elle installe en une fo
 
 - crée le salon `#raidprotect-logs` s'il n'existe pas, visible des administrateurs et de la personne qui a ajouté le bot ;
 - retire à `@everyone` les permissions dangereuses (Administrateur, Bannir, Expulser, Gérer le serveur, les salons, les rôles, les messages, les webhooks et les fils, Mentionner @everyone, Exclure temporairement) ;
-- active chaque module choisi avec ses valeurs par défaut : préfixe `?`, Auto RaidMode à 10 membres en 10 secondes, captcha en mode Panneau avec le salon `#vérification` et le rôle `@Non vérifié`, âge minimum de 6 heures, anti-spam et signalements activés, rôle `@Tag`, fermeture des MP, salon piège du [HoneyPot](./features/honeypot.md).
+- active chaque module choisi avec ses valeurs par défaut : préfixe `?`, Auto RaidMode à 10 membres en 10 secondes, captcha avec le salon `#vérification` et le rôle `@Non vérifié`, âge minimum de 6 heures, anti-spam et signalements activés, rôle `@Tag`, fermeture des MP, salon piège du [HoneyPot](./features/honeypot.md).
 
 :::tip Désactiver un module
 Décocher un module dans `/setup` ne le désactive pas. Pour couper une fonctionnalité, passez par [`/settings`](#settings).
@@ -76,11 +76,11 @@ Les réglages sont rangés en cinq onglets :
 - **Modération** : [sanctions](./features/sanctions.mdx), [doubles comptes](./features/alt-accounts.md)\*, logs, [signalements](./features/reports.md) et [transparence](./features/transparency.md).
 - **Utilitaires** : [rôle de tag](./features/tag-role.md), [verrouillage de salon](./features/channel-lock.md), [rôle en service](./features/moderation.mdx#onduty) et mise en cache des messages.
 
-\* Nouveauté de la version 3.7.0 (Identity Update), déjà disponible en bêta.
+\* Fait partie de l'Identity Update, en expérimentation et déjà disponible en bêta.
 
 Chaque ligne affiche la valeur actuelle du réglage et un bouton : “**Configurer**” ouvre un écran dédié, “**Modifier**” ouvre une fenêtre de saisie. Tout changement s'applique immédiatement.
 
-`/settings` s'ouvre même si RaidProtect n'a pas les permissions **Gérer les salons** ou **Gérer les rôles**. Chaque action qui en a besoin (“**En créer un pour moi**”, activer le captcha ou choisir son salon, mode d'affichage du captcha, salon du HoneyPot, du jail, des signalements) refuse alors en nommant les permissions manquantes. Sur l'écran du captcha, le sélecteur de salon et les boutons “**Créer**” et “**Activer**” sont grisés tant que RaidProtect n'a pas **Expulser des membres** et **Gérer les rôles**.
+`/settings` s'ouvre même si RaidProtect n'a pas les permissions **Gérer les salons** ou **Gérer les rôles**. Chaque action qui en a besoin (“**En créer un pour moi**”, activer le captcha ou choisir son salon, salon du HoneyPot, du jail, des signalements) refuse alors en nommant les permissions manquantes. Sur l'écran du captcha, le sélecteur de salon et les boutons “**Créer**” et “**Activer**” sont grisés tant que RaidProtect n'a pas **Expulser des membres** et **Gérer les rôles**.
 
 Après une mise à jour, une pastille **Nouveau** signale pendant deux semaines les réglages qui viennent d'arriver, ainsi que leur onglet tant que vous ne l'avez pas ouvert.
 

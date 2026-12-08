@@ -6,7 +6,7 @@ description: "Les logs de RaidProtect suivent tout ce qui se passe sur votre ser
 Les **logs du serveur** gardent une trace de ce qui se passe sur votre serveur : qui a créé un salon, changé un rôle, supprimé un message ou déconnecté un membre d'un vocal. Chaque log commence par son auteur (« @modo a créé le salon #général. ») et montre l'avant et l'après d'une modification.
 
 :::info Expérimentation : Logging Update
-Les logs du serveur font partie de la **Logging Update**, prévue pour la version 3.8.0. En attendant sa sortie, elles sont en expérimentation, en bêta publique pour les serveurs [Premium](/premium).
+Les logs du serveur font partie de la **Logging Update**. En attendant sa sortie, elles sont en expérimentation, en bêta publique pour les serveurs [Premium](/premium).
 :::
 
 ## ⚙️ Configurer les logs {#config}

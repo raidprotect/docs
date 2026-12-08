@@ -91,7 +91,7 @@ La durée par défaut est de 5 minutes.
 | “**Bloquer les invitations**” (par défaut) | Discord ferme les invitations du serveur, personne de nouveau n'entre. | Gratuit, communauté requise |
 | “**Expulser les arrivants**” | Chaque arrivant est expulsé et reçoit un message privé l'invitant à revenir une fois le mode raid désactivé. | [Premium](/premium) |
 | “**Envoyer au captcha**” | Les arrivants passent le captcha au lieu d'être expulsés. | Gratuit, captcha actif requis |
-| “**Captcha gelé pendant le raid**” | Les arrivants attendent derrière le captcha et le passent après la vague. | Gratuit, captcha actif en mode Panneau requis |
+| “**Captcha gelé pendant le raid**” | Les arrivants attendent derrière le captcha et le passent après la vague. | Gratuit, captcha actif requis |
 
 :::tip
 Avec les actions captcha, réglez le [déclenchement du captcha](./captcha.md#trigger) sur **Automatique** : le captcha ne s'impose alors que pendant les raids, et vos arrivants entrent directement le reste du temps.

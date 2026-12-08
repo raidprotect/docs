@@ -9,7 +9,7 @@ L'**Automod** de RaidProtect regroupe les filtres qui retirent automatiquement u
 
 Les filtres s'affichent dans l'ordre Fichiers, Images, puis Autres serveurs.
 
-Pour l'ouvrir :
+Pour l'ouvrir :
 
 1. Faites la [commande `/settings`](../setup.md#settings).
 2. Ouvrez l'onglet “**Protection**”.
@@ -70,15 +70,17 @@ Chaque message refusé est supprimé. Dans “**Sanction des messages supprimés
 
 La sanction s'applique au plus une fois par minute et par membre : un membre qui colle plusieurs invitations d'affilée n'est sanctionné qu'une fois.
 
-### Salons ignorés {#servers-ignored}
+Si l'[AutoMod de Discord](./anti-spam.mdx#automod) a déjà bloqué le message, il n'y a rien à supprimer : nous n'appliquons notre sanction que si elle est plus lourde que celle de Discord.
 
-Dans “**Salons et catégories ignorés**”, choisissez jusqu'à 25 salons ou catégories où le filtre laisse tout passer, par exemple votre salon de partenariats. Aucun message de ces salons, de leurs fils ni des salons de ces catégories n'est supprimé ni sanctionné. Les salons d'annonces et les forums peuvent aussi être choisis.
+### Exceptions {#servers-ignored}
 
-Le contrôle du **tag de serveur** affiché reste actif partout : il vise le membre, pas le salon où il écrit.
+L'écran “**Exceptions**” regroupe ce que le filtre laisse toujours passer, 25 au plus pour chaque sélecteur :
 
-:::info Identity Update (3.7.0)
-Dans la bêta, les salons ignorés passent dans un écran “**Exceptions**”, qui ajoute des **rôles ignorés** et des **membres ignorés** (25 au plus chacun). Un message d'un membre ignoré, ou qui porte un rôle ignoré, n'est ni supprimé ni sanctionné. Pratique pour un membre de votre équipe qui poste les invitations de vos partenaires sans avoir la permission Gérer les messages.
-:::
+- “**Salons et catégories ignorés**” : par exemple votre salon de partenariats. Aucun message de ces salons, de leurs fils ni des salons de ces catégories n'est supprimé ni sanctionné. Les salons d'annonces et les forums peuvent aussi être choisis.
+- “**Rôles ignorés**” : aucun message d'un membre qui porte l'un de ces rôles n'est supprimé ni sanctionné.
+- “**Membres ignorés**” : aucun message de ces membres n'est supprimé ni sanctionné. Pratique pour un membre de votre équipe qui poste les invitations de vos partenaires sans avoir la permission Gérer les messages.
+
+Le contrôle du **tag de serveur** affiché reste actif dans les salons ignorés : il vise le membre, pas le salon où il écrit.
 
 ### Listes de serveurs {#servers-lists}
 

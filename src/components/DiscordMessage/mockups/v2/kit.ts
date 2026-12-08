@@ -94,6 +94,7 @@ const IDS = {
   iconLoader: "1558103545255821362",
   iconLoaderWhite: "1558103546363252756",
   iconActivity: "1558103542391250964",
+  iconActivityWhite: "1558103543263535177",
   iconSucceed: "1466760598972006496",
   iconScamLens: "1516713500519694366",
   iconScamLensWhite: "1516713501404434473",
