@@ -284,6 +284,20 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
     { label: t("servers.allowlist", "Liste blanche"), emoji: "iconSuccess", default: selected === 2 },
   ];
 
+  /* Filtre coupé : rappel sous l'écran, comme le bot, avec un bouton qui ne fait que l'activer. */
+  const disabledBelow = (on: boolean, key: "imageFilter" | "serverRefs" | "files"): Component[] =>
+    on
+      ? []
+      : [
+          container(
+            [
+              text(`${i("iconWarning")} ${t("automod.disabled.text", "**Le filtre est désactivé** : les règles ci-dessus ne s'appliquent pas.")}`),
+              row(btn({ label: t("automod.disabled.enable", "Activer"), style: 3, emoji: "iconToggleEnable", id: `toggle:${key}` })),
+            ],
+            COLORS.warn
+          ),
+        ];
+
   const serverRefs = (): Component[] =>
     screen({
       tab: "protection",
@@ -296,6 +310,7 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       accessory: toggle(s.serverRefs, "toggle:serverRefs"),
       crumbs: [{ label: "Automod", id: "automod" }, { label: t("servers.name", "Autres serveurs") }],
       docs: "features/automod#servers",
+      below: disabledBelow(s.serverRefs, "serverRefs"),
       body: [
         ...SERVER_KINDS.flatMap(([, label, icon, mode]) => [
           heading(icon, label),
@@ -362,6 +377,7 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       accessory: toggle(s.files, "toggle:files"),
       crumbs: [{ label: "Automod", id: "automod" }, { label: t("files.name", "Extensions de fichiers") }],
       docs: "features/automod#files-config",
+      below: disabledBelow(s.files, "files"),
       body: [
         text(`### ${i("iconSettings")} ${t("files.server.name", "Tout le serveur")}\n-# ${t("files.server.hint", "S'applique à chaque salon, en plus de sa propre règle.")}`),
         select(t("files.modePh", "Choisir un mode"), fileModes(1)),
@@ -418,6 +434,7 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       accessory: toggle(s.imageFilter, "toggle:imageFilter"),
       crumbs: [{ label: "Automod", id: "automod" }, { label: "Images" }],
       docs: "features/scam-images",
+      below: disabledBelow(s.imageFilter, "imageFilter"),
       body: [
         heading("iconSanctions", t("sanction.applied", "Sanction appliquée")),
         select(

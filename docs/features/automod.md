@@ -17,6 +17,10 @@ Pour l'ouvrir :
 
 <Settings start="automod" />
 
+:::tip
+Tant qu'un filtre est désactivé, le bas de son écran le rappelle : “**Le filtre est désactivé** : les règles ci-dessus ne s'appliquent pas”, avec un bouton “**Activer**”.
+:::
+
 ## 🖼️ Images d'arnaque {#images}
 
 Le filtre **Images** supprime les images d'arnaque connues (arnaques crypto, faux giveaways, fausses promotions de casinos) et sanctionne leur auteur. Il est **actif par défaut**, sans rien configurer.

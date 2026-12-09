@@ -31,7 +31,7 @@ Toutes les sanctions enregistrées contiennent : l'utilisateur sanctionné, le 
 
 La commande `/sanctions search` vous permet de rechercher des sanctions dans l'historique selon différents critères.
 
-Utilisez la commande : ```/sanctions search [utilisateur] [modérateur] [type] [raison] [date] [statut] [type_modérateur]```
+Utilisez la commande : ```/sanctions search [utilisateur] [modérateur] [type] [raison] [date] [statut] [type_modérateur] [public]```
 
 - `[utilisateur]` : rechercher toutes les sanctions d'un utilisateur spécifique. Si ce compte fait partie d'un groupe de [doubles comptes](./alt-accounts.md), les sanctions des comptes liés apparaissent aussi.
 - `[modérateur]` : rechercher toutes les sanctions appliquées par un modérateur spécifique.
@@ -40,6 +40,7 @@ Utilisez la commande : ```/sanctions search [utilisateur] [modérateur] [type] 
 - `[date]` : filtrer par date de la sanction.
 - `[statut]` : filtrer par statut de la sanction (Active, Expiré, Annulé).
 - `[type_modérateur]` : filtrer par type de modérateur (Actions humaines, Actions Automatisées, Actions de RaidProtect, Actions de Discord, Antispam, Expiration, Antiscam, HoneyPot, Discord Automod, Discord Expiration).
+- `[public]` : [publier les résultats dans le salon](#public) au lieu de les garder pour vous.
 
 ![Capture d'écran recherche des sanctions](../assets/rp-sanctions-search.webp)
 
@@ -51,11 +52,26 @@ Vous pouvez combiner plusieurs critères pour affiner votre recherche. Par exemp
 
 La commande `/sanctions info` vous permet d'obtenir des informations détaillées sur une sanction spécifique.
 
-Utilisez la commande : ```/sanctions info (id)```
+Utilisez la commande : ```/sanctions info (id) [public]```
 
-Remplacez `(id)` par l'identifiant de la sanction que vous souhaitez consulter.
+Remplacez `(id)` par l'identifiant de la sanction que vous souhaitez consulter. Ajoutez `[public]` pour [publier la fiche dans le salon](#public).
 
 ![Capture d'écran information d'une sanction](../assets/rp-sanctions-info.webp)
+
+## 📢 Partager une réponse avec l'équipe {#public}
+
+Les réponses de `/sanctions search`, `/sanctions info` et [`/modview`](./moderation.mdx#modview) ne sont visibles que par vous. Pour que toute l'équipe consulte le même message, publiez-les dans le salon :
+
+- avec l'option `public` de la commande : la réponse s'affiche directement dans le salon ;
+- ou avec le bouton “**Rendre public**” sous la réponse. Sur `/modview`, une fenêtre de confirmation s'ouvre d'abord, puis votre copie privée est supprimée.
+
+La réponse publiée est complète, rien n'est masqué. Sur une fiche `/modview`, la note interne, les comptes liés et le dernier message supprimé du membre deviennent visibles de tout le salon : publiez-la dans un salon réservé à l'équipe.
+
+Sur le message publié, seule la personne qui a lancé la commande peut utiliser les boutons.
+
+:::info
+RaidProtect a besoin de la permission **Envoyer des messages** dans le salon (**Envoyer des messages dans les fils** dans un fil). Sans elle, la réponse reste privée, avec un avertissement qui nomme la permission manquante.
+:::
 
 ## ✏️ Modifier une sanction {#edit}
 
@@ -80,6 +96,29 @@ Utilisez la commande : ```/sanctions delete (id) [raison]```
 Remplacez `(id)` par l'identifiant de la sanction à supprimer. Le paramètre `[raison]` permet de **justifier la suppression**, qui sera enregistrée dans les logs.
 
 ![Capture d'écran suppression d'une sanction](../assets/rp-sanctions-delete.webp)
+
+## 🧹 Vider un casier {#clear}
+
+La commande `/sanctions clear` supprime d'un coup l'historique des sanctions d'un membre, ou celui du serveur entier.
+
+Utilisez la commande : ```/sanctions clear [utilisateur] [raison]```
+
+- `[utilisateur]` : le membre dont vous videz le casier. Laissé vide, c'est le casier du **serveur entier** qui est vidé.
+- `[raison]` : la raison de la suppression, enregistrée dans les logs.
+
+Avant toute suppression, un aperçu donne le nombre de sanctions supprimées par type. Confirmez avec “**Supprimer**”, ou gardez le casier tel quel.
+
+Vider un casier n'efface que l'historique, rien n'est levé sur Discord :
+
+- les sanctions **encore en cours** sont conservées : bannissements, jails, mutes, quarantaines, bannissements et mutes vocaux pas encore terminés. Pour en lever une, utilisez [`/sanctions delete`](#delete) ;
+- les timeouts sont supprimés de l'historique : Discord les lève de lui-même à leur fin ;
+- les signalements et les notes ne sont pas touchés.
+
+Vider le casier d'un membre demande la permission **Gérer le serveur**.
+
+:::warning
+Vider le casier du **serveur entier** est réservé au **propriétaire du serveur**, possible une fois par 24 heures, et définitif. Pour confirmer, il recopie le nom du serveur dans une fenêtre.
+:::
 
 ## Statuts des sanctions {#status}
 
@@ -158,6 +197,12 @@ Dans l'écran Jail, le sélecteur “**Gestion des rôles lors du jail**” cont
 
 - “**Ajouter le rôle de jail**” *(par défaut)* : le membre garde ses rôles, le rôle de jail est ajouté.
 - “**Remplacer tous les rôles**” : nous **retirons tous les rôles du membre** le temps de l'emprisonnement et les lui restaurons à sa libération. Plus strict, cela évite qu'un rôle avec des permissions explicites ne contourne les restrictions du rôle Jail.
+
+#### Cadenas sur le pseudo {#jail-nickname}
+
+Activez “**Cadenas sur le pseudo**” sur l'écran Jail pour repérer d'un coup d'œil les membres emprisonnés : au jail, RaidProtect ajoute 🔒 devant le pseudo du membre, et le retire à sa libération. Le réglage est désactivé par défaut.
+
+RaidProtect a besoin de la permission **Gérer les pseudos**, et son rôle doit être au-dessus du rôle le plus haut du membre. Le pseudo du propriétaire du serveur ne peut pas être changé. Quand le cadenas ne peut pas être posé ou retiré, RaidProtect en indique la raison.
 
 ### Quarantaine Discord synchronisée {#discord-quarantine}
 

@@ -8,7 +8,7 @@ Découvrez la liste détaillée des modifications qui ont été apportées à Ra
 
 ## 3.7 Calendrier de l'Avent (décembre 2026) {#3-7-0}
 
-Depuis le 1er décembre, nous sortons une nouveauté par jour : c'est le calendrier de l'Avent de RaidProtect. Elles sont réunies ici jour par jour, des versions 3.7.0 à 3.7.8, jusqu'à la prochaine grande mise à jour.
+Depuis le 1er décembre, nous sortons une nouveauté par jour : c'est le calendrier de l'Avent de RaidProtect. Elles sont réunies ici jour par jour, des versions 3.7.0 à 3.7.10, jusqu'à la prochaine grande mise à jour.
 
 - **Jour 1 (01/12)** :
   - [Automod](./features/automod.md), filtre Autres serveurs : nouvel écran [Exceptions](./features/automod.md#servers-ignored). En plus des salons, le filtre peut ignorer des rôles et des membres, sur tous les serveurs.
@@ -66,6 +66,12 @@ Depuis le 1er décembre, nous sortons une nouveauté par jour : c'est le calend
   - <span className="badge-premium">Premium</span> Ou automatiquement après les sanctions de votre choix, bannissements et expulsions faits depuis Discord compris. La ligne “**Nettoyage du membre sanctionné**” des sanctions regroupe ce réglage et les messages supprimés au bannissement.
   - L'URL personnalisée apparaît parmi les [invitations les plus utilisées](./features/invites.md#stats) dès qu'elle a servi.
   - <span className="badge-premium">Premium</span> [Limite automatique des invitations](./features/invites.md#auto-limit) dans `/invites` (999, 990 ou 950) : au-delà, les invitations les plus anciennes et les moins utilisées sont supprimées. Elle n'est plus en test.
+- **Jour 9 (09/12), modération** :
+  - Nouvelle option `public` sur `/sanctions info`, `/sanctions search` et `/modview`, et bouton “**Rendre public**” sous leurs réponses : la réponse [s'affiche dans le salon](./features/sanctions.mdx#public) pour que toute l'équipe puisse consulter le message. <SuggestionLink id="551" />
+  - Nouvelle commande [`/sanctions clear`](./features/sanctions.mdx#clear) : videz le casier d'un membre, ou celui du serveur entier (propriétaire seulement). Les sanctions encore en cours (bans, jails, mutes…) sont conservées. <SuggestionLink id="548" />
+  - [Cadenas sur le pseudo](./features/sanctions.mdx#jail-nickname) : un membre jail porte un 🔒 devant son pseudo, retiré à sa libération. À activer sur l'écran du jail dans `/settings`. <SuggestionLink id="602" />
+  - [Automod](./features/automod.md) : un filtre désactivé (images, références à d'autres serveurs, extensions de fichiers) le signale désormais en bas de son écran, avec un bouton pour l'activer.
+  - Correction : un membre renvoyé au captcha par une vague de raid ne reçoit plus un second message de bienvenue après sa vérification.
 
 ## Logging Update <span className="badge-experiment">Expérimentation</span> {#logging-update}
 
