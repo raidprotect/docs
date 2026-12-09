@@ -100,6 +100,13 @@ export function moderationPart({ s, flip }: Ctx): Part {
           { label: t("jail.add", "Ajouter le rôle de jail"), description: t("jail.addDesc", "Le membre garde ses rôles, le rôle de jail est ajouté."), emoji: "iconRole", default: true },
           { label: t("jail.replace", "Remplacer tous les rôles"), description: t("jail.replaceDesc", "Les rôles sont retirés puis restaurés à l'unjail."), emoji: "iconRole" },
         ]),
+        setting(
+          "iconLocking",
+          t("jail.nicknameLock", "Cadenas sur le pseudo"),
+          s.jailNicknameLock ? t("enabled", "Activé") : t("disabled", "Désactivé"),
+          toggle(s.jailNicknameLock, "toggle:jailNicknameLock"),
+          t("jail.nicknameLockHint", "Au jail, RaidProtect ajoute 🔒 devant le pseudo du membre, et le retire à la levée du jail.")
+        ),
       ],
     });
 
@@ -610,6 +617,7 @@ export function moderationPart({ s, flip }: Ctx): Part {
     actions: {
       "toggle:sanctions": flip("sanctions"),
       "toggle:quarantineSync": flip("quarantineSync"),
+      "toggle:jailNicknameLock": flip("jailNicknameLock"),
       "toggle:passiveModlog": flip("passiveModlog"),
       "toggle:showMedias": flip("showMedias"),
       "toggle:reports": flip("reports"),

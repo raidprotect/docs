@@ -31,7 +31,7 @@ Mọi hình phạt được ghi lại đều chứa: người dùng bị xử ph
 
 Lệnh `/sanctions search` cho phép bạn tìm các hình phạt trong lịch sử theo nhiều tiêu chí khác nhau.
 
-Dùng lệnh: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type]```
+Dùng lệnh: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
 
 - `[user]`: tìm mọi hình phạt của một người dùng cụ thể. Nếu tài khoản này thuộc một nhóm [tài khoản phụ](./alt-accounts.md), các hình phạt của các tài khoản liên kết cũng xuất hiện.
 - `[moderator]`: tìm mọi hình phạt do một người kiểm duyệt cụ thể áp dụng.
@@ -40,6 +40,7 @@ Dùng lệnh: ```/sanctions search [user] [moderator] [type] [reason] [date] [st
 - `[date]`: lọc theo ngày của hình phạt.
 - `[status]`: lọc theo trạng thái của hình phạt (Đang hoạt động, Đã hết hạn, Đã hủy).
 - `[moderator_type]`: lọc theo loại người kiểm duyệt (Hành động của con người, Hành động tự động, Hành động của RaidProtect, Hành động của Discord, Antispam, Hết hạn, Antiscam, HoneyPot, Discord Automod, Discord Expiration).
+- `[public]`: [đăng kết quả lên kênh](#public) thay vì chỉ mình bạn xem.
 
 ![Ảnh chụp màn hình tìm kiếm hình phạt](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
 
@@ -51,11 +52,26 @@ Bạn có thể kết hợp nhiều tiêu chí để thu hẹp kết quả tìm 
 
 Lệnh `/sanctions info` cho phép bạn lấy thông tin chi tiết về một hình phạt cụ thể.
 
-Dùng lệnh: ```/sanctions info (id)```
+Dùng lệnh: ```/sanctions info (id) [public]```
 
-Hãy thay `(id)` bằng ID của hình phạt bạn muốn xem.
+Hãy thay `(id)` bằng ID của hình phạt bạn muốn xem. Thêm `[public]` để [đăng thông tin hình phạt lên kênh](#public).
 
 ![Ảnh chụp màn hình thông tin của một hình phạt](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+
+## 📢 Chia sẻ phản hồi với đội ngũ {#public}
+
+Phản hồi của `/sanctions search`, `/sanctions info` và [`/modview`](./moderation.mdx#modview) chỉ hiển thị với bạn. Để cả đội ngũ cùng xem một tin nhắn, hãy đăng chúng lên kênh:
+
+- bằng tùy chọn `public` của lệnh: phản hồi hiển thị trực tiếp trong kênh;
+- hoặc bằng nút “**Đăng công khai**” bên dưới phản hồi. Với `/modview`, một cửa sổ xác nhận sẽ mở ra trước, sau đó bản riêng của bạn bị xóa.
+
+Phản hồi được đăng đầy đủ, không có gì bị ẩn. Với `/modview`, ghi chú nội bộ, các tài khoản liên kết và tin nhắn bị xóa gần nhất của thành viên sẽ hiển thị với mọi người trong kênh: hãy đăng nó trong một kênh dành riêng cho đội ngũ.
+
+Trên tin nhắn đã đăng, chỉ người chạy lệnh mới dùng được các nút.
+
+:::info
+RaidProtect cần quyền **Gửi tin nhắn** trong kênh (**Gửi tin nhắn trong luồng** nếu là luồng). Nếu thiếu quyền này, phản hồi vẫn ở chế độ riêng tư, kèm một cảnh báo nêu tên quyền còn thiếu.
+:::
 
 ## ✏️ Sửa một hình phạt {#edit}
 
@@ -80,6 +96,29 @@ Dùng lệnh: ```/sanctions delete (id) [reason]```
 Hãy thay `(id)` bằng ID của hình phạt cần xóa. Tham số `[reason]` cho phép **giải thích việc xóa**, được ghi vào nhật ký.
 
 ![Ảnh chụp màn hình xóa một hình phạt](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
+
+## 🧹 Xóa hồ sơ {#clear}
+
+Lệnh `/sanctions clear` xóa trong một lần toàn bộ lịch sử hình phạt của một thành viên, hoặc của cả máy chủ.
+
+Dùng lệnh: ```/sanctions clear [user] [reason]```
+
+- `[user]`: thành viên có hồ sơ cần xóa. Nếu để trống, hồ sơ của **toàn bộ máy chủ** sẽ bị xóa.
+- `[reason]`: lý do xóa, được ghi vào nhật ký.
+
+Trước khi xóa, một bản xem trước cho biết số hình phạt sẽ bị xóa theo từng loại. Xác nhận bằng “**Xóa**”, hoặc giữ nguyên hồ sơ.
+
+Xóa hồ sơ chỉ làm trống lịch sử, không gỡ hình phạt nào trên Discord:
+
+- các hình phạt **vẫn đang hiệu lực** được giữ lại: lệnh cấm, jail, mute, cách ly, cấm và mute thoại chưa kết thúc. Để gỡ một hình phạt, hãy dùng [`/sanctions delete`](#delete);
+- các timeout bị xóa khỏi lịch sử: Discord tự gỡ chúng khi hết hạn;
+- báo cáo và ghi chú không bị ảnh hưởng.
+
+Xóa hồ sơ của một thành viên cần quyền **Quản lý máy chủ**.
+
+:::warning
+Xóa hồ sơ của **toàn bộ máy chủ** chỉ dành cho **chủ máy chủ**, chỉ làm được một lần mỗi 24 giờ, và không thể hoàn tác. Để xác nhận, chủ máy chủ phải nhập lại tên máy chủ trong một cửa sổ.
+:::
 
 ## Trạng thái của hình phạt {#status}
 
@@ -158,6 +197,12 @@ Trong màn hình Jail, bộ chọn “**Quản lý vai trò khi jail**” điề
 
 - “**Thêm vai trò jail**” *(mặc định)*: thành viên giữ các vai trò của mình, vai trò jail được thêm vào.
 - “**Thay thế mọi vai trò**”: chúng tôi **gỡ mọi vai trò của thành viên** trong thời gian bị giam và khôi phục chúng khi họ được thả. Nghiêm ngặt hơn, cách này tránh việc một vai trò có quyền tường minh qua mặt các hạn chế của vai trò Jail.
+
+#### Khóa biệt danh {#jail-nickname}
+
+Bật “**Khóa biệt danh**” trong màn hình Jail để nhận ra ngay các thành viên đang bị giam: khi jail, RaidProtect thêm 🔒 trước biệt danh của thành viên, và gỡ đi khi họ được thả. Thiết lập này tắt theo mặc định.
+
+RaidProtect cần quyền **Quản lý biệt danh**, và vai trò của bot phải cao hơn vai trò cao nhất của thành viên. Không thể đổi biệt danh của chủ máy chủ. Khi không thể thêm hoặc gỡ khóa, RaidProtect sẽ cho biết lý do.
 
 ### Đồng bộ cách ly Discord {#discord-quarantine}
 

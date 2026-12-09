@@ -6500,6 +6500,14 @@
     "message": "Roles are removed, then restored on unjail.",
     "description": "/settings V2 mockup: Moderation tab"
   },
+  "mockup.v2.jail.nicknameLock": {
+    "message": "Nickname padlock",
+    "description": "/settings V2 mockup: Moderation tab"
+  },
+  "mockup.v2.jail.nicknameLockHint": {
+    "message": "When jailed, RaidProtect adds 🔒 in front of the member's nickname, and removes it when the jail is lifted.",
+    "description": "/settings V2 mockup: Moderation tab"
+  },
   "mockup.v2.mute.desc": {
     "message": "Configure the **Mute Role** to use a role-based sanction instead of Discord timeout for extended durations. When the mute duration exceeds the defined threshold, the bot will automatically assign the Mute Role to the member instead of applying a Discord timeout.",
     "description": "/settings V2 mockup: Moderation tab"
@@ -7374,6 +7382,14 @@
   },
   "mockup.v2.servers.title": {
     "message": "References to other servers",
+    "description": "/settings V2 mockup: Protection tab"
+  },
+  "mockup.v2.automod.disabled.text": {
+    "message": "**This filter is disabled**: the rules above do not apply.",
+    "description": "/settings V2 mockup: Protection tab"
+  },
+  "mockup.v2.automod.disabled.enable": {
+    "message": "Enable",
     "description": "/settings V2 mockup: Protection tab"
   },
   "mockup.v2.servers.desc": {

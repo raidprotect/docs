@@ -55,7 +55,7 @@ Alle RaidProtect-Befehle, gruppiert nach Kategorie. Klicken Sie auf den Namen ei
 |---|---|---|
 | [`/clear`](./features/moderation.mdx#clear) | `/clear (amount) [@user]` | Löscht 2 bis 100 Nachrichten in einem Kanal. |
 | [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | Ruft die zuletzt gelöschte Nachricht eines Kanals oder eines Benutzers ab (1 Stunde, erfordert die Zwischenspeicherung von Nachrichten; 30 Min. kostenlos und 24 Std. Premium mit dem [Logging Update](./features/logs.md#cache)). |
-| [`/modview`](./features/moderation.mdx#modview) | `/modview (@user)` | Öffnet eine zentrale Moderationsansicht eines Mitglieds (Sanktionen, Notiz, Snipe). |
+| [`/modview`](./features/moderation.mdx#modview) | `/modview (@user) [public]` | Öffnet eine zentrale Moderationsansicht eines Mitglieds (Sanktionen, Notiz, Snipe), nur für Sie oder im Kanal veröffentlicht. |
 | [`/note`](./features/moderation.mdx#note) | `/note (@user)` | Fügt die interne Moderationsnotiz eines Mitglieds hinzu oder ändert sie. |
 | [`/nick`](./features/moderation.mdx#nick) | `/nick (@user) [pseudo]` | Ändert den Spitznamen eines Mitglieds auf dem Server (leer zum Zurücksetzen). |
 | [`/onduty`](./features/moderation.mdx#onduty) | `/onduty` | Fügt die Rolle „im Dienst“ des Moderators, der ihn verwendet, hinzu oder entfernt sie. |
@@ -72,10 +72,11 @@ Alle RaidProtect-Befehle, gruppiert nach Kategorie. Klicken Sie auf den Namen ei
 
 | Befehl | Prototyp | Beschreibung |
 |---|---|---|
-| [`/sanctions search`](./features/sanctions.mdx#search) | `/sanctions search [@user] [@moderator] [type] [reason] [date] [status] [moderator_type]` | Sucht im Verlauf mit Filtern (Benutzer, Moderator, Typ, Datum, Status …). |
-| [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id)` | Zeigt die Details einer Sanktion an. |
+| [`/sanctions search`](./features/sanctions.mdx#search) | `/sanctions search [@user] [@moderator] [type] [reason] [date] [status] [moderator_type] [public]` | Sucht im Verlauf mit Filtern (Benutzer, Moderator, Typ, Datum, Status …). |
+| [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id) [public]` | Zeigt die Details einer Sanktion an. |
 | [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | Ändert den Grund oder die Dauer einer bestehenden Sanktion. |
 | [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | Entfernt eine Sanktion aus dem Verlauf. |
+| [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason]` | Leert das Sanktionsregister eines Mitglieds oder des gesamten Servers (nur der Eigentümer). Laufende Sanktionen bleiben erhalten. |
 | [`/meine-sanktionen`](./features/utilities.mdx#my-sanctions) | `/meine-sanktionen` | Ermöglicht es einem Mitglied, seine eigenen Sanktionen einzusehen. |
 | [`/alt`](./features/alt-accounts.md) | `/alt [@mitglied] [@anderes]` | Verknüpft die Konten ein und derselben Person, damit sie ihre Sanktionen teilen (Identity Update, in der Experimentierphase, als Beta verfügbar). |
 

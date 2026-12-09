@@ -5861,6 +5861,14 @@
     "message": "I ruoli vengono rimossi poi ripristinati all'unjail",
     "description": "Mockup /settings V2"
   },
+  "mockup.v2.jail.nicknameLock": {
+    "message": "Lucchetto sul nickname",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.jail.nicknameLockHint": {
+    "message": "Con il jail, RaidProtect aggiunge 🔒 davanti al nickname del membro e lo rimuove alla fine del jail.",
+    "description": "Mockup /settings V2"
+  },
   "mockup.v2.mute.desc": {
     "message": "Configura il **ruolo Mute** per usare una sanzione tramite ruolo al posto del timeout Discord per le durate prolungate. Quando la durata del mute supera la soglia definita, il bot assegnerà automaticamente il ruolo Mute al membro interessato invece di applicare un timeout Discord",
     "description": "Mockup /settings V2"
@@ -6735,6 +6743,14 @@
   },
   "mockup.v2.servers.title": {
     "message": "Riferimenti ad altri server",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.automod.disabled.text": {
+    "message": "**Il filtro è disattivato**: le regole qui sopra non vengono applicate.",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.automod.disabled.enable": {
+    "message": "Attiva",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.servers.desc": {

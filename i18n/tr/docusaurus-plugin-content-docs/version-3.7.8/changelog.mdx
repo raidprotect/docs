@@ -6,10 +6,63 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
-## 3.7 Advent Takvimi (Aralık 2026) {#3-7-0}
+## 3.7.X Advent Takvimi (Aralık 2026) {#3-7-0}
 
-1 Aralık'tan beri her gün bir yenilik yayınlıyoruz: bu, RaidProtect'in Advent Takvimi. Yenilikler, bir sonraki büyük güncellemeye kadar 3.7.0'dan 3.7.8'e kadarki sürümlerle burada gün gün toplanır.
+1 Aralık'tan beri her gün bir yenilik yayınlıyoruz: bu, RaidProtect'in Advent Takvimi. Yenilikler, bir sonraki büyük güncellemeye kadar 3.7.0'dan 3.7.10'a kadarki sürümlerle burada gün gün toplanır.
 
+- **9. gün (09.12), moderasyon**:
+  - `/sanctions info`, `/sanctions search` ve `/modview` komutlarında yeni `public` seçeneği ve yanıtlarının altında “**Herkese aç**” düğmesi: tüm ekibin mesajı inceleyebilmesi için yanıt [kanalda görüntülenir](/docs/beta/features/sanctions#public). <SuggestionLink id="551" />
+  - Yeni [`/sanctions clear`](/docs/beta/features/sanctions#clear) komutu: bir üyenin ya da tüm sunucunun sicilini temizleyin (sunucunun tamamı için yalnızca sunucu sahibi). Hâlâ devam eden yaptırımlar (ban, jail, mute…) korunur. <SuggestionLink id="548" />
+  - [Takma ad kilidi](/docs/beta/features/sanctions#jail-nickname): jail'deki bir üyenin takma adının başında 🔒 bulunur ve serbest bırakıldığında kaldırılır. `/settings` içindeki jail ekranından etkinleştirilir. <SuggestionLink id="602" />
+  - [Automod](/docs/beta/features/automod): devre dışı bir filtre (görseller, diğer sunuculara yapılan göndermeler, dosya uzantıları) artık bunu ekranının altında belirtir ve onu etkinleştirmek için bir düğme sunar.
+  - Düzeltme: bir raid dalgası nedeniyle captcha'ya geri gönderilen bir üye, doğrulamasından sonra artık ikinci bir karşılama mesajı almaz.
+- **8. gün (08.12)**:
+  - `/settings` içindeki “**Genel**” sekmesinde yeni [“**Hiyerarşi**”](./setup.md#hierarchy) ekranı: RaidProtect'in veremediği, alamadığı ve yaptırım uygulayamadığı roller ve nedenleri.
+  - [Anti-spam](./features/anti-spam.mdx#config), her spam türü için bir girişi olan bir menüye dönüşüyor. İlk giriş mesajlardır; varsayılan süre ve herkese açık ceza mesajı onların ekranına taşınır. “**Yok say**” altında ekran, ekibin izinleri sayesinde muaf olup olmadığını belirtir.
+  - `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` ve `/tempjail` komutlarında yeni `delete-invites` seçeneği ve sağ tıkla açılan Yaptırım uygula penceresinde yeni kutu: RaidProtect, yaptırım uygulandıktan sonra [üyenin oluşturduğu davetleri siler](./features/sanctions.mdx#delete-invites). Yaptırımın logu silinen davet sayısını belirtir.
+  - <span className="badge-premium">Premium</span> Ya da Discord üzerinden yapılan yasaklamalar ve atmalar dahil, seçtiğiniz yaptırımlardan sonra otomatik olarak. Yaptırımların “**Cezalandırılan üyenin temizliği**” satırı bu ayarı ve yasaklamada silinen mesajları bir araya getirir.
+  - Özel URL, kullanıldığı anda [en çok kullanılan davetler](./features/invites.md#stats) arasında görünür.
+  - <span className="badge-premium">Premium</span> `/invites` içinde [davetlerin otomatik sınırı](./features/invites.md#auto-limit) (999, 990 veya 950): sınırın üzerinde en eski ve en az kullanılan davetler silinir. Artık test aşamasında değil.
+- **7. gün (07.12), davetler**:
+  - Yeni [`/invites`](./features/invites.md) komutu: Discord'un 1.000 sınırına göre sunucunun davetleri; süresi dolan veya daha önce kullanılmış olanların oranı, en çok kullanılan 3 davet ve davet edilen kişiye ya da oluşturulan davete göre sıralanan en çok davet oluşturan 3 üye ile birlikte.
+  - Silinen davetler dahil, son 15 günde oluşturulan davetlerin bir [grafiği](./features/invites.md#chart).
+  - [Gelişmiş davetler oluşturun](./features/invites.md#create): önerilen veya özel süre sonu ve kullanım sayısı, geçici üyelik, katılımda verilen roller ve bir kullanıcı listesine (kimlikler veya dosya) ayrılmış davetler.
+  - Bir davet, hassas izinleri olan bir rolü (yönetici, yönetim, moderasyon…) asla vermez.
+  - [ScamLens](./features/scam-images.md#working), bir mesaj düzenlenerek eklenen görselleri de analiz eder.
+  - Düzeltme: [anti-spam](./features/anti-spam.mdx) mesaj başına en fazla 2 bağlantı sayar ve birkaç bağlantı içeren bir mesaj artık tek başına bağlantı eşiğini tetiklemez.
+- **6. gün (06.12), bilgi kartları**:
+  - Yeni [`/roleinfo`](./features/utilities.mdx#roleinfo) komutu: bir rol hakkında her şey, kanal geçersiz kılmalarında aldığı tehlikeli izinler dahil. Moderatörler ayrıca onu kullanan RaidProtect ayarlarını ve rol RaidProtect'in üstündeyse veya herkes tarafından etiketlenebiliyorsa bir uyarı görür.
+  - Yeni [`/channel info`](./features/utilities.mdx#channel-info) komutu: bir kanalı kimin gördüğü, her rolün geçersiz kılmaları (tehlikeli izinler kalın), @everyone'ın orada tehlikeli bir izni varsa bir uyarı ve onu kullanan RaidProtect modülleri.
+  - Yeni [`/emojis info`](./features/utilities.mdx#emojis-info) komutu: sunucunun, başka bir sunucunun veya varsayılan bir emoji; onu kimin eklediği, ayrıldığı roller ve sunucuda kalan yuvalarla birlikte.
+  - Yeni [`/emojis roles`](./features/utilities.mdx#emojis-roles) komutu: bir emojiyi kullanabilecek rolleri ya da birkaçı hariç tüm rolleri seçin.
+- **5. gün (05.12), captcha**:
+  - Activity olmadan yeni [Discord içinde captcha](./features/captcha.md#keypad): üye bir görseldeki kodu karıştırılmış bir tuş takımında yazar.
+  - [Activity'de](./features/captcha.md#activity) yeni sınav: parmağınızı kaldırmadan noktaları sırayla birleştirin.
+  - Captcha saldırılara karşı daha dayanıklı ve bir başarının logu geçilen sınavı ve harcanan süreyi belirtir.
+  - Captcha mesajı silinmişse otomatik olarak yeniden gönderilir.
+  - Düzeltme: @everyone artık ne gelişte ne de botlara [otomatik rol](./features/onboarding.md#autorole) olarak verilir (Discord bunu her katılımda bir hatayla reddediyordu).
+- **4. gün (04.12), karşılama mesajının yenilenmesi**:
+  - Yeni [Görünüm](./features/onboarding.md#welcome-look) penceresi: mesaj embed olarak veya Discord'un yeni düzeninde, ve karşılama kartının arka planı (RaidProtect gradyanı, düz açık veya koyu ya da **Premium** ile istediğiniz bir renk).
+  - Her katılımda rastgele seçilen [birden fazla karşılama metni](./features/onboarding.md#welcome-text): 2 veya **Premium** ile 4.
+  - Yeni `{user.created}` değişkeni: gelen üyenin hesabının oluşturulma tarihi.
+  - [Sunucu rehberi düğmeleri](./features/onboarding.md#welcome-buttons): Server Guide'ınızın eylemleri tek tıkla düğmelere dönüşür.
+  - Metin isteğe bağlıdır: kart tek başına gönderilebilir.
+  - Üyenin etiketlenmesi yeni [Seçenekler](./features/onboarding.md#welcome-mention) penceresinde ayarlanır.
+- **3. gün (03.12)**:
+  - [Automod](./features/automod.md), Diğer sunucular filtresi: [sunucu listelerinin](./features/automod.md#servers-lists) kendi ekranı var; **Premium** ile liste başına 25 ek yer (25 yerine 50).
+  - Yeni [liste anahtarları](./features/automod.md#servers-switches): Discord tarafından **doğrulanmış sunuculara** ve **10.000 üyeden büyük sunuculara** izin verin, **18+ sunucuları** ve **1.000 üyeden küçük sunucuları** reddedin. İki üye eşiği **Premium** ile özelleştirilebilir.
+  - [ScamLens](./features/scam-images.md): görsel kataloğundaki her listenin [kendi yaptırımı](./features/scam-images.md#list-sanction) var (**Premium**).
+  - Discord AutoMod: [yaptırımların](./features/sanctions.mdx#working) sebebi tetiklenen kuralı belirtir ve engellenen bölümü alıntılar. Discord tarafından zaten engellenmiş bir mesaj artık ikinci kez silinmez ve filtrelerimiz ona yalnızca kendi yaptırımları daha ağırsa yaptırım uygular.
+  - `/settings` içinde kısayollar: “**Benim için bir tane oluştur**” başka kanal ve rol seçicilerine de geliyor ve hassas izinleri nedeniyle reddedilen bir rol, “**Bu izinleri kaldır**” ile tek tıkla düzeltilir.
+  - Captcha ekranının üstündeki “**Captcha'yı test et**” düğmesi [Activity'yi test modunda](./features/captcha.md#test-mode) açar.
+- **2. gün (02.12), captcha güncellemesi**:
+  - Klasik captcha'nın sonu: tüm doğrulama artık etkileşimli captcha olan [Activity'deki bulmaca](./features/captcha.md#activity) üzerinden yapılır. Hâlâ eski captcha'yı kullanan sunucular ayarlarını koruyarak otomatik olarak ona geçer ve loglarında bir açıklama mesajı alır. Ayrıntılar [makalemizde](/tr/blog/3.7.0-interactive-captcha).
+  - [Activity açılmazsa](./features/captcha.md#fallback) üye, Discord'un proxy'si üzerinden geçen bir sayfada tarayıcısında doğrulama yapabilir.
+  - [Activity onayı](./features/captcha.md#consent) için yeni ayar: kapalı, AEA üyelerinden istenir veya herkesten istenir.
+  - **@Doğrulanmamış** rolünün izinleri ve gördüğü kanallarla ilgili [Captcha ekranı uyarıları](./features/captcha.md#alerts) Tamam olarak işaretlenebilir.
+  - [Atılmadan önceki süre](./features/captcha.md#timeout) ile planlanan atmalar, bot yeniden başladığında artık kaybolmaz.
+  - [Anti-spam](./features/anti-spam.mdx), Discord'dan gönderilen GIF'lere karşı daha toleranslı.
+  - Eski komutların çoğu embed'lerden Discord'un Bileşenler V2'sine geçer.
 - **1. gün (01.12)**:
   - [Automod](./features/automod.md), Diğer sunucular filtresi: yeni [İstisnalar](./features/automod.md#servers-ignored) ekranı. Filtre, kanalların yanı sıra rolleri ve üyeleri de yok sayabilir, tüm sunucularda.
   - [Yaptırımların](./features/sanctions.mdx#config) ayar ekranı daha derli toplu: seçenekleri “**Senkronizasyon seçenekleri**” ve “**Görünürlük ayarları**” içinde toplanır.
@@ -19,55 +72,8 @@ RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
     - [HoneyPot](./features/honeypot.md) ve [ScamLens](./features/scam-images.md) artık aynı mesaj için iki kez yaptırım uygulamaz.
     - [Karşılama mesajı](./features/onboarding.md#welcome-buttons), emojilerinden biri silindiğinde artık bozulmaz.
     - `/joinlock` hataları daha anlaşılır.
-- **2. gün (02.12), captcha güncellemesi**:
-  - Klasik captcha'nın sonu: tüm doğrulama artık etkileşimli captcha olan [Activity'deki bulmaca](./features/captcha.md#activity) üzerinden yapılır. Hâlâ eski captcha'yı kullanan sunucular ayarlarını koruyarak otomatik olarak ona geçer ve loglarında bir açıklama mesajı alır. Ayrıntılar [makalemizde](/tr/blog/3.7.0-interactive-captcha).
-  - [Activity açılmazsa](./features/captcha.md#fallback) üye, Discord'un proxy'si üzerinden geçen bir sayfada tarayıcısında doğrulama yapabilir.
-  - [Activity onayı](./features/captcha.md#consent) için yeni ayar: kapalı, AEA üyelerinden istenir veya herkesten istenir.
-  - **@Doğrulanmamış** rolünün izinleri ve gördüğü kanallarla ilgili [Captcha ekranı uyarıları](./features/captcha.md#alerts) Tamam olarak işaretlenebilir.
-  - [Atılmadan önceki süre](./features/captcha.md#timeout) ile planlanan atmalar, bot yeniden başladığında artık kaybolmaz.
-  - [Anti-spam](./features/anti-spam.mdx), Discord'dan gönderilen GIF'lere karşı daha toleranslı.
-  - Eski komutların çoğu embed'lerden Discord'un Bileşenler V2'sine geçer.
-- **3. gün (03.12)**:
-  - [Automod](./features/automod.md), Diğer sunucular filtresi: [sunucu listelerinin](./features/automod.md#servers-lists) kendi ekranı var; **Premium** ile liste başına 25 ek yer (25 yerine 50).
-  - Yeni [liste anahtarları](./features/automod.md#servers-switches): Discord tarafından **doğrulanmış sunuculara** ve **10.000 üyeden büyük sunuculara** izin verin, **18+ sunucuları** ve **1.000 üyeden küçük sunucuları** reddedin. İki üye eşiği **Premium** ile özelleştirilebilir.
-  - [ScamLens](./features/scam-images.md): görsel kataloğundaki her listenin [kendi yaptırımı](./features/scam-images.md#list-sanction) var (**Premium**).
-  - Discord AutoMod: [yaptırımların](./features/sanctions.mdx#working) sebebi tetiklenen kuralı belirtir ve engellenen bölümü alıntılar. Discord tarafından zaten engellenmiş bir mesaj artık ikinci kez silinmez ve filtrelerimiz ona yalnızca kendi yaptırımları daha ağırsa yaptırım uygular.
-  - `/settings` içinde kısayollar: “**Benim için bir tane oluştur**” başka kanal ve rol seçicilerine de geliyor ve hassas izinleri nedeniyle reddedilen bir rol, “**Bu izinleri kaldır**” ile tek tıkla düzeltilir.
-  - Captcha ekranının üstündeki “**Captcha'yı test et**” düğmesi [Activity'yi test modunda](./features/captcha.md#test-mode) açar.
-- **4. gün (04.12), karşılama mesajının yenilenmesi**:
-  - Yeni [Görünüm](./features/onboarding.md#welcome-look) penceresi: mesaj embed olarak veya Discord'un yeni düzeninde, ve karşılama kartının arka planı (RaidProtect gradyanı, düz açık veya koyu ya da **Premium** ile istediğiniz bir renk).
-  - Her katılımda rastgele seçilen [birden fazla karşılama metni](./features/onboarding.md#welcome-text): 2 veya **Premium** ile 4.
-  - Yeni `{user.created}` değişkeni: gelen üyenin hesabının oluşturulma tarihi.
-  - [Sunucu rehberi düğmeleri](./features/onboarding.md#welcome-buttons): Server Guide'ınızın eylemleri tek tıkla düğmelere dönüşür.
-  - Metin isteğe bağlıdır: kart tek başına gönderilebilir.
-  - Üyenin etiketlenmesi yeni [Seçenekler](./features/onboarding.md#welcome-mention) penceresinde ayarlanır.
-- **5. gün (05.12), captcha**:
-  - Activity olmadan yeni [Discord içinde captcha](./features/captcha.md#keypad): üye bir görseldeki kodu karıştırılmış bir tuş takımında yazar.
-  - [Activity'de](./features/captcha.md#activity) yeni sınav: parmağınızı kaldırmadan noktaları sırayla birleştirin.
-  - Captcha saldırılara karşı daha dayanıklı ve bir başarının logu geçilen sınavı ve harcanan süreyi belirtir.
-  - Captcha mesajı silinmişse otomatik olarak yeniden gönderilir.
-  - Düzeltme: @everyone artık ne gelişte ne de botlara [otomatik rol](./features/onboarding.md#autorole) olarak verilir (Discord bunu her katılımda bir hatayla reddediyordu).
-- **6. gün (06.12), bilgi kartları**:
-  - Yeni [`/roleinfo`](./features/utilities.mdx#roleinfo) komutu: bir rol hakkında her şey, kanal geçersiz kılmalarında aldığı tehlikeli izinler dahil. Moderatörler ayrıca onu kullanan RaidProtect ayarlarını ve rol RaidProtect'in üstündeyse veya herkes tarafından etiketlenebiliyorsa bir uyarı görür.
-  - Yeni [`/channel info`](./features/utilities.mdx#channel-info) komutu: bir kanalı kimin gördüğü, her rolün geçersiz kılmaları (tehlikeli izinler kalın), @everyone'ın orada tehlikeli bir izni varsa bir uyarı ve onu kullanan RaidProtect modülleri.
-  - Yeni [`/emojis info`](./features/utilities.mdx#emojis-info) komutu: sunucunun, başka bir sunucunun veya varsayılan bir emoji; onu kimin eklediği, ayrıldığı roller ve sunucuda kalan yuvalarla birlikte.
-  - Yeni [`/emojis roles`](./features/utilities.mdx#emojis-roles) komutu: bir emojiyi kullanabilecek rolleri ya da birkaçı hariç tüm rolleri seçin.
-- **7. gün (07.12), davetler**:
-  - Yeni [`/invites`](./features/invites.md) komutu: Discord'un 1.000 sınırına göre sunucunun davetleri; süresi dolan veya daha önce kullanılmış olanların oranı, en çok kullanılan 3 davet ve davet edilen kişiye ya da oluşturulan davete göre sıralanan en çok davet oluşturan 3 üye ile birlikte.
-  - Silinen davetler dahil, son 15 günde oluşturulan davetlerin bir [grafiği](./features/invites.md#chart).
-  - [Gelişmiş davetler oluşturun](./features/invites.md#create): önerilen veya özel süre sonu ve kullanım sayısı, geçici üyelik, katılımda verilen roller ve bir kullanıcı listesine (kimlikler veya dosya) ayrılmış davetler.
-  - Bir davet, hassas izinleri olan bir rolü (yönetici, yönetim, moderasyon…) asla vermez.
-  - [ScamLens](./features/scam-images.md#working), bir mesaj düzenlenerek eklenen görselleri de analiz eder.
-  - Düzeltme: [anti-spam](./features/anti-spam.mdx) mesaj başına en fazla 2 bağlantı sayar ve birkaç bağlantı içeren bir mesaj artık tek başına bağlantı eşiğini tetiklemez.
-- **8. gün (08.12)**:
-  - `/settings` içindeki “**Genel**” sekmesinde yeni [“**Hiyerarşi**”](./setup.md#hierarchy) ekranı: RaidProtect'in veremediği, alamadığı ve yaptırım uygulayamadığı roller ve nedenleri.
-  - [Anti-spam](./features/anti-spam.mdx#config), her spam türü için bir girişi olan bir menüye dönüşüyor. İlk giriş mesajlardır; varsayılan süre ve herkese açık ceza mesajı onların ekranına taşınır. “**Yok say**” altında ekran, ekibin izinleri sayesinde muaf olup olmadığını belirtir.
-  - `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` ve `/tempjail` komutlarında yeni `delete-invites` seçeneği ve sağ tıkla açılan Yaptırım uygula penceresinde yeni kutu: RaidProtect, yaptırım uygulandıktan sonra [üyenin oluşturduğu davetleri siler](./features/sanctions.mdx#delete-invites). Yaptırımın logu silinen davet sayısını belirtir.
-  - <span className="badge-premium">Premium</span> Ya da Discord üzerinden yapılan yasaklamalar ve atmalar dahil, seçtiğiniz yaptırımlardan sonra otomatik olarak. Yaptırımların “**Cezalandırılan üyenin temizliği**” satırı bu ayarı ve yasaklamada silinen mesajları bir araya getirir.
-  - Özel URL, kullanıldığı anda [en çok kullanılan davetler](./features/invites.md#stats) arasında görünür.
-  - <span className="badge-premium">Premium</span> `/invites` içinde [davetlerin otomatik sınırı](./features/invites.md#auto-limit) (999, 990 veya 950): sınırın üzerinde en eski ve en az kullanılan davetler silinir. Artık test aşamasında değil.
 
-## Logging Update <span className="badge-experiment">Deneme</span> {#logging-update}
+## 3.8.0 Logging Update <span className="badge-experiment">Deneme</span> {#3-8-0}
 
 :::info Deneme
 Logging Update deneme aşamasındadır ve [Premium](/tr/premium) sunucular için herkese açık betadır. İçeriği hâlâ değişebilir.

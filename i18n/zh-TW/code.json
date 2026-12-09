@@ -6014,6 +6014,14 @@
     "message": "角色會被移除，並在解除監禁時恢復。",
     "description": "Mockup /settings V2"
   },
+  "mockup.v2.jail.nicknameLock": {
+    "message": "暱稱鎖頭",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.jail.nicknameLockHint": {
+    "message": "監禁時，RaidProtect 會在成員暱稱前加上 🔒，並在解除監禁時移除。",
+    "description": "Mockup /settings V2"
+  },
   "mockup.v2.mute.desc": {
     "message": "設定**禁言角色**，在時長較長時使用基於角色的處罰，而非 Discord 超時。當禁言時長超過設定的閾值時，機器人會自動為該成員指派禁言角色，而不再套用 Discord 超時。",
     "description": "Mockup /settings V2"
@@ -6888,6 +6896,14 @@
   },
   "mockup.v2.servers.title": {
     "message": "對其他伺服器的引用",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.automod.disabled.text": {
+    "message": "**此過濾器已停用**：上方的規則不會生效。",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.automod.disabled.enable": {
+    "message": "啟用",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.servers.desc": {

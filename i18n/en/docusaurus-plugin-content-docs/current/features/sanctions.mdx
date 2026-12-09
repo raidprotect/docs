@@ -31,7 +31,7 @@ Every recorded sanction contains: the sanctioned user, the responsible moderator
 
 The `/sanctions search` command lets you search for sanctions in the history using different criteria.
 
-Use the command: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type]```
+Use the command: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
 
 - `[user]`: Search for all sanctions of a specific user. If this account is part of a group of [alt accounts](./alt-accounts.md), the sanctions of the linked accounts also appear.
 - `[moderator]`: Search for all sanctions applied by a specific moderator.
@@ -40,6 +40,7 @@ Use the command: ```/sanctions search [user] [moderator] [type] [reason] [date] 
 - `[date]`: Filter by sanction date.
 - `[status]`: Filter by sanction status (Active, Expired, Canceled).
 - `[moderator_type]`: Filter by moderator type (Human actions, Automated actions, RaidProtect actions, Discord actions, Antispam, Expiration, Antiscam, HoneyPot, Discord Automod, Discord Expiration).
+- `[public]`: [post the results in the channel](#public) instead of keeping them to yourself.
 
 ![Screenshot of sanctions search](../assets/rp-sanctions-search.webp)
 
@@ -51,11 +52,26 @@ You can combine multiple criteria to refine your search. For example, search for
 
 The `/sanctions info` command lets you get detailed information about a specific sanction.
 
-Use the command: ```/sanctions info (id)```
+Use the command: ```/sanctions info (id) [public]```
 
-Replace `(id)` with the ID of the sanction you want to view.
+Replace `(id)` with the ID of the sanction you want to view. Add `[public]` to [post it in the channel](#public).
 
 ![Screenshot of sanction information](../assets/rp-sanctions-info.webp)
+
+## 📢 Share a reply with the team {#public}
+
+The replies of `/sanctions search`, `/sanctions info` and [`/modview`](./moderation.mdx#modview) are only visible to you. For the whole team to see the same message, post them in the channel:
+
+- with the command's `public` option: the reply shows directly in the channel;
+- or with the "**Make public**" button under the reply. On `/modview`, a confirmation window opens first, then your private copy is deleted.
+
+The posted reply is complete, nothing is hidden. On a `/modview` view, the member's internal note, linked accounts and last deleted message become visible to the whole channel: post it in a staff-only channel.
+
+On the posted message, only the person who ran the command can use the buttons.
+
+:::info
+RaidProtect needs the **Send Messages** permission in the channel (**Send Messages in Threads** in a thread). Without it, the reply stays private, with a warning that names the missing permission.
+:::
 
 ## ✏️ Edit a sanction {#edit}
 
@@ -80,6 +96,29 @@ Use the command: ```/sanctions delete (id) [reason]```
 Replace `(id)` with the ID of the sanction to delete. The `[reason]` parameter lets you **justify the deletion**, which will be recorded in the logs.
 
 ![Screenshot of sanction deletion](../assets/rp-sanctions-delete.webp)
+
+## 🧹 Clear a record {#clear}
+
+The `/sanctions clear` command deletes a member's sanction history in one go, or the whole server's.
+
+Use the command: ```/sanctions clear [user] [reason]```
+
+- `[user]`: the member whose record you clear. Left empty, the **whole server's** record is cleared.
+- `[reason]`: the reason for the deletion, recorded in the logs.
+
+Before anything is deleted, a preview gives the number of sanctions to be deleted, by type. Confirm with "**Delete**", or keep the record as it is.
+
+Clearing a record only erases the history, nothing is lifted on Discord:
+
+- sanctions **still running** are kept: bans, jails, mutes, quarantines, voice bans and voice mutes that haven't ended yet. To lift one, use [`/sanctions delete`](#delete);
+- timeouts are removed from the history: Discord lifts them on its own when they end;
+- reports and notes are not affected.
+
+Clearing a member's record requires the **Manage Server** permission.
+
+:::warning
+Clearing the **whole server's** record is reserved for the **server owner**, possible once every 24 hours, and permanent. To confirm, they retype the server name in a window.
+:::
 
 ## Sanction statuses {#status}
 
@@ -158,6 +197,12 @@ In the Jail screen, the "**Role handling on jail**" selector controls what RaidP
 
 - "**Add the jail role**" *(default)*: the member keeps their roles, the jail role is added.
 - "**Replace all roles**": we **remove all of the member's roles** for the duration of the jail and restore them on release. Stricter, this prevents a role with explicit permissions from bypassing the Jail role's restrictions.
+
+#### Nickname padlock {#jail-nickname}
+
+Turn on "**Nickname padlock**" on the Jail screen to spot jailed members at a glance: on jail, RaidProtect adds 🔒 in front of the member's nickname, and removes it on release. The setting is off by default.
+
+RaidProtect needs the **Manage Nicknames** permission, and its role must be above the member's highest role. The server owner's nickname cannot be changed. When the padlock cannot be added or removed, RaidProtect says why.
 
 ### Synced Discord quarantine {#discord-quarantine}
 

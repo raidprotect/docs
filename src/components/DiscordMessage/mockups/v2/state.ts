@@ -24,6 +24,7 @@ export interface State {
   recapFeed: boolean;
   slowmodeChannel: boolean;
   quarantineSync: boolean;
+  jailNicknameLock: boolean;
   serverRefs: boolean;
   files: boolean;
   filesDisguised: boolean;
@@ -50,6 +51,7 @@ export const INITIAL: State = {
   recapFeed: true,
   slowmodeChannel: true,
   quarantineSync: true,
+  jailNicknameLock: false,
   serverRefs: true,
   files: true,
   filesDisguised: true,

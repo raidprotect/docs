@@ -31,7 +31,7 @@ Kaydedilen tüm yaptırımlar şunları içerir: yaptırım uygulanan kullanıc�
 
 `/sanctions search` komutu, geçmişte çeşitli ölçütlere göre yaptırım aramanızı sağlar.
 
-Şu komutu kullanın: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type]```
+Şu komutu kullanın: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
 
 - `[user]`: belirli bir kullanıcının tüm yaptırımlarını arar. Bu hesap bir [çift hesap](./alt-accounts.md) grubunun parçasıysa bağlı hesapların yaptırımları da görünür.
 - `[moderator]`: belirli bir moderatörün uyguladığı tüm yaptırımları arar.
@@ -40,6 +40,7 @@ Kaydedilen tüm yaptırımlar şunları içerir: yaptırım uygulanan kullanıc�
 - `[date]`: yaptırımın tarihine göre filtreler.
 - `[status]`: yaptırımın durumuna göre filtreler (Aktif, Süresi doldu, İptal edildi).
 - `[moderator_type]`: moderatör türüne göre filtreler (İnsan işlemleri, Otomatik işlemler, RaidProtect işlemleri, Discord işlemleri, Antispam, Süre dolumu, Antiscam, HoneyPot, Discord Automod, Discord Süre Dolumu).
+- `[public]`: sonuçları kendinize saklamak yerine [kanalda yayınlar](#public).
 
 ![Yaptırım arama ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
 
@@ -51,11 +52,26 @@ Aramanızı daraltmak için birkaç ölçütü birleştirebilirsiniz. Örneğin 
 
 `/sanctions info` komutu, belirli bir yaptırım hakkında ayrıntılı bilgi almanızı sağlar.
 
-Şu komutu kullanın: ```/sanctions info (id)```
+Şu komutu kullanın: ```/sanctions info (id) [public]```
 
-`(id)` yerine görüntülemek istediğiniz yaptırımın kimliğini yazın.
+`(id)` yerine görüntülemek istediğiniz yaptırımın kimliğini yazın. [Yaptırım kartını kanalda yayınlamak](#public) için `[public]` ekleyin.
 
 ![Bir yaptırımın bilgisinin ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+
+## 📢 Bir yanıtı ekiple paylaşma {#public}
+
+`/sanctions search`, `/sanctions info` ve [`/modview`](./moderation.mdx#modview) yanıtlarını yalnızca siz görürsünüz. Tüm ekibin aynı mesajı inceleyebilmesi için bunları kanalda yayınlayın:
+
+- komutun `public` seçeneğiyle: yanıt doğrudan kanalda görüntülenir;
+- ya da yanıtın altındaki “**Herkese aç**” düğmesiyle. `/modview` için önce bir onay penceresi açılır, ardından size özel kopya silinir.
+
+Yayınlanan yanıt eksiksizdir, hiçbir şey gizlenmez. Bir `/modview` görünümünde üyenin dahili notu, bağlı hesapları ve son silinen mesajı kanaldaki herkese görünür hâle gelir: görünümü ekibe ayrılmış bir kanalda yayınlayın.
+
+Yayınlanan mesajdaki düğmeleri yalnızca komutu çalıştıran kişi kullanabilir.
+
+:::info
+RaidProtect'in kanalda **Mesaj gönder** iznine (bir alt başlıkta **Alt başlıklarda mesaj gönder** iznine) ihtiyacı vardır. Bu izin olmadan yanıt size özel kalır ve eksik izni belirten bir uyarı gösterilir.
+:::
 
 ## ✏️ Bir yaptırımı değiştirme {#edit}
 
@@ -80,6 +96,29 @@ Bir yaptırımı değiştirmek geçmişteki kaydı günceller ama Discord'da uyg
 `(id)` yerine silinecek yaptırımın kimliğini yazın. `[reason]` parametresi, loglara kaydedilecek **silmenin gerekçesini belirtmeyi** sağlar.
 
 ![Bir yaptırımın silinmesinin ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
+
+## 🧹 Bir sicili temizleme {#clear}
+
+`/sanctions clear` komutu, bir üyenin ya da tüm sunucunun yaptırım geçmişini tek seferde siler.
+
+Şu komutu kullanın: ```/sanctions clear [user] [reason]```
+
+- `[user]`: sicilini temizlediğiniz üye. Boş bırakılırsa **tüm sunucunun** sicili temizlenir.
+- `[reason]`: silmenin sebebi, loglara kaydedilir.
+
+Herhangi bir silme işleminden önce bir önizleme, silinecek yaptırımların sayısını türe göre gösterir. “**Sil**” ile onaylayın ya da sicili olduğu gibi bırakın.
+
+Bir sicili temizlemek yalnızca geçmişi siler, Discord'da hiçbir yaptırım kaldırılmaz:
+
+- **hâlâ devam eden** yaptırımlar korunur: henüz bitmemiş yasaklamalar, jail'ler, susturmalar, karantinalar, ses yasaklamaları ve ses susturmaları. Bunlardan birini kaldırmak için [`/sanctions delete`](#delete) komutunu kullanın;
+- timeout'lar geçmişten silinir: Discord bunları süreleri dolunca kendiliğinden kaldırır;
+- bildirimlere ve notlara dokunulmaz.
+
+Bir üyenin sicilini temizlemek **Sunucuyu Yönet** izni gerektirir.
+
+:::warning
+**Tüm sunucunun** sicilini temizlemek **sunucu sahibine** ayrılmıştır, 24 saatte bir yapılabilir ve kalıcıdır. Onaylamak için sunucu sahibi, açılan pencereye sunucunun adını aynen yazar.
+:::
 
 ## Yaptırım durumları {#status}
 
@@ -158,6 +197,12 @@ Jail ekranında “**Jail sırasında rol yönetimi**” seçicisi, bir üye hap
 
 - “**Jail rolünü ekle**” *(varsayılan)*: üye rollerini korur, jail rolü eklenir.
 - “**Tüm rolleri değiştir**”: hapis süresince **üyenin tüm rollerini kaldırırız** ve serbest bırakıldığında onları geri yükleriz. Daha katıdır; açık izinleri olan bir rolün Jail rolünün kısıtlamalarını atlatmasını önler.
+
+#### Takma ad kilidi {#jail-nickname}
+
+Hapsedilen üyeleri bir bakışta ayırt etmek için Jail ekranında “**Takma ad kilidi**” ayarını etkinleştirin: jail sırasında RaidProtect üyenin takma adının başına 🔒 ekler ve üye serbest bırakıldığında kaldırır. Ayar varsayılan olarak devre dışıdır.
+
+RaidProtect'in **Takma Adları Yönet** iznine ihtiyacı vardır ve rolü, üyenin en yüksek rolünün üzerinde olmalıdır. Sunucu sahibinin takma adı değiştirilemez. Kilit eklenemediğinde veya kaldırılamadığında RaidProtect bunun nedenini belirtir.
 
 ### Senkronize Discord karantinası {#discord-quarantine}
 

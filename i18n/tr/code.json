@@ -6416,6 +6416,14 @@
     "message": "Roller kaldırılır, ardından unjail'de geri yüklenir.",
     "description": "Mockup /settings V2"
   },
+  "mockup.v2.jail.nicknameLock": {
+    "message": "Takma ad kilidi",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.jail.nicknameLockHint": {
+    "message": "Jail'e atılan üyenin takma adının başına RaidProtect 🔒 ekler ve jail kalkınca kaldırır.",
+    "description": "Mockup /settings V2"
+  },
   "mockup.v2.mute.desc": {
     "message": "Uzun süreler için Discord timeout yerine rol tabanlı bir ceza kullanmak için **Mute rolünü** yapılandırın. Mute süresi tanımlanan eşiği aştığında, bot Discord timeout uygulamak yerine ilgili üyeye otomatik olarak Mute rolünü atar.",
     "description": "Mockup /settings V2"
@@ -7290,6 +7298,14 @@
   },
   "mockup.v2.servers.title": {
     "message": "Diğer sunuculara yapılan atıflar",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.automod.disabled.text": {
+    "message": "**Filtre devre dışı**: yukarıdaki kurallar uygulanmıyor.",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.automod.disabled.enable": {
+    "message": "Etkinleştir",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.servers.desc": {

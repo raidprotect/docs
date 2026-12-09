@@ -6482,6 +6482,14 @@
     "message": "ロールはいったん外され、Jail 解除時に元に戻されます。",
     "description": "Mockup /settings V2"
   },
+  "mockup.v2.jail.nicknameLock": {
+    "message": "ニックネームの 🔒",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.jail.nicknameLockHint": {
+    "message": "Jail 時に RaidProtect がメンバーのニックネームの先頭に 🔒 を付け、Jail の解除時に外します。",
+    "description": "Mockup /settings V2"
+  },
   "mockup.v2.mute.desc": {
     "message": "**ミュートロール**を設定すると、長い期間の場合に Discord のタイムアウトではなくロールによる処罰を使えます。ミュートの期間が設定したしきい値を超えると、ボットは Discord のタイムアウトではなくミュートロールを自動で付与します。",
     "description": "Mockup /settings V2"
@@ -7356,6 +7364,14 @@
   },
   "mockup.v2.servers.title": {
     "message": "他のサーバーへの参照",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.automod.disabled.text": {
+    "message": "**このフィルターは無効です**：上記のルールは適用されません。",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.automod.disabled.enable": {
+    "message": "有効にする",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.servers.desc": {

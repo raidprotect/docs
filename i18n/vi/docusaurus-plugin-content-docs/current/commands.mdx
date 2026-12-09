@@ -55,7 +55,7 @@ Tất cả các lệnh của RaidProtect, được nhóm theo danh mục. Nhấp
 |---|---|---|
 | [`/clear`](./features/moderation.mdx#clear) | `/clear (amount) [@user]` | Xóa từ 2 đến 100 tin nhắn trong một kênh. |
 | [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | Lấy lại tin nhắn bị xóa gần nhất trong kênh hoặc của một người dùng (1 giờ, cần bật lưu đệm tin nhắn; 30 phút miễn phí và 24 giờ Premium với [Logging Update](./features/logs.md#cache)). |
-| [`/modview`](./features/moderation.mdx#modview) | `/modview (@user)` | Mở chế độ xem kiểm duyệt tập trung của một thành viên (hình phạt, ghi chú, snipe). |
+| [`/modview`](./features/moderation.mdx#modview) | `/modview (@user) [public]` | Mở chế độ xem kiểm duyệt tập trung của một thành viên (hình phạt, ghi chú, snipe), để bạn xem riêng hoặc đăng lên kênh. |
 | [`/note`](./features/moderation.mdx#note) | `/note (@user)` | Thêm hoặc sửa ghi chú kiểm duyệt nội bộ của một thành viên. |
 | [`/nick`](./features/moderation.mdx#nick) | `/nick (@user) [pseudo]` | Đổi biệt danh của một thành viên trên máy chủ (để trống để đặt lại). |
 | [`/onduty`](./features/moderation.mdx#onduty) | `/onduty` | Thêm hoặc gỡ vai trò “đang trực” của người kiểm duyệt dùng lệnh. |
@@ -72,10 +72,11 @@ Tất cả các lệnh của RaidProtect, được nhóm theo danh mục. Nhấp
 
 | Lệnh | Mẫu lệnh | Mô tả |
 |---|---|---|
-| [`/sanctions search`](./features/sanctions.mdx#search) | `/sanctions search [@user] [@moderator] [type] [reason] [date] [status] [moderator_type]` | Tìm trong lịch sử với các bộ lọc (người dùng, người kiểm duyệt, loại, ngày, trạng thái…). |
-| [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id)` | Hiển thị chi tiết của một hình phạt. |
+| [`/sanctions search`](./features/sanctions.mdx#search) | `/sanctions search [@user] [@moderator] [type] [reason] [date] [status] [moderator_type] [public]` | Tìm trong lịch sử với các bộ lọc (người dùng, người kiểm duyệt, loại, ngày, trạng thái…). |
+| [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id) [public]` | Hiển thị chi tiết của một hình phạt. |
 | [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | Sửa lý do hoặc thời lượng của một hình phạt hiện có. |
 | [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | Xóa một hình phạt khỏi lịch sử. |
+| [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason]` | Xóa hồ sơ của một thành viên, hoặc của toàn bộ máy chủ (chỉ chủ máy chủ). Các hình phạt đang hiệu lực được giữ lại. |
 | [`/my-sanctions`](./features/utilities.mdx#my-sanctions) | `/my-sanctions` | Cho phép một thành viên xem hình phạt của chính mình. |
 | [`/alt`](./features/alt-accounts.md) | `/alt [@thanhvien] [@khac]` | Liên kết các tài khoản của cùng một người để họ dùng chung hình phạt (Identity Update, đang thử nghiệm, đã có ở bản beta). |
 

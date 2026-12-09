@@ -31,7 +31,7 @@ RaidProtect 的处罚记录可让您跟踪和管理服务器上执行的所有[�
 
 `/sanctions search` 命令可让您按不同条件在记录中搜索处罚。
 
-使用命令：```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type]```
+使用命令：```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
 
 - `[user]`：搜索某位特定用户的所有处罚。如果该账号属于某个[多账号](./alt-accounts.md)分组，则关联账号的处罚也会显示。
 - `[moderator]`：搜索某位特定管理员执行的所有处罚。
@@ -40,6 +40,7 @@ RaidProtect 的处罚记录可让您跟踪和管理服务器上执行的所有[�
 - `[date]`：按处罚日期筛选。
 - `[status]`：按处罚状态筛选（生效中、已过期、已取消）。
 - `[moderator_type]`：按管理员类型筛选（人工操作、自动化操作、RaidProtect 操作、Discord 操作、Antispam、自动过期、Antiscam、HoneyPot、Discord Automod、Discord 自动过期）。
+- `[public]`：将结果[发布到频道中](#public)，而不是仅自己可见。
 
 ![处罚搜索截图](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
 
@@ -51,11 +52,26 @@ RaidProtect 的处罚记录可让您跟踪和管理服务器上执行的所有[�
 
 `/sanctions info` 命令可让您获取某条特定处罚的详细信息。
 
-使用命令：```/sanctions info (id)```
+使用命令：```/sanctions info (id) [public]```
 
-将 `(id)` 替换为您要查看的处罚的 ID。
+将 `(id)` 替换为您要查看的处罚的 ID。添加 `[public]` 可[将详情发布到频道中](#public)。
 
 ![处罚信息截图](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+
+## 📢 与团队共享回复 {#public}
+
+`/sanctions search`、`/sanctions info` 和 [`/modview`](./moderation.mdx#modview) 的回复仅您自己可见。若要让整个团队查看同一条消息，可以将它们发布到频道中：
+
+- 使用命令的 `public` 选项：回复会直接显示在频道中；
+- 或使用回复下方的“**公开**”按钮。在 `/modview` 上，会先打开一个确认窗口，然后删除您的私人副本。
+
+发布的回复是完整的，不会隐藏任何内容。在 `/modview` 视图中，成员的内部备注、关联账号和最近被删除的消息会对整个频道可见：请将其发布在仅限团队的频道中。
+
+在发布的消息上，只有执行命令的人才能使用按钮。
+
+:::info
+RaidProtect 需要频道中的“**发送消息**”权限（在子区中则需要“**在子区中发送消息**”权限）。没有该权限时，回复会保持私密，并显示一条指明缺失权限的警告。
+:::
 
 ## ✏️ 修改处罚 {#edit}
 
@@ -80,6 +96,29 @@ RaidProtect 的处罚记录可让您跟踪和管理服务器上执行的所有[�
 将 `(id)` 替换为要删除的处罚的 ID。`[reason]` 参数用于**说明删除的理由**，该理由会记录在日志中。
 
 ![处罚删除截图](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
+
+## 🧹 清空处罚记录 {#clear}
+
+`/sanctions clear` 命令可一次性删除某个成员的处罚记录，或整个服务器的处罚记录。
+
+使用命令：```/sanctions clear [user] [reason]```
+
+- `[user]`：要清空其处罚记录的成员。留空时，将清空**整个服务器**的处罚记录。
+- `[reason]`：删除的理由，会记录在日志中。
+
+删除之前，预览会按类型列出将被删除的处罚数量。点击“**删除**”确认，或点击“**保留记录**”保持原样。
+
+清空处罚记录只会删除历史，不会在 Discord 上解除任何处罚：
+
+- **仍在进行中**的处罚会被保留：尚未结束的封禁、监禁、禁言、隔离、语音封禁和语音禁言。如需解除其中某项，请使用 [`/sanctions delete`](#delete)；
+- 超时会从记录中删除：Discord 会在其结束时自动解除；
+- 举报和备注不受影响。
+
+清空某个成员的处罚记录需要“**管理服务器**”权限。
+
+:::warning
+清空**整个服务器**的处罚记录仅限**服务器所有者**操作，每 24 小时只能执行一次，且不可撤销。确认时，所有者需要在窗口中输入服务器名称。
+:::
 
 ## 处罚状态 {#status}
 
@@ -158,6 +197,12 @@ RaidProtect 的处罚记录可让您跟踪和管理服务器上执行的所有[�
 
 - “**添加监禁角色**”*（默认）*：成员保留其角色，并添加监禁角色。
 - “**替换所有角色**”：我们会在监禁期间**移除成员的所有角色**，并在其被释放时恢复。更为严格，可避免带有明确权限的角色绕过监禁角色的限制。
+
+#### 昵称加锁 {#jail-nickname}
+
+在监禁界面中启用“**昵称加锁**”，即可一眼认出被监禁的成员：成员被监禁时，RaidProtect 会在其昵称前加上 🔒，并在其被释放时移除。该设置默认停用。
+
+RaidProtect 需要“**管理昵称**”权限，且其角色必须高于该成员的最高角色。服务器所有者的昵称无法更改。当无法加上或移除 🔒 时，RaidProtect 会说明原因。
 
 ### 同步 Discord 隔离 {#discord-quarantine}
 

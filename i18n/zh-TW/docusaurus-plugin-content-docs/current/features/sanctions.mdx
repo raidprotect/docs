@@ -31,7 +31,7 @@ RaidProtect 的處罰紀錄讓您追蹤並管理伺服器上所有已施加的[�
 
 `/sanctions search` 指令讓您依不同條件在紀錄中搜尋處罰。
 
-使用指令：```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type]```
+使用指令：```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
 
 - `[user]`：搜尋特定使用者的所有處罰。如果該帳號屬於[多帳號](./alt-accounts.md)群組，關聯帳號的處罰也會出現。
 - `[moderator]`：搜尋特定管理人員施加的所有處罰。
@@ -40,6 +40,7 @@ RaidProtect 的處罰紀錄讓您追蹤並管理伺服器上所有已施加的[�
 - `[date]`：依處罰日期篩選。
 - `[status]`：依處罰狀態篩選（生效中、已過期、已取消）。
 - `[moderator_type]`：依管理人員類型篩選（人工操作、自動化操作、RaidProtect 操作、Discord 操作、Antispam、自動過期、Antiscam、HoneyPot、Discord Automod、Discord 自動過期）。
+- `[public]`：將結果[發布到頻道中](#public)，而不是只給自己看。
 
 ![搜尋處罰的截圖](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
 
@@ -51,11 +52,26 @@ RaidProtect 的處罰紀錄讓您追蹤並管理伺服器上所有已施加的[�
 
 `/sanctions info` 指令讓您取得特定處罰的詳細資訊。
 
-使用指令：```/sanctions info (id)```
+使用指令：```/sanctions info (id) [public]```
 
-將 `(id)` 替換為您想檢視的處罰 ID。
+將 `(id)` 替換為您想檢視的處罰 ID。加上 `[public]` 即可[將詳細資訊發布到頻道中](#public)。
 
 ![處罰資訊的截圖](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+
+## 📢 與團隊分享回覆 {#public}
+
+`/sanctions search`、`/sanctions info` 和 [`/modview`](./moderation.mdx#modview) 的回覆僅您自己看得到。若要讓整個團隊查看同一則訊息，可以將它們發布到頻道中：
+
+- 使用指令的 `public` 選項：回覆會直接顯示在頻道中；
+- 或使用回覆下方的「**公開發布**」按鈕。在 `/modview` 上，會先開啟確認視窗，接著刪除您的私人副本。
+
+發布的回覆是完整的，不會隱藏任何內容。在 `/modview` 檢視中，成員的內部備註、關聯帳號與最後一則被刪除的訊息會對整個頻道公開：請將它發布在僅限團隊的頻道中。
+
+在發布的訊息上，只有執行指令的人才能使用按鈕。
+
+:::info
+RaidProtect 需要頻道中的「**傳送訊息**」權限（在討論串中則需要「**在討論串中傳送訊息**」權限）。沒有這項權限時，回覆會保持私人，並顯示一則指出缺少哪項權限的警告。
+:::
 
 ## ✏️ 編輯處罰 {#edit}
 
@@ -80,6 +96,29 @@ RaidProtect 的處罰紀錄讓您追蹤並管理伺服器上所有已施加的[�
 將 `(id)` 替換為要刪除的處罰 ID。`[reason]` 參數用來**說明刪除的理由**，該理由將記錄在紀錄中。
 
 ![刪除處罰的截圖](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
+
+## 🧹 清空處罰紀錄 {#clear}
+
+`/sanctions clear` 指令可一次刪除某位成員的處罰紀錄，或整個伺服器的處罰紀錄。
+
+使用指令：```/sanctions clear [user] [reason]```
+
+- `[user]`：要清空處罰紀錄的成員。留空時，會清空**整個伺服器**的處罰紀錄。
+- `[reason]`：刪除的理由，將記錄在紀錄中。
+
+刪除之前，預覽會依類型列出將被刪除的處罰數量。點擊「**刪除**」確認，或點擊「**保留紀錄**」維持原狀。
+
+清空處罰紀錄只會刪除歷史，不會在 Discord 上解除任何處罰：
+
+- **仍在進行中**的處罰會被保留：尚未結束的停權、監禁、禁言、隔離、語音停權與語音禁言。若要解除其中一項，請使用 [`/sanctions delete`](#delete)；
+- 超時會從紀錄中刪除：Discord 會在其結束時自行解除；
+- 檢舉與備註不受影響。
+
+清空成員的處罰紀錄需要「**管理伺服器**」權限。
+
+:::warning
+清空**整個伺服器**的處罰紀錄僅限**伺服器擁有者**執行，每 24 小時只能進行一次，且無法復原。確認時，擁有者需要在視窗中重新輸入伺服器名稱。
+:::
 
 ## 處罰狀態 {#status}
 
@@ -158,6 +197,12 @@ RaidProtect 的處罰紀錄讓您追蹤並管理伺服器上所有已施加的[�
 
 - 「**新增監禁角色**」*（預設）*：成員保留原有角色，僅新增監禁角色。
 - 「**替換所有角色**」：我們會在監禁期間**移除該成員的所有角色**，並在他被釋放時恢復。這更為嚴格，可避免帶有明確權限的角色繞過監禁角色的限制。
+
+#### 暱稱鎖頭 {#jail-nickname}
+
+在 Jail 畫面中啟用「**暱稱鎖頭**」，即可一眼認出被監禁的成員：成員被監禁時，RaidProtect 會在其暱稱前加上 🔒，並在他獲釋時移除。此設定預設為停用。
+
+RaidProtect 需要「**管理暱稱**」權限，且其角色必須高於該成員的最高角色。伺服器擁有者的暱稱無法變更。無法加上或移除鎖頭時，RaidProtect 會說明原因。
 
 ### 同步 Discord 隔離 {#discord-quarantine}
 

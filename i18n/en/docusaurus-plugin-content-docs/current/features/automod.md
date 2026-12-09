@@ -17,6 +17,10 @@ To open it:
 
 <Settings start="automod" />
 
+:::tip
+While a filter is disabled, the bottom of its screen says so: "**This filter is disabled**: the rules above do not apply", with an "**Enable**" button.
+:::
+
 ## 🖼️ Scam images {#images}
 
 The **Images** filter deletes known scam images (crypto scams, fake giveaways, fake casino promotions) and sanctions their author. It is **enabled by default**, with nothing to configure.

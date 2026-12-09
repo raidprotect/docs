@@ -17,6 +17,10 @@ Açmak için:
 
 <Settings start="automod" />
 
+:::tip
+Bir filtre devre dışı olduğu sürece, ekranının altı bunu hatırlatır: “**Filtre devre dışı**: yukarıdaki kurallar uygulanmıyor”, yanında da bir “**Etkinleştir**” düğmesi bulunur.
+:::
+
 ## 🖼️ Dolandırıcılık görselleri {#images}
 
 **Görseller** filtresi bilinen dolandırıcılık görsellerini (kripto dolandırıcılıkları, sahte çekilişler, sahte kumarhane promosyonları) siler ve yazarlarına yaptırım uygular. Hiçbir şey yapılandırmadan **varsayılan olarak etkindir**.

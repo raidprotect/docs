@@ -55,7 +55,7 @@ RaidProtect のすべてのコマンドを、カテゴリー別にまとめて�
 |---|---|---|
 | [`/clear`](./features/moderation.mdx#clear) | `/clear (amount) [@user]` | チャンネル内のメッセージを 2〜100 件削除します。 |
 | [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | チャンネル内、またはユーザーの最後に削除されたメッセージを取得します（1 時間以内。メッセージのキャッシュが必要。[Logging Update](./features/logs.md#cache) では無料版 30 分、Premium 24 時間）。 |
-| [`/modview`](./features/moderation.mdx#modview) | `/modview (@user)` | メンバーの一元化されたモデレーションビュー（処罰、メモ、snipe）を開きます。 |
+| [`/modview`](./features/moderation.mdx#modview) | `/modview (@user) [public]` | メンバーの一元化されたモデレーションビュー（処罰、メモ、snipe）を開きます。自分だけで確認することも、チャンネルに公開することもできます。 |
 | [`/note`](./features/moderation.mdx#note) | `/note (@user)` | メンバーの内部モデレーションメモを追加または編集します。 |
 | [`/nick`](./features/moderation.mdx#nick) | `/nick (@user) [pseudo]` | サーバーでのメンバーのニックネームを変更します（空欄でリセット）。 |
 | [`/onduty`](./features/moderation.mdx#onduty) | `/onduty` | 使用したモデレーターに「勤務中」ロールを付与または外します。 |
@@ -72,10 +72,11 @@ RaidProtect のすべてのコマンドを、カテゴリー別にまとめて�
 
 | コマンド | プロトタイプ | 説明 |
 |---|---|---|
-| [`/sanctions search`](./features/sanctions.mdx#search) | `/sanctions search [@user] [@moderator] [type] [reason] [date] [status] [moderator_type]` | フィルター（ユーザー、モデレーター、種類、理由、日付、状態など）で履歴を検索します。 |
-| [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id)` | 処罰の詳細を表示します。 |
+| [`/sanctions search`](./features/sanctions.mdx#search) | `/sanctions search [@user] [@moderator] [type] [reason] [date] [status] [moderator_type] [public]` | フィルター（ユーザー、モデレーター、種類、理由、日付、状態など）で履歴を検索します。 |
+| [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id) [public]` | 処罰の詳細を表示します。 |
 | [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | 既存の処罰の理由または期間を変更します。 |
 | [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | 履歴から処罰を削除します。 |
+| [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason]` | メンバーの処罰履歴、またはサーバー全体の処罰履歴（所有者のみ）を消去します。実行中の処罰は保持されます。 |
 | [`/my-sanctions`](./features/utilities.mdx#my-sanctions) | `/my-sanctions` | メンバーが自分自身の処罰を確認できます。 |
 | [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | 同一人物のアカウントを連携し、処罰を共有させます（Identity Update、試験運用中、ベータで利用可能）。 |
 

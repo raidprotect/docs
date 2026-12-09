@@ -55,7 +55,7 @@ RaidProtect 的所有指令，依類別分組。點擊指令名稱即可前往�
 |---|---|---|
 | [`/clear`](./features/moderation.mdx#clear) | `/clear (amount) [@user]` | 刪除頻道中 2 到 100 則訊息。 |
 | [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | 找回頻道中或某位使用者最後被刪除的訊息（1 小時內，需要訊息快取；搭配 [Logging Update](./features/logs.md#cache)，免費版 30 分鐘、Premium 24 小時）。 |
-| [`/modview`](./features/moderation.mdx#modview) | `/modview (@user)` | 開啟成員的集中式管理檢視（處罰、備註、snipe）。 |
+| [`/modview`](./features/moderation.mdx#modview) | `/modview (@user) [public]` | 開啟成員的集中式管理檢視（處罰、備註、snipe），可以只留給自己看，也可以發布到頻道中。 |
 | [`/note`](./features/moderation.mdx#note) | `/note (@user)` | 新增或編輯成員的內部管理備註。 |
 | [`/nick`](./features/moderation.mdx#nick) | `/nick (@member) [pseudo]` | 變更成員在伺服器上的暱稱（留空則重設）。 |
 | [`/onduty`](./features/moderation.mdx#onduty) | `/onduty` | 為使用它的管理人員新增或移除「在勤」角色。 |
@@ -72,10 +72,11 @@ RaidProtect 的所有指令，依類別分組。點擊指令名稱即可前往�
 
 | 指令 | 原型 | 說明 |
 |---|---|---|
-| [`/sanctions search`](./features/sanctions.mdx#search) | `/sanctions search [@user] [@moderator] [type] [date] [status] [moderator_type]` | 使用篩選條件搜尋紀錄（使用者、管理人員、類型、日期、狀態……）。 |
-| [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id)` | 顯示處罰的詳細資訊。 |
+| [`/sanctions search`](./features/sanctions.mdx#search) | `/sanctions search [@user] [@moderator] [type] [date] [status] [moderator_type] [public]` | 使用篩選條件搜尋紀錄（使用者、管理人員、類型、日期、狀態……）。 |
+| [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id) [public]` | 顯示處罰的詳細資訊。 |
 | [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | 修改現有處罰的原因或時長。 |
 | [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | 從紀錄中刪除處罰。 |
+| [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason]` | 清空成員的處罰紀錄，或整個伺服器的處罰紀錄（僅限擁有者）。進行中的處罰會被保留。 |
 | [`/my-sanctions`](./features/utilities.mdx#my-sanctions) | `/my-sanctions` | 讓成員查看自己的處罰。 |
 | [`/alt`](./features/alt-accounts.md) | `/alt [@member] [@other]` | 關聯同一個人的帳號，使其共享處罰（Identity Update，實驗中，已在測試版中提供）。 |
 

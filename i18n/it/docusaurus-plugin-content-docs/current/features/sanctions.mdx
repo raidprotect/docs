@@ -31,7 +31,7 @@ Tutte le sanzioni registrate contengono: l'utente sanzionato, il moderatore resp
 
 Il comando `/sanctions search` ti permette di cercare sanzioni nella cronologia secondo diversi criteri.
 
-Usa il comando: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type]```
+Usa il comando: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
 
 - `[user]`: cercare tutte le sanzioni di un utente specifico. Se questo account fa parte di un gruppo di [doppi account](./alt-accounts.md), compaiono anche le sanzioni degli account collegati.
 - `[moderator]`: cercare tutte le sanzioni applicate da un moderatore specifico.
@@ -40,6 +40,7 @@ Usa il comando: ```/sanctions search [user] [moderator] [type] [reason] [date] [
 - `[date]`: filtrare per data della sanzione.
 - `[status]`: filtrare per stato della sanzione (Attiva, Scaduta, Annullata).
 - `[moderator_type]`: filtrare per tipo di moderatore (Azioni umane, Azioni Automatizzate, Azioni di RaidProtect, Azioni di Discord, Antispam, Scadenza, Antiscam, HoneyPot, Discord Automod, Discord Expiration).
+- `[public]`: [pubblicare i risultati nel canale](#public) invece di tenerli per te.
 
 ![Screenshot della ricerca delle sanzioni](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
 
@@ -51,11 +52,26 @@ Puoi combinare più criteri per affinare la ricerca. Per esempio, cercare tutti 
 
 Il comando `/sanctions info` ti permette di ottenere informazioni dettagliate su una sanzione specifica.
 
-Usa il comando: ```/sanctions info (id)```
+Usa il comando: ```/sanctions info (id) [public]```
 
-Sostituisci `(id)` con l'ID della sanzione che vuoi consultare.
+Sostituisci `(id)` con l'ID della sanzione che vuoi consultare. Aggiungi `[public]` per [pubblicare la scheda nel canale](#public).
 
 ![Screenshot delle informazioni di una sanzione](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+
+## 📢 Condividere una risposta con lo staff {#public}
+
+Le risposte di `/sanctions search`, `/sanctions info` e [`/modview`](./moderation.mdx#modview) sono visibili solo a te. Perché tutto lo staff consulti lo stesso messaggio, pubblicale nel canale:
+
+- con l'opzione `public` del comando: la risposta compare direttamente nel canale;
+- oppure con il pulsante “**Rendi pubblico**” sotto la risposta. Su `/modview` si apre prima una finestra di conferma, poi la tua copia privata viene eliminata.
+
+La risposta pubblicata è completa, non viene nascosto nulla. Su una scheda `/modview`, la nota interna, gli account collegati e l'ultimo messaggio eliminato del membro diventano visibili a tutto il canale: pubblicala in un canale riservato allo staff.
+
+Sul messaggio pubblicato, solo la persona che ha lanciato il comando può usare i pulsanti.
+
+:::info
+RaidProtect ha bisogno del permesso **Inviare messaggi** nel canale (**Inviare messaggi nei thread** in un thread). Senza di esso, la risposta resta privata, con un avviso che indica il permesso mancante.
+:::
 
 ## ✏️ Modificare una sanzione {#edit}
 
@@ -80,6 +96,29 @@ Usa il comando: ```/sanctions delete (id) [reason]```
 Sostituisci `(id)` con l'ID della sanzione da eliminare. Il parametro `[reason]` permette di **giustificare l'eliminazione**, che verrà registrata nei log.
 
 ![Screenshot dell'eliminazione di una sanzione](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
+
+## 🧹 Svuotare una fedina {#clear}
+
+Il comando `/sanctions clear` elimina in un colpo solo la cronologia delle sanzioni di un membro, o quella dell'intero server.
+
+Usa il comando: ```/sanctions clear [user] [reason]```
+
+- `[user]`: il membro di cui svuoti la fedina. Se lo lasci vuoto, viene svuotata la fedina dell'**intero server**.
+- `[reason]`: il motivo dell'eliminazione, registrato nei log.
+
+Prima di qualsiasi eliminazione, un'anteprima mostra il numero di sanzioni eliminate per tipo. Conferma con “**Elimina**”, oppure lascia la fedina com'è.
+
+Svuotare una fedina cancella solo la cronologia, su Discord non viene revocato nulla:
+
+- le sanzioni **ancora in corso** vengono conservate: ban, jail, mute, quarantene, ban e mute vocali non ancora terminati. Per revocarne una, usa [`/sanctions delete`](#delete);
+- i timeout vengono eliminati dalla cronologia: Discord li revoca da solo alla loro scadenza;
+- segnalazioni e note non vengono toccate.
+
+Svuotare la fedina di un membro richiede il permesso **Gestire il server**.
+
+:::warning
+Svuotare la fedina dell'**intero server** è riservato al **proprietario del server**, possibile una volta ogni 24 ore, e definitivo. Per confermare, deve ricopiare il nome del server in una finestra.
+:::
 
 ## Stati delle sanzioni {#status}
 
@@ -158,6 +197,12 @@ Nella schermata Jail, il selettore “**Gestione dei ruoli durante il jail**” 
 
 - “**Aggiungere il ruolo di jail**” *(predefinita)*: il membro mantiene i suoi ruoli, il ruolo di jail viene aggiunto.
 - “**Sostituire tutti i ruoli**”: **togliamo tutti i ruoli del membro** per la durata dell'imprigionamento e glieli ripristiniamo alla sua liberazione. Più severo, evita che un ruolo con permessi espliciti aggiri le restrizioni del ruolo Jail.
+
+#### Lucchetto sul nickname {#jail-nickname}
+
+Attiva “**Lucchetto sul nickname**” nella schermata Jail per riconoscere a colpo d'occhio i membri imprigionati: al jail, RaidProtect aggiunge 🔒 davanti al nickname del membro e lo rimuove alla sua liberazione. L'impostazione è disattivata per impostazione predefinita.
+
+RaidProtect ha bisogno del permesso **Gestire i nickname**, e il suo ruolo deve essere sopra il ruolo più alto del membro. Il nickname del proprietario del server non può essere cambiato. Quando il lucchetto non può essere aggiunto o rimosso, RaidProtect ne indica il motivo.
 
 ### Quarantena Discord sincronizzata {#discord-quarantine}
 

@@ -6395,6 +6395,14 @@
     "message": "Os cargos são removidos e restaurados ao soltar.",
     "description": "Settings V2 mockup (jail) - fr: Les rôles sont retirés puis restaurés à l'unjail."
   },
+  "mockup.v2.jail.nicknameLock": {
+    "message": "Cadeado no apelido",
+    "description": "Settings V2 mockup (jail) - fr: Les rôles sont retirés puis restaurés à l'unjail."
+  },
+  "mockup.v2.jail.nicknameLockHint": {
+    "message": "No jail, o RaidProtect adiciona 🔒 antes do apelido do membro e o remove quando o jail é levantado.",
+    "description": "Settings V2 mockup (jail) - fr: Les rôles sont retirés puis restaurés à l'unjail."
+  },
   "mockup.v2.mute.desc": {
     "message": "Configure o **Cargo de Mute** para usar uma sanção baseada em cargo em vez do timeout do Discord para durações prolongadas. Quando a duração do mute excede o limite definido, o bot atribuirá automaticamente o Cargo de Mute ao membro em vez de aplicar um timeout do Discord.",
     "description": "Settings V2 mockup (mute) - fr: Configurez le **rôle Mute** afin d'utiliser une sanction ..."
@@ -7269,6 +7277,14 @@
   },
   "mockup.v2.servers.title": {
     "message": "Referências a outros servidores",
+    "description": "Settings V2 mockup (servers) - fr: Références à d'autres serveurs"
+  },
+  "mockup.v2.automod.disabled.text": {
+    "message": "**O filtro está desativado**: as regras acima não se aplicam.",
+    "description": "Settings V2 mockup (servers) - fr: Références à d'autres serveurs"
+  },
+  "mockup.v2.automod.disabled.enable": {
+    "message": "Ativar",
     "description": "Settings V2 mockup (servers) - fr: Références à d'autres serveurs"
   },
   "mockup.v2.servers.desc": {

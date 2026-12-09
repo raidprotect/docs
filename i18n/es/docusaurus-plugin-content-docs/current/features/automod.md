@@ -17,6 +17,10 @@ Para abrirlo:
 
 <Settings start="automod" />
 
+:::tip
+Mientras un filtro está desactivado, el pie de su pantalla lo recuerda: “**El filtro está desactivado**: las reglas de arriba no se aplican”, con un botón “**Activar**”.
+:::
+
 ## 🖼️ Imágenes de estafa {#images}
 
 El filtro **Imágenes** elimina las imágenes de estafa conocidas (estafas cripto, falsos giveaways, falsas promociones de casinos) y sanciona a su autor. Está **activo por defecto**, sin configurar nada.

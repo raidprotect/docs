@@ -7,10 +7,63 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Discover the detailed list of changes made to RaidProtect.
 
-## 3.7 Advent Calendar (December 2026) {#3-7-0}
+## 3.7.X Advent Calendar (December 2026) {#3-7-0}
 
-Since December 1st, we have been releasing one new feature a day: this is RaidProtect's Advent Calendar. They are gathered here day by day, from versions 3.7.0 to 3.7.8, until the next major update.
+Since December 1st, we have been releasing one new feature a day: this is RaidProtect's Advent Calendar. They are gathered here day by day, from versions 3.7.0 to 3.7.10, until the next major update.
 
+- **Day 9 (12/09), moderation**:
+  - New `public` option on `/sanctions info`, `/sanctions search` and `/modview`, and a "**Make public**" button under their replies (the reply [shows in the channel](/docs/beta/features/sanctions#public) so the whole team can see the message). <SuggestionLink id="551" />
+  - New [`/sanctions clear`](/docs/beta/features/sanctions#clear) command: clear a member's record, or the whole server's (owner only). Sanctions still running (bans, jails, mutes…) are kept. <SuggestionLink id="548" />
+  - [Nickname lock](/docs/beta/features/sanctions#jail-nickname): a jailed member gets a 🔒 in front of their nickname, removed on release. Turn it on from the jail screen in `/settings`. <SuggestionLink id="602" />
+  - [Automod](/docs/beta/features/automod): a disabled filter (images, references to other servers, file extensions) now says so at the bottom of its screen, with a button to enable it.
+  - Fix: a member sent back to the captcha by a raid wave no longer gets a second welcome message after their verification.
+- **Day 8 (12/08)**:
+  - New ["**Hierarchy**"](./setup.md#hierarchy) screen in the "**General**" tab of `/settings`: the roles RaidProtect can neither give, remove, nor sanction, and why.
+  - The [anti-spam](./features/anti-spam.mdx#config) becomes a menu, with one entry per type of spam. Messages come first; the default duration and the public sanction message move to their screen. Under "**Ignore**", the screen shows whether staff are exempt through their permissions.
+  - New `delete-invites` option on `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` and `/tempjail`, and a new checkbox in the right-click Sanction User window: RaidProtect [deletes the invites the member created](./features/sanctions.mdx#delete-invites) once the sanction is applied. The sanction log gives the number of invites deleted.
+  - <span className="badge-premium">Premium</span> Or automatically after the sanctions of your choice, bans and kicks made from Discord included. The "**Sanctioned member cleanup**" row of the sanctions groups this setting with the messages deleted on ban.
+  - The vanity URL appears among the [most used invites](./features/invites.md#stats) once it has been used.
+  - <span className="badge-premium">Premium</span> [Automatic invite limit](./features/invites.md#auto-limit) in `/invites` (999, 990 or 950): beyond it, the oldest and least used invites are deleted. It is no longer in testing.
+- **Day 7 (12/07), invites**:
+  - New [`/invites`](./features/invites.md) command: the server's invites against Discord's 1,000 limit, with the share that expires or has already been used, the 3 most used invites and the top 3 creators, ranked by people invited or by invites created.
+  - A [chart](./features/invites.md#chart) of the invites created over the last 15 days, deleted invites included.
+  - [Create advanced invites](./features/invites.md#create): suggested or custom expiration and number of uses, temporary membership, roles given on arrival, and invites reserved for a list of users (IDs or file).
+  - An invite never gives a role with sensitive permissions (administrator, management, moderation...).
+  - [ScamLens](./features/scam-images.md#working) also analyzes images added to a message by editing it.
+  - Fix: the [anti-spam](./features/anti-spam.mdx) counts at most 2 links per message, and a message with several links no longer triggers the links threshold on its own.
+- **Day 6 (12/06), information cards**:
+  - New [`/roleinfo`](./features/utilities.mdx#roleinfo) command: everything about a role, including the dangerous permissions it receives in channel overrides. Moderators also see the RaidProtect settings that use it, and an alert if it is above RaidProtect or mentionable by everyone.
+  - New [`/channel info`](./features/utilities.mdx#channel-info) command: who sees a channel, each role's overrides (dangerous permissions in bold), an alert if @everyone has a dangerous permission there, and the RaidProtect modules that use it.
+  - New [`/emojis info`](./features/utilities.mdx#emojis-info) command: an emoji from the server, from another server or a default one, with who added it, the roles it is reserved for and the server's remaining slots.
+  - New [`/emojis roles`](./features/utilities.mdx#emojis-roles) command: choose the roles that can use an emoji, or all roles except a few.
+- **Day 5 (12/05), captcha**:
+  - New [captcha in Discord](./features/captcha.md#keypad), without the Activity: the member types the code from an image on a shuffled keypad.
+  - New challenge in the [Activity](./features/captcha.md#activity): connect the dots in order, without lifting your finger.
+  - The captcha resists attacks better, and the log of a success shows the challenge passed and the time taken.
+  - The captcha message is reposted automatically if it has been deleted.
+  - Fix: @everyone is no longer given as an [automatic role](./features/onboarding.md#autorole), on arrival or to bots (Discord refused it with an error on every arrival).
+- **Day 4 (12/04), welcome message overhaul**:
+  - New [Appearance](./features/onboarding.md#welcome-look) window: the message as an embed or in Discord's new layout, and the background of the welcome card (RaidProtect gradient, plain light or dark, or a color of your choice with **Premium**).
+  - [Several welcome texts](./features/onboarding.md#welcome-text), picked at random for each arrival: 2, or 4 with **Premium**.
+  - New `{user.created}` variable: the creation date of the newcomer's account.
+  - [Server guide buttons](./features/onboarding.md#welcome-buttons): the actions of your Server Guide become one-click buttons.
+  - The text is optional: the card can be sent on its own.
+  - The member mention is set in the new [Options](./features/onboarding.md#welcome-mention) window.
+- **Day 3 (12/03)**:
+  - [Automod](./features/automod.md), Other servers filter: the [server lists](./features/automod.md#servers-lists) have their own screen, with 25 more slots per list with **Premium** (50 instead of 25).
+  - New [list switches](./features/automod.md#servers-switches): allow all servers **verified** by Discord and **servers over 10,000 members**, deny **18+ servers** and **servers under 1,000 members**. Both member thresholds can be customized with **Premium**.
+  - [ScamLens](./features/scam-images.md): each list of the image catalog has [its own sanction](./features/scam-images.md#list-sanction) (**Premium**).
+  - Discord's AutoMod: the reason of [sanctions](./features/sanctions.mdx#working) names the triggered rule and quotes the blocked passage. A message already blocked by Discord is no longer deleted a second time, and our filters only sanction it if their sanction is heavier.
+  - Shortcuts in `/settings`: "**Create one for me**" comes to more channel and role selectors, and a role refused for its sensitive permissions is fixed in one click with "**Remove these permissions**".
+  - A "**Test the captcha**" button at the top of the Captcha screen opens the [Activity in test mode](./features/captcha.md#test-mode).
+- **Day 2 (12/02), captcha update**:
+  - End of the classic captcha: all verification goes through the [puzzle in the Activity](./features/captcha.md#activity), the interactive captcha. Servers still on the old captcha switch to it automatically, keeping their settings, and receive an explanation message in their logs. The details are in [our article](/en/blog/3.7.0-interactive-captcha).
+  - [If the Activity does not open](./features/captcha.md#fallback), the member can verify in their browser, on a page that goes through Discord's proxy.
+  - New [Activity consent](./features/captcha.md#consent) setting: disabled, asked of members in the EEA, or asked of everyone.
+  - The [Captcha screen alerts](./features/captcha.md#alerts) about the permissions of the **@Unverified** role and the channels it sees can be marked as OK.
+  - Kicks scheduled by the [timeout before kick](./features/captcha.md#timeout) are no longer lost when the bot restarts.
+  - The [anti-spam](./features/anti-spam.mdx) is more tolerant of GIFs sent from Discord.
+  - Most of the old commands move from embeds to Discord's components V2.
 - **Day 1 (12/01)**:
   - [Automod](./features/automod.md), Other servers filter: new [Exceptions](./features/automod.md#servers-ignored) screen. In addition to channels, the filter can ignore roles and members, on every server.
   - The [sanctions](./features/sanctions.mdx#config) settings screen is more compact: its options are grouped into "**Sync options**" and "**Visibility settings**".
@@ -20,55 +73,8 @@ Since December 1st, we have been releasing one new feature a day: this is RaidPr
     - The [HoneyPot](./features/honeypot.md) and [ScamLens](./features/scam-images.md) no longer sanction the same message twice.
     - The [welcome message](./features/onboarding.md#welcome-buttons) no longer breaks when one of its emojis has been deleted.
     - `/joinlock` errors are clearer.
-- **Day 2 (12/02), captcha update**:
-  - End of the classic captcha: all verification goes through the [puzzle in the Activity](./features/captcha.md#activity), the interactive captcha. Servers still on the old captcha switch to it automatically, keeping their settings, and receive an explanation message in their logs. The details are in [our article](/en/blog/3.7.0-interactive-captcha).
-  - [If the Activity does not open](./features/captcha.md#fallback), the member can verify in their browser, on a page that goes through Discord's proxy.
-  - New [Activity consent](./features/captcha.md#consent) setting: disabled, asked of members in the EEA, or asked of everyone.
-  - The [Captcha screen alerts](./features/captcha.md#alerts) about the permissions of the **@Unverified** role and the channels it sees can be marked as OK.
-  - Kicks scheduled by the [timeout before kick](./features/captcha.md#timeout) are no longer lost when the bot restarts.
-  - The [anti-spam](./features/anti-spam.mdx) is more tolerant of GIFs sent from Discord.
-  - Most of the old commands move from embeds to Discord's components V2.
-- **Day 3 (12/03)**:
-  - [Automod](./features/automod.md), Other servers filter: the [server lists](./features/automod.md#servers-lists) have their own screen, with 25 more slots per list with **Premium** (50 instead of 25).
-  - New [list switches](./features/automod.md#servers-switches): allow all servers **verified** by Discord and **servers over 10,000 members**, deny **18+ servers** and **servers under 1,000 members**. Both member thresholds can be customized with **Premium**.
-  - [ScamLens](./features/scam-images.md): each list of the image catalog has [its own sanction](./features/scam-images.md#list-sanction) (**Premium**).
-  - Discord's AutoMod: the reason of [sanctions](./features/sanctions.mdx#working) names the triggered rule and quotes the blocked passage. A message already blocked by Discord is no longer deleted a second time, and our filters only sanction it if their sanction is heavier.
-  - Shortcuts in `/settings`: "**Create one for me**" comes to more channel and role selectors, and a role refused for its sensitive permissions is fixed in one click with "**Remove these permissions**".
-  - A "**Test the captcha**" button at the top of the Captcha screen opens the [Activity in test mode](./features/captcha.md#test-mode).
-- **Day 4 (12/04), welcome message overhaul**:
-  - New [Appearance](./features/onboarding.md#welcome-look) window: the message as an embed or in Discord's new layout, and the background of the welcome card (RaidProtect gradient, plain light or dark, or a color of your choice with **Premium**).
-  - [Several welcome texts](./features/onboarding.md#welcome-text), picked at random for each arrival: 2, or 4 with **Premium**.
-  - New `{user.created}` variable: the creation date of the newcomer's account.
-  - [Server guide buttons](./features/onboarding.md#welcome-buttons): the actions of your Server Guide become one-click buttons.
-  - The text is optional: the card can be sent on its own.
-  - The member mention is set in the new [Options](./features/onboarding.md#welcome-mention) window.
-- **Day 5 (12/05), captcha**:
-  - New [captcha in Discord](./features/captcha.md#keypad), without the Activity: the member types the code from an image on a shuffled keypad.
-  - New challenge in the [Activity](./features/captcha.md#activity): connect the dots in order, without lifting your finger.
-  - The captcha resists attacks better, and the log of a success shows the challenge passed and the time taken.
-  - The captcha message is reposted automatically if it has been deleted.
-  - Fix: @everyone is no longer given as an [automatic role](./features/onboarding.md#autorole), on arrival or to bots (Discord refused it with an error on every arrival).
-- **Day 6 (12/06), information cards**:
-  - New [`/roleinfo`](./features/utilities.mdx#roleinfo) command: everything about a role, including the dangerous permissions it receives in channel overrides. Moderators also see the RaidProtect settings that use it, and an alert if it is above RaidProtect or mentionable by everyone.
-  - New [`/channel info`](./features/utilities.mdx#channel-info) command: who sees a channel, each role's overrides (dangerous permissions in bold), an alert if @everyone has a dangerous permission there, and the RaidProtect modules that use it.
-  - New [`/emojis info`](./features/utilities.mdx#emojis-info) command: an emoji from the server, from another server or a default one, with who added it, the roles it is reserved for and the server's remaining slots.
-  - New [`/emojis roles`](./features/utilities.mdx#emojis-roles) command: choose the roles that can use an emoji, or all roles except a few.
-- **Day 7 (12/07), invites**:
-  - New [`/invites`](./features/invites.md) command: the server's invites against Discord's 1,000 limit, with the share that expires or has already been used, the 3 most used invites and the top 3 creators, ranked by people invited or by invites created.
-  - A [chart](./features/invites.md#chart) of the invites created over the last 15 days, deleted invites included.
-  - [Create advanced invites](./features/invites.md#create): suggested or custom expiration and number of uses, temporary membership, roles given on arrival, and invites reserved for a list of users (IDs or file).
-  - An invite never gives a role with sensitive permissions (administrator, management, moderation...).
-  - [ScamLens](./features/scam-images.md#working) also analyzes images added to a message by editing it.
-  - Fix: the [anti-spam](./features/anti-spam.mdx) counts at most 2 links per message, and a message with several links no longer triggers the links threshold on its own.
-- **Day 8 (12/08)**:
-  - New ["**Hierarchy**"](./setup.md#hierarchy) screen in the "**General**" tab of `/settings`: the roles RaidProtect can neither give, remove, nor sanction, and why.
-  - The [anti-spam](./features/anti-spam.mdx#config) becomes a menu, with one entry per type of spam. Messages come first; the default duration and the public sanction message move to their screen. Under "**Ignore**", the screen shows whether staff are exempt through their permissions.
-  - New `delete-invites` option on `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` and `/tempjail`, and a new checkbox in the right-click Sanction User window: RaidProtect [deletes the invites the member created](./features/sanctions.mdx#delete-invites) once the sanction is applied. The sanction log gives the number of invites deleted.
-  - <span className="badge-premium">Premium</span> Or automatically after the sanctions of your choice, bans and kicks made from Discord included. The "**Sanctioned member cleanup**" row of the sanctions groups this setting with the messages deleted on ban.
-  - The vanity URL appears among the [most used invites](./features/invites.md#stats) once it has been used.
-  - <span className="badge-premium">Premium</span> [Automatic invite limit](./features/invites.md#auto-limit) in `/invites` (999, 990 or 950): beyond it, the oldest and least used invites are deleted. It is no longer in testing.
 
-## Logging Update <span className="badge-experiment">Experiment</span> {#logging-update}
+## 3.8.0 Logging Update <span className="badge-experiment">Experiment</span> {#3-8-0}
 
 :::info Experiment
 The Logging Update is an experiment and in public beta for [Premium](/en/premium) servers. Its content may still change.
