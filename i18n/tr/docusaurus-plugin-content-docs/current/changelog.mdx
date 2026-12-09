@@ -8,7 +8,7 @@ RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
 ## 3.7 Advent Takvimi (Aralık 2026) {#3-7-0}
 
-1 Aralık'tan beri her gün bir yenilik yayınlıyoruz: bu, RaidProtect'in Advent Takvimi. Yenilikler, bir sonraki büyük güncellemeye kadar 3.7.0'dan 3.7.8'e kadarki sürümlerle burada gün gün toplanır.
+1 Aralık'tan beri her gün bir yenilik yayınlıyoruz: bu, RaidProtect'in Advent Takvimi. Yenilikler, bir sonraki büyük güncellemeye kadar 3.7.0'dan 3.7.10'a kadarki sürümlerle burada gün gün toplanır.
 
 - **1. gün (01.12)**:
   - [Automod](./features/automod.md), Diğer sunucular filtresi: yeni [İstisnalar](./features/automod.md#servers-ignored) ekranı. Filtre, kanalların yanı sıra rolleri ve üyeleri de yok sayabilir, tüm sunucularda.
@@ -66,6 +66,12 @@ RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
   - <span className="badge-premium">Premium</span> Ya da Discord üzerinden yapılan yasaklamalar ve atmalar dahil, seçtiğiniz yaptırımlardan sonra otomatik olarak. Yaptırımların “**Cezalandırılan üyenin temizliği**” satırı bu ayarı ve yasaklamada silinen mesajları bir araya getirir.
   - Özel URL, kullanıldığı anda [en çok kullanılan davetler](./features/invites.md#stats) arasında görünür.
   - <span className="badge-premium">Premium</span> `/invites` içinde [davetlerin otomatik sınırı](./features/invites.md#auto-limit) (999, 990 veya 950): sınırın üzerinde en eski ve en az kullanılan davetler silinir. Artık test aşamasında değil.
+- **9. gün (09.12), moderasyon**:
+  - `/sanctions info`, `/sanctions search` ve `/modview` komutlarında yeni `public` seçeneği ve yanıtlarının altında “**Herkese aç**” düğmesi: tüm ekibin mesajı inceleyebilmesi için yanıt [kanalda görüntülenir](./features/sanctions.mdx#public). <SuggestionLink id="551" />
+  - Yeni [`/sanctions clear`](./features/sanctions.mdx#clear) komutu: bir üyenin ya da tüm sunucunun sicilini temizleyin (sunucunun tamamı için yalnızca sunucu sahibi). Hâlâ devam eden yaptırımlar (ban, jail, mute…) korunur. <SuggestionLink id="548" />
+  - [Takma ad kilidi](./features/sanctions.mdx#jail-nickname): jail'deki bir üyenin takma adının başında 🔒 bulunur ve serbest bırakıldığında kaldırılır. `/settings` içindeki jail ekranından etkinleştirilir. <SuggestionLink id="602" />
+  - [Automod](./features/automod.md): devre dışı bir filtre (görseller, diğer sunuculara yapılan göndermeler, dosya uzantıları) artık bunu ekranının altında belirtir ve onu etkinleştirmek için bir düğme sunar.
+  - Düzeltme: bir raid dalgası nedeniyle captcha'ya geri gönderilen bir üye, doğrulamasından sonra artık ikinci bir karşılama mesajı almaz.
 
 ## Logging Update <span className="badge-experiment">Deneme</span> {#logging-update}
 

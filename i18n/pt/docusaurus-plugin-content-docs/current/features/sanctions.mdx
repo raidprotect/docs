@@ -31,7 +31,7 @@ Todas as sanções registradas contêm: o usuário sancionado, o moderador respo
 
 O comando `/sanctions search` permite que você pesquise sanções no histórico segundo diferentes critérios.
 
-Use o comando: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type]```
+Use o comando: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
 
 - `[user]`: pesquisar todas as sanções de um usuário específico. Se essa conta fizer parte de um grupo de [contas duplicadas](./alt-accounts.md), as sanções das contas vinculadas também aparecem.
 - `[moderator]`: pesquisar todas as sanções aplicadas por um moderador específico.
@@ -40,6 +40,7 @@ Use o comando: ```/sanctions search [user] [moderator] [type] [reason] [date] [s
 - `[date]`: filtrar por data da sanção.
 - `[status]`: filtrar por status da sanção (Ativo, Expirado, Cancelado).
 - `[moderator_type]`: filtrar por tipo de moderador (Ações humanas, Ações automatizadas, Ações do RaidProtect, Ações do Discord, Antispam, Expiração, Antiscam, HoneyPot, Discord Automod, Discord Expiration).
+- `[public]`: [publicar os resultados no canal](#public) em vez de guardá-los só para você.
 
 ![Captura de tela da pesquisa de sanções](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
 
@@ -51,11 +52,26 @@ Você pode combinar vários critérios para refinar a sua pesquisa. Por exemplo,
 
 O comando `/sanctions info` permite que você obtenha informações detalhadas sobre uma sanção específica.
 
-Use o comando: ```/sanctions info (id)```
+Use o comando: ```/sanctions info (id) [public]```
 
-Substitua `(id)` pelo identificador da sanção que você deseja visualizar.
+Substitua `(id)` pelo identificador da sanção que você deseja visualizar. Adicione `[public]` para [publicá-la no canal](#public).
 
 ![Captura de tela das informações de uma sanção](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+
+## 📢 Compartilhar uma resposta com a equipe {#public}
+
+As respostas de `/sanctions search`, `/sanctions info` e [`/modview`](./moderation.mdx#modview) são visíveis apenas para você. Para que toda a equipe consulte a mesma mensagem, publique-as no canal:
+
+- com a opção `public` do comando: a resposta aparece diretamente no canal;
+- ou com o botão “**Tornar público**” abaixo da resposta. No `/modview`, uma janela de confirmação se abre primeiro, depois a sua cópia privada é excluída.
+
+A resposta publicada é completa, nada é ocultado. Em uma visualização do `/modview`, a anotação interna, as contas vinculadas e a última mensagem excluída do membro ficam visíveis para todo o canal: publique-a em um canal reservado à equipe.
+
+Na mensagem publicada, só a pessoa que usou o comando pode usar os botões.
+
+:::info
+O RaidProtect precisa da permissão **Enviar mensagens** no canal (**Enviar mensagens em tópicos** em um tópico). Sem ela, a resposta continua privada, com um aviso que indica a permissão que falta.
+:::
 
 ## ✏️ Editar uma sanção {#edit}
 
@@ -80,6 +96,29 @@ Use o comando: ```/sanctions delete (id) [reason]```
 Substitua `(id)` pelo identificador da sanção a excluir. O parâmetro `[reason]` permite **justificar a exclusão**, que será registrada nos logs.
 
 ![Captura de tela da exclusão de uma sanção](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
+
+## 🧹 Limpar uma ficha {#clear}
+
+O comando `/sanctions clear` exclui de uma vez o histórico de sanções de um membro, ou o do servidor inteiro.
+
+Use o comando: ```/sanctions clear [user] [reason]```
+
+- `[user]`: o membro cuja ficha você limpa. Se ficar vazio, é a ficha do **servidor inteiro** que é limpa.
+- `[reason]`: o motivo da exclusão, registrado nos logs.
+
+Antes de qualquer exclusão, uma prévia mostra o número de sanções que serão excluídas por tipo. Confirme com “**Remover**”, ou mantenha a ficha como está.
+
+Limpar uma ficha apaga apenas o histórico, nada é removido no Discord:
+
+- as sanções **ainda em andamento** são mantidas: banimentos, jails, mutes, quarentenas, banimentos e mutes de voz ainda não terminados. Para remover uma delas, use [`/sanctions delete`](#delete);
+- os timeouts são excluídos do histórico: o Discord os remove sozinho quando terminam;
+- as denúncias e as anotações não são afetadas.
+
+Limpar a ficha de um membro exige a permissão **Gerenciar servidor**.
+
+:::warning
+Limpar a ficha do **servidor inteiro** é reservado ao **proprietário do servidor**, possível uma vez a cada 24 horas, e definitivo. Para confirmar, ele digita o nome do servidor em uma janela.
+:::
 
 ## Status das sanções {#status}
 
@@ -158,6 +197,12 @@ Na tela Jail, o seletor “**Gestão de cargos ao prender**” controla o que o 
 
 - “**Adicionar o cargo de jail**” *(padrão)*: o membro mantém seus cargos, o cargo de jail é adicionado.
 - “**Substituir todos os cargos**”: **removemos todos os cargos do membro** durante o tempo de prisão e os restauramos quando ele é solto. Mais rigoroso, isso evita que um cargo com permissões explícitas contorne as restrições do cargo de Jail.
+
+#### Cadeado no apelido {#jail-nickname}
+
+Ative “**Cadeado no apelido**” na tela Jail para identificar num relance os membros presos: no jail, o RaidProtect adiciona 🔒 antes do apelido do membro, e o remove quando ele é solto. A configuração vem desativada por padrão.
+
+O RaidProtect precisa da permissão **Gerenciar apelidos**, e o cargo dele deve estar acima do cargo mais alto do membro. O apelido do proprietário do servidor não pode ser alterado. Quando o cadeado não pode ser colocado ou removido, o RaidProtect indica o motivo.
 
 ### Quarentena do Discord sincronizada {#discord-quarantine}
 

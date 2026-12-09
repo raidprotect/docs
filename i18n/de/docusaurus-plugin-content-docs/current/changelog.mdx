@@ -9,7 +9,7 @@ Entdecken Sie die detaillierte Liste der Änderungen an RaidProtect.
 
 ## 3.7 Adventskalender (Dezember 2026) {#3-7-0}
 
-Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der Adventskalender von RaidProtect. Sie sind hier Tag für Tag zusammengefasst, von Version 3.7.0 bis 3.7.8, bis zum nächsten großen Update.
+Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der Adventskalender von RaidProtect. Sie sind hier Tag für Tag zusammengefasst, von Version 3.7.0 bis 3.7.10, bis zum nächsten großen Update.
 
 - **Tag 1 (01/12)**:
   - [Automod](./features/automod.md), Filter Andere Server: neuer Bildschirm [Ausnahmen](./features/automod.md#servers-ignored). Zusätzlich zu Kanälen kann der Filter Rollen und Mitglieder ignorieren, auf allen Servern.
@@ -67,6 +67,12 @@ Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der A
   - <span className="badge-premium">Premium</span> Oder automatisch nach den Sanktionen Ihrer Wahl, Banns und Kicks direkt über Discord eingeschlossen. Die Zeile „**Aufräumen beim sanktionierten Mitglied**“ der Sanktionen fasst diese Einstellung und die beim Bann gelöschten Nachrichten zusammen.
   - Die eigene URL erscheint unter den [am häufigsten verwendeten Einladungen](./features/invites.md#stats), sobald sie verwendet wurde.
   - <span className="badge-premium">Premium</span> [Automatisches Limit der Einladungen](./features/invites.md#auto-limit) in `/invites` (999, 990 oder 950): Darüber werden die ältesten und am wenigsten verwendeten Einladungen gelöscht. Es ist nicht mehr im Test.
+- **Tag 9 (09/12), Moderation**:
+  - Neue Option `public` für `/sanctions info`, `/sanctions search` und `/modview` und Schaltfläche „**Veröffentlichen**“ unter ihren Antworten: Die Antwort [erscheint im Kanal](./features/sanctions.mdx#public), damit das ganze Team die Nachricht einsehen kann. <SuggestionLink id="551" />
+  - Neuer Befehl [`/sanctions clear`](./features/sanctions.mdx#clear): Leeren Sie das Sanktionsregister eines Mitglieds oder das des gesamten Servers (nur der Eigentümer). Noch laufende Sanktionen (Banns, Jails, Mutes…) bleiben erhalten. <SuggestionLink id="548" />
+  - [Schloss am Nickname](./features/sanctions.mdx#jail-nickname): Ein Mitglied im Jail trägt ein 🔒 vor seinem Spitznamen, das bei der Freilassung entfernt wird. Zu aktivieren auf dem Jail-Bildschirm in `/settings`. <SuggestionLink id="602" />
+  - [Automod](./features/automod.md): Ein deaktivierter Filter (Bilder, Verweise auf andere Server, Dateiendungen) weist jetzt unten auf seinem Bildschirm darauf hin, mit einer Schaltfläche, um ihn zu aktivieren.
+  - Korrektur: Ein Mitglied, das durch eine Raid-Welle zurück zum Captcha geschickt wurde, erhält nach seiner Verifizierung keine zweite Willkommensnachricht mehr.
 
 ## Logging Update <span className="badge-experiment">Experiment</span> {#logging-update}
 

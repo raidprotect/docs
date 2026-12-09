@@ -8,7 +8,7 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 ## 3.7 降臨曆（2026 年 12 月） {#3-7-0}
 
-從 12 月 1 日起，我們每天推出一項新功能：這就是 RaidProtect 的降臨曆。這些新功能會按日彙整在這裡，從 3.7.0 到 3.7.8 版，直到下一次大型更新。
+從 12 月 1 日起，我們每天推出一項新功能：這就是 RaidProtect 的降臨曆。這些新功能會按日彙整在這裡，從 3.7.0 到 3.7.10 版，直到下一次大型更新。
 
 - **第 1 天（12/01）**：
   - [Automod](./features/automod.md) 的其他伺服器過濾器：新的[例外](./features/automod.md#servers-ignored)畫面。除了頻道之外，此過濾器也可以忽略身分組與成員，適用於所有伺服器。
@@ -66,6 +66,12 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
   - <span className="badge-premium">Premium</span> 也可以在您選擇的處罰之後自動刪除，包括直接在 Discord 進行的停權與踢出。處罰設定中的「**被處分成員的清理**」這一列整合了此設定與停權時刪除的訊息。
   - 自訂網址只要被使用過，就會出現在[使用最多的邀請](./features/invites.md#stats)中。
   - <span className="badge-premium">Premium</span> `/invites` 中的[邀請自動上限](./features/invites.md#auto-limit)（999、990 或 950）：超過上限後，最舊且使用最少的邀請會被刪除。它已不再處於測試階段。
+- **第 9 天（12/09），管理**：
+  - `/sanctions info`、`/sanctions search` 和 `/modview` 新增 `public` 選項，回覆下方也新增「**公開發布**」按鈕：回覆會[顯示在頻道中](/docs/beta/features/sanctions#public)，讓整個團隊都能查看這則訊息。 <SuggestionLink id="551" />
+  - 新增 [`/sanctions clear`](/docs/beta/features/sanctions#clear) 指令：清空成員的處罰紀錄，或整個伺服器的處罰紀錄（僅限擁有者）。仍在進行中的處罰（停權、監禁、禁言……）會被保留。 <SuggestionLink id="548" />
+  - [暱稱鎖頭](/docs/beta/features/sanctions#jail-nickname)：被監禁成員的暱稱前會加上 🔒，並在獲釋時移除。可在 `/settings` 的 Jail 畫面中啟用。 <SuggestionLink id="602" />
+  - [Automod](/docs/beta/features/automod)：停用中的過濾器（圖片、其他伺服器的引用、副檔名）現在會在其畫面底部提示這一點，並附上啟用按鈕。
+  - 修正：因突襲潮而被送回驗證碼的成員，完成驗證後不會再收到第二則歡迎訊息。
 
 ## Logging Update <span className="badge-experiment">實驗</span> {#logging-update}
 

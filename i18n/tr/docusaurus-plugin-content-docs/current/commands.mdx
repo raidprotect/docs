@@ -55,7 +55,7 @@ Tüm RaidProtect komutları, kategoriye göre gruplandırılmıştır. Ayrıntı
 |---|---|---|
 | [`/clear`](./features/moderation.mdx#clear) | `/clear (sayı) [@user]` | Bir kanalda 2 ila 100 mesajı siler. |
 | [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | Kanalda veya bir kullanıcıdan silinen son mesajı getirir (1 saat, mesaj önbelleğinin etkin olmasını gerektirir; [Logging Update](./features/logs.md#cache) ile ücretsiz sürümde 30 dk, Premium'da 24 saat). |
-| [`/modview`](./features/moderation.mdx#modview) | `/modview (@user)` | Bir üyenin merkezi moderasyon görünümünü açar (yaptırımlar, not, snipe). |
+| [`/modview`](./features/moderation.mdx#modview) | `/modview (@user) [public]` | Bir üyenin merkezi moderasyon görünümünü açar (yaptırımlar, not, snipe); görünümü kendinize saklayabilir veya kanalda yayınlayabilirsiniz. |
 | [`/note`](./features/moderation.mdx#note) | `/note (@user)` | Bir üyenin dahili moderasyon notunu ekler veya düzenler. |
 | [`/nick`](./features/moderation.mdx#nick) | `/nick (@member) [takma]` | Bir üyenin sunucudaki takma adını değiştirir (sıfırlamak için boş bırakın). |
 | [`/onduty`](./features/moderation.mdx#onduty) | `/onduty` | Komutu kullanan moderatörün “görevde” rolünü ekler veya kaldırır. |
@@ -72,10 +72,11 @@ Tüm RaidProtect komutları, kategoriye göre gruplandırılmıştır. Ayrıntı
 
 | Komut | Prototip | Açıklama |
 |---|---|---|
-| [`/sanctions search`](./features/sanctions.mdx#search) | `/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type]` | Geçmişte filtrelerle arama yapar (kullanıcı, moderatör, tür, tarih, durum…). |
-| [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id)` | Bir yaptırımın ayrıntılarını gösterir. |
+| [`/sanctions search`](./features/sanctions.mdx#search) | `/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]` | Geçmişte filtrelerle arama yapar (kullanıcı, moderatör, tür, tarih, durum…). |
+| [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id) [public]` | Bir yaptırımın ayrıntılarını gösterir. |
 | [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | Mevcut bir yaptırımın sebebini veya süresini değiştirir. |
 | [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | Bir yaptırımı geçmişten siler. |
+| [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason]` | Bir üyenin ya da tüm sunucunun sicilini temizler (sunucunun tamamı için yalnızca sunucu sahibi). Devam eden yaptırımlar korunur. |
 | [`/yaptirimlarim`](./features/utilities.mdx#my-sanctions) | `/yaptirimlarim` | Bir üyenin kendi yaptırımlarını görüntülemesini sağlar. |
 | [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | Aynı kişiye ait hesapları, yaptırımlarını paylaşmaları için bağlar (Identity Update, deneme aşamasında, beta olarak kullanılabilir). |
 

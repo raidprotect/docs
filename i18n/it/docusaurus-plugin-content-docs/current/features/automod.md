@@ -17,6 +17,10 @@ Per aprirlo:
 
 <Settings start="automod" />
 
+:::tip
+Finché un filtro è disattivato, il fondo della sua schermata lo ricorda: “**Il filtro è disattivato**: le regole qui sopra non vengono applicate”, con un pulsante “**Attiva**”.
+:::
+
 ## 🖼️ Immagini di truffa {#images}
 
 Il filtro **Immagini** elimina le immagini di truffa note (truffe crypto, finti giveaway, false promozioni di casinò) e sanziona il loro autore. È **attivo per impostazione predefinita**, senza configurare nulla.

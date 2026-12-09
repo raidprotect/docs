@@ -8,7 +8,7 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 ## 3.7 降临节日历（2026 年 12 月） {#3-7-0}
 
-从 12 月 1 日起，我们每天推出一项新功能：这就是 RaidProtect 的降临节日历。这些新功能按天汇总于此，涵盖 3.7.0 至 3.7.8 版本，直到下一次大更新。
+从 12 月 1 日起，我们每天推出一项新功能：这就是 RaidProtect 的降临节日历。这些新功能按天汇总于此，涵盖 3.7.0 至 3.7.10 版本，直到下一次大更新。
 
 - **第 1 天（12 月 1 日）**：
   - [Automod](./features/automod.md) 的其他服务器过滤器：新增[例外](./features/automod.md#servers-ignored)界面。除频道外，该过滤器还可以忽略角色和成员，适用于所有服务器。
@@ -66,6 +66,12 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
   - <span className="badge-premium">Premium</span> 也可以在您选择的处罚之后自动删除，包括直接在 Discord 中进行的封禁和踢出。处罚设置中的“**清理被处罚的成员**”一行汇集了这项设置和封禁时删除的消息。
   - 自定义 URL 一经使用，就会出现在[使用最多的邀请](./features/invites.md#stats)中。
   - <span className="badge-premium">Premium</span> `/invites` 中的[邀请自动上限](./features/invites.md#auto-limit)（999、990 或 950）：超出后，最旧且使用最少的邀请会被删除。它已结束测试。
+- **第 9 天（12 月 9 日），管理**：
+  - `/sanctions info`、`/sanctions search` 和 `/modview` 新增 `public` 选项，其回复下方也新增“**公开**”按钮：回复会[显示在频道中](./features/sanctions.mdx#public)，让整个团队都能查看这条消息。 <SuggestionLink id="551" />
+  - 新增 [`/sanctions clear`](./features/sanctions.mdx#clear) 命令：清空某个成员的处罚记录，或整个服务器的处罚记录（仅限所有者）。仍在进行中的处罚（封禁、监禁、禁言……）会被保留。 <SuggestionLink id="548" />
+  - [昵称加锁](./features/sanctions.mdx#jail-nickname)：被监禁成员的昵称前会加上 🔒，在其被释放时移除。可在 `/settings` 的监禁界面中启用。 <SuggestionLink id="602" />
+  - [Automod](./features/automod.md)：已停用的过滤器（图片、其他服务器的引用、文件扩展名）现在会在其界面底部提示这一点，并附有一个启用按钮。
+  - 修复：因突袭浪潮被送回验证码的成员，在完成验证后不会再收到第二条欢迎消息。
 
 ## Logging Update <span className="badge-experiment">试验中</span> {#logging-update}
 

@@ -8,7 +8,7 @@ Scopri l'elenco dettagliato delle modifiche apportate a RaidProtect.
 
 ## 3.7 Calendario dell'Avvento (dicembre 2026) {#3-7-0}
 
-Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avvento di RaidProtect. Sono raccolte qui giorno per giorno, dalla versione 3.7.0 alla 3.7.8, fino al prossimo grande aggiornamento.
+Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avvento di RaidProtect. Sono raccolte qui giorno per giorno, dalla versione 3.7.0 alla 3.7.10, fino al prossimo grande aggiornamento.
 
 - **Giorno 1 (01/12)**:
   - [Automod](./features/automod.md), filtro Altri server: nuova schermata [Eccezioni](./features/automod.md#servers-ignored). Oltre ai canali, il filtro può ignorare ruoli e membri, su tutti i server.
@@ -66,6 +66,12 @@ Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avven
   - <span className="badge-premium">Premium</span> Oppure automaticamente dopo le sanzioni di tua scelta, compresi i ban e le espulsioni fatti da Discord. La riga “**Pulizia del membro sanzionato**” delle sanzioni riunisce questa impostazione e i messaggi eliminati al ban.
   - L'URL personalizzato compare tra gli [inviti più usati](./features/invites.md#stats) non appena è stato usato.
   - <span className="badge-premium">Premium</span> [Limite automatico degli inviti](./features/invites.md#auto-limit) in `/invites` (999, 990 o 950): oltre il limite, vengono eliminati gli inviti più vecchi e meno usati. Non è più in test.
+- **Giorno 9 (09/12), moderazione**:
+  - Nuova opzione `public` su `/sanctions info`, `/sanctions search` e `/modview`, e pulsante “**Rendi pubblico**” sotto le loro risposte: la risposta [compare nel canale](/docs/beta/features/sanctions#public) perché tutto lo staff possa consultare il messaggio. <SuggestionLink id="551" />
+  - Nuovo comando [`/sanctions clear`](/docs/beta/features/sanctions#clear): svuota la fedina di un membro, o quella dell'intero server (solo il proprietario). Le sanzioni ancora in corso (ban, jail, mute…) vengono conservate. <SuggestionLink id="548" />
+  - [Lucchetto sul nickname](/docs/beta/features/sanctions#jail-nickname): un membro in jail porta un 🔒 davanti al suo nickname, rimosso alla sua liberazione. Si attiva nella schermata del jail in `/settings`. <SuggestionLink id="602" />
+  - [Automod](/docs/beta/features/automod): un filtro disattivato (immagini, riferimenti ad altri server, estensioni di file) ora lo segnala in fondo alla sua schermata, con un pulsante per attivarlo.
+  - Correzione: un membro rimandato al captcha da un'ondata di raid non riceve più un secondo messaggio di benvenuto dopo la verifica.
 
 ## Logging Update <span className="badge-experiment">Sperimentazione</span> {#logging-update}
 

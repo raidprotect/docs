@@ -31,7 +31,7 @@ Alle erfassten Sanktionen enthalten: den sanktionierten Benutzer, den verantwort
 
 Mit dem Befehl `/sanctions search` können Sie Sanktionen im Verlauf nach verschiedenen Kriterien suchen.
 
-Verwenden Sie den Befehl: ```/sanctions search [@user] [@moderator] [type] [reason] [date] [status] [moderator_type]```
+Verwenden Sie den Befehl: ```/sanctions search [@user] [@moderator] [type] [reason] [date] [status] [moderator_type] [public]```
 
 - `[@user]`: Alle Sanktionen eines bestimmten Benutzers suchen. Gehört dieses Konto zu einer Gruppe von [Zweitkonten](./alt-accounts.md), erscheinen auch die Sanktionen der verknüpften Konten.
 - `[@moderator]`: Alle Sanktionen suchen, die von einem bestimmten Moderator verhängt wurden.
@@ -40,6 +40,7 @@ Verwenden Sie den Befehl: ```/sanctions search [@user] [@moderator] [type] [reas
 - `[date]`: Nach Datum der Sanktion filtern.
 - `[status]`: Nach Sanktionsstatus filtern (Aktiv, Abgelaufen, Abgebrochen).
 - `[moderator_type]`: Nach Moderator-Typ filtern (Menschliche Aktionen, Automatisierte Aktionen, Aktionen von RaidProtect, Aktionen von Discord, Antispam, Ablauf, Antiscam, HoneyPot, Discord Automod, Discord-Ablauf).
+- `[public]`: [Die Ergebnisse im Kanal veröffentlichen](#public), statt sie für sich zu behalten.
 
 ![Screenshot der Sanktionssuche](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
 
@@ -51,11 +52,26 @@ Sie können mehrere Kriterien kombinieren, um Ihre Suche zu verfeinern. Zum Beis
 
 Mit dem Befehl `/sanctions info` erhalten Sie detaillierte Informationen zu einer bestimmten Sanktion.
 
-Verwenden Sie den Befehl: ```/sanctions info (id)```
+Verwenden Sie den Befehl: ```/sanctions info (id) [public]```
 
-Ersetzen Sie `(id)` durch die Kennung der Sanktion, die Sie einsehen möchten.
+Ersetzen Sie `(id)` durch die Kennung der Sanktion, die Sie einsehen möchten. Fügen Sie `[public]` hinzu, um [sie im Kanal zu veröffentlichen](#public).
 
 ![Screenshot der Informationen zu einer Sanktion](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+
+## 📢 Eine Antwort mit dem Team teilen {#public}
+
+Die Antworten von `/sanctions search`, `/sanctions info` und [`/modview`](./moderation.mdx#modview) sind nur für Sie sichtbar. Damit das ganze Team dieselbe Nachricht einsehen kann, veröffentlichen Sie sie im Kanal:
+
+- mit der Option `public` des Befehls: Die Antwort erscheint direkt im Kanal;
+- oder mit der Schaltfläche „**Veröffentlichen**“ unter der Antwort. Bei `/modview` öffnet sich zuerst ein Bestätigungsfenster, dann wird Ihre private Kopie gelöscht.
+
+Die veröffentlichte Antwort ist vollständig, nichts wird ausgeblendet. Bei einer `/modview`-Ansicht werden die interne Notiz, die verknüpften Konten und die zuletzt gelöschte Nachricht des Mitglieds für den ganzen Kanal sichtbar: Veröffentlichen Sie sie in einem Kanal, der dem Team vorbehalten ist.
+
+In der veröffentlichten Nachricht kann nur die Person, die den Befehl ausgeführt hat, die Schaltflächen verwenden.
+
+:::info
+RaidProtect benötigt die Berechtigung **Nachrichten senden** im Kanal (**Nachrichten in Threads senden** in einem Thread). Ohne sie bleibt die Antwort privat, mit einem Hinweis, der die fehlende Berechtigung nennt.
+:::
 
 ## ✏️ Eine Sanktion bearbeiten {#edit}
 
@@ -80,6 +96,29 @@ Verwenden Sie den Befehl: ```/sanctions delete (id) [reason]```
 Ersetzen Sie `(id)` durch die Kennung der zu löschenden Sanktion. Mit dem Parameter `[reason]` können Sie **das Löschen begründen**, was in den Logs festgehalten wird.
 
 ![Screenshot des Löschens einer Sanktion](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
+
+## 🧹 Ein Sanktionsregister leeren {#clear}
+
+Der Befehl `/sanctions clear` löscht auf einen Schlag den Sanktionsverlauf eines Mitglieds oder den des gesamten Servers.
+
+Verwenden Sie den Befehl: ```/sanctions clear [@user] [reason]```
+
+- `[@user]`: das Mitglied, dessen Register Sie leeren. Bleibt die Option leer, wird das Register des **gesamten Servers** geleert.
+- `[reason]`: der Grund für das Löschen, der in den Logs festgehalten wird.
+
+Vor jedem Löschen zeigt eine Vorschau die Anzahl der zu löschenden Sanktionen pro Typ. Bestätigen Sie mit „**Löschen**“ oder lassen Sie das Register unverändert.
+
+Das Leeren eines Registers löscht nur den Verlauf, auf Discord wird nichts aufgehoben:
+
+- **noch laufende** Sanktionen bleiben erhalten: noch nicht beendete Banns, Jails, Mutes, Quarantänen, Sprach-Banns und Sprach-Mutes. Um eine davon aufzuheben, verwenden Sie [`/sanctions delete`](#delete);
+- Timeouts werden aus dem Verlauf gelöscht: Discord hebt sie an ihrem Ende selbst auf;
+- Meldungen und Notizen bleiben unberührt.
+
+Das Leeren des Registers eines Mitglieds erfordert die Berechtigung **Server verwalten**.
+
+:::warning
+Das Leeren des Registers des **gesamten Servers** ist dem **Eigentümer des Servers** vorbehalten, nur einmal alle 24 Stunden möglich und endgültig. Zur Bestätigung gibt er den Servernamen in einem Fenster ein.
+:::
 
 ## Sanktionsstatus {#status}
 
@@ -158,6 +197,12 @@ Auf dem Jail-Bildschirm steuert die Auswahl „**Rollenverwaltung beim Jail**“
 
 - „**Jail-Rolle hinzufügen**“ *(Standard)*: Das Mitglied behält seine Rollen, die Jail-Rolle wird hinzugefügt.
 - „**Alle Rollen ersetzen**“: Wir **entfernen alle Rollen des Mitglieds** für die Dauer des Einsperrens und stellen sie bei der Freilassung wieder her. Das ist strenger und verhindert, dass eine Rolle mit expliziten Berechtigungen die Einschränkungen der Jail-Rolle umgeht.
+
+#### Schloss am Nickname {#jail-nickname}
+
+Aktivieren Sie „**Schloss am Nickname**“ auf dem Jail-Bildschirm, um eingesperrte Mitglieder auf einen Blick zu erkennen: Beim Jail setzt RaidProtect 🔒 vor den Spitznamen des Mitglieds und entfernt es bei der Freilassung. Die Einstellung ist standardmäßig deaktiviert.
+
+RaidProtect benötigt die Berechtigung **Spitznamen verwalten**, und seine Rolle muss über der höchsten Rolle des Mitglieds stehen. Der Spitzname des Eigentümers des Servers kann nicht geändert werden. Kann das Schloss nicht gesetzt oder entfernt werden, nennt RaidProtect den Grund.
 
 ### Synchronisierte Discord-Quarantäne {#discord-quarantine}
 

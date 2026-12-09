@@ -8,7 +8,7 @@ Khám phá danh sách chi tiết các thay đổi đã được thực hiện tr
 
 ## 3.7 Lịch Mùa Vọng (tháng 12 năm 2026) {#3-7-0}
 
-Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày: đó là lịch Mùa Vọng của RaidProtect. Các tính năng được tập hợp ở đây theo từng ngày, từ phiên bản 3.7.0 đến 3.7.8, cho đến bản cập nhật lớn tiếp theo.
+Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày: đó là lịch Mùa Vọng của RaidProtect. Các tính năng được tập hợp ở đây theo từng ngày, từ phiên bản 3.7.0 đến 3.7.10, cho đến bản cập nhật lớn tiếp theo.
 
 - **Ngày 1 (01/12)**:
   - [Automod](./features/automod.md), bộ lọc Máy chủ khác: màn hình mới [Ngoại lệ](./features/automod.md#servers-ignored). Ngoài các kênh, bộ lọc có thể bỏ qua vai trò và thành viên, trên mọi máy chủ.
@@ -66,6 +66,12 @@ Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày
   - <span className="badge-premium">Premium</span> Hoặc tự động sau các hình phạt bạn chọn, kể cả lệnh cấm và đuổi thực hiện trực tiếp trên Discord. Dòng “**Dọn dẹp thành viên bị phạt**” của phần hình phạt gom thiết lập này và việc xóa tin nhắn khi cấm.
   - URL tùy chỉnh xuất hiện trong số [các lời mời được dùng nhiều nhất](./features/invites.md#stats) ngay khi nó đã được dùng.
   - <span className="badge-premium">Premium</span> [Giới hạn tự động lời mời](./features/invites.md#auto-limit) trong `/invites` (999, 990 hoặc 950): vượt mức này, các lời mời cũ nhất và ít được dùng nhất sẽ bị xóa. Tính năng này không còn ở giai đoạn thử nghiệm.
+- **Ngày 9 (09/12), kiểm duyệt**:
+  - Tùy chọn mới `public` cho `/sanctions info`, `/sanctions search` và `/modview`, cùng nút “**Đăng công khai**” bên dưới phản hồi của các lệnh này: phản hồi [hiển thị trong kênh](./features/sanctions.mdx#public) để cả đội ngũ cùng xem tin nhắn. <SuggestionLink id="551" />
+  - Lệnh mới [`/sanctions clear`](./features/sanctions.mdx#clear): xóa hồ sơ của một thành viên, hoặc của toàn bộ máy chủ (chỉ chủ máy chủ). Các hình phạt vẫn đang hiệu lực (ban, jail, mute…) được giữ lại. <SuggestionLink id="548" />
+  - [Khóa biệt danh](./features/sanctions.mdx#jail-nickname): thành viên bị jail có 🔒 trước biệt danh, và biểu tượng này được gỡ khi họ được thả. Bật trong màn hình jail của `/settings`. <SuggestionLink id="602" />
+  - [Automod](./features/automod.md): một bộ lọc đang tắt (hình ảnh, tham chiếu đến máy chủ khác, phần mở rộng tệp) giờ sẽ báo điều này ở cuối màn hình của nó, kèm một nút để bật.
+  - Sửa lỗi: thành viên bị đưa trở lại captcha bởi một đợt raid không còn nhận tin nhắn chào mừng thứ hai sau khi xác minh.
 
 ## Logging Update <span className="badge-experiment">Thử nghiệm</span> {#logging-update}
 

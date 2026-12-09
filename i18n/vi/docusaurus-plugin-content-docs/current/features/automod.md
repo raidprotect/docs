@@ -17,6 +17,10 @@ Các bộ lọc được hiển thị theo thứ tự Tệp, Hình ảnh, rồi 
 
 <Settings start="automod" />
 
+:::tip
+Khi một bộ lọc đang tắt, cuối màn hình của nó sẽ nhắc bạn: “**Bộ lọc đang tắt**: các quy tắc ở trên không được áp dụng”, kèm một nút “**Bật**”.
+:::
+
 ## 🖼️ Hình ảnh lừa đảo {#images}
 
 Bộ lọc **Hình ảnh** xóa các hình ảnh lừa đảo đã biết (lừa đảo crypto, giveaway giả, khuyến mãi sòng bạc giả) và xử phạt tác giả của chúng. Bộ lọc này **được bật mặc định**, không cần cấu hình gì.

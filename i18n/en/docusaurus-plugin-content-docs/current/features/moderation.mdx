@@ -35,9 +35,11 @@ The `/modview` command opens a **centralized moderation view** for a member, gat
 - their **linked accounts**, if your server has access to [alt accounts](./alt-accounts.md), with the "**Manage**" button for moderators who can ban;
 - the "**Sanction the user**" selector to act right away.
 
-Use the command: ```/modview (user)```
+Use the command: ```/modview (user) [public]```
 
 Replace `(user)` with the desired mention or ID.
+
+With the `[public]` option, or the "**Make public**" button under the view, you [post the view in the channel](./sanctions.mdx#public) so the whole team can see it. It is posted in full: internal note, linked accounts and last deleted message included. The button first opens a confirmation window, then deletes your private copy.
 
 :::tip
 The command is also accessible via the context menu: right-click on a profile → **Apps** → **Open Modview**.

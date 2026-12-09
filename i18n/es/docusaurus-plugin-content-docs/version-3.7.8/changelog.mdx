@@ -9,7 +9,7 @@ Descubre la lista detallada de cambios realizados en RaidProtect.
 
 ## 3.7 Calendario de Adviento (diciembre de 2026) {#3-7-0}
 
-Desde el 1 de diciembre, publicamos una novedad al día: es el calendario de Adviento de RaidProtect. Se reúnen aquí día a día, de las versiones 3.7.0 a 3.7.8, hasta la próxima gran actualización.
+Desde el 1 de diciembre, publicamos una novedad al día: es el calendario de Adviento de RaidProtect. Se reúnen aquí día a día, de las versiones 3.7.0 a 3.7.10, hasta la próxima gran actualización.
 
 - **Día 1 (01/12)**:
   - [Automod](./features/automod.md), filtro Otros servidores: nueva pantalla [Excepciones](./features/automod.md#servers-ignored). Además de los canales, el filtro puede ignorar roles y miembros, en todos los servidores.
@@ -67,6 +67,12 @@ Desde el 1 de diciembre, publicamos una novedad al día: es el calendario de Adv
   - <span className="badge-premium">Premium</span> O automáticamente tras las sanciones que elijas, incluidos los baneos y expulsiones hechos desde Discord. La línea “**Limpieza del miembro sancionado**” de las sanciones reúne este ajuste y los mensajes eliminados al banear.
   - La URL personalizada aparece entre las [invitaciones más usadas](./features/invites.md#stats) en cuanto se ha usado.
   - <span className="badge-premium">Premium</span> [Límite automático de invitaciones](./features/invites.md#auto-limit) en `/invites` (999, 990 o 950): por encima, se eliminan las invitaciones más antiguas y menos usadas. Ya no está en pruebas.
+- **Día 9 (09/12), moderación**:
+  - Nueva opción `public` en `/sanctions info`, `/sanctions search` y `/modview`, y botón “**Hacer público**” bajo sus respuestas: la respuesta [se muestra en el canal](/docs/beta/features/sanctions#public) para que todo el equipo pueda consultar el mensaje. <SuggestionLink id="551" />
+  - Nuevo comando [`/sanctions clear`](/docs/beta/features/sanctions#clear): vacía el historial de un miembro, o el del servidor entero (solo el propietario). Las sanciones aún en curso (baneos, jails, mutes…) se conservan. <SuggestionLink id="548" />
+  - [Candado en el apodo](/docs/beta/features/sanctions#jail-nickname): un miembro en jail lleva un 🔒 delante de su apodo, que se retira al liberarlo. Se activa en la pantalla del jail en `/settings`. <SuggestionLink id="602" />
+  - [Automod](/docs/beta/features/automod): un filtro desactivado (imágenes, referencias a otros servidores, extensiones de archivo) ahora lo indica al pie de su pantalla, con un botón para activarlo.
+  - Corrección: un miembro devuelto al captcha por una oleada de raid ya no recibe un segundo mensaje de bienvenida tras su verificación.
 
 ## Logging Update <span className="badge-experiment">Experimental</span> {#logging-update}
 

@@ -9,7 +9,7 @@ Discover the detailed list of changes made to RaidProtect.
 
 ## 3.7 Advent Calendar (December 2026) {#3-7-0}
 
-Since December 1st, we have been releasing one new feature a day: this is RaidProtect's Advent Calendar. They are gathered here day by day, from versions 3.7.0 to 3.7.8, until the next major update.
+Since December 1st, we have been releasing one new feature a day: this is RaidProtect's Advent Calendar. They are gathered here day by day, from versions 3.7.0 to 3.7.10, until the next major update.
 
 - **Day 1 (12/01)**:
   - [Automod](./features/automod.md), Other servers filter: new [Exceptions](./features/automod.md#servers-ignored) screen. In addition to channels, the filter can ignore roles and members, on every server.
@@ -67,6 +67,12 @@ Since December 1st, we have been releasing one new feature a day: this is RaidPr
   - <span className="badge-premium">Premium</span> Or automatically after the sanctions of your choice, bans and kicks made from Discord included. The "**Sanctioned member cleanup**" row of the sanctions groups this setting with the messages deleted on ban.
   - The vanity URL appears among the [most used invites](./features/invites.md#stats) once it has been used.
   - <span className="badge-premium">Premium</span> [Automatic invite limit](./features/invites.md#auto-limit) in `/invites` (999, 990 or 950): beyond it, the oldest and least used invites are deleted. It is no longer in testing.
+- **Day 9 (12/09), moderation**:
+  - New `public` option on `/sanctions info`, `/sanctions search` and `/modview`, and a "**Make public**" button under their replies (the reply [shows in the channel](/docs/beta/features/sanctions#public) so the whole team can see the message). <SuggestionLink id="551" />
+  - New [`/sanctions clear`](/docs/beta/features/sanctions#clear) command: clear a member's record, or the whole server's (owner only). Sanctions still running (bans, jails, mutes…) are kept. <SuggestionLink id="548" />
+  - [Nickname lock](/docs/beta/features/sanctions#jail-nickname): a jailed member gets a 🔒 in front of their nickname, removed on release. Turn it on from the jail screen in `/settings`. <SuggestionLink id="602" />
+  - [Automod](/docs/beta/features/automod): a disabled filter (images, references to other servers, file extensions) now says so at the bottom of its screen, with a button to enable it.
+  - Fix: a member sent back to the captcha by a raid wave no longer gets a second welcome message after their verification.
 
 ## Logging Update <span className="badge-experiment">Experiment</span> {#logging-update}
 

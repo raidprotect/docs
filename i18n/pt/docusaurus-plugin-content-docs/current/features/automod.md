@@ -17,6 +17,10 @@ Para abri-lo:
 
 <Settings start="automod" />
 
+:::tip
+Enquanto um filtro está desativado, o fim da tela dele lembra isso: “**O filtro está desativado**: as regras acima não se aplicam”, com um botão “**Ativar**”.
+:::
+
 ## 🖼️ Imagens de golpe {#images}
 
 O filtro **Imagens** exclui as imagens de golpe conhecidas (golpes de cripto, falsos giveaways, falsas promoções de cassinos) e sanciona seu autor. Ele está **ativo por padrão**, sem nada a configurar.

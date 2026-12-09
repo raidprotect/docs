@@ -8,7 +8,7 @@ RaidProtect に加えられた変更の詳細な一覧です。
 
 ## 3.7 アドベントカレンダー（2026 年 12 月） {#3-7-0}
 
-12 月 1 日から、毎日 1 つずつ新機能を公開しています。RaidProtect のアドベントカレンダーです。次の大型アップデートまで、バージョン 3.7.0 から 3.7.8 までの新機能を、日ごとにここにまとめます。
+12 月 1 日から、毎日 1 つずつ新機能を公開しています。RaidProtect のアドベントカレンダーです。次の大型アップデートまで、バージョン 3.7.0 から 3.7.10 までの新機能を、日ごとにここにまとめます。
 
 - **1 日目（12/01）**：
   - [Automod](./features/automod.md) の「他のサーバー」フィルター：新しい[例外](./features/automod.md#servers-ignored)画面。チャンネルに加えて、ロールとメンバーも無視できるようになりました。すべてのサーバーで利用できます。
@@ -66,6 +66,12 @@ RaidProtect に加えられた変更の詳細な一覧です。
   - <span className="badge-premium">Premium</span> または、選んだ処罰のあとに自動で削除することもできます。Discord から直接行った BAN とキックも対象です。処罰の「**処罰したメンバーの整理**」の行に、この設定と BAN 時に削除するメッセージがまとめられています。
   - カスタム URL は、一度使われると[使用回数の多い招待](./features/invites.md#stats)に表示されます。
   - <span className="badge-premium">Premium</span> `/invites` の[招待の自動上限](./features/invites.md#auto-limit)（999 件、990 件、950 件）：上限を超えると、古くて使用回数の少ない招待から削除されます。テスト段階は終了しました。
+- **9 日目（12/09）、モデレーション**：
+  - `/sanctions info`、`/sanctions search`、`/modview` に新しいオプション `public` を追加し、返信の下に「**公開する**」ボタンを付けました：返信が[チャンネルに表示](/docs/beta/features/sanctions#public)され、運営チーム全員が同じメッセージを確認できます。 <SuggestionLink id="551" />
+  - 新コマンド [`/sanctions clear`](/docs/beta/features/sanctions#clear)：メンバーの処罰履歴、またはサーバー全体の処罰履歴（所有者のみ）を消去します。実行中の処罰（BAN、Jail、ミュートなど）は保持されます。 <SuggestionLink id="548" />
+  - [ニックネームの 🔒](/docs/beta/features/sanctions#jail-nickname)：Jail 中のメンバーのニックネームの前に 🔒 が付き、解放時に外れます。`/settings` の Jail 画面で有効にします。 <SuggestionLink id="602" />
+  - [Automod](/docs/beta/features/automod)：無効になっているフィルター（画像、他のサーバーへの言及、ファイルの拡張子）は、そのことを画面の下部に表示し、有効にするボタンを添えるようになりました。
+  - 修正：レイドの波でキャプチャに戻されたメンバーが、認証後に 2 通目のようこそメッセージを受け取ることはなくなりました。
 
 ## Logging Update <span className="badge-experiment">実験中</span> {#logging-update}
 
