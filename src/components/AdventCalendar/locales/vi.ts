@@ -14,6 +14,7 @@ const locale: AdventLocale = {
     christmas: 'Giáng sinh vui vẻ! Cảm ơn bạn đã đồng hành cùng chúng tôi suốt tháng này.',
     christmasLocked: 'Một bất ngờ đang chờ bạn vào ngày 25 tháng 12.',
     changelog: 'Xem toàn bộ nhật ký thay đổi',
+    notify: 'Nhận thông báo',
     embedTitle: 'Mở các ô của lịch',
     embedText: 'Xem lại từng tính năng mới theo từng ngày, và mở ô của hôm nay.',
     embedCta: 'Mở lịch',

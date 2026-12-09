@@ -14,6 +14,7 @@ const locale: AdventLocale = {
     christmas: 'メリークリスマス！1 か月間お付き合いいただき、ありがとうございました。',
     christmasLocked: '12 月 25 日にはサプライズが待っています。',
     changelog: '変更履歴をすべて見る',
+    notify: '通知を受け取る',
     embedTitle: 'カレンダーの扉を開こう',
     embedText: '新機能を 1 日ずつ振り返り、今日の扉を開きましょう。',
     embedCta: 'カレンダーを開く',

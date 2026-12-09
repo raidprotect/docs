@@ -14,6 +14,7 @@ const locale: AdventLocale = {
     christmas: '圣诞快乐！感谢您整个月的关注。',
     christmasLocked: '12 月 25 日有一份惊喜等着您。',
     changelog: '查看完整更新日志',
+    notify: '接收通知',
     embedTitle: '打开日历的格子',
     embedText: '逐日查看每一项新功能，并打开今天的格子。',
     embedCta: '打开日历',

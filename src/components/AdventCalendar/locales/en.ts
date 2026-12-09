@@ -14,6 +14,7 @@ const locale: AdventLocale = {
     christmas: 'Merry Christmas! Thanks for following along all month.',
     christmasLocked: 'A surprise awaits you on December 25th.',
     changelog: 'See the full changelog',
+    notify: 'Get notified',
     embedTitle: 'Open the calendar doors',
     embedText: "Find each new feature day by day, and open today's.",
     embedCta: 'Open the calendar',
