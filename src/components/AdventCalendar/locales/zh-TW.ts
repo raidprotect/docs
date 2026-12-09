@@ -1,0 +1,109 @@
+import type {AdventLocale} from '../days';
+
+const locale: AdventLocale = {
+  ui: {
+    launcher: '聖誕倒數月曆',
+    day: '第 {n} 天',
+    newBadge: '新的一格',
+    title: 'RaidProtect 聖誕倒數月曆',
+    subtitle: '12 月 1 日至 24 日，每天一項新功能。',
+    close: '關閉',
+    pick: '打開今天的格子，或回顧已經打開的格子。',
+    locked: '12 月 {n} 日開放',
+    soon: '今天的新功能稍後推出，請過一會兒再回來看看。',
+    christmas: '聖誕快樂！感謝您整個月的關注。',
+    christmasLocked: '12 月 25 日有一份驚喜等著您。',
+    changelog: '查看完整更新日誌',
+    embedTitle: '打開月曆的格子',
+    embedText: '逐日查看每一項新功能，並打開今天的格子。',
+    embedCta: '打開月曆',
+  },
+  days: {
+    1: {
+      emoji: '1455545113597050890',
+      title: '其他伺服器過濾器加入例外',
+      items: [
+        '[其他伺服器](/docs/features/automod#servers)過濾器除了頻道，現在也能忽略**身分組**和**成員**。',
+        '所有設定都在新的[例外](/docs/features/automod#servers-ignored)畫面中完成。',
+        '[處罰](/docs/features/sanctions#config)的設定畫面變得更精簡。',
+      ],
+    },
+    2: {
+      emoji: '1558103542391250964',
+      title: '驗證碼改為互動式',
+      items: [
+        '在所有伺服器上，輸入代碼的驗證碼已改為[互動式驗證碼](/blog/3.7.0-interactive-captcha)。',
+        '若 Activity 無法開啟，成員可以[在瀏覽器中完成驗證](/docs/features/captcha#fallback)。',
+        '您可以選擇 Activity 要向誰[徵求同意](/docs/features/captcha#consent)。',
+        '即使機器人重新啟動，[踢出前的時間](/docs/features/captcha#timeout)到期後的踢出依然有效。',
+      ],
+    },
+    3: {
+      emoji: '1457744777822077136',
+      title: '伺服器清單容量更大',
+      items: [
+        '[伺服器清單](/docs/features/automod#servers-lists)有了自己的畫面，使用 **Premium** 時名額從 25 個增加到 50 個。',
+        '新的[清單開關](/docs/features/automod#servers-switches)：已驗證伺服器、大型伺服器、18+ 伺服器與小型伺服器。',
+        '每份 [ScamLens](/docs/features/scam-images#list-sanction) 清單都有各自的處罰（**Premium**）。',
+        '驗證碼畫面頂端新增 **測試驗證碼** 按鈕。',
+      ],
+    },
+    4: {
+      emoji: '1398382630688391198',
+      title: '全新的歡迎訊息',
+      items: [
+        '新的[外觀](/docs/features/onboarding#welcome-look)視窗：嵌入框或新版面配置，以及歡迎卡片的背景。',
+        '[多段歡迎文字](/docs/features/onboarding#welcome-text)，每次有成員加入時隨機抽選一段。',
+        '伺服器指南中的操作可以變成[一鍵按鈕](/docs/features/onboarding#welcome-buttons)。',
+      ],
+    },
+    5: {
+      emoji: '1398382544038269019',
+      title: '不需要 Activity 的驗證碼',
+      items: [
+        '[Discord 內驗證碼](/docs/features/captcha#keypad)：成員在順序打亂的按鍵板上輸入圖片中的代碼。',
+        '[Activity](/docs/features/captcha#activity) 新增一種挑戰：依序連接各點。',
+        '驗證碼訊息被刪除後會自動重新發布。',
+      ],
+    },
+    6: {
+      emoji: '1398382673491398756',
+      title: '完整了解身分組、頻道或表情符號',
+      items: [
+        '[`/roleinfo`](/docs/features/utilities#roleinfo) 顯示身分組的所有資訊，包括危險權限。',
+        '[`/channel info`](/docs/features/utilities#channel-info) 顯示誰能看到頻道，並標示 @everyone 的危險權限。',
+        '[`/emojis info`](/docs/features/utilities#emojis-info) 與 [`/emojis roles`](/docs/features/utilities#emojis-roles) 顯示表情符號的詳細資訊及其身分組。',
+      ],
+    },
+    7: {
+      emoji: '1484572091054428374',
+      title: '掌握您的邀請',
+      items: [
+        '[`/invites`](/docs/features/invites) 顯示您距離 Discord 1,000 個邀請的上限還有多遠。',
+        '使用次數最多的邀請、其建立者，以及 15 天的[圖表](/docs/features/invites#chart)。',
+        '[進階邀請](/docs/features/invites#create)：有效期限、使用次數、加入時指派的身分組、使用者清單。',
+      ],
+    },
+    8: {
+      emoji: '1412742710095511562',
+      title: '處罰之後的清理',
+      items: [
+        '`delete-invites` 選項會[刪除被處罰成員的邀請連結](/docs/features/sanctions#delete-invites)，使用 **Premium** 時可自動執行。',
+        '邀請的[自動上限](/docs/features/invites#auto-limit)（**Premium**）會在達到上限前騰出空間。',
+        '[層級](/docs/setup#hierarchy)畫面列出 RaidProtect 無法管理的身分組。',
+        '[Antispam](/docs/features/anti-spam#config) 改為選單，每種垃圾訊息類型各有一個項目。',
+      ],
+    },
+    9: {
+      emoji: '1398382679694770237',
+      title: '團隊協作管理',
+      items: [
+        '`/sanctions` 與 `/modview` 的回覆可以透過 **公開發布** 按鈕[分享到頻道中](/docs/features/sanctions#public)。',
+        '[`/sanctions clear`](/docs/features/sanctions#clear) 可清空某位成員的處罰紀錄，伺服器擁有者還能清空整個伺服器的紀錄。',
+        '被監禁成員的[暱稱前會加上 🔒](/docs/features/sanctions#jail-nickname)。',
+      ],
+    },
+  },
+};
+
+export default locale;

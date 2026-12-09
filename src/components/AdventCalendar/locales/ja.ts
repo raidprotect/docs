@@ -1,0 +1,109 @@
+import type {AdventLocale} from '../days';
+
+const locale: AdventLocale = {
+  ui: {
+    launcher: 'アドベントカレンダー',
+    day: '{n} 日目',
+    newBadge: '新しい扉',
+    title: 'RaidProtect のアドベントカレンダー',
+    subtitle: '12 月 1 日から 24 日まで、毎日 1 つの新機能。',
+    close: '閉じる',
+    pick: '今日の扉を開くか、開いた扉をもう一度見てみましょう。',
+    locked: '12 月 {n} 日に公開',
+    soon: '今日の新機能は本日中に公開されます。少し時間をおいてから、もう一度ご覧ください。',
+    christmas: 'メリークリスマス！1 か月間お付き合いいただき、ありがとうございました。',
+    christmasLocked: '12 月 25 日にはサプライズが待っています。',
+    changelog: '変更履歴をすべて見る',
+    embedTitle: 'カレンダーの扉を開こう',
+    embedText: '新機能を 1 日ずつ振り返り、今日の扉を開きましょう。',
+    embedCta: 'カレンダーを開く',
+  },
+  days: {
+    1: {
+      emoji: '1455545113597050890',
+      title: '「他のサーバー」フィルターに例外を設定',
+      items: [
+        '[「他のサーバー」](/docs/features/automod#servers)フィルターで、チャンネルに加えて**ロール**と**メンバー**も無視できるようになりました。',
+        '設定はすべて、新しい[「例外」](/docs/features/automod#servers-ignored)画面で行います。',
+        '[処罰](/docs/features/sanctions#config)の設定画面がよりコンパクトになりました。',
+      ],
+    },
+    2: {
+      emoji: '1558103542391250964',
+      title: 'キャプチャがインタラクティブに',
+      items: [
+        'すべてのサーバーで、コード入力式のキャプチャが[インタラクティブキャプチャ](/blog/3.7.0-interactive-captcha)に置き換わりました。',
+        'Activity が開かない場合、メンバーは[ブラウザから認証](/docs/features/captcha#fallback)できます。',
+        'Activity が[同意を求める](/docs/features/captcha#consent)対象を選べます。',
+        '[キックまでの時間](/docs/features/captcha#timeout)によるキックは、ボットが再起動しても実行されます。',
+      ],
+    },
+    3: {
+      emoji: '1457744777822077136',
+      title: 'サーバーのリストがもっと大きく',
+      items: [
+        '[サーバーのリスト](/docs/features/automod#servers-lists)に専用の画面ができ、**Premium** では枠が 25 から 50 に増えます。',
+        '新しい[スイッチ](/docs/features/automod#servers-switches)：認証済みサーバー、大規模なサーバー、18+サーバー、小規模なサーバー。',
+        '[ScamLens](/docs/features/scam-images#list-sanction) の各リストに個別の処罰を設定できます（**Premium**）。',
+        'キャプチャ画面の上部に**キャプチャをテスト**ボタン。',
+      ],
+    },
+    4: {
+      emoji: '1398382630688391198',
+      title: 'ようこそメッセージを一新',
+      items: [
+        '[「外観」](/docs/features/onboarding#welcome-look)ウィンドウ：埋め込みか新しいレイアウトか、そしてようこそカードの背景を選べます。',
+        '[複数のようこそテキスト](/docs/features/onboarding#welcome-text)から、参加のたびにランダムに選ばれます。',
+        'サーバーガイドのアクションが[ワンクリックのボタン](/docs/features/onboarding#welcome-buttons)になります。',
+      ],
+    },
+    5: {
+      emoji: '1398382544038269019',
+      title: 'Activity を使わないキャプチャ',
+      items: [
+        '[Discord 内のキャプチャ](/docs/features/captcha#keypad)：メンバーはシャッフルされたパッドで画像のコードを入力します。',
+        '[Activity](/docs/features/captcha#activity) に新しい課題：点を順番につなぎます。',
+        'キャプチャのメッセージが削除されても、自動で投稿し直されます。',
+      ],
+    },
+    6: {
+      emoji: '1398382673491398756',
+      title: 'ロール、チャンネル、絵文字のすべてがわかる',
+      items: [
+        '[`/roleinfo`](/docs/features/utilities#roleinfo) はロールのすべてを表示します。危険な権限も含みます。',
+        '[`/channel info`](/docs/features/utilities#channel-info) はチャンネルを見られる人を表示し、@everyone の危険な権限を知らせます。',
+        '[`/emojis info`](/docs/features/utilities#emojis-info) と [`/emojis roles`](/docs/features/utilities#emojis-roles) で、絵文字の詳細とそのロールを確認できます。',
+      ],
+    },
+    7: {
+      emoji: '1484572091054428374',
+      title: '招待をしっかり管理',
+      items: [
+        '[`/invites`](/docs/features/invites) で、Discord の 1,000 件の招待上限に対する現在の状況がわかります。',
+        'よく使われている招待、その作成者、15 日間の[グラフ](/docs/features/invites#chart)。',
+        '[高度な招待](/docs/features/invites#create)：有効期限、使用回数、参加時のロール、特定の人だけが使える招待。',
+      ],
+    },
+    8: {
+      emoji: '1412742710095511562',
+      title: '処罰のあとの後始末',
+      items: [
+        '`delete-invites` オプションで[処罰したメンバーの招待を削除](/docs/features/sanctions#delete-invites)できます。**Premium** では自動です。',
+        '[招待の自動上限](/docs/features/invites#auto-limit)（**Premium**）が、上限に達する前に空きを作ります。',
+        '[「ロール階層」](/docs/setup#hierarchy)画面に、RaidProtect が管理できないロールが一覧表示されます。',
+        '[スパム対策](/docs/features/anti-spam#config)がメニューになり、スパムの種類ごとに項目ができました。',
+      ],
+    },
+    9: {
+      emoji: '1398382679694770237',
+      title: 'チームでのモデレーション',
+      items: [
+        '`/sanctions` と `/modview` の返信は、**公開する**ボタンで[チャンネルに共有](/docs/features/sanctions#public)できます。',
+        '[`/sanctions clear`](/docs/features/sanctions#clear) は、メンバーの処罰履歴を消去します。オーナーはサーバー全体も消去できます。',
+        'Jail 中のメンバーの[ニックネームの前に 🔒](/docs/features/sanctions#jail-nickname)。',
+      ],
+    },
+  },
+};
+
+export default locale;
