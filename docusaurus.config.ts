@@ -153,17 +153,17 @@ export default async function createConfigAsync() {
                     'zh-TW': 'RaidProtect 是一款 Discord 機器人，透過防垃圾訊息與驗證碼功能保護您的伺服器免受惡意使用者侵害。<strong>就在那裡，還有一盆小天竺葵。&nbsp;</strong>'
                 },
                 announcementBar: {
-                    fr: '<strong>La mise à jour <a href="https://raidprotect.bot/blog/3.6.0-shield-update">Shield Update</a> est disponible !</strong>',
-                    en: '<strong>The <a href="https://raidprotect.bot/en/blog/3.6.0-shield-update">Shield Update</a> is now live!</strong>',
-                    de: '<strong>Das <a href="https://raidprotect.bot/de/blog/3.6.0-shield-update">Shield Update</a> ist jetzt verfügbar!</strong>',
-                    es: '<strong>¡La actualización <a href="https://raidprotect.bot/es/blog/3.6.0-shield-update">Shield Update</a> ya está disponible!</strong>',
-                    pt: '<strong>A atualização <a href="https://raidprotect.bot/pt/blog/3.6.0-shield-update">Shield Update</a> já está disponível!</strong>',
-                    it: '<strong>L\'<a href="https://raidprotect.bot/it/blog/3.6.0-shield-update">Shield Update</a> è ora disponibile!</strong>',
-                    tr: '<strong><a href="https://raidprotect.bot/tr/blog/3.6.0-shield-update">Shield Update</a> yayında!</strong>',
-                    vi: '<strong>Bản cập nhật <a href="https://raidprotect.bot/vi/blog/3.6.0-shield-update">Shield Update</a> đã ra mắt!</strong>',
-                    ja: '<strong><a href="https://raidprotect.bot/ja/blog/3.6.0-shield-update">Shield Update</a> が公開されました！</strong>',
-                    'zh-CN': '<strong><a href="https://raidprotect.bot/zh-CN/blog/3.6.0-shield-update">Shield Update</a> 现已上线！</strong>',
-                    'zh-TW': '<strong><a href="https://raidprotect.bot/zh-TW/blog/3.6.0-shield-update">Shield Update</a> 現已上線！</strong>'
+                    fr: '<strong>🎄 Le <a href="https://raidprotect.bot/blog/3.7-advent-calendar" data-advent-open>calendrier de l’Avent</a> est ouvert : une nouveauté par jour jusqu’à Noël !</strong>',
+                    en: '<strong>🎄 The <a href="https://raidprotect.bot/en/blog/3.7-advent-calendar" data-advent-open>Advent calendar</a> is open: a new feature every day until Christmas!</strong>',
+                    de: '<strong>🎄 Der <a href="https://raidprotect.bot/de/blog/3.7-advent-calendar" data-advent-open>Adventskalender</a> ist geöffnet: jeden Tag eine Neuerung bis Weihnachten!</strong>',
+                    es: '<strong>🎄 ¡El <a href="https://raidprotect.bot/es/blog/3.7-advent-calendar" data-advent-open>calendario de Adviento</a> está abierto: una novedad cada día hasta Navidad!</strong>',
+                    pt: '<strong>🎄 O <a href="https://raidprotect.bot/pt/blog/3.7-advent-calendar" data-advent-open>calendário do Advento</a> está aberto: uma novidade por dia até o Natal!</strong>',
+                    it: '<strong>🎄 Il <a href="https://raidprotect.bot/it/blog/3.7-advent-calendar" data-advent-open>calendario dell’Avvento</a> è aperto: una novità al giorno fino a Natale!</strong>',
+                    tr: '<strong>🎄 <a href="https://raidprotect.bot/tr/blog/3.7-advent-calendar" data-advent-open>Advent takvimi</a> açıldı: Noel’e kadar her gün yeni bir özellik!</strong>',
+                    vi: '<strong>🎄 <a href="https://raidprotect.bot/vi/blog/3.7-advent-calendar" data-advent-open>Lịch Mùa Vọng</a> đã mở: mỗi ngày một tính năng mới đến Giáng sinh!</strong>',
+                    ja: '<strong>🎄 <a href="https://raidprotect.bot/ja/blog/3.7-advent-calendar" data-advent-open>アドベントカレンダー</a>公開中：クリスマスまで毎日ひとつ新機能！</strong>',
+                    'zh-CN': '<strong>🎄 <a href="https://raidprotect.bot/zh-CN/blog/3.7-advent-calendar" data-advent-open>圣诞倒数日历</a>已开启：圣诞节前每天一项新功能！</strong>',
+                    'zh-TW': '<strong>🎄 <a href="https://raidprotect.bot/zh-TW/blog/3.7-advent-calendar" data-advent-open>聖誕倒數月曆</a>已開啟：聖誕節前每天一項新功能！</strong>'
                 }
             },
             excludedCanonical: []
@@ -489,8 +489,8 @@ export default async function createConfigAsync() {
                 },
             },
             announcementBar: {
-                id: '3.6.0',
-                content: '<strong>The <a href="https://raidprotect.bot/en/blog/3.6.0-shield-update">Shield Update</a> is now live!</strong>',
+                id: 'advent-2026',
+                content: '<strong>🎄 The <a href="https://raidprotect.bot/en/blog/3.7-advent-calendar" data-advent-open>Advent calendar</a> is open: a new feature every day until Christmas!</strong>',
                 backgroundColor: '#BD5454',
                 textColor: '#FFFFFF',
                 isCloseable: false
