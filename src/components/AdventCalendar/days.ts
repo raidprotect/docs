@@ -32,7 +32,7 @@ export interface AdventDay {
 
 export type UiKey =
   | 'launcher' | 'day' | 'newBadge' | 'title' | 'subtitle' | 'close' | 'pick' | 'locked'
-  | 'soon' | 'christmas' | 'christmasLocked' | 'changelog' | 'embedTitle' | 'embedText' | 'embedCta';
+  | 'soon' | 'christmas' | 'christmasLocked' | 'changelog' | 'embedTitle' | 'embedText' | 'embedCta' | 'notify';
 
 export interface AdventLocale {
   ui: Record<UiKey, string>;

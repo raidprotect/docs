@@ -14,6 +14,7 @@ const locale: AdventLocale = {
     christmas: 'Mutlu Noeller! Ay boyunca bizi takip ettiğiniz için teşekkürler.',
     christmasLocked: '25 Aralık’ta sizi bir sürpriz bekliyor.',
     changelog: 'Tüm değişiklik günlüğünü gör',
+    notify: 'Bildirim al',
     embedTitle: 'Takvimin kutularını açın',
     embedText: 'Her yeniliği gün gün bulun ve günün kutusunu açın.',
     embedCta: 'Takvimi aç',

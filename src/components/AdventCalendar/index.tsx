@@ -11,6 +11,7 @@ import React, {
 import {createPortal} from 'react-dom';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {SUPPORT_INVITE_URL} from '@site/src/components/docs/SupportCta/supportServer';
 import {ADVENT_YEAR, CHANGELOG_URL, EMOJI, emojiUrl, getLocale, type UiKey} from './days';
 import styles from './styles.module.css';
 
@@ -298,6 +299,7 @@ function CalendarModal({
             </div>
             <div className={styles.actions}>
               <Link className={styles.primary} to={CHANGELOG_URL} onClick={onClose}>{t('changelog')}</Link>
+              <a className={styles.secondary} href={SUPPORT_INVITE_URL} target="_blank" rel="noopener noreferrer">{t('notify')}</a>
             </div>
             {today < 25 && <p className={styles.footnote}>{t('christmasLocked')}</p>}
           </aside>
