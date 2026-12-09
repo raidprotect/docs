@@ -6,10 +6,63 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Khám phá danh sách chi tiết các thay đổi đã được thực hiện trên RaidProtect.
 
-## 3.7 Lịch Mùa Vọng (tháng 12 năm 2026) {#3-7-0}
+## 3.7.X Lịch Mùa Vọng (tháng 12 năm 2026) {#3-7-0}
 
 Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày: đó là lịch Mùa Vọng của RaidProtect. Các tính năng được tập hợp ở đây theo từng ngày, từ phiên bản 3.7.0 đến 3.7.10, cho đến bản cập nhật lớn tiếp theo.
 
+- **Ngày 9 (09/12), kiểm duyệt**:
+  - Tùy chọn mới `public` cho `/sanctions info`, `/sanctions search` và `/modview`, cùng nút “**Đăng công khai**” bên dưới phản hồi của các lệnh này: phản hồi [hiển thị trong kênh](./features/sanctions.mdx#public) để cả đội ngũ cùng xem tin nhắn. <SuggestionLink id="551" />
+  - Lệnh mới [`/sanctions clear`](./features/sanctions.mdx#clear): xóa hồ sơ của một thành viên, hoặc của toàn bộ máy chủ (chỉ chủ máy chủ). Các hình phạt vẫn đang hiệu lực (ban, jail, mute…) được giữ lại. <SuggestionLink id="548" />
+  - [Khóa biệt danh](./features/sanctions.mdx#jail-nickname): thành viên bị jail có 🔒 trước biệt danh, và biểu tượng này được gỡ khi họ được thả. Bật trong màn hình jail của `/settings`. <SuggestionLink id="602" />
+  - [Automod](./features/automod.md): một bộ lọc đang tắt (hình ảnh, tham chiếu đến máy chủ khác, phần mở rộng tệp) giờ sẽ báo điều này ở cuối màn hình của nó, kèm một nút để bật.
+  - Sửa lỗi: thành viên bị đưa trở lại captcha bởi một đợt raid không còn nhận tin nhắn chào mừng thứ hai sau khi xác minh.
+- **Ngày 8 (08/12)**:
+  - Màn hình mới [“**Thứ bậc vai trò**”](./setup.md#hierarchy) trong thẻ “**Chung**” của `/settings`: các vai trò mà RaidProtect không thể cấp, gỡ hay xử phạt, và lý do.
+  - [Chống spam](./features/anti-spam.mdx#config) trở thành một menu, với một mục cho mỗi loại spam. Tin nhắn là mục đầu tiên; thời lượng mặc định và tin nhắn công khai về hình phạt được chuyển sang màn hình của mục này. Bên dưới “**Bỏ qua**”, màn hình cho biết đội ngũ có được miễn trừ nhờ quyền hạn của họ hay không.
+  - Tùy chọn mới `delete-invites` cho `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` và `/tempjail`, cùng một ô chọn mới trong cửa sổ Xử phạt khi nhấp chuột phải: RaidProtect [xóa các lời mời do thành viên tạo](./features/sanctions.mdx#delete-invites) sau khi hình phạt được áp dụng. Nhật ký của hình phạt cho biết số lời mời đã bị xóa.
+  - <span className="badge-premium">Premium</span> Hoặc tự động sau các hình phạt bạn chọn, kể cả lệnh cấm và đuổi thực hiện trực tiếp trên Discord. Dòng “**Dọn dẹp thành viên bị phạt**” của phần hình phạt gom thiết lập này và việc xóa tin nhắn khi cấm.
+  - URL tùy chỉnh xuất hiện trong số [các lời mời được dùng nhiều nhất](./features/invites.md#stats) ngay khi nó đã được dùng.
+  - <span className="badge-premium">Premium</span> [Giới hạn tự động lời mời](./features/invites.md#auto-limit) trong `/invites` (999, 990 hoặc 950): vượt mức này, các lời mời cũ nhất và ít được dùng nhất sẽ bị xóa. Tính năng này không còn ở giai đoạn thử nghiệm.
+- **Ngày 7 (07/12), lời mời**:
+  - Lệnh mới [`/invites`](./features/invites.md): các lời mời của máy chủ so với giới hạn 1 000 của Discord, kèm tỷ lệ lời mời hết hạn hoặc đã được dùng, 3 lời mời được dùng nhiều nhất và 3 người tạo nhiều nhất, xếp theo số người được mời hoặc theo số lời mời đã tạo.
+  - Một [biểu đồ](./features/invites.md#chart) các lời mời được tạo trong 15 ngày gần nhất, kể cả các lời mời đã bị xóa.
+  - [Tạo lời mời nâng cao](./features/invites.md#create): thời hạn và số lượt dùng chọn sẵn hoặc tùy chỉnh, tư cách thành viên tạm thời, vai trò cấp khi vào, và lời mời dành riêng cho một danh sách người dùng (ID hoặc tệp).
+  - Một lời mời không bao giờ cấp một vai trò có quyền nhạy cảm (quản trị viên, quản lý, kiểm duyệt…).
+  - [ScamLens](./features/scam-images.md#working) cũng phân tích các hình ảnh được thêm vào một tin nhắn khi chỉnh sửa nó.
+  - Sửa lỗi: [chống spam](./features/anti-spam.mdx) tính tối đa 2 liên kết mỗi tin nhắn, và một tin nhắn có nhiều liên kết không còn tự mình kích hoạt ngưỡng liên kết.
+- **Ngày 6 (06/12), thông tin chi tiết**:
+  - Lệnh mới [`/roleinfo`](./features/utilities.mdx#roleinfo): mọi thông tin về một vai trò, bao gồm cả các quyền nguy hiểm mà nó nhận được trong phần ghi đè quyền của các kênh. Người kiểm duyệt còn thấy các thiết lập của RaidProtect sử dụng nó, và một cảnh báo nếu nó cao hơn RaidProtect hoặc ai cũng có thể nhắc đến.
+  - Lệnh mới [`/channel info`](./features/utilities.mdx#channel-info): ai thấy một kênh, ghi đè quyền của từng vai trò (quyền nguy hiểm được in đậm), một cảnh báo nếu @everyone có một quyền nguy hiểm trong đó, và các mô-đun RaidProtect sử dụng kênh.
+  - Lệnh mới [`/emojis info`](./features/utilities.mdx#emojis-info): một emoji của máy chủ, của máy chủ khác hoặc mặc định, kèm người đã thêm nó, các vai trò được dành riêng và các ô emoji còn lại của máy chủ.
+  - Lệnh mới [`/emojis roles`](./features/utilities.mdx#emojis-roles): chọn các vai trò được dùng một emoji, hoặc mọi vai trò trừ một vài vai trò.
+- **Ngày 5 (05/12), captcha**:
+  - [Captcha trong Discord](./features/captcha.md#keypad) mới, không cần Activity: thành viên nhập mã của một hình ảnh trên một bàn phím xáo trộn.
+  - Thử thách mới trong [Activity](./features/captcha.md#activity): nối các điểm theo thứ tự, không nhấc ngón tay.
+  - Captcha chống chịu các cuộc tấn công tốt hơn, và nhật ký của một lần thành công cho biết thử thách đã vượt qua và thời gian đã dùng.
+  - Tin nhắn của captcha được tự động đăng lại nếu nó đã bị xóa.
+  - Sửa lỗi: @everyone không còn được cấp như một [vai trò tự động](./features/onboarding.md#autorole), cho người mới vào cũng như cho bot (Discord từ chối nó với một lỗi ở mỗi lượt vào).
+- **Ngày 4 (04/12), làm mới tin nhắn chào mừng**:
+  - Cửa sổ mới [Giao diện](./features/onboarding.md#welcome-look): tin nhắn dạng embed hoặc theo bố cục mới của Discord, và nền của thẻ chào mừng (màu chuyển sắc RaidProtect, trơn sáng hoặc tối, hoặc một màu bạn chọn với **Premium**).
+  - [Nhiều văn bản chào mừng](./features/onboarding.md#welcome-text), chọn ngẫu nhiên cho mỗi người mới vào: 2, hoặc 4 với **Premium**.
+  - Biến mới `{user.created}`: ngày tạo tài khoản của người mới vào.
+  - [Nút từ hướng dẫn máy chủ](./features/onboarding.md#welcome-buttons): các hành động của Server Guide của bạn trở thành nút chỉ với một cú nhấp.
+  - Văn bản là tùy chọn: thẻ có thể được gửi một mình.
+  - Việc nhắc đến thành viên được chỉnh trong cửa sổ mới [Tùy chọn](./features/onboarding.md#welcome-mention).
+- **Ngày 3 (03/12)**:
+  - [Automod](./features/automod.md), bộ lọc Máy chủ khác: [danh sách máy chủ](./features/automod.md#servers-lists) có màn hình riêng, với thêm 25 chỗ mỗi danh sách với **Premium** (50 thay vì 25).
+  - [Công tắc của danh sách](./features/automod.md#servers-switches) mới: cho phép mọi **máy chủ đã xác minh** bởi Discord và các **máy chủ trên 10 000 thành viên**, từ chối các **máy chủ 18+** và các **máy chủ dưới 1 000 thành viên**. Hai ngưỡng thành viên có thể tùy chỉnh với **Premium**.
+  - [ScamLens](./features/scam-images.md): mỗi danh sách của danh mục hình ảnh có [hình phạt riêng](./features/scam-images.md#list-sanction) (**Premium**).
+  - AutoMod của Discord: lý do của [hình phạt](./features/sanctions.mdx#working) nêu tên quy tắc đã kích hoạt và trích đoạn bị chặn. Một tin nhắn đã bị Discord chặn không còn bị xóa lần thứ hai, và các bộ lọc của chúng tôi chỉ xử phạt nó nếu hình phạt của chúng nặng hơn.
+  - Lối tắt trong `/settings`: “**Tạo một cái cho tôi**” có mặt trên thêm các bộ chọn kênh và vai trò khác, và một vai trò bị từ chối vì quyền nhạy cảm có thể được sửa chỉ với một cú nhấp bằng “**Gỡ các quyền này**”.
+  - Một nút “**Thử captcha**” ở đầu màn hình Captcha mở [Activity ở chế độ thử](./features/captcha.md#test-mode).
+- **Ngày 2 (02/12), cập nhật captcha**:
+  - Kết thúc captcha cổ điển: mọi bước xác minh đều đi qua [câu đố trong Activity](./features/captcha.md#activity), tức captcha tương tác. Các máy chủ vẫn dùng captcha cũ được tự động chuyển sang, vẫn giữ các thiết lập của mình, và nhận một tin nhắn giải thích trong nhật ký. Chi tiết có trong [bài viết của chúng tôi](/blog/3.7.0-interactive-captcha).
+  - [Nếu Activity không mở được](./features/captcha.md#fallback), thành viên có thể xác minh trong trình duyệt của mình, trên một trang đi qua proxy của Discord.
+  - Thiết lập mới về [sự đồng ý của Activity](./features/captcha.md#consent): tắt, yêu cầu với thành viên EEA hoặc với mọi người.
+  - Các [cảnh báo của màn hình Captcha](./features/captcha.md#alerts) về quyền của vai trò **@Chưa xác minh** và các kênh mà vai trò này thấy có thể được đánh dấu là OK.
+  - Các lần đuổi được lên lịch bởi [thời gian chờ trước khi đuổi](./features/captcha.md#timeout) không còn bị mất khi bot khởi động lại.
+  - [Chống spam](./features/anti-spam.mdx) dễ dãi hơn với các GIF được gửi từ Discord.
+  - Phần lớn các lệnh cũ chuyển từ embed sang thành phần V2 của Discord.
 - **Ngày 1 (01/12)**:
   - [Automod](./features/automod.md), bộ lọc Máy chủ khác: màn hình mới [Ngoại lệ](./features/automod.md#servers-ignored). Ngoài các kênh, bộ lọc có thể bỏ qua vai trò và thành viên, trên mọi máy chủ.
   - Màn hình thiết lập [hình phạt](./features/sanctions.mdx#config) gọn hơn: các tùy chọn của nó được gom vào “**Tùy chọn đồng bộ**” và “**Cài đặt hiển thị**”.
@@ -19,61 +72,8 @@ Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày
     - [HoneyPot](./features/honeypot.md) và [ScamLens](./features/scam-images.md) không còn xử phạt hai lần cùng một tin nhắn.
     - [Tin nhắn chào mừng](./features/onboarding.md#welcome-buttons) không còn bị lỗi khi một trong các emoji của nó đã bị xóa.
     - Các lỗi của `/joinlock` rõ ràng hơn.
-- **Ngày 2 (02/12), cập nhật captcha**:
-  - Kết thúc captcha cổ điển: mọi bước xác minh đều đi qua [câu đố trong Activity](./features/captcha.md#activity), tức captcha tương tác. Các máy chủ vẫn dùng captcha cũ được tự động chuyển sang, vẫn giữ các thiết lập của mình, và nhận một tin nhắn giải thích trong nhật ký. Chi tiết có trong [bài viết của chúng tôi](/blog/3.7.0-interactive-captcha).
-  - [Nếu Activity không mở được](./features/captcha.md#fallback), thành viên có thể xác minh trong trình duyệt của mình, trên một trang đi qua proxy của Discord.
-  - Thiết lập mới về [sự đồng ý của Activity](./features/captcha.md#consent): tắt, yêu cầu với thành viên EEA hoặc với mọi người.
-  - Các [cảnh báo của màn hình Captcha](./features/captcha.md#alerts) về quyền của vai trò **@Chưa xác minh** và các kênh mà vai trò này thấy có thể được đánh dấu là OK.
-  - Các lần đuổi được lên lịch bởi [thời gian chờ trước khi đuổi](./features/captcha.md#timeout) không còn bị mất khi bot khởi động lại.
-  - [Chống spam](./features/anti-spam.mdx) dễ dãi hơn với các GIF được gửi từ Discord.
-  - Phần lớn các lệnh cũ chuyển từ embed sang thành phần V2 của Discord.
-- **Ngày 3 (03/12)**:
-  - [Automod](./features/automod.md), bộ lọc Máy chủ khác: [danh sách máy chủ](./features/automod.md#servers-lists) có màn hình riêng, với thêm 25 chỗ mỗi danh sách với **Premium** (50 thay vì 25).
-  - [Công tắc của danh sách](./features/automod.md#servers-switches) mới: cho phép mọi **máy chủ đã xác minh** bởi Discord và các **máy chủ trên 10 000 thành viên**, từ chối các **máy chủ 18+** và các **máy chủ dưới 1 000 thành viên**. Hai ngưỡng thành viên có thể tùy chỉnh với **Premium**.
-  - [ScamLens](./features/scam-images.md): mỗi danh sách của danh mục hình ảnh có [hình phạt riêng](./features/scam-images.md#list-sanction) (**Premium**).
-  - AutoMod của Discord: lý do của [hình phạt](./features/sanctions.mdx#working) nêu tên quy tắc đã kích hoạt và trích đoạn bị chặn. Một tin nhắn đã bị Discord chặn không còn bị xóa lần thứ hai, và các bộ lọc của chúng tôi chỉ xử phạt nó nếu hình phạt của chúng nặng hơn.
-  - Lối tắt trong `/settings`: “**Tạo một cái cho tôi**” có mặt trên thêm các bộ chọn kênh và vai trò khác, và một vai trò bị từ chối vì quyền nhạy cảm có thể được sửa chỉ với một cú nhấp bằng “**Gỡ các quyền này**”.
-  - Một nút “**Thử captcha**” ở đầu màn hình Captcha mở [Activity ở chế độ thử](./features/captcha.md#test-mode).
-- **Ngày 4 (04/12), làm mới tin nhắn chào mừng**:
-  - Cửa sổ mới [Giao diện](./features/onboarding.md#welcome-look): tin nhắn dạng embed hoặc theo bố cục mới của Discord, và nền của thẻ chào mừng (màu chuyển sắc RaidProtect, trơn sáng hoặc tối, hoặc một màu bạn chọn với **Premium**).
-  - [Nhiều văn bản chào mừng](./features/onboarding.md#welcome-text), chọn ngẫu nhiên cho mỗi người mới vào: 2, hoặc 4 với **Premium**.
-  - Biến mới `{user.created}`: ngày tạo tài khoản của người mới vào.
-  - [Nút từ hướng dẫn máy chủ](./features/onboarding.md#welcome-buttons): các hành động của Server Guide của bạn trở thành nút chỉ với một cú nhấp.
-  - Văn bản là tùy chọn: thẻ có thể được gửi một mình.
-  - Việc nhắc đến thành viên được chỉnh trong cửa sổ mới [Tùy chọn](./features/onboarding.md#welcome-mention).
-- **Ngày 5 (05/12), captcha**:
-  - [Captcha trong Discord](./features/captcha.md#keypad) mới, không cần Activity: thành viên nhập mã của một hình ảnh trên một bàn phím xáo trộn.
-  - Thử thách mới trong [Activity](./features/captcha.md#activity): nối các điểm theo thứ tự, không nhấc ngón tay.
-  - Captcha chống chịu các cuộc tấn công tốt hơn, và nhật ký của một lần thành công cho biết thử thách đã vượt qua và thời gian đã dùng.
-  - Tin nhắn của captcha được tự động đăng lại nếu nó đã bị xóa.
-  - Sửa lỗi: @everyone không còn được cấp như một [vai trò tự động](./features/onboarding.md#autorole), cho người mới vào cũng như cho bot (Discord từ chối nó với một lỗi ở mỗi lượt vào).
-- **Ngày 6 (06/12), thông tin chi tiết**:
-  - Lệnh mới [`/roleinfo`](./features/utilities.mdx#roleinfo): mọi thông tin về một vai trò, bao gồm cả các quyền nguy hiểm mà nó nhận được trong phần ghi đè quyền của các kênh. Người kiểm duyệt còn thấy các thiết lập của RaidProtect sử dụng nó, và một cảnh báo nếu nó cao hơn RaidProtect hoặc ai cũng có thể nhắc đến.
-  - Lệnh mới [`/channel info`](./features/utilities.mdx#channel-info): ai thấy một kênh, ghi đè quyền của từng vai trò (quyền nguy hiểm được in đậm), một cảnh báo nếu @everyone có một quyền nguy hiểm trong đó, và các mô-đun RaidProtect sử dụng kênh.
-  - Lệnh mới [`/emojis info`](./features/utilities.mdx#emojis-info): một emoji của máy chủ, của máy chủ khác hoặc mặc định, kèm người đã thêm nó, các vai trò được dành riêng và các ô emoji còn lại của máy chủ.
-  - Lệnh mới [`/emojis roles`](./features/utilities.mdx#emojis-roles): chọn các vai trò được dùng một emoji, hoặc mọi vai trò trừ một vài vai trò.
-- **Ngày 7 (07/12), lời mời**:
-  - Lệnh mới [`/invites`](./features/invites.md): các lời mời của máy chủ so với giới hạn 1 000 của Discord, kèm tỷ lệ lời mời hết hạn hoặc đã được dùng, 3 lời mời được dùng nhiều nhất và 3 người tạo nhiều nhất, xếp theo số người được mời hoặc theo số lời mời đã tạo.
-  - Một [biểu đồ](./features/invites.md#chart) các lời mời được tạo trong 15 ngày gần nhất, kể cả các lời mời đã bị xóa.
-  - [Tạo lời mời nâng cao](./features/invites.md#create): thời hạn và số lượt dùng chọn sẵn hoặc tùy chỉnh, tư cách thành viên tạm thời, vai trò cấp khi vào, và lời mời dành riêng cho một danh sách người dùng (ID hoặc tệp).
-  - Một lời mời không bao giờ cấp một vai trò có quyền nhạy cảm (quản trị viên, quản lý, kiểm duyệt…).
-  - [ScamLens](./features/scam-images.md#working) cũng phân tích các hình ảnh được thêm vào một tin nhắn khi chỉnh sửa nó.
-  - Sửa lỗi: [chống spam](./features/anti-spam.mdx) tính tối đa 2 liên kết mỗi tin nhắn, và một tin nhắn có nhiều liên kết không còn tự mình kích hoạt ngưỡng liên kết.
-- **Ngày 8 (08/12)**:
-  - Màn hình mới [“**Thứ bậc vai trò**”](./setup.md#hierarchy) trong thẻ “**Chung**” của `/settings`: các vai trò mà RaidProtect không thể cấp, gỡ hay xử phạt, và lý do.
-  - [Chống spam](./features/anti-spam.mdx#config) trở thành một menu, với một mục cho mỗi loại spam. Tin nhắn là mục đầu tiên; thời lượng mặc định và tin nhắn công khai về hình phạt được chuyển sang màn hình của mục này. Bên dưới “**Bỏ qua**”, màn hình cho biết đội ngũ có được miễn trừ nhờ quyền hạn của họ hay không.
-  - Tùy chọn mới `delete-invites` cho `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` và `/tempjail`, cùng một ô chọn mới trong cửa sổ Xử phạt khi nhấp chuột phải: RaidProtect [xóa các lời mời do thành viên tạo](./features/sanctions.mdx#delete-invites) sau khi hình phạt được áp dụng. Nhật ký của hình phạt cho biết số lời mời đã bị xóa.
-  - <span className="badge-premium">Premium</span> Hoặc tự động sau các hình phạt bạn chọn, kể cả lệnh cấm và đuổi thực hiện trực tiếp trên Discord. Dòng “**Dọn dẹp thành viên bị phạt**” của phần hình phạt gom thiết lập này và việc xóa tin nhắn khi cấm.
-  - URL tùy chỉnh xuất hiện trong số [các lời mời được dùng nhiều nhất](./features/invites.md#stats) ngay khi nó đã được dùng.
-  - <span className="badge-premium">Premium</span> [Giới hạn tự động lời mời](./features/invites.md#auto-limit) trong `/invites` (999, 990 hoặc 950): vượt mức này, các lời mời cũ nhất và ít được dùng nhất sẽ bị xóa. Tính năng này không còn ở giai đoạn thử nghiệm.
-- **Ngày 9 (09/12), kiểm duyệt**:
-  - Tùy chọn mới `public` cho `/sanctions info`, `/sanctions search` và `/modview`, cùng nút “**Đăng công khai**” bên dưới phản hồi của các lệnh này: phản hồi [hiển thị trong kênh](./features/sanctions.mdx#public) để cả đội ngũ cùng xem tin nhắn. <SuggestionLink id="551" />
-  - Lệnh mới [`/sanctions clear`](./features/sanctions.mdx#clear): xóa hồ sơ của một thành viên, hoặc của toàn bộ máy chủ (chỉ chủ máy chủ). Các hình phạt vẫn đang hiệu lực (ban, jail, mute…) được giữ lại. <SuggestionLink id="548" />
-  - [Khóa biệt danh](./features/sanctions.mdx#jail-nickname): thành viên bị jail có 🔒 trước biệt danh, và biểu tượng này được gỡ khi họ được thả. Bật trong màn hình jail của `/settings`. <SuggestionLink id="602" />
-  - [Automod](./features/automod.md): một bộ lọc đang tắt (hình ảnh, tham chiếu đến máy chủ khác, phần mở rộng tệp) giờ sẽ báo điều này ở cuối màn hình của nó, kèm một nút để bật.
-  - Sửa lỗi: thành viên bị đưa trở lại captcha bởi một đợt raid không còn nhận tin nhắn chào mừng thứ hai sau khi xác minh.
 
-## Logging Update <span className="badge-experiment">Thử nghiệm</span> {#logging-update}
+## 3.8.0 Logging Update <span className="badge-experiment">Thử nghiệm</span> {#3-8-0}
 
 :::info Thử nghiệm
 Logging Update đang thử nghiệm và ở dạng bản beta công khai cho các máy chủ [Premium](/vi/premium). Nội dung của nó vẫn có thể thay đổi.

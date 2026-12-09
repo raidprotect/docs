@@ -6,10 +6,63 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新的详细列表。
 
-## 3.7 降临节日历（2026 年 12 月） {#3-7-0}
+## 3.7.X 降临节日历（2026 年 12 月） {#3-7-0}
 
 从 12 月 1 日起，我们每天推出一项新功能：这就是 RaidProtect 的降临节日历。这些新功能按天汇总于此，涵盖 3.7.0 至 3.7.10 版本，直到下一次大更新。
 
+- **第 9 天（12 月 9 日），管理**：
+  - `/sanctions info`、`/sanctions search` 和 `/modview` 新增 `public` 选项，其回复下方也新增“**公开**”按钮：回复会[显示在频道中](./features/sanctions.mdx#public)，让整个团队都能查看这条消息。 <SuggestionLink id="551" />
+  - 新增 [`/sanctions clear`](./features/sanctions.mdx#clear) 命令：清空某个成员的处罚记录，或整个服务器的处罚记录（仅限所有者）。仍在进行中的处罚（封禁、监禁、禁言……）会被保留。 <SuggestionLink id="548" />
+  - [昵称加锁](./features/sanctions.mdx#jail-nickname)：被监禁成员的昵称前会加上 🔒，在其被释放时移除。可在 `/settings` 的监禁界面中启用。 <SuggestionLink id="602" />
+  - [Automod](./features/automod.md)：已停用的过滤器（图片、其他服务器的引用、文件扩展名）现在会在其界面底部提示这一点，并附有一个启用按钮。
+  - 修复：因突袭浪潮被送回验证码的成员，在完成验证后不会再收到第二条欢迎消息。
+- **第 8 天（12 月 8 日）**：
+  - `/settings` 的“**常规**”选项卡中新增[“**层级**”](./setup.md#hierarchy)界面：列出 RaidProtect 无法授予、无法移除的角色，以及它无法处罚其持有者的角色，并说明原因。
+  - [Antispam](./features/anti-spam.mdx#config) 变为一个菜单，每种垃圾信息类型对应一个入口。消息是第一个入口；默认时长和公开处罚消息移到了它的界面中。在“**忽略**”下，界面会说明工作人员是否因其权限而被豁免。
+  - `/ban`、`/tempban`、`/softban`、`/kick`、`/jail` 和 `/tempjail` 新增 `delete-invites` 选项，右键菜单的“处罚用户”窗口也新增了一个复选框：处罚执行后，RaidProtect 会[删除该成员创建的邀请](./features/sanctions.mdx#delete-invites)。处罚日志会给出被删除邀请的数量。
+  - <span className="badge-premium">Premium</span> 也可以在您选择的处罚之后自动删除，包括直接在 Discord 中进行的封禁和踢出。处罚设置中的“**清理被处罚的成员**”一行汇集了这项设置和封禁时删除的消息。
+  - 自定义 URL 一经使用，就会出现在[使用最多的邀请](./features/invites.md#stats)中。
+  - <span className="badge-premium">Premium</span> `/invites` 中的[邀请自动上限](./features/invites.md#auto-limit)（999、990 或 950）：超出后，最旧且使用最少的邀请会被删除。它已结束测试。
+- **第 7 天（12 月 7 日），邀请**：
+  - 新增 [`/invites`](./features/invites.md) 命令：服务器邀请相对于 Discord 1,000 个上限的情况，包括会过期或已被使用的邀请所占比例、使用最多的 3 个邀请，以及按邀请人数或按创建的邀请数排序的前 3 位创建者。
+  - 过去 15 天所创建邀请的[图表](./features/invites.md#chart)，包括已删除的邀请。
+  - [创建高级邀请](./features/invites.md#create)：有效期和使用次数可选择预设值或自定义，支持临时成员资格、加入时授予的角色，以及仅限用户列表中的用户使用的邀请（ID 或文件）。
+  - 邀请永远不会授予带有敏感权限（管理员、管理、审核等）的角色。
+  - [ScamLens](./features/scam-images.md#working) 也会分析通过编辑消息添加的图片。
+  - 修复：[Antispam](./features/anti-spam.mdx) 每条消息最多计算 2 个链接，包含多个链接的单条消息不会再独自触发链接阈值。
+- **第 6 天（12 月 6 日），信息卡**：
+  - 新增 [`/roleinfo`](./features/utilities.mdx#roleinfo) 命令：显示角色的全部信息，包括它在频道权限覆盖中获得的危险权限。管理人员还能看到使用该角色的 RaidProtect 设置，以及当它高于 RaidProtect 或所有人可提及时的警报。
+  - 新增 [`/channel info`](./features/utilities.mdx#channel-info) 命令：谁能看到某个频道、每个角色的权限覆盖（危险权限以粗体显示）、当 @everyone 在其中拥有危险权限时的警报，以及使用该频道的 RaidProtect 模块。
+  - 新增 [`/emojis info`](./features/utilities.mdx#emojis-info) 命令：本服务器、其他服务器或 Discord 默认的表情，附带添加者、限定使用的角色以及服务器剩余的表情位。
+  - 新增 [`/emojis roles`](./features/utilities.mdx#emojis-roles) 命令：选择可以使用某个表情的角色，或除少数角色外的所有角色。
+- **第 5 天（12 月 5 日），验证码**：
+  - 新增 [Discord 内验证码](./features/captcha.md#keypad)，无需 Activity：成员在打乱顺序的数字键盘上输入图片中的验证码。
+  - [Activity](./features/captcha.md#activity) 中新增挑战：按顺序连接各点，全程不抬起手指。
+  - 验证码更能抵御攻击，成功验证的日志会注明所通过的挑战和所用时间。
+  - 验证码消息被删除后会自动重新发布。
+  - 修复：@everyone 不会再被作为[自动角色](./features/onboarding.md#autorole)授予，无论是对新成员还是对机器人（Discord 每次有人加入时都会报错拒绝）。
+- **第 4 天（12 月 4 日），欢迎消息改版**：
+  - 新增[外观](./features/onboarding.md#welcome-look)窗口：消息可采用嵌入框或 Discord 的新版布局，并可设置欢迎卡片的背景（RaidProtect 渐变色、纯浅色或纯深色，或使用 **Premium** 时自选的颜色）。
+  - [多条欢迎文字](./features/onboarding.md#welcome-text)，每位新成员加入时随机抽取：2 条，使用 **Premium** 时为 4 条。
+  - 新增变量 `{user.created}`：新成员账号的创建时间。
+  - [服务器指南按钮](./features/onboarding.md#welcome-buttons)：一键将您服务器指南（Server Guide）中的操作变为按钮。
+  - 文字为可选项：可以只发送卡片。
+  - 成员提及在新的[选项](./features/onboarding.md#welcome-mention)窗口中设置。
+- **第 3 天（12 月 3 日）**：
+  - [Automod](./features/automod.md) 的其他服务器过滤器：[服务器名单](./features/automod.md#servers-lists)有了专属界面，使用 **Premium** 时每个名单多出 25 个名额（50 个而非 25 个）。
+  - 新增[名单开关](./features/automod.md#servers-switches)：允许所有经 Discord **验证的服务器**和**成员多于 10,000 的服务器**，拒绝 **18+ 服务器**和**成员少于 1,000 的服务器**。两个成员数门槛可通过 **Premium** 自定义。
+  - [ScamLens](./features/scam-images.md)：图片目录中的每个列表都有[各自的处罚](./features/scam-images.md#list-sanction)（**Premium**）。
+  - Discord 的 AutoMod：[处罚](./features/sanctions.mdx#working)原因会写明触发的规则，并引用被拦截的内容。已被 Discord 拦截的消息不会再被删除第二次，我们的过滤器也只会在其处罚更重时才执行处罚。
+  - `/settings` 中的快捷操作：“**帮我创建一个**”出现在更多频道和角色选择器中，因敏感权限而被拒绝的角色可通过“**移除这些权限**”一键修复。
+  - 验证码界面顶部的“**测试验证码**”按钮会以[测试模式打开 Activity](./features/captcha.md#test-mode)。
+- **第 2 天（12 月 2 日），验证码更新**：
+  - 经典验证码退役：所有验证都通过 [Activity 中的拼图](./features/captcha.md#activity)（即交互式验证码）进行。仍在使用旧版验证码的服务器会自动切换过来，并保留其设置，同时会在日志中收到一条说明消息。详情请参阅[我们的文章](/blog/3.7.0-interactive-captcha)。
+  - [如果 Activity 无法打开](./features/captcha.md#fallback)，成员可以在浏览器中完成验证，所用页面经由 Discord 的代理访问。
+  - 新增 [Activity 同意](./features/captcha.md#consent)设置：停用、向欧洲经济区成员请求，或向所有人请求。
+  - [验证码界面的警报](./features/captcha.md#alerts)（关于 **@未验证** 角色的权限及其可见的频道）可以标记为正常。
+  - 由[踢出前的期限](./features/captcha.md#timeout)安排的踢出不会再因机器人重启而丢失。
+  - [Antispam](./features/anti-spam.mdx) 对从 Discord 发送的 GIF 更加宽容。
+  - 大多数旧命令从嵌入框改为使用 Discord 的组件 V2。
 - **第 1 天（12 月 1 日）**：
   - [Automod](./features/automod.md) 的其他服务器过滤器：新增[例外](./features/automod.md#servers-ignored)界面。除频道外，该过滤器还可以忽略角色和成员，适用于所有服务器。
   - [处罚](./features/sanctions.mdx#config)的设置界面更加紧凑：其选项被归入“**同步选项**”和“**可见性设置**”。
@@ -19,61 +72,8 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
     - [HoneyPot](./features/honeypot.md) 和 [ScamLens](./features/scam-images.md) 不会再对同一条消息处罚两次。
     - 当[欢迎消息](./features/onboarding.md#welcome-buttons)中的某个表情符号被删除后，消息不会再出错。
     - `/joinlock` 的错误提示更加清晰。
-- **第 2 天（12 月 2 日），验证码更新**：
-  - 经典验证码退役：所有验证都通过 [Activity 中的拼图](./features/captcha.md#activity)（即交互式验证码）进行。仍在使用旧版验证码的服务器会自动切换过来，并保留其设置，同时会在日志中收到一条说明消息。详情请参阅[我们的文章](/blog/3.7.0-interactive-captcha)。
-  - [如果 Activity 无法打开](./features/captcha.md#fallback)，成员可以在浏览器中完成验证，所用页面经由 Discord 的代理访问。
-  - 新增 [Activity 同意](./features/captcha.md#consent)设置：停用、向欧洲经济区成员请求，或向所有人请求。
-  - [验证码界面的警报](./features/captcha.md#alerts)（关于 **@未验证** 角色的权限及其可见的频道）可以标记为正常。
-  - 由[踢出前的期限](./features/captcha.md#timeout)安排的踢出不会再因机器人重启而丢失。
-  - [Antispam](./features/anti-spam.mdx) 对从 Discord 发送的 GIF 更加宽容。
-  - 大多数旧命令从嵌入框改为使用 Discord 的组件 V2。
-- **第 3 天（12 月 3 日）**：
-  - [Automod](./features/automod.md) 的其他服务器过滤器：[服务器名单](./features/automod.md#servers-lists)有了专属界面，使用 **Premium** 时每个名单多出 25 个名额（50 个而非 25 个）。
-  - 新增[名单开关](./features/automod.md#servers-switches)：允许所有经 Discord **验证的服务器**和**成员多于 10,000 的服务器**，拒绝 **18+ 服务器**和**成员少于 1,000 的服务器**。两个成员数门槛可通过 **Premium** 自定义。
-  - [ScamLens](./features/scam-images.md)：图片目录中的每个列表都有[各自的处罚](./features/scam-images.md#list-sanction)（**Premium**）。
-  - Discord 的 AutoMod：[处罚](./features/sanctions.mdx#working)原因会写明触发的规则，并引用被拦截的内容。已被 Discord 拦截的消息不会再被删除第二次，我们的过滤器也只会在其处罚更重时才执行处罚。
-  - `/settings` 中的快捷操作：“**帮我创建一个**”出现在更多频道和角色选择器中，因敏感权限而被拒绝的角色可通过“**移除这些权限**”一键修复。
-  - 验证码界面顶部的“**测试验证码**”按钮会以[测试模式打开 Activity](./features/captcha.md#test-mode)。
-- **第 4 天（12 月 4 日），欢迎消息改版**：
-  - 新增[外观](./features/onboarding.md#welcome-look)窗口：消息可采用嵌入框或 Discord 的新版布局，并可设置欢迎卡片的背景（RaidProtect 渐变色、纯浅色或纯深色，或使用 **Premium** 时自选的颜色）。
-  - [多条欢迎文字](./features/onboarding.md#welcome-text)，每位新成员加入时随机抽取：2 条，使用 **Premium** 时为 4 条。
-  - 新增变量 `{user.created}`：新成员账号的创建时间。
-  - [服务器指南按钮](./features/onboarding.md#welcome-buttons)：一键将您服务器指南（Server Guide）中的操作变为按钮。
-  - 文字为可选项：可以只发送卡片。
-  - 成员提及在新的[选项](./features/onboarding.md#welcome-mention)窗口中设置。
-- **第 5 天（12 月 5 日），验证码**：
-  - 新增 [Discord 内验证码](./features/captcha.md#keypad)，无需 Activity：成员在打乱顺序的数字键盘上输入图片中的验证码。
-  - [Activity](./features/captcha.md#activity) 中新增挑战：按顺序连接各点，全程不抬起手指。
-  - 验证码更能抵御攻击，成功验证的日志会注明所通过的挑战和所用时间。
-  - 验证码消息被删除后会自动重新发布。
-  - 修复：@everyone 不会再被作为[自动角色](./features/onboarding.md#autorole)授予，无论是对新成员还是对机器人（Discord 每次有人加入时都会报错拒绝）。
-- **第 6 天（12 月 6 日），信息卡**：
-  - 新增 [`/roleinfo`](./features/utilities.mdx#roleinfo) 命令：显示角色的全部信息，包括它在频道权限覆盖中获得的危险权限。管理人员还能看到使用该角色的 RaidProtect 设置，以及当它高于 RaidProtect 或所有人可提及时的警报。
-  - 新增 [`/channel info`](./features/utilities.mdx#channel-info) 命令：谁能看到某个频道、每个角色的权限覆盖（危险权限以粗体显示）、当 @everyone 在其中拥有危险权限时的警报，以及使用该频道的 RaidProtect 模块。
-  - 新增 [`/emojis info`](./features/utilities.mdx#emojis-info) 命令：本服务器、其他服务器或 Discord 默认的表情，附带添加者、限定使用的角色以及服务器剩余的表情位。
-  - 新增 [`/emojis roles`](./features/utilities.mdx#emojis-roles) 命令：选择可以使用某个表情的角色，或除少数角色外的所有角色。
-- **第 7 天（12 月 7 日），邀请**：
-  - 新增 [`/invites`](./features/invites.md) 命令：服务器邀请相对于 Discord 1,000 个上限的情况，包括会过期或已被使用的邀请所占比例、使用最多的 3 个邀请，以及按邀请人数或按创建的邀请数排序的前 3 位创建者。
-  - 过去 15 天所创建邀请的[图表](./features/invites.md#chart)，包括已删除的邀请。
-  - [创建高级邀请](./features/invites.md#create)：有效期和使用次数可选择预设值或自定义，支持临时成员资格、加入时授予的角色，以及仅限用户列表中的用户使用的邀请（ID 或文件）。
-  - 邀请永远不会授予带有敏感权限（管理员、管理、审核等）的角色。
-  - [ScamLens](./features/scam-images.md#working) 也会分析通过编辑消息添加的图片。
-  - 修复：[Antispam](./features/anti-spam.mdx) 每条消息最多计算 2 个链接，包含多个链接的单条消息不会再独自触发链接阈值。
-- **第 8 天（12 月 8 日）**：
-  - `/settings` 的“**常规**”选项卡中新增[“**层级**”](./setup.md#hierarchy)界面：列出 RaidProtect 无法授予、无法移除的角色，以及它无法处罚其持有者的角色，并说明原因。
-  - [Antispam](./features/anti-spam.mdx#config) 变为一个菜单，每种垃圾信息类型对应一个入口。消息是第一个入口；默认时长和公开处罚消息移到了它的界面中。在“**忽略**”下，界面会说明工作人员是否因其权限而被豁免。
-  - `/ban`、`/tempban`、`/softban`、`/kick`、`/jail` 和 `/tempjail` 新增 `delete-invites` 选项，右键菜单的“处罚用户”窗口也新增了一个复选框：处罚执行后，RaidProtect 会[删除该成员创建的邀请](./features/sanctions.mdx#delete-invites)。处罚日志会给出被删除邀请的数量。
-  - <span className="badge-premium">Premium</span> 也可以在您选择的处罚之后自动删除，包括直接在 Discord 中进行的封禁和踢出。处罚设置中的“**清理被处罚的成员**”一行汇集了这项设置和封禁时删除的消息。
-  - 自定义 URL 一经使用，就会出现在[使用最多的邀请](./features/invites.md#stats)中。
-  - <span className="badge-premium">Premium</span> `/invites` 中的[邀请自动上限](./features/invites.md#auto-limit)（999、990 或 950）：超出后，最旧且使用最少的邀请会被删除。它已结束测试。
-- **第 9 天（12 月 9 日），管理**：
-  - `/sanctions info`、`/sanctions search` 和 `/modview` 新增 `public` 选项，其回复下方也新增“**公开**”按钮：回复会[显示在频道中](./features/sanctions.mdx#public)，让整个团队都能查看这条消息。 <SuggestionLink id="551" />
-  - 新增 [`/sanctions clear`](./features/sanctions.mdx#clear) 命令：清空某个成员的处罚记录，或整个服务器的处罚记录（仅限所有者）。仍在进行中的处罚（封禁、监禁、禁言……）会被保留。 <SuggestionLink id="548" />
-  - [昵称加锁](./features/sanctions.mdx#jail-nickname)：被监禁成员的昵称前会加上 🔒，在其被释放时移除。可在 `/settings` 的监禁界面中启用。 <SuggestionLink id="602" />
-  - [Automod](./features/automod.md)：已停用的过滤器（图片、其他服务器的引用、文件扩展名）现在会在其界面底部提示这一点，并附有一个启用按钮。
-  - 修复：因突袭浪潮被送回验证码的成员，在完成验证后不会再收到第二条欢迎消息。
 
-## Logging Update <span className="badge-experiment">试验中</span> {#logging-update}
+## 3.8.0 Logging Update <span className="badge-experiment">试验中</span> {#3-8-0}
 
 :::info 试验中
 Logging Update 处于试验阶段，面向 [Premium](/zh-CN/premium) 服务器开放公开测试。其内容仍可能变动。

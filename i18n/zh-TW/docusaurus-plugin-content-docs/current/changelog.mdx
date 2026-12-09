@@ -6,10 +6,63 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新內容的詳細清單。
 
-## 3.7 降臨曆（2026 年 12 月） {#3-7-0}
+## 3.7.X 降臨曆（2026 年 12 月） {#3-7-0}
 
 從 12 月 1 日起，我們每天推出一項新功能：這就是 RaidProtect 的降臨曆。這些新功能會按日彙整在這裡，從 3.7.0 到 3.7.10 版，直到下一次大型更新。
 
+- **第 9 天（12/09），管理**：
+  - `/sanctions info`、`/sanctions search` 和 `/modview` 新增 `public` 選項，回覆下方也新增「**公開發布**」按鈕：回覆會[顯示在頻道中](./features/sanctions.mdx#public)，讓整個團隊都能查看這則訊息。 <SuggestionLink id="551" />
+  - 新增 [`/sanctions clear`](./features/sanctions.mdx#clear) 指令：清空成員的處罰紀錄，或整個伺服器的處罰紀錄（僅限擁有者）。仍在進行中的處罰（停權、監禁、禁言……）會被保留。 <SuggestionLink id="548" />
+  - [暱稱鎖頭](./features/sanctions.mdx#jail-nickname)：被監禁成員的暱稱前會加上 🔒，並在獲釋時移除。可在 `/settings` 的 Jail 畫面中啟用。 <SuggestionLink id="602" />
+  - [Automod](./features/automod.md)：停用中的過濾器（圖片、其他伺服器的引用、副檔名）現在會在其畫面底部提示這一點，並附上啟用按鈕。
+  - 修正：因突襲潮而被送回驗證碼的成員，完成驗證後不會再收到第二則歡迎訊息。
+- **第 8 天（12/08）**：
+  - `/settings` 的「**一般**」分頁中新增[「**層級**」](./setup.md#hierarchy)畫面：列出 RaidProtect 無法指派、移除或處罰的身分組，並說明原因。
+  - [Antispam](./features/anti-spam.mdx#config) 變成一個選單，每種垃圾訊息類型各有一個項目。訊息是第一個項目；預設時長與公開處罰訊息移至其畫面中。在「**忽略**」下方，畫面會說明工作人員是否因其權限而獲得豁免。
+  - `/ban`、`/tempban`、`/softban`、`/kick`、`/jail` 和 `/tempjail` 新增 `delete-invites` 選項，右鍵選單的處罰使用者視窗也新增一個核取方塊：處罰執行後，RaidProtect 會[刪除該成員建立的邀請連結](./features/sanctions.mdx#delete-invites)。處罰紀錄會列出刪除的邀請連結數量。
+  - <span className="badge-premium">Premium</span> 也可以在您選擇的處罰之後自動刪除，包括直接在 Discord 進行的停權與踢出。處罰設定中的「**被處分成員的清理**」這一列整合了此設定與停權時刪除的訊息。
+  - 自訂網址只要被使用過，就會出現在[使用最多的邀請](./features/invites.md#stats)中。
+  - <span className="badge-premium">Premium</span> `/invites` 中的[邀請自動上限](./features/invites.md#auto-limit)（999、990 或 950）：超過上限後，最舊且使用最少的邀請會被刪除。它已不再處於測試階段。
+- **第 7 天（12/07），邀請**：
+  - 新增 [`/invites`](./features/invites.md) 指令：伺服器邀請相對於 Discord 1,000 上限的狀況，包含會過期或已被使用的比例、使用最多的 3 個邀請，以及前 3 名建立者（可依邀請人數或建立的邀請數排序）。
+  - 過去 15 天內建立的邀請[圖表](./features/invites.md#chart)，包含已刪除的邀請。
+  - [建立進階邀請](./features/invites.md#create)：從選項中選擇或自訂有效期限與使用次數、臨時成員資格、加入時授予的身分組，以及僅限使用者清單（ID 或檔案）使用的邀請。
+  - 邀請絕不會授予帶有敏感權限（管理員、管理、管制等）的身分組。
+  - [ScamLens](./features/scam-images.md#working) 也會分析透過編輯訊息而新增的圖片。
+  - 修正：[Antispam](./features/anti-spam.mdx) 每則訊息最多計算 2 個連結，含有多個連結的訊息不會再單獨觸發連結閾值。
+- **第 6 天（12/06），資訊卡**：
+  - 新增 [`/roleinfo`](./features/utilities.mdx#roleinfo) 指令：身分組的完整資訊，包括它在頻道權限覆寫中獲得的危險權限。管理人員還能看到使用它的 RaidProtect 設定，以及當它高於 RaidProtect 或所有人皆可提及時的警示。
+  - 新增 [`/channel info`](./features/utilities.mdx#channel-info) 指令：誰能看到某個頻道、每個身分組的權限覆寫（危險權限以粗體顯示）、當 @everyone 在其中擁有危險權限時的警示，以及使用它的 RaidProtect 模組。
+  - 新增 [`/emojis info`](./features/utilities.mdx#emojis-info) 指令：伺服器的、其他伺服器的或預設的表情符號，附上新增者、限定使用的身分組，以及伺服器剩餘的欄位。
+  - 新增 [`/emojis roles`](./features/utilities.mdx#emojis-roles) 指令：選擇可以使用某個表情符號的身分組，或除少數身分組外的所有身分組。
+- **第 5 天（12/05），驗證碼**：
+  - 新的 [Discord 內驗證碼](./features/captcha.md#keypad)，不需要 Activity：成員在打亂的數字鍵盤上輸入圖片中的驗證碼。
+  - [Activity](./features/captcha.md#activity) 中的新挑戰：依序連接各點，過程中手指不離開螢幕。
+  - 驗證碼更能抵禦攻擊，且成功的紀錄會註明通過的挑戰與所花的時間。
+  - 驗證碼的訊息若被刪除，會自動重新發布。
+  - 修正：@everyone 不會再被當作[自動身分組](./features/onboarding.md#autorole)授予，無論是給新加入者或機器人（Discord 每次有人加入時都會以錯誤拒絕）。
+- **第 4 天（12/04），歡迎訊息改版**：
+  - 新的[外觀](./features/onboarding.md#welcome-look)視窗：以嵌入框或 Discord 的新版面配置呈現訊息，並可設定歡迎卡片的背景（RaidProtect 漸層、純淺色或純深色，或搭配 **Premium** 使用您選擇的顏色）。
+  - [多則歡迎文字](./features/onboarding.md#welcome-text)，每次有人加入時隨機抽選：2 則，搭配 **Premium** 則為 4 則。
+  - 新變數 `{user.created}`：新加入者帳號的建立日期。
+  - [伺服器指南按鈕](./features/onboarding.md#welcome-buttons)：您 Server Guide 中的操作一鍵即可變成按鈕。
+  - 文字為選填：卡片可以單獨發送。
+  - 成員的提及改在新的[選項](./features/onboarding.md#welcome-mention)視窗中設定。
+- **第 3 天（12/03）**：
+  - [Automod](./features/automod.md) 的其他伺服器過濾器：[伺服器清單](./features/automod.md#servers-lists)有了自己的畫面，搭配 **Premium** 時每份清單多 25 個名額（50 個而非 25 個）。
+  - 新的[清單開關](./features/automod.md#servers-switches)：允許所有經 Discord **已驗證的伺服器**與**成員多於 10,000 人的伺服器**，拒絕 **18+ 伺服器**與**成員少於 1,000 人的伺服器**。兩個成員數門檻可搭配 **Premium** 自訂。
+  - [ScamLens](./features/scam-images.md)：圖片目錄的每份清單都有[自己的處罰](./features/scam-images.md#list-sanction)（**Premium**）。
+  - Discord 的 AutoMod：[處罰](./features/sanctions.mdx#working)的原因會指出被觸發的規則，並引用被攔截的內容。已被 Discord 攔截的訊息不會再被刪除第二次，且我們的過濾器只有在其處罰比 Discord 的更重時才會處罰。
+  - `/settings` 中的捷徑：更多頻道與身分組選單提供「**幫我建立一個**」，而因敏感權限被拒絕的身分組可以透過「**移除這些權限**」一鍵修正。
+  - 驗證碼畫面頂端的「**測試驗證碼**」按鈕會開啟[測試中的 Activity](./features/captcha.md#test-mode)。
+- **第 2 天（12/02），驗證碼更新**：
+  - 傳統驗證碼走入歷史：所有驗證都改由 [Activity 中的拼圖](./features/captcha.md#activity)，也就是互動式驗證碼進行。仍使用舊版驗證碼的伺服器會自動切換過去，並保留其設定，同時會在紀錄中收到說明訊息。詳細內容請見[我們的文章](/blog/3.7.0-interactive-captcha)。
+  - [若 Activity 無法開啟](./features/captcha.md#fallback)，成員可以在瀏覽器中完成驗證，該頁面會經過 Discord 的代理伺服器。
+  - [Activity 同意聲明](./features/captcha.md#consent)的新設定：停用、向歐洲經濟區（EEA）成員顯示，或向所有人顯示。
+  - [驗證碼畫面的警示](./features/captcha.md#alerts)（關於 **@未驗證** 身分組的權限以及它能看到的頻道）可以標記為沒問題。
+  - [踢出前的時間](./features/captcha.md#timeout)所排定的踢出，不會再因機器人重新啟動而遺失。
+  - [Antispam](./features/anti-spam.mdx) 對從 Discord 傳送的 GIF 更加寬容。
+  - 大多數舊指令從嵌入框改為 Discord 的元件 V2。
 - **第 1 天（12/01）**：
   - [Automod](./features/automod.md) 的其他伺服器過濾器：新的[例外](./features/automod.md#servers-ignored)畫面。除了頻道之外，此過濾器也可以忽略身分組與成員，適用於所有伺服器。
   - [處罰](./features/sanctions.mdx#config)的設定畫面更加精簡：其選項集中在「**同步選項**」與「**可見度設定**」中。
@@ -19,61 +72,8 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
     - [HoneyPot](./features/honeypot.md) 與 [ScamLens](./features/scam-images.md) 不會再對同一則訊息處罰兩次。
     - 當[歡迎訊息](./features/onboarding.md#welcome-buttons)的某個表情符號被刪除時，訊息不會再因此失效。
     - `/joinlock` 的錯誤訊息更加清楚。
-- **第 2 天（12/02），驗證碼更新**：
-  - 傳統驗證碼走入歷史：所有驗證都改由 [Activity 中的拼圖](./features/captcha.md#activity)，也就是互動式驗證碼進行。仍使用舊版驗證碼的伺服器會自動切換過去，並保留其設定，同時會在紀錄中收到說明訊息。詳細內容請見[我們的文章](/blog/3.7.0-interactive-captcha)。
-  - [若 Activity 無法開啟](./features/captcha.md#fallback)，成員可以在瀏覽器中完成驗證，該頁面會經過 Discord 的代理伺服器。
-  - [Activity 同意聲明](./features/captcha.md#consent)的新設定：停用、向歐洲經濟區（EEA）成員顯示，或向所有人顯示。
-  - [驗證碼畫面的警示](./features/captcha.md#alerts)（關於 **@未驗證** 身分組的權限以及它能看到的頻道）可以標記為沒問題。
-  - [踢出前的時間](./features/captcha.md#timeout)所排定的踢出，不會再因機器人重新啟動而遺失。
-  - [Antispam](./features/anti-spam.mdx) 對從 Discord 傳送的 GIF 更加寬容。
-  - 大多數舊指令從嵌入框改為 Discord 的元件 V2。
-- **第 3 天（12/03）**：
-  - [Automod](./features/automod.md) 的其他伺服器過濾器：[伺服器清單](./features/automod.md#servers-lists)有了自己的畫面，搭配 **Premium** 時每份清單多 25 個名額（50 個而非 25 個）。
-  - 新的[清單開關](./features/automod.md#servers-switches)：允許所有經 Discord **已驗證的伺服器**與**成員多於 10,000 人的伺服器**，拒絕 **18+ 伺服器**與**成員少於 1,000 人的伺服器**。兩個成員數門檻可搭配 **Premium** 自訂。
-  - [ScamLens](./features/scam-images.md)：圖片目錄的每份清單都有[自己的處罰](./features/scam-images.md#list-sanction)（**Premium**）。
-  - Discord 的 AutoMod：[處罰](./features/sanctions.mdx#working)的原因會指出被觸發的規則，並引用被攔截的內容。已被 Discord 攔截的訊息不會再被刪除第二次，且我們的過濾器只有在其處罰比 Discord 的更重時才會處罰。
-  - `/settings` 中的捷徑：更多頻道與身分組選單提供「**幫我建立一個**」，而因敏感權限被拒絕的身分組可以透過「**移除這些權限**」一鍵修正。
-  - 驗證碼畫面頂端的「**測試驗證碼**」按鈕會開啟[測試中的 Activity](./features/captcha.md#test-mode)。
-- **第 4 天（12/04），歡迎訊息改版**：
-  - 新的[外觀](./features/onboarding.md#welcome-look)視窗：以嵌入框或 Discord 的新版面配置呈現訊息，並可設定歡迎卡片的背景（RaidProtect 漸層、純淺色或純深色，或搭配 **Premium** 使用您選擇的顏色）。
-  - [多則歡迎文字](./features/onboarding.md#welcome-text)，每次有人加入時隨機抽選：2 則，搭配 **Premium** 則為 4 則。
-  - 新變數 `{user.created}`：新加入者帳號的建立日期。
-  - [伺服器指南按鈕](./features/onboarding.md#welcome-buttons)：您 Server Guide 中的操作一鍵即可變成按鈕。
-  - 文字為選填：卡片可以單獨發送。
-  - 成員的提及改在新的[選項](./features/onboarding.md#welcome-mention)視窗中設定。
-- **第 5 天（12/05），驗證碼**：
-  - 新的 [Discord 內驗證碼](./features/captcha.md#keypad)，不需要 Activity：成員在打亂的數字鍵盤上輸入圖片中的驗證碼。
-  - [Activity](./features/captcha.md#activity) 中的新挑戰：依序連接各點，過程中手指不離開螢幕。
-  - 驗證碼更能抵禦攻擊，且成功的紀錄會註明通過的挑戰與所花的時間。
-  - 驗證碼的訊息若被刪除，會自動重新發布。
-  - 修正：@everyone 不會再被當作[自動身分組](./features/onboarding.md#autorole)授予，無論是給新加入者或機器人（Discord 每次有人加入時都會以錯誤拒絕）。
-- **第 6 天（12/06），資訊卡**：
-  - 新增 [`/roleinfo`](./features/utilities.mdx#roleinfo) 指令：身分組的完整資訊，包括它在頻道權限覆寫中獲得的危險權限。管理人員還能看到使用它的 RaidProtect 設定，以及當它高於 RaidProtect 或所有人皆可提及時的警示。
-  - 新增 [`/channel info`](./features/utilities.mdx#channel-info) 指令：誰能看到某個頻道、每個身分組的權限覆寫（危險權限以粗體顯示）、當 @everyone 在其中擁有危險權限時的警示，以及使用它的 RaidProtect 模組。
-  - 新增 [`/emojis info`](./features/utilities.mdx#emojis-info) 指令：伺服器的、其他伺服器的或預設的表情符號，附上新增者、限定使用的身分組，以及伺服器剩餘的欄位。
-  - 新增 [`/emojis roles`](./features/utilities.mdx#emojis-roles) 指令：選擇可以使用某個表情符號的身分組，或除少數身分組外的所有身分組。
-- **第 7 天（12/07），邀請**：
-  - 新增 [`/invites`](./features/invites.md) 指令：伺服器邀請相對於 Discord 1,000 上限的狀況，包含會過期或已被使用的比例、使用最多的 3 個邀請，以及前 3 名建立者（可依邀請人數或建立的邀請數排序）。
-  - 過去 15 天內建立的邀請[圖表](./features/invites.md#chart)，包含已刪除的邀請。
-  - [建立進階邀請](./features/invites.md#create)：從選項中選擇或自訂有效期限與使用次數、臨時成員資格、加入時授予的身分組，以及僅限使用者清單（ID 或檔案）使用的邀請。
-  - 邀請絕不會授予帶有敏感權限（管理員、管理、管制等）的身分組。
-  - [ScamLens](./features/scam-images.md#working) 也會分析透過編輯訊息而新增的圖片。
-  - 修正：[Antispam](./features/anti-spam.mdx) 每則訊息最多計算 2 個連結，含有多個連結的訊息不會再單獨觸發連結閾值。
-- **第 8 天（12/08）**：
-  - `/settings` 的「**一般**」分頁中新增[「**層級**」](./setup.md#hierarchy)畫面：列出 RaidProtect 無法指派、移除或處罰的身分組，並說明原因。
-  - [Antispam](./features/anti-spam.mdx#config) 變成一個選單，每種垃圾訊息類型各有一個項目。訊息是第一個項目；預設時長與公開處罰訊息移至其畫面中。在「**忽略**」下方，畫面會說明工作人員是否因其權限而獲得豁免。
-  - `/ban`、`/tempban`、`/softban`、`/kick`、`/jail` 和 `/tempjail` 新增 `delete-invites` 選項，右鍵選單的處罰使用者視窗也新增一個核取方塊：處罰執行後，RaidProtect 會[刪除該成員建立的邀請連結](./features/sanctions.mdx#delete-invites)。處罰紀錄會列出刪除的邀請連結數量。
-  - <span className="badge-premium">Premium</span> 也可以在您選擇的處罰之後自動刪除，包括直接在 Discord 進行的停權與踢出。處罰設定中的「**被處分成員的清理**」這一列整合了此設定與停權時刪除的訊息。
-  - 自訂網址只要被使用過，就會出現在[使用最多的邀請](./features/invites.md#stats)中。
-  - <span className="badge-premium">Premium</span> `/invites` 中的[邀請自動上限](./features/invites.md#auto-limit)（999、990 或 950）：超過上限後，最舊且使用最少的邀請會被刪除。它已不再處於測試階段。
-- **第 9 天（12/09），管理**：
-  - `/sanctions info`、`/sanctions search` 和 `/modview` 新增 `public` 選項，回覆下方也新增「**公開發布**」按鈕：回覆會[顯示在頻道中](./features/sanctions.mdx#public)，讓整個團隊都能查看這則訊息。 <SuggestionLink id="551" />
-  - 新增 [`/sanctions clear`](./features/sanctions.mdx#clear) 指令：清空成員的處罰紀錄，或整個伺服器的處罰紀錄（僅限擁有者）。仍在進行中的處罰（停權、監禁、禁言……）會被保留。 <SuggestionLink id="548" />
-  - [暱稱鎖頭](./features/sanctions.mdx#jail-nickname)：被監禁成員的暱稱前會加上 🔒，並在獲釋時移除。可在 `/settings` 的 Jail 畫面中啟用。 <SuggestionLink id="602" />
-  - [Automod](./features/automod.md)：停用中的過濾器（圖片、其他伺服器的引用、副檔名）現在會在其畫面底部提示這一點，並附上啟用按鈕。
-  - 修正：因突襲潮而被送回驗證碼的成員，完成驗證後不會再收到第二則歡迎訊息。
 
-## Logging Update <span className="badge-experiment">實驗</span> {#logging-update}
+## 3.8.0 Logging Update <span className="badge-experiment">實驗</span> {#3-8-0}
 
 :::info 實驗
 Logging Update 處於實驗階段，為 [Premium](/zh-TW/premium) 伺服器提供公開測試版。其內容仍可能變動。

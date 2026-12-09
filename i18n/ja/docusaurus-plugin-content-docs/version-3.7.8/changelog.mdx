@@ -6,10 +6,63 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect に加えられた変更の詳細な一覧です。
 
-## 3.7 アドベントカレンダー（2026 年 12 月） {#3-7-0}
+## 3.7.X アドベントカレンダー（2026 年 12 月） {#3-7-0}
 
 12 月 1 日から、毎日 1 つずつ新機能を公開しています。RaidProtect のアドベントカレンダーです。次の大型アップデートまで、バージョン 3.7.0 から 3.7.10 までの新機能を、日ごとにここにまとめます。
 
+- **9 日目（12/09）、モデレーション**：
+  - `/sanctions info`、`/sanctions search`、`/modview` に新しいオプション `public` を追加し、返信の下に「**公開する**」ボタンを付けました：返信が[チャンネルに表示](/docs/beta/features/sanctions#public)され、運営チーム全員が同じメッセージを確認できます。 <SuggestionLink id="551" />
+  - 新コマンド [`/sanctions clear`](/docs/beta/features/sanctions#clear)：メンバーの処罰履歴、またはサーバー全体の処罰履歴（所有者のみ）を消去します。実行中の処罰（BAN、Jail、ミュートなど）は保持されます。 <SuggestionLink id="548" />
+  - [ニックネームの 🔒](/docs/beta/features/sanctions#jail-nickname)：Jail 中のメンバーのニックネームの前に 🔒 が付き、解放時に外れます。`/settings` の Jail 画面で有効にします。 <SuggestionLink id="602" />
+  - [Automod](/docs/beta/features/automod)：無効になっているフィルター（画像、他のサーバーへの言及、ファイルの拡張子）は、そのことを画面の下部に表示し、有効にするボタンを添えるようになりました。
+  - 修正：レイドの波でキャプチャに戻されたメンバーが、認証後に 2 通目のようこそメッセージを受け取ることはなくなりました。
+- **8 日目（12/08）**：
+  - `/settings` の「**全般**」タブに新しい[「**ロール階層**」](./setup.md#hierarchy)画面を追加：RaidProtect が付与も削除も処罰もできないロールと、その理由を表示します。
+  - [スパム対策](./features/anti-spam.mdx#config)がメニューになり、スパムの種類ごとに項目ができました。最初の項目はメッセージで、既定の期間と処罰の公開メッセージはその画面に移りました。「**除外**」の下では、運営メンバーが権限によって除外されているかどうかが表示されます。
+  - `/ban`、`/tempban`、`/softban`、`/kick`、`/jail`、`/tempjail` に新しいオプション `delete-invites`、右クリックの「ユーザーを処罰」ウィンドウに新しいチェックボックスを追加：処罰が適用されたあと、RaidProtect が[メンバーが作成した招待を削除](./features/sanctions.mdx#delete-invites)します。処罰のログには、削除した招待の数が表示されます。
+  - <span className="badge-premium">Premium</span> または、選んだ処罰のあとに自動で削除することもできます。Discord から直接行った BAN とキックも対象です。処罰の「**処罰したメンバーの整理**」の行に、この設定と BAN 時に削除するメッセージがまとめられています。
+  - カスタム URL は、一度使われると[使用回数の多い招待](./features/invites.md#stats)に表示されます。
+  - <span className="badge-premium">Premium</span> `/invites` の[招待の自動上限](./features/invites.md#auto-limit)（999 件、990 件、950 件）：上限を超えると、古くて使用回数の少ない招待から削除されます。テスト段階は終了しました。
+- **7 日目（12/07）、招待**：
+  - 新コマンド [`/invites`](./features/invites.md)：Discord の 1,000 件の上限と照らし合わせたサーバーの招待を、期限切れになる招待や使用済みの招待の割合、使用回数の多い 3 件の招待、招待した人数順または作成した招待数順に並べた、作成数の多い 3 人のメンバーとともに表示します。
+  - 過去 15 日間に作成された招待の[グラフ](./features/invites.md#chart)（削除済みの招待を含む）。
+  - [高度な招待を作成](./features/invites.md#create)：候補から選ぶかカスタマイズできる有効期限と使用回数、一時メンバー、参加時に付与するロール、ユーザーリスト（ID またはファイル）限定の招待。
+  - 招待で、機密性の高い権限（管理者、管理、モデレーションなど）を持つロールが付与されることはありません。
+  - [ScamLens](./features/scam-images.md#working) は、メッセージを編集して追加された画像も分析します。
+  - 修正：[スパム対策](./features/anti-spam.mdx)は 1 メッセージにつき最大 2 つのリンクまでしか数えず、複数のリンクを含むメッセージだけでリンクのしきい値に達することはなくなりました。
+- **6 日目（12/06）、情報コマンド**：
+  - 新コマンド [`/roleinfo`](./features/utilities.mdx#roleinfo)：チャンネルの権限の上書きで与えられる危険な権限を含め、ロールのすべてを表示します。モデレーターには、そのロールを使う RaidProtect の設定と、RaidProtect より上にある場合や全員がメンション可能な場合の警告も表示されます。
+  - 新コマンド [`/channel info`](./features/utilities.mdx#channel-info)：チャンネルを見られる人、各ロールの権限の上書き（危険な権限は太字）、@everyone が危険な権限を持つ場合の警告、そのチャンネルを使う RaidProtect のモジュールを表示します。
+  - 新コマンド [`/emojis info`](./features/utilities.mdx#emojis-info)：サーバーの絵文字、他のサーバーの絵文字、標準の絵文字について、追加した人、使用できるロール、サーバーの残りのスロットを表示します。
+  - 新コマンド [`/emojis roles`](./features/utilities.mdx#emojis-roles)：絵文字を使えるロール、または一部を除くすべてのロールを選べます。
+- **5 日目（12/05）、キャプチャ**：
+  - Activity を使わない、新しい [Discord 内のキャプチャ](./features/captcha.md#keypad)：メンバーは、並びがシャッフルされたパッドで画像のコードを入力します。
+  - [Activity](./features/captcha.md#activity) の新しい課題：指を離さずに、点を順番に結びます。
+  - キャプチャの攻撃への耐性が高まり、成功のログに、通過した課題とかかった時間が表示されます。
+  - キャプチャのメッセージが削除された場合、自動で投稿し直されます。
+  - 修正：@everyone が、参加時にもボットにも[自動ロール](./features/onboarding.md#autorole)として付与されなくなりました（参加のたびに Discord がエラーで拒否していました）。
+- **4 日目（12/04）、ようこそメッセージの刷新**：
+  - 新しい[外観](./features/onboarding.md#welcome-look)ウィンドウ：メッセージを埋め込みにするか Discord の新しいレイアウトにするか、そしてウェルカムカードの背景（RaidProtect のグラデーション、明るい無地または暗い無地、**Premium** ではお好みの色）を選べます。
+  - [複数のようこそテキスト](./features/onboarding.md#welcome-text)を、参加のたびにランダムに選びます。2 つ、**Premium** では 4 つまでです。
+  - 新しい変数 `{user.created}`：参加者のアカウントの作成日です。
+  - [サーバーガイドのボタン](./features/onboarding.md#welcome-buttons)：Server Guide のアクションを、ワンクリックでボタンにできます。
+  - テキストは任意になりました：カードだけを送信できます。
+  - メンバーのメンションは、新しい[オプション](./features/onboarding.md#welcome-mention)ウィンドウで設定します。
+- **3 日目（12/03）**：
+  - [Automod](./features/automod.md) の「他のサーバー」フィルター：[サーバーのリスト](./features/automod.md#servers-lists)に専用の画面ができ、**Premium** ではリストごとに 25 枠増えます（25 ではなく 50）。
+  - 新しい[リストのスイッチ](./features/automod.md#servers-switches)：Discord の**認証済みサーバー**と**メンバー 10,000 人超のサーバー**をすべて許可し、**18+ サーバー**と**メンバー 1,000 人未満のサーバー**を拒否します。2 つのメンバー数のしきい値は、**Premium** でカスタマイズできます。
+  - [ScamLens](./features/scam-images.md)：画像カタログのリストごとに[独自の処罰](./features/scam-images.md#list-sanction)を設定できます（**Premium**）。
+  - Discord の AutoMod：[処罰](./features/sanctions.mdx#working)の理由に、作動したルールの名前とブロックされた箇所の引用が記載されます。Discord がすでにブロックしたメッセージは二重に削除されなくなり、こちらのフィルターは、処罰が Discord より重い場合にのみ処罰します。
+  - `/settings` のショートカット：「**代わりに作成する**」が、ほかのチャンネルとロールのセレクターにも追加されました。機密性の高い権限のために拒否されたロールは、「**これらの権限を外す**」でワンクリックで修正できます。
+  - キャプチャ画面の上部にある「**キャプチャをテスト**」ボタンで、[テスト用の Activity](./features/captcha.md#test-mode) を開けます。
+- **2 日目（12/02）、キャプチャのアップデート**：
+  - クラシックキャプチャを終了：認証はすべて、インタラクティブキャプチャである [Activity のパズル](./features/captcha.md#activity)で行われます。旧キャプチャのままだったサーバーは、設定を保ったまま自動で切り替わり、ログに説明のメッセージが届きます。詳しくは[こちらの記事](/ja/blog/3.7.0-interactive-captcha)をご覧ください。
+  - [Activity が開かない場合](./features/captcha.md#fallback)、メンバーは Discord のプロキシを経由するページで、ブラウザから認証できます。
+  - [Activity の同意](./features/captcha.md#consent)の新しい設定：無効、EEA のメンバーに表示、または全員に表示。
+  - **@未認証** ロールの権限と、そのロールが見られるチャンネルに関する[キャプチャ画面のアラート](./features/captcha.md#alerts)を、OK としてマークできるようになりました。
+  - [キックまでの時間](./features/captcha.md#timeout)による予定されたキックが、ボットの再起動で失われなくなりました。
+  - [スパム対策](./features/anti-spam.mdx)が、Discord から送られた GIF に寛容になりました。
+  - 古いコマンドのほとんどが、埋め込みから Discord のコンポーネント V2 に移行しました。
 - **1 日目（12/01）**：
   - [Automod](./features/automod.md) の「他のサーバー」フィルター：新しい[例外](./features/automod.md#servers-ignored)画面。チャンネルに加えて、ロールとメンバーも無視できるようになりました。すべてのサーバーで利用できます。
   - [処罰](./features/sanctions.mdx#config)の設定画面がコンパクトになりました。オプションは「**同期オプション**」と「**表示設定**」にまとめられています。
@@ -19,61 +72,8 @@ RaidProtect に加えられた変更の詳細な一覧です。
     - [ハニーポット](./features/honeypot.md)と [ScamLens](./features/scam-images.md) が、同じメッセージを二重に処罰しなくなりました。
     - 絵文字の 1 つが削除されても、[ようこそメッセージ](./features/onboarding.md#welcome-buttons)が壊れなくなりました。
     - `/joinlock` のエラーがわかりやすくなりました。
-- **2 日目（12/02）、キャプチャのアップデート**：
-  - クラシックキャプチャを終了：認証はすべて、インタラクティブキャプチャである [Activity のパズル](./features/captcha.md#activity)で行われます。旧キャプチャのままだったサーバーは、設定を保ったまま自動で切り替わり、ログに説明のメッセージが届きます。詳しくは[こちらの記事](/ja/blog/3.7.0-interactive-captcha)をご覧ください。
-  - [Activity が開かない場合](./features/captcha.md#fallback)、メンバーは Discord のプロキシを経由するページで、ブラウザから認証できます。
-  - [Activity の同意](./features/captcha.md#consent)の新しい設定：無効、EEA のメンバーに表示、または全員に表示。
-  - **@未認証** ロールの権限と、そのロールが見られるチャンネルに関する[キャプチャ画面のアラート](./features/captcha.md#alerts)を、OK としてマークできるようになりました。
-  - [キックまでの時間](./features/captcha.md#timeout)による予定されたキックが、ボットの再起動で失われなくなりました。
-  - [スパム対策](./features/anti-spam.mdx)が、Discord から送られた GIF に寛容になりました。
-  - 古いコマンドのほとんどが、埋め込みから Discord のコンポーネント V2 に移行しました。
-- **3 日目（12/03）**：
-  - [Automod](./features/automod.md) の「他のサーバー」フィルター：[サーバーのリスト](./features/automod.md#servers-lists)に専用の画面ができ、**Premium** ではリストごとに 25 枠増えます（25 ではなく 50）。
-  - 新しい[リストのスイッチ](./features/automod.md#servers-switches)：Discord の**認証済みサーバー**と**メンバー 10,000 人超のサーバー**をすべて許可し、**18+ サーバー**と**メンバー 1,000 人未満のサーバー**を拒否します。2 つのメンバー数のしきい値は、**Premium** でカスタマイズできます。
-  - [ScamLens](./features/scam-images.md)：画像カタログのリストごとに[独自の処罰](./features/scam-images.md#list-sanction)を設定できます（**Premium**）。
-  - Discord の AutoMod：[処罰](./features/sanctions.mdx#working)の理由に、作動したルールの名前とブロックされた箇所の引用が記載されます。Discord がすでにブロックしたメッセージは二重に削除されなくなり、こちらのフィルターは、処罰が Discord より重い場合にのみ処罰します。
-  - `/settings` のショートカット：「**代わりに作成する**」が、ほかのチャンネルとロールのセレクターにも追加されました。機密性の高い権限のために拒否されたロールは、「**これらの権限を外す**」でワンクリックで修正できます。
-  - キャプチャ画面の上部にある「**キャプチャをテスト**」ボタンで、[テスト用の Activity](./features/captcha.md#test-mode) を開けます。
-- **4 日目（12/04）、ようこそメッセージの刷新**：
-  - 新しい[外観](./features/onboarding.md#welcome-look)ウィンドウ：メッセージを埋め込みにするか Discord の新しいレイアウトにするか、そしてウェルカムカードの背景（RaidProtect のグラデーション、明るい無地または暗い無地、**Premium** ではお好みの色）を選べます。
-  - [複数のようこそテキスト](./features/onboarding.md#welcome-text)を、参加のたびにランダムに選びます。2 つ、**Premium** では 4 つまでです。
-  - 新しい変数 `{user.created}`：参加者のアカウントの作成日です。
-  - [サーバーガイドのボタン](./features/onboarding.md#welcome-buttons)：Server Guide のアクションを、ワンクリックでボタンにできます。
-  - テキストは任意になりました：カードだけを送信できます。
-  - メンバーのメンションは、新しい[オプション](./features/onboarding.md#welcome-mention)ウィンドウで設定します。
-- **5 日目（12/05）、キャプチャ**：
-  - Activity を使わない、新しい [Discord 内のキャプチャ](./features/captcha.md#keypad)：メンバーは、並びがシャッフルされたパッドで画像のコードを入力します。
-  - [Activity](./features/captcha.md#activity) の新しい課題：指を離さずに、点を順番に結びます。
-  - キャプチャの攻撃への耐性が高まり、成功のログに、通過した課題とかかった時間が表示されます。
-  - キャプチャのメッセージが削除された場合、自動で投稿し直されます。
-  - 修正：@everyone が、参加時にもボットにも[自動ロール](./features/onboarding.md#autorole)として付与されなくなりました（参加のたびに Discord がエラーで拒否していました）。
-- **6 日目（12/06）、情報コマンド**：
-  - 新コマンド [`/roleinfo`](./features/utilities.mdx#roleinfo)：チャンネルの権限の上書きで与えられる危険な権限を含め、ロールのすべてを表示します。モデレーターには、そのロールを使う RaidProtect の設定と、RaidProtect より上にある場合や全員がメンション可能な場合の警告も表示されます。
-  - 新コマンド [`/channel info`](./features/utilities.mdx#channel-info)：チャンネルを見られる人、各ロールの権限の上書き（危険な権限は太字）、@everyone が危険な権限を持つ場合の警告、そのチャンネルを使う RaidProtect のモジュールを表示します。
-  - 新コマンド [`/emojis info`](./features/utilities.mdx#emojis-info)：サーバーの絵文字、他のサーバーの絵文字、標準の絵文字について、追加した人、使用できるロール、サーバーの残りのスロットを表示します。
-  - 新コマンド [`/emojis roles`](./features/utilities.mdx#emojis-roles)：絵文字を使えるロール、または一部を除くすべてのロールを選べます。
-- **7 日目（12/07）、招待**：
-  - 新コマンド [`/invites`](./features/invites.md)：Discord の 1,000 件の上限と照らし合わせたサーバーの招待を、期限切れになる招待や使用済みの招待の割合、使用回数の多い 3 件の招待、招待した人数順または作成した招待数順に並べた、作成数の多い 3 人のメンバーとともに表示します。
-  - 過去 15 日間に作成された招待の[グラフ](./features/invites.md#chart)（削除済みの招待を含む）。
-  - [高度な招待を作成](./features/invites.md#create)：候補から選ぶかカスタマイズできる有効期限と使用回数、一時メンバー、参加時に付与するロール、ユーザーリスト（ID またはファイル）限定の招待。
-  - 招待で、機密性の高い権限（管理者、管理、モデレーションなど）を持つロールが付与されることはありません。
-  - [ScamLens](./features/scam-images.md#working) は、メッセージを編集して追加された画像も分析します。
-  - 修正：[スパム対策](./features/anti-spam.mdx)は 1 メッセージにつき最大 2 つのリンクまでしか数えず、複数のリンクを含むメッセージだけでリンクのしきい値に達することはなくなりました。
-- **8 日目（12/08）**：
-  - `/settings` の「**全般**」タブに新しい[「**ロール階層**」](./setup.md#hierarchy)画面を追加：RaidProtect が付与も削除も処罰もできないロールと、その理由を表示します。
-  - [スパム対策](./features/anti-spam.mdx#config)がメニューになり、スパムの種類ごとに項目ができました。最初の項目はメッセージで、既定の期間と処罰の公開メッセージはその画面に移りました。「**除外**」の下では、運営メンバーが権限によって除外されているかどうかが表示されます。
-  - `/ban`、`/tempban`、`/softban`、`/kick`、`/jail`、`/tempjail` に新しいオプション `delete-invites`、右クリックの「ユーザーを処罰」ウィンドウに新しいチェックボックスを追加：処罰が適用されたあと、RaidProtect が[メンバーが作成した招待を削除](./features/sanctions.mdx#delete-invites)します。処罰のログには、削除した招待の数が表示されます。
-  - <span className="badge-premium">Premium</span> または、選んだ処罰のあとに自動で削除することもできます。Discord から直接行った BAN とキックも対象です。処罰の「**処罰したメンバーの整理**」の行に、この設定と BAN 時に削除するメッセージがまとめられています。
-  - カスタム URL は、一度使われると[使用回数の多い招待](./features/invites.md#stats)に表示されます。
-  - <span className="badge-premium">Premium</span> `/invites` の[招待の自動上限](./features/invites.md#auto-limit)（999 件、990 件、950 件）：上限を超えると、古くて使用回数の少ない招待から削除されます。テスト段階は終了しました。
-- **9 日目（12/09）、モデレーション**：
-  - `/sanctions info`、`/sanctions search`、`/modview` に新しいオプション `public` を追加し、返信の下に「**公開する**」ボタンを付けました：返信が[チャンネルに表示](/docs/beta/features/sanctions#public)され、運営チーム全員が同じメッセージを確認できます。 <SuggestionLink id="551" />
-  - 新コマンド [`/sanctions clear`](/docs/beta/features/sanctions#clear)：メンバーの処罰履歴、またはサーバー全体の処罰履歴（所有者のみ）を消去します。実行中の処罰（BAN、Jail、ミュートなど）は保持されます。 <SuggestionLink id="548" />
-  - [ニックネームの 🔒](/docs/beta/features/sanctions#jail-nickname)：Jail 中のメンバーのニックネームの前に 🔒 が付き、解放時に外れます。`/settings` の Jail 画面で有効にします。 <SuggestionLink id="602" />
-  - [Automod](/docs/beta/features/automod)：無効になっているフィルター（画像、他のサーバーへの言及、ファイルの拡張子）は、そのことを画面の下部に表示し、有効にするボタンを添えるようになりました。
-  - 修正：レイドの波でキャプチャに戻されたメンバーが、認証後に 2 通目のようこそメッセージを受け取ることはなくなりました。
 
-## Logging Update <span className="badge-experiment">実験中</span> {#logging-update}
+## 3.8.0 Logging Update <span className="badge-experiment">実験中</span> {#3-8-0}
 
 :::info 実験中
 Logging Update は実験中で、[Premium](/ja/premium) サーバー向けの公開ベータとして提供されています。内容は今後変更される可能性があります。
