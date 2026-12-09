@@ -1,0 +1,483 @@
+---
+title: 最新消息
+---
+
+import SuggestionLink from '@site/src/components/SuggestionLink';
+
+查看 RaidProtect 所有更新內容的詳細清單。
+
+## 3.7.X 降臨曆（2026 年 12 月） {#3-7-0}
+
+從 12 月 1 日起，我們每天推出一項新功能：這就是 RaidProtect 的降臨曆。這些新功能會按日彙整在這裡，從 3.7.0 到 3.7.10 版，直到下一次大型更新。
+
+- **第 9 天（12/09），管理**：
+  - `/sanctions info`、`/sanctions search` 和 `/modview` 新增 `public` 選項，回覆下方也新增「**公開發布**」按鈕：回覆會[顯示在頻道中](./features/sanctions.mdx#public)，讓整個團隊都能查看這則訊息。 <SuggestionLink id="551" />
+  - 新增 [`/sanctions clear`](./features/sanctions.mdx#clear) 指令：清空成員的處罰紀錄，或整個伺服器的處罰紀錄（僅限擁有者）。仍在進行中的處罰（停權、監禁、禁言……）會被保留。 <SuggestionLink id="548" />
+  - [暱稱鎖頭](./features/sanctions.mdx#jail-nickname)：被監禁成員的暱稱前會加上 🔒，並在獲釋時移除。可在 `/settings` 的 Jail 畫面中啟用。 <SuggestionLink id="602" />
+  - [Automod](./features/automod.md)：停用中的過濾器（圖片、其他伺服器的引用、副檔名）現在會在其畫面底部提示這一點，並附上啟用按鈕。
+  - 修正：因突襲潮而被送回驗證碼的成員，完成驗證後不會再收到第二則歡迎訊息。
+- **第 8 天（12/08）**：
+  - `/settings` 的「**一般**」分頁中新增[「**層級**」](./setup.md#hierarchy)畫面：列出 RaidProtect 無法指派、移除或處罰的身分組，並說明原因。
+  - [Antispam](./features/anti-spam.mdx#config) 變成一個選單，每種垃圾訊息類型各有一個項目。訊息是第一個項目；預設時長與公開處罰訊息移至其畫面中。在「**忽略**」下方，畫面會說明工作人員是否因其權限而獲得豁免。
+  - `/ban`、`/tempban`、`/softban`、`/kick`、`/jail` 和 `/tempjail` 新增 `delete-invites` 選項，右鍵選單的處罰使用者視窗也新增一個核取方塊：處罰執行後，RaidProtect 會[刪除該成員建立的邀請連結](./features/sanctions.mdx#delete-invites)。處罰紀錄會列出刪除的邀請連結數量。
+  - <span className="badge-premium">Premium</span> 也可以在您選擇的處罰之後自動刪除，包括直接在 Discord 進行的停權與踢出。處罰設定中的「**被處分成員的清理**」這一列整合了此設定與停權時刪除的訊息。
+  - 自訂網址只要被使用過，就會出現在[使用最多的邀請](./features/invites.md#stats)中。
+  - <span className="badge-premium">Premium</span> `/invites` 中的[邀請自動上限](./features/invites.md#auto-limit)（999、990 或 950）：超過上限後，最舊且使用最少的邀請會被刪除。它已不再處於測試階段。
+- **第 7 天（12/07），邀請**：
+  - 新增 [`/invites`](./features/invites.md) 指令：伺服器邀請相對於 Discord 1,000 上限的狀況，包含會過期或已被使用的比例、使用最多的 3 個邀請，以及前 3 名建立者（可依邀請人數或建立的邀請數排序）。
+  - 過去 15 天內建立的邀請[圖表](./features/invites.md#chart)，包含已刪除的邀請。
+  - [建立進階邀請](./features/invites.md#create)：從選項中選擇或自訂有效期限與使用次數、臨時成員資格、加入時授予的身分組，以及僅限使用者清單（ID 或檔案）使用的邀請。
+  - 邀請絕不會授予帶有敏感權限（管理員、管理、管制等）的身分組。
+  - [ScamLens](./features/scam-images.md#working) 也會分析透過編輯訊息而新增的圖片。
+  - 修正：[Antispam](./features/anti-spam.mdx) 每則訊息最多計算 2 個連結，含有多個連結的訊息不會再單獨觸發連結閾值。
+- **第 6 天（12/06），資訊卡**：
+  - 新增 [`/roleinfo`](./features/utilities.mdx#roleinfo) 指令：身分組的完整資訊，包括它在頻道權限覆寫中獲得的危險權限。管理人員還能看到使用它的 RaidProtect 設定，以及當它高於 RaidProtect 或所有人皆可提及時的警示。
+  - 新增 [`/channel info`](./features/utilities.mdx#channel-info) 指令：誰能看到某個頻道、每個身分組的權限覆寫（危險權限以粗體顯示）、當 @everyone 在其中擁有危險權限時的警示，以及使用它的 RaidProtect 模組。
+  - 新增 [`/emojis info`](./features/utilities.mdx#emojis-info) 指令：伺服器的、其他伺服器的或預設的表情符號，附上新增者、限定使用的身分組，以及伺服器剩餘的欄位。
+  - 新增 [`/emojis roles`](./features/utilities.mdx#emojis-roles) 指令：選擇可以使用某個表情符號的身分組，或除少數身分組外的所有身分組。
+- **第 5 天（12/05），驗證碼**：
+  - 新的 [Discord 內驗證碼](./features/captcha.md#keypad)，不需要 Activity：成員在打亂的數字鍵盤上輸入圖片中的驗證碼。
+  - [Activity](./features/captcha.md#activity) 中的新挑戰：依序連接各點，過程中手指不離開螢幕。
+  - 驗證碼更能抵禦攻擊，且成功的紀錄會註明通過的挑戰與所花的時間。
+  - 驗證碼的訊息若被刪除，會自動重新發布。
+  - 修正：@everyone 不會再被當作[自動身分組](./features/onboarding.md#autorole)授予，無論是給新加入者或機器人（Discord 每次有人加入時都會以錯誤拒絕）。
+- **第 4 天（12/04），歡迎訊息改版**：
+  - 新的[外觀](./features/onboarding.md#welcome-look)視窗：以嵌入框或 Discord 的新版面配置呈現訊息，並可設定歡迎卡片的背景（RaidProtect 漸層、純淺色或純深色，或搭配 **Premium** 使用您選擇的顏色）。
+  - [多則歡迎文字](./features/onboarding.md#welcome-text)，每次有人加入時隨機抽選：2 則，搭配 **Premium** 則為 4 則。
+  - 新變數 `{user.created}`：新加入者帳號的建立日期。
+  - [伺服器指南按鈕](./features/onboarding.md#welcome-buttons)：您 Server Guide 中的操作一鍵即可變成按鈕。
+  - 文字為選填：卡片可以單獨發送。
+  - 成員的提及改在新的[選項](./features/onboarding.md#welcome-mention)視窗中設定。
+- **第 3 天（12/03）**：
+  - [Automod](./features/automod.md) 的其他伺服器過濾器：[伺服器清單](./features/automod.md#servers-lists)有了自己的畫面，搭配 **Premium** 時每份清單多 25 個名額（50 個而非 25 個）。
+  - 新的[清單開關](./features/automod.md#servers-switches)：允許所有經 Discord **已驗證的伺服器**與**成員多於 10,000 人的伺服器**，拒絕 **18+ 伺服器**與**成員少於 1,000 人的伺服器**。兩個成員數門檻可搭配 **Premium** 自訂。
+  - [ScamLens](./features/scam-images.md)：圖片目錄的每份清單都有[自己的處罰](./features/scam-images.md#list-sanction)（**Premium**）。
+  - Discord 的 AutoMod：[處罰](./features/sanctions.mdx#working)的原因會指出被觸發的規則，並引用被攔截的內容。已被 Discord 攔截的訊息不會再被刪除第二次，且我們的過濾器只有在其處罰比 Discord 的更重時才會處罰。
+  - `/settings` 中的捷徑：更多頻道與身分組選單提供「**幫我建立一個**」，而因敏感權限被拒絕的身分組可以透過「**移除這些權限**」一鍵修正。
+  - 驗證碼畫面頂端的「**測試驗證碼**」按鈕會開啟[測試中的 Activity](./features/captcha.md#test-mode)。
+- **第 2 天（12/02），驗證碼更新**：
+  - 傳統驗證碼走入歷史：所有驗證都改由 [Activity 中的拼圖](./features/captcha.md#activity)，也就是互動式驗證碼進行。仍使用舊版驗證碼的伺服器會自動切換過去，並保留其設定，同時會在紀錄中收到說明訊息。詳細內容請見[我們的文章](/blog/3.7.0-interactive-captcha)。
+  - [若 Activity 無法開啟](./features/captcha.md#fallback)，成員可以在瀏覽器中完成驗證，該頁面會經過 Discord 的代理伺服器。
+  - [Activity 同意聲明](./features/captcha.md#consent)的新設定：停用、向歐洲經濟區（EEA）成員顯示，或向所有人顯示。
+  - [驗證碼畫面的警示](./features/captcha.md#alerts)（關於 **@未驗證** 身分組的權限以及它能看到的頻道）可以標記為沒問題。
+  - [踢出前的時間](./features/captcha.md#timeout)所排定的踢出，不會再因機器人重新啟動而遺失。
+  - [Antispam](./features/anti-spam.mdx) 對從 Discord 傳送的 GIF 更加寬容。
+  - 大多數舊指令從嵌入框改為 Discord 的元件 V2。
+- **第 1 天（12/01）**：
+  - [Automod](./features/automod.md) 的其他伺服器過濾器：新的[例外](./features/automod.md#servers-ignored)畫面。除了頻道之外，此過濾器也可以忽略身分組與成員，適用於所有伺服器。
+  - [處罰](./features/sanctions.mdx#config)的設定畫面更加精簡：其選項集中在「**同步選項**」與「**可見度設定**」中。
+  - 修正：
+    - [Antispam](./features/anti-spam.mdx)：同一頁面的多個區段只會算作一個連結，而忽略的頻道也會被多頻道垃圾訊息偵測忽略。
+    - 附加在紀錄中的 `.txt` 檔案會保留重音符號與表情符號。
+    - [HoneyPot](./features/honeypot.md) 與 [ScamLens](./features/scam-images.md) 不會再對同一則訊息處罰兩次。
+    - 當[歡迎訊息](./features/onboarding.md#welcome-buttons)的某個表情符號被刪除時，訊息不會再因此失效。
+    - `/joinlock` 的錯誤訊息更加清楚。
+
+## 3.8.0 Logging Update <span className="badge-experiment">實驗</span> {#3-8-0}
+
+:::info 實驗
+Logging Update 處於實驗階段，為 [Premium](/zh-TW/premium) 伺服器提供公開測試版。其內容仍可能變動。
+:::
+
+- 新的[伺服器紀錄](./features/logs.md)分為六個類別：頻道與身分組，伺服器，成員，訊息，語音，表情符號與反應。每個類別都有自己的頻道，每個類型都可以停用或[發送到其他地方](./features/logs.md#config)。
+- 每則紀錄都以執行者開頭（「@管理員 建立了頻道 #一般。」），並顯示修改前後的內容，包含權限。
+- 新的紀錄類型：Webhook、整合、新增或移除的機器人與其身分組、釘選的訊息、被移除的不活躍成員、加成、暱稱、表情符號、貼圖、音效板音效與反應。
+- 已刪除訊息的紀錄會註明刪除者。修改的訊息會顯示修改前後的內容，長訊息則只顯示有變更的行。
+- 語音紀錄：離開時顯示工作階段時長，並記錄工作人員的動作（靜音、拒聽、移動、中斷連線）與其執行者。
+- 三種[紀錄格式](./features/logs.md#format)：預設、嵌入與精簡。
+- 新的紀錄類型：Discord 的 AutoMod 規則、活動與感興趣的成員、舞台與發言、伺服器頭像，以及重新排序的身分組。
+- 取自審核日誌的紀錄會顯示執行者提供的原因。
+- 紀錄上的「**身分組**」、「**頻道**」與「**表情符號**」按鈕會開啟 [`/roleinfo`](./features/utilities.mdx#roleinfo)、[`/channel info`](./features/utilities.mdx#channel-info) 與 [`/emojis info`](./features/utilities.mdx#emojis-info) 的資訊卡。
+- [檢舉](./features/reports.md)新增「**伺服器上的訊息**」選項：檢舉的討論串會附上頻道的最新訊息，包含已刪除的訊息。
+- 僅限 **Premium**：精簡格式、語音紀錄（包含舞台）、反應紀錄與對活動感興趣的成員紀錄、複製已刪除訊息的附件、[記憶體中保留 24 小時的訊息](./features/logs.md#cache)（而非 30 分鐘），以及最多 15 個紀錄頻道（而非 3 個）。
+
+## Identity Update <span className="badge-experiment">實驗</span> {#identity-update}
+
+:::info 實驗
+Identity Update 處於實驗階段，目前已可在測試版中使用。其內容仍可能變動。
+:::
+
+- 新增 [`/alt`](./features/alt-accounts.md#alt) 指令與[多帳號](./features/alt-accounts.md)：關聯同一個人的帳號，選擇其主帳號，其處罰（停權、踢出、禁言、監禁、超時、軟停權）會延伸到關聯帳號。解除其中一個的處罰，就會解除所有帳號的處罰。 <SuggestionLink id="404" /> <SuggestionLink id="263" />
+- [關聯帳號的處罰](./features/alt-accounts.md#modes)可依類型設定，並提供**陷阱**模式，以及針對在處罰期間加入或發言的關聯帳號的[規避處罰](./features/alt-accounts.md#evasion)。
+- 不在伺服器中的關聯帳號，會在其加入時受到處罰。
+- 延伸到群組的處罰，會在 `/sanctions` 和 `/modview` 中成為[群組處罰](./features/alt-accounts.md#group-sanction)：可一次為所有帳號取消、刪除或修改。
+- 處罰紀錄會列出關聯帳號，嵌入格式下還附有開啟 `/alt` 面板的「**關聯帳號**」按鈕。
+- 新增[每人僅限一個帳號](./features/alt-accounts.md#single-account)設定：次要帳號會被隔離。
+- [驗證碼](./features/captcha.md#activity-alts)能偵測多帳號：它會自行關聯確定是同一個人的帳號，並向您的團隊提議可能的關聯。
+- [關聯帳號的處罰](./features/alt-accounts.md#modes)僅限 **Premium**。沒有 Premium 時，`/alt` 仍可無限制地關聯與查閱帳號，每人僅限一個帳號也仍可使用。
+
+## 3.6.0 Shield Update (2026/10/28) {#3-6-0}
+
+- 新增 [**DISCON**](./features/discon.md)：分為五級的伺服器危險等級，可透過 `/discon` 指令或[團隊專用面板](./features/discon.md#panel)一鍵調整。每個等級都會自動強化伺服器（驗證、驗證碼、私訊鎖定、突襲模式、鎖定），且[語音頻道](./features/discon.md#voice)會顯示目前的等級。
+- [Antispam](./features/anti-spam.mdx) V3，自 3.5.0 起已對所有人啟用：
+  - 新的偵測引擎：近似重複、重複連結、表情符號與亂碼、洗版，以及散布在多個頻道的垃圾訊息。
+  - [預設組合](./features/anti-spam.mdx#presets)與依類別設定的處罰，並提供[進階模式](./features/anti-spam.mdx#advanced)來設定每個觸發器及其[時長](./features/anti-spam.mdx#duration)。
+  - 新增[選項](./features/anti-spam.mdx#ignore)，可監控名稱包含「spam」的頻道，先前這些頻道一律被忽略。 <SuggestionLink id="600" />
+- 新增[預防性慢速模式](./features/slowmode.md)（**Premium**）：所選頻道的慢速模式會自動調整，以維持您所設定的訊息流量。
+- [Automod](./features/automod.md)：
+  - 新增[其他伺服器](./features/automod.md#servers)過濾器：其他伺服器的邀請、轉發訊息、頻道或活動連結與標籤，支援黑名單或白名單。它可以[忽略頻道與類別](./features/automod.md#servers-ignored)，例如您的合作夥伴頻道。
+  - 新增[副檔名](./features/automod.md#files)過濾器：封鎖成組的副檔名，或只允許其中幾種，可套用於整個伺服器或逐一頻道設定，即使檔案偽裝成其他副檔名也能辨識。**Premium** 伺服器可設定更多頻道規則。 <SuggestionLink id="505" />
+  - [ScamLens](./features/scam-images.md) 的[自訂圖片目錄](./features/scam-images.md#catalog)（**Premium**），用於封鎖您自己的詐騙圖片。
+- 新的[安裝精靈](./setup.md#wizard)：逐區段的引導式流程、依您的伺服器提議的防護，並以稽核預覽作結。
+- 新增[機器人加入](./features/onboarding.md#bots)（反機器人）區段：為加入伺服器的機器人自動授予身分組，並踢出未經授權的機器人，可使用 [`/bypass bot`](./features/onboarding.md#bypass-bot) 放行某個機器人。 <SuggestionLink id="244" />
+- 新增**隔離**處罰，與 [Discord 的隔離](./features/sanctions.mdx#discord-quarantine)同步。
+- 新增驗證碼的[智慧觸發方式](./features/captcha.md#trigger)：除了突襲之外，它也會驗證帳號看起來可疑的新加入者。
+- [驗證碼 Activity](./features/captcha.md#activity)：在 **Premium** 伺服器上，伺服器圖示會取代 RaidProtect 標誌。
+- [測試驗證碼](./features/captcha.md#test-mode)不再需要啟用測試模式：您的團隊（擁有者，或擁有**管理員**或**管理伺服器**權限的成員）隨時都可以點擊「**驗證**」來試用，而不會套用任何處置。
+- Activity 中新增 [RaidProtect 首頁](./features/utilities.mdx#activity-home)：「**Launch**」按鈕會開啟我們各項防護的示範，以及附有排行榜的小遊戲，在您的伺服器上或與機器人的私訊中都能使用。
+- [歡迎訊息](./features/onboarding.md#welcome-buttons)：每個按鈕都可以設定自己的表情符號。
+- [HoneyPot](./features/honeypot.md)：新增[處罰前延遲](./features/honeypot.md#grace)，讓出於善意的成員有時間表示自己搞錯了。
+- [HoneyPot](./features/honeypot.md#sanction)：停權與監禁可以設為永久。
+- 每則被 Discord AutoMod 攔截的訊息，都會以「Discord Automod」的名義建立一個靜默的[警告](./features/sanctions.mdx#working)。若該成員同時受到更重的處罰，則不會給予此警告；也可以透過「**Discord AutoMod 封鎖訊息的警告**」設定關閉（`/settings`，「**管理**」分頁，「**處罰**」）。
+- [`/lock` 與 `/unlock`](./features/channel-lock.md#lock) 可鎖定和解鎖整個類別，類別內的頻道保持同步。 <SuggestionLink id="595" />
+- [`/lock`、`/unlock`](./features/channel-lock.md#lock) 與 [`/slowmode`](./features/moderation.mdx#slowmode)：新增 `silent` 選項，執行時不在頻道中發布公告。
+- 新增[停權時刪除訊息](./features/sanctions.mdx#ban-delete)設定：使用 `/ban`、`?ban` 與 `/tempban` 時預設刪除的訊息紀錄。 <SuggestionLink id="592" />
+- [`/unjail`](./features/moderation.mdx#unjail) 不會解除隔離（帳號最短註冊時長、Discord），並說明解除方式。監禁結束時，隔離中的成員會保留其身分組。
+- 修正：
+  - `/unlock` 會精確還原鎖定前的權限，RaidProtect 也不會再失去自己的存取權限。
+  - `/auth` 會提示身分組已停用，而不是建立假的工作階段。
+  - 被送進[監禁](./features/moderation.mdx#jail)的成員會被中斷語音連線。
+  - [驗證碼](./features/captcha.md)的未驗證身分組不能再被選為自動身分組。
+  - [帳號最短註冊時長](./features/onboarding.md#minage-action)：監禁改為隔離，帳號達到要求的時長後自動解除。變更最短時長時，進行中的隔離會跟著調整：降低或關閉則解除，提高則延長。
+  - [Authentication Manager](./features/authentication-manager.mdx#manage-methods)：您可以重新命名 passkey。
+  - Authentication Manager 的[獨立權限身分組](./features/authentication-manager.mdx#strategies)：原身分組的頻道權限會移到 🔑 身分組。
+  - [`/auth`](./features/authentication-manager.mdx#auth) 可透過一個指令一次授予多個受保護的身分組。 <SuggestionLink id="601" />
+  - [`/auth`](./features/authentication-manager.mdx#logs-tab)：工作階段會記錄在 Authentication Manager 的日誌頻道。
+  - [`/snipe`](./features/moderation.mdx#snipe) 會在訊息快取關閉時提醒，並建議開啟。使用此指令會自動開啟快取。
+  - 新增多項日誌。
+  - 被放出後再次落入 [HoneyPot](./features/honeypot.md) 的成員會再次受到處罰。
+  - 當 [DISCON](./features/discon.md) 頻道被手動刪除後，建立這些頻道的按鈕不會再保持灰色。
+  - [帳號最短註冊時長](./features/onboarding.md#minage-action)：驗證碼的加入紀錄會註明成員被暫留，`/bypass minage` 也會指出實際套用的處置。
+  - RaidProtect 在施加監禁或禁言之前，會檢查自己是否有權管理該身分組與頻道權限。
+  - [Antispam](./features/anti-spam.mdx) 也會計算已被[其他伺服器](./features/automod.md#servers)過濾器刪除的訊息：反覆貼上同一個邀請的成員會受到處罰。
+  - 多項修正與翻譯修正。
+
+## 3.5.0 Onboarding Update (2026/10/19) {#3-5-0}
+
+- [**`/settings`**](./setup.md#settings) 全面改版：五個分頁的儀表板（一般、新成員加入、防護、管理、工具），採用 Discord 的新介面（Components V2），需要輸入文字的設定則使用輸入視窗。**新**標記會標示新增的設定。[Premium](/zh-TW/premium) 設定仍然看得到：只有修改時才需要 Premium。 <SuggestionLink id="583" />
+- 新成員加入：
+  - 新增[歡迎訊息](./features/onboarding.md#welcome-message)，包含印有成員名稱的歡迎卡片、變數與按鈕。只要突襲模式或加入鎖定處於啟用狀態，就不會發送，以免歡迎突襲的帳號。 <SuggestionLink id="110" />
+  - [自動身分組](./features/onboarding.md#autorole)現在有獨立的設定，與驗證碼的設定分開，並可接受多個身分組。它們會在驗證通過後授予。 <SuggestionLink id="586" /> <SuggestionLink id="166" />
+  - [帳號最短註冊時長](./features/onboarding.md#minage)提供[多種處理方式](./features/onboarding.md#minage-action)：踢出太新的帳號、將其監禁至達到要求的年齡，或將其卡在驗證碼上，直到帳號達到要求的年齡才能解答。 <SuggestionLink id="555" />
+  - 您可以選擇 [Auto RaidMode](./features/raid-mode.md#action) 在突襲期間的處理方式：封鎖邀請、踢出新加入的成員（**Premium**）、將他們送往驗證碼，或讓他們在驗證碼等候，直到突襲結束。只有封鎖邀請仍需要伺服器啟用 Discord 社群。
+  - [驗證碼](./features/captcha.md)新增面板[顯示模式](./features/captcha.md#display-mode)，以及自動或始終的[觸發方式](./features/captcha.md#trigger)。其設定會提示可繞過驗證的頻道與角色，並附有修正按鈕。
+  - 在面板模式下，驗證碼[不必離開 Discord 即可開啟](./features/captcha.md#activity)：對自動程式更困難的謎題，採用您伺服器的色調。若結果有疑慮，您的團隊會收到報告，並決定是否讓該成員進入。
+  - 新增[測試模式](./features/captcha.md#test-mode)：您的團隊可以親自完成驗證碼來試用，而不會套用任何處置。
+- 防護：
+  - [Authentification Manager](./features/authentication-manager.mdx) 現在於 `/settings` 中設定，其驗證頁面已翻譯。
+  - [私訊鎖定](./features/dm-lock.mdx)可在輸入視窗中設定。
+- 管理：
+  - 新增 [`/onduty`](./features/moderation.mdx#onduty) 指令與在勤角色，用以標示有空的管理人員。
+  - 新增 [`/display staff`](./features/display.mdx#staff) 面板，可發布在您的管理團隊頻道：領取身分組、進入在勤狀態、常用指令提醒。
+  - 未指定使用者時，`/discord-sanctions` 會顯示全球統計。
+- 工具：
+  - 新增 [`/inviteinfo`](./features/utilities.mdx#inviteinfo) 指令。`/userinfo` 與 `/inviteinfo` 也可安裝到您的帳號，讓您隨處使用。
+  - 新增 [`/privacy`](./features/utilities.mdx#privacy) 指令，以及新的**訊息快取**設定，[`/snipe`](./guides/malfunctions.md#snipe) 需要它才能找回已刪除的訊息。
+  - 當您回報 Antispam 問題時，[`/feedback`](./features/utilities.mdx#feedback) 會提供診斷。
+- 一般：
+  - RaidProtect 現在支援 [11 種語言](./language.md)，新增了義大利文、土耳其文、越南文、日文以及簡體與繁體中文。預設會[跟隨伺服器語言](./language.md#follow)。 <SuggestionLink id="575" /> <SuggestionLink id="585" />
+  - 新增伺服器的[時區](./setup.md#timezone)，供透明度彙總使用。
+  - [訊息指令](./guides/prefix.md)與其[權限](./guides/prefix.md#permissions)在兩個獨立的畫面中設定。在 Discord 中設定的指令權限（整合）也會套用到「處罰使用者」選單中的處罰（在成員上按右鍵）。
+  - [機器人自訂](./setup.md#customize)（**Premium**）現在於 `/settings` 中設定。
+- 各項修正與翻譯修正。
+
+## 3.4.0 Antispam Update (2026/07/18) {#3-4-0}
+
+- [Antispam](./features/anti-spam.mdx) V2：
+  - **多頻道垃圾訊息**：當垃圾訊息擴散到多個頻道時，會有專屬的處罰（預設為監禁，最低為超時）。
+  - 新增**附件垃圾訊息**[觸發器](./features/anti-spam.mdx#triggers)（預設停用）。
+  - [模擬](./features/anti-spam.mdx#simulation)功能，用以理解垃圾訊息為何被處罰或未被處罰。
+  - 垃圾訊息現在**無論採用何種處罰**（停權、監禁、禁言、踢出或超時）都會被**刪除**。
+  - **反詐騙處罰可以設定**，位於 [Antispam 的處罰選單](./features/anti-spam.mdx#triggers)，預設沿用 [HoneyPot 的處罰](./features/honeypot.md#sanction)；反詐騙事件會被即時處罰並記錄。 <SuggestionLink id="573" />
+  - 每個觸發器現在都可以透過新的**停用**選項個別停用，且敏感度等級已由簡單的開關取代。
+  - 當未設定對應的角色時，**禁言**與**監禁**處罰會改用有上限的超時。
+  - 能偵測傳送 rich embed 的 selfbot，且被 ScamLens 攔截的詐騙會計入 [HoneyPot](./features/honeypot.md) 的被檢舉帳號計數器。
+- [**檢舉**](./features/reports.md)系統全面改版： <SuggestionLink id="503" />
+  - 檢舉現在會歸入**事件**：針對同一成員的多個檢舉會合併為單一事件，並提供[可設定的分組模式](./features/reports.md#group)。
+  - 檢舉指令現在會開啟**原因視窗**，在個人檔案檢舉中有「您檢舉的是什麼」清單（包含語音與私訊活動）。
+  - 每個事件現在都會在檢舉下方開啟一個**討論串**：被檢舉成員的個人檔案卡、各訊息的原因標題、處理的管理人員名稱，以及駁回備註。
+  - 新增[檢舉者通知](./features/reports.md#notify)：檢舉被處理時，可透過私訊通知檢舉者，詳細程度可設定（最詳細可到受理／駁回的結果）。 <SuggestionLink id="550" />
+  - 新增[信任角色](./features/reports.md#trusted-role)（**Premium**）：受信任的成員在檢舉時可施加**24 小時的預防性超時**，且其緊急檢舉會再次提及管理角色。
+  - 新增[防範惡意檢舉者](./features/reports.md#bad-reporters)的保護：屢次提出虛假檢舉的人可以被發現、封鎖或自動處罰（閾值、時間範圍與模式皆可設定）。
+  - 當成員受到處罰時，進行中的事件會自動關閉。
+  - 當檢舉被受理時，預防性處罰會被改寫；當檢舉被駁回時，則會被取消。
+- 全新的[**透明度**](./features/transparency.md)系統：
+  - 伺服器管理活動的[定期彙總](./features/transparency.md#recaps)，依可設定的排程自動發布。
+  - 新增[公開管理紀錄](./features/transparency.md#modlog)：處罰可以發布在公開頻道中，依類型與來源篩選，並可一鍵建立唯讀的 #public-modlog 頻道。
+  - 新增 [`/transparency` 指令](./features/transparency.md#command)，隨時顯示最近一個結束期間的彙總。
+- 新增 [`/audit` 指令](./features/audit.md)：對伺服器進行完整的**安全稽核**，包含整體評分、[詳細檢查](./features/audit.md#checks)（驗證等級、權限、頻道）與[一鍵修復](./features/audit.md#fix)。管理員角色可以直接從稽核整合到 Authentification Manager。
+- 新增突襲模式與加入鎖定的[踢出模式](./features/raid-mode.md#kick-mode)（**Premium**）：新加入者會被踢出，並收到說明用的私訊與可返回的邀請按鈕，而不是 Discord 原生的邀請暫停。新的 [`/bypass raid` 指令](./features/raid-mode.md#bypass-raid)可在其啟用期間讓特定使用者進入。 <SuggestionLink id="144" />
+- [訊息指令](./guides/prefix.md#permissions)現在可以透過 `/settings` 的新選項，遵循 **Discord 指令權限**（整合分頁）。 <SuggestionLink id="369" />
+- 當[私訊鎖定](./features/dm-lock.mdx)引發 **Discord 安全警示**時，RaidProtect 現在會在警示下方回應，引用該警示並說明該在哪裡調整設定。
+- [帳號最短註冊時長](./features/raid-mode.md#minage)的踢出紀錄現在會以時間戳記顯示所需的門檻。
+- 設定與安裝：
+  - `/settings` 主選單重新整理為邏輯分行。
+  - 安裝訊息現在直接連結指令，並提供按鈕以變更紀錄頻道。
+  - 當驗證碼頻道被刪除時，會提供**停用驗證碼**按鈕。
+- 將 Discord 層內部遷移至共用函式庫（`@fca.gg/discord`），以加快後續更新。
+- 修正：
+  - 更清楚的錯誤訊息，區分**超時**與**禁言**，並將管理員對象與角色階層封鎖區分開來。
+  - 修正 Discord AutoMod 超時的自動轉換。
+  - 修正 `/serverinfo`：自訂 URL 的存取、規則與統計。
+  - 修正 `/discord-sanctions` 別名以及訊息指令前綴的使用。
+  - 修正在取代角色模式下，監禁被套用到管理員的問題。
+  - 加強 Webhook URL 的驗證。
+  - 各項修正：處罰紀錄、驗證碼、私訊鎖定訊息、管理備註、Premium 偵測。
+  - 各項翻譯修正。
+
+## 3.3.3 (2026/04/30) {#3-3-3}
+
+- 新增 [`/modview` 指令](./features/moderation.mdx#modview)，用以開啟成員的集中式管理檢視（處罰、備註、snipe）。<SuggestionLink id="544" />
+- 新增 [`/note` 指令](./features/moderation.mdx#note)，用以新增或編輯成員的管理備註。<SuggestionLink id="545" />
+- 新增 [`/nick` 指令](./features/moderation.mdx#nick)，用以變更或重設成員在伺服器上的暱稱。
+- 自訂 RaidProtect 的**頭像**、**橫幅**與**暱稱書寫風格**（**Premium**）。
+- 新增 [**HoneyPot**](./features/honeypot.md) 模組：一個陷阱頻道，會自動處罰被盜帳號與垃圾訊息機器人，並為 ScamLens 目錄提供資料。<SuggestionLink id="560" />
+- 全新的訊息指令解析。
+- 斜線指令的 `duration` 參數支援自動完成。
+- 處罰：
+  - 新增 [`/softban` 指令](./features/moderation.mdx#softban)，先停權再解除停權成員以刪除其訊息。
+  - 所有處罰指令新增 [`silent` 選項](./features/moderation.mdx)，用以不透過私訊通知對象。<SuggestionLink id="545" />
+  - `/ban` 與 `/tempban` 指令新增 [`delete-messages` 參數](./features/moderation.mdx#ban)，用以刪除歷史訊息。
+  - 新增[以監禁角色取代](./features/sanctions.mdx#jail-roles)模式：監禁處罰會在監禁期間移除成員的所有角色，並在其被釋放時恢復。<SuggestionLink id="552" />
+  - 可以在伺服器上[完全停用處罰](./features/sanctions.mdx#disable)。
+  - 可為 [`/sanctions delete` 加上原因](./features/sanctions.mdx#delete)。
+  - 在有時長的處罰紀錄中，除了時間戳記之外，也會顯示**最終時長**。
+  - 改進處罰私訊回執的追蹤：已收到、私訊已關閉、已逾時、靜默。
+  - 在踢出、軟停權或暫時停權後的通知私訊中，新增含有**伺服器邀請**的按鈕。<SuggestionLink id="570" />
+- 新增 [`/serverinfo` 指令](./features/utilities.mdx#serverinfo)，用以查看伺服器資訊。<SuggestionLink id="264" />
+- 新增 [`/snipe` 指令](./features/moderation.mdx#snipe)，用以找回頻道或使用者在最近一小時內最後被刪除的訊息（在紀錄更新之前的臨時解決方案）。
+- 新增 [`/feedback` 指令](./features/utilities.mdx#feedback)，直接在 Discord 中分享意見、建議或回報錯誤。
+- 可為 [Antispam](./features/anti-spam.mdx#duration) 所施加的處罰選擇**時長**。<SuggestionLink id="559" />
+- 啟用 [Auto RaidMode](./features/raid-mode.md#close-dm) 時，可**自動關閉私訊**。<SuggestionLink id="521" />
+- 當 Discord AutoMod 施加的超時超過所設定的禁言閾值時，會自動[轉換為以角色為基礎的禁言](./features/sanctions.mdx#mute-threshold)（Premium 伺服器的**公開測試版**）。
+- [`/lock`](./features/channel-lock.md#lock-duration) 與 [`/slowmode`](./features/moderation.mdx#slowmode) 指令新增 `[duration]` 參數，用以暫時套用變更。<SuggestionLink id="515" />
+- 修正：
+  - 修正處罰到期的錯誤。
+  - 各項翻譯修正。
+
+## 3.3.2 (2026/03/20) {#3-3-2}
+
+- 新的 [**Authentification Manager**](./features/authentication-manager.mdx)（AM）系統，透過驗證來保護對 Discord 角色的存取。
+  - 新增 [`/auth` 指令](./features/authentication-manager.mdx#auth)，用以進行驗證並取得受保護的角色。
+  - 新增 [`/auth-profile` 指令](./features/authentication-manager.mdx#auth-profile)，用以管理驗證設定檔（PIN、OTP、passkey）。
+  - 新增 [`/auth-settings` 指令](./features/authentication-manager.mdx#auth-settings)，用以設定受保護的角色與獲授權的使用者。
+  - 依所設定的驗證方式而定的[安全等級](./features/authentication-manager.mdx#grades)系統（S 到 E）。
+  - 支援 [passkey（WebAuthn）](./features/authentication-manager.mdx#methods)、[PIN 碼](./features/authentication-manager.mdx#methods)（簡易與強化）以及 [OTP（2FA）](./features/authentication-manager.mdx#methods)。
+  - 具有到期與自動撤銷機制的臨時會話。
+  - 具有權限上限的管理者系統。
+- 紀錄：
+  - 為了即將推出的專屬更新而推出的新紀錄引擎。
+  - `/clear` 的大量刪除紀錄。
+  - Anti-Scam 與 Auto RaidMode 設定變更的紀錄。
+- 全新的 **Premium** 系統。
+  - 提高 Authentification Manager 與資訊面板的上限。
+  - 可自訂[處罰名稱](./features/sanctions.mdx#custom-names)（名稱、動詞與私訊措辭）。
+  - 搶先體驗新的實驗性功能。
+- 偵測並防止冒充 RaidProtect。
+- 修正：
+  - 修正 unmute 與 untimeout 的錯誤。
+  - 修正 Jail 的安裝。
+  - 修正部分伺服器上的「Antispam 被封鎖」問題。
+  - 各項翻譯修正。
+- 效能與穩定性：
+  - 最佳化成員、權限與訊息的快取。
+  - 處罰到期現在精確到秒。
+
+## 3.3.1 (2026/02/09) {#3-3-1}
+
+- [國際化](./language.md)（新增德文、西班牙文與葡萄牙文）。
+- 全新的 [**Jail**](./features/sanctions.mdx#jail) 系統。
+  - 新增 [`/jail` 指令](./features/moderation.mdx#jail)，用以監禁成員。
+  - 新增 [`/tempjail` 指令](./features/moderation.mdx#tempjail)，用以暫時監禁成員。
+  - 新增 [`/unjail` 指令](./features/moderation.mdx#unjail)，用以釋放成員。
+  - 透過 `/settings` 設定監禁角色與資訊頻道。
+- 全新的[**以角色為基礎的禁言**](./features/sanctions.mdx#mute)系統：超過[可設定的閾值](./features/sanctions.mdx#mute-threshold)後，機器人會授予禁言角色，而不是 Discord 超時。
+  - `/timeout` 與 `/untimeout` 指令改為 [`/mute`](./features/moderation.mdx#timeout) 與 [`/unmute`](./features/moderation.mdx#untimeout)。低於閾值時，預設仍使用 Discord 超時。
+  - 新增 `[force_timeout]` 參數，無論時長為何都強制使用 Discord 超時。
+- [透過情境選單處罰](./features/moderation.mdx#context-menu)（在個人檔案上按右鍵）。
+- 新增 [`/my-sanctions` 指令](./features/utilities.mdx#my-sanctions)，讓成員查看自己的處罰。
+- 新增[處罰隱私](./features/sanctions.mdx#sanctions-privacy)設定，用以控制對個人處罰的存取。
+- 新增處罰原因中的[顯示媒體](./features/sanctions.mdx#show-medias)設定。
+- [`/sanctions search`](./features/sanctions.mdx#search) 的篩選條件視覺改版，並新增[管理人員類型](./features/sanctions.mdx#search)篩選。
+- 透過支援機器人[匯入／匯出處罰](./features/sanctions.mdx#import-export)。
+- [**資訊面板**](./features/display.mdx)系統（`/display public`）。
+- 全新的[**封鎖成員**](./features/utilities.mdx#block)系統，用以在伺服器上阻止成員使用 RaidProtect 的某些功能。
+  - 新增 [`/block add` 指令](./features/utilities.mdx#block-add)。
+  - 新增 [`/block remove` 指令](./features/utilities.mdx#block-remove)。
+  - 新增 [`/block list` 指令](./features/utilities.mdx#block-list)。
+- 新增 [`/prune` 指令](./features/utilities.mdx#prune)，用以更精確的條件清理不活躍的成員。<SuggestionLink id="256" />
+- 新增 [`/channel clear` 指令](./features/utilities.mdx#channel-clear)，用以刪除並重新建立頻道。<SuggestionLink id="543" />
+- `/bypass` 指令的紀錄。<SuggestionLink id="546" />
+- 全新的 **Anti-Scam** 模組。
+- 修正：
+  - 改進驗證碼的處理。
+  - 修正前綴的驗證。
+  - 翻譯修正。
+- 效能與穩定性：
+  - 全新的翻譯框架（[`@fca.gg/hermes` v1.2.1](https://github.com/FCAgreatgoals/hermes)）。
+
+## 3.3.0 Moderation Update (2025/12/19) {#3-3-0}
+
+- 全新功能[**處罰紀錄**](./features/sanctions.mdx)。
+  - 新增 [`/sanctions search` 指令](./features/sanctions.mdx#search)。
+  - 新增 [`/sanctions info` 指令](./features/sanctions.mdx#info)。
+  - 新增 [`/sanctions edit` 指令](./features/sanctions.mdx#edit)。
+  - 新增 [`/sanctions delete` 指令](./features/sanctions.mdx#delete)。
+  - Automod 的處罰會加入處罰紀錄。
+  - 停權、踢出與超時會加入紀錄並被記錄。<SuggestionLink id="151" />
+  - 處罰通知私訊的回執。
+- 新增處罰的紀錄。
+- 可設定專門用於處罰的紀錄頻道。 <SuggestionLink id="466" />
+- 新增 [`/warn` 指令](./features/moderation.mdx#warn)。<SuggestionLink id="52" />
+- 新增 [`/untimeout` 指令](./features/moderation.mdx#untimeout)。<SuggestionLink id="52" />
+- 新增 [`/tempban` 指令](./features/moderation.mdx#tempban)。<SuggestionLink id="524" />
+- [突襲模式](./features/raid-mode.md#raid-mode)與 [Auto RaidMode](./features/raid-mode.md#duration) 會在一段時間後自動停用。<SuggestionLink id="37" />
+- [`/raidmode` 指令](./features/raid-mode.md#raid-mode)新增 [duration] 參數。<SuggestionLink id="37" />
+- 新增 [`/joinlock` 指令](./features/join-lock.mdx)，用以無限期關閉邀請。
+- 新增 [`/channel duplicate` 指令](./features/utilities.mdx#channel-duplicate)，用以嚴格複製頻道。<SuggestionLink id="225" />
+- 新增 `/changelog` 指令，並在 `/settings` 與 `/about` 中新增按鈕以查看更新日誌。
+- [最短註冊時長](./features/raid-mode.md#minage)私訊的回執。
+- 修正：
+  - 改進冷卻時間的處理。
+  - 修正各種翻譯錯誤。
+  - 提高處罰原因的最大長度（512）。
+- 效能與穩定性：
+  - 最佳化訊息快取。
+  - 最佳化資料庫儲存。
+  - 處罰到期的管理（`@fca.gg/midway` v1.3.2）。
+  - 表情符號處理改版（[`@fca.gg/glyph` v1.1.1](https://github.com/FCAgreatgoals/glyph)）。
+
+## 3.2.1 (2025/09/03) {#3-2-1}
+
+- 新增 [`/ds` 指令](./features/utilities.mdx#discord-sanctions)，用以查看使用者的 Discord 處罰。
+- Antispam 現在能夠阻止斜線指令的垃圾訊息。
+- 新增 Antispam 觸發器：[外部指令垃圾訊息](./features/anti-spam.mdx#triggers)。
+- 新增 [`/slowmode` 指令](./features/moderation.mdx#slowmode)，用以啟用或修改頻道的慢速模式。
+- 新增 [`/unban` 指令](./features/moderation.mdx#unban)。<SuggestionLink id="296" />
+- 新增 [`/bypass captcha` 指令](./features/captcha.md#bypass)，用以接受無法解答驗證碼的使用者。
+- [`/lock` 與 `/unlock` 指令](./features/channel-lock.md)新增 [reason] 參數。<SuggestionLink id="516" />
+- 修正：
+  - 各種翻譯錯誤。
+  - 在 `/timeout` 指令中更妥善地考慮**原因**。
+  - 最佳化機器人的啟動時間與指令的執行時間。
+  - 修正前綴指令的解讀與驗證。
+  - 修正與**預設頭像**相關的錯誤。
+
+## 3.2.0 Protection Update (2025/07/10) {#3-2-0}
+
+- 新功能[私訊鎖定](./features/dm-lock.mdx)。
+- 選擇 Antispam 所套用的[處罰](./features/anti-spam.mdx#triggers)。<SuggestionLink id="85" />
+- 新的 [Antispam 紀錄](./features/anti-spam.mdx#logs)（更清楚地掌握偵測情況）。
+- 無需驗證碼即可啟用[帳號最短註冊時長](./features/raid-mode.md#minage)。<SuggestionLink id="314" />
+- 新增 [/bypass minage 指令](./features/raid-mode.md#bypass-minage)，用以接受不符合所需帳號年齡的使用者。<SuggestionLink id="447" />
+- [`/userinfo` 指令](./features/utilities.mdx#userinfo)全面改版。
+- 在機器人設定有重大修改時新增紀錄。
+- 修正：
+  - Antispam 現在可在討論串中運作。
+  - [`/lock` 指令](./features/channel-lock.md)現在支援論壇、媒體頻道，並將討論串與頻道一併封鎖。
+  - 當機器人沒有必要權限時，[驗證碼](./features/captcha.md)不再擋住新成員。
+  - 修正當機器人在某個頻道沒有必要權限時，[`/clear` 指令](./features/moderation.mdx#clear)的錯誤。
+- 改進 UI/UX：
+  - 說明成員、角色與頻道選單中可以輸入文字。
+  - 設定 Auto Raid Mode 時，檢查是否具備 `COMMUNITY` 功能。
+- 效能與穩定性：
+  - 表情符號處理改版（[`@fca.gg/glyph` v0.1.0](https://github.com/FCAgreatgoals/glyph)）。
+  - 縮短啟動時間並監控叢集（`@fca.gg/midway` v1.3.1）。
+  - 更妥善地處理速率限制並降低延遲（`@fca.gg/iris` v1.1.4）。
+  - 整合 Sentry 以處理錯誤並改善開發支援（[`@fca.gg/kino` v1.0.0](https://github.com/FCAgreatgoals/kino)）。
+
+## 3.1.1 (2025/05/21) {#3-1-1}
+
+- 新功能[標籤角色](./features/tag-role.md)。<SuggestionLink id="512" />
+- 新的管理指令 [`/timeout`](./features/moderation.mdx#timeout)。<SuggestionLink id="52" />
+- 在每個伺服器的一般紀錄頻道中自動追蹤更新。
+- 效能與穩定性：
+  - 清理 Antispam 的持續狀態。
+  - 修正記憶體洩漏。
+  - 最佳化資料庫呼叫。
+  - 提升機器人整體速度。
+
+## 3.1.0 Interactions Update (2025/03/12) {#3-1-0}
+
+- 新增**斜線指令**。<SuggestionLink id="463" />
+- [國際化](./language.md)（新增英文）。<SuggestionLink id="109" />
+- 新功能 [`/report`](./features/reports.md)。<SuggestionLink id="164" />
+- 新的設定指令：
+  - 以互動式面板呈現的 [`/settings`](./setup.md#settings)。
+  - 以引導流程呈現的 [`/setup`](./setup.md#install)。
+- 進階設定：
+  - 可個別啟用／停用每項功能。<SuggestionLink id="356" />
+  - 可選擇[驗證碼](./features/captcha.md#config)踢出前的延遲與嘗試次數。<SuggestionLink id="363" />
+  - 可選擇[驗證碼](./features/captcha.md)的驗證頻道。<SuggestionLink id="385" />
+  - 在 [Antispam](./features/anti-spam.mdx#ignore) 中忽略使用者／角色／分類。<SuggestionLink id="362" />
+  - 選擇[混合指令的前綴](./guides/prefix.md)。<SuggestionLink id="103" />
+  - 可選擇 [`/lock` 指令](./features/channel-lock.md)是否以 `🔒` 重新命名被鎖定的頻道。
+- 改進 UX：
+  - 提及機器人時會顯示前綴，並將提及作為通用前綴。<SuggestionLink id="193" />
+  - 停用[驗證碼](./features/captcha.md)不再刪除相關的角色與頻道。<SuggestionLink id="43" />
+  - 自動偵測與頻道及角色相關的權限問題。<SuggestionLink id="65" />
+  - 自動檢查驗證頻道在 Discord 新成員引導中的可見性。
+  - 統一訊息。
+- 改進機器人的效能與穩定性。
+
+## 3.0.0 (2023/01/14) {#3-0-0}
+
+- 全面重寫，旨在為未來的更新做好準備並穩定機器人。
+- 修正所有目前已知的錯誤。
+- [`?raidmode` 指令](./features/raid-mode.md)現在使用「停用邀請」功能。
+- 施加處罰時，自動傳送私訊給相關成員。<SuggestionLink id="426" />
+
+## 2.2.0 (2020/04/13) {#2-2-0}
+
+- 改進機器人的效能。
+- 專案內部架構的重大修改。
+
+## 2.1.3 (2019/10/13) {#2-1-3}
+
+- 移除黑名單與相關指令。
+- 可以憑 ID 停權任何使用者，即使他不在相關的伺服器中。<SuggestionLink id="113" /> <SuggestionLink id="148" /> <SuggestionLink id="398" />
+- 在 [`?ban` 指令](./features/moderation.mdx#ban)的回覆中顯示停權原因。
+- [`?raidmode` 指令](./features/raid-mode.md)現在需要踢出成員的權限。
+- 修改未完成驗證碼時的踢出時間（5 分鐘）。<SuggestionLink id="129" />
+- 各項內部改進。
+
+## 2.1.2 (2019/04/17) {#2-1-2}
+
+- 新增 [`?userinfo` 指令](./features/utilities.mdx#userinfo)。<SuggestionLink id="29" />
+- ~~新增 `?lockall` 與 `?unlockall` 指令~~（功能已移除）。
+- 新增 [`?kick`](./features/moderation.mdx#kick) 與 [`?ban`](./features/moderation.mdx#ban) 指令。
+- 新增[驗證碼的 min-age](./features/raid-mode.md#minage)（可設定存取伺服器所需的最低帳號年齡）。
+- 可設定自動刪除指令呼叫訊息。<SuggestionLink id="26" />
+- 紀錄頻道若被刪除會自動重新建立。
+- 資料庫連線改版。
+- 修正錯誤與各項改進。
+
+## 2.1.1 (2019/02/21) {#2-1-1}
+
+- 移除 `?settings captcha`（改為 `?captcha`）。
+- 新增為驗證碼設定[紀錄頻道](./features/captcha.md#logs)的功能。
+- 新增與驗證碼相容的 [autorole](./features/captcha.md#autorole)。 <SuggestionLink id="508" />
+- 簡化[驗證碼](./features/captcha.md)（6 個字母中需答對 5 個）。
+- 其他小幅修改。
+
+## 2.1.0 (2019/02/16) {#2-1-0}
+
+- 新增驗證碼（`?settings captcha`）。<SuggestionLink id="11" />
+- 新增 Antispam 的安全等級（`?settings spamlevel`）。<SuggestionLink id="25" />
+- 新增 `?about` 與 `?invite` 指令。
+- 新增 [`?clear` 指令](./features/moderation.mdx#clear)。
+- 各項修改與錯誤修正。
+
+## 2.0.1 (2019/02/04) {#2-0-1}
+
+- 重寫說明（`?help`）。
+- 修正 [`?lock`](./features/channel-lock.md#lock) 與 [`?unlock`](./features/channel-lock.md#unlock) 中的錯誤。
+
+## 2.0.0 (2019/01/26) {#2-0-0}
+
+- 新增 [Antispam](./features/anti-spam.mdx)。
+- 新增[自動突襲模式](./features/raid-mode.md#config)。
+- 新增紀錄頻道。
+- 新增機器人設定。
+- 新增[頻道鎖定](./features/channel-lock.md)。
+- 大量各項修改。
