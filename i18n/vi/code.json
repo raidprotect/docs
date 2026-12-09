@@ -6416,6 +6416,14 @@
     "message": "Các vai trò bị gỡ rồi được khôi phục khi unjail.",
     "description": "Mockup /settings V2"
   },
+  "mockup.v2.jail.nicknameLock": {
+    "message": "Khóa biệt danh",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.jail.nicknameLockHint": {
+    "message": "Khi bị jail, RaidProtect thêm 🔒 trước biệt danh của thành viên và gỡ đi khi hết jail.",
+    "description": "Mockup /settings V2"
+  },
   "mockup.v2.mute.desc": {
     "message": "Cấu hình **vai trò Mute** để dùng một hình phạt bằng vai trò thay cho timeout của Discord đối với các thời lượng kéo dài. Khi thời lượng mute vượt quá ngưỡng đã đặt, bot sẽ tự động gán vai trò Mute cho thành viên liên quan thay vì áp dụng một timeout của Discord.",
     "description": "Mockup /settings V2"
@@ -7290,6 +7298,14 @@
   },
   "mockup.v2.servers.title": {
     "message": "Tham chiếu đến máy chủ khác",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.automod.disabled.text": {
+    "message": "**Bộ lọc đang tắt**: các quy tắc ở trên không được áp dụng.",
+    "description": "Mockup /settings V2"
+  },
+  "mockup.v2.automod.disabled.enable": {
+    "message": "Bật",
     "description": "Mockup /settings V2"
   },
   "mockup.v2.servers.desc": {

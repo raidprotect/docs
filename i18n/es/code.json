@@ -6395,6 +6395,14 @@
     "message": "Los roles se eliminan y se restauran al hacer unjail.",
     "description": "/settings V2 mockup (Moderation tab). FR source: Les rôles sont retirés puis restaurés à l'unjail."
   },
+  "mockup.v2.jail.nicknameLock": {
+    "message": "Candado en el apodo",
+    "description": "/settings V2 mockup (Moderation tab). FR source: Les rôles sont retirés puis restaurés à l'unjail."
+  },
+  "mockup.v2.jail.nicknameLockHint": {
+    "message": "Al entrar en el jail, RaidProtect añade 🔒 delante del apodo del miembro y lo quita al salir del jail.",
+    "description": "/settings V2 mockup (Moderation tab). FR source: Les rôles sont retirés puis restaurés à l'unjail."
+  },
   "mockup.v2.mute.desc": {
     "message": "Configura el **Rol de Silencio** para usar una sanción basada en roles en lugar del timeout de Discord para duraciones prolongadas. Cuando la duración del silencio excede el umbral definido, el bot asignará automáticamente el Rol de Silencio al miembro en lugar de aplicar un timeout de Discord.",
     "description": "/settings V2 mockup (Moderation tab). FR source: Configurez le **rôle Mute** afin d'utiliser une sanction par…"
@@ -7269,6 +7277,14 @@
   },
   "mockup.v2.servers.title": {
     "message": "Referencias a otros servidores",
+    "description": "/settings V2 mockup (Protection tab). FR source: Références à d'autres serveurs"
+  },
+  "mockup.v2.automod.disabled.text": {
+    "message": "**El filtro está desactivado**: las reglas de arriba no se aplican.",
+    "description": "/settings V2 mockup (Protection tab). FR source: Références à d'autres serveurs"
+  },
+  "mockup.v2.automod.disabled.enable": {
+    "message": "Activar",
     "description": "/settings V2 mockup (Protection tab). FR source: Références à d'autres serveurs"
   },
   "mockup.v2.servers.desc": {

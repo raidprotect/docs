@@ -6395,6 +6395,14 @@
     "message": "Rollen werden entfernt und beim Unjail wiederhergestellt.",
     "description": "Mockup /settings V2 – Jail"
   },
+  "mockup.v2.jail.nicknameLock": {
+    "message": "Schloss am Nickname",
+    "description": "Mockup /settings V2 – Jail"
+  },
+  "mockup.v2.jail.nicknameLockHint": {
+    "message": "Beim Jail setzt RaidProtect 🔒 vor den Nickname des Mitglieds und entfernt es, wenn der Jail aufgehoben wird.",
+    "description": "Mockup /settings V2 – Jail"
+  },
   "mockup.v2.mute.desc": {
     "message": "Konfiguriere die **Mute-Rolle**, um eine rollenbasierte Sanktion anstelle des Discord-Timeouts für längere Zeiträume zu verwenden. Wenn die Stummschaltungsdauer den definierten Schwellenwert überschreitet, weist der Bot dem Mitglied automatisch die Mute-Rolle zu, anstatt ein Discord-Timeout anzuwenden.",
     "description": "Mockup /settings V2 – Mute"
@@ -7269,6 +7277,14 @@
   },
   "mockup.v2.servers.title": {
     "message": "Verweise auf andere Server",
+    "description": "Mockup /settings V2 – Andere Server"
+  },
+  "mockup.v2.automod.disabled.text": {
+    "message": "**Der Filter ist deaktiviert**: Die Regeln oben werden nicht angewendet.",
+    "description": "Mockup /settings V2 – Andere Server"
+  },
+  "mockup.v2.automod.disabled.enable": {
+    "message": "Aktivieren",
     "description": "Mockup /settings V2 – Andere Server"
   },
   "mockup.v2.servers.desc": {
