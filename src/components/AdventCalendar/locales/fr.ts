@@ -1,0 +1,109 @@
+import type {AdventLocale} from '../days';
+
+const locale: AdventLocale = {
+  ui: {
+    launcher: "Calendrier de l'Avent",
+    day: 'Jour {n}',
+    newBadge: 'Nouvelle case',
+    title: "Le calendrier de l'Avent RaidProtect",
+    subtitle: 'Une nouveauté par jour, du 1er au 24 décembre.',
+    close: 'Fermer',
+    pick: 'Ouvrez la case du jour, ou revenez sur une case déjà ouverte.',
+    locked: 'Disponible le {n} décembre',
+    soon: "La nouveauté du jour arrive dans la journée. Revenez un peu plus tard.",
+    christmas: 'Joyeux Noël ! Merci de nous avoir suivis tout le mois.',
+    christmasLocked: 'Une surprise vous attend le 25 décembre.',
+    changelog: 'Voir tout le changelog',
+    embedTitle: "Ouvrez les cases du calendrier",
+    embedText: 'Retrouvez chaque nouveauté jour par jour, et ouvrez celle du jour.',
+    embedCta: 'Ouvrir le calendrier',
+  },
+  days: {
+    1: {
+      emoji: '1455545113597050890',
+      title: 'Des exceptions pour le filtre Autres serveurs',
+      items: [
+        'Le filtre [Autres serveurs](/docs/features/automod#servers) ignore maintenant des **rôles** et des **membres**, en plus des salons.',
+        'Tout se règle sur le nouvel écran [Exceptions](/docs/features/automod#servers-ignored).',
+        "L'écran de réglage des [sanctions](/docs/features/sanctions#config) devient plus compact.",
+      ],
+    },
+    2: {
+      emoji: '1558103542391250964',
+      title: "Le captcha passe à l'interactif",
+      items: [
+        'Le captcha par code laisse la place au [captcha interactif](/blog/3.7.0-interactive-captcha) sur tous les serveurs.',
+        "Si l'Activity ne s'ouvre pas, le membre [se vérifie dans son navigateur](/docs/features/captcha#fallback).",
+        "Vous choisissez à qui l'Activity [demande son accord](/docs/features/captcha#consent).",
+        'Les expulsions du [délai avant expulsion](/docs/features/captcha#timeout) tiennent même quand le bot redémarre.',
+      ],
+    },
+    3: {
+      emoji: '1457744777822077136',
+      title: 'Vos listes de serveurs, en plus grand',
+      items: [
+        'Les [listes de serveurs](/docs/features/automod#servers-lists) ont leur écran et passent de 25 à 50 places avec le **Premium**.',
+        'De nouveaux [interrupteurs](/docs/features/automod#servers-switches) : serveurs vérifiés, gros serveurs, serveurs 18+ et petits serveurs.',
+        'Chaque liste [ScamLens](/docs/features/scam-images#list-sanction) a sa propre sanction (**Premium**).',
+        'Un bouton **Tester le captcha** en haut de l’écran Captcha.',
+      ],
+    },
+    4: {
+      emoji: '1398382630688391198',
+      title: 'Un message de bienvenue tout neuf',
+      items: [
+        'Une fenêtre [Apparence](/docs/features/onboarding#welcome-look) : embed ou nouvelle mise en page, et fond de la carte de bienvenue.',
+        '[Plusieurs textes de bienvenue](/docs/features/onboarding#welcome-text), tirés au hasard à chaque arrivée.',
+        'Les actions du Server Guide deviennent des [boutons en un clic](/docs/features/onboarding#welcome-buttons).',
+      ],
+    },
+    5: {
+      emoji: '1398382544038269019',
+      title: "Un captcha sans l'Activity",
+      items: [
+        "Un [captcha dans Discord](/docs/features/captcha#keypad) : le membre tape le code d'une image sur un pavé mélangé.",
+        "Une nouvelle épreuve dans l'[Activity](/docs/features/captcha#activity) : relier les points dans l'ordre.",
+        "Le message du captcha se reposte tout seul s'il a été supprimé.",
+      ],
+    },
+    6: {
+      emoji: '1398382673491398756',
+      title: 'Tout savoir sur un rôle, un salon ou un emoji',
+      items: [
+        '[`/roleinfo`](/docs/features/utilities#roleinfo) montre tout d’un rôle, permissions dangereuses comprises.',
+        '[`/channel info`](/docs/features/utilities#channel-info) dit qui voit un salon et signale les permissions risquées de @everyone.',
+        '[`/emojis info`](/docs/features/utilities#emojis-info) et [`/emojis roles`](/docs/features/utilities#emojis-roles) détaillent un emoji et ses rôles.',
+      ],
+    },
+    7: {
+      emoji: '1484572091054428374',
+      title: 'Vos invitations sous contrôle',
+      items: [
+        '[`/invites`](/docs/features/invites) montre où vous en êtes face à la limite de 1 000 invitations de Discord.',
+        'Les invitations les plus utilisées, leurs créateurs et un [graphique](/docs/features/invites#chart) sur 15 jours.',
+        '[Des invitations avancées](/docs/features/invites#create) : durée, utilisations, rôles à l’arrivée, liste de personnes.',
+      ],
+    },
+    8: {
+      emoji: '1412742710095511562',
+      title: 'Le ménage après une sanction',
+      items: [
+        "L'option `delete-invites` [supprime les invitations du membre sanctionné](/docs/features/sanctions#delete-invites), automatiquement avec le **Premium**.",
+        'La [limite automatique des invitations](/docs/features/invites#auto-limit) (**Premium**) fait de la place avant le plafond.',
+        'Un écran [Hiérarchie](/docs/setup#hierarchy) liste les rôles que RaidProtect ne peut pas gérer.',
+        "L'[anti-spam](/docs/features/anti-spam#config) devient un menu, une entrée par type de spam.",
+      ],
+    },
+    9: {
+      emoji: '1398382679694770237',
+      title: 'La modération en équipe',
+      items: [
+        'Les réponses de `/sanctions` et `/modview` se [partagent dans le salon](/docs/features/sanctions#public) avec le bouton **Rendre public**.',
+        "[`/sanctions clear`](/docs/features/sanctions#clear) vide le casier d'un membre, ou du serveur entier pour le propriétaire.",
+        'Un [cadenas 🔒 devant le pseudo](/docs/features/sanctions#jail-nickname) des membres au jail.',
+      ],
+    },
+  },
+};
+
+export default locale;

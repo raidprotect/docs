@@ -1,0 +1,109 @@
+import type {AdventLocale} from '../days';
+
+const locale: AdventLocale = {
+  ui: {
+    launcher: 'Advent calendar',
+    day: 'Day {n}',
+    newBadge: 'New door',
+    title: 'The RaidProtect Advent calendar',
+    subtitle: 'One new feature a day, from December 1st to 24th.',
+    close: 'Close',
+    pick: "Open today's door, or go back to one you already opened.",
+    locked: 'Available on December {n}',
+    soon: "Today's feature lands later today. Check back in a little while.",
+    christmas: 'Merry Christmas! Thanks for following along all month.',
+    christmasLocked: 'A surprise awaits you on December 25th.',
+    changelog: 'See the full changelog',
+    embedTitle: 'Open the calendar doors',
+    embedText: "Find each new feature day by day, and open today's.",
+    embedCta: 'Open the calendar',
+  },
+  days: {
+    1: {
+      emoji: '1455545113597050890',
+      title: 'Exceptions for the Other servers filter',
+      items: [
+        'The [Other servers](/docs/features/automod#servers) filter can now ignore **roles** and **members**, on top of channels.',
+        'Set it all up on the new [Exceptions](/docs/features/automod#servers-ignored) screen.',
+        'The [sanctions](/docs/features/sanctions#config) settings screen is more compact.',
+      ],
+    },
+    2: {
+      emoji: '1558103542391250964',
+      title: 'The captcha goes interactive',
+      items: [
+        'The code captcha makes way for the [interactive captcha](/blog/3.7.0-interactive-captcha) on every server.',
+        "If the Activity doesn't open, the member [verifies in their browser](/docs/features/captcha#fallback).",
+        'You choose who the Activity [asks for consent](/docs/features/captcha#consent).',
+        'Kicks from the [delay before kick](/docs/features/captcha#timeout) now survive a bot restart.',
+      ],
+    },
+    3: {
+      emoji: '1457744777822077136',
+      title: 'Bigger server lists',
+      items: [
+        '[Server lists](/docs/features/automod#servers-lists) get their own screen and grow from 25 to 50 slots with **Premium**.',
+        'New [switches](/docs/features/automod#servers-switches): verified servers, large servers, 18+ servers and small servers.',
+        'Each [ScamLens](/docs/features/scam-images#list-sanction) list gets its own sanction (**Premium**).',
+        'A **Test the captcha** button at the top of the Captcha screen.',
+      ],
+    },
+    4: {
+      emoji: '1398382630688391198',
+      title: 'A brand-new welcome message',
+      items: [
+        'An [Appearance](/docs/features/onboarding#welcome-look) window: embed or new layout, and the welcome card background.',
+        '[Several welcome texts](/docs/features/onboarding#welcome-text), picked at random for each arrival.',
+        'Server Guide actions become [one-click buttons](/docs/features/onboarding#welcome-buttons).',
+      ],
+    },
+    5: {
+      emoji: '1398382544038269019',
+      title: 'A captcha without the Activity',
+      items: [
+        'A [captcha inside Discord](/docs/features/captcha#keypad): the member types an image code on a shuffled keypad.',
+        'A new challenge in the [Activity](/docs/features/captcha#activity): connect the dots in order.',
+        'The captcha message reposts itself if it was deleted.',
+      ],
+    },
+    6: {
+      emoji: '1398382673491398756',
+      title: 'Everything about a role, channel or emoji',
+      items: [
+        '[`/roleinfo`](/docs/features/utilities#roleinfo) shows everything about a role, dangerous permissions included.',
+        '[`/channel info`](/docs/features/utilities#channel-info) tells who sees a channel and flags risky @everyone permissions.',
+        '[`/emojis info`](/docs/features/utilities#emojis-info) and [`/emojis roles`](/docs/features/utilities#emojis-roles) detail an emoji and its roles.',
+      ],
+    },
+    7: {
+      emoji: '1484572091054428374',
+      title: 'Your invites under control',
+      items: [
+        "[`/invites`](/docs/features/invites) shows where you stand against Discord's 1,000 invite limit.",
+        'Your most used invites, their creators and a 15-day [chart](/docs/features/invites#chart).',
+        '[Advanced invites](/docs/features/invites#create): duration, uses, roles on join, or a list of people.',
+      ],
+    },
+    8: {
+      emoji: '1412742710095511562',
+      title: 'Cleaning up after a sanction',
+      items: [
+        "The `delete-invites` option [deletes the sanctioned member's invites](/docs/features/sanctions#delete-invites), automatically with **Premium**.",
+        'The [automatic invite limit](/docs/features/invites#auto-limit) (**Premium**) frees up room before the cap.',
+        'A [Hierarchy](/docs/setup#hierarchy) screen lists the roles RaidProtect cannot manage.',
+        'The [anti-spam](/docs/features/anti-spam#config) becomes a menu, one entry per spam type.',
+      ],
+    },
+    9: {
+      emoji: '1398382679694770237',
+      title: 'Team moderation',
+      items: [
+        '`/sanctions` and `/modview` replies can be [shared in the channel](/docs/features/sanctions#public) with the **Make public** button.',
+        "[`/sanctions clear`](/docs/features/sanctions#clear) wipes a member's record, or the whole server's for the owner.",
+        'A [🔒 padlock before the nickname](/docs/features/sanctions#jail-nickname) of jailed members.',
+      ],
+    },
+  },
+};
+
+export default locale;

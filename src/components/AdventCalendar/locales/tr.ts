@@ -1,0 +1,109 @@
+import type {AdventLocale} from '../days';
+
+const locale: AdventLocale = {
+  ui: {
+    launcher: 'Advent Takvimi',
+    day: '{n}. gün',
+    newBadge: 'Yeni kutu',
+    title: "RaidProtect'in Advent Takvimi",
+    subtitle: '1-24 Aralık arasında her gün bir yenilik.',
+    close: 'Kapat',
+    pick: 'Günün kutusunu açın ya da daha önce açtığınız bir kutuya geri dönün.',
+    locked: '{n} Aralık tarihinde açılıyor',
+    soon: 'Günün yeniliği gün içinde geliyor. Biraz sonra tekrar bakın.',
+    christmas: 'Mutlu Noeller! Ay boyunca bizi takip ettiğiniz için teşekkürler.',
+    christmasLocked: '25 Aralık’ta sizi bir sürpriz bekliyor.',
+    changelog: 'Tüm değişiklik günlüğünü gör',
+    embedTitle: 'Takvimin kutularını açın',
+    embedText: 'Her yeniliği gün gün bulun ve günün kutusunu açın.',
+    embedCta: 'Takvimi aç',
+  },
+  days: {
+    1: {
+      emoji: '1455545113597050890',
+      title: 'Diğer sunucular filtresi için istisnalar',
+      items: [
+        '[Diğer sunucular](/docs/features/automod#servers) filtresi artık kanalların yanı sıra **rolleri** ve **üyeleri** de yok sayıyor.',
+        'Hepsi yeni [İstisnalar](/docs/features/automod#servers-ignored) ekranından ayarlanıyor.',
+        '[Yaptırımların](/docs/features/sanctions#config) ayar ekranı daha derli toplu hâle geliyor.',
+      ],
+    },
+    2: {
+      emoji: '1558103542391250964',
+      title: 'Captcha etkileşimli oluyor',
+      items: [
+        'Kod captcha’sı, tüm sunucularda yerini [etkileşimli captcha](/blog/3.7.0-interactive-captcha)’ya bırakıyor.',
+        'Activity açılmazsa üye [tarayıcısında doğrulanır](/docs/features/captcha#fallback).',
+        'Activity’nin kimden [onay isteyeceğini](/docs/features/captcha#consent) siz seçersiniz.',
+        '[Atılmadan önceki süre](/docs/features/captcha#timeout) dolduğunda yapılan atmalar, bot yeniden başlasa bile geçerli kalır.',
+      ],
+    },
+    3: {
+      emoji: '1457744777822077136',
+      title: 'Daha büyük sunucu listeleri',
+      items: [
+        '[Sunucu listelerinin](/docs/features/automod#servers-lists) kendi ekranı var ve **Premium** ile 25’ten 50 yere çıkıyorlar.',
+        'Yeni [anahtarlar](/docs/features/automod#servers-switches): doğrulanmış sunucular, büyük sunucular, 18+ sunucular ve küçük sunucular.',
+        'Her [ScamLens](/docs/features/scam-images#list-sanction) listesinin kendi yaptırımı var (**Premium**).',
+        'Captcha ekranının üstünde bir **Captcha’yı test et** düğmesi.',
+      ],
+    },
+    4: {
+      emoji: '1398382630688391198',
+      title: 'Yepyeni bir karşılama mesajı',
+      items: [
+        'Bir [Görünüm](/docs/features/onboarding#welcome-look) penceresi: embed ya da yeni düzen, ve karşılama kartının arka planı.',
+        'Her katılımda rastgele seçilen [birden fazla karşılama metni](/docs/features/onboarding#welcome-text).',
+        'Sunucu rehberinin eylemleri [tek tıklık düğmelere](/docs/features/onboarding#welcome-buttons) dönüşüyor.',
+      ],
+    },
+    5: {
+      emoji: '1398382544038269019',
+      title: 'Activity’siz bir captcha',
+      items: [
+        'Bir [Discord içi captcha](/docs/features/captcha#keypad): üye bir görseldeki kodu karıştırılmış bir tuş takımına yazar.',
+        '[Activity](/docs/features/captcha#activity) içinde yeni bir sınav: noktaları sırayla birleştirin.',
+        'Captcha mesajı silinirse kendiliğinden yeniden gönderilir.',
+      ],
+    },
+    6: {
+      emoji: '1398382673491398756',
+      title: 'Bir rol, kanal veya emoji hakkında her şey',
+      items: [
+        '[`/roleinfo`](/docs/features/utilities#roleinfo), tehlikeli izinler dahil bir rol hakkındaki her şeyi gösterir.',
+        '[`/channel info`](/docs/features/utilities#channel-info), bir kanalı kimlerin gördüğünü söyler ve @everyone’ın riskli izinlerini bildirir.',
+        '[`/emojis info`](/docs/features/utilities#emojis-info) ve [`/emojis roles`](/docs/features/utilities#emojis-roles) bir emojinin ayrıntılarını ve rollerini gösterir.',
+      ],
+    },
+    7: {
+      emoji: '1484572091054428374',
+      title: 'Davetleriniz kontrol altında',
+      items: [
+        '[`/invites`](/docs/features/invites), Discord’un 1.000 davet sınırına göre ne durumda olduğunuzu gösterir.',
+        'En çok kullanılan davetler, oluşturucuları ve 15 günlük bir [grafik](/docs/features/invites#chart).',
+        '[Gelişmiş davetler](/docs/features/invites#create): süre, kullanım sayısı, katılımda verilen roller, kişi listesi.',
+      ],
+    },
+    8: {
+      emoji: '1412742710095511562',
+      title: 'Bir yaptırımdan sonra temizlik',
+      items: [
+        '`delete-invites` seçeneği [cezalandırılan üyenin davetlerini siler](/docs/features/sanctions#delete-invites), **Premium** ile otomatik olarak.',
+        '[Otomatik davet sınırı](/docs/features/invites#auto-limit) (**Premium**), üst sınırdan önce yer açar.',
+        'Bir [Hiyerarşi](/docs/setup#hierarchy) ekranı, RaidProtect’in yönetemediği rolleri listeler.',
+        '[Anti-spam](/docs/features/anti-spam#config) bir menüye dönüşüyor, her spam türü için bir giriş.',
+      ],
+    },
+    9: {
+      emoji: '1398382679694770237',
+      title: 'Ekip hâlinde moderasyon',
+      items: [
+        '`/sanctions` ve `/modview` yanıtları **Herkese aç** düğmesiyle [kanalda paylaşılır](/docs/features/sanctions#public).',
+        '[`/sanctions clear`](/docs/features/sanctions#clear) bir üyenin sicilini, sunucu sahibi içinse tüm sunucunun sicilini temizler.',
+        'Jail’deki üyelerin [takma adının başında bir 🔒 kilit](/docs/features/sanctions#jail-nickname).',
+      ],
+    },
+  },
+};
+
+export default locale;

@@ -1,0 +1,109 @@
+import type {AdventLocale} from '../days';
+
+const locale: AdventLocale = {
+  ui: {
+    launcher: '圣诞倒数日历',
+    day: '第 {n} 天',
+    newBadge: '新的一格',
+    title: 'RaidProtect 圣诞倒数日历',
+    subtitle: '12 月 1 日至 24 日，每天一项新功能。',
+    close: '关闭',
+    pick: '打开今天的格子，或回顾已经打开的格子。',
+    locked: '12 月 {n} 日开放',
+    soon: '今天的新功能稍后上线，请过一会儿再来看看。',
+    christmas: '圣诞快乐！感谢您整个月的关注。',
+    christmasLocked: '12 月 25 日有一份惊喜等着您。',
+    changelog: '查看完整更新日志',
+    embedTitle: '打开日历的格子',
+    embedText: '逐日查看每一项新功能，并打开今天的格子。',
+    embedCta: '打开日历',
+  },
+  days: {
+    1: {
+      emoji: '1455545113597050890',
+      title: '其他服务器过滤器支持例外',
+      items: [
+        '[其他服务器](/docs/features/automod#servers)过滤器除了频道，现在还可以忽略**角色**和**成员**。',
+        '所有设置都在新的[例外](/docs/features/automod#servers-ignored)界面中完成。',
+        '[处罚](/docs/features/sanctions#config)设置界面变得更加紧凑。',
+      ],
+    },
+    2: {
+      emoji: '1558103542391250964',
+      title: '验证码改为交互式',
+      items: [
+        '在所有服务器上，代码验证码已被[交互式验证码](/blog/3.7.0-interactive-captcha)取代。',
+        '如果 Activity 无法打开，成员可以[在浏览器中完成验证](/docs/features/captcha#fallback)。',
+        '您可以选择 Activity 向哪些人[征求同意](/docs/features/captcha#consent)。',
+        '即使机器人重启，[踢出前的时限](/docs/features/captcha#timeout)到期后的踢出依然有效。',
+      ],
+    },
+    3: {
+      emoji: '1457744777822077136',
+      title: '服务器名单容量更大',
+      items: [
+        '[服务器名单](/docs/features/automod#servers-lists)有了专属界面，使用 **Premium** 时名额从 25 个增加到 50 个。',
+        '新的[名单开关](/docs/features/automod#servers-switches)：已验证服务器、大型服务器、18+ 服务器和小型服务器。',
+        '每个 [ScamLens](/docs/features/scam-images#list-sanction) 名单都有自己的处罚（**Premium**）。',
+        '验证码界面顶部新增 **测试验证码** 按钮。',
+      ],
+    },
+    4: {
+      emoji: '1398382630688391198',
+      title: '全新的欢迎消息',
+      items: [
+        '新的[外观](/docs/features/onboarding#welcome-look)窗口：嵌入框或新版布局，以及欢迎卡片的背景。',
+        '[多条欢迎文本](/docs/features/onboarding#welcome-text)，每有成员加入时随机抽取一条。',
+        '服务器指南中的操作可以变成[一键按钮](/docs/features/onboarding#welcome-buttons)。',
+      ],
+    },
+    5: {
+      emoji: '1398382544038269019',
+      title: '无需 Activity 的验证码',
+      items: [
+        '[Discord 内验证码](/docs/features/captcha#keypad)：成员在打乱顺序的键盘上输入图片中的代码。',
+        '[Activity](/docs/features/captcha#activity) 中新增一种挑战：按顺序连接各点。',
+        '验证码消息被删除后会自动重新发布。',
+      ],
+    },
+    6: {
+      emoji: '1398382673491398756',
+      title: '全面了解一个角色、频道或表情',
+      items: [
+        '[`/roleinfo`](/docs/features/utilities#roleinfo) 显示一个角色的全部信息，包括危险权限。',
+        '[`/channel info`](/docs/features/utilities#channel-info) 显示谁可以查看频道，并标出 @everyone 的危险权限。',
+        '[`/emojis info`](/docs/features/utilities#emojis-info) 和 [`/emojis roles`](/docs/features/utilities#emojis-roles) 显示表情的详情及其角色。',
+      ],
+    },
+    7: {
+      emoji: '1484572091054428374',
+      title: '掌控您的邀请',
+      items: [
+        '[`/invites`](/docs/features/invites) 显示您距离 Discord 1,000 个邀请上限还有多远。',
+        '使用最多的邀请、其创建者，以及一张 15 天的[图表](/docs/features/invites#chart)。',
+        '[高级邀请](/docs/features/invites#create)：有效期、使用次数、加入时授予的角色、用户列表。',
+      ],
+    },
+    8: {
+      emoji: '1412742710095511562',
+      title: '处罚之后的清理',
+      items: [
+        '`delete-invites` 选项会[删除被处罚成员的邀请](/docs/features/sanctions#delete-invites)，使用 **Premium** 时可自动执行。',
+        '邀请的[自动上限](/docs/features/invites#auto-limit)（**Premium**）会在达到上限前腾出空间。',
+        '[层级](/docs/setup#hierarchy)界面列出 RaidProtect 无法管理的角色。',
+        '[Antispam](/docs/features/anti-spam#config) 变成了一个菜单，每种垃圾信息类型对应一项。',
+      ],
+    },
+    9: {
+      emoji: '1398382679694770237',
+      title: '团队协作管理',
+      items: [
+        '`/sanctions` 和 `/modview` 的回复可以通过 **公开** 按钮[在频道中共享](/docs/features/sanctions#public)。',
+        '[`/sanctions clear`](/docs/features/sanctions#clear) 可清空某个成员的处罚记录，服务器所有者还可清空整个服务器的记录。',
+        '被监禁成员的[昵称前会加上 🔒](/docs/features/sanctions#jail-nickname)。',
+      ],
+    },
+  },
+};
+
+export default locale;

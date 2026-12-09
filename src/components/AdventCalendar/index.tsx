@@ -1,0 +1,332 @@
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import {createPortal} from 'react-dom';
+import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {ADVENT_YEAR, CHANGELOG_URL, EMOJI, emojiUrl, getLocale, type UiKey} from './days';
+import styles from './styles.module.css';
+
+const STORAGE_KEY = `rp-advent-${ADVENT_YEAR}`;
+
+/* Jour courant à l'heure de Paris : 0 avant décembre, 25+ après Noël,
+ * null hors de la période d'affichage (jusqu'au 6 janvier). */
+function currentAdventDay(): number | null {
+  const [y, m, d] = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Paris'})
+    .format(new Date())
+    .split('-')
+    .map(Number);
+  if (y === ADVENT_YEAR && m === 12) return d;
+  if (y === ADVENT_YEAR + 1 && m === 1 && d <= 6) return 31;
+  return null;
+}
+
+function useUi() {
+  const {i18n} = useDocusaurusContext();
+  const locale = getLocale(i18n.currentLocale);
+  const t = (key: UiKey, n?: number) => locale.ui[key].replace('{n}', String(n ?? ''));
+  return {days: locale.days, t};
+}
+
+function Emoji({id, className}: {id: string; className?: string}) {
+  return <img src={emojiUrl(id)} alt="" className={className ?? styles.emoji} loading="lazy" draggable={false} />;
+}
+
+function Rich({text}: {text: string}) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean);
+  return (
+    <>
+      {parts.map((p, i) => {
+        const link = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (link) return <Link key={i} to={link[2]}><Rich text={link[1]} /></Link>;
+        if (p.startsWith('**')) return <strong key={i}>{p.slice(2, -2)}</strong>;
+        if (p.startsWith('`')) return <code key={i}>{p.slice(1, -1)}</code>;
+        return <React.Fragment key={i}>{p}</React.Fragment>;
+      })}
+    </>
+  );
+}
+
+interface AdventState {
+  today: number | null;
+  opened: number[];
+  openModal: () => void;
+}
+
+const AdventContext = createContext<AdventState | null>(null);
+
+export function useAdventCalendar() {
+  return useContext(AdventContext);
+}
+
+export function AdventProvider({children}: {children: ReactNode}) {
+  const [today, setToday] = useState<number | null>(null);
+  const [opened, setOpened] = useState<number[]>([]);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    setToday(currentAdventDay());
+    try {
+      setOpened(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]'));
+    } catch {
+      setOpened([]);
+    }
+  }, []);
+
+  const openDay = useCallback((n: number) => {
+    setOpened((prev) => {
+      if (prev.includes(n)) return prev;
+      const next = [...prev, n];
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  }, []);
+
+  const showLauncher = today !== null;
+  useEffect(() => {
+    document.body.classList.toggle('has-advent-launcher', showLauncher);
+  }, [showLauncher]);
+
+  const value = useMemo(() => ({today, opened, openModal: () => setModalOpen(true)}), [today, opened]);
+
+  return (
+    <AdventContext.Provider value={value}>
+      {children}
+      {today !== null && (
+        <>
+          <Launcher today={today} opened={opened} onClick={() => setModalOpen(true)} hidden={modalOpen} />
+          {modalOpen && (
+            <CalendarModal today={today} opened={opened} onOpenDay={openDay} onClose={() => setModalOpen(false)} />
+          )}
+        </>
+      )}
+    </AdventContext.Provider>
+  );
+}
+
+function Launcher({today, opened, onClick, hidden}: {today: number; opened: number[]; onClick: () => void; hidden: boolean}) {
+  const {t} = useUi();
+  const day = Math.min(today, 25);
+  const fresh = day >= 1 && !opened.includes(day);
+  return (
+    <button type="button" className={styles.launcher} onClick={onClick} hidden={hidden} aria-haspopup="dialog" aria-label={day >= 1 ? `${t('launcher')}, ${t('day', day)}` : t('launcher')}>
+      <span className={styles.launcherIcon} aria-hidden><Emoji id={EMOJI.calendar} /></span>
+      <span className={styles.launcherText}>
+        <span className={styles.launcherLabel}>{t('launcher')}</span>
+        {day >= 1 && <span className={styles.launcherDay}>{t('day', day)}</span>}
+      </span>
+      {fresh && <span className={styles.launcherDot} aria-label={t('newBadge')} />}
+    </button>
+  );
+}
+
+function CalendarModal({
+  today,
+  opened,
+  onOpenDay,
+  onClose,
+}: {
+  today: number;
+  opened: number[];
+  onOpenDay: (n: number) => void;
+  onClose: () => void;
+}) {
+  const {days: dayContent, t} = useUi();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+  const [selected, setSelected] = useState<number | null>(
+    opened.includes(Math.min(today, 25)) ? Math.min(today, 25) : null,
+  );
+  const [justOpened, setJustOpened] = useState<number | null>(null);
+  const [shaking, setShaking] = useState<number | null>(null);
+  const shakeTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(shakeTimer.current), []);
+
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') return onClose();
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]');
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = overflow;
+      previous?.focus();
+    };
+  }, [onClose]);
+
+  const reveal = (n: number) => {
+    setSelected(n);
+    if (window.matchMedia('(max-width: 800px)').matches) {
+      requestAnimationFrame(() => panelRef.current?.scrollIntoView({behavior: 'smooth', block: 'start'}));
+    }
+  };
+
+  // Case fermée : elle tremble, puis la porte s'ouvre et l'icône apparaît.
+  const select = (n: number) => {
+    if (shaking !== null) return;
+    if (opened.includes(n)) return reveal(n);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setShaking(n);
+    shakeTimer.current = window.setTimeout(() => {
+      setShaking(null);
+      onOpenDay(n);
+      setJustOpened(n);
+      reveal(n);
+    }, reduced ? 0 : 600);
+  };
+
+  const days = Array.from({length: 25}, (_, i) => i + 1);
+  const content = selected ? dayContent[selected] : undefined;
+
+  return createPortal(
+    <div className={styles.overlay} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div
+        ref={dialogRef}
+        className={styles.dialog}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="advent-title"
+        tabIndex={-1}>
+        <header className={styles.header}>
+          <div>
+            <h2 id="advent-title" className={styles.title}>{t('title')}</h2>
+            <p className={styles.subtitle}>{t('subtitle')}</p>
+          </div>
+          <button type="button" className={styles.close} onClick={onClose} aria-label={t('close')}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </header>
+
+        <div className={styles.body}>
+          <div className={styles.grid}>
+            {days.map((n) => {
+              const locked = n > today;
+              const isOpen = opened.includes(n);
+              const emoji = n === 25 ? EMOJI.heart : dayContent[n]?.emoji ?? EMOJI.calendar;
+              return (
+                <button
+                  key={n}
+                  type="button"
+                  disabled={locked}
+                  onClick={() => select(n)}
+                  title={locked ? t('locked', n) : undefined}
+                  aria-label={locked ? t('locked', n) : t('day', n)}
+                  aria-pressed={selected === n}
+                  className={[
+                    styles.tile,
+                    n === 25 && styles.tileBig,
+                    locked && styles.tileLocked,
+                    isOpen && styles.tileOpen,
+                    n === today && !isOpen && styles.tileToday,
+                    selected === n && styles.tileSelected,
+                    justOpened === n && styles.tileJustOpened,
+                    shaking === n && styles.tileShaking,
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}>
+                  {!locked && (
+                    <span className={styles.inside} aria-hidden>
+                      {isOpen && <span className={styles.insideNum}>{n}</span>}
+                      <Emoji id={emoji} />
+                    </span>
+                  )}
+                  <span className={styles.door} aria-hidden>
+                    <span className={styles.number}>{n}</span>
+                    {locked && <Emoji id={EMOJI.lock} className={styles.lock} />}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <aside ref={panelRef} className={styles.panel} aria-live="polite">
+            <div className={styles.panelScroll}>
+            {selected === null && <p className={styles.hint}>{t('pick')}</p>}
+            {selected === 25 && (
+              <>
+                <p className={styles.panelDay}>{t('day', 25)}</p>
+                <h3 className={styles.panelTitle}><Emoji id={EMOJI.heart} className={styles.titleEmoji} />{t('christmas')}</h3>
+              </>
+            )}
+            {selected !== null && selected !== 25 && (
+              <>
+                <p className={styles.panelDay}>{t('day', selected)}</p>
+                {content ? (
+                  <>
+                    <h3 className={styles.panelTitle}>
+                      <Emoji id={content.emoji} className={styles.titleEmoji} />
+                      {content.title}
+                    </h3>
+                    <ul className={styles.list}>
+                      {content.items.map((item) => (
+                        <li key={item}><Rich text={item} /></li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <p className={styles.hint}>{t('soon')}</p>
+                )}
+              </>
+            )}
+            </div>
+            <div className={styles.actions}>
+              <Link className={styles.primary} to={CHANGELOG_URL} onClick={onClose}>{t('changelog')}</Link>
+            </div>
+            {today < 25 && <p className={styles.footnote}>{t('christmasLocked')}</p>}
+          </aside>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+/* Encart à placer dans un article : aperçu des cases et bouton d'ouverture. */
+export function AdventCalendarEmbed() {
+  const {t} = useUi();
+  const ctx = useAdventCalendar();
+  const today = ctx?.today ?? 0;
+  return (
+    <div className={styles.embed}>
+      <div className={styles.embedStrip} aria-hidden>
+        {Array.from({length: 12}, (_, i) => i + 1).map((n) => (
+          <span key={n} className={n <= today ? styles.embedTileOn : styles.embedTile}>{n}</span>
+        ))}
+      </div>
+      <div className={styles.embedBody}>
+        <p className={styles.embedTitle}><Emoji id={EMOJI.calendar} className={styles.titleEmoji} />{t('embedTitle')}</p>
+        <p className={styles.embedText}>{t('embedText')}</p>
+      </div>
+      <button type="button" className={styles.primary} onClick={() => ctx?.openModal()} disabled={!ctx || ctx.today === null}>
+        {t('embedCta')}
+      </button>
+    </div>
+  );
+}

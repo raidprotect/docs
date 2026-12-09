@@ -1,0 +1,109 @@
+import type {AdventLocale} from '../days';
+
+const locale: AdventLocale = {
+  ui: {
+    launcher: 'Lịch Mùa Vọng',
+    day: 'Ngày {n}',
+    newBadge: 'Ô mới',
+    title: 'Lịch Mùa Vọng RaidProtect',
+    subtitle: 'Mỗi ngày một tính năng mới, từ 1 đến 24 tháng 12.',
+    close: 'Đóng',
+    pick: 'Mở ô của hôm nay, hoặc quay lại một ô đã mở.',
+    locked: 'Mở vào ngày {n} tháng 12',
+    soon: 'Tính năng mới của hôm nay sẽ ra trong ngày. Hãy quay lại sau ít phút.',
+    christmas: 'Giáng sinh vui vẻ! Cảm ơn bạn đã đồng hành cùng chúng tôi suốt tháng này.',
+    christmasLocked: 'Một bất ngờ đang chờ bạn vào ngày 25 tháng 12.',
+    changelog: 'Xem toàn bộ nhật ký thay đổi',
+    embedTitle: 'Mở các ô của lịch',
+    embedText: 'Xem lại từng tính năng mới theo từng ngày, và mở ô của hôm nay.',
+    embedCta: 'Mở lịch',
+  },
+  days: {
+    1: {
+      emoji: '1455545113597050890',
+      title: 'Ngoại lệ cho bộ lọc Máy chủ khác',
+      items: [
+        'Bộ lọc [Máy chủ khác](/docs/features/automod#servers) giờ bỏ qua được cả **vai trò** và **thành viên**, ngoài các kênh.',
+        'Mọi thứ được thiết lập trên màn hình [Ngoại lệ](/docs/features/automod#servers-ignored) mới.',
+        'Màn hình cấu hình [hình phạt](/docs/features/sanctions#config) trở nên gọn hơn.',
+      ],
+    },
+    2: {
+      emoji: '1558103542391250964',
+      title: 'Captcha chuyển sang dạng tương tác',
+      items: [
+        'Captcha nhập mã nhường chỗ cho [captcha tương tác](/blog/3.7.0-interactive-captcha) trên mọi máy chủ.',
+        'Nếu Activity không mở được, thành viên [xác minh trong trình duyệt](/docs/features/captcha#fallback).',
+        'Bạn chọn Activity sẽ [xin sự đồng ý](/docs/features/captcha#consent) của ai.',
+        'Các lượt đuổi theo [thời gian chờ trước khi đuổi](/docs/features/captcha#timeout) vẫn được thực hiện khi bot khởi động lại.',
+      ],
+    },
+    3: {
+      emoji: '1457744777822077136',
+      title: 'Danh sách máy chủ rộng hơn',
+      items: [
+        '[Danh sách máy chủ](/docs/features/automod#servers-lists) có màn hình riêng và tăng từ 25 lên 50 chỗ với **Premium**.',
+        'Các [công tắc](/docs/features/automod#servers-switches) mới: máy chủ đã xác minh, máy chủ lớn, máy chủ 18+ và máy chủ nhỏ.',
+        'Mỗi danh sách [ScamLens](/docs/features/scam-images#list-sanction) có hình phạt riêng (**Premium**).',
+        'Nút **Thử captcha** ở đầu màn hình Captcha.',
+      ],
+    },
+    4: {
+      emoji: '1398382630688391198',
+      title: 'Tin nhắn chào mừng hoàn toàn mới',
+      items: [
+        'Cửa sổ [Giao diện](/docs/features/onboarding#welcome-look): embed hoặc bố cục mới, và nền của thẻ chào mừng.',
+        '[Nhiều văn bản chào mừng](/docs/features/onboarding#welcome-text), chọn ngẫu nhiên mỗi khi có người vào.',
+        'Các hành động của hướng dẫn máy chủ trở thành [nút một lần nhấp](/docs/features/onboarding#welcome-buttons).',
+      ],
+    },
+    5: {
+      emoji: '1398382544038269019',
+      title: 'Captcha không cần Activity',
+      items: [
+        '[Captcha trong Discord](/docs/features/captcha#keypad): thành viên nhập mã của một hình ảnh trên bàn phím xáo trộn.',
+        'Thử thách mới trong [Activity](/docs/features/captcha#activity): nối các điểm theo thứ tự.',
+        'Tin nhắn của captcha tự đăng lại nếu bị xóa.',
+      ],
+    },
+    6: {
+      emoji: '1398382673491398756',
+      title: 'Biết mọi thứ về một vai trò, một kênh hay một emoji',
+      items: [
+        '[`/roleinfo`](/docs/features/utilities#roleinfo) hiển thị mọi thứ về một vai trò, kể cả các quyền nguy hiểm.',
+        '[`/channel info`](/docs/features/utilities#channel-info) cho biết ai thấy một kênh và báo các quyền rủi ro của @everyone.',
+        '[`/emojis info`](/docs/features/utilities#emojis-info) và [`/emojis roles`](/docs/features/utilities#emojis-roles) cho biết chi tiết một emoji và các vai trò của nó.',
+      ],
+    },
+    7: {
+      emoji: '1484572091054428374',
+      title: 'Kiểm soát lời mời của bạn',
+      items: [
+        '[`/invites`](/docs/features/invites) cho biết máy chủ đang ở mức nào so với giới hạn 1 000 lời mời của Discord.',
+        'Các lời mời được dùng nhiều nhất, người tạo của chúng và một [biểu đồ](/docs/features/invites#chart) 15 ngày.',
+        '[Lời mời nâng cao](/docs/features/invites#create): thời hạn, lượt dùng, vai trò khi vào, danh sách người.',
+      ],
+    },
+    8: {
+      emoji: '1412742710095511562',
+      title: 'Dọn dẹp sau một hình phạt',
+      items: [
+        'Tùy chọn `delete-invites` [xóa lời mời của thành viên bị phạt](/docs/features/sanctions#delete-invites), tự động với **Premium**.',
+        '[Giới hạn tự động của lời mời](/docs/features/invites#auto-limit) (**Premium**) giải phóng chỗ trước khi chạm mức tối đa.',
+        'Màn hình [Thứ bậc vai trò](/docs/setup#hierarchy) liệt kê các vai trò mà RaidProtect không thể quản lý.',
+        '[Chống spam](/docs/features/anti-spam#config) trở thành một menu, một mục cho mỗi loại spam.',
+      ],
+    },
+    9: {
+      emoji: '1398382679694770237',
+      title: 'Kiểm duyệt theo đội ngũ',
+      items: [
+        'Phản hồi của `/sanctions` và `/modview` có thể được [chia sẻ trong kênh](/docs/features/sanctions#public) bằng nút **Đăng công khai**.',
+        '[`/sanctions clear`](/docs/features/sanctions#clear) xóa hồ sơ của một thành viên, hoặc của cả máy chủ đối với chủ sở hữu.',
+        '[Biểu tượng 🔒 trước biệt danh](/docs/features/sanctions#jail-nickname) của các thành viên bị jail.',
+      ],
+    },
+  },
+};
+
+export default locale;
