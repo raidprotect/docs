@@ -144,7 +144,7 @@ Una lista blanca sin extensiones no acepta ningún archivo: se elimina todo arch
 
 ### Reglas por canal y por categoría {#files-channels}
 
-Haz clic en “**Añadir un canal**” para dar una regla a un canal, un hilo o una categoría. Una regla de categoría vale para todos sus canales.
+En el selector “**Añadir, modificar o quitar un canal**”, elige “**Añadir un canal**” para dar una regla a un canal, un hilo o una categoría, o un canal ya configurado para cambiar su regla. Para quitar una regla, elige el modo “**Eliminar**”. Una regla de categoría vale para todos sus canales.
 
 Las reglas se suman, salvo para una extensión nombrada por varias reglas: decide la regla **más precisa** (canal, luego categoría, luego servidor). Por ejemplo, un `.exe` permitido en un canal pasa a pesar de la lista negra del servidor. Una extensión que ninguna regla nombra pasa por todas las reglas.
 
@@ -164,6 +164,10 @@ Un archivo renombrado para hacerse pasar por una imagen o un vídeo (un `.exe` r
 Cada archivo rechazado se elimina con su mensaje. En “**Sanción de los mensajes eliminados**”, elige además una sanción para su autor, o “**Solo se elimina el mensaje**”. La sanción se aplica como máximo una vez por minuto y por miembro.
 
 Cada mensaje eliminado se anota en tus [logs de moderación](./moderation.mdx#logs), con el archivo, el canal y la extensión en cuestión. Las sanciones aparecen en el [historial de sanciones](./sanctions.mdx) con el motivo “Archivo de una extensión rechazada”.
+
+### Excepciones {#files-ignored}
+
+Al final de la pantalla, haz clic en “**Editar**” junto a “**Excepciones**” para elegir los roles y los miembros cuyos archivos siempre pasan, 25 como máximo por cada selector. Para un canal, dale mejor [su propia regla](#files-channels).
 
 ## Preguntas frecuentes {#faq}
 

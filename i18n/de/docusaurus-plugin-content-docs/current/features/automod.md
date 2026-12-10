@@ -144,7 +144,7 @@ Eine Zulassungsliste ohne Endung akzeptiert keine Datei: Jede gesendete Datei wi
 
 ### Regeln pro Kanal und pro Kategorie {#files-channels}
 
-Klicken Sie auf „**Kanal hinzufügen**“, um einem Kanal, einem Thread oder einer Kategorie eine Regel zu geben. Eine Kategorieregel gilt für alle ihre Kanäle.
+Wählen Sie im Menü „**Kanal hinzufügen, bearbeiten oder entfernen**“ den Eintrag „**Kanal hinzufügen**“, um einem Kanal, einem Thread oder einer Kategorie eine Regel zu geben, oder einen bereits eingestellten Kanal, um seine Regel zu ändern. Um eine Regel zu entfernen, wählen Sie den Modus „**Löschen**“. Eine Kategorieregel gilt für alle ihre Kanäle.
 
 Die Regeln addieren sich, außer bei einer Endung, die von mehreren Regeln genannt wird: Dann entscheidet die **genaueste** Regel (Kanal, dann Kategorie, dann Server). Zum Beispiel kommt eine in einem Kanal erlaubte `.exe` trotz der Sperrliste des Servers durch. Eine Endung, die keine Regel nennt, kommt durch alle Regeln.
 
@@ -164,6 +164,10 @@ Eine umbenannte Datei, die sich als Bild oder Video ausgibt (eine in `.png` umbe
 Jede abgelehnte Datei wird mit ihrer Nachricht gelöscht. Wählen Sie unter „**Sanktion für gelöschte Nachrichten**“ zusätzlich eine Sanktion für ihren Autor oder „**Nur Nachricht löschen**“. Die Sanktion wird höchstens einmal pro Minute und Mitglied angewendet.
 
 Jede gelöschte Nachricht wird in Ihren [Moderationslogs](./moderation.mdx#logs) festgehalten, mit der Datei, dem Kanal und der betroffenen Endung. Die Sanktionen erscheinen im [Sanktionsverlauf](./sanctions.mdx) mit dem Grund „Datei mit abgelehnter Endung“.
+
+### Ausnahmen {#files-ignored}
+
+Klicken Sie unten auf dem Bildschirm neben „**Ausnahmen**“ auf „**Bearbeiten**“, um die Rollen und Mitglieder zu wählen, deren Dateien immer durchkommen, höchstens 25 pro Menü. Geben Sie einem Kanal stattdessen [seine eigene Regel](#files-channels).
 
 ## Häufig gestellte Fragen {#faq}
 

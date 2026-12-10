@@ -144,7 +144,7 @@ Une liste blanche sans extension n'accepte aucun fichier : tout fichier envoyé
 
 ### Règles par salon et par catégorie {#files-channels}
 
-Cliquez sur “**Ajouter un salon**” pour donner une règle à un salon, un fil ou une catégorie. Une règle de catégorie vaut pour tous ses salons.
+Dans le sélecteur “**Ajouter, modifier ou retirer un salon**”, choisissez “**Ajouter un salon**” pour donner une règle à un salon, un fil ou une catégorie, ou un salon déjà réglé pour changer sa règle. Pour retirer une règle, choisissez le mode “**Supprimer**”. Une règle de catégorie vaut pour tous ses salons.
 
 Les règles s'additionnent, sauf pour une extension nommée par plusieurs règles : la règle **la plus précise** décide (salon, puis catégorie, puis serveur). Par exemple, un `.exe` autorisé dans un salon passe malgré la liste noire du serveur. Une extension qu'aucune règle ne nomme passe par toutes les règles.
 
@@ -164,6 +164,10 @@ Un fichier renommé pour se faire passer pour une image ou une vidéo (un `.exe`
 Chaque fichier refusé est supprimé avec son message. Dans “**Sanction des messages supprimés**”, choisissez en plus une sanction pour son auteur, ou “**Message supprimé seulement**”. La sanction s'applique au plus une fois par minute et par membre.
 
 Chaque message supprimé est noté dans vos [logs de modération](./moderation.mdx#logs), avec le fichier, le salon et l'extension en cause. Les sanctions apparaissent dans l'[historique des sanctions](./sanctions.mdx) avec le motif « Fichier d'une extension refusée ».
+
+### Exceptions {#files-ignored}
+
+En bas de l'écran, cliquez sur “**Modifier**” à côté de “**Exceptions**” pour choisir les rôles et les membres dont les fichiers passent toujours, 25 au plus pour chaque sélecteur. Pour un salon, donnez-lui plutôt [sa propre règle](#files-channels).
 
 ## Questions fréquentes {#faq}
 

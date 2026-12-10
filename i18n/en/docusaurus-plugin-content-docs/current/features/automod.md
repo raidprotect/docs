@@ -144,7 +144,7 @@ An allowlist with no extension accepts no file: any file sent is deleted.
 
 ### Rules per channel and per category {#files-channels}
 
-Click "**Add a channel**" to give a rule to a channel, a thread or a category. A category rule applies to all its channels.
+In the "**Add, edit or remove a channel**" selector, choose "**Add a channel**" to give a rule to a channel, a thread or a category, or an already set channel to change its rule. To remove a rule, choose the "**Delete**" mode. A category rule applies to all its channels.
 
 Rules add up, except for an extension named by several rules: the **most specific** rule decides (channel, then category, then server). For example, an `.exe` allowed in a channel gets through despite the server's blocklist. An extension that no rule names gets through all the rules.
 
@@ -164,6 +164,10 @@ A file renamed to pass itself off as an image or a video (an `.exe` renamed to `
 Each refused file is deleted along with its message. In "**Sanction for deleted messages**", also choose a sanction for its author, or "**Message deleted only**". The sanction applies at most once per minute and per member.
 
 Each deleted message is noted in your [moderation logs](./moderation.mdx#logs), with the file, the channel and the extension at fault. Sanctions appear in the [sanctions history](./sanctions.mdx) with the reason "File with a refused extension".
+
+### Exceptions {#files-ignored}
+
+At the bottom of the screen, click "**Edit**" next to "**Exceptions**" to choose the roles and members whose files always go through, 25 at most for each selector. For a channel, give it [its own rule](#files-channels) instead.
 
 ## Frequently asked questions {#faq}
 

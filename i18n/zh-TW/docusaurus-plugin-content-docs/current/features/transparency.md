@@ -91,6 +91,8 @@ import TransparencyMockup from '@site/src/components/DiscordMessage/mockups/tran
 
 當動作為自動執行，且已啟用顯示管理人員時，管理紀錄會以「RaidProtect」取代管理人員的名稱。
 
+管理紀錄的訊息不會通知任何人：被處罰成員與管理人員都不會被提及。
+
 ## 📜 `/transparency` 指令 {#command}
 
 使用指令：```/transparency```

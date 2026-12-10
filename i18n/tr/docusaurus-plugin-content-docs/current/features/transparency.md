@@ -91,6 +91,8 @@ Herkese açık modlog, **her moderasyon eylemini** üyelerinizin görebildiği b
 
 Eylem otomatikse ve moderatör gösterimi etkinse modlog, moderatörün adı yerine “RaidProtect” yazar.
 
+Modlog mesajları kimseye bildirim göndermez: ne yaptırım alan üye ne de moderatör bir bahsetme alır.
+
 ## 📜 `/transparency` komutu {#command}
 
 Şu komutu kullanın: ```/transparency```

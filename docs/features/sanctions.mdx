@@ -36,7 +36,7 @@ Utilisez la commande : ```/sanctions search [utilisateur] [modérateur] [type] 
 - `[utilisateur]` : rechercher toutes les sanctions d'un utilisateur spécifique. Si ce compte fait partie d'un groupe de [doubles comptes](./alt-accounts.md), les sanctions des comptes liés apparaissent aussi.
 - `[modérateur]` : rechercher toutes les sanctions appliquées par un modérateur spécifique.
 - `[type]` : filtrer par type de sanction (Bannissement, Débannissement, Expulsion, Emprisonnement, Libération, Quarantaine, Timeout, Untimeout, Mute, Unmute, Avertissement).
-- `[raison]` : filtrer par raison (correspondance partielle).
+- `[raison]` : retrouver une sanction par un mot ou un passage de sa raison.
 - `[date]` : filtrer par date de la sanction.
 - `[statut]` : filtrer par statut de la sanction (Active, Expiré, Annulé).
 - `[type_modérateur]` : filtrer par type de modérateur (Actions humaines, Actions Automatisées, Actions de RaidProtect, Actions de Discord, Antispam, Expiration, Antiscam, HoneyPot, Discord Automod, Discord Expiration).
@@ -58,12 +58,21 @@ Remplacez `(id)` par l'identifiant de la sanction que vous souhaitez consulter. 
 
 ![Capture d'écran information d'une sanction](../assets/rp-sanctions-info.webp)
 
+### Transformer un ban en jail {#ban-to-jail}
+
+Sous la fiche d'un bannissement en cours (définitif, ou temporaire pas encore terminé), le bouton “**Transformer en jail**” lève le ban Discord pour que le membre puisse revenir, et le place au [jail](#jail) dès son retour, avant le captcha et le message de bienvenue.
+
+- Une fenêtre résume le changement : confirmez avec “**Lever le ban, jail au retour**”.
+- La sanction garde sa raison, son modérateur et sa date de début. Un ban temporaire devient un jail qui prend fin à la même date, un ban définitif devient un jail définitif.
+- Le bouton n'apparaît qu'aux membres qui ont les permissions **Bannir des membres** et **Exclure temporairement des membres**, et au propriétaire du serveur.
+- Il faut un [rôle de jail](#jail) configuré, placé sous le rôle de RaidProtect. RaidProtect a besoin des permissions **Bannir des membres** et **Gérer les rôles**.
+
 ## 📢 Partager une réponse avec l'équipe {#public}
 
-Les réponses de `/sanctions search`, `/sanctions info` et [`/modview`](./moderation.mdx#modview) ne sont visibles que par vous. Pour que toute l'équipe consulte le même message, publiez-les dans le salon :
+Les réponses de `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) et [`/modview`](./moderation.mdx#modview) ne sont visibles que par vous. Pour que toute l'équipe consulte le même message, publiez-les dans le salon :
 
 - avec l'option `public` de la commande : la réponse s'affiche directement dans le salon ;
-- ou avec le bouton “**Rendre public**” sous la réponse. Sur `/modview`, une fenêtre de confirmation s'ouvre d'abord, puis votre copie privée est supprimée.
+- ou avec le bouton “**Rendre public**” de la réponse. Sur `/modview`, une fenêtre de confirmation s'ouvre d'abord, puis votre copie privée est supprimée.
 
 La réponse publiée est complète, rien n'est masqué. Sur une fiche `/modview`, la note interne, les comptes liés et le dernier message supprimé du membre deviennent visibles de tout le salon : publiez-la dans un salon réservé à l'équipe.
 
@@ -72,6 +81,30 @@ Sur le message publié, seule la personne qui a lancé la commande peut utiliser
 :::info
 RaidProtect a besoin de la permission **Envoyer des messages** dans le salon (**Envoyer des messages dans les fils** dans un fil). Sans elle, la réponse reste privée, avec un avertissement qui nomme la permission manquante.
 :::
+
+## 📈 Statistiques des sanctions {#stats}
+
+La commande `/sanctions stats` fait le bilan des sanctions de votre serveur sur une période.
+
+Utilisez la commande : ```/sanctions stats [période] [modérateur] [public]```
+
+- `[période]` : 7, 14, 30 *(par défaut)* ou 90 derniers jours, ou 12 derniers mois. Un sélecteur sous les statistiques permet d'en changer.
+- `[modérateur]` : seulement les sanctions posées par ce modérateur.
+- `[public]` : [publier les statistiques dans le salon](#public).
+
+Vous y trouvez :
+
+- le nombre de sanctions de la période, comparé à la période précédente ;
+- un graphique des sanctions dans le temps, par tranche de 12 heures sur 7 jours jusqu'à une barre par mois sur 12 mois ;
+- la répartition par type de sanction ;
+- la part des sanctions automatiques et de celles de votre équipe ;
+- les 5 modérateurs les plus actifs et les 5 membres les plus sanctionnés.
+
+| | Gratuit | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Sanctions par période** | Jusqu'à 2 000 | Jusqu'à 100 000 |
+
+Les 7 derniers jours restent toujours accessibles, quel que soit le nombre de sanctions : de quoi suivre un raid en cours. Au-delà de 100 000 sanctions, choisissez une période plus courte.
 
 ## ✏️ Modifier une sanction {#edit}
 
@@ -101,10 +134,11 @@ Remplacez `(id)` par l'identifiant de la sanction à supprimer. Le paramètre `[
 
 La commande `/sanctions clear` supprime d'un coup l'historique des sanctions d'un membre, ou celui du serveur entier.
 
-Utilisez la commande : ```/sanctions clear [utilisateur] [raison]```
+Utilisez la commande : ```/sanctions clear [utilisateur] [raison] [type] [modérateur] [type_modérateur] [statut]```
 
 - `[utilisateur]` : le membre dont vous videz le casier. Laissé vide, c'est le casier du **serveur entier** qui est vidé.
 - `[raison]` : la raison de la suppression, enregistrée dans les logs.
+- `[type]`, `[modérateur]`, `[type_modérateur]` et `[statut]` : ne vider que les sanctions qui correspondent, avec les mêmes filtres que [`/sanctions search`](#search). Les filtres choisis sont rappelés dans l'aperçu et dans le log.
 
 Avant toute suppression, un aperçu donne le nombre de sanctions supprimées par type. Confirmez avec “**Supprimer**”, ou gardez le casier tel quel.
 

@@ -8,8 +8,16 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 ## 3.7.X 降臨曆（2026 年 12 月） {#3-7-0}
 
-從 12 月 1 日起，我們每天推出一項新功能：這就是 RaidProtect 的降臨曆。這些新功能會按日彙整在這裡，從 3.7.0 到 3.7.10 版，直到下一次大型更新。
+從 12 月 1 日起，我們每天推出一項新功能：這就是 RaidProtect 的降臨曆。這些新功能會按日彙整在這裡，從 3.7.0 到 3.7.11 版，直到下一次大型更新。
 
+- **第 10 天（12/10），處罰**：
+  - 新增 [`/sanctions stats`](./features/sanctions.mdx#stats) 指令：查看伺服器在 7 天至 12 個月內的處罰，包括圖表、依類型的分布、最活躍的管理員與被處罰最多的成員。每個期間最多 2,000 次處罰可免費查看，**Premium** 最多 100,000 次；最近 7 天始終可查看。
+  - [`/sanctions search`](./features/sanctions.mdx#search) 新增 `reason` 選項：透過原因中的某個字詞找到處罰。
+  - 進行中的停權新增「**轉為監禁**」按鈕：停權會被解除，該成員[回來時會被監禁](./features/sanctions.mdx#ban-to-jail)。 <SuggestionLink id="606" />
+  - [`/sanctions clear`](./features/sanctions.mdx#clear) 支援 `/sanctions search` 的篩選條件：類型、管理員、管理員類型與狀態。 <SuggestionLink id="612" />
+  - [公開管理紀錄](./features/transparency.md#modlog)不再通知被處罰成員與管理人員。
+  - [Automod](./features/automod.md#files-ignored) 的副檔名過濾器：可依角色與成員設定例外。頻道規則可在同一個選單中新增、編輯與移除。
+  - 修正：[自訂圖片清單](./features/scam-images.md#delete-list)可以再次刪除了。
 - **第 9 天（12/09），管理**：
   - `/sanctions info`、`/sanctions search` 和 `/modview` 新增 `public` 選項，回覆下方也新增「**公開發布**」按鈕：回覆會[顯示在頻道中](./features/sanctions.mdx#public)，讓整個團隊都能查看這則訊息。 <SuggestionLink id="551" />
   - 新增 [`/sanctions clear`](./features/sanctions.mdx#clear) 指令：清空成員的處罰紀錄，或整個伺服器的處罰紀錄（僅限擁有者）。仍在進行中的處罰（停權、監禁、禁言……）會被保留。 <SuggestionLink id="548" />

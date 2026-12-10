@@ -91,6 +91,8 @@ Das öffentliche Modlog veröffentlicht **jede Moderationsaktion** in einem für
 
 Ist die Aktion automatisch und die Anzeige des Moderators aktiviert, nennt das Modlog „RaidProtect“ anstelle des Namens des Moderators.
 
+Die Nachrichten des Modlogs benachrichtigen niemanden: Weder das sanktionierte Mitglied noch der Moderator wird angepingt.
+
 ## 📜 Der Befehl `/transparency` {#command}
 
 Verwenden Sie den Befehl: ```/transparency```

@@ -91,6 +91,8 @@ import TransparencyMockup from '@site/src/components/DiscordMessage/mockups/tran
 
 操作が自動で、モデレーターの表示が有効な場合、モデレーションログにはモデレーター名の代わりに「RaidProtect」と表示されます。
 
+モデレーションログのメッセージは誰にも通知されません。処罰を受けたメンバーにもモデレーターにも、メンションは届きません。
+
 ## 📜 `/transparency` コマンド {#command}
 
 次のコマンドを使用します：```/transparency```

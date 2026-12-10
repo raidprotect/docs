@@ -9,8 +9,16 @@ Entdecken Sie die detaillierte Liste der Änderungen an RaidProtect.
 
 ## 3.7.X Adventskalender (Dezember 2026) {#3-7-0}
 
-Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der Adventskalender von RaidProtect. Sie sind hier Tag für Tag zusammengefasst, von Version 3.7.0 bis 3.7.10, bis zum nächsten großen Update.
+Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der Adventskalender von RaidProtect. Sie sind hier Tag für Tag zusammengefasst, von Version 3.7.0 bis 3.7.11, bis zum nächsten großen Update.
 
+- **Tag 10 (10/12), Sanktionen**:
+  - Neuer Befehl [`/sanctions stats`](/de/docs/beta/features/sanctions#stats): die Sanktionen des Servers über 7 Tage bis 12 Monate, mit Diagramm, Aufteilung nach Typ, den aktivsten Moderatoren und den am häufigsten sanktionierten Mitgliedern. Kostenlos bis 2.000 Sanktionen pro Zeitraum, bis 100.000 mit **Premium**; die letzten 7 Tage bleiben immer verfügbar.
+  - Neue Option `reason` für [`/sanctions search`](/de/docs/beta/features/sanctions#search): Finden Sie eine Sanktion über ein Wort aus ihrem Grund.
+  - Schaltfläche „**In Jail umwandeln**“ bei einem laufenden Bann: Der Bann wird aufgehoben, und das Mitglied kommt [bei seiner Rückkehr ins Jail](/de/docs/beta/features/sanctions#ban-to-jail). <SuggestionLink id="606" />
+  - [`/sanctions clear`](/de/docs/beta/features/sanctions#clear) akzeptiert die Filter von `/sanctions search`: Typ, Moderator, Moderatortyp und Status. <SuggestionLink id="612" />
+  - Das [öffentliche Modlog](/de/docs/beta/features/transparency#modlog) benachrichtigt weder das sanktionierte Mitglied noch den Moderator mehr.
+  - [Automod](/de/docs/beta/features/automod#files-ignored), Filter Dateiendungen: Ausnahmen pro Rolle und pro Mitglied. Regeln pro Kanal werden über ein einziges Menü hinzugefügt, bearbeitet und entfernt.
+  - Korrektur: Eine [eigene Bilderliste](/de/docs/beta/features/scam-images#delete-list) lässt sich wieder löschen.
 - **Tag 9 (09/12), Moderation**:
   - Neue Option `public` für `/sanctions info`, `/sanctions search` und `/modview` und Schaltfläche „**Veröffentlichen**“ unter ihren Antworten: Die Antwort [erscheint im Kanal](./features/sanctions.mdx#public), damit das ganze Team die Nachricht einsehen kann. <SuggestionLink id="551" />
   - Neuer Befehl [`/sanctions clear`](./features/sanctions.mdx#clear): Leeren Sie das Sanktionsregister eines Mitglieds oder das des gesamten Servers (nur der Eigentümer). Noch laufende Sanktionen (Banns, Jails, Mutes…) bleiben erhalten. <SuggestionLink id="548" />

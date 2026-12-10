@@ -36,7 +36,7 @@ Usa il comando: ```/sanctions search [user] [moderator] [type] [reason] [date] [
 - `[user]`: cercare tutte le sanzioni di un utente specifico. Se questo account fa parte di un gruppo di [doppi account](./alt-accounts.md), compaiono anche le sanzioni degli account collegati.
 - `[moderator]`: cercare tutte le sanzioni applicate da un moderatore specifico.
 - `[type]`: filtrare per tipo di sanzione (Bando, Sbando, Espulsione, Imprigionamento, Rilascio, Quarantena, Timeout, Untimeout, Mute, Unmute, Avvertimento).
-- `[reason]`: filtrare per motivo (corrispondenza parziale).
+- `[reason]`: ritrovare una sanzione da una parola o da un passaggio del suo motivo.
 - `[date]`: filtrare per data della sanzione.
 - `[status]`: filtrare per stato della sanzione (Attiva, Scaduta, Annullata).
 - `[moderator_type]`: filtrare per tipo di moderatore (Azioni umane, Azioni Automatizzate, Azioni di RaidProtect, Azioni di Discord, Antispam, Scadenza, Antiscam, HoneyPot, Discord Automod, Discord Expiration).
@@ -58,12 +58,21 @@ Sostituisci `(id)` con l'ID della sanzione che vuoi consultare. Aggiungi `[publi
 
 ![Screenshot delle informazioni di una sanzione](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
+### Trasformare un ban in jail {#ban-to-jail}
+
+Sotto la scheda di un bando in corso (permanente, o temporaneo non ancora scaduto), il pulsante “**Trasforma in jail**” revoca il ban Discord perché il membro possa tornare, e lo mette in [jail](#jail) appena rientra, prima del captcha e del messaggio di benvenuto.
+
+- Una finestra riassume la modifica: conferma con “**Revoca il ban, jail al ritorno**”.
+- La sanzione mantiene motivo, moderatore e data di inizio. Un ban temporaneo diventa un jail che termina alla stessa data, un ban permanente diventa un jail permanente.
+- Il pulsante compare solo ai membri che hanno i permessi **Bannare i membri** e **Mettere i membri in timeout**, e al proprietario del server.
+- Serve un [ruolo di jail](#jail) configurato, posizionato sotto il ruolo di RaidProtect. RaidProtect ha bisogno dei permessi **Bannare i membri** e **Gestire i ruoli**.
+
 ## 📢 Condividere una risposta con lo staff {#public}
 
-Le risposte di `/sanctions search`, `/sanctions info` e [`/modview`](./moderation.mdx#modview) sono visibili solo a te. Perché tutto lo staff consulti lo stesso messaggio, pubblicale nel canale:
+Le risposte di `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) e [`/modview`](./moderation.mdx#modview) sono visibili solo a te. Perché tutto lo staff consulti lo stesso messaggio, pubblicale nel canale:
 
 - con l'opzione `public` del comando: la risposta compare direttamente nel canale;
-- oppure con il pulsante “**Rendi pubblico**” sotto la risposta. Su `/modview` si apre prima una finestra di conferma, poi la tua copia privata viene eliminata.
+- oppure con il pulsante “**Rendi pubblico**” della risposta. Su `/modview` si apre prima una finestra di conferma, poi la tua copia privata viene eliminata.
 
 La risposta pubblicata è completa, non viene nascosto nulla. Su una scheda `/modview`, la nota interna, gli account collegati e l'ultimo messaggio eliminato del membro diventano visibili a tutto il canale: pubblicala in un canale riservato allo staff.
 
@@ -72,6 +81,30 @@ Sul messaggio pubblicato, solo la persona che ha lanciato il comando può usare 
 :::info
 RaidProtect ha bisogno del permesso **Inviare messaggi** nel canale (**Inviare messaggi nei thread** in un thread). Senza di esso, la risposta resta privata, con un avviso che indica il permesso mancante.
 :::
+
+## 📈 Statistiche delle sanzioni {#stats}
+
+Il comando `/sanctions stats` fa il bilancio delle sanzioni del tuo server in un periodo.
+
+Usa il comando: ```/sanctions stats [period] [moderator] [public]```
+
+- `[period]`: ultimi 7, 14, 30 *(predefinito)* o 90 giorni, oppure ultimi 12 mesi. Un selettore sotto le statistiche permette di cambiarlo.
+- `[moderator]`: solo le sanzioni date da questo moderatore.
+- `[public]`: [pubblicare le statistiche nel canale](#public).
+
+Ci trovi:
+
+- il numero di sanzioni del periodo, confrontato con il periodo precedente;
+- un grafico delle sanzioni nel tempo, da una barra ogni 12 ore su 7 giorni fino a una barra al mese su 12 mesi;
+- la ripartizione per tipo di sanzione;
+- la quota di sanzioni automatiche e di quelle del tuo staff;
+- i 5 moderatori più attivi e i 5 membri più sanzionati.
+
+| | Gratuito | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Sanzioni per periodo** | Fino a 2.000 | Fino a 100.000 |
+
+Gli ultimi 7 giorni restano sempre disponibili, qualunque sia il numero di sanzioni: utile per seguire un raid in corso. Oltre 100.000 sanzioni, scegli un periodo più breve.
 
 ## ✏️ Modificare una sanzione {#edit}
 
@@ -101,10 +134,11 @@ Sostituisci `(id)` con l'ID della sanzione da eliminare. Il parametro `[reason]`
 
 Il comando `/sanctions clear` elimina in un colpo solo la cronologia delle sanzioni di un membro, o quella dell'intero server.
 
-Usa il comando: ```/sanctions clear [user] [reason]```
+Usa il comando: ```/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]```
 
 - `[user]`: il membro di cui svuoti la fedina. Se lo lasci vuoto, viene svuotata la fedina dell'**intero server**.
 - `[reason]`: il motivo dell'eliminazione, registrato nei log.
+- `[type]`, `[moderator]`, `[moderator_type]` e `[status]`: svuotare solo le sanzioni corrispondenti, con gli stessi filtri di [`/sanctions search`](#search). I filtri scelti vengono ricordati nell'anteprima e nel log.
 
 Prima di qualsiasi eliminazione, un'anteprima mostra il numero di sanzioni eliminate per tipo. Conferma con “**Elimina**”, oppure lascia la fedina com'è.
 

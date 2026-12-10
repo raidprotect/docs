@@ -8,8 +8,16 @@ Khám phá danh sách chi tiết các thay đổi đã được thực hiện tr
 
 ## 3.7.X Lịch Mùa Vọng (tháng 12 năm 2026) {#3-7-0}
 
-Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày: đó là lịch Mùa Vọng của RaidProtect. Các tính năng được tập hợp ở đây theo từng ngày, từ phiên bản 3.7.0 đến 3.7.10, cho đến bản cập nhật lớn tiếp theo.
+Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày: đó là lịch Mùa Vọng của RaidProtect. Các tính năng được tập hợp ở đây theo từng ngày, từ phiên bản 3.7.0 đến 3.7.11, cho đến bản cập nhật lớn tiếp theo.
 
+- **Ngày 10 (10/12), hình phạt**:
+  - Lệnh mới [`/sanctions stats`](/docs/beta/features/sanctions#stats): các hình phạt của máy chủ trong 7 ngày đến 12 tháng, với biểu đồ, phân bố theo loại, những người kiểm duyệt hoạt động nhiều nhất và những thành viên bị phạt nhiều nhất. Miễn phí đến 2 000 hình phạt mỗi khoảng thời gian, đến 100 000 với **Premium**; 7 ngày gần nhất luôn xem được.
+  - Tùy chọn mới `reason` cho [`/sanctions search`](/docs/beta/features/sanctions#search): tìm một hình phạt theo một từ trong lý do của nó.
+  - Nút “**Chuyển thành giam**” trên một lệnh cấm đang hiệu lực: lệnh cấm được gỡ, và thành viên [bị jail khi quay lại](/docs/beta/features/sanctions#ban-to-jail). <SuggestionLink id="606" />
+  - [`/sanctions clear`](/docs/beta/features/sanctions#clear) nhận các bộ lọc của `/sanctions search`: loại, người kiểm duyệt, loại người kiểm duyệt và trạng thái. <SuggestionLink id="612" />
+  - [Modlog công khai](/docs/beta/features/transparency#modlog) không còn thông báo cho thành viên bị xử phạt hay người kiểm duyệt.
+  - [Automod](/docs/beta/features/automod#files-ignored), bộ lọc Phần mở rộng tệp: ngoại lệ theo vai trò và theo thành viên. Các quy tắc theo kênh được thêm, sửa và gỡ từ một bộ chọn duy nhất.
+  - Sửa lỗi: một [danh sách hình ảnh tùy chỉnh](/docs/beta/features/scam-images#delete-list) lại có thể xóa được.
 - **Ngày 9 (09/12), kiểm duyệt**:
   - Tùy chọn mới `public` cho `/sanctions info`, `/sanctions search` và `/modview`, cùng nút “**Đăng công khai**” bên dưới phản hồi của các lệnh này: phản hồi [hiển thị trong kênh](./features/sanctions.mdx#public) để cả đội ngũ cùng xem tin nhắn. <SuggestionLink id="551" />
   - Lệnh mới [`/sanctions clear`](./features/sanctions.mdx#clear): xóa hồ sơ của một thành viên, hoặc của toàn bộ máy chủ (chỉ chủ máy chủ). Các hình phạt vẫn đang hiệu lực (ban, jail, mute…) được giữ lại. <SuggestionLink id="548" />
