@@ -108,9 +108,9 @@ const locale: AdventLocale = {
       emoji: '1528407100105949284',
       title: "处罚数据一览",
       items: [
-        "[`/sanctions stats`](/docs/beta/features/sanctions#stats)：以图表查看服务器在 7 天至 12 个月内的处罚。",
-        "**转为监禁** 按钮会[解除封禁](/docs/beta/features/sanctions#ban-to-jail)，并在成员回归时将其监禁。",
-        "`/sanctions search` 可按原因找到处罚，[`/sanctions clear`](/docs/beta/features/sanctions#clear) 支持筛选条件。",
+        "[`/sanctions stats`](/docs/features/sanctions#stats)：以图表查看服务器在 7 天至 12 个月内的处罚。",
+        "**转为监禁** 按钮会[解除封禁](/docs/features/sanctions#ban-to-jail)，并在成员回归时将其监禁。",
+        "`/sanctions search` 可按原因找到处罚，[`/sanctions clear`](/docs/features/sanctions#clear) 支持筛选条件。",
       ],
     },
   },

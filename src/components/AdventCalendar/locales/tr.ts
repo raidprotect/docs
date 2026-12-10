@@ -108,9 +108,9 @@ const locale: AdventLocale = {
       emoji: '1528407100105949284',
       title: "Rakamlarla yaptırımlar",
       items: [
-        "[`/sanctions stats`](/docs/beta/features/sanctions#stats): sunucunuzun 7 günden 12 aya kadar yaptırımları, bir grafikle.",
-        "**Jail'e dönüştür** düğmesi [yasağı kaldırır](/docs/beta/features/sanctions#ban-to-jail) ve üye geri döndüğünde onu jail'e alır.",
-        "`/sanctions search` bir yaptırımı sebebinden bulur, [`/sanctions clear`](/docs/beta/features/sanctions#clear) ise filtre kabul eder.",
+        "[`/sanctions stats`](/docs/features/sanctions#stats): sunucunuzun 7 günden 12 aya kadar yaptırımları, bir grafikle.",
+        "**Jail'e dönüştür** düğmesi [yasağı kaldırır](/docs/features/sanctions#ban-to-jail) ve üye geri döndüğünde onu jail'e alır.",
+        "`/sanctions search` bir yaptırımı sebebinden bulur, [`/sanctions clear`](/docs/features/sanctions#clear) ise filtre kabul eder.",
       ],
     },
   },

@@ -108,9 +108,9 @@ const locale: AdventLocale = {
       emoji: '1528407100105949284',
       title: "Sanktionen in Zahlen",
       items: [
-        "[`/sanctions stats`](/docs/beta/features/sanctions#stats): die Sanktionen Ihres Servers über 7 Tage bis 12 Monate, als Diagramm.",
-        "Die Schaltfläche **In Jail umwandeln** [hebt einen Bann auf](/docs/beta/features/sanctions#ban-to-jail) und setzt das Mitglied bei seiner Rückkehr ins Jail.",
-        "`/sanctions search` findet eine Sanktion über ihren Grund, und [`/sanctions clear`](/docs/beta/features/sanctions#clear) nimmt Filter an.",
+        "[`/sanctions stats`](/docs/features/sanctions#stats): die Sanktionen Ihres Servers über 7 Tage bis 12 Monate, als Diagramm.",
+        "Die Schaltfläche **In Jail umwandeln** [hebt einen Bann auf](/docs/features/sanctions#ban-to-jail) und setzt das Mitglied bei seiner Rückkehr ins Jail.",
+        "`/sanctions search` findet eine Sanktion über ihren Grund, und [`/sanctions clear`](/docs/features/sanctions#clear) nimmt Filter an.",
       ],
     },
   },
