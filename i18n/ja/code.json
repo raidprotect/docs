@@ -8123,13 +8123,10 @@
     "message": "{extensions} のみ許可"
   },
   "mockup.v2.files.channels.editPh": {
-    "message": "チャンネルを編集"
+    "message": "チャンネルを追加・編集・削除"
   },
   "mockup.v2.files.add.button": {
     "message": "チャンネルを追加"
-  },
-  "mockup.v2.files.remove.button": {
-    "message": "削除"
   },
   "mockup.v2.files.sanction.field": {
     "message": "削除したメッセージへの処罰"
@@ -8570,5 +8567,17 @@
   },
   "mockup.v2.hierarchy.open": {
     "message": "確認"
+  },
+  "mockup.v2.files.add.optionDescription": {
+    "message": "チャンネルまたはカテゴリーのファイルを設定"
+  },
+  "mockup.v2.servers.ignored.name": {
+    "message": "例外"
+  },
+  "mockup.v2.files.ignored.summary": {
+    "message": "ロール {roles}、メンバー {users}"
+  },
+  "mockup.v2.files.ignored.short": {
+    "message": "このルールが通過させるロール、メンバー。"
   }
 }

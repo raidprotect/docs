@@ -9,8 +9,16 @@ Discover the detailed list of changes made to RaidProtect.
 
 ## 3.7.X Advent Calendar (December 2026) {#3-7-0}
 
-Since December 1st, we have been releasing one new feature a day: this is RaidProtect's Advent Calendar. They are gathered here day by day, from versions 3.7.0 to 3.7.10, until the next major update.
+Since December 1st, we have been releasing one new feature a day: this is RaidProtect's Advent Calendar. They are gathered here day by day, from versions 3.7.0 to 3.7.11, until the next major update.
 
+- **Day 10 (12/10), sanctions**:
+  - New [`/sanctions stats`](/en/docs/beta/features/sanctions#stats) command: the server's sanctions over 7 days to 12 months, with a chart, the breakdown by type, the most active moderators and the most sanctioned members. Free up to 2,000 sanctions per period, up to 100,000 with **Premium**; the last 7 days always remain available.
+  - New `reason` option on [`/sanctions search`](/en/docs/beta/features/sanctions#search): find a sanction by a word from its reason.
+  - "**Convert to jail**" button on an ongoing ban: the ban is lifted, and the member is [jailed when they return](/en/docs/beta/features/sanctions#ban-to-jail). <SuggestionLink id="606" />
+  - [`/sanctions clear`](/en/docs/beta/features/sanctions#clear) accepts the filters of `/sanctions search`: type, moderator, moderator type and status. <SuggestionLink id="612" />
+  - The [public modlog](/en/docs/beta/features/transparency#modlog) no longer pings the sanctioned member or the moderator.
+  - [Automod](/en/docs/beta/features/automod#files-ignored), File extensions filter: exceptions per role and per member. Per-channel rules are added, edited and removed from a single selector.
+  - Fix: a [custom image list](/en/docs/beta/features/scam-images#delete-list) can be deleted again.
 - **Day 9 (12/09), moderation**:
   - New `public` option on `/sanctions info`, `/sanctions search` and `/modview`, and a "**Make public**" button under their replies (the reply [shows in the channel](./features/sanctions.mdx#public) so the whole team can see the message). <SuggestionLink id="551" />
   - New [`/sanctions clear`](./features/sanctions.mdx#clear) command: clear a member's record, or the whole server's (owner only). Sanctions still running (bans, jails, mutes…) are kept. <SuggestionLink id="548" />

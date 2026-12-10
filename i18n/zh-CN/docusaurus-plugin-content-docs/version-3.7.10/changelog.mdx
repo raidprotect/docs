@@ -8,8 +8,16 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 ## 3.7.X 降临节日历（2026 年 12 月） {#3-7-0}
 
-从 12 月 1 日起，我们每天推出一项新功能：这就是 RaidProtect 的降临节日历。这些新功能按天汇总于此，涵盖 3.7.0 至 3.7.10 版本，直到下一次大更新。
+从 12 月 1 日起，我们每天推出一项新功能：这就是 RaidProtect 的降临节日历。这些新功能按天汇总于此，涵盖 3.7.0 至 3.7.11 版本，直到下一次大更新。
 
+- **第 10 天（12 月 10 日），处罚**：
+  - 新增 [`/sanctions stats`](/docs/beta/features/sanctions#stats) 命令：查看服务器在 7 天至 12 个月内的处罚，包括图表、按类型的分布、最活跃的管理员和被处罚最多的成员。每个时间段最多 2,000 条处罚可免费查看，**Premium** 最多 100,000 条；最近 7 天始终可查看。
+  - [`/sanctions search`](/docs/beta/features/sanctions#search) 新增 `reason` 选项：通过原因中的某个词找到处罚。
+  - 生效中的封禁新增“**转为监禁**”按钮：封禁会被解除，该成员[回归时会被监禁](/docs/beta/features/sanctions#ban-to-jail)。 <SuggestionLink id="606" />
+  - [`/sanctions clear`](/docs/beta/features/sanctions#clear) 支持 `/sanctions search` 的筛选条件：类型、管理员、管理员类型和状态。 <SuggestionLink id="612" />
+  - [公开管理日志](/docs/beta/features/transparency#modlog)不再通知被处罚成员和管理人员。
+  - [Automod](/docs/beta/features/automod#files-ignored) 的文件扩展名过滤器：可按角色和成员设置例外。按频道的规则可在同一个选择器中添加、修改和移除。
+  - 修复：[自定义图片列表](/docs/beta/features/scam-images#delete-list)可以重新删除了。
 - **第 9 天（12 月 9 日），管理**：
   - `/sanctions info`、`/sanctions search` 和 `/modview` 新增 `public` 选项，其回复下方也新增“**公开**”按钮：回复会[显示在频道中](./features/sanctions.mdx#public)，让整个团队都能查看这条消息。 <SuggestionLink id="551" />
   - 新增 [`/sanctions clear`](./features/sanctions.mdx#clear) 命令：清空某个成员的处罚记录，或整个服务器的处罚记录（仅限所有者）。仍在进行中的处罚（封禁、监禁、禁言……）会被保留。 <SuggestionLink id="548" />

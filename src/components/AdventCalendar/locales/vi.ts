@@ -104,6 +104,15 @@ const locale: AdventLocale = {
         '[Biểu tượng 🔒 trước biệt danh](/docs/features/sanctions#jail-nickname) của các thành viên bị jail.',
       ],
     },
+    10: {
+      emoji: '1528407100105949284',
+      title: "Hình phạt qua những con số",
+      items: [
+        "[`/sanctions stats`](/docs/beta/features/sanctions#stats): các hình phạt của máy chủ trong 7 ngày đến 12 tháng, dưới dạng biểu đồ.",
+        "Nút **Chuyển thành giam** [gỡ một lệnh cấm](/docs/beta/features/sanctions#ban-to-jail) và đưa thành viên vào jail khi họ quay lại.",
+        "`/sanctions search` tìm một hình phạt theo lý do của nó, và [`/sanctions clear`](/docs/beta/features/sanctions#clear) nhận thêm bộ lọc.",
+      ],
+    },
   },
 };
 

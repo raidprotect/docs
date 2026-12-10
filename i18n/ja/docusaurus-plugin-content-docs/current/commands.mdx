@@ -76,7 +76,8 @@ RaidProtect のすべてのコマンドを、カテゴリー別にまとめて�
 | [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id) [public]` | 処罰の詳細を表示します。 |
 | [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | 既存の処罰の理由または期間を変更します。 |
 | [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | 履歴から処罰を削除します。 |
-| [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason]` | メンバーの処罰履歴、またはサーバー全体の処罰履歴（所有者のみ）を消去します。実行中の処罰は保持されます。 |
+| [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason] [type] [@moderator] [moderator_type] [status]` | メンバーの処罰履歴、またはサーバー全体の処罰履歴（所有者のみ）を、必要に応じてフィルターで絞り込んで消去します。実行中の処罰は保持されます。 |
+| [`/sanctions stats`](./features/sanctions.mdx#stats) | `/sanctions stats [period] [@moderator] [public]` | 7 日間から 12 か月までのサーバーの処罰統計：グラフ、種類、最も多く関わったモデレーターとメンバー。 |
 | [`/my-sanctions`](./features/utilities.mdx#my-sanctions) | `/my-sanctions` | メンバーが自分自身の処罰を確認できます。 |
 | [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | 同一人物のアカウントを連携し、処罰を共有させます（Identity Update、試験運用中、ベータで利用可能）。 |
 

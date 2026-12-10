@@ -8,8 +8,16 @@ RaidProtect に加えられた変更の詳細な一覧です。
 
 ## 3.7.X アドベントカレンダー（2026 年 12 月） {#3-7-0}
 
-12 月 1 日から、毎日 1 つずつ新機能を公開しています。RaidProtect のアドベントカレンダーです。次の大型アップデートまで、バージョン 3.7.0 から 3.7.10 までの新機能を、日ごとにここにまとめます。
+12 月 1 日から、毎日 1 つずつ新機能を公開しています。RaidProtect のアドベントカレンダーです。次の大型アップデートまで、バージョン 3.7.0 から 3.7.11 までの新機能を、日ごとにここにまとめます。
 
+- **10 日目（12/10）、処罰**：
+  - 新コマンド [`/sanctions stats`](./features/sanctions.mdx#stats)：7 日間から 12 か月までのサーバーの処罰を、グラフ、種類別の内訳、最も活発なモデレーター、最も処罰されたメンバーとともに表示します。期間あたり 2,000 件まで無料、**Premium** では 100,000 件までです。直近 7 日間は常に利用できます。
+  - [`/sanctions search`](./features/sanctions.mdx#search) に新しいオプション `reason`：理由に含まれる語句で処罰を探せます。
+  - 有効な BAN に「**Jail に変更**」ボタンを追加：BAN が解除され、メンバーは[復帰時に Jail に入れられます](./features/sanctions.mdx#ban-to-jail)。 <SuggestionLink id="606" />
+  - [`/sanctions clear`](./features/sanctions.mdx#clear) で、`/sanctions search` のフィルター（種類、モデレーター、モデレーターの種類、状態）を使えるようになりました。 <SuggestionLink id="612" />
+  - [公開モデレーションログ](./features/transparency.md#modlog)が、処罰を受けたメンバーとモデレーターに通知しなくなりました。
+  - [Automod](./features/automod.md#files-ignored) の「ファイルの拡張子」フィルター：ロールごと、メンバーごとの例外を設定できます。チャンネルごとのルールは、1 つのセレクターで追加、編集、削除できます。
+  - 修正：[カスタム画像リスト](./features/scam-images.md#delete-list)を再び削除できるようになりました。
 - **9 日目（12/09）、モデレーション**：
   - `/sanctions info`、`/sanctions search`、`/modview` に新しいオプション `public` を追加し、返信の下に「**公開する**」ボタンを付けました：返信が[チャンネルに表示](./features/sanctions.mdx#public)され、運営チーム全員が同じメッセージを確認できます。 <SuggestionLink id="551" />
   - 新コマンド [`/sanctions clear`](./features/sanctions.mdx#clear)：メンバーの処罰履歴、またはサーバー全体の処罰履歴（所有者のみ）を消去します。実行中の処罰（BAN、Jail、ミュートなど）は保持されます。 <SuggestionLink id="548" />

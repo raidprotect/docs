@@ -7988,13 +7988,10 @@
     "message": "yalnızca {extensions} kabul eder"
   },
   "mockup.v2.files.channels.editPh": {
-    "message": "Bir kanalı düzenleyin"
+    "message": "Kanal ekle, düzenle veya kaldır"
   },
   "mockup.v2.files.add.button": {
     "message": "Kanal ekle"
-  },
-  "mockup.v2.files.remove.button": {
-    "message": "Kaldır"
   },
   "mockup.v2.files.sanction.field": {
     "message": "Silinen mesajların yaptırımı"
@@ -8570,5 +8567,17 @@
   },
   "mockup.v2.hierarchy.open": {
     "message": "Kontrol et"
+  },
+  "mockup.v2.files.add.optionDescription": {
+    "message": "Bir kanalın veya kategorinin dosyalarını ayarla"
+  },
+  "mockup.v2.servers.ignored.name": {
+    "message": "İstisnalar"
+  },
+  "mockup.v2.files.ignored.summary": {
+    "message": "{roles} rol, {users} üye"
+  },
+  "mockup.v2.files.ignored.short": {
+    "message": "Bu kuralın geçmesine izin verdiği roller ve üyeler."
   }
 }

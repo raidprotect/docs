@@ -104,6 +104,15 @@ const locale: AdventLocale = {
         'Um [cadeado 🔒 antes do apelido](/docs/features/sanctions#jail-nickname) dos membros no jail.',
       ],
     },
+    10: {
+      emoji: '1528407100105949284',
+      title: "As sanções em números",
+      items: [
+        "[`/sanctions stats`](/docs/beta/features/sanctions#stats): as sanções do servidor de 7 dias a 12 meses, em um gráfico.",
+        "O botão **Transformar em jail** [remove um ban](/docs/beta/features/sanctions#ban-to-jail) e coloca o membro no jail quando ele voltar.",
+        "`/sanctions search` encontra uma sanção pelo motivo, e [`/sanctions clear`](/docs/beta/features/sanctions#clear) aceita filtros.",
+      ],
+    },
   },
 };
 

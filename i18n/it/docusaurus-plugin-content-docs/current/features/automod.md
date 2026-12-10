@@ -144,7 +144,7 @@ Un'allowlist senza estensioni non accetta alcun file: ogni file inviato viene el
 
 ### Regole per canale e per categoria {#files-channels}
 
-Clicca su “**Aggiungi un canale**” per dare una regola a un canale, a un thread o a una categoria. Una regola di categoria vale per tutti i suoi canali.
+Nel selettore “**Aggiungi, modifica o rimuovi un canale**”, scegli “**Aggiungi un canale**” per dare una regola a un canale, a un thread o a una categoria, oppure un canale già impostato per cambiarne la regola. Per rimuovere una regola, scegli la modalità “**Elimina**”. Una regola di categoria vale per tutti i suoi canali.
 
 Le regole si sommano, tranne per un'estensione nominata da più regole: decide la regola **più precisa** (canale, poi categoria, poi server). Per esempio, un `.exe` autorizzato in un canale passa nonostante la blocklist del server. Un'estensione che nessuna regola nomina passa attraverso tutte le regole.
 
@@ -164,6 +164,10 @@ Un file rinominato per spacciarsi per un'immagine o un video (un `.exe` rinomina
 Ogni file rifiutato viene eliminato insieme al suo messaggio. In “**Sanzione dei messaggi eliminati**”, scegli inoltre una sanzione per il suo autore, oppure “**Solo messaggio eliminato**”. La sanzione si applica al massimo una volta al minuto e per membro.
 
 Ogni messaggio eliminato viene registrato nei tuoi [log di moderazione](./moderation.mdx#logs), con il file, il canale e l'estensione in questione. Le sanzioni compaiono nella [cronologia delle sanzioni](./sanctions.mdx) con il motivo “File con un'estensione rifiutata”.
+
+### Eccezioni {#files-ignored}
+
+In fondo alla schermata, clicca su “**Modifica**” accanto a “**Eccezioni**” per scegliere i ruoli e i membri i cui file passano sempre, al massimo 25 per ogni selettore. Per un canale, dagli piuttosto [la sua regola](#files-channels).
 
 ## Domande frequenti {#faq}
 

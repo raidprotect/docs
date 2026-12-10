@@ -144,7 +144,7 @@ Uma lista de permissão sem extensão não aceita nenhum arquivo: todo arquivo e
 
 ### Regras por canal e por categoria {#files-channels}
 
-Clique em “**Adicionar um canal**” para dar uma regra a um canal, uma thread ou uma categoria. Uma regra de categoria vale para todos os seus canais.
+No seletor “**Adicionar, editar ou remover um canal**”, escolha “**Adicionar um canal**” para dar uma regra a um canal, uma thread ou uma categoria, ou um canal já configurado para mudar a regra dele. Para remover uma regra, escolha o modo “**Excluir**”. Uma regra de categoria vale para todos os seus canais.
 
 As regras se somam, exceto para uma extensão citada por várias regras: a regra **mais específica** decide (canal, depois categoria, depois servidor). Por exemplo, um `.exe` permitido em um canal passa apesar da lista de bloqueio do servidor. Uma extensão que nenhuma regra cita passa por todas as regras.
 
@@ -164,6 +164,10 @@ Um arquivo renomeado para se passar por uma imagem ou um vídeo (um `.exe` renom
 Cada arquivo recusado é excluído com sua mensagem. Em “**Sanção das mensagens apagadas**”, escolha também uma sanção para o autor, ou “**Apenas apagar a mensagem**”. A sanção se aplica no máximo uma vez por minuto e por membro.
 
 Cada mensagem excluída é registrada nos seus [logs de moderação](./moderation.mdx#logs), com o arquivo, o canal e a extensão envolvidos. As sanções aparecem no [histórico de sanções](./sanctions.mdx) com o motivo “Arquivo de uma extensão recusada”.
+
+### Exceções {#files-ignored}
+
+No fim da tela, clique em “**Editar**” ao lado de “**Exceções**” para escolher os cargos e os membros cujos arquivos sempre passam, no máximo 25 em cada seletor. Para um canal, prefira dar a ele [sua própria regra](#files-channels).
 
 ## Perguntas frequentes {#faq}
 

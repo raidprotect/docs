@@ -8,8 +8,16 @@ RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
 ## 3.7.X Advent Takvimi (Aralık 2026) {#3-7-0}
 
-1 Aralık'tan beri her gün bir yenilik yayınlıyoruz: bu, RaidProtect'in Advent Takvimi. Yenilikler, bir sonraki büyük güncellemeye kadar 3.7.0'dan 3.7.10'a kadarki sürümlerle burada gün gün toplanır.
+1 Aralık'tan beri her gün bir yenilik yayınlıyoruz: bu, RaidProtect'in Advent Takvimi. Yenilikler, bir sonraki büyük güncellemeye kadar 3.7.0'dan 3.7.11'e kadarki sürümlerle burada gün gün toplanır.
 
+- **10. gün (10.12), yaptırımlar**:
+  - Yeni [`/sanctions stats`](./features/sanctions.mdx#stats) komutu: sunucunun 7 günden 12 aya kadar yaptırımları; bir grafik, türe göre dağılım, en aktif moderatörler ve en çok yaptırım alan üyelerle. Dönem başına 2.000 yaptırıma kadar ücretsiz, **Premium** ile 100.000'e kadar; son 7 gün her zaman erişilebilir kalır.
+  - [`/sanctions search`](./features/sanctions.mdx#search) komutunda yeni `reason` seçeneği: bir yaptırımı sebebindeki bir kelimeyle bulun.
+  - Devam eden bir yasakta “**Jail'e dönüştür**” düğmesi: yasak kaldırılır ve üye [geri döndüğünde jail'e alınır](./features/sanctions.mdx#ban-to-jail). <SuggestionLink id="606" />
+  - [`/sanctions clear`](./features/sanctions.mdx#clear), `/sanctions search` filtrelerini kabul eder: tür, moderatör, moderatör türü ve durum. <SuggestionLink id="612" />
+  - [Herkese açık modlog](./features/transparency.md#modlog) artık yaptırım alan üyeye ve moderatöre bildirim göndermiyor.
+  - [Automod](./features/automod.md#files-ignored), Dosya uzantıları filtresi: rol ve üye bazında istisnalar. Kanal kuralları tek bir seçiciden eklenir, düzenlenir ve kaldırılır.
+  - Düzeltme: [özel bir görsel listesi](./features/scam-images.md#delete-list) yeniden silinebiliyor.
 - **9. gün (09.12), moderasyon**:
   - `/sanctions info`, `/sanctions search` ve `/modview` komutlarında yeni `public` seçeneği ve yanıtlarının altında “**Herkese aç**” düğmesi: tüm ekibin mesajı inceleyebilmesi için yanıt [kanalda görüntülenir](./features/sanctions.mdx#public). <SuggestionLink id="551" />
   - Yeni [`/sanctions clear`](./features/sanctions.mdx#clear) komutu: bir üyenin ya da tüm sunucunun sicilini temizleyin (sunucunun tamamı için yalnızca sunucu sahibi). Hâlâ devam eden yaptırımlar (ban, jail, mute…) korunur. <SuggestionLink id="548" />

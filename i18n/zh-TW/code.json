@@ -8123,13 +8123,10 @@
     "message": "僅接受 {extensions}"
   },
   "mockup.v2.files.channels.editPh": {
-    "message": "編輯頻道"
+    "message": "新增、編輯或移除頻道"
   },
   "mockup.v2.files.add.button": {
     "message": "新增頻道"
-  },
-  "mockup.v2.files.remove.button": {
-    "message": "移除"
   },
   "mockup.v2.files.sanction.field": {
     "message": "被刪除訊息的處罰"
@@ -8570,5 +8567,17 @@
   },
   "mockup.v2.hierarchy.open": {
     "message": "檢查"
+  },
+  "mockup.v2.files.add.optionDescription": {
+    "message": "設定某個頻道或類別的檔案規則"
+  },
+  "mockup.v2.servers.ignored.name": {
+    "message": "例外"
+  },
+  "mockup.v2.files.ignored.summary": {
+    "message": "{roles} 個身分組，{users} 名成員"
+  },
+  "mockup.v2.files.ignored.short": {
+    "message": "此規則放行的身分組和成員。"
   }
 }

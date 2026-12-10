@@ -8,8 +8,16 @@ Scopri l'elenco dettagliato delle modifiche apportate a RaidProtect.
 
 ## 3.7.X Calendario dell'Avvento (dicembre 2026) {#3-7-0}
 
-Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avvento di RaidProtect. Sono raccolte qui giorno per giorno, dalla versione 3.7.0 alla 3.7.10, fino al prossimo grande aggiornamento.
+Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avvento di RaidProtect. Sono raccolte qui giorno per giorno, dalla versione 3.7.0 alla 3.7.11, fino al prossimo grande aggiornamento.
 
+- **Giorno 10 (10/12), sanzioni**:
+  - Nuovo comando [`/sanctions stats`](./features/sanctions.mdx#stats): le sanzioni del server da 7 giorni a 12 mesi, con un grafico, la ripartizione per tipo, i moderatori più attivi e i membri più sanzionati. Gratuito fino a 2.000 sanzioni per periodo, fino a 100.000 con il **Premium**; gli ultimi 7 giorni restano sempre disponibili.
+  - Nuova opzione `reason` su [`/sanctions search`](./features/sanctions.mdx#search): ritrova una sanzione da una parola del suo motivo.
+  - Pulsante “**Trasforma in jail**” su un bando in corso: il ban viene revocato e il membro viene [messo in jail al suo ritorno](./features/sanctions.mdx#ban-to-jail). <SuggestionLink id="606" />
+  - [`/sanctions clear`](./features/sanctions.mdx#clear) accetta i filtri di `/sanctions search`: tipo, moderatore, tipo di moderatore e stato. <SuggestionLink id="612" />
+  - Il [modlog pubblico](./features/transparency.md#modlog) non notifica più il membro sanzionato né il moderatore.
+  - [Automod](./features/automod.md#files-ignored), filtro Estensioni dei file: eccezioni per ruolo e per membro. Le regole per canale si aggiungono, si modificano e si rimuovono da un solo selettore.
+  - Correzione: una [lista di immagini personalizzata](./features/scam-images.md#delete-list) si può di nuovo eliminare.
 - **Giorno 9 (09/12), moderazione**:
   - Nuova opzione `public` su `/sanctions info`, `/sanctions search` e `/modview`, e pulsante “**Rendi pubblico**” sotto le loro risposte: la risposta [compare nel canale](./features/sanctions.mdx#public) perché tutto lo staff possa consultare il messaggio. <SuggestionLink id="551" />
   - Nuovo comando [`/sanctions clear`](./features/sanctions.mdx#clear): svuota la fedina di un membro, o quella dell'intero server (solo il proprietario). Le sanzioni ancora in corso (ban, jail, mute…) vengono conservate. <SuggestionLink id="548" />

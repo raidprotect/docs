@@ -91,6 +91,8 @@ The public modlog publishes **every moderation action** in a channel visible to 
 
 When the action is automatic and moderator display is enabled, the modlog shows "RaidProtect" instead of the moderator's name.
 
+Modlog messages ping no one: neither the sanctioned member nor the moderator gets a mention.
+
 ## 📜 The `/transparency` command {#command}
 
 Use the command: ```/transparency```

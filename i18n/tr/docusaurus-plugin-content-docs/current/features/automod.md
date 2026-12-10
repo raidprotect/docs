@@ -144,7 +144,7 @@ Uzantısız bir beyaz liste hiçbir dosyayı kabul etmez: gönderilen her dosya 
 
 ### Kanal ve kategori kuralları {#files-channels}
 
-Bir kanala, alt başlığa veya kategoriye kural vermek için “**Kanal ekle**”ye tıklayın. Bir kategori kuralı tüm kanalları için geçerlidir.
+“**Kanal ekle, düzenle veya kaldır**” seçicisinde bir kanala, alt başlığa veya kategoriye kural vermek için “**Kanal ekle**”yi, kuralını değiştirmek için ise zaten ayarlanmış bir kanalı seçin. Bir kuralı kaldırmak için “**Sil**” modunu seçin. Bir kategori kuralı tüm kanalları için geçerlidir.
 
 Kurallar toplanır; birden fazla kuralın adını verdiği bir uzantı hariç: bu durumda **en belirgin** kural karar verir (kanal, sonra kategori, sonra sunucu). Örneğin bir kanalda izin verilen bir `.exe`, sunucunun kara listesine rağmen geçer. Hiçbir kuralın adını vermediği bir uzantı tüm kurallardan geçer.
 
@@ -164,6 +164,10 @@ Görsel veya video gibi görünmek için yeniden adlandırılmış bir dosya (`.
 Reddedilen her dosya mesajıyla birlikte silinir. “**Silinen mesajların yaptırımı**” içinde ayrıca yazarı için bir yaptırım ya da “**Yalnızca mesaj silinir**” seçin. Yaptırım, üye başına dakikada en fazla bir kez uygulanır.
 
 Silinen her mesaj; ilgili dosya, kanal ve uzantıyla birlikte [moderasyon loglarınıza](./moderation.mdx#logs) yazılır. Yaptırımlar “Reddedilen uzantıda dosya” gerekçesiyle [yaptırım geçmişinde](./sanctions.mdx) görünür.
+
+### İstisnalar {#files-ignored}
+
+Ekranın altında, dosyaları her zaman geçen rolleri ve üyeleri seçmek için “**İstisnalar**” yanındaki “**Düzenle**”ye tıklayın, her seçici için en fazla 25. Bir kanal için bunun yerine ona [kendi kuralını](#files-channels) verin.
 
 ## Sık sorulan sorular {#faq}
 

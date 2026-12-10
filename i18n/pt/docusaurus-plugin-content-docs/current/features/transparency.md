@@ -91,6 +91,8 @@ O modlog público publica **cada ação de moderação** em um canal visível pa
 
 Quando a ação é automática e a exibição do moderador está ativada, o modlog indica “RaidProtect” no lugar do nome do moderador.
 
+As mensagens do modlog não notificam ninguém: nem o membro punido nem o moderador recebem menção.
+
 ## 📜 O comando `/transparency` {#command}
 
 Use o comando: ```/transparency```

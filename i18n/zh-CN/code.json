@@ -7988,13 +7988,10 @@
     "message": "仅接受 {extensions}"
   },
   "mockup.v2.files.channels.editPh": {
-    "message": "修改频道"
+    "message": "添加、编辑或移除频道"
   },
   "mockup.v2.files.add.button": {
     "message": "添加频道"
-  },
-  "mockup.v2.files.remove.button": {
-    "message": "移除"
   },
   "mockup.v2.files.sanction.field": {
     "message": "被删除消息的处罚"
@@ -8570,5 +8567,17 @@
   },
   "mockup.v2.hierarchy.open": {
     "message": "检查"
+  },
+  "mockup.v2.files.add.optionDescription": {
+    "message": "设置某个频道或类别的文件规则"
+  },
+  "mockup.v2.servers.ignored.name": {
+    "message": "例外"
+  },
+  "mockup.v2.files.ignored.summary": {
+    "message": "{roles} 个身份组，{users} 名成员"
+  },
+  "mockup.v2.files.ignored.short": {
+    "message": "此规则放行的身份组和成员。"
   }
 }

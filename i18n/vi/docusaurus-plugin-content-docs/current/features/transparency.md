@@ -91,6 +91,8 @@ Modlog công khai đăng **mọi hành động kiểm duyệt** trong một kên
 
 Khi hành động là tự động và việc hiển thị người kiểm duyệt được bật, modlog ghi “RaidProtect” thay cho tên người kiểm duyệt.
 
+Tin nhắn của modlog không thông báo cho ai: cả thành viên bị xử phạt lẫn người kiểm duyệt đều không bị nhắc đến (mention).
+
 ## 📜 Lệnh `/transparency` {#command}
 
 Dùng lệnh: ```/transparency```

@@ -76,7 +76,8 @@ Alle RaidProtect-Befehle, gruppiert nach Kategorie. Klicken Sie auf den Namen ei
 | [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id) [public]` | Zeigt die Details einer Sanktion an. |
 | [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | Ändert den Grund oder die Dauer einer bestehenden Sanktion. |
 | [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | Entfernt eine Sanktion aus dem Verlauf. |
-| [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason]` | Leert das Sanktionsregister eines Mitglieds oder des gesamten Servers (nur der Eigentümer). Laufende Sanktionen bleiben erhalten. |
+| [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason] [type] [@moderator] [moderator_type] [status]` | Leert das Sanktionsregister eines Mitglieds oder des gesamten Servers (nur der Eigentümer), auf Wunsch gefiltert. Laufende Sanktionen bleiben erhalten. |
+| [`/sanctions stats`](./features/sanctions.mdx#stats) | `/sanctions stats [period] [@moderator] [public]` | Sanktionsstatistiken des Servers über 7 Tage bis 12 Monate: Diagramm, Typen, am stärksten beteiligte Moderatoren und Mitglieder. |
 | [`/meine-sanktionen`](./features/utilities.mdx#my-sanctions) | `/meine-sanktionen` | Ermöglicht es einem Mitglied, seine eigenen Sanktionen einzusehen. |
 | [`/alt`](./features/alt-accounts.md) | `/alt [@mitglied] [@anderes]` | Verknüpft die Konten ein und derselben Person, damit sie ihre Sanktionen teilen (Identity Update, in der Experimentierphase, als Beta verfügbar). |
 

@@ -36,7 +36,7 @@ Use the command: ```/sanctions search [user] [moderator] [type] [reason] [date] 
 - `[user]`: Search for all sanctions of a specific user. If this account is part of a group of [alt accounts](./alt-accounts.md), the sanctions of the linked accounts also appear.
 - `[moderator]`: Search for all sanctions applied by a specific moderator.
 - `[type]`: Filter by sanction type (Ban, Unban, Kick, Jail, Unjail, Quarantine, Timeout, Untimeout, Mute, Unmute, Warn).
-- `[reason]`: Filter by reason (partial match).
+- `[reason]`: find a sanction by a word or a passage of its reason.
 - `[date]`: Filter by sanction date.
 - `[status]`: Filter by sanction status (Active, Expired, Canceled).
 - `[moderator_type]`: Filter by moderator type (Human actions, Automated actions, RaidProtect actions, Discord actions, Antispam, Expiration, Antiscam, HoneyPot, Discord Automod, Discord Expiration).
@@ -58,12 +58,21 @@ Replace `(id)` with the ID of the sanction you want to view. Add `[public]` to [
 
 ![Screenshot of sanction information](../assets/rp-sanctions-info.webp)
 
+### Convert a ban to jail {#ban-to-jail}
+
+Under the record of an ongoing ban (permanent, or temporary and not yet over), the "**Convert to jail**" button lifts the Discord ban so the member can come back, and puts them in [jail](#jail) as soon as they return, before the captcha and the welcome message.
+
+- A window sums up the change: confirm with "**Lift ban, jail on return**".
+- The sanction keeps its reason, moderator and start date. A temporary ban becomes a jail that ends on the same date, a permanent ban becomes a permanent jail.
+- The button only shows for members with the **Ban Members** and **Timeout Members** permissions, and for the server owner.
+- A [jail role](#jail) must be configured, placed below RaidProtect's role. RaidProtect needs the **Ban Members** and **Manage Roles** permissions.
+
 ## 📢 Share a reply with the team {#public}
 
-The replies of `/sanctions search`, `/sanctions info` and [`/modview`](./moderation.mdx#modview) are only visible to you. For the whole team to see the same message, post them in the channel:
+The replies of `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) and [`/modview`](./moderation.mdx#modview) are only visible to you. For the whole team to see the same message, post them in the channel:
 
 - with the command's `public` option: the reply shows directly in the channel;
-- or with the "**Make public**" button under the reply. On `/modview`, a confirmation window opens first, then your private copy is deleted.
+- or with the reply's "**Make public**" button. On `/modview`, a confirmation window opens first, then your private copy is deleted.
 
 The posted reply is complete, nothing is hidden. On a `/modview` view, the member's internal note, linked accounts and last deleted message become visible to the whole channel: post it in a staff-only channel.
 
@@ -72,6 +81,30 @@ On the posted message, only the person who ran the command can use the buttons.
 :::info
 RaidProtect needs the **Send Messages** permission in the channel (**Send Messages in Threads** in a thread). Without it, the reply stays private, with a warning that names the missing permission.
 :::
+
+## 📈 Sanction statistics {#stats}
+
+The `/sanctions stats` command sums up your server's sanctions over a period.
+
+Use the command: ```/sanctions stats [period] [moderator] [public]```
+
+- `[period]`: last 7, 14, 30 *(default)* or 90 days, or last 12 months. A selector under the statistics lets you switch.
+- `[moderator]`: only the sanctions issued by this moderator.
+- `[public]`: [post the statistics in the channel](#public).
+
+You will find:
+
+- the number of sanctions in the period, compared with the previous period;
+- a chart of sanctions over time, from 12-hour slots over 7 days to one bar per month over 12 months;
+- the breakdown by sanction type;
+- the share of automatic sanctions and of your team's sanctions;
+- the 5 most active moderators and the 5 most sanctioned members.
+
+| | Free | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Sanctions per period** | Up to 2,000 | Up to 100,000 |
+
+The last 7 days always remain available, whatever the number of sanctions: enough to follow a raid in progress. Beyond 100,000 sanctions, choose a shorter period.
 
 ## ✏️ Edit a sanction {#edit}
 
@@ -101,10 +134,11 @@ Replace `(id)` with the ID of the sanction to delete. The `[reason]` parameter l
 
 The `/sanctions clear` command deletes a member's sanction history in one go, or the whole server's.
 
-Use the command: ```/sanctions clear [user] [reason]```
+Use the command: ```/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]```
 
 - `[user]`: the member whose record you clear. Left empty, the **whole server's** record is cleared.
 - `[reason]`: the reason for the deletion, recorded in the logs.
+- `[type]`, `[moderator]`, `[moderator_type]` and `[status]`: only clear the matching sanctions, with the same filters as [`/sanctions search`](#search). The chosen filters are shown in the preview and in the log.
 
 Before anything is deleted, a preview gives the number of sanctions to be deleted, by type. Confirm with "**Delete**", or keep the record as it is.
 

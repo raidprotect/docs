@@ -91,6 +91,8 @@ import TransparencyMockup from '@site/src/components/DiscordMessage/mockups/tran
 
 当操作是自动执行且已启用显示管理人员时，管理日志会显示“RaidProtect”，而不是管理人员的名字。
 
+管理日志的消息不会通知任何人：被处罚成员和管理人员都不会被提及。
+
 ## 📜 `/transparency` 命令 {#command}
 
 使用命令：```/transparency```

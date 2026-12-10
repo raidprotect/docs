@@ -36,7 +36,7 @@ Kaydedilen tüm yaptırımlar şunları içerir: yaptırım uygulanan kullanıc�
 - `[user]`: belirli bir kullanıcının tüm yaptırımlarını arar. Bu hesap bir [çift hesap](./alt-accounts.md) grubunun parçasıysa bağlı hesapların yaptırımları da görünür.
 - `[moderator]`: belirli bir moderatörün uyguladığı tüm yaptırımları arar.
 - `[type]`: yaptırım türüne göre filtreler (Yasaklama, Yasak kaldırma, Atma, Hapsetme, Serbest bırakma, Karantina, Timeout, Timeout kaldırma, Susturma, Susturma kaldırma, Uyarı).
-- `[reason]`: sebebe göre filtreler (kısmi eşleşme).
+- `[reason]`: bir yaptırımı sebebindeki bir kelime veya ifadeyle bulur.
 - `[date]`: yaptırımın tarihine göre filtreler.
 - `[status]`: yaptırımın durumuna göre filtreler (Aktif, Süresi doldu, İptal edildi).
 - `[moderator_type]`: moderatör türüne göre filtreler (İnsan işlemleri, Otomatik işlemler, RaidProtect işlemleri, Discord işlemleri, Antispam, Süre dolumu, Antiscam, HoneyPot, Discord Automod, Discord Süre Dolumu).
@@ -58,12 +58,21 @@ Aramanızı daraltmak için birkaç ölçütü birleştirebilirsiniz. Örneğin 
 
 ![Bir yaptırımın bilgisinin ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
+### Bir yasağı jail'e dönüştürme {#ban-to-jail}
+
+Devam eden bir yasaklamanın (kalıcı ya da süresi henüz dolmamış geçici) kartının altındaki “**Jail'e dönüştür**” düğmesi, üyenin geri dönebilmesi için Discord yasağını kaldırır ve üyeyi döner dönmez, captcha ve karşılama mesajından önce [jail'e](#jail) alır.
+
+- Bir pencere değişikliği özetler: “**Yasağı kaldır, dönüşte jail**” ile onaylayın.
+- Yaptırım sebebini, moderatörünü ve başlangıç tarihini korur. Geçici bir yasak aynı tarihte sona eren bir jail'e, kalıcı bir yasak kalıcı bir jail'e dönüşür.
+- Düğme yalnızca **Üyeleri Yasakla** ve **Üyelere Zaman Aşımı Uygula** izinlerine sahip üyelere ve sunucu sahibine görünür.
+- RaidProtect rolünün altına yerleştirilmiş, yapılandırılmış bir [jail rolü](#jail) gerekir. RaidProtect'in **Üyeleri Yasakla** ve **Rolleri Yönet** izinlerine ihtiyacı vardır.
+
 ## 📢 Bir yanıtı ekiple paylaşma {#public}
 
-`/sanctions search`, `/sanctions info` ve [`/modview`](./moderation.mdx#modview) yanıtlarını yalnızca siz görürsünüz. Tüm ekibin aynı mesajı inceleyebilmesi için bunları kanalda yayınlayın:
+`/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) ve [`/modview`](./moderation.mdx#modview) yanıtlarını yalnızca siz görürsünüz. Tüm ekibin aynı mesajı inceleyebilmesi için bunları kanalda yayınlayın:
 
 - komutun `public` seçeneğiyle: yanıt doğrudan kanalda görüntülenir;
-- ya da yanıtın altındaki “**Herkese aç**” düğmesiyle. `/modview` için önce bir onay penceresi açılır, ardından size özel kopya silinir.
+- ya da yanıttaki “**Herkese aç**” düğmesiyle. `/modview` için önce bir onay penceresi açılır, ardından size özel kopya silinir.
 
 Yayınlanan yanıt eksiksizdir, hiçbir şey gizlenmez. Bir `/modview` görünümünde üyenin dahili notu, bağlı hesapları ve son silinen mesajı kanaldaki herkese görünür hâle gelir: görünümü ekibe ayrılmış bir kanalda yayınlayın.
 
@@ -72,6 +81,30 @@ Yayınlanan mesajdaki düğmeleri yalnızca komutu çalıştıran kişi kullanab
 :::info
 RaidProtect'in kanalda **Mesaj gönder** iznine (bir alt başlıkta **Alt başlıklarda mesaj gönder** iznine) ihtiyacı vardır. Bu izin olmadan yanıt size özel kalır ve eksik izni belirten bir uyarı gösterilir.
 :::
+
+## 📈 Yaptırım istatistikleri {#stats}
+
+`/sanctions stats` komutu, sunucunuzun bir dönemdeki yaptırımlarının özetini çıkarır.
+
+Şu komutu kullanın: ```/sanctions stats [period] [moderator] [public]```
+
+- `[period]`: son 7, 14, 30 *(varsayılan)* veya 90 gün ya da son 12 ay. İstatistiklerin altındaki bir seçiciyle dönemi değiştirebilirsiniz.
+- `[moderator]`: yalnızca bu moderatörün uyguladığı yaptırımlar.
+- `[public]`: [istatistikleri kanalda yayınlar](#public).
+
+İçinde şunları bulursunuz:
+
+- dönemdeki yaptırım sayısı, önceki dönemle karşılaştırmalı;
+- yaptırımların zaman içindeki grafiği, 7 günde 12 saatlik dilimlerden 12 ayda ayda bir çubuğa kadar;
+- yaptırım türüne göre dağılım;
+- otomatik yaptırımların ve ekibinizin yaptırımlarının payı;
+- en aktif 5 moderatör ve en çok yaptırım alan 5 üye.
+
+| | Ücretsiz | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Dönem başına yaptırım** | 2.000'e kadar | 100.000'e kadar |
+
+Yaptırım sayısı ne olursa olsun son 7 gün her zaman erişilebilir kalır: devam eden bir raidi takip etmek için yeterli. 100.000 yaptırımın üzerinde daha kısa bir dönem seçin.
 
 ## ✏️ Bir yaptırımı değiştirme {#edit}
 
@@ -101,10 +134,11 @@ Bir yaptırımı değiştirmek geçmişteki kaydı günceller ama Discord'da uyg
 
 `/sanctions clear` komutu, bir üyenin ya da tüm sunucunun yaptırım geçmişini tek seferde siler.
 
-Şu komutu kullanın: ```/sanctions clear [user] [reason]```
+Şu komutu kullanın: ```/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]```
 
 - `[user]`: sicilini temizlediğiniz üye. Boş bırakılırsa **tüm sunucunun** sicili temizlenir.
 - `[reason]`: silmenin sebebi, loglara kaydedilir.
+- `[type]`, `[moderator]`, `[moderator_type]` ve `[status]`: [`/sanctions search`](#search) ile aynı filtrelerle yalnızca eşleşen yaptırımları temizler. Seçilen filtreler önizlemede ve logda hatırlatılır.
 
 Herhangi bir silme işleminden önce bir önizleme, silinecek yaptırımların sayısını türe göre gösterir. “**Sil**” ile onaylayın ya da sicili olduğu gibi bırakın.
 

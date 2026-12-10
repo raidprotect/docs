@@ -76,7 +76,8 @@ All RaidProtect commands, grouped by category. Click a command name to access it
 | [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id) [public]` | Displays the details of a sanction. |
 | [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | Modifies the reason or duration of an existing sanction. |
 | [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | Removes a sanction from the history. |
-| [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason]` | Clears a member's record, or the whole server's (owner only). Sanctions still running are kept. |
+| [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason] [type] [@moderator] [moderator_type] [status]` | Clears a member's record, or the whole server's (owner only), optionally filtered. Sanctions still running are kept. |
+| [`/sanctions stats`](./features/sanctions.mdx#stats) | `/sanctions stats [period] [@moderator] [public]` | Server sanction statistics over 7 days to 12 months: chart, types, most involved moderators and members. |
 | [`/my-sanctions`](./features/utilities.mdx#my-sanctions) | `/my-sanctions` | Allows a member to view their own sanctions. |
 | [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | Links the accounts of a single person so they share their sanctions (Identity Update, in experimentation, available in beta). |
 

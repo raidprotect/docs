@@ -144,7 +144,7 @@ Một danh sách cho phép không có phần mở rộng nào sẽ không chấp
 
 ### Quy tắc theo kênh và theo danh mục {#files-channels}
 
-Nhấp vào “**Thêm một kênh**” để đặt một quy tắc cho một kênh, một luồng hoặc một danh mục. Quy tắc của một danh mục áp dụng cho tất cả các kênh của nó.
+Trong bộ chọn “**Thêm, sửa hoặc gỡ kênh**”, chọn “**Thêm kênh**” để đặt một quy tắc cho một kênh, một luồng hoặc một danh mục, hoặc chọn một kênh đã được thiết lập để đổi quy tắc của nó. Để gỡ một quy tắc, hãy chọn chế độ “**Xóa**”. Quy tắc của một danh mục áp dụng cho tất cả các kênh của nó.
 
 Các quy tắc cộng dồn với nhau, trừ khi một phần mở rộng được nhiều quy tắc nêu tên: khi đó quy tắc **cụ thể nhất** quyết định (kênh, rồi danh mục, rồi máy chủ). Ví dụ, một tệp `.exe` được cho phép trong một kênh sẽ được qua dù máy chủ có danh sách chặn. Một phần mở rộng không được quy tắc nào nêu tên thì được qua mọi quy tắc.
 
@@ -164,6 +164,10 @@ Một tệp bị đổi tên để giả làm hình ảnh hoặc video (một t�
 Mỗi tệp bị từ chối đều bị xóa cùng tin nhắn của nó. Trong “**Hình phạt cho tin nhắn bị xóa**”, hãy chọn thêm một hình phạt cho tác giả, hoặc “**Chỉ xóa tin nhắn**”. Hình phạt được áp dụng tối đa một lần mỗi phút cho mỗi thành viên.
 
 Mỗi tin nhắn bị xóa đều được ghi trong [nhật ký kiểm duyệt](./moderation.mdx#logs) của bạn, kèm tệp, kênh và phần mở rộng liên quan. Các hình phạt xuất hiện trong [lịch sử hình phạt](./sanctions.mdx) với lý do “Tệp có phần mở rộng bị từ chối”.
+
+### Ngoại lệ {#files-ignored}
+
+Ở cuối màn hình, nhấp vào “**Chỉnh sửa**” bên cạnh “**Ngoại lệ**” để chọn các vai trò và thành viên có tệp luôn được qua, tối đa 25 cho mỗi bộ chọn. Với một kênh, hãy đặt cho nó [quy tắc riêng](#files-channels).
 
 ## Câu hỏi thường gặp {#faq}
 

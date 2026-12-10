@@ -8,8 +8,16 @@ Découvrez la liste détaillée des modifications qui ont été apportées à Ra
 
 ## 3.7.X Calendrier de l'Avent (décembre 2026) {#3-7-0}
 
-Depuis le 1er décembre, nous sortons une nouveauté par jour : c'est le calendrier de l'Avent de RaidProtect. Elles sont réunies ici jour par jour, des versions 3.7.0 à 3.7.10, jusqu'à la prochaine grande mise à jour.
+Depuis le 1er décembre, nous sortons une nouveauté par jour : c'est le calendrier de l'Avent de RaidProtect. Elles sont réunies ici jour par jour, des versions 3.7.0 à 3.7.11, jusqu'à la prochaine grande mise à jour.
 
+- **Jour 10 (10/12), sanctions** :
+  - Nouvelle commande [`/sanctions stats`](./features/sanctions.mdx#stats) : les sanctions du serveur sur 7 jours à 12 mois, avec un graphique, la répartition par type, les modérateurs les plus actifs et les membres les plus sanctionnés. Gratuit jusqu'à 2 000 sanctions par période, jusqu'à 100 000 avec le **Premium** ; les 7 derniers jours restent toujours accessibles.
+  - Nouvelle option `raison` sur [`/sanctions search`](./features/sanctions.mdx#search) : retrouvez une sanction par un mot de sa raison.
+  - Bouton “**Transformer en jail**” sur un ban en cours : le ban est levé, et le membre est [mis au jail à son retour](./features/sanctions.mdx#ban-to-jail). <SuggestionLink id="606" />
+  - [`/sanctions clear`](./features/sanctions.mdx#clear) accepte les filtres de `/sanctions search` : type, modérateur, type de modérateur et statut. <SuggestionLink id="612" />
+  - Le [modlog public](./features/transparency.md#modlog) ne notifie plus le membre sanctionné ni le modérateur.
+  - [Automod](./features/automod.md#files-ignored), filtre Extensions de fichiers : exceptions par rôle et par membre. Les règles par salon s'ajoutent, se modifient et se retirent depuis un seul sélecteur.
+  - Correction : une [liste d'images personnalisée](./features/scam-images.md#delete-list) se supprime de nouveau.
 - **Jour 9 (09/12), modération** :
   - Nouvelle option `public` sur `/sanctions info`, `/sanctions search` et `/modview`, et bouton “**Rendre public**” sous leurs réponses : la réponse [s'affiche dans le salon](./features/sanctions.mdx#public) pour que toute l'équipe puisse consulter le message. <SuggestionLink id="551" />
   - Nouvelle commande [`/sanctions clear`](./features/sanctions.mdx#clear) : videz le casier d'un membre, ou celui du serveur entier (propriétaire seulement). Les sanctions encore en cours (bans, jails, mutes…) sont conservées. <SuggestionLink id="548" />

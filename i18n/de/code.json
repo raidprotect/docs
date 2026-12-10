@@ -7988,13 +7988,10 @@
     "message": "akzeptiert nur {extensions}"
   },
   "mockup.v2.files.channels.editPh": {
-    "message": "Einen Kanal bearbeiten"
+    "message": "Kanal hinzufügen, bearbeiten oder entfernen"
   },
   "mockup.v2.files.add.button": {
     "message": "Kanal hinzufügen"
-  },
-  "mockup.v2.files.remove.button": {
-    "message": "Entfernen"
   },
   "mockup.v2.files.sanction.field": {
     "message": "Sanktion für gelöschte Nachrichten"
@@ -8570,5 +8567,17 @@
   },
   "mockup.v2.hierarchy.open": {
     "message": "Prüfen"
+  },
+  "mockup.v2.files.add.optionDescription": {
+    "message": "Dateien eines Kanals oder einer Kategorie festlegen"
+  },
+  "mockup.v2.servers.ignored.name": {
+    "message": "Ausnahmen"
+  },
+  "mockup.v2.files.ignored.summary": {
+    "message": "{roles} Rolle(n), {users} Mitglied(er)"
+  },
+  "mockup.v2.files.ignored.short": {
+    "message": "Rollen und Mitglieder, die diese Regel durchlässt."
   }
 }

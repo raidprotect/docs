@@ -36,7 +36,7 @@ Verwenden Sie den Befehl: ```/sanctions search [@user] [@moderator] [type] [reas
 - `[@user]`: Alle Sanktionen eines bestimmten Benutzers suchen. Gehört dieses Konto zu einer Gruppe von [Zweitkonten](./alt-accounts.md), erscheinen auch die Sanktionen der verknüpften Konten.
 - `[@moderator]`: Alle Sanktionen suchen, die von einem bestimmten Moderator verhängt wurden.
 - `[type]`: Nach Sanktionstyp filtern (Bann, Entbannung, Kick, Jail, Freilassung, Quarantäne, Timeout, Untimeout, Mute, Unmute, Verwarnung).
-- `[reason]`: Nach Grund filtern (Teilübereinstimmung).
+- `[reason]`: Eine Sanktion über ein Wort oder eine Passage ihres Grundes finden.
 - `[date]`: Nach Datum der Sanktion filtern.
 - `[status]`: Nach Sanktionsstatus filtern (Aktiv, Abgelaufen, Abgebrochen).
 - `[moderator_type]`: Nach Moderator-Typ filtern (Menschliche Aktionen, Automatisierte Aktionen, Aktionen von RaidProtect, Aktionen von Discord, Antispam, Ablauf, Antiscam, HoneyPot, Discord Automod, Discord-Ablauf).
@@ -58,12 +58,21 @@ Ersetzen Sie `(id)` durch die Kennung der Sanktion, die Sie einsehen möchten. F
 
 ![Screenshot der Informationen zu einer Sanktion](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
+### Einen Bann in ein Jail umwandeln {#ban-to-jail}
+
+Unter dem Eintrag eines laufenden Banns (dauerhaft oder befristet und noch nicht abgelaufen) hebt die Schaltfläche „**In Jail umwandeln**“ den Discord-Bann auf, damit das Mitglied zurückkehren kann, und setzt es bei seiner Rückkehr sofort ins [Jail](#jail), noch vor Captcha und Willkommensnachricht.
+
+- Ein Fenster fasst die Änderung zusammen: Bestätigen Sie mit „**Ban aufheben, Jail bei Rückkehr**“.
+- Die Sanktion behält ihren Grund, ihren Moderator und ihr Startdatum. Ein befristeter Bann wird zu einem Jail, das am selben Datum endet, ein dauerhafter Bann zu einem dauerhaften Jail.
+- Die Schaltfläche erscheint nur für Mitglieder mit den Berechtigungen **Mitglieder bannen** und **Mitglieder durch Timeout sperren** sowie für den Eigentümer des Servers.
+- Es muss eine [Jail-Rolle](#jail) konfiguriert sein, die unter der Rolle von RaidProtect liegt. RaidProtect benötigt die Berechtigungen **Mitglieder bannen** und **Rollen verwalten**.
+
 ## 📢 Eine Antwort mit dem Team teilen {#public}
 
-Die Antworten von `/sanctions search`, `/sanctions info` und [`/modview`](./moderation.mdx#modview) sind nur für Sie sichtbar. Damit das ganze Team dieselbe Nachricht einsehen kann, veröffentlichen Sie sie im Kanal:
+Die Antworten von `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) und [`/modview`](./moderation.mdx#modview) sind nur für Sie sichtbar. Damit das ganze Team dieselbe Nachricht einsehen kann, veröffentlichen Sie sie im Kanal:
 
 - mit der Option `public` des Befehls: Die Antwort erscheint direkt im Kanal;
-- oder mit der Schaltfläche „**Veröffentlichen**“ unter der Antwort. Bei `/modview` öffnet sich zuerst ein Bestätigungsfenster, dann wird Ihre private Kopie gelöscht.
+- oder mit der Schaltfläche „**Veröffentlichen**“ der Antwort. Bei `/modview` öffnet sich zuerst ein Bestätigungsfenster, dann wird Ihre private Kopie gelöscht.
 
 Die veröffentlichte Antwort ist vollständig, nichts wird ausgeblendet. Bei einer `/modview`-Ansicht werden die interne Notiz, die verknüpften Konten und die zuletzt gelöschte Nachricht des Mitglieds für den ganzen Kanal sichtbar: Veröffentlichen Sie sie in einem Kanal, der dem Team vorbehalten ist.
 
@@ -72,6 +81,30 @@ In der veröffentlichten Nachricht kann nur die Person, die den Befehl ausgefüh
 :::info
 RaidProtect benötigt die Berechtigung **Nachrichten senden** im Kanal (**Nachrichten in Threads senden** in einem Thread). Ohne sie bleibt die Antwort privat, mit einem Hinweis, der die fehlende Berechtigung nennt.
 :::
+
+## 📈 Sanktionsstatistiken {#stats}
+
+Der Befehl `/sanctions stats` zieht Bilanz über die Sanktionen Ihres Servers in einem Zeitraum.
+
+Verwenden Sie den Befehl: ```/sanctions stats [period] [@moderator] [public]```
+
+- `[period]`: die letzten 7, 14, 30 *(Standard)* oder 90 Tage oder die letzten 12 Monate. Über ein Menü unter den Statistiken können Sie den Zeitraum wechseln.
+- `[@moderator]`: nur die Sanktionen dieses Moderators.
+- `[public]`: [die Statistiken im Kanal veröffentlichen](#public).
+
+Sie finden dort:
+
+- die Anzahl der Sanktionen im Zeitraum, verglichen mit dem vorherigen Zeitraum;
+- ein Diagramm der Sanktionen im Zeitverlauf, von 12-Stunden-Abschnitten über 7 Tage bis zu einem Balken pro Monat über 12 Monate;
+- die Aufteilung nach Sanktionstyp;
+- den Anteil der automatischen Sanktionen und der Sanktionen Ihres Teams;
+- die 5 aktivsten Moderatoren und die 5 am häufigsten sanktionierten Mitglieder.
+
+| | Kostenlos | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Sanktionen pro Zeitraum** | Bis zu 2.000 | Bis zu 100.000 |
+
+Die letzten 7 Tage bleiben immer verfügbar, unabhängig von der Anzahl der Sanktionen: So können Sie einen laufenden Raid verfolgen. Bei mehr als 100.000 Sanktionen wählen Sie einen kürzeren Zeitraum.
 
 ## ✏️ Eine Sanktion bearbeiten {#edit}
 
@@ -101,10 +134,11 @@ Ersetzen Sie `(id)` durch die Kennung der zu löschenden Sanktion. Mit dem Param
 
 Der Befehl `/sanctions clear` löscht auf einen Schlag den Sanktionsverlauf eines Mitglieds oder den des gesamten Servers.
 
-Verwenden Sie den Befehl: ```/sanctions clear [@user] [reason]```
+Verwenden Sie den Befehl: ```/sanctions clear [@user] [reason] [type] [@moderator] [moderator_type] [status]```
 
 - `[@user]`: das Mitglied, dessen Register Sie leeren. Bleibt die Option leer, wird das Register des **gesamten Servers** geleert.
 - `[reason]`: der Grund für das Löschen, der in den Logs festgehalten wird.
+- `[type]`, `[@moderator]`, `[moderator_type]` und `[status]`: nur die passenden Sanktionen löschen, mit denselben Filtern wie bei [`/sanctions search`](#search). Die gewählten Filter werden in der Vorschau und im Log angezeigt.
 
 Vor jedem Löschen zeigt eine Vorschau die Anzahl der zu löschenden Sanktionen pro Typ. Bestätigen Sie mit „**Löschen**“ oder lassen Sie das Register unverändert.
 
