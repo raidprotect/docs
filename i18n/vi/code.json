@@ -7988,13 +7988,10 @@
     "message": "chỉ nhận {extensions}"
   },
   "mockup.v2.files.channels.editPh": {
-    "message": "Sửa một kênh"
+    "message": "Thêm, sửa hoặc gỡ kênh"
   },
   "mockup.v2.files.add.button": {
     "message": "Thêm kênh"
-  },
-  "mockup.v2.files.remove.button": {
-    "message": "Gỡ"
   },
   "mockup.v2.files.sanction.field": {
     "message": "Hình phạt cho tin nhắn bị xóa"
@@ -8570,5 +8567,17 @@
   },
   "mockup.v2.hierarchy.open": {
     "message": "Kiểm tra"
+  },
+  "mockup.v2.files.add.optionDescription": {
+    "message": "Thiết lập tệp của một kênh hoặc danh mục"
+  },
+  "mockup.v2.servers.ignored.name": {
+    "message": "Ngoại lệ"
+  },
+  "mockup.v2.files.ignored.summary": {
+    "message": "{roles} vai trò, {users} thành viên"
+  },
+  "mockup.v2.files.ignored.short": {
+    "message": "Các vai trò và thành viên được quy tắc này cho qua."
   }
 }

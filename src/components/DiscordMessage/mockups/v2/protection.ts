@@ -402,13 +402,10 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
             `${FILE_GROUPS[1][0]}, ${FILE_GROUPS[2][0]}`
           )}`
         ),
-        select(t("files.channels.editPh", "Modifier un salon"), [
+        select(t("files.channels.editPh", "Ajouter, modifier ou retirer un salon"), [
           { label: CH("médias"), description: `${FILE_GROUPS[1][0]}, ${FILE_GROUPS[2][0]}`, emoji: "iconSuccess" },
+          { label: t("files.add.button", "Ajouter un salon"), description: t("files.add.optionDescription", "Régler les fichiers d'un salon ou d'une catégorie"), emoji: "iconPremium" },
         ]),
-        row(
-          btn({ label: t("files.add.button", "Ajouter un salon"), style: 1, emoji: "iconPremium", id: "modal:filesChannel" }),
-          btn({ label: t("files.remove.button", "Retirer"), style: 2, emoji: "iconTrash", id: "modal:filesRemove" })
-        ),
         sep(),
         heading(
           "iconSanctions",
@@ -419,6 +416,14 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
           { label: t("files.sanction.none", "Message supprimé seulement"), emoji: "iconTrash", default: true },
           ...SANCTIONS.map(([label, emoji]) => ({ label: sanctionLabel(label), emoji })),
         ]),
+        sep(),
+        setting(
+          "iconChannelText",
+          t("servers.ignored.name", "Exceptions"),
+          t("files.ignored.summary", "{roles} rôle(s), {users} membre(s)").replace("{roles}", "0").replace("{users}", "0"),
+          edit(),
+          t("files.ignored.short", "Rôles et membres que cette règle laisse passer.")
+        ),
       ],
     });
 

@@ -8120,13 +8120,10 @@
     "message": "only accepts {extensions}"
   },
   "mockup.v2.files.channels.editPh": {
-    "message": "Edit a channel"
+    "message": "Add, edit or remove a channel"
   },
   "mockup.v2.files.add.button": {
     "message": "Add a channel"
-  },
-  "mockup.v2.files.remove.button": {
-    "message": "Remove"
   },
   "mockup.v2.files.sanction.field": {
     "message": "Sanction for deleted messages"
@@ -8570,5 +8567,17 @@
   },
   "mockup.v2.hierarchy.open": {
     "message": "Check"
+  },
+  "mockup.v2.files.add.optionDescription": {
+    "message": "Set the files of a channel or category"
+  },
+  "mockup.v2.servers.ignored.name": {
+    "message": "Exceptions"
+  },
+  "mockup.v2.files.ignored.summary": {
+    "message": "{roles} role(s), {users} member(s)"
+  },
+  "mockup.v2.files.ignored.short": {
+    "message": "Roles and members this rule lets through."
   }
 }
