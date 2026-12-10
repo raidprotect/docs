@@ -104,6 +104,15 @@ const locale: AdventLocale = {
         'Jail 中のメンバーの[ニックネームの前に 🔒](/docs/features/sanctions#jail-nickname)。',
       ],
     },
+    10: {
+      emoji: '1528407100105949284',
+      title: "数字で見る処罰",
+      items: [
+        "[`/sanctions stats`](/docs/beta/features/sanctions#stats)：7 日間から 12 か月までのサーバーの処罰をグラフで表示します。",
+        "**Jail に変更**ボタンで [BAN を解除](/docs/beta/features/sanctions#ban-to-jail)し、メンバーの復帰時に Jail に入れます。",
+        "`/sanctions search` は理由で処罰を探せるようになり、[`/sanctions clear`](/docs/beta/features/sanctions#clear) はフィルターに対応しました。",
+      ],
+    },
   },
 };
 

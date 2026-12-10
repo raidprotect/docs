@@ -104,6 +104,15 @@ const locale: AdventLocale = {
         '被監禁成員的[暱稱前會加上 🔒](/docs/features/sanctions#jail-nickname)。',
       ],
     },
+    10: {
+      emoji: '1528407100105949284',
+      title: "處罰數據一覽",
+      items: [
+        "[`/sanctions stats`](/docs/beta/features/sanctions#stats)：以圖表查看伺服器在 7 天至 12 個月內的處罰。",
+        "**轉為監禁** 按鈕會[解除停權](/docs/beta/features/sanctions#ban-to-jail)，並在成員回來時將其監禁。",
+        "`/sanctions search` 可依原因找到處罰，[`/sanctions clear`](/docs/beta/features/sanctions#clear) 支援篩選條件。",
+      ],
+    },
   },
 };
 
