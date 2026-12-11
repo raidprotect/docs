@@ -47,6 +47,7 @@ Todos os comandos do RaidProtect, agrupados por categoria. Clique no nome de um 
 | [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--delete-invites] [--silent] [reason]` | Prende um membro através do cargo Jail. |
 | [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]` | Prende um membro por uma duração definida. |
 | [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@member) [--silent] [reason]` | Tira um membro do jail. |
+| [`/reverify`](./features/captcha.md#reverify) | `/reverify (@member) [reason]` | Reenvia um membro ao captcha: ele recupera seus cargos após a verificação. |
 | [`/warn`](./features/moderation.mdx#warn) | `/warn (@member) [--silent] [reason]` | Adverte formalmente um membro por DM. |
 
 ### Ferramentas de moderação
@@ -144,7 +145,7 @@ Todos os comandos do RaidProtect, agrupados por categoria. Clique no nome de um 
 
 Algumas ações se abrem com um clique direito, no menu **Aplicativos**:
 
-- Em um membro: **Abrir Modview** ([visualização de moderação](./features/moderation.mdx#modview)), **Sancionar** ([sanção em uma janela](./features/moderation.mdx#context-menu)), **Sanções do Discord** ([sanções do Discord](./features/utilities.mdx#discord-sanctions)) e **Denunciar Usuário** ([denúncia](./features/reports.md)).
+- Em um membro: **Abrir Modview** ([visualização de moderação](./features/moderation.mdx#modview)), **Sancionar** ([sanção em uma janela](./features/moderation.mdx#context-menu)), **Sanções do Discord** ([sanções do Discord](./features/utilities.mdx#discord-sanctions)), **Enviar ao captcha** ([reenvio ao captcha](./features/captcha.md#reverify)) e **Denunciar Usuário** ([denúncia](./features/reports.md)).
 - Em uma mensagem: **Denunciar Mensagem** ([denúncia](./features/reports.md)).
 
 ---

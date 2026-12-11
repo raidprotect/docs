@@ -8,8 +8,14 @@ Khám phá danh sách chi tiết các thay đổi đã được thực hiện tr
 
 ## 3.7.X Lịch Mùa Vọng (tháng 12 năm 2026) {#3-7-0}
 
-Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày: đó là lịch Mùa Vọng của RaidProtect. Các tính năng được tập hợp ở đây theo từng ngày, từ phiên bản 3.7.0 đến 3.7.11, cho đến bản cập nhật lớn tiếp theo.
+Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày: đó là lịch Mùa Vọng của RaidProtect. Các tính năng được tập hợp ở đây theo từng ngày, từ phiên bản 3.7.0 đến 3.7.12, cho đến bản cập nhật lớn tiếp theo.
 
+- **Ngày 11 (11/12), captcha và chào mừng**:
+  - Lệnh mới [`/reverify`](./features/captcha.md#reverify), và nhấp chuột phải **Gửi tới captcha** vào một thành viên: họ mất các vai trò, làm lại captcha và nhận lại chúng sau khi xác minh. Có trên mọi máy chủ.
+  - [Nhắc người chưa xác minh](./features/captcha.md#reminder) (**Premium**): vào các ngày bạn chọn, RaidProtect nhắc đến vai trò **@Chưa xác minh** trong kênh captcha rồi xóa tin nhắn, để thông báo cho những người chưa giải captcha.
+  - [Thời gian chờ trước khi đuổi](./features/captcha.md#timeout) của captcha: tối đa 1 giờ, 24 giờ với **Premium**. Quá 15 phút, màn hình yêu cầu bật Đóng tin nhắn riêng.
+  - Tin nhắn chào mừng: [tùy chọn](./features/onboarding.md#welcome-mention) mới “**Xóa lời chào nếu thành viên rời đi sớm**”, nếu thành viên rời máy chủ trong vòng 30 phút (24 giờ với **Premium**).
+  - Biến mới [`{server.human_count}`](./features/onboarding.md#welcome-text), số thành viên không tính bot. Thẻ chào mừng không còn tính bot vào số thứ tự thành viên. <SuggestionLink id="610" />
 - **Ngày 10 (10/12), hình phạt**:
   - Lệnh mới [`/sanctions stats`](./features/sanctions.mdx#stats): các hình phạt của máy chủ trong 7 ngày đến 12 tháng, với biểu đồ, phân bố theo loại, những người kiểm duyệt hoạt động nhiều nhất và những thành viên bị phạt nhiều nhất. Miễn phí đến 2 000 hình phạt mỗi khoảng thời gian, đến 100 000 với **Premium**; 7 ngày gần nhất luôn xem được.
   - Tùy chọn mới `reason` cho [`/sanctions search`](./features/sanctions.mdx#search): tìm một hình phạt theo một từ trong lý do của nó.

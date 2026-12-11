@@ -188,12 +188,26 @@ Captcha'nın baskınlar dışında sessiz kalması için, onu devre dışı bır
 Herkese açık bir topluluk sunucusu için **Sürekli** tetiklemeyi, 3 denemeyi ve 30 saniyeyi “**Denemeler tükendi: 10 dk engelle**” ile koruyun: yanılan gerçek bir üye hızla yeniden dener, bir betik ise zaman kaybeder. Çoğunlukla davetle girilen daha kapalı bir sunucu için **Otomatik** tetiklemeyi tercih edin: captcha, [Otomatik RaidMode](./raid-mode.md#action) ayarına göre yalnızca bir baskın veya yüksek bir DISCON uyarısı sırasında uygulanır.
 :::
 
+### Doğrulanmamışlara hatırlatma <span className="badge-premium">Premium</span> {#reminder}
+
+Captcha'yı çözmemiş bir üye bunu çoğu zaman unutur. [Premium](/tr/premium) ile RaidProtect ona hatırlatır: seçtiğiniz günlerde captcha kanalında **@Doğrulanmamış** rolünü etiketler, ardından mesajı bir ila iki saniye sonra siler. Captcha'yı çözmemiş her üye, onu captcha'ya geri çağıran bir bildirim alır; kanalda hiçbir iz kalmaz.
+
+Bir pencerede ayarlamak için “**Zorluk**”un yanındaki “**Hatırlatma**”ya tıklayın:
+
+| Ayar | Değerler |
+|---|---|
+| “**Sıklık**” | “**Her gün**” veya 2 ila 7 günde bir |
+| “**Zaman aralığı, sunucunun saat diliminde**” | 3 saatlik bir aralık, “**0 - 3 saatleri arası**”ndan “**21 - 0 saatleri arası**”na kadar |
+| “**Şu günler hariç**” | hatırlatmanın gönderilmediği haftanın günleri, örneğin hafta sonu |
+
+Gönderim saati her gün aralığın içinde, [sunucunun saat dilimine](./transparency.md#recap-schedule) göre değişir. **@Doğrulanmamış** rolüne sahip üye yoksa hiçbir şey gönderilmez. RaidProtect captcha kanalına yazamıyorsa “**Doğrulanmamışlara hatırlatma**” satırı bir uyarı gösterir ve eksik izinleri belirtir.
+
 ### Atmadan önceki süre {#timeout}
 
-“**Atılmadan önceki süre**” seçicisi “**Devre dışı**” (varsayılan), 5, 15 veya 30 dakika ya da 30 saniye ile 30 dakika arasında bir “**Özel değer**” sunar. Bu süre, üyenin katıldığı andan itibaren sayılır: zamanında doğrulanmazsa başarısızlık eyleminize tabi olur (atma, jail veya engelleme). Bu süre botun yeniden başlatılmasından etkilenmez.
+“**Atılmadan önceki süre**” seçicisi “**Devre dışı**” (varsayılan), 5, 15 veya 30 dakika, 1 saat ya da 30 saniye ile 1 saat arasında bir “**Özel değer**” sunar; [Premium](/tr/premium) ile 24 saate kadar. Bu süre, üyenin katıldığı andan itibaren sayılır: zamanında doğrulanmazsa başarısızlık eyleminize tabi olur (atma, jail veya engelleme). Bu süre botun yeniden başlatılmasından etkilenmez.
 
 :::warning
-Süre devre dışıyken doğrulanmamış hesaplar sunucuda kalır ve üyelerinize DM ile yazabilir. Bir süre koyun ya da [DM Kapatma](./dm-lock.mdx) ile DM'leri kapatın.
+Süre devre dışıyken doğrulanmamış hesaplar sunucuda kalır ve üyelerinize DM ile yazabilir. Bir süre koyun ya da [DM Kapatma](./dm-lock.mdx) ile DM'leri kapatın. 15 dakikanın üzerinde ekran ayrıca DM Kapatma'yı etkinleştirmenizi ister: bu sürenin tamamında doğrulanmamış hesaplar sunucuda kalır.
 :::
 
 :::tip Hangi süreyi seçmeli?
@@ -247,6 +261,17 @@ Otomatik rol artık captcha içinde ayarlanmaz: “**Katılımlar**” sekmesind
 :::tip Üye rolünü doğrulamadan sonra verin
 Kanallarınızı açan rolü otomatik rollere ekleyin: yalnızca captcha başarıyla geçildiğinde verilir, bu yüzden doğrulanmamış bir hesap, bu role ayrılmışlarsa kanallarınızı göremez.
 :::
+
+### Bir üyeyi captcha'ya geri göndermek {#reverify}
+
+Bir hesap katıldıktan sonra size şüpheli mi geldi, ya da captcha'yı etkinleştirmeden önce mi doğrulandı? Onu captcha'ya geri gönderin:
+
+- ```/reverify (üye) [sebep]``` komutuyla;
+- veya üyeye sağ tıklayarak: **Uygulamalar** → **Captcha'ya gönder**.
+
+Üye rollerini kaybeder, **@Doğrulanmamış** rolünü alır ve doğrulamayı yeni katılan biri gibi yeniden yapar. Başarırsa rolleri kendisine geri verilir. Başarısız olursa başarısızlık kuralınız (atma, jail veya engelleme) ve [atılmadan önceki süre](#timeout) uygulanır. Geri gönderme, sicilinde “**Captcha'ya geri gönderme**” yaptırımı olarak kaydedilir.
+
+**Üyelere Zaman Aşımı Uygula** izni gerekir; RaidProtect'in de **Rolleri Yönet** ve **Üyeleri At** izinlerine ihtiyacı vardır. Geri gönderme; sunucu sahibi, en yüksek rolü sizinkine eşit veya üstünde olan bir üye, zaten doğrulamada olan bir üye ve jail'deki bir üye için reddedilir: önce jail'ini kaldırın, aksi halde captcha'yı geçmek ona jail'in elinden aldığı erişimi geri verirdi.
 
 ### Captcha bypass'ı {#bypass}
 

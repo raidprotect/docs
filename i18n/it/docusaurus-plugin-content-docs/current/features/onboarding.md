@@ -13,7 +13,7 @@ Quando un utente si unisce al tuo server, la [modalità raid](./raid-mode.md#act
 
 ## 👋 Messaggio di benvenuto {#welcome-message}
 
-Il messaggio di benvenuto viene inviato nel canale che preferisci quando un membro viene ammesso sul server. Contiene una **scheda di benvenuto** generata per ogni membro (il suo avatar, “Benvenuto su” seguito dal nome del server, e il suo numero di membro), preceduta dal tuo testo se ne hai scritto uno.
+Il messaggio di benvenuto viene inviato nel canale che preferisci quando un membro viene ammesso sul server. Contiene una **scheda di benvenuto** generata per ogni membro (il suo avatar, “Benvenuto su” seguito dal nome del server, e il suo numero di membro, bot esclusi), preceduta dal tuo testo se ne hai scritto uno.
 
 <Settings start="welcome" />
 
@@ -55,6 +55,7 @@ Finché non hai mai impostato un testo, il messaggio usa quello predefinito, “
 | `{user.created}` | La data di creazione del suo account, in forma relativa (per esempio “3 anni fa”) |
 | `{server.name}` | Il nome del server |
 | `{server.member_count}` | Il numero di membri del server |
+| `{server.human_count}` | Il numero di membri del server, bot esclusi |
 | `{server.id}` | L'ID del server |
 
 :::tip
@@ -81,6 +82,7 @@ La riga “**Opzioni**” riassume le opzioni del messaggio. Clicca su “**Impo
 <SettingsModal name="welcomeOptions" />
 
 - “**Menziona il membro**”, spuntata per impostazione predefinita: la sua menzione lo notifica quando il suo messaggio di benvenuto viene pubblicato. Menziona solo chi arriva, mai @everyone né i ruoli.
+- “**Elimina il benvenuto se il membro se ne va presto**”, non spuntata per impostazione predefinita: se il membro lascia il server entro 30 minuti (24 ore con il [Premium](/it/premium)), il suo messaggio di benvenuto viene eliminato. Le partenze di gruppo, ad esempio dopo un raid, vengono trattate insieme.
 
 ### Pulsanti {#welcome-buttons}
 

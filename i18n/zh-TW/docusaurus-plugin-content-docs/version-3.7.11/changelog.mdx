@@ -8,8 +8,14 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 ## 3.7.X 降臨曆（2026 年 12 月） {#3-7-0}
 
-從 12 月 1 日起，我們每天推出一項新功能：這就是 RaidProtect 的降臨曆。這些新功能會按日彙整在這裡，從 3.7.0 到 3.7.11 版，直到下一次大型更新。
+從 12 月 1 日起，我們每天推出一項新功能：這就是 RaidProtect 的降臨曆。這些新功能會按日彙整在這裡，從 3.7.0 到 3.7.12 版，直到下一次大型更新。
 
+- **第 11 天（12/11），驗證碼與歡迎**：
+  - 新增 [`/reverify`](/zh-TW/docs/beta/features/captcha#reverify) 指令，以及對成員按右鍵的「**送往驗證碼**」：他會失去身分組，重新完成驗證碼，通過後身分組會歸還給他。所有伺服器皆可使用。
+  - [未驗證成員提醒](/zh-TW/docs/beta/features/captcha#reminder)（**Premium**）：在所選日子，RaidProtect 會在驗證碼頻道提及 **@未驗證** 角色，隨後刪除該訊息，通知尚未完成驗證的成員。
+  - 驗證碼的[踢出前的時間](/zh-TW/docs/beta/features/captcha#timeout)：最長 1 小時，**Premium** 最長 24 小時。超過 15 分鐘時，畫面會提示啟用私訊鎖定。
+  - 歡迎訊息：新增[選項](/zh-TW/docs/beta/features/onboarding#welcome-mention)「**成員很快離開時刪除歡迎訊息**」，適用於成員在 30 分鐘內（**Premium** 為 24 小時）離開伺服器的情況。
+  - 新增變數 [`{server.human_count}`](/zh-TW/docs/beta/features/onboarding#welcome-text)，即不含機器人的成員數。歡迎卡片的成員編號不再計入機器人。 <SuggestionLink id="610" />
 - **第 10 天（12/10），處罰**：
   - 新增 [`/sanctions stats`](./features/sanctions.mdx#stats) 指令：查看伺服器在 7 天至 12 個月內的處罰，包括圖表、依類型的分布、最活躍的管理員與被處罰最多的成員。每個期間最多 2,000 次處罰可免費查看，**Premium** 最多 100,000 次；最近 7 天始終可查看。
   - [`/sanctions search`](./features/sanctions.mdx#search) 新增 `reason` 選項：透過原因中的某個字詞找到處罰。

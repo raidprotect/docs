@@ -13,7 +13,7 @@ When a user joins your server, [raid mode](./raid-mode.md#action), the [minimum 
 
 ## 👋 Welcome message {#welcome-message}
 
-The welcome message is sent to the channel of your choice when a member is admitted to the server. It contains a **welcome card** generated for each member (their avatar, "Welcome to" followed by the server name, and their member number), preceded by your text if you wrote one.
+The welcome message is sent to the channel of your choice when a member is admitted to the server. It contains a **welcome card** generated for each member (their avatar, "Welcome to" followed by the server name, and their member number, bots not counted), preceded by your text if you wrote one.
 
 <Settings start="welcome" />
 
@@ -55,6 +55,7 @@ Until you have set a text, the message uses the default one, "Welcome `{user.men
 | `{user.created}` | Their account's creation date, in relative form (for example "3 years ago") |
 | `{server.name}` | The server's name |
 | `{server.member_count}` | The server's member count |
+| `{server.human_count}` | The server's member count, without bots |
 | `{server.id}` | The server's ID |
 
 :::tip
@@ -81,6 +82,7 @@ The "**Options**" row sums up the message's options. Click "**Configure**" to ch
 <SettingsModal name="welcomeOptions" />
 
 - "**Mention member**", checked by default: its mention notifies the newcomer when their welcome message is posted. It only mentions newcomers, never @everyone or roles.
+- "**Remove the welcome if the member leaves quickly**", unchecked by default: if the member leaves the server within 30 minutes (24 hours with [Premium](/en/premium)), their welcome message is deleted. Mass departures, for example after a raid, are handled together.
 
 ### Buttons {#welcome-buttons}
 

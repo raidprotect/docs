@@ -13,7 +13,7 @@ Quando um usuário entra no seu servidor, o [modo raid](./raid-mode.md#action), 
 
 ## 👋 Mensagem de boas-vindas {#welcome-message}
 
-A mensagem de boas-vindas é enviada no canal de sua escolha quando um membro é admitido no servidor. Ela contém um **cartão de boas-vindas** gerado para cada membro (seu avatar, “Boas-vindas a” seguido do nome do servidor, e seu número de membro), precedido do seu texto, se você tiver escrito um.
+A mensagem de boas-vindas é enviada no canal de sua escolha quando um membro é admitido no servidor. Ela contém um **cartão de boas-vindas** gerado para cada membro (seu avatar, “Boas-vindas a” seguido do nome do servidor, e seu número de membro, sem contar os bots), precedido do seu texto, se você tiver escrito um.
 
 <Settings start="welcome" />
 
@@ -55,6 +55,7 @@ Enquanto você nunca tiver definido um texto, a mensagem usa o padrão, “Bem-v
 | `{user.created}` | A data de criação da conta, em tempo relativo (por exemplo “há 3 anos”) |
 | `{server.name}` | O nome do servidor |
 | `{server.member_count}` | O número de membros do servidor |
+| `{server.human_count}` | O número de membros do servidor, sem os bots |
 | `{server.id}` | O ID do servidor |
 
 :::tip
@@ -81,6 +82,7 @@ A linha “**Opções**” resume as opções da mensagem. Clique em “**Ajusta
 <SettingsModal name="welcomeOptions" />
 
 - “**Mencionar membro**”, marcada por padrão: a menção notifica o novo membro quando a mensagem de boas-vindas dele é postada. Ela menciona apenas os recém-chegados, nunca @everyone nem os cargos.
+- “**Excluir a boas-vindas se o membro sair logo**”, desmarcada por padrão: se o membro sair do servidor em até 30 minutos (24 horas com o [Premium](/pt/premium)), a mensagem de boas-vindas dele é excluída. As saídas em grupo, por exemplo depois de um raid, são tratadas juntas.
 
 ### Botões {#welcome-buttons}
 

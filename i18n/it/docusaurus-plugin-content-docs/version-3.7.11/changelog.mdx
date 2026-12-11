@@ -8,8 +8,14 @@ Scopri l'elenco dettagliato delle modifiche apportate a RaidProtect.
 
 ## 3.7.X Calendario dell'Avvento (dicembre 2026) {#3-7-0}
 
-Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avvento di RaidProtect. Sono raccolte qui giorno per giorno, dalla versione 3.7.0 alla 3.7.11, fino al prossimo grande aggiornamento.
+Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avvento di RaidProtect. Sono raccolte qui giorno per giorno, dalla versione 3.7.0 alla 3.7.12, fino al prossimo grande aggiornamento.
 
+- **Giorno 11 (11/12), captcha e benvenuto**:
+  - Nuovo comando [`/reverify`](/docs/beta/features/captcha#reverify), e clic destro **Invia al captcha** su un membro: perde i suoi ruoli, rifà il captcha e li ritrova una volta verificato. Disponibile su tutti i server.
+  - [Promemoria ai non verificati](/docs/beta/features/captcha#reminder) (**Premium**): nei giorni scelti, RaidProtect menziona il ruolo **@Non verificato** nel canale del captcha poi elimina il messaggio, per notificare chi non lo ha risolto.
+  - [Tempo prima dell'espulsione](/docs/beta/features/captcha#timeout) del captcha: fino a 1 ora, 24 ore con il **Premium**. Oltre i 15 minuti, la schermata chiede di attivare la Chiusura dei MP.
+  - Messaggio di benvenuto: nuova [opzione](/docs/beta/features/onboarding#welcome-mention) “**Elimina il benvenuto se il membro se ne va presto**”, se il membro lascia il server entro 30 minuti (24 ore con il **Premium**).
+  - Nuova variabile [`{server.human_count}`](/docs/beta/features/onboarding#welcome-text), il numero di membri bot esclusi. La scheda di benvenuto non conta più i bot nel numero di membro. <SuggestionLink id="610" />
 - **Giorno 10 (10/12), sanzioni**:
   - Nuovo comando [`/sanctions stats`](./features/sanctions.mdx#stats): le sanzioni del server da 7 giorni a 12 mesi, con un grafico, la ripartizione per tipo, i moderatori più attivi e i membri più sanzionati. Gratuito fino a 2.000 sanzioni per periodo, fino a 100.000 con il **Premium**; gli ultimi 7 giorni restano sempre disponibili.
   - Nuova opzione `reason` su [`/sanctions search`](./features/sanctions.mdx#search): ritrova una sanzione da una parola del suo motivo.

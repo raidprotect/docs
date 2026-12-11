@@ -47,6 +47,7 @@ RaidProtect のすべてのコマンドを、カテゴリー別にまとめて�
 | [`/jail`](./features/moderation.mdx#jail) | `/jail (@user) [--delete-invites] [--silent] [reason]` | Jail ロールでメンバーを監禁します。 |
 | [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@user) (duration) [--delete-invites] [--silent] [reason]` | メンバーを、指定した期間だけ監禁します。 |
 | [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@user) [--silent] [reason]` | メンバーを Jail から解放します。 |
+| [`/reverify`](./features/captcha.md#reverify) | `/reverify (@user) [reason]` | メンバーをキャプチャに再送します。認証後にロールが戻ります。 |
 | [`/warn`](./features/moderation.mdx#warn) | `/warn (@user) [--silent] [reason]` | DM でメンバーに正式に警告します。 |
 
 ### モデレーションツール
@@ -144,7 +145,7 @@ RaidProtect のすべてのコマンドを、カテゴリー別にまとめて�
 
 一部の操作は、右クリックの**アプリ**メニューから開けます。
 
-- メンバーに対して：**Modview を開く**（[モデレーションビュー](./features/moderation.mdx#modview)）、**ユーザーを処罰**（[1 つのウィンドウでの処罰](./features/moderation.mdx#context-menu)）、**Discord の処罰**（[Discord の処罰](./features/utilities.mdx#discord-sanctions)）、**ユーザーを通報**（[通報](./features/reports.md)）。
+- メンバーに対して：**Modview を開く**（[モデレーションビュー](./features/moderation.mdx#modview)）、**ユーザーを処罰**（[1 つのウィンドウでの処罰](./features/moderation.mdx#context-menu)）、**Discord の処罰**（[Discord の処罰](./features/utilities.mdx#discord-sanctions)）、**キャプチャに送る**（[キャプチャへの再送](./features/captcha.md#reverify)）、**ユーザーを通報**（[通報](./features/reports.md)）。
 - メッセージに対して：**このメッセージを通報**（[通報](./features/reports.md)）。
 
 ---

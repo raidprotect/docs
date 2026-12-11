@@ -13,7 +13,7 @@ Bir kullanıcı sunucunuza katıldığında, kabul edilmeden önce [baskın modu
 
 ## 👋 Karşılama mesajı {#welcome-message}
 
-Karşılama mesajı, bir üye sunucuya kabul edildiğinde seçtiğiniz kanala gönderilir. Her üye için oluşturulan bir **karşılama kartı** içerir (avatarı, “Hoş geldiniz:” ve ardından sunucunun adı, ayrıca üye numarası); bir metin yazdıysanız kartın öncesinde o metin yer alır.
+Karşılama mesajı, bir üye sunucuya kabul edildiğinde seçtiğiniz kanala gönderilir. Her üye için oluşturulan bir **karşılama kartı** içerir (avatarı, “Hoş geldiniz:” ve ardından sunucunun adı, ayrıca botlar hariç üye numarası); bir metin yazdıysanız kartın öncesinde o metin yer alır.
 
 <Settings start="welcome" />
 
@@ -55,6 +55,7 @@ Metni hiç ayarlamadığınız sürece mesaj, sunucunun dilinde varsayılan metn
 | `{user.created}` | Hesabının oluşturulma tarihi, göreli olarak (örneğin “3 yıl önce”) |
 | `{server.name}` | Sunucunun adı |
 | `{server.member_count}` | Sunucunun üye sayısı |
+| `{server.human_count}` | Sunucunun üye sayısı, botlar hariç |
 | `{server.id}` | Sunucunun kimliği |
 
 :::tip
@@ -81,6 +82,7 @@ Premium olmadan özel bir renk kaydedilmez, ancak diğer seçimleriniz kaydedili
 <SettingsModal name="welcomeOptions" />
 
 - “**Üyeyi etiketle**”, varsayılan olarak işaretli: etiketleme, karşılama mesajı gönderildiğinde üyeye bildirim gönderir. Yalnızca gelenleri etiketler, asla @everyone'ı veya rolleri etiketlemez.
+- “**Üye çabuk ayrılırsa karşılamayı sil**”, varsayılan olarak işaretsiz: üye 30 dakika içinde (Premium ile 24 saat) sunucudan ayrılırsa karşılama mesajı silinir. Raid sonrası gibi toplu ayrılmalar birlikte işlenir.
 
 ### Düğmeler {#welcome-buttons}
 

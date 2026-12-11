@@ -188,12 +188,26 @@ Die Wahl „**Versuche aufgebraucht: Jail**“ steckt das Mitglied ins [Jail](./
 Für einen für alle offenen Community-Server behalten Sie den Auslöser **Dauerhaft**, 3 Versuche und 30 Sekunden, mit „**Versuche aufgebraucht: 10 Min. sperren**“: Ein echtes Mitglied, das sich irrt, versucht es schnell erneut, während ein Skript seine Zeit verliert. Für einen geschlosseneren Server, den man vor allem auf Einladung betritt, wählen Sie lieber den Auslöser **Automatisch**: Das Captcha wird nur während eines Raids oder eines hohen DISCON-Alarms verlangt, je nach [Auto RaidMode](./raid-mode.md#action).
 :::
 
+### Erinnerung an Unverifizierte <span className="badge-premium">Premium</span> {#reminder}
+
+Ein Mitglied, das das Captcha nicht gelöst hat, vergisst es oft. Mit [Premium](/de/premium) erinnert RaidProtect es daran: An den gewählten Tagen erwähnt es die Rolle **@Nicht verifiziert** im Captcha-Kanal und löscht seine Nachricht ein bis zwei Sekunden später. Jedes Mitglied, das es nicht gelöst hat, erhält eine Benachrichtigung, die es zum Captcha zurückführt, und der Kanal behält keine Spur.
+
+Klicken Sie neben „**Schwierigkeit**“ auf „**Erinnerung**“, um sie in einem Fenster einzustellen:
+
+| Einstellung | Werte |
+|---|---|
+| „**Häufigkeit**“ | „**Jeden Tag**“ oder alle 2 bis 7 Tage |
+| „**Zeitfenster, in der Zeitzone des Servers**“ | ein Zeitfenster von 3 Stunden, von „**Zwischen 0 und 3 Uhr**“ bis „**Zwischen 21 und 0 Uhr**“ |
+| „**Außer an diesen Tagen**“ | die Wochentage, an denen keine Erinnerung gesendet wird, zum Beispiel das Wochenende |
+
+Die Uhrzeit des Versands wechselt täglich innerhalb des Zeitfensters, gemäß der [Zeitzone des Servers](./transparency.md#recap-schedule). Es wird nichts gesendet, wenn kein Mitglied die Rolle **@Nicht verifiziert** hat. Kann RaidProtect nicht im Captcha-Kanal schreiben, zeigt die Zeile „**Erinnerung an Unverifizierte**“ eine Warnung an und nennt die fehlenden Berechtigungen.
+
 ### Frist vor dem Kick {#timeout}
 
-Die Auswahl „**Zeit bis zum Kick**“ bietet „**Deaktiviert**“ (Standard), 5, 15 oder 30 Minuten oder „**Benutzerdefinierter Wert**“ von 30 Sekunden bis 30 Minuten. Diese Frist läuft ab der Ankunft des Mitglieds: Ist es nicht rechtzeitig verifiziert, erhält es Ihre Fehlschlag-Aktion (Kick, Jail oder Sperre). Die Frist überdauert einen Neustart des Bots.
+Die Auswahl „**Zeit bis zum Kick**“ bietet „**Deaktiviert**“ (Standard), 5, 15 oder 30 Minuten, 1 Stunde oder „**Benutzerdefinierter Wert**“ von 30 Sekunden bis 1 Stunde, mit [Premium](/de/premium) bis zu 24 Stunden. Diese Frist läuft ab der Ankunft des Mitglieds: Ist es nicht rechtzeitig verifiziert, erhält es Ihre Fehlschlag-Aktion (Kick, Jail oder Sperre). Die Frist überdauert einen Neustart des Bots.
 
 :::warning
-Bei deaktivierter Frist bleiben nicht verifizierte Konten auf dem Server und können Ihren Mitgliedern per DM schreiben. Stellen Sie eine Frist ein oder sperren Sie die DMs mit der [DM-Sperre](./dm-lock.mdx).
+Bei deaktivierter Frist bleiben nicht verifizierte Konten auf dem Server und können Ihren Mitgliedern per DM schreiben. Stellen Sie eine Frist ein oder sperren Sie die DMs mit der [DM-Sperre](./dm-lock.mdx). Ab 15 Minuten fordert Sie der Bildschirm außerdem auf, die DM-Sperre zu aktivieren: Während dieser ganzen Frist bleiben nicht verifizierte Konten auf dem Server.
 :::
 
 :::tip Welche Frist wählen?
@@ -247,6 +261,17 @@ Die automatische Rolle wird nicht mehr im Captcha eingestellt: Sie ist zu den [A
 :::tip Vergeben Sie die Mitgliederrolle nach der Verifizierung
 Nehmen Sie in die automatischen Rollen diejenige auf, die Ihre Kanäle öffnet: Sie wird erst nach bestandenem Captcha vergeben, sodass ein nicht verifiziertes Konto Ihre Kanäle nicht sieht, wenn sie dieser Rolle vorbehalten sind.
 :::
+
+### Ein Mitglied zum Captcha zurückschicken {#reverify}
+
+Ein Konto kommt Ihnen nach dem Beitritt verdächtig vor oder wurde verifiziert, bevor Sie das Captcha aktiviert haben? Schicken Sie es zum Captcha zurück:
+
+- mit dem Befehl ```/reverify (member) [reason]```;
+- oder per Rechtsklick auf das Mitglied: **Apps** → **Zum Captcha schicken**.
+
+Das Mitglied verliert seine Rollen, erhält **@Nicht verifiziert** und durchläuft die Verifizierung wie ein Neuankömmling. Besteht es, bekommt es seine Rollen zurück. Scheitert es, greift Ihre Fehlschlag-Regel (Kick, Jail oder Sperre), ebenso die [Frist vor dem Kick](#timeout). Das Zurückschicken wird in seiner Akte als Sanktion „**Zurück zum Captcha**“ festgehalten.
+
+Dafür ist die Berechtigung **Mitglieder timeouten** nötig, und RaidProtect braucht **Rollen verwalten** und **Mitglieder kicken**. Das Zurückschicken wird abgelehnt für den Server-Eigentümer, für ein Mitglied, dessen höchste Rolle auf Ihrer Höhe oder darüber liegt, für ein Mitglied, das bereits in der Verifizierung ist, und für ein Mitglied im Jail: Heben Sie zuerst sein Jail auf, sonst würde ihm das Bestehen des Captchas den Zugang zurückgeben, den das Jail ihm nimmt.
 
 ### Bypass des Captchas {#bypass}
 

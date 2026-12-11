@@ -9,8 +9,14 @@ Entdecken Sie die detaillierte Liste der Änderungen an RaidProtect.
 
 ## 3.7.X Adventskalender (Dezember 2026) {#3-7-0}
 
-Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der Adventskalender von RaidProtect. Sie sind hier Tag für Tag zusammengefasst, von Version 3.7.0 bis 3.7.11, bis zum nächsten großen Update.
+Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der Adventskalender von RaidProtect. Sie sind hier Tag für Tag zusammengefasst, von Version 3.7.0 bis 3.7.12, bis zum nächsten großen Update.
 
+- **Tag 11 (11/12), Captcha und Willkommen**:
+  - Neuer Befehl [`/reverify`](./features/captcha.md#reverify) und Rechtsklick **Zum Captcha schicken** bei einem Mitglied: Es verliert seine Rollen, durchläuft das Captcha erneut und erhält sie nach der Verifizierung zurück. Auf allen Servern verfügbar.
+  - [Erinnerung an Unverifizierte](./features/captcha.md#reminder) (**Premium**): An den gewählten Tagen erwähnt RaidProtect die Rolle **@Nicht verifiziert** im Captcha-Kanal und löscht dann die Nachricht, um alle zu benachrichtigen, die es nicht gelöst haben.
+  - [Frist vor dem Kick](./features/captcha.md#timeout) des Captchas: bis zu 1 Stunde, 24 Stunden mit **Premium**. Ab 15 Minuten fordert der Bildschirm dazu auf, die DM-Sperre zu aktivieren.
+  - Willkommensnachricht: neue [Option](./features/onboarding.md#welcome-mention) „**Willkommensnachricht löschen, wenn das Mitglied schnell geht**“, wenn das Mitglied den Server innerhalb von 30 Minuten verlässt (24 Stunden mit **Premium**).
+  - Neue Variable [`{server.human_count}`](./features/onboarding.md#welcome-text), die Mitgliederzahl ohne Bots. Die Willkommenskarte zählt Bots in der Mitgliedsnummer nicht mehr. <SuggestionLink id="610" />
 - **Tag 10 (10/12), Sanktionen**:
   - Neuer Befehl [`/sanctions stats`](./features/sanctions.mdx#stats): die Sanktionen des Servers über 7 Tage bis 12 Monate, mit Diagramm, Aufteilung nach Typ, den aktivsten Moderatoren und den am häufigsten sanktionierten Mitgliedern. Kostenlos bis 2.000 Sanktionen pro Zeitraum, bis 100.000 mit **Premium**; die letzten 7 Tage bleiben immer verfügbar.
   - Neue Option `reason` für [`/sanctions search`](./features/sanctions.mdx#search): Finden Sie eine Sanktion über ein Wort aus ihrem Grund.

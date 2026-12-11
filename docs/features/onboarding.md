@@ -13,7 +13,7 @@ Quand un utilisateur rejoint votre serveur, le [mode raid](./raid-mode.md#action
 
 ## 👋 Message de bienvenue {#welcome-message}
 
-Le message de bienvenue est envoyé dans le salon de votre choix quand un membre est admis sur le serveur. Il contient une **carte de bienvenue** générée pour chaque membre (son avatar, « Bienvenue sur » suivi du nom du serveur, et son numéro de membre), précédée de votre texte si vous en avez écrit un.
+Le message de bienvenue est envoyé dans le salon de votre choix quand un membre est admis sur le serveur. Il contient une **carte de bienvenue** générée pour chaque membre (son avatar, « Bienvenue sur » suivi du nom du serveur, et son numéro de membre, sans compter les bots), précédée de votre texte si vous en avez écrit un.
 
 <Settings start="welcome" />
 
@@ -55,6 +55,7 @@ Tant que vous n'avez jamais réglé de texte, le message utilise celui par défa
 | `{user.created}` | La date de création de son compte, en relatif (par exemple « il y a 3 ans ») |
 | `{server.name}` | Le nom du serveur |
 | `{server.member_count}` | Le nombre de membres du serveur |
+| `{server.human_count}` | Le nombre de membres du serveur, sans les bots |
 | `{server.id}` | L'identifiant du serveur |
 
 :::tip
@@ -81,6 +82,7 @@ La ligne “**Options**” résume les options du message. Cliquez sur “**Rég
 <SettingsModal name="welcomeOptions" />
 
 - “**Mentionner le membre**”, cochée par défaut : sa mention le notifie quand son message de bienvenue est posté. Elle ne mentionne que les arrivants, jamais @everyone ni les rôles.
+- “**Supprimer la bienvenue si le membre repart vite**”, décochée par défaut : si le membre quitte le serveur dans les 30 minutes (24 heures avec le [Premium](/premium)), son message de bienvenue est supprimé. Les départs groupés, par exemple après un raid, sont traités ensemble.
 
 ### Boutons {#welcome-buttons}
 

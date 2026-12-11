@@ -8,8 +8,14 @@ Découvrez la liste détaillée des modifications qui ont été apportées à Ra
 
 ## 3.7.X Calendrier de l'Avent (décembre 2026) {#3-7-0}
 
-Depuis le 1er décembre, nous sortons une nouveauté par jour : c'est le calendrier de l'Avent de RaidProtect. Elles sont réunies ici jour par jour, des versions 3.7.0 à 3.7.11, jusqu'à la prochaine grande mise à jour.
+Depuis le 1er décembre, nous sortons une nouveauté par jour : c'est le calendrier de l'Avent de RaidProtect. Elles sont réunies ici jour par jour, des versions 3.7.0 à 3.7.12, jusqu'à la prochaine grande mise à jour.
 
+- **Jour 11 (11/12), captcha et bienvenue** :
+  - Nouvelle commande [`/reverify`](./features/captcha.md#reverify), et clic droit **Envoyer au captcha** sur un membre : il perd ses rôles, refait le captcha et les retrouve une fois vérifié. Disponible sur tous les serveurs.
+  - [Relance des non vérifiés](./features/captcha.md#reminder) (**Premium**) : les jours choisis, RaidProtect mentionne le rôle **@Non vérifié** dans le salon du captcha puis supprime le message, pour notifier ceux qui ne l'ont pas résolu.
+  - [Délai avant expulsion](./features/captcha.md#timeout) du captcha : jusqu'à 1 heure, 24 heures avec le **Premium**. Au-delà de 15 minutes, l'écran demande d'activer la Fermeture des MP.
+  - Message de bienvenue : nouvelle [option](./features/onboarding.md#welcome-mention) “**Supprimer la bienvenue si le membre repart vite**”, si le membre quitte le serveur dans les 30 minutes (24 heures avec le **Premium**).
+  - Nouvelle variable [`{server.human_count}`](./features/onboarding.md#welcome-text), le nombre de membres sans les bots. La carte de bienvenue ne compte plus les bots dans le numéro de membre. <SuggestionLink id="610" />
 - **Jour 10 (10/12), sanctions** :
   - Nouvelle commande [`/sanctions stats`](./features/sanctions.mdx#stats) : les sanctions du serveur sur 7 jours à 12 mois, avec un graphique, la répartition par type, les modérateurs les plus actifs et les membres les plus sanctionnés. Gratuit jusqu'à 2 000 sanctions par période, jusqu'à 100 000 avec le **Premium** ; les 7 derniers jours restent toujours accessibles.
   - Nouvelle option `raison` sur [`/sanctions search`](./features/sanctions.mdx#search) : retrouvez une sanction par un mot de sa raison.

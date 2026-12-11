@@ -9,8 +9,14 @@ Discover the detailed list of changes made to RaidProtect.
 
 ## 3.7.X Advent Calendar (December 2026) {#3-7-0}
 
-Since December 1st, we have been releasing one new feature a day: this is RaidProtect's Advent Calendar. They are gathered here day by day, from versions 3.7.0 to 3.7.11, until the next major update.
+Since December 1st, we have been releasing one new feature a day: this is RaidProtect's Advent Calendar. They are gathered here day by day, from versions 3.7.0 to 3.7.12, until the next major update.
 
+- **Day 11 (12/11), captcha and welcome**:
+  - New [`/reverify`](/en/docs/beta/features/captcha#reverify) command, and a right-click **Send to captcha** on a member: they lose their roles, go through the captcha again and get them back once verified. Available on all servers.
+  - [Unverified reminder](/en/docs/beta/features/captcha#reminder) (**Premium**): on the chosen days, RaidProtect mentions the **@Unverified** role in the captcha channel then deletes the message, to notify those who haven't solved it.
+  - [Delay before kick](/en/docs/beta/features/captcha#timeout) of the captcha: up to 1 hour, 24 hours with **Premium**. Beyond 15 minutes, the screen asks you to enable the DM Lock.
+  - Welcome message: new [option](/en/docs/beta/features/onboarding#welcome-mention) "**Remove the welcome if the member leaves quickly**", if the member leaves the server within 30 minutes (24 hours with **Premium**).
+  - New [`{server.human_count}`](/en/docs/beta/features/onboarding#welcome-text) variable, the member count without bots. The welcome card no longer counts bots in the member number. <SuggestionLink id="610" />
 - **Day 10 (12/10), sanctions**:
   - New [`/sanctions stats`](./features/sanctions.mdx#stats) command: the server's sanctions over 7 days to 12 months, with a chart, the breakdown by type, the most active moderators and the most sanctioned members. Free up to 2,000 sanctions per period, up to 100,000 with **Premium**; the last 7 days always remain available.
   - New `reason` option on [`/sanctions search`](./features/sanctions.mdx#search): find a sanction by a word from its reason.
