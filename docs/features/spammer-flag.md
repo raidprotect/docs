@@ -45,8 +45,7 @@ Les sanctions apparaissent dans [`/sanctions`](./sanctions.mdx#search) avec le m
 ### Qui n'est jamais visé {#exempt}
 
 - les **bots** ;
-- l'**équipe** : les membres qui ont la permission “**Gérer le serveur**” ou “**Gérer les messages**” ;
-- les **rôles et membres ignorés** de la fonctionnalité.
+- l'**équipe** : les membres qui ont la permission “**Gérer le serveur**” ou “**Gérer les messages**” (les administrateurs sont aussi couverts).
 
 Le rôle de RaidProtect doit être **au-dessus** du rôle le plus haut du membre, et RaidProtect doit avoir la permission correspondante (“**Gérer les rôles**”, “**Expulser des membres**” ou “**Bannir des membres**”). Sinon, la sanction n'est pas appliquée.
 
@@ -54,11 +53,11 @@ Le rôle de RaidProtect doit être **au-dessus** du rôle le plus haut du membre
 
 ### Pourquoi un membre signalé n'est-il pas sanctionné ?
 
-Vérifiez que la fonctionnalité est activée, que le serveur est Premium, que la sanction n'est pas “**Ne rien faire**”, et que le membre n'est pas dans l'équipe, un bot ou un rôle ignoré. Le rôle de RaidProtect doit aussi être au-dessus du sien.
+Vérifiez que la fonctionnalité est activée, que le serveur est Premium, que la sanction n'est pas “**Ne rien faire**”, et que le membre n'est ni un bot ni dans l'équipe. Le rôle de RaidProtect doit aussi être au-dessus du sien.
 
 ### Un membre est en quarantaine, comment le libérer ?
 
-Pas avec `/unjail` : la quarantaine se lève quand Discord retire le signalement. Si vous pensez à une erreur, désactivez la fonctionnalité ou ignorez le rôle ou le membre.
+Pas avec `/unjail` : la quarantaine se lève quand Discord retire le signalement. Si vous pensez à une erreur, désactivez la fonctionnalité ou passez la sanction du signalement sur “**Ne rien faire**”.
 
 ### Que se passe-t-il si mon serveur perd le Premium ?
 
