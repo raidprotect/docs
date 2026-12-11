@@ -39,7 +39,7 @@ Utilisez la commande : ```/sanctions search [utilisateur] [modérateur] [type] 
 - `[raison]` : retrouver une sanction par un mot ou un passage de sa raison.
 - `[date]` : filtrer par date de la sanction.
 - `[statut]` : filtrer par statut de la sanction (Active, Expiré, Annulé).
-- `[type_modérateur]` : filtrer par type de modérateur (Actions humaines, Actions Automatisées, Actions de RaidProtect, Actions de Discord, Antispam, Expiration, Antiscam, HoneyPot, Discord Automod, Discord Expiration, Signalement Discord).
+- `[type_modérateur]` : filtrer par type de modérateur (Actions humaines, Actions Automatisées, Actions de RaidProtect, Actions de Discord, Antispam, Expiration, Antiscam, HoneyPot, Discord Automod, Discord Expiration).
 - `[public]` : [publier les résultats dans le salon](#public) au lieu de les garder pour vous.
 
 ![Capture d'écran recherche des sanctions](../assets/rp-sanctions-search.webp)
@@ -78,7 +78,7 @@ La réponse publiée est complète, rien n'est masqué. Sur une fiche `/modview`
 
 Sur le message publié, seule la personne qui a lancé la commande peut utiliser les boutons, tant qu'elle peut encore lancer la commande : ses permissions sont revérifiées à chaque clic. Une exception sur une fiche [`/modview`](./moderation.mdx#modview) publiée : les boutons “**Voir toutes les sanctions**” et “**Note**” s'ouvrent aussi aux membres qui peuvent lancer `/sanctions` ou `/note`.
 
-Une recherche filtrée par raison n'a pas de bouton “**Rendre public**” : la raison ne tient pas dans le bouton, et la republier sans elle montrerait d'autres sanctions. Utilisez l'option `public` de la commande.
+Une raison trop longue pour tenir dans les boutons de la réponse (surtout avec des emojis composés) est refusée avec un message.
 
 :::info
 RaidProtect a besoin de la permission **Envoyer des messages** dans le salon (**Envoyer des messages dans les fils** dans un fil). Sans elle, la réponse reste privée, avec un avertissement qui nomme la permission manquante.
