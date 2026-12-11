@@ -44,6 +44,46 @@ Usa el comando: ```/tagrole```
 
 Abre directamente la pantalla de configuración del Rol de Etiqueta, sin pasar por `/settings`. Está reservado a los miembros que tienen el permiso “**Gestionar roles**”.
 
+### Niveles <span className="badge-premium">Premium</span> {#tiers}
+
+Los niveles están disponibles gratis con límites reducidos; [Premium](/es/premium) los amplía (ver [Límites](#tiers-limits)).
+
+En la pantalla de configuración (`/tagrole` o `/settings` › **Utilidades**), la línea “**Niveles**” permite recompensar la fidelidad: cuanto más tiempo lleva un miembro la etiqueta, más roles gana.
+
+- **Nivel 1**: el rol de la etiqueta. Su tiempo de uso se ajusta con “**Modificar los tiempos de uso**”, lo que evita que un miembro se ponga la etiqueta unos segundos, tome el rol y se vaya.
+- **Niveles siguientes**: añade roles en el selector “**Niveles siguientes**” y elige el tiempo de uso de cada uno. Quita un rol del selector para eliminar su nivel.
+- **Tiempo de uso**: `0` da el rol en cuanto el miembro muestra la etiqueta. Si no, escribe una duración con las unidades `m` (minutos), `h` (horas), `d` (días), `w` (semanas), `mo` (meses) o `y` (año), hasta 1 año (ejemplos: `1h`, `7d`, `1mo`).
+
+Cuando el miembro quita la etiqueta, se le retiran todos los roles de nivel.
+
+#### Tiempo de gracia {#tiers-grace}
+
+El tiempo de gracia da un margen a un miembro que quita la etiqueta por error. Si la vuelve a poner **antes del fin del plazo**, conserva sus roles y su antigüedad. Si no, pierde todos sus roles de nivel y vuelve a empezar de cero.
+
+Opciones posibles: Ninguno, 30 segundos, 1, 5, 15 o 30 minutos, 1 hora.
+
+#### Límites {#tiers-limits}
+
+| | Gratis | Premium |
+|---|---|---|
+| Roles de nivel (rol de la etiqueta incluido) | 2 | 5 |
+| Tiempo de gracia | 1 minuto como máximo | 1 hora como máximo |
+
+Sin Premium, por encima del límite los ajustes se conservan pero no se aplican: el nivel afectado se señala en la pantalla y vuelve a tener efecto con Premium.
+
+#### Miembros que ya llevan la etiqueta {#tiers-backfill}
+
+Un miembro que ya tiene el rol de la etiqueta cuando activas los niveles recibe **30 días de antigüedad prestada**: se considera que lleva la etiqueta desde hace 30 días.
+
+#### Alertas {#tiers-warnings}
+
+La pantalla te avisa cuando un rol de nivel no se puede dar, nombrando el bloqueo:
+
+- el rol se ha **eliminado** en Discord (elimina ese nivel);
+- el rol está **gestionado por una aplicación** o por el boost del servidor;
+- el rol está **por encima del rol de RaidProtect**;
+- a RaidProtect le falta el permiso “**Gestionar roles**”.
+
 ### Roles rechazados {#refused-roles}
 
 El Rol de Etiqueta se da automáticamente a cualquier miembro: rechazamos por tanto los roles que podrían causar problemas.
@@ -72,6 +112,10 @@ Detectamos la etiqueta en la siguiente actualización del perfil del miembro. Mi
 ### ¿Por qué se rechaza mi rol?
 
 El Rol de Etiqueta no puede ser un rol ya utilizado por RaidProtect, un rol gestionado por una aplicación, un rol situado por encima de RaidProtect o de ti, ni un rol con permisos sensibles. Bajo el error, el botón “**Quitar estos permisos**” se los quita al rol por ti: hace falta el permiso **Gestionar roles** y un rol más alto que este, y no puedes quitar un permiso que tú mismo no tienes. RaidProtect también debe poder modificar este rol.
+
+### ¿Cómo funcionan los niveles del Rol de Etiqueta?
+
+El rol de la etiqueta es el primer nivel. Cada rol siguiente se da tras un tiempo de uso de la etiqueta que eliges, hasta 1 año. Si un miembro quita la etiqueta y la vuelve a poner antes del fin del tiempo de gracia, conserva sus roles y su antigüedad; si no, vuelve a empezar de cero. Los servidores gratuitos tienen 2 roles de nivel y 1 minuto de gracia como máximo, los servidores Premium 5 roles y 1 hora. Ver [Niveles](#tiers).
 
 ### ¿Quién puede configurar el Rol de Etiqueta?
 

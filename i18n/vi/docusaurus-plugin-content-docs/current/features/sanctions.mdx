@@ -76,7 +76,9 @@ Phản hồi của `/sanctions search`, `/sanctions info`, [`/sanctions stats`](
 
 Phản hồi được đăng đầy đủ, không có gì bị ẩn. Với `/modview`, ghi chú nội bộ, các tài khoản liên kết và tin nhắn bị xóa gần nhất của thành viên sẽ hiển thị với mọi người trong kênh: hãy đăng nó trong một kênh dành riêng cho đội ngũ.
 
-Trên tin nhắn đã đăng, chỉ người chạy lệnh mới dùng được các nút.
+Trên tin nhắn đã đăng, chỉ người chạy lệnh mới dùng được các nút, chừng nào họ vẫn có thể chạy lệnh: quyền của họ được kiểm tra lại ở mỗi lần nhấp. Một ngoại lệ trên phản hồi [`/modview`](./moderation.mdx#modview) đã đăng: các nút “**Xem tất cả hình phạt**” và “**Ghi chú**” cũng mở cho những thành viên có thể dùng `/sanctions` hoặc `/note`.
+
+Một lý do quá dài để nằm vừa trong các nút của phản hồi (nhất là với emoji ghép) sẽ bị từ chối kèm một thông báo.
 
 :::info
 RaidProtect cần quyền **Gửi tin nhắn** trong kênh (**Gửi tin nhắn trong luồng** nếu là luồng). Nếu thiếu quyền này, phản hồi vẫn ở chế độ riêng tư, kèm một cảnh báo nêu tên quyền còn thiếu.

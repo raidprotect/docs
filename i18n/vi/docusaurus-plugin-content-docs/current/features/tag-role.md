@@ -44,6 +44,46 @@ Dùng lệnh: ```/tagrole```
 
 Lệnh mở thẳng màn hình cấu hình Vai trò Tag, không cần qua `/settings`. Lệnh này dành riêng cho các thành viên có quyền “**Quản lý vai trò**”.
 
+### Các bậc <span className="badge-premium">Premium</span> {#tiers}
+
+Các bậc được dùng miễn phí với giới hạn thấp hơn; [Premium](/vi/premium) mở rộng chúng (xem [Giới hạn](#tiers-limits)).
+
+Trên màn hình cấu hình (`/tagrole` hoặc `/settings` › **Tiện ích**), dòng “**Các bậc**” cho phép thưởng cho sự gắn bó: thành viên đeo tag càng lâu thì nhận càng nhiều vai trò.
+
+- **Bậc 1**: vai trò của tag. Thời gian đeo của nó chỉnh được bằng “**Sửa thời gian đeo**”, tránh việc một thành viên đeo tag vài giây, nhận vai trò rồi đi.
+- **Các bậc tiếp theo**: thêm vai trò vào bộ chọn “**Các bậc tiếp theo**”, rồi chọn thời gian đeo của từng bậc. Gỡ một vai trò khỏi bộ chọn để xóa bậc của nó.
+- **Thời gian đeo**: `0` cấp vai trò ngay khi thành viên hiển thị tag. Nếu không, hãy ghi một khoảng thời gian với các đơn vị `m` (phút), `h` (giờ), `d` (ngày), `w` (tuần), `mo` (tháng) hoặc `y` (năm), tối đa 1 năm (ví dụ: `1h`, `7d`, `1mo`).
+
+Khi thành viên gỡ tag, mọi vai trò bậc của họ đều bị gỡ.
+
+#### Thời gian ân hạn {#tiers-grace}
+
+Thời gian ân hạn chừa một khoảng đệm cho thành viên lỡ gỡ tag. Nếu họ đeo lại tag **trước khi hết thời hạn**, họ giữ vai trò và thâm niên của mình. Nếu không, họ mất mọi vai trò bậc và bắt đầu lại từ đầu.
+
+Các lựa chọn: Không có, 30 giây, 1, 5, 15 hoặc 30 phút, 1 giờ.
+
+#### Giới hạn {#tiers-limits}
+
+| | Miễn phí | Premium |
+|---|---|---|
+| Vai trò bậc (gồm cả vai trò của tag) | 2 | 5 |
+| Thời gian ân hạn | Tối đa 1 phút | Tối đa 1 giờ |
+
+Không có Premium, vượt quá giới hạn thì các thiết lập được giữ nguyên nhưng không áp dụng: bậc liên quan được báo trên màn hình và có hiệu lực trở lại với Premium.
+
+#### Thành viên đã đeo tag sẵn {#tiers-backfill}
+
+Một thành viên đã có vai trò của tag vào lúc bạn bật các bậc sẽ nhận **30 ngày thâm niên cho mượn**: họ được coi như đã đeo tag từ 30 ngày trước.
+
+#### Cảnh báo {#tiers-warnings}
+
+Màn hình báo cho bạn khi một vai trò bậc không thể được cấp, và nêu rõ điểm bị chặn:
+
+- vai trò đã bị **xóa** trên Discord (hãy xóa bậc đó);
+- vai trò do **một ứng dụng** hoặc boost máy chủ quản lý;
+- vai trò **nằm trên vai trò của RaidProtect**;
+- RaidProtect thiếu quyền “**Quản lý vai trò**”.
+
 ### Các vai trò bị từ chối {#refused-roles}
 
 Vai trò Tag được cấp tự động cho bất kỳ thành viên nào: vì vậy chúng tôi từ chối những vai trò có thể gây vấn đề.
@@ -72,6 +112,10 @@ Chúng tôi phát hiện tag ở lần cập nhật hồ sơ tiếp theo của t
 ### Vì sao vai trò của tôi bị từ chối?
 
 Vai trò Tag không thể là một vai trò đã được RaidProtect sử dụng, một vai trò do ứng dụng quản lý, một vai trò nằm trên RaidProtect hoặc trên bạn, cũng không thể là vai trò có quyền nhạy cảm. Bên dưới lỗi, nút “**Gỡ các quyền này**” gỡ chúng khỏi vai trò thay bạn: cần quyền **Quản lý vai trò** và một vai trò cao hơn vai trò này, và bạn không thể gỡ một quyền mà chính bạn không có. RaidProtect cũng phải có thể sửa vai trò đó.
+
+### Các bậc của Vai trò Tag hoạt động thế nào?
+
+Vai trò của tag là bậc đầu tiên. Mỗi vai trò tiếp theo được cấp sau một thời gian đeo tag do bạn chọn, tối đa 1 năm. Nếu một thành viên gỡ tag rồi đeo lại trước khi hết thời gian ân hạn, họ giữ vai trò và thâm niên; nếu không họ bắt đầu lại từ đầu. Máy chủ miễn phí có 2 vai trò bậc và tối đa 1 phút ân hạn, máy chủ Premium có 5 vai trò và 1 giờ. Xem [Các bậc](#tiers).
 
 ### Ai có thể cấu hình Vai trò Tag?
 

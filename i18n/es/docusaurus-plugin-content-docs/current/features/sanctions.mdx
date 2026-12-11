@@ -76,7 +76,9 @@ Las respuestas de `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#
 
 La respuesta publicada está completa, no se oculta nada. En una vista de `/modview`, la nota interna, las cuentas vinculadas y el último mensaje eliminado del miembro quedan visibles para todo el canal: publícala en un canal reservado al equipo.
 
-En el mensaje publicado, solo la persona que lanzó el comando puede usar los botones.
+En el mensaje publicado, solo la persona que lanzó el comando puede usar los botones, mientras pueda seguir lanzando el comando: sus permisos se vuelven a comprobar en cada clic. Una excepción en una ficha [`/modview`](./moderation.mdx#modview) publicada: los botones “**Ver todas las sanciones**” y “**Nota**” se abren también a los miembros que pueden usar `/sanctions` o `/note`.
+
+Un motivo demasiado largo para caber en los botones de la respuesta (sobre todo con emojis compuestos) se rechaza con un mensaje.
 
 :::info
 RaidProtect necesita el permiso **Enviar mensajes** en el canal (**Enviar mensajes en hilos** en un hilo). Sin él, la respuesta sigue siendo privada, con un aviso que nombra el permiso que falta.

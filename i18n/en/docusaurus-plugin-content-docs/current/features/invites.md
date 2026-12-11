@@ -76,26 +76,6 @@ The server is already above the chosen limit? The panel says so: on the next cre
 Without the **Manage Server** permission, RaidProtect cannot delete any invite, and the panel says so.
 :::
 
-## 🧹 Invite prune <span className="badge-experiment">Experiment</span> {#prune}
-
-The prune is being tested on a few servers. The "**Prune**" button, below the panel, deletes at once the invites that meet **all** the chosen conditions:
-
-| Condition | What it selects |
-|---|---|
-| "**Invite creator**" | "**Left the server**", "**Has no role**", or "**Has none of the roles in a list**": then choose the roles. By default, "**Any creator**". |
-| "**Invite channel**" | Only invites to this channel. |
-| "**Never used**" | Invites that have never been used. |
-| "**No expiration**" | Invites that never expire. |
-| "**Temporary**" | Invites with temporary membership. |
-| "**Age and uses**" | Invites older than a number of days, or used more than a number of times. |
-
-"**Preview**" counts the matching invites and shows a few of them, with their creator, their uses and their channel. Nothing is deleted before you click "**Delete N invites**". Deletion continues even if you close the message: the summary arrives in the message and in the server logs. The vanity URL is never deleted.
-
-| | Free | <span className="badge-premium">Premium</span> |
-|---|---|---|
-| Frequency | One prune per week | One prune per day |
-| Invites per prune | 100 at most: the least used, then the oldest | No limit |
-
 ## Frequently asked questions {#faq}
 
 ### What happens when a server reaches 1,000 invites?

@@ -76,7 +76,9 @@ Die Antworten von `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#
 
 Die veröffentlichte Antwort ist vollständig, nichts wird ausgeblendet. Bei einer `/modview`-Ansicht werden die interne Notiz, die verknüpften Konten und die zuletzt gelöschte Nachricht des Mitglieds für den ganzen Kanal sichtbar: Veröffentlichen Sie sie in einem Kanal, der dem Team vorbehalten ist.
 
-In der veröffentlichten Nachricht kann nur die Person, die den Befehl ausgeführt hat, die Schaltflächen verwenden.
+In der veröffentlichten Nachricht kann nur die Person, die den Befehl ausgeführt hat, die Schaltflächen verwenden, solange sie den Befehl noch ausführen kann: Ihre Berechtigungen werden bei jedem Klick erneut geprüft. Eine Ausnahme bei einer veröffentlichten [`/modview`](./moderation.mdx#modview)-Ansicht: Die Schaltflächen „**Alle Sanktionen anzeigen**“ und „**Notiz**“ stehen auch Mitgliedern offen, die `/sanctions` oder `/note` ausführen können.
+
+Ein Grund, der zu lang ist, um in die Schaltflächen der Antwort zu passen (vor allem mit zusammengesetzten Emojis), wird mit einer Nachricht abgelehnt.
 
 :::info
 RaidProtect benötigt die Berechtigung **Nachrichten senden** im Kanal (**Nachrichten in Threads senden** in einem Thread). Ohne sie bleibt die Antwort privat, mit einem Hinweis, der die fehlende Berechtigung nennt.
