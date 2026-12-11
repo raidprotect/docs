@@ -295,7 +295,7 @@ Nếu đối tượng là một thành viên của máy chủ, các thông tin b
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Bị tự động kiểm duyệt cách ly vì tên người dùng.                  |
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Bị tự động kiểm duyệt cách ly vì tag hoặc biệt danh.              |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Người dùng có thể bỏ qua bước xác minh của máy chủ.               |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Tài khoản bị đánh dấu là kẻ spam hoặc phát hiện hoạt động bất thường. |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Tài khoản bị đánh dấu là kẻ spam hoặc phát hiện hoạt động bất thường. Xem [Tài khoản bị Discord gắn cờ](./spammer-flag.md). |
 
 ## 🎨 Thông tin của một vai trò {#roleinfo}
 
@@ -303,7 +303,7 @@ Lệnh `/roleinfo` hiển thị thông tin của một vai trò trên máy chủ
 
 Dùng lệnh: ```/roleinfo [role]```
 
-Phản hồi là tạm thời: chỉ mình bạn thấy. Ai cũng có thể dùng lệnh, nhưng một phần thông tin chỉ dành cho người kiểm duyệt (chủ sở hữu, hoặc một thành viên có quyền **Quản trị viên**, một quyền quản lý hoặc một quyền kiểm duyệt).
+Phản hồi là tạm thời: chỉ mình bạn thấy. Ai cũng có thể dùng lệnh, trong giới hạn 5 thông tin mỗi phút cho mỗi thành viên, nhưng một phần thông tin chỉ dành cho người kiểm duyệt (chủ sở hữu, hoặc một thành viên có quyền **Quản trị viên**, một quyền quản lý hoặc một quyền kiểm duyệt).
 
 **Với mọi người:**
 
@@ -323,7 +323,7 @@ Phản hồi là tạm thời: chỉ mình bạn thấy. Ai cũng có thể dùn
 - **Được RaidProtect sử dụng**: các thiết lập dùng vai trò này (captcha, vai trò tự động, vai trò của bot, jail, mute, Vai trò Tag, vai trò đang trực, vai trò tin cậy của báo cáo, vai trò được bỏ qua…), kèm một liên kết tới từng thiết lập, tối đa 10 dòng.
 
 :::info
-Lệnh `roleinfo` có thể [dùng qua tiền tố](../guides/prefix.md) (bí danh `ri`), chỉ trên máy chủ. Với [Logging Update](./logs.md), các nhật ký liên quan đến một vai trò có một nút “**Vai trò**” để mở thông tin này.
+Lệnh `roleinfo` có thể [dùng qua tiền tố](../guides/prefix.md) (bí danh `ri`), chỉ trên máy chủ. Với [Logging Update](./logs.md), các nhật ký liên quan đến một vai trò có một nút “**Vai trò**” để mở thông tin này, trong giới hạn 10 lần mở mỗi phút cho mỗi thành viên.
 :::
 
 ## 📺 Thông tin của một kênh {#channel-info}
@@ -343,7 +343,7 @@ Thông tin hiển thị:
 - **Được RaidProtect sử dụng**: các thiết lập dùng kênh này (captcha, nhật ký, chào mừng, báo cáo, HoneyPot, DISCON…), và một [`/lock`](./channel-lock.md#lock) hoặc một [`/slowmode`](./moderation.mdx#slowmode) đang diễn ra.
 
 :::info
-Một kênh bạn không thể xem, một kênh của máy chủ khác và một kênh đã bị xóa đều nhận cùng một phản hồi: RaidProtect không tiết lộ sự tồn tại của một kênh riêng tư. Các luồng riêng tư chỉ dành cho người kiểm duyệt. Với [Logging Update](./logs.md), các nhật ký liên quan đến một kênh hoặc một luồng có một nút “**Kênh**” để mở thông tin này.
+Một kênh bạn không thể xem, một kênh của máy chủ khác và một kênh đã bị xóa đều nhận cùng một phản hồi: RaidProtect không tiết lộ sự tồn tại của một kênh riêng tư. Các luồng riêng tư chỉ dành cho người kiểm duyệt. Với [Logging Update](./logs.md), các nhật ký liên quan đến một kênh hoặc một luồng có một nút “**Kênh**” để mở thông tin này, trong giới hạn 10 lần mở mỗi phút cho mỗi thành viên.
 :::
 
 ## 😀 Emoji của máy chủ {#emojis}
@@ -363,7 +363,7 @@ Thay `(emoji)` bằng một emoji của máy chủ (được gợi ý khi nhập
 - Một cảnh báo khi emoji **không khả dụng**, vì máy chủ đã mất cấp độ boost cung cấp ô của nó.
 - Các nút “**Mở hình ảnh**” và “**Quản lý quyền truy cập**”, nút sau mở `/emojis roles`.
 
-Một emoji được dán từ máy chủ khác nhận thông tin rút gọn, và một emoji mặc định của Discord có thông tin riêng của nó.
+Một emoji được dán từ máy chủ khác nhận thông tin rút gọn, và một emoji mặc định của Discord có thông tin riêng của nó. Lệnh bị giới hạn 5 lần dùng mỗi phút cho mỗi thành viên; nút “**Emoji**” của nhật ký bị giới hạn 10 lần mở mỗi phút.
 
 ### Vai trò của một emoji {#emojis-roles}
 
@@ -375,7 +375,7 @@ Discord cho phép dành riêng một emoji tùy chỉnh cho một số vai trò,
 2. Chọn các vai trò.
 3. Nhấp vào “**Lưu**”, nút này hoạt động ngay khi lựa chọn thay đổi.
 
-Với “**Tất cả trừ các vai trò này**”, RaidProtect cấp quyền truy cập cho mọi vai trò khác của máy chủ: một thành viên có thêm một vai trò khác vẫn giữ quyền truy cập, và một thành viên không có vai trò nào sẽ mất quyền. Nếu không chọn vai trò nào, mọi người đều có thể dùng emoji.
+Với “**Tất cả trừ các vai trò này**”, RaidProtect cấp quyền truy cập cho mọi vai trò khác của máy chủ: một thành viên có thêm một vai trò khác vẫn giữ quyền truy cập, và một thành viên không có vai trò nào sẽ mất quyền. Nếu không chọn vai trò nào, mọi người đều có thể dùng emoji. Lệnh bị giới hạn 5 lần dùng mỗi phút cho mỗi thành viên, và việc lưu bị giới hạn 3 lần mỗi phút.
 
 :::info
 Bạn cần quyền **Quản lý biểu cảm**, và RaidProtect cũng vậy. Các emoji được quản lý bởi một tích hợp (ví dụ Twitch) không thể được dành riêng: Discord không cho phép điều đó. Với [Logging Update](./logs.md), các nhật ký liên quan đến một emoji có một nút “**Emoji**” để mở thông tin của nó.

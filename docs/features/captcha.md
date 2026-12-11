@@ -313,7 +313,7 @@ Quand il épuise ses essais, il est expulsé du serveur, ou mis au jail ou bloqu
 
 ### Les membres non vérifiés sont-ils expulsés automatiquement ?
 
-Pas sur un captcha neuf : le délai avant expulsion est désactivé par défaut. Les membres non vérifiés restent sur le serveur sans accès aux salons. Réglez un délai avant expulsion, ou fermez les MP du serveur, pour éviter qu'ils écrivent à vos membres en privé.
+Pas sur un captcha neuf : le délai avant expulsion est désactivé par défaut. Les membres non vérifiés restent sur le serveur sans accès aux salons. Réglez un délai avant expulsion, ou fermez les MP du serveur, pour éviter qu'ils écrivent à vos membres en privé. Avec le Premium, la [relance des non vérifiés](#reminder) leur rappelle de se vérifier.
 
 ### Et si un membre ne peut pas ouvrir l'Activity ?
 

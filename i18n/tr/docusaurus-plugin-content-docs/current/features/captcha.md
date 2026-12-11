@@ -23,7 +23,7 @@ Captcha, bir **@Doğrulanmamış** rolüne ve bir **#doğrulama** kanalına daya
 - **Beklemeye alma:** ona, erişimini yalnızca **#doğrulama** kanalıyla sınırlayan **@Doğrulanmamış** rolünü veririz. Kullanıcı orada etiketlenir, ardından etiket silinir: böylece kanalı bulur.
 - **Sınav:** kanalda “**Doğrulama sistemi**” mesajının “**Doğrula**” düğmesine tıklar ve Discord'dan çıkmadan [RaidProtect Activity](#activity) içinde bir bulmaca çözer. [Discord içinde tuş takımını](#keypad) seçtiyseniz bunun yerine bir görselde gösterilen kodu yazar.
 - **Başarı:** **@Doğrulanmamış** rolü kaldırılır ve üye sunucuya erişir. [Otomatik rolleri](./onboarding.md#autorole) ve [karşılama mesajı](./onboarding.md#welcome-message) o anda gönderilir.
-- **Başarısızlık:** denemelerini tükettiğinde, ayarınıza göre atılır, jail'e alınır veya yeniden denemeden önce birkaç dakika engellenir. Atıldıktan sonra geri dönüp captcha'yı yeniden deneyebilir.
+- **Başarısızlık:** denemelerini tükettiğinde, ayarınıza göre atılır, jail'e alınır veya yeniden denemeden önce birkaç dakika engellenir. Tükenen her deneme döngüsü, üye sunucudan ayrılsa bile (başarısız bir denemeden sonra ayrılması dahil) üyenin üzerine not edilir: [24 saat içinde ikinci bir başarısızlık](#lock) captcha'yı 24 saatliğine kilitler.
 - **Loglar:** her katılım, hesabın oluşturulma tarihiyle birlikte log kanalına kaydedilir; ayrıca başarılar, başarısızlıklar ve süresi dolan zaman aşımları da kaydedilir. Bir başarının logu, geçilen sınavı (“**Activity bulmacası**”, “**Discord içinde tuş takımı**” veya “**Girilen kod**”) ve harcanan süreyi belirtir.
 - **Tanı:** RaidProtect izin sorunlarını, kanalın Discord [Karşılama Sürecindeki](../guides/onboarding.md) görünürlüğü sorunlarını ve **@Doğrulanmamış** rolünün sızıntılarını kendiliğinden tespit eder ve bunları düzeltmeyi önerir.
 
@@ -184,6 +184,10 @@ Captcha'nın baskınlar dışında sessiz kalması için, onu devre dışı bır
 “**Denemeler tükendi: Jail**” seçimi, üyeyi atmak yerine [jail](./sanctions.mdx#jail)'e yerleştirir. Bunun için “**Moderasyon**” > “**Cezalar**” sekmesinde yapılandırılmış bir Jail rolü gerekir. “**Denemeler tükendi: 10 dk engelle**” seçimi üyeyi sunucuda tutar: 10 dakika bekler, ardından yeni denemelerle yeniden başlar.
 :::
 
+:::note
+Seçilen eylem ne olursa olsun, 24 saat içinde ikinci kez tükenen bir deneme döngüsü captcha'yı 24 saatliğine kilitler: [24 saatlik kilide](#lock) bakın.
+:::
+
 :::tip Ayar örneği
 Herkese açık bir topluluk sunucusu için **Sürekli** tetiklemeyi, 3 denemeyi ve 30 saniyeyi “**Denemeler tükendi: 10 dk engelle**” ile koruyun: yanılan gerçek bir üye hızla yeniden dener, bir betik ise zaman kaybeder. Çoğunlukla davetle girilen daha kapalı bir sunucu için **Otomatik** tetiklemeyi tercih edin: captcha, [Otomatik RaidMode](./raid-mode.md#action) ayarına göre yalnızca bir baskın veya yüksek bir DISCON uyarısı sırasında uygulanır.
 :::
@@ -201,6 +205,14 @@ Bir pencerede ayarlamak için “**Zorluk**”un yanındaki “**Hatırlatma**�
 | “**Şu günler hariç**” | hatırlatmanın gönderilmediği haftanın günleri, örneğin hafta sonu |
 
 Gönderim saati her gün aralığın içinde, [sunucunun saat dilimine](./transparency.md#recap-schedule) göre değişir. **@Doğrulanmamış** rolüne sahip üye yoksa hiçbir şey gönderilmez. RaidProtect captcha kanalına yazamıyorsa “**Doğrulanmamışlara hatırlatma**” satırı bir uyarı gösterir ve eksik izinleri belirtir.
+
+### İkinci başarısızlıkta 24 saatlik kilit {#lock}
+
+Tükenen her deneme döngüsü, üye sonradan sunucudan ayrılsa bile üyenin üzerine not edilir; başarısız bir denemeden sonra ayrılan üye de sayılır. **24 saat içinde ikinci bir başarısızlık** captcha'yı 24 saatliğine kilitler: üye, sunucudan çıkıp yeniden girse bile tekrar deneyemez.
+
+- “**Engelle**” eyleminde engel, kilidin sonuna kadar uzatılır ve başarısızlık logu bunu belirtir.
+- Captcha'yı geçmek kilidi siler.
+- Yapılacak bir ayar yoktur: kilit, captcha kullanan her sunucuda uygulanır ve yalnızca o sunucuyu ilgilendirir.
 
 ### Atmadan önceki süre {#timeout}
 
@@ -220,9 +232,8 @@ Bulmacadan önce Activity, üyeyi toplanan veriler hakkında bilgilendiren ve on
 
 | Seçenek | Adımın gösterildiği kişiler |
 |---|---|
-| “**AEA üyeleri**”, varsayılan | Avrupa Ekonomik Alanı üyelerine ve AEA üyesi sayılan, ülkesi bilinmeyen üyelere. |
+| “**AEA üyeleri**”, varsayılan | Avrupa Ekonomik Alanı üyelerine ve AEA üyesi sayılan, ülkesi bilinmeyen üyelere. Artık devre dışı bırakılamaz. |
 | “**Herkes**” | Ülkesi ne olursa olsun tüm üyelere. |
-| “**Devre dışı**” | Hiç kimseye. |
 
 Reddeden bir üye, denemeleri tükenmiş gibi başarısızlık eyleminize tabi olur.
 
@@ -298,11 +309,11 @@ Captcha, katılımların diğer korumalarıyla birlikte çalışır:
 
 ### Bir üye captcha'yı geçemezse ne olur?
 
-Denemelerini tükettiğinde sunucudan atılır ya da, seçtiyseniz, jail'e alınır veya yeniden denemeden önce 10 dakika engellenir. Atıldıktan sonra geri dönüp captcha'yı yeniden deneyebilir.
+Denemelerini tükettiğinde sunucudan atılır ya da, seçtiyseniz, jail'e alınır veya yeniden denemeden önce 10 dakika engellenir. Tükenen her döngü, üye sunucudan ayrılsa bile, başarısız bir denemeden sonra ya da denemeler tükendiğinde olduğu gibi, üyenin üzerine not edilir: 24 saat içinde ikinci kez başarısız olursa captcha 24 saatliğine kilitlenir ve sunucudan çıkıp yeniden girse bile tekrar deneyemez. Captcha'yı geçmek kilidi siler. [24 saatlik kilide](#lock) bakın.
 
 ### Doğrulanmamış üyeler otomatik olarak atılır mı?
 
-Yeni bir captcha'da hayır: atmadan önceki süre varsayılan olarak devre dışıdır. Doğrulanmamış üyeler kanallara erişimleri olmadan sunucuda kalır. Üyelerinize özelden yazmalarını önlemek için bir atma süresi ayarlayın veya sunucunun DM'lerini kapatın.
+Yeni bir captcha'da hayır: atmadan önceki süre varsayılan olarak devre dışıdır. Doğrulanmamış üyeler kanallara erişimleri olmadan sunucuda kalır. Üyelerinize özelden yazmalarını önlemek için bir atma süresi ayarlayın veya sunucunun DM'lerini kapatın. Premium ile [doğrulanmamışlara hatırlatma](#reminder) onlara doğrulanmalarını anımsatır.
 
 ### Bir üye Activity'yi açamazsa ne olur?
 

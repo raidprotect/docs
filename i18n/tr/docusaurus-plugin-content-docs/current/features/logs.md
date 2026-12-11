@@ -30,7 +30,7 @@ Her ailede iki liste bulunur:
 | Aile | Kaydedilenler |
 | --- | --- |
 | **Kanallar ve roller** | Oluşturulan, düzenlenen, silinen, katılınan, ayrılan veya bir üyenin çıkarıldığı kategoriler, kanallar, ses kanalları ve alt başlıklar, izinler dahil. Roller (ve yeni sıralamaları) ve webhook'lar. |
-| **Sunucu** | Rolleriyle birlikte eklenen veya çıkarılan botlar, entegrasyonlar, Discord AutoMod kuralları (eklenen veya çıkarılan kelime ve ifadelerle) ve planlanmış etkinlikler. Bir etkinlikle ilgilenen üyeler [Premium](/tr/premium)'a ayrılmıştır. |
+| **Sunucu** | Rolleriyle birlikte eklenen veya çıkarılan botlar, entegrasyonlar, Discord AutoMod kuralları (eklenen veya çıkarılan kelime ve ifadelerle) ve planlanmış etkinlikler. Sunucu değişikliği: değişen her ayar için bir önce/sonra satırı (ad, açıklama, simge, banner, doğrulama seviyesi, sistem mesajları, AFK ve kurallar kanalları, özel bağlantı, sahiplik devri…). Bir etkinlikle ilgilenen üyeler [Premium](/tr/premium)'a ayrılmıştır. |
 | **Üyeler** | Katılımlar (hesap yaşıyla) ve ayrılmalar (katılma tarihi ve rollerle), oluşturulan veya silinen davetler, kabul edilen kurallar, eklenen veya kaldırılan roller, takma adlar, sunucu avatarları, çıkarılan etkin olmayan üyeler ve takviyeler. |
 | **Mesajlar** | Kimin sildiğiyle birlikte silinen mesajlar, düzenlenen mesajlar, toplu silmeler, sabitlenen veya sabitlemesi kaldırılan mesajlar. |
 | **Ses** <span className="badge-premium">Premium</span> | Katılımlar, oturum süresiyle ayrılmalar, kanal değişiklikleri, mikrofon, ses, kamera ve ekran paylaşımı. Ekibin eylemleri (susturma, sağırlaştırma, taşıma, bağlantıyı kesme) yapanıyla birlikte ayrı tutulur. Başlatılan, düzenlenen veya sona eren sahne etkinlikleri ve söz alan ya da el kaldıran üyeler. |

@@ -44,6 +44,46 @@ Use o comando: ```/tagrole```
 
 Ele abre diretamente a tela de configuração do Cargo de Tag, sem passar por `/settings`. Ele é reservado aos membros que têm a permissão “**Gerenciar cargos**”.
 
+### Níveis <span className="badge-premium">Premium</span> {#tiers}
+
+Os níveis estão disponíveis gratuitamente com limites reduzidos; o [Premium](/pt/premium) os amplia (veja [Limites](#tiers-limits)).
+
+Na tela de configuração (`/tagrole` ou `/settings` › **Utilitários**), a linha “**Níveis**” permite recompensar a fidelidade: quanto mais tempo um membro usa a tag, mais cargos ele ganha.
+
+- **Nível 1**: o cargo da tag. O tempo de uso dele é ajustável com “**Modificar os tempos de uso**”, o que evita que um membro coloque a tag por alguns segundos, pegue o cargo e vá embora.
+- **Níveis seguintes**: adicione cargos no seletor “**Níveis seguintes**” e depois escolha o tempo de uso de cada um. Remova um cargo do seletor para excluir o nível dele.
+- **Tempo de uso**: `0` dá o cargo assim que o membro exibe a tag. Caso contrário, escreva uma duração com as unidades `m` (minutos), `h` (horas), `d` (dias), `w` (semanas), `mo` (meses) ou `y` (ano), até 1 ano (exemplos: `1h`, `7d`, `1mo`).
+
+Quando o membro remove a tag, todos os cargos de nível são removidos dele.
+
+#### Tempo de carência {#tiers-grace}
+
+O tempo de carência dá uma margem a um membro que remove a tag por engano. Se ele a recolocar **antes do fim do prazo**, mantém os cargos e a antiguidade. Caso contrário, perde todos os cargos de nível e recomeça do zero.
+
+Opções possíveis: Nenhum, 30 segundos, 1, 5, 15 ou 30 minutos, 1 hora.
+
+#### Limites {#tiers-limits}
+
+| | Gratuito | Premium |
+|---|---|---|
+| Cargos de nível (cargo da tag incluído) | 2 | 5 |
+| Tempo de carência | 1 minuto no máximo | 1 hora no máximo |
+
+Sem Premium, além do limite, as configurações são mantidas mas não se aplicam: o nível afetado é sinalizado na tela e volta a valer com o Premium.
+
+#### Membros que já usam a tag {#tiers-backfill}
+
+Um membro que já tem o cargo da tag no momento em que você ativa os níveis recebe **30 dias de antiguidade emprestada**: ele é considerado como usando a tag há 30 dias.
+
+#### Alertas {#tiers-warnings}
+
+A tela avisa quando um cargo de nível não pode ser dado, nomeando o bloqueio:
+
+- o cargo foi **excluído** no Discord (exclua esse nível);
+- o cargo é **gerenciado por um aplicativo** ou pelo boost do servidor;
+- o cargo está **acima do cargo do RaidProtect**;
+- falta ao RaidProtect a permissão “**Gerenciar cargos**”.
+
 ### Cargos recusados {#refused-roles}
 
 O Cargo de Tag é dado automaticamente a qualquer membro: por isso recusamos os cargos que poderiam causar problemas.
@@ -72,6 +112,10 @@ Detectamos a tag na próxima atualização do perfil do membro. Enquanto ele nã
 ### Por que meu cargo é recusado?
 
 O Cargo de Tag não pode ser um cargo já usado pelo RaidProtect, um cargo gerenciado por um aplicativo, um cargo posicionado acima do RaidProtect ou de você, nem um cargo com permissões sensíveis. Sob o erro, o botão “**Remover essas permissões**” as remove do cargo no seu lugar: é preciso ter a permissão **Gerenciar cargos** e um cargo acima desse, e você não pode remover uma permissão que você mesmo não tem. O RaidProtect também precisa poder editar esse cargo.
+
+### Como funcionam os níveis do Cargo de Tag?
+
+O cargo da tag é o primeiro nível. Cada cargo seguinte é dado após um tempo de uso da tag que você escolhe, até 1 ano. Se um membro remove a tag e a recoloca antes do fim do tempo de carência, mantém os cargos e a antiguidade; caso contrário, recomeça do zero. Os servidores gratuitos têm 2 cargos de nível e 1 minuto de carência no máximo, os servidores Premium 5 cargos e 1 hora. Veja [Níveis](#tiers).
 
 ### Quem pode configurar o Cargo de Tag?
 

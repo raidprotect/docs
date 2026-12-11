@@ -30,7 +30,7 @@ The "**General**", "**Moderation**" and "**Captcha**" channels of the [moderatio
 | Family | What is recorded |
 | --- | --- |
 | **Channels and roles** | Categories, channels, voice channels and threads created, edited, deleted, joined, left or from which a member is removed, permissions included. Roles (and their new order) and webhooks. |
-| **Server** | Bots added or removed with their role, integrations, Discord AutoMod rules (with the words and phrases added or removed) and scheduled events. Members interested in an event are reserved for [Premium](/en/premium). |
+| **Server** | Bots added or removed with their role, integrations, Discord AutoMod rules (with the words and phrases added or removed) and scheduled events. Server edited: one before/after line per changed setting (name, description, icon, banner, verification level, system messages, AFK and rules channels, custom link, ownership transfer…). Members interested in an event are reserved for [Premium](/en/premium). |
 | **Members** | Arrivals (with the account age) and departures (with the join date and roles), invites created or deleted, rules accepted, roles added or removed, nicknames, server avatars, inactive members pruned and boosts. |
 | **Messages** | Deleted messages, with who deleted them, edited messages, bulk deletions, pinned or unpinned messages. |
 | **Voice** <span className="badge-premium">Premium</span> | Arrivals, departures with the session duration, channel changes, microphone, sound, camera and screen sharing. Staff actions (mute, deafen, move, disconnect) are separate, with their author. Stages started, edited or ended, and members who become speakers or raise their hand. |

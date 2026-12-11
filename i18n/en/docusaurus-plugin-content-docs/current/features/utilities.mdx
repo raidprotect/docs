@@ -295,7 +295,7 @@ If the target is a server member, additional info includes:
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Quarantined by automoderation because of the username.            |
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Quarantined by automoderation because of the tag or nickname.     |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | The user can bypass server verification.                          |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Account marked as a spammer or unusual activity detected.         |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Account marked as a spammer or unusual activity detected. See [Accounts flagged by Discord](./spammer-flag.md). |
 
 ## 🎨 Role information {#roleinfo}
 
@@ -303,7 +303,7 @@ The `/roleinfo` command shows the card of a server role, including the dangerous
 
 Use the command: ```/roleinfo [role]```
 
-The response is ephemeral: only you see it. Everyone can run the command, but part of the card is reserved for moderators (the owner, or a member who has the **Administrator** permission, a management permission or a moderation permission).
+The response is ephemeral: only you see it. Everyone can run the command, within a limit of 5 cards per minute and per member, but part of the card is reserved for moderators (the owner, or a member who has the **Administrator** permission, a management permission or a moderation permission).
 
 **For everyone:**
 
@@ -323,7 +323,7 @@ The response is ephemeral: only you see it. Everyone can run the command, but pa
 - **Used by RaidProtect**: the settings that use the role (captcha, automatic roles, bot roles, jail, mute, Tag Role, on-duty role, reports trusted role, ignored roles...), with a link to each one, 10 lines at most.
 
 :::info
-The `roleinfo` command is [usable via prefix](../guides/prefix.md) (alias `ri`), on a server only. With the [Logging Update](./logs.md), role-related logs have a "**Role**" button that opens this card.
+The `roleinfo` command is [usable via prefix](../guides/prefix.md) (alias `ri`), on a server only. With the [Logging Update](./logs.md), role-related logs have a "**Role**" button that opens this card, within a limit of 10 openings per minute and per member.
 :::
 
 ## 📺 Channel information {#channel-info}
@@ -343,7 +343,7 @@ The card shows:
 - **Used by RaidProtect**: the settings that use the channel (captcha, logs, welcome, reports, HoneyPot, DISCON...), and a [`/lock`](./channel-lock.md#lock) or a [`/slowmode`](./moderation.mdx#slowmode) in progress.
 
 :::info
-A channel you cannot see, a channel from another server and a deleted channel get the same response: RaidProtect does not reveal that a private channel exists. Private threads are reserved for moderators. With the [Logging Update](./logs.md), logs related to a channel or a thread have a "**Channel**" button that opens this card.
+A channel you cannot see, a channel from another server and a deleted channel get the same response: RaidProtect does not reveal that a private channel exists. Private threads are reserved for moderators. With the [Logging Update](./logs.md), logs related to a channel or a thread have a "**Channel**" button that opens this card, within a limit of 10 openings per minute and per member.
 :::
 
 ## 😀 Server emojis {#emojis}
@@ -363,7 +363,7 @@ Replace `(emoji)` with a server emoji (suggested as you type), its name, its ID,
 - An alert when the emoji is **unavailable**, because the server lost the boost level that gave its slot.
 - The "**Open image**" and "**Manage access**" buttons, the latter opening `/emojis roles`.
 
-An emoji pasted from another server gets a reduced card, and a default Discord emoji its own card.
+An emoji pasted from another server gets a reduced card, and a default Discord emoji its own card. The command is limited to 5 uses per minute and per member; the "**Emoji**" button in the logs, to 10 openings per minute.
 
 ### Emoji roles {#emojis-roles}
 
@@ -375,7 +375,7 @@ Discord lets you reserve a custom emoji for certain roles, but without the inter
 2. Select the roles.
 3. Click "**Save**", active as soon as the selection changes.
 
-With "**Everyone except these roles**", RaidProtect gives access to all the other roles of the server: a member who also has another role keeps access, and a member without any role loses it. Without a chosen role, everyone can use the emoji.
+With "**Everyone except these roles**", RaidProtect gives access to all the other roles of the server: a member who also has another role keeps access, and a member without any role loses it. Without a chosen role, everyone can use the emoji. The command is limited to 5 uses per minute and per member, and saves to 3 per minute.
 
 :::info
 You need the **Manage Expressions** permission, and so does RaidProtect. Emojis managed by an integration (Twitch, for example) cannot be reserved: Discord does not allow it. With the [Logging Update](./logs.md), logs related to an emoji have an "**Emoji**" button that opens its card.

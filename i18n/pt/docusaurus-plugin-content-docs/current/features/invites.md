@@ -76,26 +76,6 @@ O servidor já passa do limite escolhido? O painel indica isso: na próxima cria
 Sem a permissão **Gerenciar servidor**, o RaidProtect não consegue excluir nenhum convite, e o painel sinaliza isso.
 :::
 
-## 🧹 Prune de convites <span className="badge-experiment">Experimentação</span> {#prune}
-
-O prune está em teste em alguns servidores. O botão “**Prune**”, abaixo do painel, exclui de uma só vez os convites que atendem a **todas** as condições escolhidas:
-
-| Condição | O que ela seleciona |
-|---|---|
-| “**Criador do convite**” | “**Saiu do servidor**”, “**Sem nenhum cargo**” ou “**Sem nenhum cargo de uma lista**”: escolha então os cargos. Por padrão, “**Qualquer criador**”. |
-| “**Canal do convite**” | Somente os convites para esse canal. |
-| “**Nunca usado**” | Os convites que nunca foram usados. |
-| “**Sem expiração**” | Os convites que nunca expiram. |
-| “**Temporário**” | Os convites com adesão temporária. |
-| “**Idade e usos**” | Os convites com mais de um número de dias, ou usados mais de um número de vezes. |
-
-“**Prévia**” conta os convites afetados e mostra alguns deles, com o criador, os usos e o canal de cada um. Nada é excluído antes do clique em “**Excluir N convites**”. A exclusão continua mesmo se você fechar a mensagem: o resumo chega na mensagem e nos logs do servidor. A URL personalizada nunca é excluída.
-
-| | Gratuito | <span className="badge-premium">Premium</span> |
-|---|---|---|
-| Frequência | Um prune por semana | Um prune por dia |
-| Convites por prune | 100 no máximo: os menos usados, depois os mais antigos | Sem limite |
-
 ## Perguntas frequentes {#faq}
 
 ### O que acontece quando um servidor atinge 1.000 convites?

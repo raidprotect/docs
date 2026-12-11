@@ -76,7 +76,9 @@ The replies of `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#sta
 
 The posted reply is complete, nothing is hidden. On a `/modview` view, the member's internal note, linked accounts and last deleted message become visible to the whole channel: post it in a staff-only channel.
 
-On the posted message, only the person who ran the command can use the buttons.
+On the posted message, only the person who ran the command can use the buttons, as long as they can still run the command: their permissions are checked again at each click. One exception on a posted [`/modview`](./moderation.mdx#modview) view: the "**View all sanctions**" and "**Note**" buttons are also open to members who can run `/sanctions` or `/note`.
+
+A reason too long to fit in the buttons of the response (especially with composed emojis) is refused with a message.
 
 :::info
 RaidProtect needs the **Send Messages** permission in the channel (**Send Messages in Threads** in a thread). Without it, the reply stays private, with a warning that names the missing permission.

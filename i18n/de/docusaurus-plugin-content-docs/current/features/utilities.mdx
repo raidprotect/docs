@@ -295,7 +295,7 @@ Ist das Ziel ein Servermitglied, umfassen die zusätzlichen Informationen:
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Durch die Automoderation wegen des Benutzernamens unter Quarantäne gestellt.|
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Durch die Automoderation wegen des Tags oder Spitznamens unter Quarantäne gestellt.    |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Der Nutzer kann die Verifizierung des Servers umgehen.       |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Konto als Spammer markiert oder ungewöhnliche Aktivität festgestellt.   |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Konto als Spammer markiert oder ungewöhnliche Aktivität festgestellt. Siehe [Von Discord markierte Konten](./spammer-flag.md). |
 
 ## 🎨 Informationen zu einer Rolle {#roleinfo}
 
@@ -303,7 +303,7 @@ Der Befehl `/roleinfo` zeigt das Profil einer Rolle des Servers an, einschließl
 
 Verwenden Sie den Befehl: ```/roleinfo [Rolle]```
 
-Die Antwort ist ephemer: Nur Sie sehen sie. Jeder kann den Befehl ausführen, aber ein Teil des Profils ist den Moderatoren vorbehalten (dem Eigentümer oder einem Mitglied mit der Berechtigung **Administrator**, einer Verwaltungs- oder einer Moderationsberechtigung).
+Die Antwort ist ephemer: Nur Sie sehen sie. Jeder kann den Befehl ausführen, in der Grenze von 5 Profilen pro Minute und Mitglied, aber ein Teil des Profils ist den Moderatoren vorbehalten (dem Eigentümer oder einem Mitglied mit der Berechtigung **Administrator**, einer Verwaltungs- oder einer Moderationsberechtigung).
 
 **Für alle:**
 
@@ -323,7 +323,7 @@ Die Antwort ist ephemer: Nur Sie sehen sie. Jeder kann den Befehl ausführen, ab
 - **Von RaidProtect verwendet**: die Einstellungen, die die Rolle verwenden (Captcha, automatische Rollen, Rollen der Bots, Jail, Mute, Tag-Rolle, Dienst-Rolle, vertrauenswürdige Rolle der Meldungen, ignorierte Rollen…), jeweils mit einem Link, höchstens 10 Zeilen.
 
 :::info
-Der Befehl `roleinfo` ist [per Präfix verwendbar](../guides/prefix.md) (Alias `ri`), nur auf einem Server. Mit der [Logging Update](./logs.md) haben rollenbezogene Logs eine Schaltfläche „**Rolle**“, die dieses Profil öffnet.
+Der Befehl `roleinfo` ist [per Präfix verwendbar](../guides/prefix.md) (Alias `ri`), nur auf einem Server. Mit der [Logging Update](./logs.md) haben rollenbezogene Logs eine Schaltfläche „**Rolle**“, die dieses Profil öffnet, in der Grenze von 10 Öffnungen pro Minute und Mitglied.
 :::
 
 ## 📺 Informationen zu einem Kanal {#channel-info}
@@ -343,7 +343,7 @@ Das Profil zeigt:
 - **Von RaidProtect verwendet**: die Einstellungen, die den Kanal verwenden (Captcha, Logs, Willkommen, Meldungen, HoneyPot, DISCON…), und ein laufendes [`/lock`](./channel-lock.md#lock) oder [`/slowmode`](./moderation.mdx#slowmode).
 
 :::info
-Ein Kanal, den Sie nicht sehen können, ein Kanal eines anderen Servers und ein gelöschter Kanal erhalten dieselbe Antwort: RaidProtect verrät nicht, dass ein privater Kanal existiert. Private Threads sind den Moderatoren vorbehalten. Mit der [Logging Update](./logs.md) haben Logs zu einem Kanal oder Thread eine Schaltfläche „**Kanal**“, die dieses Profil öffnet.
+Ein Kanal, den Sie nicht sehen können, ein Kanal eines anderen Servers und ein gelöschter Kanal erhalten dieselbe Antwort: RaidProtect verrät nicht, dass ein privater Kanal existiert. Private Threads sind den Moderatoren vorbehalten. Mit der [Logging Update](./logs.md) haben Logs zu einem Kanal oder Thread eine Schaltfläche „**Kanal**“, die dieses Profil öffnet, in der Grenze von 10 Öffnungen pro Minute und Mitglied.
 :::
 
 ## 😀 Emojis des Servers {#emojis}
@@ -363,7 +363,7 @@ Ersetzen Sie `(emoji)` durch ein Emoji des Servers (während der Eingabe vorgesc
 - Eine Warnung, wenn das Emoji **nicht verfügbar** ist, weil der Server die Boost-Stufe verloren hat, die seinen Platz freigab.
 - Die Schaltflächen „**Bild öffnen**“ und „**Zugriff verwalten**“, die `/emojis roles` öffnet.
 
-Ein von einem anderen Server eingefügtes Emoji erhält ein reduziertes Profil, ein Standard-Emoji von Discord sein eigenes Profil.
+Ein von einem anderen Server eingefügtes Emoji erhält ein reduziertes Profil, ein Standard-Emoji von Discord sein eigenes Profil. Der Befehl ist auf 5 Verwendungen pro Minute und Mitglied begrenzt; die Schaltfläche „**Emoji**“ der Logs auf 10 Öffnungen pro Minute.
 
 ### Rollen eines Emojis {#emojis-roles}
 
@@ -375,7 +375,7 @@ Discord erlaubt es, ein benutzerdefiniertes Emoji bestimmten Rollen vorzubehalte
 2. Wählen Sie die Rollen aus.
 3. Klicken Sie auf „**Speichern**“, aktiv, sobald sich die Auswahl ändert.
 
-Mit „**Alle außer diesen Rollen**“ gibt RaidProtect allen anderen Rollen des Servers Zugriff: Ein Mitglied, das auch eine andere Rolle trägt, behält den Zugriff, und ein Mitglied ohne Rolle verliert ihn. Ohne gewählte Rolle kann jeder das Emoji verwenden.
+Mit „**Alle außer diesen Rollen**“ gibt RaidProtect allen anderen Rollen des Servers Zugriff: Ein Mitglied, das auch eine andere Rolle trägt, behält den Zugriff, und ein Mitglied ohne Rolle verliert ihn. Ohne gewählte Rolle kann jeder das Emoji verwenden. Der Befehl ist auf 5 Verwendungen pro Minute und Mitglied begrenzt, das Speichern auf 3 pro Minute.
 
 :::info
 Sie brauchen die Berechtigung **Ausdrücke verwalten**, und RaidProtect ebenfalls. Von einer Integration verwaltete Emojis (zum Beispiel Twitch) können nicht reserviert werden: Discord erlaubt es nicht. Mit der [Logging Update](./logs.md) haben Logs zu einem Emoji eine Schaltfläche „**Emoji**“, die sein Profil öffnet.
