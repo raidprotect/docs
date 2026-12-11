@@ -8579,5 +8579,14 @@
   },
   "mockup.v2.files.ignored.short": {
     "message": "このルールが通過させるロール、メンバー。"
+  },
+  "mockup.v2.welcome.leaveDelete": {
+    "message": "すぐ退出したら歓迎メッセージを削除"
+  },
+  "mockup.v2.welcome.leaveDeleteDesc": {
+    "message": "30分以内に退出すると歓迎メッセージが削除されます（プレミアムは24時間）。"
+  },
+  "mockup.v2.captcha.timeout1h": {
+    "message": "1時間"
   }
 }

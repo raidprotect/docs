@@ -188,12 +188,26 @@ La scelta “**Tentativi esauriti: Jail**” mette il membro in [jail](./sanctio
 Per un server community aperto a tutti, mantieni l'attivazione **Permanente**, 3 tentativi e 30 secondi, con “**Tentativi esauriti: Blocca 10 min**”: un vero membro che sbaglia riprova subito, mentre uno script perde tempo. Per un server più chiuso, in cui si entra soprattutto su invito, preferisci l'attivazione **Automatica**: il captcha si impone solo durante un raid o un'allerta DISCON elevata, secondo l'[Auto RaidMode](./raid-mode.md#action).
 :::
 
+### Promemoria ai non verificati <span className="badge-premium">Premium</span> {#reminder}
+
+Un membro che non ha risolto il captcha spesso se ne dimentica. Con il [Premium](/it/premium), RaidProtect glielo ricorda: nei giorni scelti, menziona il ruolo **@Non verificato** nel canale del captcha, poi elimina il messaggio uno o due secondi dopo. Ogni membro che non lo ha risolto riceve una notifica che lo riporta al captcha, senza che il canale conservi tracce.
+
+Clicca su “**Promemoria**”, accanto a “**Difficoltà**”, per impostarlo in una finestra:
+
+| Impostazione | Valori |
+|---|---|
+| “**Frequenza**” | “**Ogni giorno**”, oppure un giorno ogni 2-7 |
+| “**Fascia, nel fuso orario del server**” | una fascia di 3 ore, da “**Tra le 0 e le 3**” a “**Tra le 21 e le 0**” |
+| “**Tranne questi giorni**” | i giorni della settimana in cui il promemoria non parte, ad esempio il fine settimana |
+
+L'orario di invio cambia ogni giorno all'interno della fascia, secondo il [fuso orario del server](./transparency.md#recap-schedule). Non viene inviato nulla se nessun membro ha il ruolo **@Non verificato**. Se RaidProtect non può scrivere nel canale del captcha, la riga “**Promemoria ai non verificati**” mostra un avviso e indica i permessi mancanti.
+
 ### Tempo prima dell'espulsione {#timeout}
 
-Il selettore “**Tempo prima dell'espulsione**” propone “**Disattivato**” (predefinito), 5, 15 o 30 minuti, oppure un “**Valore personalizzato**” da 30 secondi a 30 minuti. Questo tempo viene contato dall'arrivo del membro: se non è verificato in tempo, subisce la tua azione di fallimento (espulsione, jail o blocco). La scadenza sopravvive a un riavvio del bot.
+Il selettore “**Tempo prima dell'espulsione**” propone “**Disattivato**” (predefinito), 5, 15 o 30 minuti, 1 ora, oppure un “**Valore personalizzato**” da 30 secondi a 1 ora, fino a 24 ore con il [Premium](/it/premium). Questo tempo viene contato dall'arrivo del membro: se non è verificato in tempo, subisce la tua azione di fallimento (espulsione, jail o blocco). La scadenza sopravvive a un riavvio del bot.
 
 :::warning
-Con il tempo disattivato, gli account non verificati restano sul server e possono scrivere nei MP ai tuoi membri. Imposta un tempo, oppure chiudi i MP con la [Chiusura dei MP](./dm-lock.mdx).
+Con il tempo disattivato, gli account non verificati restano sul server e possono scrivere nei MP ai tuoi membri. Imposta un tempo, oppure chiudi i MP con la [Chiusura dei MP](./dm-lock.mdx). Oltre i 15 minuti, la schermata ti chiede anche di attivare la Chiusura dei MP: per tutto questo tempo, gli account non verificati restano sul server.
 :::
 
 :::tip Quale tempo scegliere?
@@ -247,6 +261,17 @@ Il ruolo automatico non si regola più nel captcha: è passato ai [Ruoli automat
 :::tip Assegna il ruolo membro dopo la verifica
 Metti nei ruoli automatici quello che apre i tuoi canali: viene assegnato solo al superamento del captcha, quindi un account che non è stato verificato non vede i tuoi canali, se sono riservati a quel ruolo.
 :::
+
+### Rimandare un membro al captcha {#reverify}
+
+Un account ti sembra sospetto dopo il suo arrivo, o è stato verificato prima che attivassi il captcha? Rimandalo al captcha:
+
+- con il comando ```/reverify (membro) [motivo]```;
+- oppure con un clic destro sul membro: **App** → **Invia al captcha**.
+
+Il membro perde i suoi ruoli, riceve **@Non verificato** e rifà la verifica come un nuovo arrivato. Se la supera, i suoi ruoli gli vengono restituiti. Se fallisce, si applica la tua regola di fallimento (espulsione, jail o blocco), così come il [tempo prima dell'espulsione](#timeout). Il rinvio viene registrato nella sua fedina come sanzione “**Rinvio al captcha**”.
+
+Serve il permesso `Escludere temporaneamente i membri`, e RaidProtect ha bisogno di `Gestire i ruoli` e `Espellere i membri`. Il rinvio è rifiutato per il proprietario del server, per un membro il cui ruolo più alto è pari o superiore al tuo, per un membro già in verifica e per un membro in jail: togli prima il suo jail, altrimenti superare il captcha gli restituirebbe l'accesso che il jail gli toglie.
 
 ### Bypass del captcha {#bypass}
 

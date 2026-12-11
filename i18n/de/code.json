@@ -8579,5 +8579,14 @@
   },
   "mockup.v2.files.ignored.short": {
     "message": "Rollen und Mitglieder, die diese Regel durchlässt."
+  },
+  "mockup.v2.welcome.leaveDelete": {
+    "message": "Willkommensnachricht löschen, wenn das Mitglied schnell geht"
+  },
+  "mockup.v2.welcome.leaveDeleteDesc": {
+    "message": "Geht es innerhalb von 30 Minuten (24 Stunden mit Premium), wird die Nachricht gelöscht."
+  },
+  "mockup.v2.captcha.timeout1h": {
+    "message": "1 Stunde"
   }
 }

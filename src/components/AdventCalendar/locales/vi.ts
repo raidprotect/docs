@@ -113,6 +113,15 @@ const locale: AdventLocale = {
         "`/sanctions search` tìm một hình phạt theo lý do của nó, và [`/sanctions clear`](/docs/features/sanctions#clear) nhận thêm bộ lọc.",
       ],
     },
+    11: {
+      emoji: '1398382544038269019',
+      title: "Quay lại captcha",
+      items: [
+        "[`/reverify`](/docs/features/captcha#reverify): gửi một thành viên quay lại captcha, họ lấy lại vai trò sau khi được xác minh.",
+        "**Premium**: [nhắc nhở người chưa xác minh](/docs/features/captcha#reminder) gửi thông báo cho những ai chưa giải captcha.",
+        "[Tin nhắn chào mừng](/docs/features/onboarding#welcome-mention) bị xóa nếu thành viên rời đi sớm.",
+      ],
+    },
   },
 };
 

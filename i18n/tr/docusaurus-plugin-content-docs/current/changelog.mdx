@@ -8,8 +8,14 @@ RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
 ## 3.7.X Advent Takvimi (Aralık 2026) {#3-7-0}
 
-1 Aralık'tan beri her gün bir yenilik yayınlıyoruz: bu, RaidProtect'in Advent Takvimi. Yenilikler, bir sonraki büyük güncellemeye kadar 3.7.0'dan 3.7.11'e kadarki sürümlerle burada gün gün toplanır.
+1 Aralık'tan beri her gün bir yenilik yayınlıyoruz: bu, RaidProtect'in Advent Takvimi. Yenilikler, bir sonraki büyük güncellemeye kadar 3.7.0'dan 3.7.12'ye kadarki sürümlerle burada gün gün toplanır.
 
+- **11. gün (11.12), captcha ve karşılama**:
+  - Yeni [`/reverify`](./features/captcha.md#reverify) komutu ve bir üyeye sağ tıkla **Captcha'ya gönder**: üye rollerini kaybeder, captcha'yı yeniden yapar ve doğrulandığında rollerini geri alır. Tüm sunucularda kullanılabilir.
+  - [Doğrulanmamışlara hatırlatma](./features/captcha.md#reminder) (**Premium**): seçilen günlerde RaidProtect, captcha kanalında **@Doğrulanmamış** rolünü etiketler ve ardından mesajı siler; böylece captcha'yı çözmemiş üyeler bilgilendirilir.
+  - Captcha'da [atılmadan önceki süre](./features/captcha.md#timeout): 1 saate kadar, **Premium** ile 24 saate kadar. 15 dakikanın üzerinde ekran, DM Kapatma'yı etkinleştirmenizi ister.
+  - Karşılama mesajı: yeni [seçenek](./features/onboarding.md#welcome-mention) “**Üye çabuk ayrılırsa karşılamayı sil**”, üye 30 dakika içinde (**Premium** ile 24 saat) sunucudan ayrılırsa.
+  - Yeni [`{server.human_count}`](./features/onboarding.md#welcome-text) değişkeni: botlar hariç üye sayısı. Karşılama kartı artık üye numarasında botları saymıyor. <SuggestionLink id="610" />
 - **10. gün (10.12), yaptırımlar**:
   - Yeni [`/sanctions stats`](./features/sanctions.mdx#stats) komutu: sunucunun 7 günden 12 aya kadar yaptırımları; bir grafik, türe göre dağılım, en aktif moderatörler ve en çok yaptırım alan üyelerle. Dönem başına 2.000 yaptırıma kadar ücretsiz, **Premium** ile 100.000'e kadar; son 7 gün her zaman erişilebilir kalır.
   - [`/sanctions search`](./features/sanctions.mdx#search) komutunda yeni `reason` seçeneği: bir yaptırımı sebebindeki bir kelimeyle bulun.

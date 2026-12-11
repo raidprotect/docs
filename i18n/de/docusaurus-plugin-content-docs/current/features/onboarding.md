@@ -13,7 +13,7 @@ Wenn ein Nutzer Ihrem Server beitritt, greifen vor seiner Aufnahme der [Raid-Mod
 
 ## 👋 Willkommensnachricht {#welcome-message}
 
-Die Willkommensnachricht wird im Kanal Ihrer Wahl gesendet, wenn ein Mitglied auf dem Server aufgenommen wird. Sie enthält eine für jedes Mitglied erzeugte **Willkommenskarte** (sein Avatar, „Willkommen auf“ gefolgt vom Servernamen und seine Mitgliedsnummer), der Ihr Text vorangestellt ist, falls Sie einen geschrieben haben.
+Die Willkommensnachricht wird im Kanal Ihrer Wahl gesendet, wenn ein Mitglied auf dem Server aufgenommen wird. Sie enthält eine für jedes Mitglied erzeugte **Willkommenskarte** (sein Avatar, „Willkommen auf“ gefolgt vom Servernamen und seine Mitgliedsnummer, ohne Bots gezählt), der Ihr Text vorangestellt ist, falls Sie einen geschrieben haben.
 
 <Settings start="welcome" />
 
@@ -55,6 +55,7 @@ Solange Sie nie einen Text festgelegt haben, verwendet die Nachricht den Standar
 | `{user.created}` | Das Erstellungsdatum seines Kontos, relativ (zum Beispiel „vor 3 Jahren“) |
 | `{server.name}` | Der Name des Servers |
 | `{server.member_count}` | Die Anzahl der Mitglieder des Servers |
+| `{server.human_count}` | Die Anzahl der Mitglieder des Servers, ohne Bots |
 | `{server.id}` | Die Kennung des Servers |
 
 :::tip
@@ -81,6 +82,7 @@ Die Zeile „**Optionen**“ fasst die Optionen der Nachricht zusammen. Klicken 
 <SettingsModal name="welcomeOptions" />
 
 - „**Mitglied erwähnen**“, standardmäßig angekreuzt: Seine Erwähnung benachrichtigt das Mitglied, wenn seine Willkommensnachricht gepostet wird. Sie erwähnt nur die Neuankömmlinge, niemals @everyone oder Rollen.
+- „**Willkommensnachricht löschen, wenn das Mitglied schnell geht**“, standardmäßig nicht angekreuzt: Verlässt das Mitglied den Server innerhalb von 30 Minuten (24 Stunden mit [Premium](/de/premium)), wird seine Willkommensnachricht gelöscht. Gruppenweise Abgänge, zum Beispiel nach einem Raid, werden gemeinsam behandelt.
 
 ### Schaltflächen {#welcome-buttons}
 

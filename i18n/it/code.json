@@ -8579,5 +8579,14 @@
   },
   "mockup.v2.files.ignored.short": {
     "message": "Ruoli e membri che questa regola lascia passare."
+  },
+  "mockup.v2.welcome.leaveDelete": {
+    "message": "Elimina il benvenuto se il membro se ne va presto"
+  },
+  "mockup.v2.welcome.leaveDeleteDesc": {
+    "message": "Se se ne va entro 30 minuti (24 ore con premium), il suo messaggio viene eliminato."
+  },
+  "mockup.v2.captcha.timeout1h": {
+    "message": "1 ora"
   }
 }

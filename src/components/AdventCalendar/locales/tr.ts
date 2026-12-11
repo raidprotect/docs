@@ -113,6 +113,15 @@ const locale: AdventLocale = {
         "`/sanctions search` bir yaptırımı sebebinden bulur, [`/sanctions clear`](/docs/features/sanctions#clear) ise filtre kabul eder.",
       ],
     },
+    11: {
+      emoji: '1398382544038269019',
+      title: "Captcha'ya geri dönüş",
+      items: [
+        "[`/reverify`](/docs/features/captcha#reverify): bir üyeyi captcha'ya geri gönderin, doğrulandıktan sonra rollerini geri alır.",
+        "**Premium**: [doğrulanmamışlara hatırlatma](/docs/features/captcha#reminder), captcha'yı çözmeyenlere bildirim gönderir.",
+        "Üye çabuk ayrılırsa [karşılama mesajı](/docs/features/onboarding#welcome-mention) silinir.",
+      ],
+    },
   },
 };
 

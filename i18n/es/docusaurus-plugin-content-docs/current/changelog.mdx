@@ -9,8 +9,14 @@ Descubre la lista detallada de cambios realizados en RaidProtect.
 
 ## 3.7.X Calendario de Adviento (diciembre de 2026) {#3-7-0}
 
-Desde el 1 de diciembre, publicamos una novedad al día: es el calendario de Adviento de RaidProtect. Se reúnen aquí día a día, de las versiones 3.7.0 a 3.7.11, hasta la próxima gran actualización.
+Desde el 1 de diciembre, publicamos una novedad al día: es el calendario de Adviento de RaidProtect. Se reúnen aquí día a día, de las versiones 3.7.0 a 3.7.12, hasta la próxima gran actualización.
 
+- **Día 11 (11/12), captcha y bienvenida**:
+  - Nuevo comando [`/reverify`](./features/captcha#reverify), y clic derecho **Enviar al captcha** sobre un miembro: pierde sus roles, rehace el captcha y los recupera una vez verificado. Disponible en todos los servidores.
+  - [Recordatorio a no verificados](./features/captcha#reminder) (**Premium**): los días elegidos, RaidProtect menciona el rol **@No verificado** en el canal del captcha y luego borra el mensaje, para notificar a quienes no lo han resuelto.
+  - [Plazo antes de la expulsión](./features/captcha#timeout) del captcha: hasta 1 hora, 24 horas con el **Premium**. Pasados 15 minutos, la pantalla pide activar el Bloqueo de MD.
+  - Mensaje de bienvenida: nueva [opción](./features/onboarding#welcome-mention) “**Eliminar la bienvenida si el miembro se va pronto**”, si el miembro abandona el servidor en los 30 minutos siguientes (24 horas con el **Premium**).
+  - Nueva variable [`{server.human_count}`](./features/onboarding#welcome-text), el número de miembros sin los bots. La tarjeta de bienvenida ya no cuenta los bots en el número de miembro. <SuggestionLink id="610" />
 - **Día 10 (10/12), sanciones**:
   - Nuevo comando [`/sanctions stats`](./features/sanctions.mdx#stats): las sanciones del servidor de 7 días a 12 meses, con un gráfico, el reparto por tipo, los moderadores más activos y los miembros más sancionados. Gratuito hasta 2.000 sanciones por período, hasta 100.000 con **Premium**; los últimos 7 días siguen siempre disponibles.
   - Nueva opción `reason` en [`/sanctions search`](./features/sanctions.mdx#search): encuentra una sanción por una palabra de su razón.

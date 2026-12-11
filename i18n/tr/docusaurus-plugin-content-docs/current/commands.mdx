@@ -47,6 +47,7 @@ Tüm RaidProtect komutları, kategoriye göre gruplandırılmıştır. Ayrıntı
 | [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--delete-invites] [--silent] [reason]` | Bir üyeyi Jail rolü aracılığıyla hapseder. |
 | [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]` | Bir üyeyi belirli bir süre için hapseder. |
 | [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@member) [--silent] [reason]` | Bir üyeyi Jail'den çıkarır. |
+| [`/reverify`](./features/captcha.md#reverify) | `/reverify (@member) [reason]` | Bir üyeyi captcha'ya geri gönderir: doğrulandıktan sonra rollerini geri alır. |
 | [`/warn`](./features/moderation.mdx#warn) | `/warn (@member) [--silent] [reason]` | Bir üyeyi DM ile resmen uyarır. |
 
 ### Moderasyon araçları
@@ -144,7 +145,7 @@ Tüm RaidProtect komutları, kategoriye göre gruplandırılmıştır. Ayrıntı
 
 Bazı eylemler sağ tıkla, **Uygulamalar** menüsünde açılır:
 
-- Bir üyede: **Modview'i Aç** ([moderasyon görünümü](./features/moderation.mdx#modview)), **Yaptırım uygula** ([tek pencerede yaptırım](./features/moderation.mdx#context-menu)), **Discord Yaptırımları** ([Discord yaptırımları](./features/utilities.mdx#discord-sanctions)) ve **Kullanıcıyı bildir** ([bildirim](./features/reports.md)).
+- Bir üyede: **Modview'i Aç** ([moderasyon görünümü](./features/moderation.mdx#modview)), **Yaptırım uygula** ([tek pencerede yaptırım](./features/moderation.mdx#context-menu)), **Discord Yaptırımları** ([Discord yaptırımları](./features/utilities.mdx#discord-sanctions)), **Captcha'ya gönder** ([captcha'ya geri gönderme](./features/captcha.md#reverify)) ve **Kullanıcıyı bildir** ([bildirim](./features/reports.md)).
 - Bir mesajda: **Bu mesajı bildir** ([bildirim](./features/reports.md)).
 
 ---

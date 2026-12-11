@@ -8579,5 +8579,14 @@
   },
   "mockup.v2.files.ignored.short": {
     "message": "Bu kuralın geçmesine izin verdiği roller ve üyeler."
+  },
+  "mockup.v2.welcome.leaveDelete": {
+    "message": "Üye çabuk ayrılırsa karşılamayı sil"
+  },
+  "mockup.v2.welcome.leaveDeleteDesc": {
+    "message": "30 dakika içinde ayrılırsa (premium ile 24 saat) mesajı silinir."
+  },
+  "mockup.v2.captcha.timeout1h": {
+    "message": "1 saat"
   }
 }

@@ -188,12 +188,26 @@ Lựa chọn “**Hết lượt thử: Jail**” đưa thành viên vào [jail](
 Với một máy chủ cộng đồng mở cho mọi người, hãy giữ kích hoạt **Luôn luôn**, 3 lượt thử và 30 giây, với “**Hết lượt thử: Chặn 10 phút**”: một thành viên thật lỡ nhầm sẽ nhanh chóng thử lại, còn một script thì mất thời gian vô ích. Với một máy chủ khép kín hơn, nơi người ta chủ yếu vào bằng lời mời, hãy chọn kích hoạt **Tự động**: captcha chỉ được áp dụng trong một đợt raid hoặc một cảnh báo DISCON cao, tùy theo [Auto RaidMode](./raid-mode.md#action).
 :::
 
+### Nhắc người chưa xác minh <span className="badge-premium">Premium</span> {#reminder}
+
+Một thành viên chưa giải captcha thường quên mất nó. Với [Premium](/vi/premium), RaidProtect nhắc họ: vào các ngày bạn chọn, bot nhắc đến vai trò **@Chưa xác minh** trong kênh captcha, rồi xóa tin nhắn sau một đến hai giây. Mỗi thành viên chưa giải captcha nhận được một thông báo đưa họ quay lại captcha, mà kênh không để lại dấu vết nào.
+
+Nhấp vào “**Nhắc nhở**”, bên cạnh “**Độ khó**”, để chỉnh trong một cửa sổ:
+
+| Cài đặt | Giá trị |
+|---|---|
+| “**Tần suất**” | “**Mỗi ngày**”, hoặc cứ 2 đến 7 ngày một lần |
+| “**Khung giờ, theo múi giờ máy chủ**” | một khung 3 giờ, từ “**Từ 0h đến 3h**” đến “**Từ 21h đến 0h**” |
+| “**Trừ các ngày này**” | các ngày trong tuần không gửi lời nhắc, ví dụ cuối tuần |
+
+Giờ gửi thay đổi mỗi ngày trong khung giờ, theo [múi giờ của máy chủ](./transparency.md#recap-schedule). Sẽ không có gì được gửi nếu không thành viên nào có vai trò **@Chưa xác minh**. Nếu RaidProtect không viết được trong kênh captcha, dòng “**Nhắc người chưa xác minh**” hiển thị một cảnh báo và nêu tên các quyền còn thiếu.
+
 ### Thời gian chờ trước khi đuổi {#timeout}
 
-Bộ chọn “**Thời gian trước khi bị đuổi**” đề xuất “**Tắt**” (mặc định), 5, 15 hoặc 30 phút, hoặc một “**Giá trị tùy chỉnh**” từ 30 giây đến 30 phút. Thời gian chờ này được tính ngay từ khi thành viên vào: nếu họ không được xác minh kịp thời, họ chịu hành động thất bại của bạn (đuổi, jail hoặc chặn). Thời hạn vẫn còn hiệu lực sau khi bot khởi động lại.
+Bộ chọn “**Thời gian trước khi bị đuổi**” đề xuất “**Tắt**” (mặc định), 5, 15 hoặc 30 phút, 1 giờ, hoặc một “**Giá trị tùy chỉnh**” từ 30 giây đến 1 giờ, tối đa 24 giờ với [Premium](/vi/premium). Thời gian chờ này được tính ngay từ khi thành viên vào: nếu họ không được xác minh kịp thời, họ chịu hành động thất bại của bạn (đuổi, jail hoặc chặn). Thời hạn vẫn còn hiệu lực sau khi bot khởi động lại.
 
 :::warning
-Khi thời gian chờ bị tắt, các tài khoản chưa xác minh ở lại máy chủ và có thể nhắn tin riêng cho các thành viên của bạn. Hãy đặt một thời gian chờ, hoặc đóng tin nhắn riêng bằng [Đóng tin nhắn riêng](./dm-lock.mdx).
+Khi thời gian chờ bị tắt, các tài khoản chưa xác minh ở lại máy chủ và có thể nhắn tin riêng cho các thành viên của bạn. Hãy đặt một thời gian chờ, hoặc đóng tin nhắn riêng bằng [Đóng tin nhắn riêng](./dm-lock.mdx). Quá 15 phút, màn hình cũng yêu cầu bạn bật Đóng tin nhắn riêng: trong suốt thời gian chờ đó, các tài khoản chưa xác minh vẫn ở lại máy chủ.
 :::
 
 :::tip Nên chọn thời gian chờ nào?
@@ -247,6 +261,17 @@ Vai trò tự động không còn được chỉnh trong captcha: nó đã chuy�
 :::tip Cấp vai trò thành viên sau khi xác minh
 Hãy đặt vào vai trò tự động vai trò mở các kênh của bạn: nó chỉ được cấp khi vượt qua captcha, nên một tài khoản chưa được xác minh sẽ không thấy các kênh của bạn, nếu chúng chỉ dành cho vai trò đó.
 :::
+
+### Gửi lại một thành viên tới captcha {#reverify}
+
+Một tài khoản có vẻ đáng ngờ sau khi vào, hoặc đã được xác minh trước khi bạn bật captcha? Hãy gửi họ lại tới captcha:
+
+- bằng lệnh ```/reverify (thành viên) [lý do]``` ;
+- hoặc bằng cách nhấp chuột phải vào thành viên: **Ứng dụng** → **Gửi tới captcha**.
+
+Thành viên mất các vai trò của mình, nhận **@Chưa xác minh** và xác minh lại như một người mới vào. Nếu họ vượt qua, các vai trò được trả lại. Nếu họ thất bại, quy tắc thất bại của bạn được áp dụng (đuổi, jail hoặc chặn), cũng như [thời gian chờ trước khi đuổi](#timeout). Việc gửi lại được ghi vào lịch sử hình phạt của họ như một hình phạt “**Gửi lại tới captcha**”.
+
+Bạn cần quyền `Loại trừ tạm thời thành viên`, và RaidProtect cần `Quản lý vai trò` và `Đuổi thành viên`. Việc gửi lại bị từ chối với chủ sở hữu máy chủ, với thành viên có vai trò cao nhất ngang hoặc cao hơn vai trò của bạn, với thành viên đang trong quá trình xác minh, và với thành viên đang ở jail: hãy gỡ jail trước, nếu không việc vượt qua captcha sẽ trả lại quyền truy cập mà jail đã lấy đi.
 
 ### Bypass captcha {#bypass}
 

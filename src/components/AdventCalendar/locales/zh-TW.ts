@@ -113,6 +113,15 @@ const locale: AdventLocale = {
         "`/sanctions search` 可依原因找到處罰，[`/sanctions clear`](/docs/features/sanctions#clear) 支援篩選條件。",
       ],
     },
+    11: {
+      emoji: '1398382544038269019',
+      title: "重新驗證",
+      items: [
+        "[`/reverify`](/docs/features/captcha#reverify)：將成員送回驗證碼，驗證通過後恢復其身分組。",
+        "**Premium**：[未驗證提醒](/docs/features/captcha#reminder)會通知尚未完成驗證碼的成員。",
+        "成員很快離開時，[歡迎訊息](/docs/features/onboarding#welcome-mention)會被刪除。",
+      ],
+    },
   },
 };
 

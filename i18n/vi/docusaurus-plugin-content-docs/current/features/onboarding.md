@@ -13,7 +13,7 @@ Khi một người dùng tham gia máy chủ của bạn, [chế độ raid](./r
 
 ## 👋 Tin nhắn chào mừng {#welcome-message}
 
-Tin nhắn chào mừng được gửi vào kênh bạn chọn khi một thành viên được chấp nhận vào máy chủ. Nó chứa một **thẻ chào mừng** được tạo cho từng thành viên (ảnh đại diện của họ, “Chào mừng đến với” theo sau là tên máy chủ, và số thứ tự thành viên của họ), đứng sau văn bản của bạn nếu bạn đã viết một đoạn.
+Tin nhắn chào mừng được gửi vào kênh bạn chọn khi một thành viên được chấp nhận vào máy chủ. Nó chứa một **thẻ chào mừng** được tạo cho từng thành viên (ảnh đại diện của họ, “Chào mừng đến với” theo sau là tên máy chủ, và số thứ tự thành viên của họ, không tính bot), đứng sau văn bản của bạn nếu bạn đã viết một đoạn.
 
 <Settings start="welcome" />
 
@@ -55,6 +55,7 @@ Chừng nào bạn chưa từng đặt văn bản, tin nhắn dùng văn bản m
 | `{user.created}` | Ngày tạo tài khoản của họ, dạng tương đối (ví dụ “3 năm trước”) |
 | `{server.name}` | Tên máy chủ |
 | `{server.member_count}` | Số thành viên của máy chủ |
+| `{server.human_count}` | Số thành viên của máy chủ, không tính bot |
 | `{server.id}` | ID của máy chủ |
 
 :::tip
@@ -81,6 +82,7 @@ Dòng “**Tùy chọn**” tóm tắt các tùy chọn của tin nhắn. Nhấp
 <SettingsModal name="welcomeOptions" />
 
 - “**Nhắc đến thành viên**”, được đánh dấu theo mặc định: lượt nhắc đến sẽ thông báo cho thành viên mới khi tin nhắn chào mừng của họ được đăng. Nó chỉ nhắc đến những người mới vào, không bao giờ nhắc @everyone hay các vai trò.
+- “**Xóa lời chào nếu thành viên rời đi sớm**”, không đánh dấu theo mặc định: nếu thành viên rời máy chủ trong vòng 30 phút (24 giờ với [Premium](/vi/premium)), tin nhắn chào mừng của họ bị xóa. Các lượt rời đi hàng loạt, ví dụ sau một cuộc raid, được xử lý cùng nhau.
 
 ### Nút {#welcome-buttons}
 

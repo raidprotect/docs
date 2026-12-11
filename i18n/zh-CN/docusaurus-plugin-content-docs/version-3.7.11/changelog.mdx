@@ -8,8 +8,14 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 ## 3.7.X 降临节日历（2026 年 12 月） {#3-7-0}
 
-从 12 月 1 日起，我们每天推出一项新功能：这就是 RaidProtect 的降临节日历。这些新功能按天汇总于此，涵盖 3.7.0 至 3.7.11 版本，直到下一次大更新。
+从 12 月 1 日起，我们每天推出一项新功能：这就是 RaidProtect 的降临节日历。这些新功能按天汇总于此，涵盖 3.7.0 至 3.7.12 版本，直到下一次大更新。
 
+- **第 11 天（12 月 11 日），验证码与欢迎**：
+  - 新增 [`/reverify`](/zh-CN/docs/beta/features/captcha#reverify) 命令，以及对成员右键点击的“**发送至验证码**”：他会失去身份组，重新完成验证码，通过后身份组会归还给他。所有服务器均可使用。
+  - [未验证成员提醒](/zh-CN/docs/beta/features/captcha#reminder)（**Premium**）：在所选日期，RaidProtect 会在验证频道提及 **@未验证** 身份组，随后删除该消息，通知尚未完成验证的成员。
+  - 验证码的[踢出前的时间](/zh-CN/docs/beta/features/captcha#timeout)：最长 1 小时，**Premium** 最长 24 小时。超过 15 分钟时，界面会提示启用私信锁定。
+  - 欢迎消息：新增[选项](/zh-CN/docs/beta/features/onboarding#welcome-mention)“**成员很快离开时删除欢迎消息**”，适用于成员在 30 分钟内（**Premium** 为 24 小时）离开服务器的情况。
+  - 新增变量 [`{server.human_count}`](/zh-CN/docs/beta/features/onboarding#welcome-text)，即不含机器人的成员数量。欢迎卡片的成员序号不再计入机器人。 <SuggestionLink id="610" />
 - **第 10 天（12 月 10 日），处罚**：
   - 新增 [`/sanctions stats`](./features/sanctions.mdx#stats) 命令：查看服务器在 7 天至 12 个月内的处罚，包括图表、按类型的分布、最活跃的管理员和被处罚最多的成员。每个时间段最多 2,000 条处罚可免费查看，**Premium** 最多 100,000 条；最近 7 天始终可查看。
   - [`/sanctions search`](./features/sanctions.mdx#search) 新增 `reason` 选项：通过原因中的某个词找到处罚。

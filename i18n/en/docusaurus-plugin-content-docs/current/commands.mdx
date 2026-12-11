@@ -47,6 +47,7 @@ All RaidProtect commands, grouped by category. Click a command name to access it
 | [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--delete-invites] [--silent] [reason]` | Jails a member via the Jail role. |
 | [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]` | Jails a member for a defined duration. |
 | [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@member) [--silent] [reason]` | Releases a member from Jail. |
+| [`/reverify`](./features/captcha.md#reverify) | `/reverify (@member) [reason]` | Sends a member back to the captcha: they get their roles back once verified. |
 | [`/warn`](./features/moderation.mdx#warn) | `/warn (@member) [--silent] [reason]` | Formally warns a member by DM. |
 
 ### Moderation tools
@@ -144,7 +145,7 @@ All RaidProtect commands, grouped by category. Click a command name to access it
 
 Some actions open with a right-click, in the **Apps** menu:
 
-- On a member: **Open Modview** ([moderation view](./features/moderation.mdx#modview)), **Sanction User** ([sanction in a single window](./features/moderation.mdx#context-menu)), **Discord Sanctions** ([Discord sanctions](./features/utilities.mdx#discord-sanctions)) and **Report User** ([report](./features/reports.md)).
+- On a member: **Open Modview** ([moderation view](./features/moderation.mdx#modview)), **Sanction User** ([sanction in a single window](./features/moderation.mdx#context-menu)), **Discord Sanctions** ([Discord sanctions](./features/utilities.mdx#discord-sanctions)), **Send to captcha** ([sending back to the captcha](./features/captcha.md#reverify)) and **Report User** ([report](./features/reports.md)).
 - On a message: **Report Message** ([report](./features/reports.md)).
 
 ---

@@ -98,6 +98,7 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
           { label: "5 minutes", emoji: "iconTime" },
           { label: "15 minutes", emoji: "iconTime" },
           { label: "30 minutes", emoji: "iconTime" },
+          { label: t("captcha.timeout1h", "1 heure"), emoji: "iconTime" },
           custom(),
         ]),
         text(`-# ${t("captcha.timeoutOffHint", "Les comptes non vérifiés restent sur le serveur et peuvent écrire en MP aux membres. Mettez un délai, ou fermez les MP avec /dmlock.")}`),
@@ -287,6 +288,7 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
       items: [
         checkField(t("welcome.options", "Options"), [
           { label: t("welcome.mention", "Mentionner le membre"), description: t("welcome.mentionDesc", "Sa mention le notifie à l'envoi du message."), checked: true },
+          { label: t("welcome.leaveDelete", "Supprimer la bienvenue si le membre repart vite"), description: t("welcome.leaveDeleteDesc", "S'il repart dans les 30 minutes (24 heures en premium), son message est supprimé.") },
         ]),
       ],
     }),

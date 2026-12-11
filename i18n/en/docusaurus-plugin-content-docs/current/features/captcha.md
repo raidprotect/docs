@@ -188,12 +188,26 @@ The "**Attempts exhausted: Jail**" choice puts the member in [jail](./sanctions.
 For a community server open to everyone, keep the **Always** trigger, 3 attempts and 30 seconds, with "**Attempts exhausted: Block 10 min**": a real member who makes a mistake tries again quickly, while a script wastes its time. For a more closed server, mostly joined by invitation, prefer the **Automatic** trigger: the captcha only applies during a raid or a high DISCON alert, depending on [Auto RaidMode](./raid-mode.md#action).
 :::
 
+### Unverified reminder <span className="badge-premium">Premium</span> {#reminder}
+
+A member who hasn't solved the captcha often forgets about it. With [Premium](/en/premium), RaidProtect reminds them: on the chosen days, it mentions the **@Unverified** role in the captcha channel, then deletes its message one to two seconds later. Every member who hasn't solved it gets a notification that brings them back to the captcha, and the channel keeps no trace.
+
+Click "**Reminder**", next to "**Difficulty**", to set it in a window:
+
+| Setting | Values |
+|---|---|
+| "**Frequency**" | "**Every day**", or every 2 to 7 days |
+| "**Slot, in the server's time zone**" | a 3-hour range, from "**Between 0:00 and 3:00**" to "**Between 21:00 and 0:00**" |
+| "**Except these days**" | the days of the week when the reminder is not sent, for example the weekend |
+
+The sending time changes each day within the slot, based on the [server's time zone](./transparency.md#recap-schedule). Nothing is sent if no member has the **@Unverified** role. If RaidProtect can't write in the captcha channel, the "**Unverified reminder**" row shows an alert and names the missing permissions.
+
 ### Delay before kick {#timeout}
 
-The "**Time before kick**" selector offers "**Disabled**" (default), 5, 15 or 30 minutes, or a "**Custom value**" from 30 seconds to 30 minutes. This delay is counted from the member's arrival: if they are not verified in time, they get your failure action (kick, jail or block). The deadline survives a bot restart.
+The "**Time before kick**" selector offers "**Disabled**" (default), 5, 15 or 30 minutes, 1 hour, or a "**Custom value**" from 30 seconds to 1 hour, up to 24 hours with [Premium](/en/premium). This delay is counted from the member's arrival: if they are not verified in time, they get your failure action (kick, jail or block). The deadline survives a bot restart.
 
 :::warning
-With the delay disabled, unverified accounts stay on the server and can DM your members. Set a delay, or close DMs with the [DM Lock](./dm-lock.mdx).
+With the delay disabled, unverified accounts stay on the server and can DM your members. Set a delay, or close DMs with the [DM Lock](./dm-lock.mdx). Beyond 15 minutes, the screen also asks you to enable the DM Lock: during this whole delay, unverified accounts stay on the server.
 :::
 
 :::tip Which delay to choose?
@@ -247,6 +261,17 @@ The automatic role is no longer set in the captcha: it has joined the [Auto role
 :::tip Give the member role after verification
 Put the role that opens your channels in the auto roles: it is only given once the captcha is passed, so an account that has not been verified does not see your channels, if they are reserved for this role.
 :::
+
+### Send a member back to the captcha {#reverify}
+
+An account looks suspicious to you after it joined, or was verified before you turned the captcha on? Send it back to the captcha:
+
+- with the command ```/reverify (member) [reason]```;
+- or with a right-click on the member: **Apps** → **Send to captcha**.
+
+The member loses their roles, gets **@Unverified** and goes through the verification like a newcomer. If they pass, their roles are given back. If they fail, your failure rule applies (kick, jail or block), as does the [delay before kick](#timeout). The referral is recorded in their record as a "**Sent back to captcha**" sanction.
+
+It requires the **Timeout Members** permission, and RaidProtect needs **Manage Roles** and **Kick Members**. The referral is refused for the server owner, for a member whose highest role is at or above yours, for a member already being verified, and for a member in jail: lift their jail first, otherwise passing the captcha would give back the access the jail takes away.
 
 ### Captcha bypass {#bypass}
 

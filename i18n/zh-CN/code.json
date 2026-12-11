@@ -8579,5 +8579,14 @@
   },
   "mockup.v2.files.ignored.short": {
     "message": "此规则放行的身份组和成员。"
+  },
+  "mockup.v2.welcome.leaveDelete": {
+    "message": "成员很快离开时删除欢迎消息"
+  },
+  "mockup.v2.welcome.leaveDeleteDesc": {
+    "message": "成员在 30 分钟内离开时删除其欢迎消息（高级版为 24 小时）。"
+  },
+  "mockup.v2.captcha.timeout1h": {
+    "message": "1 小时"
   }
 }

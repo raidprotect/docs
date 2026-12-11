@@ -13,7 +13,7 @@ Cuando un usuario se une a tu servidor, el [modo raid](./raid-mode.md#action), l
 
 ## 👋 Mensaje de bienvenida {#welcome-message}
 
-El mensaje de bienvenida se envía al canal que elijas cuando un miembro es admitido en el servidor. Contiene una **tarjeta de bienvenida** generada para cada miembro (su avatar, “Bienvenido a” seguido del nombre del servidor, y su número de miembro), precedida de tu texto si has escrito uno.
+El mensaje de bienvenida se envía al canal que elijas cuando un miembro es admitido en el servidor. Contiene una **tarjeta de bienvenida** generada para cada miembro (su avatar, “Bienvenido a” seguido del nombre del servidor, y su número de miembro, sin contar los bots), precedida de tu texto si has escrito uno.
 
 <Settings start="welcome" />
 
@@ -55,6 +55,7 @@ Mientras nunca hayas configurado un texto, el mensaje usa el texto por defecto, 
 | `{user.created}` | La fecha de creación de su cuenta, en relativo (por ejemplo «hace 3 años») |
 | `{server.name}` | El nombre del servidor |
 | `{server.member_count}` | El número de miembros del servidor |
+| `{server.human_count}` | El número de miembros del servidor, sin los bots |
 | `{server.id}` | El identificador del servidor |
 
 :::tip
@@ -81,6 +82,7 @@ La línea “**Opciones**” resume las opciones del mensaje. Haz clic en “**A
 <SettingsModal name="welcomeOptions" />
 
 - “**Mencionar al miembro**”, marcada por defecto: su mención le notifica cuando se publica su mensaje de bienvenida. Solo menciona a los recién llegados, nunca a @everyone ni a los roles.
+- “**Eliminar la bienvenida si el miembro se va pronto**”, desmarcada por defecto: si el miembro abandona el servidor en los 30 minutos siguientes (24 horas con el [Premium](/es/premium)), se elimina su mensaje de bienvenida. Las salidas en grupo, por ejemplo tras un raid, se tratan juntas.
 
 ### Botones {#welcome-buttons}
 
