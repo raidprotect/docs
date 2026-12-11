@@ -23,7 +23,7 @@ Le captcha repose sur un rôle **@Non vérifié** et un salon **#vérification**
 - **Mise en attente :** nous lui donnons le rôle **@Non vérifié**, qui limite son accès au seul salon **#vérification**. Il y est mentionné, puis la mention est supprimée : il retrouve ainsi le salon.
 - **Épreuve :** dans le salon, il clique sur le bouton “**Vérifier**” du message “**Système de vérification**” et résout un puzzle dans l'[Activity RaidProtect](#activity), sans quitter Discord. Si vous avez choisi le [pavé dans Discord](#keypad), il tape à la place un code affiché dans une image.
 - **Réussite :** le rôle **@Non vérifié** est retiré et le membre accède au serveur. Ses [rôles automatiques](./onboarding.md#autorole) et le [message de bienvenue](./onboarding.md#welcome-message) partent à ce moment-là.
-- **Échec :** quand il épuise ses essais, il est expulsé, mis au jail ou bloqué quelques minutes avant de pouvoir réessayer, selon votre réglage. Chaque cycle d'essais épuisé est noté sur le membre, même s'il quitte le serveur : un [deuxième échec en moins de 24 h](#lock) verrouille le captcha pendant 24 h.
+- **Échec :** quand il épuise ses essais, il est expulsé, mis au jail ou bloqué quelques minutes avant de pouvoir réessayer, selon votre réglage. Chaque cycle d'essais épuisé est noté sur le membre, même s'il quitte le serveur (y compris après un essai raté) : un [deuxième échec en moins de 24 h](#lock) verrouille le captcha pendant 24 h.
 - **Logs :** chaque arrivée est notée dans le salon de logs avec la date de création du compte, ainsi que les réussites, les échecs et les délais expirés. Le log d'une réussite indique l'épreuve passée (“**Puzzle de l'Activity**”, “**Pavé dans Discord**” ou “**Code saisi**”) et le temps mis.
 - **Diagnostic :** RaidProtect repère seul les problèmes de permissions, de visibilité du salon dans le [Processus d'accueil](../guides/onboarding.md) Discord et les fuites du rôle **@Non vérifié**, et propose de les corriger.
 
@@ -208,11 +208,11 @@ L'heure d'envoi change chaque jour à l'intérieur du créneau, selon le [fuseau
 
 ### Verrou de 24 h au deuxième échec {#lock}
 
-Chaque cycle d'essais épuisé est noté sur le membre, même s'il quitte le serveur ensuite. Un **deuxième échec en moins de 24 h** verrouille le captcha pendant 24 h : le membre ne peut plus retenter, même en quittant puis en revenant sur le serveur.
+Chaque cycle d'essais épuisé est noté sur le membre, même s'il quitte le serveur ensuite ; un membre qui part après un essai raté est compté aussi. Un **deuxième échec en moins de 24 h** verrouille le captcha pendant 24 h : le membre ne peut plus retenter, même en quittant puis en revenant sur le serveur.
 
 - Avec l'action “**Bloquer**”, le blocage est prolongé jusqu'à la fin du verrou, et le log d'échec l'indique.
 - Une réussite au captcha efface le verrou.
-- Aucun réglage à faire : le verrou s'applique à tous les serveurs.
+- Aucun réglage à faire : le verrou s'applique à chaque serveur qui utilise le captcha, et ne concerne que ce serveur.
 
 ### Délai avant expulsion {#timeout}
 
@@ -309,7 +309,7 @@ Le membre a 3 essais par défaut (1 à 10) et 30 secondes par défaut pour réso
 
 ### Que se passe-t-il si un membre échoue le captcha ?
 
-Quand il épuise ses essais, il est expulsé du serveur, ou mis au jail ou bloqué 10 minutes avant de pouvoir réessayer si vous l'avez choisi. Chaque cycle épuisé est noté sur le membre, même s'il quitte le serveur : s'il échoue une deuxième fois en moins de 24 h, le captcha est verrouillé 24 h et il ne peut plus retenter, même en quittant puis en revenant. Une réussite efface le verrou. Voir le [verrou de 24 h](#lock).
+Quand il épuise ses essais, il est expulsé du serveur, ou mis au jail ou bloqué 10 minutes avant de pouvoir réessayer si vous l'avez choisi. Chaque cycle épuisé est noté sur le membre, même s'il quitte le serveur, après un essai raté comme à l'épuisement des essais : s'il échoue une deuxième fois en moins de 24 h, le captcha est verrouillé 24 h et il ne peut plus retenter, même en quittant puis en revenant. Une réussite efface le verrou. Voir le [verrou de 24 h](#lock).
 
 ### Les membres non vérifiés sont-ils expulsés automatiquement ?
 
