@@ -113,6 +113,15 @@ const locale: AdventLocale = {
         "`/sanctions search` findet eine Sanktion über ihren Grund, und [`/sanctions clear`](/docs/features/sanctions#clear) nimmt Filter an.",
       ],
     },
+    11: {
+      emoji: '1398382544038269019',
+      title: "Zurück zum Captcha",
+      items: [
+        "[`/reverify`](/docs/beta/features/captcha#reverify): Schicken Sie ein Mitglied zurück zum Captcha, nach der Verifizierung erhält es seine Rollen zurück.",
+        "**Premium**: Die [Erinnerung für Unverifizierte](/docs/beta/features/captcha#reminder) benachrichtigt alle, die das Captcha nicht gelöst haben.",
+        "Die [Willkommensnachricht](/docs/beta/features/onboarding#welcome-mention) wird gelöscht, wenn das Mitglied schnell wieder geht.",
+      ],
+    },
   },
 };
 
