@@ -10,7 +10,7 @@ const locale: AdventLocale = {
     close: 'Đóng',
     pick: 'Mở ô của hôm nay, hoặc quay lại một ô đã mở.',
     locked: 'Mở vào ngày {n} tháng 12',
-    soon: 'Tính năng mới của hôm nay sẽ ra trong ngày. Hãy quay lại sau ít phút.',
+    soon: 'Ô này chưa thể mở. Hãy quay lại vào tối nay hoặc ngày mai.',
     christmas: 'Giáng sinh vui vẻ! Cảm ơn bạn đã đồng hành cùng chúng tôi suốt tháng này.',
     christmasLocked: 'Một bất ngờ đang chờ bạn vào ngày 25 tháng 12.',
     changelog: 'Xem toàn bộ nhật ký thay đổi',

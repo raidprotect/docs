@@ -10,7 +10,7 @@ const locale: AdventLocale = {
     close: '關閉',
     pick: '打開今天的格子，或回顧已經打開的格子。',
     locked: '12 月 {n} 日開放',
-    soon: '今天的新功能稍後推出，請過一會兒再回來看看。',
+    soon: '這一格還不能打開，請今晚或明天再來。',
     christmas: '聖誕快樂！感謝您整個月的關注。',
     christmasLocked: '12 月 25 日有一份驚喜等著您。',
     changelog: '查看完整更新日誌',
