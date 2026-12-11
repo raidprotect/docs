@@ -10,7 +10,7 @@ const locale: AdventLocale = {
     close: 'Kapat',
     pick: 'Günün kutusunu açın ya da daha önce açtığınız bir kutuya geri dönün.',
     locked: '{n} Aralık tarihinde açılıyor',
-    soon: 'Günün yeniliği gün içinde geliyor. Biraz sonra tekrar bakın.',
+    soon: 'Bu kutu henüz açılamıyor. Bu akşam ya da yarın tekrar bakın.',
     christmas: 'Mutlu Noeller! Ay boyunca bizi takip ettiğiniz için teşekkürler.',
     christmasLocked: '25 Aralık’ta sizi bir sürpriz bekliyor.',
     changelog: 'Tüm değişiklik günlüğünü gör',

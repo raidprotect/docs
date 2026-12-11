@@ -10,7 +10,7 @@ const locale: AdventLocale = {
     close: 'Close',
     pick: "Open today's door, or go back to one you already opened.",
     locked: 'Available on December {n}',
-    soon: "Today's feature lands later today. Check back in a little while.",
+    soon: "This door can't be opened yet. Come back tonight or tomorrow.",
     christmas: 'Merry Christmas! Thanks for following along all month.',
     christmasLocked: 'A surprise awaits you on December 25th.',
     changelog: 'See the full changelog',

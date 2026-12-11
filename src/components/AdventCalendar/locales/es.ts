@@ -10,7 +10,7 @@ const locale: AdventLocale = {
     close: 'Cerrar',
     pick: 'Abre la casilla de hoy, o vuelve a una casilla ya abierta.',
     locked: 'Disponible el {n} de diciembre',
-    soon: 'La novedad de hoy llega a lo largo del día. Vuelve un poco más tarde.',
+    soon: 'Esta casilla todavía no se puede abrir. Vuelve esta noche o mañana.',
     christmas: '¡Feliz Navidad! Gracias por seguirnos todo el mes.',
     christmasLocked: 'Te espera una sorpresa el 25 de diciembre.',
     changelog: 'Ver todo el changelog',

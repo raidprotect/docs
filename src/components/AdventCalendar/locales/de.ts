@@ -10,7 +10,7 @@ const locale: AdventLocale = {
     close: 'Schließen',
     pick: 'Öffnen Sie das Türchen des Tages oder schauen Sie sich ein bereits geöffnetes noch einmal an.',
     locked: 'Verfügbar am {n}. Dezember',
-    soon: 'Die Neuerung des Tages kommt im Laufe des Tages. Schauen Sie etwas später wieder vorbei.',
+    soon: 'Dieses Türchen lässt sich noch nicht öffnen. Schauen Sie heute Abend oder morgen wieder vorbei.',
     christmas: 'Frohe Weihnachten! Danke, dass Sie uns den ganzen Monat begleitet haben.',
     christmasLocked: 'Am 25. Dezember wartet eine Überraschung auf Sie.',
     changelog: 'Den ganzen Changelog ansehen',

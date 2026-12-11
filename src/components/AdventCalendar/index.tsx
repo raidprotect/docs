@@ -144,8 +144,11 @@ function CalendarModal({
   const {days: dayContent, t} = useUi();
   const dialogRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
+  // Case sans contenu (pas encore remplie) : elle tremble mais ne s'ouvre pas.
+  const pending = (n: number) => n < 25 && !dayContent[n];
+  const isOpened = (n: number) => opened.includes(n) && !pending(n);
   const [selected, setSelected] = useState<number | null>(
-    opened.includes(Math.min(today, 25)) ? Math.min(today, 25) : null,
+    isOpened(Math.min(today, 25)) ? Math.min(today, 25) : null,
   );
   const [justOpened, setJustOpened] = useState<number | null>(null);
   const [shaking, setShaking] = useState<number | null>(null);
@@ -190,11 +193,12 @@ function CalendarModal({
   // Case fermée : elle tremble, puis la porte s'ouvre et l'icône apparaît.
   const select = (n: number) => {
     if (shaking !== null) return;
-    if (opened.includes(n)) return reveal(n);
+    if (isOpened(n)) return reveal(n);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setShaking(n);
     shakeTimer.current = window.setTimeout(() => {
       setShaking(null);
+      if (pending(n)) return reveal(n);
       onOpenDay(n);
       setJustOpened(n);
       reveal(n);
@@ -229,7 +233,7 @@ function CalendarModal({
           <div className={styles.grid}>
             {days.map((n) => {
               const locked = n > today;
-              const isOpen = opened.includes(n);
+              const isOpen = isOpened(n);
               const emoji = n === 25 ? EMOJI.heart : dayContent[n]?.emoji ?? EMOJI.calendar;
               return (
                 <button
