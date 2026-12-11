@@ -117,9 +117,9 @@ const locale: AdventLocale = {
       emoji: '1398382544038269019',
       title: "Quay lại captcha",
       items: [
-        "[`/reverify`](/docs/beta/features/captcha#reverify): gửi một thành viên quay lại captcha, họ lấy lại vai trò sau khi được xác minh.",
-        "**Premium**: [nhắc nhở người chưa xác minh](/docs/beta/features/captcha#reminder) gửi thông báo cho những ai chưa giải captcha.",
-        "[Tin nhắn chào mừng](/docs/beta/features/onboarding#welcome-mention) bị xóa nếu thành viên rời đi sớm.",
+        "[`/reverify`](/docs/features/captcha#reverify): gửi một thành viên quay lại captcha, họ lấy lại vai trò sau khi được xác minh.",
+        "**Premium**: [nhắc nhở người chưa xác minh](/docs/features/captcha#reminder) gửi thông báo cho những ai chưa giải captcha.",
+        "[Tin nhắn chào mừng](/docs/features/onboarding#welcome-mention) bị xóa nếu thành viên rời đi sớm.",
       ],
     },
   },

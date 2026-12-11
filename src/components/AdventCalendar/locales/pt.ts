@@ -117,9 +117,9 @@ const locale: AdventLocale = {
       emoji: '1398382544038269019',
       title: "De volta ao captcha",
       items: [
-        "[`/reverify`](/docs/beta/features/captcha#reverify): envie um membro de volta ao captcha, ele recupera os cargos depois de verificado.",
-        "**Premium**: o [lembrete aos não verificados](/docs/beta/features/captcha#reminder) notifica quem não resolveu o captcha.",
-        "A [mensagem de boas-vindas](/docs/beta/features/onboarding#welcome-mention) é excluída se o membro sair logo.",
+        "[`/reverify`](/docs/features/captcha#reverify): envie um membro de volta ao captcha, ele recupera os cargos depois de verificado.",
+        "**Premium**: o [lembrete aos não verificados](/docs/features/captcha#reminder) notifica quem não resolveu o captcha.",
+        "A [mensagem de boas-vindas](/docs/features/onboarding#welcome-mention) é excluída se o membro sair logo.",
       ],
     },
   },

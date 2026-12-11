@@ -117,9 +117,9 @@ const locale: AdventLocale = {
       emoji: '1398382544038269019',
       title: "重新驗證",
       items: [
-        "[`/reverify`](/docs/beta/features/captcha#reverify)：將成員送回驗證碼，驗證通過後恢復其身分組。",
-        "**Premium**：[未驗證提醒](/docs/beta/features/captcha#reminder)會通知尚未完成驗證碼的成員。",
-        "成員很快離開時，[歡迎訊息](/docs/beta/features/onboarding#welcome-mention)會被刪除。",
+        "[`/reverify`](/docs/features/captcha#reverify)：將成員送回驗證碼，驗證通過後恢復其身分組。",
+        "**Premium**：[未驗證提醒](/docs/features/captcha#reminder)會通知尚未完成驗證碼的成員。",
+        "成員很快離開時，[歡迎訊息](/docs/features/onboarding#welcome-mention)會被刪除。",
       ],
     },
   },

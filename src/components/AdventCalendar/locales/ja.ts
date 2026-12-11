@@ -117,9 +117,9 @@ const locale: AdventLocale = {
       emoji: '1398382544038269019',
       title: "もう一度キャプチャへ",
       items: [
-        "[`/reverify`](/docs/beta/features/captcha#reverify)：メンバーをキャプチャに戻します。認証されるとロールが戻ります。",
-        "**Premium**：[未認証者へのリマインド](/docs/beta/features/captcha#reminder)が、キャプチャを解いていないメンバーに通知します。",
-        "メンバーがすぐ退出すると[歓迎メッセージ](/docs/beta/features/onboarding#welcome-mention)が削除されます。",
+        "[`/reverify`](/docs/features/captcha#reverify)：メンバーをキャプチャに戻します。認証されるとロールが戻ります。",
+        "**Premium**：[未認証者へのリマインド](/docs/features/captcha#reminder)が、キャプチャを解いていないメンバーに通知します。",
+        "メンバーがすぐ退出すると[歓迎メッセージ](/docs/features/onboarding#welcome-mention)が削除されます。",
       ],
     },
   },
