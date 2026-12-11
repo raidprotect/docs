@@ -23,7 +23,7 @@ Le captcha repose sur un rôle **@Non vérifié** et un salon **#vérification**
 - **Mise en attente :** nous lui donnons le rôle **@Non vérifié**, qui limite son accès au seul salon **#vérification**. Il y est mentionné, puis la mention est supprimée : il retrouve ainsi le salon.
 - **Épreuve :** dans le salon, il clique sur le bouton “**Vérifier**” du message “**Système de vérification**” et résout un puzzle dans l'[Activity RaidProtect](#activity), sans quitter Discord. Si vous avez choisi le [pavé dans Discord](#keypad), il tape à la place un code affiché dans une image.
 - **Réussite :** le rôle **@Non vérifié** est retiré et le membre accède au serveur. Ses [rôles automatiques](./onboarding.md#autorole) et le [message de bienvenue](./onboarding.md#welcome-message) partent à ce moment-là.
-- **Échec :** quand il épuise ses essais, il est expulsé, mis au jail ou bloqué quelques minutes avant de pouvoir réessayer, selon votre réglage. Il peut revenir et retenter le captcha après une expulsion.
+- **Échec :** quand il épuise ses essais, il est expulsé, mis au jail ou bloqué quelques minutes avant de pouvoir réessayer, selon votre réglage. Chaque cycle d'essais épuisé est noté sur le membre, même s'il quitte le serveur : un [deuxième échec en moins de 24 h](#lock) verrouille le captcha pendant 24 h.
 - **Logs :** chaque arrivée est notée dans le salon de logs avec la date de création du compte, ainsi que les réussites, les échecs et les délais expirés. Le log d'une réussite indique l'épreuve passée (“**Puzzle de l'Activity**”, “**Pavé dans Discord**” ou “**Code saisi**”) et le temps mis.
 - **Diagnostic :** RaidProtect repère seul les problèmes de permissions, de visibilité du salon dans le [Processus d'accueil](../guides/onboarding.md) Discord et les fuites du rôle **@Non vérifié**, et propose de les corriger.
 
@@ -184,6 +184,10 @@ La ligne “**Difficulté**” résume trois réglages. Cliquez sur “**Modifie
 Le choix “**Essais épuisés : Jail**” place le membre au [jail](./sanctions.mdx#jail) au lieu de l'expulser. Il faut pour cela un Rôle de Jail configuré dans l'onglet “**Modération**” > “**Sanctions**”. Le choix “**Essais épuisés : Bloquer 10 min**” garde le membre sur le serveur : il attend 10 minutes, puis recommence avec des essais neufs.
 :::
 
+:::note
+Quelle que soit l'action choisie, un deuxième cycle d'essais épuisé en moins de 24 h verrouille le captcha 24 h : voir le [verrou de 24 h](#lock).
+:::
+
 :::tip Exemple de réglage
 Pour un serveur communautaire ouvert à tous, gardez le déclenchement **En permanence**, 3 essais et 30 secondes, avec “**Essais épuisés : Bloquer 10 min**” : un vrai membre qui se trompe réessaie vite, alors qu'un script perd son temps. Pour un serveur plus fermé, où l'on entre surtout sur invitation, préférez le déclenchement **Automatique** : le captcha ne s'impose que pendant un raid ou une alerte DISCON élevée, selon l'[Auto RaidMode](./raid-mode.md#action).
 :::
@@ -201,6 +205,14 @@ Cliquez sur “**Relance**”, à côté de “**Difficulté**”, pour la régl
 | “**Sauf ces jours**” | les jours de la semaine où la relance ne part pas, par exemple le week-end |
 
 L'heure d'envoi change chaque jour à l'intérieur du créneau, selon le [fuseau horaire du serveur](./transparency.md#recap-schedule). Rien n'est envoyé si aucun membre n'a le rôle **@Non vérifié**. Si RaidProtect ne peut pas écrire dans le salon du captcha, la ligne “**Relance des non vérifiés**” affiche une alerte et nomme les permissions qui manquent.
+
+### Verrou de 24 h au deuxième échec {#lock}
+
+Chaque cycle d'essais épuisé est noté sur le membre, même s'il quitte le serveur ensuite. Un **deuxième échec en moins de 24 h** verrouille le captcha pendant 24 h : le membre ne peut plus retenter, même en quittant puis en revenant sur le serveur.
+
+- Avec l'action “**Bloquer**”, le blocage est prolongé jusqu'à la fin du verrou, et le log d'échec l'indique.
+- Une réussite au captcha efface le verrou.
+- Aucun réglage à faire : le verrou s'applique à tous les serveurs.
 
 ### Délai avant expulsion {#timeout}
 
@@ -297,7 +309,7 @@ Le membre a 3 essais par défaut (1 à 10) et 30 secondes par défaut pour réso
 
 ### Que se passe-t-il si un membre échoue le captcha ?
 
-Quand il épuise ses essais, il est expulsé du serveur, ou mis au jail ou bloqué 10 minutes avant de pouvoir réessayer si vous l'avez choisi. Après une expulsion, il peut revenir et retenter le captcha.
+Quand il épuise ses essais, il est expulsé du serveur, ou mis au jail ou bloqué 10 minutes avant de pouvoir réessayer si vous l'avez choisi. Chaque cycle épuisé est noté sur le membre, même s'il quitte le serveur : s'il échoue une deuxième fois en moins de 24 h, le captcha est verrouillé 24 h et il ne peut plus retenter, même en quittant puis en revenant. Une réussite efface le verrou. Voir le [verrou de 24 h](#lock).
 
 ### Les membres non vérifiés sont-ils expulsés automatiquement ?
 
