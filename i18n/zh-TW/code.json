@@ -8579,5 +8579,14 @@
   },
   "mockup.v2.files.ignored.short": {
     "message": "此規則放行的身分組和成員。"
+  },
+  "mockup.v2.welcome.leaveDelete": {
+    "message": "成員很快離開時刪除歡迎訊息"
+  },
+  "mockup.v2.welcome.leaveDeleteDesc": {
+    "message": "若成員在 30 分鐘內離開（Premium 為 24 小時），其訊息會被刪除。"
+  },
+  "mockup.v2.captcha.timeout1h": {
+    "message": "1 小時"
   }
 }

@@ -8579,5 +8579,14 @@
   },
   "mockup.v2.files.ignored.short": {
     "message": "Cargos e membros que esta regra deixa passar."
+  },
+  "mockup.v2.welcome.leaveDelete": {
+    "message": "Excluir a boas-vindas se o membro sair logo"
+  },
+  "mockup.v2.welcome.leaveDeleteDesc": {
+    "message": "Se sair em até 30 minutos (24 horas no premium), a mensagem dele é excluída."
+  },
+  "mockup.v2.captcha.timeout1h": {
+    "message": "1 hora"
   }
 }

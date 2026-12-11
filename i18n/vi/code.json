@@ -8579,5 +8579,14 @@
   },
   "mockup.v2.files.ignored.short": {
     "message": "Các vai trò và thành viên được quy tắc này cho qua."
+  },
+  "mockup.v2.welcome.leaveDelete": {
+    "message": "Xóa lời chào nếu thành viên rời đi sớm"
+  },
+  "mockup.v2.welcome.leaveDeleteDesc": {
+    "message": "Nếu rời đi trong 30 phút (24 giờ với premium), tin nhắn của họ sẽ bị xóa."
+  },
+  "mockup.v2.captcha.timeout1h": {
+    "message": "1 giờ"
   }
 }
