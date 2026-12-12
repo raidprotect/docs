@@ -36,10 +36,6 @@ Die Nachricht „**Verifizierungssystem**“ bleibt für alle Neuankömmlinge be
 **Verwaltung der Berechtigungen:** Die Berechtigungen der Rolle **@Nicht verifiziert** werden von RaidProtect automatisch konfiguriert. Sie können die Rolle und den Kanal umbenennen, aber nicht löschen. RaidProtect benötigt die Berechtigungen `KICK_MEMBERS` und `MANAGE_ROLES` und muss über der Rolle **@Nicht verifiziert** stehen.
 :::
 
-:::note Ende des Code-Captchas
-Seit 3.7.0 gibt es das Captcha, bei dem man einen in einem Bild angezeigten Code abtippte, nicht mehr: Alle Server sind automatisch zum interaktiven Captcha gewechselt und haben ihre Einstellungen behalten. Die Details stehen in [unserem Artikel](/blog/3.7.0-interactive-captcha).
-:::
-
 ### Das Puzzle in der Activity {#activity}
 
 Die Schaltfläche „**Verifizieren**“ öffnet die **RaidProtect-Activity**: Das Mitglied löst ein kleines Puzzle direkt in Discord, am Computer wie auf dem Handy, in den Farben Ihres Servers und mit den Kanal-Links Ihres [Onboarding-Prozesses](../guides/onboarding.md). Auf einem [Premium](/de/premium)-Server mit Symbol wird das Serversymbol anstelle des RaidProtect-Logos angezeigt. Nach der Verifizierung entdeckt es dort seine [Willkommenskarte](./onboarding.md#welcome-message).

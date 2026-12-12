@@ -36,10 +36,6 @@ Il messaggio “**Sistema di verifica**” resta al suo posto per tutti i nuovi 
 **Gestione dei permessi:** i permessi del ruolo **@Non verificato** sono configurati automaticamente da RaidProtect. Puoi rinominare il ruolo e il canale, ma non eliminarli. RaidProtect ha bisogno dei permessi `KICK_MEMBERS` e `MANAGE_ROLES`, e deve essere posizionato sopra il ruolo **@Non verificato**.
 :::
 
-:::note Fine del captcha con codice
-Dalla 3.7.0, il captcha in cui si ricopiava un codice mostrato in un'immagine non esiste più: tutti i server sono passati al captcha interattivo, automaticamente, mantenendo le loro impostazioni. I dettagli sono nel [nostro articolo](/blog/3.7.0-interactive-captcha).
-:::
-
 ### Il puzzle nell'Activity {#activity}
 
 Il pulsante “**Verifica**” apre l'**Activity RaidProtect**: il membro risolve un piccolo puzzle direttamente in Discord, sia da computer sia da mobile, nei colori del tuo server e con i link dei canali del tuo [Processo di benvenuto](../guides/onboarding.md). Su un server [Premium](/it/premium) che ha un'icona, questa compare al posto del logo RaidProtect. Una volta verificato, vi scopre la sua [scheda di benvenuto](./onboarding.md#welcome-message).

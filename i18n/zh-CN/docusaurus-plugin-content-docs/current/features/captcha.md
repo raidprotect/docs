@@ -36,10 +36,6 @@ RaidProtect 的**验证码**会要求每位新成员在进入您的 Discord 服�
 **权限管理：** **@未验证** 角色的权限由 RaidProtect 自动配置。您可以重命名该角色和频道，但不要删除它们。RaidProtect 需要 `KICK_MEMBERS` 和 `MANAGE_ROLES` 权限，并且必须位于 **@未验证** 角色之上。
 :::
 
-:::note 代码验证码退役
-自 3.7.0 起，抄录图片中代码的验证码已不再存在：所有服务器都已自动切换到交互式验证码，并保留了各自的设置。详情请参阅[我们的文章](/blog/3.7.0-interactive-captcha)。
-:::
-
 ### Activity 中的拼图 {#activity}
 
 “**验证**”按钮会打开 **RaidProtect Activity**：成员直接在 Discord 中解答一个小拼图，电脑和手机均可，界面采用您服务器的配色，并带有您[新成员引导](../guides/onboarding.md)中的频道链接。在拥有图标的 [Premium](/zh-CN/premium) 服务器上，会显示服务器图标而非 RaidProtect 标志。验证通过后，他会在其中看到自己的[欢迎卡片](./onboarding.md#welcome-message)。

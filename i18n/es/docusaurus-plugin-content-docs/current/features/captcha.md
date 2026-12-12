@@ -36,10 +36,6 @@ El mensaje “**Sistema de verificación**” permanece en su sitio para todos l
 **Gestión de permisos:** los permisos del rol **@No verificado** los configura automáticamente RaidProtect. Puedes renombrar el rol y el canal, pero no los elimines. RaidProtect necesita los permisos `KICK_MEMBERS` y `MANAGE_ROLES`, y debe estar situado por encima del rol **@No verificado**.
 :::
 
-:::note Fin del captcha por código
-Desde la 3.7.0, el captcha en el que se copiaba un código mostrado en una imagen ya no existe: todos los servidores han pasado al captcha interactivo, automáticamente, conservando sus ajustes. El detalle está en [nuestro artículo](/es/blog/3.7.0-interactive-captcha).
-:::
-
 ### El puzle en la Activity {#activity}
 
 El botón “**Verificar**” abre la **Activity RaidProtect**: el miembro resuelve un pequeño puzle directamente en Discord, tanto en ordenador como en móvil, con los colores de tu servidor y con los enlaces de canal de tu [Proceso de bienvenida](../guides/onboarding.md). En un servidor [Premium](/es/premium) que tiene un icono, este se muestra en lugar del logo de RaidProtect. Una vez verificado, descubre ahí su [tarjeta de bienvenida](./onboarding.md#welcome-message).

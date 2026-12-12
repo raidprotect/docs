@@ -36,10 +36,6 @@ A mensagem “**Sistema de verificação**” permanece no lugar para todos os r
 **Gestão das permissões:** as permissões do cargo **@Não verificado** são configuradas automaticamente pelo RaidProtect. Você pode renomear o cargo e o canal, mas não os exclua. O RaidProtect precisa das permissões `KICK_MEMBERS` e `MANAGE_ROLES`, e deve estar posicionado acima do cargo **@Não verificado**.
 :::
 
-:::note Fim do captcha por código
-Desde a 3.7.0, o captcha em que se copiava um código exibido em uma imagem não existe mais: todos os servidores passaram para o captcha interativo, automaticamente, mantendo as suas configurações. Os detalhes estão no [nosso artigo](/pt/blog/3.7.0-interactive-captcha).
-:::
-
 ### O quebra-cabeça na Activity {#activity}
 
 O botão “**Verificar**” abre a **Activity RaidProtect**: o membro resolve um pequeno quebra-cabeça diretamente no Discord, no computador ou no celular, com as cores do seu servidor e com os links de canal do seu [Processo de integração](../guides/onboarding.md). Em um servidor [Premium](/pt/premium) que tem um ícone, ele aparece no lugar do logo do RaidProtect. Uma vez verificado, ele descobre ali seu [cartão de boas-vindas](./onboarding.md#welcome-message).
