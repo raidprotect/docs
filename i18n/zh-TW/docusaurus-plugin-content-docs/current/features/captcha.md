@@ -36,10 +36,6 @@ RaidProtect 的**驗證碼**要求每位新成員在進入您的 Discord 伺服�
 **權限管理**：RaidProtect 會自動設定 **@未驗證** 角色的權限。您可以重新命名該角色與頻道，但請不要刪除。RaidProtect 需要 `KICK_MEMBERS` 和 `MANAGE_ROLES` 權限，且必須位於 **@未驗證** 角色之上。
 :::
 
-:::note 輸入驗證碼的驗證方式已停止
-自 3.7.0 起，需要抄寫圖片中驗證碼的驗證方式已不再存在：所有伺服器都已自動改用互動式驗證碼，並保留其設定。詳細內容請見[我們的文章](/blog/3.7.0-interactive-captcha)。
-:::
-
 ### Activity 中的謎題 {#activity}
 
 「**驗證**」按鈕會開啟 **RaidProtect Activity**：成員直接在 Discord 中解開一個小謎題，電腦與行動裝置皆可，畫面採用您伺服器的色調，並附有您[新成員引導](../guides/onboarding.md)中的頻道連結。在擁有圖示的 [Premium](/zh-TW/premium) 伺服器上，會顯示伺服器圖示，而非 RaidProtect 標誌。驗證完成後，他會在其中看到自己的[歡迎卡片](./onboarding.md#welcome-message)。

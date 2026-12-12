@@ -36,10 +36,6 @@ Captcha, bir **@Doğrulanmamış** rolüne ve bir **#doğrulama** kanalına daya
 **İzinlerin yönetimi:** **@Doğrulanmamış** rolünün izinleri RaidProtect tarafından otomatik olarak yapılandırılır. Rolü ve kanalı yeniden adlandırabilirsiniz ama silmeyin. RaidProtect'in `KICK_MEMBERS` ve `MANAGE_ROLES` izinlerine ihtiyacı vardır ve **@Doğrulanmamış** rolünün üstünde yer almalıdır.
 :::
 
-:::note Kodlu captcha'nın sonu
-3.7.0'dan beri, bir görselde gösterilen kodun yeniden yazıldığı captcha artık yok: tüm sunucular ayarlarını koruyarak otomatik olarak etkileşimli captcha'ya geçti. Ayrıntılar [makalemizde](/tr/blog/3.7.0-interactive-captcha).
-:::
-
 ### Activity'deki bulmaca {#activity}
 
 “**Doğrula**” düğmesi **RaidProtect Activity**'yi açar: üye, bilgisayarda da mobilde de, sunucunuzun renklerinde ve [Karşılama Sürecinizdeki](../guides/onboarding.md) kanal bağlantılarıyla küçük bir bulmacayı doğrudan Discord içinde çözer. Simgesi olan bir [Premium](/tr/premium) sunucuda, RaidProtect logosunun yerine bu simge gösterilir. Doğrulandıktan sonra orada [karşılama kartını](./onboarding.md#welcome-message) keşfeder.

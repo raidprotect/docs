@@ -36,10 +36,6 @@ Tin nhắn “**Hệ thống xác minh**” được giữ nguyên cho mọi ng�
 **Quản lý quyền:** các quyền của vai trò **@Chưa xác minh** được RaidProtect cấu hình tự động. Bạn có thể đổi tên vai trò và kênh, nhưng đừng xóa chúng. RaidProtect cần các quyền `KICK_MEMBERS` và `MANAGE_ROLES`, và phải được xếp phía trên vai trò **@Chưa xác minh**.
 :::
 
-:::note Kết thúc captcha bằng mã
-Từ phiên bản 3.7.0, loại captcha trong đó thành viên nhập lại một mã hiển thị trong hình ảnh không còn nữa: mọi máy chủ đã tự động chuyển sang captcha tương tác, và vẫn giữ các thiết lập của mình. Chi tiết có trong [bài viết của chúng tôi](/blog/3.7.0-interactive-captcha).
-:::
-
 ### Câu đố trong Activity {#activity}
 
 Nút “**Xác minh**” mở **Activity RaidProtect**: thành viên giải một câu đố nhỏ ngay trong Discord, trên máy tính cũng như trên điện thoại, mang màu sắc của máy chủ bạn và kèm các liên kết kênh từ [Quy trình chào đón](../guides/onboarding.md) của bạn. Trên một máy chủ [Premium](/vi/premium) có biểu tượng, biểu tượng đó hiển thị thay cho logo RaidProtect. Sau khi xác minh, họ khám phá ở đó [thẻ chào mừng](./onboarding.md#welcome-message) của mình.

@@ -36,10 +36,6 @@ Le message “**Système de vérification**” reste en place pour tous les arri
 **Gestion des permissions :** les permissions du rôle **@Non vérifié** sont configurées automatiquement par RaidProtect. Vous pouvez renommer le rôle et le salon, mais ne les supprimez pas. RaidProtect a besoin des permissions `KICK_MEMBERS` et `MANAGE_ROLES`, et doit être placé au-dessus du rôle **@Non vérifié**.
 :::
 
-:::note Fin du captcha par code
-Depuis la 3.7.0, le captcha où l'on recopiait un code affiché dans une image n'existe plus : tous les serveurs sont passés au captcha interactif, automatiquement, en gardant leurs réglages. Le détail est dans [notre article](/blog/3.7.0-interactive-captcha).
-:::
-
 ### Le puzzle dans l'Activity {#activity}
 
 Le bouton “**Vérifier**” ouvre l'**Activity RaidProtect** : le membre résout un petit puzzle directement dans Discord, sur ordinateur comme sur mobile, aux couleurs de votre serveur et avec les liens de salon de votre [Processus d'accueil](../guides/onboarding.md). Sur un serveur [Premium](/premium) qui a une icône, elle s'affiche à la place du logo RaidProtect. Une fois vérifié, il y découvre sa [carte de bienvenue](./onboarding.md#welcome-message).

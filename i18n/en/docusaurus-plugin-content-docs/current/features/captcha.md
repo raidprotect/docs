@@ -36,10 +36,6 @@ The "**Verification System**" message stays in place for all newcomers: a single
 **Permission management:** The permissions of the **@Unverified** role are automatically configured by RaidProtect. You can rename the role and the channel, but do not delete them. RaidProtect needs the `KICK_MEMBERS` and `MANAGE_ROLES` permissions, and must be placed above the **@Unverified** role.
 :::
 
-:::note End of the code captcha
-Since 3.7.0, the captcha where members typed back a code shown in an image no longer exists: all servers have moved to the interactive captcha, automatically, keeping their settings. The details are in [our article](/en/blog/3.7.0-interactive-captcha).
-:::
-
 ### The puzzle in the Activity {#activity}
 
 The "**Verify**" button opens the **RaidProtect Activity**: the member solves a small puzzle right in Discord, on desktop as on mobile, in your server's colors and with the channel links from your [Onboarding Process](../guides/onboarding.md). On a [Premium](/en/premium) server that has an icon, the server icon is shown in place of the RaidProtect logo. Once verified, they discover their [welcome card](./onboarding.md#welcome-message) there.
