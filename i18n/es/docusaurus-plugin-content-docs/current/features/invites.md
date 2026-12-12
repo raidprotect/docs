@@ -76,6 +76,26 @@ Cada eliminación queda anotada en el registro de auditoría de Discord. Si tien
 Sin el permiso **Gestionar servidor**, RaidProtect no puede eliminar ninguna invitación, y el panel lo indica.
 :::
 
+## 🧹 Prune de invitaciones <span className="badge-experiment">Experimental</span> {#prune}
+
+El prune está en pruebas en algunos servidores. El botón “**Prune**”, debajo del panel, elimina de una vez las invitaciones que cumplen **todas** las condiciones elegidas:
+
+| Condición | Qué selecciona |
+|---|---|
+| “**Creador de la invitación**” | “**Ha salido del servidor**”, “**Sin ningún rol**”, o “**Sin ningún rol de una lista**”: elige entonces los roles. Por defecto, “**Cualquier creador**”. |
+| “**Canal de la invitación**” | Solo las invitaciones hacia ese canal. |
+| “**Nunca usada**” | Las invitaciones que nunca se han usado. |
+| “**Sin caducidad**” | Las invitaciones que nunca caducan. |
+| “**Temporal**” | Las invitaciones con membresía temporal. |
+| “**Antigüedad y usos**” | Las invitaciones con más de un número de días, o usadas más de un número de veces. |
+
+“**Vista previa**” cuenta las invitaciones afectadas y muestra algunas, con su creador, sus usos y su canal. No se elimina nada antes del clic en “**Eliminar N invitaciones**”. La eliminación continúa aunque cierres el mensaje: el resumen llega al mensaje y a los logs del servidor. La URL personalizada nunca se elimina.
+
+| | Gratuito | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| Frecuencia | Un prune por semana | Un prune por día |
+| Invitaciones por prune | 100 como máximo: las menos usadas, luego las más antiguas | Sin límite |
+
 ## Preguntas frecuentes {#faq}
 
 ### ¿Qué pasa cuando un servidor alcanza las 1000 invitaciones?

@@ -76,6 +76,26 @@ Sunucu seçilen sınırı zaten aşıyor mu? Panel bunu belirtir: bir sonraki da
 **Sunucuyu Yönet** izni olmadan RaidProtect hiçbir daveti silemez ve panel bunu belirtir.
 :::
 
+## 🧹 Davet prune <span className="badge-experiment">Deneme</span> {#prune}
+
+Prune birkaç sunucuda test ediliyor. Panelin altındaki “**Prune**” düğmesi, seçilen koşulların **tümünü** karşılayan davetleri tek seferde siler:
+
+| Koşul | Seçtiği davetler |
+|---|---|
+| “**Davetin oluşturucusu**” | “**Sunucudan ayrıldı**”, “**Hiç rolü yok**” veya “**Listedeki rollerden hiçbiri yok**”: bu durumda rolleri seçin. Varsayılan olarak “**Oluşturan fark etmez**”. |
+| “**Davetin kanalı**” | Yalnızca bu kanala yönelik davetler. |
+| “**Hiç kullanılmamış**” | Hiç kullanılmamış davetler. |
+| “**Süresiz**” | Süresi hiç dolmayan davetler. |
+| “**Geçici**” | Geçici üyelik veren davetler. |
+| “**Yaş ve kullanım**” | Belirli bir gün sayısından eski veya belirli bir sayıdan fazla kullanılmış davetler. |
+
+“**Önizleme**” ilgili davetleri sayar ve birkaçını oluşturucuları, kullanımları ve kanallarıyla birlikte gösterir. “**N daveti sil**” düğmesine tıklanmadan hiçbir şey silinmez. Mesajı kapatsanız bile silme devam eder: özet mesaja ve sunucu loglarına gelir. Özel URL asla silinmez.
+
+| | Ücretsiz | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| Sıklık | Haftada bir prune | Günde bir prune |
+| Prune başına davet | En fazla 100: önce en az kullanılanlar, sonra en eskiler | Sınırsız |
+
 ## Sık sorulan sorular {#faq}
 
 ### Bir sunucu 1.000 davete ulaştığında ne olur?

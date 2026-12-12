@@ -76,6 +76,26 @@ Der Server liegt bereits über dem gewählten Limit? Das Panel zeigt es an: Bei 
 Ohne die Berechtigung **Server verwalten** kann RaidProtect keine Einladung löschen, und das Panel weist darauf hin.
 :::
 
+## 🧹 Prune der Einladungen <span className="badge-experiment">Experiment</span> {#prune}
+
+Der Prune wird auf einigen Servern getestet. Die Schaltfläche „**Prune**“ unter dem Panel löscht auf einmal die Einladungen, die **alle** gewählten Bedingungen erfüllen:
+
+| Bedingung | Was sie erfasst |
+|---|---|
+| „**Ersteller der Einladung**“ | „**Hat den Server verlassen**“, „**Ohne jede Rolle**“ oder „**Ohne eine Rolle aus einer Liste**“: Wählen Sie dann die Rollen. Standardmäßig „**Ersteller egal**“. |
+| „**Kanal der Einladung**“ | Nur die Einladungen in diesen Kanal. |
+| „**Nie verwendet**“ | Die Einladungen, die nie verwendet wurden. |
+| „**Ohne Ablauf**“ | Die Einladungen, die nie ablaufen. |
+| „**Befristet**“ | Die Einladungen mit befristeter Mitgliedschaft. |
+| „**Alter und Verwendungen**“ | Die Einladungen, die älter als eine Anzahl von Tagen sind oder öfter als eine bestimmte Anzahl verwendet wurden. |
+
+„**Vorschau**“ zählt die betroffenen Einladungen und zeigt einige davon mit ihrem Ersteller, ihren Verwendungen und ihrem Kanal. Nichts wird gelöscht, bevor Sie auf „**N Einladungen löschen**“ klicken. Die Löschung läuft weiter, auch wenn Sie die Nachricht schließen: Die Zusammenfassung erscheint in der Nachricht und in den Logs des Servers. Die eigene URL wird nie gelöscht.
+
+| | Kostenlos | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| Häufigkeit | Ein Prune pro Woche | Ein Prune pro Tag |
+| Einladungen pro Prune | Höchstens 100: die am wenigsten verwendeten, dann die ältesten | Unbegrenzt |
+
 ## Häufig gestellte Fragen {#faq}
 
 ### Was passiert, wenn ein Server 1.000 Einladungen erreicht?
