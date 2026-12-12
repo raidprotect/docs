@@ -30,7 +30,7 @@ Các kênh “**Chung**”, “**Kiểm duyệt**” và “**Captcha**” của
 | Nhóm | Những gì được ghi lại |
 | --- | --- |
 | **Kênh và vai trò** | Danh mục, kênh, kênh thoại và chủ đề được tạo, sửa, xóa, tham gia, rời đi hoặc có thành viên bị loại, kể cả quyền. Vai trò (và thứ tự mới của chúng) và webhook. |
-| **Máy chủ** | Bot được thêm hoặc gỡ cùng vai trò của chúng, tích hợp, quy tắc AutoMod của Discord (kèm các từ và cụm từ được thêm hoặc gỡ) và sự kiện đã lên lịch. Các thành viên quan tâm đến một sự kiện dành riêng cho [Premium](/vi/premium). |
+| **Máy chủ** | Bot được thêm hoặc gỡ cùng vai trò của chúng, tích hợp, quy tắc AutoMod của Discord (kèm các từ và cụm từ được thêm hoặc gỡ) và sự kiện đã lên lịch. Máy chủ được chỉnh sửa: một dòng trước/sau cho mỗi thiết lập thay đổi (tên, mô tả, biểu tượng, biểu ngữ, mức xác minh, kênh tin nhắn hệ thống, kênh AFK và kênh nội quy, liên kết tùy chỉnh, chuyển quyền sở hữu…). Các thành viên quan tâm đến một sự kiện dành riêng cho [Premium](/vi/premium). |
 | **Thành viên** | Lượt vào (kèm tuổi tài khoản) và lượt rời (kèm ngày vào và các vai trò), lời mời được tạo hoặc xóa, chấp nhận nội quy, vai trò được thêm hoặc gỡ, biệt danh, ảnh đại diện máy chủ, thành viên không hoạt động bị loại và lượt boost. |
 | **Tin nhắn** | Tin nhắn bị xóa, kèm người đã xóa, tin nhắn được sửa, xóa hàng loạt, tin nhắn được ghim hoặc bỏ ghim. |
 | **Thoại** <span className="badge-premium">Premium</span> | Lượt vào, lượt rời kèm thời lượng phiên, đổi kênh, micro, âm thanh, camera và chia sẻ màn hình. Các hành động của đội ngũ (tắt tiếng, tắt nghe, di chuyển, ngắt kết nối) được tách riêng, kèm người thực hiện. Sân khấu được bắt đầu, sửa hoặc kết thúc, và thành viên lên phát biểu hoặc giơ tay. |

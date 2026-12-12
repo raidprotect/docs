@@ -295,7 +295,7 @@ RaidProtect の「**Launch**」ボタンで、Discord の Activity に **RaidPro
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | ユーザー名が原因で、AutoMod により隔離された。|
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | タグまたはニックネームが原因で、AutoMod により隔離された。    |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | ユーザーはサーバーの認証を回避できる。       |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | スパマーとしてマークされたアカウント、または異常なアクティビティを検出。   |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | スパマーとしてマークされたアカウント、または異常なアクティビティを検出。[Discord にフラグが付けられたアカウント](./spammer-flag.md)を参照。 |
 
 ## 🎨 ロールの情報 {#roleinfo}
 
@@ -303,7 +303,7 @@ RaidProtect の「**Launch**」ボタンで、Discord の Activity に **RaidPro
 
 次のコマンドを使用します：```/roleinfo [role]```
 
-返信はエフェメラルで、あなただけに表示されます。誰でもコマンドを実行できますが、情報の一部はモデレーター（オーナー、または**管理者**権限、管理系の権限、モデレーション系の権限のいずれかを持つメンバー）専用です。
+返信はエフェメラルで、あなただけに表示されます。誰でもコマンドを実行できます（1 人あたり 1 分に 5 件まで）が、情報の一部はモデレーター（オーナー、または**管理者**権限、管理系の権限、モデレーション系の権限のいずれかを持つメンバー）専用です。
 
 **全員に表示：**
 
@@ -323,7 +323,7 @@ RaidProtect の「**Launch**」ボタンで、Discord の Activity に **RaidPro
 - **RaidProtect での使用箇所**：そのロールを使う設定（キャプチャ、自動ロール、ボットのロール、Jail、ミュート、Tag ロール、対応中ロール、通報の信頼ロール、無視するロールなど）と、それぞれへのリンク。最大 10 行です。
 
 :::info
-`roleinfo` コマンドは[プレフィックスでも使えます](../guides/prefix.md)（別名 `ri`）。サーバーでのみ動作します。[Logging Update](./logs.md) では、ロールに関するログに、この情報を開く「**ロール**」ボタンが付きます。
+`roleinfo` コマンドは[プレフィックスでも使えます](../guides/prefix.md)（別名 `ri`）。サーバーでのみ動作します。[Logging Update](./logs.md) では、ロールに関するログに、この情報を開く「**ロール**」ボタンが付きます（1 人あたり 1 分に 10 回まで開けます）。
 :::
 
 ## 📺 チャンネルの情報 {#channel-info}
@@ -343,7 +343,7 @@ RaidProtect の「**Launch**」ボタンで、Discord の Activity に **RaidPro
 - **RaidProtect での使用箇所**：そのチャンネルを使う設定（キャプチャ、ログ、ようこそ、通報、HoneyPot、DISCON など）と、実行中の [`/lock`](./channel-lock.md#lock) や [`/slowmode`](./moderation.mdx#slowmode)。
 
 :::info
-あなたが見られないチャンネル、他のサーバーのチャンネル、削除されたチャンネルには、同じ返信が返されます。RaidProtect は非公開チャンネルの存在を明かしません。プライベートスレッドはモデレーター専用です。[Logging Update](./logs.md) では、チャンネルやスレッドに関するログに、この情報を開く「**チャンネル**」ボタンが付きます。
+あなたが見られないチャンネル、他のサーバーのチャンネル、削除されたチャンネルには、同じ返信が返されます。RaidProtect は非公開チャンネルの存在を明かしません。プライベートスレッドはモデレーター専用です。[Logging Update](./logs.md) では、チャンネルやスレッドに関するログに、この情報を開く「**チャンネル**」ボタンが付きます（1 人あたり 1 分に 10 回まで開けます）。
 :::
 
 ## 😀 サーバーの絵文字 {#emojis}
@@ -363,7 +363,7 @@ RaidProtect の「**Launch**」ボタンで、Discord の Activity に **RaidPro
 - サーバーがスロットを提供していたブーストレベルを失ったために、絵文字が**利用不可**になっている場合の警告。
 - 「**画像を開く**」ボタンと、`/emojis roles` を開く「**アクセスを管理**」ボタン。
 
-他のサーバーから貼り付けた絵文字には簡易版の情報が、Discord の標準の絵文字には専用の情報が表示されます。
+他のサーバーから貼り付けた絵文字には簡易版の情報が、Discord の標準の絵文字には専用の情報が表示されます。コマンドは 1 人あたり 1 分に 5 回まで、ログの「**絵文字**」ボタンは 1 分に 10 回まで開けます。
 
 ### 絵文字のロール {#emojis-roles}
 
@@ -375,7 +375,7 @@ Discord では、カスタム絵文字を特定のロール専用にできます
 2. ロールを選択します。
 3. 「**保存**」をクリックします。選択を変更すると有効になります。
 
-「**これらのロール以外すべて**」では、RaidProtect はサーバーの他のすべてのロールにアクセスを与えます。別のロールも持つメンバーはアクセスを保ち、ロールを 1 つも持たないメンバーはアクセスを失います。ロールを選ばない場合は、誰でもその絵文字を使えます。
+「**これらのロール以外すべて**」では、RaidProtect はサーバーの他のすべてのロールにアクセスを与えます。別のロールも持つメンバーはアクセスを保ち、ロールを 1 つも持たないメンバーはアクセスを失います。ロールを選ばない場合は、誰でもその絵文字を使えます。コマンドは 1 人あたり 1 分に 5 回まで、保存は 1 分に 3 回までです。
 
 :::info
 あなたにも RaidProtect にも**表現の管理**権限が必要です。連携サービスにより管理される絵文字（Twitch など）は、ロール専用にできません。Discord が許可していないためです。[Logging Update](./logs.md) では、絵文字に関するログに、その情報を開く「**絵文字**」ボタンが付きます。

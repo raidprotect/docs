@@ -76,7 +76,9 @@ Les réponses de `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#s
 
 La réponse publiée est complète, rien n'est masqué. Sur une fiche `/modview`, la note interne, les comptes liés et le dernier message supprimé du membre deviennent visibles de tout le salon : publiez-la dans un salon réservé à l'équipe.
 
-Sur le message publié, seule la personne qui a lancé la commande peut utiliser les boutons.
+Sur le message publié, seule la personne qui a lancé la commande peut utiliser les boutons, tant qu'elle peut encore lancer la commande : ses permissions sont revérifiées à chaque clic. Une exception sur une fiche [`/modview`](./moderation.mdx#modview) publiée : les boutons “**Voir toutes les sanctions**” et “**Note**” s'ouvrent aussi aux membres qui peuvent lancer `/sanctions` ou `/note`.
+
+Une raison trop longue pour tenir dans les boutons de la réponse (surtout avec des emojis composés) est refusée avec un message.
 
 :::info
 RaidProtect a besoin de la permission **Envoyer des messages** dans le salon (**Envoyer des messages dans les fils** dans un fil). Sans elle, la réponse reste privée, avec un avertissement qui nomme la permission manquante.

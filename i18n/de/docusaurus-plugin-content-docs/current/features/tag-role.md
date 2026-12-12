@@ -44,6 +44,46 @@ Verwenden Sie den Befehl: ```/tagrole```
 
 Er öffnet direkt den Konfigurationsbildschirm der Tag-Rolle, ohne den Umweg über `/settings`. Er ist Mitgliedern mit der Berechtigung „**Rollen verwalten**“ vorbehalten.
 
+### Stufen <span className="badge-premium">Premium</span> {#tiers}
+
+Die Stufen sind kostenlos mit reduzierten Limits verfügbar; [Premium](/de/premium) erweitert sie (siehe [Limits](#tiers-limits)).
+
+Auf dem Konfigurationsbildschirm (`/tagrole` oder `/settings` › **Werkzeuge**) ermöglicht die Zeile „**Stufen**“, Treue zu belohnen: Je länger ein Mitglied den Tag trägt, desto mehr Rollen erhält es.
+
+- **Stufe 1**: die Rolle des Tags. Ihre Tragezeit ist mit „**Tragezeiten ändern**“ einstellbar, damit kein Mitglied den Tag für einige Sekunden aufsetzt, die Rolle nimmt und wieder geht.
+- **Weitere Stufen**: Fügen Sie im Auswahlmenü „**Weitere Stufen**“ Rollen hinzu und wählen Sie dann die Tragezeit jeder einzelnen. Entfernen Sie eine Rolle aus dem Auswahlmenü, um ihre Stufe zu löschen.
+- **Tragezeit**: `0` gibt die Rolle, sobald das Mitglied den Tag anzeigt. Andernfalls schreiben Sie eine Dauer mit den Einheiten `m` (Minuten), `h` (Stunden), `d` (Tage), `w` (Wochen), `mo` (Monate) oder `y` (Jahr), bis zu 1 Jahr (Beispiele: `1h`, `7d`, `1mo`).
+
+Entfernt das Mitglied den Tag, werden ihm alle Stufenrollen entzogen.
+
+#### Gnadenfrist {#tiers-grace}
+
+Die Gnadenfrist lässt einem Mitglied Spielraum, das den Tag versehentlich entfernt. Setzt es ihn **vor Ablauf der Frist** wieder auf, behält es seine Rollen und seine Dauer. Andernfalls verliert es alle Stufenrollen und beginnt bei null.
+
+Mögliche Werte: Keine, 30 Sekunden, 1, 5, 15 oder 30 Minuten, 1 Stunde.
+
+#### Limits {#tiers-limits}
+
+| | Kostenlos | Premium |
+|---|---|---|
+| Stufenrollen (Rolle des Tags eingeschlossen) | 2 | 5 |
+| Gnadenfrist | höchstens 1 Minute | höchstens 1 Stunde |
+
+Ohne Premium bleiben die Einstellungen oberhalb des Limits erhalten, werden aber nicht angewendet: Die betroffene Stufe wird auf dem Bildschirm angezeigt und greift mit Premium wieder.
+
+#### Mitglieder, die den Tag schon tragen {#tiers-backfill}
+
+Ein Mitglied, das beim Aktivieren der Stufen bereits die Rolle des Tags hat, erhält **30 Tage geliehene Dauer**: Es gilt, als trüge es den Tag seit 30 Tagen.
+
+#### Warnungen {#tiers-warnings}
+
+Der Bildschirm warnt Sie, wenn eine Stufenrolle nicht vergeben werden kann, und nennt das Hindernis:
+
+- die Rolle wurde auf Discord **gelöscht** (löschen Sie diese Stufe);
+- die Rolle wird von einer **Anwendung** oder vom Server-Boost verwaltet;
+- die Rolle liegt **über der Rolle von RaidProtect**;
+- RaidProtect fehlt die Berechtigung „**Rollen verwalten**“.
+
 ### Abgelehnte Rollen {#refused-roles}
 
 Die Tag-Rolle wird jedem Mitglied automatisch gegeben: Wir lehnen daher Rollen ab, die Probleme verursachen könnten.
@@ -72,6 +112,10 @@ Wir erkennen den Tag bei der nächsten Aktualisierung des Profils des Mitglieds.
 ### Warum wird meine Rolle abgelehnt?
 
 Die Tag-Rolle darf keine bereits von RaidProtect verwendete Rolle sein, keine von einer Anwendung verwaltete Rolle, keine Rolle über RaidProtect oder über Ihnen und keine Rolle mit sensiblen Berechtigungen. Unter dem Fehler entfernt die Schaltfläche „**Diese Berechtigungen entfernen**“ sie für Sie von der Rolle: Dafür sind die Berechtigung **Rollen verwalten** und eine Rolle über dieser nötig, und Sie können keine Berechtigung entfernen, die Sie selbst nicht haben. RaidProtect muss diese Rolle außerdem bearbeiten können.
+
+### Wie funktionieren die Stufen der Tag-Rolle?
+
+Die Rolle des Tags ist die erste Stufe. Jede weitere Rolle wird nach einer von Ihnen gewählten Tragezeit des Tags vergeben, bis zu 1 Jahr. Entfernt ein Mitglied den Tag und setzt ihn vor Ablauf der Gnadenfrist wieder auf, behält es seine Rollen und seine Dauer; andernfalls beginnt es bei null. Kostenlose Server haben 2 Stufenrollen und höchstens 1 Minute Gnadenfrist, Premium-Server 5 Rollen und 1 Stunde. Siehe [Stufen](#tiers).
 
 ### Wer kann die Tag-Rolle konfigurieren?
 

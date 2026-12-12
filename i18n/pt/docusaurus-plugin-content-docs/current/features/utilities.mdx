@@ -295,7 +295,7 @@ Se o alvo for um membro do servidor, as informações adicionais incluem:
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Colocado em quarentena pela automoderação devido ao nome de usuário. |
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Colocado em quarentena pela automoderação devido à tag ou ao apelido. |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | O usuário pode contornar a verificação do servidor.               |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Conta marcada como spammer ou atividade incomum detectada.        |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Conta marcada como spammer ou atividade incomum detectada. Veja [Contas sinalizadas pelo Discord](./spammer-flag.md). |
 
 ## 🎨 Informações de um cargo {#roleinfo}
 
@@ -303,7 +303,7 @@ O comando `/roleinfo` exibe a ficha de um cargo do servidor, incluindo as permis
 
 Use o comando: ```/roleinfo [role]```
 
-A resposta é efêmera: só você a vê. Qualquer pessoa pode usar o comando, mas uma parte da ficha é reservada aos moderadores (o dono, ou um membro que tenha a permissão **Administrador**, uma permissão de gerenciamento ou uma permissão de moderação).
+A resposta é efêmera: só você a vê. Qualquer pessoa pode usar o comando, no limite de 5 fichas por minuto e por membro, mas uma parte da ficha é reservada aos moderadores (o dono, ou um membro que tenha a permissão **Administrador**, uma permissão de gerenciamento ou uma permissão de moderação).
 
 **Para todos:**
 
@@ -323,7 +323,7 @@ A resposta é efêmera: só você a vê. Qualquer pessoa pode usar o comando, ma
 - **Usado pelo RaidProtect**: as configurações que usam o cargo (captcha, cargos automáticos, cargos dos bots, jail, mute, Cargo de Tag, cargo em serviço, cargo de confiança das denúncias, cargos ignorados…), com um link para cada uma, no máximo 10 linhas.
 
 :::info
-O comando `roleinfo` é [utilizável por prefixo](../guides/prefix.md) (alias `ri`), apenas em um servidor. Com a [Logging Update](./logs.md), os logs ligados a um cargo têm um botão “**Cargo**” que abre essa ficha.
+O comando `roleinfo` é [utilizável por prefixo](../guides/prefix.md) (alias `ri`), apenas em um servidor. Com a [Logging Update](./logs.md), os logs ligados a um cargo têm um botão “**Cargo**” que abre essa ficha, no limite de 10 aberturas por minuto e por membro.
 :::
 
 ## 📺 Informações de um canal {#channel-info}
@@ -343,7 +343,7 @@ A ficha exibe:
 - **Usado pelo RaidProtect**: as configurações que usam o canal (captcha, logs, boas-vindas, denúncias, HoneyPot, DISCON…), e um [`/lock`](./channel-lock.md#lock) ou um [`/slowmode`](./moderation.mdx#slowmode) em andamento.
 
 :::info
-Um canal que você não pode ver, um canal de outro servidor e um canal excluído recebem a mesma resposta: o RaidProtect não revela que um canal privado existe. Os tópicos privados são reservados aos moderadores. Com a [Logging Update](./logs.md), os logs ligados a um canal ou a um tópico têm um botão “**Canal**” que abre essa ficha.
+Um canal que você não pode ver, um canal de outro servidor e um canal excluído recebem a mesma resposta: o RaidProtect não revela que um canal privado existe. Os tópicos privados são reservados aos moderadores. Com a [Logging Update](./logs.md), os logs ligados a um canal ou a um tópico têm um botão “**Canal**” que abre essa ficha, no limite de 10 aberturas por minuto e por membro.
 :::
 
 ## 😀 Emojis do servidor {#emojis}
@@ -363,7 +363,7 @@ Substitua `(emoji)` por um emoji do servidor (sugerido durante a digitação), p
 - Um alerta quando o emoji está **indisponível**, porque o servidor perdeu o nível de boost que dava o espaço dele.
 - Os botões “**Abrir imagem**” e “**Gerenciar acessos**”, que abre `/emojis roles`.
 
-Um emoji colado de outro servidor recebe uma ficha reduzida, e um emoji padrão do Discord, a sua própria ficha.
+Um emoji colado de outro servidor recebe uma ficha reduzida, e um emoji padrão do Discord, a sua própria ficha. O comando é limitado a 5 usos por minuto e por membro; o botão “**Emoji**” dos logs, a 10 aberturas por minuto.
 
 ### Cargos de um emoji {#emojis-roles}
 
@@ -375,7 +375,7 @@ O Discord permite reservar um emoji personalizado a certos cargos, mas sem a int
 2. Selecione os cargos.
 3. Clique em “**Salvar**”, ativo assim que a seleção muda.
 
-Com “**Todos, exceto estes cargos**”, o RaidProtect dá o acesso a todos os outros cargos do servidor: um membro que também tenha outro cargo mantém o acesso, e um membro sem nenhum cargo o perde. Sem cargo escolhido, todos podem usar o emoji.
+Com “**Todos, exceto estes cargos**”, o RaidProtect dá o acesso a todos os outros cargos do servidor: um membro que também tenha outro cargo mantém o acesso, e um membro sem nenhum cargo o perde. Sem cargo escolhido, todos podem usar o emoji. O comando é limitado a 5 usos por minuto e por membro, e os salvamentos a 3 por minuto.
 
 :::info
 Você precisa da permissão **Gerenciar expressões**, e o RaidProtect também. Os emojis gerenciados por uma integração (Twitch, por exemplo) não podem ser reservados: o Discord não permite. Com a [Logging Update](./logs.md), os logs ligados a um emoji têm um botão “**Emoji**” que abre a ficha dele.

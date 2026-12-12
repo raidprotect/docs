@@ -295,7 +295,7 @@ Se il bersaglio è un membro del server, le informazioni aggiuntive includono:
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Messo in quarantena dall'automoderazione per il nome utente.      |
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Messo in quarantena dall'automoderazione per il tag o soprannome. |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | L'utente può aggirare la verifica del server.                     |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Account contrassegnato come spammer o attività insolita rilevata. |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Account contrassegnato come spammer o attività insolita rilevata. Vedi [Account segnalati da Discord](./spammer-flag.md). |
 
 ## 🎨 Informazioni di un ruolo {#roleinfo}
 
@@ -303,7 +303,7 @@ Il comando `/roleinfo` mostra la scheda di un ruolo del server, compresi i perme
 
 Usa il comando: ```/roleinfo [role]```
 
-La risposta è effimera: la vedi solo tu. Tutti possono usare il comando, ma una parte della scheda è riservata ai moderatori (il proprietario, o un membro che ha il permesso **Amministratore**, un permesso di gestione o un permesso di moderazione).
+La risposta è effimera: la vedi solo tu. Tutti possono usare il comando, nel limite di 5 schede al minuto per membro, ma una parte della scheda è riservata ai moderatori (il proprietario, o un membro che ha il permesso **Amministratore**, un permesso di gestione o un permesso di moderazione).
 
 **Per tutti:**
 
@@ -323,7 +323,7 @@ La risposta è effimera: la vedi solo tu. Tutti possono usare il comando, ma una
 - **Usato da RaidProtect**: le impostazioni che usano il ruolo (captcha, ruoli automatici, ruoli dei bot, jail, mute, Ruolo del Tag, ruolo in servizio, ruolo di fiducia delle segnalazioni, ruoli ignorati…), con un link a ciascuna, al massimo 10 righe.
 
 :::info
-Il comando `roleinfo` è [utilizzabile tramite prefisso](../guides/prefix.md) (alias `ri`), solo su un server. Con la [Logging Update](./logs.md), i log legati a un ruolo hanno un pulsante “**Ruolo**” che apre questa scheda.
+Il comando `roleinfo` è [utilizzabile tramite prefisso](../guides/prefix.md) (alias `ri`), solo su un server. Con la [Logging Update](./logs.md), i log legati a un ruolo hanno un pulsante “**Ruolo**” che apre questa scheda, nel limite di 10 aperture al minuto per membro.
 :::
 
 ## 📺 Informazioni di un canale {#channel-info}
@@ -343,7 +343,7 @@ La scheda mostra:
 - **Usato da RaidProtect**: le impostazioni che usano il canale (captcha, log, benvenuto, segnalazioni, HoneyPot, DISCON…), e un [`/lock`](./channel-lock.md#lock) o uno [`/slowmode`](./moderation.mdx#slowmode) in corso.
 
 :::info
-Un canale che non puoi vedere, un canale di un altro server e un canale eliminato ricevono la stessa risposta: RaidProtect non rivela che un canale privato esiste. I thread privati sono riservati ai moderatori. Con la [Logging Update](./logs.md), i log legati a un canale o a un thread hanno un pulsante “**Canale**” che apre questa scheda.
+Un canale che non puoi vedere, un canale di un altro server e un canale eliminato ricevono la stessa risposta: RaidProtect non rivela che un canale privato esiste. I thread privati sono riservati ai moderatori. Con la [Logging Update](./logs.md), i log legati a un canale o a un thread hanno un pulsante “**Canale**” che apre questa scheda, nel limite di 10 aperture al minuto per membro.
 :::
 
 ## 😀 Emoji del server {#emojis}
@@ -363,7 +363,7 @@ Sostituisci `(emoji)` con un'emoji del server (proposta durante la digitazione),
 - Un avviso quando l'emoji è **non disponibile**, perché il server ha perso il livello di boost che dava il suo slot.
 - I pulsanti “**Apri l'immagine**” e “**Gestisci gli accessi**”, che apre `/emojis roles`.
 
-Un'emoji incollata da un altro server riceve una scheda ridotta, e un'emoji predefinita di Discord una scheda propria.
+Un'emoji incollata da un altro server riceve una scheda ridotta, e un'emoji predefinita di Discord una scheda propria. Il comando è limitato a 5 usi al minuto per membro; il pulsante “**Emoji**” dei log, a 10 aperture al minuto.
 
 ### Ruoli di un'emoji {#emojis-roles}
 
@@ -375,7 +375,7 @@ Discord permette di riservare un'emoji personalizzata ad alcuni ruoli, ma senza 
 2. Seleziona i ruoli.
 3. Clicca su “**Salva**”, attivo non appena la selezione cambia.
 
-Con “**Tutti tranne questi ruoli**”, RaidProtect dà l'accesso a tutti gli altri ruoli del server: un membro che ha anche un altro ruolo mantiene l'accesso, e un membro senza alcun ruolo lo perde. Senza ruoli scelti, tutti possono usare l'emoji.
+Con “**Tutti tranne questi ruoli**”, RaidProtect dà l'accesso a tutti gli altri ruoli del server: un membro che ha anche un altro ruolo mantiene l'accesso, e un membro senza alcun ruolo lo perde. Senza ruoli scelti, tutti possono usare l'emoji. Il comando è limitato a 5 usi al minuto per membro, e i salvataggi a 3 al minuto.
 
 :::info
 Ti serve il permesso **Gestire le espressioni**, e serve anche a RaidProtect. Le emoji gestite da un'integrazione (Twitch, per esempio) non possono essere riservate: Discord non lo permette. Con la [Logging Update](./logs.md), i log legati a un'emoji hanno un pulsante “**Emoji**” che apre la sua scheda.

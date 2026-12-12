@@ -23,7 +23,7 @@ El captcha se basa en un rol **@No verificado** y un canal **#verificación**. C
 - **Puesta en espera:** le damos el rol **@No verificado**, que limita su acceso al único canal **#verificación**. Se le menciona allí y luego se elimina la mención: así encuentra el canal.
 - **Prueba:** en el canal, hace clic en el botón “**Verificar**” del mensaje “**Sistema de verificación**” y resuelve un puzle en la [Activity RaidProtect](#activity), sin salir de Discord. Si has elegido el [teclado en Discord](#keypad), en su lugar escribe un código mostrado en una imagen.
 - **Éxito:** se retira el rol **@No verificado** y el miembro accede al servidor. Sus [roles automáticos](./onboarding.md#autorole) y el [mensaje de bienvenida](./onboarding.md#welcome-message) se envían en ese momento.
-- **Fallo:** cuando agota sus intentos, es expulsado, puesto en jail o bloqueado unos minutos antes de poder reintentar, según tu ajuste. Puede volver y reintentar el captcha tras una expulsión.
+- **Fallo:** cuando agota sus intentos, es expulsado, puesto en jail o bloqueado unos minutos antes de poder reintentar, según tu ajuste. Cada ciclo de intentos agotado queda anotado en el miembro, aunque abandone el servidor (también tras un intento fallido): un [segundo fallo en menos de 24 h](#lock) bloquea el captcha durante 24 h.
 - **Logs:** cada llegada se anota en el canal de logs con la fecha de creación de la cuenta, así como los éxitos, los fallos y los plazos agotados. El log de un éxito indica la prueba superada (“**Puzle de la Activity**”, “**Teclado en Discord**” o “**Código introducido**”) y el tiempo empleado.
 - **Diagnóstico:** RaidProtect detecta por sí solo los problemas de permisos, de visibilidad del canal en el [Proceso de bienvenida](../guides/onboarding.md) de Discord y las fugas del rol **@No verificado**, y propone corregirlos.
 
@@ -184,6 +184,10 @@ La línea “**Dificultad**” resume tres ajustes. Haz clic en “**Editar**”
 La opción “**Intentos agotados: Jail**” pone al miembro en el [jail](./sanctions.mdx#jail) en lugar de expulsarlo. Para ello hace falta un Rol de Jail configurado en la pestaña “**Moderación**” > “**Sanciones**”. La opción “**Intentos agotados: Bloquear 10 min**” mantiene al miembro en el servidor: espera 10 minutos y vuelve a empezar con intentos nuevos.
 :::
 
+:::note
+Sea cual sea la acción elegida, un segundo ciclo de intentos agotado en menos de 24 h bloquea el captcha durante 24 h: ver el [bloqueo de 24 h](#lock).
+:::
+
 :::tip Ejemplo de ajuste
 Para un servidor comunitario abierto a todos, mantén la activación **Permanente**, 3 intentos y 30 segundos, con “**Intentos agotados: Bloquear 10 min**”: un miembro real que se equivoca vuelve a intentarlo enseguida, mientras que un script pierde el tiempo. Para un servidor más cerrado, al que se entra sobre todo por invitación, prefiere la activación **Automática**: el captcha solo se impone durante un raid o una alerta DISCON alta, según el [Auto RaidMode](./raid-mode.md#action).
 :::
@@ -201,6 +205,14 @@ Haz clic en “**Recordatorio**”, junto a “**Dificultad**”, para ajustarlo
 | “**Excepto estos días**” | los días de la semana en que no se envía el recordatorio, por ejemplo el fin de semana |
 
 La hora de envío cambia cada día dentro de la franja, según la [zona horaria del servidor](./transparency.md#recap-schedule). No se envía nada si ningún miembro tiene el rol **@No verificado**. Si RaidProtect no puede escribir en el canal del captcha, la línea “**Recordatorio a no verificados**” muestra una alerta y nombra los permisos que faltan.
+
+### Bloqueo de 24 h al segundo fallo {#lock}
+
+Cada ciclo de intentos agotado queda anotado en el miembro, aunque abandone el servidor después; un miembro que se va tras un intento fallido también cuenta. Un **segundo fallo en menos de 24 h** bloquea el captcha durante 24 h: el miembro ya no puede reintentar, ni siquiera saliendo y volviendo a entrar en el servidor.
+
+- Con la acción “**Bloquear**”, el bloqueo se prolonga hasta el final del bloqueo de 24 h, y el log de fallo lo indica.
+- Un éxito en el captcha borra el bloqueo.
+- No hay nada que ajustar: el bloqueo se aplica a cada servidor que usa el captcha, y solo afecta a ese servidor.
 
 ### Plazo antes de la expulsión {#timeout}
 
@@ -220,9 +232,8 @@ Antes del puzle, la Activity puede mostrar un paso que informa al miembro sobre 
 
 | Opción | A quién se muestra el paso |
 |---|---|
-| “**Miembros del EEE**”, por defecto | A los miembros del Espacio Económico Europeo, y a aquellos cuyo país se desconoce, tratados como miembros del EEE. |
+| “**Miembros del EEE**”, por defecto | A los miembros del Espacio Económico Europeo, y a aquellos cuyo país se desconoce, tratados como miembros del EEE. Ya no es posible desactivarlo. |
 | “**Todos**” | A todos los miembros, sea cual sea su país. |
-| “**Desactivado**” | A nadie. |
 
 Un miembro que se niega sufre tu acción de fallo, como tras agotar los intentos.
 
@@ -298,11 +309,11 @@ El miembro tiene 3 intentos por defecto (de 1 a 10) y 30 segundos por defecto pa
 
 ### ¿Qué pasa si un miembro falla el captcha?
 
-Cuando agota sus intentos, es expulsado del servidor, o puesto en jail o bloqueado 10 minutos antes de poder reintentar si lo has elegido. Tras una expulsión, puede volver y reintentar el captcha.
+Cuando agota sus intentos, es expulsado del servidor, o puesto en jail o bloqueado 10 minutos antes de poder reintentar si lo has elegido. Cada ciclo agotado queda anotado en el miembro, aunque abandone el servidor, tanto tras un intento fallido como al agotar los intentos: si falla una segunda vez en menos de 24 h, el captcha se bloquea durante 24 h y ya no puede reintentar, ni siquiera saliendo y volviendo a entrar. Un éxito borra el bloqueo. Ver el [bloqueo de 24 h](#lock).
 
 ### ¿Los miembros no verificados son expulsados automáticamente?
 
-No en un captcha nuevo: el plazo antes de la expulsión está desactivado por defecto. Los miembros no verificados permanecen en el servidor sin acceso a los canales. Ajusta un plazo antes de la expulsión, o cierra los MD del servidor, para evitar que escriban en privado a tus miembros.
+No en un captcha nuevo: el plazo antes de la expulsión está desactivado por defecto. Los miembros no verificados permanecen en el servidor sin acceso a los canales. Ajusta un plazo antes de la expulsión, o cierra los MD del servidor, para evitar que escriban en privado a tus miembros. Con Premium, el [recordatorio a los no verificados](#reminder) les recuerda que deben verificarse.
 
 ### ¿Y si un miembro no puede abrir la Activity?
 

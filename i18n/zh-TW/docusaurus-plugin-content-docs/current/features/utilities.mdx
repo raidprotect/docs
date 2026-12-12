@@ -295,7 +295,7 @@ RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidPro
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | 因使用者名稱被自動管理隔離。                                      |
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | 因標籤或暱稱被自動管理隔離。                                      |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | 使用者可以略過伺服器的驗證。                                      |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | 帳號被標記為垃圾訊息發送者，或偵測到異常活動。                    |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | 帳號被標記為垃圾訊息發送者，或偵測到異常活動。請見[Discord 標記的帳號](./spammer-flag.md)。 |
 
 ## 🎨 身分組資訊 {#roleinfo}
 
@@ -303,7 +303,7 @@ RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidPro
 
 使用指令：```/roleinfo [role]```
 
-回覆為臨時訊息：只有您看得到。所有人都可以使用此指令，但資訊卡的一部分僅限管理人員查看（擁有者，或擁有**管理員**權限、某項管理權限或某項管制權限的成員）。
+回覆為臨時訊息：只有您看得到。所有人都可以使用此指令（每位成員每分鐘最多 5 張資訊卡），但資訊卡的一部分僅限管理人員查看（擁有者，或擁有**管理員**權限、某項管理權限或某項管制權限的成員）。
 
 **所有人皆可查看：**
 
@@ -323,7 +323,7 @@ RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidPro
 - **RaidProtect 的使用情形**：使用此身分組的設定（驗證碼、自動身分組、機器人身分組、監禁、禁言、標籤身分組、在勤身分組、檢舉的信任身分組、忽略的身分組……），每項都附有連結，最多 10 行。
 
 :::info
-`roleinfo` 指令[可使用前綴執行](../guides/prefix.md)（別名 `ri`），僅限在伺服器中使用。搭配 [Logging Update](./logs.md)，與身分組相關的紀錄附有「**身分組**」按鈕，可開啟此資訊卡。
+`roleinfo` 指令[可使用前綴執行](../guides/prefix.md)（別名 `ri`），僅限在伺服器中使用。搭配 [Logging Update](./logs.md)，與身分組相關的紀錄附有「**身分組**」按鈕，可開啟此資訊卡，每位成員每分鐘最多開啟 10 次。
 :::
 
 ## 📺 頻道資訊 {#channel-info}
@@ -343,7 +343,7 @@ RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidPro
 - **RaidProtect 的使用情形**：使用此頻道的設定（驗證碼、紀錄、歡迎、檢舉、HoneyPot、DISCON……），以及進行中的 [`/lock`](./channel-lock.md#lock) 或 [`/slowmode`](./moderation.mdx#slowmode)。
 
 :::info
-您無法檢視的頻道、其他伺服器的頻道和已刪除的頻道都會得到相同的回覆：RaidProtect 不會透露私人頻道的存在。私人討論串僅限管理人員查看。搭配 [Logging Update](./logs.md)，與頻道或討論串相關的紀錄附有「**頻道**」按鈕，可開啟此資訊卡。
+您無法檢視的頻道、其他伺服器的頻道和已刪除的頻道都會得到相同的回覆：RaidProtect 不會透露私人頻道的存在。私人討論串僅限管理人員查看。搭配 [Logging Update](./logs.md)，與頻道或討論串相關的紀錄附有「**頻道**」按鈕，可開啟此資訊卡，每位成員每分鐘最多開啟 10 次。
 :::
 
 ## 😀 伺服器表情符號 {#emojis}
@@ -363,7 +363,7 @@ RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidPro
 - 當表情符號**無法使用**時的警示，原因是伺服器已失去提供其欄位的加成等級。
 - 「**開啟圖片**」與「**管理存取權**」按鈕，後者會開啟 `/emojis roles`。
 
-從其他伺服器貼上的表情符號會得到精簡版資訊卡，Discord 預設表情符號則有其專屬的資訊卡。
+從其他伺服器貼上的表情符號會得到精簡版資訊卡，Discord 預設表情符號則有其專屬的資訊卡。此指令限制為每位成員每分鐘 5 次；紀錄中的「**表情符號**」按鈕則限制為每分鐘開啟 10 次。
 
 ### 表情符號的身分組 {#emojis-roles}
 
@@ -375,7 +375,7 @@ Discord 允許將自訂表情符號保留給特定身分組，但沒有提供設
 2. 選擇身分組。
 3. 點擊「**儲存**」，選擇一有變更此按鈕就會啟用。
 
-選擇「**除這些身分組外所有人**」時，RaidProtect 會把存取權授予伺服器的其他所有身分組：同時擁有其他身分組的成員會保有存取權，而沒有任何身分組的成員則會失去存取權。若未選擇任何身分組，所有人都可以使用此表情符號。
+選擇「**除這些身分組外所有人**」時，RaidProtect 會把存取權授予伺服器的其他所有身分組：同時擁有其他身分組的成員會保有存取權，而沒有任何身分組的成員則會失去存取權。若未選擇任何身分組，所有人都可以使用此表情符號。此指令限制為每位成員每分鐘 5 次，儲存則限制為每分鐘 3 次。
 
 :::info
 您需要**管理表情**權限，RaidProtect 也是如此。由整合管理的表情符號（例如 Twitch）無法被保留：Discord 不允許。搭配 [Logging Update](./logs.md)，與表情符號相關的紀錄附有「**表情符號**」按鈕，可開啟其資訊卡。

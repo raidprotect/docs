@@ -45,6 +45,11 @@ const sidebars: SidebarsConfig = {
                 },
                 {
                     type: 'doc',
+                    id: 'features/spammer-flag',
+                    customProps: {badges: ['premium']},
+                },
+                {
+                    type: 'doc',
                     id: 'features/discon',
                 },
                 {

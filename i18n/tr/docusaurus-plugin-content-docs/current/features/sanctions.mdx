@@ -76,7 +76,9 @@ Devam eden bir yasaklamanın (kalıcı ya da süresi henüz dolmamış geçici) 
 
 Yayınlanan yanıt eksiksizdir, hiçbir şey gizlenmez. Bir `/modview` görünümünde üyenin dahili notu, bağlı hesapları ve son silinen mesajı kanaldaki herkese görünür hâle gelir: görünümü ekibe ayrılmış bir kanalda yayınlayın.
 
-Yayınlanan mesajdaki düğmeleri yalnızca komutu çalıştıran kişi kullanabilir.
+Yayınlanan mesajdaki düğmeleri, komutu hâlâ çalıştırabildiği sürece yalnızca komutu çalıştıran kişi kullanabilir: izinleri her tıklamada yeniden denetlenir. Yayınlanan bir [`/modview`](./moderation.mdx#modview) görünümünde bir istisna vardır: “**Tüm yaptırımları gör**” ve “**Not**” düğmeleri, `/sanctions` veya `/note` komutunu kullanabilen üyelere de açıktır.
+
+Yanıtın düğmelerine sığmayacak kadar uzun bir sebep (özellikle birleşik emojilerle) bir mesajla reddedilir.
 
 :::info
 RaidProtect'in kanalda **Mesaj gönder** iznine (bir alt başlıkta **Alt başlıklarda mesaj gönder** iznine) ihtiyacı vardır. Bu izin olmadan yanıt size özel kalır ve eksik izni belirten bir uyarı gösterilir.

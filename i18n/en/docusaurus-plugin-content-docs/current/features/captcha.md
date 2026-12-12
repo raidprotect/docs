@@ -23,7 +23,7 @@ The captcha relies on an **@Unverified** role and a channel named **#verificatio
 - **Waiting:** we give them the **@Unverified** role, which limits their access to the **#verification** channel only. They are mentioned there, then the mention is deleted: this way they find the channel.
 - **Challenge:** in the channel, they click the "**Verify**" button of the "**Verification System**" message and solve a puzzle in the [RaidProtect Activity](#activity), without leaving Discord. If you chose the [keypad in Discord](#keypad), they type a code shown in an image instead.
 - **Success:** the **@Unverified** role is removed and the member gains access to the server. Their [auto roles](./onboarding.md#autorole) and the [welcome message](./onboarding.md#welcome-message) are sent at that moment.
-- **Failure:** when they run out of attempts, they are kicked, put in jail or blocked for a few minutes before they can try again, depending on your setting. They can come back and try the captcha again after a kick.
+- **Failure:** when they run out of attempts, they are kicked, put in jail or blocked for a few minutes before they can try again, depending on your setting. Each exhausted cycle of attempts is recorded on the member, even if they leave the server (including after a failed attempt): a [second failure within 24 hours](#lock) locks the captcha for 24 hours.
 - **Logs:** each arrival is noted in the logs channel with the account creation date, as well as successes, failures and expired time limits. The log of a success shows the challenge passed ("**Activity puzzle**", "**Keypad in Discord**" or "**Typed code**") and the time taken.
 - **Diagnosis:** RaidProtect automatically spots permission problems, the channel's visibility in Discord's [Onboarding Process](../guides/onboarding.md) and leaks of the **@Unverified** role, and offers to fix them.
 
@@ -184,6 +184,10 @@ The "**Difficulty**" row sums up three settings. Click "**Edit**" next to it to 
 The "**Attempts exhausted: Jail**" choice puts the member in [jail](./sanctions.mdx#jail) instead of kicking them. This requires a Jail Role configured in the "**Moderation**" tab > "**Sanctions**". The "**Attempts exhausted: Block 10 min**" choice keeps the member on the server: they wait 10 minutes, then start over with fresh attempts.
 :::
 
+:::note
+Whichever action you choose, a second exhausted cycle of attempts within 24 hours locks the captcha for 24 hours: see the [24-hour lock](#lock).
+:::
+
 :::tip Example setup
 For a community server open to everyone, keep the **Always** trigger, 3 attempts and 30 seconds, with "**Attempts exhausted: Block 10 min**": a real member who makes a mistake tries again quickly, while a script wastes its time. For a more closed server, mostly joined by invitation, prefer the **Automatic** trigger: the captcha only applies during a raid or a high DISCON alert, depending on [Auto RaidMode](./raid-mode.md#action).
 :::
@@ -201,6 +205,14 @@ Click "**Reminder**", next to "**Difficulty**", to set it in a window:
 | "**Except these days**" | the days of the week when the reminder is not sent, for example the weekend |
 
 The sending time changes each day within the slot, based on the [server's time zone](./transparency.md#recap-schedule). Nothing is sent if no member has the **@Unverified** role. If RaidProtect can't write in the captcha channel, the "**Unverified reminder**" row shows an alert and names the missing permissions.
+
+### 24-hour lock on a second failure {#lock}
+
+Each exhausted cycle of attempts is recorded on the member, even if they leave the server afterwards; a member who leaves after a failed attempt is counted too. A **second failure within 24 hours** locks the captcha for 24 hours: the member can no longer try again, even by leaving and rejoining the server.
+
+- With the "**Block**" action, the block is extended until the end of the lock, and the failure log says so.
+- Passing the captcha clears the lock.
+- Nothing to configure: the lock applies to every server that uses the captcha, and only concerns that server.
 
 ### Delay before kick {#timeout}
 
@@ -220,9 +232,8 @@ Before the puzzle, the Activity can show a step that informs the member about th
 
 | Choice | Who the step is shown to |
 |---|---|
-| "**EEA members**", default | Members of the European Economic Area, and those whose country is unknown, treated as EEA members. |
+| "**EEA members**", default | Members of the European Economic Area, and those whose country is unknown, treated as EEA members. It can no longer be disabled. |
 | "**Everyone**" | All members, whatever their country. |
-| "**Disabled**" | Nobody. |
 
 A member who refuses gets your failure action, as after attempts run out.
 
@@ -298,11 +309,11 @@ The member has 3 attempts by default (1 to 10) and 30 seconds by default to solv
 
 ### What happens if a member fails the captcha?
 
-When they use up their attempts, they are kicked from the server, or put in jail or blocked for 10 minutes before they can try again if you chose that. After a kick, they can come back and try the captcha again.
+When they use up their attempts, they are kicked from the server, or put in jail or blocked for 10 minutes before they can try again if you chose that. Each exhausted cycle is recorded on the member, even if they leave the server, after a failed attempt as well as when attempts run out: if they fail a second time within 24 hours, the captcha is locked for 24 hours and they can no longer try again, even by leaving and rejoining. Passing the captcha clears the lock. See the [24-hour lock](#lock).
 
 ### Are unverified members kicked automatically?
 
-Not on a new captcha: the delay before kick is disabled by default. Unverified members stay on the server without access to channels. Set a delay before kick, or close the server's DMs, to prevent them from writing privately to your members.
+Not on a new captcha: the delay before kick is disabled by default. Unverified members stay on the server without access to channels. Set a delay before kick, or close the server's DMs, to prevent them from writing privately to your members. With Premium, the [unverified members reminder](#reminder) prompts them to verify.
 
 ### What if a member cannot open the Activity?
 

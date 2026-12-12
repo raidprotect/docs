@@ -295,7 +295,7 @@ RaidProtect 的“**Launch**”按钮会在 Discord Activity 中打开 **RaidPro
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | 因用户名被自动管理隔离。|
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | 因标签或昵称被自动管理隔离。    |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | 该用户可以绕过服务器的验证。       |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | 账号被标记为垃圾信息发送者，或检测到异常活动。   |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | 账号被标记为垃圾信息发送者，或检测到异常活动。参见 [Discord 标记的账号](./spammer-flag.md)。 |
 
 ## 🎨 角色信息 {#roleinfo}
 
@@ -303,7 +303,7 @@ RaidProtect 的“**Launch**”按钮会在 Discord Activity 中打开 **RaidPro
 
 使用命令：```/roleinfo [role]```
 
-回复为临时消息：只有您能看到。所有人都可以使用该命令，但信息卡的一部分仅向管理人员显示（服务器所有者，或拥有**管理员**权限、某项管理权限或某项审核权限的成员）。
+回复为临时消息：只有您能看到。所有人都可以使用该命令，每位成员每分钟最多 5 张信息卡，但信息卡的一部分仅向管理人员显示（服务器所有者，或拥有**管理员**权限、某项管理权限或某项审核权限的成员）。
 
 **所有人可见：**
 
@@ -323,7 +323,7 @@ RaidProtect 的“**Launch**”按钮会在 Discord Activity 中打开 **RaidPro
 - **RaidProtect 的使用情况**：使用该角色的设置（验证码、自动角色、机器人角色、监禁、禁言、标签角色、值班角色、举报的信任角色、忽略的角色等），每项都附有链接，最多 10 行。
 
 :::info
-`roleinfo` 命令[可通过前缀使用](../guides/prefix.md)（别名 `ri`），仅限在服务器中使用。借助 [Logging Update](./logs.md)，与角色相关的日志带有“**身份组**”按钮，可打开此信息卡。
+`roleinfo` 命令[可通过前缀使用](../guides/prefix.md)（别名 `ri`），仅限在服务器中使用。借助 [Logging Update](./logs.md)，与角色相关的日志带有“**身份组**”按钮，可打开此信息卡，每位成员每分钟最多打开 10 次。
 :::
 
 ## 📺 频道信息 {#channel-info}
@@ -343,7 +343,7 @@ RaidProtect 的“**Launch**”按钮会在 Discord Activity 中打开 **RaidPro
 - **RaidProtect 的使用情况**：使用该频道的设置（验证码、日志、欢迎、举报、HoneyPot、DISCON 等），以及正在生效的 [`/lock`](./channel-lock.md#lock) 或 [`/slowmode`](./moderation.mdx#slowmode)。
 
 :::info
-您无法查看的频道、其他服务器的频道和已删除的频道会得到相同的回复：RaidProtect 不会透露某个私密频道的存在。私密子区仅向管理人员显示。借助 [Logging Update](./logs.md)，与频道或子区相关的日志带有“**频道**”按钮，可打开此信息卡。
+您无法查看的频道、其他服务器的频道和已删除的频道会得到相同的回复：RaidProtect 不会透露某个私密频道的存在。私密子区仅向管理人员显示。借助 [Logging Update](./logs.md)，与频道或子区相关的日志带有“**频道**”按钮，可打开此信息卡，每位成员每分钟最多打开 10 次。
 :::
 
 ## 😀 服务器表情 {#emojis}
@@ -363,7 +363,7 @@ RaidProtect 的“**Launch**”按钮会在 Discord Activity 中打开 **RaidPro
 - 当表情**不可用**时显示警报，原因是服务器失去了提供该表情位的助力等级。
 - “**打开图片**”和“**管理访问权限**”按钮，后者会打开 `/emojis roles`。
 
-从其他服务器粘贴的表情会显示简化的信息卡，Discord 的默认表情则有其专属的信息卡。
+从其他服务器粘贴的表情会显示简化的信息卡，Discord 的默认表情则有其专属的信息卡。该命令每位成员每分钟最多使用 5 次；日志中的“**表情**”按钮每分钟最多打开 10 次。
 
 ### 表情的角色 {#emojis-roles}
 
@@ -375,7 +375,7 @@ Discord 允许将自定义表情限定给某些角色使用，但没有提供相
 2. 选择角色。
 3. 点击“**保存**”，该按钮在选择发生变化后即可使用。
 
-选择“**除这些身份组外的所有人**”时，RaidProtect 会将访问权限授予服务器的所有其他角色：同时拥有其他角色的成员仍可使用，没有任何角色的成员则会失去访问权限。不选择任何角色时，所有人都可以使用该表情。
+选择“**除这些身份组外的所有人**”时，RaidProtect 会将访问权限授予服务器的所有其他角色：同时拥有其他角色的成员仍可使用，没有任何角色的成员则会失去访问权限。不选择任何角色时，所有人都可以使用该表情。该命令每位成员每分钟最多使用 5 次，保存每分钟最多 3 次。
 
 :::info
 您需要**管理表情**权限，RaidProtect 也同样需要。由集成管理的表情（例如 Twitch）无法被限定：Discord 不允许这样做。借助 [Logging Update](./logs.md)，与表情相关的日志带有“**表情**”按钮，可打开其信息卡。

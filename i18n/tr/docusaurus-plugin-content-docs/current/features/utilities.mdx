@@ -295,7 +295,7 @@ Hedef sunucunun bir üyesiyse ek bilgiler şunları içerir:
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Kullanıcı adı nedeniyle otomatik moderasyon tarafından karantinaya alındı. |
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Etiket veya takma ad nedeniyle otomatik moderasyon tarafından karantinaya alındı. |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Kullanıcı sunucunun doğrulamasını atlayabilir.                    |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Hesap spam yapan olarak işaretlendi veya olağandışı etkinlik algılandı. |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Hesap spam yapan olarak işaretlendi veya olağandışı etkinlik algılandı. Bkz. [Discord tarafından işaretlenen hesaplar](./spammer-flag.md). |
 
 ## 🎨 Bir rolün bilgileri {#roleinfo}
 
@@ -303,7 +303,7 @@ Hedef sunucunun bir üyesiyse ek bilgiler şunları içerir:
 
 Şu komutu kullanın: ```/roleinfo [role]```
 
-Yanıt geçicidir: yalnızca siz görürsünüz. Komutu herkes kullanabilir, ancak kartın bir kısmı moderatörlere ayrılmıştır (sunucu sahibi veya **Yönetici** iznine, bir yönetim iznine ya da bir moderasyon iznine sahip bir üye).
+Yanıt geçicidir: yalnızca siz görürsünüz. Komutu herkes kullanabilir, üye başına dakikada 5 kartla sınırlı olarak, ancak kartın bir kısmı moderatörlere ayrılmıştır (sunucu sahibi veya **Yönetici** iznine, bir yönetim iznine ya da bir moderasyon iznine sahip bir üye).
 
 **Herkes için:**
 
@@ -323,7 +323,7 @@ Yanıt geçicidir: yalnızca siz görürsünüz. Komutu herkes kullanabilir, anc
 - **RaidProtect tarafından kullanılıyor**: rolü kullanan ayarlar (captcha, otomatik roller, bot rolleri, jail, mute, Etiket Rolü, görevde rolü, bildirimlerin güvenilir rolü, yok sayılan roller…), her birine bir bağlantıyla, en fazla 10 satır.
 
 :::info
-`roleinfo` komutu [ön ekle kullanılabilir](../guides/prefix.md) (takma ad `ri`), yalnızca bir sunucuda. [Logging Update](./logs.md) ile bir role bağlı logların bu kartı açan bir “**Rol**” düğmesi vardır.
+`roleinfo` komutu [ön ekle kullanılabilir](../guides/prefix.md) (takma ad `ri`), yalnızca bir sunucuda. [Logging Update](./logs.md) ile bir role bağlı logların bu kartı açan bir “**Rol**” düğmesi vardır; bu düğme üye başına dakikada 10 açılışla sınırlıdır.
 :::
 
 ## 📺 Bir kanalın bilgileri {#channel-info}
@@ -343,7 +343,7 @@ Kart şunları gösterir:
 - **RaidProtect tarafından kullanılıyor**: kanalı kullanan ayarlar (captcha, loglar, karşılama, bildirimler, HoneyPot, DISCON…) ve devam eden bir [`/lock`](./channel-lock.md#lock) veya [`/slowmode`](./moderation.mdx#slowmode).
 
 :::info
-Göremediğiniz bir kanal, başka bir sunucunun kanalı ve silinmiş bir kanal aynı yanıtı alır: RaidProtect özel bir kanalın var olduğunu açığa çıkarmaz. Özel alt başlıklar moderatörlere ayrılmıştır. [Logging Update](./logs.md) ile bir kanala veya bir alt başlığa bağlı logların bu kartı açan bir “**Kanal**” düğmesi vardır.
+Göremediğiniz bir kanal, başka bir sunucunun kanalı ve silinmiş bir kanal aynı yanıtı alır: RaidProtect özel bir kanalın var olduğunu açığa çıkarmaz. Özel alt başlıklar moderatörlere ayrılmıştır. [Logging Update](./logs.md) ile bir kanala veya bir alt başlığa bağlı logların bu kartı açan bir “**Kanal**” düğmesi vardır; bu düğme üye başına dakikada 10 açılışla sınırlıdır.
 :::
 
 ## 😀 Sunucu emojileri {#emojis}
@@ -363,7 +363,7 @@ Göremediğiniz bir kanal, başka bir sunucunun kanalı ve silinmiş bir kanal a
 - Sunucu, emojinin yuvasını sağlayan boost seviyesini kaybettiği için emoji **kullanılamıyor** olduğunda bir uyarı.
 - “**Görseli aç**” ve `/emojis roles` komutunu açan “**Erişimi yönet**” düğmeleri.
 
-Başka bir sunucudan yapıştırılan bir emoji kısaltılmış bir kart, Discord'un varsayılan bir emojisi ise kendine özgü bir kart alır.
+Başka bir sunucudan yapıştırılan bir emoji kısaltılmış bir kart, Discord'un varsayılan bir emojisi ise kendine özgü bir kart alır. Komut üye başına dakikada 5 kullanımla sınırlıdır; loglardaki “**Emoji**” düğmesi ise dakikada 10 açılışla.
 
 ### Bir emojinin rolleri {#emojis-roles}
 
@@ -375,7 +375,7 @@ Discord, özel bir emojiyi belirli rollere ayırmaya izin verir, ancak bunu yapa
 2. Rolleri seçin.
 3. Seçim değiştiği anda etkinleşen “**Kaydet**” düğmesine tıklayın.
 
-“**Bu roller hariç herkes**” ile RaidProtect erişimi sunucunun diğer tüm rollerine verir: başka bir role de sahip olan üye erişimini korur, hiç rolü olmayan üye ise erişimi kaybeder. Hiçbir rol seçilmezse emojiyi herkes kullanabilir.
+“**Bu roller hariç herkes**” ile RaidProtect erişimi sunucunun diğer tüm rollerine verir: başka bir role de sahip olan üye erişimini korur, hiç rolü olmayan üye ise erişimi kaybeder. Hiçbir rol seçilmezse emojiyi herkes kullanabilir. Komut üye başına dakikada 5 kullanımla, kayıtlar ise dakikada 3 ile sınırlıdır.
 
 :::info
 **İfadeleri Yönet** iznine sizin de, RaidProtect'in de sahip olması gerekir. Bir entegrasyon tarafından yönetilen emojiler (örneğin Twitch) ayrılamaz: Discord buna izin vermez. [Logging Update](./logs.md) ile bir emojiye bağlı logların, kartını açan bir “**Emoji**” düğmesi vardır.
