@@ -76,6 +76,26 @@ Máy chủ đã vượt giới hạn bạn chọn? Bảng sẽ cho biết: ở l
 Nếu thiếu quyền **Quản lý máy chủ**, RaidProtect không thể xóa lời mời nào, và bảng sẽ báo điều đó.
 :::
 
+## 🧹 Prune lời mời <span className="badge-experiment">Thử nghiệm</span> {#prune}
+
+Prune đang được thử nghiệm trên một số máy chủ. Nút “**Prune**”, bên dưới bảng, xóa cùng lúc các lời mời thỏa **tất cả** điều kiện đã chọn:
+
+| Điều kiện | Lời mời được chọn |
+|---|---|
+| “**Người tạo lời mời**” | “**Đã rời máy chủ**”, “**Không có vai trò nào**”, hoặc “**Không có vai trò nào trong danh sách**”: khi đó hãy chọn các vai trò. Mặc định là “**Bất kỳ người tạo nào**”. |
+| “**Kênh của lời mời**” | Chỉ các lời mời dẫn đến kênh này. |
+| “**Chưa từng dùng**” | Các lời mời chưa từng được dùng. |
+| “**Không hết hạn**” | Các lời mời không bao giờ hết hạn. |
+| “**Tạm thời**” | Các lời mời cấp tư cách thành viên tạm thời. |
+| “**Độ cũ và lượt dùng**” | Các lời mời cũ hơn một số ngày, hoặc được dùng nhiều hơn một số lần. |
+
+“**Xem trước**” đếm các lời mời bị ảnh hưởng và hiển thị một vài lời mời trong số đó, kèm người tạo, lượt dùng và kênh của chúng. Không có gì bị xóa trước khi bạn nhấp vào “**Xóa N lời mời**”. Việc xóa vẫn tiếp tục dù bạn đóng tin nhắn: bản tóm tắt sẽ gửi vào tin nhắn và vào nhật ký của máy chủ. URL tùy chỉnh không bao giờ bị xóa.
+
+| | Miễn phí | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| Tần suất | Một lượt prune mỗi tuần | Một lượt prune mỗi ngày |
+| Số lời mời mỗi lượt prune | Tối đa 100: ít được dùng nhất trước, rồi đến cũ nhất | Không giới hạn |
+
 ## Câu hỏi thường gặp {#faq}
 
 ### Điều gì xảy ra khi một máy chủ đạt 1 000 lời mời?

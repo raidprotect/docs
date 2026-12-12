@@ -76,6 +76,26 @@ Le serveur dépasse déjà la limite choisie ? Le panneau l'indique : à la p
 Sans la permission **Gérer le serveur**, RaidProtect ne peut supprimer aucune invitation, et le panneau le signale.
 :::
 
+## 🧹 Prune des invitations <span className="badge-experiment">Expérimentation</span> {#prune}
+
+Le prune est en test sur quelques serveurs. Le bouton “**Prune**”, sous le panneau, supprime en une fois les invitations qui remplissent **toutes** les conditions choisies :
+
+| Condition | Ce qu'elle retient |
+|---|---|
+| “**Créateur de l'invitation**” | “**A quitté le serveur**”, “**Sans aucun rôle**”, ou “**Sans aucun rôle d'une liste**” : choisissez alors les rôles. Par défaut, “**Peu importe le créateur**”. |
+| “**Salon de l'invitation**” | Seulement les invitations vers ce salon. |
+| “**Jamais utilisée**” | Les invitations qui n'ont jamais servi. |
+| “**Sans expiration**” | Les invitations qui n'expirent jamais. |
+| “**Temporaire**” | Les invitations à adhésion temporaire. |
+| “**Ancienneté et usages**” | Les invitations plus vieilles qu'un nombre de jours, ou utilisées plus d'un nombre de fois. |
+
+“**Aperçu**” compte les invitations concernées et en montre quelques-unes, avec leur créateur, leurs utilisations et leur salon. Rien n'est supprimé avant le clic sur “**Supprimer N invitations**”. La suppression continue même si vous fermez le message : le résumé arrive dans le message et dans les logs du serveur. L'URL personnalisée n'est jamais supprimée.
+
+| | Gratuit | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| Fréquence | Un prune par semaine | Un prune par jour |
+| Invitations par prune | 100 au plus : les moins utilisées, puis les plus anciennes | Sans limite |
+
 ## Questions fréquentes {#faq}
 
 ### Que se passe-t-il quand un serveur atteint 1 000 invitations ?

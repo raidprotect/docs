@@ -76,6 +76,26 @@ Il server supera già il limite scelto? Il pannello lo indica: alla prossima cre
 Senza il permesso **Gestire il server**, RaidProtect non può eliminare nessun invito, e il pannello lo segnala.
 :::
 
+## 🧹 Prune degli inviti <span className="badge-experiment">Sperimentazione</span> {#prune}
+
+Il prune è in test su alcuni server. Il pulsante “**Prune**”, sotto il pannello, elimina in una volta gli inviti che soddisfano **tutte** le condizioni scelte:
+
+| Condizione | Cosa seleziona |
+|---|---|
+| “**Creatore dell'invito**” | “**Ha lasciato il server**”, “**Senza alcun ruolo**”, o “**Senza alcun ruolo di un elenco**”: scegli allora i ruoli. Per impostazione predefinita, “**Qualsiasi creatore**”. |
+| “**Canale dell'invito**” | Solo gli inviti verso questo canale. |
+| “**Mai usato**” | Gli inviti che non sono mai stati usati. |
+| “**Senza scadenza**” | Gli inviti che non scadono mai. |
+| “**Temporaneo**” | Gli inviti con iscrizione temporanea. |
+| “**Età e utilizzi**” | Gli inviti più vecchi di un numero di giorni, o usati più di un numero di volte. |
+
+“**Anteprima**” conta gli inviti interessati e ne mostra alcuni, con il loro creatore, i loro utilizzi e il loro canale. Nulla viene eliminato prima del clic su “**Elimina N inviti**”. L'eliminazione continua anche se chiudi il messaggio: il riepilogo arriva nel messaggio e nei log del server. L'URL personalizzato non viene mai eliminato.
+
+| | Gratuito | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| Frequenza | Un prune a settimana | Un prune al giorno |
+| Inviti per prune | 100 al massimo: i meno usati, poi i più vecchi | Senza limite |
+
 ## Domande frequenti {#faq}
 
 ### Cosa succede quando un server raggiunge 1.000 inviti?
