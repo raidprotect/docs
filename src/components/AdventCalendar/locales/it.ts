@@ -122,6 +122,15 @@ const locale: AdventLocale = {
         "Il [messaggio di benvenuto](/docs/features/onboarding#welcome-mention) viene eliminato se il membro se ne va presto.",
       ],
     },
+    12: {
+      emoji: '1398382626099695627',
+      title: "Logging Update",
+      items: [
+        "I nuovi [log del server](/docs/features/logs) arrivano su tutti i server: cinque famiglie, ognuna nel suo canale.",
+        "Ogni log dice [chi ha agito](/docs/features/logs#families) e mostra il prima e il dopo di una modifica.",
+        "**Premium**: log vocali, il formato Compatto e 24 ore di [messaggi in memoria](/docs/features/logs#cache).",
+      ],
+    },
   },
 };
 

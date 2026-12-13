@@ -13,7 +13,7 @@ Khi một người dùng tham gia máy chủ của bạn, [chế độ raid](./r
 
 ## 👋 Tin nhắn chào mừng {#welcome-message}
 
-Tin nhắn chào mừng được gửi vào kênh bạn chọn khi một thành viên được chấp nhận vào máy chủ. Nó chứa một **thẻ chào mừng** được tạo cho từng thành viên (ảnh đại diện của họ, “Chào mừng đến với” theo sau là tên máy chủ, và số thứ tự thành viên của họ, không tính bot), đứng sau văn bản của bạn nếu bạn đã viết một đoạn.
+Tin nhắn chào mừng được gửi vào kênh bạn chọn khi một thành viên được chấp nhận vào máy chủ. Nó chứa một **thẻ chào mừng** được tạo cho từng thành viên (ảnh đại diện của họ, “Chào mừng đến với” theo sau là tên máy chủ, và số thứ tự thành viên của họ, không tính bot), đứng sau văn bản của bạn nếu bạn đã viết một đoạn. Để nhận ra bot, RaidProtect cần quyền **Quản lý máy chủ**: không có quyền này, màn hình tin nhắn chào mừng sẽ cảnh báo bạn, và số thứ tự trên thẻ cũng như `{server.human_count}` sẽ tính cả bot.
 
 <Settings start="welcome" />
 

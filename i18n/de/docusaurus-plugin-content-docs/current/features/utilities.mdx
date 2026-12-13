@@ -153,13 +153,13 @@ Der Befehl `/privacy` zeigt an, was RaidProtect auf Ihrem Server speichert. Er s
 Verwenden Sie den Befehl: ```/privacy```
 
 - **Immer**: die in `/settings` gewählte Konfiguration (aufbewahrt, solange RaidProtect auf dem Server ist) und die Sanktionen (Mitglied, Moderator, Grund und Daten) für den Moderationsverlauf.
-- **Je nach Einstellungen**: die Nachrichten (eine Stunde pro Kanal, im Arbeitsspeicher, nie in die Datenbank geschrieben), wenn der Anti-Spam, die Meldungen oder die [Zwischenspeicherung von Nachrichten](#message-cache) aktiv sind; die Meldungen (Autor, Grund und Kopie der gemeldeten Nachricht), wenn sie aktiviert sind.
+- **Je nach Einstellungen**: die Nachrichten (30 Minuten, 24 Stunden mit Premium, im Arbeitsspeicher, nie in die Datenbank geschrieben), wenn der Anti-Spam, die Meldungen oder die [Zwischenspeicherung von Nachrichten](#message-cache) aktiv sind; die Meldungen (Autor, Grund und Kopie der gemeldeten Nachricht), wenn sie aktiviert sind.
 
 Die Antwort verweist auf unsere Datenschutzerklärung, die die Aufbewahrungsdauern, die Weitergabe und Ihre Rechte im Detail erläutert.
 
 ## 🗂️ Zwischenspeicherung von Nachrichten {#message-cache}
 
-Die Zwischenspeicherung hält **eine Stunde Nachrichten pro Kanal im Arbeitsspeicher**, nie in die Datenbank geschrieben. Sie speist den Befehl [`/snipe`](./moderation.mdx#snipe) und den Snipe-Teil von `/modview`. Ohne sie finden diese Befehle keine gelöschte Nachricht. Mit dem [Logging Update](./logs.md#cache) beträgt das Zeitfenster **30 Minuten** in der kostenlosen Version und **24 Stunden** mit [Premium](/de/premium), statt einer Stunde.
+Die Zwischenspeicherung hält **die neuesten Nachrichten im Arbeitsspeicher**, nie in die Datenbank geschrieben: **30 Minuten** in der kostenlosen Version, **24 Stunden** mit [Premium](/de/premium). Sie speist den Befehl [`/snipe`](./moderation.mdx#snipe) und den Snipe-Teil von `/modview`. Ohne sie finden diese Befehle keine gelöschte Nachricht.
 
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Werkzeuge**“.
@@ -323,7 +323,7 @@ Die Antwort ist ephemer: Nur Sie sehen sie. Jeder kann den Befehl ausführen, ab
 - **Von RaidProtect verwendet**: die Einstellungen, die die Rolle verwenden (Captcha, automatische Rollen, Rollen der Bots, Jail, Mute, Tag-Rolle, Dienst-Rolle, vertrauenswürdige Rolle der Meldungen, ignorierte Rollen…), jeweils mit einem Link, höchstens 10 Zeilen.
 
 :::info
-Der Befehl `roleinfo` ist [per Präfix verwendbar](../guides/prefix.md) (Alias `ri`), nur auf einem Server. Mit der [Logging Update](./logs.md) haben rollenbezogene Logs eine Schaltfläche „**Rolle**“, die dieses Profil öffnet.
+Der Befehl `roleinfo` ist [per Präfix verwendbar](../guides/prefix.md) (Alias `ri`), nur auf einem Server. Rollenbezogene [Logs](./logs.md#families) haben eine Schaltfläche „**Rolle**“, die dieses Profil öffnet.
 :::
 
 ## 📺 Informationen zu einem Kanal {#channel-info}
@@ -343,7 +343,7 @@ Das Profil zeigt:
 - **Von RaidProtect verwendet**: die Einstellungen, die den Kanal verwenden (Captcha, Logs, Willkommen, Meldungen, HoneyPot, DISCON…), und ein laufendes [`/lock`](./channel-lock.md#lock) oder [`/slowmode`](./moderation.mdx#slowmode).
 
 :::info
-Ein Kanal, den Sie nicht sehen können, ein Kanal eines anderen Servers und ein gelöschter Kanal erhalten dieselbe Antwort: RaidProtect verrät nicht, dass ein privater Kanal existiert. Private Threads sind den Moderatoren vorbehalten. Mit der [Logging Update](./logs.md) haben Logs zu einem Kanal oder Thread eine Schaltfläche „**Kanal**“, die dieses Profil öffnet.
+Ein Kanal, den Sie nicht sehen können, ein Kanal eines anderen Servers und ein gelöschter Kanal erhalten dieselbe Antwort: RaidProtect verrät nicht, dass ein privater Kanal existiert. Private Threads sind den Moderatoren vorbehalten. [Logs](./logs.md#families) zu einem Kanal oder Thread haben eine Schaltfläche „**Kanal**“, die dieses Profil öffnet.
 :::
 
 ## 😀 Emojis des Servers {#emojis}
@@ -378,7 +378,7 @@ Discord erlaubt es, ein benutzerdefiniertes Emoji bestimmten Rollen vorzubehalte
 Mit „**Alle außer diesen Rollen**“ gibt RaidProtect allen anderen Rollen des Servers Zugriff: Ein Mitglied, das auch eine andere Rolle trägt, behält den Zugriff, und ein Mitglied ohne Rolle verliert ihn. Ohne gewählte Rolle kann jeder das Emoji verwenden.
 
 :::info
-Sie brauchen die Berechtigung **Ausdrücke verwalten**, und RaidProtect ebenfalls. Von einer Integration verwaltete Emojis (zum Beispiel Twitch) können nicht reserviert werden: Discord erlaubt es nicht. Mit der [Logging Update](./logs.md) haben Logs zu einem Emoji eine Schaltfläche „**Emoji**“, die sein Profil öffnet.
+Sie brauchen die Berechtigung **Ausdrücke verwalten**, und RaidProtect ebenfalls. Von einer Integration verwaltete Emojis (zum Beispiel Twitch) können nicht reserviert werden: Discord erlaubt es nicht. [Logs](./logs.md#families) zu einem Emoji haben eine Schaltfläche „**Emoji**“, die sein Profil öffnet.
 :::
 
 ## ⚖️ Discord-Sanktionen {#discord-sanctions}
@@ -432,7 +432,7 @@ Der Befehl ermöglicht es, die zwischen dem 22. August 2024 und dem 14. August 2
 
 ### Warum findet `/snipe` keine Nachricht?
 
-`/snipe` liest die Nachrichten, die eine Stunde lang im Speicher gehalten werden. Aktivieren Sie die [Zwischenspeicherung von Nachrichten](#message-cache) im Tab Werkzeuge von `/settings` oder aktivieren Sie den Anti-Spam oder die Meldungen, die sie automatisch aktivieren.
+`/snipe` liest die Nachrichten, die 30 Minuten lang im Speicher gehalten werden (24 Stunden mit [Premium](/de/premium)). Aktivieren Sie die [Zwischenspeicherung von Nachrichten](#message-cache) im Tab Werkzeuge von `/settings` oder aktivieren Sie den Anti-Spam oder die Meldungen, die sie automatisch aktivieren.
 
 ### Wie prüfe ich eine Discord-Einladung, bevor ich einem Server beitrete?
 
@@ -440,7 +440,7 @@ Verwenden Sie `/inviteinfo` mit dem Code oder dem Link der Einladung: Wir zeigen
 
 ### Was speichert RaidProtect auf meinem Server?
 
-Der Befehl `/privacy` erläutert es: dauerhaft die Konfiguration und die Sanktionen und je nach Ihren Einstellungen eine Stunde Nachrichten im Speicher sowie die Meldungen.
+Der Befehl `/privacy` erläutert es: dauerhaft die Konfiguration und die Sanktionen und je nach Ihren Einstellungen die Nachrichten im Speicher (30 Minuten, 24 Stunden mit Premium) sowie die Meldungen.
 
 ### Wer kann `/prune` verwenden?
 

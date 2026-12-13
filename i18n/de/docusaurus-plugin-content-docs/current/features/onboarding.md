@@ -13,7 +13,7 @@ Wenn ein Nutzer Ihrem Server beitritt, greifen vor seiner Aufnahme der [Raid-Mod
 
 ## 👋 Willkommensnachricht {#welcome-message}
 
-Die Willkommensnachricht wird im Kanal Ihrer Wahl gesendet, wenn ein Mitglied auf dem Server aufgenommen wird. Sie enthält eine für jedes Mitglied erzeugte **Willkommenskarte** (sein Avatar, „Willkommen auf“ gefolgt vom Servernamen und seine Mitgliedsnummer, ohne Bots gezählt), der Ihr Text vorangestellt ist, falls Sie einen geschrieben haben.
+Die Willkommensnachricht wird im Kanal Ihrer Wahl gesendet, wenn ein Mitglied auf dem Server aufgenommen wird. Sie enthält eine für jedes Mitglied erzeugte **Willkommenskarte** (sein Avatar, „Willkommen auf“ gefolgt vom Servernamen und seine Mitgliedsnummer, ohne Bots gezählt), der Ihr Text vorangestellt ist, falls Sie einen geschrieben haben. Um Bots zu erkennen, braucht RaidProtect die Berechtigung **Server verwalten**: Ohne sie warnt Sie der Bildschirm der Willkommensnachricht, und sowohl die Nummer auf der Karte als auch `{server.human_count}` zählen dann auch die Bots.
 
 <Settings start="welcome" />
 

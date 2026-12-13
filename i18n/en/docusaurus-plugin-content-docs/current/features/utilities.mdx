@@ -153,13 +153,13 @@ The `/privacy` command shows what RaidProtect stores about your server. It is op
 Use the command: ```/privacy```
 
 - **Always**: the configuration chosen in `/settings` (kept as long as RaidProtect is on the server) and sanctions (member, moderator, reason and dates) for the moderation history.
-- **Depending on your settings**: messages (one hour per channel, in memory, never written to the database) if the anti-spam, reports or [message caching](#message-cache) are active; reports (author, reason and copy of the reported message) if they are enabled.
+- **Depending on your settings**: messages (30 minutes, 24 hours with Premium, in memory, never written to the database) if the anti-spam, reports or [message caching](#message-cache) are active; reports (author, reason and copy of the reported message) if they are enabled.
 
 The response links to our privacy policy, which details durations, sharing and your rights.
 
 ## 🗂️ Message caching {#message-cache}
 
-Caching keeps **one hour of messages per channel in memory**, never written to the database. It feeds the [`/snipe`](./moderation.mdx#snipe) command and the snipe part of `/modview`. Without it, these commands find no deleted message. With the [Logging Update](./logs.md#cache), the window is **30 minutes** in the free version and **24 hours** in [Premium](/en/premium), instead of one hour.
+Caching keeps **recent messages in memory**, never written to the database: **30 minutes** in the free version, **24 hours** in [Premium](/en/premium). It feeds the [`/snipe`](./moderation.mdx#snipe) command and the snipe part of `/modview`. Without it, these commands find no deleted message.
 
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Utilities**" tab.
@@ -323,7 +323,7 @@ The response is ephemeral: only you see it. Everyone can run the command, but pa
 - **Used by RaidProtect**: the settings that use the role (captcha, automatic roles, bot roles, jail, mute, Tag Role, on-duty role, reports trusted role, ignored roles...), with a link to each one, 10 lines at most.
 
 :::info
-The `roleinfo` command is [usable via prefix](../guides/prefix.md) (alias `ri`), on a server only. With the [Logging Update](./logs.md), role-related logs have a "**Role**" button that opens this card.
+The `roleinfo` command is [usable via prefix](../guides/prefix.md) (alias `ri`), on a server only. [Logs](./logs.md#families) related to a role have a "**Role**" button that opens this card.
 :::
 
 ## 📺 Channel information {#channel-info}
@@ -343,7 +343,7 @@ The card shows:
 - **Used by RaidProtect**: the settings that use the channel (captcha, logs, welcome, reports, HoneyPot, DISCON...), and a [`/lock`](./channel-lock.md#lock) or a [`/slowmode`](./moderation.mdx#slowmode) in progress.
 
 :::info
-A channel you cannot see, a channel from another server and a deleted channel get the same response: RaidProtect does not reveal that a private channel exists. Private threads are reserved for moderators. With the [Logging Update](./logs.md), logs related to a channel or a thread have a "**Channel**" button that opens this card.
+A channel you cannot see, a channel from another server and a deleted channel get the same response: RaidProtect does not reveal that a private channel exists. Private threads are reserved for moderators. [Logs](./logs.md#families) related to a channel or a thread have a "**Channel**" button that opens this card.
 :::
 
 ## 😀 Server emojis {#emojis}
@@ -378,7 +378,7 @@ Discord lets you reserve a custom emoji for certain roles, but without the inter
 With "**Everyone except these roles**", RaidProtect gives access to all the other roles of the server: a member who also has another role keeps access, and a member without any role loses it. Without a chosen role, everyone can use the emoji.
 
 :::info
-You need the **Manage Expressions** permission, and so does RaidProtect. Emojis managed by an integration (Twitch, for example) cannot be reserved: Discord does not allow it. With the [Logging Update](./logs.md), logs related to an emoji have an "**Emoji**" button that opens its card.
+You need the **Manage Expressions** permission, and so does RaidProtect. Emojis managed by an integration (Twitch, for example) cannot be reserved: Discord does not allow it. [Logs](./logs.md#families) related to an emoji have an "**Emoji**" button that opens its card.
 :::
 
 ## ⚖️ Discord sanctions {#discord-sanctions}
@@ -432,7 +432,7 @@ The command lets you view the reports issued between August 22, 2024 and August 
 
 ### Why does `/snipe` find no message?
 
-`/snipe` reads the messages kept in memory for one hour. Enable [message caching](#message-cache) in the Utilities tab of `/settings`, or enable the anti-spam or reports, which enable it automatically.
+`/snipe` reads the messages kept in memory for 30 minutes (24 hours with [Premium](/en/premium)). Enable [message caching](#message-cache) in the Utilities tab of `/settings`, or enable the anti-spam or reports, which enable it automatically.
 
 ### How do I check a Discord invite before joining a server?
 
@@ -440,7 +440,7 @@ Use `/inviteinfo` with the invite's code or link: we display the server, its cre
 
 ### What does RaidProtect store about my server?
 
-The `/privacy` command details it: the configuration and sanctions permanently, and depending on your settings an hour of messages in memory and reports.
+The `/privacy` command details it: the configuration and sanctions permanently, and depending on your settings messages in memory (30 minutes, 24 hours with Premium) and reports.
 
 ### Who can use `/prune`?
 

@@ -314,6 +314,10 @@ function CalendarModal({
   );
 }
 
+/* Fenêtre de cases qui avance avec les jours : toujours quelques cases fermées à droite, jusqu'au 25. */
+const STRIP = 12;
+const stripStart = (today: number) => Math.min(Math.max(today - 8, 1), 25 - STRIP + 1);
+
 /* Encart à placer dans un article : aperçu des cases et bouton d'ouverture. */
 export function AdventCalendarEmbed() {
   const {t} = useUi();
@@ -322,8 +326,8 @@ export function AdventCalendarEmbed() {
   return (
     <div className={styles.embed}>
       <div className={styles.embedStrip} aria-hidden>
-        {Array.from({length: 12}, (_, i) => i + 1).map((n) => (
-          <span key={n} className={n <= today ? styles.embedTileOn : styles.embedTile}>{n}</span>
+        {Array.from({length: STRIP}, (_, i) => stripStart(today) + i).map((n) => (
+          <span key={n} className={[n <= today ? styles.embedTileOn : styles.embedTile, n === 25 && styles.embedTileLast].filter(Boolean).join(' ')}>{n}</span>
         ))}
       </div>
       <div className={styles.embedBody}>

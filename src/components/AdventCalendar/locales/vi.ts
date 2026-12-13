@@ -122,6 +122,15 @@ const locale: AdventLocale = {
         "[Tin nhắn chào mừng](/docs/features/onboarding#welcome-mention) bị xóa nếu thành viên rời đi sớm.",
       ],
     },
+    12: {
+      emoji: '1398382626099695627',
+      title: "Logging Update",
+      items: [
+        "[Nhật ký máy chủ](/docs/features/logs) mới có mặt trên mọi máy chủ: năm nhóm, mỗi nhóm một kênh riêng.",
+        "Mỗi nhật ký cho biết [ai đã thực hiện](/docs/features/logs#families) và hiển thị trước và sau của một thay đổi.",
+        "**Premium**: nhật ký thoại, định dạng Gọn và 24 giờ [tin nhắn trong bộ nhớ](/docs/features/logs#cache).",
+      ],
+    },
   },
 };
 

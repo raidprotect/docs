@@ -5508,6 +5508,10 @@
     "message": "Resolution Time: **30 seconds**",
     "description": "/settings V2 mockup: Arrivals tab"
   },
+  "mockup.v2.captcha.diffPuzzles": {
+    "message": "Challenges offered: **Puzzle, Connect the dots**",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
   "mockup.v2.captcha.testMode": {
     "message": "Test mode",
     "description": "/settings V2 mockup: Arrivals tab"
@@ -5656,6 +5660,10 @@
     "message": "The number of attempts and what happens once they run out, the delay before the kick counted from arrival, and the time allowed to solve the puzzle, counted from the first challenge.",
     "description": "/settings V2 mockup: Arrivals tab"
   },
+  "mockup.v2.captcha.diffDocActivity": {
+    "message": "The number of attempts and what happens once they run out, the time allowed to solve the puzzle, counted from the first challenge, and the challenges offered: each new challenge is drawn at random among the checked ones.",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
   "mockup.v2.captcha.tries": {
     "message": "Attempts",
     "description": "/settings V2 mockup: Arrivals tab"
@@ -5674,6 +5682,26 @@
   },
   "mockup.v2.captcha.solve": {
     "message": "Resolution Time",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzles": {
+    "message": "Challenges offered",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSlider": {
+    "message": "Puzzle",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSliderDesc": {
+    "message": "Drag the piece to its place",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDots": {
+    "message": "Connect the dots",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDotsDesc": {
+    "message": "Connect the numbered dots in order, without lifting your finger",
     "description": "/settings V2 mockup: Arrivals tab"
   },
   "mockup.v2.welcome.textDoc": {
@@ -6306,6 +6334,22 @@
   },
   "mockup.v2.logs.moderation": {
     "message": "Moderation",
+    "description": "/settings V2 mockup: Dashboard home"
+  },
+  "mockup.v2.logs.server": {
+    "message": "Server logs",
+    "description": "/settings V2 mockup: Dashboard home"
+  },
+  "mockup.v2.logs.serverValue": {
+    "message": "0/5 families linked to a channel",
+    "description": "/settings V2 mockup: Dashboard home"
+  },
+  "mockup.v2.logs.serverHint": {
+    "message": "Channels, roles, server, invites, members, messages and voice.",
+    "description": "/settings V2 mockup: Dashboard home"
+  },
+  "mockup.v2.logs.raidprotect": {
+    "message": "RaidProtect logs",
     "description": "/settings V2 mockup: Dashboard home"
   },
   "mockup.v2.transparency.name": {

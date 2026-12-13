@@ -153,13 +153,13 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 使用命令：```/privacy```
 
 - **始终保存**：在 `/settings` 中选择的配置（只要 RaidProtect 在服务器中就会一直保留），以及用于管理记录的处罚（成员、管理员、原因和日期）。
-- **取决于您的设置**：如果 Antispam、举报或[消息缓存](#message-cache)处于启用状态，则会保存消息（每个频道一小时，存于内存，绝不写入数据库）；如果启用了举报，则会保存举报（发起者、原因和被举报消息的副本）。
+- **取决于您的设置**：如果 Antispam、举报或[消息缓存](#message-cache)处于启用状态，则会保存消息（30 分钟，Premium 为 24 小时，存于内存，绝不写入数据库）；如果启用了举报，则会保存举报（发起者、原因和被举报消息的副本）。
 
 回复会指向我们的隐私政策，其中详细说明了保存时长、共享方式以及您的权利。
 
 ## 🗂️ 消息缓存 {#message-cache}
 
-缓存会在内存中保留**每个频道一小时的消息**，绝不写入数据库。它为 [`/snipe`](./moderation.mdx#snipe) 命令以及 `/modview` 的 snipe 部分提供数据。没有缓存时，这些命令找不到任何已删除的消息。启用 [Logging Update](./logs.md#cache) 后，时间窗口为：免费版 **30 分钟**，[Premium](/zh-CN/premium) 版 **24 小时**，而不是一小时。
+缓存会在内存中保留**最近的消息**，绝不写入数据库：免费版 **30 分钟**，[Premium](/zh-CN/premium) 版 **24 小时**。它为 [`/snipe`](./moderation.mdx#snipe) 命令以及 `/modview` 的 snipe 部分提供数据。没有缓存时，这些命令找不到任何已删除的消息。
 
 1. 使用 [`/settings` 命令](../setup.md#settings)。
 2. 打开“**实用工具**”选项卡。
@@ -323,7 +323,7 @@ RaidProtect 的“**Launch**”按钮会在 Discord Activity 中打开 **RaidPro
 - **RaidProtect 的使用情况**：使用该角色的设置（验证码、自动角色、机器人角色、监禁、禁言、标签角色、值班角色、举报的信任角色、忽略的角色等），每项都附有链接，最多 10 行。
 
 :::info
-`roleinfo` 命令[可通过前缀使用](../guides/prefix.md)（别名 `ri`），仅限在服务器中使用。借助 [Logging Update](./logs.md)，与角色相关的日志带有“**身份组**”按钮，可打开此信息卡。
+`roleinfo` 命令[可通过前缀使用](../guides/prefix.md)（别名 `ri`），仅限在服务器中使用。与角色相关的[日志](./logs.md#families)带有“**身份组**”按钮，可打开此信息卡。
 :::
 
 ## 📺 频道信息 {#channel-info}
@@ -343,7 +343,7 @@ RaidProtect 的“**Launch**”按钮会在 Discord Activity 中打开 **RaidPro
 - **RaidProtect 的使用情况**：使用该频道的设置（验证码、日志、欢迎、举报、HoneyPot、DISCON 等），以及正在生效的 [`/lock`](./channel-lock.md#lock) 或 [`/slowmode`](./moderation.mdx#slowmode)。
 
 :::info
-您无法查看的频道、其他服务器的频道和已删除的频道会得到相同的回复：RaidProtect 不会透露某个私密频道的存在。私密子区仅向管理人员显示。借助 [Logging Update](./logs.md)，与频道或子区相关的日志带有“**频道**”按钮，可打开此信息卡。
+您无法查看的频道、其他服务器的频道和已删除的频道会得到相同的回复：RaidProtect 不会透露某个私密频道的存在。私密子区仅向管理人员显示。与频道或子区相关的[日志](./logs.md#families)带有“**频道**”按钮，可打开此信息卡。
 :::
 
 ## 😀 服务器表情 {#emojis}
@@ -378,7 +378,7 @@ Discord 允许将自定义表情限定给某些角色使用，但没有提供相
 选择“**除这些身份组外的所有人**”时，RaidProtect 会将访问权限授予服务器的所有其他角色：同时拥有其他角色的成员仍可使用，没有任何角色的成员则会失去访问权限。不选择任何角色时，所有人都可以使用该表情。
 
 :::info
-您需要**管理表情**权限，RaidProtect 也同样需要。由集成管理的表情（例如 Twitch）无法被限定：Discord 不允许这样做。借助 [Logging Update](./logs.md)，与表情相关的日志带有“**表情**”按钮，可打开其信息卡。
+您需要**管理表情**权限，RaidProtect 也同样需要。由集成管理的表情（例如 Twitch）无法被限定：Discord 不允许这样做。与表情相关的[日志](./logs.md#families)带有“**表情**”按钮，可打开其信息卡。
 :::
 
 ## ⚖️ Discord 处罚 {#discord-sanctions}
@@ -432,7 +432,7 @@ Discord 允许将自定义表情限定给某些角色使用，但没有提供相
 
 ### 为什么 `/snipe` 找不到任何消息？
 
-`/snipe` 读取的是在内存中保留一小时的消息。请在 `/settings` 的“实用工具”选项卡中启用[消息缓存](#message-cache)，或启用 Antispam 或举报，它们会自动启用缓存。
+`/snipe` 读取的是在内存中保留 30 分钟（[Premium](/zh-CN/premium) 为 24 小时）的消息。请在 `/settings` 的“实用工具”选项卡中启用[消息缓存](#message-cache)，或启用 Antispam 或举报，它们会自动启用缓存。
 
 ### 如何在加入服务器之前核实 Discord 邀请？
 
@@ -440,7 +440,7 @@ Discord 允许将自定义表情限定给某些角色使用，但没有提供相
 
 ### RaidProtect 在我的服务器上保存了什么？
 
-`/privacy` 命令对此有详细说明：配置和处罚是永久保存的，而根据您的设置，还会保存一小时的内存消息和举报。
+`/privacy` 命令对此有详细说明：配置和处罚是永久保存的，而根据您的设置，还会保存内存中的消息（30 分钟，Premium 为 24 小时）和举报。
 
 ### 谁可以使用 `/prune`？
 

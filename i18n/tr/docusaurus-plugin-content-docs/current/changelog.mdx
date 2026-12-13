@@ -6,9 +6,37 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
-## 3.7.X Advent Takvimi (Aralık 2026) {#3-7-0}
+## 3.8.0 Logging Update (12.12.2026) {#3-8-0}
 
-1 Aralık'tan beri her gün bir yenilik yayınlıyoruz: bu, RaidProtect'in Advent Takvimi. Yenilikler, bir sonraki büyük güncellemeye kadar 3.7.0'dan 3.7.12'ye kadarki sürümlerle burada gün gün toplanır.
+Premium sunucularda herkese açık betasının ardından Logging Update tüm sunuculara geliyor. Mevcut log kanallarınız, onları [log ayarlarından](./features/logs.md#config) değiştirmediğiniz sürece loglarını almaya devam eder. Ayrıntılar [makalemizde](/blog/3.8.0-logging-update).
+
+- Beş ailede yeni [sunucu logları](./features/logs.md): teknik (sunucu, kanallar ve roller), üyeler, mesajlar, ses, emojiler ve tepkiler. Her ailenin kendi kanalı vardır ve her tür kapatılabilir veya [başka bir yere gönderilebilir](./features/logs.md#config).
+- Her log, yapanıyla başlar (“@modo #genel kanalını oluşturdu.”) ve izinler dahil bir değişikliğin öncesini ve sonrasını gösterir.
+- Yeni log türleri: webhook'lar, entegrasyonlar, rolleriyle birlikte eklenen veya çıkarılan botlar, sabitlenen mesajlar, çıkarılan etkin olmayan üyeler, takviyeler, takma adlar, emojiler, çıkartmalar, soundboard sesleri ve tepkiler.
+- Silinen bir mesajın logu, onu kimin sildiğini söyler. Düzenlenen bir mesaj öncesini ve sonrasını gösterir, uzun bir mesajda yalnızca değişen satırlarla.
+- Ses logları: ayrılışta oturum süresi ve ekibin eylemleri (susturma, sağırlaştırma, taşıma, bağlantıyı kesme) yapanıyla birlikte.
+- Üç [log biçimi](./features/logs.md#format): Varsayılan, Çerçeveli ve Kompakt.
+- Yeni log türleri: Discord AutoMod kuralları, planlanmış etkinlikler ve ilgilenen üyeler, sahne etkinlikleri ve söz alma, üyelerin avatarları ve yeniden sıralanan roller.
+- Denetim kaydından alınan loglar, eylemi yapanın verdiği sebebi gösterir.
+- Logların “**Rol**”, “**Kanal**” ve “**Emoji**” düğmeleri [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) ve [`/emojis info`](./features/utilities.mdx#emojis-info) kartlarını açar.
+- [Bildirimlerde](./features/reports.md) yeni “**Sunucudaki mesajlar**” kutusu: bildirimin alt başlığı, silinen mesajlar dahil kanalın son mesajlarını içerir.
+- **Premium**'a ayrılanlar: Kompakt biçim, ses (sahne etkinlikleri dahil), tepki ve bir etkinlikle ilgilenen üyelerin logları, silinen mesajların eklerinin kopyalanması, 30 dakika yerine [24 saat bellekte mesaj](./features/logs.md#cache) ve 3 yerine 15 log kanalına kadar.
+- Sunucu logları [`/settings`](./features/logs.md#config) > **Moderasyon** > **Sunucu logları** bölümünden ayarlanır, biçim ekranın üstündedir. RaidProtect'in log kanalları (Genel, Moderasyon, Captcha) **Araçlar** > **RaidProtect logları** bölümüne taşınır.
+- `/snipe` ve `/modview`'in snipe bölümü artık bir saat yerine [bellekteki mesajlar](./features/logs.md#cache) kadar (30 dakika, Premium'da 24 saat) geriye gider.
+- [ScamLens](./features/scam-images.md), bir dolandırıcılık görseli spamının kalıntılarını daha iyi temizler.
+- Captcha: “**Zorluk**” penceresi, Activity'nin sunduğu [sınavları](./features/captcha.md#difficulty) seçmenize izin verir: “**Bulmaca**”, “**Noktaları birleştir**” veya ikisi birden.
+- Captcha: Activity açılmazsa “**Doğrula**”ya yeniden tıklamak, kopyalanacak kod olmadan [tarayıcıda doğrulama](./features/captcha.md#fallback) bağlantısını yeniden gönderir.
+- `/modview`, bir üyenin captcha'yı ne zaman yeniden geçmesi gerektiğini belirtir.
+- Bir botta sağ tıkla **Yaptırım uygula** yalnızca yasaklamayı, softban'ı, atmayı ve timeout'u sunar.
+- Düzeltme:
+  - Captcha'dan atma sebebi, sürenin aşıldığını mı yoksa denemelerin tükendiğini mi belirtir.
+  - Aynı türden başka bir yaptırım üyede hâlâ sürerken bir jail veya mute artık erken kaldırılmaz.
+  - RaidProtect'in ayrıldığı bir sunucunun geçici yaptırımı artık beklemede kalmaz.
+  - RaidProtect'in kendisinde sağ tıkla **Yaptırım uygula** artık net bir mesaj gösterir.
+
+## 3.7.X Aralık 2026 Advent Takvimi, 1. bölüm {#3-7-0}
+
+1 Aralık'tan beri her gün bir yenilik yayınlıyoruz: bu, RaidProtect'in Advent Takvimi. İşte 3.7.0'dan 3.7.12'ye kadarki sürümlerle 1'den 11'e kadar olan günler. 12. gün ise [Logging Update](#3-8-0).
 
 - **11. gün (11.12), captcha ve karşılama**:
   - Yeni [`/reverify`](./features/captcha.md#reverify) komutu ve bir üyeye sağ tıkla **Captcha'ya gönder**: üye rollerini kaybeder, captcha'yı yeniden yapar ve doğrulandığında rollerini geri alır. Tüm sunucularda kullanılabilir.
@@ -86,24 +114,6 @@ RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
     - [HoneyPot](./features/honeypot.md) ve [ScamLens](./features/scam-images.md) artık aynı mesaj için iki kez yaptırım uygulamaz.
     - [Karşılama mesajı](./features/onboarding.md#welcome-buttons), emojilerinden biri silindiğinde artık bozulmaz.
     - `/joinlock` hataları daha anlaşılır.
-
-## 3.8.0 Logging Update <span className="badge-experiment">Deneme</span> {#3-8-0}
-
-:::info Deneme
-Logging Update deneme aşamasındadır ve [Premium](/tr/premium) sunucular için herkese açık betadır. İçeriği hâlâ değişebilir.
-:::
-
-- Altı ailede yeni [sunucu logları](./features/logs.md): kanallar ve roller, sunucu, üyeler, mesajlar, ses, emojiler ve tepkiler. Her ailenin kendi kanalı vardır ve her tür kapatılabilir veya [başka bir yere gönderilebilir](./features/logs.md#config).
-- Her log, yapanıyla başlar (“@modo #genel kanalını oluşturdu.”) ve izinler dahil bir değişikliğin öncesini ve sonrasını gösterir.
-- Yeni log türleri: webhook'lar, entegrasyonlar, rolleriyle birlikte eklenen veya çıkarılan botlar, sabitlenen mesajlar, çıkarılan etkin olmayan üyeler, takviyeler, takma adlar, emojiler, çıkartmalar, soundboard sesleri ve tepkiler.
-- Silinen bir mesajın logu, onu kimin sildiğini söyler. Düzenlenen bir mesaj öncesini ve sonrasını gösterir, uzun bir mesajda yalnızca değişen satırlarla.
-- Ses logları: ayrılışta oturum süresi ve ekibin eylemleri (susturma, sağırlaştırma, taşıma, bağlantıyı kesme) yapanıyla birlikte.
-- Üç [log biçimi](./features/logs.md#format): Varsayılan, Çerçeveli ve Kompakt.
-- Yeni log türleri: Discord AutoMod kuralları, planlanmış etkinlikler ve ilgilenen üyeler, sahne etkinlikleri ve söz alma, sunucu avatarları ve yeniden sıralanan roller.
-- Denetim kaydından alınan loglar, eylemi yapanın verdiği sebebi gösterir.
-- Logların “**Rol**”, “**Kanal**” ve “**Emoji**” düğmeleri [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) ve [`/emojis info`](./features/utilities.mdx#emojis-info) kartlarını açar.
-- [Bildirimlerde](./features/reports.md) yeni “**Sunucudaki mesajlar**” kutusu: bildirimin alt başlığı, silinen mesajlar dahil kanalın son mesajlarını içerir.
-- **Premium**'a ayrılanlar: Kompakt biçim, ses (sahne etkinlikleri dahil), tepki ve bir etkinlikle ilgilenen üyelerin logları, silinen mesajların eklerinin kopyalanması, 30 dakika yerine [24 saat bellekte mesaj](./features/logs.md#cache) ve 3 yerine 15 log kanalına kadar.
 
 ## Identity Update <span className="badge-experiment">Deneme</span> {#identity-update}
 

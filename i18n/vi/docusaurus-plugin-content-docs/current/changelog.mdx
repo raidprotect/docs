@@ -6,9 +6,37 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Khám phá danh sách chi tiết các thay đổi đã được thực hiện trên RaidProtect.
 
-## 3.7.X Lịch Mùa Vọng (tháng 12 năm 2026) {#3-7-0}
+## 3.8.0 Logging Update (12/12/2026) {#3-8-0}
 
-Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày: đó là lịch Mùa Vọng của RaidProtect. Các tính năng được tập hợp ở đây theo từng ngày, từ phiên bản 3.7.0 đến 3.7.12, cho đến bản cập nhật lớn tiếp theo.
+Sau bản beta công khai trên các máy chủ Premium, Logging Update đến với mọi máy chủ. Các kênh nhật ký hiện tại của bạn vẫn tiếp tục nhận nhật ký chừng nào bạn chưa thay chúng trong [thiết lập nhật ký](./features/logs.md#config). Chi tiết có trong [bài viết của chúng tôi](/blog/3.8.0-logging-update).
+
+- [Nhật ký máy chủ](./features/logs.md) mới chia thành năm nhóm: kỹ thuật (máy chủ, kênh và vai trò), thành viên, tin nhắn, thoại, emoji và biểu cảm. Mỗi nhóm có kênh riêng, và mỗi loại có thể tắt hoặc [gửi sang nơi khác](./features/logs.md#config).
+- Mỗi nhật ký bắt đầu bằng người thực hiện (“@modo đã tạo kênh #chung.”) và hiển thị trạng thái trước và sau của một thay đổi, kể cả quyền.
+- Các loại nhật ký mới: webhook, tích hợp, bot được thêm hoặc gỡ cùng vai trò của chúng, tin nhắn được ghim, thành viên không hoạt động bị loại, lượt boost, biệt danh, emoji, sticker, âm thanh soundboard và biểu cảm.
+- Nhật ký của một tin nhắn bị xóa cho biết ai đã xóa nó. Một tin nhắn được sửa hiển thị trạng thái trước và sau, chỉ với những dòng thay đổi nếu là tin nhắn dài.
+- Nhật ký thoại: thời lượng phiên khi rời đi, và các hành động của đội ngũ (tắt tiếng, tắt nghe, di chuyển, ngắt kết nối) kèm người thực hiện.
+- Ba [định dạng nhật ký](./features/logs.md#format): Mặc định, Khung và Gọn.
+- Các loại nhật ký mới: quy tắc AutoMod của Discord, sự kiện đã lên lịch và thành viên quan tâm, sân khấu và lượt phát biểu, ảnh đại diện của thành viên và vai trò được sắp xếp lại.
+- Các nhật ký lấy từ nhật ký kiểm tra hiển thị lý do mà người thực hiện hành động đã đưa ra.
+- Các nút “**Vai trò**”, “**Kênh**” và “**Emoji**” của nhật ký mở thông tin của [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) và [`/emojis info`](./features/utilities.mdx#emojis-info).
+- Ô mới “**Tin nhắn trên máy chủ**” trong [báo cáo](./features/reports.md): luồng của báo cáo hiển thị lại các tin nhắn gần nhất của kênh, kể cả tin nhắn đã bị xóa.
+- Dành riêng cho **Premium**: định dạng Gọn, nhật ký thoại (kể cả sân khấu), biểu cảm và thành viên quan tâm đến một sự kiện, sao chép tệp đính kèm của tin nhắn bị xóa, [24 giờ tin nhắn trong bộ nhớ](./features/logs.md#cache) thay vì 30 phút và tối đa 15 kênh nhật ký thay vì 3.
+- Nhật ký máy chủ được chỉnh trong [`/settings`](./features/logs.md#config) > **Kiểm duyệt** > **Nhật ký máy chủ**, với định dạng ở đầu màn hình. Các kênh nhật ký của RaidProtect (Chung, Kiểm duyệt, Captcha) chuyển sang **Tiện ích** > **Nhật ký RaidProtect**.
+- `/snipe` và phần snipe của `/modview` cũng truy ngược xa bằng [tin nhắn trong bộ nhớ](./features/logs.md#cache) (30 phút, 24 giờ với Premium), thay vì một giờ.
+- [ScamLens](./features/scam-images.md) dọn tốt hơn những gì còn sót lại sau một đợt spam hình ảnh lừa đảo.
+- Captcha: cửa sổ “**Độ khó**” cho phép chọn [thử thách được đề xuất](./features/captcha.md#difficulty) bởi Activity, “**Câu đố**”, “**Nối các điểm**” hoặc cả hai.
+- Captcha: nếu Activity không mở được, một lần nhấp nữa vào “**Xác minh**” sẽ gửi lại liên kết [xác minh trong trình duyệt](./features/captcha.md#fallback), không cần chép mã.
+- `/modview` cho biết khi một thành viên phải làm lại captcha.
+- Nhấp chuột phải **Xử phạt** vào một bot chỉ đề xuất cấm, softban, đuổi và timeout.
+- Sửa lỗi:
+  - Lý do đuổi của captcha cho biết là do quá thời gian hay hết lượt thử.
+  - Một jail hoặc mute không còn bị gỡ quá sớm khi một hình phạt cùng loại khác vẫn đang chạy trên thành viên.
+  - Một hình phạt tạm thời của máy chủ mà RaidProtect đã rời không còn bị treo chờ xử lý.
+  - Nhấp chuột phải **Xử phạt** vào chính RaidProtect hiển thị một thông báo rõ ràng.
+
+## 3.7.X Lịch Mùa Vọng tháng 12 năm 2026, phần 1 {#3-7-0}
+
+Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày: đó là lịch Mùa Vọng của RaidProtect. Đây là các ngày 1 đến 11, từ phiên bản 3.7.0 đến 3.7.12. Ngày 12 là [Logging Update](#3-8-0).
 
 - **Ngày 11 (11/12), captcha và chào mừng**:
   - Lệnh mới [`/reverify`](./features/captcha.md#reverify), và nhấp chuột phải **Gửi tới captcha** vào một thành viên: họ mất các vai trò, làm lại captcha và nhận lại chúng sau khi xác minh. Có trên mọi máy chủ.
@@ -86,24 +114,6 @@ Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày
     - [HoneyPot](./features/honeypot.md) và [ScamLens](./features/scam-images.md) không còn xử phạt hai lần cùng một tin nhắn.
     - [Tin nhắn chào mừng](./features/onboarding.md#welcome-buttons) không còn bị lỗi khi một trong các emoji của nó đã bị xóa.
     - Các lỗi của `/joinlock` rõ ràng hơn.
-
-## 3.8.0 Logging Update <span className="badge-experiment">Thử nghiệm</span> {#3-8-0}
-
-:::info Thử nghiệm
-Logging Update đang thử nghiệm và ở dạng bản beta công khai cho các máy chủ [Premium](/vi/premium). Nội dung của nó vẫn có thể thay đổi.
-:::
-
-- [Nhật ký máy chủ](./features/logs.md) mới chia thành sáu nhóm: kênh và vai trò, máy chủ, thành viên, tin nhắn, thoại, emoji và biểu cảm. Mỗi nhóm có kênh riêng, và mỗi loại có thể tắt hoặc [gửi sang nơi khác](./features/logs.md#config).
-- Mỗi nhật ký bắt đầu bằng người thực hiện (“@modo đã tạo kênh #chung.”) và hiển thị trạng thái trước và sau của một thay đổi, kể cả quyền.
-- Các loại nhật ký mới: webhook, tích hợp, bot được thêm hoặc gỡ cùng vai trò của chúng, tin nhắn được ghim, thành viên không hoạt động bị loại, lượt boost, biệt danh, emoji, sticker, âm thanh soundboard và biểu cảm.
-- Nhật ký của một tin nhắn bị xóa cho biết ai đã xóa nó. Một tin nhắn được sửa hiển thị trạng thái trước và sau, chỉ với những dòng thay đổi nếu là tin nhắn dài.
-- Nhật ký thoại: thời lượng phiên khi rời đi, và các hành động của đội ngũ (tắt tiếng, tắt nghe, di chuyển, ngắt kết nối) kèm người thực hiện.
-- Ba [định dạng nhật ký](./features/logs.md#format): Mặc định, Khung và Gọn.
-- Các loại nhật ký mới: quy tắc AutoMod của Discord, sự kiện đã lên lịch và thành viên quan tâm, sân khấu và lượt phát biểu, ảnh đại diện máy chủ và vai trò được sắp xếp lại.
-- Các nhật ký lấy từ nhật ký kiểm tra hiển thị lý do mà người thực hiện hành động đã đưa ra.
-- Các nút “**Vai trò**”, “**Kênh**” và “**Emoji**” của nhật ký mở thông tin của [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) và [`/emojis info`](./features/utilities.mdx#emojis-info).
-- Ô mới “**Tin nhắn trên máy chủ**” trong [báo cáo](./features/reports.md): luồng của báo cáo hiển thị lại các tin nhắn gần nhất của kênh, kể cả tin nhắn đã bị xóa.
-- Dành riêng cho **Premium**: định dạng Gọn, nhật ký thoại (kể cả sân khấu), biểu cảm và thành viên quan tâm đến một sự kiện, sao chép tệp đính kèm của tin nhắn bị xóa, [24 giờ tin nhắn trong bộ nhớ](./features/logs.md#cache) thay vì 30 phút và tối đa 15 kênh nhật ký thay vì 3.
 
 ## Identity Update <span className="badge-experiment">Thử nghiệm</span> {#identity-update}
 

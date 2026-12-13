@@ -122,6 +122,15 @@ const locale: AdventLocale = {
         "Üye çabuk ayrılırsa [karşılama mesajı](/docs/features/onboarding#welcome-mention) silinir.",
       ],
     },
+    12: {
+      emoji: '1398382626099695627',
+      title: "Logging Update",
+      items: [
+        "Yeni [sunucu logları](/docs/features/logs) tüm sunuculara geliyor: her biri kendi kanalında beş aile.",
+        "Her log [işlemi kimin yaptığını](/docs/features/logs#families) söyler ve bir değişikliğin öncesini ve sonrasını gösterir.",
+        "**Premium**: ses logları, Kompakt biçim ve 24 saatlik [bellekteki mesajlar](/docs/features/logs#cache).",
+      ],
+    },
   },
 };
 

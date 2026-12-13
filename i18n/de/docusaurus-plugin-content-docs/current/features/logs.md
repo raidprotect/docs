@@ -5,33 +5,28 @@ description: "Die Logs von RaidProtect verfolgen alles, was auf Ihrem Discord-Se
 
 Die **Server-Logs** halten fest, was auf Ihrem Server passiert: wer einen Kanal erstellt, eine Rolle geändert, eine Nachricht gelöscht oder ein Mitglied aus einem Sprachkanal getrennt hat. Jeder Log beginnt mit seinem Urheber („@modo hat den Kanal #allgemein erstellt.“) und zeigt bei einer Änderung den Zustand davor und danach.
 
-:::info Experiment: Logging Update
-Die Server-Logs sind Teil der **Logging Update**. Bis zu ihrer Veröffentlichung befinden sie sich in der Experimentierphase, als öffentliche Beta für [Premium](/de/premium)-Server.
-:::
-
 ## ⚙️ Logs konfigurieren {#config}
 
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Moderation**“.
-3. Klicken Sie neben „**Logs**“ auf „**Konfigurieren**“.
-4. Öffnen Sie „**Server-Logs**“ und wählen Sie dann einen Kanal für jede Familie.
+3. Klicken Sie neben „**Server-Logs**“ auf „**Konfigurieren**“.
+4. Wählen Sie einen Kanal für jede Familie. Das [Log-Format](#format) stellen Sie oben auf demselben Bildschirm ein.
 
-In jeder Familie gibt es zwei Listen:
+Öffnen Sie eine Familie, um ihre Typen einzustellen, mit zwei Listen:
 
 - **Gesendete Typen**: Entfernen Sie das Häkchen bei einem Typ, damit er nirgendwo mehr gesendet wird.
 - **Typen in einem anderen Kanal**: Geben Sie einem Typ einen eigenen Kanal. Ein Typ ohne eigenen Kanal folgt dem Kanal seiner Familie.
 
 **Limits:** 3 verschiedene Log-Kanäle in der kostenlosen Version, 15 mit [Premium](/de/premium). Ohne Premium erhalten nur die ersten 3 Kanäle die Logs: Die übrigen werden pausiert, ihre Einstellungen bleiben erhalten.
 
-Die Kanäle „**Allgemein**“, „**Moderation**“ und „**Captcha**“ der [Moderationslogs](./moderation.mdx#logs) ändern sich nicht.
+Die Logs von RaidProtect selbst (Kanäle „**Allgemein**“, „**Moderation**“ und „**Captcha**“) werden separat im Tab „**Werkzeuge**“ > „**RaidProtect-Logs**“ eingestellt: siehe die [Moderationslogs](./moderation.mdx#logs).
 
 ## 📚 Log-Familien {#families}
 
 | Familie | Was erfasst wird |
 | --- | --- |
-| **Kanäle und Rollen** | Erstellte, geänderte, gelöschte, betretene oder verlassene Kategorien, Kanäle, Sprachkanäle und Threads (oder aus denen ein Mitglied entfernt wurde), einschließlich Berechtigungen. Rollen (und ihre neue Reihenfolge) und Webhooks. |
-| **Server** | Hinzugefügte oder entfernte Bots mit ihrer Rolle, Integrationen, AutoMod-Regeln von Discord (mit den hinzugefügten oder entfernten Wörtern und Ausdrücken) und geplante Events. Die an einem Event interessierten Mitglieder sind [Premium](/de/premium) vorbehalten. |
-| **Mitglieder** | Beitritte (mit dem Alter des Kontos) und Austritte (mit dem Beitrittsdatum und den Rollen), erstellte oder gelöschte Einladungen, akzeptierte Regeln, hinzugefügte oder entfernte Rollen, Spitznamen, Server-Avatare, entfernte inaktive Mitglieder und Boosts. |
+| **Technik (Server, Kanäle und Rollen)** | Änderungen am Server. Erstellte, geänderte, gelöschte, betretene oder verlassene Kategorien, Kanäle, Sprachkanäle und Threads (oder aus denen ein Mitglied entfernt wurde), einschließlich Berechtigungen. Rollen (und ihre neue Reihenfolge) und Webhooks. Hinzugefügte oder entfernte Bots mit ihrer Rolle, Integrationen, AutoMod-Regeln von Discord (mit den hinzugefügten oder entfernten Wörtern und Ausdrücken) und geplante Events. Die an einem Event interessierten Mitglieder sind [Premium](/de/premium) vorbehalten. |
+| **Mitglieder** | Beitritte (mit dem Alter des Kontos) und Austritte (mit dem Beitrittsdatum und den Rollen), erstellte oder gelöschte Einladungen, akzeptierte Regeln, hinzugefügte oder entfernte Rollen, Spitznamen, Avatare, entfernte inaktive Mitglieder und Boosts. |
 | **Nachrichten** | Gelöschte Nachrichten, mit der Angabe, wer sie gelöscht hat, bearbeitete Nachrichten, Massenlöschungen, angeheftete oder losgelöste Nachrichten. |
 | **Sprachkanäle** <span className="badge-premium">Premium</span> | Beitritte, Austritte mit der Dauer der Sitzung, Kanalwechsel, Mikrofon, Ton, Kamera und Bildschirmübertragung. Die Aktionen des Teams (stummschalten, Ton deaktivieren, verschieben, trennen) werden gesondert erfasst, mit ihrem Urheber. Gestartete, geänderte oder beendete Stages sowie Mitglieder, die das Wort ergreifen oder die Hand heben. |
 | **Emojis und Reaktionen** | Erstellte, geänderte oder gelöschte Emojis, Sticker und Soundboard-Sounds. Hinzugefügte oder entfernte Reaktionen sind [Premium](/de/premium) vorbehalten und standardmäßig deaktiviert. |
@@ -44,7 +39,7 @@ Von RaidProtect selbst gelöschte Nachrichten (Anti-Spam, HoneyPot, Betrugsschut
 
 ## 🎨 Log-Format {#format}
 
-Wählen Sie das Format unter „**Log-Format**“ auf demselben Bildschirm.
+Wählen Sie das Format unter „**Log-Format**“, oben auf dem Bildschirm der Server-Logs.
 
 | Format | Darstellung |
 | --- | --- |
@@ -60,6 +55,6 @@ Je nach Log-Typ sind Schaltflächen angehängt: „**Kanal ansehen**“, „**Na
 
 ## 💾 Gespeicherte Nachrichten {#cache}
 
-Um den Inhalt einer gelöschten Nachricht wiederzufinden, hält RaidProtect die neuesten Nachrichten im Speicher: **30 Minuten** in der kostenlosen Version, **24 Stunden** mit [Premium](/de/premium). Danach gibt der Log an, dass der Inhalt nicht gespeichert wurde. Dasselbe Zeitfenster gilt für `/snipe` und für den Snipe-Teil von `/modview`: Mit dem Logging Update zeigen sie die Nachrichten dieses Zeitfensters statt einer Stunde.
+Um den Inhalt einer gelöschten Nachricht wiederzufinden, hält RaidProtect die neuesten Nachrichten im Speicher: **30 Minuten** in der kostenlosen Version, **24 Stunden** mit [Premium](/de/premium). Danach gibt der Log an, dass der Inhalt nicht gespeichert wurde. Dasselbe Zeitfenster gilt für [`/snipe`](./moderation.mdx#snipe), den Snipe-Teil von `/modview` und das Kästchen „**Nachrichten auf dem Server**“ der [Meldungen](./reports.md).
 
 Mit Premium werden auch die Anhänge gelöschter Nachrichten in den Log kopiert (10 MB pro Datei, 100 MB pro Server, die ältesten werden zuerst ersetzt).

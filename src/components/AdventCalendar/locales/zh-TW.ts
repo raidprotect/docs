@@ -122,6 +122,15 @@ const locale: AdventLocale = {
         "成員很快離開時，[歡迎訊息](/docs/features/onboarding#welcome-mention)會被刪除。",
       ],
     },
+    12: {
+      emoji: '1398382626099695627',
+      title: "Logging Update",
+      items: [
+        "全新的[伺服器日誌](/docs/features/logs)向所有伺服器開放：五大類別，各自發送到獨立頻道。",
+        "每條日誌都會顯示[操作者](/docs/features/logs#families)，並呈現修改前後的內容。",
+        "**Premium**：語音日誌、精簡格式，以及 24 小時的[訊息快取](/docs/features/logs#cache)。",
+      ],
+    },
   },
 };
 

@@ -212,7 +212,7 @@ Komut, Discord'un **Takma Adları Yönet** iznini gerektirir ve [ön ekli komut]
 
 ## 🕵️ Silinen bir mesajı geri alma {#snipe}
 
-`/snipe` komutu, bir kanaldaki **son bir saatte silinen mesajları**, sayfa sayfa, en yeniden en eskiye doğru gösterir. [Logging Update](./logs.md) ile `/snipe` ve `/modview`'in snipe bölümü, bir saat yerine logların süresindeki mesajları gösterir: ücretsiz sürümde **30 dakika**, [Premium](/tr/premium)'da **24 saat**.
+`/snipe` komutu, bir kanaldaki **silinen mesajları**, sayfa sayfa, en yeniden en eskiye doğru gösterir. [Bellekteki mesajlar](./logs.md#cache) kadar geriye gider: ücretsiz sürümde **30 dakika**, [Premium](/tr/premium)'da **24 saat**. `/modview`'in snipe bölümü de aynı süreyi izler.
 
 Şu komutu kullanın: ```/snipe [user] [--channel=#channel]```
 
@@ -223,7 +223,7 @@ Komut, Discord'un **Takma Adları Yönet** iznini gerektirir ve [ön ekli komut]
 Yanıttan bir mesajın **yazarına yaptırım uygulayabilirsiniz**. Yanıtı yalnızca siz görürsünüz.
 
 :::warning
-`/snipe` yalnızca RaidProtect'in bir saat boyunca bellekte tuttuğu mesajları görür. Bunlar yalnızca “**Mesaj önbelleği**” etkinse (`/settings`, “**Araçlar**” sekmesi, varsayılan olarak devre dışı) ya da [anti-spam](./anti-spam.mdx) veya [bildirimler](./reports.md) etkinse, ki bu onu kendiliğinden etkinleştirir, saklanır: o sırada `/snipe` kullanmak ayarı kaydeder ve anti-spam ile bildirimler daha sonra kapatılsa bile ayar etkin kalır. Aksi halde komut, mesaj önbelleğinin devre dışı olduğunu belirtir ve bunu etkinleştirmeyi bir yöneticiye (ya da Entegrasyonların izinleri uygulandığında `/settings` kullanma yetkisi olan bir üyeye) önerir.
+`/snipe` yalnızca RaidProtect'in 30 dakika boyunca (Premium'da 24 saat) bellekte tuttuğu mesajları görür. Bunlar yalnızca “**Mesaj önbelleği**” etkinse (`/settings`, “**Araçlar**” sekmesi, varsayılan olarak devre dışı) ya da [anti-spam](./anti-spam.mdx) veya [bildirimler](./reports.md) etkinse, ki bu onu kendiliğinden etkinleştirir, saklanır: o sırada `/snipe` kullanmak ayarı kaydeder ve anti-spam ile bildirimler daha sonra kapatılsa bile ayar etkin kalır. Aksi halde komut, mesaj önbelleğinin devre dışı olduğunu belirtir ve bunu etkinleştirmeyi bir yöneticiye (ya da Entegrasyonların izinleri uygulandığında `/settings` kullanma yetkisi olan bir üyeye) önerir.
 :::
 
 Mesaj önbelleğini etkinleştirmek için:
@@ -233,7 +233,7 @@ Mesaj önbelleğini etkinleştirmek için:
 3. “**Mesaj önbelleği**” yanındaki “**Etkinleştir**”e tıklayın.
 
 :::info
-Bu mesajlar bir saat boyunca bellekte kalır ve asla veritabanına yazılmaz. `/privacy` komutu, RaidProtect'in sunucunuzda neleri sakladığını gösterir.
+Bu mesajlar 30 dakika (Premium'da 24 saat) boyunca bellekte kalır ve asla veritabanına yazılmaz. `/privacy` komutu, RaidProtect'in sunucunuzda neleri sakladığını gösterir.
 :::
 
 ## 🟢 Görevde rolü {#onduty}
@@ -262,13 +262,13 @@ Görevde rolünü moderatörleriniz kendi kendine alır: hassas hiçbir izin ta�
 Varsayılan olarak moderasyon logları RaidProtect'in genel log kanalına gönderilir. Moderasyon eylemlerini diğer loglardan ayırmak için özel bir log kanalı yapılandırabilirsiniz.
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Moderasyon**” sekmesini açın.
-3. “**Loglar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+2. “**Araçlar**” sekmesini açın.
+3. “**RaidProtect logları**” yanındaki “**Yapılandır**” düğmesine tıklayın.
 4. “**Moderasyon**” seçicisinde moderasyon loglarının gönderileceği kanalı seçin ya da “**Benim için bir tane oluştur**” düğmesini kullanın.
 
 <Settings start="logs" />
 
-“**Loglar**” ekranı üç kanalı bir araya getirir: “**Genel**”, “**Moderasyon**” ve “**Captcha**”. Boş bırakılan bir “**Moderasyon**” veya “**Captcha**” kanalı loglarını genel kanala yönlendirir. “**Pasif moderasyon logları**” anahtarı, RaidProtect'in bot üzerinden geçmeden yapılan eylemleri de kaydedip kaydetmeyeceğini seçer. Kanallar, roller, üyeler, mesajlar ve ses kendi [sunucu loglarına](./logs.md) sahiptir.
+“**RaidProtect logları**” ekranı üç kanalı bir araya getirir: “**Genel**”, “**Moderasyon**” ve “**Captcha**”. Boş bırakılan bir “**Moderasyon**” veya “**Captcha**” kanalı loglarını genel kanala yönlendirir. “**Pasif moderasyon logları**” anahtarı, RaidProtect'in bot üzerinden geçmeden yapılan eylemleri de kaydedip kaydetmeyeceğini seçer. Kanallar, roller, üyeler, mesajlar ve ses kendi [sunucu loglarına](./logs.md) sahiptir; bunlar “**Moderasyon**” sekmesinden ayarlanır.
 
 `/settings` üzerinden değiştirilen her ayar ayrıca “**Genel**” log kanalında bir iz bırakır: «@modo **Modül › Seçenek** ayarını değiştirdi: önce → sonra.» Diğerlerinin yanı sıra captcha, anti-spam, anti-raid, ScamLens ve görsel listeleri, Diğer sunucular, HoneyPot, önleyici yavaş mod, minimum yaş, yaptırımlar, çift hesaplar, şeffaflık özetleri, saat dilimi ve mesaj önbelleği kapsanır. RaidProtect tarafından otomatik olarak kapatılan bir ayar «otomatik olarak» diye belirtilir. Değer değişmezse hiçbir şey yazılmaz.
 
@@ -276,7 +276,7 @@ Varsayılan olarak moderasyon logları RaidProtect'in genel log kanalına gönde
 
 ### /snipe neden hiçbir mesaj bulamıyor?
 
-RaidProtect mesajları yalnızca `/settings` komutunun “**Araçlar**” sekmesinde mesaj önbelleği etkinse ya da anti-spam veya bildirimler etkinse bellekte tutar. Yalnızca son bir saat kullanılabilir.
+RaidProtect mesajları yalnızca `/settings` komutunun “**Araçlar**” sekmesinde mesaj önbelleği etkinse ya da anti-spam veya bildirimler etkinse bellekte tutar. Yalnızca son 30 dakikanın mesajları kullanılabilir, [Premium](/tr/premium) ile 24 saat.
 
 ### /onduty kullanmak için hangi izin gerekir?
 

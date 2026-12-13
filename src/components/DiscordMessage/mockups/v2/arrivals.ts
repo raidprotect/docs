@@ -89,6 +89,7 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
             t("captcha.diffTries", "Essais : **3 essais**"),
             t("captcha.diffFail", "Essais épuisés : **Expulser**"),
             t("captcha.diffSolve", "Temps de résolution : **30 secondes**"),
+            t("captcha.diffPuzzles", "Épreuves proposées : **Puzzle, Relier les points**"),
           ],
           edit("modal:captchaDifficulty")
         ),
@@ -229,8 +230,8 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
       items: [
         docBlock(
           t(
-            "captcha.diffDoc",
-            "Le nombre d'essais et ce qui arrive une fois épuisés, le délai avant l'expulsion depuis l'arrivée, et le temps laissé pour résoudre le puzzle, compté dès la première épreuve."
+            "captcha.diffDocActivity",
+            "Le nombre d'essais et ce qui arrive une fois épuisés, le temps laissé pour résoudre le puzzle, compté dès la première épreuve, et les épreuves proposées : chaque nouvelle épreuve est tirée au hasard parmi celles cochées."
           )
         ),
         selectField(t("captcha.tries", "Essais"), [
@@ -249,6 +250,10 @@ export function arrivalsPart({ s, flip }: Ctx): Part {
           { label: "2 minutes" },
           { label: "3 minutes" },
           { label: "5 minutes" },
+        ]),
+        checkField(t("captcha.puzzles", "Épreuves proposées"), [
+          { label: t("captcha.puzzleSlider", "Puzzle"), description: t("captcha.puzzleSliderDesc", "Glisser la pièce jusqu'à son emplacement"), checked: true },
+          { label: t("captcha.puzzleDots", "Relier les points"), description: t("captcha.puzzleDotsDesc", "Relier les points numérotés dans l'ordre, sans lever le doigt"), checked: true },
         ]),
       ],
     }),

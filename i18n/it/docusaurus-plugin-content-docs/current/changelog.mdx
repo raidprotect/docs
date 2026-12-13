@@ -6,9 +6,37 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Scopri l'elenco dettagliato delle modifiche apportate a RaidProtect.
 
-## 3.7.X Calendario dell'Avvento (dicembre 2026) {#3-7-0}
+## 3.8.0 Logging Update (12/12/2026) {#3-8-0}
 
-Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avvento di RaidProtect. Sono raccolte qui giorno per giorno, dalla versione 3.7.0 alla 3.7.12, fino al prossimo grande aggiornamento.
+Dopo la beta pubblica sui server Premium, la Logging Update arriva su tutti i server. I tuoi canali di log attuali continuano a ricevere i loro log finché non li sostituisci nelle [impostazioni dei log](./features/logs.md#config). I dettagli sono nel [nostro articolo](/blog/3.8.0-logging-update).
+
+- Nuovi [log del server](./features/logs.md) in cinque famiglie: tecnica (server, canali e ruoli), membri, messaggi, vocale, emoji e reazioni. Ogni famiglia ha il suo canale, e ogni tipo può essere disattivato o [inviato altrove](./features/logs.md#config).
+- Ogni log inizia con il suo autore (“@moderatore ha creato il canale #generale.”) e mostra il prima e il dopo di una modifica, permessi compresi.
+- Nuovi tipi di log: webhook, integrazioni, bot aggiunti o rimossi con il loro ruolo, messaggi fissati, membri inattivi rimossi, boost, nickname, emoji, sticker, suoni della soundboard e reazioni.
+- Il log di un messaggio eliminato dice chi l'ha eliminato. Un messaggio modificato mostra il prima e il dopo, con solo le righe cambiate per un messaggio lungo.
+- Log vocali: durata della sessione all'uscita, e azioni del team (silenziare, disattivare l'audio, spostare, disconnettere) con il loro autore.
+- Tre [formati di log](./features/logs.md#format): Predefinito, Riquadro e Compatto.
+- Nuovi tipi di log: regole AutoMod di Discord, eventi programmati e membri interessati, stage e prese di parola, avatar dei membri e ruoli riordinati.
+- I log ricavati dal registro di controllo mostrano il motivo indicato dall'autore dell'azione.
+- I pulsanti “**Ruolo**”, “**Canale**” ed “**Emoji**” dei log aprono le schede di [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) e [`/emojis info`](./features/utilities.mdx#emojis-info).
+- Nuova casella “**Messaggi sul server**” nelle [segnalazioni](./features/reports.md): il thread della segnalazione riprende gli ultimi messaggi del canale, messaggi eliminati compresi.
+- Riservato al **Premium**: il formato Compatto, i log vocali (stage compresi), delle reazioni e dei membri interessati a un evento, la copia degli allegati dei messaggi eliminati, [24 ore di messaggi in memoria](./features/logs.md#cache) invece di 30 minuti e fino a 15 canali di log invece di 3.
+- I log del server si impostano in [`/settings`](./features/logs.md#config) > **Moderazione** > **Log del server**, con il formato in alto nella schermata. I canali di log di RaidProtect (Generale, Moderation, Captcha) passano in **Utilità** > **Log RaidProtect**.
+- `/snipe` e la parte snipe di `/modview` risalgono fino ai [messaggi in memoria](./features/logs.md#cache) (30 minuti, 24 ore con il Premium), invece di un'ora.
+- [ScamLens](./features/scam-images.md) ripulisce meglio i resti di uno spam di immagini di truffa.
+- Captcha: la finestra “**Difficoltà**” permette di scegliere le [prove proposte](./features/captcha.md#difficulty) dall'Activity, “**Puzzle**”, “**Collegare i punti**” o entrambe.
+- Captcha: se l'Activity non si apre, un nuovo clic su “**Verifica**” rinvia il link della [verifica nel browser](./features/captcha.md#fallback), senza codice da ricopiare.
+- `/modview` indica quando un membro deve rifare il captcha.
+- Il clic destro **Sanzionare** su un bot propone solo il ban, il softban, l'espulsione e il timeout.
+- Correzione:
+  - Il motivo di espulsione del captcha dice se il tempo è scaduto o i tentativi sono esauriti.
+  - Un jail o un mute non viene più revocato troppo presto quando un'altra sanzione dello stesso tipo è ancora attiva sul membro.
+  - Una sanzione temporanea di un server abbandonato da RaidProtect non resta più in sospeso.
+  - Il clic destro **Sanzionare** su RaidProtect stesso mostra un messaggio chiaro.
+
+## 3.7.X Calendario dell'Avvento di dicembre 2026, parte 1 {#3-7-0}
+
+Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avvento di RaidProtect. Ecco i giorni da 1 a 11, dalle versioni 3.7.0 alla 3.7.12. Il giorno 12 è la [Logging Update](#3-8-0).
 
 - **Giorno 11 (11/12), captcha e benvenuto**:
   - Nuovo comando [`/reverify`](./features/captcha.md#reverify), e clic destro **Invia al captcha** su un membro: perde i suoi ruoli, rifà il captcha e li ritrova una volta verificato. Disponibile su tutti i server.
@@ -86,24 +114,6 @@ Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avven
     - L'[HoneyPot](./features/honeypot.md) e [ScamLens](./features/scam-images.md) non sanzionano più due volte lo stesso messaggio.
     - Il [messaggio di benvenuto](./features/onboarding.md#welcome-buttons) non si rompe più quando una delle sue emoji è stata eliminata.
     - Gli errori di `/joinlock` sono più chiari.
-
-## 3.8.0 Logging Update <span className="badge-experiment">Sperimentazione</span> {#3-8-0}
-
-:::info Sperimentazione
-La Logging Update è in fase di sperimentazione e in beta pubblica per i server [Premium](/it/premium). Il suo contenuto può ancora cambiare.
-:::
-
-- Nuovi [log del server](./features/logs.md) in sei famiglie: canali e ruoli, server, membri, messaggi, vocale, emoji e reazioni. Ogni famiglia ha il suo canale, e ogni tipo può essere disattivato o [inviato altrove](./features/logs.md#config).
-- Ogni log inizia con il suo autore (“@moderatore ha creato il canale #generale.”) e mostra il prima e il dopo di una modifica, permessi compresi.
-- Nuovi tipi di log: webhook, integrazioni, bot aggiunti o rimossi con il loro ruolo, messaggi fissati, membri inattivi rimossi, boost, nickname, emoji, sticker, suoni della soundboard e reazioni.
-- Il log di un messaggio eliminato dice chi l'ha eliminato. Un messaggio modificato mostra il prima e il dopo, con solo le righe cambiate per un messaggio lungo.
-- Log vocali: durata della sessione all'uscita, e azioni del team (silenziare, disattivare l'audio, spostare, disconnettere) con il loro autore.
-- Tre [formati di log](./features/logs.md#format): Predefinito, Riquadro e Compatto.
-- Nuovi tipi di log: regole AutoMod di Discord, eventi programmati e membri interessati, stage e prese di parola, avatar del server e ruoli riordinati.
-- I log ricavati dal registro di controllo mostrano il motivo indicato dall'autore dell'azione.
-- I pulsanti “**Ruolo**”, “**Canale**” ed “**Emoji**” dei log aprono le schede di [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) e [`/emojis info`](./features/utilities.mdx#emojis-info).
-- Nuova casella “**Messaggi sul server**” nelle [segnalazioni](./features/reports.md): il thread della segnalazione riprende gli ultimi messaggi del canale, messaggi eliminati compresi.
-- Riservato al **Premium**: il formato Compatto, i log vocali (stage compresi), delle reazioni e dei membri interessati a un evento, la copia degli allegati dei messaggi eliminati, [24 ore di messaggi in memoria](./features/logs.md#cache) invece di 30 minuti e fino a 15 canali di log invece di 3.
 
 ## Identity Update <span className="badge-experiment">Sperimentazione</span> {#identity-update}
 

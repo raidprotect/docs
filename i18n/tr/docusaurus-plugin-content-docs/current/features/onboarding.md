@@ -13,7 +13,7 @@ Bir kullanıcı sunucunuza katıldığında, kabul edilmeden önce [baskın modu
 
 ## 👋 Karşılama mesajı {#welcome-message}
 
-Karşılama mesajı, bir üye sunucuya kabul edildiğinde seçtiğiniz kanala gönderilir. Her üye için oluşturulan bir **karşılama kartı** içerir (avatarı, “Hoş geldiniz:” ve ardından sunucunun adı, ayrıca botlar hariç üye numarası); bir metin yazdıysanız kartın öncesinde o metin yer alır.
+Karşılama mesajı, bir üye sunucuya kabul edildiğinde seçtiğiniz kanala gönderilir. Her üye için oluşturulan bir **karşılama kartı** içerir (avatarı, “Hoş geldiniz:” ve ardından sunucunun adı, ayrıca botlar hariç üye numarası); bir metin yazdıysanız kartın öncesinde o metin yer alır. Botları ayırt etmek için RaidProtect'in **Sunucuyu Yönet** iznine ihtiyacı vardır: o olmadan karşılama mesajı ekranı sizi uyarır ve kartın numarası ile `{server.human_count}` botları da sayar.
 
 <Settings start="welcome" />
 

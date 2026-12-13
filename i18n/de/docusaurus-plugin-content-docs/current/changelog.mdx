@@ -7,9 +7,37 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Entdecken Sie die detaillierte Liste der Änderungen an RaidProtect.
 
-## 3.7.X Adventskalender (Dezember 2026) {#3-7-0}
+## 3.8.0 Logging Update (12/12/2026) {#3-8-0}
 
-Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der Adventskalender von RaidProtect. Sie sind hier Tag für Tag zusammengefasst, von Version 3.7.0 bis 3.7.12, bis zum nächsten großen Update.
+Nach ihrer öffentlichen Beta auf den Premium-Servern kommt die Logging Update auf alle Server. Ihre aktuellen Log-Kanäle erhalten weiterhin ihre Logs, solange Sie sie nicht in den [Log-Einstellungen](./features/logs.md#config) ersetzen. Die Einzelheiten stehen in [unserem Artikel](/blog/3.8.0-logging-update).
+
+- Neue [Server-Logs](./features/logs.md) in fünf Familien: Technik (Server, Kanäle und Rollen), Mitglieder, Nachrichten, Sprachkanäle, Emojis und Reaktionen. Jede Familie hat ihren Kanal, und jeder Typ kann deaktiviert oder [an einen anderen Ort gesendet](./features/logs.md#config) werden.
+- Jeder Log beginnt mit seinem Urheber („@modo hat den Kanal #allgemein erstellt.“) und zeigt bei einer Änderung den Zustand davor und danach, einschließlich Berechtigungen.
+- Neue Log-Typen: Webhooks, Integrationen, hinzugefügte oder entfernte Bots mit ihrer Rolle, angeheftete Nachrichten, entfernte inaktive Mitglieder, Boosts, Spitznamen, Emojis, Sticker, Soundboard-Sounds und Reaktionen.
+- Der Log einer gelöschten Nachricht nennt, wer sie gelöscht hat. Eine bearbeitete Nachricht zeigt den Zustand davor und danach, bei einer langen Nachricht nur mit den geänderten Zeilen.
+- Sprachkanal-Logs: Dauer der Sitzung beim Verlassen sowie Aktionen des Teams (stummschalten, Ton deaktivieren, verschieben, trennen) mit ihrem Urheber.
+- Drei [Log-Formate](./features/logs.md#format): Standard, Eingerahmt und Kompakt.
+- Neue Log-Typen: AutoMod-Regeln von Discord, geplante Events und interessierte Mitglieder, Stages und Wortmeldungen, Avatare der Mitglieder und neu angeordnete Rollen.
+- Logs aus dem Audit-Log zeigen den Grund an, den der Urheber der Aktion angegeben hat.
+- Die Schaltflächen „**Rolle**“, „**Kanal**“ und „**Emoji**“ der Logs öffnen die Profile von [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) und [`/emojis info`](./features/utilities.mdx#emojis-info).
+- Neues Kästchen „**Nachrichten auf dem Server**“ in den [Meldungen](./features/reports.md): Der Thread der Meldung übernimmt die letzten Nachrichten des Kanals, einschließlich gelöschter Nachrichten.
+- **Premium** vorbehalten: das Format Kompakt, die Sprachkanal-Logs (einschließlich Stages), die Reaktions-Logs und die Logs der an einem Event interessierten Mitglieder, das Kopieren der Anhänge gelöschter Nachrichten, [24 Stunden gespeicherte Nachrichten](./features/logs.md#cache) statt 30 Minuten und bis zu 15 Log-Kanäle statt 3.
+- Die Server-Logs werden in [`/settings`](./features/logs.md#config) > **Moderation** > **Server-Logs** eingestellt, mit dem Format oben auf dem Bildschirm. Die Log-Kanäle von RaidProtect (Allgemein, Moderation, Captcha) wandern nach **Werkzeuge** > **RaidProtect-Logs**.
+- `/snipe` und der Snipe-Teil von `/modview` reichen jetzt so weit zurück wie die [gespeicherten Nachrichten](./features/logs.md#cache) (30 Minuten, 24 Stunden mit Premium), statt eine Stunde.
+- [ScamLens](./features/scam-images.md) räumt die Reste eines Spams mit Betrugsbildern besser auf.
+- Captcha: Im Fenster „**Schwierigkeit**“ lassen sich die von der Activity [angebotenen Aufgaben](./features/captcha.md#difficulty) wählen: „**Puzzle**“, „**Punkte verbinden**“ oder beide.
+- Captcha: Öffnet sich die Activity nicht, sendet ein erneuter Klick auf „**Verifizieren**“ den Link zur [Verifizierung im Browser](./features/captcha.md#fallback) noch einmal, ohne Code zum Abtippen.
+- `/modview` zeigt an, wenn ein Mitglied das Captcha erneut durchlaufen muss.
+- Der Rechtsklick **Sanktionieren** bei einem Bot bietet nur Bann, Softban, Kick und Timeout an.
+- Korrektur:
+  - Der Kick-Grund des Captchas nennt, ob die Frist abgelaufen oder die Versuche aufgebraucht sind.
+  - Ein Jail oder Mute wird nicht mehr zu früh aufgehoben, wenn beim Mitglied noch eine andere Sanktion derselben Art läuft.
+  - Eine temporäre Sanktion auf einem Server, den RaidProtect verlassen hat, bleibt nicht mehr ausstehend.
+  - Der Rechtsklick **Sanktionieren** auf RaidProtect selbst zeigt eine klare Meldung an.
+
+## 3.7.X Adventskalender im Dezember 2026, Teil 1 {#3-7-0}
+
+Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der Adventskalender von RaidProtect. Hier sind die Tage 1 bis 11, von Version 3.7.0 bis 3.7.12. Am Tag 12 ist es die [Logging Update](#3-8-0).
 
 - **Tag 11 (11/12), Captcha und Willkommen**:
   - Neuer Befehl [`/reverify`](./features/captcha.md#reverify) und Rechtsklick **Zum Captcha schicken** bei einem Mitglied: Es verliert seine Rollen, durchläuft das Captcha erneut und erhält sie nach der Verifizierung zurück. Auf allen Servern verfügbar.
@@ -87,24 +115,6 @@ Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der A
     - Der [HoneyPot](./features/honeypot.md) und [ScamLens](./features/scam-images.md) sanktionieren dieselbe Nachricht nicht mehr doppelt.
     - Die [Willkommensnachricht](./features/onboarding.md#welcome-buttons) funktioniert weiter, wenn eines ihrer Emojis gelöscht wurde.
     - Die Fehlermeldungen von `/joinlock` sind klarer.
-
-## 3.8.0 Logging Update <span className="badge-experiment">Experiment</span> {#3-8-0}
-
-:::info Experiment
-Die Logging Update befindet sich in der Experimentierphase und ist eine öffentliche Beta für [Premium](/de/premium)-Server. Ihr Inhalt kann sich noch ändern.
-:::
-
-- Neue [Server-Logs](./features/logs.md) in sechs Familien: Kanäle und Rollen, Server, Mitglieder, Nachrichten, Sprachkanäle, Emojis und Reaktionen. Jede Familie hat ihren Kanal, und jeder Typ kann deaktiviert oder [an einen anderen Ort gesendet](./features/logs.md#config) werden.
-- Jeder Log beginnt mit seinem Urheber („@modo hat den Kanal #allgemein erstellt.“) und zeigt bei einer Änderung den Zustand davor und danach, einschließlich Berechtigungen.
-- Neue Log-Typen: Webhooks, Integrationen, hinzugefügte oder entfernte Bots mit ihrer Rolle, angeheftete Nachrichten, entfernte inaktive Mitglieder, Boosts, Spitznamen, Emojis, Sticker, Soundboard-Sounds und Reaktionen.
-- Der Log einer gelöschten Nachricht nennt, wer sie gelöscht hat. Eine bearbeitete Nachricht zeigt den Zustand davor und danach, bei einer langen Nachricht nur mit den geänderten Zeilen.
-- Sprachkanal-Logs: Dauer der Sitzung beim Verlassen sowie Aktionen des Teams (stummschalten, Ton deaktivieren, verschieben, trennen) mit ihrem Urheber.
-- Drei [Log-Formate](./features/logs.md#format): Standard, Eingerahmt und Kompakt.
-- Neue Log-Typen: AutoMod-Regeln von Discord, geplante Events und interessierte Mitglieder, Stages und Wortmeldungen, Server-Avatare und neu angeordnete Rollen.
-- Logs aus dem Audit-Log zeigen den Grund an, den der Urheber der Aktion angegeben hat.
-- Die Schaltflächen „**Rolle**“, „**Kanal**“ und „**Emoji**“ der Logs öffnen die Profile von [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) und [`/emojis info`](./features/utilities.mdx#emojis-info).
-- Neues Kästchen „**Nachrichten auf dem Server**“ in den [Meldungen](./features/reports.md): Der Thread der Meldung übernimmt die letzten Nachrichten des Kanals, einschließlich gelöschter Nachrichten.
-- **Premium** vorbehalten: das Format Kompakt, die Sprachkanal-Logs (einschließlich Stages), die Reaktions-Logs und die Logs der an einem Event interessierten Mitglieder, das Kopieren der Anhänge gelöschter Nachrichten, [24 Stunden gespeicherte Nachrichten](./features/logs.md#cache) statt 30 Minuten und bis zu 15 Log-Kanäle statt 3.
 
 ## Identity Update <span className="badge-experiment">Experiment</span> {#identity-update}
 

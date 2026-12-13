@@ -50,7 +50,7 @@ function tabRows(tab: Tab, { s, flip }: Ctx): Component[] {
     case "moderation":
       return [
         line("iconSanctions", "Sanctions", s.sanctions ? enabled : disabled, configure("sanctions")),
-        line("iconLogs", "Logs", [`${t("logs.general", "Général")} ${CH("raidprotect-logs")}`, `${t("logs.moderation", "Modération")} ${CH("mod-logs")}`, `Captcha ${CH("raidprotect-logs")}`], configure("logs")),
+        line("iconLogs", t("logs.server", "Logs du serveur"), t("logs.serverValue", "0/5 familles reliées à un salon"), configure(), t("logs.serverHint", "Salons, rôles, serveur, invitations, membres, messages et vocal.")),
         line("iconReport", t("reports.name", "Signalements"), s.reports ? `${CH("signalements")} · ${RO("Modérateurs")}` : disabled, configure("reports")),
         line("iconSearch", t("transparency.name", "Transparence"), s.transparency ? enabled : disabled, configure("transparency"), t("transparency.hint", "Récapitulatifs périodiques et modlog public.")),
       ];
@@ -66,6 +66,7 @@ function tabRows(tab: Tab, { s, flip }: Ctx): Component[] {
           toggle(s.lockRenaming, "toggle:lockRenaming")
         ),
         line("iconRole", t("onduty.name", "Rôle en service"), RO("En service"), configure("onduty")),
+        line("iconLogs", t("logs.raidprotect", "Logs RaidProtect"), [`${t("logs.general", "Général")} ${CH("raidprotect-logs")}`, `${t("logs.moderation", "Modération")} ${CH("mod-logs")}`, `Captcha ${CH("raidprotect-logs")}`], configure("logs")),
         line(
           "iconTime",
           t("messagecache.name", "Mise en cache des messages"),

@@ -5022,6 +5022,10 @@
     "message": "解答时限：**30 秒**",
     "description": "Mockup /settings V2"
   },
+  "mockup.v2.captcha.diffPuzzles": {
+    "message": "可选挑战：**拼图、连接各点**",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
   "mockup.v2.captcha.testMode": {
     "message": "测试模式",
     "description": "Mockup /settings V2"
@@ -5737,6 +5741,10 @@
   "mockup.v2.logs.moderation": {
     "message": "管理",
     "description": "Mockup /settings V2"
+  },
+  "mockup.v2.logs.server": {
+    "message": "服务器日志",
+    "description": "/settings V2 mockup: Home tab"
   },
   "mockup.v2.transparency.name": {
     "message": "透明度",
@@ -8588,5 +8596,41 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 小时"
+  },
+  "mockup.v2.captcha.diffDocActivity": {
+    "message": "尝试次数以及用尽后的处理方式、留给解答拼图的时间（从第一道题起计算），以及可选挑战：每道新挑战都会从勾选的挑战中随机抽取。",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzles": {
+    "message": "可选挑战",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSlider": {
+    "message": "拼图",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSliderDesc": {
+    "message": "将拼块拖到其位置上",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDots": {
+    "message": "连接各点",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDotsDesc": {
+    "message": "按顺序连接带编号的点，全程不抬起手指",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.logs.serverValue": {
+    "message": "0/5 个类别已关联频道",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverHint": {
+    "message": "频道、角色、服务器、邀请、成员、消息和语音。",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.raidprotect": {
+    "message": "RaidProtect 日志",
+    "description": "/settings V2 mockup: Home tab"
   }
 }

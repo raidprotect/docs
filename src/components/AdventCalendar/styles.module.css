@@ -474,8 +474,8 @@
   flex: 1;
   display: grid;
   place-items: center;
-  aspect-ratio: 1;
-  max-width: 2.6rem;
+  min-width: 0;
+  height: 2.6rem;
   border-radius: 8px;
   font-family: var(--ifm-heading-font-family);
   font-weight: 800;
@@ -490,6 +490,17 @@
 .embedTileOn {
   background: var(--coral);
   color: #fff;
+}
+
+.embedTileLast {
+  flex: 2;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 500px) {
+  .embedStrip > :nth-child(-n + 4) {
+    display: none;
+  }
 }
 
 .embedBody {

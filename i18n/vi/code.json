@@ -5648,6 +5648,34 @@
     "message": "Chào mừng @Arthur đến với **Les Explorateurs**! 🎉",
     "description": "Mockup /settings V2"
   },
+  "mockup.v2.captcha.diffPuzzles": {
+    "message": "Thử thách được đề xuất: **Câu đố, Nối các điểm**",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.diffDocActivity": {
+    "message": "Số lượt thử và điều xảy ra khi hết lượt, thời gian để giải câu đố, tính từ thử thách đầu tiên, và các thử thách được đề xuất: mỗi thử thách mới được chọn ngẫu nhiên trong số những thử thách đã chọn.",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzles": {
+    "message": "Thử thách được đề xuất",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSlider": {
+    "message": "Câu đố",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSliderDesc": {
+    "message": "Kéo mảnh ghép vào đúng vị trí",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDots": {
+    "message": "Nối các điểm",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDotsDesc": {
+    "message": "Nối các điểm được đánh số theo thứ tự, không nhấc ngón tay",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
   "mockup.v2.captcha.diffTitle": {
     "message": "Độ khó của Captcha",
     "description": "Mockup /settings V2"
@@ -6223,6 +6251,22 @@
   "mockup.v2.logs.moderation": {
     "message": "Kiểm duyệt",
     "description": "Mockup /settings V2"
+  },
+  "mockup.v2.logs.server": {
+    "message": "Nhật ký máy chủ",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverValue": {
+    "message": "0/5 nhóm đã nối với một kênh",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverHint": {
+    "message": "Kênh, vai trò, máy chủ, lời mời, thành viên, tin nhắn và thoại.",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.raidprotect": {
+    "message": "Nhật ký RaidProtect",
+    "description": "/settings V2 mockup: Home tab"
   },
   "mockup.v2.transparency.name": {
     "message": "Minh bạch",

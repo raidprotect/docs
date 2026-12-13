@@ -212,7 +212,7 @@ import Icon from "@site/src/components/Icon";
 
 ## 🕵️ 找回已刪除的訊息 {#snipe}
 
-`/snipe` 指令會逐頁顯示頻道中**最近一小時內被刪除的訊息**，由最新到最舊。搭配 [Logging Update](./logs.md)，`/snipe` 與 `/modview` 的 snipe 部分會顯示紀錄時間窗內的訊息：免費版 **30 分鐘**、[Premium](/zh-TW/premium) 版 **24 小時**，而非一小時。
+`/snipe` 指令會逐頁顯示頻道中**被刪除的訊息**，由最新到最舊。它能回溯的範圍與[記憶體中的訊息](./logs.md#cache)相同：免費版 **30 分鐘**，[Premium](/zh-TW/premium) 版 **24 小時**。`/modview` 的 snipe 部分採用相同的時間窗。
 
 使用指令：```/snipe [user] [--channel=#channel]```
 
@@ -223,7 +223,7 @@ import Icon from "@site/src/components/Icon";
 在回覆中，您可以**處罰某則訊息的作者**。此回覆僅您自己看得到。
 
 :::warning
-`/snipe` 只看得到 RaidProtect 在記憶體中保留一小時的訊息。只有在啟用「**訊息快取**」（`/settings`、「**工具**」分頁，預設為停用），或 [Antispam](./anti-spam.mdx) 或[檢舉](./reports.md)處於啟用狀態（這會自動啟用它）時，才會保留這些訊息：此時使用 `/snipe` 會將該設定記錄下來，即使之後關閉 Antispam 與檢舉，它仍會保持啟用。否則，指令會說明訊息快取已停用，並向管理員（或在套用整合權限時，向獲准使用 `/settings` 的成員）提議啟用它。
+`/snipe` 只看得到 RaidProtect 在記憶體中保留的訊息，時間為 30 分鐘（[Premium](/zh-TW/premium) 為 24 小時）。只有在啟用「**訊息快取**」（`/settings`、「**工具**」分頁，預設為停用），或 [Antispam](./anti-spam.mdx) 或[檢舉](./reports.md)處於啟用狀態（這會自動啟用它）時，才會保留這些訊息：此時使用 `/snipe` 會將該設定記錄下來，即使之後關閉 Antispam 與檢舉，它仍會保持啟用。否則，指令會說明訊息快取已停用，並向管理員（或在套用整合權限時，向獲准使用 `/settings` 的成員）提議啟用它。
 :::
 
 啟用訊息快取：
@@ -233,7 +233,7 @@ import Icon from "@site/src/components/Icon";
 3. 點擊「**訊息快取**」旁的「**啟用**」。
 
 :::info
-這些訊息會在記憶體中保留一小時，且絕不會寫入資料庫。`/privacy` 指令會顯示 RaidProtect 在您伺服器上保留的資料。
+這些訊息會在記憶體中保留 30 分鐘（[Premium](/zh-TW/premium) 為 24 小時），且絕不會寫入資料庫。`/privacy` 指令會顯示 RaidProtect 在您伺服器上保留的資料。
 :::
 
 ## 🟢 在勤角色 {#onduty}
@@ -262,13 +262,13 @@ import Icon from "@site/src/components/Icon";
 預設情況下，管理紀錄會發送到 RaidProtect 的一般紀錄頻道。您可以設定專用的紀錄頻道，將管理動作與其他紀錄分開。
 
 1. 使用 [`/settings` 指令](../setup.md#settings)。
-2. 開啟「**管理**」分頁。
-3. 點擊「**紀錄**」旁的「**設定**」。
+2. 開啟「**工具**」分頁。
+3. 點擊「**RaidProtect 紀錄**」旁的「**設定**」。
 4. 在「**管理**」選單中，選擇要發送管理紀錄的頻道，或使用「**幫我建立一個**」按鈕。
 
 <Settings start="logs" />
 
-「**紀錄**」畫面整合了三個頻道：「**一般**」、「**管理**」和「**驗證碼**」。「**管理**」或「**驗證碼**」頻道若留空，其紀錄會轉送到一般頻道。「**被動管理紀錄**」開關決定 RaidProtect 是否也記錄不經過機器人所執行的動作。頻道、身分組、成員、訊息與語音則有各自的[伺服器紀錄](./logs.md)。
+「**RaidProtect 紀錄**」畫面整合了三個頻道：「**一般**」、「**管理**」和「**驗證碼**」。「**管理**」或「**驗證碼**」頻道若留空，其紀錄會轉送到一般頻道。「**被動管理紀錄**」開關決定 RaidProtect 是否也記錄不經過機器人所執行的動作。頻道、身分組、成員、訊息與語音則有各自的[伺服器紀錄](./logs.md)，在「**管理**」分頁中設定。
 
 從 `/settings` 修改的每個設定，也會在「**一般**」紀錄頻道留下記錄：「@管理員 修改了 **模組 › 選項**：修改前 → 修改後。」涵蓋的設定包括驗證碼、Antispam、Anti-raid、ScamLens 與圖片清單、其他伺服器、HoneyPot、預防性慢速模式、最短註冊時長、處罰、重複帳號、透明度摘要、時區與訊息快取等。由 RaidProtect 自動停用的設定會標註「自動」。若值沒有改變，則不會寫入任何內容。
 
@@ -276,7 +276,7 @@ import Icon from "@site/src/components/Icon";
 
 ### 為什麼 /snipe 找不到任何訊息？
 
-只有在 `/settings` 的「**工具**」分頁中啟用了訊息快取，或 Antispam 或檢舉處於啟用狀態時，RaidProtect 才會在記憶體中保留訊息。且只能取得最近一小時內的訊息。
+只有在 `/settings` 的「**工具**」分頁中啟用了訊息快取，或 Antispam 或檢舉處於啟用狀態時，RaidProtect 才會在記憶體中保留訊息。且只能取得最近 30 分鐘內的訊息，搭配 [Premium](/zh-TW/premium) 則為 24 小時。
 
 ### 使用 /onduty 需要什麼權限？
 

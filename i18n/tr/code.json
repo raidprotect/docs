@@ -5508,6 +5508,34 @@
     "message": "Çözüm süresi: **30 saniye**",
     "description": "Mockup /settings V2"
   },
+  "mockup.v2.captcha.diffPuzzles": {
+    "message": "Sunulan sınavlar: **Bulmaca, Noktaları birleştir**",
+    "description": "/settings V2 mockup: Arrivals"
+  },
+  "mockup.v2.captcha.diffDocActivity": {
+    "message": "Deneme sayısı ve haklar tükenince olacaklar, bulmacayı çözmek için tanınan süre (ilk sınavdan itibaren) ve sunulan sınavlar: her yeni sınav, işaretlenenler arasından rastgele seçilir.",
+    "description": "/settings V2 mockup: Arrivals"
+  },
+  "mockup.v2.captcha.puzzles": {
+    "message": "Sunulan sınavlar",
+    "description": "/settings V2 mockup: Arrivals"
+  },
+  "mockup.v2.captcha.puzzleSlider": {
+    "message": "Bulmaca",
+    "description": "/settings V2 mockup: Arrivals"
+  },
+  "mockup.v2.captcha.puzzleSliderDesc": {
+    "message": "Parçayı yerine kadar kaydırın",
+    "description": "/settings V2 mockup: Arrivals"
+  },
+  "mockup.v2.captcha.puzzleDots": {
+    "message": "Noktaları birleştir",
+    "description": "/settings V2 mockup: Arrivals"
+  },
+  "mockup.v2.captcha.puzzleDotsDesc": {
+    "message": "Numaralı noktaları, parmağınızı kaldırmadan sırayla birleştirin",
+    "description": "/settings V2 mockup: Arrivals"
+  },
   "mockup.v2.captcha.testMode": {
     "message": "Test modu",
     "description": "Mockup /settings V2"
@@ -6223,6 +6251,22 @@
   "mockup.v2.logs.moderation": {
     "message": "Moderasyon",
     "description": "Mockup /settings V2"
+  },
+  "mockup.v2.logs.server": {
+    "message": "Sunucu logları",
+    "description": "/settings V2 mockup: Home"
+  },
+  "mockup.v2.logs.serverValue": {
+    "message": "0/5 aile bir kanala bağlı",
+    "description": "/settings V2 mockup: Home"
+  },
+  "mockup.v2.logs.serverHint": {
+    "message": "Kanallar, roller, sunucu, davetler, üyeler, mesajlar ve ses.",
+    "description": "/settings V2 mockup: Home"
+  },
+  "mockup.v2.logs.raidprotect": {
+    "message": "RaidProtect logları",
+    "description": "/settings V2 mockup: Home"
   },
   "mockup.v2.transparency.name": {
     "message": "Şeffaflık",

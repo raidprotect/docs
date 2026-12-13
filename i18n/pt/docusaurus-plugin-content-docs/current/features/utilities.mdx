@@ -153,13 +153,13 @@ O comando `/privacy` exibe o que o RaidProtect salva sobre o seu servidor. Ele �
 Use o comando: ```/privacy```
 
 - **Sempre**: a configuração escolhida em `/settings` (salva enquanto o RaidProtect estiver no servidor) e as sanções (membro, moderador, motivo e datas) para o histórico de moderação.
-- **Conforme seus ajustes**: as mensagens (uma hora por canal, em memória, nunca gravadas no banco) se o anti-spam, as denúncias ou o [cache de mensagens](#message-cache) estiverem ativos; as denúncias (autor, motivo e cópia da mensagem denunciada) se estiverem ativadas.
+- **Conforme seus ajustes**: as mensagens (30 minutos, 24 horas no Premium, em memória, nunca gravadas no banco) se o anti-spam, as denúncias ou o [cache de mensagens](#message-cache) estiverem ativos; as denúncias (autor, motivo e cópia da mensagem denunciada) se estiverem ativadas.
 
 A resposta remete à nossa política de privacidade, que detalha os prazos, o compartilhamento e seus direitos.
 
 ## 🗂️ Cache de mensagens {#message-cache}
 
-O cache salva **uma hora de mensagens por canal em memória**, nunca gravadas no banco. Ele alimenta o comando [`/snipe`](./moderation.mdx#snipe) e a parte snipe do `/modview`. Sem ele, esses comandos não encontram nenhuma mensagem excluída. Com a [Logging Update](./logs.md#cache), a janela é de **30 minutos** na versão gratuita e de **24 horas** no [Premium](/pt/premium), em vez de uma hora.
+O cache salva **as mensagens recentes em memória**, nunca gravadas no banco: **30 minutos** na versão gratuita, **24 horas** no [Premium](/pt/premium). Ele alimenta o comando [`/snipe`](./moderation.mdx#snipe) e a parte snipe do `/modview`. Sem ele, esses comandos não encontram nenhuma mensagem excluída.
 
 1. Use o [comando `/settings`](../setup.md#settings).
 2. Abra a aba “**Utilitários**”.
@@ -323,7 +323,7 @@ A resposta é efêmera: só você a vê. Qualquer pessoa pode usar o comando, ma
 - **Usado pelo RaidProtect**: as configurações que usam o cargo (captcha, cargos automáticos, cargos dos bots, jail, mute, Cargo de Tag, cargo em serviço, cargo de confiança das denúncias, cargos ignorados…), com um link para cada uma, no máximo 10 linhas.
 
 :::info
-O comando `roleinfo` é [utilizável por prefixo](../guides/prefix.md) (alias `ri`), apenas em um servidor. Com a [Logging Update](./logs.md), os logs ligados a um cargo têm um botão “**Cargo**” que abre essa ficha.
+O comando `roleinfo` é [utilizável por prefixo](../guides/prefix.md) (alias `ri`), apenas em um servidor. Os [logs](./logs.md#families) ligados a um cargo têm um botão “**Cargo**” que abre essa ficha.
 :::
 
 ## 📺 Informações de um canal {#channel-info}
@@ -343,7 +343,7 @@ A ficha exibe:
 - **Usado pelo RaidProtect**: as configurações que usam o canal (captcha, logs, boas-vindas, denúncias, HoneyPot, DISCON…), e um [`/lock`](./channel-lock.md#lock) ou um [`/slowmode`](./moderation.mdx#slowmode) em andamento.
 
 :::info
-Um canal que você não pode ver, um canal de outro servidor e um canal excluído recebem a mesma resposta: o RaidProtect não revela que um canal privado existe. Os tópicos privados são reservados aos moderadores. Com a [Logging Update](./logs.md), os logs ligados a um canal ou a um tópico têm um botão “**Canal**” que abre essa ficha.
+Um canal que você não pode ver, um canal de outro servidor e um canal excluído recebem a mesma resposta: o RaidProtect não revela que um canal privado existe. Os tópicos privados são reservados aos moderadores. Os [logs](./logs.md#families) ligados a um canal ou a um tópico têm um botão “**Canal**” que abre essa ficha.
 :::
 
 ## 😀 Emojis do servidor {#emojis}
@@ -378,7 +378,7 @@ O Discord permite reservar um emoji personalizado a certos cargos, mas sem a int
 Com “**Todos, exceto estes cargos**”, o RaidProtect dá o acesso a todos os outros cargos do servidor: um membro que também tenha outro cargo mantém o acesso, e um membro sem nenhum cargo o perde. Sem cargo escolhido, todos podem usar o emoji.
 
 :::info
-Você precisa da permissão **Gerenciar expressões**, e o RaidProtect também. Os emojis gerenciados por uma integração (Twitch, por exemplo) não podem ser reservados: o Discord não permite. Com a [Logging Update](./logs.md), os logs ligados a um emoji têm um botão “**Emoji**” que abre a ficha dele.
+Você precisa da permissão **Gerenciar expressões**, e o RaidProtect também. Os emojis gerenciados por uma integração (Twitch, por exemplo) não podem ser reservados: o Discord não permite. Os [logs](./logs.md#families) ligados a um emoji têm um botão “**Emoji**” que abre a ficha dele.
 :::
 
 ## ⚖️ Sanções do Discord {#discord-sanctions}
@@ -432,7 +432,7 @@ O comando permite consultar os relatórios emitidos entre 22 de agosto de 2024 e
 
 ### Por que o `/snipe` não encontra nenhuma mensagem?
 
-O `/snipe` lê as mensagens salvas em memória por uma hora. Ative o [cache de mensagens](#message-cache) na aba Utilitários de `/settings`, ou ative o anti-spam ou as denúncias, que o ativam automaticamente.
+O `/snipe` lê as mensagens salvas em memória por 30 minutos (24 horas no [Premium](/pt/premium)). Ative o [cache de mensagens](#message-cache) na aba Utilitários de `/settings`, ou ative o anti-spam ou as denúncias, que o ativam automaticamente.
 
 ### Como verificar um convite do Discord antes de entrar em um servidor?
 
@@ -440,7 +440,7 @@ Use `/inviteinfo` com o código ou o link do convite: exibimos o servidor, seu c
 
 ### O que o RaidProtect salva sobre o meu servidor?
 
-O comando `/privacy` detalha isso: a configuração e as sanções de forma permanente e, conforme suas configurações, uma hora de mensagens em memória e as denúncias.
+O comando `/privacy` detalha isso: a configuração e as sanções de forma permanente e, conforme suas configurações, as mensagens em memória (30 minutos, 24 horas no Premium) e as denúncias.
 
 ### Quem pode usar `/prune`?
 

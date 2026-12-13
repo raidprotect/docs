@@ -31,7 +31,7 @@ Pour vous avertir des actions qu'il prend, RaidProtect a besoin d'un salon de lo
 
 - **Vérifiez que le bot est correctement initialisé.** Cela est normalement fait automatiquement, mais vous pouvez forcer cette initialisation avec la [commande `/setup`](../setup.md#install). Le salon de logs devrait se créer automatiquement.
 
-- **Définissez manuellement un salon.** Si rien ne fonctionne, pas de panique, vous pouvez choisir vous-même le salon des logs ! Faites la [commande `/settings`](../setup.md#settings), ouvrez l'onglet “**Modération**” puis cliquez sur “**Configurer**” à côté de “**Logs**”. Vous pouvez y choisir un salon général, et si vous le souhaitez un salon dédié à la modération et un autre au captcha : laissés vides, ces deux-là retombent sur le salon général.
+- **Définissez manuellement un salon.** Si rien ne fonctionne, pas de panique, vous pouvez choisir vous-même le salon des logs ! Faites la [commande `/settings`](../setup.md#settings), ouvrez l'onglet “**Utilitaires**” puis cliquez sur “**Configurer**” à côté de “**Logs RaidProtect**”. Vous pouvez y choisir un salon général, et si vous le souhaitez un salon dédié à la modération et un autre au captcha : laissés vides, ces deux-là retombent sur le salon général.
 
 ## Un utilisateur a spammé, mais le bot ne l'a pas sanctionné {#anti-spam}
 
@@ -63,7 +63,7 @@ Ce problème est relativement courant, mais dépend de **la configuration de vot
 
 ## La commande /snipe ne trouve aucun message {#snipe}
 
-La [commande `/snipe`](../features/moderation.mdx#snipe) lit les messages que RaidProtect garde une heure en mémoire. Sans anti-spam ni signalements actifs, cette mise en cache est coupée par défaut : activez “**Mise en cache des messages**” dans l'onglet “**Utilitaires**” de [`/settings`](../setup.md#settings). Seuls les messages supprimés après son activation peuvent être retrouvés.
+La [commande `/snipe`](../features/moderation.mdx#snipe) lit les messages que RaidProtect garde en mémoire, pendant 30 minutes (24 heures en [Premium](/premium)). Sans anti-spam ni signalements actifs, cette mise en cache est coupée par défaut : activez “**Mise en cache des messages**” dans l'onglet “**Utilitaires**” de [`/settings`](../setup.md#settings). Seuls les messages supprimés après son activation peuvent être retrouvés.
 
 ## Les utilisateurs peuvent toujours parler lorsque je verrouille un salon {#lock}
 

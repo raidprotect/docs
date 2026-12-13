@@ -5101,6 +5101,34 @@
     "message": "Il numero di tentativi e cosa succede una volta esauriti, il tempo limite dall'arrivo prima dell'espulsione e il tempo concesso per risolvere il puzzle, conteggiato dalla prima prova.",
     "description": "Mockup /settings V2"
   },
+  "mockup.v2.captcha.diffPuzzles": {
+    "message": "Prove proposte: **Puzzle, Collegare i punti**",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.diffDocActivity": {
+    "message": "Il numero di tentativi e cosa succede una volta esauriti, il tempo concesso per risolvere il puzzle, conteggiato dalla prima prova, e le prove proposte: ogni nuova prova viene scelta a caso tra quelle selezionate.",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzles": {
+    "message": "Prove proposte",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSlider": {
+    "message": "Puzzle",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSliderDesc": {
+    "message": "Trascinare il pezzo al suo posto",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDots": {
+    "message": "Collegare i punti",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDotsDesc": {
+    "message": "Collegare i punti numerati in ordine, senza sollevare il dito",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
   "mockup.v2.captcha.tries": {
     "message": "Tentativi",
     "description": "Mockup /settings V2"
@@ -5668,6 +5696,22 @@
   "mockup.v2.logs.moderation": {
     "message": "Moderazione",
     "description": "Mockup /settings V2"
+  },
+  "mockup.v2.logs.server": {
+    "message": "Log del server",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverValue": {
+    "message": "0/5 famiglie collegate a un canale",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverHint": {
+    "message": "Canali, ruoli, server, inviti, membri, messaggi e vocale.",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.raidprotect": {
+    "message": "Log RaidProtect",
+    "description": "/settings V2 mockup: Home tab"
   },
   "mockup.v2.transparency.name": {
     "message": "Trasparenza",

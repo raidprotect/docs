@@ -40,7 +40,7 @@ Tin nhắn “**Hệ thống xác minh**” được giữ nguyên cho mọi ng�
 
 Nút “**Xác minh**” mở **Activity RaidProtect**: thành viên giải một câu đố nhỏ ngay trong Discord, trên máy tính cũng như trên điện thoại, mang màu sắc của máy chủ bạn và kèm các liên kết kênh từ [Quy trình chào đón](../guides/onboarding.md) của bạn. Trên một máy chủ [Premium](/vi/premium) có biểu tượng, biểu tượng đó hiển thị thay cho logo RaidProtect. Sau khi xác minh, họ khám phá ở đó [thẻ chào mừng](./onboarding.md#welcome-message) của mình.
 
-Activity chọn ngẫu nhiên một trong hai thử thách của nó:
+Activity chọn ngẫu nhiên một trong hai thử thách của nó, trong số những thử thách được chọn ở mục [Độ khó](#difficulty):
 
 - **Kéo mảnh ghép:** thành viên kéo logo (hoặc biểu tượng máy chủ của bạn) vào đúng vị trí của nó.
 - **Nối các điểm:** thành viên vẽ một đường nối các điểm theo thứ tự (ví dụ từ 1 đến 4), không nhấc ngón tay.
@@ -62,9 +62,7 @@ Trong một đợt raid, hoặc với một thành viên vừa thất bại, Act
 
 ### Nếu Activity không mở được {#fallback}
 
-Trên một số thiết bị, Activity không khởi chạy được. Khi đó, sau vài giây, thành viên nhận được một nút “**Xác minh trong trình duyệt**”: cùng bước xác minh đó mở trong trình duyệt của họ, nơi họ đăng nhập bằng Discord. Liên kết đi qua proxy của Discord, nên RaidProtect cũng không thấy địa chỉ IP của họ ở đó.
-
-Phương án cuối cùng, nếu trang này cũng không mở được, một lần nhấp nữa vào “**Xác minh**” sẽ đề xuất “**Nhập mã**”: thành viên nhập mã của một hình ảnh trên [bàn phím trong Discord](#keypad), và một mã đúng khi đó được chuyển cho đội ngũ của bạn xem xét trước khi thành viên được vào.
+Trên một số thiết bị, Activity không khởi chạy được. Khi đó, sau vài giây, thành viên nhận được một nút “**Xác minh trong trình duyệt**”: cùng bước xác minh đó mở trong trình duyệt của họ, nơi họ đăng nhập bằng Discord. Liên kết đi qua proxy của Discord, nên RaidProtect cũng không thấy địa chỉ IP của họ ở đó. Nếu trang này cũng không mở được, một lần nhấp nữa vào “**Xác minh**” sẽ gửi lại cùng liên kết đó.
 
 ### Bàn phím trong Discord {#keypad}
 
@@ -166,7 +164,7 @@ Kích hoạt **Thông minh** đánh giá hồ sơ của từng người vào. M�
 
 ### Độ khó {#difficulty}
 
-Dòng “**Độ khó**” tóm tắt ba thiết lập. Nhấp vào “**Chỉnh sửa**” bên cạnh để thay đổi chúng trong một cửa sổ.
+Dòng “**Độ khó**” tóm tắt các thiết lập này. Nhấp vào “**Chỉnh sửa**” bên cạnh để thay đổi chúng trong một cửa sổ.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -174,7 +172,8 @@ Dòng “**Độ khó**” tóm tắt ba thiết lập. Nhấp vào “**Chỉnh
 |---|---|---|
 | “**Lần thử**” | từ 1 đến 10 lần thử | 3 lần thử |
 | “**Hết lượt thử**” | “**Hết lượt thử: Đuổi**”, “**Hết lượt thử: Jail**” hoặc “**Hết lượt thử: Chặn 10 phút**” | Đuổi |
-| “**Thời gian giải**” | Tắt, 15, 30 hoặc 45 giây, 1, 2, 3 hoặc 5 phút: thời gian để giải câu đố, tính từ thử thách đầu tiên. Một mã được nhập ở phương án cuối cùng được giữ tối thiểu 2 phút | 30 giây |
+| “**Thời gian giải**” | Tắt, 15, 30 hoặc 45 giây, 1, 2, 3 hoặc 5 phút: thời gian để giải câu đố, tính từ thử thách đầu tiên | 30 giây |
+| “**Thử thách được đề xuất**” | “**Câu đố**” (kéo mảnh ghép vào đúng vị trí) và “**Nối các điểm**”, chọn ít nhất một: mỗi thử thách mới được chọn ngẫu nhiên trong số những thử thách đã chọn. Chỉ với Activity | Cả hai |
 
 :::info
 Lựa chọn “**Hết lượt thử: Jail**” đưa thành viên vào [jail](./sanctions.mdx#jail) thay vì đuổi họ. Muốn vậy cần có một Vai trò Jail được cấu hình trong thẻ “**Kiểm duyệt**” > “**Hình phạt**”. Lựa chọn “**Hết lượt thử: Chặn 10 phút**” giữ thành viên ở lại máy chủ: họ chờ 10 phút rồi làm lại với số lần thử mới.
@@ -224,7 +223,7 @@ Một thành viên từ chối sẽ chịu hành động thất bại của bạ
 
 ### Nhật ký {#logs}
 
-Nếu máy chủ của bạn đông người, các nhật ký liên quan đến captcha có thể làm rối kênh nhật ký chính của bạn. Nút “**Chỉnh sửa**” của dòng “**Nhật ký**” gửi chúng sang một kênh khác. Bạn cũng thấy thiết lập này trong thẻ “**Kiểm duyệt**” > “**Nhật ký**”, ở dòng “**Captcha**”.
+Nếu máy chủ của bạn đông người, các nhật ký liên quan đến captcha có thể làm rối kênh nhật ký chính của bạn. Nút “**Chỉnh sửa**” của dòng “**Nhật ký**” gửi chúng sang một kênh khác. Bạn cũng thấy thiết lập này trong thẻ “**Tiện ích**” > “**Nhật ký RaidProtect**”, ở dòng “**Captcha**”.
 
 ### Cảnh báo của màn hình Captcha {#alerts}
 
@@ -290,7 +289,7 @@ Captcha hoạt động cùng các biện pháp bảo vệ khác dành cho ngư�
 
 ### Có bao lâu để giải captcha?
 
-Thành viên có mặc định 3 lượt thử (1 đến 10) và 30 giây để giải câu đố (có thể tắt, tối đa 5 phút), tính từ thử thách đầu tiên. Mặc định không áp dụng thời gian chờ đuổi nào, nhưng bạn có thể đặt một khoảng lên đến 30 phút.
+Thành viên có mặc định 3 lượt thử (1 đến 10) và 30 giây để giải câu đố (có thể tắt, tối đa 5 phút), tính từ thử thách đầu tiên. Mặc định không áp dụng thời gian chờ đuổi nào, nhưng bạn có thể đặt một khoảng lên đến 1 giờ (24 giờ với [Premium](/vi/premium)).
 
 ### Điều gì xảy ra nếu một thành viên thất bại ở captcha?
 

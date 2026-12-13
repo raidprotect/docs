@@ -5022,6 +5022,10 @@
     "message": "解答時限：**30 秒**",
     "description": "Mockup /settings V2"
   },
+  "mockup.v2.captcha.diffPuzzles": {
+    "message": "提供的挑戰：**拼圖、連接圓點**",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
   "mockup.v2.captcha.testMode": {
     "message": "測試模式",
     "description": "Mockup /settings V2"
@@ -5169,6 +5173,30 @@
   "mockup.v2.captcha.diffDoc": {
     "message": "嘗試次數與用盡後的處置、從加入起算的踢出時限，以及解開謎題的時間（從第一個挑戰起算）。",
     "description": "Mockup /settings V2"
+  },
+  "mockup.v2.captcha.diffDocActivity": {
+    "message": "嘗試次數與用盡後的處置、解開謎題的時間（從第一個挑戰起算），以及提供的挑戰：每個新挑戰都會從已勾選的項目中隨機抽取。",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzles": {
+    "message": "提供的挑戰",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSlider": {
+    "message": "拼圖",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSliderDesc": {
+    "message": "將拼圖片拖曳到它的位置",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDots": {
+    "message": "連接圓點",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDotsDesc": {
+    "message": "依序連接有編號的圓點，過程中不要放開手指",
+    "description": "/settings V2 mockup: Arrivals tab"
   },
   "mockup.v2.captcha.tries": {
     "message": "嘗試次數",
@@ -5821,6 +5849,22 @@
   "mockup.v2.logs.moderation": {
     "message": "管理",
     "description": "Mockup /settings V2"
+  },
+  "mockup.v2.logs.server": {
+    "message": "伺服器紀錄",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverValue": {
+    "message": "0/5 個類別已連結頻道",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverHint": {
+    "message": "頻道、身分組、伺服器、邀請、成員、訊息與語音。",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.raidprotect": {
+    "message": "RaidProtect 紀錄",
+    "description": "/settings V2 mockup: Home tab"
   },
   "mockup.v2.transparency.name": {
     "message": "透明度",
