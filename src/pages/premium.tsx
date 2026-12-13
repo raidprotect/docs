@@ -255,7 +255,7 @@ function FounderPass({ taken }: { taken?: number }): React.ReactNode {
                     </div>
                     <div className={styles.passName}>Founder</div>
                     <div className={styles.passPrice}>
-                        <s>{translate({ id: 'premium.tier.founder.priceStrike', message: '4,99 $' })}</s>
+                        <s>{translate({ id: 'premium.tier.founder.priceStrike', message: '5,99 $' })}</s>
                         <strong>{translate({ id: 'premium.tier.founder.price', message: '2,99 $' })}</strong>
                         <span>{translate({ id: 'premium.tier.founder.priceUnit', message: '/ mois HT' })}</span>
                     </div>
@@ -752,7 +752,7 @@ export default function PremiumPage(): React.ReactNode {
             name: translate({ id: 'premium.tier.founder.name', message: 'Founder' }),
             tagline: translate({ id: 'premium.tier.founder.tagline', message: 'Offre de lancement réservée aux premiers abonnés.' }),
             price: translate({ id: 'premium.tier.founder.price', message: '2,99 $' }),
-            priceStrike: translate({ id: 'premium.tier.founder.priceStrike', message: '4,99 $' }),
+            priceStrike: translate({ id: 'premium.tier.founder.priceStrike', message: '5,99 $' }),
             priceUnit: translate({ id: 'premium.tier.founder.priceUnit', message: '/ mois HT' }),
             cta: { label: translate({ id: 'premium.tier.founder.cta', message: 'S\'abonner via Discord' }), href: 'https://raidprotect.bot/founder', primary: true },
             highlight: true,
