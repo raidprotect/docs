@@ -265,7 +265,7 @@
     "message": "$5.99"
   },
   "premium.tier.founder.priceUnit": {
-    "message": "/ 月"
+    "message": "/ 月（未稅）"
   },
   "premium.tier.founder.cta": {
     "message": "透過 Discord 訂閱"
@@ -462,7 +462,7 @@
     "message": "讓 RaidProtect 換上您伺服器的色彩、突破各模組的上限，並搶先體驗新功能。"
   },
   "premium.hero.cta.subscribe": {
-    "message": "以每月 $2.99 訂閱"
+    "message": "以每月 $2.99（未稅）訂閱"
   },
   "premium.hero.cta.compare": {
     "message": "比較方案"
@@ -601,7 +601,7 @@
     "message": "準備好升級到 Premium 了嗎？"
   },
   "premium.finalCta.subtitle": {
-    "message": "Founder 方案限時提供：首批訂閱者可終身享有每月 $2.99 的價格。一旦結束，這個價格就不會再出現。"
+    "message": "Founder 方案限時提供：首批訂閱者可終身享有每月 $2.99（未稅）的價格。一旦結束，這個價格就不會再出現。"
   },
   "premium.finalCta.cta": {
     "message": "立即啟用 Premium"
@@ -4229,7 +4229,7 @@
     "description": "Founder offer card name (plan name)"
   },
   "landing.features.further.founder.price": {
-    "message": "每月 2.99 美元",
+    "message": "每月 2.99 美元（未稅）",
     "description": "Founder offer card price"
   },
   "landing.features.further.founder.desc": {

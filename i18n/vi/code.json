@@ -956,7 +956,7 @@
     "message": "Gói ra mắt dành cho những người đăng ký đầu tiên."
   },
   "premium.tier.founder.priceUnit": {
-    "message": "/ tháng"
+    "message": "/ tháng chưa gồm thuế"
   },
   "premium.tier.founder.cta": {
     "message": "Đăng ký qua Discord"
@@ -1111,7 +1111,7 @@
     "message": "Tùy chỉnh RaidProtect theo màu sắc máy chủ của bạn, nâng giới hạn của các mô-đun và nhận trước các tính năng mới."
   },
   "premium.hero.cta.subscribe": {
-    "message": "Đăng ký với giá 2,99 $/tháng"
+    "message": "Đăng ký với giá 2,99 $/tháng chưa gồm thuế"
   },
   "premium.hero.cta.compare": {
     "message": "So sánh các gói"
@@ -1153,7 +1153,7 @@
     "message": "Sẵn sàng nâng cấp lên Premium?"
   },
   "premium.finalCta.subtitle": {
-    "message": "Gói Founder có thời hạn: 2,99 $/tháng trọn đời cho những người đăng ký đầu tiên. Khi đã đóng, mức giá này sẽ không quay lại."
+    "message": "Gói Founder có thời hạn: 2,99 $/tháng chưa gồm thuế trọn đời cho những người đăng ký đầu tiên. Khi đã đóng, mức giá này sẽ không quay lại."
   },
   "premium.finalCta.cta": {
     "message": "Kích hoạt Premium ngay"
@@ -2274,7 +2274,7 @@
     "description": "Founder offer card name (plan name)"
   },
   "landing.features.further.founder.price": {
-    "message": "2,99 $/tháng",
+    "message": "2,99 $/tháng chưa gồm thuế",
     "description": "Founder offer card price"
   },
   "landing.features.further.founder.desc": {
