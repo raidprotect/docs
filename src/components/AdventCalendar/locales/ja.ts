@@ -122,6 +122,15 @@ const locale: AdventLocale = {
         "メンバーがすぐ退出すると[歓迎メッセージ](/docs/features/onboarding#welcome-mention)が削除されます。",
       ],
     },
+    12: {
+      emoji: '1398382626099695627',
+      title: "Logging Update",
+      items: [
+        "新しい[サーバーログ](/docs/features/logs)がすべてのサーバーで使えます。5つのカテゴリを、それぞれ専用のチャンネルに。",
+        "各ログは[誰が行ったか](/docs/features/logs#families)を示し、変更の前と後を表示します。",
+        "**Premium**：ボイスログ、コンパクト形式、24時間の[メッセージのキャッシュ](/docs/features/logs#cache)。",
+      ],
+    },
   },
 };
 

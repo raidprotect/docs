@@ -122,6 +122,15 @@ const locale: AdventLocale = {
         "Die [Willkommensnachricht](/docs/features/onboarding#welcome-mention) wird gelöscht, wenn das Mitglied schnell wieder geht.",
       ],
     },
+    12: {
+      emoji: '1398382626099695627',
+      title: "Logging Update",
+      items: [
+        "Die neuen [Server-Logs](/docs/features/logs) kommen auf alle Server: fünf Familien, jede in ihrem eigenen Kanal.",
+        "Jeder Log zeigt, [wer gehandelt hat](/docs/features/logs#families), und das Vorher und Nachher einer Änderung.",
+        "**Premium**: Sprach-Logs, das Format Kompakt und 24 Stunden [zwischengespeicherte Nachrichten](/docs/features/logs#cache).",
+      ],
+    },
   },
 };
 
