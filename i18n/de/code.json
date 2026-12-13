@@ -956,7 +956,7 @@
     "message": "Einführungsangebot, reserviert für die ersten Abonnenten."
   },
   "premium.tier.founder.priceUnit": {
-    "message": "/ Monat"
+    "message": "/ Monat zzgl. MwSt."
   },
   "premium.tier.founder.cta": {
     "message": "Über Discord abonnieren"
@@ -1111,7 +1111,7 @@
     "message": "Gib RaidProtect die Farben deines Servers, hol mehr aus den Limits deiner Module und erhalte neue Funktionen im Early Access."
   },
   "premium.hero.cta.subscribe": {
-    "message": "Für 2,99 $/Monat abonnieren"
+    "message": "Für 2,99 $/Monat zzgl. MwSt. abonnieren"
   },
   "premium.hero.cta.compare": {
     "message": "Tarife vergleichen"
@@ -1153,7 +1153,7 @@
     "message": "Bereit für Premium?"
   },
   "premium.finalCta.subtitle": {
-    "message": "Das Founder-Angebot ist zeitlich begrenzt: 2,99 $/Monat auf Lebenszeit für die ersten Abonnenten. Ist es geschlossen, kommt dieser Preis nicht zurück."
+    "message": "Das Founder-Angebot ist zeitlich begrenzt: 2,99 $/Monat zzgl. MwSt. auf Lebenszeit für die ersten Abonnenten. Ist es geschlossen, kommt dieser Preis nicht zurück."
   },
   "premium.finalCta.cta": {
     "message": "Premium jetzt aktivieren"
@@ -2253,7 +2253,7 @@
     "description": "Founder offer card name (plan name)"
   },
   "landing.features.further.founder.price": {
-    "message": "2,99 $/Monat",
+    "message": "2,99 $/Monat zzgl. MwSt.",
     "description": "Founder offer card price"
   },
   "landing.features.further.founder.desc": {

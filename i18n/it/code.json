@@ -265,7 +265,7 @@
     "message": "5,99 $"
   },
   "premium.tier.founder.priceUnit": {
-    "message": "/ mese"
+    "message": "/ mese + IVA"
   },
   "premium.tier.founder.cta": {
     "message": "Abbonati tramite Discord"
@@ -462,7 +462,7 @@
     "message": "Personalizza RaidProtect con i colori del tuo server, spingi i limiti dei tuoi moduli e ricevi le novità in anteprima."
   },
   "premium.hero.cta.subscribe": {
-    "message": "Abbonati a 2,99 $/mese"
+    "message": "Abbonati a 2,99 $/mese + IVA"
   },
   "premium.hero.cta.compare": {
     "message": "Confronta le offerte"
@@ -532,7 +532,7 @@
     "message": "Pronto a passare al Premium?"
   },
   "premium.finalCta.subtitle": {
-    "message": "L'offerta Founder è limitata nel tempo: 2,99 $/mese a vita per i primi abbonati. Una volta chiusa, questa tariffa non tornerà."
+    "message": "L'offerta Founder è limitata nel tempo: 2,99 $/mese + IVA a vita per i primi abbonati. Una volta chiusa, questa tariffa non tornerà."
   },
   "premium.finalCta.cta": {
     "message": "Attiva il Premium adesso"
@@ -4160,7 +4160,7 @@
     "description": "Founder offer card name (plan name)"
   },
   "landing.features.further.founder.price": {
-    "message": "2,99 $/mese",
+    "message": "2,99 $/mese + IVA",
     "description": "Founder offer card price"
   },
   "landing.features.further.founder.desc": {
