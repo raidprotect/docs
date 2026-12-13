@@ -31,7 +31,7 @@ Para notificarte sobre las acciones que realiza, RaidProtect necesita un canal d
 
 - **Verifica que el bot esté correctamente inicializado.** Esto normalmente se hace automáticamente, pero puedes forzar esta inicialización con el [comando `/setup`](../setup.md#install). El canal de logs debería crearse automáticamente.
 
-- **Establece un canal manualmente.** Si nada funciona, no te preocupes, ¡puedes elegir tú mismo el canal de logs! Usa el [comando `/settings`](../setup.md#settings), abre la pestaña “**Moderación**” y haz clic en “**Configurar**” junto a “**Logs**”. Puedes elegir ahí un canal general y, si quieres, un canal dedicado a la moderación y otro al captcha: si se dejan vacíos, estos dos últimos recurren al canal general.
+- **Establece un canal manualmente.** Si nada funciona, no te preocupes, ¡puedes elegir tú mismo el canal de logs! Usa el [comando `/settings`](../setup.md#settings), abre la pestaña “**Utilidades**” y haz clic en “**Configurar**” junto a “**Logs RaidProtect**”. Puedes elegir ahí un canal general y, si quieres, un canal dedicado a la moderación y otro al captcha: si se dejan vacíos, estos dos últimos recurren al canal general.
 
 ## Un usuario hizo spam, pero el bot no lo sancionó {#anti-spam}
 
@@ -63,7 +63,7 @@ Este problema es relativamente común, pero depende de **la configuración de tu
 
 ## El comando /snipe no encuentra ningún mensaje {#snipe}
 
-El [comando `/snipe`](../features/moderation.mdx#snipe) lee los mensajes que RaidProtect guarda una hora en memoria. Sin anti-spam ni reportes activos, esta caché está desactivada por defecto: activa “**Caché de mensajes**” en la pestaña “**Utilidades**” de [`/settings`](../setup.md#settings). Solo se pueden recuperar los mensajes eliminados después de activarla.
+El [comando `/snipe`](../features/moderation.mdx#snipe) lee los mensajes que RaidProtect guarda en memoria, durante 30 minutos (24 horas en [Premium](/es/premium)). Sin anti-spam ni reportes activos, esta caché está desactivada por defecto: activa “**Caché de mensajes**” en la pestaña “**Utilidades**” de [`/settings`](../setup.md#settings). Solo se pueden recuperar los mensajes eliminados después de activarla.
 
 ## Los usuarios pueden seguir hablando cuando bloqueo un canal {#lock}
 

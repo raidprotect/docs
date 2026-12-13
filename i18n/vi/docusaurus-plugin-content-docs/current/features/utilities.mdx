@@ -153,13 +153,13 @@ Lệnh `/privacy` hiển thị những gì RaidProtect lưu giữ về máy ch�
 Dùng lệnh: ```/privacy```
 
 - **Luôn luôn**: cấu hình đã chọn trong `/settings` (được giữ chừng nào RaidProtect còn ở trên máy chủ) và các hình phạt (thành viên, người kiểm duyệt, lý do và ngày) cho lịch sử kiểm duyệt.
-- **Tùy theo thiết lập của bạn**: các tin nhắn (một giờ mỗi kênh, trong bộ nhớ, không bao giờ ghi vào cơ sở dữ liệu) nếu chống spam, báo cáo hoặc [lưu đệm tin nhắn](#message-cache) đang hoạt động; các báo cáo (tác giả, lý do và bản sao tin nhắn bị báo cáo) nếu chúng được bật.
+- **Tùy theo thiết lập của bạn**: các tin nhắn (30 phút, 24 giờ với Premium, trong bộ nhớ, không bao giờ ghi vào cơ sở dữ liệu) nếu chống spam, báo cáo hoặc [lưu đệm tin nhắn](#message-cache) đang hoạt động; các báo cáo (tác giả, lý do và bản sao tin nhắn bị báo cáo) nếu chúng được bật.
 
 Phản hồi dẫn đến chính sách quyền riêng tư của chúng tôi, nêu chi tiết các thời hạn, việc chia sẻ và quyền của bạn.
 
 ## 🗂️ Lưu đệm tin nhắn {#message-cache}
 
-Việc lưu đệm giữ **một giờ tin nhắn mỗi kênh trong bộ nhớ**, không bao giờ ghi vào cơ sở dữ liệu. Nó cung cấp dữ liệu cho lệnh [`/snipe`](./moderation.mdx#snipe) và phần snipe của `/modview`. Nếu không có nó, các lệnh này không tìm thấy tin nhắn bị xóa nào. Với [Logging Update](./logs.md#cache), khoảng thời gian là **30 phút** ở phiên bản miễn phí và **24 giờ** với [Premium](/vi/premium), thay vì một giờ.
+Việc lưu đệm giữ **các tin nhắn gần đây trong bộ nhớ**, không bao giờ ghi vào cơ sở dữ liệu: **30 phút** ở phiên bản miễn phí, **24 giờ** với [Premium](/vi/premium). Nó cung cấp dữ liệu cho lệnh [`/snipe`](./moderation.mdx#snipe) và phần snipe của `/modview`. Nếu không có nó, các lệnh này không tìm thấy tin nhắn bị xóa nào.
 
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Tiện ích**”.
@@ -323,7 +323,7 @@ Phản hồi là tạm thời: chỉ mình bạn thấy. Ai cũng có thể dùn
 - **Được RaidProtect sử dụng**: các thiết lập dùng vai trò này (captcha, vai trò tự động, vai trò của bot, jail, mute, Vai trò Tag, vai trò đang trực, vai trò tin cậy của báo cáo, vai trò được bỏ qua…), kèm một liên kết tới từng thiết lập, tối đa 10 dòng.
 
 :::info
-Lệnh `roleinfo` có thể [dùng qua tiền tố](../guides/prefix.md) (bí danh `ri`), chỉ trên máy chủ. Với [Logging Update](./logs.md), các nhật ký liên quan đến một vai trò có một nút “**Vai trò**” để mở thông tin này.
+Lệnh `roleinfo` có thể [dùng qua tiền tố](../guides/prefix.md) (bí danh `ri`), chỉ trên máy chủ. Các [nhật ký](./logs.md#families) liên quan đến một vai trò có một nút “**Vai trò**” để mở thông tin này.
 :::
 
 ## 📺 Thông tin của một kênh {#channel-info}
@@ -343,7 +343,7 @@ Thông tin hiển thị:
 - **Được RaidProtect sử dụng**: các thiết lập dùng kênh này (captcha, nhật ký, chào mừng, báo cáo, HoneyPot, DISCON…), và một [`/lock`](./channel-lock.md#lock) hoặc một [`/slowmode`](./moderation.mdx#slowmode) đang diễn ra.
 
 :::info
-Một kênh bạn không thể xem, một kênh của máy chủ khác và một kênh đã bị xóa đều nhận cùng một phản hồi: RaidProtect không tiết lộ sự tồn tại của một kênh riêng tư. Các luồng riêng tư chỉ dành cho người kiểm duyệt. Với [Logging Update](./logs.md), các nhật ký liên quan đến một kênh hoặc một luồng có một nút “**Kênh**” để mở thông tin này.
+Một kênh bạn không thể xem, một kênh của máy chủ khác và một kênh đã bị xóa đều nhận cùng một phản hồi: RaidProtect không tiết lộ sự tồn tại của một kênh riêng tư. Các luồng riêng tư chỉ dành cho người kiểm duyệt. Các [nhật ký](./logs.md#families) liên quan đến một kênh hoặc một luồng có một nút “**Kênh**” để mở thông tin này.
 :::
 
 ## 😀 Emoji của máy chủ {#emojis}
@@ -378,7 +378,7 @@ Discord cho phép dành riêng một emoji tùy chỉnh cho một số vai trò,
 Với “**Tất cả trừ các vai trò này**”, RaidProtect cấp quyền truy cập cho mọi vai trò khác của máy chủ: một thành viên có thêm một vai trò khác vẫn giữ quyền truy cập, và một thành viên không có vai trò nào sẽ mất quyền. Nếu không chọn vai trò nào, mọi người đều có thể dùng emoji.
 
 :::info
-Bạn cần quyền **Quản lý biểu cảm**, và RaidProtect cũng vậy. Các emoji được quản lý bởi một tích hợp (ví dụ Twitch) không thể được dành riêng: Discord không cho phép điều đó. Với [Logging Update](./logs.md), các nhật ký liên quan đến một emoji có một nút “**Emoji**” để mở thông tin của nó.
+Bạn cần quyền **Quản lý biểu cảm**, và RaidProtect cũng vậy. Các emoji được quản lý bởi một tích hợp (ví dụ Twitch) không thể được dành riêng: Discord không cho phép điều đó. Các [nhật ký](./logs.md#families) liên quan đến một emoji có một nút “**Emoji**” để mở thông tin của nó.
 :::
 
 ## ⚖️ Hình phạt Discord {#discord-sanctions}
@@ -432,7 +432,7 @@ Lệnh cho phép xem các báo cáo được ban hành từ ngày 22 tháng 8 n�
 
 ### Vì sao `/snipe` không tìm thấy tin nhắn nào?
 
-`/snipe` đọc các tin nhắn được giữ trong bộ nhớ một giờ. Hãy bật [lưu đệm tin nhắn](#message-cache) trong thẻ Tiện ích của `/settings`, hoặc bật chống spam hay báo cáo, vốn tự động bật nó.
+`/snipe` đọc các tin nhắn được giữ trong bộ nhớ trong 30 phút (24 giờ với [Premium](/vi/premium)). Hãy bật [lưu đệm tin nhắn](#message-cache) trong thẻ Tiện ích của `/settings`, hoặc bật chống spam hay báo cáo, vốn tự động bật nó.
 
 ### Làm sao kiểm tra một lời mời Discord trước khi tham gia máy chủ?
 
@@ -440,7 +440,7 @@ Dùng `/inviteinfo` với mã hoặc liên kết của lời mời: chúng tôi 
 
 ### RaidProtect lưu giữ gì trên máy chủ của tôi?
 
-Lệnh `/privacy` nêu chi tiết: cấu hình và các hình phạt luôn được lưu giữ, còn tùy theo thiết lập của bạn là một giờ tin nhắn trong bộ nhớ và các báo cáo.
+Lệnh `/privacy` nêu chi tiết: cấu hình và các hình phạt luôn được lưu giữ, còn tùy theo thiết lập của bạn là các tin nhắn trong bộ nhớ (30 phút, 24 giờ với Premium) và các báo cáo.
 
 ### Ai có thể dùng `/prune`?
 

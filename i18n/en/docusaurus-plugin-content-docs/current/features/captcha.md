@@ -40,7 +40,7 @@ The "**Verification System**" message stays in place for all newcomers: a single
 
 The "**Verify**" button opens the **RaidProtect Activity**: the member solves a small puzzle right in Discord, on desktop as on mobile, in your server's colors and with the channel links from your [Onboarding Process](../guides/onboarding.md). On a [Premium](/en/premium) server that has an icon, the server icon is shown in place of the RaidProtect logo. Once verified, they discover their [welcome card](./onboarding.md#welcome-message) there.
 
-The Activity picks one of its two challenges at random:
+The Activity picks one of its two challenges at random, among those checked in the [Difficulty](#difficulty):
 
 - **Slide the piece:** the member slides the logo (or your server's icon) to its spot.
 - **Connect the dots:** the member draws a line that connects the dots in order (from 1 to 4, for example), without lifting their finger.
@@ -62,9 +62,7 @@ During a raid, or for a member who has just failed, the Activity can serve a mor
 
 ### If the Activity does not open {#fallback}
 
-On some devices, the Activity does not launch. After a few seconds, the member then receives a "**Verify in browser**" button: the same verification opens in their browser, where they sign in with Discord. The link goes through Discord's proxy, so RaidProtect does not see their IP address there either.
-
-As a last resort, if the page does not open either, a new click on "**Verify**" offers "**Enter a code**": the member types the code from an image on the [keypad in Discord](#keypad), and a correct code then goes to review by your team before the member gets in.
+On some devices, the Activity does not launch. After a few seconds, the member then receives a "**Verify in browser**" button: the same verification opens in their browser, where they sign in with Discord. The link goes through Discord's proxy, so RaidProtect does not see their IP address there either. If the page does not open either, a new click on "**Verify**" sends the same link again.
 
 ### The keypad in Discord {#keypad}
 
@@ -166,7 +164,7 @@ The **Smart** trigger evaluates each newcomer's profile. A member approved by ha
 
 ### Difficulty {#difficulty}
 
-The "**Difficulty**" row sums up three settings. Click "**Edit**" next to it to change them in a window.
+The "**Difficulty**" row sums up these settings. Click "**Edit**" next to it to change them in a window.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -174,7 +172,8 @@ The "**Difficulty**" row sums up three settings. Click "**Edit**" next to it to 
 |---|---|---|
 | "**Attempts**" | 1 to 10 attempts | 3 attempts |
 | "**Attempts exhausted**" | "**Attempts exhausted: Kick**", "**Attempts exhausted: Jail**" or "**Attempts exhausted: Block 10 min**" | Kick |
-| "**Resolution Time**" | Disabled, 15, 30 or 45 seconds, 1, 2, 3 or 5 minutes: the time given to solve the puzzle, counted from the first challenge. A code typed as a last resort keeps at least 2 minutes | 30 seconds |
+| "**Resolution Time**" | Disabled, 15, 30 or 45 seconds, 1, 2, 3 or 5 minutes: the time given to solve the puzzle, counted from the first challenge | 30 seconds |
+| "**Challenges offered**" | "**Puzzle**" (drag the piece to its place) and "**Connect the dots**", at least one: each new challenge is drawn at random among the checked ones. Only with the Activity | Both |
 
 :::info
 The "**Attempts exhausted: Jail**" choice puts the member in [jail](./sanctions.mdx#jail) instead of kicking them. This requires a Jail Role configured in the "**Moderation**" tab > "**Sanctions**". The "**Attempts exhausted: Block 10 min**" choice keeps the member on the server: they wait 10 minutes, then start over with fresh attempts.
@@ -224,7 +223,7 @@ A member who refuses gets your failure action, as after attempts run out.
 
 ### Logs {#logs}
 
-If your server is popular, captcha-related logs can clutter your main logs channel. The "**Edit**" button of the "**Logs**" row sends them to another channel. You can also find this setting in the "**Moderation**" tab > "**Logs**", on the "**Captcha**" line.
+If your server is popular, captcha-related logs can clutter your main logs channel. The "**Edit**" button of the "**Logs**" row sends them to another channel. You can also find this setting in the "**Utilities**" tab > "**RaidProtect logs**", on the "**Captcha**" line.
 
 ### Captcha screen alerts {#alerts}
 
@@ -290,7 +289,7 @@ The captcha works with the other arrival protections:
 
 ### How long do members have to solve the captcha?
 
-The member has 3 attempts by default (1 to 10) and 30 seconds by default to solve the puzzle (can be disabled, up to 5 minutes), counted from the first challenge. No kick delay is applied by default, but you can set one of up to 30 minutes.
+The member has 3 attempts by default (1 to 10) and 30 seconds by default to solve the puzzle (can be disabled, up to 5 minutes), counted from the first challenge. No kick delay is applied by default, but you can set one of up to 1 hour (24 hours with [Premium](/en/premium)).
 
 ### What happens if a member fails the captcha?
 

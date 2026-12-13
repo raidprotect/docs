@@ -7,9 +7,37 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Discover the detailed list of changes made to RaidProtect.
 
-## 3.7.X Advent Calendar (December 2026) {#3-7-0}
+## 3.8.0 Logging Update (12/12/2026) {#3-8-0}
 
-Since December 1st, we have been releasing one new feature a day: this is RaidProtect's Advent Calendar. They are gathered here day by day, from versions 3.7.0 to 3.7.12, until the next major update.
+After its public beta on Premium servers, the Logging Update is coming to all servers. Your current logs channels keep receiving their logs until you replace them in the [logs settings](./features/logs.md#config). The details are in [our article](/blog/3.8.0-logging-update).
+
+- New [server logs](./features/logs.md) in five families: technical (server, channels and roles), members, messages, voice, emojis and reactions. Each family has its own channel, and each type can be turned off or [sent elsewhere](./features/logs.md#config).
+- Each log starts with its author ("@mod created the channel #general.") and shows the before and after of a change, permissions included.
+- New log types: webhooks, integrations, bots added or removed with their role, pinned messages, inactive members pruned, boosts, nicknames, emojis, stickers, soundboard sounds and reactions.
+- The log of a deleted message says who deleted it. An edited message shows the before and after, with only the changed lines for a long message.
+- Voice logs: session duration on departure, and staff actions (mute, deafen, move, disconnect) with their author.
+- Three [log formats](./features/logs.md#format): Default, Boxed and Compact.
+- New log types: Discord AutoMod rules, scheduled events and interested members, stages and speakers, member avatars and reordered roles.
+- Logs taken from the audit log show the reason given by the author of the action.
+- The "**Role**", "**Channel**" and "**Emoji**" buttons of logs open the cards of [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) and [`/emojis info`](./features/utilities.mdx#emojis-info).
+- New "**Messages on the server**" checkbox in [reports](./features/reports.md): the report thread includes the latest messages of the channel, deleted messages included.
+- Reserved for **Premium**: the Compact format, voice logs (stages included), reaction logs and logs of members interested in an event, copying attachments of deleted messages, [24 hours of messages in memory](./features/logs.md#cache) instead of 30 minutes and up to 15 logs channels instead of 3.
+- Server logs are set in [`/settings`](./features/logs.md#config) > **Moderation** > **Server logs**, with the format at the top of the screen. RaidProtect's own logs channels (General, Moderation, Captcha) move to **Utilities** > **RaidProtect logs**.
+- `/snipe` and the snipe part of `/modview` now go back as far as the [messages in memory](./features/logs.md#cache) (30 minutes, 24 hours with Premium), instead of one hour.
+- [ScamLens](./features/scam-images.md) cleans up better after a scam image spam.
+- Captcha: the "**Difficulty**" window lets you choose the [challenges offered](./features/captcha.md#difficulty) by the Activity, "**Puzzle**", "**Connect the dots**" or both.
+- Captcha: if the Activity doesn't open, clicking "**Verify**" again sends the [browser verification](./features/captcha.md#fallback) link, with no code to copy.
+- `/modview` shows when a member has to go through the captcha again.
+- The **Sanction User** right-click on a bot only offers ban, softban, kick and timeout.
+- Fixes:
+  - The captcha kick reason says whether the delay ran out or the attempts were used up.
+  - A jail or a mute is no longer lifted too early when another sanction of the same type is still running on the member.
+  - A temporary sanction on a server RaidProtect has left no longer stays pending.
+  - The **Sanction User** right-click on RaidProtect itself shows a clear message.
+
+## 3.7.X Advent Calendar, December 2026, part 1 {#3-7-0}
+
+Since December 1st, we have been releasing one new feature a day: this is RaidProtect's Advent Calendar. Here are days 1 to 11, from versions 3.7.0 to 3.7.12. Day 12 is the [Logging Update](#3-8-0).
 
 - **Day 11 (12/11), captcha and welcome**:
   - New [`/reverify`](./features/captcha.md#reverify) command, and a right-click **Send to captcha** on a member: they lose their roles, go through the captcha again and get them back once verified. Available on all servers.
@@ -87,24 +115,6 @@ Since December 1st, we have been releasing one new feature a day: this is RaidPr
     - The [HoneyPot](./features/honeypot.md) and [ScamLens](./features/scam-images.md) no longer sanction the same message twice.
     - The [welcome message](./features/onboarding.md#welcome-buttons) no longer breaks when one of its emojis has been deleted.
     - `/joinlock` errors are clearer.
-
-## 3.8.0 Logging Update <span className="badge-experiment">Experiment</span> {#3-8-0}
-
-:::info Experiment
-The Logging Update is an experiment and in public beta for [Premium](/en/premium) servers. Its content may still change.
-:::
-
-- New [server logs](./features/logs.md) in six families: channels and roles, server, members, messages, voice, emojis and reactions. Each family has its own channel, and each type can be turned off or [sent elsewhere](./features/logs.md#config).
-- Each log starts with its author ("@mod created the channel #general.") and shows the before and after of a change, permissions included.
-- New log types: webhooks, integrations, bots added or removed with their role, pinned messages, inactive members pruned, boosts, nicknames, emojis, stickers, soundboard sounds and reactions.
-- The log of a deleted message says who deleted it. An edited message shows the before and after, with only the changed lines for a long message.
-- Voice logs: session duration on departure, and staff actions (mute, deafen, move, disconnect) with their author.
-- Three [log formats](./features/logs.md#format): Default, Boxed and Compact.
-- New log types: Discord AutoMod rules, scheduled events and interested members, stages and speakers, server avatars and reordered roles.
-- Logs taken from the audit log show the reason given by the author of the action.
-- The "**Role**", "**Channel**" and "**Emoji**" buttons of logs open the cards of [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) and [`/emojis info`](./features/utilities.mdx#emojis-info).
-- New "**Server messages**" checkbox in [reports](./features/reports.md): the report thread includes the latest messages of the channel, deleted messages included.
-- Reserved for **Premium**: the Compact format, voice logs (stages included), reaction logs and logs of members interested in an event, copying attachments of deleted messages, [24 hours of messages in memory](./features/logs.md#cache) instead of 30 minutes and up to 15 logs channels instead of 3.
 
 ## Identity Update <span className="badge-experiment">Experiment</span> {#identity-update}
 

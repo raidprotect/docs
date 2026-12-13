@@ -153,13 +153,13 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 使用指令：```/privacy```
 
 - **一律保留**：在 `/settings` 中選擇的設定（只要 RaidProtect 在伺服器上就會保留），以及用於管理紀錄的處罰（成員、管理人員、原因與日期）。
-- **依您的設定而定**：若 Antispam、檢舉或[訊息快取](#message-cache)處於啟用狀態，則會保留訊息（每個頻道一小時，存於記憶體中，絕不寫入資料庫）；若啟用了檢舉，則會保留檢舉（作者、原因與被檢舉訊息的副本）。
+- **依您的設定而定**：若 Antispam、檢舉或[訊息快取](#message-cache)處於啟用狀態，則會保留訊息（30 分鐘，Premium 為 24 小時，存於記憶體中，絕不寫入資料庫）；若啟用了檢舉，則會保留檢舉（作者、原因與被檢舉訊息的副本）。
 
 回覆會連結到我們的隱私權政策，其中詳列了保留期限、共享方式與您的權利。
 
 ## 🗂️ 訊息快取 {#message-cache}
 
-快取會**在記憶體中保留每個頻道一小時的訊息**，絕不寫入資料庫。它為 [`/snipe`](./moderation.mdx#snipe) 指令以及 `/modview` 的 snipe 部分提供資料。沒有它，這些指令就找不到任何已刪除的訊息。搭配 [Logging Update](./logs.md#cache)，時間窗在免費版為 **30 分鐘**、[Premium](/zh-TW/premium) 版為 **24 小時**，而非一小時。
+快取會**將近期訊息保留在記憶體中**，絕不寫入資料庫：免費版 **30 分鐘**，[Premium](/zh-TW/premium) 版 **24 小時**。它為 [`/snipe`](./moderation.mdx#snipe) 指令以及 `/modview` 的 snipe 部分提供資料。沒有它，這些指令就找不到任何已刪除的訊息。
 
 1. 使用 [`/settings` 指令](../setup.md#settings)。
 2. 開啟「**工具**」分頁。
@@ -323,7 +323,7 @@ RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidPro
 - **RaidProtect 的使用情形**：使用此身分組的設定（驗證碼、自動身分組、機器人身分組、監禁、禁言、標籤身分組、在勤身分組、檢舉的信任身分組、忽略的身分組……），每項都附有連結，最多 10 行。
 
 :::info
-`roleinfo` 指令[可使用前綴執行](../guides/prefix.md)（別名 `ri`），僅限在伺服器中使用。搭配 [Logging Update](./logs.md)，與身分組相關的紀錄附有「**身分組**」按鈕，可開啟此資訊卡。
+`roleinfo` 指令[可使用前綴執行](../guides/prefix.md)（別名 `ri`），僅限在伺服器中使用。與身分組相關的[紀錄](./logs.md#families)附有「**身分組**」按鈕，可開啟此資訊卡。
 :::
 
 ## 📺 頻道資訊 {#channel-info}
@@ -343,7 +343,7 @@ RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidPro
 - **RaidProtect 的使用情形**：使用此頻道的設定（驗證碼、紀錄、歡迎、檢舉、HoneyPot、DISCON……），以及進行中的 [`/lock`](./channel-lock.md#lock) 或 [`/slowmode`](./moderation.mdx#slowmode)。
 
 :::info
-您無法檢視的頻道、其他伺服器的頻道和已刪除的頻道都會得到相同的回覆：RaidProtect 不會透露私人頻道的存在。私人討論串僅限管理人員查看。搭配 [Logging Update](./logs.md)，與頻道或討論串相關的紀錄附有「**頻道**」按鈕，可開啟此資訊卡。
+您無法檢視的頻道、其他伺服器的頻道和已刪除的頻道都會得到相同的回覆：RaidProtect 不會透露私人頻道的存在。私人討論串僅限管理人員查看。與頻道或討論串相關的[紀錄](./logs.md#families)附有「**頻道**」按鈕，可開啟此資訊卡。
 :::
 
 ## 😀 伺服器表情符號 {#emojis}
@@ -378,7 +378,7 @@ Discord 允許將自訂表情符號保留給特定身分組，但沒有提供設
 選擇「**除這些身分組外所有人**」時，RaidProtect 會把存取權授予伺服器的其他所有身分組：同時擁有其他身分組的成員會保有存取權，而沒有任何身分組的成員則會失去存取權。若未選擇任何身分組，所有人都可以使用此表情符號。
 
 :::info
-您需要**管理表情**權限，RaidProtect 也是如此。由整合管理的表情符號（例如 Twitch）無法被保留：Discord 不允許。搭配 [Logging Update](./logs.md)，與表情符號相關的紀錄附有「**表情符號**」按鈕，可開啟其資訊卡。
+您需要**管理表情**權限，RaidProtect 也是如此。由整合管理的表情符號（例如 Twitch）無法被保留：Discord 不允許。與表情符號相關的[紀錄](./logs.md#families)附有「**表情符號**」按鈕，可開啟其資訊卡。
 :::
 
 ## ⚖️ Discord 處罰 {#discord-sanctions}
@@ -432,7 +432,7 @@ Discord 允許將自訂表情符號保留給特定身分組，但沒有提供設
 
 ### 為什麼 `/snipe` 找不到任何訊息？
 
-`/snipe` 會讀取在記憶體中保留一小時的訊息。請在 `/settings` 的「工具」分頁中啟用[訊息快取](#message-cache)，或啟用 Antispam 或檢舉，它們會自動啟用快取。
+`/snipe` 會讀取在記憶體中保留的訊息，時間為 30 分鐘（[Premium](/zh-TW/premium) 為 24 小時）。請在 `/settings` 的「工具」分頁中啟用[訊息快取](#message-cache)，或啟用 Antispam 或檢舉，它們會自動啟用快取。
 
 ### 如何在加入伺服器前確認 Discord 邀請？
 
@@ -440,7 +440,7 @@ Discord 允許將自訂表情符號保留給特定身分組，但沒有提供設
 
 ### RaidProtect 在我的伺服器上保留了什麼？
 
-`/privacy` 指令有詳細說明：設定與處罰會永久保留，並依您的設定保留一小時的記憶體訊息與檢舉。
+`/privacy` 指令有詳細說明：設定與處罰會永久保留，並依您的設定保留記憶體中的訊息（30 分鐘，Premium 為 24 小時）與檢舉。
 
 ### 誰可以使用 `/prune`？
 

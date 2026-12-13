@@ -40,7 +40,7 @@ Die Nachricht „**Verifizierungssystem**“ bleibt für alle Neuankömmlinge be
 
 Die Schaltfläche „**Verifizieren**“ öffnet die **RaidProtect-Activity**: Das Mitglied löst ein kleines Puzzle direkt in Discord, am Computer wie auf dem Handy, in den Farben Ihres Servers und mit den Kanal-Links Ihres [Onboarding-Prozesses](../guides/onboarding.md). Auf einem [Premium](/de/premium)-Server mit Symbol wird das Serversymbol anstelle des RaidProtect-Logos angezeigt. Nach der Verifizierung entdeckt es dort seine [Willkommenskarte](./onboarding.md#welcome-message).
 
-Die Activity wählt zufällig eine ihrer zwei Aufgaben:
+Die Activity wählt zufällig eine ihrer zwei Aufgaben, unter denen, die bei der [Schwierigkeit](#difficulty) angehakt sind:
 
 - **Das Teil verschieben:** Das Mitglied zieht das Logo (oder das Symbol Ihres Servers) an seinen Platz.
 - **Die Punkte verbinden:** Das Mitglied zieht eine Linie, die die Punkte in der richtigen Reihenfolge verbindet (zum Beispiel von 1 bis 4), ohne den Finger abzusetzen.
@@ -62,9 +62,7 @@ Während eines Raids oder für ein Mitglied, das gerade gescheitert ist, kann di
 
 ### Wenn sich die Activity nicht öffnet {#fallback}
 
-Auf manchen Geräten startet die Activity nicht. Nach einigen Sekunden erhält das Mitglied dann eine Schaltfläche „**Im Browser verifizieren**“: Dieselbe Prüfung öffnet sich in seinem Browser, wo es sich mit Discord anmeldet. Der Link läuft über den Proxy von Discord, daher sieht RaidProtect auch dort seine IP-Adresse nicht.
-
-Als letzte Möglichkeit, wenn sich auch die Seite nicht öffnet, bietet ein erneuter Klick auf „**Verifizieren**“ die Option „**Code eingeben**“: Das Mitglied tippt den Code eines Bildes auf dem [Tastenfeld in Discord](#keypad) ein, und ein korrekter Code geht dann zur Prüfung an Ihr Team, bevor das Mitglied eintritt.
+Auf manchen Geräten startet die Activity nicht. Nach einigen Sekunden erhält das Mitglied dann eine Schaltfläche „**Im Browser verifizieren**“: Dieselbe Prüfung öffnet sich in seinem Browser, wo es sich mit Discord anmeldet. Der Link läuft über den Proxy von Discord, daher sieht RaidProtect auch dort seine IP-Adresse nicht. Öffnet sich auch die Seite nicht, sendet ein erneuter Klick auf „**Verifizieren**“ denselben Link noch einmal.
 
 ### Das Tastenfeld in Discord {#keypad}
 
@@ -166,7 +164,7 @@ Der Auslöser **Intelligent** bewertet das Profil jedes Neuankömmlings. Ein von
 
 ### Schwierigkeit {#difficulty}
 
-Die Zeile „**Schwierigkeit**“ fasst drei Einstellungen zusammen. Klicken Sie daneben auf „**Bearbeiten**“, um sie in einem Fenster zu ändern.
+Die Zeile „**Schwierigkeit**“ fasst diese Einstellungen zusammen. Klicken Sie daneben auf „**Bearbeiten**“, um sie in einem Fenster zu ändern.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -174,7 +172,8 @@ Die Zeile „**Schwierigkeit**“ fasst drei Einstellungen zusammen. Klicken Sie
 |---|---|---|
 | „**Versuche**“ | 1 bis 10 Versuche | 3 Versuche |
 | „**Versuche aufgebraucht**“ | „**Versuche aufgebraucht: Kicken**“, „**Versuche aufgebraucht: Jail**“ oder „**Versuche aufgebraucht: 10 Min. sperren**“ | Kicken |
-| „**Lösungszeit**“ | Deaktiviert, 15, 30 oder 45 Sekunden, 1, 2, 3 oder 5 Minuten: die Zeit zum Lösen des Puzzles, gezählt ab der ersten Aufgabe. Ein als letzte Möglichkeit eingegebener Code behält mindestens 2 Minuten | 30 Sekunden |
+| „**Lösungszeit**“ | Deaktiviert, 15, 30 oder 45 Sekunden, 1, 2, 3 oder 5 Minuten: die Zeit zum Lösen des Puzzles, gezählt ab der ersten Aufgabe | 30 Sekunden |
+| „**Angebotene Aufgaben**“ | „**Puzzle**“ (das Teil an seinen Platz ziehen) und „**Punkte verbinden**“, mindestens eine: Jede neue Aufgabe wird zufällig unter den angehakten gezogen. Nur mit der Activity | Beide |
 
 :::info
 Die Wahl „**Versuche aufgebraucht: Jail**“ steckt das Mitglied ins [Jail](./sanctions.mdx#jail), statt es zu kicken. Dafür ist eine Jail-Rolle erforderlich, die im Tab „**Moderation**“ > „**Sanktionen**“ konfiguriert wird. Die Wahl „**Versuche aufgebraucht: 10 Min. sperren**“ lässt das Mitglied auf dem Server: Es wartet 10 Minuten und beginnt dann mit neuen Versuchen von vorn.
@@ -224,7 +223,7 @@ Ein Mitglied, das ablehnt, erhält Ihre Fehlschlag-Aktion, wie nach aufgebraucht
 
 ### Logs {#logs}
 
-Wenn Ihr Server beliebt ist, können die Logs zum Captcha Ihren Haupt-Log-Kanal überfüllen. Die Schaltfläche „**Bearbeiten**“ der Zeile „**Logs**“ sendet sie in einen anderen Kanal. Diese Einstellung finden Sie auch im Tab „**Moderation**“ > „**Logs**“, in der Zeile „**Captcha**“.
+Wenn Ihr Server beliebt ist, können die Logs zum Captcha Ihren Haupt-Log-Kanal überfüllen. Die Schaltfläche „**Bearbeiten**“ der Zeile „**Logs**“ sendet sie in einen anderen Kanal. Diese Einstellung finden Sie auch im Tab „**Werkzeuge**“ > „**RaidProtect-Logs**“, in der Zeile „**Captcha**“.
 
 ### Warnungen des Captcha-Bildschirms {#alerts}
 
@@ -290,7 +289,7 @@ Das Captcha arbeitet mit den anderen Schutzmaßnahmen für Neuzugänge zusammen:
 
 ### Wie viel Zeit hat man, um das Captcha zu lösen?
 
-Das Mitglied hat standardmäßig 3 Versuche (1 bis 10) und standardmäßig 30 Sekunden, um das Puzzle zu lösen (deaktivierbar, bis zu 5 Minuten), gezählt ab der ersten Aufgabe. Standardmäßig gilt keine Kick-Frist, aber Sie können eine von bis zu 30 Minuten einstellen.
+Das Mitglied hat standardmäßig 3 Versuche (1 bis 10) und standardmäßig 30 Sekunden, um das Puzzle zu lösen (deaktivierbar, bis zu 5 Minuten), gezählt ab der ersten Aufgabe. Standardmäßig gilt keine Kick-Frist, aber Sie können eine von bis zu 1 Stunde einstellen (24 Stunden mit [Premium](/de/premium)).
 
 ### Was passiert, wenn ein Mitglied das Captcha nicht besteht?
 

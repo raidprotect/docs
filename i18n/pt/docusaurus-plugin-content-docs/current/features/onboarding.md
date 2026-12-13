@@ -13,7 +13,7 @@ Quando um usuário entra no seu servidor, o [modo raid](./raid-mode.md#action), 
 
 ## 👋 Mensagem de boas-vindas {#welcome-message}
 
-A mensagem de boas-vindas é enviada no canal de sua escolha quando um membro é admitido no servidor. Ela contém um **cartão de boas-vindas** gerado para cada membro (seu avatar, “Boas-vindas a” seguido do nome do servidor, e seu número de membro, sem contar os bots), precedido do seu texto, se você tiver escrito um.
+A mensagem de boas-vindas é enviada no canal de sua escolha quando um membro é admitido no servidor. Ela contém um **cartão de boas-vindas** gerado para cada membro (seu avatar, “Boas-vindas a” seguido do nome do servidor, e seu número de membro, sem contar os bots), precedido do seu texto, se você tiver escrito um. Para identificar os bots, o RaidProtect precisa da permissão **Gerenciar servidor**: sem ela, a tela da mensagem de boas-vindas avisa você, e o número do cartão, assim como `{server.human_count}`, também contam os bots.
 
 <Settings start="welcome" />
 

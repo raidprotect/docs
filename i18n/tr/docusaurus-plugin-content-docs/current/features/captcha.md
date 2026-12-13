@@ -40,7 +40,7 @@ Captcha, bir **@Doğrulanmamış** rolüne ve bir **#doğrulama** kanalına daya
 
 “**Doğrula**” düğmesi **RaidProtect Activity**'yi açar: üye, bilgisayarda da mobilde de, sunucunuzun renklerinde ve [Karşılama Sürecinizdeki](../guides/onboarding.md) kanal bağlantılarıyla küçük bir bulmacayı doğrudan Discord içinde çözer. Simgesi olan bir [Premium](/tr/premium) sunucuda, RaidProtect logosunun yerine bu simge gösterilir. Doğrulandıktan sonra orada [karşılama kartını](./onboarding.md#welcome-message) keşfeder.
 
-Activity, iki sınavından birini rastgele seçer:
+Activity, iki sınavından birini, [Zorluk](#difficulty) bölümünde işaretlenenler arasından rastgele seçer:
 
 - **Parçayı kaydır:** üye logoyu (veya sunucunuzun simgesini) yerine kadar kaydırır.
 - **Noktaları birleştir:** üye, parmağını kaldırmadan noktaları sırayla (örneğin 1'den 4'e) birleştiren bir çizgi çizer.
@@ -62,9 +62,7 @@ Bir baskın sırasında veya az önce başarısız olan bir üye için Activity 
 
 ### Activity açılmazsa {#fallback}
 
-Bazı cihazlarda Activity başlamaz. Birkaç saniye sonra üye bir “**Tarayıcıda doğrula**” düğmesi alır: aynı doğrulama tarayıcısında açılır ve orada Discord ile giriş yapar. Bağlantı Discord'un proxy'si üzerinden geçer, bu yüzden RaidProtect orada da IP adresini görmez.
-
-Son çare olarak, sayfa da açılmazsa “**Doğrula**”ya yeniden tıklamak “**Kod gir**” seçeneğini sunar: üye bir görseldeki kodu [Discord içinde tuş takımına](#keypad) yazar ve doğru bir kod, üye içeri girmeden önce ekibinizin incelemesine gider.
+Bazı cihazlarda Activity başlamaz. Birkaç saniye sonra üye bir “**Tarayıcıda doğrula**” düğmesi alır: aynı doğrulama tarayıcısında açılır ve orada Discord ile giriş yapar. Bağlantı Discord'un proxy'si üzerinden geçer, bu yüzden RaidProtect orada da IP adresini görmez. Sayfa da açılmazsa “**Doğrula**”ya yeniden tıklamak aynı bağlantıyı yeniden gönderir.
 
 ### Discord içinde tuş takımı {#keypad}
 
@@ -166,7 +164,7 @@ Captcha'nın baskınlar dışında sessiz kalması için, onu devre dışı bır
 
 ### Zorluk {#difficulty}
 
-“**Zorluk**” satırı üç ayarı özetler. Bunları bir pencerede değiştirmek için yanındaki “**Düzenle**”ye tıklayın.
+“**Zorluk**” satırı bu ayarları özetler. Bunları bir pencerede değiştirmek için yanındaki “**Düzenle**”ye tıklayın.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -174,7 +172,8 @@ Captcha'nın baskınlar dışında sessiz kalması için, onu devre dışı bır
 |---|---|---|
 | “**Denemeler**” | 1 ile 10 arası deneme | 3 deneme |
 | “**Haklar tükendi**” | “**Denemeler tükendi: At**”, “**Denemeler tükendi: Jail**” veya “**Denemeler tükendi: 10 dk engelle**” | At |
-| “**Çözüm süresi**” | Devre dışı, 15, 30 veya 45 saniye, 1, 2, 3 veya 5 dakika: bulmacayı çözmek için tanınan süre, ilk sınavdan itibaren sayılır. Son çare olarak girilen bir kod en az 2 dakika korunur | 30 saniye |
+| “**Çözüm süresi**” | Devre dışı, 15, 30 veya 45 saniye, 1, 2, 3 veya 5 dakika: bulmacayı çözmek için tanınan süre, ilk sınavdan itibaren sayılır | 30 saniye |
+| “**Sunulan sınavlar**” | “**Bulmaca**” (parçayı yerine kadar kaydırma) ve “**Noktaları birleştir**”, en az biri: her yeni sınav, işaretlenenler arasından rastgele seçilir. Yalnızca Activity ile | İkisi de |
 
 :::info
 “**Denemeler tükendi: Jail**” seçimi, üyeyi atmak yerine [jail](./sanctions.mdx#jail)'e yerleştirir. Bunun için “**Moderasyon**” > “**Cezalar**” sekmesinde yapılandırılmış bir Jail rolü gerekir. “**Denemeler tükendi: 10 dk engelle**” seçimi üyeyi sunucuda tutar: 10 dakika bekler, ardından yeni denemelerle yeniden başlar.
@@ -224,7 +223,7 @@ Reddeden bir üye, denemeleri tükenmiş gibi başarısızlık eyleminize tabi o
 
 ### Loglar {#logs}
 
-Sunucunuz popülerse captcha ile ilgili loglar ana log kanalınızı doldurabilir. “**Loglar**” satırındaki “**Düzenle**” düğmesi onları başka bir kanala gönderir. Bu ayarı ayrıca “**Moderasyon**” > “**Loglar**” sekmesinde, “**Captcha**” satırında da bulursunuz.
+Sunucunuz popülerse captcha ile ilgili loglar ana log kanalınızı doldurabilir. “**Loglar**” satırındaki “**Düzenle**” düğmesi onları başka bir kanala gönderir. Bu ayarı ayrıca “**Araçlar**” sekmesindeki “**RaidProtect logları**” ekranında, “**Captcha**” satırında da bulursunuz.
 
 ### Captcha ekranının uyarıları {#alerts}
 
@@ -290,7 +289,7 @@ Captcha, katılımların diğer korumalarıyla birlikte çalışır:
 
 ### Captcha'yı çözmek için ne kadar süre var?
 
-Üyenin varsayılan olarak 3 denemesi (1 ila 10) ve bulmacayı çözmek için varsayılan olarak 30 saniyesi vardır (devre dışı bırakılabilir, en fazla 5 dakika); süre ilk testten itibaren sayılır. Varsayılan olarak atma süresi uygulanmaz ama 30 dakikaya kadar bir süre ayarlayabilirsiniz.
+Üyenin varsayılan olarak 3 denemesi (1 ila 10) ve bulmacayı çözmek için varsayılan olarak 30 saniyesi vardır (devre dışı bırakılabilir, en fazla 5 dakika); süre ilk testten itibaren sayılır. Varsayılan olarak atma süresi uygulanmaz ama 1 saate kadar ([Premium](/tr/premium) ile 24 saate kadar) bir süre ayarlayabilirsiniz.
 
 ### Bir üye captcha'yı geçemezse ne olur?
 

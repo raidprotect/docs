@@ -5490,6 +5490,10 @@
     "message": "解答時間：**30 秒**",
     "description": "Mockup /settings V2"
   },
+  "mockup.v2.captcha.diffPuzzles": {
+    "message": "出題する課題：**パズル、点をつなぐ**",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
   "mockup.v2.captcha.testMode": {
     "message": "テストモード",
     "description": "Mockup /settings V2"
@@ -5637,6 +5641,30 @@
   "mockup.v2.captcha.diffDoc": {
     "message": "試行回数と使い切った後の動作、参加から自動キックまでの時間、最初の課題からパズルを解くまでの猶予時間です。",
     "description": "Mockup /settings V2"
+  },
+  "mockup.v2.captcha.diffDocActivity": {
+    "message": "試行回数と使い切った場合の対応、最初の課題から数えるパズルの解答時間、そして出題する課題です。新しい課題は、チェックされたものからランダムに選ばれます。",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzles": {
+    "message": "出題する課題",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSlider": {
+    "message": "パズル",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSliderDesc": {
+    "message": "ピースを所定の位置までドラッグ",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDots": {
+    "message": "点をつなぐ",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDotsDesc": {
+    "message": "番号の付いた点を、指を離さずに順番に結ぶ",
+    "description": "/settings V2 mockup: Arrivals tab"
   },
   "mockup.v2.captcha.tries": {
     "message": "試行回数",
@@ -6289,6 +6317,22 @@
   "mockup.v2.logs.moderation": {
     "message": "モデレーション",
     "description": "Mockup /settings V2"
+  },
+  "mockup.v2.logs.server": {
+    "message": "サーバーログ",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverValue": {
+    "message": "5 ファミリーのうち 0 個がチャンネルに接続済み",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverHint": {
+    "message": "チャンネル、ロール、サーバー、招待、メンバー、メッセージ、ボイス。",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.raidprotect": {
+    "message": "RaidProtect ログ",
+    "description": "/settings V2 mockup: Home tab"
   },
   "mockup.v2.transparency.name": {
     "message": "透明性",

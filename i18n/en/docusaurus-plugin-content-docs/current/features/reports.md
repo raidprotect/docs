@@ -18,7 +18,7 @@ Members can report content through 4 main methods.
 A member can right-click on a message they believe violates the rules, select **`Apps`**, then click **`Report Message`**. A window opens, in which they state the reason for the report.
 
 2. **Right-click on a profile**
-Similarly, a member can right-click on a profile they find problematic, choose **`Apps`**, then click **`Report User`**. A window then opens, allowing them to specify what they are reporting (profile picture, username, bio, voice activity, DM activity) and the reason. With the [Logging Update](./logs.md#cache), the window also offers "**Messages on the server**": the report thread then includes the latest messages of the channel, **deleted messages included** (marked as deleted, the reported member in bold), within the 30-minute window (24 hours in Premium).
+Similarly, a member can right-click on a profile they find problematic, choose **`Apps`**, then click **`Report User`**. A window then opens, allowing them to specify what they are reporting (profile picture, username, bio, voice activity, DM activity) and the reason. The window also offers "**Messages on the server**": the report thread then includes the latest messages of the channel, **deleted messages included** (marked as deleted, the reported member in bold), within the window of the [messages in memory](./logs.md#cache) (30 minutes, 24 hours in Premium).
 
 3. **Button on an information panel**
 If the "Reports" feature is enabled on an [information panel (`/display public`)](./display.mdx), a "**Report a member**" button is available directly below the panel, allowing members to quickly report a user.
@@ -31,7 +31,7 @@ Use the command: ```/report (member)```
 Replace `(member)` with the desired user. The reason is then entered in a window, as with the right-click on a profile.
 
 :::info
-Enabling reports also enables [message caching](./moderation.mdx#snipe): RaidProtect keeps an hour of messages in memory to attach the reported content to the alert.
+Enabling reports also enables [message caching](./moderation.mdx#snipe): RaidProtect keeps messages in memory for 30 minutes (24 hours with [Premium](/en/premium)) to attach the reported content to the alert.
 :::
 
 ## 🚩 Configuring reports {#config}

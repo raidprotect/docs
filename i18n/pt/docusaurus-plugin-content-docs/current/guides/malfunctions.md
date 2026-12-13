@@ -31,7 +31,7 @@ Para avisar você das ações que executa, o RaidProtect precisa de um canal de 
 
 - **Verifique se o bot está devidamente inicializado.** Isso normalmente é feito automaticamente, mas você pode forçar essa inicialização com o [comando `/setup`](../setup.md#install). O canal de logs deve ser criado automaticamente.
 
-- **Defina manualmente um canal.** Se nada funcionar, não entre em pânico: você mesmo pode escolher o canal de logs! Execute o [comando `/settings`](../setup.md#settings), abra a aba “**Moderação**” e clique em “**Configurar**” ao lado de “**Logs**”. Ali você pode escolher um canal geral e, se quiser, um canal dedicado à moderação e outro ao captcha: se ficarem vazios, esses dois usam o canal geral.
+- **Defina manualmente um canal.** Se nada funcionar, não entre em pânico: você mesmo pode escolher o canal de logs! Execute o [comando `/settings`](../setup.md#settings), abra a aba “**Utilitários**” e clique em “**Configurar**” ao lado de “**Logs RaidProtect**”. Ali você pode escolher um canal geral e, se quiser, um canal dedicado à moderação e outro ao captcha: se ficarem vazios, esses dois usam o canal geral.
 
 ## Um usuário fez spam, mas o bot não o sancionou {#anti-spam}
 
@@ -63,7 +63,7 @@ Esse problema é relativamente comum, mas depende da **configuração do seu ser
 
 ## O comando /snipe não encontra nenhuma mensagem {#snipe}
 
-O [comando `/snipe`](../features/moderation.mdx#snipe) lê as mensagens que o RaidProtect guarda na memória por uma hora. Sem anti-spam nem denúncias ativos, esse cache fica desativado por padrão: ative “**Cache de mensagens**” na aba “**Utilitários**” de [`/settings`](../setup.md#settings). Só as mensagens excluídas depois da ativação podem ser encontradas.
+O [comando `/snipe`](../features/moderation.mdx#snipe) lê as mensagens que o RaidProtect guarda na memória, por 30 minutos (24 horas no [Premium](/pt/premium)). Sem anti-spam nem denúncias ativos, esse cache fica desativado por padrão: ative “**Cache de mensagens**” na aba “**Utilitários**” de [`/settings`](../setup.md#settings). Só as mensagens excluídas depois da ativação podem ser encontradas.
 
 ## Os usuários continuam podendo falar quando bloqueio um canal {#lock}
 

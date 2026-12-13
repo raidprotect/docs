@@ -31,7 +31,7 @@ Nếu bạn vẫn gặp lỗi dù đã làm theo những lời khuyên này, [h�
 
 - **Kiểm tra bot đã được khởi tạo đúng cách.** Việc này thường được thực hiện tự động, nhưng bạn có thể buộc khởi tạo bằng [lệnh `/setup`](../setup.md#install). Kênh nhật ký sẽ được tạo tự động.
 
-- **Tự đặt một kênh.** Nếu không có gì hiệu quả, đừng hoảng sợ, bạn có thể tự chọn kênh nhật ký! Dùng [lệnh `/settings`](../setup.md#settings), mở thẻ “**Kiểm duyệt**” rồi nhấp vào “**Cấu hình**” bên cạnh “**Nhật ký**”. Tại đó bạn có thể chọn một kênh chung, và nếu muốn, một kênh dành riêng cho kiểm duyệt và một kênh cho captcha: nếu để trống, hai kênh đó sẽ quay về kênh chung.
+- **Tự đặt một kênh.** Nếu không có gì hiệu quả, đừng hoảng sợ, bạn có thể tự chọn kênh nhật ký! Dùng [lệnh `/settings`](../setup.md#settings), mở thẻ “**Tiện ích**” rồi nhấp vào “**Cấu hình**” bên cạnh “**Nhật ký RaidProtect**”. Tại đó bạn có thể chọn một kênh chung, và nếu muốn, một kênh dành riêng cho kiểm duyệt và một kênh cho captcha: nếu để trống, hai kênh đó sẽ quay về kênh chung.
 
 ## Một người dùng đã spam nhưng bot không xử phạt {#anti-spam}
 
@@ -63,7 +63,7 @@ Vấn đề này khá phổ biến, nhưng phụ thuộc vào **cấu hình máy
 
 ## Lệnh /snipe không tìm thấy tin nhắn nào {#snipe}
 
-[Lệnh `/snipe`](../features/moderation.mdx#snipe) đọc các tin nhắn mà RaidProtect giữ trong bộ nhớ một giờ. Khi không có chống spam hay báo cáo nào đang hoạt động, việc lưu đệm này bị tắt theo mặc định: hãy bật “**Lưu đệm tin nhắn**” trong thẻ “**Tiện ích**” của [`/settings`](../setup.md#settings). Chỉ những tin nhắn bị xóa sau khi bật mới có thể được tìm lại.
+[Lệnh `/snipe`](../features/moderation.mdx#snipe) đọc các tin nhắn mà RaidProtect giữ trong bộ nhớ, trong 30 phút (24 giờ với [Premium](/vi/premium)). Khi không có chống spam hay báo cáo nào đang hoạt động, việc lưu đệm này bị tắt theo mặc định: hãy bật “**Lưu đệm tin nhắn**” trong thẻ “**Tiện ích**” của [`/settings`](../setup.md#settings). Chỉ những tin nhắn bị xóa sau khi bật mới có thể được tìm lại.
 
 ## Người dùng vẫn nói chuyện được khi tôi khóa một kênh {#lock}
 

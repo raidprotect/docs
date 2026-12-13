@@ -212,7 +212,7 @@ Use the command: ```/slowmode (delay) [duration] [channel] [reason] [--silent]``
 
 ## 🕵️ Retrieve a deleted message {#snipe}
 
-The `/snipe` command shows the **messages deleted in the past hour** in a channel, page by page, from newest to oldest. With the [Logging Update](./logs.md), `/snipe` and the snipe part of `/modview` show the messages of the logs window: **30 minutes** in the free version, **24 hours** in [Premium](/en/premium), instead of one hour.
+The `/snipe` command shows the **deleted messages** of a channel, page by page, from newest to oldest. It goes back as far as the [messages in memory](./logs.md#cache): **30 minutes** in the free version, **24 hours** in [Premium](/en/premium). The snipe part of `/modview` follows the same window.
 
 Use the command: ```/snipe [user] [--channel=#channel]```
 
@@ -223,7 +223,7 @@ Use the command: ```/snipe [user] [--channel=#channel]```
 From the response, you can **sanction the author** of a message. The response is only visible to you.
 
 :::warning
-`/snipe` only sees the messages that RaidProtect keeps in memory, for one hour. They are only kept if "**Message caching**" is enabled (`/settings`, "**Utilities**" tab, disabled by default), or if the [anti-spam](./anti-spam.mdx) or [reports](./reports.md) are active, which enables it automatically: using `/snipe` at that point records the setting, which stays active even if the anti-spam and reports are turned off later. Otherwise, the command says that message caching is disabled and offers to enable it to an administrator (or to a member allowed to use `/settings` when the Integrations permissions are applied).
+`/snipe` only sees the messages that RaidProtect keeps in memory, for 30 minutes (24 hours with [Premium](/en/premium)). They are only kept if "**Message caching**" is enabled (`/settings`, "**Utilities**" tab, disabled by default), or if the [anti-spam](./anti-spam.mdx) or [reports](./reports.md) are active, which enables it automatically: using `/snipe` at that point records the setting, which stays active even if the anti-spam and reports are turned off later. Otherwise, the command says that message caching is disabled and offers to enable it to an administrator (or to a member allowed to use `/settings` when the Integrations permissions are applied).
 :::
 
 To enable message caching:
@@ -233,7 +233,7 @@ To enable message caching:
 3. Click "**Enable**" next to "**Message caching**".
 
 :::info
-These messages stay in memory for one hour and are never written to the database. The `/privacy` command shows what RaidProtect stores about your server.
+These messages stay in memory for 30 minutes (24 hours with [Premium](/en/premium)) and are never written to the database. The `/privacy` command shows what RaidProtect stores about your server.
 :::
 
 ## 🟢 On-duty role {#onduty}
@@ -262,13 +262,13 @@ The on-duty role is taken on a self-service basis by your moderators: it must ca
 By default, moderation logs are sent to RaidProtect's general logs channel. You can configure a dedicated logs channel to separate moderation actions from other logs.
 
 1. Run the [`/settings` command](../setup.md#settings).
-2. Open the "**Moderation**" tab.
-3. Click "**Configure**" next to "**Logs**".
+2. Open the "**Utilities**" tab.
+3. Click "**Configure**" next to "**RaidProtect logs**".
 4. In the "**Moderation**" selector, choose the channel where moderation logs will be sent, or use the "**Create one for me**" button.
 
 <Settings start="logs" />
 
-The "**Logs**" screen groups three channels: "**General**", "**Moderation**" and "**Captcha**". A "**Moderation**" or "**Captcha**" channel left empty sends its logs to the general channel. The "**Passive moderation logs**" toggle chooses whether RaidProtect also logs actions made without going through the bot. Channels, roles, members, messages and voice have their own [server logs](./logs.md).
+The "**RaidProtect logs**" screen groups three channels: "**General**", "**Moderation**" and "**Captcha**". A "**Moderation**" or "**Captcha**" channel left empty sends its logs to the general channel. The "**Passive moderation logs**" toggle chooses whether RaidProtect also logs actions made without going through the bot. Channels, roles, members, messages and voice have their own [server logs](./logs.md), set in the "**Moderation**" tab.
 
 Each setting changed from `/settings` also leaves a trace in the "**General**" logs channel: "@mod changed **Module › Option**: before → after." This covers, among others, the captcha, anti-spam, anti-raid, ScamLens and image lists, Other servers, the HoneyPot, preventive slowmode, minimum age, sanctions, duplicate accounts, transparency recaps, time zone and message caching. A setting turned off automatically by RaidProtect is noted "automatically". Nothing is written if the value does not change.
 
@@ -276,7 +276,7 @@ Each setting changed from `/settings` also leaves a trace in the "**General**" l
 
 ### Why does /snipe find no message?
 
-RaidProtect only keeps messages in memory if message caching is enabled in the "**Utilities**" tab of `/settings`, or if the anti-spam or reports are active. Only the last hour is available.
+RaidProtect only keeps messages in memory if message caching is enabled in the "**Utilities**" tab of `/settings`, or if the anti-spam or reports are active. Only messages from the last 30 minutes are available, 24 hours with [Premium](/en/premium).
 
 ### What permission is needed to use /onduty?
 

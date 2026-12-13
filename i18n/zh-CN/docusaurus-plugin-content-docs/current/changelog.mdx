@@ -6,9 +6,37 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新的详细列表。
 
-## 3.7.X 降临节日历（2026 年 12 月） {#3-7-0}
+## 3.8.0 Logging Update（2026/12/12） {#3-8-0}
 
-从 12 月 1 日起，我们每天推出一项新功能：这就是 RaidProtect 的降临节日历。这些新功能按天汇总于此，涵盖 3.7.0 至 3.7.12 版本，直到下一次大更新。
+Logging Update 在 Premium 服务器上完成公开测试后，现已面向所有服务器推出。在您于[日志设置](./features/logs.md#config)中替换它们之前，您现有的日志频道会继续接收日志。详情请参阅[我们的文章](/blog/3.8.0-logging-update)。
+
+- 全新的[服务器日志](./features/logs.md)，分为五个类别：技术（服务器、频道和角色），成员，消息，语音，表情符号和反应。每个类别都有自己的频道，每个类型都可以关闭或[发送到其他频道](./features/logs.md#config)。
+- 每条日志都以执行者开头（“@modo 创建了频道 #常规。”），并显示修改前后的内容，包括权限。
+- 新增日志类型：Webhook、集成、机器人的添加或移除及其角色、置顶消息、被清理的不活跃成员、助力、昵称、表情符号、贴纸、音效板声音和反应。
+- 被删除消息的日志会注明删除者。被编辑的消息会显示编辑前后的内容，较长的消息只显示改动的行。
+- 语音日志：离开时显示会话时长，并记录团队的操作（禁言、禁听、移动、断开连接）及其执行者。
+- 三种[日志格式](./features/logs.md#format)：默认、卡片和紧凑。
+- 新增日志类型：Discord 的 AutoMod 规则、活动及感兴趣的成员、舞台及上台发言、成员头像以及角色的重新排序。
+- 来自审核日志的日志会显示操作执行者给出的原因。
+- 日志中的“**身份组**”、“**频道**”和“**表情**”按钮会打开 [`/roleinfo`](./features/utilities.mdx#roleinfo)、[`/channel info`](./features/utilities.mdx#channel-info) 和 [`/emojis info`](./features/utilities.mdx#emojis-info) 的信息卡。
+- [举报](./features/reports.md)中新增“**服务器上的消息**”选项：举报的子区会附上该频道最近的消息，包括被删除的消息。
+- **Premium** 专属：紧凑格式、语音（包括舞台）、反应以及对活动感兴趣的成员的日志、复制被删除消息的附件、[在内存中保留 24 小时的消息](./features/logs.md#cache)（而非 30 分钟），以及最多 15 个日志频道（而非 3 个）。
+- 服务器日志在 [`/settings`](./features/logs.md#config) > **管理** > **服务器日志** 中设置，日志格式位于该界面顶部。RaidProtect 自身的日志频道（常规、管理、验证码）移到了 **实用工具** > **RaidProtect 日志**。
+- `/snipe` 和 `/modview` 的 snipe 部分现在能回溯到[内存中的消息](./features/logs.md#cache)的范围（30 分钟，Premium 为 24 小时），而不再是一小时。
+- [ScamLens](./features/scam-images.md) 能更好地清理诈骗图片刷屏后残留的内容。
+- 验证码：“**难度**”窗口可以选择 Activity 所提供的[挑战](./features/captcha.md#difficulty)：“**拼图**”、“**连接各点**”，或两者都选。
+- 验证码：如果 Activity 无法打开，再次点击“**验证**”会重新发送[在浏览器中验证](./features/captcha.md#fallback)的链接，无需抄写代码。
+- `/modview` 会提示成员何时需要重新通过验证码。
+- 对机器人使用右键菜单的“**处罚**”时，只提供封禁、softban、踢出和超时。
+- 修复：
+  - 验证码的踢出原因会说明是超时还是尝试次数已用完。
+  - 当成员身上仍有另一个同类处罚在生效时，jail 或禁言不再被提前解除。
+  - 已被 RaidProtect 退出的服务器上的临时处罚不再一直处于待处理状态。
+  - 对 RaidProtect 自身使用右键菜单的“**处罚**”时，会显示清晰的提示。
+
+## 3.7.X 2026 年 12 月降临节日历，第 1 部分 {#3-7-0}
+
+从 12 月 1 日起，我们每天推出一项新功能：这就是 RaidProtect 的降临节日历。这些新功能按天汇总于此，以下是第 1 至 11 天，对应 3.7.0 至 3.7.12 版本。第 12 天是 [Logging Update](#3-8-0)。
 
 - **第 11 天（12 月 11 日），验证码与欢迎**：
   - 新增 [`/reverify`](./features/captcha.md#reverify) 命令，以及对成员右键点击的“**发送至验证码**”：他会失去身份组，重新完成验证码，通过后身份组会归还给他。所有服务器均可使用。
@@ -86,24 +114,6 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
     - [HoneyPot](./features/honeypot.md) 和 [ScamLens](./features/scam-images.md) 不会再对同一条消息处罚两次。
     - 当[欢迎消息](./features/onboarding.md#welcome-buttons)中的某个表情符号被删除后，消息不会再出错。
     - `/joinlock` 的错误提示更加清晰。
-
-## 3.8.0 Logging Update <span className="badge-experiment">试验中</span> {#3-8-0}
-
-:::info 试验中
-Logging Update 处于试验阶段，面向 [Premium](/zh-CN/premium) 服务器开放公开测试。其内容仍可能变动。
-:::
-
-- 全新的[服务器日志](./features/logs.md)，分为六个类别：频道和角色，服务器，成员，消息，语音，表情符号和反应。每个类别都有自己的频道，每个类型都可以关闭或[发送到其他频道](./features/logs.md#config)。
-- 每条日志都以执行者开头（“@modo 创建了频道 #常规。”），并显示修改前后的内容，包括权限。
-- 新增日志类型：Webhook、集成、机器人的添加或移除及其角色、置顶消息、被清理的不活跃成员、助力、昵称、表情符号、贴纸、音效板声音和反应。
-- 被删除消息的日志会注明删除者。被编辑的消息会显示编辑前后的内容，较长的消息只显示改动的行。
-- 语音日志：离开时显示会话时长，并记录团队的操作（禁言、禁听、移动、断开连接）及其执行者。
-- 三种[日志格式](./features/logs.md#format)：默认、卡片和紧凑。
-- 新增日志类型：Discord 的 AutoMod 规则、活动及感兴趣的成员、舞台及上台发言、服务器头像以及角色的重新排序。
-- 来自审核日志的日志会显示操作执行者给出的原因。
-- 日志中的“**身份组**”、“**频道**”和“**表情**”按钮会打开 [`/roleinfo`](./features/utilities.mdx#roleinfo)、[`/channel info`](./features/utilities.mdx#channel-info) 和 [`/emojis info`](./features/utilities.mdx#emojis-info) 的信息卡。
-- [举报](./features/reports.md)中新增“**服务器上的消息**”选项：举报的子区会附上该频道最近的消息，包括被删除的消息。
-- **Premium** 专属：紧凑格式、语音（包括舞台）、反应以及对活动感兴趣的成员的日志、复制被删除消息的附件、[在内存中保留 24 小时的消息](./features/logs.md#cache)（而非 30 分钟），以及最多 15 个日志频道（而非 3 个）。
 
 ## Identity Update <span className="badge-experiment">试验中</span> {#identity-update}
 

@@ -212,7 +212,7 @@ Usa el comando: ```/slowmode (delay) [duration] [channel] [reason] [--silent]```
 
 ## 🕵️ Recuperar un mensaje eliminado {#snipe}
 
-El comando `/snipe` muestra los **mensajes eliminados de la última hora** en un canal, página por página, del más reciente al más antiguo. Con la [Logging Update](./logs.md), `/snipe` y la parte snipe de `/modview` muestran los mensajes de la ventana de los logs: **30 minutos** en la versión gratuita, **24 horas** en [Premium](/es/premium), en lugar de una hora.
+El comando `/snipe` muestra los **mensajes eliminados** de un canal, página por página, del más reciente al más antiguo. Llega tan atrás como los [mensajes en memoria](./logs.md#cache): **30 minutos** en la versión gratuita, **24 horas** en [Premium](/es/premium). La parte snipe de `/modview` sigue la misma ventana.
 
 Usa el comando: ```/snipe [user] [--channel=#channel]```
 
@@ -223,7 +223,7 @@ Usa el comando: ```/snipe [user] [--channel=#channel]```
 Desde la respuesta, puedes **sancionar al autor** de un mensaje. La respuesta solo es visible para ti.
 
 :::warning
-`/snipe` solo ve los mensajes que RaidProtect guarda en memoria, durante una hora. Solo se conservan si la “**Caché de mensajes**” está activada (`/settings`, pestaña “**Utilidades**”, desactivada por defecto), o si el [anti-spam](./anti-spam.mdx) o los [reportes](./reports.md) están activos, lo que la activa de oficio: usar `/snipe` en ese momento registra el ajuste, que sigue activo aunque el anti-spam y los reportes se desactiven más tarde. Si no, el comando indica que la caché de mensajes está desactivada y propone activarla a un administrador (o a un miembro autorizado a usar `/settings` cuando se aplican los permisos de las Integraciones).
+`/snipe` solo ve los mensajes que RaidProtect guarda en memoria, durante 30 minutos (24 horas en [Premium](/es/premium)). Solo se conservan si la “**Caché de mensajes**” está activada (`/settings`, pestaña “**Utilidades**”, desactivada por defecto), o si el [anti-spam](./anti-spam.mdx) o los [reportes](./reports.md) están activos, lo que la activa de oficio: usar `/snipe` en ese momento registra el ajuste, que sigue activo aunque el anti-spam y los reportes se desactiven más tarde. Si no, el comando indica que la caché de mensajes está desactivada y propone activarla a un administrador (o a un miembro autorizado a usar `/settings` cuando se aplican los permisos de las Integraciones).
 :::
 
 Para activar la caché de mensajes:
@@ -233,7 +233,7 @@ Para activar la caché de mensajes:
 3. Haz clic en “**Activar**” junto a “**Caché de mensajes**”.
 
 :::info
-Estos mensajes permanecen en memoria una hora y nunca se escriben en base de datos. El comando `/privacy` muestra lo que RaidProtect conserva sobre tu servidor.
+Estos mensajes permanecen en memoria 30 minutos (24 horas en [Premium](/es/premium)) y nunca se escriben en base de datos. El comando `/privacy` muestra lo que RaidProtect conserva sobre tu servidor.
 :::
 
 ## 🟢 Rol de servicio {#onduty}
@@ -262,13 +262,13 @@ El rol de servicio lo toman tus moderadores por su cuenta: no debe tener ningún
 Por defecto, los logs de moderación se envían al canal de logs general de RaidProtect. Puedes configurar un canal de logs dedicado para separar las acciones de moderación de los demás logs.
 
 1. Ejecuta el [comando `/settings`](../setup.md#settings).
-2. Abre la pestaña “**Moderación**”.
-3. Haz clic en “**Configurar**” junto a “**Logs**”.
+2. Abre la pestaña “**Utilidades**”.
+3. Haz clic en “**Configurar**” junto a “**Logs RaidProtect**”.
 4. En el selector “**Moderación**”, elige el canal en el que se enviarán los logs de moderación, o usa el botón “**Crear uno para mí**”.
 
 <Settings start="logs" />
 
-La pantalla “**Logs**” reúne tres canales: “**General**”, “**Moderación**” y “**Captcha**”. Un canal “**Moderación**” o “**Captcha**” que se deja vacío redirige sus logs al canal general. El interruptor “**Logs de moderación pasivos**” elige si RaidProtect registra también las acciones realizadas sin pasar por el bot. Los canales, roles, miembros, mensajes y la voz tienen sus propios [logs del servidor](./logs.md).
+La pantalla “**Logs RaidProtect**” reúne tres canales: “**General**”, “**Moderación**” y “**Captcha**”. Un canal “**Moderación**” o “**Captcha**” que se deja vacío redirige sus logs al canal general. El interruptor “**Logs de moderación pasivos**” elige si RaidProtect registra también las acciones realizadas sin pasar por el bot. Los canales, roles, miembros, mensajes y la voz tienen sus propios [logs del servidor](./logs.md), que se ajustan en la pestaña “**Moderación**”.
 
 Cada ajuste modificado desde `/settings` también deja un rastro en el canal de logs “**General**”: «@modo ha modificado **Módulo › Opción**: antes → después.» Se cubren, entre otros, el captcha, el anti-spam, el anti-raid, ScamLens y las listas de imágenes, Otros servidores, el HoneyPot, el slowmode preventivo, la edad mínima, las sanciones, las cuentas dobles, los resúmenes de transparencia, la zona horaria y la caché de mensajes. Un ajuste desactivado automáticamente por RaidProtect se anota «automáticamente». No se escribe nada si el valor no cambia.
 
@@ -276,7 +276,7 @@ Cada ajuste modificado desde `/settings` también deja un rastro en el canal de 
 
 ### ¿Por qué /snipe no encuentra ningún mensaje?
 
-RaidProtect solo guarda los mensajes en memoria si la caché de mensajes está activada en la pestaña “**Utilidades**” de `/settings`, o si el anti-spam o los reportes están activos. Solo está disponible la última hora.
+RaidProtect solo guarda los mensajes en memoria si la caché de mensajes está activada en la pestaña “**Utilidades**” de `/settings`, o si el anti-spam o los reportes están activos. Solo están disponibles los mensajes de los últimos 30 minutos, 24 horas con el [Premium](/es/premium).
 
 ### ¿Qué permiso hace falta para usar /onduty?
 

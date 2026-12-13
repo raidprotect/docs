@@ -153,13 +153,13 @@ La commande `/privacy` affiche ce que RaidProtect conserve sur votre serveur. El
 Utilisez la commande : ```/privacy```
 
 - **Toujours** : la configuration choisie dans `/settings` (gardée tant que RaidProtect est sur le serveur) et les sanctions (membre, modérateur, motif et dates) pour l'historique de modération.
-- **Selon vos réglages** : les messages (une heure par salon, en mémoire vive, jamais écrits en base) si l'anti-spam, les signalements ou la [mise en cache des messages](#message-cache) sont actifs ; les signalements (auteur, motif et copie du message signalé) s'ils sont activés.
+- **Selon vos réglages** : les messages (30 minutes, 24 heures en Premium, en mémoire vive, jamais écrits en base) si l'anti-spam, les signalements ou la [mise en cache des messages](#message-cache) sont actifs ; les signalements (auteur, motif et copie du message signalé) s'ils sont activés.
 
 La réponse renvoie vers notre politique de confidentialité, qui détaille les durées, le partage et vos droits.
 
 ## 🗂️ Mise en cache des messages {#message-cache}
 
-La mise en cache garde **une heure de messages par salon en mémoire vive**, jamais écrits en base. Elle alimente la commande [`/snipe`](./moderation.mdx#snipe) et la partie snipe de `/modview`. Sans elle, ces commandes ne trouvent aucun message supprimé. Avec la [Logging Update](./logs.md#cache), la fenêtre est de **30 minutes** en version gratuite et de **24 heures** en [Premium](/premium), au lieu d'une heure.
+La mise en cache garde **les messages récents en mémoire vive**, jamais écrits en base : **30 minutes** en version gratuite, **24 heures** en [Premium](/premium). Elle alimente la commande [`/snipe`](./moderation.mdx#snipe) et la partie snipe de `/modview`. Sans elle, ces commandes ne trouvent aucun message supprimé.
 
 1. Faites la [commande `/settings`](../setup.md#settings).
 2. Ouvrez l'onglet “**Utilitaires**”.
@@ -323,7 +323,7 @@ La réponse est éphémère : vous seul la voyez. Tout le monde peut faire la c
 - **Utilisé par RaidProtect** : les réglages qui utilisent le rôle (captcha, rôles automatiques, rôles des bots, jail, mute, Rôle de Tag, rôle en service, rôle de confiance des signalements, rôles ignorés…), avec un lien vers chacun, 10 lignes au plus.
 
 :::info
-La commande `roleinfo` est [utilisable par préfixe](../guides/prefix.md) (alias `ri`), sur un serveur seulement. Avec la [Logging Update](./logs.md), les logs liées à un rôle ont un bouton “**Rôle**” qui ouvre cette fiche.
+La commande `roleinfo` est [utilisable par préfixe](../guides/prefix.md) (alias `ri`), sur un serveur seulement. Les [logs](./logs.md#families) liées à un rôle ont un bouton “**Rôle**” qui ouvre cette fiche.
 :::
 
 ## 📺 Informations d'un salon {#channel-info}
@@ -343,7 +343,7 @@ La fiche affiche :
 - **Utilisé par RaidProtect** : les réglages qui utilisent le salon (captcha, logs, bienvenue, signalements, HoneyPot, DISCON…), et un [`/lock`](./channel-lock.md#lock) ou un [`/slowmode`](./moderation.mdx#slowmode) en cours.
 
 :::info
-Un salon que vous ne pouvez pas voir, un salon d'un autre serveur et un salon supprimé reçoivent la même réponse : RaidProtect ne révèle pas qu'un salon privé existe. Les fils privés sont réservés aux modérateurs. Avec la [Logging Update](./logs.md), les logs liées à un salon ou à un fil ont un bouton “**Salon**” qui ouvre cette fiche.
+Un salon que vous ne pouvez pas voir, un salon d'un autre serveur et un salon supprimé reçoivent la même réponse : RaidProtect ne révèle pas qu'un salon privé existe. Les fils privés sont réservés aux modérateurs. Les [logs](./logs.md#families) liées à un salon ou à un fil ont un bouton “**Salon**” qui ouvre cette fiche.
 :::
 
 ## 😀 Emojis du serveur {#emojis}
@@ -378,7 +378,7 @@ Discord permet de réserver un emoji personnalisé à certains rôles, mais sans
 Avec “**Tous sauf ces rôles**”, RaidProtect donne l'accès à tous les autres rôles du serveur : un membre qui porte aussi un autre rôle garde l'accès, et un membre sans aucun rôle le perd. Sans rôle choisi, tout le monde peut utiliser l'emoji.
 
 :::info
-Il vous faut la permission **Gérer les expressions**, et RaidProtect aussi. Les emojis gérés par une intégration (Twitch, par exemple) ne peuvent pas être réservés : Discord ne le permet pas. Avec la [Logging Update](./logs.md), les logs liées à un emoji ont un bouton “**Emoji**” qui ouvre sa fiche.
+Il vous faut la permission **Gérer les expressions**, et RaidProtect aussi. Les emojis gérés par une intégration (Twitch, par exemple) ne peuvent pas être réservés : Discord ne le permet pas. Les [logs](./logs.md#families) liées à un emoji ont un bouton “**Emoji**” qui ouvre sa fiche.
 :::
 
 ## ⚖️ Sanctions Discord {#discord-sanctions}
@@ -432,7 +432,7 @@ La commande permet de consulter les rapports émis entre le 22 août 2024 et le
 
 ### Pourquoi `/snipe` ne trouve-t-il aucun message ?
 
-`/snipe` lit les messages gardés en mémoire pendant une heure. Activez la [mise en cache des messages](#message-cache) dans l'onglet Utilitaires de `/settings`, ou activez l'anti-spam ou les signalements, qui l'activent d'office.
+`/snipe` lit les messages gardés en mémoire pendant 30 minutes (24 heures en [Premium](/premium)). Activez la [mise en cache des messages](#message-cache) dans l'onglet Utilitaires de `/settings`, ou activez l'anti-spam ou les signalements, qui l'activent d'office.
 
 ### Comment vérifier une invitation Discord avant de rejoindre un serveur ?
 
@@ -440,7 +440,7 @@ Utilisez `/inviteinfo` avec le code ou le lien de l'invitation : nous affichons
 
 ### Que conserve RaidProtect sur mon serveur ?
 
-La commande `/privacy` le détaille : la configuration et les sanctions en permanence, et selon vos réglages une heure de messages en mémoire et les signalements.
+La commande `/privacy` le détaille : la configuration et les sanctions en permanence, et selon vos réglages les messages en mémoire (30 minutes, 24 heures en Premium) et les signalements.
 
 ### Qui peut utiliser `/prune` ?
 

@@ -212,7 +212,7 @@ Verwenden Sie den Befehl: ```/slowmode (delay) [duration] [#channel] [reason] [-
 
 ## 🕵️ Eine gelöschte Nachricht abrufen {#snipe}
 
-Der Befehl `/snipe` zeigt die **in der letzten Stunde gelöschten Nachrichten** eines Kanals an, Seite für Seite, von der neuesten zur ältesten. Mit dem [Logging Update](./logs.md) zeigen `/snipe` und der Snipe-Teil von `/modview` die Nachrichten des Log-Zeitfensters: **30 Minuten** in der kostenlosen Version, **24 Stunden** mit [Premium](/de/premium), statt einer Stunde.
+Der Befehl `/snipe` zeigt die **gelöschten Nachrichten** eines Kanals an, Seite für Seite, von der neuesten zur ältesten. Er reicht so weit zurück wie die [gespeicherten Nachrichten](./logs.md#cache): **30 Minuten** in der kostenlosen Version, **24 Stunden** mit [Premium](/de/premium). Der Snipe-Teil von `/modview` folgt demselben Zeitfenster.
 
 Verwenden Sie den Befehl: ```/snipe [@user] [--channel=#channel]```
 
@@ -223,7 +223,7 @@ Verwenden Sie den Befehl: ```/snipe [@user] [--channel=#channel]```
 Von der Antwort aus können Sie den **Autor** einer Nachricht **sanktionieren**. Die Antwort ist nur für Sie sichtbar.
 
 :::warning
-`/snipe` sieht nur die Nachrichten, die RaidProtect eine Stunde lang im Speicher hält. Sie werden nur aufbewahrt, wenn der „**Nachrichten-Zwischenspeicher**“ aktiviert ist (`/settings`, Tab „**Werkzeuge**“, standardmäßig deaktiviert) oder wenn der [Anti-Spam](./anti-spam.mdx) oder die [Meldungen](./reports.md) aktiv sind, was sie automatisch aktiviert: Wird `/snipe` in diesem Moment verwendet, wird die Einstellung gespeichert und bleibt aktiv, auch wenn der Anti-Spam und die Meldungen später abgeschaltet werden. Andernfalls gibt der Befehl an, dass der Nachrichten-Zwischenspeicher deaktiviert ist, und schlägt einem Administrator vor, ihn zu aktivieren (oder einem Mitglied, das `/settings` verwenden darf, wenn die Berechtigungen der Integrationen angewendet werden).
+`/snipe` sieht nur die Nachrichten, die RaidProtect 30 Minuten lang im Speicher hält (24 Stunden mit [Premium](/de/premium)). Sie werden nur aufbewahrt, wenn der „**Nachrichten-Zwischenspeicher**“ aktiviert ist (`/settings`, Tab „**Werkzeuge**“, standardmäßig deaktiviert) oder wenn der [Anti-Spam](./anti-spam.mdx) oder die [Meldungen](./reports.md) aktiv sind, was sie automatisch aktiviert: Wird `/snipe` in diesem Moment verwendet, wird die Einstellung gespeichert und bleibt aktiv, auch wenn der Anti-Spam und die Meldungen später abgeschaltet werden. Andernfalls gibt der Befehl an, dass der Nachrichten-Zwischenspeicher deaktiviert ist, und schlägt einem Administrator vor, ihn zu aktivieren (oder einem Mitglied, das `/settings` verwenden darf, wenn die Berechtigungen der Integrationen angewendet werden).
 :::
 
 So aktivieren Sie die Zwischenspeicherung von Nachrichten:
@@ -233,7 +233,7 @@ So aktivieren Sie die Zwischenspeicherung von Nachrichten:
 3. Klicken Sie neben „**Nachrichten-Zwischenspeicher**“ auf „**Aktivieren**“.
 
 :::info
-Diese Nachrichten bleiben eine Stunde im Speicher und werden nie in die Datenbank geschrieben. Der Befehl `/privacy` zeigt an, was RaidProtect auf Ihrem Server speichert.
+Diese Nachrichten bleiben 30 Minuten im Speicher (24 Stunden mit [Premium](/de/premium)) und werden nie in die Datenbank geschrieben. Der Befehl `/privacy` zeigt an, was RaidProtect auf Ihrem Server speichert.
 :::
 
 ## 🟢 Rolle „im Dienst“ {#onduty}
@@ -262,13 +262,13 @@ Die Rolle „im Dienst“ wird von Ihren Moderatoren in Selbstbedienung übernom
 Standardmäßig werden die Moderationslogs an den allgemeinen Log-Kanal von RaidProtect gesendet. Sie können einen eigenen Log-Kanal konfigurieren, um die Moderationsaktionen von den übrigen Logs zu trennen.
 
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
-2. Öffnen Sie den Tab „**Moderation**“.
-3. Klicken Sie neben „**Logs**“ auf „**Konfigurieren**“.
+2. Öffnen Sie den Tab „**Werkzeuge**“.
+3. Klicken Sie neben „**RaidProtect-Logs**“ auf „**Konfigurieren**“.
 4. Wählen Sie in der Auswahl „**Moderation**“ den Kanal, an den die Moderationslogs gesendet werden, oder verwenden Sie die Schaltfläche „**Für mich erstellen**“.
 
 <Settings start="logs" />
 
-Der Bildschirm „**Logs**“ vereint drei Kanäle: „**Allgemein**“, „**Moderation**“ und „**Captcha**“. Ein leer gelassener Kanal „**Moderation**“ oder „**Captcha**“ leitet seine Logs an den allgemeinen Kanal weiter. Der Schalter „**Passive Moderationslogs**“ legt fest, ob RaidProtect auch Aktionen protokolliert, die nicht über den Bot erfolgen. Kanäle, Rollen, Mitglieder, Nachrichten und Sprachkanäle haben ihre eigenen [Server-Logs](./logs.md).
+Der Bildschirm „**RaidProtect-Logs**“ vereint drei Kanäle: „**Allgemein**“, „**Moderation**“ und „**Captcha**“. Ein leer gelassener Kanal „**Moderation**“ oder „**Captcha**“ leitet seine Logs an den allgemeinen Kanal weiter. Der Schalter „**Passive Moderationslogs**“ legt fest, ob RaidProtect auch Aktionen protokolliert, die nicht über den Bot erfolgen. Kanäle, Rollen, Mitglieder, Nachrichten und Sprachkanäle haben ihre eigenen [Server-Logs](./logs.md), die im Tab „**Moderation**“ eingestellt werden.
 
 Jede in `/settings` geänderte Einstellung hinterlässt außerdem eine Spur im Log-Kanal „**Allgemein**“: „@modo hat **Modul › Option** geändert: vorher → nachher.“ Erfasst sind unter anderem das Captcha, der Anti-Spam, der Anti-Raid, ScamLens und die Bildlisten, Andere Server, der HoneyPot, der präventive Slowmode, das Mindestalter, die Sanktionen, Zweitkonten, die Transparenz-Zusammenfassungen, die Zeitzone und das Zwischenspeichern von Nachrichten. Eine von RaidProtect automatisch deaktivierte Einstellung wird mit „automatisch“ vermerkt. Es wird nichts geschrieben, wenn sich der Wert nicht ändert.
 
@@ -276,7 +276,7 @@ Jede in `/settings` geänderte Einstellung hinterlässt außerdem eine Spur im L
 
 ### Warum findet /snipe keine Nachricht?
 
-RaidProtect hält die Nachrichten nur dann im Speicher, wenn die Zwischenspeicherung von Nachrichten im Tab „**Werkzeuge**“ von `/settings` aktiviert ist oder wenn der Anti-Spam oder die Meldungen aktiv sind. Nur die letzte Stunde ist verfügbar.
+RaidProtect hält die Nachrichten nur dann im Speicher, wenn die Zwischenspeicherung von Nachrichten im Tab „**Werkzeuge**“ von `/settings` aktiviert ist oder wenn der Anti-Spam oder die Meldungen aktiv sind. Nur die Nachrichten der letzten 30 Minuten sind verfügbar, 24 Stunden mit [Premium](/de/premium).
 
 ### Welche Berechtigung braucht man für /onduty?
 

@@ -153,13 +153,13 @@ Bir sunucuda yanıt geçicidir ve komut varsayılan olarak “**Mesajları Yöne
 Şu komutu kullanın: ```/privacy```
 
 - **Her zaman**: `/settings` içinde seçilen yapılandırma (RaidProtect sunucuda olduğu sürece saklanır) ve moderasyon geçmişi için yaptırımlar (üye, moderatör, sebep ve tarihler).
-- **Ayarlarınıza göre**: anti-spam, bildirimler veya [mesaj önbelleği](#message-cache) etkinse mesajlar (kanal başına bir saat, bellekte, asla veritabanına yazılmaz); etkinse bildirimler (yazar, sebep ve bildirilen mesajın kopyası).
+- **Ayarlarınıza göre**: anti-spam, bildirimler veya [mesaj önbelleği](#message-cache) etkinse mesajlar (30 dakika, Premium'da 24 saat, bellekte, asla veritabanına yazılmaz); etkinse bildirimler (yazar, sebep ve bildirilen mesajın kopyası).
 
 Yanıt, süreleri, paylaşımı ve haklarınızı ayrıntılandıran gizlilik politikamıza yönlendirir.
 
 ## 🗂️ Mesaj önbelleği {#message-cache}
 
-Önbellek, **kanal başına bir saatlik mesajı bellekte** tutar, asla veritabanına yazılmaz. [`/snipe`](./moderation.mdx#snipe) komutunu ve `/modview`'in snipe bölümünü besler. Onsuz bu komutlar silinmiş hiçbir mesaj bulamaz. [Logging Update](./logs.md#cache) ile pencere, bir saat yerine ücretsiz sürümde **30 dakika**, [Premium](/tr/premium)'da **24 saat**tir.
+Önbellek, **son mesajları bellekte** tutar, asla veritabanına yazılmaz: ücretsiz sürümde **30 dakika**, [Premium](/tr/premium)'da **24 saat**. [`/snipe`](./moderation.mdx#snipe) komutunu ve `/modview`'in snipe bölümünü besler. Onsuz bu komutlar silinmiş hiçbir mesaj bulamaz.
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Araçlar**” sekmesini açın.
@@ -323,7 +323,7 @@ Yanıt geçicidir: yalnızca siz görürsünüz. Komutu herkes kullanabilir, anc
 - **RaidProtect tarafından kullanılıyor**: rolü kullanan ayarlar (captcha, otomatik roller, bot rolleri, jail, mute, Etiket Rolü, görevde rolü, bildirimlerin güvenilir rolü, yok sayılan roller…), her birine bir bağlantıyla, en fazla 10 satır.
 
 :::info
-`roleinfo` komutu [ön ekle kullanılabilir](../guides/prefix.md) (takma ad `ri`), yalnızca bir sunucuda. [Logging Update](./logs.md) ile bir role bağlı logların bu kartı açan bir “**Rol**” düğmesi vardır.
+`roleinfo` komutu [ön ekle kullanılabilir](../guides/prefix.md) (takma ad `ri`), yalnızca bir sunucuda. Bir role bağlı [logların](./logs.md#families) bu kartı açan bir “**Rol**” düğmesi vardır.
 :::
 
 ## 📺 Bir kanalın bilgileri {#channel-info}
@@ -343,7 +343,7 @@ Kart şunları gösterir:
 - **RaidProtect tarafından kullanılıyor**: kanalı kullanan ayarlar (captcha, loglar, karşılama, bildirimler, HoneyPot, DISCON…) ve devam eden bir [`/lock`](./channel-lock.md#lock) veya [`/slowmode`](./moderation.mdx#slowmode).
 
 :::info
-Göremediğiniz bir kanal, başka bir sunucunun kanalı ve silinmiş bir kanal aynı yanıtı alır: RaidProtect özel bir kanalın var olduğunu açığa çıkarmaz. Özel alt başlıklar moderatörlere ayrılmıştır. [Logging Update](./logs.md) ile bir kanala veya bir alt başlığa bağlı logların bu kartı açan bir “**Kanal**” düğmesi vardır.
+Göremediğiniz bir kanal, başka bir sunucunun kanalı ve silinmiş bir kanal aynı yanıtı alır: RaidProtect özel bir kanalın var olduğunu açığa çıkarmaz. Özel alt başlıklar moderatörlere ayrılmıştır. Bir kanala veya bir alt başlığa bağlı [logların](./logs.md#families) bu kartı açan bir “**Kanal**” düğmesi vardır.
 :::
 
 ## 😀 Sunucu emojileri {#emojis}
@@ -378,7 +378,7 @@ Discord, özel bir emojiyi belirli rollere ayırmaya izin verir, ancak bunu yapa
 “**Bu roller hariç herkes**” ile RaidProtect erişimi sunucunun diğer tüm rollerine verir: başka bir role de sahip olan üye erişimini korur, hiç rolü olmayan üye ise erişimi kaybeder. Hiçbir rol seçilmezse emojiyi herkes kullanabilir.
 
 :::info
-**İfadeleri Yönet** iznine sizin de, RaidProtect'in de sahip olması gerekir. Bir entegrasyon tarafından yönetilen emojiler (örneğin Twitch) ayrılamaz: Discord buna izin vermez. [Logging Update](./logs.md) ile bir emojiye bağlı logların, kartını açan bir “**Emoji**” düğmesi vardır.
+**İfadeleri Yönet** iznine sizin de, RaidProtect'in de sahip olması gerekir. Bir entegrasyon tarafından yönetilen emojiler (örneğin Twitch) ayrılamaz: Discord buna izin vermez. Bir emojiye bağlı [logların](./logs.md#families), kartını açan bir “**Emoji**” düğmesi vardır.
 :::
 
 ## ⚖️ Discord yaptırımları {#discord-sanctions}
@@ -432,7 +432,7 @@ Komut, 22 Ağustos 2024 ile 14 Ağustos 2025 arasında verilen raporları görü
 
 ### `/snipe` neden hiçbir mesaj bulamıyor?
 
-`/snipe`, bir saat boyunca bellekte tutulan mesajları okur. `/settings` komutunun Araçlar sekmesinde [mesaj önbelleğini](#message-cache) etkinleştirin ya da onu kendiliğinden etkinleştiren anti-spam'i veya bildirimleri etkinleştirin.
+`/snipe`, 30 dakika boyunca (Premium'da 24 saat) bellekte tutulan mesajları okur. `/settings` komutunun Araçlar sekmesinde [mesaj önbelleğini](#message-cache) etkinleştirin ya da onu kendiliğinden etkinleştiren anti-spam'i veya bildirimleri etkinleştirin.
 
 ### Bir sunucuya katılmadan önce bir Discord daveti nasıl doğrulanır?
 
@@ -440,7 +440,7 @@ Davetin kodu veya bağlantısıyla `/inviteinfo` komutunu kullanın: sunucuyu, o
 
 ### RaidProtect sunucumda neleri saklıyor?
 
-`/privacy` komutu bunu ayrıntılandırır: yapılandırma ve yaptırımlar kalıcı olarak, ayarlarınıza göre de bir saatlik mesaj bellekte ve bildirimler.
+`/privacy` komutu bunu ayrıntılandırır: yapılandırma ve yaptırımlar kalıcı olarak, ayarlarınıza göre de bellekteki mesajlar (30 dakika, Premium'da 24 saat) ve bildirimler.
 
 ### `/prune` komutunu kim kullanabilir?
 

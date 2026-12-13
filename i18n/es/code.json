@@ -8588,5 +8588,49 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 hora"
+  },
+  "mockup.v2.captcha.diffPuzzles": {
+    "message": "Pruebas ofrecidas: **Puzle, Unir los puntos**",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.diffDocActivity": {
+    "message": "El número de intentos y lo que ocurre al agotarlos, el tiempo para resolver el puzle, contado desde la primera prueba, y las pruebas ofrecidas: cada nueva prueba se elige al azar entre las marcadas.",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzles": {
+    "message": "Pruebas ofrecidas",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSlider": {
+    "message": "Puzle",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSliderDesc": {
+    "message": "Arrastrar la pieza hasta su sitio",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDots": {
+    "message": "Unir los puntos",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDotsDesc": {
+    "message": "Unir los puntos numerados en orden, sin levantar el dedo",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.logs.server": {
+    "message": "Logs del servidor",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverValue": {
+    "message": "0/5 familias vinculadas a un canal",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverHint": {
+    "message": "Canales, roles, servidor, invitaciones, miembros, mensajes y voz.",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.raidprotect": {
+    "message": "Logs RaidProtect",
+    "description": "/settings V2 mockup: Home tab"
   }
 }

@@ -31,7 +31,7 @@ Per avvisarti delle azioni che compie, RaidProtect ha bisogno di un canale dei l
 
 - **Verifica che il bot sia inizializzato correttamente.** Normalmente avviene in automatico, ma puoi forzare questa inizializzazione con il [comando `/setup`](../setup.md#install). Il canale dei log dovrebbe crearsi automaticamente.
 
-- **Definisci manualmente un canale.** Se nulla funziona, niente panico, puoi scegliere tu stesso il canale dei log! Esegui il [comando `/settings`](../setup.md#settings), apri la scheda “**Moderazione**” poi clicca su “**Configurare**” accanto a “**Log**”. Puoi sceglierci un canale generale e, se vuoi, un canale dedicato alla moderazione e un altro al captcha: lasciati vuoti, questi due ricadono sul canale generale.
+- **Definisci manualmente un canale.** Se nulla funziona, niente panico, puoi scegliere tu stesso il canale dei log! Esegui il [comando `/settings`](../setup.md#settings), apri la scheda “**Utilità**” poi clicca su “**Configurare**” accanto a “**Log RaidProtect**”. Puoi sceglierci un canale generale e, se vuoi, un canale dedicato alla moderazione e un altro al captcha: lasciati vuoti, questi due ricadono sul canale generale.
 
 ## Un utente ha fatto spam, ma il bot non l'ha sanzionato {#anti-spam}
 
@@ -63,7 +63,7 @@ Questo problema è relativamente comune, ma dipende dalla **configurazione del t
 
 ## Il comando /snipe non trova alcun messaggio {#snipe}
 
-Il [comando `/snipe`](../features/moderation.mdx#snipe) legge i messaggi che RaidProtect tiene in memoria per un'ora. Senza anti-spam né segnalazioni attivi, questa memorizzazione è spenta per impostazione predefinita: attiva “**Memorizzazione dei messaggi**” nella scheda “**Utilità**” di [`/settings`](../setup.md#settings). Possono essere ritrovati solo i messaggi eliminati dopo la sua attivazione.
+Il [comando `/snipe`](../features/moderation.mdx#snipe) legge i messaggi che RaidProtect tiene in memoria, per 30 minuti (24 ore in [Premium](/it/premium)). Senza anti-spam né segnalazioni attivi, questa memorizzazione è spenta per impostazione predefinita: attiva “**Memorizzazione dei messaggi**” nella scheda “**Utilità**” di [`/settings`](../setup.md#settings). Possono essere ritrovati solo i messaggi eliminati dopo la sua attivazione.
 
 ## Gli utenti possono ancora scrivere quando blocco un canale {#lock}
 

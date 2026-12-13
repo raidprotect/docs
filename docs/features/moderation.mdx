@@ -212,7 +212,7 @@ Utilisez la commande : ```/slowmode (délai) [durée] [salon] [raison] [--silen
 
 ## 🕵️ Récupérer un message supprimé {#snipe}
 
-La commande `/snipe` affiche les **messages supprimés de la dernière heure** dans un salon, page par page, du plus récent au plus ancien. Avec la [Logging Update](./logs.md), `/snipe` et la partie snipe de `/modview` montrent les messages de la fenêtre des logs : **30 minutes** en version gratuite, **24 heures** en [Premium](/premium), au lieu d'une heure.
+La commande `/snipe` affiche les **messages supprimés** d'un salon, page par page, du plus récent au plus ancien. Elle remonte aussi loin que les [messages en mémoire](./logs.md#cache) : **30 minutes** en version gratuite, **24 heures** en [Premium](/premium). La partie snipe de `/modview` suit la même fenêtre.
 
 Utilisez la commande : ```/snipe [utilisateur] [--channel=#salon]```
 
@@ -223,7 +223,7 @@ Utilisez la commande : ```/snipe [utilisateur] [--channel=#salon]```
 Depuis la réponse, vous pouvez **sanctionner l’auteur** d'un message. La réponse n'est visible que par vous.
 
 :::warning
-`/snipe` ne voit que les messages que RaidProtect garde en mémoire, pendant une heure. Ils ne sont conservés que si la “**Mise en cache des messages**” est activée (`/settings`, onglet “**Utilitaires**”, désactivée par défaut), ou si l'[anti-spam](./anti-spam.mdx) ou les [signalements](./reports.md) sont actifs, ce qui l'active d'office : utiliser `/snipe` à ce moment-là inscrit le réglage, qui reste actif même si l'anti-spam et les signalements sont coupés plus tard. Sinon, la commande indique que le cache des messages est désactivé et propose de l'activer à un administrateur (ou à un membre autorisé à utiliser `/settings` quand les permissions des Intégrations sont appliquées).
+`/snipe` ne voit que les messages que RaidProtect garde en mémoire, pendant 30 minutes (24 heures en [Premium](/premium)). Ils ne sont conservés que si la “**Mise en cache des messages**” est activée (`/settings`, onglet “**Utilitaires**”, désactivée par défaut), ou si l'[anti-spam](./anti-spam.mdx) ou les [signalements](./reports.md) sont actifs, ce qui l'active d'office : utiliser `/snipe` à ce moment-là inscrit le réglage, qui reste actif même si l'anti-spam et les signalements sont coupés plus tard. Sinon, la commande indique que le cache des messages est désactivé et propose de l'activer à un administrateur (ou à un membre autorisé à utiliser `/settings` quand les permissions des Intégrations sont appliquées).
 :::
 
 Pour activer la mise en cache des messages :
@@ -233,7 +233,7 @@ Pour activer la mise en cache des messages :
 3. Cliquez sur “**Activer**” à côté de “**Mise en cache des messages**”.
 
 :::info
-Ces messages restent en mémoire une heure et ne sont jamais écrits en base. La commande `/privacy` affiche ce que RaidProtect conserve sur votre serveur.
+Ces messages restent en mémoire 30 minutes (24 heures en [Premium](/premium)) et ne sont jamais écrits en base. La commande `/privacy` affiche ce que RaidProtect conserve sur votre serveur.
 :::
 
 ## 🟢 Rôle en service {#onduty}
@@ -262,13 +262,13 @@ Le rôle en service est pris en libre-service par vos modérateurs : il ne doit
 Par défaut, les logs de modération sont envoyés dans le salon de logs général de RaidProtect. Vous pouvez configurer un salon de logs dédié pour séparer les actions de modération des autres logs.
 
 1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Modération**”.
-3. Cliquez sur “**Configurer**” à côté de “**Logs**”.
+2. Ouvrez l'onglet “**Utilitaires**”.
+3. Cliquez sur “**Configurer**” à côté de “**Logs RaidProtect**”.
 4. Dans le sélecteur “**Moderation**”, choisissez le salon dans lequel les logs de modération seront envoyés, ou utilisez le bouton “**En créer un pour moi**”.
 
 <Settings start="logs" />
 
-L'écran “**Logs**” regroupe trois salons : “**Général**”, “**Moderation**” et “**Captcha**”. Un salon “**Moderation**” ou “**Captcha**” laissé vide renvoie ses logs vers le salon général. La bascule “**Logs de modération passives**” choisit si RaidProtect journalise aussi les actions faites sans passer par le bot. Les salons, rôles, membres, messages et le vocal ont leurs propres [logs du serveur](./logs.md).
+L'écran “**Logs RaidProtect**” regroupe trois salons : “**Général**”, “**Moderation**” et “**Captcha**”. Un salon “**Moderation**” ou “**Captcha**” laissé vide renvoie ses logs vers le salon général. La bascule “**Logs de modération passives**” choisit si RaidProtect journalise aussi les actions faites sans passer par le bot. Les salons, rôles, membres, messages et le vocal ont leurs propres [logs du serveur](./logs.md), réglées dans l'onglet “**Modération**”.
 
 Chaque réglage modifié depuis `/settings` laisse aussi une trace dans le salon de logs “**Général**” : « @modo a modifié **Module › Option** : avant → après. » Sont couverts, entre autres, le captcha, l'anti-spam, l'anti-raid, ScamLens et les listes d'images, Autres serveurs, le HoneyPot, le slowmode préventif, l'âge minimum, les sanctions, les doubles comptes, les récaps de transparence, le fuseau horaire et la mise en cache des messages. Un réglage coupé automatiquement par RaidProtect est noté « automatiquement ». Rien n'est écrit si la valeur ne change pas.
 
@@ -276,7 +276,7 @@ Chaque réglage modifié depuis `/settings` laisse aussi une trace dans le salon
 
 ### Pourquoi /snipe ne trouve-t-il aucun message ?
 
-RaidProtect ne garde les messages en mémoire que si la mise en cache des messages est activée dans l'onglet “**Utilitaires**” de `/settings`, ou si l'anti-spam ou les signalements sont actifs. Seule la dernière heure est disponible.
+RaidProtect ne garde les messages en mémoire que si la mise en cache des messages est activée dans l'onglet “**Utilitaires**” de `/settings`, ou si l'anti-spam ou les signalements sont actifs. Seuls les messages des 30 dernières minutes sont disponibles, 24 heures avec le [Premium](/premium).
 
 ### Quelle permission faut-il pour utiliser /onduty ?
 

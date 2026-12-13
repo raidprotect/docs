@@ -13,7 +13,7 @@ When a user joins your server, [raid mode](./raid-mode.md#action), the [minimum 
 
 ## 👋 Welcome message {#welcome-message}
 
-The welcome message is sent to the channel of your choice when a member is admitted to the server. It contains a **welcome card** generated for each member (their avatar, "Welcome to" followed by the server name, and their member number, bots not counted), preceded by your text if you wrote one.
+The welcome message is sent to the channel of your choice when a member is admitted to the server. It contains a **welcome card** generated for each member (their avatar, "Welcome to" followed by the server name, and their member number, bots not counted), preceded by your text if you wrote one. To spot bots, RaidProtect needs the **Manage Server** permission: without it, the welcome message screen warns you, and both the number on the card and `{server.human_count}` count bots too.
 
 <Settings start="welcome" />
 

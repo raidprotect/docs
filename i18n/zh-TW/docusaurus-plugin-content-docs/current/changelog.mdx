@@ -6,9 +6,37 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新內容的詳細清單。
 
-## 3.7.X 降臨曆（2026 年 12 月） {#3-7-0}
+## 3.8.0 Logging Update (12/12/2026) {#3-8-0}
 
-從 12 月 1 日起，我們每天推出一項新功能：這就是 RaidProtect 的降臨曆。這些新功能會按日彙整在這裡，從 3.7.0 到 3.7.12 版，直到下一次大型更新。
+Logging Update 先在 [Premium](/zh-TW/premium) 伺服器推出公開測試版，現在已開放給所有伺服器。只要您沒有在[紀錄設定](./features/logs.md#config)中替換，目前的紀錄頻道會繼續收到紀錄。詳情請見[我們的文章](/blog/3.8.0-logging-update)。
+
+- 新的[伺服器紀錄](./features/logs.md)分為五個類別：技術（伺服器、頻道與身分組），成員，訊息，語音，表情符號與反應。每個類別都有自己的頻道，每個類型都可以停用或[發送到其他地方](./features/logs.md#config)。
+- 每則紀錄都以執行者開頭（「@管理員 建立了頻道 #一般。」），並顯示修改前後的內容，包含權限。
+- 新的紀錄類型：Webhook、整合、新增或移除的機器人與其身分組、釘選的訊息、被移除的不活躍成員、加成、暱稱、表情符號、貼圖、音效板音效與反應。
+- 已刪除訊息的紀錄會註明刪除者。修改的訊息會顯示修改前後的內容，長訊息則只顯示有變更的行。
+- 語音紀錄：離開時顯示工作階段時長，並記錄工作人員的動作（靜音、拒聽、移動、中斷連線）與其執行者。
+- 三種[紀錄格式](./features/logs.md#format)：預設、嵌入與精簡。
+- 新的紀錄類型：Discord 的 AutoMod 規則、活動與感興趣的成員、舞台與發言、成員頭像，以及重新排序的身分組。
+- 取自審核日誌的紀錄會顯示執行者提供的原因。
+- 紀錄上的「**身分組**」、「**頻道**」與「**表情符號**」按鈕會開啟 [`/roleinfo`](./features/utilities.mdx#roleinfo)、[`/channel info`](./features/utilities.mdx#channel-info) 與 [`/emojis info`](./features/utilities.mdx#emojis-info) 的資訊卡。
+- [檢舉](./features/reports.md)新增「**伺服器上的訊息**」選項：檢舉的討論串會附上頻道的最新訊息，包含已刪除的訊息。
+- 僅限 **Premium**：精簡格式、語音紀錄（包含舞台）、反應紀錄與對活動感興趣的成員紀錄、複製已刪除訊息的附件、[記憶體中保留 24 小時的訊息](./features/logs.md#cache)（而非 30 分鐘），以及最多 15 個紀錄頻道（而非 3 個）。
+- 伺服器紀錄在 [`/settings`](./features/logs.md#config) >「**管理**」>「**伺服器紀錄**」中設定，格式位於畫面頂端。RaidProtect 本身的紀錄頻道（一般、管理、驗證碼）移到「**工具**」>「**RaidProtect 紀錄**」。
+- `/snipe` 與 `/modview` 的 snipe 部分現在能回溯到與[記憶體中的訊息](./features/logs.md#cache)相同的範圍（30 分鐘，Premium 為 24 小時），而不是一小時。
+- [ScamLens](./features/scam-images.md) 能更徹底地清除詐騙圖片洗版後殘留的訊息。
+- 驗證碼：「**難度**」視窗可選擇 Activity [提供的挑戰](./features/captcha.md#difficulty)：「**拼圖**」、「**連接圓點**」，或兩者皆選。
+- 驗證碼：若 Activity 無法開啟，再次點擊「**驗證**」會重新發送[在瀏覽器中驗證](./features/captcha.md#fallback)的連結，無需抄寫驗證碼。
+- `/modview` 會顯示成員何時必須重新通過驗證碼。
+- 對機器人按右鍵的「**處罰**」，只提供停權、軟停權、踢出與超時。
+- 修正：
+  - 驗證碼的踢出原因會註明是逾時還是嘗試次數用盡。
+  - 當成員身上還有另一個同類型的處罰在進行時，監禁或禁言不會再被過早解除。
+  - 已被 RaidProtect 退出的伺服器，其暫時性處罰不再一直處於等待狀態。
+  - 對 RaidProtect 本身按右鍵的「**處罰**」會顯示清楚的訊息。
+
+## 3.7.X 2026 年 12 月降臨曆，第 1 部分 {#3-7-0}
+
+從 12 月 1 日起，我們每天推出一項新功能：這就是 RaidProtect 的降臨曆。以下是第 1 至 11 天，從 3.7.0 到 3.7.12 版。第 12 天則是 [Logging Update](#3-8-0)。
 
 - **第 11 天（12/11），驗證碼與歡迎**：
   - 新增 [`/reverify`](./features/captcha.md#reverify) 指令，以及對成員按右鍵的「**送往驗證碼**」：他會失去身分組，重新完成驗證碼，通過後身分組會歸還給他。所有伺服器皆可使用。
@@ -86,24 +114,6 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
     - [HoneyPot](./features/honeypot.md) 與 [ScamLens](./features/scam-images.md) 不會再對同一則訊息處罰兩次。
     - 當[歡迎訊息](./features/onboarding.md#welcome-buttons)的某個表情符號被刪除時，訊息不會再因此失效。
     - `/joinlock` 的錯誤訊息更加清楚。
-
-## 3.8.0 Logging Update <span className="badge-experiment">實驗</span> {#3-8-0}
-
-:::info 實驗
-Logging Update 處於實驗階段，為 [Premium](/zh-TW/premium) 伺服器提供公開測試版。其內容仍可能變動。
-:::
-
-- 新的[伺服器紀錄](./features/logs.md)分為六個類別：頻道與身分組，伺服器，成員，訊息，語音，表情符號與反應。每個類別都有自己的頻道，每個類型都可以停用或[發送到其他地方](./features/logs.md#config)。
-- 每則紀錄都以執行者開頭（「@管理員 建立了頻道 #一般。」），並顯示修改前後的內容，包含權限。
-- 新的紀錄類型：Webhook、整合、新增或移除的機器人與其身分組、釘選的訊息、被移除的不活躍成員、加成、暱稱、表情符號、貼圖、音效板音效與反應。
-- 已刪除訊息的紀錄會註明刪除者。修改的訊息會顯示修改前後的內容，長訊息則只顯示有變更的行。
-- 語音紀錄：離開時顯示工作階段時長，並記錄工作人員的動作（靜音、拒聽、移動、中斷連線）與其執行者。
-- 三種[紀錄格式](./features/logs.md#format)：預設、嵌入與精簡。
-- 新的紀錄類型：Discord 的 AutoMod 規則、活動與感興趣的成員、舞台與發言、伺服器頭像，以及重新排序的身分組。
-- 取自審核日誌的紀錄會顯示執行者提供的原因。
-- 紀錄上的「**身分組**」、「**頻道**」與「**表情符號**」按鈕會開啟 [`/roleinfo`](./features/utilities.mdx#roleinfo)、[`/channel info`](./features/utilities.mdx#channel-info) 與 [`/emojis info`](./features/utilities.mdx#emojis-info) 的資訊卡。
-- [檢舉](./features/reports.md)新增「**伺服器上的訊息**」選項：檢舉的討論串會附上頻道的最新訊息，包含已刪除的訊息。
-- 僅限 **Premium**：精簡格式、語音紀錄（包含舞台）、反應紀錄與對活動感興趣的成員紀錄、複製已刪除訊息的附件、[記憶體中保留 24 小時的訊息](./features/logs.md#cache)（而非 30 分鐘），以及最多 15 個紀錄頻道（而非 3 個）。
 
 ## Identity Update <span className="badge-experiment">實驗</span> {#identity-update}
 

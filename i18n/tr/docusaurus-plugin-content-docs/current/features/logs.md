@@ -5,33 +5,28 @@ description: "RaidProtect logları Discord sunucunuzda olan her şeyi takip eder
 
 **Sunucu logları**, sunucunuzda olanların kaydını tutar: kimin bir kanal oluşturduğu, bir rolü değiştirdiği, bir mesajı sildiği veya bir üyenin ses kanalıyla bağlantısını kestiği. Her log, yapanıyla başlar (“@modo #genel kanalını oluşturdu.”) ve bir değişikliğin öncesini ve sonrasını gösterir.
 
-:::info Deneme: Logging Update
-Sunucu logları, **Logging Update**'in bir parçasıdır. Çıkışına kadar deneme aşamasındadır ve [Premium](/tr/premium) sunucular için herkese açık betadır.
-:::
-
 ## ⚙️ Logları yapılandırma {#config}
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Moderasyon**” sekmesini açın.
-3. “**Loglar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Sunucu logları**” bölümünü açın, ardından her aile için bir kanal seçin.
+3. “**Sunucu logları**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+4. Her aile için bir kanal seçin. [Log biçimi](#format) aynı ekranın üstünden ayarlanır.
 
-Her ailede iki liste bulunur:
+Türlerini ayarlamak için bir aileyi açın; iki liste bulunur:
 
 - **Gönderilen türler**: bir türün işaretini kaldırarak onu hiçbir yere göndermeyin.
 - **Başka kanaldaki türler**: bir türe ayrı bir kanal verin. Ayrı kanalı olmayan bir tür, ailesinin kanalını izler.
 
 **Sınırlar:** ücretsiz sürümde 3 farklı log kanalı, [Premium](/tr/premium) ile 15. Premium olmadan logları yalnızca ilk 3 kanal alır: diğerleri duraklatılır ve ayarları korunur.
 
-[Moderasyon loglarının](./moderation.mdx#logs) “**Genel**”, “**Moderasyon**” ve “**Captcha**” kanalları değişmez.
+RaidProtect'in kendi logları (“**Genel**”, “**Moderasyon**” ve “**Captcha**” kanalları) ayrı ayarlanır, “**Araçlar**” sekmesindeki “**RaidProtect logları**” bölümünden: [moderasyon loglarına](./moderation.mdx#logs) bakın.
 
 ## 📚 Log aileleri {#families}
 
 | Aile | Kaydedilenler |
 | --- | --- |
-| **Kanallar ve roller** | Oluşturulan, düzenlenen, silinen, katılınan, ayrılan veya bir üyenin çıkarıldığı kategoriler, kanallar, ses kanalları ve alt başlıklar, izinler dahil. Roller (ve yeni sıralamaları) ve webhook'lar. |
-| **Sunucu** | Rolleriyle birlikte eklenen veya çıkarılan botlar, entegrasyonlar, Discord AutoMod kuralları (eklenen veya çıkarılan kelime ve ifadelerle) ve planlanmış etkinlikler. Bir etkinlikle ilgilenen üyeler [Premium](/tr/premium)'a ayrılmıştır. |
-| **Üyeler** | Katılımlar (hesap yaşıyla) ve ayrılmalar (katılma tarihi ve rollerle), oluşturulan veya silinen davetler, kabul edilen kurallar, eklenen veya kaldırılan roller, takma adlar, sunucu avatarları, çıkarılan etkin olmayan üyeler ve takviyeler. |
+| **Teknik (sunucu, kanallar ve roller)** | Sunucuda yapılan değişiklikler. Oluşturulan, düzenlenen, silinen, katılınan, ayrılan veya bir üyenin çıkarıldığı kategoriler, kanallar, ses kanalları ve alt başlıklar, izinler dahil. Roller (ve yeni sıralamaları) ve webhook'lar. Rolleriyle birlikte eklenen veya çıkarılan botlar, entegrasyonlar, Discord AutoMod kuralları (eklenen veya çıkarılan kelime ve ifadelerle) ve planlanmış etkinlikler. Bir etkinlikle ilgilenen üyeler [Premium](/tr/premium)'a ayrılmıştır. |
+| **Üyeler** | Katılımlar (hesap yaşıyla) ve ayrılmalar (katılma tarihi ve rollerle), oluşturulan veya silinen davetler, kabul edilen kurallar, eklenen veya kaldırılan roller, takma adlar, avatarlar, çıkarılan etkin olmayan üyeler ve takviyeler. |
 | **Mesajlar** | Kimin sildiğiyle birlikte silinen mesajlar, düzenlenen mesajlar, toplu silmeler, sabitlenen veya sabitlemesi kaldırılan mesajlar. |
 | **Ses** <span className="badge-premium">Premium</span> | Katılımlar, oturum süresiyle ayrılmalar, kanal değişiklikleri, mikrofon, ses, kamera ve ekran paylaşımı. Ekibin eylemleri (susturma, sağırlaştırma, taşıma, bağlantıyı kesme) yapanıyla birlikte ayrı tutulur. Başlatılan, düzenlenen veya sona eren sahne etkinlikleri ve söz alan ya da el kaldıran üyeler. |
 | **Emojiler ve tepkiler** | Oluşturulan, düzenlenen veya silinen emojiler, çıkartmalar ve soundboard sesleri. Eklenen veya kaldırılan tepkiler [Premium](/tr/premium)'a ayrılmıştır ve varsayılan olarak işaretsizdir. |
@@ -44,7 +39,7 @@ RaidProtect'in kendisinin sildiği mesajlar (anti-spam, HoneyPot, anti-scam, `/c
 
 ## 🎨 Log biçimi {#format}
 
-Biçimi aynı ekrandaki “**Log biçimi**” bölümünden seçin.
+Biçimi sunucu loglarının ekranının üstündeki “**Log biçimi**” bölümünden seçin.
 
 | Biçim | Görünüm |
 | --- | --- |
@@ -60,6 +55,6 @@ Log türüne göre düğmeler eklenir: “**Kanalı gör**”, “**Mesajı gör
 
 ## 💾 Bellekteki mesajlar {#cache}
 
-Silinen bir mesajın içeriğini bulabilmek için RaidProtect son mesajları bellekte tutar: ücretsiz sürümde **30 dakika**, [Premium](/tr/premium) ile **24 saat**. Bu sürenin ötesinde log, içeriğin saklanmadığını belirtir. Aynı süre `/snipe` ve `/modview`'in snipe bölümü için de geçerlidir: Logging Update ile bir saat yerine bu süredeki mesajları gösterirler.
+Silinen bir mesajın içeriğini bulabilmek için RaidProtect son mesajları bellekte tutar: ücretsiz sürümde **30 dakika**, [Premium](/tr/premium) ile **24 saat**. Bu sürenin ötesinde log, içeriğin saklanmadığını belirtir. Aynı süre [`/snipe`](./moderation.mdx#snipe), `/modview`'in snipe bölümü ve [bildirimlerdeki](./reports.md) “**Sunucudaki mesajlar**” kutusu için de geçerlidir.
 
 Premium ile silinen mesajların ekleri de loga kopyalanır (dosya başına 10 MB, sunucu başına 100 MB, en eskiler önce değiştirilir).

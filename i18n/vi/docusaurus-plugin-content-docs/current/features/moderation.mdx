@@ -212,7 +212,7 @@ Dùng lệnh: ```/slowmode (delay) [duration] [channel] [reason] [--silent]```
 
 ## 🕵️ Lấy lại một tin nhắn đã xóa {#snipe}
 
-Lệnh `/snipe` hiển thị **các tin nhắn bị xóa trong giờ vừa qua** trong một kênh, từng trang một, từ mới nhất đến cũ nhất. Với [Logging Update](./logs.md), `/snipe` và phần snipe của `/modview` hiển thị các tin nhắn trong khoảng thời gian của nhật ký: **30 phút** ở phiên bản miễn phí, **24 giờ** với [Premium](/vi/premium), thay vì một giờ.
+Lệnh `/snipe` hiển thị **các tin nhắn bị xóa** của một kênh, từng trang một, từ mới nhất đến cũ nhất. Nó truy ngược xa bằng [tin nhắn trong bộ nhớ](./logs.md#cache): **30 phút** ở phiên bản miễn phí, **24 giờ** với [Premium](/vi/premium). Phần snipe của `/modview` theo cùng khoảng thời gian.
 
 Dùng lệnh: ```/snipe [user] [--channel=#channel]```
 
@@ -223,7 +223,7 @@ Dùng lệnh: ```/snipe [user] [--channel=#channel]```
 Từ phản hồi, bạn có thể **xử phạt tác giả** của một tin nhắn. Phản hồi chỉ hiển thị với riêng bạn.
 
 :::warning
-`/snipe` chỉ thấy các tin nhắn mà RaidProtect giữ trong bộ nhớ, trong một giờ. Chúng chỉ được giữ nếu “**Lưu đệm tin nhắn**” được bật (`/settings`, thẻ “**Tiện ích**”, tắt theo mặc định), hoặc nếu [chống spam](./anti-spam.mdx) hay [báo cáo](./reports.md) đang hoạt động, điều này tự động bật nó: dùng `/snipe` vào lúc đó sẽ ghi lại thiết lập, và nó vẫn bật ngay cả khi chống spam và báo cáo bị tắt sau này. Nếu không, lệnh cho biết bộ nhớ đệm tin nhắn đang tắt và đề nghị một quản trị viên bật nó (hoặc một thành viên được phép dùng `/settings` khi các quyền của Tích hợp được áp dụng).
+`/snipe` chỉ thấy các tin nhắn mà RaidProtect giữ trong bộ nhớ, trong 30 phút (24 giờ với [Premium](/vi/premium)). Chúng chỉ được giữ nếu “**Lưu đệm tin nhắn**” được bật (`/settings`, thẻ “**Tiện ích**”, tắt theo mặc định), hoặc nếu [chống spam](./anti-spam.mdx) hay [báo cáo](./reports.md) đang hoạt động, điều này tự động bật nó: dùng `/snipe` vào lúc đó sẽ ghi lại thiết lập, và nó vẫn bật ngay cả khi chống spam và báo cáo bị tắt sau này. Nếu không, lệnh cho biết bộ nhớ đệm tin nhắn đang tắt và đề nghị một quản trị viên bật nó (hoặc một thành viên được phép dùng `/settings` khi các quyền của Tích hợp được áp dụng).
 :::
 
 Để bật việc lưu đệm tin nhắn:
@@ -233,7 +233,7 @@ Từ phản hồi, bạn có thể **xử phạt tác giả** của một tin nh
 3. Nhấp vào “**Bật**” bên cạnh “**Lưu đệm tin nhắn**”.
 
 :::info
-Các tin nhắn này ở trong bộ nhớ một giờ và không bao giờ được ghi vào cơ sở dữ liệu. Lệnh `/privacy` hiển thị những gì RaidProtect lưu giữ về máy chủ của bạn.
+Các tin nhắn này ở trong bộ nhớ 30 phút (24 giờ với [Premium](/vi/premium)) và không bao giờ được ghi vào cơ sở dữ liệu. Lệnh `/privacy` hiển thị những gì RaidProtect lưu giữ về máy chủ của bạn.
 :::
 
 ## 🟢 Vai trò đang trực {#onduty}
@@ -262,13 +262,13 @@ Vai trò đang trực được những người kiểm duyệt của bạn tự 
 Theo mặc định, nhật ký kiểm duyệt được gửi vào kênh nhật ký chung của RaidProtect. Bạn có thể cấu hình một kênh nhật ký riêng để tách các hành động kiểm duyệt khỏi các nhật ký khác.
 
 1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Kiểm duyệt**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Nhật ký**”.
+2. Mở thẻ “**Tiện ích**”.
+3. Nhấp vào “**Cấu hình**” bên cạnh “**Nhật ký RaidProtect**”.
 4. Trong bộ chọn “**Kiểm duyệt**”, chọn kênh sẽ nhận nhật ký kiểm duyệt, hoặc dùng nút “**Tạo một cái cho tôi**”.
 
 <Settings start="logs" />
 
-Màn hình “**Nhật ký**” gồm ba kênh: “**Chung**”, “**Kiểm duyệt**” và “**Captcha**”. Một kênh “**Kiểm duyệt**” hoặc “**Captcha**” để trống sẽ chuyển nhật ký của nó về kênh chung. Công tắc “**Nhật ký kiểm duyệt thụ động**” chọn xem RaidProtect có ghi cả những hành động thực hiện mà không qua bot hay không. Kênh, vai trò, thành viên, tin nhắn và thoại có [nhật ký máy chủ](./logs.md) riêng.
+Màn hình “**Nhật ký RaidProtect**” gồm ba kênh: “**Chung**”, “**Kiểm duyệt**” và “**Captcha**”. Một kênh “**Kiểm duyệt**” hoặc “**Captcha**” để trống sẽ chuyển nhật ký của nó về kênh chung. Công tắc “**Nhật ký kiểm duyệt thụ động**” chọn xem RaidProtect có ghi cả những hành động thực hiện mà không qua bot hay không. Kênh, vai trò, thành viên, tin nhắn và thoại có [nhật ký máy chủ](./logs.md) riêng, được chỉnh trong thẻ “**Kiểm duyệt**”.
 
 Mỗi thiết lập được sửa từ `/settings` cũng để lại dấu vết trong kênh nhật ký “**Chung**”: “@modo đã sửa **Mô-đun › Tùy chọn**: trước → sau.” Được bao gồm, trong số khác, captcha, chống spam, chống raid, ScamLens và các danh sách hình ảnh, Máy chủ khác, HoneyPot, slowmode phòng ngừa, tuổi tối thiểu, hình phạt, tài khoản phụ, bản tóm tắt minh bạch, múi giờ và lưu đệm tin nhắn. Một thiết lập bị RaidProtect tự động tắt được ghi là “tự động”. Không có gì được ghi nếu giá trị không đổi.
 
@@ -276,7 +276,7 @@ Mỗi thiết lập được sửa từ `/settings` cũng để lại dấu vế
 
 ### Vì sao /snipe không tìm thấy tin nhắn nào?
 
-RaidProtect chỉ giữ tin nhắn trong bộ nhớ nếu việc lưu đệm tin nhắn được bật trong thẻ “**Tiện ích**” của `/settings`, hoặc nếu chống spam hay báo cáo đang hoạt động. Chỉ có giờ vừa qua là khả dụng.
+RaidProtect chỉ giữ tin nhắn trong bộ nhớ nếu việc lưu đệm tin nhắn được bật trong thẻ “**Tiện ích**” của `/settings`, hoặc nếu chống spam hay báo cáo đang hoạt động. Chỉ các tin nhắn trong 30 phút gần nhất là khả dụng, 24 giờ với [Premium](/vi/premium).
 
 ### Cần quyền gì để dùng /onduty?
 

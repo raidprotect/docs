@@ -31,7 +31,7 @@ Gerçekleştirdiği eylemler hakkında sizi bilgilendirmek için RaidProtect'in 
 
 - **Botun doğru şekilde başlatıldığını kontrol edin.** Bu normalde otomatik yapılır, ancak [`/setup` komutuyla](../setup.md#install) başlatmayı zorlayabilirsiniz. Log kanalı otomatik olarak oluşmalıdır.
 
-- **Bir kanalı elle tanımlayın.** Hiçbir şey işe yaramazsa panik yapmayın, log kanalını kendiniz de seçebilirsiniz! [`/settings` komutunu](../setup.md#settings) çalıştırın, “**Moderasyon**” sekmesini açın, ardından “**Loglar**” yanındaki “**Yapılandır**” düğmesine tıklayın. Orada genel bir kanal ve isterseniz moderasyona ayrılmış bir kanal ile captcha'ya ayrılmış bir kanal seçebilirsiniz: boş bırakılırsa bu ikisi genel kanala döner.
+- **Bir kanalı elle tanımlayın.** Hiçbir şey işe yaramazsa panik yapmayın, log kanalını kendiniz de seçebilirsiniz! [`/settings` komutunu](../setup.md#settings) çalıştırın, “**Araçlar**” sekmesini açın, ardından “**RaidProtect logları**” yanındaki “**Yapılandır**” düğmesine tıklayın. Orada genel bir kanal ve isterseniz moderasyona ayrılmış bir kanal ile captcha'ya ayrılmış bir kanal seçebilirsiniz: boş bırakılırsa bu ikisi genel kanala döner.
 
 ## Bir kullanıcı spam yaptı ama bot ona yaptırım uygulamadı {#anti-spam}
 
@@ -63,7 +63,7 @@ Bu sorun nispeten yaygındır, ancak **sunucunuzun yapılandırmasına** bağlı
 
 ## /snipe komutu hiçbir mesaj bulamıyor {#snipe}
 
-[`/snipe` komutu](../features/moderation.mdx#snipe), RaidProtect'in bellekte bir saat boyunca tuttuğu mesajları okur. Etkin anti-spam veya bildirim yoksa bu önbellekleme varsayılan olarak kapalıdır: [`/settings`](../setup.md#settings) komutunun “**Araçlar**” sekmesinde “**Mesaj önbelleği**”ni etkinleştirin. Yalnızca etkinleştirildikten sonra silinen mesajlar bulunabilir.
+[`/snipe` komutu](../features/moderation.mdx#snipe), RaidProtect'in bellekte 30 dakika boyunca (Premium'da 24 saat) tuttuğu mesajları okur. Etkin anti-spam veya bildirim yoksa bu önbellekleme varsayılan olarak kapalıdır: [`/settings`](../setup.md#settings) komutunun “**Araçlar**” sekmesinde “**Mesaj önbelleği**”ni etkinleştirin. Yalnızca etkinleştirildikten sonra silinen mesajlar bulunabilir.
 
 ## Bir kanalı kilitlediğimde kullanıcılar hâlâ konuşabiliyor {#lock}
 

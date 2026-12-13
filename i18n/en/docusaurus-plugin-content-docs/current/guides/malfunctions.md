@@ -31,7 +31,7 @@ To notify you of the actions it takes, RaidProtect needs a logs channel. This ch
 
 - **Check that the bot is properly initialized.** This is normally done automatically, but you can force this initialization with the [`/setup` command](../setup.md#install). The logs channel should be created automatically.
 
-- **Manually set a channel.** If nothing works, don't panic, you can manually choose the channel the bot will use for logs! Run the [`/settings` command](../setup.md#settings), open the "**Moderation**" tab then click "**Configure**" next to "**Logs**". You can choose a general channel there, and if you wish a channel dedicated to moderation and another one to the captcha: left empty, these two fall back to the general channel.
+- **Manually set a channel.** If nothing works, don't panic, you can manually choose the channel the bot will use for logs! Run the [`/settings` command](../setup.md#settings), open the "**Utilities**" tab then click "**Configure**" next to "**RaidProtect logs**". You can choose a general channel there, and if you wish a channel dedicated to moderation and another one to the captcha: left empty, these two fall back to the general channel.
 
 ## A user spammed, but the bot did not sanction them {#anti-spam}
 
@@ -63,7 +63,7 @@ This problem is relatively common, but depends on **your server's configuration*
 
 ## The /snipe command finds no message {#snipe}
 
-The [`/snipe` command](../features/moderation.mdx#snipe) reads the messages that RaidProtect keeps in memory for one hour. Without active anti-spam or reports, this caching is off by default: enable "**Message caching**" in the "**Utilities**" tab of [`/settings`](../setup.md#settings). Only messages deleted after it was enabled can be retrieved.
+The [`/snipe` command](../features/moderation.mdx#snipe) reads the messages that RaidProtect keeps in memory, for 30 minutes (24 hours with [Premium](/en/premium)). Without active anti-spam or reports, this caching is off by default: enable "**Message caching**" in the "**Utilities**" tab of [`/settings`](../setup.md#settings). Only messages deleted after it was enabled can be retrieved.
 
 ## Users can still talk when I lock a channel {#lock}
 

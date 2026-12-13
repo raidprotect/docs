@@ -40,7 +40,7 @@ A mensagem “**Sistema de verificação**” permanece no lugar para todos os r
 
 O botão “**Verificar**” abre a **Activity RaidProtect**: o membro resolve um pequeno quebra-cabeça diretamente no Discord, no computador ou no celular, com as cores do seu servidor e com os links de canal do seu [Processo de integração](../guides/onboarding.md). Em um servidor [Premium](/pt/premium) que tem um ícone, ele aparece no lugar do logo do RaidProtect. Uma vez verificado, ele descobre ali seu [cartão de boas-vindas](./onboarding.md#welcome-message).
 
-A Activity sorteia um dos seus dois desafios:
+A Activity sorteia um dos seus dois desafios, entre os marcados na [Dificuldade](#difficulty):
 
 - **Arrastar a peça:** o membro arrasta o logo (ou o ícone do seu servidor) até o lugar dele.
 - **Ligar os pontos:** o membro traça uma linha que liga os pontos na ordem (de 1 a 4, por exemplo), sem levantar o dedo.
@@ -62,9 +62,7 @@ Durante um raid, ou para um membro que acabou de falhar, a Activity pode apresen
 
 ### Se a Activity não abrir {#fallback}
 
-Em alguns dispositivos, a Activity não inicia. Depois de alguns segundos, o membro recebe então um botão “**Verificar no navegador**”: a mesma verificação abre no navegador dele, onde ele se conecta com o Discord. O link passa pelo proxy do Discord, então o RaidProtect também não vê ali o endereço IP dele.
-
-Como último recurso, se a página também não abrir, um novo clique em “**Verificar**” oferece “**Digitar um código**”: o membro digita o código de uma imagem no [teclado no Discord](#keypad), e um código correto passa então por revisão da sua equipe antes que o membro entre.
+Em alguns dispositivos, a Activity não inicia. Depois de alguns segundos, o membro recebe então um botão “**Verificar no navegador**”: a mesma verificação abre no navegador dele, onde ele se conecta com o Discord. O link passa pelo proxy do Discord, então o RaidProtect também não vê ali o endereço IP dele. Se a página também não abrir, um novo clique em “**Verificar**” reenvia o mesmo link.
 
 ### O teclado no Discord {#keypad}
 
@@ -166,7 +164,7 @@ O acionamento **Inteligente** avalia o perfil de cada recém-chegado. Um membro 
 
 ### Dificuldade {#difficulty}
 
-A linha “**Dificuldade**” resume três configurações. Clique em “**Editar**” ao lado para alterá-las em uma janela.
+A linha “**Dificuldade**” resume estas configurações. Clique em “**Editar**” ao lado para alterá-las em uma janela.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -174,7 +172,8 @@ A linha “**Dificuldade**” resume três configurações. Clique em “**Edita
 |---|---|---|
 | “**Tentativas**” | de 1 a 10 tentativas | 3 tentativas |
 | “**Tentativas esgotadas**” | “**Tentativas esgotadas: Expulsar**”, “**Tentativas esgotadas: Jail**” ou “**Tentativas esgotadas: Bloquear 10 min**” | Expulsar |
-| “**Tempo de resolução**” | Desativado, 15, 30 ou 45 segundos, 1, 2, 3 ou 5 minutos: o tempo concedido para resolver o quebra-cabeça, contado desde a primeira prova. Um código digitado como último recurso tem pelo menos 2 minutos | 30 segundos |
+| “**Tempo de resolução**” | Desativado, 15, 30 ou 45 segundos, 1, 2, 3 ou 5 minutos: o tempo concedido para resolver o quebra-cabeça, contado desde a primeira prova | 30 segundos |
+| “**Provas oferecidas**” | “**Quebra-cabeça**” (arrastar a peça até o seu lugar) e “**Ligar os pontos**”, pelo menos uma: cada nova prova é sorteada entre as marcadas. Somente com a Activity | As duas |
 
 :::info
 A escolha “**Tentativas esgotadas: Jail**” coloca o membro no [jail](./sanctions.mdx#jail) em vez de expulsá-lo. Para isso, é necessário um cargo Jail configurado na aba “**Moderação**” > “**Sanções**”. A escolha “**Tentativas esgotadas: Bloquear 10 min**” mantém o membro no servidor: ele espera 10 minutos e recomeça com tentativas renovadas.
@@ -224,7 +223,7 @@ Um membro que recusa sofre a sua ação de falha, como após tentativas esgotada
 
 ### Logs {#logs}
 
-Se o seu servidor for popular, os logs relacionados ao captcha podem sobrecarregar o seu canal de logs principal. O botão “**Editar**” da linha “**Logs**” os envia para outro canal. Você também encontra essa configuração na aba “**Moderação**” > “**Logs**”, na linha “**Captcha**”.
+Se o seu servidor for popular, os logs relacionados ao captcha podem sobrecarregar o seu canal de logs principal. O botão “**Editar**” da linha “**Logs**” os envia para outro canal. Você também encontra essa configuração na aba “**Utilitários**” > “**Logs RaidProtect**”, na linha “**Captcha**”.
 
 ### Alertas da tela Captcha {#alerts}
 
@@ -290,7 +289,7 @@ O captcha trabalha com as outras proteções das chegadas:
 
 ### Quanto tempo o membro tem para resolver o captcha?
 
-O membro tem 3 tentativas por padrão (1 a 10) e 30 segundos por padrão para resolver o quebra-cabeça (desativável, até 5 minutos), contados desde a primeira prova. Nenhum prazo de expulsão é aplicado por padrão, mas você pode definir um de até 30 minutos.
+O membro tem 3 tentativas por padrão (1 a 10) e 30 segundos por padrão para resolver o quebra-cabeça (desativável, até 5 minutos), contados desde a primeira prova. Nenhum prazo de expulsão é aplicado por padrão, mas você pode definir um de até 1 hora (24 horas com o [Premium](/pt/premium)).
 
 ### O que acontece se um membro falhar no captcha?
 

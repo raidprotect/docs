@@ -5,33 +5,28 @@ description: "Los logs de RaidProtect siguen todo lo que pasa en tu servidor de 
 
 Los **logs del servidor** guardan un registro de lo que pasa en tu servidor: quién creó un canal, cambió un rol, eliminó un mensaje o desconectó a un miembro de un canal de voz. Cada log empieza por su autor («@modo ha creado el canal #general.») y muestra el antes y el después de una modificación.
 
-:::info Experimental: Logging Update
-Los logs del servidor forman parte de la **Logging Update**. Hasta su lanzamiento, están en fase experimental, en beta pública para los servidores [Premium](/es/premium).
-:::
-
 ## ⚙️ Configurar los logs {#config}
 
 1. Ejecuta el [comando `/settings`](../setup.md#settings).
 2. Abre la pestaña “**Moderación**”.
-3. Haz clic en “**Configurar**” junto a “**Logs**”.
-4. Abre “**Logs del servidor**” y elige un canal para cada familia.
+3. Haz clic en “**Configurar**” junto a “**Logs del servidor**”.
+4. Elige un canal para cada familia. El [formato de los logs](#format) se ajusta en la parte superior de la misma pantalla.
 
-En cada familia, dos listas:
+Abre una familia para ajustar sus tipos, con dos listas:
 
 - **Tipos enviados**: desmarca un tipo para no enviarlo a ningún sitio.
 - **Tipos en otro canal**: da un canal aparte a un tipo. Un tipo sin canal aparte sigue el canal de su familia.
 
 **Límites:** 3 canales de logs distintos en la versión gratuita, 15 con [Premium](/es/premium). Sin Premium, solo los 3 primeros canales reciben los logs: los demás quedan en pausa y sus ajustes se conservan.
 
-Los canales “**General**”, “**Moderación**” y “**Captcha**” de los [logs de moderación](./moderation.mdx#logs) no cambian.
+Los logs del propio RaidProtect (canales “**General**”, “**Moderación**” y “**Captcha**”) se ajustan aparte, en la pestaña “**Utilidades**” > “**Logs RaidProtect**”: ver los [logs de moderación](./moderation.mdx#logs).
 
 ## 📚 Familias de logs {#families}
 
 | Familia | Lo que se registra |
 | --- | --- |
-| **Canales y roles** | Categorías, canales, canales de voz e hilos creados, modificados, eliminados, a los que se une o que abandona un miembro, o de los que se retira a un miembro, permisos incluidos. Roles (y su nuevo orden) y webhooks. |
-| **Servidor** | Bots añadidos o retirados con su rol, integraciones, reglas del AutoMod de Discord (con las palabras y expresiones añadidas o retiradas) y eventos programados. Los miembros interesados en un evento están reservados a [Premium](/es/premium). |
-| **Miembros** | Llegadas (con la antigüedad de la cuenta) y salidas (con la fecha de llegada y los roles), invitaciones creadas o eliminadas, reglamento aceptado, roles añadidos o retirados, apodos, avatares de servidor, miembros inactivos retirados y boosts. |
+| **Técnica (servidor, canales y roles)** | Modificaciones del servidor. Categorías, canales, canales de voz e hilos creados, modificados, eliminados, a los que se une o que abandona un miembro, o de los que se retira a un miembro, permisos incluidos. Roles (y su nuevo orden) y webhooks. Bots añadidos o retirados con su rol, integraciones, reglas del AutoMod de Discord (con las palabras y expresiones añadidas o retiradas) y eventos programados. Los miembros interesados en un evento están reservados a [Premium](/es/premium). |
+| **Miembros** | Llegadas (con la antigüedad de la cuenta) y salidas (con la fecha de llegada y los roles), invitaciones creadas o eliminadas, reglamento aceptado, roles añadidos o retirados, apodos, avatares, miembros inactivos retirados y boosts. |
 | **Mensajes** | Mensajes eliminados, con quién los eliminó, mensajes modificados, eliminaciones masivas, mensajes fijados o desfijados. |
 | **Voz** <span className="badge-premium">Premium</span> | Llegadas, salidas con la duración de la sesión, cambios de canal, micrófono, sonido, cámara y pantalla compartida. Las acciones del equipo (silenciar, ensordecer, mover, desconectar) van aparte, con su autor. Escenarios iniciados, modificados o terminados, y miembros que toman la palabra o levantan la mano. |
 | **Emojis y reacciones** | Emojis, stickers y sonidos de la soundboard creados, modificados o eliminados. Las reacciones añadidas o retiradas están reservadas a [Premium](/es/premium) y desmarcadas por defecto. |
@@ -44,7 +39,7 @@ Los mensajes eliminados por el propio RaidProtect (anti-spam, HoneyPot, anti-est
 
 ## 🎨 Formato de los logs {#format}
 
-Elige el formato en “**Formato de los logs**”, en la misma pantalla.
+Elige el formato en “**Formato de los logs**”, en la parte superior de la pantalla de los logs del servidor.
 
 | Formato | Visualización |
 | --- | --- |
@@ -60,6 +55,6 @@ Según el tipo de log, se adjuntan botones: “**Ver el canal**”, “**Ver el 
 
 ## 💾 Mensajes en memoria {#cache}
 
-Para recuperar el contenido de un mensaje eliminado, RaidProtect guarda los mensajes recientes en memoria: **30 minutos** en la versión gratuita, **24 horas** con [Premium](/es/premium). Pasado ese tiempo, el log indica que el contenido no se ha conservado. La misma ventana vale para `/snipe` y para la parte snipe de `/modview`: con la Logging Update, muestran los mensajes de esa ventana en lugar de una hora.
+Para recuperar el contenido de un mensaje eliminado, RaidProtect guarda los mensajes recientes en memoria: **30 minutos** en la versión gratuita, **24 horas** con [Premium](/es/premium). Pasado ese tiempo, el log indica que el contenido no se ha conservado. La misma ventana vale para [`/snipe`](./moderation.mdx#snipe), la parte snipe de `/modview` y la casilla “**Mensajes en el servidor**” de los [reportes](./reports.md).
 
 Con Premium, los archivos adjuntos de los mensajes eliminados también se copian en el log (10 MB por archivo, 100 MB por servidor, los más antiguos se reemplazan primero).

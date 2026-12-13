@@ -8588,5 +8588,49 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 Stunde"
+  },
+  "mockup.v2.captcha.diffPuzzles": {
+    "message": "Angebotene Aufgaben: **Puzzle, Punkte verbinden**",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.diffDocActivity": {
+    "message": "Die Anzahl der Versuche und was nach dem letzten passiert, die Zeit zum Lösen des Puzzles, gezählt ab der ersten Aufgabe, und die angebotenen Aufgaben: Jede neue Aufgabe wird zufällig unter den angehakten gezogen.",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzles": {
+    "message": "Angebotene Aufgaben",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSlider": {
+    "message": "Puzzle",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSliderDesc": {
+    "message": "Das Teil an seinen Platz ziehen",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDots": {
+    "message": "Punkte verbinden",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDotsDesc": {
+    "message": "Die nummerierten Punkte der Reihe nach verbinden, ohne den Finger abzusetzen",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.logs.server": {
+    "message": "Server-Logs",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverValue": {
+    "message": "0/5 Familien mit einem Kanal verbunden",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverHint": {
+    "message": "Kanäle, Rollen, Server, Einladungen, Mitglieder, Nachrichten und Sprachkanäle.",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.raidprotect": {
+    "message": "RaidProtect-Logs",
+    "description": "/settings V2 mockup: Home tab"
   }
 }

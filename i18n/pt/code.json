@@ -8588,5 +8588,49 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 hora"
+  },
+  "mockup.v2.captcha.diffPuzzles": {
+    "message": "Provas oferecidas: **Quebra-cabeça, Ligar os pontos**",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.diffDocActivity": {
+    "message": "O número de tentativas e o que acontece quando se esgotam, o tempo para resolver o quebra-cabeça, contado desde a primeira prova, e as provas oferecidas: cada nova prova é sorteada entre as marcadas.",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzles": {
+    "message": "Provas oferecidas",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSlider": {
+    "message": "Quebra-cabeça",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleSliderDesc": {
+    "message": "Arrastar a peça até o seu lugar",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDots": {
+    "message": "Ligar os pontos",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.captcha.puzzleDotsDesc": {
+    "message": "Ligar os pontos numerados na ordem, sem levantar o dedo",
+    "description": "/settings V2 mockup: Arrivals tab"
+  },
+  "mockup.v2.logs.server": {
+    "message": "Logs do servidor",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverValue": {
+    "message": "0/5 famílias ligadas a um canal",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.serverHint": {
+    "message": "Canais, cargos, servidor, convites, membros, mensagens e voz.",
+    "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.logs.raidprotect": {
+    "message": "Logs RaidProtect",
+    "description": "/settings V2 mockup: Home tab"
   }
 }

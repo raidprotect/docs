@@ -40,7 +40,7 @@ Le message “**Système de vérification**” reste en place pour tous les arri
 
 Le bouton “**Vérifier**” ouvre l'**Activity RaidProtect** : le membre résout un petit puzzle directement dans Discord, sur ordinateur comme sur mobile, aux couleurs de votre serveur et avec les liens de salon de votre [Processus d'accueil](../guides/onboarding.md). Sur un serveur [Premium](/premium) qui a une icône, elle s'affiche à la place du logo RaidProtect. Une fois vérifié, il y découvre sa [carte de bienvenue](./onboarding.md#welcome-message).
 
-L'Activity tire au hasard l'une de ses deux épreuves :
+L'Activity tire au hasard l'une de ses deux épreuves, parmi celles cochées dans la [Difficulté](#difficulty) :
 
 - **Glisser la pièce :** le membre fait glisser le logo (ou l'icône de votre serveur) jusqu'à son emplacement.
 - **Relier les points :** le membre trace un trait qui relie les points dans l'ordre (de 1 à 4, par exemple), sans lever le doigt.
@@ -62,9 +62,7 @@ Pendant un raid, ou pour un membre qui vient d'échouer, l'Activity peut servir 
 
 ### Si l'Activity ne s'ouvre pas {#fallback}
 
-Sur certains appareils, l'Activity ne se lance pas. Au bout de quelques secondes, le membre reçoit alors un bouton “**Vérifier dans le navigateur**” : la même vérification s'ouvre dans son navigateur, où il se connecte avec Discord. Le lien passe par le proxy de Discord, donc RaidProtect n'y voit pas davantage son adresse IP.
-
-En dernier recours, si la page ne s'ouvre pas non plus, un nouveau clic sur “**Vérifier**” propose “**Saisir un code**” : le membre tape le code d'une image sur le [pavé dans Discord](#keypad), et un code correct passe alors en revue par votre équipe avant que le membre entre.
+Sur certains appareils, l'Activity ne se lance pas. Au bout de quelques secondes, le membre reçoit alors un bouton “**Vérifier dans le navigateur**” : la même vérification s'ouvre dans son navigateur, où il se connecte avec Discord. Le lien passe par le proxy de Discord, donc RaidProtect n'y voit pas davantage son adresse IP. Si la page ne s'ouvre pas non plus, un nouveau clic sur “**Vérifier**” renvoie le même lien.
 
 ### Le pavé dans Discord {#keypad}
 
@@ -166,7 +164,7 @@ Le déclenchement **Intelligent** évalue le profil de chaque arrivant. Un membr
 
 ### Difficulté {#difficulty}
 
-La ligne “**Difficulté**” résume trois réglages. Cliquez sur “**Modifier**” à côté pour les changer dans une fenêtre.
+La ligne “**Difficulté**” résume ces réglages. Cliquez sur “**Modifier**” à côté pour les changer dans une fenêtre.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -174,7 +172,8 @@ La ligne “**Difficulté**” résume trois réglages. Cliquez sur “**Modifie
 |---|---|---|
 | “**Essais**” | de 1 à 10 essais | 3 essais |
 | “**Essais épuisés**” | “**Essais épuisés : Expulser**”, “**Essais épuisés : Jail**” ou “**Essais épuisés : Bloquer 10 min**” | Expulser |
-| “**Temps de résolution**” | Désactivé, 15, 30 ou 45 secondes, 1, 2, 3 ou 5 minutes : le temps laissé pour résoudre le puzzle, compté dès la première épreuve. Un code saisi en dernier recours garde au moins 2 minutes | 30 secondes |
+| “**Temps de résolution**” | Désactivé, 15, 30 ou 45 secondes, 1, 2, 3 ou 5 minutes : le temps laissé pour résoudre le puzzle, compté dès la première épreuve | 30 secondes |
+| “**Épreuves proposées**” | “**Puzzle**” (glisser la pièce jusqu'à son emplacement) et “**Relier les points**”, au moins une : chaque nouvelle épreuve est tirée au hasard parmi celles cochées. Seulement avec l'Activity | Les deux |
 
 :::info
 Le choix “**Essais épuisés : Jail**” place le membre au [jail](./sanctions.mdx#jail) au lieu de l'expulser. Il faut pour cela un Rôle de Jail configuré dans l'onglet “**Modération**” > “**Sanctions**”. Le choix “**Essais épuisés : Bloquer 10 min**” garde le membre sur le serveur : il attend 10 minutes, puis recommence avec des essais neufs.
@@ -224,7 +223,7 @@ Un membre qui refuse subit votre action d'échec, comme après des essais épuis
 
 ### Logs {#logs}
 
-Si votre serveur est populaire, les logs liés au captcha peuvent encombrer votre salon de logs principal. Le bouton “**Modifier**” de la ligne “**Logs**” les envoie dans un autre salon. Vous retrouvez aussi ce réglage dans l'onglet “**Modération**” > “**Logs**”, à la ligne “**Captcha**”.
+Si votre serveur est populaire, les logs liés au captcha peuvent encombrer votre salon de logs principal. Le bouton “**Modifier**” de la ligne “**Logs**” les envoie dans un autre salon. Vous retrouvez aussi ce réglage dans l'onglet “**Utilitaires**” > “**Logs RaidProtect**”, à la ligne “**Captcha**”.
 
 ### Alertes de l'écran Captcha {#alerts}
 
@@ -290,7 +289,7 @@ Le captcha travaille avec les autres protections des arrivées :
 
 ### Combien de temps a-t-on pour résoudre le captcha ?
 
-Le membre a 3 essais par défaut (1 à 10) et 30 secondes par défaut pour résoudre le puzzle (désactivable, jusqu'à 5 minutes), compté dès la première épreuve. Aucun délai d'expulsion n'est appliqué par défaut, mais vous pouvez en régler un jusqu'à 30 minutes.
+Le membre a 3 essais par défaut (1 à 10) et 30 secondes par défaut pour résoudre le puzzle (désactivable, jusqu'à 5 minutes), compté dès la première épreuve. Aucun délai d'expulsion n'est appliqué par défaut, mais vous pouvez en régler un jusqu'à 1 heure (24 heures avec le [Premium](/premium)).
 
 ### Que se passe-t-il si un membre échoue le captcha ?
 

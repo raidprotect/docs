@@ -13,7 +13,7 @@ Quand un utilisateur rejoint votre serveur, le [mode raid](./raid-mode.md#action
 
 ## 👋 Message de bienvenue {#welcome-message}
 
-Le message de bienvenue est envoyé dans le salon de votre choix quand un membre est admis sur le serveur. Il contient une **carte de bienvenue** générée pour chaque membre (son avatar, « Bienvenue sur » suivi du nom du serveur, et son numéro de membre, sans compter les bots), précédée de votre texte si vous en avez écrit un.
+Le message de bienvenue est envoyé dans le salon de votre choix quand un membre est admis sur le serveur. Il contient une **carte de bienvenue** générée pour chaque membre (son avatar, « Bienvenue sur » suivi du nom du serveur, et son numéro de membre, sans compter les bots), précédée de votre texte si vous en avez écrit un. Pour repérer les bots, RaidProtect a besoin de la permission **Gérer le serveur** : sans elle, l'écran du message de bienvenue vous prévient, et le numéro de la carte comme `{server.human_count}` comptent aussi les bots.
 
 <Settings start="welcome" />
 

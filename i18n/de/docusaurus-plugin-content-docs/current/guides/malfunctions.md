@@ -31,7 +31,7 @@ Um Sie über die durchgeführten Aktionen zu informieren, benötigt RaidProtect 
 
 - **Überprüfen Sie, ob der Bot korrekt initialisiert ist.** Dies geschieht normalerweise automatisch, aber Sie können diese Initialisierung mit dem [Befehl `/setup`](../setup.md#install) erzwingen. Der Log-Kanal sollte automatisch erstellt werden.
 
-- **Legen Sie manuell einen Kanal fest.** Wenn nichts funktioniert, keine Panik, Sie können den Log-Kanal selbst wählen! Führen Sie den [Befehl `/settings`](../setup.md#settings) aus, öffnen Sie den Tab „**Moderation**“ und klicken Sie neben „**Logs**“ auf „**Konfigurieren**“. Dort können Sie einen allgemeinen Kanal wählen und, wenn Sie möchten, einen Kanal für die Moderation und einen weiteren für das Captcha: Bleiben diese beiden leer, fallen sie auf den allgemeinen Kanal zurück.
+- **Legen Sie manuell einen Kanal fest.** Wenn nichts funktioniert, keine Panik, Sie können den Log-Kanal selbst wählen! Führen Sie den [Befehl `/settings`](../setup.md#settings) aus, öffnen Sie den Tab „**Werkzeuge**“ und klicken Sie neben „**RaidProtect-Logs**“ auf „**Konfigurieren**“. Dort können Sie einen allgemeinen Kanal wählen und, wenn Sie möchten, einen Kanal für die Moderation und einen weiteren für das Captcha: Bleiben diese beiden leer, fallen sie auf den allgemeinen Kanal zurück.
 
 ## Ein Benutzer hat gespammt, aber der Bot hat ihn nicht sanktioniert {#anti-spam}
 
@@ -63,7 +63,7 @@ Dieses Problem tritt relativ häufig auf, hängt aber von **der Konfiguration Ih
 
 ## Der Befehl /snipe findet keine Nachricht {#snipe}
 
-Der [Befehl `/snipe`](../features/moderation.mdx#snipe) liest die Nachrichten, die RaidProtect eine Stunde lang im Speicher hält. Ohne aktiven Anti-Spam oder aktive Meldungen ist diese Zwischenspeicherung standardmäßig abgeschaltet: Aktivieren Sie „**Nachrichten-Zwischenspeicher**“ im Tab „**Werkzeuge**“ von [`/settings`](../setup.md#settings). Nur Nachrichten, die nach der Aktivierung gelöscht wurden, können wiedergefunden werden.
+Der [Befehl `/snipe`](../features/moderation.mdx#snipe) liest die Nachrichten, die RaidProtect 30 Minuten lang im Speicher hält (24 Stunden mit [Premium](/de/premium)). Ohne aktiven Anti-Spam oder aktive Meldungen ist diese Zwischenspeicherung standardmäßig abgeschaltet: Aktivieren Sie „**Nachrichten-Zwischenspeicher**“ im Tab „**Werkzeuge**“ von [`/settings`](../setup.md#settings). Nur Nachrichten, die nach der Aktivierung gelöscht wurden, können wiedergefunden werden.
 
 ## Benutzer können weiterhin schreiben, wenn ich einen Kanal sperre {#lock}
 
