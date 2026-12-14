@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         "Các [nhật ký](/docs/features/logs) của cùng một kênh được gộp vào một tin nhắn duy nhất.",
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: "Cấp bậc cho Vai trò Tag",
+      items: [
+        "[Vai trò Tag](/docs/features/tag-role#tiers) có các **cấp bậc**: thành viên giữ tag của máy chủ càng lâu thì càng nhận được nhiều vai trò.",
+        "1 cấp bậc ở bản miễn phí ngoài vai trò của tag, 4 với **Premium**, và có thể chỉnh thâm niên bằng tay cho từng thành viên.",
+        "Thời gian ân hạn giữ lại các vai trò khi tag bị gỡ: 1 phút, tối đa 1 giờ với **Premium**.",
+        "[ScamLens](/docs/features/scam-images): chỉ một nhật ký cho mỗi vụ lừa đảo, được cập nhật sau mỗi tin nhắn bị xóa.",
+      ],
+    },
   },
 };
 

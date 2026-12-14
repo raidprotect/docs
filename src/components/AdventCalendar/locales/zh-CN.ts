@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         "同一频道的[日志](/docs/features/logs)会合并为一条消息。",
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: "标签角色的等级",
+      items: [
+        "[标签角色](/docs/features/tag-role#tiers)新增**等级**：成员佩戴服务器标签的时间越长，获得的角色越多。",
+        "免费版在标签角色之外有 1 个等级，**Premium** 有 4 个，还可以为每位成员手动设置资历。",
+        "移除标签时，宽限时间会让成员暂时保留角色：1 分钟，**Premium** 最长 1 小时。",
+        "[ScamLens](/docs/features/scam-images)：每起诈骗事件只有一条日志，每删除一条消息就会更新。",
+      ],
+    },
   },
 };
 

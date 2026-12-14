@@ -7,6 +7,29 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Entdecken Sie die detaillierte Liste der Änderungen an RaidProtect.
 
+## 3.8.X Adventskalender im Dezember 2026, Teil 2 {#3-8-1}
+
+Nach der [Logging Update](#3-8-0) an Tag 12 geht der Adventskalender mit einer Neuerung pro Tag weiter. Die Tage 1 bis 11 stehen in [Teil 1](#3-7-0).
+
+- **Tag 14 (14/12), Tag-Rolle und ScamLens**:
+  - [Tag-Rolle](./features/tag-role.md#tiers): **Stufen** auf allen Servern. Ein Mitglied, das den Server-Tag behält, erhält mit der Zeit weitere Rollen, jede nach einer Dauer Ihrer Wahl (bis zu 1 Jahr). 1 Stufe in der kostenlosen Version zusätzlich zur Tag-Rolle und 4 mit **Premium**. Die Stufen werden in der Zeile „**Stufen**“ von `/tagrole` eingestellt. Sie werden kumuliert oder ersetzt, ganz nach Wahl.
+  - <span className="badge-premium">Premium</span> [Stufen-Ankündigung](./features/tag-role.md#tiers): Eine Nachricht erwähnt das Mitglied, wenn es eine Stufe erreicht.
+  - Schonfrist: Entfernt ein Mitglied den Tag, behält es seine Rollen 30 Sekunden oder 1 Minute, mit **Premium** bis zu 1 Stunde. Setzt es den Tag rechtzeitig wieder, ändert sich nichts.
+  - Neue Schaltfläche [„**Zugehörigkeit eines Mitglieds**“](./features/tag-role.md#seniority): Legen Sie fest, seit wann ein Mitglied den Tag trägt. Es erhält die erreichten Stufen und verliert die, die es nicht mehr erreicht.
+  - Kann RaidProtect die Tag-Rolle nicht mehr verwalten (Berechtigung „**Rollen verwalten**“ entzogen, Rolle über die eigene gestellt oder gelöscht), wird die Tag-Rolle deaktiviert und Ihre Logs nennen den Grund.
+  - [ScamLens](./features/scam-images.md): ein einziger Log pro Betrugsvorfall, bei jeder gelöschten Nachricht aktualisiert, mit der Strafe, sobald sie verhängt wird.
+- **Tag 13 (13/12), ScamLens**:
+  - Ein Bild, das einem bekannten Betrug ähnelt, ohne Gewissheit, wird ohne Strafe gelöscht, und der Log zeigt das Bild.
+  - Die Karte eines Betrugs, der mehr als 15 Minuten nach dem Senden erkannt wird, nennt, wer ihn gepostet hat, wo, aus welcher Liste, ob die Nachricht gelöscht wurde und warum es keine automatische Strafe gab. Die Schaltflächen „**Bestrafen**“ und „**Ignorieren**“ stehen über der Strafe, die angewendet wird.
+  - [Logs](./features/logs.md): Logs desselben Kanals kommen gebündelt in einer einzigen Nachricht an, und identische Schaltflächen werden nur einmal angezeigt.
+  - [Anti-Spam](./features/anti-spam.mdx): Eine benutzerdefinierte Strafdauer geht bis auf 1 Minute herunter, statt 5.
+  - „**Zum Captcha schicken**“ wird zu einem Typ von [`/sanctions search`](./features/sanctions.mdx#search) und `/sanctions clear` und zu einer Option des Sanktionsmenüs von `/modview`, wenn das Captcha aktiv ist.
+  - Die Ranglisten von `/sanctions stats` und `/invites` zeigen den Benutzernamen nach der Erwähnung.
+  - Die Willkommenskarte zeigt Namen auf Hindi, Thai und Koreanisch an.
+  - Korrektur:
+    - Die [sofortige Strafe](./features/scam-images.md#sanction) von ScamLens greift wieder, sobald ein Betrugsbild erkannt wird.
+    - Softban, Kick-Logs des Antiraids, Menüs in Threads und versteckten Kanälen sowie verzögertes Löschen von `/clear`.
+
 ## 3.8.0 Logging Update (12/12/2026) {#3-8-0}
 
 Nach ihrer öffentlichen Beta auf den Premium-Servern kommt die Logging Update auf alle Server. Ihre aktuellen Log-Kanäle erhalten weiterhin ihre Logs, solange Sie sie nicht in den [Log-Einstellungen](./features/logs.md#config) ersetzen. Die Einzelheiten stehen in [unserem Artikel](/blog/3.8.0-logging-update).

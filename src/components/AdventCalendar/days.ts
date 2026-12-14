@@ -11,7 +11,7 @@ import zhCN from './locales/zh-CN';
 import zhTW from './locales/zh-TW';
 
 export const ADVENT_YEAR = 2026;
-export const CHANGELOG_URL = '/docs/changelog#3-7-0';
+export const CHANGELOG_URL = '/docs/changelog#3-8-1';
 
 /* Emojis custom du bot, servis par le CDN de Discord. */
 export const EMOJI = {
