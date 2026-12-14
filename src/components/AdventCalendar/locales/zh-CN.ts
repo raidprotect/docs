@@ -131,6 +131,16 @@ const locale: AdventLocale = {
         "**Premium**：语音日志、紧凑格式，以及 24 小时的[消息缓存](/docs/features/logs#cache)。",
       ],
     },
+    13: {
+      emoji: '1516713500519694366',
+      title: "更灵敏的 ScamLens",
+      items: [
+        "识别出的诈骗图片会被立即[删除并处罚](/docs/features/scam-images#sanction)。",
+        "与已知诈骗相似但不确定的图片会被删除，不予处罚，并复制到日志中。",
+        "发送超过 15 分钟后才识别出的诈骗，会说明发布者、发布位置以及未自动处理的原因，并附有 **处罚** 和 **忽略** 按钮。",
+        "同一频道的[日志](/docs/features/logs)会合并为一条消息。",
+      ],
+    },
   },
 };
 

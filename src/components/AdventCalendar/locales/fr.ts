@@ -131,6 +131,16 @@ const locale: AdventLocale = {
         "**Premium** : logs vocales, format Compact et 24 heures de [messages en mémoire](/docs/features/logs#cache).",
       ],
     },
+    13: {
+      emoji: '1516713500519694366',
+      title: "ScamLens plus réactif",
+      items: [
+        "Une image d'arnaque reconnue est [supprimée et sanctionnée](/docs/features/scam-images#sanction) sur-le-champ.",
+        "Une image qui ressemble à une arnaque connue, sans certitude, est supprimée sans sanction et copiée dans les logs.",
+        "Une arnaque reconnue plus de 15 minutes après l'envoi dit qui l'a postée, où et pourquoi rien n'a été appliqué, avec les boutons **Sanctionner** et **Ignorer**.",
+        "Les [logs](/docs/features/logs) d'un même salon sont regroupées dans un seul message.",
+      ],
+    },
   },
 };
 

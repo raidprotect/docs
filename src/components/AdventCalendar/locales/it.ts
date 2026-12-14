@@ -131,6 +131,16 @@ const locale: AdventLocale = {
         "**Premium**: log vocali, il formato Compatto e 24 ore di [messaggi in memoria](/docs/features/logs#cache).",
       ],
     },
+    13: {
+      emoji: '1516713500519694366',
+      title: "Uno ScamLens più rapido",
+      items: [
+        "Un'immagine di truffa riconosciuta viene [eliminata e sanzionata](/docs/features/scam-images#sanction) all'istante.",
+        "Un'immagine che somiglia a una truffa nota, senza certezza, viene eliminata senza sanzione e copiata nei log.",
+        "Una truffa riconosciuta più di 15 minuti dopo l'invio dice chi l'ha pubblicata, dove e perché non è stato applicato nulla, con i pulsanti **Sanziona** e **Ignora**.",
+        "I [log](/docs/features/logs) di uno stesso canale vengono raggruppati in un solo messaggio.",
+      ],
+    },
   },
 };
 

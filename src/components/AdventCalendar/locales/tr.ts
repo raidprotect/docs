@@ -131,6 +131,16 @@ const locale: AdventLocale = {
         "**Premium**: ses logları, Kompakt biçim ve 24 saatlik [bellekteki mesajlar](/docs/features/logs#cache).",
       ],
     },
+    13: {
+      emoji: '1516713500519694366',
+      title: "Daha hızlı bir ScamLens",
+      items: [
+        "Tanınan bir dolandırıcılık görseli anında [silinir ve yaptırım uygulanır](/docs/features/scam-images#sanction).",
+        "Bilinen bir dolandırıcılığa benzeyen ama kesin olmayan bir görsel yaptırımsız silinir ve loglara kopyalanır.",
+        "Gönderildikten 15 dakikadan sonra tanınan bir dolandırıcılık, kimin nereye gönderdiğini ve neden bir şey uygulanmadığını **Yaptırım uygula** ve **Yok say** butonlarıyla birlikte gösterir.",
+        "Aynı kanalın [logları](/docs/features/logs) tek bir mesajda toplanır.",
+      ],
+    },
   },
 };
 

@@ -131,6 +131,16 @@ const locale: AdventLocale = {
         "**Premium**: logs de voz, el formato Compacto y 24 horas de [mensajes en memoria](/docs/features/logs#cache).",
       ],
     },
+    13: {
+      emoji: '1516713500519694366',
+      title: "Un ScamLens más rápido",
+      items: [
+        "Una imagen de estafa reconocida se [elimina y sanciona](/docs/features/scam-images#sanction) al instante.",
+        "Una imagen que se parece a una estafa conocida, sin certeza, se elimina sin sanción y se copia en los logs.",
+        "Una estafa reconocida más de 15 minutos después del envío dice quién la publicó, dónde y por qué no se aplicó nada, con los botones **Sancionar** e **Ignorar**.",
+        "Los [logs](/docs/features/logs) de un mismo canal se agrupan en un solo mensaje.",
+      ],
+    },
   },
 };
 

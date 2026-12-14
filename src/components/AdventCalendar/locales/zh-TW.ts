@@ -131,6 +131,16 @@ const locale: AdventLocale = {
         "**Premium**：語音日誌、精簡格式，以及 24 小時的[訊息快取](/docs/features/logs#cache)。",
       ],
     },
+    13: {
+      emoji: '1516713500519694366',
+      title: "更靈敏的 ScamLens",
+      items: [
+        "辨識出的詐騙圖片會被立即[刪除並處罰](/docs/features/scam-images#sanction)。",
+        "與已知詐騙相似但不確定的圖片會被刪除，不予處罰，並複製到日誌中。",
+        "傳送超過 15 分鐘後才辨識出的詐騙，會說明發布者、發布位置以及未自動處理的原因，並附有 **處罰** 和 **忽略** 按鈕。",
+        "同一頻道的[日誌](/docs/features/logs)會合併為一則訊息。",
+      ],
+    },
   },
 };
 

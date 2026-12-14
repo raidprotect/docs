@@ -131,6 +131,16 @@ const locale: AdventLocale = {
         "**Premium**: logs de voz, o formato Compacto e 24 horas de [mensagens em memória](/docs/features/logs#cache).",
       ],
     },
+    13: {
+      emoji: '1516713500519694366',
+      title: "Um ScamLens mais rápido",
+      items: [
+        "Uma imagem de golpe reconhecida é [apagada e punida](/docs/features/scam-images#sanction) na hora.",
+        "Uma imagem parecida com um golpe conhecido, sem certeza, é apagada sem punição e copiada para os logs.",
+        "Um golpe reconhecido mais de 15 minutos após o envio diz quem o postou, onde e por que nada foi aplicado, com os botões **Punir** e **Ignorar**.",
+        "Os [logs](/docs/features/logs) de um mesmo canal são agrupados numa única mensagem.",
+      ],
+    },
   },
 };
 
