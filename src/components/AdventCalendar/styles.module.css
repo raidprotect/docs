@@ -285,10 +285,9 @@
   cursor: not-allowed;
 }
 
-.tileLocked .door {
-  background: #0f0c20;
-  color: rgba(255, 255, 255, 0.28);
-  box-shadow: none;
+.tileLocked .lock {
+  opacity: 0.9;
+  filter: brightness(0) invert(1);
 }
 
 .tileToday .door {
