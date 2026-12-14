@@ -131,6 +131,16 @@ const locale: AdventLocale = {
         "**Premium**: voice logs, the Compact format and 24 hours of [cached messages](/docs/features/logs#cache).",
       ],
     },
+    13: {
+      emoji: '1516713500519694366',
+      title: "A sharper ScamLens",
+      items: [
+        "A recognized scam image is [deleted and sanctioned](/docs/features/scam-images#sanction) on the spot.",
+        "An image that looks like a known scam, without certainty, is deleted without a sanction and copied to the logs.",
+        "A scam recognized more than 15 minutes after it was sent says who posted it, where and why nothing was applied, with the **Sanction** and **Ignore** buttons.",
+        "[Logs](/docs/features/logs) from the same channel are grouped into a single message.",
+      ],
+    },
   },
 };
 

@@ -131,6 +131,16 @@ const locale: AdventLocale = {
         "**Premium**: Sprach-Logs, das Format Kompakt und 24 Stunden [zwischengespeicherte Nachrichten](/docs/features/logs#cache).",
       ],
     },
+    13: {
+      emoji: '1516713500519694366',
+      title: "Ein schnelleres ScamLens",
+      items: [
+        "Ein erkanntes Betrugsbild wird sofort [gelöscht und bestraft](/docs/features/scam-images#sanction).",
+        "Ein Bild, das einem bekannten Betrug ähnelt, ohne Gewissheit, wird ohne Strafe gelöscht und in die Logs kopiert.",
+        "Ein Betrug, der erst mehr als 15 Minuten nach dem Senden erkannt wird, zeigt, wer ihn gepostet hat, wo und warum nichts angewendet wurde, mit den Buttons **Bestrafen** und **Ignorieren**.",
+        "[Logs](/docs/features/logs) desselben Kanals werden in einer einzigen Nachricht gebündelt.",
+      ],
+    },
   },
 };
 
