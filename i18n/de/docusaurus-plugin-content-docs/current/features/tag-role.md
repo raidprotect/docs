@@ -63,6 +63,36 @@ Der Konfigurationsbildschirm warnt Sie, wenn die Tag-Rolle nicht funktionieren k
 
 Klicken Sie nach der Behebung auf „**Aktualisieren**“, um erneut zu prüfen.
 
+## 🪜 Stufen {#tiers}
+
+Stufen belohnen Mitglieder, die den Server-Tag behalten: Nach einer Tragezeit Ihrer Wahl erhalten sie weitere Rollen.
+
+Zum Einstellen führen Sie `/tagrole` aus (oder öffnen die Tag-Rolle in `/settings`) und öffnen dann die Zeile „**Stufen**“.
+
+- **Tag-Rolle**: die erste Stufe, vergeben, sobald das Mitglied den Tag anzeigt.
+- **Weitere Stufen**: Fügen Sie im Auswahlmenü eine Rolle hinzu und wählen Sie dann ihre Tragezeit (`0`, `1h`, `7d`, `1mo` …, bis zu 1 Jahr). Entfernen Sie eine Rolle aus dem Auswahlmenü, um ihre Stufe zu löschen.
+- **Stufen kumulieren oder ersetzen**: Das Mitglied behält jede erreichte Stufe oder nur die höchste. Die Tag-Rolle bleibt in beiden Fällen erhalten.
+- **Schonfrist**: Setzt das Mitglied den Tag vor Ablauf dieser Frist wieder, behält es seine Rollen und seine Zugehörigkeit. Sonst verliert es alle Stufenrollen und beginnt von vorn.
+- <span className="badge-premium">Premium</span> **Stufen-Ankündigung**: eine Nachricht im Kanal Ihrer Wahl, die das Mitglied erwähnt, wenn es eine Stufe erreicht. Die Nachricht lässt sich mit Variablen wie `{user.mention}`, `{role.mention}` oder `{duration}` anpassen.
+
+| | Kostenlos | Premium |
+|---|---|---|
+| Stufen, zusätzlich zur Tag-Rolle | 1 | 4 |
+| Schonfrist | Bis zu 1 Minute | Bis zu 1 Stunde |
+| Stufen-Ankündigung | ❌ | ✅ |
+
+Stufen über dem kostenlosen Limit bleiben erhalten, wenn der Server Premium verliert, gelten aber nicht mehr, bis es zurückkehrt.
+
+### Zugehörigkeit eines Mitglieds {#seniority}
+
+Die Zugehörigkeit zählt ab dem Moment, in dem RaidProtect das Mitglied mit dem Tag sieht. Verlässt ein Mitglied den Server, verliert es sie.
+
+Die Schaltfläche „**Zugehörigkeit eines Mitglieds**“ legt diese Zugehörigkeit von Hand fest: Wählen Sie das Mitglied und seit wann es den Tag anzeigt (`0` startet ab jetzt neu). Es erhält die Stufen, die diese Zugehörigkeit erreicht, und verliert die übrigen. Das Mitglied muss den Tag des Servers anzeigen.
+
+:::info
+Kann RaidProtect die Tag-Rolle nicht mehr verwalten (Berechtigung „**Rollen verwalten**“ entzogen, Rolle über die eigene gestellt oder gelöscht), wird die Tag-Rolle deaktiviert und Ihre Logs nennen den Grund. Eine gelöschte Stufe bleibt bei den Mitgliedern, die sie bereits haben: Entfernen Sie die Rolle bei Bedarf über Discord.
+:::
+
 ## Häufig gestellte Fragen {#faq}
 
 ### Warum hat ein Mitglied mit dem Tag die Rolle noch nicht?

@@ -63,6 +63,36 @@ The configuration screen warns you when the Tag Role cannot work:
 
 After fixing it, click "**Refresh**" to check again.
 
+## 🪜 Tiers {#tiers}
+
+Tiers reward members who keep the server tag: after a display time of your choice, they receive more roles.
+
+To set them up, run `/tagrole` (or open the Tag Role in `/settings`), then open the "**Tiers**" row.
+
+- **Tag role**: the first tier, given as soon as the member displays the tag.
+- **Next tiers**: add a role in the select, then choose its display time (`0`, `1h`, `7d`, `1mo`…, up to 1 year). Remove a role from the select to delete its tier.
+- **Stacked or replaced tiers**: the member keeps every tier reached, or only the highest one. The tag role is kept in both cases.
+- **Grace time**: if the member sets the tag again before this delay ends, they keep their roles and seniority. Otherwise, they lose all tier roles and start over.
+- <span className="badge-premium">Premium</span> **Tier announcement**: a message in the channel of your choice, mentioning the member when they reach a tier. The message can be customized with variables such as `{user.mention}`, `{role.mention}` or `{duration}`.
+
+| | Free | Premium |
+|---|---|---|
+| Tiers, in addition to the tag role | 1 | 4 |
+| Grace time | Up to 1 minute | Up to 1 hour |
+| Tier announcement | ❌ | ✅ |
+
+Tiers beyond the free limit are kept if the server loses Premium, but they no longer apply until it returns.
+
+### Member seniority {#seniority}
+
+Seniority counts from the moment RaidProtect sees the member with the tag. A member who leaves the server loses it.
+
+The "**Member seniority**" button sets this seniority by hand: choose the member and how long they have been displaying the tag (`0` restarts it from now). They receive the tiers that this seniority reaches and lose the others. The member must display the server's tag.
+
+:::info
+If RaidProtect can no longer manage the tag role ("**Manage Roles**" permission removed, role placed above its own or deleted), the Tag Role is disabled and your logs say why. A deleted tier stays on the members who already have it: remove the role from Discord if needed.
+:::
+
 ## Frequently asked questions {#faq}
 
 ### Why doesn't a member with the tag have the role yet?

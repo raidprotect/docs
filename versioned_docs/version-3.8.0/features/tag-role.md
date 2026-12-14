@@ -63,6 +63,36 @@ L'écran de configuration vous prévient quand le Rôle de Tag ne peut pas fonct
 
 Après correction, cliquez sur “**Actualiser**” pour vérifier de nouveau.
 
+## 🪜 Paliers {#tiers}
+
+Les paliers récompensent les membres qui gardent le tag du serveur : après un temps de port de votre choix, ils reçoivent d'autres rôles.
+
+Pour les régler, faites `/tagrole` (ou ouvrez le Rôle de Tag dans `/settings`), puis ouvrez la ligne “**Paliers**”.
+
+- **Rôle du tag** : le premier palier, donné dès que le membre affiche le tag.
+- **Paliers suivants** : ajoutez un rôle dans le sélecteur, puis choisissez son temps de port (`0`, `1h`, `7d`, `1mo`…, jusqu'à 1 an). Retirez un rôle du sélecteur pour supprimer son palier.
+- **Paliers cumulés ou remplacés** : le membre garde chaque palier atteint, ou seulement le plus haut. Le rôle du tag reste porté dans les deux cas.
+- **Temps de grâce** : si le membre remet le tag avant la fin de ce délai, il garde ses rôles et son ancienneté. Sinon, il perd tous les rôles de palier et repart de zéro.
+- <span className="badge-premium">Premium</span> **Annonce des paliers** : un message dans le salon de votre choix, qui mentionne le membre quand il passe un palier. Le message se personnalise avec des variables comme `{user.mention}`, `{role.mention}` ou `{duration}`.
+
+| | Gratuit | Premium |
+|---|---|---|
+| Paliers, en plus du rôle du tag | 1 | 4 |
+| Temps de grâce | Jusqu'à 1 minute | Jusqu'à 1 heure |
+| Annonce des paliers | ❌ | ✅ |
+
+Les paliers au-delà de la limite gratuite sont gardés si le serveur perd le Premium, mais ils ne s'appliquent plus jusqu'à son retour.
+
+### Ancienneté d'un membre {#seniority}
+
+L'ancienneté compte à partir du moment où RaidProtect voit le membre avec le tag. Un membre qui quitte le serveur la perd.
+
+Le bouton “**Ancienneté d'un membre**” règle cette ancienneté à la main : choisissez le membre et depuis combien de temps il affiche le tag (`0` le fait repartir de maintenant). Il reçoit les paliers que cette ancienneté atteint et perd les autres. Le membre doit afficher le tag du serveur.
+
+:::info
+Si RaidProtect ne peut plus gérer le rôle du tag (permission “**Gérer les rôles**” retirée, rôle placé au-dessus du sien ou supprimé), le Rôle de Tag est désactivé et vos logs disent pourquoi. Un palier supprimé reste sur les membres qui l'ont déjà : retirez le rôle depuis Discord si besoin.
+:::
+
 ## Questions fréquentes {#faq}
 
 ### Pourquoi un membre avec le tag n'a-t-il pas encore le rôle ?
