@@ -7,6 +7,29 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descubre la lista detallada de cambios realizados en RaidProtect.
 
+## 3.8.X Calendario de Adviento de diciembre de 2026, parte 2 {#3-8-1}
+
+Tras la [Logging Update](#3-8-0) del día 12, el calendario de Adviento continúa con una novedad al día. Los días 1 a 11 están en la [parte 1](#3-7-0).
+
+- **Día 14 (14/12), Rol de Etiqueta y ScamLens**:
+  - [Rol de Etiqueta](./features/tag-role.md#tiers): **niveles** en todos los servidores. Un miembro que conserva la etiqueta del servidor recibe otros roles con el tiempo, cada uno tras la duración que elijas (hasta 1 año). 1 nivel en la versión gratuita además del rol de la etiqueta, y 4 con el **Premium**. Los niveles se configuran desde la línea “**Niveles**” de `/tagrole`. Se acumulan o se reemplazan, a tu elección.
+  - <span className="badge-premium">Premium</span> [Anuncio de niveles](./features/tag-role.md#tiers): un mensaje menciona al miembro cuando alcanza un nivel.
+  - Tiempo de gracia: cuando un miembro quita la etiqueta, conserva sus roles 30 segundos o 1 minuto, y hasta 1 hora con el **Premium**. Si vuelve a poner la etiqueta a tiempo, nada cambia.
+  - Nuevo botón [“**Antigüedad de un miembro**”](./features/tag-role.md#seniority): indica desde hace cuánto tiempo un miembro lleva la etiqueta. Recibe los niveles alcanzados y pierde los que ya no alcanza.
+  - Si RaidProtect ya no puede gestionar el Rol de Etiqueta (permiso “**Gestionar roles**” retirado, rol colocado por encima del suyo o eliminado), el Rol de Etiqueta se desactiva y tus logs explican el motivo.
+  - [ScamLens](./features/scam-images.md): un solo log por incidente de estafa, actualizado con cada mensaje eliminado, con la sanción cuando se aplica.
+- **Día 13 (13/12), ScamLens**:
+  - Una imagen que se parece a una estafa conocida, sin certeza, se elimina sin sanción, y el log muestra la imagen.
+  - La tarjeta de una estafa reconocida más de 15 minutos después del envío dice quién la publicó, dónde, desde qué lista, si el mensaje se eliminó y por qué no hubo sanción automática. Los botones “**Sancionar**” e “**Ignorar**” están encima de la sanción que se aplicará.
+  - [Logs](./features/logs.md): los logs de un mismo canal llegan agrupados en un solo mensaje, y los botones idénticos se muestran una sola vez.
+  - [Antispam](./features/anti-spam.mdx): una duración de sanción personalizada baja hasta 1 minuto, en lugar de 5.
+  - “**Enviar al captcha**” pasa a ser un tipo de [`/sanctions search`](./features/sanctions.mdx#search) y de `/sanctions clear`, y una opción del menú de sanción de `/modview` cuando el captcha está activo.
+  - Las clasificaciones de `/sanctions stats` e `/invites` muestran el nombre de usuario después de la mención.
+  - La tarjeta de bienvenida muestra los nombres en hindi, tailandés y coreano.
+  - Corrección:
+    - La [sanción inmediata](./features/scam-images.md#sanction) de ScamLens se aplica de nuevo en cuanto se reconoce una imagen de estafa.
+    - Softban, logs de expulsión del antiraid, menús en los hilos y los canales ocultos, y eliminación diferida de `/clear`.
+
 ## 3.8.0 Logging Update (12/12/2026) {#3-8-0}
 
 Tras su beta pública en los servidores Premium, la Logging Update llega a todos los servidores. Tus canales de logs actuales siguen recibiendo sus logs mientras no los sustituyas en los [ajustes de los logs](./features/logs.md#config). El detalle está en [nuestro artículo](/blog/3.8.0-logging-update).

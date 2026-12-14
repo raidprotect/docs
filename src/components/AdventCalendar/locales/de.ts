@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         "[Logs](/docs/features/logs) desselben Kanals werden in einer einzigen Nachricht gebündelt.",
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: "Stufen für die Tag-Rolle",
+      items: [
+        "Die [Tag-Rolle](/docs/features/tag-role#tiers) hat **Stufen**: Je länger ein Mitglied den Server-Tag behält, desto mehr Rollen erhält es.",
+        "1 Stufe in der kostenlosen Version zusätzlich zur Tag-Rolle, 4 mit **Premium**, und eine von Hand einstellbare Zugehörigkeit für jedes Mitglied.",
+        "Eine Schonfrist behält die Rollen, wenn der Tag entfernt wird: 1 Minute, mit **Premium** bis zu 1 Stunde.",
+        "[ScamLens](/docs/features/scam-images): ein einziger Log pro Betrugsvorfall, bei jeder gelöschten Nachricht aktualisiert.",
+      ],
+    },
   },
 };
 

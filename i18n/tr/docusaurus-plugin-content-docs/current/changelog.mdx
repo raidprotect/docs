@@ -6,6 +6,29 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
+## 3.8.X Aralık 2026 Advent Takvimi, 2. bölüm {#3-8-1}
+
+12. gündeki [Logging Update](#3-8-0)'in ardından Advent Takvimi her gün bir yenilikle devam ediyor. 1'den 11'e kadar olan günler [1. bölümde](#3-7-0).
+
+- **14. gün (14.12), Etiket Rolü ve ScamLens**:
+  - [Etiket Rolü](./features/tag-role.md#tiers): tüm sunucularda **kademeler**. Sunucu etiketini taşımaya devam eden bir üye, zamanla başka roller alır; her biri sizin seçtiğiniz sürenin ardından (1 yıla kadar). Ücretsiz sürümde etiket rolüne ek olarak 1 kademe, **Premium** ile 4 kademe. Kademeler `/tagrole` komutundaki “**Kademeler**” satırından ayarlanır. Birikebilir veya yer değiştirebilir, seçim sizin.
+  - <span className="badge-premium">Premium</span> [Kademe duyurusu](./features/tag-role.md#tiers): bir üye bir kademeye ulaştığında bir mesaj onu etiketler.
+  - Tolerans süresi: bir üye etiketi çıkardığında rollerini 30 saniye veya 1 dakika, **Premium** ile 1 saate kadar korur. Etiketi zamanında geri takarsa hiçbir şey değişmez.
+  - Yeni [“**Üyenin kıdemi**”](./features/tag-role.md#seniority) butonu: bir üyenin etiketi ne kadar süredir taşıdığını belirtin. Ulaştığı kademeleri alır, artık ulaşamadıklarını kaybeder.
+  - RaidProtect Etiket Rolünü artık yönetemezse (“**Rolleri Yönet**” izni kaldırılmış, rol kendisininkinin üstüne yerleştirilmiş veya silinmiş), Etiket Rolü devre dışı bırakılır ve loglarınız nedenini söyler.
+  - [ScamLens](./features/scam-images.md): dolandırıcılık olayı başına tek log, silinen her mesajda güncellenir ve yaptırım uygulandığında onu da gösterir.
+- **13. gün (13.12), ScamLens**:
+  - Bilinen bir dolandırıcılığa benzeyen ama kesin olmayan bir görsel yaptırımsız silinir ve log görseli gösterir.
+  - Gönderildikten 15 dakikadan sonra tanınan bir dolandırıcılığın kartı, kimin nereye gönderdiğini, hangi listeden geldiğini, mesajın silinip silinmediğini ve neden otomatik yaptırım uygulanmadığını söyler. “**Yaptırım uygula**” ve “**Yok say**” butonları, uygulanacak yaptırımın üstündedir.
+  - [Loglar](./features/logs.md): aynı kanalın logları tek bir mesajda toplanır ve aynı butonlar yalnızca bir kez gösterilir.
+  - [Anti-spam](./features/anti-spam.mdx): özel bir yaptırım süresi 5 yerine 1 dakikaya kadar inebilir.
+  - “**Captcha'ya gönder**”, [`/sanctions search`](./features/sanctions.mdx#search) ve `/sanctions clear` için bir tür olur; captcha etkinken `/modview` yaptırım menüsünde de bir seçenektir.
+  - `/sanctions stats` ve `/invites` sıralamaları, etiketten sonra kullanıcı adını gösterir.
+  - Karşılama kartı Hintçe, Tayca ve Korece isimleri gösterir.
+  - Düzeltmeler:
+    - ScamLens'in [anında yaptırımı](./features/scam-images.md#sanction), bir dolandırıcılık görseli tanınır tanınmaz yeniden uygulanır.
+    - Softban, antiraid'in atma logları, alt başlıklardaki ve gizli kanallardaki menüler ve `/clear` komutunun ertelenmiş silmesi.
+
 ## 3.8.0 Logging Update (12.12.2026) {#3-8-0}
 
 Premium sunucularda herkese açık betasının ardından Logging Update tüm sunuculara geliyor. Mevcut log kanallarınız, onları [log ayarlarından](./features/logs.md#config) değiştirmediğiniz sürece loglarını almaya devam eder. Ayrıntılar [makalemizde](/blog/3.8.0-logging-update).

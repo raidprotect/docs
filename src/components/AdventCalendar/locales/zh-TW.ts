@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         "同一頻道的[日誌](/docs/features/logs)會合併為一則訊息。",
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: "標籤角色的階層",
+      items: [
+        "[標籤角色](/docs/features/tag-role#tiers)新增**階層**：成員配戴伺服器標籤的時間越長，獲得的身分組越多。",
+        "免費版在標籤角色之外有 1 個階層，**Premium** 有 4 個，還可以為每位成員手動設定資歷。",
+        "移除標籤時，寬限時間會讓成員暫時保留身分組：1 分鐘，**Premium** 最長 1 小時。",
+        "[ScamLens](/docs/features/scam-images)：每起詐騙事件只有一則日誌，每刪除一則訊息就會更新。",
+      ],
+    },
   },
 };
 

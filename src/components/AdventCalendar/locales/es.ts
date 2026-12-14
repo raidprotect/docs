@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         "Los [logs](/docs/features/logs) de un mismo canal se agrupan en un solo mensaje.",
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: "Niveles para el Rol de Etiqueta",
+      items: [
+        "El [Rol de Etiqueta](/docs/features/tag-role#tiers) tiene **niveles**: cuanto más tiempo conserva un miembro la etiqueta del servidor, más roles recibe.",
+        "1 nivel en la versión gratuita además del rol de la etiqueta, 4 con el **Premium**, y una antigüedad ajustable a mano para cada miembro.",
+        "Un tiempo de gracia conserva los roles cuando se quita la etiqueta: 1 minuto, hasta 1 hora con el **Premium**.",
+        "[ScamLens](/docs/features/scam-images): un solo log por incidente de estafa, actualizado con cada mensaje eliminado.",
+      ],
+    },
   },
 };
 

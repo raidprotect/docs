@@ -11,9 +11,10 @@ Découvrez la liste détaillée des modifications qui ont été apportées à Ra
 Après la [Logging Update](#3-8-0) du jour 12, le calendrier de l'Avent continue avec une nouveauté par jour. Les jours 1 à 11 sont dans la [partie 1](#3-7-0).
 
 - **Jour 14 (14/12), Rôle de Tag et ScamLens** :
-  - [Rôle de Tag](./features/tag-role.md) : des **paliers** sur tous les serveurs. Un membre qui garde le tag du serveur reçoit d'autres rôles avec le temps, chacun après la durée de votre choix (jusqu'à 1 an). 2 rôles en version gratuite, Rôle de Tag compris, et 5 avec le **Premium**. Les paliers se règlent depuis la ligne “**Paliers**” de `/tagrole`.
+  - [Rôle de Tag](./features/tag-role.md#tiers) : des **paliers** sur tous les serveurs. Un membre qui garde le tag du serveur reçoit d'autres rôles avec le temps, chacun après la durée de votre choix (jusqu'à 1 an). 1 palier en version gratuite en plus du rôle du tag, et 4 avec le **Premium**. Les paliers se règlent depuis la ligne “**Paliers**” de `/tagrole`. Ils se cumulent ou se remplacent, au choix.
+  - <span className="badge-premium">Premium</span> [Annonce des paliers](./features/tag-role.md#tiers) : un message mentionne le membre quand il passe un palier.
   - Délai de grâce : quand un membre retire le tag, il garde ses rôles 30 secondes ou 1 minute, et jusqu'à 1 heure avec le **Premium**. S'il remet le tag à temps, rien ne change.
-  - Nouveau bouton “**Ancienneté d'un membre**” : indiquez depuis combien de temps un membre porte le tag. Il reçoit les paliers atteints et perd ceux qu'il n'atteint plus.
+  - Nouveau bouton [“**Ancienneté d'un membre**”](./features/tag-role.md#seniority) : indiquez depuis combien de temps un membre porte le tag. Il reçoit les paliers atteints et perd ceux qu'il n'atteint plus.
   - Si RaidProtect ne peut plus gérer le Rôle de Tag (permission “**Gérer les rôles**” retirée, rôle placé au-dessus du sien ou supprimé), le Rôle de Tag est désactivé et vos logs disent pourquoi.
   - [ScamLens](./features/scam-images.md) : un seul log par incident d'arnaque, mis à jour à chaque message supprimé, avec la sanction quand elle tombe.
 - **Jour 13 (13/12), ScamLens** :

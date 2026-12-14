@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         "I [log](/docs/features/logs) di uno stesso canale vengono raggruppati in un solo messaggio.",
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: "Livelli per il Ruolo del Tag",
+      items: [
+        "Il [Ruolo del Tag](/docs/features/tag-role#tiers) ha dei **livelli**: più un membro mantiene il tag del server, più ruoli riceve.",
+        "1 livello nella versione gratuita oltre al ruolo del tag, 4 con il **Premium**, e un'anzianità regolabile a mano per ogni membro.",
+        "Un tempo di tolleranza mantiene i ruoli quando il tag viene rimosso: 1 minuto, fino a 1 ora con il **Premium**.",
+        "[ScamLens](/docs/features/scam-images): un solo log per incidente di truffa, aggiornato a ogni messaggio eliminato.",
+      ],
+    },
   },
 };
 

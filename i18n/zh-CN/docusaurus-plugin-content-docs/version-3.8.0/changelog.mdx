@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新的详细列表。
 
+## 3.8.X 2026 年 12 月降临节日历，第 2 部分 {#3-8-1}
+
+继第 12 天的 [Logging Update](#3-8-0) 之后，降临节日历每天继续推出一项新功能。第 1 至 11 天见[第 1 部分](#3-7-0)。
+
+- **第 14 天（12 月 14 日），标签角色与 ScamLens**：
+  - [标签角色](./features/tag-role.md#tiers)：所有服务器都可使用**等级**。保持服务器标签的成员会随着时间获得其他角色，每个角色在您设定的时长之后发放（最长 1 年）。免费版在标签角色之外有 1 个等级，**Premium** 有 4 个。等级在 `/tagrole` 的“**等级**”一行中设置。等级可以叠加或替换，由您选择。
+  - <span className="badge-premium">Premium</span> [等级公告](./features/tag-role.md#tiers)：成员达成某个等级时，会有一条消息提及该成员。
+  - 宽限时间：成员移除标签后，仍会保留角色 30 秒或 1 分钟，**Premium** 最长 1 小时。如果他及时重新佩戴标签，一切保持不变。
+  - 新增按钮[“**成员资历**”](./features/tag-role.md#seniority)：设置成员已佩戴标签的时长。他会获得已达成的等级，并失去不再满足的等级。
+  - 如果 RaidProtect 无法再管理标签角色（“**管理角色**”权限被移除、角色被置于其角色之上或被删除），标签角色会被停用，您的日志会说明原因。
+  - [ScamLens](./features/scam-images.md)：每起诈骗事件只有一条日志，每删除一条消息就会更新，处罚生效时也会一并显示。
+
 ## 3.8.0 Logging Update（2026/12/12） {#3-8-0}
 
 Logging Update 在 Premium 服务器上完成公开测试后，现已面向所有服务器推出。在您于[日志设置](./features/logs.md#config)中替换它们之前，您现有的日志频道会继续接收日志。详情请参阅[我们的文章](/blog/3.8.0-logging-update)。

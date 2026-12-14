@@ -7,6 +7,29 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Discover the detailed list of changes made to RaidProtect.
 
+## 3.8.X Advent Calendar, December 2026, part 2 {#3-8-1}
+
+After the [Logging Update](#3-8-0) on day 12, the Advent Calendar continues with one new feature a day. Days 1 to 11 are in [part 1](#3-7-0).
+
+- **Day 14 (12/14), Tag Role and ScamLens**:
+  - [Tag Role](./features/tag-role.md#tiers): **tiers** on every server. A member who keeps the server tag receives more roles over time, each after the duration of your choice (up to 1 year). 1 tier on the free version in addition to the tag role, and 4 with **Premium**. Tiers are set from the "**Tiers**" row of `/tagrole`. They stack or replace each other, as you prefer.
+  - <span className="badge-premium">Premium</span> [Tier announcement](./features/tag-role.md#tiers): a message mentions the member when they reach a tier.
+  - Grace time: when a member removes the tag, they keep their roles for 30 seconds or 1 minute, and up to 1 hour with **Premium**. If they put the tag back in time, nothing changes.
+  - New ["**Member seniority**"](./features/tag-role.md#seniority) button: set how long a member has been displaying the tag. They receive the tiers reached and lose those they no longer reach.
+  - If RaidProtect can no longer manage the Tag Role ("**Manage Roles**" permission removed, role placed above its own or deleted), the Tag Role is disabled and your logs say why.
+  - [ScamLens](./features/scam-images.md): a single log per scam incident, updated with each deleted message, with the sanction once it is applied.
+- **Day 13 (12/13), ScamLens**:
+  - An image that looks like a known scam, without certainty, is deleted without a sanction, and the log shows the image.
+  - The card of a scam recognized more than 15 minutes after it was sent says who posted it, where, from which list, whether the message was deleted and why there was no automatic sanction. The "**Sanction**" and "**Ignore**" buttons sit above the sanction that will be applied.
+  - [Logs](./features/logs.md): logs from the same channel arrive grouped in a single message, and identical buttons are shown only once.
+  - [Anti-spam](./features/anti-spam.mdx): a custom sanction duration goes down to 1 minute, instead of 5.
+  - "**Send to captcha**" becomes a type of [`/sanctions search`](./features/sanctions.mdx#search) and of `/sanctions clear`, and an option of the `/modview` sanction menu when the captcha is active.
+  - The rankings of `/sanctions stats` and `/invites` show the username after the mention.
+  - The welcome card displays names in Hindi, Thai and Korean.
+  - Fix:
+    - ScamLens's [immediate sanction](./features/scam-images.md#sanction) applies again as soon as a scam image is recognized.
+    - Softban, antiraid kick logs, menus in threads and hidden channels, and delayed deletion of `/clear`.
+
 ## 3.8.0 Logging Update (12/12/2026) {#3-8-0}
 
 After its public beta on Premium servers, the Logging Update is coming to all servers. Your current logs channels keep receiving their logs until you replace them in the [logs settings](./features/logs.md#config). The details are in [our article](/blog/3.8.0-logging-update).

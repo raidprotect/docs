@@ -145,8 +145,8 @@ const locale: AdventLocale = {
       emoji: '1398382705472962671',
       title: "Des paliers pour le Rôle de Tag",
       items: [
-        "Le [Rôle de Tag](/docs/features/tag-role) a des **paliers** : plus un membre garde le tag du serveur, plus il reçoit de rôles.",
-        "2 rôles en version gratuite, 5 avec le **Premium**, et une ancienneté réglable à la main pour chaque membre.",
+        "Le [Rôle de Tag](/docs/features/tag-role#tiers) a des **paliers** : plus un membre garde le tag du serveur, plus il reçoit de rôles.",
+        "1 palier en version gratuite en plus du rôle du tag, 4 avec le **Premium**, et une ancienneté réglable à la main pour chaque membre.",
         "Un délai de grâce garde les rôles quand le tag est retiré : 1 minute, jusqu'à 1 heure avec le **Premium**.",
         "[ScamLens](/docs/features/scam-images) : un seul log par incident d'arnaque, mis à jour à chaque message supprimé.",
       ],
