@@ -21,7 +21,8 @@ ScamLens compare chaque image postée aux arnaques connues, y compris les images
 Selon la correspondance trouvée :
 
 - **Correspondance certaine** : le message est **supprimé** immédiatement et son auteur est **sanctionné**. Le log de sanction précise le salon touché.
-- **Correspondance incertaine** : le message est supprimé **par précaution**, sans sanction. Si l'image est confirmée comme une arnaque par la suite, la sanction peut arriver plus tard.
+- **Correspondance incertaine** : le message est supprimé **par précaution**, sans sanction. Un log de modération montre l'image, masquée en spoiler, avec au plus un log par membre et par minute. Si l'image est confirmée comme une arnaque dans les 15 minutes, la sanction est appliquée à ce moment-là.
+- **Arnaque confirmée plus de 15 minutes après l'envoi** : RaidProtect supprime le message mais ne sanctionne pas de lui-même. Une carte dans vos logs de modération indique la sanction prévue, avec les boutons “**Sanctionner**” et “**Ignorer**”. Il faut la permission `Exclure temporairement` pour trancher.
 
 Le motif de sanction est « Arnaque (Images Crypto) détectée ». Sur un serveur [Premium](/premium), le membre sanctionné reçoit aussi un message privé.
 

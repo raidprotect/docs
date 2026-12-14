@@ -21,7 +21,8 @@ ScamLens vergleicht jedes gepostete Bild mit bekannten Betrugsversuchen, auch Bi
 Je nach gefundener Übereinstimmung:
 
 - **Sichere Übereinstimmung**: Die Nachricht wird sofort **gelöscht** und ihr Autor **sanktioniert**. Das Sanktions-Log nennt den betroffenen Kanal.
-- **Unsichere Übereinstimmung**: Die Nachricht wird **vorsichtshalber** gelöscht, ohne Sanktion. Wird das Bild später als Betrug bestätigt, kann die Sanktion nachträglich erfolgen.
+- **Unsichere Übereinstimmung**: Die Nachricht wird **vorsichtshalber** gelöscht, ohne Sanktion. Ein Moderationslog zeigt das Bild, als Spoiler verborgen, mit höchstens einem Log pro Mitglied und Minute. Wird das Bild innerhalb von 15 Minuten als Betrug bestätigt, wird die Sanktion zu diesem Zeitpunkt verhängt.
+- **Betrug mehr als 15 Minuten nach dem Senden bestätigt**: RaidProtect löscht die Nachricht, sanktioniert aber nicht von selbst. Eine Karte in Ihren Moderationslogs nennt die vorgesehene Sanktion, mit den Schaltflächen „**Sanktionieren**“ und „**Ignorieren**“. Zum Entscheiden ist die Berechtigung `Mitglieder im Timeout` nötig.
 
 Der Sanktionsgrund lautet „Betrug (Krypto-Bilder) erkannt“. Auf einem [Premium](/de/premium)-Server erhält das sanktionierte Mitglied außerdem eine Privatnachricht.
 

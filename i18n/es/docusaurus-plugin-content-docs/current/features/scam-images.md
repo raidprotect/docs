@@ -21,7 +21,8 @@ ScamLens compara cada imagen publicada con las estafas conocidas, incluidas las 
 Según la coincidencia encontrada:
 
 - **Coincidencia segura**: el mensaje se **elimina** de inmediato y su autor es **sancionado**. El log de la sanción indica el canal afectado.
-- **Coincidencia incierta**: el mensaje se elimina **por precaución**, sin sanción. Si la imagen se confirma después como una estafa, la sanción puede llegar más tarde.
+- **Coincidencia incierta**: el mensaje se elimina **por precaución**, sin sanción. Un log de moderación muestra la imagen, oculta como spoiler, con un log como máximo por miembro y por minuto. Si la imagen se confirma como estafa en los 15 minutos siguientes, la sanción se aplica en ese momento.
+- **Estafa confirmada más de 15 minutos después del envío**: RaidProtect elimina el mensaje, pero no sanciona por sí solo. Una tarjeta en tus logs de moderación indica la sanción prevista, con los botones “**Sancionar**” e “**Ignorar**”. Se necesita el permiso `Excluir temporalmente` para decidir.
 
 El motivo de la sanción es “Estafa (Imágenes Crypto) detectada”. En un servidor [Premium](/es/premium), el miembro sancionado también recibe un mensaje privado.
 

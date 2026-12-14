@@ -21,7 +21,8 @@ O ScamLens compara cada imagem publicada com os golpes conhecidos, incluindo as 
 Conforme a correspondência encontrada:
 
 - **Correspondência certa**: a mensagem é **excluída** imediatamente e seu autor é **sancionado**. O log da sanção indica o canal atingido.
-- **Correspondência incerta**: a mensagem é excluída **por precaução**, sem sanção. Se a imagem for confirmada como golpe depois, a sanção pode chegar mais tarde.
+- **Correspondência incerta**: a mensagem é excluída **por precaução**, sem sanção. Um log de moderação mostra a imagem, oculta como spoiler, com no máximo um log por membro por minuto. Se a imagem for confirmada como golpe em até 15 minutos, a sanção é aplicada nesse momento.
+- **Golpe confirmado mais de 15 minutos após o envio**: o RaidProtect exclui a mensagem, mas não pune sozinho. Um cartão nos seus logs de moderação indica a sanção prevista, com os botões “**Punir**” e “**Ignorar**”. É preciso a permissão `Excluir temporariamente` para decidir.
 
 O motivo da sanção é “Golpe (Imagens Crypto) detectado”. Em um servidor [Premium](/pt/premium), o membro sancionado também recebe uma mensagem privada.
 

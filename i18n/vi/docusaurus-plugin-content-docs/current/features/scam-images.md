@@ -21,7 +21,8 @@ ScamLens so sánh mọi hình ảnh được đăng với các vụ lừa đảo
 Tùy theo kết quả khớp tìm được:
 
 - **Khớp chắc chắn**: tin nhắn bị **xóa** ngay lập tức và tác giả bị **xử phạt**. Nhật ký hình phạt nêu rõ kênh bị ảnh hưởng.
-- **Khớp không chắc chắn**: tin nhắn bị xóa **để phòng ngừa**, không có hình phạt. Nếu sau đó hình ảnh được xác nhận là lừa đảo, hình phạt có thể đến muộn hơn.
+- **Khớp không chắc chắn**: tin nhắn bị xóa **để phòng ngừa**, không có hình phạt. Một log kiểm duyệt hiển thị hình ảnh, được ẩn dưới dạng spoiler, tối đa một log cho mỗi thành viên mỗi phút. Nếu hình ảnh được xác nhận là lừa đảo trong vòng 15 phút, hình phạt sẽ được áp dụng vào lúc đó.
+- **Lừa đảo được xác nhận hơn 15 phút sau khi gửi**: RaidProtect xóa tin nhắn nhưng không tự xử phạt. Một thẻ trong log kiểm duyệt của bạn cho biết hình phạt dự kiến, kèm hai nút “**Xử phạt**” và “**Bỏ qua**”. Cần quyền `Loại trừ tạm thời` để quyết định.
 
 Lý do hình phạt là “Phát hiện lừa đảo (Hình ảnh Crypto)”. Trên một máy chủ [Premium](/vi/premium), thành viên bị xử phạt cũng nhận một tin nhắn riêng.
 
