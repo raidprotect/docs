@@ -13,7 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const LOCALES = ['en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW'];
+const LOCALES = ['en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW', 'id', 'cs', 'da', 'hr', 'lt', 'hu', 'nl', 'no', 'pl', 'ro', 'fi', 'sv', 'ko', 'ru', 'uk', 'bg', 'el', 'hi', 'th'];
 
 function walk(dir) {
   const out = [];

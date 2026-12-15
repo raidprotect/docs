@@ -1,0 +1,128 @@
+---
+title: 'Beskytt Discord-serveren din mot spam med svindelbilder: sanksjon fra første bilde'
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-june-2026
+date: 2026-07-01
+image: ./assets/rp-scamlens-4-month-recap.webp
+description: "Status for juni 2026 på Discord: ScamLens har fjernet 4 millioner svindelbilder og identifisert 160 000 kaprede kontoer. Nytt er at ScamLens sanksjonerer kontoen fra det første bildet som oppdages, i stedet for å rydde opp i hele bølgen før sanksjonen, slik at en kapret konto stenges ute uten tid til å legge ut flere."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+import Head from '@docusaurus/Head';
+
+Status for juni 2026 på de **375 000 Discord-serverne** som RaidProtect beskytter (fra 1. juni til 1. juli 2026): **4 millioner svindelbilder fjernet** av ScamLens og **160 000 kaprede Discord-kontoer** identifisert. Svindelen **misbruker bildet av kjendiser** som MrBeast, Elon Musk eller Andrew Tate, som selvsagt ikke har noe med meldingene å gjøre. Nytt denne måneden: ScamLens **sanksjonerer nå fra det første bildet som oppdages**, i stedet for å rydde opp i hele bølgen før sanksjonen, slik at en kapret konto stenges ute uten tid til å legge ut flere.
+
+![RaidProtect: Trusselvær juni 2026](./assets/rp-scamlens-4-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Påminnelse: ScamLens, RaidProtects svindelvern for bilder {#what-is-scamlens}
+
+For servere som blir kjent med RaidProtect nå: ScamLens er modulen som tar seg av **svindelbilder**. Så snart et bilde legges ut, sammenligner den det med katalogen sin og fjerner automatisk de som er svindel: **kryptosvindel**, **falske giveaways med kjendiser** (MrBeast, Elon Musk, Andrew Tate, Kick, Stake …) og **falske kampanjer for nettkasinoer**. Du trenger ikke stille inn eller vedlikeholde noe: ScamLens kjører **som standard** så snart du [legger til RaidProtect](https://raidprotect.bot/invite).
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.4.0/assets/scam-1.png').default} alt="Andrew Tate Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-2.png').default} alt="Andrew Tate Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-3.png').default} alt="Andrew Tate Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-4.png').default} alt="Andrew Tate Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 ScamLens-status siden 14. februar 2026 {#stats}
+
+Samlede tall siden [tidlig aktivering av ScamLens](/no/blog/scamlens-early-activation) <Timestamp value={1771023600} format="D" />:
+
+| **Indikator (samlet siden 14. februar)** | **1. juni 2026** | **1. juli 2026** | **Utvikling** |
+|---|---|---|---|
+| Analyserte bilder (unike) | 1 800 000 | **3 000 000** | **+67 %** |
+| Oppdagede svindelbilder (unike) | 141 000 | **275 000** | **+95 %** |
+| Fjernede svindelbilder | 2 300 000 | **4 000 000** | **+74 %** |
+| Identifiserte kaprede Discord-kontoer | 80 000 | **160 000** | **+100 %** |
+
+Antall **identifiserte kaprede kontoer har doblet seg igjen** på en måned (80 000 → 160 000), og antall fjernede bilder er nå oppe i **4 millioner**. Katalogen over unike bilder vokser kraftig (+95 %): **nye visuelle klynger** dukker fortsatt opp i store mengder. En visuell klynge er ett og samme svindelbilde **med alle mikrovariantene sine** (beskjæring, filtre, retusjering). Når antallet unike bilder vokser så mye, er det virkelig **nye bilder** som settes i omløp, ikke bare variasjoner av de gamle (se [«3 bilder»-kombinasjonen](/no/blog/threat-weather-may-2026#updates) fra mai).
+
+---
+
+## 🆕 Nytt: sanksjon fra det første bildet {#updates}
+
+Til nå har ScamLens, når en kapret konto sendte ut bølgen sin, **først fjernet alle meldingene** og sanksjonert etterpå. Under denne oppryddingen kunne kontoen fortsette noen sekunder til, og bølgene **inneholdt av og til nevninger av roller** som druknet serveren i varsler.
+
+Nå **fjerner og sanksjonerer** RaidProtect **umiddelbart** så snart det **første svindelbildet** er oppdaget (sanksjonen kan stilles inn), og rydder deretter opp i resten. Den kaprede kontoen stoppes brått, uten tid til å legge ut flere bilder eller pinge serveren.
+
+---
+
+## ❓ FAQ {#faq}
+
+<Head>
+  <script type="application/ld+json">
+    {JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Hva er ScamLens på Discord?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'ScamLens er RaidProtects modul mot bildesvindel. RaidProtect er beskyttelsesboten for Discord. ScamLens analyserer hvert bilde som legges ut i sanntid og fjerner automatisk de som den identifiserer som svindel (kryptosvindel, falske giveaways med kjendiser, falske kampanjer for nettkasinoer), uten noen konfigurasjon.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Fjerner ScamLens bildene eller sanksjonerer den kontoen først?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Siden juni 2026 sanksjonerer ScamLens kontoen så snart det første svindelbildet er oppdaget (sanksjonen kan stilles inn), og rydder deretter opp i resten av bølgen. Før fjernet den først alle meldingene og sanksjonerte etterpå, og det lot en kapret konto legge ut noen bilder til.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Hvorfor sender Discord-kontoen min svindelmeldinger av seg selv?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Kontoen din er mest sannsynlig kapret. Svindlerne stjeler autentiseringstokenet ditt (falskt nettsted, infisert programvare, ondsinnet utvidelse) og bruker det til å spamme svindelbilder på alle serverne du er med på, uten at du vet det.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Hva gjør jeg hvis et medlem på Discord-serveren min sprer kryptosvindel?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Ikke utesteng medlemmet: det er nesten alltid en kapret konto, ikke en ondsinnet bruker. Kontakt medlemmet privat, slik at kontoen blir sikret. ScamLens fjerner allerede bildet underveis, uten å straffe den rettmessige eieren.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Hvordan kjenner jeg igjen en falsk giveaway eller en falsk kryptokampanje på Discord?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Alle krypto-«gaver», nettkasinoer med kjendislogo (MrBeast, Elon Musk, Andrew Tate, Kick, Stake) og «garanterte» investeringer er svindel. Disse personene står ikke bak meldingene: svindlerne misbruker bare bildet og berømmelsen deres. Discord arrangerer aldri utdeling av kryptovaluta, og ingen seriøse merkevarer spammer på flere servere samtidig.',
+          },
+        },
+      ],
+    })}
+  </script>
+</Head>
+
+#### Hva er ScamLens på Discord? {#quest-ce-que-scamlens}
+ScamLens er RaidProtects modul mot **bildesvindel**. RaidProtect er **beskyttelsesboten for Discord**. ScamLens analyserer hvert bilde som legges ut i sanntid og **fjerner automatisk** de som den identifiserer som svindel (kryptosvindel, falske giveaways med kjendiser, falske kampanjer for nettkasinoer), **uten noen konfigurasjon**.
+
+#### Fjerner ScamLens bildene eller sanksjonerer den kontoen først? {#suppression-ou-sanction}
+Siden juni 2026 **sanksjonerer ScamLens kontoen så snart det første svindelbildet** er oppdaget (sanksjonen kan stilles inn), *og deretter* rydder opp i resten av bølgen. Før fjernet den først alle meldingene og sanksjonerte etterpå, og det lot en kapret konto legge ut noen bilder til.
+
+#### Hvorfor sender Discord-kontoen min svindelmeldinger av seg selv? {#compte-discord-envoie-messages-seul}
+Kontoen din er mest sannsynlig **kapret**. Svindlerne stjeler **autentiseringstokenet** ditt (falskt nettsted, infisert programvare, ondsinnet utvidelse) og bruker det til å spamme svindelbilder på **alle serverne du er med på**, uten at du vet det.
+
+#### Hva gjør jeg hvis et medlem på Discord-serveren min sprer kryptosvindel? {#membre-diffuse-scam-crypto}
+**Ikke utesteng medlemmet**: det er nesten alltid en **kapret konto**, ikke en ondsinnet bruker. Kontakt medlemmet privat, slik at kontoen blir sikret. ScamLens fjerner allerede bildet underveis, uten å straffe den rettmessige eieren.
+
+#### Hvordan kjenner jeg igjen en falsk giveaway eller en falsk kryptokampanje på Discord? {#reconnaitre-fausse-promo-crypto}
+Alle krypto-**«gaver»**, **nettkasinoer** med kjendislogo (MrBeast, Elon Musk, Andrew Tate, Kick, Stake) og **«garanterte» investeringer** er svindel. **Disse personene står ikke bak meldingene**: svindlerne misbruker bare bildet og berømmelsen deres. Discord arrangerer aldri utdeling av kryptovaluta, og ingen seriøse merkevarer spammer på flere servere samtidig.
+
+---
+
+:::tip 📚 Nyttige ressurser
+- 🔗 [Legg til RaidProtect på serveren din](https://raidprotect.bot/invite)
+- 📘 [HoneyPot-dokumentasjon](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Send inn et forslag](https://suggestions.raidprotect.bot/)
+- 📣 [Bli med på Discord-serveren vår](https://raidprotect.bot/discord)
+:::

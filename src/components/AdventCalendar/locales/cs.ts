@@ -1,0 +1,147 @@
+import type {AdventLocale} from '../days';
+
+const locale: AdventLocale = {
+  ui: {
+    launcher: 'Adventní kalendář',
+    day: '{n}. den',
+    newBadge: 'Nové okénko',
+    title: 'Adventní kalendář RaidProtect',
+    subtitle: 'Jedna novinka denně, od 1. do 24. prosince.',
+    close: 'Zavřít',
+    pick: 'Otevřete dnešní okénko, nebo se vraťte k už otevřenému.',
+    locked: 'Dostupné {n}. prosince',
+    soon: 'Toto okénko zatím nejde otevřít. Vraťte se dnes večer nebo zítra.',
+    christmas: 'Veselé Vánoce! Děkujeme, že jste s námi byli celý měsíc.',
+    christmasLocked: '25. prosince na vás čeká překvapení.',
+    changelog: 'Zobrazit celý seznam změn',
+    notify: 'Upozornit mě',
+    embedTitle: 'Otevřete okénka kalendáře',
+    embedText: 'Projděte si novinky den po dni a otevřete tu dnešní.',
+    embedCta: 'Otevřít kalendář',
+  },
+  days: {
+    1: {
+      emoji: '1455545113597050890',
+      title: 'Výjimky pro filtr Jiné servery',
+      items: [
+        'Filtr [Jiné servery](/docs/features/automod#servers) teď kromě kanálů ignoruje i **role** a **členy**.',
+        'Vše se nastavuje na nové obrazovce [Výjimky](/docs/features/automod#servers-ignored).',
+        'Obrazovka nastavení [sankcí](/docs/features/sanctions#config) je kompaktnější.',
+      ],
+    },
+    2: {
+      emoji: '1558103542391250964',
+      title: 'Captcha je nově interaktivní',
+      items: [
+        'Captcha s kódem na všech serverech ustupuje [interaktivní captcha](/blog/3.7.0-interactive-captcha).',
+        'Pokud se Activity neotevře, člen [se ověří ve svém prohlížeči](/docs/features/captcha#fallback).',
+        'Vy určujete, od koho Activity [vyžaduje souhlas](/docs/features/captcha#consent).',
+        'Vyhazování po [lhůtě před vyhozením](/docs/features/captcha#timeout) funguje i při restartu bota.',
+      ],
+    },
+    3: {
+      emoji: '1457744777822077136',
+      title: 'Vaše seznamy serverů, ve větším',
+      items: [
+        '[Seznamy serverů](/docs/features/automod#servers-lists) mají vlastní obrazovku a s **Premium** se rozšiřují z 25 na 50 míst.',
+        'Nové [přepínače](/docs/features/automod#servers-switches): ověřené servery, velké servery, servery 18+ a malé servery.',
+        'Každý seznam [ScamLens](/docs/features/scam-images#list-sanction) má vlastní sankci (**Premium**).',
+        'Tlačítko **Vyzkoušet captchu** v horní části obrazovky Captcha.',
+      ],
+    },
+    4: {
+      emoji: '1398382630688391198',
+      title: 'Zbrusu nová uvítací zpráva',
+      items: [
+        'Okno [Vzhled](/docs/features/onboarding#welcome-look): embed nebo nové rozvržení a pozadí uvítací karty.',
+        '[Více uvítacích textů](/docs/features/onboarding#welcome-text), z nichž se při každém příchodu náhodně vybere jeden.',
+        'Akce Průvodce serverem se mění na [tlačítka na jedno kliknutí](/docs/features/onboarding#welcome-buttons).',
+      ],
+    },
+    5: {
+      emoji: '1398382544038269019',
+      title: 'Captcha bez Activity',
+      items: [
+        '[Captcha přímo v Discordu](/docs/features/captcha#keypad): člen na promíchané klávesnici zadá kód z obrázku.',
+        'Nová úloha v [Activity](/docs/features/captcha#activity): spojit tečky ve správném pořadí.',
+        'Zpráva s captchou se sama znovu odešle, pokud byla smazána.',
+      ],
+    },
+    6: {
+      emoji: '1398382673491398756',
+      title: 'Vše o roli, kanálu nebo emoji',
+      items: [
+        '[`/roleinfo`](/docs/features/utilities#roleinfo) ukáže o roli vše, včetně nebezpečných oprávnění.',
+        '[`/channel info`](/docs/features/utilities#channel-info) řekne, kdo kanál vidí, a upozorní na riziková oprávnění role @everyone.',
+        '[`/emojis info`](/docs/features/utilities#emojis-info) a [`/emojis roles`](/docs/features/utilities#emojis-roles) podrobně ukážou emoji a jeho role.',
+      ],
+    },
+    7: {
+      emoji: '1484572091054428374',
+      title: 'Vaše pozvánky pod kontrolou',
+      items: [
+        '[`/invites`](/docs/features/invites) ukáže, jak jste na tom s limitem 1 000 pozvánek na Discordu.',
+        'Nejpoužívanější pozvánky, jejich tvůrci a [graf](/docs/features/invites#chart) za 15 dní.',
+        '[Pokročilé pozvánky](/docs/features/invites#create): doba platnosti, počet použití, role při příchodu, seznam osob.',
+      ],
+    },
+    8: {
+      emoji: '1412742710095511562',
+      title: 'Úklid po sankci',
+      items: [
+        'Volba `delete-invites` [smaže pozvánky sankcionovaného člena](/docs/features/sanctions#delete-invites), s **Premium** automaticky.',
+        '[Automatický limit pozvánek](/docs/features/invites#auto-limit) (**Premium**) uvolní místo ještě před dosažením stropu.',
+        'Obrazovka [Hierarchie](/docs/setup#hierarchy) vypíše role, které RaidProtect nemůže spravovat.',
+        '[Anti-spam](/docs/features/anti-spam#config) je nově menu s jednou položkou pro každý druh spamu.',
+      ],
+    },
+    9: {
+      emoji: '1398382679694770237',
+      title: 'Moderování v týmu',
+      items: [
+        'Odpovědi příkazů `/sanctions` a `/modview` se [dají sdílet v kanálu](/docs/features/sanctions#public) tlačítkem **Zveřejnit**.',
+        '[`/sanctions clear`](/docs/features/sanctions#clear) vymaže záznam sankcí člena, nebo celého serveru, pokud ho spouští vlastník.',
+        '[Zámek 🔒 před přezdívkou](/docs/features/sanctions#jail-nickname) členů v jailu.',
+      ],
+    },
+    10: {
+      emoji: '1528407100105949284',
+      title: 'Sankce v číslech',
+      items: [
+        '[`/sanctions stats`](/docs/features/sanctions#stats): sankce serveru za 7 dní až 12 měsíců v grafu.',
+        'Tlačítko **Změnit na jail** [zruší ban](/docs/features/sanctions#ban-to-jail) a po návratu člena ho umístí do jailu.',
+        '`/sanctions search` najde sankci podle důvodu a [`/sanctions clear`](/docs/features/sanctions#clear) přijímá filtry.',
+      ],
+    },
+    11: {
+      emoji: '1398382544038269019',
+      title: 'Zpátky k captche',
+      items: [
+        '[`/reverify`](/docs/features/captcha#reverify): pošlete člena znovu k captche, po ověření dostane zpět své role.',
+        '**Premium**: [připomenutí neověřeným](/docs/features/captcha#reminder) upozorní ty, kdo captchu nevyřešili.',
+        '[Uvítací zpráva](/docs/features/onboarding#welcome-mention) se smaže, pokud člen brzy odejde.',
+      ],
+    },
+    12: {
+      emoji: '1398382626099695627',
+      title: 'Logging Update',
+      items: [
+        'Nové [logy serveru](/docs/features/logs) přicházejí na všechny servery: pět skupin, každá ve vlastním kanálu.',
+        'Každý log říká, [kdo akci provedl](/docs/features/logs#families), a ukazuje stav před změnou i po ní.',
+        '**Premium**: hlasové logy, formát Compact a 24 hodin [zpráv v paměti](/docs/features/logs#cache).',
+      ],
+    },
+    13: {
+      emoji: '1516713500519694366',
+      title: 'Rychlejší ScamLens',
+      items: [
+        'Rozpoznaný podvodný obrázek je [smazán a potrestán](/docs/features/scam-images#sanction) okamžitě.',
+        'Obrázek podobný známému podvodu, ale bez jistoty, je smazán bez sankce a zkopírován do logů.',
+        'U podvodu rozpoznaného více než 15 minut po odeslání se dozvíte, kdo ho poslal, kde a proč se nic neuplatnilo, a to s tlačítky **Sankcionovat** a **Ignorovat**.',
+        '[Logy](/docs/features/logs) z jednoho kanálu se spojují do jediné zprávy.',
+      ],
+    },
+  },
+};
+
+export default locale;

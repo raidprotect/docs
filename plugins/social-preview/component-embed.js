@@ -204,7 +204,7 @@ function scriptTag(components) {
 module.exports = function injectComponentEmbeds({siteDir, outDir, base, locale, marketing}) {
   const t = T[locale] || T.fr;
   const posts = readBlogPosts(siteDir);
-  const LOCALES = ['en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW'];
+  const LOCALES = ['en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW', 'id', 'cs', 'da', 'hr', 'lt', 'hu', 'nl', 'no', 'pl', 'ro', 'fi', 'sv', 'ko', 'ru', 'uk', 'bg', 'el', 'hi', 'th'];
 
   const read = (rel) => {
     const file = path.join(outDir, rel);

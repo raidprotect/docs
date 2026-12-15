@@ -1,0 +1,78 @@
+---
+title: Rola Tagu
+description: "Rola Tagu w RaidProtect automatycznie nadaje rolę członkom, którzy noszą tag Twojego serwera Discord, i nagradza ich zaangażowanie."
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+import TagRoleConceptMockup from '@site/src/components/DiscordMessage/mockups/tag-role-concept';
+
+<TagRoleConceptMockup />
+
+Rola Tagu pozwala automatycznie nadawać rolę członkom, którzy dodają [tag Twojego serwera](https://support.discord.com/hc/pl/articles/31444248479639) do swojego profilu Discord. Nadając rolę tym członkom, doceniasz ich zaangażowanie i zachęcasz ich do aktywnego reprezentowania Twojego serwera. To proste, a skuteczne narzędzie, które wzmacnia wspólną tożsamość i nagradza najwierniejszych ambasadorów Twojej społeczności.
+
+## ❓ Jak działa Rola Tagu {#working}
+
+Działa to prosto. Gdy tylko członek doda tag serwera do swojego profilu Discord, RaidProtect automatycznie nadaje mu określoną rolę.
+Jeśli członek usunie tag, rola zostanie mu odebrana.
+
+Zmianę wykrywamy przy następnej aktualizacji profilu członka (pseudonim, awatar, baner, role, tag…).
+
+:::info
+Jeśli Tag nie jest włączony albo Twój serwer nie ma jeszcze tej funkcji, Rola Tagu nie będzie miała żadnego efektu.
+:::
+
+## 🎖️ Konfiguracja Roli Tagu {#config}
+
+Konfiguracja zajmuje kilka kliknięć:
+1. Użyj [komendy `/settings`](../setup.md#settings).
+2. Otwórz zakładkę „**Narzędzia**”.
+3. Kliknij „**Skonfiguruj**” obok „**Rola Tagu**”.
+4. Wybierz istniejącą rolę w selektorze albo kliknij „**Utwórz dla mnie**”: utworzymy rolę `Tag` bez żadnych uprawnień.
+5. Rolę Tagu możesz w każdej chwili wyłączyć, klikając przycisk „**Zresetuj**”.
+
+Każda zmiana konfiguracji Roli Tagu jest zapisywana w logach Twojego serwera.
+
+<Settings start="tagrole" />
+
+:::tip
+Twoi członkowie dostaną rolę przy następnej zmianie profilu (pseudonim, awatar, baner, role, tag…).
+:::
+
+### Komenda /tagrole {#command}
+
+Użyj komendy: ```/tagrole```
+
+Otwiera od razu ekran konfiguracji Roli Tagu, bez przechodzenia przez `/settings`. Jest zarezerwowana dla członków z uprawnieniem „**Zarządzaj rolami**”.
+
+### Odrzucane role {#refused-roles}
+
+Rola Tagu jest nadawana automatycznie każdemu członkowi, dlatego odrzucamy role, które mogłyby sprawiać problemy.
+
+- **Rola już używana przez RaidProtect**: rola jail, rola wyciszenia, rola weryfikacji captcha lub rola automatyczna.
+- **Rola zarządzana** przez aplikację lub przez boost serwera: Discord zabrania nadawania jej ręcznie. Utwórz zamiast niej zwykłą rolę.
+- **Rola umieszczona wyżej niż rola RaidProtect**: przeciągnij rolę RaidProtect wyżej w **Ustawienia serwera > Role**.
+- **Rola umieszczona wyżej niż Twoja najwyższa rola** (poza właścicielem serwera).
+- **Rola z wrażliwymi uprawnieniami**: Administrator, Banowanie, Wyrzucanie, Zarządzanie serwerem, kanałami, wiadomościami, rolami, webhookami, wyrażeniami, wydarzeniami lub wątkami.
+
+### Ramki z alertami {#warnings}
+
+Ekran konfiguracji ostrzega Cię, gdy Rola Tagu nie może działać:
+
+- **Brak uprawnienia**: RaidProtect potrzebuje uprawnienia „**Zarządzaj rolami**”. Alert ⚠️ pojawia się też obok „**Rola Tagu**” w zakładce Narzędzia w `/settings`.
+- **Tag serwera nie jest włączony**: Twój serwer nie włączył funkcji [Tag serwera](https://support.discord.com/hc/pl/articles/31444248479639), więc Rola Tagu na razie nie ma żadnego efektu.
+
+Po poprawieniu kliknij „**Odśwież**”, aby sprawdzić ponownie.
+
+## Najczęstsze pytania {#faq}
+
+### Dlaczego członek z tagiem nie ma jeszcze roli?
+
+Tag wykrywamy przy następnej aktualizacji profilu członka. Dopóki nic nie zmieni (pseudonim, awatar, role, tag…), rola nie zostanie nadana. W razie potrzeby wsparcie może uruchomić pełną synchronizację.
+
+### Dlaczego moja rola jest odrzucana?
+
+Rolą Tagu nie może być rola już używana przez RaidProtect, rola zarządzana przez aplikację, rola umieszczona wyżej niż RaidProtect albo Ty, ani rola z wrażliwymi uprawnieniami. Pod komunikatem o błędzie przycisk „**Usuń te uprawnienia**” zabiera je roli za Ciebie: potrzebujesz uprawnienia **Zarządzaj rolami** i roli wyższej niż ta rola, a nie możesz odebrać uprawnienia, którego sam nie masz. RaidProtect również musi móc edytować tę rolę.
+
+### Kto może skonfigurować Rolę Tagu?
+
+Administratorzy w `/settings` oraz członkowie z uprawnieniem „Zarządzaj rolami” za pomocą komendy `/tagrole`.

@@ -1,0 +1,102 @@
+---
+title: 해킹된 Discord 계정 4만 개 차단 + 새로운 HoneyPot
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-april-2026
+date: 2026-05-01
+image: ./assets/rp-scamlens-2-month-recap.webp
+description: 2026년 4월 Discord 결산입니다. ScamLens가 사기 이미지 140만 장을 삭제하고 해킹된 계정 4만 개를 찾아냈어요. 아직 목록에 없는 사기와 다른 유형의 스팸(링크, 멘션, 텍스트 레이드)까지 잡아 ScamLens를 보완하는 스팸 방지용 함정 채널, HoneyPot도 선보여요.
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+RaidProtect가 보호하는 **35만 5천 개의 Discord 서버**를 대상으로 한 2026년 4월 결산입니다(2026년 3월 21일부터 5월 1일까지). ScamLens가 **사기 이미지 140만 장을 삭제**하고 **해킹된 Discord 계정 4만 개**를 찾아냈어요. 또한 새로운 **스팸 방지용 함정 채널**인 **HoneyPot**을 선보여요. **아직 목록에 없는 사기**와 그 밖의 자동화된 스팸(링크, 멘션, 텍스트 레이드)을 잡아내 ScamLens를 보완해요.
+
+![RaidProtect: 위협 날씨 2026년 4월](./assets/rp-scamlens-2-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ 다시 보기: RaidProtect의 이미지 사기 방지 ScamLens {#what-is-scamlens}
+
+ScamLens는 **Discord 보호 봇** RaidProtect의 **이미지 사기 방지** 모듈이에요. 모든 이미지를 실시간으로 분석해서 사기로 판단한 이미지를 자동으로 삭제해요. 대상은 **암호화폐 사기**, **유명인을 사칭한 가짜 경품 이벤트**(MrBeast, Elon Musk, Kick, Stake 등), **온라인 카지노 가짜 홍보**예요. 규칙을 직접 작성하거나 블랙리스트를 관리할 필요가 없어요. [RaidProtect를 추가](https://raidprotect.bot/invite)하기만 하면 ScamLens가 기본으로 켜져요.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 2026년 2월 14일 이후 ScamLens 결산 {#stats}
+
+<Timestamp value={1771023600} format="D" />에 [ScamLens를 앞당겨 활성화](/ko/blog/scamlens-early-activation)한 이후, RaidProtect가 보호하는 **35만 5천 개의 Discord 서버**에서 누적한 데이터예요.
+
+| **지표 (2월 14일부터 누적)** | **2026년 3월 21일** | **2026년 5월 1일** | **증감** |
+|---|---|---|---|
+| 분석한 이미지 (중복 제외) | 162,000 | **890,000** | **+450%** |
+| 탐지한 사기 이미지 (중복 제외) | 62,000 | **82,000** | +32% |
+| 삭제한 사기 이미지 | 260,000 | **1,400,000** | **+440%** |
+| 찾아낸 해킹된 Discord 계정 | 15,000 | **40,000** | **+167%** |
+
+삭제한 이미지 수가 **5배 넘게** 늘었어요. [확대된 적용 범위](/ko/blog/scamlens-1-month-recap#coverage) 덕분에, Discord CDN과 관련된 기술적인 이유로 분석을 빠져나가던 이미지까지 잡아내기 때문이에요. 중복을 제외한 이미지 목록은 32%만 늘었어요. 공격자들이 몇 개의 **시각적 묶음**을 자르기, 필터, 수정으로 계속 변형해서 돌려 쓰기 때문이에요.
+
+이 기간에는 (4장 대신) **“2장” 변형**이 나타났어요. ScamLens는 이것도 처리하며, **분당 약 2,000건 삭제**에 이르는 급증도 이미 여러 번 막아 냈어요. 이미지 한 장은 **약 400ms**에 처리되어, 대부분의 멤버가 보기도 전에 사라져요.
+
+---
+
+## 🆕 새로운 기능 {#updates}
+
+### ⏱️ 24시간 자동 타임아웃 {#scamlens-timeout}
+
+이제 ScamLens가 찾아낸 계정에는 **24시간 자동 타임아웃**을 적용해요. 계정의 실제 주인(거의 항상 해킹 피해자예요)이 계정을 되찾고 공격자의 접근을 끊을 시간을 벌어 줘요.
+
+### 🍯 RaidProtect HoneyPot {#honeypot}
+
+**[Discord HoneyPot](https://docs.raidprotect.bot/features/honeypot)**(또는 “함정 채널”)은 정상적인 멤버라면 아무도 글을 쓰지 않는 채널이에요. 반면 **해킹된 계정**과 **스팸 봇**은 가리지 않고 **모든 채널**에 내용물(이미지, 링크, 멘션, 핑)을 뿌리기 때문에 함정에도 걸려들어요. 그곳에 올라온 메시지는 내용과 상관없이 **자동으로 제재**돼요.
+
+**이제 RaidProtect에 자체 HoneyPot이 들어갔어요.** [`/settings` → **허니팟**](https://docs.raidprotect.bot/features/honeypot)에서 봇이 채널을 만들고, 서버 맨 위에 배치하고, 번역된 경고 메시지를 게시해요.
+
+#### 다른 HoneyPot 대신 RaidProtect HoneyPot을 쓰는 이유 {#honeypot-vs-others}
+
+우리 HoneyPot은 **ScamLens와 바로 연결**돼 있어요.
+
+- **ScamLens가 먼저 움직여요.** 함정에 올라온 이미지가 이미 알려진 것이라면 삭제되고, HoneyPot은 **작동하지 않아요**. ScamLens가 처리하도록 맡겨요.
+- **HoneyPot이 ScamLens를 키워요.** 함정 채널에서 잡힌 새 이미지는 모두 우리 목록에 추가되고, 이후 **보호 중인 35만 5천 개의 서버 전체**에서 그 물결을 막아 줘요.
+
+#### 각각이 맡는 범위 {#scamlens-honeypot}
+
+- **ScamLens** = 알려진 사기 이미지를 삭제하고 24시간 타임아웃을 적용해요.
+- **HoneyPot** = 나머지 전부예요. **링크 스팸, 텍스트 레이드, 대량 멘션, 봇**, 그리고 아직 확인되지 않은 **새로운 이미지**까지요.
+
+ScamLens는 기본으로 켜져 있어요. **HoneyPot을 켜도 망가지는 것은 없어요.** 사각지대를 메워 줄 뿐이에요.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### 내 Discord 계정이 저절로 메시지를 보내는 이유는 무엇인가요? {#compte-discord-envoie-messages-seul}
+계정이 **해킹**당했을 가능성이 높아요. 사기범은 **인증 토큰**을 훔쳐서(가짜 사이트, 악성코드가 든 소프트웨어, 악성 확장 프로그램) 그것으로 내가 있는 모든 서버에 사기 이미지를 뿌려요. Discord 비밀번호를 바꾸고, **2단계 인증**을 켜고, 활성 세션을 모두 해제하세요.
+
+#### 멤버가 암호화폐 사기를 퍼뜨리면 어떻게 하나요? {#membre-diffuse-scam-crypto}
+차단하지 마세요. 거의 항상 악의적인 사용자가 아니라 **해킹된 계정**이에요. 개인적으로 연락해서 계정을 보호하도록 안내하세요. ScamLens가 이미 그 자리에서 이미지를 삭제하므로 실제 주인이 불이익을 받지 않아요.
+
+#### Discord에서 가짜 암호화폐 홍보를 어떻게 알아보나요? {#reconnaitre-fausse-promo-crypto}
+암호화폐 **“선물”**, 유명인 로고가 붙은 **온라인 카지노**, **기적 같은 투자**는 모두 사기예요. Discord는 암호화폐를 나눠 주는 일이 절대 없고, 믿을 만한 브랜드는 여러 서버에 스팸을 보내지 않아요.
+
+#### Discord에서 HoneyPot이란 무엇인가요? {#qu-est-ce-qu-un-honeypot}
+**HoneyPot**(함정 채널)은 모두에게 보이지만 **정상적인 멤버는 아무도 글을 쓰지 않는** 채널이에요. 그곳에 올라온 메시지는 틀림없이 자동화된 스팸이에요. RaidProtect가 해당 계정을 자동으로 제재해요(차단, 소프트밴, 추방, 타임아웃, Jail, 음소거 중에서 선택할 수 있어요).
+
+#### Discord 서버에서 HoneyPot을 켜려면 어떻게 하나요? {#activer-honeypot}
+[RaidProtect를 추가](https://raidprotect.bot/invite)하고 `/settings` → **허니팟**을 연 다음 “**채널 만들기**”를 누르세요. 봇이 함정 채널을 만들고 서버 맨 위에 배치한 뒤 번역된 경고 메시지를 게시해요. 자세한 내용은 [문서](https://docs.raidprotect.bot/features/honeypot)를 참고하세요.
+
+#### RaidProtect는 스팸을 자동으로 막아 주나요? {#raidprotect-spam-auto}
+네. 권장 권한으로 [RaidProtect를 추가](https://raidprotect.bot/invite)하세요. **ScamLens는 기본으로 켜져 있고** 사기 이미지를 약 400ms 만에 삭제해요. **HoneyPot**은 `/settings`에서 한 번의 클릭으로 켜서 사각지대(링크 스팸, 텍스트 레이드, 새로운 형식의 이미지)를 메울 수 있어요.
+
+---
+
+:::tip 📚 유용한 자료
+- 🔗 [RaidProtect를 서버에 추가하기](https://raidprotect.bot/invite)
+- 📘 [HoneyPot 문서](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [제안 보내기](https://suggestions.raidprotect.bot/)
+- 📣 [Discord 서버에 참여하기](https://raidprotect.bot/discord)
+:::

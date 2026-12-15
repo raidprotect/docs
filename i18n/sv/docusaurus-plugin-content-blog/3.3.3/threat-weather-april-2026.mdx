@@ -1,0 +1,102 @@
+---
+title: 40 000 kapade Discord-konton blockerade + nya HoneyPot
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-april-2026
+date: 2026-05-01
+image: ./assets/rp-scamlens-2-month-recap.webp
+description: "Sammanfattning av april 2026 på Discord: 1,4 miljoner bedrägeribilder raderade av ScamLens och 40 000 kapade konton identifierade. Vi lanserar också HoneyPot, en fällkanal mot spam som kompletterar ScamLens genom att fånga bedrägerier som ännu inte är katalogiserade och andra typer av spam (länkar, omnämnanden, textraider)."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Sammanfattning av april 2026 för de **355 000 Discord-servrar** som skyddas av RaidProtect (21 mars till 1 maj 2026): **1,4 miljoner bedrägeribilder raderade** av ScamLens och **40 000 kapade Discord-konton** identifierade. Vi lanserar också **HoneyPot**, en ny **fällkanal mot spam** som kompletterar ScamLens genom att fånga **bedrägerier som ännu inte är katalogiserade** och andra former av automatiserad spam (länkar, omnämnanden, textraider).
+
+![RaidProtect: Hotvädret april 2026](./assets/rp-scamlens-2-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Påminnelse: ScamLens, RaidProtects bedrägeriskydd för bilder {#what-is-scamlens}
+
+ScamLens är RaidProtects modul för **skydd mot bildbedrägerier**, **skyddsboten för Discord**. Den analyserar varje bild i realtid och raderar automatiskt de som identifieras som bedrägliga: **kryptobedrägerier**, **falska giveaways med kändisar** (MrBeast, Elon Musk, Kick, Stake …), **falska erbjudanden från nätkasinon**. Du behöver inte skriva några regler eller underhålla någon svartlista: det räcker att [lägga till RaidProtect](https://raidprotect.bot/invite), så är ScamLens aktivt som standard.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 ScamLens resultat sedan 14 februari 2026 {#stats}
+
+Ackumulerade data sedan [den tidiga aktiveringen av ScamLens](/sv/blog/scamlens-early-activation) den <Timestamp value={1771023600} format="D" />, på de **355 000 Discord-servrar** som skyddas av RaidProtect:
+
+| **Mått (ackumulerat sedan 14 februari)** | **21 mars 2026** | **1 maj 2026** | **Utveckling** |
+|---|---|---|---|
+| Analyserade bilder (unika) | 162 000 | **890 000** | **+450 %** |
+| Upptäckta bedrägeribilder (unika) | 62 000 | **82 000** | +32 % |
+| Raderade bedrägliga bilder | 260 000 | **1 400 000** | **+440 %** |
+| Identifierade kapade Discord-konton | 15 000 | **40 000** | **+167 %** |
+
+Antalet raderade bilder har **mer än femdubblats**: den [utökade täckningen](/sv/blog/scamlens-1-month-recap#coverage) fångar nu bilder som tidigare undgick analys av tekniska skäl kopplade till Discords CDN. Katalogen med unika bilder växer bara med 32 % eftersom angriparna hela tiden varierar ett fåtal **visuella kluster** (beskärningar, filter, retuscheringar).
+
+En **variant med 2 bilder** (i stället för 4) dök upp under perioden. ScamLens täcker den, och flera **toppar på ~2 000 raderingar per minut** har redan fångats upp. Varje bild behandlas på **~400 ms**, innan de flesta medlemmar hunnit se den.
+
+---
+
+## 🆕 Nyheter {#updates}
+
+### ⏱️ Automatisk timeout på 24 timmar {#scamlens-timeout}
+
+Vi ger nu en **automatisk timeout på 24 timmar** till varje konto som ScamLens flaggar. Det ger den rättmätiga ägaren (nästan alltid ett offer för kapning) tid att ta tillbaka kontrollen och stänga ute angriparna.
+
+### 🍯 RaidProtects HoneyPot {#honeypot}
+
+En **[Discord-HoneyPot](https://docs.raidprotect.bot/features/honeypot)** (eller ”fällkanal”) är en kanal där ingen legitim medlem ska skriva. **Kapade konton** och **spambotar** skickar däremot ut sin last (bilder, länkar, omnämnanden, pingar) i **alla kanaler** utan att välja, alltså även i fällan. Varje meddelande som landar där utlöser en **automatisk sanktion**, oavsett innehåll.
+
+**RaidProtect har nu sin egen HoneyPot.** Med [`/settings` → **HoneyPot**](https://docs.raidprotect.bot/features/honeypot) skapar boten kanalen, placerar den överst på servern och publicerar ett översatt varningsmeddelande där.
+
+#### Varför RaidProtects HoneyPot och inte någon annan? {#honeypot-vs-others}
+
+Vår HoneyPot är **direkt kopplad till ScamLens**:
+
+- **ScamLens går först.** Om en bild som postas i fällan redan är känd raderas den och HoneyPot **utlöses inte**: den låter ScamLens sköta det.
+- **HoneyPot berikar ScamLens.** Varje ny bild som fångas i en fällkanal tillförs vår katalog, som sedan blockerar vågen **på alla 355 000 skyddade servrar**.
+
+#### Vad var och en täcker {#scamlens-honeypot}
+
+- **ScamLens** = kända bedrägeribilder, raderas och ger 24 timmars timeout.
+- **HoneyPot** = allt annat: **länkspam, textraider, massomnämnanden, botar** och **nya bilder** som ännu inte identifierats.
+
+ScamLens är aktivt som standard. **Att aktivera HoneyPot förstör ingenting**, det täcker bara de blinda fläckarna.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Varför skickar mitt Discord-konto meddelanden av sig självt? {#compte-discord-envoie-messages-seul}
+Ditt konto har sannolikt blivit **kapat**. Bedragare stjäl din **autentiseringstoken** (falsk webbplats, infekterad programvara, skadligt tillägg) och använder den för att spamma bedrägeribilder på alla servrar du finns på. Byt ditt Discord-lösenord, aktivera **tvåfaktorsautentisering** och återkalla de aktiva sessionerna.
+
+#### Vad ska jag göra om en av mina medlemmar sprider ett kryptobedrägeri? {#membre-diffuse-scam-crypto}
+Banna inte medlemmen: det är nästan alltid ett **kapat konto**, inte en illasinnad användare. Kontakta hen privat så att hen kan säkra sitt konto. ScamLens raderar redan bilden direkt, utan att straffa den rättmätiga ägaren.
+
+#### Hur känner jag igen ett falskt kryptoerbjudande på Discord? {#reconnaitre-fausse-promo-crypto}
+Varje kryptoerbjudande som kallas **”gåva”**, **nätkasino** med en kändis logotyp eller **mirakelinvestering** är ett bedrägeri. Discord delar aldrig ut kryptovalutor, och inget seriöst varumärke spammar flera servrar.
+
+#### Vad är en HoneyPot på Discord? {#qu-est-ce-qu-un-honeypot}
+En **HoneyPot** (eller fällkanal) är en kanal som alla kan se men där **ingen legitim medlem ska skriva**. Varje meddelande som landar där är med säkerhet automatiserad spam: RaidProtect sanktionerar kontot automatiskt (ban, softban, kick, timeout, jail eller mute, efter eget val).
+
+#### Hur aktiverar jag HoneyPot på min Discord-server? {#activer-honeypot}
+[Lägg till RaidProtect](https://raidprotect.bot/invite), kör `/settings` → **HoneyPot** och klicka sedan på ”**Skapa kanalen**”. Boten skapar fällkanalen, placerar den överst på servern och publicerar ett översatt varningsmeddelande. Detaljer finns i [dokumentationen](https://docs.raidprotect.bot/features/honeypot).
+
+#### Skyddar RaidProtect automatiskt mot spam? {#raidprotect-spam-auto}
+Ja. [Lägg till RaidProtect](https://raidprotect.bot/invite) med de rekommenderade behörigheterna: **ScamLens är aktivt som standard** och raderar bedrägliga bilder på ~400 ms. **HoneyPot** aktiveras med ett klick via `/settings` för att täcka de blinda fläckarna (länkspam, textraider, nya bildformat).
+
+---
+
+:::tip 📚 Användbara resurser
+- 🔗 [Lägg till RaidProtect på din server](https://raidprotect.bot/invite)
+- 📘 [Dokumentation om HoneyPot](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Skicka ett förslag](https://suggestions.raidprotect.bot/)
+- 📣 [Gå med i vår Discord-server](https://raidprotect.bot/discord)
+:::

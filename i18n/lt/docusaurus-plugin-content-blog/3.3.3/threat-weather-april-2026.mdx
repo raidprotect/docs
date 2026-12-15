@@ -1,0 +1,102 @@
+---
+title: Užblokuota 40 000 nulaužtų Discord paskyrų + naujas HoneyPot
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-april-2026
+date: 2026-05-01
+image: ./assets/rp-scamlens-2-month-recap.webp
+description: "2026 m. balandžio Discord apžvalga: ScamLens ištrynė 1,4 mln. sukčiavimo vaizdų ir nustatė 40 000 nulaužtų paskyrų. Taip pat pristatome HoneyPot, anti-spam spąstų kanalą, kuris papildo ScamLens gaudydamas dar nekatalogizuotas sukčiavimo schemas ir kitokį šlamštą (nuorodas, paminėjimus, tekstinius raidus)."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+2026 m. balandžio apžvalga apie **355 000 Discord serverių**, kuriuos saugo RaidProtect (nuo kovo 21 d. iki 2026 m. gegužės 1 d.): ScamLens **ištrynė 1,4 mln. sukčiavimo vaizdų** ir nustatė **40 000 nulaužtų Discord paskyrų**. Taip pat pristatome **HoneyPot**, naują **anti-spam spąstų kanalą**, kuris papildo ScamLens gaudydamas **dar nekatalogizuotas sukčiavimo schemas** ir kitas automatizuoto šlamšto formas (nuorodas, paminėjimus, tekstinius raidus).
+
+![RaidProtect: grėsmių orų prognozė, 2026 m. balandis](./assets/rp-scamlens-2-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Priminimas: ScamLens, RaidProtect vaizdų anti-scam modulis {#what-is-scamlens}
+
+ScamLens yra RaidProtect, **Discord apsaugos boto**, **vaizdų anti-scam** modulis. Jis realiuoju laiku analizuoja kiekvieną vaizdą ir automatiškai ištrina tuos, kuriuos atpažįsta kaip apgaulingus: **kriptovaliutų sukčiavimą**, **netikras įžymybių dovanų akcijas** (MrBeast, Elon Musk, Kick, Stake…), **netikrus internetinių kazino pasiūlymus**. Nereikia rašyti jokių taisyklių ar tvarkyti juodųjų sąrašų: pakanka [pridėti RaidProtect](https://raidprotect.bot/invite), o ScamLens pagal numatytuosius nustatymus įsijungia pats.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 ScamLens rezultatai nuo 2026 m. vasario 14 d. {#stats}
+
+Kaupiamieji duomenys nuo [ankstyvo ScamLens įjungimo](/lt/blog/scamlens-early-activation) <Timestamp value={1771023600} format="D" />, apimantys **355 000 Discord serverių**, kuriuos saugo RaidProtect:
+
+| **Rodiklis (kaupiamasis nuo vasario 14 d.)** | **2026 m. kovo 21 d.** | **2026 m. gegužės 1 d.** | **Pokytis** |
+|---|---|---|---|
+| Išanalizuoti vaizdai (unikalūs) | 162 000 | **890 000** | **+450 %** |
+| Aptikti sukčiavimo vaizdai (unikalūs) | 62 000 | **82 000** | +32 % |
+| Ištrinti apgaulingi vaizdai | 260 000 | **1 400 000** | **+440 %** |
+| Nustatytos nulaužtos Discord paskyros | 15 000 | **40 000** | **+167 %** |
+
+Ištrintų vaizdų skaičius **išaugo daugiau nei penkis kartus**: dėl [išplėstos aprėpties](/lt/blog/scamlens-1-month-recap#coverage) dabar pagaunami ir vaizdai, kurie dėl techninių su Discord CDN susijusių priežasčių anksčiau išvengdavo analizės. Unikalių vaizdų katalogas padidėjo tik 32 %, nes užpuolikai nuolat varijuoja keliomis **vizualinėmis grupėmis** (apkarpymai, filtrai, retušavimas).
+
+Per šį laikotarpį atsirado **„2 vaizdų“ variantas** (vietoj 4). ScamLens jį apima, o keli **~2 000 ištrynimų per minutę pikai** jau buvo sustabdyti. Kiekvienas vaizdas apdorojamas per **~400 ms**, dar prieš tai, kai dauguma narių spėja jį pamatyti.
+
+---
+
+## 🆕 Naujovės {#updates}
+
+### ⏱️ Automatinis 24 val. laikinas apribojimas {#scamlens-timeout}
+
+Dabar kiekvienai ScamLens pažymėtai paskyrai automatiškai taikome **24 val. laikiną apribojimą**. Taip teisėtas savininkas (beveik visada nulaužimo auka) gauna laiko susigrąžinti kontrolę ir nutraukti užpuolikų prieigą.
+
+### 🍯 RaidProtect HoneyPot {#honeypot}
+
+**[Discord HoneyPot](https://docs.raidprotect.bot/features/honeypot)** (arba „spąstų kanalas“) yra kanalas, kuriame joks teisėtas narys neturėtų rašyti. O **nulaužtos paskyros** ir **šlamšto robotai** savo turinį (vaizdus, nuorodas, paminėjimus, pingus) išmėto **po visus kanalus** be atrankos, taigi ir į spąstus. Bet kuri ten patekusi žinutė sukelia **automatinę sankciją**, nesvarbu, koks jos turinys.
+
+**RaidProtect dabar turi savo HoneyPot.** Per [`/settings` → **HoneyPot**](https://docs.raidprotect.bot/features/honeypot) botas sukuria kanalą, pastato jį serverio viršuje ir paskelbia išverstą įspėjamąją žinutę.
+
+#### Kodėl RaidProtect HoneyPot, o ne kitas? {#honeypot-vs-others}
+
+Mūsų HoneyPot yra **tiesiogiai susietas su ScamLens**:
+
+- **ScamLens veikia pirmas.** Jei spąstuose paskelbtas vaizdas jau žinomas, jis ištrinamas, o HoneyPot **nesuveikia**: jis leidžia dirbti ScamLens.
+- **HoneyPot papildo ScamLens.** Kiekvienas naujas spąstų kanale pagautas vaizdas papildo mūsų katalogą, kuris vėliau blokuoja tą bangą **visuose 355 000 saugomų serverių**.
+
+#### Ką kuris apima {#scamlens-honeypot}
+
+- **ScamLens** = žinomi sukčiavimo vaizdai, ištrinami ir taikomas 24 val. laikinas apribojimas.
+- **HoneyPot** = viskas kita: **nuorodų šlamštas, tekstiniai raidai, masiniai paminėjimai, robotai** ir **nauji vaizdai**, kurie dar neatpažinti.
+
+ScamLens įjungtas pagal numatytuosius nustatymus. **HoneyPot įjungimas nieko nesugadina**, jis tik uždaro akląsias zonas.
+
+---
+
+## ❓ DUK {#faq}
+
+#### Kodėl mano Discord paskyra pati siunčia žinutes? {#compte-discord-envoie-messages-seul}
+Jūsų paskyra greičiausiai buvo **nulaužta**. Sukčiai pavagia **autentifikavimo tokeną** (netikra svetainė, užkrėsta programa, kenkėjiškas plėtinys) ir naudoja jį sukčiavimo vaizdams siųsti į visus serverius, kuriuose esate. Pakeiskite Discord slaptažodį, įjunkite **dviejų veiksnių autentifikavimą** ir atšaukite aktyvias sesijas.
+
+#### Ką daryti, jei vienas mano narių platina kriptovaliutų sukčiavimą? {#membre-diffuse-scam-crypto}
+Neblokuokite jo: beveik visada tai **nulaužta paskyra**, o ne kenkėjiškas naudotojas. Susisiekite su juo privačiai, kad apsaugotų savo paskyrą. ScamLens vaizdą jau ištrina iškart, nebaudžiant teisėto savininko.
+
+#### Kaip atpažinti netikrą kriptovaliutų pasiūlymą Discord? {#reconnaitre-fausse-promo-crypto}
+Bet kokia kriptovaliutų **„dovana“**, **internetinis kazino** su įžymybės logotipu ar **stebuklinga investicija** yra sukčiavimas. Discord niekada neorganizuoja kriptovaliutų dalijimo, o jokia rimta prekių ženklą turinti įmonė nesiunčia šlamšto į daugelį serverių.
+
+#### Kas yra HoneyPot Discord? {#qu-est-ce-qu-un-honeypot}
+**HoneyPot** (arba spąstų kanalas) yra kanalas, kurį mato visi, bet kuriame **joks teisėtas narys neturėtų rašyti**. Bet kuri ten patekusi žinutė neabejotinai yra automatizuotas šlamštas, todėl RaidProtect automatiškai nubaudžia paskyrą (ban, softban, kick, laikinas apribojimas, jail ar mute, kaip pasirinksite).
+
+#### Kaip įjungti HoneyPot savo Discord serveryje? {#activer-honeypot}
+[Pridėkite RaidProtect](https://raidprotect.bot/invite), įveskite `/settings` → **HoneyPot** ir spustelėkite „**Sukurti kanalą**“. Botas sukuria spąstų kanalą, pastato jį serverio viršuje ir paskelbia išverstą įspėjamąją žinutę. Išsamiau [dokumentacijoje](https://docs.raidprotect.bot/features/honeypot).
+
+#### Ar RaidProtect automatiškai apsaugo nuo šlamšto? {#raidprotect-spam-auto}
+Taip. [Pridėkite RaidProtect](https://raidprotect.bot/invite) su rekomenduojamais leidimais: **ScamLens įjungtas pagal numatytuosius nustatymus** ir ištrina apgaulingus vaizdus per ~400 ms. **HoneyPot** įjungiamas vienu paspaudimu per `/settings`, kad būtų uždarytos aklosios zonos (nuorodų šlamštas, tekstiniai raidai, nauji vaizdų formatai).
+
+---
+
+:::tip 📚 Naudingi ištekliai
+- 🔗 [Pridėti RaidProtect į savo serverį](https://raidprotect.bot/invite)
+- 📘 [HoneyPot dokumentacija](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Pateikti pasiūlymą](https://suggestions.raidprotect.bot/)
+- 📣 [Prisijungti prie mūsų Discord serverio](https://raidprotect.bot/discord)
+:::

@@ -1,0 +1,81 @@
+---
+title: 'ScamLens: 260.000 prijevarnih slika obrisano na Discordu'
+tags: [threats]
+authors: [zallom]
+slug: scamlens-1-month-recap
+date: 2026-03-21
+image: ../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp
+description: "Mjesec dana nakon uključivanja ScamLensa donosimo statistiku otkrivanja scamova na Discordu: presretnute prijevarne slike, prošireno pokrivanje i novi zapisnici."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Mjesec dana nakon [ranijeg uključivanja ScamLensa](/hr/blog/scamlens-early-activation) donosimo prve statistike otkrivanja prijevarnih slika na Discordu i nekoliko novosti.
+
+![RaidProtect ScamLens, sažetak prvog mjeseca, društvena kartica objave na blogu](../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp)
+
+{/* truncate */}
+
+## 🔎 Što je ScamLens? {#what-is-scamlens}
+
+ScamLens je **RaidProtectov modul protiv scamova**. Automatski analizira slike poslane na vaš Discord poslužitelj i **briše one prepoznate kao prijevarne**, bez ikakve potrebne konfiguracije. Cilja uglavnom prijevare s **kriptovalutama**, **kripto kockarnicama** i **lažnim ulaganjima**, koje se masovno šire putem hakiranih Discord računa.
+
+Evo kako te slike izgledaju:
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Rezultati nakon 1 mjeseca {#stats}
+
+Od <Timestamp value={1771023600} format="D" /> ScamLens neprekidno analizira slike poslane na svih 340.000 Discord poslužitelja koje štiti RaidProtect. Evo brojki:
+
+| **Pokazatelj** | **Broj** |
+|---|---|
+| Analizirane slike (jedinstvene) | **162.000** |
+| Otkrivene scam slike (jedinstvene) | **62.000** |
+| Obrisane prijevarne slike | **260.000** |
+| Prepoznati računi | **15.000** |
+
+**Više od svake treće analizirane slike je prijevarno.**
+
+![Pojavljivanja po minuti: ScamLens, 1 mjesec](../../../../blog/3.3.2/assets/1402-1403.webp)
+
+Za razliku od [početnih valova](/hr/blog/scamlens-early-activation#threat), koji su se pojavljivali kao **masovni i koncentrirani vrhunci** unutar razdoblja od jednog sata, aktivnost tijekom mjeseca puno je ravnomjernije raspoređena u vremenu. Otkrivanja i dalje ima mnogo, ali raspoređena su neprekidno, a ne zbijena u nekoliko intenzivnih naleta.
+
+---
+
+## 🆕 Novosti {#updates}
+
+### 🪵 Zapisnici otkrivanja {#logs}
+
+ScamLens sada ima **namjenski zapisnik**: svako otkrivanje prijevarne slike generira poruku u vašem kanalu zapisnika, s dotičnim članom i ciljanim kanalom ili kanalima. Točno znate što je bot presreo, bez ikakve dodatne konfiguracije.
+
+### 🔍 Prošireno pokrivanje {#coverage}
+
+Neke slike dosad su izmicale analizi zbog načina na koji ih je posluživao Discordov CDN. ScamLens sada pokriva i te slučajeve.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Zašto se na mom Discord poslužitelju pojavljuju scam slike? {#pourquoi-scam-images}
+Te slike šalju **hakirani Discord računi**. Prevaranti kompromitiraju račune, a zatim ih koriste za spamanje što većeg broja poslužitelja istodobno. Vaš poslužitelj **nije posebno meta**, samo je dio skupine. Jedan hakirani račun može pogoditi **desetke poslužitelja u nekoliko sekundi**, zbog čega je automatsko brisanje toliko važno.
+
+#### Kako zaštititi svoj Discord poslužitelj od scamova? {#proteger-serveur-scam-discord}
+[Dodajte RaidProtect](https://raidprotect.bot/invite) na svoj poslužitelj. ScamLens je prema zadanim postavkama aktivan i automatski briše slike prepoznate kao prijevarne, bez ikakve potrebne konfiguracije.
+
+#### Mijenjaju li se scam slike kako bi zaobišle otkrivanje? {#evolution-scam}
+Da, tehnike se redovito mijenjaju. ScamLens se neprekidno ažurira kako bi pratio te promjene.
+
+---
+
+:::tip 📚 Korisni resursi
+- 🔗 [Dodajte RaidProtect na svoj poslužitelj](https://raidprotect.bot/invite)
+- 📘 [Pročitajte cjelovitu dokumentaciju](https://docs.raidprotect.bot/)
+- 💡 [Pošaljite prijedlog ili povratnu informaciju](https://suggestions.raidprotect.bot/)
+- 📣 [Pratite objave i pridružite se zajednici](https://raidprotect.bot/discord)
+:::

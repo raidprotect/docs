@@ -1,0 +1,81 @@
+---
+title: 'ScamLens: 260.000 gambar penipuan dihapus di Discord'
+tags: [threats]
+authors: [zallom]
+slug: scamlens-1-month-recap
+date: 2026-03-21
+image: ../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp
+description: "Sebulan setelah ScamLens diaktifkan, berikut statistik deteksi scam di Discord: gambar penipuan yang dicegat, cakupan yang diperluas, dan log baru."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Sebulan setelah [aktivasi dini ScamLens](/id/blog/scamlens-early-activation), berikut statistik pertama deteksi gambar penipuan di Discord, dan beberapa hal baru.
+
+![RaidProtect ScamLens 1 month recap blog post social card](../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp)
+
+{/* truncate */}
+
+## 🔎 Apa itu ScamLens? {#what-is-scamlens}
+
+ScamLens adalah **modul anti-scam RaidProtect**. Modul ini menganalisis otomatis gambar yang dikirim di server Discord-mu dan **menghapus gambar yang teridentifikasi sebagai penipuan**, tanpa perlu konfigurasi apa pun. Sasaran utamanya adalah penipuan **mata uang kripto**, **kasino kripto**, dan **investasi palsu**, yang disebarkan secara masif lewat akun Discord yang diretas.
+
+Seperti inilah tampilan gambar-gambar tersebut:
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Rekap setelah 1 bulan {#stats}
+
+Sejak <Timestamp value={1771023600} format="D" />, ScamLens terus menganalisis gambar yang dikirim di seluruh 340.000 server Discord yang dilindungi RaidProtect. Berikut angkanya:
+
+| **Indikator** | **Angka** |
+|---|---|
+| Gambar yang dianalisis (unik) | **162.000** |
+| Gambar scam yang terdeteksi (unik) | **62.000** |
+| Gambar penipuan yang dihapus | **260.000** |
+| Akun yang teridentifikasi | **15.000** |
+
+**Lebih dari satu dari tiga gambar yang dianalisis adalah penipuan.**
+
+![Kemunculan per menit: ScamLens 1 bulan](../../../../blog/3.3.2/assets/1402-1403.webp)
+
+Berbeda dengan [gelombang awal](/id/blog/scamlens-early-activation#threat) yang muncul sebagai **lonjakan besar dan terkonsentrasi** dalam rentang 1 jam, aktivitas selama sebulan jauh lebih tersebar menurut waktu. Deteksinya tetap banyak, tetapi berlangsung terus-menerus, bukan menumpuk dalam beberapa serbuan yang intens.
+
+---
+
+## 🆕 Hal baru {#updates}
+
+### 🪵 Log deteksi {#logs}
+
+ScamLens kini punya **log khusus**: setiap deteksi gambar penipuan menghasilkan pesan di kanal log-mu, lengkap dengan anggota yang bersangkutan dan kanal yang disasar. Kamu tahu persis apa yang dicegat bot, tanpa konfigurasi tambahan.
+
+### 🔍 Cakupan yang diperluas {#coverage}
+
+Sebagian gambar sebelumnya lolos dari analisis karena cara gambar itu disajikan oleh CDN Discord. ScamLens kini mencakup kasus-kasus ini.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Mengapa ada gambar scam muncul di server Discord-ku? {#pourquoi-scam-images}
+Gambar-gambar ini dikirim oleh **akun Discord yang diretas**. Para penipu menyusupi akun, lalu memakainya untuk men-spam sebanyak mungkin server sekaligus. Servermu **tidak disasar secara khusus**, ia hanya salah satu dari sekian banyak. Satu akun yang diretas bisa menjangkau **puluhan server dalam hitungan detik**, itulah mengapa penghapusan otomatis penting.
+
+#### Bagaimana cara melindungi server Discord-ku dari scam? {#proteger-serveur-scam-discord}
+[Tambahkan RaidProtect](https://raidprotect.bot/invite) ke servermu. ScamLens aktif secara default dan otomatis menghapus gambar yang terdeteksi sebagai penipuan, tanpa perlu konfigurasi apa pun.
+
+#### Apakah gambar scam berubah untuk menghindari deteksi? {#evolution-scam}
+Ya, tekniknya berubah secara berkala. ScamLens diperbarui terus-menerus untuk mengikuti perkembangan ini.
+
+---
+
+:::tip 📚 Sumber daya berguna
+- 🔗 [Tambahkan RaidProtect ke servermu](https://raidprotect.bot/invite)
+- 📘 [Baca dokumentasi lengkap](https://docs.raidprotect.bot/)
+- 💡 [Kirim saran atau masukan](https://suggestions.raidprotect.bot/)
+- 📣 [Ikuti pengumuman dan bergabung dengan komunitas](https://raidprotect.bot/discord)
+:::

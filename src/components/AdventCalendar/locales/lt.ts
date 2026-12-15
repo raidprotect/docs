@@ -1,0 +1,147 @@
+import type {AdventLocale} from '../days';
+
+const locale: AdventLocale = {
+  ui: {
+    launcher: 'Advento kalendorius',
+    day: '{n} diena',
+    newBadge: 'Naujas langelis',
+    title: 'RaidProtect Advento kalendorius',
+    subtitle: 'Viena naujovė per dieną, nuo gruodžio 1 iki 24 d.',
+    close: 'Uždaryti',
+    pick: 'Atidarykite šiandienos langelį arba grįžkite prie jau atidaryto.',
+    locked: 'Bus prieinama gruodžio {n} d.',
+    soon: 'Šio langelio dar negalima atidaryti. Grįžkite šį vakarą arba rytoj.',
+    christmas: 'Linksmų Kalėdų! Ačiū, kad sekėte mus visą mėnesį.',
+    christmasLocked: 'Gruodžio 25 d. Jūsų laukia siurprizas.',
+    changelog: 'Peržiūrėti visą pakeitimų žurnalą',
+    notify: 'Gauti pranešimą',
+    embedTitle: 'Atidarykite kalendoriaus langelius',
+    embedText: 'Peržiūrėkite kiekvieną naujovę diena po dienos ir atidarykite šiandienos.',
+    embedCta: 'Atidaryti kalendorių',
+  },
+  days: {
+    1: {
+      emoji: '1455545113597050890',
+      title: 'Išimtys filtrui „Kiti serveriai“',
+      items: [
+        'Filtras [Kiti serveriai](/docs/features/automod#servers) dabar ignoruoja ne tik kanalus, bet ir **roles** bei **narius**.',
+        'Viskas nustatoma naujame ekrane [Išimtys](/docs/features/automod#servers-ignored).',
+        '[Sankcijų](/docs/features/sanctions#config) nustatymų ekranas tapo kompaktiškesnis.',
+      ],
+    },
+    2: {
+      emoji: '1558103542391250964',
+      title: 'Captcha tampa interaktyvi',
+      items: [
+        'Captcha su kodu visuose serveriuose užleidžia vietą [interaktyviai captcha](/blog/3.7.0-interactive-captcha).',
+        'Jei Activity neatsidaro, narys [patikrinamas savo naršyklėje](/docs/features/captcha#fallback).',
+        'Jūs pasirenkate, kam Activity [prašo sutikimo](/docs/features/captcha#consent).',
+        'Pašalinimai pagal [laiką iki pašalinimo](/docs/features/captcha#timeout) įvyksta net iš naujo paleidus botą.',
+      ],
+    },
+    3: {
+      emoji: '1457744777822077136',
+      title: 'Didesni Jūsų serverių sąrašai',
+      items: [
+        '[Serverių sąrašai](/docs/features/automod#servers-lists) turi savo ekraną, o su **Premium** vietų daugėja nuo 25 iki 50.',
+        'Nauji [jungikliai](/docs/features/automod#servers-switches): patvirtinti serveriai, dideli serveriai, 18+ serveriai ir maži serveriai.',
+        'Kiekvienas [ScamLens](/docs/features/scam-images#list-sanction) sąrašas turi savo sankciją (**Premium**).',
+        'Mygtukas **Išbandyti captcha** Captcha ekrano viršuje.',
+      ],
+    },
+    4: {
+      emoji: '1398382630688391198',
+      title: 'Visiškai nauja sveikinimo žinutė',
+      items: [
+        'Langas [Išvaizda](/docs/features/onboarding#welcome-look): embed arba naujas išdėstymas ir sveikinimo kortelės fonas.',
+        '[Keli sveikinimo tekstai](/docs/features/onboarding#welcome-text), atsitiktinai parenkami kiekvienam naujokui.',
+        'Serverio gido veiksmai tampa [mygtukais vienu paspaudimu](/docs/features/onboarding#welcome-buttons).',
+      ],
+    },
+    5: {
+      emoji: '1398382544038269019',
+      title: 'Captcha be Activity',
+      items: [
+        '[Captcha Discord viduje](/docs/features/captcha#keypad): narys paveikslėlyje parodytą kodą įveda ant sumaišytos klaviatūros.',
+        'Naujas uždavinys [Activity](/docs/features/captcha#activity): sujunkite taškus iš eilės.',
+        'Captcha žinutė pati paskelbiama iš naujo, jei buvo ištrinta.',
+      ],
+    },
+    6: {
+      emoji: '1398382673491398756',
+      title: 'Viskas apie rolę, kanalą ar emoji',
+      items: [
+        '[`/roleinfo`](/docs/features/utilities#roleinfo) parodo viską apie rolę, įskaitant pavojingus leidimus.',
+        '[`/channel info`](/docs/features/utilities#channel-info) parodo, kas mato kanalą, ir įspėja apie rizikingus @everyone leidimus.',
+        '[`/emojis info`](/docs/features/utilities#emojis-info) ir [`/emojis roles`](/docs/features/utilities#emojis-roles) išsamiai parodo emoji ir jo roles.',
+      ],
+    },
+    7: {
+      emoji: '1484572091054428374',
+      title: 'Jūsų kvietimai po kontrole',
+      items: [
+        '[`/invites`](/docs/features/invites) parodo, kiek esate priartėję prie Discord 1 000 kvietimų ribos.',
+        'Dažniausiai naudojami kvietimai, jų kūrėjai ir 15 dienų [grafikas](/docs/features/invites#chart).',
+        '[Išplėstiniai kvietimai](/docs/features/invites#create): trukmė, panaudojimų skaičius, rolės prisijungus, asmenų sąrašas.',
+      ],
+    },
+    8: {
+      emoji: '1412742710095511562',
+      title: 'Tvarka po sankcijos',
+      items: [
+        'Parinktis `delete-invites` [ištrina sankciją gavusio nario kvietimus](/docs/features/sanctions#delete-invites), su **Premium** automatiškai.',
+        '[Automatinė kvietimų riba](/docs/features/invites#auto-limit) (**Premium**) atlaisvina vietos prieš pasiekiant ribą.',
+        'Ekranas [Hierarchija](/docs/setup#hierarchy) išvardija roles, kurių RaidProtect negali valdyti.',
+        '[Anti-spam](/docs/features/anti-spam#config) tampa meniu, kiekvienas šlamšto tipas turi savo įrašą.',
+      ],
+    },
+    9: {
+      emoji: '1398382679694770237',
+      title: 'Moderavimas komandoje',
+      items: [
+        '`/sanctions` ir `/modview` atsakymus galima [bendrinti kanale](/docs/features/sanctions#public) mygtuku **Paskelbti viešai**.',
+        '[`/sanctions clear`](/docs/features/sanctions#clear) išvalo nario sankcijų istoriją, o savininkui ir viso serverio.',
+        '[Spynelė 🔒 prieš slapyvardį](/docs/features/sanctions#jail-nickname) nariams, esantiems jail.',
+      ],
+    },
+    10: {
+      emoji: '1528407100105949284',
+      title: 'Sankcijos skaičiais',
+      items: [
+        '[`/sanctions stats`](/docs/features/sanctions#stats): serverio sankcijos nuo 7 dienų iki 12 mėnesių, grafike.',
+        'Mygtukas **Paversti į jail** [panaikina užblokavimą](/docs/features/sanctions#ban-to-jail) ir nariui sugrįžus jį paskiria į jail.',
+        '`/sanctions search` suranda sankciją pagal priežastį, o [`/sanctions clear`](/docs/features/sanctions#clear) priima filtrus.',
+      ],
+    },
+    11: {
+      emoji: '1398382544038269019',
+      title: 'Grįžtame prie captcha',
+      items: [
+        '[`/reverify`](/docs/features/captcha#reverify): vėl nusiųskite narį į captcha, ją išsprendęs jis atgauna savo roles.',
+        '**Premium**: [nepatikrintų priminimas](/docs/features/captcha#reminder) praneša tiems, kurie captcha neišsprendė.',
+        '[Sveikinimo žinutė](/docs/features/onboarding#welcome-mention) ištrinama, jei narys greitai išeina.',
+      ],
+    },
+    12: {
+      emoji: '1398382626099695627',
+      title: 'Logging Update',
+      items: [
+        'Visuose serveriuose atkeliauja nauji [serverio žurnalai](/docs/features/logs): penkios šeimos, kiekviena savo kanale.',
+        'Kiekvienas žurnalas nurodo, [kas veikė](/docs/features/logs#families), ir parodo pakeitimo būseną prieš ir po.',
+        '**Premium**: balso žurnalai, formatas Kompaktiškas ir 24 valandų [atmintyje saugomos žinutės](/docs/features/logs#cache).',
+      ],
+    },
+    13: {
+      emoji: '1516713500519694366',
+      title: 'Greičiau reaguojantis ScamLens',
+      items: [
+        'Atpažintas sukčiavimo paveikslėlis [ištrinamas ir už jį skiriama sankcija](/docs/features/scam-images#sanction) nedelsiant.',
+        'Paveikslėlis, panašus į žinomą sukčiavimą, bet be tikrumo, ištrinamas be sankcijos ir nukopijuojamas į žurnalus.',
+        'Sukčiavimas, atpažintas praėjus daugiau nei 15 minučių nuo išsiuntimo, nurodo, kas jį paskelbė, kur ir kodėl nieko nebuvo pritaikyta, su mygtukais **Skirti sankciją** ir **Praleisti**.',
+        'To paties kanalo [žurnalai](/docs/features/logs) sujungiami į vieną žinutę.',
+      ],
+    },
+  },
+};
+
+export default locale;

@@ -1,0 +1,128 @@
+---
+title: "Protejează-ți serverul Discord de spamul cu imagini de înșelătorie: sancțiune încă de la prima imagine"
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-june-2026
+date: 2026-07-01
+image: ./assets/rp-scamlens-4-month-recap.webp
+description: Bilanțul lunii iunie 2026 pe Discord, 4 milioane de imagini de înșelătorie șterse de ScamLens și 160.000 de conturi piratate identificate. Noutate, ScamLens sancționează contul încă de la prima imagine detectată, în loc să curețe tot valul înainte de a sancționa, ca să taie accesul unui cont piratat fără să-i lase timp să mai posteze altele.
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+import Head from '@docusaurus/Head';
+
+Bilanțul lunii iunie 2026 pe cele **375.000 de servere Discord** protejate de RaidProtect (1 iunie – 1 iulie 2026): **4 milioane de imagini de înșelătorie șterse** de ScamLens și **160.000 de conturi Discord piratate** identificate. Aceste înșelătorii **folosesc fără drept imaginea unor celebrități** precum MrBeast, Elon Musk sau Andrew Tate, care evident nu au nicio legătură cu aceste mesaje. Noutatea lunii: ScamLens **sancționează acum încă de la prima imagine detectată**, în loc să curețe tot valul înainte de a sancționa, ca să taie accesul unui cont piratat fără să-i lase timp să mai posteze altele.
+
+![RaidProtect: Meteo amenințărilor iunie 2026](./assets/rp-scamlens-4-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Pe scurt: ScamLens, anti-scam-ul de imagini al RaidProtect {#what-is-scamlens}
+
+Pentru serverele care descoperă RaidProtect: ScamLens este modulul care se ocupă de **imaginile de înșelătorie**. De îndată ce o imagine este postată, o compară cu catalogul său și le șterge automat pe cele frauduloase: **înșelătorii crypto**, **false giveaway-uri cu celebrități** (MrBeast, Elon Musk, Andrew Tate, Kick, Stake…), **false promoții de cazinouri online**. Nu ai nimic de setat sau de întreținut: ScamLens funcționează **implicit** de îndată ce [adaugi RaidProtect](https://raidprotect.bot/invite).
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.4.0/assets/scam-1.png').default} alt="Andrew Tate Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-2.png').default} alt="Andrew Tate Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-3.png').default} alt="Andrew Tate Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-4.png').default} alt="Andrew Tate Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Bilanțul ScamLens de la 14 februarie 2026 {#stats}
+
+Date cumulate de la [activarea anticipată a ScamLens](/ro/blog/scamlens-early-activation), din <Timestamp value={1771023600} format="D" />:
+
+| **Indicator (cumulat de la 14 februarie)** | **1 iunie 2026** | **1 iulie 2026** | **Evoluție** |
+|---|---|---|---|
+| Imagini analizate (unice) | 1.800.000 | **3.000.000** | **+67%** |
+| Imagini de înșelătorie detectate (unice) | 141.000 | **275.000** | **+95%** |
+| Imagini frauduloase șterse | 2.300.000 | **4.000.000** | **+74%** |
+| Conturi Discord piratate identificate | 80.000 | **160.000** | **+100%** |
+
+**Conturile piratate identificate s-au dublat din nou** într-o lună (80.000 → 160.000), iar volumul de imagini șterse ajunge acum la **4 milioane**. Catalogul de imagini unice crește puternic (+95%): continuă să apară în masă **noi clustere vizuale**. Un cluster vizual este aceeași imagine de înșelătorie **și toate micro-variantele ei** (decupări, filtre, retușuri); când imaginile unice cresc atât de mult, înseamnă că sunt lansate **vizualuri cu adevărat noi**, nu doar declinări ale celor vechi (vezi [combo-ul „3 imagini”](/ro/blog/threat-weather-may-2026#updates) din mai).
+
+---
+
+## 🆕 Noutate: sancțiune încă de la prima imagine {#updates}
+
+Până acum, când un cont piratat își arunca valul, ScamLens **ștergea mai întâi toate mesajele**, apoi sancționa. În timpul acestei curățări, contul putea continua câteva secunde, iar aceste valuri **includeau uneori mențiuni de roluri** care înecau serverul în notificări.
+
+De acum, încă de la **prima imagine de înșelătorie** detectată, RaidProtect **șterge și sancționează imediat** (sancțiune configurabilă), apoi curăță restul. Contul piratat este oprit pe loc, fără timp să mai posteze altele sau să dea ping serverului.
+
+---
+
+## ❓ FAQ {#faq}
+
+<Head>
+  <script type="application/ld+json">
+    {JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Ce este ScamLens pe Discord?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'ScamLens este modulul anti-scam pentru imagini al RaidProtect, botul de protecție pentru Discord. Analizează în timp real fiecare imagine postată și șterge automat imaginile pe care le identifică drept frauduloase (înșelătorii crypto, false giveaway-uri cu celebrități, false promoții de cazinouri online), fără nicio configurare.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'ScamLens șterge imaginile sau sancționează mai întâi contul?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Din iunie 2026, ScamLens sancționează contul încă de la prima imagine de înșelătorie detectată (sancțiune configurabilă), apoi curăță restul valului. Înainte, ștergea mai întâi toate mesajele și abia apoi sancționa, ceea ce lăsa un cont piratat să mai posteze câteva imagini.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'De ce trimite contul meu Discord singur mesaje de înșelătorie?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Contul tău a fost foarte probabil piratat. Escrocii îți fură tokenul de autentificare (site fals, software infectat, extensie malițioasă), apoi îl folosesc ca să trimită spam cu imagini de înșelătorie pe toate serverele în care ești, fără să știi.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Ce fac dacă un membru al serverului meu Discord răspândește o înșelătorie crypto?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Nu-i da ban: aproape întotdeauna este un cont piratat, nu un utilizator rău intenționat. Contactează-l în privat ca să-și securizeze contul. ScamLens șterge deja imaginea pe loc, fără să pedepsească proprietarul legitim.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Cum recunosc un fals giveaway sau o falsă promoție crypto pe Discord?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Orice „cadou” crypto, cazinou online cu logoul unei celebrități (MrBeast, Elon Musk, Andrew Tate, Kick, Stake) sau investiție „garantată” este o înșelătorie. Aceste personalități nu se află în spatele mesajelor: fraudorii le folosesc pur și simplu imaginea și notorietatea. Discord nu organizează niciodată distribuiri de criptomonede, iar niciun brand serios nu trimite spam pe mai multe servere.',
+          },
+        },
+      ],
+    })}
+  </script>
+</Head>
+
+#### Ce este ScamLens pe Discord? {#quest-ce-que-scamlens}
+ScamLens este **modulul anti-scam pentru imagini** al RaidProtect, **botul de protecție pentru Discord**. Analizează în timp real fiecare imagine postată și **șterge automat** imaginile pe care le identifică drept frauduloase (înșelătorii crypto, false giveaway-uri cu celebrități, false promoții de cazinouri online), **fără nicio configurare**.
+
+#### ScamLens șterge imaginile sau sancționează mai întâi contul? {#suppression-ou-sanction}
+Din iunie 2026, ScamLens **sancționează contul încă de la prima imagine** de înșelătorie detectată (sancțiune configurabilă), *apoi* curăță restul valului. Înainte, ștergea mai întâi toate mesajele și abia apoi sancționa, ceea ce lăsa un cont piratat să mai posteze câteva imagini.
+
+#### De ce trimite contul meu Discord singur mesaje de înșelătorie? {#compte-discord-envoie-messages-seul}
+Contul tău a fost foarte probabil **piratat**. Escrocii îți fură **tokenul de autentificare** (site fals, software infectat, extensie malițioasă), apoi îl folosesc ca să trimită spam cu imagini de înșelătorie pe **toate serverele în care ești**, fără să știi.
+
+#### Ce fac dacă un membru al serverului meu Discord răspândește o înșelătorie crypto? {#membre-diffuse-scam-crypto}
+**Nu-i da ban**: aproape întotdeauna este un **cont piratat**, nu un utilizator rău intenționat. Contactează-l în privat ca să-și securizeze contul. ScamLens șterge deja imaginea pe loc, fără să pedepsească proprietarul legitim.
+
+#### Cum recunosc un fals giveaway sau o falsă promoție crypto pe Discord? {#reconnaitre-fausse-promo-crypto}
+Orice **„cadou” crypto**, **cazinou online** cu logoul unei celebrități (MrBeast, Elon Musk, Andrew Tate, Kick, Stake) sau **investiție „garantată”** este o înșelătorie. **Aceste personalități nu se află în spatele mesajelor**: fraudorii le folosesc pur și simplu imaginea și notorietatea. Discord nu organizează niciodată distribuiri de criptomonede, iar niciun brand serios nu trimite spam pe mai multe servere.
+
+---
+
+:::tip 📚 Resurse utile
+- 🔗 [Adaugă RaidProtect pe serverul tău](https://raidprotect.bot/invite)
+- 📘 [Documentația HoneyPot](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Trimite o sugestie](https://suggestions.raidprotect.bot/)
+- 📣 [Intră pe serverul nostru Discord](https://raidprotect.bot/discord)
+:::

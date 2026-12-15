@@ -1,0 +1,507 @@
+---
+title: Nyheter
+---
+
+import SuggestionLink from '@site/src/components/SuggestionLink';
+
+Här hittar du den detaljerade listan över de ändringar som har gjorts i RaidProtect.
+
+## 3.8.0 Logging Update (2026-12-12) {#3-8-0}
+
+Efter sin offentliga beta på Premium-servrar kommer Logging Update nu till alla servrar. Dina nuvarande loggkanaler fortsätter att ta emot sina loggar tills du ersätter dem i [logginställningarna](./features/logs.md#config). Detaljerna finns i [vår artikel](/blog/3.8.0-logging-update).
+
+- Nya [serverloggar](./features/logs.md) i fem familjer: teknisk (server, kanaler och roller), medlemmar, meddelanden, röst, emojis och reaktioner. Varje familj har sin egen kanal, och varje typ kan stängas av eller [skickas någon annanstans](./features/logs.md#config).
+- Varje logg börjar med sin upphovsperson (”@modo skapade kanalen #allmänt.”) och visar före och efter för en ändring, behörigheter inräknade.
+- Nya loggtyper: webhooks, integrationer, botar som lagts till eller tagits bort tillsammans med sin roll, fästa meddelanden, borttagna inaktiva medlemmar, boostar, smeknamn, emojis, klistermärken, ljud i soundboarden och reaktioner.
+- Loggen för ett raderat meddelande anger vem som raderade det. Ett ändrat meddelande visar före och efter, och för ett långt meddelande bara de rader som ändrats.
+- Röstloggar: sessionens längd vid avslut, och teamets åtgärder (mutning, ljudavstängning, flyttning, frånkoppling) med sin upphovsperson.
+- Tre [loggformat](./features/logs.md#format): Standard, Ruta och Kompakt.
+- Nya loggtyper: Discords AutoMod-regler, schemalagda evenemang och intresserade medlemmar, konferenser och talarturer, medlemmars avatarer och omsorterade roller.
+- Loggar som hämtas från granskningsloggen visar den orsak som åtgärdens upphovsperson angav.
+- Knapparna ”**Roll**”, ”**Kanal**” och ”**Emoji**” i loggarna öppnar korten för [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) och [`/emojis info`](./features/utilities.mdx#emojis-info).
+- Ny ruta ”**Meddelanden på servern**” i [anmälningar](./features/reports.md): anmälans tråd tar med de senaste meddelandena i kanalen, raderade meddelanden inräknade.
+- Förbehållet **Premium**: formatet Kompakt, röstloggar (konferenser inräknade), reaktionsloggar och loggar över medlemmar som är intresserade av ett evenemang, kopiering av bilagor till raderade meddelanden, [24 timmars meddelanden i minnet](./features/logs.md#cache) i stället för 30 minuter och upp till 15 loggkanaler i stället för 3.
+- Serverloggarna ställs in i [`/settings`](./features/logs.md#config) > **Moderering** > **Serverloggar**, med formatet högst upp på skärmen. RaidProtects loggkanaler (Allmänt, Moderation, Captcha) flyttas till **Verktyg** > **RaidProtect-loggar**.
+- `/snipe` och snipe-delen av `/modview` går lika långt tillbaka som [meddelandena i minnet](./features/logs.md#cache) (30 minuter, 24 timmar med Premium), i stället för en timme.
+- [ScamLens](./features/scam-images.md) städar bättre upp efter spam med bedrägeribilder.
+- Captcha: fönstret ”**Svårighet**” låter dig välja vilka [uppgifter](./features/captcha.md#difficulty) som Activity erbjuder: ”**Pussel**”, ”**Förbind punkterna**” eller båda.
+- Captcha: om Activity inte öppnas skickar ett nytt klick på ”**Verifiera**” länken för [verifiering i webbläsaren](./features/captcha.md#fallback), utan någon kod att skriva av.
+- `/modview` visar när en medlem måste göra captchan igen.
+- Högerklicket **Sanktionera** på en bot erbjuder bara ban, softban, kick och timeout.
+- Rättning:
+  - Captchans kickorsak anger om tiden har gått ut eller försöken är slut.
+  - En jail eller en mute hävs inte längre för tidigt när en annan sanktion av samma typ fortfarande pågår för medlemmen.
+  - En tillfällig sanktion på en server som RaidProtect har lämnat blir inte längre hängande.
+  - Högerklicket **Sanktionera** på RaidProtect själv visar ett tydligt meddelande.
+
+## 3.7.X Adventskalendern december 2026, del 1 {#3-7-0}
+
+Sedan 1 december släpper vi en nyhet per dag: det är RaidProtects adventskalender. Här är dag 1 till 11, från version 3.7.0 till 3.7.12. Dag 12 är [Logging Update](#3-8-0).
+
+- **Dag 11 (11/12), captcha och välkomst**:
+  - Nytt kommando [`/reverify`](./features/captcha.md#reverify), och högerklicket **Skicka till captcha** på en medlem: medlemmen förlorar sina roller, gör captchan igen och får tillbaka dem när verifieringen är klar. Tillgängligt på alla servrar.
+  - [Påminnelse till overifierade](./features/captcha.md#reminder) (**Premium**): på de dagar du väljer nämner RaidProtect rollen **@Overifierad** i captchakanalen och raderar sedan meddelandet, för att meddela dem som inte har löst captchan.
+  - [Tid före kick](./features/captcha.md#timeout) för captchan: upp till 1 timme, 24 timmar med **Premium**. Över 15 minuter ber skärmen dig aktivera Stängda DM.
+  - Välkomstmeddelande: nytt [alternativ](./features/onboarding.md#welcome-mention) ”**Ta bort välkomsten om medlemmen lämnar snabbt**”, om medlemmen lämnar servern inom 30 minuter (24 timmar med **Premium**).
+  - Ny variabel [`{server.human_count}`](./features/onboarding.md#welcome-text), antalet medlemmar utan botar. Välkomstkortet räknar inte längre med botar i medlemsnumret. <SuggestionLink id="610" />
+- **Dag 10 (10/12), sanktioner**:
+  - Nytt kommando [`/sanctions stats`](./features/sanctions.mdx#stats): serverns sanktioner från 7 dagar till 12 månader, med ett diagram, fördelning per typ, de mest aktiva moderatorerna och de mest sanktionerade medlemmarna. Gratis upp till 2 000 sanktioner per period, upp till 100 000 med **Premium**; de senaste 7 dagarna är alltid tillgängliga.
+  - Nytt alternativ `reason` i [`/sanctions search`](./features/sanctions.mdx#search): hitta en sanktion via ett ord i dess orsak.
+  - Knappen ”**Gör om till jail**” på en pågående ban: bannet hävs och medlemmen [sätts i jail vid återkomsten](./features/sanctions.mdx#ban-to-jail). <SuggestionLink id="606" />
+  - [`/sanctions clear`](./features/sanctions.mdx#clear) accepterar filtren från `/sanctions search`: typ, moderator, typ av moderator och status. <SuggestionLink id="612" />
+  - Den [offentliga modloggen](./features/transparency.md#modlog) aviserar inte längre den sanktionerade medlemmen eller moderatorn.
+  - [Automod](./features/automod.md#files-ignored), filtret Filändelser: undantag per roll och per medlem. Reglerna per kanal läggs till, ändras och tas bort från en enda väljare.
+  - Rättning: en [anpassad bildlista](./features/scam-images.md#delete-list) går åter att radera.
+- **Dag 9 (09/12), moderering**:
+  - Nytt alternativ `public` i `/sanctions info`, `/sanctions search` och `/modview`, och knappen ”**Gör offentlig**” under deras svar: svaret [visas i kanalen](./features/sanctions.mdx#public) så att hela teamet kan se meddelandet. <SuggestionLink id="551" />
+  - Nytt kommando [`/sanctions clear`](./features/sanctions.mdx#clear): töm en medlems register, eller hela serverns (bara ägaren). Sanktioner som fortfarande pågår (bans, jails, mutes…) behålls. <SuggestionLink id="548" />
+  - [Lås på smeknamnet](./features/sanctions.mdx#jail-nickname): en medlem i jail får 🔒 framför sitt smeknamn, som tas bort när medlemmen släpps ut. Aktiveras på jailskärmen i `/settings`. <SuggestionLink id="602" />
+  - [Automod](./features/automod.md): ett avstängt filter (bilder, hänvisningar till andra servrar, filändelser) meddelar det nu längst ned på sin skärm, med en knapp för att aktivera det.
+  - Rättning: en medlem som skickas tillbaka till captchan av en raidvåg får inte längre ett andra välkomstmeddelande efter sin verifiering.
+- **Dag 8 (08/12)**:
+  - Ny skärm [”**Hierarki**”](./setup.md#hierarchy) under fliken ”**Allmänt**” i `/settings`: de roller som RaidProtect varken kan ge, ta bort eller sanktionera, och varför.
+  - [Antispam](./features/anti-spam.mdx#config) blir en meny, med en post per typ av spam. Meddelanden är den första; standardvaraktigheten och det offentliga sanktionsmeddelandet flyttas till sin egen skärm. Under ”**Ignorera**” anger skärmen om teamet är undantaget på grund av sina behörigheter.
+  - Nytt alternativ `delete-invites` i `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` och `/tempjail`, och en ny ruta i fönstret Sanktionera som öppnas med högerklick: RaidProtect [raderar de inbjudningar som medlemmen har skapat](./features/sanctions.mdx#delete-invites) när sanktionen har tillämpats. Sanktionens logg anger hur många inbjudningar som raderades.
+  - <span className="badge-premium">Premium</span> Eller automatiskt efter de sanktioner du väljer, bans och kickar som görs från Discord inräknade. Raden ”**Städning efter sanktionerad medlem**” i sanktionerna samlar den här inställningen och de meddelanden som tas bort vid ban.
+  - Den anpassade URL:en visas bland de [mest använda inbjudningarna](./features/invites.md#stats) så fort den har använts.
+  - <span className="badge-premium">Premium</span> [Automatisk gräns för inbjudningar](./features/invites.md#auto-limit) i `/invites` (999, 990 eller 950): över gränsen raderas de äldsta och minst använda inbjudningarna. Den är inte längre under test.
+- **Dag 7 (07/12), inbjudningar**:
+  - Nytt kommando [`/invites`](./features/invites.md): serverns inbjudningar i förhållande till Discords gräns på 1 000, med andelen som går ut eller redan har använts, de 3 mest använda inbjudningarna och de 3 främsta skaparna, rangordnade efter inbjudna personer eller skapade inbjudningar.
+  - Ett [diagram](./features/invites.md#chart) över inbjudningar som skapats de senaste 15 dagarna, raderade inbjudningar inräknade.
+  - [Skapa avancerade inbjudningar](./features/invites.md#create): utgångstid och antal användningar som föreslås eller anpassas, tillfälligt medlemskap, roller som ges vid ankomsten och inbjudningar som är förbehållna en lista med användare (ID:n eller fil).
+  - En inbjudan ger aldrig en roll med känsliga behörigheter (administratör, hantering, moderering…).
+  - [ScamLens](./features/scam-images.md#working) analyserar också bilder som läggs till i ett meddelande när det redigeras.
+  - Rättning: [antispam](./features/anti-spam.mdx) räknar högst 2 länkar per meddelande, och ett meddelande med flera länkar utlöser inte längre ensamt länktröskeln.
+- **Dag 6 (06/12), informationskort**:
+  - Nytt kommando [`/roleinfo`](./features/utilities.mdx#roleinfo): allt om en roll, inklusive de farliga behörigheter den får genom kanalernas överskrivningar. Moderatorer ser också de RaidProtect-inställningar som använder rollen, och en varning om den står över RaidProtect eller kan nämnas av alla.
+  - Nytt kommando [`/channel info`](./features/utilities.mdx#channel-info): vem som ser en kanal, varje rolls överskrivningar (farliga behörigheter i fetstil), en varning om @everyone har en farlig behörighet där, och de RaidProtect-moduler som använder kanalen.
+  - Nytt kommando [`/emojis info`](./features/utilities.mdx#emojis-info): en emoji från servern, från en annan server eller en standardemoji, med vem som lade till den, de roller den är förbehållen och serverns återstående platser.
+  - Nytt kommando [`/emojis roles`](./features/utilities.mdx#emojis-roles): välj vilka roller som får använda en emoji, eller alla roller utom några.
+- **Dag 5 (05/12), captcha**:
+  - Ny [captcha i Discord](./features/captcha.md#keypad), utan Activity: medlemmen skriver in koden från en bild på ett blandat tangentbord.
+  - Ny uppgift i [Activity](./features/captcha.md#activity): förbind punkterna i ordning, utan att lyfta fingret.
+  - Captchan står emot attacker bättre, och loggen för en lyckad verifiering anger vilken uppgift som klarades och hur lång tid det tog.
+  - Captchans meddelande postas automatiskt igen om det har raderats.
+  - Rättning: @everyone ges inte längre som [automatisk roll](./features/onboarding.md#autorole), varken vid ankomst eller till botar (Discord nekade det med ett fel vid varje ankomst).
+- **Dag 4 (04/12), omarbetat välkomstmeddelande**:
+  - Nytt fönster [Utseende](./features/onboarding.md#welcome-look): meddelandet som embed eller i Discords nya layout, och bakgrunden på välkomstkortet (RaidProtect-toning, enfärgad ljus eller mörk, eller en färg som du väljer med **Premium**).
+  - [Flera välkomsttexter](./features/onboarding.md#welcome-text), som slumpas fram vid varje ankomst: 2, eller 4 med **Premium**.
+  - Ny variabel `{user.created}`: datumet då den nyanlända medlemmens konto skapades.
+  - [Serverguidens knappar](./features/onboarding.md#welcome-buttons): åtgärderna i din serverguide blir knappar med ett klick.
+  - Texten är valfri: kortet kan skickas ensamt.
+  - Omnämnandet av medlemmen ställs in i det nya fönstret [Alternativ](./features/onboarding.md#welcome-mention).
+- **Dag 3 (03/12)**:
+  - [Automod](./features/automod.md), filtret Andra servrar: [serverlistorna](./features/automod.md#servers-lists) har en egen skärm, med 25 platser extra per lista med **Premium** (50 i stället för 25).
+  - Nya [reglage för listorna](./features/automod.md#servers-switches): tillåt alla **servrar som Discord har verifierat** och **servrar med fler än 10 000 medlemmar**, neka **18+-servrar** och **servrar med färre än 1 000 medlemmar**. De två medlemsgränserna kan anpassas med **Premium**.
+  - [ScamLens](./features/scam-images.md): varje lista i bildkatalogen har [sin egen sanktion](./features/scam-images.md#list-sanction) (**Premium**).
+  - Discords AutoMod: orsaken till [sanktionerna](./features/sanctions.mdx#working) anger vilken regel som utlöstes och citerar det blockerade stället. Ett meddelande som Discord redan har blockerat raderas inte en andra gång, och våra filter sanktionerar det bara om deras sanktion är tyngre.
+  - Genvägar i `/settings`: ”**Skapa en åt mig**” kommer till fler kanal- och rollväljare, och en roll som nekats på grund av känsliga behörigheter rättas med ett klick via ”**Ta bort dessa behörigheter**”.
+  - En knapp ”**Testa captcha**” högst upp på Captcha-skärmen öppnar [Activity i testläge](./features/captcha.md#test-mode).
+- **Dag 2 (02/12), captchauppdatering**:
+  - Slut på den klassiska captchan: all verifiering går via [pusslet i Activity](./features/captcha.md#activity), den interaktiva captchan. Servrar som fortfarande använder den gamla captchan går automatiskt över till den, med sina inställningar intakta, och får ett förklarande meddelande i sina loggar. Detaljerna finns i [vår artikel](/sv/blog/3.7.0-interactive-captcha).
+  - [Om Activity inte öppnas](./features/captcha.md#fallback) kan medlemmen verifiera sig i sin webbläsare, på en sida som går via Discords proxy.
+  - Ny inställning för [Activity-samtycke](./features/captcha.md#consent): avstängt, efterfrågat av medlemmar i EES eller av alla.
+  - [Varningarna på Captcha-skärmen](./features/captcha.md#alerts) om behörigheterna för rollen **@Overifierad** och de kanaler den ser kan markeras som OK.
+  - De kickar som är planerade av [tiden före kick](./features/captcha.md#timeout) går inte längre förlorade när boten startar om.
+  - [Antispam](./features/anti-spam.mdx) är mer tolerant mot GIF:ar som skickas från Discord.
+  - De flesta gamla kommandona går från embeds till Discords komponenter V2.
+- **Dag 1 (01/12)**:
+  - [Automod](./features/automod.md), filtret Andra servrar: ny skärm [Undantag](./features/automod.md#servers-ignored). Förutom kanaler kan filtret ignorera roller och medlemmar, på alla servrar.
+  - Inställningsskärmen för [sanktioner](./features/sanctions.mdx#config) är mer kompakt: alternativen är grupperade under ”**Synkroniseringsalternativ**” och ”**Synlighetsinställningar**”.
+  - Rättning:
+    - [Antispam](./features/anti-spam.mdx): flera avsnitt på samma sida räknas bara som en länk, och ignorerade kanaler ignoreras också av upptäckten av spam över flera kanaler.
+    - De `.txt`-filer som bifogas loggarna behåller sina accenter och emojis.
+    - [HoneyPot](./features/honeypot.md) och [ScamLens](./features/scam-images.md) sanktionerar inte längre samma meddelande två gånger.
+    - [Välkomstmeddelandet](./features/onboarding.md#welcome-buttons) går inte längre sönder när en av dess emojis har raderats.
+    - Felen från `/joinlock` är tydligare.
+
+## Identity Update <span className="badge-experiment">Experiment</span> {#identity-update}
+
+:::info Experiment
+Identity Update är under experiment och redan tillgänglig i beta. Innehållet kan fortfarande ändras.
+:::
+
+- Nytt kommando [`/alt`](./features/alt-accounts.md#alt) och [dubbelkonton](./features/alt-accounts.md): länka samman en persons konton, välj personens huvudkonto, och personens sanktioner (ban, kick, mute, jail, timeout, softban) utsträcks till de länkade kontona. Att häva en sanktion för ett konto hävs den för alla. <SuggestionLink id="404" /> <SuggestionLink id="263" />
+- [Sanktioner för länkade konton](./features/alt-accounts.md#modes) kan ställas in per typ, med ett läge **Fälla** och en [kringgåendesanktion](./features/alt-accounts.md#evasion) för det länkade konto som kommer eller skriver under sanktionen.
+- Länkade konton som inte finns på servern sanktioneras när de kommer.
+- En sanktion som utsträcks till gruppen blir en [gruppsanktion](./features/alt-accounts.md#group-sanction) i `/sanctions` och `/modview`: den avbryts, raderas eller ändras på en gång för alla konton.
+- Sanktionsloggarna nämner de länkade kontona, med en knapp ”**Länkade konton**” till `/alt`-panelen i embedformat.
+- Ny inställning [Ett enda konto per person](./features/alt-accounts.md#single-account): sekundära konton sätts i karantän.
+- [Captchan](./features/captcha.md#activity-alts) upptäcker dubbelkonton: den länkar själv de konton som den är säker på tillhör samma person, och föreslår för ditt team de troliga länkarna.
+- [Sanktioner för länkade konton](./features/alt-accounts.md#modes) är förbehållna **Premium**. Utan Premium länkar och visar `/alt` konton utan begränsning, och Ett enda konto per person förblir tillgängligt.
+
+## 3.6.0 Shield Update (2026-10-28) {#3-6-0}
+
+- Nytt **[DISCON](./features/discon.md)**: en faronivå för servern i fem steg, som ställs in med ett klick med kommandot `/discon` eller från en [panel för teamet](./features/discon.md#panel). Varje nivå skärper servern automatiskt (verifiering, captcha, Stängda DM, RaidMode, låsning), och en [röstkanal](./features/discon.md#voice) visar den pågående nivån.
+- [Antispam](./features/anti-spam.mdx) V3, redan aktivt för alla sedan 3.5.0:
+  - Ny detekteringsmotor: nästan identiska dubbletter, upprepade länkar, emojis och rappakalja, flood, och spam som sprids över flera kanaler.
+  - [Förinställningar](./features/anti-spam.mdx#presets) och sanktioner per familj, med ett [avancerat läge](./features/anti-spam.mdx#advanced) för att ställa in varje utlösare och dess [varaktighet](./features/anti-spam.mdx#duration).
+  - Nytt [alternativ](./features/anti-spam.mdx#ignore) för att övervaka kanaler vars namn innehåller ”spam”, som hittills alltid ignorerats. <SuggestionLink id="600" />
+- Nytt [förebyggande slowmode](./features/slowmode.md) (**Premium**): det långsamma läget i valda kanaler justeras av sig självt för att hålla den meddelandetakt du anger.
+- [Automod](./features/automod.md):
+  - Nytt filter [Andra servrar](./features/automod.md#servers): inbjudningar, vidarebefordrade meddelanden, länkar till kanaler eller evenemang och taggar från andra servrar, som svartlista eller vitlista. Det kan [ignorera kanaler och kategorier](./features/automod.md#servers-ignored), till exempel din kanal för partnerskap.
+  - Nytt filter [Filändelser](./features/automod.md#files): blockera grupper av filändelser eller tillåt bara vissa, för hela servern eller kanal för kanal, även när en fil är förklädd till en annan ändelse. Reglerna per kanal är fler på **Premium**-servrar. <SuggestionLink id="505" />
+  - [Anpassad bildkatalog](./features/scam-images.md#catalog) i [ScamLens](./features/scam-images.md) (**Premium**) för att blockera dina egna bedrägeribilder.
+- Ny [installationsguide](./setup.md#wizard): en guidad genomgång avsnitt för avsnitt, skydd som föreslås utifrån din server och en förhandsvisning av granskningen på slutet.
+- Ny **antibot** i [Ankomst av botar](./features/onboarding.md#bots): roller som automatiskt ges till botar som går med i servern, och kick av obehöriga botar, med [`/bypass bot`](./features/onboarding.md#bypass-bot) för att släppa in en. <SuggestionLink id="244" />
+- Ny sanktion **Karantän**, synkroniserad med [Discords karantän](./features/sanctions.mdx#discord-quarantine).
+- Ny [smart utlösning](./features/captcha.md#trigger) av captchan: utöver raider verifierar den nyanlända vars konto verkar misstänkt.
+- [Captchans Activity](./features/captcha.md#activity): på en **Premium**-server ersätter serverns ikon RaidProtects logotyp.
+- [Testa captcha](./features/captcha.md#test-mode) kräver inte längre att du aktiverar ett testläge: ditt team (ägare, **Administratör** eller **Hantera server**) kan alltid klicka på ”**Verifiera**” för att prova, utan att någon åtgärd tillämpas.
+- Ny [RaidProtect-startsida](./features/utilities.mdx#activity-home) i Activity: knappen ”**Launch**” öppnar demor av våra skydd och minispel med topplistor, på din server liksom i DM med boten.
+- [Välkomstmeddelande](./features/onboarding.md#welcome-buttons): varje knapp kan ha sin egen emoji.
+- [HoneyPot](./features/honeypot.md): ny [tid före sanktion](./features/honeypot.md#grace), som ger en välvillig medlem tid att säga att det blev fel.
+- [HoneyPot](./features/honeypot.md#sanction): ban och jail kan vara permanenta.
+- Varje meddelande som Discords AutoMod blockerar skapar en tyst [varning](./features/sanctions.mdx#working) i namnet ”Discord Automod”. Den ges inte när medlemmen samtidigt får en tyngre sanktion, och stängs av med inställningen ”**Varning för meddelanden blockerade av AutoMod**” (`/settings`, fliken ”**Moderering**”, ”**Sanktioner**”).
+- [`/lock` och `/unlock`](./features/channel-lock.md#lock) låser och låser upp en hel kategori, och dess kanaler förblir synkroniserade. <SuggestionLink id="595" />
+- [`/lock`, `/unlock`](./features/channel-lock.md#lock) och [`/slowmode`](./features/moderation.mdx#slowmode): nytt alternativ `silent` för att agera utan meddelande i kanalen.
+- Ny inställning för [borttagning av meddelanden vid ban](./features/sanctions.mdx#ban-delete): den historik som raderas som standard med `/ban`, `?ban` och `/tempban`. <SuggestionLink id="592" />
+- [`/unjail`](./features/moderation.mdx#unjail) vägrar häva en karantän (lägsta kontoålder, Discord) och anger hur det går till. När en jail tar slut lämnas rollen för en medlem i karantän kvar.
+- Rättning:
+  - `/unlock` återställer exakt de behörigheter som gällde före låsningen, och RaidProtect förlorar inte längre sin egen åtkomst.
+  - `/auth` anger en inaktiverad roll i stället för att öppna en låtsassession.
+  - En medlem som skickas till [jail](./features/moderation.mdx#jail) kopplas bort från rösten.
+  - Rollen för overifierade i [captchan](./features/captcha.md) kan inte längre väljas som automatisk roll.
+  - [Minsta kontoålder](./features/onboarding.md#minage-action): jailen blir en karantän, som hävs automatiskt när kontot når den ålder som krävs. Pågående karantäner justeras när du ändrar den lägsta åldern: de hävs om den sänks eller stängs av, och förlängs om den höjs.
+  - [Authentication Manager](./features/authentication-manager.mdx#manage-methods): du kan byta namn på en passkey.
+  - [Separat behörighetsroll](./features/authentication-manager.mdx#strategies) i Authentication Manager: ursprungsrollens kanalbehörigheter flyttas till rollen 🔑.
+  - [`/auth`](./features/authentication-manager.mdx#auth) ger flera skyddade roller på en gång, med ett enda kommando. <SuggestionLink id="601" />
+  - [`/auth`](./features/authentication-manager.mdx#logs-tab): sessionerna loggas i Authentication Managers loggkanal.
+  - [`/snipe`](./features/moderation.mdx#snipe) varnar när cachelagringen av meddelanden är avstängd och föreslår att aktivera den. Att använda kommandot aktiverar cachelagringen direkt.
+  - Flera loggar har lagts till.
+  - En medlem som hamnar i [HoneyPot](./features/honeypot.md) igen efter att ha släppts sanktioneras på nytt.
+  - Knapparna för att skapa [DISCON](./features/discon.md)-kanalerna förblir inte längre nedtonade när kanalerna har raderats för hand.
+  - [Minsta kontoålder](./features/onboarding.md#minage-action): captchans ankomstlogg anger att en medlem hålls kvar, och `/bypass minage` anger vilken åtgärd som faktiskt tillämpades.
+  - RaidProtect kontrollerar att boten har rätt att hantera en roll och en kanals behörigheter innan en jail eller en mute tillämpas.
+  - [Antispam](./features/anti-spam.mdx) räknar också meddelanden som redan raderats av filtret [Andra servrar](./features/automod.md#servers): en medlem som klistrar in samma inbjudan om och om igen sanktioneras.
+  - Diverse rättningar och översättningsrättningar.
+
+## 3.5.0 Onboarding Update (2026-10-19) {#3-5-0}
+
+- Omarbetning av **[`/settings`](./setup.md#settings)**: en instrumentpanel med fem flikar (Allmänt, Ankomster, Skydd, Moderering, Verktyg), med Discords nya gränssnitt (Components V2) och inmatningsfönster för de inställningar som kräver text. Ett märke **Nytt** visar de nya inställningarna. [Premium](/sv/premium)-inställningarna förblir synliga: Premium krävs bara för att ändra dem. <SuggestionLink id="583" />
+- Ankomster:
+  - Nytt [välkomstmeddelande](./features/onboarding.md#welcome-message), med ett välkomstkort i medlemmens namn, variabler och knappar. Det skickas inte så länge RaidMode eller Join lock är aktivt, så att inte kontona i en raid välkomnas. <SuggestionLink id="110" />
+  - De [automatiska rollerna](./features/onboarding.md#autorole) har nu en egen inställning, skild från captchans, och accepterar flera roller. De ges när verifieringen är klar. <SuggestionLink id="586" /> <SuggestionLink id="166" />
+  - [Minsta kontoålder](./features/onboarding.md#minage) erbjuder [flera åtgärder](./features/onboarding.md#minage-action): kicka det alltför nya kontot, sätta det i jail tills det når den ålder som krävs, eller låsa det på en captcha som det bara kan lösa när åldern är nådd. <SuggestionLink id="555" />
+  - Du väljer hur [Auto RaidMode](./features/raid-mode.md#action) reagerar under en raid: blockera inbjudningar, kicka nyanlända (**Premium**), skicka dem till captchan eller låta dem vänta vid captchan tills raiden är över. Bara blockeringen av inbjudningar kräver fortfarande att Discord Community är aktiverat på servern.
+  - [Captchan](./features/captcha.md) får ett [visningsläge](./features/captcha.md#display-mode) Panel och en [utlösning](./features/captcha.md#trigger) Automatisk eller Alltid. Dess konfiguration pekar ut de kanaler och roller som gör det möjligt att kringgå verifieringen, med en knapp för att rätta till dem.
+  - I läget Panel [öppnas captchan utan att lämna Discord](./features/captcha.md#activity): ett pussel som är svårare för robotar, i din servers färger. Om ett resultat är tvivelaktigt får ditt team en rapport och avgör om medlemmen ska släppas in eller inte.
+  - Nytt [testläge](./features/captcha.md#test-mode): ditt team kan göra captchan för att prova den, utan att någon åtgärd tillämpas.
+- Skydd:
+  - [Authentication Manager](./features/authentication-manager.mdx) konfigureras nu i `/settings`, och dess autentiseringssidor är översatta.
+  - [Stängda DM](./features/dm-lock.mdx) ställs in i ett inmatningsfönster.
+- Moderering:
+  - Nytt kommando [`/onduty`](./features/moderation.mdx#onduty) och tjänstgöringsroll för att visa vilka moderatorer som är tillgängliga.
+  - Nya paneler [`/display staff`](./features/display.mdx#staff), att publicera i dina teamkanaler: rolltagning, byte till tjänstgöring, påminnelse om användbara kommandon.
+  - `/discord-sanctions` visar globala statistikuppgifter när ingen användare anges.
+- Verktyg:
+  - Nytt kommando [`/inviteinfo`](./features/utilities.mdx#inviteinfo). `/userinfo` och `/inviteinfo` installeras också på ditt konto, så att du kan använda dem överallt.
+  - Nytt kommando [`/privacy`](./features/utilities.mdx#privacy), och ny inställning **Cachelagring av meddelanden**, som krävs för att [`/snipe`](./guides/malfunctions.md#snipe) ska hitta raderade meddelanden.
+  - [`/feedback`](./features/utilities.mdx#feedback) föreslår en diagnos när du anmäler ett problem med antispam.
+- Allmänt:
+  - RaidProtect talar nu [11 språk](./language.md) med tillskottet italienska, turkiska, vietnamesiska, japanska samt förenklad och traditionell kinesiska. Som standard [följer boten serverns språk](./language.md#follow). <SuggestionLink id="575" /> <SuggestionLink id="585" />
+  - Ny [tidszon](./setup.md#timezone) för servern, som används av transparensens sammanfattningar.
+  - [Prefixkommandona](./guides/prefix.md) och deras [behörigheter](./guides/prefix.md#permissions) ställs in på två separata skärmar. De kommandobehörigheter som ställts in i Discord (Integrationer) gäller också för sanktionerna i menyn ”Sanktionera” (högerklick på en medlem).
+  - [Anpassningen av boten](./setup.md#customize) (**Premium**) ställs nu in i `/settings`.
+- Diverse rättningar och översättningsrättningar.
+
+## 3.4.0 Antispam Update (2026-07-18) {#3-4-0}
+
+- [Antispam](./features/anti-spam.mdx) V2:
+  - **Spam över flera kanaler**: en särskild sanktion när spam sprids över flera kanaler (Jail som standard, Timeout som minimum).
+  - Ny [utlösare](./features/anti-spam.mdx#triggers) **spam med bilagor** (avstängd som standard).
+  - [Simulering](./features/anti-spam.mdx#simulation) för att förstå varför spam sanktionerades eller inte.
+  - Spammeddelanden **raderas** nu **oavsett sanktion** (ban, jail, mute, kick eller timeout).
+  - **Antibedrägerisanktionen kan konfigureras** från [antispams sanktionsmeny](./features/anti-spam.mdx#triggers) och följer som standard [HoneyPots sanktion](./features/honeypot.md#sanction); antibedrägeriincidenter sanktioneras och loggas direkt. <SuggestionLink id="573" />
+  - Varje utlösare kan stängas av individuellt med det nya alternativet **Inaktivera**, och känslighetsnivåerna ersätts av ett enkelt reglage.
+  - Sanktionerna **Mute** och **Jail** går över till en begränsad timeout när motsvarande roll inte är konfigurerad.
+  - Selfbotar som skickar rich embeds upptäcks, och bedrägerier som ScamLens blockerar räknas i räknaren för flaggade konton i [HoneyPot](./features/honeypot.md).
+- Fullständig omarbetning av systemet för **[anmälningar](./features/reports.md)**: <SuggestionLink id="503" />
+  - Anmälningar grupperas nu i **incidenter**: flera anmälningar som gäller samma medlem viks ihop i en enda incident, med ett [konfigurerbart grupperingsläge](./features/reports.md#group).
+  - Anmälningskommandona öppnar nu ett **orsaksfönster**, med en lista ”vad anmäler du” för profilanmälningar (inklusive röstaktivitet och DM).
+  - Varje incident öppnar nu en **tråd** under anmälan: profilkort för den anmälda medlemmen, orsaksrubriker per meddelande, namnet på den moderator som löser ärendet och avslagsanteckningar.
+  - Ny [avisering av anmälaren](./features/reports.md#notify): anmälare kan aviseras i DM när deras anmälan har hanterats, med en konfigurerbar detaljnivå (ända fram till beslutet godkänd/avslagen). <SuggestionLink id="550" />
+  - Ny [betrodd roll](./features/reports.md#trusted-role) (**Premium**): betrodda medlemmar kan ge en **förebyggande timeout på 24 timmar** när de anmäler, och deras brådskande anmälningar nämner modereringsrollen igen.
+  - Nytt [skydd mot falska anmälare](./features/reports.md#bad-reporters): falska anmälare som återfaller kan upptäckas, blockeras eller sanktioneras automatiskt (tröskel, tidsfönster och läge kan konfigureras).
+  - Öppna incidenter stängs automatiskt när medlemmen sanktioneras.
+  - Förebyggande sanktioner skrivs om när en anmälan godkänns, och avbryts när den avslås.
+- Nytt system för **[transparens](./features/transparency.md)**:
+  - [Periodiska sammanfattningar](./features/transparency.md#recaps) av serverns modereringsaktivitet, som publiceras automatiskt enligt ett konfigurerbart schema.
+  - Ny [offentlig modlogg](./features/transparency.md#modlog): sanktioner kan publiceras i en offentlig kanal, filtrerade efter typ och källa, med en skrivskyddad kanal #public-modlog som skapas med ett klick.
+  - Nytt [kommando `/transparency`](./features/transparency.md#command) för att visa sammanfattningen av den senast avslutade perioden på begäran.
+- Nytt [kommando `/audit`](./features/audit.md): en fullständig **säkerhetsgranskning** av servern med ett helhetsbetyg, [detaljerade kontroller](./features/audit.md#checks) (verifieringsnivå, behörigheter, kanaler) och [rättningar med ett klick](./features/audit.md#fix). Adminroller kan föras in i Authentication Manager direkt från granskningen.
+- Nytt [utkastningsläge](./features/raid-mode.md#kick-mode) (**Premium**) för RaidMode och Join lock: nyanlända kickas med ett förklarande DM och en inbjudningsknapp för att komma tillbaka, i stället för den inbyggda pausen av inbjudningar. Det nya [kommandot `/bypass raid`](./features/raid-mode.md#bypass-raid) släpper in utvalda användare medan det är aktivt. <SuggestionLink id="144" />
+- [Prefixkommandona](./guides/prefix.md#permissions) kan nu följa **Discords kommandobehörigheter** (fliken Integrationer) via ett nytt alternativ i `/settings`. <SuggestionLink id="369" />
+- RaidProtect svarar nu under **Discords säkerhetsvarningar** när de orsakas av [Stängda DM](./features/dm-lock.mdx), genom att citera varningen och förklara var inställningen kan justeras.
+- Kickloggen för [minsta kontoålder](./features/raid-mode.md#minage) visar nu den krävda tröskeln som en tidsstämpel.
+- Inställningar och setup:
+  - Huvudmenyn i `/settings` är omorganiserad i logiska rader.
+  - Setupmeddelandet länkar nu direkt till kommandona och erbjuder en knapp för att byta loggkanal.
+  - En knapp för att **inaktivera captchan** erbjuds när captchans kanal har raderats.
+- Intern migrering av Discord-lagret till delade bibliotek (`@fca.gg/discord`) för att påskynda kommande uppdateringar.
+- Rättning:
+  - Tydligare felmeddelanden som skiljer på **timeout** och **mute**, och administratörsmål från blockeringar i rollhierarkin.
+  - Rättad automatisk omvandling av timeouts från Discords AutoMod.
+  - Rättning av `/serverinfo`: åtkomst till den anpassade URL:en, regler och statistik.
+  - Rättning av aliaset `/discord-sanctions` och av användningen av prefixet för kommandon via meddelanden.
+  - Rättning av Jail som tillämpas på administratörer med läget för ersättning av roller.
+  - Skärpt validering av webhook-URL:er.
+  - Diverse rättningar: sanktionsloggar, captcha, meddelanden från Stängda DM, modereringsanteckningar, upptäckt av Premium.
+  - Diverse översättningsrättningar.
+
+## 3.3.3 (2026-04-30) {#3-3-3}
+
+- Nytt [kommando `/modview`](./features/moderation.mdx#modview) för att öppna en samlad modereringsvy över en medlem (sanktioner, anteckning, snipe). <SuggestionLink id="544" />
+- Nytt [kommando `/note`](./features/moderation.mdx#note) för att lägga till eller ändra en medlems modereringsanteckning. <SuggestionLink id="545" />
+- Nytt [kommando `/nick`](./features/moderation.mdx#nick) för att ändra eller återställa en medlems smeknamn på servern.
+- Anpassning av RaidProtects **avatar**, **banner** och **skrivstil för smeknamnet** (**Premium**).
+- Ny modul **[HoneyPot](./features/honeypot.md)**: en fällkanal som automatiskt sanktionerar kapade konton och spamrobotar, och som matar ScamLens-katalogen. <SuggestionLink id="560" />
+- Ny tolkning av kommandon via meddelanden.
+- Autokomplettering i parametrarna `duration` för slash-kommandon.
+- Sanktioner:
+  - Nytt [kommando `/softban`](./features/moderation.mdx#softban) för att banna och sedan häva bannet för en medlem, för att radera medlemmens meddelanden.
+  - Nytt [alternativ `silent`](./features/moderation.mdx) på alla sanktionskommandon för att inte avisera målet i DM. <SuggestionLink id="545" />
+  - Ny [parameter `delete-messages`](./features/moderation.mdx#ban) i kommandona `/ban` och `/tempban` för att radera meddelandehistoriken.
+  - Nytt läge [Ersätt med jailrollen](./features/sanctions.mdx#jail-roles): sanktionen Jail tar bort alla medlemmens roller så länge jailen varar och återställer dem när medlemmen släpps ut <SuggestionLink id="552" />
+  - Möjlighet att [inaktivera sanktionerna helt](./features/sanctions.mdx#disable) på servern.
+  - Möjlighet att lägga till en [orsak i `/sanctions delete`](./features/sanctions.mdx#delete).
+  - Visning av den **slutliga varaktigheten** utöver tidsstämpeln i loggarna för sanktioner med varaktighet.
+  - Bättre uppföljning av mottagningsbekräftelsen för sanktions-DM: mottaget, stängda DM, utgånget, tyst.
+  - Knapp med en **inbjudan till servern** i aviserings-DM efter en kick, en softban eller en tillfällig ban. <SuggestionLink id="570" />
+- Nytt [kommando `/serverinfo`](./features/utilities.mdx#serverinfo) för att visa serverns information. <SuggestionLink id="264" />
+- Nytt [kommando `/snipe`](./features/moderation.mdx#snipe) för att hämta det senast raderade meddelandet i en kanal eller från en användare under den senaste timmen (en tillfällig lösning i väntan på logguppdateringen).
+- Nytt [kommando `/feedback`](./features/utilities.mdx#feedback) för att dela en åsikt, ett förslag eller anmäla en bugg direkt från Discord.
+- Val av **varaktighet** för de sanktioner som [antispam](./features/anti-spam.mdx#duration) tillämpar. <SuggestionLink id="559" />
+- Möjlighet att **stänga DM automatiskt** när [Auto RaidMode](./features/raid-mode.md#close-dm) aktiveras. <SuggestionLink id="521" />
+- Timeouts som Discords AutoMod ger [omvandlas automatiskt till rollbaserad mute](./features/sanctions.mdx#mute-threshold) när de överskrider den konfigurerade mute-tröskeln (i **offentlig beta för Premium-servrar**).
+- Ny parameter `[duration]` i kommandona [`/lock`](./features/channel-lock.md#lock-duration) och [`/slowmode`](./features/moderation.mdx#slowmode) för att tillämpa ändringen tillfälligt. <SuggestionLink id="515" />
+- Rättning:
+  - Rättning av fel vid sanktioners utgång.
+  - Diverse översättningsrättningar.
+
+## 3.3.2 (2026-03-20) {#3-3-2}
+
+- Nytt system **[Authentication Manager](./features/authentication-manager.mdx)** (AM) för att skydda åtkomsten till Discord-roller med autentisering.
+  - Nytt [kommando `/auth`](./features/authentication-manager.mdx#auth) för att autentisera sig och få en skyddad roll.
+  - Nytt [kommando `/auth-profile`](./features/authentication-manager.mdx#auth-profile) för att hantera sin autentiseringsprofil (PIN, OTP, passkeys).
+  - Nytt [kommando `/auth-settings`](./features/authentication-manager.mdx#auth-settings) för att konfigurera skyddade roller och behöriga användare.
+  - System med [säkerhetsbetyg](./features/authentication-manager.mdx#grades) (S till E) baserat på de konfigurerade metoderna.
+  - Stöd för [passkeys (WebAuthn)](./features/authentication-manager.mdx#methods), [PIN-koder](./features/authentication-manager.mdx#methods) (enkel och förstärkt) och [OTP (2FA)](./features/authentication-manager.mdx#methods).
+  - Tillfälliga sessioner med utgång och automatiskt återkallande.
+  - System med managers med ett tak för behörigheter.
+- Loggar:
+  - Ny loggmotor inför en särskild uppdatering.
+  - Loggar för massradering med `/clear`.
+  - Loggar för ändringar av inställningarna för Antibedrägeri och Auto RaidMode.
+- Nytt system för **Premium**.
+  - Högre gränser för Authentication Manager och informationspaneler.
+  - Anpassningsbara [sanktionsnamn](./features/sanctions.mdx#custom-names) (namn, verb och formulering i DM).
+  - Förhandsåtkomst till nya experimentella funktioner.
+- Upptäckt och förhindrande av imitation av RaidProtect.
+- Rättning:
+  - Rättning av fel vid unmute och untimeout.
+  - Rättning av setupen för Jail.
+  - Rättning av ”antispam blockerad” på vissa servrar.
+  - Diverse översättningsrättningar.
+- Prestanda och stabilitet:
+  - Optimering av cachen för medlemmar, behörigheter och meddelanden.
+  - Sanktioners utgång är nu sekundexakt.
+
+## 3.3.1 (2026-02-09) {#3-3-1}
+
+- [Internationalisering](./language.md) (tyska, spanska och portugisiska läggs till).
+- Nytt system för **[Jail](./features/sanctions.mdx#jail)**.
+  - Nytt [kommando `/jail`](./features/moderation.mdx#jail) för att sätta en medlem i jail.
+  - Nytt [kommando `/tempjail`](./features/moderation.mdx#tempjail) för att tillfälligt sätta en medlem i jail.
+  - Nytt [kommando `/unjail`](./features/moderation.mdx#unjail) för att släppa ut en medlem.
+  - Konfiguration av jailrollen och informationskanalen via `/settings`.
+- Nytt system för **[rollbaserad mute](./features/sanctions.mdx#mute)**: över en [konfigurerbar tröskel](./features/sanctions.mdx#mute-threshold) ger boten en Mute-roll i stället för Discords timeout.
+  - Kommandona `/timeout` och `/untimeout` blir [`/mute`](./features/moderation.mdx#timeout) och [`/unmute`](./features/moderation.mdx#untimeout). Discords timeout används fortfarande som standard under tröskeln.
+  - Ny parameter `[force_timeout]` för att tvinga fram Discords timeout oavsett varaktighet.
+- [Sanktionera via snabbmenyn](./features/moderation.mdx#context-menu) (högerklick på en profil).
+- Nytt [kommando `/my-sanctions`](./features/utilities.mdx#my-sanctions) så att medlemmar kan se sina egna sanktioner.
+- Ny inställning [Sekretess för sanktioner](./features/sanctions.mdx#sanctions-privacy) för att styra åtkomsten till personliga sanktioner.
+- Ny inställning [Visa media](./features/sanctions.mdx#show-medias) i sanktionsorsaker.
+- Visuell omarbetning av filtren i [`/sanctions search`](./features/sanctions.mdx#search) och tillägg av filtret [typ av moderator](./features/sanctions.mdx#search).
+- [Import / export av sanktioner](./features/sanctions.mdx#import-export) via supportboten.
+- System för **[informationspaneler](./features/display.mdx)** (`/display public`).
+- Nytt system för att **[blockera medlemmar](./features/utilities.mdx#block)** från vissa av RaidProtects funktioner på en server.
+  - Nytt [kommando `/block add`](./features/utilities.mdx#block-add).
+  - Nytt [kommando `/block remove`](./features/utilities.mdx#block-remove).
+  - Nytt [kommando `/block list`](./features/utilities.mdx#block-list).
+- Nytt [kommando `/prune`](./features/utilities.mdx#prune) för att ta bort inaktiva medlemmar med mer exakta villkor. <SuggestionLink id="256" />
+- Nytt [kommando `/channel clear`](./features/utilities.mdx#channel-clear) för att radera och återskapa en kanal. <SuggestionLink id="543" />
+- Loggar för kommandona `/bypass`. <SuggestionLink id="546" />
+- Ny modul **Antibedrägeri**.
+- Rättning:
+  - Förbättrad hantering av captchan.
+  - Rättning av valideringen av prefix.
+  - Översättningsrättningar.
+- Prestanda och stabilitet:
+  - Nytt översättningsramverk ([`@fca.gg/hermes` v1.2.1](https://github.com/FCAgreatgoals/hermes)).
+
+## 3.3.0 Moderation Update (2025-12-19) {#3-3-0}
+
+- Ny funktion **[Sanktionshistorik](./features/sanctions.mdx)**.
+  - Nytt [kommando `/sanctions search`](./features/sanctions.mdx#search).
+  - Nytt [kommando `/sanctions info`](./features/sanctions.mdx#info).
+  - Nytt [kommando `/sanctions edit`](./features/sanctions.mdx#edit).
+  - Nytt [kommando `/sanctions delete`](./features/sanctions.mdx#delete).
+  - Automods sanktioner läggs till i sanktionshistoriken.
+  - Bans, kickar och timeouts läggs till i historiken och loggas. <SuggestionLink id="151" />
+  - Mottagningsbekräftelse för det privata meddelandet som aviserar en sanktion.
+- Nya loggar för sanktioner.
+- Möjlighet att konfigurera en loggkanal som är avsedd enbart för sanktioner. <SuggestionLink id="466" />
+- Nytt [kommando `/warn`](./features/moderation.mdx#warn). <SuggestionLink id="52" />
+- Nytt [kommando `/untimeout`](./features/moderation.mdx#untimeout). <SuggestionLink id="52" />
+- Nytt [kommando `/tempban`](./features/moderation.mdx#tempban). <SuggestionLink id="524" />
+- [RaidMode](./features/raid-mode.md#raid-mode) och [Auto RaidMode](./features/raid-mode.md#duration) stängs av automatiskt efter en viss tid. <SuggestionLink id="37" />
+- Ny parameter [duration] för [kommandot `/raidmode`](./features/raid-mode.md#raid-mode). <SuggestionLink id="37" />
+- Nytt [kommando `/joinlock`](./features/join-lock.mdx) för att stänga inbjudningarna på obestämd tid.
+- Nytt [kommando `/channel duplicate`](./features/utilities.mdx#channel-duplicate) för att duplicera en kanal exakt. <SuggestionLink id="225" />
+- Nytt kommando `/changelog` och knappar i `/settings` och `/about` för att visa ändringsloggen.
+- Mottagningsbekräftelse för det privata meddelandet om [Lägsta ålder](./features/raid-mode.md#minage).
+- Rättning:
+  - Bättre hantering av cooldowns.
+  - Rättning av diverse översättningsfel.
+  - Ökad maximal storlek på sanktionsorsaker (512).
+- Prestanda och stabilitet:
+  - Optimering av meddelandecachen.
+  - Optimering av lagringen i databasen.
+  - Hantering av sanktioners utgång (`@fca.gg/midway` v1.3.2).
+  - Omarbetad hantering av emojis ([`@fca.gg/glyph` v1.1.1](https://github.com/FCAgreatgoals/glyph)).
+
+## 3.2.1 (2025-09-03) {#3-2-1}
+
+- Nytt [kommando `/ds`](./features/utilities.mdx#discord-sanctions) som låter dig se en användares Discord-sanktioner.
+- Antispam kan nu stoppa spam av slash-kommandon.
+- Ny utlösare i antispam: [Spam av externa kommandon](./features/anti-spam.mdx#triggers).
+- Nytt [kommando `/slowmode`](./features/moderation.mdx#slowmode) som låter dig aktivera eller ändra en kanals långsamma läge.
+- Nytt [kommando `/unban`](./features/moderation.mdx#unban). <SuggestionLink id="296" />
+- Nytt [kommando `/bypass captcha`](./features/captcha.md#bypass) för att släppa in en användare som inte lyckas lösa captchan.
+- Ny parameter [reason] för [kommandona `/lock` och `/unlock`](./features/channel-lock.md). <SuggestionLink id="516" />
+- Rättning:
+  - Diverse översättningsfel.
+  - Bättre hänsyn till **orsaken** i kommandot `/timeout`.
+  - Optimeringar av botens starttid och av kommandonas körtid.
+  - Rättningar av tolkningen och valideringen av prefixkommandon.
+  - Rättning av fel kopplade till **standardavatarer**.
+
+## 3.2.0 Protection Update (2025-07-10) {#3-2-0}
+
+- Ny funktion [Stängda DM](./features/dm-lock.mdx).
+- Val av de [sanktioner](./features/anti-spam.mdx#triggers) som antispam tillämpar. <SuggestionLink id="85" />
+- Nya [antispamloggar](./features/anti-spam.mdx#logs) (mer insyn i upptäckterna).
+- Aktivering av en [lägsta kontoålder](./features/raid-mode.md#minage) utan captcha. <SuggestionLink id="314" />
+- Nytt [kommando /bypass minage](./features/raid-mode.md#bypass-minage) för att släppa in en användare som inte har den kontoålder som krävs. <SuggestionLink id="447" />
+- Total omarbetning av [kommandot `/userinfo`](./features/utilities.mdx#userinfo).
+- Nya loggar vid viktiga ändringar av botens konfiguration.
+- Rättning:
+  - Antispam fungerar nu i trådar.
+  - [Kommandot `/lock`](./features/channel-lock.md) stöder nu forum- och mediekanaler och blockerar trådar tillsammans med kanalerna.
+  - [Captchan](./features/captcha.md) blockerar inte längre nya medlemmar när boten saknar nödvändiga behörigheter.
+  - Rättning av buggen i [kommandot `/clear`](./features/moderation.mdx#clear) när boten saknar nödvändiga behörigheter i en kanal.
+- Förbättrat gränssnitt och användarupplevelse:
+  - Förtydligande om möjligheten att skriva i väljarmenyerna för medlem, roll och kanal.
+  - Kontroll av att funktionen `COMMUNITY` finns när Auto RaidMode konfigureras.
+- Prestanda och stabilitet:
+  - Omarbetad hantering av emojis ([`@fca.gg/glyph` v0.1.0](https://github.com/FCAgreatgoals/glyph)).
+  - Kortare starttid och övervakning av kluster (`@fca.gg/midway` v1.3.1).
+  - Bättre hantering av rate limits och lägre latens (`@fca.gg/iris` v1.1.4).
+  - Integrering av Sentry för felhantering och bättre utvecklarsupport ([`@fca.gg/kino` v1.0.0](https://github.com/FCAgreatgoals/kino)).
+
+## 3.1.1 (2025-05-21) {#3-1-1}
+
+- Ny funktion [Rolltagg](./features/tag-role.md). <SuggestionLink id="512" />
+- Nytt modereringskommando [`/timeout`](./features/moderation.mdx#timeout). <SuggestionLink id="52" />
+- Automatisk uppföljning av uppdateringar i den allmänna loggkanalen på varje server.
+- Prestanda och stabilitet:
+  - Rensning av antispams bestående tillstånd.
+  - Rättning av minnesläckor.
+  - Optimering av anropen till databasen.
+  - Förbättrad övergripande snabbhet hos boten.
+
+## 3.1.0 Interactions Update (2025-03-12) {#3-1-0}
+
+- Tillägg av **slash-kommandon**. <SuggestionLink id="463" />
+- [Internationalisering](./language.md) (engelska läggs till). <SuggestionLink id="109" />
+- Ny funktion [`/report`](./features/reports.md). <SuggestionLink id="164" />
+- Nya konfigurationskommandon:
+  - [`/settings`](./setup.md#settings) som en interaktiv panel.
+  - [`/setup`](./setup.md#install) som en onboarding.
+- Avancerade inställningar:
+  - Aktivera/inaktivera varje funktion individuellt. <SuggestionLink id="356" />
+  - Val av tid och antal försök före kick i [captchan](./features/captcha.md#config). <SuggestionLink id="363" />
+  - Möjlighet att välja verifieringskanal för [captchan](./features/captcha.md). <SuggestionLink id="385" />
+  - Ignorera användare/roller/kategorier i [antispam](./features/anti-spam.mdx#ignore). <SuggestionLink id="362" />
+  - Val av [prefix för hybridkommandon](./guides/prefix.md). <SuggestionLink id="103" />
+  - Alternativ för att välja om [kommandot `/lock`](./features/channel-lock.md) döper om den låsta kanalen med `🔒`.
+- Förbättrad användarupplevelse:
+  - Prefixet visas när boten pingas + omnämnandet fungerar som universellt prefix. <SuggestionLink id="193" />
+  - Att inaktivera [captchan](./features/captcha.md) tar inte längre bort den tillhörande rollen och kanalen. <SuggestionLink id="43" />
+  - Automatisk upptäckt av behörighetsproblem kopplade till kanaler och roller. <SuggestionLink id="65" />
+  - Automatisk kontroll av verifieringskanalens synlighet i Discords välkomstprocess.
+  - Enhetligare meddelanden.
+- Bättre prestanda och stabilitet hos boten.
+
+## 3.0.0 (2023-01-14) {#3-0-0}
+
+- Fullständig omskrivning för att förbereda framtida uppdateringar och stabilisera boten.
+- Rättning av alla kända buggar hittills.
+- [Kommandot `?raidmode`](./features/raid-mode.md) använder nu funktionen ”Pausa inbjudningar”.
+- Automatiskt privat meddelande till den berörda medlemmen när en sanktion tillämpas. <SuggestionLink id="426" />
+
+## 2.2.0 (2020-04-13) {#2-2-0}
+
+- Bättre prestanda hos boten.
+- Omfattande ändringar i projektets interna arkitektur.
+
+## 2.1.3 (2019-10-13) {#2-1-3}
+
+- Borttagning av svartlistan och de tillhörande kommandona.
+- Möjlighet att banna vilken användare som helst med hjälp av ID, även om användaren inte finns på den aktuella servern. <SuggestionLink id="113" /> <SuggestionLink id="148" /> <SuggestionLink id="398" />
+- Visning av bannets orsak i svaret från [kommandot `?ban`](./features/moderation.mdx#ban).
+- [Kommandot `?raidmode`](./features/raid-mode.md) kräver nu behörigheten att kicka medlemmar.
+- Ändrad tid före kick om captchan inte slutförs (5 min). <SuggestionLink id="129" />
+- Diverse interna förbättringar.
+
+## 2.1.2 (2019-04-17) {#2-1-2}
+
+- Tillägg av [kommandot `?userinfo`](./features/utilities.mdx#userinfo). <SuggestionLink id="29" />
+- ~~Tillägg av kommandona `?lockall` och `?unlockall`~~ (Funktionen har tagits bort).
+- Tillägg av kommandona [`?kick`](./features/moderation.mdx#kick) och [`?ban`](./features/moderation.mdx#ban).
+- Tillägg av [min-age i captchan](./features/raid-mode.md#minage) (möjlighet att ange en lägsta kontoålder för att få åtkomst till servern).
+- Möjlighet att konfigurera automatisk radering av meddelanden som anropar kommandon. <SuggestionLink id="26" />
+- Loggkanalen återskapas automatiskt om den har raderats.
+- Omarbetad anslutning till databasen.
+- Rättning av buggar och diverse förbättringar.
+
+## 2.1.1 (2019-02-21) {#2-1-1}
+
+- Borttagning av `?settings captcha` (ersatt av `?captcha`).
+- Tillägg av möjligheten att ange en [loggkanal](./features/captcha.md#logs) för captchan.
+- Tillägg av en [autoroll](./features/captcha.md#autorole) som är kompatibel med captchan. <SuggestionLink id="508" />
+- Förenkling av [captchan](./features/captcha.md) (5/6 rätta bokstäver krävs).
+- Andra mindre ändringar.
+
+## 2.1.0 (2019-02-16) {#2-1-0}
+
+- Tillägg av captchan (`?settings captcha`). <SuggestionLink id="11" />
+- Tillägg av säkerhetsnivån för antispam (`?settings spamlevel`). <SuggestionLink id="25" />
+- Tillägg av kommandona `?about` och `?invite`.
+- Tillägg av [kommandot `?clear`](./features/moderation.mdx#clear).
+- Diverse ändringar och buggrättningar.
+
+## 2.0.1 (2019-02-04) {#2-0-1}
+
+- Omskrivning av hjälpen (`?help`).
+- Borttagning av buggar i [`?lock`](./features/channel-lock.md#lock) och [`?unlock`](./features/channel-lock.md#unlock).
+
+## 2.0.0 (2019-01-26) {#2-0-0}
+
+- Tillägg av [antispam](./features/anti-spam.mdx).
+- Tillägg av [automatiskt RaidMode](./features/raid-mode.md#config).
+- Tillägg av loggkanalen.
+- Tillägg av konfigurationen av boten.
+- Tillägg av [kanallåsning](./features/channel-lock.md).
+- Många olika ändringar.

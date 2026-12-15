@@ -1,0 +1,81 @@
+---
+title: 'ScamLens: 260 000 bedrägliga bilder borttagna på Discord'
+tags: [threats]
+authors: [zallom]
+slug: scamlens-1-month-recap
+date: 2026-03-21
+image: ../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp
+description: "En månad efter att ScamLens aktiverades presenterar vi statistiken över upptäckta scam på Discord: avvärjda bedrägliga bilder, utökad täckning och nya loggar."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+En månad efter [den tidiga aktiveringen av ScamLens](/sv/blog/scamlens-early-activation) kommer här den första statistiken över upptäckta bedrägliga bilder på Discord, och några nyheter.
+
+![RaidProtect ScamLens, sammanfattning efter 1 månad, socialt kort för blogginlägget](../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp)
+
+{/* truncate */}
+
+## 🔎 Vad är ScamLens? {#what-is-scamlens}
+
+ScamLens är **RaidProtects modul mot scam**. Den analyserar automatiskt bilder som skickas på din Discord-server och **tar bort dem som identifieras som bedrägliga**, utan att någon konfiguration behövs. Den riktar sig främst mot bedrägerier med **kryptovalutor**, **kryptokasinon** och **falska investeringar**, som sprids massivt via kapade Discord-konton.
+
+Så här ser de här bilderna ut:
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Resultat efter 1 månad {#stats}
+
+Sedan <Timestamp value={1771023600} format="D" /> analyserar ScamLens löpande bilder som skickas på alla de 340 000 Discord-servrar som skyddas av RaidProtect. Här är siffrorna:
+
+| **Mätvärde** | **Antal** |
+|---|---|
+| Analyserade bilder (unika) | **162 000** |
+| Upptäckta scambilder (unika) | **62 000** |
+| Borttagna bedrägliga bilder | **260 000** |
+| Identifierade konton | **15 000** |
+
+**Mer än var tredje analyserad bild är bedräglig.**
+
+![Förekomster per minut: ScamLens 1 månad](../../../../blog/3.3.2/assets/1402-1403.webp)
+
+Till skillnad från de [första vågorna](/sv/blog/scamlens-early-activation#threat), som yttrade sig som **massiva och koncentrerade toppar** under tidsfönster på en timme, är aktiviteten under en månad mycket mer utspridd i tiden. Upptäckterna är fortfarande många, men fördelade löpande i stället för samlade i några intensiva anstormningar.
+
+---
+
+## 🆕 Nyheter {#updates}
+
+### 🪵 Loggar för upptäckter {#logs}
+
+ScamLens har nu en **egen logg**: varje upptäckt av en bedräglig bild genererar ett meddelande i din loggkanal, med den berörda medlemmen och den eller de kanaler som angreps. Du vet exakt vad boten har avvärjt, utan någon ytterligare konfiguration.
+
+### 🔍 Utökad täckning {#coverage}
+
+Vissa bilder slank hittills förbi analysen på grund av hur de levererades av Discords CDN. ScamLens täcker nu de fallen.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Varför dyker det upp bildscam på min Discord-server? {#pourquoi-scam-images}
+De här bilderna skickas av **kapade Discord-konton**. Bedragarna kapar konton och använder dem sedan för att spamma så många servrar som möjligt samtidigt. Din server är **inte specifikt utpekad**, den är bara en av många. Ett enda kapat konto kan nå **dussintals servrar på några sekunder**, och därför är automatisk borttagning så viktig.
+
+#### Hur skyddar jag min Discord-server mot scam? {#proteger-serveur-scam-discord}
+[Lägg till RaidProtect](https://raidprotect.bot/invite) på din server. ScamLens är aktivt som standard och tar automatiskt bort bilder som upptäcks som bedrägliga, utan att någon konfiguration behövs.
+
+#### Utvecklas scambilderna för att kringgå upptäckten? {#evolution-scam}
+Ja, teknikerna ändras regelbundet. ScamLens uppdateras löpande för att hänga med i utvecklingen.
+
+---
+
+:::tip 📚 Användbara resurser
+- 🔗 [Lägg till RaidProtect på din server](https://raidprotect.bot/invite)
+- 📘 [Läs hela dokumentationen](https://docs.raidprotect.bot/)
+- 💡 [Skicka in ett förslag eller en synpunkt](https://suggestions.raidprotect.bot/)
+- 📣 [Följ nyheterna och gå med i communityn](https://raidprotect.bot/discord)
+:::

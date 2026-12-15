@@ -1,0 +1,68 @@
+---
+title: 'ScamLens: kraj spama kripto slikama na Discordu'
+tags: [threats]
+authors: [zallom]
+image: ./assets/rp-scamlens.webp
+slug: scamlens-early-activation
+date: 2026-02-14
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Velik val spama povezan s **prijevarom „kripto slikama“** natjerao nas je da ranije uključimo način `Deletion` modula **RaidProtect ScamLens**, našeg modula za analizu slika protiv prijevara.
+
+![RaidProtect ScamLens, prijetnja spriječena 14. 2. 2026.](./assets/rp-scamlens.webp)
+
+{/* truncate */}
+
+## 🛡️ Pojedinosti o spamu {#threat}
+
+Dva masovna vala spama dogodila su se <Timestamp value={1771023600} format="D" />, između <Timestamp value={1771023600} format="T" /> i <Timestamp value={1771068391} format="T" />. Više od **2.500 kompromitiranih računa** poslalo je više od **10.000 poruka** s ovom vrstom slika. Ti brojevi predstavljaju samo ono što je uočeno na 340.000 poslužitelja koje štiti RaidProtect. Budući da Discord ima nekoliko milijuna aktivnih poslužitelja, stvarni opseg ovog napada može se procijeniti na **nekoliko stotina tisuća poruka** diljem platforme.
+
+Prijevara, zvana „kripto slike“, sastoji se od masovnog slanja **4 slike** koje korisnike potiču na kupnju lažnih kriptovaluta, u što većem broju kanala.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+#### Val 1 {#wave-1}
+![Pojavljivanja po minuti: val 1 (00:00 do 01:25)](../../../../blog/3.3.1/assets/0000_0125.webp)
+
+#### Val 2 {#wave-2}
+![Pojavljivanja po minuti: val 2 (10:21 do 11:25)](../../../../blog/3.3.1/assets/1021_1125.webp)
+
+Zbog velikog broja prijevarnih poruka ranije smo uključili način `Deletion` modula **ScamLens**, koji je uveden u načinu `Learning` u [ažuriranju 3.3.1](/blog/3.3.1-jail-and-mute#changelog).
+Taj modul analizira slike poslane na vaše poslužitelje i sada automatski briše one koje prepozna kao prijevarne (nikakva konfiguracija nije potrebna).
+
+### A što dalje? {#next}
+
+Način `Sanction` uskoro će biti uključen: uz brisanje prijevarnih slika ScamLens će pošiljatelju automatski izreći **timeout od jednog dana**. Odlučili smo te račune ne banirati jer se gotovo isključivo radi o **hakiranim računima**, a ban bi kaznio pravog vlasnika računa. Timeout odmah neutralizira prijetnju dok vlasnik ne preuzme natrag kontrolu nad svojim računom.
+
+:::info 🔒 Namjerno neprozirno funkcioniranje
+Iz sigurnosnih razloga ne objavljujemo, niti ćemo objavljivati, metode otkrivanja koje koristi ScamLens. Takav pristup „crne kutije“ sprječava prevarante da prilagode svoje tehnike kako bi zaobišli našu zaštitu.
+:::
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Kako blokirati spam slikama na Discordu? {#antispam-images}
+[Dodajte RaidProtect](https://raidprotect.bot/invite) na svoj poslužitelj. ScamLens je prema zadanim postavkama uključen i brisat će sve slike prepoznate kao prijevarne, dodatna konfiguracija nije potrebna.
+
+#### Kako se zaštititi od prijevare kripto slikama na Discordu? {#arnaque-images-crypto}
+Dovoljno je [dodati RaidProtect](https://raidprotect.bot/invite). ScamLens će automatski otkriti i obrisati prijevarne slike.
+
+#### Kako spriječiti spam botove na mom Discord poslužitelju? {#anti-spam-bots}
+Uz ScamLens uključite RaidProtectov [captcha](/docs/features/captcha) kako biste spriječili automatizirane račune da se pridruže vašem poslužitelju.
+
+---
+
+:::tip 📚 Korisni resursi
+- 🔗 [Dodajte RaidProtect na svoj poslužitelj](https://raidprotect.bot/invite)
+- 📘 [Pročitajte cjelovitu dokumentaciju](https://docs.raidprotect.bot/)
+- 💡 [Pošaljite prijedlog ili povratnu informaciju](https://suggestions.raidprotect.bot/)
+- 📣 [Pratite objave i pridružite se zajednici](https://raidprotect.bot/discord)
+:::

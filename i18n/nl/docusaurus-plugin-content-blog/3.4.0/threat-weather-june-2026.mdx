@@ -1,0 +1,128 @@
+---
+title: 'Je Discord-server beschermen tegen spam met scamafbeeldingen: sanctie vanaf de eerste afbeelding'
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-june-2026
+date: 2026-07-01
+image: ./assets/rp-scamlens-4-month-recap.webp
+description: "Overzicht van juni 2026 op Discord: 4 miljoen scamafbeeldingen verwijderd door ScamLens en 160.000 gehackte accounts opgespoord. Nieuw is dat ScamLens het account sanctioneert vanaf de eerste gedetecteerde afbeelding, in plaats van eerst de hele golf op te ruimen. Zo wordt de toegang van een gehackt account afgesneden voordat het er nog meer kan plaatsen."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+import Head from '@docusaurus/Head';
+
+Overzicht van juni 2026 over de **375.000 Discord-servers** die RaidProtect beschermt (van 1 juni tot 1 juli 2026): **4 miljoen scamafbeeldingen verwijderd** door ScamLens en **160.000 gehackte Discord-accounts** opgespoord. Deze scams **misbruiken het imago van beroemdheden** zoals MrBeast, Elon Musk of Andrew Tate, die uiteraard niets met deze berichten te maken hebben. Nieuw deze maand: ScamLens **sanctioneert nu vanaf de eerste gedetecteerde afbeelding**, in plaats van eerst de hele golf op te ruimen, om de toegang van een gehackt account af te snijden voordat het er nog meer kan plaatsen.
+
+![RaidProtect: Dreigingsweer juni 2026](./assets/rp-scamlens-4-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Even opfrissen: ScamLens, de anti-scam voor afbeeldingen van RaidProtect {#what-is-scamlens}
+
+Voor servers die RaidProtect nog niet kennen: ScamLens is de module die **scamafbeeldingen** afhandelt. Zodra een afbeelding wordt geplaatst, vergelijkt hij haar met zijn catalogus en verwijdert hij automatisch de frauduleuze afbeeldingen: **cryptoscams**, **nepgiveaways van beroemdheden** (MrBeast, Elon Musk, Andrew Tate, Kick, Stake…), **valse promoties van online casino's**. Jij hoeft niets in te stellen of bij te houden: ScamLens draait **standaard** zodra je [RaidProtect toevoegt](https://raidprotect.bot/invite).
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.4.0/assets/scam-1.png').default} alt="Andrew Tate Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-2.png').default} alt="Andrew Tate Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-3.png').default} alt="Andrew Tate Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-4.png').default} alt="Andrew Tate Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Resultaten van ScamLens sinds 14 februari 2026 {#stats}
+
+Gecumuleerde gegevens sinds de [vroege activering van ScamLens](/nl/blog/scamlens-early-activation) op <Timestamp value={1771023600} format="D" />:
+
+| **Indicator (gecumuleerd sinds 14 februari)** | **1 juni 2026** | **1 juli 2026** | **Verandering** |
+|---|---|---|---|
+| Geanalyseerde afbeeldingen (unieke) | 1.800.000 | **3.000.000** | **+67%** |
+| Gedetecteerde scamafbeeldingen (unieke) | 141.000 | **275.000** | **+95%** |
+| Verwijderde frauduleuze afbeeldingen | 2.300.000 | **4.000.000** | **+74%** |
+| Opgespoorde gehackte Discord-accounts | 80.000 | **160.000** | **+100%** |
+
+Het aantal **opgespoorde gehackte accounts is in een maand opnieuw verdubbeld** (80.000 → 160.000) en het aantal verwijderde afbeeldingen bedraagt nu **4 miljoen**. De catalogus met unieke afbeeldingen groeit hard (+95%): er duiken voortdurend massaal **nieuwe visuele clusters** op. Een visueel cluster is één scamafbeelding **met al haar microvarianten** (bijsnijden, filters, bewerkingen). Als de unieke afbeeldingen zo sterk toenemen, worden er dus echt **nieuwe visuals** gelanceerd, en niet alleen varianten van de oude (zie de [combo van “3 afbeeldingen”](/nl/blog/threat-weather-may-2026#updates) van mei).
+
+---
+
+## 🆕 Nieuw: sanctie vanaf de eerste afbeelding {#updates}
+
+Tot nu toe **verwijderde ScamLens eerst alle berichten** en sanctioneerde hij daarna, wanneer een gehackt account zijn golf losliet. Tijdens dat opruimen kon het account nog een paar seconden doorgaan, en die golven **bevatten soms rolvermeldingen** waardoor de server onder de meldingen bedolven raakte.
+
+Voortaan **verwijdert en sanctioneert** RaidProtect **meteen** (sanctie instelbaar) zodra de **eerste scamafbeelding** is gedetecteerd, en ruimt daarna de rest op. Het gehackte account wordt direct afgekapt, zonder tijd om er nog meer te plaatsen of de server te pingen.
+
+---
+
+## ❓ FAQ {#faq}
+
+<Head>
+  <script type="application/ld+json">
+    {JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Wat is ScamLens op Discord?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'ScamLens is de module van RaidProtect, de beschermingsbot voor Discord, die scams in afbeeldingen tegenhoudt. Hij analyseert elke geplaatste afbeelding in realtime en verwijdert automatisch de afbeeldingen die hij als frauduleus herkent (cryptoscams, nepgiveaways van beroemdheden, valse promoties van online casino\'s), zonder enige configuratie.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Verwijdert ScamLens eerst de afbeeldingen, of sanctioneert hij eerst het account?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Sinds juni 2026 sanctioneert ScamLens het account vanaf de eerste gedetecteerde scamafbeelding (sanctie instelbaar) en ruimt daarna de rest van de golf op. Eerder verwijderde hij eerst alle berichten voordat hij sanctioneerde, waardoor een gehackt account nog een paar afbeeldingen extra kon plaatsen.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Waarom stuurt mijn Discord-account zelf scamberichten?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Je account is hoogstwaarschijnlijk gehackt. Oplichters stelen je authenticatietoken (via een nepsite, besmette software of een kwaadaardige extensie) en gebruiken het om scamafbeeldingen te spammen op alle servers waar je zit, zonder dat je het weet.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Wat moet ik doen als een lid van mijn Discord-server een cryptoscam verspreidt?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Verban het lid niet: het is bijna altijd een gehackt account, geen kwaadwillende gebruiker. Neem privé contact op, zodat het lid zijn account beveiligt. ScamLens verwijdert de afbeelding al meteen, zonder de rechtmatige eigenaar te straffen.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Hoe herken ik een nepgiveaway of een valse cryptopromotie op Discord?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Elk crypto-“cadeau”, elk online casino met het logo van een beroemdheid (MrBeast, Elon Musk, Andrew Tate, Kick, Stake) of elke “gegarandeerde” investering is een scam. Deze bekende personen zitten niet achter deze berichten: de fraudeurs misbruiken gewoon hun imago en bekendheid. Discord organiseert nooit uitdelingen van cryptovaluta en geen enkel serieus merk spamt op meerdere servers tegelijk.',
+          },
+        },
+      ],
+    })}
+  </script>
+</Head>
+
+#### Wat is ScamLens op Discord? {#quest-ce-que-scamlens}
+ScamLens is de module van RaidProtect, de **beschermingsbot voor Discord**, die **scams in afbeeldingen tegenhoudt**. Hij analyseert elke geplaatste afbeelding in realtime en **verwijdert automatisch** de afbeeldingen die hij als frauduleus herkent (cryptoscams, nepgiveaways van beroemdheden, valse promoties van online casino's), **zonder enige configuratie**.
+
+#### Verwijdert ScamLens eerst de afbeeldingen, of sanctioneert hij eerst het account? {#suppression-ou-sanction}
+Sinds juni 2026 **sanctioneert ScamLens het account vanaf de eerste** gedetecteerde scamafbeelding (sanctie instelbaar) en ruimt *daarna* de rest van de golf op. Eerder verwijderde hij eerst alle berichten voordat hij sanctioneerde, waardoor een gehackt account nog een paar afbeeldingen extra kon plaatsen.
+
+#### Waarom stuurt mijn Discord-account zelf scamberichten? {#compte-discord-envoie-messages-seul}
+Je account is hoogstwaarschijnlijk **gehackt**. Oplichters stelen je **authenticatietoken** (via een nepsite, besmette software of een kwaadaardige extensie) en gebruiken het om scamafbeeldingen te spammen op **alle servers waar je zit**, zonder dat je het weet.
+
+#### Wat moet ik doen als een lid van mijn Discord-server een cryptoscam verspreidt? {#membre-diffuse-scam-crypto}
+**Verban het lid niet**: het is bijna altijd een **gehackt account**, geen kwaadwillende gebruiker. Neem privé contact op, zodat het lid zijn account beveiligt. ScamLens verwijdert de afbeelding al meteen, zonder de rechtmatige eigenaar te straffen.
+
+#### Hoe herken ik een nepgiveaway of een valse cryptopromotie op Discord? {#reconnaitre-fausse-promo-crypto}
+Elk crypto-**“cadeau”**, elk **online casino** met het logo van een beroemdheid (MrBeast, Elon Musk, Andrew Tate, Kick, Stake) of elke **“gegarandeerde” investering** is een scam. **Deze bekende personen zitten niet achter deze berichten**: de fraudeurs misbruiken gewoon hun imago en bekendheid. Discord organiseert nooit uitdelingen van cryptovaluta, en geen enkel serieus merk spamt op meerdere servers tegelijk.
+
+---
+
+:::tip 📚 Handige bronnen
+- 🔗 [RaidProtect toevoegen aan je server](https://raidprotect.bot/invite)
+- 📘 [Documentatie over de HoneyPot](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Een suggestie insturen](https://suggestions.raidprotect.bot/)
+- 📣 [Lid worden van onze Discord-server](https://raidprotect.bot/discord)
+:::

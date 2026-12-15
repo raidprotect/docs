@@ -17,12 +17,13 @@ const crypto = require('crypto');
 const injectComponentEmbeds = require('./component-embed');
 
 const TEMPLATE_VERSION = '3'; // bump pour invalider le cache
-const LOCALES = ['en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW'];
+const LOCALES = ['en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW', 'id', 'cs', 'da', 'hr', 'lt', 'hu', 'nl', 'no', 'pl', 'ro', 'fi', 'sv', 'ko', 'ru', 'uk', 'bg', 'el', 'hi', 'th'];
 
 // Polices du gabarit (Nohemi, Objectivity) : latin étendu seulement. Le vietnamien (diacritiques
 // empilés) et le CJK n'y sont pas couverts, les cartes de partage de ces langues retombent sur
-// l'image par défaut du site plutôt que d'afficher des carrés.
-const UNSUPPORTED_GLYPH_LOCALES = ['vi', 'ja', 'zh-CN', 'zh-TW'];
+// l'image par défaut du site plutôt que d'afficher des carrés. Même repli pour le cyrillique, le grec,
+// le coréen, le devanagari, le thaï et le roumain (ț absent d'Objectivity).
+const UNSUPPORTED_GLYPH_LOCALES = ['vi', 'ja', 'zh-CN', 'zh-TW', 'ro', 'ko', 'ru', 'uk', 'bg', 'el', 'hi', 'th'];
 
 const FEATURE_ICON = {
   'raid-mode': 'iconAntiraidWhite.svg',

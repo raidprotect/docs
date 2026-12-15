@@ -1,0 +1,81 @@
+---
+title: 'ScamLens: 260 000 csalárd kép törölve a Discordon'
+tags: [threats]
+authors: [zallom]
+slug: scamlens-1-month-recap
+date: 2026-03-21
+image: ../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp
+description: "Egy hónappal a ScamLens bekapcsolása után itt vannak a Discordon észlelt átverések statisztikái: elfogott csalárd képek, kibővített lefedettség és új naplók."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Egy hónappal a [ScamLens korábbi bekapcsolása](/hu/blog/scamlens-early-activation) után itt vannak a Discordon észlelt csalárd képek első statisztikái és néhány újdonság.
+
+![A RaidProtect ScamLens 1 hónapos összegzés blogbejegyzés közösségimédia-kártyája](../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp)
+
+{/* truncate */}
+
+## 🔎 Mi az a ScamLens? {#what-is-scamlens}
+
+A ScamLens a **RaidProtect scamek elleni modulja**. Automatikusan elemzi a Discord-szervereden küldött képeket, és **törli azokat, amelyeket csalárdnak azonosít**, beállítás nélkül. Főleg a **kriptovalutás**, a **kriptokaszinós** és a **hamis befektetéses** átverésekre figyel, amelyeket feltört Discord-fiókokról terjesztenek tömegesen.
+
+Így néznek ki ezek a képek:
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Egy hónap mérlege {#stats}
+
+<Timestamp value={1771023600} format="D" /> óta a ScamLens folyamatosan elemzi a RaidProtect által védett összes, 340 000 Discord-szerveren küldött képet. Íme a számok:
+
+| **Mutató** | **Érték** |
+|---|---|
+| Elemzett képek (egyedi) | **162 000** |
+| Észlelt scamképek (egyedi) | **62 000** |
+| Törölt csalárd képek | **260 000** |
+| Azonosított fiókok | **15 000** |
+
+**Az elemzett képek több mint harmada csalárd.**
+
+![Előfordulások percenként: ScamLens, 1 hónap](../../../../blog/3.3.2/assets/1402-1403.webp)
+
+A [kezdeti hullámokkal](/hu/blog/scamlens-early-activation#threat) ellentétben, amelyek **hatalmas, összpontosított csúcsokban** jelentkeztek egy-egy egyórás időszakban, az egy hónapos tevékenység sokkal egyenletesebben oszlik el az időben. Az észlelések továbbra is sokan vannak, de folyamatosan jönnek, nem pedig néhány heves rohamban csoportosulnak.
+
+---
+
+## 🆕 Újdonságok {#updates}
+
+### 🪵 Észlelési naplók {#logs}
+
+A ScamLensnek mostantól **saját naplója** van: minden csalárd kép észlelése egy üzenetet hoz létre a naplócsatornádban, az érintett taggal és a megcélzott csatornákkal. Pontosan tudod, mit fogott el a bot, további beállítás nélkül.
+
+### 🔍 Kibővített lefedettség {#coverage}
+
+Egyes képek eddig kicsúsztak az elemzés alól amiatt, ahogyan a Discord CDN-je kiszolgálta őket. A ScamLens mostantól ezeket az eseteket is lefedi.
+
+---
+
+## ❓ GYIK {#faq}
+
+#### Miért jelennek meg képes átverések a Discord-szervereden? {#pourquoi-scam-images}
+Ezeket a képeket **feltört Discord-fiókok** küldik. Az átverők feltörnek fiókokat, majd azokkal egyszerre minél több szervert elspamelnek. A szervered **nincs külön megcélozva**, csak része a csomagnak. Egyetlen feltört fiók **több tucat szervert is elérhet másodpercek alatt**, ezért fontos az automatikus törlés.
+
+#### Hogyan védhetem a Discord-szerveremet a scamek ellen? {#proteger-serveur-scam-discord}
+[Add hozzá a RaidProtectet](https://raidprotect.bot/invite) a szerveredhez. A ScamLens alapból aktív, és automatikusan törli a csalárdnak észlelt képeket, beállítás nélkül.
+
+#### Változnak a scamképek, hogy kijátsszák az észlelést? {#evolution-scam}
+Igen, a technikák rendszeresen változnak. A ScamLenst folyamatosan frissítjük, hogy lépést tartson ezekkel a változásokkal.
+
+---
+
+:::tip 📚 Hasznos források
+- 🔗 [A RaidProtect hozzáadása a szerveredhez](https://raidprotect.bot/invite)
+- 📘 [A teljes dokumentáció megtekintése](https://docs.raidprotect.bot/)
+- 💡 [Javaslat vagy visszajelzés beküldése](https://suggestions.raidprotect.bot/)
+- 📣 [Kövesd a bejelentéseket, és csatlakozz a közösséghez](https://raidprotect.bot/discord)
+:::

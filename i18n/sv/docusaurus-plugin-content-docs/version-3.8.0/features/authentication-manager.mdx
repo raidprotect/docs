@@ -1,0 +1,336 @@
+---
+title: Authentication Manager
+description: "RaidProtects Authentication Manager skyddar åtkomsten till dina känsliga roller med en riktig identitetskontroll: passkeys, PIN-kod och OTP."
+---
+
+import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+<AuthenticationManagerMockup />
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+
+RaidProtects **Authentication Manager** (AM) skyddar åtkomsten till dina mest känsliga Discord-roller med en riktig identitetskontroll. Med passkeys (WebAuthn), PIN-koder och OTP får en medlem en [känslig roll](/sv/learn/least-privilege) först efter att ha autentiserat sig, och bara under en begränsad tid. I Discord visas modulen under namnet ”**Authentication Manager**”.
+
+## ❓ Hur fungerar Authentication Manager? {#working}
+
+Authentication Manager bygger på **skyddade roller** och **tillfälliga sessioner**. När en administratör skyddar en roll med AM:
+
+1. Discord-rollen tilldelas inte längre permanent: man måste autentisera sig för att få den.
+2. Behöriga medlemmar autentiserar sig med kommandot `/auth` (eller med knappen ”**Ta en roll**” i en [staffpanel](./display.mdx#staff)).
+3. En **tillfällig session** skapas för den tid som är inställd på rollen.
+4. När sessionen löper ut tar vi automatiskt bort rollen.
+
+:::info
+Varje medlem måste först skapa sin **autentiseringsprofil** med `/auth-profile` innan hen kan autentisera sig.
+:::
+
+Under en session loggas medlemmens Discord-åtgärder (bannlysningar, borttagna meddelanden, fästa meddelanden, ändrade kanaler med mera) i AM:s logg, tillsammans med deras mål: du ser vad som har gjorts med varje skyddad roll.
+
+## 🔐 Säkerhetsnivåer {#grades}
+
+Varje autentiseringsmetod ger en **säkerhetsnivå**. Varje skyddad roll kräver en lägsta nivå som medlemmen måste uppnå.
+
+| **Nivå**                                                                    | **Villkor**                           |
+| --------------------------------------------------------------------------- | ------------------------------------- |
+| <Icon src="/img/icons/RankS.svg" alt="icon RankS" title=":securityRankS:"/> | Minst en registrerad passkey          |
+| <Icon src="/img/icons/RankA.svg" alt="icon RankA" title=":securityRankA:"/> | OTP-kod (2FA) aktiverad               |
+| <Icon src="/img/icons/RankB.svg" alt="icon RankB" title=":securityRankB:"/> | Förstärkt PIN på 8 siffror eller fler |
+| <Icon src="/img/icons/RankC.svg" alt="icon RankC" title=":securityRankC:"/> | Förstärkt PIN på 6 siffror eller fler |
+| <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | Enkel PIN på 6 siffror eller fler     |
+| <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | Enkel PIN på 4 siffror eller fler     |
+
+:::tip
+Den högsta nivån bland dina inställda metoder väljs automatiskt. Om du till exempel har en enkel PIN (nivå D) och en passkey (nivå S) blir din nivå **S**.
+:::
+
+## 🛡️ Autentiseringsmetoder {#methods}
+
+<SeparatedBox>
+<Tabs>
+<TabItem value="pin" label="PIN" default>
+
+PIN-koden är den enklaste metoden. Det finns två lägen:
+
+- **Enkel PIN**: vanlig inmatning i ett fönster (4 till 12 siffror).
+- **Förstärkt PIN**: ett sifferfält där tangenterna byter plats vid varje inmatning (6 till 12 siffror), så att ingen kan gissa din kod genom att titta över axeln.
+
+:::warning
+För enkla PIN-koder nekas: upprepade siffror, stigande eller fallande följder och vanliga mönster.
+:::
+
+</TabItem>
+<TabItem value="otp" label="OTP (2FA-kod)">
+
+OTP använder standarden TOTP (Time-based One-Time Password) och fungerar med autentiseringsappar som [Google Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2), [Authy](https://authy.com/), [1Password](https://1password.com/), [Dashlane](https://www.dashlane.com/) eller [Bitwarden](https://bitwarden.com/).
+
+- 6-siffrig kod som förnyas var 30:e sekund.
+
+</TabItem>
+<TabItem value="passkey" label="Passkey (WebAuthn)">
+
+Passkeys ger den högsta säkerhetsnivån (nivå S). Autentiseringen sker i webbläsaren med:
+
+- **Fingeravtryck** eller **ansiktsigenkänning** (Touch ID, Face ID, Windows Hello).
+- **Fysisk säkerhetsnyckel** (YubiKey och liknande).
+
+När du använder en passkey öppnas en extern länk i din webbläsare, på samma språk som din Discord. När verifieringen är godkänd tilldelas du rollen.
+
+</TabItem>
+</Tabs>
+</SeparatedBox>
+
+## 👤 Autentiseringsprofil (`/auth-profile`) {#auth-profile}
+
+Kommandot `/auth-profile` hanterar din personliga autentiseringsprofil. Det fungerar på vilken server som helst och i DM, och din profil är densamma överallt.
+
+<Settings start="authProfile" />
+
+### Första användningen {#onboarding}
+
+Första gången visas en välkomstskärm som presenterar nivåerna, de tillfälliga sessionerna och metoderna. Klicka på ”**Fortsätt**” för att ställa in din första metod.
+
+### Hantera autentiseringar {#manage-methods}
+
+Från din profil kan du:
+
+- Lägga till, ändra eller ta bort en **PIN-kod** (enkel eller förstärkt).
+- Aktivera **2FA-koden** (OTP) med en QR-kod eller en hemlig nyckel, generera om den eller ta bort den.
+- Lägga till en **passkey** från registreringssidan, eller ta bort en. Varje passkey visar enhetens namn och datumet då den användes senast.
+- **Döpa om** en passkey: knappen ”**Redigera en Passkey**”, bredvid ”**Lägg till**”, öppnar ett fönster med dina passkeys och det nya namnet de ska få (till exempel `MacBook`, `iPhone`, `YubiKey`). Namnändringen loggas i din granskningslogg.
+
+Om du redan har en metod ber vi dig autentisera dig innan du lägger till eller ändrar en. Längst ned i profilen visas din nivå och vilken metod du kan lägga till för att gå upp ett steg.
+
+:::info
+Om du tar bort en metod kan din nivå sjunka. Din åtkomst till roller som kräver en högre nivå inaktiveras då.
+:::
+
+### Aktiva sessioner {#profile-sessions}
+
+Dina aktiva sessioner och när de löper ut visas i panelen för kommandot [`/auth`](#sessions) på varje server.
+
+### Granskningslogg {#profile-audit}
+
+Din profil visar de 3 senaste åtgärderna på ditt konto. Knappen ”**Visa alla loggar**” öppnar hela loggen, uppdelad på sidor, med den berörda servern.
+
+### Återställa kontot {#reset}
+
+Knappen ”**Jag har glömt mina autentiseringar**” återställer hela ditt konto. Den här åtgärden:
+
+- tar bort alla dina autentiseringsmetoder (PIN, 2FA, passkeys);
+- inaktiverar din åtkomst till skyddade roller på alla servrar;
+- tvingar dig att ställa in allt på nytt.
+
+:::danger
+Den här åtgärden kan inte ångras. All din åtkomst återkallas omedelbart.
+:::
+
+## 🔑 Autentisera sig (`/auth`) {#auth}
+
+Kommandot `/auth` används för att autentisera sig och få en skyddad roll.
+
+Använd kommandot: ```/auth [role]```
+
+### Autentiseringsförlopp {#auth-flow}
+
+1. Kör kommandot `/auth` på servern, eller klicka på ”**Ta en roll**” i en staffpanel.
+2. En meny visar tillgängliga roller med den nivå som krävs och sessionens längd.
+3. Välj en eller flera roller (upp till 10). En enda autentisering, på nivån för den mest krävande rollen, öppnar alla.
+4. Välj en autentiseringsmetod bland dem som når rollens nivå.
+5. Genomför verifieringen (PIN, OTP eller passkey).
+6. Om det lyckas tilldelar vi dig Discord-rollen eller rollerna och skapar en session för var och en. Sessionerna loggas i Authentication Managers loggar.
+
+:::info
+Bara roller där du är tilldelad med statusen **Aktiv** visas i menyn.
+:::
+
+### Hantera sessioner {#sessions}
+
+Panelen `/auth` listar dina aktiva sessioner. För varje session kan du:
+
+- **Förlänga sessionen**: autentisera dig igen för att börja om med full längd.
+- **Koppla från**: sessionen återkallas omedelbart och Discord-rollen tas bort.
+
+### Säkerhet {#auth-security}
+
+- **Varning**: ett varningsmeddelande visas efter 3 misslyckade försök.
+- **Spärr**: efter 5 misslyckade försök spärras ditt konto i 1 timme.
+- **Återställning**: efter 10 misslyckade försök återställs ditt konto och all din åtkomst återkallas.
+
+## ⚙️ Serverkonfiguration {#auth-settings}
+
+Konfigurationspanelen för Authentication Manager öppnas på två sätt:
+
+1. Kör [kommandot `/settings`](../setup.md#settings).
+2. Öppna fliken ”**Skydd**”.
+3. Klicka på ”**Konfigurera**” bredvid ”**Authentication Manager**”.
+
+Panelen ersätter då instrumentpanelen, med en knapp ”**Tillbaka**” för att gå tillbaka till fliken Skydd. Du kan också använda kommandot `/auth-settings` direkt, som öppnar samma panel.
+
+<Settings start="auth" />
+
+:::info
+Kommandot `/auth-settings` är som standard förbehållet administratörer. För att en manager som inte är administratör ska kunna använda det, ge hen tillåtelse i **Serverinställningar > Integrationer > RaidProtect**.
+:::
+
+### Behörigheter {#permissions}
+
+| **Roll**        | **Åtkomst**                                                               |
+| --------------- | ------------------------------------------------------------------------- |
+| Ägare           | Full åtkomst                                                              |
+| Administratör   | Full åtkomst (utom när behörigheten Administratör kommer från en roll som skyddas av AM) |
+| Manager         | Begränsad åtkomst: måste autentisera sig, hanterar bara roller och användare under sig och kan inte ändra serverns konfiguration |
+
+#### Autentisering av managers {#manager-auth}
+
+En manager som varken är ägare eller administratör måste autentisera sig varje gång panelen öppnas. Vi erbjuder de metoder som når **managers lägsta nivå**: ”**Autentisera med PIN**”, ”**Autentisera med OTP**” eller ”**Autentisera med Passkey**”. Den förstärkta PIN-koden skrivs in på sifferfältet med blandade tangenter.
+
+Samma skydd som för `/auth` gäller: varning efter 3 misslyckade försök, en timmes spärr efter 5 och återställning av kontot efter 10.
+
+### Serverinställningar {#server-settings}
+
+Klicka på ”**Redigera**” bredvid ”**Serverkonfiguration**” för att öppna fönstret ”**Serverns autentiseringskonfiguration**”:
+
+- **Standardlängd för session**: den längd som föreslås för nya roller, i formatet `30m`, `2h` eller `1d`. Upp till 8 timmar i gratisversionen och 24 timmar i [premium](/sv/premium)-versionen. Standard: 10 minuter.
+- **Lägsta standardnivå**: den nivå som föreslås för nya roller. Standard: A.
+- **Lägsta nivå för managers**: den nivå en manager måste uppnå för att öppna panelen. Standard: A.
+- **Webhook-URL (tomt för att ta bort)**: Discord-webhook som tar emot AM:s loggar (valfritt). Bara webhook-URL:er från Discord godkänns.
+
+Managers kan inte ändra de här inställningarna.
+
+### Fliken Roller {#roles-tab}
+
+Fliken Roller listar dina skyddade roller med deras nivå, sessionens längd och antal användare. Under flikarna visar blocket ”**Senaste sessionerna**” den senaste sessionen, och ”**Visa alla**” öppnar listan över alla sessioner.
+
+:::info
+**Gränser:** 3 roller i gratisversionen, 10 roller i [premium](/sv/premium)-versionen. Inaktiverade roller tar fortfarande upp en plats.
+:::
+
+#### Lägga till en roll {#add-role}
+
+1. Öppna panelen för Authentication Manager (se [ovan](#auth-settings)).
+2. Klicka på ”**Lägg till**” i fliken ”**Roller**”.
+3. Välj den **Discord-roll** som ska skyddas.
+4. Välj den **lägsta säkerhetsnivån**.
+5. Ange **sessionens längd**.
+6. Välj en **strategi för tillägget** (se nedan).
+7. Vi hittar de medlemmar som redan har rollen: justera urvalet och klicka sedan på ”**Skicka inbjudningar**” (eller ”**Hoppa över**”).
+
+Varje vald medlem kopplas till rollen med statusen **Aktiv** om nivån räcker, annars **Inbjuden**: hen får då ett DM som ber hen ställa in `/auth-profile`.
+
+<SettingsModal name="authAddRole" />
+
+Vi nekar en roll som hanteras av en integration, en roll som används i Discords onboarding, en roll som ligger över RaidProtects roll eller över din egen, och en roll som redan är skyddad.
+
+##### Strategier för tillägget {#strategies}
+
+| **Strategi** | **Effekt** |
+|---|---|
+| ”**Använd rollen som den är**” | Den valda rollen blir direkt den skyddade rollen. Det är standardvalet. |
+| ”**Skapa en separat behörighetsroll**” | Vi skapar en roll `🔑 <rollens namn>` med de ursprungliga behörigheterna, precis under den valda rollen, och tömmer den ursprungliga rollens behörigheter. Den ursprungliga rollen behåller sin färg och sin visning permanent, det är den nya rollen som skyddas. |
+
+:::tip
+Om din roll **visas separat** i medlemslistan, välj ”**Skapa en separat behörighetsroll**”: dina medlemmar behåller sin synliga roll hela tiden, och de känsliga behörigheterna tilldelas bara under autentiserade sessioner.
+
+Med en separat roll går även visningsrollens behörigheter för kanalmoderering över till rollen `🔑`. För en administratörsroll låter alternativet ”**Behåll vyn över alla kanaler utanför sessioner**” visningsrollen se alla kanaler utanför sessioner. Utan det ser den ingenting utan administratörsrollen.
+:::
+
+#### Skydda administratörsroller från `/audit` {#audit-bulk}
+
+Kontrollen av administratörsroller i [revisionen](./audit.md) erbjuder ”**Lägg till alla**”: du skyddar på en gång de administratörsroller som ännu inte är skyddade, högst 5 roller per omgång och inom gränsen för dina lediga platser. Bara roller som ligger under RaidProtect och under din högsta roll föreslås.
+
+#### Redigera en roll {#edit-role}
+
+Klicka på ”**Redigera**” på rollens rad för att öppna dess kort (lägsta nivå, sessionens längd, tilldelade användare) och sedan på ”**Redigera**” för att ändra lägsta nivå och sessionens längd.
+
+#### Aktivera / inaktivera en roll {#toggle-role}
+
+Från rollens kort pausar ”**Inaktivera**” rollen utan att ta bort den: inga fler sessioner skapas för den. Pågående sessioner återkallas och Discord-rollen tas bort från de berörda medlemmarna. ”**Aktivera**” tar den i bruk igen, inom gränsen för dina platser.
+
+#### Ta bort en roll {#delete-role}
+
+”**Ta bort**” tar bort rollen permanent från Authentication Manager, tillsammans med alla användartilldelningar. Du får en bekräftelsefråga.
+
+### Fliken Användare {#users-tab}
+
+Fliken Användare listar de medlemmar som är kopplade till minst en skyddad roll, med deras nivå, antal roller och managerstatus.
+
+:::info
+**Gränser:** 20 användare i gratisversionen, 50 i [premium](/sv/premium)-versionen.
+:::
+
+#### Lägga till en användare {#add-user}
+
+1. Öppna fliken ”**Användare**”.
+2. Klicka på ”**Lägg till**”.
+3. Välj **användaren** och den **autentiseringsroll** som ska tilldelas.
+
+Medlemmen får ett DM: hen kan använda rollen direkt om nivån räcker, annars uppmanas hen att ställa in en metod med tillräcklig nivå.
+
+:::info
+Inbjudningarna är begränsade för att undvika spam. De som blockeras kan skickas igen senare från medlemmens kort.
+:::
+
+#### Användarkort och statusar {#member-status}
+
+Klicka på ”**Hantera**” för att öppna en medlems kort: nivå, ID, om hen är manager och var och en av hens roller med status. Rollväljaren låter dig lägga till eller ta bort roller.
+
+| **Status**  | **Beskrivning**                                                   |
+| ----------- | ----------------------------------------------------------------- |
+| Inbjuden    | Medlemmen har lagts till men nivån räcker ännu inte (profilen måste ställas in) |
+| Väntar      | Väntar på godkännande: klicka på ”**Godkänn**”                    |
+| Aktiv       | Medlemmen kan autentisera sig för att få rollen                   |
+| Inaktiverad | Åtkomsten är pausad: klicka på ”**Återställ**” för att återinföra den |
+
+#### Befordra till manager {#promote-manager}
+
+”**Befordra till manager**” ger medlemmen åtkomst till konfigurationspanelen, förutsatt att hen når managers lägsta nivå. En manager hanterar de användare och roller som ligger under hen. ”**Ta bort som manager**” tar bort den åtkomsten.
+
+#### Ta bort en användare {#delete-user}
+
+”**Ta bort användaren**” tar bort medlemmen från alla skyddade roller på servern. Du får en bekräftelsefråga.
+
+### Fliken Loggar {#logs-tab}
+
+Fliken Loggar visar Authentication Managers logg, uppdelad på sidor: beviljade, förlängda eller återkallade sessioner, ändringar av konfigurationen med mera. Ögonknappen öppnar detaljerna för en post (användare, åtgärd, typ, datum, roll och mål). Loggarna skickas också till den inställda webhooken.
+
+### Sessioner {#sessions-tab}
+
+Det finns ingen egen flik: blocket ”**Senaste sessionerna**” i fliken Roller visar den senaste sessionen, och ”**Visa alla**” öppnar listan över alla serverns sessioner med deras status (Aktiv, Utgången, Återkallad). ”**Visa**” visar detaljerna för en session och dess senaste åtgärder.
+
+### Skydd av onboarding {#onboarding-protection}
+
+Om en skyddad roll läggs till bland frågorna i Discords onboarding tar vi automatiskt bort den från frågan och loggar det: annars skulle vem som helst som ansluter kunna få rollen utan att autentisera sig.
+
+### När Premium upphör {#premium-end}
+
+När en [Premium](/sv/premium)-prenumeration upphör inaktiveras de aktiva rollerna utöver de första 3 automatiskt (de äldsta behålls), och sessionslängder över 8 timmar sänks till 8 timmar.
+
+## Vanliga frågor {#faq}
+
+### Vilka autentiseringsmetoder finns?
+
+Det finns tre metoder: PIN-kod (enkel eller förstärkt), OTP (2FA-kod enligt standarden TOTP) och passkeys (WebAuthn). Passkeys ger den högsta säkerhetsnivån (nivå S).
+
+### Var konfigurerar jag Authentication Manager?
+
+I `/settings`, fliken Skydd, genom att klicka på ”Konfigurera” bredvid ”Authentication Manager”, eller direkt med kommandot `/auth-settings`.
+
+### Vad händer när en session löper ut?
+
+Vi tar automatiskt bort den skyddade rollen från medlemmen. Hen måste autentisera sig igen med `/auth` för att få den på nytt, eller förlänga sin session innan den löper ut.
+
+### Vad gör jag om jag glömmer mina autentiseringar?
+
+Från din profil `/auth-profile` återställer knappen ”Jag har glömt mina autentiseringar” hela ditt konto: alla dina metoder tas bort och din åtkomst återkallas. Den här åtgärden kan inte ångras och kräver att allt ställs in på nytt.
+
+### Hur många roller kan man skydda med Authentication Manager?
+
+Du kan skydda 3 roller i gratisversionen och 10 roller i premiumversionen, för 20 respektive 50 användare. Sessionerna varar högst 8 timmar i gratisversionen och 24 timmar i premiumversionen.
+
+### Kan en manager ändra allt?
+
+Nej. En manager måste autentisera sig varje gång panelen öppnas, hanterar bara roller och användare under sig och kan inte ändra serverns konfiguration.

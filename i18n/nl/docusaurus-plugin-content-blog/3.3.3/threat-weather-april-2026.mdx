@@ -1,0 +1,102 @@
+---
+title: 40.000 gehackte Discord-accounts geblokkeerd + nieuwe HoneyPot
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-april-2026
+date: 2026-05-01
+image: ./assets/rp-scamlens-2-month-recap.webp
+description: "Overzicht van april 2026 op Discord: 1,4 miljoen scamafbeeldingen verwijderd door ScamLens en 40.000 gehackte accounts opgespoord. We lanceren ook de HoneyPot, een antispam-valkanaal dat ScamLens aanvult door scams te vangen die nog niet in de catalogus staan, en andere soorten spam (links, vermeldingen, tekstraids)."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Overzicht van april 2026 over de **355.000 Discord-servers** die RaidProtect beschermt (van 21 maart tot 1 mei 2026): **1,4 miljoen scamafbeeldingen verwijderd** door ScamLens en **40.000 gehackte Discord-accounts** opgespoord. We lanceren ook de **HoneyPot**, een nieuw **antispam-valkanaal** dat ScamLens aanvult door **scams te vangen die nog niet in de catalogus staan** en andere vormen van geautomatiseerde spam (links, vermeldingen, tekstraids).
+
+![RaidProtect: Dreigingsweer april 2026](./assets/rp-scamlens-2-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Even opfrissen: ScamLens, de anti-scam voor afbeeldingen van RaidProtect {#what-is-scamlens}
+
+ScamLens is de module van RaidProtect, de **beschermingsbot voor Discord**, die **scams in afbeeldingen tegenhoudt**. Hij analyseert elke afbeelding in realtime en verwijdert automatisch de afbeeldingen die hij als frauduleus herkent: **cryptoscams**, **nepgiveaways van beroemdheden** (MrBeast, Elon Musk, Kick, Stake…), **valse promoties van online casino's**. Je hoeft geen regels te schrijven en geen zwarte lijst bij te houden: [voeg RaidProtect gewoon toe](https://raidprotect.bot/invite), ScamLens staat standaard aan.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Resultaten van ScamLens sinds 14 februari 2026 {#stats}
+
+Gecumuleerde gegevens sinds de [vroege activering van ScamLens](/nl/blog/scamlens-early-activation) op <Timestamp value={1771023600} format="D" />, over de **355.000 Discord-servers** die RaidProtect beschermt:
+
+| **Indicator (gecumuleerd sinds 14 februari)** | **21 maart 2026** | **1 mei 2026** | **Verandering** |
+|---|---|---|---|
+| Geanalyseerde afbeeldingen (unieke) | 162.000 | **890.000** | **+450%** |
+| Gedetecteerde scamafbeeldingen (unieke) | 62.000 | **82.000** | +32% |
+| Verwijderde frauduleuze afbeeldingen | 260.000 | **1.400.000** | **+440%** |
+| Opgespoorde gehackte Discord-accounts | 15.000 | **40.000** | **+167%** |
+
+Het aantal verwijderde afbeeldingen is **meer dan vervijfvoudigd**: de [uitgebreide dekking](/nl/blog/scamlens-1-month-recap#coverage) vangt nu afbeeldingen op die om technische redenen met het CDN van Discord aan de analyse ontsnapten. De catalogus met unieke afbeeldingen groeit maar met 32%, omdat aanvallers voortdurend een paar **visuele clusters** variëren (bijsnijden, filters, bewerkingen).
+
+In deze periode dook een **variant met 2 afbeeldingen** (in plaats van 4) op; ScamLens dekt die ook, en verschillende **pieken van ~2.000 verwijderingen per minuut** zijn al onderschept. Elke afbeelding wordt verwerkt in **~400 ms**, nog voordat de meeste leden de tijd hebben gehad om haar te zien.
+
+---
+
+## 🆕 Nieuwigheden {#updates}
+
+### ⏱️ Automatische time-out van 24 uur {#scamlens-timeout}
+
+Elk account dat ScamLens betrapt, krijgt voortaan een **automatische time-out van 24 uur**. Zo heeft de rechtmatige eigenaar (bijna altijd het slachtoffer van een hack) de tijd om het account terug te krijgen en de aanvallers buiten te sluiten.
+
+### 🍯 De HoneyPot van RaidProtect {#honeypot}
+
+Een **[Discord-HoneyPot](https://docs.raidprotect.bot/features/honeypot)** (of “valkanaal”) is een kanaal waarin geen enkel rechtmatig lid mag schrijven. **Gehackte accounts** en **spambots** gooien hun lading (afbeeldingen, links, vermeldingen, pings) daarentegen in **alle kanalen** zonder onderscheid, dus ook in de val. Elk bericht dat daar binnenkomt, leidt tot een **automatische sanctie**, wat er ook in staat.
+
+**RaidProtect heeft nu zijn eigen HoneyPot.** Met [`/settings` → **HoneyPot**](https://docs.raidprotect.bot/features/honeypot) maakt de bot het kanaal aan, zet het bovenaan de server en plaatst er een vertaald waarschuwingsbericht in.
+
+#### Waarom de HoneyPot van RaidProtect en niet een andere? {#honeypot-vs-others}
+
+Onze HoneyPot is **rechtstreeks gekoppeld aan ScamLens**:
+
+- **ScamLens gaat eerst.** Als een afbeelding die in de val wordt geplaatst al bekend is, wordt ze verwijderd en gaat de HoneyPot **niet af**: hij laat ScamLens zijn werk doen.
+- **De HoneyPot verrijkt ScamLens.** Elke nieuwe afbeelding die in een valkanaal wordt gevangen, komt in onze catalogus, die de golf daarna blokkeert **op alle 355.000 beschermde servers**.
+
+#### Wat elk dekt {#scamlens-honeypot}
+
+- **ScamLens** = bekende scamafbeeldingen, verwijderd, plus time-out van 24 uur.
+- **HoneyPot** = al het andere: **linkspam, tekstraids, massale vermeldingen, bots** en **nieuwe afbeeldingen** die nog niet zijn geïdentificeerd.
+
+ScamLens staat standaard aan. **De HoneyPot inschakelen verstoort niets**, hij dicht alleen de blinde vlekken.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Waarom stuurt mijn Discord-account zelf berichten? {#compte-discord-envoie-messages-seul}
+Je account is waarschijnlijk **gehackt**. Oplichters stelen het **authenticatietoken** (via een nepsite, besmette software of een kwaadaardige extensie) en gebruiken het om scamafbeeldingen te spammen op alle servers waar je zit. Wijzig je Discord-wachtwoord, schakel **tweestapsverificatie** in en trek de actieve sessies in.
+
+#### Wat moet ik doen als een van mijn leden een cryptoscam verspreidt? {#membre-diffuse-scam-crypto}
+Verban het lid niet: het is bijna altijd een **gehackt account**, geen kwaadwillende gebruiker. Neem privé contact op, zodat het lid zijn account beveiligt. ScamLens verwijdert de afbeelding al meteen, zonder de rechtmatige eigenaar te straffen.
+
+#### Hoe herken ik een valse cryptopromotie op Discord? {#reconnaitre-fausse-promo-crypto}
+Elk **crypto-“cadeau”**, elk **online casino** met het logo van een beroemdheid en elke **wonderbaarlijke investering** is een scam. Discord organiseert nooit uitdelingen van cryptovaluta, en geen enkel serieus merk spamt op meerdere servers tegelijk.
+
+#### Wat is een HoneyPot op Discord? {#qu-est-ce-qu-un-honeypot}
+Een **HoneyPot** (of valkanaal) is een kanaal dat voor iedereen zichtbaar is, maar waarin **geen enkel rechtmatig lid mag schrijven**. Elk bericht dat daar belandt, is dus automatisch geplaatste spam: RaidProtect sanctioneert het account automatisch (ban, softban, kick, time-out, jail of mute, naar keuze).
+
+#### Hoe schakel ik de HoneyPot in op mijn Discord-server? {#activer-honeypot}
+[Voeg RaidProtect toe](https://raidprotect.bot/invite), ga naar `/settings` → **HoneyPot** en kies “**Kanaal aanmaken**”. De bot maakt het valkanaal aan, zet het bovenaan de server en plaatst een vertaald waarschuwingsbericht. Details staan in de [documentatie](https://docs.raidprotect.bot/features/honeypot).
+
+#### Beschermt RaidProtect automatisch tegen spam? {#raidprotect-spam-auto}
+Ja. [Voeg RaidProtect toe](https://raidprotect.bot/invite) met de aanbevolen machtigingen: **ScamLens staat standaard aan** en verwijdert frauduleuze afbeeldingen in ~400 ms. De **HoneyPot** schakel je met één klik in via `/settings` om de blinde vlekken te dichten (linkspam, tekstraids, nieuwe afbeeldingsformaten).
+
+---
+
+:::tip 📚 Handige bronnen
+- 🔗 [RaidProtect toevoegen aan je server](https://raidprotect.bot/invite)
+- 📘 [Documentatie over de HoneyPot](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Een suggestie insturen](https://suggestions.raidprotect.bot/)
+- 📣 [Lid worden van onze Discord-server](https://raidprotect.bot/discord)
+:::

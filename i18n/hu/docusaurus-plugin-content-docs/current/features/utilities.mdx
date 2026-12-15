@@ -1,0 +1,447 @@
+---
+title: Eszközök
+description: "Ismerd meg a RaidProtect segédparancsait, amelyek megkönnyítik a Discord-szervered mindennapi kezelését."
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+További funkciók a szervered kezelésének egyszerűsítéséhez. 🔧
+
+A fő funkciók (például a captcha, az anti-spam vagy az anti-raid) mellett a RaidProtect több másodlagos eszközt is kínál, amelyekkel a szervered kezelése még gördülékenyebb lehet.
+
+## 📋 Csatorna duplikálása {#channel-duplicate}
+
+A `/channel duplicate` parancs lehetővé teszi, hogy teljesen megduplázz egy csatornát, minden beállításával, jogosultságával és konfigurációjával együtt. Ezzel túlmegy a Discord natív funkcióján, amely nem tudja duplikálni a **kategóriákat** és bizonyos **speciális beállításokat**, például a fórumcsatornák címkéit.
+
+Használd a parancsot: ```/channel duplicate (#channel)```
+
+Cseréld ki a `(#channel)` részt a duplikálandó csatorna megemlítésére vagy [azonosítójára](../guides/id.mdx).
+
+### 🎯 Funkciók {#duplicate-features}
+
+Ez a parancs a következő elemeket duplikálja:
+
+- **A csatorna neve**
+- **Jogosultságok** (szerepkörök és felhasználók)
+- **A csatorna típusa** (szöveges, hang, fórum stb.)
+- **Speciális beállítások** a csatorna típusa szerint
+- **Pozíció** a kategórián belül (ha van)
+
+### ⚙️ RaidProtect-konfigurációk {#duplicate-config}
+
+Ha olyan csatornát duplikálsz, amelynek belső RaidProtect-konfigurációi vannak, a bot automatikusan felajánlja, hogy:
+
+- **Lecserélje** a meglévő konfigurációt, hogy az az új csatornát használja
+- **Duplikálja** a konfigurációt, hogy mindkét csatorna be legyen állítva
+
+**Példa**: ha a naplócsatornát duplikálod, a RaidProtect felajánlja, hogy frissíti a konfigurációját, így az új csatorna lesz a naplócsatorna, vagy megtartja mindkét csatornát beállítva, ahogy neked jobban tetszik.
+
+## 🗑️ Csatorna törlése és azonos újralétrehozása {#channel-clear}
+
+A `/channel clear` parancs lehetővé teszi, hogy töröld a csatornát, és azonosan újra létrehozd, megtartva a beállításait, jogosultságait és a RaidProtect-konfigurációit.
+
+Használd a parancsot: ```/channel clear (#channel)```
+
+Cseréld ki a `(#channel)` részt az újra létrehozandó csatorna megemlítésére vagy [azonosítójára](../guides/id.mdx).
+
+:::warning
+A csatorna üzenetei és webhookjai véglegesen törlődnek. A végrehajtás előtt megerősítést kérünk tőled.
+:::
+
+## 🧹 Tagok eltávolítása {#prune}
+
+A `/prune` parancs lehetővé teszi, hogy egy interaktív menün keresztül kirúgd a szervered inaktív tagjait.
+
+Használd a parancsot: ```/prune [duration]```
+
+Cseréld ki a `[duration]` részt a kívánt inaktivitási napok számára, 1 és 30 között. A bot egy interaktív menüt jelenít meg, amelyben:
+- kiválaszthatod az inaktivitás időtartamát
+- felvehetsz vagy kizárhatsz bizonyos szerepköröket
+- a megerősítés előtt láthatod az érintett tagok számát
+
+A megerősítő szöveg megmutatja, ki fog ténylegesen távozni:
+
+| Mód | Kiválasztott szerepkör nélkül | Kiválasztott szerepkörökkel |
+|---|---|---|
+| **Beleértve** | Csak a **szerepkör nélküli** inaktív tagok | Azok az inaktív tagok, akiknek **a kiválasztottakon kívül nincs más szerepkörük** |
+| **Kizárás** | Minden inaktív tag, **a szerepköreiktől függetlenül** | Azok az inaktív tagok, akiknek **egyik kiválasztott szerepkörük sincs** |
+
+:::info
+A `/prune` parancs az adminisztrátorok számára van fenntartva. Csak a 100 legalacsonyabb szerepkört kínáljuk fel; a magasabb szerepkörrel rendelkező tagok eleve ki vannak zárva. Azon a szerveren, ahol a Discord az **Adminisztrátor** jogosultságot követeli meg a tagok eltávolításához (közösségi funkció), a RaidProtectnek is rendelkeznie kell vele.
+:::
+
+![A prune parancs képernyőképe](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
+
+## 🚫 Felhasználók letiltása {#block}
+
+A `/block` parancs lehetővé teszi, hogy megakadályozd, hogy egy felhasználó a RaidProtect bizonyos funkcióit használja a szervereden (például jelentések küldése vagy a címkeszerepkör megkapása).
+
+Letiltáskor vagy feloldáskor a RaidProtect felajánlja, hogy kiválaszthasd az érintett funkciókat:
+
+| Típus | Hatás |
+|---|---|
+| **Minden interakció** | Letiltja a bottal való összes interakciót |
+| **Jelentések** | A felhasználó többé nem tud [jelentést](./reports.md) tenni |
+| **Szervercímke-szerepkör** | A felhasználó többé nem kaphatja meg a [címkeszerepkört](./tag-role.md) |
+
+### Felhasználó letiltása {#block-add}
+
+Használd a parancsot: ```/block add [@user] [reason]```
+
+### Felhasználó feloldása {#block-remove}
+
+Használd a parancsot: ```/block remove [@user] [reason]```
+
+### A letiltott felhasználók listázása {#block-list}
+
+Használd a parancsot: ```/block list```
+
+## 📢 Információs panelek {#display}
+
+Az `/display public` és a [`/display staff`](./display.mdx#staff) parancsokról a [információs panelek oldalán](./display.mdx) tudhatsz meg többet.
+
+## 📜 Szankcióim {#my-sanctions}
+
+A `/my-sanctions` parancs lehetővé teszi a tagoknak, hogy megtekintsék a szerveren rájuk kiszabott saját szankcióikat, az adminisztrátorok által beállított [adatvédelmi szint](./sanctions.mdx#sanctions-privacy) szerint.
+
+Használd a parancsot: ```/my-sanctions```
+
+:::info
+Ez a parancs az [információs paneleken](./display.mdx) található **Szankcióim megtekintése** gombbal is elérhető, ha a funkció be van kapcsolva.
+:::
+
+## 🏠 A szerver adatai {#serverinfo}
+
+A `/serverinfo` parancs megjeleníti az **aktuális szerver adatait**: név, tulajdonos, létrehozás dátuma, tagok száma, boostszint, bekapcsolt funkciók stb.
+
+Használd a parancsot: ```/serverinfo```
+
+:::info
+A `serverinfo` parancs [előtaggal is használható](../guides/prefix.md) (álneve: `ginfo`). Csak olyan szerveren működik, ahol a RaidProtect telepítve van.
+:::
+
+## 🔗 Egy meghívó adatai {#inviteinfo}
+
+Az `/inviteinfo` parancs elemez egy Discord-meghívót, mielőtt rákattintanál: hasznos egy partnerség, egy hirdetés vagy egy privát üzenetben kapott link ellenőrzéséhez.
+
+Használd a parancsot: ```/inviteinfo (invite)```
+
+Cseréld ki az `(invite)` részt a meghívó kódjára vagy linkjére (például `discord.gg/raidprotect`).
+
+Egy szerverre szóló meghívónál többek között ezt jelenítjük meg:
+
+- **A szerver**: név, jelvény és címke, azonosító, a tagok és az online tagok száma, ellenőrzési szint, szint és boostok.
+- **A meghívó**: célcsatorna (szöveges, hang- vagy színpadcsatorna), létrehozó, használatok száma, lejárati dátum, az érkezéskor kapott szerepkörök.
+- **A szerver által kiemelt témák és játékok** (a játékokra lehet kattintani).
+- **Aktivitásprofil**: csúcs- és holtidőszakok, rendszeresség.
+- Egy „**Csatlakozás a szerverhez**” gomb.
+
+Az ismerősi, privát csoportos, Activity- és élő meghívókat is felismeri. A saját szervered meghívóihoz lásd az [`/invites`](./invites.md) parancsot.
+
+:::info
+Egy szerveren a válasz ideiglenes, és a parancs alapértelmezés szerint az „**Üzenetek kezelése**” jogosultságot kéri. Ha hozzáadod a RaidProtectet a Discord-fiókodhoz, az `/inviteinfo` parancsot privát üzenetben és privát csoportokban is használhatod: a válasz ilyenkor látható a beszélgetésben. Az `inviteinfo` parancs [előtaggal is használható](../guides/prefix.md) (álneve: `ii`).
+:::
+
+## 🔐 Az adataid ezen a szerveren {#privacy}
+
+A `/privacy` parancs megmutatja, mit tárol a RaidProtect a szervereden. Minden tag számára nyitott, a válasz pedig csak neked látható.
+
+Használd a parancsot: ```/privacy```
+
+- **Mindig**: a `/settings` parancsban választott konfiguráció (addig megmarad, amíg a RaidProtect a szerveren van), valamint a szankciók (tag, moderátor, indok és dátumok) a moderációs előzmények számára.
+- **A beállításaid szerint**: az üzenetek (30 perc, Premiummal 24 óra, a memóriában, soha nem írva adatbázisba), ha az anti-spam, a jelentések vagy az [üzenetek gyorsítótárazása](#message-cache) aktív; a jelentések (szerző, indok és a jelentett üzenet másolata), ha be vannak kapcsolva.
+
+A válasz az adatvédelmi irányelveinkre irányít, amelyek részletezik a megőrzési időket, a megosztást és a jogaidat.
+
+## 🗂️ Üzenetek gyorsítótárazása {#message-cache}
+
+A gyorsítótárazás **a legutóbbi üzeneteket a memóriában** tartja, soha nem írva adatbázisba: **30 percig** az ingyenes verzióban, **24 óráig** a [Premiumban](/hu/premium). Ez táplálja a [`/snipe`](./moderation.mdx#snipe) parancsot és a `/modview` snipe részét. Nélküle ezek a parancsok nem találnak törölt üzenetet.
+
+1. Add ki a [`/settings` parancsot](../setup.md#settings).
+2. Nyisd meg az „**Eszközök**” lapot.
+3. Kattints a „**Bekapcsolás**” gombra az „**Üzenetek gyorsítótárazása**” mellett.
+
+<Settings start="home:utilities" />
+
+:::info
+A gyorsítótárazás **alapértelmezés szerint ki van kapcsolva**. Automatikusan be van kapcsolva, és nem kapcsolható ki, ha az [anti-spam](./anti-spam.mdx) vagy a [jelentések](./reports.md) aktívak: ezeknek a funkcióknak olvasniuk kell az üzeneteket. A gomb ilyenkor szürkén jelenik meg.
+:::
+
+## 💬 Visszajelzés küldése {#feedback}
+
+A `/feedback` parancs lehetővé teszi, hogy **véleményt, javaslatot vagy hibajelentést küldj** közvetlenül a Discordból, anélkül hogy csatlakoznod kellene a támogatói szerverhez. Egy szerveren alapértelmezés szerint az „**Üzenetek kezelése**” jogosultságot kéri; privát üzenetben is működik a RaidProtecttel.
+
+Használd a parancsot: ```/feedback```
+
+Válaszd ki a visszajelzés típusát, majd töltsd ki a megnyíló ablakot:
+
+- **Javaslat**: átirányítunk a javaslatok oldalára.
+- **Hiba jelentése**: válaszd ki a kategóriát (anti-spam, anti-raid, captcha, szankciók, Authentication Manager, konfiguráció, parancsok, naplók, egyéb); a jelentésed eljut a csapatunkhoz.
+- **Általános visszajelzés**: értékeld az élményedet 1-től 5-ig.
+- **Dicséret**.
+
+## 🎮 RaidProtect-kezdőlap {#activity-home}
+
+A RaidProtect „**Launch**” gombja megnyitja a **RaidProtect-kezdőlapot** a Discord Activityben. Működik a szervereden, privát üzenetben a bottal, és a Discord-fiókodhoz hozzáadott RaidProtectből is. A csatornába semmi sem kerül ki.
+
+- **Demók**: a védelmeink működés közben egy miniatűr Discord-csatornában (anti-spam, anti-raid, captcha és a [HoneyPot](./honeypot.md) csapdacsatornája).
+- **Minijátékok**: Firewall, ahol a szervered ikonját védelmezed robothullámokkal szemben, Snek, Ban Hammer és Quick sort.
+- **Ranglisták**: minden játékhoz a szervered és az összes szerver tíz legjobb játékosa, a te helyezéseddel együtt.
+
+## 👤 Felhasználói adatok {#userinfo}
+
+A `/userinfo` parancs lehetővé teszi, hogy részletes információkat kapj egy felhasználóról.
+
+Használd a parancsot: ```/userinfo [user]```
+
+Cseréld ki a `[user]` részt a kívánt megemlítésre vagy azonosítóra.
+
+:::info
+A `userinfo` parancs [előtaggal is használható](../guides/prefix.md) (álneve: `ui`). Ha hozzáadod a RaidProtectet a Discord-fiókodhoz, privát üzenetben és privát csoportokban is használhatod.
+:::
+
+### 📋 Megjelenített adatok {#displayed-userinfo}
+
+- A Discord-fiók **létrehozásának dátuma**
+- A felhasználó **profilképe**
+- **Profilbanner**
+- **Profiljelvények**
+  - A Nitro-, Booster-, Küldetés- és Régi név jelvények nem jelennek meg.
+
+
+### 🎭 A szerver tagjának adatai {#displayed-memberinfo}
+
+Ha a célpont a szerver tagja, a további adatok között szerepel:
+
+- **A szerverre érkezés dátuma**
+- **Becenév a szerveren**
+- A **szerepkörök száma** és az **első 6 szerepkör listája**
+- **Jogosultsági kategória** (csak a moderátorok számára látható):
+<SeparatedBox>
+<Tabs>
+  <TabItem value="animator" label="Animátor" default>
+
+    Az **Animátor** kategória akkor jelenik meg, ha a tag rendelkezik a következő jogosultságok **legalább egyikével**:
+
+    - `MANAGE_EXPRESSIONS`
+    - `CREATE_GUILD_EXPRESSIONS`
+    - `MANAGE_EVENTS`
+
+  </TabItem>
+  <TabItem value="moderator" label="Moderátor">
+
+    A **Moderátor** kategória akkor jelenik meg, ha a tag rendelkezik a következő jogosultságok **legalább egyikével**:
+
+    - `KICK_MEMBERS`
+    - `BAN_MEMBERS`
+    - `MODERATE_MEMBERS`
+    - `MANAGE_MESSAGES`
+    - `MUTE_MEMBERS`
+    - `DEAFEN_MEMBERS`
+    - `MOVE_MEMBERS`
+    - `MANAGE_THREADS`
+
+  </TabItem>
+  <TabItem value="manager" label="Menedzser">
+
+    A **Menedzser** kategória akkor jelenik meg, ha a tag rendelkezik a következő jogosultságok **legalább egyikével**:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+    - `VIEW_AUDIT_LOG`
+    - `MANAGE_WEBHOOKS`
+    - `MANAGE_SERVER_EXPRESSIONS`
+
+  </TabItem>
+  <TabItem value="supervisor" label="Felügyelő">
+
+    A **Felügyelő** kategória akkor jelenik meg, ha a tag rendelkezik a következő **három jogosultsággal egyszerre**, az `ADMINISTRATOR` nélkül:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+
+  </TabItem>
+  <TabItem value="admin" label="Adminisztrátor">
+
+    Az **Adminisztrátor** kategória akkor jelenik meg, ha a tag rendelkezik a következő jogosultsággal:
+
+    - `ADMINISTRATOR`
+
+  </TabItem>
+  <TabItem value="owner" label="Tulajdonos">
+
+    **Feltétel**: a tag a **szerver tulajdonosa**.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+- **Tagjelölők (flagek)** (csak a moderátorok számára láthatók):
+
+| **Flagek**                               | **Emojik**                                                                                                             | **Jelentések**                                                    |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `DID_REJOIN`                             | <Icon src="/img/icons/MemberDidRejoin.svg" alt="icon MemberDidRejoin" title=":MemberDidRejoin:"/>                      | A felhasználó elhagyta, majd újra csatlakozott a szerverhez. |
+| `IS_GUEST`                               | <Icon src="/img/icons/MemberIsGuest.svg" alt="icon MemberIsGuest" title=":MemberIsGuest:"/>                            | Vendégtag (ideiglenes meghívó vagy vendéghozzáférés). |
+| `COMPLETED_ONBOARDING`                   | <Icon src="/img/icons/OnboardingCompleted.svg" alt="icon OnboardingCompleted" title=":OnboardingCompleted:"/>          | Befejezte a szerver üdvözlési folyamatát (Üdvözlés). |
+| `STARTED_ONBOARDING`                     | <Icon src="/img/icons/OnboardingStarted.svg" alt="icon OnboardingStarted" title=":OnboardingStarted:"/>                | Elkezdte az üdvözlési folyamatot. |
+| `COMPLETED_SERVER_GUIDE`                 | <Icon src="/img/icons/ServerGuideCompleted.svg" alt="icon ServerGuideCompleted" title=":ServerGuideCompleted:"/>       | Befejezte a szerverútmutatót, ha be van kapcsolva. |
+| `STARTED_SERVER_GUIDE`                   | <Icon src="/img/icons/ServerGuideStarted.svg" alt="icon ServerGuideStarted" title=":ServerGuideStarted:"/>             | Elkezdte a szerverútmutatót. |
+| `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Az automoderáció karanténba helyezte a felhasználónév miatt. |
+| `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Az automoderáció karanténba helyezte a címke vagy a becenév miatt. |
+| `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | A felhasználó megkerülheti a szerver ellenőrzését. |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | A fiók spammerként megjelölve, vagy szokatlan aktivitást észleltünk. |
+
+## 🎨 Egy szerepkör adatai {#roleinfo}
+
+A `/roleinfo` parancs megjeleníti egy szerverszerepkör adatlapját, beleértve azokat a veszélyes jogosultságokat is, amelyeket a csatornák felülbírálásaiban kap, és amelyeket a Discord szerepkörlistája soha nem mutat.
+
+Használd a parancsot: ```/roleinfo [role]```
+
+A válasz ideiglenes: csak te látod. Bárki kiadhatja a parancsot, de az adatlap egy része a moderátoroknak van fenntartva (a tulajdonos, vagy az **Adminisztrátor**, egy kezelési vagy egy moderációs jogosultsággal rendelkező tag).
+
+**Mindenkinek:**
+
+- **Név**, említés és azonosító, **ikon** vagy emoji
+- **Létrehozás dátuma** és **tagok száma** (soha nem a tagok listája)
+- **Szín** vagy színátmenet
+- **Pozíció** a szerepkörlistában, „a RaidProtect felett” vagy „a RaidProtect alatt” jelzéssel
+- **Eredet**: egy bot, egy integráció, a boostok, egy előfizetés szerepköre, vagy kapcsolt szerepkör
+- **Külön megjelenítve** és **Említhető**, csak ha igaz
+- **Veszélyes jogosultságok**: a számuk, és a csatornák száma, ahol a szerepkörnek felülbírálása van
+
+**A moderátoroknak ezen felül:**
+
+- **Riasztások** az adatlap tetején: egy **hibás beállítás** (a szerepkört a RaidProtect egyik modulja használja, de a sajátja fölött van, ezért a RaidProtect nem tudja sem megadni, sem elvenni), egy **a RaidProtect fölötti** szerepkör (a RaidProtect nem tud szankcionálni egy tagot, aki viseli), egy **mindenki által említhető** szerepkör.
+- A **veszélyes jogosultságok** és az **egyéb jogosultságok** részletei.
+- A **csatornák felülbírálásai**: az első 3, elöl azok, amelyek veszélyes jogosultságot adnak, majd egy „**Mind a(z) N felülbírálás megtekintése**” gomb, amely elküldi a teljes listát.
+- **A RaidProtect használja**: azok a beállítások, amelyek használják a szerepkört (captcha, automatikus szerepkörök, botszerepkörök, jail, némítás, Szervercímke szerepkör, Szolgálatban szerepkör, a jelentések megbízható szerepköre, figyelmen kívül hagyott szerepkörök...), mindegyikhez linkkel, legfeljebb 10 sor.
+
+:::info
+A `roleinfo` parancs [előtaggal is használható](../guides/prefix.md) (álneve: `ri`), csak szerveren. A szerepkörhöz kapcsolódó [naplókon](./logs.md#families) van egy „**Szerepkör**” gomb, amely megnyitja ezt az adatlapot.
+:::
+
+## 📺 Egy csatorna adatai {#channel-info}
+
+A `/channel info` parancs megjeleníti egy csatorna adatlapját: ki láthatja, az egyes szerepkörök felülbírálásait és a RaidProtect azon moduljait, amelyek használják.
+
+Használd a parancsot: ```/channel info [#channel]```
+
+Csatorna megadása nélkül az adatlap azé a csatornáé, ahol a parancsot kiadod. A válasz ideiglenes. A többi `/channel` parancshoz hasonlóan alapértelmezés szerint a **Csatornák kezelése** jogosultságot kéri, és tagonként percenként 5 adatlapra van korlátozva.
+
+Az adatlap megjeleníti:
+
+- **A csatorna azonossága**: típus (szöveges, hang, hírek, fórum, média, színpad, kategória vagy szál), kategória vagy szülőcsatorna, létrehozás dátuma, téma, lassított mód, valamint a típustól függően a tagkorlát, a bitráta, a régió, a címkék, az üzenetek száma vagy egy szál archiválása. A kikapcsolt beállítás nem jelenik meg.
+- **Archivált**, **Zárolt**, **Korhatáros** és **Szinkronban a kategóriával**, csak ha igaz.
+- **A hozzáférés**: minden tag számára látható vagy privát, majd a szerepkörök felülbírálásai (a veszélyes jogosultságok félkövéren), az első 3 és egy „**Mind a(z) N felülbírálás megtekintése**” gomb a többihez. A tagok felülbírálásait csak megszámoljuk.
+- **A riasztások**: egy **hibás beállítás**, ha a RaidProtect használja a csatornát, de nem látja, vagy nem tud írni bele, és egy riasztás, ha az **@everyone** veszélyes jogosultsággal rendelkezik a csatornában.
+- **A RaidProtect használja**: azok a beállítások, amelyek használják a csatornát (captcha, naplók, üdvözlés, jelentések, HoneyPot, DISCON...), valamint egy folyamatban lévő [`/lock`](./channel-lock.md#lock) vagy [`/slowmode`](./moderation.mdx#slowmode).
+
+:::info
+Egy csatorna, amelyet nem látsz, egy másik szerver csatornája és egy törölt csatorna ugyanazt a választ kapja: a RaidProtect nem árulja el, hogy egy privát csatorna létezik. A privát szálak a moderátoroknak vannak fenntartva. A csatornához vagy szálhoz kapcsolódó [naplókon](./logs.md#families) van egy „**Csatorna**” gomb, amely megnyitja ezt az adatlapot.
+:::
+
+## 😀 A szerver emojijai {#emojis}
+
+Az `/emojis` parancs megjeleníti egy emoji adatlapját, és beállítja, mely szerepkörök használhatják. A Discord alapértelmezett jogosultságát követi, a **Kifejezések kezelése** jogosultságot, amelyet a szerver Integrációiban módosíthatsz. A válaszok ideiglenesek.
+
+### Egy emoji adatlapja {#emojis-info}
+
+Használd a parancsot: ```/emojis info (emoji)```
+
+Cseréld ki az `(emoji)` részt a szerver egy emojijára (gépelés közben felkínáljuk), a nevére, az azonosítójára, vagy illessz be közvetlenül egy emojit. Az adatlap megjeleníti:
+
+- **Az emojit** nagyban, a létrehozásának dátumát és **hogy ki adta hozzá** (ennek kiderítéséhez a RaidProtectnek szüksége van a **Kifejezések kezelése** jogosultságra).
+- **Animált** és **Integráció kezeli**, csak ha igaz.
+- **Ezeknek a szerepköröknek fenntartva**: azok a szerepkörök, amelyek használhatják, legfeljebb 10 jelenik meg.
+- **A szerver helyei**: a használt fix és animált emojik, hánybólról, és a szabad helyek, a boostszinttől függően.
+- Egy riasztás, ha az emoji **nem elérhető**, mert a szerver elvesztette azt a boostszintet, amely a helyét adta.
+- A „**Kép megnyitása**” és a „**Hozzáférések kezelése**” gombok, ez utóbbi az `/emojis roles` parancsot nyitja meg.
+
+Egy másik szerverről beillesztett emoji lerövidített adatlapot kap, a Discord alapértelmezett emojija pedig a saját adatlapját.
+
+### Egy emoji szerepkörei {#emojis-roles}
+
+Használd a parancsot: ```/emojis roles (emoji)```
+
+A Discord lehetővé teszi, hogy egy egyéni emojit bizonyos szerepköröknek tarts fenn, de ehhez nincs felület. Az `/emojis roles` paranccsal:
+
+1. A „**Ki használhatja**” részben válaszd a „**Csak ezek a szerepkörök**” vagy a „**Mindenki, kivéve ezek a szerepkörök**” lehetőséget.
+2. Válaszd ki a szerepköröket.
+3. Kattints a „**Mentés**” gombra, amely a kijelölés módosításától kezdve aktív.
+
+A „**Mindenki, kivéve ezek a szerepkörök**” esetén a RaidProtect hozzáférést ad a szerver összes többi szerepkörének: az a tag, aki más szerepkört is visel, megtartja a hozzáférést, a szerepkör nélküli tag pedig elveszíti. Szerepkör kiválasztása nélkül mindenki használhatja az emojit.
+
+:::info
+Neked kell a **Kifejezések kezelése** jogosultság, és a RaidProtectnek is. Az integráció által kezelt emojikat (például a Twitchét) nem lehet fenntartani: a Discord ezt nem engedi. Az emojihoz kapcsolódó [naplókon](./logs.md#families) van egy „**Emoji**” gomb, amely megnyitja az adatlapját.
+:::
+
+## ⚖️ Discord-szankciók {#discord-sanctions}
+
+A `/discord-sanctions` parancs lehetővé teszi, hogy megtekintsd a **Discord által egy felhasználóval szemben kiszabott szankciókat**, az [európai szabályozásnak](https://transparency.dsa.ec.europa.eu/) megfelelően.
+
+Használd a parancsot: ```/discord-sanctions [@user]```
+
+Cseréld ki a `[@user]` részt a kívánt megemlítésre vagy azonosítóra. A parancs egy profilra jobb kattintással is elérhető, az **`Alkalmazások`**, majd a **`Discord szankciók`** menüponton keresztül. Felhasználó megadása nélkül a Discord globális biztonsági statisztikáit jeleníti meg az elmúlt 7 napra (a „**Kategóriák**”, a „**Felismerés**” és az „**Érvényesítés**” lapon).
+
+### 📋 Megjelenített adatok {#displayed-sanctions}
+
+- **A szankció típusa**:
+
+| **Szankciók**                            | **Emojik**                                                                                                             | **Jelentések**                                                    |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | A felhasználó által közzétett tartalmat töröltük. |
+| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | A felhasználói fiókot korlátozták. |
+| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | A felhasználói fiókot felfüggesztették. |
+| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | A felhasználói fiókot törölték. |
+
+- **Kiadás dátuma**
+- **A tartalom típusa**
+- **A szankció flagjei**:
+
+| **Flagek**                               | **Emojik**                                                                                                             | **Jelentések**                                                    |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | A szankciót jogellenes tartalom miatt alkalmazták. |
+| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | A szankciót automatikus felismerés alapján alkalmazták. |
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="Talált jelentések" default>
+
+![A Discord-szankciók képernyőképe](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="Nem található jelentés">
+
+![A nem talált Discord-szankciók képernyőképe](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+A parancs a 2024. augusztus 22. és 2025. augusztus 14. között kiadott jelentések megtekintését teszi lehetővé. Ezeket az információkat közvetlenül a Discord szolgáltatja, és a RaidProtect **nem módosíthatja** őket.
+:::
+
+## Gyakori kérdések {#faq}
+
+### Miért nem talál a `/snipe` egyetlen üzenetet sem?
+
+A `/snipe` a 30 percig ([Premiummal](/hu/premium) 24 óráig) a memóriában tartott üzeneteket olvassa. Kapcsold be az [üzenetek gyorsítótárazását](#message-cache) a `/settings` Eszközök lapján, vagy kapcsold be az anti-spamet vagy a jelentéseket, amelyek automatikusan bekapcsolják.
+
+### Hogyan ellenőrizhetek egy Discord-meghívót, mielőtt csatlakozom egy szerverhez?
+
+Használd az `/inviteinfo` parancsot a meghívó kódjával vagy linkjével: megjelenítjük a szervert, a létrehozóját, az aktivitását és az érkezéskor kapott szerepköröket.
+
+### Mit tárol a RaidProtect a szerveremről?
+
+A `/privacy` parancs részletezi: a konfigurációt és a szankciókat tartósan, a beállításaid szerint pedig a memóriában lévő üzeneteket (30 perc, Premiummal 24 óra) és a jelentéseket.
+
+### Ki használhatja a `/prune` parancsot?
+
+Alapértelmezés szerint csak az adminisztrátorok. Egy előnézet kirúgás előtt megmutatja az érintett tagok számát.

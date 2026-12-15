@@ -1,0 +1,78 @@
+---
+title: Peran Tag
+description: "Peran Tag dari RaidProtect otomatis memberi peran kepada anggota yang memasang tag server Discord kamu, dan menghargai keterlibatan mereka."
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+import TagRoleConceptMockup from '@site/src/components/DiscordMessage/mockups/tag-role-concept';
+
+<TagRoleConceptMockup />
+
+Peran Tag otomatis memberi peran kepada anggota yang menambahkan [tag servermu](https://support.discord.com/hc/id/articles/31444248479639) ke profil Discord mereka. Dengan memberi peran kepada anggota ini, kamu menghargai keterlibatan mereka dan mendorong mereka untuk aktif mewakili servermu. Ini cara yang sederhana tapi efektif untuk memperkuat identitas bersama, sekaligus menghargai duta paling setia di komunitasmu.
+
+## ❓ Cara kerja Peran Tag {#working}
+
+Cara kerjanya sederhana. Begitu seorang anggota menambahkan tag server ke profil Discord-nya, RaidProtect otomatis memberinya peran tertentu.
+Jika anggota menghapus tag, perannya ikut dicabut.
+
+Kami mendeteksi perubahan itu pada pembaruan profil anggota berikutnya (nama panggilan, avatar, banner, peran, tag...).
+
+:::info
+Jika Tag belum diaktifkan atau servermu belum memiliki fiturnya, Peran Tag tidak akan berpengaruh.
+:::
+
+## 🎖️ Pengaturan Peran Tag {#config}
+
+Pengaturannya cukup dengan beberapa klik:
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab “**Utilitas**”.
+3. Klik “**Atur**” di samping “**Peran Tag**”.
+4. Pilih peran yang sudah ada lewat pemilih, atau klik “**Buatkan satu untuk saya**”: kami membuat peran `Tag` tanpa izin apa pun.
+5. Kamu bisa menonaktifkan Peran Tag kapan saja dengan mengklik tombol “**Setel ulang**”.
+
+Setiap perubahan pengaturan Peran Tag dicatat di log servermu.
+
+<Settings start="tagrole" />
+
+:::tip
+Anggotamu akan mendapat peran itu saat profil mereka berikutnya berubah (Nama panggilan, Avatar, Banner, Peran, Tag...).
+:::
+
+### Perintah /tagrole {#command}
+
+Gunakan perintah: ```/tagrole```
+
+Perintah ini langsung membuka layar pengaturan Peran Tag, tanpa melewati `/settings`. Perintah ini khusus untuk anggota yang memiliki izin “**Kelola Peran**”.
+
+### Peran yang ditolak {#refused-roles}
+
+Peran Tag diberikan otomatis kepada anggota mana pun: karena itu kami menolak peran yang bisa menimbulkan masalah.
+
+- **Peran yang sudah dipakai RaidProtect**: peran jail, peran mute, peran verifikasi captcha, atau peran otomatis.
+- **Peran terkelola** oleh sebuah aplikasi atau oleh boost server: Discord melarang pemberiannya secara manual. Buat peran biasa sebagai gantinya.
+- **Peran yang berada di atas peran RaidProtect**: seret peran RaidProtect ke atasnya di **Pengaturan Server > Peran**.
+- **Peran yang berada di atas peran tertinggimu** (kecuali untuk pemilik server).
+- **Peran dengan izin sensitif**: Administrator, Ban, Kick, Kelola Server, kanal, pesan, peran, webhook, ekspresi, acara, atau utas.
+
+### Kotak peringatan {#warnings}
+
+Layar pengaturan memperingatkanmu saat Peran Tag tidak bisa berfungsi:
+
+- **Izin kurang**: RaidProtect membutuhkan izin “**Kelola Peran**”. Peringatan ⚠️ juga muncul di samping “**Peran Tag**” di tab Utilitas pada `/settings`.
+- **Tag server belum aktif**: servermu belum mengaktifkan fitur [Tag Server](https://support.discord.com/hc/id/articles/31444248479639), jadi Peran Tag belum berpengaruh untuk saat ini.
+
+Setelah diperbaiki, klik “**Segarkan**” untuk memeriksa ulang.
+
+## Pertanyaan umum {#faq}
+
+### Kenapa anggota yang memakai tag belum mendapat perannya?
+
+Kami mendeteksi tag pada pembaruan profil anggota berikutnya. Selama dia tidak mengubah apa pun (nama panggilan, avatar, peran, tag...), peran belum diberikan. Tim dukungan bisa menjalankan sinkronisasi penuh jika perlu.
+
+### Kenapa peranku ditolak?
+
+Peran Tag tidak boleh berupa peran yang sudah dipakai RaidProtect, peran yang dikelola aplikasi, peran yang berada di atas RaidProtect atau di atas dirimu, ataupun peran dengan izin sensitif. Di bawah pesan error, tombol “**Cabut izin ini**” mencabut izin tersebut dari peran untukmu: kamu butuh izin **Kelola Peran** dan peran yang lebih tinggi daripada peran itu, dan kamu tidak bisa mencabut izin yang tidak kamu miliki sendiri. RaidProtect juga harus bisa mengubah peran tersebut.
+
+### Siapa yang bisa mengatur Peran Tag?
+
+Administrator lewat `/settings`, dan anggota yang memiliki izin “Kelola Peran” dengan perintah `/tagrole`.

@@ -1,0 +1,147 @@
+import type {AdventLocale} from '../days';
+
+const locale: AdventLocale = {
+  ui: {
+    launcher: 'Adventskalender',
+    day: 'Dag {n}',
+    newBadge: 'Nieuw vakje',
+    title: 'De RaidProtect-adventskalender',
+    subtitle: 'Elke dag iets nieuws, van 1 tot 24 december.',
+    close: 'Sluiten',
+    pick: 'Open het vakje van vandaag, of ga terug naar een vakje dat je al hebt geopend.',
+    locked: 'Beschikbaar op {n} december',
+    soon: 'Dit vakje kan nog niet worden geopend. Kom vanavond of morgen terug.',
+    christmas: 'Vrolijk kerstfeest! Bedankt dat je de hele maand met ons hebt meegekeken.',
+    christmasLocked: 'Op 25 december wacht je een verrassing.',
+    changelog: 'Bekijk de hele changelog',
+    notify: 'Melding ontvangen',
+    embedTitle: 'Open de vakjes van de kalender',
+    embedText: 'Bekijk elke nieuwigheid dag na dag en open die van vandaag.',
+    embedCta: 'De kalender openen',
+  },
+  days: {
+    1: {
+      emoji: '1455545113597050890',
+      title: 'Uitzonderingen voor het filter Andere servers',
+      items: [
+        'Het filter [Andere servers](/docs/features/automod#servers) negeert nu ook **rollen** en **leden**, naast kanalen.',
+        'Alles stel je in op het nieuwe scherm [Uitzonderingen](/docs/features/automod#servers-ignored).',
+        'Het instellingenscherm van de [sancties](/docs/features/sanctions#config) wordt compacter.',
+      ],
+    },
+    2: {
+      emoji: '1558103542391250964',
+      title: 'De captcha wordt interactief',
+      items: [
+        'De captcha met code maakt op alle servers plaats voor de [interactieve captcha](/blog/3.7.0-interactive-captcha).',
+        'Als de Activity niet opent, [verifieert het lid zich in de browser](/docs/features/captcha#fallback).',
+        'Jij kiest bij wie de Activity [om toestemming vraagt](/docs/features/captcha#consent).',
+        'Kicks via de [tijd tot kick](/docs/features/captcha#timeout) blijven gelden, ook als de bot opnieuw opstart.',
+      ],
+    },
+    3: {
+      emoji: '1457744777822077136',
+      title: 'Je serverlijsten, nu groter',
+      items: [
+        'De [serverlijsten](/docs/features/automod#servers-lists) krijgen hun eigen scherm en gaan met **Premium** van 25 naar 50 plaatsen.',
+        'Nieuwe [schakelaars](/docs/features/automod#servers-switches): geverifieerde servers, grote servers, 18+-servers en kleine servers.',
+        'Elke [ScamLens](/docs/features/scam-images#list-sanction)-lijst heeft zijn eigen sanctie (**Premium**).',
+        'Een knop **Captcha testen** bovenaan het scherm Captcha.',
+      ],
+    },
+    4: {
+      emoji: '1398382630688391198',
+      title: 'Een gloednieuw welkomstbericht',
+      items: [
+        'Een venster [Uiterlijk](/docs/features/onboarding#welcome-look): embed of nieuwe opmaak, en de achtergrond van de welkomstkaart.',
+        '[Meerdere welkomstteksten](/docs/features/onboarding#welcome-text), bij elke nieuwe aankomst willekeurig gekozen.',
+        'De acties van de Servergids worden [knoppen met één klik](/docs/features/onboarding#welcome-buttons).',
+      ],
+    },
+    5: {
+      emoji: '1398382544038269019',
+      title: 'Een captcha zonder de Activity',
+      items: [
+        'Een [captcha in Discord](/docs/features/captcha#keypad): het lid typt de code van een afbeelding op een door elkaar gehusseld toetsenbord.',
+        'Een nieuwe opdracht in de [Activity](/docs/features/captcha#activity): de punten in de juiste volgorde verbinden.',
+        'Het captchabericht wordt vanzelf opnieuw geplaatst als het is verwijderd.',
+      ],
+    },
+    6: {
+      emoji: '1398382673491398756',
+      title: 'Alles weten over een rol, een kanaal of een emoji',
+      items: [
+        '[`/roleinfo`](/docs/features/utilities#roleinfo) toont alles over een rol, gevaarlijke machtigingen inbegrepen.',
+        '[`/channel info`](/docs/features/utilities#channel-info) laat zien wie een kanaal ziet en meldt riskante machtigingen van @everyone.',
+        '[`/emojis info`](/docs/features/utilities#emojis-info) en [`/emojis roles`](/docs/features/utilities#emojis-roles) geven details over een emoji en zijn rollen.',
+      ],
+    },
+    7: {
+      emoji: '1484572091054428374',
+      title: 'Je uitnodigingen onder controle',
+      items: [
+        '[`/invites`](/docs/features/invites) laat zien hoe ver je zit ten opzichte van de limiet van 1.000 uitnodigingen van Discord.',
+        'De meest gebruikte uitnodigingen, hun makers en een [grafiek](/docs/features/invites#chart) over 15 dagen.',
+        '[Geavanceerde uitnodigingen](/docs/features/invites#create): duur, aantal keer te gebruiken, rollen bij binnenkomst, lijst met personen.',
+      ],
+    },
+    8: {
+      emoji: '1412742710095511562',
+      title: 'Opruimen na een sanctie',
+      items: [
+        'De optie `delete-invites` [verwijdert de uitnodigingen van het gesanctioneerde lid](/docs/features/sanctions#delete-invites), automatisch met **Premium**.',
+        'De [automatische limiet voor uitnodigingen](/docs/features/invites#auto-limit) (**Premium**) maakt ruimte vrij vóór het maximum.',
+        'Een scherm [Hiërarchie](/docs/setup#hierarchy) toont de rollen die RaidProtect niet kan beheren.',
+        'De [antispam](/docs/features/anti-spam#config) wordt een menu, met een item per soort spam.',
+      ],
+    },
+    9: {
+      emoji: '1398382679694770237',
+      title: 'Moderatie als team',
+      items: [
+        'De antwoorden van `/sanctions` en `/modview` kun je met de knop **Openbaar maken** [in het kanaal delen](/docs/features/sanctions#public).',
+        '[`/sanctions clear`](/docs/features/sanctions#clear) maakt het dossier van een lid leeg, of dat van de hele server voor de eigenaar.',
+        'Een [slotje 🔒 voor de bijnaam](/docs/features/sanctions#jail-nickname) van leden in jail.',
+      ],
+    },
+    10: {
+      emoji: '1528407100105949284',
+      title: 'Sancties in cijfers',
+      items: [
+        '[`/sanctions stats`](/docs/features/sanctions#stats): de sancties van de server over 7 dagen tot 12 maanden, in een grafiek.',
+        'De knop **Omzetten naar jail** [heft een ban op](/docs/features/sanctions#ban-to-jail) en zet het lid in jail zodra het terugkomt.',
+        '`/sanctions search` vindt een sanctie via de reden, en [`/sanctions clear`](/docs/features/sanctions#clear) accepteert filters.',
+      ],
+    },
+    11: {
+      emoji: '1398382544038269019',
+      title: 'Terug naar de captcha',
+      items: [
+        '[`/reverify`](/docs/features/captcha#reverify): stuur een lid terug naar de captcha, het krijgt zijn rollen terug zodra het is geverifieerd.',
+        '**Premium**: de [herinnering voor niet-geverifieerden](/docs/features/captcha#reminder) meldt het aan wie de captcha niet heeft opgelost.',
+        'Het [welkomstbericht](/docs/features/onboarding#welcome-mention) wordt verwijderd als het lid snel weer vertrekt.',
+      ],
+    },
+    12: {
+      emoji: '1398382626099695627',
+      title: 'Logging Update',
+      items: [
+        'De nieuwe [serverlogs](/docs/features/logs) komen op alle servers: vijf families, elk in een eigen kanaal.',
+        'Elke log zegt [wie heeft gehandeld](/docs/features/logs#families) en toont de situatie voor en na een wijziging.',
+        '**Premium**: spraaklogs, het formaat Compact en 24 uur aan [berichten in het geheugen](/docs/features/logs#cache).',
+      ],
+    },
+    13: {
+      emoji: '1516713500519694366',
+      title: 'ScamLens reageert sneller',
+      items: [
+        'Een herkende oplichtingsafbeelding wordt meteen [verwijderd en gesanctioneerd](/docs/features/scam-images#sanction).',
+        'Een afbeelding die lijkt op een bekende oplichting, zonder zekerheid, wordt zonder sanctie verwijderd en in de logs gekopieerd.',
+        'Een oplichting die meer dan 15 minuten na het verzenden wordt herkend, vermeldt wie hem heeft geplaatst, waar en waarom er niets is toegepast, met de knoppen **Sanctioneren** en **Negeren**.',
+        'De [logs](/docs/features/logs) van hetzelfde kanaal worden in één bericht gebundeld.',
+      ],
+    },
+  },
+};
+
+export default locale;

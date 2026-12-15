@@ -1,0 +1,128 @@
+---
+title: 'Jak chronić serwer Discorda przed spamem oszukańczych obrazów: kara już za pierwszy obraz'
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-june-2026
+date: 2026-07-01
+image: ./assets/rp-scamlens-4-month-recap.webp
+description: "Podsumowanie czerwca 2026 na Discordzie: ScamLens usunął 4 mln oszukańczych obrazów i wykrył 160 000 przejętych kont. Nowość: ScamLens karze konto już po pierwszym wykrytym obrazie, zamiast najpierw sprzątać całą falę, by odciąć przejęte konto, zanim zdąży wysłać kolejne."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+import Head from '@docusaurus/Head';
+
+Podsumowanie czerwca 2026 na **375 000 serwerów Discorda** chronionych przez RaidProtect (od 1 czerwca do 1 lipca 2026): ScamLens **usunął 4 mln oszukańczych obrazów** i wykrył **160 000 przejętych kont Discorda**. Te oszustwa **podszywają się pod celebrytów** takich jak MrBeast, Elon Musk czy Andrew Tate, którzy oczywiście nie mają nic wspólnego z tymi wiadomościami. Nowość miesiąca: ScamLens **karze teraz już po pierwszym wykrytym obrazie**, zamiast sprzątać całą falę przed nałożeniem kary, by odciąć przejęte konto, zanim zdąży wysłać kolejne.
+
+![RaidProtect: Pogoda zagrożeń, czerwiec 2026](./assets/rp-scamlens-4-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Przypomnienie: ScamLens, anty-scam obrazów w RaidProtect {#what-is-scamlens}
+
+Dla serwerów, które dopiero poznają RaidProtect: ScamLens to moduł zajmujący się **oszukańczymi obrazami**. Gdy tylko ktoś wyśle obraz, porównuje go ze swoim katalogiem i automatycznie usuwa te, które są oszukańcze: **oszustwa kryptowalutowe**, **fałszywe giveawaye celebrytów** (MrBeast, Elon Musk, Andrew Tate, Kick, Stake…), **fałszywe promocje kasyn online**. Nie musisz niczego ustawiać ani utrzymywać: ScamLens działa **domyślnie**, gdy tylko [dodasz RaidProtect](https://raidprotect.bot/invite).
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.4.0/assets/scam-1.png').default} alt="Andrew Tate Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-2.png').default} alt="Andrew Tate Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-3.png').default} alt="Andrew Tate Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-4.png').default} alt="Andrew Tate Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Bilans ScamLens od 14 lutego 2026 {#stats}
+
+Dane skumulowane od [wcześniejszego włączenia ScamLens](/pl/blog/scamlens-early-activation) dnia <Timestamp value={1771023600} format="D" />:
+
+| **Wskaźnik (skumulowany od 14 lutego)** | **1 czerwca 2026** | **1 lipca 2026** | **Zmiana** |
+|---|---|---|---|
+| Przeanalizowane obrazy (unikalne) | 1 800 000 | **3 000 000** | **+67%** |
+| Wykryte obrazy scamu (unikalne) | 141 000 | **275 000** | **+95%** |
+| Usunięte oszukańcze obrazy | 2 300 000 | **4 000 000** | **+74%** |
+| Wykryte przejęte konta Discorda | 80 000 | **160 000** | **+100%** |
+
+Liczba **wykrytych przejętych kont znów się podwoiła** w ciągu miesiąca (80 000 → 160 000), a liczba usuniętych obrazów sięga już **4 mln**. Katalog unikalnych obrazów rośnie szybko (+95%): **nowe klastry wizualne** wciąż pojawiają się masowo. Klaster wizualny to ten sam oszukańczy obraz **wraz ze wszystkimi jego mikrowariantami** (kadrowanie, filtry, retusz); gdy liczba unikalnych obrazów rośnie aż tak bardzo, oznacza to, że ruszają **nowe grafiki**, a nie tylko odmiany dawnych (zobacz [kombinację „3 obrazy”](/pl/blog/threat-weather-may-2026#updates) z maja).
+
+---
+
+## 🆕 Nowość: kara już za pierwszy obraz {#updates}
+
+Dotąd, gdy przejęte konto zalewało serwer falą obrazów, ScamLens **najpierw usuwał wszystkie wiadomości**, a dopiero potem karał. Podczas tego sprzątania konto mogło działać jeszcze przez kilka sekund, a te fale **zawierały czasem wzmianki ról**, które zasypywały serwer powiadomieniami.
+
+Teraz, gdy tylko wykryty zostanie **pierwszy oszukańczy obraz**, RaidProtect **od razu usuwa go i nakłada karę** (do skonfigurowania), a potem sprząta resztę. Przejęte konto zostaje odcięte natychmiast, bez czasu na wysłanie kolejnych obrazów i spingowanie serwera.
+
+---
+
+## ❓ FAQ {#faq}
+
+<Head>
+  <script type="application/ld+json">
+    {JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Czym jest ScamLens na Discordzie?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'ScamLens to moduł anty-scam obrazów w RaidProtect, bocie ochronnym dla Discorda. Analizuje w czasie rzeczywistym każdy wysłany obraz i automatycznie usuwa te, które uzna za oszukańcze (oszustwa kryptowalutowe, fałszywe giveawaye celebrytów, fałszywe promocje kasyn online), bez żadnej konfiguracji.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Czy ScamLens najpierw usuwa obrazy, czy karze konto?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Od czerwca 2026 ScamLens karze konto już po pierwszym wykrytym oszukańczym obrazie (kara do skonfigurowania), a potem sprząta resztę fali. Wcześniej najpierw usuwał wszystkie wiadomości, a dopiero potem karał, co pozwalało przejętemu kontu wysłać jeszcze kilka obrazów.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Dlaczego moje konto Discorda samo wysyła oszukańcze wiadomości?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Twoje konto zostało najprawdopodobniej przejęte. Oszuści kradną Twój token uwierzytelniający (fałszywa strona, zainfekowany program, złośliwe rozszerzenie), a potem używają go do spamowania oszukańczymi obrazami na wszystkich serwerach, na których jesteś, bez Twojej wiedzy.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Co zrobić, gdy członek mojego serwera Discorda rozsyła krypto-scam?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Nie banuj go: to prawie zawsze przejęte konto, a nie złośliwy użytkownik. Skontaktuj się z nim prywatnie, aby zabezpieczył konto. ScamLens już usuwa obraz na bieżąco, nie karząc prawowitego właściciela.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Jak rozpoznać fałszywy giveaway lub fałszywą promocję krypto na Discordzie?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Każdy „prezent” w kryptowalutach, kasyno online z logo celebryty (MrBeast, Elon Musk, Andrew Tate, Kick, Stake) czy „gwarantowana” inwestycja to oszustwo. Te osoby nie stoją za tymi wiadomościami: oszuści po prostu podszywają się pod ich wizerunek i rozpoznawalność. Discord nigdy nie rozdaje kryptowalut, a żadna poważna marka nie spamuje wielu serwerów naraz.',
+          },
+        },
+      ],
+    })}
+  </script>
+</Head>
+
+#### Czym jest ScamLens na Discordzie? {#quest-ce-que-scamlens}
+ScamLens to **moduł anty-scam obrazów** w RaidProtect, **bocie ochronnym dla Discorda**. Analizuje w czasie rzeczywistym każdy wysłany obraz i **automatycznie usuwa** te, które uzna za oszukańcze (oszustwa kryptowalutowe, fałszywe giveawaye celebrytów, fałszywe promocje kasyn online), **bez żadnej konfiguracji**.
+
+#### Czy ScamLens najpierw usuwa obrazy, czy karze konto? {#suppression-ou-sanction}
+Od czerwca 2026 ScamLens **karze konto już po pierwszym** wykrytym oszukańczym obrazie (kara do skonfigurowania), *a potem* sprząta resztę fali. Wcześniej najpierw usuwał wszystkie wiadomości, a dopiero potem karał, co pozwalało przejętemu kontu wysłać jeszcze kilka obrazów.
+
+#### Dlaczego moje konto Discorda samo wysyła oszukańcze wiadomości? {#compte-discord-envoie-messages-seul}
+Twoje konto zostało najprawdopodobniej **przejęte**. Oszuści kradną Twój **token uwierzytelniający** (fałszywa strona, zainfekowany program, złośliwe rozszerzenie), a potem używają go do spamowania oszukańczymi obrazami na **wszystkich serwerach, na których jesteś**, bez Twojej wiedzy.
+
+#### Co zrobić, gdy członek mojego serwera Discorda rozsyła krypto-scam? {#membre-diffuse-scam-crypto}
+**Nie banuj go**: to prawie zawsze **przejęte konto**, a nie złośliwy użytkownik. Skontaktuj się z nim prywatnie, aby zabezpieczył konto. ScamLens już usuwa obraz na bieżąco, nie karząc prawowitego właściciela.
+
+#### Jak rozpoznać fałszywy giveaway lub fałszywą promocję krypto na Discordzie? {#reconnaitre-fausse-promo-crypto}
+Każdy **„prezent” w kryptowalutach**, **kasyno online** z logo celebryty (MrBeast, Elon Musk, Andrew Tate, Kick, Stake) czy **„gwarantowana” inwestycja** to oszustwo. **Te osoby nie stoją za tymi wiadomościami**: oszuści po prostu podszywają się pod ich wizerunek i rozpoznawalność. Discord nigdy nie rozdaje kryptowalut, a żadna poważna marka nie spamuje wielu serwerów naraz.
+
+---
+
+:::tip 📚 Przydatne zasoby
+- 🔗 [Dodaj RaidProtect na swój serwer](https://raidprotect.bot/invite)
+- 📘 [Dokumentacja HoneyPot](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Wyślij sugestię](https://suggestions.raidprotect.bot/)
+- 📣 [Dołącz do naszego serwera Discord](https://raidprotect.bot/discord)
+:::

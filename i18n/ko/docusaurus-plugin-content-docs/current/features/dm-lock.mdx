@@ -1,0 +1,107 @@
+---
+title: DM 차단
+description: "RaidProtect의 DM 차단은 Discord 서버에서 오는 다이렉트 메시지를 지속적으로 막아, 스팸과 사기로부터 지켜 주는 방패예요."
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
+
+<DmLockMockup />
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+RaidProtect의 **DM 차단** 기능은 서버에서 보내는 다이렉트 메시지(DM)를 영구적으로 막아 줘요. Discord 기본 보안 작업인 “DM 일시 중지”는 24시간만 차단할 수 있는데, 그 한계를 넘어설 수 있어요.
+
+## 🚦 사용 사례와 권장 사항 {#recommendations}
+
+- **스팸이나 괴롭힘에 노출된 서버:** DM을 통한 악용 위험이 큰 공개 커뮤니티나 사람이 많은 커뮤니티에 특히 권장해요.
+- **일시적인 이벤트나 민감한 시기:** 출시, 중요한 공지, 사람이 몰리는 시기(예: 대회, 프로모션)에 DM 차단을 켜면 [피싱](/ko/learn/token-grabber)이나 사기 시도를 막을 수 있어요.
+- **어린 연령층이 많은 커뮤니티:** 미성년자가 많은 서버에서는 DM을 제한하면 안전을 높이고 부적절한 행동을 막을 수 있어요.
+- **지속적인 보호:** 자동으로 이루어지므로, 수동 갱신을 깜빡해서 생기는 무방비 시간이 없어요.
+
+## ❓ DM 차단의 작동 방식 {#working}
+
+RaidProtect는 DM 차단이 만료되기 전에 자동으로 갱신해서, 무방비 상태가 되는 기간이 없어요.
+
+:::info
+다음 상대와는 계속 메시지를 주고받을 수 있어요.
+- 친구
+- 봇
+- 운영진
+:::
+:::warning
+DM 차단이 제대로 작동하려면 Discord의 커뮤니티 기능이 꼭 필요해요. [가이드를 따라 서버에서 커뮤니티가 활성화되어 있는지 확인하세요.](../guides/community.md)
+:::
+
+## 🚩 DM 차단 설정 {#config}
+
+1. [`/settings` 명령어](../setup.md#settings)를 실행하세요.
+2. “**보호**” 탭을 여세요.
+3. “**DM 차단**” 옆의 “**수정**”을 클릭하세요.
+4. 열린 창에서 “**서버 DM 닫기**”를 체크하거나 체크 해제한 뒤 확인하세요.
+
+<SettingsModal name="dmlock" />
+
+### /dmlock 명령어 {#dmlock}
+
+다음 명령어도 사용할 수 있어요: ```/dmlock```
+
+“**DM 차단 설정**” 화면이 열리고, 보호를 켜거나 끄는 스위치가 나타나요. 필수 조건(커뮤니티 모드 또는 “**서버 관리하기**” 권한)이 빠져 있으면 안내 상자가 알려 주고, 해결한 뒤 “**새로고침**” 버튼으로 다시 확인할 수 있어요. 이 명령어는 “**서버 관리하기**” 권한이 있는 멤버만 사용할 수 있어요.
+
+<Settings start="dmlockCommand" />
+
+## ℹ️ /dmlock-info 명령어 {#info}
+
+`/dmlock-info` 명령어는 서버의 **DM 차단**이 현재 어떤 상태인지 멤버에게 알려 줘요. 제한이 **켜져** 있는지 **꺼져** 있는지 분명하게 보여 주고, 왜 필요한지 쉽게 설명해 줘요.
+
+**목적:**
+- DM이 제한되는 이유(스팸, 사기, 피싱 대응)를 설명해요.
+- 신규 멤버의 혼란과 반복되는 질문을 줄여요.
+- DM을 계속 주고받을 수 있는 조건(친구, 운영진, 봇, 이전에 대화한 상대)을 알려 줘요.
+
+**표시 예시**
+<SeparatedBox>
+<Tabs>
+  <TabItem value="enable" label="켜짐" default>
+
+![dmlock-info 명령어(켜짐) 스크린샷](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-enable.webp)
+
+  </TabItem>
+  <TabItem value="disable" label="꺼짐">
+
+![dmlock-info 명령어(꺼짐) 스크린샷](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-disable.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+### ⚙️ 활용 팁
+
+- 활동적인 멤버가 신규 멤버의 질문에 답할 수 있도록 `/dmlock-info`를 쓰게 안내하세요.
+- 주기적으로 표시하거나 환영 채널에 고정하세요.
+- 규칙이나 공지와 함께 써서 서버의 스팸 방지 방침을 알리세요.
+
+## 자주 묻는 질문 {#faq}
+
+### DM 차단은 어디서 켜나요?
+
+`/settings`의 보호 탭에서 “DM 차단” 옆의 “수정”을 클릭하고 “서버 DM 닫기”를 체크하세요. `/dmlock` 명령어로도 전용 화면을 열 수 있어요.
+
+### DM 차단을 켤 수 없는 이유가 뭔가요?
+
+필수 조건이 빠져 있어요. 서버에서 Discord의 커뮤니티 모드가 켜져 있어야 하고, RaidProtect에 “서버 관리하기” 권한이 있어야 해요.
+
+### DM은 얼마나 오래 닫혀 있나요?
+
+보호가 켜져 있는 동안 계속이에요. Discord의 보안 작업은 24시간으로 제한되지만, DM 차단을 끌 때까지 저희가 자동으로 계속 갱신해요.
+
+### 멤버끼리 계속 DM을 보낼 수 있나요?
+
+네, 친구이거나 이미 대화한 적이 있다면 가능해요. 봇과 운영진도 언제나 DM을 보낼 수 있어요.
+
+### DISCON이 DM 차단을 켜나요?
+
+네, [DISCON](./discon.md) 3단계부터 켜요. 단계가 내려갈 때는 DISCON이 켠 경우에만 꺼요.

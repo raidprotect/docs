@@ -1,0 +1,147 @@
+import type {AdventLocale} from '../days';
+
+const locale: AdventLocale = {
+  ui: {
+    launcher: 'Calendarul Adventului',
+    day: 'Ziua {n}',
+    newBadge: 'Căsuță nouă',
+    title: 'Calendarul Adventului RaidProtect',
+    subtitle: 'O noutate pe zi, de la 1 la 24 decembrie.',
+    close: 'Închide',
+    pick: 'Deschide căsuța zilei sau revino la o căsuță deja deschisă.',
+    locked: 'Disponibilă pe {n} decembrie',
+    soon: 'Această căsuță nu poate fi deschisă încă. Revino diseară sau mâine.',
+    christmas: 'Crăciun fericit! Mulțumim că ne-ai urmărit toată luna.',
+    christmasLocked: 'O surpriză te așteaptă pe 25 decembrie.',
+    changelog: 'Vezi tot changelogul',
+    notify: 'Primește notificări',
+    embedTitle: 'Deschide căsuțele calendarului',
+    embedText: 'Regăsește fiecare noutate zi de zi și deschide-o pe cea de azi.',
+    embedCta: 'Deschide calendarul',
+  },
+  days: {
+    1: {
+      emoji: '1455545113597050890',
+      title: 'Excepții pentru filtrul Alte servere',
+      items: [
+        'Filtrul [Alte servere](/docs/features/automod#servers) ignoră acum **roluri** și **membri**, pe lângă canale.',
+        'Totul se setează pe noul ecran [Excepții](/docs/features/automod#servers-ignored).',
+        'Ecranul de setare a [sancțiunilor](/docs/features/sanctions#config) devine mai compact.',
+      ],
+    },
+    2: {
+      emoji: '1558103542391250964',
+      title: 'Captcha devine interactiv',
+      items: [
+        'Captcha prin cod face loc [captcha-ului interactiv](/blog/3.7.0-interactive-captcha) pe toate serverele.',
+        'Dacă Activity nu se deschide, membrul [se verifică în browser](/docs/features/captcha#fallback).',
+        'Alegi cui îi [cere Activity acordul](/docs/features/captcha#consent).',
+        'Excluderile din [termenul până la excludere](/docs/features/captcha#timeout) se aplică chiar și când botul repornește.',
+      ],
+    },
+    3: {
+      emoji: '1457744777822077136',
+      title: 'Listele tale de servere, mai mari',
+      items: [
+        '[Listele de servere](/docs/features/automod#servers-lists) au ecranul lor și trec de la 25 la 50 de locuri cu **Premium**.',
+        'Noi [comutatoare](/docs/features/automod#servers-switches): servere verificate, servere mari, servere 18+ și servere mici.',
+        'Fiecare listă [ScamLens](/docs/features/scam-images#list-sanction) are propria sancțiune (**Premium**).',
+        'Un buton **Testează captcha** în partea de sus a ecranului Captcha.',
+      ],
+    },
+    4: {
+      emoji: '1398382630688391198',
+      title: 'Un mesaj de bun venit complet nou',
+      items: [
+        'O fereastră [Aspect](/docs/features/onboarding#welcome-look): embed sau aranjare nouă, plus fundalul cardului de bun venit.',
+        '[Mai multe texte de bun venit](/docs/features/onboarding#welcome-text), alese la întâmplare la fiecare sosire.',
+        'Acțiunile din Ghidul serverului devin [butoane cu un singur clic](/docs/features/onboarding#welcome-buttons).',
+      ],
+    },
+    5: {
+      emoji: '1398382544038269019',
+      title: 'Un captcha fără Activity',
+      items: [
+        'Un [captcha în Discord](/docs/features/captcha#keypad): membrul tastează codul dintr-o imagine pe o tastatură amestecată.',
+        'O probă nouă în [Activity](/docs/features/captcha#activity): unește punctele în ordine.',
+        'Mesajul captcha se repostează singur dacă a fost șters.',
+      ],
+    },
+    6: {
+      emoji: '1398382673491398756',
+      title: 'Află tot despre un rol, un canal sau un emoji',
+      items: [
+        '[`/roleinfo`](/docs/features/utilities#roleinfo) arată tot despre un rol, inclusiv permisiunile periculoase.',
+        '[`/channel info`](/docs/features/utilities#channel-info) spune cine vede un canal și semnalează permisiunile riscante ale lui @everyone.',
+        '[`/emojis info`](/docs/features/utilities#emojis-info) și [`/emojis roles`](/docs/features/utilities#emojis-roles) detaliază un emoji și rolurile lui.',
+      ],
+    },
+    7: {
+      emoji: '1484572091054428374',
+      title: 'Invitațiile tale sub control',
+      items: [
+        '[`/invites`](/docs/features/invites) arată unde te afli față de limita Discord de 1.000 de invitații.',
+        'Cele mai folosite invitații, creatorii lor și un [grafic](/docs/features/invites#chart) pe 15 zile.',
+        '[Invitații avansate](/docs/features/invites#create): durată, utilizări, roluri la sosire, listă de persoane.',
+      ],
+    },
+    8: {
+      emoji: '1412742710095511562',
+      title: 'Curățenia după o sancțiune',
+      items: [
+        'Opțiunea `delete-invites` [șterge invitațiile membrului sancționat](/docs/features/sanctions#delete-invites), automat cu **Premium**.',
+        '[Limita automată a invitațiilor](/docs/features/invites#auto-limit) (**Premium**) face loc înainte de plafon.',
+        'Un ecran [Ierarhie](/docs/setup#hierarchy) listează rolurile pe care RaidProtect nu le poate gestiona.',
+        '[Anti-spam](/docs/features/anti-spam#config) devine un meniu, cu câte o intrare pentru fiecare tip de spam.',
+      ],
+    },
+    9: {
+      emoji: '1398382679694770237',
+      title: 'Moderarea în echipă',
+      items: [
+        'Răspunsurile `/sanctions` și `/modview` se [partajează în canal](/docs/features/sanctions#public) cu butonul **Fă public**.',
+        '[`/sanctions clear`](/docs/features/sanctions#clear) golește cazierul unui membru sau pe al întregului server, pentru proprietar.',
+        'Un [lacăt 🔒 în fața poreclei](/docs/features/sanctions#jail-nickname) membrilor aflați în jail.',
+      ],
+    },
+    10: {
+      emoji: '1528407100105949284',
+      title: 'Sancțiuni în cifre',
+      items: [
+        '[`/sanctions stats`](/docs/features/sanctions#stats): sancțiunile serverului pe 7 zile până la 12 luni, în grafic.',
+        'Butonul **Transformă în jail** [ridică un ban](/docs/features/sanctions#ban-to-jail) și pune membrul în jail la întoarcere.',
+        '`/sanctions search` regăsește o sancțiune după motiv, iar [`/sanctions clear`](/docs/features/sanctions#clear) acceptă filtre.',
+      ],
+    },
+    11: {
+      emoji: '1398382544038269019',
+      title: 'Înapoi la captcha',
+      items: [
+        '[`/reverify`](/docs/features/captcha#reverify): trimite un membru înapoi la captcha, iar el își recapătă rolurile după verificare.',
+        '**Premium**: [reamintirea pentru neverificați](/docs/features/captcha#reminder) îi notifică pe cei care nu au rezolvat captcha.',
+        '[Mesajul de bun venit](/docs/features/onboarding#welcome-mention) se șterge dacă membrul pleacă repede.',
+      ],
+    },
+    12: {
+      emoji: '1398382626099695627',
+      title: 'Logging Update',
+      items: [
+        'Noile [loguri ale serverului](/docs/features/logs) ajung pe toate serverele: cinci familii, fiecare în canalul ei.',
+        'Fiecare log spune [cine a acționat](/docs/features/logs#families) și arată starea dinainte și de după a unei modificări.',
+        '**Premium**: loguri vocale, format Compact și 24 de ore de [mesaje păstrate în memorie](/docs/features/logs#cache).',
+      ],
+    },
+    13: {
+      emoji: '1516713500519694366',
+      title: 'ScamLens, mai reactiv',
+      items: [
+        'O imagine de înșelătorie recunoscută este [ștearsă și sancționată](/docs/features/scam-images#sanction) pe loc.',
+        'O imagine care seamănă cu o înșelătorie cunoscută, fără certitudine, este ștearsă fără sancțiune și copiată în loguri.',
+        'O înșelătorie recunoscută la mai mult de 15 minute după trimitere spune cine a postat-o, unde și de ce nu s-a aplicat nimic, cu butoanele **Sancționează** și **Ignoră**.',
+        '[Logurile](/docs/features/logs) aceluiași canal sunt grupate într-un singur mesaj.',
+      ],
+    },
+  },
+};
+
+export default locale;

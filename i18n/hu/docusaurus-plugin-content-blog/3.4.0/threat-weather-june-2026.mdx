@@ -1,0 +1,128 @@
+---
+title: 'A Discord-szervered védelme az átverős képek spamjától: szankció már az első képnél'
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-june-2026
+date: 2026-07-01
+image: ./assets/rp-scamlens-4-month-recap.webp
+description: "A 2026. júniusi összegzés a Discordról: a ScamLens 4 millió átverős képet törölt, és 160 000 feltört fiókot azonosított. Újdonság: a ScamLens már az első felismert képnél szankcionálja a fiókot, ahelyett, hogy a szankció előtt az egész hullámot kitakarítaná, így elvágja a feltört fiók hozzáférését, mielőtt az újabbakat tehetne ki."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+import Head from '@docusaurus/Head';
+
+A 2026. júniusi összegzés a RaidProtect által védett **375 000 Discord-szerverről** (2026. június 1. és július 1. között): a ScamLens **4 millió átverős képet törölt**, és **160 000 feltört Discord-fiókot** azonosított. Ezek az átverések **hírességek arcával élnek vissza**, például MrBeastével, Elon Muskéval vagy Andrew Tate-ével, akiknek természetesen semmi közük ezekhez az üzenetekhez. A hónap újdonsága: a ScamLens **mostantól már az első felismert képnél szankcionál**, ahelyett, hogy a szankció előtt az egész hullámot kitakarítaná, így elvágja a feltört fiók hozzáférését, mielőtt az újabb képeket tehetne ki.
+
+![RaidProtect: Fenyegetések időjárása, 2026. június](./assets/rp-scamlens-4-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Emlékeztető: a ScamLens, a RaidProtect képalapú átvéréselleni modulja {#what-is-scamlens}
+
+Azoknak a szervereknek, amelyek most ismerik meg a RaidProtectet: a ScamLens az a modul, amely az **átverős képekkel** foglalkozik. Amint egy képet kitesznek, összeveti a katalógusával, és automatikusan törli a csalárdakat: **kriptós átveréseket**, **hírességekkel hirdetett hamis nyereményjátékokat** (MrBeast, Elon Musk, Andrew Tate, Kick, Stake…), **hamis online kaszinóreklámokat**. Neked semmit sem kell beállítanod vagy karbantartanod: a ScamLens **alapból** működik, amint [hozzáadod a RaidProtectet](https://raidprotect.bot/invite).
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.4.0/assets/scam-1.png').default} alt="Andrew Tate Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-2.png').default} alt="Andrew Tate Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-3.png').default} alt="Andrew Tate Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-4.png').default} alt="Andrew Tate Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 A ScamLens mérlege 2026. február 14. óta {#stats}
+
+Összesített adatok a [ScamLens korai bekapcsolása](/hu/blog/scamlens-early-activation) óta (<Timestamp value={1771023600} format="D" />):
+
+| **Mutató (február 14. óta összesítve)** | **2026. június 1.** | **2026. július 1.** | **Változás** |
+|---|---|---|---|
+| Elemzett képek (egyedi) | 1 800 000 | **3 000 000** | **+67%** |
+| Felismert átverős képek (egyedi) | 141 000 | **275 000** | **+95%** |
+| Törölt csalárd képek | 2 300 000 | **4 000 000** | **+74%** |
+| Azonosított feltört Discord-fiókok | 80 000 | **160 000** | **+100%** |
+
+Az **azonosított feltört fiókok száma ismét megduplázódott** egy hónap alatt (80 000 → 160 000), a törölt képek mennyisége pedig már eléri a **4 milliót**. Az egyedi képek katalógusa erősen nő (+95%): **új vizuális klaszterek** továbbra is tömegesen jelennek meg. Egy vizuális klaszter ugyanaz az átverős kép **az összes mikrovariánsával** (vágás, szűrők, retusálás). Ha az egyedi képek száma ennyit nő, akkor valóban **új vizuálokat** indítanak, nem csak a régiek változatait (lásd a májusi [„3 képes” kombót](/hu/blog/threat-weather-may-2026#updates)).
+
+---
+
+## 🆕 Újdonság: szankció már az első képnél {#updates}
+
+Eddig, amikor egy feltört fiók rázúdította a hullámát, a ScamLens **először az összes üzenetet törölte**, és csak utána szankcionált. A takarítás alatt a fiók még néhány másodpercig folytathatta, és ezek a hullámok **olykor szerepkör-megemlítéseket is tartalmaztak**, amelyek értesítésekkel árasztották el a szervert.
+
+Mostantól a **legelső felismert átverős képnél** a RaidProtect **azonnal töröl és szankcionál** (a szankció beállítható), majd kitakarítja a többit. A feltört fiókot azonnal elvágja, így nincs ideje újabb képeket kitenni, vagy megpingelni a szervert.
+
+---
+
+## ❓ GYIK {#faq}
+
+<Head>
+  <script type="application/ld+json">
+    {JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Mi az a ScamLens a Discordon?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'A ScamLens a RaidProtect, a Discord védelmi botja képalapú átvéréselleni modulja. Valós időben elemez minden kitett képet, és automatikusan törli azokat, amelyeket csalásnak azonosít (kriptós átverések, hírességekkel hirdetett hamis nyereményjátékok, hamis online kaszinóreklámok), bármilyen beállítás nélkül.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'A ScamLens előbb törli a képeket, vagy előbb szankcionálja a fiókot?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '2026 júniusa óta a ScamLens már az első felismert átverős képnél szankcionálja a fiókot (a szankció beállítható), majd kitakarítja a hullám többi részét. Korábban először az összes üzenetet törölte, és csak utána szankcionált, így a feltört fiók még néhány képet kitehetett.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Miért küld magától átverős üzeneteket a Discord-fiókom?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'A fiókodat nagy valószínűséggel feltörték. A csalók ellopják a hitelesítési tokenedet (hamis oldal, fertőzött szoftver, rosszindulatú bővítmény), majd azzal átverős képeket spamelnek minden szerverre, ahol tag vagy, anélkül, hogy tudnál róla.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Mit tegyek, ha a Discord-szervermen egy tag kriptós átverést terjeszt?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Ne tiltsd ki: szinte mindig egy feltört fiókról van szó, nem rosszindulatú felhasználóról. Írj neki privátban, hogy biztosítsa a fiókját. A ScamLens a képet menet közben már törli, a jogos tulajdonost pedig nem bünteti.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Hogyan ismerhető fel egy hamis nyereményjáték vagy hamis kriptós akció a Discordon?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Minden kriptós „ajándék”, hírességek logójával (MrBeast, Elon Musk, Andrew Tate, Kick, Stake) díszített online kaszinó vagy „garantált” befektetés átverés. Ezek a személyek nincsenek ezeknek az üzeneteknek a hátterében: a csalók egyszerűen visszaélnek az arcukkal és az ismertségükkel. A Discord soha nem szervez kriptovaluta-osztogatást, és egyetlen komoly márka sem spamel több szerveren.',
+          },
+        },
+      ],
+    })}
+  </script>
+</Head>
+
+#### Mi az a ScamLens a Discordon? {#quest-ce-que-scamlens}
+A ScamLens a RaidProtect, a **Discord védelmi botja** **képalapú átvéréselleni modulja**. Valós időben elemez minden kitett képet, és **automatikusan törli** azokat, amelyeket csalásnak azonosít (kriptós átverések, hírességekkel hirdetett hamis nyereményjátékok, hamis online kaszinóreklámok), **bármilyen beállítás nélkül**.
+
+#### A ScamLens előbb törli a képeket, vagy előbb szankcionálja a fiókot? {#suppression-ou-sanction}
+2026 júniusa óta a ScamLens **már az első felismert** átverős **képnél szankcionálja a fiókot** (a szankció beállítható), *majd* kitakarítja a hullám többi részét. Korábban először az összes üzenetet törölte, és csak utána szankcionált, így a feltört fiók még néhány képet kitehetett.
+
+#### Miért küld magától átverős üzeneteket a Discord-fiókom? {#compte-discord-envoie-messages-seul}
+A fiókodat nagy valószínűséggel **feltörték**. A csalók ellopják a **hitelesítési tokenedet** (hamis oldal, fertőzött szoftver, rosszindulatú bővítmény), majd azzal átverős képeket spamelnek **minden szerverre, ahol tag vagy**, anélkül, hogy tudnál róla.
+
+#### Mit tegyek, ha a Discord-szervermen egy tag kriptós átverést terjeszt? {#membre-diffuse-scam-crypto}
+**Ne tiltsd ki**: szinte mindig egy **feltört fiókról** van szó, nem rosszindulatú felhasználóról. Írj neki privátban, hogy biztosítsa a fiókját. A ScamLens a képet menet közben már törli, a jogos tulajdonost pedig nem bünteti.
+
+#### Hogyan ismerhető fel egy hamis nyereményjáték vagy hamis kriptós akció a Discordon? {#reconnaitre-fausse-promo-crypto}
+Minden kriptós **„ajándék”**, hírességek logójával (MrBeast, Elon Musk, Andrew Tate, Kick, Stake) díszített **online kaszinó** vagy **„garantált” befektetés** átverés. **Ezek a személyek nincsenek ezeknek az üzeneteknek a hátterében**: a csalók egyszerűen visszaélnek az arcukkal és az ismertségükkel. A Discord soha nem szervez kriptovaluta-osztogatást, és egyetlen komoly márka sem spamel több szerveren.
+
+---
+
+:::tip 📚 Hasznos források
+- 🔗 [RaidProtect hozzáadása a szerveredhez](https://raidprotect.bot/invite)
+- 📘 [HoneyPot-dokumentáció](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Javaslat beküldése](https://suggestions.raidprotect.bot/)
+- 📣 [Csatlakozás a Discord-szerverünkhöz](https://raidprotect.bot/discord)
+:::

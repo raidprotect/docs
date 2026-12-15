@@ -1,0 +1,99 @@
+---
+title: Folosirea ID-urilor
+description: "Află cum să obții un ID Discord (utilizator, canal, mesaj) cu ajutorul modului dezvoltator, pentru a-l folosi în comenzile RaidProtect."
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+ID-urile Discord sunt numere unice care permit identificarea precisă a fiecărui utilizator, canal, server sau mesaj de pe Discord. Ele sunt un mijloc sigur și permanent de a identifica elementele de pe platformă.
+
+:::note Utilitatea pentru moderare
+Folosirea ID-urilor Discord este deosebit de utilă pentru acțiunile de moderare, pentru că permite:
+- **Sancționarea unui utilizator absent**: să dai ban cuiva care a părăsit serverul
+- **Evitarea greșelilor**: să identifici exact persoana potrivită chiar și când poreclele se aseamănă
+- **Păstrarea unei urme**: ID-urile nu se schimbă niciodată, spre deosebire de porecle
+- **Rezolvarea conflictelor**: identificare clară în caz de caractere speciale
+:::
+
+## Activarea modului dezvoltator
+
+Trebuie să activezi modul dezvoltator pentru a folosi ID-urile Discord.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="Pe Discord Desktop/Web" default>
+
+    1. **Deschide setările utilizatorului**
+    - Apasă pictograma de roată dințată ⚙️ din stânga jos a interfeței
+
+    2. **Mergi la setările avansate**
+    - În bara laterală, deschide fila **Avansat**
+
+    3. **Activează modul dezvoltator**
+    - Activează opțiunea **„Mod dezvoltator”** apăsând comutatorul
+    - Comutatorul trebuie să devină albastru odată activat
+
+  </TabItem>
+  <TabItem value="mobile" label="Pe Discord Mobile">
+
+    1. **Deschide setările utilizatorului**
+    - Atinge avatarul tău din dreapta jos
+    - Atinge pictograma de roată dințată ⚙️ din dreapta sus a interfeței
+
+    2. **Mergi la setările avansate**
+    - Derulează și atinge **„Avansat”**
+
+    3. **Activează modul dezvoltator**
+    - Activează opțiunea **„Mod dezvoltator”**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Copiază un ID
+
+Odată ce modul dezvoltator este activat, poți copia ID-ul oricărui element:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="ID de utilizator" default>
+
+    - **Clic dreapta** pe avatar sau pe numele de utilizator
+    - Selectează **„Copiază ID-ul utilizatorului”**
+
+  </TabItem>
+  <TabItem value="channel" label="ID de canal">
+
+    - **Clic dreapta** pe numele canalului în lista de canale
+    - Selectează **„Copiază ID-ul canalului”**
+
+  </TabItem>
+  <TabItem value="server" label="ID de server">
+
+    - **Clic dreapta** pe numele serverului din stânga sus
+    - Selectează **„Copiază ID-ul serverului”**
+
+  </TabItem>
+  <TabItem value="message" label="ID de mesaj">
+
+    - **Clic dreapta** pe un mesaj
+    - Selectează **„Copiază ID-ul mesajului”**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Folosirea cu RaidProtect
+
+ID-urile pot fi folosite în comenzile RaidProtect în locul mențiunilor:
+
+- [`/ban user:123456789012345678 reason:Încălcarea regulilor serverului`](../features/moderation#ban)
+- [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::info
+Poți da ban unui utilizator pe baza ID-ului său Discord, chiar dacă nu este conectat sau nu se află pe serverul tău.
+:::

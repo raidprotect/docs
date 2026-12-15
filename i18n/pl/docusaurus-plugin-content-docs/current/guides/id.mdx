@@ -1,0 +1,99 @@
+---
+title: Korzystanie z identyfikatorów
+description: "Dowiedz się, jak pobrać identyfikator Discord (użytkownika, kanału, wiadomości) za pomocą trybu dewelopera, aby użyć go w komendach RaidProtect."
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Identyfikatory Discord to unikalne numery, które pozwalają dokładnie wskazać każdego użytkownika, kanał, serwer lub wiadomość na Discordzie. To niezawodny i stały sposób identyfikowania elementów na platformie.
+
+:::note Zastosowanie w moderacji
+Używanie identyfikatorów Discord jest szczególnie przydatne przy działaniach moderacyjnych, ponieważ pozwala:
+- **Ukarać nieobecnego użytkownika**: zbanować kogoś, kto opuścił serwer
+- **Unikać pomyłek**: dokładnie wskazać właściwą osobę nawet przy podobnych pseudonimach
+- **Zachować ślad**: identyfikatory nigdy się nie zmieniają, w przeciwieństwie do pseudonimów
+- **Rozwiązywać konflikty**: jasno zidentyfikować osobę w przypadku znaków specjalnych
+:::
+
+## Włączanie trybu dewelopera
+
+Aby korzystać z identyfikatorów Discord, trzeba włączyć tryb dewelopera.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="Na Discord Desktop/Web" default>
+
+    1. **Otwórz ustawienia użytkownika**
+    - Kliknij ikonę zębatki ⚙️ w lewym dolnym rogu interfejsu
+
+    2. **Przejdź do ustawień zaawansowanych**
+    - Na pasku bocznym wejdź do zakładki **Zaawansowane**
+
+    3. **Włącz tryb dewelopera**
+    - Włącz opcję **„Tryb dewelopera”**, klikając przełącznik
+    - Po włączeniu przełącznik powinien zmienić kolor na niebieski
+
+  </TabItem>
+  <TabItem value="mobile" label="Na Discord Mobile">
+
+    1. **Otwórz ustawienia użytkownika**
+    - Stuknij swój awatar w prawym dolnym rogu
+    - Stuknij ikonę zębatki ⚙️ w prawym górnym rogu interfejsu
+
+    2. **Przejdź do ustawień zaawansowanych**
+    - Przewiń w dół i stuknij **„Zaawansowane”**
+
+    3. **Włącz tryb dewelopera**
+    - Włącz opcję **„Tryb dewelopera”**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Kopiowanie identyfikatora
+
+Gdy tryb dewelopera jest włączony, możesz skopiować identyfikator dowolnego elementu:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="Identyfikator użytkownika" default>
+
+    - **Kliknij prawym przyciskiem myszy** awatar lub nazwę użytkownika
+    - Wybierz **„Kopiuj identyfikator użytkownika”**
+
+  </TabItem>
+  <TabItem value="channel" label="Identyfikator kanału">
+
+    - **Kliknij prawym przyciskiem myszy** nazwę kanału na liście kanałów
+    - Wybierz **„Kopiuj identyfikator kanału”**
+
+  </TabItem>
+  <TabItem value="server" label="Identyfikator serwera">
+
+    - **Kliknij prawym przyciskiem myszy** nazwę serwera w lewym górnym rogu
+    - Wybierz **„Kopiuj identyfikator serwera”**
+
+  </TabItem>
+  <TabItem value="message" label="Identyfikator wiadomości">
+
+    - **Kliknij prawym przyciskiem myszy** wiadomość
+    - Wybierz **„Kopiuj identyfikator wiadomości”**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Użycie z RaidProtect
+
+Identyfikatorów można używać w komendach RaidProtect zamiast wzmianek:
+
+- [`/ban user:123456789012345678 reason:Złamanie regulaminu serwera`](../features/moderation#ban)
+- [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::info
+Możesz zbanować użytkownika na podstawie jego identyfikatora Discord, nawet jeśli nie jest połączony ani obecny na Twoim serwerze.
+:::

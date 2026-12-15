@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Blog",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Temukan blog bot keamanan Discord RaidProtect: pembaruan, fitur baru, kabar komunitas, dan tambahan terjemahan.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Blog",
+    "description": "The label for the left sidebar"
+  }
+}

@@ -8,10 +8,10 @@ import versions from './versions.json';
 const lastStableVersion = versions.find((version) => version !== 'beta')
 
 const defaultLocale = 'fr'
-const locales = ['fr', 'en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW']
+const locales = ['fr', 'en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW', 'id', 'cs', 'da', 'hr', 'lt', 'hu', 'nl', 'no', 'pl', 'ro', 'fi', 'sv', 'ko', 'ru', 'uk', 'bg', 'el', 'hi', 'th']
 const localePrefixes = locales.filter((locale) => locale !== defaultLocale).join('|')
 
-const quickLinks = {fr: 'Liens rapides', en: 'Quick links', de: 'Schnellzugriff', es: 'Accesos rápidos', pt: 'Acesso rápido', it: 'Link rapidi', tr: 'Hızlı bağlantılar', vi: 'Liên kết nhanh', ja: 'クイックリンク', 'zh-CN': '快速链接', 'zh-TW': '快速連結'}
+const quickLinks = {fr: 'Liens rapides', en: 'Quick links', de: 'Schnellzugriff', es: 'Accesos rápidos', pt: 'Acesso rápido', it: 'Link rapidi', tr: 'Hızlı bağlantılar', vi: 'Liên kết nhanh', ja: 'クイックリンク', 'zh-CN': '快速链接', 'zh-TW': '快速連結', id: 'Tautan cepat', cs: 'Rychlé odkazy', da: 'Hurtige links', hr: 'Brze poveznice', lt: 'Greitos nuorodos', hu: 'Gyorshivatkozások', nl: 'Snelle links', no: 'Hurtiglenker', pl: 'Szybkie linki', ro: 'Linkuri rapide', fi: 'Pikalinkit', sv: 'Snabblänkar', ko: '빠른 링크', ru: 'Быстрые ссылки', uk: 'Швидкі посилання', bg: 'Бързи връзки', el: 'Γρήγοροι σύνδεσμοι', hi: 'क्विक लिंक', th: 'ลิงก์ด่วน'}
 
 const urlPriorities = {
     'features/captcha': 0.8,
@@ -90,6 +90,83 @@ export default async function createConfigAsync() {
                     'zh-TW': {
                         label: '繁體中文',
                         path: 'zh-TW'
+                    },
+                    id: {
+                        label: 'Bahasa Indonesia',
+                        path: 'id'
+                    },
+                    cs: {
+                        label: 'Čeština',
+                        path: 'cs'
+                    },
+                    da: {
+                        label: 'Dansk',
+                        path: 'da'
+                    },
+                    hr: {
+                        label: 'Hrvatski',
+                        path: 'hr'
+                    },
+                    lt: {
+                        label: 'Lietuvių',
+                        path: 'lt'
+                    },
+                    hu: {
+                        label: 'Magyar',
+                        path: 'hu'
+                    },
+                    nl: {
+                        label: 'Nederlands',
+                        path: 'nl'
+                    },
+                    no: {
+                        label: 'Norsk',
+                        path: 'no',
+                        htmlLang: 'nb'
+                    },
+                    pl: {
+                        label: 'Polski',
+                        path: 'pl'
+                    },
+                    ro: {
+                        label: 'Română',
+                        path: 'ro'
+                    },
+                    fi: {
+                        label: 'Suomi',
+                        path: 'fi'
+                    },
+                    sv: {
+                        label: 'Svenska',
+                        path: 'sv'
+                    },
+                    ko: {
+                        label: '한국어',
+                        path: 'ko'
+                    },
+                    ru: {
+                        label: 'Русский',
+                        path: 'ru'
+                    },
+                    uk: {
+                        label: 'Українська',
+                        path: 'uk'
+                    },
+                    bg: {
+                        label: 'Български',
+                        path: 'bg'
+                    },
+                    el: {
+                        label: 'Ελληνικά',
+                        path: 'el'
+                    },
+                    hi: {
+                        label: 'हिन्दी',
+                        path: 'hi'
+                    },
+                    th: {
+                        label: 'ไทย',
+                        path: 'th'
                     }
             }
         },
@@ -107,7 +184,26 @@ export default async function createConfigAsync() {
                     vi: '/vi/',
                     ja: '/ja/',
                     'zh-CN': '/zh-CN/',
-                    'zh-TW': '/zh-TW/'
+                    'zh-TW': '/zh-TW/',
+                    id: '/id/',
+                    cs: '/cs/',
+                    da: '/da/',
+                    hr: '/hr/',
+                    lt: '/lt/',
+                    hu: '/hu/',
+                    nl: '/nl/',
+                    no: '/no/',
+                    pl: '/pl/',
+                    ro: '/ro/',
+                    fi: '/fi/',
+                    sv: '/sv/',
+                    ko: '/ko/',
+                    ru: '/ru/',
+                    uk: '/uk/',
+                    bg: '/bg/',
+                    el: '/el/',
+                    hi: '/hi/',
+                    th: '/th/'
                 },
                 invite: {
                     // URLs absolues (redirections du domaine) : localisées par
@@ -122,7 +218,26 @@ export default async function createConfigAsync() {
                     vi: 'https://raidprotect.bot/vi/invite',
                     ja: 'https://raidprotect.bot/ja/invite',
                     'zh-CN': 'https://raidprotect.bot/zh-CN/invite',
-                    'zh-TW': 'https://raidprotect.bot/zh-TW/invite'
+                    'zh-TW': 'https://raidprotect.bot/zh-TW/invite',
+                    id: 'https://raidprotect.bot/id/invite',
+                    cs: 'https://raidprotect.bot/cs/invite',
+                    da: 'https://raidprotect.bot/da/invite',
+                    hr: 'https://raidprotect.bot/hr/invite',
+                    lt: 'https://raidprotect.bot/lt/invite',
+                    hu: 'https://raidprotect.bot/hu/invite',
+                    nl: 'https://raidprotect.bot/nl/invite',
+                    no: 'https://raidprotect.bot/no/invite',
+                    pl: 'https://raidprotect.bot/pl/invite',
+                    ro: 'https://raidprotect.bot/ro/invite',
+                    fi: 'https://raidprotect.bot/fi/invite',
+                    sv: 'https://raidprotect.bot/sv/invite',
+                    ko: 'https://raidprotect.bot/ko/invite',
+                    ru: 'https://raidprotect.bot/ru/invite',
+                    uk: 'https://raidprotect.bot/uk/invite',
+                    bg: 'https://raidprotect.bot/bg/invite',
+                    el: 'https://raidprotect.bot/el/invite',
+                    hi: 'https://raidprotect.bot/hi/invite',
+                    th: 'https://raidprotect.bot/th/invite'
                 },
                 geranium: {
                     fr: 'https://i.dfr.gg/geranium.webm',
@@ -135,7 +250,26 @@ export default async function createConfigAsync() {
                     vi: 'https://i.dfr.gg/en-geranium.webm',
                     ja: 'https://i.dfr.gg/en-geranium.webm',
                     'zh-CN': 'https://i.dfr.gg/en-geranium.webm',
-                    'zh-TW': 'https://i.dfr.gg/en-geranium.webm'
+                    'zh-TW': 'https://i.dfr.gg/en-geranium.webm',
+                    id: 'https://i.dfr.gg/en-geranium.webm',
+                    cs: 'https://i.dfr.gg/en-geranium.webm',
+                    da: 'https://i.dfr.gg/en-geranium.webm',
+                    hr: 'https://i.dfr.gg/en-geranium.webm',
+                    lt: 'https://i.dfr.gg/en-geranium.webm',
+                    hu: 'https://i.dfr.gg/en-geranium.webm',
+                    nl: 'https://i.dfr.gg/en-geranium.webm',
+                    no: 'https://i.dfr.gg/en-geranium.webm',
+                    pl: 'https://i.dfr.gg/en-geranium.webm',
+                    ro: 'https://i.dfr.gg/en-geranium.webm',
+                    fi: 'https://i.dfr.gg/en-geranium.webm',
+                    sv: 'https://i.dfr.gg/en-geranium.webm',
+                    ko: 'https://i.dfr.gg/en-geranium.webm',
+                    ru: 'https://i.dfr.gg/en-geranium.webm',
+                    uk: 'https://i.dfr.gg/en-geranium.webm',
+                    bg: 'https://i.dfr.gg/en-geranium.webm',
+                    el: 'https://i.dfr.gg/en-geranium.webm',
+                    hi: 'https://i.dfr.gg/en-geranium.webm',
+                    th: 'https://i.dfr.gg/en-geranium.webm'
                 }
             },
             texts: {
@@ -150,7 +284,26 @@ export default async function createConfigAsync() {
                     vi: 'RaidProtect là bot Discord bảo vệ máy chủ của bạn khỏi những người dùng xấu nhờ chống spam và captcha. <strong>Và ngay đó, một chậu phong lữ nhỏ.&nbsp;</strong>',
                     ja: 'RaidProtect は、スパム対策とキャプチャでサーバーを悪意のあるユーザーから守る Discord ボットです。<strong>そして、ほらそこに、小さなゼラニウムが。&nbsp;</strong>',
                     'zh-CN': 'RaidProtect 是一款 Discord 机器人，通过反垃圾信息和验证码功能保护您的服务器免受恶意用户侵害。<strong>就在那儿，还有一盆小天竺葵。&nbsp;</strong>',
-                    'zh-TW': 'RaidProtect 是一款 Discord 機器人，透過防垃圾訊息與驗證碼功能保護您的伺服器免受惡意使用者侵害。<strong>就在那裡，還有一盆小天竺葵。&nbsp;</strong>'
+                    'zh-TW': 'RaidProtect 是一款 Discord 機器人，透過防垃圾訊息與驗證碼功能保護您的伺服器免受惡意使用者侵害。<strong>就在那裡，還有一盆小天竺葵。&nbsp;</strong>',
+                    id: 'RaidProtect adalah bot Discord yang melindungi server kamu dari pengguna berniat jahat lewat anti-spam dan captcha-nya. <strong>Dan di situ, ada geranium kecil.&nbsp;</strong>',
+                    cs: 'RaidProtect je discordový bot, který díky anti-spamu a captche chrání váš server před uživateli se zlými úmysly. <strong>A hned tady malá pelargonie.&nbsp;</strong>',
+                    da: 'RaidProtect er en Discord-bot, der beskytter din server mod ondsindede brugere med sit antispam og sin captcha. <strong>Og lige der, en lille pelargonie.&nbsp;</strong>',
+                    hr: 'RaidProtect je Discord bot koji štiti vaš poslužitelj od zlonamjernih korisnika pomoću anti-spama i captche. <strong>A odmah tu je i mala pelargonija.&nbsp;</strong>',
+                    lt: 'RaidProtect yra Discord botas, kuris apsaugo Jūsų serverį nuo piktavalių naudotojų naudodamas anti-spam ir captcha. <strong>O štai čia, maža pelargonija.&nbsp;</strong>',
+                    hu: 'A RaidProtect egy Discord-bot, amely az anti-spamjával és a captchájával megvédi a szerveredet a rosszindulatú felhasználóktól. <strong>És ott egy kis muskátli.&nbsp;</strong>',
+                    nl: 'RaidProtect is een Discord-bot die je server beschermt tegen kwaadwillende gebruikers dankzij de antispam en de captcha. <strong>En daar zie je ook een klein geraniumpje.&nbsp;</strong>',
+                    no: 'RaidProtect er en Discord-bot som beskytter serveren din mot ondsinnede brukere med antispam og captcha. <strong>Og akkurat der, en liten geranium.&nbsp;</strong>',
+                    pl: 'RaidProtect to bot Discord, który chroni Twój serwer przed złośliwymi użytkownikami dzięki anti-spamowi i captcha. <strong>A tuż obok mała pelargonia.&nbsp;</strong>',
+                    ro: 'RaidProtect este un bot Discord care îți protejează serverul de utilizatorii rău intenționați datorită anti-spamului și captcha-ului său. <strong>Și chiar acolo, o mică mușcată.&nbsp;</strong>',
+                    fi: 'RaidProtect on Discord-botti, joka suojaa palvelintasi haitallisilta käyttäjiltä anti-spamin ja captchan avulla. <strong>Ja aivan tuossa, pieni pelargonia.&nbsp;</strong>',
+                    sv: 'RaidProtect är en Discord-bot som skyddar din server mot illasinnade användare med sitt antispam och sin captcha. <strong>Och just där, en liten pelargon.&nbsp;</strong>',
+                    ko: 'RaidProtect는 스팸 방지와 캡차 기능으로 악의적인 사용자로부터 서버를 지켜 주는 Discord 봇이에요. <strong>그리고 바로 저기, 작은 제라늄 한 송이.&nbsp;</strong>',
+                    ru: 'RaidProtect: бот для Discord, который защищает ваш сервер от злоумышленников с помощью антиспама и капчи. <strong>И вон там, рядом, маленькая герань.&nbsp;</strong>',
+                    uk: 'RaidProtect: бот Discord, який захищає ваш сервер від зловмисників за допомогою антиспаму та капчі. <strong>А ось тут маленька герань.&nbsp;</strong>',
+                    bg: 'RaidProtect е Discord бот, който защитава сървъра ти от злонамерени потребители с анти-спама и captcha си. <strong>А точно там има една малка мушкато.&nbsp;</strong>',
+                    el: 'Το RaidProtect είναι ένα bot Discord που προστατεύει τον διακομιστή σας από κακόβουλους χρήστες χάρη στο anti-spam και το captcha του. <strong>Και ακριβώς εκεί, ένα μικρό γεράνι.&nbsp;</strong>',
+                    hi: 'RaidProtect एक Discord बॉट है, जो अपने एंटी-स्पैम और कैप्चा से आपके सर्वर को बुरी नीयत वाले यूज़र से बचाता है। <strong>और ठीक वहाँ, एक छोटा-सा गेरेनियम।&nbsp;</strong>',
+                    th: 'RaidProtect เป็นบอท Discord ที่ปกป้องเซิร์ฟเวอร์ของคุณจากผู้ใช้ที่ประสงค์ร้ายด้วยระบบป้องกันสแปมและ Captcha <strong>และตรงนั้น มีเจอเรเนียมต้นน้อยๆ ด้วย&nbsp;</strong>'
                 },
                 announcementBar: {
                     fr: '<strong>🎄 Le <a href="https://raidprotect.bot/blog/3.7-advent-calendar" data-advent-open>calendrier de l’Avent</a> est ouvert : une nouveauté par jour jusqu’à Noël !</strong>',
@@ -163,7 +316,26 @@ export default async function createConfigAsync() {
                     vi: '<strong>🎄 <a href="https://raidprotect.bot/vi/blog/3.7-advent-calendar" data-advent-open>Lịch Mùa Vọng</a> đã mở: mỗi ngày một tính năng mới đến Giáng sinh!</strong>',
                     ja: '<strong>🎄 <a href="https://raidprotect.bot/ja/blog/3.7-advent-calendar" data-advent-open>アドベントカレンダー</a>公開中：クリスマスまで毎日ひとつ新機能！</strong>',
                     'zh-CN': '<strong>🎄 <a href="https://raidprotect.bot/zh-CN/blog/3.7-advent-calendar" data-advent-open>圣诞倒数日历</a>已开启：圣诞节前每天一项新功能！</strong>',
-                    'zh-TW': '<strong>🎄 <a href="https://raidprotect.bot/zh-TW/blog/3.7-advent-calendar" data-advent-open>聖誕倒數月曆</a>已開啟：聖誕節前每天一項新功能！</strong>'
+                    'zh-TW': '<strong>🎄 <a href="https://raidprotect.bot/zh-TW/blog/3.7-advent-calendar" data-advent-open>聖誕倒數月曆</a>已開啟：聖誕節前每天一項新功能！</strong>',
+                    id: '<strong>🎄 <a href="https://raidprotect.bot/id/blog/3.7-advent-calendar" data-advent-open>Kalender Advent</a> sudah dibuka: satu fitur baru setiap hari sampai Natal!</strong>',
+                    cs: '<strong>🎄 <a href="https://raidprotect.bot/cs/blog/3.7-advent-calendar" data-advent-open>Adventní kalendář</a> je otevřen: každý den jedna novinka až do Vánoc!</strong>',
+                    da: '<strong>🎄 <a href="https://raidprotect.bot/da/blog/3.7-advent-calendar" data-advent-open>Julekalenderen</a> er åben: en nyhed om dagen indtil jul!</strong>',
+                    hr: '<strong>🎄 <a href="https://raidprotect.bot/hr/blog/3.7-advent-calendar" data-advent-open>Adventski kalendar</a> je otvoren: jedna novost dnevno do Božića!</strong>',
+                    lt: '<strong>🎄 <a href="https://raidprotect.bot/lt/blog/3.7-advent-calendar" data-advent-open>Advento kalendorius</a> atidarytas: viena naujovė per dieną iki pat Kalėdų!</strong>',
+                    hu: '<strong>🎄 Megnyílt az <a href="https://raidprotect.bot/hu/blog/3.7-advent-calendar" data-advent-open>adventi naptár</a>: naponta egy újdonság karácsonyig!</strong>',
+                    nl: '<strong>🎄 De <a href="https://raidprotect.bot/nl/blog/3.7-advent-calendar" data-advent-open>adventskalender</a> is open: elke dag iets nieuws tot Kerstmis!</strong>',
+                    no: '<strong>🎄 <a href="https://raidprotect.bot/no/blog/3.7-advent-calendar" data-advent-open>Julekalenderen</a> er åpen: en nyhet om dagen helt til jul!</strong>',
+                    pl: '<strong>🎄 <a href="https://raidprotect.bot/pl/blog/3.7-advent-calendar" data-advent-open>Kalendarz adwentowy</a> jest otwarty: jedna nowość dziennie aż do Bożego Narodzenia!</strong>',
+                    ro: '<strong>🎄 <a href="https://raidprotect.bot/ro/blog/3.7-advent-calendar" data-advent-open>Calendarul Adventului</a> este deschis: o noutate pe zi până la Crăciun!</strong>',
+                    fi: '<strong>🎄 <a href="https://raidprotect.bot/fi/blog/3.7-advent-calendar" data-advent-open>Adventtikalenteri</a> on avattu: uusi ominaisuus joka päivä jouluun asti!</strong>',
+                    sv: '<strong>🎄 <a href="https://raidprotect.bot/sv/blog/3.7-advent-calendar" data-advent-open>Adventskalendern</a> är öppen: en nyhet om dagen fram till jul!</strong>',
+                    ko: '<strong>🎄 <a href="https://raidprotect.bot/ko/blog/3.7-advent-calendar" data-advent-open>어드벤트 캘린더</a>가 열렸어요: 크리스마스까지 매일 하나씩 새로운 기능을 만나 보세요!</strong>',
+                    ru: '<strong>🎄 <a href="https://raidprotect.bot/ru/blog/3.7-advent-calendar" data-advent-open>Адвент-календарь</a> открыт: по новинке каждый день до Рождества!</strong>',
+                    uk: '<strong>🎄 <a href="https://raidprotect.bot/uk/blog/3.7-advent-calendar" data-advent-open>Адвент-календар</a> відкрито: щодня нова функція аж до Різдва!</strong>',
+                    bg: '<strong>🎄 <a href="https://raidprotect.bot/bg/blog/3.7-advent-calendar" data-advent-open>Адвент календарът</a> е отворен: по една новост на ден до Коледа!</strong>',
+                    el: '<strong>🎄 Το <a href="https://raidprotect.bot/el/blog/3.7-advent-calendar" data-advent-open>ημερολόγιο του Advent</a> άνοιξε: μία καινοτομία την ημέρα μέχρι τα Χριστούγεννα!</strong>',
+                    hi: '<strong>🎄 <a href="https://raidprotect.bot/hi/blog/3.7-advent-calendar" data-advent-open>एडवेंट कैलेंडर</a> खुल गया है: क्रिसमस तक हर दिन एक नया फ़ीचर!</strong>',
+                    th: '<strong>🎄 <a href="https://raidprotect.bot/th/blog/3.7-advent-calendar" data-advent-open>ปฏิทินเทศกาลอดเวนต์</a>เปิดแล้ว: ฟีเจอร์ใหม่วันละอย่างจนถึงวันคริสต์มาส</strong>'
                 }
             },
             excludedCanonical: []
@@ -217,6 +389,25 @@ export default async function createConfigAsync() {
                                 ja: 'https://raidprotect.bot/ja/invite',
                                 'zh-CN': 'https://raidprotect.bot/zh-CN/invite',
                                 'zh-TW': 'https://raidprotect.bot/zh-TW/invite',
+                                id: 'https://raidprotect.bot/id/invite',
+                                cs: 'https://raidprotect.bot/cs/invite',
+                                da: 'https://raidprotect.bot/da/invite',
+                                hr: 'https://raidprotect.bot/hr/invite',
+                                lt: 'https://raidprotect.bot/lt/invite',
+                                hu: 'https://raidprotect.bot/hu/invite',
+                                nl: 'https://raidprotect.bot/nl/invite',
+                                no: 'https://raidprotect.bot/no/invite',
+                                pl: 'https://raidprotect.bot/pl/invite',
+                                ro: 'https://raidprotect.bot/ro/invite',
+                                fi: 'https://raidprotect.bot/fi/invite',
+                                sv: 'https://raidprotect.bot/sv/invite',
+                                ko: 'https://raidprotect.bot/ko/invite',
+                                ru: 'https://raidprotect.bot/ru/invite',
+                                uk: 'https://raidprotect.bot/uk/invite',
+                                bg: 'https://raidprotect.bot/bg/invite',
+                                el: 'https://raidprotect.bot/el/invite',
+                                hi: 'https://raidprotect.bot/hi/invite',
+                                th: 'https://raidprotect.bot/th/invite',
                             },
                             description: {
                                 fr: 'Invitez RaidProtect sur votre serveur Discord.',
@@ -230,6 +421,25 @@ export default async function createConfigAsync() {
                                 ja: 'RaidProtect を Discord サーバーに招待します。',
                                 'zh-CN': '邀请 RaidProtect 加入你的 Discord 服务器。',
                                 'zh-TW': '邀請 RaidProtect 加入你的 Discord 伺服器。',
+                                id: 'Undang RaidProtect ke server Discord kamu.',
+                                cs: 'Pozvěte RaidProtect na svůj server na Discordu.',
+                                da: 'Inviter RaidProtect til din Discord-server.',
+                                hr: 'Pozovite RaidProtect na svoj Discord poslužitelj.',
+                                lt: 'Pakvieskite RaidProtect į savo Discord serverį.',
+                                hu: 'Hívd meg a RaidProtectet a Discord-szerveredre.',
+                                nl: 'Nodig RaidProtect uit op je Discord-server.',
+                                no: 'Inviter RaidProtect til Discord-serveren din.',
+                                pl: 'Zaproś RaidProtect na swój serwer Discord.',
+                                ro: 'Invită RaidProtect pe serverul tău Discord.',
+                                fi: 'Kutsu RaidProtect Discord-palvelimellesi.',
+                                sv: 'Bjud in RaidProtect till din Discord-server.',
+                                ko: 'RaidProtect를 Discord 서버에 초대하세요.',
+                                ru: 'Пригласите RaidProtect на свой сервер Discord.',
+                                uk: 'Запросіть RaidProtect на свій сервер Discord.',
+                                bg: 'Покани RaidProtect в своя Discord сървър.',
+                                el: 'Προσκαλέστε το RaidProtect στον διακομιστή σας στο Discord.',
+                                hi: 'RaidProtect को अपने Discord सर्वर पर इनवाइट करें।',
+                                th: 'เชิญ RaidProtect เข้าสู่เซิร์ฟเวอร์ Discord ของคุณ',
                             },
                             keywords: {
                                 fr: ['inviter', 'invitation', 'installer', 'rajouter'],
@@ -243,6 +453,25 @@ export default async function createConfigAsync() {
                                 ja: ['招待', '導入'],
                                 'zh-CN': ['邀请', '安装'],
                                 'zh-TW': ['邀請', '安裝'],
+                                id: ['undang', 'undangan', 'pasang', 'instal', 'tambahkan'],
+                                cs: ['pozvat', 'pozvánka', 'přidat', 'nainstalovat', 'instalace'],
+                                da: ['invitere', 'invitation', 'installere', 'tilføje'],
+                                hr: ['pozvati', 'pozivnica', 'instalirati', 'dodati'],
+                                lt: ['kviesti', 'kvietimas', 'įdiegti', 'pridėti'],
+                                hu: ['meghívás', 'meghív', 'telepítés', 'hozzáadás'],
+                                nl: ['uitnodigen', 'uitnodiging', 'installeren', 'toevoegen'],
+                                no: ['invitere', 'invitasjon', 'installere', 'legge til'],
+                                pl: ['zaproś', 'zaproszenie', 'dodaj', 'zainstaluj', 'instalacja'],
+                                ro: ['invită','invitație','instalare','adăugare'],
+                                fi: ['kutsu', 'kutsua', 'asentaa', 'lisätä'],
+                                sv: ['bjuda in', 'inbjudan', 'installera', 'lägga till'],
+                                ko: ['초대', '초대하기', '설치', '봇 추가', 'invite'],
+                                ru: ['пригласить', 'приглашение', 'установить', 'добавить'],
+                                uk: ['запросити', 'запрошення', 'встановити', 'інсталювати'],
+                                bg: ['покани', 'покана', 'инсталирай', 'добави'],
+                                el: ['πρόσκληση', 'προσκαλώ', 'εγκατάσταση', 'προσθήκη', 'invite', 'install'],
+                                hi: ['इनवाइट', 'इंस्टॉल', 'जोड़ना', 'बॉट जोड़ें'],
+                                th: ['เชิญ', 'คำเชิญ', 'ติดตั้ง', 'เพิ่มบอท'],
                             },
                             category: quickLinks,
                             priority: 2,
@@ -264,6 +493,25 @@ export default async function createConfigAsync() {
                                 ja: 'ボットをサーバーのアイデンティティに合わせてカスタマイズし、高度な機能を解放します。',
                                 'zh-CN': '使用服务器专属形象自定义机器人，并解锁高级功能。',
                                 'zh-TW': '以伺服器專屬形象自訂機器人，並解鎖進階功能。',
+                                id: 'Sesuaikan bot dengan identitas server kamu dan buka fitur lanjutan.',
+                                cs: 'Přizpůsobte bota podle svého serveru a odemkněte pokročilé funkce.',
+                                da: 'Tilpas botten med din servers udtryk, og lås op for avancerede funktioner.',
+                                hr: 'Prilagodite bota identitetu svojeg poslužitelja i otključajte napredne značajke.',
+                                lt: 'Pritaikykite botą savo serverio stiliui ir atrakinkite išplėstines funkcijas.',
+                                hu: "Szabd testre a botot a szervered arculatára, és oldd fel a fejlett funkciókat.",
+                                nl: 'Pas de bot aan aan de uitstraling van je server en ontgrendel de geavanceerde functies.',
+                                no: 'Tilpass boten med serverens farger og lås opp avanserte funksjoner.',
+                                pl: 'Dopasuj bota do swojego serwera i odblokuj zaawansowane funkcje.',
+                                ro: 'Personalizează botul în culorile serverului tău și deblochează funcțiile avansate.',
+                                fi: 'Mukauta botti palvelimesi ilmeeseen ja avaa edistyneet ominaisuudet.',
+                                sv: 'Anpassa boten efter din servers profil och lås upp avancerade funktioner.',
+                                ko: '서버의 개성에 맞게 봇을 꾸미고 고급 기능을 사용해 보세요.',
+                                ru: 'Оформите бота в стиле своего сервера и откройте расширенные функции.',
+                                uk: 'Налаштуйте бота під стиль вашого сервера та відкрийте розширені функції.',
+                                bg: 'Персонализирай бота според идентичността на сървъра си и отключи разширените функции.',
+                                el: 'Προσαρμόστε το bot στα χρώματα του διακομιστή σας και ξεκλειδώστε τις προηγμένες λειτουργίες.',
+                                hi: 'बॉट को अपने सर्वर की पहचान के हिसाब से कस्टमाइज़ करें और एडवांस्ड फ़ीचर खोलें।',
+                                th: 'ปรับแต่งบอทให้เข้ากับเอกลักษณ์ของเซิร์ฟเวอร์ และปลดล็อกฟีเจอร์ขั้นสูง',
                             },
                             keywords: {
                                 fr: ['abonnement', 'payant', 'prix', 'tarif', 'personnaliser', 'customiser', 'custom', 'avatar', 'bannière', 'pseudo'],
@@ -277,6 +525,25 @@ export default async function createConfigAsync() {
                                 ja: ['サブスクリプション', '有料', '価格', '料金', 'カスタマイズ', 'カスタム', 'アバター', 'バナー', 'ニックネーム'],
                                 'zh-CN': ['订阅', '付费', '价格', '定价', '自定义', '定制', '头像', '横幅', '昵称'],
                                 'zh-TW': ['訂閱', '付費', '價格', '定價', '自訂', '客製', '頭像', '橫幅', '暱稱'],
+                                id: ['langganan', 'berbayar', 'harga', 'tarif', 'kustomisasi', 'custom', 'avatar', 'banner', 'nama panggilan'],
+                                cs: ['předplatné', 'placený', 'cena', 'tarif', 'přizpůsobit', 'úprava', 'custom', 'avatar', 'banner', 'přezdívka'],
+                                da: ['abonnement', 'betalt', 'pris', 'priser', 'tilpasse', 'custom', 'avatar', 'banner', 'kaldenavn'],
+                                hr: ['pretplata', 'plaćeno', 'cijena', 'cjenik', 'prilagodba', 'prilagoditi', 'avatar', 'baner', 'nadimak'],
+                                lt: ['prenumerata', 'mokama', 'kaina', 'kainos', 'pritaikyti', 'avataras', 'reklamjuostė', 'slapyvardis'],
+                                hu: ['előfizetés', 'fizetős', 'ár', 'árazás', 'testreszabás', 'avatar', 'banner', 'becenév'],
+                                nl: ['abonnement', 'betaald', 'prijs', 'tarief', 'aanpassen', 'avatar', 'banner', 'bijnaam'],
+                                no: ['abonnement', 'betalt', 'pris', 'priser', 'tilpasse', 'avatar', 'banner', 'kallenavn'],
+                                pl: ['subskrypcja', 'płatny', 'cena', 'cennik', 'personalizacja', 'dostosuj', 'awatar', 'baner', 'pseudonim'],
+                                ro: ['abonament','preț','personalizare','custom','avatar','banner'],
+                                fi: ['tilaus', 'maksullinen', 'hinta', 'mukauttaa', 'avatar', 'banneri'],
+                                sv: ['abonnemang', 'betald', 'pris', 'prislista', 'anpassa', 'custom', 'avatar', 'banner', 'smeknamn'],
+                                ko: ['구독', '유료', '가격', '요금', '커스터마이징', '커스텀', '아바타', '배너', '닉네임'],
+                                ru: ['подписка', 'платный', 'цена', 'тариф', 'настроить', 'кастомизация', 'аватар', 'баннер', 'ник'],
+                                uk: ['підписка', 'платний', 'ціна', 'тариф', 'персоналізація', 'кастомізація', 'аватар', 'банер', 'нікнейм'],
+                                bg: ['абонамент', 'платен', 'цена', 'персонализиране', 'аватар', 'банер', 'прякор'],
+                                el: ['συνδρομή', 'επί πληρωμή', 'τιμή', 'τιμολόγηση', 'προσαρμογή', 'custom', 'avatar', 'banner', 'ψευδώνυμο'],
+                                hi: ['सब्सक्रिप्शन', 'पेड', 'कीमत', 'प्राइसिंग', 'कस्टमाइज़', 'कस्टम', 'अवतार', 'बैनर', 'निकनेम'],
+                                th: ['สมัครสมาชิก', 'เสียเงิน', 'ราคา', 'ปรับแต่ง', 'อวตาร', 'แบนเนอร์', 'ชื่อเล่น'],
                             },
                             category: quickLinks,
                             standalone: true,
@@ -296,6 +563,25 @@ export default async function createConfigAsync() {
                                 ja: '完全にカスタムしたボット、専用インスタンス、大規模コミュニティ向けの人によるサポート。',
                                 'zh-CN': '完全定制的机器人、专属实例，以及面向大型社区的人工跟进。',
                                 'zh-TW': '完全客製的機器人、專屬實例，以及針對大型社群的人工跟進。',
+                                id: 'Bot yang sepenuhnya dibuat sesuai kebutuhan, instance khusus, dan pendampingan langsung oleh manusia untuk komunitas besar.',
+                                cs: 'Bot na míru, vyhrazená instance a osobní péče pro velké komunity.',
+                                da: 'En helt skræddersyet bot, en dedikeret instans og personlig opfølgning til store fællesskaber.',
+                                hr: 'Potpuno prilagođen bot, namjenska instanca i ljudska podrška za velike zajednice.',
+                                lt: 'Visiškai pagal užsakymą sukurtas botas, atskira instancija ir žmogaus palaikymas didelėms bendruomenėms.',
+                                hu: 'Teljesen egyedi bot, dedikált példány és személyes kísérés nagy közösségeknek.',
+                                nl: 'Een volledig op maat gemaakte bot, een eigen instantie en persoonlijke begeleiding voor grote communities.',
+                                no: 'En helt skreddersydd bot, en dedikert instans og personlig oppfølging for store fellesskap.',
+                                pl: 'Bot szyty na miarę, dedykowana instancja i opieka prowadzona przez ludzi dla dużych społeczności.',
+                                ro: 'Un bot complet personalizat, o instanță dedicată și asistență umană pentru comunitățile mari.',
+                                fi: 'Täysin räätälöity botti, oma instanssi ja henkilökohtainen seuranta suurille yhteisöille.',
+                                sv: 'En helt skräddarsydd bot, en dedikerad instans och personlig uppföljning för stora communityn.',
+                                ko: '대규모 커뮤니티를 위한 완전 맞춤형 봇, 전용 인스턴스, 전담 지원을 제공해요.',
+                                ru: 'Полностью индивидуальный бот, выделенный экземпляр и личное сопровождение для крупных сообществ.',
+                                uk: 'Бот, повністю створений на замовлення, виділений екземпляр і персональний супровід для великих спільнот.',
+                                bg: 'Изцяло персонализиран бот, отделна инстанция и човешка поддръжка за големите общности.',
+                                el: 'Ένα bot εξ ολοκλήρου φτιαγμένο στα μέτρα σας, μια αποκλειστική υποδομή και ανθρώπινη υποστήριξη για μεγάλες κοινότητες.',
+                                hi: 'बड़ी कम्युनिटी के लिए पूरी तरह कस्टम बॉट, अलग इंस्टेंस और इंसानी सहयोग।',
+                                th: 'บอทที่ออกแบบเฉพาะทั้งตัว อินสแตนซ์เฉพาะ และการดูแลโดยทีมงานจริง สำหรับชุมชนขนาดใหญ่',
                             },
                             keywords: {
                                 fr: ['custom bot', 'bot personnalisé', 'bot sur mesure', 'marque blanche', 'instance dédiée', 'entreprise', 'business'],
@@ -309,6 +595,25 @@ export default async function createConfigAsync() {
                                 ja: ['カスタムボット', 'ホワイトラベル', '専用インスタンス', 'エンタープライズ', '企業', 'business'],
                                 'zh-CN': ['定制机器人', '白标', '专属实例', '企业', '公司', 'business'],
                                 'zh-TW': ['客製機器人', '白標', '專屬實例', '企業', '公司', 'business'],
+                                id: ['custom bot', 'bot kustom', 'white label', 'instance khusus', 'perusahaan', 'business'],
+                                cs: ['custom bot', 'bot na míru', 'white label', 'vlastní bot', 'vyhrazená instance', 'firma', 'business'],
+                                da: ['custom bot', 'skræddersyet bot', 'white label', 'dedikeret instans', 'virksomhed', 'business'],
+                                hr: ['custom bot', 'prilagođeni bot', 'bot po mjeri', 'white label', 'namjenska instanca', 'tvrtka', 'business'],
+                                lt: ['pritaikytas botas', 'botas pagal užsakymą', 'baltoji etiketė', 'atskira instancija', 'įmonė', 'business'],
+                                hu: ['egyedi bot', 'testreszabott bot', 'white label', 'dedikált példány', 'vállalati', 'business'],
+                                nl: ['custom bot', 'bot op maat', 'white label', 'eigen instantie', 'bedrijf', 'business'],
+                                no: ['custom bot', 'skreddersydd bot', 'white label', 'dedikert instans', 'bedrift', 'business'],
+                                pl: ['custom bot', 'bot na zamówienie', 'bot na miarę', 'white label', 'dedykowana instancja', 'firma', 'business'],
+                                ro: ['custom bot','bot personalizat','marcă albă','instanță dedicată','business'],
+                                fi: ['custom bot', 'räätälöity botti', 'white label', 'oma instanssi', 'yritys', 'business'],
+                                sv: ['custom bot', 'skräddarsydd bot', 'white label', 'dedikerad instans', 'företag', 'business'],
+                                ko: ['맞춤형 봇', '커스텀 봇', '화이트 라벨', '전용 인스턴스', '기업', '비즈니스', 'business'],
+                                ru: ['кастомный бот', 'индивидуальный бот', 'бот под заказ', 'белая метка', 'выделенный экземпляр', 'компания', 'business'],
+                                uk: ['custom bot', 'бот на замовлення', 'індивідуальний бот', 'white label', 'виділений екземпляр', 'бізнес'],
+                                bg: ['custom bot', 'персонализиран бот', 'бот по поръчка', 'white label', 'отделна инстанция', 'фирма', 'business'],
+                                el: ['custom bot', 'προσαρμοσμένο bot', 'bot κατά παραγγελία', 'white label', 'αποκλειστική υποδομή', 'επιχείρηση', 'business'],
+                                hi: ['कस्टम बॉट', 'व्हाइट लेबल', 'डेडिकेटेड इंस्टेंस', 'एंटरप्राइज़', 'कंपनी', 'बिज़नेस'],
+                                th: ['custom bot', 'บอทเฉพาะ', 'บอทที่ออกแบบเฉพาะ', 'white label', 'อินสแตนซ์เฉพาะ', 'องค์กร', 'business'],
                             },
                             category: quickLinks,
                             standalone: true,
@@ -328,6 +633,25 @@ export default async function createConfigAsync() {
                                 ja: ['ヘルプ', '連絡', 'discord'],
                                 'zh-CN': ['帮助', '联系', 'discord'],
                                 'zh-TW': ['說明', '聯絡', 'discord'],
+                                id: ['bantuan', 'kontak', 'discord'],
+                                cs: ['pomoc', 'podpora', 'kontakt', 'discord'],
+                                da: ['hjælp', 'kontakt', 'discord'],
+                                hr: ['pomoć', 'kontakt', 'discord'],
+                                lt: ['pagalba', 'kontaktai', 'discord'],
+                                hu: ['segítség', 'kapcsolat', 'discord', 'támogatás'],
+                                nl: ['hulp', 'contact', 'discord'],
+                                no: ['hjelp', 'kontakt', 'discord'],
+                                pl: ['pomoc', 'kontakt', 'wsparcie', 'discord'],
+                                ro: ['ajutor','contact','suport','discord'],
+                                fi: ['apua', 'tuki', 'yhteystiedot', 'discord'],
+                                sv: ['hjälp', 'kontakt', 'discord'],
+                                ko: ['도움', '도움말', '문의', '연락', '디스코드', 'discord'],
+                                ru: ['помощь', 'контакты', 'поддержка', 'discord'],
+                                uk: ['допомога', 'контакти', 'discord'],
+                                bg: ['помощ', 'контакт', 'поддръжка', 'discord'],
+                                el: ['βοήθεια', 'επικοινωνία', 'υποστήριξη', 'discord'],
+                                hi: ['मदद', 'संपर्क', 'सपोर्ट', 'discord'],
+                                th: ['ช่วยเหลือ', 'ติดต่อ', 'ซัพพอร์ต', 'discord'],
                             },
                             category: quickLinks,
                         },

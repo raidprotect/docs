@@ -1,0 +1,506 @@
+---
+title: Novinky
+---
+
+import SuggestionLink from '@site/src/components/SuggestionLink';
+
+Podrobný seznam změn, které byly v RaidProtectu provedeny.
+
+## 3.8.0 Logging Update (12. 12. 2026) {#3-8-0}
+
+Po veřejné betě na serverech Premium přichází Logging Update na všechny servery. Vaše stávající kanály logů budou logy dál přijímat, dokud je nenahradíte v [nastavení logů](./features/logs.md#config). Podrobnosti jsou v [našem článku](/blog/3.8.0-logging-update).
+
+- Nové [logy serveru](./features/logs.md) v pěti rodinách: technické (server, kanály a role), členové, zprávy, hlas, emoji a reakce. Každá rodina má svůj kanál a každý typ lze vypnout nebo [poslat jinam](./features/logs.md#config).
+- Každý log začíná svým autorem („@moderátor vytvořil kanál #obecné.“) a ukazuje stav před změnou a po ní, včetně oprávnění.
+- Nové typy logů: webhooky, integrace, přidaní či odebraní boti s jejich rolí, připnuté zprávy, odebraní neaktivní členové, boosty, přezdívky, emoji, samolepky, zvuky ze soundboardu a reakce.
+- Log smazané zprávy říká, kdo ji smazal. Upravená zpráva ukazuje stav před úpravou a po ní, u dlouhé zprávy jen změněné řádky.
+- Hlasové logy: doba trvání relace při odchodu a akce týmu (umlčení, vypnutí zvuku, přesun, odpojení) s jejich autorem.
+- Tři [formáty logů](./features/logs.md#format): Výchozí, Rámeček a Kompaktní.
+- Nové typy logů: pravidla AutoModu Discordu, naplánované události a členové, které událost zajímá, stage kanály a vystoupení v nich, avatary členů a přeuspořádané role.
+- Logy převzaté z protokolu auditu zobrazují důvod, který uvedl autor akce.
+- Tlačítka „**Role**“, „**Kanál**“ a „**Emoji**“ v lozích otevírají karty příkazů [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) a [`/emojis info`](./features/utilities.mdx#emojis-info).
+- Nové políčko „**Zprávy na serveru**“ v [nahlášeních](./features/reports.md): vlákno nahlášení převezme poslední zprávy z kanálu, včetně smazaných zpráv.
+- Vyhrazeno pro **Premium**: kompaktní formát, hlasové logy (včetně stage kanálů), logy reakcí a členů, které událost zajímá, kopie příloh smazaných zpráv, [24 hodin zpráv v paměti](./features/logs.md#cache) místo 30 minut a až 15 kanálů logů místo 3.
+- Logy serveru se nastavují v [`/settings`](./features/logs.md#config) > **Moderace** > **Logy serveru**, s formátem nahoře na obrazovce. Kanály logů RaidProtectu (Obecné, Moderace, Captcha) se přesunuly do **Nástroje** > **Logy RaidProtectu**.
+- `/snipe` a část snipe v `/modview` sahají nyní tak daleko, jako [zprávy v paměti](./features/logs.md#cache) (30 minut, v Premium 24 hodin), místo jedné hodiny.
+- [ScamLens](./features/scam-images.md) lépe uklízí zbytky po spamu podvodných obrázků.
+- Captcha: okno „**Obtížnost**“ umožňuje zvolit [nabízené úlohy](./features/captcha.md#difficulty) v Activity: „**Puzzle**“, „**Spojit body**“, nebo obojí.
+- Captcha: pokud se Activity neotevře, další kliknutí na „**Ověřit**“ znovu pošle odkaz na [ověření v prohlížeči](./features/captcha.md#fallback), bez kódu k opisování.
+- `/modview` ukazuje, kdy musí člen captchu projít znovu.
+- Kliknutí pravým tlačítkem na bota v nabídce **Sankcionovat** nabízí jen ban, softban, vyhození a timeout.
+- Opravy:
+  - Důvod vyhození captchou říká, zda byla překročena lhůta, nebo došly pokusy.
+  - Jail nebo mute se už neruší příliš brzy, když na členovi stále běží jiná sankce stejného typu.
+  - Dočasná sankce na serveru, který RaidProtect opustil, už nezůstává čekat.
+  - Kliknutí pravým tlačítkem na **Sankcionovat** u samotného RaidProtectu zobrazí srozumitelnou zprávu.
+
+## 3.7.X Adventní kalendář prosince 2026, část 1 {#3-7-0}
+
+Od 1. prosince vydáváme jednu novinku denně: to je adventní kalendář RaidProtectu. Zde jsou dny 1 až 11, verze 3.7.0 až 3.7.12. Ve dni 12 přichází [Logging Update](#3-8-0).
+
+- **Den 11 (11. 12.), captcha a uvítání**:
+  - Nový příkaz [`/reverify`](./features/captcha.md#reverify) a kliknutí pravým tlačítkem na člena **Poslat k captchě**: člen přijde o své role, projde captchou znovu a po ověření je získá zpět. Dostupné na všech serverech.
+  - [Připomenutí neověřeným](./features/captcha.md#reminder) (**Premium**): ve zvolené dny RaidProtect zmíní roli **@Neověřený** v kanálu captchy a poté zprávu smaže, aby upozornil ty, kdo captchu nevyřešili.
+  - [Lhůta do vyhození](./features/captcha.md#timeout) u captchy: až 1 hodina, 24 hodin s **Premium**. Nad 15 minut obrazovka vyžaduje zapnutí Uzavření soukromých zpráv.
+  - Uvítací zpráva: nová [volba](./features/onboarding.md#welcome-mention) „**Smazat uvítání, když člen brzy odejde**“, pokud člen opustí server do 30 minut (24 hodin s **Premium**).
+  - Nová proměnná [`{server.human_count}`](./features/onboarding.md#welcome-text), počet členů bez botů. Uvítací karta už boty do čísla člena nepočítá. <SuggestionLink id="610" />
+- **Den 10 (10. 12.), sankce**:
+  - Nový příkaz [`/sanctions stats`](./features/sanctions.mdx#stats): sankce serveru za 7 dní až 12 měsíců, s grafem, rozdělením podle typu, nejaktivnějšími moderátory a nejvíce sankcionovanými členy. Zdarma do 2 000 sankcí za období, do 100 000 s **Premium**; posledních 7 dní je vždy dostupných.
+  - Nová volba `reason` u [`/sanctions search`](./features/sanctions.mdx#search): najděte sankci podle slova z jejího důvodu.
+  - Tlačítko „**Změnit na jail**“ u probíhajícího banu: ban se zruší a člen je [po návratu dán do jailu](./features/sanctions.mdx#ban-to-jail). <SuggestionLink id="606" />
+  - [`/sanctions clear`](./features/sanctions.mdx#clear) přijímá filtry z `/sanctions search`: typ, moderátor, typ moderátora a stav. <SuggestionLink id="612" />
+  - [Veřejný modlog](./features/transparency.md#modlog) už neupozorňuje sankcionovaného člena ani moderátora.
+  - [Automod](./features/automod.md#files-ignored), filtr Přípony souborů: výjimky podle role a podle člena. Pravidla podle kanálů se přidávají, upravují a odebírají z jednoho výběru.
+  - Oprava: [vlastní seznam obrázků](./features/scam-images.md#delete-list) lze opět smazat.
+- **Den 9 (9. 12.), moderace**:
+  - Nová volba `public` u `/sanctions info`, `/sanctions search` a `/modview` a tlačítko „**Zveřejnit**“ pod jejich odpověďmi: odpověď se [zobrazí v kanálu](./features/sanctions.mdx#public), aby si zprávu mohl prohlédnout celý tým. <SuggestionLink id="551" />
+  - Nový příkaz [`/sanctions clear`](./features/sanctions.mdx#clear): vyprázdněte záznamy člena nebo celého serveru (jen majitel). Sankce, které ještě probíhají (bany, jaily, mute…), se zachovají. <SuggestionLink id="548" />
+  - [Zámek na přezdívce](./features/sanctions.mdx#jail-nickname): člen v jailu nosí před přezdívkou 🔒, které se při propuštění odebere. Zapíná se na obrazovce jailu v `/settings`. <SuggestionLink id="602" />
+  - [Automod](./features/automod.md): vypnutý filtr (obrázky, odkazy na jiné servery, přípony souborů) to nově hlásí dole na své obrazovce, s tlačítkem pro zapnutí.
+  - Oprava: člen, kterého vlna raidu poslala zpět k captchě, už po ověření nedostane druhou uvítací zprávu.
+- **Den 8 (8. 12.)**:
+  - Nová obrazovka [„**Hierarchie**“](./setup.md#hierarchy) na záložce „**Obecné**“ v `/settings`: role, které RaidProtect nemůže přidělit, odebrat ani sankcionovat, a proč.
+  - [Anti-spam](./features/anti-spam.mdx#config) se mění v nabídku s jednou položkou pro každý typ spamu. Zprávy jsou první; výchozí doba trvání a veřejná zpráva o sankci se přesouvají na svou obrazovku. Pod „**Ignorovat**“ obrazovka ukazuje, zda je tým vyňat na základě svých oprávnění.
+  - Nová volba `delete-invites` u `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` a `/tempjail` a nové políčko v okně Sankcionovat z nabídky pravého kliknutí: RaidProtect po udělení sankce [smaže pozvánky vytvořené členem](./features/sanctions.mdx#delete-invites). Log sankce uvádí počet smazaných pozvánek.
+  - <span className="badge-premium">Premium</span> Nebo automaticky po sankcích podle vašeho výběru, včetně banů a vyhození provedených z Discordu. Řádek „**Úklid po sankcionovaném členovi**“ u sankcí sdružuje toto nastavení a zprávy smazané při banu.
+  - Vlastní URL se objeví mezi [nejpoužívanějšími pozvánkami](./features/invites.md#stats), jakmile byla použita.
+  - <span className="badge-premium">Premium</span> [Automatický limit pozvánek](./features/invites.md#auto-limit) v `/invites` (999, 990 nebo 950): nad ním se nejstarší a nejméně používané pozvánky mažou. Už není v testování.
+- **Den 7 (7. 12.), pozvánky**:
+  - Nový příkaz [`/invites`](./features/invites.md): pozvánky serveru ve srovnání s limitem 1 000 na Discordu, s podílem těch, které vyprší nebo už byly použity, 3 nejpoužívanějšími pozvánkami a 3 hlavními tvůrci, seřazenými podle pozvaných osob nebo podle vytvořených pozvánek.
+  - [Graf](./features/invites.md#chart) pozvánek vytvořených za posledních 15 dní, včetně smazaných pozvánek.
+  - [Vytvářejte pokročilé pozvánky](./features/invites.md#create): nabízená či vlastní platnost a počet použití, dočasné členství, role přidělené při příchodu a pozvánky vyhrazené pro seznam uživatelů (identifikátory nebo soubor).
+  - Pozvánka nikdy nepřidělí roli s citlivými oprávněními (administrátor, správa, moderace…).
+  - [ScamLens](./features/scam-images.md#working) analyzuje i obrázky přidané do zprávy její úpravou.
+  - Oprava: [anti-spam](./features/anti-spam.mdx) počítá nejvýše 2 odkazy na zprávu a zpráva s více odkazy už sama nespustí práh odkazů.
+- **Den 6 (6. 12.), informační karty**:
+  - Nový příkaz [`/roleinfo`](./features/utilities.mdx#roleinfo): vše o roli, včetně nebezpečných oprávnění, která dostává v přepsáních kanálů. Moderátoři vidí také nastavení RaidProtectu, která ji používají, a upozornění, je-li nad RaidProtectem nebo ji mohou zmiňovat všichni.
+  - Nový příkaz [`/channel info`](./features/utilities.mdx#channel-info): kdo kanál vidí, přepsání každé role (nebezpečná oprávnění tučně), upozornění, má-li tam @everyone nebezpečné oprávnění, a moduly RaidProtectu, které kanál používají.
+  - Nový příkaz [`/emojis info`](./features/utilities.mdx#emojis-info): emoji ze serveru, z jiného serveru nebo výchozí, s tím, kdo ho přidal, rolemi, kterým je vyhrazeno, a zbývajícími místy serveru.
+  - Nový příkaz [`/emojis roles`](./features/utilities.mdx#emojis-roles): zvolte role, které mohou emoji používat, nebo všechny role kromě několika.
+- **Den 5 (5. 12.), captcha**:
+  - Nová [captcha přímo v Discordu](./features/captcha.md#keypad), bez Activity: člen zadá kód z obrázku na promíchané klávesnici.
+  - Nová úloha v [Activity](./features/captcha.md#activity): spojit body ve správném pořadí, bez zvednutí prstu.
+  - Captcha lépe odolává útokům a log úspěšného ověření uvádí absolvovanou úlohu a spotřebovaný čas.
+  - Zpráva captchy se automaticky odešle znovu, pokud byla smazána.
+  - Oprava: @everyone se už nepřiděluje jako [automatická role](./features/onboarding.md#autorole), ani příchozím, ani botům (Discord to při každém příchodu odmítal s chybou).
+- **Den 4 (4. 12.), přepracování uvítací zprávy**:
+  - Nové okno [Vzhled](./features/onboarding.md#welcome-look): zpráva jako embed nebo v novém rozvržení Discordu a pozadí uvítací karty (přechod RaidProtectu, jednobarevné světlé či tmavé, nebo barva podle vašeho výběru s **Premium**).
+  - [Více uvítacích textů](./features/onboarding.md#welcome-text), vybíraných náhodně při každém příchodu: 2, nebo 4 s **Premium**.
+  - Nová proměnná `{user.created}`: datum vytvoření účtu příchozího.
+  - [Tlačítka průvodce serverem](./features/onboarding.md#welcome-buttons): akce vašeho Server Guide se mění v tlačítka na jedno kliknutí.
+  - Text je nepovinný: karta může odejít sama.
+  - Zmínka člena se nastavuje v novém okně [Možnosti](./features/onboarding.md#welcome-mention).
+- **Den 3 (3. 12.)**:
+  - [Automod](./features/automod.md), filtr Jiné servery: [seznamy serverů](./features/automod.md#servers-lists) mají vlastní obrazovku, s o 25 místy více na seznam s **Premium** (50 místo 25).
+  - Nové [přepínače seznamů](./features/automod.md#servers-switches): povolit všechny servery **ověřené** Discordem a **servery s více než 10 000 členy**, zakázat **servery 18+** a **servery s méně než 1 000 členy**. Oba prahy počtu členů lze s **Premium** přizpůsobit.
+  - [ScamLens](./features/scam-images.md): každý seznam katalogu obrázků má [vlastní sankci](./features/scam-images.md#list-sanction) (**Premium**).
+  - AutoMod Discordu: důvod [sankcí](./features/sanctions.mdx#working) uvádí spuštěné pravidlo a cituje zablokovanou část. Zpráva, kterou už Discord zablokoval, se nemaže podruhé a naše filtry ji sankcionují, jen pokud je jejich sankce těžší.
+  - Zkratky v `/settings`: „**Vytvořit jeden za mě**“ přibylo u dalších výběrů kanálů a rolí a roli odmítnutou kvůli citlivým oprávněním lze opravit jedním kliknutím přes „**Odebrat tato oprávnění**“.
+  - Tlačítko „**Vyzkoušet captchu**“ nahoře na obrazovce Captcha otevře [Activity v testovacím režimu](./features/captcha.md#test-mode).
+- **Den 2 (2. 12.), aktualizace captchy**:
+  - Konec klasické captchy: celé ověření prochází [puzzle v Activity](./features/captcha.md#activity), tedy interaktivní captchou. Servery, které ještě používají starou captchu, na ni přejdou automaticky se zachováním svých nastavení a dostanou do logů vysvětlující zprávu. Podrobnosti jsou v [našem článku](/cs/blog/3.7.0-interactive-captcha).
+  - [Pokud se Activity neotevře](./features/captcha.md#fallback), může se člen ověřit v prohlížeči, na stránce, která prochází přes proxy Discordu.
+  - Nové nastavení [souhlasu v Activity](./features/captcha.md#consent): vypnuto, vyžadováno od členů z EHP, nebo od všech.
+  - [Upozornění na obrazovce Captcha](./features/captcha.md#alerts) k oprávněním role **@Neověřený** a ke kanálům, které vidí, lze označit jako vyřízená.
+  - Vyhození plánovaná [lhůtou do vyhození](./features/captcha.md#timeout) se už neztratí, když se bot restartuje.
+  - [Anti-spam](./features/anti-spam.mdx) je tolerantnější ke GIFům odeslaným z Discordu.
+  - Většina starých příkazů přechází z embedů na komponenty V2 Discordu.
+- **Den 1 (1. 12.)**:
+  - [Automod](./features/automod.md), filtr Jiné servery: nová obrazovka [Výjimky](./features/automod.md#servers-ignored). Kromě kanálů může filtr ignorovat role a členy na všech serverech.
+  - Obrazovka nastavení [sankcí](./features/sanctions.mdx#config) je kompaktnější: její volby jsou sdruženy v „**Možnosti synchronizace**“ a „**Nastavení viditelnosti**“.
+  - Opravy:
+    - [Anti-spam](./features/anti-spam.mdx): více oddílů téže stránky se počítá jen jako jeden odkaz a ignorované kanály ignoruje i detekce spamu napříč více kanály.
+    - Soubory `.txt` připojené k logům si ponechávají diakritiku a emoji.
+    - [HoneyPot](./features/honeypot.md) a [ScamLens](./features/scam-images.md) už nesankcionují tutéž zprávu dvakrát.
+    - [Uvítací zpráva](./features/onboarding.md#welcome-buttons) už nepadá, když bylo některé její emoji smazáno.
+    - Chyby u `/joinlock` jsou srozumitelnější.
+
+## Identity Update <span className="badge-experiment">Experiment</span> {#identity-update}
+
+:::info Experiment
+Identity Update je v experimentu a už je dostupný v betě. Jeho obsah se může ještě změnit.
+:::
+
+- Nový příkaz [`/alt`](./features/alt-accounts.md#alt) a [dvojité účty](./features/alt-accounts.md): propojte účty téže osoby, zvolte její hlavní účet a její sankce (ban, vyhození, mute, jail, timeout, softban) se rozšíří na propojené účty. Zrušení sankce u jednoho ji zruší u všech. <SuggestionLink id="404" /> <SuggestionLink id="263" />
+- [Sankce propojených účtů](./features/alt-accounts.md#modes) lze nastavit podle typu, s režimem **Past** a [sankcí za obcházení](./features/alt-accounts.md#evasion) pro propojený účet, který přijde nebo píše během sankce.
+- Propojené účty, které na serveru nejsou, jsou sankcionovány při příchodu.
+- Sankce rozšířená na skupinu se v `/sanctions` a `/modview` stává [skupinovou sankcí](./features/alt-accounts.md#group-sanction): zruší se, smaže nebo upraví najednou pro všechny účty.
+- Logy sankcí uvádějí propojené účty, s tlačítkem „**Propojené účty**“ vedoucím na panel `/alt` ve formátu embedu.
+- Nové nastavení [Jeden účet na osobu](./features/alt-accounts.md#single-account): vedlejší účty se dávají do karantény.
+- [Captcha](./features/captcha.md#activity-alts) rozpoznává dvojité účty: sama propojí účty, u nichž je jisté, že jde o tutéž osobu, a vašemu týmu nabídne pravděpodobné vazby.
+- [Sankce propojených účtů](./features/alt-accounts.md#modes) jsou vyhrazeny pro **Premium**. Bez Premium `/alt` propojuje a zobrazuje účty bez omezení a Jeden účet na osobu zůstává dostupný.
+
+## 3.6.0 Shield Update (28. 10. 2026) {#3-6-0}
+
+- Nový **[DISCON](./features/discon.md)**: úroveň nebezpečí serveru o pěti stupních, nastavitelná jedním kliknutím příkazem `/discon` nebo z [panelu pro tým](./features/discon.md#panel). Každá úroveň server automaticky zpřísní (ověření, captcha, uzavření soukromých zpráv, režim raidu, uzamčení) a [hlasový kanál](./features/discon.md#voice) ukazuje aktuální úroveň.
+- [Anti-spam](./features/anti-spam.mdx) V3, který už je pro všechny aktivní od verze 3.5.0:
+  - Nový detekční engine: přibližné duplicity, opakované odkazy, emoji a nesmysly, flood a spam rozprostřený do více kanálů.
+  - [Předvolby](./features/anti-spam.mdx#presets) a sankce podle rodiny, s [pokročilým režimem](./features/anti-spam.mdx#advanced) pro nastavení každého spouštěče a jeho [doby trvání](./features/anti-spam.mdx#duration).
+  - Nová [volba](./features/anti-spam.mdx#ignore) pro sledování kanálů, jejichž název obsahuje „spam“ a které se dosud vždy ignorovaly. <SuggestionLink id="600" />
+- Nový [preventivní slowmode](./features/slowmode.md) (**Premium**): pomalý režim vybraných kanálů se sám upravuje tak, aby držel tempo zpráv, které nastavíte.
+- [Automod](./features/automod.md):
+  - Nový filtr [Jiné servery](./features/automod.md#servers): pozvánky, přeposlané zprávy, odkazy na kanály nebo události a tagy jiných serverů, v černé nebo bílé listině. Může [ignorovat kanály a kategorie](./features/automod.md#servers-ignored), například váš kanál pro partnerství.
+  - Nový filtr [Přípony souborů](./features/automod.md#files): blokujte skupiny přípon nebo povolte jen některé, na celém serveru nebo po kanálech, i když je soubor maskovaný jinou příponou. Pravidel podle kanálů je víc na serverech **Premium**. <SuggestionLink id="505" />
+  - [Vlastní katalog obrázků](./features/scam-images.md#catalog) služby [ScamLens](./features/scam-images.md) (**Premium**) k blokování vašich vlastních podvodných obrázků.
+- Nový [průvodce instalací](./setup.md#wizard): řízený postup oddíl po oddílu, ochrany navržené podle vašeho serveru a na závěr náhled auditu.
+- Nový **antibot** v [Příchodu botů](./features/onboarding.md#bots): role přidělované automaticky botům, kteří se připojí k serveru, a vyhazování nepovolených botů, s příkazem [`/bypass bot`](./features/onboarding.md#bypass-bot), kterým jednoho z nich pustíte dovnitř. <SuggestionLink id="244" />
+- Nová sankce **Karanténa**, synchronizovaná s [karanténou Discordu](./features/sanctions.mdx#discord-quarantine).
+- Nové [inteligentní spouštění](./features/captcha.md#trigger) captchy: kromě raidů ověřuje i příchozí s podezřelým účtem.
+- [Activity captchy](./features/captcha.md#activity): na serveru **Premium** nahrazuje logo RaidProtectu ikona serveru.
+- [Vyzkoušení captchy](./features/captcha.md#test-mode) už nevyžaduje zapnutí testovacího režimu: váš tým (majitel, **Administrátor** nebo **Spravovat server**) může vždy kliknout na „**Ověřit**“ a vyzkoušet ji, aniž by se uplatnila jakákoli akce.
+- Nová [úvodní stránka RaidProtect](./features/utilities.mdx#activity-home) v Activity: tlačítko „**Launch**“ otevře ukázky našich ochran a minihry s žebříčky, na vašem serveru i v soukromých zprávách s botem.
+- [Uvítací zpráva](./features/onboarding.md#welcome-buttons): každé tlačítko může mít své emoji.
+- [HoneyPot](./features/honeypot.md): nová [prodleva před sankcí](./features/honeypot.md#grace), která dává členovi jednajícímu v dobré víře čas říct, že se spletl.
+- [HoneyPot](./features/honeypot.md#sanction): ban a jail mohou být trvalé.
+- Každá zpráva zablokovaná AutoModem Discordu vytvoří tiché [varování](./features/sanctions.mdx#working) jménem „Discord Automod“. Nevytvoří se, když člen ve stejnou chvíli dostane těžší sankci, a vypíná se nastavením „**Warn za zprávy blokované AutoModem**“ (`/settings`, záložka „**Moderace**“, „**Sankce**“).
+- [`/lock` a `/unlock`](./features/channel-lock.md#lock) zamykají a odemykají celou kategorii a její kanály zůstávají synchronizované. <SuggestionLink id="595" />
+- [`/lock`, `/unlock`](./features/channel-lock.md#lock) a [`/slowmode`](./features/moderation.mdx#slowmode): nová volba `silent`, aby akce proběhla bez oznámení v kanálu.
+- Nové nastavení [mazání zpráv při banu](./features/sanctions.mdx#ban-delete): historie, která se ve výchozím stavu smaže u `/ban`, `?ban` a `/tempban`. <SuggestionLink id="592" />
+- [`/unjail`](./features/moderation.mdx#unjail) odmítne zrušit karanténu (minimální stáří účtu, Discord) a uvede, jak to udělat. Konec jailu ponechá roli člena v karanténě na místě.
+- Opravy:
+  - `/unlock` vrací přesně oprávnění z doby před uzamčením a RaidProtect už nepřichází o svá vlastní přístupová práva.
+  - `/auth` hlásí vypnutou roli místo otevření fiktivní relace.
+  - Člen poslaný do [jailu](./features/moderation.mdx#jail) je odpojen z hlasového kanálu.
+  - Roli neověřených v [captchě](./features/captcha.md) už nelze zvolit jako automatickou roli.
+  - [Minimální stáří účtu](./features/onboarding.md#minage-action): jail se mění v karanténu, která se automaticky zruší, když účet dosáhne požadovaného stáří. Probíhající karantény se upraví při změně minimálního stáří: zruší se, když se sníží nebo vypne, prodlouží se, když se zvýší.
+  - [Authentication Manager](./features/authentication-manager.mdx#manage-methods): passkey lze přejmenovat.
+  - [Samostatná role oprávnění](./features/authentication-manager.mdx#strategies) v Authentication Manageru: oprávnění ke kanálům původní role se přesouvají na roli 🔑.
+  - [`/auth`](./features/authentication-manager.mdx#auth) přidělí více chráněných rolí najednou, jedním příkazem. <SuggestionLink id="601" />
+  - [`/auth`](./features/authentication-manager.mdx#logs-tab): relace se zapisují do kanálu logů Authentication Manageru.
+  - [`/snipe`](./features/moderation.mdx#snipe) upozorní, že je ukládání zpráv do cache vypnuté, a nabídne jeho zapnutí. Jeho použití zapne ukládání do cache automaticky.
+  - Přidáno několik logů.
+  - Člen, který po propuštění znovu spadne do [HoneyPotu](./features/honeypot.md), je opět sankcionován.
+  - Tlačítka pro vytvoření kanálů [DISCON](./features/discon.md) už nezůstávají zašedlá, když byly tyto kanály smazány ručně.
+  - [Minimální stáří účtu](./features/onboarding.md#minage-action): log příchodu z captchy uvádí, že je člen zadržen, a `/bypass minage` jmenuje skutečně uplatněnou akci.
+  - RaidProtect před udělením jailu nebo mute ověří, že má práva k roli a k oprávněním kanálu.
+  - [Anti-spam](./features/anti-spam.mdx) počítá i zprávy, které už smazal filtr [Jiné servery](./features/automod.md#servers): člen, který stále dokola vkládá tutéž pozvánku, je sankcionován.
+  - Různé opravy a opravy překladů.
+
+## 3.5.0 Onboarding Update (19. 10. 2026) {#3-5-0}
+
+- Přepracování **[`/settings`](./setup.md#settings)**: ovládací panel s pěti záložkami (Obecné, Příchody, Ochrana, Moderace, Nástroje), s novým rozhraním Discordu (Components V2) a okny pro zadání u nastavení, která vyžadují text. Odznak **Nové** upozorňuje na nová nastavení. Nastavení [Premium](/cs/premium) zůstávají viditelná: Premium se vyžaduje jen k jejich změně. <SuggestionLink id="583" />
+- Příchody:
+  - Nová [uvítací zpráva](./features/onboarding.md#welcome-message) s uvítací kartou na jméno člena, proměnnými a tlačítky. Neodesílá se, dokud je aktivní režim raidu nebo Join lock, aby se nevítaly účty z raidu. <SuggestionLink id="110" />
+  - [Automatické role](./features/onboarding.md#autorole) mají nově vlastní nastavení, oddělené od captchy, a přijímají více rolí. Přidělují se po úspěšném ověření. <SuggestionLink id="586" /> <SuggestionLink id="166" />
+  - [Minimální stáří účtu](./features/onboarding.md#minage) nabízí [více akcí](./features/onboarding.md#minage-action): vyhodit příliš nový účet, dát ho do jailu, dokud nedosáhne požadovaného stáří, nebo ho zadržet na captchě, kterou bude moct vyřešit až po dosažení tohoto stáří. <SuggestionLink id="555" />
+  - Během raidu si zvolíte reakci [Auto RaidMode](./features/raid-mode.md#action): blokovat pozvánky, vyhazovat příchozí (**Premium**), posílat je k captchě, nebo je nechat čekat na captchě do konce raidu. Jen blokování pozvánek stále vyžaduje, aby měl server zapnutou komunitu Discordu.
+  - [Captcha](./features/captcha.md) získává [režim zobrazení](./features/captcha.md#display-mode) Panel a [spouštění](./features/captcha.md#trigger) Automaticky nebo Neustále. Její nastavení upozorňuje na kanály a role, které umožňují ověření obejít, s tlačítkem pro jejich opravu.
+  - V režimu Panel se captcha [otevře, aniž byste opustili Discord](./features/captcha.md#activity): puzzle těžší pro roboty, v barvách vašeho serveru. Je-li výsledek pochybný, váš tým dostane hlášení a rozhodne, zda člena pustí dovnitř, nebo ne.
+  - Nový [testovací režim](./features/captcha.md#test-mode): váš tým může captchu projít na zkoušku, aniž by se uplatnila jakákoli akce.
+- Ochrana:
+  - [Authentication Manager](./features/authentication-manager.mdx) se nyní nastavuje v `/settings` a jeho ověřovací stránky jsou přeložené.
+  - [Uzavření soukromých zpráv](./features/dm-lock.mdx) se nastavuje v okně pro zadání.
+- Moderace:
+  - Nový příkaz [`/onduty`](./features/moderation.mdx#onduty) a role ve službě, která označuje dostupné moderátory.
+  - Nové panely [`/display staff`](./features/display.mdx#staff) k zveřejnění v kanálech týmu: převzetí role, přechod do služby, připomenutí užitečných příkazů.
+  - `/discord-sanctions` zobrazuje globální statistiky, když není uveden žádný uživatel.
+- Nástroje:
+  - Nový příkaz [`/inviteinfo`](./features/utilities.mdx#inviteinfo). `/userinfo` a `/inviteinfo` se dají nainstalovat i na váš účet, abyste je mohli používat všude.
+  - Nový příkaz [`/privacy`](./features/utilities.mdx#privacy) a nové nastavení **Cache zpráv**, nezbytné k tomu, aby [`/snipe`](./guides/malfunctions.md#snipe) našel smazané zprávy.
+  - [`/feedback`](./features/utilities.mdx#feedback) nabízí diagnostiku, když nahlásíte problém s anti-spamem.
+- Obecné:
+  - RaidProtect nyní mluví [11 jazyky](./language.md), přibyla italština, turečtina, vietnamština, japonština a zjednodušená i tradiční čínština. Ve výchozím stavu [sleduje jazyk serveru](./language.md#follow). <SuggestionLink id="575" /> <SuggestionLink id="585" />
+  - Nové [časové pásmo](./setup.md#timezone) serveru, které využívají přehledy Transparentnosti.
+  - [Příkazy ve zprávách](./guides/prefix.md) a jejich [oprávnění](./guides/prefix.md#permissions) se nastavují ve dvou samostatných obrazovkách. Oprávnění příkazů nastavená v Discordu (Integrace) se vztahují i na sankce z nabídky „Sankcionovat“ (pravé kliknutí na člena).
+  - [Přizpůsobení bota](./setup.md#customize) (**Premium**) se nyní nastavuje v `/settings`.
+- Různé opravy a opravy překladů.
+
+## 3.4.0 Antispam Update (18. 7. 2026) {#3-4-0}
+
+- [Anti-spam](./features/anti-spam.mdx) V2:
+  - **Spam napříč kanály**: vyhrazená sankce, když se spam rozšíří do více kanálů (ve výchozím stavu Jail, minimálně Timeout).
+  - Nový [spouštěč](./features/anti-spam.mdx#triggers) **spam příloh** (ve výchozím stavu vypnutý).
+  - [Simulace](./features/anti-spam.mdx#simulation), která pomáhá pochopit, proč byl spam sankcionován, nebo ne.
+  - Zprávy se spamem se nyní **mažou bez ohledu na sankci** (ban, jail, mute, vyhození nebo timeout).
+  - **Sankci anti-scamu lze nastavit** v [nabídce sankcí anti-spamu](./features/anti-spam.mdx#triggers) a ve výchozím stavu se řídí [sankcí HoneyPotu](./features/honeypot.md#sanction); incidenty anti-scamu se sankcionují a logují okamžitě. <SuggestionLink id="573" />
+  - Každý spouštěč lze vypnout samostatně novou volbou **Vypnout** a úrovně citlivosti nahradil jednoduchý přepínač.
+  - Sankce **Mute** a **Jail** přecházejí na timeout s horní hranicí, když odpovídající role není nastavená.
+  - Selfboti odesílající rich embedy jsou detekováni a podvody zablokované ScamLensem se počítají do počtu nahlášených účtů v [HoneyPotu](./features/honeypot.md).
+- Kompletní přepracování systému **[Nahlášení](./features/reports.md)**: <SuggestionLink id="503" />
+  - Nahlášení se nyní sdružují do **incidentů**: více nahlášení směřujících na téhož člena se sloučí do jednoho incidentu, s [nastavitelným režimem sdružování](./features/reports.md#group).
+  - Příkazy pro nahlášení nyní otevírají **okno s důvodem**, s nabídkou „co nahlašujete“ u nahlášení profilu (včetně hlasové aktivity a aktivity v soukromých zprávách).
+  - Každý incident nyní otevře pod nahlášením **vlákno**: profilovou kartu nahlášeného člena, záhlaví s důvodem u každé zprávy, jméno rozhodujícího moderátora a poznámky k zamítnutí.
+  - Nové [upozornění nahlašovatele](./features/reports.md#notify): nahlašovatelé mohou dostat soukromou zprávu, když je jejich nahlášení vyřízeno, s nastavitelnou mírou podrobností (až po verdikt přijato/zamítnuto). <SuggestionLink id="550" />
+  - Nová [důvěryhodná role](./features/reports.md#trusted-role) (**Premium**): důvěryhodní členové mohou při nahlášení udělit **preventivní timeout na 24 h** a jejich naléhavá nahlášení znovu zmíní moderátorskou roli.
+  - Nová [ochrana před falešnými nahlašovateli](./features/reports.md#bad-reporters): opakující se falešní nahlašovatelé mohou být rozpoznáni, zablokováni nebo automaticky sankcionováni (práh, okno a režim jsou nastavitelné).
+  - Otevřené incidenty se automaticky uzavřou, když je člen sankcionován.
+  - Preventivní sankce se při přijetí nahlášení přepíší a při zamítnutí zruší.
+- Nový systém **[Transparentnosti](./features/transparency.md)**:
+  - [Pravidelné přehledy](./features/transparency.md#recaps) moderátorské aktivity serveru, zveřejňované automaticky podle nastavitelného plánu.
+  - Nový [veřejný modlog](./features/transparency.md#modlog): sankce lze zveřejňovat ve veřejném kanálu, filtrované podle typu a zdroje, s vytvořením kanálu #veřejný-modlog jen pro čtení jedním kliknutím.
+  - Nový [příkaz `/transparency`](./features/transparency.md#command), který na požádání zobrazí přehled posledního uplynulého období.
+- Nový [příkaz `/audit`](./features/audit.md): kompletní **bezpečnostní audit** serveru s celkovým skóre, [podrobnými kontrolami](./features/audit.md#checks) (úroveň ověření, oprávnění, kanály) a [opravami jedním kliknutím](./features/audit.md#fix). Administrátorské role lze do Authentication Manageru zahrnout přímo z auditu.
+- Nový [režim vyhazování](./features/raid-mode.md#kick-mode) (**Premium**) pro režim raidu a Join lock: noví příchozí jsou vyhazováni se soukromou zprávou s vysvětlením a tlačítkem s pozvánkou k návratu, místo nativního pozastavení pozvánek. Nový [příkaz `/bypass raid`](./features/raid-mode.md#bypass-raid) pustí dovnitř vybrané uživatele, dokud je aktivní. <SuggestionLink id="144" />
+- [Příkazy ve zprávách](./guides/prefix.md#permissions) se nyní mohou řídit **oprávněními příkazů Discordu** (záložka Integrace) novou volbou v `/settings`. <SuggestionLink id="369" />
+- RaidProtect nyní odpovídá pod **bezpečnostními upozorněními Discordu**, pokud je způsobilo [Uzavření soukromých zpráv](./features/dm-lock.mdx): cituje upozornění a vysvětluje, kde nastavení upravit.
+- Log vyhození kvůli [minimálnímu stáří účtu](./features/raid-mode.md#minage) nyní uvádí požadovaný práh jako časové razítko.
+- Nastavení a instalace:
+  - Hlavní nabídka `/settings` je přeuspořádána do logických řádků.
+  - Zpráva instalace nyní přímo odkazuje na příkazy a nabízí tlačítko pro změnu kanálu logů.
+  - Tlačítko **vypnout captchu** se nabízí, když byl kanál captchy smazán.
+- Vnitřní migrace vrstvy Discordu na sdílené knihovny (`@fca.gg/discord`), aby další aktualizace byly rychlejší.
+- Opravy:
+  - Srozumitelnější chybové zprávy, které rozlišují **timeout** a **mute** a cíle s administrátorskými právy od blokací kvůli hierarchii rolí.
+  - Oprava automatického převodu timeoutů z AutoModu Discordu.
+  - Oprava `/serverinfo`: přístup k vlastní URL, pravidlům a statistikám.
+  - Oprava aliasu `/discord-sanctions` a používání prefixu příkazů ve zprávách.
+  - Oprava Jailu udělovaného administrátorům s režimem nahrazení rolí.
+  - Zpřísnění ověřování URL webhooků.
+  - Různé opravy: logy sankcí, captcha, zprávy Uzavření soukromých zpráv, moderátorské poznámky, detekce Premium.
+  - Různé opravy překladů.
+
+## 3.3.3 (30. 4. 2026) {#3-3-3}
+
+- Nový [příkaz `/modview`](./features/moderation.mdx#modview), který otevře centralizovaný moderátorský přehled člena (sankce, poznámka, snipe). <SuggestionLink id="544" />
+- Nový [příkaz `/note`](./features/moderation.mdx#note) pro přidání nebo úpravu moderátorské poznámky člena. <SuggestionLink id="545" />
+- Nový [příkaz `/nick`](./features/moderation.mdx#nick) pro změnu nebo obnovení přezdívky člena na serveru.
+- Přizpůsobení **avataru**, **banneru** a **stylu psaní přezdívky** RaidProtectu (**Premium**).
+- Nový modul **[HoneyPot](./features/honeypot.md)**: kanál-past, který automaticky sankcionuje napadené účty a spamovací roboty a plní katalog ScamLens. <SuggestionLink id="560" />
+- Nové zpracování příkazů ve zprávách.
+- Automatické doplňování u parametrů `duration` lomítkových příkazů.
+- Sankce:
+  - Nový [příkaz `/softban`](./features/moderation.mdx#softban), který člena zabanuje a poté mu ban zruší, aby se smazaly jeho zprávy.
+  - Nová [volba `silent`](./features/moderation.mdx) u všech sankčních příkazů, aby cíl nebyl upozorněn soukromou zprávou. <SuggestionLink id="545" />
+  - Nový [parametr `delete-messages`](./features/moderation.mdx#ban) u příkazů `/ban` a `/tempban` pro smazání historie zpráv.
+  - Nový režim [Nahradit všechny role](./features/sanctions.mdx#jail-roles): sankce Jail odebere členovi po dobu uvěznění všechny role a při propuštění je obnoví. <SuggestionLink id="552" />
+  - Možnost [úplně vypnout sankce](./features/sanctions.mdx#disable) na serveru.
+  - Možnost přidat [důvod k `/sanctions delete`](./features/sanctions.mdx#delete).
+  - Zobrazení **konečné doby trvání** vedle časového razítka v lozích sankcí s dobou trvání.
+  - Lepší sledování potvrzení doručení soukromých zpráv o sankcích: doručeno, zavřené soukromé zprávy, vypršelo, tiše.
+  - Tlačítko s **pozvánkou na server** v oznamovacích soukromých zprávách po vyhození, softbanu nebo dočasném banu. <SuggestionLink id="570" />
+- Nový [příkaz `/serverinfo`](./features/utilities.mdx#serverinfo) pro zobrazení informací o serveru. <SuggestionLink id="264" />
+- Nový [příkaz `/snipe`](./features/moderation.mdx#snipe), který získá poslední smazanou zprávu z kanálu nebo od uživatele za poslední hodinu (dočasné řešení, než vyjde aktualizace logů).
+- Nový [příkaz `/feedback`](./features/utilities.mdx#feedback) pro sdílení názoru, návrhu nebo nahlášení chyby přímo z Discordu.
+- Volba **doby trvání** u sankcí udělovaných [anti-spamem](./features/anti-spam.mdx#duration). <SuggestionLink id="559" />
+- Možnost **automaticky uzavřít soukromé zprávy** při zapnutí [Auto RaidMode](./features/raid-mode.md#close-dm). <SuggestionLink id="521" />
+- Timeouty udělené AutoModem Discordu se automaticky [převádějí na mute přes roli](./features/sanctions.mdx#mute-threshold), pokud překročí nastavený práh mute (ve **veřejné betě pro servery Premium**).
+- Nový parametr `[duration]` u příkazů [`/lock`](./features/channel-lock.md#lock-duration) a [`/slowmode`](./features/moderation.mdx#slowmode), aby se změna uplatnila dočasně. <SuggestionLink id="515" />
+- Opravy:
+  - Oprava chyb při vypršení sankcí.
+  - Různé opravy překladů.
+
+## 3.3.2 (20. 3. 2026) {#3-3-2}
+
+- Nový systém **[Authentication Manager](./features/authentication-manager.mdx)** (AM) k ochraně přístupu k rolím Discordu pomocí ověření.
+  - Nový [příkaz `/auth`](./features/authentication-manager.mdx#auth) k ověření a získání chráněné role.
+  - Nový [příkaz `/auth-profile`](./features/authentication-manager.mdx#auth-profile) pro správu svého ověřovacího profilu (PIN, OTP, passkeys).
+  - Nový [příkaz `/auth-settings`](./features/authentication-manager.mdx#auth-settings) k nastavení chráněných rolí a oprávněných uživatelů.
+  - Systém [bezpečnostních stupňů](./features/authentication-manager.mdx#grades) (S až E) podle nastavených metod.
+  - Podpora [passkeys (WebAuthn)](./features/authentication-manager.mdx#methods), [kódů PIN](./features/authentication-manager.mdx#methods) (jednoduchých i posílených) a [OTP (2FA)](./features/authentication-manager.mdx#methods).
+  - Dočasné relace s vypršením a automatickým odvoláním.
+  - Systém správců s horní hranicí oprávnění.
+- Logy:
+  - Nový engine logů v rámci přípravy na vyhrazenou aktualizaci.
+  - Logy hromadného mazání z `/clear`.
+  - Logy změn nastavení Anti-Scam a Auto RaidMode.
+- Nový systém **Premium**.
+  - Vyšší limity pro Authentication Manager a informační panely.
+  - Přizpůsobitelné [názvy sankcí](./features/sanctions.mdx#custom-names) (název, sloveso a znění soukromé zprávy).
+  - Předběžný přístup k novým experimentálním funkcím.
+- Detekce a zamezení vydávání se za RaidProtect.
+- Opravy:
+  - Oprava chyb při unmute a untimeout.
+  - Oprava nastavení Jailu.
+  - Oprava „zablokovaného antispamu“ na některých serverech.
+  - Různé opravy překladů.
+- Výkon a stabilita:
+  - Optimalizace cache členů, oprávnění a zpráv.
+  - Vypršení sankcí je nyní přesné na sekundu.
+
+## 3.3.1 (9. 2. 2026) {#3-3-1}
+
+- [Internacionalizace](./language.md) (přibyla němčina, španělština a portugalština).
+- Nový systém **[Jailu](./features/sanctions.mdx#jail)**.
+  - Nový [příkaz `/jail`](./features/moderation.mdx#jail) k uvěznění člena.
+  - Nový [příkaz `/tempjail`](./features/moderation.mdx#tempjail) k dočasnému uvěznění člena.
+  - Nový [příkaz `/unjail`](./features/moderation.mdx#unjail) k propuštění člena.
+  - Nastavení role Jail a informačního kanálu přes `/settings`.
+- Nový systém **[Mute přes roli](./features/sanctions.mdx#mute)**: nad [nastavitelným prahem](./features/sanctions.mdx#mute-threshold) bot přidělí roli Mute místo timeoutu Discordu.
+  - Příkazy `/timeout` a `/untimeout` se mění na [`/mute`](./features/moderation.mdx#timeout) a [`/unmute`](./features/moderation.mdx#untimeout). Pod prahem se ve výchozím stavu dál používá timeout Discordu.
+  - Nový parametr `[force_timeout]`, který vynutí timeout Discordu bez ohledu na dobu trvání.
+- [Sankcionování přes kontextovou nabídku](./features/moderation.mdx#context-menu) (pravé kliknutí na profil).
+- Nový [příkaz `/my-sanctions`](./features/utilities.mdx#my-sanctions), aby si členové mohli zobrazit své vlastní sankce.
+- Nové nastavení [Soukromí sankcí](./features/sanctions.mdx#sanctions-privacy) k řízení přístupu k osobním sankcím.
+- Nové nastavení [Zobrazování médií](./features/sanctions.mdx#show-medias) v důvodech sankcí.
+- Vizuální přepracování filtrů v [`/sanctions search`](./features/sanctions.mdx#search) a přidání filtru [typ moderátora](./features/sanctions.mdx#search).
+- [Import / export sankcí](./features/sanctions.mdx#import-export) přes bota podpory.
+- Systém **[informačních panelů](./features/display.mdx)** (`/display public`).
+- Nový systém **[blokování členů](./features/utilities.mdx#block)** u některých funkcí RaidProtectu na serveru.
+  - Nový [příkaz `/block add`](./features/utilities.mdx#block-add).
+  - Nový [příkaz `/block remove`](./features/utilities.mdx#block-remove).
+  - Nový [příkaz `/block list`](./features/utilities.mdx#block-list).
+- Nový [příkaz `/prune`](./features/utilities.mdx#prune) k vyhazování neaktivních členů s přesnějšími podmínkami. <SuggestionLink id="256" />
+- Nový [příkaz `/channel clear`](./features/utilities.mdx#channel-clear) ke smazání a opětovnému vytvoření kanálu. <SuggestionLink id="543" />
+- Logy pro příkazy `/bypass`. <SuggestionLink id="546" />
+- Nový modul **Anti-Scam**.
+- Opravy:
+  - Lepší správa captchy.
+  - Oprava ověřování prefixů.
+  - Opravy překladů.
+- Výkon a stabilita:
+  - Nový překladový framework ([`@fca.gg/hermes` v1.2.1](https://github.com/FCAgreatgoals/hermes)).
+
+## 3.3.0 Moderation Update (19. 12. 2025) {#3-3-0}
+
+- Nová funkce **[Historie sankcí](./features/sanctions.mdx)**.
+  - Nový [příkaz `/sanctions search`](./features/sanctions.mdx#search).
+  - Nový [příkaz `/sanctions info`](./features/sanctions.mdx#info).
+  - Nový [příkaz `/sanctions edit`](./features/sanctions.mdx#edit).
+  - Nový [příkaz `/sanctions delete`](./features/sanctions.mdx#delete).
+  - Sankce z automodu se přidávají do historie sankcí.
+  - Bany, vyhození a timeouty se přidávají do historie a logují se. <SuggestionLink id="151" />
+  - Potvrzení doručení soukromé zprávy s oznámením o sankci.
+- Nové logy pro sankce.
+- Možnost nastavit kanál logů věnovaný sankcím. <SuggestionLink id="466" />
+- Nový [příkaz `/warn`](./features/moderation.mdx#warn). <SuggestionLink id="52" />
+- Nový [příkaz `/untimeout`](./features/moderation.mdx#untimeout). <SuggestionLink id="52" />
+- Nový [příkaz `/tempban`](./features/moderation.mdx#tempban). <SuggestionLink id="524" />
+- [RaidMode](./features/raid-mode.md#raid-mode) a [Auto RaidMode](./features/raid-mode.md#duration) se po určité době automaticky vypínají. <SuggestionLink id="37" />
+- Nový parametr [duration] pro [příkaz `/raidmode`](./features/raid-mode.md#raid-mode). <SuggestionLink id="37" />
+- Nový [příkaz `/joinlock`](./features/join-lock.mdx) k uzavření pozvánek na dobu neurčitou.
+- Nový [příkaz `/channel duplicate`](./features/utilities.mdx#channel-duplicate) k přesnému zduplikování kanálu. <SuggestionLink id="225" />
+- Nový příkaz `/changelog` a tlačítka v `/settings` a `/about` pro zobrazení seznamu změn.
+- Potvrzení doručení soukromé zprávy o [minimálním stáří](./features/raid-mode.md#minage).
+- Opravy:
+  - Lepší správa cooldownů.
+  - Oprava různých chyb v překladech.
+  - Zvýšení maximální délky důvodů sankcí (512).
+- Výkon a stabilita:
+  - Optimalizace cache zpráv.
+  - Optimalizace ukládání v databázi.
+  - Správa vypršení sankcí (`@fca.gg/midway` v1.3.2).
+  - Přepracování správy emoji ([`@fca.gg/glyph` v1.1.1](https://github.com/FCAgreatgoals/glyph)).
+
+## 3.2.1 (3. 9. 2025) {#3-2-1}
+
+- Nový [příkaz `/ds`](./features/utilities.mdx#discord-sanctions), který umožňuje zobrazit sankce uživatele na Discordu.
+- Anti-spam nyní umí zastavit spam lomítkových příkazů.
+- Nový spouštěč anti-spamu: [Spam externích příkazů](./features/anti-spam.mdx#triggers).
+- Nový [příkaz `/slowmode`](./features/moderation.mdx#slowmode), který umožňuje zapnout nebo změnit pomalý režim kanálu.
+- Nový [příkaz `/unban`](./features/moderation.mdx#unban). <SuggestionLink id="296" />
+- Nový [příkaz `/bypass captcha`](./features/captcha.md#bypass), který přijme uživatele, jemuž se nedaří captchu vyřešit.
+- Nový parametr [reason] pro [příkazy `/lock` a `/unlock`](./features/channel-lock.md). <SuggestionLink id="516" />
+- Opravy:
+  - Různé chyby v překladech.
+  - Lepší zohlednění **důvodu** v příkazu `/timeout`.
+  - Optimalizace doby startu bota a doby provádění příkazů.
+  - Opravy výkladu a ověřování příkazů s prefixem.
+  - Oprava chyb souvisejících s **výchozími avatary**.
+
+## 3.2.0 Protection Update (10. 7. 2025) {#3-2-0}
+
+- Nová funkce [Uzavření soukromých zpráv](./features/dm-lock.mdx).
+- Volba [sankcí](./features/anti-spam.mdx#triggers) udělovaných anti-spamem. <SuggestionLink id="85" />
+- Nové [logy anti-spamu](./features/anti-spam.mdx#logs) (lepší přehled o detekcích).
+- Zapnutí [minimálního stáří účtu](./features/raid-mode.md#minage) bez captchy. <SuggestionLink id="314" />
+- Nový [příkaz /bypass minage](./features/raid-mode.md#bypass-minage), který přijme uživatele, jenž nemá požadované stáří účtu. <SuggestionLink id="447" />
+- Úplné přepracování [příkazu `/userinfo`](./features/utilities.mdx#userinfo).
+- Nové logy při důležitých změnách nastavení bota.
+- Opravy:
+  - Anti-spam nyní funguje ve vláknech.
+  - [Příkaz `/lock`](./features/channel-lock.md) nyní podporuje kanály fóra a médií a spolu s kanály zamyká i vlákna.
+  - [Captcha](./features/captcha.md) už neblokuje nové členy, když bot nemá potřebná oprávnění.
+  - Oprava chyby [příkazu `/clear`](./features/moderation.mdx#clear), když bot nemá v kanálu potřebná oprávnění.
+- Vylepšené UI/UX:
+  - Upřesnění, že do výběrových nabídek členů, rolí a kanálů lze psát.
+  - Kontrola přítomnosti funkce `COMMUNITY` při nastavování Auto RaidMode.
+- Výkon a stabilita:
+  - Přepracování správy emoji ([`@fca.gg/glyph` v0.1.0](https://github.com/FCAgreatgoals/glyph)).
+  - Kratší doba startu a monitorování clusterů (`@fca.gg/midway` v1.3.1).
+  - Lepší správa rate limitů a nižší latence (`@fca.gg/iris` v1.1.4).
+  - Integrace Sentry pro správu chyb a lepší podpora vývoje ([`@fca.gg/kino` v1.0.0](https://github.com/FCAgreatgoals/kino)).
+
+## 3.1.1 (21. 5. 2025) {#3-1-1}
+
+- Nová funkce [Tag role](./features/tag-role.md). <SuggestionLink id="512" />
+- Nový moderátorský příkaz [`/timeout`](./features/moderation.mdx#timeout). <SuggestionLink id="52" />
+- Automatické sledování aktualizací v obecném kanálu logů každého serveru.
+- Výkon a stabilita:
+  - Vyčištění trvalých stavů antispamu.
+  - Oprava úniků paměti.
+  - Optimalizace volání databáze.
+  - Celkové zrychlení bota.
+
+## 3.1.0 Interactions Update (12. 3. 2025) {#3-1-0}
+
+- Přidání **lomítkových příkazů**. <SuggestionLink id="463" />
+- [Internacionalizace](./language.md) (přibyla angličtina). <SuggestionLink id="109" />
+- Nová funkce [`/report`](./features/reports.md). <SuggestionLink id="164" />
+- Nové příkazy pro nastavení:
+  - [`/settings`](./setup.md#settings) v podobě interaktivního panelu.
+  - [`/setup`](./setup.md#install) v podobě onboardingu.
+- Pokročilé nastavení:
+  - Zapínání a vypínání každé funkce zvlášť. <SuggestionLink id="356" />
+  - Volba lhůty a počtu pokusů před vyhozením [captchou](./features/captcha.md#config). <SuggestionLink id="363" />
+  - Možnost zvolit kanál pro ověření u [captchy](./features/captcha.md). <SuggestionLink id="385" />
+  - Ignorování uživatelů, rolí a kategorií v [antispamu](./features/anti-spam.mdx#ignore). <SuggestionLink id="362" />
+  - Volba [prefixu hybridních příkazů](./guides/prefix.md). <SuggestionLink id="103" />
+  - Volba, zda [příkaz `/lock`](./features/channel-lock.md) přejmenuje uzamčený kanál přidáním `🔒`.
+- Lepší UX:
+  - Prefix se zobrazí při pingnutí bota, zmínka bota funguje jako univerzální prefix. <SuggestionLink id="193" />
+  - Vypnutí [captchy](./features/captcha.md) už nemaže související roli a kanál. <SuggestionLink id="43" />
+  - Automatická detekce problémů s oprávněními u kanálů a rolí. <SuggestionLink id="65" />
+  - Automatická kontrola viditelnosti kanálu pro ověření v procesu uvítání na Discordu.
+  - Sjednocení zpráv.
+- Lepší výkon a stabilita bota.
+
+## 3.0.0 (14. 1. 2023) {#3-0-0}
+
+- Kompletní přepis s cílem připravit budoucí aktualizace a stabilizovat bota.
+- Oprava všech dosud známých chyb.
+- [Příkaz `?raidmode`](./features/raid-mode.md) nyní používá funkci „Pozastavit pozvánky“.
+- Automatické odeslání soukromé zprávy dotčenému členovi při udělení sankce. <SuggestionLink id="426" />
+
+## 2.2.0 (13. 4. 2020) {#2-2-0}
+
+- Zlepšení výkonu bota.
+- Významné změny ve vnitřní architektuře projektu.
+
+## 2.1.3 (13. 10. 2019) {#2-1-3}
+
+- Odstranění černé listiny a souvisejících příkazů.
+- Možnost zabanovat libovolného uživatele podle jeho identifikátoru, i když není na dotčeném serveru. <SuggestionLink id="113" /> <SuggestionLink id="148" /> <SuggestionLink id="398" />
+- Zobrazení důvodu banu v odpovědi [příkazu `?ban`](./features/moderation.mdx#ban).
+- [Příkaz `?raidmode`](./features/raid-mode.md) nyní vyžaduje oprávnění vyhazovat členy.
+- Změna doby do vyhození, pokud není captcha dokončena (5 min). <SuggestionLink id="129" />
+- Různá vnitřní vylepšení.
+
+## 2.1.2 (17. 4. 2019) {#2-1-2}
+
+- Přidání [příkazu `?userinfo`](./features/utilities.mdx#userinfo). <SuggestionLink id="29" />
+- ~~Přidání příkazů `?lockall` a `?unlockall`~~ (funkce odstraněna).
+- Přidání příkazů [`?kick`](./features/moderation.mdx#kick) a [`?ban`](./features/moderation.mdx#ban).
+- Přidání [min-age u captchy](./features/raid-mode.md#minage) (možnost nastavit minimální stáří účtu pro přístup na server).
+- Možnost nastavit automatické mazání zpráv, kterými se příkazy vyvolávají. <SuggestionLink id="26" />
+- Kanál logů se automaticky znovu vytvoří, pokud byl smazán.
+- Přepracování připojení k databázi.
+- Opravy chyb a různá vylepšení.
+
+## 2.1.1 (21. 2. 2019) {#2-1-1}
+
+- Odstranění `?settings captcha` (nahrazeno příkazem `?captcha`).
+- Přidání možnosti nastavit [kanál logů](./features/captcha.md#logs) pro captchu.
+- Přidání [autorole](./features/captcha.md#autorole) kompatibilní s captchou. <SuggestionLink id="508" />
+- Zjednodušení [captchy](./features/captcha.md) (je nutných 5 ze 6 správných písmen).
+- Další drobné úpravy.
+
+## 2.1.0 (16. 2. 2019) {#2-1-0}
+
+- Přidání captchy (`?settings captcha`). <SuggestionLink id="11" />
+- Přidání úrovně zabezpečení anti-spamu (`?settings spamlevel`). <SuggestionLink id="25" />
+- Přidání příkazů `?about` a `?invite`.
+- Přidání [příkazu `?clear`](./features/moderation.mdx#clear).
+- Různé úpravy a opravy chyb.
+
+## 2.0.1 (4. 2. 2019) {#2-0-1}
+
+- Přepsání nápovědy (`?help`).
+- Odstranění chyb v [`?lock`](./features/channel-lock.md#lock) a [`?unlock`](./features/channel-lock.md#unlock).
+
+## 2.0.0 (26. 1. 2019) {#2-0-0}
+
+- Přidání [anti-spamu](./features/anti-spam.mdx).
+- Přidání [automatického režimu raidu](./features/raid-mode.md#config).
+- Přidání kanálu logů.
+- Přidání nastavení bota.
+- Přidání [uzamykání kanálů](./features/channel-lock.md).

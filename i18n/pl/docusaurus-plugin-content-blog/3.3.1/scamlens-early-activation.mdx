@@ -1,0 +1,68 @@
+---
+title: 'ScamLens: koniec ze spamem obrazami krypto na Discordzie'
+tags: [threats]
+authors: [zallom]
+image: ./assets/rp-scamlens.webp
+slug: scamlens-early-activation
+date: 2026-02-14
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Duża fala spamu związana z **oszustwem „obrazów krypto”** skłoniła nas do wcześniejszego włączenia trybu `Deletion` w **RaidProtect ScamLens**, naszym module analizy obrazów przeciw oszustwom.
+
+![RaidProtect ScamLens: zagrożenie odparte 14.02.2026](./assets/rp-scamlens.webp)
+
+{/* truncate */}
+
+## 🛡️ Szczegóły spamu {#threat}
+
+Dwie masowe fale spamu miały miejsce <Timestamp value={1771023600} format="D" />, między <Timestamp value={1771023600} format="T" /> a <Timestamp value={1771068391} format="T" />. Ponad **2 500 przejętych kont** posłużyło do wysłania ponad **10 000 wiadomości** z tego typu obrazami. Te liczby to tylko to, co zaobserwowaliśmy na 340 000 serwerów chronionych przez RaidProtect. Skoro Discord ma miliony aktywnych serwerów, rzeczywisty rozmiar tego ataku można szacować na **kilkaset tysięcy wiadomości** na całej platformie.
+
+Oszustwo „obrazów krypto” polega na masowym wysyłaniu **4 obrazów** namawiających użytkowników do kupna fałszywych kryptowalut, na jak największej liczbie kanałów.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+#### Fala 1 {#wave-1}
+![Wystąpienia na minutę: fala 1 (00:00 do 01:25)](../../../../blog/3.3.1/assets/0000_0125.webp)
+
+#### Fala 2 {#wave-2}
+![Wystąpienia na minutę: fala 2 (10:21 do 11:25)](../../../../blog/3.3.1/assets/1021_1125.webp)
+
+Wobec ogromnej liczby fałszywych wiadomości wcześniej włączyliśmy tryb `Deletion` w **ScamLens**, wprowadzony w trybie `Learning` w [aktualizacji 3.3.1](/blog/3.3.1-jail-and-mute#changelog).
+Ten moduł analizuje obrazy wysyłane na Twoich serwerach i teraz automatycznie usuwa te rozpoznane jako oszukańcze (żadna konfiguracja nie jest potrzebna).
+
+### Co dalej? {#next}
+
+Tryb `Sanction` zostanie włączony wkrótce: oprócz usuwania oszukańczych obrazów ScamLens będzie automatycznie nakładać na nadawcę **jednodniowy timeout**. Postanowiliśmy nie banować tych kont, bo to niemal wyłącznie **przejęte konta**, a ban ukarałby prawdziwego właściciela. Timeout pozwala natychmiast unieszkodliwić zagrożenie, do czasu aż właściciel odzyska kontrolę nad kontem.
+
+:::info 🔒 Celowo niejawne działanie
+Ze względów bezpieczeństwa nie ujawniamy i nie będziemy ujawniać metod wykrywania używanych przez ScamLens. To podejście „czarnej skrzynki” ma uniemożliwić oszustom dostosowanie technik tak, by obejść nasze zabezpieczenia.
+:::
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Jak zablokować spam obrazami na Discordzie? {#antispam-images}
+[Dodaj RaidProtect](https://raidprotect.bot/invite) do swojego serwera. ScamLens jest domyślnie włączony i usunie wszystkie obrazy rozpoznane jako oszukańcze, żadna dodatkowa konfiguracja nie jest potrzebna.
+
+#### Jak chronić się przed oszustwem z obrazami krypto na Discordzie? {#arnaque-images-crypto}
+Wystarczy [dodać RaidProtect](https://raidprotect.bot/invite). ScamLens automatycznie wykryje i usunie oszukańcze obrazy.
+
+#### Jak powstrzymać boty spamujące na moim serwerze Discord? {#anti-spam-bots}
+Oprócz ScamLens włącz [captcha](/docs/features/captcha) RaidProtect, by uniemożliwić automatycznym kontom dołączanie do serwera.
+
+---
+
+:::tip 📚 Przydatne zasoby
+- 🔗 [Dodaj RaidProtect do swojego serwera](https://raidprotect.bot/invite)
+- 📘 [Zobacz pełną dokumentację](https://docs.raidprotect.bot/)
+- 💡 [Prześlij sugestię lub opinię](https://suggestions.raidprotect.bot/)
+- 📣 [Śledź ogłoszenia i dołącz do społeczności](https://raidprotect.bot/discord)
+:::

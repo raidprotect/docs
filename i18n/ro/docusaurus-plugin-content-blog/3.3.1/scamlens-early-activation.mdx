@@ -1,0 +1,68 @@
+---
+title: 'ScamLens: sfârșitul spamului cu imagini crypto pe Discord'
+tags: [threats]
+authors: [zallom]
+image: ./assets/rp-scamlens.webp
+slug: scamlens-early-activation
+date: 2026-02-14
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Un val important de spam legat de **escrocheria cu „imagini crypto”** ne-a determinat să activăm anticipat modul `Deletion` al **RaidProtect ScamLens**, modulul nostru de analiză a imaginilor împotriva scamului.
+
+![RaidProtect ScamLens, amenințare evitată pe 14 februarie 2026](./assets/rp-scamlens.webp)
+
+{/* truncate */}
+
+## 🛡️ Detaliile spamului {#threat}
+
+Două valuri masive de spam au avut loc pe <Timestamp value={1771023600} format="D" />, între <Timestamp value={1771023600} format="T" /> și <Timestamp value={1771068391} format="T" />. Peste **2.500 de conturi compromise** au fost folosite pentru a trimite peste **10.000 de mesaje** care conțineau acest tip de imagine. Aceste cifre reprezintă doar ceea ce a fost observat pe cele 340.000 de servere protejate de RaidProtect. Cum Discord numără mai multe milioane de servere active, amploarea reală a acestui atac poate fi estimată la **câteva sute de mii de mesaje** pe toată platforma.
+
+Escrocheria, numită a „imaginilor crypto”, constă în trimiterea masivă a **4 imagini** care îi îndeamnă pe utilizatori să cumpere criptomonede frauduloase, în cât mai multe canale cu putință.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+#### Valul 1 {#wave-1}
+![Apariții pe minut: valul 1 (de la 00:00 la 01:25)](../../../../blog/3.3.1/assets/0000_0125.webp)
+
+#### Valul 2 {#wave-2}
+![Apariții pe minut: valul 2 (de la 10:21 la 11:25)](../../../../blog/3.3.1/assets/1021_1125.webp)
+
+Față de acest volum mare de mesaje frauduloase, am activat anticipat modul `Deletion` al **ScamLens**, introdus în modul `Learning` în [actualizarea 3.3.1](/blog/3.3.1-jail-and-mute#changelog).
+Acest modul analizează imaginile trimise pe serverele tale și șterge acum automat pe cele identificate ca frauduloase (nu este necesară nicio configurare).
+
+### Și ce urmează? {#next}
+
+Modul `Sanction` va fi activat în curând: pe lângă ștergerea imaginilor frauduloase, ScamLens va aplica automat expeditorului un **timeout de o zi**. Am ales să nu interzicem accesul acestor conturi, deoarece este vorba aproape exclusiv de **conturi sparte**, iar un ban l-ar penaliza pe adevăratul proprietar al contului. Timeoutul neutralizează amenințarea imediat, cât timp proprietarul își recapătă controlul asupra contului.
+
+:::info 🔒 Funcționare opacă în mod deliberat
+Din motive de securitate, nu comunicăm și nu vom comunica metodele de detectare folosite de ScamLens. Această abordare de tip „cutie neagră” urmărește să împiedice escrocii să își adapteze tehnicile pentru a ocoli protecțiile noastre.
+:::
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Cum blochez spamul cu imagini pe Discord? {#antispam-images}
+[Adaugă RaidProtect](https://raidprotect.bot/invite) pe serverul tău. ScamLens este activat implicit și va șterge toate imaginile detectate ca frauduloase, nu este necesară nicio configurare suplimentară.
+
+#### Cum mă protejez de escrocheria cu imagini crypto pe Discord? {#arnaque-images-crypto}
+Ți-e suficient să [adaugi RaidProtect](https://raidprotect.bot/invite). ScamLens va detecta și va șterge automat imaginile frauduloase.
+
+#### Cum împiedic boții de spam pe serverul meu Discord? {#anti-spam-bots}
+Pe lângă ScamLens, activează [captcha](/docs/features/captcha) din RaidProtect pentru a împiedica conturile automatizate să intre pe serverul tău.
+
+---
+
+:::tip 📚 Resurse utile
+- 🔗 [Adaugă RaidProtect pe serverul tău](https://raidprotect.bot/invite)
+- 📘 [Consultă documentația completă](https://docs.raidprotect.bot/)
+- 💡 [Trimite o sugestie sau un feedback](https://suggestions.raidprotect.bot/)
+- 📣 [Urmărește anunțurile și alătură-te comunității](https://raidprotect.bot/discord)
+:::

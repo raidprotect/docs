@@ -1,0 +1,60 @@
+---
+title: Documentație
+sidebar_label: Citește-mă
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'Mod anti-raid', 'Anti-spam', 'Sancțiuni']} />
+</div>
+
+Această documentație te ajută să înțelegi cum funcționează RaidProtect. Nu ezita să ne trimiți feedback-ul tău, ca să o putem îmbunătăți.
+Nu uita să [intri pe serverul nostru Discord](https://raidprotect.bot/discord) ca să afli noutățile proiectului. Poți contacta și echipa de suport, care îți răspunde la întrebările despre utilizarea botului. 😄
+
+## 🚀 Primii pași cu RaidProtect {#start}
+
+Ca să începi să folosești RaidProtect, trebuie doar să îl inviți pe serverul tău cu linkul de mai jos.
+
+<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'Invită RaidProtect' }} />
+<br />
+
+:::danger
+Atenție, circulă **copii ale botului** care **folosesc numele RaidProtect**. Invită-l doar de pe site-ul nostru oficial.
+:::
+
+### Cerințe preliminare {#requirement}
+
+Ca RaidProtect să funcționeze corect:
+1. **Acordă-i RaidProtect permisiunea Administrator.** Astfel poate modera automat toate canalele tale.
+2. **Pune rolul lui la nivelul administratorilor** serverului tău. Sistemul de permisiuni nu îi permite lui RaidProtect să sancționeze utilizatorii care au un rol deasupra rolului lui.
+
+### Instalare {#install}
+
+După ce ai adăugat RaidProtect pe server, rulează comanda [`/setup`](./setup.md#install).
+
+<DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Instalare ghidată' }} />
+<br />
+
+:::note
+Dacă vrei să mergi mai repede (sau ești pe grabă), poți citi pur și simplu indicațiile din [comanda `/setup`](./setup.md#recommended), care rezumă informațiile principale despre fiecare funcționalitate.
+:::
+
+### Utilizare {#use}
+
+Consultă secțiunile acestei documentații ca să descoperi toate funcționalitățile oferite de RaidProtect.
+
+:::info
+În documentație, parametrii comenzilor sunt afișați astfel când sunt `(obligatorii)` și astfel când sunt `[opționali]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Limbi disponibile' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/features', label: 'Funcționalitățile', description: 'Documentația fiecăreia dintre funcționalitățile noastre.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Ghidurile noastre', description: 'Ghiduri care te ajută cât mai bine.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Linkuri utile', description: 'Diversele linkuri utile ale RaidProtect.' }} />
+<br />

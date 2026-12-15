@@ -1,0 +1,102 @@
+---
+title: 40 000 kaprede Discord-kontoer blokkert + ny HoneyPot
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-april-2026
+date: 2026-05-01
+image: ./assets/rp-scamlens-2-month-recap.webp
+description: "Status for april 2026 på Discord: ScamLens har fjernet 1,4 millioner svindelbilder og identifisert 40 000 kaprede kontoer. Vi lanserer også HoneyPot, en felle-kanal mot spam som utfyller ScamLens ved å fange svindel som ikke er katalogisert ennå og andre typer spam (lenker, nevninger, tekstraid)."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Status for april 2026 på de **355 000 Discord-serverne** som RaidProtect beskytter (fra 21. mars til 1. mai 2026): **1,4 millioner svindelbilder fjernet** av ScamLens og **40 000 kaprede Discord-kontoer** identifisert. Vi lanserer også **HoneyPot**, en ny **felle-kanal mot spam** som utfyller ScamLens ved å fange **svindel som ikke er katalogisert ennå** og andre former for automatisert spam (lenker, nevninger, tekstraid).
+
+![RaidProtect: Trusselvær april 2026](./assets/rp-scamlens-2-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Påminnelse: ScamLens, RaidProtects svindelvern for bilder {#what-is-scamlens}
+
+ScamLens er RaidProtects modul mot **bildesvindel**. RaidProtect er **beskyttelsesboten for Discord**. ScamLens analyserer hvert bilde i sanntid og fjerner automatisk de som den identifiserer som svindel: **kryptosvindel**, **falske giveaways med kjendiser** (MrBeast, Elon Musk, Kick, Stake …) og **falske kampanjer for nettkasinoer**. Du trenger ikke skrive noen regler eller vedlikeholde noen svarteliste: du trenger bare å [legge til RaidProtect](https://raidprotect.bot/invite), så er ScamLens slått på som standard.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 ScamLens-status siden 14. februar 2026 {#stats}
+
+Samlede tall siden [tidlig aktivering av ScamLens](/no/blog/scamlens-early-activation) <Timestamp value={1771023600} format="D" />, på de **355 000 Discord-serverne** som RaidProtect beskytter:
+
+| **Indikator (samlet siden 14. februar)** | **21. mars 2026** | **1. mai 2026** | **Utvikling** |
+|---|---|---|---|
+| Analyserte bilder (unike) | 162 000 | **890 000** | **+450 %** |
+| Oppdagede svindelbilder (unike) | 62 000 | **82 000** | +32 % |
+| Fjernede svindelbilder | 260 000 | **1 400 000** | **+440 %** |
+| Identifiserte kaprede Discord-kontoer | 15 000 | **40 000** | **+167 %** |
+
+Antall fjernede bilder har **mer enn femdoblet seg**: den [utvidede dekningen](/no/blog/scamlens-1-month-recap#coverage) fanger nå bilder som slapp unna analysen av tekniske grunner knyttet til Discords CDN. Katalogen over unike bilder vokser bare med 32 %, fordi angriperne hele tiden varierer noen få **visuelle klynger** (beskjæring, filtre, retusjering).
+
+En **variant med «2 bilder»** (i stedet for 4) dukket opp i perioden. ScamLens dekker den, og flere **topper på ca. 2 000 fjerninger i minuttet** er allerede stoppet. Hvert bilde behandles på **ca. 400 ms**, før de fleste medlemmene rekker å se det.
+
+---
+
+## 🆕 Nyheter {#updates}
+
+### ⏱️ Automatisk 24-timers timeout {#scamlens-timeout}
+
+Vi gir nå en **automatisk timeout på 24 timer** til hver konto som ScamLens fanger. Det gir den rettmessige eieren (nesten alltid et offer for kapring) tid til å ta tilbake kontrollen og stenge angriperne ute.
+
+### 🍯 RaidProtects HoneyPot {#honeypot}
+
+En **[HoneyPot på Discord](https://docs.raidprotect.bot/features/honeypot)** (eller «felle-kanal») er en kanal der ingen legitime medlemmer skal skrive. **Kaprede kontoer** og **spamroboter** sender derimot innholdet sitt (bilder, lenker, nevninger, pinger) til **alle kanaler** uten å sortere, og dermed også til fella. Hver melding som havner der, utløser en **automatisk sanksjon**, uansett innhold.
+
+**RaidProtect har nå sin egen HoneyPot.** Med [`/settings` → **HoneyPot**](https://docs.raidprotect.bot/features/honeypot) oppretter boten kanalen, plasserer den øverst på serveren og legger ut en oversatt advarsel.
+
+#### Hvorfor velge RaidProtects HoneyPot framfor en annen? {#honeypot-vs-others}
+
+Vår HoneyPot er **koblet direkte til ScamLens**:
+
+- **ScamLens går først.** Hvis et bilde som legges ut i fella allerede er kjent, blir det fjernet og HoneyPot **utløses ikke**: den lar ScamLens gjøre jobben.
+- **HoneyPot gjør ScamLens bedre.** Hvert nytt bilde som fanges i en felle-kanal, mates inn i katalogen vår, som deretter blokkerer bølgen **på alle de 355 000 beskyttede serverne**.
+
+#### Hva hver av dem dekker {#scamlens-honeypot}
+
+- **ScamLens** = kjente svindelbilder, fjernet og 24 timers timeout.
+- **HoneyPot** = alt annet: **lenkespam, tekstraid, massenevninger, roboter** og **nye bilder** som ikke er identifisert ennå.
+
+ScamLens er slått på som standard. **Å slå på HoneyPot ødelegger ingenting**, den tetter bare blindsonene.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Hvorfor sender Discord-kontoen min meldinger av seg selv? {#compte-discord-envoie-messages-seul}
+Kontoen din er sannsynligvis **kapret**. Svindlerne stjeler **autentiseringstokenet** (falsk nettsted, infisert programvare, ondsinnet utvidelse) og bruker det til å spamme svindelbilder på alle serverne du er med på. Bytt Discord-passordet ditt, slå på **tofaktorautentisering** og tilbakekall de aktive øktene.
+
+#### Hva gjør jeg hvis et av medlemmene mine sprer kryptosvindel? {#membre-diffuse-scam-crypto}
+Ikke utesteng medlemmet: det er nesten alltid en **kapret konto**, ikke en ondsinnet bruker. Kontakt medlemmet privat, slik at kontoen blir sikret. ScamLens fjerner allerede bildet underveis, uten å straffe den rettmessige eieren.
+
+#### Hvordan kjenner jeg igjen en falsk kryptokampanje på Discord? {#reconnaitre-fausse-promo-crypto}
+Alle krypto-**«gaver»**, **nettkasinoer** med kjendislogo og **mirakelinvesteringer** er svindel. Discord arrangerer aldri utdeling av kryptovaluta, og ingen seriøse merkevarer spammer på flere servere samtidig.
+
+#### Hva er en HoneyPot på Discord? {#qu-est-ce-qu-un-honeypot}
+En **HoneyPot** (eller felle-kanal) er en kanal som alle kan se, men der **ingen legitime medlemmer skal skrive**. Hver melding som havner der, er nødvendigvis automatisert spam: RaidProtect sanksjonerer kontoen automatisk (utestengelse, softban, utkasting, timeout, jail eller mute, etter eget valg).
+
+#### Hvordan slår jeg på HoneyPot på Discord-serveren min? {#activer-honeypot}
+[Legg til RaidProtect](https://raidprotect.bot/invite), skriv `/settings` → **HoneyPot**, og velg deretter «**Opprett kanalen**». Boten oppretter felle-kanalen, plasserer den øverst på serveren og legger ut en oversatt advarsel. Detaljer finner du i [dokumentasjonen](https://docs.raidprotect.bot/features/honeypot).
+
+#### Beskytter RaidProtect automatisk mot spam? {#raidprotect-spam-auto}
+Ja. [Legg til RaidProtect](https://raidprotect.bot/invite) med de anbefalte tillatelsene: **ScamLens er slått på som standard** og fjerner svindelbilder på ca. 400 ms. **HoneyPot** slås på med ett klikk via `/settings` for å tette blindsonene (lenkespam, tekstraid, nye bildeformater).
+
+---
+
+:::tip 📚 Nyttige ressurser
+- 🔗 [Legg til RaidProtect på serveren din](https://raidprotect.bot/invite)
+- 📘 [HoneyPot-dokumentasjon](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Send inn et forslag](https://suggestions.raidprotect.bot/)
+- 📣 [Bli med på Discord-serveren vår](https://raidprotect.bot/discord)
+:::

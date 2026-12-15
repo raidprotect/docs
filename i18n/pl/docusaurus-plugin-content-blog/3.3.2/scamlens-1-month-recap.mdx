@@ -1,0 +1,81 @@
+---
+title: 'ScamLens: 260 000 oszukańczych obrazów usuniętych z Discorda'
+tags: [threats]
+authors: [zallom]
+slug: scamlens-1-month-recap
+date: 2026-03-21
+image: ../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp
+description: "Miesiąc po włączeniu ScamLens przedstawiamy statystyki wykrywania scamu na Discordzie: przechwycone oszukańcze obrazy, rozszerzony zasięg i nowe logi."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Miesiąc po [wcześniejszym włączeniu ScamLens](/pl/blog/scamlens-early-activation) przedstawiamy pierwsze statystyki wykrywania oszukańczych obrazów na Discordzie oraz kilka nowości.
+
+![Grafika społecznościowa wpisu na blogu o miesięcznym podsumowaniu RaidProtect ScamLens](../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp)
+
+{/* truncate */}
+
+## 🔎 Czym jest ScamLens? {#what-is-scamlens}
+
+ScamLens to **moduł RaidProtect przeciw scamowi**. Automatycznie analizuje obrazy wysyłane na Twoim serwerze Discord i **usuwa te rozpoznane jako oszukańcze**, bez żadnej konfiguracji. Celuje głównie w oszustwa związane z **kryptowalutami**, **kasynami krypto** i **fałszywymi inwestycjami**, masowo rozsyłane z przejętych kont Discord.
+
+Tak wyglądają te obrazy:
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Podsumowanie po 1 miesiącu {#stats}
+
+Od <Timestamp value={1771023600} format="D" /> ScamLens na bieżąco analizuje obrazy wysyłane na wszystkich 340 000 serwerów Discord chronionych przez RaidProtect. Oto liczby:
+
+| **Wskaźnik** | **Liczba** |
+|---|---|
+| Przeanalizowane obrazy (unikalne) | **162 000** |
+| Wykryte obrazy ze scamem (unikalne) | **62 000** |
+| Usunięte oszukańcze obrazy | **260 000** |
+| Zidentyfikowane konta | **15 000** |
+
+**Ponad co trzeci przeanalizowany obraz jest oszukańczy.**
+
+![Wystąpienia na minutę: ScamLens, 1 miesiąc](../../../../blog/3.3.2/assets/1402-1403.webp)
+
+W przeciwieństwie do [pierwszych fal](/pl/blog/scamlens-early-activation#threat), które objawiały się **masowymi, skoncentrowanymi szczytami** w przedziałach jednej godziny, aktywność w skali miesiąca jest znacznie bardziej rozłożona w czasie. Wykryć nadal jest dużo, ale rozkładają się równomiernie, a nie skupiają w kilku intensywnych zrywach.
+
+---
+
+## 🆕 Nowości {#updates}
+
+### 🪵 Logi wykryć {#logs}
+
+ScamLens ma teraz **dedykowany log**: każde wykrycie oszukańczego obrazu generuje wiadomość na Twoim kanale logów, z danymi członka i kanału lub kanałów, których dotyczyło. Wiesz dokładnie, co bot przechwycił, bez żadnej dodatkowej konfiguracji.
+
+### 🔍 Rozszerzony zasięg {#coverage}
+
+Niektóre obrazy dotąd umykały analizie przez sposób, w jaki były serwowane przez CDN Discorda. ScamLens obejmuje teraz także te przypadki.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Dlaczego na moim serwerze Discord pojawiają się oszukańcze obrazy? {#pourquoi-scam-images}
+Te obrazy wysyłają **przejęte konta Discord**. Oszuści przejmują konta, a potem używają ich do spamowania jak największej liczby serwerów naraz. Twój serwer **nie jest celem szczególnym**, po prostu trafił do puli. Jedno przejęte konto może dotrzeć do **dziesiątek serwerów w kilka sekund**, dlatego tak ważne jest automatyczne usuwanie.
+
+#### Jak chronić swój serwer Discord przed scamem? {#proteger-serveur-scam-discord}
+[Dodaj RaidProtect](https://raidprotect.bot/invite) do swojego serwera. ScamLens jest domyślnie aktywny i automatycznie usuwa obrazy rozpoznane jako oszukańcze, bez żadnej konfiguracji.
+
+#### Czy oszukańcze obrazy zmieniają się, by obejść wykrywanie? {#evolution-scam}
+Tak, techniki regularnie się zmieniają. ScamLens jest stale aktualizowany, by nadążać za tymi zmianami.
+
+---
+
+:::tip 📚 Przydatne zasoby
+- 🔗 [Dodaj RaidProtect do swojego serwera](https://raidprotect.bot/invite)
+- 📘 [Zobacz pełną dokumentację](https://docs.raidprotect.bot/)
+- 💡 [Prześlij sugestię lub opinię](https://suggestions.raidprotect.bot/)
+- 📣 [Śledź ogłoszenia i dołącz do społeczności](https://raidprotect.bot/discord)
+:::

@@ -1,0 +1,81 @@
+---
+title: 'ScamLens: 260 000 vilpillistä kuvaa poistettu Discordissa'
+tags: [threats]
+authors: [zallom]
+slug: scamlens-1-month-recap
+date: 2026-03-21
+image: ../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp
+description: Kuukausi ScamLensin käyttöönoton jälkeen, tässä Discordin huijausten havaitsemisen tilastot (torjutut vilpilliset kuvat, laajempi kattavuus ja uudet lokit).
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Kuukausi [ScamLensin etuajassa tapahtuneesta käyttöönotosta](/fi/blog/scamlens-early-activation): tässä ensimmäiset tilastot vilpillisten kuvien havaitsemisesta Discordissa sekä muutama uutuus.
+
+![RaidProtect ScamLens 1 month recap -blogikirjoituksen sosiaalinen kortti](../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp)
+
+{/* truncate */}
+
+## 🔎 Mikä ScamLens on? {#what-is-scamlens}
+
+ScamLens on **RaidProtectin huijauksentorjuntamoduuli**. Se analysoi automaattisesti Discord-palvelimellesi lähetetyt kuvat ja **poistaa ne, jotka tunnistetaan vilpillisiksi**, ilman mitään asetuksia. Se kohdistuu pääasiassa **kryptovaluuttahuijauksiin**, **kryptokasinoihin** ja **vääriin sijoituksiin**, joita levitetään massoittain kaapattujen Discord-tilien kautta.
+
+Tältä nämä kuvat näyttävät:
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Tilanne kuukauden jälkeen {#stats}
+
+Päivästä <Timestamp value={1771023600} format="D" /> lähtien ScamLens on analysoinut jatkuvasti kuvia kaikilla RaidProtectin suojaamilla 340 000 Discord-palvelimella. Tässä luvut:
+
+| **Mittari** | **Luku** |
+|---|---|
+| Analysoidut kuvat (uniikit) | **162 000** |
+| Havaitut huijauskuvat (uniikit) | **62 000** |
+| Poistetut vilpilliset kuvat | **260 000** |
+| Tunnistetut tilit | **15 000** |
+
+**Yli yksi kolmesta analysoidusta kuvasta on vilpillinen.**
+
+![Esiintymiä minuutissa: ScamLens 1 kuukausi](../../../../blog/3.3.2/assets/1402-1403.webp)
+
+Toisin kuin [ensimmäisissä aalloissa](/fi/blog/scamlens-early-activation#threat), jotka näkyivät **massiivisina ja keskittyneinä piikkeinä** tunnin jaksoissa, kuukauden aikainen toiminta on levinnyt paljon tasaisemmin ajan yli. Havaintoja on edelleen paljon, mutta ne jakautuvat jatkuvasti sen sijaan, että ne kasautuisivat muutamaan rajuun ryöppyyn.
+
+---
+
+## 🆕 Uutuudet {#updates}
+
+### 🪵 Havaintolokit {#logs}
+
+ScamLensillä on nyt **oma loki**: jokaisesta vilpillisen kuvan havainnosta syntyy viesti lokikanavallesi, jossa näkyvät kyseinen jäsen ja kohteena olleet kanavat. Tiedät tarkalleen, mitä botti on torjunut, ilman lisäasetuksia.
+
+### 🔍 Laajempi kattavuus {#coverage}
+
+Jotkin kuvat välttyivät tähän asti analyysiltä tavan vuoksi, jolla Discordin CDN toimitti ne. ScamLens kattaa nyt myös nämä tapaukset.
+
+---
+
+## ❓ UKK {#faq}
+
+#### Miksi Discord-palvelimelleni ilmestyy huijauskuvia? {#pourquoi-scam-images}
+Nämä kuvat lähetetään **kaapatuilta Discord-tileiltä**. Huijarit kaappaavat tilejä ja käyttävät niitä spämmäämään mahdollisimman monelle palvelimelle samaan aikaan. Palvelimesi ei ole **erityisesti kohteena**, vaan se on osa joukkoa. Yksi kaapattu tili voi tavoittaa **kymmeniä palvelimia sekunneissa**, minkä vuoksi automaattinen poisto on tärkeää.
+
+#### Miten suojaan Discord-palvelimeni huijauksilta? {#proteger-serveur-scam-discord}
+[Lisää RaidProtect](https://raidprotect.bot/invite) palvelimellesi. ScamLens on oletuksena aktiivinen ja poistaa automaattisesti vilpillisiksi tunnistetut kuvat, eikä asetuksia tarvita lainkaan.
+
+#### Kehittyvätkö huijauskuvat havaitsemisen kiertämiseksi? {#evolution-scam}
+Kyllä, tekniikat muuttuvat säännöllisesti. ScamLensiä päivitetään jatkuvasti näiden muutosten mukana.
+
+---
+
+:::tip 📚 Hyödyllisiä linkkejä
+- 🔗 [Lisää RaidProtect palvelimellesi](https://raidprotect.bot/invite)
+- 📘 [Lue koko dokumentaatio](https://docs.raidprotect.bot/)
+- 💡 [Lähetä ehdotus tai palaute](https://suggestions.raidprotect.bot/)
+- 📣 [Seuraa tiedotteita ja liity yhteisöön](https://raidprotect.bot/discord)
+:::

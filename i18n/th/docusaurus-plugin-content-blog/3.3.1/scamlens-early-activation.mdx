@@ -1,0 +1,68 @@
+---
+title: 'ScamLens: จุดจบของสแปมรูปภาพคริปโตบน Discord'
+tags: [threats]
+authors: [zallom]
+image: ./assets/rp-scamlens.webp
+slug: scamlens-early-activation
+date: 2026-02-14
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+สแปมระลอกใหญ่ที่เกี่ยวข้องกับ**สแคม "รูปภาพคริปโต"** ทำให้เราต้องเปิดโหมด `Deletion` ของ **RaidProtect ScamLens** ซึ่งเป็นโมดูลวิเคราะห์รูปภาพป้องกันสแคมของเรา ก่อนกำหนด
+
+![RaidProtect ScamLens ภัยคุกคามที่ป้องกันได้เมื่อ 14/02/2026](./assets/rp-scamlens.webp)
+
+{/* truncate */}
+
+## 🛡️ รายละเอียดของสแปม {#threat}
+
+เกิดสแปมครั้งใหญ่สองระลอกในวันที่ <Timestamp value={1771023600} format="D" /> ระหว่างเวลา <Timestamp value={1771023600} format="T" /> ถึง <Timestamp value={1771068391} format="T" /> มีการใช้**บัญชีที่ถูกแฮ็กกว่า 2,500 บัญชี** ส่ง**ข้อความมากกว่า 10,000 ข้อความ**ที่มีรูปภาพประเภทนี้ ตัวเลขเหล่านี้เป็นเพียงสิ่งที่สังเกตเห็นใน 340,000 เซิร์ฟเวอร์ที่ RaidProtect ปกป้องเท่านั้น เมื่อ Discord มีเซิร์ฟเวอร์ที่ใช้งานอยู่หลายล้านเซิร์ฟเวอร์ ขนาดจริงของการโจมตีครั้งนี้จึงประเมินได้ว่าอยู่ที่**หลายแสนข้อความ**ทั่วทั้งแพลตฟอร์ม
+
+สแคมที่เรียกว่า "รูปภาพคริปโต" คือการส่ง**รูปภาพ 4 รูป**จำนวนมากเพื่อชักจูงให้ผู้ใช้ซื้อคริปโตเคอร์เรนซีหลอกลวง ไปยังช่องให้ได้มากที่สุดเท่าที่จะทำได้
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+#### ระลอกที่ 1 {#wave-1}
+![จำนวนครั้งต่อนาที ระลอกที่ 1 (00:00 ถึง 01:25)](../../../../blog/3.3.1/assets/0000_0125.webp)
+
+#### ระลอกที่ 2 {#wave-2}
+![จำนวนครั้งต่อนาที ระลอกที่ 2 (10:21 ถึง 11:25)](../../../../blog/3.3.1/assets/1021_1125.webp)
+
+เมื่อเผชิญกับข้อความหลอกลวงจำนวนมาก เราจึงเปิดโหมด `Deletion` ของ **ScamLens** ก่อนกำหนด ซึ่งเปิดตัวครั้งแรกในโหมด `Learning` ใน[อัปเดต 3.3.1](/blog/3.3.1-jail-and-mute#changelog)
+โมดูลนี้วิเคราะห์รูปภาพที่ส่งในเซิร์ฟเวอร์ของคุณ และตอนนี้ลบรูปที่ระบุว่าเป็นของหลอกลวงโดยอัตโนมัติ (ไม่ต้องตั้งค่าใด ๆ)
+
+### แล้วต่อจากนี้? {#next}
+
+โหมด `Sanction` จะเปิดใช้งานเร็ว ๆ นี้: นอกจากลบรูปหลอกลวงแล้ว ScamLens จะใช้ **Timeout หนึ่งวัน**กับผู้ส่งโดยอัตโนมัติ เราเลือกที่จะไม่แบนบัญชีเหล่านี้ เพราะเกือบทั้งหมดเป็น**บัญชีที่ถูกแฮ็ก** การแบนจะทำให้เจ้าของบัญชีตัวจริงเดือดร้อน Timeout ช่วยหยุดภัยคุกคามได้ทันที ระหว่างที่เจ้าของกู้บัญชีกลับคืนมา
+
+:::info 🔒 จงใจไม่เปิดเผยวิธีการทำงาน
+ด้วยเหตุผลด้านความปลอดภัย เราไม่เปิดเผยและจะไม่เปิดเผยวิธีตรวจจับที่ ScamLens ใช้ แนวทาง "กล่องดำ" นี้มีไว้เพื่อไม่ให้มิจฉาชีพปรับเทคนิคเพื่อหลบการป้องกันของเรา
+:::
+
+---
+
+## ❓ FAQ {#faq}
+
+#### จะบล็อกสแปมรูปภาพบน Discord ได้อย่างไร {#antispam-images}
+[เพิ่ม RaidProtect](https://raidprotect.bot/invite)ลงในเซิร์ฟเวอร์ของคุณ ScamLens เปิดใช้งานตามค่าเริ่มต้นและจะลบทุกรูปที่ตรวจพบว่าเป็นของหลอกลวง ไม่ต้องตั้งค่าเพิ่มเติม
+
+#### จะป้องกันตัวเองจากสแคมรูปภาพคริปโตบน Discord ได้อย่างไร {#arnaque-images-crypto}
+เพียง[เพิ่ม RaidProtect](https://raidprotect.bot/invite) ScamLens จะตรวจจับและลบรูปหลอกลวงโดยอัตโนมัติ
+
+#### จะป้องกันบอทสแปมในเซิร์ฟเวอร์ Discord ของฉันได้อย่างไร {#anti-spam-bots}
+นอกจาก ScamLens ให้เปิด[Captcha](/docs/features/captcha)ของ RaidProtect เพื่อป้องกันไม่ให้บัญชีอัตโนมัติเข้าร่วมเซิร์ฟเวอร์ของคุณ
+
+---
+
+:::tip 📚 แหล่งข้อมูลที่มีประโยชน์
+- 🔗 [เพิ่ม RaidProtect ลงในเซิร์ฟเวอร์ของคุณ](https://raidprotect.bot/invite)
+- 📘 [อ่านเอกสารฉบับเต็ม](https://docs.raidprotect.bot/)
+- 💡 [ส่งข้อเสนอแนะหรือความคิดเห็น](https://suggestions.raidprotect.bot/)
+- 📣 [ติดตามประกาศและเข้าร่วมชุมชน](https://raidprotect.bot/discord)
+:::

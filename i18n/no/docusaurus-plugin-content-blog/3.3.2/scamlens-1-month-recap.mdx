@@ -1,0 +1,81 @@
+---
+title: 'ScamLens: 260 000 svindelbilder slettet på Discord'
+tags: [threats]
+authors: [zallom]
+slug: scamlens-1-month-recap
+date: 2026-03-21
+image: ../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp
+description: "En måned etter at ScamLens ble slått på, er her statistikken over oppdagelse av svindel på Discord: avverget svindelbilder, utvidet dekning og nye logger."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+En måned etter [tidlig aktivering av ScamLens](/no/blog/scamlens-early-activation) er her den første statistikken over oppdagelse av svindelbilder på Discord, og noen nyheter.
+
+![Sosialt kort for blogginnlegget om ScamLens etter 1 måned](../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp)
+
+{/* truncate */}
+
+## 🔎 Hva er ScamLens? {#what-is-scamlens}
+
+ScamLens er **RaidProtects modul mot svindel**. Den analyserer automatisk bildene som sendes på Discord-serveren din og **sletter de som er identifisert som svindel**, uten at noen konfigurasjon er nødvendig. Den retter seg hovedsakelig mot svindel med **kryptovaluta**, **kryptokasinoer** og **falske investeringer**, spredt i massevis via kaprede Discord-kontoer.
+
+Slik ser disse bildene ut:
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Status etter 1 måned {#stats}
+
+Siden <Timestamp value={1771023600} format="D" /> har ScamLens kontinuerlig analysert bildene som sendes på alle de 340 000 Discord-serverne RaidProtect beskytter. Her er tallene:
+
+| **Indikator** | **Tall** |
+|---|---|
+| Analyserte bilder (unike) | **162 000** |
+| Oppdagede svindelbilder (unike) | **62 000** |
+| Slettede svindelbilder | **260 000** |
+| Identifiserte kontoer | **15 000** |
+
+**Mer enn hvert tredje analyserte bilde er svindel.**
+
+![Forekomster per minutt: ScamLens 1 måned](../../../../blog/3.3.2/assets/1402-1403.webp)
+
+I motsetning til de [første bølgene](/no/blog/scamlens-early-activation#threat), som kom som **massive og konsentrerte topper** på tidsrom på én time, er aktiviteten over en måned mye mer spredt i tid. Det er fortsatt mange oppdagelser, men de fordeler seg jevnt i stedet for å samles i noen få intense rush.
+
+---
+
+## 🆕 Nyheter {#updates}
+
+### 🪵 Oppdagelseslogger {#logs}
+
+ScamLens har nå en **egen logg**: hver gang et svindelbilde oppdages, kommer det en melding i loggkanalen din med det aktuelle medlemmet og kanalen eller kanalene som ble rammet. Du vet nøyaktig hva boten har stoppet, uten noen ekstra konfigurasjon.
+
+### 🔍 Utvidet dekning {#coverage}
+
+Noen bilder slapp til nå unna analysen på grunn av måten de ble levert på av Discords CDN. ScamLens dekker nå også disse tilfellene.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Hvorfor dukker det opp svindelbilder på Discord-serveren min? {#pourquoi-scam-images}
+Disse bildene sendes fra **kaprede Discord-kontoer**. Svindlerne kaprer kontoer og bruker dem til å spamme så mange servere som mulig samtidig. Serveren din er **ikke spesielt utpekt**, den er bare en del av gjengen. Én enkelt kapret konto kan nå **titalls servere på få sekunder**, og derfor er automatisk sletting viktig.
+
+#### Hvordan beskytter jeg Discord-serveren min mot svindel? {#proteger-serveur-scam-discord}
+[Legg til RaidProtect](https://raidprotect.bot/invite) på serveren din. ScamLens er aktiv som standard og sletter automatisk bilder som er oppdaget som svindel, uten noen konfigurasjon.
+
+#### Utvikler svindelbildene seg for å omgå oppdagelsen? {#evolution-scam}
+Ja, teknikkene endrer seg jevnlig. ScamLens oppdateres kontinuerlig for å følge utviklingen.
+
+---
+
+:::tip 📚 Nyttige ressurser
+- 🔗 [Legg til RaidProtect på serveren din](https://raidprotect.bot/invite)
+- 📘 [Les hele dokumentasjonen](https://docs.raidprotect.bot/)
+- 💡 [Send inn et forslag eller en tilbakemelding](https://suggestions.raidprotect.bot/)
+- 📣 [Følg kunngjøringene og bli med i fellesskapet](https://raidprotect.bot/discord)
+:::

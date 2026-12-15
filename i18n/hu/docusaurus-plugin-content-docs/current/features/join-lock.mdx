@@ -1,0 +1,67 @@
+---
+title: Join lock
+description: "A RaidProtect Join lockja tartósan blokkolja az új érkezőket a Discord-szervereden, a Discord 24 órás korlátján túl is."
+---
+
+import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
+
+{/* <JoinLockMockup /> : egyelőre elrejtve */}
+
+A RaidProtect **Join lock** funkciója lezárja a szervert az új érkezők előtt, amíg ki nem kapcsolod. Ezzel felülmúlja a Discord beépített korlátját, amely ezt a blokkolást csak 24 órára teszi lehetővé a „Meghívások szüneteltetése” biztonsági művelettel.
+
+## 🚦 Felhasználási esetek és ajánlások {#recommendations}
+
+- **Privát és zárt szerverek:** A Join lock különösen ajánlott azoknak a szervereknek, amelyeknek privátnak kell maradniuk, és nem várnak új érkezőket (céges szerverek, szűk csapatok, privát csoportok).
+- **Csapatszerverek:** A moderációs vagy adminisztrációs csapatnak szánt szervereken, ahol csak az arra jogosult tagoknak szabad hozzáférniük.
+- **Céges vagy szakmai szerverek:** Azoknak a szervezeteknek, amelyek a Discordot belsőleg használják, és biztosítani akarják, hogy csak a jelenlegi munkatársak férjenek hozzá a szerverhez.
+- **Korlátozott méretű közösségek:** Azoknak a szervereknek, amelyek elérték a kívánt maximális méretüket, és tartósan nem akarnak több új tagot fogadni.
+
+## ❓ A Join lock működése {#working}
+
+Amíg a Join lock aktív, a RaidProtect az érkezőkre azt a [raid alatti műveletet](./raid-mode.md#action) alkalmazza, amelyet az Auto RaidMode-hoz választottál. A Discord beépített funkciójával ellentétben, amelyet 24 óránként kézzel kell megújítani, a blokkolás beavatkozás nélkül tart, amíg ki nem kapcsolod.
+
+| Művelet a raid alatt | A Join lock hatása |
+|---|---|
+| „**Meghívók blokkolása**” (alapértelmezett) | A szerver meghívói ki vannak kapcsolva: senki új nem lép be. |
+| „**Az érkezők kirúgása**” ([Prémium](/hu/premium)) | Minden érkezőt kirúgunk, és privát üzenetet kap arról, hogy az érkezések le vannak zárva. |
+| „**Küldés a captchára**” | Az érkezők **belépnek, ha megoldják a [captchát](./captcha.md)**: a szerver tehát nincs lezárva. |
+| „**Captcha felfüggesztve a raid alatt**” | Az érkezők a captcha mögött várakoznak, amíg a Join lock aktív. |
+
+:::warning
+Ha a szervernek valóban zárva kell maradnia, válaszd a „**Meghívók blokkolása**”, az „**Az érkezők kirúgása**” vagy a „**Captcha felfüggesztve a raid alatt**” lehetőséget. A „**Küldés a captchára**” esetén a Join lock csupán a captcha megoldását írja elő az érkezőknek.
+:::
+:::info
+A szerveren már jelen lévő tagok aktívak maradnak, és a szervert továbbra is a megszokott módon használhatják. Az [üdvözlő üzenet](./onboarding.md#welcome-message) elnémul, amíg a Join lock aktív.
+:::
+:::warning
+A „**Meghívók blokkolása**” művelettel a Discord közösségi funkciói elengedhetetlenek a Join lockhoz. [Kövesd az útmutatónkat, hogy ellenőrizd, be van-e kapcsolva a Közösség a szervereden.](../guides/community.md) A többi művelet a Közösség nélkül is működik.
+:::
+
+## 🚩 A Join lock beállítása {#config}
+
+Használd a parancsot: ```/joinlock [status]```
+
+- Opció nélkül a parancs megjeleníti a Join lock állapotát egy „**Bekapcsolás**” vagy „**Kikapcsolás**” gombbal.
+- Cseréld le a `[status]` részt **True** értékre a bekapcsoláshoz, vagy **False** értékre a közvetlen kikapcsoláshoz.
+
+![Képernyőkép a /joinlock parancsról](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
+
+A parancshoz a **Szerver kezelése** jogosultság kell, és minden állapotváltozáskor üzenet kerül a naplócsatornába.
+
+:::info
+A `joinlock` parancs [előtaggal is használható](../guides/prefix.md). Amíg a Join lock aktív, a [`/raidmode` parancs](./raid-mode.md#enable) nem érhető el: előbb kapcsold ki a Join lockot.
+:::
+
+## Gyakori kérdések {#faq}
+
+### Mi a különbség a RaidMode-hoz képest?
+
+A [RaidMode](./raid-mode.md) ideiglenes (legfeljebb 24 óra), és érkezési hullám közben magától is bekapcsolhat. A Join lockot kézzel kapcsolod be, és addig marad érvényben, amíg ki nem kapcsolod.
+
+### Be kell kapcsolni a Discord Közösség módját?
+
+Csak akkor, ha az Auto RaidMode raid alatti művelete a „**Meghívók blokkolása**”. A többi művelettel a Join lock a Közösség nélkül is működik.
+
+### Be tudnak még lépni az új tagok?
+
+Nem, ha a művelet a „**Meghívók blokkolása**”, az „**Az érkezők kirúgása**” vagy a „**Captcha felfüggesztve a raid alatt**”. A „**Küldés a captchára**” esetén belépnek, miután megoldották a captchát.

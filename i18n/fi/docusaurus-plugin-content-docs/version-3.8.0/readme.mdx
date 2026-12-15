@@ -1,0 +1,60 @@
+---
+title: Dokumentaatio
+sidebar_label: Aloitus
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'RaidMode', 'Anti-spam', 'Rangaistukset']} />
+</div>
+
+Tämän dokumentaation tarkoitus on kertoa sinulle, miten RaidProtect toimii. Kerro meille rohkeasti palautteesi, jotta voimme parantaa sitä.
+Muista [liittyä Discord-palvelimellemme](https://raidprotect.bot/discord), jotta pysyt ajan tasalla projektin uutisista. Voit myös ottaa yhteyttä tukitiimiimme, joka vastaa kysymyksiisi botin käytöstä. 😄
+
+## 🚀 RaidProtectin käytön aloitus {#start}
+
+Aloita RaidProtectin käyttö kutsumalla se palvelimellesi seuraavan linkin kautta.
+
+<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'Kutsu RaidProtect' }} />
+<br />
+
+:::danger
+Varo: liikkeellä on **botin kopioita**, jotka **käyttävät RaidProtectin nimeä**. Kutsu botti aina vain viralliselta sivustoltamme.
+:::
+
+### Vaatimukset {#requirement}
+
+Jotta RaidProtect toimii oikein:
+1. **Anna RaidProtectille Ylläpitäjä-oikeus.** Näin se voi moderoida kaikkia kanaviasi automaattisesti.
+2. **Aseta sen rooli samalle tasolle palvelimesi ylläpitäjien roolien kanssa.** Oikeusjärjestelmä ei salli RaidProtectin rangaista käyttäjiä, joiden rooli on sen yläpuolella.
+
+### Asennus {#install}
+
+Kun RaidProtect on lisätty palvelimellesi, suorita komento [`/setup`](./setup.md#install).
+
+<DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Ohjattu asennus' }} />
+<br />
+
+:::note
+Jos et halua nähdä vaivaa (tai sinulla on kiire), voit lukea vain [`/setup`-komennon](./setup.md#recommended) ohjeet, joihin on koottu kunkin ominaisuuden tärkeimmät tiedot.
+:::
+
+### Käyttö {#use}
+
+Tutustu tämän dokumentaation eri osioihin, niin näet kaikki RaidProtectin tarjoamat ominaisuudet.
+
+:::info
+Dokumentaatiossa komentojen parametrit näytetään tällä tavalla, kun ne ovat `(pakollisia)` ja kun ne ovat `[valinnaisia]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Saatavilla olevat kielet' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/features', label: 'Ominaisuudet', description: 'Jokaisen ominaisuutemme dokumentaatio.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Oppaamme', description: 'Oppaita, jotka auttavat sinua parhaalla mahdollisella tavalla.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Hyödyllisiä linkkejä', description: 'RaidProtectin erilaiset hyödylliset linkit.' }} />
+<br />

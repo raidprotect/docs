@@ -1,0 +1,147 @@
+import type {AdventLocale} from '../days';
+
+const locale: AdventLocale = {
+  ui: {
+    launcher: 'Adventskalender',
+    day: 'Dag {n}',
+    newBadge: 'Ny lucka',
+    title: 'RaidProtects adventskalender',
+    subtitle: 'En nyhet om dagen, från 1 till 24 december.',
+    close: 'Stäng',
+    pick: 'Öppna dagens lucka eller gå tillbaka till en lucka du redan öppnat.',
+    locked: 'Tillgänglig den {n} december',
+    soon: 'Den här luckan kan inte öppnas än. Kom tillbaka i kväll eller i morgon.',
+    christmas: 'God jul! Tack för att du följt oss hela månaden.',
+    christmasLocked: 'En överraskning väntar dig den 25 december.',
+    changelog: 'Se hela ändringsloggen',
+    notify: 'Få avisering',
+    embedTitle: 'Öppna kalenderns luckor',
+    embedText: 'Gå igenom varje nyhet dag för dag och öppna dagens lucka.',
+    embedCta: 'Öppna kalendern',
+  },
+  days: {
+    1: {
+      emoji: '1455545113597050890',
+      title: 'Undantag för filtret Andra servrar',
+      items: [
+        'Filtret [Andra servrar](/docs/features/automod#servers) ignorerar nu **roller** och **medlemmar**, utöver kanaler.',
+        'Allt ställs in på den nya skärmen [Undantag](/docs/features/automod#servers-ignored).',
+        'Inställningsskärmen för [sanktioner](/docs/features/sanctions#config) blir mer kompakt.',
+      ],
+    },
+    2: {
+      emoji: '1558103542391250964',
+      title: 'Captchan blir interaktiv',
+      items: [
+        'Captchan med kod ersätts av den [interaktiva captchan](/blog/3.7.0-interactive-captcha) på alla servrar.',
+        'Om Activity inte öppnas [verifierar sig medlemmen i sin webbläsare](/docs/features/captcha#fallback).',
+        'Du väljer vem som [måste ge sitt samtycke](/docs/features/captcha#consent) i Activity.',
+        'Kickar från [tiden före kick](/docs/features/captcha#timeout) gäller även när boten startar om.',
+      ],
+    },
+    3: {
+      emoji: '1457744777822077136',
+      title: 'Dina serverlistor, större än förr',
+      items: [
+        '[Serverlistorna](/docs/features/automod#servers-lists) får en egen skärm och går från 25 till 50 platser med **Premium**.',
+        'Nya [reglage](/docs/features/automod#servers-switches): verifierade servrar, stora servrar, 18+-servrar och små servrar.',
+        'Varje [ScamLens](/docs/features/scam-images#list-sanction)-lista har sin egen sanktion (**Premium**).',
+        'En knapp **Testa captcha** högst upp på skärmen Captcha.',
+      ],
+    },
+    4: {
+      emoji: '1398382630688391198',
+      title: 'Ett helt nytt välkomstmeddelande',
+      items: [
+        'Ett fönster för [Utseende](/docs/features/onboarding#welcome-look): embed eller ny layout, och bakgrund till välkomstkortet.',
+        '[Flera välkomsttexter](/docs/features/onboarding#welcome-text) som slumpas fram vid varje ankomst.',
+        'Serverguidens åtgärder blir [knappar med ett klick](/docs/features/onboarding#welcome-buttons).',
+      ],
+    },
+    5: {
+      emoji: '1398382544038269019',
+      title: 'En captcha utan Activity',
+      items: [
+        'En [captcha i Discord](/docs/features/captcha#keypad): medlemmen skriver in koden från en bild på en blandad knappsats.',
+        'En ny uppgift i [Activity](/docs/features/captcha#activity): förbind punkterna i ordning.',
+        'Captchans meddelande postas om automatiskt om det har tagits bort.',
+      ],
+    },
+    6: {
+      emoji: '1398382673491398756',
+      title: 'Allt om en roll, en kanal eller en emoji',
+      items: [
+        '[`/roleinfo`](/docs/features/utilities#roleinfo) visar allt om en roll, inklusive farliga behörigheter.',
+        '[`/channel info`](/docs/features/utilities#channel-info) visar vem som ser en kanal och flaggar riskfyllda behörigheter för @everyone.',
+        '[`/emojis info`](/docs/features/utilities#emojis-info) och [`/emojis roles`](/docs/features/utilities#emojis-roles) visar detaljer om en emoji och dess roller.',
+      ],
+    },
+    7: {
+      emoji: '1484572091054428374',
+      title: 'Dina inbjudningar under kontroll',
+      items: [
+        '[`/invites`](/docs/features/invites) visar var du står i förhållande till Discords gräns på 1 000 inbjudningar.',
+        'De mest använda inbjudningarna, deras skapare och ett [diagram](/docs/features/invites#chart) över 15 dagar.',
+        '[Avancerade inbjudningar](/docs/features/invites#create): giltighetstid, antal användningar, roller vid ankomst, lista över personer.',
+      ],
+    },
+    8: {
+      emoji: '1412742710095511562',
+      title: 'Städning efter en sanktion',
+      items: [
+        'Alternativet `delete-invites` [tar bort den sanktionerade medlemmens inbjudningar](/docs/features/sanctions#delete-invites), automatiskt med **Premium**.',
+        'Den [automatiska inbjudningsgränsen](/docs/features/invites#auto-limit) (**Premium**) skapar utrymme innan taket nås.',
+        'En skärm för [Hierarki](/docs/setup#hierarchy) listar de roller som RaidProtect inte kan hantera.',
+        '[Antispam](/docs/features/anti-spam#config) blir en meny, med en post per spamtyp.',
+      ],
+    },
+    9: {
+      emoji: '1398382679694770237',
+      title: 'Moderering i team',
+      items: [
+        'Svaren från `/sanctions` och `/modview` kan [delas i kanalen](/docs/features/sanctions#public) med knappen **Gör offentlig**.',
+        '[`/sanctions clear`](/docs/features/sanctions#clear) tömmer en medlems sanktionshistorik, eller hela serverns för ägaren.',
+        'Ett [hänglås 🔒 framför smeknamnet](/docs/features/sanctions#jail-nickname) på medlemmar i jail.',
+      ],
+    },
+    10: {
+      emoji: '1528407100105949284',
+      title: 'Sanktioner i siffror',
+      items: [
+        '[`/sanctions stats`](/docs/features/sanctions#stats): serverns sanktioner över 7 dagar till 12 månader, som diagram.',
+        'Knappen **Gör om till jail** [häver en ban](/docs/features/sanctions#ban-to-jail) och sätter medlemmen i jail när hen kommer tillbaka.',
+        '`/sanctions search` hittar en sanktion via dess orsak, och [`/sanctions clear`](/docs/features/sanctions#clear) godtar filter.',
+      ],
+    },
+    11: {
+      emoji: '1398382544038269019',
+      title: 'Tillbaka till captchan',
+      items: [
+        '[`/reverify`](/docs/features/captcha#reverify): skicka tillbaka en medlem till captchan, så får hen tillbaka sina roller när hen är verifierad.',
+        '**Premium**: [påminnelsen till overifierade](/docs/features/captcha#reminder) aviserar dem som inte har klarat captchan.',
+        '[Välkomstmeddelandet](/docs/features/onboarding#welcome-mention) tas bort om medlemmen lämnar snabbt.',
+      ],
+    },
+    12: {
+      emoji: '1398382626099695627',
+      title: 'Logging Update',
+      items: [
+        'De nya [serverloggarna](/docs/features/logs) kommer till alla servrar: fem familjer, var och en i sin kanal.',
+        'Varje logg anger [vem som agerade](/docs/features/logs#families) och visar före och efter en ändring.',
+        '**Premium**: röstloggar, formatet Kompakt och 24 timmar av [meddelanden i minnet](/docs/features/logs#cache).',
+      ],
+    },
+    13: {
+      emoji: '1516713500519694366',
+      title: 'Snabbare ScamLens',
+      items: [
+        'En igenkänd bedrägeribild [tas bort och sanktioneras](/docs/features/scam-images#sanction) på direkten.',
+        'En bild som liknar ett känt bedrägeri, utan full säkerhet, tas bort utan sanktion och kopieras till loggarna.',
+        'Ett bedrägeri som känns igen mer än 15 minuter efter att det skickades anger vem som postade det, var och varför ingenting tillämpades, med knapparna **Sanktionera** och **Ignorera**.',
+        '[Loggarna](/docs/features/logs) för samma kanal samlas i ett enda meddelande.',
+      ],
+    },
+  },
+};
+
+export default locale;

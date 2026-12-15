@@ -1,0 +1,429 @@
+---
+title: Povijest sankcija
+description: "Povijest sankcija RaidProtecta okuplja sve vaše moderatorske radnje u bazi koju možete pretraživati i uređivati, za jasan pregled."
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
+
+{/* <SanctionsMockup /> privremeno skriven: mockup treba poboljšati */}
+
+import Icon from "@site/src/components/Icon";
+
+Povijest sankcija RaidProtecta omogućuje vam da pratite i upravljate svim [sankcijama](/hr/learn/discord-sanctions) primijenjenima na vašem poslužitelju. Ovaj sustav okuplja sve moderatorske radnje u bazi podataka koju možete pretraživati i uređivati, što olakšava rad vašeg moderatorskog tima.
+
+## ❓ Kako povijest funkcionira {#working}
+
+Povijest sankcija automatski bilježi sve moderatorske radnje izvršene na vašem poslužitelju:
+
+- **Ručne sankcije**: sve [naredbe za moderaciju](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…) bilježe se u povijest.
+- **Automatske sankcije**: sankcije koje primjenjuju naši zaštitni moduli ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) također se dodaju u povijest.
+- **Banovi, izbacivanja i privremena isključivanja**: sankcije primijenjene mimo RaidProtecta dodaju se u povijest.
+- **Discordov AutoMod**: privremena isključivanja koja postavi Discordov AutoMod se bilježe. Svaka poruka blokirana pravilom AutoModa stvara i **upozorenje** u ime „**Discord Automod**“, tiho (bez privatne poruke), osim ako pravilo već primjenjuje privremeno isključivanje. Upozorenje se ne daje ni kad član u 10 sekundi oko blokade dobije težu sankciju (privremeno isključivanje, mute, jail, izbacivanje, softban, ban, karantenu), primjerice od [HoneyPota](./honeypot.md) ili [anti-spama](./anti-spam.mdx) za istu poruku. Njegov razlog navodi okinuto pravilo AutoModa i citira blokirani dio. Ovo je upozorenje prema zadanim postavkama uključeno, a isključuje se u „**Opcije sinkronizacije**“: pokrenite [naredbu `/settings`](../setup.md#settings), kartica „**Moderacija**“, „**Sankcije**“, „**Izmijeni**“, a zatim isključite „**Upozori autora blokirane poruke**“.
+- **Obavijesti o sankcijama**: sankcionirani članovi dobivaju privatnu poruku s informacijom o sankciji i njezinu razlogu. Bot šalje i detaljnu potvrdu o statusu slanja: **primljeno**, **privatne poruke zatvorene**, **isteklo** ili **tiho** (kad se koristi opcija `[--silent]`). Za izbacivanja, softbanove i privremene banove ta poruka sadrži i **gumb s pozivnicom na poslužitelj** kako bi se član mogao vratiti kad sankcija završi.
+
+:::info
+Sve zabilježene sankcije sadrže: sankcioniranog korisnika, odgovornog moderatora, razlog (do 512 znakova), datum i vrijeme, vrstu sankcije te podatak je li korisnik obaviješten.
+:::
+
+## 🔍 Pretraživanje sankcija {#search}
+
+Naredba `/sanctions search` omogućuje vam da pretražujete sankcije u povijesti prema različitim kriterijima.
+
+Koristite naredbu: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
+
+- `[user]`: pronađite sve sankcije određenog korisnika. Ako taj račun pripada skupini [duplih računa](./alt-accounts.md), prikazuju se i sankcije povezanih računa.
+- `[moderator]`: pronađite sve sankcije koje je primijenio određeni moderator.
+- `[type]`: filtrirajte po vrsti sankcije (Ban, Ukidanje bana, Izbacivanje, Jail, Puštanje iz jaila, Karantena, Privremeno isključivanje, Ukidanje isključivanja, Utišavanje, Ukidanje utišavanja, Upozorenje).
+- `[reason]`: pronađite sankciju po riječi ili dijelu njezina razloga.
+- `[date]`: filtrirajte po datumu sankcije.
+- `[status]`: filtrirajte po statusu sankcije (Aktivna, Istekla, Poništena).
+- `[moderator_type]`: filtrirajte po vrsti moderatora (Ljudske radnje, Automatizirane radnje, Radnje RaidProtecta, Radnje Discorda, Anti-spam, Istek, Anti-scam, HoneyPot, Discord Automod, Discord Expiration).
+- `[public]`: [objavite rezultate u kanalu](#public) umjesto da ih zadržite za sebe.
+
+![Snimka zaslona pretraživanja sankcija](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
+
+:::tip
+Možete kombinirati više kriterija kako biste suzili pretragu. Primjerice, pronađite sve banove koje je izvršio određeni moderator.
+:::
+
+## ℹ️ Pregled sankcije {#info}
+
+Naredba `/sanctions info` omogućuje vam da dobijete detaljne informacije o određenoj sankciji.
+
+Koristite naredbu: ```/sanctions info (id) [public]```
+
+Zamijenite `(id)` identifikatorom sankcije koju želite pregledati. Dodajte `[public]` da [objavite karticu u kanalu](#public).
+
+![Snimka zaslona informacija o sankciji](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+
+### Pretvaranje bana u jail {#ban-to-jail}
+
+Ispod kartice bana koji je u tijeku (trajnog ili privremenog koji još nije završio) gumb „**Pretvori u jail**“ skida Discordov ban kako bi se član mogao vratiti i stavlja ga u [jail](#jail) čim se vrati, prije captche i poruke dobrodošlice.
+
+- Prozor sažima promjenu: potvrdite s „**Skini ban, jail pri povratku**“.
+- Sankcija zadržava svoj razlog, moderatora i datum početka. Privremeni ban postaje jail koji završava istog datuma, a trajni ban postaje trajni jail.
+- Gumb se prikazuje samo članovima koji imaju dopuštenja **Zabrana članova** i **Privremeno isključivanje članova** te vlasniku poslužitelja.
+- Potrebna je postavljena [uloga jaila](#jail), smještena ispod uloge RaidProtecta. RaidProtectu su potrebna dopuštenja **Zabrana članova** i **Upravljanje ulogama**.
+
+## 📢 Dijeljenje odgovora s timom {#public}
+
+Odgovore naredbi `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) i [`/modview`](./moderation.mdx#modview) vidite samo vi. Kako bi cijeli tim vidio istu poruku, objavite ih u kanalu:
+
+- opcijom `public` naredbe: odgovor se odmah prikazuje u kanalu;
+- ili gumbom „**Objavi javno**“ uz odgovor. Kod `/modview` najprije se otvara prozor za potvrdu, a zatim se vaša privatna kopija briše.
+
+Objavljeni odgovor je potpun, ništa nije skriveno. Na kartici `/modview` interna bilješka, povezani računi i posljednja izbrisana poruka člana postaju vidljivi cijelom kanalu: objavite je u kanalu rezerviranom za tim.
+
+Na objavljenoj poruci gumbe može koristiti samo osoba koja je pokrenula naredbu.
+
+:::info
+RaidProtectu je u kanalu potrebno dopuštenje **Slanje poruka** (**Slanje poruka u nitima** u niti). Bez njega odgovor ostaje privatan, uz upozorenje koje navodi nedostajuće dopuštenje.
+:::
+
+## 📈 Statistika sankcija {#stats}
+
+Naredba `/sanctions stats` donosi pregled sankcija vašeg poslužitelja u nekom razdoblju.
+
+Koristite naredbu: ```/sanctions stats [period] [moderator] [public]```
+
+- `[period]`: posljednjih 7, 14, 30 *(zadano)* ili 90 dana, odnosno posljednjih 12 mjeseci. Izbornik ispod statistike omogućuje promjenu.
+- `[moderator]`: samo sankcije koje je izrekao taj moderator.
+- `[public]`: [objavite statistiku u kanalu](#public).
+
+U njoj nalazite:
+
+- broj sankcija u razdoblju, usporedno s prethodnim razdobljem;
+- grafikon sankcija kroz vrijeme, u intervalima od 12 sati za 7 dana pa do jednog stupca po mjesecu za 12 mjeseci;
+- raspodjelu po vrsti sankcije;
+- udio automatskih sankcija i sankcija vašeg tima;
+- 5 najaktivnijih moderatora i 5 najviše sankcioniranih članova.
+
+| | Besplatno | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Sankcije po razdoblju** | Do 2.000 | Do 100.000 |
+
+Posljednjih 7 dana uvijek je dostupno, bez obzira na broj sankcija: dovoljno za praćenje raida u tijeku. Iznad 100.000 sankcija odaberite kraće razdoblje.
+
+## ✏️ Izmjena sankcije {#edit}
+
+Naredba `/sanctions edit` omogućuje vam da izmijenite razlog ili trajanje postojeće sankcije, što je korisno za ispravak pogreške ili dodavanje pojedinosti.
+
+Koristite naredbu: ```/sanctions edit (id) [reason] [duration]```
+
+Zamijenite `(id)` identifikatorom sankcije koju treba izmijeniti, `[reason]` novim razlogom (najviše 512 znakova) i `[duration]` novim trajanjem (npr. `1d 2h`).
+
+![Snimka zaslona izmjene sankcije](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-edit.webp)
+
+:::warning
+Izmjena sankcije ažurira zapis u povijesti, ali ne mijenja sankciju primijenjenu na Discordu (primjerice, banirani korisnik ostaje baniran).
+:::
+
+## 🗑️ Brisanje sankcije {#delete}
+
+Naredba `/sanctions delete` omogućuje vam da izbrišete sankciju iz povijesti. Ova je radnja nepovratna.
+
+Koristite naredbu: ```/sanctions delete (id) [reason]```
+
+Zamijenite `(id)` identifikatorom sankcije koju treba izbrisati. Parametar `[reason]` omogućuje vam da **obrazložite brisanje**, koje će se zabilježiti u zapisnicima.
+
+![Snimka zaslona brisanja sankcije](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
+
+## 🧹 Pražnjenje evidencije {#clear}
+
+Naredba `/sanctions clear` odjednom briše povijest sankcija jednog člana ili cijelog poslužitelja.
+
+Koristite naredbu: ```/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]```
+
+- `[user]`: član čiju evidenciju praznite. Ako ostane prazno, prazni se evidencija **cijelog poslužitelja**.
+- `[reason]`: razlog brisanja, zabilježen u zapisnicima.
+- `[type]`, `[moderator]`, `[moderator_type]` i `[status]`: brišu samo sankcije koje odgovaraju, s istim filtrima kao [`/sanctions search`](#search). Odabrani filtri navode se u pregledu i u zapisu.
+
+Prije svakog brisanja pregled prikazuje broj sankcija koje će biti izbrisane, po vrsti. Potvrdite s „**Izbriši**“ ili ostavite evidenciju kakva jest.
+
+Pražnjenje evidencije briše samo povijest, ništa se ne skida na Discordu:
+
+- sankcije koje su **još u tijeku** zadržavaju se: banovi, jailovi, mutevi, karantene te glasovni banovi i mutevi koji još nisu završili. Da biste neku skinuli, koristite [`/sanctions delete`](#delete);
+- privremena isključivanja brišu se iz povijesti: Discord ih sam skida kad završe;
+- prijave i bilješke ostaju nedirnute.
+
+Pražnjenje evidencije člana zahtijeva dopuštenje **Upravljanje poslužiteljem**.
+
+:::warning
+Pražnjenje evidencije **cijelog poslužitelja** rezervirano je za **vlasnika poslužitelja**, moguće je jednom u 24 sata i konačno je. Za potvrdu vlasnik u prozoru prepisuje naziv poslužitelja.
+:::
+
+## Statusi sankcija {#status}
+
+Sankcije mogu imati različite statuse:
+
+| **Status**    | **Emojiji**                                                                                                                 | **Značenja**                                              |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------| --------------------------------------------------------- |
+| `Aktivna`     | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/>        | Sankcija je u tijeku.                                     |
+| `Istekla`     | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/>     | Sankcija je istekla.                                      |
+| `Poništena`   | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/>  | Sankciju je poništio moderator.                           |
+| `Neuspjela`   | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/>        | Sankcija nije uspjela (nedostaju dopuštenja).             |
+
+### Postupanje s duplikatima {#duplicates}
+
+Kad se pronađe prethodna aktivna sankcija, možete odabrati:
+
+- **Spoji** dvije sankcije: trajanja će se zbrojiti ako je moguće, a razlozi spojiti.
+- **Odustani**: aktivna sankcija se poništava i stvara se nova.
+- **Prepiši** aktivnu sankciju podacima upisane sankcije.
+
+![Snimka zaslona postupanja sa statusima sankcija](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-active-found.webp)
+
+## ⚙️ Postavljanje sankcija {#config}
+
+Sve postavke sankcija nalaze se na jednom zaslonu. Prekidači su ondje grupirani u dva retka, a svaki se postavlja u prozoru preko „**Izmijeni**“: „**Opcije sinkronizacije**“ ([Discordova karantena](#discord-quarantine) i upozorenje za poruke koje blokira Discordov AutoMod) i „**Postavke vidljivosti**“ ([povjerljivost sankcija](#sanctions-privacy) i [prikaz medija](#show-medias)). Redak „**Čišćenje sankcioniranog člana**“ na isti način postavlja što se briše za sankcioniranim članom: [njegove poruke](#ban-delete) i [njegove pozivnice](#delete-invites).
+
+1. Pokrenite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Moderacija**“.
+3. Kliknite „**Postavi**“ pokraj „**Sankcije**“.
+
+<Settings start="sanctions" />
+
+### Isključivanje sankcija {#disable}
+
+Možete **potpuno isključiti sustav sankcija** na svojem poslužitelju. Kad su sankcije isključene, RaidProtect više ne bilježi nijednu sankciju u povijest, a povezane naredbe nisu dostupne.
+
+1. Pokrenite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Moderacija**“.
+3. Kliknite „**Postavi**“ pokraj „**Sankcije**“.
+4. Kliknite „**Isključi**“ desno od naslova zaslona (ili „**Uključi**“ da ih ponovno uključite).
+
+### Jail {#jail}
+
+Postavite **Jail** kako biste omogućili moderatorsku sankciju preko uloge, strožu od običnog mutea. Kad je postavljena, ta uloga omogućuje izolaciju člana s jako ograničenim dopuštenjima i otključava korištenje naredbi [`/jail`](./moderation.mdx#jail) i [`/tempjail`](./moderation.mdx#tempjail).
+
+1. Pokrenite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Moderacija**“.
+3. Kliknite „**Postavi**“ pokraj „**Sankcije**“.
+4. Kliknite „**Izmijeni**“ pokraj „**Jail**“.
+5. Odaberite postojeću ulogu u izborniku ili kliknite „**Stvori jedan za mene**“.
+
+<Settings start="jail" />
+
+Gumb „**Stvori jedan za mene**“ otvara prozor u kojem imenujete ulogu (zadano `Zatvoren`) i postavljate **informativni kanal** namijenjen članovima u jailu:
+
+- **Odabir postojećeg kanala**: zadržava svoju trenutačnu vidljivost.
+- **Stvaranje novog kanala** unosom naziva (zadano `ogranicen-pristup`).
+
+Ulozi uklanjamo dopuštenje za pregled kanala poslužitelja. U informativnom kanalu članovi u jailu mogu čitati poruku i povijest, ali ne mogu pisati, reagirati ni stvarati niti. Taj kanal odgovara rezerviranom mjestu u [informativnim pločama](./display.mdx), koje postavljanje Jaila automatski održava.
+
+:::info
+Ako je uloga Jail već postavljena, informativni kanal možete promijeniti gumbom „**Izmijeni kanal**“ na zaslonu Jaila.
+:::
+
+:::warning
+Ako uloga Jail i dalje omogućuje pregled nekih kanala, zaslon Jaila ih navodi u okviru: uskratite joj dopuštenje `Pregled kanala` u tim kanalima ili stvorite novu ulogu s „**Stvori jedan za mene**“. Dok aktivne sankcije koriste ulogu Jail ili Mute, ne možete je promijeniti: skinite te sankcije ili pričekajte da isteknu.
+:::
+
+:::info
+Bez uloge Jail naredbe `/jail` i `/tempjail` nisu dostupne. Automatski moduli ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [lažni podnositelji prijava](./reports.md#bad-reporters)) ipak nude Jail i Mute, uz napomenu „**Nije postavljeno, koristi se Privremeno isključivanje**“: primijenjena sankcija tada je privremeno isključivanje.
+:::
+
+#### Uloge pri jailu {#jail-roles}
+
+Na zaslonu Jaila izbornik „**Upravljanje ulogama pri jailu**“ određuje što RaidProtect radi s ulogama člana kad je zatvoren. Dva su načina:
+
+- „**Dodati ulogu jaila**“ *(zadano)*: član zadržava svoje uloge, a uloga jaila se dodaje.
+- „**Zamijeniti sve uloge**“: **uklanjamo sve uloge člana** za vrijeme zatvora i vraćamo mu ih pri puštanju. Strože je i sprječava da uloga s izričitim dopuštenjima zaobiđe ograničenja uloge Jail.
+
+#### Lokot na nadimku {#jail-nickname}
+
+Uključite „**Lokot na nadimku**“ na zaslonu Jaila kako biste jednim pogledom prepoznali zatvorene članove: pri stavljanju u jail RaidProtect dodaje 🔒 ispred nadimka člana i uklanja ga pri puštanju. Postavka je zadano isključena.
+
+RaidProtectu je potrebno dopuštenje **Upravljanje nadimcima**, a njegova uloga mora biti iznad najviše uloge člana. Nadimak vlasnika poslužitelja ne može se promijeniti. Kad se lokot ne može postaviti ili ukloniti, RaidProtect navodi razlog.
+
+### Sinkronizirana Discordova karantena {#discord-quarantine}
+
+Discordov AutoMod može staviti u karantenu člana čiji profil krši neko pravilo (nadimak, oznaka poslužitelja). Uz ovu postavku pratimo tu karantenu: član dobiva **ulogu jaila**, a u povijest se bilježi sankcija **Karantena**, s razlogom onoga što je AutoMod blokirao (nadimak na poslužitelju, prikazno ime, korisničko ime ili oznaka poslužitelja). Član izlazi čim Discord skine karantenu.
+
+1. Pokrenite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Moderacija**“.
+3. Kliknite „**Postavi**“ pokraj „**Sankcije**“.
+4. Kliknite „**Izmijeni**“ pokraj „**Opcije sinkronizacije**“, zatim uključite „**Sinkroniziraj karantenu**“ i potvrdite.
+
+:::info
+Ova postavka zahtijeva [ulogu Jail](#jail). Njezino isključivanje oslobađa karantene koje je postavila.
+:::
+
+### Čišćenje sankcioniranog člana {#cleanup}
+
+Na zaslonu „**Sankcije**“ kliknite „**Izmijeni**“ pokraj „**Čišćenje sankcioniranog člana**“. Prozor koji se otvori postavlja što RaidProtect briše za sankcioniranim članom: njegove poruke pri banu i njegove pozivnice.
+
+<SettingsModal name="sanctionsCleanup" />
+
+#### Poruke izbrisane pri banu {#ban-delete}
+
+Izbornik „**Poruke izbrisane pri banu**“ određuje povijest koja se zadano briše kad moderator banira bez navođenja razdoblja, bez obzira na ulaznu točku: `/ban`, `?ban`, `/tempban`, ali i gumbi za ban na karticama i prijavama (bez `--delete-messages`) te banovi proširenih na [povezane račune](./alt-accounts.md#modes). Automatski banovi (anti-spam, HoneyPot…) nisu obuhvaćeni. Odaberite „**Bez brisanja**“ (zadano), 1 sat, 6 sati, 12 sati, 1 dan, 3 dana ili 7 dana. Vrijednost zadana u naredbi ima prednost.
+
+#### Pozivnice sankcioniranog člana {#delete-invites}
+
+Banirani ili izbačeni član zadržava pozivnice koje je stvorio, a one i dalje dovode ljude. RaidProtect ih može izbrisati nakon primjene sankcije. Dira samo pozivnice koje je stvorio taj član i briše ih tempom koji Discord dopušta. Zapis sankcije navodi broj izbrisanih pozivnica.
+
+- **Na zahtjev**: opcija `delete-invites` naredbi `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` i `/tempjail` ili polje „**Izbriši njegove pozivnice**“ u prozoru [Sankcioniraj](./moderation.mdx#context-menu) iz izbornika desnog klika.
+- **Automatski** <span className="badge-premium">Premium</span>: u prozoru označite sankcije nakon kojih RaidProtect briše pozivnice („**Ban**“, „**Softban**“, „**Izbacivanje**“, „**Jail**“). Ban ili izbacivanje izvršeni s Discorda također se računaju. Zadano nijedna sankcija nije označena. Bez Premiuma redak prikazuje „**Samo na zahtjev (automatski s premiumom)**“.
+
+Opcija naredbe i polje u prozoru Sankcioniraj imaju prednost pred ovom postavkom.
+
+:::info
+RaidProtectu je potrebno dopuštenje **Upravljanje poslužiteljem** za čitanje i brisanje pozivnica. Bez njega zapis sankcije to navodi.
+:::
+
+### Mute {#mute}
+
+Postavite **ulogu Mute** kako biste umjesto Discordova privremenog isključivanja za dulja trajanja koristili sankciju preko uloge. Kad trajanje mutea premaši zadani prag, bot će dotičnom članu automatski dodijeliti ulogu Mute umjesto da primijeni Discordovo privremeno isključivanje.
+
+1. Pokrenite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Moderacija**“.
+3. Kliknite „**Postavi**“ pokraj „**Sankcije**“.
+4. Kliknite „**Izmijeni**“ pokraj „**Mute**“.
+5. Odaberite postojeću ulogu u izborniku „**Uloga Mute**“ ili kliknite „**Stvori jedan za mene**“ (stvaramo ulogu `Utišan` i oduzimamo joj pisanje u svim kanalima).
+
+#### Prag mutea {#mute-threshold}
+
+**Prag mutea** postavlja se na istom zaslonu kao i uloga. Određuje od kojeg trajanja bot koristi ulogu Mute umjesto Discordova privremenog isključivanja.
+
+1. Na zaslonu Mute otvorite izbornik „**Prag mutea**“.
+2. Odaberite „**Uvijek**“, „**1 sat**“ (zadano), „**1 dan**“, „**Isključivanje produljeno (=28 dana)**“ ili „**Prilagođena vrijednost**“ (od 0 do 28 dana, npr. `3d 1h 15m`).
+
+„**Uvijek**“ (vrijednost 0) nikada ne koristi Discordovo privremeno isključivanje: svaki mute ide preko uloge.
+
+:::info
+Ograničenje od 28 dana za privremeno isključivanje nameće Discord. Nakon tog trajanja uloga Mute uvijek se koristi ako je postavljena. Opcija `[--force-timeout]` [naredbe `/mute`](./moderation.mdx#timeout) nameće Discordovo privremeno isključivanje unatoč pragu.
+:::
+
+:::info
+**Privremena isključivanja koja primjenjuje Discordov AutoMod** automatski se pretvaraju u mute preko uloge ako njihovo trajanje premaši postavljeni prag, radi usklađenosti s vašim ručnim sankcijama.
+:::
+
+### Povjerljivost sankcija {#sanctions-privacy}
+
+Postavite razinu povjerljivosti sankcija kako biste odredili kojim informacijama o **svojim sankcijama** članovi mogu pristupiti, putem naredbe [`/my-sanctions`](./utilities.mdx#my-sanctions) ili gumba **Pregledaj moje sankcije**.
+
+1. Pokrenite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Moderacija**“.
+3. Kliknite „**Postavi**“ pokraj „**Sankcije**“.
+4. Kliknite „**Izmijeni**“ pokraj „**Postavke vidljivosti**“.
+5. U prozoru odaberite željenu „**Razina pristupa**“:
+
+| **Razina**                           | **Opis**                                                                                            |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Isključeno *(zadano)*                | Korisnici ne mogu pregledavati svoje sankcije.                                                      |
+| Samo sankcije                        | Korisnici mogu pregledavati samo svoje sankcije i preostalo vrijeme, ako je primjenjivo.            |
+| S razlozima                          | Korisnici mogu pregledavati svoje sankcije i razlog, bez identiteta moderatora.                     |
+| S razlozima i moderatorima           | Korisnici mogu pregledavati sve o svojim sankcijama.                                                |
+
+<SettingsModal name="sanctionsPrivacy" />
+
+:::note
+Bez obzira na odabranu razinu, **moderatori zadržavaju potpun pristup** povijesti sankcija putem moderatorskih alata.
+:::
+
+### Prikaz medija {#show-medias}
+
+Postavite prikaz medija u razlozima sankcija. Kad je ova opcija isključena (zadano), poveznice sa sljedećim ekstenzijama automatski se uklanjaju iz razloga sankcija pri prikazu članovima (putem [`/my-sanctions`](./utilities.mdx#my-sanctions) ili obavijesti o sankcijama):
+
+`png`, `jpg`, `jpeg`, `gif`, `webp`, `webm`, `mp4`
+
+1. Pokrenite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Moderacija**“.
+3. Kliknite „**Postavi**“ pokraj „**Sankcije**“.
+4. Kliknite „**Izmijeni**“ pokraj „**Postavke vidljivosti**“.
+5. Uključite ili isključite „**Prikaži slike razloga**“, zatim potvrdite.
+
+## ✨ Nazivi sankcija <span className="badge-premium">Premium</span> {#custom-names}
+
+S [Premium](/hr/premium) verzijom možete prilagoditi naziv svake vrste sankcije kako biste ga uskladili s rječnikom svojeg poslužitelja. Prilagođeni nazivi zamjenjuju zadane nazive u zapisnicima, pretragama i izbornicima. Za svaku vrstu možete postaviti:
+
+- **Naziv**: zamijenite zadani naziv onim po svojem izboru, do 32 znaka (npr. „Upozorenje“ → „Žuti karton“).
+- **Glagol**: odredite glagol koji se koristi u porukama, do 32 znaka (npr. „kartonirani“). Ako ostane prazno, koristi se naziv.
+- **Način privatnih poruka**: odaberite oblik privatne poruke koja se šalje sankcioniranom članu:
+  - „Vi ste [glagol]“ (zadano)
+  - „Primili ste [naziv]“
+
+Vrste sankcija koje se mogu prilagoditi su: Ban, Softban, Ukidanje bana, Izbacivanje, Jail, Puštanje iz jaila, Privremeno isključivanje, Ukidanje isključivanja, Utišavanje, Ukidanje utišavanja i Upozorenje.
+
+1. Pokrenite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Moderacija**“.
+3. Kliknite „**Postavi**“ pokraj „**Sankcije**“.
+4. Kliknite gumb „**Nazivi sankcija**“.
+5. U izborniku odaberite vrstu sankcije koju želite prilagoditi, zatim u prozoru unesite naziv, glagol i način privatnih poruka.
+
+<Settings start="sanctionNames" />
+
+Gumbi „**Izvezi**“ i „**Uvezi**“ na zaslonu omogućuju vam da spremite svoje nazive u JSON datoteku, a zatim ih ponovno zalijepite (polje „**Zalijepite JSON sadržaj**“), primjerice za prijenos na drugi poslužitelj.
+
+:::tip
+Ostavite polja prazna kako biste vrstu sankcije vratili na zadani naziv. Gumb „**Vrati sve**“ vraća sve nazive na početno.
+:::
+
+## 📨 Poveznica za žalbu <span className="badge-premium">Premium</span> {#appeal}
+
+**Poveznica za žalbu** omogućuje sankcioniranim članovima da ospore svoju sankciju: gumb prema vašoj poveznici dodaje se privatnim porukama svih sankcija, osim upozorenja.
+
+1. Pokrenite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Moderacija**“.
+3. Kliknite „**Postavi**“ pokraj „**Sankcije**“.
+4. Kliknite gumb „**Poveznica za žalbu**“.
+5. Zalijepite svoju poveznicu u prozor ili ispraznite polje kako biste je uklonili.
+
+Prihvaćene platforme: Discord, Google Forms, appeal.gg, Appy, DraftBot i FlaviBot.
+
+:::info
+Gumb „**Poveznica za žalbu**“ prikazuje se samo na [Premium](/hr/premium) poslužiteljima.
+:::
+
+## 🔗 Dupli računi {#alt}
+
+S Identity Updateom (u eksperimentu, već u beti) računi koje ista osoba koristi mogu se povezati naredbom `/alt`: banom jednog računa banirate i ostale, a svaka se sankcija prema vašim postavkama proširuje na cijelu skupinu. Sve je objašnjeno na stranici [Dupli računi](./alt-accounts.md).
+
+## 📊 Zapisnici sankcija {#logs}
+
+Radi bolje organizacije možete postaviti kanal zapisnika namijenjen isključivo sankcijama, odvojen od vaših općih zapisnika.
+
+![Snimka zaslona zapisa sankcije](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs.webp)
+
+### Postavljanje kanala zapisnika sankcija {#config-logs}
+
+1. Pokrenite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Moderacija**“.
+3. Kliknite „**Postavi**“ pokraj „**Sankcije**“.
+4. Kliknite „**Izmijeni**“ pokraj „**Zapisnici**“.
+5. Odaberite kanal u koji će se slati zapisnici sankcija ili upotrijebite gumb „**Stvori jedan za mene**“.
+
+Istu postavku, zajedno s ostalim kanalima zapisnika, nalazite na zaslonu „**Zapisnici RaidProtecta**“ kartice „**Alati**“ (vidi [zapisnike moderacije](./moderation.mdx#logs)). Bez posebnog kanala zapisnici sankcija idu u opći kanal zapisnika.
+
+:::note
+Prekidač „**Pasivni zapisnici moderacije**“ (zadano uključen) određuje bilježi li RaidProtect i radnje izvršene mimo bota (ban s Discorda, Discordov AutoMod…).
+:::
+
+### Logika boja {#logs-color}
+
+![Postavljanje zapisnika sankcija](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs-color.webp)
+
+## 📦 Uvoz / izvoz sankcija {#import-export}
+
+RaidProtect vam omogućuje uvoz ili izvoz povijesti sankcija vašeg poslužitelja. Gumbi „**Izvezi**“ i „**Uvezi**“ na zaslonu Sankcije upućuju vas na naš [poslužitelj podrške](https://raidprotect.bot/discord): kontaktirajte nas navodeći pozivnicu svojeg poslužitelja i, za uvoz, moderatorske botove koje ste koristili.
+
+## Česta pitanja {#faq}
+
+### Zašto naredba /jail nije dostupna?
+
+Zahtijeva ulogu Jail. Postavite je u `/settings`, kartica „**Moderacija**“, „**Sankcije**“, zatim „**Izmijeni**“ pokraj „**Jail**“, ili pustite da je RaidProtect stvori.
+
+### Što se događa ako automatski modul treba staviti člana u jail bez uloge Jail?
+
+Sankcija se svodi na privremeno isključivanje. Isto vrijedi za Mute bez uloge Mute.
+
+### Može li član vidjeti vlastite sankcije?
+
+Da, ako [povjerljivost sankcija](#sanctions-privacy) postavite na razinu različitu od „**Isključeno**“. Tada ih pregledava naredbom `/my-sanctions`.
+
+### Računaju li se poruke koje blokira Discordov AutoMod kao sankcije?
+
+Da, zadano: svaka blokirana poruka stvara tiho upozorenje u ime „**Discord Automod**“, osim ako pravilo već primjenjuje privremeno isključivanje ili član u isto vrijeme dobije težu sankciju. To upozorenje možete isključiti u `/settings`, kartica „**Moderacija**“, „**Sankcije**“, „**Opcije sinkronizacije**“: „**Izmijeni**“, zatim isključite „**Upozori autora blokirane poruke**“. Ta se upozorenja bilježe samo ako su pasivni zapisnici moderacije uključeni.
