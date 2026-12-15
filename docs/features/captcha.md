@@ -159,7 +159,7 @@ Le déclenchement **Intelligent** évalue le profil de chaque arrivant. Un membr
 
 ### Salon et rôle {#channel}
 
-- **Salon de vérification :** le bouton “**Modifier**” change le salon où le message “**Système de vérification**” est posté. Une icône d'alerte s'y affiche quand le salon pose problème, voir les [alertes de l'écran](#alerts).
+- **Salon de vérification :** le bouton “**Modifier**” change le salon où le message “**Système de vérification**” est posté. Une icône d'alerte s'y affiche quand le salon pose problème, voir les [alertes de l'écran](#alerts). Le même écran choisit aussi le salon des [logs du captcha](#logs).
 - **Rôle des membres en vérification :** le rôle **@Non vérifié**, créé à l'activation. Il ne se change pas depuis l'écran, mais vous pouvez le renommer dans les paramètres du serveur.
 
 ### Difficulté {#difficulty}
@@ -191,7 +191,7 @@ Pour un serveur communautaire ouvert à tous, gardez le déclenchement **En perm
 
 Un membre qui n'a pas résolu le captcha l'oublie souvent. Avec le [Premium](/premium), RaidProtect le relance : les jours choisis, il mentionne le rôle **@Non vérifié** dans le salon du captcha, puis supprime son message une à deux secondes après. Chaque membre qui ne l'a pas résolu reçoit une notification qui le ramène au captcha, sans que le salon garde de trace.
 
-Cliquez sur “**Relance**”, à côté de “**Difficulté**”, pour la régler dans une fenêtre :
+Cliquez sur “**Relance**”, à côté de la ligne “**Relance des non vérifiés**”, pour la régler dans une fenêtre :
 
 | Réglage | Valeurs |
 |---|---|
@@ -234,7 +234,9 @@ Un membre qui refuse subit votre action d'échec, comme après des essais épuis
 
 ### Logs {#logs}
 
-Si votre serveur est populaire, les logs liés au captcha peuvent encombrer votre salon de logs principal. Le bouton “**Modifier**” de la ligne “**Logs**” les envoie dans un autre salon. Vous retrouvez aussi ce réglage dans l'onglet “**Utilitaires**” > “**Logs RaidProtect**”, à la ligne “**Captcha**”.
+Si votre serveur est populaire, les logs liés au captcha peuvent encombrer votre salon de logs principal. Pour les envoyer dans un autre salon, cliquez sur “**Modifier**” à côté du salon de vérification, puis choisissez-en un dans “**Logs du captcha**”, sous ce salon. Sans salon choisi, ils vont dans le salon des logs du serveur. Vous retrouvez aussi ce réglage dans l'onglet “**Utilitaires**” > “**Logs RaidProtect**”, \1
+
+Le salon du captcha ne peut pas recevoir de logs, car les membres non vérifiés y ont accès : RaidProtect refuse de le choisir comme salon de logs, et refuse un salon qui reçoit des logs comme salon du captcha.
 
 ### Alertes de l'écran Captcha {#alerts}
 
