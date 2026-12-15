@@ -131,6 +131,26 @@ const locale: AdventLocale = {
         "**Premium** : logs vocales, format Compact et 24 heures de [messages en mémoire](/docs/features/logs#cache).",
       ],
     },
+    13: {
+      emoji: '1516713500519694366',
+      title: "ScamLens plus réactif",
+      items: [
+        "Une image d'arnaque reconnue est [supprimée et sanctionnée](/docs/features/scam-images#sanction) sur-le-champ.",
+        "Une image qui ressemble à une arnaque connue, sans certitude, est supprimée sans sanction et copiée dans les logs.",
+        "Une arnaque reconnue plus de 15 minutes après l'envoi dit qui l'a postée, où et pourquoi rien n'a été appliqué, avec les boutons **Sanctionner** et **Ignorer**.",
+        "Les [logs](/docs/features/logs) d'un même salon sont regroupées dans un seul message.",
+      ],
+    },
+    14: {
+      emoji: '1398382705472962671',
+      title: "Des paliers pour le Rôle de Tag",
+      items: [
+        "Le [Rôle de Tag](/docs/features/tag-role#tiers) a des **paliers** : plus un membre garde le tag du serveur, plus il reçoit de rôles.",
+        "1 palier en version gratuite en plus du rôle du tag, 4 avec le **Premium**, et une ancienneté réglable à la main pour chaque membre.",
+        "Un délai de grâce garde les rôles quand le tag est retiré : 1 minute, jusqu'à 1 heure avec le **Premium**.",
+        "[ScamLens](/docs/features/scam-images) : un seul log par incident d'arnaque, mis à jour à chaque message supprimé.",
+      ],
+    },
   },
 };
 

@@ -131,6 +131,26 @@ const locale: AdventLocale = {
         "**Premium**: logs de voz, o formato Compacto e 24 horas de [mensagens em memória](/docs/features/logs#cache).",
       ],
     },
+    13: {
+      emoji: '1516713500519694366',
+      title: "Um ScamLens mais rápido",
+      items: [
+        "Uma imagem de golpe reconhecida é [apagada e punida](/docs/features/scam-images#sanction) na hora.",
+        "Uma imagem parecida com um golpe conhecido, sem certeza, é apagada sem punição e copiada para os logs.",
+        "Um golpe reconhecido mais de 15 minutos após o envio diz quem o postou, onde e por que nada foi aplicado, com os botões **Punir** e **Ignorar**.",
+        "Os [logs](/docs/features/logs) de um mesmo canal são agrupados numa única mensagem.",
+      ],
+    },
+    14: {
+      emoji: '1398382705472962671',
+      title: "Níveis para o Cargo de Tag",
+      items: [
+        "O [Cargo de Tag](/docs/features/tag-role#tiers) tem **níveis**: quanto mais tempo um membro mantém a tag do servidor, mais cargos ele recebe.",
+        "1 nível na versão gratuita além do cargo da tag, 4 com o **Premium**, e uma antiguidade ajustável manualmente para cada membro.",
+        "Um tempo de tolerância mantém os cargos quando a tag é removida: 1 minuto, até 1 hora com o **Premium**.",
+        "[ScamLens](/docs/features/scam-images): um único log por incidente de golpe, atualizado a cada mensagem apagada.",
+      ],
+    },
   },
 };
 

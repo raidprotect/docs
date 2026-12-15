@@ -131,6 +131,26 @@ const locale: AdventLocale = {
         "**Premium**: logs de voz, el formato Compacto y 24 horas de [mensajes en memoria](/docs/features/logs#cache).",
       ],
     },
+    13: {
+      emoji: '1516713500519694366',
+      title: "Un ScamLens más rápido",
+      items: [
+        "Una imagen de estafa reconocida se [elimina y sanciona](/docs/features/scam-images#sanction) al instante.",
+        "Una imagen que se parece a una estafa conocida, sin certeza, se elimina sin sanción y se copia en los logs.",
+        "Una estafa reconocida más de 15 minutos después del envío dice quién la publicó, dónde y por qué no se aplicó nada, con los botones **Sancionar** e **Ignorar**.",
+        "Los [logs](/docs/features/logs) de un mismo canal se agrupan en un solo mensaje.",
+      ],
+    },
+    14: {
+      emoji: '1398382705472962671',
+      title: "Niveles para el Rol de Etiqueta",
+      items: [
+        "El [Rol de Etiqueta](/docs/features/tag-role#tiers) tiene **niveles**: cuanto más tiempo conserva un miembro la etiqueta del servidor, más roles recibe.",
+        "1 nivel en la versión gratuita además del rol de la etiqueta, 4 con el **Premium**, y una antigüedad ajustable a mano para cada miembro.",
+        "Un tiempo de gracia conserva los roles cuando se quita la etiqueta: 1 minuto, hasta 1 hora con el **Premium**.",
+        "[ScamLens](/docs/features/scam-images): un solo log por incidente de estafa, actualizado con cada mensaje eliminado.",
+      ],
+    },
   },
 };
 

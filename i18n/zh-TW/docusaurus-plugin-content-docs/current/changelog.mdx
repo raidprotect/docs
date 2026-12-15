@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新內容的詳細清單。
 
+## 3.8.X 2026 年 12 月降臨曆，第 2 部分 {#3-8-1}
+
+繼第 12 天的 [Logging Update](#3-8-0) 之後，降臨曆每天繼續推出一項新功能。第 1 至 11 天請見[第 1 部分](#3-7-0)。
+
+- **第 14 天（12/14），標籤角色與 ScamLens**：
+  - [標籤角色](./features/tag-role.md#tiers)：所有伺服器都能使用**階層**。保持伺服器標籤的成員會隨著時間獲得其他身分組，每個身分組在您設定的時間之後給予（最長 1 年）。免費版在標籤角色之外有 1 個階層，**Premium** 有 4 個。階層在 `/tagrole` 的「**階層**」一列中設定。階層可以累加或取代，由您選擇。
+  - <span className="badge-premium">Premium</span> [階層公告](./features/tag-role.md#tiers)：成員達成某個階層時，會有一則訊息提及該成員。
+  - 寬限時間：成員移除標籤後，仍會保留身分組 30 秒或 1 分鐘，**Premium** 最長 1 小時。如果他及時重新戴上標籤，一切維持不變。
+  - 新增按鈕[「**成員資歷**」](./features/tag-role.md#seniority)：設定成員已配戴標籤的時間。他會獲得已達成的階層，並失去不再符合的階層。
+  - 如果 RaidProtect 無法再管理標籤角色（「**管理身分組**」權限被移除、身分組被置於其身分組之上或被刪除），標籤角色會被停用，您的日誌會說明原因。
+  - [ScamLens](./features/scam-images.md)：每起詐騙事件只有一則日誌，每刪除一則訊息就會更新，處罰生效時也會一併顯示。
+
 ## 3.8.0 Logging Update (12/12/2026) {#3-8-0}
 
 Logging Update 先在 [Premium](/zh-TW/premium) 伺服器推出公開測試版，現在已開放給所有伺服器。只要您沒有在[紀錄設定](./features/logs.md#config)中替換，目前的紀錄頻道會繼續收到紀錄。詳情請見[我們的文章](/blog/3.8.0-logging-update)。

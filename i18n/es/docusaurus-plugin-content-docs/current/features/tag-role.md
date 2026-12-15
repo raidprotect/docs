@@ -103,6 +103,36 @@ La pantalla de configuración te avisa cuando el Rol de Etiqueta no puede funcio
 
 Tras la corrección, haz clic en “**Actualizar**” para volver a comprobar.
 
+## 🪜 Niveles {#tiers}
+
+Los niveles recompensan a los miembros que conservan la etiqueta del servidor: tras el tiempo de uso que elijas, reciben otros roles.
+
+Para configurarlos, usa `/tagrole` (o abre el Rol de Etiqueta en `/settings`) y abre la línea “**Niveles**”.
+
+- **Rol de la etiqueta**: el primer nivel, que se da en cuanto el miembro muestra la etiqueta.
+- **Niveles siguientes**: añade un rol en el selector y elige su tiempo de uso (`0`, `1h`, `7d`, `1mo`…, hasta 1 año). Quita un rol del selector para eliminar su nivel.
+- **Niveles acumulados o reemplazados**: el miembro conserva cada nivel alcanzado, o solo el más alto. El rol de la etiqueta se conserva en ambos casos.
+- **Tiempo de gracia**: si el miembro vuelve a poner la etiqueta antes de que acabe este plazo, conserva sus roles y su antigüedad. Si no, pierde todos los roles de nivel y empieza de cero.
+- <span className="badge-premium">Premium</span> **Anuncio de niveles**: un mensaje en el canal que elijas, que menciona al miembro cuando alcanza un nivel. El mensaje se personaliza con variables como `{user.mention}`, `{role.mention}` o `{duration}`.
+
+| | Gratuito | Premium |
+|---|---|---|
+| Niveles, además del rol de la etiqueta | 1 | 4 |
+| Tiempo de gracia | Hasta 1 minuto | Hasta 1 hora |
+| Anuncio de niveles | ❌ | ✅ |
+
+Los niveles que superan el límite gratuito se conservan si el servidor pierde el Premium, pero no se aplican hasta que vuelva.
+
+### Antigüedad de un miembro {#seniority}
+
+La antigüedad cuenta desde el momento en que RaidProtect ve al miembro con la etiqueta. Un miembro que abandona el servidor la pierde.
+
+El botón “**Antigüedad de un miembro**” ajusta esta antigüedad a mano: elige al miembro y desde hace cuánto tiempo muestra la etiqueta (`0` la reinicia desde ahora). Recibe los niveles que alcanza con esa antigüedad y pierde los demás. El miembro debe mostrar la etiqueta del servidor.
+
+:::info
+Si RaidProtect ya no puede gestionar el rol de la etiqueta (permiso “**Gestionar roles**” retirado, rol colocado por encima del suyo o eliminado), el Rol de Etiqueta se desactiva y tus logs explican el motivo. Un nivel eliminado permanece en los miembros que ya lo tienen: quita el rol desde Discord si hace falta.
+:::
+
 ## Preguntas frecuentes {#faq}
 
 ### ¿Por qué un miembro con la etiqueta todavía no tiene el rol?

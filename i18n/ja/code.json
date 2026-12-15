@@ -265,7 +265,7 @@
     "message": "$5.99"
   },
   "premium.tier.founder.priceUnit": {
-    "message": "/ 月"
+    "message": "/ 月（税別）"
   },
   "premium.tier.founder.cta": {
     "message": "Discord で登録"
@@ -462,7 +462,7 @@
     "message": "RaidProtect をサーバーのカラーに合わせ、モジュールの上限を広げて、新機能をいち早く受け取れます。"
   },
   "premium.hero.cta.subscribe": {
-    "message": "月額 $2.99 で登録"
+    "message": "月額 $2.99（税別）で登録"
   },
   "premium.hero.cta.compare": {
     "message": "プランを比較"
@@ -532,7 +532,7 @@
     "message": "Premium にする準備はできましたか？"
   },
   "premium.finalCta.subtitle": {
-    "message": "Founder プランは期間限定です。最初の購読者には、月額 $2.99 が生涯続きます。終了後は、この価格に戻ることはありません。"
+    "message": "Founder プランは期間限定です。最初の購読者には、月額 $2.99（税別）が生涯続きます。終了後は、この価格に戻ることはありません。"
   },
   "premium.finalCta.cta": {
     "message": "今すぐ Premium を有効にする"
@@ -4163,7 +4163,7 @@
     "description": "Founder offer card name (plan name)"
   },
   "landing.features.further.founder.price": {
-    "message": "$2.99/月",
+    "message": "$2.99/月（税別）",
     "description": "Founder offer card price"
   },
   "landing.features.further.founder.desc": {

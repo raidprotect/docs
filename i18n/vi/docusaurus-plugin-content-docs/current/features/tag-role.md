@@ -103,6 +103,36 @@ Màn hình cấu hình cảnh báo bạn khi Vai trò Tag không thể hoạt đ
 
 Sau khi sửa, nhấp vào “**Làm mới**” để kiểm tra lại.
 
+## 🪜 Cấp bậc {#tiers}
+
+Cấp bậc thưởng cho các thành viên giữ tag của máy chủ: sau một khoảng thời gian đeo tag do bạn chọn, họ nhận thêm các vai trò khác.
+
+Để thiết lập, dùng `/tagrole` (hoặc mở Vai trò Tag trong `/settings`), rồi mở dòng “**Cấp bậc**”.
+
+- **Vai trò của tag**: cấp đầu tiên, được trao ngay khi thành viên hiển thị tag.
+- **Các cấp bậc tiếp theo**: thêm một vai trò trong bộ chọn, rồi chọn thời gian đeo tag của nó (`0`, `1h`, `7d`, `1mo`…, tối đa 1 năm). Bỏ một vai trò khỏi bộ chọn để xóa cấp bậc đó.
+- **Cấp bậc cộng dồn hoặc thay thế**: thành viên giữ mọi cấp bậc đã đạt được, hoặc chỉ cấp cao nhất. Vai trò của tag vẫn được giữ trong cả hai trường hợp.
+- **Thời gian ân hạn**: nếu thành viên đeo lại tag trước khi hết thời hạn này, họ giữ các vai trò và thâm niên. Nếu không, họ mất mọi vai trò cấp bậc và bắt đầu lại từ đầu.
+- <span className="badge-premium">Premium</span> **Thông báo cấp bậc**: một tin nhắn trong kênh bạn chọn, nhắc đến thành viên khi họ lên một cấp bậc. Tin nhắn có thể tùy chỉnh bằng các biến như `{user.mention}`, `{role.mention}` hoặc `{duration}`.
+
+| | Miễn phí | Premium |
+|---|---|---|
+| Cấp bậc, ngoài vai trò của tag | 1 | 4 |
+| Thời gian ân hạn | Tối đa 1 phút | Tối đa 1 giờ |
+| Thông báo cấp bậc | ❌ | ✅ |
+
+Các cấp bậc vượt giới hạn miễn phí vẫn được giữ nếu máy chủ mất Premium, nhưng chúng không còn được áp dụng cho đến khi Premium quay lại.
+
+### Thâm niên của một thành viên {#seniority}
+
+Thâm niên được tính từ lúc RaidProtect thấy thành viên hiển thị tag. Thành viên rời máy chủ sẽ mất thâm niên này.
+
+Nút “**Thâm niên của một thành viên**” đặt thâm niên này bằng tay: chọn thành viên và khoảng thời gian họ đã hiển thị tag (`0` để họ bắt đầu lại từ bây giờ). Họ nhận các cấp bậc mà thâm niên này đạt được và mất các cấp còn lại. Thành viên phải đang hiển thị tag của máy chủ.
+
+:::info
+Nếu RaidProtect không còn quản lý được vai trò của tag (bị gỡ quyền “**Quản lý vai trò**”, vai trò nằm trên vai trò của nó hoặc đã bị xóa), Vai trò Tag sẽ bị tắt và nhật ký của bạn cho biết lý do. Một cấp bậc đã bị xóa vẫn còn trên những thành viên đã có nó: hãy gỡ vai trò từ Discord nếu cần.
+:::
+
 ## Câu hỏi thường gặp {#faq}
 
 ### Vì sao một thành viên có tag mà chưa có vai trò?

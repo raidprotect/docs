@@ -54,7 +54,7 @@ const FALLBACK_STATS: Stats = {
     users: 63000000,
     captcha: 14515925,
     antispam: 1435257,
-    founder: 49,
+    founder: 48,
 }
 
 const FOUNDER_GOAL = 100
@@ -244,7 +244,7 @@ function FounderPass({ taken }: { taken?: number }): React.ReactNode {
         <Link
             to="https://raidprotect.bot/founder"
             className={styles.passWrap}
-            aria-label={translate({ id: 'premium.hero.cta.subscribe', message: "S'abonner pour 2,99 $/mois" })}>
+            aria-label={translate({ id: 'premium.hero.cta.subscribe', message: "S'abonner pour 2,99 $/mois HT" })}>
             <div className={styles.pass} ref={ref} onMouseMove={onMove} onMouseLeave={onLeave}>
                 <div className={styles.passMain}>
                     <div className={styles.passTop}>
@@ -257,7 +257,7 @@ function FounderPass({ taken }: { taken?: number }): React.ReactNode {
                     <div className={styles.passPrice}>
                         <s>{translate({ id: 'premium.tier.founder.priceStrike', message: '5,99 $' })}</s>
                         <strong>{translate({ id: 'premium.tier.founder.price', message: '2,99 $' })}</strong>
-                        <span>{translate({ id: 'premium.tier.founder.priceUnit', message: '/ mois' })}</span>
+                        <span>{translate({ id: 'premium.tier.founder.priceUnit', message: '/ mois HT' })}</span>
                     </div>
                     <div className={styles.passLock}>
                         {translate({ id: 'premium.pass.lock', message: 'Tarif verrouillé à vie' })}
@@ -753,7 +753,7 @@ export default function PremiumPage(): React.ReactNode {
             tagline: translate({ id: 'premium.tier.founder.tagline', message: 'Offre de lancement réservée aux premiers abonnés.' }),
             price: translate({ id: 'premium.tier.founder.price', message: '2,99 $' }),
             priceStrike: translate({ id: 'premium.tier.founder.priceStrike', message: '5,99 $' }),
-            priceUnit: translate({ id: 'premium.tier.founder.priceUnit', message: '/ mois' }),
+            priceUnit: translate({ id: 'premium.tier.founder.priceUnit', message: '/ mois HT' }),
             cta: { label: translate({ id: 'premium.tier.founder.cta', message: 'S\'abonner via Discord' }), href: 'https://raidprotect.bot/founder', primary: true },
             highlight: true,
         },
@@ -913,7 +913,7 @@ export default function PremiumPage(): React.ReactNode {
                         </p>
                         <div className={styles.heroCtas}>
                             <Link to="https://raidprotect.bot/founder" className={`${styles.ctaPrimary} ${styles.ctaGlow}`}>
-                                <Translate id="premium.hero.cta.subscribe">S'abonner pour 2,99 $/mois</Translate>
+                                <Translate id="premium.hero.cta.subscribe">S'abonner pour 2,99 $/mois HT</Translate>
                             </Link>
                             <a href="#compare" className={styles.ctaSecondary}>
                                 <Translate id="premium.hero.cta.compare">Comparer les offres</Translate>
@@ -1232,7 +1232,7 @@ export default function PremiumPage(): React.ReactNode {
                         </h2>
                         <p>
                             <Translate id="premium.finalCta.subtitle">
-                                L'offre Founder est limitée dans le temps : 2,99 $/mois à vie pour les premiers abonnés. Une fois fermée, ce tarif ne reviendra pas.
+                                L'offre Founder est limitée dans le temps : 2,99 $/mois HT à vie pour les premiers abonnés. Une fois fermée, ce tarif ne reviendra pas.
                             </Translate>
                         </p>
                         <Link to="https://raidprotect.bot/founder" className={`${styles.ctaPrimary} ${styles.ctaGlow}`}>

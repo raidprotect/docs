@@ -131,6 +131,26 @@ const locale: AdventLocale = {
         "**Premium**: nhật ký thoại, định dạng Gọn và 24 giờ [tin nhắn trong bộ nhớ](/docs/features/logs#cache).",
       ],
     },
+    13: {
+      emoji: '1516713500519694366',
+      title: "ScamLens nhanh nhạy hơn",
+      items: [
+        "Ảnh lừa đảo được nhận diện sẽ bị [xóa và xử phạt](/docs/features/scam-images#sanction) ngay lập tức.",
+        "Ảnh giống một vụ lừa đảo đã biết nhưng chưa chắc chắn sẽ bị xóa mà không xử phạt và được sao chép vào nhật ký.",
+        "Vụ lừa đảo được nhận diện sau hơn 15 phút kể từ khi gửi sẽ cho biết ai đã đăng, ở đâu và vì sao không có hình phạt nào được áp dụng, kèm hai nút **Xử phạt** và **Bỏ qua**.",
+        "Các [nhật ký](/docs/features/logs) của cùng một kênh được gộp vào một tin nhắn duy nhất.",
+      ],
+    },
+    14: {
+      emoji: '1398382705472962671',
+      title: "Cấp bậc cho Vai trò Tag",
+      items: [
+        "[Vai trò Tag](/docs/features/tag-role#tiers) có các **cấp bậc**: thành viên giữ tag của máy chủ càng lâu thì càng nhận được nhiều vai trò.",
+        "1 cấp bậc ở bản miễn phí ngoài vai trò của tag, 4 với **Premium**, và có thể chỉnh thâm niên bằng tay cho từng thành viên.",
+        "Thời gian ân hạn giữ lại các vai trò khi tag bị gỡ: 1 phút, tối đa 1 giờ với **Premium**.",
+        "[ScamLens](/docs/features/scam-images): chỉ một nhật ký cho mỗi vụ lừa đảo, được cập nhật sau mỗi tin nhắn bị xóa.",
+      ],
+    },
   },
 };
 

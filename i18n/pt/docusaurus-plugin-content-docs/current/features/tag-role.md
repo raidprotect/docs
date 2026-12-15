@@ -103,6 +103,36 @@ A tela de configuração avisa quando o Cargo de Tag não pode funcionar:
 
 Após a correção, clique em “**Atualizar**” para verificar novamente.
 
+## 🪜 Níveis {#tiers}
+
+Os níveis recompensam os membros que mantêm a tag do servidor: após um tempo de uso à sua escolha, eles recebem outros cargos.
+
+Para configurá-los, use `/tagrole` (ou abra o Cargo de Tag em `/settings`) e abra a linha “**Níveis**”.
+
+- **Cargo da tag**: o primeiro nível, concedido assim que o membro exibe a tag.
+- **Próximos níveis**: adicione um cargo no seletor e escolha o tempo de uso (`0`, `1h`, `7d`, `1mo`…, até 1 ano). Remova um cargo do seletor para excluir o nível dele.
+- **Níveis acumulados ou substituídos**: o membro mantém cada nível alcançado, ou apenas o mais alto. O cargo da tag continua sendo mantido nos dois casos.
+- **Tempo de tolerância**: se o membro recolocar a tag antes do fim desse prazo, ele mantém seus cargos e sua antiguidade. Caso contrário, perde todos os cargos de nível e recomeça do zero.
+- <span className="badge-premium">Premium</span> **Anúncio dos níveis**: uma mensagem no canal que você escolher, que menciona o membro quando ele alcança um nível. A mensagem pode ser personalizada com variáveis como `{user.mention}`, `{role.mention}` ou `{duration}`.
+
+| | Gratuito | Premium |
+|---|---|---|
+| Níveis, além do cargo da tag | 1 | 4 |
+| Tempo de tolerância | Até 1 minuto | Até 1 hora |
+| Anúncio dos níveis | ❌ | ✅ |
+
+Os níveis além do limite gratuito são mantidos se o servidor perder o Premium, mas deixam de ser aplicados até a volta dele.
+
+### Antiguidade de um membro {#seniority}
+
+A antiguidade conta a partir do momento em que o RaidProtect vê o membro com a tag. Um membro que sai do servidor a perde.
+
+O botão “**Antiguidade de um membro**” define essa antiguidade manualmente: escolha o membro e há quanto tempo ele exibe a tag (`0` faz recomeçar de agora). Ele recebe os níveis que essa antiguidade alcança e perde os outros. O membro precisa exibir a tag do servidor.
+
+:::info
+Se o RaidProtect não puder mais gerenciar o cargo da tag (permissão “**Gerenciar cargos**” removida, cargo colocado acima do dele ou excluído), o Cargo de Tag é desativado e seus logs explicam o motivo. Um nível excluído permanece nos membros que já o têm: remova o cargo pelo Discord se necessário.
+:::
+
 ## Perguntas frequentes {#faq}
 
 ### Por que um membro com a tag ainda não tem o cargo?

@@ -956,7 +956,7 @@
     "message": "İlk abonelere ayrılmış lansman teklifi."
   },
   "premium.tier.founder.priceUnit": {
-    "message": "/ ay"
+    "message": "/ ay + KDV"
   },
   "premium.tier.founder.cta": {
     "message": "Discord üzerinden abone ol"
@@ -1111,7 +1111,7 @@
     "message": "RaidProtect'i sunucunuzun renklerine göre özelleştirin, modüllerinizin sınırlarını zorlayın ve yenilikleri ilk siz alın."
   },
   "premium.hero.cta.subscribe": {
-    "message": "Ayda $2,99 ile abone ol"
+    "message": "Ayda $2,99 + KDV ile abone ol"
   },
   "premium.hero.cta.compare": {
     "message": "Teklifleri karşılaştır"
@@ -1153,7 +1153,7 @@
     "message": "Premium'a geçmeye hazır mısınız?"
   },
   "premium.finalCta.subtitle": {
-    "message": "Founder teklifi süreyle sınırlıdır: ilk abonelere ömür boyu ayda $2,99. Kapandıktan sonra bu fiyat geri gelmeyecek."
+    "message": "Founder teklifi süreyle sınırlıdır: ilk abonelere ömür boyu ayda $2,99 + KDV. Kapandıktan sonra bu fiyat geri gelmeyecek."
   },
   "premium.finalCta.cta": {
     "message": "Premium'u şimdi etkinleştir"
@@ -2274,7 +2274,7 @@
     "description": "Founder offer card name (plan name)"
   },
   "landing.features.further.founder.price": {
-    "message": "Ayda $2,99",
+    "message": "Ayda $2,99 + KDV",
     "description": "Founder offer card price"
   },
   "landing.features.further.founder.desc": {

@@ -103,6 +103,36 @@ La schermata di configurazione ti avvisa quando il Ruolo del Tag non può funzio
 
 Dopo la correzione, clicca su “**Aggiornare**” per verificare di nuovo.
 
+## 🪜 Livelli {#tiers}
+
+I livelli premiano i membri che mantengono il tag del server: dopo un tempo di utilizzo a tua scelta, ricevono altri ruoli.
+
+Per impostarli, usa `/tagrole` (o apri il Ruolo del Tag in `/settings`), poi apri la riga “**Livelli**”.
+
+- **Ruolo del tag**: il primo livello, assegnato non appena il membro mostra il tag.
+- **Livelli successivi**: aggiungi un ruolo nel selettore, poi scegli il suo tempo di utilizzo (`0`, `1h`, `7d`, `1mo`…, fino a 1 anno). Rimuovi un ruolo dal selettore per eliminarne il livello.
+- **Livelli cumulati o sostituiti**: il membro mantiene ogni livello raggiunto, oppure solo il più alto. Il ruolo del tag resta assegnato in entrambi i casi.
+- **Tempo di tolleranza**: se il membro rimette il tag prima della fine di questo termine, mantiene i suoi ruoli e la sua anzianità. Altrimenti perde tutti i ruoli di livello e riparte da zero.
+- <span className="badge-premium">Premium</span> **Annuncio dei livelli**: un messaggio nel canale che preferisci, che menziona il membro quando raggiunge un livello. Il messaggio si personalizza con variabili come `{user.mention}`, `{role.mention}` o `{duration}`.
+
+| | Gratuito | Premium |
+|---|---|---|
+| Livelli, oltre al ruolo del tag | 1 | 4 |
+| Tempo di tolleranza | Fino a 1 minuto | Fino a 1 ora |
+| Annuncio dei livelli | ❌ | ✅ |
+
+I livelli oltre il limite gratuito vengono mantenuti se il server perde il Premium, ma non si applicano più fino al suo ritorno.
+
+### Anzianità di un membro {#seniority}
+
+L'anzianità conta dal momento in cui RaidProtect vede il membro con il tag. Un membro che lascia il server la perde.
+
+Il pulsante “**Anzianità di un membro**” imposta questa anzianità a mano: scegli il membro e da quanto tempo mostra il tag (`0` la fa ripartire da adesso). Riceve i livelli raggiunti da questa anzianità e perde gli altri. Il membro deve mostrare il tag del server.
+
+:::info
+Se RaidProtect non può più gestire il ruolo del tag (permesso “**Gestire i ruoli**” rimosso, ruolo posizionato sopra il suo o eliminato), il Ruolo del Tag viene disattivato e i tuoi log ne spiegano il motivo. Un livello eliminato resta ai membri che lo hanno già: rimuovi il ruolo da Discord se necessario.
+:::
+
 ## Domande frequenti {#faq}
 
 ### Perché un membro con il tag non ha ancora il ruolo?

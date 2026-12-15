@@ -103,6 +103,36 @@ Yapılandırma ekranı, Etiket Rolü çalışamadığında sizi uyarır:
 
 Düzelttikten sonra yeniden kontrol etmek için “**Yenile**”ye tıklayın.
 
+## 🪜 Kademeler {#tiers}
+
+Kademeler, sunucu etiketini taşımaya devam eden üyeleri ödüllendirir: sizin seçtiğiniz bir taşıma süresinden sonra başka roller alırlar.
+
+Ayarlamak için `/tagrole` komutunu kullanın (veya `/settings` içinden Etiket Rolünü açın), ardından “**Kademeler**” satırını açın.
+
+- **Etiket rolü**: ilk kademe, üye etiketi gösterir göstermez verilir.
+- **Sonraki kademeler**: seçiciye bir rol ekleyin, ardından taşıma süresini seçin (`0`, `1h`, `7d`, `1mo`…, 1 yıla kadar). Kademesini silmek için rolü seçiciden kaldırın.
+- **Biriken veya yer değiştiren kademeler**: üye ulaştığı her kademeyi korur, ya da yalnızca en yükseğini. Etiket rolü her iki durumda da korunur.
+- **Tolerans süresi**: üye etiketi bu süre dolmadan geri takarsa rollerini ve kıdemini korur. Aksi halde tüm kademe rollerini kaybeder ve sıfırdan başlar.
+- <span className="badge-premium">Premium</span> **Kademe duyurusu**: seçtiğiniz kanalda, üye bir kademeye ulaştığında onu etiketleyen bir mesaj. Mesaj `{user.mention}`, `{role.mention}` veya `{duration}` gibi değişkenlerle kişiselleştirilir.
+
+| | Ücretsiz | Premium |
+|---|---|---|
+| Kademeler, etiket rolüne ek olarak | 1 | 4 |
+| Tolerans süresi | 1 dakikaya kadar | 1 saate kadar |
+| Kademe duyurusu | ❌ | ✅ |
+
+Ücretsiz sınırı aşan kademeler, sunucu Premium'u kaybederse korunur, ancak Premium geri gelene kadar uygulanmaz.
+
+### Üyenin kıdemi {#seniority}
+
+Kıdem, RaidProtect'in üyeyi etiketle gördüğü andan itibaren sayılır. Sunucudan ayrılan bir üye kıdemini kaybeder.
+
+“**Üyenin kıdemi**” butonu bu kıdemi elle ayarlar: üyeyi ve etiketi ne kadar süredir gösterdiğini seçin (`0` kıdemi şimdiden yeniden başlatır). Üye, bu kıdemin ulaştığı kademeleri alır ve diğerlerini kaybeder. Üyenin sunucu etiketini göstermesi gerekir.
+
+:::info
+RaidProtect etiket rolünü artık yönetemezse (“**Rolleri Yönet**” izni kaldırılmış, rol kendisininkinin üstüne yerleştirilmiş veya silinmiş), Etiket Rolü devre dışı bırakılır ve loglarınız nedenini söyler. Silinen bir kademe, onu zaten almış üyelerde kalır: gerekirse rolü Discord'dan kaldırın.
+:::
+
 ## Sık sorulan sorular {#faq}
 
 ### Etiketi olan bir üye rolü neden henüz almadı?

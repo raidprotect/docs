@@ -131,6 +131,26 @@ const locale: AdventLocale = {
         "**Premium**: Sprach-Logs, das Format Kompakt und 24 Stunden [zwischengespeicherte Nachrichten](/docs/features/logs#cache).",
       ],
     },
+    13: {
+      emoji: '1516713500519694366',
+      title: "Ein schnelleres ScamLens",
+      items: [
+        "Ein erkanntes Betrugsbild wird sofort [gelöscht und bestraft](/docs/features/scam-images#sanction).",
+        "Ein Bild, das einem bekannten Betrug ähnelt, ohne Gewissheit, wird ohne Strafe gelöscht und in die Logs kopiert.",
+        "Ein Betrug, der erst mehr als 15 Minuten nach dem Senden erkannt wird, zeigt, wer ihn gepostet hat, wo und warum nichts angewendet wurde, mit den Buttons **Bestrafen** und **Ignorieren**.",
+        "[Logs](/docs/features/logs) desselben Kanals werden in einer einzigen Nachricht gebündelt.",
+      ],
+    },
+    14: {
+      emoji: '1398382705472962671',
+      title: "Stufen für die Tag-Rolle",
+      items: [
+        "Die [Tag-Rolle](/docs/features/tag-role#tiers) hat **Stufen**: Je länger ein Mitglied den Server-Tag behält, desto mehr Rollen erhält es.",
+        "1 Stufe in der kostenlosen Version zusätzlich zur Tag-Rolle, 4 mit **Premium**, und eine von Hand einstellbare Zugehörigkeit für jedes Mitglied.",
+        "Eine Schonfrist behält die Rollen, wenn der Tag entfernt wird: 1 Minute, mit **Premium** bis zu 1 Stunde.",
+        "[ScamLens](/docs/features/scam-images): ein einziger Log pro Betrugsvorfall, bei jeder gelöschten Nachricht aktualisiert.",
+      ],
+    },
   },
 };
 

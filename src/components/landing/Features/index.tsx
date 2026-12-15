@@ -283,7 +283,7 @@ export default function Features(): ReactNode {
                 <Translate id="landing.features.further.founder.name" description="Founder offer card name (plan name)">Founder</Translate>
               </h3>
               <div className={styles.offerPrice}>
-                <Translate id="landing.features.further.founder.price" description="Founder offer card price">2,99 $/mois</Translate>
+                <Translate id="landing.features.further.founder.price" description="Founder offer card price">2,99 $/mois HT</Translate>
               </div>
               <p className={styles.offerDesc}>
                 <Translate id="landing.features.further.founder.desc" description="Founder offer card description">
