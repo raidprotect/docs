@@ -130,7 +130,7 @@ La antigüedad cuenta desde el momento en que RaidProtect ve al miembro con la e
 El botón “**Antigüedad de un miembro**” ajusta esta antigüedad a mano: elige al miembro y desde hace cuánto tiempo muestra la etiqueta (`0` la reinicia desde ahora). Recibe los niveles que alcanza con esa antigüedad y pierde los demás. El miembro debe mostrar la etiqueta del servidor.
 
 :::info
-Si RaidProtect ya no puede gestionar el rol de la etiqueta (permiso “**Gestionar roles**” retirado, rol colocado por encima del suyo o eliminado), el Rol de Etiqueta se desactiva y tus logs explican el motivo. Un nivel eliminado permanece en los miembros que ya lo tienen: quita el rol desde Discord si hace falta.
+Si RaidProtect ya no puede dar el rol de la etiqueta (permiso “**Gestionar roles**” retirado, rol colocado por encima del suyo o que ha recibido un permiso de moderación), el Rol de Etiqueta se suspende: su ajuste se conserva, la pantalla y tus logs explican el motivo, y se reanuda solo una vez corregido el problema. Si el rol se ha eliminado, elige otro. Un nivel eliminado permanece en los miembros que ya lo tienen: quita el rol desde Discord si hace falta.
 :::
 
 ## Preguntas frecuentes {#faq}

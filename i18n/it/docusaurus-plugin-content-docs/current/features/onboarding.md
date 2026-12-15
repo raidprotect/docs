@@ -140,7 +140,8 @@ Se il tuo server usa un altro bot per il suo ruolo automatico, rischia di assegn
 3. Clicca su “**Configurare**” accanto a “**Bot**”.
 
 - **Ruoli dei bot**: assegnati a ogni bot appena arriva, **al posto** dei [ruoli automatici](#autorole). Senza un ruolo scelto, i bot ricevono i ruoli automatici. **Limiti:** 1 ruolo nella versione gratuita, 15 con il [Premium](/it/premium).
-- **Espellere i bot non autorizzati**: ogni bot aggiunto viene espulso, a meno che il proprietario non lo abbia [autorizzato](#bypass-bot) prima. Disattivato per impostazione predefinita, **solo il proprietario del server** può attivarlo.
+- **Espellere i bot non autorizzati**: ogni bot aggiunto viene espulso, a meno che non sia stato [autorizzato](#bypass-bot) prima. Disattivato per impostazione predefinita.
+- **Gestione dell'arrivo dei bot**: chi può attivare o disattivare l'espulsione e autorizzare un bot con `/bypass bot`: “**Solo il proprietario**”, “**Amministratori autenticati**” (permesso Amministratore e una sessione [Authentication Manager](./authentication-manager.mdx) aperta sul server) o “**Amministratori**” (basta il permesso Amministratore). Il proprietario del server può sempre farlo, e solo lui cambia questa impostazione. Per impostazione predefinita: solo il proprietario sui server che avevano già RaidProtect, amministratori autenticati sui nuovi.
 
 RaidProtect rifiuta i ruoli gestiti da un'integrazione, quelli sopra il suo o il tuo e quelli che danno il permesso **Amministratore**. Un ruolo con un permesso di moderazione viene accettato, con un avviso: riservalo ai bot di fiducia.
 

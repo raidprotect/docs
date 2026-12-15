@@ -21,8 +21,8 @@ ScamLens confronta ogni immagine pubblicata con le truffe note, comprese le imma
 A seconda della corrispondenza trovata:
 
 - **Corrispondenza certa**: il messaggio viene **eliminato** immediatamente e il suo autore viene **sanzionato**. Il log della sanzione precisa il canale interessato.
-- **Corrispondenza incerta**: il messaggio viene eliminato **per precauzione**, senza sanzione. Un log di moderazione mostra l'immagine, nascosta come spoiler, con al massimo un log per membro al minuto. Se l'immagine viene confermata come truffa entro 15 minuti, la sanzione viene applicata in quel momento.
-- **Truffa confermata più di 15 minuti dopo l'invio**: RaidProtect elimina il messaggio ma non sanziona da solo. Una scheda nei tuoi log di moderazione indica la sanzione prevista, con i pulsanti “**Sanziona**” e “**Ignora**”. Serve il permesso `Escludere temporaneamente` per decidere.
+- **Corrispondenza incerta**: il messaggio viene eliminato **per precauzione**, senza sanzione. I messaggi eliminati così dello stesso membro formano un **incidente**, descritto in un solo log di moderazione: parte un minuto dopo il primo messaggio, a meno che il membro sia stato sanzionato nel frattempo, poi si completa a ogni nuovo messaggio (canali coinvolti, immagini nascoste come spoiler). I suoi pulsanti “**Sanziona**” e “**Ignora**” lasciano decidere al tuo team, con il permesso `Escludere temporaneamente`. Se ScamLens conferma la truffa entro 15 minuti dall'ultimo messaggio, la sanzione viene applicata da sola e annotata nel log.
+- **Truffa confermata più tardi**: RaidProtect elimina il messaggio ma non sanziona da solo. Una scheda nei tuoi log di moderazione indica la sanzione prevista, con i pulsanti “**Sanziona**” e “**Ignora**”. Serve il permesso `Escludere temporaneamente` per decidere. Passate 24 ore dall'invio, non viene inviata nessuna scheda.
 
 Il motivo della sanzione è “Truffa (Immagini Crypto) rilevata”. Su un server [Premium](/it/premium), il membro sanzionato riceve anche un messaggio privato.
 

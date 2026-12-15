@@ -130,7 +130,7 @@ Seniority counts from the moment RaidProtect sees the member with the tag. A mem
 The "**Member seniority**" button sets this seniority by hand: choose the member and how long they have been displaying the tag (`0` restarts it from now). They receive the tiers that this seniority reaches and lose the others. The member must display the server's tag.
 
 :::info
-If RaidProtect can no longer manage the tag role ("**Manage Roles**" permission removed, role placed above its own or deleted), the Tag Role is disabled and your logs say why. A deleted tier stays on the members who already have it: remove the role from Discord if needed.
+If RaidProtect can no longer give the tag role ("**Manage Roles**" permission removed, role placed above its own or given a moderation permission), the Tag Role is suspended: your setting is kept, the screen and your logs say why, and it resumes on its own once the problem is fixed. If the role was deleted, choose another one. A deleted tier stays on the members who already have it: remove the role from Discord if needed.
 :::
 
 ## Frequently asked questions {#faq}

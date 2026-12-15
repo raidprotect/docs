@@ -21,8 +21,8 @@ ScamLens, gönderilen her görseli bilinen dolandırıcılıklarla karşılaşt�
 Bulunan eşleşmeye göre:
 
 - **Kesin eşleşme**: mesaj hemen **silinir** ve yazarına **yaptırım uygulanır**. Yaptırım logu etkilenen kanalı belirtir.
-- **Belirsiz eşleşme**: mesaj **önlem olarak** silinir, yaptırım uygulanmaz. Bir moderasyon logu görseli spoiler olarak gizlenmiş şekilde gösterir; üye başına dakikada en fazla bir log gönderilir. Görselin dolandırıcılık olduğu 15 dakika içinde doğrulanırsa yaptırım o anda uygulanır.
-- **Gönderimden 15 dakikadan uzun süre sonra doğrulanan dolandırıcılık**: RaidProtect mesajı siler ama kendiliğinden yaptırım uygulamaz. Moderasyon loglarınızdaki bir kart, öngörülen yaptırımı “**Yaptırım uygula**” ve “**Yok say**” düğmeleriyle gösterir. Karar vermek için `Üyeleri Geçici Olarak Sustur` izni gerekir.
+- **Belirsiz eşleşme**: mesaj **önlem olarak** silinir, yaptırım uygulanmaz. Bir üyenin bu şekilde silinen mesajları tek bir **olay** oluşturur ve tek bir moderasyon logunda anlatılır: log, ilk mesajdan bir dakika sonra gönderilir (üyeye bu arada yaptırım uygulandıysa daha erken), ardından her yeni mesajda tamamlanır (etkilenen kanallar, spoiler olarak gizlenmiş görseller). “**Yaptırım uygula**” ve “**Yok say**” düğmeleri ekibinizin karar vermesini sağlar; bunun için `Üyeleri Geçici Olarak Sustur` izni gerekir. ScamLens dolandırıcılığı son mesajdan sonraki 15 dakika içinde doğrularsa yaptırım kendiliğinden uygulanır ve loga not edilir.
+- **Daha sonra doğrulanan dolandırıcılık**: RaidProtect mesajı siler ama kendiliğinden yaptırım uygulamaz. Moderasyon loglarınızdaki bir kart, öngörülen yaptırımı “**Yaptırım uygula**” ve “**Yok say**” düğmeleriyle gösterir. Karar vermek için `Üyeleri Geçici Olarak Sustur` izni gerekir. Gönderimden 24 saat sonra hiçbir kart gönderilmez.
 
 Yaptırım gerekçesi “Dolandırıcılık (Kripto Görselleri) tespit edildi” olur. [Premium](/tr/premium) bir sunucuda yaptırım uygulanan üye ayrıca özel mesaj alır.
 

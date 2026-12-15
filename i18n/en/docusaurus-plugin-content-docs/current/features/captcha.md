@@ -159,7 +159,7 @@ The **Smart** trigger evaluates each newcomer's profile. A member approved by ha
 
 ### Channel and role {#channel}
 
-- **Verification channel:** the "**Edit**" button changes the channel where the "**Verification System**" message is posted. An alert icon is shown there when the channel has a problem, see the [screen alerts](#alerts).
+- **Verification channel:** the "**Edit**" button changes the channel where the "**Verification System**" message is posted. An alert icon is shown there when the channel has a problem, see the [screen alerts](#alerts). The same screen also chooses the channel for the [captcha logs](#logs).
 - **Role of members being verified:** the **@Unverified** role, created on activation. It cannot be changed from the screen, but you can rename it in the server settings.
 
 ### Difficulty {#difficulty}
@@ -191,7 +191,7 @@ For a community server open to everyone, keep the **Always** trigger, 3 attempts
 
 A member who hasn't solved the captcha often forgets about it. With [Premium](/en/premium), RaidProtect reminds them: on the chosen days, it mentions the **@Unverified** role in the captcha channel, then deletes its message one to two seconds later. Every member who hasn't solved it gets a notification that brings them back to the captcha, and the channel keeps no trace.
 
-Click "**Reminder**", next to "**Difficulty**", to set it in a window:
+Click "**Reminder**", next to the "**Unverified reminder**" row, to set it in a window:
 
 | Setting | Values |
 |---|---|
@@ -234,7 +234,7 @@ A member who refuses gets your failure action, as after attempts run out.
 
 ### Logs {#logs}
 
-If your server is popular, captcha-related logs can clutter your main logs channel. The "**Edit**" button of the "**Logs**" row sends them to another channel. You can also find this setting in the "**Utilities**" tab > "**RaidProtect logs**", on the "**Captcha**" line.
+If your server is popular, captcha-related logs can clutter your main logs channel. To send them to another channel, click "**Edit**" next to the verification channel, then choose one in "**Captcha logs**", under that channel. With no channel chosen, they go to the server's logs channel. You can also find this setting in the "**Utilities**" tab > "**RaidProtect logs**", on the "**Captcha**" line.
 
 ### Captcha screen alerts {#alerts}
 

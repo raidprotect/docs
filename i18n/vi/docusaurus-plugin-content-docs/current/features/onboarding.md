@@ -140,7 +140,8 @@ Nếu máy chủ của bạn dùng một bot khác cho vai trò tự động, n�
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Bot**”.
 
 - **Vai trò của bot**: được cấp cho mỗi bot ngay khi vào máy chủ, **thay cho** [vai trò tự động](#autorole). Nếu không chọn vai trò nào, các bot nhận vai trò tự động. **Giới hạn:** 1 vai trò ở bản miễn phí, 15 với [Premium](/vi/premium).
-- **Đuổi các bot không được phép**: mọi bot được thêm vào đều bị đuổi, trừ khi chủ sở hữu đã [cho phép](#bypass-bot) trước. Tắt theo mặc định, **chỉ chủ sở hữu máy chủ** mới có thể bật.
+- **Đuổi các bot không được phép**: mọi bot được thêm vào đều bị đuổi, trừ khi đã được [cho phép](#bypass-bot) trước. Tắt theo mặc định.
+- **Quản lý việc bot vào máy chủ**: ai có thể bật hoặc tắt việc đuổi và cho phép một bot bằng `/bypass bot`: “**Chỉ chủ sở hữu**”, “**Quản trị viên đã xác thực**” (quyền Quản trị viên và một phiên [Authentication Manager](./authentication-manager.mdx) đang mở trên máy chủ) hoặc “**Quản trị viên**” (chỉ cần quyền Quản trị viên). Chủ sở hữu máy chủ luôn làm được, và chỉ họ đổi thiết lập này. Mặc định: chỉ chủ sở hữu trên các máy chủ đã có RaidProtect, quản trị viên đã xác thực trên các máy chủ mới.
 
 RaidProtect từ chối các vai trò do tích hợp quản lý, các vai trò cao hơn vai trò của nó hoặc của bạn và những vai trò cấp quyền **Quản trị viên**. Một vai trò có quyền kiểm duyệt vẫn được chấp nhận, kèm một cảnh báo: chỉ dùng nó cho các bot đáng tin cậy.
 

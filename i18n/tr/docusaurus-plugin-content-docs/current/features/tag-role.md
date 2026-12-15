@@ -130,7 +130,7 @@ Kıdem, RaidProtect'in üyeyi etiketle gördüğü andan itibaren sayılır. Sun
 “**Üyenin kıdemi**” butonu bu kıdemi elle ayarlar: üyeyi ve etiketi ne kadar süredir gösterdiğini seçin (`0` kıdemi şimdiden yeniden başlatır). Üye, bu kıdemin ulaştığı kademeleri alır ve diğerlerini kaybeder. Üyenin sunucu etiketini göstermesi gerekir.
 
 :::info
-RaidProtect etiket rolünü artık yönetemezse (“**Rolleri Yönet**” izni kaldırılmış, rol kendisininkinin üstüne yerleştirilmiş veya silinmiş), Etiket Rolü devre dışı bırakılır ve loglarınız nedenini söyler. Silinen bir kademe, onu zaten almış üyelerde kalır: gerekirse rolü Discord'dan kaldırın.
+RaidProtect etiket rolünü artık veremezse (“**Rolleri Yönet**” izni kaldırılmış, rol kendisininkinin üstüne yerleştirilmiş veya bir moderasyon izni almış), Etiket Rolü askıya alınır: ayarı korunur, ekran ve loglarınız nedenini söyler ve sorun giderildiğinde kendiliğinden devam eder. Rol silindiyse başka bir rol seçin. Silinen bir kademe, onu zaten almış üyelerde kalır: gerekirse rolü Discord'dan kaldırın.
 :::
 
 ## Sık sorulan sorular {#faq}

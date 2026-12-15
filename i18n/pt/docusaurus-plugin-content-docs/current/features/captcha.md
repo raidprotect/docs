@@ -159,7 +159,7 @@ O acionamento **Inteligente** avalia o perfil de cada recém-chegado. Um membro 
 
 ### Canal e cargo {#channel}
 
-- **Canal de verificação:** o botão “**Editar**” muda o canal onde a mensagem “**Sistema de verificação**” é publicada. Um ícone de alerta aparece ali quando o canal tem um problema, veja os [alertas da tela](#alerts).
+- **Canal de verificação:** o botão “**Editar**” muda o canal onde a mensagem “**Sistema de verificação**” é publicada. Um ícone de alerta aparece ali quando o canal tem um problema, veja os [alertas da tela](#alerts). A mesma tela escolhe também o canal dos [logs do captcha](#logs).
 - **Cargo dos membros em verificação:** o cargo **@Não verificado**, criado na ativação. Ele não é alterado pela tela, mas você pode renomeá-lo nas configurações do servidor.
 
 ### Dificuldade {#difficulty}
@@ -191,7 +191,7 @@ Para um servidor comunitário aberto a todos, mantenha o acionamento **Permanent
 
 Um membro que não resolveu o captcha costuma esquecê-lo. Com o [Premium](/pt/premium), o RaidProtect o lembra: nos dias escolhidos, ele menciona o cargo **@Não verificado** no canal do captcha e apaga a mensagem um a dois segundos depois. Cada membro que não o resolveu recebe uma notificação que o leva de volta ao captcha, sem que o canal guarde rastro.
 
-Clique em “**Lembrete**”, ao lado de “**Dificuldade**”, para configurá-lo em uma janela:
+Clique em “**Lembrete**”, ao lado da linha “**Lembrete aos não verificados**”, para configurá-lo em uma janela:
 
 | Configuração | Valores |
 |---|---|
@@ -234,7 +234,9 @@ Um membro que recusa sofre a sua ação de falha, como após tentativas esgotada
 
 ### Logs {#logs}
 
-Se o seu servidor for popular, os logs relacionados ao captcha podem sobrecarregar o seu canal de logs principal. O botão “**Editar**” da linha “**Logs**” os envia para outro canal. Você também encontra essa configuração na aba “**Utilitários**” > “**Logs RaidProtect**”, na linha “**Captcha**”.
+Se o seu servidor for popular, os logs relacionados ao captcha podem sobrecarregar o seu canal de logs principal. Para enviá-los a outro canal, clique em “**Editar**” ao lado do canal de verificação e escolha um em “**Logs do Captcha**”, abaixo desse canal. Sem canal escolhido, eles vão para o canal de logs do servidor. Você também encontra essa configuração na aba “**Utilitários**” > “**Logs RaidProtect**”, na linha “**Captcha**”.
+
+O canal do captcha não pode receber logs, pois os membros não verificados têm acesso a ele: o RaidProtect recusa escolhê-lo como canal de logs e recusa um canal que recebe logs como canal do captcha.
 
 ### Alertas da tela Captcha {#alerts}
 

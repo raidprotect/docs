@@ -130,7 +130,7 @@ A antiguidade conta a partir do momento em que o RaidProtect vê o membro com a 
 O botão “**Antiguidade de um membro**” define essa antiguidade manualmente: escolha o membro e há quanto tempo ele exibe a tag (`0` faz recomeçar de agora). Ele recebe os níveis que essa antiguidade alcança e perde os outros. O membro precisa exibir a tag do servidor.
 
 :::info
-Se o RaidProtect não puder mais gerenciar o cargo da tag (permissão “**Gerenciar cargos**” removida, cargo colocado acima do dele ou excluído), o Cargo de Tag é desativado e seus logs explicam o motivo. Um nível excluído permanece nos membros que já o têm: remova o cargo pelo Discord se necessário.
+Se o RaidProtect não puder mais dar o cargo da tag (permissão “**Gerenciar cargos**” removida, cargo colocado acima do dele ou que recebeu uma permissão de moderação), o Cargo de Tag é suspenso: sua configuração é mantida, a tela e seus logs explicam o motivo, e ele retoma sozinho assim que o problema é corrigido. Se o cargo foi excluído, escolha outro. Um nível excluído permanece nos membros que já o têm: remova o cargo pelo Discord se necessário.
 :::
 
 ## Perguntas frequentes {#faq}

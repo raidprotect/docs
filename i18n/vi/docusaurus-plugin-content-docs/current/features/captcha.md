@@ -159,7 +159,7 @@ Kích hoạt **Thông minh** đánh giá hồ sơ của từng người vào. M�
 
 ### Kênh và vai trò {#channel}
 
-- **Kênh xác minh:** nút “**Chỉnh sửa**” đổi kênh nơi tin nhắn “**Hệ thống xác minh**” được đăng. Một biểu tượng cảnh báo hiển thị ở đó khi kênh có vấn đề, xem [cảnh báo của màn hình](#alerts).
+- **Kênh xác minh:** nút “**Chỉnh sửa**” đổi kênh nơi tin nhắn “**Hệ thống xác minh**” được đăng. Một biểu tượng cảnh báo hiển thị ở đó khi kênh có vấn đề, xem [cảnh báo của màn hình](#alerts). Cùng màn hình này cũng chọn kênh của [nhật ký captcha](#logs).
 - **Vai trò của thành viên đang xác minh:** vai trò **@Chưa xác minh**, được tạo khi bật captcha. Không thể đổi nó từ màn hình, nhưng bạn có thể đổi tên nó trong cài đặt máy chủ.
 
 ### Độ khó {#difficulty}
@@ -191,7 +191,7 @@ Với một máy chủ cộng đồng mở cho mọi người, hãy giữ kích 
 
 Một thành viên chưa giải captcha thường quên mất nó. Với [Premium](/vi/premium), RaidProtect nhắc họ: vào các ngày bạn chọn, bot nhắc đến vai trò **@Chưa xác minh** trong kênh captcha, rồi xóa tin nhắn sau một đến hai giây. Mỗi thành viên chưa giải captcha nhận được một thông báo đưa họ quay lại captcha, mà kênh không để lại dấu vết nào.
 
-Nhấp vào “**Nhắc nhở**”, bên cạnh “**Độ khó**”, để chỉnh trong một cửa sổ:
+Nhấp vào “**Nhắc nhở**”, bên cạnh dòng “**Nhắc người chưa xác minh**”, để chỉnh trong một cửa sổ:
 
 | Cài đặt | Giá trị |
 |---|---|
@@ -234,7 +234,9 @@ Một thành viên từ chối sẽ chịu hành động thất bại của bạ
 
 ### Nhật ký {#logs}
 
-Nếu máy chủ của bạn đông người, các nhật ký liên quan đến captcha có thể làm rối kênh nhật ký chính của bạn. Nút “**Chỉnh sửa**” của dòng “**Nhật ký**” gửi chúng sang một kênh khác. Bạn cũng thấy thiết lập này trong thẻ “**Tiện ích**” > “**Nhật ký RaidProtect**”, ở dòng “**Captcha**”.
+Nếu máy chủ của bạn đông người, các nhật ký liên quan đến captcha có thể làm rối kênh nhật ký chính của bạn. Để gửi chúng sang một kênh khác, nhấp vào “**Chỉnh sửa**” bên cạnh kênh xác minh, rồi chọn một kênh trong “**Nhật ký captcha**”, bên dưới kênh đó. Nếu không chọn kênh, chúng đi vào kênh nhật ký của máy chủ. Bạn cũng thấy thiết lập này trong thẻ “**Tiện ích**” > “**Nhật ký RaidProtect**”, ở dòng “**Captcha**”.
+
+Kênh captcha không thể nhận nhật ký, vì các thành viên chưa xác minh có quyền truy cập: RaidProtect từ chối chọn nó làm kênh nhật ký, và từ chối một kênh đang nhận nhật ký làm kênh captcha.
 
 ### Cảnh báo của màn hình Captcha {#alerts}
 

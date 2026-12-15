@@ -159,7 +159,7 @@ Der Auslöser **Intelligent** bewertet das Profil jedes Neuankömmlings. Ein von
 
 ### Kanal und Rolle {#channel}
 
-- **Verifizierungskanal:** Die Schaltfläche „**Bearbeiten**“ ändert den Kanal, in dem die Nachricht „**Verifizierungssystem**“ gepostet wird. Ein Warnsymbol erscheint dort, wenn der Kanal ein Problem verursacht, siehe die [Warnungen des Bildschirms](#alerts).
+- **Verifizierungskanal:** Die Schaltfläche „**Bearbeiten**“ ändert den Kanal, in dem die Nachricht „**Verifizierungssystem**“ gepostet wird. Ein Warnsymbol erscheint dort, wenn der Kanal ein Problem verursacht, siehe die [Warnungen des Bildschirms](#alerts). Derselbe Bildschirm wählt auch den Kanal der [Captcha-Logs](#logs).
 - **Rolle der Mitglieder in Verifizierung:** Die Rolle **@Nicht verifiziert**, die beim Aktivieren erstellt wird. Sie lässt sich nicht über den Bildschirm ändern, aber Sie können sie in den Servereinstellungen umbenennen.
 
 ### Schwierigkeit {#difficulty}
@@ -191,7 +191,7 @@ Für einen für alle offenen Community-Server behalten Sie den Auslöser **Dauer
 
 Ein Mitglied, das das Captcha nicht gelöst hat, vergisst es oft. Mit [Premium](/de/premium) erinnert RaidProtect es daran: An den gewählten Tagen erwähnt es die Rolle **@Nicht verifiziert** im Captcha-Kanal und löscht seine Nachricht ein bis zwei Sekunden später. Jedes Mitglied, das es nicht gelöst hat, erhält eine Benachrichtigung, die es zum Captcha zurückführt, und der Kanal behält keine Spur.
 
-Klicken Sie neben „**Schwierigkeit**“ auf „**Erinnerung**“, um sie in einem Fenster einzustellen:
+Klicken Sie neben der Zeile „**Erinnerung an Unverifizierte**“ auf „**Erinnerung**“, um sie in einem Fenster einzustellen:
 
 | Einstellung | Werte |
 |---|---|
@@ -234,7 +234,7 @@ Ein Mitglied, das ablehnt, erhält Ihre Fehlschlag-Aktion, wie nach aufgebraucht
 
 ### Logs {#logs}
 
-Wenn Ihr Server beliebt ist, können die Logs zum Captcha Ihren Haupt-Log-Kanal überfüllen. Die Schaltfläche „**Bearbeiten**“ der Zeile „**Logs**“ sendet sie in einen anderen Kanal. Diese Einstellung finden Sie auch im Tab „**Werkzeuge**“ > „**RaidProtect-Logs**“, in der Zeile „**Captcha**“.
+Wenn Ihr Server beliebt ist, können die Logs zum Captcha Ihren Haupt-Log-Kanal überfüllen. Um sie in einen anderen Kanal zu senden, klicken Sie neben dem Verifizierungskanal auf „**Bearbeiten**“ und wählen dann unter diesem Kanal einen in „**Captcha-Logs**“. Ohne gewählten Kanal gehen sie in den Log-Kanal des Servers. Diese Einstellung finden Sie auch im Tab „**Werkzeuge**“ > „**RaidProtect-Logs**“, in der Zeile „**Captcha**“.
 
 ### Warnungen des Captcha-Bildschirms {#alerts}
 

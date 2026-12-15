@@ -130,7 +130,7 @@ L'anzianità conta dal momento in cui RaidProtect vede il membro con il tag. Un 
 Il pulsante “**Anzianità di un membro**” imposta questa anzianità a mano: scegli il membro e da quanto tempo mostra il tag (`0` la fa ripartire da adesso). Riceve i livelli raggiunti da questa anzianità e perde gli altri. Il membro deve mostrare il tag del server.
 
 :::info
-Se RaidProtect non può più gestire il ruolo del tag (permesso “**Gestire i ruoli**” rimosso, ruolo posizionato sopra il suo o eliminato), il Ruolo del Tag viene disattivato e i tuoi log ne spiegano il motivo. Un livello eliminato resta ai membri che lo hanno già: rimuovi il ruolo da Discord se necessario.
+Se RaidProtect non può più dare il ruolo del tag (permesso “**Gestire i ruoli**” rimosso, ruolo posizionato sopra il suo o che ha ricevuto un permesso di moderazione), il Ruolo del Tag viene sospeso: la sua impostazione viene conservata, la schermata e i tuoi log ne spiegano il motivo, e riprende da solo una volta corretto il problema. Se il ruolo è stato eliminato, sceglierne un altro. Un livello eliminato resta ai membri che lo hanno già: rimuovi il ruolo da Discord se necessario.
 :::
 
 ## Domande frequenti {#faq}

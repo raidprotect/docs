@@ -21,8 +21,8 @@ ScamLens compares every posted image with known scams, including images added to
 Depending on the match found:
 
 - **Certain match**: the message is **deleted** immediately and its author is **sanctioned**. The sanction log specifies the channel affected.
-- **Uncertain match**: the message is deleted **as a precaution**, without a sanction. A moderation log shows the image, hidden as a spoiler, with at most one log per member per minute. If the image is confirmed as a scam within 15 minutes, the sanction is applied at that point.
-- **Scam confirmed more than 15 minutes after it was sent**: RaidProtect deletes the message but does not sanction on its own. A card in your moderation logs shows the planned sanction, with the "**Sanction**" and "**Ignore**" buttons. The `Timeout Members` permission is required to decide.
+- **Uncertain match**: the message is deleted **as a precaution**, without a sanction. The messages deleted this way from the same member form an **incident**, described in a single moderation log: it is sent one minute after the first message, unless the member was sanctioned in the meantime, then updated with each new message (channels hit, images hidden as spoilers). Its "**Sanction**" and "**Ignore**" buttons let your team decide, with the `Timeout Members` permission. If ScamLens confirms the scam within 15 minutes after the last message, the sanction is applied on its own and noted in the log.
+- **Scam confirmed later**: RaidProtect deletes the message but does not sanction on its own. A card in your moderation logs shows the planned sanction, with the "**Sanction**" and "**Ignore**" buttons. The `Timeout Members` permission is required to decide. Past 24 hours after it was sent, no card is sent.
 
 The sanction reason is "Scam (Crypto Images) detected". On a [Premium](/en/premium) server, the sanctioned member also receives a private message.
 

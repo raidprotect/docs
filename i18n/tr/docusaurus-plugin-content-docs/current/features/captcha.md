@@ -159,7 +159,7 @@ Captcha'nın baskınlar dışında sessiz kalması için, onu devre dışı bır
 
 ### Kanal ve rol {#channel}
 
-- **Doğrulama kanalı:** “**Düzenle**” düğmesi, “**Doğrulama sistemi**” mesajının gönderildiği kanalı değiştirir. Kanalda bir sorun olduğunda orada bir uyarı simgesi görünür, [ekran uyarılarına](#alerts) bakın.
+- **Doğrulama kanalı:** “**Düzenle**” düğmesi, “**Doğrulama sistemi**” mesajının gönderildiği kanalı değiştirir. Kanalda bir sorun olduğunda orada bir uyarı simgesi görünür, [ekran uyarılarına](#alerts) bakın. Aynı ekran [captcha loglarının](#logs) kanalını da seçer.
 - **Doğrulamadaki üyelerin rolü:** etkinleştirmede oluşturulan **@Doğrulanmamış** rolü. Ekrandan değiştirilemez, ancak sunucu ayarlarından yeniden adlandırabilirsiniz.
 
 ### Zorluk {#difficulty}
@@ -191,7 +191,7 @@ Herkese açık bir topluluk sunucusu için **Sürekli** tetiklemeyi, 3 denemeyi 
 
 Captcha'yı çözmemiş bir üye bunu çoğu zaman unutur. [Premium](/tr/premium) ile RaidProtect ona hatırlatır: seçtiğiniz günlerde captcha kanalında **@Doğrulanmamış** rolünü etiketler, ardından mesajı bir ila iki saniye sonra siler. Captcha'yı çözmemiş her üye, onu captcha'ya geri çağıran bir bildirim alır; kanalda hiçbir iz kalmaz.
 
-Bir pencerede ayarlamak için “**Zorluk**”un yanındaki “**Hatırlatma**”ya tıklayın:
+Bir pencerede ayarlamak için “**Doğrulanmamışlara hatırlatma**” satırının yanındaki “**Hatırlatma**”ya tıklayın:
 
 | Ayar | Değerler |
 |---|---|
@@ -234,7 +234,9 @@ Reddeden bir üye, denemeleri tükenmiş gibi başarısızlık eyleminize tabi o
 
 ### Loglar {#logs}
 
-Sunucunuz popülerse captcha ile ilgili loglar ana log kanalınızı doldurabilir. “**Loglar**” satırındaki “**Düzenle**” düğmesi onları başka bir kanala gönderir. Bu ayarı ayrıca “**Araçlar**” sekmesindeki “**RaidProtect logları**” ekranında, “**Captcha**” satırında da bulursunuz.
+Sunucunuz popülerse captcha ile ilgili loglar ana log kanalınızı doldurabilir. Onları başka bir kanala göndermek için doğrulama kanalının yanındaki “**Düzenle**”ye tıklayın, ardından bu kanalın altındaki “**Captcha logları**” bölümünden bir kanal seçin. Kanal seçilmezse loglar sunucunun log kanalına gider. Bu ayarı ayrıca “**Araçlar**” sekmesindeki “**RaidProtect logları**” ekranında, “**Captcha**” satırında da bulursunuz.
+
+Captcha kanalı log alamaz, çünkü doğrulanmamış üyeler ona erişebilir: RaidProtect onu log kanalı olarak seçmeyi reddeder ve log alan bir kanalı captcha kanalı olarak seçmeyi de reddeder.
 
 ### Captcha ekranının uyarıları {#alerts}
 

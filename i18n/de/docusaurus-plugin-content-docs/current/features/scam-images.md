@@ -21,8 +21,8 @@ ScamLens vergleicht jedes gepostete Bild mit bekannten Betrugsversuchen, auch Bi
 Je nach gefundener Übereinstimmung:
 
 - **Sichere Übereinstimmung**: Die Nachricht wird sofort **gelöscht** und ihr Autor **sanktioniert**. Das Sanktions-Log nennt den betroffenen Kanal.
-- **Unsichere Übereinstimmung**: Die Nachricht wird **vorsichtshalber** gelöscht, ohne Sanktion. Ein Moderationslog zeigt das Bild, als Spoiler verborgen, mit höchstens einem Log pro Mitglied und Minute. Wird das Bild innerhalb von 15 Minuten als Betrug bestätigt, wird die Sanktion zu diesem Zeitpunkt verhängt.
-- **Betrug mehr als 15 Minuten nach dem Senden bestätigt**: RaidProtect löscht die Nachricht, sanktioniert aber nicht von selbst. Eine Karte in Ihren Moderationslogs nennt die vorgesehene Sanktion, mit den Schaltflächen „**Sanktionieren**“ und „**Ignorieren**“. Zum Entscheiden ist die Berechtigung `Mitglieder im Timeout` nötig.
+- **Unsichere Übereinstimmung**: Die Nachricht wird **vorsichtshalber** gelöscht, ohne Sanktion. Die so gelöschten Nachrichten desselben Mitglieds bilden einen **Vorfall**, der in einem einzigen Moderationslog beschrieben wird: Es wird eine Minute nach der ersten Nachricht gesendet, außer das Mitglied wurde in der Zwischenzeit sanktioniert, und wird dann mit jeder neuen Nachricht ergänzt (betroffene Kanäle, als Spoiler verborgene Bilder). Mit seinen Schaltflächen „**Sanktionieren**“ und „**Ignorieren**“ entscheidet Ihr Team, mit der Berechtigung `Mitglieder im Timeout`. Bestätigt ScamLens den Betrug innerhalb von 15 Minuten nach der letzten Nachricht, wird die Sanktion von selbst verhängt und im Log vermerkt.
+- **Betrug später bestätigt**: RaidProtect löscht die Nachricht, sanktioniert aber nicht von selbst. Eine Karte in Ihren Moderationslogs nennt die vorgesehene Sanktion, mit den Schaltflächen „**Sanktionieren**“ und „**Ignorieren**“. Zum Entscheiden ist die Berechtigung `Mitglieder im Timeout` nötig. Nach 24 Stunden ab dem Senden wird keine Karte mehr gesendet.
 
 Der Sanktionsgrund lautet „Betrug (Krypto-Bilder) erkannt“. Auf einem [Premium](/de/premium)-Server erhält das sanktionierte Mitglied außerdem eine Privatnachricht.
 

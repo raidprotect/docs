@@ -130,7 +130,7 @@ Die Zugehörigkeit zählt ab dem Moment, in dem RaidProtect das Mitglied mit dem
 Die Schaltfläche „**Zugehörigkeit eines Mitglieds**“ legt diese Zugehörigkeit von Hand fest: Wählen Sie das Mitglied und seit wann es den Tag anzeigt (`0` startet ab jetzt neu). Es erhält die Stufen, die diese Zugehörigkeit erreicht, und verliert die übrigen. Das Mitglied muss den Tag des Servers anzeigen.
 
 :::info
-Kann RaidProtect die Tag-Rolle nicht mehr verwalten (Berechtigung „**Rollen verwalten**“ entzogen, Rolle über die eigene gestellt oder gelöscht), wird die Tag-Rolle deaktiviert und Ihre Logs nennen den Grund. Eine gelöschte Stufe bleibt bei den Mitgliedern, die sie bereits haben: Entfernen Sie die Rolle bei Bedarf über Discord.
+Kann RaidProtect die Tag-Rolle nicht mehr vergeben (Berechtigung „**Rollen verwalten**“ entzogen, Rolle über die eigene gestellt oder mit einer Moderationsberechtigung versehen), wird die Tag-Rolle ausgesetzt: Ihre Einstellung bleibt erhalten, der Bildschirm und Ihre Logs nennen den Grund, und sie setzt von selbst wieder ein, sobald das Problem behoben ist. Wurde die Rolle gelöscht, wählen Sie eine andere. Eine gelöschte Stufe bleibt bei den Mitgliedern, die sie bereits haben: Entfernen Sie die Rolle bei Bedarf über Discord.
 :::
 
 ## Häufig gestellte Fragen {#faq}

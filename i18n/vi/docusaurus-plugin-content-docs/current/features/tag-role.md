@@ -130,7 +130,7 @@ Thâm niên được tính từ lúc RaidProtect thấy thành viên hiển th�
 Nút “**Thâm niên của một thành viên**” đặt thâm niên này bằng tay: chọn thành viên và khoảng thời gian họ đã hiển thị tag (`0` để họ bắt đầu lại từ bây giờ). Họ nhận các cấp bậc mà thâm niên này đạt được và mất các cấp còn lại. Thành viên phải đang hiển thị tag của máy chủ.
 
 :::info
-Nếu RaidProtect không còn quản lý được vai trò của tag (bị gỡ quyền “**Quản lý vai trò**”, vai trò nằm trên vai trò của nó hoặc đã bị xóa), Vai trò Tag sẽ bị tắt và nhật ký của bạn cho biết lý do. Một cấp bậc đã bị xóa vẫn còn trên những thành viên đã có nó: hãy gỡ vai trò từ Discord nếu cần.
+Nếu RaidProtect không còn cấp được vai trò của tag (bị gỡ quyền “**Quản lý vai trò**”, vai trò nằm trên vai trò của nó hoặc vừa nhận một quyền kiểm duyệt), Vai trò Tag sẽ bị tạm ngưng: thiết lập được giữ lại, màn hình và nhật ký của bạn cho biết lý do, và nó tự hoạt động lại khi vấn đề được khắc phục. Nếu vai trò đã bị xóa, hãy chọn một vai trò khác. Một cấp bậc đã bị xóa vẫn còn trên những thành viên đã có nó: hãy gỡ vai trò từ Discord nếu cần.
 :::
 
 ## Câu hỏi thường gặp {#faq}

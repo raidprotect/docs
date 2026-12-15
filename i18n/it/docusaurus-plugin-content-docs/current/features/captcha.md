@@ -159,7 +159,7 @@ L'attivazione **Intelligente** valuta il profilo di ogni nuovo arrivato. Un memb
 
 ### Canale e ruolo {#channel}
 
-- **Canale di verifica:** il pulsante “**Modifica**” cambia il canale in cui viene pubblicato il messaggio “**Sistema di verifica**”. Vi compare un'icona di avviso quando il canale ha un problema, vedi gli [avvisi della schermata](#alerts).
+- **Canale di verifica:** il pulsante “**Modifica**” cambia il canale in cui viene pubblicato il messaggio “**Sistema di verifica**”. Vi compare un'icona di avviso quando il canale ha un problema, vedi gli [avvisi della schermata](#alerts). La stessa schermata sceglie anche il canale dei [log del captcha](#logs).
 - **Ruolo dei membri in verifica:** il ruolo **@Non verificato**, creato all'attivazione. Non si cambia dalla schermata, ma puoi rinominarlo nelle impostazioni del server.
 
 ### Difficoltà {#difficulty}
@@ -191,7 +191,7 @@ Per un server community aperto a tutti, mantieni l'attivazione **Permanente**, 3
 
 Un membro che non ha risolto il captcha spesso se ne dimentica. Con il [Premium](/it/premium), RaidProtect glielo ricorda: nei giorni scelti, menziona il ruolo **@Non verificato** nel canale del captcha, poi elimina il messaggio uno o due secondi dopo. Ogni membro che non lo ha risolto riceve una notifica che lo riporta al captcha, senza che il canale conservi tracce.
 
-Clicca su “**Promemoria**”, accanto a “**Difficoltà**”, per impostarlo in una finestra:
+Clicca su “**Promemoria**”, accanto alla riga “**Promemoria ai non verificati**”, per impostarlo in una finestra:
 
 | Impostazione | Valori |
 |---|---|
@@ -234,7 +234,9 @@ Un membro che rifiuta subisce la tua azione di fallimento, come dopo dei tentati
 
 ### Log {#logs}
 
-Se il tuo server è popolare, i log legati al captcha possono ingombrare il tuo canale di log principale. Il pulsante “**Modifica**” della riga “**Log**” li invia in un altro canale. Ritrovi questa impostazione anche nella scheda “**Utilità**” > “**Log RaidProtect**”, alla riga “**Captcha**”.
+Se il tuo server è popolare, i log legati al captcha possono ingombrare il tuo canale di log principale. Per inviarli in un altro canale, clicca su “**Modifica**” accanto al canale di verifica, poi scegline uno in “**Log del captcha**”, sotto quel canale. Senza un canale scelto, vanno nel canale dei log del server. Ritrovi questa impostazione anche nella scheda “**Utilità**” > “**Log RaidProtect**”, alla riga “**Captcha**”.
+
+Il canale del captcha non può ricevere log, perché i membri non verificati vi hanno accesso: RaidProtect rifiuta di sceglierlo come canale dei log, e rifiuta un canale che riceve log come canale del captcha.
 
 ### Avvisi della schermata Captcha {#alerts}
 
