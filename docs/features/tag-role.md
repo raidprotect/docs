@@ -130,7 +130,7 @@ L'ancienneté compte à partir du moment où RaidProtect voit le membre avec le 
 Le bouton “**Ancienneté d'un membre**” règle cette ancienneté à la main : choisissez le membre et depuis combien de temps il affiche le tag (`0` le fait repartir de maintenant). Il reçoit les paliers que cette ancienneté atteint et perd les autres. Le membre doit afficher le tag du serveur.
 
 :::info
-Si RaidProtect ne peut plus gérer le rôle du tag (permission “**Gérer les rôles**” retirée, rôle placé au-dessus du sien ou supprimé), le Rôle de Tag est désactivé et vos logs disent pourquoi. Un palier supprimé reste sur les membres qui l'ont déjà : retirez le rôle depuis Discord si besoin.
+Si RaidProtect ne peut plus donner le rôle du tag (permission “**Gérer les rôles**” retirée, rôle placé au-dessus du sien ou qui a reçu une permission de modération), le Rôle de Tag est suspendu : son réglage est gardé, l'écran et vos logs disent pourquoi, et il reprend tout seul une fois le problème corrigé. Si le rôle a été supprimé, choisissez-en un autre. Un palier supprimé reste sur les membres qui l'ont déjà : retirez le rôle depuis Discord si besoin.
 :::
 
 ## Questions fréquentes {#faq}
