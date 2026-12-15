@@ -234,7 +234,7 @@ Un membre qui refuse subit votre action d'échec, comme après des essais épuis
 
 ### Logs {#logs}
 
-Si votre serveur est populaire, les logs liés au captcha peuvent encombrer votre salon de logs principal. Pour les envoyer dans un autre salon, cliquez sur “**Modifier**” à côté du salon de vérification, puis choisissez-en un dans “**Logs du captcha**”, sous ce salon. Sans salon choisi, ils vont dans le salon des logs du serveur. Vous retrouvez aussi ce réglage dans l'onglet “**Utilitaires**” > “**Logs RaidProtect**”, \1
+Si votre serveur est populaire, les logs liés au captcha peuvent encombrer votre salon de logs principal. Pour les envoyer dans un autre salon, cliquez sur “**Modifier**” à côté du salon de vérification, puis choisissez-en un dans “**Logs du captcha**”, sous ce salon. Sans salon choisi, ils vont dans le salon des logs du serveur. Vous retrouvez aussi ce réglage dans l'onglet “**Utilitaires**” > “**Logs RaidProtect**”, à la ligne “**Captcha**”.
 
 Le salon du captcha ne peut pas recevoir de logs, car les membres non vérifiés y ont accès : RaidProtect refuse de le choisir comme salon de logs, et refuse un salon qui reçoit des logs comme salon du captcha.
 
