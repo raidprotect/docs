@@ -217,7 +217,6 @@ Trước câu đố, Activity có thể hiển thị một bước thông báo c
 |---|---|
 | “**Thành viên EEA**”, mặc định | Cho thành viên thuộc Khu vực Kinh tế Châu Âu, và những người không rõ quốc gia, được coi như thành viên EEA. |
 | “**Mọi người**” | Cho mọi thành viên, bất kể quốc gia. |
-| “**Đã tắt**” | Không cho ai. |
 
 Một thành viên từ chối sẽ chịu hành động thất bại của bạn, như khi hết lượt thử.
 

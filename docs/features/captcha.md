@@ -217,7 +217,6 @@ Avant le puzzle, l'Activity peut afficher une étape qui informe le membre sur l
 |---|---|
 | “**Membres de l'EEE**”, par défaut | Aux membres de l'Espace économique européen, et à ceux dont le pays est inconnu, traités comme des membres de l'EEE. |
 | “**Tout le monde**” | À tous les membres, quel que soit leur pays. |
-| “**Désactivé**” | À personne. |
 
 Un membre qui refuse subit votre action d'échec, comme après des essais épuisés.
 

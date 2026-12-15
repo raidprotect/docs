@@ -217,7 +217,6 @@ Bulmacadan önce Activity, üyeyi toplanan veriler hakkında bilgilendiren ve on
 |---|---|
 | “**AEA üyeleri**”, varsayılan | Avrupa Ekonomik Alanı üyelerine ve AEA üyesi sayılan, ülkesi bilinmeyen üyelere. |
 | “**Herkes**” | Ülkesi ne olursa olsun tüm üyelere. |
-| “**Devre dışı**” | Hiç kimseye. |
 
 Reddeden bir üye, denemeleri tükenmiş gibi başarısızlık eyleminize tabi olur.
 
