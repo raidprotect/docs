@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): en enda logg per bedrägeriincident, uppdaterad för varje raderat meddelande.',
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: 'En antispam för inbjudningar',
+      items: [
+        '[Antispam](/docs/features/anti-spam) för inbjudningar: en medlem som skapar för många på en gång sanktioneras, och hens inbjudningar raderas.',
+        'Bottar (inbjudningsspårning, partnerskap) ignoreras som standard.',
+        'Fler ändringar av inställningar skrivs i RaidProtects loggar, med före och efter.',
+      ],
+    },
     16: {
       emoji: '1398382614800367637',
       title: 'RaidProtect talar 30 språk',

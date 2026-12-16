@@ -6,28 +6,35 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Her finner du den detaljerte listen over endringene som er gjort i RaidProtect.
 
-## 3.10.X Adventskalender desember 2026, del 3 {#3-10-0}
+## 3.10.0 Rosetta Update (16.12.2026) {#3-10-0}
 
-Adventskalenderen fortsetter med én nyhet per dag. Dag 12 til 14 finner du i [del 2](#3-8-1).
+På dag 16 av adventskalenderen kommer RaidProtect på alle Discords språk, med en anti-spam for tråder. Detaljene finner du i [artikkelen vår](/blog/3.10.0-rosetta-update).
 
-- **Dag 16 (16.12), språk, anti-spam og logger**:
-  - [Språk](./language.md): RaidProtect er tilgjengelig på alle Discords språk, altså 19 flere og 30 til sammen. Nye er bulgarsk, koreansk, kroatisk, dansk, finsk, gresk, hindi, ungarsk, indonesisk, litauisk, nederlandsk, norsk, polsk, rumensk, russisk, svensk, tsjekkisk, thai og ukrainsk.
-  - Språket til serveren velger du i `/settings` > Generelt eller under `/setup`, i to menyer (latinsk alfabet, andre alfabeter), hvert språk med sitt flagg.
-  - Lenker til nettstedet åpnes på språket til serveren.
-  - Velkomstkortet viser navn skrevet med kyrillisk og gresk alfabet.
-  - [Anti-spam](./features/anti-spam.mdx) for tråder: et medlem som oppretter for mange tråder eller forumposter på kort tid, får sanksjonen du velger. Trådene fra rushet slettes, og det samme gjelder de som medlemmet oppretter de neste 5 minuttene.
-  - Terskel på 3, 5, 10 eller 20 tråder på 60 sekunder (5 som standard). Alle sanksjoner er mulige (jail som standard), eller bare sletting av trådene.
-  - Det aktiveres i `/settings` > Beskyttelse > Anti-spam > Tråder og poster. Kanalene, rollene og medlemmene som anti-spam ignorerer, gjelder også her (en tråd følger kanalen eller forumet sitt), og tillatelsen «**Administrer tråder**» regnes som staff.
-  - [Loggene til anti-spam](./features/anti-spam.mdx#logs) viser det som ble slettet, og forteller hva som ikke kunne slettes og hvorfor.
-  - Eieren av serveren blir aldri rammet av anti-spam eller automod, selv når roller eller medlemmer er ignorert.
-  - [Logger](./features/logs.md): i `/settings` > Moderering > Serverlogger kan flere logtyper i samme familie sendes til en annen kanal på én gang.
-  - Filer som sendes sammen med en logg, for eksempel listen over meldinger fra en massesletting, legges ved selve loggen.
-  - Rettelser for bedre hastighet og for å unngå feil.
+- [Språk](./language.md): RaidProtect er tilgjengelig på alle Discords språk, altså 19 flere og 30 til sammen. Nye er bulgarsk, koreansk, kroatisk, dansk, finsk, gresk, hindi, ungarsk, indonesisk, litauisk, nederlandsk, norsk, polsk, rumensk, russisk, svensk, tsjekkisk, thai og ukrainsk.
+- Språket til serveren velger du i `/settings` > Generelt eller under `/setup`, i to menyer (latinsk alfabet, andre alfabeter), hvert språk med sitt flagg.
+- Lenker til nettstedet åpnes på språket til serveren.
+- Velkomstkortet viser navn skrevet med kyrillisk og gresk alfabet.
+- [Anti-spam](./features/anti-spam.mdx) for tråder: et medlem som oppretter for mange tråder eller forumposter på kort tid, får sanksjonen du velger. Trådene fra rushet slettes, og det samme gjelder de som medlemmet oppretter de neste 5 minuttene.
+- Terskel på 3, 5, 10 eller 20 tråder på 60 sekunder (5 som standard). Alle sanksjoner er mulige (jail som standard), eller bare sletting av trådene.
+- Det aktiveres i `/settings` > Beskyttelse > Anti-spam > Tråder og poster. Kanalene, rollene og medlemmene som anti-spam ignorerer, gjelder også her (en tråd følger kanalen eller forumet sitt), og tillatelsen «**Administrer tråder**» regnes som staff.
+- [Loggene til anti-spam](./features/anti-spam.mdx#logs) viser det som ble slettet, og forteller hva som ikke kunne slettes og hvorfor.
+- Eieren av serveren blir aldri rammet av anti-spam eller automod, selv når roller eller medlemmer er ignorert.
+- [Logger](./features/logs.md): i `/settings` > Moderering > Serverlogger kan flere logtyper i samme familie sendes til en annen kanal på én gang.
+- Filer som sendes sammen med en logg, for eksempel listen over meldinger fra en massesletting, legges ved selve loggen.
+- Rettelser for bedre hastighet og for å unngå feil.
 
-## 3.8.X Adventskalender desember 2026, del 2 {#3-8-1}
+## 3.8.1 til 3.9.0 Adventskalender desember 2026, del 2 {#3-8-1}
 
 Etter [Logging Update](#3-8-0) på dag 12 fortsetter adventskalenderen med én nyhet per dag. Dag 1 til 11 finner du i [del 1](#3-7-0).
 
+- **Dag 15 (15.12), 3.9.0, anti-spam for invitasjoner**:
+  - [Anti-spam](./features/anti-spam.mdx) for invitasjoner: et medlem som oppretter for mange invitasjoner på kort tid, får sanksjonen du velger. Invitasjonene fra rushet slettes, og det samme gjelder de som medlemmet oppretter de neste 5 minuttene.
+  - Terskel på 3, 5, 10 eller 20 invitasjoner på 60 sekunder (5 som standard), eller et hvilket som helst tall fra 2 til 50. Alle sanksjoner er mulige (jail som standard), eller bare sletting av invitasjonene.
+  - Boter (sporing av invitasjoner, partnerskap) ignoreres som standard, og kan telles på lik linje med medlemmer.
+  - Det aktiveres i `/settings` > Beskyttelse > Anti-spam > Invitasjoner, eller fra [`/invites`](./features/invites.md). Kanalene, rollene og medlemmene som anti-spam ignorerer, gjelder også her.
+  - Flere endringer i innstillingene skrives i loggene til RaidProtect, med verdien før og etter.
+  - Når RaidProtect ikke har noen loggkanal og ikke kan opprette en, skriver den i kanalen for sikkerhetsvarsler eller samfunnsoppdateringer på serveren, og forklarer hvordan du velger en.
+  - Rettelser for bedre hastighet og for å unngå feil.
 - **Dag 14 (14.12), Servermerke-rolle og ScamLens**:
   - [Servermerke-rolle](./features/tag-role.md#tiers): **trinn** på alle servere. Et medlem som beholder serverens merke, får flere roller over tid, hver etter en varighet du velger (opptil 1 år). 1 trinn i gratisversjonen i tillegg til merkerollen, og 4 med **Premium**. Trinnene stilles inn fra linjen «**Trinn**» i `/tagrole`. De kan legges oppå hverandre eller erstatte hverandre, som du vil.
   - <span className="badge-premium">Premium</span> [Kunngjøring av trinn](./features/tag-role.md#tiers): en melding nevner medlemmet når det passerer et trinn.

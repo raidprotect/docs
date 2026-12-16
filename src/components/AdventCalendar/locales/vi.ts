@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         "[ScamLens](/docs/features/scam-images): chỉ một nhật ký cho mỗi vụ lừa đảo, được cập nhật sau mỗi tin nhắn bị xóa.",
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: "Chống spam cho lời mời",
+      items: [
+        "[Chống spam](/docs/features/anti-spam) cho lời mời: thành viên tạo quá nhiều lời mời cùng lúc sẽ bị phạt, và các lời mời của họ bị xóa.",
+        "Các bot (theo dõi lời mời, đối tác) được bỏ qua theo mặc định.",
+        "Nhiều thay đổi cài đặt hơn được ghi vào nhật ký của RaidProtect, kèm giá trị trước và sau.",
+      ],
+    },
     16: {
       emoji: '1398382614800367637',
       title: "RaidProtect nói 30 ngôn ngữ",

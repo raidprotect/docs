@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): vienas žurnalo įrašas per sukčiavimo incidentą, atnaujinamas po kiekvienos ištrintos žinutės.',
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: 'Kvietimų anti-spam',
+      items: [
+        'Kvietimų [anti-spam](/docs/features/anti-spam): narys, kuris vienu metu sukuria per daug kvietimų, sankcionuojamas, o jo kvietimai ištrinami.',
+        'Botai (kvietimų sekimas, partnerystės) pagal numatytuosius nustatymus ignoruojami.',
+        'Daugiau nustatymų pakeitimų įrašoma į RaidProtect žurnalus, nurodant reikšmę prieš ir po.',
+      ],
+    },
     16: {
       emoji: '1398382614800367637',
       title: 'Kalbos, gijų anti-spam ir žurnalai',

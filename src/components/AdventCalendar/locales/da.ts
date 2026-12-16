@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): én enkelt log pr. svindelhændelse, opdateret for hver slettet besked.',
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: 'Anti-spam for invitationer',
+      items: [
+        '[Anti-spam](/docs/features/anti-spam) for invitationer: et medlem, der opretter for mange på én gang, sanktioneres, og dets invitationer slettes.',
+        'Bots (invitationssporing, partnerskaber) ignoreres som standard.',
+        'Flere ændringer af indstillinger skrives i RaidProtects logs, med værdien før og efter.',
+      ],
+    },
     16: {
       emoji: '1398382614800367637',
       title: 'Sprog, anti-spam for tråde og logs',

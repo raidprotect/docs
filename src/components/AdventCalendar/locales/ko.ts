@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): 사기 사건마다 로그는 하나만 남고, 메시지가 삭제될 때마다 갱신돼요.',
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: '초대 링크 스팸 방지',
+      items: [
+        '초대 링크 [스팸 방지](/docs/features/anti-spam): 초대 링크를 한꺼번에 너무 많이 만드는 멤버는 제재를 받고, 그 초대 링크는 삭제돼요.',
+        '봇(초대 추적, 파트너십)은 기본적으로 무시돼요.',
+        '더 많은 설정 변경이 RaidProtect 로그에 기록되고, 변경 전후 값도 함께 남아요.',
+      ],
+    },
     16: {
       emoji: '1398382614800367637',
       title: 'RaidProtect가 30개 언어를 써요',

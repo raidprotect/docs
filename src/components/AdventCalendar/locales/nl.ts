@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): één log per oplichtingsincident, bijgewerkt bij elk verwijderd bericht.',
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: 'Een antispam voor uitnodigingen',
+      items: [
+        '[Antispam](/docs/features/anti-spam) voor uitnodigingen: een lid dat er in één keer te veel maakt, wordt gesanctioneerd en zijn uitnodigingen worden verwijderd.',
+        'Bots (uitnodigingen bijhouden, partnerschappen) worden standaard genegeerd.',
+        'Meer wijzigingen van instellingen worden in de logs van RaidProtect vastgelegd, met de waarde ervoor en erna.',
+      ],
+    },
     16: {
       emoji: '1398382614800367637',
       title: 'RaidProtect spreekt 30 talen',

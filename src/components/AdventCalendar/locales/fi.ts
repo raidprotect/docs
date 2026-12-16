@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): vain yksi loki huijaustapausta kohti, päivitetään jokaisen poistetun viestin jälkeen.',
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: 'Anti-spam kutsuille',
+      items: [
+        'Kutsujen [anti-spam](/docs/features/anti-spam): jäsen, joka luo liian monta kutsua kerralla, saa rangaistuksen, ja hänen kutsunsa poistetaan.',
+        'Botit (kutsujen seuranta, kumppanuudet) ohitetaan oletuksena.',
+        'Useampi asetusmuutos kirjataan RaidProtectin lokeihin, arvo ennen ja jälkeen.',
+      ],
+    },
     16: {
       emoji: '1398382614800367637',
       title: 'RaidProtect puhuu 30 kieltä',

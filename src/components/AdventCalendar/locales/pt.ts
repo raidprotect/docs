@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         "[ScamLens](/docs/features/scam-images): um único log por incidente de golpe, atualizado a cada mensagem apagada.",
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: "Um antispam para os convites",
+      items: [
+        "[Antispam](/docs/features/anti-spam) dos convites: um membro que cria convites demais de uma vez é sancionado, e seus convites são excluídos.",
+        "Os bots (rastreamento de convites, parcerias) são ignorados por padrão.",
+        "Mais mudanças de configurações são escritas nos logs do RaidProtect, com o antes e o depois.",
+      ],
+    },
     16: {
       emoji: '1398382614800367637',
       title: "O RaidProtect fala 30 idiomas",

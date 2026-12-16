@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): incidensenként egyetlen napló egy átverésnél, minden törölt üzenetnél frissítve.',
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: 'Antispam a meghívókhoz',
+      items: [
+        'A meghívók [antispamja](/docs/features/anti-spam): az a tag, aki egyszerre túl sok meghívót hoz létre, szankciót kap, és a meghívói törlődnek.',
+        'A botokat (meghívókövetés, partnerségek) alapértelmezés szerint figyelmen kívül hagyja.',
+        'Több beállításmódosítás kerül a RaidProtect naplóiba, az előtte és utána értékkel.',
+      ],
+    },
     16: {
       emoji: '1398382614800367637',
       title: 'RaidProtect 30 nyelven beszél',

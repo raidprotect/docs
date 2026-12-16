@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): jedan zapisnik po incidentu prijevare, ažurira se sa svakom izbrisanom porukom.',
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: 'Anti-spam za pozivnice',
+      items: [
+        '[Anti-spam](/docs/features/anti-spam) za pozivnice: član koji ih odjednom stvori previše dobiva sankciju, a njegove se pozivnice brišu.',
+        'Botovi (praćenje pozivnica, partnerstva) prema zadanim se postavkama zanemaruju.',
+        'Više promjena postavki zapisuje se u zapisnike RaidProtecta, s vrijednošću prije i poslije.',
+      ],
+    },
     16: {
       emoji: '1398382614800367637',
       title: 'Jezici, anti-spam za niti i zapisnici',

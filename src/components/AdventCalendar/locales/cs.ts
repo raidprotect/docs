@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): jediný log na incident s podvodem, aktualizovaný při každé smazané zprávě.',
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: 'Anti-spam pro pozvánky',
+      items: [
+        '[Anti-spam](/docs/features/anti-spam) pro pozvánky: člen, který jich vytvoří příliš mnoho naráz, je sankcionován a jeho pozvánky se smažou.',
+        'Boti (sledování pozvánek, partnerství) jsou ve výchozím nastavení ignorováni.',
+        'Více změn nastavení se zapisuje do logů RaidProtectu, s hodnotou před a po.',
+      ],
+    },
     16: {
       emoji: '1398382614800367637',
       title: 'Jazyky, anti-spam vláken a logy',

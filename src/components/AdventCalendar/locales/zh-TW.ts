@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         "[ScamLens](/docs/features/scam-images)：每起詐騙事件只有一則日誌，每刪除一則訊息就會更新。",
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: "邀請的 Antispam",
+      items: [
+        "邀請的 [Antispam](/docs/features/anti-spam)：一次建立過多邀請的成員會受到處罰，其邀請也會被刪除。",
+        "機器人（邀請追蹤、合作）預設會被忽略。",
+        "更多設定變更會寫入 RaidProtect 的紀錄，並附上變更前後的值。",
+      ],
+    },
     16: {
       emoji: '1398382614800367637',
       title: "RaidProtect 支援 30 種語言",

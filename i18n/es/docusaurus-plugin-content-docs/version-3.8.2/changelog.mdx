@@ -7,28 +7,35 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descubre la lista detallada de cambios realizados en RaidProtect.
 
-## 3.10.X Calendario de Adviento de diciembre de 2026, parte 3 {#3-10-0}
+## 3.10.0 Rosetta Update (16/12/2026) {#3-10-0}
 
-El calendario de Adviento continúa con una novedad al día. Los días 12 a 14 están en la [parte 2](#3-8-1).
+En el día 16 del calendario de Adviento, RaidProtect llega a todos los idiomas de Discord, con un antispam de hilos. El detalle está en [nuestro artículo](/blog/3.10.0-rosetta-update).
 
-- **Día 16 (16/12), idiomas, antispam y logs**:
-  - [Idiomas](./language.md): RaidProtect está disponible en todos los idiomas de Discord, 19 más y 30 en total. Llegan el búlgaro, el coreano, el croata, el danés, el finés, el griego, el hindi, el húngaro, el indonesio, el lituano, el neerlandés, el noruego, el polaco, el rumano, el ruso, el sueco, el checo, el tailandés y el ucraniano.
-  - El idioma del servidor se elige en `/settings` > General o durante `/setup`, en dos menús (alfabeto latino, otros alfabetos), cada idioma con su bandera.
-  - Los enlaces al sitio web se abren en el idioma del servidor.
-  - La tarjeta de bienvenida muestra los nombres escritos en cirílico y en griego.
-  - [Antispam](./features/anti-spam.mdx) de los hilos: un miembro que crea demasiados hilos o publicaciones de foro en poco tiempo recibe la sanción que elijas. Los hilos de la ráfaga se eliminan, igual que los que cree en los 5 minutos siguientes.
-  - Umbral de 3, 5, 10 o 20 hilos en 60 segundos (5 por defecto). Todas las sanciones son posibles (jail por defecto), o solo la eliminación de los hilos.
-  - Se activa en `/settings` > Protección > Antispam > Hilos y publicaciones. Los canales, roles y miembros ignorados por el antispam valen también aquí (un hilo sigue a su canal o a su foro), y el permiso “**Gestionar hilos**” cuenta como staff.
-  - Los [logs del antispam](./features/anti-spam.mdx#logs) enumeran lo que se eliminó, e indican lo que no se pudo eliminar y por qué.
-  - El propietario del servidor nunca es objetivo del antispam ni del automod, incluso cuando se ignoran roles o miembros.
-  - [Logs](./features/logs.md): en `/settings` > Moderación > Logs del servidor, varios tipos de logs de una misma familia pueden enviarse a otro canal de una vez.
-  - Los archivos enviados con un log, como la lista de mensajes de una eliminación masiva, se adjuntan al propio log.
-  - Correcciones para ganar rapidez y evitar errores.
+- [Idiomas](./language.md): RaidProtect está disponible en todos los idiomas de Discord, 19 más y 30 en total. Llegan el búlgaro, el coreano, el croata, el danés, el finés, el griego, el hindi, el húngaro, el indonesio, el lituano, el neerlandés, el noruego, el polaco, el rumano, el ruso, el sueco, el checo, el tailandés y el ucraniano.
+- El idioma del servidor se elige en `/settings` > General o durante `/setup`, en dos menús (alfabeto latino, otros alfabetos), cada idioma con su bandera.
+- Los enlaces al sitio web se abren en el idioma del servidor.
+- La tarjeta de bienvenida muestra los nombres escritos en cirílico y en griego.
+- [Antispam](./features/anti-spam.mdx) de los hilos: un miembro que crea demasiados hilos o publicaciones de foro en poco tiempo recibe la sanción que elijas. Los hilos de la ráfaga se eliminan, igual que los que cree en los 5 minutos siguientes.
+- Umbral de 3, 5, 10 o 20 hilos en 60 segundos (5 por defecto). Todas las sanciones son posibles (jail por defecto), o solo la eliminación de los hilos.
+- Se activa en `/settings` > Protección > Antispam > Hilos y publicaciones. Los canales, roles y miembros ignorados por el antispam valen también aquí (un hilo sigue a su canal o a su foro), y el permiso “**Gestionar hilos**” cuenta como staff.
+- Los [logs del antispam](./features/anti-spam.mdx#logs) enumeran lo que se eliminó, e indican lo que no se pudo eliminar y por qué.
+- El propietario del servidor nunca es objetivo del antispam ni del automod, incluso cuando se ignoran roles o miembros.
+- [Logs](./features/logs.md): en `/settings` > Moderación > Logs del servidor, varios tipos de logs de una misma familia pueden enviarse a otro canal de una vez.
+- Los archivos enviados con un log, como la lista de mensajes de una eliminación masiva, se adjuntan al propio log.
+- Correcciones para ganar rapidez y evitar errores.
 
-## 3.8.X Calendario de Adviento de diciembre de 2026, parte 2 {#3-8-1}
+## 3.8.1 a 3.9.0 Calendario de Adviento de diciembre de 2026, parte 2 {#3-8-1}
 
 Tras la [Logging Update](#3-8-0) del día 12, el calendario de Adviento continúa con una novedad al día. Los días 1 a 11 están en la [parte 1](#3-7-0).
 
+- **Día 15 (15/12), 3.9.0, antispam de invitaciones**:
+  - [Antispam](./features/anti-spam.mdx) de las invitaciones: un miembro que crea demasiadas invitaciones en poco tiempo recibe la sanción que elijas. Las invitaciones de la ráfaga se eliminan, igual que las que cree en los 5 minutos siguientes.
+  - Umbral de 3, 5, 10 o 20 invitaciones en 60 segundos (5 por defecto), o cualquier número de 2 a 50. Todas las sanciones son posibles (jail por defecto), o solo la eliminación de las invitaciones.
+  - Los bots (seguimiento de invitaciones, alianzas) se ignoran por defecto, y pueden contarse como los miembros.
+  - Se activa en `/settings` > Protección > Antispam > Invitaciones, o desde [`/invites`](./features/invites.md). Los canales, roles y miembros ignorados por el antispam valen también aquí.
+  - Más cambios de ajustes se escriben en los logs de RaidProtect, con el valor antes y después.
+  - Cuando RaidProtect no tiene canal de logs y no puede crear uno, escribe en el canal de alertas de seguridad o de actualizaciones de la comunidad del servidor, y explica cómo elegir uno.
+  - Correcciones para ganar rapidez y evitar errores.
 - **Día 14 (14/12), Rol de Etiqueta y ScamLens**:
   - [Rol de Etiqueta](./features/tag-role.md#tiers): **niveles** en todos los servidores. Un miembro que conserva la etiqueta del servidor recibe otros roles con el tiempo, cada uno tras la duración que elijas (hasta 1 año). 1 nivel en la versión gratuita además del rol de la etiqueta, y 4 con el **Premium**. Los niveles se configuran desde la línea “**Niveles**” de `/tagrole`. Se acumulan o se reemplazan, a tu elección.
   - <span className="badge-premium">Premium</span> [Anuncio de niveles](./features/tag-role.md#tiers): un mensaje menciona al miembro cuando alcanza un nivel.

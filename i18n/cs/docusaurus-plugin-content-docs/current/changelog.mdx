@@ -6,28 +6,35 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Podrobný seznam změn, které byly v RaidProtectu provedeny.
 
-## 3.10.X Adventní kalendář prosince 2026, část 3 {#3-10-0}
+## 3.10.0 Rosetta Update (16. 12. 2026) {#3-10-0}
 
-Adventní kalendář pokračuje jednou novinkou denně. Dny 12 až 14 jsou v [části 2](#3-8-1).
+Ve dni 16 adventního kalendáře je RaidProtect dostupný ve všech jazycích Discordu, spolu s anti-spamem pro vlákna. Podrobnosti jsou v [našem článku](/blog/3.10.0-rosetta-update).
 
-- **Den 16 (16. 12.), jazyky, anti-spam a logy**:
-  - [Jazyky](./language.md): RaidProtect je dostupný ve všech jazycích Discordu, tedy o 19 víc, celkem 30. Přibývá bulharština, čeština, chorvatština, dánština, finština, hindština, indonéština, korejština, litevština, maďarština, nizozemština, norština, polština, rumunština, ruština, řečtina, švédština, thajština a ukrajinština.
-  - Jazyk serveru se vybírá v `/settings` > Obecné nebo během `/setup`, ve dvou nabídkách (latinka, ostatní písma), každý jazyk s vlajkou.
-  - Odkazy na web se otevírají v jazyce serveru.
-  - Uvítací karta zobrazuje jména psaná cyrilicí a řeckým písmem.
-  - [Anti-spam](./features/anti-spam.mdx) pro vlákna: člen, který vytvoří příliš mnoho vláken nebo příspěvků ve fóru za krátkou dobu, dostane sankci podle vaší volby. Vlákna z této dávky se smažou, stejně jako ta, která vytvoří v následujících 5 minutách.
-  - Práh 3, 5, 10 nebo 20 vláken za 60 sekund (výchozí je 5). Jsou možné všechny sankce (výchozí je jail), nebo jen smazání vláken.
-  - Zapíná se v `/settings` > Ochrana > Anti-spam > Vlákna a příspěvky. Kanály, role a členové ignorovaní anti-spamem platí i tady (vlákno se řídí svým kanálem nebo fórem) a oprávnění „**Spravovat vlákna**“ se počítá jako staff.
-  - [Logy anti-spamu](./features/anti-spam.mdx#logs) uvádějí, co bylo smazáno, a také co smazáno být nemohlo a proč.
-  - Majitel serveru není anti-spamem ani automodem nikdy sledován, ani když jsou ignorovány role nebo členové.
-  - [Logy](./features/logs.md): v `/settings` > Moderace > Logy serveru lze několik typů logů ze stejné rodiny poslat do jiného kanálu najednou.
-  - Soubory odeslané spolu s logem, například seznam zpráv z hromadného smazání, jsou přiloženy přímo k logu.
-  - Opravy pro větší rychlost a méně chyb.
+- [Jazyky](./language.md): RaidProtect je dostupný ve všech jazycích Discordu, tedy o 19 víc, celkem 30. Přibývá bulharština, čeština, chorvatština, dánština, finština, hindština, indonéština, korejština, litevština, maďarština, nizozemština, norština, polština, rumunština, ruština, řečtina, švédština, thajština a ukrajinština.
+- Jazyk serveru se vybírá v `/settings` > Obecné nebo během `/setup`, ve dvou nabídkách (latinka, ostatní písma), každý jazyk s vlajkou.
+- Odkazy na web se otevírají v jazyce serveru.
+- Uvítací karta zobrazuje jména psaná cyrilicí a řeckým písmem.
+- [Anti-spam](./features/anti-spam.mdx) pro vlákna: člen, který vytvoří příliš mnoho vláken nebo příspěvků ve fóru za krátkou dobu, dostane sankci podle vaší volby. Vlákna z této dávky se smažou, stejně jako ta, která vytvoří v následujících 5 minutách.
+- Práh 3, 5, 10 nebo 20 vláken za 60 sekund (výchozí je 5). Jsou možné všechny sankce (výchozí je jail), nebo jen smazání vláken.
+- Zapíná se v `/settings` > Ochrana > Anti-spam > Vlákna a příspěvky. Kanály, role a členové ignorovaní anti-spamem platí i tady (vlákno se řídí svým kanálem nebo fórem) a oprávnění „**Spravovat vlákna**“ se počítá jako staff.
+- [Logy anti-spamu](./features/anti-spam.mdx#logs) uvádějí, co bylo smazáno, a také co smazáno být nemohlo a proč.
+- Majitel serveru není anti-spamem ani automodem nikdy sledován, ani když jsou ignorovány role nebo členové.
+- [Logy](./features/logs.md): v `/settings` > Moderace > Logy serveru lze několik typů logů ze stejné rodiny poslat do jiného kanálu najednou.
+- Soubory odeslané spolu s logem, například seznam zpráv z hromadného smazání, jsou přiloženy přímo k logu.
+- Opravy pro větší rychlost a méně chyb.
 
-## 3.8.X Adventní kalendář prosince 2026, část 2 {#3-8-1}
+## 3.8.1 až 3.9.0 Adventní kalendář prosince 2026, část 2 {#3-8-1}
 
 Po [Logging Update](#3-8-0) ve dni 12 pokračuje adventní kalendář jednou novinkou denně. Dny 1 až 11 jsou v [části 1](#3-7-0).
 
+- **Den 15 (15. 12.), 3.9.0, anti-spam pozvánek**:
+  - [Anti-spam](./features/anti-spam.mdx) pro pozvánky: člen, který vytvoří příliš mnoho pozvánek za krátkou dobu, dostane sankci podle vaší volby. Pozvánky z této dávky se smažou, stejně jako ty, které vytvoří v následujících 5 minutách.
+  - Práh 3, 5, 10 nebo 20 pozvánek za 60 sekund (výchozí je 5), nebo libovolné číslo od 2 do 50. Jsou možné všechny sankce (výchozí je jail), nebo jen smazání pozvánek.
+  - Boti (sledování pozvánek, partnerství) jsou ve výchozím nastavení ignorováni a lze je počítat jako členy.
+  - Zapíná se v `/settings` > Ochrana > Anti-spam > Pozvánky, nebo z [`/invites`](./features/invites.md). Kanály, role a členové ignorovaní anti-spamem platí i tady.
+  - Více změn nastavení se zapisuje do logů RaidProtectu, s hodnotou před a po.
+  - Když RaidProtect nemá kanál pro logy a nemůže ho vytvořit, napíše do kanálu bezpečnostních upozornění nebo aktualizací komunity serveru a vysvětlí, jak nějaký zvolit.
+  - Opravy pro větší rychlost a méně chyb.
 - **Den 14 (14. 12.), Role podle tagu a ScamLens**:
   - [Role podle tagu](./features/tag-role.md#tiers): **úrovně** na všech serverech. Člen, který si tag serveru ponechá, s časem získává další role, každou po době, kterou zvolíte (až 1 rok). 1 úroveň verzi zdarma navíc k roli tagu a 4 s **Premium**. Úrovně nastavíte na řádku „**Úrovně**“ v `/tagrole`. Kumulují se, nebo se nahrazují, podle vaší volby.
   - <span className="badge-premium">Premium</span> [Oznámení úrovní](./features/tag-role.md#tiers): zpráva zmíní člena, když dosáhne nové úrovně.

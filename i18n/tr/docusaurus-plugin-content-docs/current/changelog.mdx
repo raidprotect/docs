@@ -6,28 +6,35 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
-## 3.10.X Aralık 2026 Advent Takvimi, 3. bölüm {#3-10-0}
+## 3.10.0 Rosetta Update (16.12.2026) {#3-10-0}
 
-Advent Takvimi her gün bir yenilikle devam ediyor. 12 ile 14. günler [2. bölümde](#3-8-1).
+Advent Takvimi'nin 16. gününde RaidProtect, Discord'un tüm dillerinde kullanılabilir hale geliyor ve konular için bir anti-spam da geliyor. Ayrıntılar [makalemizde](/blog/3.10.0-rosetta-update).
 
-- **16. gün (16.12), diller, anti-spam ve loglar**:
-  - [Diller](./language.md): RaidProtect artık Discord'un tüm dillerinde kullanılabiliyor: 19 dil daha, toplam 30. Bulgarca, Korece, Hırvatça, Danca, Fince, Yunanca, Hintçe, Macarca, Endonezce, Litvanca, Felemenkçe, Norveççe, Lehçe, Romence, Rusça, İsveççe, Çekçe, Tayca ve Ukraynaca geliyor.
-  - Sunucu dili `/settings` > Genel bölümünden ya da `/setup` sırasında, iki menüden (Latin alfabesi, diğer alfabeler) seçilir; her dil kendi bayrağıyla gösterilir.
-  - Siteye giden bağlantılar sunucunun dilinde açılır.
-  - Karşılama kartı Kiril ve Yunan alfabesiyle yazılmış adları gösterir.
-  - Konular için [anti-spam](./features/anti-spam.mdx): kısa sürede çok fazla konu veya forum gönderisi açan bir üye, sizin seçtiğiniz cezayı alır. Seri halindeki konular silinir; sonraki 5 dakika içinde açtığı konular da silinir.
-  - Eşik, 60 saniyede 3, 5, 10 veya 20 konudur (varsayılan 5). Tüm cezalar kullanılabilir (varsayılan jail) ya da yalnızca konuların silinmesi seçilebilir.
-  - `/settings` > Koruma > Anti-spam > Konular ve gönderiler bölümünden etkinleştirilir. Anti-spam'in yok saydığı kanallar, roller ve üyeler burada da geçerlidir (bir konu, kanalını veya forumunu izler) ve “**Konuları Yönet**” izni ekipten sayılır.
-  - [Anti-spam logları](./features/anti-spam.mdx#logs) nelerin silindiğini listeler; silinemeyenleri ve nedenini de belirtir.
-  - Sunucu sahibi, roller veya üyeler yok sayılsa bile anti-spam ve automod tarafından asla hedef alınmaz.
-  - [Loglar](./features/logs.md): `/settings` > Moderasyon > Sunucu logları bölümünde, aynı gruptaki birden fazla log türü tek seferde başka bir kanala gönderilebilir.
-  - Bir logla birlikte gönderilen dosyalar, örneğin toplu silmedeki mesaj listesi, logun kendisine eklenir.
-  - Hız kazandıran ve hataları önleyen düzeltmeler.
+- [Diller](./language.md): RaidProtect artık Discord'un tüm dillerinde kullanılabiliyor: 19 dil daha, toplam 30. Bulgarca, Korece, Hırvatça, Danca, Fince, Yunanca, Hintçe, Macarca, Endonezce, Litvanca, Felemenkçe, Norveççe, Lehçe, Romence, Rusça, İsveççe, Çekçe, Tayca ve Ukraynaca geliyor.
+- Sunucu dili `/settings` > Genel bölümünden ya da `/setup` sırasında, iki menüden (Latin alfabesi, diğer alfabeler) seçilir; her dil kendi bayrağıyla gösterilir.
+- Siteye giden bağlantılar sunucunun dilinde açılır.
+- Karşılama kartı Kiril ve Yunan alfabesiyle yazılmış adları gösterir.
+- Konular için [anti-spam](./features/anti-spam.mdx): kısa sürede çok fazla konu veya forum gönderisi açan bir üye, sizin seçtiğiniz cezayı alır. Seri halindeki konular silinir; sonraki 5 dakika içinde açtığı konular da silinir.
+- Eşik, 60 saniyede 3, 5, 10 veya 20 konudur (varsayılan 5). Tüm cezalar kullanılabilir (varsayılan jail) ya da yalnızca konuların silinmesi seçilebilir.
+- `/settings` > Koruma > Anti-spam > Konular ve gönderiler bölümünden etkinleştirilir. Anti-spam'in yok saydığı kanallar, roller ve üyeler burada da geçerlidir (bir konu, kanalını veya forumunu izler) ve “**Konuları Yönet**” izni ekipten sayılır.
+- [Anti-spam logları](./features/anti-spam.mdx#logs) nelerin silindiğini listeler; silinemeyenleri ve nedenini de belirtir.
+- Sunucu sahibi, roller veya üyeler yok sayılsa bile anti-spam ve automod tarafından asla hedef alınmaz.
+- [Loglar](./features/logs.md): `/settings` > Moderasyon > Sunucu logları bölümünde, aynı gruptaki birden fazla log türü tek seferde başka bir kanala gönderilebilir.
+- Bir logla birlikte gönderilen dosyalar, örneğin toplu silmedeki mesaj listesi, logun kendisine eklenir.
+- Hız kazandıran ve hataları önleyen düzeltmeler.
 
-## 3.8.X Aralık 2026 Advent Takvimi, 2. bölüm {#3-8-1}
+## 3.8.1'den 3.9.0'a Aralık 2026 Advent Takvimi, 2. bölüm {#3-8-1}
 
 12. gündeki [Logging Update](#3-8-0)'in ardından Advent Takvimi her gün bir yenilikle devam ediyor. 1'den 11'e kadar olan günler [1. bölümde](#3-7-0).
 
+- **15. gün (15.12), 3.9.0, davetler için anti-spam**:
+  - Davetler için [anti-spam](./features/anti-spam.mdx): kısa sürede çok fazla davet oluşturan bir üye, sizin seçtiğiniz cezayı alır. Seri halindeki davetler silinir; sonraki 5 dakika içinde oluşturduğu davetler de silinir.
+  - Eşik, 60 saniyede 3, 5, 10 veya 20 davettir (varsayılan 5); 2 ile 50 arasında herhangi bir sayı da seçilebilir. Tüm cezalar kullanılabilir (varsayılan jail) ya da yalnızca davetlerin silinmesi seçilebilir.
+  - Botlar (davet takibi, ortaklıklar) varsayılan olarak yok sayılır ve üyeler gibi sayılabilir.
+  - `/settings` > Koruma > Anti-spam > Davetler bölümünden ya da [`/invites`](./features/invites.md) komutundan etkinleştirilir. Anti-spam'in yok saydığı kanallar, roller ve üyeler burada da geçerlidir.
+  - Ayar değişikliklerinin daha fazlası, öncesi ve sonrasındaki değerle birlikte RaidProtect loglarına yazılır.
+  - RaidProtect'in log kanalı yoksa ve oluşturamıyorsa, sunucunun güvenlik uyarıları veya topluluk güncellemeleri kanalına yazar ve nasıl bir kanal seçileceğini açıklar.
+  - Hız kazandıran ve hataları önleyen düzeltmeler.
 - **14. gün (14.12), Etiket Rolü ve ScamLens**:
   - [Etiket Rolü](./features/tag-role.md#tiers): tüm sunucularda **kademeler**. Sunucu etiketini taşımaya devam eden bir üye, zamanla başka roller alır; her biri sizin seçtiğiniz sürenin ardından (1 yıla kadar). Ücretsiz sürümde etiket rolüne ek olarak 1 kademe, **Premium** ile 4 kademe. Kademeler `/tagrole` komutundaki “**Kademeler**” satırından ayarlanır. Birikebilir veya yer değiştirebilir, seçim sizin.
   - <span className="badge-premium">Premium</span> [Kademe duyurusu](./features/tag-role.md#tiers): bir üye bir kademeye ulaştığında bir mesaj onu etiketler.

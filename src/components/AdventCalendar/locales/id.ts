@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): satu log per insiden penipuan, diperbarui setiap pesan dihapus.',
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: 'Anti-spam untuk undangan',
+      items: [
+        '[Anti-spam](/docs/features/anti-spam) untuk undangan: anggota yang membuat terlalu banyak undangan sekaligus dikenai sanksi, dan undangannya dihapus.',
+        'Bot (pelacakan undangan, kemitraan) diabaikan secara default.',
+        'Lebih banyak perubahan pengaturan dicatat di log RaidProtect, dengan nilai sebelum dan sesudahnya.',
+      ],
+    },
     16: {
       emoji: '1398382614800367637',
       title: 'Bahasa, anti-spam utas, dan log',

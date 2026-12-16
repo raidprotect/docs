@@ -6,28 +6,35 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Pogledajte detaljan popis promjena koje su unesene u RaidProtect.
 
-## 3.10.X Adventski kalendar prosinca 2026., 3. dio {#3-10-0}
+## 3.10.0 Rosetta Update (16. 12. 2026.) {#3-10-0}
 
-Adventski kalendar nastavlja s jednom novošću dnevno. Dani od 12. do 14. nalaze se u [2. dijelu](#3-8-1).
+Na 16. dan adventskog kalendara RaidProtect stiže na sve Discordove jezike, uz anti-spam za niti. Pojedinosti su u [našem članku](/blog/3.10.0-rosetta-update).
 
-- **16. dan (16. 12.), jezici, anti-spam i zapisnici**:
-  - [Jezici](./language.md): RaidProtect je dostupan na svim Discordovim jezicima, dakle 19 više, ukupno 30. Stižu bugarski, korejski, hrvatski, danski, finski, grčki, hindi, mađarski, indonezijski, litavski, nizozemski, norveški, poljski, rumunjski, ruski, švedski, češki, tajlandski i ukrajinski.
-  - Jezik poslužitelja bira se u `/settings` > Općenito ili tijekom `/setup`, u dva izbornika (latinično pismo, ostala pisma), svaki jezik sa svojom zastavom.
-  - Poveznice na web stranicu otvaraju se na jeziku poslužitelja.
-  - Kartica dobrodošlice prikazuje imena napisana ćirilicom i grčkim pismom.
-  - [Anti-spam](./features/anti-spam.mdx) za niti: član koji u kratkom roku stvori previše niti ili objava na forumu dobiva sankciju po vašem izboru. Niti iz navale se brišu, kao i one koje stvori u sljedećih 5 minuta.
-  - Prag od 3, 5, 10 ili 20 niti u 60 sekundi (zadano 5). Moguće su sve sankcije (zadano jail), ili samo brisanje niti.
-  - Uključuje se u `/settings` > Zaštita > Anti-spam > Niti i objave. Kanali, uloge i članovi koje anti-spam zanemaruje vrijede i ovdje (nit slijedi svoj kanal ili forum), a dopuštenje „**Upravljanje nitima**“ računa se kao staff.
-  - [Zapisnici anti-spama](./features/anti-spam.mdx#logs) navode što je izbrisano, a i što nije moglo biti izbrisano i zašto.
-  - Vlasnik poslužitelja nikad nije meta anti-spama ni automoda, čak ni kad su uloge ili članovi zanemareni.
-  - [Zapisnici](./features/logs.md): u `/settings` > Moderacija > Zapisnici poslužitelja više vrsta zapisnika iste obitelji može se odjednom poslati u drugi kanal.
-  - Datoteke poslane sa zapisnikom, poput popisa poruka pri masovnom brisanju, prilažu se samom zapisniku.
-  - Ispravci za veću brzinu i manje pogrešaka.
+- [Jezici](./language.md): RaidProtect je dostupan na svim Discordovim jezicima, dakle 19 više, ukupno 30. Stižu bugarski, korejski, hrvatski, danski, finski, grčki, hindi, mađarski, indonezijski, litavski, nizozemski, norveški, poljski, rumunjski, ruski, švedski, češki, tajlandski i ukrajinski.
+- Jezik poslužitelja bira se u `/settings` > Općenito ili tijekom `/setup`, u dva izbornika (latinično pismo, ostala pisma), svaki jezik sa svojom zastavom.
+- Poveznice na web stranicu otvaraju se na jeziku poslužitelja.
+- Kartica dobrodošlice prikazuje imena napisana ćirilicom i grčkim pismom.
+- [Anti-spam](./features/anti-spam.mdx) za niti: član koji u kratkom roku stvori previše niti ili objava na forumu dobiva sankciju po vašem izboru. Niti iz navale se brišu, kao i one koje stvori u sljedećih 5 minuta.
+- Prag od 3, 5, 10 ili 20 niti u 60 sekundi (zadano 5). Moguće su sve sankcije (zadano jail), ili samo brisanje niti.
+- Uključuje se u `/settings` > Zaštita > Anti-spam > Niti i objave. Kanali, uloge i članovi koje anti-spam zanemaruje vrijede i ovdje (nit slijedi svoj kanal ili forum), a dopuštenje „**Upravljanje nitima**“ računa se kao staff.
+- [Zapisnici anti-spama](./features/anti-spam.mdx#logs) navode što je izbrisano, a i što nije moglo biti izbrisano i zašto.
+- Vlasnik poslužitelja nikad nije meta anti-spama ni automoda, čak ni kad su uloge ili članovi zanemareni.
+- [Zapisnici](./features/logs.md): u `/settings` > Moderacija > Zapisnici poslužitelja više vrsta zapisnika iste obitelji može se odjednom poslati u drugi kanal.
+- Datoteke poslane sa zapisnikom, poput popisa poruka pri masovnom brisanju, prilažu se samom zapisniku.
+- Ispravci za veću brzinu i manje pogrešaka.
 
-## 3.8.X Adventski kalendar prosinca 2026., 2. dio {#3-8-1}
+## 3.8.1 do 3.9.0 Adventski kalendar prosinca 2026., 2. dio {#3-8-1}
 
 Nakon [Logging Updatea](#3-8-0) 12. dana adventski kalendar nastavlja s jednom novošću dnevno. Dani od 1. do 11. nalaze se u [1. dijelu](#3-7-0).
 
+- **15. dan (15. 12.), 3.9.0, anti-spam za pozivnice**:
+  - [Anti-spam](./features/anti-spam.mdx) za pozivnice: član koji u kratkom roku stvori previše pozivnica dobiva sankciju po vašem izboru. Pozivnice iz navale se brišu, kao i one koje stvori u sljedećih 5 minuta.
+  - Prag od 3, 5, 10 ili 20 pozivnica u 60 sekundi (zadano 5) ili bilo koji broj od 2 do 50. Moguće su sve sankcije (zadano jail), ili samo brisanje pozivnica.
+  - Botovi (praćenje pozivnica, partnerstva) prema zadanim se postavkama zanemaruju, a mogu se računati kao članovi.
+  - Uključuje se u `/settings` > Zaštita > Anti-spam > Pozivnice ili iz [`/invites`](./features/invites.md). Kanali, uloge i članovi koje anti-spam zanemaruje vrijede i ovdje.
+  - Više promjena postavki zapisuje se u zapisnike RaidProtecta, s vrijednošću prije i poslije.
+  - Kad RaidProtect nema kanal za zapisnike i ne može ga stvoriti, piše u kanal sigurnosnih upozorenja ili ažuriranja zajednice poslužitelja i objašnjava kako odabrati kanal.
+  - Ispravci za veću brzinu i manje pogrešaka.
 - **14. dan (14. 12.), uloga za tag i ScamLens**:
   - [Uloga za tag](./features/tag-role.md#tiers): **razine** na svim poslužiteljima. Član koji zadrži tag poslužitelja s vremenom dobiva dodatne uloge, svaku nakon trajanja koje sami odaberete (do 1 godine). 1 razina u besplatnoj verziji uz ulogu za tag i 4 uz **Premium**. Razine se postavljaju u retku „**Razine**“ naredbe `/tagrole`. Zbrajaju se ili zamjenjuju, po vašem izboru.
   - <span className="badge-premium">Premium</span> [Obavijest o razinama](./features/tag-role.md#tiers): poruka spominje člana kad dosegne razinu.
