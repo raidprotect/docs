@@ -217,7 +217,6 @@ Un termen de 15 până la 30 de minute îi lasă unui membru real timp să revin
 |---|---|
 | „**Membrii din SEE**”, implicit | Membrilor din Spațiul Economic European și celor a căror țară este necunoscută, tratați ca membri din SEE. |
 | „**Toată lumea**” | Tuturor membrilor, indiferent de țara lor. |
-| „**Dezactivat**” | Nimănui. |
 
 Un membru care refuză suferă acțiunea ta de eșec, ca după încercări epuizate.
 

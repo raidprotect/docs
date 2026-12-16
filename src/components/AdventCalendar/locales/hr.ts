@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         '[Zapisnici](/docs/features/logs) istog kanala grupiraju se u jednu poruku.',
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: 'Razine za ulogu za tag',
+      items: [
+        '[Uloga za tag](/docs/features/tag-role#tiers) ima **razine**: što dulje član zadrži tag poslužitelja, to dobiva više uloga.',
+        '1 razina u besplatnoj verziji uz ulogu za tag, 4 uz **Premium**, a staž svakog člana može se ručno podesiti.',
+        'Odgodno razdoblje zadržava uloge kad se tag ukloni: 1 minuta, do 1 sata uz **Premium**.',
+        '[ScamLens](/docs/features/scam-images): jedan zapisnik po incidentu prijevare, ažurira se sa svakom izbrisanom porukom.',
+      ],
+    },
   },
 };
 

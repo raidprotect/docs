@@ -217,7 +217,6 @@ Sebelum puzzle, Activity bisa menampilkan sebuah langkah yang memberi tahu anggo
 |---|---|
 | “**Anggota EEA**”, default | Kepada anggota Wilayah Ekonomi Eropa, dan yang negaranya tidak diketahui, yang diperlakukan sebagai anggota EEA. |
 | “**Semua orang**” | Kepada semua anggota, apa pun negaranya. |
-| “**Nonaktif**” | Kepada siapa pun tidak. |
 
 Anggota yang menolak dikenai tindakan gagal kamu, seperti setelah percobaan habis.
 

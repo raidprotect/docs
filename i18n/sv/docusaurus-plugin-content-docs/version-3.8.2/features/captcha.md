@@ -217,7 +217,6 @@ Före pusslet kan Activityn visa ett steg som informerar medlemmen om vilka data
 |---|---|
 | ”**Medlemmar i EES**”, standard | Medlemmar i Europeiska ekonomiska samarbetsområdet och de vars land är okänt, som behandlas som medlemmar i EES. |
 | ”**Alla**” | Alla medlemmar, oavsett land. |
-| ”**Avaktiverad**” | Ingen. |
 
 En medlem som nekar får din åtgärd för misslyckande, som när försöken har tagit slut.
 

@@ -63,6 +63,36 @@ A beállítási képernyő figyelmeztet, ha a Szervercímke szerepkör nem tud m
 
 A javítás után kattints a „**Frissítés**” gombra az újbóli ellenőrzéshez.
 
+## 🪜 Szintek {#tiers}
+
+A szintek jutalmazzák azokat a tagokat, akik megtartják a szerver címkéjét: az általad választott viselési idő után további szerepköröket kapnak.
+
+A beállításhoz használd a `/tagrole` parancsot (vagy nyisd meg a Szervercímke szerepkört a `/settings` alatt), majd nyisd meg a „**Szintek**” sort.
+
+- **A címke szerepköre**: az első szint, amelyet a tag a címke megjelenítésétől kezdve megkap.
+- **További szintek**: adj hozzá egy szerepkört a választóban, majd válaszd ki a viselési idejét (`0`, `1h`, `7d`, `1mo`…, legfeljebb 1 évig). Ha egy szerepkört kiveszel a választóból, a szintje megszűnik.
+- **Összeadódó vagy lecserélődő szintek**: a tag minden elért szintet megtart, vagy csak a legmagasabbat. A címke szerepkörét mindkét esetben viseli.
+- **Türelmi idő**: ha a tag ennek az időnek a vége előtt visszateszi a címkét, megtartja a szerepköreit és a régiségét. Különben elveszíti az összes szintszerepkört, és előlről kezdi.
+- <span className="badge-premium">Premium</span> **Szintek bejelentése**: egy üzenet a választott csatornában, amely megemlíti a tagot, amikor szintet lép. Az üzenet személyre szabható olyan változókkal, mint a `{user.mention}`, a `{role.mention}` vagy a `{duration}`.
+
+| | Ingyenes | Premium |
+|---|---|---|
+| Szintek a címke szerepköre mellett | 1 | 4 |
+| Türelmi idő | Legfeljebb 1 perc | Legfeljebb 1 óra |
+| Szintek bejelentése | ❌ | ✅ |
+
+Az ingyenes határ fölötti szinteket megtartja a rendszer, ha a szerver elveszíti a Premiumot, de a visszatértéig nem érvényesülnek.
+
+### A tag régisége {#seniority}
+
+A régiség attól a pillanattól számít, amikor a RaidProtect a tagot a címkével látja. Aki elhagyja a szervert, elveszíti.
+
+A „**Tag régisége**” gomb kézzel állítja be ezt a régiséget: válaszd ki a tagot, és hogy mióta jeleníti meg a címkét (a `0` újrakezdi a mostani pillanattól). Megkapja a régisége által elért szinteket, a többit pedig elveszíti. A tagnak a szerver címkéjét kell megjelenítenie.
+
+:::info
+Ha a RaidProtect már nem tudja kezelni a címke szerepkörét (elvett „**Szerepkörök kezelése**” jogosultság, a sajátja fölé helyezett vagy törölt szerepkör), a Szervercímke szerepkör kikapcsol, és a naplóid megmondják, miért. A törölt szint a már birtokló tagoknál megmarad: szükség esetén vedd le a szerepkört a Discordon.
+:::
+
 ## Gyakori kérdések {#faq}
 
 ### Miért nincs még szerepköre annak a tagnak, akinél ott van a címke?

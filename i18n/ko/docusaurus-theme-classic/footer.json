@@ -39,6 +39,14 @@
     "message": "블로그",
     "description": "The label of footer link with label=Blog linking to /blog"
   },
+  "link.item.label.Learn": {
+    "message": "배우기",
+    "description": "The label of footer link with label=Learn linking to /learn"
+  },
+  "link.item.label.Business": {
+    "message": "비즈니스",
+    "description": "The label of footer link with label=Business linking to /business"
+  },
   "link.item.label.Conditions d'utilisation": {
     "message": "이용약관",
     "description": "The label of footer link with label=Conditions d'utilisation linking to /terms"

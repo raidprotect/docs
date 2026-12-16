@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         '[Logi](/docs/features/logs) z jednego kanału są grupowane w jednej wiadomości.',
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: 'Progi dla Roli Tagu',
+      items: [
+        '[Rola Tagu](/docs/features/tag-role#tiers) ma **progi**: im dłużej członek zachowuje tag serwera, tym więcej ról otrzymuje.',
+        '1 próg w wersji darmowej oprócz roli tagu, 4 z **Premium** i staż ustawiany ręcznie dla każdego członka.',
+        'Czas na powrót zachowuje role po zdjęciu tagu: 1 minuta, a z **Premium** do 1 godziny.',
+        '[ScamLens](/docs/features/scam-images): jeden log na incydent oszustwa, aktualizowany przy każdej usuniętej wiadomości.',
+      ],
+    },
   },
 };
 

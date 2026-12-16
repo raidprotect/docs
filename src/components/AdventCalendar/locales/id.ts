@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         '[Log](/docs/features/logs) dari kanal yang sama dikelompokkan dalam satu pesan.',
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: 'Tingkatan untuk Peran Tag',
+      items: [
+        '[Peran Tag](/docs/features/tag-role#tiers) punya **tingkatan**: makin lama anggota memakai tag server, makin banyak peran yang dia terima.',
+        '1 tingkatan di versi gratis selain peran tag, 4 dengan **Premium**, dan masa bergabung yang bisa diatur manual untuk setiap anggota.',
+        'Masa tenggang menjaga peran saat tag dilepas: 1 menit, hingga 1 jam dengan **Premium**.',
+        '[ScamLens](/docs/features/scam-images): satu log per insiden penipuan, diperbarui setiap pesan dihapus.',
+      ],
+    },
   },
 };
 

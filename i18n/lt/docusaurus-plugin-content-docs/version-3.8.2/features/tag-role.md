@@ -63,6 +63,36 @@ Konfigūracijos ekranas įspėja, kai Tag rolė negali veikti:
 
 Po pataisymo paspauskite „**Atnaujinti**“, kad patikrintumėte iš naujo.
 
+## 🪜 Pakopos {#tiers}
+
+Pakopos atlygina nariams, kurie išlaiko serverio žymą: po Jūsų pasirinkto nešiojimo laiko jie gauna kitas roles.
+
+Norėdami jas nustatyti, įvykdykite `/tagrole` (arba atidarykite Tag rolę `/settings`), tada atidarykite eilutę „**Pakopos**“.
+
+- **Žymos rolė**: pirmoji pakopa, suteikiama, kai tik narys parodo žymą.
+- **Tolesnės pakopos**: pridėkite rolę parinkiklyje, tada pasirinkite jos nešiojimo laiką (`0`, `1h`, `7d`, `1mo`... iki 1 metų). Pašalinkite rolę iš parinkiklio, kad ištrintumėte jos pakopą.
+- **Kaupiamos arba keičiamos pakopos**: narys išlaiko kiekvieną pasiektą pakopą arba tik aukščiausią. Žymos rolė išlieka abiem atvejais.
+- **Atidėjimo laikas**: jei narys grąžina žymą iki šio laiko pabaigos, jis išlaiko savo roles ir stažą. Kitaip jis praranda visas pakopų roles ir pradeda iš naujo.
+- <span className="badge-premium">Premium</span> **Pakopų skelbimas**: žinutė Jūsų pasirinktame kanale, kurioje paminimas narys, kai jis pasiekia pakopą. Žinutę galima pritaikyti naudojant kintamuosius, pvz., `{user.mention}`, `{role.mention}` ar `{duration}`.
+
+| | Nemokama | Premium |
+|---|---|---|
+| Pakopos, be žymos rolės | 1 | 4 |
+| Atidėjimo laikas | Iki 1 minutės | Iki 1 valandos |
+| Pakopų skelbimas | ❌ | ✅ |
+
+Pakopos, viršijančios nemokamą ribą, išsaugomos, jei serveris praranda Premium, tačiau netaikomos, kol jis negrįš.
+
+### Nario stažas {#seniority}
+
+Stažas skaičiuojamas nuo akimirkos, kai RaidProtect pamato narį su žyma. Narys, išėjęs iš serverio, jį praranda.
+
+Mygtukas „**Nario stažas**“ nustato šį stažą rankiniu būdu: pasirinkite narį ir kiek laiko jis rodo žymą (`0` jį paleidžia iš naujo nuo dabar). Jis gauna pakopas, kurias šis stažas pasiekia, ir praranda kitas. Narys turi rodyti serverio žymą.
+
+:::info
+Jei RaidProtect nebegali valdyti žymos rolės (pašalintas leidimas „**Tvarkyti roles**“, rolė perkelta aukščiau už jo rolę arba ištrinta), Tag rolė išjungiama, o Jūsų žurnaluose nurodoma kodėl. Ištrinta pakopa lieka nariams, kurie ją jau turi: prireikus pašalinkite rolę per Discord.
+:::
+
 ## Dažniausiai užduodami klausimai {#faq}
 
 ### Kodėl narys su žyma dar neturi rolės?

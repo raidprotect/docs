@@ -50,5 +50,13 @@
   "link.item.label.Politique des cookies": {
     "message": "Sütikezelési szabályzat",
     "description": "The label of footer link with label=Politique des cookies linking to /cookies"
+  },
+  "link.item.label.Learn": {
+    "message": "Tudástár",
+    "description": "The label of footer link with label=Learn linking to /learn"
+  },
+  "link.item.label.Business": {
+    "message": "Vállalkozásoknak",
+    "description": "The label of footer link with label=Business linking to /business"
   }
 }

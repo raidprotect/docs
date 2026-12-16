@@ -6,6 +6,29 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Pogledajte detaljan popis promjena koje su unesene u RaidProtect.
 
+## 3.8.X Adventski kalendar prosinca 2026., 2. dio {#3-8-1}
+
+Nakon [Logging Updatea](#3-8-0) 12. dana adventski kalendar nastavlja s jednom novošću dnevno. Dani od 1. do 11. nalaze se u [1. dijelu](#3-7-0).
+
+- **14. dan (14. 12.), uloga za tag i ScamLens**:
+  - [Uloga za tag](./features/tag-role.md#tiers): **razine** na svim poslužiteljima. Član koji zadrži tag poslužitelja s vremenom dobiva dodatne uloge, svaku nakon trajanja koje sami odaberete (do 1 godine). 1 razina u besplatnoj verziji uz ulogu za tag i 4 uz **Premium**. Razine se postavljaju u retku „**Razine**“ naredbe `/tagrole`. Zbrajaju se ili zamjenjuju, po vašem izboru.
+  - <span className="badge-premium">Premium</span> [Obavijest o razinama](./features/tag-role.md#tiers): poruka spominje člana kad dosegne razinu.
+  - Odgodno razdoblje: kad član ukloni tag, zadržava svoje uloge 30 sekundi ili 1 minutu, a do 1 sat uz **Premium**. Ako tag vrati na vrijeme, ništa se ne mijenja.
+  - Novi gumb [„**Staž člana**“](./features/tag-role.md#seniority): navedite koliko dugo član nosi tag. Dobiva dosegnute razine i gubi one koje više ne doseže.
+  - Ako RaidProtect više ne može upravljati ulogom za tag (uklonjeno dopuštenje „**Upravljanje ulogama**“, uloga postavljena iznad njegove ili izbrisana), uloga za tag se isključuje, a vaši zapisnici navode razlog.
+  - [ScamLens](./features/scam-images.md): jedan zapisnik po incidentu prijevare, ažurira se sa svakom izbrisanom porukom, uz sankciju kad se primijeni.
+- **13. dan (13. 12.), ScamLens**:
+  - Slika koja nalikuje poznatoj prijevari, ali bez sigurnosti, briše se bez sankcije, a zapisnik prikazuje sliku.
+  - Kartica prijevare prepoznate više od 15 minuta nakon slanja navodi tko ju je objavio, gdje, s kojeg popisa, je li poruka izbrisana i zašto nije bilo automatske sankcije. Gumbi „**Sankcioniraj**“ i „**Zanemari**“ nalaze se iznad sankcije koja će se primijeniti.
+  - [Zapisnici](./features/logs.md): zapisnici istog kanala stižu grupirani u jednu poruku, a identični se gumbi prikazuju samo jednom.
+  - [Anti-spam](./features/anti-spam.mdx): prilagođeno trajanje sankcije može biti i do 1 minute, umjesto 5.
+  - „**Pošalji na captchu**“ postaje vrsta u [`/sanctions search`](./features/sanctions.mdx#search) i `/sanctions clear` te opcija u izborniku sankcija naredbe `/modview` kad je captcha aktivna.
+  - Ljestvice naredbi `/sanctions stats` i `/invites` prikazuju korisničko ime nakon spomena.
+  - Kartica dobrodošlice prikazuje imena na hindskom, tajlandskom i korejskom.
+  - Ispravak:
+    - [Trenutačna sankcija](./features/scam-images.md#sanction) ScamLensa ponovno se primjenjuje čim se prepozna slika prijevare.
+    - Softban, zapisnici izbacivanja antiraida, izbornici u nitima i skrivenim kanalima te odgođeno brisanje naredbe `/clear`.
+
 ## 3.8.0 Logging Update (12. 12. 2026.) {#3-8-0}
 
 Nakon javne bete na Premium poslužiteljima, Logging Update stiže na sve poslužitelje. Vaši trenutačni kanali zapisnika i dalje primaju svoje zapisnike dok ih ne zamijenite u [postavkama zapisnika](./features/logs.md#config). Pojedinosti su u [našem članku](/blog/3.8.0-logging-update).

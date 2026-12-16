@@ -6,6 +6,29 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Tässä on yksityiskohtainen luettelo RaidProtectiin tehdyistä muutoksista.
 
+## 3.8.X Joulukuun 2026 adventtikalenteri, osa 2 {#3-8-1}
+
+Päivän 12 [Logging Updaten](#3-8-0) jälkeen adventtikalenteri jatkuu yhdellä uutuudella päivässä. Päivät 1–11 ovat [osassa 1](#3-7-0).
+
+- **Päivä 14 (14.12.), Tagirooli ja ScamLens**:
+  - [Tagirooli](./features/tag-role.md#tiers): **portaat** kaikilla palvelimilla. Jäsen, joka pitää palvelimen tagia, saa ajan myötä lisää rooleja, kukin valitsemasi ajan kuluttua (enintään 1 vuosi). Ilmaisversiossa 1 porras tagiroolin lisäksi ja **Premiumilla** 4. Portaat määritetään komennon `/tagrole` rivillä ”**Portaat**”. Ne voivat kertyä tai korvata toisensa, valintasi mukaan.
+  - <span className="badge-premium">Premium</span> [Porrasilmoitus](./features/tag-role.md#tiers): viesti mainitsee jäsenen, kun hän saavuttaa portaan.
+  - Armoaika: kun jäsen poistaa tagin, hän pitää roolinsa 30 sekuntia tai 1 minuutin, ja **Premiumilla** jopa 1 tunnin. Jos hän ottaa tagin takaisin ajoissa, mikään ei muutu.
+  - Uusi painike [”**Jäsenen tagiaika**”](./features/tag-role.md#seniority): kerro, kuinka kauan jäsen on pitänyt tagia. Hän saa saavuttamansa portaat ja menettää ne, joita hän ei enää saavuta.
+  - Jos RaidProtect ei enää voi hallita Tagiroolia (”**Hallinnoi rooleja**” -oikeus poistettu, rooli sijoitettu sen yläpuolelle tai poistettu), Tagirooli poistetaan käytöstä ja lokit kertovat syyn.
+  - [ScamLens](./features/scam-images.md): vain yksi loki huijaustapausta kohti, päivitetään jokaisen poistetun viestin jälkeen, ja rangaistus näkyy siinä, kun se langetetaan.
+- **Päivä 13 (13.12.), ScamLens**:
+  - Tunnettua huijausta muistuttava, mutta epävarma kuva poistetaan ilman rangaistusta, ja loki näyttää kuvan.
+  - Yli 15 minuuttia lähettämisen jälkeen tunnistetun huijauksen kortti kertoo, kuka sen julkaisi, missä, miltä listalta, onko viesti poistettu ja miksi automaattista rangaistusta ei tullut. Painikkeet ”**Rankaise**” ja ”**Ohita**” ovat toteutettavan rangaistuksen yläpuolella.
+  - [Lokit](./features/logs.md): saman kanavan lokit saapuvat ryhmiteltyinä yhteen viestiin, ja samanlaiset painikkeet näytetään vain kerran.
+  - [Anti-spam](./features/anti-spam.mdx): mukautettu rangaistuksen kesto voi olla jopa 1 minuutti, aiemman 5 minuutin sijaan.
+  - ”**Lähetä captchaan**” on nyt tyyppi komennoissa [`/sanctions search`](./features/sanctions.mdx#search) ja `/sanctions clear` sekä valinta komennon `/modview` rangaistusvalikossa, kun captcha on käytössä.
+  - Komentojen `/sanctions stats` ja `/invites` sijoituslistat näyttävät käyttäjänimen maininnan jälkeen.
+  - Tervetulokortti näyttää nimet hindiksi, thaiksi ja koreaksi.
+  - Korjaus:
+    - ScamLensin [välitön rangaistus](./features/scam-images.md#sanction) toteutetaan taas heti, kun huijauskuva tunnistetaan.
+    - Softban, antiraidin erottamislokit, valikot ketjuissa ja piilotetuissa kanavissa sekä komennon `/clear` viivästetty poisto.
+
 ## 3.8.0 Logging Update (12.12.2026) {#3-8-0}
 
 Julkisen betan jälkeen Premium-palvelimilla Logging Update tulee kaikille palvelimille. Nykyiset lokikanavasi saavat lokeja edelleen, kunnes korvaat ne [lokien asetuksissa](./features/logs.md#config). Lisätietoja löydät [artikkelistamme](/blog/3.8.0-logging-update).

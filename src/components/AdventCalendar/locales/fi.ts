@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         'Saman kanavan [lokit](/docs/features/logs) ryhmitellään yhteen viestiin.',
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: 'Portaat Tagiroolille',
+      items: [
+        '[Tagiroolilla](/docs/features/tag-role#tiers) on **portaat**: mitä pidempään jäsen pitää palvelimen tagia, sitä useamman roolin hän saa.',
+        '1 porras ilmaisversiossa tagiroolin lisäksi, 4 **Premiumilla**, ja tagiajan voi asettaa käsin jokaiselle jäsenelle.',
+        'Armoaika säilyttää roolit, kun tagi poistetaan: 1 minuutti, **Premiumilla** jopa 1 tunti.',
+        '[ScamLens](/docs/features/scam-images): vain yksi loki huijaustapausta kohti, päivitetään jokaisen poistetun viestin jälkeen.',
+      ],
+    },
   },
 };
 

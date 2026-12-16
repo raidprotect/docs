@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         'To paties kanalo [žurnalai](/docs/features/logs) sujungiami į vieną žinutę.',
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: 'Tag rolės pakopos',
+      items: [
+        '[Tag rolė](/docs/features/tag-role#tiers) turi **pakopas**: kuo ilgiau narys išlaiko serverio žymą, tuo daugiau rolių gauna.',
+        '1 pakopa nemokamoje versijoje be žymos rolės, 4 su **Premium**, o kiekvieno nario stažą galima nustatyti rankiniu būdu.',
+        'Atidėjimo laikas išlaiko roles, kai žyma pašalinama: 1 minutė, su **Premium** iki 1 valandos.',
+        '[ScamLens](/docs/features/scam-images): vienas žurnalo įrašas per sukčiavimo incidentą, atnaujinamas po kiekvienos ištrintos žinutės.',
+      ],
+    },
   },
 };
 

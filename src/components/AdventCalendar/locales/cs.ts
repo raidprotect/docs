@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         '[Logy](/docs/features/logs) z jednoho kanálu se spojují do jediné zprávy.',
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: 'Úrovně pro Roli podle tagu',
+      items: [
+        '[Role podle tagu](/docs/features/tag-role#tiers) má **úrovně**: čím déle člen tag serveru drží, tím více rolí získá.',
+        '1 úroveň zdarma navíc k roli tagu, 4 s **Premium** a ručně nastavitelná délka nošení pro každého člena.',
+        'Odkladná lhůta zachová role, když je tag odebrán: 1 minuta, s **Premium** až 1 hodina.',
+        '[ScamLens](/docs/features/scam-images): jediný log na incident s podvodem, aktualizovaný při každé smazané zprávě.',
+      ],
+    },
   },
 };
 

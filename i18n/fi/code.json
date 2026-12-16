@@ -4347,7 +4347,7 @@
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "Yksi dokumentti|{count} dokumenttia|{count} dokumenttia",
+    "message": "Yksi dokumentti|{count} dokumenttia",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
@@ -4462,7 +4462,7 @@
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "{readingTime} minuutin lukuaika|{readingTime} minuutin lukuaika|{readingTime} minuutin lukuaika",
+    "message": "{readingTime} minuutin lukuaika|{readingTime} minuutin lukuaika",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
@@ -4705,7 +4705,7 @@
     "message": "Kirjaudu sisään GitHubilla"
   },
   "theme.blog.post.plurals": {
-    "message": "{count} kirjoitus|{count} kirjoitusta|{count} kirjoitusta",
+    "message": "{count} kirjoitus|{count} kirjoitusta",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
@@ -4745,7 +4745,7 @@
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "{count} kohde|{count} kohdetta|{count} kohdetta",
+    "message": "{count} kohde|{count} kohdetta",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {

@@ -217,7 +217,6 @@ Przed łamigłówką Activity może wyświetlić krok, który informuje członka
 |---|---|
 | „**Członkowie z EOG**”, domyślnie | Członkom z Europejskiego Obszaru Gospodarczego oraz tym, których kraj jest nieznany, traktowanym jak członkowie z EOG. |
 | „**Wszyscy**” | Wszystkim członkom, niezależnie od kraju. |
-| „**Wyłączona**” | Nikomu. |
 
 Członek, który odmawia, spotyka się z Twoją akcją po porażce, jak po wyczerpaniu prób.
 

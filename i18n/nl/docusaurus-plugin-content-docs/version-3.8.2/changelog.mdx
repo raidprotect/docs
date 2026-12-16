@@ -6,6 +6,29 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Bekijk de gedetailleerde lijst met wijzigingen die in RaidProtect zijn doorgevoerd.
 
+## 3.8.X Adventskalender december 2026, deel 2 {#3-8-1}
+
+Na de [Logging Update](#3-8-0) van dag 12 gaat de Adventskalender door met elke dag iets nieuws. Dag 1 tot en met 11 staan in [deel 1](#3-7-0).
+
+- **Dag 14 (14-12), Tagrol en ScamLens**:
+  - [Tagrol](./features/tag-role.md#tiers): **niveaus** op alle servers. Een lid dat de servertag blijft dragen, krijgt na verloop van tijd andere rollen, elk na de duur die je kiest (tot 1 jaar). 1 niveau in de gratis versie naast de tagrol, en 4 met **Premium**. De niveaus stel je in via de regel “**Niveaus**” van `/tagrole`. Ze worden opgeteld of vervangen elkaar, naar keuze.
+  - <span className="badge-premium">Premium</span> [Niveaumelding](./features/tag-role.md#tiers): een bericht vermeldt het lid wanneer het een niveau bereikt.
+  - Uitstel: wanneer een lid de tag weghaalt, behoudt het zijn rollen nog 30 seconden of 1 minuut, en tot 1 uur met **Premium**. Zet het lid de tag op tijd terug, dan verandert er niets.
+  - Nieuwe knop [“**Anciënniteit van een lid**”](./features/tag-role.md#seniority): geef aan hoe lang een lid de tag al draagt. Het krijgt de bereikte niveaus en verliest de niveaus die het niet meer haalt.
+  - Als RaidProtect de Tagrol niet meer kan beheren (machtiging “**Rollen beheren**” ingetrokken, rol boven die van de bot geplaatst of verwijderd), wordt de Tagrol uitgeschakeld en leggen je logs uit waarom.
+  - [ScamLens](./features/scam-images.md): één log per oplichtingsincident, bijgewerkt bij elk verwijderd bericht, met de sanctie zodra die valt.
+- **Dag 13 (13-12), ScamLens**:
+  - Een afbeelding die lijkt op een bekende oplichting, zonder zekerheid, wordt zonder sanctie verwijderd, en de log toont de afbeelding.
+  - De kaart van een oplichting die meer dan 15 minuten na het verzenden wordt herkend, vermeldt wie hem heeft geplaatst, waar, uit welke lijst, of het bericht is verwijderd en waarom er geen automatische sanctie is toegepast. De knoppen “**Sanctioneren**” en “**Negeren**” staan boven de sanctie die wordt toegepast.
+  - [Logs](./features/logs.md): de logs van hetzelfde kanaal komen gebundeld in één bericht, en identieke knoppen worden maar één keer getoond.
+  - [Antispam](./features/anti-spam.mdx): een aangepaste sanctieduur kan tot 1 minuut, in plaats van 5.
+  - “**Naar de captcha sturen**” wordt een type van [`/sanctions search`](./features/sanctions.mdx#search) en van `/sanctions clear`, en een optie in het sanctiemenu van `/modview` wanneer de captcha actief is.
+  - De ranglijsten van `/sanctions stats` en `/invites` tonen de gebruikersnaam na de vermelding.
+  - De welkomstkaart toont namen in het Hindi, Thai en Koreaans.
+  - Opgelost:
+    - De [directe sanctie](./features/scam-images.md#sanction) van ScamLens wordt weer toegepast zodra een oplichtingsafbeelding wordt herkend.
+    - Softban, kicklogs van de antiraid, menu's in threads en verborgen kanalen, en het uitgestelde verwijderen van `/clear`.
+
 ## 3.8.0 Logging Update (12-12-2026) {#3-8-0}
 
 Na de openbare bèta op Premium-servers komt de Logging Update nu naar alle servers. Je huidige logkanalen blijven hun logs ontvangen zolang je ze niet vervangt in de [loginstellingen](./features/logs.md#config). De details staan in [ons artikel](/blog/3.8.0-logging-update).

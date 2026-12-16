@@ -6,6 +6,29 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Szczegółowa lista zmian wprowadzonych w RaidProtect.
 
+## 3.8.X Kalendarz adwentowy grudnia 2026, część 2 {#3-8-1}
+
+Po [Logging Update](#3-8-0) z dnia 12 kalendarz adwentowy trwa dalej, z jedną nowością dziennie. Dni od 1 do 11 znajdziesz w [części 1](#3-7-0).
+
+- **Dzień 14 (14.12), Rola Tagu i ScamLens**:
+  - [Rola Tagu](./features/tag-role.md#tiers): **progi** na wszystkich serwerach. Członek, który zachowuje tag serwera, z czasem otrzymuje kolejne role, każdą po wybranym przez Ciebie czasie (do 1 roku). 1 próg w wersji darmowej oprócz roli tagu i 4 z **Premium**. Progi ustawiasz w wierszu „**Progi**” komendy `/tagrole`. Kumulują się albo zastępują, do wyboru.
+  - <span className="badge-premium">Premium</span> [Ogłoszenie progów](./features/tag-role.md#tiers): wiadomość oznacza członka, gdy osiągnie próg.
+  - Czas na powrót: gdy członek zdejmie tag, zachowuje role przez 30 sekund lub 1 minutę, a z **Premium** do 1 godziny. Jeśli założy tag z powrotem na czas, nic się nie zmienia.
+  - Nowy przycisk [„**Staż członka**”](./features/tag-role.md#seniority): wskaż, od jak dawna członek nosi tag. Otrzymuje osiągnięte progi i traci te, których już nie osiąga.
+  - Jeśli RaidProtect nie może już zarządzać Rolą Tagu (odebrane uprawnienie „**Zarządzaj rolami**”, rola umieszczona wyżej niż jego rola albo usunięta), Rola Tagu zostaje wyłączona, a Twoje logi podają powód.
+  - [ScamLens](./features/scam-images.md): jeden log na incydent oszustwa, aktualizowany przy każdej usuniętej wiadomości, z karą, gdy zostanie nałożona.
+- **Dzień 13 (13.12), ScamLens**:
+  - Obraz podobny do znanego oszustwa, bez pewności, jest usuwany bez kary, a log pokazuje ten obraz.
+  - Karta oszustwa rozpoznanego ponad 15 minut po wysłaniu mówi, kto je opublikował, gdzie, z której listy, czy wiadomość została usunięta i dlaczego nie było automatycznej kary. Przyciski „**Ukarz**” i „**Ignoruj**” znajdują się nad karą, która zostanie zastosowana.
+  - [Logi](./features/logs.md): logi z jednego kanału trafiają zgrupowane w jednej wiadomości, a identyczne przyciski wyświetlają się tylko raz.
+  - [Antyspam](./features/anti-spam.mdx): niestandardowy czas kary może wynosić nawet 1 minutę zamiast 5.
+  - „**Wyślij do captchy**” staje się typem [`/sanctions search`](./features/sanctions.mdx#search) i `/sanctions clear` oraz opcją menu kary w `/modview`, gdy captcha jest aktywna.
+  - Rankingi `/sanctions stats` i `/invites` pokazują nazwę użytkownika po wzmiance.
+  - Karta powitalna wyświetla nazwy w języku hindi, tajskim i koreańskim.
+  - Poprawki:
+    - [Natychmiastowa kara](./features/scam-images.md#sanction) ScamLens znów jest stosowana, gdy tylko rozpoznany zostanie obraz z oszustwem.
+    - Softban, logi wyrzuceń antyrajdu, menu w wątkach i ukrytych kanałach oraz opóźnione usuwanie w `/clear`.
+
 ## 3.8.0 Logging Update (12.12.2026) {#3-8-0}
 
 Po publicznej becie na serwerach Premium Logging Update trafia na wszystkie serwery. Twoje obecne kanały logów nadal będą otrzymywać logi, dopóki nie zastąpisz ich w [ustawieniach logów](./features/logs.md#config). Szczegóły znajdziesz w [naszym artykule](/blog/3.8.0-logging-update).

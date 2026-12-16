@@ -6,6 +6,29 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descoperă lista detaliată a modificărilor aduse în RaidProtect.
 
+## 3.8.X Calendarul Adventului din decembrie 2026, partea 2 {#3-8-1}
+
+După [Logging Update](#3-8-0) din ziua 12, calendarul Adventului continuă cu o noutate pe zi. Zilele 1–11 sunt în [partea 1](#3-7-0).
+
+- **Ziua 14 (14.12), Rol de Tag și ScamLens**:
+  - [Rol de Tag](./features/tag-role.md#tiers): **trepte** pe toate serverele. Un membru care păstrează eticheta serverului primește alte roluri în timp, fiecare după durata aleasă de tine (până la 1 an). 1 treaptă în versiunea gratuită, pe lângă rolul etichetei, și 4 cu **Premium**. Treptele se configurează din rândul „**Trepte**” al comenzii `/tagrole`. Se cumulează sau se înlocuiesc, la alegere.
+  - <span className="badge-premium">Premium</span> [Anunțul treptelor](./features/tag-role.md#tiers): un mesaj menționează membrul când trece de o treaptă.
+  - Termen de grație: când un membru își retrage eticheta, își păstrează rolurile 30 de secunde sau 1 minut, și până la 1 oră cu **Premium**. Dacă pune eticheta la loc la timp, nu se schimbă nimic.
+  - Buton nou [„**Vechimea unui membru**”](./features/tag-role.md#seniority): indică de cât timp poartă un membru eticheta. Primește treptele atinse și le pierde pe cele pe care nu le mai atinge.
+  - Dacă RaidProtect nu mai poate gestiona Rolul de Tag (permisiunea „**Gestionează rolurile**” retrasă, rol plasat deasupra rolului său sau șters), Rolul de Tag este dezactivat, iar logurile tale spun de ce.
+  - [ScamLens](./features/scam-images.md): un singur log per incident de înșelătorie, actualizat la fiecare mesaj șters, cu sancțiunea când se aplică.
+- **Ziua 13 (13.12), ScamLens**:
+  - O imagine care seamănă cu o înșelătorie cunoscută, fără certitudine, este ștearsă fără sancțiune, iar logul arată imaginea.
+  - Cardul unei înșelătorii recunoscute la mai mult de 15 minute după trimitere spune cine a postat-o, unde, din ce listă, dacă mesajul a fost șters și de ce nu a existat sancțiune automată. Butoanele „**Sancționează**” și „**Ignoră**” sunt deasupra sancțiunii care va fi aplicată.
+  - [Loguri](./features/logs.md): logurile aceluiași canal sosesc grupate într-un singur mesaj, iar butoanele identice apar o singură dată.
+  - [Anti-spam](./features/anti-spam.mdx): o durată de sancțiune personalizată coboară până la 1 minut, în loc de 5.
+  - „**Trimite la captcha**” devine un tip de [`/sanctions search`](./features/sanctions.mdx#search) și de `/sanctions clear`, și o opțiune a meniului de sancțiuni din `/modview` când captcha este activ.
+  - Clasamentele din `/sanctions stats` și `/invites` afișează numele de utilizator după mențiune.
+  - Cardul de bun venit afișează numele în hindi, thailandeză și coreeană.
+  - Remediere:
+    - [Sancțiunea imediată](./features/scam-images.md#sanction) ScamLens se aplică din nou de îndată ce o imagine de înșelătorie este recunoscută.
+    - Softban, logurile de excludere ale antiraidului, meniurile din fire și canalele ascunse, și ștergerea amânată din `/clear`.
+
 ## 3.8.0 Logging Update (12.12.2026) {#3-8-0}
 
 După beta publică pe serverele Premium, Logging Update ajunge pe toate serverele. Canalele tale de loguri actuale continuă să primească logurile cât timp nu le înlocuiești în [setările logurilor](./features/logs.md#config). Detaliile sunt în [articolul nostru](/blog/3.8.0-logging-update).

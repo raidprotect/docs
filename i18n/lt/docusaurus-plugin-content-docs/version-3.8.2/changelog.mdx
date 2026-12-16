@@ -6,6 +6,29 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Čia rasite išsamų RaidProtect pakeitimų sąrašą.
 
+## 3.8.X Advento kalendorius, 2026 m. gruodis, 2 dalis {#3-8-1}
+
+Po 12 dienos [Logging Update](#3-8-0) Advento kalendorius tęsiasi su viena naujove per dieną. 1–11 dienos pateiktos [1 dalyje](#3-7-0).
+
+- **14 diena (gruodžio 14 d.), Tag rolė ir ScamLens**:
+  - [Tag rolė](./features/tag-role.md#tiers): **pakopos** visuose serveriuose. Narys, kuris išlaiko serverio žymą, laikui bėgant gauna kitas roles, kiekvieną po Jūsų pasirinkto laiko (iki 1 metų). Nemokamoje versijoje 1 pakopa be žymos rolės, su **Premium** 4. Pakopos nustatomos `/tagrole` eilutėje „**Pakopos**“. Jos gali kauptis arba viena keisti kitą, kaip pasirinksite.
+  - <span className="badge-premium">Premium</span> [Pakopų skelbimas](./features/tag-role.md#tiers): žinutė pamini narį, kai jis pasiekia pakopą.
+  - Atidėjimo laikas: kai narys pašalina žymą, jis savo roles išlaiko 30 sekundžių arba 1 minutę, o su **Premium** iki 1 valandos. Jei žymą jis grąžina laiku, niekas nesikeičia.
+  - Naujas mygtukas [„**Nario stažas**“](./features/tag-role.md#seniority): nurodykite, kiek laiko narys nešioja žymą. Jis gauna pasiektas pakopas ir praranda tas, kurių nebepasiekia.
+  - Jei RaidProtect nebegali valdyti Tag rolės (pašalintas leidimas „**Tvarkyti roles**“, rolė perkelta aukščiau už jo rolę arba ištrinta), Tag rolė išjungiama, o Jūsų žurnaluose nurodoma kodėl.
+  - [ScamLens](./features/scam-images.md): vienas žurnalo įrašas per sukčiavimo incidentą, atnaujinamas po kiekvienos ištrintos žinutės, su sankcija, kai ji pritaikoma.
+- **13 diena (gruodžio 13 d.), ScamLens**:
+  - Paveikslėlis, panašus į žinomą sukčiavimą, bet be tikrumo, ištrinamas be sankcijos, o žurnale rodomas paveikslėlis.
+  - Sukčiavimo kortelėje, atpažintame praėjus daugiau nei 15 minučių nuo išsiuntimo, nurodoma, kas jį paskelbė, kur, iš kokio sąrašo, ar žinutė ištrinta ir kodėl automatinės sankcijos nebuvo. Mygtukai „**Skirti sankciją**“ ir „**Praleisti**“ yra virš sankcijos, kuri bus pritaikyta.
+  - [Žurnalai](./features/logs.md): to paties kanalo žurnalai sujungiami į vieną žinutę, o vienodi mygtukai rodomi tik vieną kartą.
+  - [Antispamas](./features/anti-spam.mdx): pasirinktinė sankcijos trukmė gali būti net 1 minutė, o ne 5.
+  - „**Siųsti į captcha**“ tampa [`/sanctions search`](./features/sanctions.mdx#search) ir `/sanctions clear` tipu bei `/modview` sankcijų meniu parinktimi, kai captcha aktyvi.
+  - `/sanctions stats` ir `/invites` reitinguose po paminėjimo rodomas vartotojo vardas.
+  - Sveikinimo kortelėje rodomi vardai hindi, tajų ir korėjiečių kalbomis.
+  - Pataisymai:
+    - Tiesioginė [ScamLens sankcija](./features/scam-images.md#sanction) vėl pritaikoma, vos atpažinus sukčiavimo paveikslėlį.
+    - Softban, antireido pašalinimo žurnalai, meniu gijose ir paslėptuose kanaluose bei atidėtas `/clear` ištrynimas.
+
 ## 3.8.0 Logging Update (2026-12-12) {#3-8-0}
 
 Po viešosios beta versijos Premium serveriuose Logging Update pasiekia visus serverius. Dabartiniai Jūsų žurnalų kanalai ir toliau gaus savo žurnalus, kol jų nepakeisite [žurnalų nustatymuose](./features/logs.md#config). Išsamiau skaitykite [mūsų straipsnyje](/blog/3.8.0-logging-update).

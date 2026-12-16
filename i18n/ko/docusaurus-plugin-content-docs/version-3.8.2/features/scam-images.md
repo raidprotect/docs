@@ -99,7 +99,7 @@ ScamLens가 막은 사기는 모두 다음과 같이 처리돼요.
 
 ### 월간 보고서 {#recaps}
 
-저희는 매달 ScamLens 활동을 공개 보고서로 정리한 **[위협 날씨](/blog/tags/threats)**를 발행해요. [2026년 2월 14일 출시](/blog/scamlens-early-activation) 이후 RaidProtect가 보호하는 모든 서버의 누적 수치예요.
+저희는 매달 ScamLens 활동을 공개 보고서로 정리한 <strong>[위협 날씨](/blog/tags/threats)</strong>를 발행해요. [2026년 2월 14일 출시](/blog/scamlens-early-activation) 이후 RaidProtect가 보호하는 모든 서버의 누적 수치예요.
 
 | 보고서 | 삭제된 사기 이미지 | 확인된 탈취 계정 |
 |---|---|---|

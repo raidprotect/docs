@@ -4347,7 +4347,7 @@
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "Eén pagina met tag|{count} pagina's met tag|{count} pagina's met tag",
+    "message": "Eén pagina met tag|{count} pagina's met tag",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
@@ -4462,7 +4462,7 @@
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
-    "message": "{readingTime} minuut leestijd|{readingTime} minuten leestijd|{readingTime} minuten leestijd",
+    "message": "{readingTime} minuut leestijd|{readingTime} minuten leestijd",
     "description": "Pluralized label for \"{readingTime} min read\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
@@ -4705,7 +4705,7 @@
     "message": "Inloggen met GitHub"
   },
   "theme.blog.post.plurals": {
-    "message": "{count} bericht|{count} berichten|{count} berichten",
+    "message": "{count} bericht|{count} berichten",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
@@ -4745,7 +4745,7 @@
     "description": "The draft content banner message"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "{count} item|{count} items|{count} items",
+    "message": "{count} item|{count} items",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {

@@ -63,6 +63,36 @@ Oppsettskjermen varsler deg når Servermerke-rollen ikke kan fungere:
 
 Når du har rettet det, klikk på «**Oppdater**» for å sjekke på nytt.
 
+## 🪜 Trinn {#tiers}
+
+Trinnene belønner medlemmer som beholder serverens merke: etter en bæretid du velger, får de flere roller.
+
+For å stille dem inn, kjør `/tagrole` (eller åpne Servermerke-rollen i `/settings`) og åpne linjen «**Trinn**».
+
+- **Merkerolle**: det første trinnet, gitt så snart medlemmet viser merket.
+- **Neste trinn**: legg til en rolle i velgeren, og velg deretter bæretiden (`0`, `1h`, `7d`, `1mo` …, opptil 1 år). Fjern en rolle fra velgeren for å slette trinnet.
+- **Trinn som legges oppå hverandre eller erstatter hverandre**: medlemmet beholder hvert trinn det har nådd, eller bare det høyeste. Merkerollen beholdes i begge tilfeller.
+- **Utsettelse**: hvis medlemmet setter merket på igjen før denne fristen er over, beholder det rollene og ansienniteten sin. Ellers mister det alle trinnrollene og begynner på nytt.
+- <span className="badge-premium">Premium</span> **Kunngjøring av trinn**: en melding i kanalen du velger, som nevner medlemmet når det passerer et trinn. Meldingen kan tilpasses med variabler som `{user.mention}`, `{role.mention}` eller `{duration}`.
+
+| | Gratis | Premium |
+|---|---|---|
+| Trinn, i tillegg til merkerollen | 1 | 4 |
+| Utsettelse | Opptil 1 minutt | Opptil 1 time |
+| Kunngjøring av trinn | ❌ | ✅ |
+
+Trinn utover gratisgrensen beholdes hvis serveren mister Premium, men de gjelder ikke lenger før Premium er tilbake.
+
+### Medlemmets ansiennitet {#seniority}
+
+Ansienniteten regnes fra øyeblikket RaidProtect ser medlemmet med merket. Et medlem som forlater serveren, mister den.
+
+Knappen «**Medlemmets ansiennitet**» stiller inn ansienniteten for hånd: velg medlemmet og hvor lenge det har vist merket (`0` får det til å begynne på nytt fra nå). Medlemmet får trinnene denne ansienniteten gir, og mister de andre. Medlemmet må vise serverens merke.
+
+:::info
+Hvis RaidProtect ikke lenger kan styre merkerollen (tillatelsen «**Administrer roller**» fjernet, rollen plassert over RaidProtects eller slettet), slås Servermerke-rollen av og loggene dine sier hvorfor. Et slettet trinn blir værende hos medlemmene som allerede har det: fjern rollen fra Discord om nødvendig.
+:::
+
 ## Ofte stilte spørsmål {#faq}
 
 ### Hvorfor har ikke et medlem med merket rollen ennå?

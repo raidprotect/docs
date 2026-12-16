@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         '[Loggarna](/docs/features/logs) för samma kanal samlas i ett enda meddelande.',
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: 'Nivåer för Taggrollen',
+      items: [
+        '[Taggrollen](/docs/features/tag-role#tiers) har **nivåer**: ju längre en medlem behåller serverns tagg, desto fler roller får hen.',
+        '1 nivå i gratisversionen utöver taggens roll, 4 med **Premium**, och en tid med taggen som kan ställas in för hand för varje medlem.',
+        'En respit låter rollerna ligga kvar när taggen tas bort: 1 minut, upp till 1 timme med **Premium**.',
+        '[ScamLens](/docs/features/scam-images): en enda logg per bedrägeriincident, uppdaterad för varje raderat meddelande.',
+      ],
+    },
   },
 };
 

@@ -63,6 +63,36 @@ Konfigurationsskärmen varnar dig när Taggrollen inte kan fungera:
 
 När du har rättat till det klickar du på ”**Uppdatera**” för att kontrollera igen.
 
+## 🪜 Nivåer {#tiers}
+
+Nivåerna belönar medlemmar som behåller serverns tagg: efter en tid med taggen, som du väljer, får de fler roller.
+
+Ställ in dem med `/tagrole` (eller öppna Taggrollen i `/settings`) och öppna sedan raden ”**Nivåer**”.
+
+- **Taggens roll**: den första nivån, som ges så fort medlemmen visar taggen.
+- **Följande nivåer**: lägg till en roll i väljaren och välj sedan hur länge taggen ska ha burits (`0`, `1h`, `7d`, `1mo` …, upp till 1 år). Ta bort en roll från väljaren för att ta bort dess nivå.
+- **Nivåer som läggs på varandra eller ersätter varandra**: medlemmen behåller varje nådd nivå, eller bara den högsta. Taggens roll behålls i båda fallen.
+- **Respit**: om medlemmen sätter tillbaka taggen innan tiden gått ut behåller hen sina roller och sin tid med taggen. Annars förlorar hen alla nivåroller och börjar om från noll.
+- <span className="badge-premium">Premium</span> **Meddelande om nivåer**: ett meddelande i en kanal du väljer, som nämner medlemmen när hen når en nivå. Meddelandet kan anpassas med variabler som `{user.mention}`, `{role.mention}` eller `{duration}`.
+
+| | Gratis | Premium |
+|---|---|---|
+| Nivåer, utöver taggens roll | 1 | 4 |
+| Respit | Upp till 1 minut | Upp till 1 timme |
+| Meddelande om nivåer | ❌ | ✅ |
+
+Nivåer utöver gratisgränsen behålls om servern förlorar Premium, men de tillämpas inte längre förrän Premium är tillbaka.
+
+### Medlemmens tid med taggen {#seniority}
+
+Tiden räknas från det ögonblick då RaidProtect ser medlemmen med taggen. En medlem som lämnar servern förlorar den.
+
+Knappen ”**Medlemmens tid med taggen**” ställer in den tiden för hand: välj medlem och hur länge hen har visat taggen (`0` gör att hen börjar om från nu). Hen får de nivåer som den tiden når och förlorar de andra. Medlemmen måste visa serverns tagg.
+
+:::info
+Om RaidProtect inte längre kan hantera taggens roll (behörigheten ”**Hantera roller**” borttagen, rollen placerad över RaidProtects eller raderad) inaktiveras Taggrollen och dina loggar anger varför. En borttagen nivå ligger kvar på de medlemmar som redan har den: ta bort rollen från Discord vid behov.
+:::
+
 ## Vanliga frågor {#faq}
 
 ### Varför har en medlem med taggen inte rollen än?

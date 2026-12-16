@@ -6,6 +6,29 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Lihat daftar lengkap perubahan yang telah dilakukan pada RaidProtect.
 
+## 3.8.X Kalender Adven Desember 2026, bagian 2 {#3-8-1}
+
+Setelah [Logging Update](#3-8-0) di hari ke-12, kalender Adven berlanjut dengan satu hal baru setiap hari. Hari ke-1 sampai ke-11 ada di [bagian 1](#3-7-0).
+
+- **Hari ke-14 (14/12), Peran Tag dan ScamLens**:
+  - [Peran Tag](./features/tag-role.md#tiers): **tingkatan** di semua server. Anggota yang terus memakai tag server menerima peran lain seiring waktu, masing-masing setelah durasi pilihanmu (hingga 1 tahun). 1 tingkatan di versi gratis selain peran tag, dan 4 dengan **Premium**. Tingkatan diatur dari baris “**Tingkatan**” pada `/tagrole`. Tingkatan bisa ditumpuk atau saling menggantikan, sesuai pilihanmu.
+  - <span className="badge-premium">Premium</span> [Pengumuman tingkatan](./features/tag-role.md#tiers): sebuah pesan menyebut anggota saat dia naik tingkatan.
+  - Masa tenggang: saat anggota melepas tag, dia tetap memegang perannya selama 30 detik atau 1 menit, dan hingga 1 jam dengan **Premium**. Jika dia memasang tag lagi tepat waktu, tidak ada yang berubah.
+  - Tombol baru [“**Masa bergabung anggota**”](./features/tag-role.md#seniority): tentukan sudah berapa lama seorang anggota memakai tag. Dia menerima tingkatan yang tercapai dan kehilangan yang tidak lagi tercapai.
+  - Jika RaidProtect tidak bisa lagi mengelola Peran Tag (izin “**Kelola Peran**” dicabut, peran ditempatkan di atas perannya atau dihapus), Peran Tag dinonaktifkan dan lognya menjelaskan alasannya.
+  - [ScamLens](./features/scam-images.md): satu log per insiden penipuan, diperbarui setiap pesan dihapus, lengkap dengan sanksi saat dijatuhkan.
+- **Hari ke-13 (13/12), ScamLens**:
+  - Gambar yang mirip penipuan yang dikenal, tanpa kepastian, dihapus tanpa sanksi, dan log menampilkan gambarnya.
+  - Kartu penipuan yang dikenali lebih dari 15 menit setelah dikirim menyebutkan siapa yang memostingnya, di mana, dari daftar mana, apakah pesan sudah dihapus, dan mengapa tidak ada sanksi otomatis. Tombol “**Beri sanksi**” dan “**Abaikan**” berada di atas sanksi yang akan diterapkan.
+  - [Log](./features/logs.md): log dari kanal yang sama dikelompokkan dalam satu pesan, dan tombol yang sama hanya ditampilkan sekali.
+  - [Anti-spam](./features/anti-spam.mdx): durasi sanksi kustom bisa turun hingga 1 menit, bukan 5.
+  - “**Kirim ke captcha**” menjadi jenis di [`/sanctions search`](./features/sanctions.mdx#search) dan `/sanctions clear`, serta opsi di menu sanksi `/modview` saat captcha aktif.
+  - Peringkat `/sanctions stats` dan `/invites` menampilkan nama pengguna setelah mention.
+  - Kartu sambutan menampilkan nama dalam huruf Hindi, Thai, dan Korea.
+  - Perbaikan:
+    - [Sanksi langsung](./features/scam-images.md#sanction) ScamLens kembali diterapkan begitu gambar penipuan dikenali.
+    - Softban, log kick antiraid, menu di utas dan kanal tersembunyi, serta penghapusan tertunda pada `/clear`.
+
 ## 3.8.0 Logging Update (12/12/2026) {#3-8-0}
 
 Setelah beta publik di server Premium, Logging Update hadir untuk semua server. Kanal log yang kamu pakai sekarang tetap menerima lognya selama belum kamu ganti di [pengaturan log](./features/logs.md#config). Detailnya ada di [artikel kami](/blog/3.8.0-logging-update).

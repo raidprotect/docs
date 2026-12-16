@@ -63,6 +63,36 @@ Obrazovka nastavení vás upozorní, když Role podle tagu nemůže fungovat:
 
 Po nápravě klikněte na „**Obnovit**“ a znovu zkontrolujte.
 
+## 🪜 Úrovně {#tiers}
+
+Úrovně odměňují členy, kteří si tag serveru ponechají: po době nošení, kterou zvolíte, získají další role.
+
+Nastavíte je příkazem `/tagrole` (nebo otevřením Role podle tagu v `/settings`) a poté řádkem „**Úrovně**“.
+
+- **Role tagu**: první úroveň, udělená hned, jakmile člen tag zobrazuje.
+- **Další úrovně**: přidejte roli ve výběru a zvolte dobu nošení (`0`, `1h`, `7d`, `1mo`… až 1 rok). Odebráním role z výběru její úroveň zrušíte.
+- **Kumulované nebo nahrazované úrovně**: člen si ponechá každou dosaženou úroveň, nebo jen nejvyšší. Role tagu zůstává v obou případech.
+- **Odkladná lhůta**: pokud člen tag vrátí před jejím koncem, ponechá si role i délku nošení. Jinak ztratí všechny role úrovní a začíná od nuly.
+- <span className="badge-premium">Premium</span> **Oznámení úrovní**: zpráva v kanálu podle vašeho výběru, která zmíní člena, když dosáhne nové úrovně. Zprávu upravíte proměnnými jako `{user.mention}`, `{role.mention}` nebo `{duration}`.
+
+| | Zdarma | Premium |
+|---|---|---|
+| Úrovně navíc k roli tagu | 1 | 4 |
+| Odkladná lhůta | Až 1 minuta | Až 1 hodina |
+| Oznámení úrovní | ❌ | ✅ |
+
+Úrovně nad limitem verze zdarma se zachovají, když server o Premium přijde, ale neuplatňují se až do jeho návratu.
+
+### Délka nošení tagu {#seniority}
+
+Délka nošení se počítá od chvíle, kdy RaidProtect vidí člena s tagem. Člen, který server opustí, ji ztrácí.
+
+Tlačítko „**Délka nošení tagu**“ nastaví tuto délku ručně: vyberte člena a od kdy tag zobrazuje (`0` ho nechá začít znovu od teď). Získá úrovně, kterých tato délka dosahuje, a ztratí ostatní. Člen musí zobrazovat tag serveru.
+
+:::info
+Pokud RaidProtect už nemůže roli tagu spravovat (odebráno oprávnění „**Spravovat role**“, role umístěná nad jeho rolí nebo smazaná), Role podle tagu se vypne a vaše logy uvedou proč. Smazaná úroveň zůstává členům, kteří ji už mají: v případě potřeby roli odeberte v Discordu.
+:::
+
 ## Časté otázky {#faq}
 
 ### Proč člen s tagem ještě nemá roli?

@@ -217,7 +217,6 @@ Před hádankou může Activity zobrazit krok, který člena informuje o zjiš�
 |---|---|
 | „**Členové z EHP**“, výchozí | Členům z Evropského hospodářského prostoru a těm, jejichž země je neznámá, kteří se považují za členy z EHP. |
 | „**Všichni**“ | Všem členům, bez ohledu na zemi. |
-| „**Vypnuto**“ | Nikomu. |
 
 Člena, který odmítne, postihne vaše akce při neúspěchu, stejně jako po vyčerpání pokusů.
 

@@ -8,7 +8,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <HoneypotMockup />
 
-RaidProtect의 **허니팟**(함정 채널)은 스팸 방지 기능이에요. **[아무도 글을 쓰면 안 되는](/ko/learn/honeypot-warming)** 채널을 하나 만들어요. 진짜 멤버는 이 채널을 피해야 한다는 걸 알기 때문에, 여기에 글을 올리는 건 **[탈취된 계정](/ko/learn/token-grabber)**이나 스팸 봇뿐이에요. RaidProtect가 이런 계정을 자동으로 제재해요.
+RaidProtect의 **허니팟**(함정 채널)은 스팸 방지 기능이에요. **[아무도 글을 쓰면 안 되는](/ko/learn/honeypot-warming)** 채널을 하나 만들어요. 진짜 멤버는 이 채널을 피해야 한다는 걸 알기 때문에, 여기에 글을 올리는 건 <strong>[탈취된 계정](/ko/learn/token-grabber)</strong>이나 스팸 봇뿐이에요. RaidProtect가 이런 계정을 자동으로 제재해요.
 
 :::info
 **ScamLens는 이미 기본으로 켜져 있어요.** 사기 방지 기능 [ScamLens](./scam-images.md)는 설정 없이 서버에서 바로 작동해요. **사기 이미지**에 특화되어 있어서, 이미지를 아주 정확하게 감지해 삭제하고 탈취된 계정을 제재해요. 이미지를 이용한 사기라면 ScamLens만으로도 충분해요. 허니팟은 최고 수준의 보안을 원하거나 **그 밖의 스팸**(링크 스팸, 텍스트 레이드, 봇)까지 막고 싶을 때 특히 유용해요.
@@ -122,7 +122,7 @@ RaidProtect에는 `채널 관리하기`와 `멤버 차단하기` 권한이 필�
 
 ## 🤝 허니팟과 ScamLens는 함께 쓰면 더 좋아요 {#scamlens-combo}
 
-RaidProtect에는 이미 **[ScamLens](./scam-images.md)**가 들어 있어요. 이미지를 분석해서 알려진 사기(암호화폐, 가짜 경품 이벤트, 가짜 카지노 프로모션)에 해당하는 이미지를 삭제해요.
+RaidProtect에는 이미 <strong>[ScamLens](./scam-images.md)</strong>가 들어 있어요. 이미지를 분석해서 알려진 사기(암호화폐, 가짜 경품 이벤트, 가짜 카지노 프로모션)에 해당하는 이미지를 삭제해요.
 
 두 기능은 서로 손발을 맞춰 작동해요.
 - **ScamLens가 먼저 처리해요.** 허니팟에 올라온 이미지가 이미 알려진 것이라면, 메시지를 삭제하고 탈취된 계정을 제재하는 건 ScamLens예요. 허니팟의 제재는 중복해서 적용되지 않아요. ScamLens가 제재 없이 메시지만 삭제했다면, 허니팟이 [대기 시간](#grace) 없이 바로 제재해요.

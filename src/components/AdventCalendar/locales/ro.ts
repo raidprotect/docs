@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         '[Logurile](/docs/features/logs) aceluiași canal sunt grupate într-un singur mesaj.',
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: 'Trepte pentru Rolul de Tag',
+      items: [
+        '[Rolul de Tag](/docs/features/tag-role#tiers) are **trepte**: cu cât un membru păstrează mai mult eticheta serverului, cu atât primește mai multe roluri.',
+        '1 treaptă în versiunea gratuită, pe lângă rolul etichetei, 4 cu **Premium**, și o vechime ce se poate seta manual pentru fiecare membru.',
+        'Un termen de grație păstrează rolurile când eticheta este retrasă: 1 minut, până la 1 oră cu **Premium**.',
+        '[ScamLens](/docs/features/scam-images): un singur log per incident de înșelătorie, actualizat la fiecare mesaj șters.',
+      ],
+    },
   },
 };
 

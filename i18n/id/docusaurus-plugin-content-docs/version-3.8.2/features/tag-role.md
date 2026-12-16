@@ -63,6 +63,36 @@ Layar pengaturan memperingatkanmu saat Peran Tag tidak bisa berfungsi:
 
 Setelah diperbaiki, klik “**Segarkan**” untuk memeriksa ulang.
 
+## 🪜 Tingkatan {#tiers}
+
+Tingkatan memberi penghargaan kepada anggota yang terus memakai tag server: setelah waktu pemakaian pilihanmu, mereka menerima peran lain.
+
+Untuk mengaturnya, jalankan `/tagrole` (atau buka Peran Tag di `/settings`), lalu buka baris “**Tingkatan**”.
+
+- **Peran tag**: tingkatan pertama, diberikan begitu anggota menampilkan tag.
+- **Tingkatan berikutnya**: tambahkan peran di pemilih, lalu pilih waktu pemakaiannya (`0`, `1h`, `7d`, `1mo`…, hingga 1 tahun). Hapus peran dari pemilih untuk menghapus tingkatannya.
+- **Tingkatan ditumpuk atau digantikan**: anggota mempertahankan setiap tingkatan yang tercapai, atau hanya yang tertinggi. Peran tag tetap dipakai dalam kedua kasus.
+- **Masa tenggang**: jika anggota memasang tag lagi sebelum batas ini berakhir, dia mempertahankan perannya dan masa bergabungnya. Jika tidak, dia kehilangan semua peran tingkatan dan mulai dari nol.
+- <span className="badge-premium">Premium</span> **Pengumuman tingkatan**: sebuah pesan di kanal pilihanmu yang menyebut anggota saat dia naik tingkatan. Pesan bisa dikustomisasi dengan variabel seperti `{user.mention}`, `{role.mention}`, atau `{duration}`.
+
+| | Gratis | Premium |
+|---|---|---|
+| Tingkatan, selain peran tag | 1 | 4 |
+| Masa tenggang | Hingga 1 menit | Hingga 1 jam |
+| Pengumuman tingkatan | ❌ | ✅ |
+
+Tingkatan di atas batas gratis tetap disimpan jika server kehilangan Premium, tetapi tidak berlaku sampai Premium kembali.
+
+### Masa bergabung anggota {#seniority}
+
+Masa bergabung dihitung sejak RaidProtect melihat anggota memakai tag. Anggota yang meninggalkan server kehilangannya.
+
+Tombol “**Masa bergabung anggota**” mengatur masa ini secara manual: pilih anggota dan sudah berapa lama dia menampilkan tag (`0` membuatnya mulai lagi dari sekarang). Dia menerima tingkatan yang dicapai masa itu dan kehilangan sisanya. Anggota harus menampilkan tag server.
+
+:::info
+Jika RaidProtect tidak bisa lagi mengelola peran tag (izin “**Kelola Peran**” dicabut, peran ditempatkan di atasnya atau dihapus), Peran Tag dinonaktifkan dan lognya menjelaskan alasannya. Tingkatan yang dihapus tetap ada pada anggota yang sudah memilikinya: lepas perannya dari Discord jika perlu.
+:::
+
 ## Pertanyaan umum {#faq}
 
 ### Kenapa anggota yang memakai tag belum mendapat perannya?

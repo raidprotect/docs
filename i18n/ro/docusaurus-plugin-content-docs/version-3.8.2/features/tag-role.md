@@ -63,6 +63,36 @@ Ecranul de configurare te avertizează când Rolul de Tag nu poate funcționa:
 
 După corectare, apasă „**Reîmprospătează**” pentru a verifica din nou.
 
+## 🪜 Trepte {#tiers}
+
+Treptele recompensează membrii care păstrează eticheta serverului: după o durată de purtare aleasă de tine, primesc alte roluri.
+
+Pentru a le configura, folosește `/tagrole` (sau deschide Rolul de Tag în `/settings`), apoi deschide rândul „**Trepte**”.
+
+- **Rolul etichetei**: prima treaptă, acordată imediat ce membrul afișează eticheta.
+- **Treptele următoare**: adaugă un rol în selector, apoi alege durata de purtare (`0`, `1h`, `7d`, `1mo`…, până la 1 an). Retrage un rol din selector pentru a șterge treapta lui.
+- **Trepte cumulate sau înlocuite**: membrul păstrează fiecare treaptă atinsă sau doar pe cea mai înaltă. Rolul etichetei rămâne purtat în ambele cazuri.
+- **Termen de grație**: dacă membrul pune eticheta la loc înainte de sfârșitul acestui termen, își păstrează rolurile și vechimea. Altfel, pierde toate rolurile de treaptă și o ia de la zero.
+- <span className="badge-premium">Premium</span> **Anunțul treptelor**: un mesaj în canalul ales de tine, care menționează membrul când trece de o treaptă. Mesajul se personalizează cu variabile precum `{user.mention}`, `{role.mention}` sau `{duration}`.
+
+| | Gratuit | Premium |
+|---|---|---|
+| Trepte, pe lângă rolul etichetei | 1 | 4 |
+| Termen de grație | Până la 1 minut | Până la 1 oră |
+| Anunțul treptelor | ❌ | ✅ |
+
+Treptele peste limita gratuită sunt păstrate dacă serverul pierde Premium, dar nu se mai aplică până la revenirea lui.
+
+### Vechimea unui membru {#seniority}
+
+Vechimea se numără din momentul în care RaidProtect vede membrul cu eticheta. Un membru care părăsește serverul o pierde.
+
+Butonul „**Vechimea unui membru**” setează manual această vechime: alege membrul și de cât timp afișează eticheta (`0` îl face să pornească de acum). Primește treptele pe care le atinge această vechime și le pierde pe celelalte. Membrul trebuie să afișeze eticheta serverului.
+
+:::info
+Dacă RaidProtect nu mai poate gestiona rolul etichetei (permisiunea „**Gestionează rolurile**” retrasă, rol plasat deasupra rolului său sau șters), Rolul de Tag este dezactivat, iar logurile tale spun de ce. O treaptă ștearsă rămâne pe membrii care o au deja: retrage rolul din Discord dacă este nevoie.
+:::
+
 ## Întrebări frecvente {#faq}
 
 ### De ce un membru cu tag nu are încă rolul?

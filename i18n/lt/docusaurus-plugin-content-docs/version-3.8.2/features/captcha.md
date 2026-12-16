@@ -217,7 +217,6 @@ Prieš dėlionę Activity gali parodyti žingsnį, kuris informuoja narį apie n
 |---|---|
 | „**EEE nariai**“, numatytasis | Europos ekonominės erdvės nariams ir tiems, kurių šalis nežinoma, laikomiems EEE nariais. |
 | „**Visi**“ | Visiems nariams, nepriklausomai nuo jų šalies. |
-| „**Išjungta**“ | Niekam. |
 
 Narys, kuris atsisako, patiria Jūsų nesėkmės veiksmą, kaip ir pasibaigus bandymams.
 

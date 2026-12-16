@@ -6,6 +6,29 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Ismerd meg a RaidProtecten végrehajtott módosítások részletes listáját.
 
+## 3.8.X Adventi naptár, 2026. december, 2. rész {#3-8-1}
+
+A 12. napi [Logging Update](#3-8-0) után az adventi naptár napi egy újdonsággal folytatódik. Az 1.–11. nap az [1. részben](#3-7-0) található.
+
+- **14. nap (12. 14.), Szervercímke szerepkör és ScamLens**:
+  - [Szervercímke szerepkör](./features/tag-role.md#tiers): **szintek** minden szerveren. Aki megtartja a szerver címkéjét, idővel további szerepköröket kap, mindegyiket az általad választott idő után (legfeljebb 1 év). Ingyenesen 1 szint jár a címke szerepköre mellett, a **Prémiummal** 4. A szinteket a `/tagrole` „**Szintek**” sorából állíthatod be. Összeadódhatnak vagy lecserélhetik egymást, ahogy kéred.
+  - <span className="badge-premium">Premium</span> [Szintek bejelentése](./features/tag-role.md#tiers): egy üzenet megemlíti a tagot, amikor szintet lép.
+  - Türelmi idő: ha egy tag leveszi a címkét, 30 másodpercig vagy 1 percig megtartja a szerepköreit, a **Prémiummal** akár 1 óráig. Ha időben visszateszi a címkét, semmi sem változik.
+  - Új [„**Tag régisége**”](./features/tag-role.md#seniority) gomb: add meg, mióta viseli a tag a címkét. Megkapja az elért szinteket, és elveszíti azokat, amelyeket már nem ér el.
+  - Ha a RaidProtect már nem tudja kezelni a Szervercímke szerepkört (elvett „**Szerepkörök kezelése**” jogosultság, a sajátja fölé helyezett vagy törölt szerepkör), a Szervercímke szerepkör kikapcsol, és a naplóid megmondják, miért.
+  - [ScamLens](./features/scam-images.md): incidensenként egyetlen napló egy átverésnél, minden törölt üzenetnél frissítve, a szankcióval együtt, amikor megszületik.
+- **13. nap (12. 13.), ScamLens**:
+  - Az ismert átveréshez hasonlító, de bizonytalan képet szankció nélkül törli a bot, és a napló megmutatja a képet.
+  - A küldés után több mint 15 perccel felismert átverés kártyája megmondja, ki küldte, hol, melyik listából, törölték-e az üzenetet, és miért nem volt automatikus szankció. A „**Szankcionálás**” és a „**Kihagyás**” gomb az alkalmazandó szankció fölött áll.
+  - [Naplók](./features/logs.md): az egy csatornába tartozó naplók egyetlen üzenetben érkeznek, az azonos gombok pedig csak egyszer jelennek meg.
+  - [Antispam](./features/anti-spam.mdx): az egyéni szankcióidő 5 helyett már 1 percig lemehet.
+  - A „**Küldés a captchához**” a [`/sanctions search`](./features/sanctions.mdx#search) és a `/sanctions clear` egyik típusa lesz, valamint a `/modview` szankciómenüjének egyik lehetősége, ha a captcha aktív.
+  - A `/sanctions stats` és az `/invites` ranglistái a megemlítés után a felhasználónevet is mutatják.
+  - Az üdvözlőkártya megjeleníti a hindi, thai és koreai neveket.
+  - Javítás:
+    - A ScamLens [azonnali szankciója](./features/scam-images.md#sanction) újra érvénybe lép, amint egy átverős képet felismer.
+    - Softban, az antiraid kirúgási naplói, a szálakban és a rejtett csatornákban lévő menük, valamint a `/clear` késleltetett törlése.
+
 ## 3.8.0 Logging Update (2026. 12. 12.) {#3-8-0}
 
 A Prémium szervereken zajlott nyilvános béta után a Logging Update minden szerverre megérkezik. A jelenlegi naplócsatornáid addig is megkapják a naplóikat, amíg le nem cseréled őket a [naplóbeállításokban](./features/logs.md#config). A részletek [a cikkünkben](/blog/3.8.0-logging-update) olvashatók.

@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         '[Logs](/docs/features/logs) fra samme kanal samles i én besked.',
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: 'Trin til Tagrolle',
+      items: [
+        '[Tagrolle](/docs/features/tag-role#tiers) har **trin**: jo længere et medlem beholder serverens tag, jo flere roller får det.',
+        '1 trin i den gratis version ud over tagrollen, 4 med **Premium**, og en anciennitet, der kan indstilles manuelt for hvert medlem.',
+        'En udsættelsesfrist bevarer rollerne, når tagget fjernes: 1 minut, op til 1 time med **Premium**.',
+        '[ScamLens](/docs/features/scam-images): én enkelt log pr. svindelhændelse, opdateret for hver slettet besked.',
+      ],
+    },
   },
 };
 

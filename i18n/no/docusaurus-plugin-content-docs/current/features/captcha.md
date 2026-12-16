@@ -217,7 +217,6 @@ Før puslespillet kan Activityen vise et trinn som informerer medlemmet om datae
 |---|---|
 | «**EØS-medlemmer**», standard | Medlemmer i Det europeiske økonomiske samarbeidsområde (EØS), og de med ukjent land, som behandles som EØS-medlemmer. |
 | «**Alle**» | Alle medlemmer, uansett land. |
-| «**Deaktivert**» | Ingen. |
 
 Et medlem som nekter, får handlingen du har valgt for mislykket captcha, som etter brukte forsøk.
 

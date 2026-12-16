@@ -217,7 +217,6 @@ Vóór de puzzel kan de Activity een stap tonen die het lid informeert over de v
 |---|---|
 | “**Leden in de EER**”, standaard | Aan leden in de Europese Economische Ruimte, en aan leden van wie het land onbekend is, die als leden in de EER worden behandeld. |
 | “**Iedereen**” | Aan alle leden, ongeacht hun land. |
-| “**Uitgeschakeld**” | Aan niemand. |
 
 Een lid dat weigert, krijgt jouw actie bij mislukken, net als na opgebruikte pogingen.
 

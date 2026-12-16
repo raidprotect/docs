@@ -217,7 +217,6 @@ Før puslespillet kan Activity vise et trin, der informerer medlemmet om de inds
 |---|---|
 | »**Medlemmer i EØS**«, som standard | Medlemmer i Det Europæiske Økonomiske Samarbejdsområde og medlemmer, hvis land er ukendt, som behandles som medlemmer i EØS. |
 | »**Alle**« | Alle medlemmer, uanset deres land. |
-| »**Deaktiveret**« | Ingen. |
 
 Et medlem, der afviser, rammes af din handling ved fejl, som efter brugte forsøg.
 

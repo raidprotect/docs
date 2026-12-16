@@ -217,7 +217,6 @@ A puzzle előtt az Activity megjeleníthet egy lépést, amely tájékoztatja a 
 |---|---|
 | „**Az EGT tagjai**”, alapértelmezett | Az Európai Gazdasági Térség tagjainak, és azoknak, akiknek az országa ismeretlen, őket EGT-tagként kezelve. |
 | „**Mindenki**” | Minden tagnak, országtól függetlenül. |
-| „**Kikapcsolva**” | Senkinek. |
 
 Az a tag, aki megtagadja, a kudarcnak beállított műveletet kapja, ugyanúgy, mint az elfogyott próbálkozások után.
 

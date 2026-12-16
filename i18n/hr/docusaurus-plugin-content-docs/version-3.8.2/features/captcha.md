@@ -217,7 +217,6 @@ Prije zagonetke Activity može prikazati korak koji obavještava člana o bilje�
 |---|---|
 | „**Članovi iz EGP-a**“, zadano | Članovima iz Europskoga gospodarskog prostora i onima čija je zemlja nepoznata, koji se tretiraju kao članovi iz EGP-a. |
 | „**Svi**“ | Svim članovima, bez obzira na zemlju. |
-| „**Isključeno**“ | Nikome. |
 
 Na člana koji odbije primjenjuje se vaša radnja za neuspjeh, kao nakon iscrpljenih pokušaja.
 

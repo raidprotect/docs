@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         'De [logs](/docs/features/logs) van hetzelfde kanaal worden in één bericht gebundeld.',
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: 'Niveaus voor de Tagrol',
+      items: [
+        'De [Tagrol](/docs/features/tag-role#tiers) heeft **niveaus**: hoe langer een lid de servertag blijft dragen, hoe meer rollen het krijgt.',
+        '1 niveau in de gratis versie naast de tagrol, 4 met **Premium**, en een anciënniteit die je per lid handmatig kunt instellen.',
+        'Een uitstel behoudt de rollen wanneer de tag wordt weggehaald: 1 minuut, tot 1 uur met **Premium**.',
+        '[ScamLens](/docs/features/scam-images): één log per oplichtingsincident, bijgewerkt bij elk verwijderd bericht.',
+      ],
+    },
   },
 };
 

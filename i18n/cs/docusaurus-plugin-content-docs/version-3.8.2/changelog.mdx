@@ -6,6 +6,29 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Podrobný seznam změn, které byly v RaidProtectu provedeny.
 
+## 3.8.X Adventní kalendář prosince 2026, část 2 {#3-8-1}
+
+Po [Logging Update](#3-8-0) ve dni 12 pokračuje adventní kalendář jednou novinkou denně. Dny 1 až 11 jsou v [části 1](#3-7-0).
+
+- **Den 14 (14. 12.), Role podle tagu a ScamLens**:
+  - [Role podle tagu](./features/tag-role.md#tiers): **úrovně** na všech serverech. Člen, který si tag serveru ponechá, s časem získává další role, každou po době, kterou zvolíte (až 1 rok). 1 úroveň verzi zdarma navíc k roli tagu a 4 s **Premium**. Úrovně nastavíte na řádku „**Úrovně**“ v `/tagrole`. Kumulují se, nebo se nahrazují, podle vaší volby.
+  - <span className="badge-premium">Premium</span> [Oznámení úrovní](./features/tag-role.md#tiers): zpráva zmíní člena, když dosáhne nové úrovně.
+  - Odkladná lhůta: když člen tag odebere, ponechá si role 30 sekund nebo 1 minutu, s **Premium** až 1 hodinu. Pokud tag vrátí včas, nic se nezmění.
+  - Nové tlačítko [„**Délka nošení tagu**“](./features/tag-role.md#seniority): určete, jak dlouho člen tag nosí. Získá dosažené úrovně a ztratí ty, kterých už nedosahuje.
+  - Pokud RaidProtect už nemůže Roli podle tagu spravovat (odebráno oprávnění „**Spravovat role**“, role umístěná nad jeho rolí nebo smazaná), Role podle tagu se vypne a vaše logy uvedou proč.
+  - [ScamLens](./features/scam-images.md): jediný log na incident s podvodem, aktualizovaný při každé smazané zprávě, se sankcí, jakmile padne.
+- **Den 13 (13. 12.), ScamLens**:
+  - Obrázek podobný známému podvodu, ale bez jistoty, je smazán bez sankce a log obrázek zobrazí.
+  - Karta podvodu rozpoznaného více než 15 minut po odeslání uvádí, kdo ho poslal, kde, z jakého seznamu, zda byla zpráva smazána a proč nepadla automatická sankce. Tlačítka „**Sankcionovat**“ a „**Ignorovat**“ jsou nad sankcí, která se použije.
+  - [Logy](./features/logs.md): logy z jednoho kanálu přicházejí seskupené v jediné zprávě a stejná tlačítka se zobrazí jen jednou.
+  - [Antispam](./features/anti-spam.mdx): vlastní délka sankce jde až na 1 minutu místo 5.
+  - „**Odeslat k captche**“ se stává typem [`/sanctions search`](./features/sanctions.mdx#search) a `/sanctions clear` a volbou v menu sankcí `/modview`, když je captcha aktivní.
+  - Žebříčky `/sanctions stats` a `/invites` zobrazují za zmínkou uživatelské jméno.
+  - Uvítací karta zobrazuje jména v hindštině, thajštině a korejštině.
+  - Opravy:
+    - [Okamžitá sankce](./features/scam-images.md#sanction) ScamLens se opět použije, jakmile je podvodný obrázek rozpoznán.
+    - Softban, logy vyhození při antiraidu, menu ve vláknech a skrytých kanálech a odložené mazání `/clear`.
+
 ## 3.8.0 Logging Update (12. 12. 2026) {#3-8-0}
 
 Po veřejné betě na serverech Premium přichází Logging Update na všechny servery. Vaše stávající kanály logů budou logy dál přijímat, dokud je nenahradíte v [nastavení logů](./features/logs.md#config). Podrobnosti jsou v [našem článku](/blog/3.8.0-logging-update).

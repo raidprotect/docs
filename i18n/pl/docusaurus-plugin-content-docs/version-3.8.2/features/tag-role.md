@@ -63,6 +63,36 @@ Ekran konfiguracji ostrzega Cię, gdy Rola Tagu nie może działać:
 
 Po poprawieniu kliknij „**Odśwież**”, aby sprawdzić ponownie.
 
+## 🪜 Progi {#tiers}
+
+Progi nagradzają członków, którzy zachowują tag serwera: po wybranym przez Ciebie czasie noszenia otrzymują kolejne role.
+
+Aby je ustawić, użyj `/tagrole` (albo otwórz Rolę Tagu w `/settings`), a następnie otwórz wiersz „**Progi**”.
+
+- **Rola tagu**: pierwszy próg, nadawany od razu, gdy członek wyświetla tag.
+- **Kolejne progi**: dodaj rolę w selektorze, a potem wybierz czas jej noszenia (`0`, `1h`, `7d`, `1mo`…, do 1 roku). Usuń rolę z selektora, aby skasować jej próg.
+- **Progi kumulowane albo zastępowane**: członek zachowuje każdy osiągnięty próg albo tylko najwyższy. Rola tagu pozostaje noszona w obu przypadkach.
+- **Czas na powrót**: jeśli członek założy tag z powrotem przed upływem tego czasu, zachowuje role i staż. W przeciwnym razie traci wszystkie role progów i zaczyna od zera.
+- <span className="badge-premium">Premium</span> **Ogłoszenie progów**: wiadomość na wybranym przez Ciebie kanale, która oznacza członka, gdy osiągnie próg. Wiadomość personalizujesz zmiennymi takimi jak `{user.mention}`, `{role.mention}` czy `{duration}`.
+
+| | Za darmo | Premium |
+|---|---|---|
+| Progi oprócz roli tagu | 1 | 4 |
+| Czas na powrót | Do 1 minuty | Do 1 godziny |
+| Ogłoszenie progów | ❌ | ✅ |
+
+Progi ponad limit darmowy zostają zachowane, jeśli serwer straci Premium, ale nie działają do jego powrotu.
+
+### Staż członka {#seniority}
+
+Staż liczy się od chwili, gdy RaidProtect zobaczy członka z tagiem. Członek, który opuści serwer, go traci.
+
+Przycisk „**Staż członka**” ustawia ten staż ręcznie: wybierz członka i od jak dawna wyświetla tag (`0` zaczyna odliczanie od teraz). Otrzymuje progi osiągnięte przy tym stażu i traci pozostałe. Członek musi wyświetlać tag serwera.
+
+:::info
+Jeśli RaidProtect nie może już zarządzać rolą tagu (odebrane uprawnienie „**Zarządzaj rolami**”, rola umieszczona wyżej niż jego rola albo usunięta), Rola Tagu zostaje wyłączona, a Twoje logi podają powód. Usunięty próg pozostaje u członków, którzy już go mają: w razie potrzeby zabierz rolę z poziomu Discorda.
+:::
+
 ## Najczęstsze pytania {#faq}
 
 ### Dlaczego członek z tagiem nie ma jeszcze roli?

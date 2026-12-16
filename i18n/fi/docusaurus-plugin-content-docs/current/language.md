@@ -1,6 +1,6 @@
 ---
 title: Kieli
-description: "Vaihda RaidProtectin kieli yhteisöösi sopivaksi: botti puhuu 11 kieltä ranskasta japaniin tai seuraa Discord-palvelimesi kieltä."
+description: "Vaihda RaidProtectin kieli yhteisöösi sopivaksi: botti puhuu kaikkia Discordin kieliä tai seuraa palvelimesi kieltä."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -21,17 +21,36 @@ RaidProtectilla voit valita botin käyttämän kielen, jotta se sopii mahdollisi
 - **italia**
 - **turkki**
 - **vietnam**
+- **indonesia**
+- **tšekki**
+- **tanska**
+- **kroatia**
+- **liettua**
+- **unkari**
+- **hollanti**
+- **norja**
+- **puola**
+- **romania**
+- **suomi**
+- **ruotsi**
 - **japani**
 - **yksinkertaistettu kiina**
 - **perinteinen kiina**
+- **korea**
+- **venäjä**
+- **ukraina**
+- **bulgaria**
+- **kreikka**
+- **hindi**
+- **thai**
 
-Valittavana ovat vain kielet, jotka on käännetty kokonaan. Vain vastaanottajalle näkyvät vastaukset jäsenelle, joka käyttää Discordia jollain muulla kielellä, näytetään englanniksi.
+Nämä ovat kaikki Discordin kielet: jäsen, joka käyttää brittienglantia tai Latinalaisen Amerikan espanjaa, saa englannin tai espanjan.
 
 ## ⚙️ Botin kielen vaihtaminen {#change}
 
 1. Anna [komento `/settings`](./setup.md#settings).
 2. ”**Yleiset**”-välilehdellä napsauta ”**Muokkaa**” ”**Kieli**”-rivin vieressä.
-3. Valitse haluamasi kieli luettelosta ja vahvista valinta.
+3. Valitse haluamasi kieli ja vahvista valinta. Latinalaista aakkostoa käyttävät kielet ovat ensimmäisessä luettelossa, muut (japani, kiina, korea, venäjä, ukraina, bulgaria, kreikka, hindi, thai) toisessa, ”**Muut kielet**”.
 
 <SettingsModal name="lang" />
 
@@ -39,7 +58,7 @@ Muutos tulee voimaan heti, ja se näkyy palvelimen lokeissa.
 
 ### Palvelimen kielen seuraaminen {#follow}
 
-Ensimmäinen vaihtoehto, ”**Seuraa palvelimen kieltä**”, käyttää pääkieltä, joka on määritetty Discordin yhteisöasetuksissa. Tämä on oletusasetus. Jos kieli ei kuulu tuettuihin kieliin, RaidProtect puhuu englantia.
+Ensimmäinen vaihtoehto, ”**Seuraa palvelimen kieltä**”, käyttää pääkieltä, joka on määritetty Discordin yhteisöasetuksissa. Tämä on oletusasetus.
 
 :::info
 RaidProtectin kielituki kehittyy jatkuvasti! [Ehdota](https://suggestions.raidprotect.bot) kieliä, jotka haluaisit botille, tai [äänestä](https://suggestions.raidprotect.bot) jo ehdotettuja kieliä, jotta ne lisättäisiin.

@@ -39,6 +39,14 @@
     "message": "Tinklaraštis",
     "description": "The label of footer link with label=Blog linking to /blog"
   },
+  "link.item.label.Learn": {
+    "message": "Mokymai",
+    "description": "The label of footer link with label=Learn linking to /learn"
+  },
+  "link.item.label.Business": {
+    "message": "Verslui",
+    "description": "The label of footer link with label=Business linking to /business"
+  },
   "link.item.label.Conditions d'utilisation": {
     "message": "Naudojimo sąlygos",
     "description": "The label of footer link with label=Conditions d'utilisation linking to /terms"

@@ -63,6 +63,36 @@ Asetusnäkymä varoittaa, kun Tagirooli ei voi toimia:
 
 Korjauksen jälkeen napsauta ”**Päivitä**” tarkistaaksesi uudelleen.
 
+## 🪜 Portaat {#tiers}
+
+Portaat palkitsevat jäsenet, jotka pitävät palvelimen tagia: valitsemasi ajan jälkeen he saavat lisää rooleja.
+
+Määritä ne komennolla `/tagrole` (tai avaa Tagirooli komennossa `/settings`) ja avaa rivi ”**Portaat**”.
+
+- **Tagirooli**: ensimmäinen porras, annetaan heti, kun jäsen näyttää tagin.
+- **Seuraavat portaat**: lisää rooli valitsimessa ja valitse sen pitoaika (`0`, `1h`, `7d`, `1mo` jne., enintään 1 vuosi). Poista rooli valitsimesta poistaaksesi sen portaan.
+- **Portaat kertyvät tai korvautuvat**: jäsen pitää jokaisen saavuttamansa portaan tai vain korkeimman. Tagirooli säilyy kummassakin tapauksessa.
+- **Armoaika**: jos jäsen ottaa tagin takaisin ennen tämän ajan päättymistä, hän pitää roolinsa ja tagiaikansa. Muuten hän menettää kaikki porrasroolit ja aloittaa alusta.
+- <span className="badge-premium">Premium</span> **Porrasilmoitus**: viesti valitsemallasi kanavalla, joka mainitsee jäsenen, kun hän saavuttaa portaan. Viestiä voi mukauttaa muuttujilla, kuten `{user.mention}`, `{role.mention}` tai `{duration}`.
+
+| | Ilmainen | Premium |
+|---|---|---|
+| Portaat tagiroolin lisäksi | 1 | 4 |
+| Armoaika | Enintään 1 minuutti | Enintään 1 tunti |
+| Porrasilmoitus | ❌ | ✅ |
+
+Ilmaisen rajan ylittävät portaat säilyvät, jos palvelin menettää Premiumin, mutta ne eivät ole voimassa ennen kuin se palaa.
+
+### Jäsenen tagiaika {#seniority}
+
+Tagiaika lasketaan siitä hetkestä, kun RaidProtect näkee jäsenellä tagin. Palvelimelta lähtevä jäsen menettää sen.
+
+Painike ”**Jäsenen tagiaika**” asettaa tämän ajan käsin: valitse jäsen ja kuinka kauan hän on näyttänyt tagia (`0` aloittaa laskennan alusta tästä hetkestä). Hän saa portaat, jotka tämä aika saavuttaa, ja menettää muut. Jäsenen on näytettävä palvelimen tagia.
+
+:::info
+Jos RaidProtect ei enää voi hallita tagiroolia (”**Hallinnoi rooleja**” -oikeus poistettu, rooli sijoitettu sen yläpuolelle tai poistettu), Tagirooli poistetaan käytöstä ja lokit kertovat syyn. Poistettu porras säilyy jäsenillä, joilla se jo on: poista rooli tarvittaessa Discordista.
+:::
+
 ## Usein kysytyt kysymykset {#faq}
 
 ### Miksi jäsenellä, jolla on tagi, ei vielä ole roolia?

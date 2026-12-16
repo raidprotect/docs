@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         'Ugyanabból a csatornából származó [naplók](/docs/features/logs) egyetlen üzenetben jelennek meg.',
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: 'Szintek a Szervercímke szerepkörhöz',
+      items: [
+        'A [Szervercímke szerepkörnek](/docs/features/tag-role#tiers) **szintjei** vannak: minél tovább tartja meg egy tag a szerver címkéjét, annál több szerepkört kap.',
+        'Ingyenesen 1 szint jár a címke szerepköre mellett, a **Prémiummal** 4, és minden tagnál kézzel is beállítható a régiség.',
+        'A türelmi idő megtartja a szerepköröket, amikor a címkét leveszik: 1 perc, a **Prémiummal** akár 1 óra.',
+        '[ScamLens](/docs/features/scam-images): incidensenként egyetlen napló egy átverésnél, minden törölt üzenetnél frissítve.',
+      ],
+    },
   },
 };
 

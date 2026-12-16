@@ -6,6 +6,29 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Her finder du den detaljerede liste over de ændringer, der er lavet i RaidProtect.
 
+## 3.8.X Adventskalender, december 2026, del 2 {#3-8-1}
+
+Efter [Logging Update](#3-8-0) på dag 12 fortsætter adventskalenderen med en nyhed om dagen. Dag 1 til 11 står i [del 1](#3-7-0).
+
+- **Dag 14 (14/12), Tagrolle og ScamLens**:
+  - [Tagrolle](./features/tag-role.md#tiers): **trin** på alle servere. Et medlem, der beholder serverens tag, får med tiden flere roller, hver efter den varighed, du vælger (op til 1 år). 1 trin i den gratis version ud over tagrollen og 4 med **Premium**. Trinene indstilles fra linjen »**Trin**« i `/tagrole`. De kan lægges oven på hinanden eller erstatte hinanden, som du vil.
+  - <span className="badge-premium">Premium</span> [Meddelelse om trin](./features/tag-role.md#tiers): en besked omtaler medlemmet, når det når et trin.
+  - Udsættelsesfrist: når et medlem fjerner tagget, beholder det sine roller i 30 sekunder eller 1 minut, og op til 1 time med **Premium**. Hvis medlemmet sætter tagget på igen i tide, ændres intet.
+  - Ny knap [»**Medlemmets anciennitet**«](./features/tag-role.md#seniority): angiv, hvor længe et medlem har båret tagget. Medlemmet får de trin, der er nået, og mister dem, det ikke længere når.
+  - Hvis RaidProtect ikke længere kan administrere Tagrolle (tilladelsen »**Administrer roller**« fjernet, rollen placeret over RaidProtects eller slettet), deaktiveres Tagrolle, og dine logs fortæller hvorfor.
+  - [ScamLens](./features/scam-images.md): én enkelt log pr. svindelhændelse, opdateret for hver slettet besked, med sanktionen, når den falder.
+- **Dag 13 (13/12), ScamLens**:
+  - Et billede, der ligner en kendt svindel uden sikkerhed, slettes uden sanktion, og loggen viser billedet.
+  - Kortet for en svindel, der genkendes mere end 15 minutter efter afsendelsen, fortæller, hvem der postede den, hvor, fra hvilken liste, om beskeden blev slettet, og hvorfor der ikke var nogen automatisk sanktion. Knapperne »**Giv sanktion**« og »**Ignorer**« står over den sanktion, der vil blive anvendt.
+  - [Logs](./features/logs.md): logs fra samme kanal samles i én besked, og identiske knapper vises kun én gang.
+  - [Antispam](./features/anti-spam.mdx): en tilpasset sanktionsvarighed kan gå ned til 1 minut i stedet for 5.
+  - »**Send til captcha**« bliver en type i [`/sanctions search`](./features/sanctions.mdx#search) og `/sanctions clear` og en mulighed i sanktionsmenuen i `/modview`, når captchaen er aktiv.
+  - Rangeringerne i `/sanctions stats` og `/invites` viser brugernavnet efter omtalen.
+  - Velkomstkortet viser navne på hindi, thai og koreansk.
+  - Rettelse:
+    - ScamLens' [øjeblikkelige sanktion](./features/scam-images.md#sanction) anvendes igen, så snart et svindelbillede genkendes.
+    - Softban, logs over antiraidets udsmidninger, menuer i tråde og skjulte kanaler og udskudt sletning af `/clear`.
+
 ## 3.8.0 Logging Update (12. december 2026) {#3-8-0}
 
 Efter sin offentlige beta på Premium-servere kommer Logging Update nu til alle servere. Dine nuværende logkanaler modtager fortsat deres logs, indtil du udskifter dem i [logindstillingerne](./features/logs.md#config). Detaljerne står i [vores artikel](/blog/3.8.0-logging-update).

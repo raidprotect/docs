@@ -63,6 +63,36 @@ Opsætningsskærmen advarer dig, når Tagrolle ikke kan fungere:
 
 Klik på »**Opdatér**« for at tjekke igen efter rettelsen.
 
+## 🪜 Trin {#tiers}
+
+Trin belønner de medlemmer, der beholder serverens tag: efter en bæretid, du selv vælger, får de flere roller.
+
+For at indstille dem skal du bruge `/tagrole` (eller åbne Tagrolle i `/settings`) og derefter åbne linjen »**Trin**«.
+
+- **Tagrolle**: det første trin, som gives, så snart medlemmet viser tagget.
+- **Efterfølgende trin**: tilføj en rolle i vælgeren, og vælg derefter dens bæretid (`0`, `1h`, `7d`, `1mo`… op til 1 år). Fjern en rolle fra vælgeren for at slette dens trin.
+- **Trin lagt oven på hinanden eller erstattet**: medlemmet beholder hvert nået trin eller kun det højeste. Tagrollen bæres fortsat i begge tilfælde.
+- **Udsættelsesfrist**: hvis medlemmet sætter tagget på igen, før fristen udløber, beholder det sine roller og sin anciennitet. Ellers mister det alle trinroller og starter forfra.
+- <span className="badge-premium">Premium</span> **Meddelelse om trin**: en besked i den kanal, du vælger, som omtaler medlemmet, når det når et trin. Beskeden kan tilpasses med variabler som `{user.mention}`, `{role.mention}` eller `{duration}`.
+
+| | Gratis | Premium |
+|---|---|---|
+| Trin ud over tagrollen | 1 | 4 |
+| Udsættelsesfrist | Op til 1 minut | Op til 1 time |
+| Meddelelse om trin | ❌ | ✅ |
+
+Trin ud over den gratis grænse bevares, hvis serveren mister Premium, men de anvendes ikke, før Premium vender tilbage.
+
+### Medlemmets anciennitet {#seniority}
+
+Ancienniteten regnes fra det øjeblik, RaidProtect ser medlemmet med tagget. Et medlem, der forlader serveren, mister den.
+
+Knappen »**Medlemmets anciennitet**« indstiller denne anciennitet manuelt: vælg medlemmet og hvor længe det har vist tagget (`0` lader det starte forfra fra nu af). Medlemmet får de trin, som ancienniteten når, og mister de andre. Medlemmet skal vise serverens tag.
+
+:::info
+Hvis RaidProtect ikke længere kan administrere tagrollen (tilladelsen »**Administrer roller**« fjernet, rollen placeret over RaidProtects eller slettet), deaktiveres Tagrolle, og dine logs fortæller hvorfor. Et slettet trin bliver hos de medlemmer, der allerede har det: fjern rollen fra Discord, hvis det er nødvendigt.
+:::
+
 ## Ofte stillede spørgsmål {#faq}
 
 ### Hvorfor har et medlem med tagget ikke rollen endnu?

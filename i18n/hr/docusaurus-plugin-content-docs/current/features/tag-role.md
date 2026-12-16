@@ -63,6 +63,36 @@ Zaslon postavki upozorava Vas kad uloga za tag ne može raditi:
 
 Nakon ispravka kliknite „**Osvježi**” kako biste ponovno provjerili.
 
+## 🪜 Razine {#tiers}
+
+Razine nagrađuju članove koji zadrže tag poslužitelja: nakon vremena nošenja koje sami odaberete dobivaju dodatne uloge.
+
+Za postavljanje upišite `/tagrole` (ili otvorite Ulogu za tag u `/settings`), zatim otvorite redak „**Razine**“.
+
+- **Uloga za tag**: prva razina, dodjeljuje se čim član prikaže tag.
+- **Sljedeće razine**: dodajte ulogu u izborniku, zatim odaberite njezino vrijeme nošenja (`0`, `1h`, `7d`, `1mo`…, do 1 godine). Uklonite ulogu iz izbornika kako biste izbrisali njezinu razinu.
+- **Zbrojene ili zamijenjene razine**: član zadržava svaku dosegnutu razinu ili samo najvišu. Uloga za tag ostaje dodijeljena u oba slučaja.
+- **Odgodno razdoblje**: ako član vrati tag prije isteka tog roka, zadržava svoje uloge i staž. Inače gubi sve uloge razina i kreće ispočetka.
+- <span className="badge-premium">Premium</span> **Obavijest o razinama**: poruka u kanalu po vašem izboru koja spominje člana kad dosegne razinu. Poruka se prilagođava varijablama poput `{user.mention}`, `{role.mention}` ili `{duration}`.
+
+| | Besplatno | Premium |
+|---|---|---|
+| Razine, uz ulogu za tag | 1 | 4 |
+| Odgodno razdoblje | Do 1 minute | Do 1 sat |
+| Obavijest o razinama | ❌ | ✅ |
+
+Razine iznad besplatnog ograničenja zadržavaju se ako poslužitelj izgubi Premium, ali se ne primjenjuju dok se ne vrati.
+
+### Staž člana {#seniority}
+
+Staž se računa od trenutka kad RaidProtect vidi člana s tagom. Član koji napusti poslužitelj gubi ga.
+
+Gumb „**Staž člana**“ ručno postavlja taj staž: odaberite člana i koliko dugo prikazuje tag (`0` ga vraća na početak od sada). Član dobiva razine koje taj staž doseže, a ostale gubi. Član mora prikazivati tag poslužitelja.
+
+:::info
+Ako RaidProtect više ne može upravljati ulogom za tag (uklonjeno dopuštenje „**Upravljanje ulogama**“, uloga postavljena iznad njegove ili izbrisana), uloga za tag se isključuje, a vaši zapisnici navode razlog. Izbrisana razina ostaje članovima koji je već imaju: po potrebi uklonite ulogu putem Discorda.
+:::
+
 ## Često postavljana pitanja {#faq}
 
 ### Zašto član s oznakom još nema ulogu?

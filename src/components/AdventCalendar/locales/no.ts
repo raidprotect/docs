@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         '[Loggene](/docs/features/logs) fra samme kanal samles i én enkelt melding.',
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: 'Trinn for Servermerke-rollen',
+      items: [
+        '[Servermerke-rollen](/docs/features/tag-role#tiers) har **trinn**: jo lenger et medlem beholder serverens merke, jo flere roller får det.',
+        '1 trinn i gratisversjonen i tillegg til merkerollen, 4 med **Premium**, og en ansiennitet som kan stilles inn for hånd for hvert medlem.',
+        'En utsettelse beholder rollene når merket fjernes: 1 minutt, opptil 1 time med **Premium**.',
+        '[ScamLens](/docs/features/scam-images): én enkelt logg per svindelhendelse, oppdatert for hver slettede melding.',
+      ],
+    },
   },
 };
 

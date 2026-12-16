@@ -217,7 +217,6 @@ Ennen pulmaa Activity voi näyttää vaiheen, joka kertoo jäsenelle kerätyist�
 |---|---|
 | ”**ETA:n jäsenet**”, oletus | Euroopan talousalueen jäsenille sekä jäsenille, joiden maa on tuntematon ja joita kohdellaan ETA:n jäseninä. |
 | ”**Kaikki**” | Kaikille jäsenille maasta riippumatta. |
-| ”**Pois käytöstä**” | Ei kenellekään. |
 
 Jäsen, joka kieltäytyy, saa epäonnistumistoimesi, kuten yritysten loppuessa.
 

@@ -1,6 +1,6 @@
 ---
 title: Limbă
-description: "Schimbă limba RaidProtect pentru a o potrivi comunității tale: botul vorbește 11 limbi, de la franceză la japoneză, sau o urmează pe cea a serverului tău Discord."
+description: "Schimbă limba RaidProtect pentru a o potrivi comunității tale: botul vorbește toate limbile Discord sau o urmează pe cea a serverului tău."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -21,17 +21,36 @@ RaidProtect îți permite să alegi limba folosită de bot, pentru a se potrivi 
 - **Italiană**
 - **Turcă**
 - **Vietnameză**
+- **Indoneziană**
+- **Cehă**
+- **Daneză**
+- **Croată**
+- **Lituaniană**
+- **Maghiară**
+- **Olandeză**
+- **Norvegiană**
+- **Poloneză**
+- **Română**
+- **Finlandeză**
+- **Suedeză**
 - **Japoneză**
 - **Chineză simplificată**
 - **Chineză tradițională**
+- **Coreeană**
+- **Rusă**
+- **Ucraineană**
+- **Bulgară**
+- **Greacă**
+- **Hindi**
+- **Thailandeză**
 
-Sunt propuse doar limbile traduse integral. Răspunsurile efemere adresate unui membru care folosește Discord într-o altă limbă se afișează în engleză.
+Acestea sunt toate limbile Discord: un membru care folosește engleza britanică sau spaniola din America Latină primește engleza sau spaniola.
 
 ## ⚙️ Schimbă limba botului {#change}
 
 1. Dă [comanda `/settings`](./setup.md#settings).
 2. În fila „**General**”, apasă „**Modifică**” lângă „**Limbă**”.
-3. Alege limba dorită din listă, apoi confirmă.
+3. Alege limba dorită, apoi confirmă. Limbile cu alfabet latin sunt în prima listă, celelalte (japoneză, chineză, coreeană, rusă, ucraineană, bulgară, greacă, hindi, thailandeză) în a doua, „**Alte limbi**”.
 
 <SettingsModal name="lang" />
 
@@ -39,7 +58,7 @@ Schimbarea este imediată și apare în logurile serverului.
 
 ### Urmează limba serverului {#follow}
 
-Prima opțiune, „**Urmează limba serverului**”, preia limba principală definită în setările Comunității din Discord. Este setarea implicită. Dacă această limbă nu face parte dintre limbile acceptate, RaidProtect vorbește engleza.
+Prima opțiune, „**Urmează limba serverului**”, preia limba principală definită în setările Comunității din Discord. Este setarea implicită.
 
 :::info
 Suportul lingvistic al RaidProtect este în continuă evoluție! [Sugerează](https://suggestions.raidprotect.bot) limbile pe care vrei să le vezi pe bot sau [votează](https://suggestions.raidprotect.bot) limbile propuse pentru a le vedea adăugate.

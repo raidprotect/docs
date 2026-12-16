@@ -63,6 +63,36 @@ Het configuratiescherm waarschuwt je als de Tagrol niet kan werken:
 
 Klik na het oplossen op “**Vernieuwen**” om opnieuw te controleren.
 
+## 🪜 Niveaus {#tiers}
+
+Niveaus belonen leden die de servertag blijven dragen: na een draagtijd die je zelf kiest, krijgen ze andere rollen.
+
+Om ze in te stellen, gebruik je `/tagrole` (of open je de Tagrol in `/settings`) en open je daarna de regel “**Niveaus**”.
+
+- **Tagrol**: het eerste niveau, gegeven zodra het lid de tag toont.
+- **Volgende niveaus**: voeg een rol toe in de keuzelijst en kies daarna de draagtijd (`0`, `1h`, `7d`, `1mo`..., tot 1 jaar). Haal een rol uit de keuzelijst om zijn niveau te verwijderen.
+- **Opgetelde of vervangen niveaus**: het lid behoudt elk bereikt niveau, of alleen het hoogste. De tagrol blijft in beide gevallen behouden.
+- **Uitstel**: zet het lid de tag terug voor het einde van dit uitstel, dan behoudt het zijn rollen en zijn anciënniteit. Anders verliest het alle niveaurollen en begint het opnieuw.
+- <span className="badge-premium">Premium</span> **Niveaumelding**: een bericht in het kanaal van je keuze dat het lid vermeldt wanneer het een niveau bereikt. Het bericht pas je aan met variabelen zoals `{user.mention}`, `{role.mention}` of `{duration}`.
+
+| | Gratis | Premium |
+|---|---|---|
+| Niveaus, naast de tagrol | 1 | 4 |
+| Uitstel | Tot 1 minuut | Tot 1 uur |
+| Niveaumelding | ❌ | ✅ |
+
+Niveaus boven de gratis limiet blijven bewaard als de server Premium verliest, maar worden niet meer toegepast tot Premium terugkomt.
+
+### Anciënniteit van een lid {#seniority}
+
+De anciënniteit telt vanaf het moment waarop RaidProtect het lid met de tag ziet. Een lid dat de server verlaat, verliest haar.
+
+De knop “**Anciënniteit van een lid**” stelt deze anciënniteit handmatig in: kies het lid en sinds hoelang het de tag toont (`0` laat het opnieuw vanaf nu beginnen). Het krijgt de niveaus die deze anciënniteit haalt en verliest de andere. Het lid moet de servertag tonen.
+
+:::info
+Als RaidProtect de tagrol niet meer kan beheren (machtiging “**Rollen beheren**” ingetrokken, rol boven die van de bot geplaatst of verwijderd), wordt de Tagrol uitgeschakeld en leggen je logs uit waarom. Een verwijderd niveau blijft staan bij de leden die het al hebben: haal de rol zo nodig weg via Discord.
+:::
+
 ## Veelgestelde vragen {#faq}
 
 ### Waarom heeft een lid met de tag de rol nog niet?
