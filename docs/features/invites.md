@@ -76,6 +76,10 @@ Le serveur dépasse déjà la limite choisie ? Le panneau l'indique : à la p
 Sans la permission **Gérer le serveur**, RaidProtect ne peut supprimer aucune invitation, et le panneau le signale.
 :::
 
+## 🛡️ Anti-spam des invitations {#antispam}
+
+Un membre qui crée trop d'invitations en peu de temps est sanctionné, et les invitations de la rafale sont supprimées. Le réglage s'ouvre depuis `/invites` ou depuis l'anti-spam de `/settings` : voir [Anti-spam des invitations](./anti-spam.mdx#invites).
+
 ## 🧹 Prune des invitations <span className="badge-experiment">Expérimentation</span> {#prune}
 
 Le prune est en test sur quelques serveurs. Le bouton “**Prune**”, sous le panneau, supprime en une fois les invitations qui remplissent **toutes** les conditions choisies :

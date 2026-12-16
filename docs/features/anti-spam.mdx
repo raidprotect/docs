@@ -31,6 +31,8 @@ L'anti-spam est **désactivé par défaut**. Il s'active pendant la [commande `/
 L'anti-spam se trouve dans l'onglet “**Protection**” de `/settings`. Son écran est un menu, avec une entrée par type de spam :
 
 - “**Messages**” : le spam dans les salons (flood, doublons, liens, mentions, selfbots…). Son écran regroupe l'interrupteur, les sanctions, le préréglage, la durée par défaut, le message public de sanction et la simulation.
+- “**Fils et posts**” : la création de fils et de posts de forum en rafale (voir [Anti-spam des fils](#threads)).
+- “**Invitations**” : la création d'invitations en rafale (voir [Anti-spam des invitations](#invites)).
 - “**Arrivées**” : les arrivées en masse sont gérées par l'[Auto RaidMode](./raid-mode.md), que le bouton ouvre.
 
 Sous les entrées, “**Ignorer**” réunit les salons, rôles et membres qu'aucun anti-spam du menu ne surveille.
@@ -185,6 +187,48 @@ Par défaut, chaque sanction de l'anti-spam est annoncée par un **message publi
 Ce réglage est partagé avec le [filtre d'images ScamLens](./scam-images.md) : le désactiver masque aussi les annonces des images d'arnaque supprimées.
 :::
 
+## 🧵 Anti-spam des fils {#threads}
+
+Un membre qui crée trop de fils ou de posts de forum en peu de temps reçoit la sanction de votre choix. Les fils de la rafale sont supprimés, comme ceux qu'il crée dans les 5 minutes qui suivent.
+
+1. Faites la [commande `/settings`](../setup.md#settings).
+2. Ouvrez l'onglet “**Protection**”.
+3. Cliquez sur “**Configurer**” à côté de “**Anti-spam**”.
+4. Cliquez sur “**Configurer**” à côté de “**Fils et posts**”.
+5. Cliquez sur “**Activer**”, puis réglez le “**Seuil**” et la “**Sanction**”.
+
+- **Seuil** : 3, 5, 10 ou 20 fils et posts créés par un même membre en 60 secondes. 5 par défaut.
+- **Sanction** : toutes les sanctions sont possibles, jail par défaut. Pour une sanction qui a une durée, choisissez-la ou saisissez la vôtre (1 minute minimum). “**Fils supprimés seulement**” supprime les fils sans sanctionner le membre.
+
+Les salons, rôles et membres ignorés de l'anti-spam valent ici : un fil suit son salon ou son forum. Tant qu'aucun rôle ni membre n'est ignoré, l'équipe du serveur n'est pas visée, et la permission `Gérer les fils` compte comme l'équipe. Les bots et le propriétaire du serveur ne sont jamais visés.
+
+:::warning Permission requise
+Sans la permission `Gérer les fils`, RaidProtect ne peut pas supprimer les fils de la rafale, et il ne voit pas les fils privés.
+:::
+
+## 🔗 Anti-spam des invitations {#invites}
+
+Un membre qui crée trop d'invitations en peu de temps reçoit la sanction de votre choix. Les invitations de la rafale sont supprimées, comme celles qu'il crée dans les 5 minutes qui suivent.
+
+1. Faites la [commande `/settings`](../setup.md#settings).
+2. Ouvrez l'onglet “**Protection**”.
+3. Cliquez sur “**Configurer**” à côté de “**Anti-spam**”.
+4. Cliquez sur “**Configurer**” à côté de “**Invitations**”.
+5. Cliquez sur “**Activer**”, puis réglez le “**Seuil**”, les “**Bots**” et la “**Sanction**”.
+
+Le même écran s'ouvre depuis la [commande `/invites`](./invites.md), avec la [limite automatique](./invites.md#auto-limit) des invitations. Les deux réglages sont indépendants : la limite garde le serveur sous un nombre d'invitations, l'anti-spam sanctionne qui en crée trop d'un coup.
+
+- **Seuil** : 3, 5, 10 ou 20 invitations créées par un même membre en 60 secondes, ou un nombre de votre choix entre 2 et 50. 5 par défaut.
+- **Bots** : un bot qui crée des invitations (suivi d'invitations, partenariats) est ignoré par défaut. Vous pouvez le compter comme les membres : ses permissions ne le protègent alors plus, seuls “**Ignorer**” et un rôle au-dessus de celui de RaidProtect le font.
+- **Sanction** : toutes les sanctions sont possibles, jail par défaut. Pour une sanction qui a une durée, choisissez-la ou saisissez la vôtre (1 minute minimum). “**Invitations supprimées seulement**” supprime les invitations sans sanctionner le membre.
+
+Les salons, rôles et membres ignorés de l'anti-spam valent ici. Tant qu'aucun rôle ni membre n'est ignoré, l'équipe du serveur n'est pas visée. Le propriétaire du serveur n'est jamais visé.
+
+:::warning Permissions requises
+- Sans la permission `Gérer les salons`, Discord ne signale pas à RaidProtect les invitations créées : l'anti-spam ne voit rien.
+- Sans la permission `Gérer le serveur`, RaidProtect ne peut pas supprimer les invitations de la rafale.
+:::
+
 ## 🔎 Simuler un spam {#simulation}
 
 Un membre a spammé sans être sanctionné, ou au contraire un membre a été sanctionné à tort ? La **simulation** vous dit si l'anti-spam se déclencherait dans une situation précise, et pourquoi.
@@ -220,6 +264,8 @@ Pour calmer un salon très actif sans sanctionner personne, le [slowmode préven
 ## 📑 Logs de l'anti-spam {#logs}
 
 Chaque sanction est envoyée dans votre salon de logs, avec le type de spam comme motif. Pour toutes les sanctions sauf l'avertissement, un fichier contenant les messages supprimés est joint : vous pouvez le télécharger ou le déplier.
+
+Pour les fils et les invitations, le log nomme le membre et liste ce qui a été supprimé. Si le membre en crée d'autres dans les 5 minutes qui suivent, un second log les liste à leur tour.
 
 <SeparatedBox>
 <Tabs>
