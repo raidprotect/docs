@@ -225,7 +225,8 @@ const LANGUAGES: Array<{locale: string; label: string; href: string}> = [
 
 export default function ThankYou(): ReactNode {
   const {
-    i18n: {currentLocale},
+    siteConfig: {baseUrl},
+    i18n: {currentLocale, defaultLocale, locales},
   } = useDocusaurusContext();
   const currentLanguage =
     LANGUAGES.find((lang) => lang.locale === currentLocale) ?? LANGUAGES[0];
@@ -237,6 +238,17 @@ export default function ThankYou(): ReactNode {
     if (typeof window === 'undefined') return;
 
     const urlParams = new URLSearchParams(window.location.search);
+
+    // Le bot revient toujours sur une seule adresse (le portail Discord en limite le nombre)
+    // et passe la langue du serveur dans `state` : on rejoint la page de cette langue.
+    const target = urlParams.get('state');
+    if (target && target !== currentLocale && locales.includes(target)) {
+      urlParams.delete('state');
+      const prefix = target === defaultLocale ? '' : `${target}/`;
+      const query = urlParams.toString();
+      window.location.replace(`${baseUrl}${prefix}thank-you${query ? `?${query}` : ''}`);
+      return;
+    }
 
     const guildId = urlParams.get('guild_id');
     let cancelled = false;

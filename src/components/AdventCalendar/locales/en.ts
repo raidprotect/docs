@@ -141,6 +141,16 @@ const locale: AdventLocale = {
         "[Logs](/docs/features/logs) from the same channel are grouped into a single message.",
       ],
     },
+    14: {
+      emoji: '1398382705472962671',
+      title: "A tag role with tiers",
+      items: [
+        "The [Tag Role](/docs/features/tag-role#tiers) has **tiers**: the longer a member keeps the server tag, the more roles they receive.",
+        "1 tier on the free version in addition to the tag role, 4 with **Premium**, and a seniority you can set by hand for each member.",
+        "A grace time keeps the roles when the tag is removed: 1 minute, up to 1 hour with **Premium**.",
+        "[ScamLens](/docs/features/scam-images): a single log per scam incident, updated with each deleted message.",
+      ],
+    },
   },
 };
 

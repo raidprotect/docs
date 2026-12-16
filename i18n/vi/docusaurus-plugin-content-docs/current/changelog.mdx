@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Khám phá danh sách chi tiết các thay đổi đã được thực hiện trên RaidProtect.
 
+## 3.8.X Lịch Mùa Vọng tháng 12 năm 2026, phần 2 {#3-8-1}
+
+Sau [Logging Update](#3-8-0) của ngày 12, lịch Mùa Vọng tiếp tục với một điều mới mỗi ngày. Các ngày 1 đến 11 nằm ở [phần 1](#3-7-0).
+
+- **Ngày 14 (14/12), Vai trò Tag và ScamLens**:
+  - [Vai trò Tag](./features/tag-role.md#tiers): các **cấp bậc** trên mọi máy chủ. Thành viên giữ tag của máy chủ sẽ nhận thêm các vai trò theo thời gian, mỗi vai trò sau khoảng thời gian bạn chọn (tối đa 1 năm). 1 cấp bậc ở bản miễn phí ngoài vai trò của tag, và 4 với **Premium**. Các cấp bậc được thiết lập từ dòng “**Cấp bậc**” của `/tagrole`. Chúng cộng dồn hoặc thay thế nhau, tùy bạn chọn.
+  - <span className="badge-premium">Premium</span> [Thông báo cấp bậc](./features/tag-role.md#tiers): một tin nhắn nhắc đến thành viên khi họ lên một cấp bậc.
+  - Thời gian ân hạn: khi một thành viên gỡ tag, họ giữ các vai trò trong 30 giây hoặc 1 phút, và tối đa 1 giờ với **Premium**. Nếu họ đeo lại tag kịp lúc, không có gì thay đổi.
+  - Nút mới [“**Thâm niên của một thành viên**”](./features/tag-role.md#seniority): cho biết một thành viên đã đeo tag được bao lâu. Họ nhận các cấp bậc đạt được và mất các cấp không còn đạt.
+  - Nếu RaidProtect không còn quản lý được Vai trò Tag (bị gỡ quyền “**Quản lý vai trò**”, vai trò nằm trên vai trò của nó hoặc đã bị xóa), Vai trò Tag sẽ bị tắt và nhật ký của bạn cho biết lý do.
+  - [ScamLens](./features/scam-images.md): chỉ một nhật ký cho mỗi vụ lừa đảo, được cập nhật sau mỗi tin nhắn bị xóa, kèm hình phạt khi nó được áp dụng.
+
 ## 3.8.0 Logging Update (12/12/2026) {#3-8-0}
 
 Sau bản beta công khai trên các máy chủ Premium, Logging Update đến với mọi máy chủ. Các kênh nhật ký hiện tại của bạn vẫn tiếp tục nhận nhật ký chừng nào bạn chưa thay chúng trong [thiết lập nhật ký](./features/logs.md#config). Chi tiết có trong [bài viết của chúng tôi](/blog/3.8.0-logging-update).
