@@ -1,0 +1,60 @@
+---
+title: Dokumentace
+sidebar_label: Úvod
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'Režim raidu', 'Anti-spam', 'Sankce']} />
+</div>
+
+Tato dokumentace vám vysvětlí, jak RaidProtect funguje. Pošlete nám klidně svou zpětnou vazbu, abychom ji mohli zlepšit.
+Nezapomeňte [se připojit k našemu serveru Discord](https://raidprotect.bot/discord), kde se dozvíte novinky o projektu. Také se tam můžete obrátit na náš tým podpory, který odpoví na vaše dotazy k používání bota. 😄
+
+## 🚀 Začínáme s RaidProtectem {#start}
+
+Chcete-li RaidProtect začít používat, stačí ho pozvat na svůj server pomocí následujícího odkazu.
+
+<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'Pozvat RaidProtect' }} />
+<br />
+
+:::danger
+Pozor, objevují se **kopie bota**, které **používají jméno RaidProtect**. Pozvěte ho pouze z našeho oficiálního webu.
+:::
+
+### Požadavky {#requirement}
+
+Aby RaidProtect fungoval správně:
+1. **Udělte RaidProtectu oprávnění Administrátor.** Díky tomu může automaticky moderovat všechny vaše kanály.
+2. **Umístěte jeho roli na úroveň rolí administrátorů** vašeho serveru. Systém oprávnění RaidProtectu nedovoluje sankcionovat uživatele s rolí nad ním.
+
+### Instalace {#install}
+
+Jakmile RaidProtect přidáte na svůj server, spusťte příkaz [`/setup`](./setup.md#install).
+
+<DocCard item={{ type: 'link', href: '/docs/beta/setup', docId: 'setup', label: 'Řízená instalace' }} />
+<br />
+
+:::note
+Ti méně odvážní (nebo ti, kdo spěchají) si mohou jen přečíst pokyny [příkazu `/setup`](./setup.md#recommended), který shrnuje hlavní informace o každé funkci.
+:::
+
+### Používání {#use}
+
+Prohlédněte si jednotlivé části této dokumentace a zjistěte, jaké všechny funkce RaidProtect nabízí.
+
+:::info
+V dokumentaci se parametry příkazů zobrazují takto, jsou-li `(povinné)`, a takto, jsou-li `[volitelné]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/beta/language', docId: 'language', label: 'Dostupné jazyky' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/features', label: 'Funkce', description: 'Dokumentace ke každé z našich funkcí.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/guides', label: 'Naše návody', description: 'Návody, které vám co nejlépe pomohou.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/useful-links', label: 'Užitečné odkazy', description: 'Různé užitečné odkazy k RaidProtectu.' }} />
+<br />

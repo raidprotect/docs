@@ -1,0 +1,68 @@
+---
+title: 'ScamLens: slutt på spam med krypto-bilder på Discord'
+tags: [threats]
+authors: [zallom]
+image: ./assets/rp-scamlens.webp
+slug: scamlens-early-activation
+date: 2026-02-14
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+En stor spambølge knyttet til **svindelen med «kryptobilder»** førte til at vi slo på modusen `Deletion` i **RaidProtect ScamLens** tidligere enn planlagt. ScamLens er modulen vår for bildeanalyse mot svindel.
+
+![RaidProtect ScamLens, avverget trussel 14.02.2026](./assets/rp-scamlens.webp)
+
+{/* truncate */}
+
+## 🛡️ Detaljer om spammen {#threat}
+
+To massive spambølger fant sted <Timestamp value={1771023600} format="D" />, mellom <Timestamp value={1771023600} format="T" /> og <Timestamp value={1771068391} format="T" />. Over **2 500 kompromitterte kontoer** ble brukt til å sende mer enn **10 000 meldinger** med denne typen bilder. Disse tallene viser bare det som ble observert på de 340 000 serverne RaidProtect beskytter. Siden Discord har flere millioner aktive servere, anslår vi at det virkelige omfanget av angrepet er **flere hundre tusen meldinger** på tvers av plattformen.
+
+Svindelen, kalt «kryptobilder», går ut på å sende **4 bilder** i massevis som får brukere til å kjøpe svindelaktige kryptovalutaer, i så mange kanaler som mulig.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+#### Bølge 1 {#wave-1}
+![Forekomster per minutt: bølge 1 (00:00 til 01:25)](../../../../blog/3.3.1/assets/0000_0125.webp)
+
+#### Bølge 2 {#wave-2}
+![Forekomster per minutt: bølge 2 (10:21 til 11:25)](../../../../blog/3.3.1/assets/1021_1125.webp)
+
+På grunn av det store volumet av svindelmeldinger slo vi på modusen `Deletion` i **ScamLens** tidligere enn planlagt. Den ble introdusert i modusen `Learning` i [oppdatering 3.3.1](/blog/3.3.1-jail-and-mute#changelog).
+Modulen analyserer bildene som sendes på serverne dine, og sletter nå automatisk de som er identifisert som svindel (ingen konfigurasjon er nødvendig).
+
+### Hva skjer videre? {#next}
+
+Modusen `Sanction` slås på snart: i tillegg til å slette svindelbildene gir ScamLens avsenderen automatisk **én dags timeout**. Vi har valgt å ikke utestenge disse kontoene, fordi det nesten utelukkende er **kaprede kontoer**, og en utestengelse ville straffet den egentlige eieren av kontoen. Timeouten nøytraliserer trusselen umiddelbart mens eieren tar tilbake kontrollen over kontoen sin.
+
+:::info 🔒 Bevisst lukket virkemåte
+Av sikkerhetshensyn kommuniserer vi ikke, og kommer ikke til å kommunisere, om metodene ScamLens bruker for å oppdage svindel. Denne «svarte boksen»-tilnærmingen skal hindre svindlere i å tilpasse teknikkene sine for å omgå beskyttelsen vår.
+:::
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Hvordan blokkerer jeg bildespam på Discord? {#antispam-images}
+[Legg til RaidProtect](https://raidprotect.bot/invite) på serveren din. ScamLens er slått på som standard og sletter alle bilder som er oppdaget som svindel, uten ekstra konfigurasjon.
+
+#### Hvordan beskytter jeg meg mot svindelen med kryptobilder på Discord? {#arnaque-images-crypto}
+Du trenger bare å [legge til RaidProtect](https://raidprotect.bot/invite). ScamLens oppdager og sletter svindelbildene automatisk.
+
+#### Hvordan hindrer jeg spamboter på Discord-serveren min? {#anti-spam-bots}
+I tillegg til ScamLens kan du slå på RaidProtects [captcha](/docs/features/captcha) for å hindre automatiserte kontoer i å bli med på serveren din.
+
+---
+
+:::tip 📚 Nyttige ressurser
+- 🔗 [Legg til RaidProtect på serveren din](https://raidprotect.bot/invite)
+- 📘 [Les hele dokumentasjonen](https://docs.raidprotect.bot/)
+- 💡 [Send inn et forslag eller en tilbakemelding](https://suggestions.raidprotect.bot/)
+- 📣 [Følg kunngjøringene og bli med i fellesskapet](https://raidprotect.bot/discord)
+:::

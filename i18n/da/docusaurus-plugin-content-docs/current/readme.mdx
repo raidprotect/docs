@@ -1,0 +1,60 @@
+---
+title: Dokumentation
+sidebar_label: Læs mig
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'Raidtilstand', 'Antispam', 'Sanktioner']} />
+</div>
+
+Denne dokumentation forklarer, hvordan RaidProtect fungerer. Send os gerne din feedback, så vi kan gøre den bedre.
+Glem ikke at [melde dig ind på vores Discord-server](https://raidprotect.bot/discord) for at følge med i nyhederne om projektet. Her kan du også kontakte vores supportteam, som besvarer dine spørgsmål om brugen af botten. 😄
+
+## 🚀 Kom i gang med RaidProtect {#start}
+
+For at begynde at bruge RaidProtect skal du blot invitere botten til din server via følgende link.
+
+<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'Inviter RaidProtect' }} />
+<br />
+
+:::danger
+Pas på: der findes **kopier af botten**, som **bruger navnet RaidProtect**. Inviter den kun fra vores officielle websted.
+:::
+
+### Forudsætninger {#requirement}
+
+For at RaidProtect kan fungere korrekt:
+1. **Giv RaidProtect tilladelsen Administrator.** Så kan botten moderere alle dine kanaler automatisk.
+2. **Placér RaidProtects rolle på samme niveau som serverens administratorer.** Tilladelsessystemet forhindrer RaidProtect i at give sanktioner til brugere med en rolle over RaidProtects egen.
+
+### Installation {#install}
+
+Når RaidProtect er føjet til din server, skal du køre kommandoen [`/setup`](./setup.md#install).
+
+<DocCard item={{ type: 'link', href: '/docs/beta/setup', docId: 'setup', label: 'Guidet installation' }} />
+<br />
+
+:::note
+Hvis du vil have det overstået hurtigt (eller er lidt mere utålmodig), kan du blot læse vejledningen i [kommandoen `/setup`](./setup.md#recommended), som opsummerer de vigtigste oplysninger om hver funktion.
+:::
+
+### Brug {#use}
+
+Se de forskellige afsnit i denne dokumentation for at opdage alle de funktioner, RaidProtect tilbyder.
+
+:::info
+I dokumentationen vises kommandoparametre på denne måde, når de er `(påkrævede)`, og når de er `[valgfrie]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/beta/language', docId: 'language', label: 'Tilgængelige sprog' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/features', label: 'Funktionerne', description: 'Dokumentationen til hver af vores funktioner.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/guides', label: 'Vores guides', description: 'Guides, der hjælper dig bedst muligt.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/useful-links', label: 'Nyttige links', description: 'RaidProtects forskellige nyttige links.' }} />
+<br />

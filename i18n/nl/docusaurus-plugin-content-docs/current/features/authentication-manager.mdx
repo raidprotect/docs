@@ -1,0 +1,336 @@
+---
+title: Authentification Manager
+description: "De Authentification Manager van RaidProtect beschermt de toegang tot je gevoelige rollen met een echte identiteitscontrole: passkeys, pincode en OTP."
+---
+
+import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+<AuthenticationManagerMockup />
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+
+De **Authentification Manager** (AM) van RaidProtect beschermt de toegang tot je gevoeligste Discord-rollen met een echte identiteitscontrole. Dankzij passkeys (WebAuthn), pincodes en OTP krijgt een lid pas een [gevoelige rol](/nl/learn/least-privilege) nadat hij of zij zich heeft geauthenticeerd, en alleen voor een beperkte tijd. In Discord verschijnt de module onder de naam “**Authentification Manager**”.
+
+## ❓ Hoe werkt de Authentification Manager? {#working}
+
+De Authentification Manager draait op **beschermde rollen** en **tijdelijke sessies**. Wanneer een beheerder een rol met de AM beschermt:
+
+1. wordt de Discord-rol niet meer permanent toegewezen: je moet je authenticeren om hem te krijgen.
+2. Geautoriseerde leden authenticeren zich met het commando `/auth` (of met de knop “**Een rol nemen**” van een [staffpaneel](./display.mdx#staff)).
+3. Er wordt een **tijdelijke sessie** gemaakt voor de duur die voor de rol is ingesteld.
+4. Zodra de sessie verloopt, halen we de rol automatisch weg.
+
+:::info
+Elk lid moet eerst zijn **authenticatieprofiel** maken met `/auth-profile` voordat hij of zij zich kan authenticeren.
+:::
+
+Tijdens een sessie worden de Discord-acties van het lid (bans, verwijderde berichten, vastgemaakte berichten, wijzigingen aan kanalen enz.) samen met hun doel vastgelegd in het logboek van de AM: je weet wat er met elke beschermde rol is gedaan.
+
+## 🔐 Beveiligingsniveaus {#grades}
+
+Elke authenticatiemethode geeft een **beveiligingsniveau**. Elke beschermde rol vereist een minimumniveau dat het lid moet halen.
+
+| **Niveau**                                                                  | **Voorwaarde**                        |
+| --------------------------------------------------------------------------- | ------------------------------------- |
+| <Icon src="/img/icons/RankS.svg" alt="icon RankS" title=":securityRankS:"/> | Minstens één geregistreerde passkey   |
+| <Icon src="/img/icons/RankA.svg" alt="icon RankA" title=":securityRankA:"/> | OTP-code (2FA) ingeschakeld           |
+| <Icon src="/img/icons/RankB.svg" alt="icon RankB" title=":securityRankB:"/> | Versterkte pincode van 8 cijfers of meer |
+| <Icon src="/img/icons/RankC.svg" alt="icon RankC" title=":securityRankC:"/> | Versterkte pincode van 6 cijfers of meer |
+| <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | Eenvoudige pincode van 6 cijfers of meer |
+| <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | Eenvoudige pincode van 4 cijfers of meer |
+
+:::tip
+Het hoogste niveau van je ingestelde methoden wordt automatisch gebruikt. Als je bijvoorbeeld een eenvoudige pincode (niveau D) en een passkey (niveau S) hebt, is je niveau **S**.
+:::
+
+## 🛡️ Authenticatiemethoden {#methods}
+
+<SeparatedBox>
+<Tabs>
+<TabItem value="pin" label="Pincode" default>
+
+De pincode is de eenvoudigste methode. Er zijn twee modi:
+
+- **Eenvoudige pincode**: gewone invoer in een venster (4 tot 12 cijfers).
+- **Versterkte pincode**: een numeriek toetsenbord waarvan de toetsen bij elke invoer van plek wisselen (6 tot 12 cijfers), zodat niemand je code kan raden door mee te kijken.
+
+:::warning
+Te simpele pincodes worden geweigerd: herhaalde cijfers, oplopende of aflopende reeksen en veelgebruikte patronen.
+:::
+
+</TabItem>
+<TabItem value="otp" label="OTP (2FA-code)">
+
+OTP gebruikt de TOTP-standaard (Time-based One-Time Password) en is compatibel met authenticatie-apps zoals [Google Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2), [Authy](https://authy.com/), [1Password](https://1password.com/), [Dashlane](https://www.dashlane.com/) of [Bitwarden](https://bitwarden.com/).
+
+- Code van 6 cijfers die om de 30 seconden wordt vernieuwd.
+
+</TabItem>
+<TabItem value="passkey" label="Passkey (WebAuthn)">
+
+Passkeys bieden het hoogste beveiligingsniveau (niveau S). De authenticatie gebeurt in de browser met:
+
+- **Vingerafdruk** of **gezichtsherkenning** (Touch ID, Face ID, Windows Hello).
+- **Fysieke beveiligingssleutel** (YubiKey enz.).
+
+Wanneer je een passkey gebruikt, opent er een externe link in je browser, in de taal van je Discord. Zodra de verificatie is gelukt, krijg je de rol.
+
+</TabItem>
+</Tabs>
+</SeparatedBox>
+
+## 👤 Authenticatieprofiel (`/auth-profile`) {#auth-profile}
+
+Met het commando `/auth-profile` beheer je je persoonlijke authenticatieprofiel. Het werkt op elke server en in directe berichten, en je profiel is overal hetzelfde.
+
+<Settings start="authProfile" />
+
+### Eerste gebruik {#onboarding}
+
+Bij het eerste gebruik legt een welkomstscherm de niveaus, de tijdelijke sessies en de methoden uit. Klik op “**Doorgaan**” om je eerste methode in te stellen.
+
+### Authenticaties beheren {#manage-methods}
+
+Vanuit je profiel kun je:
+
+- Een **pincode** (eenvoudig of versterkt) toevoegen, wijzigen of verwijderen.
+- **2FA** (OTP) inschakelen met een QR-code of een geheime sleutel, opnieuw genereren of verwijderen.
+- Een **passkey** toevoegen vanaf de registratiepagina, of er een verwijderen. Bij elke passkey staan de naam van het apparaat en de datum van het laatste gebruik.
+- Een passkey **hernoemen**: de knop “**Passkey bewerken**”, naast “**Toevoegen**”, opent een venster met je passkeys en de nieuwe naam die je wilt geven (bijvoorbeeld `MacBook`, `iPhone`, `YubiKey`). De hernoeming wordt vastgelegd in je auditlog.
+
+Heb je al een methode, dan vragen we je je eerst te authenticeren voordat je er een toevoegt of wijzigt. Onderaan je profiel staan je niveau en de methode die je moet toevoegen om een trapje hoger te komen.
+
+:::info
+Als je een methode verwijdert, kan je niveau dalen. Je toegang tot rollen die een hoger niveau vereisen wordt dan uitgeschakeld.
+:::
+
+### Actieve sessies {#profile-sessions}
+
+Je actieve sessies, met hun vervaldatum, staan in het paneel van het commando [`/auth`](#sessions) op elke server.
+
+### Auditlog {#profile-audit}
+
+Je profiel toont de 3 laatste acties op je account. De knop “**Alle logs bekijken**” opent het volledige logboek, met paginering, inclusief de betreffende server.
+
+### Account resetten {#reset}
+
+Met de knop “**Ik ben mijn auths vergeten**” reset je je account volledig. Deze actie:
+
+- verwijdert al je authenticatiemethoden (pincode, 2FA, passkeys);
+- schakelt je toegang tot beschermde rollen op alle servers uit;
+- dwingt je om alles opnieuw in te stellen.
+
+:::danger
+Deze actie is onomkeerbaar. Al je toegang wordt onmiddellijk ingetrokken.
+:::
+
+## 🔑 Authenticeren (`/auth`) {#auth}
+
+Met het commando `/auth` authenticeer je je om een beschermde rol te krijgen.
+
+Gebruik het commando: ```/auth [role]```
+
+### Authenticatieproces {#auth-flow}
+
+1. Gebruik het commando `/auth` op de server, of klik op “**Een rol nemen**” in een staffpaneel.
+2. Een menu toont de beschikbare rollen met hun vereiste niveau en sessieduur.
+3. Kies een of meer rollen (maximaal 10). Eén enkele authenticatie, op het niveau van de strengste rol, opent ze allemaal.
+4. Kies een authenticatiemethode uit de methoden die het niveau van de rol halen.
+5. Voer de verificatie uit (pincode, OTP of passkey).
+6. Bij succes kennen we je de Discord-rol(len) toe en maken we voor elke rol een sessie. De sessies worden vastgelegd in de logs van de Authentification Manager.
+
+:::info
+Alleen rollen waaraan je bent toegewezen met de status **Actief** verschijnen in het menu.
+:::
+
+### Sessies beheren {#sessions}
+
+Het paneel `/auth` toont je actieve sessies. Voor elke sessie kun je:
+
+- **Sessie verlengen**: authenticeer je opnieuw om weer voor de volledige duur door te gaan.
+- **Verbinding verbreken**: de sessie wordt onmiddellijk ingetrokken en de Discord-rol wordt weggehaald.
+
+### Beveiliging {#auth-security}
+
+- **Waarschuwing**: vanaf 3 mislukte pogingen verschijnt een waarschuwing.
+- **Vergrendeling**: na 5 mislukte pogingen wordt je account 1 uur vergrendeld.
+- **Reset**: na 10 mislukte pogingen wordt je account gereset en worden al je toegangsrechten ingetrokken.
+
+## ⚙️ Serverconfiguratie {#auth-settings}
+
+Het configuratiepaneel van de Authentification Manager open je op twee manieren:
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Bescherming**”.
+3. Klik op “**Instellen**” naast “**Authentification Manager**”.
+
+Het paneel vervangt dan het dashboard, met een knop “**Terug**” om terug te keren naar het tabblad Bescherming. Je kunt ook direct het commando `/auth-settings` gebruiken, dat hetzelfde paneel opent.
+
+<Settings start="auth" />
+
+:::info
+Het commando `/auth-settings` is standaard voorbehouden aan beheerders. Wil je dat een manager zonder beheerdersrechten het kan gebruiken, geef hem dan toestemming in **Serverinstellingen > Integraties > RaidProtect**.
+:::
+
+### Machtigingen {#permissions}
+
+| **Rol**         | **Toegang**                                                               |
+| --------------- | ------------------------------------------------------------------------- |
+| Eigenaar        | Volledige toegang                                                         |
+| Beheerder       | Volledige toegang (behalve als de machtiging Beheerder afkomstig is van een rol die door de AM wordt beschermd) |
+| Manager         | Beperkte toegang: moet zich authenticeren, beheert alleen de rollen en gebruikers onder hem of haar en kan de serverconfiguratie niet wijzigen |
+
+#### Authenticatie van managers {#manager-auth}
+
+Een manager die geen eigenaar of beheerder is, moet zich bij elke opening van het paneel authenticeren. We bieden de methoden aan die het **minimumniveau van managers** halen: “**Authenticeren met pincode**”, “**Authenticeren met OTP**” of “**Authenticeren met Passkey**”. De versterkte pincode voer je in op het toetsenbord met door elkaar geschudde toetsen.
+
+Dezelfde beveiligingen als bij `/auth` gelden: een waarschuwing vanaf 3 mislukte pogingen, een vergrendeling van een uur bij 5 en een accountreset bij 10.
+
+### Serverinstellingen {#server-settings}
+
+Klik op “**Bewerken**” naast “**Serverconfiguratie**” om het venster “**Serverconfiguratie Authenticatie**” te openen:
+
+- **Standaard sessieduur**: de duur die voor nieuwe rollen wordt voorgesteld, in het formaat `30m`, `2h` of `1d`. Tot 8 uur in de gratis versie, 24 uur in de [premium](/nl/premium)-versie. Standaard: 10 minuten.
+- **Standaard minimumniveau**: het niveau dat voor nieuwe rollen wordt voorgesteld. Standaard: A.
+- **Minimumniveau van managers**: het niveau dat een manager moet halen om het paneel te openen. Standaard: A.
+- **Webhook-URL (leeg laten om te wissen)**: Discord-webhook die de logs van de AM ontvangt (optioneel). Alleen URL's van Discord-webhooks worden geaccepteerd.
+
+Managers kunnen deze instellingen niet wijzigen.
+
+### Tabblad Rollen {#roles-tab}
+
+Het tabblad Rollen toont je beschermde rollen met hun niveau, sessieduur en aantal gebruikers. Onder de tabbladen toont het blok “**Laatste sessies**” de meest recente sessie en opent “**Alles bekijken**” de lijst van alle sessies.
+
+:::info
+**Limieten:** 3 rollen in de gratis versie, 10 rollen in de [premium](/nl/premium)-versie. Uitgeschakelde rollen nemen nog steeds een plek in.
+:::
+
+#### Een rol toevoegen {#add-role}
+
+1. Open het paneel van de Authentification Manager (zie [hierboven](#auth-settings)).
+2. Klik in het tabblad “**Rollen**” op “**Toevoegen**”.
+3. Kies de **Discord-rol** die je wilt beschermen.
+4. Kies het **minimale beveiligingsniveau**.
+5. Geef de **sessieduur** op.
+6. Kies een **aanpak voor het toevoegen** (zie hieronder).
+7. We detecteren de leden die deze rol al hebben: pas de selectie aan en klik op “**Uitnodigingen versturen**” (of op “**Overslaan**”).
+
+Elk gekozen lid wordt aan de rol gekoppeld met de status **Actief** als zijn of haar niveau volstaat, anders **Uitgenodigd**: het lid krijgt dan een dm met het verzoek `/auth-profile` in te stellen.
+
+<SettingsModal name="authAddRole" />
+
+We weigeren een rol die door een integratie wordt beheerd, een rol die in het Onboarding van Discord wordt gebruikt, een rol die boven de rol van RaidProtect of boven jouw rol staat, en een rol die al beschermd is.
+
+##### Aanpakken voor het toevoegen {#strategies}
+
+| **Aanpak** | **Effect** |
+|---|---|
+| “**Deze rol gebruiken zoals hij is**” | De gekozen rol wordt direct de beschermde rol. Dit is de standaardkeuze. |
+| “**Een aparte permissierol maken**” | We maken een rol `🔑 <naam van de rol>` met de oorspronkelijke permissies, direct onder de gekozen rol, en legen de permissies van de oorspronkelijke rol. De oorspronkelijke rol behoudt permanent zijn kleur en weergave, de nieuwe rol is degene die wordt beschermd. |
+
+:::tip
+Wordt je rol **apart weergegeven** in de ledenlijst, kies dan “**Een aparte permissierol maken**”: je leden houden hun rol permanent zichtbaar en de gevoelige permissies worden alleen toegewezen tijdens geauthenticeerde sessies.
+
+Bij een aparte rol gaan ook de kanaalmoderatiepermissies van de weergaverol over naar de rol `🔑`. Voor een beheerdersrol laat de optie “**Alle kanalen zichtbaar houden buiten een sessie**” de weergaverol buiten sessies alle kanalen zien; zonder die optie ziet de rol niets meer zonder de machtiging Beheerder.
+:::
+
+#### Beheerdersrollen beschermen vanuit `/audit` {#audit-bulk}
+
+De controle van de beheerdersrollen in de [audit](./audit.md) biedt “**Alles toevoegen**”: je beschermt in één keer de beheerdersrollen die nog niet beschermd zijn, maximaal 5 rollen per keer en binnen de grens van je vrije plekken. Alleen rollen die onder RaidProtect en onder je hoogste rol staan, worden voorgesteld.
+
+#### Een rol bewerken {#edit-role}
+
+Klik op “**Bewerken**” op de regel van de rol om de bijbehorende kaart te openen (minimumniveau, sessieduur, toegewezen gebruikers) en klik daarna op “**Bewerken**” om het minimumniveau en de sessieduur te wijzigen.
+
+#### Een rol in- of uitschakelen {#toggle-role}
+
+Vanuit de kaart van de rol zet “**Uitschakelen**” de rol op pauze zonder hem te verwijderen: er worden geen sessies meer voor gemaakt. Lopende sessies worden ingetrokken en de Discord-rol wordt weggehaald bij de betreffende leden. “**Inschakelen**” zet de rol weer in dienst, binnen de grens van je plekken.
+
+#### Een rol verwijderen {#delete-role}
+
+“**Wissen**” haalt de rol definitief uit de Authentification Manager, samen met alle toewijzingen van gebruikers. Er wordt om bevestiging gevraagd.
+
+### Tabblad Gebruikers {#users-tab}
+
+Het tabblad Gebruikers toont de leden die aan minstens één beschermde rol zijn gekoppeld, met hun niveau, aantal rollen en managerstatus.
+
+:::info
+**Limieten:** 20 gebruikers in de gratis versie, 50 in de [premium](/nl/premium)-versie.
+:::
+
+#### Een gebruiker toevoegen {#add-user}
+
+1. Open het tabblad “**Gebruikers**”.
+2. Klik op “**Toevoegen**”.
+3. Kies de **gebruiker** en de **authenticatierol** die je hem of haar toewijst.
+
+Het lid krijgt een dm: de rol is direct te gebruiken als zijn of haar niveau volstaat, anders wordt het lid uitgenodigd een methode van voldoende niveau in te stellen.
+
+:::info
+Uitnodigingen zijn beperkt om spam te voorkomen. Geblokkeerde uitnodigingen kun je later opnieuw versturen vanaf de kaart van het lid.
+:::
+
+#### Gebruikerskaart en statussen {#member-status}
+
+Klik op “**Beheren**” om de kaart van een lid te openen: zijn of haar niveau, ID, of het lid manager is, en elk van zijn of haar rollen met de status. Met de rolkiezer kun je rollen toevoegen of weghalen.
+
+| **Status**   | **Beschrijving**                                                  |
+| ------------ | ----------------------------------------------------------------- |
+| Uitgenodigd  | Het lid is toegevoegd, maar zijn of haar niveau volstaat nog niet (profiel moet nog worden ingesteld) |
+| In afwachting | Wacht op goedkeuring: klik op “**Goedkeuren**”                   |
+| Actief       | Het lid kan zich authenticeren om de rol te krijgen               |
+| Uitgeschakeld | De toegang is opgeschort: klik op “**Herstellen**” om hem te heractiveren |
+
+#### Tot manager benoemen {#promote-manager}
+
+“**Tot manager benoemen**” geeft het lid toegang tot het configuratiepaneel, op voorwaarde dat het lid het minimumniveau van managers haalt. Een manager beheert de gebruikers en rollen onder hem of haar. “**Manager verwijderen**” haalt die toegang weer weg.
+
+#### Een gebruiker verwijderen {#delete-user}
+
+“**Gebruiker verwijderen**” haalt het lid uit alle beschermde rollen van de server. Er wordt om bevestiging gevraagd.
+
+### Tabblad Logs {#logs-tab}
+
+Het tabblad Logs toont het logboek van de Authentification Manager, met paginering: verleende, verlengde of ingetrokken sessies, configuratiewijzigingen enz. De knop in de vorm van een oog opent de details van een vermelding (gebruiker, actie, type, datum, rol en doel). De logs worden ook naar de ingestelde webhook gestuurd.
+
+### Sessies {#sessions-tab}
+
+Er is geen apart tabblad: het blok “**Laatste sessies**” van het tabblad Rollen toont de meest recente sessie en “**Alles bekijken**” opent de lijst van alle sessies van de server met hun status (Actief, Verlopen, Ingetrokken). “**Bekijken**” toont de details van een sessie en de laatste acties.
+
+### Bescherming van het Onboarding {#onboarding-protection}
+
+Wordt een beschermde rol toegevoegd aan de vragen van het Onboarding van Discord, dan halen we de rol automatisch uit de vraag en leggen we dat vast in de logs: anders zou elke nieuwkomer de rol kunnen krijgen zonder zich te authenticeren.
+
+### Einde van Premium {#premium-end}
+
+Wanneer een [Premium](/nl/premium)-abonnement afloopt, worden de actieve rollen boven de 3 automatisch uitgeschakeld (de oudste blijven behouden) en worden sessieduren van meer dan 8 uur teruggebracht tot 8 uur.
+
+## Veelgestelde vragen {#faq}
+
+### Welke authenticatiemethoden zijn er?
+
+Er zijn drie methoden: de pincode (eenvoudig of versterkt), OTP (2FA-code volgens de TOTP-standaard) en passkeys (WebAuthn). Passkeys bieden het hoogste beveiligingsniveau (niveau S).
+
+### Waar stel ik de Authentification Manager in?
+
+In `/settings`, tabblad Bescherming, door op “Instellen” naast “Authentification Manager” te klikken, of direct met het commando `/auth-settings`.
+
+### Wat gebeurt er als een sessie verloopt?
+
+We halen de beschermde rol automatisch weg bij het lid. Het lid moet zich opnieuw authenticeren met `/auth` om de rol weer te krijgen, of de sessie verlengen voordat die verloopt.
+
+### Wat als ik mijn authenticatiegegevens kwijt ben?
+
+Met de knop “Ik ben mijn auths vergeten” in je profiel `/auth-profile` reset je je account volledig: al je methoden worden verwijderd en je toegang wordt ingetrokken. Deze actie is onomkeerbaar en vereist een volledige nieuwe configuratie.
+
+### Hoeveel rollen kun je met de Authentification Manager beschermen?
+
+Je kunt 3 rollen beschermen in de gratis versie en 10 rollen in de premiumversie, voor respectievelijk 20 en 50 gebruikers. Sessies duren maximaal 8 uur in de gratis versie en 24 uur in de premiumversie.
+
+### Kan een manager alles wijzigen?
+
+Nee. Een manager moet zich bij elke opening van het paneel authenticeren, beheert alleen de rollen en gebruikers onder hem of haar en kan de serverconfiguratie niet wijzigen.

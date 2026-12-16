@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Blogi",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Tutustu Discord-tietoturvabotti RaidProtectin blogiin: päivitykset, uudet ominaisuudet, yhteisöuutiset ja uudet käännökset.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Blogi",
+    "description": "The label for the left sidebar"
+  }
+}

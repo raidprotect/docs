@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "ब्लॉग",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Discord सुरक्षा बॉट RaidProtect का ब्लॉग पढ़ें: अपडेट, नए फ़ीचर, कम्युनिटी की ख़बरें और नए अनुवाद।",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "ब्लॉग",
+    "description": "The label for the left sidebar"
+  }
+}

@@ -1,0 +1,60 @@
+---
+title: Документація
+sidebar_label: Вступ
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Капча', 'Режим рейду', 'Антиспам', 'Санкції']} />
+</div>
+
+Ця документація пояснює, як працює RaidProtect. Не вагайтеся надсилати нам свої відгуки, щоб ми могли її покращити.
+Не забудьте [приєднатися до нашого сервера Discord](https://raidprotect.bot/discord), щоб бути в курсі новин проєкту. Там також працює наша команда підтримки, яка відповість на ваші запитання щодо користування ботом. 😄
+
+## 🚀 Початок роботи з RaidProtect {#start}
+
+Щоб почати користуватися RaidProtect, достатньо запросити його на свій сервер за наведеним нижче посиланням.
+
+<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'Запросити RaidProtect' }} />
+<br />
+
+:::danger
+Увага: під назвою RaidProtect поширюються **копії бота**. Запрошуйте його лише з нашого офіційного сайту.
+:::
+
+### Вимоги {#requirement}
+
+Щоб RaidProtect працював належним чином:
+1. **Надайте RaidProtect дозвіл «Адміністратор».** Це дає йому змогу автоматично модерувати всі ваші канали.
+2. **Розмістіть його роль на рівні ролей адміністраторів** вашого сервера. Через систему дозволів RaidProtect не може карати користувачів, чия роль розташована вище за його власну.
+
+### Встановлення {#install}
+
+Коли RaidProtect додано на ваш сервер, виконайте команду [`/setup`](./setup.md#install).
+
+<DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Покрокове встановлення' }} />
+<br />
+
+:::note
+Для найменш терплячих (або найзапопадливіших) достатньо прочитати підказки [команди `/setup`](./setup.md#recommended), де коротко зібрано головне про кожну функцію.
+:::
+
+### Користування {#use}
+
+Перегляньте розділи цієї документації, щоб дізнатися про всі можливості RaidProtect.
+
+:::info
+У документації параметри команд позначено так: `(обов’язкові)` і `[необов’язкові]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Доступні мови' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/features', label: 'Функції', description: 'Документація кожної з наших функцій.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Наші посібники', description: 'Посібники, які допоможуть вам якнайкраще.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Корисні посилання', description: 'Різні корисні посилання RaidProtect.' }} />
+<br />

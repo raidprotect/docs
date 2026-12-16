@@ -1,0 +1,287 @@
+---
+title: Moderare
+description: "Comenzile de moderare RaidProtect (ban, kick, mute, jail, warn) și ModView centralizat îi ajută pe moderatorii tăi să gestioneze serverul Discord."
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
+
+{/* <ModerationMockup /> : depășit în 3.5.0 (etichetele selectorului de sancțiune și ale meniului „Deschide Modview”) */}
+
+import Icon from "@site/src/components/Icon";
+
+Pentru a ușura munca moderatorilor tăi, RaidProtect include comenzi de moderare foarte practice, care îți permit să interacționezi direct cu funcțiile native Discord, precum **[ban](/ro/learn/discord-sanctions)** și **excluderea** utilizatorilor.
+
+Pe lângă aceste acțiuni, RaidProtect trimite mesaje private utilizatorului sancționat pentru a-i explica motivul sancțiunii, iar acest lucru este înregistrat și în [istoricul sancțiunilor](./sanctions.mdx) și în logurile serverului, pentru urmărirea ta.
+
+:::info
+Comenzile de sancțiune (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`...), precum și `/nick`, `/clear` și `/slowmode`, pot fi [folosite prin prefix](../guides/prefix). `/modview`, `/note`, `/snipe` și `/onduty` nu pot.
+:::
+
+:::info
+Toate comenzile de sancțiune acceptă opțiunea `[--silent]` pentru a nu notifica ținta în mesaje private. Mesajele private de notificare (kick, softban, ban temporar) conțin un buton cu o invitație pe server.
+
+`/ban`, `/tempban`, `/softban`, `/kick`, `/jail` și `/tempjail` acceptă și `[--delete-invites]`: după aplicarea sancțiunii, RaidProtect [șterge invitațiile create de membru](./sanctions.mdx#delete-invites). Fără opțiune, decide setarea serverului.
+:::
+
+## 🔍 Vizualizarea de moderare a unui membru {#modview}
+
+Comanda `/modview` deschide o **vizualizare de moderare centralizată** despre un membru, grupată într-un singur răspuns:
+
+- **ultimele sale sancțiuni**, cu butonul „**Vezi toate sancțiunile**”;
+- **nota sa de moderare** internă, modificabilă cu „**Modifică**” (vezi [`/note`](#note));
+- **ultimul său mesaj șters**, cu linkul „**Vezi toate mesajele șterse (1h)**” (vezi [`/snipe`](#snipe));
+- **conturile sale legate**, dacă serverul tău are acces la [conturile duble](./alt-accounts.md), cu butonul „**Gestionează**” pentru moderatorii care pot da ban;
+- selectorul „**Sancționează utilizatorul**” pentru a acționa imediat.
+
+Folosește comanda: ```/modview (user) [public]```
+
+Înlocuiește `(user)` cu mențiunea sau ID-ul dorit.
+
+Cu opțiunea `[public]` sau butonul „**Fă public**” de sub fișă, [publici fișa în canal](./sanctions.mdx#public) pentru ca toată echipa să o consulte. Este publicată completă: inclusiv nota internă, conturile legate și ultimul mesaj șters. Butonul deschide mai întâi o fereastră de confirmare, apoi șterge copia ta privată.
+
+:::tip
+Comanda este accesibilă și prin meniul contextual: clic dreapta pe un profil → **Aplicații** → **Deschide Modview**.
+:::
+
+## 🖱️ Sancționează prin meniul contextual {#context-menu}
+
+Pe lângă comenzile slash, poți sancționa un membru direct din profilul său, cu clic dreapta: **Aplicații** → **Sanction User**.
+
+Se deschide atunci o fereastră în care poți completa:
+- **Tip de sancțiune**: tipul de sancțiune de aplicat (obligatoriu).
+- **Durată**: o durată, pentru un ban, un timeout sau un jail (opțional, ex.: `1d 2h 30m`).
+- **Motiv**: motivul sancțiunii.
+- **Opțiuni**: „**Fă sancțiunea silențioasă**” nu trimite mesaj privat persoanei sancționate. „**Șterge invitațiile lui**” șterge invitațiile create de membru, pentru un ban, un softban, o excludere sau un jail; cu caseta goală, decide [setarea serverului](./sanctions.mdx#delete-invites).
+
+Tipurile propuse depind de permisiunile tale pentru fiecare comandă (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inclusiv setările Integrărilor Discord. Jailul apare doar dacă un [rol Jail](./sanctions.mdx#jail) este configurat.
+
+## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Dă ban unui utilizator {#ban}
+
+Comanda `/ban` îți permite să interzici accesul unui utilizator pe serverul tău, definitiv sau pentru o durată dată.
+
+Folosește comanda: ```/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+Înlocuiește `(user)` cu mențiunea sau ID-ul dorit și `[reason]` cu motivul sancțiunii.
+
+- `[duration]`: dacă este completată, banul devine temporar (ca și cu [`/tempban`](#tempban)).
+- `[--delete-messages]`: durata istoricului de șters (de exemplu `1h`, `1d`, `7d`). Discord limitează ștergerea la maximum 7 zile. Fără această opțiune, se aplică valoarea [ștergerii mesajelor la ban](./sanctions.mdx#ban-delete).
+- `[--delete-invites]`: șterge invitațiile create de membru, după aplicarea sancțiunii (vezi [Invitațiile membrului sancționat](./sanctions.mdx#delete-invites)).
+- `[--silent]`: nu trimite mesaj privat țintei.
+
+:::tip
+Poți da ban unui utilizator pe baza [ID-ului său Discord](../guides/id), chiar dacă nu este conectat sau prezent pe serverul tău.
+:::
+
+### <Icon src="/img/icons/SanctionsBANTemp.svg" alt="icon SanctionsBANTemp" title=":iconSanctionsBANTemp:"/>  Dă ban temporar unui utilizator {#tempban}
+
+Comanda `/tempban` îți permite să interzici temporar accesul unui utilizator pe serverul tău.
+
+Folosește comanda: ```/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+Înlocuiește `(user)` cu mențiunea sau ID-ul dorit, `(duration)` cu durata banului și `[reason]` cu motivul sancțiunii. Parametrul `[--delete-messages]` permite ștergerea istoricului de mesaje al membrului (până la 7 zile).
+
+### <Icon src="/img/icons/SanctionsSOFTBAN.svg" alt="icon SanctionsSOFTBAN" title=":iconSanctionsSOFTBAN:"/> Softban unui utilizator {#softban}
+
+Comanda `/softban` dă ban, apoi ridică imediat banul unui membru. Astfel poți **șterge istoricul mesajelor sale** fără a-l exclude definitiv de pe server: poate reveni cu o invitație nouă.
+
+Folosește comanda: ```/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+Înlocuiește `(member)` cu mențiunea sau ID-ul dorit și `[reason]` cu motivul sancțiunii. Parametrul `[--delete-messages]` permite alegerea duratei mesajelor de șters.
+
+:::tip
+Softbanul este deosebit de potrivit pentru **conturile sparte**: se curăță spamul și se eliberează contul, fără a-l exclude definitiv pe membru după ce își securizează contul.
+:::
+
+### <Icon src="/img/icons/SanctionsUNBAN.svg" alt="icon SanctionsUNBAN" title=":iconSanctionsUNBAN:"/> Ridică banul unui utilizator {#unban}
+
+Comanda `/unban` îți permite să ridici banul unui utilizator care a primit anterior ban, permițându-i astfel să intre din nou pe serverul tău.
+
+Folosește comanda: ```/unban (user) [--silent] [reason]```
+
+Înlocuiește `(user)` cu ID-ul dorit și `[reason]` cu motivul ridicării banului.
+
+## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> Exclude un utilizator {#kick}
+
+Comanda `/kick` îți permite să excluzi un membru de pe serverul tău fără a-i da ban. Utilizatorul va putea intra din nou pe server dacă are o invitație validă.
+
+Folosește comanda: ```/kick (member) [--delete-invites] [--silent] [reason]```
+
+Înlocuiește `(member)` cu mențiunea sau ID-ul dorit și `[reason]` cu motivul sancțiunii.
+
+## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> Pune în timeout (sau mute) un utilizator {#timeout}
+
+Comanda `/mute` îți permite să restricționezi temporar capacitatea unui membru de a interacționa pe server. În această perioadă, membrul nu va putea trimite mesaje, reacționa, intra pe canale vocale sau trimite mesaje private altor membri.
+
+Folosește comanda: ```/mute (member) (duration) [--force-timeout] [--silent] [reason]```
+
+Înlocuiește `(member)` cu mențiunea sau ID-ul dorit, `(duration)` cu durata mute-ului (ex.: `10m`, `1h`, `1d`) și `[reason]` cu motivul sancțiunii.
+
+:::tip
+Opțiunea `[--force-timeout]` (alias `ft` în prefix) permite să ocolești regula pragului și să forțezi folosirea timeoutului Discord, chiar dacă un rol Mute este configurat. Durata nu poate depăși atunci 28 de zile.
+
+Poți configura un [rol Mute](./sanctions.mdx#mute) și un [prag de mute](./sanctions.mdx#mute-threshold) în `/settings`, fila „**Moderare**”, „**Sancțiuni**”, rândul „**Mute**”. Peste pragul definit, botul va aplica automat rolul Mute în loc de timeoutul Discord, permițând durate mai mari de 28 de zile.
+:::
+
+### <Icon src="/img/icons/SanctionsUNTIMEOUT.svg" alt="icon SanctionsUNTIMEOUT" title=":iconSanctionsUNTIMEOUT:" /> Ridică timeoutul unui utilizator {#untimeout}
+
+Comanda `/unmute` îți permite să retragi imediat restricțiile unui membru aflat în timeout, redându-i toate capacitățile de interacțiune pe server.
+
+Folosește comanda: ```/unmute (member) [--silent] [reason]```
+
+Înlocuiește `(member)` cu mențiunea sau ID-ul dorit și `[reason]` cu motivul retragerii timeoutului.
+
+## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> Pune un utilizator în jail {#jail}
+
+Comanda `/jail` îți permite să izolezi un membru atribuindu-i un rol restrictiv. Scopul jailului este de a oferi o alternativă la ban: membrul păstrează un acces foarte limitat la server, în loc să fie complet exclus.
+
+Folosește comanda: ```/jail (member) [--delete-invites] [--silent] [reason]```
+
+Înlocuiește `(member)` cu mențiunea sau ID-ul dorit și `[reason]` cu motivul sancțiunii.
+
+:::warning
+[Rolul Jail](./sanctions.mdx#jail) trebuie configurat prin `/settings` înainte de a putea folosi această comandă. Modulele automate, în schimb, revin la un timeout atunci când niciun rol Jail nu este configurat. Un membru pus în jail este deconectat și de pe canalul său vocal.
+:::
+
+### <Icon src="/img/icons/SanctionsJAILTemp.svg" alt="icon SanctionsJAILTemp" title=":iconSanctionsJAILTemp:" /> Pune temporar un utilizator în jail {#tempjail}
+
+Comanda `/tempjail` îți permite să pui temporar un membru în jail pentru o durată definită.
+
+Folosește comanda: ```/tempjail (member) (duration) [--delete-invites] [--silent] [reason]```
+
+Înlocuiește `(member)` cu mențiunea sau ID-ul dorit, `(duration)` cu durata jailului și `[reason]` cu motivul sancțiunii.
+
+### <Icon src="/img/icons/SanctionsUNJAIL.svg" alt="icon SanctionsUNJAIL" title=":iconSanctionsUNJAIL:" /> Eliberează un utilizator {#unjail}
+
+Comanda `/unjail` îți permite să retragi rolul Jail al unui membru, redându-i accesul normal la server.
+
+Folosește comanda: ```/unjail (member) [--silent] [reason]```
+
+Înlocuiește `(member)` cu mențiunea sau ID-ul dorit și `[reason]` cu motivul eliberării.
+
+Un membru în carantină (vârstă minimă a contului, carantină Discord) nu este în jail: `/unjail` îl refuză și indică cum se ridică carantina sa.
+
+## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> Avertizează un utilizator {#warn}
+
+Comanda `/warn` îți permite să avertizezi oficial un membru printr-un mesaj privat trimis de bot.
+
+Folosește comanda: ```/warn (member) [--silent] [reason]```
+
+Înlocuiește `(member)` cu mențiunea sau ID-ul dorit și `[reason]` cu motivul avertismentului.
+
+## 📝 Notă de moderare {#note}
+
+Comanda `/note` permite adăugarea sau modificarea **notei de moderare interne** a unui membru, fără a trece prin [`/modview`](#modview). Nota este vizibilă doar moderatorilor.
+
+Folosește comanda: ```/note (user)```
+
+Înlocuiește `(user)` cu mențiunea sau ID-ul dorit. Se deschide o fereastră pentru a scrie sau a modifica nota, până la 300 de caractere. Adăugarea, modificarea și ștergerea unei note sunt înregistrate în [logurile de moderare](#logs).
+
+## 🏷️ Schimbă porecla unui membru {#nick}
+
+Comanda `/nick` îți permite să modifici porecla unui membru pe server sau să o resetezi.
+
+Folosește comanda: ```/nick (user) [pseudo]```
+
+Înlocuiește `(user)` cu mențiunea sau ID-ul dorit. Parametrul `[pseudo]` este noua poreclă de aplicat (maximum 32 de caractere). Dacă este omis, porecla membrului este resetată.
+
+:::info
+Comanda necesită permisiunea Discord **Gestionează poreclele** și este accesibilă și prin aliasurile `nickname`, `rename` și `setnick` ca [comandă prin prefix](../guides/prefix). Modificările sunt înregistrate în logurile serverului.
+:::
+
+## 🧹 Șterge un grup de mesaje {#clear}
+
+Comanda `/clear` îți permite să ștergi rapid un anumit număr de mesaje dintr-un canal text. Poți specifica un utilizator pentru a șterge doar mesajele lui.
+
+Folosește comanda: ```/clear (amount) [user]```
+
+Înlocuiește `(amount)` cu numărul de mesaje pe care vrei să le ștergi (de la 2 la 100). Adaugă `[user]` folosind mențiunea sau ID-ul pentru a viza doar mesajele sale din canal. În prefix, comanda răspunde și la aliasul `clean`.
+
+## 🕒 Activează slowmode într-un canal {#slowmode}
+
+Comanda `/slowmode` îți permite să activezi sau să modifici modul lent al unui canal, pentru a limita frecvența mesajelor trimise de utilizatori.
+
+Folosește comanda: ```/slowmode (delay) [duration] [channel] [reason] [--silent]```
+
+- Înlocuiește `(delay)` cu timpul dorit între fiecare mesaj (de ex.: `5s`, `1m`, `10m`, `1h`, până la 6 ore; `0` pentru a dezactiva).
+- Adaugă `[duration]` pentru a dezactiva automat slowmode după această durată (de ex. `30m`, `2h`).
+- Adaugă `[channel]` dacă vrei să aplici slowmode unui alt canal decât cel în care scrii comanda.
+- Adaugă `--silent` pentru a nu anunța nimic în canal.
+- Adaugă `[reason]` pentru a preciza motivul, care va fi înregistrat în logurile serverului.
+
+## 🕵️ Recuperează un mesaj șters {#snipe}
+
+Comanda `/snipe` afișează **mesajele șterse** dintr-un canal, pagină cu pagină, de la cel mai recent la cel mai vechi. Merge înapoi cât permit [mesajele din memorie](./logs.md#cache): **30 de minute** în versiunea gratuită, **24 de ore** în [Premium](/ro/premium). Partea snipe a comenzii `/modview` urmează aceeași fereastră.
+
+Folosește comanda: ```/snipe [user] [--channel=#channel]```
+
+- Fără argument: afișează mesajele șterse din canalul curent.
+- Cu `[user]`: afișează doar mesajele șterse ale acelui utilizator.
+- Cu `[--channel]`: caută într-un alt canal decât cel în care scrii comanda.
+
+Din răspuns, poți **sancționa autorul** unui mesaj. Răspunsul este vizibil doar pentru tine.
+
+:::warning
+`/snipe` vede doar mesajele pe care RaidProtect le păstrează în memorie, timp de 30 de minute (24 de ore în [Premium](/ro/premium)). Acestea sunt păstrate doar dacă „**Memorarea în cache a mesajelor**” este activată (`/settings`, fila „**Utilitare**”, dezactivată implicit) sau dacă [anti-spam](./anti-spam.mdx) ori [rapoartele](./reports.md) sunt active, ceea ce o activează din oficiu: folosirea `/snipe` în acel moment înscrie setarea, care rămâne activă chiar dacă anti-spam și rapoartele sunt oprite mai târziu. Altfel, comanda indică faptul că memoria cache a mesajelor este dezactivată și propune unui administrator să o activeze (sau unui membru autorizat să folosească `/settings` atunci când permisiunile Integrărilor sunt aplicate).
+:::
+
+Pentru a activa memorarea în cache a mesajelor:
+
+1. Dă [comanda `/settings`](../setup.md#settings).
+2. Deschide fila „**Utilitare**”.
+3. Apasă „**Activează**” lângă „**Memorarea în cache a mesajelor**”.
+
+:::info
+Aceste mesaje rămân în memorie 30 de minute (24 de ore în [Premium](/ro/premium)) și nu sunt niciodată scrise în baza de date. Comanda `/privacy` afișează ce păstrează RaidProtect despre serverul tău.
+:::
+
+## 🟢 Rol de serviciu {#onduty}
+
+**Rolul de serviciu** le permite moderatorilor tăi să arate că sunt disponibili: cu comanda `/onduty`, fiecare se pune în serviciu sau în afara serviciului, iar noi adăugăm sau retragem rolul configurat.
+
+Folosește comanda: ```/onduty```
+
+Răspunsul este vizibil doar pentru tine. Același efect este disponibil cu butonul „**În serviciu**” al unui [panou staff (`/display staff`)](./display.mdx#staff).
+
+### Configurează rolul de serviciu {#onduty-config}
+
+1. Dă [comanda `/settings`](../setup.md#settings).
+2. Deschide fila „**Utilitare**”.
+3. Apasă „**Configurează**” lângă „**Rol de serviciu**”.
+4. Alege un rol existent din selector sau apasă „**Creează unul pentru mine**” (creăm un rol `În serviciu` fără nicio permisiune).
+
+<Settings start="onduty" />
+
+:::warning
+Rolul de serviciu este luat în regim de autoservire de moderatorii tăi: nu trebuie să aibă nicio permisiune sensibilă. Refuzăm un rol care are Administrator, Gestionează serverul, Gestionează rolurile, Gestionează canalele, Gestionează webhookurile, Gestionează mesajele, Gestionează firele, Gestionează expresiile, Gestionează evenimentele, Exclude membri sau Interzice accesul membrilor. RaidProtect trebuie să aibă și el permisiunea **Gestionează rolurile**, cu un rol plasat deasupra rolului de serviciu. Sub eroare, butonul „**Retrage aceste permisiuni**” le retrage din rol în locul tău: este nevoie de permisiunea **Gestionează rolurile** și de un rol mai înalt decât acesta, iar tu nu poți retrage o permisiune pe care nu o ai tu însuți. RaidProtect trebuie să poată modifica și acest rol.
+:::
+
+## 📋 Loguri de moderare {#logs}
+
+Implicit, logurile de moderare sunt trimise în canalul general de loguri al RaidProtect. Poți configura un canal de loguri dedicat pentru a separa acțiunile de moderare de celelalte loguri.
+
+1. Dă [comanda `/settings`](../setup.md#settings).
+2. Deschide fila „**Utilitare**”.
+3. Apasă „**Configurează**” lângă „**Logurile RaidProtect**”.
+4. În selectorul „**Moderare**”, alege canalul în care vor fi trimise logurile de moderare sau folosește butonul „**Creează unul pentru mine**”.
+
+<Settings start="logs" />
+
+Ecranul „**Logurile RaidProtect**” grupează trei canale: „**General**”, „**Moderare**” și „**Captcha**”. Un canal „**Moderare**” sau „**Captcha**” lăsat gol redirecționează logurile sale către canalul general. Comutatorul „**Loguri de moderare pasive**” alege dacă RaidProtect înregistrează și acțiunile făcute fără a trece prin bot. Canalele, rolurile, membrii, mesajele și canalele vocale au propriile [loguri ale serverului](./logs.md), setate în fila „**Moderare**”.
+
+Fiecare setare modificată din `/settings` lasă și o urmă în canalul de loguri „**General**”: „@modo a modificat **Modul › Opțiune**: înainte → după.” Sunt acoperite, printre altele, captcha, anti-spam, anti-raid, ScamLens și listele de imagini, Alte servere, HoneyPot, slowmode preventiv, vârsta minimă, sancțiunile, conturile duble, recapitulările de transparență, fusul orar și memorarea în cache a mesajelor. O setare oprită automat de RaidProtect este notată „automat”. Nu se scrie nimic dacă valoarea nu se schimbă.
+
+## Întrebări frecvente {#faq}
+
+### De ce /snipe nu găsește niciun mesaj?
+
+RaidProtect păstrează mesajele în memorie doar dacă memorarea în cache a mesajelor este activată în fila „**Utilitare**” din `/settings` sau dacă anti-spam ori rapoartele sunt active. Sunt disponibile doar mesajele din ultimele 30 de minute, 24 de ore cu [Premium](/ro/premium).
+
+### Ce permisiune trebuie pentru a folosi /onduty?
+
+Implicit, permisiunea **Gestionează mesajele**. O poți ajusta în Integrările Discord. Un administrator trebuie să configureze mai întâi rolul de serviciu în fila „**Utilitare**” din `/settings`.
+
+### Pot da ban unui utilizator care nu se află pe serverul meu?
+
+Da, cu `/ban` și [ID-ul său Discord](../guides/id).

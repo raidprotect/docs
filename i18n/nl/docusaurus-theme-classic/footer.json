@@ -1,0 +1,62 @@
+{
+  "copyright": {
+    "message": "© 2026 SAS French Community Agency, RaidProtect. Alle rechten voorbehouden.",
+    "description": "The footer copyright"
+  },
+  "logo.alt": {
+    "message": "RaidProtect",
+    "description": "The alt text of footer logo"
+  },
+  "link.title.Navigation": {
+    "message": "Navigatie",
+    "description": "The title of the footer links column with title=Navigation in the footer"
+  },
+  "link.title.Information": {
+    "message": "Informatie",
+    "description": "The title of the footer links column with title=Information in the footer"
+  },
+  "link.item.label.Accueil": {
+    "message": "Start",
+    "description": "The label of footer link with label=Accueil linking to main"
+  },
+  "link.item.label.Documentation": {
+    "message": "Documentatie",
+    "description": "The label of footer link with label=Documentation linking to /docs"
+  },
+  "link.item.label.Suggestions": {
+    "message": "Suggesties",
+    "description": "The label of footer link with label=Suggestions linking to https://suggestions.raidprotect.bot"
+  },
+  "link.item.label.Mentions légales": {
+    "message": "Juridische vermeldingen",
+    "description": "The label of footer link with label=Mentions légales linking to /legal"
+  },
+  "link.item.label.Statuts des services": {
+    "message": "Servicestatus",
+    "description": "The label of footer link with label=Statuts des services linking to https://status.raidprotect.bot"
+  },
+  "link.item.label.Blog": {
+    "message": "Blog",
+    "description": "The label of footer link with label=Blog linking to /blog"
+  },
+  "link.item.label.Conditions d'utilisation": {
+    "message": "Gebruiksvoorwaarden",
+    "description": "The label of footer link with label=Conditions d'utilisation linking to /terms"
+  },
+  "link.item.label.Politique de confidentialité": {
+    "message": "Privacybeleid",
+    "description": "The label of footer link with label=Politique de confidentialité linking to /privacy"
+  },
+  "link.item.label.Politique des cookies": {
+    "message": "Cookiebeleid",
+    "description": "The label of footer link with label=Politique des cookies linking to /cookies"
+  },
+  "link.item.label.Learn": {
+    "message": "Leren",
+    "description": "The label of footer link with label=Learn linking to /learn"
+  },
+  "link.item.label.Business": {
+    "message": "Business",
+    "description": "The label of footer link with label=Business linking to /business"
+  }
+}

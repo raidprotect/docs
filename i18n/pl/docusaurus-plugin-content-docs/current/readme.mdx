@@ -1,0 +1,60 @@
+---
+title: Dokumentacja
+sidebar_label: Przeczytaj mnie
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'RaidMode', 'Anti-spam', 'Kary']} />
+</div>
+
+Ta dokumentacja wyjaśnia, jak działa RaidProtect. Daj nam znać, co o niej myślisz, abyśmy mogli ją ulepszać.
+Nie zapomnij [dołączyć do naszego serwera Discord](https://raidprotect.bot/discord), aby być na bieżąco z nowościami w projekcie. Możesz tam też skontaktować się z naszym zespołem wsparcia, który odpowie na Twoje pytania dotyczące korzystania z bota. 😄
+
+## 🚀 Pierwsze kroki z RaidProtect {#start}
+
+Aby zacząć korzystać z RaidProtect, wystarczy zaprosić go na swój serwer za pomocą poniższego linku.
+
+<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'Zaproś RaidProtect' }} />
+<br />
+
+:::danger
+Uwaga, krążą **kopie bota** podszywające się pod **nazwę RaidProtect**. Zapraszaj go wyłącznie z naszej oficjalnej strony.
+:::
+
+### Wymagania {#requirement}
+
+Aby RaidProtect działał prawidłowo:
+1. **Nadaj RaidProtect uprawnienie Administrator**. Dzięki temu może automatycznie moderować wszystkie Twoje kanały.
+2. **Umieść jego rolę na poziomie ról administratorów** Twojego serwera. System uprawnień nie pozwala RaidProtect karać użytkowników, którzy mają rolę wyżej niż on.
+
+### Instalacja {#install}
+
+Gdy RaidProtect zostanie dodany do Twojego serwera, użyj komendy [`/setup`](./setup.md#install).
+
+<DocCard item={{ type: 'link', href: '/docs/beta/setup', docId: 'setup', label: 'Instalacja krok po kroku' }} />
+<br />
+
+:::note
+Jeśli wolisz szybszą drogę (albo się spieszysz), możesz po prostu przeczytać wskazówki z [komendy `/setup`](./setup.md#recommended), która podsumowuje najważniejsze informacje o każdej funkcji.
+:::
+
+### Korzystanie {#use}
+
+Przejrzyj kolejne sekcje tej dokumentacji, aby poznać wszystkie funkcje oferowane przez RaidProtect.
+
+:::info
+W dokumentacji parametry komend są wyświetlane w ten sposób: `(wymagane)` i `[opcjonalne]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/beta/language', docId: 'language', label: 'Dostępne języki' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/features', label: 'Funkcje', description: 'Dokumentacja każdej z naszych funkcji.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/guides', label: 'Nasze poradniki', description: 'Poradniki, które pomogą Ci jak najlepiej korzystać z bota.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/useful-links', label: 'Przydatne linki', description: 'Różne przydatne linki RaidProtect.' }} />
+<br />

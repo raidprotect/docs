@@ -202,11 +202,31 @@ const LANGUAGES: Array<{locale: string; label: string; href: string}> = [
   {locale: 'ja', label: '日本語', href: '/ja/thank-you'},
   {locale: 'zh-CN', label: '简体中文', href: '/zh-CN/thank-you'},
   {locale: 'zh-TW', label: '繁體中文', href: '/zh-TW/thank-you'},
+  {locale: 'id', label: 'Bahasa Indonesia', href: '/id/thank-you'},
+  {locale: 'cs', label: 'Čeština', href: '/cs/thank-you'},
+  {locale: 'da', label: 'Dansk', href: '/da/thank-you'},
+  {locale: 'hr', label: 'Hrvatski', href: '/hr/thank-you'},
+  {locale: 'lt', label: 'Lietuvių', href: '/lt/thank-you'},
+  {locale: 'hu', label: 'Magyar', href: '/hu/thank-you'},
+  {locale: 'nl', label: 'Nederlands', href: '/nl/thank-you'},
+  {locale: 'no', label: 'Norsk', href: '/no/thank-you'},
+  {locale: 'pl', label: 'Polski', href: '/pl/thank-you'},
+  {locale: 'ro', label: 'Română', href: '/ro/thank-you'},
+  {locale: 'fi', label: 'Suomi', href: '/fi/thank-you'},
+  {locale: 'sv', label: 'Svenska', href: '/sv/thank-you'},
+  {locale: 'ko', label: '한국어', href: '/ko/thank-you'},
+  {locale: 'ru', label: 'Русский', href: '/ru/thank-you'},
+  {locale: 'uk', label: 'Українська', href: '/uk/thank-you'},
+  {locale: 'bg', label: 'Български', href: '/bg/thank-you'},
+  {locale: 'el', label: 'Ελληνικά', href: '/el/thank-you'},
+  {locale: 'hi', label: 'हिन्दी', href: '/hi/thank-you'},
+  {locale: 'th', label: 'ไทย', href: '/th/thank-you'},
 ];
 
 export default function ThankYou(): ReactNode {
   const {
-    i18n: {currentLocale},
+    siteConfig: {baseUrl},
+    i18n: {currentLocale, defaultLocale, locales},
   } = useDocusaurusContext();
   const currentLanguage =
     LANGUAGES.find((lang) => lang.locale === currentLocale) ?? LANGUAGES[0];
@@ -218,6 +238,17 @@ export default function ThankYou(): ReactNode {
     if (typeof window === 'undefined') return;
 
     const urlParams = new URLSearchParams(window.location.search);
+
+    // Le bot revient toujours sur une seule adresse (le portail Discord en limite le nombre)
+    // et passe la langue du serveur dans `state` : on rejoint la page de cette langue.
+    const target = urlParams.get('state');
+    if (target && target !== currentLocale && locales.includes(target)) {
+      urlParams.delete('state');
+      const prefix = target === defaultLocale ? '' : `${target}/`;
+      const query = urlParams.toString();
+      window.location.replace(`${baseUrl}${prefix}thank-you${query ? `?${query}` : ''}`);
+      return;
+    }
 
     const guildId = urlParams.get('guild_id');
     let cancelled = false;

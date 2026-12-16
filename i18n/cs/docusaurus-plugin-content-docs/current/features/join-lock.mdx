@@ -1,0 +1,67 @@
+---
+title: Uzavření příchodů
+description: "Uzavření příchodů v RaidProtectu trvale blokuje nové příchody na váš server Discord, nad rámec 24hodinového limitu Discordu."
+---
+
+import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
+
+{/* <JoinLockMockup /> : zatím skryto */}
+
+Funkce **Uzavření příchodů** (neboli join lock) v RaidProtectu uzavírá přístup novým příchozím na server, dokud ji nevypnete. Překonává tak omezení samotného Discordu, které toto blokování umožňuje jen na 24 hodin pomocí bezpečnostní akce „Pozastavit pozvánky“.
+
+## 🚦 Případy použití a doporučení {#recommendations}
+
+- **Soukromé a uzavřené servery:** Uzavření příchodů se zvlášť doporučuje pro servery, které musí zůstat soukromé a nechtějí žádné nové příchozí (firemní servery, úzké týmy, soukromé skupiny).
+- **Servery týmu:** Pro servery určené moderátorskému nebo administrátorskému týmu, kde smějí mít přístup jen schválení členové.
+- **Firemní nebo profesionální servery:** Pro organizace, které používají Discord interně a chtějí zaručit, že na server mají přístup jen současní zaměstnanci.
+- **Komunity s omezenou velikostí:** Pro servery, které dosáhly požadované maximální velikosti a už nechtějí trvale přijímat nové členy.
+
+## ❓ Jak Uzavření příchodů funguje {#working}
+
+Dokud je Uzavření příchodů zapnuté, RaidProtect uplatňuje na nově příchozí [akci během raidu](./raid-mode.md#action), kterou jste zvolili pro Auto RaidMode. Na rozdíl od nativní funkce Discordu, která vyžaduje ruční obnovení každých 24 hodin, blokování trvá bez zásahu, dokud ho nevypnete.
+
+| Akce během raidu | Účinek Uzavření příchodů |
+|---|---|
+| „**Zablokovat pozvánky**“ (výchozí) | Pozvánky serveru jsou vypnuté: nikdo nový se nedostane dovnitř. |
+| „**Vyhazovat nově příchozí**“ ([Premium](/cs/premium)) | Každý nově příchozí je vyhozen a dostane soukromou zprávu, že příchody jsou uzavřené. |
+| „**Poslat na captchu**“ | Nově příchozí **mohou vstoupit po vyřešení [captchy](./captcha.md)**: server tedy není uzavřený. |
+| „**Captcha pozastavená během raidu**“ | Nově příchozí čekají za captchou, dokud je Uzavření příchodů zapnuté. |
+
+:::warning
+Pro server, který má zůstat skutečně uzavřený, zvolte „**Zablokovat pozvánky**“, „**Vyhazovat nově příchozí**“ nebo „**Captcha pozastavená během raidu**“. S akcí „**Poslat na captchu**“ Uzavření příchodů jen vynucuje captchu pro nově příchozí.
+:::
+:::info
+Členové, kteří už na serveru jsou, zůstávají aktivní a mohou server dál normálně používat. [Uvítací zpráva](./onboarding.md#welcome-message) mlčí, dokud je Uzavření příchodů zapnuté.
+:::
+:::warning
+S akcí „**Zablokovat pozvánky**“ jsou komunitní funkce Discordu pro Uzavření příchodů nezbytné. [Podle našeho návodu ověřte, zda je na vašem serveru komunita zapnutá.](../guides/community.md) Ostatní akce fungují i bez komunity.
+:::
+
+## 🚩 Nastavení Uzavření příchodů {#config}
+
+Použijte příkaz: ```/joinlock [status]```
+
+- Bez parametru příkaz zobrazí stav Uzavření příchodů s tlačítkem „**Zapnout**“ nebo „**Vypnout**“.
+- Nahraďte `[status]` hodnotou **True** pro zapnutí nebo **False** pro přímé vypnutí.
+
+![Snímek obrazovky příkazu /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
+
+Příkaz vyžaduje oprávnění **Spravovat server** a při každé změně stavu se do kanálu logů odešle zpráva.
+
+:::info
+Příkaz `joinlock` lze [použít s prefixem](../guides/prefix.md). Dokud je Uzavření příchodů zapnuté, [příkaz `/raidmode`](./raid-mode.md#enable) není dostupný: nejprve Uzavření příchodů vypněte.
+:::
+
+## Časté otázky {#faq}
+
+### Jaký je rozdíl oproti režimu raidu?
+
+[Režim raidu](./raid-mode.md) je dočasný (nejvýše 24 hodin) a může se zapnout sám během vlny příchodů. Uzavření příchodů se zapíná ručně a zůstává, dokud ho nevypnete.
+
+### Je nutné zapnout komunitu Discordu?
+
+Jen pokud je akcí během raidu v Auto RaidMode „**Zablokovat pozvánky**“. U ostatních akcí Uzavření příchodů funguje i bez komunity.
+
+### Mohou noví členové stále vstoupit?
+
+Ne s akcemi „**Zablokovat pozvánky**“, „**Vyhazovat nově příchozí**“ nebo „**Captcha pozastavená během raidu**“. S akcí „**Poslat na captchu**“ vstoupí po vyřešení captchy.

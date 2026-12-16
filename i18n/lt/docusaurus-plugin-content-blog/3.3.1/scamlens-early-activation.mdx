@@ -1,0 +1,68 @@
+---
+title: 'ScamLens: kriptovaliutų vaizdų šlamšto Discord pabaiga'
+tags: [threats]
+authors: [zallom]
+image: ./assets/rp-scamlens.webp
+slug: scamlens-early-activation
+date: 2026-02-14
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Didelė šlamšto banga, susijusi su **„kriptovaliutų vaizdų“ sukčiavimu**, privertė mus anksčiau laiko įjungti **RaidProtect ScamLens**, mūsų anti-scam vaizdų analizės modulio, `Deletion` režimą.
+
+![RaidProtect ScamLens 2026 m. vasario 14 d. užkirstas grėsmei kelią](./assets/rp-scamlens.webp)
+
+{/* truncate */}
+
+## 🛡️ Šlamšto detalės {#threat}
+
+<Timestamp value={1771023600} format="D" /> įvyko dvi masinės šlamšto bangos, nuo <Timestamp value={1771023600} format="T" /> iki <Timestamp value={1771068391} format="T" />. Naudota daugiau nei **2 500 pažeistų paskyrų**, kurios išsiuntė daugiau nei **10 000 žinučių** su tokio tipo vaizdais. Šie skaičiai rodo tik tai, kas pastebėta 340 000 RaidProtect saugomų serverių: kadangi Discord turi kelis milijonus aktyvių serverių, tikrasis šios atakos mastas gali siekti **kelis šimtus tūkstančių žinučių** visoje platformoje.
+
+Sukčiavimas, vadinamas „kriptovaliutų vaizdais“, yra masinis **4 vaizdų** siuntimas, skatinantis naudotojus pirkti apgaulingas kriptovaliutas, kuo daugiau kanalų.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+#### 1 banga {#wave-1}
+![Pasikartojimai per minutę: 1 banga (nuo 00:00 iki 01:25)](../../../../blog/3.3.1/assets/0000_0125.webp)
+
+#### 2 banga {#wave-2}
+![Pasikartojimai per minutę: 2 banga (nuo 10:21 iki 11:25)](../../../../blog/3.3.1/assets/1021_1125.webp)
+
+Dėl didelio apgaulingų žinučių kiekio anksčiau laiko įjungėme **ScamLens** `Deletion` režimą, kuris buvo pristatytas `Learning` režimu [3.3.1 atnaujinime](/blog/3.3.1-jail-and-mute#changelog).
+Šis modulis analizuoja jūsų serveriuose siunčiamus vaizdus ir dabar automatiškai ištrina tuos, kurie atpažinti kaip apgaulingi (jokios konfigūracijos nereikia).
+
+### Kas toliau? {#next}
+
+Netrukus bus įjungtas `Sanction` režimas: be apgaulingų vaizdų trynimo, ScamLens siuntėjui automatiškai taikys **vienos dienos timeout**. Nusprendėme šių paskyrų neblokuoti, nes tai beveik išimtinai **nulaužtos paskyros**: blokavimas nubaustų tikrąjį paskyros savininką. Timeout iškart neutralizuoja grėsmę, kol savininkas susigrąžina savo paskyros kontrolę.
+
+:::info 🔒 Sąmoningai neskelbiamas veikimas
+Saugumo sumetimais neskelbiame ir neskelbsime ScamLens naudojamų aptikimo metodų. Šiuo „juodosios dėžės“ principu siekiama, kad sukčiai negalėtų pritaikyti savo būdų mūsų apsaugai apeiti.
+:::
+
+---
+
+## ❓ DUK {#faq}
+
+#### Kaip užblokuoti vaizdų šlamštą Discord? {#antispam-images}
+[Pridėkite RaidProtect](https://raidprotect.bot/invite) prie savo serverio. ScamLens įjungtas pagal numatytuosius nustatymus ir ištrins visus kaip apgaulingus aptiktus vaizdus, jokios papildomos konfigūracijos nereikia.
+
+#### Kaip apsisaugoti nuo kriptovaliutų vaizdų sukčiavimo Discord? {#arnaque-images-crypto}
+Pakanka [pridėti RaidProtect](https://raidprotect.bot/invite). ScamLens automatiškai aptiks ir ištrins apgaulingus vaizdus.
+
+#### Kaip neleisti šlamšto botams patekti į mano Discord serverį? {#anti-spam-bots}
+Be ScamLens, įjunkite RaidProtect [captcha](/docs/features/captcha), kad automatizuotos paskyros negalėtų prisijungti prie jūsų serverio.
+
+---
+
+:::tip 📚 Naudingi ištekliai
+- 🔗 [Pridėkite RaidProtect prie savo serverio](https://raidprotect.bot/invite)
+- 📘 [Peržiūrėkite visą dokumentaciją](https://docs.raidprotect.bot/)
+- 💡 [Pateikite pasiūlymą ar atsiliepimą](https://suggestions.raidprotect.bot/)
+- 📣 [Sekite naujienas ir prisijunkite prie bendruomenės](https://raidprotect.bot/discord)
+:::

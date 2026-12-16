@@ -1,0 +1,68 @@
+---
+title: 'ScamLens: slutet för spam med kryptobilder på Discord'
+tags: [threats]
+authors: [zallom]
+image: ./assets/rp-scamlens.webp
+slug: scamlens-early-activation
+date: 2026-02-14
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+En stor spamvåg kopplad till **bedrägeriet med ”kryptobilder”** har fått oss att aktivera läget `Deletion` i **RaidProtect ScamLens** i förväg. ScamLens är vår modul mot scam som analyserar bilder.
+
+![RaidProtect ScamLens, hot som avvärjdes den 14/02/2026](./assets/rp-scamlens.webp)
+
+{/* truncate */}
+
+## 🛡️ Spamattackens detaljer {#threat}
+
+Två massiva spamvågor ägde rum den <Timestamp value={1771023600} format="D" />, mellan <Timestamp value={1771023600} format="T" /> och <Timestamp value={1771068391} format="T" />. Mer än **2 500 kapade konton** användes för att skicka mer än **10 000 meddelanden** med den här typen av bild. De här siffrorna är bara det som observerades på de 340 000 servrar som RaidProtect skyddar. Eftersom Discord har flera miljoner aktiva servrar kan attackens verkliga omfattning uppskattas till **flera hundratusentals meddelanden** över hela plattformen.
+
+Bedrägeriet, kallat ”kryptobilder”, går ut på att massutskicka **4 bilder** som lockar användare att köpa bedrägliga kryptovalutor, i så många kanaler som möjligt.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+#### Våg 1 {#wave-1}
+![Förekomster per minut: våg 1 (00:00 till 01:25)](../../../../blog/3.3.1/assets/0000_0125.webp)
+
+#### Våg 2 {#wave-2}
+![Förekomster per minut: våg 2 (10:21 till 11:25)](../../../../blog/3.3.1/assets/1021_1125.webp)
+
+Inför den stora mängden bedrägliga meddelanden aktiverade vi läget `Deletion` i **ScamLens** i förväg. Det introducerades i läget `Learning` i [uppdatering 3.3.1](/blog/3.3.1-jail-and-mute#changelog).
+Modulen analyserar bilder som skickas på dina servrar och tar nu automatiskt bort de som identifieras som bedrägliga (ingen konfiguration behövs).
+
+### Och sedan? {#next}
+
+Läget `Sanction` aktiveras inom kort: förutom att ta bort bedrägliga bilder kommer ScamLens automatiskt att ge avsändaren en **timeout på en dag**. Vi har valt att inte banna de här kontona, eftersom det nästan uteslutande rör sig om **kapade konton**. En ban skulle straffa kontots verkliga ägare. Timeouten oskadliggör hotet direkt, medan ägaren tar tillbaka kontrollen över sitt konto.
+
+:::info 🔒 Medvetet dold funktionsmetod
+Av säkerhetsskäl berättar vi inte, och kommer aldrig att berätta, vilka detekteringsmetoder ScamLens använder. Den här ”svarta lådan” ska hindra bedragare från att anpassa sina tekniker för att runda vårt skydd.
+:::
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Hur blockerar jag bildspam på Discord? {#antispam-images}
+[Lägg till RaidProtect](https://raidprotect.bot/invite) på din server. ScamLens är aktiverat som standard och tar bort alla bilder som upptäcks som bedrägliga, ingen ytterligare konfiguration behövs.
+
+#### Hur skyddar jag mig mot bedrägeriet med kryptobilder på Discord? {#arnaque-images-crypto}
+Du behöver bara [lägga till RaidProtect](https://raidprotect.bot/invite). ScamLens upptäcker och tar automatiskt bort de bedrägliga bilderna.
+
+#### Hur hindrar jag spambotar på min Discord-server? {#anti-spam-bots}
+Aktivera utöver ScamLens RaidProtects [captcha](/docs/features/captcha) för att hindra automatiserade konton från att gå med i din server.
+
+---
+
+:::tip 📚 Användbara resurser
+- 🔗 [Lägg till RaidProtect på din server](https://raidprotect.bot/invite)
+- 📘 [Läs hela dokumentationen](https://docs.raidprotect.bot/)
+- 💡 [Skicka in ett förslag eller en synpunkt](https://suggestions.raidprotect.bot/)
+- 📣 [Följ nyheterna och gå med i communityn](https://raidprotect.bot/discord)
+:::

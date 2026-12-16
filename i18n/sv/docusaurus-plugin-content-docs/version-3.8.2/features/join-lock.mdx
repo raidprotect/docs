@@ -1,0 +1,67 @@
+---
+title: Join lock
+description: "RaidProtects Join lock blockerar varaktigt nya medlemmar på din Discord-server, långt utöver Discords gräns på 24 timmar."
+---
+
+import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
+
+{/* <JoinLockMockup /> : dold tills vidare */}
+
+Funktionen **Join lock** i RaidProtect stänger åtkomsten för nya medlemmar till servern tills du inaktiverar den. Den går därmed förbi Discords inbyggda begränsning, som bara tillåter den här blockeringen i 24 timmar via säkerhetsåtgärden ”Pausa inbjudningar”.
+
+## 🚦 Användningsfall och rekommendationer {#recommendations}
+
+- **Privata och slutna servrar:** Join lock rekommenderas särskilt för servrar som ska förbli privata och inte vill ha några nya medlemmar (företagsservrar, små team, privata grupper).
+- **Personalservrar:** För servrar som är avsedda för moderations- eller administrationsteamet, där bara behöriga medlemmar ska ha åtkomst.
+- **Företagsservrar och yrkesservrar:** För organisationer som använder Discord internt och vill vara säkra på att bara nuvarande anställda kan komma åt servern.
+- **Communityn med begränsad storlek:** För servrar som har nått sin önskade maxstorlek och inte längre vill ta emot nya medlemmar, permanent.
+
+## ❓ Så fungerar Join lock {#working}
+
+Så länge Join lock är aktivt tillämpar RaidProtect på nya medlemmar den [åtgärd under raiden](./raid-mode.md#action) som du har valt för Auto RaidMode. Till skillnad från Discords inbyggda funktion, som måste förnyas manuellt var 24:e timme, varar blockeringen utan ingripande tills du inaktiverar den.
+
+| Åtgärd under raiden | Effekt av Join lock |
+|---|---|
+| ”**Blockera inbjudningar**” (standard) | Serverns inbjudningar inaktiveras: ingen ny kommer in. |
+| ”**Kicka nyanlända**” ([Premium](/sv/premium)) | Varje ny medlem kickas och får ett direktmeddelande om att inträdet är stängt. |
+| ”**Skicka till captcha**” | Nya medlemmar **kan komma in efter att ha löst [captchan](./captcha.md)**: servern är alltså inte stängd. |
+| ”**Captcha fryst under raiden**” | Nya medlemmar väntar bakom captchan så länge Join lock är aktivt. |
+
+:::warning
+För en server som verkligen ska förbli stängd väljer du ”**Blockera inbjudningar**”, ”**Kicka nyanlända**” eller ”**Captcha fryst under raiden**”. Med ”**Skicka till captcha**” nöjer sig Join lock med att kräva captchan av nya medlemmar.
+:::
+:::info
+Medlemmar som redan finns på servern förblir aktiva och kan fortsätta använda servern som vanligt. [Välkomstmeddelandet](./onboarding.md#welcome-message) tystnar så länge Join lock är aktivt.
+:::
+:::warning
+Med åtgärden ”**Blockera inbjudningar**” är Discords Community-funktioner nödvändiga för Join lock. [Följ vår guide för att kontrollera att Community är aktiverat på din server.](../guides/community.md) De andra åtgärderna fungerar utan Community.
+:::
+
+## 🚩 Konfigurera Join lock {#config}
+
+Använd kommandot: ```/joinlock [status]```
+
+- Utan alternativ visar kommandot status för Join lock med en knapp ”**Aktivera**” eller ”**Inaktivera**”.
+- Ersätt `[status]` med **True** för att aktivera det eller **False** för att inaktivera det direkt.
+
+![Skärmbild av kommandot /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
+
+Kommandot kräver behörigheten **Hantera server**, och ett meddelande skickas till loggkanalen vid varje ändring av status.
+
+:::info
+Kommandot `joinlock` kan [användas med prefix](../guides/prefix.md). Så länge Join lock är aktivt är [kommandot `/raidmode`](./raid-mode.md#enable) inte tillgängligt: inaktivera Join lock först.
+:::
+
+## Vanliga frågor {#faq}
+
+### Vad är skillnaden mot RaidMode?
+
+[RaidMode](./raid-mode.md) är tillfälligt (högst 24 timmar) och kan aktiveras av sig självt under en våg. Join lock aktiveras manuellt och ligger kvar tills du inaktiverar det.
+
+### Måste Discord Community vara aktiverat?
+
+Bara om åtgärden under raiden i Auto RaidMode är ”**Blockera inbjudningar**”. Med de andra åtgärderna fungerar Join lock utan Community.
+
+### Kan nya medlemmar fortfarande komma in?
+
+Nej med ”**Blockera inbjudningar**”, ”**Kicka nyanlända**” eller ”**Captcha fryst under raiden**”. Med ”**Skicka till captcha**” kommer de in efter att ha löst captchan.

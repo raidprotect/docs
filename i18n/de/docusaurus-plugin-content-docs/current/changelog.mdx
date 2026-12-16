@@ -7,10 +7,35 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Entdecken Sie die detaillierte Liste der Änderungen an RaidProtect.
 
-## 3.8.X Adventskalender im Dezember 2026, Teil 2 {#3-8-1}
+## 3.10.0 Rosetta Update (16/12/2026) {#3-10-0}
+
+An Tag 16 des Adventskalenders kommt RaidProtect in allen Sprachen von Discord, mit einem Anti-Spam für Threads. Die Einzelheiten stehen in [unserem Artikel](/blog/3.10.0-rosetta-update).
+
+- [Sprachen](./language.md): RaidProtect ist in allen Sprachen von Discord verfügbar, 19 mehr und damit 30 insgesamt. Neu sind Bulgarisch, Koreanisch, Kroatisch, Dänisch, Finnisch, Griechisch, Hindi, Ungarisch, Indonesisch, Litauisch, Niederländisch, Norwegisch, Polnisch, Rumänisch, Russisch, Schwedisch, Tschechisch, Thailändisch und Ukrainisch.
+- Die Serversprache wird in `/settings` > Allgemein oder während `/setup` gewählt, in zwei Menüs (lateinisches Alphabet, andere Alphabete), jede Sprache mit ihrer Flagge.
+- Links zur Website öffnen sich in der Serversprache.
+- Die Willkommenskarte zeigt Namen in kyrillischer und griechischer Schrift an.
+- [Anti-Spam](./features/anti-spam.mdx) für Threads: Ein Mitglied, das in kurzer Zeit zu viele Threads oder Forenbeiträge erstellt, erhält die Strafe Ihrer Wahl. Die Threads der Serie werden gelöscht, ebenso die, die es in den 5 Minuten danach erstellt.
+- Schwelle von 3, 5, 10 oder 20 Threads in 60 Sekunden (standardmäßig 5). Alle Strafen sind möglich (standardmäßig Jail), oder nur das Löschen der Threads.
+- Er wird in `/settings` > Schutz > Anti-Spam > Threads und Beiträge aktiviert. Die vom Anti-Spam ignorierten Kanäle, Rollen und Mitglieder gelten auch hier (ein Thread folgt seinem Kanal oder Forum), und die Berechtigung „**Threads verwalten**“ zählt als Staff.
+- Die [Logs des Anti-Spams](./features/anti-spam.mdx#logs) listen auf, was gelöscht wurde, und nennen, was nicht gelöscht werden konnte und warum.
+- Der Server-Besitzer wird nie vom Anti-Spam oder vom AutoMod ins Visier genommen, auch wenn Rollen oder Mitglieder ignoriert werden.
+- [Logs](./features/logs.md): In `/settings` > Moderation > Server-Logs können mehrere Log-Typen derselben Familie auf einmal in einen anderen Kanal gesendet werden.
+- Dateien, die mit einem Log gesendet werden, etwa die Liste der Nachrichten einer Massenlöschung, werden dem Log selbst angehängt.
+- Korrekturen für mehr Geschwindigkeit und weniger Fehler.
+
+## 3.8.1 bis 3.9.0 Adventskalender im Dezember 2026, Teil 2 {#3-8-1}
 
 Nach der [Logging Update](#3-8-0) an Tag 12 geht der Adventskalender mit einer Neuerung pro Tag weiter. Die Tage 1 bis 11 stehen in [Teil 1](#3-7-0).
 
+- **Tag 15 (15/12), 3.9.0, Anti-Spam für Einladungen**:
+  - [Anti-Spam](./features/anti-spam.mdx) für Einladungen: Ein Mitglied, das in kurzer Zeit zu viele Einladungen erstellt, erhält die Strafe Ihrer Wahl. Die Einladungen der Serie werden gelöscht, ebenso die, die es in den 5 Minuten danach erstellt.
+  - Schwelle von 3, 5, 10 oder 20 Einladungen in 60 Sekunden (standardmäßig 5), oder eine beliebige Zahl von 2 bis 50. Alle Strafen sind möglich (standardmäßig Jail), oder nur das Löschen der Einladungen.
+  - Bots (Einladungs-Tracking, Partnerschaften) werden standardmäßig ignoriert und können wie Mitglieder mitgezählt werden.
+  - Er wird in `/settings` > Schutz > Anti-Spam > Einladungen aktiviert, oder über [`/invites`](./features/invites.md). Die vom Anti-Spam ignorierten Kanäle, Rollen und Mitglieder gelten auch hier.
+  - Mehr Änderungen an den Einstellungen werden in die Logs von RaidProtect geschrieben, mit dem Wert vorher und nachher.
+  - Wenn RaidProtect keinen Log-Kanal hat und keinen erstellen kann, schreibt es in den Kanal für Sicherheitswarnungen oder Community-Updates des Servers und erklärt, wie man einen auswählt.
+  - Korrekturen für mehr Geschwindigkeit und weniger Fehler.
 - **Tag 14 (14/12), Tag-Rolle und ScamLens**:
   - [Tag-Rolle](./features/tag-role.md#tiers): **Stufen** auf allen Servern. Ein Mitglied, das den Server-Tag behält, erhält mit der Zeit weitere Rollen, jede nach einer Dauer Ihrer Wahl (bis zu 1 Jahr). 1 Stufe in der kostenlosen Version zusätzlich zur Tag-Rolle und 4 mit **Premium**. Die Stufen werden in der Zeile „**Stufen**“ von `/tagrole` eingestellt. Sie werden kumuliert oder ersetzt, ganz nach Wahl.
   - <span className="badge-premium">Premium</span> [Stufen-Ankündigung](./features/tag-role.md#tiers): Eine Nachricht erwähnt das Mitglied, wenn es eine Stufe erreicht.

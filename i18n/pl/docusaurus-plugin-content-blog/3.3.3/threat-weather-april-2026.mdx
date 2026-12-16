@@ -1,0 +1,102 @@
+---
+title: Zablokowano 40 000 przejętych kont Discorda + nowy HoneyPot
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-april-2026
+date: 2026-05-01
+image: ./assets/rp-scamlens-2-month-recap.webp
+description: "Podsumowanie kwietnia 2026 na Discordzie: ScamLens usunął 1,4 mln oszukańczych obrazów i wykrył 40 000 przejętych kont. Uruchamiamy też HoneyPot, kanał-pułapkę przeciw spamowi, który uzupełnia ScamLens, łapiąc oszustwa jeszcze niezakatalogowane i inne rodzaje spamu (linki, wzmianki, raidy tekstowe)."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Podsumowanie kwietnia 2026 na **355 000 serwerów Discorda** chronionych przez RaidProtect (od 21 marca do 1 maja 2026): ScamLens **usunął 1,4 mln oszukańczych obrazów** i wykrył **40 000 przejętych kont Discorda**. Uruchamiamy też **HoneyPot**, nowy **kanał-pułapkę przeciw spamowi**, który uzupełnia ScamLens, łapiąc **oszustwa jeszcze niezakatalogowane** i inne formy zautomatyzowanego spamu (linki, wzmianki, raidy tekstowe).
+
+![RaidProtect: Pogoda zagrożeń, kwiecień 2026](./assets/rp-scamlens-2-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Przypomnienie: ScamLens, anty-scam obrazów w RaidProtect {#what-is-scamlens}
+
+ScamLens to moduł **anty-scam obrazów** w RaidProtect, **bocie ochronnym dla Discorda**. Analizuje każdy obraz w czasie rzeczywistym i automatycznie usuwa te, które uzna za oszukańcze: **oszustwa kryptowalutowe**, **fałszywe rozdania celebrytów** (MrBeast, Elon Musk, Kick, Stake…), **fałszywe promocje kasyn online**. Nie musisz pisać żadnych reguł ani utrzymywać czarnej listy: wystarczy [dodać RaidProtect](https://raidprotect.bot/invite), a ScamLens włącza się domyślnie.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Bilans ScamLens od 14 lutego 2026 {#stats}
+
+Dane skumulowane od [wcześniejszego włączenia ScamLens](/pl/blog/scamlens-early-activation) dnia <Timestamp value={1771023600} format="D" />, na **355 000 serwerów Discorda** chronionych przez RaidProtect:
+
+| **Wskaźnik (skumulowany od 14 lutego)** | **21 marca 2026** | **1 maja 2026** | **Zmiana** |
+|---|---|---|---|
+| Przeanalizowane obrazy (unikalne) | 162 000 | **890 000** | **+450%** |
+| Wykryte obrazy scamu (unikalne) | 62 000 | **82 000** | +32% |
+| Usunięte oszukańcze obrazy | 260 000 | **1 400 000** | **+440%** |
+| Wykryte przejęte konta Discorda | 15 000 | **40 000** | **+167%** |
+
+Liczba usuniętych obrazów **wzrosła ponad pięciokrotnie**: [rozszerzony zasięg](/pl/blog/scamlens-1-month-recap#coverage) wyłapuje teraz obrazy, które wymykały się analizie z powodów technicznych związanych z CDN Discorda. Katalog unikalnych obrazów rośnie tylko o 32%, ponieważ atakujący stale odtwarzają te same **klastry wizualne** (kadrowanie, filtry, retusz).
+
+W tym okresie pojawił się **wariant „2 obrazy”** (zamiast 4); ScamLens go obejmuje, a kilka **szczytów rzędu ~2 000 usunięć na minutę** zostało już przechwyconych. Każdy obraz jest przetwarzany w **~400 ms**, zanim większość członków zdąży go zobaczyć.
+
+---
+
+## 🆕 Nowości {#updates}
+
+### ⏱️ Automatyczny timeout na 24 h {#scamlens-timeout}
+
+Każde konto wskazane przez ScamLens dostaje teraz **automatyczny timeout na 24 h**. Dzięki temu prawowity właściciel (prawie zawsze ofiara przejęcia konta) ma czas, by odzyskać kontrolę i odciąć dostęp atakującym.
+
+### 🍯 HoneyPot RaidProtect {#honeypot}
+
+**[HoneyPot na Discordzie](https://docs.raidprotect.bot/features/honeypot)** (czyli „kanał-pułapka”) to kanał, na którym żaden prawowity członek nie powinien pisać. **Przejęte konta** i **boty spamujące** natomiast wrzucają swój ładunek (obrazy, linki, wzmianki, pingi) do **wszystkich kanałów** bez wyboru, a więc także do pułapki. Każda wiadomość, która tam trafi, wywołuje **automatyczną karę**, niezależnie od treści.
+
+**RaidProtect ma teraz własny HoneyPot.** Po wybraniu [`/settings` → **HoneyPot**](https://docs.raidprotect.bot/features/honeypot) bot tworzy kanał, umieszcza go na samej górze serwera i publikuje tam przetłumaczoną wiadomość ostrzegawczą.
+
+#### Dlaczego HoneyPot RaidProtect, a nie inny? {#honeypot-vs-others}
+
+Nasz HoneyPot jest **bezpośrednio połączony ze ScamLens**:
+
+- **ScamLens działa pierwszy.** Jeśli obraz wysłany do pułapki jest już znany, zostaje usunięty, a HoneyPot **się nie uruchamia**: pozwala działać ScamLens.
+- **HoneyPot wzbogaca ScamLens.** Każdy nowy obraz złapany w kanale-pułapce zasila nasz katalog, który następnie blokuje falę **na wszystkich 355 000 chronionych serwerów**.
+
+#### Co obejmuje każde z nich {#scamlens-honeypot}
+
+- **ScamLens** = znane oszukańcze obrazy, usuwane, plus timeout na 24 h.
+- **HoneyPot** = cała reszta: **spam linków, raidy tekstowe, masowe wzmianki, boty** oraz **nowe obrazy**, jeszcze niezidentyfikowane.
+
+ScamLens jest domyślnie włączony. **Włączenie HoneyPot niczego nie psuje**, tylko domyka martwe punkty.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Dlaczego moje konto Discorda samo wysyła wiadomości? {#compte-discord-envoie-messages-seul}
+Twoje konto zostało prawdopodobnie **przejęte**. Oszuści kradną **token uwierzytelniający** (fałszywa strona, zainfekowany program, złośliwe rozszerzenie) i używają go do spamowania oszukańczymi obrazami na wszystkich serwerach, na których jesteś. Zmień hasło do Discorda, włącz **uwierzytelnianie dwuskładnikowe** i unieważnij aktywne sesje.
+
+#### Co zrobić, gdy jeden z moich członków rozsyła krypto-scam? {#membre-diffuse-scam-crypto}
+Nie banuj go: to prawie zawsze **przejęte konto**, a nie złośliwy użytkownik. Skontaktuj się z nim prywatnie, aby zabezpieczył konto. ScamLens już usuwa obraz na bieżąco, nie karząc prawowitego właściciela.
+
+#### Jak rozpoznać fałszywą promocję krypto na Discordzie? {#reconnaitre-fausse-promo-crypto}
+Każdy **„prezent” w kryptowalutach**, **kasyno online** z logo celebryty albo **cudowna inwestycja** to oszustwo. Discord nigdy nie rozdaje kryptowalut, a żadna poważna marka nie spamuje wielu serwerów naraz.
+
+#### Czym jest HoneyPot na Discordzie? {#qu-est-ce-qu-un-honeypot}
+**HoneyPot** (czyli kanał-pułapka) to kanał widoczny dla wszystkich, na którym **żaden prawowity członek nie powinien pisać**. Każda wiadomość, która tam trafi, to na pewno zautomatyzowany spam: RaidProtect automatycznie karze konto (ban, softban, wyrzucenie, timeout, jail lub mute, do wyboru).
+
+#### Jak włączyć HoneyPot na moim serwerze Discorda? {#activer-honeypot}
+[Dodaj RaidProtect](https://raidprotect.bot/invite), wpisz `/settings` → **HoneyPot**, a potem kliknij „**Utwórz kanał**”. Bot tworzy kanał-pułapkę, umieszcza go na samej górze serwera i publikuje przetłumaczoną wiadomość ostrzegawczą. Szczegóły w [dokumentacji](https://docs.raidprotect.bot/features/honeypot).
+
+#### Czy RaidProtect automatycznie chroni przed spamem? {#raidprotect-spam-auto}
+Tak. [Dodaj RaidProtect](https://raidprotect.bot/invite) z zalecanymi uprawnieniami: **ScamLens jest domyślnie włączony** i usuwa oszukańcze obrazy w ~400 ms. **HoneyPot** włączysz jednym kliknięciem w `/settings`, aby domknąć martwe punkty (spam linków, raidy tekstowe, nowe formaty obrazów).
+
+---
+
+:::tip 📚 Przydatne zasoby
+- 🔗 [Dodaj RaidProtect na swój serwer](https://raidprotect.bot/invite)
+- 📘 [Dokumentacja HoneyPot](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Wyślij sugestię](https://suggestions.raidprotect.bot/)
+- 📣 [Dołącz do naszego serwera Discord](https://raidprotect.bot/discord)
+:::

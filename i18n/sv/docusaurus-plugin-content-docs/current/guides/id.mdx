@@ -1,0 +1,99 @@
+---
+title: Använda ID:n
+description: "Lär dig hämta ett Discord-ID (användare, kanal, meddelande) med utvecklarläget, för att använda det i RaidProtects kommandon."
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Discord-ID:n är unika nummer som gör att du exakt kan identifiera varje användare, kanal, server eller meddelande på Discord. De är ett pålitligt och permanent sätt att identifiera element på plattformen.
+
+:::note Nyttan för moderering
+Att använda Discord-ID:n är särskilt användbart för modereringsåtgärder, eftersom det gör att du kan:
+- **Sanktionera en frånvarande användare**: Banna någon som har lämnat servern
+- **Undvika misstag**: Identifiera rätt person exakt, även när användarnamnen liknar varandra
+- **Behålla en historik**: ID:n ändras aldrig, till skillnad från användarnamn
+- **Lösa konflikter**: Tydlig identifiering när namnet innehåller specialtecken
+:::
+
+## Aktivera utvecklarläget
+
+Du måste aktivera utvecklarläget för att kunna använda Discord-ID:n.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="På Discord Desktop/Web" default>
+
+    1. **Öppna användarinställningarna**
+    - Klicka på kugghjulsikonen ⚙️ längst ned till vänster i gränssnittet
+
+    2. **Gå till de avancerade inställningarna**
+    - Gå till fliken **Avancerat** i sidofältet
+
+    3. **Aktivera utvecklarläget**
+    - Aktivera alternativet **”Utvecklarläge”** genom att klicka på reglaget
+    - Reglaget ska bli blått när det är aktiverat
+
+  </TabItem>
+  <TabItem value="mobile" label="På Discord Mobile">
+
+    1. **Öppna användarinställningarna**
+    - Tryck på din avatar längst ned till höger
+    - Tryck på kugghjulsikonen ⚙️ högst upp till höger i gränssnittet
+
+    2. **Gå till de avancerade inställningarna**
+    - Scrolla och tryck på **”Avancerat”**
+
+    3. **Aktivera utvecklarläget**
+    - Aktivera alternativet **”Utvecklarläge”**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Kopiera ett ID
+
+När utvecklarläget är aktiverat kan du kopiera ID:t för vilket element som helst:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="Användar-ID" default>
+
+    - **Högerklicka** på avataren eller användarnamnet
+    - Välj **”Kopiera användar-ID”**
+
+  </TabItem>
+  <TabItem value="channel" label="Kanal-ID">
+
+    - **Högerklicka** på kanalens namn i kanallistan
+    - Välj **”Kopiera kanal-ID”**
+
+  </TabItem>
+  <TabItem value="server" label="Server-ID">
+
+    - **Högerklicka** på serverns namn uppe till vänster
+    - Välj **”Kopiera server-ID”**
+
+  </TabItem>
+  <TabItem value="message" label="Meddelande-ID">
+
+    - **Högerklicka** på ett meddelande
+    - Välj **”Kopiera meddelande-ID”**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Använda med RaidProtect
+
+ID:n kan användas i RaidProtects kommandon i stället för omnämnanden:
+
+- [`/ban user:123456789012345678 reason:Brott mot serverns regler`](../features/moderation#ban)
+- [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::info
+Du kan banna en användare utifrån hens Discord-ID, även om användaren inte är online eller inte finns på din server.
+:::

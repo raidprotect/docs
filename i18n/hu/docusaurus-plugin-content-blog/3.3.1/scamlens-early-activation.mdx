@@ -1,0 +1,68 @@
+---
+title: 'ScamLens: vége a kriptoképes spamnek a Discordon'
+tags: [threats]
+authors: [zallom]
+image: ./assets/rp-scamlens.webp
+slug: scamlens-early-activation
+date: 2026-02-14
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+A **„kriptoképes” átverésekhez** kapcsolódó nagy spamhullám miatt korábban kapcsoltuk be a **RaidProtect ScamLens**, az átverések elleni képelemző modulunk `Deletion` módját.
+
+![A RaidProtect ScamLens által elhárított fenyegetés, 2026. 02. 14.](./assets/rp-scamlens.webp)
+
+{/* truncate */}
+
+## 🛡️ A spam részletei {#threat}
+
+Két hatalmas spamhullám zajlott le <Timestamp value={1771023600} format="D" />, <Timestamp value={1771023600} format="T" /> és <Timestamp value={1771068391} format="T" /> között. Több mint **2 500 feltört fiókot** használtak arra, hogy több mint **10 000 üzenetet** küldjenek ilyen képekkel. Ezek a számok csak azt mutatják, amit a RaidProtect által védett 340 000 szerveren megfigyeltünk. Mivel a Discordnak több millió aktív szervere van, a támadás valódi mérete **több százezer üzenetre** becsülhető az egész platformon.
+
+Az úgynevezett „kriptoképes” átverés lényege, hogy **4 képet** küldenek tömegesen, hogy a felhasználókat csalárd kriptovaluták vásárlására csábítsák, minél több csatornában.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+#### 1. hullám {#wave-1}
+![Előfordulások percenként: 1. hullám (0:00 és 1:25 között)](../../../../blog/3.3.1/assets/0000_0125.webp)
+
+#### 2. hullám {#wave-2}
+![Előfordulások percenként: 2. hullám (10:21 és 11:25 között)](../../../../blog/3.3.1/assets/1021_1125.webp)
+
+A csalárd üzenetek nagy mennyisége miatt korábban kapcsoltuk be a **ScamLens** `Deletion` módját, amelyet `Learning` móddal vezettünk be a [3.3.1-es frissítésben](/blog/3.3.1-jail-and-mute#changelog).
+Ez a modul elemzi a szervereiden küldött képeket, és mostantól automatikusan törli azokat, amelyeket csalárdnak azonosít (beállításra nincs szükség).
+
+### És ezután? {#next}
+
+Hamarosan bekapcsoljuk a `Sanction` módot: a csalárd képek törlése mellett a ScamLens automatikusan **egynapos időkorlátot** is ad a feladónak. Úgy döntöttünk, hogy nem tiltjuk ki ezeket a fiókokat, mert szinte kivétel nélkül **feltört fiókokról** van szó, és a kitiltás a fiók valódi tulajdonosát büntetné. Az időkorlát azonnal semlegesíti a fenyegetést, amíg a tulajdonos vissza nem szerzi az irányítást a fiókja fölött.
+
+:::info 🔒 Szándékosan átláthatatlan működés
+Biztonsági okokból nem beszélünk a ScamLens észlelési módszereiről, és a jövőben sem fogunk. Ennek a „fekete doboz” megközelítésnek az a célja, hogy az átverők ne tudják úgy módosítani a technikáikat, hogy kikerüljék a védelmünket.
+:::
+
+---
+
+## ❓ GYIK {#faq}
+
+#### Hogyan blokkolhatom a képspamet a Discordon? {#antispam-images}
+[Add hozzá a RaidProtectet](https://raidprotect.bot/invite) a szerveredhez. A ScamLens alapból be van kapcsolva, és töröl minden képet, amelyet csalárdnak észlel, további beállításra nincs szükség.
+
+#### Hogyan védekezhetek a kriptoképes átverés ellen a Discordon? {#arnaque-images-crypto}
+Elég [hozzáadnod a RaidProtectet](https://raidprotect.bot/invite). A ScamLens automatikusan észleli és törli a csalárd képeket.
+
+#### Hogyan akadályozhatom meg a spambotokat a Discord-szerveremen? {#anti-spam-bots}
+A ScamLens mellett kapcsold be a RaidProtect [captchaját](/docs/features/captcha), hogy az automatizált fiókok ne csatlakozhassanak a szerveredhez.
+
+---
+
+:::tip 📚 Hasznos források
+- 🔗 [A RaidProtect hozzáadása a szerveredhez](https://raidprotect.bot/invite)
+- 📘 [A teljes dokumentáció megtekintése](https://docs.raidprotect.bot/)
+- 💡 [Javaslat vagy visszajelzés beküldése](https://suggestions.raidprotect.bot/)
+- 📣 [Kövesd a bejelentéseket, és csatlakozz a közösséghez](https://raidprotect.bot/discord)
+:::

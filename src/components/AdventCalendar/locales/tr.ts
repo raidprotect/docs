@@ -151,6 +151,24 @@ const locale: AdventLocale = {
         "[ScamLens](/docs/features/scam-images): dolandırıcılık olayı başına tek log, silinen her mesajda güncellenir.",
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: "Davetler için bir anti-spam",
+      items: [
+        "Davetler için [anti-spam](/docs/features/anti-spam): kısa sürede çok fazla davet oluşturan üye cezalandırılır ve davetleri silinir.",
+        "Botlar (davet takibi, ortaklıklar) varsayılan olarak yok sayılır.",
+        "Ayar değişikliklerinin daha fazlası, öncesi ve sonrasıyla birlikte RaidProtect loglarına yazılır.",
+      ],
+    },
+    16: {
+      emoji: '1398382614800367637',
+      title: "RaidProtect 30 dil konuşuyor",
+      items: [
+        "RaidProtect artık Discord'un tüm [dillerinde](/docs/language) kullanılabiliyor: 19 dil daha, toplam 30.",
+        "Konular için [anti-spam](/docs/features/anti-spam): kısa sürede çok fazla konu veya forum gönderisi açan üye cezalandırılır ve konuları silinir.",
+        "[Loglar](/docs/features/logs): bir gruptaki birden fazla log türü tek seferde başka bir kanala taşınır.",
+      ],
+    },
   },
 };
 

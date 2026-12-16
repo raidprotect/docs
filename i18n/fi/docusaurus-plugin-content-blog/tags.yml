@@ -1,0 +1,10 @@
+release:
+  label: Päivitykset
+language:
+  label: Kieli
+threats:
+  label: Uhkatilanne
+faq:
+  label: UKK
+community:
+  label: Yhteisö

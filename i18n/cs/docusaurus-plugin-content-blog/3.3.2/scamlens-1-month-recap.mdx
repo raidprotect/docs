@@ -1,0 +1,81 @@
+---
+title: 'ScamLens: 260 000 podvodných obrázků smazáno na Discordu'
+tags: [threats]
+authors: [zallom]
+slug: scamlens-1-month-recap
+date: 2026-03-21
+image: ../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp
+description: "Měsíc po zapnutí ScamLens přinášíme statistiky detekce scamu na Discordu: zachycené podvodné obrázky, rozšířené pokrytí a nové logy."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Měsíc po [dřívějším zapnutí ScamLens](/cs/blog/scamlens-early-activation) přinášíme první statistiky detekce podvodných obrázků na Discordu a několik novinek.
+
+![RaidProtect ScamLens, měsíční shrnutí, sociální karta příspěvku na blogu](../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp)
+
+{/* truncate */}
+
+## 🔎 Co je ScamLens? {#what-is-scamlens}
+
+ScamLens je **modul RaidProtectu proti scamu**. Automaticky analyzuje obrázky odeslané na váš server na Discordu a **maže ty, které označí za podvodné**, bez jakéhokoli nastavení. Zaměřuje se hlavně na podvody s **kryptoměnami**, **krypto kasiny** a **falešnými investicemi**, které se masově šíří přes napadené účty na Discordu.
+
+Takto tyto obrázky vypadají:
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Bilance po 1 měsíci {#stats}
+
+Od <Timestamp value={1771023600} format="D" /> ScamLens nepřetržitě analyzuje obrázky odeslané na všech 340 000 serverech na Discordu chráněných RaidProtectem. Tady jsou čísla:
+
+| **Ukazatel** | **Číslo** |
+|---|---|
+| Analyzované obrázky (unikátní) | **162 000** |
+| Zjištěné scamové obrázky (unikátní) | **62 000** |
+| Smazané podvodné obrázky | **260 000** |
+| Zjištěné účty | **15 000** |
+
+**Podvodný je víc než každý třetí analyzovaný obrázek.**
+
+![Výskyty za minutu: ScamLens, 1 měsíc](../../../../blog/3.3.2/assets/1402-1403.webp)
+
+Na rozdíl od [prvních vln](/cs/blog/scamlens-early-activation#threat), které se projevovaly **masivními a soustředěnými špičkami** během zhruba hodinových úseků, je aktivita za celý měsíc rozložená v čase mnohem víc. Detekcí je stále hodně, ale přicházejí průběžně, ne v několika intenzivních náporech.
+
+---
+
+## 🆕 Novinky {#updates}
+
+### 🪵 Logy detekcí {#logs}
+
+ScamLens má nově **vlastní log**: každá detekce podvodného obrázku vytvoří ve vašem kanálu s logy zprávu s dotčeným členem a cílovým kanálem či kanály. Přesně víte, co bot zachytil, bez jakéhokoli dalšího nastavení.
+
+### 🔍 Rozšířené pokrytí {#coverage}
+
+Některé obrázky dosud analýze unikaly kvůli tomu, jak je servíroval CDN Discordu. ScamLens teď tyto případy pokrývá.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Proč se na mém serveru na Discordu objevují scamové obrázky? {#pourquoi-scam-images}
+Tyto obrázky posílají **napadené účty na Discordu**. Podvodníci účty napadnou a pak je použijí ke spamování co největšího počtu serverů najednou. Váš server **není cílem konkrétně**, je jen jedním z mnoha. Jediný napadený účet může zasáhnout **desítky serverů během pár sekund**, proto je automatické mazání tak důležité.
+
+#### Jak ochránit svůj server na Discordu před scamem? {#proteger-serveur-scam-discord}
+[Přidejte RaidProtect](https://raidprotect.bot/invite) na svůj server. ScamLens je ve výchozím stavu aktivní a automaticky maže obrázky, které označí za podvodné, bez jakéhokoli nastavení.
+
+#### Mění se scamové obrázky, aby obešly detekci? {#evolution-scam}
+Ano, postupy se pravidelně mění. ScamLens se průběžně aktualizuje, aby s těmito změnami držel krok.
+
+---
+
+:::tip 📚 Užitečné odkazy
+- 🔗 [Přidat RaidProtect na svůj server](https://raidprotect.bot/invite)
+- 📘 [Přečíst si celou dokumentaci](https://docs.raidprotect.bot/)
+- 💡 [Poslat návrh nebo zpětnou vazbu](https://suggestions.raidprotect.bot/)
+- 📣 [Sledovat oznámení a připojit se ke komunitě](https://raidprotect.bot/discord)
+:::

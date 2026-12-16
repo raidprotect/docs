@@ -151,6 +151,24 @@ const locale: AdventLocale = {
         "[ScamLens](/docs/features/scam-images): un solo log per incidente di truffa, aggiornato a ogni messaggio eliminato.",
       ],
     },
+    15: {
+      emoji: '1484572091054428374',
+      title: "Un anti-spam per gli inviti",
+      items: [
+        "[Anti-spam](/docs/features/anti-spam) degli inviti: un membro che ne crea troppi in una volta sola viene sanzionato, e i suoi inviti vengono eliminati.",
+        "I bot (tracciamento degli inviti, partnership) vengono ignorati per impostazione predefinita.",
+        "Più modifiche delle impostazioni vengono scritte nei log di RaidProtect, con il prima e il dopo.",
+      ],
+    },
+    16: {
+      emoji: '1398382614800367637',
+      title: "RaidProtect parla 30 lingue",
+      items: [
+        "RaidProtect è disponibile in tutte le [lingue](/docs/language) di Discord: 19 in più, 30 in totale.",
+        "[Anti-spam](/docs/features/anti-spam) dei thread: un membro che crea troppi thread o post del forum in una volta sola viene sanzionato, e i suoi thread vengono eliminati.",
+        "[Log](/docs/features/logs): più tipi di log di una famiglia cambiano canale in una volta sola.",
+      ],
+    },
   },
 };
 

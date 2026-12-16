@@ -1,0 +1,128 @@
+---
+title: 'Zaštitite svoj Discord poslužitelj od spama slikama prijevara: sankcija već od prve slike'
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-june-2026
+date: 2026-07-01
+image: ./assets/rp-scamlens-4-month-recap.webp
+description: Pregled lipnja 2026. na Discordu, 4 milijuna slika prijevara koje je ScamLens izbrisao i 160 000 otkrivenih hakiranih računa. Novost je da ScamLens sankcionira račun već na prvoj otkrivenoj slici, umjesto da očisti cijeli val pa tek onda sankcionira, kako bi hakiranom računu prekinuo pristup prije nego stigne objaviti nove.
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+import Head from '@docusaurus/Head';
+
+Pregled lipnja 2026. na **375 000 Discord poslužitelja** koje štiti RaidProtect (od 1. lipnja do 1. srpnja 2026.): ScamLens je izbrisao **4 milijuna slika prijevara**, a otkriveno je **160 000 hakiranih Discord računa**. Te prijevare **zloupotrebljavaju lik slavnih osoba** poput MrBeasta, Elona Muska ili Andrewa Tatea, koji s tim porukama očito nemaju nikakve veze. Novost mjeseca: ScamLens sada **sankcionira već na prvoj otkrivenoj slici**, umjesto da očisti cijeli val prije sankcije, kako bi hakiranom računu prekinuo pristup prije nego stigne objaviti nove slike.
+
+![RaidProtect: Vremenska prognoza prijetnji, lipanj 2026.](./assets/rp-scamlens-4-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Podsjetnik: ScamLens, RaidProtectov anti-scam za slike {#what-is-scamlens}
+
+Za poslužitelje koji tek upoznaju RaidProtect: ScamLens je modul koji obrađuje **slike prijevara**. Čim se slika objavi, uspoređuje je sa svojim katalogom i automatski briše prijevarne: **kripto prijevare**, **lažne giveawaye slavnih osoba** (MrBeast, Elon Musk, Andrew Tate, Kick, Stake…), **lažne promocije online kockarnica**. S vaše strane nema ničega za podešavanje ni održavanje: ScamLens radi **prema zadanim postavkama** čim [dodate RaidProtect](https://raidprotect.bot/invite).
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.4.0/assets/scam-1.png').default} alt="Andrew Tate Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-2.png').default} alt="Andrew Tate Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-3.png').default} alt="Andrew Tate Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-4.png').default} alt="Andrew Tate Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Rezultati ScamLensa od 14. veljače 2026. {#stats}
+
+Kumulativni podaci od [ranog uključivanja ScamLensa](/hr/blog/scamlens-early-activation) dana <Timestamp value={1771023600} format="D" />:
+
+| **Pokazatelj (kumulativno od 14. veljače)** | **1. lipnja 2026.** | **1. srpnja 2026.** | **Promjena** |
+|---|---|---|---|
+| Analizirane slike (jedinstvene) | 1.800.000 | **3.000.000** | **+67 %** |
+| Otkrivene slike prijevara (jedinstvene) | 141.000 | **275.000** | **+95 %** |
+| Izbrisane prijevarne slike | 2.300.000 | **4.000.000** | **+74 %** |
+| Otkriveni hakirani Discord računi | 80.000 | **160.000** | **+100 %** |
+
+**Broj otkrivenih hakiranih računa ponovno se udvostručio** u mjesec dana (80.000 → 160.000), a broj izbrisanih slika sada doseže **4 milijuna**. Katalog jedinstvenih slika snažno raste (+95 %): **novi vizualni klasteri** i dalje se pojavljuju u masama. Vizualni klaster je ista slika prijevare **i sve njezine mikro-varijante** (obrezivanje, filtri, retuširanje); kad jedinstvenih slika toliko raste, znači da se doista pokreću **novi vizuali**, a ne samo preinake starih (pogledajte [kombinaciju „3 slike“](/hr/blog/threat-weather-may-2026#updates) iz svibnja).
+
+---
+
+## 🆕 Novost: sankcija već od prve slike {#updates}
+
+Dosad, kad bi hakirani račun izručio svoj val, ScamLens bi **prvo izbrisao sve poruke**, a tek onda sankcionirao. Tijekom tog čišćenja račun je mogao nastaviti još nekoliko sekundi, a ti valovi **ponekad su uključivali spominjanja uloga** koja su poslužitelj zatrpavala obavijestima.
+
+Od sada, čim se otkrije **prva slika prijevare**, RaidProtect je **odmah briše i sankcionira** (sankcija se može podesiti), a zatim čisti ostatak. Hakiranom računu pristup se prekida odmah, bez vremena za objavu novih slika ili pingiranje poslužitelja.
+
+---
+
+## ❓ FAQ {#faq}
+
+<Head>
+  <script type="application/ld+json">
+    {JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Što je ScamLens na Discordu?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'ScamLens je anti-scam modul za slike bota za zaštitu Discorda, RaidProtecta. U stvarnom vremenu analizira svaku objavljenu sliku i automatski briše one koje prepozna kao prijevarne (kripto prijevare, lažni giveawayi slavnih osoba, lažne promocije online kockarnica), bez ikakvog podešavanja.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Briše li ScamLens prvo slike ili sankcionira račun?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Od lipnja 2026. ScamLens sankcionira račun već na prvoj otkrivenoj slici prijevare (sankcija se može podesiti), a zatim čisti ostatak vala. Prije je prvo brisao sve poruke pa tek onda sankcionirao, zbog čega je hakirani račun mogao objaviti još nekoliko slika.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Zašto moj Discord račun sam šalje poruke prijevare?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Vaš je račun vrlo vjerojatno hakiran. Prevaranti kradu vaš autentifikacijski token (lažna web-stranica, zaraženi softver, zlonamjerno proširenje) pa ga koriste za slanje slika prijevara na sve poslužitelje na kojima se nalazite, a da vi to ne znate.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Što učiniti ako član mog Discord poslužitelja širi kripto prijevaru?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Ne banirajte ga: gotovo je uvijek riječ o hakiranom računu, a ne o zlonamjernom korisniku. Javite mu se privatno da zaštiti svoj račun. ScamLens već briše sliku u hodu, bez kažnjavanja zakonitog vlasnika.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Kako prepoznati lažni giveaway ili lažnu kripto promociju na Discordu?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Svaki kripto „poklon“, online kockarnica s logotipom slavne osobe (MrBeast, Elon Musk, Andrew Tate, Kick, Stake) ili „zajamčeno“ ulaganje prijevara je. Te osobe nisu iza tih poruka: prevaranti samo zloupotrebljavaju njihov lik i slavu. Discord nikada ne organizira dijeljenje kriptovaluta, a nijedan ozbiljan brend ne šalje spam na više poslužitelja.',
+          },
+        },
+      ],
+    })}
+  </script>
+</Head>
+
+#### Što je ScamLens na Discordu? {#quest-ce-que-scamlens}
+ScamLens je **anti-scam modul za slike** **bota za zaštitu Discorda**, RaidProtecta. U stvarnom vremenu analizira svaku objavljenu sliku i **automatski briše** one koje prepozna kao prijevarne (kripto prijevare, lažni giveawayi slavnih osoba, lažne promocije online kockarnica), **bez ikakvog podešavanja**.
+
+#### Briše li ScamLens prvo slike ili sankcionira račun? {#suppression-ou-sanction}
+Od lipnja 2026. ScamLens **sankcionira račun već na prvoj slici** prijevare koju otkrije (sankcija se može podesiti), *a zatim* čisti ostatak vala. Prije je prvo brisao sve poruke pa tek onda sankcionirao, zbog čega je hakirani račun mogao objaviti još nekoliko slika.
+
+#### Zašto moj Discord račun sam šalje poruke prijevare? {#compte-discord-envoie-messages-seul}
+Vaš je račun vrlo vjerojatno **hakiran**. Prevaranti kradu vaš **autentifikacijski token** (lažna web-stranica, zaraženi softver, zlonamjerno proširenje) pa ga koriste za slanje slika prijevara na **sve poslužitelje na kojima se nalazite**, a da vi to ne znate.
+
+#### Što učiniti ako član mog Discord poslužitelja širi kripto prijevaru? {#membre-diffuse-scam-crypto}
+**Ne banirajte ga**: gotovo je uvijek riječ o **hakiranom računu**, a ne o zlonamjernom korisniku. Javite mu se privatno da zaštiti svoj račun. ScamLens već briše sliku u hodu, bez kažnjavanja zakonitog vlasnika.
+
+#### Kako prepoznati lažni giveaway ili lažnu kripto promociju na Discordu? {#reconnaitre-fausse-promo-crypto}
+Svaki kripto **„poklon“**, **online kockarnica** s logotipom slavne osobe (MrBeast, Elon Musk, Andrew Tate, Kick, Stake) ili **„zajamčeno“ ulaganje** prijevara je. **Te osobe nisu iza tih poruka**: prevaranti samo zloupotrebljavaju njihov lik i slavu. Discord nikada ne organizira dijeljenje kriptovaluta, a nijedan ozbiljan brend ne šalje spam na više poslužitelja.
+
+---
+
+:::tip 📚 Korisni resursi
+- 🔗 [Dodajte RaidProtect na svoj poslužitelj](https://raidprotect.bot/invite)
+- 📘 [Dokumentacija HoneyPota](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Pošaljite prijedlog](https://suggestions.raidprotect.bot/)
+- 📣 [Pridružite se našem Discord poslužitelju](https://raidprotect.bot/discord)
+:::

@@ -1,0 +1,184 @@
+---
+title: Automod
+description: "Automod RaidProtect menghapus otomatis gambar penipuan, file dengan ekstensi yang ditolak, dan rujukan ke server Discord lain: undangan, pesan terusan, tautan kanal atau acara, dan tag server."
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+**Automod** RaidProtect mengumpulkan filter yang menghapus otomatis konten yang tidak diinginkan begitu konten itu diposting. Setiap filter punya sanksi sendiri untuk pengirim pesan.
+
+Filter ditampilkan dengan urutan File, Gambar, lalu Server lain.
+
+Untuk membukanya:
+
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab "**Perlindungan**".
+3. Klik "**Atur**" di samping "**Automod**".
+
+<Settings start="automod" />
+
+:::tip
+Selama sebuah filter nonaktif, bagian bawah layarnya mengingatkan hal itu: "**Filter nonaktif**: aturan di atas tidak berlaku", dengan tombol "**Aktifkan**".
+:::
+
+## 🖼️ Gambar penipuan {#images}
+
+Filter **Gambar** menghapus gambar penipuan yang sudah dikenal (penipuan kripto, giveaway palsu, promosi kasino palsu) dan memberi sanksi kepada pengirimnya. Filter ini **aktif secara default**, tanpa perlu mengatur apa pun.
+
+Detail lengkap, sanksi, dan katalog gambar ada di halaman [Gambar penipuan](./scam-images.md).
+
+## 🔗 Server lain {#servers}
+
+Filter **Server lain** mengontrol semua yang mengarah ke server Discord lain: **undangan**, **pesan terusan**, **tautan kanal**, dan **tautan acara**, serta **tag server** yang ditampilkan anggotamu. Filter ini memblokir promosi sembarangan dan server pesaing atau berbahaya, tanpa mengganggu partnermu.
+
+### Bagaimana cara kerjanya? {#servers-working}
+
+Tiga perilaku diatur secara terpisah, masing-masing dengan salah satu mode berikut:
+
+- "**Nonaktif**": tidak ada yang disaring.
+- "**Daftar hitam**": server dalam daftar ditolak, yang lain lolos.
+- "**Daftar putih**": hanya server dalam daftar yang lolos, semua yang lain ditolak.
+
+| Perilaku | Yang terjadi jika ditolak |
+|---|---|
+| **Undangan** | Pesan yang berisi undangan dihapus. Tautan `ptb.` dan `canary.` juga dihitung, dan undangan yang tersembunyi di embed, komponen, atau pesan terusan ikut terbaca, begitu juga pesan yang diedit belakangan. |
+| **Pesan terusan atau tautan kanal** | Pesan yang diteruskan dari server itu, atau berisi tautan ke salah satu kanal atau acaranya, dihapus. |
+| **Tag server yang ditampilkan** | Anggota dikenai **karantina** dengan [peran Jail](./sanctions.mdx#jail). Karantina berakhir begitu ia melepas tag. |
+
+Servermu sendiri selalu lolos, lewat undangan mana pun, dan timmu (izin **Kelola Server** atau **Kelola Pesan**) tidak pernah menjadi sasaran. Undangan dan tag server RaidProtect juga selalu lolos.
+
+### Konfigurasi {#servers-config}
+
+1. Di Automod, klik "**Atur**" di samping "**Server lain**".
+2. Aktifkan filter dengan sakelar di kanan atas, lalu pilih mode untuk setiap perilaku.
+
+<Settings start="serverRefs" />
+
+#### Undangan teman dan grup <span className="badge-premium">Premium</span> {#servers-private}
+
+Undangan teman atau grup privat tidak mengarah ke server mana pun. Di bagian bawah layar [daftar](#servers-lists), pemilih "**Undangan teman dan grup**" mengatur nasib undangan ini secara terpisah, selama mode "**Undangan**" tidak disetel ke "**Nonaktif**":
+
+- "**Ikuti daftar**" *(default)*: undangan lolos pada daftar hitam, dan dihapus pada daftar putih.
+- "**Selalu diizinkan**": diterima, apa pun daftarnya.
+- "**Selalu dihapus**": dihapus, apa pun daftarnya.
+
+Tanpa Premium, undangan ini selalu mengikuti daftar.
+
+:::tip
+Jika kamu keluar dari layar filter yang sudah kamu ubah tanpa mengaktifkannya, RaidProtect menawarkan untuk mengaktifkannya sebelum kamu pergi ("**Biarkan nonaktif**" sudah terpilih sebelumnya).
+:::
+
+### Sanksi {#servers-sanction}
+
+Setiap pesan yang ditolak dihapus. Di "**Sanksi untuk pesan yang dihapus**", pilih juga sanksi untuk pengirimnya, atau "**Hanya hapus pesan**". Untuk timeout, mute, jail, atau ban, pilih juga durasinya.
+
+Sanksi diterapkan paling banyak sekali per menit per anggota: anggota yang menempelkan beberapa undangan berturut-turut hanya dikenai sanksi satu kali.
+
+Jika [AutoMod Discord](./anti-spam.mdx#automod) sudah memblokir pesan itu, tidak ada lagi yang perlu dihapus: kami hanya menerapkan sanksi kami jika lebih berat daripada sanksi Discord.
+
+### Pengecualian {#servers-ignored}
+
+Layar "**Pengecualian**" mengumpulkan semua yang selalu dibiarkan lolos oleh filter, maksimal 25 untuk setiap pemilih:
+
+- "**Kanal dan kategori yang diabaikan**": misalnya kanal partnership kamu. Tidak ada pesan dari kanal ini, dari utasnya, atau dari kanal dalam kategori ini yang dihapus atau dikenai sanksi. Kanal pengumuman dan forum juga bisa dipilih.
+- "**Peran yang diabaikan**": tidak ada pesan dari anggota yang memiliki salah satu peran ini yang dihapus atau dikenai sanksi.
+- "**Anggota yang diabaikan**": tidak ada pesan dari anggota ini yang dihapus atau dikenai sanksi. Berguna untuk anggota timmu yang memposting undangan partnermu tanpa memiliki izin Kelola Pesan.
+
+Pemeriksaan **tag server** yang ditampilkan tetap aktif di kanal yang diabaikan: pemeriksaan ini menyasar anggotanya, bukan kanal tempat ia menulis.
+
+### Daftar server {#servers-lists}
+
+Daftar punya layar sendiri: di layar filter, klik "**Atur**" di samping "**Daftar**". Layar ini memuat, dari atas ke bawah, daftar hitam beserta dua sakelarnya, daftar putih beserta dua sakelarnya, lalu [undangan teman dan grup](#servers-private).
+
+Setiap daftar punya pemilihnya sendiri, "**Daftar hitam**" dan "**Daftar putih**", dengan jumlah server di dalamnya. Pemilih kedua menampilkan lanjutan daftar setelah 25 server.
+
+1. Di pemilih daftar, pilih "**Tambah server**".
+2. Tempel satu atau beberapa undangan yang masih berlaku (mis. `discord.gg/contoh`), dipisah dengan koma, spasi, atau baris baru: nama dan ID setiap server dibaca dari undangan itu. ID saja tidak diterima. Undangan yang tidak valid atau kedaluwarsa akan ditandai tanpa menghalangi yang lain.
+
+Server yang sudah ada tinggal berpindah daftar. Untuk melepas server, pilih server tersebut di pemilih daftarnya.
+
+**Batas:** 25 server per daftar, 50 per daftar dengan [Premium](/id/premium). Tanpa Premium, pemilih kedua nonaktif dan menyebutkan 25 slot tambahan; server yang kembali ke paket gratis tetap menyimpan entrinya.
+
+#### Sakelar daftar {#servers-switches}
+
+Empat sakelar melengkapi daftar tanpa memakai tempat di dalamnya. Masing-masing dibaca seperti entri dalam daftarnya: "**Sertakan**" menambahkannya, "**Lepas**" menghapusnya. Di bawah daftar hitam:
+
+- "**Server 18+**": menolak undangan ke server yang ditandai 18+ oleh Discord.
+- "**Server dengan anggota kurang dari 1.000**": menolak undangan ke server kecil.
+
+Di bawah daftar putih:
+
+- "**Server terverifikasi**": menerima undangan ke server yang diverifikasi Discord (merek, penerbit, kreator) dan server resmi Discord, seperti Discord Town Hall dan Discord Developers.
+- "**Server dengan anggota lebih dari 10.000**": menerima undangan ke server besar.
+
+Sakelar daftar hitam hanya berguna jika "**Undangan**" memakai daftar hitam, dan sakelar daftar putih hanya jika memakai daftar putih (server terverifikasi juga berlaku untuk perilaku lain yang memakai daftar putih). Sakelar yang tidak berefek akan diberi catatan di bawah namanya. Pesan terusan, tautan kanal, dan tag hanya membawa ID server: ambang jumlah anggota dan 18+ tidak berlaku untuknya. Servermu dan server RaidProtect selalu lolos.
+
+Dengan [Premium](/id/premium), kedua ambang jumlah anggota bisa dikustomisasi: tombol "**Atur**" menggantikan "**Sertakan**" dan membuka jendela tempat kamu mencentang sakelar dan mengisi jumlah anggota (hingga 1.000.000). Jika dikosongkan, ambang kembali ke nilai defaultnya, 1.000 untuk server kecil dan 10.000 untuk server besar.
+
+:::tip
+Untuk hanya mengizinkan undangan dari partnermu, setel "**Undangan**" ke "**Daftar putih**" dan tambahkan partnermu ke daftar putih. Daftar putih yang kosong menolak semua undangan ke server lain.
+:::
+
+### Log {#servers-logs}
+
+Setiap sanksi dan karantina dicatat di [log moderasi](./moderation.mdx#logs) kamu, beserta server dan kanal yang terkait. Pesan yang dihapus tanpa sanksi ("**Hanya hapus pesan**") juga dicatat. Sanksi muncul di [riwayat sanksi](./sanctions.mdx), dengan alasan "Undangan ke server yang ditolak", "Undangan teman atau grup yang ditolak" (Premium), "Pesan terusan atau tautan kanal dari server yang ditolak", atau "Tag server yang ditolak".
+
+## 📎 Ekstensi file {#files}
+
+Filter **Ekstensi file** menghapus file yang ekstensinya ditolak. Kamu bisa memblokir ekstensi tertentu (daftar hitam) atau hanya mengizinkan ekstensi tertentu (daftar putih), untuk seluruh server atau per kanal. Timmu (izin **Kelola Server** atau **Kelola Pesan**) tidak pernah menjadi sasaran.
+
+File dalam pesan terusan juga dihitung, dan utas mengikuti aturan kanalnya.
+
+### Konfigurasi {#files-config}
+
+1. Di Automod, klik "**Atur**" di samping "**File**" (filter Ekstensi file).
+2. Aktifkan filter dengan sakelar di kanan atas.
+3. Di bawah "**Seluruh server**", pilih mode: "**Nonaktif**", "**Daftar hitam**", atau "**Daftar putih**".
+4. Centang **grup** (Executable, Gambar, Video, Audio, Arsip, Dokumen) dan/atau ketik ekstensi lain yang dipisah koma, misalnya `exe, msi`. Titik tidak wajib. Satu aturan menerima maksimal 50 ekstensi bebas, di luar grup.
+
+<Settings start="files" />
+
+:::warning
+Daftar putih tanpa ekstensi tidak menerima file apa pun: setiap file yang dikirim akan dihapus.
+:::
+
+### Aturan per kanal dan per kategori {#files-channels}
+
+Di pemilih "**Tambah, ubah, atau lepas kanal**", pilih "**Tambah kanal**" untuk memberi aturan pada kanal, utas, atau kategori, atau pilih kanal yang sudah diatur untuk mengubah aturannya. Untuk melepas aturan, pilih mode "**Hapus**". Aturan kategori berlaku untuk semua kanalnya.
+
+Aturan-aturan saling bertambah, kecuali untuk ekstensi yang disebut oleh beberapa aturan: aturan **yang paling spesifik** yang menentukan (kanal, lalu kategori, lalu server). Misalnya, `.exe` yang diizinkan di satu kanal tetap lolos meski ada daftar hitam server. Ekstensi yang tidak disebut oleh aturan mana pun melewati semua aturan.
+
+| | Gratis | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Aturan per kanal** | 1 (kanal pertama yang diatur) | 20 kanal atau kategori |
+| **Aturan kategori** | Tidak | Ya |
+
+Tanpa Premium, aturan yang melebihi batas tetap tersimpan tetapi tidak aktif.
+
+### File rusak {#files-disguised}
+
+File yang diganti namanya agar tampak seperti gambar atau video (`.exe` yang diubah menjadi `.png`) akan dikenali: Discord tidak bisa membacanya sebagai gambar yang sebenarnya. Daftar putih selalu menolaknya. Opsi "**Selalu tolak file yang rusak**" juga menghapusnya di semua kanal, bahkan tanpa daftar putih.
+
+### Sanksi {#files-sanction}
+
+Setiap file yang ditolak dihapus bersama pesannya. Di "**Sanksi untuk pesan yang dihapus**", pilih juga sanksi untuk pengirimnya, atau "**Hanya hapus pesan**". Sanksi diterapkan paling banyak sekali per menit per anggota.
+
+Setiap pesan yang dihapus dicatat di [log moderasi](./moderation.mdx#logs) kamu, beserta file, kanal, dan ekstensi yang bermasalah. Sanksi muncul di [riwayat sanksi](./sanctions.mdx) dengan alasan "File dengan ekstensi yang ditolak".
+
+### Pengecualian {#files-ignored}
+
+Di bagian bawah layar, klik "**Ubah**" di samping "**Pengecualian**" untuk memilih peran dan anggota yang filenya selalu lolos, maksimal 25 untuk setiap pemilih. Untuk sebuah kanal, lebih baik beri [aturan tersendiri](#files-channels).
+
+## Pertanyaan yang sering diajukan {#faq}
+
+### Apakah partnerku tetap bisa membagikan undangannya?
+
+Bisa. Tambahkan mereka ke daftar putih filter Server lain, atau biarkan mereka di luar daftar hitam. Kamu juga bisa [mengabaikan kanal](#servers-ignored) tempat kamu memposting partnership.
+
+### Apa yang terjadi jika anggota melepas tag yang ditolak?
+
+Karantinanya berakhir secara otomatis.
+
+### Apakah moderator ikut disaring?
+
+Tidak. Anggota yang memiliki izin Kelola Server atau Kelola Pesan tidak pernah menjadi sasaran filter Server lain.

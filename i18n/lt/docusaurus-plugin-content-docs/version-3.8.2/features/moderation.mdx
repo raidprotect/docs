@@ -1,0 +1,287 @@
+---
+title: Moderavimas
+description: "RaidProtect moderavimo komandos (ban, kick, mute, jail, warn) ir centralizuotas ModView padeda Jūsų moderatoriams tvarkyti Discord serverį."
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
+
+{/* <ModerationMockup /> : pasenęs nuo 3.5.0 (sankcijų pasirinkimo lauko ir meniu „Atidaryti Modview“ etiketės) */}
+
+import Icon from "@site/src/components/Icon";
+
+Kad moderatoriams dirbti būtų lengviau, RaidProtect turi labai patogias moderavimo komandas, leidžiančias tiesiogiai naudotis integruotomis Discord funkcijomis, pavyzdžiui, naudotojų **[blokavimu](/lt/learn/discord-sanctions)** ir **pašalinimu**.
+
+Be šių veiksmų, RaidProtect nubaustam naudotojui išsiunčia privačią žinutę, paaiškinančią sankcijos priežastį, o tai taip pat įrašoma į [sankcijų istoriją](./sanctions.mdx) ir serverio žurnalus, kad galėtumėte sekti.
+
+:::info
+Sankcijų komandas (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`…), taip pat `/nick`, `/clear` ir `/slowmode` galima [naudoti su prefiksu](../guides/prefix). `/modview`, `/note`, `/snipe` ir `/onduty` negalima.
+:::
+
+:::info
+Visos sankcijų komandos priima parinktį `[--silent]`, kad tikslas nebūtų informuotas PM. Pranešimų PM (kick, softban, laikinas blokavimas) turi mygtuką su serverio kvietimu.
+
+`/ban`, `/tempban`, `/softban`, `/kick`, `/jail` ir `/tempjail` taip pat priima `[--delete-invites]`: pritaikius sankciją RaidProtect [ištrina nario sukurtus kvietimus](./sanctions.mdx#delete-invites). Be šios parinkties sprendžia serverio nustatymas.
+:::
+
+## 🔍 Nario moderavimo vaizdas {#modview}
+
+Komanda `/modview` atidaro **centralizuotą nario moderavimo vaizdą**, sutelktą viename atsakyme:
+
+- jo **naujausios sankcijos** su mygtuku „**Peržiūrėti visas sankcijas**“;
+- jo vidinė **moderavimo pastaba**, keičiama mygtuku „**Keisti**“ (žr. [`/note`](#note));
+- jo **paskutinė ištrinta žinutė** su nuoroda „**Peržiūrėti visas ištrintas žinutes (1 val.)**“ (žr. [`/snipe`](#snipe));
+- jo **susietos paskyros**, jei Jūsų serveris turi prieigą prie [dvigubų paskyrų](./alt-accounts.md), su mygtuku „**Valdyti**“ moderatoriams, galintiems blokuoti;
+- pasirinkimo laukas „**Bausti vartotoją**“, kad galėtumėte veikti iš karto.
+
+Naudokite komandą: ```/modview (user) [public]```
+
+Vietoj `(user)` įrašykite norimą paminėjimą arba ID.
+
+Su parinktimi `[public]` arba mygtuku „**Paskelbti viešai**“ po kortele [paskelbiate kortelę kanale](./sanctions.mdx#public), kad visa komanda ją matytų. Ji paskelbiama pilna: kartu su vidine pastaba, susietomis paskyromis ir paskutine ištrinta žinute. Mygtukas pirmiausia atidaro patvirtinimo langą, o tada ištrina Jūsų privačią kopiją.
+
+:::tip
+Komanda taip pat pasiekiama per kontekstinį meniu: dešinysis pelės klavišas ant profilio → **Programėlės** → **Atidaryti Modview**.
+:::
+
+## 🖱️ Sankcijos skyrimas per kontekstinį meniu {#context-menu}
+
+Be slash komandų, narį galite nubausti tiesiai iš jo profilio dešiniuoju pelės klavišu: **Programėlės** → **Skirti sankciją**.
+
+Atsidaro langas, kuriame galite nurodyti:
+- **Sankcijos tipas**: taikytinos sankcijos tipas (privaloma).
+- **Trukmė**: trukmė blokavimui, timeout ar įkalinimui (neprivaloma, pvz.: `1d 2h 30m`).
+- **Priežastis**: sankcijos priežastis.
+- **Parinktys**: „**Padaryti sankciją tylią**“ nesiunčia privačios žinutės nubaustam asmeniui. „**Ištrinti jo kvietimus**“ ištrina nario sukurtus kvietimus blokavimo, softban, pašalinimo ar įkalinimo atveju; kai langelis tuščias, sprendžia [serverio nustatymas](./sanctions.mdx#delete-invites).
+
+Siūlomi tipai priklauso nuo Jūsų leidimų kiekvienai komandai (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), įskaitant Discord Integracijų nustatymus. Įkalinimas rodomas tik tada, kai sukonfigūruota [Jail rolė](./sanctions.mdx#jail).
+
+## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Naudotojo blokavimas {#ban}
+
+Komanda `/ban` leidžia uždrausti naudotojui patekti į Jūsų serverį, visam laikui arba nustatytam laikotarpiui.
+
+Naudokite komandą: ```/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+Vietoj `(user)` įrašykite norimą paminėjimą arba ID, o vietoj `[reason]` sankcijos priežastį.
+
+- `[duration]`: jei nurodyta, blokavimas tampa laikinas (kaip su [`/tempban`](#tempban)).
+- `[--delete-messages]`: ištrintinos istorijos trukmė (pavyzdžiui, `1h`, `1d`, `7d`). Discord riboja ištrynimą iki daugiausia 7 dienų. Be šios parinkties taikoma [žinučių ištrynimo blokuojant](./sanctions.mdx#ban-delete) reikšmė.
+- `[--delete-invites]`: ištrinti nario sukurtus kvietimus pritaikius sankciją (žr. [Nubausto nario kvietimai](./sanctions.mdx#delete-invites)).
+- `[--silent]`: nesiųsti PM tikslui.
+
+:::tip
+Naudotoją galite užblokuoti pagal jo [Discord ID](../guides/id), net jei jis nėra prisijungęs ar Jūsų serveryje.
+:::
+
+### <Icon src="/img/icons/SanctionsBANTemp.svg" alt="icon SanctionsBANTemp" title=":iconSanctionsBANTemp:"/>  Laikinas naudotojo blokavimas {#tempban}
+
+Komanda `/tempban` leidžia laikinai uždrausti naudotojui patekti į Jūsų serverį.
+
+Naudokite komandą: ```/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+Vietoj `(user)` įrašykite norimą paminėjimą arba ID, vietoj `(duration)` blokavimo trukmę, o vietoj `[reason]` sankcijos priežastį. Parametras `[--delete-messages]` leidžia ištrinti nario žinučių istoriją (iki 7 dienų).
+
+### <Icon src="/img/icons/SanctionsSOFTBAN.svg" alt="icon SanctionsSOFTBAN" title=":iconSanctionsSOFTBAN:"/> Naudotojo softban {#softban}
+
+Komanda `/softban` užblokuoja narį ir iškart jį atblokuoja. Taip galima **ištrinti jo žinučių istoriją**, visam laikui neišmetant jo iš serverio: jis gali sugrįžti su nauju kvietimu.
+
+Naudokite komandą: ```/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+Vietoj `(member)` įrašykite norimą paminėjimą arba ID, o vietoj `[reason]` sankcijos priežastį. Parametras `[--delete-messages]` leidžia pasirinkti ištrintinų žinučių trukmę.
+
+:::tip
+Softban ypač tinka **nulaužtoms paskyroms**: išvalomas šlamštas ir paskyra atlaisvinama, visam laikui neišmetant nario, kai tik jis apsaugos savo paskyrą.
+:::
+
+### <Icon src="/img/icons/SanctionsUNBAN.svg" alt="icon SanctionsUNBAN" title=":iconSanctionsUNBAN:"/> Naudotojo atblokavimas {#unban}
+
+Komanda `/unban` leidžia panaikinti anksčiau užblokuoto naudotojo blokavimą, kad jis vėl galėtų prisijungti prie Jūsų serverio.
+
+Naudokite komandą: ```/unban (user) [--silent] [reason]```
+
+Vietoj `(user)` įrašykite norimą ID, o vietoj `[reason]` atblokavimo priežastį.
+
+## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> Naudotojo pašalinimas {#kick}
+
+Komanda `/kick` leidžia pašalinti narį iš Jūsų serverio jo neblokuojant. Naudotojas galės vėl prisijungti prie serverio, jei turės galiojantį kvietimą.
+
+Naudokite komandą: ```/kick (member) [--delete-invites] [--silent] [reason]```
+
+Vietoj `(member)` įrašykite norimą paminėjimą arba ID, o vietoj `[reason]` sankcijos priežastį.
+
+## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> Naudotojo laikinas apribojimas (arba mute) {#timeout}
+
+Komanda `/mute` leidžia laikinai apriboti nario galimybes serveryje. Šiuo laikotarpiu narys negalės siųsti žinučių, reaguoti, jungtis prie balso kanalų ar siųsti privačių žinučių kitiems nariams.
+
+Naudokite komandą: ```/mute (member) (duration) [--force-timeout] [--silent] [reason]```
+
+Vietoj `(member)` įrašykite norimą paminėjimą arba ID, vietoj `(duration)` mute trukmę (pvz.: `10m`, `1h`, `1d`), o vietoj `[reason]` sankcijos priežastį.
+
+:::tip
+Parinktis `[--force-timeout]` (alternatyvus pavadinimas `ft` su prefiksu) leidžia apeiti ribos taisyklę ir priverstinai naudoti Discord timeout, net jei sukonfigūruota Mute rolė. Tada trukmė negali viršyti 28 dienų.
+
+[Mute rolę](./sanctions.mdx#mute) ir [mute ribą](./sanctions.mdx#mute-threshold) galite sukonfigūruoti `/settings`, skirtuke „**Moderavimas**“, „**Sankcijos**“, eilutėje „**Mute**“. Viršijus nustatytą ribą, botas automatiškai pritaikys Mute rolę vietoj Discord timeout, todėl galimos ilgesnės nei 28 dienų trukmės.
+:::
+
+### <Icon src="/img/icons/SanctionsUNTIMEOUT.svg" alt="icon SanctionsUNTIMEOUT" title=":iconSanctionsUNTIMEOUT:" /> Naudotojo laikino apribojimo panaikinimas {#untimeout}
+
+Komanda `/unmute` leidžia iš karto panaikinti nario, kuriam skirtas timeout, apribojimus, kad jis vėl galėtų visiškai sąveikauti serveryje.
+
+Naudokite komandą: ```/unmute (member) [--silent] [reason]```
+
+Vietoj `(member)` įrašykite norimą paminėjimą arba ID, o vietoj `[reason]` timeout panaikinimo priežastį.
+
+## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> Naudotojo įkalinimas (jail) {#jail}
+
+Komanda `/jail` leidžia izoliuoti narį suteikiant jam ribojančią rolę. Jail skirtas pasiūlyti alternatyvą blokavimui: narys išlaiko labai ribotą prieigą prie serverio, užuot buvęs visiškai išmestas.
+
+Naudokite komandą: ```/jail (member) [--delete-invites] [--silent] [reason]```
+
+Vietoj `(member)` įrašykite norimą paminėjimą arba ID, o vietoj `[reason]` sankcijos priežastį.
+
+:::warning
+Prieš naudojant šią komandą, per `/settings` reikia sukonfigūruoti [Jail rolę](./sanctions.mdx#jail). Automatiniai moduliai, kai Jail rolė nesukonfigūruota, taiko timeout. Įkalintas narys taip pat atjungiamas nuo savo balso kanalo.
+:::
+
+### <Icon src="/img/icons/SanctionsJAILTemp.svg" alt="icon SanctionsJAILTemp" title=":iconSanctionsJAILTemp:" /> Laikinas naudotojo įkalinimas {#tempjail}
+
+Komanda `/tempjail` leidžia laikinai įkalinti narį nustatytam laikui.
+
+Naudokite komandą: ```/tempjail (member) (duration) [--delete-invites] [--silent] [reason]```
+
+Vietoj `(member)` įrašykite norimą paminėjimą arba ID, vietoj `(duration)` įkalinimo trukmę, o vietoj `[reason]` sankcijos priežastį.
+
+### <Icon src="/img/icons/SanctionsUNJAIL.svg" alt="icon SanctionsUNJAIL" title=":iconSanctionsUNJAIL:" /> Naudotojo paleidimas {#unjail}
+
+Komanda `/unjail` leidžia nuimti nario Jail rolę, kad jis vėl gautų įprastą prieigą prie serverio.
+
+Naudokite komandą: ```/unjail (member) [--silent] [reason]```
+
+Vietoj `(member)` įrašykite norimą paminėjimą arba ID, o vietoj `[reason]` paleidimo priežastį.
+
+Narys karantine (mažiausias paskyros amžius, Discord karantinas) nėra jail: `/unjail` tai atmeta ir nurodo, kaip panaikinti jo karantiną.
+
+## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> Naudotojo įspėjimas {#warn}
+
+Komanda `/warn` leidžia oficialiai įspėti narį privačia žinute, siunčiama per botą.
+
+Naudokite komandą: ```/warn (member) [--silent] [reason]```
+
+Vietoj `(member)` įrašykite norimą paminėjimą arba ID, o vietoj `[reason]` įspėjimo priežastį.
+
+## 📝 Moderavimo pastaba {#note}
+
+Komanda `/note` leidžia pridėti arba keisti nario **vidinę moderavimo pastabą**, nenaudojant [`/modview`](#modview). Pastabą mato tik moderatoriai.
+
+Naudokite komandą: ```/note (user)```
+
+Vietoj `(user)` įrašykite norimą paminėjimą arba ID. Atsidaro langas pastabai įvesti ar keisti, iki 300 simbolių. Pastabos pridėjimas, keitimas ir ištrynimas įrašomi [moderavimo žurnaluose](#logs).
+
+## 🏷️ Nario slapyvardžio keitimas {#nick}
+
+Komanda `/nick` leidžia pakeisti nario slapyvardį serveryje arba jį atkurti.
+
+Naudokite komandą: ```/nick (user) [pseudo]```
+
+Vietoj `(user)` įrašykite norimą paminėjimą arba ID. Parametras `[pseudo]` yra naujas taikytinas slapyvardis (daugiausia 32 simboliai). Jei jis nenurodytas, nario slapyvardis atkuriamas.
+
+:::info
+Komandai reikalingas Discord leidimas **Tvarkyti slapyvardžius**, ji taip pat pasiekiama pagal alternatyvius pavadinimus `nickname`, `rename` ir `setnick` kaip [komanda su prefiksu](../guides/prefix). Pakeitimai įrašomi serverio žurnaluose.
+:::
+
+## 🧹 Žinučių grupės ištrynimas {#clear}
+
+Komanda `/clear` leidžia greitai ištrinti tam tikrą žinučių skaičių tekstiniame kanale. Galite nurodyti naudotoją, kad būtų ištrintos tik jo žinutės.
+
+Naudokite komandą: ```/clear (amount) [user]```
+
+Vietoj `(amount)` įrašykite norimų ištrinti žinučių skaičių (nuo 2 iki 100). Pridėkite `[user]`, naudodami paminėjimą arba ID, kad kanale būtų pasirinktos tik to naudotojo žinutės. Su prefiksu komanda taip pat atsako į alternatyvų pavadinimą `clean`.
+
+## 🕒 Lėtojo režimo (slowmode) įjungimas kanale {#slowmode}
+
+Komanda `/slowmode` leidžia įjungti arba pakeisti kanalo lėtąjį režimą, kad būtų apribotas naudotojų siunčiamų žinučių dažnis.
+
+Naudokite komandą: ```/slowmode (delay) [duration] [channel] [reason] [--silent]```
+
+- Vietoj `(delay)` įrašykite norimą laiką tarp kiekvienos žinutės (pvz.: `5s`, `1m`, `10m`, `1h`, iki 6 valandų; `0` išjungti).
+- Pridėkite `[duration]`, kad lėtasis režimas po šio laiko būtų išjungtas automatiškai (pvz., `30m`, `2h`).
+- Pridėkite `[channel]`, jei norite lėtąjį režimą taikyti kitam kanalui nei tas, kuriame renkate komandą.
+- Pridėkite `--silent`, kad kanale nieko nebūtų paskelbta.
+- Pridėkite `[reason]` priežasčiai nurodyti, ji bus įrašyta serverio žurnaluose.
+
+## 🕵️ Ištrintos žinutės atkūrimas {#snipe}
+
+Komanda `/snipe` rodo kanalo **ištrintas žinutes**, puslapis po puslapio, nuo naujausios iki seniausios. Ji siekia tiek toli, kiek [atmintyje esančios žinutės](./logs.md#cache): **30 minučių** nemokamoje versijoje, **24 valandas** su [Premium](/lt/premium). `/modview` snipe dalis naudoja tą patį langą.
+
+Naudokite komandą: ```/snipe [user] [--channel=#channel]```
+
+- Be argumento: rodo dabartinio kanalo ištrintas žinutes.
+- Su `[user]`: rodo tik to naudotojo ištrintas žinutes.
+- Su `[--channel]`: ieško kitame kanale nei tas, kuriame renkate komandą.
+
+Iš atsakymo galite **nubausti žinutės autorių**. Atsakymą mato tik Jūs.
+
+:::warning
+`/snipe` mato tik tas žinutes, kurias RaidProtect laiko atmintyje 30 minučių (24 valandas su [Premium](/lt/premium)). Jos saugomos tik tada, kai įjungtas „**Žinučių kaupimas talpykloje**“ (`/settings`, skirtukas „**Įrankiai**“, pagal numatymą išjungta) arba kai aktyvūs [anti-spam](./anti-spam.mdx) ar [pranešimai](./reports.md), kurie jį įjungia automatiškai: tuo metu naudojant `/snipe` nustatymas įrašomas ir lieka aktyvus, net jei anti-spam ir pranešimai vėliau išjungiami. Kitu atveju komanda nurodo, kad žinučių talpykla išjungta, ir siūlo ją įjungti administratoriui (arba nariui, kuriam leista naudoti `/settings`, kai taikomi Integracijų leidimai).
+:::
+
+Norėdami įjungti žinučių kaupimą talpykloje:
+
+1. Naudokite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Įrankiai**“.
+3. Spustelėkite „**Įjungti**“ šalia „**Žinučių kaupimas talpykloje**“.
+
+:::info
+Šios žinutės atmintyje išlieka 30 minučių (24 valandas su [Premium](/lt/premium)) ir niekada neįrašomos į duomenų bazę. Komanda `/privacy` parodo, ką RaidProtect saugo Jūsų serveryje.
+:::
+
+## 🟢 Budėjimo rolė {#onduty}
+
+**Budėjimo rolė** leidžia Jūsų moderatoriams pranešti, kad jie yra pasiekiami: komanda `/onduty` kiekvienas pažymi save budinčiu arba nebudinčiu, o mes pridedame ar nuimame sukonfigūruotą rolę.
+
+Naudokite komandą: ```/onduty```
+
+Atsakymą mato tik Jūs. Tą patį poveikį turi mygtukas „**Budi**“ [komandos skydelyje (`/display staff`)](./display.mdx#staff).
+
+### Budėjimo rolės konfigūravimas {#onduty-config}
+
+1. Naudokite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Įrankiai**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**Budėjimo rolė**“.
+4. Pasirinkimo lauke pasirinkite esamą rolę arba spustelėkite „**Sukurti man vieną**“ (sukursime rolę `Budi` be jokių leidimų).
+
+<Settings start="onduty" />
+
+:::warning
+Budėjimo rolę Jūsų moderatoriai pasiima patys, todėl ji neturi turėti jokių jautrių leidimų. Atmetame rolę, turinčią bent vieną iš leidimų: Administratorius, Tvarkyti serverį, Tvarkyti roles, Tvarkyti kanalus, Tvarkyti webhooks, Tvarkyti žinutes, Tvarkyti gijas, Tvarkyti išraiškas, Tvarkyti renginius, Šalinti narius ar Blokuoti narius. RaidProtect taip pat turi turėti leidimą **Tvarkyti roles** ir rolę, esančią aukščiau už budėjimo rolę. Po klaida mygtukas „**Pašalinti šiuos leidimus**“ pašalina juos už Jus: reikia leidimo **Tvarkyti roles** ir už šią aukštesnės rolės, ir negalite pašalinti leidimo, kurio pats neturite. RaidProtect taip pat turi galėti keisti šią rolę.
+:::
+
+## 📋 Moderavimo žurnalai {#logs}
+
+Pagal numatymą moderavimo žurnalai siunčiami į bendrą RaidProtect žurnalų kanalą. Galite sukonfigūruoti atskirą žurnalų kanalą, kad moderavimo veiksmai būtų atskirti nuo kitų žurnalų.
+
+1. Naudokite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Įrankiai**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**RaidProtect žurnalai**“.
+4. Pasirinkimo lauke „**Moderavimas**“ pasirinkite kanalą, į kurį bus siunčiami moderavimo žurnalai, arba naudokite mygtuką „**Sukurti man vieną**“.
+
+<Settings start="logs" />
+
+Ekrane „**RaidProtect žurnalai**“ sugrupuoti trys kanalai: „**Bendri**“, „**Moderavimas**“ ir „**Captcha**“. Jei kanalas „**Moderavimas**“ ar „**Captcha**“ paliekamas tuščias, jų žurnalai nukreipiami į bendrąjį kanalą. Jungiklis „**Pasyvūs moderavimo žurnalai**“ nusprendžia, ar RaidProtect taip pat žurnaluoja veiksmus, atliktus nenaudojant boto. Kanalai, rolės, nariai, žinutės ir balsas turi savo [serverio žurnalus](./logs.md), nustatomus skirtuke „**Moderavimas**“.
+
+Kiekvienas per `/settings` pakeistas nustatymas taip pat palieka pėdsaką žurnalų kanale „**Bendri**“: „@modo pakeitė **Modulis › Parinktis**: prieš → po.“ Tai apima, be kita ko, captcha, anti-spam, anti-raid, ScamLens ir vaizdų sąrašus, Kitus serverius, HoneyPot, prevencinį lėtąjį režimą, mažiausią amžių, sankcijas, dvigubas paskyras, skaidrumo santraukas, laiko juostą ir žinučių kaupimą talpykloje. Nustatymas, kurį RaidProtect išjungė automatiškai, pažymimas „automatiškai“. Nieko neįrašoma, jei reikšmė nesikeičia.
+
+## Dažni klausimai {#faq}
+
+### Kodėl /snipe neranda jokių žinučių?
+
+RaidProtect žinutes atmintyje laiko tik tada, kai žinučių kaupimas talpykloje įjungtas `/settings` skirtuke „**Įrankiai**“ arba kai aktyvūs anti-spam ar pranešimai. Prieinamos tik paskutinių 30 minučių žinutės, su [Premium](/lt/premium) 24 valandų.
+
+### Kokio leidimo reikia /onduty naudoti?
+
+Pagal numatymą leidimo **Tvarkyti žinutes**. Galite jį pakeisti Discord Integracijose. Administratorius pirmiausia turi sukonfigūruoti budėjimo rolę `/settings` skirtuke „**Įrankiai**“.
+
+### Ar galiu užblokuoti naudotoją, kurio nėra mano serveryje?
+
+Taip, naudodami `/ban` ir jo [Discord ID](../guides/id).

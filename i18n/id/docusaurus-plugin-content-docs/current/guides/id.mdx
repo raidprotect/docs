@@ -1,0 +1,99 @@
+---
+title: Cara memakai ID
+description: "Pelajari cara mengambil ID Discord (pengguna, kanal, pesan) lewat Mode Pengembang, untuk dipakai di perintah RaidProtect."
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+ID Discord adalah nomor unik yang mengidentifikasi setiap pengguna, kanal, server, atau pesan di Discord dengan tepat. ID adalah cara yang andal dan permanen untuk mengidentifikasi elemen di platform.
+
+:::note Manfaat untuk moderasi
+Memakai ID Discord sangat berguna untuk tindakan moderasi karena memungkinkan kamu untuk:
+- **Menyanksi pengguna yang tidak ada**: Mem-ban orang yang sudah keluar dari server
+- **Menghindari kesalahan**: Mengidentifikasi orang yang tepat meski nama panggilannya mirip
+- **Menyimpan jejak**: ID tidak pernah berubah, tidak seperti nama panggilan
+- **Menyelesaikan konflik**: Identifikasi yang jelas jika ada karakter khusus
+:::
+
+## Mengaktifkan Mode Pengembang
+
+Mode Pengembang harus diaktifkan agar bisa memakai ID Discord.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="Di Discord Desktop/Web" default>
+
+    1. **Buka Pengaturan Pengguna**
+    - Klik ikon roda gigi ⚙️ di kiri bawah antarmuka
+
+    2. **Buka pengaturan lanjutan**
+    - Di bilah samping, buka tab **Lanjutan**
+
+    3. **Aktifkan Mode Pengembang**
+    - Aktifkan opsi **"Mode Pengembang"** dengan mengklik tombol sakelar
+    - Tombol akan berubah biru saat aktif
+
+  </TabItem>
+  <TabItem value="mobile" label="Di Discord Mobile">
+
+    1. **Buka Pengaturan Pengguna**
+    - Ketuk avatarmu di kanan bawah
+    - Ketuk ikon roda gigi ⚙️ di kanan atas antarmuka
+
+    2. **Buka pengaturan lanjutan**
+    - Gulir lalu ketuk **"Lanjutan"**
+
+    3. **Aktifkan Mode Pengembang**
+    - Aktifkan opsi **"Mode Pengembang"**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Menyalin ID
+
+Setelah Mode Pengembang aktif, kamu bisa menyalin ID elemen apa pun:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="ID pengguna" default>
+
+    - **Klik kanan** avatar atau nama pengguna
+    - Pilih **"Salin ID Pengguna"**
+
+  </TabItem>
+  <TabItem value="channel" label="ID kanal">
+
+    - **Klik kanan** nama kanal di daftar kanal
+    - Pilih **"Salin ID Kanal"**
+
+  </TabItem>
+  <TabItem value="server" label="ID server">
+
+    - **Klik kanan** nama server di kiri atas
+    - Pilih **"Salin ID Server"**
+
+  </TabItem>
+  <TabItem value="message" label="ID pesan">
+
+    - **Klik kanan** sebuah pesan
+    - Pilih **"Salin ID Pesan"**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Memakai ID dengan RaidProtect
+
+ID bisa dipakai di perintah RaidProtect sebagai pengganti sebutan:
+
+- [`/ban user:123456789012345678 reason:Melanggar aturan server`](../features/moderation#ban)
+- [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::info
+Kamu bisa mem-ban pengguna lewat ID Discord-nya, bahkan jika dia sedang tidak online atau tidak ada di servermu.
+:::

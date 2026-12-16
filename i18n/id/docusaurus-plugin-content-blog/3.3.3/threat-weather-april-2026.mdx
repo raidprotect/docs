@@ -1,0 +1,102 @@
+---
+title: 40.000 akun Discord yang diretas diblokir + HoneyPot baru
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-april-2026
+date: 2026-05-01
+image: ./assets/rp-scamlens-2-month-recap.webp
+description: Rekap April 2026 di Discord, 1,4 juta gambar penipuan dihapus oleh ScamLens dan 40.000 akun yang diretas teridentifikasi. Kami juga meluncurkan HoneyPot, kanal jebakan anti-spam yang melengkapi ScamLens dengan menangkap penipuan yang belum terkatalogkan dan jenis spam lain (tautan, sebutan, raid teks).
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Rekap April 2026 dari **355.000 server Discord** yang dilindungi RaidProtect (21 Maret sampai 1 Mei 2026): **1,4 juta gambar penipuan dihapus** oleh ScamLens dan **40.000 akun Discord yang diretas** teridentifikasi. Kami juga meluncurkan **HoneyPot**, **kanal jebakan anti-spam** baru yang melengkapi ScamLens dengan menangkap **penipuan yang belum terkatalogkan** dan bentuk spam otomatis lainnya (tautan, sebutan, raid teks).
+
+![RaidProtect: Cuaca Ancaman April 2026](./assets/rp-scamlens-2-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Pengingat: ScamLens, anti-scam gambar dari RaidProtect {#what-is-scamlens}
+
+ScamLens adalah modul **anti-scam gambar** dari RaidProtect, **bot perlindungan untuk Discord**. Modul ini menganalisis setiap gambar secara real time dan otomatis menghapus gambar yang dikenali sebagai penipuan: **penipuan kripto**, **giveaway palsu atas nama selebritas** (MrBeast, Elon Musk, Kick, Stake…), **promosi palsu kasino online**. Tidak perlu menulis aturan, tidak perlu memelihara daftar hitam: cukup [tambahkan RaidProtect](https://raidprotect.bot/invite), ScamLens aktif secara default.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Rekap ScamLens sejak 14 Februari 2026 {#stats}
+
+Data kumulatif sejak [aktivasi awal ScamLens](/id/blog/scamlens-early-activation) pada <Timestamp value={1771023600} format="D" />, dari **355.000 server Discord** yang dilindungi RaidProtect:
+
+| **Indikator (kumulatif sejak 14 Februari)** | **21 Maret 2026** | **1 Mei 2026** | **Perubahan** |
+|---|---|---|---|
+| Gambar yang dianalisis (unik) | 162.000 | **890.000** | **+450%** |
+| Gambar penipuan yang terdeteksi (unik) | 62.000 | **82.000** | +32% |
+| Gambar penipuan yang dihapus | 260.000 | **1.400.000** | **+440%** |
+| Akun Discord yang diretas dan teridentifikasi | 15.000 | **40.000** | **+167%** |
+
+Jumlah gambar yang dihapus **naik lebih dari lima kali lipat**: [cakupan yang diperluas](/id/blog/scamlens-1-month-recap#coverage) kini menjangkau gambar yang sebelumnya lolos dari analisis karena alasan teknis terkait CDN Discord. Katalog gambar unik hanya naik 32% karena para penyerang terus memakai ulang beberapa **klaster visual** dengan variasi kecil (dipotong, diberi filter, diedit).
+
+Sebuah **varian "2 gambar"** (bukan 4) muncul pada periode ini; ScamLens sudah menanganinya, dan beberapa **lonjakan sekitar 2.000 penghapusan per menit** sudah berhasil dihadang. Setiap gambar diproses dalam **~400 ms**, bahkan sebelum sebagian besar anggota sempat melihatnya.
+
+---
+
+## 🆕 Hal baru {#updates}
+
+### ⏱️ Timeout 24 jam otomatis {#scamlens-timeout}
+
+Kini setiap akun yang terdeteksi ScamLens otomatis dikenai **timeout 24 jam**. Ini memberi pemilik sah akun (hampir selalu korban peretasan) waktu untuk mengambil alih kembali dan memutus akses penyerang.
+
+### 🍯 HoneyPot RaidProtect {#honeypot}
+
+**[HoneyPot Discord](https://docs.raidprotect.bot/features/honeypot)** (atau "kanal jebakan") adalah kanal yang tidak seharusnya ditulisi oleh anggota sah mana pun. Sebaliknya, **akun yang diretas** dan **bot spam** menyebarkan muatannya (gambar, tautan, sebutan, ping) ke **semua kanal** tanpa memilih, termasuk ke dalam jebakan ini. Setiap pesan yang masuk ke sana langsung memicu **sanksi otomatis**, apa pun isinya.
+
+**RaidProtect kini punya HoneyPot sendiri.** Lewat [`/settings` → **HoneyPot**](https://docs.raidprotect.bot/features/honeypot), bot membuat kanalnya, menempatkannya di bagian paling atas server, dan memposting pesan peringatan yang sudah diterjemahkan.
+
+#### Kenapa memilih HoneyPot RaidProtect, bukan yang lain? {#honeypot-vs-others}
+
+HoneyPot kami **terhubung langsung dengan ScamLens**:
+
+- **ScamLens bertindak lebih dulu.** Jika gambar yang diposting di jebakan sudah dikenal, gambar itu dihapus dan HoneyPot **tidak terpicu**: ia membiarkan ScamLens bekerja.
+- **HoneyPot memperkaya ScamLens.** Setiap gambar baru yang tertangkap di kanal jebakan masuk ke katalog kami, lalu memblokir gelombang serangan yang sama **di 355.000 server yang dilindungi**.
+
+#### Cakupan masing-masing {#scamlens-honeypot}
+
+- **ScamLens** = gambar penipuan yang sudah dikenal, dihapus dan dikenai timeout 24 jam.
+- **HoneyPot** = semua yang lain: **spam tautan, raid teks, sebutan massal, bot**, dan **gambar baru** yang belum teridentifikasi.
+
+ScamLens aktif secara default. **Mengaktifkan HoneyPot tidak merusak apa pun**, hanya menutup celah yang tersisa.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Kenapa akun Discord-ku mengirim pesan sendiri? {#compte-discord-envoie-messages-seul}
+Akunmu kemungkinan besar **diretas**. Penipu mencuri **token autentikasi** (situs palsu, perangkat lunak berbahaya, ekstensi jahat) lalu memakainya untuk menyebar spam gambar penipuan ke semua server tempat kamu bergabung. Ganti kata sandi Discord-mu, aktifkan **autentikasi dua faktor**, dan cabut semua sesi yang aktif.
+
+#### Apa yang harus dilakukan jika salah satu anggota menyebarkan penipuan kripto? {#membre-diffuse-scam-crypto}
+Jangan di-ban: hampir selalu itu adalah **akun yang diretas**, bukan pengguna jahat. Hubungi dia secara pribadi agar ia mengamankan akunnya. ScamLens sudah menghapus gambarnya secara langsung, tanpa menghukum pemilik sah akun.
+
+#### Bagaimana cara mengenali promosi kripto palsu di Discord? {#reconnaitre-fausse-promo-crypto}
+Setiap **"hadiah" kripto**, **kasino online** dengan logo selebritas, atau **investasi ajaib** adalah penipuan. Discord tidak pernah membagikan mata uang kripto, dan tidak ada merek tepercaya yang menyebar spam ke banyak server.
+
+#### Apa itu HoneyPot di Discord? {#qu-est-ce-qu-un-honeypot}
+**HoneyPot** (atau kanal jebakan) adalah kanal yang terlihat oleh semua orang, tetapi **tidak seharusnya ditulisi oleh anggota sah mana pun**. Setiap pesan yang masuk ke sana pasti spam otomatis: RaidProtect langsung menyanksi akunnya (ban, softban, kick, timeout, jail, atau mute, sesuai pilihanmu).
+
+#### Bagaimana cara mengaktifkan HoneyPot di server Discord-ku? {#activer-honeypot}
+[Tambahkan RaidProtect](https://raidprotect.bot/invite), jalankan `/settings` → **HoneyPot**, lalu klik "**Buat kanal**". Bot membuat kanal jebakan, menempatkannya di bagian paling atas server, dan memposting pesan peringatan yang sudah diterjemahkan. Detailnya ada di [dokumentasi](https://docs.raidprotect.bot/features/honeypot).
+
+#### Apakah RaidProtect melindungi dari spam secara otomatis? {#raidprotect-spam-auto}
+Ya. [Tambahkan RaidProtect](https://raidprotect.bot/invite) dengan izin yang direkomendasikan: **ScamLens aktif secara default** dan menghapus gambar penipuan dalam ~400 ms. **HoneyPot** bisa diaktifkan sekali klik lewat `/settings` untuk menutup celah yang tersisa (spam tautan, raid teks, format gambar baru).
+
+---
+
+:::tip 📚 Sumber daya berguna
+- 🔗 [Tambahkan RaidProtect ke servermu](https://raidprotect.bot/invite)
+- 📘 [Dokumentasi HoneyPot](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Kirim saran](https://suggestions.raidprotect.bot/)
+- 📣 [Bergabung dengan server Discord kami](https://raidprotect.bot/discord)
+:::

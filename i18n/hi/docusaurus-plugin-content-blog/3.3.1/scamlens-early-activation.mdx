@@ -1,0 +1,68 @@
+---
+title: 'ScamLens: Discord पर क्रिप्टो इमेज स्पैम का अंत'
+tags: [threats]
+authors: [zallom]
+image: ./assets/rp-scamlens.webp
+slug: scamlens-early-activation
+date: 2026-02-14
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+**"क्रिप्टो इमेज" स्कैम** से जुड़े स्पैम की एक बड़ी लहर के कारण हमें अपने एंटी-स्कैम इमेज एनालिसिस मॉड्यूल **RaidProtect ScamLens** का `Deletion` मोड तय समय से पहले चालू करना पड़ा।
+
+![RaidProtect ScamLens, 14/02/2026 को टाला गया खतरा](./assets/rp-scamlens.webp)
+
+{/* truncate */}
+
+## 🛡️ स्पैम का ब्योरा {#threat}
+
+<Timestamp value={1771023600} format="D" /> को <Timestamp value={1771023600} format="T" /> से <Timestamp value={1771068391} format="T" /> के बीच स्पैम की दो बड़ी लहरें आईं। इस तरह की इमेज वाले **10,000 से ज़्यादा मैसेज** भेजने के लिए **2,500 से ज़्यादा हैक हुए अकाउंट** इस्तेमाल किए गए। ये आँकड़े सिर्फ़ उतने हैं जितना RaidProtect से सुरक्षित 3,40,000 सर्वर पर देखा गया। Discord पर लाखों सक्रिय सर्वर हैं, इसलिए इस हमले का असली पैमाना पूरे प्लेटफ़ॉर्म पर **कई लाख मैसेज** आँका जा सकता है।
+
+"क्रिप्टो इमेज" नाम का यह स्कैम **4 इमेज** बड़े पैमाने पर भेजता है, जो यूज़र को फ़र्ज़ी क्रिप्टोकरेंसी खरीदने के लिए उकसाती हैं, और ये ज़्यादा से ज़्यादा चैनल में भेजी जाती हैं।
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast क्रिप्टो कैसीनो स्कैम 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast क्रिप्टो कैसीनो स्कैम 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast क्रिप्टो कैसीनो स्कैम 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast क्रिप्टो कैसीनो स्कैम 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+#### पहली लहर {#wave-1}
+![प्रति मिनट घटनाएँ: पहली लहर (00:00 से 01:25)](../../../../blog/3.3.1/assets/0000_0125.webp)
+
+#### दूसरी लहर {#wave-2}
+![प्रति मिनट घटनाएँ: दूसरी लहर (10:21 से 11:25)](../../../../blog/3.3.1/assets/1021_1125.webp)
+
+फ़र्ज़ी मैसेज की इस बड़ी संख्या को देखते हुए हमने **ScamLens** का `Deletion` मोड तय समय से पहले चालू कर दिया, जिसे [अपडेट 3.3.1](/blog/3.3.1-jail-and-mute#changelog) में पहले `Learning` मोड में पेश किया गया था।
+यह मॉड्यूल आपके सर्वर पर भेजी गई इमेज की जाँच करता है और जो इमेज फ़र्ज़ी पाई जाती हैं, उन्हें अब अपने-आप हटा देता है (किसी कॉन्फ़िगरेशन की ज़रूरत नहीं)।
+
+### और आगे? {#next}
+
+`Sanction` मोड जल्द ही चालू होगा: फ़र्ज़ी इमेज हटाने के साथ-साथ ScamLens भेजने वाले को अपने-आप **एक दिन का टाइमआउट** भी देगा। हमने इन अकाउंट को बैन न करने का फ़ैसला किया है, क्योंकि ये लगभग पूरी तरह **हैक हुए अकाउंट** होते हैं, और बैन से अकाउंट के असली मालिक को नुकसान होगा। टाइमआउट से खतरा तुरंत बेअसर हो जाता है, जब तक मालिक अपना अकाउंट वापस नहीं ले लेता।
+
+:::info 🔒 जानबूझकर गोपनीय रखा गया तरीका
+सुरक्षा के कारणों से हम ScamLens के पहचान के तरीकों के बारे में न बताते हैं, न आगे बताएँगे। यह "ब्लैक बॉक्स" तरीका इसलिए है कि स्कैमर हमारी सुरक्षा से बचने के लिए अपने तरीके न बदल पाएँ।
+:::
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Discord पर इमेज स्पैम कैसे रोकें? {#antispam-images}
+अपने सर्वर में [RaidProtect जोड़ें](https://raidprotect.bot/invite)। ScamLens डिफ़ॉल्ट रूप से चालू रहता है और फ़र्ज़ी पाई गई सभी इमेज हटा देगा, किसी और कॉन्फ़िगरेशन की ज़रूरत नहीं।
+
+#### Discord पर क्रिप्टो इमेज स्कैम से कैसे बचें? {#arnaque-images-crypto}
+बस [RaidProtect जोड़ें](https://raidprotect.bot/invite)। ScamLens फ़र्ज़ी इमेज को अपने-आप पकड़कर हटा देगा।
+
+#### अपने Discord सर्वर पर स्पैम बॉट कैसे रोकें? {#anti-spam-bots}
+ScamLens के साथ RaidProtect का [कैप्चा](/docs/features/captcha) भी चालू करें, ताकि ऑटोमैटिक अकाउंट आपके सर्वर में जुड़ न सकें।
+
+---
+
+:::tip 📚 काम के लिंक
+- 🔗 [RaidProtect को अपने सर्वर में जोड़ें](https://raidprotect.bot/invite)
+- 📘 [पूरा डॉक्यूमेंटेशन देखें](https://docs.raidprotect.bot/)
+- 💡 [सुझाव या फ़ीडबैक भेजें](https://suggestions.raidprotect.bot/)
+- 📣 [घोषणाएँ फ़ॉलो करें और कम्युनिटी से जुड़ें](https://raidprotect.bot/discord)
+:::

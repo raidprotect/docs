@@ -1,0 +1,102 @@
+---
+title: 40.000 de conturi Discord piratate blocate + noul HoneyPot
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-april-2026
+date: 2026-05-01
+image: ./assets/rp-scamlens-2-month-recap.webp
+description: Bilanțul lunii aprilie 2026 pe Discord, 1,4 milioane de imagini de înșelătorie șterse de ScamLens și 40.000 de conturi piratate identificate. Lansăm și HoneyPot, un canal-capcană antispam care completează ScamLens prin prinderea înșelătoriilor încă necatalogate și a altor tipuri de spam (linkuri, mențiuni, raiduri prin text).
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Bilanțul lunii aprilie 2026 pe cele **355.000 de servere Discord** protejate de RaidProtect (21 martie – 1 mai 2026): **1,4 milioane de imagini de înșelătorie șterse** de ScamLens și **40.000 de conturi Discord piratate** identificate. Lansăm și **HoneyPot**, un nou **canal-capcană antispam** care completează ScamLens prin prinderea **înșelătoriilor încă necatalogate** și a altor forme de spam automatizat (linkuri, mențiuni, raiduri prin text).
+
+![RaidProtect: Meteo amenințărilor aprilie 2026](./assets/rp-scamlens-2-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Pe scurt: ScamLens, anti-scam-ul de imagini al RaidProtect {#what-is-scamlens}
+
+ScamLens este modulul **anti-scam pentru imagini** al RaidProtect, **botul de protecție pentru Discord**. Analizează fiecare imagine în timp real și o șterge automat când o identifică drept frauduloasă: **înșelătorii crypto**, **false giveaway-uri cu celebrități** (MrBeast, Elon Musk, Kick, Stake…), **false promoții de cazinouri online**. Nu scrii nicio regulă și nu ții nicio listă neagră: este suficient să [adaugi RaidProtect](https://raidprotect.bot/invite), iar ScamLens se activează implicit.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Bilanțul ScamLens de la 14 februarie 2026 {#stats}
+
+Date cumulate de la [activarea anticipată a ScamLens](/ro/blog/scamlens-early-activation), din <Timestamp value={1771023600} format="D" />, pe cele **355.000 de servere Discord** protejate de RaidProtect:
+
+| **Indicator (cumulat de la 14 februarie)** | **21 martie 2026** | **1 mai 2026** | **Evoluție** |
+|---|---|---|---|
+| Imagini analizate (unice) | 162.000 | **890.000** | **+450%** |
+| Imagini de înșelătorie detectate (unice) | 62.000 | **82.000** | +32% |
+| Imagini frauduloase șterse | 260.000 | **1.400.000** | **+440%** |
+| Conturi Discord piratate identificate | 15.000 | **40.000** | **+167%** |
+
+Volumul de imagini șterse a **crescut de peste cinci ori**: [acoperirea extinsă](/ro/blog/scamlens-1-month-recap#coverage) captează acum imagini care scăpau analizei din motive tehnice legate de CDN-ul Discord. Catalogul de imagini unice crește doar cu 32%, pentru că atacatorii declină permanent câteva **clustere vizuale** (decupări, filtre, retușuri).
+
+În această perioadă a apărut o **variantă „cu 2 imagini”** (în loc de 4); ScamLens o acoperă, iar mai multe **vârfuri de ~2.000 de ștergeri pe minut** au fost deja interceptate. Fiecare imagine este procesată în **~400 ms**, înainte ca majoritatea membrilor să apuce să o vadă.
+
+---
+
+## 🆕 Noutăți {#updates}
+
+### ⏱️ Timeout automat de 24 h {#scamlens-timeout}
+
+Acum aplicăm un **timeout automat de 24 h** oricărui cont prins de ScamLens. Astfel, proprietarul legitim (aproape întotdeauna victima unei piratări) are timp să-și recapete contul și să taie accesul atacatorilor.
+
+### 🍯 HoneyPot-ul RaidProtect {#honeypot}
+
+Un **[HoneyPot Discord](https://docs.raidprotect.bot/features/honeypot)** (sau „canal-capcană”) este un canal în care niciun membru legitim nu trebuie să scrie. **Conturile piratate** și **boții de spam**, în schimb, își aruncă încărcătura (imagini, linkuri, mențiuni, ping-uri) în **toate canalele**, fără să aleagă, deci și în capcană. Orice mesaj care ajunge acolo declanșează o **sancțiune automată**, indiferent de conținut.
+
+**RaidProtect integrează acum propriul HoneyPot.** Cu [`/settings` → **HoneyPot**](https://docs.raidprotect.bot/features/honeypot), botul creează canalul, îl pune în capul serverului și publică acolo un mesaj de avertizare tradus.
+
+#### De ce HoneyPot-ul RaidProtect și nu altul? {#honeypot-vs-others}
+
+HoneyPot-ul nostru este **legat direct de ScamLens**:
+
+- **ScamLens trece primul.** Dacă o imagine postată în capcană este deja cunoscută, ea este ștearsă, iar HoneyPot-ul **nu se declanșează**: lasă ScamLens să acționeze.
+- **HoneyPot-ul îmbogățește ScamLens.** Orice imagine nouă prinsă într-un canal-capcană alimentează catalogul nostru, care blochează apoi valul **pe toate cele 355.000 de servere protejate**.
+
+#### Ce acoperă fiecare {#scamlens-honeypot}
+
+- **ScamLens** = imagini de înșelătorie cunoscute, șterse, plus timeout de 24 h.
+- **HoneyPot** = tot restul: **spam de linkuri, raiduri prin text, mențiuni în masă, boți** și **imagini noi** încă neidentificate.
+
+ScamLens este activ implicit. **Activarea HoneyPot-ului nu strică nimic**, doar închide punctele moarte.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### De ce trimite contul meu Discord mesaje singur? {#compte-discord-envoie-messages-seul}
+Contul tău a fost probabil **piratat**. Escrocii fură **tokenul de autentificare** (site fals, software infectat, extensie malițioasă) și îl folosesc ca să trimită spam cu imagini de înșelătorie pe toate serverele în care ești. Schimbă-ți parola Discord, activează **autentificarea în doi pași** și revocă sesiunile active.
+
+#### Ce fac dacă unul dintre membrii mei răspândește o înșelătorie crypto? {#membre-diffuse-scam-crypto}
+Nu-i da ban: aproape întotdeauna este un **cont piratat**, nu un utilizator rău intenționat. Contactează-l în privat ca să-și securizeze contul. ScamLens șterge deja imaginea pe loc, fără să pedepsească proprietarul legitim.
+
+#### Cum recunosc o falsă promoție crypto pe Discord? {#reconnaitre-fausse-promo-crypto}
+Orice **„cadou” crypto**, **cazinou online** cu logoul unei celebrități sau **investiție miraculoasă** este o înșelătorie. Discord nu organizează niciodată distribuiri de criptomonede, iar niciun brand serios nu trimite spam pe mai multe servere.
+
+#### Ce este un HoneyPot pe Discord? {#qu-est-ce-qu-un-honeypot}
+Un **HoneyPot** (sau canal-capcană) este un canal vizibil pentru toți, dar în care **niciun membru legitim nu trebuie să scrie**. Orice mesaj care ajunge acolo este în mod sigur spam automatizat: RaidProtect sancționează automat contul (ban, softban, excludere, timeout, jail sau mute, la alegere).
+
+#### Cum activez HoneyPot-ul pe serverul meu Discord? {#activer-honeypot}
+[Adaugă RaidProtect](https://raidprotect.bot/invite), dă `/settings` → **HoneyPot**, apoi „**Creează canalul**”. Botul creează canalul-capcană, îl pune în capul serverului și publică un mesaj de avertizare tradus. Detalii în [documentație](https://docs.raidprotect.bot/features/honeypot).
+
+#### Protejează RaidProtect automat împotriva spamului? {#raidprotect-spam-auto}
+Da. [Adaugă RaidProtect](https://raidprotect.bot/invite) cu permisiunile recomandate: **ScamLens este activ implicit** și șterge imaginile frauduloase în ~400 ms. **HoneyPot-ul** se activează cu un clic din `/settings`, ca să închidă punctele moarte (spam de linkuri, raiduri prin text, formate noi de imagini).
+
+---
+
+:::tip 📚 Resurse utile
+- 🔗 [Adaugă RaidProtect pe serverul tău](https://raidprotect.bot/invite)
+- 📘 [Documentația HoneyPot](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Trimite o sugestie](https://suggestions.raidprotect.bot/)
+- 📣 [Intră pe serverul nostru Discord](https://raidprotect.bot/discord)
+:::

@@ -1,0 +1,336 @@
+---
+title: Authentication Manager
+description: "RaidProtect Authentication Manager štiti pristup vašim osjetljivim ulogama pravom provjerom identiteta: passkeyevima, PIN-om i OTP-om."
+---
+
+import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+<AuthenticationManagerMockup />
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+
+RaidProtect **Authentication Manager** (AM) štiti pristup vašim najosjetljivijim Discord ulogama pravom provjerom identiteta. Zahvaljujući passkeyevima (WebAuthn), PIN-ovima i OTP-u član dobiva [osjetljivu ulogu](/hr/learn/least-privilege) tek nakon autentifikacije, i to samo na ograničeno vrijeme. Na Discordu se modul prikazuje pod nazivom „**Authentification Manager**“.
+
+## ❓ Kako radi Authentication Manager? {#working}
+
+Authentication Manager temelji se na **zaštićenim ulogama** i **privremenim sesijama**. Kad administrator zaštiti ulogu pomoću AM-a:
+
+1. Discord uloga više se ne dodjeljuje trajno: za njezino dobivanje potrebna je autentifikacija.
+2. Ovlašteni članovi autentificiraju se naredbom `/auth` (ili gumbom „**Preuzmi ulogu**“ na [panelu za osoblje](./display.mdx#staff)).
+3. Stvara se **privremena sesija** na trajanje postavljeno za ulogu.
+4. Kad sesija istekne, automatski uklanjamo ulogu.
+
+:::info
+Svaki član mora prvo izraditi svoj **autentifikacijski profil** naredbom `/auth-profile` da bi se mogao autentificirati.
+:::
+
+Tijekom sesije Discord radnje člana (banovi, brisanje poruka, prikvačivanje, izmjene kanala…) zapisuju se u zapisnik AM-a zajedno s njihovom metom: znate što je učinjeno sa svakom zaštićenom ulogom.
+
+## 🔐 Sigurnosni razredi {#grades}
+
+Svaka metoda autentifikacije daje **sigurnosni razred**. Svaka zaštićena uloga traži najniži razred koji član mora postići.
+
+| **Razred**                                                                  | **Uvjet**                             |
+| --------------------------------------------------------------------------- | ------------------------------------- |
+| <Icon src="/img/icons/RankS.svg" alt="icon RankS" title=":securityRankS:"/> | Registriran barem jedan passkey       |
+| <Icon src="/img/icons/RankA.svg" alt="icon RankA" title=":securityRankA:"/> | Uključen OTP (2FA) kod                |
+| <Icon src="/img/icons/RankB.svg" alt="icon RankB" title=":securityRankB:"/> | Ojačani PIN od 8 ili više znamenki    |
+| <Icon src="/img/icons/RankC.svg" alt="icon RankC" title=":securityRankC:"/> | Ojačani PIN od 6 ili više znamenki    |
+| <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | Jednostavni PIN od 6 ili više znamenki |
+| <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | Jednostavni PIN od 4 ili više znamenki |
+
+:::tip
+Automatski se uzima najviši razred među postavljenim metodama. Na primjer, ako imate jednostavni PIN (razred D) i passkey (razred S), vaš će razred biti **S**.
+:::
+
+## 🛡️ Metode autentifikacije {#methods}
+
+<SeparatedBox>
+<Tabs>
+<TabItem value="pin" label="PIN" default>
+
+PIN je najjednostavnija metoda. Dostupna su dva načina:
+
+- **Jednostavni PIN**: uobičajeni unos u prozoru (4 do 12 znamenki).
+- **Ojačani PIN**: numerička tipkovnica čije tipke mijenjaju mjesto pri svakom unosu (6 do 12 znamenki), kako treća osoba ne bi mogla pogoditi vaš kôd gledajući vas.
+
+:::warning
+Prejednostavni PIN-ovi se odbijaju: ponovljene znamenke, rastući ili padajući nizovi i uobičajeni obrasci.
+:::
+
+</TabItem>
+<TabItem value="otp" label="OTP (2FA kod)">
+
+OTP koristi standard TOTP (Time-based One-Time Password) i kompatibilan je s aplikacijama za autentifikaciju kao što su [Google Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2), [Authy](https://authy.com/), [1Password](https://1password.com/), [Dashlane](https://www.dashlane.com/) ili [Bitwarden](https://bitwarden.com/).
+
+- Šesteroznamenkasti kôd koji se obnavlja svakih 30 sekundi.
+
+</TabItem>
+<TabItem value="passkey" label="Passkey (WebAuthn)">
+
+Passkeyevi nude najvišu razinu sigurnosti (razred S). Autentifikacija se provodi u pregledniku pomoću:
+
+- **otiska prsta** ili **prepoznavanja lica** (Touch ID, Face ID, Windows Hello);
+- **fizičkog sigurnosnog ključa** (YubiKey itd.).
+
+Kad upotrijebite passkey, vanjska poveznica otvara se u vašem pregledniku, na jeziku vašeg Discorda. Nakon što se provjera potvrdi, dobivate ulogu.
+
+</TabItem>
+</Tabs>
+</SeparatedBox>
+
+## 👤 Autentifikacijski profil (`/auth-profile`) {#auth-profile}
+
+Naredba `/auth-profile` upravlja vašim osobnim autentifikacijskim profilom. Radi na bilo kojem poslužitelju i u privatnim porukama, a vaš je profil svugdje isti.
+
+<Settings start="authProfile" />
+
+### Prvo korištenje {#onboarding}
+
+Pri prvom korištenju zaslon dobrodošlice predstavlja razrede, privremene sesije i metode. Kliknite „**Nastavi**“ da postavite svoju prvu metodu.
+
+### Upravljanje autentifikacijama {#manage-methods}
+
+Iz svog profila možete:
+
+- Dodati, promijeniti ili izbrisati **PIN** (jednostavni ili ojačani).
+- Uključiti **2FA kod** (OTP) pomoću QR koda ili tajnog ključa, ponovno ga generirati ili izbrisati.
+- Dodati **passkey** sa stranice za registraciju ili izbrisati postojeći. Svaki passkey prikazuje naziv uređaja i datum zadnje upotrebe.
+- **Preimenovati** passkey: gumb „**Uredi Passkey**“, pored gumba „**Dodaj**“, otvara prozor s vašim passkeyevima i novim nazivom koji im želite dati (na primjer `MacBook`, `iPhone`, `YubiKey`). Preimenovanje se bilježi u vašem revizijskom zapisniku.
+
+Ako već imate neku metodu, tražimo da se autentificirate prije nego što dodate ili izmijenite drugu. Dno profila podsjeća vas na vaš razred i na metodu koju trebate dodati da biste se popeli za stupanj.
+
+:::info
+Brisanje metode može sniziti vaš razred. Vaš pristup ulogama koje traže viši razred tada se isključuje.
+:::
+
+### Aktivne sesije {#profile-sessions}
+
+Vaše aktivne sesije, s vremenom isteka, prikazuju se na ploči naredbe [`/auth`](#sessions) na svakom poslužitelju.
+
+### Revizijski zapisnik {#profile-audit}
+
+Vaš profil prikazuje zadnje 3 radnje izvršene na vašem računu. Gumb „**Prikaži sve zapisnike**“ otvara cjelovit zapisnik, podijeljen na stranice, s pripadajućim poslužiteljem.
+
+### Poništavanje računa {#reset}
+
+Gumb „**Zaboravio/la sam svoje autentifikacije**“ potpuno poništava vaš račun. Ta radnja:
+
+- briše sve vaše metode autentifikacije (PIN, 2FA, passkeyeve);
+- isključuje vaš pristup zaštićenim ulogama na svim poslužiteljima;
+- zahtijeva da sve ponovno postavite.
+
+:::danger
+Ova radnja je nepovratna. Svi vaši pristupi opozivaju se odmah.
+:::
+
+## 🔑 Autentifikacija (`/auth`) {#auth}
+
+Naredba `/auth` služi za autentifikaciju radi dobivanja zaštićene uloge.
+
+Koristite naredbu: ```/auth [role]```
+
+### Tijek autentifikacije {#auth-flow}
+
+1. Upišite naredbu `/auth` na poslužitelju ili kliknite „**Preuzmi ulogu**“ na panelu za osoblje.
+2. Izbornik prikazuje dostupne uloge s traženim razredom i trajanjem sesije.
+3. Odaberite jednu ili više uloga (do 10). Jedna autentifikacija, na razini najzahtjevnije uloge, otvara sve.
+4. Odaberite metodu autentifikacije među onima koje postižu razred uloge.
+5. Provedite provjeru (PIN, OTP ili passkey).
+6. Ako uspije, dodjeljujemo vam Discord ulogu ili uloge i za svaku stvaramo sesiju. Sesije se bilježe u zapisnicima Authentication Managera.
+
+:::info
+U izborniku se pojavljuju samo uloge kojima ste dodijeljeni sa statusom **Aktivno**.
+:::
+
+### Upravljanje sesijama {#sessions}
+
+Ploča `/auth` popisuje vaše aktivne sesije. Za svaku od njih možete:
+
+- **Produži sesiju**: ponovno se autentificirajte da biste krenuli iznova s punim trajanjem.
+- **Odspoji**: sesija se odmah opoziva, a Discord uloga uklanja.
+
+### Sigurnost {#auth-security}
+
+- **Upozorenje**: poruka upozorenja pojavljuje se od 3 neuspjela pokušaja.
+- **Zaključavanje**: nakon 5 neuspjeha vaš je račun zaključan na 1 sat.
+- **Poništavanje**: nakon 10 neuspjeha vaš se račun poništava i svi vaši pristupi opozivaju.
+
+## ⚙️ Postavke poslužitelja {#auth-settings}
+
+Ploča postavki Authentication Managera otvara se na dva načina:
+
+1. Upišite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Zaštita**“.
+3. Kliknite „**Podesi**“ pored „**Authentification Manager**“.
+
+Ploča tada zamjenjuje nadzornu ploču, s gumbom „**Natrag**“ za povratak na karticu Zaštita. Možete i izravno upotrijebiti naredbu `/auth-settings`, koja otvara istu ploču.
+
+<Settings start="auth" />
+
+:::info
+Naredba `/auth-settings` prema zadanim je postavkama rezervirana za administratore. Da bi je mogao koristiti upravitelj koji nije administrator, dopustite mu je u **Postavke poslužitelja > Integracije > RaidProtect**.
+:::
+
+### Dopuštenja {#permissions}
+
+| **Uloga**       | **Pristup**                                                               |
+| --------------- | ------------------------------------------------------------------------- |
+| Vlasnik         | Potpuni pristup                                                           |
+| Administrator   | Potpuni pristup (osim ako dopuštenje Administrator potječe iz uloge zaštićene AM-om) |
+| Upravitelj      | Ograničen pristup: mora se autentificirati, upravlja samo ulogama i korisnicima ispod sebe, ne može mijenjati postavke poslužitelja |
+
+#### Autentifikacija upravitelja {#manager-auth}
+
+Upravitelj koji nije ni vlasnik ni administrator mora se autentificirati pri svakom otvaranju ploče. Nudimo mu metode koje postižu **najniži razred upravitelja**: „**Autentificiraj se PIN-om**“, „**Autentificiraj se OTP-om**“ ili „**Autentificiraj se Passkeyem**“. Ojačani PIN unosi se na tipkovnici s izmiješanim tipkama.
+
+Primjenjuju se iste zaštite kao za `/auth`: upozorenje od 3 neuspjeha, zaključavanje na jedan sat nakon 5 neuspjeha, poništavanje računa nakon 10 neuspjeha.
+
+### Postavke poslužitelja {#server-settings}
+
+Kliknite „**Uredi**“ pored „**Postavke poslužitelja**“ da otvorite prozor „**Postavke Autentifikacije poslužitelja**“:
+
+- **Zadano trajanje sesije**: trajanje predloženo za nove uloge, u obliku `30m`, `2h` ili `1d`. Do 8 sati u besplatnoj inačici, 24 sata u [premium](/hr/premium) inačici. Zadano: 10 minuta.
+- **Zadani najniži razred**: razred predložen za nove uloge. Zadano: A.
+- **Najniži razred upravitelja**: razred koji upravitelj mora postići da bi otvorio ploču. Zadano: A.
+- **URL webhooka (ostavite prazno za brisanje)**: Discord webhook koji prima zapisnike AM-a (neobavezno). Prihvaćaju se samo URL-ovi Discord webhookova.
+
+Upravitelji ne mogu mijenjati ove postavke.
+
+### Kartica Uloge {#roles-tab}
+
+Kartica Uloge popisuje vaše zaštićene uloge s njihovim razredom, trajanjem sesije i brojem korisnika. Ispod kartica blok „**Zadnje sesije**“ prikazuje najnoviju, a „**Prikaži sve**“ otvara popis svih sesija.
+
+:::info
+**Ograničenja:** 3 uloge u besplatnoj inačici, 10 uloga u [premium](/hr/premium) inačici. Isključene uloge i dalje zauzimaju mjesto.
+:::
+
+#### Dodavanje uloge {#add-role}
+
+1. Otvorite ploču Authentification Managera (vidi [gore](#auth-settings)).
+2. Na kartici „**Uloge**“ kliknite „**Dodaj**“.
+3. Odaberite **Discord ulogu** koju želite zaštititi.
+4. Odaberite **najniži sigurnosni razred**.
+5. Navedite **trajanje sesije**.
+6. Odaberite **strategiju uključivanja** (vidi dolje).
+7. Otkrivamo članove koji već imaju tu ulogu: prilagodite odabir pa kliknite „**Pošalji pozivnice**“ (ili „**Preskoči**“).
+
+Svaki odabrani član povezuje se s ulogom sa statusom **Aktivno** ako mu razred dostaje, a inače **Pozvan**: tada dobiva privatnu poruku koja ga poziva da postavi `/auth-profile`.
+
+<SettingsModal name="authAddRole" />
+
+Odbijamo ulogu kojom upravlja integracija, ulogu koja se koristi u Onboardingu Discorda, ulogu koja je iznad uloge RaidProtecta ili iznad vaše te ulogu koja je već zaštićena.
+
+##### Strategije uključivanja {#strategies}
+
+| **Strategija** | **Učinak** |
+|---|---|
+| „**Upotrijebi ulogu kakva jest**“ | Odabrana uloga izravno postaje zaštićena uloga. To je zadani izbor. |
+| „**Izradi zasebnu ulogu s dopuštenjima**“ | Izrađujemo ulogu `🔑 <naziv uloge>` s izvornim dopuštenjima, odmah ispod odabrane uloge, a dopuštenja izvorne uloge praznimo. Izvorna uloga trajno zadržava boju i prikaz, a zaštićena je nova uloga. |
+
+:::tip
+Ako je vaša uloga **zasebno prikazana** na popisu članova, odaberite „**Izradi zasebnu ulogu s dopuštenjima**“: vaši članovi trajno zadržavaju vidljivu ulogu, a osjetljiva dopuštenja dodjeljuju se samo tijekom autentificiranih sesija.
+
+Sa zasebnom ulogom i moderatorska dopuštenja kanala uloge za prikaz prelaze na ulogu `🔑`. Za administratorsku ulogu opcija „**Zadrži pregled svih kanala izvan sesije**“ ostavlja ulozi za prikaz pregled svih kanala izvan sesija; bez nje ne vidi ništa bez administratora.
+:::
+
+#### Zaštita administratorskih uloga iz `/audit` {#audit-bulk}
+
+Provjera administratorskih uloga u [reviziji](./audit.md) nudi „**Uključi sve**“: odjednom štitite administratorske uloge koje još nisu zaštićene, najviše 5 uloga po skupini i u granicama vaših slobodnih mjesta. Nude se samo uloge ispod RaidProtecta i ispod vaše najviše uloge.
+
+#### Uređivanje uloge {#edit-role}
+
+Kliknite „**Uredi**“ u retku uloge da otvorite njezinu karticu (najniži razred, trajanje sesije, dodijeljeni korisnici), zatim „**Uredi**“ da promijenite najniži razred i trajanje sesije.
+
+#### Uključivanje / isključivanje uloge {#toggle-role}
+
+Na kartici uloge „**Isključi**“ pauzira ulogu bez brisanja: za nju se više ne stvara nijedna sesija. Sesije u tijeku se opozivaju, a Discord uloga uklanja se pogođenim članovima. „**Uključi**“ je vraća u upotrebu, u granicama vaših mjesta.
+
+#### Brisanje uloge {#delete-role}
+
+„**Izbriši**“ trajno uklanja ulogu iz Authentication Managera, zajedno sa svim dodjelama korisnicima. Traži se potvrda.
+
+### Kartica Korisnici {#users-tab}
+
+Kartica Korisnici popisuje članove povezane s barem jednom zaštićenom ulogom, s njihovim razredom, brojem uloga i statusom upravitelja.
+
+:::info
+**Ograničenja:** 20 korisnika u besplatnoj inačici, 50 u [premium](/hr/premium) inačici.
+:::
+
+#### Dodavanje korisnika {#add-user}
+
+1. Otvorite karticu „**Korisnici**“.
+2. Kliknite „**Dodaj**“.
+3. Odaberite **korisnika** i **ulogu Autentifikacije** koju mu želite dodijeliti.
+
+Član dobiva privatnu poruku: ulogu može odmah koristiti ako mu razred dostaje, a inače se poziva da postavi metodu dovoljnog razreda.
+
+:::info
+Pozivnice su ograničene radi sprječavanja spama. Blokirane se mogu ponovno poslati kasnije s kartice člana.
+:::
+
+#### Kartica korisnika i statusi {#member-status}
+
+Kliknite „**Upravljaj**“ da otvorite karticu člana: njegov razred, njegov ID, je li upravitelj i svaku njegovu ulogu sa statusom. Birač uloga omogućuje dodavanje ili uklanjanje uloga.
+
+| **Status**  | **Opis**                                                          |
+| ----------- | ----------------------------------------------------------------- |
+| Pozvan      | Član je dodan, ali mu razred još ne dostaje (profil treba postaviti) |
+| Na čekanju  | Čeka odobrenje: kliknite „**Odobri**“                             |
+| Aktivno     | Član se može autentificirati da bi dobio ulogu                    |
+| Isključeno  | Pristup je suspendiran: kliknite „**Vrati**“ da ga uspostavite ponovno |
+
+#### Promicanje u upravitelja {#promote-manager}
+
+„**Promakni u upravitelja**“ daje članu pristup ploči postavki, pod uvjetom da postiže najniži razred upravitelja. Upravitelj upravlja korisnicima i ulogama ispod sebe. „**Ukloni upravitelja**“ oduzima mu taj pristup.
+
+#### Brisanje korisnika {#delete-user}
+
+„**Izbriši korisnika**“ uklanja člana iz svih zaštićenih uloga poslužitelja. Traži se potvrda.
+
+### Kartica Zapisnici {#logs-tab}
+
+Kartica Zapisnici prikazuje zapisnik Authentication Managera, podijeljen na stranice: odobrene, produljene ili opozvane sesije, izmjene postavki… Gumb u obliku oka otvara pojedinosti unosa (korisnik, radnja, vrsta, datum, uloga i meta). Zapisnici se šalju i na postavljeni webhook.
+
+### Sesije {#sessions-tab}
+
+Ne postoji posebna kartica: blok „**Zadnje sesije**“ na kartici Uloge prikazuje najnoviju sesiju, a „**Prikaži sve**“ otvara popis svih sesija poslužitelja s njihovim statusom (Aktivna, Istekla, Opozvana). „**Prikaži**“ prikazuje pojedinosti sesije i njezine zadnje radnje.
+
+### Zaštita Onboardinga {#onboarding-protection}
+
+Ako se zaštićena uloga doda u pitanja Onboardinga Discorda, automatski je uklanjamo iz pitanja i bilježimo to u zapisnicima: inače bi svaka pridošlica mogla dobiti ulogu bez autentifikacije.
+
+### Kraj Premiuma {#premium-end}
+
+Kad završi [Premium](/hr/premium) pretplata, aktivne uloge povrh 3 automatski se isključuju (najstarije se zadržavaju), a trajanja sesija dulja od 8 sati svode se na 8 sati.
+
+## Često postavljana pitanja {#faq}
+
+### Koje su metode autentifikacije dostupne?
+
+Postoje tri metode: PIN (jednostavni ili ojačani), OTP (2FA kôd po standardu TOTP) i passkeyevi (WebAuthn). Passkeyevi nude najvišu razinu sigurnosti (razred S).
+
+### Gdje se postavlja Authentication Manager?
+
+U `/settings`, na kartici Zaštita, klikom na „Podesi“ pored „Authentification Manager“, ili izravno naredbom `/auth-settings`.
+
+### Što se događa kad sesija istekne?
+
+Zaštićenu ulogu članu automatski uklanjamo. Mora se ponovno autentificirati naredbom `/auth` da bi je opet dobio ili produljiti sesiju prije nego što istekne.
+
+### Što ako zaboravim svoje autentifikacije?
+
+Iz svog profila `/auth-profile` gumb „Zaboravio/la sam svoje autentifikacije“ potpuno poništava vaš račun: sve vaše metode se brišu, a pristupi opozivaju. Ova radnja je nepovratna i zahtijeva potpuno ponovno postavljanje.
+
+### Koliko se uloga može zaštititi Authentication Managerom?
+
+Možete zaštititi 3 uloge u besplatnoj inačici i 10 uloga u premium inačici, za 20 odnosno 50 korisnika. Sesije traju najviše 8 sati u besplatnoj inačici i 24 sata u premium inačici.
+
+### Može li upravitelj mijenjati sve?
+
+Ne. Upravitelj se mora autentificirati pri svakom otvaranju ploče, upravlja samo ulogama i korisnicima ispod sebe te ne može mijenjati postavke poslužitelja.
