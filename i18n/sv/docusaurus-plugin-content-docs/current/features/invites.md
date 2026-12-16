@@ -76,6 +76,10 @@ Ligger servern redan över den valda gränsen? Panelen visar det: vid nästa ska
 Utan behörigheten **Hantera server** kan RaidProtect inte ta bort några inbjudningar, och panelen säger det.
 :::
 
+## 🛡️ Antispam för inbjudningar {#antispam}
+
+En medlem som skapar för många inbjudningar på kort tid sanktioneras, och inbjudningarna från skuren raderas. Inställningen öppnas från `/invites` eller från antispam i `/settings`: se [Antispam för inbjudningar](./anti-spam.mdx#invites).
+
 ## 🧹 Prune av inbjudningar <span className="badge-experiment">Experiment</span> {#prune}
 
 Prune testas på några servrar. Knappen ”**Prune**”, under panelen, tar bort på en gång de inbjudningar som uppfyller **alla** valda villkor:

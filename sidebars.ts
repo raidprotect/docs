@@ -17,7 +17,6 @@ const sidebars: SidebarsConfig = {
         {
             type: 'doc',
             id: 'changelog',
-            customProps: {anchor: '3-7-0'},
         },
         {
             type: 'doc',

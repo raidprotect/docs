@@ -31,6 +31,8 @@ De antispam staat **standaard uit**. Je zet hem aan tijdens het [commando `/setu
 De antispam vind je in het tabblad “**Bescherming**” van `/settings`. Het scherm is een menu, met een item per type spam:
 
 - “**Berichten**”: spam in kanalen (flood, duplicaten, links, vermeldingen, selfbots enz.). Het scherm bevat de schakelaar, de sancties, de voorinstelling, de standaardduur, het openbare sanctiebericht en de simulatie.
+- “**Threads en posts**”: threads en forumposts in een burst aanmaken (zie [Threadantispam](#threads)).
+- “**Uitnodigingen**”: uitnodigingen in een burst aanmaken (zie [Uitnodigingsantispam](#invites)).
 - “**Aankomsten**”: massale aankomsten worden afgehandeld door de [Auto RaidMode](./raid-mode.md), die de knop opent.
 
 Onder de items verzamelt “**Negeren**” de kanalen, rollen en leden die geen enkele antispam van het menu in de gaten houdt.
@@ -185,6 +187,48 @@ Standaard wordt elke sanctie van de antispam aangekondigd met een **openbaar ber
 Deze instelling wordt gedeeld met het [afbeeldingsfilter van ScamLens](./scam-images.md): als je haar uitschakelt, worden ook de aankondigingen van verwijderde oplichtingsafbeeldingen verborgen.
 :::
 
+## 🧵 Threadantispam {#threads}
+
+Een lid dat in korte tijd te veel threads of forumposts aanmaakt, krijgt de sanctie van jouw keuze. De threads van de burst worden verwijderd, net als die het lid in de 5 minuten daarna aanmaakt.
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Bescherming**”.
+3. Klik op “**Instellen**” naast “**Antispam**”.
+4. Klik op “**Instellen**” naast “**Threads en posts**”.
+5. Klik op “**Inschakelen**” en stel daarna de “**Drempel**” en de “**Sanctie**” in.
+
+- **Drempel**: 3, 5, 10 of 20 threads en posts die hetzelfde lid in 60 seconden aanmaakt. Standaard 5.
+- **Sanctie**: alle sancties zijn mogelijk, standaard jail. Kies bij een sanctie met een duur die duur of vul je eigen duur in (minimaal 1 minuut). “**Alleen threads verwijderd**” verwijdert de threads zonder het lid te bestraffen.
+
+De kanalen, rollen en leden die de antispam negeert, gelden ook hier: een thread volgt zijn kanaal of forum. Zolang er geen rol of lid wordt genegeerd, is het team van de server niet het doelwit, en de machtiging `Threads beheren` telt als team. Bots en de eigenaar van de server worden nooit geviseerd.
+
+:::warning Vereiste machtiging
+Zonder de machtiging `Threads beheren` kan RaidProtect de threads van de burst niet verwijderen, en ziet hij privéthreads niet.
+:::
+
+## 🔗 Uitnodigingsantispam {#invites}
+
+Een lid dat in korte tijd te veel uitnodigingen aanmaakt, krijgt de sanctie van jouw keuze. De uitnodigingen van de burst worden verwijderd, net als die het lid in de 5 minuten daarna aanmaakt.
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Bescherming**”.
+3. Klik op “**Instellen**” naast “**Antispam**”.
+4. Klik op “**Instellen**” naast “**Uitnodigingen**”.
+5. Klik op “**Inschakelen**” en stel daarna de “**Drempel**”, de “**Bots**” en de “**Sanctie**” in.
+
+Hetzelfde scherm opent ook vanuit het [commando `/invites`](./invites.md), samen met de [automatische limiet](./invites.md#auto-limit) voor uitnodigingen. De twee instellingen zijn onafhankelijk: de limiet houdt de server onder een aantal uitnodigingen, de antispam bestraft wie er in één keer te veel aanmaakt.
+
+- **Drempel**: 3, 5, 10 of 20 uitnodigingen die hetzelfde lid in 60 seconden aanmaakt, of een getal naar keuze tussen 2 en 50. Standaard 5.
+- **Bots**: een bot die uitnodigingen aanmaakt (uitnodigingstracking, partnerschappen) wordt standaard genegeerd. Je kunt hem laten meetellen zoals de leden: zijn machtigingen beschermen hem dan niet meer, alleen “**Negeren**” en een rol boven die van RaidProtect doen dat.
+- **Sanctie**: alle sancties zijn mogelijk, standaard jail. Kies bij een sanctie met een duur die duur of vul je eigen duur in (minimaal 1 minuut). “**Alleen uitnodigingen verwijderd**” verwijdert de uitnodigingen zonder het lid te bestraffen.
+
+De kanalen, rollen en leden die de antispam negeert, gelden ook hier. Zolang er geen rol of lid wordt genegeerd, is het team van de server niet het doelwit. De eigenaar van de server wordt nooit geviseerd.
+
+:::warning Vereiste machtigingen
+- Zonder de machtiging `Kanalen beheren` meldt Discord de aangemaakte uitnodigingen niet aan RaidProtect: de antispam ziet niets.
+- Zonder de machtiging `Server beheren` kan RaidProtect de uitnodigingen van de burst niet verwijderen.
+:::
+
 ## 🔎 Spam simuleren {#simulation}
 
 Heeft een lid gespamd zonder te zijn bestraft, of is een lid juist ten onrechte bestraft? De **simulatie** vertelt je of de antispam in een bepaalde situatie zou reageren, en waarom.
@@ -220,6 +264,8 @@ Om een heel druk kanaal te kalmeren zonder iemand te bestraffen, past de [preven
 ## 📑 Logs van de antispam {#logs}
 
 Elke sanctie wordt naar je logkanaal gestuurd, met het type spam als reden. Bij alle sancties behalve de waarschuwing wordt een bestand met de verwijderde berichten bijgevoegd: je kunt het downloaden of uitklappen.
+
+Bij threads en uitnodigingen noemt de log het lid en toont wat is verwijderd. Maakt het lid in de 5 minuten daarna nog meer aan, dan toont een tweede log die ook.
 
 <SeparatedBox>
 <Tabs>

@@ -76,6 +76,10 @@ Zit de server al boven de gekozen limiet? Het paneel geeft dat aan: bij de volge
 Zonder de machtiging **Server beheren** kan RaidProtect geen enkele uitnodiging verwijderen, en het paneel meldt dat.
 :::
 
+## 🛡️ Uitnodigingsantispam {#antispam}
+
+Een lid dat in korte tijd te veel uitnodigingen aanmaakt, wordt bestraft, en de uitnodigingen van de burst worden verwijderd. De instelling opent vanuit `/invites` of vanuit de antispam van `/settings`: zie [Uitnodigingsantispam](./anti-spam.mdx#invites).
+
 ## 🧹 Uitnodigingen prunen <span className="badge-experiment">Experiment</span> {#prune}
 
 De prune wordt op enkele servers getest. De knop “**Prune**”, onder het paneel, verwijdert in één keer de uitnodigingen die aan **alle** gekozen voorwaarden voldoen:

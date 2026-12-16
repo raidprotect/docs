@@ -31,6 +31,8 @@ Anti-spam je **prema zadanim postavkama isključen**. Uključuje se tijekom [nar
 Anti-spam se nalazi na kartici „**Zaštita**“ u `/settings`. Njegov zaslon je izbornik s jednim unosom po vrsti spama:
 
 - „**Poruke**“: spam u kanalima (flood, duplikati, poveznice, spominjanja, selfbotovi…). Njegov zaslon okuplja prekidač, sankcije, predložak, zadano trajanje, javnu poruku o sankciji i simulaciju.
+- „**Niti i objave**“: izrada niti i objava na forumu u navali (vidi [Anti-spam niti](#threads)).
+- „**Pozivnice**“: izrada pozivnica u navali (vidi [Anti-spam pozivnica](#invites)).
 - „**Dolasci**“: masovnim dolascima upravlja [Auto RaidMode](./raid-mode.md), koji se otvara gumbom.
 
 Ispod unosa „**Zanemari**“ okuplja kanale, uloge i članove koje nijedan anti-spam iz izbornika ne nadzire.
@@ -185,6 +187,48 @@ Prema zadanim postavkama svaka sankcija anti-spama objavljuje se **javnom poruko
 Ova se postavka dijeli s [filtrom slika ScamLens](./scam-images.md): njezino isključivanje skriva i objave o izbrisanim slikama prijevare.
 :::
 
+## 🧵 Anti-spam niti {#threads}
+
+Član koji u kratkom roku stvori previše niti ili objava na forumu dobiva sankciju po vašem izboru. Niti iz navale se brišu, kao i one koje stvori u sljedećih 5 minuta.
+
+1. Upišite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Zaštita**“.
+3. Kliknite „**Podesi**“ pored „**Anti-spam**“.
+4. Kliknite „**Podesi**“ pored „**Niti i objave**“.
+5. Kliknite „**Uključi**“, zatim podesite „**Prag**“ i „**Sankcija**“.
+
+- **Prag**: 3, 5, 10 ili 20 niti i objava koje isti član stvori u 60 sekundi. Zadano je 5.
+- **Sankcija**: moguće su sve sankcije, zadano je jail. Za sankciju s trajanjem odaberite trajanje ili upišite vlastito (najmanje 1 minuta). „**Samo brisanje niti**“ briše niti bez sankcioniranja člana.
+
+Kanali, uloge i članovi zanemareni u anti-spamu ovdje vrijede: nit prati svoj kanal ili forum. Dok nijedna uloga ni član nisu zanemareni, tim poslužitelja nije meta, a dopuštenje **Upravljanje nitima** računa se kao tim. Botovi i vlasnik poslužitelja nikad nisu meta.
+
+:::warning Potrebno dopuštenje
+Bez dopuštenja **Upravljanje nitima** RaidProtect ne može izbrisati niti iz navale, a privatne niti ne vidi.
+:::
+
+## 🔗 Anti-spam pozivnica {#invites}
+
+Član koji u kratkom roku stvori previše pozivnica dobiva sankciju po vašem izboru. Pozivnice iz navale se brišu, kao i one koje stvori u sljedećih 5 minuta.
+
+1. Upišite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Zaštita**“.
+3. Kliknite „**Podesi**“ pored „**Anti-spam**“.
+4. Kliknite „**Podesi**“ pored „**Pozivnice**“.
+5. Kliknite „**Uključi**“, zatim podesite „**Prag**“, „**Botovi**“ i „**Sankcija**“.
+
+Isti zaslon otvara se i iz [naredbe `/invites`](./invites.md), zajedno s [automatskim ograničenjem](./invites.md#auto-limit) pozivnica. Dvije postavke su neovisne: ograničenje drži poslužitelj ispod određenog broja pozivnica, a anti-spam sankcionira tko ih stvori previše odjednom.
+
+- **Prag**: 3, 5, 10 ili 20 pozivnica koje isti član stvori u 60 sekundi, ili broj po vašem izboru između 2 i 50. Zadano je 5.
+- **Botovi**: bot koji izrađuje pozivnice (praćenje pozivnica, partnerstva) zadano se zanemaruje. Možete ga računati kao članove: njegova ga dopuštenja tada više ne štite, štite ga samo „**Zanemari**“ i uloga iznad RaidProtecta.
+- **Sankcija**: moguće su sve sankcije, zadano je jail. Za sankciju s trajanjem odaberite trajanje ili upišite vlastito (najmanje 1 minuta). „**Samo brisanje pozivnica**“ briše pozivnice bez sankcioniranja člana.
+
+Kanali, uloge i članovi zanemareni u anti-spamu ovdje vrijede. Dok nijedna uloga ni član nisu zanemareni, tim poslužitelja nije meta. Vlasnik poslužitelja nikad nije meta.
+
+:::warning Potrebna dopuštenja
+- Bez dopuštenja **Upravljanje kanalima** Discord ne javlja RaidProtectu izrađene pozivnice: anti-spam ništa ne vidi.
+- Bez dopuštenja **Upravljanje poslužiteljem** RaidProtect ne može izbrisati pozivnice iz navale.
+:::
+
 ## 🔎 Simulacija spama {#simulation}
 
 Je li član spamao, a nije sankcioniran, ili je pak član neopravdano sankcioniran? **Simulacija** vam govori bi li se anti-spam pokrenuo u određenoj situaciji i zašto.
@@ -220,6 +264,8 @@ Da biste smirili vrlo aktivan kanal bez sankcioniranja ikoga, [preventivni slowm
 ## 📑 Zapisnici anti-spama {#logs}
 
 Svaka sankcija šalje se u vaš kanal zapisnika, s vrstom spama kao razlogom. Za sve sankcije osim upozorenja prilaže se datoteka s izbrisanim porukama: možete je preuzeti ili proširiti.
+
+Za niti i pozivnice zapisnik navodi člana i popisuje što je izbrisano. Ako član stvori još koju u sljedećih 5 minuta, drugi zapisnik i njih popisuje.
 
 <SeparatedBox>
 <Tabs>

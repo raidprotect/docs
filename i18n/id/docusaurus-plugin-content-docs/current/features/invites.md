@@ -76,6 +76,10 @@ Server sudah melewati batas yang dipilih? Panel menunjukkannya: pada pembuatan b
 Tanpa izin **Kelola Server**, RaidProtect tidak bisa menghapus undangan apa pun, dan panel menyebutkannya.
 :::
 
+## 🛡️ Anti-spam undangan {#antispam}
+
+Anggota yang membuat terlalu banyak undangan dalam waktu singkat disanksi, dan undangan dari rentetan dihapus. Pengaturannya terbuka dari `/invites` atau dari anti-spam di `/settings`: lihat [Anti-spam undangan](./anti-spam.mdx#invites).
+
 ## 🧹 Prune undangan <span className="badge-experiment">Eksperimen</span> {#prune}
 
 Prune sedang diuji di beberapa server. Tombol "**Prune**", di bawah panel, menghapus sekaligus undangan yang memenuhi **semua** kondisi yang dipilih:

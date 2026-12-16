@@ -76,6 +76,10 @@ Poslužitelj već premašuje odabrano ograničenje? Ploča to navodi: pri sljede
 Bez dopuštenja **Upravljanje poslužiteljem** RaidProtect ne može izbrisati nijednu pozivnicu, a ploča to navodi.
 :::
 
+## 🛡️ Anti-spam pozivnica {#antispam}
+
+Član koji u kratkom roku stvori previše pozivnica sankcionira se, a pozivnice iz navale se brišu. Postavka se otvara iz `/invites` ili iz anti-spama u `/settings`: vidi [Anti-spam pozivnica](./anti-spam.mdx#invites).
+
 ## 🧹 Prune pozivnica <span className="badge-experiment">Eksperiment</span> {#prune}
 
 Prune se testira na nekoliko poslužitelja. Gumb „**Prune**“, ispod ploče, odjednom briše pozivnice koje ispunjavaju **sve** odabrane uvjete:

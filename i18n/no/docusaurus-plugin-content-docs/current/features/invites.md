@@ -76,6 +76,10 @@ Ligger serveren allerede over den valgte grensen? Panelet viser det: ved neste o
 Uten tillatelsen **Administrer server** kan RaidProtect ikke slette noen invitasjoner, og panelet sier fra om det.
 :::
 
+## 🛡️ Invitasjons-antispam {#antispam}
+
+Et medlem som oppretter for mange invitasjoner på kort tid, sanksjoneres, og invitasjonene fra byget slettes. Innstillingen åpnes fra `/invites` eller fra anti-spam i `/settings`: se [Invitasjons-antispam](./anti-spam.mdx#invites).
+
 ## 🧹 Prune av invitasjoner <span className="badge-experiment">Eksperiment</span> {#prune}
 
 Prune testes på noen få servere. Knappen «**Prune**» under panelet sletter på en gang invitasjonene som oppfyller **alle** de valgte vilkårene:

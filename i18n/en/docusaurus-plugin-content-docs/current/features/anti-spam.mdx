@@ -31,6 +31,8 @@ The anti-spam is **disabled by default**. It is enabled during the [`/setup` com
 The anti-spam is in the "**Protection**" tab of `/settings`. Its screen is a menu, with one entry per type of spam:
 
 - "**Messages**": spam in channels (flood, duplicates, links, mentions, selfbots...). Its screen brings together the switch, the sanctions, the preset, the default duration, the public sanction message and the simulation.
+- "**Threads and posts**": thread and forum post creation in bursts (see [Thread anti-spam](#threads)).
+- "**Invites**": invite creation in bursts (see [Invite anti-spam](#invites)).
 - "**Arrivals**": mass arrivals are handled by [Auto RaidMode](./raid-mode.md), which the button opens.
 
 Below the entries, "**Ignore**" groups the channels, roles and members that no anti-spam in the menu monitors.
@@ -185,6 +187,48 @@ By default, each anti-spam sanction is announced by a **public message** in the 
 This setting is shared with the [ScamLens image filter](./scam-images.md): disabling it also hides the announcements for deleted scam images.
 :::
 
+## 🧵 Thread anti-spam {#threads}
+
+A member who creates too many threads or forum posts in a short time receives the sanction of your choice. The threads of the burst are deleted, as are those they create in the 5 minutes that follow.
+
+1. Run the [`/settings` command](../setup.md#settings).
+2. Open the "**Protection**" tab.
+3. Click "**Configure**" next to "**Anti-spam**".
+4. Click "**Configure**" next to "**Threads and posts**".
+5. Click "**Enable**", then set the "**Threshold**" and the "**Sanction**".
+
+- **Threshold**: 3, 5, 10 or 20 threads and posts created by the same member in 60 seconds. 5 by default.
+- **Sanction**: every sanction is available, jail by default. For a sanction with a duration, choose one or enter your own (1 minute minimum). "**Threads deleted only**" deletes the threads without sanctioning the member.
+
+The channels, roles and members ignored by the anti-spam apply here: a thread follows its channel or forum. As long as no role or member is ignored, the server team is not targeted, and the `Manage Threads` permission counts as the team. Bots and the server owner are never targeted.
+
+:::warning Required permission
+Without the `Manage Threads` permission, RaidProtect cannot delete the threads of the burst, and it cannot see private threads.
+:::
+
+## 🔗 Invite anti-spam {#invites}
+
+A member who creates too many invites in a short time receives the sanction of your choice. The invites of the burst are deleted, as are those they create in the 5 minutes that follow.
+
+1. Run the [`/settings` command](../setup.md#settings).
+2. Open the "**Protection**" tab.
+3. Click "**Configure**" next to "**Anti-spam**".
+4. Click "**Configure**" next to "**Invites**".
+5. Click "**Enable**", then set the "**Threshold**", the "**Bots**" and the "**Sanction**".
+
+The same screen opens from the [`/invites` command](./invites.md), alongside the [automatic limit](./invites.md#auto-limit) on invites. The two settings are independent: the limit keeps the server under a number of invites, the anti-spam sanctions whoever creates too many at once.
+
+- **Threshold**: 3, 5, 10 or 20 invites created by the same member in 60 seconds, or any number you choose between 2 and 50. 5 by default.
+- **Bots**: a bot that creates invites (invite tracking, partnerships) is ignored by default. You can count it like members: its permissions then no longer protect it, only "**Ignore**" and a role above RaidProtect's do.
+- **Sanction**: every sanction is available, jail by default. For a sanction with a duration, choose one or enter your own (1 minute minimum). "**Invites deleted only**" deletes the invites without sanctioning the member.
+
+The channels, roles and members ignored by the anti-spam apply here. As long as no role or member is ignored, the server team is not targeted. The server owner is never targeted.
+
+:::warning Required permissions
+- Without the `Manage Channels` permission, Discord does not report created invites to RaidProtect: the anti-spam sees nothing.
+- Without the `Manage Server` permission, RaidProtect cannot delete the invites of the burst.
+:::
+
 ## 🔎 Simulate spam {#simulation}
 
 A member spammed without being sanctioned, or, on the contrary, a member was wrongly sanctioned? The **simulation** tells you whether the anti-spam would trigger in a specific situation, and why.
@@ -220,6 +264,8 @@ To calm a very active channel without sanctioning anyone, [preventive slowmode](
 ## 📑 Anti-spam logs {#logs}
 
 Each sanction is sent to your logs channel, with the type of spam as the reason. For all sanctions except the warning, a file containing the deleted messages is attached: you can download or expand it.
+
+For threads and invites, the log names the member and lists what was deleted. If the member creates more in the 5 minutes that follow, a second log lists those in turn.
 
 <SeparatedBox>
 <Tabs>

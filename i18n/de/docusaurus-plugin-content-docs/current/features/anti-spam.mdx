@@ -31,6 +31,8 @@ Der Anti-Spam ist **standardmäßig deaktiviert**. Er wird während des [Befehls
 Der Anti-Spam befindet sich im Tab „**Schutz**“ von `/settings`. Sein Bildschirm ist ein Menü mit einem Eintrag pro Spam-Art:
 
 - „**Nachrichten**“: der Spam in den Kanälen (Flood, Duplikate, Links, Erwähnungen, Selfbots…). Sein Bildschirm vereint den Schalter, die Sanktionen, die Voreinstellung, die Standarddauer, die öffentliche Sanktionsnachricht und die Simulation.
+- „**Threads und Posts**“: das Erstellen von Threads und Forenbeiträgen in Serie (siehe [Anti-Spam für Threads](#threads)).
+- „**Einladungen**“: das Erstellen von Einladungen in Serie (siehe [Anti-Spam für Einladungen](#invites)).
 - „**Beitritte**“: Massenbeitritte übernimmt der [Auto RaidMode](./raid-mode.md), den die Schaltfläche öffnet.
 
 Unter den Einträgen fasst „**Ignorieren**“ die Kanäle, Rollen und Mitglieder zusammen, die kein Anti-Spam des Menüs überwacht.
@@ -185,6 +187,48 @@ Standardmäßig wird jede Sanktion des Anti-Spam durch eine **öffentliche Nachr
 Diese Einstellung wird mit dem [ScamLens-Bilderfilter](./scam-images.md) geteilt: Sie zu deaktivieren blendet auch die Ankündigungen gelöschter Betrugsbilder aus.
 :::
 
+## 🧵 Anti-Spam für Threads {#threads}
+
+Ein Mitglied, das in kurzer Zeit zu viele Threads oder Forenbeiträge erstellt, erhält die Strafe Ihrer Wahl. Die Threads der Serie werden gelöscht, ebenso die, die es in den 5 Minuten danach erstellt.
+
+1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
+2. Öffnen Sie den Tab „**Schutz**“.
+3. Klicken Sie neben „**Anti-Spam**“ auf „**Konfigurieren**“.
+4. Klicken Sie neben „**Threads und Posts**“ auf „**Konfigurieren**“.
+5. Klicken Sie auf „**Aktivieren**“ und stellen Sie dann die „**Schwelle**“ und die „**Sanktion**“ ein.
+
+- **Schwelle**: 3, 5, 10 oder 20 Threads und Posts, die dasselbe Mitglied innerhalb von 60 Sekunden erstellt. Standardmäßig 5.
+- **Sanktion**: Alle Sanktionen sind möglich, standardmäßig Jail. Bei einer Sanktion mit Dauer wählen Sie eine aus oder geben Ihre eigene ein (mindestens 1 Minute). „**Nur Threads löschen**“ löscht die Threads, ohne das Mitglied zu sanktionieren.
+
+Die vom Anti-Spam ignorierten Kanäle, Rollen und Mitglieder gelten auch hier: Ein Thread folgt seinem Kanal oder Forum. Solange keine Rolle und kein Mitglied ignoriert wird, ist das Server-Team nicht betroffen, und die Berechtigung `Threads verwalten` zählt als Team. Bots und der Server-Eigentümer sind nie betroffen.
+
+:::warning Erforderliche Berechtigung
+Ohne die Berechtigung `Threads verwalten` kann RaidProtect die Threads der Serie nicht löschen, und private Threads sieht es nicht.
+:::
+
+## 🔗 Anti-Spam für Einladungen {#invites}
+
+Ein Mitglied, das in kurzer Zeit zu viele Einladungen erstellt, erhält die Strafe Ihrer Wahl. Die Einladungen der Serie werden gelöscht, ebenso die, die es in den 5 Minuten danach erstellt.
+
+1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
+2. Öffnen Sie den Tab „**Schutz**“.
+3. Klicken Sie neben „**Anti-Spam**“ auf „**Konfigurieren**“.
+4. Klicken Sie neben „**Einladungen**“ auf „**Konfigurieren**“.
+5. Klicken Sie auf „**Aktivieren**“ und stellen Sie dann die „**Schwelle**“, die „**Bots**“ und die „**Sanktion**“ ein.
+
+Derselbe Bildschirm öffnet sich über den [Befehl `/invites`](./invites.md), zusammen mit dem [automatischen Limit](./invites.md#auto-limit) für Einladungen. Die beiden Einstellungen sind unabhängig: Das Limit hält den Server unter einer Anzahl von Einladungen, der Anti-Spam sanktioniert, wer auf einmal zu viele erstellt.
+
+- **Schwelle**: 3, 5, 10 oder 20 Einladungen, die dasselbe Mitglied innerhalb von 60 Sekunden erstellt, oder eine Zahl Ihrer Wahl zwischen 2 und 50. Standardmäßig 5.
+- **Bots**: Ein Bot, der Einladungen erstellt (Einladungs-Tracking, Partnerschaften), wird standardmäßig ignoriert. Sie können ihn wie Mitglieder zählen: Seine Berechtigungen schützen ihn dann nicht mehr, nur „**Ignorieren**“ und eine Rolle über der von RaidProtect tun das.
+- **Sanktion**: Alle Sanktionen sind möglich, standardmäßig Jail. Bei einer Sanktion mit Dauer wählen Sie eine aus oder geben Ihre eigene ein (mindestens 1 Minute). „**Nur Einladungen löschen**“ löscht die Einladungen, ohne das Mitglied zu sanktionieren.
+
+Die vom Anti-Spam ignorierten Kanäle, Rollen und Mitglieder gelten auch hier. Solange keine Rolle und kein Mitglied ignoriert wird, ist das Server-Team nicht betroffen. Der Server-Eigentümer ist nie betroffen.
+
+:::warning Erforderliche Berechtigungen
+- Ohne die Berechtigung `Kanäle verwalten` meldet Discord RaidProtect die erstellten Einladungen nicht: Der Anti-Spam sieht nichts.
+- Ohne die Berechtigung `Server verwalten` kann RaidProtect die Einladungen der Serie nicht löschen.
+:::
+
 ## 🔎 Einen Spam simulieren {#simulation}
 
 Ein Mitglied hat gespammt, ohne sanktioniert zu werden, oder wurde im Gegenteil zu Unrecht sanktioniert? Die **Simulation** sagt Ihnen, ob der Anti-Spam in einer bestimmten Situation ausgelöst würde, und warum.
@@ -220,6 +264,8 @@ Um einen sehr aktiven Kanal zu beruhigen, ohne jemanden zu sanktionieren, passt 
 ## 📑 Anti-Spam-Logs {#logs}
 
 Jede Sanktion wird mit der Art des Spams als Grund an Ihren Log-Kanal gesendet. Bei allen Sanktionen außer der Verwarnung ist eine Datei mit den gelöschten Nachrichten angehängt: Sie können sie herunterladen oder aufklappen.
+
+Bei Threads und Einladungen nennt das Log das Mitglied und listet auf, was gelöscht wurde. Erstellt das Mitglied in den 5 Minuten danach weitere, listet ein zweites Log diese auf.
 
 <SeparatedBox>
 <Tabs>

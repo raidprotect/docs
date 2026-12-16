@@ -31,6 +31,8 @@ L'anti-spam è **disattivato per impostazione predefinita**. Si attiva durante i
 L'anti-spam si trova nella scheda “**Protezione**” di `/settings`. La sua schermata è un menu, con una voce per ogni tipo di spam:
 
 - “**Messaggi**”: lo spam nei canali (flood, duplicati, link, menzioni, selfbot…). La sua schermata raggruppa l'interruttore, le sanzioni, il preset, la durata predefinita, il messaggio pubblico di sanzione e la simulazione.
+- “**Thread e post**”: la creazione di thread e post del forum a raffica (vedi [Anti-spam dei thread](#threads)).
+- “**Inviti**”: la creazione di inviti a raffica (vedi [Anti-spam degli inviti](#invites)).
 - “**Arrivi**”: gli arrivi in massa sono gestiti dall'[Auto RaidMode](./raid-mode.md), che il pulsante apre.
 
 Sotto le voci, “**Ignora**” riunisce i canali, i ruoli e i membri che nessun anti-spam del menu sorveglia.
@@ -185,6 +187,48 @@ Per impostazione predefinita, ogni sanzione dell'anti-spam viene annunciata da u
 Questa impostazione è condivisa con il [filtro immagini ScamLens](./scam-images.md): disattivarla nasconde anche gli annunci delle immagini di truffa eliminate.
 :::
 
+## 🧵 Anti-spam dei thread {#threads}
+
+Un membro che crea troppi thread o post del forum in poco tempo riceve la sanzione che scegli. I thread della raffica vengono eliminati, come quelli che crea nei 5 minuti successivi.
+
+1. Esegui il [comando `/settings`](../setup.md#settings).
+2. Apri la scheda “**Protezione**”.
+3. Clicca su “**Configurare**” accanto a “**Anti-spam**”.
+4. Clicca su “**Configurare**” accanto a “**Thread e post**”.
+5. Clicca su “**Attivare**”, poi regola la “**Soglia**” e la “**Sanzione**”.
+
+- **Soglia**: 3, 5, 10 o 20 thread e post creati dallo stesso membro in 60 secondi. 5 per impostazione predefinita.
+- **Sanzione**: tutte le sanzioni sono possibili, jail per impostazione predefinita. Per una sanzione con una durata, scegline una o inserisci la tua (1 minuto minimo). “**Solo thread eliminati**” elimina i thread senza sanzionare il membro.
+
+I canali, i ruoli e i membri ignorati dall'anti-spam valgono anche qui: un thread segue il proprio canale o forum. Finché nessun ruolo né membro è ignorato, il team del server non è preso di mira, e il permesso `Gestire i thread` conta come il team. I bot e il proprietario del server non sono mai presi di mira.
+
+:::warning Permesso richiesto
+Senza il permesso `Gestire i thread`, RaidProtect non può eliminare i thread della raffica, e non vede i thread privati.
+:::
+
+## 🔗 Anti-spam degli inviti {#invites}
+
+Un membro che crea troppi inviti in poco tempo riceve la sanzione che scegli. Gli inviti della raffica vengono eliminati, come quelli che crea nei 5 minuti successivi.
+
+1. Esegui il [comando `/settings`](../setup.md#settings).
+2. Apri la scheda “**Protezione**”.
+3. Clicca su “**Configurare**” accanto a “**Anti-spam**”.
+4. Clicca su “**Configurare**” accanto a “**Inviti**”.
+5. Clicca su “**Attivare**”, poi regola la “**Soglia**”, i “**Bot**” e la “**Sanzione**”.
+
+La stessa schermata si apre dal [comando `/invites`](./invites.md), insieme al [limite automatico](./invites.md#auto-limit) degli inviti. Le due impostazioni sono indipendenti: il limite mantiene il server sotto un certo numero di inviti, l'anti-spam sanziona chi ne crea troppi in una volta.
+
+- **Soglia**: 3, 5, 10 o 20 inviti creati dallo stesso membro in 60 secondi, oppure un numero a tua scelta tra 2 e 50. 5 per impostazione predefinita.
+- **Bot**: un bot che crea inviti (tracciamento degli inviti, partnership) viene ignorato per impostazione predefinita. Puoi conteggiarlo come i membri: i suoi permessi non lo proteggono più, solo “**Ignora**” e un ruolo sopra quello di RaidProtect lo fanno.
+- **Sanzione**: tutte le sanzioni sono possibili, jail per impostazione predefinita. Per una sanzione con una durata, scegline una o inserisci la tua (1 minuto minimo). “**Solo inviti eliminati**” elimina gli inviti senza sanzionare il membro.
+
+I canali, i ruoli e i membri ignorati dall'anti-spam valgono anche qui. Finché nessun ruolo né membro è ignorato, il team del server non è preso di mira. Il proprietario del server non è mai preso di mira.
+
+:::warning Permessi richiesti
+- Senza il permesso `Gestire i canali`, Discord non segnala a RaidProtect gli inviti creati: l'anti-spam non vede nulla.
+- Senza il permesso `Gestire il server`, RaidProtect non può eliminare gli inviti della raffica.
+:::
+
 ## 🔎 Simulare uno spam {#simulation}
 
 Un membro ha fatto spam senza essere sanzionato, o al contrario un membro è stato sanzionato a torto? La **simulazione** ti dice se l'anti-spam scatterebbe in una situazione precisa, e perché.
@@ -220,6 +264,8 @@ Per calmare un canale molto attivo senza sanzionare nessuno, lo [slowmode preven
 ## 📑 Log dell'anti-spam {#logs}
 
 Ogni sanzione viene inviata nel tuo canale dei log, con il tipo di spam come motivo. Per tutte le sanzioni tranne l'avvertimento, viene allegato un file contenente i messaggi eliminati: puoi scaricarlo o espanderlo.
+
+Per i thread e gli inviti, il log nomina il membro ed elenca ciò che è stato eliminato. Se il membro ne crea altri nei 5 minuti successivi, un secondo log li elenca a sua volta.
 
 <SeparatedBox>
 <Tabs>

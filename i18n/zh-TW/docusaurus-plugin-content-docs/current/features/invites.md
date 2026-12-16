@@ -76,6 +76,10 @@ Discord 每個伺服器最多只接受 **1,000 個邀請**：一旦達到這個�
 若沒有**管理伺服器**權限，RaidProtect 無法刪除任何邀請，面板也會註明這一點。
 :::
 
+## 🛡️ 邀請 Antispam {#antispam}
+
+成員在短時間內建立過多邀請會受到處罰，這一波建立的邀請會被刪除。該設定可從 `/invites` 或 `/settings` 的 Antispam 開啟：見 [邀請 Antispam](./anti-spam.mdx#invites)。
+
 ## 🧹 邀請 Prune <span className="badge-experiment">實驗</span> {#prune}
 
 Prune 正在部分伺服器上測試。面板下方的「**Prune**」按鈕會一次刪除符合**所有**所選條件的邀請：

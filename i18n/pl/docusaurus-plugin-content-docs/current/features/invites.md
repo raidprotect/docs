@@ -76,6 +76,10 @@ Serwer już przekracza wybrany limit? Panel o tym informuje: przy następnym ut
 Bez uprawnienia **Zarządzaj serwerem** RaidProtect nie może usunąć żadnego zaproszenia, a panel o tym informuje.
 :::
 
+## 🛡️ Antyspam zaproszeń {#antispam}
+
+Członek, który w krótkim czasie tworzy zbyt wiele zaproszeń, zostaje ukarany, a zaproszenia z serii są usuwane. Ustawienie otwiera się z `/invites` lub z anti-spamu w `/settings`: zobacz [Antyspam zaproszeń](./anti-spam.mdx#invites).
+
 ## 🧹 Prune zaproszeń <span className="badge-experiment">Eksperyment</span> {#prune}
 
 Prune jest testowany na kilku serwerach. Przycisk „**Prune**”, pod panelem, usuwa za jednym razem zaproszenia, które spełniają **wszystkie** wybrane warunki:

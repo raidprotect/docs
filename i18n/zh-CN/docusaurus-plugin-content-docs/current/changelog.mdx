@@ -14,7 +14,7 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 - 服务器语言可在 `/settings` > 常规中选择，也可在 `/setup` 期间选择，分为两个菜单（拉丁字母、其他文字），每种语言都带有对应的旗帜。
 - 指向网站的链接会以服务器的语言打开。
 - 欢迎卡片可以显示用西里尔字母和希腊字母书写的名称。
-- 子区的 [Antispam](./features/anti-spam.mdx)：成员在短时间内创建过多子区或论坛帖子，会受到您选择的处罚。这一波创建的子区会被删除，之后 5 分钟内他创建的子区也会被删除。
+- [子区 Antispam](./features/anti-spam.mdx#threads)：成员在短时间内创建过多子区或论坛帖子，会受到您选择的处罚。这一波创建的子区会被删除，之后 5 分钟内他创建的子区也会被删除。
 - 阈值可设为 60 秒内 3、5、10 或 20 个子区（默认 5 个）。可使用所有处罚（默认监禁），也可以只删除子区。
 - 在 `/settings` > 防护 > Antispam > 子区和帖子中启用。Antispam 忽略的频道、角色和成员在这里同样适用（子区跟随其频道或论坛），拥有“**管理子区**”权限的成员视为工作人员。
 - [Antispam 日志](./features/anti-spam.mdx#logs)会列出被删除的内容，也会说明哪些没能删除以及原因。
@@ -28,7 +28,7 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 继第 12 天的 [Logging Update](#3-8-0) 之后，降临节日历每天继续推出一项新功能。第 1 至 11 天见[第 1 部分](#3-7-0)。
 
 - **第 15 天（12 月 15 日），3.9.0，邀请的 Antispam**：
-  - 邀请的 [Antispam](./features/anti-spam.mdx)：成员在短时间内创建过多邀请，会受到您选择的处罚。这一波创建的邀请会被删除，之后 5 分钟内他创建的邀请也会被删除。
+  - [邀请 Antispam](./features/anti-spam.mdx#invites)：成员在短时间内创建过多邀请，会受到您选择的处罚。这一波创建的邀请会被删除，之后 5 分钟内他创建的邀请也会被删除。
   - 阈值可设为 60 秒内 3、5、10 或 20 个邀请（默认 5 个），也可以是 2 到 50 之间的任意数字。可使用所有处罚（默认监禁），也可以只删除邀请。
   - 机器人（邀请追踪、合作）默认被忽略，也可以像成员一样计入。
   - 在 `/settings` > 防护 > Antispam > 邀请中启用，也可以通过 [`/invites`](./features/invites.md) 启用。Antispam 忽略的频道、角色和成员在这里同样适用。

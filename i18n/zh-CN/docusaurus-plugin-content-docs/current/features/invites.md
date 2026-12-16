@@ -76,6 +76,10 @@ Discord 每个服务器最多只接受 **1,000 个邀请**：一旦达到这个�
 没有**管理服务器**权限时，RaidProtect 无法删除任何邀请，面板会提示这一点。
 :::
 
+## 🛡️ 邀请 Antispam {#antispam}
+
+成员在短时间内创建过多邀请会受到处罚，这一波创建的邀请会被删除。该设置可从 `/invites` 或 `/settings` 的 Antispam 中打开：见 [邀请 Antispam](./anti-spam.mdx#invites)。
+
 ## 🧹 邀请 Prune <span className="badge-experiment">试验中</span> {#prune}
 
 Prune 正在部分服务器上测试。面板下方的“**Prune**”按钮会一次性删除满足**所有**所选条件的邀请：

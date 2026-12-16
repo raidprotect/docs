@@ -31,6 +31,8 @@ Anti-spam on **oletuksena pois käytöstä**. Se otetaan käyttöön [komennon `
 Anti-spam löytyy komennon `/settings` välilehdeltä ”**Suojaus**”. Sen näkymä on valikko, jossa on yksi kohta jokaista spämmityyppiä varten:
 
 - ”**Viestit**”: spämmi kanavilla (flood, kaksoiskappaleet, linkit, maininnat, selfbotit…). Sen näkymässä ovat kytkin, rangaistukset, esiasetus, oletuskesto, julkinen rangaistusviesti ja simulaatio.
+- ”**Ketjut ja julkaisut**”: ketjujen ja foorumijulkaisujen luominen purskeina (katso [Ketjujen anti-spam](#threads)).
+- ”**Kutsut**”: kutsujen luominen purskeina (katso [Kutsujen anti-spam](#invites)).
 - ”**Saapuvat**”: massasaapumisia hallitsee [Auto RaidMode](./raid-mode.md), jonka painike avaa.
 
 Kohtien alla ”**Ohita**” kokoaa yhteen kanavat, roolit ja jäsenet, joita mikään valikon anti-spam ei valvo.
@@ -185,6 +187,48 @@ Oletuksena jokaisesta anti-spamin rangaistuksesta ilmoitetaan **julkisella viest
 Tämä asetus on yhteinen [ScamLensin kuvasuodattimen](./scam-images.md) kanssa: sen poistaminen käytöstä piilottaa myös ilmoitukset poistetuista huijauskuvista.
 :::
 
+## 🧵 Ketjujen anti-spam {#threads}
+
+Jäsen, joka luo liian monta ketjua tai foorumijulkaisua lyhyessä ajassa, saa valitsemasi rangaistuksen. Purskeen ketjut poistetaan, samoin ne, jotka hän luo seuraavien 5 minuutin aikana.
+
+1. Anna [komento `/settings`](../setup.md#settings).
+2. Avaa välilehti ”**Suojaus**”.
+3. Napsauta ”**Määritä**” kohdan ”**Anti-spam**” vieressä.
+4. Napsauta ”**Määritä**” kohdan ”**Ketjut ja julkaisut**” vieressä.
+5. Napsauta ”**Ota käyttöön**” ja säädä sitten ”**Raja**” ja ”**Rangaistus**”.
+
+- **Raja**: 3, 5, 10 tai 20 ketjua ja julkaisua, jotka sama jäsen luo 60 sekunnissa. Oletuksena 5.
+- **Rangaistus**: kaikki rangaistukset ovat mahdollisia, oletuksena jail. Jos rangaistuksella on kesto, valitse se tai anna oma (vähintään 1 minuutti). ”**Vain ketjut poistetaan**” poistaa ketjut rankaisematta jäsentä.
+
+Anti-spamin ohittamat kanavat, roolit ja jäsenet pätevät tässäkin: ketju seuraa kanavaansa tai foorumiaan. Kunnes roolia tai jäsentä on ohitettu, tiimiä ei kohdisteta, ja oikeus `Hallinnoi ketjuja` lasketaan tiimiksi. Botteja ja palvelimen omistajaa ei koskaan kohdisteta.
+
+:::warning Vaadittu oikeus
+Ilman oikeutta `Hallinnoi ketjuja` RaidProtect ei voi poistaa purskeen ketjuja, eikä se näe yksityisiä ketjuja.
+:::
+
+## 🔗 Kutsujen anti-spam {#invites}
+
+Jäsen, joka luo liian monta kutsua lyhyessä ajassa, saa valitsemasi rangaistuksen. Purskeen kutsut poistetaan, samoin ne, jotka hän luo seuraavien 5 minuutin aikana.
+
+1. Anna [komento `/settings`](../setup.md#settings).
+2. Avaa välilehti ”**Suojaus**”.
+3. Napsauta ”**Määritä**” kohdan ”**Anti-spam**” vieressä.
+4. Napsauta ”**Määritä**” kohdan ”**Kutsut**” vieressä.
+5. Napsauta ”**Ota käyttöön**” ja säädä sitten ”**Raja**”, ”**Botit**” ja ”**Rangaistus**”.
+
+Sama näkymä aukeaa [komennosta `/invites`](./invites.md), kutsujen [automaattisen rajan](./invites.md#auto-limit) rinnalla. Kaksi asetusta ovat toisistaan riippumattomia: raja pitää palvelimen tietyn kutsumäärän alla, anti-spam rankaisee jäsentä, joka luo liian monta kerralla.
+
+- **Raja**: 3, 5, 10 tai 20 kutsua, jotka sama jäsen luo 60 sekunnissa, tai valitsemasi luku väliltä 2–50. Oletuksena 5.
+- **Botit**: kutsuja luova botti (kutsuseuranta, kumppanuudet) ohitetaan oletuksena. Voit laskea sen kuten jäsenet: sen oikeudet eivät silloin enää suojaa sitä, vain ”**Ohita**” ja RaidProtectin yläpuolella oleva rooli suojaavat.
+- **Rangaistus**: kaikki rangaistukset ovat mahdollisia, oletuksena jail. Jos rangaistuksella on kesto, valitse se tai anna oma (vähintään 1 minuutti). ”**Vain kutsut poistetaan**” poistaa kutsut rankaisematta jäsentä.
+
+Anti-spamin ohittamat kanavat, roolit ja jäsenet pätevät tässäkin. Kunnes roolia tai jäsentä on ohitettu, tiimiä ei kohdisteta. Palvelimen omistajaa ei koskaan kohdisteta.
+
+:::warning Vaaditut oikeudet
+- Ilman oikeutta `Hallinnoi kanavia` Discord ei ilmoita RaidProtectille luoduista kutsuista: anti-spam ei näe mitään.
+- Ilman oikeutta `Hallinnoi palvelinta` RaidProtect ei voi poistaa purskeen kutsuja.
+:::
+
 ## 🔎 Spämmin simulointi {#simulation}
 
 Jäsen spämmäsi, mutta häntä ei rangaistu, tai päinvastoin jäsentä rangaistiin aiheetta? **Simulaatio** kertoo, laukeaisiko anti-spam tietyssä tilanteessa, ja miksi.
@@ -220,6 +264,8 @@ Rauhoittaaksesi hyvin vilkkaan kanavan rankaisematta ketään [ennakoiva slowmod
 ## 📑 Anti-spamin lokit {#logs}
 
 Jokainen rangaistus lähetetään lokikanavallesi, ja syynä on spämmityyppi. Kaikista rangaistuksista paitsi varoituksesta liitetään mukaan tiedosto, joka sisältää poistetut viestit: voit ladata sen tai avata sen laajennettuna.
+
+Ketjujen ja kutsujen kohdalla loki nimeää jäsenen ja listaa poistetut. Jos jäsen luo lisää seuraavien 5 minuutin aikana, toinen loki listaa nekin.
 
 <SeparatedBox>
 <Tabs>

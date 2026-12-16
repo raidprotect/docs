@@ -76,6 +76,10 @@ Sunucu seçilen sınırı zaten aşıyor mu? Panel bunu belirtir: bir sonraki da
 **Sunucuyu Yönet** izni olmadan RaidProtect hiçbir daveti silemez ve panel bunu belirtir.
 :::
 
+## 🛡️ Davet anti-spam'i {#antispam}
+
+Kısa sürede çok fazla davet oluşturan bir üye cezalandırılır ve seri halindeki davetler silinir. Ayar `/invites` komutundan ya da `/settings` içindeki anti-spam'den açılır: [Davet anti-spam'i](./anti-spam.mdx#invites) bölümüne bakın.
+
 ## 🧹 Davet prune <span className="badge-experiment">Deneme</span> {#prune}
 
 Prune birkaç sunucuda test ediliyor. Panelin altındaki “**Prune**” düğmesi, seçilen koşulların **tümünü** karşılayan davetleri tek seferde siler:

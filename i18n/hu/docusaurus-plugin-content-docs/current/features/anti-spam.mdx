@@ -31,6 +31,8 @@ Az Anti-spam **alapértelmezés szerint ki van kapcsolva**. A [`/setup` parancs]
 Az Anti-spam a `/settings` „**Védelem**” lapján található. A képernyője egy menü, amelyben minden spamtípusnak külön bejegyzése van:
 
 - „**Üzenetek**”: a csatornákban történő spam (flood, duplikátumok, linkek, megemlítések, selfbotok…). A képernyőjén egy helyen van a kapcsoló, a szankciók, az előbeállítás, az alapértelmezett időtartam, a nyilvános szankcióüzenet és a szimuláció.
+- „**Szálak és bejegyzések**”: szálak és fórumbejegyzések létrehozása hullámban (lásd [Szál-antispam](#threads)).
+- „**Meghívók**”: meghívók létrehozása hullámban (lásd [Meghívó-antispam](#invites)).
 - „**Érkezések**”: a tömeges érkezéseket az [Auto RaidMode](./raid-mode.md) kezeli, amelyet a gomb megnyit.
 
 A bejegyzések alatt az „**Figyelmen kívül hagyás**” gyűjti össze azokat a csatornákat, szerepköröket és tagokat, amelyeket a menü egyik Anti-spamje sem figyel.
@@ -185,6 +187,48 @@ Alapértelmezés szerint az Anti-spam minden szankcióját egy **nyilvános üze
 Ez a beállítás közös a [ScamLens képszűrővel](./scam-images.md): kikapcsolása a törölt átverésképek bejelentéseit is elrejti.
 :::
 
+## 🧵 Szál-antispam {#threads}
+
+Aki rövid idő alatt túl sok szálat vagy fórumbejegyzést hoz létre, a választott szankciót kapja. A hullám szálai törlődnek, ahogy azok is, amelyeket a tag a következő 5 percben hoz létre.
+
+1. Add ki a [`/settings` parancsot](../setup.md#settings).
+2. Nyisd meg a „**Védelem**” lapot.
+3. Kattints a „**Beállítás**” gombra az „**Anti-spam**” mellett.
+4. Kattints a „**Beállítás**” gombra a „**Szálak és bejegyzések**” mellett.
+5. Kattints a „**Bekapcsolás**” gombra, majd állítsd be a „**Küszöb**” és a „**Szankció**” értékét.
+
+- **Küszöb**: 3, 5, 10 vagy 20 szál és bejegyzés, amelyet ugyanaz a tag hoz létre 60 másodperc alatt. Alapértelmezés: 5.
+- **Szankció**: minden szankció lehetséges, alapértelmezés szerint jail. Időtartammal járó szankciónál válaszd ki az időtartamot, vagy add meg a sajátodat (legalább 1 perc). A „**Csak a szálak törlése**” törli a szálakat anélkül, hogy a tagot szankcionálná.
+
+Az Anti-spam által figyelmen kívül hagyott csatornák, szerepkörök és tagok itt is érvényesek: a szál a csatornáját vagy fórumát követi. Amíg nincs figyelmen kívül hagyott szerepkör vagy tag, a szerver csapatát nem érinti, és a `Szálak kezelése` jogosultság csapattagnak számít. A botokat és a szerver tulajdonosát soha nem érinti.
+
+:::warning Szükséges jogosultság
+A `Szálak kezelése` jogosultság nélkül a RaidProtect nem tudja törölni a hullám szálait, és a privát szálakat nem látja.
+:::
+
+## 🔗 Meghívó-antispam {#invites}
+
+Aki rövid idő alatt túl sok meghívót hoz létre, a választott szankciót kapja. A hullám meghívói törlődnek, ahogy azok is, amelyeket a tag a következő 5 percben hoz létre.
+
+1. Add ki a [`/settings` parancsot](../setup.md#settings).
+2. Nyisd meg a „**Védelem**” lapot.
+3. Kattints a „**Beállítás**” gombra az „**Anti-spam**” mellett.
+4. Kattints a „**Beállítás**” gombra a „**Meghívók**” mellett.
+5. Kattints a „**Bekapcsolás**” gombra, majd állítsd be a „**Küszöb**”, a „**Botok**” és a „**Szankció**” értékét.
+
+Ugyanez a képernyő megnyílik az [`/invites` parancsból](./invites.md) is, az [automatikus korláttal](./invites.md#auto-limit) együtt. A két beállítás független: a korlát a szervert egy meghívószám alatt tartja, az Anti-spam pedig azt szankcionálja, aki egyszerre túl sokat hoz létre.
+
+- **Küszöb**: 3, 5, 10 vagy 20 meghívó, amelyet ugyanaz a tag hoz létre 60 másodperc alatt, vagy egy tetszőleges szám 2 és 50 között. Alapértelmezés: 5.
+- **Botok**: a meghívókat létrehozó botot (meghívókövetés, partnerségek) alapértelmezés szerint figyelmen kívül hagyja. Beszámíthatod úgy, mint a tagokat: ilyenkor a jogosultságai már nem védik, csak a „**Figyelmen kívül hagyás**” és a RaidProtect feletti szerepkör.
+- **Szankció**: minden szankció lehetséges, alapértelmezés szerint jail. Időtartammal járó szankciónál válaszd ki az időtartamot, vagy add meg a sajátodat (legalább 1 perc). A „**Csak a meghívók törlése**” törli a meghívókat anélkül, hogy a tagot szankcionálná.
+
+Az Anti-spam által figyelmen kívül hagyott csatornák, szerepkörök és tagok itt is érvényesek. Amíg nincs figyelmen kívül hagyott szerepkör vagy tag, a szerver csapatát nem érinti. A szerver tulajdonosát soha nem érinti.
+
+:::warning Szükséges jogosultságok
+- A `Csatornák kezelése` jogosultság nélkül a Discord nem jelzi a RaidProtectnek a létrehozott meghívókat: az Anti-spam semmit sem lát.
+- A `Szerver kezelése` jogosultság nélkül a RaidProtect nem tudja törölni a hullám meghívóit.
+:::
+
 ## 🔎 Spam szimulálása {#simulation}
 
 Egy tag spamelt, de nem lett szankcionálva, vagy éppen ellenkezőleg, egy tagot tévesen szankcionáltak? A **szimuláció** megmondja, hogy az Anti-spam működésbe lépne-e egy adott helyzetben, és miért.
@@ -220,6 +264,8 @@ Egy nagyon aktív csatorna lecsillapításához senki szankcionálása nélkül 
 ## 📑 Az Anti-spam naplói {#logs}
 
 Minden szankció a naplócsatornádba kerül, a spam típusával mint indokkal. A figyelmeztetés kivételével minden szankciónál a törölt üzeneteket tartalmazó fájl is csatolva van: letöltheted vagy kibonthatod.
+
+A szálaknál és a meghívóknál a napló megnevezi a tagot, és felsorolja, mi lett törölve. Ha a tag a következő 5 percben továbbiakat hoz létre, egy második napló azokat is felsorolja.
 
 <SeparatedBox>
 <Tabs>

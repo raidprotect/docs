@@ -31,6 +31,8 @@ Anti-spam **nonaktif secara default**. Anti-spam diaktifkan saat [perintah `/set
 Anti-spam ada di tab "**Perlindungan**" pada `/settings`. Layarnya berupa menu, dengan satu entri untuk setiap jenis spam:
 
 - "**Pesan**": spam di kanal (flood, duplikat, tautan, sebutan, selfbot, dll.). Layarnya menyatukan sakelar, sanksi, preset, durasi default, pesan sanksi publik, dan simulasi.
+- "**Utas dan postingan**": pembuatan utas dan postingan forum secara beruntun (lihat [Anti-spam utas](#threads)).
+- "**Undangan**": pembuatan undangan secara beruntun (lihat [Anti-spam undangan](#invites)).
 - "**Kedatangan**": kedatangan massal ditangani oleh [Auto RaidMode](./raid-mode.md), yang dibuka oleh tombolnya.
 
 Di bawah entri-entri itu, "**Abaikan**" menyatukan kanal, peran, dan anggota yang tidak diawasi oleh anti-spam mana pun di menu.
@@ -185,6 +187,48 @@ Secara default, setiap sanksi anti-spam diumumkan lewat **pesan publik** di kana
 Pengaturan ini dipakai bersama dengan [filter gambar ScamLens](./scam-images.md): menonaktifkannya juga menyembunyikan pengumuman gambar penipuan yang dihapus.
 :::
 
+## 🧵 Anti-spam utas {#threads}
+
+Anggota yang membuat terlalu banyak utas atau postingan forum dalam waktu singkat menerima sanksi pilihanmu. Utas dari rentetan itu dihapus, begitu juga utas yang dia buat dalam 5 menit berikutnya.
+
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab "**Perlindungan**".
+3. Klik "**Atur**" di samping "**Anti-spam**".
+4. Klik "**Atur**" di samping "**Utas dan postingan**".
+5. Klik "**Aktifkan**", lalu atur "**Batas**" dan "**Sanksi**".
+
+- **Batas**: 3, 5, 10, atau 20 utas dan postingan yang dibuat satu anggota dalam 60 detik. Default 5.
+- **Sanksi**: semua sanksi tersedia, default jail. Untuk sanksi yang punya durasi, pilih salah satu atau ketik durasimu sendiri (minimal 1 menit). "**Hanya hapus utas**" menghapus utas tanpa menyanksi anggota.
+
+Kanal, peran, dan anggota yang diabaikan anti-spam berlaku di sini: utas mengikuti kanal atau forumnya. Selama belum ada peran atau anggota yang diabaikan, tim server tidak disasar, dan izin **Kelola Utas** dihitung sebagai tim. Bot dan pemilik server tidak pernah disasar.
+
+:::warning Izin yang diperlukan
+Tanpa izin **Kelola Utas**, RaidProtect tidak bisa menghapus utas dari rentetan, dan dia tidak melihat utas privat.
+:::
+
+## 🔗 Anti-spam undangan {#invites}
+
+Anggota yang membuat terlalu banyak undangan dalam waktu singkat menerima sanksi pilihanmu. Undangan dari rentetan itu dihapus, begitu juga undangan yang dia buat dalam 5 menit berikutnya.
+
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab "**Perlindungan**".
+3. Klik "**Atur**" di samping "**Anti-spam**".
+4. Klik "**Atur**" di samping "**Undangan**".
+5. Klik "**Aktifkan**", lalu atur "**Batas**", "**Bot**", dan "**Sanksi**".
+
+Layar yang sama terbuka dari [perintah `/invites`](./invites.md), bersama [batas otomatis](./invites.md#auto-limit) undangan. Kedua pengaturan ini berdiri sendiri: batas menjaga server di bawah sejumlah undangan, anti-spam menyanksi siapa pun yang membuat terlalu banyak sekaligus.
+
+- **Batas**: 3, 5, 10, atau 20 undangan yang dibuat satu anggota dalam 60 detik, atau angka pilihanmu antara 2 dan 50. Default 5.
+- **Bot**: bot yang membuat undangan (pelacak undangan, kemitraan) diabaikan secara default. Kamu bisa menghitungnya seperti anggota: izinnya lalu tidak melindunginya lagi, hanya "**Abaikan**" dan peran di atas RaidProtect yang melindunginya.
+- **Sanksi**: semua sanksi tersedia, default jail. Untuk sanksi yang punya durasi, pilih salah satu atau ketik durasimu sendiri (minimal 1 menit). "**Hanya hapus undangan**" menghapus undangan tanpa menyanksi anggota.
+
+Kanal, peran, dan anggota yang diabaikan anti-spam berlaku di sini. Selama belum ada peran atau anggota yang diabaikan, tim server tidak disasar. Pemilik server tidak pernah disasar.
+
+:::warning Izin yang diperlukan
+- Tanpa izin **Kelola Kanal**, Discord tidak memberi tahu RaidProtect tentang undangan yang dibuat: anti-spam tidak melihat apa pun.
+- Tanpa izin **Kelola Server**, RaidProtect tidak bisa menghapus undangan dari rentetan.
+:::
+
 ## 🔎 Mensimulasikan spam {#simulation}
 
 Seorang anggota melakukan spam tanpa disanksi, atau sebaliknya ada anggota yang disanksi secara keliru? **Simulasi** memberi tahu apakah anti-spam akan aktif dalam situasi tertentu, dan mengapa.
@@ -220,6 +264,8 @@ Untuk menenangkan kanal yang sangat ramai tanpa menyanksi siapa pun, [slowmode p
 ## 📑 Log anti-spam {#logs}
 
 Setiap sanksi dikirim ke kanal log-mu, dengan jenis spam sebagai alasannya. Untuk semua sanksi kecuali peringatan, sebuah file berisi pesan yang dihapus dilampirkan: kamu bisa mengunduhnya atau membukanya.
+
+Untuk utas dan undangan, log menyebutkan anggotanya dan mendaftar apa yang dihapus. Jika anggota itu membuat lagi dalam 5 menit berikutnya, log kedua mendaftarkannya juga.
 
 <SeparatedBox>
 <Tabs>

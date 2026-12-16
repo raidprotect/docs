@@ -76,6 +76,10 @@ Serverul depășește deja limita aleasă? Panoul o indică: la următoarea crea
 Fără permisiunea **Gestionează serverul**, RaidProtect nu poate șterge nicio invitație, iar panoul o semnalează.
 :::
 
+## 🛡️ Anti-spam invitații {#antispam}
+
+Un membru care creează prea multe invitații într-un timp scurt este sancționat, iar invitațiile din rafală sunt șterse. Setarea se deschide din `/invites` sau din anti-spamul din `/settings`: vezi [Anti-spam invitații](./anti-spam.mdx#invites).
+
 ## 🧹 Prune pentru invitații <span className="badge-experiment">Experimental</span> {#prune}
 
 Prune este în testare pe câteva servere. Butonul „**Prune**”, sub panou, șterge dintr-odată invitațiile care îndeplinesc **toate** condițiile alese:

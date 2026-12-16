@@ -31,6 +31,8 @@ El anti-spam está **desactivado por defecto**. Se activa durante el [comando `/
 El anti-spam se encuentra en la pestaña “**Protección**” de `/settings`. Su pantalla es un menú, con una entrada por tipo de spam:
 
 - “**Mensajes**”: el spam en los canales (flood, duplicados, enlaces, menciones, selfbots…). Su pantalla reúne el interruptor, las sanciones, el preajuste, la duración por defecto, el mensaje público de sanción y la simulación.
+- “**Hilos y posts**”: la creación de hilos y publicaciones de foro en ráfaga (ver [Antispam de los hilos](#threads)).
+- “**Invitaciones**”: la creación de invitaciones en ráfaga (ver [Antispam de las invitaciones](#invites)).
 - “**Llegadas**”: las llegadas en masa las gestiona el [Auto RaidMode](./raid-mode.md), que el botón abre.
 
 Debajo de las entradas, “**Ignorar**” reúne los canales, roles y miembros que ningún anti-spam del menú vigila.
@@ -185,6 +187,48 @@ Por defecto, cada sanción del anti-spam se anuncia con un **mensaje público** 
 Este ajuste se comparte con el [filtro de imágenes ScamLens](./scam-images.md): desactivarlo oculta también los anuncios de las imágenes de estafa eliminadas.
 :::
 
+## 🧵 Antispam de los hilos {#threads}
+
+Un miembro que crea demasiados hilos o publicaciones de foro en poco tiempo recibe la sanción que elijas. Los hilos de la ráfaga se eliminan, igual que los que cree en los 5 minutos siguientes.
+
+1. Ejecuta el [comando `/settings`](../setup.md#settings).
+2. Abre la pestaña “**Protección**”.
+3. Haz clic en “**Configurar**” junto a “**Anti-spam**”.
+4. Haz clic en “**Configurar**” junto a “**Hilos y posts**”.
+5. Haz clic en “**Activar**” y luego ajusta el “**Umbral**” y la “**Sanción**”.
+
+- **Umbral**: 3, 5, 10 o 20 hilos y posts creados por un mismo miembro en 60 segundos. 5 por defecto.
+- **Sanción**: todas las sanciones son posibles, jail por defecto. Para una sanción con duración, elige una o introduce la tuya (1 minuto como mínimo). “**Solo eliminar hilos**” elimina los hilos sin sancionar al miembro.
+
+Los canales, roles y miembros ignorados del anti-spam valen aquí: un hilo sigue a su canal o a su foro. Mientras no se ignore ningún rol ni miembro, el equipo del servidor no es objetivo, y el permiso `Gestionar hilos` cuenta como el equipo. Los bots y el propietario del servidor nunca son objetivo.
+
+:::warning Permiso requerido
+Sin el permiso `Gestionar hilos`, RaidProtect no puede eliminar los hilos de la ráfaga, y no ve los hilos privados.
+:::
+
+## 🔗 Antispam de las invitaciones {#invites}
+
+Un miembro que crea demasiadas invitaciones en poco tiempo recibe la sanción que elijas. Las invitaciones de la ráfaga se eliminan, igual que las que cree en los 5 minutos siguientes.
+
+1. Ejecuta el [comando `/settings`](../setup.md#settings).
+2. Abre la pestaña “**Protección**”.
+3. Haz clic en “**Configurar**” junto a “**Anti-spam**”.
+4. Haz clic en “**Configurar**” junto a “**Invitaciones**”.
+5. Haz clic en “**Activar**” y luego ajusta el “**Umbral**”, los “**Bots**” y la “**Sanción**”.
+
+La misma pantalla se abre desde el [comando `/invites`](./invites.md), junto con el [límite automático](./invites.md#auto-limit) de invitaciones. Los dos ajustes son independientes: el límite mantiene el servidor por debajo de un número de invitaciones, el anti-spam sanciona a quien crea demasiadas de golpe.
+
+- **Umbral**: 3, 5, 10 o 20 invitaciones creadas por un mismo miembro en 60 segundos, o un número a tu elección entre 2 y 50. 5 por defecto.
+- **Bots**: un bot que crea invitaciones (seguimiento de invitaciones, alianzas) se ignora por defecto. Puedes contarlo como a los miembros: sus permisos ya no lo protegen, solo “**Ignorar**” y un rol por encima del de RaidProtect lo hacen.
+- **Sanción**: todas las sanciones son posibles, jail por defecto. Para una sanción con duración, elige una o introduce la tuya (1 minuto como mínimo). “**Solo eliminar invitaciones**” elimina las invitaciones sin sancionar al miembro.
+
+Los canales, roles y miembros ignorados del anti-spam valen aquí. Mientras no se ignore ningún rol ni miembro, el equipo del servidor no es objetivo. El propietario del servidor nunca es objetivo.
+
+:::warning Permisos requeridos
+- Sin el permiso `Gestionar canales`, Discord no avisa a RaidProtect de las invitaciones creadas: el anti-spam no ve nada.
+- Sin el permiso `Gestionar servidor`, RaidProtect no puede eliminar las invitaciones de la ráfaga.
+:::
+
 ## 🔎 Simular un spam {#simulation}
 
 ¿Un miembro ha hecho spam sin ser sancionado, o al contrario, un miembro ha sido sancionado por error? La **simulación** te dice si el anti-spam se activaría en una situación concreta, y por qué.
@@ -220,6 +264,8 @@ Para calmar un canal muy activo sin sancionar a nadie, el [slowmode preventivo](
 ## 📑 Logs del anti-spam {#logs}
 
 Cada sanción se envía a tu canal de logs, con el tipo de spam como motivo. Para todas las sanciones salvo la advertencia, se adjunta un archivo con los mensajes eliminados: puedes descargarlo o desplegarlo.
+
+Para los hilos y las invitaciones, el log nombra al miembro y enumera lo que se eliminó. Si el miembro crea más en los 5 minutos siguientes, un segundo log los enumera a su vez.
 
 <SeparatedBox>
 <Tabs>
