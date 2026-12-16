@@ -1,0 +1,554 @@
+---
+title: Yang baru
+---
+
+import SuggestionLink from '@site/src/components/SuggestionLink';
+
+Lihat daftar lengkap perubahan yang telah dilakukan pada RaidProtect.
+
+## 3.10.0 Rosetta Update (16/12/2026) {#3-10-0}
+
+Di hari ke-16 kalender Adven, RaidProtect hadir dalam semua bahasa Discord, bersama anti-spam untuk utas. Rinciannya ada di [artikel kami](/blog/3.10.0-rosetta-update).
+
+- [Bahasa](./language.md): RaidProtect tersedia dalam semua bahasa Discord, yaitu 19 bahasa lagi dan 30 secara total. Yang baru: Bulgaria, Korea, Kroasia, Denmark, Finlandia, Yunani, Hindi, Hungaria, Indonesia, Lituania, Belanda, Norwegia, Polandia, Rumania, Rusia, Swedia, Ceko, Thai, dan Ukraina.
+- Bahasa server dipilih di `/settings` > Umum atau saat `/setup`, lewat dua menu (aksara Latin, aksara lain), setiap bahasa dengan benderanya.
+- Tautan ke situs terbuka dalam bahasa server.
+- Kartu selamat datang menampilkan nama yang ditulis dalam aksara Sirilik dan Yunani.
+- [Anti-spam utas](./features/anti-spam.mdx#threads): anggota yang membuat terlalu banyak utas atau postingan forum dalam waktu singkat menerima sanksi pilihanmu. Utas dari rentetan itu dihapus, begitu juga utas yang dia buat dalam 5 menit berikutnya.
+- Ambang 3, 5, 10, atau 20 utas dalam 60 detik (5 secara default). Semua sanksi tersedia (jail secara default), atau hanya penghapusan utas.
+- Fitur ini diaktifkan di `/settings` > Perlindungan > Anti-spam > Utas dan postingan. Kanal, peran, dan anggota yang diabaikan anti-spam berlaku juga di sini (utas mengikuti kanal atau forumnya), dan izin “**Kelola Utas**” dihitung sebagai staf.
+- [Log anti-spam](./features/anti-spam.mdx#logs) mendaftar apa yang dihapus, dan menjelaskan apa yang tidak bisa dihapus beserta alasannya.
+- Pemilik server tidak pernah menjadi sasaran anti-spam maupun automod, meskipun ada peran atau anggota yang diabaikan.
+- [Log](./features/logs.md): di `/settings` > Moderasi > Log server, beberapa jenis log dari satu keluarga bisa dikirim ke kanal lain sekaligus.
+- File yang dikirim bersama sebuah log, seperti daftar pesan dari penghapusan massal, dilampirkan pada log itu sendiri.
+- Perbaikan agar lebih cepat dan menghindari error.
+
+## 3.8.1 sampai 3.9.0 Kalender Adven Desember 2026, bagian 2 {#3-8-1}
+
+Setelah [Logging Update](#3-8-0) di hari ke-12, kalender Adven berlanjut dengan satu hal baru setiap hari. Hari ke-1 sampai ke-11 ada di [bagian 1](#3-7-0).
+
+- **Hari ke-15 (15/12), 3.9.0, anti-spam undangan**:
+  - [Anti-spam undangan](./features/anti-spam.mdx#invites): anggota yang membuat terlalu banyak undangan dalam waktu singkat menerima sanksi pilihanmu. Undangan dari rentetan itu dihapus, begitu juga undangan yang dia buat dalam 5 menit berikutnya.
+  - Ambang 3, 5, 10, atau 20 undangan dalam 60 detik (5 secara default), atau angka berapa pun dari 2 sampai 50. Semua sanksi tersedia (jail secara default), atau hanya penghapusan undangan.
+  - Bot (pelacakan undangan, kemitraan) diabaikan secara default, dan bisa dihitung seperti anggota.
+  - Fitur ini diaktifkan di `/settings` > Perlindungan > Anti-spam > Undangan, atau dari [`/invites`](./features/invites.md). Kanal, peran, dan anggota yang diabaikan anti-spam berlaku juga di sini.
+  - Lebih banyak perubahan pengaturan dicatat di log RaidProtect, dengan nilai sebelum dan sesudahnya.
+  - Jika RaidProtect tidak punya kanal log dan tidak bisa membuatnya, dia menulis di kanal peringatan keamanan atau pembaruan komunitas server, dan menjelaskan cara memilih kanal.
+  - Perbaikan agar lebih cepat dan menghindari error.
+- **Hari ke-14 (14/12), Peran Tag dan ScamLens**:
+  - [Peran Tag](./features/tag-role.md#tiers): **tingkatan** di semua server. Anggota yang terus memakai tag server menerima peran lain seiring waktu, masing-masing setelah durasi pilihanmu (hingga 1 tahun). 1 tingkatan di versi gratis selain peran tag, dan 4 dengan **Premium**. Tingkatan diatur dari baris “**Tingkatan**” pada `/tagrole`. Tingkatan bisa ditumpuk atau saling menggantikan, sesuai pilihanmu.
+  - <span className="badge-premium">Premium</span> [Pengumuman tingkatan](./features/tag-role.md#tiers): sebuah pesan menyebut anggota saat dia naik tingkatan.
+  - Masa tenggang: saat anggota melepas tag, dia tetap memegang perannya selama 30 detik atau 1 menit, dan hingga 1 jam dengan **Premium**. Jika dia memasang tag lagi tepat waktu, tidak ada yang berubah.
+  - Tombol baru [“**Masa bergabung anggota**”](./features/tag-role.md#seniority): tentukan sudah berapa lama seorang anggota memakai tag. Dia menerima tingkatan yang tercapai dan kehilangan yang tidak lagi tercapai.
+  - Jika RaidProtect tidak bisa lagi mengelola Peran Tag (izin “**Kelola Peran**” dicabut, peran ditempatkan di atas perannya atau dihapus), Peran Tag dinonaktifkan dan lognya menjelaskan alasannya.
+  - [ScamLens](./features/scam-images.md): satu log per insiden penipuan, diperbarui setiap pesan dihapus, lengkap dengan sanksi saat dijatuhkan.
+- **Hari ke-13 (13/12), ScamLens**:
+  - Gambar yang mirip penipuan yang dikenal, tanpa kepastian, dihapus tanpa sanksi, dan log menampilkan gambarnya.
+  - Kartu penipuan yang dikenali lebih dari 15 menit setelah dikirim menyebutkan siapa yang memostingnya, di mana, dari daftar mana, apakah pesan sudah dihapus, dan mengapa tidak ada sanksi otomatis. Tombol “**Beri sanksi**” dan “**Abaikan**” berada di atas sanksi yang akan diterapkan.
+  - [Log](./features/logs.md): log dari kanal yang sama dikelompokkan dalam satu pesan, dan tombol yang sama hanya ditampilkan sekali.
+  - [Anti-spam](./features/anti-spam.mdx): durasi sanksi kustom bisa turun hingga 1 menit, bukan 5.
+  - “**Kirim ke captcha**” menjadi jenis di [`/sanctions search`](./features/sanctions.mdx#search) dan `/sanctions clear`, serta opsi di menu sanksi `/modview` saat captcha aktif.
+  - Peringkat `/sanctions stats` dan `/invites` menampilkan nama pengguna setelah mention.
+  - Kartu sambutan menampilkan nama dalam huruf Hindi, Thai, dan Korea.
+  - Perbaikan:
+    - [Sanksi langsung](./features/scam-images.md#sanction) ScamLens kembali diterapkan begitu gambar penipuan dikenali.
+    - Softban, log kick antiraid, menu di utas dan kanal tersembunyi, serta penghapusan tertunda pada `/clear`.
+
+## 3.8.0 Logging Update (12/12/2026) {#3-8-0}
+
+Setelah beta publik di server Premium, Logging Update hadir untuk semua server. Kanal log yang kamu pakai sekarang tetap menerima lognya selama belum kamu ganti di [pengaturan log](./features/logs.md#config). Detailnya ada di [artikel kami](/blog/3.8.0-logging-update).
+
+- [Log server](./features/logs.md) baru dalam lima keluarga: teknis (server, kanal, dan peran), anggota, pesan, suara, serta emoji dan reaksi. Setiap keluarga punya kanalnya sendiri, dan setiap jenis bisa dimatikan atau [dikirim ke tempat lain](./features/logs.md#config).
+- Setiap log diawali dengan pelakunya ("@modo membuat kanal #umum.") dan menampilkan kondisi sebelum dan sesudah perubahan, termasuk izin.
+- Jenis log baru: webhook, integrasi, bot yang ditambahkan atau dikeluarkan beserta perannya, pesan yang disematkan, anggota tidak aktif yang dikeluarkan, boost, nama panggilan, emoji, stiker, suara soundboard, dan reaksi.
+- Log pesan yang dihapus menyebutkan siapa yang menghapusnya. Pesan yang diedit menampilkan kondisi sebelum dan sesudah, dengan hanya baris yang berubah untuk pesan panjang.
+- Log suara: durasi sesi saat keluar, serta tindakan staf (membisukan, menulikan, memindahkan, memutus koneksi) beserta pelakunya.
+- Tiga [format log](./features/logs.md#format): Default, Embed, dan Ringkas.
+- Jenis log baru: aturan AutoMod Discord, acara terjadwal dan anggota yang tertarik, konferensi dan sesi bicara, avatar anggota, dan peran yang diurutkan ulang.
+- Log yang diambil dari log audit menampilkan alasan yang diberikan oleh pelaku tindakan.
+- Tombol "**Peran**", "**Kanal**", dan "**Emoji**" pada log membuka kartu [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info), dan [`/emojis info`](./features/utilities.mdx#emojis-info).
+- Kotak baru "**Pesan di server**" di [laporan](./features/reports.md): utas laporan memuat pesan-pesan terakhir di kanal, termasuk pesan yang sudah dihapus.
+- Khusus **Premium**: format Ringkas, log suara (termasuk konferensi), log reaksi dan anggota yang tertarik pada sebuah acara, penyalinan lampiran pesan yang dihapus, [24 jam pesan di memori](./features/logs.md#cache) alih-alih 30 menit, dan hingga 15 kanal log alih-alih 3.
+- Log server diatur di [`/settings`](./features/logs.md#config) > **Moderasi** > **Log server**, dengan format di bagian atas layar. Kanal log RaidProtect (Umum, Moderation, Captcha) pindah ke **Utilitas** > **Log RaidProtect**.
+- `/snipe` dan bagian snipe dari `/modview` kini menjangkau sejauh [pesan di memori](./features/logs.md#cache) (30 menit, 24 jam di Premium), bukan satu jam.
+- [ScamLens](./features/scam-images.md) lebih baik dalam membersihkan sisa-sisa spam gambar penipuan.
+- Captcha: jendela "**Tingkat kesulitan**" memungkinkanmu memilih [tantangan yang ditawarkan](./features/captcha.md#difficulty) oleh Activity, "**Puzzle**", "**Hubungkan titik**", atau keduanya.
+- Captcha: jika Activity tidak terbuka, klik "**Verifikasi**" sekali lagi akan mengirim ulang tautan [verifikasi di browser](./features/captcha.md#fallback), tanpa kode yang harus disalin.
+- `/modview` menunjukkan kapan seorang anggota harus mengulang captcha.
+- Klik kanan **Beri Sanksi** pada bot hanya menawarkan ban, softban, kick, dan timeout.
+- Perbaikan:
+  - Alasan kick captcha menyebutkan apakah batas waktu terlampaui atau percobaan habis.
+  - Jail atau mute tidak lagi dicabut terlalu cepat saat sanksi lain dengan jenis yang sama masih berjalan pada anggota tersebut.
+  - Sanksi sementara dari server yang sudah ditinggalkan RaidProtect tidak lagi menggantung.
+  - Klik kanan **Beri Sanksi** pada RaidProtect sendiri kini menampilkan pesan yang jelas.
+
+## 3.7.X Kalender Adven Desember 2026, bagian 1 {#3-7-0}
+
+Sejak 1 Desember, kami merilis satu hal baru setiap hari: inilah kalender Adven RaidProtect. Berikut hari ke-1 sampai ke-11, dari versi 3.7.0 hingga 3.7.12. Hari ke-12 adalah [Logging Update](#3-8-0).
+
+- **Hari ke-11 (11/12), captcha dan sambutan**:
+  - Perintah baru [`/reverify`](./features/captcha.md#reverify), dan klik kanan **Kirim ke captcha** pada seorang anggota: anggota kehilangan perannya, mengulang captcha, dan mendapatkan perannya kembali setelah terverifikasi. Tersedia di semua server.
+  - [Pengingat untuk yang belum terverifikasi](./features/captcha.md#reminder) (**Premium**): pada hari-hari yang kamu pilih, RaidProtect me-mention peran **@Belum terverifikasi** di kanal captcha lalu menghapus pesannya, untuk memberi tahu mereka yang belum menyelesaikannya.
+  - [Batas waktu sebelum kick](./features/captcha.md#timeout) captcha: hingga 1 jam, 24 jam dengan **Premium**. Di atas 15 menit, layar meminta kamu mengaktifkan Penutupan DM.
+  - Pesan selamat datang: [opsi](./features/onboarding.md#welcome-mention) baru "**Hapus sambutan jika anggota cepat pergi**", jika anggota meninggalkan server dalam 30 menit (24 jam dengan **Premium**).
+  - Variabel baru [`{server.human_count}`](./features/onboarding.md#welcome-text), jumlah anggota tanpa bot. Kartu selamat datang tidak lagi menghitung bot dalam nomor anggota. <SuggestionLink id="610" />
+- **Hari ke-10 (10/12), sanksi**:
+  - Perintah baru [`/sanctions stats`](./features/sanctions.mdx#stats): sanksi server dari 7 hari hingga 12 bulan, dengan grafik, pembagian per jenis, moderator paling aktif, dan anggota yang paling sering dikenai sanksi. Gratis hingga 2.000 sanksi per periode, hingga 100.000 dengan **Premium**; 7 hari terakhir selalu bisa diakses.
+  - Opsi baru `reason` pada [`/sanctions search`](./features/sanctions.mdx#search): temukan sanksi lewat sebuah kata dari alasannya.
+  - Tombol "**Ubah jadi jail**" pada ban yang sedang berjalan: ban dicabut, dan anggota [di-jail saat kembali](./features/sanctions.mdx#ban-to-jail). <SuggestionLink id="606" />
+  - [`/sanctions clear`](./features/sanctions.mdx#clear) menerima filter dari `/sanctions search`: jenis, moderator, jenis moderator, dan status. <SuggestionLink id="612" />
+  - [Modlog publik](./features/transparency.md#modlog) tidak lagi memberi notifikasi kepada anggota yang dikenai sanksi maupun moderator.
+  - [Automod](./features/automod.md#files-ignored), filter Ekstensi file: pengecualian per peran dan per anggota. Aturan per kanal ditambah, diubah, dan dihapus dari satu pemilih.
+  - Perbaikan: [daftar gambar kustom](./features/scam-images.md#delete-list) bisa dihapus lagi.
+- **Hari ke-9 (09/12), moderasi**:
+  - Opsi baru `public` pada `/sanctions info`, `/sanctions search`, dan `/modview`, serta tombol "**Jadikan publik**" di bawah balasannya: balasan [ditampilkan di kanal](./features/sanctions.mdx#public) agar seluruh tim bisa melihat pesannya. <SuggestionLink id="551" />
+  - Perintah baru [`/sanctions clear`](./features/sanctions.mdx#clear): kosongkan catatan sanksi seorang anggota, atau seluruh server (hanya pemilik). Sanksi yang masih berjalan (ban, jail, mute…) tetap disimpan. <SuggestionLink id="548" />
+  - [Gembok pada nama panggilan](./features/sanctions.mdx#jail-nickname): anggota yang di-jail memakai 🔒 di depan nama panggilannya, dicabut saat dibebaskan. Aktifkan di layar jail pada `/settings`. <SuggestionLink id="602" />
+  - [Automod](./features/automod.md): filter yang dinonaktifkan (gambar, rujukan ke server lain, ekstensi file) kini memberi tahu hal itu di bagian bawah layarnya, dengan tombol untuk mengaktifkannya.
+  - Perbaikan: anggota yang dikirim kembali ke captcha oleh gelombang raid tidak lagi menerima pesan selamat datang kedua setelah verifikasinya.
+- **Hari ke-8 (08/12)**:
+  - Layar baru ["**Hierarki**"](./setup.md#hierarchy) di tab "**Umum**" pada `/settings`: peran yang tidak bisa diberikan, dicabut, atau dikenai sanksi oleh RaidProtect, beserta alasannya.
+  - [Anti-spam](./features/anti-spam.mdx#config) menjadi sebuah menu, dengan satu entri per jenis spam. Pesan menjadi yang pertama; durasi default dan pesan sanksi publik pindah ke layarnya. Di bawah "**Abaikan**", layar menunjukkan apakah staf dikecualikan lewat izinnya.
+  - Opsi baru `delete-invites` pada `/ban`, `/tempban`, `/softban`, `/kick`, `/jail`, dan `/tempjail`, serta kotak baru di jendela Beri Sanksi pada klik kanan: RaidProtect [menghapus undangan yang dibuat oleh anggota](./features/sanctions.mdx#delete-invites) setelah sanksi diterapkan. Log sanksi mencantumkan jumlah undangan yang dihapus.
+  - <span className="badge-premium">Premium</span> Atau otomatis setelah sanksi pilihanmu, termasuk ban dan kick yang dilakukan dari Discord. Baris "**Pembersihan anggota yang dikenai sanksi**" pada sanksi menggabungkan pengaturan ini dan pesan yang dihapus saat ban.
+  - URL kustom muncul di antara [undangan yang paling banyak dipakai](./features/invites.md#stats) begitu sudah digunakan.
+  - <span className="badge-premium">Premium</span> [Batas undangan otomatis](./features/invites.md#auto-limit) di `/invites` (999, 990, atau 950): jika terlampaui, undangan yang paling lama dan paling jarang dipakai dihapus. Fitur ini tidak lagi dalam uji coba.
+- **Hari ke-7 (07/12), undangan**:
+  - Perintah baru [`/invites`](./features/invites.md): undangan server dibandingkan dengan batas 1.000 dari Discord, dengan bagian yang kedaluwarsa atau sudah dipakai, 3 undangan yang paling banyak dipakai dan 3 pembuat utama, diurutkan berdasarkan orang yang diundang atau undangan yang dibuat.
+  - [Grafik](./features/invites.md#chart) undangan yang dibuat dalam 15 hari terakhir, termasuk undangan yang sudah dihapus.
+  - [Buat undangan tingkat lanjut](./features/invites.md#create): masa berlaku dan jumlah penggunaan yang ditawarkan atau disesuaikan, keanggotaan sementara, peran yang diberikan saat bergabung, dan undangan yang khusus untuk daftar pengguna (ID atau file).
+  - Undangan tidak pernah memberikan peran dengan izin sensitif (administrator, pengelolaan, moderasi…).
+  - [ScamLens](./features/scam-images.md#working) juga menganalisis gambar yang ditambahkan ke pesan saat diedit.
+  - Perbaikan: [anti-spam](./features/anti-spam.mdx) menghitung paling banyak 2 tautan per pesan, dan satu pesan dengan beberapa tautan tidak lagi memicu ambang tautan sendirian.
+- **Hari ke-6 (06/12), kartu informasi**:
+  - Perintah baru [`/roleinfo`](./features/utilities.mdx#roleinfo): semua tentang sebuah peran, termasuk izin berbahaya yang diterimanya lewat override kanal. Moderator juga melihat pengaturan RaidProtect yang memakainya, serta peringatan jika peran itu berada di atas RaidProtect atau bisa di-mention oleh semua orang.
+  - Perintah baru [`/channel info`](./features/utilities.mdx#channel-info): siapa yang melihat sebuah kanal, override setiap peran (izin berbahaya dicetak tebal), peringatan jika @everyone memiliki izin berbahaya di sana, dan modul RaidProtect yang memakainya.
+  - Perintah baru [`/emojis info`](./features/utilities.mdx#emojis-info): sebuah emoji dari server ini, dari server lain, atau bawaan, dengan siapa yang menambahkannya, peran yang boleh memakainya, dan slot server yang tersisa.
+  - Perintah baru [`/emojis roles`](./features/utilities.mdx#emojis-roles): pilih peran yang boleh memakai sebuah emoji, atau semua peran kecuali beberapa.
+- **Hari ke-5 (05/12), captcha**:
+  - [Captcha di dalam Discord](./features/captcha.md#keypad) yang baru, tanpa Activity: anggota mengetik kode dari sebuah gambar pada keypad yang diacak.
+  - Tantangan baru di [Activity](./features/captcha.md#activity): menghubungkan titik secara berurutan, tanpa mengangkat jari.
+  - Captcha lebih tahan terhadap serangan, dan log keberhasilan menunjukkan tantangan yang dilalui serta waktu yang dipakai.
+  - Pesan captcha diposting ulang secara otomatis jika dihapus.
+  - Perbaikan: @everyone tidak lagi diberikan sebagai [peran otomatis](./features/onboarding.md#autorole), baik saat bergabung maupun untuk bot (Discord menolaknya dengan error setiap kali ada yang bergabung).
+- **Hari ke-4 (04/12), perombakan pesan selamat datang**:
+  - Jendela [Tampilan](./features/onboarding.md#welcome-look) baru: pesan dalam embed atau dalam tata letak baru Discord, dan latar kartu selamat datang (gradasi RaidProtect, polos terang atau gelap, atau warna pilihanmu dengan **Premium**).
+  - [Beberapa teks selamat datang](./features/onboarding.md#welcome-text), dipilih secara acak setiap ada yang bergabung: 2, atau 4 dengan **Premium**.
+  - Variabel baru `{user.created}`: tanggal pembuatan akun anggota yang bergabung.
+  - [Tombol panduan server](./features/onboarding.md#welcome-buttons): aksi dari Server Guide-mu menjadi tombol sekali klik.
+  - Teks bersifat opsional: kartu bisa dikirim sendirian.
+  - Mention anggota diatur di jendela [Opsi](./features/onboarding.md#welcome-mention) yang baru.
+- **Hari ke-3 (03/12)**:
+  - [Automod](./features/automod.md), filter Server lain: [daftar server](./features/automod.md#servers-lists) punya layarnya sendiri, dengan tambahan 25 slot per daftar dengan **Premium** (50, bukan 25).
+  - [Sakelar daftar](./features/automod.md#servers-switches) baru: mengizinkan semua **server terverifikasi** oleh Discord dan **server dengan lebih dari 10.000 anggota**, menolak **server 18+** dan **server dengan kurang dari 1.000 anggota**. Kedua ambang jumlah anggota ini bisa disesuaikan dengan **Premium**.
+  - [ScamLens](./features/scam-images.md): setiap daftar dalam katalog gambar punya [sanksinya sendiri](./features/scam-images.md#list-sanction) (**Premium**).
+  - AutoMod Discord: alasan [sanksi](./features/sanctions.mdx#working) menyebutkan aturan yang terpicu dan mengutip bagian yang diblokir. Pesan yang sudah diblokir oleh Discord tidak lagi dihapus untuk kedua kalinya, dan filter kami hanya memberi sanksi jika sanksinya lebih berat.
+  - Pintasan di `/settings`: "**Buatkan satu untuk saya**" hadir di lebih banyak pemilih kanal dan peran, dan peran yang ditolak karena izin sensitifnya bisa diperbaiki dengan satu klik lewat "**Cabut izin ini**".
+  - Tombol "**Uji captcha**" di bagian atas layar Captcha membuka [Activity dalam mode uji](./features/captcha.md#test-mode).
+- **Hari ke-2 (02/12), pembaruan captcha**:
+  - Captcha klasik berakhir: seluruh verifikasi lewat [puzzle di Activity](./features/captcha.md#activity), captcha interaktif. Server yang masih memakai captcha lama beralih otomatis, dengan pengaturan tetap terjaga, dan menerima pesan penjelasan di lognya. Detailnya ada di [artikel kami](/id/blog/3.7.0-interactive-captcha).
+  - [Jika Activity tidak terbuka](./features/captcha.md#fallback), anggota bisa memverifikasi diri di browser, lewat halaman yang melewati proxy Discord.
+  - Pengaturan baru [persetujuan Activity](./features/captcha.md#consent): nonaktif, diminta dari anggota EEA, atau dari semua orang.
+  - [Peringatan di layar Captcha](./features/captcha.md#alerts) tentang izin peran **@Belum terverifikasi** dan kanal yang dilihatnya bisa ditandai sebagai OK.
+  - Kick yang dijadwalkan oleh [batas waktu sebelum kick](./features/captcha.md#timeout) tidak lagi hilang saat bot dimulai ulang.
+  - [Anti-spam](./features/anti-spam.mdx) lebih toleran terhadap GIF yang dikirim dari Discord.
+  - Sebagian besar perintah lama beralih dari embed ke komponen V2 Discord.
+- **Hari ke-1 (01/12)**:
+  - [Automod](./features/automod.md), filter Server lain: layar baru [Pengecualian](./features/automod.md#servers-ignored). Selain kanal, filter dapat mengabaikan peran dan anggota, di semua server.
+  - Layar pengaturan [sanksi](./features/sanctions.mdx#config) lebih ringkas: opsinya dikelompokkan dalam "**Opsi sinkronisasi**" dan "**Pengaturan visibilitas**".
+  - Perbaikan:
+    - [Anti-spam](./features/anti-spam.mdx): beberapa bagian dari satu halaman yang sama hanya dihitung sekali sebagai tautan, dan kanal yang diabaikan juga diabaikan oleh deteksi spam lintas kanal.
+    - File `.txt` yang dilampirkan pada log mempertahankan aksen dan emojinya.
+    - [HoneyPot](./features/honeypot.md) dan [ScamLens](./features/scam-images.md) tidak lagi memberi sanksi dua kali untuk pesan yang sama.
+    - [Pesan selamat datang](./features/onboarding.md#welcome-buttons) tidak lagi rusak saat salah satu emojinya telah dihapus.
+    - Pesan error `/joinlock` lebih jelas.
+
+## Identity Update <span className="badge-experiment">Eksperimen</span> {#identity-update}
+
+:::info Eksperimen
+Identity Update sedang dalam tahap eksperimen dan sudah tersedia di beta. Isinya masih bisa berubah.
+:::
+
+- Perintah baru [`/alt`](./features/alt-accounts.md#alt) dan [akun ganda](./features/alt-accounts.md): hubungkan akun-akun milik satu orang, pilih akun utamanya, dan sanksinya (ban, kick, mute, jail, timeout, softban) meluas ke akun-akun yang terhubung. Mencabut sanksi salah satunya akan mencabutnya untuk semua. <SuggestionLink id="404" /> <SuggestionLink id="263" />
+- [Sanksi akun terkait](./features/alt-accounts.md#modes) dapat diatur per jenis, dengan mode **Jebakan** dan [sanksi penghindaran](./features/alt-accounts.md#evasion) untuk akun terkait yang bergabung atau menulis selama sanksi berlangsung.
+- Akun terkait yang tidak ada di server dikenai sanksi saat bergabung.
+- Sanksi yang diperluas ke kelompok menjadi [sanksi kelompok](./features/alt-accounts.md#group-sanction) di `/sanctions` dan `/modview`: dibatalkan, dihapus, atau diubah sekaligus untuk semua akun.
+- Log sanksi menyebutkan akun terkait, dengan tombol "**Akun terkait**" menuju panel `/alt` dalam format embed.
+- Pengaturan baru [Satu akun per orang](./features/alt-accounts.md#single-account): akun sekunder dikarantina.
+- [Captcha](./features/captcha.md#activity-alts) mendeteksi akun ganda: ia sendiri menghubungkan akun yang dipastikan milik orang yang sama, dan mengusulkan tautan yang kemungkinan benar kepada timmu.
+- [Sanksi akun terkait](./features/alt-accounts.md#modes) khusus untuk **Premium**. Tanpa Premium, `/alt` menghubungkan dan melihat akun tanpa batas, dan Satu akun per orang tetap tersedia.
+
+## 3.6.0 Shield Update (28/10/2026) {#3-6-0}
+
+- **[DISCON](./features/discon.md)** baru: tingkat bahaya server dalam lima tahap, bisa diatur dengan satu klik lewat perintah `/discon` atau dari [panel untuk tim](./features/discon.md#panel). Setiap tingkat memperketat server secara otomatis (verifikasi, captcha, penutupan DM, mode raid, penguncian), dan sebuah [kanal suara](./features/discon.md#voice) menampilkan tingkat yang sedang berlaku.
+- [Anti-spam](./features/anti-spam.mdx) V3, sudah aktif untuk semua sejak 3.5.0:
+  - Mesin deteksi baru: duplikat yang mirip, tautan berulang, emoji dan teks acak, flood, serta spam yang tersebar di beberapa kanal.
+  - [Preset](./features/anti-spam.mdx#presets) dan sanksi per keluarga, dengan [mode lanjutan](./features/anti-spam.mdx#advanced) untuk mengatur setiap pemicu dan [durasinya](./features/anti-spam.mdx#duration).
+  - [Opsi](./features/anti-spam.mdx#ignore) baru untuk memantau kanal yang namanya mengandung "spam", yang sebelumnya selalu diabaikan. <SuggestionLink id="600" />
+- [Slowmode preventif](./features/slowmode.md) baru (**Premium**): mode lambat pada kanal pilihanmu menyesuaikan diri sendiri agar laju pesan sesuai batas yang kamu tetapkan.
+- [Automod](./features/automod.md):
+  - Filter [Server lain](./features/automod.md#servers) baru: undangan, pesan terusan, tautan kanal atau acara, dan tag server lain, dalam daftar hitam atau daftar putih. Filter ini dapat [mengabaikan kanal dan kategori](./features/automod.md#servers-ignored), misalnya kanal kemitraanmu.
+  - Filter [Ekstensi file](./features/automod.md#files) baru: blokir kelompok ekstensi atau izinkan hanya yang tertentu, di seluruh server atau per kanal, bahkan saat sebuah file disamarkan dengan ekstensi lain. Aturan per kanal lebih banyak di server **Premium**. <SuggestionLink id="505" />
+  - [Katalog gambar kustom](./features/scam-images.md#catalog) dari [ScamLens](./features/scam-images.md) (**Premium**) untuk memblokir gambar penipuanmu sendiri.
+- [Asisten pemasangan](./setup.md#wizard) baru: alur terpandu per bagian, perlindungan yang disarankan sesuai servermu, dan pratinjau audit di akhir.
+- **Antibot** baru di [Kedatangan bot](./features/onboarding.md#bots): peran yang diberikan otomatis kepada bot yang bergabung ke server, dan kick bot yang tidak diizinkan, dengan [`/bypass bot`](./features/onboarding.md#bypass-bot) untuk membiarkan satu bot masuk. <SuggestionLink id="244" />
+- Sanksi **Karantina** baru, disinkronkan dengan [karantina Discord](./features/sanctions.mdx#discord-quarantine).
+- [Pemicu Cerdas](./features/captcha.md#trigger) baru untuk captcha: selain saat raid, captcha memverifikasi anggota baru yang akunnya tampak mencurigakan.
+- [Activity captcha](./features/captcha.md#activity): di server **Premium**, ikon server menggantikan logo RaidProtect.
+- [Menguji captcha](./features/captcha.md#test-mode) tidak lagi meminta kamu mengaktifkan mode uji: timmu (pemilik, **Administrator**, atau **Kelola Server**) selalu bisa mengklik "**Verifikasi**" untuk mencobanya, tanpa tindakan apa pun yang diterapkan.
+- [Beranda RaidProtect](./features/utilities.mdx#activity-home) baru di dalam Activity: tombol "**Launch**" membuka demo perlindungan kami dan minigame beserta papan peringkatnya, di servermu maupun di DM dengan bot.
+- [Pesan selamat datang](./features/onboarding.md#welcome-buttons): setiap tombol bisa punya emojinya sendiri.
+- [HoneyPot](./features/honeypot.md): [jeda sebelum sanksi](./features/honeypot.md#grace) baru, yang memberi anggota beritikad baik waktu untuk mengatakan bahwa ia salah.
+- [HoneyPot](./features/honeypot.md#sanction): ban dan jail bisa bersifat permanen.
+- Setiap pesan yang diblokir oleh AutoMod Discord membuat [peringatan](./features/sanctions.mdx#working) senyap atas nama "Discord Automod". Peringatan ini tidak diberikan saat anggota menerima sanksi yang lebih berat pada saat yang sama, dan dimatikan dengan pengaturan "**Warn untuk pesan yang diblokir AutoMod**" (`/settings`, tab "**Moderasi**", "**Sanksi**").
+- [`/lock` dan `/unlock`](./features/channel-lock.md#lock) mengunci dan membuka kunci satu kategori utuh, dan kanal-kanalnya tetap tersinkron. <SuggestionLink id="595" />
+- [`/lock`, `/unlock`](./features/channel-lock.md#lock) dan [`/slowmode`](./features/moderation.mdx#slowmode): opsi baru `silent` untuk bertindak tanpa pengumuman di kanal.
+- Pengaturan baru [penghapusan pesan saat ban](./features/sanctions.mdx#ban-delete): riwayat yang dihapus secara default dengan `/ban`, `?ban`, dan `/tempban`. <SuggestionLink id="592" />
+- [`/unjail`](./features/moderation.mdx#unjail) menolak mencabut karantina (usia minimum akun, Discord) dan menjelaskan cara melakukannya. Berakhirnya jail membiarkan peran anggota yang dikarantina tetap terpasang.
+- Perbaikan:
+  - `/unlock` mengembalikan persis izin seperti sebelum penguncian, dan RaidProtect tidak lagi kehilangan aksesnya sendiri.
+  - `/auth` memberi tahu bahwa sebuah peran dinonaktifkan alih-alih membuka sesi palsu.
+  - Anggota yang dikirim ke [jail](./features/moderation.mdx#jail) diputus dari kanal suara.
+  - Peran belum terverifikasi milik [captcha](./features/captcha.md) tidak lagi bisa dipilih sebagai peran otomatis.
+  - [Usia minimum akun](./features/onboarding.md#minage-action): jail menjadi karantina, yang dicabut otomatis saat akun mencapai usia yang disyaratkan. Karantina yang sedang berjalan menyesuaikan saat kamu mengubah usia minimum: dicabut jika diturunkan atau dinonaktifkan, diperpanjang jika dinaikkan.
+  - [Authentication Manager](./features/authentication-manager.mdx#manage-methods): kamu bisa mengganti nama sebuah passkey.
+  - [Peran izin terpisah](./features/authentication-manager.mdx#strategies) dari Authentication Manager: izin kanal dari peran asal dipindahkan ke peran 🔑.
+  - [`/auth`](./features/authentication-manager.mdx#auth) memberikan beberapa peran terlindungi sekaligus, dalam satu perintah. <SuggestionLink id="601" />
+  - [`/auth`](./features/authentication-manager.mdx#logs-tab): sesi dicatat di kanal log Authentication Manager.
+  - [`/snipe`](./features/moderation.mdx#snipe) memberi tahu saat cache pesan dinonaktifkan dan menawarkan untuk mengaktifkannya. Menggunakannya langsung mengaktifkan cache pesan.
+  - Penambahan beberapa log.
+  - Anggota yang jatuh lagi ke [HoneyPot](./features/honeypot.md) setelah dibebaskan dikenai sanksi kembali.
+  - Tombol pembuatan kanal [DISCON](./features/discon.md) tidak lagi tetap abu-abu saat kanal-kanal itu dihapus secara manual.
+  - [Usia minimum akun](./features/onboarding.md#minage-action): log kedatangan captcha menyebutkan bahwa seorang anggota ditahan, dan `/bypass minage` menyebutkan tindakan yang benar-benar diterapkan.
+  - RaidProtect memeriksa bahwa ia memiliki hak atas sebuah peran dan atas izin sebuah kanal sebelum menerapkan jail atau mute.
+  - [Anti-spam](./features/anti-spam.mdx) juga menghitung pesan yang sudah dihapus oleh filter [Server lain](./features/automod.md#servers): anggota yang menempelkan undangan yang sama berulang kali dikenai sanksi.
+  - Berbagai perbaikan dan perbaikan terjemahan.
+
+## 3.5.0 Onboarding Update (19/10/2026) {#3-5-0}
+
+- Perombakan **[`/settings`](./setup.md#settings)**: dasbor lima tab (Umum, Kedatangan, Perlindungan, Moderasi, Utilitas), dengan antarmuka baru Discord (Components V2) dan jendela isian untuk pengaturan yang membutuhkan teks. Lencana **Baru** menandai pengaturan baru. Pengaturan [Premium](/id/premium) tetap terlihat: Premium hanya diperlukan untuk mengubahnya. <SuggestionLink id="583" />
+- Kedatangan:
+  - [Pesan selamat datang](./features/onboarding.md#welcome-message) baru, dengan kartu selamat datang atas nama anggota, variabel, dan tombol. Pesan ini tidak dikirim selama mode raid atau Join lock aktif, agar tidak menyambut akun-akun sebuah raid. <SuggestionLink id="110" />
+  - [Peran otomatis](./features/onboarding.md#autorole) kini punya pengaturannya sendiri, terpisah dari captcha, dan menerima beberapa peran. Peran ini diberikan setelah verifikasi berhasil. <SuggestionLink id="586" /> <SuggestionLink id="166" />
+  - [Usia minimum akun](./features/onboarding.md#minage) menawarkan [beberapa tindakan](./features/onboarding.md#minage-action): mengeluarkan akun yang terlalu baru, menempatkannya di jail hingga mencapai usia yang disyaratkan, atau menahannya pada captcha yang baru bisa ia selesaikan setelah usia tercapai. <SuggestionLink id="555" />
+  - Kamu memilih reaksi [Auto RaidMode](./features/raid-mode.md#action) saat raid: memblokir undangan, mengeluarkan anggota baru (**Premium**), mengirim mereka ke captcha, atau membuat mereka menunggu di captcha sampai raid berakhir. Hanya pemblokiran undangan yang masih mengharuskan fitur Komunitas Discord aktif di server.
+  - [Captcha](./features/captcha.md) mendapat [mode tampilan](./features/captcha.md#display-mode) Panel dan [pemicu](./features/captcha.md#trigger) Otomatis atau Selalu. Konfigurasinya menandai kanal dan peran yang memungkinkan verifikasi dilewati, dengan tombol untuk memperbaikinya.
+  - Dalam mode Panel, captcha [terbuka tanpa meninggalkan Discord](./features/captcha.md#activity): puzzle yang lebih sulit bagi robot, dengan warna servermu. Jika hasilnya meragukan, timmu menerima laporan dan memutuskan apakah anggota diizinkan masuk atau tidak.
+  - [Mode uji](./features/captcha.md#test-mode) baru: timmu bisa menjalani captcha untuk mencobanya, tanpa tindakan apa pun yang diterapkan.
+- Perlindungan:
+  - [Authentification Manager](./features/authentication-manager.mdx) kini diatur di `/settings`, dan halaman autentikasinya sudah diterjemahkan.
+  - [Penutupan DM](./features/dm-lock.mdx) diatur di sebuah jendela isian.
+- Moderasi:
+  - Perintah baru [`/onduty`](./features/moderation.mdx#onduty) dan peran bertugas untuk menandai moderator yang tersedia.
+  - Panel baru [`/display staff`](./features/display.mdx#staff), untuk dipublikasikan di kanal staf: pengambilan peran, masuk bertugas, pengingat perintah yang berguna.
+  - `/discord-sanctions` menampilkan statistik global saat tidak ada pengguna yang ditentukan.
+- Utilitas:
+  - Perintah baru [`/inviteinfo`](./features/utilities.mdx#inviteinfo). `/userinfo` dan `/inviteinfo` juga bisa dipasang di akunmu, untuk dipakai di mana saja.
+  - Perintah baru [`/privacy`](./features/utilities.mdx#privacy), dan pengaturan baru **Cache pesan**, yang diperlukan agar [`/snipe`](./guides/malfunctions.md#snipe) bisa menemukan pesan yang dihapus.
+  - [`/feedback`](./features/utilities.mdx#feedback) menawarkan diagnosis saat kamu melaporkan masalah anti-spam.
+- Umum:
+  - RaidProtect kini berbicara dalam [11 bahasa](./language.md) dengan hadirnya bahasa Italia, Turki, Vietnam, Jepang, serta Mandarin Sederhana dan Tradisional. Secara default, bot [mengikuti bahasa server](./language.md#follow). <SuggestionLink id="575" /> <SuggestionLink id="585" />
+  - [Zona waktu](./setup.md#timezone) server yang baru, dipakai oleh rekap transparansi.
+  - [Perintah lewat pesan](./guides/prefix.md) dan [izinnya](./guides/prefix.md#permissions) diatur di dua layar terpisah. Izin perintah yang diatur di Discord (Integrasi) juga berlaku untuk sanksi dari menu "Beri Sanksi" (klik kanan pada anggota).
+  - [Kustomisasi bot](./setup.md#customize) (**Premium**) kini diatur di `/settings`.
+- Berbagai perbaikan dan perbaikan terjemahan.
+
+## 3.4.0 Antispam Update (18/07/2026) {#3-4-0}
+
+- [Anti-spam](./features/anti-spam.mdx) V2:
+  - **Spam multi-kanal**: sanksi khusus saat spam menyebar di beberapa kanal (Jail secara default, minimal Timeout).
+  - [Pemicu](./features/anti-spam.mdx#triggers) baru **spam lampiran** (nonaktif secara default).
+  - [Simulasi](./features/anti-spam.mdx#simulation) untuk memahami mengapa sebuah spam dikenai sanksi atau tidak.
+  - Pesan spam kini **dihapus apa pun sanksinya** (ban, jail, mute, kick, atau timeout).
+  - **Sanksi anti-scam bisa diatur** dari [menu sanksi anti-spam](./features/anti-spam.mdx#triggers) dan secara default mengikuti [sanksi HoneyPot](./features/honeypot.md#sanction); insiden anti-scam dikenai sanksi dan dicatat di log seketika. <SuggestionLink id="573" />
+  - Setiap pemicu bisa dinonaktifkan satu per satu dengan opsi baru **Nonaktifkan**, dan tingkat sensitivitas diganti dengan satu sakelar sederhana.
+  - Sanksi **Mute** dan **Jail** beralih ke timeout dengan batas atas saat peran yang sesuai belum diatur.
+  - Selfbot yang mengirim rich embed terdeteksi, dan penipuan yang diblokir ScamLens dihitung dalam penghitung akun yang ditandai di [HoneyPot](./features/honeypot.md).
+- Perombakan menyeluruh sistem **[Laporan](./features/reports.md)**: <SuggestionLink id="503" />
+  - Laporan kini dikelompokkan menjadi **insiden**: beberapa laporan yang menyasar anggota yang sama dilipat menjadi satu insiden, dengan [mode pengelompokan yang bisa diatur](./features/reports.md#group).
+  - Perintah laporan kini membuka **modal alasan**, dengan daftar "apa yang kamu laporkan" pada laporan profil (termasuk aktivitas suara dan DM).
+  - Setiap insiden kini membuka sebuah **utas** di bawah laporan: kartu profil anggota yang dilaporkan, header alasan per pesan, nama moderator yang menyelesaikan, dan catatan penolakan.
+  - [Notifikasi untuk pelapor](./features/reports.md#notify) baru: pelapor bisa diberi tahu lewat DM saat laporannya ditangani, dengan tingkat detail yang bisa diatur (hingga putusan diterima/ditolak). <SuggestionLink id="550" />
+  - [Peran tepercaya](./features/reports.md#trusted-role) baru (**Premium**): anggota tepercaya bisa menerapkan **timeout pencegahan 24 jam** saat melapor, dan laporan mendesak mereka me-mention ulang peran moderasi.
+  - [Perlindungan dari pelapor buruk](./features/reports.md#bad-reporters) baru: pelapor palsu yang berulang bisa dikenali, diblokir, atau dikenai sanksi otomatis (ambang, jendela, dan mode bisa diatur).
+  - Insiden yang terbuka ditutup otomatis saat anggota dikenai sanksi.
+  - Sanksi pencegahan ditulis ulang saat laporan diterima, dan dibatalkan saat laporan ditolak.
+- Sistem **[Transparansi](./features/transparency.md)** baru:
+  - [Rekap berkala](./features/transparency.md#recaps) aktivitas moderasi server, dipublikasikan otomatis menurut jadwal yang bisa diatur.
+  - [Modlog publik](./features/transparency.md#modlog) baru: sanksi bisa dipublikasikan di kanal publik, disaring menurut jenis dan sumber, dengan pembuatan kanal #public-modlog hanya-baca dalam satu klik.
+  - [Perintah `/transparency`](./features/transparency.md#command) baru untuk menampilkan rekap periode terakhir sesuai permintaan.
+- [Perintah `/audit`](./features/audit.md) baru: **audit keamanan** server yang lengkap dengan skor keseluruhan, [pemeriksaan terperinci](./features/audit.md#checks) (tingkat verifikasi, izin, kanal), dan [perbaikan sekali klik](./features/audit.md#fix). Peran admin bisa dimasukkan ke Authentication Manager langsung dari audit.
+- [Mode kick](./features/raid-mode.md#kick-mode) baru (**Premium**) untuk mode raid dan Join lock: anggota baru di-kick dengan DM penjelasan dan tombol undangan untuk kembali, alih-alih jeda undangan bawaan Discord. [Perintah `/bypass raid`](./features/raid-mode.md#bypass-raid) yang baru membiarkan pengguna tertentu masuk selama mode ini aktif. <SuggestionLink id="144" />
+- [Perintah lewat pesan](./guides/prefix.md#permissions) kini bisa mengikuti **izin perintah Discord** (tab Integrasi) lewat opsi baru di `/settings`. <SuggestionLink id="369" />
+- RaidProtect kini membalas di bawah **peringatan keamanan Discord** saat peringatan itu disebabkan oleh [Penutupan DM](./features/dm-lock.mdx), dengan mengutip peringatannya dan menjelaskan di mana pengaturannya bisa disesuaikan.
+- Log kick [usia akun minimum](./features/raid-mode.md#minage) kini menampilkan ambang yang disyaratkan dalam bentuk timestamp.
+- Pengaturan dan pemasangan:
+  - Menu utama `/settings` ditata ulang menjadi baris-baris logis.
+  - Pesan pemasangan kini langsung menautkan perintah-perintahnya dan menawarkan tombol untuk mengganti kanal log.
+  - Tombol **nonaktifkan captcha** ditawarkan saat kanal captcha telah dihapus.
+- Migrasi internal lapisan Discord ke pustaka bersama (`@fca.gg/discord`) untuk mempercepat pembaruan berikutnya.
+- Perbaikan:
+  - Pesan error yang lebih jelas dan membedakan **timeout** dari **mute**, serta target administrator dari pemblokiran hierarki peran.
+  - Perbaikan konversi otomatis timeout dari AutoMod Discord.
+  - Perbaikan `/serverinfo`: akses ke URL kustom, aturan, dan statistik.
+  - Perbaikan alias `/discord-sanctions` dan penggunaan prefiks pada perintah lewat pesan.
+  - Perbaikan Jail yang diterapkan pada administrator dengan mode penggantian peran.
+  - Penguatan validasi URL webhook.
+  - Berbagai perbaikan: log sanksi, captcha, pesan Penutupan DM, catatan moderasi, deteksi Premium.
+  - Berbagai perbaikan terjemahan.
+
+## 3.3.3 (30/04/2026) {#3-3-3}
+
+- [Perintah `/modview`](./features/moderation.mdx#modview) baru untuk membuka tampilan moderasi terpusat dari seorang anggota (sanksi, catatan, snipe). <SuggestionLink id="544" />
+- [Perintah `/note`](./features/moderation.mdx#note) baru untuk menambah atau mengubah catatan moderasi seorang anggota. <SuggestionLink id="545" />
+- [Perintah `/nick`](./features/moderation.mdx#nick) baru untuk mengubah atau mengatur ulang nama panggilan seorang anggota di server.
+- Kustomisasi **avatar**, **banner**, dan **gaya penulisan nama panggilan** RaidProtect (**Premium**).
+- Modul **[HoneyPot](./features/honeypot.md)** baru: kanal jebakan yang secara otomatis memberi sanksi kepada akun yang diretas dan robot spam, serta memasok katalog ScamLens. <SuggestionLink id="560" />
+- Parsing baru untuk perintah lewat pesan.
+- Autocomplete pada parameter `duration` di slash command.
+- Sanksi:
+  - [Perintah `/softban`](./features/moderation.mdx#softban) baru untuk mem-ban lalu meng-unban seorang anggota agar pesannya terhapus.
+  - [Opsi `silent`](./features/moderation.mdx) baru pada semua perintah sanksi agar target tidak diberi tahu lewat DM. <SuggestionLink id="545" />
+  - [Parameter `delete-messages`](./features/moderation.mdx#ban) baru pada perintah `/ban` dan `/tempban` untuk menghapus riwayat pesan.
+  - Mode baru [Ganti dengan peran jail](./features/sanctions.mdx#jail-roles): sanksi Jail mencabut semua peran anggota selama masa jail dan memulihkannya saat ia dibebaskan <SuggestionLink id="552" />
+  - Kemungkinan untuk [menonaktifkan sanksi sepenuhnya](./features/sanctions.mdx#disable) di server.
+  - Kemungkinan untuk menambahkan [alasan pada `/sanctions delete`](./features/sanctions.mdx#delete).
+  - Tampilan **durasi akhir** di samping timestamp pada log sanksi yang berdurasi.
+  - Pelacakan tanda terima DM notifikasi sanksi yang lebih baik: diterima, DM tertutup, kedaluwarsa, senyap.
+  - Tombol berisi **undangan ke server** di DM notifikasi setelah kick, softban, atau ban sementara. <SuggestionLink id="570" />
+- [Perintah `/serverinfo`](./features/utilities.mdx#serverinfo) baru untuk melihat informasi server. <SuggestionLink id="264" />
+- [Perintah `/snipe`](./features/moderation.mdx#snipe) baru untuk mengambil pesan terakhir yang dihapus dari sebuah kanal atau pengguna dalam satu jam terakhir (solusi sementara sambil menunggu pembaruan log).
+- [Perintah `/feedback`](./features/utilities.mdx#feedback) baru untuk membagikan masukan, saran, atau melaporkan bug langsung dari Discord.
+- Pilihan **durasi** untuk sanksi yang diterapkan oleh [anti-spam](./features/anti-spam.mdx#duration). <SuggestionLink id="559" />
+- Kemungkinan untuk **menutup DM secara otomatis** saat [auto raid mode](./features/raid-mode.md#close-dm) diaktifkan. <SuggestionLink id="521" />
+- Timeout yang diterapkan oleh AutoMod Discord otomatis [dikonversi menjadi mute berbasis peran](./features/sanctions.mdx#mute-threshold) saat melebihi ambang mute yang diatur (dalam **beta publik untuk server Premium**).
+- Parameter baru `[duration]` pada perintah [`/lock`](./features/channel-lock.md#lock-duration) dan [`/slowmode`](./features/moderation.mdx#slowmode) untuk menerapkan perubahan secara sementara. <SuggestionLink id="515" />
+- Perbaikan:
+  - Perbaikan error pada kedaluwarsa sanksi.
+  - Berbagai perbaikan terjemahan.
+
+## 3.3.2 (20/03/2026) {#3-3-2}
+
+- Sistem **[Authentication Manager](./features/authentication-manager.mdx)** (AM) baru untuk melindungi akses ke peran Discord lewat autentikasi.
+  - [Perintah `/auth`](./features/authentication-manager.mdx#auth) baru untuk mengautentikasi diri dan mendapatkan peran terlindungi.
+  - [Perintah `/auth-profile`](./features/authentication-manager.mdx#auth-profile) baru untuk mengelola profil autentikasimu (PIN, OTP, passkey).
+  - [Perintah `/auth-settings`](./features/authentication-manager.mdx#auth-settings) baru untuk mengatur peran terlindungi dan pengguna yang diizinkan.
+  - Sistem [tingkat keamanan](./features/authentication-manager.mdx#grades) (S sampai E) berdasarkan metode yang diatur.
+  - Dukungan untuk [passkey (WebAuthn)](./features/authentication-manager.mdx#methods), [kode PIN](./features/authentication-manager.mdx#methods) (sederhana dan diperkuat), dan [OTP (2FA)](./features/authentication-manager.mdx#methods).
+  - Sesi sementara dengan kedaluwarsa dan pencabutan otomatis.
+  - Sistem manajer dengan batas atas izin.
+- Log:
+  - Mesin log baru sebagai persiapan untuk pembaruan khusus.
+  - Log penghapusan massal dari `/clear`.
+  - Log perubahan pengaturan Anti-Scam dan Auto RaidMode.
+- Sistem **Premium** baru.
+  - Batas yang lebih tinggi untuk Authentication Manager dan panel informasi.
+  - [Nama sanksi](./features/sanctions.mdx#custom-names) yang bisa disesuaikan (nama, kata kerja, dan susunan kalimat di DM).
+  - Akses lebih awal ke fitur eksperimental baru.
+- Deteksi dan pencegahan peniruan RaidProtect.
+- Perbaikan:
+  - Perbaikan error unmute dan untimeout.
+  - Perbaikan pemasangan Jail.
+  - Perbaikan "antispam terblokir" di beberapa server.
+  - Berbagai perbaikan terjemahan.
+- Performa dan stabilitas:
+  - Optimalisasi cache anggota, izin, dan pesan.
+  - Kedaluwarsa sanksi kini akurat hingga ke detik.
+
+## 3.3.1 (09/02/2026) {#3-3-1}
+
+- [Internasionalisasi](./language.md) (penambahan bahasa Jerman, Spanyol, dan Portugis).
+- Sistem **[Jail](./features/sanctions.mdx#jail)** baru.
+  - [Perintah `/jail`](./features/moderation.mdx#jail) baru untuk mem-jail seorang anggota.
+  - [Perintah `/tempjail`](./features/moderation.mdx#tempjail) baru untuk mem-jail seorang anggota secara sementara.
+  - [Perintah `/unjail`](./features/moderation.mdx#unjail) baru untuk membebaskan seorang anggota.
+  - Konfigurasi peran Jail dan kanal informasi lewat `/settings`.
+- Sistem **[Mute berbasis peran](./features/sanctions.mdx#mute)** baru: di atas [ambang yang bisa diatur](./features/sanctions.mdx#mute-threshold), bot memberikan peran Mute alih-alih timeout Discord.
+  - Perintah `/timeout` dan `/untimeout` menjadi [`/mute`](./features/moderation.mdx#timeout) dan [`/unmute`](./features/moderation.mdx#untimeout). Timeout Discord tetap dipakai secara default di bawah ambang.
+  - Parameter baru `[force_timeout]` untuk memaksa timeout Discord berapa pun durasinya.
+- [Memberi sanksi lewat menu konteks](./features/moderation.mdx#context-menu) (klik kanan pada sebuah profil).
+- [Perintah `/my-sanctions`](./features/utilities.mdx#my-sanctions) baru agar anggota bisa melihat sanksi mereka sendiri.
+- Pengaturan baru [Kerahasiaan sanksi](./features/sanctions.mdx#sanctions-privacy) untuk mengontrol akses ke sanksi pribadi.
+- Pengaturan baru [Tampilkan media](./features/sanctions.mdx#show-medias) pada alasan sanksi.
+- Tampilan baru untuk filter di [`/sanctions search`](./features/sanctions.mdx#search) dan penambahan filter [jenis moderator](./features/sanctions.mdx#search).
+- [Impor / Ekspor sanksi](./features/sanctions.mdx#import-export) lewat bot dukungan.
+- Sistem **[Panel informasi](./features/display.mdx)** (`/display public`).
+- Sistem **[pemblokiran anggota](./features/utilities.mdx#block)** baru dari fitur-fitur tertentu RaidProtect di sebuah server.
+  - [Perintah `/block add`](./features/utilities.mdx#block-add) baru.
+  - [Perintah `/block remove`](./features/utilities.mdx#block-remove) baru.
+  - [Perintah `/block list`](./features/utilities.mdx#block-list) baru.
+- [Perintah `/prune`](./features/utilities.mdx#prune) baru untuk mengeluarkan anggota tidak aktif dengan syarat yang lebih tepat. <SuggestionLink id="256" />
+- [Perintah `/channel clear`](./features/utilities.mdx#channel-clear) baru untuk menghapus dan membuat ulang sebuah kanal. <SuggestionLink id="543" />
+- Log untuk perintah `/bypass`. <SuggestionLink id="546" />
+- Modul **Anti-Scam** baru.
+- Perbaikan:
+  - Peningkatan penanganan captcha.
+  - Perbaikan validasi prefiks.
+  - Perbaikan terjemahan.
+- Performa dan stabilitas:
+  - Framework terjemahan baru ([`@fca.gg/hermes` v1.2.1](https://github.com/FCAgreatgoals/hermes)).
+
+## 3.3.0 Moderation Update (19/12/2025) {#3-3-0}
+
+- Fitur baru **[Riwayat sanksi](./features/sanctions.mdx)**.
+  - [Perintah `/sanctions search`](./features/sanctions.mdx#search) baru.
+  - [Perintah `/sanctions info`](./features/sanctions.mdx#info) baru.
+  - [Perintah `/sanctions edit`](./features/sanctions.mdx#edit) baru.
+  - [Perintah `/sanctions delete`](./features/sanctions.mdx#delete) baru.
+  - Sanksi dari automod ditambahkan ke riwayat sanksi.
+  - Ban, kick, dan timeout ditambahkan ke riwayat dan dicatat di log. <SuggestionLink id="151" />
+  - Tanda terima pesan pribadi notifikasi sanksi.
+- Log baru untuk sanksi.
+- Kemungkinan untuk mengatur kanal log yang khusus untuk sanksi. <SuggestionLink id="466" />
+- [Perintah `/warn`](./features/moderation.mdx#warn) baru. <SuggestionLink id="52" />
+- [Perintah `/untimeout`](./features/moderation.mdx#untimeout) baru. <SuggestionLink id="52" />
+- [Perintah `/tempban`](./features/moderation.mdx#tempban) baru. <SuggestionLink id="524" />
+- [RaidMode](./features/raid-mode.md#raid-mode) dan [Auto RaidMode](./features/raid-mode.md#duration) nonaktif secara otomatis setelah waktu tertentu. <SuggestionLink id="37" />
+- Parameter baru [duration] untuk [perintah `/raidmode`](./features/raid-mode.md#raid-mode). <SuggestionLink id="37" />
+- [Perintah `/joinlock`](./features/join-lock.mdx) baru untuk menutup undangan tanpa batas waktu.
+- [Perintah `/channel duplicate`](./features/utilities.mdx#channel-duplicate) baru untuk menduplikasi sebuah kanal secara persis. <SuggestionLink id="225" />
+- Perintah baru `/changelog` dan tombol di `/settings` dan `/about` untuk melihat changelog.
+- Tanda terima pesan pribadi [Usia minimum](./features/raid-mode.md#minage).
+- Perbaikan:
+  - Peningkatan penanganan cooldown.
+  - Perbaikan berbagai kesalahan terjemahan.
+  - Ukuran maksimum alasan sanksi dinaikkan (512).
+- Performa dan stabilitas:
+  - Optimalisasi cache pesan.
+  - Optimalisasi penyimpanan di basis data.
+  - Pengelolaan kedaluwarsa sanksi (`@fca.gg/midway` v1.3.2).
+  - Perombakan pengelolaan emoji ([`@fca.gg/glyph` v1.1.1](https://github.com/FCAgreatgoals/glyph)).
+
+## 3.2.1 (03/09/2025) {#3-2-1}
+
+- [Perintah `/ds`](./features/utilities.mdx#discord-sanctions) baru untuk melihat sanksi Discord milik seorang pengguna.
+- Anti-spam kini mampu menghentikan spam Slash Command.
+- Pemicu anti-spam baru: [Spam perintah eksternal](./features/anti-spam.mdx#triggers).
+- [Perintah `/slowmode`](./features/moderation.mdx#slowmode) baru untuk mengaktifkan atau mengubah mode lambat sebuah kanal.
+- [Perintah `/unban`](./features/moderation.mdx#unban) baru. <SuggestionLink id="296" />
+- [Perintah `/bypass captcha`](./features/captcha.md#bypass) baru untuk menerima pengguna yang tidak berhasil menyelesaikan captcha.
+- Parameter baru [reason] untuk [perintah `/lock` dan `/unlock`](./features/channel-lock.md). <SuggestionLink id="516" />
+- Perbaikan:
+  - Berbagai kesalahan terjemahan.
+  - **Alasan** lebih diperhatikan pada perintah `/timeout`.
+  - Optimalisasi waktu mulai bot dan waktu eksekusi perintah.
+  - Perbaikan interpretasi dan validasi perintah berprefiks.
+  - Perbaikan error yang terkait dengan **avatar default**.
+
+## 3.2.0 Protection Update (10/07/2025) {#3-2-0}
+
+- Fitur baru [Penutupan DM](./features/dm-lock.mdx).
+- Pilihan [sanksi](./features/anti-spam.mdx#triggers) yang diterapkan oleh anti-spam. <SuggestionLink id="85" />
+- [Log anti-spam](./features/anti-spam.mdx#logs) baru (lebih banyak visibilitas pada deteksi).
+- Pengaktifan [usia akun minimum](./features/raid-mode.md#minage) tanpa captcha. <SuggestionLink id="314" />
+- [Perintah /bypass minage](./features/raid-mode.md#bypass-minage) baru untuk menerima pengguna yang tidak memenuhi usia akun yang disyaratkan. <SuggestionLink id="447" />
+- Perombakan total [perintah `/userinfo`](./features/utilities.mdx#userinfo).
+- Log baru saat ada perubahan penting pada konfigurasi bot.
+- Perbaikan:
+  - Anti-spam kini berfungsi di utas.
+  - [Perintah `/lock`](./features/channel-lock.md) kini mendukung kanal forum dan media, serta mengunci utas bersama kanalnya.
+  - [Captcha](./features/captcha.md) tidak lagi memblokir anggota baru saat bot tidak memiliki izin yang diperlukan.
+  - Perbaikan bug [perintah `/clear`](./features/moderation.mdx#clear) saat bot tidak memiliki izin yang diperlukan di sebuah kanal.
+- UI/UX yang ditingkatkan:
+  - Penjelasan tentang kemungkinan mengetik di menu pilih anggota, peran, dan kanal.
+  - Pemeriksaan keberadaan fitur `COMMUNITY` saat mengonfigurasi Auto Raid Mode.
+- Performa dan stabilitas:
+  - Perombakan pengelolaan emoji ([`@fca.gg/glyph` v0.1.0](https://github.com/FCAgreatgoals/glyph)).
+  - Pengurangan waktu mulai dan pemantauan klaster (`@fca.gg/midway` v1.3.1).
+  - Pengelolaan rate limit yang lebih baik dan pengurangan latensi (`@fca.gg/iris` v1.1.4).
+  - Integrasi Sentry untuk penanganan error dan peningkatan dukungan dev ([`@fca.gg/kino` v1.0.0](https://github.com/FCAgreatgoals/kino)).
+
+## 3.1.1 (21/05/2025) {#3-1-1}
+
+- Fitur baru [Tag Peran](./features/tag-role.md). <SuggestionLink id="512" />
+- Perintah moderasi baru [`/timeout`](./features/moderation.mdx#timeout). <SuggestionLink id="52" />
+- Pemantauan pembaruan otomatis di kanal log umum setiap server.
+- Performa dan stabilitas:
+  - Pembersihan status anti-spam yang tersimpan.
+  - Perbaikan kebocoran memori.
+  - Optimalisasi panggilan ke basis data.
+  - Peningkatan kecepatan bot secara keseluruhan.
+
+## 3.1.0 Interactions Update (12/03/2025) {#3-1-0}
+
+- Penambahan **Slash Command**. <SuggestionLink id="463" />
+- [Internasionalisasi](./language.md) (penambahan bahasa Inggris). <SuggestionLink id="109" />
+- Fitur baru [`/report`](./features/reports.md). <SuggestionLink id="164" />
+- Perintah konfigurasi baru:
+  - [`/settings`](./setup.md#settings) dalam bentuk panel interaktif.
+  - [`/setup`](./setup.md#install) dalam bentuk Onboarding.
+- Pengaturan lanjutan:
+  - Mengaktifkan/menonaktifkan setiap fitur secara terpisah. <SuggestionLink id="356" />
+  - Pilihan batas waktu dan jumlah percobaan sebelum kick oleh [captcha](./features/captcha.md#config). <SuggestionLink id="363" />
+  - Kemungkinan memilih kanal verifikasi untuk [captcha](./features/captcha.md). <SuggestionLink id="385" />
+  - Mengabaikan pengguna/peran/kategori di [anti-spam](./features/anti-spam.mdx#ignore). <SuggestionLink id="362" />
+  - Pilihan [prefiks perintah hibrida](./guides/prefix.md). <SuggestionLink id="103" />
+  - Opsi untuk memilih apakah [perintah `/lock`](./features/channel-lock.md) mengganti nama kanal yang dikunci dengan `🔒`.
+- UX yang ditingkatkan:
+  - Prefiks ditampilkan saat bot di-ping + mention sebagai prefiks universal. <SuggestionLink id="193" />
+  - Menonaktifkan [captcha](./features/captcha.md) tidak lagi menghapus peran dan kanal terkait. <SuggestionLink id="43" />
+  - Deteksi otomatis masalah izin yang terkait dengan kanal dan peran. <SuggestionLink id="65" />
+  - Pemeriksaan otomatis visibilitas kanal verifikasi dalam proses penyambutan Discord.
+  - Penyeragaman pesan.
+- Peningkatan performa dan stabilitas bot.
+
+## 3.0.0 (14/01/2023) {#3-0-0}
+
+- Penulisan ulang total untuk mempersiapkan pembaruan mendatang dan menstabilkan bot.
+- Perbaikan semua bug yang diketahui sampai saat ini.
+- [Perintah `?raidmode`](./features/raid-mode.md) kini memakai fitur "Nonaktifkan undangan".
+- Pengiriman otomatis pesan pribadi kepada anggota terkait saat sebuah sanksi diterapkan. <SuggestionLink id="426" />
+
+## 2.2.0 (13/04/2020) {#2-2-0}
+
+- Peningkatan performa bot.
+- Perubahan besar pada arsitektur internal proyek.
+
+## 2.1.3 (13/10/2019) {#2-1-3}
+
+- Penghapusan daftar hitam dan perintah terkaitnya.
+- Kemungkinan mem-ban pengguna mana pun dengan ID-nya, bahkan jika ia tidak berada di server yang bersangkutan. <SuggestionLink id="113" /> <SuggestionLink id="148" /> <SuggestionLink id="398" />
+- Penampilan alasan ban dalam balasan [perintah `?ban`](./features/moderation.mdx#ban).
+- [Perintah `?raidmode`](./features/raid-mode.md) kini membutuhkan izin untuk mengeluarkan anggota.
+- Perubahan waktu kick jika captcha tidak diselesaikan (5 menit). <SuggestionLink id="129" />
+- Berbagai peningkatan internal.
+
+## 2.1.2 (17/04/2019) {#2-1-2}
+
+- Penambahan [perintah `?userinfo`](./features/utilities.mdx#userinfo). <SuggestionLink id="29" />
+- ~~Penambahan perintah `?lockall` dan `?unlockall`~~ (Fitur dihapus).
+- Penambahan perintah [`?kick`](./features/moderation.mdx#kick) dan [`?ban`](./features/moderation.mdx#ban).
+- Penambahan [min-age pada captcha](./features/raid-mode.md#minage) (kemungkinan menentukan usia akun minimum untuk mengakses server).
+- Kemungkinan mengatur penghapusan otomatis pesan pemanggilan perintah. <SuggestionLink id="26" />
+- Kanal log dibuat ulang secara otomatis jika telah dihapus.
+- Perombakan koneksi ke basis data.
+- Perbaikan bug dan berbagai peningkatan.
+
+## 2.1.1 (21/02/2019) {#2-1-1}
+
+- Penghapusan `?settings captcha` (diganti dengan `?captcha`).
+- Penambahan kemungkinan menentukan [kanal log](./features/captcha.md#logs) untuk captcha.
+- Penambahan [autorole](./features/captcha.md#autorole) yang kompatibel dengan captcha. <SuggestionLink id="508" />
+- Penyederhanaan [captcha](./features/captcha.md) (5/6 huruf benar diperlukan).
+- Perubahan kecil lainnya.
+
+## 2.1.0 (16/02/2019) {#2-1-0}
+
+- Penambahan captcha (`?settings captcha`). <SuggestionLink id="11" />
+- Penambahan tingkat keamanan anti-spam (`?settings spamlevel`). <SuggestionLink id="25" />
+- Penambahan perintah `?about` dan `?invite`.
+- Penambahan [perintah `?clear`](./features/moderation.mdx#clear).
+- Berbagai perubahan dan perbaikan bug.
+
+## 2.0.1 (04/02/2019) {#2-0-1}
+
+- Penulisan ulang bantuan (`?help`).
+- Penghapusan bug pada [`?lock`](./features/channel-lock.md#lock) dan [`?unlock`](./features/channel-lock.md#unlock).
+
+## 2.0.0 (26/01/2019) {#2-0-0}
+
+- Penambahan [anti-spam](./features/anti-spam.mdx).
+- Penambahan [mode raid otomatis](./features/raid-mode.md#config).
+- Penambahan kanal log.
+- Penambahan konfigurasi bot.
+- Penambahan [penguncian kanal](./features/channel-lock.md).

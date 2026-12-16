@@ -1,0 +1,447 @@
+---
+title: Työkalut
+description: "Tutustu RaidProtectin työkalukomentoihin, jotka helpottavat Discord-palvelimesi päivittäistä hallintaa."
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+Lisäominaisuuksia palvelimesi hallinnan yksinkertaistamiseen. 🔧
+
+Päätoimintojen, kuten captchan, anti-spamin ja anti-raidin, lisäksi RaidProtect tarjoaa useita toissijaisia työkaluja, jotka voivat tehdä palvelimesi hallinnasta entistäkin sujuvampaa.
+
+## 📋 Kanavan monistaminen {#channel-duplicate}
+
+Komennolla `/channel duplicate` voit monistaa kanavan kokonaan, kaikkine asetuksineen, oikeuksineen ja määrityksineen. Se ylittää Discordin oman toiminnon, joka ei pysty monistamaan **kategorioita** eikä **joitakin erityisasetuksia**, kuten foorumikanavien tageja.
+
+Käytä komentoa: ```/channel duplicate (#channel)```
+
+Korvaa `(#channel)` monistettavan kanavan maininnalla tai [tunnuksella](../guides/id.mdx).
+
+### 🎯 Ominaisuudet {#duplicate-features}
+
+Tämä komento monistaa kaikki seuraavat:
+
+- **Kanavan nimi**
+- **Oikeudet** (roolit ja käyttäjät)
+- **Kanavan tyyppi** (teksti, ääni, foorumi jne.)
+- **Erityisasetukset** kanavan tyypin mukaan
+- **Sijainti** kategoriassa (jos sovellettavissa)
+
+### ⚙️ RaidProtectin määritykset {#duplicate-config}
+
+Kun monistat kanavan, jolla on RaidProtectin sisäisiä määrityksiä, botti ehdottaa automaattisesti, että:
+
+- **Korvaat** nykyisen määrityksen käyttämään uutta kanavaa
+- **Monistat** määrityksen, jolloin molemmat kanavat pysyvät määritettyinä
+
+**Esimerkki**: jos monistat lokikanavan, RaidProtect ehdottaa, että päivität sen määrityksen niin, että uudesta kanavasta tulee lokikanava, tai että pidät molemmat kanavat määritettyinä mieltymystesi mukaan.
+
+## 🗑️ Kanavan poistaminen ja uudelleenluonti {#channel-clear}
+
+Komennolla `/channel clear` voit poistaa kanavan ja luoda sen uudelleen identtisenä säilyttäen sen asetukset, oikeudet ja RaidProtect-määritykset.
+
+Käytä komentoa: ```/channel clear (#channel)```
+
+Korvaa `(#channel)` uudelleen luotavan kanavan maininnalla tai [tunnuksella](../guides/id.mdx).
+
+:::warning
+Kanavan viestit ja webhookit poistetaan pysyvästi. Sinulta pyydetään vahvistus ennen suoritusta.
+:::
+
+## 🧹 Jäsenten karsiminen {#prune}
+
+Komennolla `/prune` voit poistaa palvelimeltasi passiiviset jäsenet interaktiivisen valikon kautta.
+
+Käytä komentoa: ```/prune [duration]```
+
+Korvaa `[duration]` haluamallasi passiivisuuspäivien määrällä, 1–30. Botti näyttää interaktiivisen valikon, jossa voit:
+- Valita passiivisuuden keston
+- Sisällyttää tai sulkea pois tiettyjä rooleja
+- Nähdä koskettavien jäsenten määrän ennen vahvistusta
+
+Vahvistusteksti kertoo, kuka todella poistuu:
+
+| Tila | Ilman valittua roolia | Valituilla rooleilla |
+|---|---|---|
+| **Sisällytä** | Vain passiiviset jäsenet, joilla **ei ole yhtään roolia** | Passiiviset jäsenet, joilla **ei ole yhtään muuta roolia** kuin valitut |
+| **Sulje pois** | Kaikki passiiviset jäsenet, **rooleista riippumatta** | Passiiviset jäsenet, joilla **ei ole yhtään valituista rooleista** |
+
+:::info
+Komento `/prune` on varattu ylläpitäjille. Vain 100 alinta roolia tarjotaan, ja jäsenet, joilla on korkeampi rooli, suljetaan pois automaattisesti. Palvelimella, jolla Discord edellyttää oikeutta **Ylläpitäjä** jäsenten karsimiseen (yhteisöominaisuus), myös RaidProtectilla on oltava se.
+:::
+
+![Kuvakaappaus prune-komennosta](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
+
+## 🚫 Käyttäjien estäminen {#block}
+
+Komennolla `/block` voit estää käyttäjää käyttämästä tiettyjä RaidProtectin ominaisuuksia palvelimellasi (esimerkiksi ilmoitusten lähettämistä tai tagiroolin saamista).
+
+Eston tai eston poiston yhteydessä RaidProtect pyytää sinua valitsemaan koskettavat ominaisuudet:
+
+| Tyyppi | Vaikutus |
+|---|---|
+| **Kaikki vuorovaikutukset** | Estää kaiken vuorovaikutuksen botin kanssa |
+| **Ilmoitukset** | Käyttäjä ei voi enää tehdä [ilmoitusta](./reports.md) |
+| **Tagirooli** | Käyttäjä ei voi enää saada [tagiroolia](./tag-role.md) |
+
+### Käyttäjän estäminen {#block-add}
+
+Käytä komentoa: ```/block add [@user] [reason]```
+
+### Käyttäjän eston poistaminen {#block-remove}
+
+Käytä komentoa: ```/block remove [@user] [reason]```
+
+### Estettyjen käyttäjien luettelo {#block-list}
+
+Käytä komentoa: ```/block list```
+
+## 📢 Tietopaneelit {#display}
+
+Katso lisätietoja komennoista `/display public` ja [`/display staff`](./display.mdx#staff) [tietopaneeleille omistetulta sivulta](./display.mdx).
+
+## 📜 Omat rangaistukset {#my-sanctions}
+
+Komennolla `/my-sanctions` jäsenet voivat tarkastella omia rangaistuksiaan palvelimella ylläpitäjien määrittämän [yksityisyystason](./sanctions.mdx#sanctions-privacy) mukaan.
+
+Käytä komentoa: ```/my-sanctions```
+
+:::info
+Tämä komento on käytettävissä myös [tietopaneelien](./display.mdx) ”**Näytä rangaistukseni**”-painikkeella, jos ominaisuus on otettu käyttöön.
+:::
+
+## 🏠 Palvelimen tiedot {#serverinfo}
+
+Komento `/serverinfo` näyttää **nykyisen palvelimen tiedot**: nimen, omistajan, luontipäivän, jäsenmäärän, tehostustason, käytössä olevat ominaisuudet jne.
+
+Käytä komentoa: ```/serverinfo```
+
+:::info
+Komento `serverinfo` on [käytettävissä etuliitteellä](../guides/prefix.md) (alias `ginfo`). Se toimii vain palvelimella, johon RaidProtect on asennettu.
+:::
+
+## 🔗 Kutsun tiedot {#inviteinfo}
+
+Komento `/inviteinfo` analysoi Discord-kutsun ennen kuin napsautat sitä: hyödyllinen kumppanuuden, mainoksen tai yksityisviestinä saadun linkin tarkistamiseen.
+
+Käytä komentoa: ```/inviteinfo (invite)```
+
+Korvaa `(invite)` kutsun koodilla tai linkillä (esim. `discord.gg/raidprotect`).
+
+Palvelinkutsusta näytämme muun muassa:
+
+- **Palvelin**: nimi, merkki ja tagi, tunnus, jäsenten ja paikalla olevien jäsenten määrä, vahvistustaso, taso ja tehostukset.
+- **Kutsu**: kohdekanava (teksti-, ääni- tai Stage-kanava), luoja, käyttökertojen määrä, vanhenemispäivä, saapuessa annettavat roolit.
+- Palvelimen esiin nostamat **teemat ja pelit** (pelit ovat napsautettavia).
+- **Aktiivisuusprofiili**: ruuhka- ja hiljaiset tunnit, säännöllisyys.
+- ”**Liity palvelimelle**”-painike.
+
+Myös ystäväkutsut, yksityisryhmien kutsut sekä Activity- ja livelähetyskutsut tunnistetaan. Oman palvelimesi kutsuista katso [`/invites`](./invites.md).
+
+:::info
+Palvelimella vastaus on vain sinulle näkyvä, ja komento edellyttää oletuksena oikeutta ”**Hallinnoi viestejä**”. Jos lisäät RaidProtectin Discord-tilillesi, voit käyttää komentoa `/inviteinfo` myös yksityisviesteissä ja yksityisryhmissä: vastaus on tällöin näkyvissä keskustelussa. Komento `inviteinfo` on [käytettävissä etuliitteellä](../guides/prefix.md) (alias `ii`).
+:::
+
+## 🔐 Tietosi tällä palvelimella {#privacy}
+
+Komento `/privacy` näyttää, mitä RaidProtect säilyttää palvelimestasi. Se on avoin kaikille jäsenille, ja vastaus näkyy vain sinulle.
+
+Käytä komentoa: ```/privacy```
+
+- **Aina**: `/settings`-komennossa valitut asetukset (säilytetään niin kauan kuin RaidProtect on palvelimella) ja rangaistukset (jäsen, moderaattori, syy ja päivämäärät) moderointihistoriaa varten.
+- **Asetustesi mukaan**: viestit (30 minuuttia, Premiumilla 24 tuntia, muistissa, ei koskaan kirjoitettuna tietokantaan), jos anti-spam, ilmoitukset tai [viestien välimuisti](#message-cache) ovat käytössä, sekä ilmoitukset (tekijä, syy ja ilmoitetun viestin kopio), jos ne on otettu käyttöön.
+
+Vastaus ohjaa tietosuojakäytäntöömme, jossa kerrotaan tarkemmin säilytysajoista, jakamisesta ja oikeuksistasi.
+
+## 🗂️ Viestien välimuisti {#message-cache}
+
+Välimuisti pitää **tuoreet viestit muistissa**, ei koskaan kirjoitettuna tietokantaan: **30 minuuttia** ilmaisversiossa, **24 tuntia** [Premiumilla](/fi/premium). Se syöttää komentoa [`/snipe`](./moderation.mdx#snipe) ja komennon `/modview` snipe-osiota. Ilman sitä nämä komennot eivät löydä yhtään poistettua viestiä.
+
+1. Anna [komento `/settings`](../setup.md#settings).
+2. Avaa ”**Työkalut**”-välilehti.
+3. Napsauta ”**Ota käyttöön**” ”**Viestien välimuisti**”-rivin vieressä.
+
+<Settings start="home:utilities" />
+
+:::info
+Välimuisti on **oletuksena pois käytöstä**. Se otetaan käyttöön automaattisesti, eikä sitä voi katkaista, kun [anti-spam](./anti-spam.mdx) tai [ilmoitukset](./reports.md) ovat käytössä: nämä ominaisuudet tarvitsevat viestien lukemisen. Painike näkyy tällöin harmaana.
+:::
+
+## 💬 Palautteen antaminen {#feedback}
+
+Komennolla `/feedback` voit **jakaa palautteen, ehdotuksen tai bugi-ilmoituksen** suoraan Discordista liittymättä tukipalvelimelle. Palvelimella se edellyttää oletuksena oikeutta ”**Hallinnoi viestejä**”. Se toimii myös yksityisviesteissä RaidProtectin kanssa.
+
+Käytä komentoa: ```/feedback```
+
+Valitse palautteen tyyppi ja täytä avautuva ikkuna:
+
+- **Ehdotus**: ohjaamme sinut ehdotussivulle.
+- **Ilmoita bugi**: valitse luokka (anti-spam, anti-raid, captcha, rangaistukset, Authentication Manager, määritykset, komennot, lokit, muu). Ilmoituksesi välitetään tiimillemme.
+- **Yleinen palaute**: arvioi kokemuksesi asteikolla 1–5.
+- **Kehu**.
+
+## 🎮 RaidProtectin etusivu {#activity-home}
+
+RaidProtectin ”**Launch**”-painike avaa **RaidProtectin etusivun** Discordin Activityssä. Se toimii palvelimellasi, yksityisviesteissä botin kanssa ja Discord-tilillesi lisätystä RaidProtectista. Kanavalle ei lähetetä mitään.
+
+- **Esittelyt**: suojauksemme toiminnassa pienoiskokoisella Discord-kanavalla (anti-spam, anti-raid, captcha ja [HoneyPotin](./honeypot.md) ansakanava).
+- **Minipelit**: Firewall, jossa puolustat palvelimesi kuvaketta robottiaaltoja vastaan, Snek, Ban Hammer ja Quick sort.
+- **Tulostaulukot**: jokaisessa pelissä palvelimesi ja kaikkien palvelinten kymmenen parasta pelaajaa sekä oma sijasi.
+
+## 👤 Käyttäjän tiedot {#userinfo}
+
+Komennolla `/userinfo` voit saada yksityiskohtaisia tietoja käyttäjästä.
+
+Käytä komentoa: ```/userinfo [user]```
+
+Korvaa `[user]` haluamallasi maininnalla tai tunnuksella.
+
+:::info
+Komento `userinfo` on [käytettävissä etuliitteellä](../guides/prefix.md) (alias `ui`). Jos lisäät RaidProtectin Discord-tilillesi, voit käyttää sitä myös yksityisviesteissä ja yksityisryhmissä.
+:::
+
+### 📋 Näytettävät tiedot {#displayed-userinfo}
+
+- Discord-tilin **luontipäivä**
+- Käyttäjän **profiilikuva**
+- **Profiilibanneri**
+- **Profiilin merkit**
+  - Nitro-, Tehostaja-, Quest- ja Entinen nimi -merkkejä ei näytetä.
+
+
+### 🎭 Palvelimen jäsenen tiedot {#displayed-memberinfo}
+
+Jos kohde on palvelimen jäsen, lisätietoihin kuuluvat:
+
+- **Palvelimelle liittymispäivä**
+- **Lempinimi palvelimella**
+- **Roolien määrä** ja **luettelo kuudesta ensimmäisestä roolista**
+- **Oikeusluokka** (näkyy vain moderaattoreille):
+<SeparatedBox>
+<Tabs>
+  <TabItem value="animator" label="Vetäjä" default>
+
+    Luokka **Vetäjä** näytetään, jos jäsenellä on **vähintään yksi** seuraavista oikeuksista:
+
+    - `MANAGE_EXPRESSIONS`
+    - `CREATE_GUILD_EXPRESSIONS`
+    - `MANAGE_EVENTS`
+
+  </TabItem>
+  <TabItem value="moderator" label="Moderaattori">
+
+    Luokka **Moderaattori** näytetään, jos jäsenellä on **vähintään yksi** seuraavista oikeuksista:
+
+    - `KICK_MEMBERS`
+    - `BAN_MEMBERS`
+    - `MODERATE_MEMBERS`
+    - `MANAGE_MESSAGES`
+    - `MUTE_MEMBERS`
+    - `DEAFEN_MEMBERS`
+    - `MOVE_MEMBERS`
+    - `MANAGE_THREADS`
+
+  </TabItem>
+  <TabItem value="manager" label="Päällikkö">
+
+    Luokka **Päällikkö** näytetään, jos jäsenellä on **vähintään yksi** seuraavista oikeuksista:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+    - `VIEW_AUDIT_LOG`
+    - `MANAGE_WEBHOOKS`
+    - `MANAGE_SERVER_EXPRESSIONS`
+
+  </TabItem>
+  <TabItem value="supervisor" label="Valvoja">
+
+    Luokka **Valvoja** näytetään, jos jäsenellä on **kaikki kolme seuraavaa oikeutta samanaikaisesti** ilman oikeutta `ADMINISTRATOR`:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+
+  </TabItem>
+  <TabItem value="admin" label="Ylläpitäjä">
+
+    Luokka **Ylläpitäjä** näytetään, jos jäsenellä on oikeus:
+
+    - `ADMINISTRATOR`
+
+  </TabItem>
+  <TabItem value="owner" label="Omistaja">
+
+    **Ehto**: jäsen on **palvelimen omistaja**.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+- **Jäsenen liput** (näkyvät vain moderaattoreille):
+
+| **Liput**                                | **Emojit**                                                                                                             | **Merkitykset**                                                   |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `DID_REJOIN`                             | <Icon src="/img/icons/MemberDidRejoin.svg" alt="icon MemberDidRejoin" title=":MemberDidRejoin:"/>                      | Käyttäjä poistui palvelimelta ja liittyi uudelleen.               |
+| `IS_GUEST`                               | <Icon src="/img/icons/MemberIsGuest.svg" alt="icon MemberIsGuest" title=":MemberIsGuest:"/>                            | Vierasjäsen (tilapäinen kutsu tai vieraspääsy).                   |
+| `COMPLETED_ONBOARDING`                   | <Icon src="/img/icons/OnboardingCompleted.svg" alt="icon OnboardingCompleted" title=":OnboardingCompleted:"/>          | On suorittanut palvelimen perehdytyksen.                          |
+| `STARTED_ONBOARDING`                     | <Icon src="/img/icons/OnboardingStarted.svg" alt="icon OnboardingStarted" title=":OnboardingStarted:"/>                | On aloittanut perehdytyksen.                                      |
+| `COMPLETED_SERVER_GUIDE`                 | <Icon src="/img/icons/ServerGuideCompleted.svg" alt="icon ServerGuideCompleted" title=":ServerGuideCompleted:"/>       | On suorittanut palvelinoppaan, jos se on käytössä.                |
+| `STARTED_SERVER_GUIDE`                   | <Icon src="/img/icons/ServerGuideStarted.svg" alt="icon ServerGuideStarted" title=":ServerGuideStarted:"/>             | On aloittanut palvelinoppaan.                                     |
+| `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | AutoMod asetti karanteeniin käyttäjänimen vuoksi.                 |
+| `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | AutoMod asetti karanteeniin tagin tai lempinimen vuoksi.          |
+| `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Käyttäjä voi ohittaa palvelimen vahvistuksen.                     |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Tili on merkitty spämmääjäksi tai epätavallista toimintaa havaittu. Katso [Discordin merkitsemät tilit](./spammer-flag.md). |
+
+## 🎨 Roolin tiedot {#roleinfo}
+
+Komento `/roleinfo` näyttää palvelimen roolin kortin, mukaan lukien vaaralliset oikeudet, jotka rooli saa kanavien ohituksissa ja joita Discordin roolilista ei koskaan näytä.
+
+Käytä komentoa: ```/roleinfo [role]```
+
+Vastaus on vain sinulle näkyvä: vain sinä näet sen. Kuka tahansa voi antaa komennon, mutta osa kortista on varattu moderaattoreille (omistajalle tai jäsenelle, jolla on oikeus **Ylläpitäjä**, hallintaoikeus tai moderointioikeus).
+
+**Kaikille:**
+
+- **Nimi**, maininta ja tunnus, **kuvake** tai emoji
+- **Luontipäivä** ja **jäsenten määrä** (ei koskaan jäsenluetteloa)
+- **Väri** tai liukuväri
+- **Sijainti** roolilistassa, merkinnällä ”RaidProtectin yläpuolella” tai ”RaidProtectin alapuolella”
+- **Alkuperä**: botin, integraation, tehostusten, tilauksen rooli tai linkitetty rooli
+- **Näytetään erillään** ja **Mainittavissa**, vain kun ne pätevät
+- **Vaaralliset oikeudet**: niiden määrä sekä niiden kanavien määrä, joilla roolilla on ohitus
+
+**Moderaattoreille lisäksi:**
+
+- **Hälytykset** kortin yläosassa: **rikkinäinen asetus** (roolia käytetään RaidProtectin moduulissa, mutta se on sijoitettu RaidProtectin omaa roolia ylemmäs, joten RaidProtect ei voi antaa eikä poistaa sitä), rooli **RaidProtectin yläpuolella** (RaidProtect ei voi rangaista jäsentä, jolla se on), **kaikkien mainittavissa** oleva rooli.
+- **Vaarallisten oikeuksien** ja **muiden oikeuksien** erittely.
+- **Kanavaohitukset**: kolme ensimmäistä, vaarallisen oikeuden antavat ensin, sitten ”**Näytä kaikki N ohitusta**”-painike, joka lähettää koko luettelon.
+- **RaidProtectin käytössä**: asetukset, jotka käyttävät roolia (captcha, automaattiset roolit, bottien roolit, jail, mute, tagirooli, päivystysrooli, ilmoitusten luotettu rooli, ohitetut roolit...), linkki jokaiseen, enintään 10 riviä.
+
+:::info
+Komento `roleinfo` on [käytettävissä etuliitteellä](../guides/prefix.md) (alias `ri`), vain palvelimella. Rooliin liittyvillä [lokeilla](./logs.md#families) on ”**Rooli**”-painike, joka avaa tämän kortin.
+:::
+
+## 📺 Kanavan tiedot {#channel-info}
+
+Komento `/channel info` näyttää kanavan kortin: kuka näkee sen, jokaisen roolin ohitukset ja RaidProtectin moduulit, jotka käyttävät sitä.
+
+Käytä komentoa: ```/channel info [#channel]```
+
+Ilman kanavaa kortti on sen kanavan kortti, jolla annat komennon. Vastaus on vain sinulle näkyvä. Kuten muut `/channel`-komennot, se edellyttää oletuksena oikeutta **Hallinnoi kanavia**, ja sitä rajoitetaan 5 korttiin minuutissa jäsentä kohden.
+
+Kortti näyttää:
+
+- **Kanavan perustiedot**: tyyppi (teksti-, ääni-, ilmoitus-, foorumi-, media-, Stage-kanava, kategoria tai ketju), kategoria tai ylempi kanava, luontipäivä, aihe, hidastila ja tyypin mukaan jäsenraja, bittinopeus, alue, tagit, viestien määrä tai ketjun arkistointi. Käytöstä poistettua asetusta ei näytetä.
+- **Arkistoitu**, **Lukittu**, **Ikärajarajoitettu** ja **Synkronoitu kategorian kanssa**, vain kun ne pätevät.
+- **Pääsy**: kaikkien jäsenten nähtävissä tai yksityinen, sitten roolien ohitukset (vaaralliset oikeudet lihavoituina), kolme ensimmäistä ja ”**Näytä kaikki N ohitusta**”-painike lopuille. Jäsenten ohitukset vain lasketaan.
+- **Hälytykset**: **rikkinäinen asetus**, kun RaidProtect käyttää kanavaa pystymättä näkemään sitä tai kirjoittamaan siihen, sekä hälytys, kun **@everyone**-roolilla on vaarallinen oikeus kanavalla.
+- **RaidProtectin käytössä**: asetukset, jotka käyttävät kanavaa (captcha, lokit, tervetuloviesti, ilmoitukset, HoneyPot, DISCON...), sekä käynnissä oleva [`/lock`](./channel-lock.md#lock) tai [`/slowmode`](./moderation.mdx#slowmode).
+
+:::info
+Kanava, jota et voi nähdä, toisen palvelimen kanava ja poistettu kanava saavat saman vastauksen: RaidProtect ei paljasta yksityisen kanavan olemassaoloa. Yksityiset ketjut on varattu moderaattoreille. Kanavaan tai ketjuun liittyvillä [lokeilla](./logs.md#families) on ”**Kanava**”-painike, joka avaa tämän kortin.
+:::
+
+## 😀 Palvelimen emojit {#emojis}
+
+Komento `/emojis` näyttää emojin kortin ja säätää, mitkä roolit voivat käyttää sitä. Se noudattaa Discordin oletusoikeutta **Hallinnoi ilmaisuja**, jota voit säätää palvelimen integraatioissa. Vastaukset ovat vain sinulle näkyviä.
+
+### Emojin kortti {#emojis-info}
+
+Käytä komentoa: ```/emojis info (emoji)```
+
+Korvaa `(emoji)` palvelimen emojilla (ehdotetaan kirjoittaessa), sen nimellä, sen tunnuksella tai liitä emoji suoraan. Kortti näyttää:
+
+- **Emojin** suurena, sen luontipäivän ja **kuka sen lisäsi** (RaidProtect tarvitsee oikeuden **Hallinnoi ilmaisuja** tietääkseen sen).
+- **Animoitu** ja **Integraation hallinnoima**, vain kun ne pätevät.
+- **Varattu näille rooleille**: roolit, jotka voivat käyttää sitä, enintään 10 näytetään.
+- **Palvelimen paikat**: käytetyt kiinteät ja animoidut emojit, kuinka monesta, sekä vapaat paikat tehostustason mukaan.
+- Hälytys, kun emoji on **ei käytettävissä**, koska palvelin on menettänyt tehostustason, joka antoi sen paikan.
+- Painikkeet ”**Avaa kuva**” ja ”**Hallinnoi käyttöoikeuksia**”, joista jälkimmäinen avaa komennon `/emojis roles`.
+
+Toiselta palvelimelta liitetty emoji saa suppean kortin, ja Discordin oletusemoji saa oman korttinsa.
+
+### Emojin roolit {#emojis-roles}
+
+Käytä komentoa: ```/emojis roles (emoji)```
+
+Discord antaa varata mukautetun emojin tietyille rooleille, mutta ilman käyttöliittymää sen tekemiseen. Komennolla `/emojis roles`:
+
+1. Valitse kohdassa ”**Kuka voi käyttää**” ”**Vain nämä roolit**” tai ”**Kaikki paitsi nämä roolit**”.
+2. Valitse roolit.
+3. Napsauta ”**Tallenna**”, joka aktivoituu heti, kun valinta muuttuu.
+
+Valinnalla ”**Kaikki paitsi nämä roolit**” RaidProtect antaa pääsyn kaikille palvelimen muille rooleille: jäsen, jolla on myös jokin muu rooli, säilyttää pääsyn, ja jäsen ilman rooleja menettää sen. Jos roolia ei ole valittu, kaikki voivat käyttää emojia.
+
+:::info
+Tarvitset oikeuden **Hallinnoi ilmaisuja**, ja myös RaidProtectilla on oltava se. Integraation (esimerkiksi Twitchin) hallinnoimia emojeita ei voi varata: Discord ei salli sitä. Emojiin liittyvillä [lokeilla](./logs.md#families) on ”**Emoji**”-painike, joka avaa sen kortin.
+:::
+
+## ⚖️ Discord-rangaistukset {#discord-sanctions}
+
+Komennolla `/discord-sanctions` voit tarkastella **Discordin käyttäjälle antamia rangaistuksia** [Euroopan unionin sääntelyn](https://transparency.dsa.ec.europa.eu/) mukaisesti.
+
+Käytä komentoa: ```/discord-sanctions [@user]```
+
+Korvaa `[@user]` haluamallasi maininnalla tai tunnuksella. Komento on käytettävissä myös napsauttamalla profiilia hiiren kakkospainikkeella ja valitsemalla **`Sovellukset`** ja sitten **`Discord-rangaistukset`**. Ilman käyttäjää se näyttää Discordin yleiset turvallisuustilastot viimeiseltä 7 päivältä (”**Luokat**”-, ”**Havaitseminen**”- ja ”**Täytäntöönpano**”-välilehdet).
+
+### 📋 Näytettävät tiedot {#displayed-sanctions}
+
+- **Rangaistuksen tyyppi**:
+
+| **Rangaistukset**                        | **Emojit**                                                                                                             | **Merkitykset**                                                   |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Käyttäjän julkaisema sisältö on poistettu.                        |
+| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | Käyttäjätiliä on rajoitettu.                                      |
+| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | Käyttäjätili on jäädytetty.                                       |
+| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | Käyttäjätili on poistettu.                                        |
+
+- **Antopäivä**
+- **Sisällön tyyppi**
+- **Rangaistuksen liput**:
+
+| **Liput**                                | **Emojit**                                                                                                             | **Merkitykset**                                                   |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Rangaistus annettu laittoman sisällön vuoksi.                     |
+| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Rangaistus annettu automaattisen havaitsemisen perusteella.       |
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="Raportteja löytyi" default>
+
+![Kuvakaappaus Discord-rangaistuksista](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="Raportteja ei löytynyt">
+
+![Kuvakaappaus Discord-rangaistuksista, kun raporttia ei löytynyt](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+Komennolla voi tarkastella raportteja, jotka on annettu 22. elokuuta 2024 ja 14. elokuuta 2025 välisenä aikana. Nämä tiedot tulevat suoraan Discordilta, eikä RaidProtect **voi muokata niitä**.
+:::
+
+## Usein kysytyt kysymykset {#faq}
+
+### Miksi `/snipe` ei löydä yhtään viestiä?
+
+`/snipe` lukee viestit, jotka on pidetty muistissa 30 minuuttia (24 tuntia [Premiumilla](/fi/premium)). Ota [viestien välimuisti](#message-cache) käyttöön `/settings`-komennon Työkalut-välilehdellä tai ota käyttöön anti-spam tai ilmoitukset, jotka ottavat sen käyttöön automaattisesti.
+
+### Kuinka Discord-kutsun voi tarkistaa ennen palvelimelle liittymistä?
+
+Käytä komentoa `/inviteinfo` kutsun koodilla tai linkillä: näytämme palvelimen, sen luojan, sen aktiivisuuden ja saapuessa annettavat roolit.
+
+### Mitä RaidProtect säilyttää palvelimestani?
+
+Komento `/privacy` kertoo sen tarkasti: asetukset ja rangaistukset pysyvästi sekä asetustesi mukaan viestit muistissa (30 minuuttia, Premiumilla 24 tuntia) ja ilmoitukset.
+
+### Kuka voi käyttää komentoa `/prune`?
+
+Oletuksena vain ylläpitäjät. Esikatselu näyttää koskettavien jäsenten määrän ennen poistoa.

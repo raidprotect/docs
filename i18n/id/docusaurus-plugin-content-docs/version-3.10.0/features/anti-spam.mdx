@@ -1,0 +1,305 @@
+---
+title: Anti-spam
+description: "Anti-spam RaidProtect mendeteksi dan menyanksi spam di server Discord-mu secara otomatis: flood, tautan, sebutan, selfbot, dan spam multikanal."
+---
+
+import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<AntiSpamMockup />
+
+**Anti-spam** RaidProtect mendeteksi dan menyanksi [spam](/id/learn/spam-discord) di server Discord-mu secara otomatis: pesan beruntun, layar yang dibanjiri, salin-tempel, tautan, sebutan massal, [selfbot](/id/learn/self-bot), dan spam yang tersebar di beberapa kanal. Setelah diaktifkan, anti-spam menangani semuanya tanpa perlu moderator turun tangan.
+
+## ❓ Bagaimana anti-spam bekerja? {#working}
+
+Kami menganalisis setiap pesan dengan membandingkannya dengan pesan-pesan terbaru dari penulisnya.
+
+- **Sepuluh pemicu**: setiap jenis spam punya pemicunya sendiri (spam, flood, file, duplikat, tautan, sebutan, selfbot, perintah eksternal, pesan yang diblokir AutoMod, multikanal). Detailnya ada di [tabel pemicu](#triggers).
+- **Empat keluarga**: pemicu dikelompokkan menurut sifatnya (**Berlebihan**, **Spam**, **Otomatis**, dan **Spam multikanal**), sehingga sanksi bisa diatur dalam beberapa klik.
+- **Sanksi terberat yang berlaku**: jika sebuah spam melewati beberapa pemicu sekaligus, kami menerapkan sanksi yang paling berat.
+- **Alasan yang jelas**: alasan sanksi menyebutkan jenis spam yang terdeteksi.
+- **Log**: setiap sanksi dikirim ke kanal log-mu beserta pesan yang dihapus (lihat [log](#logs)).
+
+Anti-spam **nonaktif secara default**. Anti-spam diaktifkan saat [perintah `/setup`](../setup.md) jika kamu mencentangnya, atau kapan saja dari `/settings`.
+
+## 🛡️ Konfigurasi anti-spam {#config}
+
+Anti-spam ada di tab "**Perlindungan**" pada `/settings`. Layarnya berupa menu, dengan satu entri untuk setiap jenis spam:
+
+- "**Pesan**": spam di kanal (flood, duplikat, tautan, sebutan, selfbot, dll.). Layarnya menyatukan sakelar, sanksi, preset, durasi default, pesan sanksi publik, dan simulasi.
+- "**Utas dan postingan**": pembuatan utas dan postingan forum secara beruntun (lihat [Anti-spam utas](#threads)).
+- "**Undangan**": pembuatan undangan secara beruntun (lihat [Anti-spam undangan](#invites)).
+- "**Kedatangan**": kedatangan massal ditangani oleh [Auto RaidMode](./raid-mode.md), yang dibuka oleh tombolnya.
+
+Di bawah entri-entri itu, "**Abaikan**" menyatukan kanal, peran, dan anggota yang tidak diawasi oleh anti-spam mana pun di menu.
+
+<Settings start="antispam" />
+
+### Mengaktifkan atau menonaktifkan anti-spam {#toggle}
+
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab "**Perlindungan**".
+3. Klik "**Atur**" di samping "**Anti-spam**".
+4. Klik "**Atur**" di samping "**Pesan**".
+5. Klik "**Aktifkan**" (atau "**Nonaktifkan**") di kanan atas layar.
+
+### Memilih preset {#presets}
+
+Cara paling mudah untuk mengatur anti-spam adalah memilih **preset**. Preset menetapkan sanksi setiap keluarga sekaligus:
+
+| Preset | Berlebihan | Spam | Otomatis | Spam multikanal |
+|---|---|---|---|---|
+| **Lunak** | Peringatan | Timeout | Jail | Timeout |
+| **Standar** *(default)* | Timeout | Timeout | Jail | Jail |
+| **Ketat** *(tidak disarankan)* | Softban | Ban | Ban | Ban |
+
+Preset **Lunak** tidak pernah melakukan kick atau ban: paling berat hanya timeout atau jail.
+
+Secara default, RaidProtect menahan anggota tanpa mengeluarkannya: false positive tidak membuatnya kehilangan tempat di server. Jail tanpa peran yang diatur menjadi Timeout. Server yang sudah memilih sanksinya sendiri tetap memakainya, dan server yang sudah memakai Ketat tetap mempertahankan ban untuk akun otomatis.
+
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab "**Perlindungan**".
+3. Klik "**Atur**" di samping "**Anti-spam**".
+4. Klik "**Atur**" di samping "**Pesan**".
+5. Pilih sebuah preset di pemilih "**Pilih preset**".
+
+Pemilih menampilkan "**Kustom**" jika pengaturanmu tidak cocok dengan preset mana pun. Dalam kasus itu, menerapkan preset akan menimpa pengaturanmu: kami meminta konfirmasi dengan mencentang "**Saya mengerti, terapkan preset**". Durasi khusus beberapa pemicu lalu kembali ke [durasi default](#duration).
+
+<SettingsModal name="antispamPreset" />
+
+### Mengelola kanal, peran, dan anggota yang diabaikan {#ignore}
+
+Kamu bisa mengecualikan kanal, peran, atau anggota tertentu dari pengawasan anti-spam.
+
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab "**Perlindungan**".
+3. Klik "**Atur**" di samping "**Anti-spam**".
+4. Di bawah "**Abaikan**", pilih pengecualianmu di pemilih "**Kanal yang diabaikan**", "**Peran yang diabaikan**", dan "**Anggota yang diabaikan**" (maksimal 25 untuk masing-masing).
+
+Pemilih kanal menerima **kategori** (semua kanal di dalamnya lalu diabaikan), serta kanal suara, stage, dan forum. Utas mengikuti kanal induknya.
+
+:::info Siapa yang diabaikan secara otomatis?
+- Kanal yang namanya mengandung "**spam**" (untuk utas, yang dihitung adalah nama kanal induknya). Sakelar "**Abaikan kanal “spam”**", di bawah "**Abaikan**", memungkinkan kanal-kanal itu ikut diawasi.
+- Anggota yang tidak bisa dimoderasi RaidProtect (peran lebih tinggi daripada perannya).
+- **Staf** (izin `Administrator`, `Kelola Server`, atau `Kelola Pesan`), **selama tidak ada peran atau anggota yang diabaikan**. Begitu kamu menambahkan peran atau anggota ke daftar, hanya daftar itu yang berlaku: anggota staf yang tidak ada di dalamnya bisa disanksi. Satu baris di bawah pemilih menunjukkan mana dari kedua kasus itu yang berlaku.
+:::
+
+### Mengatur sanksi per pemicu {#triggers}
+
+Detail sanksi dibuka dari layar "**Pesan**".
+
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab "**Perlindungan**".
+3. Klik "**Atur**" di samping "**Anti-spam**".
+4. Klik "**Atur**" di samping "**Pesan**".
+5. Klik "**Lihat detail**" di sebelah kanan "**Sanksi**".
+6. Klik "**Ubah**" di samping keluarga yang akan diatur, lalu pilih "**Sanksi**" dan, jika perlu, "**Durasi**".
+
+<Settings start="antispamSanctions" />
+
+Setiap keluarga mengelompokkan pemicu yang sejenis. Berikut pemicu yang kami deteksi, beserta sanksi defaultnya (preset **Standar**):
+
+| Keluarga | Pemicu | Yang terdeteksi | Sanksi default |
+|---|---|---|---|
+| **Berlebihan** | Spam | Terlalu banyak pesan dalam waktu singkat. Emoji, stiker, dan pesan acak (karakter berulang, kata berulang-ulang) juga dihitung. | Timeout |
+| **Berlebihan** | Flood (layar penuh) | Pesan yang memenuhi layar: teks panjang, gambar, pratinjau tautan, stiker | Timeout |
+| **Berlebihan** | Spam file | Pengiriman file atau gambar secara massal | Timeout |
+| **Spam** | Spam duplikat | Pesan hasil salin-tempel atau yang hampir identik | Timeout |
+| **Spam** | Spam tautan | Pengiriman tautan secara massal (undangan Discord dihitung sebagai satu tautan, bahkan tanpa `https://`, beberapa bagian dari satu halaman yang sama hanya dihitung sekali, sedangkan tautan Discord lain dan GIF bersifat netral) | Timeout |
+| **Spam** | Spam sebutan | Sebutan massal | Timeout |
+| **Otomatis** | Spam selfbot | Penggunaan [selfbot](/id/learn/self-bot) untuk melakukan spam | Jail |
+| **Otomatis** | Spam perintah eksternal | Penggunaan [perintah eksternal](/id/learn/server-raidable) untuk melakukan spam | Jail |
+| **Otomatis** | Spam pesan yang diblokir (AutoMod) | Pesan berulang yang diblokir oleh [AutoMod Discord](#automod) | Jail |
+| *(terpisah)* | Spam multikanal | Pesan yang sama dikirim ke beberapa kanal dalam waktu singkat | Jail |
+
+:::info Spam multikanal
+**Spam multikanal** bersifat khusus: sanksinya menggantikan sanksi pemicu asal ketika spam menyebar ke beberapa kanal, hanya jika lebih berat. Menonaktifkannya juga mematikan seluruh pengawasan di tingkat server.
+:::
+
+Berikut **[sanksi yang tersedia](/id/learn/discord-sanctions)** untuk setiap keluarga atau pemicu:
+
+- **Peringatan (Warn)**: mengirim peringatan kepada anggota.
+- **Timeout**: membisukan anggota selama durasi tertentu (maksimal 28 hari, batas dari Discord).
+- **Mute**: memberikan [peran Mute](./sanctions.mdx#mute) yang diatur di servermu.
+- **Jail**: memberikan [peran Jail](./sanctions.mdx#jail) yang diatur di servermu.
+- **Kick**: mengeluarkan anggota dari server.
+- **Softban**: memban lalu langsung meng-unban anggota, sehingga pesannya terhapus.
+- **Ban**: memban anggota.
+- **Nonaktifkan**: mematikan pemicu sepenuhnya, tidak ada sanksi yang diterapkan.
+
+:::info
+**Jail** atau **Mute** tanpa peran yang diatur menjadi **Timeout**: layar menandainya dengan "**→ Timeout**". Jangan lupa mengatur peran-peran itu di tab "**Moderasi**", modul "**Sanksi**".
+:::
+
+Untuk mengembalikan semua sanksi ke default, klik "**Setel ulang**" di kanan atas layar sanksi.
+
+#### Mode lanjutan: mengatur setiap pemicu {#advanced}
+
+Jika kamu ingin sanksi berbeda untuk satu pemicu saja (misalnya memban spam tautan tetapi tetap memakai Softban untuk sebutan), beralihlah ke mode lanjutan.
+
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab "**Perlindungan**".
+3. Klik "**Atur**" di samping "**Anti-spam**".
+4. Klik "**Atur**" di samping "**Pesan**".
+5. Klik "**Lihat detail**", lalu "**Mode lanjutan**".
+6. Pilih satu pemicu atau lebih di "**Pilih pemicu yang akan diubah**", lalu atur sanksi dan durasinya.
+
+<SettingsModal name="antispamFamily" />
+
+Mode lanjutan tetap ditampilkan selama sebuah keluarga punya pengaturan yang berbeda menurut pemicunya. Untuk kembali ke mode sederhana, klik "**Mode lanjutan**" sekali lagi dan centang "**Saya mengerti, samakan keluarga**".
+
+#### Durasi sanksi {#duration}
+
+Sanksi yang punya durasi (mute, timeout, jail) memakai **durasi default**, yang ditetapkan 1 jam. Kamu bisa mengubahnya untuk seluruh anti-spam, atau memberi durasi tersendiri untuk sebuah keluarga atau pemicu.
+
+**Durasi default:**
+
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab "**Perlindungan**".
+3. Klik "**Atur**" di samping "**Anti-spam**".
+4. Klik "**Atur**" di samping "**Pesan**".
+5. Pilih durasi di pemilih "**Durasi default**" (Permanen, 5 menit, 1 jam, atau 1 hari), atau "**Nilai kustom**" untuk mengetik durasimu sendiri (misalnya `30m`, `2h`, `7d`).
+
+**Durasi tersendiri untuk keluarga atau pemicu:** di jendela yang dibuka oleh "**Ubah**" (atau oleh mode lanjutan), pilih sebuah "**Durasi**", atau ketik "**Durasi kustom**". Opsi "**Default (durasi global)**" kembali ke durasi default.
+
+:::info
+- Durasi kustom minimal **1 menit**.
+- "**Permanen**" pada Timeout diturunkan menjadi 28 hari, batas maksimum yang diizinkan Discord.
+- Durasi diabaikan untuk sanksi yang tidak punya durasi (peringatan, kick, softban, ban).
+- Saat spam multikanal mengambil alih, durasinyalah yang berlaku.
+:::
+
+### Pesan sanksi publik <span className="badge-premium">Premium</span> {#public-message}
+
+Secara default, setiap sanksi anti-spam diumumkan lewat **pesan publik** di kanal (misalnya "anggota di-mute"). Server [Premium](/id/premium) bisa menyembunyikannya agar moderasi lebih halus.
+
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab "**Perlindungan**".
+3. Klik "**Atur**" di samping "**Anti-spam**".
+4. Klik "**Atur**" di samping "**Pesan**".
+5. Klik "**Nonaktifkan**" di samping "**Pesan sanksi publik**".
+
+:::info
+Pengaturan ini dipakai bersama dengan [filter gambar ScamLens](./scam-images.md): menonaktifkannya juga menyembunyikan pengumuman gambar penipuan yang dihapus.
+:::
+
+## 🧵 Anti-spam utas {#threads}
+
+Anggota yang membuat terlalu banyak utas atau postingan forum dalam waktu singkat menerima sanksi pilihanmu. Utas dari rentetan itu dihapus, begitu juga utas yang dia buat dalam 5 menit berikutnya.
+
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab "**Perlindungan**".
+3. Klik "**Atur**" di samping "**Anti-spam**".
+4. Klik "**Atur**" di samping "**Utas dan postingan**".
+5. Klik "**Aktifkan**", lalu atur "**Batas**" dan "**Sanksi**".
+
+- **Batas**: 3, 5, 10, atau 20 utas dan postingan yang dibuat satu anggota dalam 60 detik. Default 5.
+- **Sanksi**: semua sanksi tersedia, default jail. Untuk sanksi yang punya durasi, pilih salah satu atau ketik durasimu sendiri (minimal 1 menit). "**Hanya hapus utas**" menghapus utas tanpa menyanksi anggota.
+
+Kanal, peran, dan anggota yang diabaikan anti-spam berlaku di sini: utas mengikuti kanal atau forumnya. Selama belum ada peran atau anggota yang diabaikan, tim server tidak disasar, dan izin **Kelola Utas** dihitung sebagai tim. Bot dan pemilik server tidak pernah disasar.
+
+:::warning Izin yang diperlukan
+Tanpa izin **Kelola Utas**, RaidProtect tidak bisa menghapus utas dari rentetan, dan dia tidak melihat utas privat.
+:::
+
+## 🔗 Anti-spam undangan {#invites}
+
+Anggota yang membuat terlalu banyak undangan dalam waktu singkat menerima sanksi pilihanmu. Undangan dari rentetan itu dihapus, begitu juga undangan yang dia buat dalam 5 menit berikutnya.
+
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab "**Perlindungan**".
+3. Klik "**Atur**" di samping "**Anti-spam**".
+4. Klik "**Atur**" di samping "**Undangan**".
+5. Klik "**Aktifkan**", lalu atur "**Batas**", "**Bot**", dan "**Sanksi**".
+
+Layar yang sama terbuka dari [perintah `/invites`](./invites.md), bersama [batas otomatis](./invites.md#auto-limit) undangan. Kedua pengaturan ini berdiri sendiri: batas menjaga server di bawah sejumlah undangan, anti-spam menyanksi siapa pun yang membuat terlalu banyak sekaligus.
+
+- **Batas**: 3, 5, 10, atau 20 undangan yang dibuat satu anggota dalam 60 detik, atau angka pilihanmu antara 2 dan 50. Default 5.
+- **Bot**: bot yang membuat undangan (pelacak undangan, kemitraan) diabaikan secara default. Kamu bisa menghitungnya seperti anggota: izinnya lalu tidak melindunginya lagi, hanya "**Abaikan**" dan peran di atas RaidProtect yang melindunginya.
+- **Sanksi**: semua sanksi tersedia, default jail. Untuk sanksi yang punya durasi, pilih salah satu atau ketik durasimu sendiri (minimal 1 menit). "**Hanya hapus undangan**" menghapus undangan tanpa menyanksi anggota.
+
+Kanal, peran, dan anggota yang diabaikan anti-spam berlaku di sini. Selama belum ada peran atau anggota yang diabaikan, tim server tidak disasar. Pemilik server tidak pernah disasar.
+
+:::warning Izin yang diperlukan
+- Tanpa izin **Kelola Kanal**, Discord tidak memberi tahu RaidProtect tentang undangan yang dibuat: anti-spam tidak melihat apa pun.
+- Tanpa izin **Kelola Server**, RaidProtect tidak bisa menghapus undangan dari rentetan.
+:::
+
+## 🔎 Mensimulasikan spam {#simulation}
+
+Seorang anggota melakukan spam tanpa disanksi, atau sebaliknya ada anggota yang disanksi secara keliru? **Simulasi** memberi tahu apakah anti-spam akan aktif dalam situasi tertentu, dan mengapa.
+
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab "**Perlindungan**".
+3. Klik "**Atur**" di samping "**Anti-spam**".
+4. Klik "**Atur**" di samping "**Pesan**".
+5. Klik "**Simulasi**".
+6. Pilih "**Anggota yang diuji**", "**Kanal yang diuji**", dan "**Jenis spam**".
+
+<SettingsModal name="antispamSimulate" />
+
+Simulasi memeriksa izin, pengecualian, dan sanksi yang direncanakan.
+
+Hasilnya juga menunjukkan **puncak satu jam terakhir** untuk anggota itu, dalam persentase dari ambang, lalu hasil akhir dan sanksi yang akan diterapkan.
+
+:::warning Izin yang diperlukan
+Anti-spam tidak menyanksi siapa pun jika RaidProtect tidak memiliki sekaligus izin `Ban Anggota`, `Kick Anggota`, dan `Timeout Anggota`.
+:::
+
+## 🤖 AutoMod Discord {#automod}
+
+RaidProtect bekerja sama dengan **AutoMod Discord**:
+
+- **Spam pesan yang diblokir**: saat seorang anggota terus-menerus mengirim pesan yang diblokir oleh aturan AutoMod-mu, pemicu "**Spam pesan yang diblokir (AutoMod)**" menyanksinya (keluarga **Otomatis**). Untuk itu, aturan AutoMod harus mengirim **peringatannya** ke kanal yang bisa dilihat RaidProtect: lewat peringatan itulah kami mengenali pesan yang diblokir.
+- **Peringatan untuk setiap pesan yang diblokir**: jika sanksi aktif di servermu, setiap pesan yang diblokir oleh aturan AutoMod dicatat sebagai peringatan di riwayat anggota, kecuali aturan tersebut sudah menerapkan timeout. Anggota tidak menerima pesan langsung untuk peringatan ini. Detail selengkapnya ada di halaman [sanksi](./sanctions.mdx).
+
+## 🐢 Slowmode preventif <span className="badge-premium">Premium</span> {#slowmode}
+
+Untuk menenangkan kanal yang sangat ramai tanpa menyanksi siapa pun, [slowmode preventif](./slowmode.md) (Premium) menyesuaikan slowmode kanalmu secara otomatis menurut laju pesannya.
+
+## 📑 Log anti-spam {#logs}
+
+Setiap sanksi dikirim ke kanal log-mu, dengan jenis spam sebagai alasannya. Untuk semua sanksi kecuali peringatan, sebuah file berisi pesan yang dihapus dilampirkan: kamu bisa mengunduhnya atau membukanya.
+
+Untuk utas dan undangan, log menyebutkan anggotanya dan mendaftar apa yang dihapus. Jika anggota itu membuat lagi dalam 5 menit berikutnya, log kedua mendaftarkannya juga.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="animator" label="Diringkas" default>
+
+![Tangkapan layar log anti-spam](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
+
+  </TabItem>
+  <TabItem value="moderator" label="Dibuka">
+
+![Tangkapan layar log anti-spam yang dibuka](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Pertanyaan yang sering diajukan {#faq}
+
+### Apakah anti-spam berfungsi tanpa konfigurasi?
+
+Cukup aktifkan, saat perintah `/setup` atau di `/settings`, tab Perlindungan. Anti-spam lalu memakai preset Standar, yang cocok untuk sebagian besar server. Setelah itu kamu bisa mengganti preset atau menyesuaikan setiap keluarga.
+
+### Apakah anti-spam punya tingkat keamanan (tinggi, sedang, rendah)?
+
+Tidak ada tingkat sensitivitas: anti-spam hanya aktif atau nonaktif. Sebagai gantinya, tersedia tiga preset sanksi (Lunak, Standar, dan Ketat), dan setiap keluarga atau pemicu bisa diberi sanksinya sendiri.
+
+### Bisakah kanal atau anggota tertentu dikecualikan dari anti-spam?
+
+Bisa, kamu dapat mengabaikan kanal, kategori, peran, atau anggota tertentu. Kanal yang namanya mengandung "spam" diabaikan secara otomatis. Staf (Administrator, Kelola Server, Kelola Pesan) diabaikan selama kamu belum menambahkan peran atau anggota apa pun ke daftar.
+
+### Bisakah sanksi untuk spam dipilih?
+
+Bisa. Pilih sebuah preset, atur sanksi setiap keluarga, atau beralih ke mode lanjutan untuk mengatur setiap pemicu, dari peringatan sampai ban. Kamu juga bisa menonaktifkan sebuah pemicu sepenuhnya dan memberi masing-masing durasinya sendiri.
+
+### Mengapa seorang anggota tidak disanksi?
+
+Gunakan [simulasi](#simulation): simulasi memeriksa izin RaidProtect, hierarki peran, pengecualian, kanal, dan sanksi untuk jenis spam tersebut, lalu menunjukkan puncak aktivitas anggota dibandingkan dengan ambang.

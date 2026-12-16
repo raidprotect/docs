@@ -1,0 +1,196 @@
+---
+title: Списък на командите
+---
+
+import CommandCopy from '@site/src/components/CommandCopy';
+
+<CommandCopy />
+
+Всички команди на RaidProtect, групирани по категории. Натисни името на команда, за да стигнеш до подробната ѝ документация.
+
+## Легенда на прототипите {#legend}
+
+- `(arg)`: **задължителен** аргумент.
+- `[arg]`: **незадължителен** аргумент.
+- `[--flag]`: незадължителен булев флаг (slash: `flag: true`, съобщение: `--flag`).
+- `[--flag=value]`: незадължителен флаг със стойност.
+- `(@member)` / `(#channel)` / `(@&role)`: префикс, указващ очаквания вид.
+
+---
+
+## Настройка и инсталиране {#config}
+
+| Команда | Прототип | Описание |
+|---|---|---|
+| [`/setup`](./setup.md#install) | `/setup` | Стартира насочваното инсталиране, за да се включи RaidProtect в сървъра. |
+| [`/settings`](./setup.md#settings) | `/settings` | Отваря интерактивното меню, за да променяш конфигурацията по всяко време. |
+| [`/honeypot`](./features/honeypot.md#config) | `/honeypot` | Настройва капан-канала HoneyPot. |
+| [`/tagrole`](./features/tag-role.md) | `/tagrole` | Настройва ролята, давана на членовете, които носят тага на сървъра. |
+| [`/display public`](./features/display.mdx) | `/display public` | Управлява публичните информационни панели на RaidProtect. |
+| [`/display staff`](./features/display.mdx#staff) | `/display staff` | Управлява панелите, предназначени само за екипа (DISCON, вътрешни съобщения). |
+| [`/discon`](./features/discon.md) | `/discon` | Поставя панела DISCON, който настройва нивото на опасност на сървъра. |
+| [`/audit`](./features/audit.md) | `/audit` | Анализира сигурността на сървъра и предлага да поправи слабостите в конфигурацията. |
+
+## Модерация {#moderation}
+
+### Санкции
+
+| Команда | Прототип | Описание |
+|---|---|---|
+| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Банва потребител, завинаги или за посочената продължителност. |
+| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Банва потребител за определена продължителност. |
+| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Банва, после разбанва член, за да изтрие съобщенията му. |
+| [`/unban`](./features/moderation.mdx#unban) | `/unban (@user) [--silent] [reason]` | Вдига бан. |
+| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--delete-invites] [--silent] [reason]` | Изгонва член от сървъра. |
+| [`/mute`](./features/moderation.mdx#timeout) | `/mute (@member) (duration) [--force-timeout] [--silent] [reason]` | Заглушава член (роля за мют или timeout на Discord). |
+| [`/unmute`](./features/moderation.mdx#untimeout) | `/unmute (@member) [--silent] [reason]` | Премахва мюта / timeout на член. |
+| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--delete-invites] [--silent] [reason]` | Праща член в затвора чрез ролята за затвор. |
+| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]` | Праща член в затвора за определена продължителност. |
+| [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@member) [--silent] [reason]` | Освобождава член от затвора. |
+| [`/reverify`](./features/captcha.md#reverify) | `/reverify (@member) [reason]` | Връща член на captcha: след проверката си получава ролите си обратно. |
+| [`/warn`](./features/moderation.mdx#warn) | `/warn (@member) [--silent] [reason]` | Официално предупреждава член с ЛС. |
+
+### Инструменти за модерация
+
+| Команда | Прототип | Описание |
+|---|---|---|
+| [`/clear`](./features/moderation.mdx#clear) | `/clear (amount) [@user]` | Изтрива от 2 до 100 съобщения в канал. |
+| [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | Извлича последното изтрито съобщение в канала или на потребител (30 мин, 24 ч с Премиум; изисква [кеширане на съобщенията](./features/logs.md#cache)). |
+| [`/modview`](./features/moderation.mdx#modview) | `/modview (@user) [public]` | Отваря централизиран модераторски изглед на член (санкции, бележка, snipe), който да запазиш за себе си или да публикуваш в канала. |
+| [`/note`](./features/moderation.mdx#note) | `/note (@user)` | Добавя или променя вътрешната модераторска бележка за член. |
+| [`/nick`](./features/moderation.mdx#nick) | `/nick (@user) [pseudo]` | Сменя прякора на член в сървъра (празно, за да се нулира). |
+| [`/onduty`](./features/moderation.mdx#onduty) | `/onduty` | Добавя или премахва ролята „на смяна“ на модератора, който я използва. |
+
+### Заключване на канали
+
+| Команда | Прототип | Описание |
+|---|---|---|
+| [`/lock`](./features/channel-lock.md#lock) | `/lock [#channel] [duration] [reason] [--silent]` | Заключва канал, за да не могат да се изпращат съобщения (продължителността е по желание). |
+| [`/unlock`](./features/channel-lock.md#unlock) | `/unlock [#channel] [reason] [--silent]` | Отключва преди това заключен канал. |
+| [`/slowmode`](./features/moderation.mdx#slowmode) | `/slowmode (delay) [duration] [#channel] [reason] [--silent]` | Включва или променя бавния режим на канал (продължителността на прилагане е по желание). |
+
+## История на санкциите {#sanctions}
+
+| Команда | Прототип | Описание |
+|---|---|---|
+| [`/sanctions search`](./features/sanctions.mdx#search) | `/sanctions search [@user] [@moderator] [type] [reason] [date] [status] [moderator_type] [public]` | Търси в историята с филтри (потребител, модератор, вид, дата, статус…). |
+| [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id) [public]` | Показва подробностите за санкция. |
+| [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | Променя причината или продължителността на съществуваща санкция. |
+| [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | Премахва санкция от историята. |
+| [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason] [type] [@moderator] [moderator_type] [status]` | Изчиства досието на член или на целия сървър (само собственикът), по желание филтрирано. Текущите санкции се запазват. |
+| [`/sanctions stats`](./features/sanctions.mdx#stats) | `/sanctions stats [period] [@moderator] [public]` | Статистика на санкциите в сървъра за период от 7 дни до 12 месеца: графика, видове, най-засегнати модератори и членове. |
+| [`/my-sanctions`](./features/utilities.mdx#my-sanctions) | `/my-sanctions` | Позволява на член да види собствените си санкции. |
+| [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | Свързва акаунтите на един и същ човек, за да споделят санкциите си (Identity Update, в експериментален етап, наличен в бета). |
+
+## Анти-рейд {#antiraid}
+
+| Команда | Прототип | Описание |
+|---|---|---|
+| [`/raidmode`](./features/raid-mode.md#raid-mode) | `/raidmode [status] [duration]` | Включва или изключва режима срещу рейд, който блокира или филтрира новите присъединявания. |
+| [`/joinlock`](./features/join-lock.mdx) | `/joinlock [status]` | Затваря за неопределено време достъпа до сървъра за нови членове. |
+| [`/dmlock`](./features/dm-lock.mdx) | `/dmlock` | Включва или изключва постоянното затваряне на ЛС на сървъра. |
+| [`/dmlock-info`](./features/dm-lock.mdx#info) | `/dmlock-info` | Информира членовете за състоянието на затварянето на ЛС. |
+
+## Удостоверяване {#auth}
+
+| Команда | Прототип | Описание |
+|---|---|---|
+| [`/auth`](./features/authentication-manager.mdx#auth) | `/auth [role]` | Удостоверяваш се, за да получиш защитена роля. |
+| [`/auth-profile`](./features/authentication-manager.mdx#auth-profile) | `/auth-profile` | Управлява профила ти за удостоверяване (PIN, OTP, passkey). |
+| [`/auth-settings`](./features/authentication-manager.mdx#auth-settings) | `/auth-settings` | Настройва защитените роли и упълномощените потребители. |
+
+## Bypass {#bypass}
+
+| Команда | Прототип | Описание |
+|---|---|---|
+| [`/bypass captcha`](./features/captcha.md#bypass) | `/bypass captcha [@user]` | Позволява на потребител да се присъедини, без да минава captcha. |
+| [`/bypass minage`](./features/onboarding.md#bypass-minage) | `/bypass minage [@user]` | Позволява на потребител да се присъедини, без да отговаря на минималната възраст. |
+| [`/bypass raid`](./features/raid-mode.md#bypass-raid) | `/bypass raid [@user]` | Позволява на потребител да се присъедини въпреки режима срещу рейд (изисква режима на изгонване). |
+| [`/bypass bot`](./features/onboarding.md#bypass-bot) | `/bypass bot [bot]` | Позволява на бот да се присъедини въпреки изгонването на ботове (собственик на сървъра или, според [управлението на влизането на ботове](./features/onboarding.md#bots), други членове). |
+
+## Помощни {#utilities}
+
+| Команда | Прототип | Описание |
+|---|---|---|
+| [`/userinfo`](./features/utilities.mdx#userinfo) | `/userinfo [@user]` | Показва информацията за потребител. |
+| [`/serverinfo`](./features/utilities.mdx#serverinfo) | `/serverinfo` | Показва информацията за сървъра. |
+| [`/discord-sanctions`](./features/utilities.mdx#discord-sanctions) | `/discord-sanctions [@user]` | Показва санкциите на Discord (DSA) на потребител или общата статистика без потребител. |
+| [`/inviteinfo`](./features/utilities.mdx#inviteinfo) | `/inviteinfo (invite)` | Показва информацията за покана в Discord (код или връзка). |
+| [`/invites`](./features/invites.md) | `/invites` | Показва статистиката на поканите на сървъра спрямо ограничението от 1 000 и създава разширени покани. |
+| [`/roleinfo`](./features/utilities.mdx#roleinfo) | `/roleinfo (@&role)` | Показва картата на роля: опасни разрешения, overrides на каналите, настройки, които я използват. |
+| [`/channel info`](./features/utilities.mdx#channel-info) | `/channel info [#channel]` | Показва картата на канал: достъп, overrides на ролите, настройки, които го използват. |
+| [`/emojis info`](./features/utilities.mdx#emojis-info) | `/emojis info (emoji)` | Показва картата на емотикон: автор, разрешени роли, места в сървъра. |
+| [`/emojis roles`](./features/utilities.mdx#emojis-roles) | `/emojis roles (emoji)` | Избира ролите, които могат да използват емотикон на сървъра. |
+| [`/prune`](./features/utilities.mdx#prune) | `/prune [duration]` | Премахва неактивни членове чрез интерактивно меню. |
+| [`/channel duplicate`](./features/utilities.mdx#channel-duplicate) | `/channel duplicate (#channel)` | Дублира канал с настройките и разрешенията му. |
+| [`/channel clear`](./features/utilities.mdx#channel-clear) | `/channel clear (#channel)` | Изтрива и създава наново канал в идентичен вид. |
+| [`/block add`](./features/utilities.mdx#block-add) | `/block add [@user] [reason]` | Забранява на потребител да използва определени функции. |
+| [`/block remove`](./features/utilities.mdx#block-remove) | `/block remove [@user] [reason]` | Вдига блокирането на потребител. |
+| [`/block list`](./features/utilities.mdx#block-list) | `/block list` | Изброява блокираните потребители. |
+| [`/report`](./features/reports.md) | `/report (@member)` | Позволява на членовете да подадат сигнал за член към модерацията (причината се въвежда в прозорец). |
+
+## Информация и помощ {#info}
+
+| Команда | Прототип | Описание |
+|---|---|---|
+| [`/about`](./readme.mdx) | `/about` | Показва обща информация за RaidProtect. |
+| [`/help`](./readme.mdx) | `/help` | Показва общата помощ за RaidProtect. |
+| [`/invite`](./useful-links/index.mdx) | `/invite` | Показва полезните връзки (покана, поддръжка, страница на бота). |
+| [`/transparency`](./features/transparency.md#command) | `/transparency` | Показва последния доклад за прозрачност на модерацията на сървъра. |
+| [`/changelog`](./changelog.mdx) | `/changelog` | Разглежда списъка с промените на RaidProtect. |
+| [`/feedback`](./features/utilities.mdx#feedback) | `/feedback` | Споделя мнение, предложение или сигнал за бъг. |
+| [`/privacy`](./features/utilities.mdx#privacy) | `/privacy` | Показва какво RaidProtect пази за този сървър. |
+
+## Контекстни менюта {#context-menus}
+
+Някои действия се отварят с щракване с десния бутон, в менюто **Приложения**:
+
+- Върху член: **Отвори Modview** ([модераторски изглед](./features/moderation.mdx#modview)), **Sanction User** ([санкция в един прозорец](./features/moderation.mdx#context-menu)), **Discord Sanctions** ([санкции на Discord](./features/utilities.mdx#discord-sanctions)), **Send to captcha** ([връщане към captcha](./features/captcha.md#reverify)) и **Report User** ([сигнал](./features/reports.md)).
+- Върху съобщение: **Report Message** ([сигнал](./features/reports.md)).
+
+---
+
+## ⚙️ Два начина за използване на команда {#usage}
+
+Честите команди за модерация съществуват в два формата: като slash команда и като съобщение с префикс. Останалите, като `/sanctions`, `/snipe` или `/audit`, се използват само като slash. [Списъкът с командите чрез съобщения](./guides/prefix.md#activated) показва кои приемат префикс.
+
+### Slash команди: най-простият начин {#slash}
+
+Напиши `/` в канал, избери командата и **Discord ти предлага всеки параметър в отделен интерфейс** (селектор на потребител, селектор на канал, автоматично допълване за продължителностите и т.н.). Това е препоръчваният начин по подразбиране: нищо не се налага да помниш.
+
+```
+/ban @member reason: спам с измами
+```
+
+### Команди чрез съобщения: най-сложният начин {#prefix}
+
+След като [командите чрез съобщения са включени в `/settings`](./guides/prefix.md), можеш да пишеш командите и като обикновени съобщения (`?ban …`, `?kick …` и т.н.). Няма графичен интерфейс: трябва да **знаеш синтаксиса** (позиционни аргументи, именувани флагове, свободен аргумент в края на реда). В замяна е по-бърз от клавиатурата за модераторите, които владеят командите.
+
+#### Позиционни аргументи
+
+Подават се в реда на прототипа, без име. Това са основните аргументи на командата.
+
+```
+?ban 123456789012345678
+?slowmode 10s
+```
+
+#### Именувани флагове (`--name=value`)
+
+За второстепенните опции. Флаговете могат да се поставят **навсякъде** в командата, в произволен ред.
+
+- `--silent` (булев): просто включва опцията.
+- `--delete-messages=7d`: подава стойност на опцията.
+
+```
+?ban @member --delete-messages=7d --silent причина за бана
+?tempban @member 1d --silent направи го отново
+```
+
+#### Аргумент „rest“ (свободен текст)
+
+Последният аргумент на някои команди (обикновено `[reason]`) улавя **всичко, което напишеш след него**, включително интервалите, без да са нужни кавички.
+
+```
+?warn @member отново си нарушил правило 3 на сървъра
+```

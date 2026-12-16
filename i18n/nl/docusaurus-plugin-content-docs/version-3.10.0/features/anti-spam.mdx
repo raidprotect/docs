@@ -1,0 +1,305 @@
+---
+title: Antispam
+description: "De antispam van RaidProtect detecteert en bestraft automatisch spam op je Discord-server: flood, links, vermeldingen, selfbots en spam over meerdere kanalen."
+---
+
+import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<AntiSpamMockup />
+
+De **antispam** van RaidProtect detecteert en bestraft automatisch [spam](/nl/learn/spam-discord) op je Discord-server: een stortvloed aan berichten, een overspoeld scherm, kopiëren en plakken, links, massale vermeldingen, [selfbots](/nl/learn/self-bot) en spam die over meerdere kanalen is verspreid. Eenmaal ingeschakeld regelt hij alles zonder dat een moderator hoeft in te grijpen.
+
+## ❓ Hoe werkt de antispam? {#working}
+
+We analyseren elk bericht door het te vergelijken met de recente berichten van de afzender.
+
+- **Tien triggers**: elk type spam heeft zijn eigen trigger (spam, flood, bestanden, duplicaten, links, vermeldingen, selfbot, externe commando's, door AutoMod geblokkeerde berichten, meerdere kanalen). De details staan in de [tabel met triggers](#triggers).
+- **Vier families**: de triggers zijn gegroepeerd naar aard (**Overmaat**, **Spam**, **Geautomatiseerd** en **Spam over meerdere kanalen**), zodat je de sancties met een paar klikken instelt.
+- **De zwaarste sanctie wint**: als spam meerdere triggers tegelijk overschrijdt, passen we de strengste sanctie toe.
+- **Duidelijke reden**: de reden van de sanctie vermeldt het type spam dat is gedetecteerd.
+- **Logs**: elke sanctie wordt samen met de verwijderde berichten naar je logkanaal gestuurd (zie [de logs](#logs)).
+
+De antispam staat **standaard uit**. Je zet hem aan tijdens het [commando `/setup`](../setup.md) als je hem aanvinkt, of op elk moment via `/settings`.
+
+## 🛡️ De antispam instellen {#config}
+
+De antispam vind je in het tabblad “**Bescherming**” van `/settings`. Het scherm is een menu, met een item per type spam:
+
+- “**Berichten**”: spam in kanalen (flood, duplicaten, links, vermeldingen, selfbots enz.). Het scherm bevat de schakelaar, de sancties, de voorinstelling, de standaardduur, het openbare sanctiebericht en de simulatie.
+- “**Threads en posts**”: threads en forumposts in een burst aanmaken (zie [Threadantispam](#threads)).
+- “**Uitnodigingen**”: uitnodigingen in een burst aanmaken (zie [Uitnodigingsantispam](#invites)).
+- “**Aankomsten**”: massale aankomsten worden afgehandeld door de [Auto RaidMode](./raid-mode.md), die de knop opent.
+
+Onder de items verzamelt “**Negeren**” de kanalen, rollen en leden die geen enkele antispam van het menu in de gaten houdt.
+
+<Settings start="antispam" />
+
+### De antispam in- of uitschakelen {#toggle}
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Bescherming**”.
+3. Klik op “**Instellen**” naast “**Antispam**”.
+4. Klik op “**Instellen**” naast “**Berichten**”.
+5. Klik rechtsboven in het scherm op “**Inschakelen**” (of “**Uitschakelen**”).
+
+### Een voorinstelling kiezen {#presets}
+
+De eenvoudigste manier om de antispam in te stellen is een **voorinstelling** kiezen. Die legt in één keer de sanctie van elke familie vast:
+
+| Voorinstelling | Overmaat | Spam | Geautomatiseerd | Spam over meerdere kanalen |
+|---|---|---|---|---|
+| **Mild** | Waarschuwing | Time-out | Jail | Time-out |
+| **Standaard** *(standaard)* | Time-out | Time-out | Jail | Jail |
+| **Streng** *(niet aanbevolen)* | Softban | Ban | Ban | Ban |
+
+De voorinstelling **Mild** kickt of bant nooit: hooguit een time-out of de jail.
+
+Standaard houdt RaidProtect het lid vast zonder het weg te sturen: een fout-positief kost het lid zijn plek op de server niet. Een Jail zonder ingestelde rol wordt een Time-out. Een server die zijn eigen sanctie had gekozen, behoudt die, en servers die al op Streng staan, behouden de ban van geautomatiseerde accounts.
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Bescherming**”.
+3. Klik op “**Instellen**” naast “**Antispam**”.
+4. Klik op “**Instellen**” naast “**Berichten**”.
+5. Kies een voorinstelling in de keuzelijst “**Kies een voorinstelling**”.
+
+De keuzelijst toont “**Aangepast**” wanneer je instellingen met geen enkele voorinstelling overeenkomen. In dat geval overschrijft het toepassen van een voorinstelling je instellingen: we vragen je dat te bevestigen door “**Begrepen, voorinstelling toepassen**” aan te vinken. De duren die eigen zijn aan bepaalde triggers vallen dan terug op de [standaardduur](#duration).
+
+<SettingsModal name="antispamPreset" />
+
+### Genegeerde kanalen, rollen en leden beheren {#ignore}
+
+Je kunt bepaalde kanalen, rollen of leden uitsluiten van het antispamtoezicht.
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Bescherming**”.
+3. Klik op “**Instellen**” naast “**Antispam**”.
+4. Kies onder “**Negeren**” je uitzonderingen in de keuzelijsten “**Genegeerde kanalen**”, “**Genegeerde rollen**” en “**Genegeerde leden**” (maximaal 25 per lijst).
+
+De kanaalkiezer accepteert **categorieën** (al hun kanalen worden dan genegeerd), evenals spraakkanalen, stages en forums. Threads volgen hun bovenliggende kanaal.
+
+:::info Wie wordt automatisch genegeerd?
+- Kanalen waarvan de naam “**spam**” bevat (bij een thread telt de naam van het bovenliggende kanaal). Met de schakelaar “**"Spam"-kanalen negeren**” onder “**Negeren**” houd je ook die in de gaten.
+- Leden die RaidProtect niet kan modereren (rol hoger dan die van RaidProtect).
+- De **staff** (machtiging `Beheerder`, `Server beheren` of `Berichten beheren`), **zolang er geen rol of lid wordt genegeerd**. Zodra je een rol of lid aan de lijst toevoegt, telt alleen die lijst: staffleden die er niet in staan, kunnen dan worden bestraft. Een regel onder de keuzelijsten geeft aan welk van de twee gevallen geldt.
+:::
+
+### Sancties per trigger instellen {#triggers}
+
+De details van de sancties open je vanuit het scherm “**Berichten**”.
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Bescherming**”.
+3. Klik op “**Instellen**” naast “**Antispam**”.
+4. Klik op “**Instellen**” naast “**Berichten**”.
+5. Klik rechts van “**Sancties**” op “**Details bekijken**”.
+6. Klik op “**Bewerken**” naast de familie die je wilt instellen en kies daarna de “**Sanctie**” en, indien nodig, de “**Duur**”.
+
+<Settings start="antispamSanctions" />
+
+Elke familie groepeert triggers van dezelfde aard. Dit zijn de triggers die we detecteren, met hun standaardsanctie (voorinstelling **Standaard**):
+
+| Familie | Trigger | Wat wordt gedetecteerd | Standaardsanctie |
+|---|---|---|---|
+| **Overmaat** | Spam | Te veel berichten in korte tijd. Emoji's, stickers en berichten met wartaal (een herhaald teken, woorden in een lus) tellen ook mee. | Time-out |
+| **Overmaat** | Flood (scherm vol) | Berichten die het scherm vullen: lange teksten, afbeeldingen, linkvoorbeelden, stickers | Time-out |
+| **Overmaat** | Spam met bestanden | Massaal versturen van bestanden of afbeeldingen | Time-out |
+| **Spam** | Spam met dubbele berichten | Gekopieerde en geplakte of bijna identieke berichten | Time-out |
+| **Spam** | Spam met links | Massaal versturen van links (een Discord-uitnodiging telt als een link, ook zonder `https://`, meerdere secties van dezelfde pagina tellen maar één keer en andere Discord-links en GIF's blijven neutraal) | Time-out |
+| **Spam** | Spam met vermeldingen | Massale vermeldingen | Time-out |
+| **Geautomatiseerd** | Spam via selfbot | Gebruik van [selfbots](/nl/learn/self-bot) om te spammen | Jail |
+| **Geautomatiseerd** | Spam met externe commando's | Gebruik van [externe commando's](/nl/learn/server-raidable) om te spammen | Jail |
+| **Geautomatiseerd** | Spam van geblokkeerde berichten (AutoMod) | Herhaaldelijk berichten die door de [AutoMod van Discord](#automod) zijn geblokkeerd | Jail |
+| *(apart)* | Spam over meerdere kanalen | Hetzelfde bericht in korte tijd in meerdere kanalen geplaatst | Jail |
+
+:::info Spam over meerdere kanalen
+**Spam over meerdere kanalen** is bijzonder: de sanctie vervangt die van de oorspronkelijke trigger wanneer de spam meerdere kanalen raakt, maar alleen als ze strenger is. Als je hem uitschakelt, valt ook al het toezicht op serverniveau weg.
+:::
+
+Dit zijn de **[beschikbare sancties](/nl/learn/discord-sanctions)** voor elke familie of trigger:
+
+- **Waarschuwing (Warn)**: stuurt het lid een waarschuwing.
+- **Time-out**: dempt het lid voor een ingestelde duur (maximaal 28 dagen, de limiet van Discord).
+- **Mute**: geeft de [Mute-rol](./sanctions.mdx#mute) die op je server is ingesteld.
+- **Jail**: geeft de [Jail-rol](./sanctions.mdx#jail) die op je server is ingesteld.
+- **Kick**: stuurt het lid van de server.
+- **Softban**: bant het lid en heft de ban direct weer op, waardoor zijn of haar berichten worden verwijderd.
+- **Ban**: bant het lid.
+- **Uitschakelen**: schakelt de trigger volledig uit, er wordt geen sanctie toegepast.
+
+:::info
+Een **Jail** of **Mute** zonder ingestelde rol wordt een **Time-out**: het scherm geeft dat aan met “**→ Time-out**”. Stel die rollen in via het tabblad “**Moderatie**”, module “**Sancties**”.
+:::
+
+Om alle sancties terug te zetten naar de standaardwaarden, klik je rechtsboven in het sanctiescherm op “**Resetten**”.
+
+#### Geavanceerde modus: elke trigger afzonderlijk instellen {#advanced}
+
+Wil je voor één enkele trigger een andere sanctie (bijvoorbeeld linkspam bannen, maar een Softban houden voor vermeldingen), schakel dan over naar de geavanceerde modus.
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Bescherming**”.
+3. Klik op “**Instellen**” naast “**Antispam**”.
+4. Klik op “**Instellen**” naast “**Berichten**”.
+5. Klik op “**Details bekijken**” en daarna op “**Geavanceerde modus**”.
+6. Kies een of meer triggers in “**Selecteer de triggers om te wijzigen**” en stel daarna hun sanctie en duur in.
+
+<SettingsModal name="antispamFamily" />
+
+De geavanceerde modus blijft zichtbaar zolang een familie per trigger andere instellingen heeft. Om terug te keren naar de eenvoudige modus, klik je nogmaals op “**Geavanceerde modus**” en vink je “**Begrepen, families gelijktrekken**” aan.
+
+#### Duur van sancties {#duration}
+
+Sancties met een duur (mute, time-out, jail) gebruiken de **standaardduur**, ingesteld op 1 uur. Je kunt die wijzigen voor de hele antispam, of een eigen duur geven aan een familie of een trigger.
+
+**Standaardduur:**
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Bescherming**”.
+3. Klik op “**Instellen**” naast “**Antispam**”.
+4. Klik op “**Instellen**” naast “**Berichten**”.
+5. Kies een duur in de keuzelijst “**Standaardduur**” (Permanent, 5 minuten, 1 uur of 1 dag), of “**Aangepaste waarde**” om je eigen duur in te voeren (bijvoorbeeld `30m`, `2h`, `7d`).
+
+**Eigen duur voor een familie of een trigger:** kies in het venster dat “**Bewerken**” opent (of de geavanceerde modus) een “**Duur**”, of voer een “**Eigen duur**” in. De optie “**Standaard (algemene duur)**” keert terug naar de standaardduur.
+
+:::info
+- Een aangepaste duur moet **minimaal 1 minuut** zijn.
+- “**Permanent**” bij een Time-out wordt teruggebracht tot 28 dagen, het maximum dat Discord toestaat.
+- De duur wordt genegeerd bij sancties die er geen hebben (waarschuwing, kick, softban, ban).
+- Wanneer de spam over meerdere kanalen het overneemt, geldt zijn duur.
+:::
+
+### Openbaar sanctiebericht <span className="badge-premium">Premium</span> {#public-message}
+
+Standaard wordt elke sanctie van de antispam aangekondigd met een **openbaar bericht** in het kanaal (bijvoorbeeld “lid is gemute”). [Premium](/nl/premium)-servers kunnen dat verbergen voor discretere moderatie.
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Bescherming**”.
+3. Klik op “**Instellen**” naast “**Antispam**”.
+4. Klik op “**Instellen**” naast “**Berichten**”.
+5. Klik op “**Uitschakelen**” naast “**Openbaar sanctiebericht**”.
+
+:::info
+Deze instelling wordt gedeeld met het [afbeeldingsfilter van ScamLens](./scam-images.md): als je haar uitschakelt, worden ook de aankondigingen van verwijderde oplichtingsafbeeldingen verborgen.
+:::
+
+## 🧵 Threadantispam {#threads}
+
+Een lid dat in korte tijd te veel threads of forumposts aanmaakt, krijgt de sanctie van jouw keuze. De threads van de burst worden verwijderd, net als die het lid in de 5 minuten daarna aanmaakt.
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Bescherming**”.
+3. Klik op “**Instellen**” naast “**Antispam**”.
+4. Klik op “**Instellen**” naast “**Threads en posts**”.
+5. Klik op “**Inschakelen**” en stel daarna de “**Drempel**” en de “**Sanctie**” in.
+
+- **Drempel**: 3, 5, 10 of 20 threads en posts die hetzelfde lid in 60 seconden aanmaakt. Standaard 5.
+- **Sanctie**: alle sancties zijn mogelijk, standaard jail. Kies bij een sanctie met een duur die duur of vul je eigen duur in (minimaal 1 minuut). “**Alleen threads verwijderd**” verwijdert de threads zonder het lid te bestraffen.
+
+De kanalen, rollen en leden die de antispam negeert, gelden ook hier: een thread volgt zijn kanaal of forum. Zolang er geen rol of lid wordt genegeerd, is het team van de server niet het doelwit, en de machtiging `Threads beheren` telt als team. Bots en de eigenaar van de server worden nooit geviseerd.
+
+:::warning Vereiste machtiging
+Zonder de machtiging `Threads beheren` kan RaidProtect de threads van de burst niet verwijderen, en ziet hij privéthreads niet.
+:::
+
+## 🔗 Uitnodigingsantispam {#invites}
+
+Een lid dat in korte tijd te veel uitnodigingen aanmaakt, krijgt de sanctie van jouw keuze. De uitnodigingen van de burst worden verwijderd, net als die het lid in de 5 minuten daarna aanmaakt.
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Bescherming**”.
+3. Klik op “**Instellen**” naast “**Antispam**”.
+4. Klik op “**Instellen**” naast “**Uitnodigingen**”.
+5. Klik op “**Inschakelen**” en stel daarna de “**Drempel**”, de “**Bots**” en de “**Sanctie**” in.
+
+Hetzelfde scherm opent ook vanuit het [commando `/invites`](./invites.md), samen met de [automatische limiet](./invites.md#auto-limit) voor uitnodigingen. De twee instellingen zijn onafhankelijk: de limiet houdt de server onder een aantal uitnodigingen, de antispam bestraft wie er in één keer te veel aanmaakt.
+
+- **Drempel**: 3, 5, 10 of 20 uitnodigingen die hetzelfde lid in 60 seconden aanmaakt, of een getal naar keuze tussen 2 en 50. Standaard 5.
+- **Bots**: een bot die uitnodigingen aanmaakt (uitnodigingstracking, partnerschappen) wordt standaard genegeerd. Je kunt hem laten meetellen zoals de leden: zijn machtigingen beschermen hem dan niet meer, alleen “**Negeren**” en een rol boven die van RaidProtect doen dat.
+- **Sanctie**: alle sancties zijn mogelijk, standaard jail. Kies bij een sanctie met een duur die duur of vul je eigen duur in (minimaal 1 minuut). “**Alleen uitnodigingen verwijderd**” verwijdert de uitnodigingen zonder het lid te bestraffen.
+
+De kanalen, rollen en leden die de antispam negeert, gelden ook hier. Zolang er geen rol of lid wordt genegeerd, is het team van de server niet het doelwit. De eigenaar van de server wordt nooit geviseerd.
+
+:::warning Vereiste machtigingen
+- Zonder de machtiging `Kanalen beheren` meldt Discord de aangemaakte uitnodigingen niet aan RaidProtect: de antispam ziet niets.
+- Zonder de machtiging `Server beheren` kan RaidProtect de uitnodigingen van de burst niet verwijderen.
+:::
+
+## 🔎 Spam simuleren {#simulation}
+
+Heeft een lid gespamd zonder te zijn bestraft, of is een lid juist ten onrechte bestraft? De **simulatie** vertelt je of de antispam in een bepaalde situatie zou reageren, en waarom.
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Bescherming**”.
+3. Klik op “**Instellen**” naast “**Antispam**”.
+4. Klik op “**Instellen**” naast “**Berichten**”.
+5. Klik op “**Simuleren**”.
+6. Kies het “**Te testen lid**”, het “**Te testen kanaal**” en het “**Type spam**”.
+
+<SettingsModal name="antispamSimulate" />
+
+De simulatie controleert de machtigingen, de uitzonderingen en de voorziene sanctie.
+
+Het resultaat toont ook de **piek van het laatste uur** voor dat lid, als percentage van de drempel, gevolgd door het oordeel en de sanctie die zou worden toegepast.
+
+:::warning Vereiste machtigingen
+De antispam bestraft niemand als RaidProtect niet tegelijk de machtigingen `Leden bannen`, `Leden kicken` en `Leden time-out geven` heeft.
+:::
+
+## 🤖 AutoMod van Discord {#automod}
+
+RaidProtect werkt samen met de **AutoMod van Discord**:
+
+- **Spam van geblokkeerde berichten**: wanneer een lid achter elkaar berichten verstuurt die door je AutoMod-regels worden geblokkeerd, bestraft de trigger “**Spam van geblokkeerde berichten (AutoMod)**” dat lid (familie **Geautomatiseerd**). Daarvoor moet de AutoMod-regel zijn **meldingen** naar een kanaal sturen dat RaidProtect kan zien: dankzij die meldingen merken we de geblokkeerde berichten op.
+- **Waarschuwing bij elk geblokkeerd bericht**: als de sancties op je server actief zijn, wordt elk bericht dat door een AutoMod-regel is geblokkeerd, vastgelegd als waarschuwing in de geschiedenis van het lid, tenzij de regel al een time-out toepast. Het lid ontvangt voor die waarschuwing geen dm. Meer details vind je op de pagina over [sancties](./sanctions.mdx).
+
+## 🐢 Preventieve slowmode <span className="badge-premium">Premium</span> {#slowmode}
+
+Om een heel druk kanaal te kalmeren zonder iemand te bestraffen, past de [preventieve slowmode](./slowmode.md) (Premium) automatisch de slow-modus van je kanalen aan op basis van hun berichtensnelheid.
+
+## 📑 Logs van de antispam {#logs}
+
+Elke sanctie wordt naar je logkanaal gestuurd, met het type spam als reden. Bij alle sancties behalve de waarschuwing wordt een bestand met de verwijderde berichten bijgevoegd: je kunt het downloaden of uitklappen.
+
+Bij threads en uitnodigingen noemt de log het lid en toont wat is verwijderd. Maakt het lid in de 5 minuten daarna nog meer aan, dan toont een tweede log die ook.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="animator" label="Ingeklapt" default>
+
+![Schermafbeelding van de logs van de antispam](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
+
+  </TabItem>
+  <TabItem value="moderator" label="Uitgeklapt">
+
+![Schermafbeelding van de uitgeklapte logs van de antispam](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Veelgestelde vragen {#faq}
+
+### Werkt de antispam zonder configuratie?
+
+Je hoeft hem alleen in te schakelen, tijdens het commando `/setup` of in `/settings`, tabblad Bescherming. Hij gebruikt dan de voorinstelling Standaard, die voor de meeste servers geschikt is. Daarna kun je van voorinstelling wisselen of elke familie bijstellen.
+
+### Heeft de antispam beveiligingsniveaus (hoog, gemiddeld, laag)?
+
+Er is geen gevoeligheidsniveau: de antispam staat aan of uit. Er zijn wel drie voorinstellingen voor sancties (Mild, Standaard en Streng) en elke familie of trigger kan een eigen sanctie krijgen.
+
+### Kun je bepaalde kanalen of leden van de antispam uitsluiten?
+
+Ja, je kunt specifieke kanalen, categorieën, rollen of leden negeren. Kanalen waarvan de naam “spam” bevat, worden automatisch genegeerd. De staff (Beheerder, Server beheren, Berichten beheren) wordt genegeerd zolang je geen rol of lid aan de lijst hebt toegevoegd.
+
+### Kun je de sanctie voor spam kiezen?
+
+Ja. Kies een voorinstelling, stel de sanctie van elke familie in, of schakel over naar de geavanceerde modus om elke trigger af te stellen, van waarschuwing tot ban. Je kunt een trigger ook volledig uitschakelen en elk een eigen duur geven.
+
+### Waarom is een lid niet bestraft?
+
+Gebruik de [simulatie](#simulation): die controleert de machtigingen van RaidProtect, de rolhiërarchie, de uitzonderingen, het kanaal en de sanctie van het type spam, en toont daarna de activiteitspiek van het lid ten opzichte van de drempel.

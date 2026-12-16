@@ -1,0 +1,447 @@
+---
+title: Alati
+description: "Otkrijte RaidProtectove uslužne naredbe koje olakšavaju svakodnevno upravljanje vašim Discord poslužiteljem."
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+Dodatne značajke za jednostavnije upravljanje vašim poslužiteljem. 🔧
+
+Uz glavne značajke poput captche, anti-spama ili anti-raida, RaidProtect nudi i nekoliko sporednih alata zahvaljujući kojima upravljanje vašim poslužiteljem može biti još glađe.
+
+## 📋 Dupliciranje kanala {#channel-duplicate}
+
+Naredba `/channel duplicate` omogućuje vam da u potpunosti duplicirate kanal, uključujući sve njegove postavke, dopuštenja i konfiguracije. Time nadmašuje Discordovu izvornu funkciju, koja ne može duplicirati **kategorije** i **neke posebne postavke** poput oznaka kanala foruma.
+
+Upotrijebite naredbu: ```/channel duplicate (#channel)```
+
+Zamijenite `(#channel)` spominjanjem ili [ID-om](../guides/id.mdx) kanala koji želite duplicirati.
+
+### 🎯 Značajke {#duplicate-features}
+
+Ova naredba duplicira sve sljedeće elemente:
+
+- **Naziv kanala**
+- **Dopuštenja** (uloge i korisnici)
+- **Vrstu kanala** (tekstualni, glasovni, forum itd.)
+- **Posebne postavke** ovisno o vrsti kanala
+- **Položaj** u kategoriji (ako je primjenjivo)
+
+### ⚙️ RaidProtect konfiguracije {#duplicate-config}
+
+Kad duplicirate kanal koji ima RaidProtectove interne konfiguracije, bot vam automatski nudi da:
+
+- **Zamijenite** postojeću konfiguraciju kako bi se koristio novi kanal
+- **Duplicirate** konfiguraciju kako bi oba kanala ostala podešena
+
+**Primjer**: ako duplicirate kanal zapisnika, RaidProtect će vam ponuditi da ažurirate njegovu konfiguraciju tako da novi kanal postane kanal zapisnika ili da zadržite oba kanala podešena prema vašoj želji.
+
+## 🗑️ Brisanje i ponovna izrada kanala {#channel-clear}
+
+Naredba `/channel clear` omogućuje vam da obrišete kanal i ponovno ga izradite identičnog, uz zadržavanje njegovih postavki, dopuštenja i RaidProtect konfiguracija.
+
+Upotrijebite naredbu: ```/channel clear (#channel)```
+
+Zamijenite `(#channel)` spominjanjem ili [ID-om](../guides/id.mdx) kanala koji želite ponovno izraditi.
+
+:::warning
+Poruke i webhookovi kanala bit će trajno izbrisani. Prije izvršenja tražit će se potvrda.
+:::
+
+## 🧹 Uklanjanje članova {#prune}
+
+Naredba `/prune` omogućuje vam da putem interaktivnog izbornika izbacite neaktivne članove s vašeg poslužitelja.
+
+Upotrijebite naredbu: ```/prune [duration]```
+
+Zamijenite `[duration]` željenim brojem dana neaktivnosti, od 1 do 30. Bot prikazuje interaktivni izbornik koji vam omogućuje da:
+- Odaberete trajanje neaktivnosti
+- Uključite ili isključite određene uloge
+- Vidite broj zahvaćenih članova prije potvrde
+
+Tekst potvrde navodi tko će doista otići:
+
+| Način | Bez odabrane uloge | S odabranim ulogama |
+|---|---|---|
+| **Uključi** | Samo neaktivni članovi **bez ikakve uloge** | Neaktivni članovi koji **nemaju nijednu ulogu osim** odabranih |
+| **Isključi** | Svi neaktivni članovi, **bez obzira na njihove uloge** | Neaktivni članovi koji **nemaju nijednu od** odabranih uloga |
+
+:::info
+Naredba `/prune` rezervirana je za administratore. Nude se samo 100 najnižih uloga; članovi koji imaju višu ulogu odmah se isključuju. Na poslužitelju na kojem Discord za uklanjanje članova zahtijeva dopuštenje **Administrator** (značajka zajednice) i RaidProtect ga mora imati.
+:::
+
+![Snimka zaslona naredbe prune](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
+
+## 🚫 Blokiranje korisnika {#block}
+
+Naredba `/block` omogućuje vam da korisniku onemogućite upotrebu određenih RaidProtectovih značajki na vašem poslužitelju (na primjer, slanje prijava ili primanje uloge oznake).
+
+Pri blokiranju ili deblokiranju RaidProtect vam nudi da odaberete značajke na koje se to odnosi:
+
+| Vrsta | Učinak |
+|---|---|
+| **Sve interakcije** | Blokira sve interakcije s botom |
+| **Prijave** | Korisnik više neće moći podnijeti [prijavu](./reports.md) |
+| **Uloga oznake** | Korisnik više neće moći primiti [ulogu oznake](./tag-role.md) |
+
+### Blokiranje korisnika {#block-add}
+
+Upotrijebite naredbu: ```/block add [@user] [reason]```
+
+### Deblokiranje korisnika {#block-remove}
+
+Upotrijebite naredbu: ```/block remove [@user] [reason]```
+
+### Popis blokiranih korisnika {#block-list}
+
+Upotrijebite naredbu: ```/block list```
+
+## 📢 Informacijski paneli {#display}
+
+Pogledajte [posebnu stranicu o informacijskim panelima](./display.mdx) kako biste saznali više o naredbama `/display public` i [`/display staff`](./display.mdx#staff).
+
+## 📜 Moje sankcije {#my-sanctions}
+
+Naredba `/my-sanctions` omogućuje članovima da pregledaju vlastite sankcije na poslužitelju, prema [razini privatnosti](./sanctions.mdx#sanctions-privacy) koju su postavili administratori.
+
+Upotrijebite naredbu: ```/my-sanctions```
+
+:::info
+Ta je naredba dostupna i putem gumba **Pregledaj moje sankcije** na [informacijskim panelima](./display.mdx), ako je značajka uključena.
+:::
+
+## 🏠 Informacije o poslužitelju {#serverinfo}
+
+Naredba `/serverinfo` prikazuje **informacije o trenutačnom poslužitelju**: naziv, vlasnika, datum izrade, broj članova, razinu boosta, uključene značajke itd.
+
+Upotrijebite naredbu: ```/serverinfo```
+
+:::info
+Naredba `serverinfo` [može se koristiti s prefiksom](../guides/prefix.md) (alias `ginfo`). Radi samo na poslužitelju na kojem je RaidProtect instaliran.
+:::
+
+## 🔗 Informacije o pozivnici {#inviteinfo}
+
+Naredba `/inviteinfo` analizira Discordovu pozivnicu prije nego što kliknete na nju: korisna za provjeru partnerstva, oglasa ili poveznice primljene u privatnim porukama.
+
+Upotrijebite naredbu: ```/inviteinfo (invite)```
+
+Zamijenite `(invite)` kodom ili poveznicom pozivnice (npr. `discord.gg/raidprotect`).
+
+Za pozivnicu poslužitelja prikazujemo, među ostalim:
+
+- **Poslužitelj**: naziv, značku i oznaku, ID, broj članova i članova na mreži, razinu provjere, razinu i boostove.
+- **Pozivnicu**: odredišni kanal (tekstualni, glasovni ili pozornica), tko ju je stvorio, broj korištenja, datum isteka, uloge dodijeljene pri dolasku.
+- **Teme i igre** koje poslužitelj ističe (igre se mogu kliknuti).
+- **Profil aktivnosti**: sati vrhunca i zatišja, redovitost.
+- Gumb „**Pridruži se poslužitelju**“.
+
+Prepoznaju se i pozivnice za prijateljstvo, privatnu grupu, aktivnost i prijenos uživo. Za pozivnice vlastitog poslužitelja pogledajte [`/invites`](./invites.md).
+
+:::info
+Na poslužitelju je odgovor privremen, a naredba zadano zahtijeva dopuštenje „**Upravljanje porukama**“. Ako dodate RaidProtect na svoj Discord račun, `/inviteinfo` možete koristiti i u privatnim porukama i privatnim grupama: odgovor je tada vidljiv u razgovoru. Naredba `inviteinfo` [može se koristiti s prefiksom](../guides/prefix.md) (alias `ii`).
+:::
+
+## 🔐 Vaši podaci na ovom poslužitelju {#privacy}
+
+Naredba `/privacy` prikazuje što RaidProtect čuva o vašem poslužitelju. Otvorena je svim članovima, a odgovor vidite samo vi.
+
+Upotrijebite naredbu: ```/privacy```
+
+- **Uvijek**: konfiguracija odabrana u `/settings` (čuva se dok je RaidProtect na poslužitelju) i sankcije (član, moderator, razlog i datumi) za povijest moderacije.
+- **Prema vašim postavkama**: poruke (30 minuta, 24 sata uz Premium, u radnoj memoriji, nikad zapisane u bazu) ako su aktivni anti-spam, prijave ili [predmemoriranje poruka](#message-cache); prijave (autor, razlog i kopija prijavljene poruke) ako su uključene.
+
+Odgovor upućuje na našu politiku privatnosti, koja detaljno opisuje rokove, dijeljenje i vaša prava.
+
+## 🗂️ Predmemoriranje poruka {#message-cache}
+
+Predmemoriranje čuva **nedavne poruke u radnoj memoriji**, nikad zapisane u bazu: **30 minuta** u besplatnoj verziji, **24 sata** u [Premiumu](/hr/premium). Ono pokreće naredbu [`/snipe`](./moderation.mdx#snipe) i dio snipe u `/modview`. Bez njega te naredbe ne pronalaze nijednu izbrisanu poruku.
+
+1. Izvršite [naredbu `/settings`](../setup.md#settings).
+2. Otvorite karticu „**Alati**“.
+3. Kliknite „**Uključi**“ pokraj „**Predmemorija poruka**“.
+
+<Settings start="home:utilities" />
+
+:::info
+Predmemoriranje je **zadano isključeno**. Automatski je uključeno i ne može se isključiti kad su aktivni [anti-spam](./anti-spam.mdx) ili [prijave](./reports.md): te značajke moraju čitati poruke. Gumb je tada zatamnjen.
+:::
+
+## 💬 Povratne informacije {#feedback}
+
+Naredba `/feedback` omogućuje vam da **podijelite mišljenje, prijedlog ili prijavu buga** izravno s Discorda, bez pridruživanja poslužitelju podrške. Na poslužitelju zadano zahtijeva dopuštenje „**Upravljanje porukama**“; radi i u privatnim porukama s RaidProtectom.
+
+Upotrijebite naredbu: ```/feedback```
+
+Odaberite vrstu povratne informacije, a zatim ispunite prozor koji se otvori:
+
+- **Prijedlog**: preusmjeravamo vas na stranicu prijedloga.
+- **Prijavi bug**: odaberite kategoriju (anti-spam, anti-raid, captcha, sankcije i moderacija, Authentication Manager, postavke i konfiguracija, naredbe, zapisnici, ostalo); vaša prijava prosljeđuje se našem timu.
+- **Opća povratna informacija**: ocijenite svoje iskustvo od 1 do 5.
+- **Pohvala**.
+
+## 🎮 RaidProtect početna {#activity-home}
+
+RaidProtectov gumb „**Launch**“ otvara **RaidProtect početnu** u Discord Activityju. Radi na vašem poslužitelju, u privatnim porukama s botom i iz RaidProtecta dodanog na vaš Discord račun. Ništa se ne objavljuje u kanalu.
+
+- **Demonstracije**: naše zaštite na djelu u minijaturnom Discord kanalu (anti-spam, anti-raid, captcha i kanal-zamka [HoneyPota](./honeypot.md)).
+- **Mini igre**: Firewall, u kojem branite ikonu svog poslužitelja od valova robota, Snek, Ban Hammer i Quick sort.
+- **Ljestvice**: za svaku igru deset najboljih igrača vašeg poslužitelja i svih poslužitelja, s vašim mjestom.
+
+## 👤 Informacije o korisniku {#userinfo}
+
+Naredba `/userinfo` omogućuje vam da dobijete detaljne informacije o korisniku.
+
+Upotrijebite naredbu: ```/userinfo [user]```
+
+Zamijenite `[user]` željenim spominjanjem ili ID-om.
+
+:::info
+Naredba `userinfo` [može se koristiti s prefiksom](../guides/prefix.md) (alias `ui`). Ako dodate RaidProtect na svoj Discord račun, možete je koristiti i u privatnim porukama i privatnim grupama.
+:::
+
+### 📋 Prikazane informacije {#displayed-userinfo}
+
+- **Datum izrade Discord računa**
+- **Profilna slika** korisnika
+- **Profilni banner**
+- **Profilne značke**
+  - Značke Nitro, Booster, Quest i Prethodno korisničko ime ne prikazuju se.
+
+
+### 🎭 Informacije o članu poslužitelja {#displayed-memberinfo}
+
+Ako je meta član poslužitelja, dodatne informacije uključuju:
+
+- **Datum dolaska na poslužitelj**
+- **Nadimak na poslužitelju**
+- **Broj uloga** i **popis prvih 6 uloga**
+- **Kategoriju dopuštenja** (vidljivo samo moderatorima):
+<SeparatedBox>
+<Tabs>
+  <TabItem value="animator" label="Animator" default>
+
+    Kategorija **Animator** prikazuje se ako član ima **barem jedno** od sljedećih dopuštenja:
+
+    - `MANAGE_EXPRESSIONS`
+    - `CREATE_GUILD_EXPRESSIONS`
+    - `MANAGE_EVENTS`
+
+  </TabItem>
+  <TabItem value="moderator" label="Moderator">
+
+    Kategorija **Moderator** prikazuje se ako član ima **barem jedno** od sljedećih dopuštenja:
+
+    - `KICK_MEMBERS`
+    - `BAN_MEMBERS`
+    - `MODERATE_MEMBERS`
+    - `MANAGE_MESSAGES`
+    - `MUTE_MEMBERS`
+    - `DEAFEN_MEMBERS`
+    - `MOVE_MEMBERS`
+    - `MANAGE_THREADS`
+
+  </TabItem>
+  <TabItem value="manager" label="Voditelj">
+
+    Kategorija **Voditelj** prikazuje se ako član ima **barem jedno** od sljedećih dopuštenja:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+    - `VIEW_AUDIT_LOG`
+    - `MANAGE_WEBHOOKS`
+    - `MANAGE_SERVER_EXPRESSIONS`
+
+  </TabItem>
+  <TabItem value="supervisor" label="Nadzornik">
+
+    Kategorija **Nadzornik** prikazuje se ako član ima **sva tri sljedeća dopuštenja istodobno**, bez `ADMINISTRATOR`:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+
+  </TabItem>
+  <TabItem value="admin" label="Administrator">
+
+    Kategorija **Administrator** prikazuje se ako član ima dopuštenje:
+
+    - `ADMINISTRATOR`
+
+  </TabItem>
+  <TabItem value="owner" label="Vlasnik">
+
+    **Uvjet**: član je **vlasnik poslužitelja**.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+- **Zastavice člana** (vidljivo samo moderatorima):
+
+| **Zastavice**                            | **Emojiji**                                                                                                            | **Značenja**                                                      |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `DID_REJOIN`                             | <Icon src="/img/icons/MemberDidRejoin.svg" alt="icon MemberDidRejoin" title=":MemberDidRejoin:"/>                      | Korisnik je napustio poslužitelj i ponovno mu se pridružio.       |
+| `IS_GUEST`                               | <Icon src="/img/icons/MemberIsGuest.svg" alt="icon MemberIsGuest" title=":MemberIsGuest:"/>                            | Član gost (privremena pozivnica ili pristup gosta).               |
+| `COMPLETED_ONBOARDING`                   | <Icon src="/img/icons/OnboardingCompleted.svg" alt="icon OnboardingCompleted" title=":OnboardingCompleted:"/>          | Završio je Onboarding poslužitelja.                               |
+| `STARTED_ONBOARDING`                     | <Icon src="/img/icons/OnboardingStarted.svg" alt="icon OnboardingStarted" title=":OnboardingStarted:"/>                | Započeo je Onboarding.                                            |
+| `COMPLETED_SERVER_GUIDE`                 | <Icon src="/img/icons/ServerGuideCompleted.svg" alt="icon ServerGuideCompleted" title=":ServerGuideCompleted:"/>       | Završio je vodič poslužitelja, ako je uključen.                   |
+| `STARTED_SERVER_GUIDE`                   | <Icon src="/img/icons/ServerGuideStarted.svg" alt="icon ServerGuideStarted" title=":ServerGuideStarted:"/>             | Započeo je vodič poslužitelja.                                    |
+| `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Stavljen u karantenu zbog korisničkog imena (AutoMod).            |
+| `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Stavljen u karantenu zbog oznake ili nadimka (AutoMod).           |
+| `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Korisnik može zaobići provjeru poslužitelja.                      |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Račun je označen kao spamer ili je otkrivena neobična aktivnost. Vidi [Računi koje je označio Discord](./spammer-flag.md). |
+
+## 🎨 Informacije o ulozi {#roleinfo}
+
+Naredba `/roleinfo` prikazuje karticu uloge poslužitelja, uključujući opasna dopuštenja koja ona prima u izuzecima dopuštenja kanala, a koja Discordov popis uloga nikad ne prikazuje.
+
+Upotrijebite naredbu: ```/roleinfo [role]```
+
+Odgovor je privremen: vidite ga samo vi. Naredbu može izvršiti svatko, najviše 5 kartica u minuti po članu, ali dio kartice rezerviran je za moderatore (vlasnika ili člana koji ima dopuštenje **Administrator**, dopuštenje za upravljanje ili dopuštenje za moderaciju).
+
+**Za sve:**
+
+- **Naziv**, spominjanje i ID, **ikona** ili emoji
+- **Datum izrade** i **broj članova** (nikad popis članova)
+- **Boja** ili gradijent
+- **Položaj** na popisu uloga, uz „iznad RaidProtecta“ ili „ispod RaidProtecta“
+- **Podrijetlo**: uloga bota, integracije, boostova, pretplate ili povezana uloga
+- **Prikazana odvojeno** i **Može se spominjati**, samo kad je to slučaj
+- **Opasna dopuštenja**: njihov broj i broj kanala u kojima uloga ima izuzetak dopuštenja
+
+**Za moderatore, uz to:**
+
+- **Upozorenja** na vrhu kartice: **neispravna postavka** (uloga se koristi za RaidProtectov modul, ali je smještena iznad njegove, pa je RaidProtect ne može ni dodijeliti ni ukloniti), uloga **iznad RaidProtecta** (RaidProtect ne može sankcionirati člana koji je ima), uloga koju **svi mogu spomenuti**.
+- Detalji o **opasnim dopuštenjima** i **ostalim dopuštenjima**.
+- **Izuzeci dopuštenja kanala**: prva 3, a ona koja daju opasno dopuštenje na čelu, zatim gumb „**Prikaži izuzetke (N)**“ koji šalje cijeli popis.
+- **Koristi RaidProtect**: postavke koje koriste ulogu (captcha, automatske uloge, uloge botova, jail, mute, uloga oznake, uloga na dužnosti, uloga povjerenja za prijave, zanemarene uloge...), s poveznicom na svaku, najviše 10 redaka.
+
+:::info
+Naredba `roleinfo` [može se koristiti s prefiksom](../guides/prefix.md) (alias `ri`), samo na poslužitelju. [Zapisnici](./logs.md#families) vezani uz ulogu imaju gumb „**Uloga**“ koji otvara ovu karticu, najviše 10 otvaranja u minuti po članu.
+:::
+
+## 📺 Informacije o kanalu {#channel-info}
+
+Naredba `/channel info` prikazuje karticu kanala: tko ga može vidjeti, izuzetke dopuštenja svake uloge i RaidProtectove module koji ga koriste.
+
+Upotrijebite naredbu: ```/channel info [#channel]```
+
+Bez kanala kartica je ona kanala u kojem izvršavate naredbu. Odgovor je privremen. Kao i ostale naredbe `/channel`, zadano zahtijeva dopuštenje **Upravljanje kanalima**, a ograničena je na 5 kartica u minuti po članu.
+
+Kartica prikazuje:
+
+- **Identitet kanala**: vrstu (tekstualni, glasovni, obavijesti, forum, mediji, pozornica, kategorija ili nit), kategoriju ili nadređeni kanal, datum izrade, temu, usporeni način i, ovisno o vrsti, ograničenje članova, bitrate, regiju, oznake, broj poruka ili arhiviranje niti. Isključena postavka ne prikazuje se.
+- **Arhiviran**, **Zaključan**, **Dobno ograničen** i **Sinkroniziran s kategorijom**, samo kad je to slučaj.
+- **Pristup**: vidljiv svim članovima ili privatan, zatim izuzeci dopuštenja uloga (opasna dopuštenja podebljano), prva 3 i gumb „**Prikaži izuzetke (N)**“ za ostale. Izuzeci članova samo se broje.
+- **Upozorenja**: **neispravna postavka** kad RaidProtect koristi kanal, a ne može ga vidjeti ni u njega pisati, i upozorenje kad **@everyone** u kanalu ima opasno dopuštenje.
+- **Koristi RaidProtect**: postavke koje koriste kanal (captcha, zapisnici, dobrodošlica, prijave, HoneyPot, DISCON...) te [`/lock`](./channel-lock.md#lock) ili [`/slowmode`](./moderation.mdx#slowmode) koji je u tijeku.
+
+:::info
+Kanal koji ne možete vidjeti, kanal s drugog poslužitelja i izbrisani kanal dobivaju isti odgovor: RaidProtect ne otkriva postoji li privatni kanal. Privatne niti rezervirane su za moderatore. [Zapisnici](./logs.md#families) vezani uz kanal ili nit imaju gumb „**Kanal**“ koji otvara ovu karticu, najviše 10 otvaranja u minuti po članu.
+:::
+
+## 😀 Emojiji poslužitelja {#emojis}
+
+Naredba `/emojis` prikazuje karticu emojija i podešava koje ga uloge mogu koristiti. Slijedi Discordovo zadano dopuštenje, **Upravljanje izrazima**, koje možete prilagoditi u Integracijama poslužitelja. Odgovori su privremeni.
+
+### Kartica emojija {#emojis-info}
+
+Upotrijebite naredbu: ```/emojis info (emoji)```
+
+Zamijenite `(emoji)` emojijem poslužitelja (nudi se tijekom upisa), njegovim nazivom, ID-om ili izravno zalijepite emoji. Kartica prikazuje:
+
+- **Emoji** u velikom formatu, datum njegove izrade i **tko ga je dodao** (RaidProtectu je za to potrebno dopuštenje **Upravljanje izrazima**).
+- **Animiran** i **Upravlja integracija**, samo kad je to slučaj.
+- **Rezervirano za ove uloge**: uloge koje ga mogu koristiti, prikazuje se najviše 10.
+- **Mjesta poslužitelja**: korišteni statični i animirani emojiji, koliko ih je i slobodna mjesta, ovisno o razini boosta.
+- Upozorenje kad je emoji **nedostupan**, jer je poslužitelj izgubio razinu boosta koja je davala njegovo mjesto.
+- Gumbi „**Otvori sliku**“ i „**Upravljaj pristupom**“, potonji otvara `/emojis roles`.
+
+Emoji zalijepljen s drugog poslužitelja dobiva sažetu karticu, a zadani Discordov emoji vlastitu karticu. Naredba je ograničena na 5 korištenja u minuti po članu; gumb „**Emoji**“ u zapisnicima na 10 otvaranja u minuti.
+
+### Uloge emojija {#emojis-roles}
+
+Upotrijebite naredbu: ```/emojis roles (emoji)```
+
+Discord omogućuje da se prilagođeni emoji rezervira za određene uloge, ali bez sučelja za to. Uz `/emojis roles`:
+
+1. U „**Tko ga može koristiti**“ odaberite „**Samo ove uloge**“ ili „**Sve osim ovih uloga**“.
+2. Odaberite uloge.
+3. Kliknite „**Spremi**“, aktivno čim se odabir promijeni.
+
+Uz „**Sve osim ovih uloga**“ RaidProtect daje pristup svim ostalim ulogama poslužitelja: član koji ima i neku drugu ulogu zadržava pristup, a član bez ikakve uloge ga gubi. Ako nije odabrana nijedna uloga, svi mogu koristiti emoji. Naredba je ograničena na 5 korištenja u minuti po članu, a registracije na 3 u minuti.
+
+:::info
+Potrebno vam je dopuštenje **Upravljanje izrazima**, a i RaidProtectu. Emojiji kojima upravlja integracija (na primjer Twitch) ne mogu se rezervirati: Discord to ne dopušta. [Zapisnici](./logs.md#families) vezani uz emoji imaju gumb „**Emoji**“ koji otvara njegovu karticu.
+:::
+
+## ⚖️ Discordove sankcije {#discord-sanctions}
+
+Naredba `/discord-sanctions` omogućuje vam da pregledate **sankcije koje je Discord izrekao** korisniku, u skladu s [europskom regulativom](https://transparency.dsa.ec.europa.eu/).
+
+Upotrijebite naredbu: ```/discord-sanctions [@user]```
+
+Zamijenite `[@user]` željenim spominjanjem ili ID-om. Naredba je dostupna i desnim klikom na profil, putem **`Aplikacije`** zatim **`Discord Sanctions`**. Bez korisnika prikazuje Discordove globalne sigurnosne statistike za posljednjih 7 dana (kartice „**Kategorije**“, „**Otkrivanje**“ i „**Provedba**“).
+
+### 📋 Prikazane informacije {#displayed-sanctions}
+
+- **Vrsta sankcije**:
+
+| **Sankcije**                             | **Emojiji**                                                                                                            | **Značenja**                                                      |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Sadržaj koji je objavio korisnik je izbrisan.                     |
+| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | Korisnički račun je ograničen.                                    |
+| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | Korisnički račun je suspendiran.                                  |
+| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | Korisnički račun je izbrisan.                                     |
+
+- **Datum izricanja**
+- **Vrsta sadržaja**
+- **Zastavice sankcije**:
+
+| **Zastavice**                            | **Emojiji**                                                                                                            | **Značenja**                                                      |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Sankcija primijenjena zbog nezakonitog sadržaja.                  |
+| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Sankcija primijenjena automatskim otkrivanjem.                    |
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="Pronađena izvješća" default>
+
+![Snimka zaslona Discordovih sankcija](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="Nije pronađeno nijedno izvješće">
+
+![Snimka zaslona Discordovih sankcija, ništa pronađeno](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+Naredba omogućuje pregled izvješća izdanih između 22. kolovoza 2024. i 14. kolovoza 2025. Te informacije izravno pruža Discord i RaidProtect ih **ne može mijenjati**.
+:::
+
+## Često postavljana pitanja {#faq}
+
+### Zašto `/snipe` ne pronalazi nijednu poruku?
+
+`/snipe` čita poruke zadržane u memoriji 30 minuta (24 sata uz [Premium](/hr/premium)). Uključite [predmemoriranje poruka](#message-cache) na kartici Alati u `/settings` ili uključite anti-spam ili prijave, koji ga automatski uključuju.
+
+### Kako provjeriti Discordovu pozivnicu prije pridruživanja poslužitelju?
+
+Upotrijebite `/inviteinfo` s kodom ili poveznicom pozivnice: prikazujemo poslužitelj, tko je stvorio pozivnicu, aktivnost poslužitelja i uloge dodijeljene pri dolasku.
+
+### Što RaidProtect čuva na mom poslužitelju?
+
+Naredba `/privacy` to detaljno opisuje: konfiguraciju i sankcije trajno te, ovisno o vašim postavkama, poruke u memoriji (30 minuta, 24 sata uz Premium) i prijave.
+
+### Tko može koristiti `/prune`?
+
+Zadano samo administratori. Pregled prikazuje broj zahvaćenih članova prije svakog izbacivanja.
