@@ -140,7 +140,8 @@ Det här är RaidProtects **antibot**: den kontrollerar de botar som går med i 
 3. Klicka på ”**Konfigurera**” bredvid ”**Botar**”.
 
 - **Botroller**: ges till varje bot direkt när den kommer, **i stället för** de [automatiska rollerna](#autorole). Om ingen roll är vald får botarna de automatiska rollerna. **Gränser:** 1 roll i gratisversionen, 15 med [Premium](/sv/premium).
-- **Kicka obehöriga botar**: varje bot som läggs till kickas, om inte ägaren har [godkänt](#bypass-bot) den innan. Avstängt som standard, och **bara serverns ägare** kan aktivera det.
+- **Kicka obehöriga botar**: varje bot som läggs till kickas, om den inte har [godkänts](#bypass-bot) innan. Avstängt som standard.
+- **Hantering av botars ankomst**: vem som kan aktivera eller avaktivera kicken och godkänna en bot med `/bypass bot`: ”**Bara ägaren**”, ”**Autentiserade administratörer**” (behörigheten Administratör och en öppen [Authentication Manager](./authentication-manager.mdx)-session på servern) eller ”**Administratörer**” (behörigheten Administratör räcker). Serverns ägare kan alltid, och bara hen ändrar den här inställningen. Standard: bara ägaren på servrar som redan hade RaidProtect, autentiserade administratörer på nya.
 
 RaidProtect nekar roller som hanteras av en integration, roller som ligger över dess egen eller över din och roller som ger behörigheten **Administratör**. En roll med en modereringsbehörighet godkänns, med en varning: reservera den för betrodda botar.
 

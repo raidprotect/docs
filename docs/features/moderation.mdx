@@ -41,6 +41,8 @@ Remplacez `(utilisateur)` par la mention ou l’identifiant souhaité.
 
 Avec l’option `[public]`, ou le bouton “**Rendre public**” sous la fiche, vous [publiez la fiche dans le salon](./sanctions.mdx#public) pour que toute l’équipe la consulte. Elle est publiée complète : note interne, comptes liés et dernier message supprimé compris. Le bouton ouvre d’abord une fenêtre de confirmation, puis supprime votre copie privée.
 
+Sur la fiche publiée, les boutons “**Voir toutes les sanctions**” et “**Note**” s'ouvrent aussi aux membres qui peuvent lancer `/sanctions` ou `/note`.
+
 :::tip
 La commande est aussi accessible via le menu contextuel : clic droit sur un profil → **Applications** → **Ouvrir Modview**.
 :::
@@ -55,7 +57,7 @@ Une fenêtre s'ouvre alors vous permettant de renseigner :
 - **Raison** : le motif de la sanction.
 - **Options** : “**Rendre la sanction silencieuse**” n'envoie pas de message privé à la personne sanctionnée. “**Supprimer ses invitations**” supprime les invitations créées par le membre, pour un bannissement, un softban, une expulsion ou un emprisonnement ; case vide, le [réglage du serveur](./sanctions.mdx#delete-invites) décide.
 
-Les types proposés dépendent de vos permissions sur chaque commande (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), y compris les réglages des Intégrations Discord. L'emprisonnement n'apparaît que si un [rôle Jail](./sanctions.mdx#jail) est configuré.
+Les types proposés dépendent de vos permissions sur chaque commande (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), y compris les réglages des Intégrations Discord. L'emprisonnement n'apparaît que si un [rôle Jail](./sanctions.mdx#jail) est configuré. Sur un bot, seuls le bannissement, le softban, l'expulsion et le timeout sont proposés.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Bannir un utilisateur {#ban}
 

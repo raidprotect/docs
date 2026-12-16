@@ -16,12 +16,13 @@ ScamLens está **activado por defecto en cuanto RaidProtect llega a tu servidor*
 
 ## ❓ ¿Cómo funciona? {#working}
 
-ScamLens compara cada imagen publicada con las estafas conocidas, incluidas las imágenes añadidas a un mensaje al editarlo: se analizan como las de un mensaje nuevo. No se lee nada del texto de los mensajes.
+ScamLens compara cada imagen publicada con las estafas conocidas, incluidas las imágenes añadidas a un mensaje al editarlo: se analizan como las de un mensaje nuevo. El texto de los mensajes no sirve para reconocer una estafa. Solo sirve para encontrar las copias de un mensaje de estafa editado: el mismo texto publicado por el mismo autor en otros canales se elimina con él.
 
 Según la coincidencia encontrada:
 
 - **Coincidencia segura**: el mensaje se **elimina** de inmediato y su autor es **sancionado**. El log de la sanción indica el canal afectado.
-- **Coincidencia incierta**: el mensaje se elimina **por precaución**, sin sanción. Si la imagen se confirma después como una estafa, la sanción puede llegar más tarde.
+- **Coincidencia incierta**: el mensaje se elimina **por precaución**, sin sanción. Los mensajes así eliminados de un mismo miembro forman un **incidente**, descrito en un único log de moderación: sale un minuto después del primer mensaje, salvo que el miembro haya sido sancionado entretanto, y luego se completa con cada nuevo mensaje (canales afectados, imágenes ocultas como spoiler). Sus botones “**Sancionar**” e “**Ignorar**” dejan que tu equipo decida, con el permiso `Excluir temporalmente`. Si ScamLens confirma la estafa en los 15 minutos siguientes al último mensaje, la sanción se aplica por sí sola y queda anotada en el log.
+- **Estafa confirmada más tarde**: RaidProtect elimina el mensaje, pero no sanciona por sí solo. Una tarjeta en tus logs de moderación indica la sanción prevista, con los botones “**Sancionar**” e “**Ignorar**”. Se necesita el permiso `Excluir temporalmente` para decidir. Pasadas 24 horas desde el envío, no se envía ninguna tarjeta.
 
 El motivo de la sanción es “Estafa (Imágenes Crypto) detectada”. En un servidor [Premium](/es/premium), el miembro sancionado también recibe un mensaje privado.
 

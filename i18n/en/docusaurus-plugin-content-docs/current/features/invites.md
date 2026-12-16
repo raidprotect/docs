@@ -76,6 +76,10 @@ The server is already above the chosen limit? The panel says so: on the next cre
 Without the **Manage Server** permission, RaidProtect cannot delete any invite, and the panel says so.
 :::
 
+## 🛡️ Invite anti-spam {#antispam}
+
+A member who creates too many invites in a short time is sanctioned, and the invites of the burst are deleted. The setting opens from `/invites` or from the anti-spam in `/settings`: see [Invite anti-spam](./anti-spam.mdx#invites).
+
 ## 🧹 Invite prune <span className="badge-experiment">Experiment</span> {#prune}
 
 The prune is being tested on a few servers. The "**Prune**" button, below the panel, deletes at once the invites that meet **all** the chosen conditions:

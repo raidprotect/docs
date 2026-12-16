@@ -1,0 +1,289 @@
+---
+title: Moderatie
+description: "De moderatiecommando's van RaidProtect (ban, kick, mute, jail, warn) en de gecentraliseerde ModView helpen je moderators bij het beheren van je Discord-server."
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
+
+{/* <ModerationMockup /> : verouderd sinds 3.5.0 (labels van de sanctiekiezer en van het menu “Modview openen”) */}
+
+import Icon from "@site/src/components/Icon";
+
+Om het werk van je moderators te vergemakkelijken, bevat RaidProtect zeer praktische moderatiecommando's waarmee je rechtstreeks met de ingebouwde functies van Discord werkt, zoals het **[bannen](/nl/learn/discord-sanctions)** en **kicken** van gebruikers.
+
+Naast die acties stuurt RaidProtect de gesanctioneerde gebruiker een DM om de reden van de sanctie uit te leggen. Dit wordt ook vastgelegd in de [sanctiegeschiedenis](./sanctions.mdx) en in de logs van de server, zodat je het kunt opvolgen.
+
+:::info
+De sanctiecommando's (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`...), evenals `/nick`, `/clear` en `/slowmode`, zijn [te gebruiken met een prefix](../guides/prefix). `/modview`, `/note`, `/snipe` en `/onduty` niet.
+:::
+
+:::info
+Alle sanctiecommando's accepteren de optie `[--silent]` om het doelwit niet via DM op de hoogte te brengen. De DM's met een melding (kick, softban, tijdelijke ban) bevatten een knop met een uitnodiging voor de server.
+
+`/ban`, `/tempban`, `/softban`, `/kick`, `/jail` en `/tempjail` accepteren ook `[--delete-invites]`: nadat de sanctie is toegepast, [verwijdert RaidProtect de uitnodigingen die het lid heeft gemaakt](./sanctions.mdx#delete-invites). Zonder de optie beslist de instelling van de server.
+:::
+
+## 🔍 Moderatieoverzicht van een lid {#modview}
+
+Het commando `/modview` opent een **gecentraliseerd moderatieoverzicht** van een lid, gebundeld in één antwoord:
+
+- zijn **laatste sancties**, met de knop “**Alle sancties bekijken**”;
+- zijn interne **moderatienotitie**, te wijzigen met “**Wijzigen**” (zie [`/note`](#note));
+- zijn **laatst verwijderde bericht**, met de link “**Alle verwijderde berichten bekijken (1 u)**” (zie [`/snipe`](#snipe));
+- zijn **gekoppelde accounts**, als je server toegang heeft tot de [dubbele accounts](./alt-accounts.md), met de knop “**Beheren**” voor moderators die mogen bannen;
+- de keuzelijst “**Gebruiker straffen**” om meteen op te treden.
+
+Gebruik het commando: ```/modview (user) [public]```
+
+Vervang `(user)` door de gewenste vermelding of ID.
+
+Met de optie `[public]`, of de knop “**Openbaar maken**” onder de kaart, [plaats je de kaart in het kanaal](./sanctions.mdx#public) zodat het hele team hem kan raadplegen. Hij wordt volledig geplaatst: inclusief interne notitie, gekoppelde accounts en laatst verwijderde bericht. De knop opent eerst een bevestigingsvenster en verwijdert dan je privékopie.
+
+Op de gepubliceerde kaart zijn de knoppen “**Alle sancties bekijken**” en “**Notitie**” ook beschikbaar voor leden die `/sanctions` of `/note` kunnen gebruiken.
+
+:::tip
+Het commando is ook bereikbaar via het contextmenu: rechtsklik op een profiel → **Apps** → **Modview openen**.
+:::
+
+## 🖱️ Sanctioneren via het contextmenu {#context-menu}
+
+Naast de slash-commando's kun je een lid ook rechtstreeks vanaf zijn profiel sanctioneren met een rechtsklik: **Apps** → **Gebruiker sanctioneren**.
+
+Er opent dan een venster waarin je invult:
+- **Type sanctie**: het type sanctie dat moet worden toegepast (verplicht).
+- **Duur**: een duur, voor een ban, een time-out of een jail (optioneel, bijv.: `1d 2h 30m`).
+- **Reden**: de reden van de sanctie.
+- **Opties**: “**De sanctie stil uitvoeren**” stuurt de gesanctioneerde persoon geen DM. “**Uitnodigingen van het lid verwijderen**” verwijdert de uitnodigingen die het lid heeft gemaakt, bij een ban, een softban, een kick of een jail; als het vakje leeg is, beslist de [instelling van de server](./sanctions.mdx#delete-invites).
+
+De aangeboden types hangen af van je machtigingen voor elk commando (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inclusief de instellingen van de Integraties van Discord. Jail verschijnt alleen als er een [jailrol](./sanctions.mdx#jail) is ingesteld. Bij een bot worden alleen ban, softban, kick en time-out aangeboden.
+
+## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Een gebruiker bannen {#ban}
+
+Met het commando `/ban` weiger je een gebruiker de toegang tot je server, definitief of voor een bepaalde duur.
+
+Gebruik het commando: ```/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+Vervang `(user)` door de gewenste vermelding of ID en `[reason]` door de reden van de sanctie.
+
+- `[duration]`: als die is ingevuld, wordt de ban tijdelijk (zoals met [`/tempban`](#tempban)).
+- `[--delete-messages]`: de duur van de geschiedenis die moet worden verwijderd (bijvoorbeeld `1h`, `1d`, `7d`). Discord beperkt het verwijderen tot maximaal 7 dagen. Zonder deze optie geldt de waarde van het [verwijderen van berichten bij een ban](./sanctions.mdx#ban-delete).
+- `[--delete-invites]`: de uitnodigingen verwijderen die het lid heeft gemaakt, nadat de sanctie is toegepast (zie [Uitnodigingen van het gesanctioneerde lid](./sanctions.mdx#delete-invites)).
+- `[--silent]`: het doelwit geen DM sturen.
+
+:::tip
+Je kunt een gebruiker bannen met zijn [Discord-ID](../guides/id), ook als hij niet online is of niet op je server zit.
+:::
+
+### <Icon src="/img/icons/SanctionsBANTemp.svg" alt="icon SanctionsBANTemp" title=":iconSanctionsBANTemp:"/>  Een gebruiker tijdelijk bannen {#tempban}
+
+Met het commando `/tempban` weiger je een gebruiker tijdelijk de toegang tot je server.
+
+Gebruik het commando: ```/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+Vervang `(user)` door de gewenste vermelding of ID, `(duration)` door de duur van de ban en `[reason]` door de reden van de sanctie. Met de parameter `[--delete-messages]` verwijder je de berichtgeschiedenis van het lid (tot 7 dagen).
+
+### <Icon src="/img/icons/SanctionsSOFTBAN.svg" alt="icon SanctionsSOFTBAN" title=":iconSanctionsSOFTBAN:"/> Een gebruiker softbannen {#softban}
+
+Het commando `/softban` bant een lid en unbant het onmiddellijk daarna. Zo **verwijder je de berichtgeschiedenis** van het lid zonder het definitief van de server uit te sluiten: het kan terugkomen met een nieuwe uitnodiging.
+
+Gebruik het commando: ```/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+Vervang `(member)` door de gewenste vermelding of ID en `[reason]` door de reden van de sanctie. Met de parameter `[--delete-messages]` kies je hoeveel berichten (qua duur) worden verwijderd.
+
+:::tip
+De softban is bijzonder geschikt voor **gehackte accounts**: je ruimt de spam op en maakt het account vrij, zonder het lid definitief uit te sluiten zodra het zijn account heeft beveiligd.
+:::
+
+### <Icon src="/img/icons/SanctionsUNBAN.svg" alt="icon SanctionsUNBAN" title=":iconSanctionsUNBAN:"/> Een gebruiker unbannen {#unban}
+
+Met het commando `/unban` hef je de ban van een eerder gebande gebruiker op, zodat hij weer op je server kan joinen.
+
+Gebruik het commando: ```/unban (user) [--silent] [reason]```
+
+Vervang `(user)` door de gewenste ID en `[reason]` door de reden van de unban.
+
+## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> Een gebruiker kicken {#kick}
+
+Met het commando `/kick` verwijder je een lid van je server zonder het te bannen. De gebruiker kan opnieuw op de server joinen als hij een geldige uitnodiging heeft.
+
+Gebruik het commando: ```/kick (member) [--delete-invites] [--silent] [reason]```
+
+Vervang `(member)` door de gewenste vermelding of ID en `[reason]` door de reden van de sanctie.
+
+## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> Een gebruiker muten (time-out geven) {#timeout}
+
+Met het commando `/mute` beperk je tijdelijk de mogelijkheid van een lid om op de server te communiceren. Gedurende die periode kan het lid geen berichten sturen, niet reageren, niet in spraakkanalen joinen en geen DM's naar andere leden sturen.
+
+Gebruik het commando: ```/mute (member) (duration) [--force-timeout] [--silent] [reason]```
+
+Vervang `(member)` door de gewenste vermelding of ID, `(duration)` door de duur van de mute (bijv.: `10m`, `1h`, `1d`) en `[reason]` door de reden van de sanctie.
+
+:::tip
+Met de optie `[--force-timeout]` (alias `ft` met een prefix) omzeil je de regel van de drempel en forceer je het gebruik van de time-out van Discord, ook als er een Mute-rol is ingesteld. De duur mag dan niet langer zijn dan 28 dagen.
+
+Je kunt een [Mute-rol](./sanctions.mdx#mute) en een [Mutedrempel](./sanctions.mdx#mute-threshold) instellen in `/settings`, tabblad “**Moderatie**”, “**Sancties**”, regel “**Mute**”. Boven de ingestelde drempel past de bot automatisch de Mute-rol toe in plaats van de time-out van Discord, zodat duren van meer dan 28 dagen mogelijk zijn.
+:::
+
+### <Icon src="/img/icons/SanctionsUNTIMEOUT.svg" alt="icon SanctionsUNTIMEOUT" title=":iconSanctionsUNTIMEOUT:" /> De time-out van een gebruiker opheffen {#untimeout}
+
+Met het commando `/unmute` hef je meteen de beperkingen op van een lid in time-out, zodat het weer alle mogelijkheden heeft om op de server te communiceren.
+
+Gebruik het commando: ```/unmute (member) [--silent] [reason]```
+
+Vervang `(member)` door de gewenste vermelding of ID en `[reason]` door de reden voor het opheffen van de time-out.
+
+## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> Een gebruiker in jail zetten {#jail}
+
+Met het commando `/jail` isoleer je een lid door het een beperkende rol toe te kennen. De Jail is bedoeld als alternatief voor een ban: het lid houdt een zeer beperkte toegang tot de server in plaats van er helemaal van te worden uitgesloten.
+
+Gebruik het commando: ```/jail (member) [--delete-invites] [--silent] [reason]```
+
+Vervang `(member)` door de gewenste vermelding of ID en `[reason]` door de reden van de sanctie.
+
+:::warning
+De [jailrol](./sanctions.mdx#jail) moet via `/settings` zijn ingesteld voordat je dit commando kunt gebruiken. De automatische modules vallen daarentegen terug op een time-out als er geen jailrol is ingesteld. Een lid in jail wordt ook losgekoppeld van zijn spraakkanaal.
+:::
+
+### <Icon src="/img/icons/SanctionsJAILTemp.svg" alt="icon SanctionsJAILTemp" title=":iconSanctionsJAILTemp:" /> Een gebruiker tijdelijk in jail zetten {#tempjail}
+
+Met het commando `/tempjail` zet je een lid tijdelijk in jail, voor een bepaalde duur.
+
+Gebruik het commando: ```/tempjail (member) (duration) [--delete-invites] [--silent] [reason]```
+
+Vervang `(member)` door de gewenste vermelding of ID, `(duration)` door de duur van de jail en `[reason]` door de reden van de sanctie.
+
+### <Icon src="/img/icons/SanctionsUNJAIL.svg" alt="icon SanctionsUNJAIL" title=":iconSanctionsUNJAIL:" /> Een gebruiker uit jail halen {#unjail}
+
+Met het commando `/unjail` verwijder je de Jail-rol van een lid, zodat het weer normaal toegang heeft tot de server.
+
+Gebruik het commando: ```/unjail (member) [--silent] [reason]```
+
+Vervang `(member)` door de gewenste vermelding of ID en `[reason]` door de reden van het vrijlaten.
+
+Een lid in quarantaine (minimale accountleeftijd, quarantaine van Discord) zit niet in jail: `/unjail` weigert het en legt uit hoe je zijn quarantaine opheft.
+
+## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> Een gebruiker waarschuwen {#warn}
+
+Met het commando `/warn` geef je een lid een formele waarschuwing via een DM die de bot verstuurt.
+
+Gebruik het commando: ```/warn (member) [--silent] [reason]```
+
+Vervang `(member)` door de gewenste vermelding of ID en `[reason]` door de reden van de waarschuwing.
+
+## 📝 Moderatienotitie {#note}
+
+Met het commando `/note` voeg je de **interne moderatienotitie** van een lid toe of wijzig je die, zonder via [`/modview`](#modview) te hoeven gaan. De notitie is alleen zichtbaar voor moderators.
+
+Gebruik het commando: ```/note (user)```
+
+Vervang `(user)` door de gewenste vermelding of ID. Er opent een venster om de notitie in te voeren of te wijzigen, tot 300 tekens. Het toevoegen, wijzigen en verwijderen van een notitie wordt vastgelegd in de [moderatielogs](#logs).
+
+## 🏷️ De bijnaam van een lid wijzigen {#nick}
+
+Met het commando `/nick` wijzig je de bijnaam van een lid op de server, of zet je die terug.
+
+Gebruik het commando: ```/nick (user) [pseudo]```
+
+Vervang `(user)` door de gewenste vermelding of ID. De parameter `[pseudo]` is de nieuwe bijnaam die moet worden toegepast (maximaal 32 tekens). Als je die weglaat, wordt de bijnaam van het lid teruggezet.
+
+:::info
+Het commando vereist de Discord-machtiging **Bijnamen beheren** en is ook bereikbaar via de aliassen `nickname`, `rename` en `setnick` als [commando met een prefix](../guides/prefix). De wijzigingen worden vastgelegd in de logs van de server.
+:::
+
+## 🧹 Een groep berichten verwijderen {#clear}
+
+Met het commando `/clear` verwijder je snel een bepaald aantal berichten in een tekstkanaal. Je kunt een gebruiker opgeven om alleen zijn berichten te verwijderen.
+
+Gebruik het commando: ```/clear (amount) [user]```
+
+Vervang `(amount)` door het aantal berichten dat je wilt verwijderen (van 2 tot 100). Voeg `[user]` toe met de vermelding of ID om alleen zijn berichten in het kanaal te treffen. Met een prefix reageert het commando ook op de alias `clean`.
+
+## 🕒 Slow-modus inschakelen in een kanaal {#slowmode}
+
+Met het commando `/slowmode` schakel je de slow-modus van een kanaal in of wijzig je die, om te beperken hoe vaak gebruikers berichten kunnen sturen.
+
+Gebruik het commando: ```/slowmode (delay) [duration] [channel] [reason] [--silent]```
+
+- Vervang `(delay)` door de gewenste tijd tussen elk bericht (bijv.: `5s`, `1m`, `10m`, `1h`, tot 6 uur; `0` om uit te schakelen).
+- Voeg `[duration]` toe om de slow-modus na die duur automatisch uit te schakelen (bijv. `30m`, `2h`).
+- Voeg `[channel]` toe als je de slow-modus wilt toepassen op een ander kanaal dan dat waarin je het commando typt.
+- Voeg `--silent` toe om niets in het kanaal aan te kondigen.
+- Voeg `[reason]` toe om de reden te preciseren, die in de logs van de server wordt vastgelegd.
+
+## 🕵️ Een verwijderd bericht terugvinden {#snipe}
+
+Het commando `/snipe` toont de **verwijderde berichten** van een kanaal, pagina per pagina, van nieuw naar oud. Het reikt zo ver terug als de [berichten in het geheugen](./logs.md#cache): **30 minuten** in de gratis versie, **24 uur** met [Premium](/nl/premium). Het snipe-gedeelte van `/modview` volgt hetzelfde tijdvenster.
+
+Gebruik het commando: ```/snipe [user] [--channel=#channel]```
+
+- Zonder argument: toont de verwijderde berichten van het huidige kanaal.
+- Met `[user]`: toont alleen de verwijderde berichten van die gebruiker.
+- Met `[--channel]`: zoekt in een ander kanaal dan dat waarin je het commando typt.
+
+Vanuit het antwoord kun je de **auteur van een bericht sanctioneren**. Het antwoord is alleen voor jou zichtbaar.
+
+:::warning
+`/snipe` ziet alleen de berichten die RaidProtect in het geheugen bewaart, gedurende 30 minuten (24 uur met [Premium](/nl/premium)). Ze worden alleen bewaard als de “**Berichtencache**” is ingeschakeld (`/settings`, tabblad “**Hulpmiddelen**”, standaard uitgeschakeld), of als de [antispam](./anti-spam.mdx) of de [meldingen](./reports.md) actief zijn, wat hem automatisch inschakelt: `/snipe` gebruiken op dat moment legt de instelling vast, die actief blijft, ook als de antispam en de meldingen later worden uitgezet. Anders meldt het commando dat de berichtencache is uitgeschakeld en biedt het aan een beheerder aan hem in te schakelen (of aan een lid dat `/settings` mag gebruiken als de machtigingen van de Integraties worden toegepast).
+:::
+
+Zo schakel je de berichtencache in:
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Hulpmiddelen**”.
+3. Klik op “**Inschakelen**” naast “**Berichtencache**”.
+
+:::info
+Deze berichten blijven 30 minuten in het geheugen (24 uur met [Premium](/nl/premium)) en worden nooit in de database geschreven. Het commando `/privacy` toont wat RaidProtect over je server bewaart.
+:::
+
+## 🟢 Rol In dienst {#onduty}
+
+Met de **rol In dienst** kunnen je moderators laten zien dat ze beschikbaar zijn: met het commando `/onduty` gaat ieder in of uit dienst, en wij voegen de ingestelde rol toe of verwijderen die.
+
+Gebruik het commando: ```/onduty```
+
+Het antwoord is alleen voor jou zichtbaar. Hetzelfde effect krijg je met de knop “**In dienst**” van een [staffpaneel (`/display staff`)](./display.mdx#staff).
+
+### De rol In dienst instellen {#onduty-config}
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Hulpmiddelen**”.
+3. Klik op “**Configureren**” naast “**Rol In dienst**”.
+4. Kies een bestaande rol in de keuzelijst, of klik op “**Maak er een voor mij aan**” (we maken een rol `In dienst` zonder enige machtiging).
+
+<Settings start="onduty" />
+
+:::warning
+De rol In dienst wordt door je moderators zelf genomen: hij mag geen gevoelige machtiging hebben. We weigeren een rol die Beheerder, Server beheren, Rollen beheren, Kanalen beheren, Webhooks beheren, Berichten beheren, Threads beheren, Expressies beheren, Evenementen beheren, Leden kicken of Leden bannen heeft. RaidProtect moet ook de machtiging **Rollen beheren** hebben, met een rol die boven de rol In dienst staat. Onder de foutmelding verwijdert de knop “**Deze rechten verwijderen**” ze in jouw plaats van de rol: daarvoor heb je de machtiging **Rollen beheren** nodig en een rol die hoger staat dan deze, en je kunt geen machtiging verwijderen die je zelf niet hebt. RaidProtect moet deze rol ook kunnen wijzigen.
+:::
+
+## 📋 Moderatielogs {#logs}
+
+Standaard worden de moderatielogs naar het algemene logkanaal van RaidProtect gestuurd. Je kunt een apart logkanaal instellen om de moderatieacties van de andere logs te scheiden.
+
+1. Gebruik het [commando `/settings`](../setup.md#settings).
+2. Open het tabblad “**Hulpmiddelen**”.
+3. Klik op “**Configureren**” naast “**RaidProtect-logs**”.
+4. Kies in de keuzelijst “**Moderatie**” het kanaal waarnaar de moderatielogs worden gestuurd, of gebruik de knop “**Maak er een voor mij aan**”.
+
+<Settings start="logs" />
+
+Het scherm “**RaidProtect-logs**” bundelt drie kanalen: “**Algemeen**”, “**Moderatie**” en “**Captcha**”. Een kanaal “**Moderatie**” of “**Captcha**” dat leeg blijft, stuurt zijn logs naar het algemene kanaal. Met de schakelaar “**Passieve moderatielogs**” kies je of RaidProtect ook acties logt die zonder de bot zijn uitgevoerd. Kanalen, rollen, leden, berichten en spraak hebben hun eigen [serverlogs](./logs.md), die je instelt in het tabblad “**Moderatie**”.
+
+Elke instelling die via `/settings` wordt gewijzigd, laat ook een spoor achter in het logkanaal “**Algemeen**”: “@mod heeft **Module › Optie** gewijzigd: voor → na.” Dit omvat onder meer de captcha, de antispam, de anti-raid, ScamLens en de afbeeldingenlijsten, Andere servers, de HoneyPot, de preventieve slowmode, de minimale leeftijd, de sancties, de dubbele accounts, de transparantiesamenvattingen, de tijdzone en de berichtencache. Een instelling die RaidProtect automatisch heeft uitgezet, wordt als “automatisch” vermeld. Er wordt niets geschreven als de waarde niet verandert.
+
+## Veelgestelde vragen {#faq}
+
+### Waarom vindt /snipe geen enkel bericht?
+
+RaidProtect bewaart berichten alleen in het geheugen als de berichtencache is ingeschakeld in het tabblad “**Hulpmiddelen**” van `/settings`, of als de antispam of de meldingen actief zijn. Alleen de berichten van de laatste 30 minuten zijn beschikbaar, 24 uur met [Premium](/nl/premium).
+
+### Welke machtiging is nodig om /onduty te gebruiken?
+
+Standaard de machtiging **Berichten beheren**. Je kunt die aanpassen in de Integraties van Discord. Een beheerder moet eerst de rol In dienst instellen in het tabblad “**Hulpmiddelen**” van `/settings`.
+
+### Kan ik een gebruiker bannen die niet op mijn server zit?
+
+Ja, met `/ban` en zijn [Discord-ID](../guides/id).

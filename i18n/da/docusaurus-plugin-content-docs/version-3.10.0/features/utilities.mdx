@@ -1,0 +1,447 @@
+---
+title: Værktøjer
+description: "Opdag RaidProtects værktøjskommandoer, der gør den daglige styring af din Discord-server nemmere."
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+Ekstra funktioner, der gør det enklere at styre din server. 🔧
+
+Ud over hovedfunktionerne som captcha, anti-spam og anti-raid tilbyder RaidProtect flere sekundære værktøjer, der kan gøre styringen af din server endnu mere gnidningsfri.
+
+## 📋 Dupliker en kanal {#channel-duplicate}
+
+Kommandoen `/channel duplicate` lader dig duplikere en hel kanal, inklusive alle dens indstillinger, tilladelser og konfigurationer. Den går dermed videre end Discords indbyggede funktion, som ikke kan duplikere **kategorier** og **visse særlige indstillinger** som tags i forumkanaler.
+
+Brug kommandoen: ```/channel duplicate (#channel)```
+
+Erstat `(#channel)` med omtalen eller [id'et](../guides/id.mdx) på den kanal, der skal duplikeres.
+
+### 🎯 Funktioner {#duplicate-features}
+
+Denne kommando duplikerer alle følgende elementer:
+
+- **Kanalens navn**
+- **Tilladelser** (roller og brugere)
+- **Kanaltype** (tekst, tale, forum osv.)
+- **Særlige indstillinger** efter kanaltype
+- **Placering** i kategorien (hvis relevant)
+
+### ⚙️ RaidProtect-konfigurationer {#duplicate-config}
+
+Når du duplikerer en kanal, der har interne RaidProtect-konfigurationer, foreslår botten automatisk at:
+
+- **Erstatte** den eksisterende konfiguration, så den bruger den nye kanal
+- **Duplikere** konfigurationen, så begge kanaler er indstillet
+
+**Eksempel**: Hvis du duplikerer logkanalen, foreslår RaidProtect at opdatere konfigurationen, så den nye kanal bliver logkanalen, eller at beholde begge kanaler indstillet, som du foretrækker.
+
+## 🗑️ Slet og genskab en kanal {#channel-clear}
+
+Kommandoen `/channel clear` lader dig slette en kanal og genskabe den identisk, så dens indstillinger, tilladelser og RaidProtect-konfigurationer bevares.
+
+Brug kommandoen: ```/channel clear (#channel)```
+
+Erstat `(#channel)` med omtalen eller [id'et](../guides/id.mdx) på den kanal, der skal genskabes.
+
+:::warning
+Kanalens beskeder og webhooks slettes permanent. Du bliver bedt om en bekræftelse, før kommandoen udføres.
+:::
+
+## 🧹 Fjern medlemmer {#prune}
+
+Kommandoen `/prune` lader dig smide inaktive medlemmer ud af din server via en interaktiv menu.
+
+Brug kommandoen: ```/prune [duration]```
+
+Erstat `[duration]` med det ønskede antal dages inaktivitet, fra 1 til 30. Botten viser en interaktiv menu, hvor du kan:
+- Vælge varigheden af inaktiviteten
+- Inkludere eller udelukke bestemte roller
+- Se antallet af berørte medlemmer før bekræftelse
+
+Bekræftelsesteksten angiver, hvem der rent faktisk bliver fjernet:
+
+| Tilstand | Uden valgt rolle | Med valgte roller |
+|---|---|---|
+| **Inkluder** | Kun inaktive medlemmer **uden nogen rolle** | Inaktive medlemmer, der **ikke har nogen rolle ud over** de valgte |
+| **Udeluk** | Alle inaktive medlemmer, **uanset deres roller** | Inaktive medlemmer, der **ikke har nogen af** de valgte **roller** |
+
+:::info
+Kommandoen `/prune` er forbeholdt administratorer. Kun de 100 laveste roller tilbydes; medlemmer, der har en højere rolle, udelukkes automatisk. På en server, hvor Discord kræver tilladelsen **Administrator** for at fjerne medlemmer (en community-funktion), skal RaidProtect også have den.
+:::
+
+![Skærmbillede af kommandoen prune](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
+
+## 🚫 Bloker brugere {#block}
+
+Kommandoen `/block` lader dig forhindre en bruger i at bruge visse af RaidProtects funktioner på din server (for eksempel at sende anmeldelser eller modtage tagrollen).
+
+Ved blokering eller ophævelse af en blokering foreslår RaidProtect, at du vælger de berørte funktioner:
+
+| Type | Virkning |
+|---|---|
+| **Alle interaktioner** | Blokerer alle interaktioner med botten |
+| **Anmeldelser** | Brugeren kan ikke længere sende en [anmeldelse](./reports.md) |
+| **Tagrolle** | Brugeren kan ikke længere modtage [tagrollen](./tag-role.md) |
+
+### Bloker en bruger {#block-add}
+
+Brug kommandoen: ```/block add [@user] [reason]```
+
+### Ophæv blokeringen af en bruger {#block-remove}
+
+Brug kommandoen: ```/block remove [@user] [reason]```
+
+### Vis blokerede brugere {#block-list}
+
+Brug kommandoen: ```/block list```
+
+## 📢 Informationspaneler {#display}
+
+Se [siden om informationspaneler](./display.mdx) for at få mere at vide om kommandoerne `/display public` og [`/display staff`](./display.mdx#staff).
+
+## 📜 Mine sanktioner {#my-sanctions}
+
+Kommandoen `/my-sanctions` lader medlemmer se deres egne sanktioner på serveren efter det [fortrolighedsniveau](./sanctions.mdx#sanctions-privacy), som administratorerne har indstillet.
+
+Brug kommandoen: ```/my-sanctions```
+
+:::info
+Denne kommando kan også nås via knappen **Se mine sanktioner** på [informationspanelerne](./display.mdx), hvis funktionen er aktiveret.
+:::
+
+## 🏠 Serverinformation {#serverinfo}
+
+Kommandoen `/serverinfo` viser **oplysninger om den aktuelle server**: navn, ejer, oprettelsesdato, antal medlemmer, boostniveau, aktiverede funktioner osv.
+
+Brug kommandoen: ```/serverinfo```
+
+:::info
+Kommandoen `serverinfo` kan [bruges med præfiks](../guides/prefix.md) (alias `ginfo`). Den fungerer kun på en server, hvor RaidProtect er installeret.
+:::
+
+## 🔗 Oplysninger om en invitation {#inviteinfo}
+
+Kommandoen `/inviteinfo` analyserer en Discord-invitation, før du klikker på den: nyttigt til at kontrollere et partnerskab, en reklame eller et link modtaget i DM.
+
+Brug kommandoen: ```/inviteinfo (invite)```
+
+Erstat `(invite)` med invitationens kode eller link (f.eks. `discord.gg/raidprotect`).
+
+For en serverinvitation viser vi blandt andet:
+
+- **Serveren**: navn, badge og tag, id, antal medlemmer og online medlemmer, verifikationsniveau, trin og boosts.
+- **Invitationen**: destinationskanal (tekst, tale eller scene), opretter, antal brug, udløbsdato, roller givet ved ankomsten.
+- **De temaer og spil**, som serveren fremhæver (spillene kan klikkes på).
+- **En aktivitetsprofil**: spidsbelastnings- og lavtider, regelmæssighed.
+- En knap »**Tilslut dig serveren**«.
+
+Venneinvitationer, invitationer til private grupper, til aktiviteter og til livestreams genkendes også. For invitationer til din egen server, se [`/invites`](./invites.md).
+
+:::info
+På en server er svaret flygtigt, og kommandoen kræver som standard tilladelsen »**Administrer beskeder**«. Hvis du føjer RaidProtect til din Discord-konto, kan du også bruge `/inviteinfo` i DM og i private grupper: svaret er så synligt i samtalen. Kommandoen `inviteinfo` kan [bruges med præfiks](../guides/prefix.md) (alias `ii`).
+:::
+
+## 🔐 Dine data på denne server {#privacy}
+
+Kommandoen `/privacy` viser, hvad RaidProtect gemmer om din server. Den er åben for alle medlemmer, og svaret er kun synligt for dig.
+
+Brug kommandoen: ```/privacy```
+
+- **Altid**: den konfiguration, der er valgt i `/settings` (gemmes, så længe RaidProtect er på serveren), og sanktionerne (medlem, moderator, begrundelse og datoer) til modereringshistorikken.
+- **Afhængigt af dine indstillinger**: beskederne (30 minutter, 24 timer med Premium, i arbejdshukommelsen, aldrig skrevet i databasen), hvis anti-spam, anmeldelser eller [caching af beskeder](#message-cache) er aktive; anmeldelserne (afsender, begrundelse og kopi af den anmeldte besked), hvis de er aktiveret.
+
+Svaret henviser til vores privatlivspolitik, som beskriver opbevaringstider, deling og dine rettigheder nærmere.
+
+## 🗂️ Caching af beskeder {#message-cache}
+
+Cachingen gemmer **de seneste beskeder i arbejdshukommelsen**, aldrig skrevet i databasen: **30 minutter** i den gratis version, **24 timer** med [Premium](/da/premium). Den forsyner kommandoen [`/snipe`](./moderation.mdx#snipe) og snipe-delen af `/modview`. Uden den finder disse kommandoer ingen slettede beskeder.
+
+1. Brug [kommandoen `/settings`](../setup.md#settings).
+2. Åbn fanen »**Værktøjer**«.
+3. Klik på »**Aktivér**« ud for »**Caching af beskeder**«.
+
+<Settings start="home:utilities" />
+
+:::info
+Cachingen er **deaktiveret som standard**. Den aktiveres automatisk og kan ikke slås fra, når [anti-spam](./anti-spam.mdx) eller [anmeldelser](./reports.md) er aktive: disse funktioner har brug for at læse beskederne. Knappen vises så nedtonet.
+:::
+
+## 💬 Giv din feedback {#feedback}
+
+Kommandoen `/feedback` lader dig **dele en tilbagemelding, et forslag eller en fejlrapport** direkte fra Discord uden at skulle ind på supportserveren. På en server kræver den som standard tilladelsen »**Administrer beskeder**«; den fungerer også i DM med RaidProtect.
+
+Brug kommandoen: ```/feedback```
+
+Vælg typen af tilbagemelding, og udfyld så det vindue, der åbner:
+
+- **Forslag**: vi sender dig videre til forslagssiden.
+- **Anmeld en fejl**: vælg kategorien (anti-spam, anti-raid, captcha, sanktioner, Authentication Manager, konfiguration, kommandoer, logs, andet); din anmeldelse sendes til vores team.
+- **Generel tilbagemelding**: bedøm din oplevelse fra 1 til 5.
+- **Ros**.
+
+## 🎮 RaidProtect-startsiden {#activity-home}
+
+RaidProtects knap »**Launch**« åbner **RaidProtect-startsiden** i Discord-Activity. Den fungerer på din server, i DM med botten og fra RaidProtect tilføjet til din Discord-konto. Der sendes ikke noget i kanalen.
+
+- **Demoer**: vores beskyttelser i aktion i en miniature-Discordkanal (anti-spam, anti-raid, captcha og honeypot-kanalen i [HoneyPot](./honeypot.md)).
+- **Minispil**: Firewall, hvor du forsvarer din servers ikon mod bølger af robotter, Snek, Ban Hammer og Quick sort.
+- **Ranglister**: for hvert spil de ti bedste spillere på din server og på alle servere, med din placering.
+
+## 👤 Brugeroplysninger {#userinfo}
+
+Kommandoen `/userinfo` lader dig få detaljerede oplysninger om en bruger.
+
+Brug kommandoen: ```/userinfo [user]```
+
+Erstat `[user]` med den ønskede omtale eller det ønskede id.
+
+:::info
+Kommandoen `userinfo` kan [bruges med præfiks](../guides/prefix.md) (alias `ui`). Hvis du føjer RaidProtect til din Discord-konto, kan du også bruge den i DM og i private grupper.
+:::
+
+### 📋 Viste oplysninger {#displayed-userinfo}
+
+- **Oprettelsesdato** for Discord-kontoen
+- **Profilbillede** for brugeren
+- **Profilbanner**
+- **Profilbadges**
+  - Badgene Nitro, Booster, Quest og Tidligere brugernavn vises ikke.
+
+
+### 🎭 Oplysninger om et servermedlem {#displayed-memberinfo}
+
+Hvis målet er et medlem af serveren, indeholder de ekstra oplysninger:
+
+- **Dato for ankomst til serveren**
+- **Kaldenavn på serveren**
+- **Antal roller** og **liste over de første 6 roller**
+- **Tilladelseskategori** (kun synlig for moderatorer):
+<SeparatedBox>
+<Tabs>
+  <TabItem value="animator" label="Animator" default>
+
+    Kategorien **Animator** vises, hvis medlemmet har **mindst én** af følgende tilladelser:
+
+    - `MANAGE_EXPRESSIONS`
+    - `CREATE_GUILD_EXPRESSIONS`
+    - `MANAGE_EVENTS`
+
+  </TabItem>
+  <TabItem value="moderator" label="Moderator">
+
+    Kategorien **Moderator** vises, hvis medlemmet har **mindst én** af følgende tilladelser:
+
+    - `KICK_MEMBERS`
+    - `BAN_MEMBERS`
+    - `MODERATE_MEMBERS`
+    - `MANAGE_MESSAGES`
+    - `MUTE_MEMBERS`
+    - `DEAFEN_MEMBERS`
+    - `MOVE_MEMBERS`
+    - `MANAGE_THREADS`
+
+  </TabItem>
+  <TabItem value="manager" label="Leder">
+
+    Kategorien **Leder** vises, hvis medlemmet har **mindst én** af følgende tilladelser:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+    - `VIEW_AUDIT_LOG`
+    - `MANAGE_WEBHOOKS`
+    - `MANAGE_SERVER_EXPRESSIONS`
+
+  </TabItem>
+  <TabItem value="supervisor" label="Supervisor">
+
+    Kategorien **Supervisor** vises, hvis medlemmet har **alle tre af følgende tilladelser på samme tid**, uden `ADMINISTRATOR`:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+
+  </TabItem>
+  <TabItem value="admin" label="Administrator">
+
+    Kategorien **Administrator** vises, hvis medlemmet har tilladelsen:
+
+    - `ADMINISTRATOR`
+
+  </TabItem>
+  <TabItem value="owner" label="Ejer">
+
+    **Betingelse**: Medlemmet er **serverens ejer**.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+- **Medlemsflag** (kun synlige for moderatorer):
+
+| **Flag**                                 | **Emojis**                                                                                                             | **Betydning**                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `DID_REJOIN`                             | <Icon src="/img/icons/MemberDidRejoin.svg" alt="icon MemberDidRejoin" title=":MemberDidRejoin:"/>                      | Brugeren har forladt serveren og er kommet ind igen.              |
+| `IS_GUEST`                               | <Icon src="/img/icons/MemberIsGuest.svg" alt="icon MemberIsGuest" title=":MemberIsGuest:"/>                            | Gæstemedlem (midlertidig invitation eller gæsteadgang).           |
+| `COMPLETED_ONBOARDING`                   | <Icon src="/img/icons/OnboardingCompleted.svg" alt="icon OnboardingCompleted" title=":OnboardingCompleted:"/>          | Har gennemført serverens onboarding.                              |
+| `STARTED_ONBOARDING`                     | <Icon src="/img/icons/OnboardingStarted.svg" alt="icon OnboardingStarted" title=":OnboardingStarted:"/>                | Har startet onboarding.                                           |
+| `COMPLETED_SERVER_GUIDE`                 | <Icon src="/img/icons/ServerGuideCompleted.svg" alt="icon ServerGuideCompleted" title=":ServerGuideCompleted:"/>       | Har gennemført serverguiden, hvis den er aktiveret.               |
+| `STARTED_SERVER_GUIDE`                   | <Icon src="/img/icons/ServerGuideStarted.svg" alt="icon ServerGuideStarted" title=":ServerGuideStarted:"/>             | Har startet serverguiden.                                         |
+| `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Sat i karantæne af AutoMod på grund af brugernavnet.              |
+| `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Sat i karantæne af AutoMod på grund af tagget eller kaldenavnet.  |
+| `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Brugeren kan springe serverens verificering over.                 |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Konto markeret som spammer, eller usædvanlig aktivitet er fundet. Se [Konti markeret af Discord](./spammer-flag.md). |
+
+## 🎨 Oplysninger om en rolle {#roleinfo}
+
+Kommandoen `/roleinfo` viser kortet for en serverrolle, inklusive de farlige tilladelser, den får i kanalernes tilsidesættelser, som Discords rolleliste aldrig viser.
+
+Brug kommandoen: ```/roleinfo [role]```
+
+Svaret er flygtigt: kun du ser det. Alle kan bruge kommandoen, højst 5 kort i minuttet pr. medlem, men en del af kortet er forbeholdt moderatorer (ejeren eller et medlem, der har tilladelsen **Administrator**, en styringstilladelse eller en modereringstilladelse).
+
+**For alle:**
+
+- **Navn**, omtale og id, **ikon** eller emoji
+- **Oprettelsesdato** og **antal medlemmer** (aldrig medlemslisten)
+- **Farve** eller gradient
+- **Placering** på rolellisten med »over RaidProtect« eller »under RaidProtect«
+- **Oprindelse**: rolle fra en bot, en integration, boosts, et abonnement eller en tilknyttet rolle
+- **Vist for sig** og **Kan omtales**, kun når det er tilfældet
+- **Farlige tilladelser**: deres antal og antallet af kanaler, hvor rollen har en tilsidesættelse
+
+**For moderatorer, desuden:**
+
+- **Advarsler** øverst på kortet: en **ødelagt indstilling** (rollen bruges af et RaidProtect-modul, men er placeret over RaidProtects egen rolle, så RaidProtect hverken kan give eller fjerne den), en rolle **over RaidProtect** (RaidProtect kan ikke sanktionere et medlem, der har den), en rolle, der **kan omtales af alle**.
+- Detaljerne om de **farlige tilladelser** og **andre tilladelser**.
+- **Kanaltilsidesættelser**: de første 3, med dem der giver en farlig tilladelse først, derefter en knap »**Se de N tilsidesættelser**«, som sender den fulde liste.
+- **Bruges af RaidProtect**: de indstillinger, der bruger rollen (captcha, automatiske roller, botroller, jail, mute, tagrolle, rolle for tjeneste, tillidsrolle for anmeldelser, ignorerede roller osv.), med et link til hver, højst 10 linjer.
+
+:::info
+Kommandoen `roleinfo` kan [bruges med præfiks](../guides/prefix.md) (alias `ri`), kun på en server. [Logs](./logs.md#families) om en rolle har en knap »**Rolle**«, der åbner dette kort, højst 10 åbninger i minuttet pr. medlem.
+:::
+
+## 📺 Oplysninger om en kanal {#channel-info}
+
+Kommandoen `/channel info` viser kortet for en kanal: hvem der kan se den, hver rolles tilsidesættelser og de RaidProtect-moduler, der bruger den.
+
+Brug kommandoen: ```/channel info [#channel]```
+
+Uden kanal er kortet for den kanal, hvor du bruger kommandoen. Svaret er flygtigt. Som de øvrige `/channel`-kommandoer kræver den som standard tilladelsen **Administrer kanaler**, og den er begrænset til 5 kort i minuttet pr. medlem.
+
+Kortet viser:
+
+- **Kanalens identitet**: type (tekst, tale, opslag, forum, medie, scene, kategori eller tråd), kategori eller overordnet kanal, oprettelsesdato, emne, langsom tilstand og afhængigt af typen medlemsgrænse, bitrate, region, tags, antal beskeder eller arkivering af en tråd. En deaktiveret indstilling vises ikke.
+- **Arkiveret**, **Låst**, **Aldersbegrænset** og **Synkroniseret med kategorien**, kun når det er tilfældet.
+- **Adgangen**: synlig for alle medlemmer eller privat, derefter rollernes tilsidesættelser (farlige tilladelser med fed skrift), de første 3 og en knap »**Se de N tilsidesættelser**« til resten. Medlemmernes tilsidesættelser tælles kun.
+- **Advarslerne**: en **ødelagt indstilling**, når RaidProtect bruger kanalen uden at kunne se den eller skrive i den, og en advarsel, når **@everyone** har en farlig tilladelse i kanalen.
+- **Bruges af RaidProtect**: de indstillinger, der bruger kanalen (captcha, logs, velkomst, anmeldelser, HoneyPot, DISCON osv.), og en igangværende [`/lock`](./channel-lock.md#lock) eller [`/slowmode`](./moderation.mdx#slowmode).
+
+:::info
+En kanal, du ikke kan se, en kanal fra en anden server og en slettet kanal får det samme svar: RaidProtect afslører ikke, at en privat kanal findes. Private tråde er forbeholdt moderatorer. [Logs](./logs.md#families) om en kanal eller en tråd har en knap »**Kanal**«, der åbner dette kort, højst 10 åbninger i minuttet pr. medlem.
+:::
+
+## 😀 Serverens emojis {#emojis}
+
+Kommandoen `/emojis` viser kortet for en emoji og indstiller, hvilke roller der kan bruge den. Den følger Discords standardtilladelse, **Administrer udtryk**, som du kan justere under serverens Integrationer. Svarene er flygtige.
+
+### Kort for en emoji {#emojis-info}
+
+Brug kommandoen: ```/emojis info (emoji)```
+
+Erstat `(emoji)` med en emoji fra serveren (foreslået under indtastningen), dens navn, dens id, eller indsæt en emoji direkte. Kortet viser:
+
+- **Emojien** stort, dens oprettelsesdato og **hvem der tilføjede den** (RaidProtect har brug for tilladelsen **Administrer udtryk** for at vide det).
+- **Animeret** og **Administreret af en integration**, kun når det er tilfældet.
+- **Forbeholdt disse roller**: de roller, der kan bruge den, højst 10 vist.
+- **Serverens pladser**: faste og animerede emojis i brug, ud af hvor mange, og de ledige pladser efter boostniveau.
+- En advarsel, når emojien er **utilgængelig**, fordi serveren har mistet det boostniveau, der gav dens plads.
+- Knapperne »**Åbn billedet**« og »**Administrer adgang**«, hvor den sidste åbner `/emojis roles`.
+
+En emoji, der er indsat fra en anden server, får et reduceret kort, og en standardemoji fra Discord får sit eget kort. Kommandoen er begrænset til 5 brug i minuttet pr. medlem; knappen »**Emoji**« i logs til 10 åbninger i minuttet.
+
+### Rollerne for en emoji {#emojis-roles}
+
+Brug kommandoen: ```/emojis roles (emoji)```
+
+Discord lader dig forbeholde en tilpasset emoji til bestemte roller, men uden en grænseflade til at gøre det. Med `/emojis roles`:
+
+1. Under »**Hvem kan bruge den**« vælger du »**Kun disse roller**« eller »**Alle undtagen disse roller**«.
+2. Vælg rollerne.
+3. Klik på »**Gem**«, som er aktiv, så snart valget ændres.
+
+Med »**Alle undtagen disse roller**« giver RaidProtect adgang til alle de andre roller på serveren: et medlem, der også har en anden rolle, beholder adgangen, og et medlem uden nogen rolle mister den. Uden valgt rolle kan alle bruge emojien. Kommandoen er begrænset til 5 brug i minuttet pr. medlem og registreringerne til 3 i minuttet.
+
+:::info
+Du skal have tilladelsen **Administrer udtryk**, og det skal RaidProtect også. Emojis, der administreres af en integration (for eksempel Twitch), kan ikke forbeholdes: Discord tillader det ikke. [Logs](./logs.md#families) om en emoji har en knap »**Emoji**«, der åbner dens kort.
+:::
+
+## ⚖️ Discord-sanktioner {#discord-sanctions}
+
+Kommandoen `/discord-sanctions` lader dig se de **sanktioner, som Discord har udstedt** mod en bruger, i overensstemmelse med den [europæiske lovgivning](https://transparency.dsa.ec.europa.eu/).
+
+Brug kommandoen: ```/discord-sanctions [@user]```
+
+Erstat `[@user]` med den ønskede omtale eller det ønskede id. Kommandoen kan også nås med et højreklik på en profil via **`Apps`** og derefter **`Discord Sanctions`**. Uden bruger viser den Discords globale sikkerhedsstatistik for de seneste 7 dage (fanerne »**Kategorier**«, »**Registrering**« og »**Håndhævelse**«).
+
+### 📋 Viste oplysninger {#displayed-sanctions}
+
+- **Sanktionstype**:
+
+| **Sanktioner**                           | **Emojis**                                                                                                             | **Betydning**                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Indhold, som brugeren har postet, er blevet slettet.              |
+| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | Brugerkontoen er blevet begrænset.                                |
+| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | Brugerkontoen er blevet suspenderet.                              |
+| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | Brugerkontoen er blevet slettet.                                  |
+
+- **Udstedelsesdato**
+- **Indholdstype**
+- **Sanktionsflag**:
+
+| **Flag**                                 | **Emojis**                                                                                                             | **Betydning**                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Sanktion anvendt for ulovligt indhold.                            |
+| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Sanktion anvendt via automatisk registrering.                     |
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="Rapporter fundet" default>
+
+![Skærmbillede af Discord-sanktioner](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="Ingen rapporter fundet">
+
+![Skærmbillede af Discord-sanktioner, ingen fundet](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+Kommandoen lader dig se de rapporter, der er udstedt mellem den 22. august 2024 og den 14. august 2025. Disse oplysninger leveres direkte af Discord og **kan ikke ændres** af RaidProtect.
+:::
+
+## Ofte stillede spørgsmål {#faq}
+
+### Hvorfor finder `/snipe` ingen besked?
+
+`/snipe` læser de beskeder, der er gemt i hukommelsen i 30 minutter (24 timer med [Premium](/da/premium)). Aktivér [caching af beskeder](#message-cache) under fanen Værktøjer i `/settings`, eller aktivér anti-spam eller anmeldelser, som aktiverer den automatisk.
+
+### Hvordan kontrollerer jeg en Discord-invitation, før jeg kommer ind på en server?
+
+Brug `/inviteinfo` med invitationens kode eller link: vi viser serveren, dens opretter, dens aktivitet og de roller, der gives ved ankomsten.
+
+### Hvad gemmer RaidProtect på min server?
+
+Kommandoen `/privacy` beskriver det: konfigurationen og sanktionerne permanent og, afhængigt af dine indstillinger, beskederne i hukommelsen (30 minutter, 24 timer med Premium) og anmeldelserne.
+
+### Hvem kan bruge `/prune`?
+
+Som standard kun administratorer. En forhåndsvisning viser antallet af berørte medlemmer, før nogen smides ud.

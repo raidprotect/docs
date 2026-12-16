@@ -31,6 +31,8 @@ Anti-spam er **deaktiveret som standard**. Den aktiveres under [kommandoen `/set
 Anti-spam findes i fanen »**Beskyttelse**« i `/settings`. Skærmen er en menu med et punkt for hver type spam:
 
 - »**Beskeder**«: spam i kanaler (flood, dubletter, links, omtaler, selfbots osv.). Skærmen samler kontakten, sanktionerne, forudindstillingen, standardvarigheden, den offentlige sanktionsbesked og simuleringen.
+- »**Tråde og opslag**«: oprettelse af tråde og forumopslag i udbrud (se [Anti-spam for tråde](#threads)).
+- »**Invitationer**«: oprettelse af invitationer i udbrud (se [Anti-spam for invitationer](#invites)).
 - »**Ankomster**«: masseankomster håndteres af [Auto RaidMode](./raid-mode.md), som knappen åbner.
 
 Under punkterne samler »**Ignorér**« de kanaler, roller og medlemmer, som ingen anti-spam i menuen overvåger.
@@ -165,7 +167,7 @@ Sanktioner med en varighed (mute, timeout, jail) bruger **standardvarigheden**, 
 **Varighed specifik for en familie eller en udløser:** i vinduet, som »**Rediger**« (eller den avancerede tilstand) åbner, skal du vælge en »**Varighed**« eller indtaste en »**Brugerdefineret varighed**«. Valget »**Standard (global varighed)**« vender tilbage til standardvarigheden.
 
 :::info
-- En tilpasset varighed skal være på **mindst 5 minutter**.
+- En tilpasset varighed skal være på **mindst 1 minut**.
 - »**Permanent**« på en Timeout sættes ned til 28 dage, det maksimum Discord tillader.
 - Varigheden ignoreres for sanktioner, der ikke har nogen (advarsel, udsmidning, softban, bandlysning).
 - Når spam i flere kanaler tager over, er det dens varighed, der gælder.
@@ -183,6 +185,48 @@ Som standard annonceres hver sanktion fra anti-spam med en **offentlig besked** 
 
 :::info
 Denne indstilling deles med [ScamLens' billedfilter](./scam-images.md): hvis du deaktiverer den, skjules også meddelelserne om slettede svindelbilleder.
+:::
+
+## 🧵 Anti-spam for tråde {#threads}
+
+Et medlem, der opretter for mange tråde eller forumindlæg på kort tid, får den sanktion, du vælger. Trådene fra stormen slettes, ligesom dem, medlemmet opretter i de følgende 5 minutter.
+
+1. Brug [kommandoen `/settings`](../setup.md#settings).
+2. Åbn fanen »**Beskyttelse**«.
+3. Klik på »**Indstil**« ud for »**Anti-spam**«.
+4. Klik på »**Indstil**« ud for »**Tråde og opslag**«.
+5. Klik på »**Aktivér**«, og indstil derefter »**Grænse**« og »**Sanktion**«.
+
+- **Grænse**: 3, 5, 10 eller 20 tråde og opslag oprettet af samme medlem på 60 sekunder. Standard er 5.
+- **Sanktion**: alle sanktioner er mulige, standard er jail. For en sanktion med varighed kan du vælge en eller skrive din egen (mindst 1 minut). »**Kun sletning af tråde**« sletter trådene uden at sanktionere medlemmet.
+
+Kanaler, roller og medlemmer, der er ignoreret af antispam, gælder her: en tråd følger sin kanal eller sit forum. Så længe ingen rolle eller intet medlem er ignoreret, er serverens team ikke omfattet, og tilladelsen **Administrer tråde** tæller som team. Bots og serverens ejer er aldrig omfattet.
+
+:::warning Påkrævet tilladelse
+Uden tilladelsen **Administrer tråde** kan RaidProtect ikke slette trådene fra udbruddet, og den kan ikke se private tråde.
+:::
+
+## 🔗 Anti-spam for invitationer {#invites}
+
+Et medlem, der opretter for mange invitationer på kort tid, får den sanktion, du vælger. Invitationerne fra stormen slettes, ligesom dem, medlemmet opretter i de følgende 5 minutter.
+
+1. Brug [kommandoen `/settings`](../setup.md#settings).
+2. Åbn fanen »**Beskyttelse**«.
+3. Klik på »**Indstil**« ud for »**Anti-spam**«.
+4. Klik på »**Indstil**« ud for »**Invitationer**«.
+5. Klik på »**Aktivér**«, og indstil derefter »**Grænse**«, »**Bots**« og »**Sanktion**«.
+
+Den samme skærm åbnes fra [kommandoen `/invites`](./invites.md) sammen med invitationernes [automatiske grænse](./invites.md#auto-limit). De to indstillinger er uafhængige: grænsen holder serveren under et antal invitationer, antispam sanktionerer den, der opretter for mange på én gang.
+
+- **Grænse**: 3, 5, 10 eller 20 invitationer oprettet af samme medlem på 60 sekunder, eller et tal efter dit valg mellem 2 og 50. Standard er 5.
+- **Bots**: en bot, der opretter invitationer (invitationssporing, partnerskaber), ignoreres som standard. Du kan tælle den med som medlemmerne: dens tilladelser beskytter den så ikke længere, kun »**Ignorér**« og en rolle over RaidProtects gør det.
+- **Sanktion**: alle sanktioner er mulige, standard er jail. For en sanktion med varighed kan du vælge en eller skrive din egen (mindst 1 minut). »**Kun sletning af invitationer**« sletter invitationerne uden at sanktionere medlemmet.
+
+Kanaler, roller og medlemmer, der er ignoreret af antispam, gælder her. Så længe ingen rolle eller intet medlem er ignoreret, er serverens team ikke omfattet. Serverens ejer er aldrig omfattet.
+
+:::warning Påkrævede tilladelser
+- Uden tilladelsen **Administrer kanaler** giver Discord ikke RaidProtect besked om oprettede invitationer: antispam ser ingenting.
+- Uden tilladelsen **Administrer server** kan RaidProtect ikke slette invitationerne fra udbruddet.
 :::
 
 ## 🔎 Simulér spam {#simulation}
@@ -220,6 +264,8 @@ For at berolige en meget aktiv kanal uden at sanktionere nogen justerer det [for
 ## 📑 Logs for anti-spam {#logs}
 
 Hver sanktion sendes til din logkanal med typen af spam som årsag. For alle sanktioner undtagen advarsel er der vedhæftet en fil med de slettede beskeder: du kan downloade den eller folde den ud.
+
+For tråde og invitationer nævner loggen medlemmet og viser, hvad der blev slettet. Hvis medlemmet opretter flere i de følgende 5 minutter, viser en anden log dem også.
 
 <SeparatedBox>
 <Tabs>

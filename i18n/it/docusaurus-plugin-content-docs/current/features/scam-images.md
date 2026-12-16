@@ -16,12 +16,13 @@ ScamLens è **attivato per impostazione predefinita non appena RaidProtect arriv
 
 ## ❓ Come funziona? {#working}
 
-ScamLens confronta ogni immagine pubblicata con le truffe note, comprese le immagini aggiunte a un messaggio modificandolo: vengono analizzate come quelle di un nuovo messaggio. Nulla viene letto del testo dei messaggi.
+ScamLens confronta ogni immagine pubblicata con le truffe note, comprese le immagini aggiunte a un messaggio modificandolo: vengono analizzate come quelle di un nuovo messaggio. Il testo dei messaggi non serve a riconoscere una truffa. Serve solo a ritrovare le copie di un messaggio di truffa modificato: lo stesso testo pubblicato dallo stesso autore in altri canali viene eliminato insieme a lui.
 
 A seconda della corrispondenza trovata:
 
 - **Corrispondenza certa**: il messaggio viene **eliminato** immediatamente e il suo autore viene **sanzionato**. Il log della sanzione precisa il canale interessato.
-- **Corrispondenza incerta**: il messaggio viene eliminato **per precauzione**, senza sanzione. Se l'immagine viene poi confermata come truffa, la sanzione può arrivare più tardi.
+- **Corrispondenza incerta**: il messaggio viene eliminato **per precauzione**, senza sanzione. I messaggi eliminati così dello stesso membro formano un **incidente**, descritto in un solo log di moderazione: parte un minuto dopo il primo messaggio, a meno che il membro sia stato sanzionato nel frattempo, poi si completa a ogni nuovo messaggio (canali coinvolti, immagini nascoste come spoiler). I suoi pulsanti “**Sanziona**” e “**Ignora**” lasciano decidere al tuo team, con il permesso `Escludere temporaneamente`. Se ScamLens conferma la truffa entro 15 minuti dall'ultimo messaggio, la sanzione viene applicata da sola e annotata nel log.
+- **Truffa confermata più tardi**: RaidProtect elimina il messaggio ma non sanziona da solo. Una scheda nei tuoi log di moderazione indica la sanzione prevista, con i pulsanti “**Sanziona**” e “**Ignora**”. Serve il permesso `Escludere temporaneamente` per decidere. Passate 24 ore dall'invio, non viene inviata nessuna scheda.
 
 Il motivo della sanzione è “Truffa (Immagini Crypto) rilevata”. Su un server [Premium](/it/premium), il membro sanzionato riceve anche un messaggio privato.
 

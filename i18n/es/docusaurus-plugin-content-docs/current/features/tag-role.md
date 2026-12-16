@@ -70,9 +70,9 @@ Los niveles recompensan a los miembros que conservan la etiqueta del servidor: t
 Para configurarlos, usa `/tagrole` (o abre el Rol de Etiqueta en `/settings`) y abre la línea “**Niveles**”.
 
 - **Rol de la etiqueta**: el primer nivel, que se da en cuanto el miembro muestra la etiqueta.
-- **Niveles siguientes**: añade un rol en el selector y elige su tiempo de uso (`0`, `1h`, `7d`, `1mo`…, hasta 1 año). Quita un rol del selector para eliminar su nivel.
+- **Niveles siguientes**: añade un rol en el selector y elige su tiempo de uso con “**Modificar los tiempos de uso**”. `0` da el rol en cuanto el miembro muestra la etiqueta. Si no, escribe una duración con las unidades `m` (minutos), `h` (horas), `d` (días), `w` (semanas), `mo` (meses) o `y` (año), hasta 1 año (ejemplos: `1h`, `7d`, `1mo`). Quita un rol del selector para eliminar su nivel.
 - **Niveles acumulados o reemplazados**: el miembro conserva cada nivel alcanzado, o solo el más alto. El rol de la etiqueta se conserva en ambos casos.
-- **Tiempo de gracia**: si el miembro vuelve a poner la etiqueta antes de que acabe este plazo, conserva sus roles y su antigüedad. Si no, pierde todos los roles de nivel y empieza de cero.
+- **Tiempo de gracia**: si el miembro vuelve a poner la etiqueta antes de que acabe este plazo, conserva sus roles y su antigüedad. Si no, pierde todos los roles de nivel y empieza de cero. Opciones posibles: Ninguno, 30 segundos, 1, 5, 15 o 30 minutos, 1 hora.
 - <span className="badge-premium">Premium</span> **Anuncio de niveles**: un mensaje en el canal que elijas, que menciona al miembro cuando alcanza un nivel. El mensaje se personaliza con variables como `{user.mention}`, `{role.mention}` o `{duration}`.
 
 | | Gratuito | Premium |
@@ -81,7 +81,11 @@ Para configurarlos, usa `/tagrole` (o abre el Rol de Etiqueta en `/settings`) y 
 | Tiempo de gracia | Hasta 1 minuto | Hasta 1 hora |
 | Anuncio de niveles | ❌ | ✅ |
 
-Los niveles que superan el límite gratuito se conservan si el servidor pierde el Premium, pero no se aplican hasta que vuelva.
+Los niveles que superan el límite gratuito se conservan si el servidor pierde el Premium, pero no se aplican hasta que vuelva: la pantalla señala el nivel afectado.
+
+Un miembro que ya tiene el rol de la etiqueta cuando activas los niveles recibe **30 días de antigüedad prestada**: se considera que lleva la etiqueta desde hace 30 días.
+
+La pantalla también te avisa cuando un rol de nivel no se puede dar: rol **eliminado** en Discord (elimina ese nivel), rol **gestionado por una aplicación** o por el boost del servidor, rol **por encima del rol de RaidProtect**, o falta del permiso “**Gestionar roles**”.
 
 ### Antigüedad de un miembro {#seniority}
 
@@ -90,7 +94,7 @@ La antigüedad cuenta desde el momento en que RaidProtect ve al miembro con la e
 El botón “**Antigüedad de un miembro**” ajusta esta antigüedad a mano: elige al miembro y desde hace cuánto tiempo muestra la etiqueta (`0` la reinicia desde ahora). Recibe los niveles que alcanza con esa antigüedad y pierde los demás. El miembro debe mostrar la etiqueta del servidor.
 
 :::info
-Si RaidProtect ya no puede gestionar el rol de la etiqueta (permiso “**Gestionar roles**” retirado, rol colocado por encima del suyo o eliminado), el Rol de Etiqueta se desactiva y tus logs explican el motivo. Un nivel eliminado permanece en los miembros que ya lo tienen: quita el rol desde Discord si hace falta.
+Si RaidProtect ya no puede dar el rol de la etiqueta (permiso “**Gestionar roles**” retirado, rol colocado por encima del suyo o que ha recibido un permiso de moderación), el Rol de Etiqueta se suspende: su ajuste se conserva, la pantalla y tus logs explican el motivo, y se reanuda solo una vez corregido el problema. Si el rol se ha eliminado, elige otro. Un nivel eliminado permanece en los miembros que ya lo tienen: quita el rol desde Discord si hace falta.
 :::
 
 ## Preguntas frecuentes {#faq}
@@ -102,6 +106,10 @@ Detectamos la etiqueta en la siguiente actualización del perfil del miembro. Mi
 ### ¿Por qué se rechaza mi rol?
 
 El Rol de Etiqueta no puede ser un rol ya utilizado por RaidProtect, un rol gestionado por una aplicación, un rol situado por encima de RaidProtect o de ti, ni un rol con permisos sensibles. Bajo el error, el botón “**Quitar estos permisos**” se los quita al rol por ti: hace falta el permiso **Gestionar roles** y un rol más alto que este, y no puedes quitar un permiso que tú mismo no tienes. RaidProtect también debe poder modificar este rol.
+
+### ¿Cómo funcionan los niveles del Rol de Etiqueta?
+
+El rol de la etiqueta es el primer nivel. Cada rol siguiente se da tras un tiempo de uso de la etiqueta que eliges, hasta 1 año. Si un miembro quita la etiqueta y la vuelve a poner antes del fin del tiempo de gracia, conserva sus roles y su antigüedad; si no, vuelve a empezar de cero. Los servidores gratuitos tienen 1 nivel además del rol de la etiqueta y 1 minuto de gracia como máximo, los servidores Premium 4 niveles y 1 hora. Ver [Niveles](#tiers).
 
 ### ¿Quién puede configurar el Rol de Etiqueta?
 

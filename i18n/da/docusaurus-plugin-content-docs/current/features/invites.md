@@ -76,6 +76,10 @@ Overskrider serveren allerede den valgte grænse? Panelet angiver det: ved næst
 Uden tilladelsen **Administrer server** kan RaidProtect ikke slette nogen invitation, og panelet melder det.
 :::
 
+## 🛡️ Anti-spam for invitationer {#antispam}
+
+Et medlem, der opretter for mange invitationer på kort tid, sanktioneres, og invitationerne fra udbruddet slettes. Indstillingen åbnes fra `/invites` eller fra antispam i `/settings`: se [Anti-spam for invitationer](./anti-spam.mdx#invites).
+
 ## 🧹 Prune af invitationer <span className="badge-experiment">Eksperiment</span> {#prune}
 
 Prune er i test på nogle få servere. Knappen »**Prune**« under panelet sletter på én gang de invitationer, der opfylder **alle** de valgte betingelser:

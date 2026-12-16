@@ -31,6 +31,8 @@ Anti-spamul este **dezactivat implicit**. Se activează în timpul [comenzii `/s
 Anti-spamul se află în fila „**Protecție**” din `/settings`. Ecranul lui este un meniu, cu câte o intrare pentru fiecare tip de spam:
 
 - „**Mesaje**”: spamul din canale (flood, dubluri, linkuri, mențiuni, selfboți etc.). Ecranul lui reunește comutatorul, sancțiunile, presetarea, durata implicită, mesajul public de sancțiune și simularea.
+- „**Fire și postări**”: crearea de fire și postări de forum în rafală (vezi [Anti-spam fire](#threads)).
+- „**Invitații**”: crearea de invitații în rafală (vezi [Anti-spam invitații](#invites)).
 - „**Sosiri**”: sosirile în masă sunt gestionate de [Auto RaidMode](./raid-mode.md), pe care îl deschide butonul.
 
 Sub intrări, „**Ignoră**” reunește canalele, rolurile și membrii pe care niciun anti-spam din meniu nu îi supraveghează.
@@ -165,7 +167,7 @@ Sancțiunile care au o durată (mute, timeout, jail) folosesc **durata implicit�
 **Durată proprie unei familii sau unui declanșator:** în fereastra deschisă de „**Modifică**” (sau de modul avansat), alege o „**Durată**” sau scrie o „**Durată personalizată**”. Opțiunea „**Implicit (durata globală)**” revine la durata implicită.
 
 :::info
-- O durată personalizată trebuie să fie de **cel puțin 5 minute**.
+- O durată personalizată trebuie să fie de **cel puțin 1 minut**.
 - „**Permanent**” pentru un Timeout este redus la 28 de zile, maximul permis de Discord.
 - Durata este ignorată pentru sancțiunile care nu au una (avertisment, excludere, softban, ban).
 - Când spamul pe mai multe canale preia controlul, se aplică durata lui.
@@ -183,6 +185,48 @@ Implicit, fiecare sancțiune a anti-spamului este anunțată printr-un **mesaj p
 
 :::info
 Această setare este comună cu [filtrul de imagini ScamLens](./scam-images.md): dezactivarea ei ascunde și anunțurile despre imaginile de înșelătorie șterse.
+:::
+
+## 🧵 Anti-spam fire {#threads}
+
+Un membru care creează prea multe fire sau postări de forum într-un timp scurt primește sancțiunea aleasă de tine. Firele din rafală sunt șterse, la fel ca cele pe care le creează în următoarele 5 minute.
+
+1. Rulează [comanda `/settings`](../setup.md#settings).
+2. Deschide fila „**Protecție**”.
+3. Fă clic pe „**Configurează**”, lângă „**Anti-spam**”.
+4. Fă clic pe „**Configurează**”, lângă „**Fire și postări**”.
+5. Fă clic pe „**Activează**”, apoi reglează „**Prag**” și „**Sancțiune**”.
+
+- **Prag**: 3, 5, 10 sau 20 de fire și postări create de același membru în 60 de secunde. Implicit 5.
+- **Sancțiune**: toate sancțiunile sunt posibile, implicit jail. Pentru o sancțiune cu durată, alege durata sau introdu-o pe a ta (minimum 1 minut). „**Doar ștergerea firelor**” șterge firele fără să sancționeze membrul.
+
+Canalele, rolurile și membrii ignorați de anti-spam se aplică aici: un fir urmează canalul sau forumul său. Cât timp niciun rol și niciun membru nu este ignorat, echipa serverului nu este vizată, iar permisiunea `Gestionează firele` contează ca echipă. Boții și proprietarul serverului nu sunt vizați niciodată.
+
+:::warning Permisiune necesară
+Fără permisiunea `Gestionează firele`, RaidProtect nu poate șterge firele din rafală și nu vede firele private.
+:::
+
+## 🔗 Anti-spam invitații {#invites}
+
+Un membru care creează prea multe invitații într-un timp scurt primește sancțiunea aleasă de tine. Invitațiile din rafală sunt șterse, la fel ca cele pe care le creează în următoarele 5 minute.
+
+1. Rulează [comanda `/settings`](../setup.md#settings).
+2. Deschide fila „**Protecție**”.
+3. Fă clic pe „**Configurează**”, lângă „**Anti-spam**”.
+4. Fă clic pe „**Configurează**”, lângă „**Invitații**”.
+5. Fă clic pe „**Activează**”, apoi reglează „**Prag**”, „**Boți**” și „**Sancțiune**”.
+
+Același ecran se deschide și din [comanda `/invites`](./invites.md), împreună cu [limita automată](./invites.md#auto-limit) a invitațiilor. Cele două setări sunt independente: limita menține serverul sub un număr de invitații, anti-spamul sancționează pe cine creează prea multe deodată.
+
+- **Prag**: 3, 5, 10 sau 20 de invitații create de același membru în 60 de secunde, sau un număr la alegere între 2 și 50. Implicit 5.
+- **Boți**: un bot care creează invitații (urmărirea invitațiilor, parteneriate) este ignorat implicit. Îl poți număra ca pe membri: permisiunile lui nu îl mai protejează atunci, doar „**Ignoră**” și un rol deasupra celui al lui RaidProtect o fac.
+- **Sancțiune**: toate sancțiunile sunt posibile, implicit jail. Pentru o sancțiune cu durată, alege durata sau introdu-o pe a ta (minimum 1 minut). „**Doar ștergerea invitațiilor**” șterge invitațiile fără să sancționeze membrul.
+
+Canalele, rolurile și membrii ignorați de anti-spam se aplică aici. Cât timp niciun rol și niciun membru nu este ignorat, echipa serverului nu este vizată. Proprietarul serverului nu este vizat niciodată.
+
+:::warning Permisiuni necesare
+- Fără permisiunea `Gestionează canalele`, Discord nu semnalează lui RaidProtect invitațiile create: anti-spamul nu vede nimic.
+- Fără permisiunea `Gestionează serverul`, RaidProtect nu poate șterge invitațiile din rafală.
 :::
 
 ## 🔎 Simularea unui spam {#simulation}
@@ -220,6 +264,8 @@ Pentru a liniști un canal foarte activ fără a sancționa pe nimeni, [modul le
 ## 📑 Logurile anti-spamului {#logs}
 
 Fiecare sancțiune este trimisă în canalul tău de loguri, cu tipul de spam drept motiv. Pentru toate sancțiunile, cu excepția avertismentului, este atașat un fișier care conține mesajele șterse: îl poți descărca sau extinde.
+
+Pentru fire și invitații, logul numește membrul și listează ce a fost șters. Dacă membrul creează altele în următoarele 5 minute, un al doilea log le listează și pe ele.
 
 <SeparatedBox>
 <Tabs>

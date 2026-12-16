@@ -35,7 +35,7 @@ Használd a parancsot: ```/sanctions search [user] [moderator] [type] [reason] [
 
 - `[user]`: egy adott felhasználó összes szankciójának keresése. Ha ez a fiók egy [többes fiókokból](./alt-accounts.md) álló csoport tagja, a kapcsolt fiókok szankciói is megjelennek.
 - `[moderator]`: egy adott moderátor által alkalmazott összes szankció keresése.
-- `[type]`: szűrés a szankció típusa szerint (Kitiltás, Kitiltás feloldása, Kirúgás, Jailbe zárás, Kiengedés, Karantén, Időkorlát, Időkorlát feloldása, Némítás, Némítás feloldása, Figyelmeztetés).
+- `[type]`: szűrés a szankció típusa szerint (Kitiltás, Kitiltás feloldása, Kirúgás, Jailbe zárás, Kiengedés, Karantén, Időkorlát, Időkorlát feloldása, Némítás, Némítás feloldása, Figyelmeztetés, Visszaküldés a captchához).
 - `[reason]`: szankció megkeresése az indokának egy szava vagy részlete alapján.
 - `[date]`: szűrés a szankció dátuma szerint.
 - `[status]`: szűrés a szankció állapota szerint (Aktív, Lejárt, Visszavonva).
@@ -76,7 +76,9 @@ A `/sanctions search`, a `/sanctions info`, a [`/sanctions stats`](#stats) és a
 
 A közzétett válasz teljes, semmi sincs elrejtve. A `/modview` adatlapján a tag belső jegyzete, a kapcsolt fiókjai és az utoljára törölt üzenete az egész csatorna számára láthatóvá válik: egy csak a csapatnak fenntartott csatornában tedd közzé.
 
-A közzétett üzeneten csak a parancsot elindító személy használhatja a gombokat.
+A közzétett üzeneten csak a parancsot elindító személy használhatja a gombokat, amíg még ki tudja adni a parancsot: a jogosultságait minden kattintásnál újra ellenőrizzük. Egy kivétel a közzétett [`/modview`](./moderation.mdx#modview) lapon: az „**Összes szankció megtekintése**” és a „**Jegyzet**” gomb azoknak a tagoknak is megnyílik, akik használhatják a `/sanctions` vagy a `/note` parancsot.
+
+A válasz gombjaiba nem férő, túl hosszú indokot (főleg összetett emojikkal) üzenettel elutasítjuk.
 
 :::info
 A RaidProtectnek szüksége van az **Üzenetek küldése** jogosultságra a csatornában (az **Üzenetek küldése szálakban** jogosultságra egy szálban). Enélkül a válasz privát marad, és egy figyelmeztetés megnevezi a hiányzó jogosultságot.

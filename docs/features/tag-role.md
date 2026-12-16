@@ -70,9 +70,9 @@ Les paliers récompensent les membres qui gardent le tag du serveur : après un 
 Pour les régler, faites `/tagrole` (ou ouvrez le Rôle de Tag dans `/settings`), puis ouvrez la ligne “**Paliers**”.
 
 - **Rôle du tag** : le premier palier, donné dès que le membre affiche le tag.
-- **Paliers suivants** : ajoutez un rôle dans le sélecteur, puis choisissez son temps de port (`0`, `1h`, `7d`, `1mo`…, jusqu'à 1 an). Retirez un rôle du sélecteur pour supprimer son palier.
+- **Paliers suivants** : ajoutez un rôle dans le sélecteur, puis choisissez son temps de port avec “**Modifier les temps de port**”. `0` donne le rôle dès que le membre affiche le tag. Sinon, écrivez une durée avec les unités `m` (minutes), `h` (heures), `d` (jours), `w` (semaines), `mo` (mois) ou `y` (année), jusqu'à 1 an (exemples : `1h`, `7d`, `1mo`). Retirez un rôle du sélecteur pour supprimer son palier.
 - **Paliers cumulés ou remplacés** : le membre garde chaque palier atteint, ou seulement le plus haut. Le rôle du tag reste porté dans les deux cas.
-- **Temps de grâce** : si le membre remet le tag avant la fin de ce délai, il garde ses rôles et son ancienneté. Sinon, il perd tous les rôles de palier et repart de zéro.
+- **Temps de grâce** : si le membre remet le tag avant la fin de ce délai, il garde ses rôles et son ancienneté. Sinon, il perd tous les rôles de palier et repart de zéro. Choix possibles : aucun, 30 secondes, 1, 5, 15 ou 30 minutes, 1 heure.
 - <span className="badge-premium">Premium</span> **Annonce des paliers** : un message dans le salon de votre choix, qui mentionne le membre quand il passe un palier. Le message se personnalise avec des variables comme `{user.mention}`, `{role.mention}` ou `{duration}`.
 
 | | Gratuit | Premium |
@@ -81,7 +81,11 @@ Pour les régler, faites `/tagrole` (ou ouvrez le Rôle de Tag dans `/settings`)
 | Temps de grâce | Jusqu'à 1 minute | Jusqu'à 1 heure |
 | Annonce des paliers | ❌ | ✅ |
 
-Les paliers au-delà de la limite gratuite sont gardés si le serveur perd le Premium, mais ils ne s'appliquent plus jusqu'à son retour.
+Les paliers au-delà de la limite gratuite sont gardés si le serveur perd le Premium, mais ils ne s'appliquent plus jusqu'à son retour : l'écran signale le palier concerné.
+
+Un membre qui a déjà le rôle du tag au moment où vous activez les paliers reçoit **30 jours d'ancienneté prêtée** : il est considéré comme portant le tag depuis 30 jours.
+
+L'écran vous prévient aussi quand un rôle de palier ne peut pas être donné : rôle **supprimé** sur Discord (supprimez ce palier), rôle **géré par une application** ou par le boost du serveur, rôle **au-dessus du rôle de RaidProtect**, ou permission “**Gérer les rôles**” manquante.
 
 ### Ancienneté d'un membre {#seniority}
 
@@ -90,7 +94,7 @@ L'ancienneté compte à partir du moment où RaidProtect voit le membre avec le 
 Le bouton “**Ancienneté d'un membre**” règle cette ancienneté à la main : choisissez le membre et depuis combien de temps il affiche le tag (`0` le fait repartir de maintenant). Il reçoit les paliers que cette ancienneté atteint et perd les autres. Le membre doit afficher le tag du serveur.
 
 :::info
-Si RaidProtect ne peut plus gérer le rôle du tag (permission “**Gérer les rôles**” retirée, rôle placé au-dessus du sien ou supprimé), le Rôle de Tag est désactivé et vos logs disent pourquoi. Un palier supprimé reste sur les membres qui l'ont déjà : retirez le rôle depuis Discord si besoin.
+Si RaidProtect ne peut plus donner le rôle du tag (permission “**Gérer les rôles**” retirée, rôle placé au-dessus du sien ou qui a reçu une permission de modération), le Rôle de Tag est suspendu : son réglage est gardé, l'écran et vos logs disent pourquoi, et il reprend tout seul une fois le problème corrigé. Si le rôle a été supprimé, choisissez-en un autre. Un palier supprimé reste sur les membres qui l'ont déjà : retirez le rôle depuis Discord si besoin.
 :::
 
 ## Questions fréquentes {#faq}
@@ -102,6 +106,10 @@ Nous détectons le tag à la prochaine mise à jour du profil du membre. Tant qu
 ### Pourquoi mon rôle est-il refusé ?
 
 Le Rôle de Tag ne peut pas être un rôle déjà utilisé par RaidProtect, un rôle géré par une application, un rôle placé au-dessus de RaidProtect ou de vous, ni un rôle avec des permissions sensibles. Sous l'erreur, le bouton “**Retirer ces permissions**” les retire du rôle à votre place : il faut la permission **Gérer les rôles** et un rôle plus haut que celui-ci, et vous ne pouvez pas retirer une permission que vous n'avez pas vous-même. RaidProtect doit aussi pouvoir modifier ce rôle.
+
+### Comment fonctionnent les paliers du Rôle de Tag ?
+
+Le rôle du tag est le premier palier. Chaque rôle suivant est donné après un temps de port du tag que vous choisissez, jusqu'à 1 an. Si un membre retire le tag puis le remet avant la fin du temps de grâce, il garde ses rôles et son ancienneté ; sinon il repart de zéro. Les serveurs gratuits ont 1 palier en plus du rôle du tag et 1 minute de grâce au plus, les serveurs Premium 4 paliers et 1 heure. Voir [Paliers](#tiers).
 
 ### Qui peut configurer le Rôle de Tag ?
 

@@ -23,7 +23,7 @@ Captcha dựa trên một vai trò **@Chưa xác minh** và một kênh **#xác-
 - **Chờ xác minh:** chúng tôi cấp cho họ vai trò **@Chưa xác minh**, giới hạn quyền truy cập của họ ở kênh **#xác-minh** duy nhất. Họ được nhắc đến trong kênh đó, rồi lượt nhắc đến bị xóa: nhờ đó họ tìm lại được kênh.
 - **Thử thách:** trong kênh, họ nhấp vào nút “**Xác minh**” của tin nhắn “**Hệ thống xác minh**” và giải một câu đố trong [Activity RaidProtect](#activity), mà không cần rời Discord. Nếu bạn đã chọn [bàn phím trong Discord](#keypad), thay vào đó họ nhập một mã hiển thị trong một hình ảnh.
 - **Thành công:** vai trò **@Chưa xác minh** bị gỡ và thành viên vào được máy chủ. [Vai trò tự động](./onboarding.md#autorole) và [tin nhắn chào mừng](./onboarding.md#welcome-message) của họ được gửi vào đúng lúc này.
-- **Thất bại:** khi hết lượt thử, họ bị đuổi, bị đưa vào jail hoặc bị chặn vài phút trước khi được thử lại, tùy thiết lập của bạn. Họ có thể quay lại và thử lại captcha sau khi bị đuổi.
+- **Thất bại:** khi hết lượt thử, họ bị đuổi, bị đưa vào jail hoặc bị chặn vài phút trước khi được thử lại, tùy thiết lập của bạn. Mỗi chu kỳ hết lượt thử được ghi lại trên thành viên, kể cả khi họ rời máy chủ (cả sau một lần thử hỏng): một [lần thất bại thứ hai trong vòng 24 giờ](#lock) khóa captcha trong 24 giờ.
 - **Nhật ký:** mỗi lượt vào được ghi trong kênh nhật ký kèm ngày tạo tài khoản, cũng như các lần thành công, thất bại và hết thời gian. Nhật ký của một lần thành công cho biết thử thách đã vượt qua (“**Câu đố của Activity**”, “**Bàn phím số trong Discord**” hoặc “**Mã đã nhập**”) và thời gian đã dùng.
 - **Chẩn đoán:** RaidProtect tự phát hiện các vấn đề về quyền, về khả năng hiển thị của kênh trong [Quy trình chào đón](../guides/onboarding.md) của Discord và các lỗ hổng của vai trò **@Chưa xác minh**, và đề xuất sửa chúng.
 
@@ -159,7 +159,7 @@ Kích hoạt **Thông minh** đánh giá hồ sơ của từng người vào. M�
 
 ### Kênh và vai trò {#channel}
 
-- **Kênh xác minh:** nút “**Chỉnh sửa**” đổi kênh nơi tin nhắn “**Hệ thống xác minh**” được đăng. Một biểu tượng cảnh báo hiển thị ở đó khi kênh có vấn đề, xem [cảnh báo của màn hình](#alerts).
+- **Kênh xác minh:** nút “**Chỉnh sửa**” đổi kênh nơi tin nhắn “**Hệ thống xác minh**” được đăng. Một biểu tượng cảnh báo hiển thị ở đó khi kênh có vấn đề, xem [cảnh báo của màn hình](#alerts). Cùng màn hình này cũng chọn kênh của [nhật ký captcha](#logs).
 - **Vai trò của thành viên đang xác minh:** vai trò **@Chưa xác minh**, được tạo khi bật captcha. Không thể đổi nó từ màn hình, nhưng bạn có thể đổi tên nó trong cài đặt máy chủ.
 
 ### Độ khó {#difficulty}
@@ -179,6 +179,10 @@ Dòng “**Độ khó**” tóm tắt các thiết lập này. Nhấp vào “**
 Lựa chọn “**Hết lượt thử: Jail**” đưa thành viên vào [jail](./sanctions.mdx#jail) thay vì đuổi họ. Muốn vậy cần có một Vai trò Jail được cấu hình trong thẻ “**Kiểm duyệt**” > “**Hình phạt**”. Lựa chọn “**Hết lượt thử: Chặn 10 phút**” giữ thành viên ở lại máy chủ: họ chờ 10 phút rồi làm lại với số lần thử mới.
 :::
 
+:::note
+Dù chọn hành động nào, một chu kỳ hết lượt thử thứ hai trong vòng 24 giờ sẽ khóa captcha 24 giờ: xem [khóa 24 giờ](#lock).
+:::
+
 :::tip Ví dụ thiết lập
 Với một máy chủ cộng đồng mở cho mọi người, hãy giữ kích hoạt **Luôn luôn**, 3 lượt thử và 30 giây, với “**Hết lượt thử: Chặn 10 phút**”: một thành viên thật lỡ nhầm sẽ nhanh chóng thử lại, còn một script thì mất thời gian vô ích. Với một máy chủ khép kín hơn, nơi người ta chủ yếu vào bằng lời mời, hãy chọn kích hoạt **Tự động**: captcha chỉ được áp dụng trong một đợt raid hoặc một cảnh báo DISCON cao, tùy theo [Auto RaidMode](./raid-mode.md#action).
 :::
@@ -187,7 +191,7 @@ Với một máy chủ cộng đồng mở cho mọi người, hãy giữ kích 
 
 Một thành viên chưa giải captcha thường quên mất nó. Với [Premium](/vi/premium), RaidProtect nhắc họ: vào các ngày bạn chọn, bot nhắc đến vai trò **@Chưa xác minh** trong kênh captcha, rồi xóa tin nhắn sau một đến hai giây. Mỗi thành viên chưa giải captcha nhận được một thông báo đưa họ quay lại captcha, mà kênh không để lại dấu vết nào.
 
-Nhấp vào “**Nhắc nhở**”, bên cạnh “**Độ khó**”, để chỉnh trong một cửa sổ:
+Nhấp vào “**Nhắc nhở**”, bên cạnh dòng “**Nhắc người chưa xác minh**”, để chỉnh trong một cửa sổ:
 
 | Cài đặt | Giá trị |
 |---|---|
@@ -196,6 +200,14 @@ Nhấp vào “**Nhắc nhở**”, bên cạnh “**Độ khó**”, để ch�
 | “**Trừ các ngày này**” | các ngày trong tuần không gửi lời nhắc, ví dụ cuối tuần |
 
 Giờ gửi thay đổi mỗi ngày trong khung giờ, theo [múi giờ của máy chủ](./transparency.md#recap-schedule). Sẽ không có gì được gửi nếu không thành viên nào có vai trò **@Chưa xác minh**. Nếu RaidProtect không viết được trong kênh captcha, dòng “**Nhắc người chưa xác minh**” hiển thị một cảnh báo và nêu tên các quyền còn thiếu.
+
+### Khóa 24 giờ khi thất bại lần thứ hai {#lock}
+
+Mỗi chu kỳ hết lượt thử được ghi lại trên thành viên, kể cả khi họ rời máy chủ sau đó; một thành viên rời đi sau một lần thử hỏng cũng được tính. Một **lần thất bại thứ hai trong vòng 24 giờ** khóa captcha trong 24 giờ: thành viên không thể thử lại nữa, dù rời máy chủ rồi quay lại.
+
+- Với hành động “**Chặn**”, thời gian chặn được kéo dài đến hết thời gian khóa, và nhật ký thất bại có ghi điều đó.
+- Vượt qua captcha thành công sẽ xóa khóa.
+- Không cần thiết lập gì: khóa áp dụng cho mọi máy chủ dùng captcha, và chỉ liên quan đến máy chủ đó.
 
 ### Thời gian chờ trước khi đuổi {#timeout}
 
@@ -222,7 +234,9 @@ Một thành viên từ chối sẽ chịu hành động thất bại của bạ
 
 ### Nhật ký {#logs}
 
-Nếu máy chủ của bạn đông người, các nhật ký liên quan đến captcha có thể làm rối kênh nhật ký chính của bạn. Nút “**Chỉnh sửa**” của dòng “**Nhật ký**” gửi chúng sang một kênh khác. Bạn cũng thấy thiết lập này trong thẻ “**Tiện ích**” > “**Nhật ký RaidProtect**”, ở dòng “**Captcha**”.
+Nếu máy chủ của bạn đông người, các nhật ký liên quan đến captcha có thể làm rối kênh nhật ký chính của bạn. Để gửi chúng sang một kênh khác, nhấp vào “**Chỉnh sửa**” bên cạnh kênh xác minh, rồi chọn một kênh trong “**Nhật ký captcha**”, bên dưới kênh đó. Nếu không chọn kênh, chúng đi vào kênh nhật ký của máy chủ. Bạn cũng thấy thiết lập này trong thẻ “**Tiện ích**” > “**Nhật ký RaidProtect**”, ở dòng “**Captcha**”.
+
+Kênh captcha không thể nhận nhật ký, vì các thành viên chưa xác minh có quyền truy cập: RaidProtect từ chối chọn nó làm kênh nhật ký, và từ chối một kênh đang nhận nhật ký làm kênh captcha.
 
 ### Cảnh báo của màn hình Captcha {#alerts}
 
@@ -292,11 +306,11 @@ Thành viên có mặc định 3 lượt thử (1 đến 10) và 30 giây để 
 
 ### Điều gì xảy ra nếu một thành viên thất bại ở captcha?
 
-Khi hết lượt thử, họ bị đuổi khỏi máy chủ, hoặc bị đưa vào jail hoặc bị chặn 10 phút trước khi được thử lại nếu bạn đã chọn như vậy. Sau khi bị đuổi, họ có thể quay lại và thử lại captcha.
+Khi hết lượt thử, họ bị đuổi khỏi máy chủ, hoặc bị đưa vào jail hoặc bị chặn 10 phút trước khi được thử lại nếu bạn đã chọn như vậy. Mỗi chu kỳ hết lượt thử được ghi lại trên thành viên, kể cả khi họ rời máy chủ, sau một lần thử hỏng cũng như khi hết lượt thử: nếu họ thất bại lần thứ hai trong vòng 24 giờ, captcha bị khóa 24 giờ và họ không thể thử lại nữa, dù rời máy chủ rồi quay lại. Vượt qua thành công sẽ xóa khóa. Xem [khóa 24 giờ](#lock).
 
 ### Các thành viên chưa xác minh có bị đuổi tự động không?
 
-Không với một captcha mới: thời gian chờ trước khi đuổi bị tắt theo mặc định. Các thành viên chưa xác minh ở lại máy chủ mà không có quyền truy cập các kênh. Hãy đặt một thời gian chờ trước khi đuổi, hoặc đóng tin nhắn riêng của máy chủ, để họ không nhắn riêng cho các thành viên của bạn.
+Không với một captcha mới: thời gian chờ trước khi đuổi bị tắt theo mặc định. Các thành viên chưa xác minh ở lại máy chủ mà không có quyền truy cập các kênh. Hãy đặt một thời gian chờ trước khi đuổi, hoặc đóng tin nhắn riêng của máy chủ, để họ không nhắn riêng cho các thành viên của bạn. Với Premium, [lời nhắc thành viên chưa xác minh](#reminder) nhắc họ xác minh.
 
 ### Nếu một thành viên không mở được Activity thì sao?
 

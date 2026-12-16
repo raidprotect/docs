@@ -70,9 +70,9 @@ Tiers reward members who keep the server tag: after a display time of your choic
 To set them up, run `/tagrole` (or open the Tag Role in `/settings`), then open the "**Tiers**" row.
 
 - **Tag role**: the first tier, given as soon as the member displays the tag.
-- **Next tiers**: add a role in the select, then choose its display time (`0`, `1h`, `7d`, `1mo`…, up to 1 year). Remove a role from the select to delete its tier.
+- **Next tiers**: add a role in the select, then choose its display time with "**Edit wear times**". `0` gives the role as soon as the member displays the tag. Otherwise, write a duration with the units `m` (minutes), `h` (hours), `d` (days), `w` (weeks), `mo` (months) or `y` (year), up to 1 year (examples: `1h`, `7d`, `1mo`). Remove a role from the select to delete its tier.
 - **Stacked or replaced tiers**: the member keeps every tier reached, or only the highest one. The tag role is kept in both cases.
-- **Grace time**: if the member sets the tag again before this delay ends, they keep their roles and seniority. Otherwise, they lose all tier roles and start over.
+- **Grace time**: if the member sets the tag again before this delay ends, they keep their roles and seniority. Otherwise, they lose all tier roles and start over. Available choices: None, 30 seconds, 1, 5, 15 or 30 minutes, 1 hour.
 - <span className="badge-premium">Premium</span> **Tier announcement**: a message in the channel of your choice, mentioning the member when they reach a tier. The message can be customized with variables such as `{user.mention}`, `{role.mention}` or `{duration}`.
 
 | | Free | Premium |
@@ -81,7 +81,11 @@ To set them up, run `/tagrole` (or open the Tag Role in `/settings`), then open 
 | Grace time | Up to 1 minute | Up to 1 hour |
 | Tier announcement | ❌ | ✅ |
 
-Tiers beyond the free limit are kept if the server loses Premium, but they no longer apply until it returns.
+Tiers beyond the free limit are kept if the server loses Premium, but they no longer apply until it returns: the screen flags the tier concerned.
+
+A member who already has the tag role when you enable tiers receives **30 days of lent seniority**: they are considered to have worn the tag for 30 days.
+
+The screen also warns you when a tier role cannot be given: role **deleted** on Discord (delete that tier), role **managed by an application** or by the server boost, role **above RaidProtect's role**, or missing "**Manage Roles**" permission.
 
 ### Member seniority {#seniority}
 
@@ -90,7 +94,7 @@ Seniority counts from the moment RaidProtect sees the member with the tag. A mem
 The "**Member seniority**" button sets this seniority by hand: choose the member and how long they have been displaying the tag (`0` restarts it from now). They receive the tiers that this seniority reaches and lose the others. The member must display the server's tag.
 
 :::info
-If RaidProtect can no longer manage the tag role ("**Manage Roles**" permission removed, role placed above its own or deleted), the Tag Role is disabled and your logs say why. A deleted tier stays on the members who already have it: remove the role from Discord if needed.
+If RaidProtect can no longer give the tag role ("**Manage Roles**" permission removed, role placed above its own or given a moderation permission), the Tag Role is suspended: your setting is kept, the screen and your logs say why, and it resumes on its own once the problem is fixed. If the role was deleted, choose another one. A deleted tier stays on the members who already have it: remove the role from Discord if needed.
 :::
 
 ## Frequently asked questions {#faq}
@@ -102,6 +106,10 @@ We detect the tag at the member's next profile update. As long as they change no
 ### Why is my role refused?
 
 The Tag Role cannot be a role already used by RaidProtect, a role managed by an application, a role placed above RaidProtect or above you, or a role with sensitive permissions. Under the error, the "**Remove these permissions**" button removes them from the role for you: it requires the **Manage Roles** permission and a role above this one, and you cannot remove a permission that you do not have yourself. RaidProtect must also be able to edit this role.
+
+### How do Tag Role tiers work?
+
+The tag's role is the first tier. Each following role is given after a tag wear time that you choose, up to 1 year. If a member removes the tag then puts it back before the grace period ends, they keep their roles and seniority; otherwise they start from zero. Free servers get 1 tier on top of the tag role and 1 minute of grace at most, Premium servers 4 tiers and 1 hour. See [Tiers](#tiers).
 
 ### Who can configure the Tag Role?
 

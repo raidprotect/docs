@@ -31,6 +31,8 @@ Antispam är **avstängd som standard**. Den aktiveras under [kommandot `/setup`
 Antispam finns på fliken ”**Skydd**” i `/settings`. Skärmen är en meny, med en post för varje typ av spam:
 
 - ”**Meddelanden**”: spam i kanalerna (flood, dubbletter, länkar, omnämnanden, selfbots med mera). Dess skärm samlar strömbrytaren, sanktionerna, förinställningen, standardvaraktigheten, det offentliga sanktionsmeddelandet och simuleringen.
+- ”**Trådar och inlägg**”: skurar av skapade trådar och foruminlägg (se [Antispam för trådar](#threads)).
+- ”**Inbjudningar**”: skurar av skapade inbjudningar (se [Antispam för inbjudningar](#invites)).
 - ”**Ankomster**”: massinträden hanteras av [Auto RaidMode](./raid-mode.md), som knappen öppnar.
 
 Under posterna samlar ”**Ignorera**” de kanaler, roller och medlemmar som ingen antispam i menyn övervakar.
@@ -165,7 +167,7 @@ Sanktioner som har en varaktighet (mute, timeout, jail) använder **standardvara
 **Egen varaktighet för en familj eller en utlösare:** i fönstret som öppnas av ”**Ändra**” (eller av det avancerade läget) väljer du en ”**Varaktighet**” eller anger en ”**Egen varaktighet**”. Alternativet ”**Standard (global varaktighet)**” går tillbaka till standardvaraktigheten.
 
 :::info
-- En egen varaktighet måste vara **minst 5 minuter**.
+- En egen varaktighet måste vara **minst 1 minut**.
 - ”**Permanent**” på en Timeout sänks till 28 dagar, det högsta Discord tillåter.
 - Varaktigheten ignoreras för sanktioner som inte har någon (varning, kick, softban, ban).
 - När spam i flera kanaler tar över är det dess varaktighet som gäller.
@@ -183,6 +185,48 @@ Som standard meddelas varje antispamsanktion med ett **offentligt meddelande** i
 
 :::info
 Den här inställningen delas med [ScamLens bildfilter](./scam-images.md): om du stänger av den döljs också meddelandena om borttagna bedrägeribilder.
+:::
+
+## 🧵 Antispam för trådar {#threads}
+
+En medlem som skapar för många trådar eller foruminlägg på kort tid får den sanktion du väljer. Trådarna från skuren raderas, liksom de hen skapar under de följande 5 minuterna.
+
+1. Kör [kommandot `/settings`](../setup.md#settings).
+2. Öppna fliken ”**Skydd**”.
+3. Klicka på ”**Konfigurera**” bredvid ”**Antispam**”.
+4. Klicka på ”**Konfigurera**” bredvid ”**Trådar och inlägg**”.
+5. Klicka på ”**Aktivera**” och ställ sedan in ”**Tröskel**” och ”**Sanktion**”.
+
+- **Tröskel**: 3, 5, 10 eller 20 trådar och inlägg som samma medlem skapar på 60 sekunder. 5 som standard.
+- **Sanktion**: alla sanktioner är möjliga, jail som standard. För en sanktion med varaktighet väljer du den eller anger en egen (minst 1 minut). ”**Bara trådar tas bort**” raderar trådarna utan att sanktionera medlemmen.
+
+Kanaler, roller och medlemmar som antispam ignorerar gäller även här: en tråd följer sin kanal eller sitt forum. Så länge ingen roll eller medlem ignoreras omfattas inte teamet, och behörigheten `Hantera trådar` räknas som teamet. Botar och serverns ägare omfattas aldrig.
+
+:::warning Behörighet som krävs
+Utan behörigheten `Hantera trådar` kan RaidProtect inte radera trådarna från skuren, och privata trådar ser den inte.
+:::
+
+## 🔗 Antispam för inbjudningar {#invites}
+
+En medlem som skapar för många inbjudningar på kort tid får den sanktion du väljer. Inbjudningarna från skuren raderas, liksom de hen skapar under de följande 5 minuterna.
+
+1. Kör [kommandot `/settings`](../setup.md#settings).
+2. Öppna fliken ”**Skydd**”.
+3. Klicka på ”**Konfigurera**” bredvid ”**Antispam**”.
+4. Klicka på ”**Konfigurera**” bredvid ”**Inbjudningar**”.
+5. Klicka på ”**Aktivera**” och ställ sedan in ”**Tröskel**”, ”**Botar**” och ”**Sanktion**”.
+
+Samma skärm öppnas från [kommandot `/invites`](./invites.md), med inbjudningarnas [automatiska gräns](./invites.md#auto-limit). De två inställningarna är oberoende: gränsen håller servern under ett visst antal inbjudningar, antispam sanktionerar den som skapar för många på en gång.
+
+- **Tröskel**: 3, 5, 10 eller 20 inbjudningar som samma medlem skapar på 60 sekunder, eller ett valfritt antal mellan 2 och 50. 5 som standard.
+- **Botar**: en bot som skapar inbjudningar (spårning av inbjudningar, partnerskap) ignoreras som standard. Du kan räkna den som medlemmarna: dess behörigheter skyddar den då inte längre, bara ”**Ignorera**” och en roll ovanför RaidProtects gör det.
+- **Sanktion**: alla sanktioner är möjliga, jail som standard. För en sanktion med varaktighet väljer du den eller anger en egen (minst 1 minut). ”**Bara inbjudningar tas bort**” raderar inbjudningarna utan att sanktionera medlemmen.
+
+Kanaler, roller och medlemmar som antispam ignorerar gäller även här. Så länge ingen roll eller medlem ignoreras omfattas inte teamet. Serverns ägare omfattas aldrig.
+
+:::warning Behörigheter som krävs
+- Utan behörigheten `Hantera kanaler` meddelar Discord inte RaidProtect om skapade inbjudningar: antispam ser ingenting.
+- Utan behörigheten `Hantera server` kan RaidProtect inte radera inbjudningarna från skuren.
 :::
 
 ## 🔎 Simulera ett spam {#simulation}
@@ -220,6 +264,8 @@ För att lugna en mycket aktiv kanal utan att sanktionera någon justerar det [f
 ## 📑 Antispamloggar {#logs}
 
 Varje sanktion skickas till din loggkanal, med typen av spam som orsak. För alla sanktioner utom varning bifogas en fil med de borttagna meddelandena: du kan ladda ned den eller vika ut den.
+
+För trådar och inbjudningar nämner loggen medlemmen och listar det som raderades. Om medlemmen skapar fler under de följande 5 minuterna listar en andra logg dem i sin tur.
 
 <SeparatedBox>
 <Tabs>

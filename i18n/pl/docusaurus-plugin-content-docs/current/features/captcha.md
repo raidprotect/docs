@@ -23,7 +23,7 @@ Captcha opiera się na roli **@Niezweryfikowany** i kanale **#weryfikacja**. Gd
 - **Oczekiwanie:** nadajemy mu rolę **@Niezweryfikowany**, która ogranicza jego dostęp do samego kanału **#weryfikacja**. Zostaje tam wspomniany, a potem wzmianka jest usuwana: dzięki temu znajduje ten kanał.
 - **Zadanie:** na kanale klika przycisk „**Zweryfikuj**” w wiadomości „**System weryfikacji**” i rozwiązuje łamigłówkę w [Activity RaidProtect](#activity), nie wychodząc z Discorda. Jeśli wybrano [klawiaturę w Discordzie](#keypad), zamiast tego wpisuje kod pokazany na obrazku.
 - **Sukces:** rola **@Niezweryfikowany** zostaje zabrana, a członek uzyskuje dostęp do serwera. Wtedy trafiają do niego [role automatyczne](./onboarding.md#autorole) i [wiadomość powitalna](./onboarding.md#welcome-message).
-- **Porażka:** gdy wykorzysta wszystkie próby, zostaje wyrzucony, trafia do jaila albo jest blokowany na kilka minut, zanim będzie mógł spróbować ponownie, zależnie od Twojego ustawienia. Po wyrzuceniu może wrócić i ponowić captchę.
+- **Porażka:** gdy wykorzysta wszystkie próby, zostaje wyrzucony, trafia do jaila albo jest blokowany na kilka minut, zanim będzie mógł spróbować ponownie, zależnie od Twojego ustawienia. Każdy wyczerpany cykl prób jest odnotowywany przy członku, nawet jeśli opuści serwer (także po nieudanej próbie): [druga porażka w ciągu 24 h](#lock) blokuje captchę na 24 h.
 - **Logi:** każde dołączenie jest odnotowane na kanale logów razem z datą utworzenia konta, podobnie jak sukcesy, porażki i przekroczone limity czasu. Log udanej weryfikacji podaje zaliczone zadanie („**Łamigłówka w Activity**”, „**Klawiatura w Discordzie**” lub „**Wpisany kod**”) oraz czas, w jakim je rozwiązano.
 - **Diagnostyka:** RaidProtect sam wykrywa problemy z uprawnieniami, z widocznością kanału we [Wprowadzeniu](../guides/onboarding.md) Discorda oraz wycieki roli **@Niezweryfikowany** i proponuje ich naprawę.
 
@@ -159,7 +159,7 @@ Uruchamianie **Inteligentne** ocenia profil każdego nowego członka. Członek z
 
 ### Kanał i rola {#channel}
 
-- **Kanał weryfikacji:** przycisk „**Edytuj**” zmienia kanał, na którym wysyłana jest wiadomość „**System weryfikacji**”. Gdy kanał ma problem, pojawia się przy nim ikona alertu, zobacz [alerty ekranu](#alerts).
+- **Kanał weryfikacji:** przycisk „**Edytuj**” zmienia kanał, na którym wysyłana jest wiadomość „**System weryfikacji**”. Gdy kanał ma problem, pojawia się przy nim ikona alertu, zobacz [alerty ekranu](#alerts). Ten sam ekran wybiera też kanał [logów captchy](#logs).
 - **Rola członków w trakcie weryfikacji:** rola **@Niezweryfikowany**, tworzona przy włączeniu. Nie zmienia się jej z poziomu ekranu, ale możesz zmienić jej nazwę w ustawieniach serwera.
 
 ### Trudność {#difficulty}
@@ -179,6 +179,10 @@ Wiersz „**Trudność**” podsumowuje te ustawienia. Kliknij obok „**Edytuj*
 Wybór „**Po wyczerpaniu prób: jail**” umieszcza członka w [jailu](./sanctions.mdx#jail) zamiast go wyrzucać. Wymaga to skonfigurowanej roli jail w zakładce „**Moderacja**” > „**Kary**”. Wybór „**Po wyczerpaniu prób: blokada na 10 min**” zostawia członka na serwerze: czeka 10 minut, a potem zaczyna od nowa z nowymi próbami.
 :::
 
+:::note
+Niezależnie od wybranej akcji drugi wyczerpany cykl prób w ciągu 24 h blokuje captchę na 24 h: zobacz [blokadę na 24 h](#lock).
+:::
+
 :::tip Przykładowe ustawienie
 Na otwartym serwerze społeczności zostaw uruchamianie **Zawsze**, 3 próby i 30 sekund, z ustawieniem „**Po wyczerpaniu prób: blokada na 10 min**”: prawdziwy członek, który się pomyli, szybko spróbuje ponownie, a skrypt traci czas. Na bardziej zamkniętym serwerze, na który wchodzi się głównie z zaproszenia, wybierz uruchamianie **Automatyczne**: captcha obowiązuje wtedy tylko podczas rajdu lub wysokiego alertu DISCON, zależnie od [Auto RaidMode](./raid-mode.md#action).
 :::
@@ -187,7 +191,7 @@ Na otwartym serwerze społeczności zostaw uruchamianie **Zawsze**, 3 próby i�
 
 Członek, który nie rozwiązał captchy, często o niej zapomina. Z [Premium](/pl/premium) RaidProtect mu o niej przypomina: w wybrane dni wspomina rolę **@Niezweryfikowany** na kanale captchy, a po jednej lub dwóch sekundach usuwa swoją wiadomość. Każdy członek, który jej nie rozwiązał, dostaje powiadomienie prowadzące z powrotem do captchy, a kanał nie zachowuje żadnego śladu.
 
-Kliknij „**Przypomnienie**” obok „**Trudność**”, aby ustawić je w oknie:
+Kliknij „**Przypomnienie**” obok wiersza „**Przypomnienie dla niezweryfikowanych**”, aby ustawić je w oknie:
 
 | Ustawienie | Wartości |
 |---|---|
@@ -196,6 +200,14 @@ Kliknij „**Przypomnienie**” obok „**Trudność**”, aby ustawić je w ok
 | „**Z wyjątkiem tych dni**” | dni tygodnia, w które przypomnienie nie jest wysyłane, na przykład weekend |
 
 Godzina wysyłki zmienia się codziennie w obrębie przedziału, zgodnie ze [strefą czasową serwera](./transparency.md#recap-schedule). Nic nie jest wysyłane, jeśli żaden członek nie ma roli **@Niezweryfikowany**. Jeśli RaidProtect nie może pisać na kanale captchy, wiersz „**Przypomnienie dla niezweryfikowanych**” wyświetla alert i wymienia brakujące uprawnienia.
+
+### Blokada na 24 h po drugiej porażce {#lock}
+
+Każdy wyczerpany cykl prób jest odnotowywany przy członku, nawet jeśli potem opuści serwer; członek, który wyjdzie po nieudanej próbie, też jest liczony. **Druga porażka w ciągu 24 h** blokuje captchę na 24 h: członek nie może już próbować ponownie, nawet jeśli wyjdzie z serwera i na niego wróci.
+
+- Przy akcji „**Blokada**” blokada jest przedłużana do końca tej blokady, a log porażki o tym informuje.
+- Udane przejście captchy usuwa blokadę.
+- Nie trzeba nic ustawiać: blokada działa na każdym serwerze używającym captchy i dotyczy tylko tego serwera.
 
 ### Czas do wyrzucenia {#timeout}
 
@@ -222,7 +234,9 @@ Członek, który odmawia, spotyka się z Twoją akcją po porażce, jak po wycz
 
 ### Logi {#logs}
 
-Jeśli Twój serwer jest popularny, logi związane z captchą mogą zaśmiecać główny kanał logów. Przycisk „**Edytuj**” w wierszu „**Logi**” wysyła je na inny kanał. To ustawienie znajdziesz też w zakładce „**Narzędzia**” > „**Logi RaidProtect**”, w wierszu „**Captcha**”.
+Jeśli Twój serwer jest popularny, logi związane z captchą mogą zaśmiecać główny kanał logów. Aby wysłać je na inny kanał, kliknij „**Edytuj**” obok kanału weryfikacji, a potem wybierz kanał w „**Logi captchy**”, pod tym kanałem. Bez wybranego kanału trafiają na kanał logów serwera. To ustawienie znajdziesz też w zakładce „**Narzędzia**” > „**Logi RaidProtect**”, w wierszu „**Captcha**”.
+
+Na kanale captchy nie można odbierać logów, bo mają do niego dostęp niezweryfikowani członkowie: RaidProtect odmawia wybrania go jako kanału logów, a kanału, który odbiera logi, jako kanału captchy.
 
 ### Alerty ekranu Captcha {#alerts}
 
@@ -292,11 +306,11 @@ Członek ma domyślnie 3 próby (od 1 do 10) i domyślnie 30 sekund na rozwi�
 
 ### Co się dzieje, gdy członek nie zaliczy captchy?
 
-Gdy wyczerpie próby, zostaje wyrzucony z serwera albo, jeśli tak wybrałeś(-aś), trafia do jaila lub jest blokowany na 10 minut, zanim będzie mógł spróbować ponownie. Po wyrzuceniu może wrócić i ponowić captchę.
+Gdy wyczerpie próby, zostaje wyrzucony z serwera albo, jeśli tak wybrałeś(-aś), trafia do jaila lub jest blokowany na 10 minut, zanim będzie mógł spróbować ponownie. Każdy wyczerpany cykl jest odnotowywany przy członku, nawet jeśli opuści serwer, po nieudanej próbie tak samo jak po wyczerpaniu prób: jeśli nie zda po raz drugi w ciągu 24 h, captcha jest blokowana na 24 h i nie może próbować ponownie, nawet jeśli wyjdzie i wróci. Udane przejście usuwa blokadę. Zobacz [blokadę na 24 h](#lock).
 
 ### Czy niezweryfikowani członkowie są wyrzucani automatycznie?
 
-Nie przy nowej captchy: czas do wyrzucenia jest domyślnie wyłączony. Niezweryfikowani członkowie zostają na serwerze bez dostępu do kanałów. Ustaw czas do wyrzucenia albo zablokuj wiadomości prywatne serwera, aby nie pisali prywatnie do Twoich członków.
+Nie przy nowej captchy: czas do wyrzucenia jest domyślnie wyłączony. Niezweryfikowani członkowie zostają na serwerze bez dostępu do kanałów. Ustaw czas do wyrzucenia albo zablokuj wiadomości prywatne serwera, aby nie pisali prywatnie do Twoich członków. Z Premium [przypomnienie dla niezweryfikowanych](#reminder) przypomina im o weryfikacji.
 
 ### A jeśli członek nie może otworzyć Activity?
 

@@ -31,6 +31,8 @@ Anti-spam **pagal numatytuosius nustatymus išjungtas**. Jį galima įjungti vyk
 Anti-spam yra `/settings` skirtuke „**Apsauga**“. Jo ekranas yra meniu su atskiru įrašu kiekvienam šlamšto tipui:
 
 - „**Žinutės**“: šlamštas kanaluose (flood, dublikatai, nuorodos, paminėjimai, selfbot ir kita). Jo ekrane sugrupuoti jungiklis, sankcijos, šablonas, numatytoji trukmė, vieša sankcijos žinutė ir imitavimas.
+- „**Gijos ir įrašai**“: gijų ir forumo įrašų kūrimas serijomis (žr. [Gijų anti-spam](#threads)).
+- „**Kvietimai**“: kvietimų kūrimas serijomis (žr. [Kvietimų anti-spam](#invites)).
 - „**Atvykimai**“: masinius atvykimus tvarko [Auto RaidMode](./raid-mode.md), kurį atidaro šis mygtukas.
 
 Po įrašais „**Ignoruoti**“ sujungia kanalus, roles ir narius, kurių nestebi joks šio meniu anti-spam.
@@ -165,7 +167,7 @@ Sankcijoms, turinčioms trukmę (mute, timeout, jail), taikoma **numatytoji truk
 **Šeimos ar trigerio trukmė:** lange, kurį atidaro „**Redaguoti**“ (arba išplėstinis režimas), pasirinkite „**Trukmė**“ arba įveskite „**Pasirinktinė trukmė**“. Parinktis „**Numatytoji (bendra trukmė)**“ grąžina numatytąją trukmę.
 
 :::info
-- Pasirinktinė trukmė turi būti **ne trumpesnė kaip 5 minutės**.
+- Pasirinktinė trukmė turi būti **ne trumpesnė kaip 1 minutė**.
 - „**Nuolatinis**“ Timeout sutrumpinamas iki 28 dienų, didžiausios Discord leidžiamos trukmės.
 - Trukmė ignoruojama sankcijoms, kurios jos neturi (įspėjimas, pašalinimas, softban, blokavimas).
 - Kai šlamštą perima daugiakanalis šlamštas, taikoma jo trukmė.
@@ -183,6 +185,48 @@ Pagal numatytuosius nustatymus kiekviena anti-spam sankcija skelbiama **vieša �
 
 :::info
 Šis nustatymas bendras su [ScamLens vaizdų filtru](./scam-images.md): jį išjungus, paslepiami ir ištrintų sukčiavimo vaizdų pranešimai.
+:::
+
+## 🧵 Gijų anti-spam {#threads}
+
+Narys, kuris per trumpą laiką sukuria per daug gijų ar forumo įrašų, gauna Jūsų pasirinktą sankciją. Gijos iš šio antplūdžio ištrinamos, kaip ir tos, kurias jis sukuria per kitas 5 minutes.
+
+1. Įveskite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Apsauga**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**Anti-spam**“.
+4. Spustelėkite „**Konfigūruoti**“ šalia „**Gijos ir įrašai**“.
+5. Spustelėkite „**Įjungti**“, tada nustatykite „**Riba**“ ir „**Sankcija**“.
+
+- **Riba**: 3, 5, 10 arba 20 gijų ir įrašų, kuriuos vienas narys sukuria per 60 sekundžių. Numatytoji yra 5.
+- **Sankcija**: galimos visos sankcijos, numatytoji yra jail. Sankcijai su trukme pasirinkite trukmę arba įveskite savo (bent 1 minutė). „**Tik gijų ištrynimas**“ ištrina gijas nebaudžiant nario.
+
+Čia galioja anti-spam ignoruojami kanalai, rolės ir nariai: gija seka savo kanalą ar forumą. Kol neignoruojama nė viena rolė ar narys, serverio komanda netaikoma, o leidimas **Tvarkyti gijas** laikomas komanda. Botai ir serverio savininkas niekada netaikomi.
+
+:::warning Reikalingas leidimas
+Be leidimo **Tvarkyti gijas** RaidProtect negali ištrinti antplūdžio gijų ir nemato privačių gijų.
+:::
+
+## 🔗 Kvietimų anti-spam {#invites}
+
+Narys, kuris per trumpą laiką sukuria per daug kvietimų, gauna Jūsų pasirinktą sankciją. Kvietimai iš šio antplūdžio ištrinami, kaip ir tie, kuriuos jis sukuria per kitas 5 minutes.
+
+1. Įveskite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Apsauga**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**Anti-spam**“.
+4. Spustelėkite „**Konfigūruoti**“ šalia „**Kvietimai**“.
+5. Spustelėkite „**Įjungti**“, tada nustatykite „**Riba**“, „**Botai**“ ir „**Sankcija**“.
+
+Tas pats ekranas atsidaro ir iš [komandos `/invites`](./invites.md), kartu su kvietimų [automatine riba](./invites.md#auto-limit). Abu nustatymai nepriklausomi: riba išlaiko serverį po tam tikru kvietimų skaičiumi, o anti-spam baudžia tą, kuris jų sukuria per daug iš karto.
+
+- **Riba**: 3, 5, 10 arba 20 kvietimų, kuriuos vienas narys sukuria per 60 sekundžių, arba Jūsų pasirinktas skaičius nuo 2 iki 50. Numatytoji yra 5.
+- **Botai**: botas, kuris kuria kvietimus (kvietimų sekimas, partnerystės), pagal numatytuosius nustatymus ignoruojamas. Galite jį skaičiuoti kaip narius: jo leidimai tada jo nebesaugo, saugo tik „**Ignoruoti**“ ir rolė, aukštesnė už RaidProtect.
+- **Sankcija**: galimos visos sankcijos, numatytoji yra jail. Sankcijai su trukme pasirinkite trukmę arba įveskite savo (bent 1 minutė). „**Tik kvietimų ištrynimas**“ ištrina kvietimus nebaudžiant nario.
+
+Čia galioja anti-spam ignoruojami kanalai, rolės ir nariai. Kol neignoruojama nė viena rolė ar narys, serverio komanda netaikoma. Serverio savininkas niekada netaikomas.
+
+:::warning Reikalingi leidimai
+- Be leidimo **Tvarkyti kanalus** Discord nepraneša RaidProtect apie sukurtus kvietimus: anti-spam nieko nemato.
+- Be leidimo **Tvarkyti serverį** RaidProtect negali ištrinti antplūdžio kvietimų.
 :::
 
 ## 🔎 Imituoti šlamštą {#simulation}
@@ -220,6 +264,8 @@ Kad būtų nuramintas labai aktyvus kanalas, niekam neskiriant sankcijos, [preve
 ## 📑 Anti-spam žurnalai {#logs}
 
 Kiekviena sankcija siunčiama į Jūsų žurnalų kanalą, o priežastimi nurodomas šlamšto tipas. Prie visų sankcijų, išskyrus įspėjimą, pridedamas failas su ištrintomis žinutėmis: galite jį atsisiųsti arba išskleisti.
+
+Gijoms ir kvietimams žurnalas nurodo narį ir išvardija, kas ištrinta. Jei narys per kitas 5 minutes sukuria daugiau, antras žurnalas išvardija ir jas.
 
 <SeparatedBox>
 <Tabs>

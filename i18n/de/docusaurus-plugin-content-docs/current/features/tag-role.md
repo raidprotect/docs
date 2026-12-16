@@ -70,9 +70,9 @@ Stufen belohnen Mitglieder, die den Server-Tag behalten: Nach einer Tragezeit Ih
 Zum Einstellen führen Sie `/tagrole` aus (oder öffnen die Tag-Rolle in `/settings`) und öffnen dann die Zeile „**Stufen**“.
 
 - **Tag-Rolle**: die erste Stufe, vergeben, sobald das Mitglied den Tag anzeigt.
-- **Weitere Stufen**: Fügen Sie im Auswahlmenü eine Rolle hinzu und wählen Sie dann ihre Tragezeit (`0`, `1h`, `7d`, `1mo` …, bis zu 1 Jahr). Entfernen Sie eine Rolle aus dem Auswahlmenü, um ihre Stufe zu löschen.
+- **Weitere Stufen**: Fügen Sie im Auswahlmenü eine Rolle hinzu und wählen Sie dann ihre Tragezeit mit „**Tragezeiten ändern**“. `0` gibt die Rolle, sobald das Mitglied den Tag anzeigt. Andernfalls schreiben Sie eine Dauer mit den Einheiten `m` (Minuten), `h` (Stunden), `d` (Tage), `w` (Wochen), `mo` (Monate) oder `y` (Jahr), bis zu 1 Jahr (Beispiele: `1h`, `7d`, `1mo`). Entfernen Sie eine Rolle aus dem Auswahlmenü, um ihre Stufe zu löschen.
 - **Stufen kumulieren oder ersetzen**: Das Mitglied behält jede erreichte Stufe oder nur die höchste. Die Tag-Rolle bleibt in beiden Fällen erhalten.
-- **Schonfrist**: Setzt das Mitglied den Tag vor Ablauf dieser Frist wieder, behält es seine Rollen und seine Zugehörigkeit. Sonst verliert es alle Stufenrollen und beginnt von vorn.
+- **Schonfrist**: Setzt das Mitglied den Tag vor Ablauf dieser Frist wieder, behält es seine Rollen und seine Zugehörigkeit. Sonst verliert es alle Stufenrollen und beginnt von vorn. Mögliche Werte: Keine, 30 Sekunden, 1, 5, 15 oder 30 Minuten, 1 Stunde.
 - <span className="badge-premium">Premium</span> **Stufen-Ankündigung**: eine Nachricht im Kanal Ihrer Wahl, die das Mitglied erwähnt, wenn es eine Stufe erreicht. Die Nachricht lässt sich mit Variablen wie `{user.mention}`, `{role.mention}` oder `{duration}` anpassen.
 
 | | Kostenlos | Premium |
@@ -81,7 +81,11 @@ Zum Einstellen führen Sie `/tagrole` aus (oder öffnen die Tag-Rolle in `/setti
 | Schonfrist | Bis zu 1 Minute | Bis zu 1 Stunde |
 | Stufen-Ankündigung | ❌ | ✅ |
 
-Stufen über dem kostenlosen Limit bleiben erhalten, wenn der Server Premium verliert, gelten aber nicht mehr, bis es zurückkehrt.
+Stufen über dem kostenlosen Limit bleiben erhalten, wenn der Server Premium verliert, gelten aber nicht mehr, bis es zurückkehrt: Der Bildschirm zeigt die betroffene Stufe an.
+
+Ein Mitglied, das beim Aktivieren der Stufen bereits die Rolle des Tags hat, erhält **30 Tage geliehene Dauer**: Es gilt, als trüge es den Tag seit 30 Tagen.
+
+Der Bildschirm warnt Sie außerdem, wenn eine Stufenrolle nicht vergeben werden kann: Rolle auf Discord **gelöscht** (löschen Sie diese Stufe), Rolle von einer **Anwendung** oder vom Server-Boost verwaltet, Rolle **über der Rolle von RaidProtect** oder fehlende Berechtigung „**Rollen verwalten**“.
 
 ### Zugehörigkeit eines Mitglieds {#seniority}
 
@@ -90,7 +94,7 @@ Die Zugehörigkeit zählt ab dem Moment, in dem RaidProtect das Mitglied mit dem
 Die Schaltfläche „**Zugehörigkeit eines Mitglieds**“ legt diese Zugehörigkeit von Hand fest: Wählen Sie das Mitglied und seit wann es den Tag anzeigt (`0` startet ab jetzt neu). Es erhält die Stufen, die diese Zugehörigkeit erreicht, und verliert die übrigen. Das Mitglied muss den Tag des Servers anzeigen.
 
 :::info
-Kann RaidProtect die Tag-Rolle nicht mehr verwalten (Berechtigung „**Rollen verwalten**“ entzogen, Rolle über die eigene gestellt oder gelöscht), wird die Tag-Rolle deaktiviert und Ihre Logs nennen den Grund. Eine gelöschte Stufe bleibt bei den Mitgliedern, die sie bereits haben: Entfernen Sie die Rolle bei Bedarf über Discord.
+Kann RaidProtect die Tag-Rolle nicht mehr vergeben (Berechtigung „**Rollen verwalten**“ entzogen, Rolle über die eigene gestellt oder mit einer Moderationsberechtigung versehen), wird die Tag-Rolle ausgesetzt: Ihre Einstellung bleibt erhalten, der Bildschirm und Ihre Logs nennen den Grund, und sie setzt von selbst wieder ein, sobald das Problem behoben ist. Wurde die Rolle gelöscht, wählen Sie eine andere. Eine gelöschte Stufe bleibt bei den Mitgliedern, die sie bereits haben: Entfernen Sie die Rolle bei Bedarf über Discord.
 :::
 
 ## Häufig gestellte Fragen {#faq}
@@ -102,6 +106,10 @@ Wir erkennen den Tag bei der nächsten Aktualisierung des Profils des Mitglieds.
 ### Warum wird meine Rolle abgelehnt?
 
 Die Tag-Rolle darf keine bereits von RaidProtect verwendete Rolle sein, keine von einer Anwendung verwaltete Rolle, keine Rolle über RaidProtect oder über Ihnen und keine Rolle mit sensiblen Berechtigungen. Unter dem Fehler entfernt die Schaltfläche „**Diese Berechtigungen entfernen**“ sie für Sie von der Rolle: Dafür sind die Berechtigung **Rollen verwalten** und eine Rolle über dieser nötig, und Sie können keine Berechtigung entfernen, die Sie selbst nicht haben. RaidProtect muss diese Rolle außerdem bearbeiten können.
+
+### Wie funktionieren die Stufen der Tag-Rolle?
+
+Die Rolle des Tags ist die erste Stufe. Jede weitere Rolle wird nach einer von Ihnen gewählten Tragezeit des Tags vergeben, bis zu 1 Jahr. Entfernt ein Mitglied den Tag und setzt ihn vor Ablauf der Gnadenfrist wieder auf, behält es seine Rollen und seine Dauer; andernfalls beginnt es bei null. Kostenlose Server haben 1 Stufe zusätzlich zur Tag-Rolle und höchstens 1 Minute Gnadenfrist, Premium-Server 4 Stufen und 1 Stunde. Siehe [Stufen](#tiers).
 
 ### Wer kann die Tag-Rolle konfigurieren?
 

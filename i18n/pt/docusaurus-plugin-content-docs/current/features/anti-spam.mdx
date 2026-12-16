@@ -31,6 +31,8 @@ O anti-spam é **desativado por padrão**. Ele é ativado durante o [comando `/s
 O anti-spam fica na aba “**Proteção**” de `/settings`. A tela dele é um menu, com uma entrada por tipo de spam:
 
 - “**Mensagens**”: o spam nos canais (flood, duplicatas, links, menções, selfbots…). A tela dele reúne o interruptor, as sanções, a predefinição, a duração padrão, a mensagem pública de sanção e a simulação.
+- “**Tópicos e posts**”: a criação de threads e posts de fórum em rajada (veja [Antispam das threads](#threads)).
+- “**Convites**”: a criação de convites em rajada (veja [Antispam dos convites](#invites)).
 - “**Chegadas**”: as chegadas em massa são tratadas pelo [Auto RaidMode](./raid-mode.md), que o botão abre.
 
 Abaixo das entradas, “**Ignorar**” reúne os canais, cargos e membros que nenhum anti-spam do menu monitora.
@@ -165,7 +167,7 @@ As sanções que têm uma duração (mute, timeout, jail) usam a **duração pad
 **Duração própria de uma família ou de um gatilho:** na janela aberta por “**Editar**” (ou pelo modo avançado), escolha uma “**Duração**”, ou informe uma “**Duração personalizada**”. A opção “**Padrão (duração global)**” volta para a duração padrão.
 
 :::info
-- Uma duração personalizada deve ter **no mínimo 5 minutos**.
+- Uma duração personalizada deve ter **no mínimo 1 minuto**.
 - “**Permanente**” em um Timeout é reduzido a 28 dias, o máximo autorizado pelo Discord.
 - A duração é ignorada para as sanções que não a têm (aviso, expulsão, softban, banimento).
 - Quando o spam multicanal assume, é a duração dele que se aplica.
@@ -183,6 +185,48 @@ Por padrão, cada sanção do anti-spam é anunciada por uma **mensagem pública
 
 :::info
 Essa configuração é compartilhada com o [filtro de imagens ScamLens](./scam-images.md): desativá-la também oculta os anúncios das imagens de golpe excluídas.
+:::
+
+## 🧵 Antispam das threads {#threads}
+
+Um membro que cria threads ou posts de fórum demais em pouco tempo recebe a sanção que você escolher. As threads da rajada são apagadas, assim como as que ele criar nos 5 minutos seguintes.
+
+1. Execute o [comando `/settings`](../setup.md#settings).
+2. Abra a aba “**Proteção**”.
+3. Clique em “**Configurar**” ao lado de “**Anti-spam**”.
+4. Clique em “**Configurar**” ao lado de “**Tópicos e posts**”.
+5. Clique em “**Ativar**” e depois ajuste o “**Limite**” e a “**Sanção**”.
+
+- **Limite**: 3, 5, 10 ou 20 threads e posts criados por um mesmo membro em 60 segundos. 5 por padrão.
+- **Sanção**: todas as sanções são possíveis, jail por padrão. Para uma sanção com duração, escolha uma ou digite a sua (1 minuto no mínimo). “**Somente tópicos excluídos**” apaga as threads sem sancionar o membro.
+
+Os canais, cargos e membros ignorados do anti-spam valem aqui: uma thread segue seu canal ou fórum. Enquanto nenhum cargo nem membro for ignorado, a equipe do servidor não é alvo, e a permissão `Gerenciar threads` conta como a equipe. Os bots e o dono do servidor nunca são alvo.
+
+:::warning Permissão necessária
+Sem a permissão `Gerenciar threads`, o RaidProtect não consegue apagar as threads da rajada, e não vê as threads privadas.
+:::
+
+## 🔗 Antispam dos convites {#invites}
+
+Um membro que cria convites demais em pouco tempo recebe a sanção que você escolher. Os convites da rajada são excluídos, assim como os que ele criar nos 5 minutos seguintes.
+
+1. Execute o [comando `/settings`](../setup.md#settings).
+2. Abra a aba “**Proteção**”.
+3. Clique em “**Configurar**” ao lado de “**Anti-spam**”.
+4. Clique em “**Configurar**” ao lado de “**Convites**”.
+5. Clique em “**Ativar**” e depois ajuste o “**Limite**”, os “**Bots**” e a “**Sanção**”.
+
+A mesma tela abre pelo [comando `/invites`](./invites.md), junto com o [limite automático](./invites.md#auto-limit) de convites. Os dois ajustes são independentes: o limite mantém o servidor abaixo de um número de convites, o anti-spam sanciona quem cria convites demais de uma vez.
+
+- **Limite**: 3, 5, 10 ou 20 convites criados por um mesmo membro em 60 segundos, ou um número à sua escolha entre 2 e 50. 5 por padrão.
+- **Bots**: um bot que cria convites (rastreamento de convites, parcerias) é ignorado por padrão. Você pode contá-lo como os membros: as permissões dele deixam então de protegê-lo, só “**Ignorar**” e um cargo acima do RaidProtect o fazem.
+- **Sanção**: todas as sanções são possíveis, jail por padrão. Para uma sanção com duração, escolha uma ou digite a sua (1 minuto no mínimo). “**Somente convites excluídos**” exclui os convites sem sancionar o membro.
+
+Os canais, cargos e membros ignorados do anti-spam valem aqui. Enquanto nenhum cargo nem membro for ignorado, a equipe do servidor não é alvo. O dono do servidor nunca é alvo.
+
+:::warning Permissões necessárias
+- Sem a permissão `Gerenciar canais`, o Discord não avisa o RaidProtect dos convites criados: o anti-spam não vê nada.
+- Sem a permissão `Gerenciar servidor`, o RaidProtect não consegue excluir os convites da rajada.
 :::
 
 ## 🔎 Simular um spam {#simulation}
@@ -220,6 +264,8 @@ Para acalmar um canal muito ativo sem sancionar ninguém, o [slowmode preventivo
 ## 📑 Logs do anti-spam {#logs}
 
 Cada sanção é enviada ao seu canal de logs, com o tipo de spam como motivo. Para todas as sanções, exceto o aviso, um arquivo contendo as mensagens excluídas é anexado: você pode baixá-lo ou expandi-lo.
+
+Para as threads e os convites, o log nomeia o membro e lista o que foi apagado. Se o membro criar mais nos 5 minutos seguintes, um segundo log os lista por sua vez.
 
 <SeparatedBox>
 <Tabs>

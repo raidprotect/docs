@@ -41,6 +41,8 @@ Ersetzen Sie `(@user)` durch die gewünschte Erwähnung oder ID.
 
 Mit der Option `[public]` oder der Schaltfläche „**Veröffentlichen**“ unter der Ansicht [veröffentlichen Sie die Ansicht im Kanal](./sanctions.mdx#public), damit das ganze Team sie einsehen kann. Sie wird vollständig veröffentlicht: interne Notiz, verknüpfte Konten und zuletzt gelöschte Nachricht eingeschlossen. Die Schaltfläche öffnet zuerst ein Bestätigungsfenster und löscht dann Ihre private Kopie.
 
+Auf der veröffentlichten Ansicht stehen die Schaltflächen „**Alle Sanktionen anzeigen**“ und „**Notiz**“ auch Mitgliedern offen, die `/sanctions` oder `/note` ausführen können.
+
 :::tip
 Der Befehl ist auch über das Kontextmenü erreichbar: Rechtsklick auf ein Profil → **Apps** → **Modview öffnen**.
 :::
@@ -55,7 +57,7 @@ Es öffnet sich dann ein Fenster, in dem Sie Folgendes angeben können:
 - **Grund**: Den Grund der Sanktion.
 - **Optionen**: „**Sanktion stumm ausführen**“ sendet der sanktionierten Person keine Privatnachricht. „**Seine Einladungen löschen**“ löscht die vom Mitglied erstellten Einladungen, bei einem Bann, einem Softban, einem Kick oder einem Jail; ist das Kästchen leer, entscheidet die [Einstellung des Servers](./sanctions.mdx#delete-invites).
 
-Die angebotenen Typen hängen von Ihren Berechtigungen für jeden Befehl ab (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), einschließlich der Einstellungen der Discord-Integrationen. Das Einsperren erscheint nur, wenn eine [Jail-Rolle](./sanctions.mdx#jail) konfiguriert ist.
+Die angebotenen Typen hängen von Ihren Berechtigungen für jeden Befehl ab (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), einschließlich der Einstellungen der Discord-Integrationen. Das Einsperren erscheint nur, wenn eine [Jail-Rolle](./sanctions.mdx#jail) konfiguriert ist. Bei einem Bot werden nur Bann, Softban, Kick und Timeout angeboten.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Einen Benutzer bannen {#ban}
 

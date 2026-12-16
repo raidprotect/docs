@@ -31,6 +31,8 @@ Anti-spam je **ve výchozím stavu vypnutý**. Zapne se při [příkazu `/setup`
 Anti-spam najdete na záložce „**Ochrana**“ v `/settings`. Jeho obrazovka je nabídka s jednou položkou pro každý typ spamu:
 
 - „**Zprávy**“: spam v kanálech (flood, duplicity, odkazy, zmínky, selfboty…). Jeho obrazovka sdružuje vypínač, sankce, předvolbu, výchozí délku, veřejnou zprávu o sankci a simulaci.
+- „**Vlákna a příspěvky**“: vytváření vláken a příspěvků ve fóru v dávkách (viz [Anti-spam vláken](#threads)).
+- „**Pozvánky**“: vytváření pozvánek v dávkách (viz [Anti-spam pozvánek](#invites)).
 - „**Příchody**“: hromadné příchody řeší [Auto RaidMode](./raid-mode.md), který tlačítko otevře.
 
 Pod položkami „**Ignorovat**“ sdružuje kanály, role a členy, které žádný anti-spam z nabídky nehlídá.
@@ -165,7 +167,7 @@ Sankce, které mají délku (mute, timeout, jail), používají **výchozí dél
 **Vlastní délka rodiny nebo spouštěče:** v okně otevřeném tlačítkem „**Upravit**“ (nebo pokročilým režimem) vyberte „**Délka**“, nebo zadejte „**Vlastní délka**“. Možnost „**Výchozí (globální délka)**“ se vrací k výchozí délce.
 
 :::info
-- Vlastní délka musí být **nejméně 5 minut**.
+- Vlastní délka musí být **nejméně 1 minuta**.
 - „**Trvale**“ u Timeoutu se zkrátí na 28 dní, což je maximum povolené Discordem.
 - Délka se ignoruje u sankcí, které ji nemají (varování, vyhození, softban, ban).
 - Když převezme spam ve více kanálech, použije se jeho délka.
@@ -183,6 +185,48 @@ Ve výchozím stavu je každá sankce anti-spamu oznámena **veřejnou zprávou*
 
 :::info
 Toto nastavení se sdílí s [filtrem obrázků ScamLens](./scam-images.md): jeho vypnutím se skryjí i oznámení o smazaných podvodných obrázcích.
+:::
+
+## 🧵 Anti-spam vláken {#threads}
+
+Člen, který vytvoří příliš mnoho vláken nebo příspěvků ve fóru za krátkou dobu, dostane sankci podle vaší volby. Vlákna z dávky se smažou, stejně jako ta, která vytvoří v následujících 5 minutách.
+
+1. Zadejte [příkaz `/settings`](../setup.md#settings).
+2. Otevřete záložku „**Ochrana**“.
+3. Klikněte na „**Nastavit**“ vedle „**Anti-spam**“.
+4. Klikněte na „**Nastavit**“ vedle „**Vlákna a příspěvky**“.
+5. Klikněte na „**Zapnout**“, poté nastavte „**Práh**“ a „**Sankce**“.
+
+- **Práh**: 3, 5, 10 nebo 20 vláken a příspěvků vytvořených jedním členem za 60 sekund. Výchozí je 5.
+- **Sankce**: jsou možné všechny sankce, výchozí je jail. U sankce s délkou trvání si ji zvolte nebo zadejte vlastní (minimálně 1 minuta). „**Jen smazání vláken**“ smaže vlákna bez sankce pro člena.
+
+Kanály, role a členové ignorovaní antispamem zde platí: vlákno se řídí svým kanálem nebo fórem. Dokud není ignorována žádná role ani člen, tým serveru cílem není a oprávnění **Spravovat vlákna** se počítá jako tým. Boti a vlastník serveru nejsou nikdy cílem.
+
+:::warning Požadované oprávnění
+Bez oprávnění **Spravovat vlákna** RaidProtect nemůže smazat vlákna z dávky a soukromá vlákna nevidí.
+:::
+
+## 🔗 Anti-spam pozvánek {#invites}
+
+Člen, který vytvoří příliš mnoho pozvánek za krátkou dobu, dostane sankci podle vaší volby. Pozvánky z dávky se smažou, stejně jako ty, které vytvoří v následujících 5 minutách.
+
+1. Zadejte [příkaz `/settings`](../setup.md#settings).
+2. Otevřete záložku „**Ochrana**“.
+3. Klikněte na „**Nastavit**“ vedle „**Anti-spam**“.
+4. Klikněte na „**Nastavit**“ vedle „**Pozvánky**“.
+5. Klikněte na „**Zapnout**“, poté nastavte „**Práh**“, „**Boti**“ a „**Sankce**“.
+
+Stejná obrazovka se otevře i z [příkazu `/invites`](./invites.md), spolu s [automatickým limitem](./invites.md#auto-limit) pozvánek. Obě nastavení jsou nezávislá: limit udržuje server pod daným počtem pozvánek, antispam sankcionuje toho, kdo jich vytvoří příliš mnoho najednou.
+
+- **Práh**: 3, 5, 10 nebo 20 pozvánek vytvořených jedním členem za 60 sekund, nebo číslo podle vaší volby mezi 2 a 50. Výchozí je 5.
+- **Boti**: bot, který vytváří pozvánky (sledování pozvánek, partnerství), je ve výchozím stavu ignorován. Můžete ho započítat jako členy: jeho oprávnění ho pak už nechrání, chrání ho jen „**Ignorovat**“ a role nad RaidProtectem.
+- **Sankce**: jsou možné všechny sankce, výchozí je jail. U sankce s délkou trvání si ji zvolte nebo zadejte vlastní (minimálně 1 minuta). „**Jen smazání pozvánek**“ smaže pozvánky bez sankce pro člena.
+
+Kanály, role a členové ignorovaní antispamem zde platí. Dokud není ignorována žádná role ani člen, tým serveru cílem není. Vlastník serveru není nikdy cílem.
+
+:::warning Požadovaná oprávnění
+- Bez oprávnění **Spravovat kanály** Discord RaidProtectu vytvořené pozvánky neoznamuje: antispam nic nevidí.
+- Bez oprávnění **Spravovat server** RaidProtect nemůže smazat pozvánky z dávky.
 :::
 
 ## 🔎 Simulace spamu {#simulation}
@@ -220,6 +264,8 @@ Abyste zklidnili velmi živý kanál bez sankcionování kohokoli, [preventivní
 ## 📑 Logy anti-spamu {#logs}
 
 Každá sankce se odešle do vašeho kanálu pro logy, s typem spamu jako důvodem. U všech sankcí kromě varování se přiloží soubor se smazanými zprávami: můžete si ho stáhnout nebo rozbalit.
+
+U vláken a pozvánek log uvádí člena a vypisuje, co bylo smazáno. Pokud člen v následujících 5 minutách vytvoří další, druhý log je vypíše také.
 
 <SeparatedBox>
 <Tabs>

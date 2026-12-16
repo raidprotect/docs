@@ -23,7 +23,7 @@ Captchaet bygger på rollen **@Ikke verifisert** og kanalen **#verifisering**. N
 - **Venteposisjon:** brukeren får rollen **@Ikke verifisert**, som begrenser tilgangen til kanalen **#verifisering**. Brukeren blir nevnt der, og nevningen slettes deretter, slik at brukeren finner kanalen igjen.
 - **Oppgave:** i kanalen klikker brukeren på knappen «**Verifiser**» i meldingen «**Verifiseringssystem**» og løser et puslespill i [RaidProtect-Activityen](#activity), uten å forlate Discord. Hvis du har valgt [tastaturet i Discord](#keypad), skriver brukeren i stedet inn en kode som vises i et bilde.
 - **Bestått:** rollen **@Ikke verifisert** fjernes, og medlemmet får tilgang til serveren. [Automatiske roller](./onboarding.md#autorole) og [velkomstmeldingen](./onboarding.md#welcome-message) sendes på dette tidspunktet.
-- **Ikke bestått:** når forsøkene er brukt opp, blir medlemmet kastet ut, satt i jail eller blokkert i noen minutter før et nytt forsøk, avhengig av innstillingen din. Etter en utkasting kan medlemmet komme tilbake og prøve captchaet på nytt.
+- **Ikke bestått:** når forsøkene er brukt opp, blir medlemmet kastet ut, satt i jail eller blokkert i noen minutter før et nytt forsøk, avhengig av innstillingen din. Hver runde med oppbrukte forsøk noteres på medlemmet, selv om det forlater serveren (også etter et mislykket forsøk): en [andre feil på under 24 timer](#lock) låser captchaet i 24 timer.
 - **Logger:** hver ankomst noteres i loggkanalen med datoen kontoen ble opprettet, i tillegg til beståtte og mislykkede forsøk og utløpte frister. Loggen for et bestått captcha viser hvilken oppgave som ble løst («**Gåte i Activity**», «**Tastatur i Discord**» eller «**Skrevet kode**») og hvor lang tid det tok.
 - **Diagnose:** RaidProtect oppdager selv problemer med tillatelser, med kanalens synlighet i Discords [onboarding](../guides/onboarding.md) og med lekkasjer av rollen **@Ikke verifisert**, og foreslår å rette dem.
 
@@ -159,7 +159,7 @@ Utløsingen **Smart** vurderer profilen til hver nyankomne. Et medlem som teamet
 
 ### Kanal og rolle {#channel}
 
-- **Verifiseringskanal:** knappen «**Rediger**» endrer kanalen der meldingen «**Verifiseringssystem**» sendes. Et varselikon vises der når kanalen har et problem, se [varslene på skjermen](#alerts).
+- **Verifiseringskanal:** knappen «**Rediger**» endrer kanalen der meldingen «**Verifiseringssystem**» sendes. Et varselikon vises der når kanalen har et problem, se [varslene på skjermen](#alerts). Den samme skjermen velger også kanalen for [captcha-loggene](#logs).
 - **Rolle for medlemmer under verifisering:** rollen **@Ikke verifisert**, som opprettes ved aktiveringen. Den kan ikke endres fra skjermen, men du kan gi den nytt navn i serverinnstillingene.
 
 ### Vanskelighetsgrad {#difficulty}
@@ -179,6 +179,10 @@ Linjen «**Vanskelighetsgrad**» oppsummerer disse innstillingene. Klikk på «*
 Valget «**Forsøk brukt opp: Jail**» setter medlemmet i [jail](./sanctions.mdx#jail) i stedet for å kaste det ut. Det krever at jail-rollen er satt opp under fanen «**Moderering**» > «**Sanksjoner**». Valget «**Forsøk brukt opp: Blokker i 10 min**» lar medlemmet bli på serveren: det venter i 10 minutter og begynner deretter på nytt med friske forsøk.
 :::
 
+:::note
+Uansett hvilken handling du velger, låser en andre runde med oppbrukte forsøk på under 24 timer captchaet i 24 timer: se [24-timerslåsen](#lock).
+:::
+
 :::tip Eksempel på innstilling
 For en åpen fellesskapsserver bør du beholde utløsingen **Alltid**, 3 forsøk og 30 sekunder, med «**Forsøk brukt opp: Blokker i 10 min**»: et ekte medlem som gjør en feil, prøver raskt igjen, mens et skript kaster bort tiden. For en mer lukket server, der man mest blir med via invitasjon, er utløsingen **Automatisk** bedre: captchaet kreves da bare under et raid eller et høyt DISCON-varsel, i henhold til [Auto RaidMode](./raid-mode.md#action).
 :::
@@ -187,7 +191,7 @@ For en åpen fellesskapsserver bør du beholde utløsingen **Alltid**, 3 forsø
 
 Et medlem som ikke har løst captchaet, glemmer det ofte. Med [Premium](/no/premium) minner RaidProtect medlemmet på det: på dagene du velger, nevner den rollen **@Ikke verifisert** i captcha-kanalen og sletter deretter meldingen ett til to sekunder senere. Hvert medlem som ikke har løst det, får et varsel som leder tilbake til captchaet, uten at kanalen beholder noe spor.
 
-Klikk på «**Påminnelse**», ved siden av «**Vanskelighetsgrad**», for å stille den inn i et vindu:
+Klikk på «**Påminnelse**», ved siden av linjen «**Påminnelse til uverifiserte**», for å stille den inn i et vindu:
 
 | Innstilling | Verdier |
 |---|---|
@@ -196,6 +200,14 @@ Klikk på «**Påminnelse**», ved siden av «**Vanskelighetsgrad**», for å st
 | «**Unntatt disse dagene**» | ukedagene da påminnelsen ikke sendes, for eksempel i helgen |
 
 Sendetidspunktet varierer fra dag til dag innenfor tidsrommet, i henhold til [serverens tidssone](./transparency.md#recap-schedule). Ingenting sendes hvis ingen medlemmer har rollen **@Ikke verifisert**. Hvis RaidProtect ikke kan skrive i captcha-kanalen, viser linjen «**Påminnelse til uverifiserte**» et varsel og oppgir tillatelsene som mangler.
+
+### 24-timerslås ved andre feil {#lock}
+
+Hver runde med oppbrukte forsøk noteres på medlemmet, selv om det forlater serveren etterpå; et medlem som drar etter et mislykket forsøk telles også. En **andre feil på under 24 timer** låser captchaet i 24 timer: medlemmet kan ikke prøve igjen, heller ikke ved å forlate serveren og komme tilbake.
+
+- Med handlingen «**Blokker**» forlenges blokkeringen til låsen er over, og feillogget sier fra om det.
+- Et bestått captcha fjerner låsen.
+- Ingen innstilling å gjøre: låsen gjelder på hver server som bruker captcha, og bare for den serveren.
 
 ### Frist før utkasting {#timeout}
 
@@ -222,7 +234,9 @@ Et medlem som nekter, får handlingen du har valgt for mislykket captcha, som et
 
 ### Logger {#logs}
 
-Hvis serveren din er populær, kan captcha-loggene fylle opp hovedloggkanalen din. Knappen «**Rediger**» på linjen «**Logger**» sender dem til en annen kanal. Du finner også denne innstillingen under fanen «**Verktøy**» > «**RaidProtect-logger**», på linjen «**Captcha**».
+Hvis serveren din er populær, kan captcha-loggene fylle opp hovedloggkanalen din. For å sende dem til en annen kanal klikker du på «**Rediger**» ved siden av verifiseringskanalen og velger en i «**Captcha-logger**», under denne kanalen. Uten valgt kanal havner de i serverens loggkanal. Du finner også denne innstillingen under fanen «**Verktøy**» > «**RaidProtect-logger**», på linjen «**Captcha**».
+
+Captcha-kanalen kan ikke motta logger, fordi uverifiserte medlemmer har tilgang til den: RaidProtect nekter å velge den som loggkanal, og nekter en kanal som mottar logger som captcha-kanal.
 
 ### Varsler på Captcha-skjermen {#alerts}
 
@@ -292,11 +306,11 @@ Medlemmet har 3 forsøk som standard (1 til 10) og 30 sekunder som standard ti
 
 ### Hva skjer hvis et medlem feiler captchaet?
 
-Når forsøkene er brukt opp, blir medlemmet kastet ut av serveren, eller satt i jail eller blokkert i 10 minutter før et nytt forsøk hvis du har valgt det. Etter en utkasting kan medlemmet komme tilbake og prøve captchaet på nytt.
+Når forsøkene er brukt opp, blir medlemmet kastet ut av serveren, eller satt i jail eller blokkert i 10 minutter før et nytt forsøk hvis du har valgt det. Hver brukt opp runde noteres på medlemmet, selv om det forlater serveren, etter et mislykket forsøk som ved oppbrukte forsøk: hvis det feiler en andre gang på under 24 timer, låses captchaet i 24 timer og medlemmet kan ikke prøve igjen, heller ikke ved å forlate serveren og komme tilbake. Et bestått captcha fjerner låsen. Se [24-timerslåsen](#lock).
 
 ### Blir uverifiserte medlemmer kastet ut automatisk?
 
-Ikke med et nytt captcha: fristen før utkasting er deaktivert som standard. Uverifiserte medlemmer blir værende på serveren uten tilgang til kanalene. Angi en frist før utkasting, eller steng DM på serveren, for å hindre at de skriver privat til medlemmene dine.
+Ikke med et nytt captcha: fristen før utkasting er deaktivert som standard. Uverifiserte medlemmer blir værende på serveren uten tilgang til kanalene. Angi en frist før utkasting, eller steng DM på serveren, for å hindre at de skriver privat til medlemmene dine. Med Premium minner [påminnelsen til uverifiserte](#reminder) dem om å verifisere seg.
 
 ### Hva hvis et medlem ikke kan åpne Activityen?
 

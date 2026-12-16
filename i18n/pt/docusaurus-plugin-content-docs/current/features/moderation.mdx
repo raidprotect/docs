@@ -41,6 +41,8 @@ Substitua `(user)` pela menção ou ID desejado.
 
 Com a opção `[public]`, ou o botão “**Tornar público**” abaixo da visualização, você [publica a visualização no canal](./sanctions.mdx#public) para que toda a equipe a consulte. Ela é publicada completa: anotação interna, contas vinculadas e última mensagem excluída incluídas. O botão primeiro abre uma janela de confirmação e depois exclui a sua cópia privada.
 
+Na visualização publicada, os botões “**Ver todas as sanções**” e “**Anotação**” também se abrem aos membros que podem usar `/sanctions` ou `/note`.
+
 :::tip
 O comando também é acessível através do menu de contexto: clique com o botão direito em um perfil → **Aplicativos** → **Abrir Modview**.
 :::
@@ -55,7 +57,7 @@ Uma janela é aberta permitindo que você informe:
 - **Motivo**: o motivo da sanção.
 - **Opções**: “**Tornar a punição silenciosa**” não envia mensagem privada à pessoa sancionada. “**Apagar os convites dele**” exclui os convites criados pelo membro, para um banimento, um softban, uma expulsão ou um jail; com a caixa vazia, a [configuração do servidor](./sanctions.mdx#delete-invites) decide.
 
-Os tipos propostos dependem das suas permissões em cada comando (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inclusive as configurações das Integrações do Discord. O jail só aparece se um [cargo Jail](./sanctions.mdx#jail) estiver configurado.
+Os tipos propostos dependem das suas permissões em cada comando (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inclusive as configurações das Integrações do Discord. O jail só aparece se um [cargo Jail](./sanctions.mdx#jail) estiver configurado. Em um bot, só são propostos o banimento, o softban, a expulsão e o timeout.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Banir um usuário {#ban}
 

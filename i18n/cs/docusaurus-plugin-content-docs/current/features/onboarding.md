@@ -140,7 +140,8 @@ Toto je **antibot** RaidProtectu: kontroluje boty, kteří se připojují k va�
 3. Klikněte na „**Nastavit**“ vedle „**Boti**“.
 
 - **Role botů**: přidělují se každému botovi hned po příchodu, **místo** [automatických rolí](#autorole). Pokud není vybrána žádná role, dostanou boti automatické role. **Limity:** 1 role ve verzi zdarma, 15 s [Premium](/cs/premium).
-- **Vyhazovat nepovolené boty**: každý přidaný bot je vyhozen, pokud ho vlastník předem [nepovolil](#bypass-bot). Ve výchozím stavu vypnuto, zapnout to může jen **vlastník serveru**.
+- **Vyhazovat nepovolené boty**: každý přidaný bot je vyhozen, pokud nebyl předem [povolen](#bypass-bot). Ve výchozím stavu vypnuto.
+- **Správa příchodu botů**: kdo může vyhazování zapnout nebo vypnout a povolit bota příkazem `/bypass bot`: „**Jen vlastník**“, „**Ověření administrátoři**“ (oprávnění Administrátor a otevřená relace [Authentication Manageru](./authentication-manager.mdx) na serveru) nebo „**Administrátoři**“ (stačí oprávnění Administrátor). Vlastník serveru může vždy a jen on toto nastavení mění. Ve výchozím stavu: jen vlastník na serverech, které už RaidProtect měly, ověření administrátoři na nových.
 
 RaidProtect odmítne role spravované integrací, role umístěné nad jeho rolí nebo nad vaší a role, které dávají oprávnění **Administrátor**. Role s moderačním oprávněním se přijme, s upozorněním: vyhraďte ji důvěryhodným botům.
 

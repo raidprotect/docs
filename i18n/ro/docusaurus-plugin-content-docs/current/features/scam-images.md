@@ -16,12 +16,13 @@ ScamLens este **activat implicit de îndată ce RaidProtect ajunge pe serverul t
 
 ## ❓ Cum funcționează? {#working}
 
-ScamLens compară fiecare imagine postată cu înșelătoriile cunoscute, inclusiv imaginile adăugate la un mesaj prin editarea lui: sunt analizate ca cele ale unui mesaj nou. Nimic nu se citește din textul mesajelor.
+ScamLens compară fiecare imagine postată cu înșelătoriile cunoscute, inclusiv imaginile adăugate la un mesaj prin editarea lui: sunt analizate ca cele ale unui mesaj nou. Textul mesajelor nu servește la recunoașterea unei înșelătorii. Servește doar la găsirea copiilor unui mesaj de înșelătorie modificat: același text postat de același autor în alte canale este șters odată cu el.
 
 În funcție de potrivirea găsită:
 
 - **Potrivire sigură**: mesajul este **șters** imediat, iar autorul lui este **sancționat**. Logul sancțiunii precizează canalul vizat.
-- **Potrivire nesigură**: mesajul este șters **prin precauție**, fără sancțiune. Dacă imaginea este confirmată ulterior ca înșelătorie, sancțiunea poate veni mai târziu.
+- **Potrivire nesigură**: mesajul este șters **prin precauție**, fără sancțiune. Mesajele șterse astfel de la același membru formează un **incident**, descris într-un singur log de moderare: pleacă la un minut după primul mesaj, în afară de cazul în care membrul a fost sancționat între timp, apoi se completează la fiecare mesaj nou (canalele vizate, imaginile ascunse ca spoiler). Butoanele sale „**Sancționează**” și „**Ignoră**” lasă echipa ta să decidă, cu permisiunea `Moderează membrii`. Dacă ScamLens confirmă înșelătoria în cele 15 minute de după ultimul mesaj, sancțiunea este aplicată de la sine și notată în log.
+- **Înșelătorie confirmată mai târziu**: RaidProtect șterge mesajul, dar nu sancționează de la sine. Un card din logurile tale de moderare indică sancțiunea prevăzută, cu butoanele „**Sancționează**” și „**Ignoră**”. Ai nevoie de permisiunea `Moderează membrii` pentru a decide. După 24 de ore de la trimitere, niciun card nu mai este trimis.
 
 Motivul sancțiunii este „Înșelătorie (imagini cripto) detectată”. Pe un server [Premium](/ro/premium), membrul sancționat primește și un mesaj privat.
 

@@ -16,12 +16,13 @@ ScamLens is **enabled by default the moment RaidProtect joins your server**. You
 
 ## ❓ How does it work? {#working}
 
-ScamLens compares every posted image with known scams, including images added to a message by editing it: they are analyzed like those of a new message. Nothing is read from the messages' text.
+ScamLens compares every posted image with known scams, including images added to a message by editing it: they are analyzed like those of a new message. The text of messages is not used to recognize a scam. It is only used to find copies of an edited scam message: the same text posted by the same author in other channels is deleted with it.
 
 Depending on the match found:
 
 - **Certain match**: the message is **deleted** immediately and its author is **sanctioned**. The sanction log specifies the channel affected.
-- **Uncertain match**: the message is deleted **as a precaution**, without a sanction. If the image is later confirmed as a scam, the sanction may come afterwards.
+- **Uncertain match**: the message is deleted **as a precaution**, without a sanction. The messages deleted this way from the same member form an **incident**, described in a single moderation log: it is sent one minute after the first message, unless the member was sanctioned in the meantime, then updated with each new message (channels hit, images hidden as spoilers). Its "**Sanction**" and "**Ignore**" buttons let your team decide, with the `Timeout Members` permission. If ScamLens confirms the scam within 15 minutes after the last message, the sanction is applied on its own and noted in the log.
+- **Scam confirmed later**: RaidProtect deletes the message but does not sanction on its own. A card in your moderation logs shows the planned sanction, with the "**Sanction**" and "**Ignore**" buttons. The `Timeout Members` permission is required to decide. Past 24 hours after it was sent, no card is sent.
 
 The sanction reason is "Scam (Crypto Images) detected". On a [Premium](/en/premium) server, the sanctioned member also receives a private message.
 

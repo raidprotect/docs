@@ -76,6 +76,10 @@ Il server supera già il limite scelto? Il pannello lo indica: alla prossima cre
 Senza il permesso **Gestire il server**, RaidProtect non può eliminare nessun invito, e il pannello lo segnala.
 :::
 
+## 🛡️ Anti-spam degli inviti {#antispam}
+
+Un membro che crea troppi inviti in poco tempo viene sanzionato, e gli inviti della raffica vengono eliminati. L'impostazione si apre da `/invites` o dall'anti-spam di `/settings`: vedi [Anti-spam degli inviti](./anti-spam.mdx#invites).
+
 ## 🧹 Prune degli inviti <span className="badge-experiment">Sperimentazione</span> {#prune}
 
 Il prune è in test su alcuni server. Il pulsante “**Prune**”, sotto il pannello, elimina in una volta gli inviti che soddisfano **tutte** le condizioni scelte:

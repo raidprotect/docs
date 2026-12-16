@@ -1,0 +1,289 @@
+---
+title: 관리
+description: "RaidProtect의 관리 명령어(ban, kick, mute, jail, warn)와 통합 ModView로 모더레이터가 Discord 서버를 더 쉽게 관리할 수 있어요."
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
+
+{/* <ModerationMockup /> : 3.5.0에서 폐기됨 (제재 선택 메뉴와 "Modview 열기" 메뉴의 라벨) */}
+
+import Icon from "@site/src/components/Icon";
+
+모더레이터의 일을 쉽게 해 주려고 RaidProtect에는 아주 편리한 관리 명령어가 들어 있어요. 사용자 <strong>[차단](/ko/learn/discord-sanctions)</strong>과 **추방** 같은 Discord 기본 기능을 바로 사용할 수 있어요.
+
+이 조치 외에도 RaidProtect는 제재를 받은 사용자에게 DM으로 제재 사유를 알려 주고, 이 내용은 [제재 기록](./sanctions.mdx)과 서버 로그에도 남아서 쉽게 확인할 수 있어요.
+
+:::info
+제재 명령어(`/ban`, `/kick`, `/mute`, `/jail`, `/warn` 등)와 `/nick`, `/clear`, `/slowmode`는 [접두사로 사용할 수 있어요](../guides/prefix). `/modview`, `/note`, `/snipe`, `/onduty`는 접두사로 사용할 수 없어요.
+:::
+
+:::info
+모든 제재 명령어는 `[--silent]` 옵션을 지원해요. 이 옵션을 쓰면 대상에게 DM으로 알리지 않아요. 알림 DM(추방, 소프트밴, 임시 차단)에는 서버 초대 링크가 있는 버튼이 들어 있어요.
+
+`/ban`, `/tempban`, `/softban`, `/kick`, `/jail`, `/tempjail`은 `[--delete-invites]`도 지원해요. 제재가 적용된 뒤 RaidProtect가 [멤버가 만든 초대 링크를 삭제](./sanctions.mdx#delete-invites)해요. 이 옵션이 없으면 서버 설정을 따라요.
+:::
+
+## 🔍 멤버 관리 화면 {#modview}
+
+`/modview` 명령어는 멤버에 대한 **통합 관리 화면**을 하나의 응답으로 열어 줘요.
+
+- **최근 제재**와 “**모든 제재 보기**” 버튼
+- 내부 **관리 메모**. “**수정**”으로 고칠 수 있어요([`/note`](#note) 참고).
+- **마지막으로 삭제된 메시지**와 “**삭제된 모든 메시지 보기 (1시간)**” 링크([`/snipe`](#snipe) 참고)
+- **연결된 계정**. 서버에서 [부계정](./alt-accounts.md)을 사용할 수 있다면 표시되며, 차단 권한이 있는 모더레이터에게는 “**관리**” 버튼이 나와요.
+- 바로 조치할 수 있는 “**사용자 제재**” 선택 메뉴
+
+명령어를 사용하세요: ```/modview (user) [public]```
+
+`(user)`를 원하는 사용자의 멘션이나 ID로 바꾸세요.
+
+`[public]` 옵션이나 화면 아래의 “**공개로 전환**” 버튼을 사용하면 [화면을 채널에 공개](./sanctions.mdx#public)해서 팀 전체가 볼 수 있어요. 내부 메모, 연결된 계정, 마지막으로 삭제된 메시지까지 전부 공개돼요. 버튼을 누르면 먼저 확인 창이 열리고, 그다음 나만 볼 수 있던 사본이 삭제돼요.
+
+공개된 카드에서는 “**모든 제재 보기**”와 “**메모**” 버튼을 `/sanctions`나 `/note`를 실행할 수 있는 멤버도 사용할 수 있어요.
+
+:::tip
+컨텍스트 메뉴로도 사용할 수 있어요. 프로필을 마우스 오른쪽 클릭하고 **앱** → **Modview 열기**를 선택하세요.
+:::
+
+## 🖱️ 컨텍스트 메뉴로 제재하기 {#context-menu}
+
+슬래시 명령어 외에도 멤버의 프로필을 마우스 오른쪽 클릭해서 바로 제재할 수 있어요. **앱** → **Sanction User**를 선택하세요.
+
+그러면 다음을 입력하는 창이 열려요.
+- **제재 유형**: 적용할 제재의 유형이에요(필수).
+- **지속 시간**: 차단, 타임아웃, Jail의 기간이에요(선택, 예: `1d 2h 30m`).
+- **사유**: 제재 사유예요.
+- **옵션**: “**제재를 조용히 적용**”은 제재받는 사람에게 DM을 보내지 않아요. “**초대 링크 삭제**”는 차단, 소프트밴, 추방, Jail에서 멤버가 만든 초대 링크를 삭제해요. 비워 두면 [서버 설정](./sanctions.mdx#delete-invites)을 따라요.
+
+표시되는 유형은 각 명령어(`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`)에 대한 내 권한에 따라 달라요. Discord 연동 설정도 포함돼요. Jail은 [Jail 역할](./sanctions.mdx#jail)이 설정되어 있을 때만 나타나요. 봇에게는 차단, 소프트밴, 추방, 타임아웃만 표시돼요.
+
+## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> 사용자 차단하기 {#ban}
+
+`/ban` 명령어를 사용하면 사용자가 서버에 들어오지 못하게 막을 수 있어요. 영구적으로 막거나 일정 기간만 막을 수 있어요.
+
+명령어를 사용하세요: ```/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+`(user)`를 원하는 사용자의 멘션이나 ID로, `[reason]`을 제재 사유로 바꾸세요.
+
+- `[duration]`: 입력하면 임시 차단이 돼요([`/tempban`](#tempban)과 같아요).
+- `[--delete-messages]`: 삭제할 메시지 기록의 기간이에요(예: `1h`, `1d`, `7d`). Discord는 삭제를 최대 7일까지만 허용해요. 이 옵션이 없으면 [차단 시 메시지 삭제](./sanctions.mdx#ban-delete) 값이 적용돼요.
+- `[--delete-invites]`: 제재가 적용된 뒤 멤버가 만든 초대 링크를 삭제해요([제재받은 멤버의 초대 링크](./sanctions.mdx#delete-invites) 참고).
+- `[--silent]`: 대상에게 DM을 보내지 않아요.
+
+:::tip
+[Discord ID](../guides/id)만 있으면 서버에 없거나 접속 중이 아닌 사용자도 차단할 수 있어요.
+:::
+
+### <Icon src="/img/icons/SanctionsBANTemp.svg" alt="icon SanctionsBANTemp" title=":iconSanctionsBANTemp:"/>  사용자 임시 차단하기 {#tempban}
+
+`/tempban` 명령어를 사용하면 사용자가 서버에 들어오지 못하게 일시적으로 막을 수 있어요.
+
+명령어를 사용하세요: ```/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+`(user)`를 원하는 사용자의 멘션이나 ID로, `(duration)`을 차단 기간으로, `[reason]`을 제재 사유로 바꾸세요. `[--delete-messages]` 매개변수로 멤버의 메시지 기록을 삭제할 수 있어요(최대 7일).
+
+### <Icon src="/img/icons/SanctionsSOFTBAN.svg" alt="icon SanctionsSOFTBAN" title=":iconSanctionsSOFTBAN:"/> 사용자 소프트밴하기 {#softban}
+
+`/softban` 명령어는 멤버를 차단한 직후 바로 차단을 해제해요. 서버에서 완전히 내보내지 않고 **멤버의 메시지 기록을 삭제**할 수 있어요. 멤버는 새 초대 링크로 다시 들어올 수 있어요.
+
+명령어를 사용하세요: ```/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+`(member)`를 원하는 사용자의 멘션이나 ID로, `[reason]`을 제재 사유로 바꾸세요. `[--delete-messages]` 매개변수로 삭제할 메시지의 기간을 고를 수 있어요.
+
+:::tip
+소프트밴은 **해킹당한 계정**에 특히 알맞아요. 스팸을 정리하고 계정을 풀어 주기 때문에, 멤버가 계정을 안전하게 되찾은 뒤에는 영구적으로 내보내지 않아도 돼요.
+:::
+
+### <Icon src="/img/icons/SanctionsUNBAN.svg" alt="icon SanctionsUNBAN" title=":iconSanctionsUNBAN:"/> 사용자 차단 해제하기 {#unban}
+
+`/unban` 명령어를 사용하면 이전에 차단한 사용자의 차단을 해제해서 서버에 다시 들어올 수 있게 해요.
+
+명령어를 사용하세요: ```/unban (user) [--silent] [reason]```
+
+`(user)`를 원하는 사용자의 ID로, `[reason]`을 차단 해제 사유로 바꾸세요.
+
+## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> 사용자 추방하기 {#kick}
+
+`/kick` 명령어를 사용하면 멤버를 차단하지 않고 서버에서 추방할 수 있어요. 유효한 초대 링크가 있으면 사용자는 서버에 다시 들어올 수 있어요.
+
+명령어를 사용하세요: ```/kick (member) [--delete-invites] [--silent] [reason]```
+
+`(member)`를 원하는 사용자의 멘션이나 ID로, `[reason]`을 제재 사유로 바꾸세요.
+
+## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> 사용자 타임아웃(또는 음소거)하기 {#timeout}
+
+`/mute` 명령어를 사용하면 멤버가 서버에서 활동하는 것을 일시적으로 제한할 수 있어요. 이 기간 동안 멤버는 메시지를 보내거나, 반응을 달거나, 음성 채널에 들어가거나, 다른 멤버에게 DM을 보낼 수 없어요.
+
+명령어를 사용하세요: ```/mute (member) (duration) [--force-timeout] [--silent] [reason]```
+
+`(member)`를 원하는 사용자의 멘션이나 ID로, `(duration)`을 음소거 기간(예: `10m`, `1h`, `1d`)으로, `[reason]`을 제재 사유로 바꾸세요.
+
+:::tip
+`[--force-timeout]` 옵션(접두사에서는 별칭 `ft`)을 사용하면 임계값 규칙을 무시하고, 음소거 역할이 설정되어 있어도 Discord 타임아웃을 강제로 사용해요. 이때 기간은 28일을 넘을 수 없어요.
+
+`/settings`의 “**관리**” 탭, “**제재**”, “**음소거**” 줄에서 [음소거 역할](./sanctions.mdx#mute)과 [음소거 임계값](./sanctions.mdx#mute-threshold)을 설정할 수 있어요. 설정한 임계값을 넘으면 봇이 Discord 타임아웃 대신 음소거 역할을 자동으로 적용해서 28일보다 긴 기간도 가능해져요.
+:::
+
+### <Icon src="/img/icons/SanctionsUNTIMEOUT.svg" alt="icon SanctionsUNTIMEOUT" title=":iconSanctionsUNTIMEOUT:" /> 사용자 타임아웃 해제하기 {#untimeout}
+
+`/unmute` 명령어를 사용하면 타임아웃 중인 멤버의 제한을 바로 풀어서 서버에서 모든 활동을 다시 할 수 있게 해요.
+
+명령어를 사용하세요: ```/unmute (member) [--silent] [reason]```
+
+`(member)`를 원하는 사용자의 멘션이나 ID로, `[reason]`을 타임아웃 해제 사유로 바꾸세요.
+
+## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> 사용자를 Jail에 보내기 {#jail}
+
+`/jail` 명령어를 사용하면 제한이 걸린 역할을 부여해서 멤버를 격리할 수 있어요. Jail은 차단의 대안이에요. 멤버를 서버에서 완전히 내보내는 대신 매우 제한된 접근 권한만 남겨 둬요.
+
+명령어를 사용하세요: ```/jail (member) [--delete-invites] [--silent] [reason]```
+
+`(member)`를 원하는 사용자의 멘션이나 ID로, `[reason]`을 제재 사유로 바꾸세요.
+
+:::warning
+이 명령어를 사용하려면 먼저 `/settings`에서 [Jail 역할](./sanctions.mdx#jail)을 설정해야 해요. 자동 모듈은 Jail 역할이 설정되어 있지 않으면 타임아웃으로 대체해요. Jail에 보낸 멤버는 음성 채널에서도 연결이 끊겨요.
+:::
+
+### <Icon src="/img/icons/SanctionsJAILTemp.svg" alt="icon SanctionsJAILTemp" title=":iconSanctionsJAILTemp:" /> 사용자를 임시로 Jail에 보내기 {#tempjail}
+
+`/tempjail` 명령어를 사용하면 멤버를 정해진 기간 동안만 Jail에 보낼 수 있어요.
+
+명령어를 사용하세요: ```/tempjail (member) (duration) [--delete-invites] [--silent] [reason]```
+
+`(member)`를 원하는 사용자의 멘션이나 ID로, `(duration)`을 Jail 기간으로, `[reason]`을 제재 사유로 바꾸세요.
+
+### <Icon src="/img/icons/SanctionsUNJAIL.svg" alt="icon SanctionsUNJAIL" title=":iconSanctionsUNJAIL:" /> 사용자 Jail 해제하기 {#unjail}
+
+`/unjail` 명령어를 사용하면 멤버의 Jail 역할을 제거해서 평소의 서버 접근 권한을 되찾게 해요.
+
+명령어를 사용하세요: ```/unjail (member) [--silent] [reason]```
+
+`(member)`를 원하는 사용자의 멘션이나 ID로, `[reason]`을 Jail 해제 사유로 바꾸세요.
+
+격리 중인 멤버(최소 계정 나이, Discord 격리)는 Jail에 있는 것이 아니에요. `/unjail`은 이 경우 거부하고 격리를 해제하는 방법을 안내해요.
+
+## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> 사용자에게 경고하기 {#warn}
+
+`/warn` 명령어를 사용하면 봇이 보내는 DM으로 멤버에게 공식적으로 경고할 수 있어요.
+
+명령어를 사용하세요: ```/warn (member) [--silent] [reason]```
+
+`(member)`를 원하는 사용자의 멘션이나 ID로, `[reason]`을 경고 사유로 바꾸세요.
+
+## 📝 관리 메모 {#note}
+
+`/note` 명령어를 사용하면 [`/modview`](#modview)를 거치지 않고도 멤버의 **내부 관리 메모**를 추가하거나 수정할 수 있어요. 메모는 모더레이터에게만 보여요.
+
+명령어를 사용하세요: ```/note (user)```
+
+`(user)`를 원하는 사용자의 멘션이나 ID로 바꾸세요. 메모를 입력하거나 수정하는 창이 열리고, 최대 300자까지 쓸 수 있어요. 메모를 추가, 수정, 삭제하면 [관리 로그](#logs)에 기록돼요.
+
+## 🏷️ 멤버 별명 바꾸기 {#nick}
+
+`/nick` 명령어를 사용하면 서버에서 멤버의 별명을 바꾸거나 초기화할 수 있어요.
+
+명령어를 사용하세요: ```/nick (user) [pseudo]```
+
+`(user)`를 원하는 사용자의 멘션이나 ID로 바꾸세요. `[pseudo]` 매개변수는 적용할 새 별명이에요(최대 32자). 생략하면 멤버의 별명이 초기화돼요.
+
+:::info
+이 명령어에는 Discord의 **별명 관리하기** 권한이 필요하고, [접두사 명령어](../guides/prefix)로는 별칭 `nickname`, `rename`, `setnick`도 사용할 수 있어요. 변경 사항은 서버 로그에 기록돼요.
+:::
+
+## 🧹 메시지 한꺼번에 삭제하기 {#clear}
+
+`/clear` 명령어를 사용하면 텍스트 채널의 메시지를 원하는 개수만큼 빠르게 삭제할 수 있어요. 사용자를 지정하면 그 사용자의 메시지만 삭제할 수도 있어요.
+
+명령어를 사용하세요: ```/clear (amount) [user]```
+
+`(amount)`를 삭제하려는 메시지 수(2~100)로 바꾸세요. 채널에서 특정 사용자의 메시지만 삭제하려면 `[user]`에 멘션이나 ID를 추가하세요. 접두사로 사용할 때는 별칭 `clean`도 쓸 수 있어요.
+
+## 🕒 채널에서 슬로우 모드 켜기 {#slowmode}
+
+`/slowmode` 명령어를 사용하면 채널의 슬로우 모드를 켜거나 바꿔서 사용자가 메시지를 보내는 빈도를 제한할 수 있어요.
+
+명령어를 사용하세요: ```/slowmode (delay) [duration] [channel] [reason] [--silent]```
+
+- `(delay)`를 메시지 사이에 두고 싶은 간격으로 바꾸세요(예: `5s`, `1m`, `10m`, `1h`, 최대 6시간. 끄려면 `0`).
+- `[duration]`을 추가하면 그 기간이 지난 뒤 슬로우 모드가 자동으로 꺼져요(예: `30m`, `2h`).
+- 명령어를 입력한 채널이 아닌 다른 채널에 슬로우 모드를 적용하려면 `[channel]`을 추가하세요.
+- 채널에 아무것도 알리지 않으려면 `--silent`를 추가하세요.
+- 사유를 적으려면 `[reason]`을 추가하세요. 사유는 서버 로그에 기록돼요.
+
+## 🕵️ 삭제된 메시지 복구하기 {#snipe}
+
+`/snipe` 명령어는 채널에서 **삭제된 메시지**를 최신순으로 페이지별로 보여 줘요. [메모리에 있는 메시지](./logs.md#cache)까지만 거슬러 올라가요. 무료 버전에서는 **30분**, [프리미엄](/ko/premium)에서는 **24시간**이에요. `/modview`의 스나이프 부분도 같은 범위를 따라요.
+
+명령어를 사용하세요: ```/snipe [user] [--channel=#channel]```
+
+- 인수 없이 사용하면 현재 채널의 삭제된 메시지를 보여 줘요.
+- `[user]`를 지정하면 그 사용자가 삭제한 메시지만 보여 줘요.
+- `[--channel]`을 지정하면 명령어를 입력한 채널이 아닌 다른 채널에서 찾아요.
+
+응답에서 메시지의 **작성자를 제재**할 수 있어요. 응답은 나만 볼 수 있어요.
+
+:::warning
+`/snipe`는 RaidProtect가 30분 동안([프리미엄](/ko/premium)에서는 24시간) 메모리에 보관한 메시지만 볼 수 있어요. “**메시지 캐시**”가 켜져 있거나(`/settings`, “**유틸리티**” 탭, 기본적으로 꺼져 있어요), [스팸 방지](./anti-spam.mdx) 또는 [신고](./reports.md)가 켜져 있어야 메시지가 보관돼요. 후자의 경우 자동으로 켜져요. 그때 `/snipe`를 사용하면 설정이 기록되고, 나중에 스팸 방지와 신고를 꺼도 계속 켜져 있어요. 그렇지 않으면 명령어가 메시지 캐시가 꺼져 있다고 알려 주고 관리자(또는 연동 권한이 적용된 경우 `/settings`를 사용할 수 있는 멤버)에게 켜도록 제안해요.
+:::
+
+메시지 캐시를 켜려면 이렇게 하세요.
+
+1. [`/settings` 명령어](../setup.md#settings)를 실행하세요.
+2. “**유틸리티**” 탭을 여세요.
+3. “**메시지 캐시**” 옆의 “**활성화**”를 클릭하세요.
+
+:::info
+이 메시지들은 30분 동안([프리미엄](/ko/premium)에서는 24시간) 메모리에만 남고 데이터베이스에는 절대 기록되지 않아요. `/privacy` 명령어로 RaidProtect가 서버에 대해 보관하는 정보를 볼 수 있어요.
+:::
+
+## 🟢 근무 중 역할 {#onduty}
+
+**근무 중 역할**을 사용하면 모더레이터가 자신이 활동 가능한 상태임을 알릴 수 있어요. `/onduty` 명령어로 각자 근무 중이거나 근무 외 상태로 전환할 수 있고, 설정한 역할이 부여되거나 제거돼요.
+
+명령어를 사용하세요: ```/onduty```
+
+응답은 나만 볼 수 있어요. [운영진 패널(`/display staff`)](./display.mdx#staff)의 “**근무 중**” 버튼으로도 같은 효과를 낼 수 있어요.
+
+### 근무 중 역할 설정하기 {#onduty-config}
+
+1. [`/settings` 명령어](../setup.md#settings)를 실행하세요.
+2. “**유틸리티**” 탭을 여세요.
+3. “**근무 중 역할**” 옆의 “**설정**”을 클릭하세요.
+4. 선택 메뉴에서 기존 역할을 고르거나 “**자동으로 만들기**”를 클릭하세요(권한이 전혀 없는 `근무 중` 역할이 만들어져요).
+
+<Settings start="onduty" />
+
+:::warning
+근무 중 역할은 모더레이터가 직접 가져가는 역할이므로 민감한 권한이 없어야 해요. 관리자, 서버 관리하기, 역할 관리하기, 채널 관리하기, 웹후크 관리하기, 메시지 관리하기, 스레드 관리하기, 이모티콘 관리하기, 이벤트 관리하기, 멤버 추방하기, 멤버 차단하기 권한이 있는 역할은 거부해요. RaidProtect에도 **역할 관리하기** 권한이 있어야 하고, 근무 중 역할보다 위에 있는 역할이 필요해요. 오류 아래의 “**이 권한 제거**” 버튼을 누르면 역할에서 이 권한들을 대신 제거해 줘요. 이를 위해서는 **역할 관리하기** 권한과 이 역할보다 높은 역할이 필요하고, 자신이 가지고 있지 않은 권한은 제거할 수 없어요. RaidProtect도 이 역할을 수정할 수 있어야 해요.
+:::
+
+## 📋 관리 로그 {#logs}
+
+기본적으로 관리 로그는 RaidProtect의 일반 로그 채널로 전송돼요. 전용 로그 채널을 설정하면 관리 조치를 다른 로그와 분리할 수 있어요.
+
+1. [`/settings` 명령어](../setup.md#settings)를 실행하세요.
+2. “**유틸리티**” 탭을 여세요.
+3. “**RaidProtect 로그**” 옆의 “**설정**”을 클릭하세요.
+4. “**관리**” 선택 메뉴에서 관리 로그를 보낼 채널을 고르거나 “**자동으로 만들기**” 버튼을 사용하세요.
+
+<Settings start="logs" />
+
+“**RaidProtect 로그**” 화면에는 “**일반**”, “**관리**”, “**캡차**” 세 채널이 모여 있어요. “**관리**”나 “**캡차**” 채널을 비워 두면 해당 로그는 일반 채널로 가요. “**수동 관리 로그**” 토글로 봇을 거치지 않고 이루어진 조치도 RaidProtect가 기록할지 정해요. 채널, 역할, 멤버, 메시지, 음성은 각각 “**관리**” 탭에서 설정하는 자체 [서버 로그](./logs.md)가 있어요.
+
+`/settings`에서 바꾼 설정은 모두 “**일반**” 로그 채널에도 기록돼요. “@모더레이터님이 **모듈 › 옵션**을 변경했어요: 이전 → 이후.” 캡차, 스팸 방지, 레이드 방어, ScamLens와 이미지 목록, 다른 서버, HoneyPot, 예방 슬로우 모드, 최소 계정 나이, 제재, 부계정, 투명성 요약, 시간대, 메시지 캐시 등이 여기에 포함돼요. RaidProtect가 자동으로 끈 설정에는 “자동으로”라고 표시돼요. 값이 바뀌지 않으면 아무것도 기록하지 않아요.
+
+## 자주 묻는 질문 {#faq}
+
+### /snipe가 메시지를 하나도 찾지 못하는 이유가 뭔가요?
+
+`/settings`의 “**유틸리티**” 탭에서 메시지 캐시가 켜져 있거나 스팸 방지 또는 신고가 켜져 있어야 RaidProtect가 메시지를 메모리에 보관해요. 최근 30분 동안의 메시지만 사용할 수 있고, [프리미엄](/ko/premium)에서는 24시간이에요.
+
+### /onduty를 사용하려면 어떤 권한이 필요한가요?
+
+기본적으로 **메시지 관리하기** 권한이 필요해요. Discord 연동에서 조정할 수 있어요. 먼저 관리자가 `/settings`의 “**유틸리티**” 탭에서 근무 중 역할을 설정해야 해요.
+
+### 내 서버에 없는 사용자도 차단할 수 있나요?
+
+네, `/ban`과 [Discord ID](../guides/id)로 가능해요.

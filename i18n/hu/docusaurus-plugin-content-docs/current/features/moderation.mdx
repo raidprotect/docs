@@ -41,6 +41,8 @@ Cseréld ki a `(user)` részt a kívánt megemlítésre vagy azonosítóra.
 
 A `[public]` opcióval, vagy a lap alatti „**Nyilvánossá tétel**” gombbal [közzéteszed a lapot a csatornában](./sanctions.mdx#public), hogy az egész csapat megnézhesse. Teljes egészében kerül közzétételre: a belső jegyzettel, a kapcsolt fiókokkal és az utolsó törölt üzenettel együtt. A gomb először egy megerősítő ablakot nyit meg, majd törli a privát másolatodat.
 
+A közzétett lapon a „**Összes szankció megtekintése**” és a „**Jegyzet**” gomb azoknak a tagoknak is megnyílik, akik használhatják a `/sanctions` vagy a `/note` parancsot.
+
 :::tip
 A parancs a helyi menün keresztül is elérhető: jobb kattintás egy profilra → **Alkalmazások** → **Modview megnyitása**.
 :::
@@ -55,7 +57,7 @@ Ekkor megnyílik egy ablak, amelyben megadhatod:
 - **Indok**: a szankció oka.
 - **Beállítások**: a „**A szankció legyen csendes**” nem küld privát üzenetet a szankcionált személynek. A „**Meghívóinak törlése**” törli a tag által létrehozott meghívókat kitiltás, softban, kirúgás vagy jailbe helyezés esetén; üres jelölőnégyzetnél a [szerver beállítása](./sanctions.mdx#delete-invites) dönt.
 
-A felkínált típusok a parancsonkénti (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`) jogosultságaidtól függnek, a Discord Integrációk beállításait is beleértve. A jailbe helyezés csak akkor jelenik meg, ha be van állítva [Jail szerepkör](./sanctions.mdx#jail).
+A felkínált típusok a parancsonkénti (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`) jogosultságaidtól függnek, a Discord Integrációk beállításait is beleértve. A jailbe helyezés csak akkor jelenik meg, ha be van állítva [Jail szerepkör](./sanctions.mdx#jail). Botnál csak a kitiltás, a softban, a kirúgás és az időkorlát kínálható fel.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Felhasználó kitiltása {#ban}
 

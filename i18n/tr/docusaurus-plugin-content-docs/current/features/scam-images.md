@@ -16,12 +16,13 @@ ScamLens, **RaidProtect sunucunuza geldiği anda varsayılan olarak etkinleşir*
 
 ## ❓ Nasıl çalışır? {#working}
 
-ScamLens, gönderilen her görseli bilinen dolandırıcılıklarla karşılaştırır; bir mesaj düzenlenerek eklenen görseller de buna dahildir: bunlar yeni bir mesajınkiler gibi analiz edilir. Mesajların metninden hiçbir şey okunmaz.
+ScamLens, gönderilen her görseli bilinen dolandırıcılıklarla karşılaştırır; bir mesaj düzenlenerek eklenen görseller de buna dahildir: bunlar yeni bir mesajınkiler gibi analiz edilir. Mesajların metni bir dolandırıcılığı tanımak için kullanılmaz. Yalnızca düzenlenmiş bir dolandırıcılık mesajının kopyalarını bulmak için kullanılır: aynı yazarın başka kanallarda gönderdiği aynı metin, onunla birlikte silinir.
 
 Bulunan eşleşmeye göre:
 
 - **Kesin eşleşme**: mesaj hemen **silinir** ve yazarına **yaptırım uygulanır**. Yaptırım logu etkilenen kanalı belirtir.
-- **Belirsiz eşleşme**: mesaj **önlem olarak** silinir, yaptırım uygulanmaz. Görselin sonradan dolandırıcılık olduğu doğrulanırsa yaptırım daha sonra gelebilir.
+- **Belirsiz eşleşme**: mesaj **önlem olarak** silinir, yaptırım uygulanmaz. Bir üyenin bu şekilde silinen mesajları tek bir **olay** oluşturur ve tek bir moderasyon logunda anlatılır: log, ilk mesajdan bir dakika sonra gönderilir (üyeye bu arada yaptırım uygulandıysa daha erken), ardından her yeni mesajda tamamlanır (etkilenen kanallar, spoiler olarak gizlenmiş görseller). “**Yaptırım uygula**” ve “**Yok say**” düğmeleri ekibinizin karar vermesini sağlar; bunun için `Üyeleri Geçici Olarak Sustur` izni gerekir. ScamLens dolandırıcılığı son mesajdan sonraki 15 dakika içinde doğrularsa yaptırım kendiliğinden uygulanır ve loga not edilir.
+- **Daha sonra doğrulanan dolandırıcılık**: RaidProtect mesajı siler ama kendiliğinden yaptırım uygulamaz. Moderasyon loglarınızdaki bir kart, öngörülen yaptırımı “**Yaptırım uygula**” ve “**Yok say**” düğmeleriyle gösterir. Karar vermek için `Üyeleri Geçici Olarak Sustur` izni gerekir. Gönderimden 24 saat sonra hiçbir kart gönderilmez.
 
 Yaptırım gerekçesi “Dolandırıcılık (Kripto Görselleri) tespit edildi” olur. [Premium](/tr/premium) bir sunucuda yaptırım uygulanan üye ayrıca özel mesaj alır.
 

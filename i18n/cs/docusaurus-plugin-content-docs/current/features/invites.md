@@ -76,6 +76,10 @@ Server už zvolený limit překračuje? Panel to uvádí: při příštím vytvo
 Bez oprávnění **Spravovat server** RaidProtect nemůže smazat žádnou pozvánku a panel na to upozorní.
 :::
 
+## 🛡️ Anti-spam pozvánek {#antispam}
+
+Člen, který vytvoří příliš mnoho pozvánek za krátkou dobu, je sankcionován a pozvánky z dávky se smažou. Nastavení se otevře z `/invites` nebo z anti-spamu v `/settings`: viz [Anti-spam pozvánek](./anti-spam.mdx#invites).
+
 ## 🧹 Prune pozvánek <span className="badge-experiment">Experiment</span> {#prune}
 
 Prune se testuje na několika serverech. Tlačítko „**Prune**“ pod panelem smaže najednou pozvánky, které splňují **všechny** zvolené podmínky:

@@ -41,6 +41,8 @@ Ganti `(user)` dengan sebutan atau ID yang diinginkan.
 
 Dengan opsi `[public]`, atau tombol “**Jadikan publik**” di bawah kartu, kamu [memposting kartu di kanal](./sanctions.mdx#public) agar seluruh tim bisa melihatnya. Kartu diposting secara lengkap: termasuk catatan internal, akun terkait, dan pesan terakhir yang dihapus. Tombol ini lebih dulu membuka jendela konfirmasi, lalu menghapus salinan privat kamu.
 
+Pada kartu yang diposting, tombol “**Lihat semua sanksi**” dan “**Catatan**” juga terbuka bagi anggota yang bisa menjalankan `/sanctions` atau `/note`.
+
 :::tip
 Perintah ini juga bisa diakses lewat menu konteks: klik kanan pada profil → **Aplikasi** → **Open Modview**.
 :::
@@ -55,7 +57,7 @@ Sebuah jendela terbuka dan memungkinkan kamu mengisi:
 - **Alasan**: alasan sanksi.
 - **Opsi**: “**Jadikan sanksi senyap**” tidak mengirim pesan pribadi kepada orang yang dikenai sanksi. “**Hapus undangannya**” menghapus undangan yang dibuat anggota, untuk ban, softban, kick, atau jail; jika kotaknya kosong, [pengaturan server](./sanctions.mdx#delete-invites) yang menentukan.
 
-Jenis yang ditawarkan bergantung pada izin kamu untuk tiap perintah (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), termasuk pengaturan Integrasi Discord. Jail hanya muncul jika [peran Jail](./sanctions.mdx#jail) sudah dikonfigurasi.
+Jenis yang ditawarkan bergantung pada izin kamu untuk tiap perintah (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), termasuk pengaturan Integrasi Discord. Jail hanya muncul jika [peran Jail](./sanctions.mdx#jail) sudah dikonfigurasi. Pada bot, hanya ban, softban, kick, dan timeout yang ditawarkan.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Ban pengguna {#ban}
 

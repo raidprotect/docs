@@ -23,7 +23,7 @@ Captcha remiasi role **@Nepatikrintas** ir kanalu **#patikra**. Kai naudotojas p
 - **Laukimas:** suteikiame jam rolę **@Nepatikrintas**, kuri riboja jo prieigą iki vieno kanalo **#patikra**. Jis ten paminimas, o paminėjimas po to ištrinamas: taip narys randa kanalą.
 - **Išbandymas:** kanale jis spusteli mygtuką „**Patikrinti**“ žinutėje „**Patikros sistema**“ ir išsprendžia dėlionę [RaidProtect Activity](#activity), neišeidamas iš Discord. Jei pasirinkote [klaviatūrą Discord](#keypad), vietoj to jis įveda kodą, rodomą paveikslėlyje.
 - **Sėkmė:** rolė **@Nepatikrintas** pašalinama ir narys patenka į serverį. Tuo metu išsiunčiamos jo [automatinės rolės](./onboarding.md#autorole) ir [sveikinimo žinutė](./onboarding.md#welcome-message).
-- **Nesėkmė:** kai narys išnaudoja bandymus, jis pašalinamas, patalpinamas į jail arba užblokuojamas kelioms minutėms, kol galės bandyti iš naujo, atsižvelgiant į Jūsų nustatymą. Po pašalinimo jis gali sugrįžti ir bandyti captcha dar kartą.
+- **Nesėkmė:** kai narys išnaudoja bandymus, jis pašalinamas, patalpinamas į jail arba užblokuojamas kelioms minutėms, kol galės bandyti iš naujo, atsižvelgiant į Jūsų nustatymą. Kiekvienas išnaudotų bandymų ratas užfiksuojamas prie nario, net jei jis palieka serverį (taip pat po nepavykusio bandymo): [antra nesėkmė per mažiau nei 24 val.](#lock) užrakina captcha 24 valandoms.
 - **Žurnalai:** kiekvienas atvykimas įrašomas žurnalų kanale kartu su paskyros sukūrimo data, taip pat sėkmės, nesėkmės ir pasibaigę terminai. Sėkmės žurnale nurodomas išlaikytas išbandymas („**Activity dėlionė**“, „**Klaviatūra Discord**“ arba „**Įvestas kodas**“) ir sugaištas laikas.
 - **Diagnostika:** RaidProtect pats aptinka leidimų problemas, kanalo matomumo Discord [Onboarding](../guides/onboarding.md) procese problemas ir rolės **@Nepatikrintas** nutekėjimus bei pasiūlo juos ištaisyti.
 
@@ -159,7 +159,7 @@ Su **Automatinis** captcha per reidą taikoma tik tada, kai [Auto RaidMode](./ra
 
 ### Kanalas ir rolė {#channel}
 
-- **Patikros kanalas:** mygtukas „**Keisti**“ pakeičia kanalą, kuriame paskelbiama žinutė „**Patikros sistema**“. Kai su kanalu kyla problema, ten rodoma perspėjimo piktograma, žr. [ekrano perspėjimus](#alerts).
+- **Patikros kanalas:** mygtukas „**Keisti**“ pakeičia kanalą, kuriame paskelbiama žinutė „**Patikros sistema**“. Kai su kanalu kyla problema, ten rodoma perspėjimo piktograma, žr. [ekrano perspėjimus](#alerts). Tame pačiame ekrane pasirenkamas ir [captcha žurnalų](#logs) kanalas.
 - **Patikroje esančių narių rolė:** rolė **@Nepatikrintas**, sukuriama įjungiant. Ekrane jos pakeisti negalima, bet galite ją pervadinti serverio nustatymuose.
 
 ### Sudėtingumas {#difficulty}
@@ -179,6 +179,10 @@ Eilutėje „**Sudėtingumas**“ šie nustatymai apibendrinti. Spustelėkite š
 Pasirinkimas „**Bandymai baigėsi: jail**“ patalpina narį į [jail](./sanctions.mdx#jail), o ne pašalina. Tam reikia sukonfigūruotos Jail rolės skirtuke „**Moderavimas**“ > „**Sankcijos**“. Pasirinkimas „**Bandymai baigėsi: blokuoti 10 min.**“ palieka narį serveryje: jis 10 minučių laukia, tada pradeda iš naujo su naujais bandymais.
 :::
 
+:::note
+Kad ir kokį veiksmą pasirinktumėte, antras išnaudotų bandymų ratas per mažiau nei 24 val. užrakina captcha 24 valandoms: žr. [24 val. užraktą](#lock).
+:::
+
 :::tip Nustatymo pavyzdys
 Visiems atviram bendruomenės serveriui palikite paleidimą **Visada**, 3 bandymus ir 30 sekundžių su „**Bandymai baigėsi: blokuoti 10 min.**“: tikras narys, kuris suklydo, greitai bando dar kartą, o scenarijus veltui praranda laiką. Uždaresniam serveriui, į kurį daugiausia patenkama su kvietimu, rinkitės paleidimą **Automatinis**: captcha taikoma tik per reidą arba aukšto DISCON lygio perspėjimą, pagal [Auto RaidMode](./raid-mode.md#action).
 :::
@@ -187,7 +191,7 @@ Visiems atviram bendruomenės serveriui palikite paleidimą **Visada**, 3 bandy
 
 Narys, neišsprendęs captcha, dažnai tai pamiršta. Su [Premium](/lt/premium) RaidProtect jam primena: pasirinktomis dienomis jis paminėja rolę **@Nepatikrintas** captcha kanale, o po sekundės ar dviejų ištrina savo žinutę. Kiekvienas narys, kuris jos neišsprendė, gauna pranešimą, kuris grąžina jį į captcha, o kanale nelieka jokio pėdsako.
 
-Spustelėkite „**Priminimas**“ šalia „**Sudėtingumas**“, kad nustatytumėte jį lange:
+Spustelėkite „**Priminimas**“ šalia eilutės „**Nepatikrintų priminimas**“, kad nustatytumėte jį lange:
 
 | Nustatymas | Reikšmės |
 |---|---|
@@ -196,6 +200,14 @@ Spustelėkite „**Priminimas**“ šalia „**Sudėtingumas**“, kad nustatytu
 | „**Išskyrus šias dienas**“ | savaitės dienos, kai priminimas neišsiunčiamas, pavyzdžiui, savaitgalis |
 
 Siuntimo laikas kasdien keičiasi intervalo ribose, atsižvelgiant į [serverio laiko juostą](./transparency.md#recap-schedule). Nieko nesiunčiama, jei nė vienas narys neturi rolės **@Nepatikrintas**. Jei RaidProtect negali rašyti captcha kanale, eilutėje „**Nepatikrintų priminimas**“ rodomas perspėjimas ir įvardijami trūkstami leidimai.
+
+### 24 val. užraktas po antros nesėkmės {#lock}
+
+Kiekvienas išnaudotų bandymų ratas užfiksuojamas prie nario, net jei jis vėliau palieka serverį; skaičiuojamas ir narys, kuris išeina po nepavykusio bandymo. **Antra nesėkmė per mažiau nei 24 val.** užrakina captcha 24 valandoms: narys nebegali bandyti iš naujo, net jei palieka serverį ir sugrįžta.
+
+- Su veiksmu „**Blokuoti**“ blokavimas pratęsiamas iki užrakto pabaigos, o nesėkmės žurnalas tai nurodo.
+- Sėkmingai išspręsta captcha panaikina užraktą.
+- Nieko nereikia nustatyti: užraktas taikomas kiekviename serveryje, kuris naudoja captcha, ir tik tame serveryje.
 
 ### Laikas iki pašalinimo {#timeout}
 
@@ -222,7 +234,9 @@ Narys, kuris atsisako, patiria Jūsų nesėkmės veiksmą, kaip ir pasibaigus ba
 
 ### Žurnalai {#logs}
 
-Jei Jūsų serveris populiarus, su captcha susiję žurnalai gali užkimšti pagrindinį žurnalų kanalą. Eilutės „**Žurnalai**“ mygtukas „**Keisti**“ nukreipia juos į kitą kanalą. Šį nustatymą rasite ir skirtuke „**Įrankiai**“ > „**RaidProtect žurnalai**“, eilutėje „**Captcha**“.
+Jei Jūsų serveris populiarus, su captcha susiję žurnalai gali užkimšti pagrindinį žurnalų kanalą. Norėdami nukreipti juos į kitą kanalą, spustelėkite „**Keisti**“ šalia patikros kanalo, tada po šiuo kanalu laukelyje „**Captcha žurnalai**“ pasirinkite kanalą. Nepasirinkus kanalo, jie patenka į serverio žurnalų kanalą. Šį nustatymą rasite ir skirtuke „**Įrankiai**“ > „**RaidProtect žurnalai**“, eilutėje „**Captcha**“.
+
+Captcha kanalas negali gauti žurnalų, nes nepatikrinti nariai turi į jį prieigą: RaidProtect atsisako jį pasirinkti kaip žurnalų kanalą ir atsisako kanalo, kuris gauna žurnalus, kaip captcha kanalo.
 
 ### Captcha ekrano perspėjimai {#alerts}
 
@@ -292,11 +306,11 @@ Narys pagal numatymą turi 3 bandymus (nuo 1 iki 10) ir 30 sekundžių dėlio
 
 ### Kas nutinka, jei narys captcha neišlaiko?
 
-Kai jis išnaudoja bandymus, jis pašalinamas iš serverio arba, jei taip pasirinkote, patalpinamas į jail ar užblokuojamas 10 minučių, kol galės bandyti iš naujo. Po pašalinimo jis gali sugrįžti ir bandyti captcha dar kartą.
+Kai jis išnaudoja bandymus, jis pašalinamas iš serverio arba, jei taip pasirinkote, patalpinamas į jail ar užblokuojamas 10 minučių, kol galės bandyti iš naujo. Kiekvienas išnaudotas ratas užfiksuojamas prie nario, net jei jis palieka serverį, tiek po nepavykusio bandymo, tiek išnaudojus bandymus: jei jis nepavyksta antrą kartą per mažiau nei 24 val., captcha užrakinama 24 valandoms ir jis nebegali bandyti iš naujo, net jei palieka serverį ir sugrįžta. Sėkmingai išspręsta captcha panaikina užraktą. Žr. [24 val. užraktą](#lock).
 
 ### Ar nepatikrinti nariai pašalinami automatiškai?
 
-Ne naujai nustatytoje captcha: laikas iki pašalinimo pagal numatymą išjungtas. Nepatikrinti nariai lieka serveryje be prieigos prie kanalų. Nustatykite laiką iki pašalinimo arba uždarykite serverio PM, kad jie negalėtų rašyti Jūsų nariams privačiai.
+Ne naujai nustatytoje captcha: laikas iki pašalinimo pagal numatymą išjungtas. Nepatikrinti nariai lieka serveryje be prieigos prie kanalų. Nustatykite laiką iki pašalinimo arba uždarykite serverio PM, kad jie negalėtų rašyti Jūsų nariams privačiai. Su Premium [nepatikrintų priminimas](#reminder) primena jiems pasitikrinti.
 
 ### O jei narys negali atidaryti Activity?
 

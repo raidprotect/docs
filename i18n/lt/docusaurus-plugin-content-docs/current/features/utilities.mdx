@@ -295,7 +295,7 @@ Jei tikslas yra serverio narys, papildoma informacija apima:
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | AutoMod paskyrė karantiną dėl naudotojo vardo.                    |
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | AutoMod paskyrė karantiną dėl žymos arba slapyvardžio.            |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Naudotojas gali apeiti serverio patikrą.                          |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Paskyra pažymėta kaip šlamšto siuntėjo arba aptiktas neįprastas aktyvumas. |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Paskyra pažymėta kaip šlamšto siuntėjo arba aptiktas neįprastas aktyvumas. Žr. [Discord pažymėtos paskyros](./spammer-flag.md). |
 
 ## 🎨 Rolės informacija {#roleinfo}
 
@@ -303,7 +303,7 @@ Komanda `/roleinfo` rodo serverio rolės kortelę, įskaitant pavojingus leidimu
 
 Naudokite komandą: ```/roleinfo [role]```
 
-Atsakymas yra laikinas: jį matote tik Jūs. Komandą gali naudoti visi, bet dalis kortelės skirta tik moderatoriams (savininkui arba nariui, turinčiam leidimą **Administratorius**, valdymo leidimą ar moderavimo leidimą).
+Atsakymas yra laikinas: jį matote tik Jūs. Komandą gali naudoti visi, ne daugiau kaip 5 kortelės per minutę vienam nariui, bet dalis kortelės skirta tik moderatoriams (savininkui arba nariui, turinčiam leidimą **Administratorius**, valdymo leidimą ar moderavimo leidimą).
 
 **Visiems:**
 
@@ -323,7 +323,7 @@ Atsakymas yra laikinas: jį matote tik Jūs. Komandą gali naudoti visi, bet dal
 - **Naudoja RaidProtect**: nustatymai, kuriuose naudojama rolė (captcha, automatinės rolės, botų rolės, jail, mute, Žymos rolė, budėjimo rolė, pranešimų patikima rolė, ignoruojamos rolės…), su nuoroda į kiekvieną, ne daugiau kaip 10 eilučių.
 
 :::info
-Komandą `roleinfo` galima [naudoti su prefiksu](../guides/prefix.md) (alternatyvus pavadinimas `ri`), tik serveryje. Su rolėmis susiję [žurnalai](./logs.md#families) turi mygtuką „**Rolė**“, kuris atidaro šią kortelę.
+Komandą `roleinfo` galima [naudoti su prefiksu](../guides/prefix.md) (alternatyvus pavadinimas `ri`), tik serveryje. Su rolėmis susiję [žurnalai](./logs.md#families) turi mygtuką „**Rolė**“, kuris atidaro šią kortelę, ne daugiau kaip 10 kartų per minutę vienam nariui.
 :::
 
 ## 📺 Kanalo informacija {#channel-info}
@@ -343,7 +343,7 @@ Kortelėje rodoma:
 - **Naudoja RaidProtect**: nustatymai, kuriuose naudojamas kanalas (captcha, žurnalai, sveikinimas, pranešimai, HoneyPot, DISCON…), ir vykstantis [`/lock`](./channel-lock.md#lock) ar [`/slowmode`](./moderation.mdx#slowmode).
 
 :::info
-Kanalas, kurio nematote, kito serverio kanalas ir ištrintas kanalas gauna tokį patį atsakymą: RaidProtect neatskleidžia, kad privatus kanalas egzistuoja. Privačios gijos skirtos tik moderatoriams. Su kanalu ar gija susiję [žurnalai](./logs.md#families) turi mygtuką „**Kanalas**“, kuris atidaro šią kortelę.
+Kanalas, kurio nematote, kito serverio kanalas ir ištrintas kanalas gauna tokį patį atsakymą: RaidProtect neatskleidžia, kad privatus kanalas egzistuoja. Privačios gijos skirtos tik moderatoriams. Su kanalu ar gija susiję [žurnalai](./logs.md#families) turi mygtuką „**Kanalas**“, kuris atidaro šią kortelę, ne daugiau kaip 10 kartų per minutę vienam nariui.
 :::
 
 ## 😀 Serverio emoji {#emojis}
@@ -363,7 +363,7 @@ Vietoj `(emoji)` įrašykite serverio emoji (siūlomas rašant), jo pavadinimą,
 - Perspėjimas, kai emoji **nepasiekiamas**, nes serveris neteko boost lygio, suteikusio jo vietą.
 - Mygtukai „**Atidaryti vaizdą**“ ir „**Valdyti prieigą**“, kuris atidaro `/emojis roles`.
 
-Iš kito serverio įklijuotas emoji gauna sutrumpintą kortelę, o numatytasis Discord emoji gauna savo kortelę.
+Iš kito serverio įklijuotas emoji gauna sutrumpintą kortelę, o numatytasis Discord emoji gauna savo kortelę. Komanda ribojama 5 naudojimais per minutę vienam nariui; žurnalų mygtukas „**Emoji**“ ribojamas 10 atidarymų per minutę.
 
 ### Emoji rolės {#emojis-roles}
 
@@ -375,7 +375,7 @@ Discord leidžia rezervuoti pasirinktinį emoji tam tikroms rolėms, tačiau be 
 2. Pasirinkite roles.
 3. Spustelėkite „**Išsaugoti**“, aktyvu, kai tik pasikeičia pasirinkimas.
 
-Su „**Visi, išskyrus šias roles**“ RaidProtect suteikia prieigą visoms kitoms serverio rolėms: narys, turintis ir kitą rolę, prieigą išlaiko, o narys be jokios rolės ją praranda. Nepasirinkus rolių, emoji gali naudoti visi.
+Su „**Visi, išskyrus šias roles**“ RaidProtect suteikia prieigą visoms kitoms serverio rolėms: narys, turintis ir kitą rolę, prieigą išlaiko, o narys be jokios rolės ją praranda. Nepasirinkus rolių, emoji gali naudoti visi. Komanda ribojama 5 naudojimais per minutę vienam nariui, o išsaugojimai 3 per minutę.
 
 :::info
 Jums reikia leidimo **Tvarkyti išraiškas**, ir RaidProtect taip pat. Integracijos valdomų emoji (pavyzdžiui, Twitch) rezervuoti negalima: Discord to neleidžia. Su emoji susiję [žurnalai](./logs.md#families) turi mygtuką „**Emoji**“, kuris atidaro jo kortelę.

@@ -76,6 +76,10 @@ Máy chủ đã vượt giới hạn bạn chọn? Bảng sẽ cho biết: ở l
 Nếu thiếu quyền **Quản lý máy chủ**, RaidProtect không thể xóa lời mời nào, và bảng sẽ báo điều đó.
 :::
 
+## 🛡️ Chống spam lời mời {#antispam}
+
+Một thành viên tạo quá nhiều lời mời trong thời gian ngắn sẽ bị phạt, và các lời mời trong loạt đó bị xóa. Thiết lập này mở được từ `/invites` hoặc từ chống spam trong `/settings`: xem [Chống spam lời mời](./anti-spam.mdx#invites).
+
 ## 🧹 Prune lời mời <span className="badge-experiment">Thử nghiệm</span> {#prune}
 
 Prune đang được thử nghiệm trên một số máy chủ. Nút “**Prune**”, bên dưới bảng, xóa cùng lúc các lời mời thỏa **tất cả** điều kiện đã chọn:

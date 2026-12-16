@@ -70,9 +70,9 @@ Cấp bậc thưởng cho các thành viên giữ tag của máy chủ: sau mộ
 Để thiết lập, dùng `/tagrole` (hoặc mở Vai trò Tag trong `/settings`), rồi mở dòng “**Cấp bậc**”.
 
 - **Vai trò của tag**: cấp đầu tiên, được trao ngay khi thành viên hiển thị tag.
-- **Các cấp bậc tiếp theo**: thêm một vai trò trong bộ chọn, rồi chọn thời gian đeo tag của nó (`0`, `1h`, `7d`, `1mo`…, tối đa 1 năm). Bỏ một vai trò khỏi bộ chọn để xóa cấp bậc đó.
+- **Các cấp bậc tiếp theo**: thêm một vai trò trong bộ chọn, rồi chọn thời gian đeo tag của nó bằng “**Sửa thời gian đeo**”. `0` cấp vai trò ngay khi thành viên hiển thị tag. Nếu không, hãy ghi một khoảng thời gian với các đơn vị `m` (phút), `h` (giờ), `d` (ngày), `w` (tuần), `mo` (tháng) hoặc `y` (năm), tối đa 1 năm (ví dụ: `1h`, `7d`, `1mo`). Bỏ một vai trò khỏi bộ chọn để xóa cấp bậc đó.
 - **Cấp bậc cộng dồn hoặc thay thế**: thành viên giữ mọi cấp bậc đã đạt được, hoặc chỉ cấp cao nhất. Vai trò của tag vẫn được giữ trong cả hai trường hợp.
-- **Thời gian ân hạn**: nếu thành viên đeo lại tag trước khi hết thời hạn này, họ giữ các vai trò và thâm niên. Nếu không, họ mất mọi vai trò cấp bậc và bắt đầu lại từ đầu.
+- **Thời gian ân hạn**: nếu thành viên đeo lại tag trước khi hết thời hạn này, họ giữ các vai trò và thâm niên. Nếu không, họ mất mọi vai trò cấp bậc và bắt đầu lại từ đầu. Các lựa chọn: Không có, 30 giây, 1, 5, 15 hoặc 30 phút, 1 giờ.
 - <span className="badge-premium">Premium</span> **Thông báo cấp bậc**: một tin nhắn trong kênh bạn chọn, nhắc đến thành viên khi họ lên một cấp bậc. Tin nhắn có thể tùy chỉnh bằng các biến như `{user.mention}`, `{role.mention}` hoặc `{duration}`.
 
 | | Miễn phí | Premium |
@@ -81,7 +81,11 @@ Cấp bậc thưởng cho các thành viên giữ tag của máy chủ: sau mộ
 | Thời gian ân hạn | Tối đa 1 phút | Tối đa 1 giờ |
 | Thông báo cấp bậc | ❌ | ✅ |
 
-Các cấp bậc vượt giới hạn miễn phí vẫn được giữ nếu máy chủ mất Premium, nhưng chúng không còn được áp dụng cho đến khi Premium quay lại.
+Các cấp bậc vượt giới hạn miễn phí vẫn được giữ nếu máy chủ mất Premium, nhưng chúng không còn được áp dụng cho đến khi Premium quay lại: màn hình báo cấp bậc liên quan.
+
+Một thành viên đã có vai trò của tag vào lúc bạn bật các bậc sẽ nhận **30 ngày thâm niên cho mượn**: họ được coi như đã đeo tag từ 30 ngày trước.
+
+Màn hình cũng báo cho bạn khi một vai trò cấp bậc không thể được cấp: vai trò đã bị **xóa** trên Discord (hãy xóa cấp bậc đó), vai trò do **một ứng dụng** hoặc boost máy chủ quản lý, vai trò **nằm trên vai trò của RaidProtect**, hoặc thiếu quyền “**Quản lý vai trò**”.
 
 ### Thâm niên của một thành viên {#seniority}
 
@@ -90,7 +94,7 @@ Thâm niên được tính từ lúc RaidProtect thấy thành viên hiển th�
 Nút “**Thâm niên của một thành viên**” đặt thâm niên này bằng tay: chọn thành viên và khoảng thời gian họ đã hiển thị tag (`0` để họ bắt đầu lại từ bây giờ). Họ nhận các cấp bậc mà thâm niên này đạt được và mất các cấp còn lại. Thành viên phải đang hiển thị tag của máy chủ.
 
 :::info
-Nếu RaidProtect không còn quản lý được vai trò của tag (bị gỡ quyền “**Quản lý vai trò**”, vai trò nằm trên vai trò của nó hoặc đã bị xóa), Vai trò Tag sẽ bị tắt và nhật ký của bạn cho biết lý do. Một cấp bậc đã bị xóa vẫn còn trên những thành viên đã có nó: hãy gỡ vai trò từ Discord nếu cần.
+Nếu RaidProtect không còn cấp được vai trò của tag (bị gỡ quyền “**Quản lý vai trò**”, vai trò nằm trên vai trò của nó hoặc vừa nhận một quyền kiểm duyệt), Vai trò Tag sẽ bị tạm ngưng: thiết lập được giữ lại, màn hình và nhật ký của bạn cho biết lý do, và nó tự hoạt động lại khi vấn đề được khắc phục. Nếu vai trò đã bị xóa, hãy chọn một vai trò khác. Một cấp bậc đã bị xóa vẫn còn trên những thành viên đã có nó: hãy gỡ vai trò từ Discord nếu cần.
 :::
 
 ## Câu hỏi thường gặp {#faq}
@@ -102,6 +106,10 @@ Chúng tôi phát hiện tag ở lần cập nhật hồ sơ tiếp theo của t
 ### Vì sao vai trò của tôi bị từ chối?
 
 Vai trò Tag không thể là một vai trò đã được RaidProtect sử dụng, một vai trò do ứng dụng quản lý, một vai trò nằm trên RaidProtect hoặc trên bạn, cũng không thể là vai trò có quyền nhạy cảm. Bên dưới lỗi, nút “**Gỡ các quyền này**” gỡ chúng khỏi vai trò thay bạn: cần quyền **Quản lý vai trò** và một vai trò cao hơn vai trò này, và bạn không thể gỡ một quyền mà chính bạn không có. RaidProtect cũng phải có thể sửa vai trò đó.
+
+### Các bậc của Vai trò Tag hoạt động thế nào?
+
+Vai trò của tag là bậc đầu tiên. Mỗi vai trò tiếp theo được cấp sau một thời gian đeo tag do bạn chọn, tối đa 1 năm. Nếu một thành viên gỡ tag rồi đeo lại trước khi hết thời gian ân hạn, họ giữ vai trò và thâm niên; nếu không họ bắt đầu lại từ đầu. Máy chủ miễn phí có 1 bậc ngoài vai trò của tag và tối đa 1 phút ân hạn, máy chủ Premium có 4 bậc và 1 giờ. Xem [Các bậc](#tiers).
 
 ### Ai có thể cấu hình Vai trò Tag?
 

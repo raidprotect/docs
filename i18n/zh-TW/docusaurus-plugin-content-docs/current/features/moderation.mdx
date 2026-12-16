@@ -41,6 +41,8 @@ import Icon from "@site/src/components/Icon";
 
 使用 `[public]` 選項，或檢視下方的「**公開發布**」按鈕，即可[將檢視發布到頻道中](./sanctions.mdx#public)，讓整個團隊查看。檢視會完整發布，包含內部備註、關聯帳號與最後一則被刪除的訊息。按鈕會先開啟確認視窗，接著刪除您的私人副本。
 
+在發布的檢視上，「**檢視所有處罰**」與「**備註**」按鈕也開放給可以執行 `/sanctions` 或 `/note` 的成員使用。
+
 :::tip
 也可以透過情境選單使用此指令：在個人檔案上按右鍵 → **應用程式** → **開啟 Modview**。
 :::
@@ -55,7 +57,7 @@ import Icon from "@site/src/components/Icon";
 - **原因**：處罰的理由。
 - **選項**：「**靜默執行此處罰**」不傳送私訊給被處罰的人。「**刪除其邀請連結**」會刪除該成員建立的邀請連結，適用於停權、軟停權、踢出或監禁；未勾選時，由[伺服器設定](./sanctions.mdx#delete-invites)決定。
 
-所提供的類型取決於您對每個指令（`/ban`、`/softban`、`/jail`、`/kick`、`/mute`、`/warn`）的權限，包括 Discord 整合設定中的設定。只有在已設定[監禁角色](./sanctions.mdx#jail)時，才會出現監禁選項。
+所提供的類型取決於您對每個指令（`/ban`、`/softban`、`/jail`、`/kick`、`/mute`、`/warn`）的權限，包括 Discord 整合設定中的設定。只有在已設定[監禁角色](./sanctions.mdx#jail)時，才會出現監禁選項。對機器人僅提供停權、軟停權、踢出和禁言（timeout）。
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> 停權使用者 {#ban}
 

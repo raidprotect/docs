@@ -70,9 +70,9 @@ Niveaus belonen leden die de servertag blijven dragen: na een draagtijd die je z
 Om ze in te stellen, gebruik je `/tagrole` (of open je de Tagrol in `/settings`) en open je daarna de regel “**Niveaus**”.
 
 - **Tagrol**: het eerste niveau, gegeven zodra het lid de tag toont.
-- **Volgende niveaus**: voeg een rol toe in de keuzelijst en kies daarna de draagtijd (`0`, `1h`, `7d`, `1mo`..., tot 1 jaar). Haal een rol uit de keuzelijst om zijn niveau te verwijderen.
+- **Volgende niveaus**: voeg een rol toe in de keuzelijst en kies daarna de draagtijd met “**Draagtijden wijzigen**”. `0` geeft de rol zodra het lid de tag toont. Schrijf anders een duur met de eenheden `m` (minuten), `h` (uren), `d` (dagen), `w` (weken), `mo` (maanden) of `y` (jaar), tot 1 jaar (voorbeelden: `1h`, `7d`, `1mo`). Haal een rol uit de keuzelijst om zijn niveau te verwijderen.
 - **Opgetelde of vervangen niveaus**: het lid behoudt elk bereikt niveau, of alleen het hoogste. De tagrol blijft in beide gevallen behouden.
-- **Uitstel**: zet het lid de tag terug voor het einde van dit uitstel, dan behoudt het zijn rollen en zijn anciënniteit. Anders verliest het alle niveaurollen en begint het opnieuw.
+- **Uitstel**: zet het lid de tag terug voor het einde van dit uitstel, dan behoudt het zijn rollen en zijn anciënniteit. Anders verliest het alle niveaurollen en begint het opnieuw. Mogelijke keuzes: geen, 30 seconden, 1, 5, 15 of 30 minuten, 1 uur.
 - <span className="badge-premium">Premium</span> **Niveaumelding**: een bericht in het kanaal van je keuze dat het lid vermeldt wanneer het een niveau bereikt. Het bericht pas je aan met variabelen zoals `{user.mention}`, `{role.mention}` of `{duration}`.
 
 | | Gratis | Premium |
@@ -81,7 +81,11 @@ Om ze in te stellen, gebruik je `/tagrole` (of open je de Tagrol in `/settings`)
 | Uitstel | Tot 1 minuut | Tot 1 uur |
 | Niveaumelding | ❌ | ✅ |
 
-Niveaus boven de gratis limiet blijven bewaard als de server Premium verliest, maar worden niet meer toegepast tot Premium terugkomt.
+Niveaus boven de gratis limiet blijven bewaard als de server Premium verliest, maar worden niet meer toegepast tot Premium terugkomt: het scherm meldt het betrokken niveau.
+
+Een lid dat al de tagrol heeft op het moment dat je de niveaus inschakelt, krijgt **30 dagen geleende anciënniteit**: het wordt beschouwd alsof het de tag al 30 dagen draagt.
+
+Het scherm waarschuwt je ook wanneer een niveaurol niet kan worden gegeven: rol **verwijderd** op Discord (verwijder dit niveau), rol **beheerd door een applicatie** of door de serverboost, rol **boven de rol van RaidProtect**, of de machtiging “**Rollen beheren**” ontbreekt.
 
 ### Anciënniteit van een lid {#seniority}
 
@@ -90,7 +94,7 @@ De anciënniteit telt vanaf het moment waarop RaidProtect het lid met de tag zie
 De knop “**Anciënniteit van een lid**” stelt deze anciënniteit handmatig in: kies het lid en sinds hoelang het de tag toont (`0` laat het opnieuw vanaf nu beginnen). Het krijgt de niveaus die deze anciënniteit haalt en verliest de andere. Het lid moet de servertag tonen.
 
 :::info
-Als RaidProtect de tagrol niet meer kan beheren (machtiging “**Rollen beheren**” ingetrokken, rol boven die van de bot geplaatst of verwijderd), wordt de Tagrol uitgeschakeld en leggen je logs uit waarom. Een verwijderd niveau blijft staan bij de leden die het al hebben: haal de rol zo nodig weg via Discord.
+Als RaidProtect de tagrol niet meer kan geven (machtiging “**Rollen beheren**” ingetrokken, rol boven die van de bot geplaatst of die een moderatiemachtiging heeft gekregen), wordt de Tagrol opgeschort: de instelling blijft bewaard, het scherm en je logs leggen uit waarom, en hij hervat vanzelf zodra het probleem is opgelost. Als de rol is verwijderd, kies je een andere. Een verwijderd niveau blijft staan bij de leden die het al hebben: haal de rol zo nodig weg via Discord.
 :::
 
 ## Veelgestelde vragen {#faq}
@@ -102,6 +106,10 @@ We merken de tag bij de eerstvolgende profielupdate van het lid. Zolang het lid 
 ### Waarom wordt mijn rol geweigerd?
 
 De Tagrol kan geen rol zijn die RaidProtect al gebruikt, geen rol die door een app wordt beheerd, geen rol boven RaidProtect of boven jezelf en geen rol met gevoelige machtigingen. Onder de foutmelding haalt de knop “**Deze rechten verwijderen**” die machtigingen voor je van de rol af: je hebt de machtiging **Rollen beheren** nodig en een rol die hoger staat dan deze rol, en je kunt geen machtiging verwijderen die je zelf niet hebt. RaidProtect moet deze rol ook kunnen wijzigen.
+
+### Hoe werken de niveaus van de Tagrol?
+
+De tagrol is het eerste niveau. Elke volgende rol wordt gegeven na een draagtijd van de tag die je kiest, tot 1 jaar. Als een lid de tag weghaalt en hem terugzet voor het einde van het uitstel, behoudt het zijn rollen en zijn anciënniteit; anders begint het opnieuw. Gratis servers hebben 1 niveau naast de tagrol en maximaal 1 minuut uitstel, Premium-servers 4 niveaus en 1 uur. Zie [Niveaus](#tiers).
 
 ### Wie kan de Tagrol instellen?
 

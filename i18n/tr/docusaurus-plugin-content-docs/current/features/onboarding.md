@@ -140,7 +140,8 @@ Bu, RaidProtect'in **antibot** özelliğidir: sunucunuza katılan botları denet
 3. “**Botlar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
 
 - **Botların rolleri**: her bota geldiği anda [otomatik rollerin](#autorole) **yerine** verilir. Rol seçilmezse botlar otomatik rolleri alır. **Sınırlar:** ücretsiz sürümde 1 rol, [Premium](/tr/premium) ile 15 rol.
-- **İzin verilmeyen botları at**: sahibi daha önce [izin vermediyse](#bypass-bot) eklenen her bot atılır. Varsayılan olarak devre dışıdır, **yalnızca sunucu sahibi** etkinleştirebilir.
+- **İzin verilmeyen botları at**: önceden [izin verilmediyse](#bypass-bot) eklenen her bot atılır. Varsayılan olarak devre dışıdır.
+- **Bot girişi yönetimi**: atmayı kimin açıp kapatabileceği ve `/bypass bot` ile bir bota kimin izin verebileceği: “**Yalnızca sahip**”, “**Kimliği doğrulanmış yöneticiler**” (Yönetici izni ve sunucuda açık bir [Authentication Manager](./authentication-manager.mdx) oturumu) veya “**Yöneticiler**” (Yönetici izni yeterlidir). Sunucu sahibi bunu her zaman yapabilir ve bu ayarı yalnızca o değiştirir. Varsayılan: RaidProtect'in zaten bulunduğu sunucularda yalnızca sahip, yeni sunucularda kimliği doğrulanmış yöneticiler.
 
 RaidProtect, bir entegrasyon tarafından yönetilen rolleri, kendi rolünün veya sizin rolünüzün üstündeki rolleri ve **Yönetici** iznini veren rolleri reddeder. Moderasyon izni olan bir rol bir uyarıyla kabul edilir: onu güvendiğiniz botlara ayırın.
 

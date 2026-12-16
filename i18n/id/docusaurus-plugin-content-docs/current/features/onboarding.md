@@ -140,7 +140,8 @@ Inilah **antibot** RaidProtect: ia mengendalikan bot yang bergabung ke servermu.
 3. Klik "**Atur**" di samping "**Bot**".
 
 - **Peran bot**: diberikan kepada setiap bot begitu ia tiba, **sebagai pengganti** [peran otomatis](#autorole). Tanpa peran yang dipilih, bot menerima peran otomatis. **Batas:** 1 peran di versi gratis, 15 dengan [Premium](/id/premium).
-- **Kick bot yang tidak diizinkan**: setiap bot yang ditambahkan di-kick, kecuali jika pemilik sudah [mengizinkannya](#bypass-bot) sebelumnya. Nonaktif secara default, dan **hanya pemilik server** yang bisa mengaktifkannya.
+- **Kick bot yang tidak diizinkan**: setiap bot yang ditambahkan di-kick, kecuali jika sudah [diizinkan](#bypass-bot) sebelumnya. Nonaktif secara default.
+- **Pengelolaan kedatangan bot**: siapa yang bisa mengaktifkan atau menonaktifkan kick dan mengizinkan bot dengan `/bypass bot`: “**Hanya pemilik**”, “**Administrator terautentikasi**” (izin Administrator dan sesi [Authentication Manager](./authentication-manager.mdx) yang terbuka di server) atau “**Administrator**” (izin Administrator sudah cukup). Pemilik server selalu bisa, dan hanya dia yang mengubah pengaturan ini. Secara default: hanya pemilik di server yang sudah memiliki RaidProtect, administrator terautentikasi di server baru.
 
 RaidProtect menolak peran yang dikelola oleh sebuah integrasi, peran yang berada di atas perannya atau di atas peranmu, dan peran yang memberi izin **Administrator**. Peran dengan izin moderasi diterima, disertai peringatan: sediakan hanya untuk bot tepercaya.
 

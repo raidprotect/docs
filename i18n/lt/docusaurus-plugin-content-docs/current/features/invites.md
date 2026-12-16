@@ -76,6 +76,10 @@ Serveris jau viršija pasirinktą ribą? Skydelis tai nurodo: kitą kartą kuria
 Be leidimo **Tvarkyti serverį** RaidProtect negali ištrinti jokio kvietimo, ir skydelis tai nurodo.
 :::
 
+## 🛡️ Kvietimų anti-spam {#antispam}
+
+Narys, kuris per trumpą laiką sukuria per daug kvietimų, baudžiamas, o antplūdžio kvietimai ištrinami. Nustatymas atidaromas iš `/invites` arba iš anti-spam skiltyje `/settings`: žr. [Kvietimų anti-spam](./anti-spam.mdx#invites).
+
 ## 🧹 Kvietimų prune <span className="badge-experiment">Eksperimentas</span> {#prune}
 
 Prune bandomas keliuose serveriuose. Mygtukas „**Prune**“ po skydeliu vienu metu ištrina kvietimus, atitinkančius **visas** pasirinktas sąlygas:

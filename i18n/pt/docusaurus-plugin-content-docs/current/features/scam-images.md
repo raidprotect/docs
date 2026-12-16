@@ -16,12 +16,13 @@ O ScamLens está **ativado por padrão assim que o RaidProtect chega ao seu serv
 
 ## ❓ Como funciona? {#working}
 
-O ScamLens compara cada imagem publicada com os golpes conhecidos, incluindo as imagens adicionadas a uma mensagem ao editá-la: elas são analisadas como as de uma nova mensagem. Nada é lido do texto das mensagens.
+O ScamLens compara cada imagem publicada com os golpes conhecidos, incluindo as imagens adicionadas a uma mensagem ao editá-la: elas são analisadas como as de uma nova mensagem. O texto das mensagens não serve para reconhecer um golpe. Ele serve apenas para encontrar as cópias de uma mensagem de golpe editada: o mesmo texto postado pelo mesmo autor em outros canais é excluído junto com ela.
 
 Conforme a correspondência encontrada:
 
 - **Correspondência certa**: a mensagem é **excluída** imediatamente e seu autor é **sancionado**. O log da sanção indica o canal atingido.
-- **Correspondência incerta**: a mensagem é excluída **por precaução**, sem sanção. Se a imagem for confirmada como golpe depois, a sanção pode chegar mais tarde.
+- **Correspondência incerta**: a mensagem é excluída **por precaução**, sem sanção. As mensagens assim excluídas de um mesmo membro formam um **incidente**, descrito em um único log de moderação: ele sai um minuto após a primeira mensagem, a menos que o membro tenha sido sancionado nesse meio-tempo, e depois é completado a cada nova mensagem (canais atingidos, imagens ocultas como spoiler). Seus botões “**Punir**” e “**Ignorar**” deixam sua equipe decidir, com a permissão `Excluir temporariamente`. Se o ScamLens confirmar o golpe em até 15 minutos após a última mensagem, a sanção é aplicada sozinha e registrada no log.
+- **Golpe confirmado mais tarde**: o RaidProtect exclui a mensagem, mas não pune sozinho. Um cartão nos seus logs de moderação indica a sanção prevista, com os botões “**Punir**” e “**Ignorar**”. É preciso a permissão `Excluir temporariamente` para decidir. Passadas 24 horas após o envio, nenhum cartão é enviado.
 
 O motivo da sanção é “Golpe (Imagens Crypto) detectado”. Em um servidor [Premium](/pt/premium), o membro sancionado também recebe uma mensagem privada.
 

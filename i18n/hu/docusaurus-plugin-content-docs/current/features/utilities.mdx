@@ -295,7 +295,7 @@ Ha a célpont a szerver tagja, a további adatok között szerepel:
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Az automoderáció karanténba helyezte a felhasználónév miatt. |
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Az automoderáció karanténba helyezte a címke vagy a becenév miatt. |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | A felhasználó megkerülheti a szerver ellenőrzését. |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | A fiók spammerként megjelölve, vagy szokatlan aktivitást észleltünk. |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | A fiók spammerként megjelölve, vagy szokatlan aktivitást észleltünk. Lásd a [Discord által megjelölt fiókokat](./spammer-flag.md). |
 
 ## 🎨 Egy szerepkör adatai {#roleinfo}
 
@@ -303,7 +303,7 @@ A `/roleinfo` parancs megjeleníti egy szerverszerepkör adatlapját, beleértve
 
 Használd a parancsot: ```/roleinfo [role]```
 
-A válasz ideiglenes: csak te látod. Bárki kiadhatja a parancsot, de az adatlap egy része a moderátoroknak van fenntartva (a tulajdonos, vagy az **Adminisztrátor**, egy kezelési vagy egy moderációs jogosultsággal rendelkező tag).
+A válasz ideiglenes: csak te látod. Bárki kiadhatja a parancsot, tagonként percenként 5 adatlapig, de az adatlap egy része a moderátoroknak van fenntartva (a tulajdonos, vagy az **Adminisztrátor**, egy kezelési vagy egy moderációs jogosultsággal rendelkező tag).
 
 **Mindenkinek:**
 
@@ -323,7 +323,7 @@ A válasz ideiglenes: csak te látod. Bárki kiadhatja a parancsot, de az adatla
 - **A RaidProtect használja**: azok a beállítások, amelyek használják a szerepkört (captcha, automatikus szerepkörök, botszerepkörök, jail, némítás, Szervercímke szerepkör, Szolgálatban szerepkör, a jelentések megbízható szerepköre, figyelmen kívül hagyott szerepkörök...), mindegyikhez linkkel, legfeljebb 10 sor.
 
 :::info
-A `roleinfo` parancs [előtaggal is használható](../guides/prefix.md) (álneve: `ri`), csak szerveren. A szerepkörhöz kapcsolódó [naplókon](./logs.md#families) van egy „**Szerepkör**” gomb, amely megnyitja ezt az adatlapot.
+A `roleinfo` parancs [előtaggal is használható](../guides/prefix.md) (álneve: `ri`), csak szerveren. A szerepkörhöz kapcsolódó [naplókon](./logs.md#families) van egy „**Szerepkör**” gomb, amely megnyitja ezt az adatlapot, tagonként percenként 10 megnyitásig.
 :::
 
 ## 📺 Egy csatorna adatai {#channel-info}
@@ -343,7 +343,7 @@ Az adatlap megjeleníti:
 - **A RaidProtect használja**: azok a beállítások, amelyek használják a csatornát (captcha, naplók, üdvözlés, jelentések, HoneyPot, DISCON...), valamint egy folyamatban lévő [`/lock`](./channel-lock.md#lock) vagy [`/slowmode`](./moderation.mdx#slowmode).
 
 :::info
-Egy csatorna, amelyet nem látsz, egy másik szerver csatornája és egy törölt csatorna ugyanazt a választ kapja: a RaidProtect nem árulja el, hogy egy privát csatorna létezik. A privát szálak a moderátoroknak vannak fenntartva. A csatornához vagy szálhoz kapcsolódó [naplókon](./logs.md#families) van egy „**Csatorna**” gomb, amely megnyitja ezt az adatlapot.
+Egy csatorna, amelyet nem látsz, egy másik szerver csatornája és egy törölt csatorna ugyanazt a választ kapja: a RaidProtect nem árulja el, hogy egy privát csatorna létezik. A privát szálak a moderátoroknak vannak fenntartva. A csatornához vagy szálhoz kapcsolódó [naplókon](./logs.md#families) van egy „**Csatorna**” gomb, amely megnyitja ezt az adatlapot, tagonként percenként 10 megnyitásig.
 :::
 
 ## 😀 A szerver emojijai {#emojis}
@@ -363,7 +363,7 @@ Cseréld ki az `(emoji)` részt a szerver egy emojijára (gépelés közben felk
 - Egy riasztás, ha az emoji **nem elérhető**, mert a szerver elvesztette azt a boostszintet, amely a helyét adta.
 - A „**Kép megnyitása**” és a „**Hozzáférések kezelése**” gombok, ez utóbbi az `/emojis roles` parancsot nyitja meg.
 
-Egy másik szerverről beillesztett emoji lerövidített adatlapot kap, a Discord alapértelmezett emojija pedig a saját adatlapját.
+Egy másik szerverről beillesztett emoji lerövidített adatlapot kap, a Discord alapértelmezett emojija pedig a saját adatlapját. A parancs tagonként percenként 5 használatra korlátozott; a naplók „**Emoji**” gombja percenként 10 megnyitásra.
 
 ### Egy emoji szerepkörei {#emojis-roles}
 
@@ -375,7 +375,7 @@ A Discord lehetővé teszi, hogy egy egyéni emojit bizonyos szerepköröknek ta
 2. Válaszd ki a szerepköröket.
 3. Kattints a „**Mentés**” gombra, amely a kijelölés módosításától kezdve aktív.
 
-A „**Mindenki, kivéve ezek a szerepkörök**” esetén a RaidProtect hozzáférést ad a szerver összes többi szerepkörének: az a tag, aki más szerepkört is visel, megtartja a hozzáférést, a szerepkör nélküli tag pedig elveszíti. Szerepkör kiválasztása nélkül mindenki használhatja az emojit.
+A „**Mindenki, kivéve ezek a szerepkörök**” esetén a RaidProtect hozzáférést ad a szerver összes többi szerepkörének: az a tag, aki más szerepkört is visel, megtartja a hozzáférést, a szerepkör nélküli tag pedig elveszíti. Szerepkör kiválasztása nélkül mindenki használhatja az emojit. A parancs tagonként percenként 5 használatra korlátozott, a mentések pedig percenként 3-ra.
 
 :::info
 Neked kell a **Kifejezések kezelése** jogosultság, és a RaidProtectnek is. Az integráció által kezelt emojikat (például a Twitchét) nem lehet fenntartani: a Discord ezt nem engedi. Az emojihoz kapcsolódó [naplókon](./logs.md#families) van egy „**Emoji**” gomb, amely megnyitja az adatlapját.

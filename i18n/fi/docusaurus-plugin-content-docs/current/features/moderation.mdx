@@ -41,6 +41,8 @@ Korvaa `(user)` haluamallasi maininnalla tai tunnuksella.
 
 Valinnalla `[public]` tai kortin alla olevalla painikkeella ”**Tee julkiseksi**” [julkaiset kortin kanavalla](./sanctions.mdx#public), jotta koko tiimi voi tarkastella sitä. Se julkaistaan kokonaisena: sisäinen muistiinpano, linkitetyt tilit ja viimeksi poistettu viesti mukaan lukien. Painike avaa ensin vahvistusikkunan ja poistaa sitten yksityisen kopiosi.
 
+Julkaistussa kortissa painikkeet ”**Näytä kaikki rangaistukset**” ja ”**Muistiinpano**” avautuvat myös jäsenille, jotka voivat suorittaa komennon `/sanctions` tai `/note`.
+
 :::tip
 Komento on käytettävissä myös kontekstivalikosta: napsauta profiilia hiiren kakkospainikkeella → **Sovellukset** → **Avaa Modview**.
 :::
@@ -55,7 +57,7 @@ Avautuvassa ikkunassa voit täyttää:
 - **Syy**: rangaistuksen peruste.
 - **Asetukset**: ”**Tee rangaistuksesta hiljainen**” ei lähetä yksityisviestiä rangaistulle henkilölle. ”**Poista hänen kutsunsa**” poistaa jäsenen luomat kutsut porttikiellon, softbanin, palvelimelta poiston tai jailin yhteydessä. Jos ruutu on tyhjä, [palvelimen asetus](./sanctions.mdx#delete-invites) ratkaisee.
 
-Tarjotut tyypit riippuvat oikeuksistasi kunkin komennon osalta (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), Discordin integraatioasetukset mukaan lukien. Jail näkyy vain, jos [Jail-rooli](./sanctions.mdx#jail) on määritetty.
+Tarjotut tyypit riippuvat oikeuksistasi kunkin komennon osalta (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), Discordin integraatioasetukset mukaan lukien. Jail näkyy vain, jos [Jail-rooli](./sanctions.mdx#jail) on määritetty. Botille tarjotaan vain porttikielto, softban, poisto palvelimelta ja aikakatkaisu.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Anna käyttäjälle porttikielto {#ban}
 

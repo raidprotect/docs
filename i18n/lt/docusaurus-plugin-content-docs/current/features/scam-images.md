@@ -16,12 +16,13 @@ ScamLens yra **įjungtas pagal numatytuosius nustatymus, vos RaidProtect patenka
 
 ## ❓ Kaip tai veikia? {#working}
 
-ScamLens kiekvieną paskelbtą vaizdą palygina su žinomais sukčiavimais, įskaitant vaizdus, pridėtus prie žinutės ją redaguojant: jie analizuojami kaip naujos žinutės vaizdai. Žinučių tekstas neskaitomas.
+ScamLens kiekvieną paskelbtą vaizdą palygina su žinomais sukčiavimais, įskaitant vaizdus, pridėtus prie žinutės ją redaguojant: jie analizuojami kaip naujos žinutės vaizdai. Žinučių tekstas nenaudojamas sukčiavimui atpažinti. Jis naudojamas tik redaguotos sukčiavimo žinutės kopijoms rasti: tas pats tekstas, kurį tas pats autorius paskelbė kituose kanaluose, ištrinamas kartu su ja.
 
 Pagal rastą atitikmenį:
 
 - **Tikras atitikmuo**: žinutė **iškart ištrinama**, o jos autorius **nubaudžiamas**. Sankcijos žurnalas nurodo paveiktą kanalą.
-- **Neaiškus atitikmuo**: žinutė ištrinama **atsargumo dėlei**, be sankcijos. Jei vėliau vaizdas patvirtinamas kaip sukčiavimas, sankcija gali būti pritaikyta vėliau.
+- **Neaiškus atitikmuo**: žinutė ištrinama **atsargumo dėlei**, be sankcijos. Taip ištrintos to paties nario žinutės sudaro **incidentą**, aprašytą viename moderavimo žurnale: jis išsiunčiamas praėjus minutei po pirmosios žinutės, nebent narys per tą laiką buvo nubaustas, ir papildomas su kiekviena nauja žinute (paveikti kanalai, vaizdai paslėpti kaip spoileris). Mygtukai „**Bausti**“ ir „**Ignoruoti**“ leidžia Jūsų komandai nuspręsti, reikalingas leidimas `Laikinai apriboti narius`. Jei ScamLens patvirtina sukčiavimą per 15 minučių po paskutinės žinutės, sankcija pritaikoma pati ir užfiksuojama žurnale.
+- **Vėliau patvirtintas sukčiavimas**: RaidProtect ištrina žinutę, bet pats nebaudžia. Jūsų moderavimo žurnaluose kortelė rodo numatomą sankciją su mygtukais „**Bausti**“ ir „**Ignoruoti**“. Norint nuspręsti, reikia leidimo `Laikinai apriboti narius`. Praėjus 24 valandoms nuo išsiuntimo kortelė nebesiunčiama.
 
 Sankcijos priežastis yra „Aptiktas sukčiavimas (kriptovaliutų vaizdai)“. [Premium](/lt/premium) serveryje nubaustas narys gauna ir privačią žinutę.
 

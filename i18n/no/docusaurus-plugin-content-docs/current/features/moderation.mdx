@@ -41,6 +41,8 @@ Erstatt `(user)` med ønsket nevning eller ID.
 
 Med alternativet `[public]`, eller knappen «**Gjør offentlig**» under kortet, [publiserer du kortet i kanalen](./sanctions.mdx#public) slik at hele teamet kan se det. Det publiseres i sin helhet: internt notat, koblede kontoer og siste slettede melding er med. Knappen åpner først et bekreftelsesvindu og sletter deretter din private kopi.
 
+På det publiserte kortet åpnes knappene «**Se alle sanksjoner**» og «**Notat**» også for medlemmer som kan bruke `/sanctions` eller `/note`.
+
 :::tip
 Kommandoen er også tilgjengelig i hurtigmenyen: høyreklikk på en profil → **Apper** → **Åpne Modview**.
 :::
@@ -55,7 +57,7 @@ Et vindu åpnes da der du kan fylle ut:
 - **Årsak**: begrunnelsen for sanksjonen.
 - **Alternativer**: «**Gjør sanksjonen stille**» sender ingen direktemelding til den sanksjonerte. «**Slett invitasjonene deres**» sletter invitasjonene medlemmet har opprettet, for en utestenging, en softban, en utkasting eller et jail-opphold. Er ruten tom, avgjør [serverinnstillingen](./sanctions.mdx#delete-invites).
 
-Typene som tilbys, avhenger av tillatelsene dine for hver kommando (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inkludert innstillingene for Discord-integrasjoner. Jail vises bare hvis en [jail-rolle](./sanctions.mdx#jail) er konfigurert.
+Typene som tilbys, avhenger av tillatelsene dine for hver kommando (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inkludert innstillingene for Discord-integrasjoner. Jail vises bare hvis en [jail-rolle](./sanctions.mdx#jail) er konfigurert. For en bot tilbys bare utestengelse, softban, utkastelse og timeout.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Utesteng en bruker {#ban}
 

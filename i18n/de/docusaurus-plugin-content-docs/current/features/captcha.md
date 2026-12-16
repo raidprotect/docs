@@ -23,7 +23,7 @@ Das Captcha basiert auf einer Rolle **@Nicht verifiziert** und einem Kanal **#ve
 - **Warteposition:** Wir weisen ihm die Rolle **@Nicht verifiziert** zu, die seinen Zugang auf den Kanal **#verifizierung** beschränkt. Er wird dort erwähnt, danach wird die Erwähnung gelöscht: So findet er den Kanal wieder.
 - **Aufgabe:** Im Kanal klickt er auf die Schaltfläche „**Verifizieren**“ der Nachricht „**Verifizierungssystem**“ und löst ein Puzzle in der [RaidProtect-Activity](#activity), ohne Discord zu verlassen. Haben Sie das [Tastenfeld in Discord](#keypad) gewählt, tippt er stattdessen einen in einem Bild angezeigten Code ein.
 - **Bestanden:** Die Rolle **@Nicht verifiziert** wird entfernt und das Mitglied erhält Zugang zum Server. Seine [automatischen Rollen](./onboarding.md#autorole) und die [Willkommensnachricht](./onboarding.md#welcome-message) gehen in diesem Moment raus.
-- **Nicht bestanden:** Sind seine Versuche aufgebraucht, wird er gekickt, ins Jail gesteckt oder für einige Minuten gesperrt, bevor er es erneut versuchen kann, je nach Ihrer Einstellung. Nach einem Kick kann er zurückkehren und das Captcha erneut versuchen.
+- **Nicht bestanden:** Sind seine Versuche aufgebraucht, wird er gekickt, ins Jail gesteckt oder für einige Minuten gesperrt, bevor er es erneut versuchen kann, je nach Ihrer Einstellung. Jeder aufgebrauchte Versuchszyklus wird beim Mitglied vermerkt, auch wenn es den Server verlässt (auch nach einem verpatzten Versuch): Ein [zweiter Fehlschlag innerhalb von 24 Std.](#lock) verriegelt das Captcha für 24 Std.
 - **Logs:** Jeder Beitritt wird mit dem Erstellungsdatum des Kontos im Log-Kanal festgehalten, ebenso bestandene und nicht bestandene Captchas und abgelaufene Fristen. Der Log eines bestandenen Captchas nennt die bestandene Aufgabe („**Puzzle der Activity**“, „**Ziffernblock in Discord**“ oder „**Eingegebener Code**“) und die benötigte Zeit.
 - **Diagnose:** RaidProtect erkennt selbst Probleme mit Berechtigungen, mit der Sichtbarkeit des Kanals im [Onboarding-Prozess](../guides/onboarding.md) von Discord und Lücken der Rolle **@Nicht verifiziert** und schlägt vor, sie zu beheben.
 
@@ -159,7 +159,7 @@ Der Auslöser **Intelligent** bewertet das Profil jedes Neuankömmlings. Ein von
 
 ### Kanal und Rolle {#channel}
 
-- **Verifizierungskanal:** Die Schaltfläche „**Bearbeiten**“ ändert den Kanal, in dem die Nachricht „**Verifizierungssystem**“ gepostet wird. Ein Warnsymbol erscheint dort, wenn der Kanal ein Problem verursacht, siehe die [Warnungen des Bildschirms](#alerts).
+- **Verifizierungskanal:** Die Schaltfläche „**Bearbeiten**“ ändert den Kanal, in dem die Nachricht „**Verifizierungssystem**“ gepostet wird. Ein Warnsymbol erscheint dort, wenn der Kanal ein Problem verursacht, siehe die [Warnungen des Bildschirms](#alerts). Derselbe Bildschirm wählt auch den Kanal der [Captcha-Logs](#logs).
 - **Rolle der Mitglieder in Verifizierung:** Die Rolle **@Nicht verifiziert**, die beim Aktivieren erstellt wird. Sie lässt sich nicht über den Bildschirm ändern, aber Sie können sie in den Servereinstellungen umbenennen.
 
 ### Schwierigkeit {#difficulty}
@@ -179,6 +179,10 @@ Die Zeile „**Schwierigkeit**“ fasst diese Einstellungen zusammen. Klicken Si
 Die Wahl „**Versuche aufgebraucht: Jail**“ steckt das Mitglied ins [Jail](./sanctions.mdx#jail), statt es zu kicken. Dafür ist eine Jail-Rolle erforderlich, die im Tab „**Moderation**“ > „**Sanktionen**“ konfiguriert wird. Die Wahl „**Versuche aufgebraucht: 10 Min. sperren**“ lässt das Mitglied auf dem Server: Es wartet 10 Minuten und beginnt dann mit neuen Versuchen von vorn.
 :::
 
+:::note
+Unabhängig von der gewählten Aktion verriegelt ein zweiter Zyklus aufgebrauchter Versuche innerhalb von 24 Std. das Captcha für 24 Std.: siehe die [24-Std.-Verriegelung](#lock).
+:::
+
 :::tip Beispiel für eine Einstellung
 Für einen für alle offenen Community-Server behalten Sie den Auslöser **Dauerhaft**, 3 Versuche und 30 Sekunden, mit „**Versuche aufgebraucht: 10 Min. sperren**“: Ein echtes Mitglied, das sich irrt, versucht es schnell erneut, während ein Skript seine Zeit verliert. Für einen geschlosseneren Server, den man vor allem auf Einladung betritt, wählen Sie lieber den Auslöser **Automatisch**: Das Captcha wird nur während eines Raids oder eines hohen DISCON-Alarms verlangt, je nach [Auto RaidMode](./raid-mode.md#action).
 :::
@@ -187,7 +191,7 @@ Für einen für alle offenen Community-Server behalten Sie den Auslöser **Dauer
 
 Ein Mitglied, das das Captcha nicht gelöst hat, vergisst es oft. Mit [Premium](/de/premium) erinnert RaidProtect es daran: An den gewählten Tagen erwähnt es die Rolle **@Nicht verifiziert** im Captcha-Kanal und löscht seine Nachricht ein bis zwei Sekunden später. Jedes Mitglied, das es nicht gelöst hat, erhält eine Benachrichtigung, die es zum Captcha zurückführt, und der Kanal behält keine Spur.
 
-Klicken Sie neben „**Schwierigkeit**“ auf „**Erinnerung**“, um sie in einem Fenster einzustellen:
+Klicken Sie neben der Zeile „**Erinnerung an Unverifizierte**“ auf „**Erinnerung**“, um sie in einem Fenster einzustellen:
 
 | Einstellung | Werte |
 |---|---|
@@ -196,6 +200,14 @@ Klicken Sie neben „**Schwierigkeit**“ auf „**Erinnerung**“, um sie in ei
 | „**Außer an diesen Tagen**“ | die Wochentage, an denen keine Erinnerung gesendet wird, zum Beispiel das Wochenende |
 
 Die Uhrzeit des Versands wechselt täglich innerhalb des Zeitfensters, gemäß der [Zeitzone des Servers](./transparency.md#recap-schedule). Es wird nichts gesendet, wenn kein Mitglied die Rolle **@Nicht verifiziert** hat. Kann RaidProtect nicht im Captcha-Kanal schreiben, zeigt die Zeile „**Erinnerung an Unverifizierte**“ eine Warnung an und nennt die fehlenden Berechtigungen.
+
+### 24-Std.-Verriegelung beim zweiten Fehlschlag {#lock}
+
+Jeder aufgebrauchte Versuchszyklus wird beim Mitglied vermerkt, auch wenn es den Server anschließend verlässt; auch ein Mitglied, das nach einem verpatzten Versuch geht, wird mitgezählt. Ein **zweiter Fehlschlag innerhalb von 24 Std.** verriegelt das Captcha für 24 Std.: Das Mitglied kann es nicht mehr versuchen, auch nicht, wenn es den Server verlässt und wieder beitritt.
+
+- Bei der Aktion „**Sperren**“ wird die Sperre bis zum Ende der Verriegelung verlängert, und der Fehlschlag-Log weist darauf hin.
+- Ein bestandenes Captcha hebt die Verriegelung auf.
+- Keine Einstellung nötig: Die Verriegelung gilt für jeden Server, der das Captcha nutzt, und betrifft nur diesen Server.
 
 ### Frist vor dem Kick {#timeout}
 
@@ -222,7 +234,7 @@ Ein Mitglied, das ablehnt, erhält Ihre Fehlschlag-Aktion, wie nach aufgebraucht
 
 ### Logs {#logs}
 
-Wenn Ihr Server beliebt ist, können die Logs zum Captcha Ihren Haupt-Log-Kanal überfüllen. Die Schaltfläche „**Bearbeiten**“ der Zeile „**Logs**“ sendet sie in einen anderen Kanal. Diese Einstellung finden Sie auch im Tab „**Werkzeuge**“ > „**RaidProtect-Logs**“, in der Zeile „**Captcha**“.
+Wenn Ihr Server beliebt ist, können die Logs zum Captcha Ihren Haupt-Log-Kanal überfüllen. Um sie in einen anderen Kanal zu senden, klicken Sie neben dem Verifizierungskanal auf „**Bearbeiten**“ und wählen dann unter diesem Kanal einen in „**Captcha-Logs**“. Ohne gewählten Kanal gehen sie in den Log-Kanal des Servers. Diese Einstellung finden Sie auch im Tab „**Werkzeuge**“ > „**RaidProtect-Logs**“, in der Zeile „**Captcha**“.
 
 ### Warnungen des Captcha-Bildschirms {#alerts}
 
@@ -292,11 +304,11 @@ Das Mitglied hat standardmäßig 3 Versuche (1 bis 10) und standardmäßig 30 Se
 
 ### Was passiert, wenn ein Mitglied das Captcha nicht besteht?
 
-Sind seine Versuche aufgebraucht, wird es vom Server gekickt oder ins Jail gesteckt oder 10 Minuten gesperrt, bevor es es erneut versuchen kann, wenn Sie das gewählt haben. Nach einem Kick kann es zurückkehren und das Captcha erneut versuchen.
+Sind seine Versuche aufgebraucht, wird es vom Server gekickt oder ins Jail gesteckt oder 10 Minuten gesperrt, bevor es es erneut versuchen kann, wenn Sie das gewählt haben. Jeder aufgebrauchte Zyklus wird beim Mitglied vermerkt, auch wenn es den Server verlässt, nach einem verpatzten Versuch ebenso wie bei aufgebrauchten Versuchen: Scheitert es ein zweites Mal innerhalb von 24 Std., wird das Captcha für 24 Std. verriegelt, und es kann es nicht mehr versuchen, auch nicht durch Verlassen und erneutes Beitreten. Ein bestandenes Captcha hebt die Verriegelung auf. Siehe die [24-Std.-Verriegelung](#lock).
 
 ### Werden nicht verifizierte Mitglieder automatisch gekickt?
 
-Nicht bei einem neuen Captcha: Die Frist vor dem Kick ist standardmäßig deaktiviert. Nicht verifizierte Mitglieder bleiben ohne Zugang zu den Kanälen auf dem Server. Stellen Sie eine Frist vor dem Kick ein oder sperren Sie die DMs des Servers, damit sie Ihren Mitgliedern nicht privat schreiben.
+Nicht bei einem neuen Captcha: Die Frist vor dem Kick ist standardmäßig deaktiviert. Nicht verifizierte Mitglieder bleiben ohne Zugang zu den Kanälen auf dem Server. Stellen Sie eine Frist vor dem Kick ein oder sperren Sie die DMs des Servers, damit sie Ihren Mitgliedern nicht privat schreiben. Mit Premium erinnert die [Erinnerung an nicht Verifizierte](#reminder) sie daran, sich zu verifizieren.
 
 ### Und wenn ein Mitglied die Activity nicht öffnen kann?
 

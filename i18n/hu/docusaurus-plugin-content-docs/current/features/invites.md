@@ -76,6 +76,10 @@ A szerver már átlépi a választott korlátot? A panel jelzi: a következő l�
 A **Szerver kezelése** jogosultság nélkül a RaidProtect nem tud meghívót törölni, és a panel ezt jelzi.
 :::
 
+## 🛡️ Meghívó-antispam {#antispam}
+
+Az a tag, aki rövid idő alatt túl sok meghívót hoz létre, szankciót kap, és a hullám meghívói törlődnek. A beállítás az `/invites` parancsból vagy a `/settings` Anti-spamjából nyílik meg: lásd [Meghívó-antispam](./anti-spam.mdx#invites).
+
 ## 🧹 Meghívók prune-ja <span className="badge-experiment">Kísérlet</span> {#prune}
 
 A prune néhány szerveren tesztelés alatt áll. A panel alatti „**Prune**” gomb egyszerre törli azokat a meghívókat, amelyek **minden** kiválasztott feltételnek megfelelnek:

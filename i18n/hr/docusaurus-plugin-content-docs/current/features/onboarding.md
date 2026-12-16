@@ -140,7 +140,8 @@ To je RaidProtectov **antibot**: nadzire botove koji ulaze na vaš poslužitelj.
 3. Kliknite „**Podesi**“ pored „**Botovi**“.
 
 - **Uloge botova**: dodjeljuju se svakom botu čim stigne, **umjesto** [automatskih uloga](#autorole). Ako nije odabrana nijedna uloga, botovi dobivaju automatske uloge. **Ograničenja:** 1 uloga u besplatnoj inačici, 15 uz [Premium](/hr/premium).
-- **Izbaciti neodobrene botove**: svaki dodani bot se izbacuje, osim ako ga je vlasnik prethodno [odobrio](#bypass-bot). Prema zadanim postavkama isključeno, a uključiti ga može **samo vlasnik poslužitelja**.
+- **Izbaciti neodobrene botove**: svaki dodani bot se izbacuje, osim ako nije prethodno [odobren](#bypass-bot). Prema zadanim postavkama isključeno.
+- **Upravljanje dolaskom botova**: tko može uključiti ili isključiti izbacivanje i odobriti bota s `/bypass bot`: „**Samo vlasnik**“, „**Autentificirani administratori**“ (dopuštenje Administrator i otvorena sesija [Authentication Managera](./authentication-manager.mdx) na poslužitelju) ili „**Administratori**“ (dovoljno je dopuštenje Administrator). Vlasnik poslužitelja uvijek može, a samo on mijenja ovu postavku. Zadano: samo vlasnik na poslužiteljima koji su već imali RaidProtect, autentificirani administratori na novima.
 
 RaidProtect odbija uloge kojima upravlja integracija, one iznad njegove ili vaše te one koje daju dopuštenje **Administrator**. Uloga s moderatorskim dopuštenjem prihvaća se, uz upozorenje: ostavite je pouzdanim botovima.
 

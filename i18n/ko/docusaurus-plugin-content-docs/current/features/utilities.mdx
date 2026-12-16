@@ -295,7 +295,7 @@ RaidProtect의 “**Launch**” 버튼은 Discord Activity에서 **RaidProtect �
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | 사용자 이름 때문에 자동 관리(AutoMod)로 격리됐어요.|
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | 태그 또는 별명 때문에 자동 관리(AutoMod)로 격리됐어요.    |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | 사용자가 서버의 인증을 건너뛸 수 있어요.       |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | 스패머로 표시된 계정이거나 비정상적인 활동이 감지됐어요.   |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | 스패머로 표시된 계정이거나 비정상적인 활동이 감지됐어요. [Discord가 신고한 계정](./spammer-flag.md)을 참고하세요. |
 
 ## 🎨 역할 정보 {#roleinfo}
 
@@ -303,7 +303,7 @@ RaidProtect의 “**Launch**” 버튼은 Discord Activity에서 **RaidProtect �
 
 명령어를 사용하세요: ```/roleinfo [role]```
 
-응답은 숨김 메시지라서 나만 볼 수 있어요. 누구나 명령어를 사용할 수 있지만 카드의 일부는 모더레이터(소유자, 또는 **관리자** 권한, 관리 권한, 모더레이션 권한이 있는 멤버)만 볼 수 있어요.
+응답은 숨김 메시지라서 나만 볼 수 있어요. 누구나 명령어를 사용할 수 있고(멤버당 분당 카드 5개까지), 카드의 일부는 모더레이터(소유자, 또는 **관리자** 권한, 관리 권한, 모더레이션 권한이 있는 멤버)만 볼 수 있어요.
 
 **모든 사용자에게 표시:**
 
@@ -323,7 +323,7 @@ RaidProtect의 “**Launch**” 버튼은 Discord Activity에서 **RaidProtect �
 - **RaidProtect가 사용 중**: 이 역할을 사용하는 설정(캡차, 자동 역할, 봇 역할, Jail, 음소거, 태그 역할, 근무 역할, 신고 신뢰 역할, 무시하는 역할 등)을 각각의 링크와 함께 최대 10줄까지 표시해요.
 
 :::info
-`roleinfo` 명령어는 [접두사로 사용할 수 있어요](../guides/prefix.md)(별칭 `ri`). 서버에서만 가능해요. 역할과 관련된 [로그](./logs.md#families)에는 이 카드를 여는 “**역할**” 버튼이 있어요.
+`roleinfo` 명령어는 [접두사로 사용할 수 있어요](../guides/prefix.md)(별칭 `ri`). 서버에서만 가능해요. 역할과 관련된 [로그](./logs.md#families)에는 이 카드를 여는 “**역할**” 버튼이 있어요(멤버당 분당 10번까지).
 :::
 
 ## 📺 채널 정보 {#channel-info}
@@ -343,7 +343,7 @@ RaidProtect의 “**Launch**” 버튼은 Discord Activity에서 **RaidProtect �
 - **RaidProtect가 사용 중**: 이 채널을 사용하는 설정(캡차, 로그, 환영, 신고, HoneyPot, DISCON 등)과 진행 중인 [`/lock`](./channel-lock.md#lock) 또는 [`/slowmode`](./moderation.mdx#slowmode).
 
 :::info
-내가 볼 수 없는 채널, 다른 서버의 채널, 삭제된 채널에는 똑같은 응답이 나와요. RaidProtect는 비공개 채널이 존재한다는 사실을 알려 주지 않아요. 비공개 스레드는 모더레이터만 볼 수 있어요. 채널이나 스레드와 관련된 [로그](./logs.md#families)에는 이 카드를 여는 “**채널**” 버튼이 있어요.
+내가 볼 수 없는 채널, 다른 서버의 채널, 삭제된 채널에는 똑같은 응답이 나와요. RaidProtect는 비공개 채널이 존재한다는 사실을 알려 주지 않아요. 비공개 스레드는 모더레이터만 볼 수 있어요. 채널이나 스레드와 관련된 [로그](./logs.md#families)에는 이 카드를 여는 “**채널**” 버튼이 있어요(멤버당 분당 10번까지).
 :::
 
 ## 😀 서버 이모지 {#emojis}
@@ -363,7 +363,7 @@ RaidProtect의 “**Launch**” 버튼은 Discord Activity에서 **RaidProtect �
 - 서버가 슬롯을 제공하던 부스트 레벨을 잃어서 이모지를 **사용할 수 없을 때**의 경고.
 - “**이미지 열기**”와 “**접근 관리**” 버튼. “**접근 관리**”는 `/emojis roles`를 열어요.
 
-다른 서버에서 붙여넣은 이모지는 간략한 카드가 표시되고, Discord 기본 이모지는 그 이모지 전용 카드가 표시돼요.
+다른 서버에서 붙여넣은 이모지는 간략한 카드가 표시되고, Discord 기본 이모지는 그 이모지 전용 카드가 표시돼요. 명령어는 멤버당 분당 5번, 로그의 “**이모지**” 버튼은 분당 10번까지 쓸 수 있어요.
 
 ### 이모지 역할 {#emojis-roles}
 
@@ -375,7 +375,7 @@ Discord에서는 커스텀 이모지를 특정 역할 전용으로 만들 수 �
 2. 역할을 선택하세요.
 3. “**저장**”을 클릭하세요. 선택이 바뀌면 바로 활성화돼요.
 
-“**선택한 역할을 제외한 모두**”를 선택하면 RaidProtect가 서버의 나머지 모든 역할에 접근 권한을 줘요. 다른 역할도 가진 멤버는 접근 권한을 유지하고, 역할이 하나도 없는 멤버는 접근 권한을 잃어요. 선택한 역할이 없으면 모두가 이모지를 사용할 수 있어요.
+“**선택한 역할을 제외한 모두**”를 선택하면 RaidProtect가 서버의 나머지 모든 역할에 접근 권한을 줘요. 다른 역할도 가진 멤버는 접근 권한을 유지하고, 역할이 하나도 없는 멤버는 접근 권한을 잃어요. 선택한 역할이 없으면 모두가 이모지를 사용할 수 있어요. 명령어는 멤버당 분당 5번, 저장은 분당 3번까지 가능해요.
 
 :::info
 나에게도, RaidProtect에도 **이모티콘 관리하기** 권한이 필요해요. 연동으로 관리되는 이모지(예: Twitch)는 Discord에서 허용하지 않아 특정 역할 전용으로 만들 수 없어요. 이모지와 관련된 [로그](./logs.md#families)에는 이모지 정보 카드를 여는 “**이모지**” 버튼이 있어요.

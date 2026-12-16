@@ -140,7 +140,8 @@ Se o seu servidor usa outro bot para o cargo automático, ele corre o risco de d
 3. Clique em “**Configurar**” ao lado de “**Bots**”.
 
 - **Cargos dos bots**: dados a cada bot assim que ele chega, **no lugar** dos [cargos automáticos](#autorole). Sem cargo escolhido, os bots recebem os cargos automáticos. **Limites:** 1 cargo na versão gratuita, 15 com o [Premium](/pt/premium).
-- **Expulsar os bots não autorizados**: todo bot adicionado é expulso, a menos que o proprietário o tenha [autorizado](#bypass-bot) antes. Desativado por padrão, **somente o proprietário do servidor** pode ativá-lo.
+- **Expulsar os bots não autorizados**: todo bot adicionado é expulso, a menos que tenha sido [autorizado](#bypass-bot) antes. Desativado por padrão.
+- **Gestão da chegada dos bots**: quem pode ativar ou desativar a expulsão e autorizar um bot com `/bypass bot`: “**Somente o dono**”, “**Administradores autenticados**” (permissão Administrador e uma sessão do [Authentication Manager](./authentication-manager.mdx) aberta no servidor) ou “**Administradores**” (a permissão Administrador basta). O proprietário do servidor sempre pode, e só ele altera esta configuração. Por padrão: somente o proprietário nos servidores que já tinham o RaidProtect, administradores autenticados nos novos.
 
 O RaidProtect recusa os cargos gerenciados por uma integração, os que estão acima do dele ou do seu e os que dão a permissão **Administrador**. Um cargo com uma permissão de moderação é aceito, com um aviso: reserve-o para bots de confiança.
 

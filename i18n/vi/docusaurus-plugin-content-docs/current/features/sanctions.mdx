@@ -35,7 +35,7 @@ Dùng lệnh: ```/sanctions search [user] [moderator] [type] [reason] [date] [st
 
 - `[user]`: tìm mọi hình phạt của một người dùng cụ thể. Nếu tài khoản này thuộc một nhóm [tài khoản phụ](./alt-accounts.md), các hình phạt của các tài khoản liên kết cũng xuất hiện.
 - `[moderator]`: tìm mọi hình phạt do một người kiểm duyệt cụ thể áp dụng.
-- `[type]`: lọc theo loại hình phạt (Cấm, Gỡ cấm, Đuổi, Giam giữ, Trả tự do, Cách ly, Timeout, Gỡ timeout, Mute, Gỡ mute, Cảnh cáo).
+- `[type]`: lọc theo loại hình phạt (Cấm, Gỡ cấm, Đuổi, Giam giữ, Trả tự do, Cách ly, Timeout, Gỡ timeout, Mute, Gỡ mute, Cảnh cáo, Gửi lại tới captcha).
 - `[reason]`: tìm một hình phạt theo một từ hoặc một đoạn trong lý do của nó.
 - `[date]`: lọc theo ngày của hình phạt.
 - `[status]`: lọc theo trạng thái của hình phạt (Đang hoạt động, Đã hết hạn, Đã hủy).
@@ -76,7 +76,9 @@ Phản hồi của `/sanctions search`, `/sanctions info`, [`/sanctions stats`](
 
 Phản hồi được đăng đầy đủ, không có gì bị ẩn. Với `/modview`, ghi chú nội bộ, các tài khoản liên kết và tin nhắn bị xóa gần nhất của thành viên sẽ hiển thị với mọi người trong kênh: hãy đăng nó trong một kênh dành riêng cho đội ngũ.
 
-Trên tin nhắn đã đăng, chỉ người chạy lệnh mới dùng được các nút.
+Trên tin nhắn đã đăng, chỉ người chạy lệnh mới dùng được các nút, chừng nào họ vẫn có thể chạy lệnh: quyền của họ được kiểm tra lại ở mỗi lần nhấp. Một ngoại lệ trên phản hồi [`/modview`](./moderation.mdx#modview) đã đăng: các nút “**Xem tất cả hình phạt**” và “**Ghi chú**” cũng mở cho những thành viên có thể dùng `/sanctions` hoặc `/note`.
+
+Một lý do quá dài để nằm vừa trong các nút của phản hồi (nhất là với emoji ghép) sẽ bị từ chối kèm một thông báo.
 
 :::info
 RaidProtect cần quyền **Gửi tin nhắn** trong kênh (**Gửi tin nhắn trong luồng** nếu là luồng). Nếu thiếu quyền này, phản hồi vẫn ở chế độ riêng tư, kèm một cảnh báo nêu tên quyền còn thiếu.

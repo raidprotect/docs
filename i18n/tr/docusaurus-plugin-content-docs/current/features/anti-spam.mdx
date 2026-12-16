@@ -31,6 +31,8 @@ Anti-spam **varsayılan olarak devre dışıdır**. İşaretlerseniz [`/setup` k
 Anti-spam, `/settings` komutunun “**Koruma**” sekmesinde bulunur. Ekranı, her spam türü için bir girişi olan bir menüdür:
 
 - “**Mesajlar**”: kanallardaki spam (flood, yinelenenler, bağlantılar, bahsetmeler, selfbotlar…). Ekranı; anahtarı, cezaları, hazır ayarı, varsayılan süreyi, herkese açık ceza mesajını ve simülasyonu bir araya getirir.
+- “**Konular ve gönderiler**”: kısa sürede çok sayıda konu ve forum gönderisi oluşturma ([Konu anti-spam'i](#threads) bölümüne bakın).
+- “**Davetler**”: kısa sürede çok sayıda davet oluşturma ([Davet anti-spam'i](#invites) bölümüne bakın).
 - “**Katılımlar**”: toplu katılımları, düğmenin açtığı [Otomatik RaidMode](./raid-mode.md) yönetir.
 
 Girişlerin altında “**Yok say**”, menüdeki hiçbir anti-spam'in denetlemediği kanalları, rolleri ve üyeleri bir araya getirir.
@@ -165,7 +167,7 @@ Süresi olan cezalar (mute, timeout, jail) 1 saat olarak belirlenen **varsayıla
 **Bir aileye veya tetikleyiciye özel süre:** “**Düzenle**”nin (veya gelişmiş modun) açtığı pencerede bir “**Süre**” seçin ya da bir “**Özel süre**” girin. “**Varsayılan (genel süre)**” seçeneği varsayılan süreye döner.
 
 :::info
-- Özel bir süre **en az 5 dakika** olmalıdır.
+- Özel bir süre **en az 1 dakika** olmalıdır.
 - Bir Timeout üzerindeki “**Kalıcı**”, Discord'un izin verdiği azami süre olan 28 güne indirilir.
 - Süre, süresi olmayan cezalarda (uyarı, atma, softban, yasaklama) yok sayılır.
 - Çok kanallı spam devraldığında onun süresi uygulanır.
@@ -183,6 +185,48 @@ Varsayılan olarak anti-spam'in her cezası kanalda **herkese açık bir mesajla
 
 :::info
 Bu ayar [ScamLens görsel filtresi](./scam-images.md) ile paylaşılır: devre dışı bırakmak, silinen dolandırıcılık görsellerinin duyurularını da gizler.
+:::
+
+## 🧵 Konu anti-spam'i {#threads}
+
+Kısa sürede çok fazla konu veya forum gönderisi oluşturan bir üye, sizin seçtiğiniz cezayı alır. Seri halindeki konular silinir; üyenin sonraki 5 dakika içinde oluşturduğu konular da silinir.
+
+1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
+2. “**Koruma**” sekmesini açın.
+3. “**Anti-spam**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+4. “**Konular ve gönderiler**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+5. “**Etkinleştir**”e tıklayın, ardından “**Eşik**” ve “**Yaptırım**” ayarlarını yapın.
+
+- **Eşik**: aynı üyenin 60 saniyede oluşturduğu 3, 5, 10 veya 20 konu ve gönderi. Varsayılan 5.
+- **Yaptırım**: tüm yaptırımlar kullanılabilir, varsayılan jail. Süresi olan bir yaptırım için süreyi seçin ya da kendiniz yazın (en az 1 dakika). “**Yalnızca konular silinsin**” üyeyi cezalandırmadan konuları siler.
+
+Anti-spam'de yok sayılan kanallar, roller ve üyeler burada da geçerlidir: bir konu, kanalını ya da forumunu izler. Hiçbir rol ya da üye yok sayılmadığı sürece sunucu ekibi hedef alınmaz ve `Konuları Yönet` izni ekip sayılır. Botlar ve sunucu sahibi asla hedef alınmaz.
+
+:::warning Gerekli izin
+`Konuları Yönet` izni olmadan RaidProtect seri halindeki konuları silemez ve özel konuları göremez.
+:::
+
+## 🔗 Davet anti-spam'i {#invites}
+
+Kısa sürede çok fazla davet oluşturan bir üye, sizin seçtiğiniz cezayı alır. Seri halindeki davetler silinir; üyenin sonraki 5 dakika içinde oluşturduğu davetler de silinir.
+
+1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
+2. “**Koruma**” sekmesini açın.
+3. “**Anti-spam**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+4. “**Davetler**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+5. “**Etkinleştir**”e tıklayın, ardından “**Eşik**”, “**Botlar**” ve “**Yaptırım**” ayarlarını yapın.
+
+Aynı ekran [`/invites` komutundan](./invites.md) da açılır; orada davetlerin [otomatik sınırı](./invites.md#auto-limit) bulunur. İki ayar birbirinden bağımsızdır: sınır sunucuyu belirli bir davet sayısının altında tutar, anti-spam bir anda çok fazla davet oluşturanı cezalandırır.
+
+- **Eşik**: aynı üyenin 60 saniyede oluşturduğu 3, 5, 10 veya 20 davet ya da 2 ile 50 arasında seçtiğiniz bir sayı. Varsayılan 5.
+- **Botlar**: davet oluşturan bir bot (davet takibi, ortaklıklar) varsayılan olarak yok sayılır. Onu üyeler gibi sayabilirsiniz: izinleri artık onu korumaz, yalnızca “**Yok say**” ve RaidProtect'in üstündeki bir rol korur.
+- **Yaptırım**: tüm yaptırımlar kullanılabilir, varsayılan jail. Süresi olan bir yaptırım için süreyi seçin ya da kendiniz yazın (en az 1 dakika). “**Yalnızca davetler silinsin**” üyeyi cezalandırmadan davetleri siler.
+
+Anti-spam'de yok sayılan kanallar, roller ve üyeler burada da geçerlidir. Hiçbir rol ya da üye yok sayılmadığı sürece sunucu ekibi hedef alınmaz. Sunucu sahibi asla hedef alınmaz.
+
+:::warning Gerekli izinler
+- `Kanalları Yönet` izni olmadan Discord, oluşturulan davetleri RaidProtect'e bildirmez: anti-spam hiçbir şey görmez.
+- `Sunucuyu Yönet` izni olmadan RaidProtect seri halindeki davetleri silemez.
 :::
 
 ## 🔎 Spam simülasyonu {#simulation}
@@ -220,6 +264,8 @@ Hiç kimseyi cezalandırmadan çok aktif bir kanalı sakinleştirmek için [önl
 ## 📑 Anti-spam logları {#logs}
 
 Her ceza, gerekçe olarak spam türüyle log kanalınıza gönderilir. Uyarı dışındaki tüm cezalarda silinen mesajları içeren bir dosya eklenir: indirebilir veya açabilirsiniz.
+
+Konular ve davetler için log, üyeyi belirtir ve nelerin silindiğini listeler. Üye sonraki 5 dakika içinde yenilerini oluşturursa, bunları listeleyen ikinci bir log gönderilir.
 
 <SeparatedBox>
 <Tabs>

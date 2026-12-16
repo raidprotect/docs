@@ -35,7 +35,7 @@ Naudokite komandą: ```/sanctions search [user] [moderator] [type] [reason] [dat
 
 - `[user]`: ieškoti visų konkretaus naudotojo sankcijų. Jei ši paskyra yra [dvigubų paskyrų](./alt-accounts.md) grupėje, rodomos ir susietų paskyrų sankcijos.
 - `[moderator]`: ieškoti visų sankcijų, kurias skyrė konkretus moderatorius.
-- `[type]`: filtruoti pagal sankcijos tipą (Blokavimas, Atblokavimas, Pašalinimas, Įkalinimas, Išlaisvinimas, Karantinas, Timeout, Timeout panaikinimas, Nutildymas, Nutildymo panaikinimas, Įspėjimas).
+- `[type]`: filtruoti pagal sankcijos tipą (Blokavimas, Atblokavimas, Pašalinimas, Įkalinimas, Išlaisvinimas, Karantinas, Timeout, Timeout panaikinimas, Nutildymas, Nutildymo panaikinimas, Įspėjimas, Grąžinimas į captcha).
 - `[reason]`: rasti sankciją pagal žodį ar ištrauką iš jos priežasties.
 - `[date]`: filtruoti pagal sankcijos datą.
 - `[status]`: filtruoti pagal sankcijos būseną (Aktyvi, Pasibaigusi, Atšaukta).
@@ -76,7 +76,9 @@ Po vykstančio blokavimo kortele (neterminuoto arba laikino, kuris dar nesibaig�
 
 Paskelbtas atsakymas yra pilnas, niekas neslepiama. `/modview` kortelėje nario vidinė pastaba, susietos paskyros ir paskutinė ištrinta žinutė tampa matomos visam kanalui: skelbkite ją tik komandos kanale.
 
-Paskelbtoje žinutėje mygtukais gali naudotis tik komandą paleidęs asmuo.
+Paskelbtoje žinutėje mygtukais gali naudotis tik komandą paleidęs asmuo, kol jis dar gali paleisti komandą: jo leidimai tikrinami iš naujo kiekvieną kartą spustelėjus. Išimtis paskelbtai [`/modview`](./moderation.mdx#modview) kortelei: mygtukai „**Peržiūrėti visas sankcijas**“ ir „**Pastaba**“ atsiveria ir nariams, galintiems naudoti `/sanctions` ar `/note`.
+
+Priežastis, per ilga, kad tilptų į atsakymo mygtukus (ypač su sudėtiniais emoji), atmetama su žinute.
 
 :::info
 RaidProtect kanale reikia leidimo **Siųsti žinutes** (gijoje: **Siųsti žinutes gijose**). Be jo atsakymas lieka privatus, o rodomas įspėjimas nurodo trūkstamą leidimą.

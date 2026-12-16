@@ -140,7 +140,8 @@ Tämä on RaidProtectin **antibot**: se valvoo palvelimellesi liittyviä botteja
 3. Napsauta ”**Määritä**” kohdan ”**Botit**” vieressä.
 
 - **Bottien roolit**: annetaan jokaiselle botille heti saapuessa **[automaattisten roolien](#autorole) sijaan**. Jos roolia ei ole valittu, botit saavat automaattiset roolit. **Rajat:** 1 rooli ilmaisversiossa, 15 [Premiumilla](/fi/premium).
-- **Poista luvattomat botit**: jokainen lisätty botti poistetaan palvelimelta, ellei omistaja ole [sallinut](#bypass-bot) sitä etukäteen. Oletuksena pois käytöstä, ja **vain palvelimen omistaja** voi ottaa sen käyttöön.
+- **Poista luvattomat botit**: jokainen lisätty botti poistetaan palvelimelta, ellei sitä ole [sallittu](#bypass-bot) etukäteen. Oletuksena pois käytöstä.
+- **Bottien saapumisen hallinta**: kuka voi ottaa poiston käyttöön tai pois käytöstä ja sallia botin komennolla `/bypass bot`: ”**Vain omistaja**”, ”**Todennetut ylläpitäjät**” (Ylläpitäjä-oikeus ja palvelimella avoin [Authentication Manager](./authentication-manager.mdx) -istunto) tai ”**Ylläpitäjät**” (Ylläpitäjä-oikeus riittää). Palvelimen omistaja voi aina, ja vain hän muuttaa tätä asetusta. Oletus: vain omistaja palvelimilla, joilla RaidProtect oli jo, todennetut ylläpitäjät uusilla.
 
 RaidProtect hylkää integraation hallinnoimat roolit, roolit, jotka ovat sen oman tai sinun roolisi yläpuolella, sekä roolit, jotka antavat oikeuden **Ylläpitäjä**. Rooli, jolla on moderointioikeus, hyväksytään varoituksen kanssa: varaa se luotettaville boteille.
 

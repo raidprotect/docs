@@ -16,12 +16,13 @@ ScamLens er **slått på som standard så snart RaidProtect kommer til serveren 
 
 ## ❓ Hvordan fungerer det? {#working}
 
-ScamLens sammenligner hvert bilde som postes med kjente svindelforsøk, også bilder som legges til en melding ved at den redigeres: de analyseres på samme måte som bildene i en ny melding. Ingenting leses av teksten i meldingene.
+ScamLens sammenligner hvert bilde som postes med kjente svindelforsøk, også bilder som legges til en melding ved at den redigeres: de analyseres på samme måte som bildene i en ny melding. Teksten i meldingene brukes ikke til å kjenne igjen en svindel. Den brukes bare til å finne kopier av en redigert svindelmelding: den samme teksten postet av den samme avsenderen i andre kanaler slettes sammen med den.
 
 Avhengig av treffet som finnes:
 
 - **Sikkert treff**: meldingen **slettes** umiddelbart og avsenderen **sanksjoneres**. Sanksjonsloggen oppgir kanalen det gjaldt.
-- **Usikkert treff**: meldingen slettes **for sikkerhets skyld**, uten sanksjon. Hvis bildet senere bekreftes som svindel, kan sanksjonen komme etterpå.
+- **Usikkert treff**: meldingen slettes **for sikkerhets skyld**, uten sanksjon. Meldingene som slettes på denne måten fra det samme medlemmet, danner en **hendelse**, beskrevet i én moderasjonslogg: den sendes ett minutt etter den første meldingen, med mindre medlemmet er sanksjonert i mellomtiden, og utfylles for hver nye melding (berørte kanaler, bilder skjult som spoiler). Knappene «**Sanksjoner**» og «**Ignorer**» lar teamet ditt avgjøre, med tillatelsen `Gi medlemmer timeout`. Hvis ScamLens bekrefter svindelen innen 15 minutter etter den siste meldingen, brukes sanksjonen av seg selv og noteres i loggen.
+- **Svindel bekreftet senere**: RaidProtect sletter meldingen, men sanksjonerer ikke av seg selv. Et kort i moderasjonsloggene dine viser den planlagte sanksjonen, med knappene «**Sanksjoner**» og «**Ignorer**». Du trenger tillatelsen `Gi medlemmer timeout` for å avgjøre. Etter 24 timer fra sendingen sendes ikke noe kort.
 
 Årsaken til sanksjonen er «Svindel (krypto-bilder) oppdaget». På en [Premium](/no/premium)-server får det sanksjonerte medlemmet også en direktemelding.
 

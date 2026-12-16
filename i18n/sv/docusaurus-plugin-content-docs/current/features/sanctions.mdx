@@ -35,7 +35,7 @@ Använd kommandot: ```/sanctions search [user] [moderator] [type] [reason] [date
 
 - `[user]`: sök efter alla sanktioner för en viss användare. Om kontot ingår i en grupp av [dubbelkonton](./alt-accounts.md) visas även de länkade kontonas sanktioner.
 - `[moderator]`: sök efter alla sanktioner som en viss moderator har tillämpat.
-- `[type]`: filtrera efter sanktionstyp (Ban, Hävd ban, Kick, Jail, Hävd jail, Karantän, Timeout, Hävd timeout, Mute, Unmute, Varning).
+- `[type]`: filtrera efter sanktionstyp (Ban, Hävd ban, Kick, Jail, Hävd jail, Karantän, Timeout, Hävd timeout, Mute, Unmute, Varning, Skickad tillbaka till captchan).
 - `[reason]`: hitta en sanktion via ett ord eller ett stycke i orsaken.
 - `[date]`: filtrera efter sanktionens datum.
 - `[status]`: filtrera efter sanktionens status (Aktiv, Utgången, Avbruten).
@@ -76,7 +76,9 @@ Svaren från `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats
 
 Det publicerade svaret är fullständigt, ingenting döljs. På ett `/modview`-kort blir medlemmens interna anteckning, länkade konton och senast raderade meddelande synliga för hela kanalen: publicera det i en kanal som bara är till för teamet.
 
-På det publicerade meddelandet är det bara den som körde kommandot som kan använda knapparna.
+På det publicerade meddelandet är det bara den som körde kommandot som kan använda knapparna, så länge hen fortfarande kan köra kommandot: behörigheterna kontrolleras på nytt vid varje klick. Ett undantag på ett publicerat [`/modview`](./moderation.mdx#modview)-kort: knapparna ”**Visa alla åtgärder**” och ”**Anteckning**” är också öppna för medlemmar som kan köra `/sanctions` eller `/note`.
+
+En orsak som är för lång för att rymmas i svarets knappar (särskilt med sammansatta emojis) avvisas med ett meddelande.
 
 :::info
 RaidProtect behöver behörigheten **Skicka meddelanden** i kanalen (**Skicka meddelanden i trådar** i en tråd). Utan den förblir svaret privat, med en varning som anger vilken behörighet som saknas.

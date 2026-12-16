@@ -16,12 +16,13 @@ ScamLens er **aktiveret som standard, så snart RaidProtect kommer til din serve
 
 ## ❓ Hvordan virker det? {#working}
 
-ScamLens sammenligner hvert billede, der bliver sendt, med kendt svindel, også billeder, der er føjet til en besked ved at redigere den: de analyseres som billederne i en ny besked. Intet af beskedernes tekst læses.
+ScamLens sammenligner hvert billede, der bliver sendt, med kendt svindel, også billeder, der er føjet til en besked ved at redigere den: de analyseres som billederne i en ny besked. Beskedernes tekst bruges ikke til at genkende svindel. Den bruges kun til at finde kopier af en redigeret svindelbesked: den samme tekst, sendt af den samme forfatter i andre kanaler, slettes sammen med den.
 
 Afhængigt af det match, der findes:
 
 - **Sikkert match:** beskeden **slettes** med det samme, og afsenderen **sanktioneres**. Sanktionsloggen angiver den berørte kanal.
-- **Usikkert match:** beskeden slettes **for en sikkerheds skyld**, uden sanktion. Hvis billedet senere bekræftes som svindel, kan sanktionen komme senere.
+- **Usikkert match:** beskeden slettes **for en sikkerheds skyld**, uden sanktion. Beskeder, der slettes på denne måde fra samme medlem, udgør en **hændelse**, som beskrives i én moderationslog: den sendes et minut efter den første besked, medmindre medlemmet er blevet sanktioneret i mellemtiden, og udvides derefter ved hver ny besked (berørte kanaler, billeder skjult som spoiler). Knapperne »**Sanktionér**« og »**Ignorér**« lader dit team afgøre det, med tilladelsen `Sæt medlemmer på timeout`. Hvis ScamLens bekræfter svindlen inden for 15 minutter efter den sidste besked, anvendes sanktionen af sig selv og noteres i loggen.
+- **Svindel bekræftet senere:** RaidProtect sletter beskeden, men sanktionerer ikke af sig selv. Et kort i dine moderationslogs viser den planlagte sanktion med knapperne »**Sanktionér**« og »**Ignorér**«. Tilladelsen `Sæt medlemmer på timeout` kræves for at afgøre det. Efter 24 timer fra afsendelsen sendes der intet kort.
 
 Sanktionens årsag er »Svindel (kryptobilleder) opdaget«. På en [Premium](/da/premium)-server får det sanktionerede medlem også en privat besked.
 

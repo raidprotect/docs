@@ -31,6 +31,8 @@ Chống spam **bị tắt theo mặc định**. Nó được bật trong lúc ch
 Chống spam nằm trong thẻ “**Bảo vệ**” của `/settings`. Màn hình của nó là một menu, với một mục cho mỗi loại spam:
 
 - “**Tin nhắn**”: spam trong các kênh (flood, trùng lặp, liên kết, nhắc đến, selfbot…). Màn hình của mục này gom công tắc, các hình phạt, mẫu có sẵn, thời lượng mặc định, tin nhắn công khai về hình phạt và phần mô phỏng.
+- “**Luồng và bài đăng**”: tạo hàng loạt luồng và bài đăng diễn đàn (xem [Chống spam luồng](#threads)).
+- “**Lời mời**”: tạo hàng loạt lời mời (xem [Chống spam lời mời](#invites)).
 - “**Lượt vào**”: lượng lớn thành viên vào cùng lúc do [Auto RaidMode](./raid-mode.md) xử lý, và nút của mục này sẽ mở nó.
 
 Bên dưới các mục, “**Bỏ qua**” gom các kênh, vai trò và thành viên mà không chống spam nào trong menu giám sát.
@@ -165,7 +167,7 @@ Các hình phạt có thời lượng (mute, timeout, jail) dùng **thời lư�
 **Thời lượng riêng cho một nhóm hoặc một trình kích hoạt:** trong cửa sổ mở bởi “**Chỉnh sửa**” (hoặc bởi chế độ nâng cao), chọn một “**Thời lượng**”, hoặc nhập một “**Thời lượng tùy chỉnh**”. Tùy chọn “**Mặc định (thời lượng chung)**” quay về thời lượng mặc định.
 
 :::info
-- Một thời lượng tùy chỉnh phải **tối thiểu 5 phút**.
+- Một thời lượng tùy chỉnh phải **tối thiểu 1 phút**.
 - “**Vĩnh viễn**” trên một Timeout được đưa về 28 ngày, mức tối đa Discord cho phép.
 - Thời lượng bị bỏ qua với các hình phạt không có thời lượng (cảnh cáo, đuổi, softban, cấm).
 - Khi spam nhiều kênh tiếp quản, thời lượng của nó được áp dụng.
@@ -183,6 +185,48 @@ Theo mặc định, mỗi hình phạt của chống spam được thông báo b
 
 :::info
 Thiết lập này được dùng chung với [bộ lọc hình ảnh ScamLens](./scam-images.md): tắt nó cũng ẩn các thông báo về hình ảnh lừa đảo bị xóa.
+:::
+
+## 🧵 Chống spam luồng {#threads}
+
+Một thành viên tạo quá nhiều luồng hoặc bài đăng diễn đàn trong thời gian ngắn sẽ nhận hình phạt do bạn chọn. Các luồng trong loạt đó bị xóa, cũng như những luồng họ tạo trong 5 phút tiếp theo.
+
+1. Dùng [lệnh `/settings`](../setup.md#settings).
+2. Mở thẻ “**Bảo vệ**”.
+3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
+4. Nhấp vào “**Cấu hình**” bên cạnh “**Luồng và bài đăng**”.
+5. Nhấp vào “**Bật**”, rồi chỉnh “**Ngưỡng**” và “**Hình phạt**”.
+
+- **Ngưỡng**: 3, 5, 10 hoặc 20 luồng và bài đăng do cùng một thành viên tạo trong 60 giây. Mặc định là 5.
+- **Hình phạt**: có thể dùng mọi hình phạt, mặc định là jail. Với hình phạt có thời hạn, hãy chọn một thời hạn hoặc nhập thời hạn của bạn (tối thiểu 1 phút). “**Chỉ xóa luồng**” xóa các luồng mà không phạt thành viên.
+
+Các kênh, vai trò và thành viên được chống spam bỏ qua cũng áp dụng ở đây: một luồng theo kênh hoặc diễn đàn của nó. Khi chưa bỏ qua vai trò hay thành viên nào, đội ngũ máy chủ không bị nhắm tới, và quyền `Quản lý luồng` được tính là đội ngũ. Bot và chủ sở hữu máy chủ không bao giờ bị nhắm tới.
+
+:::warning Quyền bắt buộc
+Nếu thiếu quyền `Quản lý luồng`, RaidProtect không thể xóa các luồng trong loạt và không thấy được các luồng riêng tư.
+:::
+
+## 🔗 Chống spam lời mời {#invites}
+
+Một thành viên tạo quá nhiều lời mời trong thời gian ngắn sẽ nhận hình phạt do bạn chọn. Các lời mời trong loạt đó bị xóa, cũng như những lời mời họ tạo trong 5 phút tiếp theo.
+
+1. Dùng [lệnh `/settings`](../setup.md#settings).
+2. Mở thẻ “**Bảo vệ**”.
+3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
+4. Nhấp vào “**Cấu hình**” bên cạnh “**Lời mời**”.
+5. Nhấp vào “**Bật**”, rồi chỉnh “**Ngưỡng**”, “**Bot**” và “**Hình phạt**”.
+
+Màn hình này cũng mở được từ [lệnh `/invites`](./invites.md), cùng với [giới hạn tự động](./invites.md#auto-limit) của lời mời. Hai thiết lập này độc lập với nhau: giới hạn giữ máy chủ dưới một số lượng lời mời, chống spam phạt người tạo quá nhiều lời mời cùng lúc.
+
+- **Ngưỡng**: 3, 5, 10 hoặc 20 lời mời do cùng một thành viên tạo trong 60 giây, hoặc một số tùy bạn từ 2 đến 50. Mặc định là 5.
+- **Bot**: bot tạo lời mời (theo dõi lời mời, hợp tác) mặc định bị bỏ qua. Bạn có thể tính nó như thành viên: khi đó quyền của bot không còn bảo vệ nó, chỉ mục “**Bỏ qua**” và một vai trò cao hơn RaidProtect mới bảo vệ được.
+- **Hình phạt**: có thể dùng mọi hình phạt, mặc định là jail. Với hình phạt có thời hạn, hãy chọn một thời hạn hoặc nhập thời hạn của bạn (tối thiểu 1 phút). “**Chỉ xóa lời mời**” xóa các lời mời mà không phạt thành viên.
+
+Các kênh, vai trò và thành viên được chống spam bỏ qua cũng áp dụng ở đây. Khi chưa bỏ qua vai trò hay thành viên nào, đội ngũ máy chủ không bị nhắm tới. Chủ sở hữu máy chủ không bao giờ bị nhắm tới.
+
+:::warning Quyền bắt buộc
+- Nếu thiếu quyền `Quản lý kênh`, Discord không báo cho RaidProtect các lời mời được tạo: chống spam không thấy gì.
+- Nếu thiếu quyền `Quản lý máy chủ`, RaidProtect không thể xóa các lời mời trong loạt.
 :::
 
 ## 🔎 Mô phỏng một vụ spam {#simulation}
@@ -220,6 +264,8 @@ RaidProtect làm việc cùng **AutoMod của Discord**:
 ## 📑 Nhật ký của chống spam {#logs}
 
 Mỗi hình phạt được gửi vào kênh nhật ký của bạn, kèm loại spam làm lý do. Với mọi hình phạt trừ cảnh cáo, một tệp chứa các tin nhắn đã xóa được đính kèm: bạn có thể tải xuống hoặc mở rộng nó.
+
+Với luồng và lời mời, nhật ký nêu tên thành viên và liệt kê những gì đã bị xóa. Nếu thành viên tạo thêm trong 5 phút tiếp theo, một nhật ký thứ hai sẽ liệt kê chúng.
 
 <SeparatedBox>
 <Tabs>

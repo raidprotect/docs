@@ -76,6 +76,10 @@ Cada eliminación queda anotada en el registro de auditoría de Discord. Si tien
 Sin el permiso **Gestionar servidor**, RaidProtect no puede eliminar ninguna invitación, y el panel lo indica.
 :::
 
+## 🛡️ Antispam de las invitaciones {#antispam}
+
+Un miembro que crea demasiadas invitaciones en poco tiempo es sancionado, y las invitaciones de la ráfaga se eliminan. El ajuste se abre desde `/invites` o desde el anti-spam de `/settings`: ver [Antispam de las invitaciones](./anti-spam.mdx#invites).
+
 ## 🧹 Prune de invitaciones <span className="badge-experiment">Experimental</span> {#prune}
 
 El prune está en pruebas en algunos servidores. El botón “**Prune**”, debajo del panel, elimina de una vez las invitaciones que cumplen **todas** las condiciones elegidas:

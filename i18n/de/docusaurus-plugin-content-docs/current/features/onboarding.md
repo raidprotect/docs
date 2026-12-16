@@ -140,7 +140,8 @@ Das ist der **Antibot** von RaidProtect: Er kontrolliert die Bots, die Ihrem Ser
 3. Klicken Sie neben „**Bots**“ auf „**Konfigurieren**“.
 
 - **Rollen der Bots**: werden jedem Bot direkt bei seiner Ankunft **anstelle** der [automatischen Rollen](#autorole) vergeben. Ohne gewählte Rolle erhalten die Bots die automatischen Rollen. **Grenzen:** 1 Rolle in der kostenlosen Version, 15 mit [Premium](/de/premium).
-- **Nicht freigegebene Bots kicken**: Jeder hinzugefügte Bot wird gekickt, es sei denn, der Eigentümer hat ihn zuvor [freigegeben](#bypass-bot). Standardmäßig deaktiviert, **nur der Eigentümer des Servers** kann die Option aktivieren.
+- **Nicht freigegebene Bots kicken**: Jeder hinzugefügte Bot wird gekickt, es sei denn, er wurde zuvor [freigegeben](#bypass-bot). Standardmäßig deaktiviert.
+- **Verwaltung der Bot-Ankunft**: wer den Kick aktivieren oder deaktivieren und einen Bot mit `/bypass bot` freigeben darf: „**Nur Besitzer**“, „**Authentifizierte Administratoren**“ (Administrator-Berechtigung und eine offene [Authentication-Manager](./authentication-manager.mdx)-Sitzung auf dem Server) oder „**Administratoren**“ (die Administrator-Berechtigung genügt). Der Eigentümer des Servers darf es immer, und nur er ändert diese Einstellung. Standard: nur Besitzer auf Servern, die RaidProtect schon hatten, authentifizierte Administratoren auf neuen.
 
 RaidProtect lehnt Rollen ab, die von einer Integration verwaltet werden, Rollen über seiner eigenen oder Ihrer und Rollen, die die Berechtigung **Administrator** gewähren. Eine Rolle mit einer Moderationsberechtigung wird mit einer Warnung akzeptiert: Behalten Sie sie vertrauenswürdigen Bots vor.
 

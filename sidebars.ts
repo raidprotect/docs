@@ -17,7 +17,6 @@ const sidebars: SidebarsConfig = {
         {
             type: 'doc',
             id: 'changelog',
-            customProps: {anchor: '3-7-0'},
         },
         {
             type: 'doc',
@@ -42,6 +41,11 @@ const sidebars: SidebarsConfig = {
                 {
                     type: 'doc',
                     id: 'features/onboarding',
+                },
+                {
+                    type: 'doc',
+                    id: 'features/spammer-flag',
+                    customProps: {badges: ['premium']},
                 },
                 {
                     type: 'doc',

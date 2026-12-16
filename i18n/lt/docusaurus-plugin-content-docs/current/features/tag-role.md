@@ -70,9 +70,9 @@ Pakopos atlygina nariams, kurie išlaiko serverio žymą: po Jūsų pasirinkto n
 Norėdami jas nustatyti, įvykdykite `/tagrole` (arba atidarykite Tag rolę `/settings`), tada atidarykite eilutę „**Pakopos**“.
 
 - **Žymos rolė**: pirmoji pakopa, suteikiama, kai tik narys parodo žymą.
-- **Tolesnės pakopos**: pridėkite rolę parinkiklyje, tada pasirinkite jos nešiojimo laiką (`0`, `1h`, `7d`, `1mo`... iki 1 metų). Pašalinkite rolę iš parinkiklio, kad ištrintumėte jos pakopą.
+- **Tolesnės pakopos**: pridėkite rolę parinkiklyje, tada pasirinkite jos nešiojimo laiką su „**Keisti nešiojimo laikus**“. `0` suteikia rolę, vos narys parodo žymą. Kitu atveju įrašykite trukmę su vienetais `m` (minutės), `h` (valandos), `d` (dienos), `w` (savaitės), `mo` (mėnesiai) arba `y` (metai), iki 1 metų (pavyzdžiai: `1h`, `7d`, `1mo`). Pašalinkite rolę iš parinkiklio, kad ištrintumėte jos pakopą.
 - **Kaupiamos arba keičiamos pakopos**: narys išlaiko kiekvieną pasiektą pakopą arba tik aukščiausią. Žymos rolė išlieka abiem atvejais.
-- **Atidėjimo laikas**: jei narys grąžina žymą iki šio laiko pabaigos, jis išlaiko savo roles ir stažą. Kitaip jis praranda visas pakopų roles ir pradeda iš naujo.
+- **Atidėjimo laikas**: jei narys grąžina žymą iki šio laiko pabaigos, jis išlaiko savo roles ir stažą. Kitaip jis praranda visas pakopų roles ir pradeda iš naujo. Galimi pasirinkimai: jokio, 30 sekundžių, 1, 5, 15 ar 30 minučių, 1 valanda.
 - <span className="badge-premium">Premium</span> **Pakopų skelbimas**: žinutė Jūsų pasirinktame kanale, kurioje paminimas narys, kai jis pasiekia pakopą. Žinutę galima pritaikyti naudojant kintamuosius, pvz., `{user.mention}`, `{role.mention}` ar `{duration}`.
 
 | | Nemokama | Premium |
@@ -81,7 +81,11 @@ Norėdami jas nustatyti, įvykdykite `/tagrole` (arba atidarykite Tag rolę `/se
 | Atidėjimo laikas | Iki 1 minutės | Iki 1 valandos |
 | Pakopų skelbimas | ❌ | ✅ |
 
-Pakopos, viršijančios nemokamą ribą, išsaugomos, jei serveris praranda Premium, tačiau netaikomos, kol jis negrįš.
+Pakopos, viršijančios nemokamą ribą, išsaugomos, jei serveris praranda Premium, tačiau netaikomos, kol jis negrįš: ekranas nurodo susijusią pakopą.
+
+Narys, kuris jau turi žymos rolę, kai įjungiate pakopas, gauna **30 dienų paskolinto stažo**: laikoma, kad jis žymą nešioja jau 30 dienų.
+
+Ekranas taip pat perspėja, kai pakopos rolės suteikti neįmanoma: rolė **ištrinta** Discord (ištrinkite šią pakopą), rolė **valdoma programos** arba serverio boosto, rolė **aukščiau už RaidProtect rolę** arba trūksta leidimo „**Tvarkyti roles**“.
 
 ### Nario stažas {#seniority}
 
@@ -90,7 +94,7 @@ Stažas skaičiuojamas nuo akimirkos, kai RaidProtect pamato narį su žyma. Nar
 Mygtukas „**Nario stažas**“ nustato šį stažą rankiniu būdu: pasirinkite narį ir kiek laiko jis rodo žymą (`0` jį paleidžia iš naujo nuo dabar). Jis gauna pakopas, kurias šis stažas pasiekia, ir praranda kitas. Narys turi rodyti serverio žymą.
 
 :::info
-Jei RaidProtect nebegali valdyti žymos rolės (pašalintas leidimas „**Tvarkyti roles**“, rolė perkelta aukščiau už jo rolę arba ištrinta), Tag rolė išjungiama, o Jūsų žurnaluose nurodoma kodėl. Ištrinta pakopa lieka nariams, kurie ją jau turi: prireikus pašalinkite rolę per Discord.
+Jei RaidProtect nebegali suteikti žymos rolės (pašalintas leidimas „**Tvarkyti roles**“, rolė perkelta aukščiau už jo rolę arba jai suteiktas moderavimo leidimas), Tag rolė sustabdoma: jos nustatymas išsaugomas, ekrane ir Jūsų žurnaluose nurodoma kodėl, o išsprendus problemą ji vėl pradeda veikti pati. Jei rolė ištrinta, pasirinkite kitą. Ištrinta pakopa lieka nariams, kurie ją jau turi: prireikus pašalinkite rolę per Discord.
 :::
 
 ## Dažniausiai užduodami klausimai {#faq}
@@ -102,6 +106,10 @@ Jei RaidProtect nebegali valdyti žymos rolės (pašalintas leidimas „**Tvarky
 ### Kodėl mano rolė atmetama?
 
 Tag rolė negali būti rolė, kurią jau naudoja RaidProtect, programėlės valdoma rolė, rolė, esanti aukščiau už RaidProtect ar jus, ar rolė su jautriais leidimais. Po klaida mygtukas „**Pašalinti šiuos leidimus**“ pašalina juos iš rolės už jus: reikia leidimo **Tvarkyti roles** ir už šią aukštesnės rolės, o negalite pašalinti leidimo, kurio pats neturite. RaidProtect taip pat turi galėti keisti šią rolę.
+
+### Kaip veikia Tag rolės pakopos?
+
+Žymos rolė yra pirmoji pakopa. Kiekviena kita rolė suteikiama po Jūsų pasirinkto žymos nešiojimo laiko, iki 1 metų. Jei narys nuima žymą ir vėl ją uždeda iki atidėjimo laiko pabaigos, jis išlaiko savo roles ir stažą, kitaip pradeda iš naujo. Nemokami serveriai turi 1 pakopą be žymos rolės ir ne daugiau kaip 1 minutės atidėjimą, Premium serveriai 4 pakopas ir 1 valandą. Žr. [Pakopos](#tiers).
 
 ### Kas gali konfigūruoti Tag rolę?
 

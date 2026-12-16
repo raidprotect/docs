@@ -70,9 +70,9 @@ Portaat palkitsevat jäsenet, jotka pitävät palvelimen tagia: valitsemasi ajan
 Määritä ne komennolla `/tagrole` (tai avaa Tagirooli komennossa `/settings`) ja avaa rivi ”**Portaat**”.
 
 - **Tagirooli**: ensimmäinen porras, annetaan heti, kun jäsen näyttää tagin.
-- **Seuraavat portaat**: lisää rooli valitsimessa ja valitse sen pitoaika (`0`, `1h`, `7d`, `1mo` jne., enintään 1 vuosi). Poista rooli valitsimesta poistaaksesi sen portaan.
+- **Seuraavat portaat**: lisää rooli valitsimessa ja valitse sen pitoaika painikkeella ”**Muokkaa pitoaikoja**”. `0` antaa roolin heti, kun jäsen näyttää tagin. Muuten kirjoita kesto yksiköillä `m` (minuutit), `h` (tunnit), `d` (päivät), `w` (viikot), `mo` (kuukaudet) tai `y` (vuosi), enintään 1 vuosi (esimerkit: `1h`, `7d`, `1mo`). Poista rooli valitsimesta poistaaksesi sen portaan.
 - **Portaat kertyvät tai korvautuvat**: jäsen pitää jokaisen saavuttamansa portaan tai vain korkeimman. Tagirooli säilyy kummassakin tapauksessa.
-- **Armoaika**: jos jäsen ottaa tagin takaisin ennen tämän ajan päättymistä, hän pitää roolinsa ja tagiaikansa. Muuten hän menettää kaikki porrasroolit ja aloittaa alusta.
+- **Armoaika**: jos jäsen ottaa tagin takaisin ennen tämän ajan päättymistä, hän pitää roolinsa ja tagiaikansa. Muuten hän menettää kaikki porrasroolit ja aloittaa alusta. Vaihtoehdot: ei mitään, 30 sekuntia, 1, 5, 15 tai 30 minuuttia, 1 tunti.
 - <span className="badge-premium">Premium</span> **Porrasilmoitus**: viesti valitsemallasi kanavalla, joka mainitsee jäsenen, kun hän saavuttaa portaan. Viestiä voi mukauttaa muuttujilla, kuten `{user.mention}`, `{role.mention}` tai `{duration}`.
 
 | | Ilmainen | Premium |
@@ -81,7 +81,11 @@ Määritä ne komennolla `/tagrole` (tai avaa Tagirooli komennossa `/settings`) 
 | Armoaika | Enintään 1 minuutti | Enintään 1 tunti |
 | Porrasilmoitus | ❌ | ✅ |
 
-Ilmaisen rajan ylittävät portaat säilyvät, jos palvelin menettää Premiumin, mutta ne eivät ole voimassa ennen kuin se palaa.
+Ilmaisen rajan ylittävät portaat säilyvät, jos palvelin menettää Premiumin, mutta ne eivät ole voimassa ennen kuin se palaa: näyttö ilmoittaa, mitä porrasta asia koskee.
+
+Jäsen, jolla on jo tagirooli portaiden käyttöönottohetkellä, saa **30 päivää lainattua tagiaikaa**: häntä pidetään tagin kantajana 30 päivän ajalta.
+
+Näyttö varoittaa myös, kun porrasroolia ei voi antaa: rooli **poistettu** Discordista (poista tämä porras), rooli, jota **sovellus hallinnoi** tai palvelimen tehostus, rooli **RaidProtectin roolin yläpuolella** tai ”**Hallinnoi rooleja**” -oikeus puuttuu.
 
 ### Jäsenen tagiaika {#seniority}
 
@@ -90,7 +94,7 @@ Tagiaika lasketaan siitä hetkestä, kun RaidProtect näkee jäsenellä tagin. P
 Painike ”**Jäsenen tagiaika**” asettaa tämän ajan käsin: valitse jäsen ja kuinka kauan hän on näyttänyt tagia (`0` aloittaa laskennan alusta tästä hetkestä). Hän saa portaat, jotka tämä aika saavuttaa, ja menettää muut. Jäsenen on näytettävä palvelimen tagia.
 
 :::info
-Jos RaidProtect ei enää voi hallita tagiroolia (”**Hallinnoi rooleja**” -oikeus poistettu, rooli sijoitettu sen yläpuolelle tai poistettu), Tagirooli poistetaan käytöstä ja lokit kertovat syyn. Poistettu porras säilyy jäsenillä, joilla se jo on: poista rooli tarvittaessa Discordista.
+Jos RaidProtect ei enää voi antaa tagiroolia (”**Hallinnoi rooleja**” -oikeus poistettu, rooli sijoitettu sen yläpuolelle tai rooli, joka on saanut moderointioikeuden), Tagirooli keskeytetään: sen asetukset säilyvät, näyttö ja lokisi kertovat syyn, ja se jatkuu itsestään, kun ongelma on korjattu. Jos rooli on poistettu, valitse toinen. Poistettu porras säilyy jäsenillä, joilla se jo on: poista rooli tarvittaessa Discordista.
 :::
 
 ## Usein kysytyt kysymykset {#faq}
@@ -102,6 +106,10 @@ Havaitsemme tagin jäsenen profiilin seuraavassa päivityksessä. Kunnes hän mu
 ### Miksi rooliani ei hyväksytä?
 
 Tagirooli ei voi olla rooli, jota RaidProtect jo käyttää, sovelluksen hallinnoima rooli, RaidProtectin tai sinun yläpuolellasi oleva rooli, eikä rooli, jolla on arkaluonteisia oikeuksia. Virheen alla ”**Poista nämä oikeudet**” -painike poistaa ne roolilta puolestasi: tarvitset **Hallinnoi rooleja** -oikeuden ja tätä korkeamman roolin, etkä voi poistaa oikeutta, jota sinulla itselläsi ei ole. RaidProtectin täytyy myös pystyä muokkaamaan tätä roolia.
+
+### Miten Tagiroolin portaat toimivat?
+
+Tagirooli on ensimmäinen porras. Jokainen seuraava rooli annetaan valitsemasi tagin pitoajan jälkeen, enintään 1 vuoden kuluttua. Jos jäsen poistaa tagin ja ottaa sen takaisin ennen armoajan päättymistä, hän pitää roolinsa ja tagiaikansa; muuten hän aloittaa alusta. Ilmaisilla palvelimilla on 1 porras tagiroolin lisäksi ja enintään 1 minuutti armoaikaa, Premium-palvelimilla 4 porrasta ja 1 tunti. Katso [Portaat](#tiers).
 
 ### Kuka voi määrittää Tagiroolin?
 

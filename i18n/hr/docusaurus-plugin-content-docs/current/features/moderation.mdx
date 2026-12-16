@@ -41,6 +41,8 @@ Zamijenite `(user)` željenim spominjanjem ili ID-om.
 
 Uz opciju `[public]` ili gumb „**Objavi javno**“ ispod kartice [objavljujete karticu u kanalu](./sanctions.mdx#public) kako bi je cijeli tim mogao pregledati. Objavljuje se cijela: uključujući internu bilješku, povezane račune i posljednju izbrisanu poruku. Gumb najprije otvara prozor za potvrdu, a zatim briše vašu privatnu kopiju.
 
+Na objavljenoj kartici gumbi „**Prikaži sve sankcije**“ i „**Bilješka**“ otvaraju se i članovima koji mogu izvršiti `/sanctions` ili `/note`.
+
 :::tip
 Naredba je dostupna i putem kontekstnog izbornika: desni klik na profil → **Aplikacije** → **Open Modview**.
 :::
@@ -55,7 +57,7 @@ Otvara se prozor u kojem možete navesti:
 - **Razlog**: razlog sankcije.
 - **Opcije**: „**Neka sankcija bude tiha**“ ne šalje privatnu poruku sankcioniranoj osobi. „**Izbriši njegove pozivnice**“ briše pozivnice koje je član izradio, za ban, softban, izbacivanje ili jail; ako je polje prazno, odlučuje [postavka poslužitelja](./sanctions.mdx#delete-invites).
 
-Ponuđene vrste ovise o vašim dopuštenjima za svaku naredbu (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), uključujući postavke Discordovih Integracija. Jail se pojavljuje samo ako je podešena [uloga Jail](./sanctions.mdx#jail).
+Ponuđene vrste ovise o vašim dopuštenjima za svaku naredbu (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), uključujući postavke Discordovih Integracija. Jail se pojavljuje samo ako je podešena [uloga Jail](./sanctions.mdx#jail). Za bota se nude samo ban, softban, izbacivanje i privremeno isključivanje.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Banovanje korisnika {#ban}
 

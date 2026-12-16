@@ -41,6 +41,8 @@ import Icon from "@site/src/components/Icon";
 
 `[public]` 옵션이나 화면 아래의 “**공개로 전환**” 버튼을 사용하면 [화면을 채널에 공개](./sanctions.mdx#public)해서 팀 전체가 볼 수 있어요. 내부 메모, 연결된 계정, 마지막으로 삭제된 메시지까지 전부 공개돼요. 버튼을 누르면 먼저 확인 창이 열리고, 그다음 나만 볼 수 있던 사본이 삭제돼요.
 
+공개된 카드에서는 “**모든 제재 보기**”와 “**메모**” 버튼을 `/sanctions`나 `/note`를 실행할 수 있는 멤버도 사용할 수 있어요.
+
 :::tip
 컨텍스트 메뉴로도 사용할 수 있어요. 프로필을 마우스 오른쪽 클릭하고 **앱** → **Modview 열기**를 선택하세요.
 :::
@@ -55,7 +57,7 @@ import Icon from "@site/src/components/Icon";
 - **사유**: 제재 사유예요.
 - **옵션**: “**제재를 조용히 적용**”은 제재받는 사람에게 DM을 보내지 않아요. “**초대 링크 삭제**”는 차단, 소프트밴, 추방, Jail에서 멤버가 만든 초대 링크를 삭제해요. 비워 두면 [서버 설정](./sanctions.mdx#delete-invites)을 따라요.
 
-표시되는 유형은 각 명령어(`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`)에 대한 내 권한에 따라 달라요. Discord 연동 설정도 포함돼요. Jail은 [Jail 역할](./sanctions.mdx#jail)이 설정되어 있을 때만 나타나요.
+표시되는 유형은 각 명령어(`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`)에 대한 내 권한에 따라 달라요. Discord 연동 설정도 포함돼요. Jail은 [Jail 역할](./sanctions.mdx#jail)이 설정되어 있을 때만 나타나요. 봇에게는 차단, 소프트밴, 추방, 타임아웃만 표시돼요.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> 사용자 차단하기 {#ban}
 

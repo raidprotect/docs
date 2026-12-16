@@ -76,6 +76,10 @@ O servidor já passa do limite escolhido? O painel indica isso: na próxima cria
 Sem a permissão **Gerenciar servidor**, o RaidProtect não consegue excluir nenhum convite, e o painel sinaliza isso.
 :::
 
+## 🛡️ Antispam dos convites {#antispam}
+
+Um membro que cria convites demais em pouco tempo é sancionado, e os convites da rajada são excluídos. O ajuste abre pelo `/invites` ou pelo anti-spam do `/settings`: veja [Antispam dos convites](./anti-spam.mdx#invites).
+
 ## 🧹 Prune de convites <span className="badge-experiment">Experimentação</span> {#prune}
 
 O prune está em teste em alguns servidores. O botão “**Prune**”, abaixo do painel, exclui de uma só vez os convites que atendem a **todas** as condições escolhidas:

@@ -16,12 +16,13 @@ ScamLens est **activé par défaut dès que RaidProtect arrive sur votre serveur
 
 ## ❓ Comment ça marche ? {#working}
 
-ScamLens compare chaque image postée aux arnaques connues, y compris les images ajoutées à un message en le modifiant : elles sont analysées comme celles d'un nouveau message. Rien n'est lu du texte des messages.
+ScamLens compare chaque image postée aux arnaques connues, y compris les images ajoutées à un message en le modifiant : elles sont analysées comme celles d'un nouveau message. Le texte des messages ne sert pas à reconnaître une arnaque. Il sert seulement à retrouver les copies d'un message d'arnaque modifié : le même texte posté par le même auteur dans d'autres salons est supprimé avec lui.
 
 Selon la correspondance trouvée :
 
 - **Correspondance certaine** : le message est **supprimé** immédiatement et son auteur est **sanctionné**. Le log de sanction précise le salon touché.
-- **Correspondance incertaine** : le message est supprimé **par précaution**, sans sanction. Si l'image est confirmée comme une arnaque par la suite, la sanction peut arriver plus tard.
+- **Correspondance incertaine** : le message est supprimé **par précaution**, sans sanction. Les messages ainsi supprimés d'un même membre forment un **incident**, décrit dans un seul log de modération : il part une minute après le premier message, sauf si le membre a été sanctionné entre-temps, puis se complète à chaque nouveau message (salons touchés, images masquées en spoiler). Ses boutons “**Sanctionner**” et “**Ignorer**” laissent votre équipe trancher, avec la permission `Exclure temporairement`. Si ScamLens confirme l'arnaque dans les 15 minutes qui suivent le dernier message, la sanction est appliquée d'elle-même et notée dans le log.
+- **Arnaque confirmée plus tard** : RaidProtect supprime le message mais ne sanctionne pas de lui-même. Une carte dans vos logs de modération indique la sanction prévue, avec les boutons “**Sanctionner**” et “**Ignorer**”. Il faut la permission `Exclure temporairement` pour trancher. Passé 24 heures après l'envoi, aucune carte n'est envoyée.
 
 Le motif de sanction est « Arnaque (Images Crypto) détectée ». Sur un serveur [Premium](/premium), le membre sanctionné reçoit aussi un message privé.
 

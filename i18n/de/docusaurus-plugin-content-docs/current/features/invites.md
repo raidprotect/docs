@@ -76,6 +76,10 @@ Der Server liegt bereits über dem gewählten Limit? Das Panel zeigt es an: Bei 
 Ohne die Berechtigung **Server verwalten** kann RaidProtect keine Einladung löschen, und das Panel weist darauf hin.
 :::
 
+## 🛡️ Anti-Spam für Einladungen {#antispam}
+
+Ein Mitglied, das in kurzer Zeit zu viele Einladungen erstellt, wird sanktioniert, und die Einladungen der Serie werden gelöscht. Die Einstellung öffnet sich über `/invites` oder über den Anti-Spam in `/settings`: siehe [Anti-Spam für Einladungen](./anti-spam.mdx#invites).
+
 ## 🧹 Prune der Einladungen <span className="badge-experiment">Experiment</span> {#prune}
 
 Der Prune wird auf einigen Servern getestet. Die Schaltfläche „**Prune**“ unter dem Panel löscht auf einmal die Einladungen, die **alle** gewählten Bedingungen erfüllen:

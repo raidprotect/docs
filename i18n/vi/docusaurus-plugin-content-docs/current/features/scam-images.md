@@ -16,12 +16,13 @@ ScamLens được **bật mặc định ngay khi RaidProtect vào máy chủ c�
 
 ## ❓ Cách hoạt động {#working}
 
-ScamLens so sánh mọi hình ảnh được đăng với các vụ lừa đảo đã biết, kể cả những hình ảnh được thêm vào một tin nhắn khi chỉnh sửa nó: chúng được phân tích như hình ảnh của một tin nhắn mới. Không có phần văn bản nào của tin nhắn được đọc.
+ScamLens so sánh mọi hình ảnh được đăng với các vụ lừa đảo đã biết, kể cả những hình ảnh được thêm vào một tin nhắn khi chỉnh sửa nó: chúng được phân tích như hình ảnh của một tin nhắn mới. Văn bản của tin nhắn không dùng để nhận ra một vụ lừa đảo. Nó chỉ dùng để tìm các bản sao của một tin nhắn lừa đảo đã bị chỉnh sửa: cùng văn bản do cùng tác giả đăng ở các kênh khác sẽ bị xóa cùng với nó.
 
 Tùy theo kết quả khớp tìm được:
 
 - **Khớp chắc chắn**: tin nhắn bị **xóa** ngay lập tức và tác giả bị **xử phạt**. Nhật ký hình phạt nêu rõ kênh bị ảnh hưởng.
-- **Khớp không chắc chắn**: tin nhắn bị xóa **để phòng ngừa**, không có hình phạt. Nếu sau đó hình ảnh được xác nhận là lừa đảo, hình phạt có thể đến muộn hơn.
+- **Khớp không chắc chắn**: tin nhắn bị xóa **để phòng ngừa**, không có hình phạt. Các tin nhắn bị xóa như vậy của cùng một thành viên tạo thành một **sự cố**, được mô tả trong một log kiểm duyệt duy nhất: log được gửi một phút sau tin nhắn đầu tiên, trừ khi thành viên đã bị xử phạt trong thời gian đó, rồi được bổ sung sau mỗi tin nhắn mới (các kênh bị ảnh hưởng, hình ảnh được ẩn dưới dạng spoiler). Hai nút “**Xử phạt**” và “**Bỏ qua**” để đội ngũ của bạn quyết định, với quyền `Loại trừ tạm thời`. Nếu ScamLens xác nhận là lừa đảo trong vòng 15 phút sau tin nhắn cuối cùng, hình phạt được tự động áp dụng và ghi chú trong log.
+- **Lừa đảo được xác nhận muộn hơn**: RaidProtect xóa tin nhắn nhưng không tự xử phạt. Một thẻ trong log kiểm duyệt của bạn cho biết hình phạt dự kiến, kèm hai nút “**Xử phạt**” và “**Bỏ qua**”. Cần quyền `Loại trừ tạm thời` để quyết định. Sau 24 giờ kể từ khi gửi, không có thẻ nào được gửi.
 
 Lý do hình phạt là “Phát hiện lừa đảo (Hình ảnh Crypto)”. Trên một máy chủ [Premium](/vi/premium), thành viên bị xử phạt cũng nhận một tin nhắn riêng.
 

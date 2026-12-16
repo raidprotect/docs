@@ -35,7 +35,7 @@ Gunakan perintah: ```/sanctions search [user] [moderator] [type] [reason] [date]
 
 - `[user]`: cari semua sanksi seorang pengguna tertentu. Jika akun ini bagian dari kelompok [akun ganda](./alt-accounts.md), sanksi akun-akun yang terhubung juga ditampilkan.
 - `[moderator]`: cari semua sanksi yang diterapkan oleh moderator tertentu.
-- `[type]`: filter berdasarkan jenis sanksi (Ban, Unban, Kick, Jail, Unjail, Karantina, Timeout, Untimeout, Mute, Unmute, Peringatan).
+- `[type]`: filter berdasarkan jenis sanksi (Ban, Unban, Kick, Jail, Unjail, Karantina, Timeout, Untimeout, Mute, Unmute, Peringatan, Dikirim kembali ke captcha).
 - `[reason]`: temukan sanksi lewat sebuah kata atau kutipan dari alasannya.
 - `[date]`: filter berdasarkan tanggal sanksi.
 - `[status]`: filter berdasarkan status sanksi (Aktif, Kedaluwarsa, Dibatalkan).
@@ -76,7 +76,9 @@ Balasan dari `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats
 
 Balasan yang dikirim bersifat lengkap, tidak ada yang disembunyikan. Pada kartu `/modview`, catatan internal, akun terkait, dan pesan terakhir anggota yang dihapus menjadi terlihat oleh seluruh kanal: kirim di kanal khusus tim.
 
-Pada pesan yang dikirim, hanya orang yang menjalankan perintah yang bisa menggunakan tombolnya.
+Pada pesan yang dikirim, hanya orang yang menjalankan perintah yang bisa menggunakan tombolnya, selama dia masih bisa menjalankan perintah itu: izinnya diperiksa ulang di setiap klik. Satu pengecualian pada kartu [`/modview`](./moderation.mdx#modview) yang diposting: tombol “**Lihat semua sanksi**” dan “**Catatan**” juga terbuka bagi anggota yang bisa menjalankan `/sanctions` atau `/note`.
+
+Alasan yang terlalu panjang untuk muat di tombol balasan (terutama dengan emoji gabungan) ditolak dengan sebuah pesan.
 
 :::info
 RaidProtect membutuhkan izin **Kirim Pesan** di kanal (**Kirim Pesan di Utas** di dalam utas). Tanpa izin ini, balasan tetap bersifat pribadi, disertai peringatan yang menyebutkan izin yang kurang.

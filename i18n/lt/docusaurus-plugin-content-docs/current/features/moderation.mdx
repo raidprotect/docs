@@ -41,6 +41,8 @@ Vietoj `(user)` įrašykite norimą paminėjimą arba ID.
 
 Su parinktimi `[public]` arba mygtuku „**Paskelbti viešai**“ po kortele [paskelbiate kortelę kanale](./sanctions.mdx#public), kad visa komanda ją matytų. Ji paskelbiama pilna: kartu su vidine pastaba, susietomis paskyromis ir paskutine ištrinta žinute. Mygtukas pirmiausia atidaro patvirtinimo langą, o tada ištrina Jūsų privačią kopiją.
 
+Paskelbtoje kortelėje mygtukai „**Peržiūrėti visas sankcijas**“ ir „**Pastaba**“ atsiveria ir nariams, galintiems naudoti `/sanctions` ar `/note`.
+
 :::tip
 Komanda taip pat pasiekiama per kontekstinį meniu: dešinysis pelės klavišas ant profilio → **Programėlės** → **Atidaryti Modview**.
 :::
@@ -55,7 +57,7 @@ Atsidaro langas, kuriame galite nurodyti:
 - **Priežastis**: sankcijos priežastis.
 - **Parinktys**: „**Padaryti sankciją tylią**“ nesiunčia privačios žinutės nubaustam asmeniui. „**Ištrinti jo kvietimus**“ ištrina nario sukurtus kvietimus blokavimo, softban, pašalinimo ar įkalinimo atveju; kai langelis tuščias, sprendžia [serverio nustatymas](./sanctions.mdx#delete-invites).
 
-Siūlomi tipai priklauso nuo Jūsų leidimų kiekvienai komandai (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), įskaitant Discord Integracijų nustatymus. Įkalinimas rodomas tik tada, kai sukonfigūruota [Jail rolė](./sanctions.mdx#jail).
+Siūlomi tipai priklauso nuo Jūsų leidimų kiekvienai komandai (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), įskaitant Discord Integracijų nustatymus. Įkalinimas rodomas tik tada, kai sukonfigūruota [Jail rolė](./sanctions.mdx#jail). Botui siūlomi tik blokavimas, softban, pašalinimas ir timeout.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Naudotojo blokavimas {#ban}
 

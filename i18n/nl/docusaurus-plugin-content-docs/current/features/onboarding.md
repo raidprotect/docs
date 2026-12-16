@@ -140,7 +140,8 @@ Dit is de **antibot** van RaidProtect: hij controleert de bots die je server joi
 3. Klik op “**Instellen**” naast “**Bots**”.
 
 - **Botrollen**: worden aan elke bot gegeven zodra hij binnenkomt, **in plaats van** de [automatische rollen](#autorole). Als er geen rol is gekozen, krijgen de bots de automatische rollen. **Limieten:** 1 rol in de gratis versie, 15 met [Premium](/nl/premium).
-- **Niet-toegestane bots kicken**: elke toegevoegde bot wordt gekickt, tenzij de eigenaar hem vooraf [heeft toegestaan](#bypass-bot). Standaard uitgeschakeld, **alleen de servereigenaar** kan dit inschakelen.
+- **Niet-toegestane bots kicken**: elke toegevoegde bot wordt gekickt, tenzij hij vooraf [is toegestaan](#bypass-bot). Standaard uitgeschakeld.
+- **Beheer van botaankomsten**: wie het kicken kan in- of uitschakelen en een bot kan toestaan met `/bypass bot`: “**Alleen eigenaar**”, “**Geauthenticeerde beheerders**” (machtiging **Beheerder** en een open sessie van de [Authentication Manager](./authentication-manager.mdx) op de server) of “**Beheerders**” (de machtiging **Beheerder** volstaat). De servereigenaar kan het altijd, en alleen hij wijzigt deze instelling. Standaard: alleen eigenaar op servers die RaidProtect al hadden, geauthenticeerde beheerders op nieuwe servers.
 
 RaidProtect weigert rollen die door een integratie worden beheerd, rollen boven die van RaidProtect of boven die van jou en rollen met de machtiging **Beheerder**. Een rol met een moderatiemachtiging wordt geaccepteerd, met een waarschuwing: reserveer hem voor vertrouwde bots.
 

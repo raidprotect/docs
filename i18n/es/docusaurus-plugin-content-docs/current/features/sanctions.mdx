@@ -35,7 +35,7 @@ Usa el comando: ```/sanctions search [user] [moderator] [type] [reason] [date] [
 
 - `[user]`: buscar todas las sanciones de un usuario específico. Si esta cuenta forma parte de un grupo de [cuentas duplicadas](./alt-accounts.md), también aparecen las sanciones de las cuentas vinculadas.
 - `[moderator]`: buscar todas las sanciones aplicadas por un moderador específico.
-- `[type]`: filtrar por tipo de sanción (Baneo, Desbaneo, Expulsión, Encarcelamiento, Liberación, Cuarentena, Timeout, Untimeout, Mute, Unmute, Advertencia).
+- `[type]`: filtrar por tipo de sanción (Baneo, Desbaneo, Expulsión, Encarcelamiento, Liberación, Cuarentena, Timeout, Untimeout, Mute, Unmute, Advertencia, Reenvío al captcha).
 - `[reason]`: encontrar una sanción por una palabra o un fragmento de su razón.
 - `[date]`: filtrar por fecha de la sanción.
 - `[status]`: filtrar por estado de la sanción (Activa, Expirada, Cancelada).
@@ -76,7 +76,9 @@ Las respuestas de `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#
 
 La respuesta publicada está completa, no se oculta nada. En una vista de `/modview`, la nota interna, las cuentas vinculadas y el último mensaje eliminado del miembro quedan visibles para todo el canal: publícala en un canal reservado al equipo.
 
-En el mensaje publicado, solo la persona que lanzó el comando puede usar los botones.
+En el mensaje publicado, solo la persona que lanzó el comando puede usar los botones, mientras pueda seguir lanzando el comando: sus permisos se vuelven a comprobar en cada clic. Una excepción en una ficha [`/modview`](./moderation.mdx#modview) publicada: los botones “**Ver todas las sanciones**” y “**Nota**” se abren también a los miembros que pueden usar `/sanctions` o `/note`.
+
+Un motivo demasiado largo para caber en los botones de la respuesta (sobre todo con emojis compuestos) se rechaza con un mensaje.
 
 :::info
 RaidProtect necesita el permiso **Enviar mensajes** en el canal (**Enviar mensajes en hilos** en un hilo). Sin él, la respuesta sigue siendo privada, con un aviso que nombra el permiso que falta.

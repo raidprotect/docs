@@ -140,7 +140,8 @@ C'est l'**antibot** de RaidProtect : il contrôle les bots qui rejoignent votre
 3. Cliquez sur “**Configurer**” à côté de “**Bots**”.
 
 - **Rôles des bots** : donnés à chaque bot dès son arrivée, **à la place** des [rôles automatiques](#autorole). Sans rôle choisi, les bots reçoivent les rôles automatiques. **Limites :** 1 rôle en version gratuite, 15 avec le [Premium](/premium).
-- **Expulser les bots non autorisés** : tout bot ajouté est expulsé, sauf si le propriétaire l'a [autorisé](#bypass-bot) avant. Désactivé par défaut, **seul le propriétaire du serveur** peut l'activer.
+- **Expulser les bots non autorisés** : tout bot ajouté est expulsé, sauf s'il a été [autorisé](#bypass-bot) avant. Désactivé par défaut.
+- **Gestion de l'arrivée des bots** : qui peut activer ou désactiver l'expulsion et autoriser un bot avec `/bypass bot` : “**Propriétaire seul**”, “**Administrateurs authentifiés**” (permission Administrateur et une session [Authentication Manager](./authentication-manager.mdx) ouverte sur le serveur) ou “**Administrateurs**” (la permission Administrateur suffit). Le propriétaire du serveur le peut toujours, et lui seul change ce réglage. Par défaut : propriétaire seul sur les serveurs qui avaient déjà RaidProtect, administrateurs authentifiés sur les nouveaux.
 
 RaidProtect refuse les rôles gérés par une intégration, ceux placés au-dessus du sien ou du vôtre et ceux qui donnent la permission **Administrateur**. Un rôle avec une permission de modération est accepté, avec un avertissement : réservez-le aux bots de confiance.
 

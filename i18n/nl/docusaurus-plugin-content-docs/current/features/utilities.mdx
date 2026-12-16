@@ -295,7 +295,7 @@ Als het doel een lid van de server is, omvat de extra informatie:
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Door AutoMod in quarantaine gezet vanwege de gebruikersnaam.      |
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Door AutoMod in quarantaine gezet vanwege de tag of bijnaam.      |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | De gebruiker kan de verificatie van de server omzeilen.           |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Account gemarkeerd als spammer of ongebruikelijke activiteit gedetecteerd. |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Account gemarkeerd als spammer of ongebruikelijke activiteit gedetecteerd. Zie [Door Discord gemarkeerde accounts](./spammer-flag.md). |
 
 ## 🎨 Informatie over een rol {#roleinfo}
 
@@ -303,7 +303,7 @@ Het commando `/roleinfo` toont de kaart van een rol van de server, inclusief de 
 
 Gebruik het commando: ```/roleinfo [role]```
 
-Het antwoord is tijdelijk: alleen jij ziet het. Iedereen kan het commando gebruiken, maar een deel van de kaart is voorbehouden aan moderators (de eigenaar, of een lid met de machtiging **Beheerder**, een beheermachtiging of een moderatiemachtiging).
+Het antwoord is tijdelijk: alleen jij ziet het. Iedereen kan het commando gebruiken, binnen de limiet van 5 kaarten per minuut per lid, maar een deel van de kaart is voorbehouden aan moderators (de eigenaar, of een lid met de machtiging **Beheerder**, een beheermachtiging of een moderatiemachtiging).
 
 **Voor iedereen:**
 
@@ -323,7 +323,7 @@ Het antwoord is tijdelijk: alleen jij ziet het. Iedereen kan het commando gebrui
 - **Gebruikt door RaidProtect**: de instellingen die de rol gebruiken (captcha, automatische rollen, botrollen, jail, mute, tagrol, rol In dienst, vertrouwensrol van de meldingen, genegeerde rollen enzovoort), met een link naar elk ervan, maximaal 10 regels.
 
 :::info
-Het commando `roleinfo` is [te gebruiken met een prefix](../guides/prefix.md) (alias `ri`), alleen op een server. De [logs](./logs.md#families) die bij een rol horen, hebben een knop “**Rol**” die deze kaart opent.
+Het commando `roleinfo` is [te gebruiken met een prefix](../guides/prefix.md) (alias `ri`), alleen op een server. De [logs](./logs.md#families) die bij een rol horen, hebben een knop “**Rol**” die deze kaart opent, binnen de limiet van 10 keer openen per minuut per lid.
 :::
 
 ## 📺 Informatie over een kanaal {#channel-info}
@@ -343,7 +343,7 @@ De kaart toont:
 - **Gebruikt door RaidProtect**: de instellingen die het kanaal gebruiken (captcha, logs, welkom, meldingen, HoneyPot, DISCON...), en een lopende [`/lock`](./channel-lock.md#lock) of [`/slowmode`](./moderation.mdx#slowmode).
 
 :::info
-Een kanaal dat je niet kunt zien, een kanaal van een andere server en een verwijderd kanaal krijgen hetzelfde antwoord: RaidProtect verraadt niet dat een privékanaal bestaat. Privéthreads zijn voorbehouden aan moderators. De [logs](./logs.md#families) die bij een kanaal of een thread horen, hebben een knop “**Kanaal**” die deze kaart opent.
+Een kanaal dat je niet kunt zien, een kanaal van een andere server en een verwijderd kanaal krijgen hetzelfde antwoord: RaidProtect verraadt niet dat een privékanaal bestaat. Privéthreads zijn voorbehouden aan moderators. De [logs](./logs.md#families) die bij een kanaal of een thread horen, hebben een knop “**Kanaal**” die deze kaart opent, binnen de limiet van 10 keer openen per minuut per lid.
 :::
 
 ## 😀 Emoji's van de server {#emojis}
@@ -363,7 +363,7 @@ Vervang `(emoji)` door een emoji van de server (voorgesteld tijdens het typen), 
 - Een alert wanneer de emoji **niet beschikbaar** is, omdat de server het boostniveau heeft verloren dat zijn plek gaf.
 - De knoppen “**Afbeelding openen**” en “**Toegang beheren**”, waarvan de laatste `/emojis roles` opent.
 
-Een emoji die van een andere server is geplakt, krijgt een beperkte kaart, en een standaardemoji van Discord zijn eigen kaart.
+Een emoji die van een andere server is geplakt, krijgt een beperkte kaart, en een standaardemoji van Discord zijn eigen kaart. Het commando is beperkt tot 5 keer per minuut per lid; de knop “**Emoji**” van de logs tot 10 keer openen per minuut.
 
 ### Rollen van een emoji {#emojis-roles}
 
@@ -375,7 +375,7 @@ Met Discord kun je een aangepaste emoji voor bepaalde rollen reserveren, maar zo
 2. Selecteer de rollen.
 3. Klik op “**Opslaan**”, actief zodra de selectie verandert.
 
-Met “**Iedereen behalve deze rollen**” geeft RaidProtect toegang aan alle andere rollen van de server: een lid dat ook een andere rol heeft, houdt toegang, en een lid zonder enige rol verliest die. Zonder gekozen rol kan iedereen de emoji gebruiken.
+Met “**Iedereen behalve deze rollen**” geeft RaidProtect toegang aan alle andere rollen van de server: een lid dat ook een andere rol heeft, houdt toegang, en een lid zonder enige rol verliest die. Zonder gekozen rol kan iedereen de emoji gebruiken. Het commando is beperkt tot 5 keer per minuut per lid, en het opslaan tot 3 keer per minuut.
 
 :::info
 Je hebt de machtiging **Expressies beheren** nodig, en RaidProtect ook. Emoji's die door een integratie worden beheerd (bijvoorbeeld Twitch) kunnen niet worden gereserveerd: Discord staat dat niet toe. De [logs](./logs.md#families) die bij een emoji horen, hebben een knop “**Emoji**” die zijn kaart opent.

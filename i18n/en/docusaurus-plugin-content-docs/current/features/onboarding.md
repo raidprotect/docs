@@ -140,7 +140,8 @@ This is RaidProtect's **antibot**: it controls the bots that join your server.
 3. Click "**Configure**" next to "**Bots**".
 
 - **Bot roles**: given to each bot as soon as it arrives, **instead of** the [auto roles](#autorole). With no role chosen, bots receive the auto roles. **Limits:** 1 role in the free version, 15 with [Premium](/en/premium).
-- **Kick unauthorized bots**: any added bot is kicked, unless the owner [allowed](#bypass-bot) it beforehand. Disabled by default, **only the server owner** can enable it.
+- **Kick unauthorized bots**: any added bot is kicked, unless it was [allowed](#bypass-bot) beforehand. Disabled by default.
+- **Bot arrival management**: who can enable or disable the kick and allow a bot with `/bypass bot`: "**Owner only**", "**Authenticated administrators**" (Administrator permission and an open [Authentication Manager](./authentication-manager.mdx) session on the server) or "**Administrators**" (the Administrator permission is enough). The server owner always can, and only they change this setting. Default: owner only on servers that already had RaidProtect, authenticated administrators on new ones.
 
 RaidProtect refuses roles managed by an integration, those placed above its own or yours and those that grant the **Administrator** permission. A role with a moderation permission is accepted, with a warning: keep it for trusted bots.
 

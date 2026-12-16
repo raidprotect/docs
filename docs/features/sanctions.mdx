@@ -35,7 +35,7 @@ Utilisez la commande : ```/sanctions search [utilisateur] [modérateur] [type] 
 
 - `[utilisateur]` : rechercher toutes les sanctions d'un utilisateur spécifique. Si ce compte fait partie d'un groupe de [doubles comptes](./alt-accounts.md), les sanctions des comptes liés apparaissent aussi.
 - `[modérateur]` : rechercher toutes les sanctions appliquées par un modérateur spécifique.
-- `[type]` : filtrer par type de sanction (Bannissement, Débannissement, Expulsion, Emprisonnement, Libération, Quarantaine, Timeout, Untimeout, Mute, Unmute, Avertissement).
+- `[type]` : filtrer par type de sanction (Bannissement, Débannissement, Expulsion, Emprisonnement, Libération, Quarantaine, Timeout, Untimeout, Mute, Unmute, Avertissement, Renvoi au captcha).
 - `[raison]` : retrouver une sanction par un mot ou un passage de sa raison.
 - `[date]` : filtrer par date de la sanction.
 - `[statut]` : filtrer par statut de la sanction (Active, Expiré, Annulé).
@@ -76,7 +76,9 @@ Les réponses de `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#s
 
 La réponse publiée est complète, rien n'est masqué. Sur une fiche `/modview`, la note interne, les comptes liés et le dernier message supprimé du membre deviennent visibles de tout le salon : publiez-la dans un salon réservé à l'équipe.
 
-Sur le message publié, seule la personne qui a lancé la commande peut utiliser les boutons.
+Sur le message publié, seule la personne qui a lancé la commande peut utiliser les boutons, tant qu'elle peut encore lancer la commande : ses permissions sont revérifiées à chaque clic. Une exception sur une fiche [`/modview`](./moderation.mdx#modview) publiée : les boutons “**Voir toutes les sanctions**” et “**Note**” s'ouvrent aussi aux membres qui peuvent lancer `/sanctions` ou `/note`.
+
+Une raison trop longue pour tenir dans les boutons de la réponse (surtout avec des emojis composés) est refusée avec un message.
 
 :::info
 RaidProtect a besoin de la permission **Envoyer des messages** dans le salon (**Envoyer des messages dans les fils** dans un fil). Sans elle, la réponse reste privée, avec un avertissement qui nomme la permission manquante.

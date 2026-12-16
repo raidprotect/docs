@@ -140,7 +140,8 @@ Acesta este **antibotul** RaidProtect: controlează boții care intră pe server
 3. Fă clic pe „**Configurează**”, lângă „**Boți**”.
 
 - **Rolurile boților**: date fiecărui bot din clipa sosirii, **în locul** [rolurilor automate](#autorole). Fără un rol ales, boții primesc rolurile automate. **Limite:** 1 rol în versiunea gratuită, 15 cu [Premium](/ro/premium).
-- **Exclude boții neautorizați**: orice bot adăugat este exclus, în afară de cazul în care proprietarul l-a [autorizat](#bypass-bot) înainte. Dezactivat implicit, **doar proprietarul serverului** îl poate activa.
+- **Exclude boții neautorizați**: orice bot adăugat este exclus, în afară de cazul în care a fost [autorizat](#bypass-bot) înainte. Dezactivat implicit.
+- **Gestionarea sosirii boților**: cine poate activa sau dezactiva excluderea și autoriza un bot cu `/bypass bot`: „**Doar proprietarul**”, „**Administratori autentificați**” (permisiunea Administrator și o sesiune [Authentication Manager](./authentication-manager.mdx) deschisă pe server) sau „**Administratori**” (permisiunea Administrator este suficientă). Proprietarul serverului poate oricând, și doar el schimbă această setare. Implicit: doar proprietarul pe serverele care aveau deja RaidProtect, administratori autentificați pe cele noi.
 
 RaidProtect refuză rolurile gestionate de o integrare, pe cele aflate deasupra rolului lui sau al tău și pe cele care dau permisiunea **Administrator**. Un rol cu o permisiune de moderare este acceptat, cu un avertisment: rezervă-l boților de încredere.
 

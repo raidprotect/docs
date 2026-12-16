@@ -70,9 +70,9 @@ Trin belønner de medlemmer, der beholder serverens tag: efter en bæretid, du s
 For at indstille dem skal du bruge `/tagrole` (eller åbne Tagrolle i `/settings`) og derefter åbne linjen »**Trin**«.
 
 - **Tagrolle**: det første trin, som gives, så snart medlemmet viser tagget.
-- **Efterfølgende trin**: tilføj en rolle i vælgeren, og vælg derefter dens bæretid (`0`, `1h`, `7d`, `1mo`… op til 1 år). Fjern en rolle fra vælgeren for at slette dens trin.
+- **Efterfølgende trin**: tilføj en rolle i vælgeren, og vælg derefter dens bæretid med »**Rediger bæretider**«. `0` giver rollen, så snart medlemmet viser tagget. Ellers skriver du en varighed med enhederne `m` (minutter), `h` (timer), `d` (dage), `w` (uger), `mo` (måneder) eller `y` (år), op til 1 år (eksempler: `1h`, `7d`, `1mo`). Fjern en rolle fra vælgeren for at slette dens trin.
 - **Trin lagt oven på hinanden eller erstattet**: medlemmet beholder hvert nået trin eller kun det højeste. Tagrollen bæres fortsat i begge tilfælde.
-- **Udsættelsesfrist**: hvis medlemmet sætter tagget på igen, før fristen udløber, beholder det sine roller og sin anciennitet. Ellers mister det alle trinroller og starter forfra.
+- **Udsættelsesfrist**: hvis medlemmet sætter tagget på igen, før fristen udløber, beholder det sine roller og sin anciennitet. Ellers mister det alle trinroller og starter forfra. Mulige valg: ingen, 30 sekunder, 1, 5, 15 eller 30 minutter, 1 time.
 - <span className="badge-premium">Premium</span> **Meddelelse om trin**: en besked i den kanal, du vælger, som omtaler medlemmet, når det når et trin. Beskeden kan tilpasses med variabler som `{user.mention}`, `{role.mention}` eller `{duration}`.
 
 | | Gratis | Premium |
@@ -81,7 +81,11 @@ For at indstille dem skal du bruge `/tagrole` (eller åbne Tagrolle i `/settings
 | Udsættelsesfrist | Op til 1 minut | Op til 1 time |
 | Meddelelse om trin | ❌ | ✅ |
 
-Trin ud over den gratis grænse bevares, hvis serveren mister Premium, men de anvendes ikke, før Premium vender tilbage.
+Trin ud over den gratis grænse bevares, hvis serveren mister Premium, men de anvendes ikke, før Premium vender tilbage: skærmen markerer det berørte trin.
+
+Et medlem, der allerede har tagrollen, da du aktiverer trinnene, får **30 dages lånt anciennitet**: det betragtes som om, det har båret tagget i 30 dage.
+
+Skærmen advarer dig også, når en trinrolle ikke kan gives: rollen er **slettet** på Discord (slet det trin), rollen **administreres af en applikation** eller af serverens boost, rollen er **over RaidProtects rolle**, eller tilladelsen »**Administrer roller**« mangler.
 
 ### Medlemmets anciennitet {#seniority}
 
@@ -90,7 +94,7 @@ Ancienniteten regnes fra det øjeblik, RaidProtect ser medlemmet med tagget. Et 
 Knappen »**Medlemmets anciennitet**« indstiller denne anciennitet manuelt: vælg medlemmet og hvor længe det har vist tagget (`0` lader det starte forfra fra nu af). Medlemmet får de trin, som ancienniteten når, og mister de andre. Medlemmet skal vise serverens tag.
 
 :::info
-Hvis RaidProtect ikke længere kan administrere tagrollen (tilladelsen »**Administrer roller**« fjernet, rollen placeret over RaidProtects eller slettet), deaktiveres Tagrolle, og dine logs fortæller hvorfor. Et slettet trin bliver hos de medlemmer, der allerede har det: fjern rollen fra Discord, hvis det er nødvendigt.
+Hvis RaidProtect ikke længere kan give tagrollen (tilladelsen »**Administrer roller**« fjernet, rollen placeret over RaidProtects eller som har fået en modereringstilladelse), sættes Tagrolle på pause: indstillingen bevares, skærmen og dine logs fortæller hvorfor, og den genoptages af sig selv, når problemet er rettet. Hvis rollen er slettet, vælg en anden. Et slettet trin bliver hos de medlemmer, der allerede har det: fjern rollen fra Discord, hvis det er nødvendigt.
 :::
 
 ## Ofte stillede spørgsmål {#faq}
@@ -102,6 +106,10 @@ Vi registrerer tagget ved medlemmets næste profilopdatering. Så længe medlemm
 ### Hvorfor bliver min rolle afvist?
 
 Tagrolle kan ikke være en rolle, som RaidProtect allerede bruger, en rolle administreret af en app, en rolle over RaidProtect eller over dig eller en rolle med følsomme tilladelser. Under fejlen fjerner knappen »**Fjern disse tilladelser**« dem fra rollen i stedet for dig: det kræver tilladelsen **Administrer roller** og en rolle, der ligger højere end denne, og du kan ikke fjerne en tilladelse, som du ikke selv har. RaidProtect skal også kunne redigere denne rolle.
+
+### Hvordan fungerer trinnene i Tagrolle?
+
+Tagrollen er det første trin. Hver efterfølgende rolle gives efter en bæretid for tagget, som du vælger, op til 1 år. Hvis et medlem fjerner tagget og sætter det på igen, før udsættelsesfristen udløber, beholder det sine roller og sin anciennitet; ellers starter det forfra. Gratis servere har 1 trin ud over tagrollen og en udsættelsesfrist på højst 1 minut, Premium-servere 4 trin og 1 time. Se [Trin](#tiers).
 
 ### Hvem kan indstille Tagrolle?
 

@@ -140,7 +140,8 @@ Dette er RaidProtects **antibot**: den kontrollerer botene som blir med på serv
 3. Klikk på «**Konfigurer**» ved siden av «**Boter**».
 
 - **Roller for boter**: gis til hver bot så snart den ankommer, **i stedet for** de [automatiske rollene](#autorole). Uten valgt rolle får botene de automatiske rollene. **Grenser:** 1 rolle i gratisversjonen, 15 med [Premium](/no/premium).
-- **Kast ut ikke-godkjente boter**: hver bot som legges til, kastes ut, med mindre eieren har [godkjent](#bypass-bot) den på forhånd. Deaktivert som standard, og **bare servereieren** kan aktivere den.
+- **Kast ut ikke-godkjente boter**: hver bot som legges til, kastes ut, med mindre den er [godkjent](#bypass-bot) på forhånd. Deaktivert som standard.
+- **Styring av botankomster**: hvem som kan slå utkastingen av eller på og godkjenne en bot med `/bypass bot`: «**Bare eieren**», «**Autentiserte administratorer**» (tillatelsen **Administrator** og en åpen [Authentication Manager](./authentication-manager.mdx)-økt på serveren) eller «**Administratorer**» (tillatelsen **Administrator** er nok). Servereieren kan alltid gjøre det, og bare eieren endrer denne innstillingen. Standard: bare eieren på servere som allerede hadde RaidProtect, autentiserte administratorer på nye servere.
 
 RaidProtect avviser roller som styres av en integrasjon, roller som står over RaidProtects eller din egen, og roller som gir tillatelsen **Administrator**. En rolle med en moderasjonstillatelse godtas, med en advarsel: reserver den til pålitelige boter.
 

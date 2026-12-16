@@ -35,7 +35,7 @@ Użyj komendy: ```/sanctions search [user] [moderator] [type] [reason] [date] [s
 
 - `[user]`: wyszukaj wszystkie kary konkretnego użytkownika. Jeśli to konto należy do grupy [podwójnych kont](./alt-accounts.md), pojawiają się też kary powiązanych kont.
 - `[moderator]`: wyszukaj wszystkie kary nałożone przez konkretnego moderatora.
-- `[type]`: filtruj według typu kary (Ban, Odbanowanie, Wyrzucenie, Jail, Zdjęcie jail, Kwarantanna, Timeout, Zdjęcie timeoutu, Wyciszenie, Zdjęcie wyciszenia, Ostrzeżenie).
+- `[type]`: filtruj według typu kary (Ban, Odbanowanie, Wyrzucenie, Jail, Zdjęcie jail, Kwarantanna, Timeout, Zdjęcie timeoutu, Wyciszenie, Zdjęcie wyciszenia, Ostrzeżenie, Odesłanie do captchy).
 - `[reason]`: znajdź karę po słowie lub fragmencie jej powodu.
 - `[date]`: filtruj według daty kary.
 - `[status]`: filtruj według statusu kary (Aktywna, Wygasła, Anulowana).
@@ -76,7 +76,9 @@ Odpowiedzi komend `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#
 
 Opublikowana odpowiedź jest kompletna, nic nie jest ukrywane. Na karcie `/modview` wewnętrzna notatka, powiązane konta i ostatnia usunięta wiadomość członka stają się widoczne dla całego kanału: opublikuj ją na kanale zarezerwowanym dla zespołu.
 
-Na opublikowanej wiadomości przycisków może używać tylko osoba, która uruchomiła komendę.
+Na opublikowanej wiadomości przycisków może używać tylko osoba, która uruchomiła komendę, o ile nadal może ją uruchomić: jej uprawnienia są sprawdzane ponownie przy każdym kliknięciu. Wyjątek dotyczy opublikowanej karty [`/modview`](./moderation.mdx#modview): przyciski „**Zobacz wszystkie kary**” i „**Notatka**” są dostępne także dla członków, którzy mogą uruchomić `/sanctions` lub `/note`.
+
+Powód zbyt długi, by zmieścić się w przyciskach odpowiedzi (zwłaszcza ze złożonymi emoji), jest odrzucany z komunikatem.
 
 :::info
 RaidProtect potrzebuje uprawnienia **Wysyłaj wiadomości** na kanale (**Wysyłaj wiadomości w wątkach** w wątku). Bez niego odpowiedź pozostaje prywatna, z ostrzeżeniem wskazującym brakujące uprawnienie.

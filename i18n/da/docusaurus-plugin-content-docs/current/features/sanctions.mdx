@@ -35,7 +35,7 @@ Brug kommandoen: ```/sanctions search [user] [moderator] [type] [reason] [date] 
 
 - `[user]`: søg efter alle sanktioner for en bestemt bruger. Hvis kontoen indgår i en gruppe af [dobbeltkonti](./alt-accounts.md), vises de tilknyttede kontoes sanktioner også.
 - `[moderator]`: søg efter alle sanktioner, som en bestemt moderator har givet.
-- `[type]`: filtrér efter sanktionstype (Bandlysning, Ophævet bandlysning, Udsmid, Jail, Løsladelse, Karantæne, Timeout, Ophævet timeout, Mute, Unmute, Advarsel).
+- `[type]`: filtrér efter sanktionstype (Bandlysning, Ophævet bandlysning, Udsmid, Jail, Løsladelse, Karantæne, Timeout, Ophævet timeout, Mute, Unmute, Advarsel, Sendt til captcha igen).
 - `[reason]`: find en sanktion ud fra et ord eller en passage i årsagen.
 - `[date]`: filtrér efter sanktionens dato.
 - `[status]`: filtrér efter sanktionens status (Aktiv, Udløbet, Annulleret).
@@ -76,7 +76,9 @@ Svarene fra `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats)
 
 Det sendte svar er komplet, intet er skjult. På en `/modview`-oversigt bliver medlemmets interne note, tilknyttede konti og seneste slettede besked synlige for hele kanalen: send den i en kanal, der kun er for teamet.
 
-På den sendte besked er det kun den person, der kørte kommandoen, der kan bruge knapperne.
+På den sendte besked er det kun den person, der kørte kommandoen, der kan bruge knapperne, så længe vedkommende stadig kan køre kommandoen: tilladelserne kontrolleres igen ved hvert klik. En undtagelse på et udgivet [`/modview`](./moderation.mdx#modview)-kort: knapperne »**Se alle sanktioner**« og »**Note**« kan også bruges af medlemmer, der kan køre `/sanctions` eller `/note`.
+
+En begrundelse, der er for lang til at være i svarets knapper (især med sammensatte emojis), afvises med en besked.
 
 :::info
 RaidProtect skal have tilladelsen **Send beskeder** i kanalen (**Send beskeder i tråde** i en tråd). Uden den forbliver svaret privat, og du får en advarsel, der nævner den manglende tilladelse.

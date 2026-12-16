@@ -41,6 +41,8 @@ Nahraďte `(user)` požadovanou zmínkou nebo ID.
 
 S volbou `[public]` nebo tlačítkem „**Zveřejnit**“ pod kartou [zveřejníte kartu v kanálu](./sanctions.mdx#public), aby ji mohl vidět celý tým. Zveřejní se celá: včetně interní poznámky, propojených účtů a poslední smazané zprávy. Tlačítko nejprve otevře potvrzovací okno a poté smaže vaši soukromou kopii.
 
+Na zveřejněné kartě se tlačítka „**Zobrazit všechny sankce**“ a „**Poznámka**“ otevírají také členům, kteří mohou použít `/sanctions` nebo `/note`.
+
 :::tip
 Příkaz je dostupný i z kontextové nabídky: pravé tlačítko na profil → **Aplikace** → **Otevřít Modview**.
 :::
@@ -55,7 +57,7 @@ Otevře se okno, ve kterém zadáte:
 - **Důvod**: důvod sankce.
 - **Možnosti**: „**Udělit sankci tiše**“ neodešle sankcionované osobě soukromou zprávu. „**Smazat jeho pozvánky**“ smaže pozvánky, které člen vytvořil, u banu, softbanu, vyhození nebo jailu; pokud není zaškrtnuto, rozhoduje [nastavení serveru](./sanctions.mdx#delete-invites).
 
-Nabízené typy závisí na vašich oprávněních u každého příkazu (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), včetně nastavení Integrací Discordu. Jail se objeví jen tehdy, je-li nastavena [role jailu](./sanctions.mdx#jail).
+Nabízené typy závisí na vašich oprávněních u každého příkazu (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), včetně nastavení Integrací Discordu. Jail se objeví jen tehdy, je-li nastavena [role jailu](./sanctions.mdx#jail). U bota se nabízí jen ban, softban, vyhození a timeout.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Zabanovat uživatele {#ban}
 

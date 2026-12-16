@@ -76,6 +76,10 @@ Ylittääkö palvelin jo valitsemasi rajan? Paneeli kertoo sen: seuraavan luonni
 Ilman oikeutta **Hallinnoi palvelinta** RaidProtect ei voi poistaa yhtään kutsua, ja paneeli ilmoittaa tämän.
 :::
 
+## 🛡️ Kutsujen anti-spam {#antispam}
+
+Jäsen, joka luo liian monta kutsua lyhyessä ajassa, saa rangaistuksen, ja purskeen kutsut poistetaan. Asetus aukeaa komennosta `/invites` tai komennon `/settings` anti-spamista: katso [Kutsujen anti-spam](./anti-spam.mdx#invites).
+
 ## 🧹 Kutsujen Prune <span className="badge-experiment">Kokeilu</span> {#prune}
 
 Prune on testauksessa muutamalla palvelimella. ”**Prune**”-painike paneelin alla poistaa kerralla kutsut, jotka täyttävät **kaikki** valitut ehdot:
