@@ -70,9 +70,9 @@ Progi nagradzają członków, którzy zachowują tag serwera: po wybranym przez 
 Aby je ustawić, użyj `/tagrole` (albo otwórz Rolę Tagu w `/settings`), a następnie otwórz wiersz „**Progi**”.
 
 - **Rola tagu**: pierwszy próg, nadawany od razu, gdy członek wyświetla tag.
-- **Kolejne progi**: dodaj rolę w selektorze, a potem wybierz czas jej noszenia (`0`, `1h`, `7d`, `1mo`…, do 1 roku). Usuń rolę z selektora, aby skasować jej próg.
+- **Kolejne progi**: dodaj rolę w selektorze, a potem wybierz czas jej noszenia przyciskiem „**Edytuj czasy noszenia**”. `0` nadaje rolę od razu, gdy członek wyświetla tag. W przeciwnym razie wpisz czas z jednostkami `m` (minuty), `h` (godziny), `d` (dni), `w` (tygodnie), `mo` (miesiące) lub `y` (rok), do 1 roku (przykłady: `1h`, `7d`, `1mo`). Usuń rolę z selektora, aby skasować jej próg.
 - **Progi kumulowane albo zastępowane**: członek zachowuje każdy osiągnięty próg albo tylko najwyższy. Rola tagu pozostaje noszona w obu przypadkach.
-- **Czas na powrót**: jeśli członek założy tag z powrotem przed upływem tego czasu, zachowuje role i staż. W przeciwnym razie traci wszystkie role progów i zaczyna od zera.
+- **Czas na powrót**: jeśli członek założy tag z powrotem przed upływem tego czasu, zachowuje role i staż. W przeciwnym razie traci wszystkie role progów i zaczyna od zera. Do wyboru: brak, 30 sekund, 1, 5, 15 lub 30 minut, 1 godzina.
 - <span className="badge-premium">Premium</span> **Ogłoszenie progów**: wiadomość na wybranym przez Ciebie kanale, która oznacza członka, gdy osiągnie próg. Wiadomość personalizujesz zmiennymi takimi jak `{user.mention}`, `{role.mention}` czy `{duration}`.
 
 | | Za darmo | Premium |
@@ -81,7 +81,11 @@ Aby je ustawić, użyj `/tagrole` (albo otwórz Rolę Tagu w `/settings`), a nas
 | Czas na powrót | Do 1 minuty | Do 1 godziny |
 | Ogłoszenie progów | ❌ | ✅ |
 
-Progi ponad limit darmowy zostają zachowane, jeśli serwer straci Premium, ale nie działają do jego powrotu.
+Progi ponad limit darmowy zostają zachowane, jeśli serwer straci Premium, ale nie działają do jego powrotu: ekran wskazuje, którego progu to dotyczy.
+
+Członek, który już ma rolę tagu w chwili włączenia progów, dostaje **30 dni pożyczonego stażu**: jest traktowany tak, jakby nosił tag od 30 dni.
+
+Ekran ostrzega też, gdy roli progu nie można nadać: rola **usunięta** z Discorda (usuń ten próg), rola **zarządzana przez aplikację** lub przez boost serwera, rola **powyżej roli RaidProtect** albo brak uprawnienia „**Zarządzaj rolami**”.
 
 ### Staż członka {#seniority}
 
@@ -90,7 +94,7 @@ Staż liczy się od chwili, gdy RaidProtect zobaczy członka z tagiem. Członek,
 Przycisk „**Staż członka**” ustawia ten staż ręcznie: wybierz członka i od jak dawna wyświetla tag (`0` zaczyna odliczanie od teraz). Otrzymuje progi osiągnięte przy tym stażu i traci pozostałe. Członek musi wyświetlać tag serwera.
 
 :::info
-Jeśli RaidProtect nie może już zarządzać rolą tagu (odebrane uprawnienie „**Zarządzaj rolami**”, rola umieszczona wyżej niż jego rola albo usunięta), Rola Tagu zostaje wyłączona, a Twoje logi podają powód. Usunięty próg pozostaje u członków, którzy już go mają: w razie potrzeby zabierz rolę z poziomu Discorda.
+Jeśli RaidProtect nie może już nadawać roli tagu (odebrane uprawnienie „**Zarządzaj rolami**”, rola umieszczona wyżej niż jego rola albo taka, która dostała uprawnienie moderacyjne), Rola Tagu zostaje wstrzymana: jej ustawienia są zachowane, ekran i Twoje logi podają powód, a po naprawieniu problemu wznawia się sama. Jeśli rola została usunięta, wybierz inną. Usunięty próg pozostaje u członków, którzy już go mają: w razie potrzeby zabierz rolę z poziomu Discorda.
 :::
 
 ## Najczęstsze pytania {#faq}
@@ -102,6 +106,10 @@ Tag wykrywamy przy następnej aktualizacji profilu członka. Dopóki nic nie zmi
 ### Dlaczego moja rola jest odrzucana?
 
 Rolą Tagu nie może być rola już używana przez RaidProtect, rola zarządzana przez aplikację, rola umieszczona wyżej niż RaidProtect albo Ty, ani rola z wrażliwymi uprawnieniami. Pod komunikatem o błędzie przycisk „**Usuń te uprawnienia**” zabiera je roli za Ciebie: potrzebujesz uprawnienia **Zarządzaj rolami** i roli wyższej niż ta rola, a nie możesz odebrać uprawnienia, którego sam nie masz. RaidProtect również musi móc edytować tę rolę.
+
+### Jak działają progi Roli Tagu?
+
+Rola tagu jest pierwszym progiem. Każda kolejna rola jest nadawana po wybranym przez Ciebie czasie noszenia tagu, do 1 roku. Jeśli członek zdejmie tag i założy go z powrotem przed upływem czasu na powrót, zachowuje role i staż; w przeciwnym razie zaczyna od zera. Serwery bezpłatne mają 1 próg oprócz roli tagu i najwyżej 1 minutę na powrót, serwery Premium 4 progi i 1 godzinę. Zobacz [Progi](#tiers).
 
 ### Kto może skonfigurować Rolę Tagu?
 

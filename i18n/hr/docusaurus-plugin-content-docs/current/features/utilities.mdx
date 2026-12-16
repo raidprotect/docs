@@ -295,7 +295,7 @@ Ako je meta član poslužitelja, dodatne informacije uključuju:
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Stavljen u karantenu zbog korisničkog imena (AutoMod).            |
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Stavljen u karantenu zbog oznake ili nadimka (AutoMod).           |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Korisnik može zaobići provjeru poslužitelja.                      |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Račun je označen kao spamer ili je otkrivena neobična aktivnost.  |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Račun je označen kao spamer ili je otkrivena neobična aktivnost. Vidi [Računi koje je označio Discord](./spammer-flag.md). |
 
 ## 🎨 Informacije o ulozi {#roleinfo}
 
@@ -303,7 +303,7 @@ Naredba `/roleinfo` prikazuje karticu uloge poslužitelja, uključujući opasna 
 
 Upotrijebite naredbu: ```/roleinfo [role]```
 
-Odgovor je privremen: vidite ga samo vi. Naredbu može izvršiti svatko, ali dio kartice rezerviran je za moderatore (vlasnika ili člana koji ima dopuštenje **Administrator**, dopuštenje za upravljanje ili dopuštenje za moderaciju).
+Odgovor je privremen: vidite ga samo vi. Naredbu može izvršiti svatko, najviše 5 kartica u minuti po članu, ali dio kartice rezerviran je za moderatore (vlasnika ili člana koji ima dopuštenje **Administrator**, dopuštenje za upravljanje ili dopuštenje za moderaciju).
 
 **Za sve:**
 
@@ -323,7 +323,7 @@ Odgovor je privremen: vidite ga samo vi. Naredbu može izvršiti svatko, ali dio
 - **Koristi RaidProtect**: postavke koje koriste ulogu (captcha, automatske uloge, uloge botova, jail, mute, uloga oznake, uloga na dužnosti, uloga povjerenja za prijave, zanemarene uloge...), s poveznicom na svaku, najviše 10 redaka.
 
 :::info
-Naredba `roleinfo` [može se koristiti s prefiksom](../guides/prefix.md) (alias `ri`), samo na poslužitelju. [Zapisnici](./logs.md#families) vezani uz ulogu imaju gumb „**Uloga**“ koji otvara ovu karticu.
+Naredba `roleinfo` [može se koristiti s prefiksom](../guides/prefix.md) (alias `ri`), samo na poslužitelju. [Zapisnici](./logs.md#families) vezani uz ulogu imaju gumb „**Uloga**“ koji otvara ovu karticu, najviše 10 otvaranja u minuti po članu.
 :::
 
 ## 📺 Informacije o kanalu {#channel-info}
@@ -343,7 +343,7 @@ Kartica prikazuje:
 - **Koristi RaidProtect**: postavke koje koriste kanal (captcha, zapisnici, dobrodošlica, prijave, HoneyPot, DISCON...) te [`/lock`](./channel-lock.md#lock) ili [`/slowmode`](./moderation.mdx#slowmode) koji je u tijeku.
 
 :::info
-Kanal koji ne možete vidjeti, kanal s drugog poslužitelja i izbrisani kanal dobivaju isti odgovor: RaidProtect ne otkriva postoji li privatni kanal. Privatne niti rezervirane su za moderatore. [Zapisnici](./logs.md#families) vezani uz kanal ili nit imaju gumb „**Kanal**“ koji otvara ovu karticu.
+Kanal koji ne možete vidjeti, kanal s drugog poslužitelja i izbrisani kanal dobivaju isti odgovor: RaidProtect ne otkriva postoji li privatni kanal. Privatne niti rezervirane su za moderatore. [Zapisnici](./logs.md#families) vezani uz kanal ili nit imaju gumb „**Kanal**“ koji otvara ovu karticu, najviše 10 otvaranja u minuti po članu.
 :::
 
 ## 😀 Emojiji poslužitelja {#emojis}
@@ -363,7 +363,7 @@ Zamijenite `(emoji)` emojijem poslužitelja (nudi se tijekom upisa), njegovim na
 - Upozorenje kad je emoji **nedostupan**, jer je poslužitelj izgubio razinu boosta koja je davala njegovo mjesto.
 - Gumbi „**Otvori sliku**“ i „**Upravljaj pristupom**“, potonji otvara `/emojis roles`.
 
-Emoji zalijepljen s drugog poslužitelja dobiva sažetu karticu, a zadani Discordov emoji vlastitu karticu.
+Emoji zalijepljen s drugog poslužitelja dobiva sažetu karticu, a zadani Discordov emoji vlastitu karticu. Naredba je ograničena na 5 korištenja u minuti po članu; gumb „**Emoji**“ u zapisnicima na 10 otvaranja u minuti.
 
 ### Uloge emojija {#emojis-roles}
 
@@ -375,7 +375,7 @@ Discord omogućuje da se prilagođeni emoji rezervira za određene uloge, ali be
 2. Odaberite uloge.
 3. Kliknite „**Spremi**“, aktivno čim se odabir promijeni.
 
-Uz „**Sve osim ovih uloga**“ RaidProtect daje pristup svim ostalim ulogama poslužitelja: član koji ima i neku drugu ulogu zadržava pristup, a član bez ikakve uloge ga gubi. Ako nije odabrana nijedna uloga, svi mogu koristiti emoji.
+Uz „**Sve osim ovih uloga**“ RaidProtect daje pristup svim ostalim ulogama poslužitelja: član koji ima i neku drugu ulogu zadržava pristup, a član bez ikakve uloge ga gubi. Ako nije odabrana nijedna uloga, svi mogu koristiti emoji. Naredba je ograničena na 5 korištenja u minuti po članu, a registracije na 3 u minuti.
 
 :::info
 Potrebno vam je dopuštenje **Upravljanje izrazima**, a i RaidProtectu. Emojiji kojima upravlja integracija (na primjer Twitch) ne mogu se rezervirati: Discord to ne dopušta. [Zapisnici](./logs.md#families) vezani uz emoji imaju gumb „**Emoji**“ koji otvara njegovu karticu.

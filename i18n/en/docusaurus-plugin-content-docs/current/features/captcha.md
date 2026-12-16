@@ -227,7 +227,7 @@ Before the puzzle, the Activity can show a step that informs the member about th
 
 | Choice | Who the step is shown to |
 |---|---|
-| "**EEA members**", default | Members of the European Economic Area, and those whose country is unknown, treated as EEA members. It can no longer be disabled. |
+| "**EEA members**", default | Members of the European Economic Area, and those whose country is unknown, treated as EEA members. |
 | "**Everyone**" | All members, whatever their country. |
 
 A member who refuses gets your failure action, as after attempts run out.

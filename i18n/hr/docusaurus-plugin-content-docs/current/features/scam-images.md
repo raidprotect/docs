@@ -16,12 +16,13 @@ ScamLens je **uključen prema zadanim postavkama čim RaidProtect stigne na vaš
 
 ## ❓ Kako radi? {#working}
 
-ScamLens uspoređuje svaku objavljenu sliku s poznatim prijevarama, uključujući slike dodane poruci njezinim uređivanjem: analiziraju se kao slike nove poruke. Tekst poruka se ne čita.
+ScamLens uspoređuje svaku objavljenu sliku s poznatim prijevarama, uključujući slike dodane poruci njezinim uređivanjem: analiziraju se kao slike nove poruke. Tekst poruka ne služi za prepoznavanje prijevare. Služi samo za pronalaženje kopija uređene prijevarne poruke: isti tekst koji je isti autor objavio u drugim kanalima briše se zajedno s njom.
 
 Ovisno o pronađenom podudaranju:
 
 - **Sigurno podudaranje:** poruka se odmah **briše**, a njezin autor **sankcionira**. Zapisnik sankcije navodi pogođeni kanal.
-- **Nesigurno podudaranje:** poruka se briše **iz opreza**, bez sankcije. Ako se slika kasnije potvrdi kao prijevara, sankcija može stići poslije.
+- **Nesigurno podudaranje:** poruka se briše **iz opreza**, bez sankcije. Poruke obrisane na taj način od istog člana čine jedan **incident**, opisan u jednom zapisniku moderacije: šalje se minutu nakon prve poruke, osim ako je član u međuvremenu sankcioniran, a zatim se dopunjuje sa svakom novom porukom (pogođeni kanali, slike skrivene kao spoiler). Gumbi „**Sankcioniraj**“ i „**Zanemari**“ prepuštaju odluku vašem timu, uz dopuštenje `Privremeno isključivanje članova`. Ako ScamLens potvrdi prijevaru unutar 15 minuta od zadnje poruke, sankcija se primjenjuje sama i bilježi u zapisniku.
+- **Prijevara potvrđena kasnije:** RaidProtect briše poruku, ali sam ne sankcionira. Kartica u vašim zapisnicima moderacije prikazuje predviđenu sankciju s gumbima „**Sankcioniraj**“ i „**Zanemari**“. Za odluku je potrebno dopuštenje `Privremeno isključivanje članova`. Nakon 24 sata od slanja kartica se ne šalje.
 
 Razlog sankcije je „Otkrivena prijevara (kripto slike)“. Na [Premium](/hr/premium) poslužitelju sankcionirani član prima i privatnu poruku.
 

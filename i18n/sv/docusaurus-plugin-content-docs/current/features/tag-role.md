@@ -70,9 +70,9 @@ Nivåerna belönar medlemmar som behåller serverns tagg: efter en tid med tagge
 Ställ in dem med `/tagrole` (eller öppna Taggrollen i `/settings`) och öppna sedan raden ”**Nivåer**”.
 
 - **Taggens roll**: den första nivån, som ges så fort medlemmen visar taggen.
-- **Följande nivåer**: lägg till en roll i väljaren och välj sedan hur länge taggen ska ha burits (`0`, `1h`, `7d`, `1mo` …, upp till 1 år). Ta bort en roll från väljaren för att ta bort dess nivå.
+- **Följande nivåer**: lägg till en roll i väljaren och välj sedan hur länge taggen ska ha burits med ”**Ändra bärtider**”. `0` ger rollen så fort medlemmen visar taggen. Annars skriver du en tid med enheterna `m` (minuter), `h` (timmar), `d` (dagar), `w` (veckor), `mo` (månader) eller `y` (år), upp till 1 år (exempel: `1h`, `7d`, `1mo`). Ta bort en roll från väljaren för att ta bort dess nivå.
 - **Nivåer som läggs på varandra eller ersätter varandra**: medlemmen behåller varje nådd nivå, eller bara den högsta. Taggens roll behålls i båda fallen.
-- **Respit**: om medlemmen sätter tillbaka taggen innan tiden gått ut behåller hen sina roller och sin tid med taggen. Annars förlorar hen alla nivåroller och börjar om från noll.
+- **Respit**: om medlemmen sätter tillbaka taggen innan tiden gått ut behåller hen sina roller och sin tid med taggen. Annars förlorar hen alla nivåroller och börjar om från noll. Möjliga val: ingen, 30 sekunder, 1, 5, 15 eller 30 minuter, 1 timme.
 - <span className="badge-premium">Premium</span> **Meddelande om nivåer**: ett meddelande i en kanal du väljer, som nämner medlemmen när hen når en nivå. Meddelandet kan anpassas med variabler som `{user.mention}`, `{role.mention}` eller `{duration}`.
 
 | | Gratis | Premium |
@@ -81,7 +81,11 @@ Ställ in dem med `/tagrole` (eller öppna Taggrollen i `/settings`) och öppna 
 | Respit | Upp till 1 minut | Upp till 1 timme |
 | Meddelande om nivåer | ❌ | ✅ |
 
-Nivåer utöver gratisgränsen behålls om servern förlorar Premium, men de tillämpas inte längre förrän Premium är tillbaka.
+Nivåer utöver gratisgränsen behålls om servern förlorar Premium, men de tillämpas inte längre förrän Premium är tillbaka: skärmen anger vilken nivå det gäller.
+
+En medlem som redan har taggens roll när du aktiverar nivåerna får **30 dagars lånad tid med taggen**: hen räknas som att ha burit taggen i 30 dagar.
+
+Skärmen varnar också när en nivåroll inte kan ges: rollen är **raderad** på Discord (ta bort den nivån), rollen **hanteras av en app** eller av serverns boost, rollen ligger **över RaidProtects roll** eller behörigheten ”**Hantera roller**” saknas.
 
 ### Medlemmens tid med taggen {#seniority}
 
@@ -90,7 +94,7 @@ Tiden räknas från det ögonblick då RaidProtect ser medlemmen med taggen. En 
 Knappen ”**Medlemmens tid med taggen**” ställer in den tiden för hand: välj medlem och hur länge hen har visat taggen (`0` gör att hen börjar om från nu). Hen får de nivåer som den tiden når och förlorar de andra. Medlemmen måste visa serverns tagg.
 
 :::info
-Om RaidProtect inte längre kan hantera taggens roll (behörigheten ”**Hantera roller**” borttagen, rollen placerad över RaidProtects eller raderad) inaktiveras Taggrollen och dina loggar anger varför. En borttagen nivå ligger kvar på de medlemmar som redan har den: ta bort rollen från Discord vid behov.
+Om RaidProtect inte längre kan ge taggens roll (behörigheten ”**Hantera roller**” borttagen, rollen placerad över RaidProtects eller en roll som har fått en modereringsbehörighet) pausas Taggrollen: dess inställning behålls, skärmen och dina loggar anger varför, och den återupptas av sig själv när problemet är åtgärdat. Om rollen har raderats, välj en annan. En borttagen nivå ligger kvar på de medlemmar som redan har den: ta bort rollen från Discord vid behov.
 :::
 
 ## Vanliga frågor {#faq}
@@ -102,6 +106,10 @@ Vi upptäcker taggen vid nästa uppdatering av medlemmens profil. Så länge med
 ### Varför nekas min roll?
 
 Taggrollen kan inte vara en roll som RaidProtect redan använder, en roll som hanteras av en app, en roll som ligger över RaidProtect eller över dig, eller en roll med känsliga behörigheter. Under felet tar knappen ”**Ta bort dessa behörigheter**” bort dem från rollen åt dig: det krävs behörigheten **Hantera roller** och en roll som ligger högre än den här, och du kan inte ta bort en behörighet som du inte själv har. RaidProtect måste också kunna ändra den här rollen.
+
+### Hur fungerar Taggrollens nivåer?
+
+Taggens roll är den första nivån. Varje följande roll ges efter en tid med taggen som du väljer, upp till 1 år. Om en medlem tar bort taggen och sätter tillbaka den innan respiten gått ut behåller hen sina roller och sin tid med taggen; annars börjar hen om från noll. Gratisservrar har 1 nivå utöver taggens roll och högst 1 minuts respit, Premium-servrar 4 nivåer och 1 timme. Se [Nivåer](#tiers).
 
 ### Vem kan konfigurera Taggrollen?
 

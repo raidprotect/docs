@@ -70,9 +70,9 @@ Razine nagrađuju članove koji zadrže tag poslužitelja: nakon vremena nošenj
 Za postavljanje upišite `/tagrole` (ili otvorite Ulogu za tag u `/settings`), zatim otvorite redak „**Razine**“.
 
 - **Uloga za tag**: prva razina, dodjeljuje se čim član prikaže tag.
-- **Sljedeće razine**: dodajte ulogu u izborniku, zatim odaberite njezino vrijeme nošenja (`0`, `1h`, `7d`, `1mo`…, do 1 godine). Uklonite ulogu iz izbornika kako biste izbrisali njezinu razinu.
+- **Sljedeće razine**: dodajte ulogu u izborniku, zatim odaberite njezino vrijeme nošenja s „**Uredi vremena nošenja**“. `0` daje ulogu čim član prikaže tag. Inače upišite trajanje s jedinicama `m` (minute), `h` (sati), `d` (dani), `w` (tjedni), `mo` (mjeseci) ili `y` (godina), do 1 godine (primjeri: `1h`, `7d`, `1mo`). Uklonite ulogu iz izbornika kako biste izbrisali njezinu razinu.
 - **Zbrojene ili zamijenjene razine**: član zadržava svaku dosegnutu razinu ili samo najvišu. Uloga za tag ostaje dodijeljena u oba slučaja.
-- **Odgodno razdoblje**: ako član vrati tag prije isteka tog roka, zadržava svoje uloge i staž. Inače gubi sve uloge razina i kreće ispočetka.
+- **Odgodno razdoblje**: ako član vrati tag prije isteka tog roka, zadržava svoje uloge i staž. Inače gubi sve uloge razina i kreće ispočetka. Moguće vrijednosti: nijedno, 30 sekundi, 1, 5, 15 ili 30 minuta, 1 sat.
 - <span className="badge-premium">Premium</span> **Obavijest o razinama**: poruka u kanalu po vašem izboru koja spominje člana kad dosegne razinu. Poruka se prilagođava varijablama poput `{user.mention}`, `{role.mention}` ili `{duration}`.
 
 | | Besplatno | Premium |
@@ -81,7 +81,11 @@ Za postavljanje upišite `/tagrole` (ili otvorite Ulogu za tag u `/settings`), z
 | Odgodno razdoblje | Do 1 minute | Do 1 sat |
 | Obavijest o razinama | ❌ | ✅ |
 
-Razine iznad besplatnog ograničenja zadržavaju se ako poslužitelj izgubi Premium, ali se ne primjenjuju dok se ne vrati.
+Razine iznad besplatnog ograničenja zadržavaju se ako poslužitelj izgubi Premium, ali se ne primjenjuju dok se ne vrati: zaslon označava zahvaćenu razinu.
+
+Član koji već ima ulogu taga u trenutku kad uključite razine dobiva **30 dana posuđenog staža**: smatra se da tag nosi 30 dana.
+
+Zaslon vas upozorava i kad se uloga razine ne može dodijeliti: uloga je **izbrisana** na Discordu (izbrišite tu razinu), uloga je **pod upravom aplikacije** ili boosta poslužitelja, uloga je **iznad uloge RaidProtecta** ili nedostaje dopuštenje „**Upravljanje ulogama**“.
 
 ### Staž člana {#seniority}
 
@@ -90,7 +94,7 @@ Staž se računa od trenutka kad RaidProtect vidi člana s tagom. Član koji nap
 Gumb „**Staž člana**“ ručno postavlja taj staž: odaberite člana i koliko dugo prikazuje tag (`0` ga vraća na početak od sada). Član dobiva razine koje taj staž doseže, a ostale gubi. Član mora prikazivati tag poslužitelja.
 
 :::info
-Ako RaidProtect više ne može upravljati ulogom za tag (uklonjeno dopuštenje „**Upravljanje ulogama**“, uloga postavljena iznad njegove ili izbrisana), uloga za tag se isključuje, a vaši zapisnici navode razlog. Izbrisana razina ostaje članovima koji je već imaju: po potrebi uklonite ulogu putem Discorda.
+Ako RaidProtect više ne može dodjeljivati ulogu za tag (uklonjeno dopuštenje „**Upravljanje ulogama**“, uloga postavljena iznad njegove ili koja je dobila dopuštenje za moderaciju), uloga za tag se suspendira: postavka se čuva, zaslon i vaši zapisnici navode razlog, a nastavlja sama kad se problem ispravi. Ako je uloga izbrisana, odaberite drugu. Izbrisana razina ostaje članovima koji je već imaju: po potrebi uklonite ulogu putem Discorda.
 :::
 
 ## Često postavljana pitanja {#faq}
@@ -102,6 +106,10 @@ Oznaku otkrivamo pri sljedećem ažuriranju profila člana. Dok ne izmijeni niš
 ### Zašto je moja uloga odbijena?
 
 Uloga za tag ne može biti uloga koju RaidProtect već koristi, uloga kojom upravlja aplikacija, uloga postavljena iznad RaidProtecta ili iznad Vas, niti uloga s osjetljivim dopuštenjima. Ispod pogreške gumb „**Ukloni ova dopuštenja**” uklanja ih s uloge umjesto Vas: potrebno je dopuštenje **Upravljanje ulogama** i uloga viša od ove, a ne možete ukloniti dopuštenje koje ni sami nemate. RaidProtect također mora moći izmijeniti tu ulogu.
+
+### Kako funkcioniraju razine uloge za tag?
+
+Uloga taga prva je razina. Svaka sljedeća uloga dodjeljuje se nakon vremena nošenja taga koje odaberete, do 1 godine. Ako član ukloni tag pa ga vrati prije isteka odgodnog razdoblja, zadržava svoje uloge i staž; inače kreće ispočetka. Besplatni poslužitelji imaju 1 razinu uz ulogu taga i odgodno razdoblje do najviše 1 minute, Premium poslužitelji 4 razine i 1 sat. Vidi [Razine](#tiers).
 
 ### Tko može postaviti ulogu za tag?
 

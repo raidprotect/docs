@@ -140,7 +140,8 @@ Ez a RaidProtect **antibotja**: a szerveredhez csatlakozó botokat ellenőrzi.
 3. Kattints a „**Beállítás**” gombra a „**Botok**” mellett.
 
 - **Botok szerepkörei**: minden bot megkapja az érkezésekor, az [automatikus szerepkörök](#autorole) **helyett**. Ha nincs kiválasztott szerepkör, a botok az automatikus szerepköröket kapják. **Korlátok:** 1 szerepkör az ingyenes verzióban, 15 a [Prémiummal](/hu/premium).
-- **Nem engedélyezett botok kirúgása**: minden hozzáadott bot kirúgásra kerül, kivéve, ha a tulajdonos előtte [engedélyezte](#bypass-bot). Alapértelmezés szerint ki van kapcsolva, és **csak a szerver tulajdonosa** kapcsolhatja be.
+- **Nem engedélyezett botok kirúgása**: minden hozzáadott bot kirúgásra kerül, kivéve, ha előtte [engedélyezték](#bypass-bot). Alapértelmezés szerint ki van kapcsolva.
+- **Botok érkezésének kezelése**: ki kapcsolhatja be vagy ki a kirúgást, és ki engedélyezhet egy botot a `/bypass bot` paranccsal: „**Csak a tulajdonos**”, „**Hitelesített adminisztrátorok**” (**Adminisztrátor** jogosultság és egy nyitott [Authentication Manager](./authentication-manager.mdx) munkamenet a szerveren) vagy „**Adminisztrátorok**” (elég az **Adminisztrátor** jogosultság). A szerver tulajdonosa mindig megteheti, és csak ő módosítja ezt a beállítást. Alapértelmezés: csak a tulajdonos azokon a szervereken, amelyeken már volt RaidProtect, hitelesített adminisztrátorok az újakon.
 
 A RaidProtect elutasítja az integráció által kezelt szerepköröket, a sajátja vagy a te szerepköröd fölött lévőket, valamint azokat, amelyek **Adminisztrátor** jogosultságot adnak. A moderációs jogosultságú szerepkört elfogadja, figyelmeztetéssel: tartsd fenn a megbízható botoknak.
 

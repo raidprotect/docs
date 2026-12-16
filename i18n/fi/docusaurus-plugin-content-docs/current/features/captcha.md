@@ -23,7 +23,7 @@ Captcha perustuu rooliin **@Vahvistamaton** ja kanavaan **#vahvistus**. Kun käy
 - **Odotustila:** annamme hänelle roolin **@Vahvistamaton**, joka rajoittaa pääsyn pelkkään **#vahvistus**-kanavaan. Hänet mainitaan siellä, ja maininta poistetaan sitten: näin kanava pysyy hänen löydettävissään.
 - **Tehtävä:** kanavalla hän napsauttaa ”**Vahvista**”-painiketta viestissä ”**Vahvistusjärjestelmä**” ja ratkaisee pulman [RaidProtect-Activityssä](#activity) poistumatta Discordista. Jos olet valinnut [näppäimistön Discordissa](#keypad), hän kirjoittaa sen sijaan kuvassa näkyvän koodin.
 - **Onnistuminen:** rooli **@Vahvistamaton** poistetaan, ja jäsen pääsee palvelimelle. Hänen [automaattiset roolinsa](./onboarding.md#autorole) ja [tervetuloviestinsä](./onboarding.md#welcome-message) lähtevät tässä vaiheessa.
-- **Epäonnistuminen:** kun yritykset loppuvat, hänet poistetaan palvelimelta, asetetaan jailiin tai estetään muutamaksi minuutiksi ennen uutta yritystä asetuksesi mukaan. Hän voi palata ja yrittää captchaa uudelleen poiston jälkeen.
+- **Epäonnistuminen:** kun yritykset loppuvat, hänet poistetaan palvelimelta, asetetaan jailiin tai estetään muutamaksi minuutiksi ennen uutta yritystä asetuksesi mukaan. Jokainen loppuun käytetty yrityskierros kirjataan jäsenelle, vaikka hän lähtisi palvelimelta (myös epäonnistuneen yrityksen jälkeen): [toinen epäonnistuminen alle 24 tunnin sisällä](#lock) lukitsee captchan 24 tunniksi.
 - **Lokit:** jokainen saapuminen kirjataan lokikanavalle tilin luontipäivän kanssa, samoin onnistumiset, epäonnistumiset ja umpeutuneet määräajat. Onnistumisen lokissa näkyvät suoritettu tehtävä (”**Activityn pulma**”, ”**Näppäimistö Discordissa**” tai ”**Syötetty koodi**”) ja siihen kulunut aika.
 - **Diagnostiikka:** RaidProtect havaitsee itse oikeuksien ja kanavan näkyvyyden ongelmat Discordin [perehdytyksessä](../guides/onboarding.md) sekä roolin **@Vahvistamaton** vuodot ja ehdottaa niiden korjaamista.
 
@@ -159,7 +159,7 @@ Laukaisu **Älykäs** arvioi jokaisen saapujan profiilin. Jäsentä, jonka tiimi
 
 ### Kanava ja rooli {#channel}
 
-- **Vahvistuskanava:** ”**Muokkaa**”-painike vaihtaa kanavan, jolle viesti ”**Vahvistusjärjestelmä**” lähetetään. Kanavan viereen tulee hälytyskuvake, kun kanavassa on ongelma, katso [näytön hälytykset](#alerts).
+- **Vahvistuskanava:** ”**Muokkaa**”-painike vaihtaa kanavan, jolle viesti ”**Vahvistusjärjestelmä**” lähetetään. Kanavan viereen tulee hälytyskuvake, kun kanavassa on ongelma, katso [näytön hälytykset](#alerts). Samalla näytöllä valitaan myös [captchan lokien](#logs) kanava.
 - **Vahvistuksessa olevien jäsenten rooli:** rooli **@Vahvistamaton**, joka luodaan käyttöönoton yhteydessä. Sitä ei voi vaihtaa näytöltä, mutta voit nimetä sen uudelleen palvelimen asetuksissa.
 
 ### Vaikeus {#difficulty}
@@ -179,6 +179,10 @@ Laukaisu **Älykäs** arvioi jokaisen saapujan profiilin. Jäsentä, jonka tiimi
 Valinta ”**Yritykset loppu: Jail**” asettaa jäsenen [jailiin](./sanctions.mdx#jail) poiston sijaan. Se edellyttää Jail-roolin määrittämistä ”**Moderointi**”-välilehdellä kohdassa ”**Rangaistukset**”. Valinta ”**Yritykset loppu: estä 10 min**” pitää jäsenen palvelimella: hän odottaa 10 minuuttia ja aloittaa sitten uusilla yrityksillä.
 :::
 
+:::note
+Valitusta toiminnosta riippumatta toinen loppuun käytetty yrityskierros alle 24 tunnin sisällä lukitsee captchan 24 tunniksi: katso [24 tunnin lukitus](#lock).
+:::
+
 :::tip Esimerkkiasetus
 Kaikille avoimella yhteisöpalvelimella pidä laukaisuna **Aina**, 3 yritystä ja 30 sekuntia sekä ”**Yritykset loppu: estä 10 min**”: oikea jäsen, joka erehtyy, yrittää pian uudelleen, kun taas skripti tuhlaa aikaansa. Suljetummalla palvelimella, jonne tullaan lähinnä kutsulla, valitse mieluummin laukaisu **Automaattinen**: captcha tulee voimaan vain raidin tai korkean DISCON-hälytyksen aikana [Auto RaidModen](./raid-mode.md#action) mukaan.
 :::
@@ -187,7 +191,7 @@ Kaikille avoimella yhteisöpalvelimella pidä laukaisuna **Aina**, 3 yritystä 
 
 Jäsen, joka ei ole ratkaissut captchaa, unohtaa sen usein. [Premiumilla](/fi/premium) RaidProtect muistuttaa häntä: valittuina päivinä se mainitsee roolin **@Vahvistamaton** captcha-kanavalla ja poistaa viestinsä sitten yhden tai kahden sekunnin kuluttua. Jokainen jäsen, joka ei ole ratkaissut captchaa, saa ilmoituksen, joka tuo hänet takaisin captchaan, eikä kanavalle jää jälkeä.
 
-Napsauta ”**Muistutus**” ”**Vaikeus**”-painikkeen vieressä säätääksesi sitä ikkunassa:
+Napsauta ”**Muistutus**” rivin ”**Muistutus vahvistamattomille**” vieressä säätääksesi sitä ikkunassa:
 
 | Asetus | Arvot |
 |---|---|
@@ -196,6 +200,14 @@ Napsauta ”**Muistutus**” ”**Vaikeus**”-painikkeen vieressä säätääks
 | ”**Paitsi nämä päivät**” | viikonpäivät, joina muistutusta ei lähetetä, esimerkiksi viikonloppuna |
 
 Lähetysaika vaihtelee päivittäin aikavälin sisällä [palvelimen aikavyöhykkeen](./transparency.md#recap-schedule) mukaan. Mitään ei lähetetä, jos kenelläkään jäsenellä ei ole roolia **@Vahvistamaton**. Jos RaidProtect ei voi kirjoittaa captcha-kanavalle, ”**Muistutus vahvistamattomille**”-rivi näyttää hälytyksen ja nimeää puuttuvat oikeudet.
+
+### 24 tunnin lukitus toisesta epäonnistumisesta {#lock}
+
+Jokainen loppuun käytetty yrityskierros kirjataan jäsenelle, vaikka hän lähtisi palvelimelta sen jälkeen; myös epäonnistuneen yrityksen jälkeen lähtevä jäsen lasketaan. **Toinen epäonnistuminen alle 24 tunnin sisällä** lukitsee captchan 24 tunniksi: jäsen ei voi yrittää uudelleen, vaikka poistuisi palvelimelta ja palaisi.
+
+- Toiminnolla ”**Esto**” esto pidennetään lukituksen loppuun, ja epäonnistumisloki mainitsee sen.
+- Onnistunut captcha poistaa lukituksen.
+- Mitään ei tarvitse asettaa: lukitus koskee jokaista captchaa käyttävää palvelinta, ja vain sitä palvelinta.
 
 ### Aika ennen poistoa {#timeout}
 
@@ -222,7 +234,9 @@ Jäsen, joka kieltäytyy, saa epäonnistumistoimesi, kuten yritysten loppuessa.
 
 ### Lokit {#logs}
 
-Jos palvelimesi on suosittu, captchaan liittyvät lokit voivat täyttää pääasiallisen lokikanavasi. ”**Lokit**”-rivin ”**Muokkaa**”-painike ohjaa ne toiselle kanavalle. Löydät saman asetuksen myös ”**Työkalut**”-välilehdeltä kohdasta ”**RaidProtect-lokit**”, ”**Captcha**”-riviltä.
+Jos palvelimesi on suosittu, captchaan liittyvät lokit voivat täyttää pääasiallisen lokikanavasi. Voit ohjata ne toiselle kanavalle napsauttamalla ”**Muokkaa**” vahvistuskanavan vieressä ja valitsemalla kanavan kohdasta ”**Captchan lokit**” sen alla. Ilman valittua kanavaa ne menevät palvelimen lokikanavalle. Löydät saman asetuksen myös ”**Työkalut**”-välilehdeltä kohdasta ”**RaidProtect-lokit**”, ”**Captcha**”-riviltä.
+
+Captchan kanava ei voi vastaanottaa lokeja, koska vahvistamattomilla jäsenillä on sinne pääsy: RaidProtect kieltäytyy valitsemasta sitä lokikanavaksi ja kieltäytyy lokeja vastaanottavasta kanavasta captchan kanavana.
 
 ### Captcha-näytön hälytykset {#alerts}
 
@@ -292,11 +306,11 @@ Jäsenellä on oletuksena 3 yritystä (1–10) ja 30 sekuntia aikaa ratkaista 
 
 ### Mitä tapahtuu, jos jäsen epäonnistuu captchassa?
 
-Kun hänen yrityksensä loppuvat, hänet poistetaan palvelimelta, tai hänet asetetaan jailiin tai estetään 10 minuutiksi ennen uutta yritystä, jos olet valinnut niin. Poiston jälkeen hän voi palata ja yrittää captchaa uudelleen.
+Kun hänen yrityksensä loppuvat, hänet poistetaan palvelimelta, tai hänet asetetaan jailiin tai estetään 10 minuutiksi ennen uutta yritystä, jos olet valinnut niin. Jokainen loppuun käytetty kierros kirjataan jäsenelle, vaikka hän lähtisi palvelimelta, epäonnistuneen yrityksen jälkeen samoin kuin yritysten loppuessa: jos hän epäonnistuu toisen kerran alle 24 tunnin sisällä, captcha lukitaan 24 tunniksi eikä hän voi yrittää uudelleen, vaikka poistuisi ja palaisi. Onnistuminen poistaa lukituksen. Katso [24 tunnin lukitus](#lock).
 
 ### Poistetaanko vahvistamattomat jäsenet automaattisesti palvelimelta?
 
-Ei uudella captchalla: aika ennen poistoa on oletuksena pois käytöstä. Vahvistamattomat jäsenet jäävät palvelimelle ilman pääsyä kanaville. Aseta aika ennen poistoa tai sulje palvelimen yksityisviestit, jotta he eivät kirjoita jäsenillesi yksityisesti.
+Ei uudella captchalla: aika ennen poistoa on oletuksena pois käytöstä. Vahvistamattomat jäsenet jäävät palvelimelle ilman pääsyä kanaville. Aseta aika ennen poistoa tai sulje palvelimen yksityisviestit, jotta he eivät kirjoita jäsenillesi yksityisesti. Premiumilla [muistutus vahvistamattomille](#reminder) muistuttaa heitä vahvistamaan itsensä.
 
 ### Entä jos jäsen ei voi avata Activityä?
 

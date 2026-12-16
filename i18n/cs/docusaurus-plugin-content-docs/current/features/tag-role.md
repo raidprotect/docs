@@ -70,9 +70,9 @@ Po nápravě klikněte na „**Obnovit**“ a znovu zkontrolujte.
 Nastavíte je příkazem `/tagrole` (nebo otevřením Role podle tagu v `/settings`) a poté řádkem „**Úrovně**“.
 
 - **Role tagu**: první úroveň, udělená hned, jakmile člen tag zobrazuje.
-- **Další úrovně**: přidejte roli ve výběru a zvolte dobu nošení (`0`, `1h`, `7d`, `1mo`… až 1 rok). Odebráním role z výběru její úroveň zrušíte.
+- **Další úrovně**: přidejte roli ve výběru a zvolte dobu nošení pomocí „**Upravit doby nošení**“. `0` dá roli hned, jakmile člen tag zobrazuje. Jinak zapište délku s jednotkami `m` (minuty), `h` (hodiny), `d` (dny), `w` (týdny), `mo` (měsíce) nebo `y` (rok), nejvýše 1 rok (příklady: `1h`, `7d`, `1mo`). Odebráním role z výběru její úroveň zrušíte.
 - **Kumulované nebo nahrazované úrovně**: člen si ponechá každou dosaženou úroveň, nebo jen nejvyšší. Role tagu zůstává v obou případech.
-- **Odkladná lhůta**: pokud člen tag vrátí před jejím koncem, ponechá si role i délku nošení. Jinak ztratí všechny role úrovní a začíná od nuly.
+- **Odkladná lhůta**: pokud člen tag vrátí před jejím koncem, ponechá si role i délku nošení. Jinak ztratí všechny role úrovní a začíná od nuly. Na výběr: žádná, 30 sekund, 1, 5, 15 nebo 30 minut, 1 hodina.
 - <span className="badge-premium">Premium</span> **Oznámení úrovní**: zpráva v kanálu podle vašeho výběru, která zmíní člena, když dosáhne nové úrovně. Zprávu upravíte proměnnými jako `{user.mention}`, `{role.mention}` nebo `{duration}`.
 
 | | Zdarma | Premium |
@@ -81,7 +81,11 @@ Nastavíte je příkazem `/tagrole` (nebo otevřením Role podle tagu v `/settin
 | Odkladná lhůta | Až 1 minuta | Až 1 hodina |
 | Oznámení úrovní | ❌ | ✅ |
 
-Úrovně nad limitem verze zdarma se zachovají, když server o Premium přijde, ale neuplatňují se až do jeho návratu.
+Úrovně nad limitem verze zdarma se zachovají, když server o Premium přijde, ale neuplatňují se až do jeho návratu: obrazovka dotčenou úroveň označí.
+
+Člen, který má roli tagu už ve chvíli, kdy úrovně zapnete, dostane **30 dní započítané délky nošení**: počítá se, jako by tag nosil 30 dní.
+
+Obrazovka vás také upozorní, když roli úrovně nelze udělit: role **smazaná** na Discordu (úroveň smažte), role **spravovaná aplikací** nebo boostem serveru, role **nad rolí RaidProtectu**, nebo chybějící oprávnění „**Spravovat role**“.
 
 ### Délka nošení tagu {#seniority}
 
@@ -90,7 +94,7 @@ Délka nošení se počítá od chvíle, kdy RaidProtect vidí člena s tagem. �
 Tlačítko „**Délka nošení tagu**“ nastaví tuto délku ručně: vyberte člena a od kdy tag zobrazuje (`0` ho nechá začít znovu od teď). Získá úrovně, kterých tato délka dosahuje, a ztratí ostatní. Člen musí zobrazovat tag serveru.
 
 :::info
-Pokud RaidProtect už nemůže roli tagu spravovat (odebráno oprávnění „**Spravovat role**“, role umístěná nad jeho rolí nebo smazaná), Role podle tagu se vypne a vaše logy uvedou proč. Smazaná úroveň zůstává členům, kteří ji už mají: v případě potřeby roli odeberte v Discordu.
+Pokud RaidProtect už nemůže roli tagu udělovat (odebráno oprávnění „**Spravovat role**“, role umístěná nad jeho rolí nebo která dostala moderátorské oprávnění), Role podle tagu se pozastaví: nastavení zůstane zachováno, obrazovka a vaše logy uvedou proč a po opravě problému se sama obnoví. Pokud byla role smazána, zvolte jinou. Smazaná úroveň zůstává členům, kteří ji už mají: v případě potřeby roli odeberte v Discordu.
 :::
 
 ## Časté otázky {#faq}
@@ -102,6 +106,10 @@ Tag zjistíme při další aktualizaci profilu člena. Dokud nic nezmění (pře
 ### Proč je moje role odmítnuta?
 
 Role podle tagu nemůže být role, kterou už RaidProtect používá, role spravovaná aplikací, role umístěná nad RaidProtectem nebo nad vámi, ani role s citlivými oprávněními. Pod chybou tlačítko „**Odebrat tato oprávnění**“ tato oprávnění z role odebere za vás: je potřeba oprávnění **Spravovat role** a role výše než tato a nemůžete odebrat oprávnění, které sami nemáte. RaidProtect musí tuto roli také moci upravit.
+
+### Jak fungují úrovně Role podle tagu?
+
+Role tagu je první úroveň. Každá další role se uděluje po době nošení tagu, kterou zvolíte, nejvýše 1 rok. Pokud člen tag odebere a vrátí před koncem odkladné lhůty, ponechá si role i délku nošení; jinak začíná od nuly. Servery zdarma mají 1 úroveň navíc k roli tagu a odkladnou lhůtu nejvýše 1 minutu, servery Premium 4 úrovně a 1 hodinu. Viz [Úrovně](#tiers).
 
 ### Kdo může Roli podle tagu nastavit?
 

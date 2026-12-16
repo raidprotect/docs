@@ -16,12 +16,13 @@ ScamLens är **aktiverat som standard så fort RaidProtect kommer till din serve
 
 ## ❓ Så fungerar det {#working}
 
-ScamLens jämför varje bild som läggs upp med kända bedrägerier, även bilder som läggs till i ett meddelande genom att redigera det: de analyseras som bilderna i ett nytt meddelande. Ingenting läses ur meddelandenas text.
+ScamLens jämför varje bild som läggs upp med kända bedrägerier, även bilder som läggs till i ett meddelande genom att redigera det: de analyseras som bilderna i ett nytt meddelande. Meddelandenas text används inte för att känna igen ett bedrägeri. Den används bara för att hitta kopior av ett ändrat bedrägerimeddelande: samma text som samma författare har lagt upp i andra kanaler raderas tillsammans med det.
 
 Beroende på vilken träff som hittas:
 
 - **Säker träff:** meddelandet **raderas** omedelbart och dess författare **sanktioneras**. Sanktionsloggen anger vilken kanal det gällde.
-- **Osäker träff:** meddelandet raderas **som en försiktighetsåtgärd**, utan sanktion. Om bilden senare bekräftas som ett bedrägeri kan sanktionen komma i efterhand.
+- **Osäker träff:** meddelandet raderas **som en försiktighetsåtgärd**, utan sanktion. Meddelanden som raderas så från samma medlem bildar en **incident**, som beskrivs i en enda modereringslogg: den skickas en minut efter det första meddelandet, om inte medlemmen har sanktionerats under tiden, och kompletteras sedan vid varje nytt meddelande (berörda kanaler, bilder dolda som spoiler). Dess knappar ”**Sanktionera**” och ”**Ignorera**” låter ditt team avgöra, med behörigheten `Moderera medlemmar`. Om ScamLens bekräftar bedrägeriet inom 15 minuter efter det sista meddelandet tillämpas sanktionen av sig själv och noteras i loggen.
+- **Bedrägeri bekräftat senare:** RaidProtect raderar meddelandet men sanktionerar inte av sig själv. Ett kort i dina modereringsloggar anger den planerade sanktionen, med knapparna ”**Sanktionera**” och ”**Ignorera**”. Du behöver behörigheten `Moderera medlemmar` för att avgöra. Efter 24 timmar från att meddelandet skickades skickas inget kort.
 
 Sanktionens orsak är ”Bedrägeri (kryptobilder) upptäckt”. På en [Premium](/sv/premium)-server får den sanktionerade medlemmen också ett DM.
 

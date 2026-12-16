@@ -70,9 +70,9 @@ Treptele recompensează membrii care păstrează eticheta serverului: după o du
 Pentru a le configura, folosește `/tagrole` (sau deschide Rolul de Tag în `/settings`), apoi deschide rândul „**Trepte**”.
 
 - **Rolul etichetei**: prima treaptă, acordată imediat ce membrul afișează eticheta.
-- **Treptele următoare**: adaugă un rol în selector, apoi alege durata de purtare (`0`, `1h`, `7d`, `1mo`…, până la 1 an). Retrage un rol din selector pentru a șterge treapta lui.
+- **Treptele următoare**: adaugă un rol în selector, apoi alege durata de purtare cu „**Modifică duratele de purtare**”. `0` acordă rolul imediat ce membrul afișează eticheta. Altfel, scrie o durată cu unitățile `m` (minute), `h` (ore), `d` (zile), `w` (săptămâni), `mo` (luni) sau `y` (an), până la 1 an (exemple: `1h`, `7d`, `1mo`). Retrage un rol din selector pentru a șterge treapta lui.
 - **Trepte cumulate sau înlocuite**: membrul păstrează fiecare treaptă atinsă sau doar pe cea mai înaltă. Rolul etichetei rămâne purtat în ambele cazuri.
-- **Termen de grație**: dacă membrul pune eticheta la loc înainte de sfârșitul acestui termen, își păstrează rolurile și vechimea. Altfel, pierde toate rolurile de treaptă și o ia de la zero.
+- **Termen de grație**: dacă membrul pune eticheta la loc înainte de sfârșitul acestui termen, își păstrează rolurile și vechimea. Altfel, pierde toate rolurile de treaptă și o ia de la zero. Alegeri posibile: niciunul, 30 de secunde, 1, 5, 15 sau 30 de minute, 1 oră.
 - <span className="badge-premium">Premium</span> **Anunțul treptelor**: un mesaj în canalul ales de tine, care menționează membrul când trece de o treaptă. Mesajul se personalizează cu variabile precum `{user.mention}`, `{role.mention}` sau `{duration}`.
 
 | | Gratuit | Premium |
@@ -81,7 +81,11 @@ Pentru a le configura, folosește `/tagrole` (sau deschide Rolul de Tag în `/se
 | Termen de grație | Până la 1 minut | Până la 1 oră |
 | Anunțul treptelor | ❌ | ✅ |
 
-Treptele peste limita gratuită sunt păstrate dacă serverul pierde Premium, dar nu se mai aplică până la revenirea lui.
+Treptele peste limita gratuită sunt păstrate dacă serverul pierde Premium, dar nu se mai aplică până la revenirea lui: ecranul indică treapta vizată.
+
+Un membru care are deja rolul etichetei în momentul în care activezi treptele primește **30 de zile de vechime împrumutată**: este considerat că poartă eticheta de 30 de zile.
+
+Ecranul te avertizează și când un rol de treaptă nu poate fi acordat: rol **șters** din Discord (șterge această treaptă), rol **gestionat de o aplicație** sau de boostul serverului, rol **deasupra rolului RaidProtect** sau permisiunea „**Gestionează rolurile**” lipsă.
 
 ### Vechimea unui membru {#seniority}
 
@@ -90,7 +94,7 @@ Vechimea se numără din momentul în care RaidProtect vede membrul cu eticheta.
 Butonul „**Vechimea unui membru**” setează manual această vechime: alege membrul și de cât timp afișează eticheta (`0` îl face să pornească de acum). Primește treptele pe care le atinge această vechime și le pierde pe celelalte. Membrul trebuie să afișeze eticheta serverului.
 
 :::info
-Dacă RaidProtect nu mai poate gestiona rolul etichetei (permisiunea „**Gestionează rolurile**” retrasă, rol plasat deasupra rolului său sau șters), Rolul de Tag este dezactivat, iar logurile tale spun de ce. O treaptă ștearsă rămâne pe membrii care o au deja: retrage rolul din Discord dacă este nevoie.
+Dacă RaidProtect nu mai poate acorda rolul etichetei (permisiunea „**Gestionează rolurile**” retrasă, rol plasat deasupra rolului său sau care a primit o permisiune de moderare), Rolul de Tag este suspendat: setarea lui este păstrată, ecranul și logurile tale spun de ce, iar el reia singur după ce problema este rezolvată. Dacă rolul a fost șters, alege altul. O treaptă ștearsă rămâne pe membrii care o au deja: retrage rolul din Discord dacă este nevoie.
 :::
 
 ## Întrebări frecvente {#faq}
@@ -102,6 +106,10 @@ Detectăm eticheta la următoarea actualizare a profilului membrului. Cât timp 
 ### De ce este refuzat rolul meu?
 
 Rolul de Tag nu poate fi un rol deja folosit de RaidProtect, un rol gestionat de o aplicație, un rol plasat deasupra lui RaidProtect sau deasupra ta, nici un rol cu permisiuni sensibile. Sub eroare, butonul „**Retrage aceste permisiuni**” le retrage din rol în locul tău: ai nevoie de permisiunea **Gestionează rolurile** și de un rol mai înalt decât acesta, și nu poți retrage o permisiune pe care nu o ai tu însuți. RaidProtect trebuie, de asemenea, să poată modifica acest rol.
+
+### Cum funcționează treptele Rolului de Tag?
+
+Rolul etichetei este prima treaptă. Fiecare rol următor este acordat după o durată de purtare a etichetei pe care o alegi, până la 1 an. Dacă un membru scoate eticheta și o pune la loc înainte de sfârșitul termenului de grație, își păstrează rolurile și vechimea; altfel o ia de la zero. Serverele gratuite au 1 treaptă pe lângă rolul etichetei și cel mult 1 minut de grație, serverele Premium 4 trepte și 1 oră. Vezi [Trepte](#tiers).
 
 ### Cine poate configura Rolul de Tag?
 

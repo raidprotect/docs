@@ -140,7 +140,8 @@ To **antybot** RaidProtect: kontroluje boty, które dołączają do Twojego serw
 3. Kliknij „**Konfiguruj**” obok „**Boty**”.
 
 - **Role botów**: nadawane każdemu botowi zaraz po dołączeniu, **zamiast** [ról automatycznych](#autorole). Bez wybranej roli boty dostają role automatyczne. **Limity:** 1 rola w wersji bezpłatnej, 15 z [Premium](/pl/premium).
-- **Wyrzucaj nieautoryzowane boty**: każdy dodany bot jest wyrzucany, chyba że właściciel wcześniej go [autoryzował](#bypass-bot). Domyślnie wyłączone, **tylko właściciel serwera** może to włączyć.
+- **Wyrzucaj nieautoryzowane boty**: każdy dodany bot jest wyrzucany, chyba że został wcześniej [autoryzowany](#bypass-bot). Domyślnie wyłączone.
+- **Zarządzanie dołączaniem botów**: kto może włączyć lub wyłączyć wyrzucanie i autoryzować bota przez `/bypass bot`: „**Tylko właściciel**”, „**Uwierzytelnieni administratorzy**” (uprawnienie Administrator i otwarta na serwerze sesja [Authentication Manager](./authentication-manager.mdx)) albo „**Administratorzy**” (wystarcza uprawnienie Administrator). Właściciel serwera może zawsze i tylko on zmienia to ustawienie. Domyślnie: tylko właściciel na serwerach, które już miały RaidProtect, uwierzytelnieni administratorzy na nowych.
 
 RaidProtect odrzuca role zarządzane przez integrację, role umieszczone powyżej jego roli lub Twojej oraz role dające uprawnienie **Administrator**. Rola z uprawnieniem moderacyjnym jest akceptowana, z ostrzeżeniem: zarezerwuj ją dla zaufanych botów.
 

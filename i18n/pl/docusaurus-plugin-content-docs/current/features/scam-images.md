@@ -16,12 +16,13 @@ ScamLens jest **włączony domyślnie od chwili, gdy RaidProtect pojawia się na
 
 ## ❓ Jak to działa? {#working}
 
-ScamLens porównuje każdy opublikowany obraz ze znanymi oszustwami, także obrazy dodane do wiadomości przez jej edycję: są analizowane tak samo jak obrazy z nowej wiadomości. Tekst wiadomości nie jest czytany.
+ScamLens porównuje każdy opublikowany obraz ze znanymi oszustwami, także obrazy dodane do wiadomości przez jej edycję: są analizowane tak samo jak obrazy z nowej wiadomości. Tekst wiadomości nie służy do rozpoznawania oszustwa. Służy tylko do znajdowania kopii zmodyfikowanej wiadomości z oszustwem: ten sam tekst opublikowany przez tego samego autora na innych kanałach jest usuwany razem z nią.
 
 W zależności od znalezionego dopasowania:
 
 - **Pewne dopasowanie**: wiadomość zostaje natychmiast **usunięta**, a jej autor **ukarany**. Log kary podaje kanał, którego dotyczyła.
-- **Niepewne dopasowanie**: wiadomość zostaje usunięta **zapobiegawczo**, bez kary. Jeśli obraz zostanie później potwierdzony jako oszustwo, kara może nadejść później.
+- **Niepewne dopasowanie**: wiadomość zostaje usunięta **zapobiegawczo**, bez kary. Tak usunięte wiadomości tego samego członka tworzą **incydent**, opisany w jednym logu moderacji: trafia on na kanał minutę po pierwszej wiadomości, chyba że członek został w międzyczasie ukarany, a potem uzupełnia się przy każdej nowej wiadomości (dotknięte kanały, obrazy ukryte jako spoiler). Jego przyciski „**Ukarz**” i „**Zignoruj**” pozwalają Twojemu zespołowi zdecydować, z uprawnieniem `Moderuj członków`. Jeśli ScamLens potwierdzi oszustwo w ciągu 15 minut od ostatniej wiadomości, kara jest nakładana automatycznie i odnotowana w logu.
+- **Oszustwo potwierdzone później**: RaidProtect usuwa wiadomość, ale sam nie karze. Karta w Twoich logach moderacji wskazuje planowaną karę, z przyciskami „**Ukarz**” i „**Zignoruj**”. Do rozstrzygnięcia potrzebne jest uprawnienie `Moderuj członków`. Po upływie 24 godzin od wysłania karta nie jest wysyłana.
 
 Powód kary to „Wykryto oszustwo (obrazy kryptowalutowe)”. Na serwerze [Premium](/pl/premium) ukarany członek dostaje też wiadomość prywatną.
 

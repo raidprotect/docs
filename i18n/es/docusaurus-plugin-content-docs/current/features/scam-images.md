@@ -16,7 +16,7 @@ ScamLens está **activado por defecto en cuanto RaidProtect llega a tu servidor*
 
 ## ❓ ¿Cómo funciona? {#working}
 
-ScamLens compara cada imagen publicada con las estafas conocidas, incluidas las imágenes añadidas a un mensaje al editarlo: se analizan como las de un mensaje nuevo. No se lee nada del texto de los mensajes.
+ScamLens compara cada imagen publicada con las estafas conocidas, incluidas las imágenes añadidas a un mensaje al editarlo: se analizan como las de un mensaje nuevo. El texto de los mensajes no sirve para reconocer una estafa. Solo sirve para encontrar las copias de un mensaje de estafa editado: el mismo texto publicado por el mismo autor en otros canales se elimina con él.
 
 Según la coincidencia encontrada:
 

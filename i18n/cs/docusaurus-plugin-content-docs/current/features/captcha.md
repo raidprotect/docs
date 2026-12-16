@@ -23,7 +23,7 @@ Captcha stojí na roli **@Neověřený** a kanálu **#ověřování**. Když se
 - **Čekání:** dostane roli **@Neověřený**, která mu omezí přístup jen na kanál **#ověřování**. Je v něm zmíněn a zmínka se pak smaže: kanál tak v seznamu najde.
 - **Zkouška:** v kanálu klikne na tlačítko „**Ověřit**“ u zprávy „**Systém ověření**“ a vyřeší hádanku v [Activity RaidProtect](#activity), aniž by opustil Discord. Pokud jste zvolili [klávesnici v Discordu](#keypad), zadá místo toho kód zobrazený na obrázku.
 - **Úspěch:** role **@Neověřený** se odebere a člen získá přístup na server. V tu chvíli se odešlou jeho [automatické role](./onboarding.md#autorole) a [uvítací zpráva](./onboarding.md#welcome-message).
-- **Neúspěch:** když vyčerpá pokusy, je podle vašeho nastavení vyhozen, dán do jailu, nebo zablokován na několik minut, než to může zkusit znovu. Po vyhození se může vrátit a captchu zkusit znovu.
+- **Neúspěch:** když vyčerpá pokusy, je podle vašeho nastavení vyhozen, dán do jailu, nebo zablokován na několik minut, než to může zkusit znovu. Každý cyklus vyčerpaných pokusů se u člena zaznamená, i když server opustí (také po jednom nezdařeném pokusu): [druhý neúspěch do 24 h](#lock) captchu na 24 h zamkne.
 - **Logy:** každý příchod se zapíše do kanálu s logy spolu s datem vytvoření účtu, stejně jako úspěchy, neúspěchy a vypršené lhůty. Log úspěchu uvádí, kterou zkouškou člen prošel („**Hádanka v Activity**“, „**Klávesnice na Discordu**“ nebo „**Zadaný kód**“), a jak dlouho mu to trvalo.
 - **Diagnostika:** RaidProtect sám najde problémy s oprávněními, s viditelností kanálu v [Onboardingu](../guides/onboarding.md) Discordu a s úniky role **@Neověřený** a nabídne jejich opravu.
 
@@ -159,7 +159,7 @@ Spouštění **Inteligentně** vyhodnocuje profil každého příchozího. Člen
 
 ### Kanál a role {#channel}
 
-- **Kanál pro ověřování:** tlačítko „**Upravit**“ změní kanál, do kterého se odesílá zpráva „**Systém ověření**“. Když je s kanálem problém, zobrazí se u něj ikona upozornění, viz [upozornění obrazovky](#alerts).
+- **Kanál pro ověřování:** tlačítko „**Upravit**“ změní kanál, do kterého se odesílá zpráva „**Systém ověření**“. Když je s kanálem problém, zobrazí se u něj ikona upozornění, viz [upozornění obrazovky](#alerts). Stejná obrazovka vybírá také kanál pro [logy captchy](#logs).
 - **Role členů při ověřování:** role **@Neověřený**, vytvořená při zapnutí. Z obrazovky se nemění, ale můžete ji přejmenovat v nastavení serveru.
 
 ### Obtížnost {#difficulty}
@@ -179,6 +179,10 @@ Spouštění **Inteligentně** vyhodnocuje profil každého příchozího. Člen
 Volba „**Po vyčerpání pokusů: jail**“ dá člena do [jailu](./sanctions.mdx#jail) místo vyhození. K tomu je potřeba nastavená role jailu na kartě „**Moderace**“ > „**Sankce**“. Volba „**Po vyčerpání pokusů: blokovat na 10 min**“ nechá člena na serveru: počká 10 minut a pak začne znovu s novými pokusy.
 :::
 
+:::note
+Bez ohledu na zvolenou akci druhý cyklus vyčerpaných pokusů do 24 h captchu na 24 h zamkne: viz [24hodinový zámek](#lock).
+:::
+
 :::tip Příklad nastavení
 Pro komunitní server otevřený všem ponechte spouštění **Neustále**, 3 pokusy a 30 sekund, s volbou „**Po vyčerpání pokusů: blokovat na 10 min**“: skutečný člen, který se spletl, to rychle zkusí znovu, zatímco skript jen ztrácí čas. U uzavřenějšího serveru, kam se vstupuje hlavně na pozvánku, dejte přednost spouštění **Automaticky**: captcha se uplatní jen během raidu nebo vysokého upozornění DISCON, podle [Auto RaidMode](./raid-mode.md#action).
 :::
@@ -187,7 +191,7 @@ Pro komunitní server otevřený všem ponechte spouštění **Neustále**, 3 p
 
 Člen, který captchu nevyřešil, na ni často zapomene. S [Premium](/cs/premium) mu to RaidProtect připomene: ve zvolené dny zmíní roli **@Neověřený** v kanálu captchy a svou zprávu po jedné až dvou sekundách smaže. Každý člen, který ji nevyřešil, dostane oznámení, které ho přivede zpět k captche, a kanál po tom nezachová žádnou stopu.
 
-Kliknutím na „**Připomenutí**“ vedle „**Obtížnost**“ ho nastavíte v okně:
+Kliknutím na „**Připomenutí**“ vedle řádku „**Připomenutí neověřeným**“ ho nastavíte v okně:
 
 | Nastavení | Hodnoty |
 |---|---|
@@ -196,6 +200,14 @@ Kliknutím na „**Připomenutí**“ vedle „**Obtížnost**“ ho nastavíte 
 | „**Kromě těchto dnů**“ | dny v týdnu, kdy se připomenutí neodešle, například o víkendu |
 
 Čas odeslání se každý den uvnitř okna mění, podle [časového pásma serveru](./transparency.md#recap-schedule). Pokud nemá roli **@Neověřený** žádný člen, nic se neodešle. Pokud RaidProtect nemůže psát do kanálu captchy, řádek „**Připomenutí neověřeným**“ zobrazí upozornění a uvede chybějící oprávnění.
+
+### 24hodinový zámek při druhém neúspěchu {#lock}
+
+Každý cyklus vyčerpaných pokusů se u člena zaznamená, i když server poté opustí; započítá se i člen, který odejde po jednom nezdařeném pokusu. **Druhý neúspěch do 24 h** captchu na 24 h zamkne: člen to už nemůže zkusit znovu, ani když server opustí a vrátí se.
+
+- S akcí „**Blokovat**“ se blokace prodlouží do konce zámku a log neúspěchu to uvede.
+- Úspěšné splnění captchy zámek smaže.
+- Nic se nenastavuje: zámek platí na každém serveru, který captchu používá, a týká se jen tohoto serveru.
 
 ### Lhůta do vyhození {#timeout}
 
@@ -222,7 +234,9 @@ Před hádankou může Activity zobrazit krok, který člena informuje o zjiš�
 
 ### Logy {#logs}
 
-Pokud je váš server oblíbený, mohou logy captchy zaplnit váš hlavní kanál s logy. Tlačítko „**Upravit**“ na řádku „**Logy**“ je pošle do jiného kanálu. Toto nastavení najdete také na kartě „**Nástroje**“ > „**Logy RaidProtectu**“, na řádku „**Captcha**“.
+Pokud je váš server oblíbený, mohou logy captchy zaplnit váš hlavní kanál s logy. Chcete-li je poslat do jiného kanálu, klikněte na „**Upravit**“ vedle kanálu pro ověřování a pod ním vyberte kanál v „**Logy captchy**“. Bez vybraného kanálu jdou do kanálu s logy serveru. Toto nastavení najdete také na kartě „**Nástroje**“ > „**Logy RaidProtectu**“, na řádku „**Captcha**“.
+
+Kanál captchy nemůže přijímat logy, protože k němu mají neověření členové přístup: RaidProtect odmítne vybrat ho jako kanál s logy a odmítne kanál, který logy přijímá, jako kanál captchy.
 
 ### Upozornění obrazovky Captcha {#alerts}
 
@@ -292,11 +306,11 @@ Captcha spolupracuje s dalšími ochranami příchodů:
 
 ### Co se stane, když člen captchu nezvládne?
 
-Když vyčerpá pokusy, je vyhozen ze serveru, nebo dán do jailu či zablokován na 10 minut, než to může zkusit znovu, pokud jste to tak zvolili. Po vyhození se může vrátit a captchu zkusit znovu.
+Když vyčerpá pokusy, je vyhozen ze serveru, nebo dán do jailu či zablokován na 10 minut, než to může zkusit znovu, pokud jste to tak zvolili. Každý vyčerpaný cyklus se u člena zaznamená, i když server opustí, po nezdařeném pokusu stejně jako při vyčerpání pokusů: pokud neuspěje podruhé do 24 h, captcha se zamkne na 24 h a už to nemůže zkusit, ani když server opustí a vrátí se. Úspěch zámek smaže. Viz [24hodinový zámek](#lock).
 
 ### Vyhazují se neověření členové automaticky?
 
-Ne u nové captchy: lhůta do vyhození je ve výchozím stavu vypnutá. Neověření členové zůstávají na serveru bez přístupu do kanálů. Nastavte lhůtu do vyhození, nebo zavřete soukromé zprávy serveru, aby nemohli psát vašim členům soukromě.
+Ne u nové captchy: lhůta do vyhození je ve výchozím stavu vypnutá. Neověření členové zůstávají na serveru bez přístupu do kanálů. Nastavte lhůtu do vyhození, nebo zavřete soukromé zprávy serveru, aby nemohli psát vašim členům soukromě. S Premium jim [připomenutí neověřeným](#reminder) připomene, aby se ověřili.
 
 ### A co když člen nemůže otevřít Activity?
 

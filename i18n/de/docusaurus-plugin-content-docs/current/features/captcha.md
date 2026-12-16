@@ -227,7 +227,7 @@ Vor dem Puzzle kann die Activity einen Schritt anzeigen, der das Mitglied über 
 
 | Auswahl | Wem der Schritt angezeigt wird |
 |---|---|
-| „**EWR-Mitglieder**“, Standard | Mitgliedern des Europäischen Wirtschaftsraums und Mitgliedern mit unbekanntem Land, die als EWR-Mitglieder behandelt werden. Er lässt sich nicht mehr deaktivieren. |
+| „**EWR-Mitglieder**“, Standard | Mitgliedern des Europäischen Wirtschaftsraums und Mitgliedern mit unbekanntem Land, die als EWR-Mitglieder behandelt werden. |
 | „**Alle**“ | Allen Mitgliedern, unabhängig von ihrem Land. |
 
 Ein Mitglied, das ablehnt, erhält Ihre Fehlschlag-Aktion, wie nach aufgebrauchten Versuchen.

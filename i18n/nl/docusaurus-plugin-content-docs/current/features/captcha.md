@@ -23,7 +23,7 @@ De captcha werkt met een rol **@Niet geverifieerd** en een kanaal **#verificatie
 - **In de wachtrij:** we geven hem de rol **@Niet geverifieerd**, waardoor hij alleen nog het kanaal **#verificatie** kan zien. Hij wordt daar vermeld, waarna de vermelding wordt verwijderd: zo vindt hij het kanaal terug.
 - **Opdracht:** in het kanaal klikt hij op de knop “**Verifiëren**” van het bericht “**Verificatiesysteem**” en lost hij een puzzel op in de [RaidProtect-Activity](#activity), zonder Discord te verlaten. Als je voor het [toetsenblok in Discord](#keypad) hebt gekozen, tikt hij in plaats daarvan een code in die op een afbeelding staat.
 - **Geslaagd:** de rol **@Niet geverifieerd** wordt verwijderd en het lid krijgt toegang tot de server. Op dat moment worden ook zijn [automatische rollen](./onboarding.md#autorole) en het [welkomstbericht](./onboarding.md#welcome-message) verstuurd.
-- **Mislukt:** als zijn pogingen op zijn, wordt hij gekickt, in de jail geplaatst of enkele minuten geblokkeerd voordat hij het opnieuw kan proberen, afhankelijk van je instelling. Na een kick kan hij terugkomen en de captcha opnieuw proberen.
+- **Mislukt:** als zijn pogingen op zijn, wordt hij gekickt, in de jail geplaatst of enkele minuten geblokkeerd voordat hij het opnieuw kan proberen, afhankelijk van je instelling. Elke ronde opgebruikte pogingen wordt bij het lid genoteerd, ook als het de server verlaat (ook na een mislukte poging): een [tweede mislukking binnen 24 uur](#lock) vergrendelt de captcha voor 24 uur.
 - **Logs:** elke aankomst wordt in het logkanaal vastgelegd met de aanmaakdatum van het account, evenals geslaagde pogingen, mislukte pogingen en verlopen termijnen. De log van een geslaagde verificatie vermeldt de afgelegde opdracht (“**Puzzel van de Activity**”, “**Toetsenblok in Discord**” of “**Ingevoerde code**”) en de benodigde tijd.
 - **Diagnose:** RaidProtect ontdekt zelf problemen met machtigingen, met de zichtbaarheid van het kanaal in de [Onboarding](../guides/onboarding.md) van Discord en met lekken van de rol **@Niet geverifieerd**, en stelt voor ze te herstellen.
 
@@ -159,7 +159,7 @@ De activering **Slim** beoordeelt het profiel van elke nieuwkomer. Een lid dat j
 
 ### Kanaal en rol {#channel}
 
-- **Verificatiekanaal:** met de knop “**Bewerken**” wijzig je het kanaal waarin het bericht “**Verificatiesysteem**” wordt geplaatst. Er verschijnt een waarschuwingspictogram wanneer het kanaal een probleem heeft, zie de [alerts van het scherm](#alerts).
+- **Verificatiekanaal:** met de knop “**Bewerken**” wijzig je het kanaal waarin het bericht “**Verificatiesysteem**” wordt geplaatst. Er verschijnt een waarschuwingspictogram wanneer het kanaal een probleem heeft, zie de [alerts van het scherm](#alerts). Hetzelfde scherm kiest ook het kanaal voor de [logs van de captcha](#logs).
 - **Rol van leden in verificatie:** de rol **@Niet geverifieerd**, aangemaakt bij het inschakelen. Hij is niet te wijzigen vanuit het scherm, maar je kunt hem hernoemen in de serverinstellingen.
 
 ### Moeilijkheid {#difficulty}
@@ -179,6 +179,10 @@ De regel “**Moeilijkheid**” vat deze instellingen samen. Klik ernaast op “
 De keuze “**Pogingen op: Jail**” zet het lid in de [jail](./sanctions.mdx#jail) in plaats van het te kicken. Daarvoor is een jailrol nodig die is ingesteld in het tabblad “**Moderatie**” > “**Sancties**”. De keuze “**Pogingen op: 10 min blokkeren**” houdt het lid op de server: het wacht 10 minuten en begint dan opnieuw met nieuwe pogingen.
 :::
 
+:::note
+Welke actie je ook kiest, een tweede ronde opgebruikte pogingen binnen 24 uur vergrendelt de captcha voor 24 uur: zie de [vergrendeling van 24 uur](#lock).
+:::
+
 :::tip Voorbeeldinstelling
 Houd voor een community-server die voor iedereen openstaat de activering op **Altijd**, met 3 pogingen en 30 seconden, en “**Pogingen op: 10 min blokkeren**”: een echt lid dat zich vergist probeert snel opnieuw, terwijl een script zijn tijd verspilt. Kies voor een meer gesloten server, waar je vooral op uitnodiging binnenkomt, liever de activering **Automatisch**: de captcha geldt dan alleen tijdens een raid of een hoge DISCON-alert, afhankelijk van de [Auto RaidMode](./raid-mode.md#action).
 :::
@@ -187,7 +191,7 @@ Houd voor een community-server die voor iedereen openstaat de activering op **Al
 
 Een lid dat de captcha niet heeft opgelost, vergeet hem vaak. Met [Premium](/nl/premium) herinnert RaidProtect het eraan: op de gekozen dagen vermeldt hij de rol **@Niet geverifieerd** in het captcha-kanaal en verwijdert hij zijn bericht een tot twee seconden later. Elk lid dat de captcha niet heeft opgelost, krijgt een melding die hem terugbrengt naar de captcha, zonder dat het kanaal een spoor bewaart.
 
-Klik op “**Herinnering**”, naast “**Moeilijkheid**”, om hem in een venster in te stellen:
+Klik op “**Herinnering**”, naast de regel “**Herinnering aan niet-geverifieerden**”, om hem in een venster in te stellen:
 
 | Instelling | Waarden |
 |---|---|
@@ -196,6 +200,14 @@ Klik op “**Herinnering**”, naast “**Moeilijkheid**”, om hem in een venst
 | “**Behalve deze dagen**” | de dagen van de week waarop de herinnering niet wordt verstuurd, bijvoorbeeld in het weekend |
 
 Het verzendtijdstip verschilt elke dag binnen het tijdvak, volgens de [tijdzone van de server](./transparency.md#recap-schedule). Er wordt niets verstuurd als geen enkel lid de rol **@Niet geverifieerd** heeft. Als RaidProtect niet in het captcha-kanaal kan schrijven, toont de regel “**Herinnering aan niet-geverifieerden**” een alert en noemt hij de ontbrekende machtigingen.
+
+### Vergrendeling van 24 uur bij de tweede mislukking {#lock}
+
+Elke ronde opgebruikte pogingen wordt bij het lid genoteerd, ook als het daarna de server verlaat; een lid dat vertrekt na een mislukte poging telt ook mee. Een **tweede mislukking binnen 24 uur** vergrendelt de captcha voor 24 uur: het lid kan het niet meer proberen, ook niet door de server te verlaten en opnieuw te joinen.
+
+- Met de actie “**Blokkeren**” wordt de blokkade verlengd tot het einde van de vergrendeling, en de mislukkingslog vermeldt dat.
+- Een geslaagde captcha wist de vergrendeling.
+- Je hoeft niets in te stellen: de vergrendeling geldt op elke server die de captcha gebruikt, en alleen voor die server.
 
 ### Tijd tot kick {#timeout}
 
@@ -222,7 +234,9 @@ Een lid dat weigert, krijgt jouw actie bij mislukken, net als na opgebruikte pog
 
 ### Logs {#logs}
 
-Als je server populair is, kunnen de logs van de captcha je hoofdlogkanaal vol laten lopen. Met de knop “**Bewerken**” op de regel “**Logs**” stuur je ze naar een ander kanaal. Je vindt deze instelling ook in het tabblad “**Hulpmiddelen**” > “**RaidProtect-logs**”, op de regel “**Captcha**”.
+Als je server populair is, kunnen de logs van de captcha je hoofdlogkanaal vol laten lopen. Om ze naar een ander kanaal te sturen, klik je op “**Bewerken**” naast het verificatiekanaal en kies je er een in “**Logs van de captcha**”, onder dat kanaal. Zonder gekozen kanaal gaan ze naar het logkanaal van de server. Je vindt deze instelling ook in het tabblad “**Hulpmiddelen**” > “**RaidProtect-logs**”, op de regel “**Captcha**”.
+
+Het captcha-kanaal kan geen logs ontvangen, omdat niet-geverifieerde leden er toegang toe hebben: RaidProtect weigert het als logkanaal te kiezen, en weigert een kanaal dat logs ontvangt als captcha-kanaal.
 
 ### Alerts van het Captcha-scherm {#alerts}
 
@@ -292,11 +306,11 @@ Het lid heeft standaard 3 pogingen (1 tot 10) en standaard 30 seconden om de puz
 
 ### Wat gebeurt er als een lid de captcha niet haalt?
 
-Als zijn pogingen op zijn, wordt het uit de server gekickt, of, als je daarvoor hebt gekozen, in de jail geplaatst of 10 minuten geblokkeerd voordat het het opnieuw kan proberen. Na een kick kan het terugkomen en de captcha opnieuw proberen.
+Als zijn pogingen op zijn, wordt het uit de server gekickt, of, als je daarvoor hebt gekozen, in de jail geplaatst of 10 minuten geblokkeerd voordat het het opnieuw kan proberen. Elke opgebruikte ronde wordt bij het lid genoteerd, ook als het de server verlaat, na een mislukte poging net als bij opgebruikte pogingen: als het een tweede keer mislukt binnen 24 uur, wordt de captcha 24 uur vergrendeld en kan het niet meer proberen, ook niet door te vertrekken en terug te komen. Een geslaagde captcha wist de vergrendeling. Zie de [vergrendeling van 24 uur](#lock).
 
 ### Worden niet-geverifieerde leden automatisch gekickt?
 
-Niet bij een nieuwe captcha: de tijd tot kick staat standaard uit. Niet-geverifieerde leden blijven op de server zonder toegang tot de kanalen. Stel een tijd tot kick in, of sluit de DM's van de server, om te voorkomen dat ze je leden privé berichten sturen.
+Niet bij een nieuwe captcha: de tijd tot kick staat standaard uit. Niet-geverifieerde leden blijven op de server zonder toegang tot de kanalen. Stel een tijd tot kick in, of sluit de DM's van de server, om te voorkomen dat ze je leden privé berichten sturen. Met Premium herinnert de [herinnering aan niet-geverifieerden](#reminder) hen eraan zich te verifiëren.
 
 ### En als een lid de Activity niet kan openen?
 

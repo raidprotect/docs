@@ -140,7 +140,8 @@ Tai RaidProtect **antibot**: jis kontroliuoja botus, prisijungiančius prie Jūs
 3. Spustelėkite „**Konfigūruoti**“ šalia „**Botai**“.
 
 - **Botų rolės**: suteikiamos kiekvienam botui vos jam atvykus, **vietoj** [automatinių rolių](#autorole). Nepasirinkus rolės, botai gauna automatines roles. **Ribos:** 1 rolė nemokamoje versijoje, 15 su [Premium](/lt/premium).
-- **Šalinti neleistus botus**: kiekvienas pridėtas botas pašalinamas, nebent savininkas jį prieš tai [leido](#bypass-bot). Pagal numatytuosius nustatymus išjungta, įjungti gali **tik serverio savininkas**.
+- **Šalinti neleistus botus**: kiekvienas pridėtas botas pašalinamas, nebent jis prieš tai buvo [leistas](#bypass-bot). Pagal numatytuosius nustatymus išjungta.
+- **Botų atvykimo valdymas**: kas gali įjungti ar išjungti šalinimą ir leisti botą su `/bypass bot`: „**Tik savininkas**“, „**Autentifikuoti administratoriai**“ (leidimas **Administratorius** ir atidaryta [Authentication Manager](./authentication-manager.mdx) sesija serveryje) arba „**Administratoriai**“ (pakanka leidimo **Administratorius**). Serverio savininkas gali visada, ir tik jis keičia šį nustatymą. Pagal numatymą: tik savininkas serveriuose, kurie jau turėjo RaidProtect, autentifikuoti administratoriai naujuose.
 
 RaidProtect atmeta integracijos valdomas roles, roles, esančias aukščiau už jo ar Jūsų rolę, ir roles, suteikiančias leidimą **Administratorius**. Rolė su moderavimo leidimu priimama su įspėjimu: palikite ją patikimiems botams.
 

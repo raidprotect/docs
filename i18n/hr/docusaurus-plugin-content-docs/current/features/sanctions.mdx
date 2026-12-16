@@ -35,7 +35,7 @@ Koristite naredbu: ```/sanctions search [user] [moderator] [type] [reason] [date
 
 - `[user]`: pronađite sve sankcije određenog korisnika. Ako taj račun pripada skupini [duplih računa](./alt-accounts.md), prikazuju se i sankcije povezanih računa.
 - `[moderator]`: pronađite sve sankcije koje je primijenio određeni moderator.
-- `[type]`: filtrirajte po vrsti sankcije (Ban, Ukidanje bana, Izbacivanje, Jail, Puštanje iz jaila, Karantena, Privremeno isključivanje, Ukidanje isključivanja, Utišavanje, Ukidanje utišavanja, Upozorenje).
+- `[type]`: filtrirajte po vrsti sankcije (Ban, Ukidanje bana, Izbacivanje, Jail, Puštanje iz jaila, Karantena, Privremeno isključivanje, Ukidanje isključivanja, Utišavanje, Ukidanje utišavanja, Upozorenje, Povratak na captchu).
 - `[reason]`: pronađite sankciju po riječi ili dijelu njezina razloga.
 - `[date]`: filtrirajte po datumu sankcije.
 - `[status]`: filtrirajte po statusu sankcije (Aktivna, Istekla, Poništena).
@@ -76,7 +76,9 @@ Odgovore naredbi `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#s
 
 Objavljeni odgovor je potpun, ništa nije skriveno. Na kartici `/modview` interna bilješka, povezani računi i posljednja izbrisana poruka člana postaju vidljivi cijelom kanalu: objavite je u kanalu rezerviranom za tim.
 
-Na objavljenoj poruci gumbe može koristiti samo osoba koja je pokrenula naredbu.
+Na objavljenoj poruci gumbe može koristiti samo osoba koja je pokrenula naredbu, dok god tu naredbu još može pokrenuti: njezina se dopuštenja ponovno provjeravaju pri svakom kliku. Iznimka na objavljenoj kartici [`/modview`](./moderation.mdx#modview): gumbi „**Prikaži sve sankcije**“ i „**Bilješka**“ otvaraju se i članovima koji mogu izvršiti `/sanctions` ili `/note`.
+
+Razlog koji je predug da stane u gumbe odgovora (osobito sa složenim emojijima) odbija se porukom.
 
 :::info
 RaidProtectu je u kanalu potrebno dopuštenje **Slanje poruka** (**Slanje poruka u nitima** u niti). Bez njega odgovor ostaje privatan, uz upozorenje koje navodi nedostajuće dopuštenje.

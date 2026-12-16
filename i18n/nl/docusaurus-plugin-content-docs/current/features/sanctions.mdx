@@ -35,7 +35,7 @@ Gebruik het commando: ```/sanctions search [user] [moderator] [type] [reason] [d
 
 - `[user]`: zoek alle sancties van een bepaalde gebruiker. Hoort dit account bij een groep [dubbele accounts](./alt-accounts.md), dan verschijnen ook de sancties van de gekoppelde accounts.
 - `[moderator]`: zoek alle sancties die een bepaalde moderator heeft toegepast.
-- `[type]`: filter op type sanctie (Ban, Unban, Kick, Jail, Uit jail, Quarantaine, Time-out, Time-out opgeheven, Mute, Unmute, Waarschuwing).
+- `[type]`: filter op type sanctie (Ban, Unban, Kick, Jail, Uit jail, Quarantaine, Time-out, Time-out opgeheven, Mute, Unmute, Waarschuwing, Terugsturen naar de captcha).
 - `[reason]`: vind een sanctie via een woord of fragment uit de reden.
 - `[date]`: filter op de datum van de sanctie.
 - `[status]`: filter op de status van de sanctie (Actief, Verlopen, Geannuleerd).
@@ -76,7 +76,9 @@ De antwoorden van `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#
 
 Het gepubliceerde antwoord is compleet, er wordt niets verborgen. Op een `/modview`-kaart worden de interne notitie, de gekoppelde accounts en het laatst verwijderde bericht van het lid zichtbaar voor iedereen in het kanaal: publiceer de kaart dus in een kanaal dat alleen voor het team is.
 
-Op het gepubliceerde bericht kan alleen de persoon die het commando heeft uitgevoerd de knoppen gebruiken.
+Op het gepubliceerde bericht kan alleen de persoon die het commando heeft uitgevoerd de knoppen gebruiken, zolang die persoon het commando nog mag uitvoeren: de machtigingen worden bij elke klik opnieuw gecontroleerd. Een uitzondering bij een gepubliceerde kaart van [`/modview`](./moderation.mdx#modview): de knoppen “**Alle sancties bekijken**” en “**Notitie**” zijn ook beschikbaar voor leden die `/sanctions` of `/note` kunnen gebruiken.
+
+Een reden die te lang is voor de knoppen van het antwoord (vooral met samengestelde emoji's) wordt met een bericht geweigerd.
 
 :::info
 RaidProtect heeft de machtiging **Berichten verzenden** nodig in het kanaal (**Berichten verzenden in threads** in een thread). Zonder deze machtiging blijft het antwoord privé, met een waarschuwing die de ontbrekende machtiging noemt.

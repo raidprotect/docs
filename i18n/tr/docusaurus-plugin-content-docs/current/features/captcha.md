@@ -227,7 +227,7 @@ Bulmacadan önce Activity, üyeyi toplanan veriler hakkında bilgilendiren ve on
 
 | Seçenek | Adımın gösterildiği kişiler |
 |---|---|
-| “**AEA üyeleri**”, varsayılan | Avrupa Ekonomik Alanı üyelerine ve AEA üyesi sayılan, ülkesi bilinmeyen üyelere. Artık devre dışı bırakılamaz. |
+| “**AEA üyeleri**”, varsayılan | Avrupa Ekonomik Alanı üyelerine ve AEA üyesi sayılan, ülkesi bilinmeyen üyelere. |
 | “**Herkes**” | Ülkesi ne olursa olsun tüm üyelere. |
 
 Reddeden bir üye, denemeleri tükenmiş gibi başarısızlık eyleminize tabi olur.

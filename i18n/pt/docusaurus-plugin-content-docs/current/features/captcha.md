@@ -227,7 +227,7 @@ Antes do quebra-cabeça, a Activity pode exibir uma etapa que informa o membro s
 
 | Opção | Para quem a etapa é exibida |
 |---|---|
-| “**Membros do EEE**”, padrão | Para os membros do Espaço Econômico Europeu, e para aqueles cujo país é desconhecido, tratados como membros do EEE. Não é mais possível desativá-la. |
+| “**Membros do EEE**”, padrão | Para os membros do Espaço Econômico Europeu, e para aqueles cujo país é desconhecido, tratados como membros do EEE. |
 | “**Todos**” | Para todos os membros, qualquer que seja o país. |
 
 Um membro que recusa sofre a sua ação de falha, como após tentativas esgotadas.

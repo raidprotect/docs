@@ -44,46 +44,6 @@ Usa il comando: ```/tagrole```
 
 Apre direttamente la schermata di configurazione del Ruolo del Tag, senza passare da `/settings`. È riservato ai membri che hanno il permesso “**Gestire i ruoli**”.
 
-### Livelli <span className="badge-premium">Premium</span> {#tiers}
-
-I livelli sono disponibili gratuitamente con limiti ridotti; il [Premium](/it/premium) li estende (vedi [Limiti](#tiers-limits)).
-
-Nella schermata di configurazione (`/tagrole` o `/settings` › **Utilità**), la riga “**Livelli**” permette di premiare la fedeltà: più a lungo un membro porta il tag, più ruoli ottiene.
-
-- **Livello 1**: il ruolo del tag. Il suo tempo di porto è regolabile con “**Modifica i tempi di porto**”, il che evita che un membro metta il tag per qualche secondo, prenda il ruolo e se ne vada.
-- **Livelli successivi**: aggiungi dei ruoli nel selettore “**Livelli successivi**”, poi scegli il tempo di porto di ciascuno. Rimuovi un ruolo dal selettore per eliminare il suo livello.
-- **Tempo di porto**: `0` dà il ruolo non appena il membro mostra il tag. Altrimenti, scrivi una durata con le unità `m` (minuti), `h` (ore), `d` (giorni), `w` (settimane), `mo` (mesi) o `y` (anno), fino a 1 anno (esempi: `1h`, `7d`, `1mo`).
-
-Quando il membro toglie il tag, tutti i ruoli di livello gli vengono rimossi.
-
-#### Tempo di tolleranza {#tiers-grace}
-
-Il tempo di tolleranza lascia un margine a un membro che toglie il tag per errore. Se lo rimette **prima della fine del tempo**, mantiene i suoi ruoli e la sua anzianità. Altrimenti, perde tutti i suoi ruoli di livello e riparte da zero.
-
-Scelte possibili: Nessuno, 30 secondi, 1, 5, 15 o 30 minuti, 1 ora.
-
-#### Limiti {#tiers-limits}
-
-| | Gratuito | Premium |
-|---|---|---|
-| Ruoli di livello (ruolo del tag compreso) | 2 | 5 |
-| Tempo di tolleranza | 1 minuto al massimo | 1 ora al massimo |
-
-Senza Premium, oltre il limite, le impostazioni vengono conservate ma non si applicano: il livello interessato è segnalato nella schermata e torna attivo con il Premium.
-
-#### Membri che portano già il tag {#tiers-backfill}
-
-Un membro che ha già il ruolo del tag quando attivi i livelli riceve **30 giorni di anzianità prestata**: è considerato come se portasse il tag da 30 giorni.
-
-#### Avvisi {#tiers-warnings}
-
-La schermata ti avvisa quando un ruolo di livello non può essere dato, indicando il blocco:
-
-- il ruolo è stato **eliminato** su Discord (elimina questo livello);
-- il ruolo è **gestito da un'applicazione** o dal boost del server;
-- il ruolo è **sopra il ruolo di RaidProtect**;
-- il permesso “**Gestire i ruoli**” manca a RaidProtect.
-
 ### Ruoli rifiutati {#refused-roles}
 
 Il Ruolo del Tag viene dato automaticamente a qualsiasi membro: rifiutiamo quindi i ruoli che potrebbero creare problemi.
@@ -110,9 +70,9 @@ I livelli premiano i membri che mantengono il tag del server: dopo un tempo di u
 Per impostarli, usa `/tagrole` (o apri il Ruolo del Tag in `/settings`), poi apri la riga “**Livelli**”.
 
 - **Ruolo del tag**: il primo livello, assegnato non appena il membro mostra il tag.
-- **Livelli successivi**: aggiungi un ruolo nel selettore, poi scegli il suo tempo di utilizzo (`0`, `1h`, `7d`, `1mo`…, fino a 1 anno). Rimuovi un ruolo dal selettore per eliminarne il livello.
+- **Livelli successivi**: aggiungi un ruolo nel selettore, poi scegli il suo tempo di utilizzo con “**Modifica i tempi di porto**”. `0` dà il ruolo non appena il membro mostra il tag. Altrimenti, scrivi una durata con le unità `m` (minuti), `h` (ore), `d` (giorni), `w` (settimane), `mo` (mesi) o `y` (anno), fino a 1 anno (esempi: `1h`, `7d`, `1mo`). Rimuovi un ruolo dal selettore per eliminarne il livello.
 - **Livelli cumulati o sostituiti**: il membro mantiene ogni livello raggiunto, oppure solo il più alto. Il ruolo del tag resta assegnato in entrambi i casi.
-- **Tempo di tolleranza**: se il membro rimette il tag prima della fine di questo termine, mantiene i suoi ruoli e la sua anzianità. Altrimenti perde tutti i ruoli di livello e riparte da zero.
+- **Tempo di tolleranza**: se il membro rimette il tag prima della fine di questo termine, mantiene i suoi ruoli e la sua anzianità. Altrimenti perde tutti i ruoli di livello e riparte da zero. Scelte possibili: Nessuno, 30 secondi, 1, 5, 15 o 30 minuti, 1 ora.
 - <span className="badge-premium">Premium</span> **Annuncio dei livelli**: un messaggio nel canale che preferisci, che menziona il membro quando raggiunge un livello. Il messaggio si personalizza con variabili come `{user.mention}`, `{role.mention}` o `{duration}`.
 
 | | Gratuito | Premium |
@@ -121,7 +81,11 @@ Per impostarli, usa `/tagrole` (o apri il Ruolo del Tag in `/settings`), poi apr
 | Tempo di tolleranza | Fino a 1 minuto | Fino a 1 ora |
 | Annuncio dei livelli | ❌ | ✅ |
 
-I livelli oltre il limite gratuito vengono mantenuti se il server perde il Premium, ma non si applicano più fino al suo ritorno.
+I livelli oltre il limite gratuito vengono mantenuti se il server perde il Premium, ma non si applicano più fino al suo ritorno: la schermata segnala il livello interessato.
+
+Un membro che ha già il ruolo del tag quando attivi i livelli riceve **30 giorni di anzianità prestata**: è considerato come se portasse il tag da 30 giorni.
+
+La schermata ti avvisa anche quando un ruolo di livello non può essere dato: ruolo **eliminato** su Discord (elimina questo livello), ruolo **gestito da un'applicazione** o dal boost del server, ruolo **sopra il ruolo di RaidProtect**, oppure permesso “**Gestire i ruoli**” mancante.
 
 ### Anzianità di un membro {#seniority}
 
@@ -145,7 +109,7 @@ Il Ruolo del Tag non può essere un ruolo già usato da RaidProtect, un ruolo ge
 
 ### Come funzionano i livelli del Ruolo del Tag?
 
-Il ruolo del tag è il primo livello. Ogni ruolo successivo viene dato dopo un tempo di porto del tag che scegli tu, fino a 1 anno. Se un membro toglie il tag e lo rimette prima della fine del tempo di tolleranza, mantiene i suoi ruoli e la sua anzianità; altrimenti riparte da zero. I server gratuiti hanno 2 ruoli di livello e 1 minuto di tolleranza al massimo, i server Premium 5 ruoli e 1 ora. Vedi [Livelli](#tiers).
+Il ruolo del tag è il primo livello. Ogni ruolo successivo viene dato dopo un tempo di porto del tag che scegli tu, fino a 1 anno. Se un membro toglie il tag e lo rimette prima della fine del tempo di tolleranza, mantiene i suoi ruoli e la sua anzianità; altrimenti riparte da zero. I server gratuiti hanno 1 livello oltre al ruolo del tag e 1 minuto di tolleranza al massimo, i server Premium 4 livelli e 1 ora. Vedi [Livelli](#tiers).
 
 ### Chi può configurare il Ruolo del Tag?
 

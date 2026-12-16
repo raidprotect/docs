@@ -44,46 +44,6 @@ Use the command: ```/tagrole```
 
 It directly opens the Tag Role configuration screen, without going through `/settings`. It is reserved for members who have the "**Manage Roles**" permission.
 
-### Tiers <span className="badge-premium">Premium</span> {#tiers}
-
-Tiers are available for free with reduced limits; [Premium](/en/premium) extends them (see [Limits](#tiers-limits)).
-
-On the configuration screen (`/tagrole` or `/settings` › **Utilities**), the "**Tiers**" row lets you reward loyalty: the longer a member wears the tag, the more roles they earn.
-
-- **Tier 1**: the tag's role. Its wear time can be adjusted with "**Edit wear times**", which prevents a member from putting the tag on for a few seconds, taking the role and leaving.
-- **Next tiers**: add roles in the "**Next tiers**" selector, then choose the wear time of each one. Remove a role from the selector to delete its tier.
-- **Wear time**: `0` gives the role as soon as the member displays the tag. Otherwise, write a duration with the units `m` (minutes), `h` (hours), `d` (days), `w` (weeks), `mo` (months) or `y` (year), up to 1 year (examples: `1h`, `7d`, `1mo`).
-
-When the member removes the tag, all their tier roles are removed.
-
-#### Grace period {#tiers-grace}
-
-The grace period gives leeway to a member who removes the tag by mistake. If they put it back **before the delay ends**, they keep their roles and their seniority. Otherwise, they lose all their tier roles and start from zero.
-
-Available choices: None, 30 seconds, 1, 5, 15 or 30 minutes, 1 hour.
-
-#### Limits {#tiers-limits}
-
-| | Free | Premium |
-|---|---|---|
-| Tier roles (tag role included) | 2 | 5 |
-| Grace period | 1 minute at most | 1 hour at most |
-
-Without Premium, beyond the limit, the settings are kept but do not apply: the tier concerned is flagged on the screen and takes effect again with Premium.
-
-#### Members already wearing the tag {#tiers-backfill}
-
-A member who already has the tag role when you enable tiers receives **30 days of lent seniority**: they are considered to have worn the tag for 30 days.
-
-#### Alerts {#tiers-warnings}
-
-The screen warns you when a tier role cannot be given, naming the blocker:
-
-- the role was **deleted** on Discord (delete that tier);
-- the role is **managed by an application** or by the server boost;
-- the role is **above RaidProtect's role**;
-- RaidProtect lacks the "**Manage Roles**" permission.
-
 ### Refused roles {#refused-roles}
 
 The Tag Role is given automatically to any member: we therefore refuse roles that could cause problems.
@@ -110,9 +70,9 @@ Tiers reward members who keep the server tag: after a display time of your choic
 To set them up, run `/tagrole` (or open the Tag Role in `/settings`), then open the "**Tiers**" row.
 
 - **Tag role**: the first tier, given as soon as the member displays the tag.
-- **Next tiers**: add a role in the select, then choose its display time (`0`, `1h`, `7d`, `1mo`…, up to 1 year). Remove a role from the select to delete its tier.
+- **Next tiers**: add a role in the select, then choose its display time with "**Edit wear times**". `0` gives the role as soon as the member displays the tag. Otherwise, write a duration with the units `m` (minutes), `h` (hours), `d` (days), `w` (weeks), `mo` (months) or `y` (year), up to 1 year (examples: `1h`, `7d`, `1mo`). Remove a role from the select to delete its tier.
 - **Stacked or replaced tiers**: the member keeps every tier reached, or only the highest one. The tag role is kept in both cases.
-- **Grace time**: if the member sets the tag again before this delay ends, they keep their roles and seniority. Otherwise, they lose all tier roles and start over.
+- **Grace time**: if the member sets the tag again before this delay ends, they keep their roles and seniority. Otherwise, they lose all tier roles and start over. Available choices: None, 30 seconds, 1, 5, 15 or 30 minutes, 1 hour.
 - <span className="badge-premium">Premium</span> **Tier announcement**: a message in the channel of your choice, mentioning the member when they reach a tier. The message can be customized with variables such as `{user.mention}`, `{role.mention}` or `{duration}`.
 
 | | Free | Premium |
@@ -121,7 +81,11 @@ To set them up, run `/tagrole` (or open the Tag Role in `/settings`), then open 
 | Grace time | Up to 1 minute | Up to 1 hour |
 | Tier announcement | ❌ | ✅ |
 
-Tiers beyond the free limit are kept if the server loses Premium, but they no longer apply until it returns.
+Tiers beyond the free limit are kept if the server loses Premium, but they no longer apply until it returns: the screen flags the tier concerned.
+
+A member who already has the tag role when you enable tiers receives **30 days of lent seniority**: they are considered to have worn the tag for 30 days.
+
+The screen also warns you when a tier role cannot be given: role **deleted** on Discord (delete that tier), role **managed by an application** or by the server boost, role **above RaidProtect's role**, or missing "**Manage Roles**" permission.
 
 ### Member seniority {#seniority}
 
@@ -145,7 +109,7 @@ The Tag Role cannot be a role already used by RaidProtect, a role managed by an 
 
 ### How do Tag Role tiers work?
 
-The tag's role is the first tier. Each following role is given after a tag wear time that you choose, up to 1 year. If a member removes the tag then puts it back before the grace period ends, they keep their roles and seniority; otherwise they start from zero. Free servers get 2 tier roles and 1 minute of grace at most, Premium servers 5 roles and 1 hour. See [Tiers](#tiers).
+The tag's role is the first tier. Each following role is given after a tag wear time that you choose, up to 1 year. If a member removes the tag then puts it back before the grace period ends, they keep their roles and seniority; otherwise they start from zero. Free servers get 1 tier on top of the tag role and 1 minute of grace at most, Premium servers 4 tiers and 1 hour. See [Tiers](#tiers).
 
 ### Who can configure the Tag Role?
 

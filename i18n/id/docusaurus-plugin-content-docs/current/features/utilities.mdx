@@ -295,7 +295,7 @@ Jika targetnya adalah anggota server, informasi tambahannya mencakup:
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Dikarantina oleh AutoMod karena nama pengguna.                    |
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Dikarantina oleh AutoMod karena tag atau nama panggilan.          |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Pengguna dapat melewati verifikasi server.                        |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Akun ditandai sebagai spammer atau aktivitas tidak biasa terdeteksi. |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Akun ditandai sebagai spammer atau aktivitas tidak biasa terdeteksi. Lihat [Akun yang ditandai Discord](./spammer-flag.md). |
 
 ## 🎨 Informasi peran {#roleinfo}
 
@@ -303,7 +303,7 @@ Perintah `/roleinfo` menampilkan kartu informasi sebuah peran di server, termasu
 
 Gunakan perintah: ```/roleinfo [role]```
 
-Balasannya bersifat ephemeral: hanya kamu yang melihatnya. Semua orang bisa menjalankan perintah ini, tetapi sebagian isi kartu hanya untuk moderator (pemilik, atau anggota yang punya izin **Administrator**, izin pengelolaan, atau izin moderasi).
+Balasannya bersifat ephemeral: hanya kamu yang melihatnya. Semua orang bisa menjalankan perintah ini, dengan batas 5 kartu per menit per anggota, tetapi sebagian isi kartu hanya untuk moderator (pemilik, atau anggota yang punya izin **Administrator**, izin pengelolaan, atau izin moderasi).
 
 **Untuk semua orang:**
 
@@ -323,7 +323,7 @@ Balasannya bersifat ephemeral: hanya kamu yang melihatnya. Semua orang bisa menj
 - **Dipakai oleh RaidProtect**: pengaturan yang memakai peran ini (captcha, peran otomatis, peran bot, jail, mute, Peran Tag, peran bertugas, peran tepercaya untuk laporan, peran yang diabaikan, dan sebagainya), dengan tautan ke masing-masing, maksimal 10 baris.
 
 :::info
-Perintah `roleinfo` [bisa dipakai dengan awalan](../guides/prefix.md) (alias `ri`), hanya di server. [Log](./logs.md#families) yang terkait dengan peran memiliki tombol “**Peran**” yang membuka kartu ini.
+Perintah `roleinfo` [bisa dipakai dengan awalan](../guides/prefix.md) (alias `ri`), hanya di server. [Log](./logs.md#families) yang terkait dengan peran memiliki tombol “**Peran**” yang membuka kartu ini, dengan batas 10 pembukaan per menit per anggota.
 :::
 
 ## 📺 Informasi kanal {#channel-info}
@@ -343,7 +343,7 @@ Kartu ini menampilkan:
 - **Dipakai oleh RaidProtect**: pengaturan yang memakai kanal (captcha, log, selamat datang, laporan, HoneyPot, DISCON, dan sebagainya), serta [`/lock`](./channel-lock.md#lock) atau [`/slowmode`](./moderation.mdx#slowmode) yang sedang berjalan.
 
 :::info
-Kanal yang tidak bisa kamu lihat, kanal dari server lain, dan kanal yang sudah dihapus mendapat balasan yang sama: RaidProtect tidak mengungkapkan bahwa sebuah kanal privat ada. Utas privat hanya untuk moderator. [Log](./logs.md#families) yang terkait dengan kanal atau utas memiliki tombol “**Kanal**” yang membuka kartu ini.
+Kanal yang tidak bisa kamu lihat, kanal dari server lain, dan kanal yang sudah dihapus mendapat balasan yang sama: RaidProtect tidak mengungkapkan bahwa sebuah kanal privat ada. Utas privat hanya untuk moderator. [Log](./logs.md#families) yang terkait dengan kanal atau utas memiliki tombol “**Kanal**” yang membuka kartu ini, dengan batas 10 pembukaan per menit per anggota.
 :::
 
 ## 😀 Emoji server {#emojis}
@@ -363,7 +363,7 @@ Ganti `(emoji)` dengan emoji server (disarankan saat mengetik), namanya, ID-nya,
 - Peringatan jika emoji **tidak tersedia**, karena server kehilangan level boost yang memberi slotnya.
 - Tombol “**Buka gambar**” dan “**Kelola akses**”, yang terakhir membuka `/emojis roles`.
 
-Emoji yang ditempel dari server lain mendapat kartu ringkas, dan emoji default Discord mendapat kartunya sendiri.
+Emoji yang ditempel dari server lain mendapat kartu ringkas, dan emoji default Discord mendapat kartunya sendiri. Perintah ini dibatasi 5 penggunaan per menit per anggota; tombol “**Emoji**” pada log, 10 pembukaan per menit.
 
 ### Peran sebuah emoji {#emojis-roles}
 
@@ -375,7 +375,7 @@ Discord memungkinkan kamu mengkhususkan emoji kustom untuk peran tertentu, tetap
 2. Pilih perannya.
 3. Klik “**Simpan**”, yang aktif begitu pilihan berubah.
 
-Dengan “**Semua kecuali peran ini**”, RaidProtect memberi akses ke semua peran lain di server: anggota yang juga memiliki peran lain tetap punya akses, dan anggota tanpa peran apa pun kehilangannya. Jika tidak ada peran yang dipilih, semua orang bisa memakai emoji itu.
+Dengan “**Semua kecuali peran ini**”, RaidProtect memberi akses ke semua peran lain di server: anggota yang juga memiliki peran lain tetap punya akses, dan anggota tanpa peran apa pun kehilangannya. Jika tidak ada peran yang dipilih, semua orang bisa memakai emoji itu. Perintah ini dibatasi 5 penggunaan per menit per anggota, dan pendaftaran 3 per menit.
 
 :::info
 Kamu membutuhkan izin **Kelola Ekspresi**, begitu juga RaidProtect. Emoji yang dikelola oleh integrasi (misalnya Twitch) tidak bisa dikhususkan: Discord tidak mengizinkannya. [Log](./logs.md#families) yang terkait dengan emoji memiliki tombol “**Emoji**” yang membuka kartunya.

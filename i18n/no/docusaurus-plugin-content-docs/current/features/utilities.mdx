@@ -295,7 +295,7 @@ Hvis målet er et medlem av serveren, inkluderer tilleggsinformasjonen:
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Satt i karantene av AutoMod på grunn av brukernavnet.             |
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Satt i karantene av AutoMod på grunn av servermerket eller kallenavnet. |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Brukeren kan hoppe over verifiseringen på serveren.               |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Kontoen er merket som spammer, eller uvanlig aktivitet er oppdaget. |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Kontoen er merket som spammer, eller uvanlig aktivitet er oppdaget. Se [Kontoer flagget av Discord](./spammer-flag.md). |
 
 ## 🎨 Informasjon om en rolle {#roleinfo}
 
@@ -303,7 +303,7 @@ Kommandoen `/roleinfo` viser kortet til en rolle på serveren, inkludert de farl
 
 Bruk kommandoen: ```/roleinfo [role]```
 
-Svaret er flyktig: bare du ser det. Alle kan bruke kommandoen, men en del av kortet er forbeholdt moderatorer (eieren, eller et medlem som har tillatelsen **Administrator**, en administrasjonstillatelse eller en modereringstillatelse).
+Svaret er flyktig: bare du ser det. Alle kan bruke kommandoen, innenfor grensen på 5 kort per minutt per medlem, men en del av kortet er forbeholdt moderatorer (eieren, eller et medlem som har tillatelsen **Administrator**, en administrasjonstillatelse eller en modereringstillatelse).
 
 **For alle:**
 
@@ -323,7 +323,7 @@ Svaret er flyktig: bare du ser det. Alle kan bruke kommandoen, men en del av kor
 - **Brukt av RaidProtect**: innstillingene som bruker rollen (captcha, automatiske roller, roller for boter, jail, mute, servermerke-rolle, vaktrolle, tillitsrolle for rapporter, ignorerte roller …), med en lenke til hver av dem, høyst 10 linjer.
 
 :::info
-Kommandoen `roleinfo` kan [brukes med prefiks](../guides/prefix.md) (alias `ri`), bare på en server. [Loggene](./logs.md#families) som gjelder en rolle, har en knapp «**Rolle**» som åpner dette kortet.
+Kommandoen `roleinfo` kan [brukes med prefiks](../guides/prefix.md) (alias `ri`), bare på en server. [Loggene](./logs.md#families) som gjelder en rolle, har en knapp «**Rolle**» som åpner dette kortet, innenfor grensen på 10 åpninger per minutt per medlem.
 :::
 
 ## 📺 Informasjon om en kanal {#channel-info}
@@ -343,7 +343,7 @@ Kortet viser:
 - **Brukt av RaidProtect**: innstillingene som bruker kanalen (captcha, logger, velkomst, rapporter, HoneyPot, DISCON …), og en pågående [`/lock`](./channel-lock.md#lock) eller [`/slowmode`](./moderation.mdx#slowmode).
 
 :::info
-En kanal du ikke kan se, en kanal fra en annen server og en slettet kanal får det samme svaret: RaidProtect avslører ikke at en privat kanal finnes. Private tråder er forbeholdt moderatorer. [Loggene](./logs.md#families) som gjelder en kanal eller en tråd, har en knapp «**Kanal**» som åpner dette kortet.
+En kanal du ikke kan se, en kanal fra en annen server og en slettet kanal får det samme svaret: RaidProtect avslører ikke at en privat kanal finnes. Private tråder er forbeholdt moderatorer. [Loggene](./logs.md#families) som gjelder en kanal eller en tråd, har en knapp «**Kanal**» som åpner dette kortet, innenfor grensen på 10 åpninger per minutt per medlem.
 :::
 
 ## 😀 Emojier på serveren {#emojis}
@@ -363,7 +363,7 @@ Erstatt `(emoji)` med en emoji fra serveren (foreslått mens du skriver), navnet
 - Et varsel når emojien er **utilgjengelig**, fordi serveren har mistet boostnivået som ga plassen.
 - Knappene «**Åpne bildet**» og «**Administrer tilgang**», som åpner `/emojis roles`.
 
-En emoji som er limt inn fra en annen server, får et forenklet kort, og en standardemoji fra Discord får sitt eget kort.
+En emoji som er limt inn fra en annen server, får et forenklet kort, og en standardemoji fra Discord får sitt eget kort. Kommandoen er begrenset til 5 bruk per minutt per medlem, og knappen «**Emoji**» i loggene til 10 åpninger per minutt.
 
 ### Rollene til en emoji {#emojis-roles}
 
@@ -375,7 +375,7 @@ Discord lar deg forbeholde en egendefinert emoji for bestemte roller, men har ik
 2. Velg rollene.
 3. Klikk på «**Lagre**», som blir aktiv så snart utvalget endres.
 
-Med «**Alle unntatt disse rollene**» gir RaidProtect tilgang til alle de andre rollene på serveren: et medlem som også har en annen rolle, beholder tilgangen, og et medlem uten noen rolle mister den. Uten valgt rolle kan alle bruke emojien.
+Med «**Alle unntatt disse rollene**» gir RaidProtect tilgang til alle de andre rollene på serveren: et medlem som også har en annen rolle, beholder tilgangen, og et medlem uten noen rolle mister den. Uten valgt rolle kan alle bruke emojien. Kommandoen er begrenset til 5 bruk per minutt per medlem, og lagringer til 3 per minutt.
 
 :::info
 Du må ha tillatelsen **Administrer uttrykk**, og det må RaidProtect også. Emojier som administreres av en integrasjon (Twitch, for eksempel), kan ikke forbeholdes: Discord tillater det ikke. [Loggene](./logs.md#families) som gjelder en emoji, har en knapp «**Emoji**» som åpner kortet.

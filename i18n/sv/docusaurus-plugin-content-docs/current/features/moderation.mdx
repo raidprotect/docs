@@ -41,6 +41,8 @@ Ersätt `(user)` med önskad omnämning eller önskat ID.
 
 Med alternativet `[public]`, eller knappen ”**Gör offentlig**” under kortet, [publicerar du kortet i kanalen](./sanctions.mdx#public) så att hela teamet kan se det. Det publiceras i sin helhet: intern anteckning, länkade konton och senast raderade meddelande ingår. Knappen öppnar först ett bekräftelsefönster och raderar sedan din privata kopia.
 
+På det publicerade kortet är knapparna ”**Visa alla åtgärder**” och ”**Anteckning**” också öppna för medlemmar som kan köra `/sanctions` eller `/note`.
+
 :::tip
 Kommandot nås också via snabbmenyn: högerklicka på en profil → **Appar** → **Öppna Modview**.
 :::
@@ -55,7 +57,7 @@ Ett fönster öppnas där du kan fylla i:
 - **Orsak:** motiveringen till sanktionen.
 - **Alternativ:** ”**Gör sanktionen tyst**” skickar inget DM till den sanktionerade personen. ”**Radera medlemmens inbjudningar**” raderar de inbjudningar som medlemmen har skapat, för en ban, en softban, en kick eller ett jail. Om rutan är tom avgör [serverns inställning](./sanctions.mdx#delete-invites).
 
-De typer som erbjuds beror på dina behörigheter för varje kommando (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inklusive inställningarna för Discords Integrationer. Jail visas bara om en [jailroll](./sanctions.mdx#jail) är konfigurerad.
+De typer som erbjuds beror på dina behörigheter för varje kommando (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inklusive inställningarna för Discords Integrationer. Jail visas bara om en [jailroll](./sanctions.mdx#jail) är konfigurerad. För en bot erbjuds bara ban, softban, kick och timeout.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Banna en användare {#ban}
 

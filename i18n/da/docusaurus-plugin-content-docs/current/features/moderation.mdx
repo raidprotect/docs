@@ -41,6 +41,8 @@ Erstat `(user)` med den ønskede omtale eller det ønskede id.
 
 Med indstillingen `[public]` eller knappen »**Gør offentlig**« under kortet [udgiver du kortet i kanalen](./sanctions.mdx#public), så hele teamet kan se det. Det udgives i sin helhed: intern note, tilknyttede konti og seneste slettede besked inkluderet. Knappen åbner først et bekræftelsesvindue og sletter derefter din private kopi.
 
+På det udgivne kort kan knapperne »**Se alle sanktioner**« og »**Note**« også bruges af medlemmer, der kan køre `/sanctions` eller `/note`.
+
 :::tip
 Kommandoen kan også nås via kontekstmenuen: højreklik på en profil → **Apps** → **Åbn Modview**.
 :::
@@ -55,7 +57,7 @@ Der åbner så et vindue, hvor du kan angive:
 - **Begrundelse**: sanktionens årsag.
 - **Indstillinger**: »**Gør sanktionen lydløs**« sender ikke en privat besked til den sanktionerede. »**Slet vedkommendes invitationer**« sletter de invitationer, som medlemmet har oprettet, ved en bandlysning, en softban, en udsmidning eller et jail; hvis feltet er tomt, afgør [serverens indstilling](./sanctions.mdx#delete-invites).
 
-De tilbudte typer afhænger af dine tilladelser til hver kommando (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inklusive indstillingerne under Discords Integrationer. Jail vises kun, hvis en [Jail-rolle](./sanctions.mdx#jail) er indstillet.
+De tilbudte typer afhænger af dine tilladelser til hver kommando (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inklusive indstillingerne under Discords Integrationer. Jail vises kun, hvis en [Jail-rolle](./sanctions.mdx#jail) er indstillet. På en bot tilbydes kun bandlysning, softban, udsmidning og timeout.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Bandlys en bruger {#ban}
 

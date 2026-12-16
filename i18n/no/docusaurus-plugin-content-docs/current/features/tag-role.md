@@ -70,9 +70,9 @@ Trinnene belønner medlemmer som beholder serverens merke: etter en bæretid du 
 For å stille dem inn, kjør `/tagrole` (eller åpne Servermerke-rollen i `/settings`) og åpne linjen «**Trinn**».
 
 - **Merkerolle**: det første trinnet, gitt så snart medlemmet viser merket.
-- **Neste trinn**: legg til en rolle i velgeren, og velg deretter bæretiden (`0`, `1h`, `7d`, `1mo` …, opptil 1 år). Fjern en rolle fra velgeren for å slette trinnet.
+- **Neste trinn**: legg til en rolle i velgeren, og velg deretter bæretiden med «**Endre bæretider**». `0` gir rollen så snart medlemmet viser merket. Ellers skriver du en varighet med enhetene `m` (minutter), `h` (timer), `d` (dager), `w` (uker), `mo` (måneder) eller `y` (år), opptil 1 år (eksempler: `1h`, `7d`, `1mo`). Fjern en rolle fra velgeren for å slette trinnet.
 - **Trinn som legges oppå hverandre eller erstatter hverandre**: medlemmet beholder hvert trinn det har nådd, eller bare det høyeste. Merkerollen beholdes i begge tilfeller.
-- **Utsettelse**: hvis medlemmet setter merket på igjen før denne fristen er over, beholder det rollene og ansienniteten sin. Ellers mister det alle trinnrollene og begynner på nytt.
+- **Utsettelse**: hvis medlemmet setter merket på igjen før denne fristen er over, beholder det rollene og ansienniteten sin. Ellers mister det alle trinnrollene og begynner på nytt. Mulige valg: ingen, 30 sekunder, 1, 5, 15 eller 30 minutter, 1 time.
 - <span className="badge-premium">Premium</span> **Kunngjøring av trinn**: en melding i kanalen du velger, som nevner medlemmet når det passerer et trinn. Meldingen kan tilpasses med variabler som `{user.mention}`, `{role.mention}` eller `{duration}`.
 
 | | Gratis | Premium |
@@ -81,7 +81,11 @@ For å stille dem inn, kjør `/tagrole` (eller åpne Servermerke-rollen i `/sett
 | Utsettelse | Opptil 1 minutt | Opptil 1 time |
 | Kunngjøring av trinn | ❌ | ✅ |
 
-Trinn utover gratisgrensen beholdes hvis serveren mister Premium, men de gjelder ikke lenger før Premium er tilbake.
+Trinn utover gratisgrensen beholdes hvis serveren mister Premium, men de gjelder ikke lenger før Premium er tilbake: skjermen viser hvilket trinn det gjelder.
+
+Et medlem som allerede har merkerollen når du slår på trinnene, får **30 dagers lånt ansiennitet**: det regnes som om det har båret merket i 30 dager.
+
+Skjermen varsler deg også når en trinnrolle ikke kan gis: rolle **slettet** på Discord (slett dette trinnet), rolle **styrt av en applikasjon** eller av serverboosten, rolle **over RaidProtects rolle**, eller tillatelsen «**Administrer roller**» mangler.
 
 ### Medlemmets ansiennitet {#seniority}
 
@@ -90,7 +94,7 @@ Ansienniteten regnes fra øyeblikket RaidProtect ser medlemmet med merket. Et me
 Knappen «**Medlemmets ansiennitet**» stiller inn ansienniteten for hånd: velg medlemmet og hvor lenge det har vist merket (`0` får det til å begynne på nytt fra nå). Medlemmet får trinnene denne ansienniteten gir, og mister de andre. Medlemmet må vise serverens merke.
 
 :::info
-Hvis RaidProtect ikke lenger kan styre merkerollen (tillatelsen «**Administrer roller**» fjernet, rollen plassert over RaidProtects eller slettet), slås Servermerke-rollen av og loggene dine sier hvorfor. Et slettet trinn blir værende hos medlemmene som allerede har det: fjern rollen fra Discord om nødvendig.
+Hvis RaidProtect ikke lenger kan gi merkerollen (tillatelsen «**Administrer roller**» fjernet, rollen plassert over RaidProtects eller som har fått en modereringstillatelse), settes Servermerke-rollen på pause: innstillingen beholdes, skjermen og loggene dine sier hvorfor, og den starter igjen av seg selv når problemet er løst. Hvis rollen er slettet, velger du en annen. Et slettet trinn blir værende hos medlemmene som allerede har det: fjern rollen fra Discord om nødvendig.
 :::
 
 ## Ofte stilte spørsmål {#faq}
@@ -102,6 +106,10 @@ Vi oppdager merket ved neste oppdatering av medlemmets profil. Så lenge medlemm
 ### Hvorfor blir rollen min avvist?
 
 Servermerke-rollen kan ikke være en rolle som RaidProtect allerede bruker, en rolle som administreres av en app, en rolle plassert over RaidProtect eller over deg, eller en rolle med sensitive tillatelser. Under feilmeldingen fjerner knappen «**Fjern disse tillatelsene**» dem fra rollen for deg: det krever tillatelsen **Administrer roller** og en rolle over denne, og du kan ikke fjerne en tillatelse du ikke selv har. RaidProtect må også kunne endre denne rollen.
+
+### Hvordan fungerer trinnene til Servermerke-rollen?
+
+Merkerollen er det første trinnet. Hver neste rolle gis etter en bæretid for merket som du velger, opptil 1 år. Hvis et medlem fjerner merket og setter det på igjen før utsettelsen er over, beholder det rollene og ansienniteten sin, ellers begynner det på nytt. Gratisservere har 1 trinn i tillegg til merkerollen og høyst 1 minutts utsettelse, Premium-servere 4 trinn og 1 time. Se [Trinn](#tiers).
 
 ### Hvem kan sette opp Servermerke-rollen?
 

@@ -44,46 +44,6 @@ Etiket Rolünün yapılandırmasındaki her değişiklik sunucu loglarınıza ya
 
 `/settings` üzerinden geçmeden doğrudan Etiket Rolünün yapılandırma ekranını açar. “**Rolleri Yönet**” iznine sahip üyelere ayrılmıştır.
 
-### Kademeler <span className="badge-premium">Premium</span> {#tiers}
-
-Kademeler ücretsiz olarak azaltılmış sınırlarla sunulur; [Premium](/tr/premium) bunları genişletir ([Sınırlar](#tiers-limits) bölümüne bakın).
-
-Yapılandırma ekranında (`/tagrole` veya `/settings` › **Araçlar**), “**Kademeler**” satırı sadakati ödüllendirmenizi sağlar: bir üye etiketi ne kadar uzun süre taşırsa o kadar çok rol kazanır.
-
-- **Kademe 1**: etiketin rolü. Taşıma süresi “**Taşıma sürelerini düzenle**” ile ayarlanır; böylece bir üyenin etiketi birkaç saniyeliğine takıp rolü alıp ayrılması önlenir.
-- **Sonraki kademeler**: “**Sonraki kademeler**” seçicisine roller ekleyin, ardından her birinin taşıma süresini seçin. Bir kademeyi silmek için rolü seçiciden kaldırın.
-- **Taşıma süresi**: `0`, üye etiketi gösterdiği anda rolü verir. Aksi halde `m` (dakika), `h` (saat), `d` (gün), `w` (hafta), `mo` (ay) veya `y` (yıl) birimleriyle bir süre yazın, en fazla 1 yıl (örnekler: `1h`, `7d`, `1mo`).
-
-Üye etiketi kaldırdığında tüm kademe rolleri ondan alınır.
-
-#### Ek süre {#tiers-grace}
-
-Ek süre, etiketi yanlışlıkla kaldıran bir üyeye pay bırakır. Etiketi **sürenin sonundan önce** geri takarsa rollerini ve kıdemini korur. Aksi halde tüm kademe rollerini kaybeder ve sıfırdan başlar.
-
-Olası seçenekler: Yok, 30 saniye, 1, 5, 15 veya 30 dakika, 1 saat.
-
-#### Sınırlar {#tiers-limits}
-
-| | Ücretsiz | Premium |
-|---|---|---|
-| Kademe rolleri (etiketin rolü dahil) | 2 | 5 |
-| Ek süre | En fazla 1 dakika | En fazla 1 saat |
-
-Premium olmadan, sınırın ötesinde ayarlar korunur ama uygulanmaz: ilgili kademe ekranda belirtilir ve Premium ile yeniden etkinleşir.
-
-#### Etiketi zaten taşıyan üyeler {#tiers-backfill}
-
-Kademeleri etkinleştirdiğiniz anda etiketin rolüne zaten sahip olan bir üye **30 gün ödünç kıdem** alır: etiketi 30 gündür taşıyor sayılır.
-
-#### Uyarılar {#tiers-warnings}
-
-Ekran, bir kademe rolü verilemediğinde sizi engeli belirterek uyarır:
-
-- rol Discord'da **silinmiş** (bu kademeyi silin);
-- rol bir uygulama veya sunucu boost'u tarafından **yönetiliyor**;
-- rol **RaidProtect'in rolünün üstünde**;
-- RaidProtect'te “**Rolleri Yönet**” izni eksik.
-
 ### Reddedilen roller {#refused-roles}
 
 Etiket Rolü herhangi bir üyeye otomatik olarak verilir: bu nedenle sorun çıkarabilecek rolleri reddederiz.
@@ -110,9 +70,9 @@ Kademeler, sunucu etiketini taşımaya devam eden üyeleri ödüllendirir: sizin
 Ayarlamak için `/tagrole` komutunu kullanın (veya `/settings` içinden Etiket Rolünü açın), ardından “**Kademeler**” satırını açın.
 
 - **Etiket rolü**: ilk kademe, üye etiketi gösterir göstermez verilir.
-- **Sonraki kademeler**: seçiciye bir rol ekleyin, ardından taşıma süresini seçin (`0`, `1h`, `7d`, `1mo`…, 1 yıla kadar). Kademesini silmek için rolü seçiciden kaldırın.
+- **Sonraki kademeler**: seçiciye bir rol ekleyin, ardından taşıma süresini “**Taşıma sürelerini düzenle**” ile seçin. `0`, üye etiketi gösterdiği anda rolü verir. Aksi halde `m` (dakika), `h` (saat), `d` (gün), `w` (hafta), `mo` (ay) veya `y` (yıl) birimleriyle bir süre yazın, en fazla 1 yıl (örnekler: `1h`, `7d`, `1mo`). Kademesini silmek için rolü seçiciden kaldırın.
 - **Biriken veya yer değiştiren kademeler**: üye ulaştığı her kademeyi korur, ya da yalnızca en yükseğini. Etiket rolü her iki durumda da korunur.
-- **Tolerans süresi**: üye etiketi bu süre dolmadan geri takarsa rollerini ve kıdemini korur. Aksi halde tüm kademe rollerini kaybeder ve sıfırdan başlar.
+- **Tolerans süresi**: üye etiketi bu süre dolmadan geri takarsa rollerini ve kıdemini korur. Aksi halde tüm kademe rollerini kaybeder ve sıfırdan başlar. Olası seçenekler: Yok, 30 saniye, 1, 5, 15 veya 30 dakika, 1 saat.
 - <span className="badge-premium">Premium</span> **Kademe duyurusu**: seçtiğiniz kanalda, üye bir kademeye ulaştığında onu etiketleyen bir mesaj. Mesaj `{user.mention}`, `{role.mention}` veya `{duration}` gibi değişkenlerle kişiselleştirilir.
 
 | | Ücretsiz | Premium |
@@ -121,7 +81,11 @@ Ayarlamak için `/tagrole` komutunu kullanın (veya `/settings` içinden Etiket 
 | Tolerans süresi | 1 dakikaya kadar | 1 saate kadar |
 | Kademe duyurusu | ❌ | ✅ |
 
-Ücretsiz sınırı aşan kademeler, sunucu Premium'u kaybederse korunur, ancak Premium geri gelene kadar uygulanmaz.
+Ücretsiz sınırı aşan kademeler, sunucu Premium'u kaybederse korunur, ancak Premium geri gelene kadar uygulanmaz: ekran ilgili kademeyi belirtir.
+
+Kademeleri etkinleştirdiğiniz anda etiketin rolüne zaten sahip olan bir üye **30 gün ödünç kıdem** alır: etiketi 30 gündür taşıyor sayılır.
+
+Ekran, bir kademe rolü verilemediğinde de sizi uyarır: rol Discord'da **silinmiş** (bu kademeyi silin), rol bir **uygulama** veya sunucu boost'u tarafından yönetiliyor, rol **RaidProtect'in rolünün üstünde** ya da “**Rolleri Yönet**” izni eksik.
 
 ### Üyenin kıdemi {#seniority}
 
@@ -145,7 +109,7 @@ Etiket Rolü, RaidProtect tarafından zaten kullanılan bir rol, bir uygulama ta
 
 ### Etiket Rolünün kademeleri nasıl çalışır?
 
-Etiketin rolü ilk kademedir. Sonraki her rol, sizin seçtiğiniz, en fazla 1 yıllık bir etiket taşıma süresinden sonra verilir. Bir üye etiketi kaldırıp ek süre bitmeden geri takarsa rollerini ve kıdemini korur; aksi halde sıfırdan başlar. Ücretsiz sunucularda en fazla 2 kademe rolü ve 1 dakika ek süre, Premium sunucularda 5 rol ve 1 saat vardır. Bkz. [Kademeler](#tiers).
+Etiketin rolü ilk kademedir. Sonraki her rol, sizin seçtiğiniz, en fazla 1 yıllık bir etiket taşıma süresinden sonra verilir. Bir üye etiketi kaldırıp ek süre bitmeden geri takarsa rollerini ve kıdemini korur; aksi halde sıfırdan başlar. Ücretsiz sunucularda etiket rolüne ek olarak 1 kademe ve en fazla 1 dakika ek süre, Premium sunucularda 4 kademe ve 1 saat vardır. Bkz. [Kademeler](#tiers).
 
 ### Etiket Rolünü kim yapılandırabilir?
 

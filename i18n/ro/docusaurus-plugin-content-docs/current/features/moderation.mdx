@@ -41,6 +41,8 @@ Folosește comanda: ```/modview (user) [public]```
 
 Cu opțiunea `[public]` sau butonul „**Fă public**” de sub fișă, [publici fișa în canal](./sanctions.mdx#public) pentru ca toată echipa să o consulte. Este publicată completă: inclusiv nota internă, conturile legate și ultimul mesaj șters. Butonul deschide mai întâi o fereastră de confirmare, apoi șterge copia ta privată.
 
+Pe fișa publicată, butoanele „**Vezi toate sancțiunile**” și „**Notă**” sunt deschise și membrilor care pot rula `/sanctions` sau `/note`.
+
 :::tip
 Comanda este accesibilă și prin meniul contextual: clic dreapta pe un profil → **Aplicații** → **Deschide Modview**.
 :::
@@ -55,7 +57,7 @@ Se deschide atunci o fereastră în care poți completa:
 - **Motiv**: motivul sancțiunii.
 - **Opțiuni**: „**Fă sancțiunea silențioasă**” nu trimite mesaj privat persoanei sancționate. „**Șterge invitațiile lui**” șterge invitațiile create de membru, pentru un ban, un softban, o excludere sau un jail; cu caseta goală, decide [setarea serverului](./sanctions.mdx#delete-invites).
 
-Tipurile propuse depind de permisiunile tale pentru fiecare comandă (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inclusiv setările Integrărilor Discord. Jailul apare doar dacă un [rol Jail](./sanctions.mdx#jail) este configurat.
+Tipurile propuse depind de permisiunile tale pentru fiecare comandă (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), inclusiv setările Integrărilor Discord. Jailul apare doar dacă un [rol Jail](./sanctions.mdx#jail) este configurat. Pentru un bot, sunt propuse doar banul, softbanul, excluderea și timeoutul.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Dă ban unui utilizator {#ban}
 

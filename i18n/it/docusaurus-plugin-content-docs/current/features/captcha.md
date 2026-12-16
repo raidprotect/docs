@@ -227,7 +227,7 @@ Prima del puzzle, l'Activity può mostrare un passaggio che informa il membro su
 
 | Scelta | A chi viene mostrato il passaggio |
 |---|---|
-| “**Membri del SEE**”, predefinito | Ai membri dello Spazio economico europeo, e a quelli il cui paese è sconosciuto, trattati come membri del SEE. Non è più possibile disattivarlo. |
+| “**Membri del SEE**”, predefinito | Ai membri dello Spazio economico europeo, e a quelli il cui paese è sconosciuto, trattati come membri del SEE. |
 | “**Tutti**” | A tutti i membri, qualunque sia il loro paese. |
 
 Un membro che rifiuta subisce la tua azione di fallimento, come dopo dei tentativi esauriti.

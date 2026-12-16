@@ -227,7 +227,7 @@ Antes del puzle, la Activity puede mostrar un paso que informa al miembro sobre 
 
 | Opción | A quién se muestra el paso |
 |---|---|
-| “**Miembros del EEE**”, por defecto | A los miembros del Espacio Económico Europeo, y a aquellos cuyo país se desconoce, tratados como miembros del EEE. Ya no es posible desactivarlo. |
+| “**Miembros del EEE**”, por defecto | A los miembros del Espacio Económico Europeo, y a aquellos cuyo país se desconoce, tratados como miembros del EEE. |
 | “**Todos**” | A todos los miembros, sea cual sea su país. |
 
 Un miembro que se niega sufre tu acción de fallo, como tras agotar los intentos.

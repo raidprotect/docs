@@ -16,12 +16,13 @@ A ScamLens **alapból aktív, amint a RaidProtect megérkezik a szerveredre**. A
 
 ## ❓ Hogyan működik? {#working}
 
-A ScamLens minden posztolt képet összevet az ismert átverésekkel, azokat a képeket is, amelyeket egy üzenet szerkesztésével adtak hozzá: ezeket úgy elemzi, mint egy új üzenet képeit. Az üzenetek szövegéből semmit sem olvas.
+A ScamLens minden posztolt képet összevet az ismert átverésekkel, azokat a képeket is, amelyeket egy üzenet szerkesztésével adtak hozzá: ezeket úgy elemzi, mint egy új üzenet képeit. Az üzenetek szövege nem szolgál az átverések felismerésére. Csak a szerkesztett átverés-üzenet másolatainak megtalálására használjuk: ugyanaz a szöveg, amelyet ugyanaz a szerző más csatornákban posztolt, az üzenettel együtt törlődik.
 
 A talált egyezéstől függően:
 
 - **Biztos egyezés**: az üzenet azonnal **törlődik**, a szerzője pedig **szankciót kap**. A szankciónapló megnevezi az érintett csatornát.
-- **Bizonytalan egyezés**: az üzenet **elővigyázatosságból** törlődik, szankció nélkül. Ha a képről később kiderül, hogy átverés, a szankció később is megérkezhet.
+- **Bizonytalan egyezés**: az üzenet **elővigyázatosságból** törlődik, szankció nélkül. Ugyanannak a tagnak az így törölt üzenetei egy **incidenst** alkotnak, amelyet egyetlen moderációs napló ír le: az első üzenet után egy perccel érkezik, kivéve ha a tagot közben megszankcionálták, majd minden új üzenettel kiegészül (érintett csatornák, spoilerrel elrejtett képek). A „**Szankció**” és a „**Mellőzés**” gomb a csapatodra bízza a döntést, a `Tagok időkorlátozása` jogosultsággal. Ha a ScamLens az utolsó üzenet utáni 15 percben megerősíti az átverést, a szankció magától érvényesül, és bekerül a naplóba.
+- **Később megerősített átverés**: a RaidProtect törli az üzenetet, de magától nem szankcionál. A moderációs naplóidban egy kártya mutatja a tervezett szankciót, a „**Szankció**” és a „**Mellőzés**” gombbal. A döntéshez a `Tagok időkorlátozása` jogosultság kell. A küldés után 24 óra elteltével már nem érkezik kártya.
 
 A szankció indoka: „Átverés (kriptoképek) észlelve”. [Prémium](/hu/premium) szerveren a szankcionált tag privát üzenetet is kap.
 

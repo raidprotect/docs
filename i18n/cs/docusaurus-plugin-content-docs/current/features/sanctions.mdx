@@ -35,7 +35,7 @@ Použijte příkaz: ```/sanctions search [user] [moderator] [type] [reason] [dat
 
 - `[user]`: vyhledá všechny sankce konkrétního uživatele. Pokud tento účet patří do skupiny [dvojitých účtů](./alt-accounts.md), zobrazí se i sankce propojených účtů.
 - `[moderator]`: vyhledá všechny sankce udělené konkrétním moderátorem.
-- `[type]`: filtruje podle typu sankce (Ban, Zrušení banu, Vyhození, Jail, Propuštění z jailu, Karanténa, Timeout, Zrušení timeoutu, Mute, Zrušení mute, Varování).
+- `[type]`: filtruje podle typu sankce (Ban, Zrušení banu, Vyhození, Jail, Propuštění z jailu, Karanténa, Timeout, Zrušení timeoutu, Mute, Zrušení mute, Varování, Návrat k captchě).
 - `[reason]`: najde sankci podle slova nebo části jejího důvodu.
 - `[date]`: filtruje podle data sankce.
 - `[status]`: filtruje podle stavu sankce (Aktivní, Vypršelá, Zrušená).
@@ -76,7 +76,9 @@ Odpovědi příkazů `/sanctions search`, `/sanctions info`, [`/sanctions stats`
 
 Zveřejněná odpověď je úplná, nic se neskrývá. U karty `/modview` se interní poznámka, propojené účty a poslední smazaná zpráva člena stanou viditelnými pro celý kanál: zveřejněte ji v kanálu určeném jen pro tým.
 
-U zveřejněné zprávy mohou tlačítka používat jen ten, kdo příkaz spustil.
+U zveřejněné zprávy mohou tlačítka používat jen ten, kdo příkaz spustil, pokud tento příkaz může stále spustit: jeho oprávnění se ověřují při každém kliknutí. Výjimka u zveřejněné karty [`/modview`](./moderation.mdx#modview): tlačítka „**Zobrazit všechny sankce**“ a „**Poznámka**“ se otevírají také členům, kteří mohou použít `/sanctions` nebo `/note`.
+
+Důvod, který je příliš dlouhý na to, aby se vešel do tlačítek odpovědi (zejména se složenými emoji), se odmítne se zprávou.
 
 :::info
 RaidProtect potřebuje v kanálu oprávnění **Posílat zprávy** (ve vlákně **Posílat zprávy ve vláknech**). Bez něj zůstane odpověď soukromá, s upozorněním, které uvede chybějící oprávnění.

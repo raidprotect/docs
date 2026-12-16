@@ -295,7 +295,7 @@ Pokud je cílem člen serveru, další informace zahrnují:
 | `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Dán do karantény automoderací kvůli uživatelskému jménu.          |
 | `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Dán do karantény automoderací kvůli tagu nebo přezdívce.          |
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Uživatel může obejít ověření serveru.                             |
-| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Účet označený jako spammer nebo zjištěná neobvyklá aktivita.      |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Účet označený jako spammer nebo zjištěná neobvyklá aktivita. Viz [Účty označené Discordem](./spammer-flag.md). |
 
 ## 🎨 Informace o roli {#roleinfo}
 
@@ -303,7 +303,7 @@ Příkaz `/roleinfo` zobrazí kartu role serveru, včetně nebezpečných opráv
 
 Použijte příkaz: ```/roleinfo [role]```
 
-Odpověď je efemérní: vidíte ji jen vy. Příkaz může použít každý, ale část karty je vyhrazena moderátorům (vlastníkovi nebo členovi, který má oprávnění **Administrátor**, správcovské oprávnění nebo moderátorské oprávnění).
+Odpověď je efemérní: vidíte ji jen vy. Příkaz může použít každý, nejvýše 5 karet za minutu na člena, ale část karty je vyhrazena moderátorům (vlastníkovi nebo členovi, který má oprávnění **Administrátor**, správcovské oprávnění nebo moderátorské oprávnění).
 
 **Pro všechny:**
 
@@ -323,7 +323,7 @@ Odpověď je efemérní: vidíte ji jen vy. Příkaz může použít každý, al
 - **Používá RaidProtect**: nastavení, která roli používají (captcha, automatické role, role botů, jail, mute, Role tagu, role ve službě, důvěryhodná role nahlášení, ignorované role…), s odkazem na každé z nich, nejvýše 10 řádků.
 
 :::info
-Příkaz `roleinfo` lze [používat s prefixem](../guides/prefix.md) (alias `ri`), jen na serveru. [Logy](./logs.md#families) týkající se role mají tlačítko „**Role**“, které tuto kartu otevře.
+Příkaz `roleinfo` lze [používat s prefixem](../guides/prefix.md) (alias `ri`), jen na serveru. [Logy](./logs.md#families) týkající se role mají tlačítko „**Role**“, které tuto kartu otevře, nejvýše 10 otevření za minutu na člena.
 :::
 
 ## 📺 Informace o kanálu {#channel-info}
@@ -343,7 +343,7 @@ Karta zobrazuje:
 - **Používá RaidProtect**: nastavení, která kanál používají (captcha, logy, uvítání, nahlášení, HoneyPot, DISCON…), a probíhající [`/lock`](./channel-lock.md#lock) nebo [`/slowmode`](./moderation.mdx#slowmode).
 
 :::info
-Kanál, který nevidíte, kanál z jiného serveru a smazaný kanál dostanou stejnou odpověď: RaidProtect neprozradí, že soukromý kanál existuje. Soukromá vlákna jsou vyhrazena moderátorům. [Logy](./logs.md#families) týkající se kanálu nebo vlákna mají tlačítko „**Kanál**“, které tuto kartu otevře.
+Kanál, který nevidíte, kanál z jiného serveru a smazaný kanál dostanou stejnou odpověď: RaidProtect neprozradí, že soukromý kanál existuje. Soukromá vlákna jsou vyhrazena moderátorům. [Logy](./logs.md#families) týkající se kanálu nebo vlákna mají tlačítko „**Kanál**“, které tuto kartu otevře, nejvýše 10 otevření za minutu na člena.
 :::
 
 ## 😀 Emoji serveru {#emojis}
@@ -363,7 +363,7 @@ Nahraďte `(emoji)` emoji serveru (nabízí se při psaní), jeho názvem, jeho 
 - Upozornění, když je emoji **nedostupné**, protože server ztratil úroveň boostu, která mu dávala slot.
 - Tlačítka „**Otevřít obrázek**“ a „**Spravovat přístup**“, které otevře `/emojis roles`.
 
-Emoji vložené z jiného serveru dostane zkrácenou kartu a výchozí emoji Discordu svou vlastní kartu.
+Emoji vložené z jiného serveru dostane zkrácenou kartu a výchozí emoji Discordu svou vlastní kartu. Příkaz je omezen na 5 použití za minutu na člena; tlačítko „**Emoji**“ v lozích na 10 otevření za minutu.
 
 ### Role emoji {#emojis-roles}
 
@@ -375,7 +375,7 @@ Discord umožňuje vyhradit vlastní emoji určitým rolím, ale bez rozhraní, 
 2. Vyberte role.
 3. Klikněte na „**Uložit**“, aktivní, jakmile se výběr změní.
 
-U volby „**Všichni kromě těchto rolí**“ RaidProtect dá přístup všem ostatním rolím serveru: člen, který má i jinou roli, si přístup ponechá, a člen bez jakékoli role ho ztratí. Pokud není vybrána žádná role, může emoji používat každý.
+U volby „**Všichni kromě těchto rolí**“ RaidProtect dá přístup všem ostatním rolím serveru: člen, který má i jinou roli, si přístup ponechá, a člen bez jakékoli role ho ztratí. Pokud není vybrána žádná role, může emoji používat každý. Příkaz je omezen na 5 použití za minutu na člena a registrace na 3 za minutu.
 
 :::info
 Potřebujete oprávnění **Spravovat výrazy** a RaidProtect také. Emoji spravovaná integrací (například Twitch) nelze vyhradit: Discord to neumožňuje. [Logy](./logs.md#families) týkající se emoji mají tlačítko „**Emoji**“, které otevře jeho kartu.

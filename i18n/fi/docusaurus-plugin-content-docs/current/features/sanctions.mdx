@@ -35,7 +35,7 @@ Käytä komentoa: ```/sanctions search [user] [moderator] [type] [reason] [date]
 
 - `[user]`: hae tietyn käyttäjän kaikki rangaistukset. Jos tili kuuluu [kaksoistilien](./alt-accounts.md) ryhmään, myös linkitettyjen tilien rangaistukset näkyvät.
 - `[moderator]`: hae kaikki tietyn moderaattorin antamat rangaistukset.
-- `[type]`: suodata rangaistuksen tyypin mukaan (Porttikielto, Porttikiellon poisto, Poisto palvelimelta, Jail, Vapautus jailista, Karanteeni, Aikakatkaisu, Aikakatkaisun poisto, Mykistys, Mykistyksen poisto, Varoitus).
+- `[type]`: suodata rangaistuksen tyypin mukaan (Porttikielto, Porttikiellon poisto, Poisto palvelimelta, Jail, Vapautus jailista, Karanteeni, Aikakatkaisu, Aikakatkaisun poisto, Mykistys, Mykistyksen poisto, Varoitus, Palautus captchaan).
 - `[reason]`: etsi rangaistus sanalla tai otteella sen syystä.
 - `[date]`: suodata rangaistuksen päivämäärän mukaan.
 - `[status]`: suodata rangaistuksen tilan mukaan (Aktiivinen, Vanhentunut, Peruttu).
@@ -76,7 +76,9 @@ Komentojen `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) 
 
 Julkaistu vastaus on täydellinen, mitään ei piiloteta. `/modview`-kortissa jäsenen sisäinen muistiinpano, linkitetyt tilit ja viimeisin poistettu viesti tulevat koko kanavan nähtäville: julkaise se vain tiimin omalla kanavalla.
 
-Julkaistun viestin painikkeita voi käyttää vain komennon suorittanut henkilö.
+Julkaistun viestin painikkeita voi käyttää vain komennon suorittanut henkilö, kunhan hän voi yhä suorittaa komennon: hänen oikeutensa tarkistetaan uudelleen jokaisella napsautuksella. Poikkeus julkaistussa [`/modview`](./moderation.mdx#modview)-kortissa: painikkeet ”**Näytä kaikki rangaistukset**” ja ”**Muistiinpano**” avautuvat myös jäsenille, jotka voivat suorittaa komennon `/sanctions` tai `/note`.
+
+Syy, joka on liian pitkä mahtumaan vastauksen painikkeisiin (etenkin yhdistelmäemojien kanssa), hylätään viestillä.
 
 :::info
 RaidProtect tarvitsee kanavalla oikeuden **Lähetä viestejä** (ketjussa **Lähetä viestejä ketjuissa**). Ilman sitä vastaus pysyy yksityisenä, ja varoitus nimeää puuttuvan oikeuden.

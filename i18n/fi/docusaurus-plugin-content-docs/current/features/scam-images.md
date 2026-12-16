@@ -16,12 +16,13 @@ ScamLens on **käytössä oletuksena heti, kun RaidProtect saapuu palvelimellesi
 
 ## ❓ Miten se toimii? {#working}
 
-ScamLens vertaa jokaista lähetettyä kuvaa tunnettuihin huijauksiin, myös viestiin muokkaamalla lisättyjä kuvia: ne analysoidaan kuten uuden viestin kuvat. Viestien tekstiä ei lueta lainkaan.
+ScamLens vertaa jokaista lähetettyä kuvaa tunnettuihin huijauksiin, myös viestiin muokkaamalla lisättyjä kuvia: ne analysoidaan kuten uuden viestin kuvat. Viestien tekstiä ei käytetä huijauksen tunnistamiseen. Sitä käytetään vain muokatun huijausviestin kopioiden löytämiseen: sama teksti, jonka sama kirjoittaja on lähettänyt muille kanaville, poistetaan viestin mukana.
 
 Löydetyn vastaavuuden mukaan:
 
 - **Varma vastaavuus**: viesti **poistetaan** heti ja sen kirjoittaja **saa rangaistuksen**. Rangaistuslokissa mainitaan kanava, jota asia koski.
-- **Epävarma vastaavuus**: viesti poistetaan **varmuuden vuoksi** ilman rangaistusta. Jos kuva vahvistetaan myöhemmin huijaukseksi, rangaistus voi tulla vasta myöhemmin.
+- **Epävarma vastaavuus**: viesti poistetaan **varmuuden vuoksi** ilman rangaistusta. Näin poistetut saman jäsenen viestit muodostavat **tapauksen**, joka kuvataan yhdessä moderointilokissa: se lähtee minuutin kuluttua ensimmäisestä viestistä, ellei jäsentä ole sillä välin rangaistu, ja täydentyy sitten jokaisella uudella viestillä (kohteena olleet kanavat, spoilerilla piilotetut kuvat). Sen painikkeet ”**Rankaise**” ja ”**Ohita**” antavat tiimisi päättää, oikeudella `Aseta jäsenille aikakatkaisu`. Jos ScamLens vahvistaa huijauksen 15 minuutin kuluessa viimeisestä viestistä, rangaistus annetaan itsestään ja kirjataan lokiin.
+- **Huijaus vahvistettu myöhemmin**: RaidProtect poistaa viestin mutta ei rankaise itse. Moderointilokiesi kortti ilmoittaa suunnitellun rangaistuksen painikkeilla ”**Rankaise**” ja ”**Ohita**”. Päättämiseen tarvitaan oikeus `Aseta jäsenille aikakatkaisu`. Kun lähetyksestä on kulunut yli 24 tuntia, korttia ei lähetetä.
 
 Rangaistuksen syy on ”Huijaus (kryptokuvat) havaittu”. [Premium](/fi/premium)-palvelimella rangaistu jäsen saa myös yksityisviestin.
 

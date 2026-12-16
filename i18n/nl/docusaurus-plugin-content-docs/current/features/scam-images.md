@@ -16,12 +16,13 @@ ScamLens is **standaard ingeschakeld zodra RaidProtect op je server komt**. Je b
 
 ## ❓ Hoe werkt het? {#working}
 
-ScamLens vergelijkt elke geplaatste afbeelding met bekende oplichting, ook afbeeldingen die aan een bericht zijn toegevoegd door het te bewerken: die worden geanalyseerd als die van een nieuw bericht. De tekst van berichten wordt niet gelezen.
+ScamLens vergelijkt elke geplaatste afbeelding met bekende oplichting, ook afbeeldingen die aan een bericht zijn toegevoegd door het te bewerken: die worden geanalyseerd als die van een nieuw bericht. De tekst van berichten wordt niet gebruikt om oplichting te herkennen. Hij dient alleen om kopieën van een bewerkt oplichtingsbericht terug te vinden: dezelfde tekst, geplaatst door dezelfde auteur in andere kanalen, wordt samen met het bericht verwijderd.
 
 Afhankelijk van de gevonden overeenkomst:
 
 - **Zekere overeenkomst**: het bericht wordt onmiddellijk **verwijderd** en de auteur wordt **gesanctioneerd**. Het sanctielog vermeldt het betrokken kanaal.
-- **Onzekere overeenkomst**: het bericht wordt **uit voorzorg** verwijderd, zonder sanctie. Als de afbeelding later wordt bevestigd als oplichting, kan de sanctie later volgen.
+- **Onzekere overeenkomst**: het bericht wordt **uit voorzorg** verwijderd, zonder sanctie. De zo verwijderde berichten van hetzelfde lid vormen een **incident**, beschreven in één moderatielog: die komt een minuut na het eerste bericht, tenzij het lid intussen is gesanctioneerd, en wordt bij elk nieuw bericht aangevuld (getroffen kanalen, afbeeldingen als spoiler verborgen). Met de knoppen “**Sanctioneren**” en “**Negeren**” beslist je team, met de machtiging `Leden time-out geven`. Als ScamLens de oplichting binnen 15 minuten na het laatste bericht bevestigt, wordt de sanctie vanzelf toegepast en in de log vermeld.
+- **Oplichting later bevestigd**: RaidProtect verwijdert het bericht maar sanctioneert niet uit zichzelf. Een kaart in je moderatielogs toont de geplande sanctie, met de knoppen “**Sanctioneren**” en “**Negeren**”. Om te beslissen heb je de machtiging `Leden time-out geven` nodig. Na 24 uur sinds het verzenden wordt er geen kaart meer verstuurd.
 
 De reden van de sanctie is “Oplichting (cryptoafbeeldingen) gedetecteerd”. Op een [Premium](/nl/premium)-server krijgt het gesanctioneerde lid ook een privébericht.
 

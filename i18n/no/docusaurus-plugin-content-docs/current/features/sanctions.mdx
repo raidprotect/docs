@@ -35,7 +35,7 @@ Bruk kommandoen: ```/sanctions search [user] [moderator] [type] [reason] [date] 
 
 - `[user]`: søk etter alle sanksjonene til en bestemt bruker. Hvis kontoen er en del av en gruppe med [doble kontoer](./alt-accounts.md), vises sanksjonene til de koblede kontoene også.
 - `[moderator]`: søk etter alle sanksjoner gitt av en bestemt moderator.
-- `[type]`: filtrer etter type sanksjon (Utestengelse, Opphevet utestengelse, Utkastelse, Jail, Løslatelse, Karantene, Timeout, Opphevet timeout, Mute, Opphevet mute, Advarsel).
+- `[type]`: filtrer etter type sanksjon (Utestengelse, Opphevet utestengelse, Utkastelse, Jail, Løslatelse, Karantene, Timeout, Opphevet timeout, Mute, Opphevet mute, Advarsel, Sendt tilbake til captcha).
 - `[reason]`: finn en sanksjon ut fra et ord eller en passasje i årsaken.
 - `[date]`: filtrer etter datoen for sanksjonen.
 - `[status]`: filtrer etter status for sanksjonen (Aktiv, Utløpt, Avbrutt).
@@ -76,7 +76,9 @@ Svarene fra `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats)
 
 Det publiserte svaret er fullstendig, ingenting skjules. På et `/modview`-kort blir det interne notatet, de koblede kontoene og medlemmets siste slettede melding synlige for hele kanalen: publiser det i en kanal som bare er for teamet.
 
-På den publiserte meldingen er det bare personen som kjørte kommandoen, som kan bruke knappene.
+På den publiserte meldingen er det bare personen som kjørte kommandoen, som kan bruke knappene, så lenge hen fortsatt kan kjøre kommandoen: tillatelsene kontrolleres på nytt ved hvert klikk. Et unntak på et publisert kort fra [`/modview`](./moderation.mdx#modview): knappene «**Se alle sanksjoner**» og «**Notat**» åpnes også for medlemmer som kan bruke `/sanctions` eller `/note`.
+
+En grunn som er for lang til å få plass i knappene på svaret (særlig med sammensatte emojier), avvises med en melding.
 
 :::info
 RaidProtect trenger tillatelsen **Send meldinger** i kanalen (**Send meldinger i tråder** i en tråd). Uten den forblir svaret privat, med en advarsel som nevner tillatelsen som mangler.

@@ -35,7 +35,7 @@ Folosește comanda: ```/sanctions search [user] [moderator] [type] [reason] [dat
 
 - `[user]`: caută toate sancțiunile unui utilizator anume. Dacă acest cont face parte dintr-un grup de [conturi duble](./alt-accounts.md), apar și sancțiunile conturilor legate.
 - `[moderator]`: caută toate sancțiunile aplicate de un anumit moderator.
-- `[type]`: filtrează după tipul sancțiunii (Ban, Unban, Excludere, Jail, Eliberare din jail, Carantină, Timeout, Untimeout, Mute, Unmute, Avertisment).
+- `[type]`: filtrează după tipul sancțiunii (Ban, Unban, Excludere, Jail, Eliberare din jail, Carantină, Timeout, Untimeout, Mute, Unmute, Avertisment, Retrimitere la captcha).
 - `[reason]`: găsește o sancțiune după un cuvânt sau un fragment din motivul ei.
 - `[date]`: filtrează după data sancțiunii.
 - `[status]`: filtrează după starea sancțiunii (Activă, Expirată, Anulată).
@@ -76,7 +76,9 @@ Răspunsurile comenzilor `/sanctions search`, `/sanctions info`, [`/sanctions st
 
 Răspunsul publicat este complet, nimic nu este ascuns. Pe o fișă `/modview`, nota internă, conturile legate și ultimul mesaj șters al membrului devin vizibile pentru tot canalul: public-o într-un canal rezervat echipei.
 
-Pe mesajul publicat, doar persoana care a rulat comanda poate folosi butoanele.
+Pe mesajul publicat, doar persoana care a rulat comanda poate folosi butoanele, atât timp cât mai poate rula comanda: permisiunile ei sunt reverificate la fiecare clic. O excepție pe o fișă [`/modview`](./moderation.mdx#modview) publicată: butoanele „**Vezi toate sancțiunile**” și „**Notă**” sunt deschise și membrilor care pot rula `/sanctions` sau `/note`.
+
+Un motiv prea lung pentru a încăpea în butoanele răspunsului (mai ales cu emoji compuse) este refuzat cu un mesaj.
 
 :::info
 RaidProtect are nevoie de permisiunea **Trimite mesaje** în canal (**Trimite mesaje în fire** într-un fir). Fără ea, răspunsul rămâne privat, cu un avertisment care numește permisiunea lipsă.

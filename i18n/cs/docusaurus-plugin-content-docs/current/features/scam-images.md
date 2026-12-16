@@ -16,12 +16,13 @@ ScamLens je **zapnutý ve výchozím nastavení, hned jak RaidProtect přijde na
 
 ## ❓ Jak to funguje? {#working}
 
-ScamLens porovnává každý zveřejněný obrázek se známými podvody, včetně obrázků přidaných do zprávy její úpravou: analyzují se stejně jako obrázky nové zprávy. Z textu zpráv se nečte nic.
+ScamLens porovnává každý zveřejněný obrázek se známými podvody, včetně obrázků přidaných do zprávy její úpravou: analyzují se stejně jako obrázky nové zprávy. Text zpráv se k rozpoznání podvodu nepoužívá. Slouží jen k nalezení kopií upraveného podvodného sdělení: stejný text zveřejněný stejným autorem v jiných kanálech se smaže spolu s ním.
 
 Podle nalezené shody:
 
 - **Jistá shoda:** zpráva se okamžitě **smaže** a její autor je **sankcionován**. Log sankce uvádí dotčený kanál.
-- **Nejistá shoda:** zpráva se smaže **pro jistotu**, bez sankce. Pokud se obrázek později potvrdí jako podvod, sankce může přijít později.
+- **Nejistá shoda:** zpráva se smaže **pro jistotu**, bez sankce. Takto smazané zprávy jednoho člena tvoří jeden **incident**, popsaný v jediném moderátorském logu: odešle se minutu po první zprávě, pokud člen mezitím nebyl sankcionován, a poté se doplňuje s každou další zprávou (dotčené kanály, obrázky skryté jako spoiler). Tlačítka „**Sankcionovat**“ a „**Ignorovat**“ nechají rozhodnout váš tým, s oprávněním `Časově omezit členy`. Pokud ScamLens podvod potvrdí do 15 minut po poslední zprávě, sankce se uplatní sama a zapíše se do logu.
+- **Podvod potvrzený později:** RaidProtect zprávu smaže, ale sám nesankcionuje. Karta ve vašich moderátorských lozích ukáže plánovanou sankci s tlačítky „**Sankcionovat**“ a „**Ignorovat**“. K rozhodnutí je potřeba oprávnění `Časově omezit členy`. Po 24 hodinách od odeslání se žádná karta neodešle.
 
 Důvod sankce je „Zjištěn podvod (obrázky s kryptem)“. Na serveru s [Premium](/cs/premium) dostane sankcionovaný člen i soukromou zprávu.
 

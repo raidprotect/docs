@@ -23,7 +23,7 @@ A captcha egy **@Nem ellenőrzött** szerepkörre és egy **#ellenőrzés** csat
 - **Várakoztatás:** megkapja a **@Nem ellenőrzött** szerepkört, amely csak az **#ellenőrzés** csatornához engedi hozzáférni. Megemlítjük benne, majd az említést töröljük: így megtalálja a csatornát.
 - **Feladat:** a csatornában a „**Ellenőrző rendszer**” üzenet „**Ellenőrzés**” gombjára kattint, és az [RaidProtect Activityben](#activity) megold egy puzzle-t, anélkül, hogy elhagyná a Discordot. Ha a [Discordon belüli billentyűzetet](#keypad) választottad, helyette egy képen megjelenő kódot kell beírnia.
 - **Siker:** a **@Nem ellenőrzött** szerepkör eltűnik, és a tag hozzáfér a szerverhez. Ekkor érkeznek meg az [automatikus szerepkörei](./onboarding.md#autorole) és az [üdvözlő üzenet](./onboarding.md#welcome-message).
-- **Kudarc:** ha elfogynak a próbálkozásai, a beállításodtól függően kirúgjuk, jailbe kerül, vagy néhány percre blokkoljuk, mielőtt újra próbálkozhatna. Kirúgás után visszatérhet, és újra megpróbálhatja a captchát.
+- **Kudarc:** ha elfogynak a próbálkozásai, a beállításodtól függően kirúgjuk, jailbe kerül, vagy néhány percre blokkoljuk, mielőtt újra próbálkozhatna. Minden elfogyott próbálkozási kört feljegyzünk a tagnál, akkor is, ha elhagyja a szervert (egy elrontott próbálkozás után is): a [24 órán belüli második kudarc](#lock) 24 órára zárolja a captchát.
 - **Naplók:** minden érkezés bekerül a naplócsatornába a fiók létrehozásának dátumával, ahogyan a sikerek, a kudarcok és a lejárt határidők is. A sikeres ellenőrzés naplója megmutatja, melyik feladaton ment át („**Activity-feladvány**”, „**Billentyűzet a Discordban**” vagy „**Beírt kód**”), és mennyi idő alatt.
 - **Diagnosztika:** a RaidProtect magától felismeri a jogosultságok problémáit, a csatorna láthatóságát a Discord [Üdvözlés](../guides/onboarding.md) folyamatában, valamint a **@Nem ellenőrzött** szerepkör szivárgásait, és javítást javasol.
 
@@ -159,7 +159,7 @@ Az **Intelligens** indítás kiértékeli minden érkező profilját. Azt a tago
 
 ### Csatorna és szerepkör {#channel}
 
-- **Ellenőrző csatorna:** a „**Szerkesztés**” gomb módosítja azt a csatornát, ahová az „**Ellenőrző rendszer**” üzenet kerül. Figyelmeztető ikon jelenik meg, ha a csatornával baj van, lásd a [képernyő riasztásait](#alerts).
+- **Ellenőrző csatorna:** a „**Szerkesztés**” gomb módosítja azt a csatornát, ahová az „**Ellenőrző rendszer**” üzenet kerül. Figyelmeztető ikon jelenik meg, ha a csatornával baj van, lásd a [képernyő riasztásait](#alerts). Ugyanez a képernyő választja ki a [captcha naplóinak](#logs) csatornáját is.
 - **Az ellenőrzés alatt álló tagok szerepköre:** a **@Nem ellenőrzött** szerepkör, amely bekapcsoláskor jön létre. A képernyőről nem módosítható, de a szerver beállításaiban átnevezheted.
 
 ### Nehézség {#difficulty}
@@ -179,6 +179,10 @@ A „**Nehézség**” sor összefoglalja ezeket a beállításokat. Kattints me
 Az „**Elfogyott próbálkozás: Jail**” választás a tagot kirúgás helyett a [jailbe](./sanctions.mdx#jail) helyezi. Ehhez be kell állítani egy Jail szerepkört a „**Moderálás**” lap > „**Szankciók**” részén. Az „**Elfogyott próbálkozás: Blokkolás 10 percre**” választás a tagot a szerveren tartja: 10 percet vár, majd új próbálkozásokkal kezdi újra.
 :::
 
+:::note
+Bármelyik műveletet választod, a 24 órán belüli második elfogyott próbálkozási kör 24 órára zárolja a captchát: lásd a [24 órás zárolást](#lock).
+:::
+
 :::tip Beállítási példa
 Egy mindenki számára nyitott közösségi szerveren hagyd az indítást **Mindig** értéken, 3 próbálkozással és 30 másodperccel, az „**Elfogyott próbálkozás: Blokkolás 10 percre**” beállítással: egy valódi tag, aki hibázik, gyorsan újra próbálkozhat, egy szkript viszont csak az idejét pazarolja. Egy zártabb szerveren, ahová főleg meghívóval lépnek be, válaszd inkább az **Automatikus** indítást: a captcha csak raid vagy magas DISCON-riasztás alatt kötelező, az [Auto RaidMode](./raid-mode.md#action) beállításától függően.
 :::
@@ -187,7 +191,7 @@ Egy mindenki számára nyitott közösségi szerveren hagyd az indítást **Mind
 
 Az a tag, aki nem oldotta meg a captchát, gyakran megfeledkezik róla. A [Premiummal](/hu/premium) a RaidProtect emlékezteti: a kiválasztott napokon megemlíti a **@Nem ellenőrzött** szerepkört a captcha csatornájában, majd egy-két másodperc múlva törli az üzenetét. Minden tag, aki nem oldotta meg, értesítést kap, amely visszavezeti a captchához, a csatornában pedig nem marad nyom.
 
-Kattints az „**Emlékeztető**” gombra a „**Nehézség**” mellett, hogy egy ablakban beállítsd:
+Kattints az „**Emlékeztető**” gombra az „**Emlékeztető az ellenőrizetlenek számára**” sor mellett, hogy egy ablakban beállítsd:
 
 | Beállítás | Értékek |
 |---|---|
@@ -196,6 +200,14 @@ Kattints az „**Emlékeztető**” gombra a „**Nehézség**” mellett, hogy 
 | „**Kivéve ezeken a napokon**” | a hét azon napjai, amikor az emlékeztető nem megy ki, például a hétvége |
 
 A küldés időpontja a sávon belül minden nap változik, a [szerver időzónája](./transparency.md#recap-schedule) szerint. Nem megy ki semmi, ha egyetlen tag sem rendelkezik a **@Nem ellenőrzött** szerepkörrel. Ha a RaidProtect nem tud írni a captcha csatornájába, az „**Emlékeztető az ellenőrizetlenek számára**” sor riasztást mutat, és megnevezi a hiányzó jogosultságokat.
+
+### 24 órás zárolás a második kudarcnál {#lock}
+
+Minden elfogyott próbálkozási kört feljegyzünk a tagnál, akkor is, ha utána elhagyja a szervert; az is beleszámít, aki egy elrontott próbálkozás után távozik. A **24 órán belüli második kudarc** 24 órára zárolja a captchát: a tag nem próbálkozhat újra, még akkor sem, ha elhagyja a szervert, majd visszatér.
+
+- A „**Blokkolás**” művelettel a blokkolás a zárolás végéig meghosszabbodik, és a kudarcnapló jelzi ezt.
+- A captcha sikeres teljesítése törli a zárolást.
+- Nincs mit beállítani: a zárolás minden captchát használó szerveren érvényes, és csak arra a szerverre vonatkozik.
 
 ### Kirúgás előtti határidő {#timeout}
 
@@ -222,7 +234,9 @@ Az a tag, aki megtagadja, a kudarcnak beállított műveletet kapja, ugyanúgy, 
 
 ### Naplók {#logs}
 
-Ha a szervered népszerű, a captchához kapcsolódó naplók eltömíthetik a fő naplócsatornádat. A „**Naplók**” sor „**Szerkesztés**” gombja egy másik csatornába irányítja őket. Ezt a beállítást az „**Eszközök**” lap > „**RaidProtect-naplók**” részén is megtalálod, a „**Captcha**” sorban.
+Ha a szervered népszerű, a captchához kapcsolódó naplók eltömíthetik a fő naplócsatornádat. Hogy egy másik csatornába irányítsd őket, kattints a „**Szerkesztés**” gombra az ellenőrző csatorna mellett, majd válassz egyet a „**Captcha-naplók**” alatt, a csatorna alatt. Csatorna kiválasztása nélkül a szerver naplócsatornájába kerülnek. Ezt a beállítást az „**Eszközök**” lap > „**RaidProtect-naplók**” részén is megtalálod, a „**Captcha**” sorban.
+
+A captcha csatornája nem kaphat naplókat, mert az ellenőrizetlen tagok hozzáférnek: a RaidProtect nem engedi naplócsatornának kiválasztani, és nem engedi captcha-csatornának azt a csatornát, amely naplókat kap.
 
 ### A Captcha képernyő riasztásai {#alerts}
 
@@ -292,11 +306,11 @@ A tag alapértelmezés szerint 3 próbálkozást kap (1–10), és alapértelmez
 
 ### Mi történik, ha egy tag elbukik a captchán?
 
-Amikor elfogynak a próbálkozásai, kirúgjuk a szerverről, vagy jailbe kerül, esetleg 10 percre blokkoljuk, mielőtt újra próbálkozhatna, ha ezt választottad. Kirúgás után visszatérhet, és újra megpróbálhatja a captchát.
+Amikor elfogynak a próbálkozásai, kirúgjuk a szerverről, vagy jailbe kerül, esetleg 10 percre blokkoljuk, mielőtt újra próbálkozhatna, ha ezt választottad. Minden elfogyott kört feljegyzünk a tagnál, akkor is, ha elhagyja a szervert, egy elrontott próbálkozás után ugyanúgy, mint a próbálkozások elfogyásakor: ha 24 órán belül másodszor is kudarcot vall, a captcha 24 órára zárolva lesz, és a tag nem próbálkozhat újra, még akkor sem, ha elhagyja a szervert, majd visszatér. A sikeres captcha törli a zárolást. Lásd a [24 órás zárolást](#lock).
 
 ### Az ellenőrizetlen tagokat automatikusan kirúgják?
 
-Új captchánál nem: a kirúgás előtti határidő alapértelmezés szerint ki van kapcsolva. Az ellenőrizetlen tagok a szerveren maradnak, a csatornákhoz való hozzáférés nélkül. Állíts be kirúgás előtti határidőt, vagy zárd le a szerver privát üzeneteit, hogy ne írhassanak privátban a tagjaidnak.
+Új captchánál nem: a kirúgás előtti határidő alapértelmezés szerint ki van kapcsolva. Az ellenőrizetlen tagok a szerveren maradnak, a csatornákhoz való hozzáférés nélkül. Állíts be kirúgás előtti határidőt, vagy zárd le a szerver privát üzeneteit, hogy ne írhassanak privátban a tagjaidnak. Premiummal az [emlékeztető az ellenőrizetleneknek](#reminder) figyelmezteti őket, hogy ellenőrizzék magukat.
 
 ### Mi van, ha egy tag nem tudja megnyitni az Activityt?
 

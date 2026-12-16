@@ -41,6 +41,8 @@ Zamień `(user)` na żądaną wzmiankę lub identyfikator.
 
 Z opcją `[public]` albo przyciskiem „**Upublicznij**” pod kartą [publikujesz kartę na kanale](./sanctions.mdx#public), aby cały zespół mógł ją zobaczyć. Jest publikowana w całości: wraz z notatką wewnętrzną, powiązanymi kontami i ostatnią usuniętą wiadomością. Przycisk najpierw otwiera okno potwierdzenia, a potem usuwa Twoją prywatną kopię.
 
+Na opublikowanej karcie przyciski „**Zobacz wszystkie kary**” i „**Notatka**” są dostępne także dla członków, którzy mogą uruchomić `/sanctions` lub `/note`.
+
 :::tip
 Komenda jest też dostępna z menu kontekstowego: kliknij profil prawym przyciskiem myszy → **Aplikacje** → **Open Modview**.
 :::
@@ -55,7 +57,7 @@ Otwiera się wtedy okno, w którym podajesz:
 - **Powód**: uzasadnienie kary.
 - **Opcje**: „**Zrób z kary karę cichą**” nie wysyła wiadomości prywatnej do ukaranej osoby. „**Usuń jego/jej zaproszenia**” usuwa zaproszenia utworzone przez członka, przy banie, softbanie, wyrzuceniu lub jailu; przy pustym polu decyduje [ustawienie serwera](./sanctions.mdx#delete-invites).
 
-Proponowane typy zależą od Twoich uprawnień do każdej komendy (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), w tym od ustawień Integracji Discorda. Jail pojawia się tylko wtedy, gdy skonfigurowano [rolę Jail](./sanctions.mdx#jail).
+Proponowane typy zależą od Twoich uprawnień do każdej komendy (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), w tym od ustawień Integracji Discorda. Jail pojawia się tylko wtedy, gdy skonfigurowano [rolę Jail](./sanctions.mdx#jail). W przypadku bota proponowane są tylko ban, softban, wyrzucenie i timeout.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Banowanie użytkownika {#ban}
 

@@ -16,12 +16,13 @@ ScamLens **aktif secara default begitu RaidProtect masuk ke servermu**. Kamu lan
 
 ## ❓ Bagaimana cara kerjanya? {#working}
 
-ScamLens membandingkan setiap gambar yang diposting dengan penipuan yang sudah dikenal, termasuk gambar yang ditambahkan ke pesan lewat pengeditan: gambar itu dianalisis seperti gambar pada pesan baru. Isi teks pesan tidak dibaca sama sekali.
+ScamLens membandingkan setiap gambar yang diposting dengan penipuan yang sudah dikenal, termasuk gambar yang ditambahkan ke pesan lewat pengeditan: gambar itu dianalisis seperti gambar pada pesan baru. Teks pesan tidak dipakai untuk mengenali penipuan. Teks hanya dipakai untuk menemukan salinan pesan penipuan yang sudah diedit: teks yang sama yang diposting oleh penulis yang sama di kanal lain dihapus bersamanya.
 
 Tergantung kecocokan yang ditemukan:
 
 - **Kecocokan pasti:** pesan **dihapus** seketika dan penulisnya **disanksi**. Log sanksi menyebutkan kanal yang terkena.
-- **Kecocokan belum pasti:** pesan dihapus **sebagai pencegahan**, tanpa sanksi. Kalau gambar itu kemudian dikonfirmasi sebagai penipuan, sanksi bisa menyusul belakangan.
+- **Kecocokan belum pasti:** pesan dihapus **sebagai pencegahan**, tanpa sanksi. Pesan yang dihapus dengan cara ini dari anggota yang sama membentuk satu **insiden**, yang dijelaskan dalam satu log moderasi: log dikirim satu menit setelah pesan pertama, kecuali anggota sudah disanksi sebelumnya, lalu dilengkapi setiap ada pesan baru (kanal yang terdampak, gambar yang disembunyikan sebagai spoiler). Tombol “**Beri sanksi**” dan “**Abaikan**” membiarkan timmu memutuskan, dengan izin `Timeout Anggota`. Jika ScamLens mengonfirmasi penipuan dalam 15 menit setelah pesan terakhir, sanksi diterapkan sendiri dan dicatat di log.
+- **Penipuan dikonfirmasi belakangan:** RaidProtect menghapus pesan tetapi tidak menyanksi sendiri. Sebuah kartu di log moderasimu menunjukkan sanksi yang direncanakan, dengan tombol “**Beri sanksi**” dan “**Abaikan**”. Izin `Timeout Anggota` diperlukan untuk memutuskan. Lewat 24 jam setelah pengiriman, tidak ada kartu yang dikirim.
 
 Alasan sanksinya adalah "Penipuan (gambar kripto) terdeteksi". Di server [Premium](/id/premium), anggota yang disanksi juga menerima DM.
 
