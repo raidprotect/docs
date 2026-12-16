@@ -1,0 +1,68 @@
+---
+title: 'ScamLens: Discord 암호화폐 이미지 스팸의 끝'
+tags: [threats]
+authors: [zallom]
+image: ./assets/rp-scamlens.webp
+slug: scamlens-early-activation
+date: 2026-02-14
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+**"암호화폐 이미지" 사기**와 관련된 대규모 스팸 물결이 일어나, 저희는 이미지 분석 기반 사기 방지 모듈인 **RaidProtect ScamLens**의 `Deletion` 모드를 예정보다 일찍 켰어요.
+
+![RaidProtect ScamLens 2026년 2월 14일 차단한 위협](./assets/rp-scamlens.webp)
+
+{/* truncate */}
+
+## 🛡️ 스팸 상세 정보 {#threat}
+
+<Timestamp value={1771023600} format="D" /> <Timestamp value={1771023600} format="T" />부터 <Timestamp value={1771068391} format="T" />까지 대규모 스팸 물결이 두 차례 있었어요. **탈취된 계정 2,500개 이상**이 동원되어 이런 이미지가 담긴 메시지를 **10,000건 넘게** 보냈어요. 이 수치는 RaidProtect가 보호하는 34만 개 서버에서 관측한 것일 뿐이에요. Discord에는 활성 서버가 수백만 개 있으므로, 이 공격의 실제 규모는 플랫폼 전체에서 **수십만 건의 메시지**에 이를 것으로 추정돼요.
+
+"암호화폐 이미지"라고 불리는 이 사기는 사용자가 사기성 암호화폐를 사도록 부추기는 **이미지 4장**을 가능한 한 많은 채널에 대량으로 보내는 방식이에요.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+#### 1차 물결 {#wave-1}
+![분당 발생 횟수: 1차 물결 (00:00~01:25)](../../../../blog/3.3.1/assets/0000_0125.webp)
+
+#### 2차 물결 {#wave-2}
+![분당 발생 횟수: 2차 물결 (10:21~11:25)](../../../../blog/3.3.1/assets/1021_1125.webp)
+
+사기 메시지가 이렇게 대량으로 쏟아지자, [3.3.1 업데이트](/blog/3.3.1-jail-and-mute#changelog)에서 `Learning` 모드로 도입했던 **ScamLens**의 `Deletion` 모드를 예정보다 일찍 켰어요.
+이 모듈은 서버에 올라온 이미지를 분석해서, 사기로 판단된 이미지를 이제 자동으로 삭제해요 (설정은 필요 없어요).
+
+### 앞으로는요? {#next}
+
+곧 `Sanction` 모드가 켜져요. 사기 이미지를 삭제하는 데 더해, ScamLens가 보낸 사람에게 **1일 타임아웃**을 자동으로 적용해요. 이 계정들을 차단하지 않기로 한 건 거의 전부가 **해킹당한 계정**이기 때문이에요. 차단하면 계정의 진짜 주인이 피해를 봐요. 타임아웃이면 주인이 계정을 되찾을 때까지 위협을 곧바로 무력화할 수 있어요.
+
+:::info 🔒 일부러 공개하지 않는 작동 방식
+보안상의 이유로, ScamLens가 쓰는 감지 방법은 공개하지 않고 앞으로도 공개하지 않을 거예요. 이런 "블랙박스" 방식은 사기꾼이 수법을 바꿔서 보호를 피하지 못하게 하려는 거예요.
+:::
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Discord에서 이미지 스팸을 막으려면 어떻게 하나요? {#antispam-images}
+서버에 [RaidProtect를 추가](https://raidprotect.bot/invite)하세요. ScamLens는 기본으로 켜져 있어서 사기로 감지된 모든 이미지를 삭제해요. 따로 설정할 필요는 없어요.
+
+#### Discord에서 암호화폐 이미지 사기로부터 나를 지키려면 어떻게 하나요? {#arnaque-images-crypto}
+[RaidProtect를 추가](https://raidprotect.bot/invite)하기만 하면 돼요. ScamLens가 사기 이미지를 자동으로 감지해서 삭제해요.
+
+#### 내 Discord 서버에서 스팸 봇을 막으려면 어떻게 하나요? {#anti-spam-bots}
+ScamLens와 함께 RaidProtect의 [캡차](/docs/features/captcha)를 켜서, 자동화된 계정이 서버에 들어오지 못하게 막으세요.
+
+---
+
+:::tip 📚 유용한 자료
+- 🔗 [내 서버에 RaidProtect 추가하기](https://raidprotect.bot/invite)
+- 📘 [전체 문서 보기](https://docs.raidprotect.bot/)
+- 💡 [제안이나 의견 보내기](https://suggestions.raidprotect.bot/)
+- 📣 [공지를 확인하고 커뮤니티에 참여하기](https://raidprotect.bot/discord)
+:::

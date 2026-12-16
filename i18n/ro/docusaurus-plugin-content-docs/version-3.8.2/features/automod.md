@@ -1,0 +1,184 @@
+---
+title: Automod
+description: "Automod din RaidProtect șterge automat imaginile de înșelătorie, fișierele cu extensii refuzate și trimiterile la alte servere Discord: invitații, mesaje redirecționate, linkuri de canal sau de eveniment și taguri de server."
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+**Automod** din RaidProtect grupează filtrele care șterg automat un conținut nedorit imediat ce este postat. Fiecare filtru are propria sancțiune pentru autorul mesajului.
+
+Filtrele apar în ordinea Fișiere, Imagini, apoi Alte servere.
+
+Pentru a-l deschide:
+
+1. Rulează [comanda `/settings`](../setup.md#settings).
+2. Deschide fila „**Protecție**”.
+3. Apasă pe „**Configurează**” lângă „**Automod**”.
+
+<Settings start="automod" />
+
+:::tip
+Cât timp un filtru este dezactivat, partea de jos a ecranului lui îți amintește asta: „**Filtrul este dezactivat**: regulile de mai sus nu se aplică”, cu un buton „**Activează**”.
+:::
+
+## 🖼️ Imagini de înșelătorie {#images}
+
+Filtrul **Imagini** șterge imaginile de înșelătorie cunoscute (înșelătorii cu cripto, giveaway-uri false, false promoții de cazinouri) și sancționează autorul lor. Este **activ implicit**, fără nicio configurare.
+
+Toate detaliile, sancțiunea și catalogul de imagini se găsesc pe pagina [Imagini de înșelătorie](./scam-images.md).
+
+## 🔗 Alte servere {#servers}
+
+Filtrul **Alte servere** controlează tot ce trimite către alte servere Discord: **invitațiile**, **mesajele redirecționate**, **linkurile de canal** și **linkurile de eveniment**, precum și **tagurile de server** afișate de membrii tăi. Blochează reclama făcută fără acord, precum și serverele concurente sau rău intenționate, fără să le afecteze pe ale partenerilor tăi.
+
+### Cum funcționează? {#servers-working}
+
+Trei comportamente se reglează separat, fiecare într-unul dintre aceste moduri:
+
+- „**Dezactivat**”: nimic nu este filtrat.
+- „**Listă neagră**”: serverele din listă sunt refuzate, celelalte trec.
+- „**Listă albă**”: trec doar serverele din listă, toate celelalte sunt refuzate.
+
+| Comportament | Ce se întâmplă dacă este refuzat |
+|---|---|
+| **Invitație** | Mesajul care conține invitația este șters. Linkurile `ptb.` și `canary.` contează și ele, iar invitațiile ascunse într-un embed, într-o componentă sau într-un mesaj redirecționat sunt citite, la fel ca mesajele modificate după postare. |
+| **Mesaj redirecționat sau link de canal** | Mesajul redirecționat de pe acel server, sau care conține un link către unul dintre canalele sau evenimentele lui, este șters. |
+| **Tag de server afișat** | Membrul este pus în **carantină** cu [rolul Jail](./sanctions.mdx#jail). Carantina este ridicată imediat ce își scoate tagul. |
+
+Propriul tău server trece mereu, prin oricare dintre invitațiile lui, iar echipa ta (permisiunile **Gestionează serverul** sau **Gestionează mesajele**) nu este niciodată vizată. Invitațiile și tagurile serverelor RaidProtect trec și ele mereu.
+
+### Configurare {#servers-config}
+
+1. În Automod, apasă pe „**Configurează**” lângă „**Alte servere**”.
+2. Activează filtrul cu comutatorul din dreapta sus, apoi alege un mod pentru fiecare comportament.
+
+<Settings start="serverRefs" />
+
+#### Invitații de prieteni și de grup <span className="badge-premium">Premium</span> {#servers-private}
+
+O invitație de prieteni sau de grup privat nu duce la niciun server. În partea de jos a ecranului [listelor](#servers-lists), selectorul „**Invitații de prieteni și de grup**” stabilește separat ce se întâmplă cu ele, de îndată ce modul „**Invitație**” nu este pe „**Dezactivat**”:
+
+- „**Urmează lista**” *(implicit)*: trec în lista neagră și sunt șterse în lista albă.
+- „**Mereu permise**”: acceptate, indiferent de listă.
+- „**Mereu șterse**”: șterse, indiferent de listă.
+
+Fără Premium, ele urmează mereu lista.
+
+:::tip
+Dacă părăsești ecranul unui filtru pe care l-ai modificat fără să-l activezi, RaidProtect îți propune să-l activezi înainte de a pleca („**Lasă dezactivat**” este preselectat).
+:::
+
+### Sancțiune {#servers-sanction}
+
+Fiecare mesaj refuzat este șters. În „**Sancțiunea mesajelor șterse**”, alege în plus o sancțiune pentru autorul lui sau „**Doar mesajul este șters**”. Pentru un timeout, un mute, un jail sau un ban, alege și durata.
+
+Sancțiunea se aplică cel mult o dată pe minut și pe membru: un membru care lipește mai multe invitații la rând este sancționat o singură dată.
+
+Dacă [AutoMod-ul Discord](./anti-spam.mdx#automod) a blocat deja mesajul, nu mai este nimic de șters: aplicăm sancțiunea noastră doar dacă este mai gravă decât cea a Discord.
+
+### Excepții {#servers-ignored}
+
+Ecranul „**Excepții**” adună tot ce filtrul lasă mereu să treacă, cel mult 25 pentru fiecare selector:
+
+- „**Canale și categorii ignorate**”: de exemplu canalul tău de parteneriate. Niciun mesaj din aceste canale, din firele lor sau din canalele acestor categorii nu este șters și nici sancționat. Pot fi alese și canalele de anunțuri și forumurile.
+- „**Roluri ignorate**”: niciun mesaj al unui membru care poartă unul dintre aceste roluri nu este șters și nici sancționat.
+- „**Membri ignorați**”: niciun mesaj al acestor membri nu este șters și nici sancționat. Practic pentru un membru al echipei tale care postează invitațiile partenerilor tăi fără să aibă permisiunea Gestionează mesajele.
+
+Controlul **tagului de server** afișat rămâne activ în canalele ignorate: el vizează membrul, nu canalul în care scrie.
+
+### Liste de servere {#servers-lists}
+
+Listele au propriul ecran: în ecranul filtrului, apasă pe „**Configurează**” lângă „**Liste**”. El reunește, de sus în jos, lista neagră și cele două comutatoare ale ei, lista albă și cele două comutatoare ale ei, apoi [invitațiile de prieteni și de grup](#servers-private).
+
+Fiecare listă are selectorul ei, „**Listă neagră**” și „**Listă albă**”, cu numărul de servere pe care îl conține. Un al doilea selector arată continuarea listei dincolo de 25 de servere.
+
+1. În selectorul listei, alege „**Adaugă servere**”.
+2. Lipește una sau mai multe invitații încă valide (de ex. `discord.gg/exemplu`), separate prin virgule, spații sau rânduri noi: numele și identificatorul fiecărui server sunt citite din ele. Un identificator singur nu este acceptat. O invitație invalidă sau expirată este semnalată fără să le blocheze pe celelalte.
+
+Un server deja prezent doar trece în cealaltă listă. Pentru a scoate servere, selectează-le în selectorul listei lor.
+
+**Limite:** 25 de servere pe listă, 50 pe listă cu [Premium](/ro/premium). Fără Premium, al doilea selector este estompat și anunță cele 25 de locuri în plus; un server care revine la gratuit își păstrează intrările.
+
+#### Comutatoarele listelor {#servers-switches}
+
+Patru comutatoare completează listele fără să ocupe loc în ele. Fiecare se citește ca o intrare a listei sale: „**Include**” o adaugă, „**Scoate**” o elimină. Sub lista neagră:
+
+- „**Servere 18+**”: refuză invitațiile către un server pe care Discord îl marchează 18+.
+- „**Servere cu mai puțin de 1.000 de membri**”: refuză invitațiile către serverele mici.
+
+Sub lista albă:
+
+- „**Servere verificate**”: acceptă invitațiile către un server verificat de Discord (branduri, editori, creatori) și serverele oficiale Discord, precum Discord Town Hall și Discord Developers.
+- „**Servere cu mai mult de 10.000 de membri**”: acceptă invitațiile către serverele mari.
+
+Comutatoarele listei negre sunt utile doar dacă „**Invitație**” este pe listă neagră, iar cele ale listei albe doar dacă este pe listă albă (serverele verificate se aplică și celorlalte comportamente setate pe listă albă). Un comutator fără efect o spune sub numele lui. Mesajele redirecționate, linkurile de canal și tagurile poartă doar identificatorul serverului: pragurile de membri și 18+ nu le privesc. Serverul tău și cele ale RaidProtect trec mereu.
+
+Cu [Premium](/ro/premium), cele două praguri de membri se pot personaliza: butonul „**Configurează**” înlocuiește „**Include**” și deschide o fereastră în care bifezi comutatorul și introduci numărul de membri (până la 1.000.000). Dacă îl lași gol, pragul revine la valoarea implicită, 1.000 pentru serverele mici și 10.000 pentru cele mari.
+
+:::tip
+Pentru a permite doar invitațiile partenerilor tăi, setează „**Invitație**” pe „**Listă albă**” și adaugă-i pe partenerii tăi în lista albă. O listă albă goală refuză toate invitațiile către alte servere.
+:::
+
+### Loguri {#servers-logs}
+
+Fiecare sancțiune și fiecare carantină sunt notate în [logurile tale de moderare](./moderation.mdx#logs), cu serverul și canalul în cauză. Un mesaj șters fără sancțiune („**Doar mesajul este șters**”) este notat și el. Sancțiunile apar în [istoricul sancțiunilor](./sanctions.mdx), cu motivele „Invitație către un server refuzată”, „Invitație de prieteni sau de grup refuzată” (Premium), „Mesaj redirecționat, link de canal sau de eveniment al unui server refuzat” sau „Tag de server refuzat”.
+
+## 📎 Extensii de fișiere {#files}
+
+Filtrul **Extensii de fișiere** șterge fișierele a căror extensie este refuzată. Poți bloca anumite extensii (listă neagră) sau poți permite doar anumite extensii (listă albă), pe tot serverul sau canal cu canal. Echipa ta (permisiunile **Gestionează serverul** sau **Gestionează mesajele**) nu este niciodată vizată.
+
+Fișierele unui mesaj redirecționat contează și ele, iar un fir urmează regulile canalului său.
+
+### Configurare {#files-config}
+
+1. În Automod, apasă pe „**Configurează**” lângă „**Fișiere**” (filtrul Extensii de fișiere).
+2. Activează filtrul cu comutatorul din dreapta sus.
+3. Sub „**Tot serverul**”, alege un mod: „**Dezactivat**”, „**Listă neagră**” sau „**Listă albă**”.
+4. Bifează **grupuri** (Executabile, Imagini, Videoclipuri, Audio, Arhive, Documente) și/sau introdu alte extensii separate prin virgule, de exemplu `exe, msi`. Punctul este opțional. O regulă acceptă cel mult 50 de extensii libere, pe lângă grupuri.
+
+<Settings start="files" />
+
+:::warning
+O listă albă fără nicio extensie nu acceptă niciun fișier: orice fișier trimis este șters.
+:::
+
+### Reguli pe canal și pe categorie {#files-channels}
+
+În selectorul „**Adaugă, modifică sau scoate un canal**”, alege „**Adaugă un canal**” pentru a da o regulă unui canal, unui fir sau unei categorii, sau alege un canal deja setat pentru a-i schimba regula. Pentru a scoate o regulă, alege modul „**Șterge**”. O regulă de categorie se aplică tuturor canalelor ei.
+
+Regulile se adună, cu excepția unei extensii numite de mai multe reguli: decide regula **cea mai precisă** (canal, apoi categorie, apoi server). De exemplu, un `.exe` permis într-un canal trece în ciuda listei negre a serverului. O extensie pe care nicio regulă nu o numește trece prin toate regulile.
+
+| | Gratuit | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Reguli pe canal** | 1 (primul canal setat) | 20 de canale sau categorii |
+| **Regulă de categorie** | Nu | Da |
+
+Fără Premium, regulile în plus sunt păstrate, dar inactive.
+
+### Fișiere corupte {#files-disguised}
+
+Un fișier redenumit pentru a trece drept imagine sau videoclip (un `.exe` redenumit în `.png`) este recunoscut: Discord nu îl poate citi ca pe o imagine adevărată. O listă albă îl refuză mereu. Opțiunea „**Refuză mereu fișierele corupte**” îl șterge și în toate canalele, chiar și fără listă albă.
+
+### Sancțiune {#files-sanction}
+
+Fiecare fișier refuzat este șters împreună cu mesajul lui. În „**Sancțiunea mesajelor șterse**”, alege în plus o sancțiune pentru autorul lui sau „**Doar mesajul este șters**”. Sancțiunea se aplică cel mult o dată pe minut și pe membru.
+
+Fiecare mesaj șters este notat în [logurile tale de moderare](./moderation.mdx#logs), cu fișierul, canalul și extensia în cauză. Sancțiunile apar în [istoricul sancțiunilor](./sanctions.mdx) cu motivul „Fișier cu extensie refuzată”.
+
+### Excepții {#files-ignored}
+
+În partea de jos a ecranului, apasă pe „**Modifică**” lângă „**Excepții**” pentru a alege rolurile și membrii ale căror fișiere trec mereu, cel mult 25 pentru fiecare selector. Pentru un canal, dă-i mai bine [propria regulă](#files-channels).
+
+## Întrebări frecvente {#faq}
+
+### Pot partenerii mei să-și distribuie în continuare invitația?
+
+Da. Adaugă-i în lista albă a filtrului Alte servere sau lasă-i în afara listei negre. Poți și să [ignori canalul](#servers-ignored) în care publici parteneriatele.
+
+### Ce se întâmplă când un membru își scoate tagul refuzat?
+
+Carantina lui este ridicată automat.
+
+### Sunt filtrați și moderatorii?
+
+Nu. Membrii care au permisiunea Gestionează serverul sau Gestionează mesajele nu sunt niciodată vizați de filtrul Alte servere.

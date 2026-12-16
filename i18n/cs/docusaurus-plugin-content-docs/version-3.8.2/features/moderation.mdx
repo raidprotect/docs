@@ -1,0 +1,287 @@
+---
+title: Moderace
+description: "Moderátorské příkazy RaidProtectu (ban, kick, mute, jail, warn) a centralizovaný ModView pomáhají vašim moderátorům spravovat váš server na Discordu."
+---
+
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
+
+{/* <ModerationMockup /> : zastaralé od verze 3.5.0 (popisky výběru sankce a nabídky „Otevřít Modview“) */}
+
+import Icon from "@site/src/components/Icon";
+
+Aby byla práce vašich moderátorů snazší, RaidProtect obsahuje velmi praktické moderátorské příkazy, které vám umožňují pracovat přímo s nativními funkcemi Discordu, jako je **[zabanování](/cs/learn/discord-sanctions)** a **vyhození** uživatelů.
+
+Kromě těchto akcí RaidProtect posílá sankcionovanému uživateli soukromé zprávy s vysvětlením důvodu sankce a také se to zaznamenává do [historie sankcí](./sanctions.mdx) a do logů serveru, abyste měli přehled.
+
+:::info
+Příkazy sankcí (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`…), stejně jako `/nick`, `/clear` a `/slowmode`, lze [používat s prefixem](../guides/prefix). `/modview`, `/note`, `/snipe` a `/onduty` ne.
+:::
+
+:::info
+Všechny příkazy sankcí přijímají volbu `[--silent]`, aby cíl nedostal oznámení v soukromé zprávě. Oznamovací soukromé zprávy (kick, softban, dočasný ban) obsahují tlačítko s pozvánkou na server.
+
+`/ban`, `/tempban`, `/softban`, `/kick`, `/jail` a `/tempjail` přijímají také `[--delete-invites]`: po uplatnění sankce RaidProtect [smaže pozvánky vytvořené členem](./sanctions.mdx#delete-invites). Bez této volby rozhoduje nastavení serveru.
+:::
+
+## 🔍 Moderátorský pohled na člena {#modview}
+
+Příkaz `/modview` otevře **centralizovaný moderátorský pohled** na člena, shrnutý v jediné odpovědi:
+
+- jeho **poslední sankce** s tlačítkem „**Zobrazit všechny sankce**“;
+- jeho interní **moderátorská poznámka**, kterou lze upravit tlačítkem „**Upravit**“ (viz [`/note`](#note));
+- jeho **poslední smazaná zpráva** s odkazem „**Zobrazit všechny smazané zprávy (1 h)**“ (viz [`/snipe`](#snipe));
+- jeho **propojené účty**, pokud má váš server přístup k [duplicitním účtům](./alt-accounts.md), s tlačítkem „**Spravovat**“ pro moderátory, kteří mohou banovat;
+- výběr „**Potrestat uživatele**“, abyste mohli zasáhnout hned.
+
+Použijte příkaz: ```/modview (user) [public]```
+
+Nahraďte `(user)` požadovanou zmínkou nebo ID.
+
+S volbou `[public]` nebo tlačítkem „**Zveřejnit**“ pod kartou [zveřejníte kartu v kanálu](./sanctions.mdx#public), aby ji mohl vidět celý tým. Zveřejní se celá: včetně interní poznámky, propojených účtů a poslední smazané zprávy. Tlačítko nejprve otevře potvrzovací okno a poté smaže vaši soukromou kopii.
+
+:::tip
+Příkaz je dostupný i z kontextové nabídky: pravé tlačítko na profil → **Aplikace** → **Otevřít Modview**.
+:::
+
+## 🖱️ Sankce z kontextové nabídky {#context-menu}
+
+Kromě lomítkových příkazů můžete člena sankcionovat přímo z jeho profilu pravým tlačítkem: **Aplikace** → **Sankcionovat**.
+
+Otevře se okno, ve kterém zadáte:
+- **Typ sankce**: typ sankce, která se má uplatnit (povinné).
+- **Délka**: doba pro ban, timeout nebo jail (volitelné, např. `1d 2h 30m`).
+- **Důvod**: důvod sankce.
+- **Možnosti**: „**Udělit sankci tiše**“ neodešle sankcionované osobě soukromou zprávu. „**Smazat jeho pozvánky**“ smaže pozvánky, které člen vytvořil, u banu, softbanu, vyhození nebo jailu; pokud není zaškrtnuto, rozhoduje [nastavení serveru](./sanctions.mdx#delete-invites).
+
+Nabízené typy závisí na vašich oprávněních u každého příkazu (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), včetně nastavení Integrací Discordu. Jail se objeví jen tehdy, je-li nastavena [role jailu](./sanctions.mdx#jail).
+
+## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Zabanovat uživatele {#ban}
+
+Příkaz `/ban` vám umožňuje zakázat uživateli přístup na váš server, natrvalo nebo na danou dobu.
+
+Použijte příkaz: ```/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+Nahraďte `(user)` požadovanou zmínkou nebo ID a `[reason]` důvodem sankce.
+
+- `[duration]`: pokud je zadána, ban se stane dočasným (stejně jako u [`/tempban`](#tempban)).
+- `[--delete-messages]`: délka historie zpráv, která se má smazat (například `1h`, `1d`, `7d`). Discord omezuje mazání nejvýše na 7 dní. Bez této volby platí hodnota [mazání zpráv při banu](./sanctions.mdx#ban-delete).
+- `[--delete-invites]`: smazat pozvánky vytvořené členem po uplatnění sankce (viz [Pozvánky sankcionovaného člena](./sanctions.mdx#delete-invites)).
+- `[--silent]`: neposílat cíli soukromou zprávu.
+
+:::tip
+Uživatele můžete zabanovat podle jeho [ID z Discordu](../guides/id), i když není online nebo na vašem serveru.
+:::
+
+### <Icon src="/img/icons/SanctionsBANTemp.svg" alt="icon SanctionsBANTemp" title=":iconSanctionsBANTemp:"/>  Dočasně zabanovat uživatele {#tempban}
+
+Příkaz `/tempban` vám umožňuje dočasně zakázat uživateli přístup na váš server.
+
+Použijte příkaz: ```/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+Nahraďte `(user)` požadovanou zmínkou nebo ID, `(duration)` délkou banu a `[reason]` důvodem sankce. Parametr `[--delete-messages]` umožňuje smazat historii zpráv člena (až 7 dní).
+
+### <Icon src="/img/icons/SanctionsSOFTBAN.svg" alt="icon SanctionsSOFTBAN" title=":iconSanctionsSOFTBAN:"/> Dát uživateli softban {#softban}
+
+Příkaz `/softban` člena zabanuje a hned poté mu ban zruší. Díky tomu můžete **smazat historii jeho zpráv**, aniž byste ho z serveru vyloučili natrvalo: může se vrátit s novou pozvánkou.
+
+Použijte příkaz: ```/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+
+Nahraďte `(member)` požadovanou zmínkou nebo ID a `[reason]` důvodem sankce. Parametr `[--delete-messages]` umožňuje zvolit, za jak dlouhou dobu se zprávy smažou.
+
+:::tip
+Softban se hodí zejména u **napadených účtů**: uklidí se spam a účet se uvolní, aniž by byl člen vyloučen natrvalo, jakmile svůj účet zabezpečí.
+:::
+
+### <Icon src="/img/icons/SanctionsUNBAN.svg" alt="icon SanctionsUNBAN" title=":iconSanctionsUNBAN:"/> Zrušit ban uživateli {#unban}
+
+Příkaz `/unban` vám umožňuje zrušit ban dříve zabanovanému uživateli, takže se může na váš server znovu připojit.
+
+Použijte příkaz: ```/unban (user) [--silent] [reason]```
+
+Nahraďte `(user)` požadovaným ID a `[reason]` důvodem zrušení banu.
+
+## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> Vyhodit uživatele {#kick}
+
+Příkaz `/kick` vám umožňuje vyhodit člena z vašeho serveru, aniž byste ho zabanovali. Uživatel se bude moci na server znovu připojit, pokud bude mít platnou pozvánku.
+
+Použijte příkaz: ```/kick (member) [--delete-invites] [--silent] [reason]```
+
+Nahraďte `(member)` požadovanou zmínkou nebo ID a `[reason]` důvodem sankce.
+
+## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> Dát uživateli timeout (nebo mute) {#timeout}
+
+Příkaz `/mute` vám umožňuje dočasně omezit možnost člena komunikovat na serveru. Po tuto dobu člen nebude moci posílat zprávy, reagovat, připojovat se do hlasových kanálů ani posílat soukromé zprávy ostatním členům.
+
+Použijte příkaz: ```/mute (member) (duration) [--force-timeout] [--silent] [reason]```
+
+Nahraďte `(member)` požadovanou zmínkou nebo ID, `(duration)` délkou mute (např. `10m`, `1h`, `1d`) a `[reason]` důvodem sankce.
+
+:::tip
+Volba `[--force-timeout]` (v prefixu alias `ft`) umožňuje obejít pravidlo prahu a vynutit použití timeoutu Discordu, i když je nastavena role Mute. Délka pak nesmí přesáhnout 28 dní.
+
+[Roli Mute](./sanctions.mdx#mute) a [práh Mute](./sanctions.mdx#mute-threshold) můžete nastavit v `/settings`, na kartě „**Moderace**“, „**Sankce**“, na řádku „**Mute**“. Nad nastavený práh bot místo timeoutu Discordu automaticky uplatní roli Mute, což umožňuje délky přesahující 28 dní.
+:::
+
+### <Icon src="/img/icons/SanctionsUNTIMEOUT.svg" alt="icon SanctionsUNTIMEOUT" title=":iconSanctionsUNTIMEOUT:" /> Zrušit uživateli timeout {#untimeout}
+
+Příkaz `/unmute` vám umožňuje okamžitě odebrat omezení členovi v timeoutu, takže znovu získá všechny možnosti komunikace na serveru.
+
+Použijte příkaz: ```/unmute (member) [--silent] [reason]```
+
+Nahraďte `(member)` požadovanou zmínkou nebo ID a `[reason]` důvodem zrušení timeoutu.
+
+## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> Dát uživatele do jailu {#jail}
+
+Příkaz `/jail` vám umožňuje izolovat člena tím, že mu přidělíte omezující roli. Jail má nabídnout alternativu k banu: člen si ponechá velmi omezený přístup na server, místo aby byl úplně vyloučen.
+
+Použijte příkaz: ```/jail (member) [--delete-invites] [--silent] [reason]```
+
+Nahraďte `(member)` požadovanou zmínkou nebo ID a `[reason]` důvodem sankce.
+
+:::warning
+[Role jailu](./sanctions.mdx#jail) musí být před použitím tohoto příkazu nastavena v `/settings`. Automatické moduly naopak při nenastavené roli jailu sáhnou po timeoutu. Člen v jailu je také odpojen od svého hlasového kanálu.
+:::
+
+### <Icon src="/img/icons/SanctionsJAILTemp.svg" alt="icon SanctionsJAILTemp" title=":iconSanctionsJAILTemp:" /> Dočasně dát uživatele do jailu {#tempjail}
+
+Příkaz `/tempjail` vám umožňuje dočasně dát člena do jailu na stanovenou dobu.
+
+Použijte příkaz: ```/tempjail (member) (duration) [--delete-invites] [--silent] [reason]```
+
+Nahraďte `(member)` požadovanou zmínkou nebo ID, `(duration)` délkou pobytu v jailu a `[reason]` důvodem sankce.
+
+### <Icon src="/img/icons/SanctionsUNJAIL.svg" alt="icon SanctionsUNJAIL" title=":iconSanctionsUNJAIL:" /> Vyjmout uživatele z jailu {#unjail}
+
+Příkaz `/unjail` vám umožňuje odebrat členovi roli jailu, takže znovu získá svůj běžný přístup na server.
+
+Použijte příkaz: ```/unjail (member) [--silent] [reason]```
+
+Nahraďte `(member)` požadovanou zmínkou nebo ID a `[reason]` důvodem propuštění.
+
+Člen v karanténě (minimální stáří účtu, karanténa Discordu) není v jailu: `/unjail` ho odmítne a uvede, jak jeho karanténu zrušit.
+
+## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> Varovat uživatele {#warn}
+
+Příkaz `/warn` vám umožňuje formálně varovat člena soukromou zprávou odeslanou přes bota.
+
+Použijte příkaz: ```/warn (member) [--silent] [reason]```
+
+Nahraďte `(member)` požadovanou zmínkou nebo ID a `[reason]` důvodem varování.
+
+## 📝 Moderátorská poznámka {#note}
+
+Příkaz `/note` umožňuje přidat nebo upravit **interní moderátorskou poznámku** o členovi, aniž byste museli používat [`/modview`](#modview). Poznámku vidí pouze moderátoři.
+
+Použijte příkaz: ```/note (user)```
+
+Nahraďte `(user)` požadovanou zmínkou nebo ID. Otevře se okno pro zadání nebo úpravu poznámky o délce až 300 znaků. Přidání, úprava i smazání poznámky se zaznamenávají do [moderátorských logů](#logs).
+
+## 🏷️ Změna přezdívky člena {#nick}
+
+Příkaz `/nick` vám umožňuje změnit přezdívku člena na serveru, nebo ji obnovit.
+
+Použijte příkaz: ```/nick (user) [pseudo]```
+
+Nahraďte `(user)` požadovanou zmínkou nebo ID. Parametr `[pseudo]` je nová přezdívka, která se má nastavit (nejvýše 32 znaků). Pokud je vynechán, přezdívka člena se obnoví.
+
+:::info
+Příkaz vyžaduje oprávnění Discordu **Spravovat přezdívky** a je dostupný i pod aliasy `nickname`, `rename` a `setnick` jako [příkaz s prefixem](../guides/prefix). Změny se zaznamenávají do logů serveru.
+:::
+
+## 🧹 Smazání skupiny zpráv {#clear}
+
+Příkaz `/clear` vám umožňuje rychle smazat určitý počet zpráv v textovém kanálu. Můžete zadat uživatele, aby se smazaly jen jeho zprávy.
+
+Použijte příkaz: ```/clear (amount) [user]```
+
+Nahraďte `(amount)` počtem zpráv, které chcete smazat (od 2 do 100). Přidejte `[user]` pomocí zmínky nebo ID, aby se v kanálu zacílily jen jeho zprávy. V prefixu na příkaz odpovídá i alias `clean`.
+
+## 🕒 Zapnutí pomalého režimu v kanálu {#slowmode}
+
+Příkaz `/slowmode` vám umožňuje zapnout nebo změnit pomalý režim kanálu, aby se omezila četnost zpráv odesílaných uživateli.
+
+Použijte příkaz: ```/slowmode (delay) [duration] [channel] [reason] [--silent]```
+
+- Nahraďte `(delay)` požadovanou prodlevou mezi jednotlivými zprávami (např. `5s`, `1m`, `10m`, `1h`, až 6 hodin; `0` pro vypnutí).
+- Přidejte `[duration]`, aby se pomalý režim po této době automaticky vypnul (např. `30m`, `2h`).
+- Přidejte `[channel]`, chcete-li pomalý režim použít v jiném kanálu, než ve kterém příkaz zadáváte.
+- Přidejte `--silent`, aby se v kanálu nic neoznamovalo.
+- Přidejte `[reason]`, abyste upřesnili důvod, který se zaznamená do logů serveru.
+
+## 🕵️ Získání smazané zprávy {#snipe}
+
+Příkaz `/snipe` zobrazí **smazané zprávy** kanálu, stránku po stránce, od nejnovější po nejstarší. Sahá tak daleko, kam sahají [zprávy v paměti](./logs.md#cache): **30 minut** ve verzi zdarma, **24 hodin** v [Premium](/cs/premium). Část snipe v `/modview` se řídí stejným oknem.
+
+Použijte příkaz: ```/snipe [user] [--channel=#channel]```
+
+- Bez argumentu: zobrazí smazané zprávy aktuálního kanálu.
+- S `[user]`: zobrazí pouze smazané zprávy tohoto uživatele.
+- S `[--channel]`: hledá v jiném kanálu, než ve kterém příkaz zadáváte.
+
+Z odpovědi můžete **sankcionovat autora** zprávy. Odpověď vidíte jen vy.
+
+:::warning
+`/snipe` vidí jen zprávy, které RaidProtect drží v paměti, po dobu 30 minut (24 hodin v [Premium](/cs/premium)). Uchovávají se jen tehdy, je-li zapnuté „**Cache zpráv**“ (`/settings`, karta „**Nástroje**“, ve výchozím stavu vypnuto), nebo jsou-li aktivní [anti-spam](./anti-spam.mdx) či [nahlášení](./reports.md), což ho zapne samo: použití `/snipe` v tu chvíli zapíše nastavení, které zůstane aktivní, i když se anti-spam a nahlášení později vypnou. Jinak příkaz oznámí, že cache zpráv je vypnutá, a nabídne její zapnutí administrátorovi (nebo členovi, který smí používat `/settings`, když se uplatňují oprávnění Integrací).
+:::
+
+Zapnutí cache zpráv:
+
+1. Použijte [příkaz `/settings`](../setup.md#settings).
+2. Otevřete kartu „**Nástroje**“.
+3. Klikněte na „**Zapnout**“ vedle „**Cache zpráv**“.
+
+:::info
+Tyto zprávy zůstávají v paměti 30 minut (24 hodin v [Premium](/cs/premium)) a nikdy se nezapisují do databáze. Příkaz `/privacy` zobrazí, co RaidProtect o vašem serveru uchovává.
+:::
+
+## 🟢 Role ve službě {#onduty}
+
+**Role ve službě** umožňuje vašim moderátorům dát najevo, že jsou k dispozici: příkazem `/onduty` se každý přepne do služby nebo mimo službu a my nastavenou roli přidáme nebo odebereme.
+
+Použijte příkaz: ```/onduty```
+
+Odpověď vidíte jen vy. Stejného účinku dosáhnete tlačítkem „**Ve službě**“ na [panelu týmu (`/display staff`)](./display.mdx#staff).
+
+### Nastavení role ve službě {#onduty-config}
+
+1. Použijte [příkaz `/settings`](../setup.md#settings).
+2. Otevřete kartu „**Nástroje**“.
+3. Klikněte na „**Nastavit**“ vedle „**Role ve službě**“.
+4. Vyberte existující roli ve výběru, nebo klikněte na „**Vytvořit jeden za mě**“ (vytvoříme roli `Ve službě` bez jakéhokoli oprávnění).
+
+<Settings start="onduty" />
+
+:::warning
+Roli ve službě si vaši moderátoři berou sami: nesmí nést žádné citlivé oprávnění. Odmítneme roli, která má Administrátor, Spravovat server, Spravovat role, Spravovat kanály, Spravovat webhooky, Spravovat zprávy, Spravovat vlákna, Spravovat výrazy, Spravovat události, Vyhodit členy nebo Zabanovat členy. RaidProtect musí mít také oprávnění **Spravovat role** a roli umístěnou nad rolí ve službě. Pod chybovou hláškou tlačítko „**Odebrat tato oprávnění**“ odebere oprávnění z role za vás: vyžaduje oprávnění **Spravovat role** a roli výše než tato a nemůžete odebrat oprávnění, které sami nemáte. RaidProtect musí také mít možnost tuto roli upravit.
+:::
+
+## 📋 Moderátorské logy {#logs}
+
+Ve výchozím stavu se moderátorské logy posílají do obecného kanálu s logy RaidProtectu. Můžete nastavit vyhrazený kanál s logy, aby se moderátorské akce oddělily od ostatních logů.
+
+1. Použijte [příkaz `/settings`](../setup.md#settings).
+2. Otevřete kartu „**Nástroje**“.
+3. Klikněte na „**Nastavit**“ vedle „**Logy RaidProtectu**“.
+4. Ve výběru „**Moderace**“ zvolte kanál, do kterého se budou moderátorské logy posílat, nebo použijte tlačítko „**Vytvořit jeden za mě**“.
+
+<Settings start="logs" />
+
+Obrazovka „**Logy RaidProtectu**“ seskupuje tři kanály: „**Obecné**“, „**Moderace**“ a „**Captcha**“. Kanál „**Moderace**“ nebo „**Captcha**“ ponechaný prázdný posílá své logy do obecného kanálu. Přepínač „**Pasivní moderátorské logy**“ určuje, zda RaidProtect zaznamenává i akce provedené mimo bota. Kanály, role, členové, zprávy a hlas mají své vlastní [logy serveru](./logs.md), nastavované na kartě „**Moderace**“.
+
+Každé nastavení změněné v `/settings` také zanechá stopu v kanálu s logy „**Obecné**“: „@mod změnil(a) **Modul › Možnost**: před → po.“ Týká se to mimo jiné captchy, anti-spamu, anti-raidu, ScamLens a seznamů obrázků, Dalších serverů, HoneyPotu, preventivního pomalého režimu, minimálního stáří, sankcí, duplicitních účtů, přehledů transparentnosti, časového pásma a cache zpráv. Nastavení, které RaidProtect vypnul sám, je označeno „automaticky“. Pokud se hodnota nezmění, nezapisuje se nic.
+
+## Často kladené otázky {#faq}
+
+### Proč /snipe nenajde žádnou zprávu?
+
+RaidProtect drží zprávy v paměti jen tehdy, je-li cache zpráv zapnutá na kartě „**Nástroje**“ v `/settings`, nebo jsou-li aktivní anti-spam či nahlášení. K dispozici jsou jen zprávy z posledních 30 minut, s [Premium](/cs/premium) 24 hodin.
+
+### Jaké oprávnění je potřeba k použití /onduty?
+
+Ve výchozím stavu oprávnění **Spravovat zprávy**. Můžete ho upravit v Integracích Discordu. Administrátor musí nejprve nastavit roli ve službě na kartě „**Nástroje**“ v `/settings`.
+
+### Mohu zabanovat uživatele, který není na mém serveru?
+
+Ano, příkazem `/ban` a jeho [ID z Discordu](../guides/id).

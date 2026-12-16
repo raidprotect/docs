@@ -1,0 +1,60 @@
+---
+title: Dokumentacija
+sidebar_label: Uvod
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'RaidMode', 'Anti-spam', 'Sankcije']} />
+</div>
+
+Ova dokumentacija objašnjava kako RaidProtect radi. Slobodno nam pošaljite svoje povratne informacije kako bismo je mogli poboljšati.
+Ne zaboravite se [pridružiti našem Discord poslužitelju](https://raidprotect.bot/discord) kako biste bili obaviješteni o novostima projekta. Ondje možete kontaktirati i naš tim za podršku, koji će odgovoriti na vaša pitanja o korištenju bota. 😄
+
+## 🚀 Početak rada s RaidProtectom {#start}
+
+Za početak korištenja RaidProtecta dovoljno je pozvati ga na svoj poslužitelj putem sljedeće poveznice.
+
+<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'Pozovi RaidProtect' }} />
+<br />
+
+:::danger
+Pozor, kruže **kopije bota** koje **koriste ime RaidProtect**. Pozovite ga isključivo s naše službene stranice.
+:::
+
+### Preduvjeti {#requirement}
+
+Kako bi RaidProtect ispravno radio:
+1. **Dodijelite RaidProtectu dopuštenje Administrator.** Time može automatski moderirati sve vaše kanale.
+2. **Postavite njegovu ulogu na razinu administratora** vašeg poslužitelja. Sustav dopuštenja ne dopušta RaidProtectu da sankcionira korisnike čija je uloga iznad njegove.
+
+### Instalacija {#install}
+
+Kad dodate RaidProtect na svoj poslužitelj, pokrenite naredbu [`/setup`](./setup.md#install).
+
+<DocCard item={{ type: 'link', href: '/docs/beta/setup', docId: 'setup', label: 'Vođena instalacija' }} />
+<br />
+
+:::note
+Ako ste nestrpljivi (ili vam se žuri), možete jednostavno pročitati upute [naredbe `/setup`](./setup.md#recommended), koje sažimaju glavne informacije o svakoj značajci.
+:::
+
+### Korištenje {#use}
+
+Pogledajte različite odjeljke ove dokumentacije kako biste otkrili sve značajke koje RaidProtect nudi.
+
+:::info
+U ovoj se dokumentaciji parametri naredbi prikazuju ovako: `(obavezni)` i `[neobavezni]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/beta/language', docId: 'language', label: 'Dostupni jezici' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/features', label: 'Značajke', description: 'Dokumentacija svake od naših značajki.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/guides', label: 'Naši vodiči', description: 'Vodiči koji će vam pomoći na najbolji mogući način.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/useful-links', label: 'Korisne poveznice', description: 'Razne korisne poveznice RaidProtecta.' }} />
+<br />

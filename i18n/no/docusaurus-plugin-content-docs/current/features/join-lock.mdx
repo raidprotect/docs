@@ -1,0 +1,67 @@
+---
+title: Join lock
+description: "Join lock i RaidProtect blokkerer varig nye ankomster til Discord-serveren din, utover Discords grense på 24 timer."
+---
+
+import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
+
+{/* <JoinLockMockup /> : skjult for øyeblikket */}
+
+Funksjonen **Join lock** i RaidProtect stenger tilgangen for nye ankomster til serveren til du slår den av. Dermed går den utover Discords egen begrensning, som bare kan blokkere i 24 timer med sikkerhetshandlingen «Sett invitasjoner på pause».
+
+## 🚦 Bruksområder og anbefalinger {#recommendations}
+
+- **Private og lukkede servere:** Join lock anbefales spesielt for servere som skal forbli private og ikke ønsker noen nye ankomster (bedriftsservere, små team, private grupper).
+- **Stabsservere:** For servere som er viet moderasjons- eller administrasjonsteamet, der bare autoriserte medlemmer skal ha tilgang.
+- **Bedrifts- eller yrkesservere:** For organisasjoner som bruker Discord internt og vil sikre at bare nåværende ansatte har tilgang til serveren.
+- **Fellesskap med begrenset størrelse:** For servere som har nådd ønsket maksimal størrelse og ikke lenger vil ta imot nye medlemmer.
+
+## ❓ Slik fungerer Join lock {#working}
+
+Så lenge Join lock er aktiv, bruker RaidProtect på nyankomne [handlingen under raidet](./raid-mode.md#action) du har valgt for Auto RaidMode. I motsetning til Discords egen funksjon, som må fornyes manuelt hver 24. time, varer blokkeringen uten inngrep til du slår den av.
+
+| Handling under raidet | Effekt av Join lock |
+|---|---|
+| «**Blokker invitasjoner**» (standard) | Serverens invitasjoner er deaktivert: ingen nye kommer inn. |
+| «**Kast ut nyankomne**» ([Premium](/no/premium)) | Hver nyankommen blir kastet ut og får en DM som forteller at ankomster er stengt. |
+| «**Send til captcha**» | Nyankomne **kan komme inn etter å ha løst [captchaen](./captcha.md)**: serveren er altså ikke stengt. |
+| «**Captcha på vent under raidet**» | Nyankomne venter bak captchaen så lenge Join lock er aktiv. |
+
+:::warning
+For en server som skal være helt stengt, velg «**Blokker invitasjoner**», «**Kast ut nyankomne**» eller «**Captcha på vent under raidet**». Med «**Send til captcha**» nøyer Join lock seg med å kreve captcha av nyankomne.
+:::
+:::info
+Medlemmene som allerede er på serveren, forblir aktive og kan fortsette å bruke serveren som vanlig. [Velkomstmeldingen](./onboarding.md#welcome-message) er stille så lenge Join lock er aktiv.
+:::
+:::warning
+Med handlingen «**Blokker invitasjoner**» er Discords fellesskapsfunksjoner helt nødvendige for Join lock. [Følg guiden vår for å sjekke at fellesskap er slått på på serveren din.](../guides/community.md) De andre handlingene fungerer uten fellesskap.
+:::
+
+## 🚩 Oppsett av Join lock {#config}
+
+Bruk kommandoen: ```/joinlock [status]```
+
+- Uten alternativ viser kommandoen status for Join lock, med en knapp «**Slå på**» eller «**Slå av**».
+- Erstatt `[status]` med **True** for å slå den på eller **False** for å slå den av direkte.
+
+![Skjermbilde av kommandoen /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
+
+Kommandoen krever tillatelsen **Administrer server**, og en melding sendes til loggkanalen hver gang statusen endres.
+
+:::info
+Kommandoen `joinlock` kan [brukes med prefiks](../guides/prefix.md). Så lenge Join lock er aktiv, er [kommandoen `/raidmode`](./raid-mode.md#enable) utilgjengelig: slå av Join lock først.
+:::
+
+## Ofte stilte spørsmål {#faq}
+
+### Hva er forskjellen fra raidmodus?
+
+[Raidmodus](./raid-mode.md) er midlertidig (maks. 24 timer) og kan slå seg på av seg selv under en bølge. Join lock slås på manuelt og blir værende til du slår den av.
+
+### Må jeg slå på Discord-fellesskap?
+
+Bare hvis handlingen under raidet i Auto RaidMode er «**Blokker invitasjoner**». Med de andre handlingene fungerer Join lock uten fellesskap.
+
+### Kan nye medlemmer fortsatt komme inn?
+
+Nei med «**Blokker invitasjoner**», «**Kast ut nyankomne**» eller «**Captcha på vent under raidet**». Med «**Send til captcha**» kommer de inn etter å ha løst captchaen.

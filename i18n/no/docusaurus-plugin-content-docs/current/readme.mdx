@@ -1,0 +1,60 @@
+---
+title: Dokumentasjon
+sidebar_label: Les meg
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'Raidmodus', 'Anti-spam', 'Sanksjoner']} />
+</div>
+
+Denne dokumentasjonen forklarer hvordan RaidProtect fungerer. Send oss gjerne tilbakemeldinger, så vi kan forbedre den.
+Husk å [bli med på Discord-serveren vår](https://raidprotect.bot/discord) for å holde deg oppdatert på nyheter om prosjektet. Der kan du også kontakte støtteteamet vårt, som svarer på spørsmål om bruken av boten. 😄
+
+## 🚀 Kom i gang med RaidProtect {#start}
+
+For å begynne å bruke RaidProtect trenger du bare å invitere boten til serveren din med lenken under.
+
+<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'Inviter RaidProtect' }} />
+<br />
+
+:::danger
+Vær oppmerksom på at det finnes **kopier av boten** som **bruker navnet RaidProtect**. Inviter den bare fra den offisielle nettsiden vår.
+:::
+
+### Forutsetninger {#requirement}
+
+For at RaidProtect skal fungere som det skal:
+1. **Gi RaidProtect tillatelsen Administrator.** Da kan boten moderere alle kanalene dine automatisk.
+2. **Plasser rollen til boten på samme nivå som administratorene** på serveren din. Tillatelsessystemet gjør at RaidProtect ikke kan sanksjonere brukere som har en rolle høyere enn sin egen.
+
+### Installasjon {#install}
+
+Når RaidProtect er lagt til på serveren din, kjører du kommandoen [`/setup`](./setup.md#install).
+
+<DocCard item={{ type: 'link', href: '/docs/beta/setup', docId: 'setup', label: 'Veiledet installasjon' }} />
+<br />
+
+:::note
+Hvis du vil gjøre det raskt (eller har dårlig tid), kan du bare lese veiledningen i [kommandoen `/setup`](./setup.md#recommended), som oppsummerer det viktigste om hver funksjon.
+:::
+
+### Bruk {#use}
+
+Se de ulike delene av denne dokumentasjonen for å oppdage alle funksjonene RaidProtect tilbyr.
+
+:::info
+I dokumentasjonen vises kommandoparametere slik når de er `(obligatoriske)`, og slik når de er `[valgfrie]`.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/beta/language', docId: 'language', label: 'Tilgjengelige språk' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/features', label: 'Funksjonene', description: 'Dokumentasjonen for hver av funksjonene våre.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/guides', label: 'Veiledningene våre', description: 'Veiledninger som hjelper deg best mulig.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/useful-links', label: 'Nyttige lenker', description: 'De ulike nyttige lenkene til RaidProtect.' }} />
+<br />

@@ -1,0 +1,336 @@
+---
+title: Authentication Manager
+description: "RaidProtect Authentication Manager saugo prieigą prie jautrių rolių tikra tapatybės patikra: passkey, PIN kodu ir OTP."
+---
+
+import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+<AuthenticationManagerMockup />
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+
+RaidProtect **Authentication Manager** (AM) saugo prieigą prie jautriausių Jūsų Discord rolių tikra tapatybės patikra. Naudodamas passkey (WebAuthn), PIN kodus ir OTP, narys [jautrią rolę](/lt/learn/least-privilege) gauna tik prisijungęs ir tik ribotam laikui. Discord programoje modulis rodomas pavadinimu „**Authentication Manager**“.
+
+## ❓ Kaip veikia Authentication Manager? {#working}
+
+Authentication Manager remiasi **apsaugotomis rolėmis** ir **laikinomis sesijomis**. Kai administratorius apsaugo rolę per AM:
+
+1. Discord rolė nebėra suteikiama visam laikui: norint ją gauti, reikia autentifikuotis.
+2. Įgalioti nariai autentifikuojasi komanda `/auth` (arba mygtuku „**Gauti rolę**“ [personalo skydelyje](./display.mdx#staff)).
+3. Sukuriama **laikina sesija** rolei nustatytam laikui.
+4. Sesijai pasibaigus, rolę automatiškai pašaliname.
+
+:::info
+Kiekvienas narys pirmiausia turi sukurti savo **autentifikacijos profilį** komanda `/auth-profile`, ir tik tada galės autentifikuotis.
+:::
+
+Sesijos metu nario Discord veiksmai (blokavimai, žinučių ištrynimai, prisegimai, kanalų keitimai ir kita) įrašomi į AM žurnalą kartu su jų tikslu: žinote, kas buvo padaryta su kiekviena apsaugota role.
+
+## 🔐 Saugumo lygiai {#grades}
+
+Kiekvienas autentifikacijos metodas suteikia **saugumo lygį**. Kiekvienai apsaugotai rolei reikalingas minimalus lygis, kurį narys turi pasiekti.
+
+| **Lygis**                                                                   | **Sąlyga**                            |
+| --------------------------------------------------------------------------- | ------------------------------------- |
+| <Icon src="/img/icons/RankS.svg" alt="icon RankS" title=":securityRankS:"/> | Užregistruotas bent vienas passkey    |
+| <Icon src="/img/icons/RankA.svg" alt="icon RankA" title=":securityRankA:"/> | Įjungtas OTP kodas (2FA)              |
+| <Icon src="/img/icons/RankB.svg" alt="icon RankB" title=":securityRankB:"/> | Sustiprintas PIN iš 8 ar daugiau skaitmenų |
+| <Icon src="/img/icons/RankC.svg" alt="icon RankC" title=":securityRankC:"/> | Sustiprintas PIN iš 6 ar daugiau skaitmenų |
+| <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | Paprastas PIN iš 6 ar daugiau skaitmenų |
+| <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | Paprastas PIN iš 4 ar daugiau skaitmenų |
+
+:::tip
+Automatiškai pasirenkamas aukščiausias lygis iš Jūsų nustatytų metodų. Pavyzdžiui, jei turite paprastą PIN (D lygis) ir passkey (S lygis), Jūsų lygis bus **S**.
+:::
+
+## 🛡️ Autentifikacijos metodai {#methods}
+
+<SeparatedBox>
+<Tabs>
+<TabItem value="pin" label="PIN" default>
+
+PIN kodas yra paprasčiausias metodas. Galimi du režimai:
+
+- **Paprastas PIN**: įprastas įvedimas lange (nuo 4 iki 12 skaitmenų).
+- **Sustiprintas PIN**: skaičių klaviatūra, kurios klavišai kaskart pakeičia vietą (nuo 6 iki 12 skaitmenų), kad pašalinis asmuo, žiūrėdamas Jums per petį, neatspėtų kodo.
+
+:::warning
+Per paprasti PIN kodai atmetami: pasikartojantys skaitmenys, didėjančios ar mažėjančios sekos ir įprasti šablonai.
+:::
+
+</TabItem>
+<TabItem value="otp" label="OTP (2FA kodas)">
+
+OTP naudoja TOTP (Time-based One-Time Password) standartą ir veikia su autentifikavimo programėlėmis, tokiomis kaip [Google Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2), [Authy](https://authy.com/), [1Password](https://1password.com/), [Dashlane](https://www.dashlane.com/) ar [Bitwarden](https://bitwarden.com/).
+
+- 6 skaitmenų kodas, atnaujinamas kas 30 sekundžių.
+
+</TabItem>
+<TabItem value="passkey" label="Passkey (WebAuthn)">
+
+Passkey užtikrina aukščiausią saugumo lygį (S lygis). Autentifikacija vyksta naršyklėje:
+
+- **Piršto atspaudu** arba **veido atpažinimu** (Touch ID, Face ID, Windows Hello).
+- **Fiziniu saugumo raktu** (YubiKey ir pan.).
+
+Kai naudojate passkey, naršyklėje atsidaro išorinė nuoroda Jūsų Discord kalba. Patikrą patvirtinus, rolė Jums suteikiama.
+
+</TabItem>
+</Tabs>
+</SeparatedBox>
+
+## 👤 Autentifikacijos profilis (`/auth-profile`) {#auth-profile}
+
+Komanda `/auth-profile` tvarko Jūsų asmeninį autentifikacijos profilį. Ji veikia bet kuriame serveryje ir privačiose žinutėse, o Jūsų profilis visur tas pats.
+
+<Settings start="authProfile" />
+
+### Pirmasis naudojimas {#onboarding}
+
+Pirmą kartą naudojant rodomas pasveikinimo ekranas, kuriame pristatomi lygiai, laikinos sesijos ir metodai. Spustelėkite „**Tęsti**“, kad nustatytumėte pirmąjį metodą.
+
+### Autentifikacijos valdymas {#manage-methods}
+
+Savo profilyje galite:
+
+- Pridėti, pakeisti arba ištrinti **PIN kodą** (paprastą ar sustiprintą).
+- Įjungti **2FA kodą** (OTP) su QR kodu arba slaptu raktu, jį sugeneruoti iš naujo arba pašalinti.
+- Pridėti **passkey** registracijos puslapyje arba vieną pašalinti. Prie kiekvieno passkey rodomas įrenginio pavadinimas ir paskutinio naudojimo data.
+- **Pervadinti** passkey: mygtukas „**Redaguoti Passkey**“ šalia „**Pridėti**“ atidaro langą su Jūsų passkey ir nauju pavadinimu, kurį reikia suteikti (pavyzdžiui, `MacBook`, `iPhone`, `YubiKey`). Pervadinimas įrašomas į Jūsų audito žurnalą.
+
+Jei jau turite metodą, prieš pridėdami ar keisdami kitą, paprašysime Jūsų autentifikuotis. Profilio apačioje primenamas Jūsų lygis ir metodas, kurį reikia pridėti, kad pakiltumėte laipteliu aukščiau.
+
+:::info
+Pašalinus metodą Jūsų lygis gali sumažėti. Tuomet Jūsų prieiga prie rolių, kurioms reikalingas aukštesnis lygis, išjungiama.
+:::
+
+### Aktyvios sesijos {#profile-sessions}
+
+Jūsų aktyvios sesijos su jų pasibaigimo laiku rodomos komandos [`/auth`](#sessions) skydelyje kiekviename serveryje.
+
+### Audito žurnalas {#profile-audit}
+
+Jūsų profilyje rodomi 3 paskutiniai Jūsų paskyroje atlikti veiksmai. Mygtukas „**Peržiūrėti visus žurnalus**“ atidaro pilną puslapiais suskirstytą žurnalą su atitinkamu serveriu.
+
+### Paskyros atstatymas {#reset}
+
+Mygtukas „**Pamiršau savo autentifikaciją**“ visiškai atstato Jūsų paskyrą. Šis veiksmas:
+
+- ištrina visus Jūsų autentifikacijos metodus (PIN, 2FA, passkey);
+- išjungia Jūsų prieigą prie apsaugotų rolių visuose serveriuose;
+- priverčia viską nustatyti iš naujo.
+
+:::danger
+Šio veiksmo atšaukti negalima. Visa Jūsų prieiga panaikinama iš karto.
+:::
+
+## 🔑 Autentifikacija (`/auth`) {#auth}
+
+Komanda `/auth` leidžia autentifikuotis ir gauti apsaugotą rolę.
+
+Naudokite komandą: ```/auth [role]```
+
+### Autentifikacijos eiga {#auth-flow}
+
+1. Serveryje įveskite komandą `/auth` arba spustelėkite „**Gauti rolę**“ personalo skydelyje.
+2. Meniu parodomos galimos rolės su reikalingu lygiu ir sesijos trukme.
+3. Pasirinkite vieną ar kelias roles (iki 10). Vienas autentifikavimas pagal reikliausios rolės reikalavimus atrakina jas visas.
+4. Pasirinkite autentifikacijos metodą iš tų, kurie pasiekia rolės lygį.
+5. Atlikite patikrą (PIN, OTP arba passkey).
+6. Sėkmės atveju suteikiame Jums Discord rolę ar roles ir kiekvienai sukuriame sesiją. Sesijos įrašomos į Authentication Manager žurnalus.
+
+:::info
+Meniu rodomos tik tos rolės, kurioms esate priskirtas su būsena **Aktyvus**.
+:::
+
+### Sesijų valdymas {#sessions}
+
+Skydelyje `/auth` išvardytos Jūsų aktyvios sesijos. Su kiekviena galite:
+
+- **Pratęsti sesiją**: dar kartą autentifikuokitės, kad sesija vėl truktų visą laiką.
+- **Atjungti**: sesija atšaukiama iš karto, o Discord rolė pašalinama.
+
+### Saugumas {#auth-security}
+
+- **Įspėjimas**: po 3 nesėkmingų bandymų parodomas įspėjamasis pranešimas.
+- **Užrakinimas**: po 5 nesėkmių Jūsų paskyra užrakinama 1 valandai.
+- **Atstatymas**: po 10 nesėkmių Jūsų paskyra atstatoma ir visa Jūsų prieiga panaikinama.
+
+## ⚙️ Serverio konfigūracija {#auth-settings}
+
+Authentication Manager konfigūracijos skydelį galima atidaryti dviem būdais:
+
+1. Įveskite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Apsauga**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**Authentication Manager**“.
+
+Skydelis tuomet pakeičia valdymo skydą, o mygtukas „**Atgal**“ grąžina į skirtuką Apsauga. Taip pat galite tiesiogiai naudoti komandą `/auth-settings`, kuri atidaro tą patį skydelį.
+
+<Settings start="auth" />
+
+:::info
+Komanda `/auth-settings` pagal numatytuosius nustatymus skirta tik administratoriams. Kad ją galėtų naudoti ne administratorius valdytojas, leiskite ją jam skiltyje **Serverio nustatymai > Integracijos > RaidProtect**.
+:::
+
+### Leidimai {#permissions}
+
+| **Rolė**        | **Prieiga**                                                               |
+| --------------- | ------------------------------------------------------------------------- |
+| Savininkas      | Visa prieiga                                                              |
+| Administratorius | Visa prieiga (išskyrus atvejus, kai Administratoriaus leidimas gaunamas iš AM apsaugotos rolės) |
+| Valdytojas      | Ribota prieiga: privalo autentifikuotis, tvarko tik žemiau jo esančias roles ir naudotojus, negali keisti serverio konfigūracijos |
+
+#### Valdytojų autentifikacija {#manager-auth}
+
+Valdytojas, kuris nėra nei savininkas, nei administratorius, privalo autentifikuotis kaskart atidarydamas skydelį. Siūlome jam metodus, kurie pasiekia **minimalų valdytojų lygį**: „**Autentifikuotis PIN kodu**“, „**Autentifikuotis OTP**“ arba „**Autentifikuotis Passkey**“. Sustiprintas PIN įvedamas klaviatūra su sumaišytais klavišais.
+
+Taikomos tos pačios apsaugos kaip ir komandai `/auth`: įspėjimas po 3 nesėkmių, užrakinimas valandai po 5 nesėkmių, paskyros atstatymas po 10 nesėkmių.
+
+### Serverio nustatymai {#server-settings}
+
+Spustelėkite „**Redaguoti**“ šalia „**Serverio konfigūracija**“, kad atidarytumėte langą „**Serverio autentifikacijos konfigūracija**“:
+
+- **Numatytoji sesijos trukmė**: trukmė, siūloma naujoms rolėms, formatu `30m`, `2h` arba `1d`. Iki 8 valandų nemokamoje versijoje, iki 24 valandų [premium](/lt/premium) versijoje. Numatytoji reikšmė: 10 minučių.
+- **Numatytasis minimalus lygis**: lygis, siūlomas naujoms rolėms. Numatytoji reikšmė: A.
+- **Minimalus valdytojų lygis**: lygis, kurį valdytojas turi pasiekti, kad galėtų atidaryti skydelį. Numatytoji reikšmė: A.
+- **Webhook URL (palikite tuščią, kad pašalintumėte)**: Discord webhook, gaunantis AM žurnalus (nebūtina). Priimami tik Discord webhook URL.
+
+Valdytojai šių nustatymų keisti negali.
+
+### Skirtukas Rolės {#roles-tab}
+
+Skirtuke Rolės išvardytos Jūsų apsaugotos rolės su jų lygiu, sesijos trukme ir naudotojų skaičiumi. Po skirtukais bloke „**Paskutinės sesijos**“ rodoma naujausia, o „**Peržiūrėti viską**“ atidaro visų sesijų sąrašą.
+
+:::info
+**Ribos:** 3 rolės nemokamoje versijoje, 10 rolių [premium](/lt/premium) versijoje. Išjungtos rolės vis tiek užima vietą.
+:::
+
+#### Pridėti rolę {#add-role}
+
+1. Atidarykite Authentication Manager skydelį (žr. [aukščiau](#auth-settings)).
+2. Skirtuke „**Rolės**“ spustelėkite „**Pridėti**“.
+3. Pasirinkite **Discord rolę**, kurią reikia apsaugoti.
+4. Pasirinkite **minimalų saugumo lygį**.
+5. Nurodykite **sesijos trukmę**.
+6. Pasirinkite **įtraukimo strategiją** (žr. žemiau).
+7. Aptinkame narius, kurie jau turi šią rolę: pakoreguokite pasirinkimą, tada spustelėkite „**Siųsti kvietimus**“ (arba „**Praleisti**“).
+
+Kiekvienas pasirinktas narys prie rolės priskiriamas su būsena **Aktyvus**, jei jo lygio pakanka, o jei ne, su būsena **Pakviestas**: tuomet jis gauna privačią žinutę su kvietimu nustatyti `/auth-profile`.
+
+<SettingsModal name="authAddRole" />
+
+Atmetame integracijos valdomą rolę, rolę, naudojamą Discord Onboarding, rolę, esančią aukščiau už RaidProtect rolę ar aukščiau už Jūsų rolę, ir jau apsaugotą rolę.
+
+##### Įtraukimo strategijos {#strategies}
+
+| **Strategija** | **Poveikis** |
+|---|---|
+| „**Naudoti šią rolę tokią, kokia yra**“ | Pasirinkta rolė tiesiogiai tampa apsaugota role. Tai numatytasis pasirinkimas. |
+| „**Sukurti atskirą leidimų rolę**“ | Sukuriame rolę `🔑 <rolės pavadinimas>` su pirminiais leidimais, tiesiai po pasirinkta role, o pirminės rolės leidimus ištuštiname. Pirminė rolė visą laiką išlaiko spalvą ir rodymą, o apsaugota tampa naujoji rolė. |
+
+:::tip
+Jei Jūsų rolė narių sąraše **rodoma atskirai**, pasirinkite „**Sukurti atskirą leidimų rolę**“: Jūsų nariai išlaiko nuolat matomą rolę, o jautrūs leidimai suteikiami tik autentifikuotų sesijų metu.
+
+Naudojant atskirą rolę, rodymo rolės kanalų moderavimo leidimai taip pat pereina `🔑` rolei. Administratoriaus rolei parinktis „**Išlaikyti visų kanalų matomumą ne sesijos metu**“ palieka rodymo rolei visų kanalų matomumą už sesijų ribų; be jos ši rolė be administratoriaus nieko nebemato.
+:::
+
+#### Apsaugoti administratorių roles per `/audit` {#audit-bulk}
+
+[Audito](./audit.md) administratorių rolių patikra siūlo „**Įtraukti viską**“: vienu metu apsaugote dar neapsaugotas administratorių roles, daugiausia 5 roles per partiją ir neviršydami laisvų vietų. Siūlomos tik rolės, esančios žemiau už RaidProtect ir žemiau už Jūsų aukščiausią rolę.
+
+#### Keisti rolę {#edit-role}
+
+Spustelėkite „**Redaguoti**“ rolės eilutėje, kad atidarytumėte jos kortelę (minimalus lygis, sesijos trukmė, priskirti naudotojai), tada dar kartą „**Redaguoti**“, kad pakeistumėte minimalų lygį ir sesijos trukmę.
+
+#### Įjungti / išjungti rolę {#toggle-role}
+
+Rolės kortelėje „**Išjungti**“ pristabdo rolę jos neištrindamas: jai nebekuriama jokių sesijų. Vykstančios sesijos atšaukiamos, o Discord rolė pašalinama atitinkamiems nariams. „**Įjungti**“ vėl įgalina rolę, neviršijant Jūsų vietų ribos.
+
+#### Ištrinti rolę {#delete-role}
+
+„**Ištrinti**“ visam laikui pašalina rolę iš Authentication Manager kartu su visais naudotojų priskyrimais. Paprašoma patvirtinimo.
+
+### Skirtukas Naudotojai {#users-tab}
+
+Skirtuke Naudotojai išvardyti nariai, priskirti bent vienai apsaugotai rolei, su jų lygiu, rolių skaičiumi ir valdytojo būsena.
+
+:::info
+**Ribos:** 20 naudotojų nemokamoje versijoje, 50 [premium](/lt/premium) versijoje.
+:::
+
+#### Pridėti naudotoją {#add-user}
+
+1. Atidarykite skirtuką „**Naudotojai**“.
+2. Spustelėkite „**Pridėti**“.
+3. Pasirinkite **naudotoją** ir jam priskirtiną **autentifikacijos rolę**.
+
+Narys gauna privačią žinutę: jei jo lygio pakanka, rolę gali naudoti iš karto, o jei ne, jis kviečiamas nustatyti pakankamo lygio metodą.
+
+:::info
+Kvietimai ribojami, kad būtų išvengta šlamšto. Užblokuotus kvietimus vėliau galima išsiųsti iš naujo iš nario kortelės.
+:::
+
+#### Naudotojo kortelė ir būsenos {#member-status}
+
+Spustelėkite „**Tvarkyti**“, kad atidarytumėte nario kortelę: jo lygis, ID, ar jis valdytojas, ir kiekviena jo rolė su būsena. Rolių pasirinkimo sąraše galima pridėti ar pašalinti roles.
+
+| **Būsena**  | **Aprašymas**                                                     |
+| ----------- | ----------------------------------------------------------------- |
+| Pakviestas  | Narys pridėtas, bet jo lygio dar nepakanka (reikia nustatyti profilį) |
+| Laukiama    | Laukiama patvirtinimo: spustelėkite „**Patvirtinti**“             |
+| Aktyvus     | Narys gali autentifikuotis ir gauti rolę                          |
+| Išjungtas   | Prieiga sustabdyta: spustelėkite „**Atkurti**“, kad ją atkurtumėte |
+
+#### Paskirti valdytoju {#promote-manager}
+
+„**Paskirti valdytoju**“ suteikia nariui prieigą prie konfigūracijos skydelio, jei jis pasiekia minimalų valdytojų lygį. Valdytojas tvarko žemiau jo esančius naudotojus ir roles. „**Panaikinti valdytoją**“ šią prieigą atima.
+
+#### Ištrinti naudotoją {#delete-user}
+
+„**Ištrinti naudotoją**“ pašalina narį iš visų serverio apsaugotų rolių. Paprašoma patvirtinimo.
+
+### Skirtukas Žurnalai {#logs-tab}
+
+Skirtuke Žurnalai rodomas Authentication Manager žurnalas, suskirstytas puslapiais: suteiktos, pratęstos ar atšauktos sesijos, konfigūracijos pakeitimai ir kita. Akies formos mygtukas atidaro įrašo išsamią informaciją (naudotojas, veiksmas, tipas, data, rolė ir tikslas). Žurnalai taip pat siunčiami į sukonfigūruotą webhook.
+
+### Sesijos {#sessions-tab}
+
+Atskiro skirtuko nėra: skirtuko Rolės bloke „**Paskutinės sesijos**“ rodoma naujausia sesija, o „**Peržiūrėti viską**“ atidaro visų serverio sesijų sąrašą su jų būsena (Aktyvi, Pasibaigusi, Atšaukta). „**Peržiūrėti**“ parodo sesijos informaciją ir paskutinius jos veiksmus.
+
+### Onboarding apsauga {#onboarding-protection}
+
+Jei apsaugota rolė pridedama prie Discord Onboarding klausimų, ją automatiškai pašaliname iš klausimo ir užregistruojame žurnaluose: kitaip bet kuris naujokas galėtų gauti rolę neautentifikuodamas.
+
+### Premium pabaiga {#premium-end}
+
+Pasibaigus [Premium](/lt/premium) prenumeratai, aktyvios rolės, viršijančios 3, automatiškai išjungiamos (seniausios paliekamos), o ilgesnės nei 8 valandų sesijų trukmės sutrumpinamos iki 8 valandų.
+
+## Dažnai užduodami klausimai {#faq}
+
+### Kokie autentifikacijos metodai prieinami?
+
+Yra trys metodai: PIN kodas (paprastas ar sustiprintas), OTP (2FA kodas pagal TOTP standartą) ir passkey (WebAuthn). Passkey užtikrina aukščiausią saugumo lygį (S lygis).
+
+### Kur konfigūruoti Authentication Manager?
+
+Komandoje `/settings`, skirtuke Apsauga, spustelėjus „Konfigūruoti“ šalia „Authentication Manager“, arba tiesiogiai komanda `/auth-settings`.
+
+### Kas nutinka pasibaigus sesijai?
+
+Apsaugotą rolę nariui pašaliname automatiškai. Norėdamas ją vėl gauti, jis turi iš naujo autentifikuotis komanda `/auth` arba pratęsti sesiją, kol ji nepasibaigė.
+
+### Ką daryti, jei pamiršau savo autentifikacijos duomenis?
+
+Savo profilyje `/auth-profile` mygtukas „Pamiršau savo autentifikaciją“ visiškai atstato Jūsų paskyrą: visi Jūsų metodai ištrinami, o prieiga panaikinama. Šio veiksmo atšaukti negalima, ir viską reikės nustatyti iš naujo.
+
+### Kiek rolių galima apsaugoti su Authentication Manager?
+
+Nemokamoje versijoje galite apsaugoti 3 roles, o premium versijoje 10 rolių, atitinkamai 20 ir 50 naudotojų. Sesijos trunka daugiausia 8 valandas nemokamoje versijoje ir 24 valandas premium versijoje.
+
+### Ar valdytojas gali keisti viską?
+
+Ne. Valdytojas privalo autentifikuotis kaskart atidarydamas skydelį, tvarko tik žemiau jo esančias roles ir naudotojus ir negali keisti serverio konfigūracijos.

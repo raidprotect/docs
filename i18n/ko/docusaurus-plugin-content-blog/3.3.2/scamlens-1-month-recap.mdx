@@ -1,0 +1,81 @@
+---
+title: 'ScamLens: Discord에서 사기 이미지 26만 장 삭제'
+tags: [threats]
+authors: [zallom]
+slug: scamlens-1-month-recap
+date: 2026-03-21
+image: ../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp
+description: ScamLens를 켠 지 한 달, Discord 사기 감지 통계를 소개해요. 차단한 사기 이미지, 넓어진 감지 범위, 새로운 로그까지 담았어요.
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+[ScamLens를 예정보다 일찍 켠 지](/ko/blog/scamlens-early-activation) 한 달이 지났어요. Discord 사기 이미지 감지에 관한 첫 통계와 몇 가지 새로운 소식을 소개할게요.
+
+![RaidProtect ScamLens 한 달 정리 블로그 글 소셜 카드](../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp)
+
+{/* truncate */}
+
+## 🔎 ScamLens가 뭔가요? {#what-is-scamlens}
+
+ScamLens는 **RaidProtect의 사기 방지 모듈**이에요. Discord 서버에 올라온 이미지를 자동으로 분석해서 **사기로 판단된 이미지를 삭제**해요. 설정은 전혀 필요 없어요. 주로 탈취된 Discord 계정으로 대량 유포되는 **암호화폐**, **암호화폐 카지노**, **가짜 투자** 사기를 노려요.
+
+이런 이미지들이에요.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 한 달 성과 {#stats}
+
+<Timestamp value={1771023600} format="D" /> 이후 ScamLens는 RaidProtect가 보호하는 34만 개 Discord 서버 전체에 올라온 이미지를 계속 분석하고 있어요. 수치는 다음과 같아요.
+
+| **지표** | **수치** |
+|---|---|
+| 분석한 이미지 (중복 제외) | **162,000** |
+| 감지한 사기 이미지 (중복 제외) | **62,000** |
+| 삭제한 사기 이미지 | **260,000** |
+| 확인한 계정 | **15,000** |
+
+**분석한 이미지 세 장 중 한 장 넘게가 사기 이미지예요.**
+
+![분당 발생 횟수: ScamLens 1개월](../../../../blog/3.3.2/assets/1402-1403.webp)
+
+1시간 안팎의 구간에 **크게 몰린 정점**으로 나타났던 [초기 물결](/ko/blog/scamlens-early-activation#threat)과 달리, 한 달 동안의 활동은 시간에 훨씬 넓게 퍼져 있어요. 감지 건수는 여전히 많지만, 몇 번의 격렬한 집중이 아니라 꾸준히 이어져요.
+
+---
+
+## 🆕 새로운 소식 {#updates}
+
+### 🪵 감지 로그 {#logs}
+
+이제 ScamLens에 **전용 로그**가 생겼어요. 사기 이미지를 감지할 때마다 해당 멤버와 노려진 채널을 담은 메시지가 로그 채널에 올라와요. 따로 설정하지 않아도 봇이 무엇을 막았는지 정확히 알 수 있어요.
+
+### 🔍 넓어진 감지 범위 {#coverage}
+
+일부 이미지는 Discord CDN가 이미지를 전달하는 방식 때문에 지금까지 분석을 빠져나갔어요. 이제 ScamLens가 이런 경우도 다뤄요.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### 왜 내 Discord 서버에 사기 이미지가 올라오나요? {#pourquoi-scam-images}
+이 이미지들은 **탈취된 Discord 계정**에서 보내져요. 사기꾼은 계정을 탈취한 뒤 그 계정으로 최대한 많은 서버에 동시에 스팸을 뿌려요. 내 서버가 **특별히 노려진 게 아니라** 그중 하나일 뿐이에요. 탈취된 계정 하나가 **몇 초 만에 수십 개 서버**에 닿을 수 있어서 자동 삭제가 중요해요.
+
+#### 내 Discord 서버를 사기로부터 지키려면 어떻게 하나요? {#proteger-serveur-scam-discord}
+서버에 [RaidProtect를 추가](https://raidprotect.bot/invite)하세요. ScamLens는 기본으로 켜져 있어서 사기로 감지된 이미지를 자동으로 삭제해요. 따로 설정할 필요는 전혀 없어요.
+
+#### 사기 이미지는 감지를 피하려고 계속 바뀌나요? {#evolution-scam}
+네, 수법은 주기적으로 바뀌어요. ScamLens는 이런 변화를 따라가도록 계속 업데이트돼요.
+
+---
+
+:::tip 📚 유용한 자료
+- 🔗 [내 서버에 RaidProtect 추가하기](https://raidprotect.bot/invite)
+- 📘 [전체 문서 보기](https://docs.raidprotect.bot/)
+- 💡 [제안이나 의견 보내기](https://suggestions.raidprotect.bot/)
+- 📣 [공지를 확인하고 커뮤니티에 참여하기](https://raidprotect.bot/discord)
+:::

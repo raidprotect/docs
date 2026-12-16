@@ -17,12 +17,13 @@ const crypto = require('crypto');
 const injectComponentEmbeds = require('./component-embed');
 
 const TEMPLATE_VERSION = '3'; // bump pour invalider le cache
-const LOCALES = ['en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW'];
+const LOCALES = ['en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW', 'id', 'cs', 'da', 'hr', 'lt', 'hu', 'nl', 'no', 'pl', 'ro', 'fi', 'sv', 'ko', 'ru', 'uk', 'bg', 'el', 'hi', 'th'];
 
 // Polices du gabarit (Nohemi, Objectivity) : latin étendu seulement. Le vietnamien (diacritiques
 // empilés) et le CJK n'y sont pas couverts, les cartes de partage de ces langues retombent sur
-// l'image par défaut du site plutôt que d'afficher des carrés.
-const UNSUPPORTED_GLYPH_LOCALES = ['vi', 'ja', 'zh-CN', 'zh-TW'];
+// l'image par défaut du site plutôt que d'afficher des carrés. Même repli pour le cyrillique, le grec,
+// le coréen, le devanagari, le thaï et le roumain (ț absent d'Objectivity).
+const UNSUPPORTED_GLYPH_LOCALES = ['vi', 'ja', 'zh-CN', 'zh-TW', 'ro', 'ko', 'ru', 'uk', 'bg', 'el', 'hi', 'th'];
 
 const FEATURE_ICON = {
   'raid-mode': 'iconAntiraidWhite.svg',
@@ -47,6 +48,17 @@ const CATEGORY = {
   pt: {docs: 'Documentação', learn: 'Glossário', blog: 'Blog'},
   it: {docs: 'Documentazione', learn: 'Glossario', blog: 'Blog'},
   tr: {docs: 'Dokümantasyon', learn: 'Sözlük', blog: 'Blog'},
+  id: {docs: 'Dokumentasi', learn: 'Glosarium', blog: 'Blog'},
+  cs: {docs: 'Dokumentace', learn: 'Slovník', blog: 'Blog'},
+  da: {docs: 'Dokumentation', learn: 'Ordliste', blog: 'Blog'},
+  hr: {docs: 'Dokumentacija', learn: 'Rječnik', blog: 'Blog'},
+  lt: {docs: 'Dokumentacija', learn: 'Žodynėlis', blog: 'Tinklaraštis'},
+  hu: {docs: 'Dokumentáció', learn: 'Szószedet', blog: 'Blog'},
+  nl: {docs: 'Documentatie', learn: 'Woordenboek', blog: 'Blog'},
+  no: {docs: 'Dokumentasjon', learn: 'Ordliste', blog: 'Blogg'},
+  pl: {docs: 'Dokumentacja', learn: 'Słownik', blog: 'Blog'},
+  fi: {docs: 'Dokumentaatio', learn: 'Sanasto', blog: 'Blogi'},
+  sv: {docs: 'Dokumentation', learn: 'Ordlista', blog: 'Blogg'},
 };
 
 const TAGLINE = {
@@ -57,6 +69,17 @@ const TAGLINE = {
   pt: 'Bot de moderação e proteção para Discord',
   it: 'Bot Discord di moderazione e protezione',
   tr: 'Discord moderasyon ve koruma botu',
+  id: 'Bot Discord untuk moderasi dan perlindungan',
+  cs: 'Discord bot pro moderaci a ochranu',
+  da: 'Discord-bot til moderation og beskyttelse',
+  hr: 'Discord bot za moderiranje i zaštitu',
+  lt: 'Discord moderavimo ir apsaugos botas',
+  hu: 'Moderációs és védelmi Discord-bot',
+  nl: 'Discord-bot voor moderatie en bescherming',
+  no: 'Discord-bot for moderering og beskyttelse',
+  pl: 'Bot Discord do moderacji i ochrony',
+  fi: 'Discord-botti moderointiin ja suojaukseen',
+  sv: 'Discord-bot för moderering och skydd',
 };
 
 // Chiffre clé de l'accueil (aligné sur le count par défaut du site).
@@ -68,6 +91,17 @@ const STAT = {
   pt: '400.000+ servidores · 55M+ membros protegidos',
   it: '400.000+ server · 55M+ membri protetti',
   tr: '400.000+ sunucu · 55M+ korunan üye',
+  id: '400.000+ server · 55M+ anggota terlindungi',
+  cs: '400 000+ serverů · 55M+ chráněných členů',
+  da: '400.000+ servere · 55M+ beskyttede medlemmer',
+  hr: '400.000+ poslužitelja · 55M+ zaštićenih članova',
+  lt: '400 000+ serverių · 55M+ apsaugotų narių',
+  hu: '400 000+ szerver · 55M+ védett tag',
+  nl: '400.000+ servers · 55M+ beschermde leden',
+  no: '400 000+ servere · 55M+ beskyttede medlemmer',
+  pl: '400 000+ serwerów · 55M+ chronionych członków',
+  fi: '400 000+ palvelinta · 55M+ suojattua jäsentä',
+  sv: '400 000+ servrar · 55M+ skyddade medlemmar',
 };
 
 // Pages marketing (chemins relatifs à l'outDir de la locale).
@@ -90,6 +124,17 @@ const HIGHLIGHTS = {
       pt: 'Leve o RaidProtect além',
       it: 'Porta RaidProtect più in là',
       tr: 'RaidProtect\'i bir adım öteye taşıyın',
+      id: 'Bawa RaidProtect lebih jauh',
+      cs: 'Posuňte RaidProtect dál',
+      da: 'Tag RaidProtect videre',
+      hr: 'Izvucite više iz RaidProtecta',
+      lt: 'Išnaudokite RaidProtect daugiau',
+      hu: 'Hozd ki a többet a RaidProtectből',
+      nl: 'Haal meer uit RaidProtect',
+      no: 'Ta RaidProtect videre',
+      pl: 'Wyciśnij więcej z RaidProtect',
+      fi: 'Vie RaidProtect pidemmälle',
+      sv: 'Ta RaidProtect längre',
     },
     points: {
       fr: ['Sanctions à votre vocabulaire', 'Anti-raid en mode expulsion', 'Limites étendues sur vos modules', 'Accès anticipé aux nouveautés'],
@@ -99,6 +144,17 @@ const HIGHLIGHTS = {
       pt: ['Sanções no seu vocabulário', 'Anti-raid em modo expulsão', 'Limites ampliados nos seus módulos', 'Acesso antecipado às novidades'],
       it: ['Sanzioni con il tuo lessico', 'Anti-raid in modalità espulsione', 'Limiti estesi sui tuoi moduli', 'Accesso anticipato alle novità'],
       tr: ['Sizin diliniz ile yaptırımlar', 'Atma modlu anti-raid', 'Modüllerinizde genişletilmiş limitler', 'Yeniliklere erken erişim'],
+      id: ['Sanksi dengan kata-katamu sendiri', 'Anti-raid mode kick', 'Batas lebih tinggi untuk modulmu', 'Akses awal ke fitur baru'],
+      cs: ['Sankce vašimi slovy', 'Anti-raid v režimu vyhazování', 'Vyšší limity vašich modulů', 'Přednostní přístup k novinkám'],
+      da: ['Sanktioner med dine egne ord', 'Anti-raid med kick', 'Højere grænser for dine moduler', 'Tidlig adgang til nyheder'],
+      hr: ['Sankcije vašim riječima', 'Anti-raid s izbacivanjem', 'Veća ograničenja za vaše module', 'Rani pristup novostima'],
+      lt: ['Sankcijos jūsų žodžiais', 'Anti-raid su išmetimu', 'Didesni modulių limitai', 'Ankstyva prieiga prie naujovių'],
+      hu: ['Szankciók a saját szavaiddal', 'Anti-raid kirúgás módban', 'Magasabb korlátok a moduljaidon', 'Korai hozzáférés az újdonságokhoz'],
+      nl: ['Sancties in je eigen woorden', 'Anti-raid met kick', 'Hogere limieten voor je modules', 'Vroege toegang tot nieuwe functies'],
+      no: ['Sanksjoner med dine egne ord', 'Anti-raid med kick', 'Høyere grenser for modulene dine', 'Tidlig tilgang til nyheter'],
+      pl: ['Sankcje Twoimi słowami', 'Anti-raid w trybie wyrzucania', 'Wyższe limity modułów', 'Wcześniejszy dostęp do nowości'],
+      fi: ['Rangaistukset omin sanoin', 'Anti-raid potkutilassa', 'Korkeammat rajat moduuleihisi', 'Uutuudet ensimmäisten joukossa'],
+      sv: ['Sanktioner med dina egna ord', 'Anti-raid med kick', 'Högre gränser för dina moduler', 'Tidig tillgång till nyheter'],
     },
   },
   'business.html': {
@@ -111,6 +167,17 @@ const HIGHLIGHTS = {
       pt: 'RaidProtect para empresas',
       it: 'RaidProtect per le aziende',
       tr: 'Şirketler için RaidProtect',
+      id: 'RaidProtect untuk perusahaan',
+      cs: 'RaidProtect pro firmy',
+      da: 'RaidProtect til virksomheder',
+      hr: 'RaidProtect za tvrtke',
+      lt: 'RaidProtect įmonėms',
+      hu: 'RaidProtect cégeknek',
+      nl: 'RaidProtect voor bedrijven',
+      no: 'RaidProtect for bedrifter',
+      pl: 'RaidProtect dla firm',
+      fi: 'RaidProtect yrityksille',
+      sv: 'RaidProtect för företag',
     },
     points: {
       fr: ['Modérateurs professionnels', 'Instance dédiée et isolée', 'Conformité RGPD assumée', 'Audit et suivi humain'],
@@ -120,6 +187,17 @@ const HIGHLIGHTS = {
       pt: ['Moderadores profissionais', 'Instância dedicada e isolada', 'Conformidade com o RGPD', 'Auditoria e acompanhamento humano'],
       it: ['Moderatori professionisti', 'Istanza dedicata e isolata', 'Conforme al GDPR', 'Audit e supporto umano'],
       tr: ['Profesyonel moderatörler', 'Ayrılmış ve yalıtılmış örnek', 'GDPR uyumlu', 'Denetim ve insan desteği'],
+      id: ['Moderator profesional', 'Instance khusus dan terisolasi', 'Patuh GDPR', 'Audit dan pendampingan manusia'],
+      cs: ['Profesionální moderátoři', 'Vyhrazená a izolovaná instance', 'Soulad s GDPR', 'Audit a osobní péče'],
+      da: ['Professionelle moderatorer', 'Dedikeret og isoleret instans', 'Overholder GDPR', 'Audit og personlig opfølgning'],
+      hr: ['Profesionalni moderatori', 'Namjenska i izolirana instanca', 'Usklađenost s GDPR-om', 'Revizija i ljudska podrška'],
+      lt: ['Profesionalūs moderatoriai', 'Atskira ir izoliuota instancija', 'Atitinka BDAR', 'Auditas ir žmogaus palaikymas'],
+      hu: ['Profi moderátorok', 'Dedikált, elkülönített példány', 'GDPR-megfelelés', 'Audit és személyes kísérés'],
+      nl: ['Professionele moderators', 'Eigen, geïsoleerde instantie', 'AVG-conform', 'Audit en persoonlijke begeleiding'],
+      no: ['Profesjonelle moderatorer', 'Dedikert, isolert instans', 'GDPR-samsvar', 'Revisjon og personlig oppfølging'],
+      pl: ['Profesjonalni moderatorzy', 'Dedykowana, odizolowana instancja', 'Zgodność z RODO', 'Audyt i opieka ludzi'],
+      fi: ['Ammattimaiset moderaattorit', 'Oma, eristetty instanssi', 'GDPR-yhteensopiva', 'Auditointi ja henkilökohtainen tuki'],
+      sv: ['Professionella moderatorer', 'Dedikerad, isolerad instans', 'Följer GDPR', 'Revision och personlig uppföljning'],
     },
   },
 };

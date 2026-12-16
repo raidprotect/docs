@@ -1,0 +1,68 @@
+---
+title: 'ScamLens: konec spamu s krypto obrázky na Discordu'
+tags: [threats]
+authors: [zallom]
+image: ./assets/rp-scamlens.webp
+slug: scamlens-early-activation
+date: 2026-02-14
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Velká vlna spamu spojeného s **podvodem s „krypto obrázky“** nás přiměla dříve zapnout režim `Deletion` modulu **RaidProtect ScamLens**, našeho modulu pro analýzu obrázků proti scamu.
+
+![RaidProtect ScamLens, hrozba odvrácená 14. 2. 2026](./assets/rp-scamlens.webp)
+
+{/* truncate */}
+
+## 🛡️ Podrobnosti o spamu {#threat}
+
+Dvě masivní vlny spamu proběhly dne <Timestamp value={1771023600} format="D" />, mezi <Timestamp value={1771023600} format="T" /> a <Timestamp value={1771068391} format="T" />. K odeslání více než **10 000 zpráv** s tímto druhem obrázků bylo použito přes **2 500 napadených účtů**. Tato čísla představují jen to, co se podařilo zachytit na 340 000 serverech chráněných RaidProtectem. Discord má několik milionů aktivních serverů, takže skutečný rozsah tohoto útoku lze odhadnout na **několik set tisíc zpráv** napříč celou platformou.
+
+Podvod označovaný jako „krypto obrázky“ spočívá v hromadném rozesílání **4 obrázků**, které uživatele nutí koupit podvodné kryptoměny, a to v co nejvíce kanálech.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+#### Vlna 1 {#wave-1}
+![Výskyty za minutu: vlna 1 (00:00 až 01:25)](../../../../blog/3.3.1/assets/0000_0125.webp)
+
+#### Vlna 2 {#wave-2}
+![Výskyty za minutu: vlna 2 (10:21 až 11:25)](../../../../blog/3.3.1/assets/1021_1125.webp)
+
+Kvůli velkému množství podvodných zpráv jsme dříve zapnuli režim `Deletion` modulu **ScamLens**, který byl v [aktualizaci 3.3.1](/blog/3.3.1-jail-and-mute#changelog) zaveden v režimu `Learning`.
+Tento modul analyzuje obrázky odeslané na vašich serverech a nově automaticky maže ty, které označí za podvodné (žádné nastavení není potřeba).
+
+### A co dál? {#next}
+
+Brzy se zapne režim `Sanction`: kromě mazání podvodných obrázků ScamLens odesílateli automaticky uloží **timeout na jeden den**. Rozhodli jsme se tyto účty nebanovat, protože jde téměř výhradně o **napadené účty**, a ban by postihl skutečného majitele účtu. Timeout hrozbu okamžitě zneškodní, než majitel znovu získá nad účtem kontrolu.
+
+:::info 🔒 Záměrně neprůhledné fungování
+Z bezpečnostních důvodů o metodách detekce, které ScamLens používá, nemluvíme a mluvit nebudeme. Tento přístup „černé skříňky“ má podvodníkům zabránit v tom, aby přizpůsobili své postupy a obešli naši ochranu.
+:::
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Jak na Discordu zablokovat spam s obrázky? {#antispam-images}
+[Přidejte RaidProtect](https://raidprotect.bot/invite) na svůj server. ScamLens je ve výchozím stavu zapnutý a smaže všechny obrázky, které označí za podvodné, žádné další nastavení není potřeba.
+
+#### Jak se na Discordu ochránit před podvodem s krypto obrázky? {#arnaque-images-crypto}
+Stačí [přidat RaidProtect](https://raidprotect.bot/invite). ScamLens podvodné obrázky automaticky odhalí a smaže.
+
+#### Jak zabránit spamovým botům na mém serveru na Discordu? {#anti-spam-bots}
+Kromě ScamLens zapněte [captcha](/docs/features/captcha) RaidProtectu, které automatizovaným účtům zabrání připojit se k vašemu serveru.
+
+---
+
+:::tip 📚 Užitečné odkazy
+- 🔗 [Přidat RaidProtect na svůj server](https://raidprotect.bot/invite)
+- 📘 [Přečíst si celou dokumentaci](https://docs.raidprotect.bot/)
+- 💡 [Poslat návrh nebo zpětnou vazbu](https://suggestions.raidprotect.bot/)
+- 📣 [Sledovat oznámení a připojit se ke komunitě](https://raidprotect.bot/discord)
+:::

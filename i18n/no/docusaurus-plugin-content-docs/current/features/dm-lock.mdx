@@ -1,0 +1,107 @@
+---
+title: DM-lås
+description: "DM-låsen i RaidProtect blokkerer varig private meldinger som kommer fra Discord-serveren din, et skjold mot spam og svindel."
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
+
+<DmLockMockup />
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Funksjonen **DM-lås** i RaidProtect lar deg stenge tilgangen til direktemeldinger (DM-er) sendt fra serveren permanent. Dermed går den utover Discords egen begrensning, som bare kan blokkere i 24 timer med sikkerhetshandlingen «Sett DM-er på pause».
+
+## 🚦 Bruksområder og anbefalinger {#recommendations}
+
+- **Servere som er utsatt for spam eller trakassering:** DM-låsen anbefales spesielt for offentlige fellesskap eller fellesskap med stort publikum, der risikoen for misbruk via DM er høyere.
+- **Midlertidige arrangementer eller sensitive perioder:** Ved lanseringer, viktige kunngjøringer eller perioder med mye trafikk (f.eks. konkurranser, kampanjer) kan du slå på DM-låsen for å forhindre forsøk på [phishing](/no/learn/token-grabber) eller svindel.
+- **Fellesskap med ungt publikum:** For servere med mange mindreårige kan det å begrense DM-er styrke sikkerheten og forhindre upassende oppførsel.
+- **Kontinuerlig beskyttelse:** Takket være automatiseringen finnes det ikke noe sårbart tidsvindu fordi man glemte å fornye manuelt.
+
+## ❓ Slik fungerer DM-låsen {#working}
+
+RaidProtect fornyer DM-blokkeringen automatisk før den utløper, uten noe sårbart tidsrom.
+
+:::info
+Det er fortsatt mulig å sende og motta meldinger med:
+- vennene sine
+- boter
+- staben
+:::
+:::warning
+Discords fellesskapsfunksjoner er helt nødvendige for at DM-låsen skal fungere. [Følg guiden vår for å sjekke at fellesskap er slått på på serveren din.](../guides/community.md)
+:::
+
+## 🚩 Oppsett av DM-låsen {#config}
+
+1. Kjør [kommandoen `/settings`](../setup.md#settings).
+2. Åpne fanen «**Beskyttelse**».
+3. Klikk på «**Endre**» ved siden av «**DM-lås**».
+4. I vinduet som åpnes, kryss av eller fjern avkrysningen for «**Steng private meldinger på serveren**», og bekreft.
+
+<SettingsModal name="dmlock" />
+
+### Kommandoen /dmlock {#dmlock}
+
+Du kan også bruke kommandoen: ```/dmlock```
+
+Den åpner skjermen «**Innstillinger for stengte DM**», med en bryter for å slå beskyttelsen på eller av. Hvis et krav mangler (Fellesskap-modus eller tillatelsen «**Administrer server**»), viser en boks det, og med knappen «**Oppdater**» kan du sjekke på nytt etter at du har rettet det. Kommandoen er forbeholdt medlemmer som har tillatelsen «**Administrer server**».
+
+<Settings start="dmlockCommand" />
+
+## ℹ️ Kommandoen /dmlock-info {#info}
+
+Kommandoen `/dmlock-info` lar deg informere medlemmene om gjeldende status for **DM-låsen** på serveren. Den viser en tydelig melding som sier om begrensningen er **slått på** eller **slått av**, sammen med en pedagogisk forklaring av hva den skal brukes til.
+
+**Mål:**
+- Forklare hvorfor DM-er er begrenset (kamp mot spam, svindel, phishing).
+- Redusere forvirring og gjentatte spørsmål fra nye medlemmer.
+- Minne om vilkårene for å kunne fortsette å skrive i DM (venner, staben, boter, tidligere kontakter).
+
+**Eksempel på visning**
+<SeparatedBox>
+<Tabs>
+  <TabItem value="enable" label="Slått på" default>
+
+![Skjermbilde av kommandoen dmlock-info slått på](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-enable.webp)
+
+  </TabItem>
+  <TabItem value="disable" label="Slått av">
+
+![Skjermbilde av kommandoen dmlock-info slått av](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-disable.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+### ⚙️ Gode råd
+
+- Be aktive medlemmer bruke `/dmlock-info` for å svare på spørsmål fra nye medlemmer.
+- Vis den jevnlig, eller fest den i velkomstkanalene dine.
+- Kombiner den med reglene eller kunngjøringene dine for å minne om serverens antispam-regler.
+
+## Ofte stilte spørsmål {#faq}
+
+### Hvor slår jeg på DM-låsen?
+
+I `/settings`, fanen Beskyttelse, ved å klikke på «Endre» ved siden av «DM-lås» og deretter krysse av for «Steng private meldinger på serveren». Kommandoen `/dmlock` åpner også en egen skjerm.
+
+### Hvorfor kan jeg ikke slå på DM-låsen?
+
+Et krav mangler: Discords Fellesskap-modus må være slått på på serveren din, og RaidProtect må ha tillatelsen «Administrer server».
+
+### Hvor lenge forblir DM-ene stengt?
+
+Så lenge beskyttelsen er aktiv. Discord begrenser sikkerhetshandlingen sin til 24 timer, og vi fornyer den automatisk til du slår av DM-låsen.
+
+### Kan medlemmene fortsatt skrive til hverandre i DM?
+
+Ja, hvis de er venner eller allerede har snakket sammen. Boter og staben kan også alltid sende DM-er.
+
+### Slår DISCON på DM-låsen?
+
+Ja, fra nivå 3 av [DISCON](./discon.md). Når nivået går ned igjen, slår vi den bare av hvis det var DISCON som hadde slått den på.

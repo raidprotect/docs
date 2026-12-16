@@ -1,0 +1,67 @@
+---
+title: Joinlock
+description: "De Joinlock van RaidProtect blokkeert blijvend nieuwe leden op je Discord-server, voorbij de limiet van 24 uur van Discord."
+---
+
+import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
+
+{/* <JoinLockMockup /> : voorlopig verborgen */}
+
+De functie **Joinlock** van RaidProtect sluit de toegang voor nieuwe leden tot de server totdat je haar uitschakelt. Zo gaat ze verder dan de ingebouwde beperking van Discord, die deze blokkade met de beveiligingsactie “Uitnodigingen pauzeren” maar 24 uur toestaat.
+
+## 🚦 Gebruiksscenario's en aanbevelingen {#recommendations}
+
+- **Privéservers en gesloten servers:** de Joinlock wordt vooral aanbevolen voor servers die privé moeten blijven en geen nieuwe leden willen (bedrijfsservers, kleine teams, privégroepen).
+- **Teamservers:** voor servers die zijn bedoeld voor het moderatie- of beheerteam, waar alleen bevoegde leden toegang mogen hebben.
+- **Bedrijfsservers of zakelijke servers:** voor organisaties die Discord intern gebruiken en willen garanderen dat alleen huidige medewerkers toegang hebben tot de server.
+- **Communities met een beperkte omvang:** voor servers die hun gewenste maximale omvang hebben bereikt en blijvend geen nieuwe leden meer willen accepteren.
+
+## ❓ Werking van de Joinlock {#working}
+
+Zolang de Joinlock actief is, past RaidProtect op nieuwkomers de [actie tijdens de raid](./raid-mode.md#action) toe die je voor de Auto RaidMode hebt gekozen. In tegenstelling tot de ingebouwde functie van Discord, die elke 24 uur handmatig moet worden verlengd, blijft de blokkade zonder ingreep actief totdat je haar uitschakelt.
+
+| Actie tijdens de raid | Effect van de Joinlock |
+|---|---|
+| “**Uitnodigingen blokkeren**” (standaard) | De uitnodigingen van de server worden uitgeschakeld: niemand komt er nieuw bij. |
+| “**Nieuwkomers kicken**” ([Premium](/nl/premium)) | Elke nieuwkomer wordt gekickt en krijgt een privébericht dat het toetreden gesloten is. |
+| “**Naar de captcha sturen**” | Nieuwkomers **kunnen binnenkomen nadat ze de [captcha](./captcha.md) hebben opgelost**: de server is dus niet gesloten. |
+| “**Captcha bevroren tijdens de raid**” | Nieuwkomers wachten achter de captcha zolang de Joinlock actief is. |
+
+:::warning
+Kies voor een server die echt gesloten moet blijven “**Uitnodigingen blokkeren**”, “**Nieuwkomers kicken**” of “**Captcha bevroren tijdens de raid**”. Met “**Naar de captcha sturen**” beperkt de Joinlock zich ertoe de captcha aan nieuwkomers op te leggen.
+:::
+:::info
+Leden die al op de server zitten blijven actief en kunnen de server gewoon blijven gebruiken. Het [welkomstbericht](./onboarding.md#welcome-message) zwijgt zolang de Joinlock actief is.
+:::
+:::warning
+Met de actie “**Uitnodigingen blokkeren**” zijn de communityfuncties van Discord onmisbaar voor de Joinlock. [Volg onze gids om te controleren of Community op je server is ingeschakeld.](../guides/community.md) De andere acties werken ook zonder Community.
+:::
+
+## 🚩 De Joinlock instellen {#config}
+
+Gebruik het commando: ```/joinlock [status]```
+
+- Zonder optie toont het commando de status van de Joinlock met een knop “**Inschakelen**” of “**Uitschakelen**”.
+- Vervang `[status]` door **True** om haar direct in te schakelen of door **False** om haar direct uit te schakelen.
+
+![Schermafbeelding van het commando /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
+
+Het commando vereist de machtiging **Server beheren**, en bij elke statuswijziging wordt een bericht in het logkanaal geplaatst.
+
+:::info
+Het commando `joinlock` is [te gebruiken met een prefix](../guides/prefix.md). Zolang de Joinlock actief is, is het [commando `/raidmode`](./raid-mode.md#enable) niet beschikbaar: schakel eerst de Joinlock uit.
+:::
+
+## Veelgestelde vragen {#faq}
+
+### Wat is het verschil met de raidmodus?
+
+De [raidmodus](./raid-mode.md) is tijdelijk (maximaal 24 uur) en kan zichzelf inschakelen tijdens een golf. De Joinlock schakel je handmatig in en blijft actief totdat je haar uitschakelt.
+
+### Moet ik Community van Discord inschakelen?
+
+Alleen als de actie tijdens de raid van de Auto RaidMode “**Uitnodigingen blokkeren**” is. Met de andere acties werkt de Joinlock zonder Community.
+
+### Kunnen nieuwe leden nog binnenkomen?
+
+Niet met “**Uitnodigingen blokkeren**”, “**Nieuwkomers kicken**” of “**Captcha bevroren tijdens de raid**”. Met “**Naar de captcha sturen**” komen ze binnen nadat ze de captcha hebben opgelost.

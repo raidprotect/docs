@@ -1,0 +1,128 @@
+---
+title: 'Kaip apsaugoti Discord serverį nuo sukčiavimo vaizdų šlamšto: sankcija jau už pirmą vaizdą'
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-june-2026
+date: 2026-07-01
+image: ./assets/rp-scamlens-4-month-recap.webp
+description: "2026 m. birželio Discord apžvalga: ScamLens ištrynė 4 mln. sukčiavimo vaizdų ir nustatė 160 000 nulaužtų paskyrų. Naujovė: ScamLens baudžia paskyrą jau už pirmą aptiktą vaizdą, užuot pirma išvalęs visą bangą, kad nulaužtos paskyros prieiga būtų nutraukta ir ji nespėtų paskelbti daugiau."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+import Head from '@docusaurus/Head';
+
+2026 m. birželio apžvalga apie **375 000 Discord serverių**, kuriuos saugo RaidProtect (nuo 2026 m. birželio 1 d. iki liepos 1 d.): ScamLens **ištrynė 4 mln. sukčiavimo vaizdų** ir nustatė **160 000 nulaužtų Discord paskyrų**. Šios apgavystės **naudoja įžymybių, pavyzdžiui, MrBeast, Elon Musk ar Andrew Tate, įvaizdį**, nors jie, aišku, neturi nieko bendra su tomis žinutėmis. Mėnesio naujovė: ScamLens dabar **baudžia jau už pirmą aptiktą vaizdą**, užuot pirma išvalęs visą bangą, kad nulaužtos paskyros prieiga būtų nutraukta ir ji nespėtų paskelbti daugiau.
+
+![RaidProtect: grėsmių orų prognozė, 2026 m. birželis](./assets/rp-scamlens-4-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Priminimas: ScamLens, RaidProtect vaizdų anti-scam modulis {#what-is-scamlens}
+
+Serveriams, kurie su RaidProtect susipažįsta pirmą kartą: ScamLens yra modulis, tvarkantis **sukčiavimo vaizdus**. Vos paskelbus vaizdą, jis palygina jį su savo katalogu ir automatiškai ištrina apgaulingus: **kriptovaliutų sukčiavimą**, **netikras įžymybių dovanų akcijas** (MrBeast, Elon Musk, Andrew Tate, Kick, Stake…), **netikrus internetinių kazino pasiūlymus**. Jums nieko nereikia nustatyti ar prižiūrėti: ScamLens veikia **pagal numatytuosius nustatymus**, vos tik [pridedate RaidProtect](https://raidprotect.bot/invite).
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.4.0/assets/scam-1.png').default} alt="Andrew Tate Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-2.png').default} alt="Andrew Tate Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-3.png').default} alt="Andrew Tate Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-4.png').default} alt="Andrew Tate Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 ScamLens rezultatai nuo 2026 m. vasario 14 d. {#stats}
+
+Kaupiamieji duomenys nuo [ankstyvo ScamLens įjungimo](/lt/blog/scamlens-early-activation) <Timestamp value={1771023600} format="D" />:
+
+| **Rodiklis (kaupiamasis nuo vasario 14 d.)** | **2026 m. birželio 1 d.** | **2026 m. liepos 1 d.** | **Pokytis** |
+|---|---|---|---|
+| Išanalizuoti vaizdai (unikalūs) | 1 800 000 | **3 000 000** | **+67 %** |
+| Aptikti sukčiavimo vaizdai (unikalūs) | 141 000 | **275 000** | **+95 %** |
+| Ištrinti apgaulingi vaizdai | 2 300 000 | **4 000 000** | **+74 %** |
+| Nustatytos nulaužtos Discord paskyros | 80 000 | **160 000** | **+100 %** |
+
+**Nustatytų nulaužtų paskyrų skaičius per mėnesį vėl padvigubėjo** (80 000 → 160 000), o ištrintų vaizdų kiekis dabar siekia **4 mln.** Unikalių vaizdų katalogas auga sparčiai (+95 %): masiškai ir toliau atsiranda **naujų vizualinių grupių**. Vizualinė grupė yra tas pats sukčiavimo vaizdas **ir visi jo mikrovariantai** (apkarpymai, filtrai, retušavimas). Kai unikalių vaizdų taip daug, vadinasi, paleidžiama **naujų vaizdų**, o ne tik senųjų variacijų (žr. gegužės [„3 vaizdų“ kombinaciją](/lt/blog/threat-weather-may-2026#updates)).
+
+---
+
+## 🆕 Naujovė: sankcija jau už pirmą vaizdą {#updates}
+
+Iki šiol, kai nulaužta paskyra paleisdavo bangą, ScamLens **pirmiausia ištrindavo visas žinutes**, o tik paskui skirdavo sankciją. Per šį valymą paskyra dar kelias sekundes galėdavo tęsti, o tos bangos **kartais apimdavo rolių paminėjimus**, užtvindančius serverį pranešimais.
+
+Dabar, vos aptikus **pirmą sukčiavimo vaizdą**, RaidProtect **iškart jį ištrina ir skiria sankciją** (sankcija konfigūruojama), o tik tada išvalo likusį turinį. Nulaužta paskyra nutraukiama staigiai, nespėjusi paskelbti daugiau ar pinginti serverio.
+
+---
+
+## ❓ DUK {#faq}
+
+<Head>
+  <script type="application/ld+json">
+    {JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Kas yra ScamLens Discord?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'ScamLens yra RaidProtect, Discord apsaugos boto, vaizdų anti-scam modulis. Jis realiuoju laiku analizuoja kiekvieną paskelbtą vaizdą ir automatiškai ištrina tuos, kuriuos atpažįsta kaip apgaulingus (kriptovaliutų sukčiavimą, netikras įžymybių dovanų akcijas, netikrus internetinių kazino pasiūlymus), be jokių nustatymų.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Ar ScamLens pirmiausia ištrina vaizdus, ar baudžia paskyrą?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Nuo 2026 m. birželio ScamLens baudžia paskyrą jau už pirmą aptiktą sukčiavimo vaizdą (sankcija konfigūruojama), o tada išvalo likusią bangos dalį. Anksčiau jis pirma ištrindavo visas žinutes ir tik tada skirdavo sankciją, todėl nulaužta paskyra spėdavo paskelbti dar kelis vaizdus.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Kodėl mano Discord paskyra pati siunčia sukčiavimo žinutes?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Jūsų paskyra labai tikėtina, kad buvo nulaužta. Sukčiai pavagia jūsų autentifikavimo tokeną (netikra svetainė, užkrėsta programa, kenkėjiškas plėtinys) ir naudoja jį sukčiavimo vaizdams siųsti į visus serverius, kuriuose esate, jums apie tai nežinant.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Ką daryti, jei mano Discord serverio narys platina kriptovaliutų sukčiavimą?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Neblokuokite jo: beveik visada tai nulaužta paskyra, o ne kenkėjiškas naudotojas. Susisiekite su juo privačiai, kad apsaugotų savo paskyrą. ScamLens vaizdą jau ištrina iškart, nebaudžiant teisėto savininko.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Kaip atpažinti netikrą dovanų akciją ar netikrą kriptovaliutų pasiūlymą Discord?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Bet kokia kriptovaliutų „dovana“, internetinis kazino su įžymybės logotipu (MrBeast, Elon Musk, Andrew Tate, Kick, Stake) ar „garantuota“ investicija yra sukčiavimas. Šios asmenybės nestovi už tų žinučių: sukčiai tiesiog pasisavina jų įvaizdį ir žinomumą. Discord niekada neorganizuoja kriptovaliutų dalijimo, o jokia rimta prekių ženklą turinti įmonė nesiunčia šlamšto į daugelį serverių.',
+          },
+        },
+      ],
+    })}
+  </script>
+</Head>
+
+#### Kas yra ScamLens Discord? {#quest-ce-que-scamlens}
+ScamLens yra RaidProtect, **Discord apsaugos boto**, **vaizdų anti-scam modulis**. Jis realiuoju laiku analizuoja kiekvieną paskelbtą vaizdą ir **automatiškai ištrina** tuos, kuriuos atpažįsta kaip apgaulingus (kriptovaliutų sukčiavimą, netikras įžymybių dovanų akcijas, netikrus internetinių kazino pasiūlymus), **be jokių nustatymų**.
+
+#### Ar ScamLens pirmiausia ištrina vaizdus, ar baudžia paskyrą? {#suppression-ou-sanction}
+Nuo 2026 m. birželio ScamLens **baudžia paskyrą jau už pirmą aptiktą sukčiavimo vaizdą** (sankcija konfigūruojama), *o tada* išvalo likusią bangos dalį. Anksčiau jis pirma ištrindavo visas žinutes ir tik tada skirdavo sankciją, todėl nulaužta paskyra spėdavo paskelbti dar kelis vaizdus.
+
+#### Kodėl mano Discord paskyra pati siunčia sukčiavimo žinutes? {#compte-discord-envoie-messages-seul}
+Jūsų paskyra labai tikėtina, kad buvo **nulaužta**. Sukčiai pavagia jūsų **autentifikavimo tokeną** (netikra svetainė, užkrėsta programa, kenkėjiškas plėtinys) ir naudoja jį sukčiavimo vaizdams siųsti į **visus serverius, kuriuose esate**, jums apie tai nežinant.
+
+#### Ką daryti, jei mano Discord serverio narys platina kriptovaliutų sukčiavimą? {#membre-diffuse-scam-crypto}
+**Neblokuokite jo**: beveik visada tai **nulaužta paskyra**, o ne kenkėjiškas naudotojas. Susisiekite su juo privačiai, kad apsaugotų savo paskyrą. ScamLens vaizdą jau ištrina iškart, nebaudžiant teisėto savininko.
+
+#### Kaip atpažinti netikrą dovanų akciją ar netikrą kriptovaliutų pasiūlymą Discord? {#reconnaitre-fausse-promo-crypto}
+Bet kokia kriptovaliutų **„dovana“**, **internetinis kazino** su įžymybės logotipu (MrBeast, Elon Musk, Andrew Tate, Kick, Stake) ar **„garantuota“ investicija** yra sukčiavimas. **Šios asmenybės nestovi už tų žinučių**: sukčiai tiesiog pasisavina jų įvaizdį ir žinomumą. Discord niekada neorganizuoja kriptovaliutų dalijimo, o jokia rimta prekių ženklą turinti įmonė nesiunčia šlamšto į daugelį serverių.
+
+---
+
+:::tip 📚 Naudingi ištekliai
+- 🔗 [Pridėti RaidProtect į savo serverį](https://raidprotect.bot/invite)
+- 📘 [HoneyPot dokumentacija](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Pateikti pasiūlymą](https://suggestions.raidprotect.bot/)
+- 📣 [Prisijungti prie mūsų Discord serverio](https://raidprotect.bot/discord)
+:::

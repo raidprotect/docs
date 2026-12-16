@@ -1,0 +1,99 @@
+---
+title: Korištenje identifikatora
+description: "Saznajte kako dohvatiti Discord identifikator (korisnika, kanala, poruke) pomoću načina rada za razvojne programere, da ga koristite u RaidProtectovim naredbama."
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Discordovi identifikatori (ID-jevi) jedinstveni su brojevi koji precizno identificiraju svakog korisnika, kanal, poslužitelj ili poruku na Discordu. Oni su pouzdan i trajan način identifikacije elemenata na platformi.
+
+:::note Zašto su korisni za moderaciju
+Korištenje Discordovih identifikatora osobito je korisno za moderacijske radnje jer omogućuje:
+- **Sankcioniranje odsutnog korisnika**: Banirati nekoga tko je napustio poslužitelj
+- **Izbjegavanje pogrešaka**: Precizno identificirati pravu osobu čak i uz slične nadimke
+- **Čuvanje traga**: Identifikatori se nikad ne mijenjaju, za razliku od nadimaka
+- **Rješavanje sukoba**: Jasna identifikacija u slučaju posebnih znakova
+:::
+
+## Uključivanje načina rada za razvojne programere
+
+Za korištenje Discordovih identifikatora potrebno je uključiti način rada za razvojne programere.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="Na Discordu za računalo/webu" default>
+
+    1. **Otvorite korisničke postavke**
+    - Kliknite ikonu zupčanika ⚙️ dolje lijevo na sučelju
+
+    2. **Otvorite napredne postavke**
+    - U bočnoj traci otvorite karticu **Napredno**
+
+    3. **Uključite način rada za razvojne programere**
+    - Uključite opciju **"Način rada za razvojne programere"** klikom na prekidač
+    - Prekidač bi nakon uključivanja trebao postati plav
+
+  </TabItem>
+  <TabItem value="mobile" label="Na Discordu za mobitel">
+
+    1. **Otvorite korisničke postavke**
+    - Dodirnite svoj avatar dolje desno
+    - Dodirnite ikonu zupčanika ⚙️ gore desno na sučelju
+
+    2. **Otvorite napredne postavke**
+    - Pomaknite se i dodirnite **"Napredno"**
+
+    3. **Uključite način rada za razvojne programere**
+    - Uključite opciju **"Način rada za razvojne programere"**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Kopiranje identifikatora
+
+Kad je način rada za razvojne programere uključen, možete kopirati identifikator bilo kojeg elementa:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="ID korisnika" default>
+
+    - **Desni klik** na avatar ili korisničko ime
+    - Odaberite **"Kopiraj ID korisnika"**
+
+  </TabItem>
+  <TabItem value="channel" label="ID kanala">
+
+    - **Desni klik** na naziv kanala na popisu kanala
+    - Odaberite **"Kopiraj ID kanala"**
+
+  </TabItem>
+  <TabItem value="server" label="ID poslužitelja">
+
+    - **Desni klik** na naziv poslužitelja gore lijevo
+    - Odaberite **"Kopiraj ID poslužitelja"**
+
+  </TabItem>
+  <TabItem value="message" label="ID poruke">
+
+    - **Desni klik** na poruku
+    - Odaberite **"Kopiraj ID poruke"**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Korištenje s RaidProtectom
+
+Identifikatori se u RaidProtectovim naredbama mogu koristiti umjesto spominjanja:
+
+- [`/ban user:123456789012345678 reason:Kršenje pravila poslužitelja`](../features/moderation#ban)
+- [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::info
+Korisnika možete banirati pomoću njegova Discord identifikatora, čak i ako nije na mreži ili nije prisutan na Vašem poslužitelju.
+:::

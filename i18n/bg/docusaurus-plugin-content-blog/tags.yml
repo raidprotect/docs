@@ -1,0 +1,10 @@
+release:
+  label: Актуализации
+language:
+  label: Език
+threats:
+  label: Прогноза за заплахите
+faq:
+  label: FAQ
+community:
+  label: Общност

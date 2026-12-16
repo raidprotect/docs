@@ -1,0 +1,67 @@
+---
+title: Join lock
+description: "RaidProtectov Join lock trajno blokira nove dolaske na Vaš Discord poslužitelj, preko Discordove granice od 24 sata."
+---
+
+import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
+
+{/* <JoinLockMockup /> : za sada skriveno */}
+
+RaidProtectova značajka **Join lock** zatvara pristup novim dolascima na poslužitelj dok je ne isključite, čime nadilazi Discordovo izvorno ograničenje koje to blokiranje dopušta samo na 24 sata putem sigurnosne radnje „Pauziraj pozivnice”.
+
+## 🚦 Slučajevi upotrebe i preporuke {#recommendations}
+
+- **Privatni i zatvoreni poslužitelji:** Join lock se osobito preporučuje poslužiteljima koji moraju ostati privatni i ne žele nikakve nove dolaske (poslužitelji tvrtki, uski timovi, privatne grupe).
+- **Poslužitelji osoblja:** Za poslužitelje namijenjene moderatorskom ili administratorskom timu, na kojima pristup smiju imati samo ovlašteni članovi.
+- **Poslužitelji tvrtki ili profesionalni poslužitelji:** Za organizacije koje Discord koriste interno i žele osigurati da poslužitelju mogu pristupiti samo sadašnji zaposlenici.
+- **Zajednice ograničene veličine:** Za poslužitelje koji su dosegnuli željenu najveću veličinu i trajno ne žele prihvaćati nove članove.
+
+## ❓ Kako funkcionira Join lock {#working}
+
+Dok je Join lock uključen, RaidProtect na pridošlice primjenjuje [radnju tijekom raida](./raid-mode.md#action) koju ste odabrali za Auto RaidMode. Za razliku od Discordove izvorne značajke, koja zahtijeva ručno obnavljanje svaka 24 sata, blokada traje bez Vašeg zahvata dok je ne isključite.
+
+| Radnja tijekom raida | Učinak Join locka |
+|---|---|
+| „**Blokiraj pozivnice**” (zadano) | Pozivnice poslužitelja su onemogućene: nitko novi ne ulazi. |
+| „**Izbaci pridošlice**” ([Premium](/hr/premium)) | Svaka pridošlica se izbacuje i prima privatnu poruku u kojoj piše da su dolasci zatvoreni. |
+| „**Pošalji na captchu**” | Pridošlice **mogu ući nakon što riješe [captchu](./captcha.md)**: poslužitelj dakle nije zatvoren. |
+| „**Captcha zamrznuta tijekom raida**” | Pridošlice čekaju iza captche dok je Join lock uključen. |
+
+:::warning
+Za poslužitelj koji mora ostati doista zatvoren odaberite „**Blokiraj pozivnice**”, „**Izbaci pridošlice**” ili „**Captcha zamrznuta tijekom raida**”. Uz „**Pošalji na captchu**” Join lock se ograničava na to da pridošlicama nameće captchu.
+:::
+:::info
+Članovi koji su već na poslužitelju ostaju aktivni i poslužitelj mogu nastaviti koristiti kao i obično. [Poruka dobrodošlice](./onboarding.md#welcome-message) šuti dok je Join lock uključen.
+:::
+:::warning
+Uz radnju „**Blokiraj pozivnice**” Discordove funkcije zajednice nužne su za Join lock. [Slijedite naš vodič kako biste provjerili je li zajednica uključena na Vašem poslužitelju.](../guides/community.md) Ostale radnje rade i bez zajednice.
+:::
+
+## 🚩 Postavljanje Join locka {#config}
+
+Koristite naredbu: ```/joinlock [status]```
+
+- Bez opcije naredba prikazuje stanje Join locka s gumbom „**Uključi**” ili „**Isključi**”.
+- Zamijenite `[status]` s **True** da ga izravno uključite ili s **False** da ga izravno isključite.
+
+![Snimka zaslona naredbe /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
+
+Naredba zahtijeva dopuštenje **Upravljanje poslužiteljem**, a pri svakoj promjeni stanja u kanal zapisnika objavljuje se poruka.
+
+:::info
+Naredba `joinlock` [može se koristiti putem prefiksa](../guides/prefix.md). Dok je Join lock uključen, [naredba `/raidmode`](./raid-mode.md#enable) nije dostupna: najprije isključite Join lock.
+:::
+
+## Često postavljana pitanja {#faq}
+
+### Po čemu se razlikuje od RaidModea?
+
+[RaidMode](./raid-mode.md) je privremen (najviše 24 sata) i može se uključiti sam tijekom vala dolazaka. Join lock uključuje se ručno i ostaje na snazi dok ga ne isključite.
+
+### Treba li uključiti Discordovu zajednicu?
+
+Samo ako je radnja tijekom raida za Auto RaidMode „**Blokiraj pozivnice**”. Uz ostale radnje Join lock radi bez zajednice.
+
+### Mogu li novi članovi i dalje ući?
+
+Ne uz „**Blokiraj pozivnice**”, „**Izbaci pridošlice**” ili „**Captcha zamrznuta tijekom raida**”. Uz „**Pošalji na captchu**” ulaze nakon što riješe captchu.

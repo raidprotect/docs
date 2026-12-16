@@ -1,0 +1,128 @@
+---
+title: 'Discord 서버를 사기 이미지 스팸으로부터 지키기: 첫 이미지부터 바로 제재'
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-june-2026
+date: 2026-07-01
+image: ./assets/rp-scamlens-4-month-recap.webp
+description: 2026년 6월 Discord 결산입니다. ScamLens가 사기 이미지 400만 장을 삭제하고 해킹된 계정 16만 개를 찾아냈어요. 새로운 점은, 물결 전체를 정리한 뒤에 제재하던 방식에서 벗어나 처음 탐지한 이미지에서 바로 계정을 제재한다는 거예요. 해킹된 계정이 다른 이미지를 올릴 틈을 주지 않고 접근을 끊어요.
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+import Head from '@docusaurus/Head';
+
+RaidProtect가 보호하는 **37만 5천 개의 Discord 서버**를 대상으로 한 2026년 6월 결산입니다(2026년 6월 1일부터 7월 1일까지). ScamLens가 **사기 이미지 400만 장을 삭제**하고 **해킹된 Discord 계정 16만 개**를 찾아냈어요. 이런 사기는 MrBeast, Elon Musk, Andrew Tate 같은 **유명인의 이미지를 도용**하지만, 당연히 본인들은 이 메시지들과 아무 관련이 없어요. 이달의 새 기능이에요. 이제 ScamLens는 물결 전체를 정리한 뒤에 제재하는 대신 **처음 탐지한 이미지에서 바로 제재**해요. 해킹된 계정이 다른 이미지를 올릴 틈을 주지 않고 접근을 끊어요.
+
+![RaidProtect: 위협 날씨 2026년 6월](./assets/rp-scamlens-4-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ 다시 보기: RaidProtect의 이미지 사기 방지 ScamLens {#what-is-scamlens}
+
+RaidProtect를 처음 접하는 서버를 위해 설명할게요. ScamLens는 **사기 이미지**를 처리하는 모듈이에요. 이미지가 올라오는 즉시 목록과 대조해서 사기인 이미지를 자동으로 삭제해요. 대상은 **암호화폐 사기**, **유명인을 사칭한 가짜 경품 이벤트**(MrBeast, Elon Musk, Andrew Tate, Kick, Stake 등), **온라인 카지노 가짜 홍보**예요. 따로 설정하거나 관리할 것은 없어요. [RaidProtect를 추가](https://raidprotect.bot/invite)하는 순간부터 ScamLens는 **기본으로** 작동해요.
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.4.0/assets/scam-1.png').default} alt="Andrew Tate Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-2.png').default} alt="Andrew Tate Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-3.png').default} alt="Andrew Tate Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-4.png').default} alt="Andrew Tate Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 2026년 2월 14일 이후 ScamLens 결산 {#stats}
+
+<Timestamp value={1771023600} format="D" />에 [ScamLens를 앞당겨 활성화](/ko/blog/scamlens-early-activation)한 이후의 누적 데이터예요.
+
+| **지표 (2월 14일부터 누적)** | **2026년 6월 1일** | **2026년 7월 1일** | **증감** |
+|---|---|---|---|
+| 분석한 이미지 (중복 제외) | 1,800,000 | **3,000,000** | **+67%** |
+| 탐지한 사기 이미지 (중복 제외) | 141,000 | **275,000** | **+95%** |
+| 삭제한 사기 이미지 | 2,300,000 | **4,000,000** | **+74%** |
+| 찾아낸 해킹된 Discord 계정 | 80,000 | **160,000** | **+100%** |
+
+**찾아낸 해킹 계정 수가 다시 두 배**가 됐어요(80,000 → 160,000). 삭제한 이미지는 이제 **400만 장**에 이르렀어요. 중복을 제외한 이미지 목록도 크게 늘고 있어요(+95%). **새로운 시각적 묶음**이 계속 대량으로 나타나고 있어요. 시각적 묶음이란 하나의 사기 이미지 **와 그 모든 미세한 변형**(자르기, 필터, 수정)을 말해요. 중복 제외 수가 이만큼 늘었다는 건 예전 이미지를 변형한 것뿐 아니라 **새로운 이미지**가 투입되고 있다는 뜻이에요(5월의 [“3장” 조합](/ko/blog/threat-weather-may-2026#updates) 참고).
+
+---
+
+## 🆕 새 기능: 첫 이미지부터 바로 제재 {#updates}
+
+지금까지는 해킹된 계정이 물결을 쏟아내면 ScamLens가 **먼저 모든 메시지를 삭제**한 다음 제재했어요. 이렇게 정리하는 동안 계정이 몇 초 더 이어갈 수 있었고, 이런 물결에는 **역할 멘션이 섞여 있어** 서버가 알림으로 뒤덮이기도 했어요.
+
+이제 **첫 사기 이미지**를 탐지하는 즉시 RaidProtect가 **삭제하고 바로 제재**한 뒤(제재는 설정할 수 있어요) 나머지를 정리해요. 해킹된 계정은 곧바로 차단되어, 다른 이미지를 올리거나 서버에 핑을 보낼 틈이 없어요.
+
+---
+
+## ❓ FAQ {#faq}
+
+<Head>
+  <script type="application/ld+json">
+    {JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Discord에서 ScamLens란 무엇인가요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'ScamLens는 Discord 보호 봇 RaidProtect의 이미지 사기 방지 모듈이에요. 올라오는 모든 이미지를 실시간으로 분석해서 사기로 판단한 이미지(암호화폐 사기, 유명인을 사칭한 가짜 경품 이벤트, 온라인 카지노 가짜 홍보)를 별도 설정 없이 자동으로 삭제해요.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'ScamLens는 이미지를 먼저 삭제하나요, 계정을 먼저 제재하나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '2026년 6월부터 ScamLens는 사기 이미지를 처음 탐지하는 즉시 계정을 제재하고(제재는 설정할 수 있어요), 이어서 나머지 물결을 정리해요. 예전에는 모든 메시지를 먼저 삭제한 뒤에 제재해서, 해킹된 계정이 이미지를 몇 장 더 올릴 수 있었어요.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '내 Discord 계정이 저절로 사기 메시지를 보내는 이유는 무엇인가요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '계정이 해킹당했을 가능성이 매우 높아요. 사기범은 인증 토큰을 훔쳐서(가짜 사이트, 악성코드가 든 소프트웨어, 악성 확장 프로그램) 그것으로 내가 모르는 사이에 내가 있는 모든 서버에 사기 이미지를 뿌려요.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Discord 서버의 멤버가 암호화폐 사기를 퍼뜨리면 어떻게 하나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '차단하지 마세요. 거의 항상 악의적인 사용자가 아니라 해킹된 계정이에요. 개인적으로 연락해서 계정을 보호하도록 안내하세요. ScamLens가 이미 그 자리에서 이미지를 삭제하므로 실제 주인이 불이익을 받지 않아요.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Discord에서 가짜 경품 이벤트나 가짜 암호화폐 홍보를 어떻게 알아보나요?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '암호화폐 “선물”, 유명인(MrBeast, Elon Musk, Andrew Tate, Kick, Stake)의 로고가 붙은 온라인 카지노, “수익 보장” 투자는 모두 사기예요. 이 유명인들이 메시지 뒤에 있는 것이 아니에요. 사기범이 그들의 이미지와 인지도를 도용할 뿐이에요. Discord는 암호화폐를 나눠 주는 일이 절대 없고, 믿을 만한 브랜드는 여러 서버에 스팸을 보내지 않아요.',
+          },
+        },
+      ],
+    })}
+  </script>
+</Head>
+
+#### Discord에서 ScamLens란 무엇인가요? {#quest-ce-que-scamlens}
+ScamLens는 **Discord 보호 봇** RaidProtect의 **이미지 사기 방지 모듈**이에요. 올라오는 모든 이미지를 실시간으로 분석해서 사기로 판단한 이미지(암호화폐 사기, 유명인을 사칭한 가짜 경품 이벤트, 온라인 카지노 가짜 홍보)를 **별도 설정 없이** **자동으로 삭제**해요.
+
+#### ScamLens는 이미지를 먼저 삭제하나요, 계정을 먼저 제재하나요? {#suppression-ou-sanction}
+2026년 6월부터 ScamLens는 사기 이미지를 **처음 탐지하는 즉시 계정을 제재**하고(제재는 설정할 수 있어요), *이어서* 나머지 물결을 정리해요. 예전에는 모든 메시지를 먼저 삭제한 뒤에 제재해서, 해킹된 계정이 이미지를 몇 장 더 올릴 수 있었어요.
+
+#### 내 Discord 계정이 저절로 사기 메시지를 보내는 이유는 무엇인가요? {#compte-discord-envoie-messages-seul}
+계정이 **해킹**당했을 가능성이 매우 높아요. 사기범은 **인증 토큰**을 훔쳐서(가짜 사이트, 악성코드가 든 소프트웨어, 악성 확장 프로그램) 그것으로 내가 모르는 사이에 **내가 있는 모든 서버**에 사기 이미지를 뿌려요.
+
+#### Discord 서버의 멤버가 암호화폐 사기를 퍼뜨리면 어떻게 하나요? {#membre-diffuse-scam-crypto}
+**차단하지 마세요.** 거의 항상 악의적인 사용자가 아니라 **해킹된 계정**이에요. 개인적으로 연락해서 계정을 보호하도록 안내하세요. ScamLens가 이미 그 자리에서 이미지를 삭제하므로 실제 주인이 불이익을 받지 않아요.
+
+#### Discord에서 가짜 경품 이벤트나 가짜 암호화폐 홍보를 어떻게 알아보나요? {#reconnaitre-fausse-promo-crypto}
+암호화폐 **“선물”**, 유명인(MrBeast, Elon Musk, Andrew Tate, Kick, Stake)의 로고가 붙은 **온라인 카지노**, **“수익 보장” 투자**는 모두 사기예요. **이 유명인들이 메시지 뒤에 있는 것이 아니에요.** 사기범이 그들의 이미지와 인지도를 도용할 뿐이에요. Discord는 암호화폐를 나눠 주는 일이 절대 없고, 믿을 만한 브랜드는 여러 서버에 스팸을 보내지 않아요.
+
+---
+
+:::tip 📚 유용한 자료
+- 🔗 [RaidProtect를 서버에 추가하기](https://raidprotect.bot/invite)
+- 📘 [HoneyPot 문서](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [제안 보내기](https://suggestions.raidprotect.bot/)
+- 📣 [Discord 서버에 참여하기](https://raidprotect.bot/discord)
+:::

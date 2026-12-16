@@ -1,0 +1,102 @@
+---
+title: 40 000 kaapattua Discord-tiliä estetty + uusi HoneyPot
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-april-2026
+date: 2026-05-01
+image: ./assets/rp-scamlens-2-month-recap.webp
+description: Huhtikuun 2026 katsaus Discordista, ScamLens poisti 1,4 miljoonaa huijauskuvaa ja tunnisti 40 000 kaapattua tiliä. Julkaisemme myös HoneyPotin, anti-spam-loukkukanavan, joka täydentää ScamLensiä pyydystämällä vielä luetteloimattomat huijaukset ja muunlaisen spämmin (linkit, maininnat, tekstiraidit).
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Huhtikuun 2026 katsaus RaidProtectin suojaamiin **355 000 Discord-palvelimeen** (21.3.–1.5.2026): ScamLens **poisti 1,4 miljoonaa huijauskuvaa** ja tunnisti **40 000 kaapattua Discord-tiliä**. Julkaisemme myös **HoneyPotin**, uuden **anti-spam-loukkukanavan**, joka täydentää ScamLensiä pyydystämällä **vielä luetteloimattomat huijaukset** ja muun automatisoidun spämmin (linkit, maininnat, tekstiraidit).
+
+![RaidProtect: Uhkasää huhtikuu 2026](./assets/rp-scamlens-2-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Muistutus: ScamLens, RaidProtectin kuvahuijausten torjunta {#what-is-scamlens}
+
+ScamLens on RaidProtectin, **Discordin suojausbotin**, **kuvahuijausten torjuntamoduuli**. Se analysoi jokaisen kuvan reaaliajassa ja poistaa automaattisesti ne, jotka tunnistaa vilpillisiksi: **kryptohuijaukset**, **julkkisten feikkiarvonnat** (MrBeast, Elon Musk, Kick, Stake…) ja **verkkokasinoiden valemainokset**. Sinun ei tarvitse kirjoittaa sääntöjä tai ylläpitää mustaa listaa: kun [lisäät RaidProtectin](https://raidprotect.bot/invite), ScamLens on oletuksena käytössä.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 ScamLensin tulokset 14.2.2026 alkaen {#stats}
+
+Kumulatiiviset tiedot [ScamLensin ennakkokäyttöönotosta](/fi/blog/scamlens-early-activation) alkaen (<Timestamp value={1771023600} format="D" />) RaidProtectin suojaamilla **355 000 Discord-palvelimella**:
+
+| **Mittari (kumulatiivinen 14.2. alkaen)** | **21.3.2026** | **1.5.2026** | **Muutos** |
+|---|---|---|---|
+| Analysoidut kuvat (uniikit) | 162 000 | **890 000** | **+450 %** |
+| Havaitut huijauskuvat (uniikit) | 62 000 | **82 000** | +32 % |
+| Poistetut vilpilliset kuvat | 260 000 | **1 400 000** | **+440 %** |
+| Tunnistetut kaapatut Discord-tilit | 15 000 | **40 000** | **+167 %** |
+
+Poistettujen kuvien määrä **yli viisinkertaistui**: [laajennettu kattavuus](/fi/blog/scamlens-1-month-recap#coverage) tavoittaa nyt kuvia, jotka jäivät analysoimatta Discordin CDN:ään liittyvistä teknisistä syistä. Uniikkien kuvien luettelo kasvaa vain 32 %, koska hyökkääjät muuntelevat jatkuvasti muutamaa **visuaalista klusteria** (rajauksia, suodattimia, muokkauksia).
+
+Jaksolla ilmaantui **”2 kuvan” muunnelma** (4 kuvan sijaan). ScamLens kattaa myös sen, ja jo useita **noin 2 000 poiston minuuttihuippuja** on pysäytetty. Jokainen kuva käsitellään **noin 400 ms:ssa**, ennen kuin useimmat jäsenet ehtivät nähdä sen.
+
+---
+
+## 🆕 Uutuudet {#updates}
+
+### ⏱️ Automaattinen 24 h aikakatkaisu {#scamlens-timeout}
+
+Jokaiselle ScamLensin merkitsemälle tilille asetetaan nyt **automaattinen 24 h aikakatkaisu**. Se antaa oikealle omistajalle (lähes aina kaappauksen uhri) aikaa ottaa tili takaisin ja katkaista hyökkääjien pääsy.
+
+### 🍯 RaidProtectin HoneyPot {#honeypot}
+
+**[Discord-HoneyPot](https://docs.raidprotect.bot/features/honeypot)** (eli ”loukkukanava”) on kanava, jolle yhdenkään oikean jäsenen ei pidä kirjoittaa. **Kaapatut tilit** ja **spämmibotit** sen sijaan syytävät sisältönsä (kuvia, linkkejä, mainintoja, pingejä) **kaikille kanaville** valikoimatta, siis myös loukkuun. Jokainen sinne tuleva viesti laukaisee **automaattisen rangaistuksen** sisällöstä riippumatta.
+
+**RaidProtectissa on nyt oma HoneyPot.** Kun avaat [`/settings` → **HoneyPot**](https://docs.raidprotect.bot/features/honeypot), botti luo kanavan, sijoittaa sen palvelimen ylimmäksi ja julkaisee siellä käännetyn varoitusviestin.
+
+#### Miksi RaidProtectin HoneyPot eikä jokin muu? {#honeypot-vs-others}
+
+HoneyPotimme on **kytketty suoraan ScamLensiin**:
+
+- **ScamLens menee ensin.** Jos loukkuun lähetetty kuva on jo tunnettu, se poistetaan eikä HoneyPot **laukea**: se antaa ScamLensin hoitaa asian.
+- **HoneyPot rikastaa ScamLensiä.** Jokainen loukkukanavalta pyydystetty uusi kuva päätyy luetteloomme, joka estää aallon sen jälkeen **kaikilla 355 000 suojatulla palvelimella**.
+
+#### Mitä kumpikin kattaa {#scamlens-honeypot}
+
+- **ScamLens** = tunnetut huijauskuvat, jotka poistetaan, ja 24 h aikakatkaisu.
+- **HoneyPot** = kaikki muu: **linkkispämmi, tekstiraidit, massamaininnat, botit** ja **uudet kuvat**, joita ei ole vielä tunnistettu.
+
+ScamLens on oletuksena käytössä. **HoneyPotin käyttöönotto ei riko mitään**, se vain sulkee sokeat pisteet.
+
+---
+
+## ❓ UKK {#faq}
+
+#### Miksi Discord-tilini lähettää viestejä itsestään? {#compte-discord-envoie-messages-seul}
+Tilisi on todennäköisesti **kaapattu**. Huijarit varastavat **todennustunnisteen** (väärä sivusto, haittaohjelma, haitallinen laajennus) ja käyttävät sitä huijauskuvien spämmäämiseen kaikille palvelimille, joilla olet mukana. Vaihda Discord-salasanasi, ota käyttöön **kaksivaiheinen tunnistautuminen** ja peru aktiiviset istunnot.
+
+#### Mitä teen, jos jäsenemme levittää kryptohuijausta? {#membre-diffuse-scam-crypto}
+Älä anna hänelle porttikieltoa: lähes aina kyse on **kaapatusta tilistä**, ei pahantahtoisesta käyttäjästä. Ota häneen yhteyttä yksityisesti, jotta hän suojaa tilinsä. ScamLens poistaa kuvan jo lennossa rankaisematta oikeaa omistajaa.
+
+#### Mistä tunnistan väärän kryptomainoksen Discordissa? {#reconnaitre-fausse-promo-crypto}
+Jokainen krypto-**”lahja”**, julkkiksen logolla varustettu **verkkokasino** tai **ihmeellinen sijoitus** on huijaus. Discord ei koskaan jaa kryptovaluuttoja, eikä yksikään vakavasti otettava brändi spämmää usealle palvelimelle.
+
+#### Mikä HoneyPot on Discordissa? {#qu-est-ce-qu-un-honeypot}
+**HoneyPot** (eli loukkukanava) on kaikille näkyvä kanava, jolle **yhdenkään oikean jäsenen ei pidä kirjoittaa**. Jokainen sinne päätyvä viesti on varmasti automatisoitua spämmiä: RaidProtect rankaisee tiliä automaattisesti (porttikielto, softban, poisto palvelimelta, aikakatkaisu, jail tai mykistys, valintasi mukaan).
+
+#### Miten otan HoneyPotin käyttöön Discord-palvelimellani? {#activer-honeypot}
+[Lisää RaidProtect](https://raidprotect.bot/invite), kirjoita `/settings` → **HoneyPot** ja valitse ”**Luo kanava**”. Botti luo loukkukanavan, sijoittaa sen palvelimen ylimmäksi ja julkaisee käännetyn varoitusviestin. Lisätietoja [dokumentaatiossa](https://docs.raidprotect.bot/features/honeypot).
+
+#### Suojaako RaidProtect automaattisesti spämmiltä? {#raidprotect-spam-auto}
+Kyllä. [Lisää RaidProtect](https://raidprotect.bot/invite) suositelluilla oikeuksilla: **ScamLens on oletuksena käytössä** ja poistaa vilpilliset kuvat noin 400 ms:ssa. **HoneyPot** otetaan käyttöön yhdellä napsautuksella `/settings`-komennolla sulkemaan sokeat pisteet (linkkispämmi, tekstiraidit, uudet kuvamuodot).
+
+---
+
+:::tip 📚 Hyödyllisiä linkkejä
+- 🔗 [Lisää RaidProtect palvelimellesi](https://raidprotect.bot/invite)
+- 📘 [HoneyPotin dokumentaatio](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Jätä ehdotus](https://suggestions.raidprotect.bot/)
+- 📣 [Liity Discord-palvelimellemme](https://raidprotect.bot/discord)
+:::

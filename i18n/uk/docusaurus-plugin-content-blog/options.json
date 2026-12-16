@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Блог",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Блог бота безпеки Discord RaidProtect: оновлення, нові функції, новини спільноти та додані переклади.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Блог",
+    "description": "The label for the left sidebar"
+  }
+}

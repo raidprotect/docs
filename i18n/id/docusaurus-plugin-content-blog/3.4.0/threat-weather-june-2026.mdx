@@ -1,0 +1,128 @@
+---
+title: 'Lindungi server Discord dari spam gambar penipuan: sanksi sejak gambar pertama'
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-june-2026
+date: 2026-07-01
+image: ./assets/rp-scamlens-4-month-recap.webp
+description: Rekap Juni 2026 di Discord, 4 juta gambar penipuan dihapus oleh ScamLens dan 160.000 akun yang diretas teridentifikasi. Hal baru, ScamLens menyanksi akun sejak gambar pertama yang terdeteksi, bukan membersihkan seluruh gelombang dulu baru menyanksi, untuk memutus akses akun yang diretas tanpa memberinya waktu memposting gambar lain.
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+import Head from '@docusaurus/Head';
+
+Rekap Juni 2026 dari **375.000 server Discord** yang dilindungi RaidProtect (1 Juni sampai 1 Juli 2026): **4 juta gambar penipuan dihapus** oleh ScamLens dan **160.000 akun Discord yang diretas** teridentifikasi. Penipuan ini **mencatut citra selebritas** seperti MrBeast, Elon Musk, atau Andrew Tate, yang tentu saja tidak punya hubungan apa pun dengan pesan-pesan tersebut. Hal baru bulan ini: ScamLens kini **menyanksi sejak gambar pertama yang terdeteksi**, bukan membersihkan seluruh gelombang dulu baru menyanksi, untuk memutus akses akun yang diretas tanpa memberinya waktu memposting gambar lain.
+
+![RaidProtect: Cuaca Ancaman Juni 2026](./assets/rp-scamlens-4-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Pengingat: ScamLens, anti-scam gambar dari RaidProtect {#what-is-scamlens}
+
+Untuk server yang baru mengenal RaidProtect: ScamLens adalah modul yang menangani **gambar penipuan**. Begitu sebuah gambar diposting, modul ini mencocokkannya dengan katalognya dan otomatis menghapus gambar yang terbukti penipuan: **penipuan kripto**, **giveaway palsu atas nama selebritas** (MrBeast, Elon Musk, Andrew Tate, Kick, Stake…), **promosi palsu kasino online**. Tidak ada yang perlu kamu atur atau pelihara: ScamLens berjalan **secara default** begitu kamu [menambahkan RaidProtect](https://raidprotect.bot/invite).
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.4.0/assets/scam-1.png').default} alt="Andrew Tate Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-2.png').default} alt="Andrew Tate Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-3.png').default} alt="Andrew Tate Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.4.0/assets/scam-4.png').default} alt="Andrew Tate Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Rekap ScamLens sejak 14 Februari 2026 {#stats}
+
+Data kumulatif sejak [aktivasi awal ScamLens](/id/blog/scamlens-early-activation) pada <Timestamp value={1771023600} format="D" />:
+
+| **Indikator (kumulatif sejak 14 Februari)** | **1 Juni 2026** | **1 Juli 2026** | **Perubahan** |
+|---|---|---|---|
+| Gambar yang dianalisis (unik) | 1.800.000 | **3.000.000** | **+67%** |
+| Gambar penipuan yang terdeteksi (unik) | 141.000 | **275.000** | **+95%** |
+| Gambar penipuan yang dihapus | 2.300.000 | **4.000.000** | **+74%** |
+| Akun Discord yang diretas dan teridentifikasi | 80.000 | **160.000** | **+100%** |
+
+**Akun yang diretas dan teridentifikasi kembali berlipat dua** dalam sebulan (80.000 → 160.000) dan jumlah gambar yang dihapus kini mencapai **4 juta**. Katalog gambar unik melonjak (+95%): **klaster visual baru** terus bermunculan dalam jumlah besar. Klaster visual adalah satu gambar penipuan yang sama **beserta semua variasi kecilnya** (dipotong, diberi filter, diedit); jika gambar unik naik sebanyak ini, berarti yang diluncurkan memang **visual baru**, bukan sekadar turunan dari yang lama (lihat [kombo "3 gambar"](/id/blog/threat-weather-may-2026#updates) bulan Mei).
+
+---
+
+## 🆕 Hal baru: sanksi sejak gambar pertama {#updates}
+
+Sebelumnya, saat akun yang diretas menyebarkan gelombang gambar, ScamLens **menghapus semua pesan terlebih dahulu**, baru menyanksi. Selama pembersihan itu, akun masih bisa terus memposting beberapa detik, dan gelombang tersebut **kadang menyertakan sebutan peran** yang membanjiri server dengan notifikasi.
+
+Sekarang, begitu **gambar penipuan pertama** terdeteksi, RaidProtect **langsung menghapus dan menyanksi** (sanksi dapat diatur), lalu membersihkan sisanya. Akun yang diretas langsung terputus, tanpa sempat memposting gambar lain atau mem-ping server.
+
+---
+
+## ❓ FAQ {#faq}
+
+<Head>
+  <script type="application/ld+json">
+    {JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Apa itu ScamLens di Discord?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'ScamLens adalah modul anti-scam gambar dari RaidProtect, bot perlindungan untuk Discord. Modul ini menganalisis setiap gambar yang diposting secara real time dan otomatis menghapus gambar yang dikenali sebagai penipuan (penipuan kripto, giveaway palsu atas nama selebritas, promosi palsu kasino online), tanpa konfigurasi apa pun.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Apakah ScamLens menghapus gambar dulu atau menyanksi akun dulu?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Sejak Juni 2026, ScamLens menyanksi akun sejak gambar penipuan pertama yang terdeteksi (sanksi dapat diatur), lalu membersihkan sisa gelombang. Sebelumnya, modul ini menghapus semua pesan dulu baru menyanksi, sehingga akun yang diretas masih bisa memposting beberapa gambar lagi.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Kenapa akun Discord-ku mengirim pesan penipuan sendiri?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Akunmu hampir pasti diretas. Penipu mencuri token autentikasimu (situs palsu, perangkat lunak berbahaya, ekstensi jahat) lalu memakainya untuk menyebar spam gambar penipuan ke semua server tempat kamu bergabung, tanpa kamu sadari.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Apa yang harus dilakukan jika anggota server Discord-ku menyebarkan penipuan kripto?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Jangan di-ban: hampir selalu itu adalah akun yang diretas, bukan pengguna jahat. Hubungi dia secara pribadi agar ia mengamankan akunnya. ScamLens sudah menghapus gambarnya secara langsung, tanpa menghukum pemilik sah akun.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Bagaimana cara mengenali giveaway palsu atau promosi kripto palsu di Discord?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Setiap "hadiah" kripto, kasino online dengan logo selebritas (MrBeast, Elon Musk, Andrew Tate, Kick, Stake), atau investasi yang "dijamin" adalah penipuan. Para tokoh ini tidak berada di balik pesan-pesan tersebut: para penipu hanya mencatut citra dan ketenaran mereka. Discord tidak pernah membagikan mata uang kripto, dan tidak ada merek tepercaya yang menyebar spam ke banyak server.',
+          },
+        },
+      ],
+    })}
+  </script>
+</Head>
+
+#### Apa itu ScamLens di Discord? {#quest-ce-que-scamlens}
+ScamLens adalah **modul anti-scam gambar** dari RaidProtect, **bot perlindungan untuk Discord**. Modul ini menganalisis setiap gambar yang diposting secara real time dan **otomatis menghapus** gambar yang dikenali sebagai penipuan (penipuan kripto, giveaway palsu atas nama selebritas, promosi palsu kasino online), **tanpa konfigurasi apa pun**.
+
+#### Apakah ScamLens menghapus gambar dulu atau menyanksi akun dulu? {#suppression-ou-sanction}
+Sejak Juni 2026, ScamLens **menyanksi akun sejak gambar pertama** yang terdeteksi (sanksi dapat diatur), *lalu* membersihkan sisa gelombang. Sebelumnya, modul ini menghapus semua pesan dulu baru menyanksi, sehingga akun yang diretas masih bisa memposting beberapa gambar lagi.
+
+#### Kenapa akun Discord-ku mengirim pesan penipuan sendiri? {#compte-discord-envoie-messages-seul}
+Akunmu hampir pasti **diretas**. Penipu mencuri **token autentikasi** milikmu (situs palsu, perangkat lunak berbahaya, ekstensi jahat) lalu memakainya untuk menyebar spam gambar penipuan ke **semua server tempat kamu bergabung**, tanpa kamu sadari.
+
+#### Apa yang harus dilakukan jika anggota server Discord-ku menyebarkan penipuan kripto? {#membre-diffuse-scam-crypto}
+**Jangan di-ban**: hampir selalu itu adalah **akun yang diretas**, bukan pengguna jahat. Hubungi dia secara pribadi agar ia mengamankan akunnya. ScamLens sudah menghapus gambarnya secara langsung, tanpa menghukum pemilik sah akun.
+
+#### Bagaimana cara mengenali giveaway palsu atau promosi kripto palsu di Discord? {#reconnaitre-fausse-promo-crypto}
+Setiap **"hadiah" kripto**, **kasino online** dengan logo selebritas (MrBeast, Elon Musk, Andrew Tate, Kick, Stake), atau **investasi yang "dijamin"** adalah penipuan. **Para tokoh ini tidak berada di balik pesan-pesan tersebut**: para penipu hanya mencatut citra dan ketenaran mereka. Discord tidak pernah membagikan mata uang kripto, dan tidak ada merek tepercaya yang menyebar spam ke banyak server.
+
+---
+
+:::tip 📚 Sumber daya berguna
+- 🔗 [Tambahkan RaidProtect ke servermu](https://raidprotect.bot/invite)
+- 📘 [Dokumentasi HoneyPot](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Kirim saran](https://suggestions.raidprotect.bot/)
+- 📣 [Bergabung dengan server Discord kami](https://raidprotect.bot/discord)
+:::

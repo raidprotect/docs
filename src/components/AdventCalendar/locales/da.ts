@@ -1,0 +1,157 @@
+import type {AdventLocale} from '../days';
+
+const locale: AdventLocale = {
+  ui: {
+    launcher: 'Julekalender',
+    day: 'Dag {n}',
+    newBadge: 'Ny låge',
+    title: 'RaidProtects julekalender',
+    subtitle: 'En nyhed om dagen, fra 1. til 24. december.',
+    close: 'Luk',
+    pick: 'Åbn dagens låge, eller gå tilbage til en låge, du allerede har åbnet.',
+    locked: 'Åbner den {n}. december',
+    soon: 'Denne låge kan ikke åbnes endnu. Kom tilbage i aften eller i morgen.',
+    christmas: 'Glædelig jul! Tak, fordi du fulgte med hele måneden.',
+    christmasLocked: 'En overraskelse venter dig den 25. december.',
+    changelog: 'Se hele changeloggen',
+    notify: 'Få besked',
+    embedTitle: 'Åbn kalenderens låger',
+    embedText: 'Find hver nyhed dag for dag, og åbn dagens.',
+    embedCta: 'Åbn kalenderen',
+  },
+  days: {
+    1: {
+      emoji: '1455545113597050890',
+      title: 'Undtagelser til filteret Andre servere',
+      items: [
+        'Filteret [Andre servere](/docs/features/automod#servers) ignorerer nu **roller** og **medlemmer** ud over kanaler.',
+        'Det hele indstilles på den nye skærm [Undtagelser](/docs/features/automod#servers-ignored).',
+        'Skærmen til indstilling af [sanktioner](/docs/features/sanctions#config) er blevet mere kompakt.',
+      ],
+    },
+    2: {
+      emoji: '1558103542391250964',
+      title: 'Captchaen bliver interaktiv',
+      items: [
+        'Kodecaptchaen viger pladsen for den [interaktive captcha](/blog/3.7.0-interactive-captcha) på alle servere.',
+        'Hvis Activity ikke åbner, [verificerer medlemmet sig i sin browser](/docs/features/captcha#fallback).',
+        'Du vælger, hvem Activity [beder om samtykke](/docs/features/captcha#consent).',
+        'Udsmidninger fra [fristen før udsmidning](/docs/features/captcha#timeout) holder nu, selv når botten genstarter.',
+      ],
+    },
+    3: {
+      emoji: '1457744777822077136',
+      title: 'Dine serverlister, i større format',
+      items: [
+        '[Serverlisterne](/docs/features/automod#servers-lists) har fået deres egen skærm og går fra 25 til 50 pladser med **Premium**.',
+        'Nye [kontakter](/docs/features/automod#servers-switches): verificerede servere, store servere, 18+-servere og små servere.',
+        'Hver [ScamLens](/docs/features/scam-images#list-sanction)-liste har sin egen sanktion (**Premium**).',
+        'En knap **Test captchaen** øverst på skærmen Captcha.',
+      ],
+    },
+    4: {
+      emoji: '1398382630688391198',
+      title: 'En splinterny velkomstbesked',
+      items: [
+        'Et vindue [Udseende](/docs/features/onboarding#welcome-look): embed eller nyt layout samt baggrund til velkomstkortet.',
+        '[Flere velkomsttekster](/docs/features/onboarding#welcome-text), der vælges tilfældigt ved hver ankomst.',
+        'Handlingerne i Serverguiden bliver til [knapper med ét klik](/docs/features/onboarding#welcome-buttons).',
+      ],
+    },
+    5: {
+      emoji: '1398382544038269019',
+      title: 'En captcha uden Activity',
+      items: [
+        'En [captcha i Discord](/docs/features/captcha#keypad): medlemmet taster koden fra et billede på et blandet tastatur.',
+        'En ny opgave i [Activity](/docs/features/captcha#activity): forbind prikkerne i rækkefølge.',
+        'Captchabeskeden sendes automatisk igen, hvis den er blevet slettet.',
+      ],
+    },
+    6: {
+      emoji: '1398382673491398756',
+      title: 'Alt om en rolle, en kanal eller en emoji',
+      items: [
+        '[`/roleinfo`](/docs/features/utilities#roleinfo) viser alt om en rolle, også farlige tilladelser.',
+        '[`/channel info`](/docs/features/utilities#channel-info) fortæller, hvem der kan se en kanal, og advarer om risikable tilladelser for @everyone.',
+        '[`/emojis info`](/docs/features/utilities#emojis-info) og [`/emojis roles`](/docs/features/utilities#emojis-roles) viser detaljer om en emoji og dens roller.',
+      ],
+    },
+    7: {
+      emoji: '1484572091054428374',
+      title: 'Dine invitationer under kontrol',
+      items: [
+        '[`/invites`](/docs/features/invites) viser, hvor du står i forhold til Discords grænse på 1.000 invitationer.',
+        'De mest brugte invitationer, deres skabere og en [graf](/docs/features/invites#chart) over 15 dage.',
+        '[Avancerede invitationer](/docs/features/invites#create): varighed, antal brug, roller ved ankomst, liste over personer.',
+      ],
+    },
+    8: {
+      emoji: '1412742710095511562',
+      title: 'Oprydning efter en sanktion',
+      items: [
+        'Indstillingen `delete-invites` [sletter det sanktionerede medlems invitationer](/docs/features/sanctions#delete-invites), automatisk med **Premium**.',
+        'Den [automatiske grænse for invitationer](/docs/features/invites#auto-limit) (**Premium**) gør plads, før loftet nås.',
+        'En skærm [Hierarki](/docs/setup#hierarchy) viser de roller, som RaidProtect ikke kan administrere.',
+        '[Antispam](/docs/features/anti-spam#config) bliver til en menu med ét punkt pr. type spam.',
+      ],
+    },
+    9: {
+      emoji: '1398382679694770237',
+      title: 'Moderering som et team',
+      items: [
+        'Svarene fra `/sanctions` og `/modview` kan [deles i kanalen](/docs/features/sanctions#public) med knappen **Gør offentlig**.',
+        '[`/sanctions clear`](/docs/features/sanctions#clear) rydder et medlems register, eller hele serverens for ejeren.',
+        'En [hængelås 🔒 foran kaldenavnet](/docs/features/sanctions#jail-nickname) på medlemmer i jail.',
+      ],
+    },
+    10: {
+      emoji: '1528407100105949284',
+      title: 'Sanktioner i tal',
+      items: [
+        '[`/sanctions stats`](/docs/features/sanctions#stats): serverens sanktioner over 7 dage til 12 måneder, som graf.',
+        'Knappen **Gør om til jail** [ophæver en bandlysning](/docs/features/sanctions#ban-to-jail) og sætter medlemmet i jail, når vedkommende vender tilbage.',
+        '`/sanctions search` finder en sanktion ud fra dens begrundelse, og [`/sanctions clear`](/docs/features/sanctions#clear) accepterer filtre.',
+      ],
+    },
+    11: {
+      emoji: '1398382544038269019',
+      title: 'Tilbage til captchaen',
+      items: [
+        '[`/reverify`](/docs/features/captcha#reverify): send et medlem tilbage til captchaen, og vedkommende får sine roller igen, når verificeringen er klaret.',
+        '**Premium**: [påmindelsen til ikke-verificerede](/docs/features/captcha#reminder) giver besked til dem, der ikke har løst captchaen.',
+        '[Velkomstbeskeden](/docs/features/onboarding#welcome-mention) slettes, hvis medlemmet hurtigt forlader serveren igen.',
+      ],
+    },
+    12: {
+      emoji: '1398382626099695627',
+      title: 'Logging Update',
+      items: [
+        'De nye [serverlogs](/docs/features/logs) kommer på alle servere: fem familier, hver i sin kanal.',
+        'Hver log fortæller [hvem der handlede](/docs/features/logs#families) og viser før og efter en ændring.',
+        '**Premium**: stemmelogs, formatet Kompakt og 24 timers [beskeder i hukommelsen](/docs/features/logs#cache).',
+      ],
+    },
+    13: {
+      emoji: '1516713500519694366',
+      title: 'ScamLens reagerer hurtigere',
+      items: [
+        'Et genkendt svindelbillede bliver [slettet og sanktioneret](/docs/features/scam-images#sanction) med det samme.',
+        'Et billede, der ligner en kendt svindel uden sikkerhed, slettes uden sanktion og kopieres til logs.',
+        'En svindel, der genkendes mere end 15 minutter efter afsendelsen, fortæller, hvem der postede den, hvor, og hvorfor intet blev gjort, med knapperne **Giv sanktion** og **Ignorer**.',
+        '[Logs](/docs/features/logs) fra samme kanal samles i én besked.',
+      ],
+    },
+    14: {
+      emoji: '1398382705472962671',
+      title: 'Trin til Tagrolle',
+      items: [
+        '[Tagrolle](/docs/features/tag-role#tiers) har **trin**: jo længere et medlem beholder serverens tag, jo flere roller får det.',
+        '1 trin i den gratis version ud over tagrollen, 4 med **Premium**, og en anciennitet, der kan indstilles manuelt for hvert medlem.',
+        'En udsættelsesfrist bevarer rollerne, når tagget fjernes: 1 minut, op til 1 time med **Premium**.',
+        '[ScamLens](/docs/features/scam-images): én enkelt log pr. svindelhændelse, opdateret for hver slettet besked.',
+      ],
+    },
+  },
+};
+
+export default locale;

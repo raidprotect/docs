@@ -9,6 +9,25 @@ import vi from './locales/vi';
 import ja from './locales/ja';
 import zhCN from './locales/zh-CN';
 import zhTW from './locales/zh-TW';
+import idLocale from './locales/id';
+import csLocale from './locales/cs';
+import daLocale from './locales/da';
+import hrLocale from './locales/hr';
+import ltLocale from './locales/lt';
+import huLocale from './locales/hu';
+import nlLocale from './locales/nl';
+import noLocale from './locales/no';
+import plLocale from './locales/pl';
+import roLocale from './locales/ro';
+import fiLocale from './locales/fi';
+import svLocale from './locales/sv';
+import koLocale from './locales/ko';
+import ruLocale from './locales/ru';
+import ukLocale from './locales/uk';
+import bgLocale from './locales/bg';
+import elLocale from './locales/el';
+import hiLocale from './locales/hi';
+import thLocale from './locales/th';
 
 export const ADVENT_YEAR = 2026;
 export const CHANGELOG_URL = '/docs/changelog#3-8-1';
@@ -52,6 +71,25 @@ export const LOCALES: Record<string, AdventLocale> = {
   ja,
   'zh-CN': zhCN,
   'zh-TW': zhTW,
+  id: idLocale,
+  cs: csLocale,
+  da: daLocale,
+  hr: hrLocale,
+  lt: ltLocale,
+  hu: huLocale,
+  nl: nlLocale,
+  no: noLocale,
+  pl: plLocale,
+  ro: roLocale,
+  fi: fiLocale,
+  sv: svLocale,
+  ko: koLocale,
+  ru: ruLocale,
+  uk: ukLocale,
+  bg: bgLocale,
+  el: elLocale,
+  hi: hiLocale,
+  th: thLocale,
 };
 
 export function getLocale(locale: string): AdventLocale {

@@ -1,0 +1,81 @@
+---
+title: 'ScamLens: 260.000 de imagini frauduloase șterse pe Discord'
+tags: [threats]
+authors: [zallom]
+slug: scamlens-1-month-recap
+date: 2026-03-21
+image: ../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp
+description: "La o lună după activarea ScamLens, iată statisticile de detectare a scamurilor pe Discord: imagini frauduloase interceptate, acoperire extinsă și loguri noi."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+La o lună după [activarea anticipată a ScamLens](/ro/blog/scamlens-early-activation), iată primele statistici de detectare a imaginilor frauduloase pe Discord, plus câteva noutăți.
+
+![Card social al articolului de blog RaidProtect ScamLens, bilanț după 1 lună](../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp)
+
+{/* truncate */}
+
+## 🔎 Ce este ScamLens? {#what-is-scamlens}
+
+ScamLens este **modulul anti-scam al RaidProtect**. Analizează automat imaginile trimise pe serverul tău Discord și **șterge pe cele identificate ca frauduloase**, fără nicio configurare necesară. Țintește în principal escrocheriile cu **criptomonede**, cu **cazinouri crypto** și cu **false investiții**, răspândite masiv prin conturi Discord sparte.
+
+Iată cum arată aceste imagini:
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Bilanț după 1 lună {#stats}
+
+Din <Timestamp value={1771023600} format="D" />, ScamLens analizează continuu imaginile trimise pe toate cele 340.000 de servere Discord protejate de RaidProtect. Iată cifrele:
+
+| **Indicator** | **Cifră** |
+|---|---|
+| Imagini analizate (unice) | **162.000** |
+| Imagini de scam detectate (unice) | **62.000** |
+| Imagini frauduloase șterse | **260.000** |
+| Conturi identificate | **15.000** |
+
+**Mai mult de o imagine analizată din trei este frauduloasă.**
+
+![Apariții pe minut: ScamLens, 1 lună](../../../../blog/3.3.2/assets/1402-1403.webp)
+
+Spre deosebire de [valurile inițiale](/ro/blog/scamlens-early-activation#threat), care s-au manifestat prin **vârfuri masive și concentrate** pe intervale de 1h, activitatea pe parcursul unei luni este mult mai întinsă în timp. Detectările rămân numeroase, dar sunt distribuite continuu, nu grupate în câteva valuri intense.
+
+---
+
+## 🆕 Noutăți {#updates}
+
+### 🪵 Loguri de detectare {#logs}
+
+ScamLens are acum **un log dedicat**: fiecare detectare a unei imagini frauduloase generează un mesaj în canalul tău de loguri, cu membrul în cauză și canalul sau canalele vizate. Știi exact ce a interceptat botul, fără nicio configurare suplimentară.
+
+### 🔍 Acoperire extinsă {#coverage}
+
+Unele imagini scăpau până acum de analiză din cauza felului în care erau servite de CDN-ul Discord. ScamLens acoperă acum aceste cazuri.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### De ce apar scamuri cu imagini pe serverul meu Discord? {#pourquoi-scam-images}
+Aceste imagini sunt trimise de **conturi Discord sparte**. Escrocii compromit conturi, apoi le folosesc pentru a face spam pe cât mai multe servere în același timp. Serverul tău **nu este vizat în mod special**, face parte din lot. Un singur cont spart poate atinge **zeci de servere în câteva secunde**, de aici importanța ștergerii automate.
+
+#### Cum îmi protejez serverul Discord împotriva scamurilor? {#proteger-serveur-scam-discord}
+[Adaugă RaidProtect](https://raidprotect.bot/invite) pe serverul tău. ScamLens este activ implicit și șterge automat imaginile detectate ca frauduloase, fără nicio configurare necesară.
+
+#### Se schimbă imaginile de scam pentru a ocoli detectarea? {#evolution-scam}
+Da, tehnicile se schimbă regulat. ScamLens este actualizat continuu pentru a ține pasul cu aceste schimbări.
+
+---
+
+:::tip 📚 Resurse utile
+- 🔗 [Adaugă RaidProtect pe serverul tău](https://raidprotect.bot/invite)
+- 📘 [Consultă documentația completă](https://docs.raidprotect.bot/)
+- 💡 [Trimite o sugestie sau un feedback](https://suggestions.raidprotect.bot/)
+- 📣 [Urmărește anunțurile și alătură-te comunității](https://raidprotect.bot/discord)
+:::

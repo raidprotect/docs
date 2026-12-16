@@ -1,0 +1,54 @@
+{
+  "copyright": {
+    "message": "© 2026 SAS French Community Agency, RaidProtect. Všechna práva vyhrazena.",
+    "description": "The footer copyright"
+  },
+  "logo.alt": {
+    "message": "RaidProtect",
+    "description": "The alt text of footer logo"
+  },
+  "link.title.Navigation": {
+    "message": "Navigace",
+    "description": "The title of the footer links column with title=Navigation in the footer"
+  },
+  "link.title.Information": {
+    "message": "Informace",
+    "description": "The title of the footer links column with title=Information in the footer"
+  },
+  "link.item.label.Accueil": {
+    "message": "Domů",
+    "description": "The label of footer link with label=Accueil linking to main"
+  },
+  "link.item.label.Documentation": {
+    "message": "Dokumentace",
+    "description": "The label of footer link with label=Documentation linking to /docs"
+  },
+  "link.item.label.Suggestions": {
+    "message": "Návrhy",
+    "description": "The label of footer link with label=Suggestions linking to https://suggestions.raidprotect.bot"
+  },
+  "link.item.label.Mentions légales": {
+    "message": "Právní upozornění",
+    "description": "The label of footer link with label=Mentions légales linking to /legal"
+  },
+  "link.item.label.Statuts des services": {
+    "message": "Stav služeb",
+    "description": "The label of footer link with label=Statuts des services linking to https://status.raidprotect.bot"
+  },
+  "link.item.label.Blog": {
+    "message": "Blog",
+    "description": "The label of footer link with label=Blog linking to /blog"
+  },
+  "link.item.label.Conditions d'utilisation": {
+    "message": "Všeobecné podmínky použití",
+    "description": "The label of footer link with label=Conditions d'utilisation linking to /terms"
+  },
+  "link.item.label.Politique de confidentialité": {
+    "message": "Zásady ochrany osobních údajů",
+    "description": "The label of footer link with label=Politique de confidentialité linking to /privacy"
+  },
+  "link.item.label.Politique des cookies": {
+    "message": "Zásady používání cookies",
+    "description": "The label of footer link with label=Politique des cookies linking to /cookies"
+  }
+}

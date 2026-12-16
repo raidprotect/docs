@@ -1,0 +1,102 @@
+---
+title: 40 000 feltört Discord-fiók blokkolva + új HoneyPot
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-april-2026
+date: 2026-05-01
+image: ./assets/rp-scamlens-2-month-recap.webp
+description: "A 2026. áprilisi összegzés a Discordról: a ScamLens 1,4 millió átverős képet törölt, és 40 000 feltört fiókot azonosított. Elindítjuk a HoneyPotot is, egy spamellenes csapdacsatornát, amely kiegészíti a ScamLenst azzal, hogy elkapja a még nem katalogizált átveréseket és a spam egyéb fajtáit (linkek, megemlítések, szöveges raidek)."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+A 2026. áprilisi összegzés a RaidProtect által védett **355 000 Discord-szerverről** (2026. március 21. és május 1. között): a ScamLens **1,4 millió átverős képet törölt**, és **40 000 feltört Discord-fiókot** azonosított. Elindítjuk a **HoneyPotot** is, egy új **spamellenes csapdacsatornát**, amely kiegészíti a ScamLenst azzal, hogy elkapja a **még nem katalogizált átveréseket** és az automatizált spam egyéb formáit (linkek, megemlítések, szöveges raidek).
+
+![RaidProtect: Fenyegetések időjárása, 2026. április](./assets/rp-scamlens-2-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Emlékeztető: a ScamLens, a RaidProtect képalapú átvéréselleni modulja {#what-is-scamlens}
+
+A ScamLens a RaidProtect, a **Discord védelmi botja** **képalapú átvéréselleni** modulja. Valós időben elemez minden képet, és automatikusan törli azokat, amelyeket csalásnak azonosít: **kriptós átveréseket**, **hírességekkel hirdetett hamis nyereményjátékokat** (MrBeast, Elon Musk, Kick, Stake…), **hamis online kaszinóreklámokat**. Nem kell szabályokat írnod, és nem kell feketelistát karbantartanod: elég [hozzáadni a RaidProtectet](https://raidprotect.bot/invite), a ScamLens alapból be van kapcsolva.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 A ScamLens mérlege 2026. február 14. óta {#stats}
+
+Összesített adatok a [ScamLens korai bekapcsolása](/hu/blog/scamlens-early-activation) óta (<Timestamp value={1771023600} format="D" />), a RaidProtect által védett **355 000 Discord-szerveren**:
+
+| **Mutató (február 14. óta összesítve)** | **2026. március 21.** | **2026. május 1.** | **Változás** |
+|---|---|---|---|
+| Elemzett képek (egyedi) | 162 000 | **890 000** | **+450%** |
+| Felismert átverős képek (egyedi) | 62 000 | **82 000** | +32% |
+| Törölt csalárd képek | 260 000 | **1 400 000** | **+440%** |
+| Azonosított feltört Discord-fiókok | 15 000 | **40 000** | **+167%** |
+
+A törölt képek száma **több mint ötszörösére nőtt**: a [kiterjesztett lefedettség](/hu/blog/scamlens-1-month-recap#coverage) most már azokat a képeket is elkapja, amelyek a Discord CDN-jéhez kapcsolódó technikai okok miatt kicsúsztak az elemzésből. Az egyedi képek katalógusa csak 32%-kal bővült, mert a támadók folyamatosan néhány **vizuális klasztert** variálnak (vágás, szűrők, retusálás).
+
+Az időszakban megjelent egy **„2 képes” változat** (a 4 helyett). A ScamLens ezt is lefedi, és már több, **percenként körülbelül 2000 törléses csúcsot** is megfogott. Minden képet **~400 ms** alatt dolgoz fel, még mielőtt a legtöbb tagnak lenne ideje meglátni.
+
+---
+
+## 🆕 Újdonságok {#updates}
+
+### ⏱️ Automatikus 24 órás időkorlát {#scamlens-timeout}
+
+Mostantól **automatikus 24 órás időkorlátot** kap minden olyan fiók, amelyet a ScamLens elkapott. Így a jogos tulajdonosnak (aki szinte mindig egy feltörés áldozata) marad ideje visszaszerezni a fiókját, és megszakítani a támadók hozzáférését.
+
+### 🍯 A RaidProtect HoneyPotja {#honeypot}
+
+A **[Discord HoneyPot](https://docs.raidprotect.bot/features/honeypot)** (vagy „csapdacsatorna”) olyan csatorna, ahová egyetlen jogos tagnak sem szabad írnia. A **feltört fiókok** és a **spambotok** viszont válogatás nélkül szórják a tartalmukat (képek, linkek, megemlítések, pingek) **minden csatornába**, így a csapdába is. Minden oda érkező üzenet **automatikus szankciót** vált ki, a tartalmától függetlenül.
+
+**A RaidProtect mostantól saját HoneyPottal rendelkezik.** A [`/settings` → **HoneyPot**](https://docs.raidprotect.bot/features/honeypot) menüpontban a bot létrehozza a csatornát, a szerver tetejére helyezi, és lefordított figyelmeztető üzenetet tesz ki bele.
+
+#### Miért a RaidProtect HoneyPotja, és nem egy másik? {#honeypot-vs-others}
+
+A mi HoneyPotunk **közvetlenül kapcsolódik a ScamLenshez**:
+
+- **A ScamLens az első.** Ha a csapdába kitett kép már ismert, törlődik, és a HoneyPot **nem aktiválódik**: hagyja dolgozni a ScamLenst.
+- **A HoneyPot gazdagítja a ScamLenst.** Minden új kép, amelyet egy csapdacsatorna elkap, bekerül a katalógusunkba, amely aztán a hullámot **a 355 000 védett szerveren** blokkolja.
+
+#### Melyik mit fed le {#scamlens-honeypot}
+
+- **ScamLens** = az ismert átverős képek, törlés és 24 órás időkorlát.
+- **HoneyPot** = minden más: **linkspam, szöveges raidek, tömeges megemlítések, botok**, valamint a még nem azonosított **új képek**.
+
+A ScamLens alapból be van kapcsolva. **A HoneyPot bekapcsolása nem tör el semmit**, csak lezárja a vakfoltokat.
+
+---
+
+## ❓ GYIK {#faq}
+
+#### Miért küld magától üzeneteket a Discord-fiókom? {#compte-discord-envoie-messages-seul}
+A fiókodat valószínűleg **feltörték**. A csalók ellopják a **hitelesítési tokent** (hamis oldal, fertőzött szoftver, rosszindulatú bővítmény), és azzal átverős képeket spamelnek minden szerverre, ahol tag vagy. Változtasd meg a Discord-jelszavadat, kapcsold be a **kétlépcsős hitelesítést**, és vond vissza az aktív munkameneteket.
+
+#### Mit tegyek, ha az egyik tagom kriptós átverést terjeszt? {#membre-diffuse-scam-crypto}
+Ne tiltsd ki: szinte mindig egy **feltört fiókról** van szó, nem rosszindulatú felhasználóról. Írj neki privátban, hogy biztosítsa a fiókját. A ScamLens a képet menet közben már törli, a jogos tulajdonost pedig nem bünteti.
+
+#### Hogyan ismerhető fel egy hamis kriptós akció a Discordon? {#reconnaitre-fausse-promo-crypto}
+Minden kriptós **„ajándék”**, hírességek logójával díszített **online kaszinó** vagy **csodabefektetés** átverés. A Discord soha nem szervez kriptovaluta-osztogatást, és egyetlen komoly márka sem spamel több szerveren.
+
+#### Mi az a HoneyPot a Discordon? {#qu-est-ce-qu-un-honeypot}
+A **HoneyPot** (vagy csapdacsatorna) olyan csatorna, amelyet mindenki lát, de ahová **egyetlen jogos tagnak sem szabad írnia**. Minden oda érkező üzenet szükségképpen automatizált spam: a RaidProtect automatikusan szankcionálja a fiókot (ban, softban, kick, időkorlát, jail vagy mute, tetszés szerint).
+
+#### Hogyan kapcsolom be a HoneyPotot a Discord-szerveremen? {#activer-honeypot}
+[Add hozzá a RaidProtectet](https://raidprotect.bot/invite), írd be: `/settings` → **HoneyPot**, majd kattints a „**Csatorna létrehozása**” gombra. A bot létrehozza a csapdacsatornát, a szerver tetejére helyezi, és lefordított figyelmeztető üzenetet tesz ki bele. A részletek a [dokumentációban](https://docs.raidprotect.bot/features/honeypot) találhatók.
+
+#### A RaidProtect automatikusan véd a spam ellen? {#raidprotect-spam-auto}
+Igen. [Add hozzá a RaidProtectet](https://raidprotect.bot/invite) az ajánlott jogosultságokkal: a **ScamLens alapból aktív**, és ~400 ms alatt törli a csalárd képeket. A **HoneyPot** egy kattintással bekapcsolható a `/settings` menüben, hogy lezárja a vakfoltokat (linkspam, szöveges raidek, új képformátumok).
+
+---
+
+:::tip 📚 Hasznos források
+- 🔗 [RaidProtect hozzáadása a szerveredhez](https://raidprotect.bot/invite)
+- 📘 [HoneyPot-dokumentáció](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Javaslat beküldése](https://suggestions.raidprotect.bot/)
+- 📣 [Csatlakozás a Discord-szerverünkhöz](https://raidprotect.bot/discord)
+:::

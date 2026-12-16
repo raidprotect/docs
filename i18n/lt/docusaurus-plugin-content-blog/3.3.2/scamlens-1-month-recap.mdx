@@ -1,0 +1,81 @@
+---
+title: 'ScamLens: Discord ištrinta 260 000 apgaulingų vaizdų'
+tags: [threats]
+authors: [zallom]
+slug: scamlens-1-month-recap
+date: 2026-03-21
+image: ../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp
+description: "Praėjus mėnesiui po ScamLens įjungimo, pateikiame sukčiavimo aptikimo Discord statistiką: perimti apgaulingi vaizdai, išplėsta aprėptis ir nauji žurnalai."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Praėjus mėnesiui po [ankstyvo ScamLens įjungimo](/lt/blog/scamlens-early-activation), pateikiame pirmąją apgaulingų vaizdų aptikimo Discord statistiką ir kelias naujoves.
+
+![RaidProtect ScamLens 1 month recap blog post social card](../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp)
+
+{/* truncate */}
+
+## 🔎 Kas yra ScamLens? {#what-is-scamlens}
+
+ScamLens yra **RaidProtect anti-scam modulis**. Jis automatiškai analizuoja jūsų Discord serveryje siunčiamus vaizdus ir **ištrina tuos, kurie atpažinti kaip apgaulingi**, be jokios konfigūracijos. Daugiausia taikosi į **kriptovaliutų**, **kripto kazino** ir **netikrų investicijų** sukčiavimus, masiškai platinamus per nulaužtas Discord paskyras.
+
+Štai kaip atrodo šie vaizdai:
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Rezultatai po 1 mėnesio {#stats}
+
+Nuo <Timestamp value={1771023600} format="D" /> ScamLens nuolat analizuoja vaizdus, siunčiamus visuose 340 000 RaidProtect saugomų Discord serverių. Štai skaičiai:
+
+| **Rodiklis** | **Skaičius** |
+|---|---|
+| Išanalizuoti vaizdai (unikalūs) | **162 000** |
+| Aptikti sukčiavimo vaizdai (unikalūs) | **62 000** |
+| Ištrinti apgaulingi vaizdai | **260 000** |
+| Nustatytos paskyros | **15 000** |
+
+**Daugiau nei kas trečias išanalizuotas vaizdas yra apgaulingas.**
+
+![Pasikartojimai per minutę: ScamLens 1 mėnuo](../../../../blog/3.3.2/assets/1402-1403.webp)
+
+Skirtingai nei [pirmosios bangos](/lt/blog/scamlens-early-activation#threat), pasireiškusios **masiniais sutelktais šuoliais** per 1 val. laikotarpius, per mėnesį veikla yra kur kas labiau išsidėsčiusi laike. Aptikimų vis dar daug, tačiau jie pasiskirstę tolygiai, o ne sukaupti keliuose intensyviuose antplūdžiuose.
+
+---
+
+## 🆕 Naujovės {#updates}
+
+### 🪵 Aptikimo žurnalai {#logs}
+
+ScamLens dabar turi **specialų žurnalą**: kiekvienas apgaulingo vaizdo aptikimas sukuria žinutę jūsų žurnalų kanale, nurodant susijusį narį ir taikinį kanalą ar kanalus. Tiksliai žinote, ką botas perėmė, be jokios papildomos konfigūracijos.
+
+### 🔍 Išplėsta aprėptis {#coverage}
+
+Kai kurie vaizdai iki šiol išvengdavo analizės dėl to, kaip juos pateikdavo Discord CDN. Dabar ScamLens apima ir šiuos atvejus.
+
+---
+
+## ❓ DUK {#faq}
+
+#### Kodėl mano Discord serveryje atsiranda sukčiavimo vaizdų? {#pourquoi-scam-images}
+Šiuos vaizdus siunčia **nulaužtos Discord paskyros**. Sukčiai pažeidžia paskyras ir naudoja jas šlamštui kuo daugiau serverių vienu metu platinti. Jūsų serveris **nėra konkrečiai taikinys**, jis tiesiog patenka į bendrą sąrašą. Viena nulaužta paskyra gali paliesti **dešimtis serverių per kelias sekundes**, todėl tokia svarbi automatinė pašalinimo funkcija.
+
+#### Kaip apsaugoti savo Discord serverį nuo sukčių? {#proteger-serveur-scam-discord}
+[Pridėkite RaidProtect](https://raidprotect.bot/invite) prie savo serverio. ScamLens veikia pagal numatytuosius nustatymus ir automatiškai ištrina kaip apgaulingus aptiktus vaizdus, jokios konfigūracijos nereikia.
+
+#### Ar sukčiavimo vaizdai keičiasi, kad apeitų aptikimą? {#evolution-scam}
+Taip, metodai reguliariai keičiasi. ScamLens nuolat atnaujinamas, kad neatsiliktų nuo šių pokyčių.
+
+---
+
+:::tip 📚 Naudingi ištekliai
+- 🔗 [Pridėkite RaidProtect prie savo serverio](https://raidprotect.bot/invite)
+- 📘 [Peržiūrėkite visą dokumentaciją](https://docs.raidprotect.bot/)
+- 💡 [Pateikite pasiūlymą ar atsiliepimą](https://suggestions.raidprotect.bot/)
+- 📣 [Sekite naujienas ir prisijunkite prie bendruomenės](https://raidprotect.bot/discord)
+:::

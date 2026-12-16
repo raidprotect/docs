@@ -1,0 +1,67 @@
+---
+title: Join Lock
+description: "Join Lock w RaidProtect na stałe blokuje nowe dołączenia na Twój serwer Discord, wykraczając poza 24-godzinny limit Discorda."
+---
+
+import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
+
+{/* <JoinLockMockup /> : na razie ukryta */}
+
+Funkcja **Join Lock** w RaidProtect zamyka dostęp nowym osobom, które chcą dołączyć do serwera, dopóki jej nie wyłączysz. Wychodzi w ten sposób poza natywne ograniczenie Discorda, który pozwala na taką blokadę tylko na 24 godziny, za pomocą akcji bezpieczeństwa „Wstrzymaj zaproszenia”.
+
+## 🚦 Przypadki użycia i zalecenia {#recommendations}
+
+- **Serwery prywatne i zamknięte:** Join Lock jest szczególnie zalecany dla serwerów, które mają pozostać prywatne i nie chcą żadnych nowych członków (serwery firmowe, wąskie zespoły, grupy prywatne).
+- **Serwery staffu:** Dla serwerów przeznaczonych dla zespołu moderacji lub administracji, do których dostęp mają mieć wyłącznie upoważnieni członkowie.
+- **Serwery firmowe lub zawodowe:** Dla organizacji, które używają Discorda wewnętrznie i chcą mieć pewność, że na serwer wejdą tylko obecni pracownicy.
+- **Społeczności o ograniczonej wielkości:** Dla serwerów, które osiągnęły docelowy maksymalny rozmiar i na stałe nie chcą już przyjmować nowych członków.
+
+## ❓ Jak działa Join Lock {#working}
+
+Dopóki Join Lock jest aktywny, RaidProtect stosuje wobec nowych członków [akcję w trakcie rajdu](./raid-mode.md#action), którą wybrano dla Auto RaidMode. W przeciwieństwie do natywnej funkcji Discorda, która wymaga ręcznego odnawiania co 24 godziny, blokada trwa bez Twojej ingerencji, aż ją wyłączysz.
+
+| Akcja w trakcie rajdu | Efekt Join Lock |
+|---|---|
+| „**Zablokuj zaproszenia**” (domyślnie) | Zaproszenia na serwer są wyłączone: nikt nowy nie wejdzie. |
+| „**Wyrzucaj dołączających**” ([Premium](/pl/premium)) | Każdy nowy członek zostaje wyrzucony i dostaje wiadomość prywatną z informacją, że dołączanie jest zamknięte. |
+| „**Wyślij do captchy**” | Nowi członkowie **mogą wejść po rozwiązaniu [captchy](./captcha.md)**: serwer nie jest więc zamknięty. |
+| „**Captcha wstrzymana na czas rajdu**” | Nowi członkowie czekają za captchą, dopóki Join Lock jest aktywny. |
+
+:::warning
+Jeśli serwer ma pozostać naprawdę zamknięty, wybierz „**Zablokuj zaproszenia**”, „**Wyrzucaj dołączających**” albo „**Captcha wstrzymana na czas rajdu**”. Przy „**Wyślij do captchy**” Join Lock ogranicza się do narzucenia captchy nowym członkom.
+:::
+:::info
+Członkowie, którzy już są na serwerze, pozostają aktywni i nadal mogą normalnie z niego korzystać. [Wiadomość powitalna](./onboarding.md#welcome-message) milczy, dopóki Join Lock jest aktywny.
+:::
+:::warning
+Przy akcji „**Zablokuj zaproszenia**” funkcje społecznościowe Discorda są niezbędne do działania Join Lock. [Skorzystaj z naszego poradnika, aby sprawdzić, czy Społeczność jest włączona na Twoim serwerze.](../guides/community.md) Pozostałe akcje działają bez Społeczności.
+:::
+
+## 🚩 Konfiguracja Join Lock {#config}
+
+Użyj komendy: ```/joinlock [status]```
+
+- Bez opcji komenda wyświetla stan Join Lock z przyciskiem „**Włącz**” lub „**Wyłącz**”.
+- Zamień `[status]` na **True**, aby go włączyć, albo na **False**, aby go od razu wyłączyć.
+
+![Zrzut ekranu komendy /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
+
+Komenda wymaga uprawnienia **Zarządzaj serwerem**, a przy każdej zmianie stanu na kanale logów pojawia się wiadomość.
+
+:::info
+Komendy `joinlock` można [używać z prefiksem](../guides/prefix.md). Dopóki Join Lock jest aktywny, [komenda `/raidmode`](./raid-mode.md#enable) jest niedostępna: najpierw wyłącz Join Lock.
+:::
+
+## Najczęstsze pytania {#faq}
+
+### Czym to się różni od RaidMode?
+
+[RaidMode](./raid-mode.md) jest tymczasowy (maksymalnie 24 godziny) i może włączyć się sam podczas fali dołączeń. Join Lock włącza się ręcznie i pozostaje aktywny, dopóki go nie wyłączysz.
+
+### Czy trzeba włączyć Społeczność Discorda?
+
+Tylko jeśli akcją w trakcie rajdu w Auto RaidMode jest „**Zablokuj zaproszenia**”. Przy pozostałych akcjach Join Lock działa bez Społeczności.
+
+### Czy nowi członkowie nadal mogą wejść?
+
+Nie, przy „**Zablokuj zaproszenia**”, „**Wyrzucaj dołączających**” i „**Captcha wstrzymana na czas rajdu**”. Przy „**Wyślij do captchy**” wchodzą po rozwiązaniu captchy.

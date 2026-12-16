@@ -1,0 +1,81 @@
+---
+title: 'ScamLens: 260.000 frauduleuze afbeeldingen verwijderd op Discord'
+tags: [threats]
+authors: [zallom]
+slug: scamlens-1-month-recap
+date: 2026-03-21
+image: ../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp
+description: "Een maand na de activering van ScamLens zijn hier de statistieken over het detecteren van oplichting op Discord: onderschepte frauduleuze afbeeldingen, uitgebreidere dekking en nieuwe logs."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Een maand na de [vroegtijdige activering van ScamLens](/nl/blog/scamlens-early-activation) zijn hier de eerste statistieken over het detecteren van frauduleuze afbeeldingen op Discord, en enkele nieuwigheden.
+
+![Socialekaart van de blogpost over het maandoverzicht van RaidProtect ScamLens](../../../../blog/3.3.2/assets/rp-scamlens-1-month-recap.webp)
+
+{/* truncate */}
+
+## 🔎 Wat is ScamLens? {#what-is-scamlens}
+
+ScamLens is de **anti-oplichtingsmodule van RaidProtect**. Hij analyseert automatisch de afbeeldingen die op je Discord-server worden verstuurd en **verwijdert de afbeeldingen die als frauduleus worden herkend**, zonder dat configuratie nodig is. Hij richt zich vooral op oplichting met **cryptomunten**, **cryptocasino's** en **nepinvesteringen**, die massaal worden verspreid via gehackte Discord-accounts.
+
+Zo zien deze afbeeldingen eruit:
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Balans na 1 maand {#stats}
+
+Sinds <Timestamp value={1771023600} format="D" /> analyseert ScamLens continu de afbeeldingen die worden verstuurd op alle 340.000 Discord-servers die RaidProtect beschermt. Dit zijn de cijfers:
+
+| **Indicator** | **Cijfer** |
+|---|---|
+| Geanalyseerde afbeeldingen (unieke) | **162.000** |
+| Gedetecteerde oplichtingsafbeeldingen (unieke) | **62.000** |
+| Verwijderde frauduleuze afbeeldingen | **260.000** |
+| Geïdentificeerde accounts | **15.000** |
+
+**Meer dan een op de drie geanalyseerde afbeeldingen is frauduleus.**
+
+![Aantal voorvallen per minuut: ScamLens 1 maand](../../../../blog/3.3.2/assets/1402-1403.webp)
+
+In tegenstelling tot de [eerste golven](/nl/blog/scamlens-early-activation#threat), die zich toonden als **massale, geconcentreerde pieken** binnen periodes van een uur, is de activiteit over een maand veel meer gespreid in de tijd. De detecties blijven talrijk, maar zijn continu verdeeld in plaats van gebundeld in enkele intense uitbarstingen.
+
+---
+
+## 🆕 Nieuwigheden {#updates}
+
+### 🪵 Detectielogs {#logs}
+
+ScamLens heeft nu een **eigen log**: elke detectie van een frauduleuze afbeelding genereert een bericht in je logkanaal, met het betrokken lid en het kanaal of de kanalen waarin het gebeurde. Zo weet je precies wat de bot heeft onderschept, zonder extra configuratie.
+
+### 🔍 Uitgebreidere dekking {#coverage}
+
+Sommige afbeeldingen ontsnapten tot nu toe aan de analyse door de manier waarop ze door het CDN van Discord werden geleverd. ScamLens dekt deze gevallen nu af.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Waarom verschijnen er oplichtingsafbeeldingen op mijn Discord-server? {#pourquoi-scam-images}
+Deze afbeeldingen worden verstuurd door **gehackte Discord-accounts**. Oplichters hacken accounts en gebruiken ze om zoveel mogelijk servers tegelijk te spammen. Je server is **niet specifiek het doelwit**, hij hoort bij de groep. Eén enkel gehackt account kan **tientallen servers in enkele seconden** treffen, vandaar het belang van automatische verwijdering.
+
+#### Hoe bescherm ik mijn Discord-server tegen oplichting? {#proteger-serveur-scam-discord}
+[Voeg RaidProtect toe](https://raidprotect.bot/invite) aan je server. ScamLens is standaard actief en verwijdert automatisch de afbeeldingen die als frauduleus worden gedetecteerd, zonder dat configuratie nodig is.
+
+#### Veranderen oplichtingsafbeeldingen om de detectie te omzeilen? {#evolution-scam}
+Ja, de technieken veranderen regelmatig. ScamLens wordt continu bijgewerkt om deze ontwikkelingen te volgen.
+
+---
+
+:::tip 📚 Nuttige bronnen
+- 🔗 [RaidProtect aan je server toevoegen](https://raidprotect.bot/invite)
+- 📘 [De volledige documentatie bekijken](https://docs.raidprotect.bot/)
+- 💡 [Een suggestie of feedback indienen](https://suggestions.raidprotect.bot/)
+- 📣 [De aankondigingen volgen en de community joinen](https://raidprotect.bot/discord)
+:::

@@ -1,0 +1,196 @@
+---
+title: Komentoluettelo
+---
+
+import CommandCopy from '@site/src/components/CommandCopy';
+
+<CommandCopy />
+
+Kaikki RaidProtectin komennot luokittain ryhmiteltyinä. Napsauta komennon nimeä siirtyäksesi sen yksityiskohtaiseen dokumentaatioon.
+
+## Prototyyppien selite {#legend}
+
+- `(arg)`: **pakollinen** argumentti.
+- `[arg]`: **valinnainen** argumentti.
+- `[--flag]`: valinnainen totuusarvolippu (vinoviivakomento: `flag: true`, viesti: `--flag`).
+- `[--flag=value]`: valinnainen lippu, jolla on arvo.
+- `(@member)` / `(#channel)` / `(@&role)`: etuliite, joka ilmaisee odotetun tyypin.
+
+---
+
+## Asetukset ja asennus {#config}
+
+| Komento | Prototyyppi | Kuvaus |
+|---|---|---|
+| [`/setup`](./setup.md#install) | `/setup` | Käynnistää ohjatun asennuksen, joka ottaa RaidProtectin käyttöön palvelimella. |
+| [`/settings`](./setup.md#settings) | `/settings` | Avaa interaktiivisen valikon, josta voit muuttaa asetuksia milloin tahansa. |
+| [`/honeypot`](./features/honeypot.md#config) | `/honeypot` | Määrittää HoneyPot-ansakanavan. |
+| [`/tagrole`](./features/tag-role.md) | `/tagrole` | Määrittää roolin, joka annetaan jäsenille, jotka käyttävät palvelimen tagia. |
+| [`/display public`](./features/display.mdx) | `/display public` | Hallinnoi RaidProtectin julkisia tietopaneeleja. |
+| [`/display staff`](./features/display.mdx#staff) | `/display staff` | Hallinnoi vain henkilökunnalle tarkoitettuja paneeleja (DISCON, sisäiset viestit). |
+| [`/discon`](./features/discon.md) | `/discon` | Perustaa DISCON-paneelin, joka säätää palvelimen vaaratasoa. |
+| [`/audit`](./features/audit.md) | `/audit` | Analysoi palvelimen turvallisuuden ja ehdottaa asetusten puutteiden korjaamista. |
+
+## Moderointi {#moderation}
+
+### Rangaistukset
+
+| Komento | Prototyyppi | Kuvaus |
+|---|---|---|
+| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Antaa käyttäjälle porttikiellon, pysyvän tai annetuksi ajaksi. |
+| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Antaa käyttäjälle porttikiellon määritetyksi ajaksi. |
+| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Antaa jäsenelle porttikiellon ja poistaa sen heti, jolloin hänen viestinsä poistuvat. |
+| [`/unban`](./features/moderation.mdx#unban) | `/unban (@user) [--silent] [reason]` | Poistaa porttikiellon. |
+| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--delete-invites] [--silent] [reason]` | Poistaa jäsenen palvelimelta. |
+| [`/mute`](./features/moderation.mdx#timeout) | `/mute (@member) (duration) [--force-timeout] [--silent] [reason]` | Mykistää jäsenen (Mute-rooli tai Discordin aikakatkaisu). |
+| [`/unmute`](./features/moderation.mdx#untimeout) | `/unmute (@member) [--silent] [reason]` | Poistaa jäsenen mykistyksen / aikakatkaisun. |
+| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--delete-invites] [--silent] [reason]` | Asettaa jäsenen jailiin Jail-roolin avulla. |
+| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]` | Asettaa jäsenen jailiin määritetyksi ajaksi. |
+| [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@member) [--silent] [reason]` | Vapauttaa jäsenen jailista. |
+| [`/reverify`](./features/captcha.md#reverify) | `/reverify (@member) [reason]` | Lähettää jäsenen takaisin captchaan: hän saa roolinsa takaisin vahvistuksen jälkeen. |
+| [`/warn`](./features/moderation.mdx#warn) | `/warn (@member) [--silent] [reason]` | Varoittaa jäsentä virallisesti yksityisviestillä. |
+
+### Moderointityökalut
+
+| Komento | Prototyyppi | Kuvaus |
+|---|---|---|
+| [`/clear`](./features/moderation.mdx#clear) | `/clear (amount) [@user]` | Poistaa 2–100 viestiä kanavalta. |
+| [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | Hakee kanavan tai käyttäjän viimeksi poistetun viestin (30 min, 24 h Premiumilla; vaatii [viestien välimuistin](./features/logs.md#cache)). |
+| [`/modview`](./features/moderation.mdx#modview) | `/modview (@user) [public]` | Avaa jäsenen keskitetyn moderointinäkymän (rangaistukset, muistiinpano, snipe), jonka voi pitää itsellään tai julkaista kanavalla. |
+| [`/note`](./features/moderation.mdx#note) | `/note (@user)` | Lisää tai muokkaa jäsenen sisäistä moderointimuistiinpanoa. |
+| [`/nick`](./features/moderation.mdx#nick) | `/nick (@user) [pseudo]` | Vaihtaa jäsenen lempinimen palvelimella (tyhjä palauttaa oletuksen). |
+| [`/onduty`](./features/moderation.mdx#onduty) | `/onduty` | Lisää tai poistaa ”päivystyksessä”-roolin sitä käyttävältä moderaattorilta. |
+
+### Kanavien lukitus
+
+| Komento | Prototyyppi | Kuvaus |
+|---|---|---|
+| [`/lock`](./features/channel-lock.md#lock) | `/lock [#channel] [duration] [reason] [--silent]` | Lukitsee kanavan viestien lähettämisen estämiseksi (kesto valinnainen). |
+| [`/unlock`](./features/channel-lock.md#unlock) | `/unlock [#channel] [reason] [--silent]` | Avaa aiemmin lukitun kanavan lukituksen. |
+| [`/slowmode`](./features/moderation.mdx#slowmode) | `/slowmode (delay) [duration] [#channel] [reason] [--silent]` | Ottaa käyttöön tai muokkaa kanavan hidastilaa (käyttöajan kesto valinnainen). |
+
+## Rangaistushistoria {#sanctions}
+
+| Komento | Prototyyppi | Kuvaus |
+|---|---|---|
+| [`/sanctions search`](./features/sanctions.mdx#search) | `/sanctions search [@user] [@moderator] [type] [reason] [date] [status] [moderator_type] [public]` | Hakee historiasta suodattimilla (käyttäjä, moderaattori, tyyppi, päivämäärä, tila…). |
+| [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id) [public]` | Näyttää rangaistuksen tiedot. |
+| [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | Muokkaa olemassa olevan rangaistuksen syytä tai kestoa. |
+| [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | Poistaa rangaistuksen historiasta. |
+| [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason] [type] [@moderator] [moderator_type] [status]` | Tyhjentää jäsenen tai koko palvelimen rekisterin (vain omistaja), tarvittaessa suodatettuna. Käynnissä olevat rangaistukset säilytetään. |
+| [`/sanctions stats`](./features/sanctions.mdx#stats) | `/sanctions stats [period] [@moderator] [public]` | Palvelimen rangaistustilastot 7 päivästä 12 kuukauteen: kaavio, tyypit sekä eniten mukana olleet moderaattorit ja jäsenet. |
+| [`/my-sanctions`](./features/utilities.mdx#my-sanctions) | `/my-sanctions` | Antaa jäsenen tarkastella omia rangaistuksiaan. |
+| [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | Yhdistää saman henkilön tilit niin, että ne jakavat rangaistuksensa (Identity Update, kokeilussa, saatavilla betassa). |
+
+## Anti-raid {#antiraid}
+
+| Komento | Prototyyppi | Kuvaus |
+|---|---|---|
+| [`/raidmode`](./features/raid-mode.md#raid-mode) | `/raidmode [status] [duration]` | Ottaa käyttöön tai poistaa käytöstä raid-tilan, joka estää tai suodattaa uudet saapujat. |
+| [`/joinlock`](./features/join-lock.mdx) | `/joinlock [status]` | Sulkee palvelimen uusilta jäseniltä toistaiseksi. |
+| [`/dmlock`](./features/dm-lock.mdx) | `/dmlock` | Ottaa käyttöön tai poistaa käytöstä palvelimen yksityisviestien pysyvän sulun. |
+| [`/dmlock-info`](./features/dm-lock.mdx#info) | `/dmlock-info` | Kertoo jäsenille yksityisviestien sulun tilan. |
+
+## Tunnistautuminen {#auth}
+
+| Komento | Prototyyppi | Kuvaus |
+|---|---|---|
+| [`/auth`](./features/authentication-manager.mdx#auth) | `/auth [role]` | Tunnistaudu saadaksesi suojatun roolin. |
+| [`/auth-profile`](./features/authentication-manager.mdx#auth-profile) | `/auth-profile` | Hallinnoi omaa tunnistautumisprofiiliasi (PIN, OTP, passkeyt). |
+| [`/auth-settings`](./features/authentication-manager.mdx#auth-settings) | `/auth-settings` | Määrittää suojatut roolit ja valtuutetut käyttäjät. |
+
+## Bypass {#bypass}
+
+| Komento | Prototyyppi | Kuvaus |
+|---|---|---|
+| [`/bypass captcha`](./features/captcha.md#bypass) | `/bypass captcha [@user]` | Sallii käyttäjän liittyä ilman captchaa. |
+| [`/bypass minage`](./features/onboarding.md#bypass-minage) | `/bypass minage [@user]` | Sallii käyttäjän liittyä ilman tilin vähimmäisiän täyttymistä. |
+| [`/bypass raid`](./features/raid-mode.md#bypass-raid) | `/bypass raid [@user]` | Sallii käyttäjän liittyä raid-tilasta huolimatta (vaatii palvelimelta poistamisen tilan). |
+| [`/bypass bot`](./features/onboarding.md#bypass-bot) | `/bypass bot [bot]` | Sallii botin liittyä bottien poistosta huolimatta (palvelimen omistaja). |
+
+## Apuohjelmat {#utilities}
+
+| Komento | Prototyyppi | Kuvaus |
+|---|---|---|
+| [`/userinfo`](./features/utilities.mdx#userinfo) | `/userinfo [@user]` | Näyttää käyttäjän tiedot. |
+| [`/serverinfo`](./features/utilities.mdx#serverinfo) | `/serverinfo` | Näyttää palvelimen tiedot. |
+| [`/discord-sanctions`](./features/utilities.mdx#discord-sanctions) | `/discord-sanctions [@user]` | Näyttää käyttäjän Discord-rangaistukset (DSA) tai ilman käyttäjää yleiset tilastot. |
+| [`/inviteinfo`](./features/utilities.mdx#inviteinfo) | `/inviteinfo (invite)` | Näyttää Discord-kutsun tiedot (koodi tai linkki). |
+| [`/invites`](./features/invites.md) | `/invites` | Näyttää palvelimen kutsutilastot suhteessa 1 000 kutsun rajaan ja luo edistyneitä kutsuja. |
+| [`/roleinfo`](./features/utilities.mdx#roleinfo) | `/roleinfo (@&role)` | Näyttää roolin kortin: vaaralliset oikeudet, kanavakohtaiset ohitukset, roolia käyttävät asetukset. |
+| [`/channel info`](./features/utilities.mdx#channel-info) | `/channel info [#channel]` | Näyttää kanavan kortin: pääsy, roolien ohitukset, kanavaa käyttävät asetukset. |
+| [`/emojis info`](./features/utilities.mdx#emojis-info) | `/emojis info (emoji)` | Näyttää emojin kortin: tekijä, sallitut roolit, paikat palvelimella. |
+| [`/emojis roles`](./features/utilities.mdx#emojis-roles) | `/emojis roles (emoji)` | Valitsee roolit, jotka voivat käyttää palvelimen emojia. |
+| [`/prune`](./features/utilities.mdx#prune) | `/prune [duration]` | Poistaa passiiviset jäsenet palvelimelta interaktiivisen valikon kautta. |
+| [`/channel duplicate`](./features/utilities.mdx#channel-duplicate) | `/channel duplicate (#channel)` | Monistaa kanavan asetuksineen ja oikeuksineen. |
+| [`/channel clear`](./features/utilities.mdx#channel-clear) | `/channel clear (#channel)` | Poistaa kanavan ja luo sen uudelleen identtisenä. |
+| [`/block add`](./features/utilities.mdx#block-add) | `/block add [@user] [reason]` | Estää käyttäjää käyttämästä tiettyjä toimintoja. |
+| [`/block remove`](./features/utilities.mdx#block-remove) | `/block remove [@user] [reason]` | Poistaa käyttäjän eston. |
+| [`/block list`](./features/utilities.mdx#block-list) | `/block list` | Luettelee estetyt käyttäjät. |
+| [`/report`](./features/reports.md) | `/report (@member)` | Antaa jäsenten ilmoittaa jäsenestä moderointitiimille (syy kirjoitetaan ikkunaan). |
+
+## Tiedot ja ohje {#info}
+
+| Komento | Prototyyppi | Kuvaus |
+|---|---|---|
+| [`/about`](./readme.mdx) | `/about` | Näyttää yleistä tietoa RaidProtectista. |
+| [`/help`](./readme.mdx) | `/help` | Näyttää RaidProtectin yleisohjeen. |
+| [`/invite`](./useful-links/index.mdx) | `/invite` | Näyttää hyödylliset linkit (kutsu, tuki, botin sivu). |
+| [`/transparency`](./features/transparency.md#command) | `/transparency` | Näyttää palvelimen viimeisimmän moderoinnin läpinäkyvyysraportin. |
+| [`/changelog`](./changelog.mdx) | `/changelog` | Näyttää RaidProtectin muutosloki. |
+| [`/feedback`](./features/utilities.mdx#feedback) | `/feedback` | Lähettää palautteen, ehdotuksen tai bugi-ilmoituksen. |
+| [`/privacy`](./features/utilities.mdx#privacy) | `/privacy` | Näyttää, mitä RaidProtect säilyttää tällä palvelimella. |
+
+## Kontekstivalikot {#context-menus}
+
+Jotkin toiminnot avataan hiiren kakkospainikkeella **Sovellukset**-valikosta:
+
+- Jäsenestä: **Avaa Modview** ([moderointinäkymä](./features/moderation.mdx#modview)), **Rankaise käyttäjää** ([rangaistus yhdessä ikkunassa](./features/moderation.mdx#context-menu)), **Discord-rangaistukset** ([Discord-rangaistukset](./features/utilities.mdx#discord-sanctions)), **Lähetä captchaan** ([lähetys takaisin captchaan](./features/captcha.md#reverify)) ja **Ilmoita käyttäjä** ([ilmoitus](./features/reports.md)).
+- Viestistä: **Ilmoita viesti** ([ilmoitus](./features/reports.md)).
+
+---
+
+## ⚙️ Kaksi tapaa käyttää komentoa {#usage}
+
+Yleiset moderointikomennot ovat olemassa kahdessa muodossa: vinoviivakomentona ja viestinä etuliitteen kanssa. Muita, kuten `/sanctions`, `/snipe` tai `/audit`, voi käyttää vain vinoviivakomentoina. [Viestikomentojen luettelosta](./guides/prefix.md#activated) näet, mitkä niistä hyväksyvät etuliitteen.
+
+### Vinoviivakomennot: yksinkertaisin tapa {#slash}
+
+Kirjoita kanavalla `/`, valitse komento, ja **Discord kysyy jokaista parametria omalla käyttöliittymällään** (käyttäjävalitsin, kanavavalitsin, kestojen automaattinen täydennys jne.). Tämä on suositeltu oletustapa: sinun ei tarvitse muistaa mitään.
+
+```
+/ban @member reason: huijausspämmi
+```
+
+### Viestikomennot: monimutkaisin tapa {#prefix}
+
+Kun [viestikomennot on otettu käyttöön komennossa `/settings`](./guides/prefix.md), voit kirjoittaa komentoja myös tavallisina viesteinä (`?ban …`, `?kick …` jne.). Graafista käyttöliittymää ei ole: sinun on **osattava syntaksi** (paikka-argumentit, nimetyt liput, vapaa argumentti rivin lopussa). Vastineeksi se on nopeampaa näppäimistöllä moderaattoreille, jotka hallitsevat komennot.
+
+#### Paikka-argumentit
+
+Annetaan prototyypin järjestyksessä ilman nimeä. Nämä ovat komennon pääargumentit.
+
+```
+?ban 123456789012345678
+?slowmode 10s
+```
+
+#### Nimetyt liput (`--name=value`)
+
+Toissijaisille asetuksille. Liput voi sijoittaa **minne tahansa** komentoon, missä järjestyksessä tahansa.
+
+- `--silent` (totuusarvo): ottaa asetuksen yksinkertaisesti käyttöön.
+- `--delete-messages=7d`: antaa asetukselle arvon.
+
+```
+?ban @member --delete-messages=7d --silent porttikiellon syy
+?tempban @member 1d --silent hän teki sen uudelleen
+```
+
+#### ”Rest”-argumentti (vapaa teksti)
+
+Joidenkin komentojen viimeinen argumentti (tyypillisesti `[reason]`) kerää **kaiken, minkä kirjoitat sen jälkeen**, välilyönnit mukaan lukien, ilman lainausmerkkejä.
+
+```
+?warn @member rikoit taas palvelimen sääntöä 3
+```

@@ -1,0 +1,60 @@
+---
+title: Dokumentáció
+sidebar_label: Olvass el
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['Captcha', 'RaidMode', 'Anti-spam', 'Szankciók']} />
+</div>
+
+Ez a dokumentáció azt mutatja be, hogyan működik a RaidProtect. Írd meg nekünk bátran az észrevételeidet, hogy tovább javíthassuk.
+Ne felejts el [csatlakozni a Discord-szerverünkhöz](https://raidprotect.bot/discord), hogy értesülj a projekt újdonságairól. Ott a support csapatunkkal is kapcsolatba léphetsz, aki válaszol a bot használatával kapcsolatos kérdéseidre. 😄
+
+## 🚀 Első lépések a RaidProtecttel {#start}
+
+A RaidProtect használatához mindössze meg kell hívnod a szerveredre az alábbi linkkel.
+
+<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'A RaidProtect meghívása' }} />
+<br />
+
+:::danger
+Vigyázat, a **RaidProtect nevével** **másolatok** is keringenek: a botot kizárólag a hivatalos oldalunkról hívd meg.
+:::
+
+### Előfeltételek {#requirement}
+
+A RaidProtect megfelelő működéséhez:
+1. **Add meg az Adminisztrátor jogosultságot** a RaidProtectnek. Így automatikusan moderálhatja az összes csatornádat.
+2. **Helyezd a szerepkörét a szervered adminisztrátorainak szintjére.** A jogosultságrendszer nem engedi, hogy a RaidProtect szankcionálja azokat a felhasználókat, akiknek a szerepköre magasabban van nála.
+
+### Telepítés {#install}
+
+Miután hozzáadtad a RaidProtectet a szerveredhez, futtasd a [`/setup`](./setup.md#install) parancsot.
+
+<DocCard item={{ type: 'link', href: '/docs/setup', docId: 'setup', label: 'Vezetett telepítés' }} />
+<br />
+
+:::note
+Ha nem szeretnél időt vesztegetni (vagy sietsz), elég elolvasnod a [`/setup` parancs](./setup.md#recommended) útmutatását, amely összefoglalja az egyes funkciók legfontosabb tudnivalóit.
+:::
+
+### Használat {#use}
+
+A dokumentáció egyes szakaszaiban megismerheted a RaidProtect összes funkcióját.
+
+:::info
+A dokumentációban a parancsok paraméterei így néznek ki: `(kötelező)`, ha kötelezőek, és `[opcionális]`, ha nem kötelezőek.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/language', docId: 'language', label: 'Elérhető nyelvek' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/features', label: 'A funkciók', description: 'Az egyes funkcióink dokumentációja.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/guides', label: 'Útmutatóink', description: 'Útmutatók, amelyek a lehető legjobban segítenek.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/useful-links', label: 'Hasznos linkek', description: 'A RaidProtect különféle hasznos linkjei.' }} />
+<br />

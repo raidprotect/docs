@@ -1,0 +1,102 @@
+---
+title: Zablokováno 40 000 napadených účtů na Discordu + nový HoneyPot
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-april-2026
+date: 2026-05-01
+image: ./assets/rp-scamlens-2-month-recap.webp
+description: "Bilance dubna 2026 na Discordu: ScamLens smazal 1,4 milionu podvodných obrázků a odhalil 40 000 napadených účtů. Spouštíme také HoneyPot, protispamový kanál-past, který doplňuje ScamLens tím, že chytá dosud nezařazené podvody a další druhy spamu (odkazy, zmínky, textové raidy)."
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Bilance dubna 2026 na **355 000 discordových serverech** chráněných RaidProtectem (od 21. března do 1. května 2026): ScamLens **smazal 1,4 milionu podvodných obrázků** a odhalil **40 000 napadených účtů na Discordu**. Spouštíme také **HoneyPot**, nový **protispamový kanál-past**, který doplňuje ScamLens tím, že chytá **dosud nezařazené podvody** a další formy automatizovaného spamu (odkazy, zmínky, textové raidy).
+
+![RaidProtect: Počasí hrozeb, duben 2026](./assets/rp-scamlens-2-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Připomenutí: ScamLens, ochrana RaidProtectu proti podvodným obrázkům {#what-is-scamlens}
+
+ScamLens je modul RaidProtectu, **ochranného bota pro Discord**, který bojuje proti **podvodným obrázkům**. Analyzuje každý obrázek v reálném čase a automaticky maže ty, které označí za podvodné: **krypto podvody**, **falešné soutěže se slavnými osobnostmi** (MrBeast, Elon Musk, Kick, Stake…), **falešné reklamy na online kasina**. Nemusíte psát žádná pravidla ani udržovat černou listinu: stačí [přidat RaidProtect](https://raidprotect.bot/invite) a ScamLens se zapne ve výchozím nastavení.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Bilance ScamLens od 14. února 2026 {#stats}
+
+Kumulativní údaje od [předčasného zapnutí ScamLens](/cs/blog/scamlens-early-activation) dne <Timestamp value={1771023600} format="D" /> na **355 000 discordových serverech** chráněných RaidProtectem:
+
+| **Ukazatel (kumulativně od 14. února)** | **21. března 2026** | **1. května 2026** | **Změna** |
+|---|---|---|---|
+| Analyzované obrázky (unikátní) | 162 000 | **890 000** | **+450 %** |
+| Odhalené podvodné obrázky (unikátní) | 62 000 | **82 000** | +32 % |
+| Smazané podvodné obrázky | 260 000 | **1 400 000** | **+440 %** |
+| Odhalené napadené účty na Discordu | 15 000 | **40 000** | **+167 %** |
+
+Počet smazaných obrázků **vzrostl více než pětinásobně**: [rozšířené pokrytí](/cs/blog/scamlens-1-month-recap#coverage) nyní zachytává obrázky, které se analýze vymykaly z technických důvodů spojených s CDN Discordu. Katalog unikátních obrázků roste jen o 32 %, protože útočníci neustále obměňují několik **vizuálních skupin** (ořezy, filtry, úpravy).
+
+V tomto období se objevila **varianta se 2 obrázky** (místo 4). ScamLens ji pokrývá a už zachytil několik **špiček kolem 2 000 smazání za minutu**. Každý obrázek se zpracuje za **~400 ms**, tedy dřív, než ho většina členů stihne vůbec spatřit.
+
+---
+
+## 🆕 Novinky {#updates}
+
+### ⏱️ Automatický 24hodinový timeout {#scamlens-timeout}
+
+Každému účtu, který ScamLens označí, teď automaticky udělujeme **timeout na 24 hodin**. Skutečný majitel (téměř vždy oběť napadení) tak má čas získat účet zpět a odříznout útočníky.
+
+### 🍯 HoneyPot RaidProtectu {#honeypot}
+
+**[HoneyPot na Discordu](https://docs.raidprotect.bot/features/honeypot)** (neboli „kanál-past“) je kanál, do kterého nemá psát žádný skutečný člen. **Napadené účty** a **spamboti** naopak rozesílají svůj obsah (obrázky, odkazy, zmínky, pingy) do **všech kanálů** bez rozmyslu, tedy i do pasti. Každá zpráva, která tam přistane, spustí **automatickou sankci**, ať obsahuje cokoli.
+
+**RaidProtect má teď vlastní HoneyPot.** V [`/settings` → **HoneyPot**](https://docs.raidprotect.bot/features/honeypot) bot kanál vytvoří, umístí ho na začátek serveru a zveřejní v něm přeložené varování.
+
+#### Proč HoneyPot od RaidProtectu a ne jiný? {#honeypot-vs-others}
+
+Náš HoneyPot je **přímo propojený se ScamLens**:
+
+- **ScamLens jde první.** Pokud je obrázek odeslaný do pasti už známý, smaže se a HoneyPot se **nespustí**: nechá zasáhnout ScamLens.
+- **HoneyPot obohacuje ScamLens.** Každý nový obrázek chycený v kanálu-pasti doplní náš katalog, který pak vlnu zablokuje **na všech 355 000 chráněných serverech**.
+
+#### Co pokrývá který {#scamlens-honeypot}
+
+- **ScamLens** = známé podvodné obrázky, smazání a timeout na 24 hodin.
+- **HoneyPot** = všechno ostatní: **spam odkazů, textové raidy, hromadné zmínky, boti** a **nové obrázky**, které ještě nebyly rozpoznány.
+
+ScamLens je zapnutý ve výchozím nastavení. **Zapnutí HoneyPotu nic nerozbije**, jen zacelí slepá místa.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Proč můj účet na Discordu posílá zprávy sám od sebe? {#compte-discord-envoie-messages-seul}
+Váš účet byl pravděpodobně **napaden**. Podvodníci ukradnou **autentizační token** (falešný web, nakažený software, škodlivé rozšíření) a pomocí něj spamují podvodné obrázky na všech serverech, kde jste. Změňte si heslo k Discordu, zapněte **dvoufázové ověření** a zrušte aktivní relace.
+
+#### Co dělat, když jeden z mých členů šíří krypto podvod? {#membre-diffuse-scam-crypto}
+Nebanujte ho: téměř vždy jde o **napadený účet**, ne o zlomyslného uživatele. Kontaktujte ho soukromě, aby svůj účet zabezpečil. ScamLens už obrázek maže za běhu a skutečného majitele netrestá.
+
+#### Jak poznat falešnou krypto reklamu na Discordu? {#reconnaitre-fausse-promo-crypto}
+Každý krypto **„dárek“**, **online kasino** s logem celebrity nebo **zázračná investice** je podvod. Discord nikdy nerozdává kryptoměny a žádná seriózní značka nespamuje na více serverech najednou.
+
+#### Co je HoneyPot na Discordu? {#qu-est-ce-qu-un-honeypot}
+**HoneyPot** (neboli kanál-past) je kanál, který vidí všichni, ale **žádný skutečný člen do něj nemá psát**. Každá zpráva, která tam přistane, je nutně automatizovaný spam: RaidProtect účet automaticky sankcionuje (ban, softban, vyhození, timeout, jail nebo mute, podle vašeho výběru).
+
+#### Jak zapnout HoneyPot na svém discordovém serveru? {#activer-honeypot}
+[Přidejte RaidProtect](https://raidprotect.bot/invite), zadejte `/settings` → **HoneyPot** a pak „**Vytvořit kanál**“. Bot vytvoří kanál-past, umístí ho na začátek serveru a zveřejní přeložené varování. Podrobnosti najdete v [dokumentaci](https://docs.raidprotect.bot/features/honeypot).
+
+#### Chrání RaidProtect automaticky před spamem? {#raidprotect-spam-auto}
+Ano. [Přidejte RaidProtect](https://raidprotect.bot/invite) s doporučenými oprávněními: **ScamLens je ve výchozím nastavení zapnutý** a maže podvodné obrázky za ~400 ms. **HoneyPot** se zapne jedním kliknutím v `/settings` a zacelí slepá místa (spam odkazů, textové raidy, nové formáty obrázků).
+
+---
+
+:::tip 📚 Užitečné odkazy
+- 🔗 [Přidat RaidProtect na váš server](https://raidprotect.bot/invite)
+- 📘 [Dokumentace HoneyPotu](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Poslat návrh](https://suggestions.raidprotect.bot/)
+- 📣 [Připojit se k našemu discordovému serveru](https://raidprotect.bot/discord)
+:::

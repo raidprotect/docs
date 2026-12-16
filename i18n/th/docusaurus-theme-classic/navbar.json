@@ -1,0 +1,34 @@
+{
+  "logo.alt": {
+    "message": "RaidProtect",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Accueil": {
+    "message": "หน้าแรก",
+    "description": "Navbar item with label Accueil"
+  },
+  "item.label.Documentation": {
+    "message": "เอกสาร",
+    "description": "Navbar item with label Documentation"
+  },
+  "item.label.Suggestions": {
+    "message": "ข้อเสนอแนะ",
+    "description": "Navbar item with label Suggestions"
+  },
+  "item.label.Blog": {
+    "message": "บล็อก",
+    "description": "Navbar item with label Blog"
+  },
+  "item.label.Premium": {
+    "message": "พรีเมียม",
+    "description": "Navbar item with label Premium"
+  },
+  "item.label.Support": {
+    "message": "ซัพพอร์ต",
+    "description": "Navbar item with label Support"
+  },
+  "item.label.Ajouter le bot": {
+    "message": "เพิ่มบอท",
+    "description": "Navbar item with label Ajouter le bot"
+  }
+}

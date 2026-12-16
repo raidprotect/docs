@@ -1,0 +1,336 @@
+---
+title: Authentication Manager
+description: "Authentication Manager RaidProtect chroni dostęp do wrażliwych ról prawdziwą weryfikacją tożsamości: passkeys, kodem PIN i OTP."
+---
+
+import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+<AuthenticationManagerMockup />
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+
+**Authentication Manager** (AM) RaidProtect chroni dostęp do Twoich najbardziej wrażliwych ról Discorda prawdziwą weryfikacją tożsamości. Dzięki passkeys (WebAuthn), kodom PIN i OTP członek otrzymuje [wrażliwą rolę](/pl/learn/least-privilege) dopiero po uwierzytelnieniu i tylko na ograniczony czas. Na Discordzie moduł jest wyświetlany pod nazwą „**Authentication Manager**”.
+
+## ❓ Jak działa Authentication Manager? {#working}
+
+Authentication Manager opiera się na **rolach chronionych** i **sesjach tymczasowych**. Gdy administrator chroni rolę za pomocą AM:
+
+1. Rola Discorda nie jest już nadawana na stałe: aby ją otrzymać, trzeba się uwierzytelnić.
+2. Uprawnieni członkowie uwierzytelniają się komendą `/auth` (lub przyciskiem „**Weź rolę**” w [panelu staffu](./display.mdx#staff)).
+3. Tworzona jest **sesja tymczasowa** na czas ustawiony dla roli.
+4. Gdy sesja wygaśnie, automatycznie odbieramy rolę.
+
+:::info
+Każdy członek musi najpierw utworzyć swój **profil uwierzytelniania** komendą `/auth-profile`, zanim będzie mógł się uwierzytelnić.
+:::
+
+Podczas sesji akcje członka na Discordzie (bany, usuwanie wiadomości, przypinanie, zmiany kanałów…) są zapisywane w dzienniku AM razem z ich celem: wiesz, co zostało zrobione przy użyciu każdej chronionej roli.
+
+## 🔐 Stopnie zabezpieczeń {#grades}
+
+Każda metoda uwierzytelniania daje **stopień zabezpieczeń**. Każda chroniona rola wymaga minimalnego stopnia, który członek musi osiągnąć.
+
+| **Stopień**                                                                 | **Warunek**                           |
+| --------------------------------------------------------------------------- | ------------------------------------- |
+| <Icon src="/img/icons/RankS.svg" alt="icon RankS" title=":securityRankS:"/> | Co najmniej jeden zarejestrowany passkey |
+| <Icon src="/img/icons/RankA.svg" alt="icon RankA" title=":securityRankA:"/> | Włączony kod OTP (2FA)                |
+| <Icon src="/img/icons/RankB.svg" alt="icon RankB" title=":securityRankB:"/> | Wzmocniony PIN z co najmniej 8 cyfr   |
+| <Icon src="/img/icons/RankC.svg" alt="icon RankC" title=":securityRankC:"/> | Wzmocniony PIN z co najmniej 6 cyfr   |
+| <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | Prosty PIN z co najmniej 6 cyfr       |
+| <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | Prosty PIN z co najmniej 4 cyfr       |
+
+:::tip
+Automatycznie uwzględniany jest najwyższy stopień spośród skonfigurowanych metod. Na przykład jeśli masz prosty PIN (stopień D) i passkey (stopień S), Twój stopień to **S**.
+:::
+
+## 🛡️ Metody uwierzytelniania {#methods}
+
+<SeparatedBox>
+<Tabs>
+<TabItem value="pin" label="PIN" default>
+
+Kod PIN to najprostsza metoda. Dostępne są dwa tryby:
+
+- **Prosty PIN**: zwykłe wpisanie w oknie (4 do 12 cyfr).
+- **Wzmocniony PIN**: klawiatura numeryczna, na której klawisze zmieniają miejsce przy każdym wpisaniu (6 do 12 cyfr), aby osoba trzecia nie mogła odgadnąć Twojego kodu, patrząc, jak go wpisujesz.
+
+:::warning
+Zbyt proste PIN-y są odrzucane: powtarzające się cyfry, ciągi rosnące lub malejące oraz popularne wzorce.
+:::
+
+</TabItem>
+<TabItem value="otp" label="OTP (kod 2FA)">
+
+OTP korzysta ze standardu TOTP (Time-based One-Time Password) i jest zgodny z aplikacjami uwierzytelniającymi, takimi jak [Google Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2), [Authy](https://authy.com/), [1Password](https://1password.com/), [Dashlane](https://www.dashlane.com/) czy [Bitwarden](https://bitwarden.com/).
+
+- Kod 6-cyfrowy odnawiany co 30 sekund.
+
+</TabItem>
+<TabItem value="passkey" label="Passkey (WebAuthn)">
+
+Passkeys zapewniają najwyższy poziom bezpieczeństwa (stopień S). Uwierzytelnianie odbywa się w przeglądarce za pomocą:
+
+- **Odcisku palca** lub **rozpoznawania twarzy** (Touch ID, Face ID, Windows Hello).
+- **Fizycznego klucza bezpieczeństwa** (YubiKey itp.).
+
+Gdy używasz passkey, w przeglądarce otwiera się zewnętrzny link, w języku Twojego Discorda. Po zatwierdzeniu weryfikacji otrzymujesz rolę.
+
+</TabItem>
+</Tabs>
+</SeparatedBox>
+
+## 👤 Profil uwierzytelniania (`/auth-profile`) {#auth-profile}
+
+Komenda `/auth-profile` zarządza Twoim osobistym profilem uwierzytelniania. Działa na każdym serwerze i w wiadomościach prywatnych, a Twój profil jest wszędzie taki sam.
+
+<Settings start="authProfile" />
+
+### Pierwsze użycie {#onboarding}
+
+Przy pierwszym użyciu ekran powitalny przedstawia stopnie, sesje tymczasowe i metody. Kliknij „**Dalej**”, aby skonfigurować pierwszą metodę.
+
+### Zarządzanie uwierzytelnianiem {#manage-methods}
+
+W swoim profilu możesz:
+
+- Dodać, zmienić lub usunąć **kod PIN** (prosty lub wzmocniony).
+- Włączyć **kod 2FA** (OTP) za pomocą kodu QR lub klucza tajnego, wygenerować go ponownie lub usunąć.
+- Dodać **passkey** ze strony rejestracji albo usunąć któryś z nich. Każdy passkey pokazuje nazwę urządzenia i datę ostatniego użycia.
+- **Zmienić nazwę** passkey: przycisk „**Edytuj Passkey**”, obok „**Dodaj**”, otwiera okno z Twoimi passkeys i nową nazwą do nadania (na przykład `MacBook`, `iPhone`, `YubiKey`). Zmiana nazwy jest zapisywana w Twoim dzienniku audytu.
+
+Jeśli masz już jakąś metodę, prosimy o uwierzytelnienie się przed dodaniem lub zmianą kolejnej. Dół profilu przypomina Twój stopień i metodę, którą warto dodać, aby wejść o stopień wyżej.
+
+:::info
+Usunięcie metody może obniżyć Twój stopień. Dostęp do ról, które wymagają wyższego stopnia, zostanie wtedy wyłączony.
+:::
+
+### Aktywne sesje {#profile-sessions}
+
+Twoje aktywne sesje wraz z terminem wygaśnięcia są wyświetlane w panelu komendy [`/auth`](#sessions) na każdym serwerze.
+
+### Dziennik audytu {#profile-audit}
+
+Twój profil pokazuje 3 ostatnie akcje wykonane na Twoim koncie. Przycisk „**Pokaż wszystkie logi**” otwiera pełny dziennik z podziałem na strony, wraz z serwerem, którego dotyczą.
+
+### Reset konta {#reset}
+
+Przycisk „**Zapomniałem moich auth**” całkowicie resetuje Twoje konto. Ta akcja:
+
+- usuwa wszystkie Twoje metody uwierzytelniania (PIN, 2FA, passkeys);
+- wyłącza Twój dostęp do chronionych ról na wszystkich serwerach;
+- wymusza ponowną konfigurację wszystkiego.
+
+:::danger
+Tej akcji nie można cofnąć. Cały Twój dostęp zostaje natychmiast odebrany.
+:::
+
+## 🔑 Uwierzytelnianie (`/auth`) {#auth}
+
+Komenda `/auth` pozwala się uwierzytelnić, aby otrzymać chronioną rolę.
+
+Użyj komendy: ```/auth [role]```
+
+### Przebieg uwierzytelniania {#auth-flow}
+
+1. Użyj komendy `/auth` na serwerze albo kliknij „**Weź rolę**” w panelu staffu.
+2. Menu pokazuje dostępne role wraz z wymaganym stopniem i czasem sesji.
+3. Wybierz jedną lub kilka ról (do 10). Jedno uwierzytelnienie, na poziomie najbardziej wymagającej z nich, otwiera wszystkie.
+4. Wybierz metodę uwierzytelniania spośród tych, które osiągają stopień roli.
+5. Przeprowadź weryfikację (PIN, OTP lub passkey).
+6. Jeśli się powiedzie, nadajemy Ci rolę lub role Discorda i tworzymy sesję dla każdej z nich. Sesje są zapisywane w logach Authentication Managera.
+
+:::info
+W menu pojawiają się tylko role, do których jesteś przypisany ze statusem **Aktywny**.
+:::
+
+### Zarządzanie sesjami {#sessions}
+
+Panel `/auth` wyświetla Twoje aktywne sesje. Dla każdej z nich możesz:
+
+- **Przedłuż sesję**: uwierzytelnij się ponownie, aby zacząć od pełnego czasu.
+- **Rozłącz**: sesja zostaje natychmiast cofnięta, a rola Discorda odebrana.
+
+### Bezpieczeństwo {#auth-security}
+
+- **Ostrzeżenie**: komunikat ostrzegawczy pojawia się po 3 nieudanych próbach.
+- **Blokada**: po 5 niepowodzeniach Twoje konto jest blokowane na 1 godzinę.
+- **Reset**: po 10 niepowodzeniach Twoje konto jest resetowane, a cały dostęp odebrany.
+
+## ⚙️ Konfiguracja serwera {#auth-settings}
+
+Panel konfiguracji Authentication Managera otwiera się na dwa sposoby:
+
+1. Użyj [komendy `/settings`](../setup.md#settings).
+2. Otwórz zakładkę „**Ochrona**”.
+3. Kliknij „**Konfiguruj**” obok „**Authentication Manager**”.
+
+Panel zastępuje wtedy tablicę, z przyciskiem „**Wstecz**”, który wraca do zakładki Ochrona. Możesz też użyć bezpośrednio komendy `/auth-settings`, która otwiera ten sam panel.
+
+<Settings start="auth" />
+
+:::info
+Komenda `/auth-settings` jest domyślnie zarezerwowana dla administratorów. Aby zarządca niebędący administratorem mógł z niej korzystać, zezwól mu na to w **Ustawienia serwera > Integracje > RaidProtect**.
+:::
+
+### Uprawnienia {#permissions}
+
+| **Rola**        | **Dostęp**                                                                |
+| --------------- | ------------------------------------------------------------------------- |
+| Właściciel      | Pełny dostęp                                                              |
+| Administrator   | Pełny dostęp (chyba że uprawnienie Administrator pochodzi z roli chronionej przez AM) |
+| Zarządca        | Ograniczony dostęp: musi się uwierzytelnić, zarządza tylko rolami i użytkownikami znajdującymi się poniżej niego, nie może zmieniać konfiguracji serwera |
+
+#### Uwierzytelnianie zarządców {#manager-auth}
+
+Zarządca, który nie jest ani właścicielem, ani administratorem, musi się uwierzytelniać przy każdym otwarciu panelu. Proponujemy mu metody, które osiągają **minimalny stopień zarządców**: „**Uwierzytelnij PIN-em**”, „**Uwierzytelnij kodem OTP**” lub „**Uwierzytelnij Passkey**”. Wzmocniony PIN wpisuje się na klawiaturze z pomieszanymi klawiszami.
+
+Obowiązują te same zabezpieczenia co przy `/auth`: ostrzeżenie po 3 niepowodzeniach, blokada na godzinę po 5 niepowodzeniach, reset konta po 10 niepowodzeniach.
+
+### Ustawienia serwera {#server-settings}
+
+Kliknij „**Edytuj**” obok „**Konfiguracja serwera**”, aby otworzyć okno „**Konfiguracja uwierzytelniania serwera**”:
+
+- **Domyślny czas sesji**: czas proponowany dla nowych ról, w formacie `30m`, `2h` lub `1d`. Do 8 godzin w wersji bezpłatnej, do 24 godzin w wersji [premium](/pl/premium). Domyślnie: 10 minut.
+- **Domyślny minimalny stopień**: stopień proponowany dla nowych ról. Domyślnie: A.
+- **Minimalny stopień zarządców**: stopień, który zarządca musi osiągnąć, aby otworzyć panel. Domyślnie: A.
+- **URL webhooka (puste = usuń)**: webhook Discorda, który odbiera logi AM (opcjonalnie). Akceptowane są tylko adresy URL webhooków Discorda.
+
+Zarządcy nie mogą zmieniać tych ustawień.
+
+### Zakładka Role {#roles-tab}
+
+Zakładka Role wyświetla Twoje chronione role wraz z ich stopniem, czasem sesji i liczbą użytkowników. Pod zakładkami blok „**Ostatnie sesje**” pokazuje najnowszą, a „**Pokaż wszystko**” otwiera listę wszystkich sesji.
+
+:::info
+**Limity:** 3 role w wersji bezpłatnej, 10 ról w wersji [premium](/pl/premium). Wyłączone role nadal zajmują miejsce.
+:::
+
+#### Dodawanie roli {#add-role}
+
+1. Otwórz panel Authentication Managera (zobacz [powyżej](#auth-settings)).
+2. W zakładce „**Role**” kliknij „**Dodaj**”.
+3. Wybierz **rolę Discorda** do ochrony.
+4. Wybierz **minimalny stopień zabezpieczeń**.
+5. Podaj **czas sesji**.
+6. Wybierz **strategię** (zobacz poniżej).
+7. Wykrywamy członków, którzy mają już tę rolę: popraw wybór, a potem kliknij „**Wyślij zaproszenia**” (lub „**Pomiń**”).
+
+Każdy wybrany członek zostaje powiązany z rolą ze statusem **Aktywny**, jeśli jego stopień wystarcza, a w przeciwnym razie **Zaproszony**: dostaje wtedy wiadomość prywatną z prośbą o skonfigurowanie `/auth-profile`.
+
+<SettingsModal name="authAddRole" />
+
+Odrzucamy rolę zarządzaną przez integrację, rolę używaną we Wprowadzeniu Discorda, rolę znajdującą się powyżej roli RaidProtect lub powyżej Twojej oraz rolę, która jest już chroniona.
+
+##### Strategie {#strategies}
+
+| **Strategia** | **Efekt** |
+|---|---|
+| „**Użyj tej roli bez zmian**” | Wybrana rola od razu staje się rolą chronioną. To wybór domyślny. |
+| „**Utwórz osobną rolę z uprawnieniami**” | Tworzymy rolę `🔑 <nazwa roli>` z pierwotnymi uprawnieniami, tuż pod wybraną rolą, i opróżniamy uprawnienia pierwotnej roli. Pierwotna rola na stałe zachowuje kolor i sposób wyświetlania, a chroniona jest nowa rola. |
+
+:::tip
+Jeśli Twoja rola jest **wyświetlana osobno** na liście członków, wybierz „**Utwórz osobną rolę z uprawnieniami**”: Twoi członkowie na stałe zachowują widoczną rolę, a wrażliwe uprawnienia są nadawane tylko na czas uwierzytelnionych sesji.
+
+Przy osobnej roli uprawnienia moderacji kanałów roli wyświetlanej również przechodzą na rolę `🔑`. W przypadku roli administratora opcja „**Zachowaj widok wszystkich kanałów poza sesją**” pozostawia roli wyświetlanej widok wszystkich kanałów poza sesjami; bez niej nie widzi ona już niczego bez administratora.
+:::
+
+#### Ochrona ról administratorów z poziomu `/audit` {#audit-bulk}
+
+Kontrola ról administratorów w [audycie](./audit.md) oferuje „**Dodaj wszystkie**”: chronisz za jednym razem role administratorów, które nie są jeszcze chronione, maksymalnie 5 ról naraz i w granicach Twoich wolnych miejsc. Proponowane są tylko role znajdujące się poniżej RaidProtect i poniżej Twojej najwyższej roli.
+
+#### Edycja roli {#edit-role}
+
+Kliknij „**Edytuj**” w wierszu roli, aby otworzyć jej kartę (minimalny stopień, czas sesji, przypisani użytkownicy), a potem „**Edytuj**”, aby zmienić minimalny stopień i czas sesji.
+
+#### Włączanie / wyłączanie roli {#toggle-role}
+
+Na karcie roli „**Wyłącz**” wstrzymuje rolę bez jej usuwania: nie są już tworzone żadne sesje dla niej. Trwające sesje zostają cofnięte, a rola Discorda odebrana członkom, których dotyczy. „**Włącz**” przywraca ją do użytku, w granicach Twoich miejsc.
+
+#### Usuwanie roli {#delete-role}
+
+„**Usuń**” trwale usuwa rolę z Authentication Managera wraz ze wszystkimi przypisaniami użytkowników. Poprosimy Cię o potwierdzenie.
+
+### Zakładka Użytkownicy {#users-tab}
+
+Zakładka Użytkownicy wyświetla członków powiązanych z co najmniej jedną chronioną rolą, wraz z ich stopniem, liczbą ról i statusem zarządcy.
+
+:::info
+**Limity:** 20 użytkowników w wersji bezpłatnej, 50 w wersji [premium](/pl/premium).
+:::
+
+#### Dodawanie użytkownika {#add-user}
+
+1. Otwórz zakładkę „**Użytkownicy**”.
+2. Kliknij „**Dodaj**”.
+3. Wybierz **użytkownika** i **rolę uwierzytelniania**, którą ma otrzymać.
+
+Członek dostaje wiadomość prywatną: może od razu korzystać z roli, jeśli jego stopień wystarcza, a w przeciwnym razie jest proszony o skonfigurowanie metody o wystarczającym stopniu.
+
+:::info
+Zaproszenia są limitowane, aby uniknąć spamu. Zablokowane można wysłać ponownie później z karty członka.
+:::
+
+#### Karta użytkownika i statusy {#member-status}
+
+Kliknij „**Zarządzaj**”, aby otworzyć kartę członka: jego stopień, identyfikator, informację, czy jest zarządcą, oraz każdą z jego ról wraz ze statusem. Selektor ról pozwala dodawać je lub odbierać.
+
+| **Status**  | **Opis**                                                          |
+| ----------- | ----------------------------------------------------------------- |
+| Zaproszony  | Członek został dodany, ale jego stopień jeszcze nie wystarcza (profil do skonfigurowania) |
+| Oczekuje    | Oczekuje na zatwierdzenie: kliknij „**Zatwierdź**”                |
+| Aktywny     | Członek może się uwierzytelnić, aby otrzymać rolę                 |
+| Wyłączony   | Dostęp jest zawieszony: kliknij „**Przywróć**”, aby go przywrócić |
+
+#### Mianowanie zarządcą {#promote-manager}
+
+„**Mianuj zarządcą**” daje członkowi dostęp do panelu konfiguracji, pod warunkiem że osiąga minimalny stopień zarządców. Zarządca zarządza użytkownikami i rolami znajdującymi się poniżej niego. „**Odbierz rolę zarządcy**” odbiera mu ten dostęp.
+
+#### Usuwanie użytkownika {#delete-user}
+
+„**Usuń użytkownika**” usuwa członka ze wszystkich chronionych ról serwera. Poprosimy Cię o potwierdzenie.
+
+### Zakładka Logi {#logs-tab}
+
+Zakładka Logi wyświetla dziennik Authentication Managera z podziałem na strony: przyznane, przedłużone lub cofnięte sesje, zmiany konfiguracji… Przycisk w kształcie oka otwiera szczegóły wpisu (użytkownik, akcja, typ, data, rola i cel). Logi są też wysyłane na skonfigurowany webhook.
+
+### Sesje {#sessions-tab}
+
+Nie ma osobnej zakładki: blok „**Ostatnie sesje**” w zakładce Role pokazuje najnowszą sesję, a „**Pokaż wszystko**” otwiera listę wszystkich sesji serwera wraz z ich statusem (Aktywna, Wygasła, Cofnięta). „**Pokaż**” wyświetla szczegóły sesji i jej ostatnie akcje.
+
+### Ochrona Wprowadzenia {#onboarding-protection}
+
+Jeśli chroniona rola zostanie dodana do pytań Wprowadzenia Discorda, automatycznie usuwamy ją z pytania i zapisujemy to w logach: w przeciwnym razie każdy nowy członek mógłby otrzymać rolę bez uwierzytelnienia.
+
+### Koniec Premium {#premium-end}
+
+Po zakończeniu subskrypcji [Premium](/pl/premium) aktywne role ponad 3 są automatycznie wyłączane (najstarsze zostają zachowane), a czasy sesji dłuższe niż 8 godzin są skracane do 8 godzin.
+
+## Często zadawane pytania {#faq}
+
+### Jakie metody uwierzytelniania są dostępne?
+
+Dostępne są trzy metody: kod PIN (prosty lub wzmocniony), OTP (kod 2FA w standardzie TOTP) i passkeys (WebAuthn). Passkeys zapewniają najwyższy poziom bezpieczeństwa (stopień S).
+
+### Gdzie skonfigurować Authentication Manager?
+
+W `/settings`, w zakładce Ochrona, klikając „Konfiguruj” obok „Authentication Manager”, albo bezpośrednio komendą `/auth-settings`.
+
+### Co się dzieje, gdy sesja wygaśnie?
+
+Automatycznie odbieramy członkowi chronioną rolę. Aby otrzymać ją ponownie, musi uwierzytelnić się jeszcze raz komendą `/auth` albo przedłużyć sesję, zanim wygaśnie.
+
+### Co zrobić, jeśli zapomnę swoich danych uwierzytelniających?
+
+W swoim profilu `/auth-profile` przycisk „Zapomniałem moich auth” całkowicie resetuje Twoje konto: wszystkie Twoje metody zostają usunięte, a dostęp odebrany. Tej akcji nie można cofnąć i wymaga ona pełnej ponownej konfiguracji.
+
+### Ile ról można chronić za pomocą Authentication Managera?
+
+Możesz chronić 3 role w wersji bezpłatnej i 10 ról w wersji premium, odpowiednio dla 20 i 50 użytkowników. Sesje trwają maksymalnie 8 godzin w wersji bezpłatnej i 24 godziny w wersji premium.
+
+### Czy zarządca może zmieniać wszystko?
+
+Nie. Zarządca musi się uwierzytelniać przy każdym otwarciu panelu, zarządza tylko rolami i użytkownikami znajdującymi się poniżej niego i nie może zmieniać konfiguracji serwera.

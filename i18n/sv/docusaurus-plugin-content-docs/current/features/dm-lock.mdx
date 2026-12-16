@@ -1,0 +1,107 @@
+---
+title: Stängda DM
+description: "Stängda DM i RaidProtect blockerar varaktigt direktmeddelanden som kommer från din Discord-server, en sköld mot spam och bluffar."
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
+
+<DmLockMockup />
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Funktionen **Stängda DM** i RaidProtect låter dig stänga åtkomsten till direktmeddelanden (DM) som skickas från servern, permanent. Den går därmed förbi Discords inbyggda begränsning, som bara tillåter den här blockeringen i 24 timmar via säkerhetsåtgärden ”Pausa DM”.
+
+## 🚦 Användningsfall och rekommendationer {#recommendations}
+
+- **Servrar som utsätts för spam eller trakasserier:** Stängda DM rekommenderas särskilt för publika communityn eller communityn med stor publik, där risken för missbruk via DM är högre.
+- **Tillfälliga evenemang eller känsliga perioder:** Vid lanseringar, viktiga tillkännagivanden eller perioder med många besökare (t.ex. tävlingar, kampanjer) hjälper Stängda DM dig att förhindra försök till [nätfiske](/sv/learn/token-grabber) eller bluffar.
+- **Communityn med en ung publik:** På servrar med många minderåriga kan begränsade DM stärka säkerheten och förebygga olämpligt beteende.
+- **Kontinuerligt skydd:** Tack vare automatiseringen finns det inget sårbart fönster som beror på att man glömmer den manuella förnyelsen.
+
+## ❓ Så fungerar Stängda DM {#working}
+
+RaidProtect förnyar automatiskt DM-blockeringen innan den löper ut, utan någon period då du är oskyddad.
+
+:::info
+Det går fortfarande att skicka och ta emot meddelanden med:
+- sina vänner
+- botar
+- personalen
+:::
+:::warning
+Discords Community-funktioner är nödvändiga för att Stängda DM ska fungera som det ska. [Följ vår guide för att kontrollera att Community är aktiverat på din server.](../guides/community.md)
+:::
+
+## 🚩 Konfigurera Stängda DM {#config}
+
+1. Kör [kommandot `/settings`](../setup.md#settings).
+2. Öppna fliken ”**Skydd**”.
+3. Klicka på ”**Redigera**” bredvid ”**Stängda DM**”.
+4. Markera eller avmarkera ”**Stäng serverns DM**” i fönstret som öppnas och bekräfta sedan.
+
+<SettingsModal name="dmlock" />
+
+### Kommandot /dmlock {#dmlock}
+
+Du kan också använda kommandot: ```/dmlock```
+
+Det öppnar skärmen ”**Konfiguration av stängda DM**”, med en omkopplare för att aktivera eller inaktivera skyddet. Om ett krav saknas (Community-läget eller behörigheten ”**Hantera server**”) visar en ruta det för dig, och med knappen ”**Uppdatera**” kan du kontrollera igen efter att du har rättat till det. Kommandot är reserverat för medlemmar som har behörigheten ”**Hantera server**”.
+
+<Settings start="dmlockCommand" />
+
+## ℹ️ Kommandot /dmlock-info {#info}
+
+Kommandot `/dmlock-info` låter dig informera medlemmarna om aktuell status för **Stängda DM** på servern. Det visar ett tydligt meddelande som anger om begränsningen är **aktiverad** eller **inaktiverad**, tillsammans med en pedagogisk förklaring av vad den är till för.
+
+**Syfte:**
+- Förklara varför DM är begränsade (kamp mot spam, bluffar och nätfiske).
+- Minska förvirringen och de återkommande frågorna från nya medlemmar.
+- Påminna om villkoren för att fortsätta skriva i DM (vänner, personal, botar, tidigare kontakter).
+
+**Exempel på visning**
+<SeparatedBox>
+<Tabs>
+  <TabItem value="enable" label="Aktiverad" default>
+
+![Skärmbild av kommandot dmlock-info aktiverat](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-enable.webp)
+
+  </TabItem>
+  <TabItem value="disable" label="Inaktiverad">
+
+![Skärmbild av kommandot dmlock-info inaktiverat](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-disable.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+### ⚙️ Bra rutiner
+
+- Be aktiva medlemmar använda `/dmlock-info` för att svara på nya medlemmars frågor.
+- Visa det regelbundet eller fäst det i dina välkomstkanaler.
+- Kombinera det med dina regler eller tillkännagivanden för att påminna om serverns antispampolicy.
+
+## Vanliga frågor {#faq}
+
+### Var aktiverar jag Stängda DM?
+
+I `/settings`, fliken Skydd, genom att klicka på ”Redigera” bredvid ”Stängda DM” och sedan markera ”Stäng serverns DM”. Kommandot `/dmlock` öppnar också en särskild skärm.
+
+### Varför kan jag inte aktivera Stängda DM?
+
+Ett krav saknas: Discords Community-läge måste vara aktiverat på din server, och RaidProtect måste ha behörigheten ”Hantera server”.
+
+### Hur länge förblir DM stängda?
+
+Så länge skyddet är aktivt. Discord begränsar sin säkerhetsåtgärd till 24 timmar, och vi förnyar den automatiskt tills du inaktiverar Stängda DM.
+
+### Kan medlemmar fortfarande skriva till varandra i DM?
+
+Ja, om de är vänner eller redan har pratat med varandra. Botar och personal kan också alltid skicka DM.
+
+### Aktiverar DISCON Stängda DM?
+
+Ja, från nivå 3 i [DISCON](./discon.md). När nivån sänks inaktiverar vi dem bara om det var DISCON som aktiverade dem.

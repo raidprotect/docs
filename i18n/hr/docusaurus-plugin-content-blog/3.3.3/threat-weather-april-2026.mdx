@@ -1,0 +1,102 @@
+---
+title: Blokirano 40 000 hakiranih Discord računa + novi HoneyPot
+tags: [threats]
+authors: [zallom]
+slug: threat-weather-april-2026
+date: 2026-05-01
+image: ./assets/rp-scamlens-2-month-recap.webp
+description: Pregled travnja 2026. na Discordu, 1,4 milijuna slika prijevara koje je ScamLens izbrisao i 40 000 otkrivenih hakiranih računa. Pokrećemo i HoneyPot, kanal-zamku protiv spama koji nadopunjuje ScamLens hvatanjem prijevara koje još nisu katalogizirane i drugih vrsta spama (poveznice, spominjanja, tekstualni raidovi).
+---
+
+import Timestamp from '@site/src/components/Timestamp';
+
+Pregled travnja 2026. na **355 000 Discord poslužitelja** koje štiti RaidProtect (od 21. ožujka do 1. svibnja 2026.): ScamLens je izbrisao **1,4 milijuna slika prijevara**, a otkriveno je **40 000 hakiranih Discord računa**. Pokrećemo i **HoneyPot**, novi **kanal-zamku protiv spama** koji nadopunjuje ScamLens hvatanjem **prijevara koje još nisu katalogizirane** i drugih oblika automatiziranog spama (poveznice, spominjanja, tekstualni raidovi).
+
+![RaidProtect: Vremenska prognoza prijetnji, travanj 2026.](./assets/rp-scamlens-2-month-recap.webp)
+
+{/* truncate */}
+
+## 🛰️ Podsjetnik: ScamLens, RaidProtectov anti-scam za slike {#what-is-scamlens}
+
+ScamLens je **anti-scam modul za slike** **bota za zaštitu Discorda**, RaidProtecta. Analizira svaku sliku u stvarnom vremenu i automatski briše one koje prepozna kao prijevarne: **kripto prijevare**, **lažne giveawaye slavnih osoba** (MrBeast, Elon Musk, Kick, Stake…), **lažne promocije online kockarnica**. Nema pravila za pisanje ni crne liste za održavanje: dovoljno je [dodati RaidProtect](https://raidprotect.bot/invite), a ScamLens je prema zadanim postavkama uključen.
+
+<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '280px 280px', gap: '8px'}}>
+  <img src={require('../../../../blog/3.3.1/assets/scam-1.png').default} alt="MrBeast Crypto Casino Scam 1" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-2.png').default} alt="MrBeast Crypto Casino Scam 2" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-3.png').default} alt="MrBeast Crypto Casino Scam 3" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  <img src={require('../../../../blog/3.3.1/assets/scam-4.png').default} alt="MrBeast Crypto Casino Scam 4" style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+</div>
+
+## 📊 Rezultati ScamLensa od 14. veljače 2026. {#stats}
+
+Kumulativni podaci od [ranog uključivanja ScamLensa](/hr/blog/scamlens-early-activation) dana <Timestamp value={1771023600} format="D" />, na **355 000 Discord poslužitelja** koje štiti RaidProtect:
+
+| **Pokazatelj (kumulativno od 14. veljače)** | **21. ožujka 2026.** | **1. svibnja 2026.** | **Promjena** |
+|---|---|---|---|
+| Analizirane slike (jedinstvene) | 162.000 | **890.000** | **+450 %** |
+| Otkrivene slike prijevara (jedinstvene) | 62.000 | **82.000** | +32 % |
+| Izbrisane prijevarne slike | 260.000 | **1.400.000** | **+440 %** |
+| Otkriveni hakirani Discord računi | 15.000 | **40.000** | **+167 %** |
+
+Broj izbrisanih slika **porastao je više od pet puta**: [prošireno pokrivanje](/hr/blog/scamlens-1-month-recap#coverage) sada hvata slike koje su zbog tehničkih razloga vezanih uz Discordov CDN izmicale analizi. Katalog jedinstvenih slika raste samo 32 % jer napadači neprestano preinačuju nekoliko **vizualnih klastera** (obrezivanje, filtri, retuširanje).
+
+U tom se razdoblju pojavila **varijanta s „2 slike“** (umjesto 4); ScamLens je pokriva, a već je presretnuto nekoliko **vrhova od ~2.000 brisanja u minuti**. Svaka se slika obrađuje za **~400 ms**, prije nego što je većina članova uopće stigne vidjeti.
+
+---
+
+## 🆕 Novosti {#updates}
+
+### ⏱️ Automatsko isključivanje na 24 h {#scamlens-timeout}
+
+Sada svakom računu koji ScamLens označi automatski primjenjujemo **privremeno isključivanje na 24 h**. To daje zakonitom vlasniku (gotovo uvijek žrtvi hakiranja) vremena da povrati kontrolu i napadačima prekine pristup.
+
+### 🍯 RaidProtectov HoneyPot {#honeypot}
+
+**[Discord HoneyPot](https://docs.raidprotect.bot/features/honeypot)** (ili „kanal-zamka“) kanal je u koji nijedan zakoniti član ne smije pisati. **Hakirani računi** i **spam botovi**, naprotiv, bacaju svoj teret (slike, poveznice, spominjanja, pingove) u **sve kanale** bez razlike, pa tako i u zamku. Svaka poruka koja tamo stigne pokreće **automatsku sankciju**, bez obzira na sadržaj.
+
+**RaidProtect sada ima vlastiti HoneyPot.** Putem [`/settings` → **HoneyPot**](https://docs.raidprotect.bot/features/honeypot) bot stvara kanal, postavlja ga na vrh poslužitelja i u njega objavljuje prevedenu poruku upozorenja.
+
+#### Zašto RaidProtectov HoneyPot, a ne neki drugi? {#honeypot-vs-others}
+
+Naš je HoneyPot **izravno povezan sa ScamLensom**:
+
+- **ScamLens ide prvi.** Ako je slika objavljena u zamci već poznata, briše se, a HoneyPot se **ne pokreće**: prepušta posao ScamLensu.
+- **HoneyPot obogaćuje ScamLens.** Svaka nova slika uhvaćena u kanalu-zamci puni naš katalog, koji potom zaustavlja val **na svih 355 000 zaštićenih poslužitelja**.
+
+#### Što pokriva koji {#scamlens-honeypot}
+
+- **ScamLens** = poznate slike prijevara, izbrisane, uz privremeno isključivanje na 24 h.
+- **HoneyPot** = sve ostalo: **spam poveznica, tekstualni raidovi, masovna spominjanja, botovi** i **nove slike** koje još nisu prepoznate.
+
+ScamLens je prema zadanim postavkama uključen. **Uključivanje HoneyPota ništa ne kvari**, samo zatvara slijepe točke.
+
+---
+
+## ❓ FAQ {#faq}
+
+#### Zašto moj Discord račun sam šalje poruke? {#compte-discord-envoie-messages-seul}
+Vaš je račun vjerojatno **hakiran**. Prevaranti kradu **autentifikacijski token** (lažna web-stranica, zaraženi softver, zlonamjerno proširenje) i njime šalju slike prijevara na sve poslužitelje na kojima se nalazite. Promijenite svoju Discord lozinku, uključite **dvofaktorsku autentifikaciju** i opozovite aktivne sesije.
+
+#### Što učiniti ako jedan od mojih članova širi kripto prijevaru? {#membre-diffuse-scam-crypto}
+Ne banirajte ga: gotovo je uvijek riječ o **hakiranom računu**, a ne o zlonamjernom korisniku. Javite mu se privatno da zaštiti svoj račun. ScamLens već briše sliku u hodu, bez kažnjavanja zakonitog vlasnika.
+
+#### Kako prepoznati lažnu kripto promociju na Discordu? {#reconnaitre-fausse-promo-crypto}
+Svaki kripto **„poklon“**, **online kockarnica** s logotipom slavne osobe ili **čudotvorno ulaganje** prijevara je. Discord nikada ne organizira dijeljenje kriptovaluta, a nijedan ozbiljan brend ne šalje spam na više poslužitelja.
+
+#### Što je HoneyPot na Discordu? {#qu-est-ce-qu-un-honeypot}
+**HoneyPot** (ili kanal-zamka) kanal je koji svi vide, ali u koji **nijedan zakoniti član ne smije pisati**. Svaka poruka koja tamo završi nužno je automatizirani spam: RaidProtect automatski sankcionira račun (ban, softban, kick, privremeno isključivanje, jail ili mute, po vašem izboru).
+
+#### Kako uključiti HoneyPot na svom Discord poslužitelju? {#activer-honeypot}
+[Dodajte RaidProtect](https://raidprotect.bot/invite), upišite `/settings` → **HoneyPot**, a zatim „**Stvori kanal**“. Bot stvara kanal-zamku, postavlja ga na vrh poslužitelja i objavljuje prevedenu poruku upozorenja. Detalji su u [dokumentaciji](https://docs.raidprotect.bot/features/honeypot).
+
+#### Štiti li RaidProtect automatski od spama? {#raidprotect-spam-auto}
+Da. [Dodajte RaidProtect](https://raidprotect.bot/invite) s preporučenim dopuštenjima: **ScamLens je prema zadanim postavkama uključen** i briše prijevarne slike za ~400 ms. **HoneyPot** se uključuje jednim klikom putem `/settings` kako bi zatvorio slijepe točke (spam poveznica, tekstualni raidovi, novi formati slika).
+
+---
+
+:::tip 📚 Korisni resursi
+- 🔗 [Dodajte RaidProtect na svoj poslužitelj](https://raidprotect.bot/invite)
+- 📘 [Dokumentacija HoneyPota](https://docs.raidprotect.bot/features/honeypot)
+- 💡 [Pošaljite prijedlog](https://suggestions.raidprotect.bot/)
+- 📣 [Pridružite se našem Discord poslužitelju](https://raidprotect.bot/discord)
+:::

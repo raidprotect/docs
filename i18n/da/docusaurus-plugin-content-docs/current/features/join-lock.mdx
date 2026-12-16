@@ -1,0 +1,67 @@
+---
+title: Join-lås
+description: "RaidProtects Join-lås blokerer varigt for nye ankomster på din Discord-server, ud over Discords grænse på 24 timer."
+---
+
+import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
+
+{/* <JoinLockMockup /> : skjult for øjeblikket */}
+
+Funktionen **Join-lås** (eller join lock) i RaidProtect lukker for nye ankomster på serveren, indtil du deaktiverer den. Den går dermed videre end Discords indbyggede begrænsning, som kun kan blokere i 24 timer via sikkerhedshandlingen »Sæt invitationer på pause«.
+
+## 🚦 Brugsscenarier og anbefalinger {#recommendations}
+
+- **Private og lukkede servere:** Join-lås anbefales især til servere, der skal forblive private og ikke ønsker nye ankomster (virksomhedsservere, små teams, private grupper).
+- **Staffservere:** Til servere dedikeret til moderations- eller administrationsteamet, hvor kun godkendte medlemmer skal have adgang.
+- **Virksomheds- eller professionelle servere:** Til organisationer, der bruger Discord internt og vil sikre, at kun de nuværende medarbejdere kan få adgang til serveren.
+- **Communities med begrænset størrelse:** Til servere, der har nået den ønskede maksimale størrelse og ikke længere vil optage nye medlemmer på permanent basis.
+
+## ❓ Sådan fungerer Join-lås {#working}
+
+Så længe Join-lås er aktiv, anvender RaidProtect den [handling under raidet](./raid-mode.md#action), du har valgt til Auto RaidMode, på nye ankomster. I modsætning til Discords indbyggede funktion, som skal fornyes manuelt hvert 24. time, varer blokeringen uden indgreb, indtil du deaktiverer den.
+
+| Handling under raidet | Join-låsens virkning |
+|---|---|
+| »**Bloker invitationer**« (standard) | Serverens invitationer deaktiveres: ingen nye kommer ind. |
+| »**Smid nyankomne ud**« ([Premium](/da/premium)) | Hver nyankommen smides ud og får en privat besked om, at ankomster er lukket. |
+| »**Send til captcha**« | De nyankomne **kan komme ind, når de har løst [captchaen](./captcha.md)**: serveren er altså ikke lukket. |
+| »**Captcha på pause under raidet**« | De nyankomne venter bag captchaen, så længe Join-lås er aktiv. |
+
+:::warning
+Til en server, der virkelig skal forblive lukket, skal du vælge »**Bloker invitationer**«, »**Smid nyankomne ud**« eller »**Captcha på pause under raidet**«. Med »**Send til captcha**« nøjes Join-lås med at pålægge de nyankomne captchaen.
+:::
+:::info
+Medlemmer, der allerede er på serveren, forbliver aktive og kan fortsat bruge serveren som normalt. [Velkomstbeskeden](./onboarding.md#welcome-message) tier, så længe Join-lås er aktiv.
+:::
+:::warning
+Med handlingen »**Bloker invitationer**« er Discords community-funktioner nødvendige for Join-lås. [Følg vores guide for at tjekke, at Community er aktiveret på din server.](../guides/community.md) De andre handlinger fungerer uden Community.
+:::
+
+## 🚩 Opsætning af Join-lås {#config}
+
+Brug kommandoen: ```/joinlock [status]```
+
+- Uden indstilling viser kommandoen status for Join-lås med en knap »**Aktivér**« eller »**Deaktivér**«.
+- Sæt `[status]` til **True** for at aktivere den eller **False** for at deaktivere den direkte.
+
+![Skærmbillede af kommandoen /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
+
+Kommandoen kræver tilladelsen **Administrer server**, og der sendes en besked i logkanalen ved hver statusændring.
+
+:::info
+Kommandoen `joinlock` kan [bruges med præfiks](../guides/prefix.md). Så længe Join-lås er aktiv, er [kommandoen `/raidmode`](./raid-mode.md#enable) utilgængelig: deaktivér først Join-lås.
+:::
+
+## Ofte stillede spørgsmål {#faq}
+
+### Hvad er forskellen på raidtilstand?
+
+[Raidtilstand](./raid-mode.md) er midlertidig (højst 24 timer) og kan aktiveres af sig selv under en bølge. Join-lås aktiveres manuelt og forbliver på plads, indtil du deaktiverer den.
+
+### Skal Discords Community aktiveres?
+
+Kun hvis handlingen under raidet i Auto RaidMode er »**Bloker invitationer**«. Med de andre handlinger fungerer Join-lås uden Community.
+
+### Kan nye medlemmer stadig komme ind?
+
+Nej med »**Bloker invitationer**«, »**Smid nyankomne ud**« eller »**Captcha på pause under raidet**«. Med »**Send til captcha**« kommer de ind, når de har løst captchaen.

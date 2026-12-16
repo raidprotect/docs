@@ -1,0 +1,99 @@
+---
+title: Používání ID
+description: "Zjistěte, jak získat ID na Discordu (uživatele, kanálu, zprávy) pomocí režimu vývojáře a použít ho v příkazech RaidProtectu."
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+ID na Discordu jsou jedinečná čísla, která přesně určují každého uživatele, kanál, server nebo zprávu na Discordu. Jsou spolehlivým a trvalým způsobem, jak na platformě identifikovat jednotlivé prvky.
+
+:::note Přínos pro moderaci
+Používání ID na Discordu je zvlášť užitečné pro moderační akce, protože umožňuje:
+- **Sankcionovat nepřítomného uživatele**: Zabanovat někoho, kdo server opustil
+- **Předcházet chybám**: Přesně určit správnou osobu i při podobných přezdívkách
+- **Uchovat stopu**: ID se nikdy nemění, na rozdíl od přezdívek
+- **Řešit spory**: Jasná identifikace i při speciálních znacích
+:::
+
+## Zapnutí režimu vývojáře
+
+K používání ID na Discordu je nutné zapnout režim vývojáře.
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="desktop" label="V Discordu na počítači a webu" default>
+
+    1. **Otevřete uživatelské nastavení**
+    - Klikněte na ikonu ozubeného kola ⚙️ vlevo dole v rozhraní
+
+    2. **Přejděte do pokročilého nastavení**
+    - V postranním panelu přejděte na záložku **Pokročilé**
+
+    3. **Zapněte režim vývojáře**
+    - Zapněte možnost **„Režim vývojáře“** kliknutím na přepínač
+    - Po zapnutí se přepínač musí zbarvit modře
+
+  </TabItem>
+  <TabItem value="mobile" label="V Discordu na mobilu">
+
+    1. **Otevřete uživatelské nastavení**
+    - Klepněte na svůj avatar vpravo dole
+    - Klepněte na ikonu ozubeného kola ⚙️ vpravo nahoře v rozhraní
+
+    2. **Přejděte do pokročilého nastavení**
+    - Posuňte se níže a klepněte na **„Pokročilé“**
+
+    3. **Zapněte režim vývojáře**
+    - Zapněte možnost **„Režim vývojáře“**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Zkopírování ID
+
+Jakmile je režim vývojáře zapnutý, můžete zkopírovat ID jakéhokoli prvku:
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="user" label="ID uživatele" default>
+
+    - **Klikněte pravým tlačítkem** na avatar nebo uživatelské jméno
+    - Vyberte **„Kopírovat ID uživatele“**
+
+  </TabItem>
+  <TabItem value="channel" label="ID kanálu">
+
+    - **Klikněte pravým tlačítkem** na název kanálu v seznamu kanálů
+    - Vyberte **„Kopírovat ID kanálu“**
+
+  </TabItem>
+  <TabItem value="server" label="ID serveru">
+
+    - **Klikněte pravým tlačítkem** na název serveru vlevo nahoře
+    - Vyberte **„Kopírovat ID serveru“**
+
+  </TabItem>
+  <TabItem value="message" label="ID zprávy">
+
+    - **Klikněte pravým tlačítkem** na zprávu
+    - Vyberte **„Kopírovat ID zprávy“**
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+## Použití s RaidProtectem
+
+ID lze v příkazech RaidProtectu používat místo zmínek:
+
+- [`/ban user:123456789012345678 reason:Porušení pravidel serveru`](../features/moderation#ban)
+- [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
+- [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
+- [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
+
+:::info
+Uživatele můžete zabanovat podle jeho ID na Discordu, i když není online nebo na vašem serveru není přítomný.
+:::

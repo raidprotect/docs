@@ -1,0 +1,447 @@
+---
+title: Nástroje
+description: "Objevte užitečné nástroje RaidProtectu, které usnadňují každodenní správu vašeho serveru na Discordu."
+---
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Icon from "@site/src/components/Icon";
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+
+Další funkce, které zjednoduší správu vašeho serveru. 🔧
+
+Kromě hlavních funkcí, jako jsou captcha, anti-spam nebo anti-raid, nabízí RaidProtect několik vedlejších nástrojů, díky nimž může být správa vašeho serveru ještě plynulejší.
+
+## 📋 Duplikace kanálu {#channel-duplicate}
+
+Příkaz `/channel duplicate` vám umožňuje kanál zcela duplikovat, včetně všech jeho nastavení, oprávnění a konfigurací. Překonává tak nativní funkci Discordu, která neumí duplikovat **kategorie** a **některá specifická nastavení**, například tagy fórových kanálů.
+
+Použijte příkaz: ```/channel duplicate (#channel)```
+
+Nahraďte `(#channel)` zmínkou nebo [ID](../guides/id.mdx) kanálu, který chcete duplikovat.
+
+### 🎯 Funkce {#duplicate-features}
+
+Tento příkaz duplikuje všechny následující prvky:
+
+- **Název kanálu**
+- **Oprávnění** (role a uživatelé)
+- **Typ kanálu** (textový, hlasový, fórum atd.)
+- **Specifická nastavení** podle typu kanálu
+- **Pozici** v kategorii (pokud se týká)
+
+### ⚙️ Konfigurace RaidProtectu {#duplicate-config}
+
+Když duplikujete kanál, který má vnitřní konfigurace RaidProtectu, bot vám automaticky nabídne, že může:
+
+- **Nahradit** stávající konfiguraci, aby používala nový kanál
+- **Duplikovat** konfiguraci, aby zůstaly nastaveny oba kanály
+
+**Příklad**: Pokud duplikujete kanál s logy, RaidProtect vám nabídne, že aktualizuje jeho konfiguraci, aby se nový kanál stal kanálem s logy, nebo že ponechá nastavené oba kanály podle vašeho přání.
+
+## 🗑️ Smazání a opětovné vytvoření kanálu {#channel-clear}
+
+Příkaz `/channel clear` vám umožňuje kanál smazat a znovu vytvořit totožný, se zachováním jeho nastavení, oprávnění a konfigurací RaidProtectu.
+
+Použijte příkaz: ```/channel clear (#channel)```
+
+Nahraďte `(#channel)` zmínkou nebo [ID](../guides/id.mdx) kanálu, který chcete znovu vytvořit.
+
+:::warning
+Zprávy a webhooky kanálu budou trvale smazány. Před provedením budete požádáni o potvrzení.
+:::
+
+## 🧹 Vyčištění členů {#prune}
+
+Příkaz `/prune` vám umožňuje vyhodit neaktivní členy z vašeho serveru prostřednictvím interaktivní nabídky.
+
+Použijte příkaz: ```/prune [duration]```
+
+Nahraďte `[duration]` požadovaným počtem dní neaktivity, od 1 do 30. Bot zobrazí interaktivní nabídku, ve které můžete:
+- Vybrat dobu neaktivity
+- Zahrnout nebo vyloučit určité role
+- Před potvrzením zjistit počet dotčených členů
+
+Potvrzovací text uvádí, kdo skutečně odejde:
+
+| Režim | Bez vybrané role | S vybranými rolemi |
+|---|---|---|
+| **Zahrnout** | Jen neaktivní členové **bez jakékoli role** | Neaktivní členové, kteří **nemají žádnou jinou roli** než vybrané |
+| **Vyloučit** | Všichni neaktivní členové, **bez ohledu na jejich role** | Neaktivní členové, kteří **nemají žádnou z vybraných rolí** |
+
+:::info
+Příkaz `/prune` je vyhrazen administrátorům. Nabízí se jen 100 nejnižších rolí; členové, kteří mají vyšší roli, jsou vyloučeni automaticky. Na serveru, kde Discord k vyčištění členů vyžaduje oprávnění **Administrátor** (funkce komunity), ho musí mít i RaidProtect.
+:::
+
+![Snímek obrazovky příkazu prune](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
+
+## 🚫 Blokování uživatelů {#block}
+
+Příkaz `/block` vám umožňuje zabránit uživateli v používání určitých funkcí RaidProtectu na vašem serveru (například v odesílání nahlášení nebo v získání role podle tagu).
+
+Při blokování nebo odblokování vám RaidProtect nabídne výběr dotčených funkcí:
+
+| Typ | Účinek |
+|---|---|
+| **Všechny interakce** | Zablokuje všechny interakce s botem |
+| **Nahlášení** | Uživatel už nebude moci odeslat [nahlášení](./reports.md) |
+| **Role tagu** | Uživatel už nebude moci získat [roli podle tagu](./tag-role.md) |
+
+### Zablokování uživatele {#block-add}
+
+Použijte příkaz: ```/block add [@user] [reason]```
+
+### Odblokování uživatele {#block-remove}
+
+Použijte příkaz: ```/block remove [@user] [reason]```
+
+### Seznam zablokovaných uživatelů {#block-list}
+
+Použijte příkaz: ```/block list```
+
+## 📢 Informační panely {#display}
+
+Více o příkazech `/display public` a [`/display staff`](./display.mdx#staff) najdete na [stránce věnované informačním panelům](./display.mdx).
+
+## 📜 Moje sankce {#my-sanctions}
+
+Příkaz `/my-sanctions` umožňuje členům zobrazit jejich vlastní sankce na serveru podle [úrovně soukromí](./sanctions.mdx#sanctions-privacy), kterou nastavili administrátoři.
+
+Použijte příkaz: ```/my-sanctions```
+
+:::info
+Tento příkaz je dostupný také tlačítkem **Zobrazit mé sankce** na [informačních panelech](./display.mdx), pokud je funkce zapnutá.
+:::
+
+## 🏠 Informace o serveru {#serverinfo}
+
+Příkaz `/serverinfo` zobrazí **informace o aktuálním serveru**: název, vlastníka, datum vytvoření, počet členů, úroveň boostu, zapnuté funkce atd.
+
+Použijte příkaz: ```/serverinfo```
+
+:::info
+Příkaz `serverinfo` lze [používat s prefixem](../guides/prefix.md) (alias `ginfo`). Funguje jen na serveru, kde je RaidProtect nainstalován.
+:::
+
+## 🔗 Informace o pozvánce {#inviteinfo}
+
+Příkaz `/inviteinfo` analyzuje pozvánku na Discord dříve, než na ni kliknete: hodí se k ověření partnerství, reklamy nebo odkazu, který jste dostali v soukromé zprávě.
+
+Použijte příkaz: ```/inviteinfo (invite)```
+
+Nahraďte `(invite)` kódem nebo odkazem pozvánky (např. `discord.gg/example`).
+
+U pozvánky na server zobrazujeme zejména:
+
+- **Server**: název, odznak a tag, ID, počet členů a členů online, úroveň ověření, úroveň a boosty.
+- **Pozvánku**: cílový kanál (textový, hlasový nebo pódium), tvůrce, počet použití, datum vypršení, role udělené při příchodu.
+- **Témata a hry**, které server zdůrazňuje (na hry lze kliknout).
+- **Profil aktivity**: hodiny špičky a útlumu, pravidelnost.
+- Tlačítko „**Připojit se k serveru**“.
+
+Rozpoznávají se také pozvánky přátel, soukromých skupin, aktivit a livestreamů. K pozvánkám vašeho vlastního serveru viz [`/invites`](./invites.md).
+
+:::info
+Na serveru je odpověď efemérní a příkaz ve výchozím stavu vyžaduje oprávnění „**Spravovat zprávy**“. Pokud přidáte RaidProtect ke svému účtu Discordu, můžete `/inviteinfo` používat i v soukromých zprávách a soukromých skupinách: odpověď je pak vidět v konverzaci. Příkaz `inviteinfo` lze [používat s prefixem](../guides/prefix.md) (alias `ii`).
+:::
+
+## 🔐 Vaše údaje na tomto serveru {#privacy}
+
+Příkaz `/privacy` zobrazí, co RaidProtect o vašem serveru uchovává. Je otevřený všem členům a odpověď vidíte jen vy.
+
+Použijte příkaz: ```/privacy```
+
+- **Vždy**: konfigurace zvolená v `/settings` (uchovává se, dokud je RaidProtect na serveru) a sankce (člen, moderátor, důvod a data) pro historii moderace.
+- **Podle vašeho nastavení**: zprávy (30 minut, 24 hodin v Premium, v operační paměti, nikdy nezapisované do databáze), pokud je aktivní anti-spam, nahlášení nebo [cache zpráv](#message-cache); nahlášení (autor, důvod a kopie nahlášené zprávy), pokud jsou zapnutá.
+
+Odpověď odkazuje na naše zásady ochrany osobních údajů, které podrobně popisují doby uchování, sdílení a vaše práva.
+
+## 🗂️ Cache zpráv {#message-cache}
+
+Cache uchovává **nedávné zprávy v operační paměti**, nikdy je nezapisuje do databáze: **30 minut** ve verzi zdarma, **24 hodin** v [Premium](/cs/premium). Napájí příkaz [`/snipe`](./moderation.mdx#snipe) a část snipe v `/modview`. Bez ní tyto příkazy nenajdou žádnou smazanou zprávu.
+
+1. Použijte [příkaz `/settings`](../setup.md#settings).
+2. Otevřete kartu „**Nástroje**“.
+3. Klikněte na „**Zapnout**“ vedle „**Cache zpráv**“.
+
+<Settings start="home:utilities" />
+
+:::info
+Cache je **ve výchozím stavu vypnutá**. Zapne se sama a nelze ji vypnout, když je aktivní [anti-spam](./anti-spam.mdx) nebo [nahlášení](./reports.md): tyto funkce potřebují číst zprávy. Tlačítko je pak zašedlé.
+:::
+
+## 💬 Zpětná vazba {#feedback}
+
+Příkaz `/feedback` umožňuje **sdílet názor, návrh nebo nahlášení chyby** přímo z Discordu, aniž byste se museli připojovat na server podpory. Na serveru ve výchozím stavu vyžaduje oprávnění „**Spravovat zprávy**“; funguje i v soukromých zprávách s RaidProtectem.
+
+Použijte příkaz: ```/feedback```
+
+Zvolte typ zpětné vazby a vyplňte okno, které se otevře:
+
+- **Návrh**: přesměrujeme vás na stránku s návrhy.
+- **Nahlásit chybu**: zvolte kategorii (anti-spam, anti-raid, captcha, sankce, Authentication Manager, nastavení, příkazy, logy, jiné); vaše nahlášení se předá našemu týmu.
+- **Obecná zpětná vazba**: ohodnoťte svůj zážitek od 1 do 5.
+- **Pochvala**.
+
+## 🎮 Domovská stránka RaidProtectu {#activity-home}
+
+Tlačítko „**Launch**“ RaidProtectu otevře **domovskou stránku RaidProtectu** v Activity Discordu. Funguje na vašem serveru, v soukromých zprávách s botem i z RaidProtectu přidaného k vašemu účtu Discordu. Do kanálu se nic neodešle.
+
+- **Ukázky**: naše ochrany v akci v miniaturním kanálu Discordu (anti-spam, anti-raid, captcha a past v podobě kanálu [HoneyPot](./honeypot.md)).
+- **Minihry**: Firewall, kde bráníte ikonu svého serveru proti vlnám robotů, Snek, Ban Hammer a Quick sort.
+- **Žebříčky**: u každé hry deset nejlepších hráčů vašeho serveru a všech serverů, s vaším umístěním.
+
+## 👤 Informace o uživateli {#userinfo}
+
+Příkaz `/userinfo` vám umožňuje získat podrobné informace o uživateli.
+
+Použijte příkaz: ```/userinfo [user]```
+
+Nahraďte `[user]` požadovanou zmínkou nebo ID.
+
+:::info
+Příkaz `userinfo` lze [používat s prefixem](../guides/prefix.md) (alias `ui`). Pokud přidáte RaidProtect ke svému účtu Discordu, můžete ho používat i v soukromých zprávách a soukromých skupinách.
+:::
+
+### 📋 Zobrazené informace {#displayed-userinfo}
+
+- **Datum vytvoření účtu** na Discordu
+- **Profilový obrázek** uživatele
+- **Banner profilu**
+- **Odznaky profilu**
+  - Odznaky Nitro, Booster, Quest a Původní jméno se nezobrazují.
+
+
+### 🎭 Informace o členovi serveru {#displayed-memberinfo}
+
+Pokud je cílem člen serveru, další informace zahrnují:
+
+- **Datum příchodu na server**
+- **Přezdívku na serveru**
+- **Počet rolí** a **seznam prvních 6 rolí**
+- **Kategorii oprávnění** (vidí ji jen moderátoři):
+<SeparatedBox>
+<Tabs>
+  <TabItem value="animator" label="Animátor" default>
+
+    Kategorie **Animátor** se zobrazí, pokud člen má **alespoň jedno** z těchto oprávnění:
+
+    - `MANAGE_EXPRESSIONS`
+    - `CREATE_GUILD_EXPRESSIONS`
+    - `MANAGE_EVENTS`
+
+  </TabItem>
+  <TabItem value="moderator" label="Moderátor">
+
+    Kategorie **Moderátor** se zobrazí, pokud člen má **alespoň jedno** z těchto oprávnění:
+
+    - `KICK_MEMBERS`
+    - `BAN_MEMBERS`
+    - `MODERATE_MEMBERS`
+    - `MANAGE_MESSAGES`
+    - `MUTE_MEMBERS`
+    - `DEAFEN_MEMBERS`
+    - `MOVE_MEMBERS`
+    - `MANAGE_THREADS`
+
+  </TabItem>
+  <TabItem value="manager" label="Správce">
+
+    Kategorie **Správce** se zobrazí, pokud člen má **alespoň jedno** z těchto oprávnění:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+    - `VIEW_AUDIT_LOG`
+    - `MANAGE_WEBHOOKS`
+    - `MANAGE_SERVER_EXPRESSIONS`
+
+  </TabItem>
+  <TabItem value="supervisor" label="Dohlížitel">
+
+    Kategorie **Dohlížitel** se zobrazí, pokud člen má **všechna tři následující oprávnění současně**, bez `ADMINISTRATOR`:
+
+    - `MANAGE_GUILD`
+    - `MANAGE_ROLES`
+    - `MANAGE_CHANNELS`
+
+  </TabItem>
+  <TabItem value="admin" label="Administrátor">
+
+    Kategorie **Administrátor** se zobrazí, pokud člen má oprávnění:
+
+    - `ADMINISTRATOR`
+
+  </TabItem>
+  <TabItem value="owner" label="Vlastník">
+
+    **Podmínka**: člen je **vlastníkem serveru**.
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+- **Příznaky člena** (vidí je jen moderátoři):
+
+| **Příznaky**                             | **Emoji**                                                                                                              | **Významy**                                                       |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `DID_REJOIN`                             | <Icon src="/img/icons/MemberDidRejoin.svg" alt="icon MemberDidRejoin" title=":MemberDidRejoin:"/>                      | Uživatel server opustil a znovu se připojil.                      |
+| `IS_GUEST`                               | <Icon src="/img/icons/MemberIsGuest.svg" alt="icon MemberIsGuest" title=":MemberIsGuest:"/>                            | Člen-host (dočasná pozvánka nebo přístup hosta).                  |
+| `COMPLETED_ONBOARDING`                   | <Icon src="/img/icons/OnboardingCompleted.svg" alt="icon OnboardingCompleted" title=":OnboardingCompleted:"/>          | Dokončil Onboarding serveru.                                      |
+| `STARTED_ONBOARDING`                     | <Icon src="/img/icons/OnboardingStarted.svg" alt="icon OnboardingStarted" title=":OnboardingStarted:"/>                | Zahájil Onboarding.                                               |
+| `COMPLETED_SERVER_GUIDE`                 | <Icon src="/img/icons/ServerGuideCompleted.svg" alt="icon ServerGuideCompleted" title=":ServerGuideCompleted:"/>       | Dokončil průvodce serverem, pokud je zapnutý.                     |
+| `STARTED_SERVER_GUIDE`                   | <Icon src="/img/icons/ServerGuideStarted.svg" alt="icon ServerGuideStarted" title=":ServerGuideStarted:"/>             | Zahájil průvodce serverem.                                        |
+| `AUTOMOD_QUARANTINED_NAME`               | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Dán do karantény automoderací kvůli uživatelskému jménu.          |
+| `AUTOMOD_QUARANTINED_GUILD_TAG`          | <Icon src="/img/icons/MemberQuarantined.svg" alt="icon MemberQuarantined" title=":MemberQuarantined:"/>                | Dán do karantény automoderací kvůli tagu nebo přezdívce.          |
+| `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Uživatel může obejít ověření serveru.                             |
+| `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Účet označený jako spammer nebo zjištěná neobvyklá aktivita.      |
+
+## 🎨 Informace o roli {#roleinfo}
+
+Příkaz `/roleinfo` zobrazí kartu role serveru, včetně nebezpečných oprávnění, která role dostává v přepsáních kanálů a která seznam rolí Discordu nikdy neukáže.
+
+Použijte příkaz: ```/roleinfo [role]```
+
+Odpověď je efemérní: vidíte ji jen vy. Příkaz může použít každý, ale část karty je vyhrazena moderátorům (vlastníkovi nebo členovi, který má oprávnění **Administrátor**, správcovské oprávnění nebo moderátorské oprávnění).
+
+**Pro všechny:**
+
+- **Název**, zmínka a ID, **ikona** nebo emoji
+- **Datum vytvoření** a **počet členů** (nikdy ne seznam členů)
+- **Barva** nebo přechod
+- **Pozice** v seznamu rolí, s „nad RaidProtectem“ nebo „pod RaidProtectem“
+- **Původ**: role bota, integrace, boostů, předplatného nebo propojená role
+- **Zobrazená zvlášť** a **Zmínitelná**, jen když to platí
+- **Nebezpečná oprávnění**: jejich počet a počet kanálů, kde má role přepsání
+
+**Pro moderátory navíc:**
+
+- **Upozornění** v horní části karty: **porušené nastavení** (role slouží modulu RaidProtectu, ale je umístěna nad jeho vlastní rolí, takže ji RaidProtect nemůže ani udělit, ani odebrat), role **nad RaidProtectem** (RaidProtect nemůže sankcionovat člena, který ji má), role **zmínitelná všemi**.
+- Podrobnosti o **nebezpečných oprávněních** a **ostatních oprávněních**.
+- **Přepsání kanálů**: první 3, nejdříve ta, která dávají nebezpečné oprávnění, pak tlačítko „**Zobrazit všechna přepsání (N)**“, které odešle úplný seznam.
+- **Používá RaidProtect**: nastavení, která roli používají (captcha, automatické role, role botů, jail, mute, Role tagu, role ve službě, důvěryhodná role nahlášení, ignorované role…), s odkazem na každé z nich, nejvýše 10 řádků.
+
+:::info
+Příkaz `roleinfo` lze [používat s prefixem](../guides/prefix.md) (alias `ri`), jen na serveru. [Logy](./logs.md#families) týkající se role mají tlačítko „**Role**“, které tuto kartu otevře.
+:::
+
+## 📺 Informace o kanálu {#channel-info}
+
+Příkaz `/channel info` zobrazí kartu kanálu: kdo ho vidí, přepsání každé role a moduly RaidProtectu, které ho používají.
+
+Použijte příkaz: ```/channel info [#channel]```
+
+Bez kanálu je karta tou, která patří kanálu, ve kterém příkaz zadáváte. Odpověď je efemérní. Stejně jako ostatní příkazy `/channel` vyžaduje ve výchozím stavu oprávnění **Spravovat kanály** a je omezen na 5 karet za minutu na člena.
+
+Karta zobrazuje:
+
+- **Totožnost kanálu**: typ (textový, hlasový, oznámení, fórum, média, pódium, kategorie nebo vlákno), nadřazenou kategorii nebo kanál, datum vytvoření, téma, pomalý režim a podle typu limit členů, bitrate, region, tagy, počet zpráv nebo archivaci vlákna. Vypnuté nastavení se nezobrazuje.
+- **Archivováno**, **Uzamčeno**, **Omezeno věkem** a **Synchronizováno s kategorií**, jen když to platí.
+- **Přístup**: viditelný pro všechny členy, nebo soukromý, poté přepsání rolí (nebezpečná oprávnění tučně), první 3 a tlačítko „**Zobrazit všechna přepsání (N)**“ pro zbytek. Přepsání členů se jen počítají.
+- **Upozornění**: **porušené nastavení**, když RaidProtect kanál používá, ale nevidí ho nebo do něj nemůže psát, a upozornění, když má **@everyone** v kanálu nebezpečné oprávnění.
+- **Používá RaidProtect**: nastavení, která kanál používají (captcha, logy, uvítání, nahlášení, HoneyPot, DISCON…), a probíhající [`/lock`](./channel-lock.md#lock) nebo [`/slowmode`](./moderation.mdx#slowmode).
+
+:::info
+Kanál, který nevidíte, kanál z jiného serveru a smazaný kanál dostanou stejnou odpověď: RaidProtect neprozradí, že soukromý kanál existuje. Soukromá vlákna jsou vyhrazena moderátorům. [Logy](./logs.md#families) týkající se kanálu nebo vlákna mají tlačítko „**Kanál**“, které tuto kartu otevře.
+:::
+
+## 😀 Emoji serveru {#emojis}
+
+Příkaz `/emojis` zobrazí kartu emoji a nastaví, které role ho mohou používat. Řídí se výchozím oprávněním Discordu **Spravovat výrazy**, které můžete upravit v Integracích serveru. Odpovědi jsou efemérní.
+
+### Karta emoji {#emojis-info}
+
+Použijte příkaz: ```/emojis info (emoji)```
+
+Nahraďte `(emoji)` emoji serveru (nabízí se při psaní), jeho názvem, jeho ID, nebo emoji rovnou vložte. Karta zobrazuje:
+
+- **Emoji** ve velkém, datum jeho vytvoření a **kdo ho přidal** (RaidProtect k tomu potřebuje oprávnění **Spravovat výrazy**).
+- **Animované** a **Spravované integrací**, jen když to platí.
+- **Vyhrazeno těmto rolím**: role, které ho mohou používat, zobrazí se nejvýše 10.
+- **Sloty serveru**: použitá statická a animovaná emoji, z kolika, a volná místa podle úrovně boostu.
+- Upozornění, když je emoji **nedostupné**, protože server ztratil úroveň boostu, která mu dávala slot.
+- Tlačítka „**Otevřít obrázek**“ a „**Spravovat přístup**“, které otevře `/emojis roles`.
+
+Emoji vložené z jiného serveru dostane zkrácenou kartu a výchozí emoji Discordu svou vlastní kartu.
+
+### Role emoji {#emojis-roles}
+
+Použijte příkaz: ```/emojis roles (emoji)```
+
+Discord umožňuje vyhradit vlastní emoji určitým rolím, ale bez rozhraní, kterým to provést. S `/emojis roles`:
+
+1. V části „**Kdo ho může používat**“ zvolte „**Jen tyto role**“ nebo „**Všichni kromě těchto rolí**“.
+2. Vyberte role.
+3. Klikněte na „**Uložit**“, aktivní, jakmile se výběr změní.
+
+U volby „**Všichni kromě těchto rolí**“ RaidProtect dá přístup všem ostatním rolím serveru: člen, který má i jinou roli, si přístup ponechá, a člen bez jakékoli role ho ztratí. Pokud není vybrána žádná role, může emoji používat každý.
+
+:::info
+Potřebujete oprávnění **Spravovat výrazy** a RaidProtect také. Emoji spravovaná integrací (například Twitch) nelze vyhradit: Discord to neumožňuje. [Logy](./logs.md#families) týkající se emoji mají tlačítko „**Emoji**“, které otevře jeho kartu.
+:::
+
+## ⚖️ Sankce Discordu {#discord-sanctions}
+
+Příkaz `/discord-sanctions` vám umožňuje zobrazit **sankce udělené Discordem** uživateli, v souladu s [evropskou regulací](https://transparency.dsa.ec.europa.eu/).
+
+Použijte příkaz: ```/discord-sanctions [@user]```
+
+Nahraďte `[@user]` požadovanou zmínkou nebo ID. Příkaz je dostupný i kliknutím pravým tlačítkem na profil, přes **`Aplikace`** a poté **`Discord Sanctions`**. Bez uživatele zobrazí globální bezpečnostní statistiky Discordu za posledních 7 dní (karty „**Kategorie**“, „**Detekce**“ a „**Vymáhání**“).
+
+### 📋 Zobrazené informace {#displayed-sanctions}
+
+- **Typ sankce**:
+
+| **Sankce**                               | **Emoji**                                                                                                              | **Významy**                                                       |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Obsah zveřejněný uživatelem byl smazán.                           |
+| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | Uživatelský účet byl omezen.                                      |
+| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | Uživatelský účet byl pozastaven.                                  |
+| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | Uživatelský účet byl zrušen.                                      |
+
+- **Datum udělení**
+- **Typ obsahu**
+- **Příznaky sankce**:
+
+| **Příznaky**                             | **Emoji**                                                                                                              | **Významy**                                                       |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Sankce uplatněná za nelegální obsah.                              |
+| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Sankce uplatněná na základě automatické detekce.                  |
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="Nalezené záznamy" default>
+
+![Snímek obrazovky Sankcí Discordu](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="Žádné záznamy nenalezeny">
+
+![Snímek obrazovky Sankcí Discordu, nenalezeno](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+Příkaz umožňuje zobrazit záznamy vydané mezi 22. srpnem 2024 a 14. srpnem 2025. Tyto informace poskytuje přímo Discord a RaidProtect je **nemůže změnit**.
+:::
+
+## Často kladené otázky {#faq}
+
+### Proč `/snipe` nenajde žádnou zprávu?
+
+`/snipe` čte zprávy uchovávané v paměti 30 minut (24 hodin v [Premium](/cs/premium)). Zapněte [cache zpráv](#message-cache) na kartě Nástroje v `/settings`, nebo zapněte anti-spam či nahlášení, které ji zapnou samy.
+
+### Jak ověřit pozvánku na Discord, než se připojím k serveru?
+
+Použijte `/inviteinfo` s kódem nebo odkazem pozvánky: zobrazíme server, jeho tvůrce, jeho aktivitu a role udělené při příchodu.
+
+### Co RaidProtect o mém serveru uchovává?
+
+Podrobně to uvádí příkaz `/privacy`: konfiguraci a sankce trvale a podle vašeho nastavení zprávy v paměti (30 minut, 24 hodin v Premium) a nahlášení.
+
+### Kdo může používat `/prune`?
+
+Ve výchozím stavu jen administrátoři. Náhled uvádí počet dotčených členů před jakýmkoli vyhozením.

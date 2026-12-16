@@ -1,0 +1,60 @@
+---
+title: 문서
+sidebar_label: 시작하기
+slug: /
+---
+
+import DocCard from '@theme/DocCard';
+import SearchHero from '@theme/SearchHero';
+
+<div className="margin-vert--lg">
+  <SearchHero suggestions={['캡차', '레이드 모드', '스팸 방지', '제재']} />
+</div>
+
+이 문서는 RaidProtect가 어떻게 작동하는지 설명하기 위해 만들었어요. 문서를 더 좋게 만들 수 있도록 의견을 자유롭게 보내 주세요.
+프로젝트 소식을 받으려면 [공식 Discord 서버에 참여](https://raidprotect.bot/discord)하는 것도 잊지 마세요. 봇 사용에 관한 질문에는 지원 팀이 답변해 드려요. 😄
+
+## 🚀 RaidProtect 시작하기 {#start}
+
+RaidProtect를 사용하려면 아래 링크로 서버에 초대하기만 하면 돼요.
+
+<DocCard item={{ type: 'link', href: 'https://raidprotect.bot/invite', label: 'RaidProtect 초대' }} />
+<br />
+
+:::danger
+주의하세요. **RaidProtect라는 이름을 도용한 봇 복제본**이 돌아다니고 있어요. 초대는 반드시 공식 사이트에서만 하세요.
+:::
+
+### 필수 조건 {#requirement}
+
+RaidProtect가 제대로 작동하려면 다음을 해 주세요.
+1. RaidProtect에 **관리자 권한을 부여**하세요. 그래야 모든 채널을 자동으로 관리할 수 있어요.
+2. RaidProtect의 **역할을 서버 관리자와 같은 위치에 두세요**. 권한 체계상 RaidProtect는 자신보다 높은 역할을 가진 사용자를 제재할 수 없어요.
+
+### 설치 {#install}
+
+RaidProtect를 서버에 추가했다면 [`/setup`](./setup.md#install) 명령어를 실행하세요.
+
+<DocCard item={{ type: 'link', href: '/docs/beta/setup', docId: 'setup', label: '안내에 따라 설치하기' }} />
+<br />
+
+:::note
+조금 서두르고 싶다면(또는 느긋하게 알아보는 편이 아니라면) 각 기능의 핵심 정보를 정리해 주는 [`/setup` 명령어](./setup.md#recommended)의 안내만 읽어도 돼요.
+:::
+
+### 사용법 {#use}
+
+이 문서의 여러 섹션에서 RaidProtect가 제공하는 모든 기능을 확인해 보세요.
+
+:::info
+이 문서에서 명령어 매개변수는 `(필수)`이면 이렇게, `[선택]`이면 이렇게 표시해요.
+:::
+
+<DocCard item={{ type: 'link', href: '/docs/beta/language', docId: 'language', label: '지원 언어' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/features', label: '기능', description: '각 기능에 대한 문서예요.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/guides', label: '가이드', description: '도움이 되는 가이드 모음이에요.' }} />
+<br />
+<DocCard item={{ type: 'category', href: '/docs/beta/useful-links', label: '유용한 링크', description: 'RaidProtect의 여러 유용한 링크예요.' }} />
+<br />

@@ -1,0 +1,107 @@
+---
+title: Privát üzenetek zárolása
+description: "A RaidProtect Privát üzenetek zárolása tartósan blokkolja a Discord-szervereden keletkező privát üzeneteket, egy pajzs a spam és az átverések ellen."
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
+
+<DmLockMockup />
+
+import SeparatedBox from '@site/src/components/SeparatedBox';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+A RaidProtect **Privát üzenetek zárolása** funkciója tartósan lezárja a szerverről küldött privát üzenetek (PÜ) elérését. Ezzel felülmúlja a Discord beépített korlátját, amely ezt a blokkolást csak 24 órára teszi lehetővé a „Privát üzenetek szüneteltetése” biztonsági művelettel.
+
+## 🚦 Felhasználási esetek és ajánlások {#recommendations}
+
+- **Spamnek vagy zaklatásnak kitett szerverek:** A Privát üzenetek zárolása különösen ajánlott a nyilvános vagy nagy közönségű közösségeknek, ahol nagyobb a privát üzenetekkel való visszaélés kockázata.
+- **Ideiglenes események vagy érzékeny időszakok:** Induláskor, fontos bejelentéseknél vagy nagy érdeklődésű időszakokban (pl. nyereményjátékok, akciók) a Privát üzenetek zárolásának bekapcsolása megelőzheti az [adathalász](/hu/learn/token-grabber)- és átverési kísérleteket.
+- **Fiatal közönségű közösségek:** Sok kiskorút számláló szervereken a privát üzenetek korlátozása növelheti a biztonságot, és megelőzheti a helytelen viselkedést.
+- **Folyamatos védelem:** Az automatizálásnak köszönhetően nincs olyan sebezhetőségi ablak, amelyet a kézi megújítás elfelejtése okozna.
+
+## ❓ A Privát üzenetek zárolásának működése {#working}
+
+A RaidProtect automatikusan megújítja a privát üzenetek blokkolását, mielőtt az lejárna, így nincs védtelen időszak.
+
+:::info
+Továbbra is lehet üzeneteket küldeni és fogadni:
+- az ismerősökkel
+- a botokkal
+- a csapat tagjaival
+:::
+:::warning
+A Discord közösségi funkciói elengedhetetlenek a Privát üzenetek zárolásának megfelelő működéséhez. [Kövesd az útmutatónkat, hogy ellenőrizd, be van-e kapcsolva a Közösség a szervereden.](../guides/community.md)
+:::
+
+## 🚩 A Privát üzenetek zárolásának beállítása {#config}
+
+1. Add ki a [`/settings` parancsot](../setup.md#settings).
+2. Nyisd meg a „**Védelem**” lapot.
+3. Kattints a „**Szerkesztés**” gombra a „**Privát üzenetek zárolása**” mellett.
+4. A megnyíló ablakban jelöld be vagy vedd ki a jelölést a „**A szerver privát üzeneteinek zárolása**” mezőből, majd hagyd jóvá.
+
+<SettingsModal name="dmlock" />
+
+### A /dmlock parancs {#dmlock}
+
+Használhatod a parancsot is: ```/dmlock```
+
+Megnyitja a „**Zárolt privát üzenetek beállítása**” képernyőt egy kapcsolóval, amellyel be- vagy kikapcsolhatod a védelmet. Ha hiányzik egy előfeltétel (Közösség mód vagy a „**Szerver kezelése**” jogosultság), egy keret jelzi, a „**Frissítés**” gombbal pedig a javítás után újra ellenőrizheted. A parancs a „**Szerver kezelése**” jogosultsággal rendelkező tagoknak van fenntartva.
+
+<Settings start="dmlockCommand" />
+
+## ℹ️ A /dmlock-info parancs {#info}
+
+A `/dmlock-info` parancs segítségével tájékoztathatod a tagokat a **Privát üzenetek zárolása** jelenlegi állapotáról a szerveren. Egyértelmű üzenetet jelenít meg arról, hogy a korlátozás **be van-e kapcsolva** vagy **ki van-e kapcsolva**, valamint közérthető magyarázatot ad arról, mire való.
+
+**Cél:**
+- Elmagyarázni, miért korlátozottak a privát üzenetek (spam, átverések, adathalászat elleni küzdelem).
+- Csökkenteni a zavart és az új tagok ismétlődő kérdéseit.
+- Emlékeztetni a feltételekre, amelyek mellett továbbra is lehet privát üzenetben beszélgetni (ismerősök, csapat, botok, korábbi kapcsolatok).
+
+**Példa a megjelenésre**
+<SeparatedBox>
+<Tabs>
+  <TabItem value="enable" label="Bekapcsolva" default>
+
+![Képernyőkép a bekapcsolt dmlock-info parancsról](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-enable.webp)
+
+  </TabItem>
+  <TabItem value="disable" label="Kikapcsolva">
+
+![Képernyőkép a kikapcsolt dmlock-info parancsról](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-dm-lock-info-disable.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+### ⚙️ Jó gyakorlatok
+
+- Kérd az aktív tagokat, hogy használják a `/dmlock-info` parancsot, hogy válaszoljanak az új tagok kérdéseire.
+- Jelenítsd meg rendszeresen, vagy tűzd ki az üdvözlőcsatornáidban.
+- Kombináld a szabályaiddal vagy bejelentéseiddel, hogy emlékeztesd a tagokat a szerver spamellenes szabályzatára.
+
+## Gyakori kérdések {#faq}
+
+### Hol kapcsolhatom be a Privát üzenetek zárolását?
+
+A `/settings` parancsban, a Védelem lapon, a „Privát üzenetek zárolása” melletti „Szerkesztés” gombra kattintva, majd a „A szerver privát üzeneteinek zárolása” mező bejelölésével. A `/dmlock` parancs is megnyit egy erre szolgáló képernyőt.
+
+### Miért nem tudom bekapcsolni a Privát üzenetek zárolását?
+
+Hiányzik egy előfeltétel: a Discord Közösség módjának be kell lennie kapcsolva a szervereden, és a RaidProtectnek rendelkeznie kell a „Szerver kezelése” jogosultsággal.
+
+### Mennyi ideig maradnak zárolva a privát üzenetek?
+
+Amíg a védelem aktív. A Discord a biztonsági műveletét 24 órára korlátozza, mi pedig automatikusan megújítjuk, amíg ki nem kapcsolod a Privát üzenetek zárolását.
+
+### Írhatnak-e még egymásnak a tagok privát üzenetben?
+
+Igen, ha ismerősök, vagy korábban már váltottak üzenetet. A botok és a csapat tagjai is mindig küldhetnek privát üzenetet.
+
+### Bekapcsolja-e a DISCON a Privát üzenetek zárolását?
+
+Igen, a [DISCON](./discon.md) 3. szintjétől. Visszalépéskor csak akkor kapcsoljuk ki, ha a DISCON kapcsolta be.
