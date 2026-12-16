@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): één log per oplichtingsincident, bijgewerkt bij elk verwijderd bericht.',
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: 'RaidProtect spreekt 30 talen',
+      items: [
+        'RaidProtect is beschikbaar in alle [talen](/docs/language) van Discord: 19 erbij, 30 in totaal.',
+        '[Antispam](/docs/features/anti-spam) voor threads: een lid dat in één keer te veel threads of forumberichten maakt, krijgt een sanctie en zijn threads worden verwijderd.',
+        '[Logs](/docs/features/logs): meerdere logtypes van een familie gaan in één keer naar een ander kanaal.',
+      ],
+    },
   },
 };
 

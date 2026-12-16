@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): én enkelt log pr. svindelhændelse, opdateret for hver slettet besked.',
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: 'Sprog, anti-spam for tråde og logs',
+      items: [
+        'RaidProtect findes på alle Discords [sprog](/docs/language): 19 flere, 30 i alt.',
+        '[Anti-spam](/docs/features/anti-spam) for tråde: et medlem, der opretter for mange tråde eller forumindlæg på én gang, sanktioneres, og dets tråde slettes.',
+        '[Logs](/docs/features/logs): flere typer logs fra en familie skifter kanal på én gang.',
+      ],
+    },
   },
 };
 

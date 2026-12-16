@@ -6,6 +6,24 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Khám phá danh sách chi tiết các thay đổi đã được thực hiện trên RaidProtect.
 
+## 3.10.X Lịch Mùa Vọng tháng 12 năm 2026, phần 3 {#3-10-0}
+
+Lịch Mùa Vọng tiếp tục với một điều mới mỗi ngày. Các ngày 12 đến 14 nằm ở [phần 2](#3-8-1).
+
+- **Ngày 16 (16/12), ngôn ngữ, chống spam và nhật ký**:
+  - [Ngôn ngữ](./language.md): RaidProtect có mặt trong mọi ngôn ngữ của Discord, thêm 19 ngôn ngữ, tổng cộng 30. Các ngôn ngữ mới gồm tiếng Bulgaria, tiếng Hàn, tiếng Croatia, tiếng Đan Mạch, tiếng Phần Lan, tiếng Hy Lạp, tiếng Hindi, tiếng Hungary, tiếng Indonesia, tiếng Litva, tiếng Hà Lan, tiếng Na Uy, tiếng Ba Lan, tiếng Romania, tiếng Nga, tiếng Thụy Điển, tiếng Séc, tiếng Thái và tiếng Ukraina.
+  - Ngôn ngữ của máy chủ được chọn trong `/settings` > Chung hoặc trong lúc chạy `/setup`, qua hai menu (bảng chữ cái Latin, các bảng chữ cái khác), mỗi ngôn ngữ kèm lá cờ của nó.
+  - Các liên kết đến trang web mở bằng ngôn ngữ của máy chủ.
+  - Thẻ chào mừng hiển thị được các tên viết bằng chữ Kirin và chữ Hy Lạp.
+  - [Chống spam](./features/anti-spam.mdx) cho chủ đề: một thành viên tạo quá nhiều chủ đề hoặc bài đăng diễn đàn trong thời gian ngắn sẽ nhận hình phạt do bạn chọn. Các chủ đề trong loạt đó bị xóa, cũng như những chủ đề họ tạo trong 5 phút tiếp theo.
+  - Ngưỡng là 3, 5, 10 hoặc 20 chủ đề trong 60 giây (mặc định là 5). Có thể dùng mọi hình phạt (mặc định là jail), hoặc chỉ xóa các chủ đề.
+  - Bật trong `/settings` > Bảo vệ > Chống spam > Chủ đề và bài đăng. Các kênh, vai trò và thành viên được chống spam bỏ qua cũng áp dụng ở đây (chủ đề theo kênh hoặc diễn đàn của nó), và quyền “**Quản lý chủ đề**” được tính là staff.
+  - [Nhật ký chống spam](./features/anti-spam.mdx#logs) liệt kê những gì đã bị xóa, và cho biết điều gì không xóa được cùng lý do.
+  - Chủ sở hữu máy chủ không bao giờ bị chống spam hay automod nhắm tới, kể cả khi có vai trò hoặc thành viên được bỏ qua.
+  - [Nhật ký](./features/logs.md): trong `/settings` > Kiểm duyệt > Nhật ký máy chủ, nhiều loại nhật ký cùng một nhóm có thể được gửi sang một kênh khác trong một lần.
+  - Các tệp gửi kèm một nhật ký, như danh sách tin nhắn của một lần xóa hàng loạt, được đính kèm ngay trong nhật ký đó.
+  - Các bản sửa lỗi giúp nhanh hơn và tránh lỗi.
+
 ## 3.8.X Lịch Mùa Vọng tháng 12 năm 2026, phần 2 {#3-8-1}
 
 Sau [Logging Update](#3-8-0) của ngày 12, lịch Mùa Vọng tiếp tục với một điều mới mỗi ngày. Các ngày 1 đến 11 nằm ở [phần 1](#3-7-0).

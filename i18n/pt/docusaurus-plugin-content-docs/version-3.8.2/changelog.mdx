@@ -7,6 +7,24 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descubra a lista detalhada das alterações feitas no RaidProtect.
 
+## 3.10.X Calendário do Advento de dezembro de 2026, parte 3 {#3-10-0}
+
+O calendário do Advento continua com uma novidade por dia. Os dias 12 a 14 estão na [parte 2](#3-8-1).
+
+- **Dia 16 (16/12), idiomas, antispam e logs**:
+  - [Idiomas](./language.md): o RaidProtect está disponível em todos os idiomas do Discord, 19 a mais e 30 no total. Chegam o búlgaro, o coreano, o croata, o dinamarquês, o finlandês, o grego, o híndi, o húngaro, o indonésio, o lituano, o holandês, o norueguês, o polonês, o romeno, o russo, o sueco, o tcheco, o tailandês e o ucraniano.
+  - O idioma do servidor é escolhido em `/settings` > Geral ou durante o `/setup`, em dois menus (alfabeto latino, outros alfabetos), cada idioma com sua bandeira.
+  - Os links para o site abrem no idioma do servidor.
+  - O cartão de boas-vindas exibe nomes escritos em cirílico e em grego.
+  - [Antispam](./features/anti-spam.mdx) das threads: um membro que cria threads ou posts de fórum demais em pouco tempo recebe a sanção que você escolher. As threads da rajada são apagadas, assim como as que ele criar nos 5 minutos seguintes.
+  - Limite de 3, 5, 10 ou 20 threads em 60 segundos (5 por padrão). Todas as sanções são possíveis (jail por padrão), ou apenas a exclusão das threads.
+  - Ele é ativado em `/settings` > Proteção > Antispam > Threads e posts. Os canais, cargos e membros ignorados pelo antispam valem também aqui (uma thread segue o seu canal ou fórum), e a permissão “**Gerenciar threads**” conta como staff.
+  - Os [logs do antispam](./features/anti-spam.mdx#logs) listam o que foi apagado, e dizem o que não pôde ser e por quê.
+  - O dono do servidor nunca é alvo do antispam nem do automod, mesmo quando cargos ou membros são ignorados.
+  - [Logs](./features/logs.md): em `/settings` > Moderação > Logs do servidor, vários tipos de logs de uma mesma família podem ser enviados a outro canal de uma vez.
+  - Os arquivos enviados com um log, como a lista de mensagens de uma exclusão em massa, são anexados ao próprio log.
+  - Correções para ganhar velocidade e evitar erros.
+
 ## 3.8.X Calendário do Advento de dezembro de 2026, parte 2 {#3-8-1}
 
 Depois da [Logging Update](#3-8-0) do dia 12, o calendário do Advento continua com uma novidade por dia. Os dias 1 a 11 estão na [parte 1](#3-7-0).

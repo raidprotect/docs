@@ -6,6 +6,24 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Découvrez la liste détaillée des modifications qui ont été apportées à RaidProtect.
 
+## 3.10.X Calendrier de l'Avent de décembre 2026, partie 3 {#3-10-0}
+
+Le calendrier de l'Avent continue avec une nouveauté par jour. Les jours 12 à 14 sont dans la [partie 2](#3-8-1).
+
+- **Jour 16 (16/12), langues, anti-spam et logs** :
+  - [Langues](./language.md) : RaidProtect est disponible dans toutes les langues de Discord, soit 19 de plus et 30 au total. Arrivent le bulgare, le coréen, le croate, le danois, le finnois, le grec, l'hindi, le hongrois, l'indonésien, le lituanien, le néerlandais, le norvégien, le polonais, le roumain, le russe, le suédois, le tchèque, le thaï et l'ukrainien.
+  - La langue du serveur se choisit dans `/settings` > Général ou pendant `/setup`, dans deux menus (alphabet latin, autres alphabets), chaque langue avec son drapeau.
+  - Les liens vers le site s'ouvrent dans la langue du serveur.
+  - La carte de bienvenue affiche les noms écrits en cyrillique et en grec.
+  - [Anti-spam](./features/anti-spam.mdx) des fils : un membre qui crée trop de fils ou de posts de forum en peu de temps reçoit la sanction de votre choix. Les fils de la rafale sont supprimés, comme ceux qu'il crée dans les 5 minutes qui suivent.
+  - Seuil de 3, 5, 10 ou 20 fils en 60 secondes (5 par défaut). Toutes les sanctions sont possibles (jail par défaut), ou seulement la suppression des fils.
+  - Il s'active dans `/settings` > Protection > Anti-spam > Fils et posts. Les salons, rôles et membres ignorés par l'anti-spam valent aussi ici (un fil suit son salon ou son forum), et la permission “**Gérer les fils**” compte comme staff.
+  - Les [logs de l'anti-spam](./features/anti-spam.mdx#logs) listent ce qui a été supprimé, et disent ce qui n'a pas pu l'être et pourquoi.
+  - Le propriétaire du serveur n'est jamais visé par l'anti-spam ni par l'automod, même quand des rôles ou des membres sont ignorés.
+  - [Logs](./features/logs.md) : dans `/settings` > Modération > Logs du serveur, plusieurs types de logs d'une même famille peuvent être envoyés dans un autre salon en une fois.
+  - Les fichiers envoyés avec un log, comme la liste des messages d'une suppression en masse, sont joints au log lui-même.
+  - Corrections pour gagner en rapidité et éviter des erreurs.
+
 ## 3.8.X Calendrier de l'Avent de décembre 2026, partie 2 {#3-8-1}
 
 Après la [Logging Update](#3-8-0) du jour 12, le calendrier de l'Avent continue avec une nouveauté par jour. Les jours 1 à 11 sont dans la [partie 1](#3-7-0).

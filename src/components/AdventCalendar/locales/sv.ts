@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): en enda logg per bedrägeriincident, uppdaterad för varje raderat meddelande.',
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: 'RaidProtect talar 30 språk',
+      items: [
+        'RaidProtect finns på alla Discords [språk](/docs/language): 19 till, 30 totalt.',
+        '[Antispam](/docs/features/anti-spam) för trådar: en medlem som skapar för många trådar eller foruminlägg på en gång sanktioneras, och hens trådar raderas.',
+        '[Loggar](/docs/features/logs): flera typer av loggar i en familj kan byta kanal på en gång.',
+      ],
+    },
   },
 };
 

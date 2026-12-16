@@ -7,6 +7,24 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Discover the detailed list of changes made to RaidProtect.
 
+## 3.10.X Advent Calendar, December 2026, part 3 {#3-10-0}
+
+The Advent Calendar continues with one new feature a day. Days 12 to 14 are in [part 2](#3-8-1).
+
+- **Day 16 (12/16), languages, anti-spam and logs**:
+  - [Languages](./language.md): RaidProtect is available in every Discord language, 19 more for 30 in total. Bulgarian, Croatian, Czech, Danish, Dutch, Finnish, Greek, Hindi, Hungarian, Indonesian, Korean, Lithuanian, Norwegian, Polish, Romanian, Russian, Swedish, Thai and Ukrainian join the list.
+  - The server language is chosen in `/settings` > General or during `/setup`, in two menus (Latin alphabet, other alphabets), each language with its flag.
+  - Links to the website open in the server language.
+  - The welcome card displays names written in Cyrillic and Greek.
+  - [Anti-spam](./features/anti-spam.mdx) for threads: a member who creates too many threads or forum posts in a short time receives the sanction of your choice. The threads of the burst are deleted, as are those they create in the 5 minutes that follow.
+  - Threshold of 3, 5, 10 or 20 threads in 60 seconds (5 by default). Every sanction is available (jail by default), or only the deletion of the threads.
+  - It is enabled in `/settings` > Protection > Anti-spam > Threads and posts. The channels, roles and members ignored by the anti-spam apply here too (a thread follows its channel or forum), and the "**Manage Threads**" permission counts as staff.
+  - The [anti-spam logs](./features/anti-spam.mdx#logs) list what was deleted, and say what could not be and why.
+  - The server owner is never targeted by the anti-spam or the automod, even when roles or members are ignored.
+  - [Logs](./features/logs.md): in `/settings` > Moderation > Server logs, several log types of the same family can be sent to another channel at once.
+  - Files sent with a log, such as the list of messages of a bulk deletion, are attached to the log itself.
+  - Fixes for more speed and fewer errors.
+
 ## 3.8.X Advent Calendar, December 2026, part 2 {#3-8-1}
 
 After the [Logging Update](#3-8-0) on day 12, the Advent Calendar continues with one new feature a day. Days 1 to 11 are in [part 1](#3-7-0).

@@ -6,6 +6,24 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Szczegółowa lista zmian wprowadzonych w RaidProtect.
 
+## 3.10.X Kalendarz adwentowy grudnia 2026, część 3 {#3-10-0}
+
+Kalendarz adwentowy trwa dalej, z jedną nowością dziennie. Dni od 12 do 14 znajdziesz w [części 2](#3-8-1).
+
+- **Dzień 16 (16.12), języki, antyspam i logi**:
+  - [Języki](./language.md): RaidProtect jest dostępny we wszystkich językach Discorda, czyli o 19 więcej, w sumie 30. Dochodzą bułgarski, koreański, chorwacki, duński, fiński, grecki, hindi, węgierski, indonezyjski, litewski, niderlandzki, norweski, polski, rumuński, rosyjski, szwedzki, czeski, tajski i ukraiński.
+  - Język serwera wybierasz w `/settings` > Ogólne albo podczas `/setup`, w dwóch menu (alfabet łaciński, inne alfabety), każdy język z własną flagą.
+  - Linki do strony otwierają się w języku serwera.
+  - Karta powitalna wyświetla nazwy zapisane cyrylicą i alfabetem greckim.
+  - [Antyspam](./features/anti-spam.mdx) wątków: członek, który w krótkim czasie tworzy zbyt wiele wątków lub postów na forum, otrzymuje wybraną przez Ciebie karę. Wątki z serii są usuwane, tak samo jak te, które utworzy w ciągu kolejnych 5 minut.
+  - Próg to 3, 5, 10 lub 20 wątków w 60 sekund (domyślnie 5). Możliwe są wszystkie kary (domyślnie jail) albo samo usuwanie wątków.
+  - Włączasz go w `/settings` > Ochrona > Antyspam > Wątki i posty. Kanały, role i członkowie ignorowani przez antyspam obowiązują także tutaj (wątek podąża za swoim kanałem lub forum), a uprawnienie „**Zarządzaj wątkami**” liczy się jako staff.
+  - [Logi antyspamu](./features/anti-spam.mdx#logs) wymieniają, co zostało usunięte, i mówią, czego nie udało się usunąć oraz dlaczego.
+  - Właściciel serwera nigdy nie jest celem antyspamu ani automoda, nawet gdy role lub członkowie są ignorowani.
+  - [Logi](./features/logs.md): w `/settings` > Moderacja > Logi serwera kilka typów logów z jednej rodziny można przenieść na inny kanał za jednym razem.
+  - Pliki wysyłane razem z logiem, na przykład lista wiadomości z masowego usunięcia, są dołączane do samego logu.
+  - Poprawki dla większej szybkości i unikania błędów.
+
 ## 3.8.X Kalendarz adwentowy grudnia 2026, część 2 {#3-8-1}
 
 Po [Logging Update](#3-8-0) z dnia 12 kalendarz adwentowy trwa dalej, z jedną nowością dziennie. Dni od 1 do 11 znajdziesz w [części 1](#3-7-0).

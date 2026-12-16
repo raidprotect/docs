@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): 사기 사건마다 로그는 하나만 남고, 메시지가 삭제될 때마다 갱신돼요.',
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: 'RaidProtect가 30개 언어를 써요',
+      items: [
+        'RaidProtect가 Discord의 모든 [언어](/docs/language)로 제공돼요. 19개가 늘어 모두 30개예요.',
+        '스레드 [스팸 방지](/docs/features/anti-spam): 스레드나 포럼 게시물을 한꺼번에 너무 많이 만드는 멤버는 제재를 받고, 그 스레드는 삭제돼요.',
+        '[로그](/docs/features/logs): 같은 그룹의 로그 유형 여러 개를 한 번에 다른 채널로 옮길 수 있어요.',
+      ],
+    },
   },
 };
 

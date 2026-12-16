@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): vain yksi loki huijaustapausta kohti, päivitetään jokaisen poistetun viestin jälkeen.',
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: 'RaidProtect puhuu 30 kieltä',
+      items: [
+        'RaidProtect on saatavilla kaikilla Discordin [kielillä](/docs/language): 19 uutta, yhteensä 30.',
+        'Ketjujen [anti-spam](/docs/features/anti-spam): jäsen, joka luo liian monta ketjua tai foorumipostausta kerralla, saa rangaistuksen, ja hänen ketjunsa poistetaan.',
+        '[Lokit](/docs/features/logs): saman perheen useita lokityyppejä voi siirtää toiselle kanavalle kerralla.',
+      ],
+    },
   },
 };
 

@@ -6,6 +6,24 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Her finder du den detaljerede liste over de ændringer, der er lavet i RaidProtect.
 
+## 3.10.X Adventskalender, december 2026, del 3 {#3-10-0}
+
+Adventskalenderen fortsætter med en nyhed om dagen. Dag 12 til 14 står i [del 2](#3-8-1).
+
+- **Dag 16 (16/12), sprog, anti-spam og logs**:
+  - [Sprog](./language.md): RaidProtect findes på alle Discords sprog, altså 19 flere og 30 i alt. Nye er bulgarsk, koreansk, kroatisk, dansk, finsk, græsk, hindi, ungarsk, indonesisk, litauisk, hollandsk, norsk, polsk, rumænsk, russisk, svensk, tjekkisk, thai og ukrainsk.
+  - Serverens sprog vælges i `/settings` > Generelt eller under `/setup`, i to menuer (latinsk alfabet, andre alfabeter), hvert sprog med sit flag.
+  - Links til hjemmesiden åbner på serverens sprog.
+  - Velkomstkortet viser navne skrevet med kyrillisk og græsk skrift.
+  - [Anti-spam](./features/anti-spam.mdx) for tråde: et medlem, der opretter for mange tråde eller forumindlæg på kort tid, får den sanktion, du vælger. Trådene fra stormen slettes, ligesom dem, medlemmet opretter i de følgende 5 minutter.
+  - Grænse på 3, 5, 10 eller 20 tråde på 60 sekunder (5 som standard). Alle sanktioner er mulige (jail som standard), eller blot sletning af trådene.
+  - Det aktiveres i `/settings` > Beskyttelse > Anti-spam > Tråde og indlæg. De kanaler, roller og medlemmer, som anti-spam ignorerer, gælder også her (en tråd følger sin kanal eller sit forum), og tilladelsen »**Administrer tråde**« tæller som staff.
+  - [Anti-spam-logs](./features/anti-spam.mdx#logs) viser, hvad der blev slettet, og fortæller, hvad der ikke kunne slettes, og hvorfor.
+  - Serverens ejer bliver aldrig ramt af anti-spam eller automod, heller ikke når roller eller medlemmer er ignoreret.
+  - [Logs](./features/logs.md): i `/settings` > Moderering > Serverlogs kan flere typer logs fra samme familie sendes til en anden kanal på én gang.
+  - Filer, der sendes sammen med en log, som listen over beskeder fra en massesletning, er vedhæftet selve loggen.
+  - Rettelser, så det går hurtigere og undgår fejl.
+
 ## 3.8.X Adventskalender, december 2026, del 2 {#3-8-1}
 
 Efter [Logging Update](#3-8-0) på dag 12 fortsætter adventskalenderen med en nyhed om dagen. Dag 1 til 11 står i [del 1](#3-7-0).

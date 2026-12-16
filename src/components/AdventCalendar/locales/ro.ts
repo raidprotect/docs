@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): un singur log per incident de înșelătorie, actualizat la fiecare mesaj șters.',
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: 'RaidProtect vorbește 30 de limbi',
+      items: [
+        'RaidProtect este disponibil în toate [limbile](/docs/language) Discord: 19 în plus, 30 în total.',
+        '[Anti-spam](/docs/features/anti-spam) pentru fire: un membru care creează prea multe fire sau postări de forum dintr-odată este sancționat, iar firele lui sunt șterse.',
+        '[Loguri](/docs/features/logs): mai multe tipuri de loguri dintr-o familie își schimbă canalul dintr-o dată.',
+      ],
+    },
   },
 };
 

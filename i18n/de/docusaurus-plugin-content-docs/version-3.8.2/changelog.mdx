@@ -7,6 +7,24 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Entdecken Sie die detaillierte Liste der Änderungen an RaidProtect.
 
+## 3.10.X Adventskalender im Dezember 2026, Teil 3 {#3-10-0}
+
+Der Adventskalender geht mit einer Neuerung pro Tag weiter. Die Tage 12 bis 14 stehen in [Teil 2](#3-8-1).
+
+- **Tag 16 (16/12), Sprachen, Anti-Spam und Logs**:
+  - [Sprachen](./language.md): RaidProtect ist in allen Sprachen von Discord verfügbar, 19 mehr und damit 30 insgesamt. Neu sind Bulgarisch, Koreanisch, Kroatisch, Dänisch, Finnisch, Griechisch, Hindi, Ungarisch, Indonesisch, Litauisch, Niederländisch, Norwegisch, Polnisch, Rumänisch, Russisch, Schwedisch, Tschechisch, Thailändisch und Ukrainisch.
+  - Die Serversprache wird in `/settings` > Allgemein oder während `/setup` gewählt, in zwei Menüs (lateinisches Alphabet, andere Alphabete), jede Sprache mit ihrer Flagge.
+  - Links zur Website öffnen sich in der Serversprache.
+  - Die Willkommenskarte zeigt Namen in kyrillischer und griechischer Schrift an.
+  - [Anti-Spam](./features/anti-spam.mdx) für Threads: Ein Mitglied, das in kurzer Zeit zu viele Threads oder Forenbeiträge erstellt, erhält die Strafe Ihrer Wahl. Die Threads der Serie werden gelöscht, ebenso die, die es in den 5 Minuten danach erstellt.
+  - Schwelle von 3, 5, 10 oder 20 Threads in 60 Sekunden (standardmäßig 5). Alle Strafen sind möglich (standardmäßig Jail), oder nur das Löschen der Threads.
+  - Er wird in `/settings` > Schutz > Anti-Spam > Threads und Beiträge aktiviert. Die vom Anti-Spam ignorierten Kanäle, Rollen und Mitglieder gelten auch hier (ein Thread folgt seinem Kanal oder Forum), und die Berechtigung „**Threads verwalten**“ zählt als Staff.
+  - Die [Logs des Anti-Spams](./features/anti-spam.mdx#logs) listen auf, was gelöscht wurde, und nennen, was nicht gelöscht werden konnte und warum.
+  - Der Server-Besitzer wird nie vom Anti-Spam oder vom AutoMod ins Visier genommen, auch wenn Rollen oder Mitglieder ignoriert werden.
+  - [Logs](./features/logs.md): In `/settings` > Moderation > Server-Logs können mehrere Log-Typen derselben Familie auf einmal in einen anderen Kanal gesendet werden.
+  - Dateien, die mit einem Log gesendet werden, etwa die Liste der Nachrichten einer Massenlöschung, werden dem Log selbst angehängt.
+  - Korrekturen für mehr Geschwindigkeit und weniger Fehler.
+
 ## 3.8.X Adventskalender im Dezember 2026, Teil 2 {#3-8-1}
 
 Nach der [Logging Update](#3-8-0) an Tag 12 geht der Adventskalender mit einer Neuerung pro Tag weiter. Die Tage 1 bis 11 stehen in [Teil 1](#3-7-0).

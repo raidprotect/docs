@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): satu log per insiden penipuan, diperbarui setiap pesan dihapus.',
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: 'Bahasa, anti-spam utas, dan log',
+      items: [
+        'RaidProtect tersedia dalam semua [bahasa](/docs/language) Discord: 19 bahasa lagi, 30 secara total.',
+        '[Anti-spam](/docs/features/anti-spam) untuk utas: anggota yang membuat terlalu banyak utas atau postingan forum sekaligus dikenai sanksi, dan utasnya dihapus.',
+        '[Log](/docs/features/logs): beberapa jenis log dari satu keluarga pindah kanal sekaligus.',
+      ],
+    },
   },
 };
 

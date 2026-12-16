@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): jediný log na incident s podvodem, aktualizovaný při každé smazané zprávě.',
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: 'Jazyky, anti-spam vláken a logy',
+      items: [
+        'RaidProtect je dostupný ve všech [jazycích](/docs/language) Discordu: o 19 víc, celkem 30.',
+        '[Anti-spam](/docs/features/anti-spam) pro vlákna: člen, který vytvoří příliš mnoho vláken nebo příspěvků ve fóru naráz, je sankcionován a jeho vlákna se smažou.',
+        '[Logy](/docs/features/logs): několik typů logů z jedné rodiny se přesune do jiného kanálu najednou.',
+      ],
+    },
   },
 };
 

@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): vienas žurnalo įrašas per sukčiavimo incidentą, atnaujinamas po kiekvienos ištrintos žinutės.',
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: 'Kalbos, gijų anti-spam ir žurnalai',
+      items: [
+        'RaidProtect pasiekiamas visomis Discord [kalbomis](/docs/language): 19 daugiau, iš viso 30.',
+        'Gijų [anti-spam](/docs/features/anti-spam): narys, kuris vienu metu sukuria per daug gijų ar forumo įrašų, sankcionuojamas, o jo gijos ištrinamos.',
+        '[Žurnalai](/docs/features/logs): keli vienos grupės žurnalų tipai kanalą pakeičia vienu metu.',
+      ],
+    },
   },
 };
 

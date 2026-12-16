@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         "[ScamLens](/docs/features/scam-images)：詐欺の事案ごとにログは 1 件だけで、メッセージが削除されるたびに更新されます。",
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: "RaidProtect が 30 言語に対応",
+      items: [
+        "RaidProtect が Discord のすべての[言語](/docs/language)に対応しました。19 言語が加わり、合計 30 言語です。",
+        "スレッドの[スパム対策](/docs/features/anti-spam)：スレッドやフォーラム投稿を一度に作りすぎたメンバーは処罰され、そのスレッドは削除されます。",
+        "[ログ](/docs/features/logs)：同じグループの複数のログ種別を、まとめて別のチャンネルに送れます。",
+      ],
+    },
   },
 };
 

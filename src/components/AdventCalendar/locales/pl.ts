@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): jeden log na incydent oszustwa, aktualizowany przy każdej usuniętej wiadomości.',
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: 'RaidProtect mówi w 30 językach',
+      items: [
+        'RaidProtect jest dostępny we wszystkich [językach](/docs/language) Discorda: o 19 więcej, w sumie 30.',
+        '[Antyspam](/docs/features/anti-spam) wątków: członek, który naraz tworzy zbyt wiele wątków lub postów na forum, otrzymuje karę, a jego wątki są usuwane.',
+        '[Logi](/docs/features/logs): kilka typów logów z jednej rodziny zmienia kanał za jednym razem.',
+      ],
+    },
   },
 };
 

@@ -6,6 +6,24 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Här hittar du den detaljerade listan över de ändringar som har gjorts i RaidProtect.
 
+## 3.10.X Adventskalendern december 2026, del 3 {#3-10-0}
+
+Adventskalendern fortsätter med en nyhet per dag. Dag 12 till 14 finns i [del 2](#3-8-1).
+
+- **Dag 16 (16/12), språk, antispam och loggar**:
+  - [Språk](./language.md): RaidProtect finns på alla Discords språk, alltså 19 till och 30 totalt. Nya är bulgariska, koreanska, kroatiska, danska, finska, grekiska, hindi, ungerska, indonesiska, litauiska, nederländska, norska, polska, rumänska, ryska, svenska, tjeckiska, thailändska och ukrainska.
+  - Serverns språk väljs i `/settings` > Allmänt eller under `/setup`, i två menyer (latinskt alfabet, andra alfabet), med en flagga för varje språk.
+  - Länkarna till webbplatsen öppnas på serverns språk.
+  - Välkomstkortet visar namn skrivna med kyrilliska och grekiska tecken.
+  - [Antispam](./features/anti-spam.mdx) för trådar: en medlem som skapar för många trådar eller foruminlägg på kort tid får den sanktion du väljer. Trådarna från skuren raderas, liksom de hen skapar under de följande 5 minuterna.
+  - Tröskeln är 3, 5, 10 eller 20 trådar på 60 sekunder (5 som standard). Alla sanktioner är möjliga (jail som standard), eller bara radering av trådarna.
+  - Den aktiveras i `/settings` > Skydd > Antispam > Trådar och inlägg. Kanaler, roller och medlemmar som antispam ignorerar gäller även här (en tråd följer sin kanal eller sitt forum), och behörigheten ”**Hantera trådar**” räknas som staff.
+  - [Antispamloggarna](./features/anti-spam.mdx#logs) listar det som raderades och talar om det som inte kunde raderas och varför.
+  - Serverns ägare är aldrig måltavla för antispam eller automod, inte ens när roller eller medlemmar ignoreras.
+  - [Loggar](./features/logs.md): i `/settings` > Moderering > Serverloggar kan flera typer av loggar i samma familj skickas till en annan kanal på en gång.
+  - Filer som skickas med en logg, till exempel listan över meddelanden vid en massradering, bifogas själva loggen.
+  - Rättningar för bättre snabbhet och färre fel.
+
 ## 3.8.X Adventskalendern december 2026, del 2 {#3-8-1}
 
 Efter [Logging Update](#3-8-0) dag 12 fortsätter adventskalendern med en nyhet per dag. Dag 1 till 11 finns i [del 1](#3-7-0).

@@ -6,6 +6,24 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Lihat daftar lengkap perubahan yang telah dilakukan pada RaidProtect.
 
+## 3.10.X Kalender Adven Desember 2026, bagian 3 {#3-10-0}
+
+Kalender Adven berlanjut dengan satu hal baru setiap hari. Hari ke-12 sampai ke-14 ada di [bagian 2](#3-8-1).
+
+- **Hari ke-16 (16/12), bahasa, anti-spam, dan log**:
+  - [Bahasa](./language.md): RaidProtect tersedia dalam semua bahasa Discord, yaitu 19 bahasa lagi dan 30 secara total. Yang baru: Bulgaria, Korea, Kroasia, Denmark, Finlandia, Yunani, Hindi, Hungaria, Indonesia, Lituania, Belanda, Norwegia, Polandia, Rumania, Rusia, Swedia, Ceko, Thai, dan Ukraina.
+  - Bahasa server dipilih di `/settings` > Umum atau saat `/setup`, lewat dua menu (aksara Latin, aksara lain), setiap bahasa dengan benderanya.
+  - Tautan ke situs terbuka dalam bahasa server.
+  - Kartu selamat datang menampilkan nama yang ditulis dalam aksara Sirilik dan Yunani.
+  - [Anti-spam](./features/anti-spam.mdx) untuk utas: anggota yang membuat terlalu banyak utas atau postingan forum dalam waktu singkat menerima sanksi pilihanmu. Utas dari rentetan itu dihapus, begitu juga utas yang dia buat dalam 5 menit berikutnya.
+  - Ambang 3, 5, 10, atau 20 utas dalam 60 detik (5 secara default). Semua sanksi tersedia (jail secara default), atau hanya penghapusan utas.
+  - Fitur ini diaktifkan di `/settings` > Perlindungan > Anti-spam > Utas dan postingan. Kanal, peran, dan anggota yang diabaikan anti-spam berlaku juga di sini (utas mengikuti kanal atau forumnya), dan izin “**Kelola Utas**” dihitung sebagai staf.
+  - [Log anti-spam](./features/anti-spam.mdx#logs) mendaftar apa yang dihapus, dan menjelaskan apa yang tidak bisa dihapus beserta alasannya.
+  - Pemilik server tidak pernah menjadi sasaran anti-spam maupun automod, meskipun ada peran atau anggota yang diabaikan.
+  - [Log](./features/logs.md): di `/settings` > Moderasi > Log server, beberapa jenis log dari satu keluarga bisa dikirim ke kanal lain sekaligus.
+  - File yang dikirim bersama sebuah log, seperti daftar pesan dari penghapusan massal, dilampirkan pada log itu sendiri.
+  - Perbaikan agar lebih cepat dan menghindari error.
+
 ## 3.8.X Kalender Adven Desember 2026, bagian 2 {#3-8-1}
 
 Setelah [Logging Update](#3-8-0) di hari ke-12, kalender Adven berlanjut dengan satu hal baru setiap hari. Hari ke-1 sampai ke-11 ada di [bagian 1](#3-7-0).

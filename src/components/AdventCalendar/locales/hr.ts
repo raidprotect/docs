@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): jedan zapisnik po incidentu prijevare, ažurira se sa svakom izbrisanom porukom.',
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: 'Jezici, anti-spam za niti i zapisnici',
+      items: [
+        'RaidProtect je dostupan na svim Discordovim [jezicima](/docs/language): 19 više, ukupno 30.',
+        '[Anti-spam](/docs/features/anti-spam) za niti: član koji odjednom stvori previše niti ili objava na forumu dobiva sankciju, a njegove se niti brišu.',
+        '[Zapisnici](/docs/features/logs): više vrsta zapisnika iz jedne obitelji odjednom mijenja kanal.',
+      ],
+    },
   },
 };
 

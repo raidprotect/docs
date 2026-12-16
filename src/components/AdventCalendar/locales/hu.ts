@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         '[ScamLens](/docs/features/scam-images): incidensenként egyetlen napló egy átverésnél, minden törölt üzenetnél frissítve.',
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: 'RaidProtect 30 nyelven beszél',
+      items: [
+        'A RaidProtect a Discord összes [nyelvén](/docs/language) elérhető: 19-cel több, összesen 30.',
+        'A szálak [antispamja](/docs/features/anti-spam): az a tag, aki egyszerre túl sok szálat vagy fórumbejegyzést hoz létre, szankciót kap, és a szálai törlődnek.',
+        '[Naplók](/docs/features/logs): egy család több naplótípusa egyszerre költözik másik csatornába.',
+      ],
+    },
   },
 };
 

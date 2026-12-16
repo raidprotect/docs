@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         "[ScamLens](/docs/features/scam-images)：每起诈骗事件只有一条日志，每删除一条消息就会更新。",
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: "RaidProtect 支持 30 种语言",
+      items: [
+        "RaidProtect 现已支持 Discord 的所有[语言](/docs/language)：新增 19 种，共 30 种。",
+        "子区的 [Antispam](/docs/features/anti-spam)：一次创建过多子区或论坛帖子的成员会受到处罚，其子区也会被删除。",
+        "[日志](/docs/features/logs)：同一类别的多种日志类型可一次改发到另一个频道。",
+      ],
+    },
   },
 };
 

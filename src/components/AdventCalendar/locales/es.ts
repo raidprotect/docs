@@ -151,6 +151,15 @@ const locale: AdventLocale = {
         "[ScamLens](/docs/features/scam-images): un solo log por incidente de estafa, actualizado con cada mensaje eliminado.",
       ],
     },
+    16: {
+      emoji: '1398382614800367637',
+      title: "RaidProtect habla 30 idiomas",
+      items: [
+        "RaidProtect está disponible en todos los [idiomas](/docs/language) de Discord: 19 más, 30 en total.",
+        "[Antispam](/docs/features/anti-spam) de los hilos: un miembro que crea demasiados hilos o publicaciones de foro de golpe es sancionado, y sus hilos se eliminan.",
+        "[Logs](/docs/features/logs): varios tipos de logs de una familia cambian de canal de una vez.",
+      ],
+    },
   },
 };
 

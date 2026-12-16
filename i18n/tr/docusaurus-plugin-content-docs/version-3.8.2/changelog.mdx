@@ -6,6 +6,24 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
+## 3.10.X Aralık 2026 Advent Takvimi, 3. bölüm {#3-10-0}
+
+Advent Takvimi her gün bir yenilikle devam ediyor. 12 ile 14. günler [2. bölümde](#3-8-1).
+
+- **16. gün (16.12), diller, anti-spam ve loglar**:
+  - [Diller](./language.md): RaidProtect artık Discord'un tüm dillerinde kullanılabiliyor: 19 dil daha, toplam 30. Bulgarca, Korece, Hırvatça, Danca, Fince, Yunanca, Hintçe, Macarca, Endonezce, Litvanca, Felemenkçe, Norveççe, Lehçe, Romence, Rusça, İsveççe, Çekçe, Tayca ve Ukraynaca geliyor.
+  - Sunucu dili `/settings` > Genel bölümünden ya da `/setup` sırasında, iki menüden (Latin alfabesi, diğer alfabeler) seçilir; her dil kendi bayrağıyla gösterilir.
+  - Siteye giden bağlantılar sunucunun dilinde açılır.
+  - Karşılama kartı Kiril ve Yunan alfabesiyle yazılmış adları gösterir.
+  - Konular için [anti-spam](./features/anti-spam.mdx): kısa sürede çok fazla konu veya forum gönderisi açan bir üye, sizin seçtiğiniz cezayı alır. Seri halindeki konular silinir; sonraki 5 dakika içinde açtığı konular da silinir.
+  - Eşik, 60 saniyede 3, 5, 10 veya 20 konudur (varsayılan 5). Tüm cezalar kullanılabilir (varsayılan jail) ya da yalnızca konuların silinmesi seçilebilir.
+  - `/settings` > Koruma > Anti-spam > Konular ve gönderiler bölümünden etkinleştirilir. Anti-spam'in yok saydığı kanallar, roller ve üyeler burada da geçerlidir (bir konu, kanalını veya forumunu izler) ve “**Konuları Yönet**” izni ekipten sayılır.
+  - [Anti-spam logları](./features/anti-spam.mdx#logs) nelerin silindiğini listeler; silinemeyenleri ve nedenini de belirtir.
+  - Sunucu sahibi, roller veya üyeler yok sayılsa bile anti-spam ve automod tarafından asla hedef alınmaz.
+  - [Loglar](./features/logs.md): `/settings` > Moderasyon > Sunucu logları bölümünde, aynı gruptaki birden fazla log türü tek seferde başka bir kanala gönderilebilir.
+  - Bir logla birlikte gönderilen dosyalar, örneğin toplu silmedeki mesaj listesi, logun kendisine eklenir.
+  - Hız kazandıran ve hataları önleyen düzeltmeler.
+
 ## 3.8.X Aralık 2026 Advent Takvimi, 2. bölüm {#3-8-1}
 
 12. gündeki [Logging Update](#3-8-0)'in ardından Advent Takvimi her gün bir yenilikle devam ediyor. 1'den 11'e kadar olan günler [1. bölümde](#3-7-0).
