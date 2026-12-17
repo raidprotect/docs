@@ -58,13 +58,15 @@ Remplacez `(id)` par l'identifiant de la sanction que vous souhaitez consulter. 
 
 ![Capture d'écran information d'une sanction](../assets/rp-sanctions-info.webp)
 
+Le menu « ... » à côté du titre de la fiche regroupe “**Modifier**”, “**Transformer en jail**” (pour un ban en cours) et “**Supprimer**”, selon vos permissions. Quand une seule action est possible, elle reste un simple bouton.
+
 ### Transformer un ban en jail {#ban-to-jail}
 
-Sous la fiche d'un bannissement en cours (définitif, ou temporaire pas encore terminé), le bouton “**Transformer en jail**” lève le ban Discord pour que le membre puisse revenir, et le place au [jail](#jail) dès son retour, avant le captcha et le message de bienvenue.
+Dans le menu « ... » de la fiche d'un bannissement en cours (définitif, ou temporaire pas encore terminé), “**Transformer en jail**” lève le ban Discord pour que le membre puisse revenir, et le place au [jail](#jail) dès son retour, avant le captcha et le message de bienvenue.
 
 - Une fenêtre résume le changement : confirmez avec “**Lever le ban, jail au retour**”.
 - La sanction garde sa raison, son modérateur et sa date de début. Un ban temporaire devient un jail qui prend fin à la même date, un ban définitif devient un jail définitif.
-- Le bouton n'apparaît qu'aux membres qui ont les permissions **Bannir des membres** et **Exclure temporairement des membres**, et au propriétaire du serveur.
+- L'action n'apparaît qu'aux membres qui ont les permissions **Bannir des membres** et **Exclure temporairement des membres**, et au propriétaire du serveur.
 - Il faut un [rôle de jail](#jail) configuré, placé sous le rôle de RaidProtect. RaidProtect a besoin des permissions **Bannir des membres** et **Gérer les rôles**.
 
 ## 📢 Partager une réponse avec l'équipe {#public}

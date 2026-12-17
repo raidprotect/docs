@@ -38,7 +38,7 @@ Remplacez `[membre]` et `[autre]` par la mention ou l'[identifiant](../guides/id
 Depuis le panneau d'un groupe :
 
 - “**Lier un membre**” ajoute un compte au groupe : un membre du serveur, ou l'identifiant Discord d'un compte absent du serveur.
-- Le sélecteur “**Modifier un compte du groupe**” ouvre une fenêtre pour en faire le “**Compte principal du groupe**” ou le “**Retirer ce compte du groupe**”. Un compte retiré n'est plus traité comme la même personne, mais s'il a été banni avec le groupe, il le reste.
+- Chaque compte a son menu « ... » : “**Compte principal**” en fait le compte qui reste quand [Un seul compte par personne](#single-account) est actif, “**Ouvrir son /alt**” affiche son panneau et “**Retirer du groupe**” casse le lien. Un compte retiré n'est plus traité comme la même personne, mais s'il a été banni avec le groupe, il le reste.
 
 Vous retrouvez aussi les comptes liés d'un membre dans la [vue de modération `/modview`](./moderation.mdx#modview), avec le bouton “**Gérer**”.
 
@@ -131,7 +131,7 @@ Le seuil d'alerte reste strictement inférieur au seuil de lien automatique.
 
 **Salon et rôle :** choisissez le “**Salon d'alerte**” (facultatif : sinon le salon des [signalements](./reports.md), puis les logs du captcha, sans mention) et la “**Mention**” : un rôle, @everyone ou @here. Les cases “**Créer le salon**” et “**Créer le rôle**” laissent RaidProtect créer un salon #alertes-doubles-comptes, fermé à @everyone, et un rôle “Alertes doubles comptes” ; une case cochée l'emporte sur le salon ou le rôle sélectionné. Le rôle est prévenu au premier suspect, puis toutes les 5 alertes ou toutes les heures.
 
-Dans une alerte, chaque compte probable a sa ligne : “**Lier**” + “**Gardé non lié**” pour un doute, “**Délier**” + “**Gardé lié**” pour un lien posé d'office. Un clic remplace la paire par l'issue et le nom de qui a tranché ; l'alerte est traitée quand toutes ses lignes le sont.
+Dans une alerte, chaque compte probable a sa ligne et son menu « ... » : “**Lier**” ou “**Gardé non lié**” pour un doute, “**Délier**” ou “**Gardé lié**” pour un lien posé d'office. Un choix remplace le menu par l'issue et le nom de qui a tranché ; l'alerte est traitée quand toutes ses lignes le sont.
 
 ## Questions fréquentes {#faq}
 

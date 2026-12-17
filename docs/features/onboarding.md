@@ -71,7 +71,7 @@ Le bouton “**Apparence**”, dans “**Contenu du message**”, ouvre une fen�
 | Réglage | Choix |
 |---|---|
 | “**Format du message**” | “**Embed**” *(par défaut)* : le format classique, le texte et la carte dans un embed. “**Composants V2**” : le texte, la carte et les boutons dans un seul bloc, avec la nouvelle mise en page de Discord. |
-| “**Fond de la carte**” | “**RaidProtect**” *(par défaut)* : le dégradé RaidProtect. “**Uni clair**” ou “**Uni sombre**” : un fond uni, sans dégradé. “**Couleur personnalisée**” (**Premium**) : la couleur de votre choix, saisie en hexadécimal dans “**Couleur du fond (premium)**” (par exemple `#5865F2`). |
+| “**Fond de la carte**” | “**RaidProtect**” *(par défaut)* : le dégradé RaidProtect. “**Uni clair**” ou “**Uni sombre**” : un fond uni, sans dégradé. “**Couleur personnalisée**” (**Premium**) : la couleur de votre choix, avec le sélecteur de couleurs “**Couleur du fond (premium)**”. |
 
 Sans Premium, une couleur personnalisée n'est pas enregistrée, mais vos autres choix le sont.
 
@@ -102,7 +102,7 @@ Si votre serveur a un guide du serveur (Server Guide) avec des actions, “**Gé
 
 ### Couleur <span className="badge-premium">Premium</span> {#welcome-color}
 
-Avec le [Premium](/premium), cliquez sur “**Couleur**” dans “**Contenu du message**” pour choisir la couleur de la barre à gauche du message : une couleur RaidProtect de la liste, ou un code hexadécimal (par exemple `#D35F5F`). Sans choix, le message reprend la couleur du pseudo du bot si vous l'avez [personnalisé](/premium), sinon la couleur par défaut. La carte de bienvenue est teintée de la même couleur.
+Avec le [Premium](/premium), cliquez sur “**Couleur**” dans “**Contenu du message**” pour choisir la couleur de la barre à gauche du message : une couleur RaidProtect de la liste, ou n'importe quelle couleur avec le sélecteur de couleurs “**Couleur personnalisée**”. Si vous la changez, elle remplace la couleur de la liste. Sans choix, le message reprend la couleur du pseudo du bot si vous l'avez [personnalisé](/premium), sinon la couleur par défaut. La carte de bienvenue est teintée de la même couleur.
 
 ### Afflux et raids {#welcome-raid}
 
