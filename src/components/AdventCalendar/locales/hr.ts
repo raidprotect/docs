@@ -169,6 +169,16 @@ const locale: AdventLocale = {
         '[Zapisnici](/docs/features/logs): više vrsta zapisnika iz jedne obitelji odjednom mijenja kanal.',
       ],
     },
+    17: {
+      emoji: '1455545113597050890',
+      title: "Discordovi AutoMod filtri u RaidProtectu",
+      items: [
+        "[Discordovi filtri](/docs/beta/features/automod#discord) postavljaju se iz `/settings`: spam spominjanja, spam i označene riječi.",
+        "Za svaki filtar: iznimke, poruka autoru, kanal upozorenja i RaidProtect sankcija.",
+        "Filtar već postavljen u Discordu preuzima se sa svojim postavkama, nikad se ne zamjenjuje.",
+        "Discordov birač boja za [poruku dobrodošlice](/docs/features/onboarding#welcome-color) i izbornici „...” u `/display` i u detaljima sankcije.",
+      ],
+    },
   },
 };
 

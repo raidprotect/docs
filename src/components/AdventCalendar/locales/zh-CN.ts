@@ -169,6 +169,16 @@ const locale: AdventLocale = {
         "[日志](/docs/features/logs)：同一类别的多种日志类型可一次改发到另一个频道。",
       ],
     },
+    17: {
+      emoji: '1455545113597050890',
+      title: "在 RaidProtect 中使用 Discord 的 AutoMod 过滤器",
+      items: [
+        "[Discord 过滤器](/docs/beta/features/automod#discord)可在 `/settings` 中设置：提及刷屏、垃圾信息和标记词语。",
+        "每个过滤器：例外、给作者的消息、警报频道和 RaidProtect 处罚。",
+        "已在 Discord 中设置的过滤器会连同其设置一起接管，绝不会被替换。",
+        "[欢迎消息](/docs/features/onboarding#welcome-color)使用 Discord 的颜色选择器，`/display` 和处罚详情中新增“...”菜单。",
+      ],
+    },
   },
 };
 

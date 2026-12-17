@@ -169,6 +169,16 @@ const locale: AdventLocale = {
         "[Logs](/docs/features/logs): vários tipos de logs de uma família mudam de canal de uma vez.",
       ],
     },
+    17: {
+      emoji: '1455545113597050890',
+      title: "Os filtros de AutoMod do Discord no RaidProtect",
+      items: [
+        "Os [filtros do Discord](/docs/beta/features/automod#discord) são configurados em `/settings`: spam de menções, spam e palavras sinalizadas.",
+        "Para cada filtro: exceções, mensagem ao autor, canal de alerta e sanção do RaidProtect.",
+        "Um filtro já configurado no Discord é retomado com as suas configurações, nunca substituído.",
+        "O seletor de cores do Discord para a [mensagem de boas-vindas](/docs/features/onboarding#welcome-color), e menus \"...\" no `/display` e no detalhe de uma sanção.",
+      ],
+    },
   },
 };
 

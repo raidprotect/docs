@@ -169,6 +169,16 @@ const locale: AdventLocale = {
         '[Lokit](/docs/features/logs): saman perheen useita lokityyppejä voi siirtää toiselle kanavalle kerralla.',
       ],
     },
+    17: {
+      emoji: '1455545113597050890',
+      title: "Discordin AutoMod-suodattimet RaidProtectissa",
+      items: [
+        "[Discordin suodattimet](/docs/beta/features/automod#discord) säädetään `/settings`-komennolla: maininta-spam, spam ja merkityt sanat.",
+        "Jokaiselle suodattimelle: poikkeukset, viesti kirjoittajalle, hälytyskanava ja RaidProtectin rangaistus.",
+        "Discordissa jo säädetty suodatin otetaan käyttöön asetuksineen, sitä ei koskaan korvata.",
+        "Discordin värinvalitsin [tervetuloviestiin](/docs/features/onboarding#welcome-color) ja ”...”-valikot `/display`-komennossa ja rangaistuksen tiedoissa.",
+      ],
+    },
   },
 };
 

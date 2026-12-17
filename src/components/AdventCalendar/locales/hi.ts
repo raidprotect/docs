@@ -169,6 +169,16 @@ const locale: AdventLocale = {
         '[लॉग](/docs/features/logs): एक समूह के कई प्रकार के लॉग एक बार में दूसरे चैनल में जाते हैं।',
       ],
     },
+    17: {
+      emoji: '1455545113597050890',
+      title: "RaidProtect में Discord के AutoMod फ़िल्टर",
+      items: [
+        "[Discord के फ़िल्टर](/docs/beta/features/automod#discord) `/settings` से सेट होते हैं: मेंशन स्पैम, स्पैम और फ़्लैग किए गए शब्द।",
+        "हर फ़िल्टर के लिए: अपवाद, लेखक को संदेश, अलर्ट चैनल और RaidProtect सज़ा।",
+        "Discord में पहले से सेट फ़िल्टर उसकी सेटिंग्स के साथ अपना लिया जाता है, कभी बदला नहीं जाता।",
+        "[स्वागत संदेश](/docs/features/onboarding#welcome-color) के लिए Discord का कलर पिकर, और `/display` व सज़ा के विवरण में \"...\" मेनू।",
+      ],
+    },
   },
 };
 

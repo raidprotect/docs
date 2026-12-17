@@ -169,6 +169,16 @@ const locale: AdventLocale = {
         "[Loglar](/docs/features/logs): bir gruptaki birden fazla log türü tek seferde başka bir kanala taşınır.",
       ],
     },
+    17: {
+      emoji: '1455545113597050890',
+      title: "Discord'un AutoMod filtreleri RaidProtect'te",
+      items: [
+        "[Discord filtreleri](/docs/beta/features/automod#discord) `/settings` üzerinden ayarlanır: bahsetme spamı, spam ve işaretlenmiş kelimeler.",
+        "Her filtre için: istisnalar, yazara mesaj, uyarı kanalı ve bir RaidProtect yaptırımı.",
+        "Discord'da zaten ayarlanmış bir filtre ayarlarıyla devralınır, asla değiştirilmez.",
+        "[Karşılama mesajı](/docs/features/onboarding#welcome-color) için Discord'un renk seçicisi, `/display` ve bir yaptırımın ayrıntısında \"...\" menüleri.",
+      ],
+    },
   },
 };
 

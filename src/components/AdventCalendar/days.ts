@@ -30,7 +30,7 @@ import hiLocale from './locales/hi';
 import thLocale from './locales/th';
 
 export const ADVENT_YEAR = 2026;
-export const CHANGELOG_URL = '/docs/changelog#3-10-0';
+export const CHANGELOG_URL = '/docs/changelog#3-11-0';
 
 /* Emojis custom du bot, servis par le CDN de Discord. */
 export const EMOJI = {

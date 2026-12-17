@@ -169,6 +169,16 @@ const locale: AdventLocale = {
         "[紀錄](/docs/features/logs)：同一類別的多種紀錄類型可一次改傳到另一個頻道。",
       ],
     },
+    17: {
+      emoji: '1455545113597050890',
+      title: "在 RaidProtect 中使用 Discord 的 AutoMod 過濾器",
+      items: [
+        "[Discord 過濾器](/docs/beta/features/automod#discord)可在 `/settings` 中設定：提及洗版、垃圾訊息和標記字詞。",
+        "每個過濾器：例外、給作者的訊息、警示頻道和 RaidProtect 處分。",
+        "已在 Discord 中設定的過濾器會連同其設定一起接管，絕不會被取代。",
+        "[歡迎訊息](/docs/features/onboarding#welcome-color)使用 Discord 的顏色選擇器，`/display` 和處分詳情中新增「...」選單。",
+      ],
+    },
   },
 };
 

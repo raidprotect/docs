@@ -169,6 +169,16 @@ const locale: AdventLocale = {
         '[Log](/docs/features/logs): beberapa jenis log dari satu keluarga pindah kanal sekaligus.',
       ],
     },
+    17: {
+      emoji: '1455545113597050890',
+      title: "Filter AutoMod Discord di RaidProtect",
+      items: [
+        "[Filter Discord](/docs/beta/features/automod#discord) diatur dari `/settings`: spam mention, spam, dan kata yang ditandai.",
+        "Untuk setiap filter: pengecualian, pesan untuk penulis, saluran peringatan, dan sanksi RaidProtect.",
+        "Filter yang sudah diatur di Discord diambil alih beserta pengaturannya, tidak pernah diganti.",
+        "Pemilih warna Discord untuk [pesan sambutan](/docs/features/onboarding#welcome-color), dan menu \"...\" di `/display` dan detail sanksi.",
+      ],
+    },
   },
 };
 
