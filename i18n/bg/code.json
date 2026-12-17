@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 час"
+  },
+  "mockup.v2.native.name": {
+    "message": "Филтри на Discord"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Няма включен филтър"
+  },
+  "mockup.v2.native.short": {
+    "message": "Спам със споменавания, спам и сигнализирани думи, блокирани от Discord преди изпращането."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Канал за известието"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Изберете продължителност"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` канал"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Роли и канали, които този филтър пропуска."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Изключения"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` роля"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Блокира съобщение, което споменава твърде много членове и роли наведнъж."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Блокира съобщенията над определен брой споменавания."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Всеки член и всяка роля се броят по веднъж. Най-много 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Споменавания на съобщение"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "Най-много {count} споменавания на съобщение"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Спам със споменавания"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord засича и споменавания, изпратени на вълни в няколко съобщения."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Засичане на рейдове със споменавания"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Спам със споменавания"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "Най-много `{count}` споменавания на съобщение"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Без съобщение"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Показва се от Discord на автора на блокираното съобщение."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Съобщение към автора"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Никога не се блокират, дори да са в списък. Най-много 1000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Разрешени думи"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` дума"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Блокира думите от списъците, които Discord поддържа актуални."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Блокира думите от списъците на Discord."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Вулгарности"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Сексуално съдържание"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Обиди и квалификации"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Отбележете тези за блокиране."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Списъци на Discord"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Изберете списъци"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Сигнализирани думи"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Сигнализирани думи"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord не налага timeout за този филтър: RaidProtect го прилага веднага след блокирането."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Санкция"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Налага се, когато Discord блокира съобщение от този филтър."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Няма, само блокиране на съобщението"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Изберете санкция"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Блокира съобщенията, които Discord разпознава като спам."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Discord сам решава кое е спам: настройват се само изключенията, съобщението и санкцията."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Блокира това, което Discord разпознава като спам."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Спам"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Спам"
+  },
+  "mockup.v2.native.title": {
+    "message": "Филтри на Discord"
   }
 }

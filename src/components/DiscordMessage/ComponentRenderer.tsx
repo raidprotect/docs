@@ -93,13 +93,14 @@ function SelectMenu({
 
 function StringSelectMenu({ component }: { component: StringSelect }) {
   const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<string | null>(
-    () => component.options.find((o) => o.default)?.value ?? null
+  const multi = (component.max_values ?? 1) > 1;
+  const [selected, setSelected] = useState<string[]>(
+    () => component.options.filter((o) => o.default).map((o) => o.value).slice(0, multi ? undefined : 1)
   );
   const wrapRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<CSSProperties>({});
-  const current = component.options.find((o) => o.value === selected);
+  const current = component.options.filter((o) => selected.includes(o.value));
 
   useEffect(() => {
     if (!open) return;
@@ -144,12 +145,14 @@ function StringSelectMenu({ component }: { component: StringSelect }) {
         data-disabled={component.disabled || undefined}
         onClick={() => !component.disabled && setOpen(!open)}
       >
-        <span className={current ? styles.selectValue : styles.selectPlaceholder}>
-          {current ? (
+        <span className={current.length ? styles.selectValue : styles.selectPlaceholder}>
+          {current.length === 1 ? (
             <>
-              {current.emoji && renderEmoji(current.emoji)}
-              {current.label}
+              {current[0].emoji && renderEmoji(current[0].emoji)}
+              {current[0].label}
             </>
+          ) : current.length ? (
+            current.map((o) => o.label).join(", ")
           ) : (
             component.placeholder || "Faites une sélection"
           )}
@@ -161,8 +164,11 @@ function StringSelectMenu({ component }: { component: StringSelect }) {
           {component.options.map((o) => (
             <div
               key={o.value}
-              className={`${styles.selectOption} ${selected === o.value ? styles.selectOptionActive : ""}`}
-              onClick={() => { setSelected(o.value === selected ? null : o.value); setOpen(false); }}
+              className={`${styles.selectOption} ${selected.includes(o.value) ? styles.selectOptionActive : ""}`}
+              onClick={() => {
+                if (multi) setSelected(selected.includes(o.value) ? selected.filter((v) => v !== o.value) : [...selected, o.value]);
+                else { setSelected(selected.includes(o.value) ? [] : [o.value]); setOpen(false); }
+              }}
             >
               {o.emoji && renderEmoji(o.emoji)}
               <span className={styles.selectOptionBody}>

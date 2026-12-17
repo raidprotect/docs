@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 година"
+  },
+  "mockup.v2.native.name": {
+    "message": "Фільтри Discord"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Немає ввімкнених фільтрів"
+  },
+  "mockup.v2.native.short": {
+    "message": "Спам згадками, спам і позначені слова: Discord блокує до надсилання."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Канал сповіщення"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Оберіть тривалість"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` каналів"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Ролі та канали, які цей фільтр пропускає."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Винятки"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` ролей"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Блокує повідомлення, що згадує забагато учасників і ролей одразу."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Блокує повідомлення, у яких згадок більше за ліміт."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Кожен учасник і кожна роль рахуються один раз. До 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Згадок на повідомлення"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "до {count} згадок на повідомлення"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Спам згадками"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord також помічає згадки, надіслані серією кількох повідомлень."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Виявлення рейдів згадками"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Спам згадками"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "до `{count}` згадок на повідомлення"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Без повідомлення"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Discord показує його автору заблокованого повідомлення."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Повідомлення авторові"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Ніколи не блокуються, навіть якщо є у списку. До 1 000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Дозволені слова"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` слів"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Блокує слова зі списків, які Discord підтримує в актуальному стані."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Блокує слова зі списків Discord."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Лайка"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Сексуальний вміст"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Образи та приниження"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Позначте ті, які треба блокувати."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Списки Discord"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Оберіть списки"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Позначені слова"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Позначені слова"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord не накладає тайм-аут для цього фільтра: RaidProtect застосовує його одразу після блокування."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Санкція"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Застосовується, коли Discord блокує повідомлення через цей фільтр."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Жодної, лише блокування повідомлення"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Оберіть санкцію"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Блокує повідомлення, які Discord розпізнає як спам."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Discord сам вирішує, що вважати спамом: налаштовуються лише винятки, повідомлення й санкція."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Блокує те, що Discord розпізнає як спам."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Спам"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Спам"
+  },
+  "mockup.v2.native.title": {
+    "message": "Фільтри Discord"
   }
 }

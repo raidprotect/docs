@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 saat"
+  },
+  "mockup.v2.native.name": {
+    "message": "Discord filtreleri"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Etkin filtre yok"
+  },
+  "mockup.v2.native.short": {
+    "message": "Mention spam'i, spam ve işaretli kelimeler, gönderilmeden önce Discord tarafından engellenir."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Uyarı kanalı"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Bir süre seçin"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` kanal"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Bu filtrenin geçirdiği roller ve kanallar."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "İstisnalar"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` rol"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Aynı anda çok fazla üyeden ve rolden bahseden mesajı engeller."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Belirli bir mention sayısını aşan mesajları engeller."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Her üye ve her rol bir kez sayılır. En fazla 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Mesaj başına mention"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "Mesaj başına en fazla {count} mention"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Mention spam'i"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord, birden fazla mesaja yayılan ardışık mention'ları da tespit eder."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Mention baskını tespiti"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Mention spam'i"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "Mesaj başına en fazla `{count}` mention"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Mesaj yok"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Discord tarafından engellenen mesajın yazarına gösterilir."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Yazara gösterilen mesaj"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Bir listede olsalar bile asla engellenmez. En fazla 1.000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "İzin verilen kelimeler"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` kelime"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Discord'un güncel tuttuğu listelerdeki kelimeleri engeller."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Discord'un listelerindeki kelimeleri engeller."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Küfürler"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Cinsel içerik"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Hakaretler"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Engellenecekleri işaretleyin."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Discord listeleri"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Liste seçin"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "İşaretli kelimeler"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "İşaretli kelimeler"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord bu filtre için timeout uygulamaz: RaidProtect bunu engellemenin hemen ardından uygular."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Yaptırım"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Discord bu filtreye ait bir mesajı engellediğinde uygulanır."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Yok, yalnızca mesaj engellenir"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Bir yaptırım seçin"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Discord'un spam olarak tanıdığı mesajları engeller."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Neyin spam olduğuna yalnızca Discord karar verir: yalnızca istisnalar, mesaj ve yaptırım ayarlanabilir."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Discord'un spam olarak tanıdığını engeller."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.title": {
+    "message": "Discord filtreleri"
   }
 }

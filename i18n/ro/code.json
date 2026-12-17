@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 oră"
+  },
+  "mockup.v2.native.name": {
+    "message": "Filtrele Discord"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Niciun filtru activat"
+  },
+  "mockup.v2.native.short": {
+    "message": "Spam de mențiuni, spam și cuvinte semnalate, blocate de Discord înainte de trimitere."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Canalul alertei"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Alege o durată"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` canal"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Roluri și canale pe care acest filtru le lasă să treacă."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Excepții"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` rol"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Blochează un mesaj care menționează prea mulți membri și roluri deodată."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Blochează mesajele peste un anumit număr de mențiuni."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Fiecare membru și fiecare rol contează o dată. Cel mult 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Mențiuni pe mesaj"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "cel mult {count} mențiuni pe mesaj"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Spam de mențiuni"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord depistează și mențiunile trimise în rafală, în mai multe mesaje."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Detectarea raidurilor de mențiuni"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Spam de mențiuni"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "cel mult `{count}` mențiuni pe mesaj"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Niciun mesaj"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Afișat de Discord autorului mesajului blocat."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Mesaj pentru autor"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Niciodată blocate, chiar dacă sunt într-o listă. Cel mult 1 000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Cuvinte permise"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` cuvânt"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Blochează cuvintele din listele pe care Discord le ține la zi."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Blochează cuvintele din listele Discord."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Vulgarități"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Conținut sexual"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Insulte și injurii"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Bifează-le pe cele de blocat."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Listele Discord"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Alege liste"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Cuvinte semnalate"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Cuvinte semnalate"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord nu aplică timeout pentru acest filtru: RaidProtect îl aplică imediat după blocare."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Sancțiune"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Aplicată când Discord blochează un mesaj al acestui filtru."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Niciuna, doar mesajul blocat"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Alege o sancțiune"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Blochează mesajele pe care Discord le recunoaște ca spam."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Discord decide singur ce este spam: se pot seta doar excepțiile, mesajul și sancțiunea."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Blochează ce recunoaște Discord ca spam."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.title": {
+    "message": "Filtrele Discord"
   }
 }

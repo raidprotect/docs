@@ -77,6 +77,7 @@ export interface StringSelect {
   placeholder?: string;
   options: SelectOption[];
   disabled?: boolean;
+  max_values?: number;
 }
 
 /* `values` : libellés déjà sélectionnés (rendus en pastilles de mention). */

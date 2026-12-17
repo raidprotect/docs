@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 tunti"
+  },
+  "mockup.v2.native.name": {
+    "message": "Discordin suodattimet"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Ei suodattimia käytössä"
+  },
+  "mockup.v2.native.short": {
+    "message": "Mainintaspämmi, spämmi ja liputetut sanat, Discordin estämät ennen lähetystä."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Hälytyskanava"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Valitse kesto"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` kanavaa"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Roolit ja kanavat, jotka tämä suodatin päästää läpi."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Poikkeukset"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` roolia"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Estää viestin, joka mainitsee liian monta jäsentä ja roolia kerralla."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Estää viestit, joissa on yli sallittu määrä mainintoja."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Jokainen jäsen ja jokainen rooli lasketaan kerran. Enintään 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Mainintoja viestissä"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "enintään {count} mainintaa viestiä kohti"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Mainintaspämmi"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord tunnistaa myös useaan viestiin jaetut mainintojen vyöryt."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Mainintaraidien tunnistus"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Mainintaspämmi"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "enintään `{count}` mainintaa viestiä kohti"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Ei viestiä"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Discord näyttää sen estetyn viestin kirjoittajalle."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Viesti kirjoittajalle"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Ei koskaan estetä, vaikka sana olisi listalla. Enintään 1 000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Sallitut sanat"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` sanaa"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Estää Discordin ylläpitämien listojen sanat."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Estää Discordin listojen sanat."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Kirosanat"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Seksuaalinen sisältö"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Haukkumasanat ja loukkaukset"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Valitse estettävät."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Discordin listat"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Valitse listoja"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Liputetut sanat"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Liputetut sanat"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord ei anna aikakatkaisua tälle suodattimelle: RaidProtect toteuttaa sen heti eston jälkeen."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Rangaistus"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Annetaan, kun Discord estää tämän suodattimen viestin."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Ei mitään, vain viesti estetään"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Valitse rangaistus"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Estää viestit, jotka Discord tunnistaa spämmiksi."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Discord päättää itse, mikä on spämmiä: vain poikkeukset, viesti ja rangaistus ovat säädettävissä."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Estää sen, minkä Discord tunnistaa spämmiksi."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Spämmi"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Spämmi"
+  },
+  "mockup.v2.native.title": {
+    "message": "Discordin suodattimet"
   }
 }

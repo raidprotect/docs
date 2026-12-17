@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1시간"
+  },
+  "mockup.v2.native.name": {
+    "message": "Discord 필터"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "활성화된 필터 없음"
+  },
+  "mockup.v2.native.short": {
+    "message": "멘션 도배, 스팸, 신고된 단어를 Discord가 전송 전에 차단해요."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "알림 채널"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "기간 선택"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "채널 `{count}`개"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "이 필터가 통과시키는 역할과 채널이에요."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "예외"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "역할 `{count}`개"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "한 메시지에서 멤버와 역할을 너무 많이 멘션하면 차단해요."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "멘션 수가 한도를 넘는 메시지를 차단해요."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "멤버와 역할을 각각 한 번씩 세요. 최대 50개예요."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "메시지당 멘션 수"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "메시지당 최대 멘션 {count}개"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "멘션 도배"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord는 여러 메시지에 걸쳐 연달아 보낸 멘션도 감지해요."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "멘션 레이드 감지"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "멘션 도배"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "메시지당 최대 멘션 `{count}`개"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "메시지 없음"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "차단된 메시지의 작성자에게 Discord가 표시해요."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "작성자에게 보낼 메시지"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "목록에 있어도 차단하지 않아요. 최대 1,000개예요."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "허용 단어"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "단어 `{count}`개"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Discord가 관리하는 목록의 단어를 차단해요."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Discord 목록의 단어를 차단해요."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "욕설"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "성적인 내용"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "모욕과 비방"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "차단할 목록을 선택하세요."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Discord 목록"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "목록 선택"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "신고된 단어"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "신고된 단어"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord는 이 필터에서 타임아웃을 부과하지 않아요. RaidProtect가 차단 직후에 적용해요."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "제재"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Discord가 이 필터로 메시지를 차단할 때 부과해요."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "없음, 메시지 차단만"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "제재 선택"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Discord가 스팸으로 판단한 메시지를 차단해요."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "스팸 여부는 Discord가 직접 판단해요. 예외, 메시지, 제재만 설정할 수 있어요."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Discord가 스팸으로 판단한 것을 차단해요."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "스팸"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "스팸"
+  },
+  "mockup.v2.native.title": {
+    "message": "Discord 필터"
   }
 }

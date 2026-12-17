@@ -28,6 +28,10 @@ export interface State {
   serverRefs: boolean;
   files: boolean;
   filesDisguised: boolean;
+  nativeMentions: boolean;
+  nativeRaid: boolean;
+  nativeSpam: boolean;
+  nativePresets: boolean;
 }
 
 export const INITIAL: State = {
@@ -55,6 +59,10 @@ export const INITIAL: State = {
   serverRefs: true,
   files: true,
   filesDisguised: true,
+  nativeMentions: false,
+  nativeRaid: true,
+  nativeSpam: false,
+  nativePresets: false,
 };
 
 export interface Ctx {

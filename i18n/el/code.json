@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 ώρα"
+  },
+  "mockup.v2.native.name": {
+    "message": "Φίλτρα του Discord"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Κανένα ενεργό φίλτρο"
+  },
+  "mockup.v2.native.short": {
+    "message": "Spam αναφορών, spam και σημαδεμένες λέξεις, που αποκλείονται από το Discord πριν από την αποστολή."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Κανάλι ειδοποίησης"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Επιλέξτε διάρκεια"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` κανάλια"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Ρόλοι και κανάλια που αυτό το φίλτρο αφήνει να περνούν."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Εξαιρέσεις"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` ρόλοι"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Αποκλείει ένα μήνυμα που αναφέρει υπερβολικά πολλά μέλη και ρόλους ταυτόχρονα."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Αποκλείει τα μηνύματα πάνω από έναν αριθμό αναφορών."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Κάθε μέλος και κάθε ρόλος μετρά μία φορά. Έως 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Αναφορές ανά μήνυμα"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "Έως {count} αναφορές ανά μήνυμα"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Spam αναφορών"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Το Discord εντοπίζει και τις αναφορές που στέλνονται σε ριπή μέσα από πολλά μηνύματα."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Ανίχνευση επιθέσεων αναφορών"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Spam αναφορών"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "Έως `{count}` αναφορές ανά μήνυμα"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Κανένα μήνυμα"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Εμφανίζεται από το Discord στον συντάκτη του αποκλεισμένου μηνύματος."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Μήνυμα προς τον συντάκτη"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Δεν αποκλείονται ποτέ, ακόμη κι αν βρίσκονται σε λίστα. Έως 1.000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Επιτρεπόμενες λέξεις"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` λέξεις"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Αποκλείει τις λέξεις των λιστών που ενημερώνει το Discord."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Αποκλείει τις λέξεις των λιστών του Discord."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Βωμολοχίες"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Σεξουαλικό περιεχόμενο"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Προσβολές και ύβρεις"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Επιλέξτε αυτές που θέλετε να αποκλείονται."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Λίστες του Discord"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Επιλέξτε λίστες"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Σημαδεμένες λέξεις"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Σημαδεμένες λέξεις"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Το Discord δεν επιβάλλει timeout για αυτό το φίλτρο: το RaidProtect το εφαρμόζει αμέσως μετά τον αποκλεισμό."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Κύρωση"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Εφαρμόζεται όταν το Discord αποκλείει ένα μήνυμα αυτού του φίλτρου."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Καμία, μόνο αποκλεισμός του μηνύματος"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Επιλέξτε κύρωση"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Αποκλείει τα μηνύματα που το Discord αναγνωρίζει ως spam."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Το Discord αποφασίζει μόνο του τι είναι spam: ρυθμίζονται μόνο οι εξαιρέσεις, το μήνυμα και η κύρωση."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Αποκλείει ό,τι το Discord αναγνωρίζει ως spam."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.title": {
+    "message": "Φίλτρα του Discord"
   }
 }

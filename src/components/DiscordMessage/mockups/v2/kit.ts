@@ -262,8 +262,8 @@ export const opts = (list: Opt[]): SelectOption[] =>
     ...(o.default ? { default: true } : {}),
   }));
 
-export const select = (placeholder: string, list: Opt[], disabled?: boolean): Component =>
-  row({ type: 3, custom_id: `v2-sel-${autoId++}`, placeholder, options: opts(list), ...(disabled ? { disabled } : {}) });
+export const select = (placeholder: string, list: Opt[], disabled?: boolean, maxValues?: number): Component =>
+  row({ type: 3, custom_id: `v2-sel-${autoId++}`, placeholder, options: opts(list), ...(disabled ? { disabled } : {}), ...(maxValues ? { max_values: maxValues } : {}) });
 
 export const channelSelect = (placeholder: string, values?: string[], disabled?: boolean): Component =>
   row({ type: 8, custom_id: `v2-ch-${autoId++}`, placeholder, values, disabled });

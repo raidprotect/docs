@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 час"
+  },
+  "mockup.v2.native.name": {
+    "message": "Фильтры Discord"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Нет включённых фильтров"
+  },
+  "mockup.v2.native.short": {
+    "message": "Спам упоминаниями, спам и отмеченные слова: Discord блокирует до отправки."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Канал оповещения"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Выберите длительность"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "Каналов: `{count}`"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Роли и каналы, которые этот фильтр пропускает."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Исключения"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "Ролей: `{count}`"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Блокирует сообщение, в котором сразу слишком много упоминаний участников и ролей."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Блокирует сообщения, в которых упоминаний больше заданного числа."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Каждый участник и каждая роль считаются один раз. Не более 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Упоминаний в сообщении"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "Не более {count} упоминаний в сообщении"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Спам упоминаниями"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord также выявляет упоминания, отправляемые очередью в нескольких сообщениях."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Обнаружение рейдов упоминаниями"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Спам упоминаниями"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "Не более `{count}` упоминаний в сообщении"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Нет сообщения"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Discord показывает его автору заблокированного сообщения."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Сообщение автору"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Никогда не блокируются, даже если есть в списке. Не более 1 000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Разрешённые слова"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "Слов: `{count}`"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Блокирует слова из списков, которые Discord поддерживает в актуальном состоянии."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Блокирует слова из списков Discord."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Грубая лексика"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Сексуальный контент"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Оскорбления и ругательства"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Отметьте те, что нужно блокировать."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Списки Discord"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Выберите списки"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Отмеченные слова"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Отмеченные слова"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord не выдаёт тайм-аут для этого фильтра: RaidProtect применяет его сразу после блокировки."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Санкция"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Применяется, когда Discord блокирует сообщение этого фильтра."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Нет, только блокировка сообщения"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Выберите санкцию"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Блокирует сообщения, которые Discord распознаёт как спам."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Что считать спамом, решает только Discord: настраиваются лишь исключения, сообщение и санкция."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Блокирует то, что Discord распознаёт как спам."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Спам"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Спам"
+  },
+  "mockup.v2.native.title": {
+    "message": "Фильтры Discord"
   }
 }

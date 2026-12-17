@@ -20,6 +20,12 @@ const SANCTIONS: Array<[string, IconName]> = [
   ["Avertissement", "iconSanctionsWARN"],
 ];
 
+const NATIVE_DESC = {
+  mentions: "Bloque un message qui mentionne trop de membres et de rôles à la fois.",
+  spam: "Bloque les messages que Discord reconnaît comme du spam.",
+  presets: "Bloque les mots des listes que Discord tient à jour.",
+};
+
 const sanctionLabel = (fr: string) => t(`sanction.${fr}`, fr);
 
 export const PRESETS = (): Opt[] => [
@@ -254,6 +260,13 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       crumbs: [{ label: "Automod" }],
       docs: "features/automod",
       body: [
+        setting(
+          "iconFilter",
+          t("files.name", "Extensions de fichiers"),
+          t("files.short", "Fichiers bloqués ou seuls autorisés, par salon"),
+          configure("files"),
+          t("files.hint", "Supprime les fichiers d'une extension refusée, sur tout le serveur ou dans certains salons.")
+        ),
         setting("iconScamLens", "Images", t("automod.default", "Par défaut"), configure("imageFilter", "iconScamLensWhite"), t("automod.imagesHint", "Arnaques connues, comparées par empreinte")),
         setting(
           "iconLinks",
@@ -263,14 +276,137 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
           t("servers.hint", "Supprime les invitations et messages transférés d'autres serveurs, met en quarantaine leurs tags.")
         ),
         setting(
-          "iconFilter",
-          t("files.name", "Extensions de fichiers"),
-          t("files.short", "Fichiers bloqués ou seuls autorisés, par salon"),
-          configure("files"),
-          t("files.hint", "Supprime les fichiers d'une extension refusée, sur tout le serveur ou dans certains salons.")
+          "iconAMManager",
+          t("native.name", "Filtres de Discord"),
+          nativeActive(),
+          configure("nativeFilters"),
+          t("native.short", "Spam de mentions, spam et mots signalés, bloqués par Discord avant l'envoi.")
         ),
       ],
     });
+
+  /* Filtres de Discord : les trois règles AutoMod de Discord, réglées depuis RaidProtect. */
+  const NATIVE: Array<{ key: "mentions" | "spam" | "presets"; flag: "nativeMentions" | "nativeSpam" | "nativePresets"; icon: IconName; name: string; hint: string }> = [
+    { key: "mentions", flag: "nativeMentions", icon: "iconMentions", name: t("native.mentions.name", "Spam de mentions"), hint: t("native.mentions.hint", "Bloque les messages au-delà d'un nombre de mentions.") },
+    { key: "spam", flag: "nativeSpam", icon: "iconSpam", name: t("native.spam.name", "Spam"), hint: t("native.spam.hint", "Bloque ce que Discord reconnaît comme du spam.") },
+    { key: "presets", flag: "nativePresets", icon: "iconBlock", name: t("native.presets.name", "Mots signalés"), hint: t("native.presets.hint", "Bloque les mots des listes de Discord.") },
+  ];
+  const PRESET_LISTS = [
+    t("native.presets.lists.1", "Grossièretés"),
+    t("native.presets.lists.2", "Contenu sexuel"),
+    t("native.presets.lists.3", "Insultes et injures"),
+  ];
+  const mentionsValue = () => t("native.mentions.value", "`{count}` mentions par message au plus").replace("{count}", "20");
+  const nativeActive = () => {
+    const on = NATIVE.filter((n) => s[n.flag]).map((n) => n.name);
+    return on.length ? on.join(", ") : t("native.noneActive", "Aucun filtre activé");
+  };
+  const nativeState = (n: (typeof NATIVE)[number]) => {
+    if (!s[n.flag]) return t("disabled", "Désactivé");
+    const parts = [t("enabled", "Activé")];
+    if (n.key === "mentions") parts.push(mentionsValue());
+    if (n.key === "presets") parts.push(`${PRESET_LISTS[1]}, ${PRESET_LISTS[2]}`);
+    return parts.join(" · ");
+  };
+
+  const nativeFilters = (): Component[] =>
+    screen({
+      tab: "protection",
+      icon: "iconAMManager",
+      title: t("native.title", "Filtres de Discord"),
+      desc: t(
+        "native.description",
+        "Trois filtres que Discord applique lui-même, avant l'envoi du message, réglés depuis RaidProtect. Discord n'en garde qu'un de chaque par serveur."
+      ),
+      crumbs: [{ label: "Automod", id: "automod" }, { label: t("native.name", "Filtres de Discord") }],
+      docs: "features/automod#discord",
+      body: NATIVE.map((n) => setting(n.icon, n.name, nativeState(n), configure(`native_${n.key}`), n.hint)),
+    });
+
+  const nativeScreen = (n: (typeof NATIVE)[number]) => (): Component[] => {
+    const own: Component[] =
+      n.key === "mentions"
+        ? [
+            heading("iconMentions", t("native.mentions.limit.name", "Mentions par message"), t("native.mentions.limit.hint", "Chaque membre et chaque rôle comptent une fois. 50 au plus.")),
+            select(t("native.mentions.limit.name", "Mentions par message"), [
+              ...[5, 10, 15, 20, 30, 50].map((count) => ({
+                label: t("native.mentions.limit.option", "{count} mentions par message au plus").replace("{count}", String(count)),
+                emoji: "iconMentions" as IconName,
+                default: count === 20,
+              })),
+              custom(),
+            ]),
+            setting(
+              "iconAntiraid",
+              t("native.mentions.raid.name", "Détection des raids de mentions"),
+              s.nativeRaid ? t("enabledF", "Activée") : t("disabledF", "Désactivée"),
+              toggle(s.nativeRaid, "toggle:nativeRaid"),
+              t("native.mentions.raid.hint", "Discord repère aussi les mentions envoyées en rafale sur plusieurs messages.")
+            ),
+          ]
+        : n.key === "presets"
+          ? [
+              heading("iconBlock", t("native.presets.lists.name", "Listes de Discord"), t("native.presets.lists.hint", "Cochez celles à bloquer.")),
+              select(
+                t("native.presets.lists.placeholder", "Choisir des listes"),
+                PRESET_LISTS.map((label, index) => ({ label, emoji: "iconBlock" as IconName, default: index > 0 })),
+                false,
+                PRESET_LISTS.length
+              ),
+              setting(
+                "iconSuccess",
+                t("native.presets.allow.name", "Mots autorisés"),
+                t("native.presets.allow.value", "`{count}` mot").replace("{count}", "0"),
+                edit(),
+                t("native.presets.allow.hint", "Jamais bloqués, même s'ils sont dans une liste. 1 000 au plus.")
+              ),
+            ]
+          : [text(`-# ${t("native.spam.detects", "Discord décide seul de ce qui est du spam : seuls les exceptions, le message et la sanction se règlent.")}`)];
+    return screen({
+      tab: "protection",
+      icon: n.icon,
+      title: t(`native.${n.key}.title`, n.name),
+      desc: t(`native.${n.key}.description`, NATIVE_DESC[n.key]),
+      accessory: toggle(s[n.flag], `toggle:${n.flag}`),
+      crumbs: [{ label: "Automod", id: "automod" }, { label: t("native.name", "Filtres de Discord"), id: "nativeFilters" }, { label: n.name }],
+      docs: `features/automod#discord-${n.key === "presets" ? "words" : n.key === "spam" ? "common" : "mentions"}`,
+      body: [
+        ...own,
+        setting(
+          "iconChannelText",
+          t("native.exceptions.name", "Exceptions"),
+          t("native.exceptions.value", "{roles} · {channels}")
+            .replace("{roles}", t("native.exceptions.roles", "`{count}` rôle").replace("{count}", "0"))
+            .replace("{channels}", t("native.exceptions.channels", "`{count}` salon").replace("{count}", "0")),
+          edit(),
+          t("native.exceptions.hint", "Rôles et salons que ce filtre laisse passer.")
+        ),
+        setting(
+          "iconCustom",
+          t("native.message.name", "Message à l'auteur"),
+          t("native.message.default", "Aucun message"),
+          edit(),
+          t("native.message.hint", "Affiché par Discord à l'auteur du message bloqué.")
+        ),
+        channelSelect(t("native.alert.placeholder", "Salon d'alerte")),
+        sep(),
+        heading("iconSanctions", t("native.sanction.field", "Sanction"), t("native.sanction.hint", "Posée quand Discord bloque un message de ce filtre.")),
+        select(t("native.sanction.placeholder", "Choisir une sanction"), [
+          { label: t("native.sanction.none", "Aucune, message bloqué seulement"), emoji: "iconFail" },
+          ...SANCTIONS.map(([label, emoji]) => ({ label: sanctionLabel(label), emoji, default: label === "Timeout" })),
+        ]),
+        select(t("native.duration.placeholder", "Choisir une durée"), [
+          { label: "10 minutes", emoji: "iconTime", default: true },
+          { label: t("oneHour", "1 heure"), emoji: "iconTime" },
+          { label: t("oneDay", "1 jour"), emoji: "iconTime" },
+          custom(),
+        ]),
+        ...(n.key === "mentions"
+          ? []
+          : [text(`-# ${t("native.sanction.byRaidProtect", "Discord ne pose pas de timeout pour ce filtre : RaidProtect l'applique juste après le blocage.")}`)]),
+      ],
+    });
+  };
 
   const SERVER_KINDS: Array<[string, string, IconName, number]> = [
     ["link", t("servers.link", "Invitation"), "iconLinks", 2],
@@ -748,6 +884,10 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       imageFilter,
       serverRefs,
       files,
+      nativeFilters,
+      native_mentions: nativeScreen(NATIVE[0]),
+      native_spam: nativeScreen(NATIVE[1]),
+      native_presets: nativeScreen(NATIVE[2]),
       honeypot: honeypot(),
       honeypotCommand: honeypot(true),
       slowmode,
@@ -762,6 +902,10 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       "toggle:serverRefs": flip("serverRefs"),
       "toggle:files": flip("files"),
       "toggle:filesDisguised": flip("filesDisguised"),
+      "toggle:nativeMentions": flip("nativeMentions"),
+      "toggle:nativeRaid": flip("nativeRaid"),
+      "toggle:nativeSpam": flip("nativeSpam"),
+      "toggle:nativePresets": flip("nativePresets"),
       "toggle:honeypot": flip("honeypot"),
       ...Object.fromEntries([5, 4, 3, 2, 1].map((n) => [`discon:level:${n}`, () => disconState.setLevel(n)])),
     },

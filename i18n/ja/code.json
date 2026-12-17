@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1時間"
+  },
+  "mockup.v2.native.name": {
+    "message": "Discord のフィルター"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "有効なフィルターなし"
+  },
+  "mockup.v2.native.short": {
+    "message": "メンションスパム、スパム、指定ワードを Discord が送信前にブロックします。"
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "アラートのチャンネル"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "期間を選択"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "チャンネル `{count}` 件"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "このフィルターを通すロールとチャンネルです。"
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "例外"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "ロール `{count}` 件"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "多数のメンバーやロールを一度にメンションするメッセージをブロックします。"
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "メンション数が上限を超えるメッセージをブロックします。"
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "メンバーもロールも 1 件として数えます。50 件まで。"
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "1 メッセージあたりのメンション数"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "1 メッセージあたり最大 {count} 件のメンション"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "メンションスパム"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord は、複数のメッセージにまたがって連続するメンションも検出します。"
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "メンションレイドの検出"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "メンションスパム"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "1 メッセージあたり最大 `{count}` 件のメンション"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "メッセージなし"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "ブロックされた投稿の送信者に Discord が表示するメッセージです。"
+  },
+  "mockup.v2.native.message.name": {
+    "message": "送信者へのメッセージ"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "リストに含まれていても、ブロックされません。1 000 件まで。"
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "許可する単語"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "単語 `{count}` 件"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Discord が更新しているリストの単語をブロックします。"
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Discord のリストの単語をブロックします。"
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "不適切な言葉"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "性的な内容"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "侮辱と中傷"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "ブロックするものにチェックを入れます。"
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Discord のリスト"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "リストを選択"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "指定ワード"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "指定ワード"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord はこのフィルターではタイムアウトを科さないため、ブロック直後に RaidProtect が適用します。"
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "処罰"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "このフィルターでメッセージをブロックしたときに科します。"
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "なし（メッセージのブロックのみ）"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "処罰を選択"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Discord がスパムと判断したメッセージをブロックします。"
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "何がスパムかは Discord が判断します。設定できるのは例外、メッセージ、処罰だけです。"
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Discord がスパムと判断したものをブロックします。"
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "スパム"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "スパム"
+  },
+  "mockup.v2.native.title": {
+    "message": "Discord のフィルター"
   }
 }

@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 hodina"
+  },
+  "mockup.v2.native.name": {
+    "message": "Filtry Discordu"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Žádný zapnutý filtr"
+  },
+  "mockup.v2.native.short": {
+    "message": "Spam zmínek, spam a označená slova, blokované Discordem před odesláním."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Kanál upozornění"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Vyberte délku"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` kanálů"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Role a kanály, které tento filtr nechá projít."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Výjimky"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` rolí"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Blokuje zprávu, která zmiňuje příliš mnoho členů a rolí najednou."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Blokuje zprávy nad určitý počet zmínek."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Každý člen a každá role se počítají jednou. Nejvýše 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Zmínky na zprávu"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "Nejvýše {count} zmínek na zprávu"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Spam zmínek"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord rozpozná i zmínky rozeslané v dávce přes více zpráv."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Detekce nájezdů zmínek"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Spam zmínek"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "Nejvýše `{count}` zmínek na zprávu"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Žádná zpráva"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Discord ji zobrazí autorovi blokované zprávy."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Zpráva pro autora"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Nikdy se neblokují, ani když jsou v seznamu. Nejvýše 1 000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Povolená slova"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` slov"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Blokuje slova ze seznamů, které Discord udržuje."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Blokuje slova ze seznamů Discordu."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Vulgarismy"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Sexuální obsah"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Urážky a nadávky"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Zaškrtněte ty, které se mají blokovat."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Seznamy Discordu"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Vyberte seznamy"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Označená slova"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Označená slova"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord pro tento filtr timeout neuděluje: RaidProtect ho uplatní hned po blokaci."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Sankce"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Udělí se, když Discord zablokuje zprávu tohoto filtru."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Žádná, jen blokace zprávy"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Vyberte sankci"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Blokuje zprávy, které Discord rozpozná jako spam."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Co je spam, rozhoduje sám Discord: nastavit lze jen výjimky, zprávu a sankci."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Blokuje, co Discord rozpozná jako spam."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.title": {
+    "message": "Filtry Discordu"
   }
 }

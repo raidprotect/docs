@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 jam"
+  },
+  "mockup.v2.native.name": {
+    "message": "Filter Discord"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Tidak ada filter aktif"
+  },
+  "mockup.v2.native.short": {
+    "message": "Spam mention, spam, dan kata ditandai, diblokir Discord sebelum terkirim."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Kanal peringatan"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Pilih durasi"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` kanal"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Peran dan kanal yang dilewatkan oleh filter ini."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Pengecualian"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` peran"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Memblokir pesan yang me-mention terlalu banyak anggota dan peran sekaligus."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Memblokir pesan yang melebihi jumlah mention tertentu."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Setiap anggota dan setiap peran dihitung satu kali. Maksimal 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Mention per pesan"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "Maksimal {count} mention per pesan"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Spam mention"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord juga mendeteksi mention yang dikirim beruntun lewat beberapa pesan."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Deteksi raid mention"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Spam mention"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "Maksimal `{count}` mention per pesan"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Tanpa pesan"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Ditampilkan Discord kepada pengirim pesan yang diblokir."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Pesan untuk pengirim"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Tidak pernah diblokir, meski ada di sebuah daftar. Maksimal 1.000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Kata yang diizinkan"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` kata"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Memblokir kata dari daftar yang dikelola Discord."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Memblokir kata dari daftar Discord."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Kata kasar"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Konten seksual"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Hinaan dan makian"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Centang yang akan diblokir."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Daftar Discord"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Pilih daftar"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Kata ditandai"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Kata ditandai"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord tidak menjatuhkan timeout untuk filter ini: RaidProtect menerapkannya tepat setelah pemblokiran."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Sanksi"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Dijatuhkan saat Discord memblokir pesan dari filter ini."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Tidak ada, hanya pesan diblokir"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Pilih sanksi"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Memblokir pesan yang dikenali Discord sebagai spam."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Discord menentukan sendiri apa yang dianggap spam: hanya pengecualian, pesan, dan sanksi yang bisa diatur."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Memblokir apa yang dikenali Discord sebagai spam."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.title": {
+    "message": "Filter Discord"
   }
 }

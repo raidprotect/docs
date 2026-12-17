@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 giờ"
+  },
+  "mockup.v2.native.name": {
+    "message": "Bộ lọc của Discord"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Không có bộ lọc nào được bật"
+  },
+  "mockup.v2.native.short": {
+    "message": "Spam nhắc tên, spam và từ bị gắn cờ, do Discord chặn trước khi gửi."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Kênh cảnh báo"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Chọn một thời lượng"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` kênh"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Vai trò và kênh mà bộ lọc này cho qua."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Ngoại lệ"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` vai trò"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Chặn tin nhắn nhắc tên quá nhiều thành viên và vai trò cùng lúc."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Chặn các tin nhắn vượt một số lượt nhắc tên."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Mỗi thành viên và mỗi vai trò được tính một lần. Tối đa 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Lượt nhắc mỗi tin nhắn"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "Tối đa {count} lượt nhắc mỗi tin nhắn"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Spam nhắc tên"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord cũng phát hiện các lượt nhắc tên gửi dồn dập qua nhiều tin nhắn."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Phát hiện raid nhắc tên"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Spam nhắc tên"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "Tối đa `{count}` lượt nhắc mỗi tin nhắn"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Không có thông báo"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Discord hiển thị cho tác giả của tin nhắn bị chặn."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Thông báo cho tác giả"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Không bao giờ bị chặn, kể cả khi nằm trong một danh sách. Tối đa 1 000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Từ được phép"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` từ"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Chặn các từ trong những danh sách do Discord cập nhật."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Chặn các từ trong danh sách của Discord."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Lời tục tĩu"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Nội dung khiêu dâm"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Lăng mạ và xúc phạm"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Chọn các danh sách cần chặn."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Danh sách của Discord"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Chọn danh sách"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Từ bị gắn cờ"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Từ bị gắn cờ"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord không đặt timeout cho bộ lọc này: RaidProtect áp dụng ngay sau khi chặn."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Hình phạt"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Áp dụng khi Discord chặn một tin nhắn của bộ lọc này."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Không có, chỉ chặn tin nhắn"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Chọn một hình phạt"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Chặn các tin nhắn mà Discord nhận ra là spam."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Discord tự quyết định đâu là spam: chỉ có thể chỉnh ngoại lệ, thông báo và hình phạt."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Chặn những gì Discord nhận ra là spam."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.title": {
+    "message": "Bộ lọc của Discord"
   }
 }

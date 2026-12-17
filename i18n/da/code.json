@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 time"
+  },
+  "mockup.v2.native.name": {
+    "message": "Discords filtre"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Intet aktivt filter"
+  },
+  "mockup.v2.native.short": {
+    "message": "Omtale-spam, spam og markerede ord, blokeret af Discord, før beskeden sendes."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Alarmkanal"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Vælg en varighed"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` kanaler"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Roller og kanaler, som dette filter lader passere."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Undtagelser"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` roller"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Blokerer en besked, der omtaler for mange medlemmer og roller på én gang."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Blokerer beskeder over et vist antal omtaler."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Hvert medlem og hver rolle tæller én gang. Højst 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Omtaler pr. besked"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "Højst {count} omtaler pr. besked"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Omtale-spam"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord opdager også omtaler, der sendes i serie over flere beskeder."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Opdagelse af omtale-raids"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Omtale-spam"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "Højst `{count}` omtaler pr. besked"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Ingen besked"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Vises af Discord til afsenderen af den blokerede besked."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Besked til afsenderen"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Blokeres aldrig, selv hvis de står på en liste. Højst 1.000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Tilladte ord"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` ord"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Blokerer ordene på de lister, som Discord holder opdateret."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Blokerer ordene på Discords lister."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Grove ord"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Seksuelt indhold"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Fornærmelser og skældsord"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Markér dem, der skal blokeres."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Discords lister"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Vælg lister"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Markerede ord"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Markerede ord"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord giver ikke timeout for dette filter: RaidProtect anvender den lige efter blokeringen."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Sanktion"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Gives, når Discord blokerer en besked fra dette filter."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Ingen, kun blokeret besked"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Vælg en sanktion"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Blokerer beskeder, som Discord genkender som spam."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Discord afgør selv, hvad der er spam: kun undtagelser, besked og sanktion kan indstilles."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Blokerer det, Discord genkender som spam."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.title": {
+    "message": "Discords filtre"
   }
 }

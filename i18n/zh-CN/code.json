@@ -8632,5 +8632,146 @@
   "mockup.v2.logs.raidprotect": {
     "message": "RaidProtect 日志",
     "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.native.name": {
+    "message": "Discord 过滤器"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "没有已启用的过滤器"
+  },
+  "mockup.v2.native.short": {
+    "message": "提及垃圾信息、垃圾信息和标记词语，由 Discord 在发送前拦截。"
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "警报频道"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "选择时长"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` 个频道"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "此过滤器放行的身份组和频道。"
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "例外"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` 个身份组"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "拦截同时提及过多成员和身份组的消息。"
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "拦截提及次数超过上限的消息。"
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "每个成员和每个身份组各计一次。最多 50。"
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "每条消息的提及次数"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "每条消息最多 {count} 次提及"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "提及垃圾信息"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord 还会识别分散在多条消息中、集中爆发的提及。"
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "提及袭击检测"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "提及垃圾信息"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "每条消息最多 `{count}` 次提及"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "无消息"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "由 Discord 显示给消息被拦截的发送者。"
+  },
+  "mockup.v2.native.message.name": {
+    "message": "给发送者的消息"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "即使在列表中也不会被拦截。最多 1 000 个。"
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "允许的词语"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` 个词语"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "拦截 Discord 持续维护的列表中的词语。"
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "拦截 Discord 列表中的词语。"
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "脏话"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "性相关内容"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "侮辱与辱骂"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "勾选要拦截的列表。"
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Discord 的列表"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "选择列表"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "标记词语"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "标记词语"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord 不会为此过滤器施加超时：RaidProtect 会在拦截后立即执行。"
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "处罚"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Discord 拦截此过滤器的消息时施加。"
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "无，仅拦截消息"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "选择处罚"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "拦截 Discord 识别为垃圾信息的消息。"
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "什么算垃圾信息由 Discord 自行判断：只能设置例外、消息和处罚。"
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "拦截 Discord 识别为垃圾信息的内容。"
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "垃圾信息"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "垃圾信息"
+  },
+  "mockup.v2.native.title": {
+    "message": "Discord 过滤器"
   }
 }

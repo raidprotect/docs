@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 ชั่วโมง"
+  },
+  "mockup.v2.native.name": {
+    "message": "ตัวกรองของ Discord"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "ไม่มีตัวกรองที่เปิดอยู่"
+  },
+  "mockup.v2.native.short": {
+    "message": "สแปมการกล่าวถึง สแปม และคำที่ถูกแจ้ง บล็อกโดย Discord ก่อนส่ง"
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "ช่องสำหรับแจ้งเตือน"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "เลือกระยะเวลา"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` ช่อง"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "บทบาทและช่องที่ตัวกรองนี้ปล่อยผ่าน"
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "ข้อยกเว้น"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` บทบาท"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "บล็อกข้อความที่กล่าวถึงสมาชิกและบทบาทมากเกินไปพร้อมกัน"
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "บล็อกข้อความที่มีการกล่าวถึงเกินจำนวนที่กำหนด"
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "สมาชิกและบทบาทแต่ละรายนับหนึ่งครั้ง ไม่เกิน 50"
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "การกล่าวถึงต่อข้อความ"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "ไม่เกิน {count} การกล่าวถึงต่อข้อความ"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "สแปมการกล่าวถึง"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord ตรวจจับการกล่าวถึงที่ส่งรัวๆ ข้ามหลายข้อความด้วย"
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "ตรวจจับเรด (raid) การกล่าวถึง"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "สแปมการกล่าวถึง"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "ไม่เกิน `{count}` การกล่าวถึงต่อข้อความ"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "ไม่มีข้อความ"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Discord แสดงแก่ผู้เขียนข้อความที่ถูกบล็อก"
+  },
+  "mockup.v2.native.message.name": {
+    "message": "ข้อความถึงผู้เขียน"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "ไม่ถูกบล็อกเลย แม้จะอยู่ในรายการ ไม่เกิน 1,000 คำ"
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "คำที่อนุญาต"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` คำ"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "บล็อกคำจากรายการที่ Discord ดูแลอยู่"
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "บล็อกคำจากรายการของ Discord"
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "คำหยาบคาย"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "เนื้อหาทางเพศ"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "คำด่าและคำดูหมิ่น"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "ติ๊กรายการที่จะบล็อก"
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "รายการของ Discord"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "เลือกรายการ"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "คำที่ถูกแจ้ง"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "คำที่ถูกแจ้ง"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord ไม่ตั้งหมดเวลา (timeout) ให้ตัวกรองนี้ RaidProtect จะใช้ทันทีหลังบล็อก"
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "บทลงโทษ"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "ใช้เมื่อ Discord บล็อกข้อความจากตัวกรองนี้"
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "ไม่มี บล็อกข้อความอย่างเดียว"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "เลือกบทลงโทษ"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "บล็อกข้อความที่ Discord จดจำว่าเป็นสแปม"
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Discord ตัดสินเองว่าอะไรคือสแปม ตั้งค่าได้เฉพาะข้อยกเว้น ข้อความ และบทลงโทษ"
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "บล็อกสิ่งที่ Discord จดจำว่าเป็นสแปม"
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "สแปม"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "สแปม"
+  },
+  "mockup.v2.native.title": {
+    "message": "ตัวกรองของ Discord"
   }
 }

@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 uur"
+  },
+  "mockup.v2.native.name": {
+    "message": "Filters van Discord"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Geen filter ingeschakeld"
+  },
+  "mockup.v2.native.short": {
+    "message": "Vermeldingsspam, spam en gemarkeerde woorden, door Discord geblokkeerd vóór het verzenden."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Waarschuwingskanaal"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Kies een duur"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` kanalen"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Rollen en kanalen die dit filter laat passeren."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Uitzonderingen"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` rollen"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Blokkeert een bericht dat te veel leden en rollen tegelijk vermeldt."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Blokkeert berichten boven een aantal vermeldingen."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Elk lid en elke rol telt één keer. Maximaal 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Vermeldingen per bericht"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "Maximaal {count} vermeldingen per bericht"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Vermeldingsspam"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord herkent ook vermeldingen die in een rij over meerdere berichten worden verstuurd."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Detectie van vermeldingsraids"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Vermeldingsspam"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "Maximaal `{count}` vermeldingen per bericht"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Geen bericht"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Door Discord getoond aan de auteur van het geblokkeerde bericht."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Bericht aan de auteur"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Nooit geblokkeerd, ook niet als ze op een lijst staan. Maximaal 1.000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Toegestane woorden"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` woorden"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Blokkeert de woorden uit de lijsten die Discord bijhoudt."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Blokkeert de woorden uit de lijsten van Discord."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Grof taalgebruik"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Seksuele inhoud"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Scheldwoorden en beledigingen"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Vink aan welke geblokkeerd moeten worden."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Lijsten van Discord"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Kies lijsten"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Gemarkeerde woorden"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Gemarkeerde woorden"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord legt voor dit filter geen time-out op: RaidProtect past hem direct na de blokkade toe."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Sanctie"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Opgelegd wanneer Discord een bericht van dit filter blokkeert."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Geen, alleen bericht geblokkeerd"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Kies een sanctie"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Blokkeert berichten die Discord als spam herkent."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Discord bepaalt zelf wat spam is: alleen de uitzonderingen, het bericht en de sanctie zijn instelbaar."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Blokkeert wat Discord als spam herkent."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.title": {
+    "message": "Filters van Discord"
   }
 }

@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 घंटा"
+  },
+  "mockup.v2.native.name": {
+    "message": "Discord के फ़िल्टर"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "कोई फ़िल्टर चालू नहीं"
+  },
+  "mockup.v2.native.short": {
+    "message": "मेंशन स्पैम, स्पैम और फ़्लैग किए शब्द, जिन्हें Discord भेजे जाने से पहले ब्लॉक करता है।"
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "अलर्ट का चैनल"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "अवधि चुनें"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` चैनल"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "रोल और चैनल जिन्हें यह फ़िल्टर पास होने देता है।"
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "अपवाद"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` रोल"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "ऐसा मैसेज ब्लॉक करता है जो एक साथ बहुत सारे मेंबर और रोल को मेंशन करे।"
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "तय संख्या से ज़्यादा मेंशन वाले मैसेज ब्लॉक करता है।"
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "हर मेंबर और हर रोल एक बार गिना जाता है। अधिकतम 50।"
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "हर मैसेज में मेंशन"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "हर मैसेज में अधिकतम {count} मेंशन"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "मेंशन स्पैम"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord कई मैसेज में बार-बार भेजे गए मेंशन भी पहचानता है।"
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "मेंशन रेड की पहचान"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "मेंशन स्पैम"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "हर मैसेज में अधिकतम `{count}` मेंशन"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "कोई मैसेज नहीं"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Discord ब्लॉक हुए मैसेज के लेखक को यह दिखाता है।"
+  },
+  "mockup.v2.native.message.name": {
+    "message": "लेखक को मैसेज"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "सूची में होने पर भी कभी ब्लॉक नहीं होते। अधिकतम 1 000।"
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "अनुमत शब्द"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` शब्द"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Discord की अपडेट रहने वाली सूचियों के शब्द ब्लॉक करता है।"
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Discord की सूचियों के शब्द ब्लॉक करता है।"
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "गाली-गलौज"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "यौन कंटेंट"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "अपमान और गालियाँ"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "जिन्हें ब्लॉक करना है उन्हें चुनें।"
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Discord की सूचियाँ"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "सूचियाँ चुनें"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "फ़्लैग किए शब्द"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "फ़्लैग किए शब्द"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord इस फ़िल्टर के लिए टाइमआउट नहीं देता: RaidProtect उसे ब्लॉक के तुरंत बाद लगाता है।"
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "सज़ा"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "जब Discord इस फ़िल्टर का कोई मैसेज ब्लॉक करे तब दी जाती है।"
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "कोई नहीं, सिर्फ़ मैसेज ब्लॉक"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "सज़ा चुनें"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "ऐसे मैसेज ब्लॉक करता है जिन्हें Discord स्पैम मानता है।"
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "क्या स्पैम है, यह Discord खुद तय करता है: सिर्फ़ अपवाद, मैसेज और सज़ा सेट होती हैं।"
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "जिसे Discord स्पैम मानता है, उसे ब्लॉक करता है।"
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "स्पैम"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "स्पैम"
+  },
+  "mockup.v2.native.title": {
+    "message": "Discord के फ़िल्टर"
   }
 }

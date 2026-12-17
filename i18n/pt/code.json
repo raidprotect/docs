@@ -8632,5 +8632,146 @@
   "mockup.v2.logs.raidprotect": {
     "message": "Logs RaidProtect",
     "description": "/settings V2 mockup: Home tab"
+  },
+  "mockup.v2.native.name": {
+    "message": "Filtros do Discord"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Nenhum filtro ativado"
+  },
+  "mockup.v2.native.short": {
+    "message": "Spam de menções, spam e palavras sinalizadas, bloqueados pelo Discord antes do envio."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Canal do alerta"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Escolher uma duração"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` canal"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Cargos e canais que este filtro deixa passar."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Exceções"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` cargo"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Bloqueia uma mensagem que menciona membros e cargos demais ao mesmo tempo."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Bloqueia as mensagens acima de um número de menções."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Cada membro e cada cargo contam uma vez. No máximo 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Menções por mensagem"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "{count} menções por mensagem, no máximo"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Spam de menções"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "O Discord também detecta menções enviadas em rajada por várias mensagens."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Detecção de raids de menções"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Spam de menções"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "`{count}` menções por mensagem, no máximo"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Nenhuma mensagem"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Exibida pelo Discord ao autor da mensagem bloqueada."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Mensagem ao autor"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Nunca bloqueadas, mesmo estando em uma lista. No máximo 1.000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Palavras permitidas"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` palavra"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Bloqueia as palavras das listas que o Discord mantém atualizadas."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Bloqueia as palavras das listas do Discord."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Palavrões"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Conteúdo sexual"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Insultos e ofensas"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Marque as que devem ser bloqueadas."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Listas do Discord"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Escolher listas"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Palavras sinalizadas"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Palavras sinalizadas"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "O Discord não aplica timeout para este filtro: o RaidProtect o aplica logo após o bloqueio."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Sanção"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Aplicada quando o Discord bloqueia uma mensagem deste filtro."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Nenhuma, só a mensagem bloqueada"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Escolher uma sanção"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Bloqueia as mensagens que o Discord reconhece como spam."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "O Discord decide sozinho o que é spam: só as exceções, a mensagem e a sanção se ajustam."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Bloqueia o que o Discord reconhece como spam."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.title": {
+    "message": "Filtros do Discord"
   }
 }

@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 óra"
+  },
+  "mockup.v2.native.name": {
+    "message": "A Discord szűrői"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Nincs bekapcsolt szűrő"
+  },
+  "mockup.v2.native.short": {
+    "message": "Említésspam, spam és megjelölt szavak, a Discord blokkolja őket küldés előtt."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Riasztás csatornája"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Válassz időtartamot"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` csatorna"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Szerepkörök és csatornák, amelyeket ez a szűrő átenged."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Kivételek"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` szerepkör"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Blokkolja azt az üzenetet, amely egyszerre túl sok tagot és szerepkört említ."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Blokkolja az adott említésszám fölötti üzeneteket."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Minden tag és szerepkör egyszer számít. Legfeljebb 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Említések üzenetenként"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "Üzenetenként legfeljebb {count} említés"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Említésspam"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "A Discord a több üzenetben, sorozatban küldött említéseket is felismeri."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Említésraidek felismerése"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Említésspam"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "Üzenetenként legfeljebb `{count}` említés"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Nincs üzenet"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "A Discord mutatja a blokkolt üzenet szerzőjének."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Üzenet a szerzőnek"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Soha nem blokkoltak, még ha szerepelnek is egy listán. Legfeljebb 1000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Engedélyezett szavak"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` szó"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Blokkolja a Discord által karbantartott listák szavait."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Blokkolja a Discord listáinak szavait."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Durva szavak"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Szexuális tartalom"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Sértések és szidalmak"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Jelöld be a blokkolandókat."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "A Discord listái"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Válassz listákat"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Megjelölt szavak"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Megjelölt szavak"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "A Discord ennél a szűrőnél nem szab ki időkorlátot: a RaidProtect közvetlenül a blokkolás után alkalmazza."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Szankció"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Akkor kerül kiszabásra, amikor a Discord blokkol egy üzenetet ettől a szűrőtől."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Nincs, csak az üzenet blokkolása"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Válassz szankciót"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Blokkolja azokat az üzeneteket, amelyeket a Discord spamként ismer fel."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "A Discord egyedül dönti el, mi a spam: csak a kivételek, az üzenet és a szankció állítható."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Blokkolja azt, amit a Discord spamként ismer fel."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.title": {
+    "message": "A Discord szűrői"
   }
 }

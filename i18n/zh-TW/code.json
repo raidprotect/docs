@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 小時"
+  },
+  "mockup.v2.native.name": {
+    "message": "Discord 過濾器"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "沒有啟用的過濾器"
+  },
+  "mockup.v2.native.short": {
+    "message": "提及垃圾訊息、垃圾訊息與標記字詞，由 Discord 在送出前封鎖。"
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "警示頻道"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "選擇時長"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` 個頻道"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "此過濾器放行的身分組與頻道。"
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "例外"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` 個身分組"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "封鎖同時提及過多成員與身分組的訊息。"
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "封鎖提及數量超過上限的訊息。"
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "每位成員與每個身分組各算一次。最多 50 個。"
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "每則訊息的提及數"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "每則訊息最多 {count} 個提及"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "提及垃圾訊息"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord 也會偵測分散在多則訊息中、短時間內連發的提及。"
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "提及突襲偵測"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "提及垃圾訊息"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "每則訊息最多 `{count}` 個提及"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "無訊息"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Discord 會顯示給被封鎖訊息的作者。"
+  },
+  "mockup.v2.native.message.name": {
+    "message": "給作者的訊息"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "即使在清單中也絕不封鎖。最多 1 000 個。"
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "允許的字詞"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` 個字詞"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "封鎖 Discord 持續維護的清單中的字詞。"
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "封鎖 Discord 清單中的字詞。"
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "粗話"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "性相關內容"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "侮辱與辱罵"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "勾選要封鎖的清單。"
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Discord 清單"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "選擇清單"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "標記字詞"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "標記字詞"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord 不會為此過濾器施加禁言：RaidProtect 會在封鎖後立即套用。"
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "處罰"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Discord 封鎖此過濾器的訊息時施加。"
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "無，僅封鎖訊息"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "選擇處罰"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "封鎖 Discord 判定為垃圾訊息的訊息。"
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "何謂垃圾訊息由 Discord 自行判斷：只能設定例外、訊息與處罰。"
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "封鎖 Discord 判定為垃圾訊息的內容。"
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "垃圾訊息"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "垃圾訊息"
+  },
+  "mockup.v2.native.title": {
+    "message": "Discord 過濾器"
   }
 }

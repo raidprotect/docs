@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 timme"
+  },
+  "mockup.v2.native.name": {
+    "message": "Discords filter"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Inget filter aktiverat"
+  },
+  "mockup.v2.native.short": {
+    "message": "Nämningsspam, spam och flaggade ord, blockerade av Discord innan de skickas."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Aviseringskanal"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Välj en varaktighet"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` kanal"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Roller och kanaler som filtret släpper igenom."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Undantag"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` roll"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Blockerar ett meddelande som nämner för många medlemmar och roller på en gång."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Blockerar meddelanden över ett visst antal nämningar."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Varje medlem och varje roll räknas en gång. Högst 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Nämningar per meddelande"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "Högst {count} nämningar per meddelande"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Nämningsspam"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord upptäcker också nämningar som skickas i en serie över flera meddelanden."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Upptäckt av nämningsraider"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Nämningsspam"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "Högst `{count}` nämningar per meddelande"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Inget meddelande"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Visas av Discord för avsändaren av det blockerade meddelandet."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Meddelande till avsändaren"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Blockeras aldrig, även om de finns i en lista. Högst 1 000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Tillåtna ord"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` ord"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Blockerar orden i de listor som Discord håller uppdaterade."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Blockerar orden i Discords listor."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Svordomar"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Sexuellt innehåll"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Förolämpningar och okvädningsord"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Markera de som ska blockeras."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Discords listor"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Välj listor"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Flaggade ord"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Flaggade ord"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord sätter ingen timeout för det här filtret: RaidProtect tillämpar den direkt efter blockeringen."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Sanktion"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Tillämpas när Discord blockerar ett meddelande från filtret."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Ingen, bara blockerat meddelande"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Välj en sanktion"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Blockerar meddelanden som Discord känner igen som spam."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Discord avgör själv vad som är spam: bara undantag, meddelande och sanktion kan ställas in."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Blockerar det Discord känner igen som spam."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.title": {
+    "message": "Discords filter"
   }
 }

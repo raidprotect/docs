@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 sat"
+  },
+  "mockup.v2.native.name": {
+    "message": "Discordovi filtri"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Nijedan filtar nije uključen"
+  },
+  "mockup.v2.native.short": {
+    "message": "Spam spominjanja, spam i označene riječi, blokirani u Discordu prije slanja."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Kanal alerta"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Odaberite trajanje"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "`{count}` kanala"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Uloge i kanali koje ovaj filtar propušta."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Iznimke"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "`{count}` uloga"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Blokira poruku koja istodobno spominje previše članova i uloga."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Blokira poruke iznad određenog broja spominjanja."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Svaki član i svaka uloga računaju se jednom. Najviše 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Spominjanja po poruci"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "najviše {count} spominjanja po poruci"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Spam spominjanja"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord uočava i spominjanja poslana u naletu kroz više poruka."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Otkrivanje navala spominjanja"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Spam spominjanja"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "najviše `{count}` spominjanja po poruci"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Nema poruke"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Discord je prikazuje autoru blokirane poruke."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Poruka autoru"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Nikad se ne blokiraju, čak ni ako su na popisu. Najviše 1000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Dopuštene riječi"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "`{count}` riječi"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Blokira riječi s popisa koje Discord održava."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Blokira riječi s Discordovih popisa."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Psovke"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Seksualni sadržaj"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Uvrede i pogrde"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Označite one koje treba blokirati."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Discordovi popisi"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Odaberite popise"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Označene riječi"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Označene riječi"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord za ovaj filtar ne postavlja timeout: RaidProtect ga primjenjuje odmah nakon blokiranja."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Sankcija"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Primjenjuje se kad Discord blokira poruku ovog filtra."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Nema, samo blokirana poruka"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Odaberite sankciju"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Blokira poruke koje Discord prepoznaje kao spam."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Discord sam odlučuje što je spam: postavljaju se samo iznimke, poruka i sankcija."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Blokira ono što Discord prepoznaje kao spam."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Spam"
+  },
+  "mockup.v2.native.title": {
+    "message": "Discordovi filtri"
   }
 }

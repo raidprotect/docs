@@ -8632,5 +8632,146 @@
   },
   "mockup.v2.captcha.timeout1h": {
     "message": "1 valanda"
+  },
+  "mockup.v2.native.name": {
+    "message": "Discord filtrai"
+  },
+  "mockup.v2.native.noneActive": {
+    "message": "Filtrų neįjungta"
+  },
+  "mockup.v2.native.short": {
+    "message": "Paminėjimų šlamštas, šlamštas ir pažymėti žodžiai, blokuojami Discord prieš išsiunčiant."
+  },
+  "mockup.v2.native.alert.placeholder": {
+    "message": "Įspėjimo kanalas"
+  },
+  "mockup.v2.native.duration.placeholder": {
+    "message": "Pasirinkite trukmę"
+  },
+  "mockup.v2.native.exceptions.channels": {
+    "message": "Kanalų: `{count}`"
+  },
+  "mockup.v2.native.exceptions.hint": {
+    "message": "Rolės ir kanalai, kuriuos šis filtras praleidžia."
+  },
+  "mockup.v2.native.exceptions.name": {
+    "message": "Išimtys"
+  },
+  "mockup.v2.native.exceptions.roles": {
+    "message": "Rolių: `{count}`"
+  },
+  "mockup.v2.native.exceptions.value": {
+    "message": "{roles} · {channels}"
+  },
+  "mockup.v2.native.mentions.description": {
+    "message": "Blokuoja žinutę, kurioje vienu metu paminėta per daug narių ir rolių."
+  },
+  "mockup.v2.native.mentions.hint": {
+    "message": "Blokuoja žinutes, viršijančias paminėjimų skaičių."
+  },
+  "mockup.v2.native.mentions.limit.hint": {
+    "message": "Kiekvienas narys ir kiekviena rolė skaičiuojami po kartą. Ne daugiau kaip 50."
+  },
+  "mockup.v2.native.mentions.limit.name": {
+    "message": "Paminėjimai žinutėje"
+  },
+  "mockup.v2.native.mentions.limit.option": {
+    "message": "Daugiausia paminėjimų žinutėje: {count}"
+  },
+  "mockup.v2.native.mentions.name": {
+    "message": "Paminėjimų šlamštas"
+  },
+  "mockup.v2.native.mentions.raid.hint": {
+    "message": "Discord aptinka ir paminėjimus, siunčiamus serija per kelias žinutes."
+  },
+  "mockup.v2.native.mentions.raid.name": {
+    "message": "Paminėjimų atakų aptikimas"
+  },
+  "mockup.v2.native.mentions.title": {
+    "message": "Paminėjimų šlamštas"
+  },
+  "mockup.v2.native.mentions.value": {
+    "message": "Daugiausia paminėjimų žinutėje: `{count}`"
+  },
+  "mockup.v2.native.message.default": {
+    "message": "Be žinutės"
+  },
+  "mockup.v2.native.message.hint": {
+    "message": "Discord rodo užblokuotos žinutės autoriui."
+  },
+  "mockup.v2.native.message.name": {
+    "message": "Žinutė autoriui"
+  },
+  "mockup.v2.native.presets.allow.hint": {
+    "message": "Niekada neblokuojami, net jei yra sąraše. Ne daugiau kaip 1 000."
+  },
+  "mockup.v2.native.presets.allow.name": {
+    "message": "Leidžiami žodžiai"
+  },
+  "mockup.v2.native.presets.allow.value": {
+    "message": "Žodžių: `{count}`"
+  },
+  "mockup.v2.native.presets.description": {
+    "message": "Blokuoja žodžius iš Discord prižiūrimų sąrašų."
+  },
+  "mockup.v2.native.presets.hint": {
+    "message": "Blokuoja žodžius iš Discord sąrašų."
+  },
+  "mockup.v2.native.presets.lists.1": {
+    "message": "Keiksmažodžiai"
+  },
+  "mockup.v2.native.presets.lists.2": {
+    "message": "Seksualinis turinys"
+  },
+  "mockup.v2.native.presets.lists.3": {
+    "message": "Įžeidimai ir keiksmai"
+  },
+  "mockup.v2.native.presets.lists.hint": {
+    "message": "Pažymėkite blokuotinus."
+  },
+  "mockup.v2.native.presets.lists.name": {
+    "message": "Discord sąrašai"
+  },
+  "mockup.v2.native.presets.lists.placeholder": {
+    "message": "Pasirinkite sąrašus"
+  },
+  "mockup.v2.native.presets.name": {
+    "message": "Pažymėti žodžiai"
+  },
+  "mockup.v2.native.presets.title": {
+    "message": "Pažymėti žodžiai"
+  },
+  "mockup.v2.native.sanction.byRaidProtect": {
+    "message": "Discord šiam filtrui timeout netaiko: RaidProtect jį pritaiko iškart po blokavimo."
+  },
+  "mockup.v2.native.sanction.field": {
+    "message": "Sankcija"
+  },
+  "mockup.v2.native.sanction.hint": {
+    "message": "Taikoma, kai Discord užblokuoja šio filtro žinutę."
+  },
+  "mockup.v2.native.sanction.none": {
+    "message": "Nėra, tik užblokuojama žinutė"
+  },
+  "mockup.v2.native.sanction.placeholder": {
+    "message": "Pasirinkite sankciją"
+  },
+  "mockup.v2.native.spam.description": {
+    "message": "Blokuoja žinutes, kurias Discord atpažįsta kaip šlamštą."
+  },
+  "mockup.v2.native.spam.detects": {
+    "message": "Discord pats sprendžia, kas yra šlamštas: nustatomos tik išimtys, žinutė ir sankcija."
+  },
+  "mockup.v2.native.spam.hint": {
+    "message": "Blokuoja tai, ką Discord atpažįsta kaip šlamštą."
+  },
+  "mockup.v2.native.spam.name": {
+    "message": "Šlamštas"
+  },
+  "mockup.v2.native.spam.title": {
+    "message": "Šlamštas"
+  },
+  "mockup.v2.native.title": {
+    "message": "Discord filtrai"
   }
 }
