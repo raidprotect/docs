@@ -46,6 +46,7 @@ function tabRows(tab: Tab, { s, flip }: Ctx): Component[] {
         line("iconSlowmode", t("slowmode.name", "Slowmode préventif"), disabled, configure("slowmode", "iconPremium")),
         line("iconAuthManager", "Authentification Manager", t("auth.value", "Rôles temporaires à validation, sessions et journal des accès."), configure("auth")),
         line("iconDmlock", t("dmlock.name", "Fermeture des MP"), t("dmlock.off", "Désactivée"), edit("modal:dmlock", "iconDmlockWhite")),
+        line("iconReset", t("backup.name", "Sauvegardes"), t("backup.value", "0 sauvegarde sur 1"), configure()),
       ];
     case "moderation":
       return [

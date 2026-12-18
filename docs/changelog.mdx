@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Découvrez la liste détaillée des modifications qui ont été apportées à RaidProtect.
 
+## 3.12.0 Sauvegardes (18/12/2026) {#3-12-0}
+
+Au jour 18 du calendrier de l'Avent, RaidProtect sauvegarde la structure de votre serveur et la restaure en quelques clics.
+
+- [Sauvegardes](./features/backup.md) : `/backup` fige les catégories, salons, rôles, permissions des salons, réglages du serveur, emojis, stickers et sons. Il s'ouvre aussi depuis `/settings` > Protection > Sauvegardes.
+- 1 sauvegarde sans Premium, 5 avec le Premium, gardées jusqu'à leur suppression. Chacune se renomme, se supprime et montre ce qui a changé sur le serveur depuis.
+- [Restauration](./features/backup.md#restore) avec un aperçu obligatoire, en deux modes : recréer ce qui manque, ou remplacer le serveur (nom du serveur à recopier). Le menu “Éléments” ne restaure que les rôles, salons et catégories choisis.
+- Les réglages de RaidProtect qui visaient un salon ou un rôle recréé le suivent (rôle de jail, salons des logs, captcha…).
+- [Qui peut restaurer](./features/backup.md#access) : le propriétaire seul par défaut. Il peut l'ouvrir aux administrateurs, avec ou sans authentification, et l'Authentication Manager est demandé sur les serveurs qui l'utilisent.
+- [Historique](./features/backup.md#history) des 10 dernières restaurations, et logs des sauvegardes créées, supprimées et restaurées.
+- Corrections pour gagner en rapidité et éviter des erreurs.
+
 ## 3.11.0 AutoMod Discord (17/12/2026) {#3-11-0}
 
 Au jour 17 du calendrier de l'Avent, les filtres AutoMod de Discord se règlent depuis RaidProtect.
