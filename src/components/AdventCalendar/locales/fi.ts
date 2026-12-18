@@ -173,7 +173,7 @@ const locale: AdventLocale = {
       emoji: '1455545113597050890',
       title: "Discordin AutoMod-suodattimet RaidProtectissa",
       items: [
-        "[Discordin suodattimet](/docs/beta/features/automod#discord) säädetään `/settings`-komennolla: maininta-spam, spam ja merkityt sanat.",
+        "[Discordin suodattimet](/docs/features/automod#discord) säädetään `/settings`-komennolla: maininta-spam, spam ja merkityt sanat.",
         "Jokaiselle suodattimelle: poikkeukset, viesti kirjoittajalle, hälytyskanava ja RaidProtectin rangaistus.",
         "Discordissa jo säädetty suodatin otetaan käyttöön asetuksineen, sitä ei koskaan korvata.",
         "Discordin värinvalitsin [tervetuloviestiin](/docs/features/onboarding#welcome-color) ja ”...”-valikot `/display`-komennossa ja rangaistuksen tiedoissa.",

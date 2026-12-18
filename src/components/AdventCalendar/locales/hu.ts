@@ -173,7 +173,7 @@ const locale: AdventLocale = {
       emoji: '1455545113597050890',
       title: "A Discord AutoMod-szűrői a RaidProtectben",
       items: [
-        "A [Discord szűrői](/docs/beta/features/automod#discord) a `/settings` alatt állíthatók be: említésspam, spam és megjelölt szavak.",
+        "A [Discord szűrői](/docs/features/automod#discord) a `/settings` alatt állíthatók be: említésspam, spam és megjelölt szavak.",
         "Minden szűrőhöz: kivételek, üzenet a szerzőnek, riasztási csatorna és RaidProtect-büntetés.",
         "A Discordban már beállított szűrőt a RaidProtect a beállításaival együtt átveszi, sosem cseréli le.",
         "A Discord színválasztója az [üdvözlő üzenethez](/docs/features/onboarding#welcome-color), és „...” menük a `/display` parancsban és egy büntetés részleteiben.",

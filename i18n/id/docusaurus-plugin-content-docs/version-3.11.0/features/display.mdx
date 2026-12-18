@@ -1,0 +1,106 @@
+---
+title: Panel informasi
+description: "Perintah /display dari RaidProtect membuat dan mengelola panel informasi publik serta panel khusus staf di server Discord kamu."
+---
+
+import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
+
+<DisplayMockup />
+
+Perintah `/display` memungkinkan kamu membuat dan mengelola panel informasi yang dikirim RaidProtect ke servermu. Ada dua bagian:
+
+- `/display public`: panel untuk anggotamu (Kunci DM, sanksi, laporan...).
+- `/display staff`: panel khusus timmu ([DISCON](./discon.md), pengambilan peran, dokumentasi, mulai bertugas).
+
+Gunakan perintah: ```/display public``` atau ```/display staff```
+
+:::info
+Kedua subperintah ini membutuhkan izin “**Kelola Server**”.
+:::
+
+## ❓ Cara kerja {#working}
+
+Setiap panel informasi dikirim oleh bot ke kanal pilihanmu. Kamu punya beberapa slot untuk membuat panel yang berdiri sendiri, masing-masing dengan isi dan fitur sendiri.
+
+:::info
+**Batas panel publik:** 2 slot di versi gratis, 4 slot di versi [premium](/id/premium), ditambah 1 slot khusus untuk konten Penjara. Panel [captcha](./captcha.md) tidak memakai slot.
+:::
+
+## 📄 Jenis konten {#content}
+
+Setiap panel publik dapat berisi satu atau beberapa konten berikut:
+
+- **Kunci DM**: Memberi tahu anggota status [Kunci DM](./dm-lock.mdx). Menampilkan apakah DM terkunci atau tidak, dan menjelaskan bahwa hanya teman, staf, bot, dan kontak sebelumnya yang bisa mengirim DM.
+- **Penjara**: Menampilkan pesan untuk anggota yang sedang di-jail, yang menyatakan bahwa akses mereka ke server dibatasi karena pelanggaran aturan.
+- **Sanksi**: Menjelaskan kepada anggota cara melihat riwayat sanksi pribadi mereka lewat perintah `/my-sanctions`.
+- **Laporan**: Menjelaskan kepada anggota cara melaporkan pengguna atau pesan lewat perintah `/report` atau menu konteks (klik kanan).
+
+## ⚙️ Fitur {#features}
+
+Selain konten, setiap panel publik dapat mengaktifkan fitur interaktif:
+
+- **Terjemahan**: Menambahkan tombol agar anggota bisa menerjemahkan panel ke semua bahasa yang didukung Discord.
+- **Akses ke sanksi**: Menambahkan tombol “**Lihat sanksi saya**” agar anggota bisa langsung melihat sanksi mereka.
+- **Laporan**: Menambahkan tombol “**Laporkan anggota**” untuk melaporkan pengguna dengan cepat.
+
+{/* TODO: Tambahkan tangkapan layar /display public */}
+
+## 📌 Slot khusus {#reserved-slot}
+
+Beberapa panel dikelola oleh modulnya, bukan oleh `/display`:
+
+- **Penjara**: slot publik terakhir dikhususkan untuk konten Penjara. Kanalnya hanya diatur di `/settings`, tab “**Moderasi**”, “**Sanksi**”, lalu [Jail](./sanctions.mdx#jail) (“**Ubah kanal**”). Meski begitu, kamu tetap bisa menambahkan konten dan fitur ke panel ini lewat `/display public`.
+- **Captcha**: panel [captcha](./captcha.md) dipasang dan dicopot oleh captcha itu sendiri (`/settings`, tab “**Kedatangan**”, “**Captcha**”). Panel ini tidak bisa dibuat maupun dihapus dari `/display`.
+- **DISCON**: panel [DISCON](./discon.md#panel) menempati slot khusus `/display staff`. Kanalnya hanya diatur dengan `/discon`.
+
+## 🛡️ Panel staf {#staff}
+
+Perintah `/display staff` mengelola panel untuk timmu, yang dikirim ke kanal khusus staf.
+
+Gunakan perintah: ```/display staff```
+
+:::info
+**Batas panel staf:** 1 slot di versi gratis, 4 slot di versi [premium](/id/premium), ditambah 1 slot khusus untuk panel [DISCON](./discon.md).
+:::
+
+### Konten khusus staf {#staff-content}
+
+Setiap konten staf otomatis menambahkan tombolnya ke panel:
+
+- **DISCON**: tingkat bahaya server dan kelima tombolnya. Konten ini khusus untuk slot DISCON, dan dikelola dari [konfigurasi DISCON](./discon.md#config). Kamu bisa menambahkan konten lain ke panel ini lewat `/display staff`.
+- **Ambil peran**: tombol yang membuka pilihan peran yang dilindungi [Authentification Manager](./authentication-manager.mdx#auth), seperti perintah `/auth`.
+- **Dokumentasi**: tombol menuju dokumentasi moderasi, serta pengingat perintah yang berguna (`/modview`, `/sanctions`, `/clear`).
+- **Bertugas**: tombol yang menambah atau mencabut [peran bertugas](./moderation.mdx#onduty), seperti perintah `/onduty`.
+
+Fitur **Terjemahan** juga tersedia di panel staf.
+
+:::warning
+Tombol di panel staf tidak memeriksa izin orang yang mengkliknya: **akses ke kanallah yang berfungsi sebagai kontrol**. Kirim panel ini hanya ke kanal yang khusus untuk timmu.
+:::
+
+## 🔄 Pembaruan panel {#update}
+
+Saat kamu mengubah bahasa bot atau RaidProtect memperbarui isi panel, sebuah penanda menunjukkan panel yang belum mutakhir. Pilih “**Perbarui**” di menu “...” slotnya untuk memperbarui panel.
+
+## ✏️ Mengubah atau menghapus panel {#edit}
+
+Dari menu `/display public` atau `/display staff`, setiap slot yang terisi punya menu “...” untuk:
+
+- **Ubah**: Mengganti kanal, konten, atau fitur panel.
+- **Hapus**: Mencabut panel dari kanal dan mengosongkan slot.
+
+Kanal slot khusus (Penjara, DISCON) diubah dari modulnya.
+
+## Pertanyaan umum {#faq}
+
+### Apa bedanya `/display public` dan `/display staff`?
+
+`/display public` mengirim panel untuk anggotamu (DM, sanksi, laporan). `/display staff` mengirim panel untuk timmu: tingkat DISCON, pengambilan peran yang dilindungi, dokumentasi, dan mulai bertugas.
+
+### Berapa banyak panel yang bisa kubuat?
+
+Untuk publik: 2 panel di versi gratis, 4 di premium, ditambah slot Penjara. Untuk staf: 1 panel di versi gratis, 4 di premium, ditambah slot DISCON.
+
+### Kenapa aku tidak bisa menghapus panel captcha atau DISCON?
+
+Panel ini milik modulnya: captcha dikelola di `/settings` dan DISCON dengan `/discon`. Menghapusnya dari `/display` akan merusak fitur tanpa peringatan.

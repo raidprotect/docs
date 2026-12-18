@@ -173,7 +173,7 @@ const locale: AdventLocale = {
       emoji: '1455545113597050890',
       title: "ตัวกรอง AutoMod ของ Discord ใน RaidProtect",
       items: [
-        "ตั้งค่า[ตัวกรองของ Discord](/docs/beta/features/automod#discord) ได้จาก `/settings`: สแปมการกล่าวถึง สแปม และคำที่ถูกตั้งค่าสถานะ",
+        "ตั้งค่า[ตัวกรองของ Discord](/docs/features/automod#discord) ได้จาก `/settings`: สแปมการกล่าวถึง สแปม และคำที่ถูกตั้งค่าสถานะ",
         "สำหรับแต่ละตัวกรอง: ข้อยกเว้น ข้อความถึงผู้เขียน ช่องแจ้งเตือน และบทลงโทษของ RaidProtect",
         "ตัวกรองที่ตั้งค่าไว้แล้วใน Discord จะถูกรับช่วงต่อพร้อมการตั้งค่าเดิม ไม่ถูกแทนที่",
         "ตัวเลือกสีของ Discord สำหรับ[ข้อความต้อนรับ](/docs/features/onboarding#welcome-color) และเมนู \"...\" ใน `/display` และรายละเอียดของบทลงโทษ",

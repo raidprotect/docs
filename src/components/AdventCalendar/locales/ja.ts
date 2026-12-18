@@ -173,7 +173,7 @@ const locale: AdventLocale = {
       emoji: '1455545113597050890',
       title: "DiscordのAutoModフィルターをRaidProtectで",
       items: [
-        "[Discordのフィルター](/docs/beta/features/automod#discord)を`/settings`から設定できます：メンションスパム、スパム、フラグ付きの単語。",
+        "[Discordのフィルター](/docs/features/automod#discord)を`/settings`から設定できます：メンションスパム、スパム、フラグ付きの単語。",
         "各フィルターごとに：例外、投稿者へのメッセージ、アラートチャンネル、RaidProtectの処罰。",
         "Discordですでに設定済みのフィルターは設定ごと引き継がれ、置き換えられることはありません。",
         "[ウェルカムメッセージ](/docs/features/onboarding#welcome-color)にDiscordのカラーピッカー、`/display`と処罰の詳細に「...」メニュー。",

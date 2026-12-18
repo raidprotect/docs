@@ -1,0 +1,433 @@
+---
+title: Sankcijų istorija
+description: "RaidProtect sankcijų istorija sutelkia visus Jūsų moderavimo veiksmus į vieną duomenų bazę, kurioje galima ieškoti ir ką nors keisti, kad viskas būtų aiškiai sekama."
+---
+
+import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
+
+import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
+
+{/* <SanctionsMockup /> laikinai paslėpta: maketą reikia patobulinti */}
+
+import Icon from "@site/src/components/Icon";
+
+RaidProtect sankcijų istorija leidžia sekti ir tvarkyti visas Jūsų serveryje skirtas [sankcijas](/lt/learn/discord-sanctions). Ši sistema sutelkia visus moderavimo veiksmus į duomenų bazę, kurioje galima ieškoti ir ką nors keisti, todėl Jūsų moderavimo komandai dirbti lengviau.
+
+## ❓ Kaip veikia istorija {#working}
+
+Sankcijų istorija automatiškai įrašo visus Jūsų serveryje atliktus moderavimo veiksmus:
+
+- **Rankinės sankcijos**: visos [moderavimo komandos](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…) įrašomos į istoriją.
+- **Automatinės sankcijos**: sankcijos, kurias skiria mūsų apsaugos moduliai ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…), taip pat pridedamos į istoriją.
+- **Blokavimai, pašalinimai ir timeout**: sankcijos, skirtos nenaudojant RaidProtect, pridedamos į istoriją.
+- **Discord AutoMod**: Discord AutoMod skirti timeout įrašomi. Kiekviena AutoMod taisyklės užblokuota žinutė taip pat sukuria **įspėjimą** „**Discord Automod**“ vardu, tylų (be PM), nebent taisyklė jau taiko timeout. Jis neskiriamas ir tada, kai narys per 10 sekundžių nuo blokavimo gauna sunkesnę sankciją (timeout, mute, jail, pašalinimą, softban, blokavimą, karantiną), pavyzdžiui, iš [HoneyPot](./honeypot.md) ar [anti-spam](./anti-spam.mdx) dėl tos pačios žinutės. Jo priežastyje nurodoma, kuri AutoMod taisyklė suveikė, ir pateikiama užblokuota ištrauka. Šis įspėjimas įjungtas pagal numatytuosius nustatymus, o išjungti jį galima skiltyje „**Sinchronizavimo parinktys**“: paleiskite [komandą `/settings`](../setup.md#settings), skirtuke „**Moderavimas**“ pasirinkite „**Sankcijos**“, „**Keisti**“, tada panaikinkite žymėjimą „**Įspėti užblokuotos žinutės autorių**“.
+- **Sankcijų pranešimai**: nubausti nariai gauna privačią žinutę, kurioje nurodoma sankcija ir jos priežastis. Botas taip pat išsiunčia išsamų patvirtinimą apie pristatymo būseną: **gauta**, **PM uždarytos**, **nebegalioja** arba **tyli sankcija** (kai naudojama parinktis `[--silent]`). Pašalinimų, softban ir laikinų blokavimų atveju šioje žinutėje taip pat yra **mygtukas su serverio kvietimu**, kad narys galėtų sugrįžti pasibaigus sankcijai.
+
+:::info
+Visuose sankcijų įrašuose yra: nubaustas naudotojas, atsakingas moderatorius, priežastis (iki 512 simbolių), data ir laikas, sankcijos tipas ir ar naudotojas buvo informuotas.
+:::
+
+## 🔍 Sankcijų paieška {#search}
+
+Komanda `/sanctions search` leidžia ieškoti sankcijų istorijoje pagal įvairius kriterijus.
+
+Naudokite komandą: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
+
+- `[user]`: ieškoti visų konkretaus naudotojo sankcijų. Jei ši paskyra yra [dvigubų paskyrų](./alt-accounts.md) grupėje, rodomos ir susietų paskyrų sankcijos.
+- `[moderator]`: ieškoti visų sankcijų, kurias skyrė konkretus moderatorius.
+- `[type]`: filtruoti pagal sankcijos tipą (Blokavimas, Atblokavimas, Pašalinimas, Įkalinimas, Išlaisvinimas, Karantinas, Timeout, Timeout panaikinimas, Nutildymas, Nutildymo panaikinimas, Įspėjimas, Grąžinimas į captcha).
+- `[reason]`: rasti sankciją pagal žodį ar ištrauką iš jos priežasties.
+- `[date]`: filtruoti pagal sankcijos datą.
+- `[status]`: filtruoti pagal sankcijos būseną (Aktyvi, Pasibaigusi, Atšaukta).
+- `[moderator_type]`: filtruoti pagal moderatoriaus tipą (Žmonių veiksmai, Automatiniai veiksmai, RaidProtect veiksmai, Discord veiksmai, Anti-spam, Pasibaigimas, Antiscam, Honeypot, Discord Automod, Discord Expiration).
+- `[public]`: [paskelbti rezultatus kanale](#public), užuot juos pasilikus sau.
+
+![Sankcijų paieškos ekrano nuotrauka](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
+
+:::tip
+Paieškai patikslinti galite derinti kelis kriterijus. Pavyzdžiui, ieškoti visų blokavimų, kuriuos skyrė konkretus moderatorius.
+:::
+
+## ℹ️ Sankcijos peržiūra {#info}
+
+Komanda `/sanctions info` leidžia gauti išsamią informaciją apie konkrečią sankciją.
+
+Naudokite komandą: ```/sanctions info (id) [public]```
+
+Vietoj `(id)` įrašykite sankcijos, kurią norite peržiūrėti, identifikatorių. Pridėkite `[public]`, kad [paskelbtumėte kortelę kanale](#public).
+
+![Sankcijos informacijos ekrano nuotrauka](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
+
+Meniu „...“ šalia kortelės pavadinimo sujungia „**Keisti**“, „**Paversti į jail**“ (vykstančiam blokavimui) ir „**Ištrinti**“, pagal Jūsų leidimus. Kai įmanomas tik vienas veiksmas, jis lieka paprastu mygtuku.
+
+### Blokavimo pavertimas jail {#ban-to-jail}
+
+Vykstančio blokavimo kortelės (neterminuoto arba laikino, kuris dar nesibaigė) meniu „...“ esantis „**Paversti į jail**“ panaikina Discord blokavimą, kad narys galėtų sugrįžti, ir jam sugrįžus, dar prieš captcha ir sveikinimo žinutę, jį patalpina į [jail](#jail).
+
+- Langas apibendrina pakeitimą: patvirtinkite mygtuku „**Panaikinti blokavimą, jail grįžus**“.
+- Sankcija išsaugo savo priežastį, moderatorių ir pradžios datą. Laikinas blokavimas tampa jail, kuris baigiasi tą pačią dieną, o neterminuotas blokavimas tampa neterminuotu jail.
+- Veiksmas rodomas tik nariams, turintiems leidimus **Blokuoti narius** ir **Laikinai apriboti narius**, bei serverio savininkui.
+- Reikia sukonfigūruotos [jail rolės](#jail), esančios žemiau RaidProtect rolės. RaidProtect reikia leidimų **Blokuoti narius** ir **Tvarkyti roles**.
+
+## 📢 Atsakymo bendrinimas su komanda {#public}
+
+`/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) ir [`/modview`](./moderation.mdx#modview) atsakymus mato tik Jūs. Kad visa komanda matytų tą pačią žinutę, paskelbkite juos kanale:
+
+- naudodami komandos parinktį `public`: atsakymas iškart rodomas kanale;
+- arba atsakymo mygtuku „**Paskelbti viešai**“. Naudojant `/modview`, pirmiausia atsidaro patvirtinimo langas, o po to Jūsų privati kopija ištrinama.
+
+Paskelbtas atsakymas yra pilnas, niekas neslepiama. `/modview` kortelėje nario vidinė pastaba, susietos paskyros ir paskutinė ištrinta žinutė tampa matomos visam kanalui: skelbkite ją tik komandos kanale.
+
+Paskelbtoje žinutėje mygtukais gali naudotis tik komandą paleidęs asmuo, kol jis dar gali paleisti komandą: jo leidimai tikrinami iš naujo kiekvieną kartą spustelėjus. Išimtis paskelbtai [`/modview`](./moderation.mdx#modview) kortelei: mygtukai „**Peržiūrėti visas sankcijas**“ ir „**Pastaba**“ atsiveria ir nariams, galintiems naudoti `/sanctions` ar `/note`.
+
+Priežastis, per ilga, kad tilptų į atsakymo mygtukus (ypač su sudėtiniais emoji), atmetama su žinute.
+
+:::info
+RaidProtect kanale reikia leidimo **Siųsti žinutes** (gijoje: **Siųsti žinutes gijose**). Be jo atsakymas lieka privatus, o rodomas įspėjimas nurodo trūkstamą leidimą.
+:::
+
+## 📈 Sankcijų statistika {#stats}
+
+Komanda `/sanctions stats` apibendrina Jūsų serverio sankcijas per laikotarpį.
+
+Naudokite komandą: ```/sanctions stats [period] [moderator] [public]```
+
+- `[period]`: paskutinės 7, 14, 30 *(numatyta)* arba 90 dienų, arba paskutiniai 12 mėnesių. Pasirinkimo sąrašas po statistika leidžia tai pakeisti.
+- `[moderator]`: tik šio moderatoriaus skirtos sankcijos.
+- `[public]`: [paskelbti statistiką kanale](#public).
+
+Joje rasite:
+
+- laikotarpio sankcijų skaičių, palygintą su ankstesniu laikotarpiu;
+- sankcijų grafiką laike: nuo 12 valandų intervalų per 7 dienas iki vieno stulpelio per mėnesį per 12 mėnesių;
+- paskirstymą pagal sankcijos tipą;
+- automatinių sankcijų ir Jūsų komandos skirtų sankcijų dalį;
+- 5 aktyviausius moderatorius ir 5 daugiausia nubaustus narius.
+
+| | Nemokama | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Sankcijos per laikotarpį** | Iki 2 000 | Iki 100 000 |
+
+Paskutinės 7 dienos visada lieka prieinamos, nesvarbu, kiek sankcijų yra: to pakanka vykstančiam raid stebėti. Jei sankcijų yra daugiau nei 100 000, pasirinkite trumpesnį laikotarpį.
+
+## ✏️ Sankcijos keitimas {#edit}
+
+Komanda `/sanctions edit` leidžia pakeisti esamos sankcijos priežastį arba trukmę, o tai naudinga klaidai ištaisyti ar detalėms pridėti.
+
+Naudokite komandą: ```/sanctions edit (id) [reason] [duration]```
+
+Vietoj `(id)` įrašykite keistinos sankcijos identifikatorių, vietoj `[reason]` naują priežastį (daugiausia 512 simbolių), o vietoj `[duration]` naują trukmę (pvz.: `1d 2h`).
+
+![Sankcijos keitimo ekrano nuotrauka](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-edit.webp)
+
+:::warning
+Pakeitus sankciją, atnaujinamas įrašas istorijoje, bet nekeičiama Discord pritaikyta sankcija (pavyzdžiui, užblokuotas naudotojas liks užblokuotas).
+:::
+
+## 🗑️ Sankcijos ištrynimas {#delete}
+
+Komanda `/sanctions delete` leidžia ištrinti sankciją iš istorijos. Šio veiksmo atšaukti negalima.
+
+Naudokite komandą: ```/sanctions delete (id) [reason]```
+
+Vietoj `(id)` įrašykite ištrintinos sankcijos identifikatorių. Parametras `[reason]` leidžia **pagrįsti ištrynimą**, kuris bus įrašytas į žurnalus.
+
+![Sankcijos ištrynimo ekrano nuotrauka](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
+
+## 🧹 Sankcijų istorijos išvalymas {#clear}
+
+Komanda `/sanctions clear` vienu kartu ištrina nario sankcijų istoriją arba viso serverio istoriją.
+
+Naudokite komandą: ```/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]```
+
+- `[user]`: narys, kurio istoriją valote. Jei paliekama tuščia, išvaloma **viso serverio** istorija.
+- `[reason]`: ištrynimo priežastis, įrašoma į žurnalus.
+- `[type]`, `[moderator]`, `[moderator_type]` ir `[status]`: valyti tik atitinkančias sankcijas, naudojant tuos pačius filtrus kaip [`/sanctions search`](#search). Pasirinkti filtrai pateikiami peržiūroje ir žurnale.
+
+Prieš ištrinant rodoma peržiūra su ištrinamų sankcijų skaičiumi pagal tipą. Patvirtinkite mygtuku „**Ištrinti**“ arba palikite istoriją tokią, kokia yra.
+
+Istorijos išvalymas ištrina tik istoriją, Discord niekas nepanaikinama:
+
+- **dar vykstančios** sankcijos išsaugomos: blokavimai, jail, mute, karantinai, balso blokavimai ir balso nutildymai, kurie dar nesibaigė. Norėdami vieną iš jų panaikinti, naudokite [`/sanctions delete`](#delete);
+- timeout ištrinami iš istorijos: Discord juos panaikina pats, kai jie baigiasi;
+- pranešimai ir pastabos neliečiami.
+
+Nario istorijai išvalyti reikia leidimo **Tvarkyti serverį**.
+
+:::warning
+**Viso serverio** istorijos išvalymas skirtas tik **serverio savininkui**, galimas vieną kartą per 24 valandas ir yra negrįžtamas. Norėdamas patvirtinti, jis lange turi pakartoti serverio pavadinimą.
+:::
+
+## Sankcijų būsenos {#status}
+
+Sankcijos gali turėti skirtingas būsenas:
+
+| **Būsena**    | **Emoji**                                                                                                                   | **Reikšmė**                                               |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------| --------------------------------------------------------- |
+| `Aktyvi`      | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/>        | Sankcija vyksta.                                          |
+| `Pasibaigusi` | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/>     | Sankcijos galiojimas pasibaigė.                           |
+| `Atšaukta`    | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/>  | Sankciją atšaukė moderatorius.                            |
+| `Nepavyko`    | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/>        | Sankcijos pritaikyti nepavyko (trūksta leidimų).          |
+
+### Dublikatų valdymas {#duplicates}
+
+Kai randama ankstesnė aktyvi sankcija, galite:
+
+- **Sujungti** abi sankcijas: trukmės bus sudėtos, jei įmanoma, o priežastys sujungtos.
+- **Atšaukti** aktyvią sankciją ir sukurti naują.
+- **Perrašyti** aktyvią sankciją įvestos sankcijos informacija.
+
+![Sankcijų būsenų valdymo ekrano nuotrauka](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-active-found.webp)
+
+## ⚙️ Sankcijų konfigūravimas {#config}
+
+Visi sankcijų nustatymai yra viename ekrane. Jungikliai ten sugrupuoti į dvi eilutes, kurių kiekviena nustatoma lange per „**Keisti**“: „**Sinchronizavimo parinktys**“ ([Discord karantinas](#discord-quarantine) ir AutoMod užblokuotų žinučių įspėjimas) ir „**Matomumo nustatymai**“ ([sankcijų privatumas](#sanctions-privacy) ir [medijų rodymas](#show-medias)). Eilutė „**Nubausto nario išvalymas**“ panašiai nustato, kas ištrinama po nubausto nario: [jo žinutės](#ban-delete) ir [jo kvietimai](#delete-invites).
+
+1. Paleiskite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Moderavimas**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**Sankcijos**“.
+
+<Settings start="sanctions" />
+
+### Sankcijų išjungimas {#disable}
+
+Savo serveryje galite **visiškai išjungti sankcijų sistemą**. Kai sankcijos išjungtos, RaidProtect į istoriją nebeįrašo jokių sankcijų, o susijusios komandos tampa nepasiekiamos.
+
+1. Paleiskite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Moderavimas**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**Sankcijos**“.
+4. Spustelėkite „**Išjungti**“ dešinėje nuo ekrano pavadinimo (arba „**Įjungti**“, kad vėl įjungtumėte).
+
+### Jail {#jail}
+
+Sukonfigūruokite **Jail**, kad įjungtumėte rolėmis pagrįstą moderavimo sankciją, griežtesnę nei įprastas mute. Sukonfigūravus ši rolė leidžia izoliuoti narį, smarkiai apribojus jo leidimus, ir atrakina komandas [`/jail`](./moderation.mdx#jail) bei [`/tempjail`](./moderation.mdx#tempjail).
+
+1. Paleiskite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Moderavimas**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**Sankcijos**“.
+4. Spustelėkite „**Keisti**“ šalia „**Jail**“.
+5. Pasirinkite esamą rolę sąraše arba spustelėkite „**Sukurti man vieną**“.
+
+<Settings start="jail" />
+
+Mygtukas „**Sukurti man vieną**“ atidaro langą, kuriame pavadinate rolę (pagal numatytuosius nustatymus `Įkalintas`) ir nustatote **informacinį kanalą** jail esantiems nariams:
+
+- **Pasirinkti esamą kanalą**: jis išlaiko dabartinį matomumą.
+- **Sukurti naują kanalą**, įvedus pavadinimą (pagal numatytuosius nustatymus `ribota-prieiga`).
+
+Rolei atimame leidimą matyti serverio kanalus. Informaciniame kanale jail esantys nariai gali skaityti žinutę ir istoriją, bet negali rašyti, reaguoti ar kurti gijų. Šis kanalas atitinka rezervuotą vietą [informaciniuose skydeliuose](./display.mdx), kurią automatiškai tvarko Jail konfigūracija.
+
+:::info
+Jei Jail rolė jau sukonfigūruota, informacinį kanalą galite pakeisti Jail ekrano mygtuku „**Keisti kanalą**“.
+:::
+
+:::warning
+Jei Jail rolė vis dar leidžia matyti kai kuriuos kanalus, Jail ekrane jie išvardijami rėmelyje: tuose kanaluose atimkite jai leidimą `Peržiūrėti kanalą` arba sukurkite naują rolę mygtuku „**Sukurti man vieną**“. Kol aktyvios sankcijos remiasi Jail arba Mute role, jos pakeisti negalite: panaikinkite tas sankcijas arba palaukite, kol jos baigsis.
+:::
+
+:::info
+Be Jail rolės komandos `/jail` ir `/tempjail` nepasiekiamos. Automatiniai moduliai ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [melagingi pranešėjai](./reports.md#bad-reporters)) vis tiek siūlo Jail ir Mute su užrašu „**Nenustatyta, naudojama Timeout**“: tada pritaikoma sankcija yra timeout.
+:::
+
+#### Rolės jail metu {#jail-roles}
+
+Jail ekrane pasirinkimo sąrašas „**Rolių tvarkymas jail metu**“ nustato, ką RaidProtect daro su nario rolėmis, kai jis patalpinamas į jail. Yra du režimai:
+
+- „**Pridėti jail rolę**“ *(numatyta)*: narys išsaugo savo roles, pridedama jail rolė.
+- „**Pakeisti visas roles**“: **pašaliname visas nario roles** jo buvimo jail laikui ir atkuriame jas, kai jis išlaisvinamas. Tai griežčiau ir apsaugo nuo to, kad rolė su aiškiais leidimais apeitų Jail rolės apribojimus.
+
+#### Spynelė prie slapyvardžio {#jail-nickname}
+
+Jail ekrane įjunkite „**Spynelė prie slapyvardžio**“, kad iškart matytumėte jail esančius narius: patalpinus į jail, RaidProtect prideda 🔒 prieš nario slapyvardį, o išlaisvinus jį pašalina. Šis nustatymas pagal numatytuosius nustatymus išjungtas.
+
+RaidProtect reikia leidimo **Tvarkyti slapyvardžius**, o jo rolė turi būti aukščiau už aukščiausią nario rolę. Serverio savininko slapyvardžio pakeisti negalima. Kai spynelės uždėti ar nuimti nepavyksta, RaidProtect nurodo priežastį.
+
+### Sinchronizuotas Discord karantinas {#discord-quarantine}
+
+Discord AutoMod gali patalpinti į karantiną narį, kurio profilis pažeidžia taisyklę (slapyvardis, serverio žyma). Su šiuo nustatymu sekame tą karantiną: narys gauna **jail rolę**, o į istoriją įrašoma **Karantino** sankcija, kurios priežastis yra tai, ką užblokavo AutoMod (serverio slapyvardis, rodomas vardas, naudotojo vardas ar serverio žyma). Narys iš jos išeina, kai tik Discord panaikina karantiną.
+
+1. Paleiskite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Moderavimas**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**Sankcijos**“.
+4. Spustelėkite „**Keisti**“ šalia „**Sinchronizavimo parinktys**“, pažymėkite „**Sinchronizuoti karantiną**“ ir patvirtinkite.
+
+:::info
+Šiam nustatymui reikia [Jail rolės](#jail). Jį išjungus, jo paskirti karantinai panaikinami.
+:::
+
+### Nubausto nario išvalymas {#cleanup}
+
+Ekrane „**Sankcijos**“ spustelėkite „**Keisti**“ šalia „**Nubausto nario išvalymas**“. Atsidariusiame lange nustatoma, ką RaidProtect ištrina po nubausto nario: jo žinutes blokavimo metu ir jo kvietimus.
+
+<SettingsModal name="sanctionsCleanup" />
+
+#### Žinutės ištrintos blokuojant {#ban-delete}
+
+Pasirinkimo sąrašas „**Žinutės ištrintos blokuojant**“ nustato numatytąją ištrinamą istoriją, kai moderatorius blokuoja nenurodęs laiko lango, nesvarbu, per kurį įėjimo tašką: `/ban`, `?ban`, `/tempban`, taip pat kortelių ir pranešimų blokavimo mygtukais (be `--delete-messages`) ir blokavimais, išplėstais [susietoms paskyroms](./alt-accounts.md#modes). Automatinių blokavimų (anti-spam, HoneyPot…) tai neliečia. Pasirinkite „**Netrinti**“ (numatyta), 1 valandą, 6 valandas, 12 valandų, 1 dieną, 3 dienas arba 7 dienas. Komandoje nurodyta reikšmė turi pirmenybę.
+
+#### Nubausto nario kvietimai {#delete-invites}
+
+Užblokuotas ar pašalintas narys pasilaiko jo sukurtus kvietimus, ir pagal juos toliau ateina žmonių. RaidProtect gali juos ištrinti, kai sankcija pritaikoma. Jis liečia tik nario sukurtus kvietimus ir trina juos tokiu tempu, kokį leidžia Discord. Sankcijos žurnale nurodomas ištrintų kvietimų skaičius.
+
+- **Pagal užklausą**: parinktis `delete-invites` komandose `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` ir `/tempjail` arba žymimasis langelis „**Ištrinti jo kvietimus**“ dešiniuoju pelės klavišu atidaromame lange [Skirti sankciją](./moderation.mdx#context-menu).
+- **Automatiškai** <span className="badge-premium">Premium</span>: lange pažymėkite sankcijas, po kurių RaidProtect ištrina kvietimus („**Blokavimas**“, „**Softban**“, „**Pašalinimas**“, „**Įkalinimas**“). Per Discord atliktas blokavimas ar pašalinimas taip pat skaičiuojamas. Pagal numatytuosius nustatymus nepažymėta jokia sankcija. Be Premium eilutėje rodoma „**Tik pagal užklausą (automatiškai su premium)**“.
+
+Komandos parinktis ir lango Skirti sankciją žymimasis langelis turi pirmenybę prieš šį nustatymą.
+
+:::info
+Kvietimams skaityti ir trinti RaidProtect reikia leidimo **Tvarkyti serverį**. Be jo sankcijos žurnale tai nurodoma.
+:::
+
+### Mute {#mute}
+
+Sukonfigūruokite **Mute rolę**, kad ilgesnėms trukmėms vietoj Discord timeout naudotumėte rolėmis pagrįstą sankciją. Kai mute trukmė viršija nustatytą ribą, botas automatiškai priskirs Mute rolę atitinkamam nariui, užuot taikęs Discord timeout.
+
+1. Paleiskite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Moderavimas**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**Sankcijos**“.
+4. Spustelėkite „**Keisti**“ šalia „**Mute**“.
+5. Pasirinkite esamą rolę sąraše „**Mute rolė**“ arba spustelėkite „**Sukurti man vieną**“ (sukuriame rolę `Nutildytas` ir atimame jai teisę rašyti visuose kanaluose).
+
+#### Mute riba {#mute-threshold}
+
+**Mute riba** nustatoma tame pačiame ekrane kaip ir rolė. Ji nusako, nuo kokios trukmės botas naudoja Mute rolę vietoj Discord timeout.
+
+1. Mute ekrane atidarykite sąrašą „**Mute riba**“.
+2. Pasirinkite „**Visada**“, „**1 valanda**“ (numatyta), „**1 diena**“, „**Timeout pratęstas (=28 dienos)**“ arba „**Pasirinktinė reikšmė**“ (nuo 0 iki 28 dienų, pvz.: `3d 1h 15m`).
+
+„**Visada**“ (reikšmė 0) niekada nenaudoja Discord timeout: kiekvienas mute vyksta per rolę.
+
+:::info
+28 dienų timeout ribą nustato Discord. Viršijus šią trukmę, Mute rolė naudojama visada, jei ji sukonfigūruota. Komandos [`/mute`](./moderation.mdx#timeout) parinktis `[--force-timeout]` priverstinai taiko Discord timeout nepaisant ribos.
+:::
+
+:::info
+**Discord AutoMod skirti timeout** automatiškai paverčiami mute per rolę, jei jų trukmė viršija sukonfigūruotą ribą, kad viskas derėtų su Jūsų rankinėmis sankcijomis.
+:::
+
+### Sankcijų privatumas {#sanctions-privacy}
+
+Sukonfigūruokite sankcijų privatumo lygį, kad valdytumėte, kokią informaciją apie **savo sankcijas** nariai gali pasiekti per komandą [`/my-sanctions`](./utilities.mdx#my-sanctions) arba mygtuką **Peržiūrėti mano sankcijas**.
+
+1. Paleiskite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Moderavimas**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**Sankcijos**“.
+4. Spustelėkite „**Keisti**“ šalia „**Matomumo nustatymai**“.
+5. Lange pasirinkite norimą „**Prieigos lygį**“:
+
+| **Lygis**                            | **Aprašas**                                                                                         |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Išjungta *(numatyta)*                | Naudotojai negali peržiūrėti savo sankcijų.                                                         |
+| Tik sankcijos                        | Naudotojai gali peržiūrėti tik savo sankcijas ir likusį laiką, jei taikoma.                         |
+| Su priežastimis                      | Naudotojai gali peržiūrėti savo sankcijas ir priežastį, be moderatoriaus tapatybės.                 |
+| Su priežastimis ir moderatoriais     | Naudotojai gali peržiūrėti viską apie savo sankcijas.                                               |
+
+<SettingsModal name="sanctionsPrivacy" />
+
+:::note
+Nesvarbu, koks lygis pasirinktas, **moderatoriai išsaugo visą prieigą** prie sankcijų istorijos per moderavimo įrankius.
+:::
+
+### Medijų rodymas {#show-medias}
+
+Sukonfigūruokite medijų rodymą sankcijų priežastyse. Kai ši parinktis išjungta (numatyta), nuorodos su toliau išvardytais plėtiniais automatiškai pašalinamos iš sankcijų priežasčių, kai jos rodomos nariams (per [`/my-sanctions`](./utilities.mdx#my-sanctions) arba sankcijų pranešimus):
+
+`png`, `jpg`, `jpeg`, `gif`, `webp`, `webm`, `mp4`
+
+1. Paleiskite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Moderavimas**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**Sankcijos**“.
+4. Spustelėkite „**Keisti**“ šalia „**Matomumo nustatymai**“.
+5. Pažymėkite arba panaikinkite žymėjimą „**Rodyti priežasties paveikslėlius**“ ir patvirtinkite.
+
+## ✨ Sankcijų pavadinimai <span className="badge-premium">Premium</span> {#custom-names}
+
+Su [Premium](/lt/premium) versija galite pritaikyti kiekvieno sankcijos tipo pavadinimą pagal savo serverio žodyną. Pasirinktiniai pavadinimai pakeičia numatytuosius žurnaluose, paieškose ir meniu. Kiekvienam tipui galite nustatyti:
+
+- **Pavadinimas**: pakeiskite numatytąjį pavadinimą pasirinktu, iki 32 simbolių (pvz.: „Įspėjimas“ → „Geltona kortelė“).
+- **Veiksmažodis**: nurodykite žinutėse naudojamą veiksmažodį, iki 32 simbolių (pvz.: „nubaustas“). Jei paliekama tuščia, naudojamas pavadinimas.
+- **PM režimas**: pasirinkite nubaustam nariui siunčiamos privačios žinutės formuluotę:
+  - „Jūs buvote [veiksmažodis]“ (numatyta)
+  - „Jūs gavote [pavadinimas]“
+
+Pritaikomi sankcijų tipai: Blokavimas, Softban, Atblokavimas, Pašalinimas, Įkalinimas, Išlaisvinimas, Timeout, Timeout panaikinimas, Nutildymas, Nutildymo panaikinimas ir Įspėjimas.
+
+1. Paleiskite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Moderavimas**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**Sankcijos**“.
+4. Spustelėkite mygtuką „**Sankcijų pavadinimai**“.
+5. Sąraše pasirinkite pritaikomą sankcijos tipą, tada lange įrašykite pavadinimą, veiksmažodį ir PM režimą.
+
+<Settings start="sanctionNames" />
+
+Ekrano mygtukai „**Eksportuoti**“ ir „**Importuoti**“ leidžia išsaugoti Jūsų pavadinimus JSON faile, o paskui juos vėl įklijuoti (laukelis „**Įklijuokite JSON turinį**“), pavyzdžiui, norint perkelti į kitą serverį.
+
+:::tip
+Palikite laukelius tuščius, kad sankcijos tipui būtų atkurtas numatytasis pavadinimas. Mygtukas „**Atkurti viską**“ atstato visus pavadinimus.
+:::
+
+## 📨 Apeliacijos nuoroda <span className="badge-premium">Premium</span> {#appeal}
+
+**Apeliacijos nuoroda** leidžia nubaustiems nariams ginčyti savo sankciją: prie visų sankcijų PM, išskyrus įspėjimus, pridedamas mygtukas su Jūsų nuoroda.
+
+1. Paleiskite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Moderavimas**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**Sankcijos**“.
+4. Spustelėkite mygtuką „**Apeliacijos nuoroda**“.
+5. Lange įklijuokite savo nuorodą arba ištuštinkite laukelį, kad ją pašalintumėte.
+
+Priimamos platformos: Discord, Google Forms, appeal.gg, Appy, DraftBot ir FlaviBot.
+
+:::info
+Mygtukas „**Apeliacijos nuoroda**“ rodomas tik [Premium](/lt/premium) serveriuose.
+:::
+
+## 🔗 Dvigubos paskyros {#alt}
+
+Su Identity Update (eksperimentinė, bet jau beta versijoje) paskyras, kurias naudoja tas pats asmuo, galima susieti komanda `/alt`: užblokavus vieną, užblokuojamos ir kitos, o kiekviena sankcija pagal Jūsų nustatymus taikoma visai grupei. Viskas paaiškinta puslapyje [Dvigubos paskyros](./alt-accounts.md).
+
+## 📊 Sankcijų žurnalai {#logs}
+
+Kad viskas būtų geriau sutvarkyta, galite sukonfigūruoti atskirą žurnalų kanalą, skirtą būtent sankcijoms, atskirtą nuo bendrųjų žurnalų.
+
+![Sankcijos žurnalo ekrano nuotrauka](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs.webp)
+
+### Sankcijų žurnalų kanalo konfigūravimas {#config-logs}
+
+1. Paleiskite [komandą `/settings`](../setup.md#settings).
+2. Atidarykite skirtuką „**Moderavimas**“.
+3. Spustelėkite „**Konfigūruoti**“ šalia „**Sankcijos**“.
+4. Spustelėkite „**Keisti**“ šalia „**Žurnalai**“.
+5. Pasirinkite kanalą, į kurį bus siunčiami sankcijų žurnalai, arba naudokite mygtuką „**Sukurti man vieną**“.
+
+Tą patį nustatymą kartu su kitais žurnalų kanalais rasite ekrane „**RaidProtect žurnalai**“, skirtuke „**Įrankiai**“ (žr. [moderavimo žurnalus](./moderation.mdx#logs)). Be atskiro kanalo sankcijų žurnalai siunčiami į bendrąjį žurnalų kanalą.
+
+:::note
+Jungiklis „**Pasyvūs moderavimo žurnalai**“ (pagal numatytuosius nustatymus įjungtas) nusprendžia, ar RaidProtect taip pat įrašo veiksmus, atliktus nenaudojant boto (blokavimą per Discord, Discord AutoMod…).
+:::
+
+### Spalvų logika {#logs-color}
+
+![Sankcijų žurnalų konfigūracijos ekrano nuotrauka](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs-color.webp)
+
+## 📦 Sankcijų importas / eksportas {#import-export}
+
+RaidProtect leidžia importuoti arba eksportuoti Jūsų serverio sankcijų istoriją. Sankcijų ekrano mygtukai „**Eksportuoti**“ ir „**Importuoti**“ nukreipia į mūsų [palaikymo serverį](https://raidprotect.bot/discord): susisiekite su mumis, nurodę savo serverio kvietimą, o importuodami ir moderavimo botą ar botus, kuriuos naudojote.
+
+## Dažni klausimai {#faq}
+
+### Kodėl komanda /jail nepasiekiama?
+
+Jai reikia Jail rolės. Sukonfigūruokite ją `/settings`, skirtuke „**Moderavimas**“, „**Sankcijos**“, tada „**Keisti**“ šalia „**Jail**“, arba leiskite RaidProtect ją sukurti.
+
+### Kas nutinka, jei automatinis modulis turi patalpinti narį į jail, bet Jail rolės nėra?
+
+Sankcija virsta timeout. Tas pats galioja ir Mute be Mute rolės.
+
+### Ar narys gali matyti savo sankcijas?
+
+Taip, jei [sankcijų privatumą](#sanctions-privacy) nustatote į kitą nei „**Išjungta**“ lygį. Tada jis jas peržiūri su `/my-sanctions`.
+
+### Ar Discord AutoMod užblokuotos žinutės skaičiuojamos kaip sankcijos?
+
+Taip, pagal numatytuosius nustatymus: kiekviena užblokuota žinutė sukuria tylų įspėjimą „**Discord Automod**“ vardu, nebent taisyklė jau taiko timeout arba narys tuo pačiu metu gauna sunkesnę sankciją. Šį įspėjimą galite išjungti `/settings`, skirtuke „**Moderavimas**“, „**Sankcijos**“, „**Sinchronizavimo parinktys**“: „**Keisti**“, tada panaikinkite žymėjimą „**Įspėti užblokuotos žinutės autorių**“. Šie įspėjimai įrašomi į žurnalus tik tada, kai įjungti pasyvūs moderavimo žurnalai.

@@ -1,0 +1,106 @@
+---
+title: Informationspaneler
+description: "Kommandot /display i RaidProtect skapar och hanterar publika informationspaneler och paneler enbart för personalen på din Discord-server."
+---
+
+import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
+
+<DisplayMockup />
+
+Med kommandot `/display` kan du skapa och hantera informationspaneler som RaidProtect publicerar på din server. Det har två delar:
+
+- `/display public`: paneler för dina medlemmar (stängda DM, sanktioner, anmälningar …).
+- `/display staff`: paneler som är reserverade för ditt team ([DISCON](./discon.md), rolltagning, dokumentation, påbörjat pass).
+
+Använd kommandot: ```/display public``` eller ```/display staff```
+
+:::info
+Båda underkommandona kräver behörigheten ”**Hantera server**”.
+:::
+
+## ❓ Så fungerar det {#working}
+
+Varje informationspanel publiceras av boten i en kanal som du väljer. Du har flera platser för att skapa oberoende paneler, var och en med eget innehåll och egna funktioner.
+
+:::info
+**Gränser för publika paneler:** 2 platser i gratisversionen, 4 i [premiumversionen](/sv/premium), plus 1 plats som är reserverad för Jail-innehåll. Panelen för [captcha](./captcha.md) tar ingen plats.
+:::
+
+## 📄 Typer av innehåll {#content}
+
+Varje publik panel kan innehålla ett eller flera av följande innehåll:
+
+- **DM-lås**: Informerar medlemmarna om status för [stängda DM](./dm-lock.mdx). Visar om DM är låsta eller inte och förklarar att bara vänner, personal, botar och tidigare kontakter kan skicka DM.
+- **Fängelse**: Visar ett meddelande till medlemmar i jail, som förklarar att deras åtkomst till servern har begränsats efter ett regelbrott.
+- **Sanktioner**: Visar medlemmarna hur de kan se historiken över sina egna sanktioner med kommandot `/my-sanctions`.
+- **Anmälan**: Förklarar för medlemmarna hur de anmäler en användare eller ett meddelande med kommandot `/report` eller snabbmenyn (högerklick).
+
+## ⚙️ Funktioner {#features}
+
+Utöver innehållet kan varje publik panel aktivera interaktiva funktioner:
+
+- **Översättning**: Lägger till en knapp som låter medlemmarna översätta panelen till alla språk som Discord stöder.
+- **Åtkomst till sanktioner**: Lägger till knappen ”**Visa mina sanktioner**” så att medlemmarna direkt kan se sina sanktioner.
+- **Anmälan**: Lägger till knappen ”**Anmäl en medlem**” för att snabbt anmäla en användare.
+
+{/* TODO: Lägg till en skärmbild av /display public */}
+
+## 📌 Reserverade platser {#reserved-slot}
+
+Vissa paneler hanteras av sin modul, inte av `/display`:
+
+- **Fängelse**: den sista publika platsen är reserverad för Jail-innehåll. Kanalen ställs bara in i `/settings`, fliken ”**Moderering**”, ”**Sanktioner**” och sedan [Jail](./sanctions.mdx#jail) (”**Ändra kanalen**”). Du kan däremot lägga till innehåll och funktioner i den från `/display public`.
+- **Captcha**: panelen för [captcha](./captcha.md) läggs ut och tas bort av captchan själv (`/settings`, fliken ”**Ankomster**”, ”**Captcha**”). Den kan varken skapas eller raderas från `/display`.
+- **DISCON**: panelen för [DISCON](./discon.md#panel) använder den reserverade platsen i `/display staff`. Dess kanal ställs bara in med `/discon`.
+
+## 🛡️ Personalpaneler {#staff}
+
+Kommandot `/display staff` hanterar paneler som är avsedda för ditt team och som ska publiceras i kanaler enbart för personalen.
+
+Använd kommandot: ```/display staff```
+
+:::info
+**Gränser för personalpaneler:** 1 plats i gratisversionen, 4 i [premiumversionen](/sv/premium), plus 1 plats som är reserverad för panelen [DISCON](./discon.md).
+:::
+
+### Innehåll enbart för personalen {#staff-content}
+
+Varje innehåll för personalen lägger automatiskt till sin knapp i panelen:
+
+- **DISCON**: serverns faronivå och dess fem knappar. Det här innehållet är reserverat för DISCON-platsen, som hanteras från [DISCON-konfigurationen](./discon.md#config). Du kan lägga till annat innehåll i den här panelen från `/display staff`.
+- **Ta en roll**: en knapp som öppnar valet av roller som skyddas av [Authentication Manager](./authentication-manager.mdx#auth), på samma sätt som kommandot `/auth`.
+- **Dokumentation**: en knapp till moderationsdokumentationen och en påminnelse om användbara kommandon (`/modview`, `/sanctions`, `/clear`).
+- **I tjänst**: en knapp som lägger till eller tar bort [rollen i tjänst](./moderation.mdx#onduty), på samma sätt som kommandot `/onduty`.
+
+Funktionen **Översättning** finns också på personalpaneler.
+
+:::warning
+Knapparna på personalpaneler kontrollerar inte behörigheterna hos den som klickar: **det är åtkomsten till kanalen som fungerar som kontroll**. Publicera dem bara i kanaler som är reserverade för ditt team.
+:::
+
+## 🔄 Uppdatera paneler {#update}
+
+När du ändrar botens språk eller RaidProtect uppdaterar innehållet i panelerna markerar en indikator de paneler som inte är aktuella. Välj då ”**Uppdatera**” i menyn ”...” på panelens plats för att uppdatera panelen.
+
+## ✏️ Redigera eller radera en panel {#edit}
+
+I menyn `/display public` eller `/display staff` har varje upptagen plats en meny ”...” för att:
+
+- **Redigera**: Ändra panelens kanal, innehåll eller funktioner.
+- **Radera**: Ta bort panelen från kanalen och frigöra platsen.
+
+Kanalen för de reserverade platserna (Jail, DISCON) ändras från deras modul.
+
+## Vanliga frågor {#faq}
+
+### Vad är skillnaden mellan `/display public` och `/display staff`?
+
+`/display public` publicerar paneler för dina medlemmar (DM, sanktioner, anmälningar). `/display staff` publicerar paneler för ditt team: DISCON-nivå, tagning av en skyddad roll, dokumentation och påbörjat pass.
+
+### Hur många paneler kan jag skapa?
+
+Publika: 2 paneler i gratisversionen, 4 i premium, plus Jail-platsen. Personal: 1 panel i gratisversionen, 4 i premium, plus DISCON-platsen.
+
+### Varför kan jag inte radera panelen för captcha eller DISCON?
+
+De här panelerna tillhör sin modul: captchan hanteras i `/settings` och DISCON med `/discon`. Om du raderar dem från `/display` går funktionen sönder utan förvarning.

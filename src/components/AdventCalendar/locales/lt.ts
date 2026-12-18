@@ -173,7 +173,7 @@ const locale: AdventLocale = {
       emoji: '1455545113597050890',
       title: "Discord AutoMod filtrai RaidProtect",
       items: [
-        "[Discord filtrai](/docs/beta/features/automod#discord) nustatomi per `/settings`: paminėjimų šlamštas, šlamštas ir pažymėti žodžiai.",
+        "[Discord filtrai](/docs/features/automod#discord) nustatomi per `/settings`: paminėjimų šlamštas, šlamštas ir pažymėti žodžiai.",
         "Kiekvienam filtrui: išimtys, žinutė autoriui, įspėjimų kanalas ir RaidProtect bausmė.",
         "Discord jau nustatytas filtras perimamas su savo nustatymais ir niekada nepakeičiamas.",
         "Discord spalvų parinkiklis [pasveikinimo žinutei](/docs/features/onboarding#welcome-color) ir „...“ meniu `/display` bei bausmės informacijoje.",

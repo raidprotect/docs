@@ -173,7 +173,7 @@ const locale: AdventLocale = {
       emoji: '1455545113597050890',
       title: "RaidProtect에서 Discord AutoMod 필터 설정",
       items: [
-        "[Discord 필터](/docs/beta/features/automod#discord)를 `/settings`에서 설정할 수 있습니다: 멘션 스팸, 스팸, 신고된 단어.",
+        "[Discord 필터](/docs/features/automod#discord)를 `/settings`에서 설정할 수 있습니다: 멘션 스팸, 스팸, 신고된 단어.",
         "필터마다: 예외, 작성자에게 보낼 메시지, 알림 채널, RaidProtect 처벌.",
         "Discord에서 이미 설정한 필터는 설정 그대로 가져오며, 절대 교체하지 않습니다.",
         "[환영 메시지](/docs/features/onboarding#welcome-color)에 Discord 색상 선택기, `/display`와 처벌 상세에 \"...\" 메뉴.",

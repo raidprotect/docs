@@ -173,7 +173,7 @@ const locale: AdventLocale = {
       emoji: '1455545113597050890',
       title: "Bộ lọc AutoMod của Discord trong RaidProtect",
       items: [
-        "[Bộ lọc của Discord](/docs/beta/features/automod#discord) được thiết lập từ `/settings`: spam nhắc đến, spam và từ bị gắn cờ.",
+        "[Bộ lọc của Discord](/docs/features/automod#discord) được thiết lập từ `/settings`: spam nhắc đến, spam và từ bị gắn cờ.",
         "Với mỗi bộ lọc: ngoại lệ, tin nhắn gửi tác giả, kênh cảnh báo và hình phạt của RaidProtect.",
         "Bộ lọc đã được thiết lập trong Discord sẽ được tiếp quản cùng cài đặt của nó, không bao giờ bị thay thế.",
         "Bộ chọn màu của Discord cho [tin nhắn chào mừng](/docs/features/onboarding#welcome-color), và menu \"...\" trong `/display` và chi tiết hình phạt.",

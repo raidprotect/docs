@@ -173,7 +173,7 @@ const locale: AdventLocale = {
       emoji: '1455545113597050890',
       title: "Τα φίλτρα AutoMod του Discord στο RaidProtect",
       items: [
-        "Τα [φίλτρα του Discord](/docs/beta/features/automod#discord) ρυθμίζονται από το `/settings`: spam αναφορών, spam και επισημασμένες λέξεις.",
+        "Τα [φίλτρα του Discord](/docs/features/automod#discord) ρυθμίζονται από το `/settings`: spam αναφορών, spam και επισημασμένες λέξεις.",
         "Για κάθε φίλτρο: εξαιρέσεις, μήνυμα προς τον συντάκτη, κανάλι ειδοποιήσεων και κύρωση του RaidProtect.",
         "Ένα φίλτρο που έχει ήδη ρυθμιστεί στο Discord αναλαμβάνεται με τις ρυθμίσεις του, χωρίς ποτέ να αντικαθίσταται.",
         "Ο επιλογέας χρωμάτων του Discord για το [μήνυμα καλωσορίσματος](/docs/features/onboarding#welcome-color) και μενού «...» στο `/display` και στις λεπτομέρειες μιας κύρωσης.",

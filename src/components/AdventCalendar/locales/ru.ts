@@ -173,7 +173,7 @@ const locale: AdventLocale = {
       emoji: '1455545113597050890',
       title: "Фильтры AutoMod Discord в RaidProtect",
       items: [
-        "[Фильтры Discord](/docs/beta/features/automod#discord) настраиваются в `/settings`: спам упоминаниями, спам и отмеченные слова.",
+        "[Фильтры Discord](/docs/features/automod#discord) настраиваются в `/settings`: спам упоминаниями, спам и отмеченные слова.",
         "Для каждого фильтра: исключения, сообщение автору, канал оповещений и наказание RaidProtect.",
         "Фильтр, уже настроенный в Discord, перенимается вместе с настройками и никогда не заменяется.",
         "Палитра цветов Discord для [приветственного сообщения](/docs/features/onboarding#welcome-color) и меню «...» в `/display` и в карточке наказания.",
