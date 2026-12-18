@@ -1,0 +1,197 @@
+---
+title: Kommandoliste
+---
+
+import CommandCopy from '@site/src/components/CommandCopy';
+
+<CommandCopy />
+
+Alle RaidProtect-kommandoer, gruppert etter kategori. Klikk på navnet til en kommando for å komme til den detaljerte dokumentasjonen.
+
+## Forklaring av prototypene {#legend}
+
+- `(arg)`: **obligatorisk** argument.
+- `[arg]`: **valgfritt** argument.
+- `[--flag]`: valgfritt boolsk flagg (slash: `flag: true`, melding: `--flag`).
+- `[--flag=value]`: valgfritt flagg med verdi.
+- `(@member)` / `(#channel)` / `(@&role)`: prefiks som angir forventet type.
+
+---
+
+## Konfigurasjon og installasjon {#config}
+
+| Kommando | Prototype | Beskrivelse |
+|---|---|---|
+| [`/setup`](./setup.md#install) | `/setup` | Starter den veiledede installasjonen for å aktivere RaidProtect på serveren. |
+| [`/settings`](./setup.md#settings) | `/settings` | Åpner den interaktive menyen for å endre konfigurasjonen når som helst. |
+| [`/honeypot`](./features/honeypot.md#config) | `/honeypot` | Konfigurerer HoneyPot-fellekanalen. |
+| [`/tagrole`](./features/tag-role.md) | `/tagrole` | Konfigurerer rollen som gis til medlemmer som bærer servermerket. |
+| [`/display public`](./features/display.mdx) | `/display public` | Administrerer RaidProtects offentlige informasjonspaneler. |
+| [`/display staff`](./features/display.mdx#staff) | `/display staff` | Administrerer panelene som er forbeholdt staff (DISCON, interne meldinger). |
+| [`/discon`](./features/discon.md) | `/discon` | Setter opp DISCON-panelet som styrer serverens farenivå. |
+| [`/audit`](./features/audit.md) | `/audit` | Analyserer serverens sikkerhet og foreslår å rette opp svakheter i konfigurasjonen. |
+
+## Moderering {#moderation}
+
+### Sanksjoner
+
+| Kommando | Prototype | Beskrivelse |
+|---|---|---|
+| [`/ban`](./features/moderation.mdx#ban) | `/ban (@user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Utestenger en bruker, permanent eller for den angitte varigheten. |
+| [`/tempban`](./features/moderation.mdx#tempban) | `/tempban (@user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Utestenger en bruker for en fastsatt varighet. |
+| [`/softban`](./features/moderation.mdx#softban) | `/softban (@member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]` | Utestenger og opphever deretter utestengelsen av et medlem for å slette meldingene hens. |
+| [`/unban`](./features/moderation.mdx#unban) | `/unban (@user) [--silent] [reason]` | Opphever en utestengelse. |
+| [`/kick`](./features/moderation.mdx#kick) | `/kick (@member) [--delete-invites] [--silent] [reason]` | Kaster et medlem ut av serveren. |
+| [`/mute`](./features/moderation.mdx#timeout) | `/mute (@member) (duration) [--force-timeout] [--silent] [reason]` | Gjør et medlem stumt (Mute-rolle eller Discord-timeout). |
+| [`/unmute`](./features/moderation.mdx#untimeout) | `/unmute (@member) [--silent] [reason]` | Fjerner mute / timeout fra et medlem. |
+| [`/jail`](./features/moderation.mdx#jail) | `/jail (@member) [--delete-invites] [--silent] [reason]` | Setter et medlem i jail via Jail-rollen. |
+| [`/tempjail`](./features/moderation.mdx#tempjail) | `/tempjail (@member) (duration) [--delete-invites] [--silent] [reason]` | Setter et medlem i jail for en fastsatt varighet. |
+| [`/unjail`](./features/moderation.mdx#unjail) | `/unjail (@member) [--silent] [reason]` | Slipper et medlem ut av jail. |
+| [`/reverify`](./features/captcha.md#reverify) | `/reverify (@member) [reason]` | Sender et medlem tilbake til captcha: medlemmet får rollene sine tilbake når det er verifisert. |
+| [`/warn`](./features/moderation.mdx#warn) | `/warn (@member) [--silent] [reason]` | Gir et medlem en formell advarsel via direktemelding. |
+
+### Modereringsverktøy
+
+| Kommando | Prototype | Beskrivelse |
+|---|---|---|
+| [`/clear`](./features/moderation.mdx#clear) | `/clear (amount) [@user]` | Sletter 2 til 100 meldinger i en kanal. |
+| [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | Henter den siste slettede meldingen i kanalen eller fra en bruker (30 min, 24 t med Premium; krever [mellomlagring av meldinger](./features/logs.md#cache)). |
+| [`/modview`](./features/moderation.mdx#modview) | `/modview (@user) [public]` | Åpner en samlet modereringsvisning av et medlem (sanksjoner, notat, snipe), som du kan beholde for deg selv eller publisere i kanalen. |
+| [`/note`](./features/moderation.mdx#note) | `/note (@user)` | Legger til eller endrer et medlems interne modereringsnotat. |
+| [`/nick`](./features/moderation.mdx#nick) | `/nick (@user) [pseudo]` | Endrer et medlems kallenavn på serveren (tomt for å tilbakestille). |
+| [`/onduty`](./features/moderation.mdx#onduty) | `/onduty` | Legger til eller fjerner «på vakt»-rollen for moderatoren som bruker den. |
+
+### Låsing av kanaler
+
+| Kommando | Prototype | Beskrivelse |
+|---|---|---|
+| [`/lock`](./features/channel-lock.md#lock) | `/lock [#channel] [duration] [reason] [--silent]` | Låser en kanal for å hindre at det sendes meldinger (varighet valgfri). |
+| [`/unlock`](./features/channel-lock.md#unlock) | `/unlock [#channel] [reason] [--silent]` | Låser opp en kanal som tidligere er låst. |
+| [`/slowmode`](./features/moderation.mdx#slowmode) | `/slowmode (delay) [duration] [#channel] [reason] [--silent]` | Aktiverer eller endrer sakte modus i en kanal (varighet for bruken valgfri). |
+
+## Sanksjonshistorikk {#sanctions}
+
+| Kommando | Prototype | Beskrivelse |
+|---|---|---|
+| [`/sanctions search`](./features/sanctions.mdx#search) | `/sanctions search [@user] [@moderator] [type] [reason] [date] [status] [moderator_type] [public]` | Søker i historikken med filtre (bruker, moderator, type, dato, status …). |
+| [`/sanctions info`](./features/sanctions.mdx#info) | `/sanctions info (id) [public]` | Viser detaljene for en sanksjon. |
+| [`/sanctions edit`](./features/sanctions.mdx#edit) | `/sanctions edit (id) [reason] [duration]` | Endrer årsaken eller varigheten til en eksisterende sanksjon. |
+| [`/sanctions delete`](./features/sanctions.mdx#delete) | `/sanctions delete (id) [reason]` | Sletter en sanksjon fra historikken. |
+| [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason] [type] [@moderator] [moderator_type] [status]` | Tømmer sanksjonshistorikken til et medlem, eller til hele serveren (bare eieren), eventuelt filtrert. Pågående sanksjoner beholdes. |
+| [`/sanctions stats`](./features/sanctions.mdx#stats) | `/sanctions stats [period] [@moderator] [public]` | Statistikk over serverens sanksjoner fra 7 dager til 12 måneder: diagram, typer, og moderatorene og medlemmene som er mest berørt. |
+| [`/my-sanctions`](./features/utilities.mdx#my-sanctions) | `/my-sanctions` | Lar et medlem se sine egne sanksjoner. |
+| [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | Kobler sammen kontoene til én og samme person slik at de deler sanksjoner (Identity Update, under utprøving, tilgjengelig i beta). |
+
+## Anti-raid {#antiraid}
+
+| Kommando | Prototype | Beskrivelse |
+|---|---|---|
+| [`/raidmode`](./features/raid-mode.md#raid-mode) | `/raidmode [status] [duration]` | Aktiverer eller deaktiverer raidmodus, som blokkerer eller filtrerer nye ankomster. |
+| [`/joinlock`](./features/join-lock.mdx) | `/joinlock [status]` | Stenger serveren for nye medlemmer på ubestemt tid. |
+| [`/dmlock`](./features/dm-lock.mdx) | `/dmlock` | Aktiverer eller deaktiverer den permanente låsingen av serverens direktemeldinger. |
+| [`/dmlock-info`](./features/dm-lock.mdx#info) | `/dmlock-info` | Informerer medlemmene om status for låsingen av direktemeldinger. |
+| [`/backup`](./features/backup.md) | `/backup` | Oppretter, gjenoppretter og administrerer sikkerhetskopiene av serverens struktur. |
+
+## Autentisering {#auth}
+
+| Kommando | Prototype | Beskrivelse |
+|---|---|---|
+| [`/auth`](./features/authentication-manager.mdx#auth) | `/auth [role]` | Autentiser deg for å få en beskyttet rolle. |
+| [`/auth-profile`](./features/authentication-manager.mdx#auth-profile) | `/auth-profile` | Administrerer din egen autentiseringsprofil (PIN, OTP, passkeys). |
+| [`/auth-settings`](./features/authentication-manager.mdx#auth-settings) | `/auth-settings` | Konfigurerer de beskyttede rollene og de autoriserte brukerne. |
+
+## Bypass {#bypass}
+
+| Kommando | Prototype | Beskrivelse |
+|---|---|---|
+| [`/bypass captcha`](./features/captcha.md#bypass) | `/bypass captcha [@user]` | Lar en bruker bli med uten å bestå captcha. |
+| [`/bypass minage`](./features/onboarding.md#bypass-minage) | `/bypass minage [@user]` | Lar en bruker bli med uten å oppfylle minstealderen. |
+| [`/bypass raid`](./features/raid-mode.md#bypass-raid) | `/bypass raid [@user]` | Lar en bruker bli med til tross for raidmodus (krever utkastelsesmodus). |
+| [`/bypass bot`](./features/onboarding.md#bypass-bot) | `/bypass bot [bot]` | Lar en bot bli med til tross for utkastelse av boter (servereier, eller i henhold til [styringen av botankomster](./features/onboarding.md#bots)). |
+
+## Verktøy {#utilities}
+
+| Kommando | Prototype | Beskrivelse |
+|---|---|---|
+| [`/userinfo`](./features/utilities.mdx#userinfo) | `/userinfo [@user]` | Viser informasjon om en bruker. |
+| [`/serverinfo`](./features/utilities.mdx#serverinfo) | `/serverinfo` | Viser informasjon om serveren. |
+| [`/discord-sanctions`](./features/utilities.mdx#discord-sanctions) | `/discord-sanctions [@user]` | Viser en brukers Discord-sanksjoner (DSA), eller de globale statistikkene uten bruker. |
+| [`/inviteinfo`](./features/utilities.mdx#inviteinfo) | `/inviteinfo (invite)` | Viser informasjon om en Discord-invitasjon (kode eller lenke). |
+| [`/invites`](./features/invites.md) | `/invites` | Viser statistikk over serverens invitasjoner satt opp mot grensen på 1 000, og oppretter avanserte invitasjoner. |
+| [`/roleinfo`](./features/utilities.mdx#roleinfo) | `/roleinfo (@&role)` | Viser en rolles kort: farlige tillatelser, kanalovertrinn, innstillinger som bruker den. |
+| [`/channel info`](./features/utilities.mdx#channel-info) | `/channel info [#channel]` | Viser en kanals kort: tilgang, rollenes overstyringer, innstillinger som bruker den. |
+| [`/emojis info`](./features/utilities.mdx#emojis-info) | `/emojis info (emoji)` | Viser en emojis kort: skaper, tillatte roller, plasser på serveren. |
+| [`/emojis roles`](./features/utilities.mdx#emojis-roles) | `/emojis roles (emoji)` | Velger rollene som kan bruke en emoji fra serveren. |
+| [`/prune`](./features/utilities.mdx#prune) | `/prune [duration]` | Rydder bort inaktive medlemmer via en interaktiv meny. |
+| [`/channel duplicate`](./features/utilities.mdx#channel-duplicate) | `/channel duplicate (#channel)` | Dupliserer en kanal med innstillinger og tillatelser. |
+| [`/channel clear`](./features/utilities.mdx#channel-clear) | `/channel clear (#channel)` | Sletter og gjenoppretter en kanal identisk. |
+| [`/block add`](./features/utilities.mdx#block-add) | `/block add [@user] [reason]` | Hindrer en bruker i å bruke enkelte funksjoner. |
+| [`/block remove`](./features/utilities.mdx#block-remove) | `/block remove [@user] [reason]` | Opphever blokkeringen av en bruker. |
+| [`/block list`](./features/utilities.mdx#block-list) | `/block list` | Lister opp blokkerte brukere. |
+| [`/report`](./features/reports.md) | `/report (@member)` | Lar medlemmer rapportere et medlem til moderasjonen (årsaken skrives inn i et vindu). |
+
+## Informasjon og hjelp {#info}
+
+| Kommando | Prototype | Beskrivelse |
+|---|---|---|
+| [`/about`](./readme.mdx) | `/about` | Viser generell informasjon om RaidProtect. |
+| [`/help`](./readme.mdx) | `/help` | Viser RaidProtects generelle hjelp. |
+| [`/invite`](./useful-links/index.mdx) | `/invite` | Viser nyttige lenker (invitasjon, support, botens side). |
+| [`/transparency`](./features/transparency.md#command) | `/transparency` | Viser serverens siste rapport om åpenhet i moderering. |
+| [`/changelog`](./changelog.mdx) | `/changelog` | Viser RaidProtects endringslogg. |
+| [`/feedback`](./features/utilities.mdx#feedback) | `/feedback` | Deler en tilbakemelding, et forslag eller en feilrapport. |
+| [`/privacy`](./features/utilities.mdx#privacy) | `/privacy` | Viser hva RaidProtect lagrer om denne serveren. |
+
+## Kontekstmenyer {#context-menus}
+
+Noen handlinger åpnes med et høyreklikk, i menyen **Apper**:
+
+- På et medlem: **Åpne Modview** ([modereringsvisning](./features/moderation.mdx#modview)), **Sanction User** ([sanksjon i ett enkelt vindu](./features/moderation.mdx#context-menu)), **Discord Sanctions** ([Discord-sanksjoner](./features/utilities.mdx#discord-sanctions)), **Send til captcha** ([sending tilbake til captcha](./features/captcha.md#reverify)) og **Rapporter bruker** ([rapport](./features/reports.md)).
+- På en melding: **Rapporter melding** ([rapport](./features/reports.md)).
+
+---
+
+## ⚙️ To måter å bruke en kommando på {#usage}
+
+De vanlige modereringskommandoene finnes i to formater: som slash og som melding med prefiks. De andre, som `/sanctions`, `/snipe` eller `/audit`, brukes bare som slash. [Listen over meldingskommandoer](./guides/prefix.md#activated) viser hvilke som godtar et prefiks.
+
+### Slash-kommandoer: den enkleste måten {#slash}
+
+Skriv `/` i en kanal, velg kommandoen, og **Discord foreslår hver parameter i et eget grensesnitt** (brukervelger, kanalvelger, autofullføring på varigheter osv.). Dette er den anbefalte måten som standard: du trenger ikke huske noe.
+
+```
+/ban @member reason: scam-spam
+```
+
+### Meldingskommandoer: den mest avanserte måten {#prefix}
+
+Når [meldingskommandoene er aktivert i `/settings`](./guides/prefix.md), kan du også skrive kommandoene som vanlige meldinger (`?ban …`, `?kick …` osv.). Det finnes ikke noe grafisk grensesnitt: du må **kunne syntaksen** (posisjonsargumenter, navngitte flagg, fritt argument på slutten av linjen). Til gjengjeld går det raskere på tastaturet for moderatorer som behersker kommandoene.
+
+#### Posisjonsargumenter
+
+Oppgis i samme rekkefølge som i prototypen, uten navn. Dette er kommandoens hovedargumenter.
+
+```
+?ban 123456789012345678
+?slowmode 10s
+```
+
+#### Navngitte flagg (`--navn=verdi`)
+
+Brukes til sekundære alternativer. Flaggene kan plasseres **hvor som helst** i kommandoen, i vilkårlig rekkefølge.
+
+- `--silent` (boolsk): aktiverer ganske enkelt alternativet.
+- `--delete-messages=7d`: gir alternativet en verdi.
+
+```
+?ban @member --delete-messages=7d --silent årsak til utestengelsen
+?tempban @member 1d --silent han gjorde det igjen
+```
+
+#### «Rest»-argument (fri tekst)
+
+Det siste argumentet i enkelte kommandoer (typisk `[reason]`) fanger opp **alt du skriver etter det**, mellomrom inkludert, uten at du trenger anførselstegn.
+
+```
+?warn @member du har brutt regel 3 på serveren igjen
+```
