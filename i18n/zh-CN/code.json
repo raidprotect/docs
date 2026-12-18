@@ -8773,5 +8773,11 @@
   },
   "mockup.v2.native.title": {
     "message": "Discord 过滤器"
+  },
+  "mockup.v2.backup.name": {
+    "message": "备份"
+  },
+  "mockup.v2.backup.value": {
+    "message": "1 个备份中的 0 个"
   }
 }

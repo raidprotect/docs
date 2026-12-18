@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Podrobný seznam změn, které byly v RaidProtectu provedeny.
 
+## 3.12.0 Zálohy (18. 12. 2026) {#3-12-0}
+
+V 18. dni adventního kalendáře RaidProtect zálohuje strukturu vašeho serveru a obnoví ji na pár kliknutí.
+
+- [Zálohy](./features/backup.md): `/backup` uloží kategorie, kanály, role, oprávnění kanálů, nastavení serveru, emoji, nálepky a zvuky. Otevře se i z `/settings` > Ochrana > Zálohy.
+- 1 záloha bez Premia, 5 s Premiem, uchovávané do smazání. Každou lze přejmenovat, smazat a ukazuje, co se na serveru od té doby změnilo.
+- [Obnova](./features/backup.md#restore) s povinným náhledem ve dvou režimech: znovu vytvořit, co chybí, nebo nahradit server (název serveru je třeba opsat). Nabídka „Prvky“ obnoví jen vybrané role, kanály a kategorie.
+- Nastavení RaidProtectu, která odkazovala na znovu vytvořený kanál nebo roli, je následují (role jailu, kanály logů, captcha…).
+- [Kdo může obnovovat](./features/backup.md#access): ve výchozím stavu jen vlastník. Může to otevřít administrátorům, s ověřením i bez něj, a na serverech, které Authentication Manager používají, se vyžaduje.
+- [Historie](./features/backup.md#history) posledních 10 obnov a logy vytvořených, smazaných a obnovených záloh.
+- Opravy pro větší rychlost a méně chyb.
+
 ## 3.11.0 AutoMod Discord (17. 12. 2026) {#3-11-0}
 
 V 17. dni adventního kalendáře se filtry AutoModu Discordu nastavují z RaidProtectu.

@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Här hittar du den detaljerade listan över de ändringar som har gjorts i RaidProtect.
 
+## 3.12.0 Säkerhetskopior (2026-12-18) {#3-12-0}
+
+Dag 18 i adventskalendern sparar RaidProtect strukturen på din server och återställer den med några klick.
+
+- [Säkerhetskopior](./features/backup.md): `/backup` sparar kategorier, kanaler, roller, kanalernas behörigheter, serverns inställningar, emojis, stickers och ljud. Den öppnas också från `/settings` > Skydd > Säkerhetskopior.
+- 1 säkerhetskopia utan Premium, 5 med Premium, sparade tills de raderas. Var och en kan få nytt namn, raderas och visar vad som har ändrats på servern sedan dess.
+- [Återställning](./features/backup.md#restore) med obligatorisk förhandsvisning, i två lägen: skapa om det som saknas, eller ersätt servern (serverns namn skrivs av). Menyn ”Objekt” återställer bara de valda rollerna, kanalerna och kategorierna.
+- RaidProtects inställningar som pekade på en återskapad kanal eller roll följer med (jail-roll, loggkanaler, captcha…).
+- [Vem kan återställa](./features/backup.md#access): som standard bara ägaren. Hen kan öppna det för administratörerna, med eller utan autentisering, och Authentication Manager krävs på servrar som använder det.
+- [Historik](./features/backup.md#history) över de 10 senaste återställningarna, och loggar för skapade, raderade och återställda säkerhetskopior.
+- Rättningar för bättre snabbhet och färre fel.
+
 ## 3.11.0 AutoMod Discord (2026-12-17) {#3-11-0}
 
 Dag 17 i adventskalendern ställs Discords AutoMod-filter in från RaidProtect.

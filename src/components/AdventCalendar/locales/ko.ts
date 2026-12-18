@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "[환영 메시지](/docs/features/onboarding#welcome-color)에 Discord 색상 선택기, `/display`와 처벌 상세에 \"...\" 메뉴.",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "/backup으로 서버 백업하기",
+      items: [
+        "[`/backup`](/docs/features/backup)은 서버의 채널, 역할, 권한, 설정, 이모지, 스티커, 사운드를 저장합니다.",
+        "프리미엄이 없으면 백업 1개, 있으면 5개이며, 삭제할 때까지 보관됩니다.",
+        "[복원](/docs/features/backup#restore)은 미리보기를 거쳐 없어진 것을 다시 만들거나 서버를 교체합니다.",
+        "소유자가 [복원할 수 있는 사람](/docs/features/backup#access)을 정하고, Authentication Manager 인증을 더할 수 있습니다.",
+      ],
+    },
   },
 };
 

@@ -8773,5 +8773,11 @@
   },
   "mockup.v2.native.title": {
     "message": "Discordin suodattimet"
+  },
+  "mockup.v2.backup.name": {
+    "message": "Varmuuskopiot"
+  },
+  "mockup.v2.backup.value": {
+    "message": "0 varmuuskopiota 1:stä"
   }
 }

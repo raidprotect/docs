@@ -2427,5 +2427,11 @@
   },
   "mockup.v2.native.title": {
     "message": "Filtres de Discord"
+  },
+  "mockup.v2.backup.name": {
+    "message": "Sauvegardes"
+  },
+  "mockup.v2.backup.value": {
+    "message": "0 sauvegarde sur 1"
   }
 }

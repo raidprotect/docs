@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descoperă lista detaliată a modificărilor aduse în RaidProtect.
 
+## 3.12.0 Copii de rezervă (18.12.2026) {#3-12-0}
+
+În ziua 18 a calendarului de Advent, RaidProtect salvează structura serverului tău și o restaurează în câteva clicuri.
+
+- [Copii de rezervă](./features/backup.md): `/backup` salvează categoriile, canalele, rolurile, permisiunile canalelor, setările serverului, emoji-urile, stickerele și sunetele. Se deschide și din `/settings` > Protecție > Copii de rezervă.
+- 1 copie de rezervă fără Premium, 5 cu Premium, păstrate până la ștergere. Fiecare se redenumește, se șterge și arată ce s-a schimbat pe server de atunci.
+- [Restaurare](./features/backup.md#restore) cu o previzualizare obligatorie, în două moduri: recrearea a ce lipsește sau înlocuirea serverului (numele serverului trebuie rescris). Meniul „Elemente” restaurează doar rolurile, canalele și categoriile alese.
+- Setările RaidProtect care vizau un canal sau un rol recreat îl urmează (rolul de jail, canalele logurilor, captcha…).
+- [Cine poate restaura](./features/backup.md#access): implicit doar proprietarul. Acesta o poate deschide administratorilor, cu sau fără autentificare, iar Authentication Manager este cerut pe serverele care îl folosesc.
+- [Istoric](./features/backup.md#history) al ultimelor 10 restaurări și loguri pentru copiile de rezervă create, șterse și restaurate.
+- Remedieri pentru mai multă viteză și mai puține erori.
+
 ## 3.11.0 AutoMod Discord (17.12.2026) {#3-11-0}
 
 În ziua 17 a calendarului Adventului, filtrele AutoMod ale Discord se reglează din RaidProtect.

@@ -8773,5 +8773,11 @@
   },
   "mockup.v2.native.title": {
     "message": "Филтри на Discord"
+  },
+  "mockup.v2.backup.name": {
+    "message": "Резервни копия"
+  },
+  "mockup.v2.backup.value": {
+    "message": "0 резервни копия от 1"
   }
 }

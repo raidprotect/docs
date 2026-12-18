@@ -8773,5 +8773,11 @@
   },
   "mockup.v2.native.title": {
     "message": "Discord के फ़िल्टर"
+  },
+  "mockup.v2.backup.name": {
+    "message": "बैकअप"
+  },
+  "mockup.v2.backup.value": {
+    "message": "1 में से 0 बैकअप"
   }
 }

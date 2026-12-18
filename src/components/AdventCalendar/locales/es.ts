@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "El selector de colores de Discord para el [mensaje de bienvenida](/docs/features/onboarding#welcome-color), y menús « ... » en `/display` y en el detalle de una sanción.",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "Las copias de seguridad del servidor con /backup",
+      items: [
+        "[`/backup`](/docs/features/backup) guarda los canales, roles, permisos, ajustes, emojis, stickers y sonidos del servidor.",
+        "1 copia sin Premium, 5 con Premium, conservadas hasta que se eliminan.",
+        "La [restauración](/docs/features/backup#restore) recrea lo que falta o reemplaza el servidor, tras una vista previa.",
+        "El propietario elige [quién puede restaurar](/docs/features/backup#access), con el Authentication Manager además.",
+      ],
+    },
   },
 };
 

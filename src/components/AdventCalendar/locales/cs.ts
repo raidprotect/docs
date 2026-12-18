@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "Výběr barvy Discordu pro [uvítací zprávu](/docs/features/onboarding#welcome-color) a nabídky „...“ v `/display` a v detailu trestu.",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "Zálohy serveru pomocí /backup",
+      items: [
+        "[`/backup`](/docs/features/backup) uloží kanály, role, oprávnění, nastavení, emoji, nálepky a zvuky serveru.",
+        "1 záloha bez Premia, 5 s Premiem, uchovávané do smazání.",
+        "[Obnova](/docs/features/backup#restore) znovu vytvoří, co chybí, nebo nahradí server, a to po náhledu.",
+        "Vlastník určuje, [kdo může obnovovat](/docs/features/backup#access), a k tomu přibývá Authentication Manager.",
+      ],
+    },
   },
 };
 

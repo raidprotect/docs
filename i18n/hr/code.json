@@ -8773,5 +8773,11 @@
   },
   "mockup.v2.native.title": {
     "message": "Discordovi filtri"
+  },
+  "mockup.v2.backup.name": {
+    "message": "Sigurnosne kopije"
+  },
+  "mockup.v2.backup.value": {
+    "message": "0 sigurnosnih kopija od 1"
   }
 }

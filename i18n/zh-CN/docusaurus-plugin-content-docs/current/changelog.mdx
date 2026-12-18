@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新的详细列表。
 
+## 3.12.0 备份（2026/12/18） {#3-12-0}
+
+在降临节日历的第 18 天，RaidProtect 会备份您服务器的结构，并只需几次点击即可恢复。
+
+- [备份](./features/backup.md)：`/backup` 会保存分类、频道、角色、频道权限、服务器设置、表情符号、贴纸和音效。也可从 `/settings` > 防护 > 备份中打开。
+- 没有 Premium 时 1 个备份，使用 Premium 时 5 个，会一直保留到您删除为止。每个备份都可以重命名、删除，并显示此后服务器发生了哪些变化。
+- [恢复](./features/backup.md#restore)必须先预览，有两种模式：重新创建缺少的内容，或替换服务器（需重新输入服务器名称）。“项目”菜单只会恢复所选的角色、频道和分类。
+- RaidProtect 中指向被重新创建的频道或角色的设置会随之更新（监禁角色、日志频道、验证码等）。
+- [谁可以恢复](./features/backup.md#access)：默认只有所有者。所有者可以向管理员开放，可选择是否需要验证身份；在使用 Authentication Manager 的服务器上会要求验证身份。
+- 最近 10 次恢复的[历史记录](./features/backup.md#history)，以及备份的创建、删除和恢复日志。
+- 一些修复，让速度更快并避免错误。
+
 ## 3.11.0 AutoMod Discord（2026/12/17） {#3-11-0}
 
 在降临节日历的第 17 天，Discord 的 AutoMod 过滤器可以直接在 RaidProtect 中配置。

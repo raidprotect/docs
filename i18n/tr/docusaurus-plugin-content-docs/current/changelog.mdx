@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
+## 3.12.0 Yedekler (18.12.2026) {#3-12-0}
+
+Advent Takvimi'nin 18. gününde RaidProtect sunucunuzun yapısını yedekler ve birkaç tıkla geri yükler.
+
+- [Yedekler](./features/backup.md): `/backup` kategorileri, kanalları, rolleri, kanal izinlerini, sunucu ayarlarını, emojileri, çıkartmaları ve sesleri dondurur. `/settings` > Koruma > Yedekler bölümünden de açılır.
+- Premium olmadan 1 yedek, Premium ile 5 yedek, silinene kadar saklanır. Her biri yeniden adlandırılır, silinir ve sunucuda o günden beri nelerin değiştiğini gösterir.
+- Zorunlu bir önizlemeyle [geri yükleme](./features/backup.md#restore), iki modda: eksik olanı yeniden oluşturmak ya da sunucuyu değiştirmek (sunucunun adı yeniden yazılır). “Öğeler” menüsü yalnızca seçilen rolleri, kanalları ve kategorileri geri yükler.
+- Yeniden oluşturulan bir kanalı ya da rolü hedefleyen RaidProtect ayarları onu takip eder (jail rolü, log kanalları, captcha…).
+- [Kimler geri yükleyebilir](./features/backup.md#access): varsayılan olarak yalnızca sahip. Sahip bunu yöneticilere, kimlik doğrulamalı ya da doğrulamasız açabilir ve Authentication Manager'ı kullanan sunucularda kimlik doğrulaması istenir.
+- Son 10 geri yüklemenin [geçmişi](./features/backup.md#history) ve oluşturulan, silinen ve geri yüklenen yedeklerin logları.
+- Hızı artıran ve hataları önleyen düzeltmeler.
+
 ## 3.11.0 AutoMod Discord (17.12.2026) {#3-11-0}
 
 Advent Takvimi'nin 17. gününde Discord'un AutoMod filtreleri RaidProtect'ten ayarlanıyor.

@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "Bộ chọn màu của Discord cho [tin nhắn chào mừng](/docs/features/onboarding#welcome-color), và menu \"...\" trong `/display` và chi tiết hình phạt.",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "Sao lưu máy chủ với /backup",
+      items: [
+        "[`/backup`](/docs/features/backup) lưu lại kênh, vai trò, quyền, cài đặt, emoji, sticker và âm thanh của máy chủ.",
+        "1 bản sao lưu khi không có Premium, 5 bản với Premium, được giữ cho đến khi bạn xóa.",
+        "[Khôi phục](/docs/features/backup#restore) tạo lại những gì còn thiếu hoặc thay thế máy chủ, sau một bản xem trước.",
+        "Chủ máy chủ chọn [ai có thể khôi phục](/docs/features/backup#access), kèm Authentication Manager.",
+      ],
+    },
   },
 };
 

@@ -8773,5 +8773,11 @@
   },
   "mockup.v2.native.title": {
     "message": "Filters van Discord"
+  },
+  "mockup.v2.backup.name": {
+    "message": "Back-ups"
+  },
+  "mockup.v2.backup.value": {
+    "message": "0 van 1 back-up"
   }
 }

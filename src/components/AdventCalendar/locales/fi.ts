@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "Discordin värinvalitsin [tervetuloviestiin](/docs/features/onboarding#welcome-color) ja ”...”-valikot `/display`-komennossa ja rangaistuksen tiedoissa.",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "Palvelimen varmuuskopiot komennolla /backup",
+      items: [
+        "[`/backup`](/docs/features/backup) tallentaa palvelimen kanavat, roolit, oikeudet, asetukset, emojit, tarrat ja äänet.",
+        "1 varmuuskopio ilman Premiumia, 5 Premiumilla, ja ne säilyvät, kunnes ne poistetaan.",
+        "[Palautus](/docs/features/backup#restore) luo puuttuvan uudelleen tai korvaa palvelimen esikatselun jälkeen.",
+        "Omistaja valitsee, [kuka voi palauttaa](/docs/features/backup#access), ja Authentication Manager tulee lisäksi.",
+      ],
+    },
   },
 };
 

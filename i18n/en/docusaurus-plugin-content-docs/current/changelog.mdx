@@ -7,6 +7,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Discover the detailed list of changes made to RaidProtect.
 
+## 3.12.0 Backups (12/18/2026) {#3-12-0}
+
+On day 18 of the Advent Calendar, RaidProtect saves the structure of your server and restores it in a few clicks.
+
+- [Backups](./features/backup.md): `/backup` saves the categories, channels, roles, channel permissions, server settings, emojis, stickers and sounds. It also opens from `/settings` > Protection > Backups.
+- 1 backup without Premium, 5 with Premium, kept until they are deleted. Each one can be renamed, deleted and shows what has changed on the server since.
+- [Restore](./features/backup.md#restore) with a mandatory preview, in two modes: recreate what is missing, or replace the server (the server name must be typed). The “Items” menu restores only the chosen roles, channels and categories.
+- RaidProtect settings that pointed to a recreated channel or role follow it (jail role, logs channels, captcha...).
+- [Who can restore](./features/backup.md#access): the owner only by default. They can open it to administrators, with or without authentication, and the Authentication Manager is required on servers that use it.
+- [History](./features/backup.md#history) of the last 10 restores, and logs of backups created, deleted and restored.
+- Fixes for more speed and fewer errors.
+
 ## 3.11.0 AutoMod Discord (12/17/2026) {#3-11-0}
 
 On day 17 of the Advent Calendar, Discord's AutoMod filters can be set from RaidProtect.

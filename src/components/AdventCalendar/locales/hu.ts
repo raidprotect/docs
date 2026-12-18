@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "A Discord színválasztója az [üdvözlő üzenethez](/docs/features/onboarding#welcome-color), és „...” menük a `/display` parancsban és egy büntetés részleteiben.",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "A szerver mentései a /backup paranccsal",
+      items: [
+        "A [`/backup`](/docs/features/backup) rögzíti a szerver csatornáit, szerepköreit, jogosultságait, beállításait, emojijait, matricáit és hangjait.",
+        "1 mentés Prémium nélkül, 5 a Prémiummal, a törlésükig megőrizve.",
+        "A [visszaállítás](/docs/features/backup#restore) egy előnézet után újra létrehozza, ami hiányzik, vagy lecseréli a szervert.",
+        "A tulajdonos választja ki, [ki állíthat vissza](/docs/features/backup#access), az Authentication Managerrel kiegészítve.",
+      ],
+    },
   },
 };
 

@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "[歡迎訊息](/docs/features/onboarding#welcome-color)使用 Discord 的顏色選擇器，`/display` 和處分詳情中新增「...」選單。",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "使用 /backup 備份伺服器",
+      items: [
+        "[`/backup`](/docs/features/backup)會儲存伺服器的頻道、身分組、權限、設定、表情符號、貼圖與音效。",
+        "沒有 Premium 時 1 個備份，使用 Premium 時 5 個，會一直保留到您刪除為止。",
+        "[還原](/docs/features/backup#restore)在預覽之後重新建立缺少的內容，或取代伺服器。",
+        "擁有者可以選擇[誰可以還原](/docs/features/backup#access)，並可額外要求 Authentication Manager 驗證。",
+      ],
+    },
   },
 };
 

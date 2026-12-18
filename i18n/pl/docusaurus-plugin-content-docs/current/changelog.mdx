@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Szczegółowa lista zmian wprowadzonych w RaidProtect.
 
+## 3.12.0 Kopie zapasowe (18.12.2026) {#3-12-0}
+
+W 18. dniu kalendarza adwentowego RaidProtect zapisuje strukturę Twojego serwera i przywraca ją kilkoma kliknięciami.
+
+- [Kopie zapasowe](./features/backup.md): `/backup` zapisuje kategorie, kanały, role, uprawnienia kanałów, ustawienia serwera, emoji, naklejki i dźwięki. Otwiera się też z `/settings` > Ochrona > Kopie zapasowe.
+- 1 kopia zapasowa bez Premium, 5 z Premium, przechowywane do usunięcia. Każdą można przemianować i usunąć, a także zobaczyć, co zmieniło się na serwerze od tego czasu.
+- [Przywracanie](./features/backup.md#restore) z obowiązkowym podglądem, w dwóch trybach: odtworzenie tego, czego brakuje, albo zastąpienie serwera (trzeba przepisać nazwę serwera). Menu „Elementy” przywraca tylko wybrane role, kanały i kategorie.
+- Ustawienia RaidProtect, które wskazywały na odtworzony kanał lub rolę, podążają za nimi (rola jail, kanały logów, captcha…).
+- [Kto może przywracać](./features/backup.md#access): domyślnie tylko właściciel. Może to udostępnić administratorom, z uwierzytelnianiem lub bez, a na serwerach, które go używają, wymagany jest Authentication Manager.
+- [Historia](./features/backup.md#history) 10 ostatnich przywróceń oraz logi utworzonych, usuniętych i przywróconych kopii zapasowych.
+- Poprawki dla większej szybkości i mniejszej liczby błędów.
+
 ## 3.11.0 AutoMod Discord (17.12.2026) {#3-11-0}
 
 W 17. dniu kalendarza adwentowego filtry AutoMod Discorda ustawia się z poziomu RaidProtect.

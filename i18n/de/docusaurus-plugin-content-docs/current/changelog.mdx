@@ -7,6 +7,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Entdecken Sie die detaillierte Liste der Änderungen an RaidProtect.
 
+## 3.12.0 Backups (18/12/2026) {#3-12-0}
+
+An Tag 18 des Adventskalenders sichert RaidProtect die Struktur Ihres Servers und stellt sie mit wenigen Klicks wieder her.
+
+- [Backups](./features/backup.md): `/backup` hält Kategorien, Kanäle, Rollen, Kanalberechtigungen, Servereinstellungen, Emojis, Sticker und Sounds fest. Es lässt sich auch über `/settings` > Schutz > Backups öffnen.
+- 1 Backup ohne Premium, 5 mit Premium, aufbewahrt bis zum Löschen. Jedes lässt sich umbenennen, löschen und zeigt, was sich seitdem auf dem Server geändert hat.
+- [Wiederherstellung](./features/backup.md#restore) mit obligatorischer Vorschau, in zwei Modi: Fehlendes neu erstellen oder den Server ersetzen (der Servername muss eingegeben werden). Das Menü „Elemente“ stellt nur die ausgewählten Rollen, Kanäle und Kategorien wieder her.
+- Die Einstellungen von RaidProtect, die auf einen neu erstellten Kanal oder eine Rolle verwiesen, folgen ihm (Jail-Rolle, Log-Kanäle, Captcha...).
+- [Wer wiederherstellen darf](./features/backup.md#access): standardmäßig nur der Besitzer. Er kann es für Administratoren öffnen, mit oder ohne Authentifizierung, und auf Servern, die ihn nutzen, wird der Authentication Manager verlangt.
+- [Verlauf](./features/backup.md#history) der letzten 10 Wiederherstellungen sowie Logs der erstellten, gelöschten und wiederhergestellten Backups.
+- Korrekturen für mehr Geschwindigkeit und weniger Fehler.
+
 ## 3.11.0 AutoMod Discord (17/12/2026) {#3-11-0}
 
 An Tag 17 des Adventskalenders lassen sich die AutoMod-Filter von Discord über RaidProtect einstellen.

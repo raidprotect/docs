@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "Палитра цветов Discord для [приветственного сообщения](/docs/features/onboarding#welcome-color) и меню «...» в `/display` и в карточке наказания.",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "Резервные копии сервера с /backup",
+      items: [
+        "[`/backup`](/docs/features/backup) сохраняет каналы, роли, права, настройки, эмодзи, стикеры и звуки сервера.",
+        "1 резервная копия без Premium, 5 с Premium, хранятся до удаления.",
+        "[Восстановление](/docs/features/backup#restore) воссоздаёт недостающее или заменяет сервер после предпросмотра.",
+        "Владелец выбирает, [кто может восстанавливать](/docs/features/backup#access), с дополнительной проверкой через Authentification Manager.",
+      ],
+    },
   },
 };
 

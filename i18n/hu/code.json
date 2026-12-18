@@ -8773,5 +8773,11 @@
   },
   "mockup.v2.native.title": {
     "message": "A Discord szűrői"
+  },
+  "mockup.v2.backup.name": {
+    "message": "Mentések"
+  },
+  "mockup.v2.backup.value": {
+    "message": "0 mentés az 1-ből"
   }
 }

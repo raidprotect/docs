@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Čia rasite išsamų RaidProtect pakeitimų sąrašą.
 
+## 3.12.0 Atsarginės kopijos (2026-12-18) {#3-12-0}
+
+Advento kalendoriaus 18 dieną RaidProtect išsaugo jūsų serverio struktūrą ir atkuria ją keliais paspaudimais.
+
+- [Atsarginės kopijos](./features/backup.md): `/backup` išsaugo kategorijas, kanalus, roles, kanalų leidimus, serverio nustatymus, emoji, lipdukus ir garsus. Jos atidaromos ir iš `/settings` > Apsauga > Atsarginės kopijos.
+- 1 atsarginė kopija be Premium, 5 su Premium, laikomos, kol jos neištrinamos. Kiekvieną galima pervadinti, ištrinti, o ji parodo, kas serveryje pasikeitė nuo tada.
+- [Atkūrimas](./features/backup.md#restore) su privaloma peržiūra, dviem režimais: iš naujo sukurti trūkstamus elementus arba pakeisti serverį (serverio pavadinimą reikia perrašyti). Meniu „Elementai“ atkuria tik pasirinktas roles, kanalus ir kategorijas.
+- RaidProtect nustatymai, rodę į iš naujo sukurtą kanalą ar rolę, pasikeičia kartu (jail rolė, žurnalų kanalai, captcha…).
+- [Kas gali atkurti](./features/backup.md#access): pagal numatytuosius nustatymus tik savininkas. Jis gali atverti tai administratoriams, su autentifikacija arba be jos, o serveriuose, kuriuose naudojamas Authentication Manager, jis reikalaujamas.
+- [Istorija](./features/backup.md#history) su 10 paskutinių atkūrimų ir žurnalai apie sukurtas, ištrintas ir atkurtas atsargines kopijas.
+- Pataisymai, kad viskas veiktų greičiau ir būtų išvengta klaidų.
+
 ## 3.11.0 AutoMod Discord (2026-12-17) {#3-11-0}
 
 Advento kalendoriaus 17 dieną Discord AutoMod filtrai nustatomi iš RaidProtect.

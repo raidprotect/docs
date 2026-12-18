@@ -8773,5 +8773,11 @@
   },
   "mockup.v2.native.title": {
     "message": "Φίλτρα του Discord"
+  },
+  "mockup.v2.backup.name": {
+    "message": "Αντίγραφα ασφαλείας"
+  },
+  "mockup.v2.backup.value": {
+    "message": "0 αντίγραφα ασφαλείας από 1"
   }
 }
