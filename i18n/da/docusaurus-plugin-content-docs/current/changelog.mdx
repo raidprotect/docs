@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Her finder du den detaljerede liste over de ændringer, der er lavet i RaidProtect.
 
+## 3.11.0 AutoMod Discord (17. december 2026) {#3-11-0}
+
+På dag 17 i adventskalenderen kan Discords AutoMod-filtre indstilles fra RaidProtect.
+
+- [Discords filtre](./features/automod.md#discord): Discords AutoMod-filtre (omtale-spam, spam og markerede ord) indstilles i `/settings` > Beskyttelse > Automod > Discords filtre.
+- Omtale-spam: en besked over et vist antal omtaler (fra 1 til 50) blokeres, med Discords opdagelse af omtale-raids.
+- Markerede ord: vælg Discords lister og de ord, der skal tillades.
+- For hvert filter: undtagne roller og kanaler, besked til afsenderen, alarmkanal og RaidProtect-sanktion (advarsel, timeout, mute, jail, udsmidning, softban eller bandlysning).
+- Et filter, der allerede er indstillet i Discord, overtages med sine indstillinger og erstattes aldrig. Ændringerne sendes til Discord, når du gemmer.
+- Nye komponenter fra Discord: farvevælgeren til [velkomstbeskedens farver](./features/onboarding.md#welcome-color) og menuer »...« i [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [advarsler om alternative konti](./features/alt-accounts.md#alerts) og [oplysninger om en sanktion](./features/sanctions.mdx#info).
+- Rettelser for at gøre tingene hurtigere og undgå fejl.
+
 ## 3.10.0 Rosetta Update (16. december 2026) {#3-10-0}
 
 På dag 16 i adventskalenderen kommer RaidProtect på alle Discords sprog, sammen med en anti-spam for tråde. Detaljerne står i [vores artikel](/blog/3.10.0-rosetta-update).

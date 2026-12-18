@@ -71,7 +71,7 @@ Metni hiç ayarlamadığınız sürece mesaj, sunucunun dilinde varsayılan metn
 | Ayar | Seçenekler |
 |---|---|
 | “**Mesaj biçimi**” | “**Embed**” *(varsayılan)*: klasik biçim, metin ve kart bir embed içinde. “**Bileşenler V2**”: Discord'un yeni düzeniyle metin, kart ve düğmeler tek bir blokta. |
-| “**Kart arka planı**” | “**RaidProtect**” *(varsayılan)*: RaidProtect gradyanı. “**Düz açık**” veya “**Düz koyu**”: gradyansız, düz bir arka plan. “**Özel renk**” (**Premium**): “**Arka plan rengi (premium)**” alanına onaltılık olarak girdiğiniz, istediğiniz renk (örneğin `#5865F2`). |
+| “**Kart arka planı**” | “**RaidProtect**” *(varsayılan)*: RaidProtect gradyanı. “**Düz açık**” veya “**Düz koyu**”: gradyansız, düz bir arka plan. “**Özel renk**” (**Premium**): “**Arka plan rengi (premium)**” renk seçicisiyle belirlediğiniz, istediğiniz renk. |
 
 Premium olmadan özel bir renk kaydedilmez, ancak diğer seçimleriniz kaydedilir.
 
@@ -102,7 +102,7 @@ Sunucunuzda eylemleri olan bir sunucu rehberi (Server Guide) varsa “**Düğmel
 
 ### Renk <span className="badge-premium">Premium</span> {#welcome-color}
 
-[Premium](/tr/premium) ile mesajın solundaki çubuğun rengini seçmek için “**Mesaj içeriği**” içinde “**Renk**”e tıklayın: listeden bir RaidProtect rengi ya da bir onaltılık kod (örneğin `#D35F5F`). Seçim yapılmazsa mesaj, [özelleştirdiyseniz](/tr/premium) botun takma ad rengini, aksi halde varsayılan rengi kullanır. Karşılama kartı aynı renkle tonlanır.
+[Premium](/tr/premium) ile mesajın solundaki çubuğun rengini seçmek için “**Mesaj içeriği**” içinde “**Renk**”e tıklayın: listeden bir RaidProtect rengi ya da “**Özel renk**” renk seçicisiyle istediğiniz herhangi bir renk. Değiştirirseniz listedeki rengin yerine geçer. Seçim yapılmazsa mesaj, [özelleştirdiyseniz](/tr/premium) botun takma ad rengini, aksi halde varsayılan rengi kullanır. Karşılama kartı aynı renkle tonlanır.
 
 ### Yoğun katılım ve baskınlar {#welcome-raid}
 

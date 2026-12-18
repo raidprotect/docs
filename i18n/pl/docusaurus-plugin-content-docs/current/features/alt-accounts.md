@@ -38,7 +38,7 @@ Zastąp `[user]` i `[other]` wzmianką lub [identyfikatorem](../guides/id.mdx) 
 W panelu grupy:
 
 - „**Powiąż członka**” dodaje konto do grupy: członka serwera albo identyfikator Discord konta, którego nie ma na serwerze.
-- Selektor „**Edytuj konto z grupy**” otwiera okno, w którym możesz ustawić je jako „**Konto główne grupy**” albo „**Usuń to konto z grupy**”. Usunięte konto nie jest już traktowane jako ta sama osoba, ale jeśli zostało zbanowane razem z grupą, ban zostaje.
+- Każde konto ma własne menu „...”: „**Konto główne**” robi z niego konto, które zostaje, gdy aktywne jest [Jedno konto na osobę](#single-account), „**Otwórz jego /alt**” pokazuje jego panel, a „**Usuń z grupy**” zrywa powiązanie. Usunięte konto nie jest już traktowane jako ta sama osoba, ale jeśli zostało zbanowane razem z grupą, ban zostaje.
 
 Konta powiązane członka znajdziesz też w [widoku moderacji `/modview`](./moderation.mdx#modview), pod przyciskiem „**Zarządzaj**”.
 
@@ -131,7 +131,7 @@ Próg alertu pozostaje ściśle niższy niż próg automatycznego powiązania.
 
 **Kanał i rola:** wybierz „**Kanał alertów**” (opcjonalnie: w przeciwnym razie kanał [zgłoszeń](./reports.md), potem logi captcha, bez wzmianki) i „**Wzmianka**”: rolę, @everyone lub @here. Pola „**Utwórz kanał**” i „**Utwórz rolę**” pozwalają RaidProtect utworzyć kanał #alerty-podwojnych-kont, zamknięty dla @everyone, oraz rolę „Alerty podwójnych kont”; zaznaczone pole ma pierwszeństwo przed wybranym kanałem lub rolą. Rola dostaje powiadomienie przy pierwszym podejrzanym, potem co 5 alertów lub co godzinę.
 
-W alercie każde prawdopodobne konto ma swój wiersz: „**Powiąż**” + „**Zostaw niepowiązane**” przy wątpliwości, „**Rozłącz**” + „**Zostaw powiązane**” przy powiązaniu nałożonym z urzędu. Jedno kliknięcie zastępuje parę wynikiem i nazwą osoby, która zdecydowała; alert jest rozstrzygnięty, gdy rozstrzygnięte są wszystkie jego wiersze.
+W alercie każde prawdopodobne konto ma swój wiersz i menu „...”: „**Powiąż**” lub „**Zostaw niepowiązane**” przy wątpliwości, „**Rozłącz**” lub „**Zostaw powiązane**” przy powiązaniu nałożonym z urzędu. Jeden wybór zastępuje menu wynikiem i nazwą osoby, która zdecydowała; alert jest rozstrzygnięty, gdy rozstrzygnięte są wszystkie jego wiersze.
 
 ## Często zadawane pytania {#faq}
 

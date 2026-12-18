@@ -38,7 +38,7 @@ Erstatt `[user]` og `[other]` med omtalen eller [ID-en](../guides/id.mdx) til ko
 Fra panelet til en gruppe:
 
 - «**Koble et medlem**» legger en konto til gruppen: et medlem av serveren, eller Discord-ID-en til en konto som ikke er på serveren.
-- Velgeren «**Rediger en konto i gruppen**» åpner et vindu der du kan gjøre kontoen til «**Gruppens hovedkonto**» eller «**Fjern denne kontoen fra gruppen**». En konto som er fjernet, behandles ikke lenger som samme person, men hvis den ble utestengt sammen med gruppen, forblir den utestengt.
+- Hver konto har sin egen «...»-meny: «**Hovedkonto**» gjør den til kontoen som blir når [Én konto per person](#single-account) er aktivert, «**Åpne dens /alt**» viser panelet dens og «**Fjern fra gruppen**» bryter koblingen. En konto som er fjernet, behandles ikke lenger som samme person, men hvis den ble utestengt sammen med gruppen, forblir den utestengt.
 
 Du finner også koblede kontoer for et medlem i [modereringsvisningen `/modview`](./moderation.mdx#modview), med knappen «**Administrer**».
 
@@ -131,7 +131,7 @@ Varselterskelen forblir strengt lavere enn terskelen for automatisk lenking.
 
 **Kanal og rolle:** velg «**Varselkanal**» (valgfritt: ellers rapportkanalen til [rapportene](./reports.md), deretter captcha-loggene, uten omtale) og «**Omtale**»: en rolle, @everyone eller @here. Avkryssingsboksene «**Opprett kanalen**» og «**Opprett rollen**» lar RaidProtect opprette en kanal #varsler-dobbeltkontoer, stengt for @everyone, og en rolle «Varsler dobbeltkontoer»: en avkrysset boks går foran den valgte kanalen eller rollen. Rollen varsles ved første mistenkte, deretter hvert 5. varsel eller hver time.
 
-I et varsel har hver sannsynlige konto sin egen linje: «**Koble**» + «**Behold ukoblet**» for et tvilstilfelle, «**Fjern kobling**» + «**Behold koblet**» for en kobling som er satt automatisk. Ett klikk erstatter paret med utfallet og navnet til den som avgjorde det. Varselet er behandlet når alle linjene er det.
+I et varsel har hver sannsynlige konto sin egen linje og «...»-meny: «**Koble**» eller «**Behold ukoblet**» for et tvilstilfelle, «**Fjern kobling**» eller «**Behold koblet**» for en kobling som er satt automatisk. Ett valg erstatter menyen med utfallet og navnet til den som avgjorde det. Varselet er behandlet når alle linjene er det.
 
 ## Ofte stilte spørsmål {#faq}
 

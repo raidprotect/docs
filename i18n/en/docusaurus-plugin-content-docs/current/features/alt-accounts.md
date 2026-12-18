@@ -38,7 +38,7 @@ Replace `[user]` and `[other]` with the mention or [ID](../guides/id.mdx) of the
 From a group's panel:
 
 - "**Link a member**" adds an account to the group: a server member, or the Discord ID of an account that is not on the server.
-- The "**Edit an account in the group**" selector opens a window to make it the "**Main account of the group**" or to "**Remove this account from the group**". A removed account is no longer treated as the same person, but if it was banned along with the group, it stays banned.
+- Each account has its “...” menu: "**Main account**" makes it the account that stays when [One account per person](#single-account) is on, "**Open its /alt**" shows its panel and "**Remove from group**" breaks the link. A removed account is no longer treated as the same person, but if it was banned along with the group, it stays banned.
 
 You can also find a member's linked accounts in the [`/modview` moderation view](./moderation.mdx#modview), with the "**Manage**" button.
 
@@ -131,7 +131,7 @@ The alert threshold always stays strictly below the automatic link threshold.
 
 **Channel and role:** choose the "**Alert channel**" (optional: otherwise the [reports](./reports.md) channel, then the captcha logs, with no mention) and the "**Mention**": a role, @everyone or @here. The "**Create the channel**" and "**Create the role**" checkboxes let RaidProtect create an #duplicate-account-alerts channel, closed to @everyone, and a "Duplicate account alerts" role; a checked box takes precedence over the selected channel or role. The role is notified at the first suspect, then every 5 alerts or every hour.
 
-In an alert, each probable account has its own row: "**Link**" + "**Kept unlinked**" for a doubt, "**Unlink**" + "**Kept linked**" for a link set automatically. A click replaces the pair with the outcome and the name of who decided; the alert is handled when all its rows are.
+In an alert, each probable account has its own row and its “...” menu: "**Link**" or "**Kept unlinked**" for a doubt, "**Unlink**" or "**Kept linked**" for a link set automatically. A choice replaces the menu with the outcome and the name of who decided; the alert is handled when all its rows are.
 
 ## Frequently asked questions {#faq}
 

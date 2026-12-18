@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Tässä on yksityiskohtainen luettelo RaidProtectiin tehdyistä muutoksista.
 
+## 3.11.0 AutoMod Discord (17.12.2026) {#3-11-0}
+
+Adventtikalenterin päivänä 17 Discordin AutoMod-suodattimet säädetään RaidProtectista.
+
+- [Discordin suodattimet](./features/automod.md#discord): Discordin AutoMod-suodattimet (mainintaspämmi, spämmi ja liputetut sanat) säädetään kohdassa `/settings` > Suojaus > Automod > Discordin suodattimet.
+- Mainintaspämmi: viesti, jossa on enemmän mainintoja kuin sallittu määrä (1–50), estetään, ja Discordin mainintaraidien tunnistus on mukana.
+- Liputetut sanat: valitse Discordin listat ja sallittavat sanat.
+- Jokaiselle suodattimelle: vapautetut roolit ja kanavat, kirjoittajalle näytettävä viesti, hälytyskanava ja RaidProtectin rangaistus (varoitus, aikakatkaisu, mute, jail, poisto palvelimelta, softban tai porttikielto).
+- Jo Discordissa säädetty suodatin otetaan käyttöön asetuksineen, eikä sitä koskaan korvata. Muutokset lähetetään Discordiin tallennettaessa.
+- Uudet Discord-komponentit: värinvalitsin [tervetuloviestin väreille](./features/onboarding.md#welcome-color) sekä ”...”-valikot komennossa [`/display`](./features/display.mdx#edit), komennossa [`/alt`](./features/alt-accounts.md), [kaksoistilihälytyksissä](./features/alt-accounts.md#alerts) ja [rangaistuksen tiedoissa](./features/sanctions.mdx#info).
+- Korjauksia nopeuden parantamiseksi ja virheiden välttämiseksi.
+
 ## 3.10.0 Rosetta Update (16.12.2026) {#3-10-0}
 
 Adventtikalenterin päivänä 16 RaidProtect saapuu kaikille Discordin kielille, ja mukana tulee ketjujen anti-spam. Yksityiskohdat ovat [artikkelissamme](/blog/3.10.0-rosetta-update).

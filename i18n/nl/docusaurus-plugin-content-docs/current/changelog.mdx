@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Bekijk de gedetailleerde lijst met wijzigingen die in RaidProtect zijn doorgevoerd.
 
+## 3.11.0 AutoMod Discord (17-12-2026) {#3-11-0}
+
+Op dag 17 van de Adventskalender stel je de AutoMod-filters van Discord in vanuit RaidProtect.
+
+- [Filters van Discord](./features/automod.md#discord): de AutoMod-filters van Discord (vermeldingsspam, spam en gemarkeerde woorden) stel je in via `/settings` > Bescherming > Automod > Filters van Discord.
+- Vermeldingsspam: een bericht met meer vermeldingen dan het ingestelde aantal (van 1 tot 50) wordt geblokkeerd, samen met de detectie van vermeldingsraids van Discord.
+- Gemarkeerde woorden: kies de lijsten van Discord en de woorden die je wilt toestaan.
+- Per filter: vrijgestelde rollen en kanalen, het bericht dat aan de auteur wordt getoond, waarschuwingskanaal en RaidProtect-sanctie (waarschuwing, time-out, mute, jail, kick, softban of ban).
+- Een filter dat al in Discord is ingesteld, wordt met zijn instellingen overgenomen en nooit vervangen. Wijzigingen gaan naar Discord bij het opslaan.
+- Nieuwe componenten van Discord: de kleurkiezer voor de [kleuren van het welkomstbericht](./features/onboarding.md#welcome-color), en “...”-menu's in [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), de [alerts voor dubbele accounts](./features/alt-accounts.md#alerts) en de [details van een sanctie](./features/sanctions.mdx#info).
+- Verbeteringen voor meer snelheid en om fouten te voorkomen.
+
 ## 3.10.0 Rosetta Update (16-12-2026) {#3-10-0}
 
 Op dag 16 van de Adventskalender komt RaidProtect in alle talen van Discord, met een antispam voor threads. De details staan in [ons artikel](/blog/3.10.0-rosetta-update).

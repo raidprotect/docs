@@ -71,7 +71,7 @@ Gumb „**Izgled**“, u „**Sadržaj poruke**“, otvara prozor s dvije post
 | Postavka | Izbori |
 |---|---|
 | „**Oblik poruke**“ | „**Embed**“ *(zadano)*: klasičan oblik, tekst i kartica u embedu. „**Komponente V2**“: tekst, kartica i gumbi u jednom bloku, s Discordovim novim rasporedom. |
-| „**Pozadina kartice**“ | „**RaidProtect**“ *(zadano)*: RaidProtectov prijelaz boja. „**Jednobojna svijetla**“ ili „**Jednobojna tamna**“: jednobojna pozadina, bez prijelaza. „**Prilagođena boja**“ (**Premium**): boja po vašem izboru, upisana heksadecimalno u „**Boja pozadine (premium)**“ (na primjer `#5865F2`). |
+| „**Pozadina kartice**“ | „**RaidProtect**“ *(zadano)*: RaidProtectov prijelaz boja. „**Jednobojna svijetla**“ ili „**Jednobojna tamna**“: jednobojna pozadina, bez prijelaza. „**Prilagođena boja**“ (**Premium**): boja po vašem izboru, s biračem boja „**Boja pozadine (premium)**“. |
 
 Bez Premiuma prilagođena boja se ne sprema, ali ostali vaši izbori se spremaju.
 
@@ -102,7 +102,7 @@ Ako vaš poslužitelj ima vodič poslužitelja (Server Guide) s radnjama, „**
 
 ### Boja <span className="badge-premium">Premium</span> {#welcome-color}
 
-Uz [Premium](/hr/premium) kliknite „**Boja**“ u „**Sadržaj poruke**“ da odaberete boju trake lijevo od poruke: RaidProtectovu boju s popisa ili heksadecimalni kôd (na primjer `#D35F5F`). Bez odabira poruka preuzima boju nadimka bota ako ste ga [prilagodili](/hr/premium), a inače zadanu boju. Kartica dobrodošlice dobiva istu nijansu.
+Uz [Premium](/hr/premium) kliknite „**Boja**“ u „**Sadržaj poruke**“ da odaberete boju trake lijevo od poruke: RaidProtectovu boju s popisa ili bilo koju boju biračem boja „**Prilagođena boja**“. Ako je promijenite, zamjenjuje boju s popisa. Bez odabira poruka preuzima boju nadimka bota ako ste ga [prilagodili](/hr/premium), a inače zadanu boju. Kartica dobrodošlice dobiva istu nijansu.
 
 ### Navala i raidovi {#welcome-raid}
 

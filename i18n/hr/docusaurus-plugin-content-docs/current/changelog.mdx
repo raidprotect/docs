@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Pogledajte detaljan popis promjena koje su unesene u RaidProtect.
 
+## 3.11.0 AutoMod Discord (17. 12. 2026.) {#3-11-0}
+
+Na 17. dan adventskog kalendara Discordovi AutoMod filtri podešavaju se iz RaidProtecta.
+
+- [Discordovi filtri](./features/automod.md#discord): Discordovi AutoMod filtri (spam spominjanja, spam i označene riječi) podešavaju se u `/settings` > Zaštita > Automod > Discordovi filtri.
+- Spam spominjanja: poruka s više od određenog broja spominjanja (od 1 do 50) blokira se, uz Discordovo otkrivanje navala spominjanja.
+- Označene riječi: odaberite Discordove popise i riječi koje treba dopustiti.
+- Za svaki filtar: izuzete uloge i kanali, poruka autoru, kanal alerta i RaidProtectova sankcija (upozorenje, timeout, mute, jail, izbacivanje, softban ili ban).
+- Filtar koji je već podešen u Discordu preuzima se s njegovim postavkama i nikad se ne zamjenjuje. Promjene se šalju Discordu pri spremanju.
+- Nove Discordove komponente: birač boja za [boje poruke dobrodošlice](./features/onboarding.md#welcome-color) te izbornici „...“ u [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [upozorenjima o duplim računima](./features/alt-accounts.md#alerts) i [pojedinostima sankcije](./features/sanctions.mdx#info).
+- Ispravci za veću brzinu i izbjegavanje pogrešaka.
+
 ## 3.10.0 Rosetta Update (16. 12. 2026.) {#3-10-0}
 
 Na 16. dan adventskog kalendara RaidProtect stiže na sve Discordove jezike, uz anti-spam za niti. Pojedinosti su u [našem članku](/blog/3.10.0-rosetta-update).

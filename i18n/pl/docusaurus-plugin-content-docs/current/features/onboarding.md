@@ -71,7 +71,7 @@ Przycisk „**Wygląd**” w „**Treść wiadomości**” otwiera okno z dwom
 | Ustawienie | Wybór |
 |---|---|
 | „**Format wiadomości**” | „**Embed**” *(domyślnie)*: format klasyczny, tekst i karta w embedzie. „**Komponenty V2**”: tekst, karta i przyciski w jednym bloku, z nowym układem Discorda. |
-| „**Tło karty**” | „**RaidProtect**” *(domyślnie)*: gradient RaidProtect. „**Jednolite jasne**” lub „**Jednolite ciemne**”: jednolite tło, bez gradientu. „**Kolor niestandardowy**” (**Premium**): dowolny kolor, wpisany szesnastkowo w „**Kolor tła (premium)**” (na przykład `#5865F2`). |
+| „**Tło karty**” | „**RaidProtect**” *(domyślnie)*: gradient RaidProtect. „**Jednolite jasne**” lub „**Jednolite ciemne**”: jednolite tło, bez gradientu. „**Kolor niestandardowy**” (**Premium**): dowolny kolor, z selektorem kolorów „**Kolor tła (premium)**”. |
 
 Bez Premium kolor niestandardowy nie jest zapisywany, ale pozostałe Twoje wybory tak.
 
@@ -102,7 +102,7 @@ Jeśli Twój serwer ma przewodnik po serwerze (Server Guide) z akcjami, „**Za
 
 ### Kolor <span className="badge-premium">Premium</span> {#welcome-color}
 
-Z [Premium](/pl/premium) kliknij „**Kolor**” w „**Treść wiadomości**”, aby wybrać kolor paska po lewej stronie wiadomości: kolor RaidProtect z listy albo kod szesnastkowy (na przykład `#D35F5F`). Bez wyboru wiadomość przyjmuje kolor pseudonimu bota, jeśli [został dostosowany](/pl/premium), a w przeciwnym razie kolor domyślny. Karta powitalna jest zabarwiona tym samym kolorem.
+Z [Premium](/pl/premium) kliknij „**Kolor**” w „**Treść wiadomości**”, aby wybrać kolor paska po lewej stronie wiadomości: kolor RaidProtect z listy albo dowolny kolor z selektorem kolorów „**Kolor niestandardowy**”. Jeśli go zmienisz, zastąpi kolor wybrany z listy. Bez wyboru wiadomość przyjmuje kolor pseudonimu bota, jeśli [został dostosowany](/pl/premium), a w przeciwnym razie kolor domyślny. Karta powitalna jest zabarwiona tym samym kolorem.
 
 ### Napływ i rajdy {#welcome-raid}
 

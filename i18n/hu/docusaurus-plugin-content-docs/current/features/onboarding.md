@@ -71,7 +71,7 @@ Az „**Az üzenet tartalma**” alatti „**Megjelenés**” gomb egy két beá
 | Beállítás | Lehetőségek |
 |---|---|
 | „**Az üzenet formája**” | „**Embed**” *(alapértelmezett)*: a klasszikus forma, a szöveg és a kártya egy embedben. „**V2 komponensek**”: a szöveg, a kártya és a gombok egyetlen blokkban, a Discord új elrendezésével. |
-| „**A kártya háttere**” | „**RaidProtect**” *(alapértelmezett)*: a RaidProtect színátmenete. „**Egyszínű világos**” vagy „**Egyszínű sötét**”: egyszínű háttér, színátmenet nélkül. „**Egyéni szín**” (**Prémium**): az általad választott szín, hexadecimálisan megadva a „**A háttér színe (prémium)**” mezőben (például `#5865F2`). |
+| „**A kártya háttere**” | „**RaidProtect**” *(alapértelmezett)*: a RaidProtect színátmenete. „**Egyszínű világos**” vagy „**Egyszínű sötét**”: egyszínű háttér, színátmenet nélkül. „**Egyéni szín**” (**Prémium**): az általad választott szín, az „**A háttér színe (prémium)**” színválasztójával. |
 
 Prémium nélkül az egyéni szín nem kerül mentésre, de a többi választásod igen.
 
@@ -102,7 +102,7 @@ Ha a szerveredhez tartozik szerverútmutató (Server Guide) műveletekkel, a „
 
 ### Szín <span className="badge-premium">Prémium</span> {#welcome-color}
 
-A [Prémiummal](/hu/premium) kattints a „**Szín**” gombra az „**Az üzenet tartalma**” alatt, hogy kiválaszd az üzenet bal oldali sávjának színét: egy RaidProtect-színt a listából, vagy egy hexadecimális kódot (például `#D35F5F`). Ha nem választasz, az üzenet átveszi a bot becenevének színét, ha [személyre szabtad](/hu/premium), különben az alapértelmezett színt. Az üdvözlőkártya ugyanezzel a színnel van árnyalva.
+A [Prémiummal](/hu/premium) kattints a „**Szín**” gombra az „**Az üzenet tartalma**” alatt, hogy kiválaszd az üzenet bal oldali sávjának színét: egy RaidProtect-színt a listából, vagy bármilyen színt az „**Egyéni szín**” színválasztóval. Ha módosítod, felülírja a listából választott színt. Ha nem választasz, az üzenet átveszi a bot becenevének színét, ha [személyre szabtad](/hu/premium), különben az alapértelmezett színt. Az üdvözlőkártya ugyanezzel a színnel van árnyalva.
 
 ### Hullámok és raidek {#welcome-raid}
 

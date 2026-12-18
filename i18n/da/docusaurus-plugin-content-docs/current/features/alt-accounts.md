@@ -38,7 +38,7 @@ Erstat `[user]` og `[other]` med omtalen eller [id'et](../guides/id.mdx) for de 
 Fra en gruppes panel:
 
 - »**Knyt et medlem**« tilføjer en konto til gruppen: et medlem af serveren eller Discord-id'et for en konto, der ikke er på serveren.
-- Vælgeren »**Rediger en konto i gruppen**« åbner et vindue, hvor du kan gøre den til »**Gruppens hovedkonto**« eller »**Fjern denne konto fra gruppen**«. En fjernet konto behandles ikke længere som den samme person, men hvis den er blevet bandlyst sammen med gruppen, forbliver den bandlyst.
+- Hver konto har sin egen menu »...«: »**Hovedkonto**« gør den til den konto, der bliver, når [Én konto pr. person](#single-account) er aktiv, »**Åbn dens /alt**« viser dens panel, og »**Fjern fra gruppen**« bryder linket. En fjernet konto behandles ikke længere som den samme person, men hvis den er blevet bandlyst sammen med gruppen, forbliver den bandlyst.
 
 Du finder også et medlems tilknyttede konti i [modereringsvisningen `/modview`](./moderation.mdx#modview) med knappen »**Administrer**«.
 
@@ -131,7 +131,7 @@ Advarselsgrænsen forbliver strengt under grænsen for automatisk forbindelse.
 
 **Kanal og rolle:** vælg »**Advarselskanal**« (valgfrit: ellers kanalen til [anmeldelser](./reports.md), derefter captchaens logs, uden omtale) og »**Omtale**«: en rolle, @everyone eller @here. Felterne »**Opret kanalen**« og »**Opret rollen**« lader RaidProtect oprette en kanal #advarsler-alternative-konti, lukket for @everyone, og en rolle »Advarsler alternative konti«. Et afkrydset felt går forud for den valgte kanal eller rolle. Rollen får besked ved den første mistænkte og derefter for hver 5. advarsel eller hver time.
 
-I en advarsel har hver sandsynlig konto sin linje: »**Link**« + »**Behold uden link**« for en tvivl, »**Fjern link**« + »**Behold linket**« for en forbindelse, der er sat automatisk. Et klik erstatter parret med udfaldet og navnet på den, der traf afgørelsen. Advarslen er behandlet, når alle dens linjer er det.
+I en advarsel har hver sandsynlig konto sin linje og sin menu »...«: »**Link**« eller »**Behold uden link**« for en tvivl, »**Fjern link**« eller »**Behold linket**« for en forbindelse, der er sat automatisk. Et valg erstatter menuen med udfaldet og navnet på den, der traf afgørelsen. Advarslen er behandlet, når alle dens linjer er det.
 
 ## Ofte stillede spørgsmål {#faq}
 

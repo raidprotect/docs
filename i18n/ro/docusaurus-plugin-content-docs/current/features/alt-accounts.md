@@ -38,7 +38,7 @@ Dacă unul dintre conturile grupului are deja ban ([Premium](/ro/premium)), cont
 Din panoul unui grup:
 
 - „**Leagă un membru**” adaugă un cont în grup: un membru al serverului sau identificatorul Discord al unui cont absent de pe server.
-- Selectorul „**Modifică un cont din grup**” deschide o fereastră pentru a-l face „**Contul principal al grupului**” sau pentru a „**Scoate acest cont din grup**”. Un cont scos nu mai este tratat ca aceeași persoană, dar dacă a primit ban împreună cu grupul, banul rămâne.
+- Fiecare cont are meniul lui „...”: „**Cont principal**” îl face contul care rămâne când [Un singur cont pe persoană](#single-account) este activ, „**Deschide /alt-ul lui**” îi afișează panoul, iar „**Scoate din grup**” rupe legătura. Un cont scos nu mai este tratat ca aceeași persoană, dar dacă a primit ban împreună cu grupul, banul rămâne.
 
 Conturile legate ale unui membru le găsești și în [vizualizarea de moderare `/modview`](./moderation.mdx#modview), cu butonul „**Gestionează**”.
 
@@ -131,7 +131,7 @@ Pragul de alertă rămâne strict mai mic decât pragul de legare automată.
 
 **Canal și rol:** alege „**Canal de alertă**” (opțional: în lipsă, canalul [rapoartelor](./reports.md), apoi logurile captcha, fără mențiune) și „**Mențiune**”: un rol, @everyone sau @here. Casetele „**Creează canalul**” și „**Creează rolul**” lasă RaidProtect să creeze un canal #alerte-conturi-duble, închis pentru @everyone, și un rol „Alerte conturi duble”; o casetă bifată are prioritate față de canalul sau rolul selectat. Rolul este avertizat la primul suspect, apoi la fiecare 5 alerte sau în fiecare oră.
 
-Într-o alertă, fiecare cont probabil are rândul lui: „**Leagă**” + „**Păstrează nelegat**” pentru o îndoială, „**Desparte**” + „**Păstrează legat**” pentru o legătură pusă din oficiu. Un clic înlocuiește perechea cu rezultatul și cu numele celui care a decis; alerta este tratată când toate rândurile ei sunt tratate.
+Într-o alertă, fiecare cont probabil are rândul și meniul lui „...”: „**Leagă**” sau „**Păstrează nelegat**” pentru o îndoială, „**Desparte**” sau „**Păstrează legat**” pentru o legătură pusă din oficiu. O alegere înlocuiește meniul cu rezultatul și cu numele celui care a decis; alerta este tratată când toate rândurile ei sunt tratate.
 
 ## Întrebări frecvente {#faq}
 

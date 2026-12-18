@@ -38,7 +38,7 @@ Ersetzen Sie `[@mitglied]` und `[@anderes]` durch die Erwähnung oder die [Kennu
 Im Panel einer Gruppe:
 
 - „**Mitglied verknüpfen**“ fügt der Gruppe ein Konto hinzu: ein Mitglied des Servers oder die Discord-Kennung eines Kontos, das nicht auf dem Server ist.
-- Die Auswahl „**Ein Konto der Gruppe bearbeiten**“ öffnet ein Fenster, um es zum „**Hauptkonto der Gruppe**“ zu machen oder es mit „**Dieses Konto aus der Gruppe entfernen**“ zu entfernen. Ein entferntes Konto wird nicht mehr als dieselbe Person behandelt, aber wenn es mit der Gruppe gebannt wurde, bleibt es gebannt.
+- Jedes Konto hat sein Menü „...“: „**Hauptkonto**“ macht es zum Konto, das bleibt, wenn [Nur ein Konto pro Person](#single-account) aktiv ist, „**/alt dieses Kontos öffnen**“ zeigt sein Panel und „**Aus der Gruppe entfernen**“ hebt die Verknüpfung auf. Ein entferntes Konto wird nicht mehr als dieselbe Person behandelt, aber wenn es mit der Gruppe gebannt wurde, bleibt es gebannt.
 
 Die verknüpften Konten eines Mitglieds finden Sie auch in der [Moderationsansicht `/modview`](./moderation.mdx#modview), mit der Schaltfläche „**Verwalten**“.
 
@@ -131,7 +131,7 @@ Die Warnschwelle bleibt strikt unter der Schwelle für die automatische Verknüp
 
 **Kanal und Rolle:** Wählen Sie den „**Warnkanal**“ (optional: sonst der Kanal der [Meldungen](./reports.md), dann die Captcha-Logs, ohne Erwähnung) und die „**Erwähnung**“: eine Rolle, @everyone oder @here. Mit den Kästchen „**Kanal erstellen**“ und „**Rolle erstellen**“ legt RaidProtect einen Kanal #doppelkonto-warnungen, für @everyone gesperrt, und eine Rolle „Doppelkonto-Warnungen“ an; ein angekreuztes Kästchen hat Vorrang vor dem gewählten Kanal oder der gewählten Rolle. Die Rolle wird beim ersten Verdacht benachrichtigt, danach alle 5 Warnungen oder jede Stunde.
 
-In einer Warnung hat jedes wahrscheinliche Konto seine Zeile: „**Verknüpfen**“ + „**Getrennt lassen**“ bei einem Zweifel, „**Trennen**“ + „**Verknüpft lassen**“ bei einer automatisch gesetzten Verknüpfung. Ein Klick ersetzt das Paar durch das Ergebnis und den Namen der Person, die entschieden hat; die Warnung ist erledigt, wenn alle ihre Zeilen erledigt sind.
+In einer Warnung hat jedes wahrscheinliche Konto seine Zeile und sein Menü „...“: „**Verknüpfen**“ oder „**Getrennt lassen**“ bei einem Zweifel, „**Trennen**“ oder „**Verknüpft lassen**“ bei einer automatisch gesetzten Verknüpfung. Eine Auswahl ersetzt das Menü durch das Ergebnis und den Namen der Person, die entschieden hat; die Warnung ist erledigt, wenn alle ihre Zeilen erledigt sind.
 
 ## Häufig gestellte Fragen {#faq}
 

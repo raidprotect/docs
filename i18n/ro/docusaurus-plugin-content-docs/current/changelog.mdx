@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descoperă lista detaliată a modificărilor aduse în RaidProtect.
 
+## 3.11.0 AutoMod Discord (17.12.2026) {#3-11-0}
+
+În ziua 17 a calendarului Adventului, filtrele AutoMod ale Discord se reglează din RaidProtect.
+
+- [Filtrele Discord](./features/automod.md#discord): filtrele AutoMod ale Discord (spam de mențiuni, spam și cuvinte semnalate) se reglează din `/settings` > Protecție > Automod > Filtrele Discord.
+- Spam de mențiuni: un mesaj care depășește un număr de mențiuni (de la 1 la 50) este blocat, împreună cu detectarea raidurilor de mențiuni de către Discord.
+- Cuvinte semnalate: alege listele Discord și cuvintele de permis.
+- Pentru fiecare filtru: roluri și canale exceptate, mesajul afișat autorului, canalul alertei și sancțiunea RaidProtect (avertisment, timeout, mute, jail, excludere, softban sau ban).
+- Un filtru deja reglat în Discord este preluat cu setările lui și nu este niciodată înlocuit. Modificările pleacă spre Discord la salvare.
+- Componente noi de la Discord: selectorul de culori pentru [culorile mesajului de bun venit](./features/onboarding.md#welcome-color) și meniuri „...” în [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [alertele de conturi duble](./features/alt-accounts.md#alerts) și [detaliile unei sancțiuni](./features/sanctions.mdx#info).
+- Corecturi pentru mai multă viteză și mai puține erori.
+
 ## 3.10.0 Rosetta Update (16.12.2026) {#3-10-0}
 
 În ziua 16 a calendarului Adventului, RaidProtect ajunge în toate limbile Discord, împreună cu un anti-spam pentru fire. Detaliile sunt în [articolul nostru](/blog/3.10.0-rosetta-update).

@@ -38,7 +38,7 @@ Ersätt `[user]` och `[other]` med omnämnandet eller [ID:t](../guides/id.mdx) f
 Från en grupps panel:
 
 - ”**Koppla en medlem**” lägger till ett konto i gruppen: en medlem på servern, eller Discord-ID:t för ett konto som inte finns på servern.
-- Väljaren ”**Ändra ett konto i gruppen**” öppnar ett fönster där du kan göra kontot till ”**Gruppens huvudkonto**” eller ”**Ta bort kontot från gruppen**”. Ett borttaget konto behandlas inte längre som samma person, men om det bannades tillsammans med gruppen förblir det bannat.
+- Varje konto har sin egen meny ”...”: ”**Huvudkonto**” gör det till kontot som stannar när [Ett enda konto per person](#single-account) är aktivt, ”**Öppna dess /alt**” visar dess panel och ”**Ta bort från gruppen**” bryter kopplingen. Ett borttaget konto behandlas inte längre som samma person, men om det bannades tillsammans med gruppen förblir det bannat.
 
 Du hittar också en medlems kopplade konton i [modereringsvyn `/modview`](./moderation.mdx#modview), med knappen ”**Hantera**”.
 
@@ -131,7 +131,7 @@ Varningströskeln förblir strikt lägre än tröskeln för automatisk länk.
 
 **Kanal och roll:** välj ”**Varningskanal**” (valfritt: annars kanalen för [anmälningar](./reports.md), sedan captchans loggar, utan omnämnande) och ”**Omnämning**”: en roll, @everyone eller @here. Rutorna ”**Skapa kanalen**” och ”**Skapa rollen**” låter RaidProtect skapa en kanal #varningar-dubbelkonton, stängd för @everyone, och en roll ”Varningar dubbelkonton”. En ikryssad ruta går före den valda kanalen eller rollen. Rollen meddelas vid första misstänkta, sedan var 5:e varning eller varje timme.
 
-I en varning har varje trolig konto sin rad: ”**Länka**” + ”**Behåll avlänkad**” för en misstanke, ”**Avlänka**” + ”**Behåll länkad**” för en koppling som gjorts automatiskt. Ett klick ersätter paret med utfallet och namnet på den som avgjorde. Varningen är hanterad när alla dess rader är det.
+I en varning har varje trolig konto sin rad och sin meny ”...”: ”**Länka**” eller ”**Behåll avlänkad**” för en misstanke, ”**Avlänka**” eller ”**Behåll länkad**” för en koppling som gjorts automatiskt. Ett val ersätter menyn med utfallet och namnet på den som avgjorde. Varningen är hanterad när alla dess rader är det.
 
 ## Vanliga frågor {#faq}
 

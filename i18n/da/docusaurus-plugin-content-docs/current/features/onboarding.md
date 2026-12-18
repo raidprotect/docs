@@ -71,7 +71,7 @@ Knappen »**Udseende**« under »**Beskedens indhold**« åbner et vindue med to
 | Indstilling | Valg |
 |---|---|
 | »**Beskedens format**« | »**Embed**« *(standard)*: det klassiske format, teksten og kortet i en embed. »**Komponenter V2**«: teksten, kortet og knapperne i én blok, med Discords nye layout. |
-| »**Kortets baggrund**« | »**RaidProtect**« *(standard)*: RaidProtects farveovergang. »**Ensfarvet lys**« eller »**Ensfarvet mørk**«: en ensfarvet baggrund uden farveovergang. »**Brugerdefineret farve**« (**Premium**): den farve, du vælger, indtastet som hex-kode i »**Baggrundsfarve (premium)**« (for eksempel `#5865F2`). |
+| »**Kortets baggrund**« | »**RaidProtect**« *(standard)*: RaidProtects farveovergang. »**Ensfarvet lys**« eller »**Ensfarvet mørk**«: en ensfarvet baggrund uden farveovergang. »**Brugerdefineret farve**« (**Premium**): den farve, du vælger, med farvevælgeren »**Baggrundsfarve (premium)**«. |
 
 Uden Premium gemmes en brugerdefineret farve ikke, men dine andre valg gemmes.
 
@@ -102,7 +102,7 @@ Hvis din server har en serverguide (Server Guide) med handlinger, tilbyder »**A
 
 ### Farve <span className="badge-premium">Premium</span> {#welcome-color}
 
-Med [Premium](/da/premium) klikker du på »**Farve**« under »**Beskedens indhold**« for at vælge farven på bjælken til venstre for beskeden: en RaidProtect-farve fra listen eller en hex-kode (for eksempel `#D35F5F`). Hvis du ikke vælger noget, bruger beskeden farven på botens kaldenavn, hvis du har [tilpasset](/da/premium) det, ellers standardfarven. Velkomstkortet farves med den samme farve.
+Med [Premium](/da/premium) klikker du på »**Farve**« under »**Beskedens indhold**« for at vælge farven på bjælken til venstre for beskeden: en RaidProtect-farve fra listen eller en hvilken som helst farve med farvevælgeren »**Brugerdefineret farve**«. Hvis du ændrer den, erstatter den farven fra listen. Hvis du ikke vælger noget, bruger beskeden farven på botens kaldenavn, hvis du har [tilpasset](/da/premium) det, ellers standardfarven. Velkomstkortet farves med den samme farve.
 
 ### Tilstrømning og raids {#welcome-raid}
 

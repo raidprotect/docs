@@ -71,7 +71,7 @@ Nút “**Giao diện**”, trong “**Nội dung tin nhắn**”, mở một c�
 | Thiết lập | Lựa chọn |
 |---|---|
 | “**Định dạng tin nhắn**” | “**Embed**” *(mặc định)*: định dạng cổ điển, văn bản và thẻ nằm trong một embed. “**Thành phần V2**”: văn bản, thẻ và các nút nằm trong một khối duy nhất, với bố cục mới của Discord. |
-| “**Nền của thẻ**” | “**RaidProtect**” *(mặc định)*: màu chuyển sắc RaidProtect. “**Trơn sáng**” hoặc “**Trơn tối**”: một nền đơn sắc, không chuyển sắc. “**Màu tùy chỉnh**” (**Premium**): màu bạn chọn, nhập dạng thập lục phân trong “**Màu nền (premium)**” (ví dụ `#5865F2`). |
+| “**Nền của thẻ**” | “**RaidProtect**” *(mặc định)*: màu chuyển sắc RaidProtect. “**Trơn sáng**” hoặc “**Trơn tối**”: một nền đơn sắc, không chuyển sắc. “**Màu tùy chỉnh**” (**Premium**): màu bạn chọn, chọn bằng bộ chọn màu “**Màu nền (premium)**”. |
 
 Nếu không có Premium, màu tùy chỉnh sẽ không được lưu, nhưng các lựa chọn khác của bạn thì có.
 
@@ -102,7 +102,7 @@ Nếu máy chủ của bạn có hướng dẫn máy chủ (Server Guide) với 
 
 ### Màu <span className="badge-premium">Premium</span> {#welcome-color}
 
-Với [Premium](/vi/premium), nhấp vào “**Màu**” trong “**Nội dung tin nhắn**” để chọn màu của thanh bên trái tin nhắn: một màu RaidProtect trong danh sách, hoặc một mã thập lục phân (ví dụ `#D35F5F`). Nếu không chọn, tin nhắn lấy màu biệt danh của bot nếu bạn đã [tùy chỉnh](/vi/premium) nó, nếu không thì dùng màu mặc định. Thẻ chào mừng được nhuộm cùng màu.
+Với [Premium](/vi/premium), nhấp vào “**Màu**” trong “**Nội dung tin nhắn**” để chọn màu của thanh bên trái tin nhắn: một màu RaidProtect trong danh sách, hoặc bất kỳ màu nào bằng bộ chọn màu “**Màu tùy chỉnh**”. Nếu bạn đổi màu này, nó sẽ thay thế màu trong danh sách. Nếu không chọn, tin nhắn lấy màu biệt danh của bot nếu bạn đã [tùy chỉnh](/vi/premium) nó, nếu không thì dùng màu mặc định. Thẻ chào mừng được nhuộm cùng màu.
 
 ### Dòng người đổ vào và raid {#welcome-raid}
 

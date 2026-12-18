@@ -1,6 +1,6 @@
 ---
 title: Automod
-description: "RaidProtect's Automod automatically removes scam images, files with refused extensions and references to other Discord servers: invites, forwarded messages, channel or event links and server tags."
+description: "RaidProtect's Automod sets Discord's AutoMod filters (mention spam, spam, flagged words) and automatically removes scam images, files with refused extensions and references to other Discord servers: invites, forwarded messages, channel or event links and server tags."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
@@ -20,6 +20,47 @@ To open it:
 :::tip
 While a filter is disabled, the bottom of its screen says so: "**This filter is disabled**: the rules above do not apply", with an "**Enable**" button.
 :::
+
+## 🛡️ Discord filters {#discord}
+
+The **Discord filters** are Discord's three AutoMod filters, set from RaidProtect. Discord enforces them itself: the message is blocked before it is sent, and nobody sees it.
+
+- **Mention spam**: blocks a message that mentions too many members and roles at once.
+- **Spam**: blocks messages that Discord recognizes as spam. Discord alone decides what counts as spam.
+- **Flagged words**: blocks the words from the lists that Discord keeps up to date.
+
+To open them, click "**Configure**" next to "**Discord filters**" in the Automod, then choose a filter. Each filter is enabled with its switch. A filter that was never set starts disabled.
+
+:::warning
+RaidProtect needs the **Manage Server** permission to create and edit Discord's AutoMod rules.
+:::
+
+### Mention spam {#discord-mentions}
+
+- "**Mentions per message**": choose 5, 10, 15, 20, 30 or 50 mentions per message at most (20 by default), or click "**Custom**" for any number from 1 to 50. Each member and each role counts once.
+- "**Mention raid detection**": Discord also detects mentions sent in a burst across several messages. It is enabled by default.
+
+### Flagged words {#discord-words}
+
+- "**Discord lists**": check the lists to block, "**Profanity**", "**Sexual content**" and "**Slurs**". The last two are checked by default.
+- "**Allowed words**": words that are never blocked, even if they are in a list. One word per line or comma-separated, 60 characters at most per word and 1,000 words at most. Discord's `*` wildcards are accepted.
+
+### Common settings {#discord-common}
+
+Each filter has its own settings:
+
+| Setting | Effect |
+|---|---|
+| "**Exceptions**" | The roles (20 at most) and the channels or categories (25 at most) that the filter lets through. A category covers all its channels. Discord doesn't allow exempting a single member. |
+| "**Message to the author**" | The message that Discord shows to the author of the blocked message. Leave it empty to show none. |
+| "**Alert channel**" | The channel where Discord posts an alert with the blocked message. Without a channel, there is no alert. |
+| "**Sanction**" | The RaidProtect sanction applied when Discord blocks a message: warning, timeout (10 minutes by default), mute, jail, kick, softban or ban. "**None, message blocked only**" applies no sanction. |
+
+Changes are sent to Discord when you save.
+
+### Rules already created in Discord {#discord-existing}
+
+Discord only accepts one filter of each type per server. If you have already set one in the server settings, RaidProtect takes it over with its settings and its name: it edits it, it never replaces it.
 
 ## 🖼️ Scam images {#images}
 

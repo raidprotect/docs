@@ -71,7 +71,7 @@ Knappen «**Utseende**», i «**Meldingens innhold**», åpner et vindu med to i
 | Innstilling | Valg |
 |---|---|
 | «**Meldingsformat**» | «**Embed**» *(standard)*: det klassiske formatet, teksten og kortet i en embed. «**Komponenter V2**»: teksten, kortet og knappene i én enkelt blokk, med Discords nye oppsett. |
-| «**Kortets bakgrunn**» | «**RaidProtect**» *(standard)*: RaidProtect-gradienten. «**Ensfarget lys**» eller «**Ensfarget mørk**»: en ensfarget bakgrunn, uten gradient. «**Egendefinert farge**» (**Premium**): fargen du velger, skrevet som hex i «**Bakgrunnsfarge (premium)**» (for eksempel `#5865F2`). |
+| «**Kortets bakgrunn**» | «**RaidProtect**» *(standard)*: RaidProtect-gradienten. «**Ensfarget lys**» eller «**Ensfarget mørk**»: en ensfarget bakgrunn, uten gradient. «**Egendefinert farge**» (**Premium**): fargen du velger, med fargevelgeren «**Bakgrunnsfarge (premium)**». |
 
 Uten Premium lagres ikke en egendefinert farge, men de andre valgene dine lagres.
 
@@ -102,7 +102,7 @@ Hvis serveren din har en serverguide (Server Guide) med handlinger, tilbyr «**A
 
 ### Farge <span className="badge-premium">Premium</span> {#welcome-color}
 
-Med [Premium](/no/premium) klikker du på «**Farge**» i «**Meldingens innhold**» for å velge fargen på stripen til venstre for meldingen: en RaidProtect-farge fra listen, eller en hex-kode (for eksempel `#D35F5F`). Uten valg bruker meldingen fargen på botens kallenavn hvis du har [tilpasset](/no/premium) den, ellers standardfargen. Velkomstkortet får samme fargetone.
+Med [Premium](/no/premium) klikker du på «**Farge**» i «**Meldingens innhold**» for å velge fargen på stripen til venstre for meldingen: en RaidProtect-farge fra listen, eller en hvilken som helst farge med fargevelgeren «**Egendefinert farge**». Hvis du endrer den, erstatter den fargen som er valgt i listen. Uten valg bruker meldingen fargen på botens kallenavn hvis du har [tilpasset](/no/premium) den, ellers standardfargen. Velkomstkortet får samme fargetone.
 
 ### Tilstrømning og raids {#welcome-raid}
 

@@ -71,7 +71,7 @@ De knop “**Uiterlijk**” bij “**Inhoud van het bericht**” opent een venst
 | Instelling | Keuzes |
 |---|---|
 | “**Berichtformaat**” | “**Embed**” *(standaard)*: het klassieke formaat, met de tekst en de kaart in een embed. “**Components V2**”: de tekst, de kaart en de knoppen in één blok, met de nieuwe opmaak van Discord. |
-| “**Achtergrond van de kaart**” | “**RaidProtect**” *(standaard)*: het RaidProtect-kleurverloop. “**Effen licht**” of “**Effen donker**”: een effen achtergrond, zonder kleurverloop. “**Eigen kleur**” (**Premium**): de kleur van jouw keuze, hexadecimaal ingevoerd bij “**Achtergrondkleur (premium)**” (bijvoorbeeld `#5865F2`). |
+| “**Achtergrond van de kaart**” | “**RaidProtect**” *(standaard)*: het RaidProtect-kleurverloop. “**Effen licht**” of “**Effen donker**”: een effen achtergrond, zonder kleurverloop. “**Eigen kleur**” (**Premium**): de kleur van jouw keuze, met de kleurkiezer “**Achtergrondkleur (premium)**”. |
 
 Zonder Premium wordt een eigen kleur niet opgeslagen, maar je andere keuzes wel.
 
@@ -102,7 +102,7 @@ Heeft je server een servergids (Server Guide) met acties, dan biedt “**Knoppen
 
 ### Kleur <span className="badge-premium">Premium</span> {#welcome-color}
 
-Met [Premium](/nl/premium) klik je op “**Kleur**” bij “**Inhoud van het bericht**” om de kleur van de balk links van het bericht te kiezen: een RaidProtect-kleur uit de lijst of een hexadecimale code (bijvoorbeeld `#D35F5F`). Zonder keuze neemt het bericht de kleur van de bijnaam van de bot over als je die hebt [aangepast](/nl/premium), anders de standaardkleur. De welkomstkaart krijgt dezelfde tint.
+Met [Premium](/nl/premium) klik je op “**Kleur**” bij “**Inhoud van het bericht**” om de kleur van de balk links van het bericht te kiezen: een RaidProtect-kleur uit de lijst of een willekeurige kleur met de kleurkiezer “**Eigen kleur**”. Als je die wijzigt, vervangt ze de kleur die in de lijst is gekozen. Zonder keuze neemt het bericht de kleur van de bijnaam van de bot over als je die hebt [aangepast](/nl/premium), anders de standaardkleur. De welkomstkaart krijgt dezelfde tint.
 
 ### Toestroom en raids {#welcome-raid}
 

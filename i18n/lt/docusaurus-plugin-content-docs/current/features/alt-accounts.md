@@ -38,7 +38,7 @@ Vietoj `[user]` ir `[other]` įrašykite norimų paskyrų paminėjimą arba [ID]
 Grupės skydelyje:
 
 - „**Susieti narį**“ prideda paskyrą į grupę: serverio narį arba serveryje nesančios paskyros Discord ID.
-- Parinkiklis „**Redaguoti grupės paskyrą**“ atidaro langą, kuriame galima ją padaryti „**Grupės pagrindine paskyra**“ arba „**Pašalinti šią paskyrą iš grupės**“. Pašalinta paskyra nebelaikoma tuo pačiu asmeniu, bet jei ji buvo užblokuota kartu su grupe, ji lieka užblokuota.
+- Kiekviena paskyra turi savo meniu „...“: „**Pagrindinė paskyra**“ ją paverčia paskyra, kuri lieka, kai įjungta [Viena paskyra asmeniui](#single-account), „**Atidaryti jo /alt**“ parodo jo skydelį, o „**Pašalinti iš grupės**“ nutraukia ryšį. Pašalinta paskyra nebelaikoma tuo pačiu asmeniu, bet jei ji buvo užblokuota kartu su grupe, ji lieka užblokuota.
 
 Nario susietas paskyras rasite ir [moderavimo rodinyje `/modview`](./moderation.mdx#modview), su mygtuku „**Valdyti**“.
 
@@ -131,7 +131,7 @@ Per captcha naujokas, tikėtinai susijęs su Jūsų serverio nariu, įspėja Jū
 
 **Kanalas ir rolė:** pasirinkite „**Įspėjimų kanalas**“ (nebūtina: kitaip naudojamas [pranešimų](./reports.md) kanalas, tada captcha žurnalai, be paminėjimo) ir „**Paminėjimas**“: rolę, @everyone arba @here. Žymimieji langeliai „**Sukurti kanalą**“ ir „**Sukurti rolę**“ leidžia RaidProtect sukurti kanalą #dvigubu-paskyru-ispejimai, uždarytą @everyone, ir rolę „Dvigubų paskyrų įspėjimai“; pažymėtas langelis viršesnis už pasirinktą kanalą ar rolę. Rolė informuojama apie pirmą įtariamą paskyrą, o paskui kas 5 įspėjimus arba kas valandą.
 
-Įspėjime kiekviena tikėtina paskyra turi savo eilutę: „**Susieti**“ + „**Palikti nesusietą**“ abejonės atveju, „**Atsieti**“ + „**Palikti susietą**“ iš anksto nustatytam ryšiui. Vienas paspaudimas pakeičia porą rezultatu ir sprendusiojo vardu; įspėjimas apdorotas, kai apdorotos visos jo eilutės.
+Įspėjime kiekviena tikėtina paskyra turi savo eilutę ir savo meniu „...“: „**Susieti**“ arba „**Palikti nesusietą**“ abejonės atveju, „**Atsieti**“ arba „**Palikti susietą**“ iš anksto nustatytam ryšiui. Pasirinkimas pakeičia meniu rezultatu ir sprendusiojo vardu; įspėjimas apdorotas, kai apdorotos visos jo eilutės.
 
 ## Dažniausiai užduodami klausimai {#faq}
 

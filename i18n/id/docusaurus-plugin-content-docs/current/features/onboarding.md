@@ -71,7 +71,7 @@ Tombol "**Tampilan**", di dalam "**Isi pesan**", membuka jendela dengan dua peng
 | Pengaturan | Pilihan |
 |---|---|
 | "**Format pesan**" | "**Embed**" *(default)*: format klasik, teks dan kartu dalam sebuah embed. "**Komponen V2**": teks, kartu, dan tombol dalam satu blok, dengan tata letak baru dari Discord. |
-| "**Latar kartu**" | "**RaidProtect**" *(default)*: gradasi RaidProtect. "**Polos terang**" atau "**Polos gelap**": latar polos, tanpa gradasi. "**Warna kustom**" (**Premium**): warna pilihanmu, diketik dalam heksadesimal di "**Warna latar (premium)**" (misalnya `#5865F2`). |
+| "**Latar kartu**" | "**RaidProtect**" *(default)*: gradasi RaidProtect. "**Polos terang**" atau "**Polos gelap**": latar polos, tanpa gradasi. "**Warna kustom**" (**Premium**): warna pilihanmu, dengan pemilih warna "**Warna latar (premium)**". |
 
 Tanpa Premium, warna kustom tidak disimpan, tetapi pilihanmu yang lain tetap disimpan.
 
@@ -102,7 +102,7 @@ Jika servermu punya panduan server (Server Guide) dengan aksi, "**Kelola tombol*
 
 ### Warna <span className="badge-premium">Premium</span> {#welcome-color}
 
-Dengan [Premium](/id/premium), klik "**Warna**" di "**Isi pesan**" untuk memilih warna garis di sisi kiri pesan: warna RaidProtect dari daftar, atau kode heksadesimal (misalnya `#D35F5F`). Jika tidak memilih, pesan memakai warna nama panggilan bot jika kamu sudah [menyesuaikannya](/id/premium), jika tidak memakai warna default. Kartu selamat datang diberi rona warna yang sama.
+Dengan [Premium](/id/premium), klik "**Warna**" di "**Isi pesan**" untuk memilih warna garis di sisi kiri pesan: warna RaidProtect dari daftar, atau warna apa pun dengan pemilih warna "**Warna kustom**". Jika kamu mengubahnya, warna ini menggantikan warna dari daftar. Jika tidak memilih, pesan memakai warna nama panggilan bot jika kamu sudah [menyesuaikannya](/id/premium), jika tidak memakai warna default. Kartu selamat datang diberi rona warna yang sama.
 
 ### Lonjakan kedatangan dan raid {#welcome-raid}
 

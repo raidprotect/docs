@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Lihat daftar lengkap perubahan yang telah dilakukan pada RaidProtect.
 
+## 3.11.0 AutoMod Discord (17/12/2026) {#3-11-0}
+
+Di hari ke-17 kalender Adven, filter AutoMod Discord bisa diatur dari RaidProtect.
+
+- [Filter Discord](./features/automod.md#discord): filter AutoMod Discord (spam mention, spam, dan kata ditandai) diatur dari `/settings` > Perlindungan > Automod > Filter Discord.
+- Spam mention: pesan yang melebihi sejumlah mention (dari 1 sampai 50) diblokir, dengan deteksi raid mention dari Discord.
+- Kata ditandai: pilih daftar Discord dan kata yang diizinkan.
+- Untuk setiap filter: peran dan kanal yang dikecualikan, pesan untuk pengirim, kanal peringatan, dan sanksi RaidProtect (peringatan, timeout, mute, jail, kick, softban, atau ban).
+- Filter yang sudah diatur di Discord diambil beserta pengaturannya, tidak pernah diganti. Perubahan dikirim ke Discord saat disimpan.
+- Komponen baru dari Discord: pemilih warna untuk [warna pesan selamat datang](./features/onboarding.md#welcome-color), dan menu “...” di [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [peringatan akun ganda](./features/alt-accounts.md#alerts), dan [detail sebuah sanksi](./features/sanctions.mdx#info).
+- Perbaikan agar lebih cepat dan menghindari error.
+
 ## 3.10.0 Rosetta Update (16/12/2026) {#3-10-0}
 
 Di hari ke-16 kalender Adven, RaidProtect hadir dalam semua bahasa Discord, bersama anti-spam untuk utas. Rinciannya ada di [artikel kami](/blog/3.10.0-rosetta-update).

@@ -38,7 +38,7 @@ Korvaa `[user]` ja `[other]` haluamiesi tilien maininnalla tai [tunnuksella](../
 Ryhmän paneelissa:
 
 - ”**Linkitä jäsen**” lisää ryhmään tilin: palvelimen jäsenen tai palvelimella olemattoman tilin Discord-tunnuksen.
-- ”**Muokkaa ryhmän tiliä**” -valitsin avaa ikkunan, jossa tilistä voi tehdä ”**Ryhmän pääasiallinen tili**” tai sen voi ”**Poista tämä tili ryhmästä**”. Poistettua tiliä ei enää käsitellä samana henkilönä, mutta jos se sai porttikiellon ryhmän mukana, se pysyy porttikiellossa.
+- Jokaisella tilillä on oma ”...”-valikkonsa: ”**Pääasiallinen tili**” tekee siitä tilin, joka jää, kun [Yksi tili per henkilö](#single-account) on käytössä, ”**Avaa sen /alt**” näyttää sen paneelin ja ”**Poista ryhmästä**” katkaisee linkin. Poistettua tiliä ei enää käsitellä samana henkilönä, mutta jos se sai porttikiellon ryhmän mukana, se pysyy porttikiellossa.
 
 Löydät jäsenen linkitetyt tilit myös [`/modview`-moderointinäkymästä](./moderation.mdx#modview) ”**Hallinnoi**”-painikkeella.
 
@@ -131,7 +131,7 @@ Hälytyskynnys pysyy tiukasti automaattisen linkityksen kynnyksen alapuolella.
 
 **Kanava ja rooli:** valitse ”**Hälytyskanava**” (valinnainen: muuten [ilmoitusten](./reports.md) kanava, sitten captchan lokit, ilman mainintaa) ja ”**Maininta**”: rooli, @everyone tai @here. ”**Luo kanava**”- ja ”**Luo rooli**” -valintaruudut antavat RaidProtectin luoda kanavan #kaksoistilihalytykset, joka on suljettu @everyone-roolilta, ja roolin ”Kaksoistilihälytykset”. Valittu ruutu voittaa valitun kanavan tai roolin. Roolille ilmoitetaan ensimmäisestä epäillystä, sitten 5 hälytyksen tai tunnin välein.
 
-Hälytyksessä jokaisella todennäköisellä tilillä on oma rivinsä: ”**Linkitä**” + ”**Pidä linkittämättömänä**” epäilyksen kohdalla, ”**Poista linkitys**” + ”**Pidä linkitettynä**” automaattisesti tehdyn linkin kohdalla. Yksi napsautus korvaa parin lopputuloksella ja päättäneen nimellä. Hälytys on käsitelty, kun kaikki sen rivit on käsitelty.
+Hälytyksessä jokaisella todennäköisellä tilillä on oma rivinsä ja oma ”...”-valikkonsa: ”**Linkitä**” tai ”**Pidä linkittämättömänä**” epäilyksen kohdalla, ”**Poista linkitys**” tai ”**Pidä linkitettynä**” automaattisesti tehdyn linkin kohdalla. Valinta korvaa valikon lopputuloksella ja päättäneen nimellä. Hälytys on käsitelty, kun kaikki sen rivit on käsitelty.
 
 ## Usein kysytyt kysymykset {#faq}
 

@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Podrobný seznam změn, které byly v RaidProtectu provedeny.
 
+## 3.11.0 AutoMod Discord (17. 12. 2026) {#3-11-0}
+
+V 17. dni adventního kalendáře se filtry AutoModu Discordu nastavují z RaidProtectu.
+
+- [Filtry Discordu](./features/automod.md#discord): filtry AutoModu Discordu (spam zmínek, spam a označená slova) se nastavují v `/settings` > Ochrana > Automod > Filtry Discordu.
+- Spam zmínek: zpráva nad určitý počet zmínek (od 1 do 50) se zablokuje, s detekcí nájezdů zmínek od Discordu.
+- Označená slova: vyberte seznamy Discordu a slova k povolení.
+- U každého filtru: vyjmuté role a kanály, zpráva pro autora, kanál upozornění a sankce RaidProtectu (varování, timeout, mute, jail, vyhození, softban nebo ban).
+- Filtr již nastavený v Discordu se převezme s jeho nastavením, nikdy se nenahradí. Změny se do Discordu odešlou při uložení.
+- Nové komponenty Discordu: výběr barev pro [barvy uvítací zprávy](./features/onboarding.md#welcome-color) a menu „...“ v [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [upozorněních na duplicitní účty](./features/alt-accounts.md#alerts) a [detailu sankce](./features/sanctions.mdx#info).
+- Opravy pro větší rychlost a méně chyb.
+
 ## 3.10.0 Rosetta Update (16. 12. 2026) {#3-10-0}
 
 Ve dni 16 adventního kalendáře je RaidProtect dostupný ve všech jazycích Discordu, spolu s anti-spamem pro vlákna. Podrobnosti jsou v [našem článku](/blog/3.10.0-rosetta-update).

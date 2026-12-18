@@ -71,7 +71,7 @@ Il pulsante “**Aspetto**”, in “**Contenuto del messaggio**”, apre una fi
 | Impostazione | Scelte |
 |---|---|
 | “**Formato del messaggio**” | “**Embed**” *(predefinito)*: il formato classico, il testo e la scheda in un embed. “**Componenti V2**”: il testo, la scheda e i pulsanti in un unico blocco, con il nuovo layout di Discord. |
-| “**Sfondo della card**” | “**RaidProtect**” *(predefinito)*: il gradiente RaidProtect. “**Tinta unita chiara**” o “**Tinta unita scura**”: uno sfondo a tinta unita, senza gradiente. “**Colore personalizzato**” (**Premium**): il colore che preferisci, inserito in esadecimale in “**Colore dello sfondo (premium)**” (per esempio `#5865F2`). |
+| “**Sfondo della card**” | “**RaidProtect**” *(predefinito)*: il gradiente RaidProtect. “**Tinta unita chiara**” o “**Tinta unita scura**”: uno sfondo a tinta unita, senza gradiente. “**Colore personalizzato**” (**Premium**): il colore che preferisci, con il selettore di colori “**Colore dello sfondo (premium)**”. |
 
 Senza Premium, un colore personalizzato non viene salvato, ma le altre tue scelte sì.
 
@@ -102,7 +102,7 @@ Se il tuo server ha una guida del server (Server Guide) con delle azioni, “**G
 
 ### Colore <span className="badge-premium">Premium</span> {#welcome-color}
 
-Con il [Premium](/it/premium), clicca su “**Colore**” in “**Contenuto del messaggio**” per scegliere il colore della barra a sinistra del messaggio: un colore RaidProtect dell'elenco, o un codice esadecimale (per esempio `#D35F5F`). Senza scelta, il messaggio riprende il colore del soprannome del bot se l'hai [personalizzato](/it/premium), altrimenti il colore predefinito. La scheda di benvenuto è tinta dello stesso colore.
+Con il [Premium](/it/premium), clicca su “**Colore**” in “**Contenuto del messaggio**” per scegliere il colore della barra a sinistra del messaggio: un colore RaidProtect dell'elenco, o qualsiasi colore con il selettore di colori “**Colore personalizzato**”. Se lo cambi, sostituisce il colore dell'elenco. Senza scelta, il messaggio riprende il colore del soprannome del bot se l'hai [personalizzato](/it/premium), altrimenti il colore predefinito. La scheda di benvenuto è tinta dello stesso colore.
 
 ### Afflussi e raid {#welcome-raid}
 

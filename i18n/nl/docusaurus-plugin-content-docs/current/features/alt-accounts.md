@@ -38,7 +38,7 @@ Vervang `[user]` en `[other]` door de vermelding of de [ID](../guides/id.mdx) va
 Vanuit het paneel van een groep:
 
 - “**Een lid koppelen**” voegt een account toe aan de groep: een lid van de server, of de Discord-ID van een account dat niet op de server is.
-- Met de kiezer “**Een account van de groep bewerken**” open je een venster om er het “**Hoofdaccount van de groep**” van te maken of om “**Dit account uit de groep verwijderen**”. Een verwijderd account wordt niet meer als dezelfde persoon behandeld, maar als het samen met de groep is verbannen, blijft het verbannen.
+- Elk account heeft zijn eigen “...”-menu: “**Hoofdaccount**” maakt er het account van dat blijft wanneer [Eén account per persoon](#single-account) actief is, “**Zijn /alt openen**” toont zijn paneel en “**Uit de groep verwijderen**” verbreekt de koppeling. Een verwijderd account wordt niet meer als dezelfde persoon behandeld, maar als het samen met de groep is verbannen, blijft het verbannen.
 
 De gekoppelde accounts van een lid vind je ook in de [moderatieweergave `/modview`](./moderation.mdx#modview), met de knop “**Beheren**”.
 
@@ -131,7 +131,7 @@ De alertdrempel blijft strikt lager dan de drempel voor automatisch koppelen.
 
 **Kanaal en rol:** kies het “**Alertkanaal**” (optioneel: anders het kanaal van de [meldingen](./reports.md), daarna de captchalogs, zonder vermelding) en de “**Vermelding**”: een rol, @everyone of @here. Met de vakjes “**Kanaal aanmaken**” en “**Rol aanmaken**” laat je RaidProtect een kanaal #alerts-dubbele-accounts, gesloten voor @everyone, en een rol “Alerts dubbele accounts” aanmaken; een aangevinkt vakje gaat voor op het geselecteerde kanaal of de geselecteerde rol. De rol wordt gewaarschuwd bij de eerste verdachte, daarna om de 5 alerts of elk uur.
 
-In een alert heeft elk waarschijnlijk account zijn eigen regel: “**Koppelen**” + “**Ontkoppeld houden**” voor een twijfelgeval, “**Ontkoppelen**” + “**Gekoppeld houden**” voor een koppeling die automatisch is gelegd. Met één klik vervang je het paar door de uitkomst en de naam van wie heeft beslist; de alert is afgehandeld als al zijn regels zijn afgehandeld.
+In een alert heeft elk waarschijnlijk account zijn eigen regel en “...”-menu: “**Koppelen**” of “**Ontkoppeld houden**” voor een twijfelgeval, “**Ontkoppelen**” of “**Gekoppeld houden**” voor een koppeling die automatisch is gelegd. Met één keuze vervang je het menu door de uitkomst en de naam van wie heeft beslist; de alert is afgehandeld als al zijn regels zijn afgehandeld.
 
 ## Veelgestelde vragen {#faq}
 

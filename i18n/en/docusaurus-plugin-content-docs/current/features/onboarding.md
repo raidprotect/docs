@@ -71,7 +71,7 @@ The "**Appearance**" button, in "**Message content**", opens a window with two s
 | Setting | Choices |
 |---|---|
 | "**Message format**" | "**Embed**" *(default)*: the classic format, the text and the card in an embed. "**Components V2**": the text, the card and the buttons in a single block, with Discord's new layout. |
-| "**Card background**" | "**RaidProtect**" *(default)*: the RaidProtect gradient. "**Solid light**" or "**Solid dark**": a solid background, without a gradient. "**Custom color**" (**Premium**): the color of your choice, entered in hexadecimal in "**Background color (premium)**" (for example `#5865F2`). |
+| "**Card background**" | "**RaidProtect**" *(default)*: the RaidProtect gradient. "**Solid light**" or "**Solid dark**": a solid background, without a gradient. "**Custom color**" (**Premium**): the color of your choice, with the "**Background color (premium)**" color picker. |
 
 Without Premium, a custom color is not saved, but your other choices are.
 
@@ -102,7 +102,7 @@ If your server has a Server Guide with actions, "**Manage buttons**" also offers
 
 ### Color <span className="badge-premium">Premium</span> {#welcome-color}
 
-With [Premium](/en/premium), click "**Color**" in "**Message content**" to choose the color of the bar on the left of the message: a RaidProtect color from the list, or a hexadecimal code (for example `#D35F5F`). Without a choice, the message uses the color of the bot's nickname if you have [customized](/en/premium) it, otherwise the default color. The welcome card is tinted with the same color.
+With [Premium](/en/premium), click "**Color**" in "**Message content**" to choose the color of the bar on the left of the message: a RaidProtect color from the list, or any color with the "**Custom color**" color picker. If you change it, it replaces the color from the list. Without a choice, the message uses the color of the bot's nickname if you have [customized](/en/premium) it, otherwise the default color. The welcome card is tinted with the same color.
 
 ### Influxes and raids {#welcome-raid}
 

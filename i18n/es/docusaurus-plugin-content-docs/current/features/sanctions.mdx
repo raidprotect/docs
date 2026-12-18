@@ -58,13 +58,15 @@ Reemplaza `(id)` con el identificador de la sanción que deseas consultar. Añad
 
 ![Captura de pantalla de la información de una sanción](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
+El menú “...” junto al título de la ficha reúne “**Editar**”, “**Convertir en jail**” (para un ban en curso) y “**Eliminar**”, según tus permisos. Cuando solo es posible una acción, sigue siendo un simple botón.
+
 ### Convertir un ban en jail {#ban-to-jail}
 
-Bajo los detalles de un baneo en curso (definitivo, o temporal aún no terminado), el botón “**Convertir en jail**” levanta el ban de Discord para que el miembro pueda volver, y lo pone en [jail](#jail) en cuanto vuelve, antes del captcha y del mensaje de bienvenida.
+En el menú “...” de los detalles de un baneo en curso (definitivo, o temporal aún no terminado), “**Convertir en jail**” levanta el ban de Discord para que el miembro pueda volver, y lo pone en [jail](#jail) en cuanto vuelve, antes del captcha y del mensaje de bienvenida.
 
 - Una ventana resume el cambio: confirma con “**Levantar el ban, jail al volver**”.
 - La sanción conserva su razón, su moderador y su fecha de inicio. Un ban temporal se convierte en un jail que termina en la misma fecha, un ban definitivo se convierte en un jail definitivo.
-- El botón solo aparece para los miembros que tienen los permisos **Banear miembros** y **Aislar temporalmente a miembros**, y para el propietario del servidor.
+- La acción solo aparece para los miembros que tienen los permisos **Banear miembros** y **Aislar temporalmente a miembros**, y para el propietario del servidor.
 - Hace falta un [rol de jail](#jail) configurado, colocado por debajo del rol de RaidProtect. RaidProtect necesita los permisos **Banear miembros** y **Gestionar roles**.
 
 ## 📢 Compartir una respuesta con el equipo {#public}

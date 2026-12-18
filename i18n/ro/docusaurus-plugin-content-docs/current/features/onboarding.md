@@ -71,7 +71,7 @@ Butonul „**Aspect**”, din „**Conținutul mesajului**”, deschide o fereas
 | Setare | Alegeri |
 |---|---|
 | „**Formatul mesajului**” | „**Embed**” *(implicit)*: formatul clasic, textul și cardul într-un embed. „**Componente V2**”: textul, cardul și butoanele într-un singur bloc, cu noul aspect al Discord. |
-| „**Fundalul cardului**” | „**RaidProtect**” *(implicit)*: gradientul RaidProtect. „**Uni deschis**” sau „**Uni închis**”: un fundal uni, fără gradient. „**Culoare personalizată**” (**Premium**): culoarea ta preferată, scrisă în hexazecimal în „**Culoarea fundalului (premium)**” (de exemplu `#5865F2`). |
+| „**Fundalul cardului**” | „**RaidProtect**” *(implicit)*: gradientul RaidProtect. „**Uni deschis**” sau „**Uni închis**”: un fundal uni, fără gradient. „**Culoare personalizată**” (**Premium**): culoarea ta preferată, cu selectorul de culori „**Culoarea fundalului (premium)**”. |
 
 Fără Premium, o culoare personalizată nu este salvată, dar celelalte alegeri ale tale sunt.
 
@@ -102,7 +102,7 @@ Dacă serverul tău are un Ghid al serverului cu acțiuni, „**Gestionează but
 
 ### Culoare <span className="badge-premium">Premium</span> {#welcome-color}
 
-Cu [Premium](/ro/premium), fă clic pe „**Culoare**” în „**Conținutul mesajului**” ca să alegi culoarea barei din stânga mesajului: o culoare RaidProtect din listă sau un cod hexazecimal (de exemplu `#D35F5F`). Fără o alegere, mesajul preia culoarea poreclei botului, dacă l-ai [personalizat](/ro/premium), altfel culoarea implicită. Cardul de bun venit este nuanțat cu aceeași culoare.
+Cu [Premium](/ro/premium), fă clic pe „**Culoare**” în „**Conținutul mesajului**” ca să alegi culoarea barei din stânga mesajului: o culoare RaidProtect din listă sau orice culoare cu selectorul de culori „**Culoare personalizată**”. Dacă o schimbi, înlocuiește culoarea aleasă din listă. Fără o alegere, mesajul preia culoarea poreclei botului, dacă l-ai [personalizat](/ro/premium), altfel culoarea implicită. Cardul de bun venit este nuanțat cu aceeași culoare.
 
 ### Aflux și raiduri {#welcome-raid}
 

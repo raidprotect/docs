@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Szczegółowa lista zmian wprowadzonych w RaidProtect.
 
+## 3.11.0 AutoMod Discord (17.12.2026) {#3-11-0}
+
+W 17. dniu kalendarza adwentowego filtry AutoMod Discorda ustawia się z poziomu RaidProtect.
+
+- [Filtry Discorda](./features/automod.md#discord): filtry AutoMod Discorda (spam wzmianek, spam i oznaczone słowa) ustawisz w `/settings` > Ochrona > Automod > Filtry Discorda.
+- Spam wzmianek: wiadomość z większą liczbą wzmianek niż ustawiona (od 1 do 50) jest blokowana, razem z wykrywaniem rajdów wzmianek przez Discord.
+- Oznaczone słowa: wybierz listy Discorda i słowa do dopuszczenia.
+- Dla każdego filtra: wykluczone role i kanały, komunikat wyświetlany autorowi, kanał alertu i kara RaidProtect (ostrzeżenie, timeout, wyciszenie, jail, wyrzucenie, softban lub ban).
+- Filtr ustawiony już w Discordzie jest przejmowany wraz ze swoimi ustawieniami i nigdy nie jest zastępowany. Zmiany trafiają do Discorda po zapisaniu.
+- Nowe komponenty Discorda: selektor kolorów dla [kolorów wiadomości powitalnej](./features/onboarding.md#welcome-color) oraz menu „...” w [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [alertach o podwójnych kontach](./features/alt-accounts.md#alerts) i [szczegółach kary](./features/sanctions.mdx#info).
+- Poprawki, by działało szybciej i bez błędów.
+
 ## 3.10.0 Rosetta Update (16.12.2026) {#3-10-0}
 
 W 16. dniu kalendarza adwentowego RaidProtect trafia do wszystkich języków Discorda, razem z antyspamem wątków. Szczegóły znajdziesz w [naszym artykule](/blog/3.10.0-rosetta-update).

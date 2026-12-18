@@ -58,13 +58,15 @@ Folosește comanda: ```/sanctions info (id) [public]```
 
 ![Captură de ecran cu informațiile unei sancțiuni](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
+Meniul „...” de lângă titlul fișei cuprinde „**Modifică**”, „**Transformă în jail**” (pentru un ban în curs) și „**Șterge**”, în funcție de permisiunile tale. Când o singură acțiune este posibilă, rămâne un simplu buton.
+
 ### Transformă un ban în jail {#ban-to-jail}
 
-Sub fișa unui ban în curs (permanent sau temporar, dar neterminat încă), butonul „**Transformă în jail**” ridică banul Discord ca membrul să poată reveni și îl pune în [jail](#jail) imediat ce revine, înainte de captcha și de mesajul de bun venit.
+În meniul „...” al fișei unui ban în curs (permanent sau temporar, dar neterminat încă), „**Transformă în jail**” ridică banul Discord ca membrul să poată reveni și îl pune în [jail](#jail) imediat ce revine, înainte de captcha și de mesajul de bun venit.
 
 - O fereastră rezumă modificarea: confirmă cu „**Ridică banul, jail la revenire**”.
 - Sancțiunea își păstrează motivul, moderatorul și data de început. Un ban temporar devine un jail care se termină la aceeași dată, iar un ban permanent devine un jail permanent.
-- Butonul apare doar pentru membrii care au permisiunile **Interzice accesul membrilor** și **Pune membri în timeout**, precum și pentru proprietarul serverului.
+- Acțiunea apare doar pentru membrii care au permisiunile **Interzice accesul membrilor** și **Pune membri în timeout**, precum și pentru proprietarul serverului.
 - Este nevoie de un [rol de jail](#jail) configurat, plasat sub rolul RaidProtect. RaidProtect are nevoie de permisiunile **Interzice accesul membrilor** și **Gestionează rolurile**.
 
 ## 📢 Distribuie un răspuns echipei {#public}

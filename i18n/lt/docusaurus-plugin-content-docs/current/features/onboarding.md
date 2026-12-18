@@ -71,7 +71,7 @@ Mygtukas „**Išvaizda**“ skiltyje „**Žinutės turinys**“ atidaro langą
 | Nustatymas | Pasirinkimai |
 |---|---|
 | „**Žinutės formatas**“ | „**Embed**“ *(numatytasis)*: įprastas formatas, tekstas ir kortelė embed bloke. „**Components V2**“: tekstas, kortelė ir mygtukai viename bloke su nauju Discord maketu. |
-| „**Kortelės fonas**“ | „**RaidProtect**“ *(numatytasis)*: RaidProtect gradientas. „**Vienspalvis šviesus**“ arba „**Vienspalvis tamsus**“: vienspalvis fonas be gradiento. „**Pasirinktinė spalva**“ (**Premium**): Jūsų pasirinkta spalva, įvedama šešioliktainiu kodu lauke „**Fono spalva (premium)**“ (pavyzdžiui, `#5865F2`). |
+| „**Kortelės fonas**“ | „**RaidProtect**“ *(numatytasis)*: RaidProtect gradientas. „**Vienspalvis šviesus**“ arba „**Vienspalvis tamsus**“: vienspalvis fonas be gradiento. „**Pasirinktinė spalva**“ (**Premium**): Jūsų pasirinkta spalva, su spalvų parinkikliu „**Fono spalva (premium)**“. |
 
 Be Premium pasirinktinė spalva neišsaugoma, bet kiti Jūsų pasirinkimai išsaugomi.
 
@@ -102,7 +102,7 @@ Jei Jūsų serveris turi serverio gidą (Server Guide) su veiksmais, „**Tvarky
 
 ### Spalva <span className="badge-premium">Premium</span> {#welcome-color}
 
-Su [Premium](/lt/premium) skiltyje „**Žinutės turinys**“ spustelėkite „**Spalva**“, kad pasirinktumėte juostos kairėje nuo žinutės spalvą: sąraše esančią RaidProtect spalvą arba šešioliktainį kodą (pavyzdžiui, `#D35F5F`). Nieko nepasirinkus, žinutė perima boto slapyvardžio spalvą, jei jį [pritaikėte](/lt/premium), o jei ne, numatytąją spalvą. Sveikinimo kortelė nuspalvinama ta pačia spalva.
+Su [Premium](/lt/premium) skiltyje „**Žinutės turinys**“ spustelėkite „**Spalva**“, kad pasirinktumėte juostos kairėje nuo žinutės spalvą: sąraše esančią RaidProtect spalvą arba bet kurią spalvą spalvų parinkikliu „**Pasirinktinė spalva**“. Jei ją pakeisite, ji pakeičia sąraše pasirinktą spalvą. Nieko nepasirinkus, žinutė perima boto slapyvardžio spalvą, jei jį [pritaikėte](/lt/premium), o jei ne, numatytąją spalvą. Sveikinimo kortelė nuspalvinama ta pačia spalva.
 
 ### Antplūdis ir reidai {#welcome-raid}
 

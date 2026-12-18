@@ -38,7 +38,7 @@ Ganti `[user]` dan `[other]` dengan mention atau [ID](../guides/id.mdx) akun yan
 Dari panel sebuah grup:
 
 - "**Tautkan anggota**" menambahkan akun ke grup: anggota server, atau ID Discord akun yang tidak ada di server.
-- Pemilih "**Ubah akun dalam grup**" membuka jendela untuk menjadikan akun itu "**Akun utama grup**" atau "**Keluarkan akun ini dari grup**". Akun yang dikeluarkan tidak lagi diperlakukan sebagai orang yang sama, tetapi jika sudah di-ban bersama grup, ban-nya tetap berlaku.
+- Setiap akun punya menu “...”: "**Akun utama**" menjadikannya akun yang tetap ada saat [Satu akun per orang](#single-account) aktif, "**Buka /alt miliknya**" menampilkan panelnya, dan "**Keluarkan dari grup**" memutus tautan. Akun yang dikeluarkan tidak lagi diperlakukan sebagai orang yang sama, tetapi jika sudah di-ban bersama grup, ban-nya tetap berlaku.
 
 Kamu juga bisa melihat akun terkait milik seorang anggota di [tampilan moderasi `/modview`](./moderation.mdx#modview), dengan tombol "**Kelola**".
 
@@ -131,7 +131,7 @@ Ambang peringatan selalu lebih rendah daripada ambang tautan otomatis.
 
 **Kanal dan peran:** pilih "**Kanal peringatan**" (opsional: jika tidak, kanal [laporan](./reports.md), lalu log captcha, tanpa mention) dan "**Mention**": sebuah peran, @everyone, atau @here. Kotak "**Buat kanal**" dan "**Buat peran**" membiarkan RaidProtect membuat kanal #peringatan-akun-ganda yang tertutup untuk @everyone, dan peran "Peringatan akun ganda"; kotak yang dicentang lebih diutamakan daripada kanal atau peran yang dipilih. Peran itu diberi tahu pada tersangka pertama, lalu setiap 5 peringatan atau setiap jam.
 
-Dalam sebuah peringatan, setiap akun yang kemungkinan terkait punya barisnya sendiri: "**Tautkan**" + "**Tetap tidak tertaut**" untuk sebuah keraguan, "**Lepas tautan**" + "**Tetap tertaut**" untuk tautan yang dipasang otomatis. Satu klik mengganti pasangan tombol itu dengan hasilnya dan nama orang yang memutuskan; peringatan dianggap selesai setelah semua barisnya ditangani.
+Dalam sebuah peringatan, setiap akun yang kemungkinan terkait punya barisnya sendiri dan menu “...”-nya: "**Tautkan**" atau "**Tetap tidak tertaut**" untuk sebuah keraguan, "**Lepas tautan**" atau "**Tetap tertaut**" untuk tautan yang dipasang otomatis. Satu pilihan mengganti menu itu dengan hasilnya dan nama orang yang memutuskan; peringatan dianggap selesai setelah semua barisnya ditangani.
 
 ## Pertanyaan yang sering diajukan {#faq}
 

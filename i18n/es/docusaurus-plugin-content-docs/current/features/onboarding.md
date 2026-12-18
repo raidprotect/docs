@@ -71,7 +71,7 @@ El botón “**Apariencia**”, en “**Contenido del mensaje**”, abre una ven
 | Ajuste | Opciones |
 |---|---|
 | “**Formato del mensaje**” | “**Embed**” *(por defecto)*: el formato clásico, el texto y la tarjeta en un embed. “**Componentes V2**”: el texto, la tarjeta y los botones en un solo bloque, con el nuevo diseño de Discord. |
-| “**Fondo de la tarjeta**” | “**RaidProtect**” *(por defecto)*: el degradado de RaidProtect. “**Liso claro**” o “**Liso oscuro**”: un fondo liso, sin degradado. “**Color personalizado**” (**Premium**): el color que prefieras, introducido en hexadecimal en “**Color del fondo (premium)**” (por ejemplo `#5865F2`). |
+| “**Fondo de la tarjeta**” | “**RaidProtect**” *(por defecto)*: el degradado de RaidProtect. “**Liso claro**” o “**Liso oscuro**”: un fondo liso, sin degradado. “**Color personalizado**” (**Premium**): el color que prefieras, con el selector de colores “**Color del fondo (premium)**”. |
 
 Sin Premium, un color personalizado no se guarda, pero tus demás elecciones sí.
 
@@ -102,7 +102,7 @@ Si tu servidor tiene una guía del servidor (Server Guide) con acciones, “**Ge
 
 ### Color <span className="badge-premium">Premium</span> {#welcome-color}
 
-Con el [Premium](/es/premium), haz clic en “**Color**” en “**Contenido del mensaje**” para elegir el color de la barra a la izquierda del mensaje: un color RaidProtect de la lista, o un código hexadecimal (por ejemplo `#D35F5F`). Sin elección, el mensaje adopta el color del apodo del bot si lo has [personalizado](/es/premium); si no, el color por defecto. La tarjeta de bienvenida se tiñe del mismo color.
+Con el [Premium](/es/premium), haz clic en “**Color**” en “**Contenido del mensaje**” para elegir el color de la barra a la izquierda del mensaje: un color RaidProtect de la lista, o cualquier color con el selector de colores “**Color personalizado**”. Si lo cambias, sustituye al color de la lista. Sin elección, el mensaje adopta el color del apodo del bot si lo has [personalizado](/es/premium); si no, el color por defecto. La tarjeta de bienvenida se tiñe del mismo color.
 
 ### Afluencia y raids {#welcome-raid}
 

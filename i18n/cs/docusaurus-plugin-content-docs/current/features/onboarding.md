@@ -71,7 +71,7 @@ Tlačítko „**Vzhled**“ v „**Obsah zprávy**“ otevře okno se dvěma na
 | Nastavení | Možnosti |
 |---|---|
 | „**Formát zprávy**“ | „**Embed**“ *(výchozí)*: klasický formát, text a karta v embedu. „**Komponenty V2**“: text, karta a tlačítka v jednom bloku, s novým rozložením Discordu. |
-| „**Pozadí karty**“ | „**RaidProtect**“ *(výchozí)*: přechod RaidProtectu. „**Jednobarevné světlé**“ nebo „**Jednobarevné tmavé**“: jednobarevné pozadí bez přechodu. „**Vlastní barva**“ (**Premium**): barva podle vašeho výběru, zadaná v hexadecimálním tvaru v „**Barva pozadí (premium)**“ (například `#5865F2`). |
+| „**Pozadí karty**“ | „**RaidProtect**“ *(výchozí)*: přechod RaidProtectu. „**Jednobarevné světlé**“ nebo „**Jednobarevné tmavé**“: jednobarevné pozadí bez přechodu. „**Vlastní barva**“ (**Premium**): barva podle vašeho výběru, s výběrem barev „**Barva pozadí (premium)**“. |
 
 Bez Premium se vlastní barva neuloží, ostatní vaše volby ano.
 
@@ -102,7 +102,7 @@ Pokud má váš server průvodce serverem (Server Guide) s akcemi, nabízí „
 
 ### Barva <span className="badge-premium">Premium</span> {#welcome-color}
 
-S [Premium](/cs/premium) klikněte v „**Obsah zprávy**“ na „**Barva**“ a vyberte barvu pruhu vlevo od zprávy: barvu RaidProtectu ze seznamu, nebo hexadecimální kód (například `#D35F5F`). Pokud nic nevyberete, zpráva převezme barvu přezdívky bota, pokud jste ho [přizpůsobili](/cs/premium), jinak výchozí barvu. Uvítací karta je odstíněna stejnou barvou.
+S [Premium](/cs/premium) klikněte v „**Obsah zprávy**“ na „**Barva**“ a vyberte barvu pruhu vlevo od zprávy: barvu RaidProtectu ze seznamu, nebo libovolnou barvu pomocí výběru barev „**Vlastní barva**“. Pokud ji změníte, nahradí barvu ze seznamu. Pokud nic nevyberete, zpráva převezme barvu přezdívky bota, pokud jste ho [přizpůsobili](/cs/premium), jinak výchozí barvu. Uvítací karta je odstíněna stejnou barvou.
 
 ### Nával a raidy {#welcome-raid}
 

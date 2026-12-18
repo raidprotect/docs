@@ -58,13 +58,15 @@ Zamijenite `(id)` identifikatorom sankcije koju želite pregledati. Dodajte `[pu
 
 ![Snimka zaslona informacija o sankciji](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
+Izbornik „...“ pokraj naslova kartice okuplja „**Izmijeni**“, „**Pretvori u jail**“ (za ban koji je u tijeku) i „**Izbriši**“, ovisno o vašim dopuštenjima. Kad je moguća samo jedna radnja, ostaje obični gumb.
+
 ### Pretvaranje bana u jail {#ban-to-jail}
 
-Ispod kartice bana koji je u tijeku (trajnog ili privremenog koji još nije završio) gumb „**Pretvori u jail**“ skida Discordov ban kako bi se član mogao vratiti i stavlja ga u [jail](#jail) čim se vrati, prije captche i poruke dobrodošlice.
+U izborniku „...“ kartice bana koji je u tijeku (trajnog ili privremenog koji još nije završio) „**Pretvori u jail**“ skida Discordov ban kako bi se član mogao vratiti i stavlja ga u [jail](#jail) čim se vrati, prije captche i poruke dobrodošlice.
 
 - Prozor sažima promjenu: potvrdite s „**Skini ban, jail pri povratku**“.
 - Sankcija zadržava svoj razlog, moderatora i datum početka. Privremeni ban postaje jail koji završava istog datuma, a trajni ban postaje trajni jail.
-- Gumb se prikazuje samo članovima koji imaju dopuštenja **Zabrana članova** i **Privremeno isključivanje članova** te vlasniku poslužitelja.
+- Radnja se prikazuje samo članovima koji imaju dopuštenja **Zabrana članova** i **Privremeno isključivanje članova** te vlasniku poslužitelja.
 - Potrebna je postavljena [uloga jaila](#jail), smještena ispod uloge RaidProtecta. RaidProtectu su potrebna dopuštenja **Zabrana članova** i **Upravljanje ulogama**.
 
 ## 📢 Dijeljenje odgovora s timom {#public}

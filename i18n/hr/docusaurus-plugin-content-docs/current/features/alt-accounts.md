@@ -38,7 +38,7 @@ Zamijenite `[user]` i `[other]` spominjanjem ili [ID-om](../guides/id.mdx) želj
 Iz ploče skupine:
 
 - „**Poveži člana**“ dodaje račun u skupinu: člana poslužitelja ili Discord ID računa koji nije na poslužitelju.
-- Birač „**Uredi račun skupine**“ otvara prozor u kojem ga možete postaviti kao „**Glavni račun skupine**“ ili „**Ukloni ovaj račun iz skupine**“. Uklonjeni račun više se ne tretira kao ista osoba, ali ako je baniran sa skupinom, ostaje baniran.
+- Svaki račun ima svoj izbornik „...“: „**Glavni račun**“ od njega čini račun koji ostaje kad je uključeno [Jedan račun po osobi](#single-account), „**Otvori njegov /alt**“ prikazuje njegovu ploču, a „**Ukloni iz skupine**“ prekida vezu. Uklonjeni račun više se ne tretira kao ista osoba, ali ako je baniran sa skupinom, ostaje baniran.
 
 Povezane račune člana pronaći ćete i u [moderacijskom prikazu `/modview`](./moderation.mdx#modview), s gumbom „**Upravljaj**“.
 
@@ -131,7 +131,7 @@ Prag upozorenja ostaje strogo ispod praga automatske veze.
 
 **Kanal i uloga:** odaberite „**Kanal upozorenja**“ (neobavezno: inače kanal [prijava](./reports.md), zatim zapisnici captche, bez spominjanja) i „**Spominjanje**“: ulogu, @everyone ili @here. Kvačice „**Stvori kanal**“ i „**Stvori ulogu**“ dopuštaju RaidProtectu da stvori kanal #upozorenja-dupli-racuni, zatvoren za @everyone, i ulogu „Upozorenja dupli računi“; označena kvačica ima prednost pred odabranim kanalom ili ulogom. Uloga se obavještava pri prvom sumnjivcu, zatim svakih 5 upozorenja ili svaki sat.
 
-U upozorenju svaki vjerojatni račun ima svoj redak: „**Poveži**“ + „**Zadrži nepovezano**“ za sumnju, „**Odvoji**“ + „**Zadrži povezano**“ za automatski postavljenu vezu. Jedan klik zamjenjuje par ishodom i imenom osobe koja je odlučila; upozorenje je riješeno kad su riješeni svi njegovi retci.
+U upozorenju svaki vjerojatni račun ima svoj redak i svoj izbornik „...“: „**Poveži**“ ili „**Zadrži nepovezano**“ za sumnju, „**Odvoji**“ ili „**Zadrži povezano**“ za automatski postavljenu vezu. Jedan odabir zamjenjuje izbornik ishodom i imenom osobe koja je odlučila; upozorenje je riješeno kad su riješeni svi njegovi retci.
 
 ## Često postavljana pitanja {#faq}
 

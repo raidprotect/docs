@@ -58,13 +58,15 @@ Ersätt `(id)` med ID:t för den sanktion du vill se. Lägg till `[public]` för
 
 ![Skärmbild av information om en sanktion](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
+Menyn ”...” bredvid kortets rubrik samlar ”**Ändra**”, ”**Gör om till jail**” (för en pågående ban) och ”**Radera**”, beroende på dina behörigheter. När bara en åtgärd är möjlig förblir den en vanlig knapp.
+
 ### Gör om en ban till jail {#ban-to-jail}
 
-Under kortet för en pågående ban (permanent, eller tillfällig och inte slut än) finns knappen ”**Gör om till jail**”. Den häver Discord-bannet så att medlemmen kan komma tillbaka, och sätter medlemmen i [jail](#jail) direkt vid återkomsten, före captchan och välkomstmeddelandet.
+I menyn ”...” på kortet för en pågående ban (permanent, eller tillfällig och inte slut än) finns ”**Gör om till jail**”. Den häver Discord-bannet så att medlemmen kan komma tillbaka, och sätter medlemmen i [jail](#jail) direkt vid återkomsten, före captchan och välkomstmeddelandet.
 
 - Ett fönster sammanfattar ändringen: bekräfta med ”**Häv bannet, jail vid återkomst**”.
 - Sanktionen behåller sin orsak, sin moderator och sitt startdatum. En tillfällig ban blir en jail som tar slut samma dag, en permanent ban blir en permanent jail.
-- Knappen visas bara för medlemmar som har behörigheterna **Banna medlemmar** och **Tidsgränsa medlemmar**, samt för serverns ägare.
+- Åtgärden visas bara för medlemmar som har behörigheterna **Banna medlemmar** och **Tidsgränsa medlemmar**, samt för serverns ägare.
 - En konfigurerad [jailroll](#jail) krävs, placerad under RaidProtects roll. RaidProtect behöver behörigheterna **Banna medlemmar** och **Hantera roller**.
 
 ## 📢 Dela ett svar med teamet {#public}

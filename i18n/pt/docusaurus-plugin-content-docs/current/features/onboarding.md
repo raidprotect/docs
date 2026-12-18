@@ -71,7 +71,7 @@ O botão “**Aparência**”, em “**Conteúdo da mensagem**”, abre uma jane
 | Configuração | Opções |
 |---|---|
 | “**Formato da mensagem**” | “**Embed**” *(padrão)*: o formato clássico, o texto e o cartão em um embed. “**Componentes V2**”: o texto, o cartão e os botões em um único bloco, com o novo layout do Discord. |
-| “**Fundo do cartão**” | “**RaidProtect**” *(padrão)*: o degradê RaidProtect. “**Liso claro**” ou “**Liso escuro**”: um fundo liso, sem degradê. “**Cor personalizada**” (**Premium**): a cor de sua escolha, digitada em hexadecimal em “**Cor do fundo (premium)**” (por exemplo `#5865F2`). |
+| “**Fundo do cartão**” | “**RaidProtect**” *(padrão)*: o degradê RaidProtect. “**Liso claro**” ou “**Liso escuro**”: um fundo liso, sem degradê. “**Cor personalizada**” (**Premium**): a cor de sua escolha, com o seletor de cores “**Cor do fundo (premium)**”. |
 
 Sem Premium, uma cor personalizada não é salva, mas as suas outras escolhas são.
 
@@ -102,7 +102,7 @@ Se o seu servidor tem um guia do servidor (Server Guide) com ações, “**Geren
 
 ### Cor <span className="badge-premium">Premium</span> {#welcome-color}
 
-Com o [Premium](/pt/premium), clique em “**Cor**” em “**Conteúdo da mensagem**” para escolher a cor da barra à esquerda da mensagem: uma cor RaidProtect da lista, ou um código hexadecimal (por exemplo `#D35F5F`). Sem escolha, a mensagem usa a cor do apelido do bot se você o [personalizou](/pt/premium), caso contrário a cor padrão. O cartão de boas-vindas é tingido com a mesma cor.
+Com o [Premium](/pt/premium), clique em “**Cor**” em “**Conteúdo da mensagem**” para escolher a cor da barra à esquerda da mensagem: uma cor RaidProtect da lista, ou qualquer cor com o seletor de cores “**Cor personalizada**”. Se você a alterar, ela substitui a cor da lista. Sem escolha, a mensagem usa a cor do apelido do bot se você o [personalizou](/pt/premium), caso contrário a cor padrão. O cartão de boas-vindas é tingido com a mesma cor.
 
 ### Afluxo e raids {#welcome-raid}
 

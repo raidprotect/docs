@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新的详细列表。
 
+## 3.11.0 AutoMod Discord（2026/12/17） {#3-11-0}
+
+在降临节日历的第 17 天，Discord 的 AutoMod 过滤器可以直接在 RaidProtect 中配置。
+
+- [Discord 过滤器](./features/automod.md#discord)：Discord 的 AutoMod 过滤器（提及垃圾信息、垃圾信息和标记词语）可在 `/settings` > 防护 > Automod > Discord 过滤器中配置。
+- 提及垃圾信息：提及次数超过上限（1 到 50）的消息会被拦截，并支持 Discord 的提及袭击检测。
+- 标记词语：选择 Discord 的列表和允许的词语。
+- 每个过滤器都可设置：豁免的角色和频道、显示给发送者的消息、警报频道，以及 RaidProtect 的处罚（警告、超时、禁言、监禁、踢出、软封禁或封禁）。
+- 已在 Discord 中配置的过滤器会连同其设置一并沿用，绝不会被替换。更改会在保存时同步到 Discord。
+- Discord 的新组件：用于[欢迎消息颜色](./features/onboarding.md#welcome-color)的选色器，以及 [`/display`](./features/display.mdx#edit)、[`/alt`](./features/alt-accounts.md)、[多账号提醒](./features/alt-accounts.md#alerts)和[处罚详情](./features/sanctions.mdx#info)中的“...”菜单。
+- 修复了一些问题，以提升速度并避免出错。
+
 ## 3.10.0 Rosetta Update（2026/12/16） {#3-10-0}
 
 在降临节日历的第 16 天，RaidProtect 支持 Discord 的所有语言，并新增子区的 Antispam。详情见[我们的文章](/blog/3.10.0-rosetta-update)。

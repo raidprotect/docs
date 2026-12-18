@@ -38,7 +38,7 @@ Hãy thay `[thanhvien]` và `[khac]` bằng lượt nhắc đến hoặc [ID](..
 Từ bảng điều khiển của một nhóm:
 
 - “**Liên kết thành viên**” thêm một tài khoản vào nhóm: một thành viên của máy chủ, hoặc ID Discord của một tài khoản không có trên máy chủ.
-- Bộ chọn “**Chỉnh sửa một tài khoản của nhóm**” mở một cửa sổ để đặt nó làm “**Tài khoản chính của nhóm**” hoặc “**Gỡ tài khoản này khỏi nhóm**”. Một tài khoản bị gỡ không còn được coi là cùng một người, nhưng nếu nó đã bị cấm cùng nhóm thì vẫn bị cấm.
+- Mỗi tài khoản có menu “...” riêng: “**Tài khoản chính**” đặt nó làm tài khoản ở lại khi [Mỗi người một tài khoản](#single-account) đang bật, “**Mở /alt của tài khoản này**” hiển thị bảng của nó và “**Gỡ khỏi nhóm**” cắt liên kết. Một tài khoản bị gỡ không còn được coi là cùng một người, nhưng nếu nó đã bị cấm cùng nhóm thì vẫn bị cấm.
 
 Bạn cũng thấy các tài khoản liên kết của một thành viên trong [chế độ xem kiểm duyệt `/modview`](./moderation.mdx#modview), với nút “**Quản lý**”.
 
@@ -131,7 +131,7 @@ Ngưỡng cảnh báo luôn thấp hơn hẳn ngưỡng tự động liên kết
 
 **Kênh và vai trò:** chọn “**Kênh cảnh báo**” (tùy chọn: nếu không, dùng kênh [báo cáo](./reports.md), rồi đến nhật ký của captcha, không nhắc ai) và “**Nhắc đến**”: một vai trò, @everyone hoặc @here. Các ô “**Tạo kênh**” và “**Tạo vai trò**” để RaidProtect tạo một kênh #cảnh-báo-tài-khoản-phụ, đóng với @everyone, và một vai trò “Cảnh báo tài khoản phụ”; ô được chọn sẽ thắng kênh hoặc vai trò đã chọn. Vai trò được nhắc ở nghi vấn đầu tiên, rồi cứ sau 5 cảnh báo hoặc mỗi giờ.
 
-Trong một cảnh báo, mỗi tài khoản có thể có một dòng riêng: “**Liên kết**” + “**Giữ không liên kết**” cho một nghi ngờ, “**Hủy liên kết**” + “**Giữ liên kết**” cho một liên kết được áp dụng tự động. Một lần nhấp thay cặp nút bằng kết quả và tên người đã quyết định; cảnh báo được xử lý khi mọi dòng của nó đều đã xử lý.
+Trong một cảnh báo, mỗi tài khoản có thể có một dòng riêng kèm menu “...”: “**Liên kết**” hoặc “**Giữ không liên kết**” cho một nghi ngờ, “**Hủy liên kết**” hoặc “**Giữ liên kết**” cho một liên kết được áp dụng tự động. Một lựa chọn thay menu bằng kết quả và tên người đã quyết định; cảnh báo được xử lý khi mọi dòng của nó đều đã xử lý.
 
 ## Câu hỏi thường gặp {#faq}
 

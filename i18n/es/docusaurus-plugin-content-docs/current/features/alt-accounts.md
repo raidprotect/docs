@@ -38,7 +38,7 @@ Reemplaza `[miembro]` y `[otra]` con la mención o el [identificador](../guides/
 Desde el panel de un grupo:
 
 - “**Vincular un miembro**” añade una cuenta al grupo: un miembro del servidor, o el identificador de Discord de una cuenta ausente del servidor.
-- El selector “**Modificar una cuenta del grupo**” abre una ventana para convertirla en la “**Cuenta principal del grupo**” o para “**Quitar esta cuenta del grupo**”. Una cuenta quitada deja de tratarse como la misma persona, pero si fue baneada junto con el grupo, sigue baneada.
+- Cada cuenta tiene su menú “...”: “**Cuenta principal**” la convierte en la cuenta que permanece cuando [Una sola cuenta por persona](#single-account) está activo, “**Abrir su /alt**” muestra su panel y “**Quitar del grupo**” rompe el vínculo. Una cuenta quitada deja de tratarse como la misma persona, pero si fue baneada junto con el grupo, sigue baneada.
 
 También encuentras las cuentas vinculadas de un miembro en la [vista de moderación `/modview`](./moderation.mdx#modview), con el botón “**Gestionar**”.
 
@@ -131,7 +131,7 @@ El umbral de alerta se mantiene estrictamente por debajo del umbral de vínculo 
 
 **Canal y rol:** elige el “**Canal de alerta**” (opcional: si no, el canal de [reportes](./reports.md), y luego los logs del captcha, sin mención) y la “**Mención**”: un rol, @everyone o @here. Las casillas “**Crear el canal**” y “**Crear el rol**” dejan que RaidProtect cree un canal #alertas-cuentas-duplicadas, cerrado a @everyone, y un rol “Alertas cuentas duplicadas”; una casilla marcada prevalece sobre el canal o el rol seleccionado. Se avisa al rol en la primera sospecha, y luego cada 5 alertas o cada hora.
 
-En una alerta, cada cuenta probable tiene su línea: “**Vincular**” + “**Mantenida sin vincular**” para una duda, “**Desvincular**” + “**Mantenida vinculada**” para un vínculo puesto de oficio. Un clic sustituye el par por el resultado y el nombre de quien decidió; la alerta se da por tratada cuando todas sus líneas lo están.
+En una alerta, cada cuenta probable tiene su línea y su menú “...”: “**Vincular**” o “**Mantenida sin vincular**” para una duda, “**Desvincular**” o “**Mantenida vinculada**” para un vínculo puesto de oficio. Una elección sustituye el menú por el resultado y el nombre de quien decidió; la alerta se da por tratada cuando todas sus líneas lo están.
 
 ## Preguntas frecuentes {#faq}
 

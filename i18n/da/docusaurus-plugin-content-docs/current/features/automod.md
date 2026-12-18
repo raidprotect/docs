@@ -1,6 +1,6 @@
 ---
 title: Automod
-description: "RaidProtects Automod fjerner automatisk svindelbilleder, filer med afviste filtypenavne og henvisninger til andre Discord-servere: invitationer, videresendte beskeder, kanal- eller begivenhedslinks og servertags."
+description: "RaidProtects Automod indstiller filtrene i Discords AutoMod (omtale-spam, spam, markerede ord) og fjerner automatisk svindelbilleder, filer med afviste filtypenavne og henvisninger til andre Discord-servere: invitationer, videresendte beskeder, kanal- eller begivenhedslinks og servertags."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
@@ -20,6 +20,47 @@ Sådan åbner du den:
 :::tip
 Så længe et filter er deaktiveret, minder bunden af dets skærm om det: »**Filteret er deaktiveret**: reglerne ovenfor gælder ikke« med en knap »**Aktivér**«.
 :::
+
+## 🛡️ Discords filtre {#discord}
+
+**Discords filtre** er de tre filtre i Discords AutoMod, indstillet fra RaidProtect. Discord anvender dem selv: beskeden blokeres, før den sendes, og ingen ser den.
+
+- **Omtale-spam**: blokerer en besked, der omtaler for mange medlemmer og roller på én gang.
+- **Spam**: blokerer beskeder, som Discord genkender som spam. Discord afgør selv, hvad der er spam.
+- **Markerede ord**: blokerer ordene på de lister, som Discord holder opdateret.
+
+Du åbner dem ved at klikke på »**Indstil**« ud for »**Discords filtre**« i Automod og derefter vælge et filter. Hvert filter aktiveres med sin kontakt. Et filter, der aldrig er indstillet, starter deaktiveret.
+
+:::warning
+RaidProtect har brug for tilladelsen **Administrer server** for at oprette og ændre Discords AutoMod-regler.
+:::
+
+### Omtale-spam {#discord-mentions}
+
+- »**Omtaler pr. besked**«: vælg højst 5, 10, 15, 20, 30 eller 50 omtaler pr. besked (20 som standard), eller klik på »**Tilpasset**« for et vilkårligt tal fra 1 til 50. Hvert medlem og hver rolle tæller én gang.
+- »**Opdagelse af omtale-raids**«: Discord opdager også omtaler, der sendes i serie over flere beskeder. Den er aktiveret som standard.
+
+### Markerede ord {#discord-words}
+
+- »**Discords lister**«: markér de lister, der skal blokeres, »**Grove ord**«, »**Seksuelt indhold**« og »**Fornærmelser og skældsord**«. De to sidste er markeret som standard.
+- »**Tilladte ord**«: ord, der aldrig blokeres, selv hvis de står på en liste. Ét ord pr. linje eller adskilt af kommaer, højst 60 tegn pr. ord og højst 1.000 ord. Discords jokertegn `*` accepteres.
+
+### Fælles indstillinger {#discord-common}
+
+Hvert filter har sine egne indstillinger:
+
+| Indstilling | Effekt |
+|---|---|
+| »**Undtagelser**« | De roller (højst 20) og kanaler eller kategorier (højst 25), som filteret lader passere. En kategori dækker alle sine kanaler. Discord tillader ikke at undtage et enkelt medlem. |
+| »**Besked til afsenderen**« | Den besked, som Discord viser til afsenderen af den blokerede besked. Lad feltet stå tomt for ikke at vise nogen. |
+| »**Alarmkanal**« | Kanalen, hvor Discord poster en alarm med den blokerede besked. Uden kanal ingen alarm. |
+| »**Sanktion**« | RaidProtect-sanktionen, der gives, når Discord blokerer en besked: advarsel, timeout (som standard 10 minutter), mute, jail, udsmidning, softban eller bandlysning. »**Ingen, kun blokeret besked**« sanktionerer ikke. |
+
+Ændringerne sendes til Discord, når du gemmer.
+
+### Regler, der allerede er oprettet i Discord {#discord-existing}
+
+Discord accepterer kun ét filter af hver type pr. server. Hvis du allerede har indstillet et i serverens indstillinger, overtager RaidProtect det med dets indstillinger og navn: det ændrer det, men erstatter det aldrig.
 
 ## 🖼️ Svindelbilleder {#images}
 

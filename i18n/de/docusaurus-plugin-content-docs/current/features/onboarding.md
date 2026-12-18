@@ -71,7 +71,7 @@ Die Schaltfläche „**Aussehen**“ unter „**Nachrichteninhalt**“ öffnet e
 | Einstellung | Auswahl |
 |---|---|
 | „**Nachrichtenformat**“ | „**Embed**“ *(Standard)*: das klassische Format, der Text und die Karte in einem Embed. „**Komponenten V2**“: der Text, die Karte und die Schaltflächen in einem einzigen Block, mit dem neuen Layout von Discord. |
-| „**Kartenhintergrund**“ | „**RaidProtect**“ *(Standard)*: der RaidProtect-Farbverlauf. „**Einfarbig hell**“ oder „**Einfarbig dunkel**“: ein einfarbiger Hintergrund ohne Farbverlauf. „**Eigene Farbe**“ (**Premium**): die Farbe Ihrer Wahl, als Hexadezimalcode in „**Hintergrundfarbe (Premium)**“ eingegeben (zum Beispiel `#5865F2`). |
+| „**Kartenhintergrund**“ | „**RaidProtect**“ *(Standard)*: der RaidProtect-Farbverlauf. „**Einfarbig hell**“ oder „**Einfarbig dunkel**“: ein einfarbiger Hintergrund ohne Farbverlauf. „**Eigene Farbe**“ (**Premium**): die Farbe Ihrer Wahl, mit dem Farbwähler „**Hintergrundfarbe (Premium)**“. |
 
 Ohne Premium wird eine eigene Farbe nicht gespeichert, Ihre anderen Einstellungen jedoch schon.
 
@@ -102,7 +102,7 @@ Hat Ihr Server einen Server-Guide mit Aktionen, bietet „**Schaltflächen verwa
 
 ### Farbe <span className="badge-premium">Premium</span> {#welcome-color}
 
-Mit [Premium](/de/premium) klicken Sie unter „**Nachrichteninhalt**“ auf „**Farbe**“, um die Farbe der Leiste links neben der Nachricht zu wählen: eine RaidProtect-Farbe aus der Liste oder einen Hexadezimalcode (zum Beispiel `#D35F5F`). Ohne Auswahl übernimmt die Nachricht die Farbe des Bot-Namens, wenn Sie es [angepasst](/de/premium) haben, andernfalls die Standardfarbe. Die Willkommenskarte wird in derselben Farbe getönt.
+Mit [Premium](/de/premium) klicken Sie unter „**Nachrichteninhalt**“ auf „**Farbe**“, um die Farbe der Leiste links neben der Nachricht zu wählen: eine RaidProtect-Farbe aus der Liste oder eine beliebige Farbe mit dem Farbwähler „**Eigene Farbe**“. Wenn Sie sie ändern, ersetzt sie die Farbe aus der Liste. Ohne Auswahl übernimmt die Nachricht die Farbe des Bot-Namens, wenn Sie es [angepasst](/de/premium) haben, andernfalls die Standardfarbe. Die Willkommenskarte wird in derselben Farbe getönt.
 
 ### Ansturm und Raids {#welcome-raid}
 

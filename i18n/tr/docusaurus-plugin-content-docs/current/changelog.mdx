@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
+## 3.11.0 AutoMod Discord (17.12.2026) {#3-11-0}
+
+Advent Takvimi'nin 17. gününde Discord'un AutoMod filtreleri RaidProtect'ten ayarlanıyor.
+
+- [Discord filtreleri](./features/automod.md#discord): Discord'un AutoMod filtreleri (mention spam'i, spam ve işaretli kelimeler) `/settings` > Koruma > Automod > Discord filtreleri bölümünden ayarlanır.
+- Mention spam'i: mention sayısı belirli bir sınırı (1 ile 50 arası) aşan bir mesaj, Discord'un mention baskını tespitiyle birlikte engellenir.
+- İşaretli kelimeler: Discord'un listelerini ve izin verilecek kelimeleri seçin.
+- Her filtre için: muaf tutulan roller ve kanallar, yazara gösterilen mesaj, uyarı kanalı ve RaidProtect yaptırımı (uyarı, timeout, mute, jail, atma, softban veya yasaklama).
+- Discord'da zaten ayarlanmış bir filtre ayarlarıyla birlikte devralınır, asla değiştirilmez. Değişiklikler kaydedildiğinde Discord'a gönderilir.
+- Discord'un yeni bileşenleri: [karşılama mesajının renkleri](./features/onboarding.md#welcome-color) için renk seçici ve [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [çift hesap uyarıları](./features/alt-accounts.md#alerts) ile [bir yaptırımın ayrıntısında](./features/sanctions.mdx#info) “...” menüleri.
+- Daha hızlı çalışmak ve hataları önlemek için düzeltmeler.
+
 ## 3.10.0 Rosetta Update (16.12.2026) {#3-10-0}
 
 Advent Takvimi'nin 16. gününde RaidProtect, Discord'un tüm dillerinde kullanılabilir hale geliyor ve konular için bir anti-spam da geliyor. Ayrıntılar [makalemizde](/blog/3.10.0-rosetta-update).

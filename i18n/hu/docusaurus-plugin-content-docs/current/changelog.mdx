@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Ismerd meg a RaidProtecten végrehajtott módosítások részletes listáját.
 
+## 3.11.0 AutoMod Discord (2026. 12. 17.) {#3-11-0}
+
+Az adventi naptár 17. napján a Discord AutoMod szűrői a RaidProtectből állíthatók be.
+
+- [A Discord szűrői](./features/automod.md#discord): a Discord AutoMod szűrői (említésspam, spam és megjelölt szavak) a `/settings` > Védelem > Automod > A Discord szűrői menüpontból állíthatók be.
+- Említésspam: az adott számnál (1 és 50 között) több említést tartalmazó üzenet blokkolva lesz, a Discord említésraid-felismerésével együtt.
+- Megjelölt szavak: válaszd ki a Discord listáit és az engedélyezendő szavakat.
+- Minden szűrőnél: kivett szerepkörök és csatornák, a szerzőnek megjelenített üzenet, riasztási csatorna és RaidProtect-szankció (figyelmeztetés, időkorlát, némítás, jail, kirúgás, softban vagy kitiltás).
+- A Discordban már beállított szűrőt a beállításaival együtt átvesszük, soha nem írjuk felül. A módosítások mentéskor kerülnek a Discordhoz.
+- Új Discord-komponensek: a színválasztó az [üdvözlőüzenet színeihez](./features/onboarding.md#welcome-color), valamint „...” menük a [`/display`](./features/display.mdx#edit), az [`/alt`](./features/alt-accounts.md), a [dupla fiók riasztások](./features/alt-accounts.md#alerts) és a [szankció adatlapja](./features/sanctions.mdx#info) esetében.
+- Javítások a gyorsabb működésért és a hibák elkerüléséért.
+
 ## 3.10.0 Rosetta Update (2026. 12. 16.) {#3-10-0}
 
 Az adventi naptár 16. napján a RaidProtect a Discord összes nyelvén elérhetővé válik, a szálak antispamjával együtt. A részletek [a cikkünkben](/blog/3.10.0-rosetta-update) olvashatók.

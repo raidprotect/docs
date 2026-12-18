@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Khám phá danh sách chi tiết các thay đổi đã được thực hiện trên RaidProtect.
 
+## 3.11.0 AutoMod Discord (17/12/2026) {#3-11-0}
+
+Vào ngày 17 của lịch Mùa Vọng, các bộ lọc AutoMod của Discord được cấu hình ngay từ RaidProtect.
+
+- [Bộ lọc của Discord](./features/automod.md#discord): các bộ lọc AutoMod của Discord (spam nhắc tên, spam và từ bị gắn cờ) được cấu hình từ `/settings` > Bảo vệ > Automod > Bộ lọc của Discord.
+- Spam nhắc tên: tin nhắn vượt quá một số lượt nhắc (từ 1 đến 50) bị chặn, kèm tính năng phát hiện raid nhắc tên của Discord.
+- Từ bị gắn cờ: chọn các danh sách của Discord và những từ được phép.
+- Với mỗi bộ lọc: vai trò và kênh được miễn, thông báo hiển thị cho tác giả, kênh cảnh báo và hình phạt của RaidProtect (cảnh cáo, timeout, mute, jail, đuổi, softban hoặc cấm).
+- Một bộ lọc đã được cấu hình trong Discord sẽ được tiếp nhận cùng các thiết lập của nó, không bao giờ bị thay thế. Các thay đổi được gửi đến Discord khi bạn lưu.
+- Các thành phần mới của Discord: bộ chọn màu cho [màu của tin nhắn chào mừng](./features/onboarding.md#welcome-color), và các menu “...” trong [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [cảnh báo tài khoản phụ](./features/alt-accounts.md#alerts) và [chi tiết của một hình phạt](./features/sanctions.mdx#info).
+- Các bản sửa lỗi giúp nhanh hơn và tránh sai sót.
+
 ## 3.10.0 Rosetta Update (16/12/2026) {#3-10-0}
 
 Vào ngày 16 của lịch Mùa Vọng, RaidProtect có mặt trong mọi ngôn ngữ của Discord, kèm chống spam cho chủ đề. Chi tiết nằm trong [bài viết của chúng tôi](/blog/3.10.0-rosetta-update).

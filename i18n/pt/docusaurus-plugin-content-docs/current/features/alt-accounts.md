@@ -38,7 +38,7 @@ Substitua `[membro]` e `[outra]` pela menção ou pelo [ID](../guides/id.mdx) da
 A partir do painel de um grupo:
 
 - “**Vincular um membro**” adiciona uma conta ao grupo: um membro do servidor, ou o ID do Discord de uma conta ausente do servidor.
-- O seletor “**Editar uma conta do grupo**” abre uma janela para torná-la a “**Conta principal do grupo**” ou “**Remover esta conta do grupo**”. Uma conta removida deixa de ser tratada como a mesma pessoa, mas se tiver sido banida com o grupo, continua banida.
+- Cada conta tem seu menu “...”: “**Conta principal**” a torna a conta que permanece quando [Uma conta por pessoa](#single-account) está ativo, “**Abrir o /alt dela**” exibe o painel dela e “**Remover do grupo**” desfaz o vínculo. Uma conta removida deixa de ser tratada como a mesma pessoa, mas se tiver sido banida com o grupo, continua banida.
 
 Você também encontra as contas vinculadas de um membro na [visão de moderação `/modview`](./moderation.mdx#modview), com o botão “**Gerenciar**”.
 
@@ -131,7 +131,7 @@ O limite de alerta permanece estritamente inferior ao limite de vínculo automá
 
 **Canal e cargo:** escolha o “**Canal de alerta**” (opcional: caso contrário, o canal das [denúncias](./reports.md), depois os logs do captcha, sem menção) e a “**Menção**”: um cargo, @everyone ou @here. As caixas “**Criar o canal**” e “**Criar o cargo**” deixam o RaidProtect criar um canal #alertas-contas-duplicadas, fechado para @everyone, e um cargo “Alertas contas duplicadas”; uma caixa marcada prevalece sobre o canal ou o cargo selecionado. O cargo é avisado no primeiro suspeito, depois a cada 5 alertas ou a cada hora.
 
-Em um alerta, cada conta provável tem sua linha: “**Vincular**” + “**Mantida sem vínculo**” para uma dúvida, “**Desvincular**” + “**Mantida vinculada**” para um vínculo criado automaticamente. Um clique substitui o par pelo resultado e pelo nome de quem decidiu; o alerta é tratado quando todas as suas linhas o são.
+Em um alerta, cada conta provável tem sua linha e seu menu “...”: “**Vincular**” ou “**Mantida sem vínculo**” para uma dúvida, “**Desvincular**” ou “**Mantida vinculada**” para um vínculo criado automaticamente. Uma escolha substitui o menu pelo resultado e pelo nome de quem decidiu; o alerta é tratado quando todas as suas linhas o são.
 
 ## Perguntas frequentes {#faq}
 

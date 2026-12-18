@@ -38,7 +38,7 @@ Grubun hesaplarından biri zaten yasaklıysa ([Premium](/tr/premium)), bağlı h
 Bir grubun panelinden:
 
 - “**Üye bağla**” gruba bir hesap ekler: sunucunun bir üyesi ya da sunucuda olmayan bir hesabın Discord kimliği.
-- “**Gruptaki bir hesabı düzenle**” seçicisi, onu “**Grubun ana hesabı**” yapmak veya “**Bu hesabı gruptan çıkar**” için bir pencere açar. Çıkarılan bir hesap artık aynı kişi olarak değerlendirilmez, ancak grupla birlikte yasaklandıysa yasaklı kalır.
+- Her hesabın kendi “...” menüsü vardır: “**Ana hesap**”, [Kişi başına tek hesap](#single-account) etkinken kalan hesabı belirler, “**Hesabının /alt ekranını aç**” panelini gösterir ve “**Gruptan çıkar**” bağlantıyı koparır. Çıkarılan bir hesap artık aynı kişi olarak değerlendirilmez, ancak grupla birlikte yasaklandıysa yasaklı kalır.
 
 Bir üyenin bağlı hesaplarını ayrıca [`/modview` moderasyon görünümünde](./moderation.mdx#modview), “**Yönet**” düğmesiyle de bulursunuz.
 
@@ -131,7 +131,7 @@ Uyarı eşiği, otomatik bağlantı eşiğinin kesinlikle altında kalır.
 
 **Kanal ve rol:** “**Uyarı kanalı**”nı seçin (isteğe bağlı: aksi halde [bildirimlerin](./reports.md) kanalı, ardından captcha logları kullanılır, etiketsiz) ve “**Etiket**”i seçin: bir rol, @everyone veya @here. “**Kanalı oluştur**” ve “**Rolü oluştur**” kutuları RaidProtect'in @everyone'a kapalı bir #cift-hesap-uyarilari kanalı ve “Çift hesap uyarıları” adlı bir rol oluşturmasını sağlar; işaretli bir kutu, seçili kanal veya rolden önceliklidir. Rol ilk şüphede, ardından her 5 uyarıda bir ya da saatte bir etiketlenir.
 
-Bir uyarıda her olası hesabın kendi satırı vardır: şüphe için “**Bağla**” + “**Bağlanmadan bırakıldı**”, kendiliğinden kurulan bağlantı için “**Bağlantıyı kaldır**” + “**Bağlı bırakıldı**”. Bir tıklama bu çifti sonuçla ve karar verenin adıyla değiştirir; tüm satırlar karara bağlandığında uyarı işlenmiş olur.
+Bir uyarıda her olası hesabın kendi satırı ve “...” menüsü vardır: şüphe için “**Bağla**” veya “**Bağlanmadan bırakıldı**”, kendiliğinden kurulan bağlantı için “**Bağlantıyı kaldır**” veya “**Bağlı bırakıldı**”. Bir seçim menüyü sonuçla ve karar verenin adıyla değiştirir; tüm satırlar karara bağlandığında uyarı işlenmiş olur.
 
 ## Sık sorulan sorular {#faq}
 

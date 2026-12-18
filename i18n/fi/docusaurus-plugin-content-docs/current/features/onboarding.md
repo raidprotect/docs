@@ -71,7 +71,7 @@ Painike ”**Ulkoasu**” kohdassa ”**Viestin sisältö**” avaa ikkunan, jos
 | Asetus | Vaihtoehdot |
 |---|---|
 | ”**Viestin muoto**” | ”**Embed**” *(oletus)*: perinteinen muoto, teksti ja kortti embedissä. ”**Components V2**”: teksti, kortti ja painikkeet yhdessä lohkossa Discordin uudella ulkoasulla. |
-| ”**Kortin tausta**” | ”**RaidProtect**” *(oletus)*: RaidProtectin liukuväri. ”**Yksivärinen vaalea**” tai ”**Yksivärinen tumma**”: yksivärinen tausta ilman liukuväriä. ”**Mukautettu väri**” (**Premium**): valitsemasi väri, kirjoitettuna heksadesimaalina kenttään ”**Taustaväri (premium)**” (esimerkiksi `#5865F2`). |
+| ”**Kortin tausta**” | ”**RaidProtect**” *(oletus)*: RaidProtectin liukuväri. ”**Yksivärinen vaalea**” tai ”**Yksivärinen tumma**”: yksivärinen tausta ilman liukuväriä. ”**Mukautettu väri**” (**Premium**): valitsemasi väri värinvalitsimella ”**Taustaväri (premium)**”. |
 
 Ilman Premiumia mukautettua väriä ei tallenneta, mutta muut valintasi tallennetaan.
 
@@ -102,7 +102,7 @@ Jos palvelimellasi on palvelinopas (Server Guide), jossa on toimintoja, ”**Hal
 
 ### Väri <span className="badge-premium">Premium</span> {#welcome-color}
 
-[Premiumilla](/fi/premium) napsauta kohdassa ”**Viestin sisältö**” ”**Väri**” valitaksesi viestin vasemmalla puolella olevan palkin värin: luettelosta RaidProtectin väri tai heksadesimaalikoodi (esimerkiksi `#D35F5F`). Ilman valintaa viesti käyttää botin lempinimen väriä, jos olet [mukauttanut](/fi/premium) sen, muuten oletusväriä. Tervetulokortti saa saman värisävyn.
+[Premiumilla](/fi/premium) napsauta kohdassa ”**Viestin sisältö**” ”**Väri**” valitaksesi viestin vasemmalla puolella olevan palkin värin: luettelosta RaidProtectin väri tai mikä tahansa väri värinvalitsimella ”**Mukautettu väri**”. Jos muutat sitä, se korvaa luettelon värin. Ilman valintaa viesti käyttää botin lempinimen väriä, jos olet [mukauttanut](/fi/premium) sen, muuten oletusväriä. Tervetulokortti saa saman värisävyn.
 
 ### Tulva ja raidit {#welcome-raid}
 

@@ -38,7 +38,7 @@ Nahraďte `[user]` a `[other]` zmínkou nebo [identifikátorem](../guides/id.md
 Z panelu skupiny:
 
 - „**Propojit člena**“ přidá do skupiny účet: člena serveru nebo identifikátor Discordu účtu, který na serveru není.
-- Výběr „**Upravit účet ve skupině**“ otevře okno, kde z něj uděláte „**Hlavní účet skupiny**“ nebo ho „**Odebrat tento účet ze skupiny**“. Odebraný účet se už nepovažuje za tutéž osobu, ale pokud byl zabanován spolu se skupinou, zůstává zabanovaný.
+- Každý účet má své menu „...“: „**Hlavní účet**“ z něj udělá účet, který zůstane, když je zapnuto [Jeden účet na osobu](#single-account), „**Otevřít jeho /alt**“ zobrazí jeho panel a „**Odebrat ze skupiny**“ zruší propojení. Odebraný účet se už nepovažuje za tutéž osobu, ale pokud byl zabanován spolu se skupinou, zůstává zabanovaný.
 
 Propojené účty člena najdete také v [moderátorském náhledu `/modview`](./moderation.mdx#modview) s tlačítkem „**Spravovat**“.
 
@@ -131,7 +131,7 @@ Práh upozornění zůstává přísně pod prahem automatického propojení.
 
 **Kanál a role:** vyberte „**Kanál upozornění**“ (volitelné: jinak kanál [nahlášení](./reports.md), poté logy captchy, bez zmínky) a „**Zmínka**“: role, @everyone nebo @here. Zaškrtávací pole „**Vytvořit kanál**“ a „**Vytvořit roli**“ nechají RaidProtect vytvořit kanál #upozorneni-duplicitni-ucty, zavřený pro @everyone, a roli „Upozornění duplicitní účty“; zaškrtnuté pole má přednost před vybraným kanálem nebo rolí. Role je upozorněna při prvním podezření, poté každých 5 upozornění nebo každou hodinu.
 
-V upozornění má každý pravděpodobný účet svůj řádek: „**Propojit**“ + „**Ponechat nepropojené**“ pro pochybnost, „**Odpojit**“ + „**Ponechat propojené**“ pro propojení vytvořené automaticky. Jedno kliknutí nahradí dvojici výsledkem a jménem toho, kdo rozhodl; upozornění je vyřízeno, když jsou vyřízeny všechny jeho řádky.
+V upozornění má každý pravděpodobný účet svůj řádek a své menu „...“: „**Propojit**“ nebo „**Ponechat nepropojené**“ pro pochybnost, „**Odpojit**“ nebo „**Ponechat propojené**“ pro propojení vytvořené automaticky. Volba nahradí menu výsledkem a jménem toho, kdo rozhodl; upozornění je vyřízeno, když jsou vyřízeny všechny jeho řádky.
 
 ## Časté dotazy {#faq}
 

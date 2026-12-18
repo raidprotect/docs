@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
 
+## 3.11.0 AutoMod Discord (2026년 12월 17일) {#3-11-0}
+
+어드벤트 캘린더 17일 차에 Discord AutoMod 필터를 RaidProtect에서 설정할 수 있어요.
+
+- [Discord 필터](./features/automod.md#discord): Discord AutoMod 필터(멘션 도배, 스팸, 신고된 단어)를 `/settings` > 보호 > Automod > Discord 필터에서 설정해요.
+- 멘션 도배: 정한 멘션 수(1~50)를 넘는 메시지를 차단하고, Discord의 멘션 레이드 감지도 함께 써요.
+- 신고된 단어: Discord 목록과 허용할 단어를 고를 수 있어요.
+- 필터마다 예외 역할과 채널, 작성자에게 보여 줄 메시지, 알림 채널, RaidProtect 제재(경고, 타임아웃, 음소거, Jail, 추방, 소프트밴, 차단)를 정할 수 있어요.
+- 이미 Discord에서 설정한 필터는 설정 그대로 이어받고 절대 교체하지 않아요. 변경 사항은 저장할 때 Discord로 전송돼요.
+- Discord의 새 컴포넌트: [환영 메시지 색상](./features/onboarding.md#welcome-color)의 색상 선택기, 그리고 [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [부계정 알림](./features/alt-accounts.md#alerts), [제재 상세 정보](./features/sanctions.mdx#info)의 “...” 메뉴예요.
+- 속도를 높이고 오류를 줄이는 수정이 들어갔어요.
+
 ## 3.10.0 Rosetta Update (2026년 12월 16일) {#3-10-0}
 
 어드벤트 캘린더 16일 차에 RaidProtect가 Discord의 모든 언어로 찾아와요. 스레드 스팸 방지도 함께 들어가요. 자세한 내용은 [저희 글](/blog/3.10.0-rosetta-update)에서 볼 수 있어요.

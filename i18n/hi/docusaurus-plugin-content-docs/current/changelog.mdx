@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect में किए गए बदलावों की विस्तृत सूची देखें।
 
+## 3.11.0 AutoMod Discord (17 दिसंबर 2026) {#3-11-0}
+
+एडवेंट कैलेंडर के दिन 17 पर Discord के AutoMod फ़िल्टर अब RaidProtect से सेट किए जा सकते हैं।
+
+- [Discord के फ़िल्टर](./features/automod.md#discord): Discord के AutoMod फ़िल्टर (मेंशन स्पैम, स्पैम और फ़्लैग किए शब्द) `/settings` > सुरक्षा > Automod > Discord के फ़िल्टर से सेट होते हैं।
+- मेंशन स्पैम: तय संख्या (1 से 50) से ज़्यादा मेंशन वाला मैसेज ब्लॉक हो जाता है, साथ में Discord की मेंशन रेड की पहचान भी चलती है।
+- फ़्लैग किए शब्द: Discord की सूचियाँ और अनुमत शब्द चुनें।
+- हर फ़िल्टर के लिए: छूट वाले रोल और चैनल, लेखक को मैसेज, अलर्ट का चैनल और RaidProtect की सज़ा (चेतावनी, टाइमआउट, म्यूट, जेल, किक, सॉफ़्टबैन या बैन)।
+- Discord में पहले से सेट किया गया फ़िल्टर अपनी सेटिंग के साथ अपना लिया जाता है, कभी बदला नहीं जाता। बदलाव सेव करते समय Discord को भेजे जाते हैं।
+- Discord के नए कंपोनेंट: [वेलकम मैसेज के रंग](./features/onboarding.md#welcome-color) के लिए कलर पिकर, और [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [डबल अकाउंट के अलर्ट](./features/alt-accounts.md#alerts) और [सज़ा के ब्योरे](./features/sanctions.mdx#info) में “...” मेन्यू।
+- तेज़ी बढ़ाने और गड़बड़ियाँ घटाने वाले सुधार।
+
 ## 3.10.0 Rosetta Update (16 दिसंबर 2026) {#3-10-0}
 
 एडवेंट कैलेंडर के दिन 16 पर RaidProtect Discord की सभी भाषाओं में आ गया है, साथ में थ्रेड का एंटी-स्पैम भी। पूरा ब्योरा [हमारे लेख](/blog/3.10.0-rosetta-update) में है।

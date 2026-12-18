@@ -38,7 +38,7 @@ Sostituisci `[membro]` e `[altro]` con la menzione o l'[ID](../guides/id.mdx) de
 Dal pannello di un gruppo:
 
 - “**Collega un membro**” aggiunge un account al gruppo: un membro del server, oppure l'ID Discord di un account assente dal server.
-- Il selettore “**Modifica un account del gruppo**” apre una finestra per renderlo “**Account principale del gruppo**” oppure “**Rimuovi questo account dal gruppo**”. Un account rimosso non è più trattato come la stessa persona, ma se è stato bannato con il gruppo, resta bannato.
+- Ogni account ha il suo menu “...”: “**Account principale**” ne fa l'account che resta quando [Un solo account per persona](#single-account) è attivo, “**Apri il suo /alt**” mostra il suo pannello e “**Rimuovi dal gruppo**” spezza il collegamento. Un account rimosso non è più trattato come la stessa persona, ma se è stato bannato con il gruppo, resta bannato.
 
 Ritrovi anche gli account collegati di un membro nella [vista di moderazione `/modview`](./moderation.mdx#modview), con il pulsante “**Gestisci**”.
 
@@ -131,7 +131,7 @@ La soglia di avviso resta strettamente inferiore alla soglia di collegamento aut
 
 **Canale e ruolo:** scegli il “**Canale di avviso**” (facoltativo: altrimenti il canale delle [segnalazioni](./reports.md), poi i log del captcha, senza menzione) e la “**Menzione**”: un ruolo, @everyone o @here. Le caselle “**Crea il canale**” e “**Crea il ruolo**” lasciano che RaidProtect crei un canale #avvisi-doppi-account, chiuso a @everyone, e un ruolo “Avvisi doppi account”; una casella spuntata ha la precedenza sul canale o sul ruolo selezionato. Il ruolo viene avvisato al primo sospetto, poi ogni 5 avvisi o ogni ora.
 
-In un avviso, ogni account probabile ha la sua riga: “**Collega**” + “**Mantenuto non collegato**” per un dubbio, “**Scollega**” + “**Mantenuto collegato**” per un collegamento posto automaticamente. Un clic sostituisce la coppia con l'esito e il nome di chi ha deciso; l'avviso è gestito quando tutte le sue righe lo sono.
+In un avviso, ogni account probabile ha la sua riga e il suo menu “...”: “**Collega**” o “**Mantenuto non collegato**” per un dubbio, “**Scollega**” o “**Mantenuto collegato**” per un collegamento posto automaticamente. Una scelta sostituisce il menu con l'esito e il nome di chi ha deciso; l'avviso è gestito quando tutte le sue righe lo sono.
 
 ## Domande frequenti {#faq}
 

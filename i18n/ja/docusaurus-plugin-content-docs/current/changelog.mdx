@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect に加えられた変更の詳細な一覧です。
 
+## 3.11.0 AutoMod Discord（2026 年 12 月 17 日） {#3-11-0}
+
+アドベントカレンダーの 17 日目に、Discord の AutoMod フィルターを RaidProtect から設定できるようになりました。
+
+- [Discord のフィルター](./features/automod.md#discord)：Discord の AutoMod フィルター（メンションスパム、スパム、指定ワード）を、`/settings` >「**保護**」>「**Automod**」>「**Discord のフィルター**」から設定できます。
+- メンションスパム：メンション数が上限（1〜50 件）を超えたメッセージをブロックします。Discord のメンションレイド検出にも対応しています。
+- 指定ワード：Discord のリストと、許可する単語を選べます。
+- フィルターごとに、除外するロールとチャンネル、送信者に表示するメッセージ、アラートのチャンネル、RaidProtect の処罰（警告、タイムアウト、ミュート、Jail、キック、ソフトBAN、BAN）を設定できます。
+- すでに Discord で設定されているフィルターは、設定ごと引き継がれ、置き換えられることはありません。変更は保存時に Discord へ反映されます。
+- Discord の新しいコンポーネント：[ウェルカムメッセージの色](./features/onboarding.md#welcome-color)のカラーピッカーと、[`/display`](./features/display.mdx#edit)、[`/alt`](./features/alt-accounts.md)、[複数アカウントのアラート](./features/alt-accounts.md#alerts)、[処罰の詳細](./features/sanctions.mdx#info)の「...」メニュー。
+- 動作を速くし、エラーを防ぐための修正。
+
 ## 3.10.0 Rosetta Update（2026 年 12 月 16 日） {#3-10-0}
 
 アドベントカレンダーの 16 日目に、RaidProtect が Discord のすべての言語に対応し、スレッドのスパム対策も加わりました。詳しくは[こちらの記事](/blog/3.10.0-rosetta-update)をご覧ください。

@@ -1,6 +1,6 @@
 ---
 title: Automod
-description: "A RaidProtect Automodja automatikusan eltávolítja az átverős képeket, a tiltott kiterjesztésű fájlokat és a más Discord-szerverekre mutató hivatkozásokat: meghívókat, továbbított üzeneteket, csatorna- vagy eseményhivatkozásokat és szervercímkéket."
+description: "A RaidProtect Automodja beállítja a Discord AutoModjának szűrőit (említésspam, spam, megjelölt szavak), és automatikusan eltávolítja az átverős képeket, a tiltott kiterjesztésű fájlokat és a más Discord-szerverekre mutató hivatkozásokat: meghívókat, továbbított üzeneteket, csatorna- vagy eseményhivatkozásokat és szervercímkéket."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
@@ -20,6 +20,47 @@ Megnyitásához:
 :::tip
 Amíg egy szűrő ki van kapcsolva, a képernyője alja emlékeztet rá: „**A szűrő ki van kapcsolva**: a fenti szabályok nem érvényesek”, egy „**Bekapcsolás**” gombbal.
 :::
+
+## 🛡️ A Discord szűrői {#discord}
+
+A **Discord szűrői** a Discord AutoModjának három szűrője, a RaidProtectből beállítva. A Discord maga alkalmazza őket: az üzenet elküldése előtt blokkolja, így senki sem látja.
+
+- **Említésspam**: blokkolja azt az üzenetet, amely egyszerre túl sok tagot és szerepkört említ.
+- **Spam**: blokkolja azokat az üzeneteket, amelyeket a Discord spamként ismer fel. Hogy mi számít spamnek, azt a Discord egyedül dönti el.
+- **Megjelölt szavak**: blokkolja a Discord által karbantartott listák szavait.
+
+Megnyitásukhoz kattints a „**Beállítás**” gombra az Automodban az „**A Discord szűrői**” mellett, majd válassz egy szűrőt. Minden szűrőt egy kapcsolóval kapcsolhatsz be. Az eddig sosem beállított szűrő kikapcsolva indul.
+
+:::warning
+A RaidProtectnek szüksége van a **Szerver kezelése** jogosultságra a Discord AutoMod-szabályainak létrehozásához és módosításához.
+:::
+
+### Említésspam {#discord-mentions}
+
+- „**Említések üzenetenként**”: válassz legfeljebb 5, 10, 15, 20, 30 vagy 50 említést üzenetenként (alapértelmezés: 20), vagy kattints az „**Egyéni**” gombra bármely 1 és 50 közötti számhoz. Minden tag és szerepkör egyszer számít.
+- „**Említésraidek felismerése**”: a Discord a több üzenetben, sorozatban küldött említéseket is felismeri. Alapértelmezetten be van kapcsolva.
+
+### Megjelölt szavak {#discord-words}
+
+- „**A Discord listái**”: jelöld be a blokkolandó listákat: „**Durva szavak**”, „**Szexuális tartalom**” és „**Sértések és szidalmak**”. Az utolsó kettő alapértelmezetten be van jelölve.
+- „**Engedélyezett szavak**”: soha nem blokkolt szavak, még ha szerepelnek is egy listán. Soronként egy szó vagy vesszővel elválasztva, szavanként legfeljebb 60 karakter, összesen legfeljebb 1000 szó. A Discord `*` joker karakterei használhatók.
+
+### Közös beállítások {#discord-common}
+
+Minden szűrőnek saját beállításai vannak:
+
+| Beállítás | Hatás |
+|---|---|
+| „**Kivételek**” | A szerepkörök (legfeljebb 20) és a csatornák vagy kategóriák (legfeljebb 25), amelyeket a szűrő átenged. Egy kategória az összes csatornáját lefedi. A Discord nem engedi, hogy egyetlen tagot kivegyél. |
+| „**Üzenet a szerzőnek**” | Az üzenet, amelyet a Discord a blokkolt üzenet szerzőjének mutat. Hagyd üresen, ha nem akarsz üzenetet megjeleníteni. |
+| „**Riasztás csatornája**” | A csatorna, ahová a Discord riasztást küld a blokkolt üzenettel. Csatorna nélkül nincs riasztás. |
+| „**Szankció**” | A RaidProtect-szankció, amely akkor kerül kiszabásra, amikor a Discord blokkol egy üzenetet: figyelmeztetés, időkorlát (alapértelmezés: 10 perc), némítás, jail, kirúgás, softban vagy kitiltás. A „**Nincs, csak az üzenet blokkolása**” nem szankcionál. |
+
+A módosítások mentéskor kerülnek a Discordhoz.
+
+### A Discordban már létrehozott szabályok {#discord-existing}
+
+A Discord szerverenként minden típusból csak egy szűrőt fogad el. Ha már beállítottál egyet a szerver beállításaiban, a RaidProtect átveszi a beállításaival és a nevével együtt: módosítja, soha nem cseréli le.
 
 ## 🖼️ Átverős képek {#images}
 

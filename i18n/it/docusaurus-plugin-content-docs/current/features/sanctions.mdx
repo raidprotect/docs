@@ -58,13 +58,15 @@ Sostituisci `(id)` con l'ID della sanzione che vuoi consultare. Aggiungi `[publi
 
 ![Screenshot delle informazioni di una sanzione](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
+Il menu “...” accanto al titolo della scheda raggruppa “**Modifica**”, “**Trasforma in jail**” (per un ban in corso) e “**Elimina**”, in base ai tuoi permessi. Quando è possibile una sola azione, resta un semplice pulsante.
+
 ### Trasformare un ban in jail {#ban-to-jail}
 
-Sotto la scheda di un bando in corso (permanente, o temporaneo non ancora scaduto), il pulsante “**Trasforma in jail**” revoca il ban Discord perché il membro possa tornare, e lo mette in [jail](#jail) appena rientra, prima del captcha e del messaggio di benvenuto.
+Nel menu “...” della scheda di un bando in corso (permanente, o temporaneo non ancora scaduto), “**Trasforma in jail**” revoca il ban Discord perché il membro possa tornare, e lo mette in [jail](#jail) appena rientra, prima del captcha e del messaggio di benvenuto.
 
 - Una finestra riassume la modifica: conferma con “**Revoca il ban, jail al ritorno**”.
 - La sanzione mantiene motivo, moderatore e data di inizio. Un ban temporaneo diventa un jail che termina alla stessa data, un ban permanente diventa un jail permanente.
-- Il pulsante compare solo ai membri che hanno i permessi **Bannare i membri** e **Mettere i membri in timeout**, e al proprietario del server.
+- L'azione compare solo ai membri che hanno i permessi **Bannare i membri** e **Mettere i membri in timeout**, e al proprietario del server.
 - Serve un [ruolo di jail](#jail) configurato, posizionato sotto il ruolo di RaidProtect. RaidProtect ha bisogno dei permessi **Bannare i membri** e **Gestire i ruoli**.
 
 ## 📢 Condividere una risposta con lo staff {#public}

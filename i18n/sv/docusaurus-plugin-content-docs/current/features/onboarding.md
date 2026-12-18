@@ -71,7 +71,7 @@ Knappen ”**Utseende**” under ”**Meddelandets innehåll**” öppnar ett f�
 | Inställning | Val |
 |---|---|
 | ”**Meddelandets format**” | ”**Embed**” *(standard)*: det klassiska formatet, texten och kortet i en embed. ”**Komponenter V2**”: texten, kortet och knapparna i ett enda block, med Discords nya layout. |
-| ”**Kortets bakgrund**” | ”**RaidProtect**” *(standard)*: RaidProtects toning. ”**Enfärgad ljus**” eller ”**Enfärgad mörk**”: en enfärgad bakgrund, utan toning. ”**Egen färg**” (**Premium**): valfri färg, angiven hexadecimalt i ”**Bakgrundsfärg (premium)**” (till exempel `#5865F2`). |
+| ”**Kortets bakgrund**” | ”**RaidProtect**” *(standard)*: RaidProtects toning. ”**Enfärgad ljus**” eller ”**Enfärgad mörk**”: en enfärgad bakgrund, utan toning. ”**Egen färg**” (**Premium**): valfri färg, med färgväljaren ”**Bakgrundsfärg (premium)**”. |
 
 Utan Premium sparas inte en egen färg, men dina andra val sparas.
 
@@ -102,7 +102,7 @@ Om din server har en serverguide (Server Guide) med åtgärder erbjuder ”**Han
 
 ### Färg <span className="badge-premium">Premium</span> {#welcome-color}
 
-Med [Premium](/sv/premium) klickar du på ”**Färg**” under ”**Meddelandets innehåll**” för att välja färgen på fältet till vänster om meddelandet: en RaidProtect-färg i listan eller en hexadecimal kod (till exempel `#D35F5F`). Om du inte väljer något använder meddelandet färgen på botens smeknamn om du har [anpassat](/sv/premium) den, annars standardfärgen. Välkomstkortet tonas i samma färg.
+Med [Premium](/sv/premium) klickar du på ”**Färg**” under ”**Meddelandets innehåll**” för att välja färgen på fältet till vänster om meddelandet: en RaidProtect-färg i listan eller valfri färg med färgväljaren ”**Egen färg**”. Om du ändrar den ersätter den färgen i listan. Om du inte väljer något använder meddelandet färgen på botens smeknamn om du har [anpassat](/sv/premium) den, annars standardfärgen. Välkomstkortet tonas i samma färg.
 
 ### Tillströmning och raider {#welcome-raid}
 

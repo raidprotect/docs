@@ -38,7 +38,7 @@ A `[user]` és az `[other]` helyére írd a kívánt fiókok megemlítését vag
 Egy csoport paneljéről:
 
 - A „**Tag összekötése**” hozzáad egy fiókot a csoporthoz: egy szervertagot, vagy egy, a szerveren nem lévő fiók Discord-azonosítóját.
-- A „**Csoport egy fiókjának módosítása**” választó ablakot nyit, ahol „**A csoport főfiókja**” lehet, vagy „**A fiók eltávolítása a csoportból**”. Az eltávolított fiókot már nem kezeli ugyanazon személyként, de ha a csoporttal együtt kitiltották, kitiltva marad.
+- Minden fióknak saját „...” menüje van: a „**Főfiók**” azt teszi a megmaradó fiókká, ha az [Egy fiók személyenként](#single-account) aktív, a „**A /alt megnyitása**” megjeleníti a paneljét, az „**Eltávolítás a csoportból**” pedig megszünteti az összekötést. Az eltávolított fiókot már nem kezeli ugyanazon személyként, de ha a csoporttal együtt kitiltották, kitiltva marad.
 
 A tag összekötött fiókjait a [`/modview` moderációs nézetben](./moderation.mdx#modview) is megtalálod, a „**Kezelés**” gombbal.
 
@@ -131,7 +131,7 @@ A riasztási küszöb szigorúan az automatikus kapcsolási küszöb alatt marad
 
 **Csatorna és szerepkör:** válaszd ki a „**Riasztási csatornát**” (nem kötelező: ha nincs, a [jelentések](./reports.md) csatornája, majd a captcha naplói következnek, említés nélkül) és az „**Említést**”: egy szerepkört, az @everyone vagy a @here címzettet. A „**A csatorna létrehozása**” és „**A szerepkör létrehozása**” jelölőnégyzetek lehetővé teszik, hogy a RaidProtect létrehozzon egy #tobbes-fiok-riasztasok csatornát, amely az @everyone számára zárt, és egy „Többes fiók riasztások” szerepkört; a bejelölt négyzet felülírja a kiválasztott csatornát vagy szerepkört. A szerepkört az első gyanúnál értesíti, majd minden 5 riasztásnál vagy óránként.
 
-Egy riasztásban minden valószínű fióknak saját sora van: „**Összekapcsolás**” + „**Szétválasztva marad**” egy kétség esetén, „**Szétválasztás**” + „**Összekapcsolva marad**” egy hivatalból létrehozott kapcsolatnál. Egy kattintás a párt az eredményre és a döntő nevére cseréli; a riasztás akkor van kezelve, ha az összes sora az.
+Egy riasztásban minden valószínű fióknak saját sora és „...” menüje van: „**Összekapcsolás**” vagy „**Szétválasztva marad**” egy kétség esetén, „**Szétválasztás**” vagy „**Összekapcsolva marad**” egy hivatalból létrehozott kapcsolatnál. Egy választás a menüt az eredményre és a döntő nevére cseréli; a riasztás akkor van kezelve, ha az összes sora az.
 
 ## Gyakori kérdések {#faq}
 
