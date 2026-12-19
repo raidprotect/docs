@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup) saves the server's channels, roles, permissions, settings, emojis, stickers and sounds.",
         "1 backup without Premium, 5 with Premium, kept until they are deleted.",
         "[Restoring](/docs/features/backup#restore) recreates what is missing or replaces the server, after a preview.",
-        "The owner chooses [who can restore](/docs/features/backup#access), with the Authentication Manager on top.",
+        "The owner chooses [who can restore](/docs/features/backup#access): only them, or administrators too.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Your own AutoMod rules for messages",
+      items: [
+        "Block [words, regexes or ready-made rules](/docs/features/automod#rules): alphabets, zalgo, links, emojis…",
+        "Up to 100 rules, enforced by Discord before sending, each with its own exceptions, message and sanction.",
+        "Each rule is [tested before saving](/docs/features/automod#rules-checks) on examples and ordinary messages.",
+        "A [log](/docs/features/logs#families) when channels are reordered, and members mentioned in logs shown by name.",
       ],
     },
   },

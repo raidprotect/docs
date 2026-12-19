@@ -12,7 +12,7 @@ Un **backup** salva la struttura del tuo server in un dato momento: categorie, c
 
 Il menu elenca i backup del server, con il nome di ciascuno, la data, il numero di canali e di ruoli, l'identificatore (come `b_4J3`) e la persona che lo ha creato. Un'icona segue il nome di un backup quando il server è cambiato da allora. Il menu indica anche [chi può ripristinare](#access) e la [cronologia dei ripristini](#history).
 
-Creare, rinominare ed eliminare un backup richiede il permesso “**Amministratore**”.
+Creare e rinominare un backup richiede il permesso “**Amministratore**”. Eliminarlo è riservato a chi può [ripristinarlo](#access).
 
 ## 💾 Creare un backup {#create}
 
@@ -40,22 +40,25 @@ La parte “**Da questo backup**” conta ciò che è cambiato sul server da all
 
 Tre pulsanti:
 
-- “**Ripristinare**” apre l'[anteprima del ripristino](#restore).
+- “**Ripristinare**” apre l'[anteprima del ripristino](#restore), in modalità “**Ricrea e ripristina**”. Un membro che non può ripristinare vede il motivo sopra il backup, e il pulsante è disattivato.
 - “**Rinominare**” ne cambia il nome.
-- “**Eliminare**” lo rimuove, dopo una conferma. Un backup eliminato non si recupera.
+- “**Eliminare**” lo rimuove, dopo una conferma. Un backup eliminato non si recupera. Solo chi può ripristinare ha questo pulsante.
 
 ## ♻️ Ripristinare un backup {#restore}
 
 Un ripristino inizia sempre con un'**anteprima**: RaidProtect confronta il server con il backup ed elenca ciò che farà, senza modificare nulla.
 
-### Due modalità {#modes}
+### Tre modalità {#modes}
+
+Scegli la modalità nel menu “**Modalità**” dell'anteprima:
 
 | Modalità | Cosa fa RaidProtect |
 | --- | --- |
 | **Ricreare ciò che manca** | Ricrea le categorie, i canali, i ruoli, le emoji, gli sticker e i suoni eliminati. Nulla viene eliminato o rinominato: ciò che è stato creato dopo il backup viene conservato. |
+| **Ricrea e ripristina** | Ricrea ciò che manca e rimette ciò che esiste come nel backup: nomi, permessi, ordine dei canali e dei ruoli, impostazioni del server. Nulla viene eliminato. |
 | **Sostituire il server** | Allinea il server al backup: ricrea ciò che manca, ripristina ciò che è stato modificato, elimina ciò che è stato creato da allora e ristabilisce l'ordine dei canali e dei ruoli. Tornano anche l'icona, il banner e le immagini del server. |
 
-Per sostituire il server, riscrivi il suo nome per confermare.
+Per sostituire il server, riscrivi il suo nome, poi clicca su “**Confermare**”, oppure su “**Mantieni il server così com'è**” per rinunciare.
 
 :::danger
 Una sostituzione non si annulla. Un canale eliminato perde i suoi messaggi, e un ruolo eliminato viene tolto ai suoi membri.
@@ -91,7 +94,7 @@ Se il canale del captcha era sparito, il captcha è stato disattivato: riattival
 
 ### Durante il ripristino {#progress}
 
-RaidProtect fa circa una modifica al secondo, passo dopo passo: ruoli, categorie e canali, permessi dei canali, ordine, impostazioni del server, poi emoji, sticker e suoni. Il ripristino continua se chiudi il messaggio. Il riepilogo arriva nel messaggio (14 minuti al massimo) e nei [log del server](./logs.md).
+RaidProtect fa circa una modifica al secondo, passo dopo passo: ruoli, categorie e canali, permessi dei canali, ordine, impostazioni del server, poi emoji, sticker e suoni. Il ripristino continua se chiudi il messaggio. Il riepilogo arriva nel messaggio (14 minuti al massimo) e nel canale dei [log di RaidProtect](./moderation.mdx#logs), con il dettaglio di ciò che è stato fatto: ruoli e canali ricreati, ripristinati o eliminati, ordine ristabilito...
 
 - “**Annullare il ripristino**” lo interrompe. Ciò che è già fatto resta.
 - Un solo ripristino alla volta per server.
@@ -109,14 +112,13 @@ Il proprietario può aprirlo agli amministratori da “**Chi può ripristinare**
 | Scelta | Chi ripristina |
 | --- | --- |
 | **Solo il proprietario** | Nessun altro oltre al proprietario. È l'impostazione predefinita. |
-| **Gli amministratori, dopo l'autenticazione** | Il proprietario e gli amministratori, che si autenticano prima di ogni ripristino. Consigliato per aprire il ripristino. |
-| **Gli amministratori** | Il proprietario e gli amministratori, senza autenticazione aggiuntiva. |
+| **Gli amministratori** | Il proprietario e tutti gli amministratori del server. |
 
-:::tip
-Un account amministratore hackerato potrebbe sostituire il server con un backup. L'autenticazione prima di ripristinare lo impedisce.
+:::warning
+Un account amministratore hackerato potrebbe sostituire il server con un backup. Apri il ripristino solo ad amministratori di fiducia.
 :::
 
-Su un server che usa l'[Authentication Manager](./authentication-manager.mdx) (almeno un ruolo protetto attivo), ripristinare richiede di autenticarsi con il proprio profilo: PIN, OTP o passkey. Crea il tuo profilo o aggiungi un metodo con [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Chi può ripristinare un backup è anche l'unico a poterlo eliminare.
 
 ## 📜 Cronologia dei ripristini {#history}
 
@@ -124,4 +126,4 @@ Il pulsante “**Cronologia**” di `/backup` mostra gli ultimi 10 ripristini de
 
 Ogni ripristino ha un identificatore (come `r_8KQ2ZD`), ripreso nel motivo delle modifiche del registro di controllo di Discord.
 
-I [log del server](./logs.md) annotano ogni backup creato, eliminato o ripristinato.
+I [log del server](./logs.md) annotano ogni backup creato o eliminato. I ripristini vanno nel canale dei [log di RaidProtect](./moderation.mdx#logs).

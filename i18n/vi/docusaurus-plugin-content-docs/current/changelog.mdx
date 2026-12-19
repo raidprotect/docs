@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Khám phá danh sách chi tiết các thay đổi đã được thực hiện trên RaidProtect.
 
+## 3.13.0 Quy tắc AutoMod (19/12/2026) {#3-13-0}
+
+Vào ngày 19 của lịch Mùa Vọng, bạn tự viết các quy tắc AutoMod cho tin nhắn, và một nhật ký mới theo dõi thứ tự các kênh.
+
+- [Tin nhắn](./features/automod.md#rules): chặn từ, regex hoặc các quy tắc dựng sẵn của RaidProtect (bảng chữ cái, zalgo, ký tự vô hình, liên kết, emoji, định dạng văn bản), trong `/settings` > Bảo vệ > Automod > Tin nhắn.
+- Tối đa 100 quy tắc, được AutoMod của Discord áp dụng trước khi tin nhắn được gửi. RaidProtect xếp chúng vào 6 quy tắc từ khóa mà Discord chấp nhận cho mỗi máy chủ.
+- Mỗi quy tắc có từ được phép, vai trò và kênh được miễn trừ, thông báo cho tác giả và hình phạt riêng.
+- Các quy tắc từ khóa đã tạo trong Discord có thể được [tiếp nhận](./features/automod.md#rules-adopt) và quản lý từ RaidProtect.
+- Mỗi quy tắc được [kiểm tra trước khi lưu](./features/automod.md#rules-checks): RaidProtect thử nó trên các ví dụ và cảnh báo nếu nó sẽ chặn các tin nhắn thông thường.
+- Các [quy tắc dựng sẵn](./features/automod.md#rules-catalog) tự cập nhật trên các máy chủ Premium, và bằng một nút trên các máy chủ khác.
+- [Nhật ký](./features/logs.md#families): nhật ký mới khi ai đó sắp xếp lại các kênh, kèm các kênh được di chuyển (tối đa 15), trong nhóm Kỹ thuật.
+- Các thành viên được nhắc trong một nhật ký hiển thị bằng tên của họ, kể cả khi họ không thấy kênh nhật ký hoặc vừa rời máy chủ. Họ không bao giờ nhận được thông báo. Lời mời hiển thị dưới dạng mã.
+- [Sao lưu](./features/backup.md#modes): chế độ mới “Tạo lại và đưa về như trước”, đưa tên, quyền và thứ tự về như cũ mà không xóa gì. Bản tóm tắt của một lần khôi phục được gửi vào nhật ký RaidProtect.
+- Các bản sửa lỗi giúp nhanh hơn và tránh lỗi.
+
 ## 3.12.0 Sao lưu (18/12/2026) {#3-12-0}
 
 Vào ngày 18 của lịch Mùa Vọng, RaidProtect sao lưu cấu trúc máy chủ của bạn và khôi phục chỉ với vài cú nhấp.
 
-- [Sao lưu](./features/backup.md): `/backup` lưu lại danh mục, kênh, vai trò, quyền của kênh, cài đặt máy chủ, emoji, sticker và âm thanh. Cũng có thể mở từ `/settings` > Bảo vệ > Sao lưu.
+- [Sao lưu](./features/backup.md): `/backup` lưu lại danh mục, kênh, vai trò, quyền của kênh, cài đặt máy chủ, emoji, sticker và âm thanh. Cũng có thể mở từ `/settings` > Tiện ích > Sao lưu.
 - 1 bản sao lưu khi không có Premium, 5 bản với Premium, được giữ cho đến khi bạn xóa. Mỗi bản có thể đổi tên, xóa và cho biết máy chủ đã thay đổi những gì kể từ đó.
 - [Khôi phục](./features/backup.md#restore) với bản xem trước bắt buộc, theo hai chế độ: tạo lại những gì còn thiếu, hoặc thay thế máy chủ (phải gõ lại tên máy chủ). Menu “Mục” chỉ khôi phục các vai trò, kênh và danh mục đã chọn.
 - Các thiết lập của RaidProtect nhắm đến một kênh hoặc vai trò được tạo lại sẽ chuyển sang bản mới (vai trò jail, kênh nhật ký, captcha…).
-- [Ai có thể khôi phục](./features/backup.md#access): mặc định chỉ chủ máy chủ. Chủ máy chủ có thể mở quyền này cho quản trị viên, có hoặc không cần xác thực, và Authentication Manager được yêu cầu trên các máy chủ đang dùng nó.
+- [Ai có thể khôi phục](./features/backup.md#access): mặc định chỉ chủ máy chủ. Chủ máy chủ có thể mở quyền này cho quản trị viên.
 - [Lịch sử](./features/backup.md#history) 10 lần khôi phục gần nhất, và nhật ký các bản sao lưu được tạo, xóa và khôi phục.
 - Các bản sửa lỗi giúp nhanh hơn và tránh lỗi.
 

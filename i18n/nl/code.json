@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 van 1 back-up"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Berichten"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Geen actieve regels"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Woorden, regexen en kant-en-klare regels, toegepast door Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Afbeeldingen, Andere servers, Bestandsextensies, Berichten, Filters van Discord"
   }
 }

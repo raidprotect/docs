@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Scopri l'elenco dettagliato delle modifiche apportate a RaidProtect.
 
+## 3.13.0 Regole dell'AutoMod (19/12/2026) {#3-13-0}
+
+Al giorno 19 del calendario dell'Avvento, scrivi le tue regole AutoMod sui messaggi, e un nuovo log segue l'ordine dei canali.
+
+- [Messaggi](./features/automod.md#rules): blocca parole, regex o le regole già pronte di RaidProtect (alfabeti, zalgo, caratteri invisibili, link, emoji, formattazione), in `/settings` > Protezione > Automod > Messaggi.
+- Fino a 100 regole, applicate dall'AutoMod di Discord prima dell'invio del messaggio. RaidProtect le sistema nelle 6 regole di parole che Discord accetta per server.
+- Ogni regola ha le sue parole consentite, i suoi ruoli e canali esentati, il suo messaggio all'autore e la sua sanzione.
+- Le regole di parole già create in Discord possono essere [adottate](./features/automod.md#rules-adopt) e gestite da RaidProtect.
+- Ogni regola viene [verificata prima del salvataggio](./features/automod.md#rules-checks): RaidProtect la prova su degli esempi e avvisa se bloccherebbe messaggi comuni.
+- Le [regole già pronte](./features/automod.md#rules-catalog) si aggiornano da sole sui server Premium, e con un pulsante sugli altri.
+- [Log](./features/logs.md#families): nuovo log quando qualcuno riordina i canali, con i canali spostati (15 al massimo), nella famiglia Tecnica.
+- I membri menzionati in un log vengono mostrati con il loro nome, anche se non vedono il canale dei log o hanno appena lasciato il server. Non ricevono mai una notifica. Gli inviti vengono mostrati come codice.
+- [Backup](./features/backup.md#modes): nuova modalità “Ricrea e ripristina”, che rimette nomi, permessi e ordine senza eliminare nulla. Il riepilogo di un ripristino va nei log di RaidProtect.
+- Correzioni per guadagnare velocità ed evitare errori.
+
 ## 3.12.0 Backup (18/12/2026) {#3-12-0}
 
 Al giorno 18 del calendario dell'Avvento, RaidProtect salva la struttura del tuo server e la ripristina in pochi clic.
 
-- [Backup](./features/backup.md): `/backup` salva categorie, canali, ruoli, permessi dei canali, impostazioni del server, emoji, sticker e suoni. Si apre anche da `/settings` > Protezione > Backup.
+- [Backup](./features/backup.md): `/backup` salva categorie, canali, ruoli, permessi dei canali, impostazioni del server, emoji, sticker e suoni. Si apre anche da `/settings` > Utilità > Backup.
 - 1 backup senza Premium, 5 con il Premium, conservati finché non vengono eliminati. Ciascuno si rinomina, si elimina e mostra cosa è cambiato sul server da allora.
 - [Ripristino](./features/backup.md#restore) con anteprima obbligatoria, in due modalità: ricreare ciò che manca, oppure sostituire il server (il nome del server va riscritto). Il menu “Elementi” ripristina solo i ruoli, canali e categorie scelti.
 - Le impostazioni di RaidProtect che puntavano a un canale o a un ruolo ricreato lo seguono (ruolo di jail, canali dei log, captcha...).
-- [Chi può ripristinare](./features/backup.md#access): solo il proprietario per impostazione predefinita. Può aprirlo agli amministratori, con o senza autenticazione, e l'Authentication Manager viene richiesto sui server che lo usano.
+- [Chi può ripristinare](./features/backup.md#access): solo il proprietario per impostazione predefinita. Può aprirlo agli amministratori.
 - [Cronologia](./features/backup.md#history) degli ultimi 10 ripristini, e log dei backup creati, eliminati e ripristinati.
 - Correzioni per guadagnare velocità ed evitare errori.
 

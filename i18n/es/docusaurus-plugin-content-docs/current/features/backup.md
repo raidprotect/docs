@@ -12,7 +12,7 @@ Una **copia de seguridad** guarda la estructura de tu servidor en un momento dad
 
 El menú lista las copias de seguridad del servidor, con el nombre de cada una, su fecha, su número de canales y de roles, su identificador (como `b_4J3`) y la persona que la creó. Un icono sigue al nombre de una copia cuando el servidor ha cambiado desde entonces. El menú también indica [quién puede restaurar](#access) y el [historial de restauraciones](#history).
 
-Crear, renombrar y eliminar una copia de seguridad requiere el permiso “**Administrador**”.
+Crear y renombrar una copia de seguridad requiere el permiso “**Administrador**”. Eliminarla está reservado a quienes pueden [restaurarla](#access).
 
 ## 💾 Crear una copia de seguridad {#create}
 
@@ -40,22 +40,25 @@ La parte “**Desde esta copia**” cuenta lo que ha cambiado en el servidor des
 
 Tres botones:
 
-- “**Restaurar**” abre la [vista previa de la restauración](#restore).
+- “**Restaurar**” abre la [vista previa de la restauración](#restore), en modo “**Recrear y restablecer**”. Un miembro que no puede restaurar ve el motivo encima de la copia, y el botón aparece desactivado.
 - “**Renombrar**” cambia su nombre.
-- “**Eliminar**” la quita, tras una confirmación. Una copia eliminada no se puede recuperar.
+- “**Eliminar**” la quita, tras una confirmación. Una copia eliminada no se puede recuperar. Solo quienes pueden restaurar tienen este botón.
 
 ## ♻️ Restaurar una copia de seguridad {#restore}
 
 Una restauración siempre empieza con una **vista previa**: RaidProtect compara el servidor con la copia y lista lo que va a hacer, sin modificar nada.
 
-### Dos modos {#modes}
+### Tres modos {#modes}
+
+Elige el modo en el menú “**Modo**” de la vista previa:
 
 | Modo | Lo que hace RaidProtect |
 | --- | --- |
 | **Recrear lo que falta** | Vuelve a crear las categorías, canales, roles, emojis, stickers y sonidos eliminados. No se elimina ni se renombra nada: lo que se creó desde la copia se conserva. |
+| **Recrear y restablecer** | Recrea lo que falta y deja lo que existe como en la copia: nombres, permisos, orden de los canales y de los roles, ajustes del servidor. No se elimina nada. |
 | **Reemplazar el servidor** | Alinea el servidor con la copia: recrea lo que falta, deja como antes lo que se modificó, elimina lo que se creó desde entonces y restablece el orden de los canales y de los roles. El icono, el banner y las imágenes del servidor también vuelven. |
 
-Para reemplazar el servidor, copia su nombre para confirmar.
+Para reemplazar el servidor, copia su nombre y luego haz clic en “**Confirmar**”, o en “**Dejar el servidor como está**” para renunciar.
 
 :::danger
 Un reemplazo no se puede deshacer. Un canal eliminado pierde sus mensajes, y un rol eliminado se retira a sus miembros.
@@ -91,7 +94,7 @@ Si el canal del captcha había desaparecido, el captcha se desactivó: vuelve a 
 
 ### Durante la restauración {#progress}
 
-RaidProtect hace aproximadamente un cambio por segundo, paso a paso: roles, categorías y canales, permisos de los canales, orden, ajustes del servidor, y luego emojis, stickers y sonidos. La restauración continúa si cierras el mensaje. El resumen llega en el mensaje (14 minutos como máximo) y en los [logs del servidor](./logs.md).
+RaidProtect hace aproximadamente un cambio por segundo, paso a paso: roles, categorías y canales, permisos de los canales, orden, ajustes del servidor, y luego emojis, stickers y sonidos. La restauración continúa si cierras el mensaje. El resumen llega en el mensaje (14 minutos como máximo) y en el canal de los [logs de RaidProtect](./moderation.mdx#logs), con el detalle de lo que se hizo: roles y canales recreados, dejados como antes o eliminados, orden restablecido...
 
 - “**Cancelar la restauración**” la detiene. Lo que ya se hizo se queda.
 - Solo una restauración a la vez por servidor.
@@ -109,14 +112,13 @@ El propietario puede abrirla a los administradores desde “**Quién puede resta
 | Opción | Quién restaura |
 | --- | --- |
 | **Solo el propietario** | Nadie más que el propietario. Es el ajuste por defecto. |
-| **Los administradores, tras autenticarse** | El propietario y los administradores, que se autentican antes de cada restauración. Recomendado para abrir la restauración. |
-| **Los administradores** | El propietario y los administradores, sin autenticación adicional. |
+| **Los administradores** | El propietario y todos los administradores del servidor. |
 
-:::tip
-Una cuenta de administrador hackeada podría reemplazar el servidor por una copia de seguridad. Autenticarse antes de restaurar lo impide.
+:::warning
+Una cuenta de administrador hackeada podría reemplazar el servidor por una copia de seguridad. Abre la restauración solo a administradores de confianza.
 :::
 
-En un servidor que usa el [Authentication Manager](./authentication-manager.mdx) (al menos un rol protegido activo), restaurar requiere autenticarse con tu perfil: PIN, OTP o passkey. Crea tu perfil o añade un método con [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Quienes pueden restaurar una copia de seguridad son también los únicos que pueden eliminarla.
 
 ## 📜 Historial de restauraciones {#history}
 
@@ -124,4 +126,4 @@ El botón “**Historial**” de `/backup` muestra las 10 últimas restauracione
 
 Cada restauración tiene un identificador (como `r_8KQ2ZD`), incluido en el motivo de los cambios del registro de auditoría de Discord.
 
-Los [logs del servidor](./logs.md) anotan cada copia de seguridad creada, eliminada o restaurada.
+Los [logs del servidor](./logs.md) anotan cada copia de seguridad creada o eliminada. Las restauraciones van al canal de los [logs de RaidProtect](./moderation.mdx#logs).

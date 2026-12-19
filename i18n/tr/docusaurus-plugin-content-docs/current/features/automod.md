@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtect'in Automod'u Discord AutoMod filtrelerini (mention spam'i, spam, işaretli kelimeler) ayarlar; dolandırıcılık görsellerini, reddedilen uzantılardaki dosyaları ve diğer Discord sunucularına yapılan göndermeleri otomatik olarak kaldırır: davetler, iletilen mesajlar, kanal veya etkinlik bağlantıları ve sunucu etiketleri."
+description: "RaidProtect'in Automod'u Discord AutoMod'unu (mention spam'i, spam, işaretli kelimeler, kendi kelimeleriniz, regex'ler ve hazır kurallar) ayarlar; dolandırıcılık görsellerini, reddedilen uzantılardaki dosyaları ve diğer Discord sunucularına yapılan göndermeleri otomatik olarak kaldırır: davetler, iletilen mesajlar, kanal veya etkinlik bağlantıları ve sunucu etiketleri."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtect'in **Automod**'u, istenmeyen bir içerik gönderilir gönderilmez onu otomatik olarak kaldıran filtreleri bir araya getirir. Her filtrenin, mesajın yazarı için kendi yaptırımı vardır.
 
-Filtreler Dosyalar, Görseller, ardından Diğer sunucular sırasıyla listelenir.
+Filtreler Dosyalar, Görseller, Diğer sunucular, Mesajlar, ardından Discord filtreleri sırasıyla listelenir.
 
 Açmak için:
 
@@ -61,6 +61,80 @@ Değişiklikler kaydettiğinizde Discord'a gönderilir.
 ### Discord'da önceden oluşturulmuş kurallar {#discord-existing}
 
 Discord, sunucu başına her türden yalnızca bir filtreye izin verir. Sunucu ayarlarında zaten bir tane ayarladıysanız RaidProtect onu ayarları ve adıyla devralır: onu düzenler, asla değiştirmez.
+
+## ✉️ Mesajlar {#rules}
+
+**Mesajlar** kuralları, mesajlardaki kelimeleri, regex'leri ya da RaidProtect'in [hazır kurallarını](#rules-catalog) engeller. [Discord filtreleri](#discord) gibi Discord'un AutoMod'undan geçerler: mesaj gönderilmeden önce engellenir.
+
+Discord sunucu başına yalnızca 6 kelime kuralı kabul eder. RaidProtect tüm kurallarınızı bunlara yerleştirir, **100 kurala** kadar: “**Discord'daki yer**” 6 kuraldan kaçının kullanıldığını gösterir, diğer yöneticilerin ya da diğer botların kuralları dahil.
+
+Açmak için Automod'da “**Mesajlar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+
+### Kural ekleyin {#rules-add}
+
+“**Kural ekle…**” menüsünden kural türünü seçin:
+
+| Tür | Kuralın engelledikleri |
+| --- | --- |
+| **Kelime listesi** | Kelimelerden birini içeren mesajlar. Satır başına bir kelime ya da ifade, her biri en fazla 60 karakter ve en fazla 1.000 kelime. Discord'un joker karakterleri kabul edilir: `kelime*` “kelime” ile başlayanları, `*kelime*` onu içeren her şeyi engeller. |
+| **Regex** | Regex'in bir eşleşme bulduğu mesajlar. Discord'un lehçesinde (Rust) yazılır, en fazla 260 karakter, ileriye ya da geriye bakma ifadeleri ve geri başvurular olmadan. Discord'un reddedeceği bir regex, sorunlu kısımla birlikte kaydetmeden önce bildirilir. |
+| **Bahsetmeler** | Bir mesajda yazılan üye ve rol bahsetmeleri: seçilenler dışında hepsi ya da yalnızca seçilenler (en fazla 25 üye ve 25 rol). Bir yanıtın ping'i her zaman geçer; `@everyone` ve `@here` bu kuralın kapsamında değildir. |
+| **Hazır kural** | Bkz. [Hazır kurallar](#rules-catalog). |
+
+Bir kelime ya da regex kuralı, engellenecek en az bir mesaj **örneği** ister: bkz. [Kontroller](#rules-checks).
+
+### Hazır kurallar {#rules-catalog}
+
+RaidProtect bu kuralları sizin için yazar ve güncel tutar:
+
+| Kural | Engelledikleri |
+| --- | --- |
+| **Yerel emojiler** | Bayraklar dahil Unicode emojiler (😀, 🎉…). Sunucuların özel emojileri geçer. |
+| **İzin verilen alfabeler** | Seçilenlerden başka bir alfabeyle yazılan mesajlar (Latin, Kiril, Yunan, İbrani, Arap, Korece, Japonca, Çince, Tay, Hint). Rakamlar, noktalama işaretleri ve emojiler her zaman geçer. |
+| **Zalgo** | Üst üste yığılmış aksanlarla aşırı yüklenmiş ve komşu mesajlara taşan metin. |
+| **Görünmez karakterler** | Filtreleri atlatmak ya da boş mesaj göndermek için kullanılan görünmez boşluklar. |
+| **Bağlantılar** | Gizli bağlantılar dahil, bağlantı içeren mesajlar. Seçicideki GIF'ler ve Discord bağlantıları da bunlara girer: geçmeleri için izin verilen kelimelere `*tenor.com*` ya da `*discord.com/channels*` ekleyin. |
+| **Biçimlendirme** | Seçilen biçimlendirme: büyük başlıklar, küçük metin, alıntılar, listeler, kod blokları, spoiler'lar, gizli bağlantılar. |
+
+Bir kuralın yeni bir sürümü olduğunda “**Sürüm**” satırı bunu belirtir. Premium olmadan “**Güncelle**” düğmesine tıklayın. [Premium](/tr/premium) ile kural son sürüme kendiliğinden geçer.
+
+### Bir kuralın ayarları {#rules-settings}
+
+Ayarlamak için “**Bir kuralı düzenle…**” menüsünde bir kurala tıklayın:
+
+| Ayar | Etki |
+| --- | --- |
+| “**İzin verilen kelimeler**” | Engellenen bir kelime içerseler bile kuralı asla tetiklemeyen kelimeler. En fazla 100, her biri en fazla 60 karakter, `*` jokerleri kabul edilir. |
+| “**İstisnalar**” | Mesajları geçen roller (en fazla 20) ile kanallar veya kategoriler (en fazla 25). Bir kategori tüm kanallarını kapsar. Discord tek bir üyeyi muaf tutamaz: bir üyeyi muaf tutan kural uygulanmaz. |
+| “**Ad, mesaj ve neden**” | Kuralın adı, engellenen mesajın yazarına Discord'unki yerine gösterilen mesaj ve yaptırımlara eklenen neden. Kurala özel bir mesaj, Discord'un 6 kuralından birini kullanır; bu kural yalnızca aynı mesaja sahip kurallarla paylaşılır. |
+| “**Yaptırım**” | Kural bir mesajı engellediğinde uygulanan RaidProtect yaptırımı. Yeni bir kural 10 dakikalık bir timeout ile başlar. “**Yok, yalnızca mesaj engellenir**” yaptırım uygulamaz. |
+| “**Örnekler**” | Kuralın engellemesi gereken mesajlar ve geçirmesi gereken, onlara yakın başka mesajlar. Her listede en fazla 10. |
+
+“**Yürütme**” satırı kuralın nerede çalıştığını söyler: “**Discord, “Mesajlar” kuralı**” ya da nedeniyle birlikte “**Uygulanmıyor**” (Discord'un 6 kuralı dolu, çok fazla istisna, muaf tutulan bir üye, Discord'un okuyamadığı bir desen).
+
+### Kaydetmeden önceki kontroller {#rules-checks}
+
+Kaydetmeden önce RaidProtect her kuralı test eder:
+
+- örnekleri her değişiklikte yeniden çalıştırılır: engellenecek mesajları engellemeli, diğerlerini geçirmelidir;
+- birkaç dilde sıradan mesajlar ve takma adlar üzerinde denenir. Bunların kayda değer bir kısmını engelleyecekse RaidProtect sizi örneklerle uyarır ve bir sınırın ötesinde kaydetmeyi reddeder;
+- tüm mesajları engelleyecek ya da zaten bir kopyası bulunan bir kural reddedilir.
+
+Düzeltilmesi gereken bir kural kaydetmeyi engeller: ekran hangisi olduğunu ve nedenini söyler.
+
+### Kaydedin {#rules-save}
+
+Değişiklikleriniz “**Kaydet**” düğmesine tıklayana kadar beklemede kalır: ardından tek seferde Discord'a gönderilir. “**Değişiklikleri at**” son kaydedilen sürüme döner. Automod ekranı kaydedilmemiş değişiklikleri, onları kimin yaptığıyla birlikte hatırlatır.
+
+:::warning
+RaidProtect'in AutoMod kurallarını oluşturmak için **Sunucuyu Yönet** iznine, timeout uygulamak için de **Üyelere Zaman Aşımı Uygula** iznine ihtiyacı vardır.
+:::
+
+### Diğer yöneticilerin kuralları {#rules-adopt}
+
+RaidProtect bir yöneticinin ya da başka bir botun oluşturduğu kelime kurallarını değiştirmez. Bunlar “**Diğer yöneticilerin kuralları**” bölümünde listelenir.
+
+RaidProtect'ten yönetmek için “**Bir kuralı devral…**” menüsünden birini seçin: kelimeleri, regex'leri, istisnaları ve mesajı devralınır, orijinali de RaidProtect'in kuralları oluşturulduktan sonra silinir. Ona engellenecek bir mesaj örneği ekleyin: kelimeleri ya da regex'i değiştiği anda istenecektir.
 
 ## 🖼️ Dolandırıcılık görselleri {#images}
 

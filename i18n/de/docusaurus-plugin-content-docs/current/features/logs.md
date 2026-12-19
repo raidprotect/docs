@@ -25,13 +25,15 @@ Die Logs von RaidProtect selbst (Kanäle „**Allgemein**“, „**Moderation**�
 
 | Familie | Was erfasst wird |
 | --- | --- |
-| **Technik (Server, Kanäle und Rollen)** | Änderungen am Server. Erstellte, geänderte, gelöschte, betretene oder verlassene Kategorien, Kanäle, Sprachkanäle und Threads (oder aus denen ein Mitglied entfernt wurde), einschließlich Berechtigungen. Rollen (und ihre neue Reihenfolge) und Webhooks. Hinzugefügte oder entfernte Bots mit ihrer Rolle, Integrationen, AutoMod-Regeln von Discord (mit den hinzugefügten oder entfernten Wörtern und Ausdrücken) und geplante Events. Die an einem Event interessierten Mitglieder sind [Premium](/de/premium) vorbehalten. |
+| **Technik (Server, Kanäle und Rollen)** | Änderungen am Server. Erstellte, geänderte, gelöschte, betretene oder verlassene Kategorien, Kanäle, Sprachkanäle und Threads (oder aus denen ein Mitglied entfernt wurde), einschließlich Berechtigungen, und die neue Reihenfolge der Kanäle (mit den verschobenen Kanälen, höchstens 15). Rollen (und ihre neue Reihenfolge) und Webhooks. Hinzugefügte oder entfernte Bots mit ihrer Rolle, Integrationen, AutoMod-Regeln von Discord (mit den hinzugefügten oder entfernten Wörtern und Ausdrücken) und geplante Events. Die an einem Event interessierten Mitglieder sind [Premium](/de/premium) vorbehalten. |
 | **Mitglieder** | Beitritte (mit dem Alter des Kontos) und Austritte (mit dem Beitrittsdatum und den Rollen), erstellte oder gelöschte Einladungen, akzeptierte Regeln, hinzugefügte oder entfernte Rollen, Spitznamen, Avatare, entfernte inaktive Mitglieder und Boosts. |
 | **Nachrichten** | Gelöschte Nachrichten, mit der Angabe, wer sie gelöscht hat, bearbeitete Nachrichten, Massenlöschungen, angeheftete oder losgelöste Nachrichten. |
 | **Sprachkanäle** <span className="badge-premium">Premium</span> | Beitritte, Austritte mit der Dauer der Sitzung, Kanalwechsel, Mikrofon, Ton, Kamera und Bildschirmübertragung. Die Aktionen des Teams (stummschalten, Ton deaktivieren, verschieben, trennen) werden gesondert erfasst, mit ihrem Urheber. Gestartete, geänderte oder beendete Stages sowie Mitglieder, die das Wort ergreifen oder die Hand heben. |
 | **Emojis und Reaktionen** | Erstellte, geänderte oder gelöschte Emojis, Sticker und Soundboard-Sounds. Hinzugefügte oder entfernte Reaktionen sind [Premium](/de/premium) vorbehalten und standardmäßig deaktiviert. |
 
 Eine bearbeitete Nachricht zeigt den Zustand davor und danach. Bei einer langen Nachricht werden nur die geänderten Zeilen angezeigt.
+
+In einem Log erwähnte Mitglieder werden mit ihrem Namen angezeigt, auch wenn sie den Log-Kanal nicht sehen oder den Server gerade verlassen haben. Sie werden nie benachrichtigt. Einladungen werden als Code angezeigt, nicht als anklickbarer Link.
 
 Hat der Urheber einer Aktion einen **Grund** angegeben (sichtbar im Audit-Log von Discord), erscheint er im Log. Rollenbezogene Logs haben eine Schaltfläche „**Rolle**“, die ihr Profil [`/roleinfo`](./utilities.mdx#roleinfo) öffnet, Logs zu einem Kanal oder Thread eine Schaltfläche „**Kanal**“ zu [`/channel info`](./utilities.mdx#channel-info) und Logs zu einem Emoji eine Schaltfläche „**Emoji**“ zu [`/emojis info`](./utilities.mdx#emojis-info).
 

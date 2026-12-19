@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 sikkerhedskopier ud af 1"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Beskeder"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Ingen aktive regler"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Ord, regex og færdige regler, anvendt af Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Billeder, Andre servere, Filtypenavne, Beskeder, Discords filtre"
   }
 }

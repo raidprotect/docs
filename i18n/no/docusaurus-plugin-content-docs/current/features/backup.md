@@ -12,7 +12,7 @@ En **sikkerhetskopi** fryser strukturen på serveren din på et bestemt tidspunk
 
 Menyen viser sikkerhetskopiene til serveren, med navn, dato, antall kanaler og roller, id (for eksempel `b_4J3`) og personen som opprettet dem. Et ikon står etter navnet på en sikkerhetskopi når serveren har endret seg siden. Menyen viser også [hvem som kan gjenopprette](#access) og [historikken over gjenopprettinger](#history).
 
-Å opprette, gi nytt navn til og slette en sikkerhetskopi krever tillatelsen «**Administrator**».
+Å opprette og gi nytt navn til en sikkerhetskopi krever tillatelsen «**Administrator**». Å slette den er forbeholdt dem som kan [gjenopprette](#access) den.
 
 ## 💾 Opprette en sikkerhetskopi {#create}
 
@@ -40,22 +40,25 @@ Delen «**Siden denne sikkerhetskopien**» teller det som har endret seg på ser
 
 Tre knapper:
 
-- «**Gjenopprett**» åpner [forhåndsvisningen av gjenopprettingen](#restore).
+- «**Gjenopprett**» åpner [forhåndsvisningen av gjenopprettingen](#restore), i modusen «**Opprett og tilbakestill**». Et medlem som ikke kan gjenopprette, ser hvorfor over sikkerhetskopien, og knappen er grået ut.
 - «**Gi nytt navn**» endrer navnet.
-- «**Slett**» fjerner den, etter bekreftelse. En slettet sikkerhetskopi kan ikke hentes tilbake.
+- «**Slett**» fjerner den, etter bekreftelse. En slettet sikkerhetskopi kan ikke hentes tilbake. Bare de som kan gjenopprette, har denne knappen.
 
 ## ♻️ Gjenopprette en sikkerhetskopi {#restore}
 
 En gjenoppretting starter alltid med en **forhåndsvisning**: RaidProtect sammenligner serveren med sikkerhetskopien og viser hva den kommer til å gjøre, uten å endre noe.
 
-### To moduser {#modes}
+### Tre moduser {#modes}
+
+Velg modus i menyen «**Modus**» i forhåndsvisningen:
 
 | Modus | Hva RaidProtect gjør |
 | --- | --- |
 | **Opprett på nytt det som mangler** | Oppretter de slettede kategoriene, kanalene, rollene, emojiene, klistremerkene og lydene på nytt. Ingenting slettes eller får nytt navn: det som er opprettet siden sikkerhetskopien, beholdes. |
+| **Opprett og tilbakestill** | Oppretter på nytt det som mangler, og setter det som finnes tilbake slik det er i sikkerhetskopien: navn, tillatelser, rekkefølge på kanaler og roller, serverinnstillinger. Ingenting slettes. |
 | **Erstatt serveren** | Tilpasser serveren til sikkerhetskopien: oppretter på nytt det som mangler, setter tilbake det som er endret, sletter det som er opprettet siden og gjenoppretter rekkefølgen på kanaler og roller. Serverens ikon, banner og bilder kommer også tilbake. |
 
-For å erstatte serveren skriver du av navnet på den for å bekrefte.
+For å erstatte serveren skriver du av navnet på den og klikker på «**Bekreft**», eller på «**La serveren stå som den er**» for å avbryte.
 
 :::danger
 En erstatning kan ikke angres. En slettet kanal mister meldingene sine, og en slettet rolle fjernes fra medlemmene.
@@ -91,7 +94,7 @@ Hvis captcha-kanalen var borte, er captcha slått av: slå den på igjen i `/set
 
 ### Under gjenopprettingen {#progress}
 
-RaidProtect gjør omtrent én endring i sekundet, steg for steg: roller, kategorier og kanaler, kanaltillatelser, rekkefølge, serverinnstillinger, deretter emojier, klistremerker og lyder. Gjenopprettingen fortsetter hvis du lukker meldingen. Sammendraget kommer i meldingen (14 minutter på det meste) og i [serverloggene](./logs.md).
+RaidProtect gjør omtrent én endring i sekundet, steg for steg: roller, kategorier og kanaler, kanaltillatelser, rekkefølge, serverinnstillinger, deretter emojier, klistremerker og lyder. Gjenopprettingen fortsetter hvis du lukker meldingen. Sammendraget kommer i meldingen (14 minutter på det meste) og i kanalen for [RaidProtect-loggene](./moderation.mdx#logs), med detaljer om hva som er gjort: roller og kanaler som er opprettet på nytt, satt tilbake eller slettet, rekkefølge gjenopprettet …
 
 - «**Avbryt gjenopprettingen**» stopper den. Det som allerede er gjort, blir stående.
 - Bare én gjenoppretting om gangen per server.
@@ -109,14 +112,13 @@ Eieren kan åpne den for administratorer fra «**Hvem kan gjenopprette**», i `/
 | Valg | Hvem gjenoppretter |
 | --- | --- |
 | **Bare eieren** | Ingen andre enn eieren. Dette er standardinnstillingen. |
-| **Administratorene, etter autentisering** | Eieren og administratorene, som autentiserer seg før hver gjenoppretting. Anbefalt for å åpne gjenopprettingen. |
-| **Administratorene** | Eieren og administratorene, uten ekstra autentisering. |
+| **Administratorene** | Eieren og alle administratorene på serveren. |
 
-:::tip
-En kapret administratorkonto kunne erstattet serveren med en sikkerhetskopi. Autentiseringen før gjenopprettingen hindrer det.
+:::warning
+En kapret administratorkonto kunne erstattet serveren med en sikkerhetskopi. Åpne gjenopprettingen bare for administratorer du stoler på.
 :::
 
-På en server som bruker [Authentication Manager](./authentication-manager.mdx) (minst én aktiv beskyttet rolle) må du autentisere deg med profilen din for å gjenopprette: PIN, OTP eller passkey. Opprett profilen din eller legg til en metode med [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+De som kan gjenopprette en sikkerhetskopi, er også de eneste som kan slette den.
 
 ## 📜 Historikk over gjenopprettinger {#history}
 
@@ -124,4 +126,4 @@ Knappen «**Historikk**» i `/backup` viser de 10 siste gjenopprettingene på se
 
 Hver gjenoppretting har en id (for eksempel `r_8KQ2ZD`), som gjentas i begrunnelsen for endringene i Discords revisjonslogg.
 
-[Serverloggene](./logs.md) noterer hver sikkerhetskopi som opprettes, slettes eller gjenopprettes.
+[Serverloggene](./logs.md) noterer hver sikkerhetskopi som opprettes eller slettes. Gjenopprettingene havner i kanalen for [RaidProtect-loggene](./moderation.mdx#logs).

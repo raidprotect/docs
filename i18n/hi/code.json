@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "1 में से 0 बैकअप"
+  },
+  "mockup.v2.rules.name": {
+    "message": "मैसेज"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "कोई नियम चालू नहीं"
+  },
+  "mockup.v2.rules.short": {
+    "message": "शब्द, regex और तैयार नियम, Discord द्वारा लागू।"
+  },
+  "mockup.v2.automod.sections": {
+    "message": "इमेज, अन्य सर्वर, फ़ाइल एक्सटेंशन, मैसेज, Discord के फ़िल्टर"
   }
 }

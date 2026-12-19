@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 copii de rezervă din 1"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Mesaje"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Nicio regulă activă"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Cuvinte, regex-uri și reguli gata făcute, aplicate de Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Imagini, Alte servere, Extensii de fișiere, Mesaje, Filtrele Discord"
   }
 }

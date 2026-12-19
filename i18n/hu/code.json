@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 mentés az 1-ből"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Üzenetek"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Nincs aktív szabály"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Szavak, regexek és kész szabályok, a Discord alkalmazza őket."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Képek, Más szerverek, Fájlkiterjesztések, Üzenetek, A Discord szűrői"
   }
 }

@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新內容的詳細清單。
 
+## 3.13.0 AutoMod 規則 (19/12/2026) {#3-13-0}
+
+在降臨曆的第 19 天，您可以為訊息撰寫自己的 AutoMod 規則，還有一則新紀錄會追蹤頻道的順序。
+
+- [訊息](./features/automod.md#rules)：在 `/settings` > 防護 > Automod > 訊息中，封鎖字詞、正規表示式或 RaidProtect 的現成規則（文字系統、zalgo、隱形字元、連結、表情符號、格式）。
+- 最多 100 條規則，由 Discord 的 AutoMod 在訊息送出前套用。RaidProtect 會把它們放進 Discord 每個伺服器接受的 6 條字詞規則中。
+- 每條規則都有自己的允許字詞、豁免的身分組與頻道、給作者的訊息以及處罰。
+- 已在 Discord 中建立的字詞規則可以被[接管](./features/automod.md#rules-adopt)，並從 RaidProtect 管理。
+- 每條規則都會[在儲存前檢查](./features/automod.md#rules-checks)：RaidProtect 會用範例測試它，如果它會封鎖一般訊息就會提醒您。
+- [現成規則](./features/automod.md#rules-catalog)在 Premium 伺服器上自動更新，在其他伺服器上只需點擊一個按鈕。
+- [紀錄](./features/logs.md#families)：有人重新排列頻道時的新紀錄，附被移動的頻道（最多 15 個），屬於技術類別。
+- 紀錄中提及的成員會顯示其名稱，即使他們看不到紀錄頻道或剛離開伺服器。他們永遠不會收到通知。邀請會以程式碼形式顯示。
+- [備份](./features/backup.md#modes)：新增「重新建立並恢復原樣」模式，在不刪除任何內容的情況下恢復名稱、權限與順序。還原的摘要會送到 RaidProtect 紀錄。
+- 一些修正，讓速度更快並避免錯誤。
+
 ## 3.12.0 備份 (18/12/2026) {#3-12-0}
 
 在降臨曆的第 18 天，RaidProtect 會備份您伺服器的結構，並只需幾次點擊即可還原。
 
-- [備份](./features/backup.md)：`/backup` 會儲存類別、頻道、身分組、頻道權限、伺服器設定、表情符號、貼圖與音效。也可從 `/settings` > 防護 > 備份中開啟。
+- [備份](./features/backup.md)：`/backup` 會儲存類別、頻道、身分組、頻道權限、伺服器設定、表情符號、貼圖與音效。也可從 `/settings` > 工具 > 備份中開啟。
 - 沒有 Premium 時 1 個備份，使用 Premium 時 5 個，會一直保留到您刪除為止。每個備份都可以重新命名、刪除，並顯示此後伺服器發生了哪些變化。
 - [還原](./features/backup.md#restore)必須先預覽，有兩種模式：重新建立缺少的內容，或取代伺服器（需重新輸入伺服器名稱）。「項目」選單只會還原所選的身分組、頻道與類別。
 - RaidProtect 中指向被重新建立的頻道或身分組的設定會隨之更新（監禁身分組、紀錄頻道、驗證碼等）。
-- [誰可以還原](./features/backup.md#access)：預設只有擁有者。擁有者可以向管理員開放，可選擇是否需要驗證身分；在使用 Authentication Manager 的伺服器上會要求驗證身分。
+- [誰可以還原](./features/backup.md#access)：預設只有擁有者。擁有者可以向管理員開放。
 - 最近 10 次還原的[歷史紀錄](./features/backup.md#history)，以及備份的建立、刪除與還原紀錄。
 - 一些修正，讓速度更快並避免錯誤。
 

@@ -12,7 +12,7 @@ Bir **yedek**, sunucunuzun yapısını belli bir anda dondurur: kategoriler, kan
 
 Menü sunucunun yedeklerini listeler: her biri için adı, tarihi, kanal ve rol sayısı, kimliği (`b_4J3` gibi) ve onu oluşturan kişi. Sunucu o günden beri değiştiyse bir yedeğin adının ardından bir simge gelir. Menü ayrıca [kimlerin geri yükleyebileceğini](#access) ve [geri yükleme geçmişini](#history) gösterir.
 
-Bir yedeği oluşturmak, yeniden adlandırmak ve silmek için “**Yönetici**” izni gerekir.
+Bir yedeği oluşturmak ve yeniden adlandırmak için “**Yönetici**” izni gerekir. Silmek ise onu [geri yükleyebilenlere](#access) ayrılmıştır.
 
 ## 💾 Yedek oluşturun {#create}
 
@@ -40,22 +40,25 @@ Bir yedeğin tarihini, onu oluşturan kişiyi ve içeriğini (kategoriler, kanal
 
 Üç düğme var:
 
-- “**Geri yükle**” [geri yükleme önizlemesini](#restore) açar.
+- “**Geri yükle**” [geri yükleme önizlemesini](#restore) “**Yeniden oluştur ve eski haline getir**” modunda açar. Geri yükleyemeyen bir üye nedenini yedeğin üstünde görür ve düğme gri olur.
 - “**Yeniden adlandır**” adını değiştirir.
-- “**Sil**” onaydan sonra yedeği kaldırır. Silinen bir yedek geri getirilemez.
+- “**Sil**” onaydan sonra yedeği kaldırır. Silinen bir yedek geri getirilemez. Bu düğme yalnızca geri yükleyebilenlerde vardır.
 
 ## ♻️ Bir yedeği geri yükleyin {#restore}
 
 Geri yükleme her zaman bir **önizleme** ile başlar: RaidProtect sunucuyu yedekle karşılaştırır ve hiçbir şeyi değiştirmeden yapacaklarını listeler.
 
-### İki mod {#modes}
+### Üç mod {#modes}
+
+Modu önizlemedeki “**Mod**” menüsünden seçin:
 
 | Mod | RaidProtect ne yapar |
 | --- | --- |
 | **Eksik olanı yeniden oluştur** | Silinen kategorileri, kanalları, rolleri, emojileri, çıkartmaları ve sesleri yeniden oluşturur. Hiçbir şey silinmez ya da yeniden adlandırılmaz: yedekten sonra oluşturulanlar korunur. |
+| **Yeniden oluştur ve eski haline getir** | Eksik olanı yeniden oluşturur ve var olanı yedekteki haline getirir: adlar, izinler, kanalların ve rollerin sırası, sunucu ayarları. Hiçbir şey silinmez. |
 | **Sunucuyu değiştir** | Sunucuyu yedeğe eşitler: eksik olanı yeniden oluşturur, değiştirilenleri eski haline getirir, sonradan oluşturulanları siler ve kanalların ile rollerin sırasını geri getirir. Sunucunun simgesi, afişi ve görselleri de geri gelir. |
 
-Sunucuyu değiştirmek için onaylamak üzere sunucunun adını yeniden yazın.
+Sunucuyu değiştirmek için sunucunun adını yeniden yazın, ardından “**Onayla**” düğmesine ya da vazgeçmek için “**Sunucuyu olduğu gibi bırak**” düğmesine tıklayın.
 
 :::danger
 Bir değiştirme geri alınamaz. Silinen bir kanal mesajlarını kaybeder, silinen bir rol de üyelerinden alınır.
@@ -91,7 +94,7 @@ Captcha kanalı silinmişse captcha kapanmıştır: `/settings` içinden yeniden
 
 ### Geri yükleme sırasında {#progress}
 
-RaidProtect saniyede yaklaşık bir değişiklik yapar, adım adım: roller, kategoriler ve kanallar, kanal izinleri, sıralama, sunucu ayarları, ardından emojiler, çıkartmalar ve sesler. Mesajı kapatsanız bile geri yükleme devam eder. Özet mesajda (en fazla 14 dakika içinde) ve [sunucu loglarında](./logs.md) yer alır.
+RaidProtect saniyede yaklaşık bir değişiklik yapar, adım adım: roller, kategoriler ve kanallar, kanal izinleri, sıralama, sunucu ayarları, ardından emojiler, çıkartmalar ve sesler. Mesajı kapatsanız bile geri yükleme devam eder. Özet mesajda (en fazla 14 dakika içinde) ve [RaidProtect loglarının](./moderation.mdx#logs) kanalında, yapılanların ayrıntısıyla birlikte yer alır: yeniden oluşturulan, eski haline getirilen ya da silinen roller ve kanallar, geri getirilen sıralama…
 
 - “**Geri yüklemeyi iptal et**” onu durdurur. Önceden yapılanlar olduğu gibi kalır.
 - Sunucu başına aynı anda tek bir geri yükleme.
@@ -109,14 +112,13 @@ Sahip, `/backup` içinde “**Kimler geri yükleyebilir**” bölümünden bunu 
 | Seçenek | Kim geri yükler |
 | --- | --- |
 | **Yalnızca sahip** | Sahipten başka kimse. Varsayılan ayar budur. |
-| **Yöneticiler, kimlik doğrulamasından sonra** | Sahip ve yöneticiler, her geri yüklemeden önce kimliklerini doğrularlar. Geri yüklemeyi açmak için önerilen seçenek. |
-| **Yöneticiler** | Sahip ve yöneticiler, ek kimlik doğrulaması olmadan. |
+| **Yöneticiler** | Sahip ve sunucunun tüm yöneticileri. |
 
-:::tip
-Ele geçirilmiş bir yönetici hesabı sunucuyu bir yedekle değiştirebilir. Geri yüklemeden önceki kimlik doğrulaması buna engel olur.
+:::warning
+Ele geçirilmiş bir yönetici hesabı sunucuyu bir yedekle değiştirebilir. Geri yüklemeyi yalnızca güvendiğiniz yöneticilere açın.
 :::
 
-[Authentication Manager](./authentication-manager.mdx) kullanan bir sunucuda (en az bir korumalı rol etkin), geri yüklemek için profilinizle kimlik doğrulaması gerekir: PIN, OTP ya da passkey. Profilinizi oluşturun ya da [`/auth-profile`](./authentication-manager.mdx#auth-profile) ile bir yöntem ekleyin.
+Bir yedeği geri yükleyebilenler, onu silebilecek tek kişilerdir.
 
 ## 📜 Geri yükleme geçmişi {#history}
 
@@ -124,4 +126,4 @@ Ele geçirilmiş bir yönetici hesabı sunucuyu bir yedekle değiştirebilir. Ge
 
 Her geri yüklemenin bir kimliği vardır (`r_8KQ2ZD` gibi). Bu kimlik, Discord'un denetim kaydındaki değişikliklerin nedeninde yer alır.
 
-[Sunucu logları](./logs.md) oluşturulan, silinen ya da geri yüklenen her yedeği kaydeder.
+[Sunucu logları](./logs.md) oluşturulan ya da silinen her yedeği kaydeder. Geri yüklemeler [RaidProtect loglarının](./moderation.mdx#logs) kanalına gider.

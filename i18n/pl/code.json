@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 z 1 kopii zapasowej"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Wiadomości"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Brak aktywnych reguł"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Słowa, regexy i gotowe reguły, stosowane przez Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Obrazy, Inne serwery, Rozszerzenia plików, Wiadomości, Filtry Discorda"
   }
 }

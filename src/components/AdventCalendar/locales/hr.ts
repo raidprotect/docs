@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup) bilježi kanale, uloge, dopuštenja, postavke, emojije, naljepnice i zvukove poslužitelja.",
         "1 sigurnosna kopija bez Premiuma, 5 uz Premium, čuvaju se dok se ne izbrišu.",
         "[Vraćanje](/docs/features/backup#restore) ponovno stvara što nedostaje ili zamjenjuje poslužitelj, nakon pregleda.",
-        "Vlasnik bira [tko može vraćati](/docs/features/backup#access), uz dodatni Authentication Manager.",
+        "Vlasnik bira [tko može vraćati](/docs/features/backup#access): samo on ili i administratori.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Vaša vlastita pravila AutoModa za poruke",
+      items: [
+        "Blokirajte [riječi, regexe ili gotova pravila](/docs/features/automod#rules): pisma, zalgo, poveznice, emojiji…",
+        "Do 100 pravila koja Discord primjenjuje prije slanja, svako sa svojim iznimkama, porukom i sankcijom.",
+        "Svako se pravilo [testira prije spremanja](/docs/features/automod#rules-checks) na primjerima i običnim porukama.",
+        "[Zapisnik](/docs/features/logs#families) kad se promijeni redoslijed kanala, a članovi spomenuti u zapisnicima prikazuju se svojim imenom.",
       ],
     },
   },

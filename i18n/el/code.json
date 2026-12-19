@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 αντίγραφα ασφαλείας από 1"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Μηνύματα"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Κανένας ενεργός κανόνας"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Λέξεις, regex και έτοιμοι κανόνες, που εφαρμόζονται από το Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Εικόνες, Άλλοι διακομιστές, Επεκτάσεις αρχείων, Μηνύματα, Φίλτρα του Discord"
   }
 }

@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "1개 중 0개"
+  },
+  "mockup.v2.rules.name": {
+    "message": "메시지"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "활성화된 규칙 없음"
+  },
+  "mockup.v2.rules.short": {
+    "message": "단어, 정규식, 기본 제공 규칙을 Discord가 적용해요."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "이미지, 다른 서버, 파일 확장자, 메시지, Discord 필터"
   }
 }

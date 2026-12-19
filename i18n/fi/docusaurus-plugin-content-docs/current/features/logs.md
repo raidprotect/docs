@@ -25,13 +25,15 @@ RaidProtectin omat lokit (”**Yleiset**”-, ”**Moderointi**”- ja ”**Capt
 
 | Perhe | Mitä tallennetaan |
 | --- | --- |
-| **Tekninen (palvelin, kanavat ja roolit)** | Palvelimen muutokset. Kategoriat, kanavat, äänikanavat ja ketjut, jotka on luotu, muokattu, poistettu, joihin on liitytty tai joista on poistuttu tai joista jäsen on poistettu, oikeudet mukaan lukien. Roolit (ja niiden uusi järjestys) ja webhookit. Lisätyt tai poistetut botit rooleineen, integraatiot, Discordin AutoMod-säännöt (lisätyt tai poistetut sanat ja ilmaukset mukaan lukien) ja ajastetut tapahtumat. Tapahtumasta kiinnostuneet jäsenet ovat vain [Premiumille](/fi/premium). |
+| **Tekninen (palvelin, kanavat ja roolit)** | Palvelimen muutokset. Kategoriat, kanavat, äänikanavat ja ketjut, jotka on luotu, muokattu, poistettu, joihin on liitytty tai joista on poistuttu tai joista jäsen on poistettu, oikeudet mukaan lukien, sekä kanavien uusi järjestys (siirretyt kanavat, enintään 15). Roolit (ja niiden uusi järjestys) ja webhookit. Lisätyt tai poistetut botit rooleineen, integraatiot, Discordin AutoMod-säännöt (lisätyt tai poistetut sanat ja ilmaukset mukaan lukien) ja ajastetut tapahtumat. Tapahtumasta kiinnostuneet jäsenet ovat vain [Premiumille](/fi/premium). |
 | **Jäsenet** | Liittymiset (tilin iän kanssa) ja poistumiset (liittymispäivän ja roolien kanssa), luodut tai poistetut kutsut, hyväksytyt säännöt, lisätyt tai poistetut roolit, lempinimet, avatarit, passiivisuuden vuoksi poistetut jäsenet ja tehostukset. |
 | **Viestit** | Poistetut viestit ja niiden poistaja, muokatut viestit, massapoistot sekä kiinnitetyt tai irrotetut viestit. |
 | **Ääni** <span className="badge-premium">Premium</span> | Liittymiset, poistumiset istunnon kestoineen, kanavanvaihdot, mikrofoni, ääni, kamera ja näytönjako. Tiimin toimet (mykistys, kuulon estäminen, siirto, yhteyden katkaisu) kirjataan erikseen tekijöineen. Käynnistetyt, muokatut tai päättyneet Stage-tilaisuudet sekä puheenvuoron ottavat tai kättä nostavat jäsenet. |
 | **Emojit ja reaktiot** | Luodut, muokatut tai poistetut emojit, tarrat ja Soundboardin äänet. Lisätyt tai poistetut reaktiot ovat vain [Premiumille](/fi/premium), ja niiden valinta on oletuksena poistettu. |
 
 Muokattu viesti näyttää tilanteen ennen ja jälkeen. Pitkässä viestissä näytetään vain muuttuneet rivit.
+
+Lokissa mainitut jäsenet näytetään nimellään, vaikka he eivät näkisi lokikanavaa tai olisivat juuri poistuneet palvelimelta. Heille ei koskaan lähetetä ilmoitusta. Kutsut näytetään koodina, ei napsautettavana linkkinä.
 
 Kun toiminnon tekijä on antanut **syyn** (näkyy Discordin tarkastuslokissa), se näkyy lokissa. Rooliin liittyvissä lokeissa on ”**Rooli**”-painike, joka avaa roolin [`/roleinfo`](./utilities.mdx#roleinfo)-kortin, kanavaan tai ketjuun liittyvissä lokeissa ”**Kanava**”-painike, joka vie komentoon [`/channel info`](./utilities.mdx#channel-info), ja emojiin liittyvissä lokeissa ”**Emoji**”-painike, joka vie komentoon [`/emojis info`](./utilities.mdx#emojis-info).
 

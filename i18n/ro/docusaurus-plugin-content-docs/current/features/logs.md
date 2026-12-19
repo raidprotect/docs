@@ -25,13 +25,15 @@ Logurile RaidProtect însuși (canalele „**General**”, „**Moderare**” ș
 
 | Familie | Ce se înregistrează |
 | --- | --- |
-| **Tehnică (server, canale și roluri)** | Modificările serverului. Categorii, canale, canale vocale și fire create, modificate, șterse, în care s-a intrat, din care s-a ieșit sau din care a fost scos un membru, inclusiv permisiunile. Roluri (și noua lor ordine) și webhookuri. Boți adăugați sau scoși, cu rolul lor, integrări, regulile AutoMod din Discord (cu cuvintele și expresiile adăugate sau scoase) și evenimente programate. Membrii interesați de un eveniment sunt rezervați pentru [Premium](/ro/premium). |
+| **Tehnică (server, canale și roluri)** | Modificările serverului. Categorii, canale, canale vocale și fire create, modificate, șterse, în care s-a intrat, din care s-a ieșit sau din care a fost scos un membru, inclusiv permisiunile, și noua ordine a canalelor (cu canalele mutate, cel mult 15). Roluri (și noua lor ordine) și webhookuri. Boți adăugați sau scoși, cu rolul lor, integrări, regulile AutoMod din Discord (cu cuvintele și expresiile adăugate sau scoase) și evenimente programate. Membrii interesați de un eveniment sunt rezervați pentru [Premium](/ro/premium). |
 | **Membri** | Sosiri (cu vechimea contului) și plecări (cu data sosirii și rolurile), invitații create sau șterse, regulament acceptat, roluri adăugate sau scoase, porecle, avatare, membri inactivi eliminați și boosturi. |
 | **Mesaje** | Mesaje șterse, cu cine le-a șters, mesaje modificate, ștergeri în masă, mesaje fixate sau defixate. |
 | **Vocal** <span className="badge-premium">Premium</span> | Intrări, ieșiri cu durata sesiunii, schimbări de canal, microfon, sunet, cameră și partajare de ecran. Acțiunile echipei (dezactivarea microfonului, dezactivarea sunetului, mutarea, deconectarea) sunt separate, cu autorul lor. Stage-uri începute, modificate sau încheiate și membri care vorbesc sau ridică mâna. |
 | **Emoji-uri și reacții** | Emoji-uri, stickere și sunete din soundboard create, modificate sau șterse. Reacțiile adăugate sau scoase sunt rezervate pentru [Premium](/ro/premium) și sunt debifate implicit. |
 
 Un mesaj modificat arată starea dinainte și de după. Pentru un mesaj lung, sunt afișate doar rândurile schimbate.
+
+Membrii menționați într-un log apar cu numele lor, chiar dacă nu văd canalul logurilor sau tocmai au părăsit serverul. Nu primesc niciodată notificare. Invitațiile apar ca cod, nu ca link pe care se poate da clic.
 
 Când autorul unei acțiuni a dat un **motiv** (vizibil în jurnalul de audit din Discord), acesta apare în log. Logurile legate de un rol au un buton „**Rol**” care deschide fișa sa [`/roleinfo`](./utilities.mdx#roleinfo), cele legate de un canal sau de un fir au un buton „**Canal**” către [`/channel info`](./utilities.mdx#channel-info), iar cele legate de un emoji au un buton „**Emoji**” către [`/emojis info`](./utilities.mdx#emojis-info).
 

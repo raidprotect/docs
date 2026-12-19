@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "1 件中 0 件"
+  },
+  "mockup.v2.rules.name": {
+    "message": "メッセージ"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "有効なルールはありません"
+  },
+  "mockup.v2.rules.short": {
+    "message": "単語、正規表現、既成ルールを Discord が適用します。"
+  },
+  "mockup.v2.automod.sections": {
+    "message": "画像、他のサーバー、ファイル拡張子、メッセージ、Discord のフィルター"
   }
 }

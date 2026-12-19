@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "A RaidProtect Automodja beállítja a Discord AutoModjának szűrőit (említésspam, spam, megjelölt szavak), és automatikusan eltávolítja az átverős képeket, a tiltott kiterjesztésű fájlokat és a más Discord-szerverekre mutató hivatkozásokat: meghívókat, továbbított üzeneteket, csatorna- vagy eseményhivatkozásokat és szervercímkéket."
+description: "A RaidProtect Automodja beállítja a Discord AutoModját (említésspam, spam, megjelölt szavak, saját szavaid, regexek és kész szabályok), és automatikusan eltávolítja az átverős képeket, a tiltott kiterjesztésű fájlokat és a más Discord-szerverekre mutató hivatkozásokat: meghívókat, továbbított üzeneteket, csatorna- vagy eseményhivatkozásokat és szervercímkéket."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 A RaidProtect **Automodja** azokat a szűrőket fogja össze, amelyek a nemkívánatos tartalmat azonnal, a közzététele után automatikusan eltávolítják. Minden szűrőnek saját szankciója van az üzenet szerzőjére.
 
-A szűrők ebben a sorrendben jelennek meg: Fájlok, Képek, majd Más szerverek.
+A szűrők ebben a sorrendben jelennek meg: Fájlok, Képek, Más szerverek, Üzenetek, majd a Discord szűrői.
 
 Megnyitásához:
 
@@ -61,6 +61,80 @@ A módosítások mentéskor kerülnek a Discordhoz.
 ### A Discordban már létrehozott szabályok {#discord-existing}
 
 A Discord szerverenként minden típusból csak egy szűrőt fogad el. Ha már beállítottál egyet a szerver beállításaiban, a RaidProtect átveszi a beállításaival és a nevével együtt: módosítja, soha nem cseréli le.
+
+## ✉️ Üzenetek {#rules}
+
+Az **Üzenetek** szabályai szavakat, regexeket vagy a RaidProtect [kész szabályait](#rules-catalog) blokkolják az üzenetekben. [A Discord szűrőihez](#discord) hasonlóan a Discord AutoModján keresztül futnak: az üzenet még elküldés előtt blokkolódik.
+
+A Discord szerverenként csak 6 szószabályt fogad el. A RaidProtect ezekbe helyezi el az összes szabályodat, legfeljebb **100 szabályt**: a „**Hely a Discordnál**” megmutatja, hányat használsz a 6-ból, beleértve más adminisztrátorok vagy más botok szabályait is.
+
+Megnyitásukhoz kattints a „**Beállítás**” gombra az „**Üzenetek**” mellett az Automodban.
+
+### Szabály hozzáadása {#rules-add}
+
+Válaszd ki a szabály típusát a „**Szabály hozzáadása…**” menüben:
+
+| Típus | Mit blokkol a szabály |
+| --- | --- |
+| **Szólista** | Azokat az üzeneteket, amelyek tartalmazzák valamelyik szót. Soronként egy szó vagy kifejezés, egyenként legfeljebb 60 karakter, és legfeljebb 1000 szó. A Discord helyettesítő karakterei használhatók: a `szó*` azt blokkolja, ami „szó”-val kezdődik, a `*szó*` mindent, ami tartalmazza. |
+| **Regex** | Azokat az üzeneteket, amelyekben a regex egyezést talál. A Discord dialektusában (Rust) írandó, legfeljebb 260 karakter, előre- vagy visszatekintő feltételek és visszahivatkozások nélkül. Az olyan regexet, amelyet a Discord elutasítana, mentés előtt jelezzük, a hibás résszel együtt. |
+| **Említések** | Az üzenetben írt tag- és szerepkör-említéseket: a kiválasztottak kivételével mindet, vagy csak a kiválasztottakat (legfeljebb 25 tag és 25 szerepkör). A válasz pingje mindig átmegy, és az `@everyone` és `@here` nem tartozik ide. |
+| **Kész szabály** | Lásd: [Kész szabályok](#rules-catalog). |
+
+Egy szó- vagy regex-szabályhoz legalább egy **példa** kell egy blokkolandó üzenetre: lásd: [Ellenőrzések](#rules-checks).
+
+### Kész szabályok {#rules-catalog}
+
+Ezeket a szabályokat a RaidProtect írja és tartja karban helyetted:
+
+| Szabály | Mit blokkol |
+| --- | --- |
+| **Natív emojik** | A Unicode-emojikat (😀, 🎉…), a zászlókkal együtt. A szerverek egyéni emojijai átmennek. |
+| **Engedélyezett ábécék** | A kiválasztottaktól eltérő ábécével írt üzeneteket (latin, cirill, görög, héber, arab, koreai, japán, kínai, thai, indiai). A számok, az írásjelek és az emojik mindig átmennek. |
+| **Zalgo** | Az egymásra halmozott ékezetekkel túlterhelt szöveget, amely átlóg a szomszédos üzenetekre. |
+| **Láthatatlan karakterek** | A láthatatlan szóközöket, amelyekkel a szűrőket kerülik meg vagy üres üzeneteket küldenek. |
+| **Hivatkozások** | A hivatkozást tartalmazó üzeneteket, a rejtett hivatkozásokat is. A választó GIF-jei és a Discord-hivatkozások is ide tartoznak: add hozzá a `*tenor.com*` vagy a `*discord.com/channels*` elemet az engedélyezett szavakhoz, hogy átengedd őket. |
+| **Formázás** | A kiválasztott formázást: nagy címsorok, kis szöveg, idézetek, listák, kódblokkok, spoilerek, rejtett hivatkozások. |
+
+Ha egy szabálynak új verziója van, a „**Verzió**” sora jelzi. Prémium nélkül kattints a „**Frissítés**” gombra. A [Prémiummal](/hu/premium) magától frissül a legújabb verzióra.
+
+### Egy szabály beállításai {#rules-settings}
+
+Kattints egy szabályra a „**Szabály szerkesztése…**” menüben a beállításhoz:
+
+| Beállítás | Hatás |
+| --- | --- |
+| „**Engedélyezett szavak**” | Szavak, amelyek soha nem indítják el a szabályt, még ha blokkolt szót tartalmaznak is. Legfeljebb 100, egyenként legfeljebb 60 karakter, a `*` helyettesítő karakter használható. |
+| „**Kivételek**” | A szerepkörök (legfeljebb 20) és a csatornák vagy kategóriák (legfeljebb 25), amelyek üzenetei átmennek. Egy kategória az összes csatornáját lefedi. A Discord nem tud egyetlen tagot kivételként kezelni: az a szabály, amely egy tagot mentesít, nem kerül alkalmazásra. |
+| „**Név, üzenet és indok**” | A szabály neve, a blokkolt üzenet szerzőjének a Discord üzenete helyett megjelenített üzenet, és a szankciókhoz csatolt indok. A szabály saját üzenete elvesz egyet a Discord 6 szabályából, amelyen csak az azonos üzenetű szabályokkal osztozik. |
+| „**Szankció**” | A RaidProtect-szankció, amely akkor kerül kiszabásra, amikor a szabály blokkol egy üzenetet. Egy új szabály 10 perces időkorláttal indul. A „**Nincs, csak az üzenet blokkolása**” nem szankcionál. |
+| „**Példák**” | Üzenetek, amelyeket a szabálynak blokkolnia kell, és más, hasonló üzenetek, amelyeket át kell engednie. Mindkét listában legfeljebb 10. |
+
+A „**Futtatás**” sor megmutatja, hol fut a szabály: „**Discord, „Üzenetek” szabály**”, vagy „**Nincs alkalmazva**” az okkal együtt (a Discord 6 szabálya betelt, túl sok kivétel, egy mentesített tag, egy minta, amelyet a Discord nem tud olvasni).
+
+### Ellenőrzések mentés előtt {#rules-checks}
+
+Mentés előtt a RaidProtect minden szabályt tesztel:
+
+- a példáit minden módosításkor újra lefuttatja: a szabálynak blokkolnia kell a blokkolandó üzeneteket, és át kell engednie a többit;
+- kipróbálja hétköznapi üzeneteken és beceneveken, több nyelven. Ha ezek jelentős részét blokkolná, a RaidProtect példákkal figyelmeztet, és egy határ felett megtagadja a mentését;
+- az a szabály, amely minden üzenetet blokkolna, vagy amely már kétszer létezik, elutasításra kerül.
+
+A javítandó szabály megakadályozza a mentést: a képernyő megmondja, melyik és miért.
+
+### Mentés {#rules-save}
+
+A módosításaid függőben maradnak, amíg nem kattintasz a „**Mentés**” gombra: ekkor egyszerre mennek el a Discordnak. A „**Módosítások elvetése**” visszatér az utolsó mentett verzióhoz. Az Automod képernyője emlékeztet a nem mentett módosításokra, és arra is, ki végezte őket.
+
+:::warning
+A RaidProtectnek szüksége van a **Szerver kezelése** jogosultságra az AutoMod-szabályai létrehozásához, és a **Tagok időkorlátozása** jogosultságra az időkorlátok kiszabásához.
+:::
+
+### Más adminisztrátorok szabályai {#rules-adopt}
+
+A RaidProtect nem módosítja az adminisztrátorok vagy más botok által létrehozott szószabályokat. Ezek a „**Más adminisztrátorok szabályai**” alatt jelennek meg.
+
+Válassz ki egyet a „**Szabály átvétele…**” menüben, hogy a RaidProtectből kezeld: a szavait, regexeit, kivételeit és üzenetét átveszi, az eredetit pedig törli, miután a RaidProtect szabályai létrejöttek. Adj hozzá egy példát egy blokkolandó üzenetre: ezt kérni fogja, amint a szavai vagy a regexe megváltoznak.
 
 ## 🖼️ Átverős képek {#images}
 

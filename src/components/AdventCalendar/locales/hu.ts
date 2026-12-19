@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "A [`/backup`](/docs/features/backup) rögzíti a szerver csatornáit, szerepköreit, jogosultságait, beállításait, emojijait, matricáit és hangjait.",
         "1 mentés Prémium nélkül, 5 a Prémiummal, a törlésükig megőrizve.",
         "A [visszaállítás](/docs/features/backup#restore) egy előnézet után újra létrehozza, ami hiányzik, vagy lecseréli a szervert.",
-        "A tulajdonos választja ki, [ki állíthat vissza](/docs/features/backup#access), az Authentication Managerrel kiegészítve.",
+        "A tulajdonos választja ki, [ki állíthat vissza](/docs/features/backup#access): csak ő, vagy az adminisztrátorok is.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Saját AutoMod-szabályok az üzenetekre",
+      items: [
+        "Blokkolj [szavakat, regexeket vagy kész szabályokat](/docs/features/automod#rules): ábécék, zalgo, hivatkozások, emojik…",
+        "Legfeljebb 100 szabály, amelyeket a Discord küldés előtt alkalmaz, mindegyik saját kivételekkel, üzenettel és szankcióval.",
+        "A RaidProtect minden szabályt [mentés előtt tesztel](/docs/features/automod#rules-checks) példákon és hétköznapi üzeneteken.",
+        "[Napló](/docs/features/logs#families) a csatornák átrendezésekor, és a naplókban említett tagok a nevükkel jelennek meg.",
       ],
     },
   },

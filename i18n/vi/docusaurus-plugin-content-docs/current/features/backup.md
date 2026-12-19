@@ -12,7 +12,7 @@ Một **bản sao lưu** lưu lại cấu trúc máy chủ của bạn tại m�
 
 Menu liệt kê các bản sao lưu của máy chủ, mỗi bản gồm tên, ngày, số kênh và số vai trò, mã định danh (như `b_4J3`) và người đã tạo. Một biểu tượng xuất hiện sau tên của bản sao lưu khi máy chủ đã thay đổi kể từ đó. Menu cũng cho biết [ai có thể khôi phục](#access) và [lịch sử khôi phục](#history).
 
-Tạo, đổi tên và xóa một bản sao lưu cần quyền “**Quản trị viên**”.
+Tạo và đổi tên một bản sao lưu cần quyền “**Quản trị viên**”. Chỉ những người có thể [khôi phục](#access) nó mới xóa được nó.
 
 ## 💾 Tạo một bản sao lưu {#create}
 
@@ -40,22 +40,25 @@ Phần “**Từ bản sao lưu này**” đếm những gì đã thay đổi tr
 
 Có ba nút:
 
-- “**Khôi phục**” mở [bản xem trước khôi phục](#restore).
+- “**Khôi phục**” mở [bản xem trước khôi phục](#restore), ở chế độ “**Tạo lại và đưa về như trước**”. Một thành viên không thể khôi phục sẽ thấy lý do ở phía trên bản sao lưu, và nút bị làm mờ.
 - “**Đổi tên**” thay đổi tên của bản sao lưu.
-- “**Xóa**” gỡ bản sao lưu sau khi bạn xác nhận. Một bản sao lưu đã xóa không thể lấy lại.
+- “**Xóa**” gỡ bản sao lưu sau khi bạn xác nhận. Một bản sao lưu đã xóa không thể lấy lại. Chỉ những người có thể khôi phục mới có nút này.
 
 ## ♻️ Khôi phục một bản sao lưu {#restore}
 
 Việc khôi phục luôn bắt đầu bằng một **bản xem trước**: RaidProtect so sánh máy chủ với bản sao lưu và liệt kê những gì nó sẽ làm, mà không thay đổi gì.
 
-### Hai chế độ {#modes}
+### Ba chế độ {#modes}
+
+Chọn chế độ trong menu “**Chế độ**” của bản xem trước:
 
 | Chế độ | RaidProtect làm gì |
 | --- | --- |
 | **Tạo lại những gì còn thiếu** | Tạo lại các danh mục, kênh, vai trò, emoji, sticker và âm thanh đã bị xóa. Không có gì bị xóa hay đổi tên: những gì được tạo sau bản sao lưu vẫn được giữ. |
+| **Tạo lại và đưa về như trước** | Tạo lại những gì còn thiếu và đưa những gì đang có về như trong bản sao lưu: tên, quyền, thứ tự kênh và vai trò, cài đặt máy chủ. Không có gì bị xóa. |
 | **Thay thế máy chủ** | Đưa máy chủ về giống bản sao lưu: tạo lại những gì còn thiếu, trả lại như cũ những gì đã bị sửa, xóa những gì được tạo sau đó và khôi phục thứ tự kênh và vai trò. Biểu tượng, biểu ngữ và các hình ảnh của máy chủ cũng trở lại. |
 
-Để thay thế máy chủ, hãy gõ lại tên máy chủ để xác nhận.
+Để thay thế máy chủ, hãy gõ lại tên máy chủ, rồi nhấp vào “**Xác nhận**”, hoặc vào “**Giữ nguyên máy chủ**” để bỏ qua.
 
 :::danger
 Việc thay thế không thể hoàn tác. Một kênh bị xóa sẽ mất tin nhắn, và một vai trò bị xóa sẽ bị gỡ khỏi các thành viên của nó.
@@ -91,7 +94,7 @@ Nếu kênh captcha đã biến mất, captcha đã tự tắt: hãy bật lại
 
 ### Trong lúc khôi phục {#progress}
 
-RaidProtect thực hiện khoảng một thay đổi mỗi giây, từng bước một: vai trò, danh mục và kênh, quyền của kênh, thứ tự, cài đặt máy chủ, rồi emoji, sticker và âm thanh. Việc khôi phục vẫn tiếp tục nếu bạn đóng tin nhắn. Bản tóm tắt sẽ đến trong tin nhắn (tối đa 14 phút) và trong [nhật ký máy chủ](./logs.md).
+RaidProtect thực hiện khoảng một thay đổi mỗi giây, từng bước một: vai trò, danh mục và kênh, quyền của kênh, thứ tự, cài đặt máy chủ, rồi emoji, sticker và âm thanh. Việc khôi phục vẫn tiếp tục nếu bạn đóng tin nhắn. Bản tóm tắt sẽ đến trong tin nhắn (tối đa 14 phút) và trong kênh [nhật ký RaidProtect](./moderation.mdx#logs), kèm chi tiết những gì đã làm: vai trò và kênh được tạo lại, đưa về như trước hoặc bị xóa, thứ tự được khôi phục…
 
 - “**Hủy khôi phục**” dừng việc này lại. Những gì đã làm xong vẫn giữ nguyên.
 - Mỗi máy chủ chỉ khôi phục một lần tại một thời điểm.
@@ -109,14 +112,13 @@ Chủ máy chủ có thể mở quyền này cho quản trị viên từ “**Ai
 | Lựa chọn | Ai khôi phục |
 | --- | --- |
 | **Chỉ chủ máy chủ** | Không ai khác ngoài chủ máy chủ. Đây là thiết lập mặc định. |
-| **Quản trị viên, sau khi xác thực** | Chủ máy chủ và quản trị viên, những người xác thực trước mỗi lần khôi phục. Nên chọn khi muốn mở quyền khôi phục. |
-| **Quản trị viên** | Chủ máy chủ và quản trị viên, không cần xác thực thêm. |
+| **Quản trị viên** | Chủ máy chủ và tất cả quản trị viên của máy chủ. |
 
-:::tip
-Một tài khoản quản trị viên bị chiếm quyền có thể thay thế máy chủ bằng một bản sao lưu. Việc xác thực trước khi khôi phục ngăn điều đó.
+:::warning
+Một tài khoản quản trị viên bị chiếm quyền có thể thay thế máy chủ bằng một bản sao lưu. Chỉ mở quyền khôi phục cho những quản trị viên bạn tin tưởng.
 :::
 
-Trên một máy chủ dùng [Authentication Manager](./authentication-manager.mdx) (có ít nhất một vai trò được bảo vệ đang hoạt động), khôi phục yêu cầu xác thực bằng hồ sơ của bạn: PIN, OTP hoặc passkey. Hãy tạo hồ sơ của bạn hoặc thêm một phương thức vào đó bằng [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Những người có thể khôi phục một bản sao lưu cũng là những người duy nhất có thể xóa nó.
 
 ## 📜 Lịch sử khôi phục {#history}
 
@@ -124,4 +126,4 @@ Nút “**Lịch sử**” trong `/backup` hiển thị 10 lần khôi phục g�
 
 Mỗi lần khôi phục có một mã định danh (như `r_8KQ2ZD`), được ghi trong lý do của các thay đổi trong nhật ký hoạt động của Discord.
 
-[Nhật ký máy chủ](./logs.md) ghi lại mỗi bản sao lưu được tạo, xóa hoặc khôi phục.
+[Nhật ký máy chủ](./logs.md) ghi lại mỗi bản sao lưu được tạo hoặc bị xóa. Các lần khôi phục được gửi vào kênh [nhật ký RaidProtect](./moderation.mdx#logs).

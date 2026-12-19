@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Podrobný seznam změn, které byly v RaidProtectu provedeny.
 
+## 3.13.0 Pravidla AutoModu (19. 12. 2026) {#3-13-0}
+
+V 19. dni adventního kalendáře si píšete vlastní pravidla AutoModu pro zprávy a nový log sleduje pořadí kanálů.
+
+- [Zprávy](./features/automod.md#rules): blokujte slova, regexy nebo hotová pravidla RaidProtectu (písma, zalgo, neviditelné znaky, odkazy, emoji, formátování) v `/settings` > Ochrana > Automod > Zprávy.
+- Až 100 pravidel, která AutoMod Discordu uplatní před odesláním zprávy. RaidProtect je uloží do 6 pravidel slov, která Discord přijímá na server.
+- Každé pravidlo má vlastní povolená slova, vyjmuté role a kanály, zprávu pro autora a sankci.
+- Pravidla slov už vytvořená v Discordu lze [převzít](./features/automod.md#rules-adopt) a spravovat z RaidProtectu.
+- Každé pravidlo se [kontroluje před uložením](./features/automod.md#rules-checks): RaidProtect ho otestuje na příkladech a upozorní, pokud by blokovalo běžné zprávy.
+- [Hotová pravidla](./features/automod.md#rules-catalog) se na serverech s Premiem aktualizují sama, na ostatních tlačítkem.
+- [Logy](./features/logs.md#families): nový log, když někdo přeřadí kanály, s přesunutými kanály (nejvýše 15), v rodině Technické.
+- Členové zmínění v logu se zobrazují svým jménem, i když nevidí kanál logů nebo právě opustili server. Nikdy nedostanou upozornění. Pozvánky se zobrazují jako kód.
+- [Zálohy](./features/backup.md#modes): nový režim „Znovu vytvořit a obnovit“, který vrátí názvy, oprávnění a pořadí, aniž by cokoli smazal. Souhrn obnovy jde do logů RaidProtectu.
+- Opravy pro větší rychlost a méně chyb.
+
 ## 3.12.0 Zálohy (18. 12. 2026) {#3-12-0}
 
 V 18. dni adventního kalendáře RaidProtect zálohuje strukturu vašeho serveru a obnoví ji na pár kliknutí.
 
-- [Zálohy](./features/backup.md): `/backup` uloží kategorie, kanály, role, oprávnění kanálů, nastavení serveru, emoji, nálepky a zvuky. Otevře se i z `/settings` > Ochrana > Zálohy.
+- [Zálohy](./features/backup.md): `/backup` uloží kategorie, kanály, role, oprávnění kanálů, nastavení serveru, emoji, nálepky a zvuky. Otevře se i z `/settings` > Nástroje > Zálohy.
 - 1 záloha bez Premia, 5 s Premiem, uchovávané do smazání. Každou lze přejmenovat, smazat a ukazuje, co se na serveru od té doby změnilo.
 - [Obnova](./features/backup.md#restore) s povinným náhledem ve dvou režimech: znovu vytvořit, co chybí, nebo nahradit server (název serveru je třeba opsat). Nabídka „Prvky“ obnoví jen vybrané role, kanály a kategorie.
 - Nastavení RaidProtectu, která odkazovala na znovu vytvořený kanál nebo roli, je následují (role jailu, kanály logů, captcha…).
-- [Kdo může obnovovat](./features/backup.md#access): ve výchozím stavu jen vlastník. Může to otevřít administrátorům, s ověřením i bez něj, a na serverech, které Authentication Manager používají, se vyžaduje.
+- [Kdo může obnovovat](./features/backup.md#access): ve výchozím stavu jen vlastník. Může to otevřít administrátorům.
 - [Historie](./features/backup.md#history) posledních 10 obnov a logy vytvořených, smazaných a obnovených záloh.
 - Opravy pro větší rychlost a méně chyb.
 

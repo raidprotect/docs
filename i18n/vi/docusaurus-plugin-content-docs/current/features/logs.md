@@ -25,13 +25,15 @@ Nhật ký của chính RaidProtect (các kênh “**Chung**”, “**Kiểm duy
 
 | Nhóm | Những gì được ghi lại |
 | --- | --- |
-| **Kỹ thuật (máy chủ, kênh và vai trò)** | Các thay đổi của máy chủ. Danh mục, kênh, kênh thoại và chủ đề được tạo, sửa, xóa, tham gia, rời đi hoặc có thành viên bị loại, kể cả quyền. Vai trò (và thứ tự mới của chúng) và webhook. Bot được thêm hoặc gỡ cùng vai trò của chúng, tích hợp, quy tắc AutoMod của Discord (kèm các từ và cụm từ được thêm hoặc gỡ) và sự kiện đã lên lịch. Các thành viên quan tâm đến một sự kiện dành riêng cho [Premium](/vi/premium). |
+| **Kỹ thuật (máy chủ, kênh và vai trò)** | Các thay đổi của máy chủ. Danh mục, kênh, kênh thoại và chủ đề được tạo, sửa, xóa, tham gia, rời đi hoặc có thành viên bị loại, kể cả quyền, và thứ tự mới của các kênh (kèm các kênh được di chuyển, tối đa 15). Vai trò (và thứ tự mới của chúng) và webhook. Bot được thêm hoặc gỡ cùng vai trò của chúng, tích hợp, quy tắc AutoMod của Discord (kèm các từ và cụm từ được thêm hoặc gỡ) và sự kiện đã lên lịch. Các thành viên quan tâm đến một sự kiện dành riêng cho [Premium](/vi/premium). |
 | **Thành viên** | Lượt vào (kèm tuổi tài khoản) và lượt rời (kèm ngày vào và các vai trò), lời mời được tạo hoặc xóa, chấp nhận nội quy, vai trò được thêm hoặc gỡ, biệt danh, ảnh đại diện, thành viên không hoạt động bị loại và lượt boost. |
 | **Tin nhắn** | Tin nhắn bị xóa, kèm người đã xóa, tin nhắn được sửa, xóa hàng loạt, tin nhắn được ghim hoặc bỏ ghim. |
 | **Thoại** <span className="badge-premium">Premium</span> | Lượt vào, lượt rời kèm thời lượng phiên, đổi kênh, micro, âm thanh, camera và chia sẻ màn hình. Các hành động của đội ngũ (tắt tiếng, tắt nghe, di chuyển, ngắt kết nối) được tách riêng, kèm người thực hiện. Sân khấu được bắt đầu, sửa hoặc kết thúc, và thành viên lên phát biểu hoặc giơ tay. |
 | **Emoji và biểu cảm** | Emoji, sticker và âm thanh soundboard được tạo, sửa hoặc xóa. Các biểu cảm được thêm hoặc gỡ dành riêng cho [Premium](/vi/premium) và bị bỏ chọn theo mặc định. |
 
 Một tin nhắn được sửa hiển thị trạng thái trước và sau. Với một tin nhắn dài, chỉ những dòng thay đổi được hiển thị.
+
+Các thành viên được nhắc trong một nhật ký hiển thị bằng tên của họ, kể cả khi họ không thấy kênh nhật ký hoặc vừa rời máy chủ. Họ không bao giờ nhận được thông báo. Lời mời hiển thị dưới dạng mã, không phải liên kết có thể nhấp.
 
 Khi người thực hiện một hành động đã đưa ra **lý do** (hiển thị trong nhật ký kiểm tra của Discord), lý do đó xuất hiện trong nhật ký. Các nhật ký liên quan đến một vai trò có một nút “**Vai trò**” để mở thông tin [`/roleinfo`](./utilities.mdx#roleinfo) của vai trò đó, các nhật ký liên quan đến một kênh hoặc một chủ đề có một nút “**Kênh**” dẫn tới [`/channel info`](./utilities.mdx#channel-info), và các nhật ký liên quan đến một emoji có một nút “**Emoji**” dẫn tới [`/emojis info`](./utilities.mdx#emojis-info).
 

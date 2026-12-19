@@ -25,13 +25,15 @@ Paties RaidProtect žurnalai (kanalai „**Bendra**“, „**Moderavimas**“ ir
 
 | Grupė | Kas įrašoma |
 | --- | --- |
-| **Techninė (serveris, kanalai ir rolės)** | Serverio pakeitimai. Kategorijos, kanalai, balso kanalai ir gijos: sukūrimas, keitimas, ištrynimas, prisijungimas, išėjimas arba nario pašalinimas, įskaitant leidimus. Rolės (ir jų nauja tvarka) bei webhooks. Pridėti ar pašalinti botai su jų role, integracijos, Discord AutoMod taisyklės (su pridėtais ar pašalintais žodžiais ir posakiais) ir suplanuoti renginiai. Renginiu besidomintys nariai prieinami tik su [Premium](/lt/premium). |
+| **Techninė (serveris, kanalai ir rolės)** | Serverio pakeitimai. Kategorijos, kanalai, balso kanalai ir gijos: sukūrimas, keitimas, ištrynimas, prisijungimas, išėjimas arba nario pašalinimas, įskaitant leidimus, ir nauja kanalų tvarka (su perkeltais kanalais, daugiausia 15). Rolės (ir jų nauja tvarka) bei webhooks. Pridėti ar pašalinti botai su jų role, integracijos, Discord AutoMod taisyklės (su pridėtais ar pašalintais žodžiais ir posakiais) ir suplanuoti renginiai. Renginiu besidomintys nariai prieinami tik su [Premium](/lt/premium). |
 | **Nariai** | Atvykimai (su paskyros amžiumi) ir išvykimai (su atvykimo data ir rolėmis), sukurti ar ištrinti kvietimai, priimtos taisyklės, pridėtos ar pašalintos rolės, slapyvardžiai, avatarai, pašalinti neaktyvūs nariai ir boostai. |
 | **Žinutės** | Ištrintos žinutės su informacija, kas jas ištrynė, redaguotos žinutės, masiniai ištrynimai, prisegtos ar atsegtos žinutės. |
 | **Balsas** <span className="badge-premium">Premium</span> | Prisijungimai, išėjimai su sesijos trukme, kanalo keitimai, mikrofonas, garsas, kamera ir ekrano bendrinimas. Komandos veiksmai (nutildymas, garso išjungimas, perkėlimas, atjungimas) rodomi atskirai, nurodant jų autorių. Pradėtos, pakeistos ar baigtos scenos bei nariai, kurie pradeda kalbėti arba pakelia ranką. |
 | **Emoji ir reakcijos** | Sukurti, pakeisti ar ištrinti emoji, lipdukai ir Soundboard garsai. Pridėtos ar pašalintos reakcijos prieinamos tik su [Premium](/lt/premium) ir pagal numatytuosius nustatymus nepažymėtos. |
 
 Redaguota žinutė rodoma prieš ir po pakeitimo. Ilgoje žinutėje rodomos tik pakeistos eilutės.
+
+Žurnale paminėti nariai rodomi savo vardu, net jei jie nemato žurnalų kanalo arba ką tik paliko serverį. Jie niekada negauna pranešimo. Kvietimai rodomi kaip kodas, o ne kaip spustelėjama nuoroda.
 
 Kai veiksmo autorius nurodė **priežastį** (matoma Discord audito žurnale), ji pasirodo žurnalo įraše. Žurnalų įrašai, susiję su role, turi mygtuką „**Rolė**“, atveriantį jos kortelę [`/roleinfo`](./utilities.mdx#roleinfo), susiję su kanalu ar gija turi mygtuką „**Kanalas**“, vedantį į [`/channel info`](./utilities.mdx#channel-info), o susiję su emoji turi mygtuką „**Emoji**“, vedantį į [`/emojis info`](./utilities.mdx#emojis-info).
 

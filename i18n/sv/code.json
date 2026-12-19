@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 av 1 säkerhetskopior"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Meddelanden"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Inga aktiva regler"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Ord, regex och färdiga regler, tillämpade av Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Bilder, Andra servrar, Filändelser, Meddelanden, Discords filter"
   }
 }

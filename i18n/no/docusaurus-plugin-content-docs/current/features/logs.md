@@ -25,13 +25,15 @@ RaidProtects egne logger (kanalene «**Generelt**», «**Moderasjon**» og «**C
 
 | Familie | Det som registreres |
 | --- | --- |
-| **Teknisk (server, kanaler og roller)** | Endringer på serveren. Kategorier, kanaler, talekanaler og tråder som opprettes, endres, slettes, blir med i, forlates eller får et medlem fjernet, tillatelser inkludert. Roller (og ny rekkefølge) og webhooks. Boter som legges til eller fjernes med rollen sin, integrasjoner, Discords AutoMod-regler (med ord og uttrykk som legges til eller fjernes) og planlagte arrangementer. Medlemmer som er interessert i et arrangement, er forbeholdt [Premium](/no/premium). |
+| **Teknisk (server, kanaler og roller)** | Endringer på serveren. Kategorier, kanaler, talekanaler og tråder som opprettes, endres, slettes, blir med i, forlates eller får et medlem fjernet, tillatelser inkludert, og ny rekkefølge på kanalene (med kanalene som er flyttet, maks 15). Roller (og ny rekkefølge) og webhooks. Boter som legges til eller fjernes med rollen sin, integrasjoner, Discords AutoMod-regler (med ord og uttrykk som legges til eller fjernes) og planlagte arrangementer. Medlemmer som er interessert i et arrangement, er forbeholdt [Premium](/no/premium). |
 | **Medlemmer** | Ankomster (med kontoens alder) og avganger (med ankomstdato og roller), invitasjoner som opprettes eller slettes, regler som godtas, roller som legges til eller fjernes, kallenavn, avatarer, inaktive medlemmer som fjernes og boosts. |
 | **Meldinger** | Slettede meldinger, med hvem som slettet dem, redigerte meldinger, masseslettinger, meldinger som festes eller løsnes. |
 | **Tale** <span className="badge-premium">Premium</span> | Ankomster, avganger med øktens varighet, kanalbytter, mikrofon, lyd, kamera og skjermdeling. Handlinger fra staben (dempe, døve, flytte, koble fra) logges separat, med utføreren. Stages som startes, endres eller avsluttes, og medlemmer som får ordet eller rekker opp hånden. |
 | **Emojier og reaksjoner** | Emojier, klistremerker og lyder i Soundboard som opprettes, endres eller slettes. Reaksjoner som legges til eller fjernes er forbeholdt [Premium](/no/premium) og er ikke avkrysset som standard. |
 
 En redigert melding viser før og etter. For en lang melding vises bare linjene som er endret.
+
+Medlemmer som omtales i en logg, vises med navnet sitt, selv om de ikke ser loggkanalen eller nettopp har forlatt serveren. De blir aldri varslet. Invitasjoner vises som kode, ikke som klikkbar lenke.
 
 Når utføreren av en handling har oppgitt en **årsak** (synlig i Discords revisjonslogg), vises den i loggen. Logger knyttet til en rolle har en knapp «**Rolle**» som åpner kortet [`/roleinfo`](./utilities.mdx#roleinfo), logger knyttet til en kanal eller en tråd har en knapp «**Kanal**» til [`/channel info`](./utilities.mdx#channel-info), og logger knyttet til en emoji har en knapp «**Emoji**» til [`/emojis info`](./utilities.mdx#emojis-info).
 

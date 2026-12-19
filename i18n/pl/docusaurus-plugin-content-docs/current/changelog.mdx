@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Szczegółowa lista zmian wprowadzonych w RaidProtect.
 
+## 3.13.0 Reguły AutoMod (19.12.2026) {#3-13-0}
+
+W 19. dniu kalendarza adwentowego piszesz własne reguły AutoMod dla wiadomości, a nowy log śledzi kolejność kanałów.
+
+- [Wiadomości](./features/automod.md#rules): blokuj słowa, regexy lub gotowe reguły RaidProtect (alfabety, zalgo, niewidoczne znaki, linki, emoji, formatowanie) w `/settings` > Ochrona > Automod > Wiadomości.
+- Do 100 reguł, stosowanych przez AutoMod Discorda przed wysłaniem wiadomości. RaidProtect mieści je w 6 regułach słów, które Discord przyjmuje na serwer.
+- Każda reguła ma własne dozwolone słowa, wykluczone role i kanały, komunikat dla autora i karę.
+- Reguły słów utworzone już w Discordzie można [przejąć](./features/automod.md#rules-adopt) i zarządzać nimi z RaidProtect.
+- Każda reguła jest [sprawdzana przed zapisaniem](./features/automod.md#rules-checks): RaidProtect testuje ją na przykładach i ostrzega, jeśli blokowałaby zwykłe wiadomości.
+- [Gotowe reguły](./features/automod.md#rules-catalog) aktualizują się same na serwerach Premium, a na pozostałych jednym przyciskiem.
+- [Logi](./features/logs.md#families): nowy log, gdy ktoś zmienia kolejność kanałów, z przeniesionymi kanałami (co najwyżej 15), w rodzinie Techniczna.
+- Członkowie wspomniani w logu są wyświetlani z nazwą, nawet jeśli nie widzą kanału logów albo właśnie opuścili serwer. Nigdy nie dostają powiadomienia. Zaproszenia są wyświetlane jako kod.
+- [Kopie zapasowe](./features/backup.md#modes): nowy tryb „Odtwórz i przywróć stan”, który przywraca nazwy, uprawnienia i kolejność, niczego nie usuwając. Podsumowanie przywracania trafia do logów RaidProtect.
+- Poprawki dla większej szybkości i mniejszej liczby błędów.
+
 ## 3.12.0 Kopie zapasowe (18.12.2026) {#3-12-0}
 
 W 18. dniu kalendarza adwentowego RaidProtect zapisuje strukturę Twojego serwera i przywraca ją kilkoma kliknięciami.
 
-- [Kopie zapasowe](./features/backup.md): `/backup` zapisuje kategorie, kanały, role, uprawnienia kanałów, ustawienia serwera, emoji, naklejki i dźwięki. Otwiera się też z `/settings` > Ochrona > Kopie zapasowe.
+- [Kopie zapasowe](./features/backup.md): `/backup` zapisuje kategorie, kanały, role, uprawnienia kanałów, ustawienia serwera, emoji, naklejki i dźwięki. Otwiera się też z `/settings` > Narzędzia > Kopie zapasowe.
 - 1 kopia zapasowa bez Premium, 5 z Premium, przechowywane do usunięcia. Każdą można przemianować i usunąć, a także zobaczyć, co zmieniło się na serwerze od tego czasu.
 - [Przywracanie](./features/backup.md#restore) z obowiązkowym podglądem, w dwóch trybach: odtworzenie tego, czego brakuje, albo zastąpienie serwera (trzeba przepisać nazwę serwera). Menu „Elementy” przywraca tylko wybrane role, kanały i kategorie.
 - Ustawienia RaidProtect, które wskazywały na odtworzony kanał lub rolę, podążają za nimi (rola jail, kanały logów, captcha…).
-- [Kto może przywracać](./features/backup.md#access): domyślnie tylko właściciel. Może to udostępnić administratorom, z uwierzytelnianiem lub bez, a na serwerach, które go używają, wymagany jest Authentication Manager.
+- [Kto może przywracać](./features/backup.md#access): domyślnie tylko właściciel. Może to udostępnić administratorom.
 - [Historia](./features/backup.md#history) 10 ostatnich przywróceń oraz logi utworzonych, usuniętych i przywróconych kopii zapasowych.
 - Poprawki dla większej szybkości i mniejszej liczby błędów.
 

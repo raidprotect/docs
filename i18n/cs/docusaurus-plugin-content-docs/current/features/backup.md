@@ -12,7 +12,7 @@ description: "Zálohy RaidProtectu uloží strukturu vašeho serveru Discord (ka
 
 Nabídka vypíše zálohy serveru a u každé její název, datum, počet kanálů a rolí, identifikátor (například `b_4J3`) a autora. Za názvem zálohy se zobrazí ikona, pokud se server od té doby změnil. Nabídka také ukazuje, [kdo může obnovovat](#access), a [historii obnov](#history).
 
-Vytvoření, přejmenování a smazání zálohy vyžaduje oprávnění „**Administrátor**“.
+Vytvoření a přejmenování zálohy vyžaduje oprávnění „**Administrátor**“. Smazat ji mohou jen ti, kdo ji mohou [obnovit](#access).
 
 ## 💾 Vytvoření zálohy {#create}
 
@@ -40,22 +40,25 @@ Kliknutím na „**Otevřít**“ vedle zálohy zobrazíte její datum, autora a
 
 Tři tlačítka:
 
-- „**Obnovit**“ otevře [náhled obnovy](#restore).
+- „**Obnovit**“ otevře [náhled obnovy](#restore) v režimu „**Znovu vytvořit a obnovit**“. Člen, který obnovovat nemůže, vidí důvod nad zálohou a tlačítko je zašedlé.
 - „**Přejmenovat**“ změní její název.
-- „**Smazat**“ ji odstraní po potvrzení. Smazanou zálohu nelze získat zpět.
+- „**Smazat**“ ji odstraní po potvrzení. Smazanou zálohu nelze získat zpět. Toto tlačítko mají jen ti, kdo mohou obnovovat.
 
 ## ♻️ Obnova zálohy {#restore}
 
 Obnova vždy začíná **náhledem**: RaidProtect porovná server se zálohou a vypíše, co udělá, aniž by cokoli změnil.
 
-### Dva režimy {#modes}
+### Tři režimy {#modes}
+
+Režim vyberte v nabídce „**Režim**“ v náhledu:
 
 | Režim | Co RaidProtect dělá |
 | --- | --- |
 | **Znovu vytvořit, co chybí** | Znovu vytvoří smazané kategorie, kanály, role, emoji, nálepky a zvuky. Nic se nemaže ani nepřejmenovává: co vzniklo od zálohy, zůstane. |
+| **Znovu vytvořit a obnovit** | Znovu vytvoří, co chybí, a vrátí to, co existuje, do stavu ze zálohy: názvy, oprávnění, pořadí kanálů a rolí, nastavení serveru. Nic se nemaže. |
 | **Nahradit server** | Srovná server se zálohou: znovu vytvoří, co chybí, vrátí do původního stavu, co se změnilo, smaže, co vzniklo později, a obnoví pořadí kanálů a rolí. Vrátí se i ikona, banner a obrázky serveru. |
 
-Pro nahrazení serveru potvrďte opsáním jeho názvu.
+Pro nahrazení serveru opište jeho název a pak klikněte na „**Potvrdit**“, nebo na „**Ponechat server beze změny**“, pokud si to rozmyslíte.
 
 :::danger
 Nahrazení nelze vrátit. Smazaný kanál přijde o své zprávy a smazaná role se odebere jejím členům.
@@ -91,7 +94,7 @@ Pokud kanál captchy zmizel, captcha se vypnula: zapněte ji znovu v `/settings`
 
 ### Během obnovy {#progress}
 
-RaidProtect provádí zhruba jednu změnu za sekundu, krok za krokem: role, kategorie a kanály, oprávnění kanálů, pořadí, nastavení serveru a nakonec emoji, nálepky a zvuky. Obnova pokračuje, i když zprávu zavřete. Souhrn dorazí do zprávy (nejpozději za 14 minut) a do [logů serveru](./logs.md).
+RaidProtect provádí zhruba jednu změnu za sekundu, krok za krokem: role, kategorie a kanály, oprávnění kanálů, pořadí, nastavení serveru a nakonec emoji, nálepky a zvuky. Obnova pokračuje, i když zprávu zavřete. Souhrn dorazí do zprávy (nejpozději za 14 minut) a do kanálu [logů RaidProtectu](./moderation.mdx#logs), s podrobnostmi o tom, co se provedlo: role a kanály znovu vytvořené, vrácené do původního stavu nebo smazané, obnovené pořadí…
 
 - „**Zrušit obnovu**“ ji zastaví. Co už je hotové, zůstane.
 - Na serveru probíhá vždy jen jedna obnova.
@@ -109,14 +112,13 @@ Vlastník ji může otevřít administrátorům v „**Kdo může obnovovat**“
 | Volba | Kdo obnovuje |
 | --- | --- |
 | **Jen vlastník** | Nikdo kromě vlastníka. Výchozí nastavení. |
-| **Administrátoři po ověření** | Vlastník a administrátoři, kteří se před každou obnovou ověří. Doporučeno při otevření obnovy. |
-| **Administrátoři** | Vlastník a administrátoři, bez dalšího ověření. |
+| **Administrátoři** | Vlastník a všichni administrátoři serveru. |
 
-:::tip
-Napadený administrátorský účet by mohl server nahradit zálohou. Ověření před obnovou tomu brání.
+:::warning
+Napadený administrátorský účet by mohl server nahradit zálohou. Obnovu otevírejte jen administrátorům, kterým důvěřujete.
 :::
 
-Na serveru, který používá [Authentication Manager](./authentication-manager.mdx) (alespoň jedna aktivní chráněná role), obnova vyžaduje ověření vaším profilem: PIN, OTP nebo passkey. Svůj profil vytvořte nebo do něj přidejte metodu pomocí [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Zálohu mohou smazat jen ti, kdo ji mohou obnovit.
 
 ## 📜 Historie obnov {#history}
 
@@ -124,4 +126,4 @@ Tlačítko „**Historie**“ v `/backup` ukáže posledních 10 obnov serveru o
 
 Každá obnova má identifikátor (například `r_8KQ2ZD`), který je uveden v důvodu změn v protokolu auditu Discordu.
 
-[Logy serveru](./logs.md) zaznamenávají každou vytvořenou, smazanou nebo obnovenou zálohu.
+[Logy serveru](./logs.md) zaznamenávají každou vytvořenou nebo smazanou zálohu. Obnovy jdou do kanálu [logů RaidProtectu](./moderation.mdx#logs).

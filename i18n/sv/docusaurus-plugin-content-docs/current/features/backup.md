@@ -12,7 +12,7 @@ En **säkerhetskopia** sparar strukturen på din server vid en viss tidpunkt: ka
 
 Menyn listar serverns säkerhetskopior, med namn, datum, antal kanaler och roller, ID (till exempel `b_4J3`) och personen som skapade den. En ikon visas efter namnet på en säkerhetskopia när servern har ändrats sedan dess. Menyn visar också [vem som kan återställa](#access) och [återställningshistoriken](#history).
 
-Att skapa, byta namn på och radera en säkerhetskopia kräver behörigheten ”**Administratör**”.
+Att skapa och byta namn på en säkerhetskopia kräver behörigheten ”**Administratör**”. Att radera den är förbehållet dem som kan [återställa](#access) den.
 
 ## 💾 Skapa en säkerhetskopia {#create}
 
@@ -40,22 +40,25 @@ Delen ”**Från den här säkerhetskopian**” räknar vad som har ändrats på
 
 Tre knappar:
 
-- ”**Återställ**” öppnar [förhandsvisningen av återställningen](#restore).
+- ”**Återställ**” öppnar [förhandsvisningen av återställningen](#restore), i läget ”**Återskapa och återställ**”. En medlem som inte kan återställa ser varför ovanför säkerhetskopian, och knappen är gråtonad.
 - ”**Byt namn**” ändrar namnet.
-- ”**Radera**” tar bort den, efter bekräftelse. En raderad säkerhetskopia går inte att få tillbaka.
+- ”**Radera**” tar bort den, efter bekräftelse. En raderad säkerhetskopia går inte att få tillbaka. Bara de som kan återställa har den här knappen.
 
 ## ♻️ Återställa en säkerhetskopia {#restore}
 
 En återställning börjar alltid med en **förhandsvisning**: RaidProtect jämför servern med säkerhetskopian och listar vad den tänker göra, utan att ändra något.
 
-### Två lägen {#modes}
+### Tre lägen {#modes}
+
+Välj läge i förhandsvisningens meny ”**Läge**”:
 
 | Läge | Vad RaidProtect gör |
 | --- | --- |
 | **Skapa om det som saknas** | Skapar om raderade kategorier, kanaler, roller, emojis, stickers och ljud. Inget raderas eller byter namn: det som skapats sedan säkerhetskopian behålls. |
+| **Återskapa och återställ** | Skapar om det som saknas och återställer det som finns som det var i säkerhetskopian: namn, behörigheter, ordningen på kanaler och roller, serverns inställningar. Inget raderas. |
 | **Ersätt servern** | Anpassar servern efter säkerhetskopian: skapar om det som saknas, återställer det som ändrats, raderar det som skapats sedan dess och återställer ordningen på kanaler och roller. Serverns ikon, banner och bilder kommer också tillbaka. |
 
-För att ersätta servern skriver du av dess namn för att bekräfta.
+För att ersätta servern skriver du av dess namn och klickar sedan på ”**Bekräfta**”, eller på ”**Behåll servern som den är**” för att avstå.
 
 :::danger
 En ersättning kan inte ångras. En raderad kanal förlorar sina meddelanden, och en raderad roll tas bort från sina medlemmar.
@@ -91,7 +94,7 @@ Om captchans kanal hade försvunnit stängdes captchan av: aktivera den igen i `
 
 ### Under återställningen {#progress}
 
-RaidProtect gör ungefär en ändring per sekund, steg för steg: roller, kategorier och kanaler, kanalernas behörigheter, ordning, serverns inställningar, sedan emojis, stickers och ljud. Återställningen fortsätter om du stänger meddelandet. Sammanfattningen kommer i meddelandet (inom 14 minuter) och i [serverloggarna](./logs.md).
+RaidProtect gör ungefär en ändring per sekund, steg för steg: roller, kategorier och kanaler, kanalernas behörigheter, ordning, serverns inställningar, sedan emojis, stickers och ljud. Återställningen fortsätter om du stänger meddelandet. Sammanfattningen kommer i meddelandet (inom 14 minuter) och i kanalen för [RaidProtect-loggar](./moderation.mdx#logs), med detaljer om vad som gjordes: roller och kanaler som skapats om, återställts eller raderats, återställd ordning…
 
 - ”**Avbryt återställningen**” stoppar den. Det som redan är gjort blir kvar.
 - Bara en återställning åt gången per server.
@@ -109,14 +112,13 @@ En återställning skapar, ändrar eller raderar kanaler och roller. Som standar
 | Val | Vem återställer |
 | --- | --- |
 | **Bara ägaren** | Ingen annan än ägaren. Det är standardinställningen. |
-| **Administratörerna, efter autentisering** | Ägaren och administratörerna, som autentiserar sig före varje återställning. Rekommenderas för att öppna återställningen. |
-| **Administratörerna** | Ägaren och administratörerna, utan extra autentisering. |
+| **Administratörer** | Ägaren och alla serverns administratörer. |
 
-:::tip
-Ett kapat administratörskonto skulle kunna ersätta servern med en säkerhetskopia. Autentiseringen före återställningen hindrar det.
+:::warning
+Ett kapat administratörskonto skulle kunna ersätta servern med en säkerhetskopia. Öppna bara återställningen för administratörer du litar på.
 :::
 
-På en server som använder [Authentication Manager](./authentication-manager.mdx) (minst en skyddad roll aktiv) kräver en återställning att du autentiserar dig med din profil: PIN, OTP eller passkey. Skapa din profil eller lägg till en metod i den med [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+De som kan återställa en säkerhetskopia är också de enda som kan radera den.
 
 ## 📜 Återställningshistorik {#history}
 
@@ -124,4 +126,4 @@ Knappen ”**Historik**” i `/backup` visar serverns 10 senaste återställning
 
 Varje återställning har ett ID (till exempel `r_8KQ2ZD`), som återkommer som orsak till ändringarna i Discords granskningslogg.
 
-[Serverloggarna](./logs.md) noterar varje säkerhetskopia som skapas, raderas eller återställs.
+[Serverloggarna](./logs.md) noterar varje säkerhetskopia som skapas eller raderas. Återställningar hamnar i kanalen för [RaidProtect-loggar](./moderation.mdx#logs).

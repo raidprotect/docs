@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 sigurnosnih kopija od 1"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Poruke"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Nema aktivnih pravila"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Riječi, regexi i gotova pravila koja primjenjuje Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Slike, Drugi poslužitelji, Ekstenzije datoteka, Poruke, Discordovi filtri"
   }
 }

@@ -12,7 +12,7 @@ description: "Kopie zapasowe RaidProtect zapisują strukturę Twojego serwera Di
 
 Menu wyświetla kopie zapasowe serwera, a przy każdej jej nazwę, datę, liczbę kanałów i ról, identyfikator (na przykład `b_4J3`) i osobę, która ją utworzyła. Ikona pojawia się za nazwą kopii zapasowej, gdy serwer zmienił się od tego czasu. Menu pokazuje też, [kto może przywracać](#access), oraz [historię przywróceń](#history).
 
-Tworzenie, zmiana nazwy i usuwanie kopii zapasowej wymagają uprawnienia „**Administrator**”.
+Tworzenie i zmiana nazwy kopii zapasowej wymagają uprawnienia „**Administrator**”. Usuwanie jest zarezerwowane dla osób, które mogą ją [przywrócić](#access).
 
 ## 💾 Utwórz kopię zapasową {#create}
 
@@ -40,22 +40,25 @@ Sekcja „**Od tej kopii**” zlicza, co zmieniło się na serwerze od tego czas
 
 Trzy przyciski:
 
-- „**Przywróć**” otwiera [podgląd przywracania](#restore).
+- „**Przywróć**” otwiera [podgląd przywracania](#restore) w trybie „**Odtwórz i przywróć stan**”. Członek, który nie może przywracać, widzi nad kopią zapasową, dlaczego, a przycisk jest wyszarzony.
 - „**Zmień nazwę**” zmienia jej nazwę.
-- „**Usuń**” usuwa ją po potwierdzeniu. Usuniętej kopii zapasowej nie da się odzyskać.
+- „**Usuń**” usuwa ją po potwierdzeniu. Usuniętej kopii zapasowej nie da się odzyskać. Ten przycisk mają tylko osoby, które mogą przywracać.
 
 ## ♻️ Przywróć kopię zapasową {#restore}
 
 Przywracanie zawsze zaczyna się od **podglądu**: RaidProtect porównuje serwer z kopią zapasową i wypisuje, co zrobi, niczego nie zmieniając.
 
-### Dwa tryby {#modes}
+### Trzy tryby {#modes}
+
+Wybierz tryb w menu „**Tryb**” podglądu:
 
 | Tryb | Co robi RaidProtect |
 | --- | --- |
 | **Odtwórz to, czego brakuje** | Odtwarza usunięte kategorie, kanały, role, emoji, naklejki i dźwięki. Nic nie jest usuwane ani przemianowywane: to, co powstało po kopii zapasowej, zostaje. |
+| **Odtwórz i przywróć stan** | Odtwarza to, czego brakuje, i przywraca to, co istnieje, do stanu z kopii zapasowej: nazwy, uprawnienia, kolejność kanałów i ról, ustawienia serwera. Nic nie jest usuwane. |
 | **Zastąp serwer** | Dopasowuje serwer do kopii zapasowej: odtwarza to, czego brakuje, przywraca dawny stan tego, co zmieniono, usuwa to, co powstało od tego czasu, i przywraca kolejność kanałów i ról. Wracają też ikona, baner i obrazy serwera. |
 
-Aby zastąpić serwer, przepisz jego nazwę na potwierdzenie.
+Aby zastąpić serwer, przepisz jego nazwę, a potem kliknij „**Potwierdź**” albo „**Zostaw serwer bez zmian**”, aby zrezygnować.
 
 :::danger
 Zastąpienia nie da się cofnąć. Usunięty kanał traci swoje wiadomości, a usunięta rola jest odbierana jej członkom.
@@ -91,7 +94,7 @@ Jeśli kanał captchy zniknął, captcha została wyłączona: włącz ją ponow
 
 ### Podczas przywracania {#progress}
 
-RaidProtect wykonuje mniej więcej jedną zmianę na sekundę, krok po kroku: role, kategorie i kanały, uprawnienia kanałów, kolejność, ustawienia serwera, a potem emoji, naklejki i dźwięki. Przywracanie trwa dalej, jeśli zamkniesz wiadomość. Podsumowanie pojawia się w wiadomości (najpóźniej po 14 minutach) i w [logach serwera](./logs.md).
+RaidProtect wykonuje mniej więcej jedną zmianę na sekundę, krok po kroku: role, kategorie i kanały, uprawnienia kanałów, kolejność, ustawienia serwera, a potem emoji, naklejki i dźwięki. Przywracanie trwa dalej, jeśli zamkniesz wiadomość. Podsumowanie pojawia się w wiadomości (najpóźniej po 14 minutach) i na kanale [logów RaidProtect](./moderation.mdx#logs), ze szczegółami tego, co zrobiono: role i kanały odtworzone, przywrócone do dawnego stanu lub usunięte, przywrócona kolejność…
 
 - „**Anuluj przywracanie**” je zatrzymuje. To, co już zrobiono, zostaje.
 - Tylko jedno przywracanie naraz na serwer.
@@ -109,14 +112,13 @@ Właściciel może udostępnić je administratorom w „**Kto może przywracać*
 | Wybór | Kto przywraca |
 | --- | --- |
 | **Tylko właściciel** | Nikt poza właścicielem. To ustawienie domyślne. |
-| **Administratorzy, po uwierzytelnieniu** | Właściciel i administratorzy, którzy uwierzytelniają się przed każdym przywracaniem. Zalecane przy udostępnianiu przywracania. |
-| **Administratorzy** | Właściciel i administratorzy, bez dodatkowego uwierzytelniania. |
+| **Administratorzy** | Właściciel i wszyscy administratorzy serwera. |
 
-:::tip
-Przejęte konto administratora mogłoby zastąpić serwer kopią zapasową. Uwierzytelnienie przed przywracaniem temu zapobiega.
+:::warning
+Przejęte konto administratora mogłoby zastąpić serwer kopią zapasową. Udostępniaj przywracanie tylko zaufanym administratorom.
 :::
 
-Na serwerze, który używa [Authentication Managera](./authentication-manager.mdx) (co najmniej jedna aktywna rola chroniona), przywrócenie wymaga uwierzytelnienia się swoim profilem: PIN, OTP lub passkey. Utwórz swój profil albo dodaj do niego metodę za pomocą [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Osoby, które mogą przywrócić kopię zapasową, są też jedynymi, które mogą ją usunąć.
 
 ## 📜 Historia przywróceń {#history}
 
@@ -124,4 +126,4 @@ Przycisk „**Historia**” w `/backup` pokazuje 10 ostatnich przywróceń serwe
 
 Każde przywracanie ma identyfikator (na przykład `r_8KQ2ZD`), powtórzony w powodzie zmian w dzienniku audytu Discorda.
 
-[Logi serwera](./logs.md) notują każdą utworzoną, usuniętą lub przywróconą kopię zapasową.
+[Logi serwera](./logs.md) notują każdą utworzoną lub usuniętą kopię zapasową. Przywrócenia trafiają na kanał [logów RaidProtect](./moderation.mdx#logs).

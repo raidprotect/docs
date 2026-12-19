@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 з 1 резервної копії"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Повідомлення"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Немає активних правил"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Слова, регулярні вирази й готові правила, які застосовує Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Зображення, Інші сервери, Розширення файлів, Повідомлення, Фільтри Discord"
   }
 }

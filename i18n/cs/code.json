@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 záloh z 1"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Zprávy"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Žádné aktivní pravidlo"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Slova, regexy a hotová pravidla, která uplatňuje Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Obrázky, Jiné servery, Přípony souborů, Zprávy, Filtry Discordu"
   }
 }

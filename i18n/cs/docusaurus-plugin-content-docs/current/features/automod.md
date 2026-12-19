@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "Automod RaidProtectu nastavuje filtry AutoModu Discordu (spam zmínek, spam, označená slova) a automaticky odstraňuje podvodné obrázky, soubory se zakázanými příponami a odkazy na jiné servery Discord: pozvánky, přeposlané zprávy, odkazy na kanály či události a tagy serverů."
+description: "Automod RaidProtectu nastavuje AutoMod Discordu (spam zmínek, spam, označená slova, vaše vlastní slova, regexy a hotová pravidla) a automaticky odstraňuje podvodné obrázky, soubory se zakázanými příponami a odkazy na jiné servery Discord: pozvánky, přeposlané zprávy, odkazy na kanály či události a tagy serverů."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** RaidProtectu seskupuje filtry, které nežádoucí obsah automaticky odstraní, jakmile je zveřejněn. Každý filtr má vlastní sankci pro autora zprávy.
 
-Filtry se zobrazují v pořadí Soubory, Obrázky a Jiné servery.
+Filtry se zobrazují v pořadí Soubory, Obrázky, Jiné servery, Zprávy a Filtry Discordu.
 
 Otevřete ho takto:
 
@@ -61,6 +61,80 @@ Změny se do Discordu odešlou při uložení.
 ### Pravidla již vytvořená v Discordu {#discord-existing}
 
 Discord přijímá jen jeden filtr od každého typu na server. Pokud jste některý již nastavili v nastavení serveru, RaidProtect ho převezme s jeho nastavením a názvem: upraví ho, nikdy ho nenahradí.
+
+## ✉️ Zprávy {#rules}
+
+Pravidla **Zprávy** blokují ve zprávách slova, regexy nebo [hotová pravidla](#rules-catalog) RaidProtectu. Stejně jako [Filtry Discordu](#discord) procházejí AutoModem Discordu: zpráva se zablokuje ještě před odesláním.
+
+Discord přijímá jen 6 pravidel slov na server. RaidProtect do nich uloží všechna vaše pravidla, až **100 pravidel**: „**Místo v Discordu**“ ukazuje, kolik z 6 je obsazeno, včetně pravidel jiných administrátorů nebo jiných botů.
+
+Otevřete je kliknutím na „**Nastavit**“ vedle položky „**Zprávy**“ v Automodu.
+
+### Přidání pravidla {#rules-add}
+
+Vyberte typ pravidla v nabídce „**Přidat pravidlo…**“:
+
+| Typ | Co pravidlo blokuje |
+| --- | --- |
+| **Seznam slov** | Zprávy, které obsahují některé ze slov. Jedno slovo nebo výraz na řádek, každé nejvýše 60 znaků a nejvýše 1 000 slov. Zástupné znaky Discordu jsou povolené: `slovo*` blokuje vše, co začíná na „slovo“, `*slovo*` vše, co ho obsahuje. |
+| **Regex** | Zprávy, ve kterých regex najde shodu. Píše se v dialektu Discordu (Rust), nejvýše 260 znaků, bez dopředných a zpětných asercí (lookahead, lookbehind) a bez zpětných odkazů. Regex, který by Discord odmítl, se ohlásí před uložením i s problematickým úsekem. |
+| **Zmínky** | Zmínky členů a rolí napsané ve zprávě: všechny kromě vybraných, nebo jen vybrané (nejvýše 25 členů a 25 rolí). Ping odpovědi projde vždy a `@everyone` a `@here` se to netýká. |
+| **Hotové pravidlo** | Viz [Hotová pravidla](#rules-catalog). |
+
+Pravidlo slov nebo regexu vyžaduje alespoň jeden **příklad** zprávy k zablokování: viz [Kontroly](#rules-checks).
+
+### Hotová pravidla {#rules-catalog}
+
+RaidProtect tato pravidla píše a udržuje za vás:
+
+| Pravidlo | Co blokuje |
+| --- | --- |
+| **Nativní emoji** | Emoji Unicode (😀, 🎉…), včetně vlajek. Vlastní emoji serverů projdou. |
+| **Povolená písma** | Zprávy psané jiným písmem než vybranými (latinka, cyrilice, řecké písmo, hebrejské, arabské, korejské, japonské, čínské, thajské, indické). Číslice, interpunkce a emoji projdou vždy. |
+| **Zalgo** | Text přetížený navršenými diakritickými znaménky, který přetéká do sousedních zpráv. |
+| **Neviditelné znaky** | Neviditelné mezery, kterými se obcházejí filtry nebo posílají prázdné zprávy. |
+| **Odkazy** | Zprávy, které obsahují odkaz, včetně maskovaných odkazů. Patří sem i GIFy z výběru a odkazy na Discord: přidejte `*tenor.com*` nebo `*discord.com/channels*` mezi povolená slova, aby prošly. |
+| **Formátování** | Vybrané formátování: velké nadpisy, malý text, citace, seznamy, bloky kódu, spoilery, maskované odkazy. |
+
+Když má pravidlo novou verzi, ukáže to jeho řádek „**Verze**“. Bez Premia klikněte na „**Aktualizovat**“. S [Premiem](/cs/premium) přejde na nejnovější verzi samo.
+
+### Nastavení pravidla {#rules-settings}
+
+Klikněte na pravidlo v „**Upravit pravidlo…**“ a nastavte:
+
+| Nastavení | Účinek |
+| --- | --- |
+| „**Povolená slova**“ | Slova, která pravidlo nikdy nespustí, ani když obsahují blokované slovo. Nejvýše 100, každé nejvýše 60 znaků, zástupné znaky `*` jsou povolené. |
+| „**Výjimky**“ | Role (nejvýše 20) a kanály nebo kategorie (nejvýše 25), jejichž zprávy projdou. Kategorie zahrnuje všechny své kanály. Discord neumí vyjmout jednotlivého člena: pravidlo, které vyjímá člena, se neuplatní. |
+| „**Název, zpráva a důvod**“ | Název pravidla, zpráva zobrazená autorovi blokované zprávy místo zprávy Discordu a důvod připojený k sankcím. Vlastní zpráva stojí pravidlo jedno ze 6 pravidel Discordu, které sdílí jen s pravidly se stejnou zprávou. |
+| „**Sankce**“ | Sankce RaidProtectu udělená, když pravidlo zablokuje zprávu. Nové pravidlo začíná timeoutem na 10 minut. „**Žádná, jen blokace zprávy**“ nesankcionuje. |
+| „**Příklady**“ | Zprávy, které pravidlo musí zablokovat, a jiné, podobné, které musí propustit. Nejvýše 10 v každém seznamu. |
+
+Řádek „**Provádění**“ říká, kde pravidlo běží: „**Discord, pravidlo „Zprávy“**“, nebo „**Neuplatňuje se**“ s důvodem (6 pravidel Discordu je obsazeno, příliš mnoho výjimek, vyjmutý člen, vzor, který Discord neumí přečíst).
+
+### Kontroly před uložením {#rules-checks}
+
+Před uložením RaidProtect každé pravidlo otestuje:
+
+- jeho příklady se přehrají při každé úpravě: musí blokovat zprávy k zablokování a propustit ostatní;
+- vyzkouší se na běžných zprávách a přezdívkách v několika jazycích. Pokud by jich zablokovalo znatelnou část, RaidProtect vás upozorní s příklady a nad určitou hranicí ho odmítne uložit;
+- pravidlo, které by blokovalo všechny zprávy nebo už existuje jako duplikát, se odmítne.
+
+Pravidlo, které je třeba opravit, brání uložení: obrazovka řekne které a proč.
+
+### Uložení {#rules-save}
+
+Vaše změny čekají, dokud nekliknete na „**Uložit**“: pak se do Discordu odešlou najednou. „**Zahodit změny**“ se vrátí k poslední uložené verzi. Obrazovka Automodu připomíná neuložené změny a kdo je provedl.
+
+:::warning
+RaidProtect potřebuje oprávnění **Spravovat server**, aby mohl vytvářet svá pravidla AutoModu, a **Časově omezit členy**, aby mohl udělovat timeouty.
+:::
+
+### Pravidla jiných správců {#rules-adopt}
+
+RaidProtect neupravuje pravidla slov vytvořená administrátorem nebo jiným botem. Jsou uvedena v „**Pravidla jiných správců**“.
+
+Vyberte jedno v „**Převzít pravidlo…**“, abyste ho spravovali z RaidProtectu: jeho slova, regexy, výjimky a zpráva se převezmou a originál se smaže, jakmile budou pravidla RaidProtectu vytvořena. Přidejte k němu příklad zprávy k zablokování: bude vyžadován, jakmile se jeho slova nebo regex změní.
 
 ## 🖼️ Podvodné obrázky {#images}
 

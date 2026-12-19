@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup) salvează canalele, rolurile, permisiunile, setările, emoji-urile, stickerele și sunetele serverului.",
         "1 copie de rezervă fără Premium, 5 cu Premium, păstrate până la ștergere.",
         "[Restaurarea](/docs/features/backup#restore) recreează ce lipsește sau înlocuiește serverul, după o previzualizare.",
-        "Proprietarul alege [cine poate restaura](/docs/features/backup#access), cu Authentication Manager în plus.",
+        "Proprietarul alege [cine poate restaura](/docs/features/backup#access): doar el sau și administratorii.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Propriile tale reguli AutoMod pentru mesaje",
+      items: [
+        "Blochează [cuvinte, regex-uri sau reguli gata făcute](/docs/features/automod#rules): alfabete, zalgo, linkuri, emoji…",
+        "Până la 100 de reguli, aplicate de Discord înainte de trimitere, fiecare cu excepțiile, mesajul și sancțiunea ei.",
+        "Fiecare regulă este [testată înainte de salvare](/docs/features/automod#rules-checks) pe exemple și pe mesaje obișnuite.",
+        "Un [log](/docs/features/logs#families) când canalele sunt reordonate, iar membrii menționați în loguri apar cu numele lor.",
       ],
     },
   },

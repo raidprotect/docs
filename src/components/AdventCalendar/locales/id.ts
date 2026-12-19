@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup) menyimpan kanal, peran, izin, pengaturan, emoji, stiker, dan suara server.",
         "1 cadangan tanpa Premium, 5 dengan Premium, disimpan sampai dihapus.",
         "[Pemulihan](/docs/features/backup#restore) membuat ulang yang hilang atau mengganti server, setelah pratinjau.",
-        "Pemilik memilih [siapa yang bisa memulihkan](/docs/features/backup#access), dengan tambahan Authentication Manager.",
+        "Pemilik memilih [siapa yang bisa memulihkan](/docs/features/backup#access): hanya dirinya, atau juga para administrator.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Aturan AutoMod-mu sendiri untuk pesan",
+      items: [
+        "Blokir [kata, regex, atau aturan siap pakai](/docs/features/automod#rules): aksara, zalgo, tautan, emoji…",
+        "Hingga 100 aturan, diterapkan Discord sebelum pesan terkirim, masing-masing dengan pengecualian, pesan, dan sanksinya sendiri.",
+        "Setiap aturan [diuji sebelum disimpan](/docs/features/automod#rules-checks) dengan contoh dan pesan biasa.",
+        "[Log](/docs/features/logs#families) saat urutan kanal diubah, dan anggota yang di-mention di log ditampilkan dengan namanya.",
       ],
     },
   },

@@ -12,7 +12,7 @@ description: "RaidProtectin varmuuskopiot tallentavat Discord-palvelimesi rakent
 
 Valikko listaa palvelimen varmuuskopiot. Jokaisesta näkyvät nimi, päivämäärä, kanavien ja roolien määrä, tunniste (esimerkiksi `b_4J3`) ja sen luonut henkilö. Varmuuskopion nimen perässä näkyy kuvake, kun palvelin on muuttunut sen jälkeen. Valikko näyttää myös [kuka voi palauttaa](#access) ja [palautusten historian](#history).
 
-Varmuuskopion luominen, uudelleennimeäminen ja poistaminen vaatii oikeuden ”**Ylläpitäjä**”.
+Varmuuskopion luominen ja uudelleennimeäminen vaatii oikeuden ”**Ylläpitäjä**”. Poistaminen on varattu niille, jotka voivat [palauttaa](#access) sen.
 
 ## 💾 Varmuuskopion luominen {#create}
 
@@ -40,22 +40,25 @@ Osio ”**Tästä varmuuskopiosta**” laskee, mikä palvelimella on muuttunut s
 
 Kolme painiketta:
 
-- ”**Palauta**” avaa [palautuksen esikatselun](#restore).
+- ”**Palauta**” avaa [palautuksen esikatselun](#restore) tilassa ”**Luo uudelleen ja palauta**”. Jäsen, joka ei voi palauttaa, näkee syyn varmuuskopion yläpuolella, ja painike on harmaana.
 - ”**Nimeä uudelleen**” vaihtaa sen nimen.
-- ”**Poista**” poistaa sen vahvistuksen jälkeen. Poistettua varmuuskopiota ei saa takaisin.
+- ”**Poista**” poistaa sen vahvistuksen jälkeen. Poistettua varmuuskopiota ei saa takaisin. Painike näkyy vain niille, jotka voivat palauttaa.
 
 ## ♻️ Varmuuskopion palauttaminen {#restore}
 
 Palautus alkaa aina **esikatselulla**: RaidProtect vertaa palvelinta varmuuskopioon ja listaa, mitä se aikoo tehdä, muuttamatta mitään.
 
-### Kaksi tilaa {#modes}
+### Kolme tilaa {#modes}
+
+Valitse tila esikatselun ”**Tila**”-valikosta:
 
 | Tila | Mitä RaidProtect tekee |
 | --- | --- |
 | **Luo puuttuva uudelleen** | Luo uudelleen poistetut kategoriat, kanavat, roolit, emojit, tarrat ja äänet. Mitään ei poisteta eikä nimetä uudelleen: varmuuskopion jälkeen luotu säilyy. |
+| **Luo uudelleen ja palauta** | Luo uudelleen puuttuvan ja palauttaa olemassa olevan sellaiseksi kuin se on varmuuskopiossa: nimet, oikeudet, kanavien ja roolien järjestys, palvelimen asetukset. Mitään ei poisteta. |
 | **Korvaa palvelin** | Yhdenmukaistaa palvelimen varmuuskopion kanssa: luo uudelleen puuttuvan, palauttaa muokatun ennalleen, poistaa sen jälkeen luodun ja palauttaa kanavien ja roolien järjestyksen. Myös palvelimen kuvake, banneri ja kuvat palautuvat. |
 
-Palvelimen korvaaminen vahvistetaan kirjoittamalla palvelimen nimi uudelleen.
+Korvaa palvelin kirjoittamalla sen nimi uudelleen ja napsauttamalla sitten ”**Vahvista**”, tai luovu napsauttamalla ”**Jätä palvelin ennalleen**”.
 
 :::danger
 Korvausta ei voi perua. Poistettu kanava menettää viestinsä, ja poistettu rooli poistuu sen jäseniltä.
@@ -91,7 +94,7 @@ Jos captchan kanava oli kadonnut, captcha poistui käytöstä: ota se uudelleen 
 
 ### Palautuksen aikana {#progress}
 
-RaidProtect tekee noin yhden muutoksen sekunnissa vaihe vaiheelta: roolit, kategoriat ja kanavat, kanavien oikeudet, järjestys, palvelimen asetukset, sitten emojit, tarrat ja äänet. Palautus jatkuu, vaikka suljet viestin. Yhteenveto saapuu viestiin (enintään 14 minuutissa) ja [palvelimen lokeihin](./logs.md).
+RaidProtect tekee noin yhden muutoksen sekunnissa vaihe vaiheelta: roolit, kategoriat ja kanavat, kanavien oikeudet, järjestys, palvelimen asetukset, sitten emojit, tarrat ja äänet. Palautus jatkuu, vaikka suljet viestin. Yhteenveto saapuu viestiin (enintään 14 minuutissa) ja [RaidProtectin lokien](./moderation.mdx#logs) kanavalle, ja siinä kerrotaan, mitä tehtiin: uudelleen luodut, ennalleen palautetut tai poistetut roolit ja kanavat, palautettu järjestys…
 
 - ”**Peruuta palautus**” pysäyttää sen. Jo tehty pysyy tehtynä.
 - Palvelimella voi olla vain yksi palautus kerrallaan.
@@ -109,14 +112,13 @@ Omistaja voi avata sen ylläpitäjille kohdasta ”**Kuka voi palauttaa**” kom
 | Valinta | Kuka palauttaa |
 | --- | --- |
 | **Vain omistaja** | Ei kukaan muu kuin omistaja. Tämä on oletusasetus. |
-| **Ylläpitäjät tunnistautumisen jälkeen** | Omistaja ja ylläpitäjät, jotka tunnistautuvat ennen jokaista palautusta. Suositeltu, kun palautus avataan. |
-| **Ylläpitäjät** | Omistaja ja ylläpitäjät ilman lisätunnistautumista. |
+| **Ylläpitäjät** | Omistaja ja kaikki palvelimen ylläpitäjät. |
 
-:::tip
-Kaapattu ylläpitäjätili voisi korvata palvelimen varmuuskopiolla. Palautusta edeltävä tunnistautuminen estää sen.
+:::warning
+Kaapattu ylläpitäjätili voisi korvata palvelimen varmuuskopiolla. Avaa palautus vain ylläpitäjille, joihin luotat.
 :::
 
-Palvelimella, joka käyttää [Authentication Manageria](./authentication-manager.mdx) (vähintään yksi suojattu rooli käytössä), palauttaminen vaatii tunnistautumisen omalla profiililla: PIN, OTP tai passkey. Luo profiilisi tai lisää siihen menetelmä komennolla [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Ne, jotka voivat palauttaa varmuuskopion, ovat myös ainoat, jotka voivat poistaa sen.
 
 ## 📜 Palautusten historia {#history}
 
@@ -124,4 +126,4 @@ Palvelimella, joka käyttää [Authentication Manageria](./authentication-manage
 
 Jokaisella palautuksella on tunniste (esimerkiksi `r_8KQ2ZD`), joka toistuu muutosten syynä Discordin tarkastuslokissa.
 
-[Palvelimen lokit](./logs.md) kirjaavat jokaisen luodun, poistetun tai palautetun varmuuskopion.
+[Palvelimen lokit](./logs.md) kirjaavat jokaisen luodun tai poistetun varmuuskopion. Palautukset menevät [RaidProtectin lokien](./moderation.mdx#logs) kanavalle.

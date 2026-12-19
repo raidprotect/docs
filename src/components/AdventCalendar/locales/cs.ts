@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup) uloží kanály, role, oprávnění, nastavení, emoji, nálepky a zvuky serveru.",
         "1 záloha bez Premia, 5 s Premiem, uchovávané do smazání.",
         "[Obnova](/docs/features/backup#restore) znovu vytvoří, co chybí, nebo nahradí server, a to po náhledu.",
-        "Vlastník určuje, [kdo může obnovovat](/docs/features/backup#access), a k tomu přibývá Authentication Manager.",
+        "Vlastník určuje, [kdo může obnovovat](/docs/features/backup#access): jen on sám, nebo i administrátoři.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Vlastní pravidla AutoModu pro zprávy",
+      items: [
+        "Blokujte [slova, regexy nebo hotová pravidla](/docs/features/automod#rules): písma, zalgo, odkazy, emoji…",
+        "Až 100 pravidel, která Discord uplatní před odesláním, každé s vlastními výjimkami, zprávou a sankcí.",
+        "Každé pravidlo se [testuje před uložením](/docs/features/automod#rules-checks) na příkladech a běžných zprávách.",
+        "[Log](/docs/features/logs#families) při přeřazení kanálů a členové zmínění v logech zobrazení svým jménem.",
       ],
     },
   },

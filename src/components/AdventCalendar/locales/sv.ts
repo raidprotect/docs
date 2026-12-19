@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup) sparar serverns kanaler, roller, behörigheter, inställningar, emojis, stickers och ljud.",
         "1 säkerhetskopia utan Premium, 5 med Premium, sparade tills de raderas.",
         "[Återställningen](/docs/features/backup#restore) skapar om det som saknas eller ersätter servern, efter en förhandsvisning.",
-        "Ägaren väljer [vem som kan återställa](/docs/features/backup#access), med Authentication Manager som extra.",
+        "Ägaren väljer [vem som kan återställa](/docs/features/backup#access): bara ägaren, eller även administratörerna.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Dina egna AutoMod-regler för meddelanden",
+      items: [
+        "Blockera [ord, regex eller färdiga regler](/docs/features/automod#rules): alfabet, zalgo, länkar, emojis…",
+        "Upp till 100 regler, som Discord tillämpar innan meddelandet skickas, var och en med egna undantag, eget meddelande och egen sanktion.",
+        "Varje regel [testas innan den sparas](/docs/features/automod#rules-checks) på exempel och vanliga meddelanden.",
+        "En [logg](/docs/features/logs#families) när kanalernas ordning ändras, och medlemmar som nämns i loggarna visas med sitt namn.",
       ],
     },
   },

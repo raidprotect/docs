@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 varmuuskopiota 1:stä"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Viestit"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Ei aktiivisia sääntöjä"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Sanat, regex-lausekkeet ja valmiit säännöt, Discordin soveltamina."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Kuvat, Muut palvelimet, Tiedostopäätteet, Viestit, Discordin suodattimet"
   }
 }

@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Bekijk de gedetailleerde lijst met wijzigingen die in RaidProtect zijn doorgevoerd.
 
+## 3.13.0 Regels van de AutoMod (19-12-2026) {#3-13-0}
+
+Op dag 19 van de adventskalender schrijf je je eigen AutoMod-regels voor berichten, en een nieuwe log volgt de volgorde van de kanalen.
+
+- [Berichten](./features/automod.md#rules): blokkeer woorden, regexen of de kant-en-klare regels van RaidProtect (alfabetten, zalgo, onzichtbare tekens, links, emoji's, opmaak), in `/settings` > Bescherming > Automod > Berichten.
+- Tot 100 regels, toegepast door de AutoMod van Discord voordat het bericht wordt verstuurd. RaidProtect brengt ze onder in de 6 woordregels die Discord per server accepteert.
+- Elke regel heeft zijn eigen toegestane woorden, uitgezonderde rollen en kanalen, bericht aan de auteur en sanctie.
+- Woordregels die al in Discord zijn gemaakt, kun je [overnemen](./features/automod.md#rules-adopt) en vanuit RaidProtect beheren.
+- Elke regel wordt [gecontroleerd vóór het opslaan](./features/automod.md#rules-checks): RaidProtect test hem op voorbeelden en waarschuwt als hij gewone berichten zou blokkeren.
+- De [kant-en-klare regels](./features/automod.md#rules-catalog) werken zichzelf bij op Premium-servers, en met een knop op de andere.
+- [Logs](./features/logs.md#families): nieuwe log wanneer iemand de kanalen herschikt, met de verplaatste kanalen (maximaal 15), in de familie Technisch.
+- Leden die in een log worden vermeld, verschijnen met hun naam, ook als ze het logkanaal niet zien of net de server hebben verlaten. Ze krijgen nooit een melding. Uitnodigingen verschijnen als code.
+- [Back-ups](./features/backup.md#modes): nieuwe modus “Opnieuw aanmaken en terugzetten”, die namen, machtigingen en volgorde terugzet zonder iets te verwijderen. De samenvatting van een herstel gaat naar de logs van RaidProtect.
+- Verbeteringen voor meer snelheid en om fouten te voorkomen.
+
 ## 3.12.0 Back-ups (18-12-2026) {#3-12-0}
 
 Op dag 18 van de adventskalender maakt RaidProtect een back-up van de structuur van je server en herstelt die in een paar klikken.
 
-- [Back-ups](./features/backup.md): `/backup` legt categorieën, kanalen, rollen, kanaalmachtigingen, serverinstellingen, emoji's, stickers en geluiden vast. Het opent ook vanuit `/settings` > Bescherming > Back-ups.
+- [Back-ups](./features/backup.md): `/backup` legt categorieën, kanalen, rollen, kanaalmachtigingen, serverinstellingen, emoji's, stickers en geluiden vast. Het opent ook vanuit `/settings` > Hulpmiddelen > Back-ups.
 - 1 back-up zonder Premium, 5 met Premium, bewaard tot ze worden verwijderd. Elke back-up kun je hernoemen, verwijderen en laat zien wat er sindsdien op de server is veranderd.
 - [Herstel](./features/backup.md#restore) met een verplichte voorvertoning, in twee modi: opnieuw aanmaken wat ontbreekt, of de server vervangen (de naam van de server moet worden overgetypt). Het menu “Items” herstelt alleen de gekozen rollen, kanalen en categorieën.
 - De instellingen van RaidProtect die naar een opnieuw aangemaakt kanaal of een opnieuw aangemaakte rol verwezen, gaan ermee mee (jailrol, logkanalen, captcha…).
-- [Wie mag herstellen](./features/backup.md#access): standaard alleen de eigenaar. Die kan het openstellen voor beheerders, met of zonder authenticatie, en de Authentication Manager wordt gevraagd op servers die hem gebruiken.
+- [Wie mag herstellen](./features/backup.md#access): standaard alleen de eigenaar. Die kan het openstellen voor beheerders.
 - [Geschiedenis](./features/backup.md#history) van de laatste 10 herstellen, en logs van de back-ups die worden gemaakt, verwijderd en hersteld.
 - Verbeteringen voor meer snelheid en om fouten te voorkomen.
 

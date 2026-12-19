@@ -25,13 +25,15 @@ Logi samego RaidProtect (kanały „**Ogólne**”, „**Moderacja**” i „**
 
 | Rodzina | Co jest rejestrowane |
 | --- | --- |
-| **Techniczna (serwer, kanały i role)** | Zmiany serwera. Kategorie, kanały, kanały głosowe i wątki: utworzone, zmienione, usunięte, dołączone, opuszczone lub z usuniętym członkiem, łącznie z uprawnieniami. Role (i ich nowa kolejność) oraz webhooki. Dodane lub usunięte boty wraz z ich rolą, integracje, reguły AutoMod Discorda (z dodanymi lub usuniętymi słowami i wyrażeniami) oraz zaplanowane wydarzenia. Członkowie zainteresowani wydarzeniem są dostępni tylko w [Premium](/pl/premium). |
+| **Techniczna (serwer, kanały i role)** | Zmiany serwera. Kategorie, kanały, kanały głosowe i wątki: utworzone, zmienione, usunięte, dołączone, opuszczone lub z usuniętym członkiem, łącznie z uprawnieniami, a także nowa kolejność kanałów (z przeniesionymi kanałami, co najwyżej 15). Role (i ich nowa kolejność) oraz webhooki. Dodane lub usunięte boty wraz z ich rolą, integracje, reguły AutoMod Discorda (z dodanymi lub usuniętymi słowami i wyrażeniami) oraz zaplanowane wydarzenia. Członkowie zainteresowani wydarzeniem są dostępni tylko w [Premium](/pl/premium). |
 | **Członkowie** | Dołączenia (z wiekiem konta) i wyjścia (z datą dołączenia i rolami), utworzone lub usunięte zaproszenia, zaakceptowany regulamin, dodane lub usunięte role, pseudonimy, awatary, usunięci nieaktywni członkowie i boosty. |
 | **Wiadomości** | Usunięte wiadomości, z informacją, kto je usunął, edytowane wiadomości, usunięcia zbiorcze, wiadomości przypięte lub odpięte. |
 | **Głos** <span className="badge-premium">Premium</span> | Dołączenia, wyjścia z czasem trwania sesji, zmiany kanału, mikrofon, dźwięk, kamera i udostępnianie ekranu. Akcje staffu (wyciszenie, ogłuszenie, przeniesienie, rozłączenie) są osobno, z ich autorem. Sceny rozpoczęte, zmienione lub zakończone oraz członkowie, którzy zabierają głos lub podnoszą rękę. |
 | **Emoji i reakcje** | Emoji, naklejki i dźwięki soundboardu: utworzone, zmienione lub usunięte. Dodane lub usunięte reakcje są dostępne tylko w [Premium](/pl/premium) i domyślnie odznaczone. |
 
 Edytowana wiadomość pokazuje stan przed zmianą i po niej. W długiej wiadomości wyświetlane są tylko zmienione linie.
+
+Członkowie wspomniani w logu są wyświetlani z nazwą, nawet jeśli nie widzą kanału logów albo właśnie opuścili serwer. Nigdy nie dostają powiadomienia. Zaproszenia są wyświetlane jako kod, a nie jako klikalny link.
 
 Gdy autor akcji podał **powód** (widoczny w dzienniku zdarzeń Discorda), pojawia się on w logu. Logi związane z rolą mają przycisk „**Rola**”, który otwiera jej kartę [`/roleinfo`](./utilities.mdx#roleinfo), logi związane z kanałem lub wątkiem mają przycisk „**Kanał**” prowadzący do [`/channel info`](./utilities.mdx#channel-info), a logi związane z emoji mają przycisk „**Emoji**” prowadzący do [`/emojis info`](./utilities.mdx#emojis-info).
 

@@ -7,15 +7,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descubra a lista detalhada das alterações feitas no RaidProtect.
 
+## 3.13.0 Regras do AutoMod (19/12/2026) {#3-13-0}
+
+No dia 19 do calendário do Advento, você escreve suas próprias regras do AutoMod para as mensagens, e um novo log acompanha a ordem dos canais.
+
+- [Mensagens](./features/automod.md#rules): bloqueie palavras, regex ou as regras prontas do RaidProtect (alfabetos, zalgo, caracteres invisíveis, links, emojis, formatação), em `/settings` > Proteção > Automod > Mensagens.
+- Até 100 regras, aplicadas pelo AutoMod do Discord antes do envio da mensagem. O RaidProtect as organiza nas 6 regras de palavras que o Discord aceita por servidor.
+- Cada regra tem suas palavras permitidas, seus cargos e canais isentos, sua mensagem ao autor e sua sanção.
+- As regras de palavras já criadas no Discord podem ser [adotadas](./features/automod.md#rules-adopt) e gerenciadas a partir do RaidProtect.
+- Cada regra é [verificada antes de salvar](./features/automod.md#rules-checks): o RaidProtect a testa em exemplos e avisa se ela bloquearia mensagens comuns.
+- As [regras prontas](./features/automod.md#rules-catalog) se atualizam sozinhas nos servidores Premium, e com um botão nos outros.
+- [Logs](./features/logs.md#families): novo log quando alguém reordena os canais, com os canais movidos (no máximo 15), na família Técnico.
+- Os membros mencionados em um log aparecem com o nome, mesmo que não vejam o canal dos logs ou tenham acabado de sair do servidor. Eles nunca são notificados. Os convites aparecem em código.
+- [Backups](./features/backup.md#modes): novo modo “Recriar e restabelecer”, que devolve nomes, permissões e ordem sem excluir nada. O resumo de uma restauração vai para os logs do RaidProtect.
+- Correções para ganhar velocidade e evitar erros.
+
 ## 3.12.0 Backups (18/12/2026) {#3-12-0}
 
 No dia 18 do calendário do Advento, o RaidProtect guarda a estrutura do seu servidor e a restaura em poucos cliques.
 
-- [Backups](./features/backup.md): `/backup` guarda as categorias, canais, cargos, permissões dos canais, configurações do servidor, emojis, stickers e sons. Também abre em `/settings` > Proteção > Backups.
+- [Backups](./features/backup.md): `/backup` guarda as categorias, canais, cargos, permissões dos canais, configurações do servidor, emojis, stickers e sons. Também abre em `/settings` > Utilitários > Backups.
 - 1 backup sem Premium, 5 com Premium, mantidos até serem excluídos. Cada um pode ser renomeado, excluído e mostra o que mudou no servidor desde então.
 - [Restauração](./features/backup.md#restore) com prévia obrigatória, em dois modos: recriar o que falta, ou substituir o servidor (o nome do servidor deve ser copiado). O menu “Elementos” restaura apenas os cargos, canais e categorias escolhidos.
 - As configurações do RaidProtect que apontavam para um canal ou um cargo recriado o acompanham (cargo de jail, canais dos logs, captcha...).
-- [Quem pode restaurar](./features/backup.md#access): somente o dono por padrão. Ele pode abri-la aos administradores, com ou sem autenticação, e o Authentication Manager é exigido nos servidores que o usam.
+- [Quem pode restaurar](./features/backup.md#access): somente o dono por padrão. Ele pode abri-la aos administradores.
 - [Histórico](./features/backup.md#history) das 10 últimas restaurações, e logs dos backups criados, excluídos e restaurados.
 - Correções para ganhar velocidade e evitar erros.
 

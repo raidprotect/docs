@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtect's Automod sets Discord's AutoMod filters (mention spam, spam, flagged words) and automatically removes scam images, files with refused extensions and references to other Discord servers: invites, forwarded messages, channel or event links and server tags."
+description: "RaidProtect's Automod sets Discord's AutoMod (mention spam, spam, flagged words, your own words, regexes and ready-made rules) and automatically removes scam images, files with refused extensions and references to other Discord servers: invites, forwarded messages, channel or event links and server tags."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtect's **Automod** brings together the filters that automatically remove unwanted content as soon as it is posted. Each filter has its own sanction for the message's author.
 
-The filters are displayed in the order Files, Images, then Other servers.
+The filters are displayed in the order Files, Images, Other servers, Messages, then Discord filters.
 
 To open it:
 
@@ -61,6 +61,80 @@ Changes are sent to Discord when you save.
 ### Rules already created in Discord {#discord-existing}
 
 Discord only accepts one filter of each type per server. If you have already set one in the server settings, RaidProtect takes it over with its settings and its name: it edits it, it never replaces it.
+
+## ✉️ Messages {#rules}
+
+The **Messages** rules block words, regexes or RaidProtect's [ready-made rules](#rules-catalog) in messages. Like the [Discord filters](#discord), they go through Discord's AutoMod: the message is blocked before it is sent.
+
+Discord only accepts 6 word rules per server. RaidProtect fits all your rules into them, up to **100 rules**: "**Discord slots**" shows how many of the 6 are used, including those of other administrators or other bots.
+
+To open them, click "**Configure**" next to "**Messages**" in the Automod.
+
+### Add a rule {#rules-add}
+
+Choose the rule type in the "**Add a rule…**" menu:
+
+| Type | What the rule blocks |
+| --- | --- |
+| **Word list** | Messages that contain one of the words. One word or phrase per line, 60 characters at most each and 1,000 words at most. Discord's wildcards are accepted: `word*` blocks anything that starts with "word", `*word*` anything that contains it. |
+| **Regex** | Messages in which the regex finds a match. It is written in Discord's dialect (Rust), 260 characters at most, without lookahead or lookbehind assertions or backreferences. A regex that Discord would refuse is flagged before saving, with the part at fault. |
+| **Mentions** | Member and role mentions written in a message: all except the chosen ones, or only the chosen ones (25 members and 25 roles at most). The ping of a reply always goes through, and `@everyone` and `@here` are not affected. |
+| **Ready-made rule** | See [Ready-made rules](#rules-catalog). |
+
+A word or regex rule requires at least one **example** of a message to block: see [Checks](#rules-checks).
+
+### Ready-made rules {#rules-catalog}
+
+RaidProtect writes and maintains these rules for you:
+
+| Rule | What it blocks |
+| --- | --- |
+| **Native emojis** | Unicode emojis (😀, 🎉…), flags included. Custom server emojis go through. |
+| **Allowed alphabets** | Messages written in an alphabet other than the chosen ones (Latin, Cyrillic, Greek, Hebrew, Arabic, Korean, Japanese, Chinese, Thai, Indian). Digits, punctuation and emojis always go through. |
+| **Zalgo** | Text overloaded with stacked accents, which spills over neighboring messages. |
+| **Invisible characters** | Invisible spaces used to get around filters or to send empty messages. |
+| **Links** | Messages that contain a link, masked links included. GIFs from the picker and Discord links count too: add `*tenor.com*` or `*discord.com/channels*` to the allowed words to let them through. |
+| **Formatting** | The chosen formatting: large headings, small text, quotes, lists, code blocks, spoilers, masked links. |
+
+When a rule has a new version, its "**Version**" line says so. Without Premium, click "**Update**". With [Premium](/en/premium), it moves to the latest version on its own.
+
+### Rule settings {#rules-settings}
+
+Click a rule in "**Edit a rule…**" to set:
+
+| Setting | Effect |
+| --- | --- |
+| "**Allowed words**" | Words that never trigger the rule, even if they contain a blocked word. 100 at most, 60 characters at most each, `*` wildcards accepted. |
+| "**Exceptions**" | The roles (20 at most) and the channels or categories (25 at most) whose messages go through. A category covers all its channels. Discord can't exempt a single member: a rule that exempts a member is not applied. |
+| "**Name, message and reason**" | The rule's name, the message shown to the author of the blocked message instead of Discord's, and the reason attached to sanctions. A message specific to the rule costs it one of Discord's 6 rules, shared only with the rules that have the same message. |
+| "**Sanction**" | The RaidProtect sanction applied when the rule blocks a message. A new rule starts with a 10-minute timeout. "**None, message blocked only**" applies no sanction. |
+| "**Examples**" | Messages the rule must block, and other, similar ones it must let through. 10 at most in each list. |
+
+The "**Enforcement**" line says where the rule runs: "**Discord, rule "Messages"**", or "**Not applied**" with the reason (Discord's 6 rules are full, too many exceptions, an exempted member, a pattern Discord can't read).
+
+### Checks before saving {#rules-checks}
+
+Before saving, RaidProtect tests each rule:
+
+- its examples are replayed on every change: it must block the messages to block and let the others through;
+- it is tried on ordinary messages and usernames, in several languages. If it would block a notable share of them, RaidProtect warns you with examples, and refuses to save it beyond a limit;
+- a rule that would block every message, or that already exists as a duplicate, is refused.
+
+A rule that needs fixing prevents saving: the screen says which one and why.
+
+### Save {#rules-save}
+
+Your changes stay pending until you click "**Save**": they are then sent to Discord all at once. "**Discard changes**" goes back to the last saved version. The Automod screen reminds you of unsaved changes, with who made them.
+
+:::warning
+RaidProtect needs the **Manage Server** permission to create its AutoMod rules, and **Timeout Members** to apply timeouts.
+:::
+
+### Rules from other administrators {#rules-adopt}
+
+RaidProtect doesn't edit word rules created by an administrator or another bot. They are listed in "**Rules from other administrators**".
+
+Choose one in "**Adopt a rule…**" to manage it from RaidProtect: its words, regexes, exceptions and message are taken over, and the original is deleted once RaidProtect's rules are created. Add an example of a message to block to it: it will be required as soon as its words or regex change.
 
 ## 🖼️ Scam images {#images}
 

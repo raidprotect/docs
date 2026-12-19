@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 backup de 1"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Mensagens"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Nenhuma regra ativa"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Palavras, regex e regras prontas, aplicadas pelo Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Imagens, Outros servidores, Extensões de arquivo, Mensagens, Filtros do Discord"
   }
 }

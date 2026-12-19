@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Pogledajte detaljan popis promjena koje su unesene u RaidProtect.
 
+## 3.13.0 Pravila AutoModa (19. 12. 2026.) {#3-13-0}
+
+Na 19. dan adventskog kalendara pišete vlastita pravila AutoModa za poruke, a novi zapisnik prati redoslijed kanala.
+
+- [Poruke](./features/automod.md#rules): blokirajte riječi, regexe ili gotova pravila RaidProtecta (pisma, zalgo, nevidljivi znakovi, poveznice, emojiji, oblikovanje), u `/settings` > Zaštita > Automod > Poruke.
+- Do 100 pravila koja Discordov AutoMod primjenjuje prije slanja poruke. RaidProtect ih smješta u 6 pravila riječi koja Discord prihvaća po poslužitelju.
+- Svako pravilo ima svoje dopuštene riječi, izuzete uloge i kanale, poruku autoru i sankciju.
+- Pravila riječi već izrađena u Discordu mogu se [preuzeti](./features/automod.md#rules-adopt) i njima upravljati iz RaidProtecta.
+- Svako se pravilo [provjerava prije spremanja](./features/automod.md#rules-checks): RaidProtect ga testira na primjerima i upozorava ako bi blokiralo obične poruke.
+- [Gotova pravila](./features/automod.md#rules-catalog) ažuriraju se sama na Premium poslužiteljima, a jednim gumbom na ostalima.
+- [Zapisnici](./features/logs.md#families): novi zapisnik kad netko promijeni redoslijed kanala, s premještenim kanalima (najviše 15), u obitelji Tehnički.
+- Članovi spomenuti u zapisniku prikazuju se svojim imenom, čak i ako ne vide kanal zapisnika ili su upravo napustili poslužitelj. Nikad ne primaju obavijest. Pozivnice se prikazuju kao kod.
+- [Sigurnosne kopije](./features/backup.md#modes): novi način „Ponovno izradi i vrati u prijašnje stanje”, koji vraća nazive, dopuštenja i redoslijed bez brisanja. Sažetak vraćanja ide u zapisnike RaidProtecta.
+- Ispravci za veću brzinu i izbjegavanje pogrešaka.
+
 ## 3.12.0 Sigurnosne kopije (18. 12. 2026.) {#3-12-0}
 
 Na 18. dan adventskog kalendara RaidProtect sprema strukturu vašeg poslužitelja i vraća je u nekoliko klikova.
 
-- [Sigurnosne kopije](./features/backup.md): `/backup` bilježi kategorije, kanale, uloge, dopuštenja kanala, postavke poslužitelja, emojije, naljepnice i zvukove. Otvara se i iz `/settings` > Zaštita > Sigurnosne kopije.
+- [Sigurnosne kopije](./features/backup.md): `/backup` bilježi kategorije, kanale, uloge, dopuštenja kanala, postavke poslužitelja, emojije, naljepnice i zvukove. Otvara se i iz `/settings` > Alati > Sigurnosne kopije.
 - 1 sigurnosna kopija bez Premiuma, 5 uz Premium, čuvaju se dok se ne izbrišu. Svaka se može preimenovati, izbrisati i prikazuje što se od tada promijenilo na poslužitelju.
 - [Vraćanje](./features/backup.md#restore) s obveznim pregledom, u dva načina: ponovno stvaranje onoga što nedostaje ili zamjena poslužitelja (naziv poslužitelja treba prepisati). Izbornik „Elementi” vraća samo odabrane uloge, kanale i kategorije.
 - RaidProtectove postavke koje su upućivale na ponovno stvoren kanal ili ulogu prate promjenu (jail uloga, kanali zapisnika, captcha…).
-- [Tko može vraćati](./features/backup.md#access): prema zadanim postavkama samo vlasnik. Može ga otvoriti administratorima, s autentifikacijom ili bez nje, a Authentication Manager traži se na poslužiteljima koji ga koriste.
+- [Tko može vraćati](./features/backup.md#access): prema zadanim postavkama samo vlasnik. Može ga otvoriti administratorima.
 - [Povijest](./features/backup.md#history) 10 posljednjih vraćanja te zapisnici izrađenih, izbrisanih i vraćenih sigurnosnih kopija.
 - Ispravci za veću brzinu i izbjegavanje pogrešaka.
 

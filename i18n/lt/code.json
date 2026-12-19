@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 atsarginių kopijų iš 1"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Žinutės"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Nėra aktyvių taisyklių"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Žodžiai, regex ir paruoštos taisyklės, kurias taiko Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Vaizdai, Kiti serveriai, Failų plėtiniai, Žinutės, Discord filtrai"
   }
 }

@@ -12,7 +12,7 @@ En **sikkerhedskopi** fastholder strukturen på din server på et givent tidspun
 
 Menuen viser serverens sikkerhedskopier med navn, dato, antal kanaler og roller, id (som `b_4J3`) og ophavsmand for hver af dem. Et ikon står efter navnet på en sikkerhedskopi, når serveren er ændret siden. Menuen viser også, [hvem der kan gendanne](#access), og [historikken over gendannelser](#history).
 
-For at oprette, omdøbe og slette en sikkerhedskopi skal du have tilladelsen »**Administrator**«.
+For at oprette og omdøbe en sikkerhedskopi skal du have tilladelsen »**Administrator**«. Kun dem, der kan [gendanne](#access) den, kan slette den.
 
 ## 💾 Opret en sikkerhedskopi {#create}
 
@@ -40,22 +40,25 @@ Afsnittet »**Siden denne sikkerhedskopi**« tæller, hvad der er ændret på se
 
 Tre knapper:
 
-- »**Gendan**« åbner [forhåndsvisningen af gendannelsen](#restore).
+- »**Gendan**« åbner [forhåndsvisningen af gendannelsen](#restore) i tilstanden »**Genopret og sæt tilbage**«. Et medlem, der ikke kan gendanne, ser årsagen over sikkerhedskopien, og knappen er grå.
 - »**Omdøb**« ændrer navnet.
-- »**Slet**« fjerner den efter bekræftelse. En slettet sikkerhedskopi kan ikke findes igen.
+- »**Slet**« fjerner den efter bekræftelse. En slettet sikkerhedskopi kan ikke findes igen. Kun dem, der kan gendanne, har denne knap.
 
 ## ♻️ Gendan en sikkerhedskopi {#restore}
 
 En gendannelse begynder altid med en **forhåndsvisning**: RaidProtect sammenligner serveren med sikkerhedskopien og viser, hvad den vil gøre, uden at ændre noget.
 
-### To tilstande {#modes}
+### Tre tilstande {#modes}
+
+Vælg tilstanden i menuen »**Tilstand**« i forhåndsvisningen:
 
 | Tilstand | Hvad RaidProtect gør |
 | --- | --- |
 | **Genopret det, der mangler** | Genopretter slettede kategorier, kanaler, roller, emojis, stickers og lyde. Intet slettes eller omdøbes: det, der er oprettet siden sikkerhedskopien, bliver. |
+| **Genopret og sæt tilbage** | Genopretter det, der mangler, og sætter det, der findes, tilbage som i sikkerhedskopien: navne, tilladelser, rækkefølgen af kanaler og roller, serverindstillinger. Intet slettes. |
 | **Erstat serveren** | Bringer serveren i overensstemmelse med sikkerhedskopien: genopretter det, der mangler, sætter det ændrede tilbage, sletter det, der er oprettet siden, og genskaber rækkefølgen af kanaler og roller. Serverens ikon, banner og billeder kommer også tilbage. |
 
-For at erstatte serveren skal du skrive dens navn af for at bekræfte.
+For at erstatte serveren skal du skrive dens navn af og derefter klikke på »**Bekræft**« eller på »**Behold serveren, som den er**« for at fortryde.
 
 :::danger
 En erstatning kan ikke fortrydes. En slettet kanal mister sine beskeder, og en slettet rolle fjernes fra sine medlemmer.
@@ -91,7 +94,7 @@ Hvis captchaens kanal var forsvundet, blev captchaen deaktiveret: aktivér den i
 
 ### Under gendannelsen {#progress}
 
-RaidProtect foretager omkring én ændring i sekundet, trin for trin: roller, kategorier og kanaler, kanaltilladelser, rækkefølge, serverindstillinger og til sidst emojis, stickers og lyde. Gendannelsen fortsætter, hvis du lukker beskeden. Oversigten kommer i beskeden (højst 14 minutter) og i [serverens logs](./logs.md).
+RaidProtect foretager omkring én ændring i sekundet, trin for trin: roller, kategorier og kanaler, kanaltilladelser, rækkefølge, serverindstillinger og til sidst emojis, stickers og lyde. Gendannelsen fortsætter, hvis du lukker beskeden. Oversigten kommer i beskeden (højst 14 minutter) og i kanalen for [RaidProtect-logs](./moderation.mdx#logs), med detaljer om, hvad der er gjort: roller og kanaler genoprettet, sat tilbage eller slettet, rækkefølge genskabt…
 
 - »**Annuller gendannelsen**« stopper den. Det, der allerede er gjort, bliver.
 - Kun én gendannelse ad gangen pr. server.
@@ -109,14 +112,13 @@ Ejeren kan åbne den for administratorer under »**Hvem kan gendanne**« i `/bac
 | Valg | Hvem gendanner |
 | --- | --- |
 | **Kun ejeren** | Ingen andre end ejeren. Det er standardindstillingen. |
-| **Administratorer efter autentificering** | Ejeren og administratorerne, som autentificerer sig før hver gendannelse. Anbefales, hvis du åbner for gendannelse. |
-| **Administratorer** | Ejeren og administratorerne, uden ekstra autentificering. |
+| **Administratorer** | Ejeren og alle serverens administratorer. |
 
-:::tip
-En kapret administratorkonto kunne erstatte serveren med en sikkerhedskopi. Autentificering før gendannelse forhindrer det.
+:::warning
+En kapret administratorkonto kunne erstatte serveren med en sikkerhedskopi. Åbn kun for gendannelse for administratorer, du stoler på.
 :::
 
-På en server, der bruger [Authentification Manager](./authentication-manager.mdx) (mindst én aktiv beskyttet rolle), kræver gendannelse, at du autentificerer dig med din profil: PIN, OTP eller passkey. Opret din profil, eller tilføj en metode til den med [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Dem, der kan gendanne en sikkerhedskopi, er også de eneste, der kan slette den.
 
 ## 📜 Historik over gendannelser {#history}
 
@@ -124,4 +126,4 @@ Knappen »**Historik**« i `/backup` viser serverens 10 seneste gendannelser, fr
 
 Hver gendannelse har et id (som `r_8KQ2ZD`), som gentages i årsagen til ændringerne i Discords overvågningslog.
 
-[Serverens logs](./logs.md) noterer hver sikkerhedskopi, der oprettes, slettes eller gendannes.
+[Serverens logs](./logs.md) noterer hver sikkerhedskopi, der oprettes eller slettes. Gendannelser går til kanalen for [RaidProtect-logs](./moderation.mdx#logs).

@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 av 1 sikkerhetskopi"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Meldinger"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Ingen aktive regler"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Ord, regex og ferdiglagde regler, brukt av Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Bilder, Andre servere, Filtyper, Meldinger, Discords filtre"
   }
 }

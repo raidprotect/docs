@@ -12,7 +12,7 @@ Een **back-up** legt de structuur van je server vast op een bepaald moment: cate
 
 Het menu toont de back-ups van de server, met per back-up de naam, de datum, het aantal kanalen en rollen, de id (zoals `b_4J3`) en wie hem heeft gemaakt. Een icoon volgt op de naam van een back-up als de server sindsdien is veranderd. Het menu toont ook [wie mag herstellen](#access) en de [geschiedenis van de herstellingen](#history).
 
-Een back-up maken, hernoemen en verwijderen vraagt de machtiging “**Beheerder**”.
+Een back-up maken en hernoemen vraagt de machtiging “**Beheerder**”. Verwijderen is voorbehouden aan wie hem kan [herstellen](#access).
 
 ## 💾 Een back-up maken {#create}
 
@@ -40,22 +40,25 @@ Het deel “**Sinds deze back-up**” telt wat er sindsdien op de server is vera
 
 Drie knoppen:
 
-- “**Herstellen**” opent de [voorvertoning van het herstel](#restore).
+- “**Herstellen**” opent de [voorvertoning van het herstel](#restore), in de modus “**Opnieuw aanmaken en terugzetten**”. Een lid dat niet kan herstellen, ziet boven de back-up waarom, en de knop is grijs.
 - “**Hernoemen**” verandert de naam.
-- “**Verwijderen**” haalt hem weg, na bevestiging. Een verwijderde back-up krijg je niet terug.
+- “**Verwijderen**” haalt hem weg, na bevestiging. Een verwijderde back-up krijg je niet terug. Alleen wie kan herstellen, heeft deze knop.
 
 ## ♻️ Een back-up herstellen {#restore}
 
 Een herstel begint altijd met een **voorvertoning**: RaidProtect vergelijkt de server met de back-up en toont wat het gaat doen, zonder iets te wijzigen.
 
-### Twee modi {#modes}
+### Drie modi {#modes}
+
+Kies de modus in het menu “**Modus**” van de voorvertoning:
 
 | Modus | Wat RaidProtect doet |
 | --- | --- |
 | **Opnieuw aanmaken wat ontbreekt** | Maakt de verwijderde categorieën, kanalen, rollen, emoji's, stickers en geluiden opnieuw aan. Er wordt niets verwijderd of hernoemd: wat sinds de back-up is gemaakt, blijft staan. |
+| **Opnieuw aanmaken en terugzetten** | Maakt opnieuw aan wat ontbreekt en zet wat bestaat terug zoals in de back-up: namen, machtigingen, volgorde van kanalen en rollen, serverinstellingen. Er wordt niets verwijderd. |
 | **De server vervangen** | Zet de server gelijk aan de back-up: maakt opnieuw aan wat ontbreekt, zet terug wat is gewijzigd, verwijdert wat sindsdien is gemaakt en herstelt de volgorde van kanalen en rollen. Het icoon, de banner en de afbeeldingen van de server komen ook terug. |
 
-Om de server te vervangen, typ je de naam ervan over ter bevestiging.
+Om de server te vervangen, typ je de naam ervan over en klik je op “**Bevestigen**”, of op “**Server laten zoals hij is**” om af te zien.
 
 :::danger
 Een vervanging kun je niet ongedaan maken. Een verwijderd kanaal verliest zijn berichten en een verwijderde rol wordt bij haar leden weggehaald.
@@ -91,7 +94,7 @@ Als het captchakanaal was verdwenen, is de captcha uitgeschakeld: schakel hem we
 
 ### Tijdens het herstel {#progress}
 
-RaidProtect doet ongeveer één wijziging per seconde, stap voor stap: rollen, categorieën en kanalen, kanaalmachtigingen, volgorde, serverinstellingen, dan emoji's, stickers en geluiden. Het herstel gaat door als je het bericht sluit. De samenvatting komt in het bericht (uiterlijk na 14 minuten) en in de [logs van de server](./logs.md).
+RaidProtect doet ongeveer één wijziging per seconde, stap voor stap: rollen, categorieën en kanalen, kanaalmachtigingen, volgorde, serverinstellingen, dan emoji's, stickers en geluiden. Het herstel gaat door als je het bericht sluit. De samenvatting komt in het bericht (uiterlijk na 14 minuten) en in het kanaal van de [logs van RaidProtect](./moderation.mdx#logs), met het detail van wat er is gedaan: rollen en kanalen die opnieuw zijn aangemaakt, teruggezet of verwijderd, volgorde hersteld…
 
 - “**Herstelling annuleren**” stopt het. Wat al is gedaan, blijft.
 - Per server kan er maar één herstel tegelijk lopen.
@@ -109,14 +112,13 @@ De eigenaar kan het openstellen voor beheerders via “**Wie mag herstellen**”
 | Keuze | Wie herstelt |
 | --- | --- |
 | **Alleen de eigenaar** | Niemand anders dan de eigenaar. Dit is de standaardinstelling. |
-| **De beheerders, na authenticatie** | De eigenaar en de beheerders, die zich vóór elk herstel authenticeren. Aanbevolen om het herstel open te stellen. |
-| **De beheerders** | De eigenaar en de beheerders, zonder extra authenticatie. |
+| **Beheerders** | De eigenaar en alle beheerders van de server. |
 
-:::tip
-Een gekaapt beheerdersaccount zou de server kunnen vervangen door een back-up. De authenticatie vóór het herstel voorkomt dat.
+:::warning
+Een gekaapt beheerdersaccount zou de server kunnen vervangen door een back-up. Stel het herstel alleen open voor beheerders die je vertrouwt.
 :::
 
-Op een server die de [Authentication Manager](./authentication-manager.mdx) gebruikt (minstens één actieve beschermde rol), moet je je voor een herstel authenticeren met je profiel: PIN, OTP of passkey. Maak je profiel aan of voeg er een methode aan toe met [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Wie een back-up kan herstellen, is ook de enige die hem kan verwijderen.
 
 ## 📜 Geschiedenis van de herstellingen {#history}
 
@@ -124,4 +126,4 @@ De knop “**Geschiedenis**” van `/backup` toont de laatste 10 herstellen van 
 
 Elk herstel heeft een id (zoals `r_8KQ2ZD`), die terugkomt in de reden van de wijzigingen in het auditlog van Discord.
 
-De [logs van de server](./logs.md) noteren elke back-up die wordt gemaakt, verwijderd of hersteld.
+De [logs van de server](./logs.md) noteren elke back-up die wordt gemaakt of verwijderd. Herstellen gaan naar het kanaal van de [logs van RaidProtect](./moderation.mdx#logs).

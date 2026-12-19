@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup) hält die Kanäle, Rollen, Berechtigungen, Einstellungen, Emojis, Sticker und Sounds des Servers fest.",
         "1 Backup ohne Premium, 5 mit Premium, aufbewahrt bis zum Löschen.",
         "Die [Wiederherstellung](/docs/features/backup#restore) erstellt nach einer Vorschau Fehlendes neu oder ersetzt den Server.",
-        "Der Besitzer legt fest, [wer wiederherstellen darf](/docs/features/backup#access), zusätzlich mit dem Authentication Manager.",
+        "Der Besitzer legt fest, [wer wiederherstellen darf](/docs/features/backup#access): nur er selbst oder auch die Administratoren.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Ihre eigenen AutoMod-Regeln für Nachrichten",
+      items: [
+        "Blockieren Sie [Wörter, Regex oder fertige Regeln](/docs/features/automod#rules): Alphabete, Zalgo, Links, Emojis…",
+        "Bis zu 100 Regeln, von Discord vor dem Senden angewendet, jede mit eigenen Ausnahmen, eigener Nachricht und eigener Sanktion.",
+        "Jede Regel wird [vor dem Speichern getestet](/docs/features/automod#rules-checks), an Beispielen und an gewöhnlichen Nachrichten.",
+        "Ein [Log](/docs/features/logs#families), wenn Kanäle neu geordnet werden, und in Logs erwähnte Mitglieder erscheinen mit ihrem Namen.",
       ],
     },
   },

@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 резервни копия от 1"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Съобщения"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Няма активни правила"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Думи, regex и готови правила, прилагани от Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Изображения, Други сървъри, Разширения на файлове, Съобщения, Филтри на Discord"
   }
 }

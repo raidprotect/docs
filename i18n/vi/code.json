@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 trên 1 bản sao lưu"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Tin nhắn"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Không có quy tắc nào đang bật"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Từ, regex và quy tắc dựng sẵn, do Discord áp dụng."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Hình ảnh, Máy chủ khác, Phần mở rộng tệp, Tin nhắn, Bộ lọc của Discord"
   }
 }

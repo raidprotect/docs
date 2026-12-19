@@ -12,7 +12,7 @@ O **copie de rezervă** salvează structura serverului tău la un moment dat: ca
 
 Meniul listează copiile de rezervă ale serverului, cu numele, data, numărul de canale și de roluri, identificatorul (de exemplu `b_4J3`) și persoana care a creat-o. O pictogramă apare după numele unei copii de rezervă când serverul s-a schimbat de atunci. Meniul arată și [cine poate restaura](#access) și [istoricul restaurărilor](#history).
 
-Crearea, redenumirea și ștergerea unei copii de rezervă cer permisiunea „**Administrator**”.
+Crearea și redenumirea unei copii de rezervă cer permisiunea „**Administrator**”. Ștergerea ei este rezervată celor care o pot [restaura](#access).
 
 ## 💾 Creează o copie de rezervă {#create}
 
@@ -40,22 +40,25 @@ Partea „**De la această copie**” numără ce s-a schimbat pe server de atun
 
 Trei butoane:
 
-- „**Restaurează**” deschide [previzualizarea restaurării](#restore).
+- „**Restaurează**” deschide [previzualizarea restaurării](#restore), în modul „**Recreează și restabilește**”. Un membru care nu poate restaura vede de ce deasupra copiei de rezervă, iar butonul este gri.
 - „**Redenumește**” îi schimbă numele.
-- „**Șterge**” o elimină, după confirmare. O copie de rezervă ștearsă nu mai poate fi recuperată.
+- „**Șterge**” o elimină, după confirmare. O copie de rezervă ștearsă nu mai poate fi recuperată. Doar cei care pot restaura au acest buton.
 
 ## ♻️ Restaurează o copie de rezervă {#restore}
 
 O restaurare începe întotdeauna cu o **previzualizare**: RaidProtect compară serverul cu copia de rezervă și listează ce va face, fără să modifice nimic.
 
-### Două moduri {#modes}
+### Trei moduri {#modes}
+
+Alege modul în meniul „**Mod**” al previzualizării:
 
 | Mod | Ce face RaidProtect |
 | --- | --- |
 | **Recreează ce lipsește** | Recreează categoriile, canalele, rolurile, emoji-urile, stickerele și sunetele șterse. Nimic nu este șters sau redenumit: ce a fost creat de la copia de rezervă este păstrat. |
+| **Recreează și restabilește** | Recreează ce lipsește și readuce ce există ca în copia de rezervă: nume, permisiuni, ordinea canalelor și a rolurilor, setările serverului. Nimic nu este șters. |
 | **Înlocuiește serverul** | Aliniază serverul la copia de rezervă: recreează ce lipsește, readuce cum era ce a fost modificat, șterge ce a fost creat de atunci și restabilește ordinea canalelor și a rolurilor. Pictograma, bannerul și imaginile serverului revin și ele. |
 
-Pentru a înlocui serverul, rescrie numele lui pentru confirmare.
+Pentru a înlocui serverul, rescrie numele lui, apoi apasă pe „**Confirmă**”, sau pe „**Păstrează serverul așa cum este**” ca să renunți.
 
 :::danger
 O înlocuire nu se poate anula. Un canal șters își pierde mesajele, iar un rol șters este scos de la membrii săi.
@@ -91,7 +94,7 @@ Dacă canalul captcha dispăruse, captcha s-a dezactivat: reactivează-l în `/s
 
 ### În timpul restaurării {#progress}
 
-RaidProtect face aproximativ o modificare pe secundă, pas cu pas: roluri, categorii și canale, permisiunile canalelor, ordine, setările serverului, apoi emoji-uri, stickere și sunete. Restaurarea continuă dacă închizi mesajul. Rezumatul sosește în mesaj (cel mult 14 minute) și în [logurile serverului](./logs.md).
+RaidProtect face aproximativ o modificare pe secundă, pas cu pas: roluri, categorii și canale, permisiunile canalelor, ordine, setările serverului, apoi emoji-uri, stickere și sunete. Restaurarea continuă dacă închizi mesajul. Rezumatul sosește în mesaj (cel mult 14 minute) și în canalul [logurilor RaidProtect](./moderation.mdx#logs), cu detaliul a ce s-a făcut: roluri și canale recreate, readuse cum erau sau șterse, ordine restabilită…
 
 - „**Anulează restaurarea**” o oprește. Ce s-a făcut deja rămâne.
 - O singură restaurare pe rând pentru fiecare server.
@@ -109,14 +112,13 @@ Proprietarul o poate deschide administratorilor din „**Cine poate restaura**�
 | Alegere | Cine restaurează |
 | --- | --- |
 | **Doar proprietarul** | Nimeni altcineva în afară de proprietar. Aceasta este setarea implicită. |
-| **Administratorii, după autentificare** | Proprietarul și administratorii, care se autentifică înainte de fiecare restaurare. Recomandat pentru a deschide restaurarea. |
-| **Administratorii** | Proprietarul și administratorii, fără autentificare în plus. |
+| **Administratorii** | Proprietarul și toți administratorii serverului. |
 
-:::tip
-Un cont de administrator compromis ar putea înlocui serverul cu o copie de rezervă. Autentificarea înainte de restaurare îl împiedică.
+:::warning
+Un cont de administrator compromis ar putea înlocui serverul cu o copie de rezervă. Deschide restaurarea doar administratorilor de încredere.
 :::
 
-Pe un server care folosește [Authentication Manager](./authentication-manager.mdx) (cel puțin un rol protejat activ), restaurarea cere autentificarea cu profilul tău: PIN, OTP sau passkey. Creează-ți profilul sau adaugă-i o metodă cu [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Cei care pot restaura o copie de rezervă sunt și singurii care o pot șterge.
 
 ## 📜 Istoricul restaurărilor {#history}
 
@@ -124,4 +126,4 @@ Butonul „**Istoric**” din `/backup` arată ultimele 10 restaurări ale serve
 
 Fiecare restaurare are un identificator (de exemplu `r_8KQ2ZD`), reluat în motivul modificărilor din jurnalul de audit al Discord.
 
-[Logurile serverului](./logs.md) notează fiecare copie de rezervă creată, ștearsă sau restaurată.
+[Logurile serverului](./logs.md) notează fiecare copie de rezervă creată sau ștearsă. Restaurările merg în canalul [logurilor RaidProtect](./moderation.mdx#logs).

@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "1 個備份中的 0 個"
+  },
+  "mockup.v2.rules.name": {
+    "message": "訊息"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "沒有啟用中的規則"
+  },
+  "mockup.v2.rules.short": {
+    "message": "字詞、正規表示式與現成規則，由 Discord 套用。"
+  },
+  "mockup.v2.automod.sections": {
+    "message": "圖片、其他伺服器、檔案副檔名、訊息、Discord 過濾器"
   }
 }

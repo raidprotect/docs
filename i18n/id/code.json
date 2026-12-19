@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 cadangan dari 1"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Pesan"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Tidak ada aturan aktif"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Kata, regex, dan aturan siap pakai, diterapkan oleh Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Gambar, Server lain, Ekstensi file, Pesan, Filter Discord"
   }
 }

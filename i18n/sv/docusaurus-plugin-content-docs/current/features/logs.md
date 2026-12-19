@@ -25,13 +25,15 @@ RaidProtects egna loggar (kanalerna ”**Allmänt**”, ”**Moderering**” och
 
 | Familj | Det som registreras |
 | --- | --- |
-| **Teknisk (server, kanaler och roller)** | Ändringar av servern. Kategorier, kanaler, röstkanaler och trådar som skapas, ändras, raderas, ansluts till, lämnas eller där en medlem tas bort, inklusive behörigheter. Roller (och deras nya ordning) och webhooks. Botar som läggs till eller tas bort med sin roll, integrationer, Discords AutoMod-regler (med ord och uttryck som läggs till eller tas bort) och schemalagda evenemang. Medlemmar som är intresserade av ett evenemang är förbehållna [Premium](/sv/premium). |
+| **Teknisk (server, kanaler och roller)** | Ändringar av servern. Kategorier, kanaler, röstkanaler och trådar som skapas, ändras, raderas, ansluts till, lämnas eller där en medlem tas bort, inklusive behörigheter, och kanalernas nya ordning (med de flyttade kanalerna, högst 15). Roller (och deras nya ordning) och webhooks. Botar som läggs till eller tas bort med sin roll, integrationer, Discords AutoMod-regler (med ord och uttryck som läggs till eller tas bort) och schemalagda evenemang. Medlemmar som är intresserade av ett evenemang är förbehållna [Premium](/sv/premium). |
 | **Medlemmar** | Nya medlemmar (med kontots ålder) och avhopp (med datum för inträde och roller), inbjudningar som skapas eller raderas, godkända regler, roller som läggs till eller tas bort, smeknamn, avatarer, inaktiva medlemmar som tas bort och boostar. |
 | **Meddelanden** | Raderade meddelanden, med vem som raderade dem, ändrade meddelanden, massradering, fästa eller lossade meddelanden. |
 | **Röst** <span className="badge-premium">Premium</span> | Anslutningar, avhopp med sessionens längd, kanalbyten, mikrofon, ljud, kamera och skärmdelning. Personalens åtgärder (tysta, stänga av ljud, flytta, koppla från) loggas separat, med sin utförare. Scener som startas, ändras eller avslutas, och medlemmar som tar ordet eller räcker upp handen. |
 | **Emojis och reaktioner** | Emojis, stickers och soundboard-ljud som skapas, ändras eller raderas. Reaktioner som läggs till eller tas bort är förbehållna [Premium](/sv/premium) och är avmarkerade som standard. |
 
 Ett ändrat meddelande visar före och efter. För ett långt meddelande visas bara de rader som har ändrats.
+
+Medlemmar som nämns i en logg visas med sitt namn, även om de inte ser loggkanalen eller precis har lämnat servern. De får aldrig någon notis. Inbjudningar visas som kod, inte som klickbar länk.
 
 När utföraren av en åtgärd har angett en **orsak** (synlig i Discords granskningslogg) visas den i loggen. Loggar som rör en roll har en knapp ”**Roll**” som öppnar rollens kort från [`/roleinfo`](./utilities.mdx#roleinfo), loggar som rör en kanal eller en tråd har en knapp ”**Kanal**” till [`/channel info`](./utilities.mdx#channel-info), och loggar som rör en emoji har en knapp ”**Emoji**” till [`/emojis info`](./utilities.mdx#emojis-info).
 

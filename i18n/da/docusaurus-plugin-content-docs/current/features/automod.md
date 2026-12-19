@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtects Automod indstiller filtrene i Discords AutoMod (omtale-spam, spam, markerede ord) og fjerner automatisk svindelbilleder, filer med afviste filtypenavne og henvisninger til andre Discord-servere: invitationer, videresendte beskeder, kanal- eller begivenhedslinks og servertags."
+description: "RaidProtects Automod indstiller Discords AutoMod (omtale-spam, spam, markerede ord, dine egne ord, regex og færdige regler) og fjerner automatisk svindelbilleder, filer med afviste filtypenavne og henvisninger til andre Discord-servere: invitationer, videresendte beskeder, kanal- eller begivenhedslinks og servertags."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtects **Automod** samler de filtre, der automatisk fjerner uønsket indhold, så snart det bliver postet. Hvert filter har sin egen sanktion for beskedens afsender.
 
-Filtrene vises i rækkefølgen Filer, Billeder og derefter Andre servere.
+Filtrene vises i rækkefølgen Filer, Billeder, Andre servere, Beskeder og derefter Discords filtre.
 
 Sådan åbner du den:
 
@@ -61,6 +61,80 @@ Hvert filter har sine egne indstillinger:
 ### Regler, der allerede er oprettet i Discord {#discord-existing}
 
 Discord accepterer kun ét filter af hver type pr. server. Hvis du allerede har indstillet et i serverens indstillinger, overtager RaidProtect det med dets indstillinger og navn: det ændrer det, men erstatter det aldrig.
+
+## ✉️ Beskeder {#rules}
+
+Reglerne under **Beskeder** blokerer ord, regex eller RaidProtects [færdige regler](#rules-catalog) i beskeder. Ligesom [Discords filtre](#discord) går de gennem Discords AutoMod: beskeden blokeres, før den sendes.
+
+Discord accepterer kun 6 ordregler pr. server. RaidProtect samler alle dine regler i dem, op til **100 regler**: »**Plads hos Discord**« viser, hvor mange af de 6 der er brugt, også af andre administratorer eller andre bots.
+
+Du åbner dem ved at klikke på »**Indstil**« ud for »**Beskeder**« i Automod.
+
+### Tilføj en regel {#rules-add}
+
+Vælg regeltypen i menuen »**Tilføj en regel…**«:
+
+| Type | Hvad reglen blokerer |
+| --- | --- |
+| **Ordliste** | Beskeder, der indeholder et af ordene. Ét ord eller udtryk pr. linje, højst 60 tegn hver og højst 1.000 ord. Discords jokertegn accepteres: `ord*` blokerer alt, der begynder med »ord«, `*ord*` alt, der indeholder det. |
+| **Regex** | Beskeder, hvor regexen finder et match. Den skrives i Discords dialekt (Rust), højst 260 tegn, uden lookahead- eller lookbehind-assertions og uden tilbagereferencer. En regex, som Discord ville afvise, markeres før gemning, med den del, der er problemet. |
+| **Omtaler** | Omtaler af medlemmer og roller skrevet i en besked: alle undtagen de valgte, eller kun de valgte (højst 25 medlemmer og 25 roller). Ping i et svar går altid igennem, og `@everyone` og `@here` er ikke berørt. |
+| **Færdig regel** | Se [Færdige regler](#rules-catalog). |
+
+En ord- eller regexregel kræver mindst ét **eksempel** på en besked, der skal blokeres: se [Kontroller](#rules-checks).
+
+### Færdige regler {#rules-catalog}
+
+RaidProtect skriver og vedligeholder disse regler for dig:
+
+| Regel | Hvad den blokerer |
+| --- | --- |
+| **Native emojis** | Unicode-emojis (😀, 🎉…), inklusive flag. Serverens brugerdefinerede emojis går igennem. |
+| **Tilladte alfabeter** | Beskeder skrevet i et andet alfabet end de valgte (latinsk, kyrillisk, græsk, hebraisk, arabisk, koreansk, japansk, kinesisk, thai, indisk). Tal, tegnsætning og emojis går altid igennem. |
+| **Zalgo** | Tekst overlæsset med stablede accenter, som flyder ind over nabobeskederne. |
+| **Usynlige tegn** | Usynlige mellemrum, der bruges til at omgå filtre eller sende tomme beskeder. |
+| **Links** | Beskeder, der indeholder et link, også maskerede links. GIF'er fra vælgeren og Discord-links tæller med: tilføj `*tenor.com*` eller `*discord.com/channels*` til de tilladte ord for at lade dem passere. |
+| **Formatering** | Den valgte formatering: store overskrifter, lille tekst, citater, lister, kodeblokke, spoilere, maskerede links. |
+
+Når en regel har en ny version, viser dens linje »**Version**« det. Uden Premium klikker du på »**Opdatér**«. Med [Premium](/da/premium) skifter den selv til den nyeste version.
+
+### En regels indstillinger {#rules-settings}
+
+Klik på en regel i »**Rediger en regel…**« for at indstille:
+
+| Indstilling | Effekt |
+| --- | --- |
+| »**Tilladte ord**« | Ord, der aldrig udløser reglen, selv hvis de indeholder et blokeret ord. Højst 100, højst 60 tegn hver, jokertegn `*` accepteres. |
+| »**Undtagelser**« | De roller (højst 20) og kanaler eller kategorier (højst 25), hvis beskeder går igennem. En kategori dækker alle sine kanaler. Discord kan ikke undtage et enkelt medlem: en regel, der undtager et medlem, anvendes ikke. |
+| »**Navn, besked og begrundelse**« | Reglens navn, beskeden, der vises til afsenderen af den blokerede besked i stedet for Discords, og begrundelsen, der følger med sanktionerne. En besked, der er særlig for reglen, koster den en af Discords 6 regler, som den kun deler med regler, der har samme besked. |
+| »**Sanktion**« | RaidProtect-sanktionen, der gives, når reglen blokerer en besked. En ny regel starter med en timeout på 10 minutter. »**Ingen, kun blokeret besked**« sanktionerer ikke. |
+| »**Eksempler**« | Beskeder, som reglen skal blokere, og andre, lignende, som den skal lade passere. Højst 10 på hver liste. |
+
+Linjen »**Kørsel**« viser, hvor reglen kører: »**Discord, regel «Beskeder»**« eller »**Ikke anvendt**« med årsagen (Discords 6 regler er fyldt op, for mange undtagelser, et undtaget medlem, et mønster, som Discord ikke kan læse).
+
+### Kontroller før gemning {#rules-checks}
+
+Før gemning tester RaidProtect hver regel:
+
+- dens eksempler afprøves igen ved hver ændring: den skal blokere de beskeder, der skal blokeres, og lade de andre passere;
+- den afprøves på almindelige beskeder og brugernavne på flere sprog. Hvis den ville blokere en mærkbar del af dem, advarer RaidProtect dig med eksempler og nægter at gemme den over en vis grænse;
+- en regel, der ville blokere alle beskeder, eller som allerede findes som dublet, afvises.
+
+En regel, der skal rettes, forhindrer gemning: skærmen viser hvilken og hvorfor.
+
+### Gem {#rules-save}
+
+Dine ændringer venter, indtil du klikker på »**Gem**«: så sendes de til Discord på én gang. »**Kassér ændringerne**« vender tilbage til den senest gemte version. Automod-skærmen minder om ændringer, der ikke er gemt, og om hvem der har lavet dem.
+
+:::warning
+RaidProtect har brug for tilladelsen **Administrer server** for at oprette sine AutoMod-regler og **Sæt medlemmer på timeout** for at give timeouts.
+:::
+
+### Andre administratorers regler {#rules-adopt}
+
+RaidProtect ændrer ikke ordregler, der er oprettet af en administrator eller en anden bot. De står under »**Andre administratorers regler**«.
+
+Vælg en i »**Overtag en regel…**« for at styre den fra RaidProtect: dens ord, regex, undtagelser og besked overtages, og originalen slettes, når RaidProtects regler er oprettet. Tilføj et eksempel på en besked, der skal blokeres: det kræves, så snart dens ord eller regex ændres.
 
 ## 🖼️ Svindelbilleder {#images}
 

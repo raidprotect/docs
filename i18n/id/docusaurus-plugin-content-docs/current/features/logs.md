@@ -25,13 +25,15 @@ Log RaidProtect sendiri (kanal “**Umum**”, “**Moderasi**”, dan “**Capt
 
 | Keluarga | Yang dicatat |
 | --- | --- |
-| **Teknis (server, kanal, dan peran)** | Perubahan server. Kategori, kanal, kanal suara, dan utas yang dibuat, diubah, dihapus, diikuti, ditinggalkan, atau yang anggotanya dikeluarkan, termasuk izin. Peran (dan urutan barunya) dan webhook. Bot yang ditambahkan atau dicabut beserta perannya, integrasi, aturan AutoMod Discord (dengan kata dan ekspresi yang ditambahkan atau dihapus), dan acara terjadwal. Anggota yang tertarik pada sebuah acara hanya tersedia untuk [Premium](/id/premium). |
+| **Teknis (server, kanal, dan peran)** | Perubahan server. Kategori, kanal, kanal suara, dan utas yang dibuat, diubah, dihapus, diikuti, ditinggalkan, atau yang anggotanya dikeluarkan, termasuk izin, serta urutan baru kanal (beserta kanal yang dipindahkan, paling banyak 15). Peran (dan urutan barunya) dan webhook. Bot yang ditambahkan atau dicabut beserta perannya, integrasi, aturan AutoMod Discord (dengan kata dan ekspresi yang ditambahkan atau dihapus), dan acara terjadwal. Anggota yang tertarik pada sebuah acara hanya tersedia untuk [Premium](/id/premium). |
 | **Anggota** | Kedatangan (dengan usia akun) dan kepergian (dengan tanggal bergabung dan peran), undangan yang dibuat atau dihapus, aturan yang disetujui, peran yang ditambahkan atau dicabut, nama panggilan, avatar, anggota tidak aktif yang dikeluarkan, dan boost. |
 | **Pesan** | Pesan yang dihapus, beserta siapa yang menghapusnya, pesan yang diedit, penghapusan massal, pesan yang disematkan atau dilepas sematannya. |
 | **Suara** <span className="badge-premium">Premium</span> | Kedatangan, kepergian dengan durasi sesi, perpindahan kanal, mikrofon, suara, kamera, dan berbagi layar. Tindakan staf (membisukan, menulikan, memindahkan, memutus) dicatat terpisah, lengkap dengan pelakunya. Stage yang dimulai, diubah, atau diakhiri, serta anggota yang mulai berbicara atau mengangkat tangan. |
 | **Emoji dan reaksi** | Emoji, stiker, dan suara soundboard yang dibuat, diubah, atau dihapus. Reaksi yang ditambahkan atau dicabut hanya tersedia untuk [Premium](/id/premium) dan tidak dicentang secara default. |
 
 Pesan yang diedit menampilkan kondisi sebelum dan sesudah. Untuk pesan yang panjang, hanya baris yang berubah yang ditampilkan.
+
+Anggota yang di-mention dalam log ditampilkan dengan namanya, bahkan jika mereka tidak bisa melihat kanal log atau baru saja keluar dari server. Mereka tidak pernah menerima notifikasi. Undangan ditampilkan sebagai kode, bukan tautan yang bisa diklik.
 
 Jika pelaku tindakan memberikan **alasan** (terlihat di log audit Discord), alasan itu muncul di log. Log yang berkaitan dengan peran memiliki tombol “**Peran**” yang membuka lembar [`/roleinfo`](./utilities.mdx#roleinfo)-nya, log yang berkaitan dengan kanal atau utas memiliki tombol “**Kanal**” menuju [`/channel info`](./utilities.mdx#channel-info), dan log yang berkaitan dengan emoji memiliki tombol “**Emoji**” menuju [`/emojis info`](./utilities.mdx#emojis-info).
 

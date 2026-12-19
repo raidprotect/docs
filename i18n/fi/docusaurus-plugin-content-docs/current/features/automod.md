@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtectin Automod säätää Discordin AutoModin suodattimet (mainintaspämmi, spämmi, liputetut sanat) ja poistaa automaattisesti huijauskuvat, kielletyn tiedostopäätteen tiedostot ja viittaukset muihin Discord-palvelimiin: kutsut, välitetyt viestit, kanava- tai tapahtumalinkit ja palvelimen tagit."
+description: "RaidProtectin Automod säätää Discordin AutoModin (mainintaspämmi, spämmi, liputetut sanat, omat sanasi, regex-lausekkeet ja valmiit säännöt) ja poistaa automaattisesti huijauskuvat, kielletyn tiedostopäätteen tiedostot ja viittaukset muihin Discord-palvelimiin: kutsut, välitetyt viestit, kanava- tai tapahtumalinkit ja palvelimen tagit."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtectin **Automod** kokoaa yhteen suodattimet, jotka poistavat ei-toivotun sisällön automaattisesti heti, kun se julkaistaan. Jokaisella suodattimella on oma rangaistuksensa viestin kirjoittajalle.
 
-Suodattimet näytetään järjestyksessä Tiedostot, Kuvat ja sitten Muut palvelimet.
+Suodattimet näytetään järjestyksessä Tiedostot, Kuvat, Muut palvelimet, Viestit ja sitten Discordin suodattimet.
 
 Avaa se näin:
 
@@ -61,6 +61,80 @@ Muutokset lähetetään Discordiin, kun tallennat.
 ### Discordissa jo luodut säännöt {#discord-existing}
 
 Discord sallii vain yhden kunkin tyypin suodattimen palvelinta kohti. Jos olet jo säätänyt sellaisen palvelimen asetuksissa, RaidProtect ottaa sen käyttöön asetuksineen ja nimineen: se muokkaa sitä eikä koskaan korvaa sitä.
+
+## ✉️ Viestit {#rules}
+
+**Viestit**-säännöt estävät viesteistä sanoja, regex-lausekkeita tai RaidProtectin [valmiita sääntöjä](#rules-catalog). Kuten [Discordin suodattimet](#discord), ne kulkevat Discordin AutoModin kautta: viesti estetään ennen kuin se lähtee.
+
+Discord sallii vain 6 sanasääntöä palvelinta kohti. RaidProtect sijoittaa niihin kaikki sääntösi, enintään **100 sääntöä**: ”**Tila Discordissa**” näyttää, kuinka moni kuudesta on käytössä, myös muiden ylläpitäjien tai muiden bottien säännöt.
+
+Avaa ne napsauttamalla Automodissa ”**Määritä**” kohdan ”**Viestit**” vieressä.
+
+### Säännön lisääminen {#rules-add}
+
+Valitse säännön tyyppi valikosta ”**Lisää sääntö…**”:
+
+| Tyyppi | Mitä sääntö estää |
+| --- | --- |
+| **Sanalista** | Viestit, joissa on jokin sanoista. Yksi sana tai ilmaus riviä kohti, kukin enintään 60 merkkiä, ja enintään 1000 sanaa. Discordin jokerimerkit hyväksytään: `sana*` estää sen, mikä alkaa ”sana”, ja `*sana*` kaiken, missä se esiintyy. |
+| **Regex** | Viestit, joista regex löytää osuman. Se kirjoitetaan Discordin murteella (Rust), enintään 260 merkkiä, ilman eteen- tai taaksepäin katsovia väitteitä ja ilman takaisinviittauksia. Regex, jonka Discord hylkäisi, ilmoitetaan ennen tallennusta ongelmakohdan kera. |
+| **Maininnat** | Viestiin kirjoitetut jäsenten ja roolien maininnat: kaikki paitsi valitut tai vain valitut (enintään 25 jäsentä ja 25 roolia). Vastauksen ping menee aina läpi, eivätkä `@everyone` ja `@here` kuulu tähän. |
+| **Valmis sääntö** | Katso [Valmiit säännöt](#rules-catalog). |
+
+Sana- tai regex-sääntö vaatii vähintään yhden **esimerkin** estettävästä viestistä: katso [Tarkistukset](#rules-checks).
+
+### Valmiit säännöt {#rules-catalog}
+
+RaidProtect kirjoittaa ja ylläpitää nämä säännöt puolestasi:
+
+| Sääntö | Mitä se estää |
+| --- | --- |
+| **Natiivit emojit** | Unicode-emojit (😀, 🎉…), liput mukaan lukien. Palvelinten mukautetut emojit menevät läpi. |
+| **Sallitut aakkoset** | Viestit, jotka on kirjoitettu muulla kuin valituilla aakkosilla (latinalainen, kyrillinen, kreikkalainen, heprealainen, arabialainen, korealainen, japanilainen, kiinalainen, thai, intialainen). Numerot, välimerkit ja emojit menevät aina läpi. |
+| **Zalgo** | Päällekkäisillä aksenteilla ylikuormitettu teksti, joka valuu viereisten viestien päälle. |
+| **Näkymättömät merkit** | Näkymättömät välilyönnit, joilla kierretään suodattimia tai lähetetään tyhjiä viestejä. |
+| **Linkit** | Viestit, joissa on linkki, myös piilotetut linkit. Valitsimen GIFit ja Discord-linkit kuuluvat näihin: lisää `*tenor.com*` tai `*discord.com/channels*` sallittuihin sanoihin, jotta ne menevät läpi. |
+| **Muotoilu** | Valittu muotoilu: isot otsikot, pieni teksti, lainaukset, listat, koodilohkot, spoilerit, piilotetut linkit. |
+
+Kun säännöstä on uusi versio, sen ”**Versio**”-rivi kertoo sen. Ilman Premiumia napsauta ”**Päivitä**”. [Premiumilla](/fi/premium) se siirtyy itse uusimpaan versioon.
+
+### Säännön asetukset {#rules-settings}
+
+Napsauta sääntöä kohdassa ”**Muokkaa sääntöä…**” säätääksesi:
+
+| Asetus | Vaikutus |
+| --- | --- |
+| ”**Sallitut sanat**” | Sanat, jotka eivät koskaan laukaise sääntöä, vaikka niissä olisi estetty sana. Enintään 100, kukin enintään 60 merkkiä, jokerimerkit `*` hyväksytään. |
+| ”**Poikkeukset**” | Roolit (enintään 20) sekä kanavat tai kategoriat (enintään 25), joiden viestit menevät läpi. Kategoria kattaa kaikki kanavansa. Discord ei osaa vapauttaa yksittäistä jäsentä: sääntöä, joka vapauttaa jäsenen, ei sovelleta. |
+| ”**Nimi, viesti ja syy**” | Säännön nimi, estetyn viestin kirjoittajalle Discordin viestin sijaan näytettävä viesti ja rangaistuksiin liitettävä syy. Säännön oma viesti vie siltä yhden Discordin kuudesta säännöstä, jonka se jakaa vain samaa viestiä käyttävien sääntöjen kanssa. |
+| ”**Rangaistus**” | RaidProtectin rangaistus, joka annetaan, kun sääntö estää viestin. Uusi sääntö alkaa 10 minuutin aikakatkaisulla. ”**Ei mitään, vain viesti estetään**” ei rankaise. |
+| ”**Esimerkit**” | Viestejä, jotka säännön pitää estää, ja muita, samankaltaisia, jotka sen pitää päästää läpi. Enintään 10 kummassakin listassa. |
+
+”**Suoritus**”-rivi kertoo, missä sääntö toimii: ”**Discord, sääntö ”Viestit”**” tai ”**Ei sovelleta**” syyn kera (Discordin 6 sääntöä ovat täynnä, liikaa poikkeuksia, vapautettu jäsen, kuvio, jota Discord ei osaa lukea).
+
+### Tarkistukset ennen tallennusta {#rules-checks}
+
+Ennen tallennusta RaidProtect testaa jokaisen säännön:
+
+- sen esimerkit ajetaan uudelleen jokaisen muutoksen jälkeen: sen pitää estää estettävät viestit ja päästää muut läpi;
+- sitä kokeillaan tavallisiin viesteihin ja nimimerkkeihin useilla kielillä. Jos se estäisi niistä huomattavan osan, RaidProtect varoittaa esimerkkien kera ja kieltäytyy tallentamasta sitä tietyn rajan yli;
+- sääntö, joka estäisi kaikki viestit tai joka on jo olemassa kahteen kertaan, hylätään.
+
+Korjattava sääntö estää tallennuksen: näkymä kertoo, mikä sääntö ja miksi.
+
+### Tallentaminen {#rules-save}
+
+Muutoksesi odottavat, kunnes napsautat ”**Tallenna**”: silloin ne lähtevät Discordiin kerralla. ”**Hylkää muutokset**” palaa viimeksi tallennettuun versioon. Automodin näkymä muistuttaa tallentamattomista muutoksista ja siitä, kuka ne teki.
+
+:::warning
+RaidProtect tarvitsee oikeuden **Hallinnoi palvelinta** luodakseen AutoMod-sääntönsä ja oikeuden **Aseta jäsenille aikakatkaisu** antaakseen aikakatkaisuja.
+:::
+
+### Muiden ylläpitäjien säännöt {#rules-adopt}
+
+RaidProtect ei muokkaa ylläpitäjän tai toisen botin luomia sanasääntöjä. Ne listataan kohdassa ”**Muiden ylläpitäjien säännöt**”.
+
+Valitse sellainen kohdasta ”**Ota sääntö omaksesi…**” hallitaksesi sitä RaidProtectista: sen sanat, regex-lausekkeet, poikkeukset ja viesti otetaan mukaan, ja alkuperäinen poistetaan, kun RaidProtectin säännöt on luotu. Lisää sille esimerkki estettävästä viestistä: sitä pyydetään heti, kun sen sanat tai regex muuttuvat.
 
 ## 🖼️ Huijauskuvat {#images}
 

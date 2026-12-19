@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup)で、サーバーのチャンネル、ロール、権限、設定、絵文字、ステッカー、サウンドを保存できます。",
         "Premium なしで 1 件、Premium で 5 件まで、削除するまで保管されます。",
         "[復元](/docs/features/backup#restore)は、プレビューのあと、足りないものを作り直すか、サーバーを置き換えます。",
-        "オーナーが[復元できる人](/docs/features/backup#access)を選べ、Authentication Manager による認証も追加できます。",
+        "オーナーが[復元できる人](/docs/features/backup#access)を選べます。オーナーだけか、管理者も含めるかです。",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "メッセージに独自の AutoMod ルール",
+      items: [
+        "[単語、正規表現、既成ルール](/docs/features/automod#rules)をブロック：文字体系、Zalgo、リンク、絵文字など。",
+        "最大 100 個のルールを Discord が送信前に適用し、ルールごとに例外、メッセージ、処罰を設定できます。",
+        "それぞれのルールは、例と普通のメッセージで[保存前にテスト](/docs/features/automod#rules-checks)されます。",
+        "チャンネルが並べ替えられたときの[ログ](/docs/features/logs#families)が加わり、ログでメンションされたメンバーは名前で表示されます。",
       ],
     },
   },

@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 จาก 1 การสำรองข้อมูล"
+  },
+  "mockup.v2.rules.name": {
+    "message": "ข้อความ"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "ไม่มีกฎที่เปิดอยู่"
+  },
+  "mockup.v2.rules.short": {
+    "message": "คำ regex และกฎสำเร็จรูป บังคับใช้โดย Discord"
+  },
+  "mockup.v2.automod.sections": {
+    "message": "รูปภาพ, เซิร์ฟเวอร์อื่น, นามสกุลไฟล์, ข้อความ, ตัวกรองของ Discord"
   }
 }

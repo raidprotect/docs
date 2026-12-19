@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新的详细列表。
 
+## 3.13.0 AutoMod 规则（2026/12/19） {#3-13-0}
+
+在降临节日历的第 19 天，您可以为消息编写自己的 AutoMod 规则，还有一个新日志会记录频道的顺序。
+
+- [消息](./features/automod.md#rules)：在 `/settings` > 防护 > Automod > 消息中，拦截词语、正则表达式或 RaidProtect 的现成规则（文字、zalgo、不可见字符、链接、表情符号、格式）。
+- 最多 100 条规则，由 Discord 的 AutoMod 在消息发送前执行。RaidProtect 会把它们放进 Discord 每个服务器接受的 6 条词语规则中。
+- 每条规则都有自己的允许词语、豁免的角色和频道、给发送者的消息以及处罚。
+- 已在 Discord 中创建的词语规则可以被[接管](./features/automod.md#rules-adopt)，并从 RaidProtect 管理。
+- 每条规则都会[在保存前检查](./features/automod.md#rules-checks)：RaidProtect 会用示例测试它，如果它会拦截普通消息就会提醒您。
+- [现成规则](./features/automod.md#rules-catalog)在 Premium 服务器上自动更新，在其他服务器上只需点击一个按钮。
+- [日志](./features/logs.md#families)：有人重新排列频道时的新日志，附被移动的频道（最多 15 个），属于技术类别。
+- 日志中提及的成员会显示其名称，即使他们看不到日志频道或刚刚离开服务器。他们永远不会收到通知。邀请会以代码形式显示。
+- [备份](./features/backup.md#modes)：新增“重新创建并还原”模式，在不删除任何内容的情况下还原名称、权限和顺序。恢复的摘要会发送到 RaidProtect 日志。
+- 一些修复，让速度更快并避免错误。
+
 ## 3.12.0 备份（2026/12/18） {#3-12-0}
 
 在降临节日历的第 18 天，RaidProtect 会备份您服务器的结构，并只需几次点击即可恢复。
 
-- [备份](./features/backup.md)：`/backup` 会保存分类、频道、角色、频道权限、服务器设置、表情符号、贴纸和音效。也可从 `/settings` > 防护 > 备份中打开。
+- [备份](./features/backup.md)：`/backup` 会保存分类、频道、角色、频道权限、服务器设置、表情符号、贴纸和音效。也可从 `/settings` > 实用工具 > 备份中打开。
 - 没有 Premium 时 1 个备份，使用 Premium 时 5 个，会一直保留到您删除为止。每个备份都可以重命名、删除，并显示此后服务器发生了哪些变化。
 - [恢复](./features/backup.md#restore)必须先预览，有两种模式：重新创建缺少的内容，或替换服务器（需重新输入服务器名称）。“项目”菜单只会恢复所选的角色、频道和分类。
 - RaidProtect 中指向被重新创建的频道或角色的设置会随之更新（监禁角色、日志频道、验证码等）。
-- [谁可以恢复](./features/backup.md#access)：默认只有所有者。所有者可以向管理员开放，可选择是否需要验证身份；在使用 Authentication Manager 的服务器上会要求验证身份。
+- [谁可以恢复](./features/backup.md#access)：默认只有所有者。所有者可以向管理员开放。
 - 最近 10 次恢复的[历史记录](./features/backup.md#history)，以及备份的创建、删除和恢复日志。
 - 一些修复，让速度更快并避免错误。
 

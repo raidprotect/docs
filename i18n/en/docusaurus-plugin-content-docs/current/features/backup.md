@@ -12,7 +12,7 @@ A **backup** saves the structure of your server at a given moment: categories, c
 
 The menu lists the server's backups, each with its name, date, number of channels and roles, its ID (like `b_4J3`) and the person who created it. An icon follows a backup's name when the server has changed since. The menu also shows [who can restore](#access) and the [restore history](#history).
 
-Creating, renaming and deleting a backup requires the "**Administrator**" permission.
+Creating and renaming a backup requires the "**Administrator**" permission. Deleting it is reserved for those who can [restore](#access) it.
 
 ## 💾 Create a backup {#create}
 
@@ -40,22 +40,25 @@ The "**Since this backup**" part counts what has changed on the server since: ch
 
 Three buttons:
 
-- "**Restore**" opens the [restore preview](#restore).
+- "**Restore**" opens the [restore preview](#restore), in "**Recreate and restore**" mode. A member who can't restore sees why above the backup, and the button is grayed out.
 - "**Rename**" changes its name.
-- "**Delete**" removes it, after confirmation. A deleted backup cannot be recovered.
+- "**Delete**" removes it, after confirmation. A deleted backup cannot be recovered. Only those who can restore have this button.
 
 ## ♻️ Restore a backup {#restore}
 
 A restore always starts with a **preview**: RaidProtect compares the server to the backup and lists what it will do, without changing anything.
 
-### Two modes {#modes}
+### Three modes {#modes}
+
+Choose the mode in the "**Mode**" menu of the preview:
 
 | Mode | What RaidProtect does |
 | --- | --- |
 | **Recreate what is missing** | Recreates the deleted categories, channels, roles, emojis, stickers and sounds. Nothing is deleted or renamed: what was created since the backup is kept. |
+| **Recreate and restore** | Recreates what is missing and puts what exists back as in the backup: names, permissions, order of channels and roles, server settings. Nothing is deleted. |
 | **Replace the server** | Aligns the server with the backup: recreates what is missing, puts back what was modified, deletes what was created since and restores the order of channels and roles. The server icon, banner and images come back too. |
 
-To replace the server, type its name to confirm.
+To replace the server, type its name, then click "**Confirm**", or "**Keep the server as it is**" to give up.
 
 :::danger
 A replacement cannot be undone. A deleted channel loses its messages, and a deleted role is removed from its members.
@@ -91,7 +94,7 @@ If the captcha channel was gone, the captcha was turned off: turn it back on in 
 
 ### During the restore {#progress}
 
-RaidProtect makes about one change per second, step by step: roles, categories and channels, channel permissions, order, server settings, then emojis, stickers and sounds. The restore continues if you close the message. The summary arrives in the message (14 minutes at most) and in the [server logs](./logs.md).
+RaidProtect makes about one change per second, step by step: roles, categories and channels, channel permissions, order, server settings, then emojis, stickers and sounds. The restore continues if you close the message. The summary arrives in the message (14 minutes at most) and in the [RaidProtect logs](./moderation.mdx#logs) channel, with the details of what was done: roles and channels recreated, put back as before or deleted, order restored…
 
 - "**Cancel the restore**" stops it. What is already done stays.
 - Only one restore at a time per server.
@@ -109,14 +112,13 @@ The owner can open it to administrators from "**Who can restore**", in `/backup`
 | Choice | Who restores |
 | --- | --- |
 | **The owner only** | No one but the owner. This is the default setting. |
-| **Administrators, after authentication** | The owner and administrators, who authenticate before each restore. Recommended to open up restores. |
-| **Administrators** | The owner and administrators, without extra authentication. |
+| **Administrators** | The owner and all the server's administrators. |
 
-:::tip
-A hacked administrator account could replace the server with a backup. Authenticating before restoring prevents it.
+:::warning
+A hacked administrator account could replace the server with a backup. Only open restores to administrators you trust.
 :::
 
-On a server that uses the [Authentication Manager](./authentication-manager.mdx) (at least one protected role active), restoring requires authenticating with your profile: PIN, OTP or passkey. Create your profile or add a method to it with [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Those who can restore a backup are also the only ones who can delete it.
 
 ## 📜 Restore history {#history}
 
@@ -124,4 +126,4 @@ The "**History**" button of `/backup` shows the server's last 10 restores, from 
 
 Each restore has an ID (like `r_8KQ2ZD`), included in the reason of the changes in Discord's audit log.
 
-The [server logs](./logs.md) record each backup created, deleted or restored.
+The [server logs](./logs.md) record each backup created or deleted. Restores go to the [RaidProtect logs](./moderation.mdx#logs) channel.

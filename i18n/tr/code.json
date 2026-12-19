@@ -8779,5 +8779,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "1 yedekten 0"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Mesajlar"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Etkin kural yok"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Kelimeler, regex'ler ve hazır kurallar, Discord tarafından uygulanır."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Görseller, Diğer sunucular, Dosya uzantıları, Mesajlar, Discord filtreleri"
   }
 }
