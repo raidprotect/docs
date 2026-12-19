@@ -276,6 +276,13 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
           t("servers.hint", "Supprime les invitations et messages transférés d'autres serveurs, met en quarantaine leurs tags.")
         ),
         setting(
+          "iconCustomize",
+          t("rules.name", "Messages"),
+          t("rules.noneActive", "Aucune règle active"),
+          configure(),
+          t("rules.short", "Mots, regex et règles toutes prêtes, appliqués par Discord.")
+        ),
+        setting(
           "iconAMManager",
           t("native.name", "Filtres de Discord"),
           nativeActive(),

@@ -25,13 +25,15 @@ Les logs de RaidProtect lui-même (salons “**Général**”, “**Moderation**
 
 | Famille | Ce qui est enregistré |
 | --- | --- |
-| **Technique (serveur, salons et rôles)** | Modifications du serveur. Catégories, salons, salons vocaux et fils créés, modifiés, supprimés, rejoints, quittés ou dont un membre est retiré, permissions comprises. Rôles (et leur nouvel ordre) et webhooks. Bots ajoutés ou retirés avec leur rôle, intégrations, règles AutoMod de Discord (avec les mots et expressions ajoutés ou retirés) et événements programmés. Les membres intéressés par un événement sont réservés au [Premium](/premium). |
+| **Technique (serveur, salons et rôles)** | Modifications du serveur. Catégories, salons, salons vocaux et fils créés, modifiés, supprimés, rejoints, quittés ou dont un membre est retiré, permissions comprises, et nouvel ordre des salons (avec les salons déplacés, 15 au plus). Rôles (et leur nouvel ordre) et webhooks. Bots ajoutés ou retirés avec leur rôle, intégrations, règles AutoMod de Discord (avec les mots et expressions ajoutés ou retirés) et événements programmés. Les membres intéressés par un événement sont réservés au [Premium](/premium). |
 | **Membres** | Arrivées (avec l'âge du compte) et départs (avec la date d'arrivée et les rôles), invitations créées ou supprimées, règlement accepté, rôles ajoutés ou retirés, pseudos, avatars, membres inactifs retirés et boosts. |
 | **Messages** | Messages supprimés, avec qui les a supprimés, messages modifiés, suppressions en masse, messages épinglés ou désépinglés. |
 | **Vocal** <span className="badge-premium">Premium</span> | Arrivées, départs avec la durée de la session, changements de salon, micro, son, caméra et partage d'écran. Les actions du staff (rendre muet, mettre en sourdine, déplacer, déconnecter) sont à part, avec leur auteur. Conférences lancées, modifiées ou terminées, et membres qui prennent la parole ou lèvent la main. |
 | **Emojis et réactions** | Emojis, stickers et sons du soundboard créés, modifiés ou supprimés. Les réactions ajoutées ou retirées sont réservées au [Premium](/premium) et décochées par défaut. |
 
 Un message modifié montre l'avant et l'après. Pour un long message, seules les lignes changées sont affichées.
+
+Les membres mentionnés dans un log s'affichent avec leur nom, même s'ils ne voient pas le salon des logs ou viennent de quitter le serveur. Ils ne sont jamais notifiés. Les invitations s'affichent en code, pas en lien cliquable.
 
 Quand l'auteur d'une action a donné une **raison** (visible dans le journal d'audit de Discord), elle apparaît dans le log. Les logs liées à un rôle ont un bouton “**Rôle**” qui ouvre sa fiche [`/roleinfo`](./utilities.mdx#roleinfo), celles liées à un salon ou à un fil un bouton “**Salon**” vers [`/channel info`](./utilities.mdx#channel-info), et celles liées à un emoji un bouton “**Emoji**” vers [`/emojis info`](./utilities.mdx#emojis-info).
 

@@ -2433,5 +2433,17 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 sauvegarde sur 1"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Messages"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Aucune règle active"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Mots, regex et règles toutes prêtes, appliqués par Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Images, Autres serveurs, Extensions de fichiers, Messages, Filtres de Discord"
   }
 }

@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "L'Automod de RaidProtect règle les filtres de l'AutoMod de Discord (spam de mentions, spam, mots signalés) et retire automatiquement les images d'arnaque, les fichiers d'extensions refusées et les références à d'autres serveurs Discord : invitations, messages transférés, liens de salon ou d'événement et tags de serveur."
+description: "L'Automod de RaidProtect règle l'AutoMod de Discord (spam de mentions, spam, mots signalés, vos propres mots, regex et règles toutes prêtes) et retire automatiquement les images d'arnaque, les fichiers d'extensions refusées et les références à d'autres serveurs Discord : invitations, messages transférés, liens de salon ou d'événement et tags de serveur."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 L'**Automod** de RaidProtect regroupe les filtres qui retirent automatiquement un contenu indésirable dès qu'il est posté. Chaque filtre a sa propre sanction pour l'auteur du message.
 
-Les filtres s'affichent dans l'ordre Fichiers, Images, puis Autres serveurs.
+Les filtres s'affichent dans l'ordre Fichiers, Images, Autres serveurs, Messages, puis Filtres de Discord.
 
 Pour l'ouvrir :
 
@@ -61,6 +61,80 @@ Les changements partent vers Discord quand vous enregistrez.
 ### Règles déjà créées dans Discord {#discord-existing}
 
 Discord n'accepte qu'un filtre de chaque type par serveur. Si vous en avez déjà réglé un dans les paramètres du serveur, RaidProtect le reprend avec ses réglages et son nom : il le modifie, il ne le remplace jamais.
+
+## ✉️ Messages {#rules}
+
+Les règles **Messages** bloquent des mots, des regex ou les [règles toutes prêtes](#rules-catalog) de RaidProtect dans les messages. Comme les [Filtres de Discord](#discord), elles passent par l'AutoMod de Discord : le message est bloqué avant d'être envoyé.
+
+Discord n'accepte que 6 règles de mots par serveur. RaidProtect y range toutes vos règles, jusqu'à **100 règles** : “**Place chez Discord**” montre combien des 6 sont utilisées, y compris celles d'autres administrateurs ou d'autres bots.
+
+Pour les ouvrir, cliquez sur “**Configurer**” à côté de “**Messages**” dans l'Automod.
+
+### Ajouter une règle {#rules-add}
+
+Choisissez le type de règle dans le menu “**Ajouter une règle…**” :
+
+| Type | Ce que la règle bloque |
+| --- | --- |
+| **Liste de mots** | Les messages qui contiennent l'un des mots. Un mot ou une expression par ligne, 60 caractères au plus chacun et 1 000 mots au plus. Les jokers de Discord sont acceptés : `mot*` bloque ce qui commence par « mot », `*mot*` tout ce qui le contient. |
+| **Regex** | Les messages dans lesquels la regex trouve un passage. Elle s'écrit dans le dialecte de Discord (Rust), 260 caractères au plus, sans assertions avant ou arrière ni références arrière. Une regex que Discord refuserait est signalée avant l'enregistrement, avec le passage en cause. |
+| **Mentions** | Les mentions de membres et de rôles écrites dans un message : toutes sauf celles choisies, ou seulement celles choisies (25 membres et 25 rôles au plus). Le ping d'une réponse passe toujours, et `@everyone` et `@here` ne sont pas concernés. |
+| **Règle toute prête** | Voir [Règles toutes prêtes](#rules-catalog). |
+
+Une règle de mots ou de regex demande au moins un **exemple** de message à bloquer : voir [Vérifications](#rules-checks).
+
+### Règles toutes prêtes {#rules-catalog}
+
+RaidProtect écrit et entretient ces règles pour vous :
+
+| Règle | Ce qu'elle bloque |
+| --- | --- |
+| **Emojis natifs** | Les emojis Unicode (😀, 🎉…), drapeaux compris. Les emojis personnalisés des serveurs passent. |
+| **Alphabets autorisés** | Les messages écrits dans un autre alphabet que ceux choisis (latin, cyrillique, grec, hébreu, arabe, coréen, japonais, chinois, thaï, indien). Chiffres, ponctuation et emojis passent toujours. |
+| **Zalgo** | Le texte surchargé d'accents empilés, qui déborde sur les messages voisins. |
+| **Caractères invisibles** | Les espaces invisibles qui servent à contourner les filtres ou à envoyer des messages vides. |
+| **Liens** | Les messages qui contiennent un lien, y compris les liens masqués. Les GIF du sélecteur et les liens Discord en sont : ajoutez `*tenor.com*` ou `*discord.com/channels*` aux mots autorisés pour les laisser passer. |
+| **Mise en forme** | La mise en forme choisie : gros titres, petit texte, citations, listes, blocs de code, spoilers, liens masqués. |
+
+Quand une règle a une nouvelle version, sa ligne “**Version**” le dit. Sans Premium, cliquez sur “**Mettre à jour**”. Avec le [Premium](/premium), elle passe seule à la dernière version.
+
+### Réglages d'une règle {#rules-settings}
+
+Cliquez sur une règle dans “**Modifier une règle…**” pour régler :
+
+| Réglage | Effet |
+| --- | --- |
+| “**Mots autorisés**” | Des mots qui ne déclenchent jamais la règle, même s'ils contiennent un mot bloqué. 100 au plus, 60 caractères au plus chacun, jokers `*` acceptés. |
+| “**Exceptions**” | Les rôles (20 au plus) et les salons ou catégories (25 au plus) dont les messages passent. Une catégorie couvre tous ses salons. Discord ne sait pas exempter un membre seul : une règle qui exempte un membre n'est pas appliquée. |
+| “**Nom, message et raison**” | Le nom de la règle, le message affiché à l'auteur du message bloqué à la place de celui de Discord, et la raison jointe aux sanctions. Un message propre à la règle lui coûte une des 6 règles de Discord, partagée seulement avec les règles qui ont le même message. |
+| “**Sanction**” | La sanction RaidProtect posée quand la règle bloque un message. Une nouvelle règle commence par une exclusion temporaire de 10 minutes. “**Aucune, message bloqué seulement**” ne sanctionne pas. |
+| “**Exemples**” | Des messages que la règle doit bloquer, et d'autres, proches, qu'elle doit laisser passer. 10 au plus dans chaque liste. |
+
+La ligne “**Exécution**” dit où tourne la règle : “**Discord, règle « Messages »**”, ou “**Non appliquée**” avec la raison (les 6 règles de Discord sont pleines, trop d'exceptions, un membre exempté, un motif que Discord ne sait pas lire).
+
+### Vérifications avant l'enregistrement {#rules-checks}
+
+Avant d'enregistrer, RaidProtect teste chaque règle :
+
+- ses exemples sont rejoués à chaque modification : elle doit bloquer les messages à bloquer et laisser passer les autres ;
+- elle est essayée sur des messages et des pseudos ordinaires, dans plusieurs langues. Si elle en bloquerait une part notable, RaidProtect vous prévient avec des exemples, et refuse de l'enregistrer au-delà d'une limite ;
+- une règle qui bloquerait tous les messages, ou qui existe déjà en double, est refusée.
+
+Une règle à corriger empêche l'enregistrement : l'écran dit laquelle et pourquoi.
+
+### Enregistrer {#rules-save}
+
+Vos changements restent en attente jusqu'à ce que vous cliquiez sur “**Enregistrer**” : ils partent alors vers Discord en une fois. “**Abandonner les modifications**” revient à la dernière version enregistrée. L'écran de l'Automod rappelle les modifications non enregistrées, avec qui les a faites.
+
+:::warning
+RaidProtect a besoin de la permission **Gérer le serveur** pour créer ses règles AutoMod, et de **Exclure temporairement des membres** pour poser les exclusions.
+:::
+
+### Règles d'autres administrateurs {#rules-adopt}
+
+RaidProtect ne modifie pas les règles de mots créées par un administrateur ou un autre bot. Elles sont listées dans “**Règles d'autres administrateurs**”.
+
+Choisissez-en une dans “**Adopter une règle…**” pour la gérer depuis RaidProtect : ses mots, regex, exceptions et message sont repris, et l'originale est supprimée une fois les règles de RaidProtect créées. Ajoutez-lui un exemple de message à bloquer : il sera demandé dès que ses mots ou sa regex changeront.
 
 ## 🖼️ Images d'arnaque {#images}
 

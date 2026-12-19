@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Découvrez la liste détaillée des modifications qui ont été apportées à RaidProtect.
 
+## 3.13.0 Règles de l'AutoMod (19/12/2026) {#3-13-0}
+
+Au jour 19 du calendrier de l'Avent, vous écrivez vos propres règles AutoMod sur les messages, et un nouveau log suit l'ordre des salons.
+
+- [Messages](./features/automod.md#rules) : bloquez des mots, des regex ou les règles toutes prêtes de RaidProtect (alphabets, zalgo, caractères invisibles, liens, emojis, mise en forme), dans `/settings` > Protection > Automod > Messages.
+- Jusqu'à 100 règles, appliquées par l'AutoMod de Discord avant l'envoi du message. RaidProtect les range dans les 6 règles de mots que Discord accepte par serveur.
+- Chaque règle a ses mots autorisés, ses rôles et salons exemptés, son message à l'auteur et sa sanction.
+- Les règles de mots déjà créées dans Discord peuvent être [adoptées](./features/automod.md#rules-adopt) et gérées depuis RaidProtect.
+- Chaque règle est [vérifiée avant l'enregistrement](./features/automod.md#rules-checks) : RaidProtect la teste sur des exemples et prévient si elle bloquerait des messages ordinaires.
+- Les [règles toutes prêtes](./features/automod.md#rules-catalog) se mettent à jour seules sur les serveurs Premium, et avec un bouton sur les autres.
+- [Logs](./features/logs.md#families) : nouveau log quand quelqu'un réordonne les salons, avec les salons déplacés (15 au plus), dans la famille Technique.
+- Les membres mentionnés dans un log s'affichent avec leur nom, même s'ils ne voient pas le salon des logs ou viennent de quitter le serveur. Ils ne sont jamais notifiés. Les invitations s'affichent en code.
+- [Sauvegardes](./features/backup.md#modes) : nouveau mode “Recréer et rétablir”, qui remet noms, permissions et ordre sans rien supprimer. Le résumé d'une restauration va dans les logs de RaidProtect.
+- Corrections pour gagner en rapidité et éviter des erreurs.
+
 ## 3.12.0 Sauvegardes (18/12/2026) {#3-12-0}
 
 Au jour 18 du calendrier de l'Avent, RaidProtect sauvegarde la structure de votre serveur et la restaure en quelques clics.
 
-- [Sauvegardes](./features/backup.md) : `/backup` fige les catégories, salons, rôles, permissions des salons, réglages du serveur, emojis, stickers et sons. Il s'ouvre aussi depuis `/settings` > Protection > Sauvegardes.
+- [Sauvegardes](./features/backup.md) : `/backup` fige les catégories, salons, rôles, permissions des salons, réglages du serveur, emojis, stickers et sons. Il s'ouvre aussi depuis `/settings` > Utilitaires > Sauvegardes.
 - 1 sauvegarde sans Premium, 5 avec le Premium, gardées jusqu'à leur suppression. Chacune se renomme, se supprime et montre ce qui a changé sur le serveur depuis.
 - [Restauration](./features/backup.md#restore) avec un aperçu obligatoire, en deux modes : recréer ce qui manque, ou remplacer le serveur (nom du serveur à recopier). Le menu “Éléments” ne restaure que les rôles, salons et catégories choisis.
 - Les réglages de RaidProtect qui visaient un salon ou un rôle recréé le suivent (rôle de jail, salons des logs, captcha…).
-- [Qui peut restaurer](./features/backup.md#access) : le propriétaire seul par défaut. Il peut l'ouvrir aux administrateurs, avec ou sans authentification, et l'Authentication Manager est demandé sur les serveurs qui l'utilisent.
+- [Qui peut restaurer](./features/backup.md#access) : le propriétaire seul par défaut. Il peut l'ouvrir aux administrateurs.
 - [Historique](./features/backup.md#history) des 10 dernières restaurations, et logs des sauvegardes créées, supprimées et restaurées.
 - Corrections pour gagner en rapidité et éviter des erreurs.
 

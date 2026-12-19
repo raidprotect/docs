@@ -41,7 +41,7 @@ function tabRows(tab: Tab, { s, flip }: Ctx): Component[] {
       return [
         line("iconDISCON", "DISCON", t("discon.value", "Niveau de danger du serveur, piloté par votre équipe."), configure("discon")),
         line("iconAntispam", "Anti-spam", s.antispam ? enabled : disabled, configure("antispam")),
-        line("iconFilter", "Automod", t("automod.value", "Images"), configure("automod"), t("automod.hint", "Filtre les contenus reconnus comme des arnaques")),
+        line("iconFilter", "Automod", t("automod.sections", "Images, Autres serveurs, Extensions de fichiers, Messages, Filtres de Discord"), configure("automod"), t("automod.hint", "Filtre les contenus reconnus comme des arnaques")),
         line("iconHoneypot", "HoneyPot", s.honeypot ? CH("ne-pas-ecrire") : disabled, configure("honeypot")),
         line("iconSlowmode", t("slowmode.name", "Slowmode préventif"), disabled, configure("slowmode", "iconPremium")),
         line("iconAuthManager", "Authentification Manager", t("auth.value", "Rôles temporaires à validation, sessions et journal des accès."), configure("auth")),
