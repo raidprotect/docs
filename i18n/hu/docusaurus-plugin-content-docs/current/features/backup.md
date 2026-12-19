@@ -7,10 +7,10 @@ A **mentés** egy adott pillanatban rögzíti a szervered szerkezetét: kategór
 
 ## ⚙️ A mentések megnyitása {#open}
 
-1. Add ki a `/backup` parancsot, vagy a [`/settings` parancsot](../setup.md#settings), majd nyisd meg a „**Védelem**” lapot.
+1. Add ki a `/backup` parancsot, vagy a [`/settings` parancsot](../setup.md#settings), majd nyisd meg az „**Eszközök**” lapot.
 2. A `/settings` parancsban kattints a „**Beállítás**” gombra a „**Mentések**” mellett.
 
-A menü felsorolja a szerver mentéseit, mindegyiknél a nevével, a dátumával, a csatornák és szerepkörök számával, az azonosítójával (például `b_4J3`) és a létrehozójával. Azt is megmutatja, [ki állíthat vissza](#access), és a [visszaállítások előzményeit](#history).
+A menü felsorolja a szerver mentéseit, mindegyiknél a nevével, a dátumával, a csatornák és szerepkörök számával, az azonosítójával (például `b_4J3`) és a létrehozójával. Egy ikon követi a mentés nevét, ha a szerver azóta megváltozott. A menü azt is megmutatja, [ki állíthat vissza](#access), és a [visszaállítások előzményeit](#history).
 
 Mentés létrehozásához, átnevezéséhez és törléséhez az „**Adminisztrátor**” jogosultság kell.
 
@@ -36,7 +36,7 @@ A RaidProtect nem másolja le a képeket: egy emoji, egy matrica, egy hang vagy 
 
 Kattints a „**Megnyitás**” gombra egy mentés mellett, hogy lásd a dátumát, a létrehozóját és a tartalmát (kategóriák, csatornák, szerepkörök).
 
-Az „**Ebből a mentésből**” rész összeszámolja, mi változott azóta a szerveren: létrehozott, törölt vagy módosított csatornák és szerepkörök, módosított szerverbeállítások, megváltozott csatorna- vagy szerepkör-sorrend.
+Az „**Ebből a mentésből**” rész összeszámolja, mi változott azóta a szerveren: létrehozott, törölt vagy módosított csatornák és szerepkörök, módosított szerverbeállítások, megváltozott csatorna- vagy szerepkör-sorrend, módosított emojik, matricák és hangok.
 
 Három gomb van:
 
@@ -72,9 +72,14 @@ Az emojik, matricák, hangok és a szerver képei csak teljes visszaállítássa
 Mielőtt bármit elindítanál, az előnézet megmondja, mit nem lehet megtenni:
 
 - a RaidProtect szerepköre fölött lévő szerepkört nem lehet sem újra létrehozni, sem módosítani, sem törölni. Told följebb a RaidProtect szerepkörét, majd kattints a „**Frissítés**” gombra;
+- a legmagasabb szerepköröd fölött lévő szerepkört te nem tudod sem újra létrehozni, sem módosítani, sem törölni. A szerver tulajdonosa vagy egy feljebb álló tag megteheti;
+- a RaidProtect szerepkörei megtartják a jelenlegi jogosultságaikat, és soha nem törlődnek;
 - egy bot, egy integráció vagy a boostok szerepköre nem hozható létre újra: azt csak a Discord hozza létre;
 - egy közösségi szerver mindig megtartja a szabályok és a frissítések csatornáját;
-- a RaidProtect nem ad olyan jogosultságot, amellyel ő maga nem rendelkezik, és nem vesz el olyat, amellyel nem rendelkezik.
+- a RaidProtect nem ad olyan jogosultságot, amellyel ő maga nem rendelkezik, és nem vesz el olyat, amellyel nem rendelkezik;
+- ha egyes csatornák az overrides-aikban az „**Engedélyek kezelése**” jogosultságot állítják, a RaidProtectnek „**Adminisztrátor**” jogosultság kell: ezt a Discord csak adminisztrátornak engedi. Add meg a RaidProtect szerepkörének a Szerverbeállítások > Szerepkörök részen, majd indítsd újra az előnézetet.
+
+Az előnézet azt is jelzi, ha egy újra létrehozott vagy módosított szerepkör veszélyes jogosultságokat kap, és főleg akkor, ha **a szerver összes tagja** (@everyone) kapja meg őket. Csak akkor folytasd, ha tudod, honnan származnak ezek a jogosultságok.
 
 Azt is jelzi, ha egy újra létrehozott csatorna üres lesz, és hogy a RaidProtect mely beállításai követik az újra létrehozottakat.
 

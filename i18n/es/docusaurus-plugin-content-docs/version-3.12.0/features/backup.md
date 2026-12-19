@@ -7,10 +7,10 @@ Una **copia de seguridad** guarda la estructura de tu servidor en un momento dad
 
 ## ⚙️ Abrir las copias de seguridad {#open}
 
-1. Ejecuta el comando `/backup`, o el [comando `/settings`](../setup.md#settings) y luego la pestaña “**Protección**”.
+1. Ejecuta el comando `/backup`, o el [comando `/settings`](../setup.md#settings) y luego la pestaña “**Utilidades**”.
 2. En `/settings`, haz clic en “**Configurar**” junto a “**Copias de seguridad**”.
 
-El menú lista las copias de seguridad del servidor, con el nombre de cada una, su fecha, su número de canales y de roles, su identificador (como `b_4J3`) y la persona que la creó. También indica [quién puede restaurar](#access) y el [historial de restauraciones](#history).
+El menú lista las copias de seguridad del servidor, con el nombre de cada una, su fecha, su número de canales y de roles, su identificador (como `b_4J3`) y la persona que la creó. Un icono sigue al nombre de una copia cuando el servidor ha cambiado desde entonces. El menú también indica [quién puede restaurar](#access) y el [historial de restauraciones](#history).
 
 Crear, renombrar y eliminar una copia de seguridad requiere el permiso “**Administrador**”.
 
@@ -36,7 +36,7 @@ RaidProtect no copia las imágenes: un emoji, un sticker, un sonido o el icono d
 
 Haz clic en “**Abrir**” junto a una copia para ver su fecha, la persona que la creó y su contenido (categorías, canales, roles).
 
-La parte “**Desde esta copia**” cuenta lo que ha cambiado en el servidor desde entonces: canales y roles creados, eliminados o modificados, ajustes del servidor modificados, orden de los canales o de los roles cambiado.
+La parte “**Desde esta copia**” cuenta lo que ha cambiado en el servidor desde entonces: canales y roles creados, eliminados o modificados, ajustes del servidor modificados, orden de los canales o de los roles cambiado, emojis, stickers y sonidos modificados.
 
 Tres botones:
 
@@ -72,9 +72,14 @@ Los emojis, stickers, sonidos e imágenes del servidor solo vuelven con una rest
 Antes de lanzar nada, la vista previa indica lo que no podrá hacerse:
 
 - un rol situado por encima del rol de RaidProtect no se puede recrear, modificar ni eliminar. Sube el rol de RaidProtect y luego haz clic en “**Actualizar**”;
+- un rol situado por encima de tu rol más alto no puede ser recreado, modificado ni eliminado por ti. El propietario del servidor, o un miembro situado más arriba, puede hacerlo;
+- los roles de RaidProtect conservan sus permisos actuales y nunca se eliminan;
 - el rol de un bot, de una integración o de los boosts no se recrea: solo lo crea Discord;
 - un servidor de comunidad conserva siempre su canal de reglas y el de actualizaciones;
-- RaidProtect no da un permiso que él mismo no tiene, ni retira un permiso que no tiene.
+- RaidProtect no da un permiso que él mismo no tiene, ni retira un permiso que no tiene;
+- si algunos canales ajustan “**Gestionar permisos**” en sus overrides, RaidProtect necesita el permiso “**Administrador**”: Discord solo permite hacerlo a un administrador. Dáselo al rol de RaidProtect en Ajustes del servidor > Roles y vuelve a lanzar la vista previa.
+
+La vista previa también avisa cuando un rol recreado o modificado va a recibir permisos peligrosos, y sobre todo cuando son **todos los miembros del servidor** (@everyone) quienes los reciben. Continúa solo si sabes de dónde vienen esos permisos.
 
 También indica cuándo un canal recreado estará vacío y qué ajustes de RaidProtect seguirán a lo recreado.
 

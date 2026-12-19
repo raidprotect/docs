@@ -7,10 +7,10 @@ description: "Zálohy RaidProtectu uloží strukturu vašeho serveru Discord (ka
 
 ## ⚙️ Otevření záloh {#open}
 
-1. Použijte příkaz `/backup`, nebo [příkaz `/settings`](../setup.md#settings) a poté záložku „**Ochrana**“.
+1. Použijte příkaz `/backup`, nebo [příkaz `/settings`](../setup.md#settings) a poté záložku „**Nástroje**“.
 2. V `/settings` klikněte na „**Nastavit**“ vedle položky „**Zálohy**“.
 
-Nabídka vypíše zálohy serveru a u každé její název, datum, počet kanálů a rolí, identifikátor (například `b_4J3`) a autora. Ukazuje také, [kdo může obnovovat](#access), a [historii obnov](#history).
+Nabídka vypíše zálohy serveru a u každé její název, datum, počet kanálů a rolí, identifikátor (například `b_4J3`) a autora. Za názvem zálohy se zobrazí ikona, pokud se server od té doby změnil. Nabídka také ukazuje, [kdo může obnovovat](#access), a [historii obnov](#history).
 
 Vytvoření, přejmenování a smazání zálohy vyžaduje oprávnění „**Administrátor**“.
 
@@ -36,7 +36,7 @@ RaidProtect obrázky nekopíruje: emoji, nálepka, zvuk nebo ikona serveru se vr
 
 Kliknutím na „**Otevřít**“ vedle zálohy zobrazíte její datum, autora a obsah (kategorie, kanály, role).
 
-Část „**Od této zálohy**“ spočítá, co se na serveru od té doby změnilo: vytvořené, smazané nebo upravené kanály a role, upravená nastavení serveru, změněné pořadí kanálů nebo rolí.
+Část „**Od této zálohy**“ spočítá, co se na serveru od té doby změnilo: vytvořené, smazané nebo upravené kanály a role, upravená nastavení serveru, změněné pořadí kanálů nebo rolí, upravené emoji, nálepky a zvuky.
 
 Tři tlačítka:
 
@@ -72,9 +72,14 @@ Emoji, nálepky, zvuky a obrázky serveru se vrátí jen při úplné obnově.
 Než cokoli spustíte, náhled uvede, co nepůjde udělat:
 
 - roli umístěnou nad rolí RaidProtectu nelze znovu vytvořit, upravit ani smazat. Posuňte roli RaidProtectu výš a klikněte na „**Aktualizovat**“;
+- roli umístěnou nad vaší nejvyšší rolí nemůžete znovu vytvořit, upravit ani smazat. Může to udělat vlastník serveru nebo člen umístěný výš;
+- role RaidProtectu si ponechají svá současná oprávnění a nikdy se nesmažou;
 - role bota, integrace nebo boostů se znovu nevytvoří: vytváří ji jen Discord;
 - komunitní server si vždy ponechá kanál s pravidly a kanál s aktualizacemi;
-- RaidProtect nedá oprávnění, které sám nemá, a neodebere oprávnění, které nemá.
+- RaidProtect nedá oprávnění, které sám nemá, a neodebere oprávnění, které nemá;
+- pokud kanály v overrides nastavují oprávnění „**Spravovat oprávnění**“, potřebuje RaidProtect oprávnění „**Administrátor**“: Discord to dovolí jen administrátorovi. Přidělte ho roli RaidProtectu v Nastavení serveru > Role a pak spusťte náhled znovu.
+
+Náhled také upozorní, když znovu vytvořená nebo upravená role dostane nebezpečná oprávnění, a hlavně když je dostanou **všichni členové serveru** (@everyone). Pokračujte, jen pokud víte, odkud tato oprávnění pocházejí.
 
 Upozorní také, když bude znovu vytvořený kanál prázdný, a která nastavení RaidProtectu budou následovat znovu vytvořené prvky.
 

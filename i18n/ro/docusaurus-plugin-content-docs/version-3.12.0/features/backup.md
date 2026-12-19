@@ -7,10 +7,10 @@ O **copie de rezervă** salvează structura serverului tău la un moment dat: ca
 
 ## ⚙️ Deschide copiile de rezervă {#open}
 
-1. Folosește comanda `/backup`, sau [comanda `/settings`](../setup.md#settings) și apoi fila „**Protecție**”.
+1. Folosește comanda `/backup`, sau [comanda `/settings`](../setup.md#settings) și apoi fila „**Utilitare**”.
 2. În `/settings`, apasă „**Configurează**” lângă „**Copii de rezervă**”.
 
-Meniul listează copiile de rezervă ale serverului, cu numele, data, numărul de canale și de roluri, identificatorul (de exemplu `b_4J3`) și persoana care a creat-o. Arată și [cine poate restaura](#access) și [istoricul restaurărilor](#history).
+Meniul listează copiile de rezervă ale serverului, cu numele, data, numărul de canale și de roluri, identificatorul (de exemplu `b_4J3`) și persoana care a creat-o. O pictogramă apare după numele unei copii de rezervă când serverul s-a schimbat de atunci. Meniul arată și [cine poate restaura](#access) și [istoricul restaurărilor](#history).
 
 Crearea, redenumirea și ștergerea unei copii de rezervă cer permisiunea „**Administrator**”.
 
@@ -36,7 +36,7 @@ RaidProtect nu copiază imaginile: un emoji, un sticker, un sunet sau pictograma
 
 Apasă „**Deschide**” lângă o copie de rezervă pentru a vedea data ei, persoana care a creat-o și conținutul (categorii, canale, roluri).
 
-Partea „**De la această copie**” numără ce s-a schimbat pe server de atunci: canale și roluri create, șterse sau modificate, setări ale serverului modificate, ordinea canalelor sau a rolurilor schimbată.
+Partea „**De la această copie**” numără ce s-a schimbat pe server de atunci: canale și roluri create, șterse sau modificate, setări ale serverului modificate, ordinea canalelor sau a rolurilor schimbată, emoji-uri, stickere și sunete modificate.
 
 Trei butoane:
 
@@ -72,9 +72,14 @@ Emoji-urile, stickerele, sunetele și imaginile serverului revin doar printr-o r
 Înainte de a porni ceva, previzualizarea spune ce nu se va putea face:
 
 - un rol plasat deasupra rolului RaidProtect nu poate fi nici recreat, nici modificat, nici șters. Urcă rolul RaidProtect, apoi apasă „**Reîmprospătează**”;
+- un rol plasat deasupra celui mai înalt rol al tău nu poate fi nici recreat, nici modificat, nici șters de tine. Proprietarul serverului sau un membru plasat mai sus o poate face;
+- rolurile RaidProtect își păstrează permisiunile actuale și nu sunt șterse niciodată;
 - rolul unui bot, al unei integrări sau al boost-urilor nu se recreează: doar Discord îl creează;
 - un server de comunitate își păstrează întotdeauna canalul de reguli și pe cel de actualizări;
-- RaidProtect nu dă o permisiune pe care nu o are el însuși și nu retrage o permisiune pe care nu o are.
+- RaidProtect nu dă o permisiune pe care nu o are el însuși și nu retrage o permisiune pe care nu o are;
+- dacă unele canale setează „**Gestionează permisiunile**” în overrides, RaidProtect are nevoie de permisiunea „**Administrator**”: Discord permite asta doar unui administrator. Dă-o rolului RaidProtect în Setările serverului > Roluri, apoi relansează previzualizarea.
+
+Previzualizarea avertizează și când un rol recreat sau modificat va primi permisiuni periculoase, mai ales când le primesc **toți membrii serverului** (@everyone). Continuă doar dacă știi de unde vin aceste permisiuni.
 
 Spune și când un canal recreat va fi gol și ce setări ale RaidProtect vor urma ce este recreat.
 

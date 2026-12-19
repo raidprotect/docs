@@ -7,10 +7,10 @@ Een **back-up** legt de structuur van je server vast op een bepaald moment: cate
 
 ## ⚙️ De back-ups openen {#open}
 
-1. Gebruik het commando `/backup`, of het [commando `/settings`](../setup.md#settings) en dan het tabblad “**Bescherming**”.
+1. Gebruik het commando `/backup`, of het [commando `/settings`](../setup.md#settings) en dan het tabblad “**Hulpmiddelen**”.
 2. Klik in `/settings` op “**Configureren**” naast “**Back-ups**”.
 
-Het menu toont de back-ups van de server, met per back-up de naam, de datum, het aantal kanalen en rollen, de id (zoals `b_4J3`) en wie hem heeft gemaakt. Het toont ook [wie mag herstellen](#access) en de [geschiedenis van de herstellingen](#history).
+Het menu toont de back-ups van de server, met per back-up de naam, de datum, het aantal kanalen en rollen, de id (zoals `b_4J3`) en wie hem heeft gemaakt. Een icoon volgt op de naam van een back-up als de server sindsdien is veranderd. Het menu toont ook [wie mag herstellen](#access) en de [geschiedenis van de herstellingen](#history).
 
 Een back-up maken, hernoemen en verwijderen vraagt de machtiging “**Beheerder**”.
 
@@ -36,7 +36,7 @@ RaidProtect kopieert de afbeeldingen niet: een emoji, een sticker, een geluid of
 
 Klik op “**Openen**” naast een back-up om de datum, wie hem heeft gemaakt en de inhoud te zien (categorieën, kanalen, rollen).
 
-Het deel “**Sinds deze back-up**” telt wat er sindsdien op de server is veranderd: kanalen en rollen die zijn gemaakt, verwijderd of gewijzigd, gewijzigde serverinstellingen, een veranderde volgorde van kanalen of rollen.
+Het deel “**Sinds deze back-up**” telt wat er sindsdien op de server is veranderd: kanalen en rollen die zijn gemaakt, verwijderd of gewijzigd, gewijzigde serverinstellingen, een veranderde volgorde van kanalen of rollen, gewijzigde emoji's, stickers en geluiden.
 
 Drie knoppen:
 
@@ -72,9 +72,14 @@ Emoji's, stickers, geluiden en afbeeldingen van de server komen alleen terug bij
 Voordat er iets start, zegt de voorvertoning wat niet kan:
 
 - een rol boven de rol van RaidProtect kan niet opnieuw worden aangemaakt, gewijzigd of verwijderd. Verplaats de rol van RaidProtect omhoog en klik dan op “**Vernieuwen**”;
+- een rol boven je hoogste rol kan niet door jou opnieuw worden aangemaakt, gewijzigd of verwijderd. De eigenaar van de server, of een lid dat hoger staat, kan dat wel;
+- de rollen van RaidProtect houden hun huidige machtigingen en worden nooit verwijderd;
 - de rol van een bot, een integratie of de boosts wordt niet opnieuw aangemaakt: alleen Discord maakt die;
 - een communityserver houdt altijd zijn regelskanaal en zijn updateskanaal;
-- RaidProtect geeft geen machtiging die het zelf niet heeft, en haalt geen machtiging weg die het niet heeft.
+- RaidProtect geeft geen machtiging die het zelf niet heeft, en haalt geen machtiging weg die het niet heeft;
+- als kanalen “**Machtigingen beheren**” instellen in hun overrides, heeft RaidProtect de machtiging “**Beheerder**” nodig: Discord laat dat alleen aan een beheerder over. Geef die aan de rol van RaidProtect in Serverinstellingen > Rollen en start de voorvertoning daarna opnieuw.
+
+De voorvertoning waarschuwt ook wanneer een opnieuw aangemaakte of gewijzigde rol gevaarlijke machtigingen gaat krijgen, en vooral wanneer **alle leden van de server** (@everyone) ze krijgen. Ga alleen door als je weet waar die machtigingen vandaan komen.
 
 Het meldt ook wanneer een opnieuw aangemaakt kanaal leeg zal zijn, en welke instellingen van RaidProtect meegaan met wat opnieuw wordt aangemaakt.
 

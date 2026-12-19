@@ -7,10 +7,10 @@ Une **sauvegarde** fige la structure de votre serveur à un moment donné : cat�
 
 ## ⚙️ Ouvrir les sauvegardes {#open}
 
-1. Faites la commande `/backup`, ou la [commande `/settings`](../setup.md#settings) puis l'onglet “**Protection**”.
+1. Faites la commande `/backup`, ou la [commande `/settings`](../setup.md#settings) puis l'onglet “**Utilitaires**”.
 2. Dans `/settings`, cliquez sur “**Configurer**” à côté de “**Sauvegardes**”.
 
-Le menu liste les sauvegardes du serveur, avec pour chacune son nom, sa date, son nombre de salons et de rôles, son identifiant (comme `b_4J3`) et la personne qui l'a créée. Il donne aussi [qui peut restaurer](#access) et l'[historique des restaurations](#history).
+Le menu liste les sauvegardes du serveur, avec pour chacune son nom, sa date, son nombre de salons et de rôles, son identifiant (comme `b_4J3`) et la personne qui l'a créée. Une icône suit le nom d'une sauvegarde quand le serveur a changé depuis. Le menu donne aussi [qui peut restaurer](#access) et l'[historique des restaurations](#history).
 
 Créer, renommer et supprimer une sauvegarde demande la permission “**Administrateur**”.
 
@@ -36,7 +36,7 @@ RaidProtect ne copie pas les images : un emoji, un sticker, un son ou l'icône d
 
 Cliquez sur “**Ouvrir**” à côté d'une sauvegarde pour voir sa date, la personne qui l'a créée et son contenu (catégories, salons, rôles).
 
-La partie “**Depuis cette sauvegarde**” compte ce qui a changé sur le serveur depuis : salons et rôles créés, supprimés ou modifiés, réglages du serveur modifiés, ordre des salons ou des rôles changé.
+La partie “**Depuis cette sauvegarde**” compte ce qui a changé sur le serveur depuis : salons et rôles créés, supprimés ou modifiés, réglages du serveur modifiés, ordre des salons ou des rôles changé, emojis, stickers et sons modifiés.
 
 Trois boutons :
 
@@ -72,9 +72,14 @@ Les emojis, stickers, sons et images du serveur ne reviennent qu'avec une restau
 Avant de lancer quoi que ce soit, l'aperçu dit ce qui ne pourra pas être fait :
 
 - un rôle placé au-dessus du rôle de RaidProtect ne peut être ni recréé, ni modifié, ni supprimé. Montez le rôle de RaidProtect, puis cliquez sur “**Actualiser**” ;
+- un rôle placé au-dessus de votre rôle le plus haut ne peut être ni recréé, ni modifié, ni supprimé par vous. Le propriétaire du serveur, ou un membre placé plus haut, peut le faire ;
+- les rôles de RaidProtect gardent leurs permissions actuelles et ne sont jamais supprimés ;
 - le rôle d'un bot, d'une intégration ou des boosts ne se recrée pas : seul Discord le crée ;
 - un serveur communautaire garde toujours son salon des règles et celui des mises à jour ;
-- RaidProtect ne donne pas une permission qu'il n'a pas lui-même, et ne retire pas une permission qu'il n'a pas.
+- RaidProtect ne donne pas une permission qu'il n'a pas lui-même, et ne retire pas une permission qu'il n'a pas ;
+- si des salons règlent “**Gérer les permissions**” dans leurs overrides, RaidProtect a besoin de la permission “**Administrateur**” : Discord ne laisse faire cela qu'à un administrateur. Donnez-la au rôle de RaidProtect dans Paramètres du serveur > Rôles, puis relancez l'aperçu.
+
+L'aperçu prévient aussi quand un rôle recréé ou modifié va recevoir des permissions dangereuses, et surtout quand c'est **tous les membres du serveur** (@everyone) qui les reçoivent. Ne continuez que si vous savez d'où viennent ces permissions.
 
 Il dit aussi quand un salon recréé sera vide, et quels réglages de RaidProtect suivront ce qui est recréé.
 

@@ -7,10 +7,10 @@ description: "RaidProtectin varmuuskopiot tallentavat Discord-palvelimesi rakent
 
 ## ⚙️ Varmuuskopioiden avaaminen {#open}
 
-1. Suorita komento `/backup` tai [komento `/settings`](../setup.md#settings) ja avaa sitten ”**Suojaus**”-välilehti.
+1. Suorita komento `/backup` tai [komento `/settings`](../setup.md#settings) ja avaa sitten ”**Työkalut**”-välilehti.
 2. Napsauta `/settings`-näkymässä ”**Määritä**” kohdan ”**Varmuuskopiot**” vieressä.
 
-Valikko listaa palvelimen varmuuskopiot. Jokaisesta näkyvät nimi, päivämäärä, kanavien ja roolien määrä, tunniste (esimerkiksi `b_4J3`) ja sen luonut henkilö. Valikko näyttää myös [kuka voi palauttaa](#access) ja [palautusten historian](#history).
+Valikko listaa palvelimen varmuuskopiot. Jokaisesta näkyvät nimi, päivämäärä, kanavien ja roolien määrä, tunniste (esimerkiksi `b_4J3`) ja sen luonut henkilö. Varmuuskopion nimen perässä näkyy kuvake, kun palvelin on muuttunut sen jälkeen. Valikko näyttää myös [kuka voi palauttaa](#access) ja [palautusten historian](#history).
 
 Varmuuskopion luominen, uudelleennimeäminen ja poistaminen vaatii oikeuden ”**Ylläpitäjä**”.
 
@@ -36,7 +36,7 @@ RaidProtect ei kopioi kuvia: emoji, tarra, ääni tai palvelimen kuvake palautuu
 
 Napsauta varmuuskopion vieressä ”**Avaa**”, niin näet sen päivämäärän, sen luoneen henkilön ja sisällön (kategoriat, kanavat, roolit).
 
-Osio ”**Tästä varmuuskopiosta**” laskee, mikä palvelimella on muuttunut sen jälkeen: luodut, poistetut tai muokatut kanavat ja roolit, muokatut palvelimen asetukset sekä muuttunut kanavien tai roolien järjestys.
+Osio ”**Tästä varmuuskopiosta**” laskee, mikä palvelimella on muuttunut sen jälkeen: luodut, poistetut tai muokatut kanavat ja roolit, muokatut palvelimen asetukset, muuttunut kanavien tai roolien järjestys sekä muokatut emojit, tarrat ja äänet.
 
 Kolme painiketta:
 
@@ -72,9 +72,14 @@ Emojit, tarrat, äänet ja palvelimen kuvat palautuvat vain täydellä palautuks
 Ennen kuin mitään käynnistetään, esikatselu kertoo, mitä ei voida tehdä:
 
 - RaidProtectin roolin yläpuolella oleva rooli ei voi olla luotavissa uudelleen, muokattavissa eikä poistettavissa. Nosta RaidProtectin roolia ja napsauta sitten ”**Päivitä**”;
+- korkeimman roolisi yläpuolella olevaa roolia et voi itse luoda uudelleen, muokata etkä poistaa. Palvelimen omistaja tai ylempänä oleva jäsen voi tehdä sen;
+- RaidProtectin roolit pitävät nykyiset oikeutensa eikä niitä koskaan poisteta;
 - botin, integraation tai tehostusten roolia ei luoda uudelleen: vain Discord luo sen;
 - yhteisöpalvelin pitää aina sääntökanavansa ja päivityskanavansa;
-- RaidProtect ei anna oikeutta, jota sillä ei itsellään ole, eikä poista oikeutta, jota sillä ei ole.
+- RaidProtect ei anna oikeutta, jota sillä ei itsellään ole, eikä poista oikeutta, jota sillä ei ole;
+- jos kanavat säätävät overrideissaan oikeutta ”**Hallinnoi käyttöoikeuksia**”, RaidProtect tarvitsee oikeuden ”**Ylläpitäjä**”: Discord sallii tämän vain ylläpitäjälle. Anna se RaidProtectin roolille kohdassa Palvelimen asetukset > Roolit ja käynnistä esikatselu uudelleen.
+
+Esikatselu varoittaa myös, kun uudelleen luotu tai muokattu rooli saa vaarallisia oikeuksia, ja varsinkin kun ne saavat **kaikki palvelimen jäsenet** (@everyone). Jatka vain, jos tiedät, mistä nämä oikeudet tulevat.
 
 Esikatselu kertoo myös, kun uudelleen luotu kanava on tyhjä ja mitkä RaidProtectin asetukset seuraavat uudelleen luotua.
 

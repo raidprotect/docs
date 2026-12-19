@@ -7,10 +7,10 @@ En **sikkerhedskopi** fastholder strukturen på din server på et givent tidspun
 
 ## ⚙️ Åbn sikkerhedskopierne {#open}
 
-1. Brug kommandoen `/backup`, eller [kommandoen `/settings`](../setup.md#settings) og derefter fanen »**Beskyttelse**«.
+1. Brug kommandoen `/backup`, eller [kommandoen `/settings`](../setup.md#settings) og derefter fanen »**Værktøjer**«.
 2. I `/settings` klikker du på »**Indstil**« ud for »**Sikkerhedskopier**«.
 
-Menuen viser serverens sikkerhedskopier med navn, dato, antal kanaler og roller, id (som `b_4J3`) og ophavsmand for hver af dem. Den viser også, [hvem der kan gendanne](#access), og [historikken over gendannelser](#history).
+Menuen viser serverens sikkerhedskopier med navn, dato, antal kanaler og roller, id (som `b_4J3`) og ophavsmand for hver af dem. Et ikon står efter navnet på en sikkerhedskopi, når serveren er ændret siden. Menuen viser også, [hvem der kan gendanne](#access), og [historikken over gendannelser](#history).
 
 For at oprette, omdøbe og slette en sikkerhedskopi skal du have tilladelsen »**Administrator**«.
 
@@ -36,7 +36,7 @@ RaidProtect kopierer ikke billeder: en emoji, en sticker, en lyd eller serverens
 
 Klik på »**Åbn**« ud for en sikkerhedskopi for at se dens dato, ophavsmand og indhold (kategorier, kanaler, roller).
 
-Afsnittet »**Siden denne sikkerhedskopi**« tæller, hvad der er ændret på serveren siden da: kanaler og roller, der er oprettet, slettet eller ændret, serverindstillinger, der er ændret, og kanaler eller roller, hvis rækkefølge er ændret.
+Afsnittet »**Siden denne sikkerhedskopi**« tæller, hvad der er ændret på serveren siden da: kanaler og roller, der er oprettet, slettet eller ændret, serverindstillinger, der er ændret, kanaler eller roller, hvis rækkefølge er ændret, og emojis, stickers og lyde, der er ændret.
 
 Tre knapper:
 
@@ -72,9 +72,14 @@ Emojis, stickers, lyde og serverens billeder kommer kun tilbage med en fuld gend
 Før noget startes, viser forhåndsvisningen, hvad der ikke kan lade sig gøre:
 
 - en rolle placeret over RaidProtects rolle kan hverken genoprettes, ændres eller slettes. Flyt RaidProtects rolle op, og klik derefter på »**Opdater**«;
+- en rolle placeret over din højeste rolle kan hverken genoprettes, ændres eller slettes af dig. Serverens ejer eller et medlem, der er placeret højere, kan gøre det;
+- RaidProtects roller beholder deres nuværende tilladelser og slettes aldrig;
 - rollen til en bot, en integration eller boosts genoprettes ikke: kun Discord opretter den;
 - en fællesskabsserver beholder altid sin regelkanal og sin opdateringskanal;
-- RaidProtect giver ikke en tilladelse, som den ikke selv har, og fjerner ikke en tilladelse, som den ikke har.
+- RaidProtect giver ikke en tilladelse, som den ikke selv har, og fjerner ikke en tilladelse, som den ikke har;
+- hvis kanaler angiver »**Administrer tilladelser**« i deres overrides, har RaidProtect brug for tilladelsen »**Administrator**«: Discord lader kun en administrator gøre det. Giv den til RaidProtects rolle i Serverindstillinger > Roller, og kør derefter forhåndsvisningen igen.
+
+Forhåndsvisningen advarer også, når en genoprettet eller ændret rolle vil få farlige tilladelser, og især når det er **alle serverens medlemmer** (@everyone), der får dem. Fortsæt kun, hvis du ved, hvor disse tilladelser kommer fra.
 
 Den fortæller også, når en genoprettet kanal bliver tom, og hvilke af RaidProtects indstillinger der følger det genoprettede.
 

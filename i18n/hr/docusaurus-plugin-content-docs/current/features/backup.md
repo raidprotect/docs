@@ -7,10 +7,10 @@ description: "RaidProtectove sigurnosne kopije bilježe strukturu vašeg Discord
 
 ## ⚙️ Otvaranje sigurnosnih kopija {#open}
 
-1. Pokrenite naredbu `/backup` ili [naredbu `/settings`](../setup.md#settings), a zatim karticu „**Zaštita**”.
+1. Pokrenite naredbu `/backup` ili [naredbu `/settings`](../setup.md#settings), a zatim karticu „**Alati**”.
 2. U `/settings` kliknite „**Podesi**” pokraj „**Sigurnosne kopije**”.
 
-Izbornik navodi sigurnosne kopije poslužitelja, uz naziv, datum, broj kanala i uloga, identifikator (poput `b_4J3`) i autora svake od njih. Prikazuje i [tko može vraćati](#access) te [povijest vraćanja](#history).
+Izbornik navodi sigurnosne kopije poslužitelja, uz naziv, datum, broj kanala i uloga, identifikator (poput `b_4J3`) i autora svake od njih. Ikona slijedi naziv sigurnosne kopije kad se poslužitelj od tada promijenio. Izbornik prikazuje i [tko može vraćati](#access) te [povijest vraćanja](#history).
 
 Za izradu, preimenovanje i brisanje sigurnosne kopije potrebno je dopuštenje „**Administrator**”.
 
@@ -36,7 +36,7 @@ RaidProtect ne kopira slike: emoji, naljepnica, zvuk ili ikona poslužitelja vra
 
 Kliknite „**Otvori**” pokraj sigurnosne kopije da biste vidjeli njezin datum, autora i sadržaj (kategorije, kanale, uloge).
 
-Dio „**Od ove kopije**” broji što se od tada promijenilo na poslužitelju: kanale i uloge koji su izrađeni, izbrisani ili izmijenjeni, izmijenjene postavke poslužitelja, promijenjen redoslijed kanala ili uloga.
+Dio „**Od ove kopije**” broji što se od tada promijenilo na poslužitelju: kanale i uloge koji su izrađeni, izbrisani ili izmijenjeni, izmijenjene postavke poslužitelja, promijenjen redoslijed kanala ili uloga, izmijenjene emojije, naljepnice i zvukove.
 
 Tri gumba:
 
@@ -72,9 +72,14 @@ Emojiji, naljepnice, zvukovi i slike poslužitelja vraćaju se samo potpunim vra
 Prije pokretanja bilo čega, pregled navodi što se neće moći učiniti:
 
 - uloga smještena iznad RaidProtectove uloge ne može se ponovno stvoriti, izmijeniti ni izbrisati. Podignite RaidProtectovu ulogu, a zatim kliknite „**Osvježi**”;
+- ulogu smještenu iznad vaše najviše uloge ne možete sami ponovno stvoriti, izmijeniti ni izbrisati. Vlasnik poslužitelja ili član smješten više to može učiniti;
+- RaidProtectove uloge zadržavaju svoja trenutačna dopuštenja i nikad se ne brišu;
 - uloga bota, integracije ili boostova ne stvara se ponovno: stvara je samo Discord;
 - poslužitelj zajednice uvijek zadržava svoj kanal s pravilima i kanal s ažuriranjima;
-- RaidProtect ne daje dopuštenje koje sam nema i ne uklanja dopuštenje koje nema.
+- RaidProtect ne daje dopuštenje koje sam nema i ne uklanja dopuštenje koje nema;
+- ako neki kanali u svojim overridesima podešavaju „**Upravljanje dopuštenjima**”, RaidProtect treba dopuštenje „**Administrator**”: Discord to dopušta samo administratoru. Dodijelite ga RaidProtectovoj ulozi u Postavke poslužitelja > Uloge, a zatim ponovno pokrenite pregled.
+
+Pregled upozorava i kad će ponovno stvorena ili izmijenjena uloga dobiti opasna dopuštenja, a osobito kad ih dobivaju **svi članovi poslužitelja** (@everyone). Nastavite samo ako znate odakle ta dopuštenja dolaze.
 
 Navodi i kad će ponovno stvoren kanal biti prazan te koje će RaidProtectove postavke pratiti ponovno stvoreno.
 

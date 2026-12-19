@@ -7,10 +7,10 @@ En **säkerhetskopia** sparar strukturen på din server vid en viss tidpunkt: ka
 
 ## ⚙️ Öppna säkerhetskopiorna {#open}
 
-1. Kör kommandot `/backup`, eller [kommandot `/settings`](../setup.md#settings) och sedan fliken ”**Skydd**”.
+1. Kör kommandot `/backup`, eller [kommandot `/settings`](../setup.md#settings) och sedan fliken ”**Verktyg**”.
 2. I `/settings`, klicka på ”**Konfigurera**” bredvid ”**Säkerhetskopior**”.
 
-Menyn listar serverns säkerhetskopior, med namn, datum, antal kanaler och roller, ID (till exempel `b_4J3`) och personen som skapade den. Den visar också [vem som kan återställa](#access) och [återställningshistoriken](#history).
+Menyn listar serverns säkerhetskopior, med namn, datum, antal kanaler och roller, ID (till exempel `b_4J3`) och personen som skapade den. En ikon visas efter namnet på en säkerhetskopia när servern har ändrats sedan dess. Menyn visar också [vem som kan återställa](#access) och [återställningshistoriken](#history).
 
 Att skapa, byta namn på och radera en säkerhetskopia kräver behörigheten ”**Administratör**”.
 
@@ -36,7 +36,7 @@ RaidProtect kopierar inte bilderna: en emoji, en sticker, ett ljud eller servern
 
 Klicka på ”**Öppna**” bredvid en säkerhetskopia för att se dess datum, personen som skapade den och innehållet (kategorier, kanaler, roller).
 
-Delen ”**Från den här säkerhetskopian**” räknar vad som har ändrats på servern sedan dess: kanaler och roller som skapats, raderats eller ändrats, ändrade serverinställningar, ändrad ordning på kanaler eller roller.
+Delen ”**Från den här säkerhetskopian**” räknar vad som har ändrats på servern sedan dess: kanaler och roller som skapats, raderats eller ändrats, ändrade serverinställningar, ändrad ordning på kanaler eller roller, ändrade emojis, stickers och ljud.
 
 Tre knappar:
 
@@ -72,9 +72,14 @@ Emojis, stickers, ljud och serverns bilder kommer bara tillbaka med en fullstän
 Innan något startas säger förhandsvisningen vad som inte kan göras:
 
 - en roll som ligger över RaidProtects roll kan varken skapas om, ändras eller raderas. Flytta upp RaidProtects roll och klicka sedan på ”**Uppdatera**”;
+- en roll som ligger över din högsta roll kan du varken skapa om, ändra eller radera. Serverns ägare, eller en medlem som ligger högre, kan göra det;
+- RaidProtects roller behåller sina nuvarande behörigheter och raderas aldrig;
 - rollen för en bot, en integration eller boosts skapas inte om: bara Discord skapar den;
 - en communityserver behåller alltid sin regelkanal och sin kanal för uppdateringar;
-- RaidProtect ger inte en behörighet som den inte själv har, och tar inte bort en behörighet som den inte har.
+- RaidProtect ger inte en behörighet som den inte själv har, och tar inte bort en behörighet som den inte har;
+- om kanaler ställer in ”**Hantera behörigheter**” i sina overrides behöver RaidProtect behörigheten ”**Administratör**”: Discord låter bara en administratör göra det. Ge den till RaidProtects roll i Serverinställningar > Roller och kör sedan förhandsvisningen igen.
+
+Förhandsvisningen varnar också när en roll som skapas om eller ändras kommer att få farliga behörigheter, och särskilt när det är **alla medlemmar på servern** (@everyone) som får dem. Fortsätt bara om du vet var behörigheterna kommer ifrån.
 
 Den säger också när en återskapad kanal blir tom, och vilka av RaidProtects inställningar som följer med det som skapas om.
 

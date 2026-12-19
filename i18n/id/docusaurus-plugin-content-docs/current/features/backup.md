@@ -7,10 +7,10 @@ Sebuah **cadangan** menyimpan struktur servermu pada suatu saat: kategori, kanal
 
 ## ⚙️ Membuka cadangan {#open}
 
-1. Jalankan perintah `/backup`, atau [perintah `/settings`](../setup.md#settings) lalu tab “**Perlindungan**”.
+1. Jalankan perintah `/backup`, atau [perintah `/settings`](../setup.md#settings) lalu tab “**Utilitas**”.
 2. Di `/settings`, klik “**Atur**” di samping “**Cadangan**”.
 
-Menu ini menampilkan daftar cadangan server, dengan nama, tanggal, jumlah kanal dan peran, ID (seperti `b_4J3`), dan siapa yang membuatnya untuk setiap cadangan. Menu ini juga menunjukkan [siapa yang bisa memulihkan](#access) dan [riwayat pemulihan](#history).
+Menu ini menampilkan daftar cadangan server, dengan nama, tanggal, jumlah kanal dan peran, ID (seperti `b_4J3`), dan siapa yang membuatnya untuk setiap cadangan. Sebuah ikon muncul setelah nama cadangan jika server sudah berubah sejak saat itu. Menu ini juga menunjukkan [siapa yang bisa memulihkan](#access) dan [riwayat pemulihan](#history).
 
 Membuat, mengganti nama, dan menghapus cadangan memerlukan izin “**Administrator**”.
 
@@ -36,7 +36,7 @@ RaidProtect tidak menyalin gambar: emoji, stiker, suara, atau ikon server kembal
 
 Klik “**Buka**” di samping sebuah cadangan untuk melihat tanggalnya, siapa yang membuatnya, dan isinya (kategori, kanal, peran).
 
-Bagian “**Sejak cadangan ini**” menghitung apa yang berubah di server sejak itu: kanal dan peran yang dibuat, dihapus, atau diubah, pengaturan server yang diubah, urutan kanal atau peran yang berubah.
+Bagian “**Sejak cadangan ini**” menghitung apa yang berubah di server sejak itu: kanal dan peran yang dibuat, dihapus, atau diubah, pengaturan server yang diubah, urutan kanal atau peran yang berubah, emoji, stiker, dan suara yang diubah.
 
 Tiga tombol:
 
@@ -72,9 +72,14 @@ Emoji, stiker, suara, dan gambar server hanya kembali dengan pemulihan penuh.
 Sebelum menjalankan apa pun, pratinjau memberi tahu apa yang tidak bisa dilakukan:
 
 - peran yang berada di atas peran RaidProtect tidak bisa dibuat ulang, diubah, atau dihapus. Naikkan peran RaidProtect, lalu klik “**Segarkan**”;
+- peran yang berada di atas peran tertinggi Anda tidak bisa Anda buat ulang, ubah, atau hapus. Pemilik server, atau anggota yang posisinya lebih tinggi, bisa melakukannya;
+- peran RaidProtect mempertahankan izinnya saat ini dan tidak pernah dihapus;
 - peran bot, integrasi, atau boost tidak bisa dibuat ulang: hanya Discord yang membuatnya;
 - server komunitas selalu mempertahankan kanal aturan dan kanal pembaruannya;
-- RaidProtect tidak memberikan izin yang tidak dimilikinya sendiri, dan tidak mencabut izin yang tidak dimilikinya.
+- RaidProtect tidak memberikan izin yang tidak dimilikinya sendiri, dan tidak mencabut izin yang tidak dimilikinya;
+- jika ada kanal yang mengatur “**Kelola Izin**” di override-nya, RaidProtect memerlukan izin “**Administrator**”: Discord hanya mengizinkan administrator melakukannya. Berikan izin itu ke peran RaidProtect di Pengaturan Server > Peran, lalu jalankan ulang pratinjau.
+
+Pratinjau juga memperingatkan saat peran yang dibuat ulang atau diubah akan menerima izin berbahaya, terutama jika **semua anggota server** (@everyone) yang menerimanya. Lanjutkan hanya jika Anda tahu dari mana izin-izin itu berasal.
 
 Pratinjau juga memberi tahu kalau kanal yang dibuat ulang akan kosong, dan pengaturan RaidProtect mana yang akan mengikuti apa yang dibuat ulang.
 

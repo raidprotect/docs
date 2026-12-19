@@ -7,10 +7,10 @@ Bir **yedek**, sunucunuzun yapısını belli bir anda dondurur: kategoriler, kan
 
 ## ⚙️ Yedekleri açın {#open}
 
-1. `/backup` komutunu çalıştırın ya da [`/settings` komutunu](../setup.md#settings) ve ardından “**Koruma**” sekmesini açın.
+1. `/backup` komutunu çalıştırın ya da [`/settings` komutunu](../setup.md#settings) ve ardından “**Araçlar**” sekmesini açın.
 2. `/settings` içinde “**Yedekler**” yanındaki “**Yapılandır**” düğmesine tıklayın.
 
-Menü sunucunun yedeklerini listeler: her biri için adı, tarihi, kanal ve rol sayısı, kimliği (`b_4J3` gibi) ve onu oluşturan kişi. Ayrıca [kimlerin geri yükleyebileceğini](#access) ve [geri yükleme geçmişini](#history) gösterir.
+Menü sunucunun yedeklerini listeler: her biri için adı, tarihi, kanal ve rol sayısı, kimliği (`b_4J3` gibi) ve onu oluşturan kişi. Sunucu o günden beri değiştiyse bir yedeğin adının ardından bir simge gelir. Menü ayrıca [kimlerin geri yükleyebileceğini](#access) ve [geri yükleme geçmişini](#history) gösterir.
 
 Bir yedeği oluşturmak, yeniden adlandırmak ve silmek için “**Yönetici**” izni gerekir.
 
@@ -36,7 +36,7 @@ RaidProtect görselleri kopyalamaz: bir emoji, çıkartma, ses ya da sunucu simg
 
 Bir yedeğin tarihini, onu oluşturan kişiyi ve içeriğini (kategoriler, kanallar, roller) görmek için yanındaki “**Aç**” düğmesine tıklayın.
 
-“**Bu yedekten beri**” bölümü, o günden beri sunucuda neyin değiştiğini sayar: oluşturulan, silinen ya da değiştirilen kanallar ve roller, değiştirilen sunucu ayarları, değişen kanal ya da rol sıralaması.
+“**Bu yedekten beri**” bölümü, o günden beri sunucuda neyin değiştiğini sayar: oluşturulan, silinen ya da değiştirilen kanallar ve roller, değiştirilen sunucu ayarları, değişen kanal ya da rol sıralaması, değiştirilen emojiler, çıkartmalar ve sesler.
 
 Üç düğme var:
 
@@ -72,9 +72,14 @@ Emojiler, çıkartmalar, sesler ve sunucu görselleri yalnızca tam bir geri yü
 Herhangi bir şeyi başlatmadan önce önizleme, nelerin yapılamayacağını söyler:
 
 - RaidProtect'in rolünün üstündeki bir rol yeniden oluşturulamaz, değiştirilemez ya da silinemez. RaidProtect'in rolünü yükseltin, ardından “**Yenile**” düğmesine tıklayın;
+- en yüksek rolünüzün üstündeki bir rol sizin tarafınızdan yeniden oluşturulamaz, değiştirilemez ya da silinemez. Bunu sunucu sahibi ya da daha yukarıda yer alan bir üye yapabilir;
+- RaidProtect'in rolleri mevcut izinlerini korur ve hiçbir zaman silinmez;
 - bir botun, bir entegrasyonun ya da boostların rolü yeniden oluşturulamaz: onu yalnızca Discord oluşturur;
 - bir topluluk sunucusu kurallar kanalını ve güncellemeler kanalını her zaman korur;
-- RaidProtect kendisinde olmayan bir izni veremez ve kendisinde olmayan bir izni geri alamaz.
+- RaidProtect kendisinde olmayan bir izni veremez ve kendisinde olmayan bir izni geri alamaz;
+- kanallar izinlerinde (overrides) “**İzinleri Yönet**” iznini ayarlıyorsa RaidProtect'in “**Yönetici**” iznine ihtiyacı vardır: Discord bunu yalnızca bir yöneticiye izin verir. Bu izni Sunucu Ayarları > Roller bölümünden RaidProtect'in rolüne verin, ardından önizlemeyi yeniden başlatın.
+
+Önizleme ayrıca yeniden oluşturulan ya da değiştirilen bir rol tehlikeli izinler alacaksa, özellikle de bu izinleri **sunucunun tüm üyeleri** (@everyone) alıyorsa uyarır. Yalnızca bu izinlerin nereden geldiğini biliyorsanız devam edin.
 
 Ayrıca yeniden oluşturulan bir kanalın boş olacağını ve yeniden oluşturulanları hangi RaidProtect ayarlarının izleyeceğini de söyler.
 

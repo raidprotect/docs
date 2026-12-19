@@ -7,10 +7,10 @@ Um **backup** guarda a estrutura do seu servidor em um dado momento: categorias,
 
 ## ⚙️ Abrir os backups {#open}
 
-1. Use o comando `/backup`, ou o [comando `/settings`](../setup.md#settings) e depois a aba “**Proteção**”.
+1. Use o comando `/backup`, ou o [comando `/settings`](../setup.md#settings) e depois a aba “**Utilitários**”.
 2. Em `/settings`, clique em “**Configurar**” ao lado de “**Backups**”.
 
-O menu lista os backups do servidor, com o nome de cada um, a data, o número de canais e de cargos, o identificador (como `b_4J3`) e a pessoa que o criou. Ele também mostra [quem pode restaurar](#access) e o [histórico das restaurações](#history).
+O menu lista os backups do servidor, com o nome de cada um, a data, o número de canais e de cargos, o identificador (como `b_4J3`) e a pessoa que o criou. Um ícone aparece depois do nome de um backup quando o servidor mudou desde então. O menu também mostra [quem pode restaurar](#access) e o [histórico das restaurações](#history).
 
 Criar, renomear e excluir um backup exige a permissão “**Administrador**”.
 
@@ -36,7 +36,7 @@ O RaidProtect não copia as imagens: um emoji, um sticker, um som ou o ícone do
 
 Clique em “**Abrir**” ao lado de um backup para ver a data, a pessoa que o criou e o conteúdo (categorias, canais, cargos).
 
-A parte “**Desde este backup**” conta o que mudou no servidor desde então: canais e cargos criados, excluídos ou modificados, configurações do servidor modificadas, ordem dos canais ou dos cargos alterada.
+A parte “**Desde este backup**” conta o que mudou no servidor desde então: canais e cargos criados, excluídos ou modificados, configurações do servidor modificadas, ordem dos canais ou dos cargos alterada, emojis, stickers e sons modificados.
 
 Três botões:
 
@@ -72,9 +72,14 @@ Os emojis, stickers, sons e imagens do servidor só voltam com uma restauração
 Antes de iniciar qualquer coisa, a prévia avisa o que não poderá ser feito:
 
 - um cargo posicionado acima do cargo do RaidProtect não pode ser recriado, modificado nem excluído. Suba o cargo do RaidProtect e clique em “**Atualizar**”;
+- um cargo posicionado acima do seu cargo mais alto não pode ser recriado, modificado nem excluído por você. O dono do servidor, ou um membro posicionado mais alto, pode fazer isso;
+- os cargos do RaidProtect mantêm suas permissões atuais e nunca são excluídos;
 - o cargo de um bot, de uma integração ou dos boosts não é recriado: só o Discord o cria;
 - um servidor de comunidade sempre mantém o canal de regras e o de atualizações;
-- o RaidProtect não concede uma permissão que ele mesmo não tem, e não retira uma permissão que não tem.
+- o RaidProtect não concede uma permissão que ele mesmo não tem, e não retira uma permissão que não tem;
+- se canais definem “**Gerenciar permissões**” nos seus overrides, o RaidProtect precisa da permissão “**Administrador**”: o Discord só permite isso a um administrador. Dê essa permissão ao cargo do RaidProtect em Configurações do servidor > Cargos e gere a prévia novamente.
+
+A prévia também avisa quando um cargo recriado ou modificado vai receber permissões perigosas, e principalmente quando são **todos os membros do servidor** (@everyone) que as recebem. Só continue se você souber de onde vêm essas permissões.
 
 Ela também avisa quando um canal recriado ficará vazio e quais configurações do RaidProtect acompanharão o que for recriado.
 

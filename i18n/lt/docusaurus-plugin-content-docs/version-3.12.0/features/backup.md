@@ -7,10 +7,10 @@ description: "RaidProtect atsarginės kopijos išsaugo jūsų Discord serverio s
 
 ## ⚙️ Atsarginių kopijų atidarymas {#open}
 
-1. Įvykdykite komandą `/backup` arba [komandą `/settings`](../setup.md#settings), tada atidarykite skirtuką „**Apsauga**“.
+1. Įvykdykite komandą `/backup` arba [komandą `/settings`](../setup.md#settings), tada atidarykite skirtuką „**Įrankiai**“.
 2. `/settings` paspauskite „**Konfigūruoti**“ šalia „**Atsarginės kopijos**“.
 
-Meniu išvardija serverio atsargines kopijas, kiekvienai nurodydamas pavadinimą, datą, kanalų ir rolių skaičių, identifikatorių (pavyzdžiui, `b_4J3`) ir autorių. Jis taip pat rodo, [kas gali atkurti](#access), ir [atkūrimų istoriją](#history).
+Meniu išvardija serverio atsargines kopijas, kiekvienai nurodydamas pavadinimą, datą, kanalų ir rolių skaičių, identifikatorių (pavyzdžiui, `b_4J3`) ir autorių. Jei serveris nuo tada pasikeitė, šalia atsarginės kopijos pavadinimo rodoma piktograma. Meniu taip pat rodo, [kas gali atkurti](#access), ir [atkūrimų istoriją](#history).
 
 Atsarginei kopijai sukurti, pervadinti ir ištrinti reikia leidimo „**Administratorius**“.
 
@@ -36,7 +36,7 @@ RaidProtect nekopijuoja paveikslėlių: emoji, lipdukas, garsas ar serverio pikt
 
 Paspauskite „**Atidaryti**“ šalia atsarginės kopijos, kad pamatytumėte jos datą, autorių ir turinį (kategorijas, kanalus, roles).
 
-Dalis „**Nuo šios kopijos**“ suskaičiuoja, kas serveryje pasikeitė nuo tada: sukurtus, ištrintus ar pakeistus kanalus ir roles, pakeistus serverio nustatymus, pasikeitusią kanalų ar rolių tvarką.
+Dalis „**Nuo šios kopijos**“ suskaičiuoja, kas serveryje pasikeitė nuo tada: sukurtus, ištrintus ar pakeistus kanalus ir roles, pakeistus serverio nustatymus, pasikeitusią kanalų ar rolių tvarką, pakeistus emoji, lipdukus ir garsus.
 
 Trys mygtukai:
 
@@ -72,9 +72,14 @@ Emoji, lipdukai, garsai ir serverio paveikslėliai grįžta tik atlikus visą at
 Prieš ką nors paleisdama, peržiūra nurodo, ko nebus galima atlikti:
 
 - rolės, esančios virš RaidProtect rolės, negalima iš naujo sukurti, pakeisti ar ištrinti. Pakelkite RaidProtect rolę, tada paspauskite „**Atnaujinti**“;
+- rolės, esančios virš Jūsų aukščiausios rolės, Jūs negalite iš naujo sukurti, pakeisti ar ištrinti. Tai gali padaryti serverio savininkas arba aukščiau esantis narys;
+- RaidProtect rolės išlaiko dabartinius leidimus ir niekada nėra ištrinamos;
 - boto, integracijos ar boostų rolė iš naujo nekuriama: ją sukuria tik Discord;
 - bendruomenės serveris visada išlaiko taisyklių ir naujinimų kanalus;
-- RaidProtect neduoda leidimo, kurio pats neturi, ir nepanaikina leidimo, kurio neturi.
+- RaidProtect neduoda leidimo, kurio pats neturi, ir nepanaikina leidimo, kurio neturi;
+- jei kanalų leidimuose (overrides) nustatomas „**Tvarkyti leidimus**“, RaidProtect reikia leidimo „**Administratorius**“: Discord tai leidžia daryti tik administratoriui. Suteikite jį RaidProtect rolei skiltyje Serverio nustatymai > Rolės, tada iš naujo paleiskite peržiūrą.
+
+Peržiūra taip pat įspėja, kai iš naujo sukurta ar pakeista rolė gaus pavojingų leidimų, ypač kai juos gauna **visi serverio nariai** (@everyone). Tęskite tik jei žinote, iš kur šie leidimai atsirado.
 
 Ji taip pat nurodo, kai iš naujo sukurtas kanalas bus tuščias, ir kurie RaidProtect nustatymai pasekins iš naujo sukurtus elementus.
 

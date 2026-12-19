@@ -7,10 +7,10 @@ Ein **Backup** hält die Struktur Ihres Servers zu einem bestimmten Zeitpunkt fe
 
 ## ⚙️ Backups öffnen {#open}
 
-1. Führen Sie den Befehl `/backup` aus, oder den [Befehl `/settings`](../setup.md#settings) und öffnen Sie dann den Tab „**Schutz**“.
+1. Führen Sie den Befehl `/backup` aus, oder den [Befehl `/settings`](../setup.md#settings) und öffnen Sie dann den Tab „**Werkzeuge**“.
 2. Klicken Sie in `/settings` neben „**Backups**“ auf „**Konfigurieren**“.
 
-Das Menü listet die Backups des Servers auf, jeweils mit Name, Datum, Anzahl der Kanäle und Rollen, ihrer ID (zum Beispiel `b_4J3`) und der Person, die sie erstellt hat. Es zeigt außerdem, [wer wiederherstellen darf](#access), und den [Verlauf der Wiederherstellungen](#history).
+Das Menü listet die Backups des Servers auf, jeweils mit Name, Datum, Anzahl der Kanäle und Rollen, ihrer ID (zum Beispiel `b_4J3`) und der Person, die sie erstellt hat. Ein Symbol folgt dem Namen eines Backups, wenn sich der Server seitdem geändert hat. Das Menü zeigt außerdem, [wer wiederherstellen darf](#access), und den [Verlauf der Wiederherstellungen](#history).
 
 Zum Erstellen, Umbenennen und Löschen eines Backups ist die Berechtigung „**Administrator**“ nötig.
 
@@ -36,7 +36,7 @@ RaidProtect kopiert keine Bilder: Ein Emoji, ein Sticker, ein Sound oder das Ser
 
 Klicken Sie neben einem Backup auf „**Öffnen**“, um sein Datum, die Person, die es erstellt hat, und seinen Inhalt (Kategorien, Kanäle, Rollen) zu sehen.
 
-Der Bereich „**Seit diesem Backup**“ zählt, was sich seitdem auf dem Server geändert hat: erstellte, gelöschte oder geänderte Kanäle und Rollen, geänderte Servereinstellungen, geänderte Reihenfolge der Kanäle oder Rollen.
+Der Bereich „**Seit diesem Backup**“ zählt, was sich seitdem auf dem Server geändert hat: erstellte, gelöschte oder geänderte Kanäle und Rollen, geänderte Servereinstellungen, geänderte Reihenfolge der Kanäle oder Rollen, geänderte Emojis, Sticker und Sounds.
 
 Drei Schaltflächen:
 
@@ -72,9 +72,14 @@ Emojis, Sticker, Sounds und Bilder des Servers kommen nur bei einer vollständig
 Bevor irgendetwas startet, sagt die Vorschau, was nicht möglich sein wird:
 
 - Eine Rolle oberhalb der Rolle von RaidProtect kann weder neu erstellt noch geändert oder gelöscht werden. Verschieben Sie die Rolle von RaidProtect nach oben und klicken Sie dann auf „**Aktualisieren**“;
+- Eine Rolle oberhalb Ihrer höchsten Rolle kann von Ihnen weder neu erstellt noch geändert oder gelöscht werden. Der Serverbesitzer oder ein höher platziertes Mitglied kann es tun;
+- Die Rollen von RaidProtect behalten ihre aktuellen Berechtigungen und werden nie gelöscht;
 - Die Rolle eines Bots, einer Integration oder der Boosts wird nicht neu erstellt: Nur Discord erstellt sie;
 - Ein Community-Server behält immer seinen Regelkanal und seinen Kanal für Updates;
-- RaidProtect vergibt keine Berechtigung, die es selbst nicht hat, und entzieht keine Berechtigung, die es nicht hat.
+- RaidProtect vergibt keine Berechtigung, die es selbst nicht hat, und entzieht keine Berechtigung, die es nicht hat;
+- Wenn Kanäle in ihren Overrides „**Berechtigungen verwalten**“ festlegen, braucht RaidProtect die Berechtigung „**Administrator**“: Discord erlaubt das nur einem Administrator. Geben Sie sie der Rolle von RaidProtect unter Servereinstellungen > Rollen und starten Sie die Vorschau dann erneut.
+
+Die Vorschau warnt auch, wenn eine neu erstellte oder geänderte Rolle gefährliche Berechtigungen erhalten wird, vor allem wenn **alle Mitglieder des Servers** (@everyone) sie erhalten. Fahren Sie nur fort, wenn Sie wissen, woher diese Berechtigungen kommen.
 
 Sie sagt auch, wann ein neu erstellter Kanal leer sein wird und welche Einstellungen von RaidProtect dem Neuerstellten folgen.
 

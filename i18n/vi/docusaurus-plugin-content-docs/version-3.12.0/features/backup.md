@@ -7,10 +7,10 @@ Một **bản sao lưu** lưu lại cấu trúc máy chủ của bạn tại m�
 
 ## ⚙️ Mở phần sao lưu {#open}
 
-1. Dùng lệnh `/backup`, hoặc [lệnh `/settings`](../setup.md#settings) rồi mở thẻ “**Bảo vệ**”.
+1. Dùng lệnh `/backup`, hoặc [lệnh `/settings`](../setup.md#settings) rồi mở thẻ “**Tiện ích**”.
 2. Trong `/settings`, nhấp vào “**Cấu hình**” bên cạnh “**Sao lưu**”.
 
-Menu liệt kê các bản sao lưu của máy chủ, mỗi bản gồm tên, ngày, số kênh và số vai trò, mã định danh (như `b_4J3`) và người đã tạo. Menu cũng cho biết [ai có thể khôi phục](#access) và [lịch sử khôi phục](#history).
+Menu liệt kê các bản sao lưu của máy chủ, mỗi bản gồm tên, ngày, số kênh và số vai trò, mã định danh (như `b_4J3`) và người đã tạo. Một biểu tượng xuất hiện sau tên của bản sao lưu khi máy chủ đã thay đổi kể từ đó. Menu cũng cho biết [ai có thể khôi phục](#access) và [lịch sử khôi phục](#history).
 
 Tạo, đổi tên và xóa một bản sao lưu cần quyền “**Quản trị viên**”.
 
@@ -36,7 +36,7 @@ RaidProtect không sao chép hình ảnh: một emoji, sticker, âm thanh hay bi
 
 Nhấp vào “**Mở**” bên cạnh một bản sao lưu để xem ngày của nó, người đã tạo và nội dung (danh mục, kênh, vai trò).
 
-Phần “**Từ bản sao lưu này**” đếm những gì đã thay đổi trên máy chủ kể từ đó: kênh và vai trò được tạo, bị xóa hoặc bị sửa, cài đặt máy chủ bị sửa, thứ tự kênh hoặc vai trò bị đổi.
+Phần “**Từ bản sao lưu này**” đếm những gì đã thay đổi trên máy chủ kể từ đó: kênh và vai trò được tạo, bị xóa hoặc bị sửa, cài đặt máy chủ bị sửa, thứ tự kênh hoặc vai trò bị đổi, emoji, sticker và âm thanh bị sửa.
 
 Có ba nút:
 
@@ -72,9 +72,14 @@ Emoji, sticker, âm thanh và hình ảnh của máy chủ chỉ trở lại khi
 Trước khi bắt đầu bất cứ điều gì, bản xem trước cho biết những gì sẽ không làm được:
 
 - một vai trò nằm trên vai trò của RaidProtect không thể được tạo lại, sửa hay xóa. Hãy nâng vai trò của RaidProtect lên, rồi nhấp vào “**Làm mới**”;
+- một vai trò nằm trên vai trò cao nhất của bạn thì bạn không thể tạo lại, sửa hay xóa. Chủ sở hữu máy chủ, hoặc một thành viên có vai trò cao hơn, có thể làm việc đó;
+- các vai trò của RaidProtect giữ nguyên quyền hiện tại và không bao giờ bị xóa;
 - vai trò của một bot, một tích hợp hoặc của lượt boost không thể tạo lại: chỉ Discord tạo ra nó;
 - một máy chủ cộng đồng luôn giữ kênh quy tắc và kênh cập nhật của nó;
-- RaidProtect không cấp một quyền mà chính nó không có, và không gỡ một quyền mà nó không có.
+- RaidProtect không cấp một quyền mà chính nó không có, và không gỡ một quyền mà nó không có;
+- nếu có kênh đặt quyền “**Quản lý quyền**” trong overrides của chúng, RaidProtect cần quyền “**Quản trị viên**”: Discord chỉ cho phép quản trị viên làm việc này. Hãy cấp quyền đó cho vai trò của RaidProtect trong Cài đặt máy chủ > Vai trò, rồi chạy lại bản xem trước.
+
+Bản xem trước cũng cảnh báo khi một vai trò được tạo lại hoặc bị sửa sẽ nhận các quyền nguy hiểm, nhất là khi **tất cả thành viên của máy chủ** (@everyone) nhận chúng. Chỉ tiếp tục nếu bạn biết các quyền này đến từ đâu.
 
 Bản xem trước cũng cho biết khi nào một kênh được tạo lại sẽ trống, và những thiết lập nào của RaidProtect sẽ theo những gì được tạo lại.
 

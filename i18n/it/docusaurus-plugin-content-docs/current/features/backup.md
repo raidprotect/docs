@@ -7,10 +7,10 @@ Un **backup** salva la struttura del tuo server in un dato momento: categorie, c
 
 ## ⚙️ Aprire i backup {#open}
 
-1. Esegui il comando `/backup`, oppure il [comando `/settings`](../setup.md#settings) e poi la scheda “**Protezione**”.
+1. Esegui il comando `/backup`, oppure il [comando `/settings`](../setup.md#settings) e poi la scheda “**Utilità**”.
 2. In `/settings`, clicca su “**Configurare**” accanto a “**Backup**”.
 
-Il menu elenca i backup del server, con il nome di ciascuno, la data, il numero di canali e di ruoli, l'identificatore (come `b_4J3`) e la persona che lo ha creato. Indica anche [chi può ripristinare](#access) e la [cronologia dei ripristini](#history).
+Il menu elenca i backup del server, con il nome di ciascuno, la data, il numero di canali e di ruoli, l'identificatore (come `b_4J3`) e la persona che lo ha creato. Un'icona segue il nome di un backup quando il server è cambiato da allora. Il menu indica anche [chi può ripristinare](#access) e la [cronologia dei ripristini](#history).
 
 Creare, rinominare ed eliminare un backup richiede il permesso “**Amministratore**”.
 
@@ -36,7 +36,7 @@ RaidProtect non copia le immagini: un'emoji, uno sticker, un suono o l'icona del
 
 Clicca su “**Aprire**” accanto a un backup per vedere la data, la persona che lo ha creato e il contenuto (categorie, canali, ruoli).
 
-La parte “**Da questo backup**” conta ciò che è cambiato sul server da allora: canali e ruoli creati, eliminati o modificati, impostazioni del server modificate, ordine dei canali o dei ruoli cambiato.
+La parte “**Da questo backup**” conta ciò che è cambiato sul server da allora: canali e ruoli creati, eliminati o modificati, impostazioni del server modificate, ordine dei canali o dei ruoli cambiato, emoji, sticker e suoni modificati.
 
 Tre pulsanti:
 
@@ -72,9 +72,14 @@ Le emoji, gli sticker, i suoni e le immagini del server tornano solo con un ripr
 Prima di avviare qualsiasi cosa, l'anteprima dice ciò che non si potrà fare:
 
 - un ruolo posto sopra il ruolo di RaidProtect non può essere ricreato, modificato né eliminato. Sposta in alto il ruolo di RaidProtect, poi clicca su “**Aggiornare**”;
+- un ruolo posto sopra il tuo ruolo più alto non può essere ricreato, modificato né eliminato da te. Può farlo il proprietario del server, o un membro posto più in alto;
+- i ruoli di RaidProtect mantengono i loro permessi attuali e non vengono mai eliminati;
 - il ruolo di un bot, di un'integrazione o dei boost non viene ricreato: solo Discord lo crea;
 - un server community mantiene sempre il suo canale delle regole e quello degli aggiornamenti;
-- RaidProtect non concede un permesso che non ha esso stesso, e non toglie un permesso che non ha.
+- RaidProtect non concede un permesso che non ha esso stesso, e non toglie un permesso che non ha;
+- se dei canali impostano “**Gestisci permessi**” nei loro override, RaidProtect ha bisogno del permesso “**Amministratore**”: Discord lo consente solo a un amministratore. Assegnalo al ruolo di RaidProtect in Impostazioni server > Ruoli, poi riavvia l'anteprima.
+
+L'anteprima avvisa anche quando un ruolo ricreato o modificato sta per ricevere permessi pericolosi, e soprattutto quando a riceverli sono **tutti i membri del server** (@everyone). Continua solo se sai da dove vengono questi permessi.
 
 Dice anche quando un canale ricreato sarà vuoto e quali impostazioni di RaidProtect seguiranno ciò che viene ricreato.
 

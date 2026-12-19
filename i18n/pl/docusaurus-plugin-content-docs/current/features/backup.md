@@ -7,10 +7,10 @@ description: "Kopie zapasowe RaidProtect zapisują strukturę Twojego serwera Di
 
 ## ⚙️ Otwórz kopie zapasowe {#open}
 
-1. Użyj komendy `/backup` albo [komendy `/settings`](../setup.md#settings), a potem zakładki „**Ochrona**”.
+1. Użyj komendy `/backup` albo [komendy `/settings`](../setup.md#settings), a potem zakładki „**Narzędzia**”.
 2. W `/settings` kliknij „**Skonfiguruj**” obok „**Kopie zapasowe**”.
 
-Menu wyświetla kopie zapasowe serwera, a przy każdej jej nazwę, datę, liczbę kanałów i ról, identyfikator (na przykład `b_4J3`) i osobę, która ją utworzyła. Pokazuje też, [kto może przywracać](#access), oraz [historię przywróceń](#history).
+Menu wyświetla kopie zapasowe serwera, a przy każdej jej nazwę, datę, liczbę kanałów i ról, identyfikator (na przykład `b_4J3`) i osobę, która ją utworzyła. Ikona pojawia się za nazwą kopii zapasowej, gdy serwer zmienił się od tego czasu. Menu pokazuje też, [kto może przywracać](#access), oraz [historię przywróceń](#history).
 
 Tworzenie, zmiana nazwy i usuwanie kopii zapasowej wymagają uprawnienia „**Administrator**”.
 
@@ -36,7 +36,7 @@ RaidProtect nie kopiuje obrazów: emoji, naklejka, dźwięk lub ikona serwera wr
 
 Kliknij „**Otwórz**” obok kopii zapasowej, aby zobaczyć jej datę, osobę, która ją utworzyła, i zawartość (kategorie, kanały, role).
 
-Sekcja „**Od tej kopii**” zlicza, co zmieniło się na serwerze od tego czasu: kanały i role utworzone, usunięte lub zmienione, zmienione ustawienia serwera, zmieniona kolejność kanałów lub ról.
+Sekcja „**Od tej kopii**” zlicza, co zmieniło się na serwerze od tego czasu: kanały i role utworzone, usunięte lub zmienione, zmienione ustawienia serwera, zmieniona kolejność kanałów lub ról, zmienione emoji, naklejki i dźwięki.
 
 Trzy przyciski:
 
@@ -72,9 +72,14 @@ Emoji, naklejki, dźwięki i obrazy serwera wracają tylko przy pełnym przywrac
 Zanim cokolwiek ruszy, podgląd mówi, czego nie da się zrobić:
 
 - rola umieszczona nad rolą RaidProtect nie może być ani odtworzona, ani zmieniona, ani usunięta. Podnieś rolę RaidProtect, a potem kliknij „**Odśwież**”;
+- rola umieszczona nad Twoją najwyższą rolą nie może zostać przez Ciebie ani odtworzona, ani zmieniona, ani usunięta. Może to zrobić właściciel serwera lub członek z wyższą rolą;
+- role RaidProtect zachowują swoje obecne uprawnienia i nigdy nie są usuwane;
 - roli bota, integracji lub boostów nie da się odtworzyć: tworzy ją tylko Discord;
 - serwer społeczności zawsze zachowuje kanał z zasadami i kanał z aktualizacjami;
-- RaidProtect nie nadaje uprawnienia, którego sam nie ma, i nie odbiera uprawnienia, którego nie ma.
+- RaidProtect nie nadaje uprawnienia, którego sam nie ma, i nie odbiera uprawnienia, którego nie ma;
+- jeśli kanały ustawiają „**Zarządzaj uprawnieniami**” w swoich overrides, RaidProtect potrzebuje uprawnienia „**Administrator**”: Discord pozwala na to tylko administratorowi. Nadaj je roli RaidProtect w Ustawienia serwera > Role, a potem uruchom podgląd ponownie.
+
+Podgląd ostrzega też, gdy odtworzona lub zmieniona rola otrzyma niebezpieczne uprawnienia, a zwłaszcza gdy otrzymują je **wszyscy członkowie serwera** (@everyone). Kontynuuj tylko wtedy, gdy wiesz, skąd pochodzą te uprawnienia.
 
 Informuje też, kiedy odtworzony kanał będzie pusty i które ustawienia RaidProtect pójdą za odtworzonymi elementami.
 

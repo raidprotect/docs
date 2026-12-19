@@ -7,10 +7,10 @@ A **backup** saves the structure of your server at a given moment: categories, c
 
 ## ⚙️ Open the backups {#open}
 
-1. Run the `/backup` command, or the [`/settings` command](../setup.md#settings) and then the "**Protection**" tab.
+1. Run the `/backup` command, or the [`/settings` command](../setup.md#settings) and then the "**Utilities**" tab.
 2. In `/settings`, click "**Configure**" next to "**Backups**".
 
-The menu lists the server's backups, each with its name, date, number of channels and roles, its ID (like `b_4J3`) and the person who created it. It also shows [who can restore](#access) and the [restore history](#history).
+The menu lists the server's backups, each with its name, date, number of channels and roles, its ID (like `b_4J3`) and the person who created it. An icon follows a backup's name when the server has changed since. The menu also shows [who can restore](#access) and the [restore history](#history).
 
 Creating, renaming and deleting a backup requires the "**Administrator**" permission.
 
@@ -36,7 +36,7 @@ RaidProtect does not copy images: an emoji, a sticker, a sound or the server ico
 
 Click "**Open**" next to a backup to see its date, the person who created it and its content (categories, channels, roles).
 
-The "**Since this backup**" part counts what has changed on the server since: channels and roles created, deleted or edited, server settings edited, channel or role order changed.
+The "**Since this backup**" part counts what has changed on the server since: channels and roles created, deleted or edited, server settings edited, channel or role order changed, emojis, stickers and sounds edited.
 
 Three buttons:
 
@@ -72,9 +72,14 @@ Emojis, stickers, sounds and server images only come back with a full restore.
 Before launching anything, the preview says what cannot be done:
 
 - a role placed above RaidProtect's role can be neither recreated, nor edited, nor deleted. Move RaidProtect's role up, then click "**Refresh**";
+- a role placed above your highest role can be neither recreated, nor edited, nor deleted by you. The server owner, or a member placed higher, can do it;
+- RaidProtect's roles keep their current permissions and are never deleted;
 - the role of a bot, an integration or boosts is not recreated: only Discord creates it;
 - a community server always keeps its rules channel and its updates channel;
-- RaidProtect does not give a permission it does not have itself, and does not remove a permission it does not have.
+- RaidProtect does not give a permission it does not have itself, and does not remove a permission it does not have;
+- if channels set "**Manage Permissions**" in their overrides, RaidProtect needs the "**Administrator**" permission: Discord only lets an administrator do this. Give it to RaidProtect's role in Server Settings > Roles, then run the preview again.
+
+The preview also warns when a recreated or edited role is going to receive dangerous permissions, especially when it is **all the server's members** (@everyone) who receive them. Only continue if you know where these permissions come from.
 
 It also says when a recreated channel will be empty, and which RaidProtect settings will follow what is recreated.
 
