@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "[Karşılama mesajı](/docs/features/onboarding#welcome-color) için Discord'un renk seçicisi, `/display` ve bir yaptırımın ayrıntısında \"...\" menüleri.",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "Sunucu yedekleri /backup ile",
+      items: [
+        "[`/backup`](/docs/features/backup) sunucunun kanallarını, rollerini, izinlerini, ayarlarını, emojilerini, çıkartmalarını ve seslerini dondurur.",
+        "Premium olmadan 1 yedek, Premium ile 5 yedek, silinene kadar saklanır.",
+        "[Geri yükleme](/docs/features/backup#restore) bir önizlemeden sonra eksik olanı yeniden oluşturur ya da sunucuyu değiştirir.",
+        "Sahip [kimlerin geri yükleyebileceğini](/docs/features/backup#access) seçer, ayrıca Authentication Manager ile.",
+      ],
+    },
   },
 };
 

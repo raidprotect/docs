@@ -8773,5 +8773,11 @@
   },
   "mockup.v2.native.title": {
     "message": "Discord のフィルター"
+  },
+  "mockup.v2.backup.name": {
+    "message": "バックアップ"
+  },
+  "mockup.v2.backup.value": {
+    "message": "1 件中 0 件"
   }
 }

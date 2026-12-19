@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "Discord spalvų parinkiklis [pasveikinimo žinutei](/docs/features/onboarding#welcome-color) ir „...“ meniu `/display` bei bausmės informacijoje.",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "Serverio atsarginės kopijos su /backup",
+      items: [
+        "[`/backup`](/docs/features/backup) išsaugo serverio kanalus, roles, leidimus, nustatymus, emoji, lipdukus ir garsus.",
+        "1 atsarginė kopija be Premium, 5 su Premium, laikomos, kol jos neištrinamos.",
+        "[Atkūrimas](/docs/features/backup#restore) iš naujo sukuria trūkstamus elementus arba pakeičia serverį, po peržiūros.",
+        "Savininkas pasirenka, [kas gali atkurti](/docs/features/backup#access), papildomai su Authentication Manager.",
+      ],
+    },
   },
 };
 

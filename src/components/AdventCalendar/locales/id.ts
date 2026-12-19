@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "Pemilih warna Discord untuk [pesan sambutan](/docs/features/onboarding#welcome-color), dan menu \"...\" di `/display` dan detail sanksi.",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "Cadangan server dengan /backup",
+      items: [
+        "[`/backup`](/docs/features/backup) menyimpan kanal, peran, izin, pengaturan, emoji, stiker, dan suara server.",
+        "1 cadangan tanpa Premium, 5 dengan Premium, disimpan sampai dihapus.",
+        "[Pemulihan](/docs/features/backup#restore) membuat ulang yang hilang atau mengganti server, setelah pratinjau.",
+        "Pemilik memilih [siapa yang bisa memulihkan](/docs/features/backup#access), dengan tambahan Authentication Manager.",
+      ],
+    },
   },
 };
 

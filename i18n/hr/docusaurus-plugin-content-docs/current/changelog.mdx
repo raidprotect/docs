@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Pogledajte detaljan popis promjena koje su unesene u RaidProtect.
 
+## 3.12.0 Sigurnosne kopije (18. 12. 2026.) {#3-12-0}
+
+Na 18. dan adventskog kalendara RaidProtect sprema strukturu vašeg poslužitelja i vraća je u nekoliko klikova.
+
+- [Sigurnosne kopije](./features/backup.md): `/backup` bilježi kategorije, kanale, uloge, dopuštenja kanala, postavke poslužitelja, emojije, naljepnice i zvukove. Otvara se i iz `/settings` > Zaštita > Sigurnosne kopije.
+- 1 sigurnosna kopija bez Premiuma, 5 uz Premium, čuvaju se dok se ne izbrišu. Svaka se može preimenovati, izbrisati i prikazuje što se od tada promijenilo na poslužitelju.
+- [Vraćanje](./features/backup.md#restore) s obveznim pregledom, u dva načina: ponovno stvaranje onoga što nedostaje ili zamjena poslužitelja (naziv poslužitelja treba prepisati). Izbornik „Elementi” vraća samo odabrane uloge, kanale i kategorije.
+- RaidProtectove postavke koje su upućivale na ponovno stvoren kanal ili ulogu prate promjenu (jail uloga, kanali zapisnika, captcha…).
+- [Tko može vraćati](./features/backup.md#access): prema zadanim postavkama samo vlasnik. Može ga otvoriti administratorima, s autentifikacijom ili bez nje, a Authentication Manager traži se na poslužiteljima koji ga koriste.
+- [Povijest](./features/backup.md#history) 10 posljednjih vraćanja te zapisnici izrađenih, izbrisanih i vraćenih sigurnosnih kopija.
+- Ispravci za veću brzinu i izbjegavanje pogrešaka.
+
 ## 3.11.0 AutoMod Discord (17. 12. 2026.) {#3-11-0}
 
 Na 17. dan adventskog kalendara Discordovi AutoMod filtri podešavaju se iz RaidProtecta.

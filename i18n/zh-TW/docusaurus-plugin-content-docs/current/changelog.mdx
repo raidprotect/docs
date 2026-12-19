@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新內容的詳細清單。
 
+## 3.12.0 備份 (18/12/2026) {#3-12-0}
+
+在降臨曆的第 18 天，RaidProtect 會備份您伺服器的結構，並只需幾次點擊即可還原。
+
+- [備份](./features/backup.md)：`/backup` 會儲存類別、頻道、身分組、頻道權限、伺服器設定、表情符號、貼圖與音效。也可從 `/settings` > 防護 > 備份中開啟。
+- 沒有 Premium 時 1 個備份，使用 Premium 時 5 個，會一直保留到您刪除為止。每個備份都可以重新命名、刪除，並顯示此後伺服器發生了哪些變化。
+- [還原](./features/backup.md#restore)必須先預覽，有兩種模式：重新建立缺少的內容，或取代伺服器（需重新輸入伺服器名稱）。「項目」選單只會還原所選的身分組、頻道與類別。
+- RaidProtect 中指向被重新建立的頻道或身分組的設定會隨之更新（監禁身分組、紀錄頻道、驗證碼等）。
+- [誰可以還原](./features/backup.md#access)：預設只有擁有者。擁有者可以向管理員開放，可選擇是否需要驗證身分；在使用 Authentication Manager 的伺服器上會要求驗證身分。
+- 最近 10 次還原的[歷史紀錄](./features/backup.md#history)，以及備份的建立、刪除與還原紀錄。
+- 一些修正，讓速度更快並避免錯誤。
+
 ## 3.11.0 AutoMod Discord (17/12/2026) {#3-11-0}
 
 在降臨曆的第 17 天，Discord 的 AutoMod 過濾器可以直接在 RaidProtect 中設定。

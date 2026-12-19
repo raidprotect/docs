@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Tässä on yksityiskohtainen luettelo RaidProtectiin tehdyistä muutoksista.
 
+## 3.12.0 Varmuuskopiot (18.12.2026) {#3-12-0}
+
+Adventtikalenterin päivänä 18 RaidProtect tallentaa palvelimesi rakenteen ja palauttaa sen muutamalla napsautuksella.
+
+- [Varmuuskopiot](./features/backup.md): `/backup` tallentaa kategoriat, kanavat, roolit, kanavien oikeudet, palvelimen asetukset, emojit, tarrat ja äänet. Sen voi avata myös kohdasta `/settings` > Suojaus > Varmuuskopiot.
+- 1 varmuuskopio ilman Premiumia, 5 Premiumilla, ja ne säilyvät, kunnes ne poistetaan. Jokaisen voi nimetä uudelleen, poistaa ja nähdä, mikä palvelimella on muuttunut sen jälkeen.
+- [Palautus](./features/backup.md#restore) pakollisella esikatselulla kahdessa tilassa: luo puuttuva uudelleen tai korvaa palvelin (palvelimen nimi kirjoitetaan uudelleen). ”Kohteet”-valikko palauttaa vain valitut roolit, kanavat ja kategoriat.
+- RaidProtectin asetukset, jotka viittasivat uudelleen luotuun kanavaan tai rooliin, seuraavat sitä (jail-rooli, lokien kanavat, captcha…).
+- [Kuka voi palauttaa](./features/backup.md#access): oletuksena vain omistaja. Hän voi avata sen ylläpitäjille tunnistautumisen kanssa tai ilman, ja Authentication Manageria pyydetään palvelimilla, jotka sitä käyttävät.
+- [Historia](./features/backup.md#history) 10 viimeisestä palautuksesta sekä lokit luoduista, poistetuista ja palautetuista varmuuskopioista.
+- Korjauksia nopeuden parantamiseksi ja virheiden välttämiseksi.
+
 ## 3.11.0 AutoMod Discord (17.12.2026) {#3-11-0}
 
 Adventtikalenterin päivänä 17 Discordin AutoMod-suodattimet säädetään RaidProtectista.

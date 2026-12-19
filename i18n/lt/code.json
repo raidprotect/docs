@@ -8773,5 +8773,11 @@
   },
   "mockup.v2.native.title": {
     "message": "Discord filtrai"
+  },
+  "mockup.v2.backup.name": {
+    "message": "Atsarginės kopijos"
+  },
+  "mockup.v2.backup.value": {
+    "message": "0 atsarginių kopijų iš 1"
   }
 }

@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "Selectorul de culori Discord pentru [mesajul de bun venit](/docs/features/onboarding#welcome-color) și meniuri „...” în `/display` și în detaliile unei sancțiuni.",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "Copiile de rezervă ale serverului cu /backup",
+      items: [
+        "[`/backup`](/docs/features/backup) salvează canalele, rolurile, permisiunile, setările, emoji-urile, stickerele și sunetele serverului.",
+        "1 copie de rezervă fără Premium, 5 cu Premium, păstrate până la ștergere.",
+        "[Restaurarea](/docs/features/backup#restore) recreează ce lipsește sau înlocuiește serverul, după o previzualizare.",
+        "Proprietarul alege [cine poate restaura](/docs/features/backup#access), cu Authentication Manager în plus.",
+      ],
+    },
   },
 };
 

@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Bekijk de gedetailleerde lijst met wijzigingen die in RaidProtect zijn doorgevoerd.
 
+## 3.12.0 Back-ups (18-12-2026) {#3-12-0}
+
+Op dag 18 van de adventskalender maakt RaidProtect een back-up van de structuur van je server en herstelt die in een paar klikken.
+
+- [Back-ups](./features/backup.md): `/backup` legt categorieën, kanalen, rollen, kanaalmachtigingen, serverinstellingen, emoji's, stickers en geluiden vast. Het opent ook vanuit `/settings` > Bescherming > Back-ups.
+- 1 back-up zonder Premium, 5 met Premium, bewaard tot ze worden verwijderd. Elke back-up kun je hernoemen, verwijderen en laat zien wat er sindsdien op de server is veranderd.
+- [Herstel](./features/backup.md#restore) met een verplichte voorvertoning, in twee modi: opnieuw aanmaken wat ontbreekt, of de server vervangen (de naam van de server moet worden overgetypt). Het menu “Items” herstelt alleen de gekozen rollen, kanalen en categorieën.
+- De instellingen van RaidProtect die naar een opnieuw aangemaakt kanaal of een opnieuw aangemaakte rol verwezen, gaan ermee mee (jailrol, logkanalen, captcha…).
+- [Wie mag herstellen](./features/backup.md#access): standaard alleen de eigenaar. Die kan het openstellen voor beheerders, met of zonder authenticatie, en de Authentication Manager wordt gevraagd op servers die hem gebruiken.
+- [Geschiedenis](./features/backup.md#history) van de laatste 10 herstellen, en logs van de back-ups die worden gemaakt, verwijderd en hersteld.
+- Verbeteringen voor meer snelheid en om fouten te voorkomen.
+
 ## 3.11.0 AutoMod Discord (17-12-2026) {#3-11-0}
 
 Op dag 17 van de Adventskalender stel je de AutoMod-filters van Discord in vanuit RaidProtect.

@@ -7,6 +7,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descubre la lista detallada de cambios realizados en RaidProtect.
 
+## 3.12.0 Copias de seguridad (18/12/2026) {#3-12-0}
+
+En el día 18 del calendario de Adviento, RaidProtect guarda la estructura de tu servidor y la restaura en unos clics.
+
+- [Copias de seguridad](./features/backup.md): `/backup` guarda las categorías, canales, roles, permisos de los canales, ajustes del servidor, emojis, stickers y sonidos. También se abre desde `/settings` > Protección > Copias de seguridad.
+- 1 copia sin Premium, 5 con Premium, conservadas hasta que se eliminan. Cada una se renombra, se elimina y muestra lo que ha cambiado en el servidor desde entonces.
+- [Restauración](./features/backup.md#restore) con vista previa obligatoria, en dos modos: recrear lo que falta, o reemplazar el servidor (hay que copiar el nombre del servidor). El menú “Elementos” solo restaura los roles, canales y categorías elegidos.
+- Los ajustes de RaidProtect que apuntaban a un canal o un rol recreado lo siguen (rol de jail, canales de los logs, captcha...).
+- [Quién puede restaurar](./features/backup.md#access): el propietario solo por defecto. Puede abrirlo a los administradores, con o sin autenticación, y el Authentication Manager se exige en los servidores que lo usan.
+- [Historial](./features/backup.md#history) de las 10 últimas restauraciones, y logs de las copias creadas, eliminadas y restauradas.
+- Correcciones para ganar rapidez y evitar errores.
+
 ## 3.11.0 AutoMod Discord (17/12/2026) {#3-11-0}
 
 En el día 17 del calendario de Adviento, los filtros del AutoMod de Discord se ajustan desde RaidProtect.

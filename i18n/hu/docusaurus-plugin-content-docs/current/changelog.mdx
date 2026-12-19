@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Ismerd meg a RaidProtecten végrehajtott módosítások részletes listáját.
 
+## 3.12.0 Mentések (2026. 12. 18.) {#3-12-0}
+
+Az adventi naptár 18. napján a RaidProtect elmenti a szervered szerkezetét, és néhány kattintással visszaállítja.
+
+- [Mentések](./features/backup.md): a `/backup` rögzíti a kategóriákat, csatornákat, szerepköröket, csatornajogosultságokat, szerverbeállításokat, emojikat, matricákat és hangokat. A `/settings` > Védelem > Mentések menüpontból is megnyitható.
+- 1 mentés Prémium nélkül, 5 a Prémiummal, a törlésükig megőrizve. Mindegyik átnevezhető, törölhető, és megmutatja, mi változott azóta a szerveren.
+- [Visszaállítás](./features/backup.md#restore) kötelező előnézettel, két módban: a hiányzó újralétrehozása, vagy a szerver cseréje (a szerver nevét be kell másolni). Az „Elemek” menü csak a kiválasztott szerepköröket, csatornákat és kategóriákat állítja vissza.
+- A RaidProtect azon beállításai, amelyek egy újra létrehozott csatornát vagy szerepkört céloztak, követik azt (jail-szerepkör, naplócsatornák, captcha…).
+- [Ki állíthat vissza](./features/backup.md#access): alapértelmezés szerint csak a tulajdonos. Megnyithatja az adminisztrátorok előtt, hitelesítéssel vagy anélkül, és az Authentication Managert kéri azokon a szervereken, amelyek használják.
+- Az utolsó 10 visszaállítás [előzményei](./features/backup.md#history), és naplók a létrehozott, törölt és visszaállított mentésekről.
+- Javítások a gyorsabb működésért és a hibák elkerüléséért.
+
 ## 3.11.0 AutoMod Discord (2026. 12. 17.) {#3-11-0}
 
 Az adventi naptár 17. napján a Discord AutoMod szűrői a RaidProtectből állíthatók be.

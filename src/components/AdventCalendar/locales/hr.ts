@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "Discordov birač boja za [poruku dobrodošlice](/docs/features/onboarding#welcome-color) i izbornici „...” u `/display` i u detaljima sankcije.",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "Sigurnosne kopije poslužitelja naredbom /backup",
+      items: [
+        "[`/backup`](/docs/features/backup) bilježi kanale, uloge, dopuštenja, postavke, emojije, naljepnice i zvukove poslužitelja.",
+        "1 sigurnosna kopija bez Premiuma, 5 uz Premium, čuvaju se dok se ne izbrišu.",
+        "[Vraćanje](/docs/features/backup#restore) ponovno stvara što nedostaje ili zamjenjuje poslužitelj, nakon pregleda.",
+        "Vlasnik bira [tko može vraćati](/docs/features/backup#access), uz dodatni Authentication Manager.",
+      ],
+    },
   },
 };
 

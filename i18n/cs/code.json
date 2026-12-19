@@ -8773,5 +8773,11 @@
   },
   "mockup.v2.native.title": {
     "message": "Filtry Discordu"
+  },
+  "mockup.v2.backup.name": {
+    "message": "Zálohy"
+  },
+  "mockup.v2.backup.value": {
+    "message": "0 záloh z 1"
   }
 }

@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Her finder du den detaljerede liste over de ændringer, der er lavet i RaidProtect.
 
+## 3.12.0 Sikkerhedskopier (18. december 2026) {#3-12-0}
+
+På dag 18 i adventskalenderen tager RaidProtect en sikkerhedskopi af din servers struktur og gendanner den med få klik.
+
+- [Sikkerhedskopier](./features/backup.md): `/backup` fastholder kategorier, kanaler, roller, kanaltilladelser, serverindstillinger, emojis, stickers og lyde. Det åbnes også fra `/settings` > Beskyttelse > Sikkerhedskopier.
+- 1 sikkerhedskopi uden Premium, 5 med Premium, gemt, indtil de slettes. Hver kan omdøbes, slettes og viser, hvad der er ændret på serveren siden da.
+- [Gendannelse](./features/backup.md#restore) med en obligatorisk forhåndsvisning i to tilstande: genopret det, der mangler, eller erstat serveren (serverens navn skal skrives af). Menuen »Elementer« gendanner kun de valgte roller, kanaler og kategorier.
+- RaidProtects indstillinger, der pegede på en genoprettet kanal eller rolle, følger med (jailrolle, logkanaler, captcha…).
+- [Hvem der kan gendanne](./features/backup.md#access): som standard kun ejeren. Ejeren kan åbne det for administratorer, med eller uden autentificering, og Authentification Manager kræves på servere, der bruger det.
+- [Historik](./features/backup.md#history) over de 10 seneste gendannelser og logs over oprettede, slettede og gendannede sikkerhedskopier.
+- Rettelser for at gøre tingene hurtigere og undgå fejl.
+
 ## 3.11.0 AutoMod Discord (17. december 2026) {#3-11-0}
 
 På dag 17 i adventskalenderen kan Discords AutoMod-filtre indstilles fra RaidProtect.

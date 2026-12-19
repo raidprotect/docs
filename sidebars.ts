@@ -78,6 +78,10 @@ const sidebars: SidebarsConfig = {
                 },
                 {
                     type: 'doc',
+                    id: 'features/backup',
+                },
+                {
+                    type: 'doc',
                     id: 'features/sanctions',
                 },
                 {

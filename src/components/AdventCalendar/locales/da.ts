@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "Discords farvevælger til [velkomstbeskeden](/docs/features/onboarding#welcome-color) og \"...\"-menuer i `/display` og i en sanktions detaljer.",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "Serverens sikkerhedskopier med /backup",
+      items: [
+        "[`/backup`](/docs/features/backup) fastholder serverens kanaler, roller, tilladelser, indstillinger, emojis, stickers og lyde.",
+        "1 sikkerhedskopi uden Premium, 5 med Premium, gemt, indtil de slettes.",
+        "[Gendannelsen](/docs/features/backup#restore) genopretter det, der mangler, eller erstatter serveren, efter en forhåndsvisning.",
+        "Ejeren vælger, [hvem der kan gendanne](/docs/features/backup#access), med Authentification Manager oveni.",
+      ],
+    },
   },
 };
 

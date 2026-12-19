@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "[ウェルカムメッセージ](/docs/features/onboarding#welcome-color)にDiscordのカラーピッカー、`/display`と処罰の詳細に「...」メニュー。",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "/backup でサーバーをバックアップ",
+      items: [
+        "[`/backup`](/docs/features/backup)で、サーバーのチャンネル、ロール、権限、設定、絵文字、ステッカー、サウンドを保存できます。",
+        "Premium なしで 1 件、Premium で 5 件まで、削除するまで保管されます。",
+        "[復元](/docs/features/backup#restore)は、プレビューのあと、足りないものを作り直すか、サーバーを置き換えます。",
+        "オーナーが[復元できる人](/docs/features/backup#access)を選べ、Authentication Manager による認証も追加できます。",
+      ],
+    },
   },
 };
 

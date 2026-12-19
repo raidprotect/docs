@@ -56,6 +56,7 @@ function tabRows(tab: Tab, { s, flip }: Ctx): Component[] {
       ];
     case "utilities":
       return [
+        line("iconReset", t("backup.name", "Sauvegardes"), t("backup.value", "0 sauvegarde sur 1"), configure()),
         line("iconTag", t("tagrole.name", "Rôle de Tag"), RO("Tag"), configure("tagrole")),
         line(
           "iconLocking",

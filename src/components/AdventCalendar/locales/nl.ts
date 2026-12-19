@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "De kleurkiezer van Discord voor het [welkomstbericht](/docs/features/onboarding#welcome-color), en \"...\"-menu's in `/display` en in de details van een sanctie.",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "De back-ups van de server met /backup",
+      items: [
+        "[`/backup`](/docs/features/backup) legt de kanalen, rollen, machtigingen, instellingen, emoji's, stickers en geluiden van de server vast.",
+        "1 back-up zonder Premium, 5 met Premium, bewaard tot ze worden verwijderd.",
+        "Het [herstel](/docs/features/backup#restore) maakt opnieuw aan wat ontbreekt of vervangt de server, na een voorvertoning.",
+        "De eigenaar kiest [wie mag herstellen](/docs/features/backup#access), met de Authentication Manager erbovenop.",
+      ],
+    },
   },
 };
 

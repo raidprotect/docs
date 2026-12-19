@@ -179,6 +179,16 @@ const locale: AdventLocale = {
         "[欢迎消息](/docs/features/onboarding#welcome-color)使用 Discord 的颜色选择器，`/display` 和处罚详情中新增“...”菜单。",
       ],
     },
+    18: {
+      emoji: '1398382669112410163',
+      title: "使用 /backup 备份服务器",
+      items: [
+        "[`/backup`](/docs/features/backup)会保存服务器的频道、角色、权限、设置、表情符号、贴纸和音效。",
+        "没有 Premium 时 1 个备份，使用 Premium 时 5 个，会一直保留到您删除为止。",
+        "[恢复](/docs/features/backup#restore)在预览之后重新创建缺少的内容，或替换服务器。",
+        "所有者可以选择[谁可以恢复](/docs/features/backup#access)，并可额外要求 Authentication Manager 验证。",
+      ],
+    },
   },
 };
 
