@@ -21,46 +21,11 @@ Om hem te openen:
 Zolang een filter is uitgeschakeld, staat dat onderaan zijn scherm: “**Het filter is uitgeschakeld**: de regels hierboven gelden niet”, met een knop “**Inschakelen**”.
 :::
 
-## 🛡️ Filters van Discord {#discord}
+## 🖼️ Oplichtingsafbeeldingen {#images}
 
-De **Filters van Discord** zijn de drie filters van de AutoMod van Discord, ingesteld vanuit RaidProtect. Discord past ze zelf toe: het bericht wordt geblokkeerd voordat het wordt verzonden, en niemand ziet het.
+Het filter **Afbeeldingen** verwijdert bekende oplichtingsafbeeldingen (cryptoscams, nepgiveaways, nepreclame voor casino's) en sanctioneert de auteur. Het is **standaard ingeschakeld**, je hoeft niets in te stellen.
 
-- **Vermeldingsspam**: blokkeert een bericht dat te veel leden en rollen tegelijk vermeldt.
-- **Spam**: blokkeert de berichten die Discord als spam herkent. Discord beslist zelf wat spam is.
-- **Gemarkeerde woorden**: blokkeert de woorden uit de lijsten die Discord bijhoudt.
-
-Om ze te openen klik je in de Automod op “**Configureren**” naast “**Filters van Discord**” en kies je een filter. Elk filter schakel je in met zijn schakelaar. Een filter dat nooit is ingesteld, staat standaard uit.
-
-:::warning
-RaidProtect heeft de machtiging **Server beheren** nodig om de AutoMod-regels van Discord aan te maken en te wijzigen.
-:::
-
-### Vermeldingsspam {#discord-mentions}
-
-- “**Vermeldingen per bericht**”: kies maximaal 5, 10, 15, 20, 30 of 50 vermeldingen per bericht (standaard 20), of klik op “**Eigen**” voor een willekeurig aantal van 1 tot 50. Elk lid en elke rol telt één keer.
-- “**Detectie van vermeldingsraids**”: Discord herkent ook vermeldingen die in een reeks over meerdere berichten worden verstuurd. Ze staat standaard aan.
-
-### Gemarkeerde woorden {#discord-words}
-
-- “**Lijsten van Discord**”: vink de lijsten aan die je wilt blokkeren: “**Grof taalgebruik**”, “**Seksuele inhoud**” en “**Scheldwoorden en beledigingen**”. De laatste twee zijn standaard aangevinkt.
-- “**Toegestane woorden**”: woorden die nooit worden geblokkeerd, ook niet als ze op een lijst staan. Eén woord per regel of gescheiden door komma's, maximaal 60 tekens per woord en maximaal 1.000 woorden. De jokertekens `*` van Discord worden geaccepteerd.
-
-### Gemeenschappelijke instellingen {#discord-common}
-
-Elk filter heeft zijn eigen instellingen:
-
-| Instelling | Effect |
-|---|---|
-| “**Uitzonderingen**” | De rollen (maximaal 20) en de kanalen of categorieën (maximaal 25) die het filter laat passeren. Een categorie dekt al haar kanalen. Discord staat niet toe één enkel lid vrij te stellen. |
-| “**Bericht aan de auteur**” | Het bericht dat Discord toont aan de auteur van het geblokkeerde bericht. Laat het leeg om er geen te tonen. |
-| “**Waarschuwingskanaal**” | Het kanaal waar Discord een waarschuwing plaatst met het geblokkeerde bericht. Zonder kanaal is er geen waarschuwing. |
-| “**Sanctie**” | De RaidProtect-sanctie die wordt opgelegd wanneer Discord een bericht blokkeert: waarschuwing, time-out (standaard 10 minuten), mute, jail, kick, softban of ban. “**Geen, alleen bericht geblokkeerd**” legt geen sanctie op. |
-
-Wijzigingen gaan naar Discord wanneer je opslaat.
-
-### Regels die al in Discord bestaan {#discord-existing}
-
-Discord accepteert maar één filter van elk type per server. Als je er al een hebt ingesteld in de serverinstellingen, neemt RaidProtect het over met zijn instellingen en zijn naam: het wijzigt het, het vervangt het nooit.
+Alle details, de sanctie en de afbeeldingencatalogus staan op de pagina [Oplichtingsafbeeldingen](./scam-images.md).
 
 ## ✉️ Berichten {#rules}
 
@@ -135,12 +100,6 @@ RaidProtect heeft de machtiging **Server beheren** nodig om zijn AutoMod-regels 
 RaidProtect wijzigt geen woordregels die door een beheerder of een andere bot zijn gemaakt. Ze staan in “**Regels van andere beheerders**”.
 
 Kies er een in “**Een regel overnemen…**” om hem vanuit RaidProtect te beheren: de woorden, regexen, uitzonderingen en het bericht worden overgenomen, en het origineel wordt verwijderd zodra de regels van RaidProtect zijn aangemaakt. Voeg er een voorbeeld van een te blokkeren bericht aan toe: dat wordt gevraagd zodra de woorden of de regex veranderen.
-
-## 🖼️ Oplichtingsafbeeldingen {#images}
-
-Het filter **Afbeeldingen** verwijdert bekende oplichtingsafbeeldingen (cryptoscams, nepgiveaways, nepreclame voor casino's) en sanctioneert de auteur. Het is **standaard ingeschakeld**, je hoeft niets in te stellen.
-
-Alle details, de sanctie en de afbeeldingencatalogus staan op de pagina [Oplichtingsafbeeldingen](./scam-images.md).
 
 ## 🔗 Andere servers {#servers}
 
@@ -283,6 +242,47 @@ Elk verwijderd bericht wordt vastgelegd in je [moderatielogs](./moderation.mdx#l
 ### Uitzonderingen {#files-ignored}
 
 Klik onderaan het scherm op “**Bewerken**” naast “**Uitzonderingen**” om de rollen en leden te kiezen wier bestanden altijd doorkomen, maximaal 25 per kiezer. Geef een kanaal liever [zijn eigen regel](#files-channels).
+
+## 🛡️ Filters van Discord {#discord}
+
+De **Filters van Discord** zijn de drie filters van de AutoMod van Discord, ingesteld vanuit RaidProtect. Discord past ze zelf toe: het bericht wordt geblokkeerd voordat het wordt verzonden, en niemand ziet het.
+
+- **Vermeldingsspam**: blokkeert een bericht dat te veel leden en rollen tegelijk vermeldt.
+- **Spam**: blokkeert de berichten die Discord als spam herkent. Discord beslist zelf wat spam is.
+- **Gemarkeerde woorden**: blokkeert de woorden uit de lijsten die Discord bijhoudt.
+
+Om ze te openen klik je in de Automod op “**Configureren**” naast “**Filters van Discord**” en kies je een filter. Elk filter schakel je in met zijn schakelaar. Een filter dat nooit is ingesteld, staat standaard uit.
+
+:::warning
+RaidProtect heeft de machtiging **Server beheren** nodig om de AutoMod-regels van Discord aan te maken en te wijzigen.
+:::
+
+### Vermeldingsspam {#discord-mentions}
+
+- “**Vermeldingen per bericht**”: kies maximaal 5, 10, 15, 20, 30 of 50 vermeldingen per bericht (standaard 20), of klik op “**Eigen**” voor een willekeurig aantal van 1 tot 50. Elk lid en elke rol telt één keer.
+- “**Detectie van vermeldingsraids**”: Discord herkent ook vermeldingen die in een reeks over meerdere berichten worden verstuurd. Ze staat standaard aan.
+
+### Gemarkeerde woorden {#discord-words}
+
+- “**Lijsten van Discord**”: vink de lijsten aan die je wilt blokkeren: “**Grof taalgebruik**”, “**Seksuele inhoud**” en “**Scheldwoorden en beledigingen**”. De laatste twee zijn standaard aangevinkt.
+- “**Toegestane woorden**”: woorden die nooit worden geblokkeerd, ook niet als ze op een lijst staan. Eén woord per regel of gescheiden door komma's, maximaal 60 tekens per woord en maximaal 1.000 woorden. De jokertekens `*` van Discord worden geaccepteerd.
+
+### Gemeenschappelijke instellingen {#discord-common}
+
+Elk filter heeft zijn eigen instellingen:
+
+| Instelling | Effect |
+|---|---|
+| “**Uitzonderingen**” | De rollen (maximaal 20) en de kanalen of categorieën (maximaal 25) die het filter laat passeren. Een categorie dekt al haar kanalen. Discord staat niet toe één enkel lid vrij te stellen. |
+| “**Bericht aan de auteur**” | Het bericht dat Discord toont aan de auteur van het geblokkeerde bericht. Laat het leeg om er geen te tonen. |
+| “**Waarschuwingskanaal**” | Het kanaal waar Discord een waarschuwing plaatst met het geblokkeerde bericht. Zonder kanaal is er geen waarschuwing. |
+| “**Sanctie**” | De RaidProtect-sanctie die wordt opgelegd wanneer Discord een bericht blokkeert: waarschuwing, time-out (standaard 10 minuten), mute, jail, kick, softban of ban. “**Geen, alleen bericht geblokkeerd**” legt geen sanctie op. |
+
+Wijzigingen gaan naar Discord wanneer je opslaat.
+
+### Regels die al in Discord bestaan {#discord-existing}
+
+Discord accepteert maar één filter van elk type per server. Als je er al een hebt ingesteld in de serverinstellingen, neemt RaidProtect het over met zijn instellingen en zijn naam: het wijzigt het, het vervangt het nooit.
 
 ## Veelgestelde vragen {#faq}
 

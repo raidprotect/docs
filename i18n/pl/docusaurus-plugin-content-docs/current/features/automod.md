@@ -21,46 +21,11 @@ Aby go otworzyć:
 Dopóki filtr jest wyłączony, dół jego ekranu o tym przypomina: „**Filtr jest wyłączony**: powyższe reguły nie obowiązują”, z przyciskiem „**Włącz**”.
 :::
 
-## 🛡️ Filtry Discorda {#discord}
+## 🖼️ Obrazy oszustw {#images}
 
-**Filtry Discorda** to trzy filtry AutoMod Discorda, ustawiane z poziomu RaidProtect. Discord stosuje je sam: wiadomość jest blokowana, zanim zostanie wysłana, i nikt jej nie widzi.
+Filtr **Obrazy** usuwa znane obrazy oszustw (oszustwa kryptowalutowe, fałszywe giveaway, fałszywe promocje kasyn) i karze ich autora. Jest **domyślnie aktywny**, bez żadnej konfiguracji.
 
-- **Spam wzmianek**: blokuje wiadomość, która wspomina naraz zbyt wielu członków i ról.
-- **Spam**: blokuje wiadomości, które Discord rozpoznaje jako spam. Co jest spamem, decyduje wyłącznie Discord.
-- **Oznaczone słowa**: blokuje słowa z list, które Discord aktualizuje.
-
-Aby je otworzyć, kliknij „**Konfiguruj**” obok „**Filtry Discorda**” w Automodzie, a potem wybierz filtr. Każdy filtr włączasz jego przełącznikiem. Filtr, który nigdy nie był ustawiany, startuje wyłączony.
-
-:::warning
-RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**, aby tworzyć i zmieniać reguły AutoMod Discorda.
-:::
-
-### Spam wzmianek {#discord-mentions}
-
-- „**Wzmianki na wiadomość**”: wybierz co najwyżej 5, 10, 15, 20, 30 lub 50 wzmianek na wiadomość (domyślnie 20) albo kliknij „**Niestandardowy**”, aby podać dowolną liczbę od 1 do 50. Każdy członek i każda rola liczą się raz.
-- „**Wykrywanie rajdów wzmianek**”: Discord wykrywa też wzmianki wysyłane seriami w wielu wiadomościach. Jest włączone domyślnie.
-
-### Oznaczone słowa {#discord-words}
-
-- „**Listy Discorda**”: zaznacz listy do blokowania: „**Wulgaryzmy**”, „**Treści seksualne**” i „**Obelgi i wyzwiska**”. Dwie ostatnie są domyślnie zaznaczone.
-- „**Dozwolone słowa**”: słowa nigdy niezablokowane, nawet jeśli są na liście. Jedno słowo na linię lub po przecinku, co najwyżej 60 znaków na słowo i co najwyżej 1 000 słów. Dżokery `*` Discorda są akceptowane.
-
-### Ustawienia wspólne {#discord-common}
-
-Każdy filtr ma własne ustawienia:
-
-| Ustawienie | Działanie |
-|---|---|
-| „**Wyjątki**” | Role (co najwyżej 20) oraz kanały lub kategorie (co najwyżej 25), które filtr przepuszcza. Kategoria obejmuje wszystkie swoje kanały. Discord nie pozwala wykluczyć pojedynczego członka. |
-| „**Komunikat dla autora**” | Komunikat, który Discord wyświetla autorowi zablokowanej wiadomości. Zostaw puste, aby nic nie wyświetlać. |
-| „**Kanał alertu**” | Kanał, w którym Discord publikuje alert z zablokowaną wiadomością. Bez kanału nie ma alertu. |
-| „**Kara**” | Kara RaidProtect nakładana, gdy Discord blokuje wiadomość: ostrzeżenie, timeout (domyślnie 10 minut), wyciszenie, jail, wyrzucenie, softban lub ban. „**Brak, tylko zablokowana wiadomość**” nie nakłada kary. |
-
-Zmiany trafiają do Discorda po zapisaniu.
-
-### Reguły już utworzone w Discordzie {#discord-existing}
-
-Discord przyjmuje tylko jeden filtr każdego typu na serwer. Jeśli ustawiłeś już któryś w ustawieniach serwera, RaidProtect przejmuje go wraz z jego ustawieniami i nazwą: zmienia go, nigdy nie zastępuje.
+Wszystkie szczegóły, kara i katalog obrazów są na stronie [Obrazy oszustw](./scam-images.md).
 
 ## ✉️ Wiadomości {#rules}
 
@@ -135,12 +100,6 @@ RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**, aby tworzyć swoje r
 RaidProtect nie zmienia reguł słów utworzonych przez administratora lub innego bota. Są wymienione w „**Reguły innych administratorów**”.
 
 Wybierz jedną z nich w „**Przejmij regułę…**”, aby zarządzać nią z RaidProtect: jej słowa, regex, wyjątki i komunikat zostają przejęte, a oryginał jest usuwany po utworzeniu reguł RaidProtect. Dodaj do niej przykład wiadomości do zablokowania: będzie wymagany, gdy tylko zmienią się jej słowa lub regex.
-
-## 🖼️ Obrazy oszustw {#images}
-
-Filtr **Obrazy** usuwa znane obrazy oszustw (oszustwa kryptowalutowe, fałszywe giveaway, fałszywe promocje kasyn) i karze ich autora. Jest **domyślnie aktywny**, bez żadnej konfiguracji.
-
-Wszystkie szczegóły, kara i katalog obrazów są na stronie [Obrazy oszustw](./scam-images.md).
 
 ## 🔗 Inne serwery {#servers}
 
@@ -283,6 +242,47 @@ Każda usunięta wiadomość jest odnotowywana w Twoich [logach moderacji](./mo
 ### Wyjątki {#files-ignored}
 
 Na dole ekranu kliknij „**Edytuj**” obok „**Wyjątki**”, aby wybrać role i członków, których pliki zawsze przechodzą, maksymalnie 25 dla każdego selektora. Dla kanału lepiej nadaj mu [własną regułę](#files-channels).
+
+## 🛡️ Filtry Discorda {#discord}
+
+**Filtry Discorda** to trzy filtry AutoMod Discorda, ustawiane z poziomu RaidProtect. Discord stosuje je sam: wiadomość jest blokowana, zanim zostanie wysłana, i nikt jej nie widzi.
+
+- **Spam wzmianek**: blokuje wiadomość, która wspomina naraz zbyt wielu członków i ról.
+- **Spam**: blokuje wiadomości, które Discord rozpoznaje jako spam. Co jest spamem, decyduje wyłącznie Discord.
+- **Oznaczone słowa**: blokuje słowa z list, które Discord aktualizuje.
+
+Aby je otworzyć, kliknij „**Konfiguruj**” obok „**Filtry Discorda**” w Automodzie, a potem wybierz filtr. Każdy filtr włączasz jego przełącznikiem. Filtr, który nigdy nie był ustawiany, startuje wyłączony.
+
+:::warning
+RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**, aby tworzyć i zmieniać reguły AutoMod Discorda.
+:::
+
+### Spam wzmianek {#discord-mentions}
+
+- „**Wzmianki na wiadomość**”: wybierz co najwyżej 5, 10, 15, 20, 30 lub 50 wzmianek na wiadomość (domyślnie 20) albo kliknij „**Niestandardowy**”, aby podać dowolną liczbę od 1 do 50. Każdy członek i każda rola liczą się raz.
+- „**Wykrywanie rajdów wzmianek**”: Discord wykrywa też wzmianki wysyłane seriami w wielu wiadomościach. Jest włączone domyślnie.
+
+### Oznaczone słowa {#discord-words}
+
+- „**Listy Discorda**”: zaznacz listy do blokowania: „**Wulgaryzmy**”, „**Treści seksualne**” i „**Obelgi i wyzwiska**”. Dwie ostatnie są domyślnie zaznaczone.
+- „**Dozwolone słowa**”: słowa nigdy niezablokowane, nawet jeśli są na liście. Jedno słowo na linię lub po przecinku, co najwyżej 60 znaków na słowo i co najwyżej 1 000 słów. Dżokery `*` Discorda są akceptowane.
+
+### Ustawienia wspólne {#discord-common}
+
+Każdy filtr ma własne ustawienia:
+
+| Ustawienie | Działanie |
+|---|---|
+| „**Wyjątki**” | Role (co najwyżej 20) oraz kanały lub kategorie (co najwyżej 25), które filtr przepuszcza. Kategoria obejmuje wszystkie swoje kanały. Discord nie pozwala wykluczyć pojedynczego członka. |
+| „**Komunikat dla autora**” | Komunikat, który Discord wyświetla autorowi zablokowanej wiadomości. Zostaw puste, aby nic nie wyświetlać. |
+| „**Kanał alertu**” | Kanał, w którym Discord publikuje alert z zablokowaną wiadomością. Bez kanału nie ma alertu. |
+| „**Kara**” | Kara RaidProtect nakładana, gdy Discord blokuje wiadomość: ostrzeżenie, timeout (domyślnie 10 minut), wyciszenie, jail, wyrzucenie, softban lub ban. „**Brak, tylko zablokowana wiadomość**” nie nakłada kary. |
+
+Zmiany trafiają do Discorda po zapisaniu.
+
+### Reguły już utworzone w Discordzie {#discord-existing}
+
+Discord przyjmuje tylko jeden filtr każdego typu na serwer. Jeśli ustawiłeś już któryś w ustawieniach serwera, RaidProtect przejmuje go wraz z jego ustawieniami i nazwą: zmienia go, nigdy nie zastępuje.
 
 ## Często zadawane pytania {#faq}
 

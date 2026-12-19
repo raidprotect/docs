@@ -21,46 +21,11 @@ Kaip jį atidaryti:
 Kol filtras išjungtas, apatinėje jo ekrano dalyje apie tai primenama: „**Filtras išjungtas**: aukščiau esančios taisyklės netaikomos“, su mygtuku „**Įjungti**“.
 :::
 
-## 🛡️ Discord filtrai {#discord}
+## 🖼️ Sukčiavimo paveikslėliai {#images}
 
-**Discord filtrai** yra trys Discord AutoMod filtrai, nustatomi iš RaidProtect. Discord juos taiko pats: žinutė užblokuojama prieš išsiunčiant ir niekas jos nemato.
+Filtras **Vaizdai** ištrina žinomus sukčiavimo paveikslėlius (kriptovaliutų sukčiavimą, netikrus giveaway, netikras kazino akcijas) ir baudžia jų autorių. Jis **įjungtas pagal numatytuosius nustatymus**, nieko nekonfigūruojant.
 
-- **Paminėjimų šlamštas**: blokuoja žinutę, kuri vienu metu mini per daug narių ir rolių.
-- **Šlamštas**: blokuoja žinutes, kurias Discord atpažįsta kaip šlamštą. Discord pats sprendžia, kas yra šlamštas.
-- **Pažymėti žodžiai**: blokuoja žodžius iš sąrašų, kuriuos tvarko Discord.
-
-Kad juos atidarytumėte, Automod spustelėkite „**Konfigūruoti**“ šalia „**Discord filtrai**“, tada pasirinkite filtrą. Kiekvienas filtras įjungiamas savo jungikliu. Niekada nenustatytas filtras pradeda išjungtas.
-
-:::warning
-RaidProtect reikia leidimo **Tvarkyti serverį**, kad galėtų kurti ir keisti Discord AutoMod taisykles.
-:::
-
-### Paminėjimų šlamštas {#discord-mentions}
-
-- „**Paminėjimai žinutėje**“: pasirinkite daugiausia 5, 10, 15, 20, 30 arba 50 paminėjimų žinutėje (numatyta 20) arba spustelėkite „**Pasirinktinis**“ bet kuriam skaičiui nuo 1 iki 50. Kiekvienas narys ir kiekviena rolė skaičiuojami po kartą.
-- „**Paminėjimų atakų aptikimas**“: Discord aptinka ir paminėjimus, siunčiamus serija per kelias žinutes. Jis įjungtas pagal numatytuosius nustatymus.
-
-### Pažymėti žodžiai {#discord-words}
-
-- „**Discord sąrašai**“: pažymėkite blokuotinus sąrašus, „**Keiksmažodžiai**“, „**Seksualinis turinys**“ ir „**Įžeidimai ir keiksmai**“. Paskutiniai du pažymėti pagal numatytuosius nustatymus.
-- „**Leidžiami žodžiai**“: žodžiai, kurie niekada neblokuojami, net jei yra sąraše. Žodis eilutėje arba atskirti kableliais, ne daugiau kaip 60 simbolių žodžiui ir ne daugiau kaip 1 000 žodžių. Discord pakaitos simboliai `*` leidžiami.
-
-### Bendri nustatymai {#discord-common}
-
-Kiekvienas filtras turi savo nustatymus:
-
-| Nustatymas | Poveikis |
-|---|---|
-| „**Išimtys**“ | Rolės (ne daugiau kaip 20) ir kanalai ar kategorijos (ne daugiau kaip 25), kuriuos filtras praleidžia. Kategorija apima visus savo kanalus. Discord neleidžia padaryti išimties vienam nariui. |
-| „**Žinutė autoriui**“ | Žinutė, kurią Discord rodo užblokuotos žinutės autoriui. Palikite tuščią, kad nebūtų rodoma jokia. |
-| „**Įspėjimo kanalas**“ | Kanalas, kuriame Discord paskelbia įspėjimą su užblokuota žinute. Be kanalo įspėjimo nėra. |
-| „**Sankcija**“ | RaidProtect sankcija, taikoma, kai Discord užblokuoja žinutę: įspėjimas, timeout (numatyta 10 minučių), mute, jail, pašalinimas, softban arba blokavimas. „**Nėra, tik užblokuojama žinutė**“ nebaudžia. |
-
-Pakeitimai siunčiami į Discord, kai išsaugote.
-
-### Jau Discord sukurtos taisyklės {#discord-existing}
-
-Discord priima tik po vieną kiekvieno tipo filtrą serveriui. Jei jau nustatėte kurį nors serverio nustatymuose, RaidProtect jį perima su jo nustatymais ir pavadinimu: jį keičia, niekada nepakeičia kitu.
+Visa informacija, sankcija ir paveikslėlių katalogas pateikiami puslapyje [Sukčiavimo paveikslėliai](./scam-images.md).
 
 ## ✉️ Žinutės {#rules}
 
@@ -135,12 +100,6 @@ RaidProtect reikia leidimo **Tvarkyti serverį**, kad sukurtų savo AutoMod tais
 RaidProtect nekeičia žodžių taisyklių, kurias sukūrė administratorius ar kitas botas. Jos išvardytos skiltyje „**Kitų administratorių taisyklės**“.
 
 Pasirinkite vieną skiltyje „**Perimti taisyklę…**“, kad valdytumėte ją per RaidProtect: perimami jos žodžiai, regex, išimtys ir žinutė, o originalas ištrinamas, kai sukuriamos RaidProtect taisyklės. Pridėkite jai blokuotinos žinutės pavyzdį: jo bus paprašyta, vos pasikeis jos žodžiai ar regex.
-
-## 🖼️ Sukčiavimo paveikslėliai {#images}
-
-Filtras **Vaizdai** ištrina žinomus sukčiavimo paveikslėlius (kriptovaliutų sukčiavimą, netikrus giveaway, netikras kazino akcijas) ir baudžia jų autorių. Jis **įjungtas pagal numatytuosius nustatymus**, nieko nekonfigūruojant.
-
-Visa informacija, sankcija ir paveikslėlių katalogas pateikiami puslapyje [Sukčiavimo paveikslėliai](./scam-images.md).
 
 ## 🔗 Kiti serveriai {#servers}
 
@@ -283,6 +242,47 @@ Kiekviena ištrinta žinutė įrašoma į Jūsų [moderavimo žurnalus](./modera
 ### Išimtys {#files-ignored}
 
 Ekrano apačioje spustelėkite „**Keisti**“ šalia „**Išimtys**“, kad pasirinktumėte roles ir narius, kurių failai praleidžiami visada, daugiausia 25 kiekviename parinkiklyje. Kanalui geriau suteikite [jo paties taisyklę](#files-channels).
+
+## 🛡️ Discord filtrai {#discord}
+
+**Discord filtrai** yra trys Discord AutoMod filtrai, nustatomi iš RaidProtect. Discord juos taiko pats: žinutė užblokuojama prieš išsiunčiant ir niekas jos nemato.
+
+- **Paminėjimų šlamštas**: blokuoja žinutę, kuri vienu metu mini per daug narių ir rolių.
+- **Šlamštas**: blokuoja žinutes, kurias Discord atpažįsta kaip šlamštą. Discord pats sprendžia, kas yra šlamštas.
+- **Pažymėti žodžiai**: blokuoja žodžius iš sąrašų, kuriuos tvarko Discord.
+
+Kad juos atidarytumėte, Automod spustelėkite „**Konfigūruoti**“ šalia „**Discord filtrai**“, tada pasirinkite filtrą. Kiekvienas filtras įjungiamas savo jungikliu. Niekada nenustatytas filtras pradeda išjungtas.
+
+:::warning
+RaidProtect reikia leidimo **Tvarkyti serverį**, kad galėtų kurti ir keisti Discord AutoMod taisykles.
+:::
+
+### Paminėjimų šlamštas {#discord-mentions}
+
+- „**Paminėjimai žinutėje**“: pasirinkite daugiausia 5, 10, 15, 20, 30 arba 50 paminėjimų žinutėje (numatyta 20) arba spustelėkite „**Pasirinktinis**“ bet kuriam skaičiui nuo 1 iki 50. Kiekvienas narys ir kiekviena rolė skaičiuojami po kartą.
+- „**Paminėjimų atakų aptikimas**“: Discord aptinka ir paminėjimus, siunčiamus serija per kelias žinutes. Jis įjungtas pagal numatytuosius nustatymus.
+
+### Pažymėti žodžiai {#discord-words}
+
+- „**Discord sąrašai**“: pažymėkite blokuotinus sąrašus, „**Keiksmažodžiai**“, „**Seksualinis turinys**“ ir „**Įžeidimai ir keiksmai**“. Paskutiniai du pažymėti pagal numatytuosius nustatymus.
+- „**Leidžiami žodžiai**“: žodžiai, kurie niekada neblokuojami, net jei yra sąraše. Žodis eilutėje arba atskirti kableliais, ne daugiau kaip 60 simbolių žodžiui ir ne daugiau kaip 1 000 žodžių. Discord pakaitos simboliai `*` leidžiami.
+
+### Bendri nustatymai {#discord-common}
+
+Kiekvienas filtras turi savo nustatymus:
+
+| Nustatymas | Poveikis |
+|---|---|
+| „**Išimtys**“ | Rolės (ne daugiau kaip 20) ir kanalai ar kategorijos (ne daugiau kaip 25), kuriuos filtras praleidžia. Kategorija apima visus savo kanalus. Discord neleidžia padaryti išimties vienam nariui. |
+| „**Žinutė autoriui**“ | Žinutė, kurią Discord rodo užblokuotos žinutės autoriui. Palikite tuščią, kad nebūtų rodoma jokia. |
+| „**Įspėjimo kanalas**“ | Kanalas, kuriame Discord paskelbia įspėjimą su užblokuota žinute. Be kanalo įspėjimo nėra. |
+| „**Sankcija**“ | RaidProtect sankcija, taikoma, kai Discord užblokuoja žinutę: įspėjimas, timeout (numatyta 10 minučių), mute, jail, pašalinimas, softban arba blokavimas. „**Nėra, tik užblokuojama žinutė**“ nebaudžia. |
+
+Pakeitimai siunčiami į Discord, kai išsaugote.
+
+### Jau Discord sukurtos taisyklės {#discord-existing}
+
+Discord priima tik po vieną kiekvieno tipo filtrą serveriui. Jei jau nustatėte kurį nors serverio nustatymuose, RaidProtect jį perima su jo nustatymais ir pavadinimu: jį keičia, niekada nepakeičia kitu.
 
 ## Dažniausiai užduodami klausimai {#faq}
 

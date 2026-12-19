@@ -21,46 +21,11 @@ Açmak için:
 Bir filtre devre dışı olduğu sürece, ekranının altı bunu hatırlatır: “**Filtre devre dışı**: yukarıdaki kurallar uygulanmıyor”, yanında da bir “**Etkinleştir**” düğmesi bulunur.
 :::
 
-## 🛡️ Discord filtreleri {#discord}
+## 🖼️ Dolandırıcılık görselleri {#images}
 
-**Discord filtreleri**, RaidProtect'ten ayarlanan Discord AutoMod'unun üç filtresidir. Discord bunları kendisi uygular: mesaj gönderilmeden önce engellenir ve kimse onu görmez.
+**Görseller** filtresi bilinen dolandırıcılık görsellerini (kripto dolandırıcılıkları, sahte çekilişler, sahte kumarhane promosyonları) siler ve yazarlarına yaptırım uygular. Hiçbir şey yapılandırmadan **varsayılan olarak etkindir**.
 
-- **Mention spam'i**: aynı anda çok fazla üyeden ve rolden bahseden bir mesajı engeller.
-- **Spam**: Discord'un spam olarak tanıdığı mesajları engeller. Neyin spam olduğuna yalnızca Discord karar verir.
-- **İşaretli kelimeler**: Discord'un güncel tuttuğu listelerdeki kelimeleri engeller.
-
-Bunları açmak için Automod'da “**Discord filtreleri**” yanındaki “**Yapılandır**” düğmesine tıklayın, ardından bir filtre seçin. Her filtre kendi anahtarıyla etkinleştirilir. Hiç ayarlanmamış bir filtre devre dışı başlar.
-
-:::warning
-RaidProtect'in Discord'un AutoMod kurallarını oluşturmak ve düzenlemek için **Sunucuyu Yönet** iznine ihtiyacı vardır.
-:::
-
-### Mention spam'i {#discord-mentions}
-
-- “**Mesaj başına mention**”: mesaj başına en fazla 5, 10, 15, 20, 30 veya 50 mention seçin (varsayılan 20) ya da 1 ile 50 arasında herhangi bir sayı için “**Özel**”e tıklayın. Her üye ve her rol bir kez sayılır.
-- “**Mention baskını tespiti**”: Discord, birden fazla mesaja yayılan ardışık mention'ları da tespit eder. Varsayılan olarak etkindir.
-
-### İşaretli kelimeler {#discord-words}
-
-- “**Discord listeleri**”: engellenecek listeleri işaretleyin: “**Küfürler**”, “**Cinsel içerik**” ve “**Hakaretler**”. Son ikisi varsayılan olarak işaretlidir.
-- “**İzin verilen kelimeler**”: bir listede olsalar bile asla engellenmeyen kelimeler. Satır başına bir kelime ya da virgülle ayrılmış; kelime başına en fazla 60 karakter ve en fazla 1.000 kelime. Discord'un `*` joker karakterleri kabul edilir.
-
-### Ortak ayarlar {#discord-common}
-
-Her filtrenin kendi ayarları vardır:
-
-| Ayar | Etki |
-|---|---|
-| “**İstisnalar**” | Filtrenin geçirdiği roller (en fazla 20) ile kanallar veya kategoriler (en fazla 25). Bir kategori tüm kanallarını kapsar. Discord tek bir üyeyi muaf tutmaya izin vermez. |
-| “**Yazara gösterilen mesaj**” | Discord'un engellenen mesajın yazarına gösterdiği mesaj. Hiçbir şey göstermemek için boş bırakın. |
-| “**Uyarı kanalı**” | Discord'un engellenen mesajla birlikte bir uyarı yayınladığı kanal. Kanal yoksa uyarı da yoktur. |
-| “**Yaptırım**” | Discord bir mesajı engellediğinde uygulanan RaidProtect yaptırımı: uyarı, timeout (varsayılan 10 dakika), mute, jail, atma, softban veya yasaklama. “**Yok, yalnızca mesaj engellenir**” yaptırım uygulamaz. |
-
-Değişiklikler kaydettiğinizde Discord'a gönderilir.
-
-### Discord'da önceden oluşturulmuş kurallar {#discord-existing}
-
-Discord, sunucu başına her türden yalnızca bir filtreye izin verir. Sunucu ayarlarında zaten bir tane ayarladıysanız RaidProtect onu ayarları ve adıyla devralır: onu düzenler, asla değiştirmez.
+Tüm ayrıntılar, yaptırım ve görsel kataloğu [Dolandırıcılık görselleri](./scam-images.md) sayfasındadır.
 
 ## ✉️ Mesajlar {#rules}
 
@@ -135,12 +100,6 @@ RaidProtect'in AutoMod kurallarını oluşturmak için **Sunucuyu Yönet** iznin
 RaidProtect bir yöneticinin ya da başka bir botun oluşturduğu kelime kurallarını değiştirmez. Bunlar “**Diğer yöneticilerin kuralları**” bölümünde listelenir.
 
 RaidProtect'ten yönetmek için “**Bir kuralı devral…**” menüsünden birini seçin: kelimeleri, regex'leri, istisnaları ve mesajı devralınır, orijinali de RaidProtect'in kuralları oluşturulduktan sonra silinir. Ona engellenecek bir mesaj örneği ekleyin: kelimeleri ya da regex'i değiştiği anda istenecektir.
-
-## 🖼️ Dolandırıcılık görselleri {#images}
-
-**Görseller** filtresi bilinen dolandırıcılık görsellerini (kripto dolandırıcılıkları, sahte çekilişler, sahte kumarhane promosyonları) siler ve yazarlarına yaptırım uygular. Hiçbir şey yapılandırmadan **varsayılan olarak etkindir**.
-
-Tüm ayrıntılar, yaptırım ve görsel kataloğu [Dolandırıcılık görselleri](./scam-images.md) sayfasındadır.
 
 ## 🔗 Diğer sunucular {#servers}
 
@@ -283,6 +242,47 @@ Silinen her mesaj; ilgili dosya, kanal ve uzantıyla birlikte [moderasyon loglar
 ### İstisnalar {#files-ignored}
 
 Ekranın altında, dosyaları her zaman geçen rolleri ve üyeleri seçmek için “**İstisnalar**” yanındaki “**Düzenle**”ye tıklayın, her seçici için en fazla 25. Bir kanal için bunun yerine ona [kendi kuralını](#files-channels) verin.
+
+## 🛡️ Discord filtreleri {#discord}
+
+**Discord filtreleri**, RaidProtect'ten ayarlanan Discord AutoMod'unun üç filtresidir. Discord bunları kendisi uygular: mesaj gönderilmeden önce engellenir ve kimse onu görmez.
+
+- **Mention spam'i**: aynı anda çok fazla üyeden ve rolden bahseden bir mesajı engeller.
+- **Spam**: Discord'un spam olarak tanıdığı mesajları engeller. Neyin spam olduğuna yalnızca Discord karar verir.
+- **İşaretli kelimeler**: Discord'un güncel tuttuğu listelerdeki kelimeleri engeller.
+
+Bunları açmak için Automod'da “**Discord filtreleri**” yanındaki “**Yapılandır**” düğmesine tıklayın, ardından bir filtre seçin. Her filtre kendi anahtarıyla etkinleştirilir. Hiç ayarlanmamış bir filtre devre dışı başlar.
+
+:::warning
+RaidProtect'in Discord'un AutoMod kurallarını oluşturmak ve düzenlemek için **Sunucuyu Yönet** iznine ihtiyacı vardır.
+:::
+
+### Mention spam'i {#discord-mentions}
+
+- “**Mesaj başına mention**”: mesaj başına en fazla 5, 10, 15, 20, 30 veya 50 mention seçin (varsayılan 20) ya da 1 ile 50 arasında herhangi bir sayı için “**Özel**”e tıklayın. Her üye ve her rol bir kez sayılır.
+- “**Mention baskını tespiti**”: Discord, birden fazla mesaja yayılan ardışık mention'ları da tespit eder. Varsayılan olarak etkindir.
+
+### İşaretli kelimeler {#discord-words}
+
+- “**Discord listeleri**”: engellenecek listeleri işaretleyin: “**Küfürler**”, “**Cinsel içerik**” ve “**Hakaretler**”. Son ikisi varsayılan olarak işaretlidir.
+- “**İzin verilen kelimeler**”: bir listede olsalar bile asla engellenmeyen kelimeler. Satır başına bir kelime ya da virgülle ayrılmış; kelime başına en fazla 60 karakter ve en fazla 1.000 kelime. Discord'un `*` joker karakterleri kabul edilir.
+
+### Ortak ayarlar {#discord-common}
+
+Her filtrenin kendi ayarları vardır:
+
+| Ayar | Etki |
+|---|---|
+| “**İstisnalar**” | Filtrenin geçirdiği roller (en fazla 20) ile kanallar veya kategoriler (en fazla 25). Bir kategori tüm kanallarını kapsar. Discord tek bir üyeyi muaf tutmaya izin vermez. |
+| “**Yazara gösterilen mesaj**” | Discord'un engellenen mesajın yazarına gösterdiği mesaj. Hiçbir şey göstermemek için boş bırakın. |
+| “**Uyarı kanalı**” | Discord'un engellenen mesajla birlikte bir uyarı yayınladığı kanal. Kanal yoksa uyarı da yoktur. |
+| “**Yaptırım**” | Discord bir mesajı engellediğinde uygulanan RaidProtect yaptırımı: uyarı, timeout (varsayılan 10 dakika), mute, jail, atma, softban veya yasaklama. “**Yok, yalnızca mesaj engellenir**” yaptırım uygulamaz. |
+
+Değişiklikler kaydettiğinizde Discord'a gönderilir.
+
+### Discord'da önceden oluşturulmuş kurallar {#discord-existing}
+
+Discord, sunucu başına her türden yalnızca bir filtreye izin verir. Sunucu ayarlarında zaten bir tane ayarladıysanız RaidProtect onu ayarları ve adıyla devralır: onu düzenler, asla değiştirmez.
 
 ## Sık sorulan sorular {#faq}
 

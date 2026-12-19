@@ -21,46 +21,11 @@ Pour l'ouvrir :
 Tant qu'un filtre est désactivé, le bas de son écran le rappelle : “**Le filtre est désactivé** : les règles ci-dessus ne s'appliquent pas”, avec un bouton “**Activer**”.
 :::
 
-## 🛡️ Filtres de Discord {#discord}
+## 🖼️ Images d'arnaque {#images}
 
-Les **Filtres de Discord** sont les trois filtres de l'AutoMod de Discord, réglés depuis RaidProtect. Discord les applique lui-même : le message est bloqué avant d'être envoyé, et personne ne le voit.
+Le filtre **Images** supprime les images d'arnaque connues (arnaques crypto, faux giveaways, fausses promotions de casinos) et sanctionne leur auteur. Il est **actif par défaut**, sans rien configurer.
 
-- **Spam de mentions** : bloque un message qui mentionne trop de membres et de rôles à la fois.
-- **Spam** : bloque les messages que Discord reconnaît comme du spam. Discord décide seul de ce qui en est.
-- **Mots signalés** : bloque les mots des listes que Discord tient à jour.
-
-Pour les ouvrir, cliquez sur “**Configurer**” à côté de “**Filtres de Discord**” dans l'Automod, puis choisissez un filtre. Chaque filtre s'active avec son interrupteur. Un filtre jamais réglé démarre désactivé.
-
-:::warning
-RaidProtect a besoin de la permission **Gérer le serveur** pour créer et modifier les règles AutoMod de Discord.
-:::
-
-### Spam de mentions {#discord-mentions}
-
-- “**Mentions par message**” : choisissez 5, 10, 15, 20, 30 ou 50 mentions par message au plus (20 par défaut), ou cliquez sur “**Personnalisé**” pour n'importe quel nombre de 1 à 50. Chaque membre et chaque rôle comptent une fois.
-- “**Détection des raids de mentions**” : Discord repère aussi les mentions envoyées en rafale sur plusieurs messages. Elle est activée par défaut.
-
-### Mots signalés {#discord-words}
-
-- “**Listes de Discord**” : cochez les listes à bloquer, “**Grossièretés**”, “**Contenu sexuel**” et “**Insultes et injures**”. Les deux dernières sont cochées par défaut.
-- “**Mots autorisés**” : des mots jamais bloqués, même s'ils sont dans une liste. Un mot par ligne ou séparés par des virgules, 60 caractères au plus par mot et 1 000 mots au plus. Les jokers `*` de Discord sont acceptés.
-
-### Réglages communs {#discord-common}
-
-Chaque filtre a ses propres réglages :
-
-| Réglage | Effet |
-|---|---|
-| “**Exceptions**” | Les rôles (20 au plus) et les salons ou catégories (25 au plus) que le filtre laisse passer. Une catégorie couvre tous ses salons. Discord ne permet pas d'exempter un membre seul. |
-| “**Message à l'auteur**” | Le message que Discord affiche à l'auteur du message bloqué. Laissez vide pour n'en afficher aucun. |
-| “**Salon d'alerte**” | Le salon où Discord poste une alerte avec le message bloqué. Sans salon, pas d'alerte. |
-| “**Sanction**” | La sanction RaidProtect posée quand Discord bloque un message : avertissement, exclusion temporaire (par défaut, 10 minutes), mute, jail, expulsion, softban ou bannissement. “**Aucune, message bloqué seulement**” ne sanctionne pas. |
-
-Les changements partent vers Discord quand vous enregistrez.
-
-### Règles déjà créées dans Discord {#discord-existing}
-
-Discord n'accepte qu'un filtre de chaque type par serveur. Si vous en avez déjà réglé un dans les paramètres du serveur, RaidProtect le reprend avec ses réglages et son nom : il le modifie, il ne le remplace jamais.
+Tout le détail, la sanction et le catalogue d'images sont sur la page [Images d'arnaque](./scam-images.md).
 
 ## ✉️ Messages {#rules}
 
@@ -135,12 +100,6 @@ RaidProtect a besoin de la permission **Gérer le serveur** pour créer ses règ
 RaidProtect ne modifie pas les règles de mots créées par un administrateur ou un autre bot. Elles sont listées dans “**Règles d'autres administrateurs**”.
 
 Choisissez-en une dans “**Adopter une règle…**” pour la gérer depuis RaidProtect : ses mots, regex, exceptions et message sont repris, et l'originale est supprimée une fois les règles de RaidProtect créées. Ajoutez-lui un exemple de message à bloquer : il sera demandé dès que ses mots ou sa regex changeront.
-
-## 🖼️ Images d'arnaque {#images}
-
-Le filtre **Images** supprime les images d'arnaque connues (arnaques crypto, faux giveaways, fausses promotions de casinos) et sanctionne leur auteur. Il est **actif par défaut**, sans rien configurer.
-
-Tout le détail, la sanction et le catalogue d'images sont sur la page [Images d'arnaque](./scam-images.md).
 
 ## 🔗 Autres serveurs {#servers}
 
@@ -283,6 +242,47 @@ Chaque message supprimé est noté dans vos [logs de modération](./moderation.m
 ### Exceptions {#files-ignored}
 
 En bas de l'écran, cliquez sur “**Modifier**” à côté de “**Exceptions**” pour choisir les rôles et les membres dont les fichiers passent toujours, 25 au plus pour chaque sélecteur. Pour un salon, donnez-lui plutôt [sa propre règle](#files-channels).
+
+## 🛡️ Filtres de Discord {#discord}
+
+Les **Filtres de Discord** sont les trois filtres de l'AutoMod de Discord, réglés depuis RaidProtect. Discord les applique lui-même : le message est bloqué avant d'être envoyé, et personne ne le voit.
+
+- **Spam de mentions** : bloque un message qui mentionne trop de membres et de rôles à la fois.
+- **Spam** : bloque les messages que Discord reconnaît comme du spam. Discord décide seul de ce qui en est.
+- **Mots signalés** : bloque les mots des listes que Discord tient à jour.
+
+Pour les ouvrir, cliquez sur “**Configurer**” à côté de “**Filtres de Discord**” dans l'Automod, puis choisissez un filtre. Chaque filtre s'active avec son interrupteur. Un filtre jamais réglé démarre désactivé.
+
+:::warning
+RaidProtect a besoin de la permission **Gérer le serveur** pour créer et modifier les règles AutoMod de Discord.
+:::
+
+### Spam de mentions {#discord-mentions}
+
+- “**Mentions par message**” : choisissez 5, 10, 15, 20, 30 ou 50 mentions par message au plus (20 par défaut), ou cliquez sur “**Personnalisé**” pour n'importe quel nombre de 1 à 50. Chaque membre et chaque rôle comptent une fois.
+- “**Détection des raids de mentions**” : Discord repère aussi les mentions envoyées en rafale sur plusieurs messages. Elle est activée par défaut.
+
+### Mots signalés {#discord-words}
+
+- “**Listes de Discord**” : cochez les listes à bloquer, “**Grossièretés**”, “**Contenu sexuel**” et “**Insultes et injures**”. Les deux dernières sont cochées par défaut.
+- “**Mots autorisés**” : des mots jamais bloqués, même s'ils sont dans une liste. Un mot par ligne ou séparés par des virgules, 60 caractères au plus par mot et 1 000 mots au plus. Les jokers `*` de Discord sont acceptés.
+
+### Réglages communs {#discord-common}
+
+Chaque filtre a ses propres réglages :
+
+| Réglage | Effet |
+|---|---|
+| “**Exceptions**” | Les rôles (20 au plus) et les salons ou catégories (25 au plus) que le filtre laisse passer. Une catégorie couvre tous ses salons. Discord ne permet pas d'exempter un membre seul. |
+| “**Message à l'auteur**” | Le message que Discord affiche à l'auteur du message bloqué. Laissez vide pour n'en afficher aucun. |
+| “**Salon d'alerte**” | Le salon où Discord poste une alerte avec le message bloqué. Sans salon, pas d'alerte. |
+| “**Sanction**” | La sanction RaidProtect posée quand Discord bloque un message : avertissement, exclusion temporaire (par défaut, 10 minutes), mute, jail, expulsion, softban ou bannissement. “**Aucune, message bloqué seulement**” ne sanctionne pas. |
+
+Les changements partent vers Discord quand vous enregistrez.
+
+### Règles déjà créées dans Discord {#discord-existing}
+
+Discord n'accepte qu'un filtre de chaque type par serveur. Si vous en avez déjà réglé un dans les paramètres du serveur, RaidProtect le reprend avec ses réglages et son nom : il le modifie, il ne le remplace jamais.
 
 ## Questions fréquentes {#faq}
 

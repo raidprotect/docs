@@ -21,46 +21,11 @@ Otevřete ho takto:
 Dokud je filtr vypnutý, připomíná to spodní část jeho obrazovky: „**Filtr je vypnutý**: pravidla výše se neuplatňují“, s tlačítkem „**Zapnout**“.
 :::
 
-## 🛡️ Filtry Discordu {#discord}
+## 🖼️ Podvodné obrázky {#images}
 
-**Filtry Discordu** jsou tři filtry AutoModu Discordu, nastavované z RaidProtectu. Discord je uplatňuje sám: zpráva se zablokuje ještě před odesláním a nikdo ji neuvidí.
+Filtr **Obrázky** maže známé podvodné obrázky (kryptopodvody, falešné giveaway, falešné reklamy na kasina) a sankcionuje jejich autora. Je **ve výchozím stavu zapnutý**, nic není třeba nastavovat.
 
-- **Spam zmínek**: blokuje zprávu, která zmiňuje příliš mnoho členů a rolí najednou.
-- **Spam**: blokuje zprávy, které Discord rozpozná jako spam. Co je spam, rozhoduje sám Discord.
-- **Označená slova**: blokuje slova ze seznamů, které Discord udržuje.
-
-Otevřete je kliknutím na „**Nastavit**“ vedle položky „**Filtry Discordu**“ v Automodu a poté vyberte filtr. Každý filtr se zapíná svým přepínačem. Filtr, který jste nikdy nenastavili, začíná vypnutý.
-
-:::warning
-RaidProtect potřebuje oprávnění **Spravovat server**, aby mohl vytvářet a upravovat pravidla AutoModu Discordu.
-:::
-
-### Spam zmínek {#discord-mentions}
-
-- „**Zmínky na zprávu**“: vyberte nejvýše 5, 10, 15, 20, 30 nebo 50 zmínek na zprávu (výchozí je 20) nebo klikněte na „**Vlastní**“ pro libovolné číslo od 1 do 50. Každý člen a každá role se počítají jednou.
-- „**Detekce nájezdů zmínek**“: Discord rozpozná i zmínky rozeslané v dávce přes více zpráv. Ve výchozím stavu je zapnutá.
-
-### Označená slova {#discord-words}
-
-- „**Seznamy Discordu**“: zaškrtněte seznamy, které se mají blokovat, „**Vulgarismy**“, „**Sexuální obsah**“ a „**Urážky a nadávky**“. Poslední dva jsou zaškrtnuté ve výchozím stavu.
-- „**Povolená slova**“: slova, která se nikdy neblokují, ani když jsou v seznamu. Jedno slovo na řádek nebo oddělená čárkami, nejvýše 60 znaků na slovo a nejvýše 1 000 slov. Zástupné znaky `*` z Discordu jsou povolené.
-
-### Společná nastavení {#discord-common}
-
-Každý filtr má svá vlastní nastavení:
-
-| Nastavení | Účinek |
-|---|---|
-| „**Výjimky**“ | Role (nejvýše 20) a kanály nebo kategorie (nejvýše 25), které filtr nechá projít. Kategorie zahrnuje všechny své kanály. Discord neumožňuje vyjmout jednotlivého člena. |
-| „**Zpráva pro autora**“ | Zpráva, kterou Discord zobrazí autorovi blokované zprávy. Nechte prázdné, aby se nezobrazila žádná. |
-| „**Kanál upozornění**“ | Kanál, kam Discord zveřejní upozornění s blokovanou zprávou. Bez kanálu se upozornění neposílá. |
-| „**Sankce**“ | Sankce RaidProtectu udělená, když Discord zprávu zablokuje: varování, timeout (ve výchozím stavu 10 minut), mute, jail, vyhození, softban nebo ban. „**Žádná, jen blokace zprávy**“ nesankcionuje. |
-
-Změny se do Discordu odešlou při uložení.
-
-### Pravidla již vytvořená v Discordu {#discord-existing}
-
-Discord přijímá jen jeden filtr od každého typu na server. Pokud jste některý již nastavili v nastavení serveru, RaidProtect ho převezme s jeho nastavením a názvem: upraví ho, nikdy ho nenahradí.
+Všechny podrobnosti, sankci a katalog obrázků najdete na stránce [Podvodné obrázky](./scam-images.md).
 
 ## ✉️ Zprávy {#rules}
 
@@ -135,12 +100,6 @@ RaidProtect potřebuje oprávnění **Spravovat server**, aby mohl vytvářet sv
 RaidProtect neupravuje pravidla slov vytvořená administrátorem nebo jiným botem. Jsou uvedena v „**Pravidla jiných správců**“.
 
 Vyberte jedno v „**Převzít pravidlo…**“, abyste ho spravovali z RaidProtectu: jeho slova, regexy, výjimky a zpráva se převezmou a originál se smaže, jakmile budou pravidla RaidProtectu vytvořena. Přidejte k němu příklad zprávy k zablokování: bude vyžadován, jakmile se jeho slova nebo regex změní.
-
-## 🖼️ Podvodné obrázky {#images}
-
-Filtr **Obrázky** maže známé podvodné obrázky (kryptopodvody, falešné giveaway, falešné reklamy na kasina) a sankcionuje jejich autora. Je **ve výchozím stavu zapnutý**, nic není třeba nastavovat.
-
-Všechny podrobnosti, sankci a katalog obrázků najdete na stránce [Podvodné obrázky](./scam-images.md).
 
 ## 🔗 Jiné servery {#servers}
 
@@ -283,6 +242,47 @@ Každá smazaná zpráva se zapíše do vašich [moderátorských logů](./moder
 ### Výjimky {#files-ignored}
 
 V dolní části obrazovky klikněte na „**Upravit**“ vedle položky „**Výjimky**“ a vyberte role a členy, jejichž soubory projdou vždy, nejvýše 25 pro každý výběr. U kanálu mu raději dejte [jeho vlastní pravidlo](#files-channels).
+
+## 🛡️ Filtry Discordu {#discord}
+
+**Filtry Discordu** jsou tři filtry AutoModu Discordu, nastavované z RaidProtectu. Discord je uplatňuje sám: zpráva se zablokuje ještě před odesláním a nikdo ji neuvidí.
+
+- **Spam zmínek**: blokuje zprávu, která zmiňuje příliš mnoho členů a rolí najednou.
+- **Spam**: blokuje zprávy, které Discord rozpozná jako spam. Co je spam, rozhoduje sám Discord.
+- **Označená slova**: blokuje slova ze seznamů, které Discord udržuje.
+
+Otevřete je kliknutím na „**Nastavit**“ vedle položky „**Filtry Discordu**“ v Automodu a poté vyberte filtr. Každý filtr se zapíná svým přepínačem. Filtr, který jste nikdy nenastavili, začíná vypnutý.
+
+:::warning
+RaidProtect potřebuje oprávnění **Spravovat server**, aby mohl vytvářet a upravovat pravidla AutoModu Discordu.
+:::
+
+### Spam zmínek {#discord-mentions}
+
+- „**Zmínky na zprávu**“: vyberte nejvýše 5, 10, 15, 20, 30 nebo 50 zmínek na zprávu (výchozí je 20) nebo klikněte na „**Vlastní**“ pro libovolné číslo od 1 do 50. Každý člen a každá role se počítají jednou.
+- „**Detekce nájezdů zmínek**“: Discord rozpozná i zmínky rozeslané v dávce přes více zpráv. Ve výchozím stavu je zapnutá.
+
+### Označená slova {#discord-words}
+
+- „**Seznamy Discordu**“: zaškrtněte seznamy, které se mají blokovat, „**Vulgarismy**“, „**Sexuální obsah**“ a „**Urážky a nadávky**“. Poslední dva jsou zaškrtnuté ve výchozím stavu.
+- „**Povolená slova**“: slova, která se nikdy neblokují, ani když jsou v seznamu. Jedno slovo na řádek nebo oddělená čárkami, nejvýše 60 znaků na slovo a nejvýše 1 000 slov. Zástupné znaky `*` z Discordu jsou povolené.
+
+### Společná nastavení {#discord-common}
+
+Každý filtr má svá vlastní nastavení:
+
+| Nastavení | Účinek |
+|---|---|
+| „**Výjimky**“ | Role (nejvýše 20) a kanály nebo kategorie (nejvýše 25), které filtr nechá projít. Kategorie zahrnuje všechny své kanály. Discord neumožňuje vyjmout jednotlivého člena. |
+| „**Zpráva pro autora**“ | Zpráva, kterou Discord zobrazí autorovi blokované zprávy. Nechte prázdné, aby se nezobrazila žádná. |
+| „**Kanál upozornění**“ | Kanál, kam Discord zveřejní upozornění s blokovanou zprávou. Bez kanálu se upozornění neposílá. |
+| „**Sankce**“ | Sankce RaidProtectu udělená, když Discord zprávu zablokuje: varování, timeout (ve výchozím stavu 10 minut), mute, jail, vyhození, softban nebo ban. „**Žádná, jen blokace zprávy**“ nesankcionuje. |
+
+Změny se do Discordu odešlou při uložení.
+
+### Pravidla již vytvořená v Discordu {#discord-existing}
+
+Discord přijímá jen jeden filtr od každého typu na server. Pokud jste některý již nastavili v nastavení serveru, RaidProtect ho převezme s jeho nastavením a názvem: upraví ho, nikdy ho nenahradí.
 
 ## Časté dotazy {#faq}
 

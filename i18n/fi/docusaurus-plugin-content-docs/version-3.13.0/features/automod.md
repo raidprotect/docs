@@ -21,46 +21,11 @@ Avaa se näin:
 Niin kauan kuin suodatin on pois käytöstä, sen näkymän alareuna muistuttaa siitä: ”**Suodatin on pois käytöstä**: yllä olevat säännöt eivät ole voimassa”, ja mukana on ”**Ota käyttöön**”-painike.
 :::
 
-## 🛡️ Discordin suodattimet {#discord}
+## 🖼️ Huijauskuvat {#images}
 
-**Discordin suodattimet** ovat Discordin AutoModin kolme suodatinta, jotka asetetaan RaidProtectista. Discord soveltaa niitä itse: viesti estetään ennen kuin se lähtee, eikä kukaan näe sitä.
+**Kuvat**-suodatin poistaa tunnetut huijauskuvat (kryptohuijaukset, väärät arvonnat, väärät kasinomainokset) ja rankaisee niiden kirjoittajaa. Se on **oletuksena käytössä**, mitään ei tarvitse määrittää.
 
-- **Mainintaspämmi**: estää viestin, joka mainitsee liian monta jäsentä ja roolia kerralla.
-- **Spämmi**: estää viestit, jotka Discord tunnistaa spämmiksi. Discord päättää itse, mikä on spämmiä.
-- **Liputetut sanat**: estää sanat Discordin ylläpitämiltä listoilta.
-
-Avaa ne napsauttamalla Automodissa ”**Määritä**” kohdan ”**Discordin suodattimet**” vieressä ja valitsemalla sitten suodatin. Jokainen suodatin otetaan käyttöön omalla kytkimellään. Suodatin, jota ei ole koskaan säädetty, on aluksi pois käytöstä.
-
-:::warning
-RaidProtect tarvitsee oikeuden **Hallinnoi palvelinta**, jotta se voi luoda ja muokata Discordin AutoMod-sääntöjä.
-:::
-
-### Mainintaspämmi {#discord-mentions}
-
-- ”**Mainintoja viestissä**”: valitse enintään 5, 10, 15, 20, 30 tai 50 mainintaa viestiä kohti (oletus 20) tai napsauta ”**Mukautettu**” mille tahansa luvulle väliltä 1–50. Jokainen jäsen ja jokainen rooli lasketaan kerran.
-- ”**Mainintaraidien tunnistus**”: Discord tunnistaa myös useaan viestiin jaetut mainintojen vyöryt. Se on oletuksena käytössä.
-
-### Liputetut sanat {#discord-words}
-
-- ”**Discordin listat**”: valitse estettävät listat, ”**Kirosanat**”, ”**Seksuaalinen sisältö**” ja ”**Haukkumasanat ja loukkaukset**”. Kaksi jälkimmäistä on oletuksena valittuina.
-- ”**Sallitut sanat**”: sanat, joita ei koskaan estetä, vaikka ne olisivat jollakin listalla. Yksi sana per rivi tai pilkuilla erotettuina, enintään 60 merkkiä sanaa kohti ja enintään 1 000 sanaa. Discordin `*`-jokerimerkit kelpaavat.
-
-### Yhteiset asetukset {#discord-common}
-
-Jokaisella suodattimella on omat asetuksensa:
-
-| Asetus | Vaikutus |
-|---|---|
-| ”**Poikkeukset**” | Roolit (enintään 20) sekä kanavat tai kategoriat (enintään 25), jotka suodatin päästää läpi. Kategoria kattaa kaikki kanavansa. Discord ei salli yksittäisen jäsenen vapauttamista. |
-| ”**Viesti kirjoittajalle**” | Viesti, jonka Discord näyttää estetyn viestin kirjoittajalle. Jätä tyhjäksi, niin viestiä ei näytetä. |
-| ”**Hälytyskanava**” | Kanava, jolle Discord lähettää hälytyksen estetyn viestin kanssa. Ilman kanavaa hälytystä ei tule. |
-| ”**Rangaistus**” | RaidProtectin rangaistus, joka annetaan, kun Discord estää viestin: varoitus, aikakatkaisu (oletuksena 10 minuuttia), mute, jail, poisto palvelimelta, softban tai porttikielto. ”**Ei mitään, vain viesti estetään**” ei rankaise. |
-
-Muutokset lähetetään Discordiin, kun tallennat.
-
-### Discordissa jo luodut säännöt {#discord-existing}
-
-Discord sallii vain yhden kunkin tyypin suodattimen palvelinta kohti. Jos olet jo säätänyt sellaisen palvelimen asetuksissa, RaidProtect ottaa sen käyttöön asetuksineen ja nimineen: se muokkaa sitä eikä koskaan korvaa sitä.
+Kaikki yksityiskohdat, rangaistus ja kuvaluettelo ovat [Huijauskuvat](./scam-images.md)-sivulla.
 
 ## ✉️ Viestit {#rules}
 
@@ -135,12 +100,6 @@ RaidProtect tarvitsee oikeuden **Hallinnoi palvelinta** luodakseen AutoMod-sää
 RaidProtect ei muokkaa ylläpitäjän tai toisen botin luomia sanasääntöjä. Ne listataan kohdassa ”**Muiden ylläpitäjien säännöt**”.
 
 Valitse sellainen kohdasta ”**Ota sääntö omaksesi…**” hallitaksesi sitä RaidProtectista: sen sanat, regex-lausekkeet, poikkeukset ja viesti otetaan mukaan, ja alkuperäinen poistetaan, kun RaidProtectin säännöt on luotu. Lisää sille esimerkki estettävästä viestistä: sitä pyydetään heti, kun sen sanat tai regex muuttuvat.
-
-## 🖼️ Huijauskuvat {#images}
-
-**Kuvat**-suodatin poistaa tunnetut huijauskuvat (kryptohuijaukset, väärät arvonnat, väärät kasinomainokset) ja rankaisee niiden kirjoittajaa. Se on **oletuksena käytössä**, mitään ei tarvitse määrittää.
-
-Kaikki yksityiskohdat, rangaistus ja kuvaluettelo ovat [Huijauskuvat](./scam-images.md)-sivulla.
 
 ## 🔗 Muut palvelimet {#servers}
 
@@ -283,6 +242,47 @@ Jokainen poistettu viesti kirjataan [moderointilokeihisi](./moderation.mdx#logs)
 ### Poikkeukset {#files-ignored}
 
 Napsauta näkymän alareunassa ”**Muokkaa**” kohdan ”**Poikkeukset**” vieressä valitaksesi roolit ja jäsenet, joiden tiedostot menevät aina läpi, enintään 25 jokaiseen valitsimeen. Kanavalle kannattaa antaa pikemminkin [oma sääntö](#files-channels).
+
+## 🛡️ Discordin suodattimet {#discord}
+
+**Discordin suodattimet** ovat Discordin AutoModin kolme suodatinta, jotka asetetaan RaidProtectista. Discord soveltaa niitä itse: viesti estetään ennen kuin se lähtee, eikä kukaan näe sitä.
+
+- **Mainintaspämmi**: estää viestin, joka mainitsee liian monta jäsentä ja roolia kerralla.
+- **Spämmi**: estää viestit, jotka Discord tunnistaa spämmiksi. Discord päättää itse, mikä on spämmiä.
+- **Liputetut sanat**: estää sanat Discordin ylläpitämiltä listoilta.
+
+Avaa ne napsauttamalla Automodissa ”**Määritä**” kohdan ”**Discordin suodattimet**” vieressä ja valitsemalla sitten suodatin. Jokainen suodatin otetaan käyttöön omalla kytkimellään. Suodatin, jota ei ole koskaan säädetty, on aluksi pois käytöstä.
+
+:::warning
+RaidProtect tarvitsee oikeuden **Hallinnoi palvelinta**, jotta se voi luoda ja muokata Discordin AutoMod-sääntöjä.
+:::
+
+### Mainintaspämmi {#discord-mentions}
+
+- ”**Mainintoja viestissä**”: valitse enintään 5, 10, 15, 20, 30 tai 50 mainintaa viestiä kohti (oletus 20) tai napsauta ”**Mukautettu**” mille tahansa luvulle väliltä 1–50. Jokainen jäsen ja jokainen rooli lasketaan kerran.
+- ”**Mainintaraidien tunnistus**”: Discord tunnistaa myös useaan viestiin jaetut mainintojen vyöryt. Se on oletuksena käytössä.
+
+### Liputetut sanat {#discord-words}
+
+- ”**Discordin listat**”: valitse estettävät listat, ”**Kirosanat**”, ”**Seksuaalinen sisältö**” ja ”**Haukkumasanat ja loukkaukset**”. Kaksi jälkimmäistä on oletuksena valittuina.
+- ”**Sallitut sanat**”: sanat, joita ei koskaan estetä, vaikka ne olisivat jollakin listalla. Yksi sana per rivi tai pilkuilla erotettuina, enintään 60 merkkiä sanaa kohti ja enintään 1 000 sanaa. Discordin `*`-jokerimerkit kelpaavat.
+
+### Yhteiset asetukset {#discord-common}
+
+Jokaisella suodattimella on omat asetuksensa:
+
+| Asetus | Vaikutus |
+|---|---|
+| ”**Poikkeukset**” | Roolit (enintään 20) sekä kanavat tai kategoriat (enintään 25), jotka suodatin päästää läpi. Kategoria kattaa kaikki kanavansa. Discord ei salli yksittäisen jäsenen vapauttamista. |
+| ”**Viesti kirjoittajalle**” | Viesti, jonka Discord näyttää estetyn viestin kirjoittajalle. Jätä tyhjäksi, niin viestiä ei näytetä. |
+| ”**Hälytyskanava**” | Kanava, jolle Discord lähettää hälytyksen estetyn viestin kanssa. Ilman kanavaa hälytystä ei tule. |
+| ”**Rangaistus**” | RaidProtectin rangaistus, joka annetaan, kun Discord estää viestin: varoitus, aikakatkaisu (oletuksena 10 minuuttia), mute, jail, poisto palvelimelta, softban tai porttikielto. ”**Ei mitään, vain viesti estetään**” ei rankaise. |
+
+Muutokset lähetetään Discordiin, kun tallennat.
+
+### Discordissa jo luodut säännöt {#discord-existing}
+
+Discord sallii vain yhden kunkin tyypin suodattimen palvelinta kohti. Jos olet jo säätänyt sellaisen palvelimen asetuksissa, RaidProtect ottaa sen käyttöön asetuksineen ja nimineen: se muokkaa sitä eikä koskaan korvaa sitä.
 
 ## Usein kysytyt kysymykset {#faq}
 
