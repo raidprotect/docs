@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtect **Automod** sujungia filtrus, kurie nepageidaujamą turinį pašalina automatiškai, vos jis paskelbiamas. Kiekvienas filtras turi savo sankciją žinutės autoriui.
 
-Filtrai rodomi tokia tvarka: Failai, Vaizdai, Kiti serveriai, Žinutės, tada Discord filtrai.
+Filtrai rodomi tokia tvarka: Vaizdai, Žinutės, Kiti serveriai, Failai, tada Discord filtrai.
 
 Kaip jį atidaryti:
 
@@ -34,6 +34,8 @@ Taisyklės **Žinutės** blokuoja žinutėse žodžius, regex arba paruoštas Ra
 Discord priima tik 6 žodžių taisykles viename serveryje. RaidProtect sutalpina į jas visas jūsų taisykles, iki **100 taisyklių**: „**Vietos Discord**“ rodo, kiek iš 6 yra užimta, įskaitant kitų administratorių ar kitų botų taisykles.
 
 Kad jas atidarytumėte, Automod spustelėkite „**Konfigūruoti**“ šalia „**Žinutės**“.
+
+<Settings start="contentRules" />
 
 ### Taisyklės pridėjimas {#rules-add}
 

@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** din RaidProtect grupează filtrele care șterg automat un conținut nedorit imediat ce este postat. Fiecare filtru are propria sancțiune pentru autorul mesajului.
 
-Filtrele apar în ordinea Fișiere, Imagini, Alte servere, Mesaje, apoi Filtrele Discord.
+Filtrele apar în ordinea Imagini, Mesaje, Alte servere, Fișiere, apoi Filtrele Discord.
 
 Pentru a-l deschide:
 
@@ -34,6 +34,8 @@ Regulile **Mesaje** blochează în mesaje cuvinte, regex-uri sau [regulile gata 
 Discord acceptă doar 6 reguli de cuvinte pe server. RaidProtect îți așază toate regulile în ele, până la **100 de reguli**: „**Loc la Discord**” arată câte dintre cele 6 sunt folosite, inclusiv cele ale altor administratori sau ale altor boți.
 
 Pentru a le deschide, apasă pe „**Configurează**” lângă „**Mesaje**” în Automod.
+
+<Settings start="contentRules" />
 
 ### Adaugă o regulă {#rules-add}
 

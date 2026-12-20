@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 A RaidProtect **Automodja** azokat a szűrőket fogja össze, amelyek a nemkívánatos tartalmat azonnal, a közzététele után automatikusan eltávolítják. Minden szűrőnek saját szankciója van az üzenet szerzőjére.
 
-A szűrők ebben a sorrendben jelennek meg: Fájlok, Képek, Más szerverek, Üzenetek, majd a Discord szűrői.
+A szűrők ebben a sorrendben jelennek meg: Képek, Üzenetek, Más szerverek, Fájlok, majd a Discord szűrői.
 
 Megnyitásához:
 
@@ -34,6 +34,8 @@ Az **Üzenetek** szabályai szavakat, regexeket vagy a RaidProtect [kész szabá
 A Discord szerverenként csak 6 szószabályt fogad el. A RaidProtect ezekbe helyezi el az összes szabályodat, legfeljebb **100 szabályt**: a „**Hely a Discordnál**” megmutatja, hányat használsz a 6-ból, beleértve más adminisztrátorok vagy más botok szabályait is.
 
 Megnyitásukhoz kattints a „**Beállítás**” gombra az „**Üzenetek**” mellett az Automodban.
+
+<Settings start="contentRules" />
 
 ### Szabály hozzáadása {#rules-add}
 

@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** của RaidProtect gom các bộ lọc tự động gỡ nội dung không mong muốn ngay khi nó được đăng. Mỗi bộ lọc có hình phạt riêng cho tác giả tin nhắn.
 
-Các bộ lọc được hiển thị theo thứ tự Tệp, Hình ảnh, Máy chủ khác, Tin nhắn, rồi Bộ lọc của Discord.
+Các bộ lọc được hiển thị theo thứ tự Hình ảnh, Tin nhắn, Máy chủ khác, Tệp, rồi Bộ lọc của Discord.
 
 Để mở nó:
 
@@ -34,6 +34,8 @@ Các quy tắc **Tin nhắn** chặn từ, regex hoặc các [quy tắc dựng s
 Discord chỉ chấp nhận 6 quy tắc từ khóa cho mỗi máy chủ. RaidProtect xếp tất cả quy tắc của bạn vào đó, tối đa **100 quy tắc**: “**Chỗ trống tại Discord**” cho biết bao nhiêu trong 6 quy tắc đang được dùng, kể cả quy tắc của quản trị viên khác hoặc bot khác.
 
 Để mở chúng, nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**” trong Automod.
+
+<Settings start="contentRules" />
 
 ### Thêm một quy tắc {#rules-add}
 

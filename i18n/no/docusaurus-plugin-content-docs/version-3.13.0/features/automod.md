@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtects **Automod** samler filtrene som automatisk fjerner uønsket innhold så snart det postes. Hvert filter har sin egen sanksjon for den som skrev meldingen.
 
-Filtrene vises i rekkefølgen Filer, Bilder, Andre servere, Meldinger og deretter Discords filtre.
+Filtrene vises i rekkefølgen Bilder, Meldinger, Andre servere, Filer og deretter Discords filtre.
 
 Slik åpner du den:
 
@@ -34,6 +34,8 @@ Reglene for **Meldinger** blokkerer ord, regex eller RaidProtects [ferdiglagde r
 Discord godtar bare 6 ordregler per server. RaidProtect samler alle reglene dine i dem, opptil **100 regler**: «**Plass hos Discord**» viser hvor mange av de 6 som er i bruk, også de som brukes av andre administratorer eller andre boter.
 
 For å åpne dem klikker du på «**Konfigurer**» ved siden av «**Meldinger**» i Automod.
+
+<Settings start="contentRules" />
 
 ### Legge til en regel {#rules-add}
 

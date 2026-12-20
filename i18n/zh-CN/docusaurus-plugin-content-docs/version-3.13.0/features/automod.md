@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtect 的 **Automod** 汇集了各种过滤器，一旦有不需要的内容被发布，就会自动将其移除。每个过滤器对消息发送者都有各自的处罚。
 
-过滤器按文件、图片、其他服务器、消息、Discord 过滤器的顺序显示。
+过滤器按图片、消息、其他服务器、文件、Discord 过滤器的顺序显示。
 
 打开方式：
 
@@ -34,6 +34,8 @@ RaidProtect 的 **Automod** 汇集了各种过滤器，一旦有不需要的内�
 Discord 每个服务器只接受 6 条词语规则。RaidProtect 会把您的所有规则放进这些规则中，最多 **100 条规则**：“**Discord 中的名额**”显示 6 条中已用了几条，包括其他管理员或其他机器人的规则。
 
 要打开它们，请在 Automod 中点击“**消息**”旁边的“**配置**”。
+
+<Settings start="contentRules" />
 
 ### 添加规则 {#rules-add}
 

@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtectov **Automod** okuplja filtre koji automatski uklanjaju neželjeni sadržaj čim se objavi. Svaki filtar ima vlastitu sankciju za autora poruke.
 
-Filtri se prikazuju ovim redom: Datoteke, Slike, Drugi poslužitelji, Poruke, zatim Discordovi filtri.
+Filtri se prikazuju ovim redom: Slike, Poruke, Drugi poslužitelji, Datoteke, zatim Discordovi filtri.
 
 Za otvaranje:
 
@@ -34,6 +34,8 @@ Pravila **Poruke** blokiraju riječi, regexe ili [gotova pravila](#rules-catalog
 Discord prihvaća samo 6 pravila riječi po poslužitelju. RaidProtect u njih smješta sva vaša pravila, do **100 pravila**: „**Mjesto u Discordu**“ pokazuje koliko je od tih 6 zauzeto, uključujući pravila drugih administratora ili drugih botova.
 
 Za otvaranje kliknite „**Podesi**“ pokraj „**Poruke**“ u Automodu.
+
+<Settings start="contentRules" />
 
 ### Dodavanje pravila {#rules-add}
 

@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** RaidProtectu seskupuje filtry, které nežádoucí obsah automaticky odstraní, jakmile je zveřejněn. Každý filtr má vlastní sankci pro autora zprávy.
 
-Filtry se zobrazují v pořadí Soubory, Obrázky, Jiné servery, Zprávy a Filtry Discordu.
+Filtry se zobrazují v pořadí Obrázky, Zprávy, Jiné servery, Soubory a Filtry Discordu.
 
 Otevřete ho takto:
 
@@ -34,6 +34,8 @@ Pravidla **Zprávy** blokují ve zprávách slova, regexy nebo [hotová pravidla
 Discord přijímá jen 6 pravidel slov na server. RaidProtect do nich uloží všechna vaše pravidla, až **100 pravidel**: „**Místo v Discordu**“ ukazuje, kolik z 6 je obsazeno, včetně pravidel jiných administrátorů nebo jiných botů.
 
 Otevřete je kliknutím na „**Nastavit**“ vedle položky „**Zprávy**“ v Automodu.
+
+<Settings start="contentRules" />
 
 ### Přidání pravidla {#rules-add}
 

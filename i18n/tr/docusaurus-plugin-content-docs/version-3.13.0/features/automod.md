@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtect'in **Automod**'u, istenmeyen bir içerik gönderilir gönderilmez onu otomatik olarak kaldıran filtreleri bir araya getirir. Her filtrenin, mesajın yazarı için kendi yaptırımı vardır.
 
-Filtreler Dosyalar, Görseller, Diğer sunucular, Mesajlar, ardından Discord filtreleri sırasıyla listelenir.
+Filtreler Görseller, Mesajlar, Diğer sunucular, Dosyalar, ardından Discord filtreleri sırasıyla listelenir.
 
 Açmak için:
 
@@ -34,6 +34,8 @@ Tüm ayrıntılar, yaptırım ve görsel kataloğu [Dolandırıcılık görselle
 Discord sunucu başına yalnızca 6 kelime kuralı kabul eder. RaidProtect tüm kurallarınızı bunlara yerleştirir, **100 kurala** kadar: “**Discord'daki yer**” 6 kuraldan kaçının kullanıldığını gösterir, diğer yöneticilerin ya da diğer botların kuralları dahil.
 
 Açmak için Automod'da “**Mesajlar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+
+<Settings start="contentRules" />
 
 ### Kural ekleyin {#rules-add}
 

@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** RaidProtect mengumpulkan filter yang menghapus otomatis konten yang tidak diinginkan begitu konten itu diposting. Setiap filter punya sanksi sendiri untuk pengirim pesan.
 
-Filter ditampilkan dengan urutan File, Gambar, Server lain, Pesan, lalu Filter Discord.
+Filter ditampilkan dengan urutan Gambar, Pesan, Server lain, File, lalu Filter Discord.
 
 Untuk membukanya:
 
@@ -34,6 +34,8 @@ Aturan **Pesan** memblokir kata, regex, atau [aturan siap pakai](#rules-catalog)
 Discord hanya menerima 6 aturan kata per server. RaidProtect menaruh semua aturanmu di dalamnya, hingga **100 aturan**: "**Slot di Discord**" menunjukkan berapa dari 6 slot yang terpakai, termasuk aturan milik administrator lain atau bot lain.
 
 Untuk membukanya, klik "**Atur**" di samping "**Pesan**" di Automod.
+
+<Settings start="contentRules" />
 
 ### Menambahkan aturan {#rules-add}
 

@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 De **Automod** van RaidProtect bundelt de filters die ongewenste inhoud automatisch verwijderen zodra die wordt geplaatst. Elk filter heeft zijn eigen sanctie voor de auteur van het bericht.
 
-De filters verschijnen in de volgorde Bestanden, Afbeeldingen, Andere servers, Berichten en daarna Filters van Discord.
+De filters verschijnen in de volgorde Afbeeldingen, Berichten, Andere servers, Bestanden en daarna Filters van Discord.
 
 Om hem te openen:
 
@@ -34,6 +34,8 @@ De regels **Berichten** blokkeren woorden, regexen of de [kant-en-klare regels](
 Discord accepteert maar 6 woordregels per server. RaidProtect brengt al je regels daarin onder, tot **100 regels**: “**Ruimte bij Discord**” toont hoeveel van de 6 er in gebruik zijn, ook die van andere beheerders of andere bots.
 
 Om ze te openen klik je in de Automod op “**Configureren**” naast “**Berichten**”.
+
+<Settings start="contentRules" />
 
 ### Een regel toevoegen {#rules-add}
 

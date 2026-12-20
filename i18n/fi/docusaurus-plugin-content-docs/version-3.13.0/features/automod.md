@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtectin **Automod** kokoaa yhteen suodattimet, jotka poistavat ei-toivotun sisällön automaattisesti heti, kun se julkaistaan. Jokaisella suodattimella on oma rangaistuksensa viestin kirjoittajalle.
 
-Suodattimet näytetään järjestyksessä Tiedostot, Kuvat, Muut palvelimet, Viestit ja sitten Discordin suodattimet.
+Suodattimet näytetään järjestyksessä Kuvat, Viestit, Muut palvelimet, Tiedostot ja sitten Discordin suodattimet.
 
 Avaa se näin:
 
@@ -34,6 +34,8 @@ Kaikki yksityiskohdat, rangaistus ja kuvaluettelo ovat [Huijauskuvat](./scam-ima
 Discord sallii vain 6 sanasääntöä palvelinta kohti. RaidProtect sijoittaa niihin kaikki sääntösi, enintään **100 sääntöä**: ”**Tila Discordissa**” näyttää, kuinka moni kuudesta on käytössä, myös muiden ylläpitäjien tai muiden bottien säännöt.
 
 Avaa ne napsauttamalla Automodissa ”**Määritä**” kohdan ”**Viestit**” vieressä.
+
+<Settings start="contentRules" />
 
 ### Säännön lisääminen {#rules-add}
 

@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtect의 **Automod**는 원치 않는 콘텐츠가 올라오는 즉시 자동으로 삭제하는 필터를 한데 모은 기능이에요. 필터마다 메시지 작성자에게 적용할 제재를 따로 정할 수 있어요.
 
-필터는 파일, 이미지, 다른 서버, 메시지, Discord 필터 순서로 표시돼요.
+필터는 이미지, 메시지, 다른 서버, 파일, Discord 필터 순서로 표시돼요.
 
 여는 방법은 다음과 같아요.
 
@@ -34,6 +34,8 @@ RaidProtect의 **Automod**는 원치 않는 콘텐츠가 올라오는 즉시 자
 Discord는 서버마다 단어 규칙을 6개까지만 받아요. RaidProtect는 여기에 모든 규칙을 최대 **100개**까지 담아요. “**Discord 슬롯**”에는 6개 중 몇 개가 쓰이고 있는지 나와요. 다른 관리자나 다른 봇이 쓰는 슬롯도 포함돼요.
 
 열려면 Automod에서 “**메시지**” 옆의 “**설정**”을 클릭하세요.
+
+<Settings start="contentRules" />
 
 ### 규칙 추가하기 {#rules-add}
 

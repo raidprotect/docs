@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtect 的 **Automod** 整合了多個過濾器，在不當內容發布時自動將其移除。每個過濾器都有針對訊息作者的專屬處罰。
 
-過濾器依檔案、圖片、其他伺服器、訊息、Discord 過濾器的順序顯示。
+過濾器依圖片、訊息、其他伺服器、檔案、Discord 過濾器的順序顯示。
 
 開啟方式：
 
@@ -34,6 +34,8 @@ RaidProtect 的 **Automod** 整合了多個過濾器，在不當內容發布時�
 Discord 每個伺服器只接受 6 條字詞規則。RaidProtect 會把您的所有規則放進這些規則中，最多 **100 條規則**：「**Discord 的名額**」顯示 6 條中已用了幾條，包含其他管理員或其他機器人的規則。
 
 要開啟它們，請在 Automod 中點擊「**訊息**」旁邊的「**設定**」。
+
+<Settings start="contentRules" />
 
 ### 新增規則 {#rules-add}
 

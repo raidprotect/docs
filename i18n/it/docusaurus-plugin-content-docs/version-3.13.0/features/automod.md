@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 L'**Automod** di RaidProtect raggruppa i filtri che rimuovono automaticamente un contenuto indesiderato non appena viene pubblicato. Ogni filtro ha la propria sanzione per l'autore del messaggio.
 
-I filtri sono mostrati nell'ordine File, Immagini, Altri server, Messaggi, poi Filtri di Discord.
+I filtri sono mostrati nell'ordine Immagini, Messaggi, Altri server, File, poi Filtri di Discord.
 
 Per aprirlo:
 
@@ -34,6 +34,8 @@ Le regole **Messaggi** bloccano parole, regex o le [regole già pronte](#rules-c
 Discord accetta solo 6 regole di parole per server. RaidProtect ci sistema tutte le tue regole, fino a **100 regole**: “**Spazio su Discord**” mostra quante delle 6 sono usate, comprese quelle di altri amministratori o di altri bot.
 
 Per aprirle, clicca su “**Configurare**” accanto a “**Messaggi**” nell'Automod.
+
+<Settings start="contentRules" />
 
 ### Aggiungere una regola {#rules-add}
 

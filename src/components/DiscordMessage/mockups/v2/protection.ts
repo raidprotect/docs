@@ -260,14 +260,14 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       crumbs: [{ label: "Automod" }],
       docs: "features/automod",
       body: [
-        setting(
-          "iconFilter",
-          t("files.name", "Extensions de fichiers"),
-          t("files.short", "Fichiers bloqués ou seuls autorisés, par salon"),
-          configure("files"),
-          t("files.hint", "Supprime les fichiers d'une extension refusée, sur tout le serveur ou dans certains salons.")
-        ),
         setting("iconScamLens", "Images", t("automod.default", "Par défaut"), configure("imageFilter", "iconScamLensWhite"), t("automod.imagesHint", "Arnaques connues, comparées par empreinte")),
+        setting(
+          "iconCustomize",
+          t("rules.name", "Messages"),
+          t("rules.active", "`{count}` règles actives").replace("{count}", String(RULES.length)),
+          configure("contentRules"),
+          t("rules.short", "Mots, regex et règles toutes prêtes, appliqués par Discord.")
+        ),
         setting(
           "iconLinks",
           t("servers.name", "Autres serveurs"),
@@ -276,11 +276,11 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
           t("servers.hint", "Supprime les invitations et messages transférés d'autres serveurs, met en quarantaine leurs tags.")
         ),
         setting(
-          "iconCustomize",
-          t("rules.name", "Messages"),
-          t("rules.noneActive", "Aucune règle active"),
-          configure(),
-          t("rules.short", "Mots, regex et règles toutes prêtes, appliqués par Discord.")
+          "iconFilter",
+          t("files.name", "Extensions de fichiers"),
+          t("files.short", "Fichiers bloqués ou seuls autorisés, par salon"),
+          configure("files"),
+          t("files.hint", "Supprime les fichiers d'une extension refusée, sur tout le serveur ou dans certains salons.")
         ),
         setting(
           "iconAMManager",
@@ -289,6 +289,60 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
           configure("nativeFilters"),
           t("native.short", "Spam de mentions, spam et mots signalés, bloqués par Discord avant l'envoi.")
         ),
+      ],
+    });
+
+  /* Messages : les règles de mots, regex et toutes prêtes, rangées dans l'AutoMod de Discord. */
+  const RULES: Array<{ name: string }> = [
+    { name: t("rules.sample.insults", "Insultes") },
+    { name: t("rules.catalog.links.name", "Liens") },
+    { name: t("rules.catalog.zalgo.name", "Zalgo") },
+  ];
+  const RULE_PLACE = () => t("rules.placement.discord", "Discord, règle « {rule} »").replace("{rule}", t("rules.name", "Messages"));
+  const CATALOG: Array<[string, string]> = [
+    [t("rules.catalog.emojis.name", "Emojis natifs"), t("rules.catalog.emojis.description", "Bloque les emojis Unicode (😀, 🎉…). Les emojis personnalisés des serveurs passent.")],
+    [t("rules.catalog.alphabets.name", "Alphabets autorisés"), t("rules.catalog.alphabets.description", "Bloque les messages écrits dans un autre alphabet que ceux choisis.")],
+    [t("rules.catalog.invisible.name", "Caractères invisibles"), t("rules.catalog.invisible.description", "Bloque les espaces invisibles qui servent à contourner les filtres.")],
+    [t("rules.catalog.markdown.name", "Mise en forme"), t("rules.catalog.markdown.description", "Bloque la mise en forme choisie : gros titres, citations, spoilers…")],
+  ];
+
+  const contentRules = (): Component[] =>
+    screen({
+      tab: "protection",
+      icon: "iconCustomize",
+      title: t("rules.name", "Messages"),
+      desc: t(
+        "rules.description",
+        "Bloquez des mots, des regex ou les règles toutes prêtes de RaidProtect dans les messages. Discord les applique avant l'envoi."
+      ),
+      crumbs: [{ label: "Automod", id: "automod" }, { label: t("rules.name", "Messages") }],
+      docs: "features/automod#rules",
+      body: [
+        text(
+          `### ${i("iconAMManager")} ${t("rules.slotsName", "Place chez Discord")}\n> ${t("rules.slots", "`{used}`/{total} règles de mots utilisées")
+            .replace("{used}", "1")
+            .replace("{total}", "6")}\n-# ${t("rules.slotsHint", "Discord accepte 6 règles de mots par serveur : RaidProtect y range toutes vos règles.")}`
+        ),
+        text(
+          [`### ${i("iconCustomize")} ${t("rules.list.name", "Vos règles")}`, ...RULES.map((r) => `${i("iconSuccess")} **${r.name}** · ${RULE_PLACE()}`)].join("\n")
+        ),
+        select(
+          t("rules.list.open", "Modifier une règle…"),
+          RULES.map((r) => ({ label: r.name, description: RULE_PLACE(), emoji: "iconSuccess" as IconName }))
+        ),
+        select(t("rules.add.placeholder", "Ajouter une règle…"), [
+          { label: t("rules.add.words.label", "Liste de mots"), description: t("rules.add.words.description", "Des mots ou des expressions, avec les jokers * de Discord."), emoji: "iconBlock" },
+          { label: t("rules.add.regex.label", "Regex"), description: t("rules.add.regex.description", "Un motif dans le dialecte de Discord, 260 caractères au plus."), emoji: "iconFilter" },
+          { label: t("rules.add.mentions.label", "Mentions"), description: t("rules.add.mentions.description", "Toutes les mentions sauf certains membres ou rôles, ou seulement ceux-là."), emoji: "iconMentions" },
+          ...CATALOG.map(([label, description]) => ({ label, description, emoji: "iconCustomize" as IconName })),
+        ]),
+        text(
+          `### ${i("iconLocking")} ${t("rules.foreign.name", "Règles d'autres administrateurs")}\n${i("iconLocking")} **${t("rules.sample.foreign", "Pub")}** · ${t("rules.foreign.words", "`{count}` mots").replace("{count}", "12")}\n-# ${t(
+            "rules.foreign.hint",
+            "RaidProtect ne les modifie pas. Adoptez-en une pour la gérer d'ici : ses mots, regex, exemptions et message sont repris, et l'originale est supprimée une fois les règles de RaidProtect créées."
+          )}`
+        ),
+        select(t("rules.foreign.placeholder", "Adopter une règle…"), [{ label: t("rules.sample.foreign", "Pub"), emoji: "iconLocking" }]),
       ],
     });
 
@@ -889,6 +943,7 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       antispamSanctions,
       automod,
       imageFilter,
+      contentRules,
       serverRefs,
       files,
       nativeFilters,
