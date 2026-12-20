@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup) sunucunun kanallarını, rollerini, izinlerini, ayarlarını, emojilerini, çıkartmalarını ve seslerini dondurur.",
         "Premium olmadan 1 yedek, Premium ile 5 yedek, silinene kadar saklanır.",
         "[Geri yükleme](/docs/features/backup#restore) bir önizlemeden sonra eksik olanı yeniden oluşturur ya da sunucuyu değiştirir.",
-        "Sahip [kimlerin geri yükleyebileceğini](/docs/features/backup#access) seçer, ayrıca Authentication Manager ile.",
+        "Sahip [kimlerin geri yükleyebileceğini](/docs/features/backup#access) seçer: yalnızca kendisi ya da yöneticiler de.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Mesajlar için kendi AutoMod kurallarınız",
+      items: [
+        "[Kelimeleri, regex'leri ya da hazır kuralları](/docs/features/automod#rules) engelleyin: alfabeler, zalgo, bağlantılar, emojiler…",
+        "Discord tarafından gönderimden önce uygulanan en fazla 100 kural, her birinin kendi istisnaları, mesajı ve yaptırımı var.",
+        "Her kural [kaydetmeden önce](/docs/features/automod#rules-checks) örnekler ve sıradan mesajlar üzerinde test edilir.",
+        "Kanallar yeniden sıralandığında bir [log](/docs/features/logs#families) ve loglarda bahsedilen üyeler adlarıyla görünür.",
       ],
     },
   },

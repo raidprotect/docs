@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup)은 서버의 채널, 역할, 권한, 설정, 이모지, 스티커, 사운드를 저장합니다.",
         "프리미엄이 없으면 백업 1개, 있으면 5개이며, 삭제할 때까지 보관됩니다.",
         "[복원](/docs/features/backup#restore)은 미리보기를 거쳐 없어진 것을 다시 만들거나 서버를 교체합니다.",
-        "소유자가 [복원할 수 있는 사람](/docs/features/backup#access)을 정하고, Authentication Manager 인증을 더할 수 있습니다.",
+        "소유자가 [복원할 수 있는 사람](/docs/features/backup#access)을 정합니다. 소유자만, 또는 관리자까지입니다.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "메시지에 쓰는 나만의 AutoMod 규칙",
+      items: [
+        "[단어, 정규식, 기본 제공 규칙](/docs/features/automod#rules)을 차단하세요. 문자 체계, 잘고 텍스트, 링크, 이모지 등이 있습니다.",
+        "최대 100개의 규칙을 Discord가 전송 전에 적용하고, 규칙마다 예외, 메시지, 제재를 정할 수 있습니다.",
+        "규칙마다 예시와 평범한 메시지로 [저장 전에 테스트](/docs/features/automod#rules-checks)합니다.",
+        "채널 순서가 바뀌면 남는 [로그](/docs/features/logs#families)가 생기고, 로그에서 멘션된 멤버는 이름으로 표시됩니다.",
       ],
     },
   },

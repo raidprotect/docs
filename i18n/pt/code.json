@@ -8779,5 +8779,113 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 backup de 1"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Mensagens"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Nenhuma regra ativa"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Palavras, regex e regras prontas, aplicadas pelo Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Imagens, Outros servidores, Extensões de arquivo, Mensagens, Filtros do Discord"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` regras ativas"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Insultos"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Links"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, regra “{rule}”"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Emojis nativos"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Bloqueia os emojis Unicode (😀, 🎉…). Os emojis personalizados dos servidores passam."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Alfabetos permitidos"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Bloqueia as mensagens escritas em um alfabeto diferente dos escolhidos."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Caracteres invisíveis"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Bloqueia os espaços invisíveis usados para burlar os filtros."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Formatação"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Bloqueia a formatação escolhida: títulos grandes, citações, spoilers…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Bloqueie palavras, regex ou as regras prontas do RaidProtect nas mensagens. O Discord as aplica antes do envio."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Vagas no Discord"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "`{used}`/{total} regras de palavras usadas"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "O Discord aceita 6 regras de palavras por servidor: o RaidProtect organiza todas as suas regras nelas."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Suas regras"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Editar uma regra…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Adicionar uma regra…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Lista de palavras"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Palavras ou expressões, com os curingas * do Discord."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Um padrão no dialeto do Discord, no máximo 260 caracteres."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Menções"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Todas as menções, exceto certos membros ou cargos, ou somente esses."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Regras de outros administradores"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Propaganda"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` palavras"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "O RaidProtect não as modifica. Adote uma para gerenciá-la daqui: suas palavras, regex, exceções e mensagem são aproveitadas, e a original é excluída assim que as regras do RaidProtect são criadas."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Adotar uma regra…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Imagens, Mensagens, Outros servidores, Extensões de arquivo, Filtros do Discord"
   }
 }

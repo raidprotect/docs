@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup) fryser kanalene, rollene, tillatelsene, innstillingene, emojiene, klistremerkene og lydene på serveren.",
         "1 sikkerhetskopi uten Premium, 5 med Premium, beholdt til de slettes.",
         "[Gjenopprettingen](/docs/features/backup#restore) oppretter på nytt det som mangler eller erstatter serveren, etter en forhåndsvisning.",
-        "Eieren velger [hvem som kan gjenopprette](/docs/features/backup#access), med Authentication Manager i tillegg.",
+        "Eieren velger [hvem som kan gjenopprette](/docs/features/backup#access): bare eieren, eller også administratorene.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Dine egne AutoMod-regler for meldinger",
+      items: [
+        "Blokker [ord, regex eller ferdiglagde regler](/docs/features/automod#rules): alfabeter, zalgo, lenker, emojier …",
+        "Opptil 100 regler, brukt av Discord før sending, hver med egne unntak, egen melding og egen sanksjon.",
+        "Hver regel [testes før lagring](/docs/features/automod#rules-checks) på eksempler og vanlige meldinger.",
+        "En [logg](/docs/features/logs#families) når kanalene får ny rekkefølge, og medlemmer som omtales i loggene, vises med navn.",
       ],
     },
   },

@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup) tallentaa palvelimen kanavat, roolit, oikeudet, asetukset, emojit, tarrat ja äänet.",
         "1 varmuuskopio ilman Premiumia, 5 Premiumilla, ja ne säilyvät, kunnes ne poistetaan.",
         "[Palautus](/docs/features/backup#restore) luo puuttuvan uudelleen tai korvaa palvelimen esikatselun jälkeen.",
-        "Omistaja valitsee, [kuka voi palauttaa](/docs/features/backup#access), ja Authentication Manager tulee lisäksi.",
+        "Omistaja valitsee, [kuka voi palauttaa](/docs/features/backup#access): vain hän itse tai myös ylläpitäjät.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Omat AutoMod-säännöt viesteille",
+      items: [
+        "Estä [sanoja, regex-lausekkeita tai valmiita sääntöjä](/docs/features/automod#rules): aakkoset, zalgo, linkit, emojit…",
+        "Enintään 100 sääntöä, joita Discord soveltaa ennen lähettämistä, kullakin omat poikkeuksensa, viestinsä ja rangaistuksensa.",
+        "Jokainen sääntö [testataan ennen tallennusta](/docs/features/automod#rules-checks) esimerkeillä ja tavallisilla viesteillä.",
+        "[Loki](/docs/features/logs#families), kun kanavat järjestetään uudelleen, ja lokeissa mainitut jäsenet näytetään nimellään.",
       ],
     },
   },

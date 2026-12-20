@@ -25,13 +25,15 @@ I log di RaidProtect stesso (canali “**Generale**”, “**Moderazione**” e 
 
 | Famiglia | Cosa viene registrato |
 | --- | --- |
-| **Tecnica (server, canali e ruoli)** | Modifiche del server. Categorie, canali, canali vocali e thread creati, modificati, eliminati, raggiunti, abbandonati o da cui viene rimosso un membro, permessi compresi. Ruoli (e il loro nuovo ordine) e webhook. Bot aggiunti o rimossi con il loro ruolo, integrazioni, regole AutoMod di Discord (con le parole e le espressioni aggiunte o rimosse) ed eventi programmati. I membri interessati a un evento sono riservati al [Premium](/it/premium). |
+| **Tecnica (server, canali e ruoli)** | Modifiche del server. Categorie, canali, canali vocali e thread creati, modificati, eliminati, raggiunti, abbandonati o da cui viene rimosso un membro, permessi compresi, e nuovo ordine dei canali (con i canali spostati, 15 al massimo). Ruoli (e il loro nuovo ordine) e webhook. Bot aggiunti o rimossi con il loro ruolo, integrazioni, regole AutoMod di Discord (con le parole e le espressioni aggiunte o rimosse) ed eventi programmati. I membri interessati a un evento sono riservati al [Premium](/it/premium). |
 | **Membri** | Arrivi (con l'età dell'account) e uscite (con la data di arrivo e i ruoli), inviti creati o eliminati, regolamento accettato, ruoli aggiunti o rimossi, nickname, avatar, membri inattivi rimossi e boost. |
 | **Messaggi** | Messaggi eliminati, con chi li ha eliminati, messaggi modificati, eliminazioni in massa, messaggi fissati o non più fissati. |
 | **Vocale** <span className="badge-premium">Premium</span> | Arrivi, uscite con la durata della sessione, cambi di canale, microfono, audio, videocamera e condivisione dello schermo. Le azioni del team (silenziare, disattivare l'audio, spostare, disconnettere) sono a parte, con il loro autore. Stage avviati, modificati o terminati, e membri che prendono la parola o alzano la mano. |
 | **Emoji e reazioni** | Emoji, sticker e suoni della soundboard creati, modificati o eliminati. Le reazioni aggiunte o rimosse sono riservate al [Premium](/it/premium) e deselezionate per impostazione predefinita. |
 
 Un messaggio modificato mostra il prima e il dopo. Per un messaggio lungo, vengono mostrate solo le righe cambiate.
+
+I membri menzionati in un log vengono mostrati con il loro nome, anche se non vedono il canale dei log o hanno appena lasciato il server. Non ricevono mai una notifica. Gli inviti vengono mostrati come codice, non come link cliccabile.
 
 Quando l'autore di un'azione ha indicato un **motivo** (visibile nel registro di controllo di Discord), questo appare nel log. I log legati a un ruolo hanno un pulsante “**Ruolo**” che apre la sua scheda [`/roleinfo`](./utilities.mdx#roleinfo), quelli legati a un canale o a un thread un pulsante “**Canale**” verso [`/channel info`](./utilities.mdx#channel-info), e quelli legati a un'emoji un pulsante “**Emoji**” verso [`/emojis info`](./utilities.mdx#emojis-info).
 

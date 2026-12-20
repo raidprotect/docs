@@ -12,7 +12,7 @@ Une **sauvegarde** fige la structure de votre serveur à un moment donné : cat�
 
 Le menu liste les sauvegardes du serveur, avec pour chacune son nom, sa date, son nombre de salons et de rôles, son identifiant (comme `b_4J3`) et la personne qui l'a créée. Une icône suit le nom d'une sauvegarde quand le serveur a changé depuis. Le menu donne aussi [qui peut restaurer](#access) et l'[historique des restaurations](#history).
 
-Créer, renommer et supprimer une sauvegarde demande la permission “**Administrateur**”.
+Créer et renommer une sauvegarde demande la permission “**Administrateur**”. La supprimer est réservé à ceux qui peuvent la [restaurer](#access).
 
 ## 💾 Créer une sauvegarde {#create}
 
@@ -40,22 +40,25 @@ La partie “**Depuis cette sauvegarde**” compte ce qui a changé sur le serve
 
 Trois boutons :
 
-- “**Restaurer**” ouvre l'[aperçu de la restauration](#restore).
+- “**Restaurer**” ouvre l'[aperçu de la restauration](#restore), en mode “**Recréer et rétablir**”. Un membre qui ne peut pas restaurer voit pourquoi au-dessus de la sauvegarde, et le bouton est grisé.
 - “**Renommer**” change son nom.
-- “**Supprimer**” la retire, après confirmation. Une sauvegarde supprimée ne se retrouve pas.
+- “**Supprimer**” la retire, après confirmation. Une sauvegarde supprimée ne se retrouve pas. Seuls ceux qui peuvent restaurer ont ce bouton.
 
 ## ♻️ Restaurer une sauvegarde {#restore}
 
 Une restauration commence toujours par un **aperçu** : RaidProtect compare le serveur à la sauvegarde et liste ce qu'il va faire, sans rien modifier.
 
-### Deux modes {#modes}
+### Trois modes {#modes}
+
+Choisissez le mode dans le menu “**Mode**” de l'aperçu :
 
 | Mode | Ce que fait RaidProtect |
 | --- | --- |
 | **Recréer ce qui manque** | Recrée les catégories, salons, rôles, emojis, stickers et sons supprimés. Rien n'est supprimé ni renommé : ce qui a été créé depuis la sauvegarde est gardé. |
+| **Recréer et rétablir** | Recrée ce qui manque et remet ce qui existe comme dans la sauvegarde : noms, permissions, ordre des salons et des rôles, réglages du serveur. Rien n'est supprimé. |
 | **Remplacer le serveur** | Aligne le serveur sur la sauvegarde : recrée ce qui manque, remet comme avant ce qui a été modifié, supprime ce qui a été créé depuis et rétablit l'ordre des salons et des rôles. L'icône, la bannière et les images du serveur reviennent aussi. |
 
-Pour remplacer le serveur, recopiez son nom pour confirmer.
+Pour remplacer le serveur, recopiez son nom, puis cliquez sur “**Confirmer**”, ou sur “**Garder le serveur tel quel**” pour renoncer.
 
 :::danger
 Un remplacement ne se défait pas. Un salon supprimé perd ses messages, et un rôle supprimé est retiré à ses membres.
@@ -91,7 +94,7 @@ Si le salon du captcha avait disparu, le captcha s'est désactivé : réactivez-
 
 ### Pendant la restauration {#progress}
 
-RaidProtect fait environ un changement par seconde, étape par étape : rôles, catégories et salons, permissions des salons, ordre, réglages du serveur, puis emojis, stickers et sons. La restauration continue si vous fermez le message. Le résumé arrive dans le message (14 minutes au plus) et dans les [logs du serveur](./logs.md).
+RaidProtect fait environ un changement par seconde, étape par étape : rôles, catégories et salons, permissions des salons, ordre, réglages du serveur, puis emojis, stickers et sons. La restauration continue si vous fermez le message. Le résumé arrive dans le message (14 minutes au plus) et dans le salon des [logs de RaidProtect](./moderation.mdx#logs), avec le détail de ce qui a été fait : rôles et salons recréés, remis comme avant ou supprimés, ordre rétabli…
 
 - “**Annuler la restauration**” l'arrête. Ce qui est déjà fait le reste.
 - Une seule restauration à la fois par serveur.
@@ -109,14 +112,13 @@ Le propriétaire peut l'ouvrir aux administrateurs depuis “**Qui peut restaure
 | Choix | Qui restaure |
 | --- | --- |
 | **Le propriétaire uniquement** | Personne d'autre que le propriétaire. C'est le réglage par défaut. |
-| **Les administrateurs, après authentification** | Le propriétaire et les administrateurs, qui s'authentifient avant chaque restauration. Recommandé pour ouvrir la restauration. |
-| **Les administrateurs** | Le propriétaire et les administrateurs, sans authentification en plus. |
+| **Les administrateurs** | Le propriétaire et tous les administrateurs du serveur. |
 
-:::tip
-Un compte d'administrateur piraté pourrait remplacer le serveur par une sauvegarde. L'authentification avant de restaurer l'en empêche.
+:::warning
+Un compte d'administrateur piraté pourrait remplacer le serveur par une sauvegarde. N'ouvrez la restauration qu'à des administrateurs de confiance.
 :::
 
-Sur un serveur qui utilise l'[Authentication Manager](./authentication-manager.mdx) (au moins un rôle protégé actif), restaurer demande de s'authentifier avec son profil : PIN, OTP ou passkey. Créez votre profil ou ajoutez-y une méthode avec [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Ceux qui peuvent restaurer une sauvegarde sont aussi les seuls à pouvoir la supprimer.
 
 ## 📜 Historique des restaurations {#history}
 
@@ -124,4 +126,4 @@ Le bouton “**Historique**” de `/backup` montre les 10 dernières restauratio
 
 Chaque restauration a un identifiant (comme `r_8KQ2ZD`), repris dans la raison des changements du journal des actions de Discord.
 
-Les [logs du serveur](./logs.md) notent chaque sauvegarde créée, supprimée ou restaurée.
+Les [logs du serveur](./logs.md) notent chaque sauvegarde créée ou supprimée. Les restaurations vont dans le salon des [logs de RaidProtect](./moderation.mdx#logs).

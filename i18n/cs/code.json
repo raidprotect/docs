@@ -8779,5 +8779,113 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 záloh z 1"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Zprávy"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Žádné aktivní pravidlo"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Slova, regexy a hotová pravidla, která uplatňuje Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Obrázky, Jiné servery, Přípony souborů, Zprávy, Filtry Discordu"
+  },
+  "mockup.v2.rules.active": {
+    "message": "Aktivní pravidla: `{count}`"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Urážky"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Odkazy"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, pravidlo „{rule}“"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Nativní emoji"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Blokuje emoji Unicode (😀, 🎉…). Vlastní emoji serverů projdou."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Povolená písma"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Blokuje zprávy psané jiným písmem, než jsou vybraná."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Neviditelné znaky"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Blokuje neviditelné mezery, kterými se obcházejí filtry."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Formátování"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Blokuje vybrané formátování: velké nadpisy, citace, spoilery…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Blokujte ve zprávách slova, regexy nebo hotová pravidla RaidProtectu. Discord je uplatní před odesláním."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Místo v Discordu"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "Použitá pravidla slov: `{used}`/{total}"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord přijímá 6 pravidel slov na server: RaidProtect do nich uloží všechna vaše pravidla."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Vaše pravidla"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Upravit pravidlo…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Přidat pravidlo…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Seznam slov"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Slova nebo výrazy se zástupnými znaky * Discordu."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Vzor v dialektu Discordu, nejvýše 260 znaků."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Zmínky"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Všechny zmínky kromě vybraných členů nebo rolí, nebo jen ty vybrané."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Pravidla jiných správců"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Reklama"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "Slov: `{count}`"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect je nemění. Převezměte jedno, abyste ho spravovali odsud: jeho slova, regexy, výjimky a zpráva se převezmou a originál se smaže, jakmile budou pravidla RaidProtectu vytvořena."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Převzít pravidlo…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Obrázky, Zprávy, Jiné servery, Přípony souborů, Filtry Discordu"
   }
 }

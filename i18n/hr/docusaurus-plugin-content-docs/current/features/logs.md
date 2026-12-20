@@ -25,13 +25,15 @@ RaidProtectovi vlastiti zapisnici (kanali „**Općenito**”, „**Moderacija**
 
 | Obitelj | Što se bilježi |
 | --- | --- |
-| **Tehnički (poslužitelj, kanali i uloge)** | Izmjene poslužitelja. Kategorije, kanali, glasovni kanali i niti koji su izrađeni, izmijenjeni, izbrisani, kojima se netko pridružio ili ih napustio ili iz kojih je član uklonjen, uključujući dopuštenja. Uloge (i njihov novi redoslijed) i webhookovi. Botovi koji su dodani ili uklonjeni zajedno sa svojom ulogom, integracije, Discordova pravila AutoModa (s dodanim ili uklonjenim riječima i izrazima) i zakazani događaji. Članovi zainteresirani za događaj dostupni su samo uz [Premium](/hr/premium). |
+| **Tehnički (poslužitelj, kanali i uloge)** | Izmjene poslužitelja. Kategorije, kanali, glasovni kanali i niti koji su izrađeni, izmijenjeni, izbrisani, kojima se netko pridružio ili ih napustio ili iz kojih je član uklonjen, uključujući dopuštenja, te novi redoslijed kanala (s premještenim kanalima, najviše 15). Uloge (i njihov novi redoslijed) i webhookovi. Botovi koji su dodani ili uklonjeni zajedno sa svojom ulogom, integracije, Discordova pravila AutoModa (s dodanim ili uklonjenim riječima i izrazima) i zakazani događaji. Članovi zainteresirani za događaj dostupni su samo uz [Premium](/hr/premium). |
 | **Članovi** | Dolasci (sa starošću računa) i odlasci (s datumom dolaska i ulogama), izrađene ili izbrisane pozivnice, prihvaćena pravila, dodane ili uklonjene uloge, nadimci, avatari, neaktivni članovi koji su uklonjeni i boostovi. |
 | **Poruke** | Izbrisane poruke, uz podatak tko ih je izbrisao, izmijenjene poruke, skupna brisanja, prikvačene ili otkvačene poruke. |
 | **Glas** <span className="badge-premium">Premium</span> | Dolasci, odlasci s trajanjem sesije, promjene kanala, mikrofon, zvuk, kamera i dijeljenje zaslona. Radnje osoblja (utišavanje, gluhoća, premještanje, odspajanje) bilježe se zasebno, uz njihova autora. Pokrenute, izmijenjene ili završene pozornice te članovi koji preuzmu riječ ili podignu ruku. |
 | **Emojiji i reakcije** | Emojiji, naljepnice i zvukovi soundboarda koji su izrađeni, izmijenjeni ili izbrisani. Dodane ili uklonjene reakcije dostupne su samo uz [Premium](/hr/premium) i prema zadanim su postavkama odznačene. |
 
 Izmijenjena poruka prikazuje stanje prije i poslije. Kod duge poruke prikazuju se samo promijenjeni retci.
+
+Članovi spomenuti u zapisniku prikazuju se svojim imenom, čak i ako ne vide kanal zapisnika ili su upravo napustili poslužitelj. Nikad ne primaju obavijest. Pozivnice se prikazuju kao kod, a ne kao poveznica na koju se može kliknuti.
 
 Kad je autor radnje naveo **razlog** (vidljiv u Discordovu zapisniku revizije), on se prikazuje u zapisniku. Zapisnici povezani s ulogom imaju gumb „**Uloga**” koji otvara njezin karton [`/roleinfo`](./utilities.mdx#roleinfo), oni povezani s kanalom ili nitima imaju gumb „**Kanal**” prema [`/channel info`](./utilities.mdx#channel-info), a oni povezani s emojijem imaju gumb „**Emoji**” prema [`/emojis info`](./utilities.mdx#emojis-info).
 

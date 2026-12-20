@@ -8779,5 +8779,113 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 varmuuskopiota 1:stä"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Viestit"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Ei aktiivisia sääntöjä"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Sanat, regex-lausekkeet ja valmiit säännöt, Discordin soveltamina."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Kuvat, Muut palvelimet, Tiedostopäätteet, Viestit, Discordin suodattimet"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` aktiivista sääntöä"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Haukkumasanat"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Linkit"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, sääntö ”{rule}”"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Natiivit emojit"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Estää Unicode-emojit (😀, 🎉…). Palvelimen omat emojit menevät läpi."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Sallitut aakkoset"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Estää viestit, jotka on kirjoitettu muilla kuin valituilla aakkosilla."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Näkymättömät merkit"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Estää näkymättömät välilyönnit, joilla suodattimia kierretään."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Muotoilu"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Estää valitun muotoilun: suuret otsikot, lainaukset, spoilerit…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Estä sanoja, regexejä tai RaidProtectin valmiita sääntöjä viesteissä. Discord soveltaa niitä ennen viestin lähettämistä."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Tila Discordissa"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "`{used}`/{total} sanasääntöä käytössä"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord sallii 6 sanasääntöä palvelinta kohti: RaidProtect mahduttaa kaikki sääntösi niihin."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Sinun sääntösi"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Muokkaa sääntöä…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Lisää sääntö…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Sanalista"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Sanoja tai ilmauksia, Discordin jokerimerkillä *."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Kuvio Discordin murteella, enintään 260 merkkiä."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Maininnat"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Kaikki maininnat paitsi tietyt jäsenet tai roolit, tai vain ne."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Muiden ylläpitäjien säännöt"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Mainos"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` sanaa"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect ei muokkaa niitä. Ota sääntö omaksesi hallinnoidaksesi sitä täältä: sen sanat, regexit, poikkeukset ja viesti siirretään, ja alkuperäinen poistetaan, kun RaidProtectin säännöt on luotu."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Ota sääntö omaksesi…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Kuvat, Viestit, Muut palvelimet, Tiedostopäätteet, Discordin suodattimet"
   }
 }

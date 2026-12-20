@@ -8779,5 +8779,113 @@
   },
   "mockup.v2.backup.value": {
     "message": "1 個備份中的 0 個"
+  },
+  "mockup.v2.rules.name": {
+    "message": "訊息"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "沒有啟用中的規則"
+  },
+  "mockup.v2.rules.short": {
+    "message": "字詞、正規表示式與現成規則，由 Discord 套用。"
+  },
+  "mockup.v2.automod.sections": {
+    "message": "圖片、其他伺服器、檔案副檔名、訊息、Discord 過濾器"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` 條規則已啟用"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "辱罵"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "連結"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord，規則「{rule}」"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "原生表情符號"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "封鎖 Unicode 表情符號（😀、🎉…）。伺服器的自訂表情符號不受影響。"
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "允許的文字系統"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "封鎖使用所選文字系統以外的文字撰寫的訊息。"
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "隱形字元"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "封鎖用來繞過過濾器的隱形空白。"
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "格式"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "封鎖所選的格式，例如大標題、引用、劇透等。"
+  },
+  "mockup.v2.rules.description": {
+    "message": "在訊息中封鎖字詞、正規表示式或 RaidProtect 的現成規則。Discord 會在訊息傳送前套用這些規則。"
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Discord 的名額"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "已使用 `{used}`/{total} 條字詞規則"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord 每個伺服器只接受 6 條字詞規則，RaidProtect 把您的所有規則都放在其中。"
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "您的規則"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "編輯規則…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "新增規則…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "字詞清單"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "字詞或表達，可使用 Discord 的萬用字元 *。"
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "正規表示式"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Discord 方言的正規表示式，最多 260 個字元。"
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "提及"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "除所選成員或身分組之外的所有提及，或僅封鎖所選的提及。"
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "其他管理員的規則"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "廣告"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` 個字詞"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect 不會修改這些規則。接管其中一條後即可在此管理：它的字詞、正規表示式、例外和訊息都會保留，原規則會在 RaidProtect 的規則建立完成後刪除。"
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "接管規則…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "圖片、訊息、其他伺服器、檔案副檔名、Discord 過濾器"
   }
 }

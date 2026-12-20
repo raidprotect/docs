@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup) fige les salons, rôles, permissions, réglages, emojis, stickers et sons du serveur.",
         "1 sauvegarde sans Premium, 5 avec le Premium, gardées jusqu'à leur suppression.",
         "La [restauration](/docs/features/backup#restore) recrée ce qui manque ou remplace le serveur, après un aperçu.",
-        "Le propriétaire choisit [qui peut restaurer](/docs/features/backup#access), avec l'Authentication Manager en plus.",
+        "Le propriétaire choisit [qui peut restaurer](/docs/features/backup#access) : lui seul, ou aussi les administrateurs.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Vos propres règles AutoMod sur les messages",
+      items: [
+        "Bloquez des [mots, des regex ou des règles toutes prêtes](/docs/features/automod#rules) : alphabets, zalgo, liens, emojis…",
+        "Jusqu'à 100 règles, appliquées par Discord avant l'envoi, chacune avec ses exceptions, son message et sa sanction.",
+        "Chaque règle est [testée avant l'enregistrement](/docs/features/automod#rules-checks) sur des exemples et des messages ordinaires.",
+        "Un [log](/docs/features/logs#families) quand les salons sont réordonnés, et les membres mentionnés dans les logs affichés par leur nom.",
       ],
     },
   },

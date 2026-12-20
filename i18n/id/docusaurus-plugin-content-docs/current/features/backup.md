@@ -12,7 +12,7 @@ Sebuah **cadangan** menyimpan struktur servermu pada suatu saat: kategori, kanal
 
 Menu ini menampilkan daftar cadangan server, dengan nama, tanggal, jumlah kanal dan peran, ID (seperti `b_4J3`), dan siapa yang membuatnya untuk setiap cadangan. Sebuah ikon muncul setelah nama cadangan jika server sudah berubah sejak saat itu. Menu ini juga menunjukkan [siapa yang bisa memulihkan](#access) dan [riwayat pemulihan](#history).
 
-Membuat, mengganti nama, dan menghapus cadangan memerlukan izin “**Administrator**”.
+Membuat dan mengganti nama cadangan memerlukan izin “**Administrator**”. Menghapusnya hanya bisa dilakukan oleh mereka yang bisa [memulihkannya](#access).
 
 ## 💾 Membuat cadangan {#create}
 
@@ -40,22 +40,25 @@ Bagian “**Sejak cadangan ini**” menghitung apa yang berubah di server sejak 
 
 Tiga tombol:
 
-- “**Pulihkan**” membuka [pratinjau pemulihan](#restore).
+- “**Pulihkan**” membuka [pratinjau pemulihan](#restore), dalam mode “**Buat ulang dan kembalikan**”. Anggota yang tidak bisa memulihkan melihat alasannya di atas cadangan, dan tombolnya nonaktif.
 - “**Ubah nama**” mengganti namanya.
-- “**Hapus**” menghapusnya, setelah konfirmasi. Cadangan yang dihapus tidak bisa dikembalikan.
+- “**Hapus**” menghapusnya, setelah konfirmasi. Cadangan yang dihapus tidak bisa dikembalikan. Hanya mereka yang bisa memulihkan yang memiliki tombol ini.
 
 ## ♻️ Memulihkan cadangan {#restore}
 
 Pemulihan selalu dimulai dengan **pratinjau**: RaidProtect membandingkan server dengan cadangan dan mendaftar apa yang akan dilakukannya, tanpa mengubah apa pun.
 
-### Dua mode {#modes}
+### Tiga mode {#modes}
+
+Pilih mode di menu “**Mode**” pada pratinjau:
 
 | Mode | Yang dilakukan RaidProtect |
 | --- | --- |
 | **Buat ulang yang hilang** | Membuat ulang kategori, kanal, peran, emoji, stiker, dan suara yang dihapus. Tidak ada yang dihapus atau diganti namanya: apa yang dibuat setelah cadangan tetap ada. |
+| **Buat ulang dan kembalikan** | Membuat ulang yang hilang dan mengembalikan yang ada seperti di cadangan: nama, izin, urutan kanal dan peran, pengaturan server. Tidak ada yang dihapus. |
 | **Ganti server** | Menyamakan server dengan cadangan: membuat ulang yang hilang, mengembalikan yang diubah seperti semula, menghapus yang dibuat setelahnya, dan memulihkan urutan kanal dan peran. Ikon, banner, dan gambar server juga kembali. |
 
-Untuk mengganti server, ketik ulang namanya sebagai konfirmasi.
+Untuk mengganti server, ketik ulang namanya, lalu klik “**Konfirmasi**”, atau “**Biarkan server apa adanya**” untuk membatalkan.
 
 :::danger
 Penggantian tidak bisa dibatalkan. Kanal yang dihapus kehilangan pesannya, dan peran yang dihapus dicabut dari anggotanya.
@@ -91,7 +94,7 @@ Jika kanal captcha sudah hilang, captcha dinonaktifkan: aktifkan lagi di `/setti
 
 ### Selama pemulihan {#progress}
 
-RaidProtect melakukan sekitar satu perubahan per detik, langkah demi langkah: peran, kategori dan kanal, izin kanal, urutan, pengaturan server, lalu emoji, stiker, dan suara. Pemulihan terus berjalan kalau kamu menutup pesannya. Ringkasannya tiba di pesan (paling lama 14 menit) dan di [log server](./logs.md).
+RaidProtect melakukan sekitar satu perubahan per detik, langkah demi langkah: peran, kategori dan kanal, izin kanal, urutan, pengaturan server, lalu emoji, stiker, dan suara. Pemulihan terus berjalan kalau kamu menutup pesannya. Ringkasannya tiba di pesan (paling lama 14 menit) dan di kanal [log RaidProtect](./moderation.mdx#logs), dengan rincian apa yang dilakukan: peran dan kanal yang dibuat ulang, dikembalikan seperti semula, atau dihapus, urutan yang dipulihkan…
 
 - “**Batalkan pemulihan**” menghentikannya. Yang sudah dilakukan tetap berlaku.
 - Hanya satu pemulihan sekaligus per server.
@@ -109,14 +112,13 @@ Pemilik bisa membukanya untuk administrator lewat “**Siapa yang bisa memulihka
 | Pilihan | Siapa yang memulihkan |
 | --- | --- |
 | **Hanya pemilik** | Tidak ada selain pemilik. Ini pengaturan default. |
-| **Administrator, setelah autentikasi** | Pemilik dan administrator, yang mengautentikasi diri sebelum setiap pemulihan. Disarankan untuk membuka pemulihan. |
-| **Administrator** | Pemilik dan administrator, tanpa autentikasi tambahan. |
+| **Administrator** | Pemilik dan semua administrator server. |
 
-:::tip
-Akun administrator yang diretas bisa mengganti server dengan sebuah cadangan. Autentikasi sebelum memulihkan mencegahnya.
+:::warning
+Akun administrator yang diretas bisa mengganti server dengan sebuah cadangan. Buka pemulihan hanya untuk administrator yang kamu percaya.
 :::
 
-Di server yang memakai [Authentication Manager](./authentication-manager.mdx) (minimal satu peran yang dilindungi aktif), memulihkan mengharuskan autentikasi dengan profilmu: PIN, OTP, atau passkey. Buat profilmu atau tambahkan metode dengan [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Mereka yang bisa memulihkan cadangan juga satu-satunya yang bisa menghapusnya.
 
 ## 📜 Riwayat pemulihan {#history}
 
@@ -124,4 +126,4 @@ Tombol “**Riwayat**” di `/backup` menampilkan 10 pemulihan terakhir server, 
 
 Setiap pemulihan punya ID (seperti `r_8KQ2ZD`), yang dicantumkan di alasan perubahan pada log audit Discord.
 
-[Log server](./logs.md) mencatat setiap cadangan yang dibuat, dihapus, atau dipulihkan.
+[Log server](./logs.md) mencatat setiap cadangan yang dibuat atau dihapus. Pemulihan masuk ke kanal [log RaidProtect](./moderation.mdx#logs).

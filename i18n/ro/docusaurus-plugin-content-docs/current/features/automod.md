@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "Automod din RaidProtect reglează filtrele AutoMod ale Discord (spam de mențiuni, spam, cuvinte semnalate) și șterge automat imaginile de înșelătorie, fișierele cu extensii refuzate și trimiterile la alte servere Discord: invitații, mesaje redirecționate, linkuri de canal sau de eveniment și taguri de server."
+description: "Automod din RaidProtect reglează AutoMod din Discord (spam de mențiuni, spam, cuvinte semnalate, propriile tale cuvinte, regex-uri și reguli gata făcute) și șterge automat imaginile de înșelătorie, fișierele cu extensii refuzate și trimiterile la alte servere Discord: invitații, mesaje redirecționate, linkuri de canal sau de eveniment și taguri de server."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** din RaidProtect grupează filtrele care șterg automat un conținut nedorit imediat ce este postat. Fiecare filtru are propria sancțiune pentru autorul mesajului.
 
-Filtrele apar în ordinea Fișiere, Imagini, apoi Alte servere.
+Filtrele apar în ordinea Imagini, Mesaje, Alte servere, Fișiere, apoi Filtrele Discord.
 
 Pentru a-l deschide:
 
@@ -21,52 +21,87 @@ Pentru a-l deschide:
 Cât timp un filtru este dezactivat, partea de jos a ecranului lui îți amintește asta: „**Filtrul este dezactivat**: regulile de mai sus nu se aplică”, cu un buton „**Activează**”.
 :::
 
-## 🛡️ Filtrele Discord {#discord}
-
-**Filtrele Discord** sunt cele trei filtre ale AutoMod din Discord, reglate din RaidProtect. Discord le aplică singur: mesajul este blocat înainte de a fi trimis și nimeni nu îl vede.
-
-- **Spam de mențiuni**: blochează un mesaj care menționează prea mulți membri și roluri deodată.
-- **Spam**: blochează mesajele pe care Discord le recunoaște drept spam. Discord decide singur ce este spam.
-- **Cuvinte semnalate**: blochează cuvintele din listele pe care Discord le ține la zi.
-
-Pentru a le deschide, apasă pe „**Configurează**” lângă „**Filtrele Discord**” în Automod, apoi alege un filtru. Fiecare filtru se activează cu comutatorul lui. Un filtru niciodată reglat pornește dezactivat.
-
-:::warning
-RaidProtect are nevoie de permisiunea **Gestionează serverul** pentru a crea și a modifica regulile AutoMod din Discord.
-:::
-
-### Spam de mențiuni {#discord-mentions}
-
-- „**Mențiuni pe mesaj**”: alege cel mult 5, 10, 15, 20, 30 sau 50 de mențiuni pe mesaj (20 implicit) sau apasă pe „**Personalizat**” pentru orice număr de la 1 la 50. Fiecare membru și fiecare rol contează o dată.
-- „**Detectarea raidurilor de mențiuni**”: Discord detectează și mențiunile trimise în rafală în mai multe mesaje. Este activată implicit.
-
-### Cuvinte semnalate {#discord-words}
-
-- „**Listele Discord**”: bifează listele de blocat: „**Vulgarități**”, „**Conținut sexual**” și „**Insulte și injurii**”. Ultimele două sunt bifate implicit.
-- „**Cuvinte permise**”: cuvinte niciodată blocate, chiar dacă sunt într-o listă. Un cuvânt pe linie sau separate prin virgule, cel mult 60 de caractere pe cuvânt și cel mult 1 000 de cuvinte. Jokerii `*` ai Discord sunt acceptați.
-
-### Setări comune {#discord-common}
-
-Fiecare filtru are propriile setări:
-
-| Setare | Efect |
-|---|---|
-| „**Excepții**” | Rolurile (cel mult 20) și canalele sau categoriile (cel mult 25) pe care filtrul le lasă să treacă. O categorie acoperă toate canalele ei. Discord nu permite exceptarea unui singur membru. |
-| „**Mesaj pentru autor**” | Mesajul pe care Discord îl afișează autorului mesajului blocat. Lasă gol ca să nu afișezi niciunul. |
-| „**Canalul alertei**” | Canalul în care Discord postează o alertă cu mesajul blocat. Fără canal, nu există alertă. |
-| „**Sancțiune**” | Sancțiunea RaidProtect aplicată când Discord blochează un mesaj: avertisment, timeout (implicit 10 minute), mute, jail, excludere, softban sau ban. „**Niciuna, doar mesajul blocat**” nu sancționează. |
-
-Modificările pleacă spre Discord când salvezi.
-
-### Reguli deja create în Discord {#discord-existing}
-
-Discord acceptă un singur filtru de fiecare tip pe server. Dacă ai reglat deja unul în setările serverului, RaidProtect îl preia cu setările și cu numele lui: îl modifică, nu îl înlocuiește niciodată.
-
 ## 🖼️ Imagini de înșelătorie {#images}
 
 Filtrul **Imagini** șterge imaginile de înșelătorie cunoscute (înșelătorii cu cripto, giveaway-uri false, false promoții de cazinouri) și sancționează autorul lor. Este **activ implicit**, fără nicio configurare.
 
 Toate detaliile, sancțiunea și catalogul de imagini se găsesc pe pagina [Imagini de înșelătorie](./scam-images.md).
+
+## ✉️ Mesaje {#rules}
+
+Regulile **Mesaje** blochează în mesaje cuvinte, regex-uri sau [regulile gata făcute](#rules-catalog) ale RaidProtect. La fel ca [Filtrele Discord](#discord), trec prin AutoMod din Discord: mesajul este blocat înainte de a fi trimis.
+
+Discord acceptă doar 6 reguli de cuvinte pe server. RaidProtect îți așază toate regulile în ele, până la **100 de reguli**: „**Loc la Discord**” arată câte dintre cele 6 sunt folosite, inclusiv cele ale altor administratori sau ale altor boți.
+
+Pentru a le deschide, apasă pe „**Configurează**” lângă „**Mesaje**” în Automod.
+
+<Settings start="contentRules" />
+
+### Adaugă o regulă {#rules-add}
+
+Alege tipul regulii în meniul „**Adaugă o regulă…**”:
+
+| Tip | Ce blochează regula |
+| --- | --- |
+| **Listă de cuvinte** | Mesajele care conțin unul dintre cuvinte. Un cuvânt sau o expresie pe linie, cel mult 60 de caractere fiecare și cel mult 1 000 de cuvinte. Jokerii Discord sunt acceptați: `cuvânt*` blochează ce începe cu „cuvânt”, `*cuvânt*` tot ce îl conține. |
+| **Regex** | Mesajele în care regex-ul găsește o porțiune. Se scrie în dialectul Discord (Rust), cel mult 260 de caractere, fără aserțiuni înainte sau înapoi și fără referințe înapoi. Un regex pe care Discord l-ar refuza este semnalat înainte de salvare, cu porțiunea în cauză. |
+| **Mențiuni** | Mențiunile de membri și de roluri scrise într-un mesaj: toate în afară de cele alese, sau doar cele alese (cel mult 25 de membri și 25 de roluri). Ping-ul unui răspuns trece mereu, iar `@everyone` și `@here` nu sunt vizate. |
+| **Regulă gata făcută** | Vezi [Reguli gata făcute](#rules-catalog). |
+
+O regulă de cuvinte sau de regex cere cel puțin un **exemplu** de mesaj de blocat: vezi [Verificări](#rules-checks).
+
+### Reguli gata făcute {#rules-catalog}
+
+RaidProtect scrie și întreține aceste reguli pentru tine:
+
+| Regulă | Ce blochează |
+| --- | --- |
+| **Emoji native** | Emoji-urile Unicode (😀, 🎉…), inclusiv steagurile. Emoji-urile personalizate ale serverelor trec. |
+| **Alfabete permise** | Mesajele scrise cu alt alfabet decât cele alese (latin, chirilic, grec, ebraic, arab, coreean, japonez, chinezesc, thailandez, indian). Cifrele, punctuația și emoji-urile trec mereu. |
+| **Zalgo** | Textul încărcat cu accente suprapuse, care se revarsă peste mesajele vecine. |
+| **Caractere invizibile** | Spațiile invizibile folosite pentru a ocoli filtrele sau pentru a trimite mesaje goale. |
+| **Linkuri** | Mesajele care conțin un link, inclusiv linkurile mascate. GIF-urile din selector și linkurile Discord intră și ele aici: adaugă `*tenor.com*` sau `*discord.com/channels*` la cuvintele permise ca să le lași să treacă. |
+| **Formatare** | Formatarea aleasă: titluri mari, text mic, citate, liste, blocuri de cod, spoilere, linkuri mascate. |
+
+Când o regulă are o versiune nouă, linia ei „**Versiune**” o spune. Fără Premium, apasă pe „**Actualizează**”. Cu [Premium](/ro/premium), trece singură la ultima versiune.
+
+### Setările unei reguli {#rules-settings}
+
+Apasă pe o regulă în „**Modifică o regulă…**” pentru a seta:
+
+| Setare | Efect |
+| --- | --- |
+| „**Cuvinte permise**” | Cuvinte care nu declanșează niciodată regula, chiar dacă conțin un cuvânt blocat. Cel mult 100, cel mult 60 de caractere fiecare, jokerii `*` sunt acceptați. |
+| „**Excepții**” | Rolurile (cel mult 20) și canalele sau categoriile (cel mult 25) ale căror mesaje trec. O categorie acoperă toate canalele ei. Discord nu poate excepta un singur membru: o regulă care exceptează un membru nu este aplicată. |
+| „**Nume, mesaj și motiv**” | Numele regulii, mesajul afișat autorului mesajului blocat în locul celui de la Discord și motivul atașat sancțiunilor. Un mesaj propriu regulii o costă una dintre cele 6 reguli Discord, împărțită doar cu regulile care au același mesaj. |
+| „**Sancțiune**” | Sancțiunea RaidProtect aplicată când regula blochează un mesaj. O regulă nouă începe cu un timeout de 10 minute. „**Niciuna, doar mesajul blocat**” nu sancționează. |
+| „**Exemple**” | Mesaje pe care regula trebuie să le blocheze și altele, apropiate, pe care trebuie să le lase să treacă. Cel mult 10 în fiecare listă. |
+
+Linia „**Execuție**” spune unde rulează regula: „**Discord, regula „Mesaje”**” sau „**Neaplicată**” cu motivul (cele 6 reguli Discord sunt pline, prea multe excepții, un membru exceptat, un tipar pe care Discord nu îl poate citi).
+
+### Verificări înainte de salvare {#rules-checks}
+
+Înainte de salvare, RaidProtect testează fiecare regulă:
+
+- exemplele ei sunt reverificate la fiecare modificare: trebuie să blocheze mesajele de blocat și să le lase pe celelalte să treacă;
+- este încercată pe mesaje și pseudonime obișnuite, în mai multe limbi. Dacă ar bloca o parte însemnată din ele, RaidProtect te avertizează cu exemple și refuză să o salveze peste o anumită limită;
+- o regulă care ar bloca toate mesajele sau care există deja în dublură este refuzată.
+
+O regulă de corectat împiedică salvarea: ecranul spune care și de ce.
+
+### Salvează {#rules-save}
+
+Modificările tale rămân în așteptare până apeși pe „**Salvează**”: atunci pleacă spre Discord dintr-o dată. „**Renunță la modificări**” revine la ultima versiune salvată. Ecranul Automod amintește de modificările nesalvate și de cine le-a făcut.
+
+:::warning
+RaidProtect are nevoie de permisiunea **Gestionează serverul** pentru a-și crea regulile AutoMod și de **Pune membri în timeout** pentru a aplica timeout-urile.
+:::
+
+### Regulile altor administratori {#rules-adopt}
+
+RaidProtect nu modifică regulile de cuvinte create de un administrator sau de alt bot. Ele sunt listate în „**Regulile altor administratori**”.
+
+Alege una în „**Adoptă o regulă…**” pentru a o gestiona din RaidProtect: cuvintele, regex-ul, excepțiile și mesajul ei sunt preluate, iar originalul este șters după ce regulile RaidProtect sunt create. Adaugă-i un exemplu de mesaj de blocat: va fi cerut imediat ce cuvintele sau regex-ul ei se schimbă.
 
 ## 🔗 Alte servere {#servers}
 
@@ -209,6 +244,47 @@ Fiecare mesaj șters este notat în [logurile tale de moderare](./moderation.mdx
 ### Excepții {#files-ignored}
 
 În partea de jos a ecranului, apasă pe „**Modifică**” lângă „**Excepții**” pentru a alege rolurile și membrii ale căror fișiere trec mereu, cel mult 25 pentru fiecare selector. Pentru un canal, dă-i mai bine [propria regulă](#files-channels).
+
+## 🛡️ Filtrele Discord {#discord}
+
+**Filtrele Discord** sunt cele trei filtre ale AutoMod din Discord, reglate din RaidProtect. Discord le aplică singur: mesajul este blocat înainte de a fi trimis și nimeni nu îl vede.
+
+- **Spam de mențiuni**: blochează un mesaj care menționează prea mulți membri și roluri deodată.
+- **Spam**: blochează mesajele pe care Discord le recunoaște drept spam. Discord decide singur ce este spam.
+- **Cuvinte semnalate**: blochează cuvintele din listele pe care Discord le ține la zi.
+
+Pentru a le deschide, apasă pe „**Configurează**” lângă „**Filtrele Discord**” în Automod, apoi alege un filtru. Fiecare filtru se activează cu comutatorul lui. Un filtru niciodată reglat pornește dezactivat.
+
+:::warning
+RaidProtect are nevoie de permisiunea **Gestionează serverul** pentru a crea și a modifica regulile AutoMod din Discord.
+:::
+
+### Spam de mențiuni {#discord-mentions}
+
+- „**Mențiuni pe mesaj**”: alege cel mult 5, 10, 15, 20, 30 sau 50 de mențiuni pe mesaj (20 implicit) sau apasă pe „**Personalizat**” pentru orice număr de la 1 la 50. Fiecare membru și fiecare rol contează o dată.
+- „**Detectarea raidurilor de mențiuni**”: Discord detectează și mențiunile trimise în rafală în mai multe mesaje. Este activată implicit.
+
+### Cuvinte semnalate {#discord-words}
+
+- „**Listele Discord**”: bifează listele de blocat: „**Vulgarități**”, „**Conținut sexual**” și „**Insulte și injurii**”. Ultimele două sunt bifate implicit.
+- „**Cuvinte permise**”: cuvinte niciodată blocate, chiar dacă sunt într-o listă. Un cuvânt pe linie sau separate prin virgule, cel mult 60 de caractere pe cuvânt și cel mult 1 000 de cuvinte. Jokerii `*` ai Discord sunt acceptați.
+
+### Setări comune {#discord-common}
+
+Fiecare filtru are propriile setări:
+
+| Setare | Efect |
+|---|---|
+| „**Excepții**” | Rolurile (cel mult 20) și canalele sau categoriile (cel mult 25) pe care filtrul le lasă să treacă. O categorie acoperă toate canalele ei. Discord nu permite exceptarea unui singur membru. |
+| „**Mesaj pentru autor**” | Mesajul pe care Discord îl afișează autorului mesajului blocat. Lasă gol ca să nu afișezi niciunul. |
+| „**Canalul alertei**” | Canalul în care Discord postează o alertă cu mesajul blocat. Fără canal, nu există alertă. |
+| „**Sancțiune**” | Sancțiunea RaidProtect aplicată când Discord blochează un mesaj: avertisment, timeout (implicit 10 minute), mute, jail, excludere, softban sau ban. „**Niciuna, doar mesajul blocat**” nu sancționează. |
+
+Modificările pleacă spre Discord când salvezi.
+
+### Reguli deja create în Discord {#discord-existing}
+
+Discord acceptă un singur filtru de fiecare tip pe server. Dacă ai reglat deja unul în setările serverului, RaidProtect îl preia cu setările și cu numele lui: îl modifică, nu îl înlocuiește niciodată.
 
 ## Întrebări frecvente {#faq}
 

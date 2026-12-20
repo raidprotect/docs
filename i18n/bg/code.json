@@ -8779,5 +8779,113 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 резервни копия от 1"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Съобщения"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Няма активни правила"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Думи, regex и готови правила, прилагани от Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Изображения, Други сървъри, Разширения на файлове, Съобщения, Филтри на Discord"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` активни правила"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Обиди"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Връзки"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, правило «{rule}»"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Стандартни емоджита"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Блокира Unicode емоджитата (😀, 🎉…). Персонализираните емоджита на сървърите минават."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Разрешени азбуки"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Блокира съобщенията, написани на азбука, различна от избраните."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Невидими знаци"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Блокира невидимите интервали, с които се заобикалят филтрите."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Форматиране"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Блокира избраното форматиране: големи заглавия, цитати, спойлери…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Блокирай думи, regex или готовите правила на RaidProtect в съобщенията. Discord ги прилага преди изпращането."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Място в Discord"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "Използвани правила за думи: `{used}`/{total}"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord приема 6 правила за думи на сървър: RaidProtect подрежда в тях всичките ти правила."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Твоите правила"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Промяна на правило…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Добавяне на правило…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Списък с думи"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Думи или изрази със заместващите знаци * на Discord."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Шаблон в диалекта на Discord, най-много 260 знака."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Споменавания"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Всички споменавания освен на някои членове или роли, или само на тях."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Правила на други администратори"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Реклама"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` думи"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect не ги променя. Поеми правило, за да го управляваш оттук: думите, regex, изключенията и съобщението му се пренасят, а оригиналът се изтрива, след като правилата на RaidProtect бъдат създадени."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Поемане на правило…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Изображения, Съобщения, Други сървъри, Разширения на файлове, Филтри на Discord"
   }
 }

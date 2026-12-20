@@ -8779,5 +8779,113 @@
   },
   "mockup.v2.backup.value": {
     "message": "1개 중 0개"
+  },
+  "mockup.v2.rules.name": {
+    "message": "메시지"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "활성화된 규칙 없음"
+  },
+  "mockup.v2.rules.short": {
+    "message": "단어, 정규식, 기본 제공 규칙을 Discord가 적용해요."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "이미지, 다른 서버, 파일 확장자, 메시지, Discord 필터"
+  },
+  "mockup.v2.rules.active": {
+    "message": "활성 규칙 `{count}`개"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "욕설"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "링크"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, 규칙 \"{rule}\""
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "기본 이모지"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "유니코드 이모지(😀, 🎉…)를 차단해요. 서버의 커스텀 이모지는 통과해요."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "허용 문자 체계"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "고른 문자 체계가 아닌 다른 문자 체계로 쓴 메시지를 차단해요."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "보이지 않는 문자"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "필터를 피하는 데 쓰이는 보이지 않는 공백을 차단해요."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "서식"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "고른 서식(큰 제목, 인용, 스포일러 등)을 차단해요."
+  },
+  "mockup.v2.rules.description": {
+    "message": "메시지 속 단어, 정규식, RaidProtect의 기본 제공 규칙을 차단해요. Discord가 전송 전에 적용해요."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Discord 슬롯"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "단어 규칙 `{used}`/{total}개 사용 중"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord는 서버마다 단어 규칙을 6개까지만 받아요. RaidProtect는 그 안에 모든 규칙을 담아요."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "내 규칙"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "규칙 수정…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "규칙 추가…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "단어 목록"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "단어나 표현을 Discord의 와일드카드 *와 함께 지정해요."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "정규식"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Discord 방언의 정규식이고, 260자까지 쓸 수 있어요."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "멘션"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "고른 멤버나 역할을 제외한 모든 멘션, 또는 그것들만 차단해요."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "다른 관리자의 규칙"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "광고"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "단어 `{count}`개"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect는 이 규칙들을 수정하지 않아요. 가져오기를 하면 여기서 관리할 수 있어요. 단어, 정규식, 예외, 메시지는 그대로 가져오고, 원래 규칙은 RaidProtect 규칙이 만들어진 뒤에 삭제돼요."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "규칙 가져오기…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "이미지, 메시지, 다른 서버, 파일 확장자, Discord 필터"
   }
 }

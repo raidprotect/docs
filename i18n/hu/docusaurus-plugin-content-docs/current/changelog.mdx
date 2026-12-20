@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Ismerd meg a RaidProtecten végrehajtott módosítások részletes listáját.
 
+## 3.13.0 Az AutoMod szabályai (2026. 12. 19.) {#3-13-0}
+
+Az adventi naptár 19. napján saját AutoMod-szabályokat írhatsz az üzenetekre, és egy új napló követi a csatornák sorrendjét.
+
+- [Üzenetek](./features/automod.md#rules): blokkolj szavakat, regexeket vagy a RaidProtect kész szabályait (ábécék, zalgo, láthatatlan karakterek, hivatkozások, emojik, formázás) a `/settings` > Védelem > Automod > Üzenetek menüpontban.
+- Legfeljebb 100 szabály, amelyeket a Discord AutoModja alkalmaz az üzenet elküldése előtt. A RaidProtect abba a 6 szószabályba helyezi el őket, amelyet a Discord szerverenként elfogad.
+- Minden szabálynak saját engedélyezett szavai, mentesített szerepkörei és csatornái, a szerzőnek szóló üzenete és szankciója van.
+- A Discordban már létrehozott szószabályok [átvehetők](./features/automod.md#rules-adopt) és a RaidProtectből kezelhetők.
+- A RaidProtect minden szabályt [mentés előtt ellenőriz](./features/automod.md#rules-checks): példákon teszteli, és figyelmeztet, ha hétköznapi üzeneteket blokkolna.
+- A [kész szabályok](./features/automod.md#rules-catalog) a Prémium szervereken maguktól frissülnek, a többin egy gombbal.
+- [Naplók](./features/logs.md#families): új napló, amikor valaki átrendezi a csatornákat, az áthelyezett csatornákkal (legfeljebb 15), a Technikai családban.
+- A naplóban említett tagok a nevükkel jelennek meg, akkor is, ha nem látják a naplócsatornát, vagy épp most hagyták el a szervert. Soha nem kapnak értesítést. A meghívók kódként jelennek meg.
+- [Mentések](./features/backup.md#modes): új mód, az „Újralétrehozás és helyreállítás”, amely törlés nélkül állítja vissza a neveket, a jogosultságokat és a sorrendet. A visszaállítás összefoglalója a RaidProtect-naplókba kerül.
+- Javítások a gyorsabb működésért és a hibák elkerüléséért.
+
 ## 3.12.0 Mentések (2026. 12. 18.) {#3-12-0}
 
 Az adventi naptár 18. napján a RaidProtect elmenti a szervered szerkezetét, és néhány kattintással visszaállítja.
 
-- [Mentések](./features/backup.md): a `/backup` rögzíti a kategóriákat, csatornákat, szerepköröket, csatornajogosultságokat, szerverbeállításokat, emojikat, matricákat és hangokat. A `/settings` > Védelem > Mentések menüpontból is megnyitható.
+- [Mentések](./features/backup.md): a `/backup` rögzíti a kategóriákat, csatornákat, szerepköröket, csatornajogosultságokat, szerverbeállításokat, emojikat, matricákat és hangokat. A `/settings` > Eszközök > Mentések menüpontból is megnyitható.
 - 1 mentés Prémium nélkül, 5 a Prémiummal, a törlésükig megőrizve. Mindegyik átnevezhető, törölhető, és megmutatja, mi változott azóta a szerveren.
 - [Visszaállítás](./features/backup.md#restore) kötelező előnézettel, két módban: a hiányzó újralétrehozása, vagy a szerver cseréje (a szerver nevét be kell másolni). Az „Elemek” menü csak a kiválasztott szerepköröket, csatornákat és kategóriákat állítja vissza.
 - A RaidProtect azon beállításai, amelyek egy újra létrehozott csatornát vagy szerepkört céloztak, követik azt (jail-szerepkör, naplócsatornák, captcha…).
-- [Ki állíthat vissza](./features/backup.md#access): alapértelmezés szerint csak a tulajdonos. Megnyithatja az adminisztrátorok előtt, hitelesítéssel vagy anélkül, és az Authentication Managert kéri azokon a szervereken, amelyek használják.
+- [Ki állíthat vissza](./features/backup.md#access): alapértelmezés szerint csak a tulajdonos. Megnyithatja az adminisztrátorok előtt.
 - Az utolsó 10 visszaállítás [előzményei](./features/backup.md#history), és naplók a létrehozott, törölt és visszaállított mentésekről.
 - Javítások a gyorsabb működésért és a hibák elkerüléséért.
 

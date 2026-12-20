@@ -8779,5 +8779,113 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 trên 1 bản sao lưu"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Tin nhắn"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Không có quy tắc nào đang bật"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Từ, regex và quy tắc dựng sẵn, do Discord áp dụng."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Hình ảnh, Máy chủ khác, Phần mở rộng tệp, Tin nhắn, Bộ lọc của Discord"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` quy tắc đang bật"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Lăng mạ"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Liên kết"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, quy tắc “{rule}”"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Emoji gốc"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Chặn emoji Unicode (😀, 🎉…). Emoji tùy chỉnh của máy chủ được cho qua."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Bảng chữ cái được phép"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Chặn tin nhắn viết bằng bảng chữ cái khác với những bảng đã chọn."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Ký tự vô hình"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Chặn các khoảng trắng vô hình dùng để lách bộ lọc."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Định dạng văn bản"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Chặn định dạng đã chọn: tiêu đề lớn, trích dẫn, spoiler…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Chặn từ, regex hoặc các quy tắc dựng sẵn của RaidProtect trong tin nhắn. Discord áp dụng chúng trước khi gửi."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Chỗ trống tại Discord"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "Đã dùng `{used}`/{total} quy tắc từ khóa"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord chấp nhận 6 quy tắc từ khóa cho mỗi máy chủ: RaidProtect xếp tất cả quy tắc của bạn vào đó."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Quy tắc của bạn"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Chỉnh sửa một quy tắc…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Thêm một quy tắc…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Danh sách từ"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Từ hoặc cụm từ, với ký tự đại diện * của Discord."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Một mẫu theo cú pháp của Discord, tối đa 260 ký tự."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Lượt nhắc"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Mọi lượt nhắc trừ một số thành viên hoặc vai trò, hoặc chỉ những đối tượng đó."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Quy tắc của quản trị viên khác"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Quảng cáo"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` từ"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect không sửa chúng. Hãy tiếp nhận một quy tắc để quản lý từ đây: từ, regex, ngoại lệ và thông báo của nó được giữ lại, và quy tắc gốc bị xóa khi các quy tắc của RaidProtect đã được tạo."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Tiếp nhận một quy tắc…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Hình ảnh, Tin nhắn, Máy chủ khác, Phần mở rộng tệp, Bộ lọc của Discord"
   }
 }

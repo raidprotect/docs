@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Lihat daftar lengkap perubahan yang telah dilakukan pada RaidProtect.
 
+## 3.13.0 Aturan AutoMod (19/12/2026) {#3-13-0}
+
+Di hari ke-19 kalender Adven, kamu menulis aturan AutoMod sendiri untuk pesan, dan log baru mengikuti urutan kanal.
+
+- [Pesan](./features/automod.md#rules): blokir kata, regex, atau aturan siap pakai RaidProtect (aksara, zalgo, karakter tak terlihat, tautan, emoji, format teks), di `/settings` > Perlindungan > Automod > Pesan.
+- Hingga 100 aturan, diterapkan oleh AutoMod Discord sebelum pesan terkirim. RaidProtect menaruhnya di 6 aturan kata yang diterima Discord per server.
+- Setiap aturan punya kata yang diizinkan, peran dan kanal yang dikecualikan, pesan untuk pengirim, dan sanksinya sendiri.
+- Aturan kata yang sudah dibuat di Discord bisa [diambil alih](./features/automod.md#rules-adopt) dan dikelola dari RaidProtect.
+- Setiap aturan [diperiksa sebelum disimpan](./features/automod.md#rules-checks): RaidProtect mengujinya dengan contoh dan memperingatkan jika aturan itu akan memblokir pesan biasa.
+- [Aturan siap pakai](./features/automod.md#rules-catalog) diperbarui sendiri di server Premium, dan dengan satu tombol di server lain.
+- [Log](./features/logs.md#families): log baru saat seseorang mengubah urutan kanal, beserta kanal yang dipindahkan (paling banyak 15), di keluarga Teknis.
+- Anggota yang di-mention dalam log ditampilkan dengan namanya, bahkan jika mereka tidak bisa melihat kanal log atau baru saja keluar dari server. Mereka tidak pernah menerima notifikasi. Undangan ditampilkan sebagai kode.
+- [Cadangan](./features/backup.md#modes): mode baru “Buat ulang dan kembalikan”, yang mengembalikan nama, izin, dan urutan tanpa menghapus apa pun. Ringkasan pemulihan masuk ke log RaidProtect.
+- Perbaikan agar lebih cepat dan menghindari error.
+
 ## 3.12.0 Cadangan (18/12/2026) {#3-12-0}
 
 Di hari ke-18 kalender Adven, RaidProtect menyimpan struktur servermu dan memulihkannya dalam beberapa klik.
 
-- [Cadangan](./features/backup.md): `/backup` menyimpan kategori, kanal, peran, izin kanal, pengaturan server, emoji, stiker, dan suara. Menu ini juga terbuka dari `/settings` > Perlindungan > Cadangan.
+- [Cadangan](./features/backup.md): `/backup` menyimpan kategori, kanal, peran, izin kanal, pengaturan server, emoji, stiker, dan suara. Menu ini juga terbuka dari `/settings` > Utilitas > Cadangan.
 - 1 cadangan tanpa Premium, 5 dengan Premium, disimpan sampai dihapus. Setiap cadangan bisa diganti namanya, dihapus, dan menunjukkan apa yang berubah di server sejak itu.
 - [Pemulihan](./features/backup.md#restore) dengan pratinjau wajib, dalam dua mode: membuat ulang yang hilang, atau mengganti server (nama server harus diketik ulang). Menu “Elemen” hanya memulihkan peran, kanal, dan kategori yang dipilih.
 - Pengaturan RaidProtect yang menunjuk kanal atau peran yang dibuat ulang ikut berpindah (peran jail, kanal log, captcha…).
-- [Siapa yang bisa memulihkan](./features/backup.md#access): secara default hanya pemilik. Pemilik bisa membukanya untuk administrator, dengan atau tanpa autentikasi, dan Authentication Manager diminta di server yang memakainya.
+- [Siapa yang bisa memulihkan](./features/backup.md#access): secara default hanya pemilik. Pemilik bisa membukanya untuk administrator.
 - [Riwayat](./features/backup.md#history) 10 pemulihan terakhir, dan log untuk cadangan yang dibuat, dihapus, dan dipulihkan.
 - Perbaikan agar lebih cepat dan menghindari error.
 

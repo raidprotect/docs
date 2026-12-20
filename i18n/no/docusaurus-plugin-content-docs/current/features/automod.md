@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtects Automod stiller inn filtrene i Discords AutoMod (omtalespam, spam, flaggede ord) og fjerner automatisk svindelbilder, filer med nektede filtyper og referanser til andre Discord-servere: invitasjoner, videresendte meldinger, lenker til kanaler eller arrangementer og servermerker."
+description: "RaidProtects Automod stiller inn Discords AutoMod (omtalespam, spam, flaggede ord, dine egne ord, regex og ferdiglagde regler) og fjerner automatisk svindelbilder, filer med nektede filtyper og referanser til andre Discord-servere: invitasjoner, videresendte meldinger, lenker til kanaler eller arrangementer og servermerker."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtects **Automod** samler filtrene som automatisk fjerner uønsket innhold så snart det postes. Hvert filter har sin egen sanksjon for den som skrev meldingen.
 
-Filtrene vises i rekkefølgen Filer, Bilder og deretter Andre servere.
+Filtrene vises i rekkefølgen Bilder, Meldinger, Andre servere, Filer og deretter Discords filtre.
 
 Slik åpner du den:
 
@@ -21,52 +21,87 @@ Slik åpner du den:
 Så lenge et filter er slått av, minner bunnen av skjermen om det: «**Filteret er deaktivert**: reglene ovenfor gjelder ikke», med en knapp «**Aktiver**».
 :::
 
-## 🛡️ Discords filtre {#discord}
-
-**Discords filtre** er de tre filtrene i Discords AutoMod, stilt inn fra RaidProtect. Discord bruker dem selv: meldingen blokkeres før den sendes, og ingen ser den.
-
-- **Omtalespam**: blokkerer en melding som omtaler for mange medlemmer og roller samtidig.
-- **Spam**: blokkerer meldingene Discord gjenkjenner som spam. Discord avgjør selv hva som er spam.
-- **Flaggede ord**: blokkerer ordene i listene Discord holder oppdatert.
-
-For å åpne dem klikker du på «**Konfigurer**» ved siden av «**Discords filtre**» i Automod, og velger deretter et filter. Hvert filter slår du på med bryteren sin. Et filter som aldri er stilt inn, starter avslått.
-
-:::warning
-RaidProtect trenger tillatelsen **Administrer server** for å opprette og endre Discords AutoMod-regler.
-:::
-
-### Omtalespam {#discord-mentions}
-
-- «**Omtaler per melding**»: velg høyst 5, 10, 15, 20, 30 eller 50 omtaler per melding (20 som standard), eller klikk på «**Egendefinert**» for et hvilket som helst tall fra 1 til 50. Hvert medlem og hver rolle teller én gang.
-- «**Oppdagelse av omtaleraid**»: Discord oppdager også omtaler som sendes i salver over flere meldinger. Den er aktivert som standard.
-
-### Flaggede ord {#discord-words}
-
-- «**Discords lister**»: kryss av for listene som skal blokkeres: «**Banning**», «**Seksuelt innhold**» og «**Fornærmelser og skjellsord**». De to siste er avkrysset som standard.
-- «**Tillatte ord**»: ord som aldri blokkeres, selv om de står i en liste. Ett ord per linje eller skilt med komma, høyst 60 tegn per ord og høyst 1 000 ord. Discords jokertegn `*` godtas.
-
-### Felles innstillinger {#discord-common}
-
-Hvert filter har sine egne innstillinger:
-
-| Innstilling | Effekt |
-|---|---|
-| «**Unntak**» | Rollene (høyst 20) og kanalene eller kategoriene (høyst 25) som filteret slipper gjennom. En kategori dekker alle kanalene sine. Discord tillater ikke å unnta ett enkelt medlem. |
-| «**Melding til avsenderen**» | Meldingen Discord viser til avsenderen av den blokkerte meldingen. La den stå tom for å ikke vise noen. |
-| «**Alarmkanal**» | Kanalen der Discord legger ut en alarm med den blokkerte meldingen. Uten kanal blir det ingen alarm. |
-| «**Sanksjon**» | RaidProtect-sanksjonen som gis når Discord blokkerer en melding: advarsel, timeout (10 minutter som standard), mute, jail, utkastelse, softban eller utestengelse. «**Ingen, bare blokkert melding**» gir ingen sanksjon. |
-
-Endringene sendes til Discord når du lagrer.
-
-### Regler som allerede er opprettet i Discord {#discord-existing}
-
-Discord godtar bare ett filter av hver type per server. Hvis du allerede har stilt inn ett i serverinnstillingene, overtar RaidProtect det med innstillingene og navnet: det endrer det, og erstatter det aldri.
-
 ## 🖼️ Svindelbilder {#images}
 
 Filteret **Bilder** sletter kjente svindelbilder (kryptosvindel, falske giveaways, falske kasinotilbud) og sanksjonerer den som la dem ut. Det er **aktivt som standard**, uten at du trenger å sette opp noe.
 
 Alle detaljene, sanksjonen og bildekatalogen finner du på siden [Svindelbilder](./scam-images.md).
+
+## ✉️ Meldinger {#rules}
+
+Reglene for **Meldinger** blokkerer ord, regex eller RaidProtects [ferdiglagde regler](#rules-catalog) i meldinger. Som [Discords filtre](#discord) går de gjennom Discords AutoMod: meldingen blokkeres før den sendes.
+
+Discord godtar bare 6 ordregler per server. RaidProtect samler alle reglene dine i dem, opptil **100 regler**: «**Plass hos Discord**» viser hvor mange av de 6 som er i bruk, også de som brukes av andre administratorer eller andre boter.
+
+For å åpne dem klikker du på «**Konfigurer**» ved siden av «**Meldinger**» i Automod.
+
+<Settings start="contentRules" />
+
+### Legge til en regel {#rules-add}
+
+Velg regeltypen i menyen «**Legg til en regel…**»:
+
+| Type | Hva regelen blokkerer |
+| --- | --- |
+| **Liste over ord** | Meldinger som inneholder et av ordene. Ett ord eller uttrykk per linje, maks 60 tegn hver og maks 1 000 ord. Discords jokertegn godtas: `ord*` blokkerer det som begynner med «ord», `*ord*` alt som inneholder det. |
+| **Regex** | Meldinger der regexen finner et treff. Den skrives i Discords dialekt (Rust), maks 260 tegn, uten lookahead, lookbehind eller tilbakereferanser. En regex som Discord ville avvist, varsles før lagring, sammen med delen som skaper problemet. |
+| **Omtaler** | Omtaler av medlemmer og roller som skrives i en melding: alle unntatt de valgte, eller bare de valgte (maks 25 medlemmer og 25 roller). Pingen i et svar går alltid gjennom, og `@everyone` og `@here` berøres ikke. |
+| **Ferdiglaget regel** | Se [Ferdiglagde regler](#rules-catalog). |
+
+En ord- eller regexregel krever minst ett **eksempel** på en melding som skal blokkeres: se [Kontroller](#rules-checks).
+
+### Ferdiglagde regler {#rules-catalog}
+
+RaidProtect skriver og vedlikeholder disse reglene for deg:
+
+| Regel | Hva den blokkerer |
+| --- | --- |
+| **Innebygde emojier** | Unicode-emojier (😀, 🎉 …), flagg inkludert. Egendefinerte emojier fra servere går gjennom. |
+| **Tillatte alfabeter** | Meldinger skrevet i et annet alfabet enn de valgte (latinsk, kyrillisk, gresk, hebraisk, arabisk, koreansk, japansk, kinesisk, thai, indisk). Tall, tegnsetting og emojier går alltid gjennom. |
+| **Zalgo** | Tekst overlesset med stablede aksenter, som flyter over på meldingene rundt. |
+| **Usynlige tegn** | Usynlige mellomrom som brukes til å omgå filtre eller sende tomme meldinger. |
+| **Lenker** | Meldinger som inneholder en lenke, også maskerte lenker. GIF-er fra velgeren og Discord-lenker er også lenker: legg til `*tenor.com*` eller `*discord.com/channels*` i de tillatte ordene for å slippe dem gjennom. |
+| **Formatering** | Formateringen du velger: store overskrifter, liten tekst, sitater, lister, kodeblokker, spoilere, maskerte lenker. |
+
+Når en regel har en ny versjon, står det på linjen «**Versjon**». Uten Premium klikker du på «**Oppdater**». Med [Premium](/no/premium) går den selv over til den nyeste versjonen.
+
+### Innstillinger for en regel {#rules-settings}
+
+Klikk på en regel i «**Rediger en regel…**» for å stille inn:
+
+| Innstilling | Virkning |
+| --- | --- |
+| «**Tillatte ord**» | Ord som aldri utløser regelen, selv om de inneholder et blokkert ord. Maks 100, maks 60 tegn hver, jokertegn `*` godtas. |
+| «**Unntak**» | Rollene (maks 20) og kanalene eller kategoriene (maks 25) der meldinger går gjennom. En kategori dekker alle kanalene sine. Discord kan ikke unnta ett enkelt medlem: en regel som unntar et medlem, blir ikke brukt. |
+| «**Navn, melding og årsak**» | Navnet på regelen, meldingen som vises til forfatteren av den blokkerte meldingen i stedet for Discords melding, og årsaken som legges ved sanksjonene. En egen melding for regelen koster den én av Discords 6 regler, som den bare deler med regler som har samme melding. |
+| «**Sanksjon**» | RaidProtect-sanksjonen som gis når regelen blokkerer en melding. En ny regel starter med en timeout på 10 minutter. «**Ingen, bare blokkert melding**» gir ingen sanksjon. |
+| «**Eksempler**» | Meldinger regelen skal blokkere, og andre, lignende meldinger den skal slippe gjennom. Maks 10 i hver liste. |
+
+Linjen «**Kjøres av**» viser hvor regelen kjører: «**Discord, regelen «Meldinger»**», eller «**Ikke brukt**» med årsaken (Discords 6 regler er fulle, for mange unntak, et unntatt medlem, et mønster Discord ikke kan lese).
+
+### Kontroller før lagring {#rules-checks}
+
+Før lagring tester RaidProtect hver regel:
+
+- eksemplene kjøres på nytt ved hver endring: regelen må blokkere meldingene som skal blokkeres, og slippe de andre gjennom;
+- den prøves på vanlige meldinger og kallenavn, på flere språk. Hvis den ville blokkert en merkbar andel av dem, varsler RaidProtect deg med eksempler, og over en viss grense nekter den å lagre regelen;
+- en regel som ville blokkert alle meldinger, eller som allerede finnes fra før, avvises.
+
+En regel som må rettes, hindrer lagring: skjermen sier hvilken og hvorfor.
+
+### Lagre {#rules-save}
+
+Endringene dine venter til du klikker på «**Lagre**»: da sendes de til Discord på én gang. «**Forkast endringene**» går tilbake til den sist lagrede versjonen. Automod-skjermen minner om endringer som ikke er lagret, og hvem som gjorde dem.
+
+:::warning
+RaidProtect trenger tillatelsen **Administrer server** for å opprette AutoMod-reglene sine, og **Gi medlemmer timeout** for å gi timeouts.
+:::
+
+### Regler fra andre administratorer {#rules-adopt}
+
+RaidProtect endrer ikke ordregler som er opprettet av en administrator eller en annen bot. De står oppført i «**Regler fra andre administratorer**».
+
+Velg en i «**Overta en regel…**» for å styre den fra RaidProtect: ordene, regexen, unntakene og meldingen tas over, og originalen slettes når RaidProtects regler er opprettet. Legg til et eksempel på en melding som skal blokkeres: det kreves så snart ordene eller regexen endres.
 
 ## 🔗 Andre servere {#servers}
 
@@ -209,6 +244,47 @@ Hver slettede melding noteres i [modereringsloggene](./moderation.mdx#logs) dine
 ### Unntak {#files-ignored}
 
 Nederst på skjermen klikker du på «**Rediger**» ved siden av «**Unntak**» for å velge rollene og medlemmene hvis filer alltid slipper gjennom, høyst 25 for hver velger. For en kanal gir du den heller [sin egen regel](#files-channels).
+
+## 🛡️ Discords filtre {#discord}
+
+**Discords filtre** er de tre filtrene i Discords AutoMod, stilt inn fra RaidProtect. Discord bruker dem selv: meldingen blokkeres før den sendes, og ingen ser den.
+
+- **Omtalespam**: blokkerer en melding som omtaler for mange medlemmer og roller samtidig.
+- **Spam**: blokkerer meldingene Discord gjenkjenner som spam. Discord avgjør selv hva som er spam.
+- **Flaggede ord**: blokkerer ordene i listene Discord holder oppdatert.
+
+For å åpne dem klikker du på «**Konfigurer**» ved siden av «**Discords filtre**» i Automod, og velger deretter et filter. Hvert filter slår du på med bryteren sin. Et filter som aldri er stilt inn, starter avslått.
+
+:::warning
+RaidProtect trenger tillatelsen **Administrer server** for å opprette og endre Discords AutoMod-regler.
+:::
+
+### Omtalespam {#discord-mentions}
+
+- «**Omtaler per melding**»: velg høyst 5, 10, 15, 20, 30 eller 50 omtaler per melding (20 som standard), eller klikk på «**Egendefinert**» for et hvilket som helst tall fra 1 til 50. Hvert medlem og hver rolle teller én gang.
+- «**Oppdagelse av omtaleraid**»: Discord oppdager også omtaler som sendes i salver over flere meldinger. Den er aktivert som standard.
+
+### Flaggede ord {#discord-words}
+
+- «**Discords lister**»: kryss av for listene som skal blokkeres: «**Banning**», «**Seksuelt innhold**» og «**Fornærmelser og skjellsord**». De to siste er avkrysset som standard.
+- «**Tillatte ord**»: ord som aldri blokkeres, selv om de står i en liste. Ett ord per linje eller skilt med komma, høyst 60 tegn per ord og høyst 1 000 ord. Discords jokertegn `*` godtas.
+
+### Felles innstillinger {#discord-common}
+
+Hvert filter har sine egne innstillinger:
+
+| Innstilling | Effekt |
+|---|---|
+| «**Unntak**» | Rollene (høyst 20) og kanalene eller kategoriene (høyst 25) som filteret slipper gjennom. En kategori dekker alle kanalene sine. Discord tillater ikke å unnta ett enkelt medlem. |
+| «**Melding til avsenderen**» | Meldingen Discord viser til avsenderen av den blokkerte meldingen. La den stå tom for å ikke vise noen. |
+| «**Alarmkanal**» | Kanalen der Discord legger ut en alarm med den blokkerte meldingen. Uten kanal blir det ingen alarm. |
+| «**Sanksjon**» | RaidProtect-sanksjonen som gis når Discord blokkerer en melding: advarsel, timeout (10 minutter som standard), mute, jail, utkastelse, softban eller utestengelse. «**Ingen, bare blokkert melding**» gir ingen sanksjon. |
+
+Endringene sendes til Discord når du lagrer.
+
+### Regler som allerede er opprettet i Discord {#discord-existing}
+
+Discord godtar bare ett filter av hver type per server. Hvis du allerede har stilt inn ett i serverinnstillingene, overtar RaidProtect det med innstillingene og navnet: det endrer det, og erstatter det aldri.
 
 ## Ofte stilte spørsmål {#faq}
 

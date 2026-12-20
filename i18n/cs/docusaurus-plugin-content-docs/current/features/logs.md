@@ -25,13 +25,15 @@ Logy samotného RaidProtectu (kanály „**Obecné**“, „**Moderace**“ a �
 
 | Rodina | Co se zaznamenává |
 | --- | --- |
-| **Technické (server, kanály a role)** | Změny serveru. Kategorie, kanály, hlasové kanály a vlákna: vytvoření, úpravy, smazání, připojení, odchody nebo odebrání člena, včetně oprávnění. Role (a jejich nové pořadí) a webhooky. Přidaní nebo odebraní boti s jejich rolí, integrace, pravidla AutoModu Discordu (včetně přidaných nebo odebraných slov a výrazů) a naplánované události. Členové se zájmem o událost jsou vyhrazeni pro [Premium](/cs/premium). |
+| **Technické (server, kanály a role)** | Změny serveru. Kategorie, kanály, hlasové kanály a vlákna: vytvoření, úpravy, smazání, připojení, odchody nebo odebrání člena, včetně oprávnění, a nové pořadí kanálů (s přesunutými kanály, nejvýše 15). Role (a jejich nové pořadí) a webhooky. Přidaní nebo odebraní boti s jejich rolí, integrace, pravidla AutoModu Discordu (včetně přidaných nebo odebraných slov a výrazů) a naplánované události. Členové se zájmem o událost jsou vyhrazeni pro [Premium](/cs/premium). |
 | **Členové** | Příchody (se stářím účtu) a odchody (s datem příchodu a rolemi), vytvořené nebo smazané pozvánky, přijatá pravidla, přidané nebo odebrané role, přezdívky, avatary, odebraní neaktivní členové a boosty. |
 | **Zprávy** | Smazané zprávy včetně toho, kdo je smazal, upravené zprávy, hromadná mazání, připnuté nebo odepnuté zprávy. |
 | **Hlas** <span className="badge-premium">Premium</span> | Příchody, odchody s délkou relace, změny kanálu, mikrofon, zvuk, kamera a sdílení obrazovky. Akce týmu (ztlumení, vypnutí zvuku, přesun, odpojení) jsou zvlášť, s jejich autorem. Zahájená, upravená nebo ukončená pódia a členové, kteří začnou mluvit nebo zvednou ruku. |
 | **Emoji a reakce** | Vytvořená, upravená nebo smazaná emoji, nálepky a zvuky soundboardu. Přidané nebo odebrané reakce jsou vyhrazeny pro [Premium](/cs/premium) a ve výchozím stavu jsou nezaškrtnuté. |
 
 Upravená zpráva ukazuje stav před a po. U dlouhé zprávy se zobrazí jen změněné řádky.
+
+Členové zmínění v logu se zobrazují svým jménem, i když nevidí kanál logů nebo právě opustili server. Nikdy nedostanou upozornění. Pozvánky se zobrazují jako kód, ne jako odkaz, na který lze kliknout.
 
 Když autor akce uvedl **důvod** (viditelný v protokolu auditu Discordu), objeví se v logu. Logy týkající se role mají tlačítko „**Role**“, které otevře její kartu [`/roleinfo`](./utilities.mdx#roleinfo), logy týkající se kanálu nebo vlákna tlačítko „**Kanál**“ vedoucí na [`/channel info`](./utilities.mdx#channel-info) a logy týkající se emoji tlačítko „**Emoji**“ vedoucí na [`/emojis info`](./utilities.mdx#emojis-info).
 

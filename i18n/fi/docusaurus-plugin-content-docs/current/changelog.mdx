@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Tässä on yksityiskohtainen luettelo RaidProtectiin tehdyistä muutoksista.
 
+## 3.13.0 AutoModin säännöt (19.12.2026) {#3-13-0}
+
+Adventtikalenterin päivänä 19 kirjoitat omat AutoMod-sääntösi viesteille, ja uusi loki seuraa kanavien järjestystä.
+
+- [Viestit](./features/automod.md#rules): estä sanoja, regex-lausekkeita tai RaidProtectin valmiita sääntöjä (aakkoset, zalgo, näkymättömät merkit, linkit, emojit, muotoilu) kohdassa `/settings` > Suojaus > Automod > Viestit.
+- Enintään 100 sääntöä, joita Discordin AutoMod soveltaa ennen viestin lähtemistä. RaidProtect sijoittaa ne kuuteen sanasääntöön, jotka Discord sallii palvelinta kohti.
+- Jokaisella säännöllä on omat sallitut sanansa, vapautetut roolit ja kanavat, viesti kirjoittajalle ja rangaistus.
+- Discordissa jo luodut sanasäännöt voi [ottaa omaksi](./features/automod.md#rules-adopt) ja hallita RaidProtectista.
+- Jokainen sääntö [tarkistetaan ennen tallennusta](./features/automod.md#rules-checks): RaidProtect testaa sen esimerkeillä ja varoittaa, jos se estäisi tavallisia viestejä.
+- [Valmiit säännöt](./features/automod.md#rules-catalog) päivittyvät itsestään Premium-palvelimilla ja yhdellä painikkeella muilla.
+- [Lokit](./features/logs.md#families): uusi loki, kun joku järjestää kanavat uudelleen, siirretyt kanavat mukana (enintään 15), Tekninen-perheessä.
+- Lokissa mainitut jäsenet näytetään nimellään, vaikka he eivät näkisi lokikanavaa tai olisivat juuri poistuneet palvelimelta. Heille ei koskaan lähetetä ilmoitusta. Kutsut näytetään koodina.
+- [Varmuuskopiot](./features/backup.md#modes): uusi tila ”Luo uudelleen ja palauta”, joka palauttaa nimet, oikeudet ja järjestyksen poistamatta mitään. Palautuksen yhteenveto menee RaidProtectin lokeihin.
+- Korjauksia nopeuden parantamiseksi ja virheiden välttämiseksi.
+
 ## 3.12.0 Varmuuskopiot (18.12.2026) {#3-12-0}
 
 Adventtikalenterin päivänä 18 RaidProtect tallentaa palvelimesi rakenteen ja palauttaa sen muutamalla napsautuksella.
 
-- [Varmuuskopiot](./features/backup.md): `/backup` tallentaa kategoriat, kanavat, roolit, kanavien oikeudet, palvelimen asetukset, emojit, tarrat ja äänet. Sen voi avata myös kohdasta `/settings` > Suojaus > Varmuuskopiot.
+- [Varmuuskopiot](./features/backup.md): `/backup` tallentaa kategoriat, kanavat, roolit, kanavien oikeudet, palvelimen asetukset, emojit, tarrat ja äänet. Sen voi avata myös kohdasta `/settings` > Työkalut > Varmuuskopiot.
 - 1 varmuuskopio ilman Premiumia, 5 Premiumilla, ja ne säilyvät, kunnes ne poistetaan. Jokaisen voi nimetä uudelleen, poistaa ja nähdä, mikä palvelimella on muuttunut sen jälkeen.
 - [Palautus](./features/backup.md#restore) pakollisella esikatselulla kahdessa tilassa: luo puuttuva uudelleen tai korvaa palvelin (palvelimen nimi kirjoitetaan uudelleen). ”Kohteet”-valikko palauttaa vain valitut roolit, kanavat ja kategoriat.
 - RaidProtectin asetukset, jotka viittasivat uudelleen luotuun kanavaan tai rooliin, seuraavat sitä (jail-rooli, lokien kanavat, captcha…).
-- [Kuka voi palauttaa](./features/backup.md#access): oletuksena vain omistaja. Hän voi avata sen ylläpitäjille tunnistautumisen kanssa tai ilman, ja Authentication Manageria pyydetään palvelimilla, jotka sitä käyttävät.
+- [Kuka voi palauttaa](./features/backup.md#access): oletuksena vain omistaja. Hän voi avata sen ylläpitäjille.
 - [Historia](./features/backup.md#history) 10 viimeisestä palautuksesta sekä lokit luoduista, poistetuista ja palautetuista varmuuskopioista.
 - Korjauksia nopeuden parantamiseksi ja virheiden välttämiseksi.
 

@@ -25,13 +25,15 @@ Maga a RaidProtect naplói (az „**Általános**”, a „**Moderáció**” é
 
 | Család | Mit rögzít |
 | --- | --- |
-| **Technikai (szerver, csatornák és szerepkörök)** | A szerver módosításai. Kategóriák, csatornák, hangcsatornák és szálak létrehozása, módosítása, törlése, csatlakozás hozzájuk, kilépés belőlük, vagy egy tag eltávolítása belőlük, a jogosultságokkal együtt. Szerepkörök (és az új sorrendjük) és webhookok. Hozzáadott vagy eltávolított botok a szerepkörükkel, integrációk, a Discord AutoMod-szabályai (a hozzáadott vagy eltávolított szavakkal és kifejezésekkel) és az ütemezett események. Az eseményre jelentkezett tagok csak a [Prémiumban](/hu/premium) érhetők el. |
+| **Technikai (szerver, csatornák és szerepkörök)** | A szerver módosításai. Kategóriák, csatornák, hangcsatornák és szálak létrehozása, módosítása, törlése, csatlakozás hozzájuk, kilépés belőlük, vagy egy tag eltávolítása belőlük, a jogosultságokkal együtt, valamint a csatornák új sorrendje (az áthelyezett csatornákkal, legfeljebb 15). Szerepkörök (és az új sorrendjük) és webhookok. Hozzáadott vagy eltávolított botok a szerepkörükkel, integrációk, a Discord AutoMod-szabályai (a hozzáadott vagy eltávolított szavakkal és kifejezésekkel) és az ütemezett események. Az eseményre jelentkezett tagok csak a [Prémiumban](/hu/premium) érhetők el. |
 | **Tagok** | Érkezések (a fiók korával) és távozások (a csatlakozás dátumával és a szerepkörökkel), létrehozott vagy törölt meghívók, elfogadott szabályzat, hozzáadott vagy elvett szerepkörök, becenevek, avatarok, inaktivitás miatt eltávolított tagok és boostok. |
 | **Üzenetek** | Törölt üzenetek, azzal együtt, hogy ki törölte őket, módosított üzenetek, tömeges törlések, kitűzött vagy a kitűzésből eltávolított üzenetek. |
 | **Hang** <span className="badge-premium">Prémium</span> | Csatlakozások, kilépések a munkamenet hosszával, csatornaváltások, mikrofon, hang, kamera és képernyőmegosztás. A csapat műveletei (némítás, süketítés, áthelyezés, lecsatlakoztatás) külön szerepelnek, a végrehajtójukkal. Elindított, módosított vagy befejezett színpadok, valamint a felszólalóvá váló vagy jelentkező tagok. |
 | **Emojik és reakciók** | Létrehozott, módosított vagy törölt emojik, matricák és soundboard-hangok. A hozzáadott vagy eltávolított reakciók csak a [Prémiumban](/hu/premium) érhetők el, és alapértelmezés szerint nincsenek bejelölve. |
 
 A módosított üzenet megmutatja az előtte és az utána állapotot. Hosszú üzenetnél csak a módosult sorok jelennek meg.
+
+A naplóban említett tagok a nevükkel jelennek meg, akkor is, ha nem látják a naplócsatornát, vagy épp most hagyták el a szervert. Soha nem kapnak értesítést. A meghívók kódként jelennek meg, nem kattintható hivatkozásként.
 
 Ha a művelet végrehajtója megadott egy **indoklást** (a Discord auditnaplójában látható), az megjelenik a naplóban. A szerepkörhöz kapcsolódó naplókon van egy „**Szerepkör**” gomb, amely megnyitja a [`/roleinfo`](./utilities.mdx#roleinfo) adatlapját, a csatornához vagy szálhoz kapcsolódókon egy „**Csatorna**” gomb a [`/channel info`](./utilities.mdx#channel-info) parancshoz, az emojihoz kapcsolódókon pedig egy „**Emoji**” gomb az [`/emojis info`](./utilities.mdx#emojis-info) parancshoz.
 

@@ -7,15 +7,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Entdecken Sie die detaillierte Liste der Änderungen an RaidProtect.
 
+## 3.13.0 AutoMod-Regeln (19/12/2026) {#3-13-0}
+
+An Tag 19 des Adventskalenders schreiben Sie Ihre eigenen AutoMod-Regeln für Nachrichten, und ein neues Log verfolgt die Reihenfolge der Kanäle.
+
+- [Nachrichten](./features/automod.md#rules): Blockieren Sie Wörter, Regex oder die fertigen Regeln von RaidProtect (Alphabete, Zalgo, unsichtbare Zeichen, Links, Emojis, Formatierung), in `/settings` > Schutz > Automod > Nachrichten.
+- Bis zu 100 Regeln, vom AutoMod von Discord angewendet, bevor die Nachricht gesendet wird. RaidProtect bringt sie in den 6 Wortregeln unter, die Discord pro Server akzeptiert.
+- Jede Regel hat ihre eigenen erlaubten Wörter, ausgenommenen Rollen und Kanäle, ihre Nachricht an den Verfasser und ihre Sanktion.
+- Bereits in Discord erstellte Wortregeln können [übernommen](./features/automod.md#rules-adopt) und über RaidProtect verwaltet werden.
+- Jede Regel wird [vor dem Speichern geprüft](./features/automod.md#rules-checks): RaidProtect testet sie an Beispielen und warnt, wenn sie gewöhnliche Nachrichten blockieren würde.
+- Die [fertigen Regeln](./features/automod.md#rules-catalog) aktualisieren sich auf Premium-Servern von selbst, auf den anderen mit einer Schaltfläche.
+- [Logs](./features/logs.md#families): neues Log, wenn jemand die Kanäle neu ordnet, mit den verschobenen Kanälen (höchstens 15), in der Familie Technik.
+- In einem Log erwähnte Mitglieder werden mit ihrem Namen angezeigt, auch wenn sie den Log-Kanal nicht sehen oder den Server gerade verlassen haben. Sie werden nie benachrichtigt. Einladungen werden als Code angezeigt.
+- [Backups](./features/backup.md#modes): neuer Modus „Neu erstellen und angleichen“, der Namen, Berechtigungen und Reihenfolge zurücksetzt, ohne etwas zu löschen. Die Zusammenfassung einer Wiederherstellung geht in die RaidProtect-Logs.
+- Korrekturen für mehr Geschwindigkeit und weniger Fehler.
+
 ## 3.12.0 Backups (18/12/2026) {#3-12-0}
 
 An Tag 18 des Adventskalenders sichert RaidProtect die Struktur Ihres Servers und stellt sie mit wenigen Klicks wieder her.
 
-- [Backups](./features/backup.md): `/backup` hält Kategorien, Kanäle, Rollen, Kanalberechtigungen, Servereinstellungen, Emojis, Sticker und Sounds fest. Es lässt sich auch über `/settings` > Schutz > Backups öffnen.
+- [Backups](./features/backup.md): `/backup` hält Kategorien, Kanäle, Rollen, Kanalberechtigungen, Servereinstellungen, Emojis, Sticker und Sounds fest. Es lässt sich auch über `/settings` > Werkzeuge > Backups öffnen.
 - 1 Backup ohne Premium, 5 mit Premium, aufbewahrt bis zum Löschen. Jedes lässt sich umbenennen, löschen und zeigt, was sich seitdem auf dem Server geändert hat.
 - [Wiederherstellung](./features/backup.md#restore) mit obligatorischer Vorschau, in zwei Modi: Fehlendes neu erstellen oder den Server ersetzen (der Servername muss eingegeben werden). Das Menü „Elemente“ stellt nur die ausgewählten Rollen, Kanäle und Kategorien wieder her.
 - Die Einstellungen von RaidProtect, die auf einen neu erstellten Kanal oder eine Rolle verwiesen, folgen ihm (Jail-Rolle, Log-Kanäle, Captcha...).
-- [Wer wiederherstellen darf](./features/backup.md#access): standardmäßig nur der Besitzer. Er kann es für Administratoren öffnen, mit oder ohne Authentifizierung, und auf Servern, die ihn nutzen, wird der Authentication Manager verlangt.
+- [Wer wiederherstellen darf](./features/backup.md#access): standardmäßig nur der Besitzer. Er kann es für Administratoren öffnen.
 - [Verlauf](./features/backup.md#history) der letzten 10 Wiederherstellungen sowie Logs der erstellten, gelöschten und wiederhergestellten Backups.
 - Korrekturen für mehr Geschwindigkeit und weniger Fehler.
 

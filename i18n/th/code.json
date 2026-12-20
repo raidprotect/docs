@@ -8779,5 +8779,113 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 จาก 1 การสำรองข้อมูล"
+  },
+  "mockup.v2.rules.name": {
+    "message": "ข้อความ"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "ไม่มีกฎที่เปิดอยู่"
+  },
+  "mockup.v2.rules.short": {
+    "message": "คำ regex และกฎสำเร็จรูป บังคับใช้โดย Discord"
+  },
+  "mockup.v2.automod.sections": {
+    "message": "รูปภาพ, เซิร์ฟเวอร์อื่น, นามสกุลไฟล์, ข้อความ, ตัวกรองของ Discord"
+  },
+  "mockup.v2.rules.active": {
+    "message": "กฎที่เปิดอยู่ `{count}` กฎ"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "คำด่า"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "ลิงก์"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord กฎ “{rule}”"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "อีโมจิพื้นฐาน"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "บล็อกอีโมจิ Unicode (😀, 🎉…) อีโมจิที่กำหนดเองของเซิร์ฟเวอร์ผ่านได้"
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "ตัวอักษรที่อนุญาต"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "บล็อกข้อความที่เขียนด้วยตัวอักษรอื่นนอกจากที่เลือก"
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "อักขระที่มองไม่เห็น"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "บล็อกช่องว่างที่มองไม่เห็น ซึ่งใช้หลบตัวกรอง"
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "การจัดรูปแบบ"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "บล็อกการจัดรูปแบบที่เลือก: หัวข้อใหญ่ คำพูดอ้างอิง สปอยเลอร์…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "บล็อกคำ regex หรือกฎสำเร็จรูปของ RaidProtect ในข้อความ Discord จะใช้กฎเหล่านี้ก่อนส่งข้อความ"
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "ช่องว่างใน Discord"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "ใช้กฎคำไปแล้ว `{used}`/{total} กฎ"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord รับกฎคำได้ 6 กฎต่อเซิร์ฟเวอร์ RaidProtect จัดกฎทั้งหมดของคุณลงในนั้น"
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "กฎของคุณ"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "แก้ไขกฎ…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "เพิ่มกฎ…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "รายการคำ"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "คำหรือวลี พร้อมไวลด์การ์ด * ของ Discord"
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "รูปแบบตามไวยากรณ์ของ Discord ไม่เกิน 260 ตัวอักษร"
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "การกล่าวถึง"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "การกล่าวถึงทั้งหมดยกเว้นสมาชิกหรือบทบาทบางส่วน หรือเฉพาะส่วนนั้น"
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "กฎของผู้ดูแลคนอื่น"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "โฆษณา"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` คำ"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect ไม่แก้ไขกฎเหล่านี้ รับกฎมาจัดการเพื่อจัดการจากที่นี่: คำ regex ข้อยกเว้น และข้อความของกฎจะถูกนำมาใช้ และกฎต้นฉบับจะถูกลบเมื่อสร้างกฎของ RaidProtect แล้ว"
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "รับกฎมาจัดการ…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "รูปภาพ, ข้อความ, เซิร์ฟเวอร์อื่น, นามสกุลไฟล์, ตัวกรองของ Discord"
   }
 }

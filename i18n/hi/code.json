@@ -8779,5 +8779,113 @@
   },
   "mockup.v2.backup.value": {
     "message": "1 में से 0 बैकअप"
+  },
+  "mockup.v2.rules.name": {
+    "message": "मैसेज"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "कोई नियम चालू नहीं"
+  },
+  "mockup.v2.rules.short": {
+    "message": "शब्द, regex और तैयार नियम, Discord द्वारा लागू।"
+  },
+  "mockup.v2.automod.sections": {
+    "message": "इमेज, अन्य सर्वर, फ़ाइल एक्सटेंशन, मैसेज, Discord के फ़िल्टर"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` नियम सक्रिय"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "गाली-गलौज"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "लिंक"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, नियम « {rule} »"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "नेटिव इमोजी"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Unicode इमोजी (😀, 🎉…) ब्लॉक करता है। सर्वर के कस्टम इमोजी पास हो जाते हैं।"
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "अनुमत लिपियाँ"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "चुनी हुई लिपियों के अलावा किसी और लिपि में लिखे मैसेज ब्लॉक करता है।"
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "अदृश्य अक्षर"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "फ़िल्टर से बचने के लिए इस्तेमाल होने वाले अदृश्य स्पेस ब्लॉक करता है।"
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "फ़ॉर्मेटिंग"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "चुनी हुई फ़ॉर्मेटिंग (बड़े शीर्षक, उद्धरण, स्पॉइलर आदि) ब्लॉक करता है।"
+  },
+  "mockup.v2.rules.description": {
+    "message": "मैसेज में शब्द, regex या RaidProtect के तैयार नियम ब्लॉक करें। Discord इन्हें भेजने से पहले लागू करता है।"
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Discord में जगह"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "`{used}`/{total} शब्द-नियम इस्तेमाल में"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord हर सर्वर पर सिर्फ़ 6 शब्द-नियम स्वीकार करता है। RaidProtect आपके सारे नियम उन्हीं में रखता है।"
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "आपके नियम"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "नियम बदलें…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "नियम जोड़ें…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "शब्दों की सूची"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "शब्द या अभिव्यक्तियाँ, Discord के वाइल्डकार्ड * के साथ।"
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Discord की बोली में एक पैटर्न, ज़्यादा से ज़्यादा 260 अक्षर।"
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "मेंशन"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "चुने हुए मेंबर या रोल को छोड़कर सभी मेंशन, या सिर्फ़ वही।"
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "दूसरे एडमिन के नियम"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "विज्ञापन"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` शब्द"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect इन्हें नहीं बदलता। इनमें से कोई नियम अपनाएँ, तो उसे यहीं से संभाल सकते हैं: उसके शब्द, regex, अपवाद और मैसेज ले लिए जाते हैं, और RaidProtect के नियम बनने के बाद मूल नियम हटा दिया जाता है।"
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "नियम अपनाएँ…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "इमेज, मैसेज, अन्य सर्वर, फ़ाइल एक्सटेंशन, Discord के फ़िल्टर"
   }
 }

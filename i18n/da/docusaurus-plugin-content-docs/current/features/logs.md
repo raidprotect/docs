@@ -25,13 +25,15 @@ RaidProtects egne logs (kanalerne »**Generelt**«, »**Moderering**« og »**Ca
 
 | Familie | Hvad der registreres |
 | --- | --- |
-| **Teknisk (server, kanaler og roller)** | Ændringer af serveren. Kategorier, kanaler, talekanaler og tråde, der oprettes, ændres, slettes, tilsluttes, forlades, eller hvor et medlem fjernes, inklusive tilladelser. Roller (og deres nye rækkefølge) og webhooks. Bots, der tilføjes eller fjernes, med deres rolle, integrationer, Discords AutoMod-regler (med ord og udtryk, der tilføjes eller fjernes) og planlagte begivenheder. Medlemmer, der er interesserede i en begivenhed, er forbeholdt [Premium](/da/premium). |
+| **Teknisk (server, kanaler og roller)** | Ændringer af serveren. Kategorier, kanaler, talekanaler og tråde, der oprettes, ændres, slettes, tilsluttes, forlades, eller hvor et medlem fjernes, inklusive tilladelser, og kanalernes nye rækkefølge (med de flyttede kanaler, højst 15). Roller (og deres nye rækkefølge) og webhooks. Bots, der tilføjes eller fjernes, med deres rolle, integrationer, Discords AutoMod-regler (med ord og udtryk, der tilføjes eller fjernes) og planlagte begivenheder. Medlemmer, der er interesserede i en begivenhed, er forbeholdt [Premium](/da/premium). |
 | **Medlemmer** | Ankomster (med kontoens alder) og afgange (med ankomstdato og roller), invitationer, der oprettes eller slettes, accepterede regler, roller, der tilføjes eller fjernes, kaldenavne, avatarer, inaktive medlemmer, der fjernes, og boosts. |
 | **Beskeder** | Slettede beskeder, med hvem der slettede dem, redigerede beskeder, masseslettelser, fastgjorte eller frigjorte beskeder. |
 | **Tale** <span className="badge-premium">Premium</span> | Ankomster, afgange med sessionens varighed, kanalskift, mikrofon, lyd, kamera og skærmdeling. Staffs handlinger (gør tavs, gør døv, flyt, afbryd) logges for sig med deres ophavsmand. Stages, der startes, ændres eller afsluttes, og medlemmer, der får ordet eller rækker hånden op. |
 | **Emojis og reaktioner** | Emojis, stickers og soundboard-lyde, der oprettes, ændres eller slettes. Reaktioner, der tilføjes eller fjernes, er forbeholdt [Premium](/da/premium) og er fravalgt som standard. |
 
 En redigeret besked viser før og efter. Ved en lang besked vises kun de ændrede linjer.
+
+Medlemmer, der nævnes i en log, vises med deres navn, selv hvis de ikke kan se logkanalen eller lige har forladt serveren. De får aldrig en notifikation. Invitationer vises som kode, ikke som et klikbart link.
 
 Når ophavsmanden til en handling har angivet en **årsag** (synlig i Discords auditlog), vises den i loggen. Logs knyttet til en rolle har en knap »**Rolle**«, der åbner dens kort fra [`/roleinfo`](./utilities.mdx#roleinfo), logs knyttet til en kanal eller en tråd har en knap »**Kanal**« til [`/channel info`](./utilities.mdx#channel-info), og logs knyttet til en emoji har en knap »**Emoji**« til [`/emojis info`](./utilities.mdx#emojis-info).
 

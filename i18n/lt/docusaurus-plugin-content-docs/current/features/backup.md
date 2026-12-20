@@ -12,7 +12,7 @@ description: "RaidProtect atsarginės kopijos išsaugo jūsų Discord serverio s
 
 Meniu išvardija serverio atsargines kopijas, kiekvienai nurodydamas pavadinimą, datą, kanalų ir rolių skaičių, identifikatorių (pavyzdžiui, `b_4J3`) ir autorių. Jei serveris nuo tada pasikeitė, šalia atsarginės kopijos pavadinimo rodoma piktograma. Meniu taip pat rodo, [kas gali atkurti](#access), ir [atkūrimų istoriją](#history).
 
-Atsarginei kopijai sukurti, pervadinti ir ištrinti reikia leidimo „**Administratorius**“.
+Atsarginei kopijai sukurti ir pervadinti reikia leidimo „**Administratorius**“. Ištrinti ją gali tik tie, kurie gali ją [atkurti](#access).
 
 ## 💾 Atsarginės kopijos kūrimas {#create}
 
@@ -40,22 +40,25 @@ Dalis „**Nuo šios kopijos**“ suskaičiuoja, kas serveryje pasikeitė nuo ta
 
 Trys mygtukai:
 
-- „**Atkurti**“ atidaro [atkūrimo peržiūrą](#restore).
+- „**Atkurti**“ atidaro [atkūrimo peržiūrą](#restore) režimu „**Sukurti ir atkurti**“. Narys, kuris negali atkurti, virš atsarginės kopijos mato kodėl, o mygtukas yra pilkas.
 - „**Pervadinti**“ pakeičia jos pavadinimą.
-- „**Ištrinti**“ ją pašalina, po patvirtinimo. Ištrintos atsarginės kopijos atgauti neįmanoma.
+- „**Ištrinti**“ ją pašalina, po patvirtinimo. Ištrintos atsarginės kopijos atgauti neįmanoma. Šį mygtuką mato tik tie, kurie gali atkurti.
 
 ## ♻️ Atsarginės kopijos atkūrimas {#restore}
 
 Atkūrimas visada prasideda **peržiūra**: RaidProtect palygina serverį su atsargine kopija ir išvardija, ką darys, nieko nekeisdamas.
 
-### Du režimai {#modes}
+### Trys režimai {#modes}
+
+Peržiūros meniu „**Režimas**“ pasirinkite režimą:
 
 | Režimas | Ką daro RaidProtect |
 | --- | --- |
 | **Iš naujo sukurti trūkstamus** | Iš naujo sukuria ištrintas kategorijas, kanalus, roles, emoji, lipdukus ir garsus. Niekas netrinama ir nepervadinama: tai, kas sukurta po atsarginės kopijos, lieka. |
+| **Sukurti ir atkurti** | Iš naujo sukuria trūkstamus elementus ir grąžina esamus į atsarginės kopijos būseną: pavadinimus, leidimus, kanalų ir rolių tvarką, serverio nustatymus. Niekas netrinama. |
 | **Pakeisti serverį** | Suderina serverį su atsargine kopija: iš naujo sukuria trūkstamus elementus, grąžina ankstesnę pakeistų elementų būseną, ištrina tai, kas sukurta vėliau, ir atkuria kanalų bei rolių tvarką. Grįžta ir serverio piktograma, reklaminė juosta bei paveikslėliai. |
 
-Norėdami pakeisti serverį, patvirtinimui perrašykite jo pavadinimą.
+Norėdami pakeisti serverį, perrašykite jo pavadinimą, tada spustelėkite „**Patvirtinti**“ arba „**Palikti serverį kaip yra**“, jei persigalvojote.
 
 :::danger
 Pakeitimo atšaukti negalima. Ištrintas kanalas praranda savo žinutes, o ištrinta rolė pašalinama iš jos narių.
@@ -91,7 +94,7 @@ Jei captcha kanalas buvo dingęs, captcha išsijungė: vėl įjunkite ją `/sett
 
 ### Atkūrimo metu {#progress}
 
-RaidProtect atlieka maždaug vieną pakeitimą per sekundę, žingsnis po žingsnio: rolės, kategorijos ir kanalai, kanalų leidimai, tvarka, serverio nustatymai, tada emoji, lipdukai ir garsai. Atkūrimas tęsiasi, net jei uždarysite žinutę. Santrauka ateina į žinutę (daugiausia per 14 minučių) ir į [serverio žurnalus](./logs.md).
+RaidProtect atlieka maždaug vieną pakeitimą per sekundę, žingsnis po žingsnio: rolės, kategorijos ir kanalai, kanalų leidimai, tvarka, serverio nustatymai, tada emoji, lipdukai ir garsai. Atkūrimas tęsiasi, net jei uždarysite žinutę. Santrauka ateina į žinutę (daugiausia per 14 minučių) ir į [RaidProtect žurnalų](./moderation.mdx#logs) kanalą, su to, kas padaryta, detalėmis: iš naujo sukurtos, grąžintos į ankstesnę būseną ar ištrintos rolės ir kanalai, atkurta tvarka…
 
 - „**Atšaukti atkūrimą**“ jį sustabdo. Tai, kas jau padaryta, lieka.
 - Viename serveryje vienu metu galimas tik vienas atkūrimas.
@@ -109,14 +112,13 @@ Savininkas gali atverti jį administratoriams skiltyje „**Kas gali atkurti**�
 | Pasirinkimas | Kas atkuria |
 | --- | --- |
 | **Tik savininkas** | Niekas, išskyrus savininką. Tai numatytasis nustatymas. |
-| **Administratoriai po autentifikacijos** | Savininkas ir administratoriai, kurie prieš kiekvieną atkūrimą autentifikuojasi. Rekomenduojama atveriant atkūrimą. |
-| **Administratoriai** | Savininkas ir administratoriai, be papildomos autentifikacijos. |
+| **Administratoriai** | Savininkas ir visi serverio administratoriai. |
 
-:::tip
-Nulaužta administratoriaus paskyra galėtų pakeisti serverį atsargine kopija. Autentifikacija prieš atkuriant tai sustabdo.
+:::warning
+Nulaužta administratoriaus paskyra galėtų pakeisti serverį atsargine kopija. Atverkite atkūrimą tik administratoriams, kuriais pasitikite.
 :::
 
-Serveryje, kuriame naudojamas [Authentication Manager](./authentication-manager.mdx) (bent viena aktyvi apsaugota rolė), atkuriant reikia autentifikuotis savo profiliu: PIN, OTP ar passkey. Susikurkite profilį arba pridėkite jam metodą per [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Tie, kurie gali atkurti atsarginę kopiją, yra ir vieninteliai, galintys ją ištrinti.
 
 ## 📜 Atkūrimų istorija {#history}
 
@@ -124,4 +126,4 @@ Mygtukas „**Istorija**“ `/backup` rodo 10 paskutinių serverio atkūrimų, n
 
 Kiekvienas atkūrimas turi identifikatorių (pavyzdžiui, `r_8KQ2ZD`), kuris kartojamas pakeitimų priežastyje Discord audito žurnale.
 
-[Serverio žurnalai](./logs.md) užfiksuoja kiekvieną sukurtą, ištrintą ar atkurtą atsarginę kopiją.
+[Serverio žurnalai](./logs.md) užfiksuoja kiekvieną sukurtą ar ištrintą atsarginę kopiją. Atkūrimai patenka į [RaidProtect žurnalų](./moderation.mdx#logs) kanalą.

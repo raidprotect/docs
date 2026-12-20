@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Her finner du den detaljerte listen over endringene som er gjort i RaidProtect.
 
+## 3.13.0 AutoMod-regler (19.12.2026) {#3-13-0}
+
+På dag 19 i adventskalenderen skriver du dine egne AutoMod-regler for meldinger, og en ny logg følger rekkefølgen på kanalene.
+
+- [Meldinger](./features/automod.md#rules): blokker ord, regex eller RaidProtects ferdiglagde regler (alfabeter, zalgo, usynlige tegn, lenker, emojier, formatering), i `/settings` > Beskyttelse > Automod > Meldinger.
+- Opptil 100 regler, brukt av Discords AutoMod før meldingen sendes. RaidProtect samler dem i de 6 ordreglene Discord godtar per server.
+- Hver regel har egne tillatte ord, unntatte roller og kanaler, melding til forfatteren og sanksjon.
+- Ordregler som allerede er opprettet i Discord, kan [overtas](./features/automod.md#rules-adopt) og styres fra RaidProtect.
+- Hver regel [kontrolleres før lagring](./features/automod.md#rules-checks): RaidProtect tester den på eksempler og varsler hvis den ville blokkert vanlige meldinger.
+- De [ferdiglagde reglene](./features/automod.md#rules-catalog) oppdateres av seg selv på Premium-servere, og med en knapp på de andre.
+- [Logger](./features/logs.md#families): ny logg når noen endrer rekkefølgen på kanalene, med kanalene som er flyttet (maks 15), i familien Teknisk.
+- Medlemmer som omtales i en logg, vises med navnet sitt, selv om de ikke ser loggkanalen eller nettopp har forlatt serveren. De blir aldri varslet. Invitasjoner vises som kode.
+- [Sikkerhetskopier](./features/backup.md#modes): ny modus «Opprett og tilbakestill», som setter tilbake navn, tillatelser og rekkefølge uten å slette noe. Sammendraget av en gjenoppretting havner i RaidProtect-loggene.
+- Rettelser for bedre hastighet og færre feil.
+
 ## 3.12.0 Sikkerhetskopier (18.12.2026) {#3-12-0}
 
 På dag 18 i adventskalenderen tar RaidProtect sikkerhetskopi av strukturen på serveren din og gjenoppretter den med noen få klikk.
 
-- [Sikkerhetskopier](./features/backup.md): `/backup` fryser kategorier, kanaler, roller, kanaltillatelser, serverinnstillinger, emojier, klistremerker og lyder. Den åpnes også fra `/settings` > Beskyttelse > Sikkerhetskopier.
+- [Sikkerhetskopier](./features/backup.md): `/backup` fryser kategorier, kanaler, roller, kanaltillatelser, serverinnstillinger, emojier, klistremerker og lyder. Den åpnes også fra `/settings` > Verktøy > Sikkerhetskopier.
 - 1 sikkerhetskopi uten Premium, 5 med Premium, beholdt til de slettes. Hver av dem kan få nytt navn, slettes og viser hva som har endret seg på serveren siden.
 - [Gjenoppretting](./features/backup.md#restore) med en obligatorisk forhåndsvisning, i to moduser: opprett på nytt det som mangler, eller erstatt serveren (navnet på serveren må skrives av). Menyen «Elementer» gjenoppretter bare de valgte rollene, kanalene og kategoriene.
 - Innstillingene i RaidProtect som pekte på en kanal eller en rolle som er opprettet på nytt, følger med (jailrolle, loggkanaler, captcha …).
-- [Hvem kan gjenopprette](./features/backup.md#access): bare eieren som standard. Eieren kan åpne det for administratorer, med eller uten autentisering, og Authentication Manager kreves på servere som bruker den.
+- [Hvem kan gjenopprette](./features/backup.md#access): bare eieren som standard. Eieren kan åpne det for administratorer.
 - [Historikk](./features/backup.md#history) over de 10 siste gjenopprettingene, og logger for sikkerhetskopier som opprettes, slettes og gjenopprettes.
 - Rettelser for bedre hastighet og færre feil.
 

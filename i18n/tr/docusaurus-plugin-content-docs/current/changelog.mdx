@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
+## 3.13.0 AutoMod kuralları (19.12.2026) {#3-13-0}
+
+Advent Takvimi'nin 19. gününde mesajlar için kendi AutoMod kurallarınızı yazıyorsunuz ve yeni bir log kanalların sırasını takip ediyor.
+
+- [Mesajlar](./features/automod.md#rules): kelimeleri, regex'leri ya da RaidProtect'in hazır kurallarını (alfabeler, zalgo, görünmez karakterler, bağlantılar, emojiler, biçimlendirme) engelleyin, `/settings` > Koruma > Automod > Mesajlar bölümünden.
+- Discord'un AutoMod'u tarafından mesaj gönderilmeden önce uygulanan en fazla 100 kural. RaidProtect bunları Discord'un sunucu başına kabul ettiği 6 kelime kuralına yerleştirir.
+- Her kuralın kendi izin verilen kelimeleri, muaf tutulan rolleri ve kanalları, yazara gösterilen mesajı ve yaptırımı vardır.
+- Discord'da önceden oluşturulmuş kelime kuralları [devralınabilir](./features/automod.md#rules-adopt) ve RaidProtect'ten yönetilebilir.
+- Her kural [kaydetmeden önce kontrol edilir](./features/automod.md#rules-checks): RaidProtect onu örnekler üzerinde test eder ve sıradan mesajları engelleyecekse uyarır.
+- [Hazır kurallar](./features/automod.md#rules-catalog) Premium sunucularda kendiliğinden, diğerlerinde bir düğmeyle güncellenir.
+- [Loglar](./features/logs.md#families): biri kanalları yeniden sıraladığında, taşınan kanallarla (en fazla 15) birlikte yeni bir log, Teknik ailesinde.
+- Bir logda bahsedilen üyeler, log kanalını göremeseler ya da sunucudan yeni ayrılmış olsalar bile adlarıyla görünür. Asla bildirim almazlar. Davetler kod olarak görünür.
+- [Yedekler](./features/backup.md#modes): hiçbir şeyi silmeden adları, izinleri ve sıralamayı geri getiren yeni “Yeniden oluştur ve eski haline getir” modu. Bir geri yüklemenin özeti RaidProtect loglarına gider.
+- Hızı artıran ve hataları önleyen düzeltmeler.
+
 ## 3.12.0 Yedekler (18.12.2026) {#3-12-0}
 
 Advent Takvimi'nin 18. gününde RaidProtect sunucunuzun yapısını yedekler ve birkaç tıkla geri yükler.
 
-- [Yedekler](./features/backup.md): `/backup` kategorileri, kanalları, rolleri, kanal izinlerini, sunucu ayarlarını, emojileri, çıkartmaları ve sesleri dondurur. `/settings` > Koruma > Yedekler bölümünden de açılır.
+- [Yedekler](./features/backup.md): `/backup` kategorileri, kanalları, rolleri, kanal izinlerini, sunucu ayarlarını, emojileri, çıkartmaları ve sesleri dondurur. `/settings` > Araçlar > Yedekler bölümünden de açılır.
 - Premium olmadan 1 yedek, Premium ile 5 yedek, silinene kadar saklanır. Her biri yeniden adlandırılır, silinir ve sunucuda o günden beri nelerin değiştiğini gösterir.
 - Zorunlu bir önizlemeyle [geri yükleme](./features/backup.md#restore), iki modda: eksik olanı yeniden oluşturmak ya da sunucuyu değiştirmek (sunucunun adı yeniden yazılır). “Öğeler” menüsü yalnızca seçilen rolleri, kanalları ve kategorileri geri yükler.
 - Yeniden oluşturulan bir kanalı ya da rolü hedefleyen RaidProtect ayarları onu takip eder (jail rolü, log kanalları, captcha…).
-- [Kimler geri yükleyebilir](./features/backup.md#access): varsayılan olarak yalnızca sahip. Sahip bunu yöneticilere, kimlik doğrulamalı ya da doğrulamasız açabilir ve Authentication Manager'ı kullanan sunucularda kimlik doğrulaması istenir.
+- [Kimler geri yükleyebilir](./features/backup.md#access): varsayılan olarak yalnızca sahip. Sahip bunu yöneticilere açabilir.
 - Son 10 geri yüklemenin [geçmişi](./features/backup.md#history) ve oluşturulan, silinen ve geri yüklenen yedeklerin logları.
 - Hızı artıran ve hataları önleyen düzeltmeler.
 

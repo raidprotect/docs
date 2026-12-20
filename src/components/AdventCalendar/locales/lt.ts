@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup) išsaugo serverio kanalus, roles, leidimus, nustatymus, emoji, lipdukus ir garsus.",
         "1 atsarginė kopija be Premium, 5 su Premium, laikomos, kol jos neištrinamos.",
         "[Atkūrimas](/docs/features/backup#restore) iš naujo sukuria trūkstamus elementus arba pakeičia serverį, po peržiūros.",
-        "Savininkas pasirenka, [kas gali atkurti](/docs/features/backup#access), papildomai su Authentication Manager.",
+        "Savininkas pasirenka, [kas gali atkurti](/docs/features/backup#access): tik jis arba ir administratoriai.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Jūsų pačių AutoMod taisyklės žinutėms",
+      items: [
+        "Blokuokite [žodžius, regex arba paruoštas taisykles](/docs/features/automod#rules): abėcėles, zalgo, nuorodas, emoji…",
+        "Iki 100 taisyklių, kurias Discord taiko prieš išsiunčiant, kiekviena su savo išimtimis, žinute ir sankcija.",
+        "Kiekviena taisyklė [išbandoma prieš išsaugant](/docs/features/automod#rules-checks) su pavyzdžiais ir įprastomis žinutėmis.",
+        "[Žurnalas](/docs/features/logs#families), kai kanalai pertvarkomi, o žurnaluose paminėti nariai rodomi savo vardu.",
       ],
     },
   },

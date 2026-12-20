@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup) legt de kanalen, rollen, machtigingen, instellingen, emoji's, stickers en geluiden van de server vast.",
         "1 back-up zonder Premium, 5 met Premium, bewaard tot ze worden verwijderd.",
         "Het [herstel](/docs/features/backup#restore) maakt opnieuw aan wat ontbreekt of vervangt de server, na een voorvertoning.",
-        "De eigenaar kiest [wie mag herstellen](/docs/features/backup#access), met de Authentication Manager erbovenop.",
+        "De eigenaar kiest [wie mag herstellen](/docs/features/backup#access): alleen hijzelf, of ook de beheerders.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Je eigen AutoMod-regels voor berichten",
+      items: [
+        "Blokkeer [woorden, regexen of kant-en-klare regels](/docs/features/automod#rules): alfabetten, zalgo, links, emoji's…",
+        "Tot 100 regels, toegepast door Discord vóór het versturen, elk met eigen uitzonderingen, bericht en sanctie.",
+        "Elke regel wordt [getest vóór het opslaan](/docs/features/automod#rules-checks), op voorbeelden en gewone berichten.",
+        "Een [log](/docs/features/logs#families) wanneer de kanalen worden herschikt, en leden die in logs worden vermeld, verschijnen met hun naam.",
       ],
     },
   },

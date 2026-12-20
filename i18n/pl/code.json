@@ -8779,5 +8779,113 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 z 1 kopii zapasowej"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Wiadomości"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Brak aktywnych reguł"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Słowa, regexy i gotowe reguły, stosowane przez Discord."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Obrazy, Inne serwery, Rozszerzenia plików, Wiadomości, Filtry Discorda"
+  },
+  "mockup.v2.rules.active": {
+    "message": "Aktywne reguły: `{count}`"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Obelgi"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Linki"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, reguła „{rule}”"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Natywne emoji"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Blokuje emoji Unicode (😀, 🎉…). Niestandardowe emoji serwerów przechodzą."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Dozwolone alfabety"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Blokuje wiadomości napisane innym alfabetem niż wybrane."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Niewidoczne znaki"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Blokuje niewidoczne spacje, które służą do omijania filtrów."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Formatowanie"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Blokuje wybrane formatowanie: duże nagłówki, cytaty, spoilery…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Blokuj w wiadomościach słowa, regexy lub gotowe reguły RaidProtect. Discord stosuje je przed wysłaniem."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Miejsce w Discordzie"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "Użyte reguły słów: `{used}`/{total}"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord przyjmuje 6 reguł słów na serwer: RaidProtect mieści w nich wszystkie Twoje reguły."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Twoje reguły"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Edytuj regułę…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Dodaj regułę…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Lista słów"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Słowa lub wyrażenia, z dżokerami * Discorda."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Wzorzec w dialekcie Discorda, co najwyżej 260 znaków."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Wzmianki"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Wszystkie wzmianki oprócz wybranych członków lub ról albo tylko te wybrane."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Reguły innych administratorów"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Reklama"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "Słowa: `{count}`"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect ich nie zmienia. Przejmij jedną, aby zarządzać nią stąd: jej słowa, regex, wyjątki i komunikat zostają przejęte, a oryginał jest usuwany po utworzeniu reguł RaidProtect."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Przejmij regułę…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Obrazy, Wiadomości, Inne serwery, Rozszerzenia plików, Filtry Discorda"
   }
 }

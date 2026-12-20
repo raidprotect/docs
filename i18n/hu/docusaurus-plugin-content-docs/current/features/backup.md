@@ -12,7 +12,7 @@ A **mentés** egy adott pillanatban rögzíti a szervered szerkezetét: kategór
 
 A menü felsorolja a szerver mentéseit, mindegyiknél a nevével, a dátumával, a csatornák és szerepkörök számával, az azonosítójával (például `b_4J3`) és a létrehozójával. Egy ikon követi a mentés nevét, ha a szerver azóta megváltozott. A menü azt is megmutatja, [ki állíthat vissza](#access), és a [visszaállítások előzményeit](#history).
 
-Mentés létrehozásához, átnevezéséhez és törléséhez az „**Adminisztrátor**” jogosultság kell.
+Mentés létrehozásához és átnevezéséhez az „**Adminisztrátor**” jogosultság kell. Törölni csak azok tudják, akik [vissza is állíthatják](#access).
 
 ## 💾 Mentés létrehozása {#create}
 
@@ -40,22 +40,25 @@ Az „**Ebből a mentésből**” rész összeszámolja, mi változott azóta a 
 
 Három gomb van:
 
-- A „**Visszaállítás**” megnyitja a [visszaállítás előnézetét](#restore).
+- A „**Visszaállítás**” megnyitja a [visszaállítás előnézetét](#restore), „**Újralétrehozás és helyreállítás**” módban. Az a tag, aki nem állíthat vissza, a mentés fölött látja ennek okát, és a gomb szürke.
 - Az „**Átnevezés**” megváltoztatja a nevét.
-- A „**Törlés**” megerősítés után eltávolítja. A törölt mentés nem hozható vissza.
+- A „**Törlés**” megerősítés után eltávolítja. A törölt mentés nem hozható vissza. Ez a gomb csak azoknak jelenik meg, akik visszaállíthatnak.
 
 ## ♻️ Mentés visszaállítása {#restore}
 
 A visszaállítás mindig egy **előnézettel** kezdődik: a RaidProtect összeveti a szervert a mentéssel, és felsorolja, mit fog tenni, anélkül, hogy bármit módosítana.
 
-### Két mód {#modes}
+### Három mód {#modes}
+
+Válaszd ki a módot az előnézet „**Mód**” menüjében:
 
 | Mód | Mit csinál a RaidProtect |
 | --- | --- |
 | **A hiányzó újralétrehozása** | Újra létrehozza a törölt kategóriákat, csatornákat, szerepköröket, emojikat, matricákat és hangokat. Semmit nem töröl és nem nevez át: ami a mentés óta létrejött, megmarad. |
+| **Újralétrehozás és helyreállítás** | Újra létrehozza, ami hiányzik, és a meglévőket a mentés szerinti állapotba hozza: nevek, jogosultságok, a csatornák és szerepkörök sorrendje, szerverbeállítások. Semmit nem töröl. |
 | **A szerver cseréje** | A szervert a mentéshez igazítja: újra létrehozza, ami hiányzik, visszaállítja, ami módosult, törli, ami azóta jött létre, és helyreállítja a csatornák és szerepkörök sorrendjét. A szerver ikonja, bannere és képei is visszatérnek. |
 
-A szerver cseréjéhez a megerősítéshez másold be a szerver nevét.
+A szerver cseréjéhez másold be a szerver nevét, majd kattints a „**Megerősítés**” gombra, vagy „**A szerver maradjon, ahogy van**” gombra, ha meggondoltad magad.
 
 :::danger
 A csere nem vonható vissza. A törölt csatorna elveszíti az üzeneteit, a törölt szerepkör pedig lekerül a tagjairól.
@@ -91,7 +94,7 @@ Ha a captcha csatornája eltűnt, a captcha kikapcsolt: kapcsold be újra a `/se
 
 ### A visszaállítás alatt {#progress}
 
-A RaidProtect körülbelül másodpercenként egy módosítást végez, lépésenként: szerepkörök, kategóriák és csatornák, csatornajogosultságok, sorrend, szerverbeállítások, majd emojik, matricák és hangok. A visszaállítás akkor is folytatódik, ha bezárod az üzenetet. Az összefoglaló az üzenetben (legfeljebb 14 perc múlva) és a [szerver naplóiban](./logs.md) érkezik.
+A RaidProtect körülbelül másodpercenként egy módosítást végez, lépésenként: szerepkörök, kategóriák és csatornák, csatornajogosultságok, sorrend, szerverbeállítások, majd emojik, matricák és hangok. A visszaállítás akkor is folytatódik, ha bezárod az üzenetet. Az összefoglaló az üzenetben (legfeljebb 14 perc múlva) és a [RaidProtect-naplók](./moderation.mdx#logs) csatornájában érkezik, annak részleteivel, mi történt: újra létrehozott, visszaállított vagy törölt szerepkörök és csatornák, helyreállított sorrend…
 
 - A „**Visszaállítás megszakítása**” leállítja. Ami már megtörtént, az megmarad.
 - Szerverenként egyszerre csak egy visszaállítás futhat.
@@ -109,14 +112,13 @@ A tulajdonos megnyithatja az adminisztrátorok előtt a „**Ki állíthat vissz
 | Választás | Ki állíthat vissza |
 | --- | --- |
 | **Csak a tulajdonos** | A tulajdonoson kívül senki. Ez az alapértelmezett beállítás. |
-| **Az adminisztrátorok, hitelesítés után** | A tulajdonos és az adminisztrátorok, akik minden visszaállítás előtt hitelesítik magukat. Ezt ajánljuk a visszaállítás megnyitásához. |
-| **Az adminisztrátorok** | A tulajdonos és az adminisztrátorok, további hitelesítés nélkül. |
+| **Az adminisztrátorok** | A tulajdonos és a szerver összes adminisztrátora. |
 
-:::tip
-Egy meghackelt adminisztrátori fiók a szervert egy mentéssel cserélhetné le. A visszaállítás előtti hitelesítés ezt megakadályozza.
+:::warning
+Egy meghackelt adminisztrátori fiók a szervert egy mentéssel cserélhetné le. Csak megbízható adminisztrátorok előtt nyisd meg a visszaállítást.
 :::
 
-Azon a szerveren, amely az [Authentication Managert](./authentication-manager.mdx) használja (legalább egy aktív védett szerepkörrel), a visszaállításhoz a profilod segítségével kell hitelesítened magad: PIN, OTP vagy passkey. Hozd létre a profilodat, vagy adj hozzá egy módszert az [`/auth-profile`](./authentication-manager.mdx#auth-profile) paranccsal.
+Akik visszaállíthatnak egy mentést, egyedül ők is törölhetik.
 
 ## 📜 A visszaállítások előzményei {#history}
 
@@ -124,4 +126,4 @@ A `/backup` „**Előzmények**” gombja a szerver utolsó 10 visszaállítás�
 
 Minden visszaállításnak van azonosítója (például `r_8KQ2ZD`), amely a Discord auditnaplójában a módosítások indoklásaként szerepel.
 
-A [szerver naplói](./logs.md) rögzítenek minden létrehozott, törölt vagy visszaállított mentést.
+A [szerver naplói](./logs.md) rögzítenek minden létrehozott vagy törölt mentést. A visszaállítások a [RaidProtect-naplók](./moderation.mdx#logs) csatornájába kerülnek.

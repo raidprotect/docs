@@ -25,13 +25,15 @@ RaidProtect's own logs ("**General**", "**Moderation**" and "**Captcha**" channe
 
 | Family | What is recorded |
 | --- | --- |
-| **Technical (server, channels and roles)** | Server changes. Categories, channels, voice channels and threads created, edited, deleted, joined, left or from which a member is removed, permissions included. Roles (and their new order) and webhooks. Bots added or removed with their role, integrations, Discord AutoMod rules (with the words and phrases added or removed) and scheduled events. Members interested in an event are reserved for [Premium](/en/premium). |
+| **Technical (server, channels and roles)** | Server changes. Categories, channels, voice channels and threads created, edited, deleted, joined, left or from which a member is removed, permissions included, and the new channel order (with the channels moved, 15 at most). Roles (and their new order) and webhooks. Bots added or removed with their role, integrations, Discord AutoMod rules (with the words and phrases added or removed) and scheduled events. Members interested in an event are reserved for [Premium](/en/premium). |
 | **Members** | Arrivals (with the account age) and departures (with the join date and roles), invites created or deleted, rules accepted, roles added or removed, nicknames, avatars, inactive members pruned and boosts. |
 | **Messages** | Deleted messages, with who deleted them, edited messages, bulk deletions, pinned or unpinned messages. |
 | **Voice** <span className="badge-premium">Premium</span> | Arrivals, departures with the session duration, channel changes, microphone, sound, camera and screen sharing. Staff actions (mute, deafen, move, disconnect) are separate, with their author. Stages started, edited or ended, and members who become speakers or raise their hand. |
 | **Emojis and reactions** | Emojis, stickers and soundboard sounds created, edited or deleted. Reactions added or removed are reserved for [Premium](/en/premium) and unchecked by default. |
 
 An edited message shows the before and after. For a long message, only the changed lines are displayed.
+
+Members mentioned in a log are shown by name, even if they can't see the logs channel or have just left the server. They are never notified. Invites are shown as code, not as a clickable link.
 
 When the author of an action gave a **reason** (visible in Discord's audit log), it appears in the log. Role-related logs have a "**Role**" button that opens its [`/roleinfo`](./utilities.mdx#roleinfo) card, those related to a channel or a thread have a "**Channel**" button to [`/channel info`](./utilities.mdx#channel-info), and those related to an emoji have an "**Emoji**" button to [`/emojis info`](./utilities.mdx#emojis-info).
 

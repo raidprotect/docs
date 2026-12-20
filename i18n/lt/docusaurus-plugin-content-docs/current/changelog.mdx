@@ -6,15 +6,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Čia rasite išsamų RaidProtect pakeitimų sąrašą.
 
+## 3.13.0 AutoMod taisyklės (2026-12-19) {#3-13-0}
+
+Advento kalendoriaus 19 dieną rašote savo AutoMod taisykles žinutėms, o naujas žurnalas seka kanalų tvarką.
+
+- [Žinutės](./features/automod.md#rules): blokuokite žodžius, regex arba paruoštas RaidProtect taisykles (abėcėlės, zalgo, nematomi simboliai, nuorodos, emoji, formatavimas), skiltyje `/settings` > Apsauga > Automod > Žinutės.
+- Iki 100 taisyklių, kurias Discord AutoMod taiko prieš išsiunčiant žinutę. RaidProtect sutalpina jas į 6 žodžių taisykles, kurias Discord priima viename serveryje.
+- Kiekviena taisyklė turi savo leidžiamus žodžius, išimtines roles ir kanalus, žinutę autoriui ir sankciją.
+- Discord jau sukurtas žodžių taisykles galima [perimti](./features/automod.md#rules-adopt) ir valdyti per RaidProtect.
+- Kiekviena taisyklė [patikrinama prieš išsaugant](./features/automod.md#rules-checks): RaidProtect išbando ją su pavyzdžiais ir įspėja, jei ji užblokuotų įprastas žinutes.
+- [Paruoštos taisyklės](./features/automod.md#rules-catalog) atsinaujina pačios Premium serveriuose, o kituose vienu mygtuku.
+- [Žurnalai](./features/logs.md#families): naujas žurnalas, kai kas nors pertvarko kanalus, su perkeltais kanalais (daugiausia 15), grupėje Techninė.
+- Žurnale paminėti nariai rodomi savo vardu, net jei jie nemato žurnalų kanalo arba ką tik paliko serverį. Jie niekada negauna pranešimo. Kvietimai rodomi kaip kodas.
+- [Atsarginės kopijos](./features/backup.md#modes): naujas režimas „Sukurti ir atkurti“, kuris grąžina pavadinimus, leidimus ir tvarką nieko neištrindamas. Atkūrimo santrauka patenka į RaidProtect žurnalus.
+- Pataisymai, kad viskas veiktų greičiau ir būtų išvengta klaidų.
+
 ## 3.12.0 Atsarginės kopijos (2026-12-18) {#3-12-0}
 
 Advento kalendoriaus 18 dieną RaidProtect išsaugo jūsų serverio struktūrą ir atkuria ją keliais paspaudimais.
 
-- [Atsarginės kopijos](./features/backup.md): `/backup` išsaugo kategorijas, kanalus, roles, kanalų leidimus, serverio nustatymus, emoji, lipdukus ir garsus. Jos atidaromos ir iš `/settings` > Apsauga > Atsarginės kopijos.
+- [Atsarginės kopijos](./features/backup.md): `/backup` išsaugo kategorijas, kanalus, roles, kanalų leidimus, serverio nustatymus, emoji, lipdukus ir garsus. Jos atidaromos ir iš `/settings` > Įrankiai > Atsarginės kopijos.
 - 1 atsarginė kopija be Premium, 5 su Premium, laikomos, kol jos neištrinamos. Kiekvieną galima pervadinti, ištrinti, o ji parodo, kas serveryje pasikeitė nuo tada.
 - [Atkūrimas](./features/backup.md#restore) su privaloma peržiūra, dviem režimais: iš naujo sukurti trūkstamus elementus arba pakeisti serverį (serverio pavadinimą reikia perrašyti). Meniu „Elementai“ atkuria tik pasirinktas roles, kanalus ir kategorijas.
 - RaidProtect nustatymai, rodę į iš naujo sukurtą kanalą ar rolę, pasikeičia kartu (jail rolė, žurnalų kanalai, captcha…).
-- [Kas gali atkurti](./features/backup.md#access): pagal numatytuosius nustatymus tik savininkas. Jis gali atverti tai administratoriams, su autentifikacija arba be jos, o serveriuose, kuriuose naudojamas Authentication Manager, jis reikalaujamas.
+- [Kas gali atkurti](./features/backup.md#access): pagal numatytuosius nustatymus tik savininkas. Jis gali atverti tai administratoriams.
 - [Istorija](./features/backup.md#history) su 10 paskutinių atkūrimų ir žurnalai apie sukurtas, ištrintas ir atkurtas atsargines kopijas.
 - Pataisymai, kad viskas veiktų greičiau ir būtų išvengta klaidų.
 

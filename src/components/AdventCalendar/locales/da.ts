@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup) fastholder serverens kanaler, roller, tilladelser, indstillinger, emojis, stickers og lyde.",
         "1 sikkerhedskopi uden Premium, 5 med Premium, gemt, indtil de slettes.",
         "[Gendannelsen](/docs/features/backup#restore) genopretter det, der mangler, eller erstatter serveren, efter en forhåndsvisning.",
-        "Ejeren vælger, [hvem der kan gendanne](/docs/features/backup#access), med Authentification Manager oveni.",
+        "Ejeren vælger, [hvem der kan gendanne](/docs/features/backup#access): kun ejeren selv eller også administratorerne.",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "Dine egne AutoMod-regler for beskeder",
+      items: [
+        "Bloker [ord, regex eller færdige regler](/docs/features/automod#rules): alfabeter, zalgo, links, emojis…",
+        "Op til 100 regler, anvendt af Discord før afsendelse, hver med egne undtagelser, besked og sanktion.",
+        "Hver regel [testes før gemning](/docs/features/automod#rules-checks) på eksempler og almindelige beskeder.",
+        "En [log](/docs/features/logs#families), når kanalerne får ny rækkefølge, og medlemmer nævnt i logs vises med deres navn.",
       ],
     },
   },

@@ -8779,5 +8779,113 @@
   },
   "mockup.v2.backup.value": {
     "message": "0 mentés az 1-ből"
+  },
+  "mockup.v2.rules.name": {
+    "message": "Üzenetek"
+  },
+  "mockup.v2.rules.noneActive": {
+    "message": "Nincs aktív szabály"
+  },
+  "mockup.v2.rules.short": {
+    "message": "Szavak, regexek és kész szabályok, a Discord alkalmazza őket."
+  },
+  "mockup.v2.automod.sections": {
+    "message": "Képek, Más szerverek, Fájlkiterjesztések, Üzenetek, A Discord szűrői"
+  },
+  "mockup.v2.rules.active": {
+    "message": "Aktív szabályok: `{count}`"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Sértések"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Hivatkozások"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, „{rule}” szabály"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Natív emojik"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Blokkolja a Unicode-emojikat (😀, 🎉…). A szerverek egyéni emojijai átmennek."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Engedélyezett ábécék"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Blokkolja a kiválasztottaktól eltérő ábécével írt üzeneteket."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Láthatatlan karakterek"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Blokkolja a láthatatlan szóközöket, amelyekkel a szűrőket kerülik meg."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Formázás"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Blokkolja a kiválasztott formázást: nagy címsorok, idézetek, spoilerek…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Blokkolj szavakat, regexeket vagy a RaidProtect kész szabályait az üzenetekben. A Discord küldés előtt alkalmazza őket."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Hely a Discordnál"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "Használt szószabályok: `{used}`/{total}"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "A Discord szerverenként 6 szószabályt fogad el: a RaidProtect ezekbe helyezi el az összes szabályodat."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Szabályaid"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Szabály szerkesztése…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Szabály hozzáadása…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Szólista"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Szavak vagy kifejezések, a Discord * helyettesítő karaktereivel."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Egy minta a Discord dialektusában, legfeljebb 260 karakter."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Említések"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Minden említés, kivéve bizonyos tagokat vagy szerepköröket, vagy csak azok."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Más adminisztrátorok szabályai"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Reklám"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` szó"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "A RaidProtect nem módosítja őket. Vegyél át egyet, hogy innen kezelhesd: a szavai, regexei, kivételei és üzenete átkerülnek, az eredeti pedig törlődik, miután a RaidProtect szabályai létrejöttek."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Szabály átvétele…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Képek, Üzenetek, Más szerverek, Fájlkiterjesztések, A Discord szűrői"
   }
 }

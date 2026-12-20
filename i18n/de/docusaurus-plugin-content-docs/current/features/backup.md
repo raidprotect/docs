@@ -12,7 +12,7 @@ Ein **Backup** hält die Struktur Ihres Servers zu einem bestimmten Zeitpunkt fe
 
 Das Menü listet die Backups des Servers auf, jeweils mit Name, Datum, Anzahl der Kanäle und Rollen, ihrer ID (zum Beispiel `b_4J3`) und der Person, die sie erstellt hat. Ein Symbol folgt dem Namen eines Backups, wenn sich der Server seitdem geändert hat. Das Menü zeigt außerdem, [wer wiederherstellen darf](#access), und den [Verlauf der Wiederherstellungen](#history).
 
-Zum Erstellen, Umbenennen und Löschen eines Backups ist die Berechtigung „**Administrator**“ nötig.
+Zum Erstellen und Umbenennen eines Backups ist die Berechtigung „**Administrator**“ nötig. Löschen dürfen es nur diejenigen, die es [wiederherstellen](#access) dürfen.
 
 ## 💾 Ein Backup erstellen {#create}
 
@@ -40,22 +40,25 @@ Der Bereich „**Seit diesem Backup**“ zählt, was sich seitdem auf dem Server
 
 Drei Schaltflächen:
 
-- „**Wiederherstellen**“ öffnet die [Vorschau der Wiederherstellung](#restore).
+- „**Wiederherstellen**“ öffnet die [Vorschau der Wiederherstellung](#restore), im Modus „**Neu erstellen und angleichen**“. Ein Mitglied, das nicht wiederherstellen darf, sieht über dem Backup, warum, und die Schaltfläche ist ausgegraut.
 - „**Umbenennen**“ ändert den Namen.
-- „**Löschen**“ entfernt das Backup nach einer Bestätigung. Ein gelöschtes Backup lässt sich nicht wiederfinden.
+- „**Löschen**“ entfernt das Backup nach einer Bestätigung. Ein gelöschtes Backup lässt sich nicht wiederfinden. Nur wer wiederherstellen darf, hat diese Schaltfläche.
 
 ## ♻️ Ein Backup wiederherstellen {#restore}
 
 Eine Wiederherstellung beginnt immer mit einer **Vorschau**: RaidProtect vergleicht den Server mit dem Backup und listet auf, was es tun wird, ohne etwas zu ändern.
 
-### Zwei Modi {#modes}
+### Drei Modi {#modes}
+
+Wählen Sie den Modus im Menü „**Modus**“ der Vorschau:
 
 | Modus | Was RaidProtect tut |
 | --- | --- |
 | **Fehlendes neu erstellen** | Erstellt die gelöschten Kategorien, Kanäle, Rollen, Emojis, Sticker und Sounds neu. Nichts wird gelöscht oder umbenannt: Was seit dem Backup erstellt wurde, bleibt erhalten. |
+| **Neu erstellen und angleichen** | Erstellt Fehlendes neu und setzt Vorhandenes so zurück, wie es im Backup ist: Namen, Berechtigungen, Reihenfolge der Kanäle und Rollen, Servereinstellungen. Nichts wird gelöscht. |
 | **Server ersetzen** | Gleicht den Server mit dem Backup ab: erstellt Fehlendes neu, setzt Geändertes zurück, löscht, was seitdem erstellt wurde, und stellt die Reihenfolge der Kanäle und Rollen wieder her. Auch das Icon, das Banner und die Bilder des Servers kommen zurück. |
 
-Um den Server zu ersetzen, geben Sie zur Bestätigung seinen Namen ein.
+Um den Server zu ersetzen, geben Sie seinen Namen ein und klicken Sie dann auf „**Bestätigen**“ oder auf „**Server unverändert lassen**“, um darauf zu verzichten.
 
 :::danger
 Ein Ersetzen lässt sich nicht rückgängig machen. Ein gelöschter Kanal verliert seine Nachrichten, und eine gelöschte Rolle wird ihren Mitgliedern entzogen.
@@ -91,7 +94,7 @@ Wenn der Captcha-Kanal verschwunden war, wurde das Captcha deaktiviert: Aktivier
 
 ### Während der Wiederherstellung {#progress}
 
-RaidProtect macht etwa eine Änderung pro Sekunde, Schritt für Schritt: Rollen, Kategorien und Kanäle, Kanalberechtigungen, Reihenfolge, Servereinstellungen, dann Emojis, Sticker und Sounds. Die Wiederherstellung läuft weiter, wenn Sie die Nachricht schließen. Die Zusammenfassung erscheint in der Nachricht (nach höchstens 14 Minuten) und in den [Server-Logs](./logs.md).
+RaidProtect macht etwa eine Änderung pro Sekunde, Schritt für Schritt: Rollen, Kategorien und Kanäle, Kanalberechtigungen, Reihenfolge, Servereinstellungen, dann Emojis, Sticker und Sounds. Die Wiederherstellung läuft weiter, wenn Sie die Nachricht schließen. Die Zusammenfassung erscheint in der Nachricht (nach höchstens 14 Minuten) und im Kanal der [RaidProtect-Logs](./moderation.mdx#logs), mit den Einzelheiten dessen, was getan wurde: neu erstellte, zurückgesetzte oder gelöschte Rollen und Kanäle, wiederhergestellte Reihenfolge…
 
 - „**Wiederherstellung abbrechen**“ stoppt sie. Was schon erledigt ist, bleibt bestehen.
 - Pro Server nur eine Wiederherstellung gleichzeitig.
@@ -109,14 +112,13 @@ Der Besitzer kann sie für Administratoren öffnen, über „**Wer wiederherstel
 | Auswahl | Wer wiederherstellt |
 | --- | --- |
 | **Nur der Besitzer** | Niemand außer dem Besitzer. Das ist die Standardeinstellung. |
-| **Administratoren, nach Authentifizierung** | Der Besitzer und die Administratoren, die sich vor jeder Wiederherstellung authentifizieren. Empfohlen, um die Wiederherstellung zu öffnen. |
-| **Administratoren** | Der Besitzer und die Administratoren, ohne zusätzliche Authentifizierung. |
+| **Administratoren** | Der Besitzer und alle Administratoren des Servers. |
 
-:::tip
-Ein gehacktes Administratorkonto könnte den Server durch ein Backup ersetzen. Die Authentifizierung vor dem Wiederherstellen verhindert das.
+:::warning
+Ein gehacktes Administratorkonto könnte den Server durch ein Backup ersetzen. Öffnen Sie die Wiederherstellung nur für Administratoren, denen Sie vertrauen.
 :::
 
-Auf einem Server, der den [Authentication Manager](./authentication-manager.mdx) nutzt (mindestens eine geschützte Rolle aktiv), müssen Sie sich zum Wiederherstellen mit Ihrem Profil authentifizieren: PIN, OTP oder Passkey. Erstellen Sie Ihr Profil oder fügen Sie ihm eine Methode hinzu mit [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Nur wer ein Backup wiederherstellen darf, kann es auch löschen.
 
 ## 📜 Verlauf der Wiederherstellungen {#history}
 
@@ -124,4 +126,4 @@ Die Schaltfläche „**Verlauf**“ in `/backup` zeigt die letzten 10 Wiederhers
 
 Jede Wiederherstellung hat eine ID (zum Beispiel `r_8KQ2ZD`), die im Grund der Änderungen im Audit-Log von Discord steht.
 
-Die [Server-Logs](./logs.md) halten jedes erstellte, gelöschte oder wiederhergestellte Backup fest.
+Die [Server-Logs](./logs.md) halten jedes erstellte oder gelöschte Backup fest. Die Wiederherstellungen gehen in den Kanal der [RaidProtect-Logs](./moderation.mdx#logs).

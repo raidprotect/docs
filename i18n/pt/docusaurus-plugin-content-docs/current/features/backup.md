@@ -12,7 +12,7 @@ Um **backup** guarda a estrutura do seu servidor em um dado momento: categorias,
 
 O menu lista os backups do servidor, com o nome de cada um, a data, o número de canais e de cargos, o identificador (como `b_4J3`) e a pessoa que o criou. Um ícone aparece depois do nome de um backup quando o servidor mudou desde então. O menu também mostra [quem pode restaurar](#access) e o [histórico das restaurações](#history).
 
-Criar, renomear e excluir um backup exige a permissão “**Administrador**”.
+Criar e renomear um backup exige a permissão “**Administrador**”. Excluí-lo é reservado a quem pode [restaurá-lo](#access).
 
 ## 💾 Criar um backup {#create}
 
@@ -40,22 +40,25 @@ A parte “**Desde este backup**” conta o que mudou no servidor desde então: 
 
 Três botões:
 
-- “**Restaurar**” abre a [prévia da restauração](#restore).
+- “**Restaurar**” abre a [prévia da restauração](#restore), no modo “**Recriar e restabelecer**”. Um membro que não pode restaurar vê o motivo acima do backup, e o botão fica cinza.
 - “**Renomear**” muda o nome.
-- “**Excluir**” o remove, após uma confirmação. Um backup excluído não pode ser recuperado.
+- “**Excluir**” o remove, após uma confirmação. Um backup excluído não pode ser recuperado. Só quem pode restaurar tem esse botão.
 
 ## ♻️ Restaurar um backup {#restore}
 
 Uma restauração sempre começa com uma **prévia**: o RaidProtect compara o servidor com o backup e lista o que vai fazer, sem modificar nada.
 
-### Dois modos {#modes}
+### Três modos {#modes}
+
+Escolha o modo no menu “**Modo**” da prévia:
 
 | Modo | O que o RaidProtect faz |
 | --- | --- |
 | **Recriar o que falta** | Recria as categorias, canais, cargos, emojis, stickers e sons excluídos. Nada é excluído nem renomeado: o que foi criado desde o backup é mantido. |
+| **Recriar e restabelecer** | Recria o que falta e devolve o que existe ao estado do backup: nomes, permissões, ordem dos canais e dos cargos, configurações do servidor. Nada é excluído. |
 | **Substituir o servidor** | Alinha o servidor com o backup: recria o que falta, devolve ao estado anterior o que foi modificado, exclui o que foi criado desde então e restabelece a ordem dos canais e dos cargos. O ícone, o banner e as imagens do servidor também voltam. |
 
-Para substituir o servidor, copie o nome dele para confirmar.
+Para substituir o servidor, copie o nome dele e clique em “**Confirmar**”, ou em “**Manter o servidor como está**” para desistir.
 
 :::danger
 Uma substituição não pode ser desfeita. Um canal excluído perde suas mensagens, e um cargo excluído é removido de seus membros.
@@ -91,7 +94,7 @@ Se o canal do captcha tinha desaparecido, o captcha foi desativado: ative-o de n
 
 ### Durante a restauração {#progress}
 
-O RaidProtect faz cerca de uma alteração por segundo, etapa por etapa: cargos, categorias e canais, permissões dos canais, ordem, configurações do servidor, depois emojis, stickers e sons. A restauração continua se você fechar a mensagem. O resumo chega na mensagem (14 minutos no máximo) e nos [logs do servidor](./logs.md).
+O RaidProtect faz cerca de uma alteração por segundo, etapa por etapa: cargos, categorias e canais, permissões dos canais, ordem, configurações do servidor, depois emojis, stickers e sons. A restauração continua se você fechar a mensagem. O resumo chega na mensagem (14 minutos no máximo) e no canal dos [logs do RaidProtect](./moderation.mdx#logs), com o detalhe do que foi feito: cargos e canais recriados, devolvidos ao estado anterior ou excluídos, ordem restabelecida…
 
 - “**Cancelar a restauração**” a interrompe. O que já foi feito permanece.
 - Apenas uma restauração por vez por servidor.
@@ -109,14 +112,13 @@ O dono pode abri-la aos administradores em “**Quem pode restaurar**”, em `/b
 | Opção | Quem restaura |
 | --- | --- |
 | **Somente o dono** | Ninguém além do dono. É a configuração padrão. |
-| **Os administradores, após autenticação** | O dono e os administradores, que se autenticam antes de cada restauração. Recomendado para abrir a restauração. |
-| **Os administradores** | O dono e os administradores, sem autenticação adicional. |
+| **Os administradores** | O dono e todos os administradores do servidor. |
 
-:::tip
-Uma conta de administrador hackeada poderia substituir o servidor por um backup. A autenticação antes de restaurar impede isso.
+:::warning
+Uma conta de administrador hackeada poderia substituir o servidor por um backup. Só abra a restauração a administradores de confiança.
 :::
 
-Em um servidor que usa o [Authentication Manager](./authentication-manager.mdx) (pelo menos um cargo protegido ativo), restaurar exige se autenticar com o seu perfil: PIN, OTP ou passkey. Crie seu perfil ou adicione um método a ele com [`/auth-profile`](./authentication-manager.mdx#auth-profile).
+Quem pode restaurar um backup é também a única pessoa que pode excluí-lo.
 
 ## 📜 Histórico das restaurações {#history}
 
@@ -124,4 +126,4 @@ O botão “**Histórico**” de `/backup` mostra as 10 últimas restaurações 
 
 Cada restauração tem um identificador (como `r_8KQ2ZD`), incluído no motivo das alterações do registro de auditoria do Discord.
 
-Os [logs do servidor](./logs.md) registram cada backup criado, excluído ou restaurado.
+Os [logs do servidor](./logs.md) registram cada backup criado ou excluído. As restaurações vão para o canal dos [logs do RaidProtect](./moderation.mdx#logs).

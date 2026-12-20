@@ -1,0 +1,34 @@
+{
+  "version.label": {
+    "message": "स्टेबल - 3.13.0",
+    "description": "The label for version 3.10.0"
+  },
+  "sidebar.sidebar.category.features": {
+    "message": "फ़ीचर",
+    "description": "The label for category 'features' in sidebar 'sidebar'"
+  },
+  "sidebar.sidebar.category.guides": {
+    "message": "गाइड",
+    "description": "The label for category 'guides' in sidebar 'sidebar'"
+  },
+  "sidebar.sidebar.category.useful-links": {
+    "message": "काम के लिंक",
+    "description": "The label for category 'useful-links' in sidebar 'sidebar'"
+  },
+  "sidebar.sidebar.link.invite": {
+    "message": "RaidProtect को इनवाइट करें",
+    "description": "The label for link 'invite' in sidebar 'sidebar', linking to 'https://raidprotect.bot/invite'"
+  },
+  "sidebar.sidebar.link.discord": {
+    "message": "Discord सर्वर",
+    "description": "The label for link 'discord' in sidebar 'sidebar', linking to 'https://raidprotect.bot/discord'"
+  },
+  "sidebar.sidebar.link.suggest": {
+    "message": "कोई फ़ीचर सुझाएँ",
+    "description": "The label for link 'suggest' in sidebar 'sidebar', linking to 'https://suggestions.raidprotect.bot'"
+  },
+  "sidebar.sidebar.link.report": {
+    "message": "Discord को उल्लंघन की रिपोर्ट करें",
+    "description": "The label for link 'report' in sidebar 'sidebar', linking to 'https://discord.com/safety/360044103651-reporting-abusive-behavior-to-discord'"
+  }
+}

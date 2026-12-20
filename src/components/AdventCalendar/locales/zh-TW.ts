@@ -186,7 +186,17 @@ const locale: AdventLocale = {
         "[`/backup`](/docs/features/backup)會儲存伺服器的頻道、身分組、權限、設定、表情符號、貼圖與音效。",
         "沒有 Premium 時 1 個備份，使用 Premium 時 5 個，會一直保留到您刪除為止。",
         "[還原](/docs/features/backup#restore)在預覽之後重新建立缺少的內容，或取代伺服器。",
-        "擁有者可以選擇[誰可以還原](/docs/features/backup#access)，並可額外要求 Authentication Manager 驗證。",
+        "擁有者可以選擇[誰可以還原](/docs/features/backup#access)：僅限自己，或也包括管理員。",
+      ],
+    },
+    19: {
+      emoji: '1484589022281076777',
+      title: "為訊息撰寫您自己的 AutoMod 規則",
+      items: [
+        "封鎖[字詞、正規表示式或現成規則](/docs/features/automod#rules)：文字系統、zalgo、連結、表情符號…",
+        "最多 100 條規則，由 Discord 在送出前套用，每條都有自己的例外、訊息與處罰。",
+        "每條規則都會[在儲存前](/docs/features/automod#rules-checks)用範例與一般訊息進行測試。",
+        "頻道重新排列時會有一則[紀錄](/docs/features/logs#families)，紀錄中提及的成員會顯示其名稱。",
       ],
     },
   },

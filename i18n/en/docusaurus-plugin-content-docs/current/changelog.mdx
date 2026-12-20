@@ -7,15 +7,30 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Discover the detailed list of changes made to RaidProtect.
 
+## 3.13.0 AutoMod rules (12/19/2026) {#3-13-0}
+
+On day 19 of the Advent Calendar, you write your own AutoMod rules for messages, and a new log tracks the channel order.
+
+- [Messages](./features/automod.md#rules): block words, regexes or RaidProtect's ready-made rules (alphabets, zalgo, invisible characters, links, emojis, formatting), in `/settings` > Protection > Automod > Messages.
+- Up to 100 rules, enforced by Discord's AutoMod before the message is sent. RaidProtect fits them into the 6 word rules Discord accepts per server.
+- Each rule has its own allowed words, exempted roles and channels, message to the author and sanction.
+- Word rules already created in Discord can be [adopted](./features/automod.md#rules-adopt) and managed from RaidProtect.
+- Each rule is [checked before saving](./features/automod.md#rules-checks): RaidProtect tests it on examples and warns you if it would block ordinary messages.
+- [Ready-made rules](./features/automod.md#rules-catalog) update on their own on Premium servers, and with a button on the others.
+- [Logs](./features/logs.md#families): new log when someone reorders the channels, with the channels moved (15 at most), in the Technical family.
+- Members mentioned in a log are shown by name, even if they can't see the logs channel or have just left the server. They are never notified. Invites are shown as code.
+- [Backups](./features/backup.md#modes): new “Recreate and restore” mode, which puts back names, permissions and order without deleting anything. The summary of a restore goes to the RaidProtect logs.
+- Fixes for more speed and fewer errors.
+
 ## 3.12.0 Backups (12/18/2026) {#3-12-0}
 
 On day 18 of the Advent Calendar, RaidProtect saves the structure of your server and restores it in a few clicks.
 
-- [Backups](./features/backup.md): `/backup` saves the categories, channels, roles, channel permissions, server settings, emojis, stickers and sounds. It also opens from `/settings` > Protection > Backups.
+- [Backups](./features/backup.md): `/backup` saves the categories, channels, roles, channel permissions, server settings, emojis, stickers and sounds. It also opens from `/settings` > Utilities > Backups.
 - 1 backup without Premium, 5 with Premium, kept until they are deleted. Each one can be renamed, deleted and shows what has changed on the server since.
 - [Restore](./features/backup.md#restore) with a mandatory preview, in two modes: recreate what is missing, or replace the server (the server name must be typed). The “Items” menu restores only the chosen roles, channels and categories.
 - RaidProtect settings that pointed to a recreated channel or role follow it (jail role, logs channels, captcha...).
-- [Who can restore](./features/backup.md#access): the owner only by default. They can open it to administrators, with or without authentication, and the Authentication Manager is required on servers that use it.
+- [Who can restore](./features/backup.md#access): the owner only by default. They can open it to administrators.
 - [History](./features/backup.md#history) of the last 10 restores, and logs of backups created, deleted and restored.
 - Fixes for more speed and fewer errors.
 
