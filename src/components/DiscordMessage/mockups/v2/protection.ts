@@ -269,6 +269,13 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
           t("rules.short", "Mots, regex et règles toutes prêtes, appliqués par Discord.")
         ),
         setting(
+          "iconUser",
+          t("profile.name", "Profils des membres"),
+          t("rules.active", "`{count}` règles actives").replace("{count}", String(PROFILE_RULES.length)),
+          configure("profileRules"),
+          t("profile.short", "Noms en tête de liste, caractères spéciaux et mots choisis, mis en quarantaine par Discord.")
+        ),
+        setting(
           "iconLinks",
           t("servers.name", "Autres serveurs"),
           t("servers.short", "Invitations, transferts et tags d'autres serveurs"),
@@ -346,6 +353,56 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       ],
     });
 
+  /* Profils des membres : les règles sur les noms, rangées dans l'unique règle de profil de Discord. */
+  const PROFILE_RULES: Array<{ name: string }> = [
+    { name: t("profile.catalog.hoisting.name", "Noms en tête de liste") },
+    { name: t("profile.catalog.special.name", "Caractères spéciaux dans le nom") },
+  ];
+  const PROFILE_PLACE = () => t("rules.placement.discord", "Discord, règle « {rule} »").replace("{rule}", t("profile.ruleName", "Profils"));
+  const PROFILE_CATALOG: Array<[string, string]> = [
+    [t("profile.catalog.hoisting.name", "Noms en tête de liste"), t("profile.catalog.hoisting.description", "Bloque les noms qui commencent par un symbole pour remonter dans la liste.")],
+    [t("profile.catalog.special.name", "Caractères spéciaux dans le nom"), t("profile.catalog.special.description", "Bloque les noms en lettres stylisées (𝓐, Ⓐ, Ａ, ᴀ).")],
+    [t("profile.catalog.alphabets.name", "Alphabets autorisés dans le nom"), t("profile.catalog.alphabets.description", "Bloque les noms écrits dans un autre alphabet que ceux choisis.")],
+  ];
+
+  const profileRules = (): Component[] =>
+    screen({
+      tab: "protection",
+      icon: "iconUser",
+      title: t("profile.name", "Profils des membres"),
+      desc: t(
+        "profile.description",
+        "Mettez en quarantaine les membres dont le nom pose problème : symboles pour remonter dans la liste, caractères spéciaux, autres alphabets, mots de votre choix. Discord n'a qu'une règle de profil : RaidProtect y range toutes celles-ci."
+      ),
+      crumbs: [{ label: "Automod", id: "automod" }, { label: t("profile.name", "Profils des membres") }],
+      docs: "features/automod#profile",
+      body: [
+        text(
+          `### ${i("iconAMManager")} ${t("profile.slotsName", "Règle de profil de Discord")}\n> ${t("profile.slotsUsed", "`{regexes}`/10 regex · `{keywords}`/1 000 mots")
+            .replace("{regexes}", "2")
+            .replace("{keywords}", "0")}\n-# ${t("profile.slotsHint", "Discord accepte une seule règle de profil par serveur, de 10 regex et 1 000 mots : RaidProtect y range toutes vos règles.")}`
+        ),
+        text(
+          [`### ${i("iconCustomize")} ${t("rules.list.name", "Vos règles")}`, ...PROFILE_RULES.map((r) => `${i("iconSuccess")} **${r.name}** · ${PROFILE_PLACE()}`)].join("\n")
+        ),
+        select(
+          t("rules.list.open", "Modifier une règle…"),
+          PROFILE_RULES.map((r) => ({ label: r.name, description: PROFILE_PLACE(), emoji: "iconSuccess" as IconName }))
+        ),
+        select(t("rules.add.placeholder", "Ajouter une règle…"), [
+          { label: t("rules.add.words.label", "Liste de mots"), description: t("rules.add.words.description", "Des mots ou des expressions, avec les jokers * de Discord."), emoji: "iconBlock" },
+          { label: t("rules.add.regex.label", "Regex"), description: t("rules.add.regex.description", "Un motif dans le dialecte de Discord, 260 caractères au plus."), emoji: "iconFilter" },
+          ...PROFILE_CATALOG.map(([label, description]) => ({ label, description, emoji: "iconCustomize" as IconName })),
+        ]),
+        text(
+          `### ${i("iconSettings")} ${t("profile.common.name", "Réglages communs")}\n> ${t("profile.common.rolesNone", "Rôles exemptés : aucun")}\n> ${t("profile.common.renameRole", "Rôle de renommage : {role}").replace(
+            "{role}",
+            `@${t("profile.sample.renameRole", "À renommer")}`
+          )}\n-# ${t("profile.common.hint", "Discord n'a qu'une règle de profil : ces rôles sont exemptés de toutes vos règles de profil.")}`
+        ),
+      ],
+    });
+
   /* Filtres de Discord : les trois règles AutoMod de Discord, réglées depuis RaidProtect. */
   const NATIVE: Array<{ key: "mentions" | "spam" | "presets"; flag: "nativeMentions" | "nativeSpam" | "nativePresets"; icon: IconName; name: string; hint: string }> = [
     { key: "mentions", flag: "nativeMentions", icon: "iconMentions", name: t("native.mentions.name", "Spam de mentions"), hint: t("native.mentions.hint", "Bloque les messages au-delà d'un nombre de mentions.") },
@@ -420,6 +477,13 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
                 t("native.presets.allow.value", "`{count}` mot").replace("{count}", "0"),
                 edit(),
                 t("native.presets.allow.hint", "Jamais bloqués, même s'ils sont dans une liste. 1 000 au plus.")
+              ),
+              setting(
+                "iconPremium",
+                t("native.presets.top.name", "Mots les plus bloqués"),
+                t("native.presets.top.value", "Les 30 derniers jours"),
+                edit(),
+                t("native.presets.top.hint", "Les mots des listes de Discord qui ont bloqué le plus de messages, à autoriser s'ils ne posent pas problème.")
               ),
             ]
           : [text(`-# ${t("native.spam.detects", "Discord décide seul de ce qui est du spam : seuls les exceptions, le message et la sanction se règlent.")}`)];
@@ -944,6 +1008,7 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       automod,
       imageFilter,
       contentRules,
+      profileRules,
       serverRefs,
       files,
       nativeFilters,

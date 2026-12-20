@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Découvrez la liste détaillée des modifications qui ont été apportées à RaidProtect.
 
+## 3.14.0 Profils des membres (20/12/2026) {#3-14-0}
+
+Au jour 20 du calendrier de l'Avent, l'AutoMod surveille aussi les noms des membres.
+
+- [Profils des membres](./features/automod.md#profile) : mettez en quarantaine les membres dont le nom pose problème (symboles pour remonter dans la liste, caractères spéciaux, autres alphabets, mots ou regex de votre choix), dans `/settings` > Protection > Automod > Profils des membres.
+- RaidProtect range vos règles de profil dans l'unique règle de profil que Discord accepte par serveur : Discord les applique lui-même. Règles toutes prêtes : noms en tête de liste, caractères spéciaux, alphabets autorisés.
+- Un [rôle de renommage](./features/automod.md#profile-common) peut être donné aux membres en quarantaine pour qu'ils corrigent leur pseudo, et retiré une fois le nom corrigé. Une règle de mots ou de regex peut aussi poser une sanction.
+- [Mots les plus bloqués](./features/automod.md#discord-words) <span className="badge-premium">Premium</span> : les 20 mots des listes de Discord qui ont bloqué le plus de messages ces 30 derniers jours, à autoriser en un clic.
+- Une [règle sur les messages](./features/automod.md#rules-add) peut maintenant contenir des mots et jusqu'à 10 regex à la fois. Un serveur a 25 règles sur les messages et 10 règles de profil au plus.
+- La règle toute prête [Liens](./features/automod.md#rules-catalog) attrape aussi les liens écrits sans https:// vers les extensions de domaine les plus utilisées par les arnaques.
+- Quand les places chez Discord sont pleines, la liste des règles dit lesquelles les ont et comment en libérer une.
+- [Logs](./features/logs.md) : quand RaidProtect supprime un message sans sanction, pendant le délai avant sanction du HoneyPot par exemple, le log du message supprimé le dit et donne la cause.
+- Corrections pour gagner en rapidité et éviter des erreurs.
+
 ## 3.13.0 Règles de l'AutoMod (19/12/2026) {#3-13-0}
 
 Au jour 19 du calendrier de l'Avent, vous écrivez vos propres règles AutoMod sur les messages, et un nouveau log suit l'ordre des salons.
