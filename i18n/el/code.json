@@ -8791,5 +8791,101 @@
   },
   "mockup.v2.automod.sections": {
     "message": "Εικόνες, Άλλοι διακομιστές, Επεκτάσεις αρχείων, Μηνύματα, Φίλτρα του Discord"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` ενεργοί κανόνες"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Προσβολές"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Σύνδεσμοι"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, κανόνας «{rule}»"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Εγγενή emoji"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Αποκλείει τα emoji Unicode (😀, 🎉…). Τα προσαρμοσμένα emoji των διακομιστών περνούν."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Επιτρεπόμενα αλφάβητα"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Αποκλείει τα μηνύματα γραμμένα σε άλλο αλφάβητο από τα επιλεγμένα."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Αόρατοι χαρακτήρες"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Αποκλείει τα αόρατα κενά που χρησιμοποιούνται για να παρακάμπτονται τα φίλτρα."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Μορφοποίηση"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Αποκλείει τη μορφοποίηση που επιλέγετε: μεγάλοι τίτλοι, παραθέσεις, spoilers…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Αποκλείστε λέξεις, regex ή τους έτοιμους κανόνες του RaidProtect στα μηνύματα. Το Discord τους εφαρμόζει πριν από την αποστολή."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Θέση στο Discord"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "`{used}`/{total} κανόνες λέξεων σε χρήση"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Το Discord δέχεται 6 κανόνες λέξεων ανά διακομιστή: το RaidProtect χωράει σε αυτούς όλους τους κανόνες σας."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Οι κανόνες σας"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Επεξεργασία κανόνα…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Προσθήκη κανόνα…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Λίστα λέξεων"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Λέξεις ή εκφράσεις, με τα μπαλαντέρ * του Discord."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Ένα μοτίβο στη διάλεκτο του Discord, έως 260 χαρακτήρες."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Αναφορές"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Όλες οι αναφορές εκτός από ορισμένα μέλη ή ρόλους, ή μόνο αυτές."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Κανόνες άλλων διαχειριστών"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Διαφήμιση"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` λέξεις"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "Το RaidProtect δεν τους τροποποιεί. Υιοθετήστε έναν για να τον διαχειρίζεστε από εδώ: οι λέξεις, οι regex, οι εξαιρέσεις και το μήνυμά του μεταφέρονται, και ο αρχικός διαγράφεται μόλις δημιουργηθούν οι κανόνες του RaidProtect."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Υιοθέτηση κανόνα…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Εικόνες, Μηνύματα, Άλλοι διακομιστές, Επεκτάσεις αρχείων, Φίλτρα του Discord"
   }
 }

@@ -8791,5 +8791,101 @@
   },
   "mockup.v2.automod.sections": {
     "message": "图片、其他服务器、文件扩展名、消息、Discord 过滤器"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` 条规则已启用"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "辱骂"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "链接"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord，规则“{rule}”"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "原生表情"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "拦截 Unicode 表情符号（😀、🎉…）。服务器的自定义表情符号不受影响。"
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "允许的文字"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "拦截使用所选文字以外的文字书写的消息。"
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "不可见字符"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "拦截用来绕过过滤器的不可见空格。"
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "格式"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "拦截所选的格式，如大标题、引用、剧透等。"
+  },
+  "mockup.v2.rules.description": {
+    "message": "在消息中拦截词语、正则表达式或 RaidProtect 的现成规则。Discord 会在消息发送前应用这些规则。"
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Discord 中的名额"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "已使用 `{used}`/{total} 条词语规则"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord 每个服务器只接受 6 条词语规则，RaidProtect 把您的所有规则都放在其中。"
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "您的规则"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "修改规则…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "添加规则…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "词语列表"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "词语或表达，可使用 Discord 的通配符 *。"
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "正则表达式"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Discord 方言的正则表达式，最多 260 个字符。"
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "提及"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "除所选成员或身份组之外的所有提及，或仅拦截所选的提及。"
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "其他管理员的规则"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "广告"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` 个词语"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect 不会修改这些规则。接管其中一条后即可在此管理：它的词语、正则表达式、例外和消息都会保留，原规则会在 RaidProtect 的规则创建完成后删除。"
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "接管规则…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "图片、消息、其他服务器、文件扩展名、Discord 过滤器"
   }
 }

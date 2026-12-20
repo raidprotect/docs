@@ -8791,5 +8791,101 @@
   },
   "mockup.v2.automod.sections": {
     "message": "Imagini, Alte servere, Extensii de fișiere, Mesaje, Filtrele Discord"
+  },
+  "mockup.v2.rules.active": {
+    "message": "Reguli active: `{count}`"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Insulte"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Linkuri"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, regula „{rule}”"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Emoji native"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Blochează emoji-urile Unicode (😀, 🎉…). Emoji-urile personalizate ale serverelor trec."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Alfabete permise"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Blochează mesajele scrise într-un alt alfabet decât cele alese."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Caractere invizibile"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Blochează spațiile invizibile folosite pentru a ocoli filtrele."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Formatare"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Blochează formatarea aleasă: titluri mari, citate, spoilere…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Blochează în mesaje cuvinte, regex-uri sau regulile gata făcute ale RaidProtect. Discord le aplică înainte de trimitere."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Loc la Discord"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "Reguli de cuvinte folosite: `{used}`/{total}"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord acceptă 6 reguli de cuvinte pe server: RaidProtect îți așază toate regulile în ele."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Regulile tale"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Modifică o regulă…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Adaugă o regulă…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Listă de cuvinte"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Cuvinte sau expresii, cu jokerii * ai Discord."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Un tipar în dialectul Discord, cel mult 260 de caractere."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Mențiuni"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Toate mențiunile în afară de anumiți membri sau roluri, sau doar pe acelea."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Regulile altor administratori"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Reclamă"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "Cuvinte: `{count}`"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect nu le modifică. Adoptă una pentru a o gestiona de aici: cuvintele, regex-ul, excepțiile și mesajul ei sunt preluate, iar originalul este șters după ce regulile RaidProtect sunt create."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Adoptă o regulă…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Imagini, Mesaje, Alte servere, Extensii de fișiere, Filtrele Discord"
   }
 }

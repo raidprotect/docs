@@ -8791,5 +8791,101 @@
   },
   "mockup.v2.automod.sections": {
     "message": "画像、他のサーバー、ファイル拡張子、メッセージ、Discord のフィルター"
+  },
+  "mockup.v2.rules.active": {
+    "message": "有効なルール `{count}` 件"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "暴言"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "リンク"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord、ルール「{rule}」"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "標準の絵文字"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Unicode の絵文字（😀、🎉…）をブロックします。サーバーのカスタム絵文字は通ります。"
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "許可する文字体系"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "選んだもの以外の文字体系で書かれたメッセージをブロックします。"
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "不可視文字"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "フィルターをすり抜けるために使われる見えない空白をブロックします。"
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "書式設定"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "選んだ書式（大見出し、引用、スポイラーなど）をブロックします。"
+  },
+  "mockup.v2.rules.description": {
+    "message": "単語、正規表現、RaidProtect の既成ルールをメッセージ内でブロックします。Discord が送信前に適用します。"
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Discord 側の空き枠"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "単語ルールを `{used}`/{total} 件使用中"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord が受け付ける単語ルールはサーバーごとに 6 つまでです。RaidProtect はその中にすべてのルールを収めます。"
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "あなたのルール"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "ルールを編集…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "ルールを追加…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "単語リスト"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "単語や表現を、Discord のワイルドカード * とともに指定します。"
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "正規表現"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Discord の方言の正規表現で、260 文字までです。"
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "メンション"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "選んだメンバーやロール以外のすべてのメンション、または選んだものだけをブロックします。"
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "他の管理者のルール"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "宣伝"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "単語 `{count}` 個"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect はこれらを変更しません。ルールを引き継ぐと、ここから管理できます。単語、正規表現、例外、メッセージは引き継がれ、元のルールは RaidProtect のルールが作成された後に削除されます。"
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "ルールを引き継ぐ…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "画像、メッセージ、他のサーバー、ファイル拡張子、Discord のフィルター"
   }
 }

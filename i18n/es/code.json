@@ -8791,5 +8791,101 @@
   },
   "mockup.v2.automod.sections": {
     "message": "Imágenes, Otros servidores, Extensiones de archivo, Mensajes, Filtros de Discord"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` reglas activas"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Insultos"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Enlaces"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, regla «{rule}»"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Emojis nativos"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Bloquea los emojis Unicode (😀, 🎉…). Los emojis personalizados de los servidores pasan."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Alfabetos permitidos"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Bloquea los mensajes escritos en un alfabeto distinto de los elegidos."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Caracteres invisibles"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Bloquea los espacios invisibles que sirven para eludir los filtros."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Formato de texto"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Bloquea el formato elegido: títulos grandes, citas, spoilers…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Bloquea palabras, regex o las reglas ya preparadas de RaidProtect en los mensajes. Discord las aplica antes del envío."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Espacio en Discord"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "`{used}`/{total} reglas de palabras en uso"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord acepta 6 reglas de palabras por servidor: RaidProtect coloca en ellas todas tus reglas."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Tus reglas"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Modificar una regla…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Añadir una regla…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Lista de palabras"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Palabras o expresiones, con los comodines * de Discord."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Un patrón en el dialecto de Discord, 260 caracteres como máximo."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Menciones"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Todas las menciones salvo ciertos miembros o roles, o solo esos."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Reglas de otros administradores"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Publicidad"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` palabras"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect no las modifica. Adopta una para gestionarla desde aquí: se retoman sus palabras, regex, excepciones y mensaje, y la original se elimina una vez creadas las reglas de RaidProtect."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Adoptar una regla…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Imágenes, Mensajes, Otros servidores, Extensiones de archivo, Filtros de Discord"
   }
 }

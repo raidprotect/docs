@@ -8791,5 +8791,101 @@
   },
   "mockup.v2.automod.sections": {
     "message": "Vaizdai, Kiti serveriai, Failų plėtiniai, Žinutės, Discord filtrai"
+  },
+  "mockup.v2.rules.active": {
+    "message": "Aktyvios taisyklės: `{count}`"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Įžeidinėjimai"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Nuorodos"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, taisyklė „{rule}“"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Įprastieji emoji"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Blokuoja Unicode emoji (😀, 🎉…). Pasirinktiniai serverių emoji praeina."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Leidžiamos abėcėlės"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Blokuoja žinutes, parašytas kita abėcėle nei pasirinktos."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Nematomi simboliai"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Blokuoja nematomus tarpus, naudojamus filtrams apeiti."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Formatavimas"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Blokuoja pasirinktą formatavimą: dideles antraštes, citatas, spoilerius…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Blokuokite žinutėse žodžius, regex ar paruoštas RaidProtect taisykles. Discord jas taiko prieš išsiunčiant."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Vieta Discord"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "Naudojamos žodžių taisyklės: `{used}`/{total}"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord priima 6 žodžių taisykles viename serveryje: RaidProtect sutalpina į jas visas jūsų taisykles."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Jūsų taisyklės"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Keisti taisyklę…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Pridėti taisyklę…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Žodžių sąrašas"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Žodžiai ar posakiai su Discord pakaitos simboliais *."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Šablonas Discord dialektu, ne ilgesnis nei 260 simbolių."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Paminėjimai"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Visi paminėjimai, išskyrus tam tikrus narius ar roles, arba tik jie."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Kitų administratorių taisyklės"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Reklama"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "Žodžių: `{count}`"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect jų nekeičia. Perimkite vieną, kad valdytumėte ją iš čia: perimami jos žodžiai, regex, išimtys ir žinutė, o originalas ištrinamas, kai sukuriamos RaidProtect taisyklės."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Perimti taisyklę…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Vaizdai, Žinutės, Kiti serveriai, Failų plėtiniai, Discord filtrai"
   }
 }

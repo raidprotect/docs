@@ -8791,5 +8791,101 @@
   },
   "mockup.v2.automod.sections": {
     "message": "Afbeeldingen, Andere servers, Bestandsextensies, Berichten, Filters van Discord"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` actieve regels"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Beledigingen"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Links"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, regel “{rule}”"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Unicode-emoji's"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Blokkeert Unicode-emoji's (😀, 🎉…). Aangepaste emoji's van servers komen door."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Toegestane alfabetten"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Blokkeert berichten die in een ander alfabet dan de gekozen zijn geschreven."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Onzichtbare tekens"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Blokkeert onzichtbare spaties waarmee filters worden omzeild."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Opmaak"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Blokkeert de gekozen opmaak: grote koppen, citaten, spoilers…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Blokkeer woorden, regexen of de kant-en-klare regels van RaidProtect in berichten. Discord past ze toe vóór het versturen."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Ruimte bij Discord"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "`{used}`/{total} woordregels in gebruik"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord accepteert 6 woordregels per server: RaidProtect brengt al je regels daarin onder."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Jouw regels"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Een regel bewerken…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Een regel toevoegen…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Woordenlijst"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Woorden of uitdrukkingen, met de jokertekens * van Discord."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Een patroon in het dialect van Discord, maximaal 260 tekens."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Vermeldingen"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Alle vermeldingen behalve bepaalde leden of rollen, of alleen die."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Regels van andere beheerders"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Reclame"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` woorden"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect wijzigt ze niet. Neem er een over om hem vanaf hier te beheren: de woorden, regexen, uitzonderingen en het bericht worden overgenomen, en het origineel wordt verwijderd zodra de regels van RaidProtect zijn aangemaakt."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Een regel overnemen…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Afbeeldingen, Berichten, Andere servers, Bestandsextensies, Filters van Discord"
   }
 }

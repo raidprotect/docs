@@ -8791,5 +8791,101 @@
   },
   "mockup.v2.automod.sections": {
     "message": "Billeder, Andre servere, Filtypenavne, Beskeder, Discords filtre"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` aktive regler"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Fornærmelser"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Links"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, regel »{rule}«"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Native emojis"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Blokerer Unicode-emojis (😀, 🎉…). Serverens brugerdefinerede emojis går igennem."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Tilladte alfabeter"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Blokerer beskeder skrevet i et andet alfabet end de valgte."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Usynlige tegn"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Blokerer usynlige mellemrum, der bruges til at omgå filtre."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Formatering"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Blokerer den valgte formatering: store overskrifter, citater, spoilere…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Bloker ord, regexer eller RaidProtects færdige regler i beskeder. Discord anvender dem, før beskeden sendes."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Plads hos Discord"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "`{used}`/{total} ordregler brugt"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord accepterer 6 ordregler pr. server: RaidProtect samler alle dine regler i dem."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Dine regler"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Rediger en regel…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Tilføj en regel…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Ordliste"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Ord eller udtryk, med Discords jokertegn *."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Et mønster i Discords dialekt, højst 260 tegn."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Omtaler"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Alle omtaler undtagen visse medlemmer eller roller, eller kun dem."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Andre administratorers regler"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Reklame"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` ord"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect ændrer dem ikke. Overtag en for at administrere den herfra: dens ord, regexer, undtagelser og besked overføres, og originalen slettes, når RaidProtects regler er oprettet."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Overtag en regel…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Billeder, Beskeder, Andre servere, Filtypenavne, Discords filtre"
   }
 }

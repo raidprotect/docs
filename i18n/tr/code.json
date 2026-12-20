@@ -8791,5 +8791,101 @@
   },
   "mockup.v2.automod.sections": {
     "message": "Görseller, Diğer sunucular, Dosya uzantıları, Mesajlar, Discord filtreleri"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` etkin kural"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Hakaretler"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Bağlantılar"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, “{rule}” kuralı"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Yerel emojiler"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Unicode emojilerini (😀, 🎉…) engeller. Sunucunun özel emojileri geçer."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "İzin verilen alfabeler"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Seçilenlerden başka bir alfabeyle yazılmış mesajları engeller."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Görünmez karakterler"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Filtreleri aşmak için kullanılan görünmez boşlukları engeller."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Biçimlendirme"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Seçilen biçimlendirmeyi engeller: büyük başlıklar, alıntılar, spoiler'lar…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Mesajlardaki kelimeleri, regex'leri veya RaidProtect'in hazır kurallarını engelleyin. Discord bunları mesaj gönderilmeden önce uygular."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Discord'daki yer"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "`{used}`/{total} kelime kuralı kullanılıyor"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord sunucu başına 6 kelime kuralı kabul eder: RaidProtect tüm kurallarınızı bunların içine yerleştirir."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Kurallarınız"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Bir kuralı düzenle…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Kural ekle…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Kelime listesi"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Kelimeler veya ifadeler, Discord'un * joker karakteriyle."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Discord'un lehçesinde bir desen, en fazla 260 karakter."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Bahsetmeler"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Belirli üyeler veya roller hariç tüm bahsetmeler, ya da yalnızca onlar."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Diğer yöneticilerin kuralları"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Reklam"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` kelime"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect bunları değiştirmez. Buradan yönetmek için birini devralın: kelimeleri, regex'leri, istisnaları ve mesajı aktarılır, RaidProtect kuralları oluşturulunca da orijinali silinir."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Bir kuralı devral…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Görseller, Mesajlar, Diğer sunucular, Dosya uzantıları, Discord filtreleri"
   }
 }

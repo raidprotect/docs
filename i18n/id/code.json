@@ -8791,5 +8791,101 @@
   },
   "mockup.v2.automod.sections": {
     "message": "Gambar, Server lain, Ekstensi file, Pesan, Filter Discord"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` aturan aktif"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Hinaan"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Tautan"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, aturan \"{rule}\""
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Emoji bawaan"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Memblokir emoji Unicode (😀, 🎉…). Emoji kustom server tetap lolos."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Aksara yang diizinkan"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Memblokir pesan yang ditulis dengan aksara selain yang dipilih."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Karakter tak terlihat"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Memblokir spasi tak terlihat yang dipakai untuk menghindari filter."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Format teks"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Memblokir format teks yang dipilih: judul besar, kutipan, spoiler…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Blokir kata, regex, atau aturan siap pakai RaidProtect di pesan. Discord menerapkannya sebelum pesan terkirim."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Slot di Discord"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "`{used}`/{total} aturan kata terpakai"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord menerima 6 aturan kata per server: RaidProtect menampung semua aturan Anda di dalamnya."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Aturan Anda"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Ubah sebuah aturan…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Tambah aturan…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Daftar kata"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Kata atau ungkapan, dengan wildcard * dari Discord."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Pola dalam dialek Discord, maksimal 260 karakter."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Mention"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Semua mention kecuali anggota atau peran tertentu, atau hanya mereka."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Aturan dari administrator lain"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Iklan"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` kata"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect tidak mengubahnya. Ambil alih satu aturan untuk mengelolanya dari sini: kata, regex, pengecualian, dan pesannya dibawa, lalu aslinya dihapus setelah aturan RaidProtect dibuat."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Ambil alih aturan…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Gambar, Pesan, Server lain, Ekstensi file, Filter Discord"
   }
 }

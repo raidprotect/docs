@@ -8791,5 +8791,101 @@
   },
   "mockup.v2.automod.sections": {
     "message": "Slike, Drugi poslužitelji, Ekstenzije datoteka, Poruke, Discordovi filtri"
+  },
+  "mockup.v2.rules.active": {
+    "message": "Aktivna pravila: `{count}`"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Uvrede"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Poveznice"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Zalgo"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, pravilo „{rule}“"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Nativni emojiji"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Blokira Unicode emojije (😀, 🎉…). Prilagođeni emojiji poslužitelja prolaze."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Dopuštena pisma"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Blokira poruke napisane drugim pismom od odabranih."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Nevidljivi znakovi"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Blokira nevidljive razmake kojima se zaobilaze filtri."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Oblikovanje"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Blokira odabrano oblikovanje: veliki naslovi, citati, spoileri…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Blokirajte riječi, regexe ili gotova pravila RaidProtecta u porukama. Discord ih primjenjuje prije slanja."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Mjesto u Discordu"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "Iskorištena pravila riječi: `{used}`/{total}"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord prihvaća 6 pravila riječi po poslužitelju: RaidProtect u njih smješta sva vaša pravila."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Vaša pravila"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Izmijeni pravilo…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Dodaj pravilo…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Popis riječi"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Riječi ili izrazi, s Discordovim zamjenskim znakovima *."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Regex"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Uzorak u Discordovom dijalektu, najviše 260 znakova."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Spominjanja"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Sva spominjanja osim odabranih članova ili uloga, ili samo ta."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Pravila drugih administratora"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Reklama"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "Riječi: `{count}`"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect ih ne mijenja. Preuzmite jedno da biste njime upravljali odavde: preuzimaju se njegove riječi, regexi, iznimke i poruka, a izvornik se briše kad se izrade pravila RaidProtecta."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Preuzmi pravilo…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Slike, Poruke, Drugi poslužitelji, Ekstenzije datoteka, Discordovi filtri"
   }
 }

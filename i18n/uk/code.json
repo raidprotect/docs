@@ -8791,5 +8791,101 @@
   },
   "mockup.v2.automod.sections": {
     "message": "Зображення, Інші сервери, Розширення файлів, Повідомлення, Фільтри Discord"
+  },
+  "mockup.v2.rules.active": {
+    "message": "`{count}` активних правил"
+  },
+  "mockup.v2.rules.sample.insults": {
+    "message": "Образи"
+  },
+  "mockup.v2.rules.catalog.links.name": {
+    "message": "Посилання"
+  },
+  "mockup.v2.rules.catalog.zalgo.name": {
+    "message": "Залго"
+  },
+  "mockup.v2.rules.placement.discord": {
+    "message": "Discord, правило «{rule}»"
+  },
+  "mockup.v2.rules.catalog.emojis.name": {
+    "message": "Нативні емодзі"
+  },
+  "mockup.v2.rules.catalog.emojis.description": {
+    "message": "Блокує емодзі Unicode (😀, 🎉…). Власні емодзі серверів проходять."
+  },
+  "mockup.v2.rules.catalog.alphabets.name": {
+    "message": "Дозволені алфавіти"
+  },
+  "mockup.v2.rules.catalog.alphabets.description": {
+    "message": "Блокує повідомлення, написані іншим алфавітом, ніж обрані."
+  },
+  "mockup.v2.rules.catalog.invisible.name": {
+    "message": "Невидимі символи"
+  },
+  "mockup.v2.rules.catalog.invisible.description": {
+    "message": "Блокує невидимі пробіли, якими обходять фільтри."
+  },
+  "mockup.v2.rules.catalog.markdown.name": {
+    "message": "Форматування"
+  },
+  "mockup.v2.rules.catalog.markdown.description": {
+    "message": "Блокує обране форматування: великі заголовки, цитати, спойлери…"
+  },
+  "mockup.v2.rules.description": {
+    "message": "Блокуйте в повідомленнях слова, регулярні вирази або готові правила RaidProtect. Discord застосовує їх до надсилання."
+  },
+  "mockup.v2.rules.slotsName": {
+    "message": "Місце в Discord"
+  },
+  "mockup.v2.rules.slots": {
+    "message": "Використано `{used}`/{total} правил зі словами"
+  },
+  "mockup.v2.rules.slotsHint": {
+    "message": "Discord приймає 6 правил зі словами на сервер: RaidProtect розміщує в них усі ваші правила."
+  },
+  "mockup.v2.rules.list.name": {
+    "message": "Ваші правила"
+  },
+  "mockup.v2.rules.list.open": {
+    "message": "Змінити правило…"
+  },
+  "mockup.v2.rules.add.placeholder": {
+    "message": "Додати правило…"
+  },
+  "mockup.v2.rules.add.words.label": {
+    "message": "Список слів"
+  },
+  "mockup.v2.rules.add.words.description": {
+    "message": "Слова або вирази з підстановками * від Discord."
+  },
+  "mockup.v2.rules.add.regex.label": {
+    "message": "Регулярний вираз"
+  },
+  "mockup.v2.rules.add.regex.description": {
+    "message": "Шаблон у діалекті Discord, до 260 символів."
+  },
+  "mockup.v2.rules.add.mentions.label": {
+    "message": "Згадки"
+  },
+  "mockup.v2.rules.add.mentions.description": {
+    "message": "Усі згадки, крім деяких учасників чи ролей, або лише їх."
+  },
+  "mockup.v2.rules.foreign.name": {
+    "message": "Правила інших адміністраторів"
+  },
+  "mockup.v2.rules.sample.foreign": {
+    "message": "Реклама"
+  },
+  "mockup.v2.rules.foreign.words": {
+    "message": "`{count}` слів"
+  },
+  "mockup.v2.rules.foreign.hint": {
+    "message": "RaidProtect їх не змінює. Візьміть правило під керування, щоб керувати ним звідси: його слова, регулярні вирази, винятки та повідомлення переносяться, а оригінал видаляється, щойно правила RaidProtect створено."
+  },
+  "mockup.v2.rules.foreign.placeholder": {
+    "message": "Взяти правило під керування…"
+  },
+  "mockup.v2.automod.sectionsOrder": {
+    "message": "Зображення, Повідомлення, Інші сервери, Розширення файлів, Фільтри Discord"
   }
 }
