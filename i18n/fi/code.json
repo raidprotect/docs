@@ -8953,5 +8953,49 @@
   },
   "mockup.v2.automod.sectionsOrderProfiles": {
     "message": "Kuvat, Viestit, Jäsenprofiilit, Muut palvelimet, Tiedostopäätteet, Discordin suodattimet"
+  },
+  "business.call.note": {
+    "message": "30 minuutin puhelu tiimin kanssa, ilman sitoumuksia.",
+    "description": "Under the book-a-call buttons: length and commitment of the call"
+  },
+  "business.instance.title": {
+    "message": "Oma instanssi",
+    "description": "Hero visual: name of the client's dedicated instance"
+  },
+  "business.instance.region": {
+    "message": "Eristetty · Isännöity EU:ssa",
+    "description": "Hero visual: where the instance runs"
+  },
+  "business.instance.live": {
+    "message": "Paikalla",
+    "description": "Hero visual: status pill, the instance is running"
+  },
+  "business.instance.team": {
+    "message": "3 sertifioitua moderaattoria paikalla",
+    "description": "Hero visual: the moderators watching the server"
+  },
+  "business.instance.audit.label": {
+    "message": "Tietoturva-auditointi",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.audit.value": {
+    "message": "96/100",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.raid.label": {
+    "message": "340 tilin raid estetty",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.raid.value": {
+    "message": "2 min sitten",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.rule.label": {
+    "message": "Räätälöity sääntö käytössä",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.rule.value": {
+    "message": "Lipunmyynti",
+    "description": "Hero visual: value of the event"
   }
 }

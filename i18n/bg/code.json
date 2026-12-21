@@ -8953,5 +8953,49 @@
   },
   "mockup.v2.automod.sectionsOrderProfiles": {
     "message": "Изображения, Съобщения, Профили на членовете, Други сървъри, Разширения на файлове, Филтри на Discord"
+  },
+  "business.call.note": {
+    "message": "30-минутен разговор с екипа, без ангажимент.",
+    "description": "Under the book-a-call buttons: length and commitment of the call"
+  },
+  "business.instance.title": {
+    "message": "Отделна инстанция",
+    "description": "Hero visual: name of the client's dedicated instance"
+  },
+  "business.instance.region": {
+    "message": "Изолирана · Хоствана в ЕС",
+    "description": "Hero visual: where the instance runs"
+  },
+  "business.instance.live": {
+    "message": "На линия",
+    "description": "Hero visual: status pill, the instance is running"
+  },
+  "business.instance.team": {
+    "message": "3 сертифицирани модератори на линия",
+    "description": "Hero visual: the moderators watching the server"
+  },
+  "business.instance.audit.label": {
+    "message": "Одит на сигурността",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.audit.value": {
+    "message": "96/100",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.raid.label": {
+    "message": "Рейд от 340 акаунта блокиран",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.raid.value": {
+    "message": "преди 2 мин",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.rule.label": {
+    "message": "Внедрено правило по поръчка",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.rule.value": {
+    "message": "Продажба на билети",
+    "description": "Hero visual: value of the event"
   }
 }

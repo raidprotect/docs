@@ -8953,5 +8953,49 @@
   },
   "mockup.v2.automod.sectionsOrderProfiles": {
     "message": "รูปภาพ, ข้อความ, โปรไฟล์สมาชิก, เซิร์ฟเวอร์อื่น, นามสกุลไฟล์, ตัวกรองของ Discord"
+  },
+  "business.call.note": {
+    "message": "โทรคุยกับทีม 30 นาที ไม่มีข้อผูกมัด",
+    "description": "Under the book-a-call buttons: length and commitment of the call"
+  },
+  "business.instance.title": {
+    "message": "อินสแตนซ์เฉพาะ",
+    "description": "Hero visual: name of the client's dedicated instance"
+  },
+  "business.instance.region": {
+    "message": "แยกเป็นอิสระ · โฮสต์ในสหภาพยุโรป",
+    "description": "Hero visual: where the instance runs"
+  },
+  "business.instance.live": {
+    "message": "ออนไลน์",
+    "description": "Hero visual: status pill, the instance is running"
+  },
+  "business.instance.team": {
+    "message": "ผู้ดูแลที่ได้รับการรับรอง 3 คนออนไลน์",
+    "description": "Hero visual: the moderators watching the server"
+  },
+  "business.instance.audit.label": {
+    "message": "ตรวจสอบความปลอดภัย",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.audit.value": {
+    "message": "96/100",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.raid.label": {
+    "message": "บล็อกการเรด 340 บัญชีแล้ว",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.raid.value": {
+    "message": "2 นาทีที่แล้ว",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.rule.label": {
+    "message": "ใช้กฎเฉพาะแล้ว",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.rule.value": {
+    "message": "ระบบขายตั๋ว",
+    "description": "Hero visual: value of the event"
   }
 }

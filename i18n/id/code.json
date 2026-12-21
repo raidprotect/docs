@@ -8953,5 +8953,49 @@
   },
   "mockup.v2.automod.sectionsOrderProfiles": {
     "message": "Gambar, Pesan, Profil anggota, Server lain, Ekstensi file, Filter Discord"
+  },
+  "business.call.note": {
+    "message": "Panggilan 30 menit dengan tim, tanpa komitmen.",
+    "description": "Under the book-a-call buttons: length and commitment of the call"
+  },
+  "business.instance.title": {
+    "message": "Instance khusus",
+    "description": "Hero visual: name of the client's dedicated instance"
+  },
+  "business.instance.region": {
+    "message": "Terisolasi · Di-hosting di UE",
+    "description": "Hero visual: where the instance runs"
+  },
+  "business.instance.live": {
+    "message": "Online",
+    "description": "Hero visual: status pill, the instance is running"
+  },
+  "business.instance.team": {
+    "message": "3 moderator bersertifikat online",
+    "description": "Hero visual: the moderators watching the server"
+  },
+  "business.instance.audit.label": {
+    "message": "Audit keamanan",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.audit.value": {
+    "message": "96/100",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.raid.label": {
+    "message": "Raid 340 akun diblokir",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.raid.value": {
+    "message": "2 mnt lalu",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.rule.label": {
+    "message": "Aturan khusus diterapkan",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.rule.value": {
+    "message": "Penjualan tiket",
+    "description": "Hero visual: value of the event"
   }
 }

@@ -8953,5 +8953,49 @@
   },
   "mockup.v2.automod.sectionsOrderProfiles": {
     "message": "Изображения, Сообщения, Профили участников, Другие серверы, Расширения файлов, Фильтры Discord"
+  },
+  "business.call.note": {
+    "message": "30-минутный звонок с командой, без обязательств.",
+    "description": "Under the book-a-call buttons: length and commitment of the call"
+  },
+  "business.instance.title": {
+    "message": "Выделенный инстанс",
+    "description": "Hero visual: name of the client's dedicated instance"
+  },
+  "business.instance.region": {
+    "message": "Изолирован · Размещён в ЕС",
+    "description": "Hero visual: where the instance runs"
+  },
+  "business.instance.live": {
+    "message": "В сети",
+    "description": "Hero visual: status pill, the instance is running"
+  },
+  "business.instance.team": {
+    "message": "3 сертифицированных модератора в сети",
+    "description": "Hero visual: the moderators watching the server"
+  },
+  "business.instance.audit.label": {
+    "message": "Аудит безопасности",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.audit.value": {
+    "message": "96/100",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.raid.label": {
+    "message": "Рейд из 340 аккаунтов заблокирован",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.raid.value": {
+    "message": "2 мин назад",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.rule.label": {
+    "message": "Индивидуальное правило внедрено",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.rule.value": {
+    "message": "Продажа билетов",
+    "description": "Hero visual: value of the event"
   }
 }

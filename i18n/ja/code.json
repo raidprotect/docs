@@ -8953,5 +8953,49 @@
   },
   "mockup.v2.automod.sectionsOrderProfiles": {
     "message": "画像、メッセージ、メンバーのプロフィール、他のサーバー、ファイル拡張子、Discord のフィルター"
+  },
+  "business.call.note": {
+    "message": "チームとの 30 分の通話、契約の義務はありません。",
+    "description": "Under the book-a-call buttons: length and commitment of the call"
+  },
+  "business.instance.title": {
+    "message": "専用インスタンス",
+    "description": "Hero visual: name of the client's dedicated instance"
+  },
+  "business.instance.region": {
+    "message": "分離 · EU 内でホスティング",
+    "description": "Hero visual: where the instance runs"
+  },
+  "business.instance.live": {
+    "message": "オンライン",
+    "description": "Hero visual: status pill, the instance is running"
+  },
+  "business.instance.team": {
+    "message": "認定モデレーター 3 名がオンライン",
+    "description": "Hero visual: the moderators watching the server"
+  },
+  "business.instance.audit.label": {
+    "message": "セキュリティ監査",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.audit.value": {
+    "message": "96/100",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.raid.label": {
+    "message": "340 アカウントのレイドをブロック",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.raid.value": {
+    "message": "2 分前",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.rule.label": {
+    "message": "カスタムルールを適用",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.rule.value": {
+    "message": "チケット販売",
+    "description": "Hero visual: value of the event"
   }
 }

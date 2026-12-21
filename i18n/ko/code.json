@@ -8953,5 +8953,49 @@
   },
   "mockup.v2.automod.sectionsOrderProfiles": {
     "message": "이미지, 메시지, 멤버 프로필, 다른 서버, 파일 확장자, Discord 필터"
+  },
+  "business.call.note": {
+    "message": "팀과 30분 통화, 부담 없이 상담하세요.",
+    "description": "Under the book-a-call buttons: length and commitment of the call"
+  },
+  "business.instance.title": {
+    "message": "전용 인스턴스",
+    "description": "Hero visual: name of the client's dedicated instance"
+  },
+  "business.instance.region": {
+    "message": "격리 · EU에서 호스팅",
+    "description": "Hero visual: where the instance runs"
+  },
+  "business.instance.live": {
+    "message": "온라인",
+    "description": "Hero visual: status pill, the instance is running"
+  },
+  "business.instance.team": {
+    "message": "인증 모더레이터 3명 온라인",
+    "description": "Hero visual: the moderators watching the server"
+  },
+  "business.instance.audit.label": {
+    "message": "보안 감사",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.audit.value": {
+    "message": "96/100",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.raid.label": {
+    "message": "340개 계정의 레이드 차단",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.raid.value": {
+    "message": "2분 전",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.rule.label": {
+    "message": "맞춤 규칙 적용됨",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.rule.value": {
+    "message": "티켓 판매",
+    "description": "Hero visual: value of the event"
   }
 }
