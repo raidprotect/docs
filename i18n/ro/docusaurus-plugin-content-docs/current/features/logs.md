@@ -29,7 +29,7 @@ Logurile RaidProtect însuși (canalele „**General**”, „**Moderare**” ș
 | **Membri** | Sosiri (cu vechimea contului) și plecări (cu data sosirii și rolurile), invitații create sau șterse, regulament acceptat, roluri adăugate sau scoase, porecle, avatare, membri inactivi eliminați și boosturi. |
 | **Mesaje** | Mesaje șterse, cu cine le-a șters, mesaje modificate, ștergeri în masă, mesaje fixate sau defixate. |
 | **Vocal** <span className="badge-premium">Premium</span> | Intrări, ieșiri cu durata sesiunii, schimbări de canal, microfon, sunet, cameră și partajare de ecran. Acțiunile echipei (dezactivarea microfonului, dezactivarea sunetului, mutarea, deconectarea) sunt separate, cu autorul lor. Stage-uri începute, modificate sau încheiate și membri care vorbesc sau ridică mâna. |
-| **Emoji-uri și reacții** | Emoji-uri, stickere și sunete din soundboard create, modificate sau șterse. Reacțiile adăugate sau scoase sunt rezervate pentru [Premium](/ro/premium) și sunt debifate implicit. |
+| **Emoji-uri și reacții** | Emoji-uri, stickere și sunete din soundboard create, modificate sau șterse. Imaginea emoji-ului apare lângă log când acesta este creat sau modificat. Reacțiile adăugate sau scoase sunt rezervate pentru [Premium](/ro/premium) și sunt debifate implicit. |
 
 Un mesaj modificat arată starea dinainte și de după. Pentru un mesaj lung, sunt afișate doar rândurile schimbate.
 

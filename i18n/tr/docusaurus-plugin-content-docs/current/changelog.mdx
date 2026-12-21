@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
+## 3.15.0 Automod Update (21.12.2026) {#3-15-0}
+
+Advent takviminin 21. gününde AutoMod tamamlandı.
+
+- Muaf roller ve [yeniden adlandırma rolü](./features/automod.md#profile-common) doğrudan Üye profilleri ekranında seçilir. RaidProtect yeniden adlandırma rolünü sizin için oluşturabilir.
+- [RaidProtect'in izin verdiği kelimeler](./features/automod.md#discord-words): Discord'un yanlışlıkla engellediği kelimelerin listeleri, İşaretli kelimeler bölümünde işaretlenir. İlki, Fransızcadaki “retard” (“gecikme”) kelimesine ve biçimlerine izin verir.
+- [Örnekler](./features/automod.md#rules-settings): geçirilmesi gereken bir mesaj engellendiğinde ekran, buna neden olan kelimeyi ya da regex'i belirtir.
+- [Automod](./features/automod.md): filtreler yeni bir sırayla listelenir (Görseller, Dosyalar, Mesajlar, Diğer sunucular, Üye profilleri, Discord filtreleri) ve her hazır kuralın kendi simgesi vardır. “Listenin başındaki adlar” kuralının adı artık “Hoisting”.
+- [Otomatik yeniden adlandırma](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>: bir profil kuralı bir üyeyi karantinaya aldığında RaidProtect takma adını düzeltir (baştaki semboller, süslü harfler, başka alfabeler). Her kural için ayrı ayrı etkinleştirilir.
+- [RaidProtect'in uyguladığı kurallar](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>: Discord'daki yerler dolduğunda ya da bir kuralın çok fazla istisnası olduğunda kuralı RaidProtect kendisi uygular.
+- Bir profil kuralının [kendi muaf rolleri](./features/automod.md#profile-raidprotect) olabilir <span className="badge-premium">Premium</span>.
+- [Loglar](./features/logs.md#families): bir emoji oluşturulduğunda veya düzenlendiğinde görseli logun yanında gösterilir.
+- Şu günlerin AutoMod yenilikleri için son düzeltmeler: [17](#3-11-0), [19](#3-13-0) ve [20](#3-14-0).
+- Hız kazandıran ve hataları önleyen düzeltmeler.
+
 ## 3.14.0 Üye profilleri (20.12.2026) {#3-14-0}
 
 Advent takviminin 20. gününde AutoMod üyelerin adlarını da izliyor.

@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtects **Automod** samler filtrene som automatisk fjerner uønsket innhold så snart det postes. Hvert filter har sin egen sanksjon for den som skrev meldingen.
 
-Filtrene vises i rekkefølgen Bilder, Meldinger, Medlemsprofiler, Andre servere, Filer og deretter Discords filtre.
+Filtrene vises i rekkefølgen Bilder, Filer, Meldinger, Andre servere, Medlemsprofiler og deretter Discords filtre.
 
 Slik åpner du den:
 
@@ -27,11 +27,57 @@ Filteret **Bilder** sletter kjente svindelbilder (kryptosvindel, falske giveaway
 
 Alle detaljene, sanksjonen og bildekatalogen finner du på siden [Svindelbilder](./scam-images.md).
 
+## 📎 Filtyper {#files}
+
+Filteret **Filtyper** sletter filer med en nektet filtype. Du kan blokkere visse filtyper (svarteliste) eller bare tillate visse (hviteliste), for hele serveren eller kanal for kanal. Teamet ditt (tillatelsene **Administrer server** eller **Administrer meldinger**) rammes aldri.
+
+Filer i en videresendt melding teller også, og en tråd følger reglene til kanalen sin.
+
+### Konfigurasjon {#files-config}
+
+1. I Automod klikker du på «**Konfigurer**» ved siden av «**Filer**» (filteret Filtyper).
+2. Slå på filteret med bryteren øverst til høyre.
+3. Under «**Hele serveren**» velger du en modus: «**Deaktivert**», «**Svarteliste**» eller «**Hviteliste**».
+4. Kryss av for **grupper** (Kjørbare filer, Bilder, Videoer, Lyd, Arkiver, Dokumenter) og/eller skriv inn andre filtyper atskilt med komma, for eksempel `exe, msi`. Punktumet er valgfritt. En regel godtar høyst 50 frie filtyper, i tillegg til gruppene.
+
+<Settings start="files" />
+
+:::warning
+En hviteliste uten filtype godtar ingen filer: alle filer som sendes, slettes.
+:::
+
+### Regler per kanal og per kategori {#files-channels}
+
+I velgeren «**Legg til, endre eller fjern en kanal**» velger du «**Legg til en kanal**» for å gi en regel til en kanal, en tråd eller en kategori, eller en kanal som allerede har en regel for å endre den. For å fjerne en regel velger du modusen «**Slett**». En kategoriregel gjelder for alle kanalene i den.
+
+Reglene legges sammen, bortsett fra for en filtype som flere regler nevner: da avgjør den **mest presise** regelen (kanal, deretter kategori, deretter server). For eksempel slipper en `.exe` som er tillatt i en kanal gjennom, til tross for serverens svarteliste. En filtype som ingen regel nevner, går gjennom alle reglene.
+
+| | Gratis | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Regler per kanal** | 1 (den første kanalen som får en regel) | 20 kanaler eller kategorier |
+| **Kategoriregel** | Nei | Ja |
+
+Uten Premium beholdes de overskytende reglene, men de er inaktive.
+
+### Ødelagte filer {#files-disguised}
+
+En fil som er gitt nytt navn for å gi seg ut for å være et bilde eller en video (en `.exe` omdøpt til `.png`), gjenkjennes: Discord kan ikke lese den som et ekte bilde. En hviteliste nekter den alltid. Alternativet «**Nekt alltid ødelagte filer**» sletter den også i alle kanaler, selv uten hviteliste.
+
+### Sanksjon {#files-sanction}
+
+Hver nektede fil slettes sammen med meldingen. Under «**Sanksjon for slettede meldinger**» kan du i tillegg velge en sanksjon for den som skrev den, eller «**Bare slett meldingen**». Sanksjonen gis høyst én gang i minuttet per medlem.
+
+Hver slettede melding noteres i [modereringsloggene](./moderation.mdx#logs) dine, med filen, kanalen og filtypen det gjelder. Sanksjonene vises i [sanksjonshistorikken](./sanctions.mdx) med årsaken «Fil med en avvist filtype».
+
+### Unntak {#files-ignored}
+
+Nederst på skjermen klikker du på «**Rediger**» ved siden av «**Unntak**» for å velge rollene og medlemmene hvis filer alltid slipper gjennom, høyst 25 for hver velger. For en kanal gir du den heller [sin egen regel](#files-channels).
+
 ## ✉️ Meldinger {#rules}
 
 Reglene for **Meldinger** blokkerer ord, regex eller RaidProtects [ferdiglagde regler](#rules-catalog) i meldinger. Som [Discords filtre](#discord) går de gjennom Discords AutoMod: meldingen blokkeres før den sendes.
 
-Discord godtar bare 6 ordregler per server. RaidProtect samler alle reglene dine i dem, opptil **25 regler**: «**Plass hos Discord**» viser hvor mange av de 6 som er i bruk, også de som brukes av andre administratorer eller andre boter.
+Discord godtar bare 6 ordregler per server. RaidProtect samler alle reglene dine i dem, opptil **25 regler**: «**Plass hos Discord**» viser hvor mange av de 6 som er i bruk, også de som brukes av andre administratorer eller andre boter. Med [Premium](/no/premium) [bruker RaidProtect selv](#rules-raidprotect) reglene som ikke får plass der.
 
 For å åpne dem klikker du på «**Konfigurer**» ved siden av «**Meldinger**» i Automod.
 
@@ -73,14 +119,29 @@ Klikk på en regel i «**Rediger en regel…**» for å stille inn:
 
 | Innstilling | Virkning |
 | --- | --- |
-| «**Tillatte ord og unntak**» | De tillatte ordene utløser aldri regelen, selv om de inneholder et blokkert ord: maks 100, maks 60 tegn hver, jokertegn `*` godtas. Unntakene er rollene (maks 20) og kanalene eller kategoriene (maks 25) der meldinger går gjennom. En kategori dekker alle kanalene sine. Discord kan ikke unnta ett enkelt medlem: bare roller og kanaler kan unntas. |
+| «**Tillatte ord og unntak**» | De tillatte ordene utløser aldri regelen, selv om de inneholder et blokkert ord: maks 100, maks 60 tegn hver, jokertegn `*` godtas. Unntakene er rollene og kanalene eller kategoriene (maks 25 av hver) der meldinger går gjennom. En kategori dekker alle kanalene sine. Discord godtar 20 roller per regel: over det må regelen [brukes av RaidProtect](#rules-raidprotect). Ett enkelt medlem kan ikke unntas. |
 | «**Navn, melding og årsak**» | Navnet på regelen, meldingen som vises til forfatteren av den blokkerte meldingen i stedet for Discords melding, og årsaken som legges ved sanksjonene. En egen melding for regelen koster den én av Discords 6 regler, som den bare deler med regler som har samme melding. |
-| «**Sanksjon**» | RaidProtect-sanksjonen som gis når regelen blokkerer en melding. En ny regel starter med en timeout på 10 minutter. «**Ingen, bare blokkert melding**» gir ingen sanksjon. | Hvis flere regler blokkerer den samme meldingen, gjelder den tyngste sanksjonen.
-| «**Eksempler**» | Meldinger regelen skal blokkere, og andre, lignende meldinger den skal slippe gjennom. Maks 10 i hver liste. |
+| «**Sanksjon**» | RaidProtect-sanksjonen som gis når regelen blokkerer en melding. En ny regel starter med en timeout på 10 minutter. «**Ingen, bare blokkert melding**» gir ingen sanksjon. Hvis flere regler blokkerer den samme meldingen, gjelder den tyngste sanksjonen. |
+| «**Eksempler**» | Meldinger regelen skal blokkere, og andre, lignende meldinger den skal slippe gjennom. Maks 10 i hver liste. Når en melding som skal slippe gjennom, blir blokkert, viser skjermen ordet eller regexen som er årsaken. |
 
-Under beskrivelsen av regelen viser «**Kjøres av**» hvor den kjører: «**Discord, regelen «Meldinger»**», eller «**Ikke brukt**» med årsaken (Discords 6 regler er fulle, for mange unntak, et mønster Discord ikke kan lese).
+Under beskrivelsen av regelen viser en linje hvor den kjører: «**Discord, regelen «Meldinger»**», «**RaidProtect**» med Premium, eller «**Ikke brukt**» med årsaken (Discords 6 regler er fulle, for mange unntak, et mønster Discord ikke kan lese).
 
-Når Discords 6 regler er fulle, går plassene til de eldste reglene. Listen viser det: deaktiver en regel som kan vente, så går plassen videre til neste regel ved lagring. Hvis en overtatt regel ikke finner plass, varsler skjermen om at originalen slettes fra Discord uten å bli erstattet: gjør plass til den, eller fjern den for å beholde originalen.
+Når Discords 6 regler er fulle, går plassene til de eldste reglene. Uten Premium viser listen det: deaktiver en regel som kan vente, så går plassen videre til neste regel ved lagring. Hvis en overtatt regel ikke finner plass, varsler skjermen om at originalen slettes fra Discord uten å bli erstattet: gjør plass til den, eller fjern den for å beholde originalen.
+
+### Regler som brukes av RaidProtect <span className="badge-premium">Premium</span> {#rules-raidprotect}
+
+Med [Premium](/no/premium) blir en regel som ikke får plass hos Discord, brukt av RaidProtect, med de samme ordene, de samme unntakene og den samme sanksjonen. Det skjer når:
+
+- Discords 6 ordregler er fulle;
+- regelen unntar mer enn 20 roller;
+- Discord ikke kan lese mønsteret;
+- en [profilregel](#profile-raidprotect) har egne unntak, eller serverens profilregel tilhører en administrator eller en annen bot.
+
+Discord blokkerer en melding før den sendes. RaidProtect sletter den derimot rett etterpå, og kontrollerer også redigerte meldinger. Medlemmer med tillatelsen **Administrator** eller **Administrer server** rammes aldri, akkurat som hos Discord.
+
+«**Kjørebudsjett**» øverst i listen viser hvor stor del disse reglene allerede bruker. En regel som ville sprengt budsjettet, avvises: gjør den enklere, eller deaktiver en annen. Hvis en regel blir for tung å kontrollere, slår RaidProtect den av, og det står på skjermen til regelen: endre mønsteret for å starte den på nytt.
+
+Hvis serveren mister Premium, beholdes disse reglene, men de brukes ikke lenger.
 
 ### Kontroller før lagring {#rules-checks}
 
@@ -105,55 +166,6 @@ RaidProtect trenger tillatelsen **Administrer server** for å opprette AutoMod-r
 RaidProtect endrer ikke ordregler som er opprettet av en administrator eller en annen bot. De står oppført i «**Regler fra andre administratorer**».
 
 Velg en i «**Overta en regel…**» for å styre den fra RaidProtect: den blir én regel, med ordene, regexene, unntakene og meldingen, og originalen slettes når RaidProtects regler er opprettet.
-
-## 👤 Medlemsprofiler {#profile}
-
-Reglene under **Medlemsprofiler** oppdager navn som skaper problemer: symboler for å havne øverst i medlemslisten, stiliserte bokstaver, andre alfabeter, eller ord og regex du velger selv. Medlemmet **settes i karantene av Discord**: så lenge navnet samsvarer, kan vedkommende ikke skrive, reagere eller bli med i en talekanal. Karantenen oppheves så snart medlemmet bytter navn.
-
-Discord godtar bare **én profilregel per server**, med maks 10 regex og 1 000 ord. RaidProtect samler alle profilreglene dine i den, opptil **10 regler**: «**Discords profilregel**» viser hvor mye plass som er brukt.
-
-For å åpne dem klikker du på «**Konfigurer**» ved siden av «**Medlemsprofiler**» i Automod.
-
-<Settings start="profileRules" />
-
-### Legge til en regel {#profile-add}
-
-Velg regeltypen i menyen «**Legg til en regel…**»:
-
-| Type | Hva regelen oppdager |
-| --- | --- |
-| **Ordliste** | Navn som inneholder ett av ordene. Samme grenser og samme jokertegn som for [meldinger](#rules-add). |
-| **Regex** | Navn der en av regexene finner et treff. Maks 10, i Discords dialekt. |
-| **Navn øverst i listen** | Navn som starter med et symbol (`!`, `.`, `(`…) for å havne øverst i medlemslisten. |
-| **Spesialtegn i navnet** | Navn med stiliserte bokstaver (𝓐, Ⓐ, Ａ, ᴀ), som slipper unna søket og filtrene. |
-| **Tillatte alfabeter i navnet** | Navn skrevet med et annet alfabet enn de valgte (latinsk, kyrillisk, gresk, hebraisk, arabisk, koreansk, japansk, kinesisk, thai, indisk). Tall, tegnsetting og emojier slipper alltid gjennom. |
-
-De tre siste er ferdiglagde regler, som RaidProtect vedlikeholder på samme måte som de for [meldinger](#rules-catalog).
-
-### Felles innstillinger {#profile-common}
-
-Siden Discord bare har én profilregel, gjelder to innstillinger for alle profilreglene dine:
-
-| Innstilling | Virkning |
-| --- | --- |
-| «**Unntatte roller**» | Medlemmene deres settes aldri i karantene på grunn av navnet. Maks 20 roller. |
-| «**Rolle for navnebytte**» | Gis til medlemmer i karantene og fjernes så snart navnet er rettet. Gi den tillatelsen **Endre kallenavn**, så de kan rette navnet selv. |
-
-En profilregel kan ikke ha egne unntak: still dem inn her.
-
-:::warning
-For å gi rollen for navnebytte trenger RaidProtect tillatelsen **Administrere roller**, og rollen må ligge over rollen for navnebytte. Skjermen varsler hvis noe mangler.
-:::
-
-### Innstillinger for en regel {#profile-settings}
-
-Klikk på en regel i «**Rediger en regel…**» for å stille inn navn, årsak og eksempler. En ord- eller regexregel kan også gi en «**Ekstra sanksjon**» i tillegg til karantenen, med årsaken som begrunnelse. «**Ingen, bare karantene**» gir ingen sanksjon. De ferdiglagde reglene setter i karantene, uten sanksjon.
-
-Profilreglene går gjennom de samme [kontrollene](#rules-checks) og den samme [lagringen](#rules-save) som reglene for meldinger.
-
-### Profilregel fra en administrator {#profile-adopt}
-
-Hvis en administrator eller en annen bot allerede har opprettet profilregelen til serveren, tar den den eneste plassen: reglene dine kommer ikke inn så lenge den finnes. Velg den i «**Overta regelen…**»: ordene og regexene blir reglene dine, de unntatte rollene flyttes til de felles innstillingene, og originalen slettes ved lagring, rett før RaidProtects regel opprettes.
 
 ## 🔗 Andre servere {#servers}
 
@@ -251,51 +263,74 @@ Hvis du bare vil tillate invitasjonene til partnerne dine, setter du «**Invitas
 
 Hver sanksjon og hver karantene noteres i [modereringsloggene](./moderation.mdx#logs) dine, med serveren og kanalen det gjelder. En melding som slettes uten sanksjon («**Bare slett meldingen**»), noteres også. Sanksjonene vises i [sanksjonshistorikken](./sanctions.mdx), med årsakene «Invitasjon til en server avvist», «Venne- eller gruppeinvitasjon avvist» (Premium), «Videresendt melding, kanal- eller arrangementslenke fra en server avvist» eller «Servermerke avvist».
 
-## 📎 Filtyper {#files}
+## 👤 Medlemsprofiler {#profile}
 
-Filteret **Filtyper** sletter filer med en nektet filtype. Du kan blokkere visse filtyper (svarteliste) eller bare tillate visse (hviteliste), for hele serveren eller kanal for kanal. Teamet ditt (tillatelsene **Administrer server** eller **Administrer meldinger**) rammes aldri.
+Reglene under **Medlemsprofiler** oppdager navn som skaper problemer: symboler for å havne øverst i medlemslisten, stiliserte bokstaver, andre alfabeter, eller ord og regex du velger selv. Medlemmet **settes i karantene av Discord**: så lenge navnet samsvarer, kan vedkommende ikke skrive, reagere eller bli med i en talekanal. Karantenen oppheves så snart medlemmet bytter navn.
 
-Filer i en videresendt melding teller også, og en tråd følger reglene til kanalen sin.
+Discord godtar bare **én profilregel per server**, med maks 10 regex og 1 000 ord. RaidProtect samler alle profilreglene dine i den, opptil **10 regler**: «**Discords profilregel**» viser hvor mye plass som er brukt. Med [Premium](/no/premium) [bruker RaidProtect selv](#profile-raidprotect) dem som ikke får plass der.
 
-### Konfigurasjon {#files-config}
+For å åpne dem klikker du på «**Konfigurer**» ved siden av «**Medlemsprofiler**» i Automod.
 
-1. I Automod klikker du på «**Konfigurer**» ved siden av «**Filer**» (filteret Filtyper).
-2. Slå på filteret med bryteren øverst til høyre.
-3. Under «**Hele serveren**» velger du en modus: «**Deaktivert**», «**Svarteliste**» eller «**Hviteliste**».
-4. Kryss av for **grupper** (Kjørbare filer, Bilder, Videoer, Lyd, Arkiver, Dokumenter) og/eller skriv inn andre filtyper atskilt med komma, for eksempel `exe, msi`. Punktumet er valgfritt. En regel godtar høyst 50 frie filtyper, i tillegg til gruppene.
+<Settings start="profileRules" />
 
-<Settings start="files" />
+### Legge til en regel {#profile-add}
+
+Velg regeltypen i menyen «**Legg til en regel…**»:
+
+| Type | Hva regelen oppdager |
+| --- | --- |
+| **Ordliste** | Navn som inneholder ett av ordene. Samme grenser og samme jokertegn som for [meldinger](#rules-add). |
+| **Regex** | Navn der en av regexene finner et treff. Maks 10, i Discords dialekt. |
+| **Hoisting** | Navn som starter med et symbol (`!`, `.`, `(`…) for å havne øverst i medlemslisten. |
+| **Spesialtegn i navnet** | Navn med stiliserte bokstaver (𝓐, Ⓐ, Ａ, ᴀ), som slipper unna søket og filtrene. |
+| **Tillatte alfabeter i navnet** | Navn skrevet med et annet alfabet enn de valgte (latinsk, kyrillisk, gresk, hebraisk, arabisk, koreansk, japansk, kinesisk, thai, indisk). Tall, tegnsetting og emojier slipper alltid gjennom. |
+
+De tre siste er ferdiglagde regler, som RaidProtect vedlikeholder på samme måte som de for [meldinger](#rules-catalog).
+
+### Unntatte roller og rolle for omdøping {#profile-common}
+
+To innstillinger gjelder for alle profilreglene dine. Du velger dem øverst på skjermen «**Medlemsprofiler**»:
+
+| Innstilling | Virkning |
+| --- | --- |
+| «**Unntatte roller**» | Medlemmene deres settes aldri i karantene på grunn av navnet. Maks 20 roller. |
+| «**Rolle for omdøping**» | Gis til medlemmer i karantene og fjernes så snart navnet er rettet. Med tillatelsen **Endre kallenavn** kan de rette navnet selv. «**Opprett en for meg**» oppretter en rolle som bare har denne tillatelsen. |
 
 :::warning
-En hviteliste uten filtype godtar ingen filer: alle filer som sendes, slettes.
+For å gi rollen for omdøping trenger RaidProtect tillatelsen **Administrere roller**, og rollen må ligge over rollen for omdøping. En rolle som har modereringstillatelser eller administreres av en integrasjon, gis aldri. Skjermen varsler hvis det er et problem.
 :::
 
-### Regler per kanal og per kategori {#files-channels}
+### Innstillinger for en regel {#profile-settings}
 
-I velgeren «**Legg til, endre eller fjern en kanal**» velger du «**Legg til en kanal**» for å gi en regel til en kanal, en tråd eller en kategori, eller en kanal som allerede har en regel for å endre den. For å fjerne en regel velger du modusen «**Slett**». En kategoriregel gjelder for alle kanalene i den.
+Klikk på en regel i «**Rediger en regel…**» for å stille inn navn, årsak, tillatte ord og, for en ord- eller regexregel, eksempler. En ord- eller regexregel kan også gi en «**Ekstra sanksjon**» i tillegg til karantenen, med årsaken som begrunnelse. «**Ingen, bare karantene**» gir ingen sanksjon. De ferdiglagde reglene setter i karantene, uten sanksjon.
 
-Reglene legges sammen, bortsett fra for en filtype som flere regler nevner: da avgjør den **mest presise** regelen (kanal, deretter kategori, deretter server). For eksempel slipper en `.exe` som er tillatt i en kanal gjennom, til tross for serverens svarteliste. En filtype som ingen regel nevner, går gjennom alle reglene.
+Profilreglene går gjennom de samme [kontrollene](#rules-checks) og den samme [lagringen](#rules-save) som reglene for meldinger.
 
-| | Gratis | <span className="badge-premium">Premium</span> |
-|---|---|---|
-| **Regler per kanal** | 1 (den første kanalen som får en regel) | 20 kanaler eller kategorier |
-| **Kategoriregel** | Nei | Ja |
+### Automatisk omdøping <span className="badge-premium">Premium</span> {#profile-rename}
 
-Uten Premium beholdes de overskytende reglene, men de er inaktive.
+Med [Premium](/no/premium) kan RaidProtect selv rette kallenavnet til et medlem i karantene, og dermed oppheves karantenen. Bryteren «**Automatisk omdøping**» finner du på skjermen til hver av de tre ferdiglagde reglene:
 
-### Ødelagte filer {#files-disguised}
+| Regel | Hva RaidProtect gjør |
+| --- | --- |
+| **Hoisting** | Fjerner symbolene foran i kallenavnet. |
+| **Spesialtegn i navnet** | Erstatter stiliserte bokstaver med vanlige bokstaver. |
+| **Tillatte alfabeter i navnet** | Fjerner bokstavene fra andre alfabeter, eller bruker et annet av medlemmets navn (visningsnavnet eller brukernavnet). |
 
-En fil som er gitt nytt navn for å gi seg ut for å være et bilde eller en video (en `.exe` omdøpt til `.png`), gjenkjennes: Discord kan ikke lese den som et ekte bilde. En hviteliste nekter den alltid. Alternativet «**Nekt alltid ødelagte filer**» sletter den også i alle kanaler, selv uten hviteliste.
+Et medlem får nytt navn først når regelen har satt det i karantene. Hvis det ikke finnes noe gyldig navn å bruke, får medlemmet [rollen for omdøping](#profile-common) i stedet.
 
-### Sanksjon {#files-sanction}
+:::warning
+RaidProtect trenger tillatelsen **Administrer kallenavn** for å gi et medlem nytt navn. Uten den står omdøpingen på pause, og det vises på skjermen.
+:::
 
-Hver nektede fil slettes sammen med meldingen. Under «**Sanksjon for slettede meldinger**» kan du i tillegg velge en sanksjon for den som skrev den, eller «**Bare slett meldingen**». Sanksjonen gis høyst én gang i minuttet per medlem.
+### Profilregler som brukes av RaidProtect <span className="badge-premium">Premium</span> {#profile-raidprotect}
 
-Hver slettede melding noteres i [modereringsloggene](./moderation.mdx#logs) dine, med filen, kanalen og filtypen det gjelder. Sanksjonene vises i [sanksjonshistorikken](./sanctions.mdx) med årsaken «Fil med en avvist filtype».
+Med [Premium](/no/premium) kan en profilregel ha sine egne unntatte roller, i tillegg til dem som gjelder for alle reglene: klikk på «**Rediger**» ved siden av «**Tillatte ord og unntak**» på skjermen til regelen. Discord kan ikke gjøre dette, så RaidProtect bruker regelen selv, på samme måte som reglene som ikke får plass i Discords profilregel.
 
-### Unntak {#files-ignored}
+Navnet til medlemmene kontrolleres når de kommer inn, og ved hver endring. Et avvist navn setter medlemmet i karantene med [Jail-rollen](./sanctions.mdx#jail), og karantenen oppheves så snart navnet ikke lenger er et problem. Uten en Jail-rolle setter disse reglene ingen i karantene: skjermen varsler om det.
 
-Nederst på skjermen klikker du på «**Rediger**» ved siden av «**Unntak**» for å velge rollene og medlemmene hvis filer alltid slipper gjennom, høyst 25 for hver velger. For en kanal gir du den heller [sin egen regel](#files-channels).
+### Profilregel fra en administrator {#profile-adopt}
+
+Hvis en administrator eller en annen bot allerede har opprettet profilregelen til serveren, tar den den eneste plassen: reglene dine kommer ikke inn så lenge den finnes (med Premium [bruker RaidProtect dem](#profile-raidprotect)). Velg den i «**Overta regelen…**»: ordene og regexene blir reglene dine, de unntatte rollene blir unntatt fra alle profilreglene dine, og originalen slettes ved lagring, rett før RaidProtects regel opprettes.
 
 ## 🛡️ Discords filtre {#discord}
 
@@ -320,6 +355,7 @@ RaidProtect trenger tillatelsen **Administrer server** for å opprette og endre 
 
 - «**Discords lister**»: kryss av for listene som skal blokkeres: «**Banning**», «**Seksuelt innhold**» og «**Fornærmelser og skjellsord**». De to siste er avkrysset som standard.
 - «**Tillatte ord**»: ord som aldri blokkeres, selv om de står i en liste. Ett ord per linje eller skilt med komma, høyst 60 tegn per ord og høyst 1 000 ord. Discords jokertegn `*` godtas.
+- «**Ord tillatt av RaidProtect**»: ord som Discords lister feilaktig blokkerer på serverens språk. For fransk finnes det en liste som tillater det franske ordet «retard» («forsinkelse») og alle formene av det. Kryss av for den i vinduet for tillatte ord. RaidProtect holder disse listene oppdatert: de går over til den nyeste versjonen med [Premium](/no/premium), eller når du klikker på «**Oppdater reglene**» uten Premium.
 - «**Mest blokkerte ord**» <span className="badge-premium">Premium</span>: de 20 ordene på Discords lister som har blokkert flest meldinger de siste 30 dagene. Velg dem i «**Tillat**» for å legge dem til i de tillatte ordene dine. RaidProtect lagrer bare ordet, aldri meldingen.
 
 ### Felles innstillinger {#discord-common}

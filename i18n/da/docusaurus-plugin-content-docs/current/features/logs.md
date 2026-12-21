@@ -29,7 +29,7 @@ RaidProtects egne logs (kanalerne »**Generelt**«, »**Moderering**« og »**Ca
 | **Medlemmer** | Ankomster (med kontoens alder) og afgange (med ankomstdato og roller), invitationer, der oprettes eller slettes, accepterede regler, roller, der tilføjes eller fjernes, kaldenavne, avatarer, inaktive medlemmer, der fjernes, og boosts. |
 | **Beskeder** | Slettede beskeder, med hvem der slettede dem, redigerede beskeder, masseslettelser, fastgjorte eller frigjorte beskeder. |
 | **Tale** <span className="badge-premium">Premium</span> | Ankomster, afgange med sessionens varighed, kanalskift, mikrofon, lyd, kamera og skærmdeling. Staffs handlinger (gør tavs, gør døv, flyt, afbryd) logges for sig med deres ophavsmand. Stages, der startes, ændres eller afsluttes, og medlemmer, der får ordet eller rækker hånden op. |
-| **Emojis og reaktioner** | Emojis, stickers og soundboard-lyde, der oprettes, ændres eller slettes. Reaktioner, der tilføjes eller fjernes, er forbeholdt [Premium](/da/premium) og er fravalgt som standard. |
+| **Emojis og reaktioner** | Emojis, stickers og soundboard-lyde, der oprettes, ændres eller slettes. Emojiens billede vises ved siden af loggen, når den oprettes eller ændres. Reaktioner, der tilføjes eller fjernes, er forbeholdt [Premium](/da/premium) og er fravalgt som standard. |
 
 En redigeret besked viser før og efter. Ved en lang besked vises kun de ændrede linjer.
 

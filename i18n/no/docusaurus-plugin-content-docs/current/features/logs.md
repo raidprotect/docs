@@ -29,7 +29,7 @@ RaidProtects egne logger (kanalene «**Generelt**», «**Moderasjon**» og «**C
 | **Medlemmer** | Ankomster (med kontoens alder) og avganger (med ankomstdato og roller), invitasjoner som opprettes eller slettes, regler som godtas, roller som legges til eller fjernes, kallenavn, avatarer, inaktive medlemmer som fjernes og boosts. |
 | **Meldinger** | Slettede meldinger, med hvem som slettet dem, redigerte meldinger, masseslettinger, meldinger som festes eller løsnes. |
 | **Tale** <span className="badge-premium">Premium</span> | Ankomster, avganger med øktens varighet, kanalbytter, mikrofon, lyd, kamera og skjermdeling. Handlinger fra staben (dempe, døve, flytte, koble fra) logges separat, med utføreren. Stages som startes, endres eller avsluttes, og medlemmer som får ordet eller rekker opp hånden. |
-| **Emojier og reaksjoner** | Emojier, klistremerker og lyder i Soundboard som opprettes, endres eller slettes. Reaksjoner som legges til eller fjernes er forbeholdt [Premium](/no/premium) og er ikke avkrysset som standard. |
+| **Emojier og reaksjoner** | Emojier, klistremerker og lyder i Soundboard som opprettes, endres eller slettes. Bildet av emojien vises ved siden av loggen når den opprettes eller endres. Reaksjoner som legges til eller fjernes er forbeholdt [Premium](/no/premium) og er ikke avkrysset som standard. |
 
 En redigert melding viser før og etter. For en lang melding vises bare linjene som er endret.
 

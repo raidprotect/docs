@@ -2,7 +2,7 @@ import type { Component } from "../../types";
 import type { ModalData, ModalItem } from "../../Modal";
 import {
   t, i, btn, text, sep, row, container, section, setting, heading, select, channelSelect, roleSelect, userSelect,
-  toggle, reset, edit, configure, custom, screen, premiumNotice, COLORS, type IconName, type Opt,
+  toggle, reset, edit, configure, createOne, custom, screen, premiumNotice, COLORS, type IconName, type Opt,
 } from "./kit";
 import { docBlock, selectField, textField, checkField } from "./general";
 import { CH, RO, type Ctx, type Part } from "./state";
@@ -262,18 +262,18 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       body: [
         setting("iconScamLens", "Images", t("automod.default", "Par défaut"), configure("imageFilter", "iconScamLensWhite"), t("automod.imagesHint", "Arnaques connues, comparées par empreinte")),
         setting(
+          "iconFilter",
+          t("files.name", "Extensions de fichiers"),
+          t("files.short", "Fichiers bloqués ou seuls autorisés, par salon"),
+          configure("files"),
+          t("files.hint", "Supprime les fichiers d'une extension refusée, sur tout le serveur ou dans certains salons.")
+        ),
+        setting(
           "iconCustomize",
           t("rules.name", "Messages"),
           t("rules.active", "`{count}` règles actives").replace("{count}", String(RULES.length)),
           configure("contentRules"),
           t("rules.short", "Mots, regex et règles toutes prêtes, appliqués par Discord.")
-        ),
-        setting(
-          "iconUser",
-          t("profile.name", "Profils des membres"),
-          t("rules.active", "`{count}` règles actives").replace("{count}", String(PROFILE_RULES.length)),
-          configure("profileRules"),
-          t("profile.short", "Noms en tête de liste, caractères spéciaux et mots choisis, mis en quarantaine par Discord.")
         ),
         setting(
           "iconLinks",
@@ -283,11 +283,11 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
           t("servers.hint", "Supprime les invitations et messages transférés d'autres serveurs, met en quarantaine leurs tags.")
         ),
         setting(
-          "iconFilter",
-          t("files.name", "Extensions de fichiers"),
-          t("files.short", "Fichiers bloqués ou seuls autorisés, par salon"),
-          configure("files"),
-          t("files.hint", "Supprime les fichiers d'une extension refusée, sur tout le serveur ou dans certains salons.")
+          "iconUser",
+          t("profile.name", "Profils des membres"),
+          t("rules.active", "`{count}` règles actives").replace("{count}", String(PROFILE_RULES.length)),
+          configure("profileRules"),
+          t("profile.shortHoisting", "Hoisting, caractères spéciaux et mots choisis, mis en quarantaine par Discord.")
         ),
         setting(
           "iconAMManager",
@@ -355,12 +355,12 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
 
   /* Profils des membres : les règles sur les noms, rangées dans l'unique règle de profil de Discord. */
   const PROFILE_RULES: Array<{ name: string }> = [
-    { name: t("profile.catalog.hoisting.name", "Noms en tête de liste") },
+    { name: "Hoisting" },
     { name: t("profile.catalog.special.name", "Caractères spéciaux dans le nom") },
   ];
   const PROFILE_PLACE = () => t("rules.placement.discord", "Discord, règle « {rule} »").replace("{rule}", t("profile.ruleName", "Profils"));
   const PROFILE_CATALOG: Array<[string, string]> = [
-    [t("profile.catalog.hoisting.name", "Noms en tête de liste"), t("profile.catalog.hoisting.description", "Bloque les noms qui commencent par un symbole pour remonter dans la liste.")],
+    ["Hoisting", t("profile.catalog.hoisting.description", "Bloque les noms qui commencent par un symbole pour remonter dans la liste.")],
     [t("profile.catalog.special.name", "Caractères spéciaux dans le nom"), t("profile.catalog.special.description", "Bloque les noms en lettres stylisées (𝓐, Ⓐ, Ａ, ᴀ).")],
     [t("profile.catalog.alphabets.name", "Alphabets autorisés dans le nom"), t("profile.catalog.alphabets.description", "Bloque les noms écrits dans un autre alphabet que ceux choisis.")],
   ];
@@ -383,6 +383,15 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
             .replace("{keywords}", "0")}\n-# ${t("profile.slotsHint", "Discord accepte une seule règle de profil par serveur, de 10 regex et 1 000 mots : RaidProtect y range toutes vos règles.")}`
         ),
         text(
+          `### ${i("iconSettings")} ${t("profile.common.rolesField", "Rôles exemptés")}\n-# ${t("profile.common.hint", "Discord n'a qu'une règle de profil : ces rôles sont exemptés de toutes vos règles de profil.")}`
+        ),
+        roleSelect(t("profile.common.rolesPlaceholder", "Choisir des rôles")),
+        section(
+          `### ${i("iconRole")} ${t("profile.rename.name", "Rôle de renommage")}\n-# ${t("profile.rename.description", "Donné aux membres en quarantaine, retiré à la levée. Il doit porter la permission Changer le pseudo.")}`,
+          createOne()
+        ),
+        roleSelect(t("profile.rename.placeholder", "Aucun rôle"), [RO(t("profile.rename.default", "Renommage"))]),
+        text(
           [`### ${i("iconCustomize")} ${t("rules.list.name", "Vos règles")}`, ...PROFILE_RULES.map((r) => `${i("iconSuccess")} **${r.name}** · ${PROFILE_PLACE()}`)].join("\n")
         ),
         select(
@@ -394,12 +403,6 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
           { label: t("rules.add.regex.label", "Regex"), description: t("rules.add.regex.description", "Un motif dans le dialecte de Discord, 260 caractères au plus."), emoji: "iconFilter" },
           ...PROFILE_CATALOG.map(([label, description]) => ({ label, description, emoji: "iconCustomize" as IconName })),
         ]),
-        text(
-          `### ${i("iconSettings")} ${t("profile.common.name", "Réglages communs")}\n> ${t("profile.common.rolesNone", "Rôles exemptés : aucun")}\n> ${t("profile.common.renameRole", "Rôle de renommage : {role}").replace(
-            "{role}",
-            `@${t("profile.sample.renameRole", "À renommer")}`
-          )}\n-# ${t("profile.common.hint", "Discord n'a qu'une règle de profil : ces rôles sont exemptés de toutes vos règles de profil.")}`
-        ),
       ],
     });
 

@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Продаж квитків",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Зображення, Розширення файлів, Повідомлення, Інші сервери, Профілі учасників, Фільтри Discord"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Виключені ролі"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Оберіть ролі"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Роль для перейменування"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Видається учасникам у карантині, знімається після виходу з нього. Вона має мати дозвіл «Змінювати псевдонім»."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Без ролі"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Перейменування"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, спеціальні символи та обрані слова: Discord ставить на карантин."
   }
 }

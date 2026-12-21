@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Lipunmyynti",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Kuvat, Tiedostopäätteet, Viestit, Muut palvelimet, Jäsenprofiilit, Discordin suodattimet"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Vapautetut roolit"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Valitse roolit"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Uudelleennimeämisrooli"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Annetaan karanteenissa oleville jäsenille ja poistetaan karanteenin päättyessä. Roolilla täytyy olla oikeus Vaihda lempinimi."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Ei roolia"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Uudelleennimeäminen"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, erikoismerkit ja valitut sanat, asetetaan Discordin karanteeniin."
   }
 }

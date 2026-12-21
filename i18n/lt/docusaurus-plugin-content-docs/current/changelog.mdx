@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Čia rasite išsamų RaidProtect pakeitimų sąrašą.
 
+## 3.15.0 Automod Update (2026-12-21) {#3-15-0}
+
+Advento kalendoriaus 21 dieną AutoMod yra užbaigtas.
+
+- Išimtos rolės ir [pervadinimo rolė](./features/automod.md#profile-common) pasirenkamos tiesiai ekrane Narių profiliai. RaidProtect gali sukurti pervadinimo rolę už jus.
+- [RaidProtect leidžiami žodžiai](./features/automod.md#discord-words): Discord klaidingai blokuojamų žodžių sąrašai, kuriuos galima pažymėti skiltyje Pažymėti žodžiai. Pirmasis leidžia prancūzišką žodį „retard“ („vėlavimas“) ir jo formas.
+- [Pavyzdžiai](./features/automod.md#rules-settings): kai praleistina žinutė užblokuojama, ekranas nurodo žodį arba regex, dėl kurio taip nutiko.
+- [Automod](./features/automod.md): filtrai rodomi nauja tvarka (Vaizdai, Failai, Žinutės, Kiti serveriai, Narių profiliai, Discord filtrai), o kiekviena paruošta taisyklė turi savo piktogramą. Taisyklė „Vardai sąrašo viršuje“ dabar vadinasi „Hoisting“.
+- [Automatinis pervadinimas](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>: kai profilio taisyklė patalpina narį į karantiną, RaidProtect pataiso jo slapyvardį (simboliai pradžioje, stilizuotos raidės, kitos abėcėlės). Jis įjungiamas kiekvienai taisyklei atskirai.
+- [RaidProtect taikomos taisyklės](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>: kai Discord vietos užpildytos arba taisyklė turi per daug išimčių, RaidProtect ją taiko pats.
+- Profilio taisyklė gali turėti [savo išimtų rolių](./features/automod.md#profile-raidprotect) <span className="badge-premium">Premium</span>.
+- [Žurnalai](./features/logs.md#families): kai emoji sukuriamas arba pakeičiamas, šalia žurnalo įrašo rodomas jo vaizdas.
+- Paskutiniai AutoMod naujovių pataisymai (dienos [17](#3-11-0), [19](#3-13-0) ir [20](#3-14-0)).
+- Pataisymai spartai pagerinti ir klaidoms išvengti.
+
 ## 3.14.0 Narių profiliai (2026-12-20) {#3-14-0}
 
 Advento kalendoriaus 20 dieną AutoMod stebi ir narių vardus.

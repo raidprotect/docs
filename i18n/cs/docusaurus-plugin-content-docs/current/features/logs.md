@@ -29,7 +29,7 @@ Logy samotného RaidProtectu (kanály „**Obecné**“, „**Moderace**“ a �
 | **Členové** | Příchody (se stářím účtu) a odchody (s datem příchodu a rolemi), vytvořené nebo smazané pozvánky, přijatá pravidla, přidané nebo odebrané role, přezdívky, avatary, odebraní neaktivní členové a boosty. |
 | **Zprávy** | Smazané zprávy včetně toho, kdo je smazal, upravené zprávy, hromadná mazání, připnuté nebo odepnuté zprávy. |
 | **Hlas** <span className="badge-premium">Premium</span> | Příchody, odchody s délkou relace, změny kanálu, mikrofon, zvuk, kamera a sdílení obrazovky. Akce týmu (ztlumení, vypnutí zvuku, přesun, odpojení) jsou zvlášť, s jejich autorem. Zahájená, upravená nebo ukončená pódia a členové, kteří začnou mluvit nebo zvednou ruku. |
-| **Emoji a reakce** | Vytvořená, upravená nebo smazaná emoji, nálepky a zvuky soundboardu. Přidané nebo odebrané reakce jsou vyhrazeny pro [Premium](/cs/premium) a ve výchozím stavu jsou nezaškrtnuté. |
+| **Emoji a reakce** | Vytvořená, upravená nebo smazaná emoji, nálepky a zvuky soundboardu. Když se emoji vytvoří nebo upraví, zobrazí se jeho obrázek vedle logu. Přidané nebo odebrané reakce jsou vyhrazeny pro [Premium](/cs/premium) a ve výchozím stavu jsou nezaškrtnuté. |
 
 Upravená zpráva ukazuje stav před a po. U dlouhé zprávy se zobrazí jen změněné řádky.
 

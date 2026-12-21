@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 L'**Automod** de RaidProtect regroupe les filtres qui retirent automatiquement un contenu indésirable dès qu'il est posté. Chaque filtre a sa propre sanction pour l'auteur du message.
 
-Les filtres s'affichent dans l'ordre Images, Messages, Profils des membres, Autres serveurs, Fichiers, puis Filtres de Discord.
+Les filtres s'affichent dans l'ordre Images, Fichiers, Messages, Autres serveurs, Profils des membres, puis Filtres de Discord.
 
 Pour l'ouvrir :
 
@@ -27,11 +27,57 @@ Le filtre **Images** supprime les images d'arnaque connues (arnaques crypto, fau
 
 Tout le détail, la sanction et le catalogue d'images sont sur la page [Images d'arnaque](./scam-images.md).
 
+## 📎 Extensions de fichiers {#files}
+
+Le filtre **Extensions de fichiers** supprime les fichiers dont l'extension est refusée. Vous pouvez bloquer certaines extensions (liste noire) ou n'autoriser que certaines (liste blanche), sur tout le serveur ou salon par salon. Votre équipe (permissions **Gérer le serveur** ou **Gérer les messages**) n'est jamais visée.
+
+Les fichiers d'un message transféré comptent aussi, et un fil suit les règles de son salon.
+
+### Configuration {#files-config}
+
+1. Dans l'Automod, cliquez sur “**Configurer**” à côté de “**Fichiers**” (le filtre Extensions de fichiers).
+2. Activez le filtre avec l'interrupteur en haut à droite.
+3. Sous “**Tout le serveur**”, choisissez un mode : “**Désactivé**”, “**Liste noire**” ou “**Liste blanche**”.
+4. Cochez des **groupes** (Exécutables, Images, Vidéos, Audio, Archives, Documents) et/ou saisissez d'autres extensions séparées par des virgules, par exemple `exe, msi`. Le point est facultatif. Une règle accepte 50 extensions libres au plus, en plus des groupes.
+
+<Settings start="files" />
+
+:::warning
+Une liste blanche sans extension n'accepte aucun fichier : tout fichier envoyé est supprimé.
+:::
+
+### Règles par salon et par catégorie {#files-channels}
+
+Dans le sélecteur “**Ajouter, modifier ou retirer un salon**”, choisissez “**Ajouter un salon**” pour donner une règle à un salon, un fil ou une catégorie, ou un salon déjà réglé pour changer sa règle. Pour retirer une règle, choisissez le mode “**Supprimer**”. Une règle de catégorie vaut pour tous ses salons.
+
+Les règles s'additionnent, sauf pour une extension nommée par plusieurs règles : la règle **la plus précise** décide (salon, puis catégorie, puis serveur). Par exemple, un `.exe` autorisé dans un salon passe malgré la liste noire du serveur. Une extension qu'aucune règle ne nomme passe par toutes les règles.
+
+| | Gratuit | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Règles par salon** | 1 (le premier salon réglé) | 20 salons ou catégories |
+| **Règle de catégorie** | Non | Oui |
+
+Sans Premium, les règles en trop sont conservées mais inactives.
+
+### Fichiers corrompus {#files-disguised}
+
+Un fichier renommé pour se faire passer pour une image ou une vidéo (un `.exe` renommé en `.png`) est reconnu : Discord ne sait pas le lire comme une vraie image. Une liste blanche le refuse toujours. L'option “**Toujours refuser les fichiers corrompus**” le supprime aussi dans tous les salons, même sans liste blanche.
+
+### Sanction {#files-sanction}
+
+Chaque fichier refusé est supprimé avec son message. Dans “**Sanction des messages supprimés**”, choisissez en plus une sanction pour son auteur, ou “**Message supprimé seulement**”. La sanction s'applique au plus une fois par minute et par membre.
+
+Chaque message supprimé est noté dans vos [logs de modération](./moderation.mdx#logs), avec le fichier, le salon et l'extension en cause. Les sanctions apparaissent dans l'[historique des sanctions](./sanctions.mdx) avec le motif « Fichier d'une extension refusée ».
+
+### Exceptions {#files-ignored}
+
+En bas de l'écran, cliquez sur “**Modifier**” à côté de “**Exceptions**” pour choisir les rôles et les membres dont les fichiers passent toujours, 25 au plus pour chaque sélecteur. Pour un salon, donnez-lui plutôt [sa propre règle](#files-channels).
+
 ## ✉️ Messages {#rules}
 
 Les règles **Messages** bloquent des mots, des regex ou les [règles toutes prêtes](#rules-catalog) de RaidProtect dans les messages. Comme les [Filtres de Discord](#discord), elles passent par l'AutoMod de Discord : le message est bloqué avant d'être envoyé.
 
-Discord n'accepte que 6 règles de mots par serveur. RaidProtect y range toutes vos règles, jusqu'à **25 règles** : “**Place chez Discord**” montre combien des 6 sont utilisées, y compris celles d'autres administrateurs ou d'autres bots.
+Discord n'accepte que 6 règles de mots par serveur. RaidProtect y range toutes vos règles, jusqu'à **25 règles** : “**Place chez Discord**” montre combien des 6 sont utilisées, y compris celles d'autres administrateurs ou d'autres bots. Avec le [Premium](/premium), RaidProtect [applique lui-même](#rules-raidprotect) les règles qui n'y tiennent pas.
 
 Pour les ouvrir, cliquez sur “**Configurer**” à côté de “**Messages**” dans l'Automod.
 
@@ -73,14 +119,29 @@ Cliquez sur une règle dans “**Modifier une règle…**” pour régler :
 
 | Réglage | Effet |
 | --- | --- |
-| “**Mots autorisés & Exceptions**” | Les mots autorisés ne déclenchent jamais la règle, même s'ils contiennent un mot bloqué : 100 au plus, 60 caractères au plus chacun, jokers `*` acceptés. Les exceptions sont les rôles (20 au plus) et les salons ou catégories (25 au plus) dont les messages passent. Une catégorie couvre tous ses salons. Discord ne sait pas exempter un membre seul : seuls des rôles et des salons peuvent l'être. |
+| “**Mots autorisés & Exceptions**” | Les mots autorisés ne déclenchent jamais la règle, même s'ils contiennent un mot bloqué : 100 au plus, 60 caractères au plus chacun, jokers `*` acceptés. Les exceptions sont les rôles et les salons ou catégories (25 au plus de chaque) dont les messages passent. Une catégorie couvre tous ses salons. Discord accepte 20 rôles par règle : au-delà, la règle doit être [appliquée par RaidProtect](#rules-raidprotect). Un membre seul ne peut pas être exempté. |
 | “**Nom, message et raison**” | Le nom de la règle, le message affiché à l'auteur du message bloqué à la place de celui de Discord, et la raison jointe aux sanctions. Un message propre à la règle lui coûte une des 6 règles de Discord, partagée seulement avec les règles qui ont le même message. |
 | “**Sanction**” | La sanction RaidProtect posée quand la règle bloque un message. Une nouvelle règle commence par une exclusion temporaire de 10 minutes. “**Aucune, message bloqué seulement**” ne sanctionne pas. Si plusieurs règles bloquent le même message, la sanction la plus lourde s'applique. |
-| “**Exemples**” | Des messages que la règle doit bloquer, et d'autres, proches, qu'elle doit laisser passer. 10 au plus dans chaque liste. |
+| “**Exemples**” | Des messages que la règle doit bloquer, et d'autres, proches, qu'elle doit laisser passer. 10 au plus dans chaque liste. Quand un message à laisser passer est bloqué, l'écran cite le mot ou la regex en cause. |
 
-Sous la description de la règle, “**Exécution**” dit où elle tourne : “**Discord, règle « Messages »**”, ou “**Non appliquée**” avec la raison (les 6 règles de Discord sont pleines, trop d'exceptions, un motif que Discord ne sait pas lire).
+Sous la description de la règle, une ligne dit où elle tourne : “**Discord, règle « Messages »**”, “**RaidProtect**” avec le Premium, ou “**Non appliquée**” avec la raison (les 6 règles de Discord sont pleines, trop d'exceptions, un motif que Discord ne sait pas lire).
 
-Quand les 6 règles de Discord sont pleines, les places vont aux règles les plus anciennes. La liste le signale : désactivez une règle qui peut attendre, et sa place revient à la suivante à l'enregistrement. Si une règle adoptée ne trouve pas de place, l'écran prévient que l'originale sera supprimée de Discord sans être remplacée : faites-lui de la place, ou retirez-la pour garder l'originale.
+Quand les 6 règles de Discord sont pleines, les places vont aux règles les plus anciennes. Sans Premium, la liste le signale : désactivez une règle qui peut attendre, et sa place revient à la suivante à l'enregistrement. Si une règle adoptée ne trouve pas de place, l'écran prévient que l'originale sera supprimée de Discord sans être remplacée : faites-lui de la place, ou retirez-la pour garder l'originale.
+
+### Règles appliquées par RaidProtect <span className="badge-premium">Premium</span> {#rules-raidprotect}
+
+Avec le [Premium](/premium), une règle qui ne tient pas chez Discord est appliquée par RaidProtect, avec les mêmes mots, les mêmes exceptions et la même sanction. C'est le cas quand :
+
+- les 6 règles de mots de Discord sont pleines ;
+- la règle exempte plus de 20 rôles ;
+- Discord ne sait pas lire son motif ;
+- une [règle de profil](#profile-raidprotect) a ses propres exceptions, ou la règle de profil du serveur appartient à un administrateur ou à un autre bot.
+
+Discord bloque un message avant son envoi. RaidProtect, lui, le supprime juste après, et vérifie aussi les messages modifiés. Les membres qui ont la permission **Administrateur** ou **Gérer le serveur** ne sont jamais visés, comme chez Discord.
+
+“**Budget d'exécution**”, en haut de la liste, montre la part déjà utilisée par ces règles. Une règle qui le ferait dépasser est refusée : allégez-la, ou désactivez-en une autre. Si une règle devient trop lourde à vérifier, RaidProtect la coupe et son écran le dit : modifiez son motif pour la relancer.
+
+Si le serveur perd le Premium, ces règles sont gardées mais ne sont plus appliquées.
 
 ### Vérifications avant l'enregistrement {#rules-checks}
 
@@ -94,7 +155,7 @@ Une règle à corriger empêche l'enregistrement : l'écran dit laquelle et pour
 
 ### Enregistrer {#rules-save}
 
-Vos changements restent en attente jusqu'à ce que vous cliquiez sur “**Enregistrer**” : ils partent alors vers Discord en une fois. “**Abandonner les modifications**” revient à la dernière version enregistrée. L'écran de l'Automod rappelle les modifications non enregistrées, avec qui les a faites.
+Vos changements restent en attente jusqu'à ce que vous cliquiez sur “**Enregistrer**” : ils partent alors vers Discord en une fois. “**Annuler les modifications**” revient à la dernière version enregistrée. L'écran de l'Automod rappelle les modifications non enregistrées, avec qui les a faites.
 
 :::warning
 RaidProtect a besoin de la permission **Gérer le serveur** pour créer ses règles AutoMod, et de **Exclure temporairement des membres** pour poser les exclusions.
@@ -105,55 +166,6 @@ RaidProtect a besoin de la permission **Gérer le serveur** pour créer ses règ
 RaidProtect ne modifie pas les règles de mots créées par un administrateur ou un autre bot. Elles sont listées dans “**Règles d'autres administrateurs**”.
 
 Choisissez-en une dans “**Adopter une règle…**” pour la gérer depuis RaidProtect : elle devient une seule règle, avec ses mots, ses regex, ses exceptions et son message, et l'originale est supprimée une fois les règles de RaidProtect créées.
-
-## 👤 Profils des membres {#profile}
-
-Les règles **Profils des membres** repèrent les noms qui posent problème : symboles pour remonter en haut de la liste des membres, lettres stylisées, autres alphabets, ou mots et regex de votre choix. Le membre est **mis en quarantaine par Discord** : tant que son nom correspond, il ne peut plus écrire, réagir ni rejoindre un salon vocal. La quarantaine est levée dès qu'il change de nom.
-
-Discord n'accepte qu'**une règle de profil par serveur**, de 10 regex et 1 000 mots au plus. RaidProtect y range toutes vos règles de profil, jusqu'à **10 règles** : “**Règle de profil de Discord**” montre la place utilisée.
-
-Pour les ouvrir, cliquez sur “**Configurer**” à côté de “**Profils des membres**” dans l'Automod.
-
-<Settings start="profileRules" />
-
-### Ajouter une règle {#profile-add}
-
-Choisissez le type de règle dans le menu “**Ajouter une règle…**” :
-
-| Type | Ce que la règle repère |
-| --- | --- |
-| **Liste de mots** | Les noms qui contiennent l'un des mots. Mêmes limites et mêmes jokers que pour les [messages](#rules-add). |
-| **Regex** | Les noms dans lesquels l'une des regex trouve un passage. 10 au plus, dans le dialecte de Discord. |
-| **Noms en tête de liste** | Les noms qui commencent par un symbole (`!`, `.`, `(`…) pour remonter en haut de la liste des membres. |
-| **Caractères spéciaux dans le nom** | Les noms en lettres stylisées (𝓐, Ⓐ, Ａ, ᴀ), qui échappent à la recherche et aux filtres. |
-| **Alphabets autorisés dans le nom** | Les noms écrits dans un autre alphabet que ceux choisis (latin, cyrillique, grec, hébreu, arabe, coréen, japonais, chinois, thaï, indien). Chiffres, ponctuation et emojis passent toujours. |
-
-Les trois dernières sont des règles toutes prêtes, entretenues par RaidProtect comme celles des [messages](#rules-catalog).
-
-### Réglages communs {#profile-common}
-
-Comme Discord n'a qu'une règle de profil, deux réglages valent pour toutes vos règles de profil :
-
-| Réglage | Effet |
-| --- | --- |
-| “**Rôles exemptés**” | Leurs membres ne sont jamais mis en quarantaine pour leur nom. 20 rôles au plus. |
-| “**Rôle de renommage**” | Donné aux membres mis en quarantaine, retiré dès que leur nom est corrigé. Donnez-lui la permission **Changer le pseudo** pour qu'ils puissent corriger leur nom eux-mêmes. |
-
-Une règle de profil ne peut pas avoir ses propres exceptions : réglez-les ici.
-
-:::warning
-Pour donner le rôle de renommage, RaidProtect a besoin de la permission **Gérer les rôles**, et son rôle doit être placé au-dessus du rôle de renommage. L'écran prévient s'il manque quelque chose.
-:::
-
-### Réglages d'une règle {#profile-settings}
-
-Cliquez sur une règle dans “**Modifier une règle…**” pour régler son nom, sa raison et ses exemples. Une règle de mots ou de regex peut aussi poser une “**Sanction en plus**” de la quarantaine, avec la raison comme motif. “**Aucune, la quarantaine seulement**” ne sanctionne pas. Les règles toutes prêtes mettent en quarantaine, sans sanction.
-
-Les règles de profil passent par les mêmes [vérifications](#rules-checks) et le même [enregistrement](#rules-save) que les règles sur les messages.
-
-### Règle de profil d'un administrateur {#profile-adopt}
-
-Si un administrateur ou un autre bot a déjà créé la règle de profil du serveur, elle prend la seule place : vos règles n'y entrent pas tant qu'elle existe. Choisissez-la dans “**Adopter la règle…**” : ses mots et regex deviennent vos règles, ses rôles exemptés passent dans les réglages communs, et l'originale est supprimée à l'enregistrement, juste avant la création de celle de RaidProtect.
 
 ## 🔗 Autres serveurs {#servers}
 
@@ -251,51 +263,74 @@ Pour n'autoriser que les invitations de vos partenaires, réglez “**Invitation
 
 Chaque sanction et chaque quarantaine sont notées dans vos [logs de modération](./moderation.mdx#logs), avec le serveur et le salon concernés. Un message supprimé sans sanction (“**Message supprimé seulement**”) est aussi noté. Les sanctions apparaissent dans l'[historique des sanctions](./sanctions.mdx), avec les motifs « Invitation vers un serveur refusé », « Invitation d'ami ou de groupe refusée » (Premium), « Message transféré ou lien de salon d'un serveur refusé » ou « Tag d'un serveur refusé ».
 
-## 📎 Extensions de fichiers {#files}
+## 👤 Profils des membres {#profile}
 
-Le filtre **Extensions de fichiers** supprime les fichiers dont l'extension est refusée. Vous pouvez bloquer certaines extensions (liste noire) ou n'autoriser que certaines (liste blanche), sur tout le serveur ou salon par salon. Votre équipe (permissions **Gérer le serveur** ou **Gérer les messages**) n'est jamais visée.
+Les règles **Profils des membres** repèrent les noms qui posent problème : symboles pour remonter en haut de la liste des membres, lettres stylisées, autres alphabets, ou mots et regex de votre choix. Le membre est **mis en quarantaine par Discord** : tant que son nom correspond, il ne peut plus écrire, réagir ni rejoindre un salon vocal. La quarantaine est levée dès qu'il change de nom.
 
-Les fichiers d'un message transféré comptent aussi, et un fil suit les règles de son salon.
+Discord n'accepte qu'**une règle de profil par serveur**, de 10 regex et 1 000 mots au plus. RaidProtect y range toutes vos règles de profil, jusqu'à **10 règles** : “**Règle de profil de Discord**” montre la place utilisée. Avec le [Premium](/premium), RaidProtect [applique lui-même](#profile-raidprotect) celles qui n'y tiennent pas.
 
-### Configuration {#files-config}
+Pour les ouvrir, cliquez sur “**Configurer**” à côté de “**Profils des membres**” dans l'Automod.
 
-1. Dans l'Automod, cliquez sur “**Configurer**” à côté de “**Fichiers**” (le filtre Extensions de fichiers).
-2. Activez le filtre avec l'interrupteur en haut à droite.
-3. Sous “**Tout le serveur**”, choisissez un mode : “**Désactivé**”, “**Liste noire**” ou “**Liste blanche**”.
-4. Cochez des **groupes** (Exécutables, Images, Vidéos, Audio, Archives, Documents) et/ou saisissez d'autres extensions séparées par des virgules, par exemple `exe, msi`. Le point est facultatif. Une règle accepte 50 extensions libres au plus, en plus des groupes.
+<Settings start="profileRules" />
 
-<Settings start="files" />
+### Ajouter une règle {#profile-add}
+
+Choisissez le type de règle dans le menu “**Ajouter une règle…**” :
+
+| Type | Ce que la règle repère |
+| --- | --- |
+| **Liste de mots** | Les noms qui contiennent l'un des mots. Mêmes limites et mêmes jokers que pour les [messages](#rules-add). |
+| **Regex** | Les noms dans lesquels l'une des regex trouve un passage. 10 au plus, dans le dialecte de Discord. |
+| **Hoisting** | Les noms qui commencent par un symbole (`!`, `.`, `(`…) pour remonter en haut de la liste des membres. |
+| **Caractères spéciaux dans le nom** | Les noms en lettres stylisées (𝓐, Ⓐ, Ａ, ᴀ), qui échappent à la recherche et aux filtres. |
+| **Alphabets autorisés dans le nom** | Les noms écrits dans un autre alphabet que ceux choisis (latin, cyrillique, grec, hébreu, arabe, coréen, japonais, chinois, thaï, indien). Chiffres, ponctuation et emojis passent toujours. |
+
+Les trois dernières sont des règles toutes prêtes, entretenues par RaidProtect comme celles des [messages](#rules-catalog).
+
+### Rôles exemptés et rôle de renommage {#profile-common}
+
+Deux réglages valent pour toutes vos règles de profil. Ils se choisissent en haut de l'écran “**Profils des membres**” :
+
+| Réglage | Effet |
+| --- | --- |
+| “**Rôles exemptés**” | Leurs membres ne sont jamais mis en quarantaine pour leur nom. 20 rôles au plus. |
+| “**Rôle de renommage**” | Donné aux membres mis en quarantaine, retiré dès que leur nom est corrigé. Avec la permission **Changer le pseudo**, ils peuvent corriger leur nom eux-mêmes. “**En créer un pour moi**” crée un rôle qui n'a que cette permission. |
 
 :::warning
-Une liste blanche sans extension n'accepte aucun fichier : tout fichier envoyé est supprimé.
+Pour donner le rôle de renommage, RaidProtect a besoin de la permission **Gérer les rôles**, et son rôle doit être placé au-dessus du rôle de renommage. Un rôle qui porte des permissions de modération, ou géré par une intégration, n'est jamais donné. L'écran prévient s'il y a un problème.
 :::
 
-### Règles par salon et par catégorie {#files-channels}
+### Réglages d'une règle {#profile-settings}
 
-Dans le sélecteur “**Ajouter, modifier ou retirer un salon**”, choisissez “**Ajouter un salon**” pour donner une règle à un salon, un fil ou une catégorie, ou un salon déjà réglé pour changer sa règle. Pour retirer une règle, choisissez le mode “**Supprimer**”. Une règle de catégorie vaut pour tous ses salons.
+Cliquez sur une règle dans “**Modifier une règle…**” pour régler son nom, sa raison, ses mots autorisés et, pour une règle de mots ou de regex, ses exemples. Une règle de mots ou de regex peut aussi poser une “**Sanction en plus**” de la quarantaine, avec la raison comme motif. “**Aucune, la quarantaine seulement**” ne sanctionne pas. Les règles toutes prêtes mettent en quarantaine, sans sanction.
 
-Les règles s'additionnent, sauf pour une extension nommée par plusieurs règles : la règle **la plus précise** décide (salon, puis catégorie, puis serveur). Par exemple, un `.exe` autorisé dans un salon passe malgré la liste noire du serveur. Une extension qu'aucune règle ne nomme passe par toutes les règles.
+Les règles de profil passent par les mêmes [vérifications](#rules-checks) et le même [enregistrement](#rules-save) que les règles sur les messages.
 
-| | Gratuit | <span className="badge-premium">Premium</span> |
-|---|---|---|
-| **Règles par salon** | 1 (le premier salon réglé) | 20 salons ou catégories |
-| **Règle de catégorie** | Non | Oui |
+### Renommage automatique <span className="badge-premium">Premium</span> {#profile-rename}
 
-Sans Premium, les règles en trop sont conservées mais inactives.
+Avec le [Premium](/premium), RaidProtect peut corriger lui-même le pseudo d'un membre mis en quarantaine, ce qui lève la quarantaine. L'interrupteur “**Renommage automatique**” se trouve sur l'écran de chacune des trois règles toutes prêtes :
 
-### Fichiers corrompus {#files-disguised}
+| Règle | Ce que fait RaidProtect |
+| --- | --- |
+| **Hoisting** | Retire les symboles au début du pseudo. |
+| **Caractères spéciaux dans le nom** | Remplace les lettres stylisées par des lettres ordinaires. |
+| **Alphabets autorisés dans le nom** | Retire les lettres des autres alphabets, ou reprend un autre nom du membre (son nom d'affichage ou son nom d'utilisateur). |
 
-Un fichier renommé pour se faire passer pour une image ou une vidéo (un `.exe` renommé en `.png`) est reconnu : Discord ne sait pas le lire comme une vraie image. Une liste blanche le refuse toujours. L'option “**Toujours refuser les fichiers corrompus**” le supprime aussi dans tous les salons, même sans liste blanche.
+Un membre n'est renommé qu'une fois mis en quarantaine par la règle. Si aucun nom correct ne peut être trouvé, il reçoit le [rôle de renommage](#profile-common) à la place.
 
-### Sanction {#files-sanction}
+:::warning
+RaidProtect a besoin de la permission **Gérer les pseudos** pour renommer un membre. Sans elle, le renommage est en pause et l'écran le dit.
+:::
 
-Chaque fichier refusé est supprimé avec son message. Dans “**Sanction des messages supprimés**”, choisissez en plus une sanction pour son auteur, ou “**Message supprimé seulement**”. La sanction s'applique au plus une fois par minute et par membre.
+### Règles de profil appliquées par RaidProtect <span className="badge-premium">Premium</span> {#profile-raidprotect}
 
-Chaque message supprimé est noté dans vos [logs de modération](./moderation.mdx#logs), avec le fichier, le salon et l'extension en cause. Les sanctions apparaissent dans l'[historique des sanctions](./sanctions.mdx) avec le motif « Fichier d'une extension refusée ».
+Avec le [Premium](/premium), une règle de profil peut avoir ses propres rôles exemptés, en plus de ceux de toutes les règles : cliquez sur “**Modifier**” à côté de “**Mots autorisés & Exceptions**”, sur l'écran de la règle. Discord ne sait pas le faire, donc RaidProtect applique cette règle lui-même, comme celles qui ne tiennent pas dans la règle de profil de Discord.
 
-### Exceptions {#files-ignored}
+Le nom des membres est vérifié à leur arrivée et à chaque changement. Un nom refusé met le membre en quarantaine avec le [rôle Jail](./sanctions.mdx#jail), et elle est levée dès que son nom ne pose plus problème. Sans rôle Jail configuré, ces règles ne mettent personne en quarantaine : l'écran le signale.
 
-En bas de l'écran, cliquez sur “**Modifier**” à côté de “**Exceptions**” pour choisir les rôles et les membres dont les fichiers passent toujours, 25 au plus pour chaque sélecteur. Pour un salon, donnez-lui plutôt [sa propre règle](#files-channels).
+### Règle de profil d'un administrateur {#profile-adopt}
+
+Si un administrateur ou un autre bot a déjà créé la règle de profil du serveur, elle prend la seule place : vos règles n'y entrent pas tant qu'elle existe (avec le Premium, [RaidProtect les applique](#profile-raidprotect)). Choisissez-la dans “**Adopter la règle…**” : ses mots et regex deviennent vos règles, ses rôles exemptés deviennent ceux de toutes vos règles de profil, et l'originale est supprimée à l'enregistrement, juste avant la création de celle de RaidProtect.
 
 ## 🛡️ Filtres de Discord {#discord}
 
@@ -320,6 +355,7 @@ RaidProtect a besoin de la permission **Gérer le serveur** pour créer et modif
 
 - “**Listes de Discord**” : cochez les listes à bloquer, “**Grossièretés**”, “**Contenu sexuel**” et “**Insultes et injures**”. Les deux dernières sont cochées par défaut.
 - “**Mots autorisés**” : des mots jamais bloqués, même s'ils sont dans une liste. Un mot par ligne ou séparés par des virgules, 60 caractères au plus par mot et 1 000 mots au plus. Les jokers `*` de Discord sont acceptés.
+- “**Mots autorisés par RaidProtect**” : des mots que les listes de Discord bloquent à tort dans la langue du serveur. En français, une liste autorise « retard » et toutes ses formes. Cochez-la dans la fenêtre des mots autorisés. RaidProtect tient ces listes à jour : elles suivent la dernière version avec le [Premium](/premium), ou quand vous cliquez sur “**Mettre à jour les règles**” sans Premium.
 - “**Mots les plus bloqués**” <span className="badge-premium">Premium</span> : les 20 mots des listes de Discord qui ont bloqué le plus de messages ces 30 derniers jours. Choisissez-les dans “**Autoriser**” pour les ajouter à vos mots autorisés. RaidProtect ne garde que le mot, jamais le message.
 
 ### Réglages communs {#discord-common}

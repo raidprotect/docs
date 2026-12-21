@@ -7,6 +7,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Discover the detailed list of changes made to RaidProtect.
 
+## 3.15.0 Automod Update (12/21/2026) {#3-15-0}
+
+On day 21 of the Advent Calendar, the AutoMod is complete.
+
+- The exempted roles and the [rename role](./features/automod.md#profile-common) are chosen directly on the Member profiles screen. RaidProtect can create the rename role for you.
+- [Words allowed by RaidProtect](./features/automod.md#discord-words): lists of words that Discord wrongly blocks, to check in Flagged words. The first one allows “retard” (French for “delay”) and its forms in French.
+- [Examples](./features/automod.md#rules-settings): when a message to let through is blocked, the screen quotes the word or regex at fault.
+- [Automod](./features/automod.md): the filters are displayed in a new order (Images, Files, Messages, Other servers, Member profiles, Discord filters), and each ready-made rule has its icon. The “Names at the top of the list” rule is now called “Hoisting”.
+- [Automatic renaming](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>: when a profile rule puts a member in quarantine, RaidProtect fixes their nickname (leading symbols, stylized letters, other alphabets). It is enabled rule by rule.
+- [Rules run by RaidProtect](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>: when Discord's slots are full or a rule has too many exceptions, RaidProtect runs it itself.
+- A profile rule can have [its own exempted roles](./features/automod.md#profile-raidprotect) <span className="badge-premium">Premium</span>.
+- [Logs](./features/logs.md#families): the emoji's image is shown next to the log when it is created or edited.
+- Final fixes to the AutoMod features of days [17](#3-11-0), [19](#3-13-0) and [20](#3-14-0).
+- Fixes for more speed and fewer errors.
+
 ## 3.14.0 Member profiles (12/20/2026) {#3-14-0}
 
 On day 20 of the Advent Calendar, the AutoMod also watches members' names.

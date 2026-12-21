@@ -29,7 +29,7 @@ RaidProtect's own logs ("**General**", "**Moderation**" and "**Captcha**" channe
 | **Members** | Arrivals (with the account age) and departures (with the join date and roles), invites created or deleted, rules accepted, roles added or removed, nicknames, avatars, inactive members pruned and boosts. |
 | **Messages** | Deleted messages, with who deleted them, edited messages, bulk deletions, pinned or unpinned messages. |
 | **Voice** <span className="badge-premium">Premium</span> | Arrivals, departures with the session duration, channel changes, microphone, sound, camera and screen sharing. Staff actions (mute, deafen, move, disconnect) are separate, with their author. Stages started, edited or ended, and members who become speakers or raise their hand. |
-| **Emojis and reactions** | Emojis, stickers and soundboard sounds created, edited or deleted. Reactions added or removed are reserved for [Premium](/en/premium) and unchecked by default. |
+| **Emojis and reactions** | Emojis, stickers and soundboard sounds created, edited or deleted. The emoji's image is shown next to the log when it is created or edited. Reactions added or removed are reserved for [Premium](/en/premium) and unchecked by default. |
 
 An edited message shows the before and after. For a long message, only the changed lines are displayed.
 

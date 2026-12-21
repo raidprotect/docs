@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtect's **Automod** brings together the filters that automatically remove unwanted content as soon as it is posted. Each filter has its own sanction for the message's author.
 
-The filters are displayed in the order Images, Messages, Member profiles, Other servers, Files, then Discord filters.
+The filters are displayed in the order Images, Files, Messages, Other servers, Member profiles, then Discord filters.
 
 To open it:
 
@@ -27,11 +27,57 @@ The **Images** filter deletes known scam images (crypto scams, fake giveaways, f
 
 All the details, the sanction and the image catalog are on the [Scam images](./scam-images.md) page.
 
+## 📎 File extensions {#files}
+
+The **File extensions** filter deletes files whose extension is refused. You can block certain extensions (blocklist) or only allow certain ones (allowlist), server-wide or channel by channel. Your team (**Manage Server** or **Manage Messages** permissions) is never targeted.
+
+Files in a forwarded message count too, and a thread follows its channel's rules.
+
+### Configuration {#files-config}
+
+1. In Automod, click "**Configure**" next to "**Files**" (the File extensions filter).
+2. Enable the filter with the switch at the top right.
+3. Under "**Whole server**", choose a mode: "**Disabled**", "**Blocklist**" or "**Allowlist**".
+4. Check **groups** (Executables, Images, Videos, Audio, Archives, Documents) and/or enter other extensions separated by commas, for example `exe, msi`. The dot is optional. A rule accepts 50 free-form extensions at most, in addition to the groups.
+
+<Settings start="files" />
+
+:::warning
+An allowlist with no extension accepts no file: any file sent is deleted.
+:::
+
+### Rules per channel and per category {#files-channels}
+
+In the "**Add, edit or remove a channel**" selector, choose "**Add a channel**" to give a rule to a channel, a thread or a category, or an already set channel to change its rule. To remove a rule, choose the "**Delete**" mode. A category rule applies to all its channels.
+
+Rules add up, except for an extension named by several rules: the **most specific** rule decides (channel, then category, then server). For example, an `.exe` allowed in a channel gets through despite the server's blocklist. An extension that no rule names gets through all the rules.
+
+| | Free | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Rules per channel** | 1 (the first channel set) | 20 channels or categories |
+| **Category rule** | No | Yes |
+
+Without Premium, the extra rules are kept but inactive.
+
+### Corrupted files {#files-disguised}
+
+A file renamed to pass itself off as an image or a video (an `.exe` renamed to `.png`) is recognized: Discord cannot read it as a real image. An allowlist always refuses it. The "**Always refuse corrupted files**" option also deletes it in all channels, even without an allowlist.
+
+### Sanction {#files-sanction}
+
+Each refused file is deleted along with its message. In "**Sanction for deleted messages**", also choose a sanction for its author, or "**Message deleted only**". The sanction applies at most once per minute and per member.
+
+Each deleted message is noted in your [moderation logs](./moderation.mdx#logs), with the file, the channel and the extension at fault. Sanctions appear in the [sanctions history](./sanctions.mdx) with the reason "File with a refused extension".
+
+### Exceptions {#files-ignored}
+
+At the bottom of the screen, click "**Edit**" next to "**Exceptions**" to choose the roles and members whose files always go through, 25 at most for each selector. For a channel, give it [its own rule](#files-channels) instead.
+
 ## ✉️ Messages {#rules}
 
 The **Messages** rules block words, regexes or RaidProtect's [ready-made rules](#rules-catalog) in messages. Like the [Discord filters](#discord), they go through Discord's AutoMod: the message is blocked before it is sent.
 
-Discord only accepts 6 word rules per server. RaidProtect fits all your rules into them, up to **25 rules**: "**Discord slots**" shows how many of the 6 are used, including those of other administrators or other bots.
+Discord only accepts 6 word rules per server. RaidProtect fits all your rules into them, up to **25 rules**: "**Discord slots**" shows how many of the 6 are used, including those of other administrators or other bots. With [Premium](/en/premium), RaidProtect itself [runs the rules](#rules-raidprotect) that don't fit.
 
 To open them, click "**Configure**" next to "**Messages**" in the Automod.
 
@@ -73,14 +119,29 @@ Click a rule in "**Edit a rule…**" to set:
 
 | Setting | Effect |
 | --- | --- |
-| "**Allowed words & Exceptions**" | Allowed words never trigger the rule, even if they contain a blocked word: 100 at most, 60 characters at most each, `*` wildcards accepted. Exceptions are the roles (20 at most) and the channels or categories (25 at most) whose messages go through. A category covers all its channels. Discord can't exempt a single member: only roles and channels can be. |
+| "**Allowed words & Exceptions**" | Allowed words never trigger the rule, even if they contain a blocked word: 100 at most, 60 characters at most each, `*` wildcards accepted. Exceptions are the roles and the channels or categories (25 at most of each) whose messages go through. A category covers all its channels. Discord accepts 20 roles per rule: beyond that, the rule must be [run by RaidProtect](#rules-raidprotect). A single member can't be exempted. |
 | "**Name, message and reason**" | The rule's name, the message shown to the author of the blocked message instead of Discord's, and the reason attached to sanctions. A message specific to the rule costs it one of Discord's 6 rules, shared only with the rules that have the same message. |
 | "**Sanction**" | The RaidProtect sanction applied when the rule blocks a message. A new rule starts with a 10-minute timeout. "**None, message blocked only**" applies no sanction. If several rules block the same message, the heaviest sanction applies. |
-| "**Examples**" | Messages the rule must block, and other, similar ones it must let through. 10 at most in each list. |
+| "**Examples**" | Messages the rule must block, and other, similar ones it must let through. 10 at most in each list. When a message to let through is blocked, the screen quotes the word or regex at fault. |
 
-Under the rule's description, "**Enforcement**" says where it runs: "**Discord, rule "Messages"**", or "**Not applied**" with the reason (Discord's 6 rules are full, too many exceptions, a pattern Discord can't read).
+Under the rule's description, a line says where it runs: "**Discord, rule "Messages"**", "**RaidProtect**" with Premium, or "**Not applied**" with the reason (Discord's 6 rules are full, too many exceptions, a pattern Discord can't read).
 
-When Discord's 6 rules are full, the slots go to the oldest rules. The list flags it: disable a rule that can wait, and its slot goes to the next one when you save. If an adopted rule finds no slot, the screen warns that the original will be deleted from Discord without being replaced: make room for it, or remove it to keep the original.
+When Discord's 6 rules are full, the slots go to the oldest rules. Without Premium, the list flags it: disable a rule that can wait, and its slot goes to the next one when you save. If an adopted rule finds no slot, the screen warns that the original will be deleted from Discord without being replaced: make room for it, or remove it to keep the original.
+
+### Rules run by RaidProtect <span className="badge-premium">Premium</span> {#rules-raidprotect}
+
+With [Premium](/en/premium), a rule that doesn't fit in Discord is run by RaidProtect, with the same words, the same exceptions and the same sanction. This happens when:
+
+- Discord's 6 word rules are full;
+- the rule exempts more than 20 roles;
+- Discord can't read its pattern;
+- a [profile rule](#profile-raidprotect) has its own exceptions, or the server's profile rule belongs to an administrator or another bot.
+
+Discord blocks a message before it is sent. RaidProtect deletes it right after, and also checks edited messages. Members who have the **Administrator** or **Manage Server** permission are never targeted, as with Discord.
+
+"**Execution budget**", at the top of the list, shows the share already used by these rules. A rule that would push it over is refused: make it lighter, or disable another one. If a rule becomes too heavy to check, RaidProtect cuts it off and its screen says so: edit its pattern to restart it.
+
+If the server loses Premium, these rules are kept but no longer applied.
 
 ### Checks before saving {#rules-checks}
 
@@ -105,55 +166,6 @@ RaidProtect needs the **Manage Server** permission to create its AutoMod rules, 
 RaidProtect doesn't edit word rules created by an administrator or another bot. They are listed in "**Rules from other administrators**".
 
 Choose one in "**Adopt a rule…**" to manage it from RaidProtect: it becomes a single rule, with its words, regexes, exceptions and message, and the original is deleted once RaidProtect's rules are created.
-
-## 👤 Member profiles {#profile}
-
-The **Member profiles** rules spot problem names: symbols to climb to the top of the member list, stylized letters, other alphabets, or words and regexes of your choice. The member is **put in quarantine by Discord**: as long as their name matches, they can no longer write, react or join a voice channel. The quarantine is lifted as soon as they change their name.
-
-Discord only accepts **one profile rule per server**, with 10 regexes and 1,000 words at most. RaidProtect fits all your profile rules into it, up to **10 rules**: "**Discord profile rule**" shows the space used.
-
-To open them, click "**Configure**" next to "**Member profiles**" in the Automod.
-
-<Settings start="profileRules" />
-
-### Add a rule {#profile-add}
-
-Choose the rule type in the "**Add a rule…**" menu:
-
-| Type | What the rule spots |
-| --- | --- |
-| **Word list** | Names that contain one of the words. Same limits and same wildcards as for [messages](#rules-add). |
-| **Regex** | Names in which one of the regexes finds a match. 10 at most, in Discord's dialect. |
-| **Names at the top of the list** | Names that start with a symbol (`!`, `.`, `(`…) to climb to the top of the member list. |
-| **Special characters in the name** | Names in stylized letters (𝓐, Ⓐ, Ａ, ᴀ), which escape search and filters. |
-| **Allowed alphabets in the name** | Names written in an alphabet other than the chosen ones (Latin, Cyrillic, Greek, Hebrew, Arabic, Korean, Japanese, Chinese, Thai, Indian). Digits, punctuation and emojis always go through. |
-
-The last three are ready-made rules, maintained by RaidProtect like those for [messages](#rules-catalog).
-
-### Common settings {#profile-common}
-
-Since Discord has only one profile rule, two settings apply to all your profile rules:
-
-| Setting | Effect |
-| --- | --- |
-| "**Exempted roles**" | Their members are never put in quarantine for their name. 20 roles at most. |
-| "**Rename role**" | Given to members put in quarantine, removed as soon as their name is fixed. Give it the **Change Nickname** permission so they can fix their name themselves. |
-
-A profile rule can't have its own exceptions: set them here.
-
-:::warning
-To give the rename role, RaidProtect needs the **Manage Roles** permission, and its role must be placed above the rename role. The screen warns you if something is missing.
-:::
-
-### Rule settings {#profile-settings}
-
-Click a rule in "**Edit a rule…**" to set its name, reason and examples. A word or regex rule can also apply an "**Additional sanction**" on top of the quarantine, with the reason as its motive. "**None, quarantine only**" applies no sanction. Ready-made rules put in quarantine, without a sanction.
-
-Profile rules go through the same [checks](#rules-checks) and the same [save](#rules-save) as message rules.
-
-### An administrator's profile rule {#profile-adopt}
-
-If an administrator or another bot has already created the server's profile rule, it takes the only slot: your rules can't fit in as long as it exists. Choose it in "**Adopt the rule…**": its words and regexes become your rules, its exempted roles go into the common settings, and the original is deleted on save, just before RaidProtect's is created.
 
 ## 🔗 Other servers {#servers}
 
@@ -251,51 +263,74 @@ To only allow your partners' invites, set "**Invite**" to "**Allowlist**" and ad
 
 Each sanction and each quarantine is noted in your [moderation logs](./moderation.mdx#logs), with the server and channel concerned. A message deleted without a sanction ("**Message deleted only**") is also noted. Sanctions appear in the [sanctions history](./sanctions.mdx), with the reasons "Invite to a refused server", "Friend or group invite refused" (Premium), "Forwarded message or channel link from a refused server" or "Tag of a refused server".
 
-## 📎 File extensions {#files}
+## 👤 Member profiles {#profile}
 
-The **File extensions** filter deletes files whose extension is refused. You can block certain extensions (blocklist) or only allow certain ones (allowlist), server-wide or channel by channel. Your team (**Manage Server** or **Manage Messages** permissions) is never targeted.
+The **Member profiles** rules spot problem names: symbols to climb to the top of the member list, stylized letters, other alphabets, or words and regexes of your choice. The member is **put in quarantine by Discord**: as long as their name matches, they can no longer write, react or join a voice channel. The quarantine is lifted as soon as they change their name.
 
-Files in a forwarded message count too, and a thread follows its channel's rules.
+Discord only accepts **one profile rule per server**, with 10 regexes and 1,000 words at most. RaidProtect fits all your profile rules into it, up to **10 rules**: "**Discord profile rule**" shows the space used. With [Premium](/en/premium), RaidProtect itself [runs those](#profile-raidprotect) that don't fit.
 
-### Configuration {#files-config}
+To open them, click "**Configure**" next to "**Member profiles**" in the Automod.
 
-1. In Automod, click "**Configure**" next to "**Files**" (the File extensions filter).
-2. Enable the filter with the switch at the top right.
-3. Under "**Whole server**", choose a mode: "**Disabled**", "**Blocklist**" or "**Allowlist**".
-4. Check **groups** (Executables, Images, Videos, Audio, Archives, Documents) and/or enter other extensions separated by commas, for example `exe, msi`. The dot is optional. A rule accepts 50 free-form extensions at most, in addition to the groups.
+<Settings start="profileRules" />
 
-<Settings start="files" />
+### Add a rule {#profile-add}
+
+Choose the rule type in the "**Add a rule…**" menu:
+
+| Type | What the rule spots |
+| --- | --- |
+| **Word list** | Names that contain one of the words. Same limits and same wildcards as for [messages](#rules-add). |
+| **Regex** | Names in which one of the regexes finds a match. 10 at most, in Discord's dialect. |
+| **Hoisting** | Names that start with a symbol (`!`, `.`, `(`…) to climb to the top of the member list. |
+| **Special characters in the name** | Names in stylized letters (𝓐, Ⓐ, Ａ, ᴀ), which escape search and filters. |
+| **Allowed alphabets in the name** | Names written in an alphabet other than the chosen ones (Latin, Cyrillic, Greek, Hebrew, Arabic, Korean, Japanese, Chinese, Thai, Indian). Digits, punctuation and emojis always go through. |
+
+The last three are ready-made rules, maintained by RaidProtect like those for [messages](#rules-catalog).
+
+### Exempted roles and rename role {#profile-common}
+
+Two settings apply to all your profile rules. You choose them at the top of the "**Member profiles**" screen:
+
+| Setting | Effect |
+| --- | --- |
+| "**Exempt roles**" | Their members are never put in quarantine for their name. 20 roles at most. |
+| "**Rename role**" | Given to members put in quarantine, removed as soon as their name is fixed. With the **Change Nickname** permission, they can fix their name themselves. "**Create one for me**" creates a role that only has this permission. |
 
 :::warning
-An allowlist with no extension accepts no file: any file sent is deleted.
+To give the rename role, RaidProtect needs the **Manage Roles** permission, and its role must be placed above the rename role. A role that has moderation permissions, or that is managed by an integration, is never given. The screen warns you if there is a problem.
 :::
 
-### Rules per channel and per category {#files-channels}
+### Rule settings {#profile-settings}
 
-In the "**Add, edit or remove a channel**" selector, choose "**Add a channel**" to give a rule to a channel, a thread or a category, or an already set channel to change its rule. To remove a rule, choose the "**Delete**" mode. A category rule applies to all its channels.
+Click a rule in "**Edit a rule…**" to set its name, its reason, its allowed words and, for a word or regex rule, its examples. A word or regex rule can also apply an "**Additional sanction**" on top of the quarantine, with the reason as its motive. "**None, quarantine only**" applies no sanction. Ready-made rules put in quarantine, without a sanction.
 
-Rules add up, except for an extension named by several rules: the **most specific** rule decides (channel, then category, then server). For example, an `.exe` allowed in a channel gets through despite the server's blocklist. An extension that no rule names gets through all the rules.
+Profile rules go through the same [checks](#rules-checks) and the same [save](#rules-save) as message rules.
 
-| | Free | <span className="badge-premium">Premium</span> |
-|---|---|---|
-| **Rules per channel** | 1 (the first channel set) | 20 channels or categories |
-| **Category rule** | No | Yes |
+### Automatic renaming <span className="badge-premium">Premium</span> {#profile-rename}
 
-Without Premium, the extra rules are kept but inactive.
+With [Premium](/en/premium), RaidProtect itself can fix the nickname of a member put in quarantine, which lifts the quarantine. The "**Automatic renaming**" switch is on the screen of each of the three ready-made rules:
 
-### Corrupted files {#files-disguised}
+| Rule | What RaidProtect does |
+| --- | --- |
+| **Hoisting** | Removes the symbols at the start of the nickname. |
+| **Special characters in the name** | Replaces stylized letters with ordinary letters. |
+| **Allowed alphabets in the name** | Removes the letters from other alphabets, or uses another of the member's names (their display name or username). |
 
-A file renamed to pass itself off as an image or a video (an `.exe` renamed to `.png`) is recognized: Discord cannot read it as a real image. An allowlist always refuses it. The "**Always refuse corrupted files**" option also deletes it in all channels, even without an allowlist.
+A member is only renamed once the rule has put them in quarantine. If no suitable name can be found, they receive the [rename role](#profile-common) instead.
 
-### Sanction {#files-sanction}
+:::warning
+RaidProtect needs the **Manage Nicknames** permission to rename a member. Without it, renaming is paused and the screen says so.
+:::
 
-Each refused file is deleted along with its message. In "**Sanction for deleted messages**", also choose a sanction for its author, or "**Message deleted only**". The sanction applies at most once per minute and per member.
+### Profile rules run by RaidProtect <span className="badge-premium">Premium</span> {#profile-raidprotect}
 
-Each deleted message is noted in your [moderation logs](./moderation.mdx#logs), with the file, the channel and the extension at fault. Sanctions appear in the [sanctions history](./sanctions.mdx) with the reason "File with a refused extension".
+With [Premium](/en/premium), a profile rule can have its own exempted roles, in addition to those of all the rules: click "**Edit**" next to "**Allowed words & Exceptions**", on the rule's screen. Discord can't do this, so RaidProtect runs that rule itself, like those that don't fit in Discord's profile rule.
 
-### Exceptions {#files-ignored}
+Members' names are checked when they join and on every change. A refused name puts the member in quarantine with the [Jail role](./sanctions.mdx#jail), and it is lifted as soon as their name is no longer a problem. Without a configured Jail role, these rules put nobody in quarantine: the screen flags it.
 
-At the bottom of the screen, click "**Edit**" next to "**Exceptions**" to choose the roles and members whose files always go through, 25 at most for each selector. For a channel, give it [its own rule](#files-channels) instead.
+### An administrator's profile rule {#profile-adopt}
+
+If an administrator or another bot has already created the server's profile rule, it takes the only slot: your rules can't fit in as long as it exists (with Premium, [RaidProtect runs them](#profile-raidprotect)). Choose it in "**Adopt the rule…**": its words and regexes become your rules, its exempted roles become those of all your profile rules, and the original is deleted on save, just before RaidProtect's is created.
 
 ## 🛡️ Discord filters {#discord}
 
@@ -320,6 +355,7 @@ RaidProtect needs the **Manage Server** permission to create and edit Discord's 
 
 - "**Discord lists**": check the lists to block, "**Profanity**", "**Sexual content**" and "**Slurs**". The last two are checked by default.
 - "**Allowed words**": words that are never blocked, even if they are in a list. One word per line or comma-separated, 60 characters at most per word and 1,000 words at most. Discord's `*` wildcards are accepted.
+- "**Words allowed by RaidProtect**": words that Discord's lists wrongly block in the server's language. For French, a list allows "retard" (French for "delay") and all its forms. Check it in the allowed words window. RaidProtect keeps these lists up to date: they follow the latest version with [Premium](/en/premium), or when you click "**Update rules**" without Premium.
 - "**Most blocked words**" <span className="badge-premium">Premium</span>: the 20 words from Discord's lists that blocked the most messages over the last 30 days. Choose them in "**Allow**" to add them to your allowed words. RaidProtect only keeps the word, never the message.
 
 ### Common settings {#discord-common}

@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Prodaja ulaznica",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Slike, Ekstenzije datoteka, Poruke, Drugi poslužitelji, Profili članova, Discordovi filtri"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Izuzete uloge"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Odaberite uloge"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Uloga za preimenovanje"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Daje se članovima u karanteni, a uklanja se pri njezinu ukidanju. Mora imati dopuštenje Promjena nadimka."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Nema uloge"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Preimenovanje"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, posebni znakovi i odabrane riječi, stavljeni u karantenu putem Discorda."
   }
 }

@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "टिकट बिक्री",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "इमेज, फ़ाइल एक्सटेंशन, मैसेज, अन्य सर्वर, मेंबर प्रोफ़ाइल, Discord के फ़िल्टर"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "छूट वाले रोल"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "रोल चुनें"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "नाम बदलने का रोल"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "क्वारंटीन किए मेंबर को दिया जाता है, क्वारंटीन हटने पर वापस लिया जाता है। उसमें उपनाम बदलने की परमिशन होनी चाहिए।"
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "कोई रोल नहीं"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "नाम बदलना"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, खास अक्षर और चुने हुए शब्द, Discord के क्वारंटीन में।"
   }
 }

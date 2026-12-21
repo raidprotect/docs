@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Prodej vstupenek",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Obrázky, Přípony souborů, Zprávy, Jiné servery, Profily členů, Filtry Discordu"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Vyjmuté role"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Vyberte role"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Role pro přejmenování"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Dostanou ji členové v karanténě a po jejím ukončení se odebere. Musí mít oprávnění Změnit přezdívku."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Žádná role"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Přejmenování"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, speciální znaky a vybraná slova, dávaná Discordem do karantény."
   }
 }

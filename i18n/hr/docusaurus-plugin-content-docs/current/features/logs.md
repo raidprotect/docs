@@ -29,7 +29,7 @@ RaidProtectovi vlastiti zapisnici (kanali „**Općenito**”, „**Moderacija**
 | **Članovi** | Dolasci (sa starošću računa) i odlasci (s datumom dolaska i ulogama), izrađene ili izbrisane pozivnice, prihvaćena pravila, dodane ili uklonjene uloge, nadimci, avatari, neaktivni članovi koji su uklonjeni i boostovi. |
 | **Poruke** | Izbrisane poruke, uz podatak tko ih je izbrisao, izmijenjene poruke, skupna brisanja, prikvačene ili otkvačene poruke. |
 | **Glas** <span className="badge-premium">Premium</span> | Dolasci, odlasci s trajanjem sesije, promjene kanala, mikrofon, zvuk, kamera i dijeljenje zaslona. Radnje osoblja (utišavanje, gluhoća, premještanje, odspajanje) bilježe se zasebno, uz njihova autora. Pokrenute, izmijenjene ili završene pozornice te članovi koji preuzmu riječ ili podignu ruku. |
-| **Emojiji i reakcije** | Emojiji, naljepnice i zvukovi soundboarda koji su izrađeni, izmijenjeni ili izbrisani. Dodane ili uklonjene reakcije dostupne su samo uz [Premium](/hr/premium) i prema zadanim su postavkama odznačene. |
+| **Emojiji i reakcije** | Emojiji, naljepnice i zvukovi soundboarda koji su izrađeni, izmijenjeni ili izbrisani. Slika emojija prikazuje se pokraj zapisa kad je emoji izrađen ili izmijenjen. Dodane ili uklonjene reakcije dostupne su samo uz [Premium](/hr/premium) i prema zadanim su postavkama odznačene. |
 
 Izmijenjena poruka prikazuje stanje prije i poslije. Kod duge poruke prikazuju se samo promijenjeni retci.
 

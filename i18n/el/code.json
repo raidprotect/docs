@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Έκδοση εισιτηρίων",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Εικόνες, Επεκτάσεις αρχείων, Μηνύματα, Άλλοι διακομιστές, Προφίλ μελών, Φίλτρα του Discord"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Εξαιρούμενοι ρόλοι"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Επιλέξτε ρόλους"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Ρόλος μετονομασίας"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Δίνεται στα μέλη σε καραντίνα και αφαιρείται με την άρση. Πρέπει να έχει το δικαίωμα Αλλαγή ψευδωνύμου."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Κανένας ρόλος"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Μετονομασία"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, ειδικοί χαρακτήρες και επιλεγμένες λέξεις, σε καραντίνα από το Discord."
   }
 }

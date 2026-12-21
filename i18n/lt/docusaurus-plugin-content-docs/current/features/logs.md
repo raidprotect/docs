@@ -29,7 +29,7 @@ Paties RaidProtect žurnalai (kanalai „**Bendra**“, „**Moderavimas**“ ir
 | **Nariai** | Atvykimai (su paskyros amžiumi) ir išvykimai (su atvykimo data ir rolėmis), sukurti ar ištrinti kvietimai, priimtos taisyklės, pridėtos ar pašalintos rolės, slapyvardžiai, avatarai, pašalinti neaktyvūs nariai ir boostai. |
 | **Žinutės** | Ištrintos žinutės su informacija, kas jas ištrynė, redaguotos žinutės, masiniai ištrynimai, prisegtos ar atsegtos žinutės. |
 | **Balsas** <span className="badge-premium">Premium</span> | Prisijungimai, išėjimai su sesijos trukme, kanalo keitimai, mikrofonas, garsas, kamera ir ekrano bendrinimas. Komandos veiksmai (nutildymas, garso išjungimas, perkėlimas, atjungimas) rodomi atskirai, nurodant jų autorių. Pradėtos, pakeistos ar baigtos scenos bei nariai, kurie pradeda kalbėti arba pakelia ranką. |
-| **Emoji ir reakcijos** | Sukurti, pakeisti ar ištrinti emoji, lipdukai ir Soundboard garsai. Pridėtos ar pašalintos reakcijos prieinamos tik su [Premium](/lt/premium) ir pagal numatytuosius nustatymus nepažymėtos. |
+| **Emoji ir reakcijos** | Sukurti, pakeisti ar ištrinti emoji, lipdukai ir Soundboard garsai. Kai emoji sukuriamas arba pakeičiamas, šalia žurnalo įrašo rodomas jo vaizdas. Pridėtos ar pašalintos reakcijos prieinamos tik su [Premium](/lt/premium) ir pagal numatytuosius nustatymus nepažymėtos. |
 
 Redaguota žinutė rodoma prieš ir po pakeitimo. Ilgoje žinutėje rodomos tik pakeistos eilutės.
 

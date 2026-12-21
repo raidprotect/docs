@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** RaidProtect zbiera filtry, które automatycznie usuwają niechciane treści zaraz po opublikowaniu. Każdy filtr ma własną karę dla autora wiadomości.
 
-Filtry wyświetlają się w kolejności Obrazy, Wiadomości, Profile członków, Inne serwery, Pliki, a potem Filtry Discorda.
+Filtry wyświetlają się w kolejności Obrazy, Pliki, Wiadomości, Inne serwery, Profile członków, a potem Filtry Discorda.
 
 Aby go otworzyć:
 
@@ -27,11 +27,57 @@ Filtr **Obrazy** usuwa znane obrazy oszustw (oszustwa kryptowalutowe, fałszywe 
 
 Wszystkie szczegóły, kara i katalog obrazów są na stronie [Obrazy oszustw](./scam-images.md).
 
+## 📎 Rozszerzenia plików {#files}
+
+Filtr **Rozszerzenia plików** usuwa pliki z zabronionym rozszerzeniem. Możesz zablokować niektóre rozszerzenia (czarna lista) albo dopuścić tylko wybrane (biała lista), na całym serwerze lub kanał po kanale. Twój zespół (uprawnienia **Zarządzaj serwerem** lub **Zarządzaj wiadomościami**) nigdy nie jest brany na cel.
+
+Pliki z przekazanej wiadomości też się liczą, a wątek stosuje reguły swojego kanału.
+
+### Konfiguracja {#files-config}
+
+1. W Automod kliknij „**Konfiguruj**” obok „**Pliki**” (filtr Rozszerzenia plików).
+2. Włącz filtr przełącznikiem w prawym górnym rogu.
+3. W „**Cały serwer**” wybierz tryb: „**Wyłączone**”, „**Czarna lista**” lub „**Biała lista**”.
+4. Zaznacz **grupy** (Pliki wykonywalne, Obrazy, Wideo, Audio, Archiwa, Dokumenty) i/lub wpisz inne rozszerzenia oddzielone przecinkami, na przykład `exe, msi`. Kropka jest opcjonalna. Jedna reguła przyjmuje najwyżej 50 dowolnych rozszerzeń, oprócz grup.
+
+<Settings start="files" />
+
+:::warning
+Biała lista bez rozszerzeń nie przyjmuje żadnego pliku: każdy wysłany plik jest usuwany.
+:::
+
+### Reguły dla kanałów i kategorii {#files-channels}
+
+W selektorze „**Dodaj, zmień lub usuń kanał**” wybierz „**Dodaj kanał**”, aby nadać regułę kanałowi, wątkowi lub kategorii, albo wybierz kanał już ustawiony, aby zmienić jego regułę. Aby usunąć regułę, wybierz tryb „**Usuń**”. Reguła kategorii obowiązuje na wszystkich jej kanałach.
+
+Reguły się sumują, z wyjątkiem rozszerzenia wymienionego przez kilka reguł: decyduje reguła **najbardziej szczegółowa** (kanał, potem kategoria, potem serwer). Na przykład `.exe` dozwolony na kanale przechodzi mimo czarnej listy serwera. Rozszerzenie, którego nie wymienia żadna reguła, przechodzi przez wszystkie reguły.
+
+| | Darmowe | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Reguły dla kanałów** | 1 (pierwszy ustawiony kanał) | 20 kanałów lub kategorii |
+| **Reguła kategorii** | Nie | Tak |
+
+Bez Premium nadmiarowe reguły są zachowane, ale nieaktywne.
+
+### Uszkodzone pliki {#files-disguised}
+
+Plik, któremu zmieniono nazwę, aby udawał obraz lub film (`.exe` przemianowany na `.png`), jest rozpoznawany: Discord nie potrafi odczytać go jako prawdziwego obrazu. Biała lista zawsze go odrzuca. Opcja „**Zawsze odrzucaj uszkodzone pliki**” usuwa go też na wszystkich kanałach, nawet bez białej listy.
+
+### Kara {#files-sanction}
+
+Każdy odrzucony plik jest usuwany razem z wiadomością. W „**Kara za usunięte wiadomości**” wybierz dodatkowo karę dla jej autora albo „**Tylko usunięcie wiadomości**”. Kara jest nakładana najwyżej raz na minutę dla członka.
+
+Każda usunięta wiadomość jest odnotowywana w Twoich [logach moderacji](./moderation.mdx#logs), z plikiem, kanałem i rozszerzeniem, którego dotyczy. Kary pojawiają się w [historii kar](./sanctions.mdx) z powodem „Plik z niedozwolonym rozszerzeniem”.
+
+### Wyjątki {#files-ignored}
+
+Na dole ekranu kliknij „**Edytuj**” obok „**Wyjątki**”, aby wybrać role i członków, których pliki zawsze przechodzą, maksymalnie 25 dla każdego selektora. Dla kanału lepiej nadaj mu [własną regułę](#files-channels).
+
 ## ✉️ Wiadomości {#rules}
 
 Reguły **Wiadomości** blokują w wiadomościach słowa, regexy lub [gotowe reguły](#rules-catalog) RaidProtect. Podobnie jak [Filtry Discorda](#discord), przechodzą przez AutoMod Discorda: wiadomość jest blokowana, zanim zostanie wysłana.
 
-Discord przyjmuje tylko 6 reguł słów na serwer. RaidProtect mieści w nich wszystkie Twoje reguły, do **25 reguł**: „**Miejsce w Discordzie**” pokazuje, ile z 6 jest zajętych, łącznie z regułami innych administratorów lub innych botów.
+Discord przyjmuje tylko 6 reguł słów na serwer. RaidProtect mieści w nich wszystkie Twoje reguły, do **25 reguł**: „**Miejsce w Discordzie**” pokazuje, ile z 6 jest zajętych, łącznie z regułami innych administratorów lub innych botów. Z [Premium](/pl/premium) RaidProtect [sam stosuje](#rules-raidprotect) reguły, które się tam nie mieszczą.
 
 Aby je otworzyć, kliknij „**Konfiguruj**” obok „**Wiadomości**” w Automodzie.
 
@@ -73,14 +119,29 @@ Kliknij regułę w „**Edytuj regułę…**”, aby ustawić:
 
 | Ustawienie | Działanie |
 | --- | --- |
-| „**Dozwolone słowa i wyjątki**” | Dozwolone słowa nigdy nie uruchamiają reguły, nawet jeśli zawierają zablokowane słowo: co najwyżej 100, każde co najwyżej 60 znaków, dżokery `*` są akceptowane. Wyjątki to role (co najwyżej 20) oraz kanały lub kategorie (co najwyżej 25), których wiadomości przechodzą. Kategoria obejmuje wszystkie swoje kanały. Discord nie potrafi wykluczyć pojedynczego członka: wykluczyć można tylko role i kanały. |
+| „**Dozwolone słowa i wyjątki**” | Dozwolone słowa nigdy nie uruchamiają reguły, nawet jeśli zawierają zablokowane słowo: co najwyżej 100, każde co najwyżej 60 znaków, dżokery `*` są akceptowane. Wyjątki to role oraz kanały lub kategorie (co najwyżej 25 każdego rodzaju), których wiadomości przechodzą. Kategoria obejmuje wszystkie swoje kanały. Discord przyjmuje 20 ról na regułę: powyżej tej liczby regułę musi [stosować RaidProtect](#rules-raidprotect). Pojedynczego członka nie można wykluczyć. |
 | „**Nazwa, komunikat i powód**” | Nazwa reguły, komunikat wyświetlany autorowi zablokowanej wiadomości zamiast komunikatu Discorda oraz powód dołączany do kar. Własny komunikat kosztuje regułę jedną z 6 reguł Discorda, dzieloną tylko z regułami o tym samym komunikacie. |
 | „**Kara**” | Kara RaidProtect nakładana, gdy reguła blokuje wiadomość. Nowa reguła zaczyna od timeoutu na 10 minut. „**Brak, tylko zablokowana wiadomość**” nie nakłada kary. Jeśli kilka reguł blokuje tę samą wiadomość, stosowana jest najcięższa kara. |
-| „**Przykłady**” | Wiadomości, które reguła musi blokować, oraz inne, podobne, które musi przepuszczać. Co najwyżej 10 na każdej liście. |
+| „**Przykłady**” | Wiadomości, które reguła musi blokować, oraz inne, podobne, które musi przepuszczać. Co najwyżej 10 na każdej liście. Gdy wiadomość do przepuszczenia zostaje zablokowana, ekran podaje słowo lub regex, które to spowodowały. |
 
-Pod opisem reguły „**Wykonanie**” mówi, gdzie ona działa: „**Discord, reguła „Wiadomości”**” albo „**Niestosowana**” z powodem (6 reguł Discorda jest zajętych, za dużo wyjątków, wzorzec, którego Discord nie potrafi odczytać).
+Pod opisem reguły osobna linia mówi, gdzie ona działa: „**Discord, reguła „Wiadomości”**”, „**RaidProtect**” z Premium albo „**Niestosowana**” z powodem (6 reguł Discorda jest zajętych, za dużo wyjątków, wzorzec, którego Discord nie potrafi odczytać).
 
-Gdy 6 reguł Discorda jest zajętych, miejsca przypadają najstarszym regułom. Lista to sygnalizuje: wyłącz regułę, która może poczekać, a jej miejsce wróci do następnej przy zapisie. Jeśli przejęta reguła nie znajdzie miejsca, ekran ostrzeże, że oryginał zostanie usunięty z Discorda bez zastąpienia: zrób dla niej miejsce albo usuń ją, aby zachować oryginał.
+Gdy 6 reguł Discorda jest zajętych, miejsca przypadają najstarszym regułom. Bez Premium lista to sygnalizuje: wyłącz regułę, która może poczekać, a jej miejsce wróci do następnej przy zapisie. Jeśli przejęta reguła nie znajdzie miejsca, ekran ostrzeże, że oryginał zostanie usunięty z Discorda bez zastąpienia: zrób dla niej miejsce albo usuń ją, aby zachować oryginał.
+
+### Reguły stosowane przez RaidProtect <span className="badge-premium">Premium</span> {#rules-raidprotect}
+
+Z [Premium](/pl/premium) regułę, która nie mieści się w Discordzie, stosuje RaidProtect, z tymi samymi słowami, tymi samymi wyjątkami i tą samą karą. Dzieje się tak, gdy:
+
+- 6 reguł słów Discorda jest zajętych;
+- reguła wyklucza więcej niż 20 ról;
+- Discord nie potrafi odczytać jej wzorca;
+- [reguła profilu](#profile-raidprotect) ma własne wyjątki albo reguła profilu serwera należy do administratora lub innego bota.
+
+Discord blokuje wiadomość, zanim zostanie wysłana. RaidProtect usuwa ją tuż po wysłaniu i sprawdza też edytowane wiadomości. Reguły nigdy nie dotyczą członków z uprawnieniem **Administrator** lub **Zarządzaj serwerem**, tak jak w Discordzie.
+
+„**Budżet wykonania**” u góry listy pokazuje, jaką jego część już wykorzystują te reguły. Reguła, która by go przekroczyła, jest odrzucana: uprość ją albo wyłącz inną. Jeśli sprawdzanie reguły stanie się zbyt obciążające, RaidProtect ją wyłącza, a jej ekran o tym informuje: zmień jej wzorzec, aby uruchomić ją ponownie.
+
+Jeśli serwer straci Premium, te reguły zostają zachowane, ale nie są już stosowane.
 
 ### Sprawdzanie przed zapisaniem {#rules-checks}
 
@@ -105,55 +166,6 @@ RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**, aby tworzyć swoje r
 RaidProtect nie zmienia reguł słów utworzonych przez administratora lub innego bota. Są wymienione w „**Reguły innych administratorów**”.
 
 Wybierz jedną z nich w „**Przejmij regułę…**”, aby zarządzać nią z RaidProtect: staje się jedną regułą, ze swoimi słowami, regexami, wyjątkami i komunikatem, a oryginał jest usuwany po utworzeniu reguł RaidProtect.
-
-## 👤 Profile członków {#profile}
-
-Reguły **Profile członków** wychwytują nazwy, które sprawiają problem: symbole pozwalające wskoczyć na górę listy członków, stylizowane litery, inne alfabety albo słowa i regexy według Twojego wyboru. Członek zostaje **objęty kwarantanną przez Discord**: dopóki jego nazwa pasuje, nie może pisać, reagować ani dołączać do kanału głosowego. Kwarantanna kończy się, gdy tylko zmieni nazwę.
-
-Discord przyjmuje tylko **jedną regułę profilu na serwer**, z co najwyżej 10 regexami i 1 000 słów. RaidProtect mieści w niej wszystkie Twoje reguły profili, do **10 reguł**: „**Reguła profilu w Discordzie**” pokazuje zajęte miejsce.
-
-Aby je otworzyć, kliknij „**Konfiguruj**” obok „**Profile członków**” w Automodzie.
-
-<Settings start="profileRules" />
-
-### Dodaj regułę {#profile-add}
-
-Wybierz typ reguły w menu „**Dodaj regułę…**”:
-
-| Typ | Co wychwytuje reguła |
-| --- | --- |
-| **Lista słów** | Nazwy, które zawierają jedno ze słów. Te same limity i te same dżokery co dla [wiadomości](#rules-add). |
-| **Regex** | Nazwy, w których jeden z regexów znajduje fragment. Co najwyżej 10, w dialekcie Discorda. |
-| **Nazwy na górze listy** | Nazwy zaczynające się od symbolu (`!`, `.`, `(`…), aby wskoczyć na górę listy członków. |
-| **Znaki specjalne w nazwie** | Nazwy ze stylizowanych liter (𝓐, Ⓐ, Ａ, ᴀ), które umykają wyszukiwaniu i filtrom. |
-| **Dozwolone alfabety w nazwie** | Nazwy w innym alfabecie niż wybrane (łaciński, cyrylica, grecki, hebrajski, arabski, koreański, japoński, chiński, tajski, indyjski). Cyfry, interpunkcja i emoji zawsze przechodzą. |
-
-Ostatnie trzy to gotowe reguły, utrzymywane przez RaidProtect tak jak te dla [wiadomości](#rules-catalog).
-
-### Ustawienia wspólne {#profile-common}
-
-Ponieważ Discord ma tylko jedną regułę profilu, dwa ustawienia dotyczą wszystkich Twoich reguł profili:
-
-| Ustawienie | Działanie |
-| --- | --- |
-| „**Wykluczone role**” | Ich członkowie nigdy nie trafiają do kwarantanny z powodu nazwy. Co najwyżej 20 ról. |
-| „**Rola do zmiany nazwy**” | Nadawana członkom w kwarantannie i zabierana, gdy tylko ich nazwa zostanie poprawiona. Nadaj jej uprawnienie **Zmień pseudonim**, aby mogli sami poprawić swoją nazwę. |
-
-Reguła profilu nie może mieć własnych wyjątków: ustaw je tutaj.
-
-:::warning
-Aby nadać rolę do zmiany nazwy, RaidProtect potrzebuje uprawnienia **Zarządzaj rolami**, a jego rola musi być umieszczona nad rolą do zmiany nazwy. Ekran ostrzega, jeśli czegoś brakuje.
-:::
-
-### Ustawienia reguły {#profile-settings}
-
-Kliknij regułę w „**Edytuj regułę…**”, aby ustawić jej nazwę, powód i przykłady. Reguła słów lub regexów może też nałożyć „**Dodatkową karę**” oprócz kwarantanny, z powodem jako uzasadnieniem. „**Brak, tylko kwarantanna**” nie nakłada kary. Gotowe reguły nakładają kwarantannę, bez kary.
-
-Reguły profili przechodzą przez te same [sprawdzenia](#rules-checks) i ten sam [zapis](#rules-save) co reguły dla wiadomości.
-
-### Reguła profilu administratora {#profile-adopt}
-
-Jeśli administrator lub inny bot utworzył już regułę profilu serwera, zajmuje ona jedyne miejsce: Twoje reguły się nie zmieszczą, dopóki istnieje. Wybierz ją w „**Przejmij regułę…**”: jej słowa i regexy stają się Twoimi regułami, jej wykluczone role trafiają do ustawień wspólnych, a oryginał jest usuwany przy zapisie, tuż przed utworzeniem reguły RaidProtect.
 
 ## 🔗 Inne serwery {#servers}
 
@@ -251,51 +263,74 @@ Aby zezwolić tylko na zaproszenia swoich partnerów, ustaw „**Zaproszenie**�
 
 Każda kara i każda kwarantanna są odnotowywane w Twoich [logach moderacji](./moderation.mdx#logs), z danym serwerem i kanałem. Wiadomość usunięta bez kary („**Tylko usunięcie wiadomości**”) też jest odnotowywana. Kary pojawiają się w [historii kar](./sanctions.mdx), z powodami „Odrzucono zaproszenie na serwer”, „Odrzucono zaproszenie do znajomych lub grupy” (Premium), „Odrzucono przekazaną wiadomość, link do kanału lub wydarzenia serwera” albo „Odrzucono tag serwera”.
 
-## 📎 Rozszerzenia plików {#files}
+## 👤 Profile członków {#profile}
 
-Filtr **Rozszerzenia plików** usuwa pliki z zabronionym rozszerzeniem. Możesz zablokować niektóre rozszerzenia (czarna lista) albo dopuścić tylko wybrane (biała lista), na całym serwerze lub kanał po kanale. Twój zespół (uprawnienia **Zarządzaj serwerem** lub **Zarządzaj wiadomościami**) nigdy nie jest brany na cel.
+Reguły **Profile członków** wychwytują nazwy, które sprawiają problem: symbole pozwalające wskoczyć na górę listy członków, stylizowane litery, inne alfabety albo słowa i regexy według Twojego wyboru. Członek zostaje **objęty kwarantanną przez Discord**: dopóki jego nazwa pasuje, nie może pisać, reagować ani dołączać do kanału głosowego. Kwarantanna kończy się, gdy tylko zmieni nazwę.
 
-Pliki z przekazanej wiadomości też się liczą, a wątek stosuje reguły swojego kanału.
+Discord przyjmuje tylko **jedną regułę profilu na serwer**, z co najwyżej 10 regexami i 1 000 słów. RaidProtect mieści w niej wszystkie Twoje reguły profili, do **10 reguł**: „**Reguła profilu w Discordzie**” pokazuje zajęte miejsce. Z [Premium](/pl/premium) RaidProtect [sam stosuje](#profile-raidprotect) te, które się tam nie mieszczą.
 
-### Konfiguracja {#files-config}
+Aby je otworzyć, kliknij „**Konfiguruj**” obok „**Profile członków**” w Automodzie.
 
-1. W Automod kliknij „**Konfiguruj**” obok „**Pliki**” (filtr Rozszerzenia plików).
-2. Włącz filtr przełącznikiem w prawym górnym rogu.
-3. W „**Cały serwer**” wybierz tryb: „**Wyłączone**”, „**Czarna lista**” lub „**Biała lista**”.
-4. Zaznacz **grupy** (Pliki wykonywalne, Obrazy, Wideo, Audio, Archiwa, Dokumenty) i/lub wpisz inne rozszerzenia oddzielone przecinkami, na przykład `exe, msi`. Kropka jest opcjonalna. Jedna reguła przyjmuje najwyżej 50 dowolnych rozszerzeń, oprócz grup.
+<Settings start="profileRules" />
 
-<Settings start="files" />
+### Dodaj regułę {#profile-add}
+
+Wybierz typ reguły w menu „**Dodaj regułę…**”:
+
+| Typ | Co wychwytuje reguła |
+| --- | --- |
+| **Lista słów** | Nazwy, które zawierają jedno ze słów. Te same limity i te same dżokery co dla [wiadomości](#rules-add). |
+| **Regex** | Nazwy, w których jeden z regexów znajduje fragment. Co najwyżej 10, w dialekcie Discorda. |
+| **Hoisting** | Nazwy zaczynające się od symbolu (`!`, `.`, `(`…), aby wskoczyć na górę listy członków. |
+| **Znaki specjalne w nazwie** | Nazwy ze stylizowanych liter (𝓐, Ⓐ, Ａ, ᴀ), które umykają wyszukiwaniu i filtrom. |
+| **Dozwolone alfabety w nazwie** | Nazwy w innym alfabecie niż wybrane (łaciński, cyrylica, grecki, hebrajski, arabski, koreański, japoński, chiński, tajski, indyjski). Cyfry, interpunkcja i emoji zawsze przechodzą. |
+
+Ostatnie trzy to gotowe reguły, utrzymywane przez RaidProtect tak jak te dla [wiadomości](#rules-catalog).
+
+### Wykluczone role i rola do zmiany nazwy {#profile-common}
+
+Dwa ustawienia dotyczą wszystkich Twoich reguł profili. Wybierasz je u góry ekranu „**Profile członków**”:
+
+| Ustawienie | Działanie |
+| --- | --- |
+| „**Wykluczone role**” | Ich członkowie nigdy nie trafiają do kwarantanny z powodu nazwy. Co najwyżej 20 ról. |
+| „**Rola zmiany pseudonimu**” | Nadawana członkom w kwarantannie i zabierana, gdy tylko ich nazwa zostanie poprawiona. Z uprawnieniem **Zmień pseudonim** mogą sami poprawić swoją nazwę. „**Utwórz dla mnie**” tworzy rolę, która ma tylko to uprawnienie. |
 
 :::warning
-Biała lista bez rozszerzeń nie przyjmuje żadnego pliku: każdy wysłany plik jest usuwany.
+Aby nadać rolę do zmiany nazwy, RaidProtect potrzebuje uprawnienia **Zarządzaj rolami**, a jego rola musi być umieszczona nad rolą do zmiany nazwy. Rola z uprawnieniami moderacyjnymi lub zarządzana przez integrację nigdy nie jest nadawana. Ekran ostrzega, jeśli jest jakiś problem.
 :::
 
-### Reguły dla kanałów i kategorii {#files-channels}
+### Ustawienia reguły {#profile-settings}
 
-W selektorze „**Dodaj, zmień lub usuń kanał**” wybierz „**Dodaj kanał**”, aby nadać regułę kanałowi, wątkowi lub kategorii, albo wybierz kanał już ustawiony, aby zmienić jego regułę. Aby usunąć regułę, wybierz tryb „**Usuń**”. Reguła kategorii obowiązuje na wszystkich jej kanałach.
+Kliknij regułę w „**Edytuj regułę…**”, aby ustawić jej nazwę, powód, dozwolone słowa, a w przypadku reguły słów lub regexów także przykłady. Reguła słów lub regexów może też nałożyć „**Dodatkową karę**” oprócz kwarantanny, z powodem jako uzasadnieniem. „**Brak, tylko kwarantanna**” nie nakłada kary. Gotowe reguły nakładają kwarantannę, bez kary.
 
-Reguły się sumują, z wyjątkiem rozszerzenia wymienionego przez kilka reguł: decyduje reguła **najbardziej szczegółowa** (kanał, potem kategoria, potem serwer). Na przykład `.exe` dozwolony na kanale przechodzi mimo czarnej listy serwera. Rozszerzenie, którego nie wymienia żadna reguła, przechodzi przez wszystkie reguły.
+Reguły profili przechodzą przez te same [sprawdzenia](#rules-checks) i ten sam [zapis](#rules-save) co reguły dla wiadomości.
 
-| | Darmowe | <span className="badge-premium">Premium</span> |
-|---|---|---|
-| **Reguły dla kanałów** | 1 (pierwszy ustawiony kanał) | 20 kanałów lub kategorii |
-| **Reguła kategorii** | Nie | Tak |
+### Automatyczna zmiana pseudonimu <span className="badge-premium">Premium</span> {#profile-rename}
 
-Bez Premium nadmiarowe reguły są zachowane, ale nieaktywne.
+Z [Premium](/pl/premium) RaidProtect może sam poprawić pseudonim członka objętego kwarantanną, co kończy kwarantannę. Przełącznik „**Automatyczna zmiana pseudonimu**” znajduje się na ekranie każdej z trzech gotowych reguł:
 
-### Uszkodzone pliki {#files-disguised}
+| Reguła | Co robi RaidProtect |
+| --- | --- |
+| **Hoisting** | Usuwa symbole z początku pseudonimu. |
+| **Znaki specjalne w nazwie** | Zamienia stylizowane litery na zwykłe. |
+| **Dozwolone alfabety w nazwie** | Usuwa litery z innych alfabetów albo przyjmuje inną nazwę członka (nazwę wyświetlaną lub nazwę użytkownika). |
 
-Plik, któremu zmieniono nazwę, aby udawał obraz lub film (`.exe` przemianowany na `.png`), jest rozpoznawany: Discord nie potrafi odczytać go jako prawdziwego obrazu. Biała lista zawsze go odrzuca. Opcja „**Zawsze odrzucaj uszkodzone pliki**” usuwa go też na wszystkich kanałach, nawet bez białej listy.
+Pseudonim członka zmienia się dopiero wtedy, gdy reguła obejmie go kwarantanną. Jeśli nie da się znaleźć poprawnej nazwy, członek dostaje zamiast tego [rolę do zmiany nazwy](#profile-common).
 
-### Kara {#files-sanction}
+:::warning
+RaidProtect potrzebuje uprawnienia **Zarządzaj pseudonimami**, aby zmienić pseudonim członka. Bez niego automatyczna zmiana jest wstrzymana, a ekran o tym informuje.
+:::
 
-Każdy odrzucony plik jest usuwany razem z wiadomością. W „**Kara za usunięte wiadomości**” wybierz dodatkowo karę dla jej autora albo „**Tylko usunięcie wiadomości**”. Kara jest nakładana najwyżej raz na minutę dla członka.
+### Reguły profilu stosowane przez RaidProtect <span className="badge-premium">Premium</span> {#profile-raidprotect}
 
-Każda usunięta wiadomość jest odnotowywana w Twoich [logach moderacji](./moderation.mdx#logs), z plikiem, kanałem i rozszerzeniem, którego dotyczy. Kary pojawiają się w [historii kar](./sanctions.mdx) z powodem „Plik z niedozwolonym rozszerzeniem”.
+Z [Premium](/pl/premium) reguła profilu może mieć własne wykluczone role, oprócz tych wspólnych dla wszystkich reguł: kliknij „**Edytuj**” obok „**Dozwolone słowa i wyjątki**” na ekranie reguły. Discord tego nie potrafi, więc RaidProtect stosuje tę regułę sam, tak jak te, które nie mieszczą się w regule profilu Discorda.
 
-### Wyjątki {#files-ignored}
+Nazwy członków są sprawdzane przy dołączeniu i przy każdej zmianie. Niedozwolona nazwa obejmuje członka kwarantanną za pomocą [roli jail](./sanctions.mdx#jail), a kwarantanna kończy się, gdy tylko nazwa przestaje sprawiać problem. Bez skonfigurowanej roli jail te reguły nie obejmują nikogo kwarantanną: ekran to sygnalizuje.
 
-Na dole ekranu kliknij „**Edytuj**” obok „**Wyjątki**”, aby wybrać role i członków, których pliki zawsze przechodzą, maksymalnie 25 dla każdego selektora. Dla kanału lepiej nadaj mu [własną regułę](#files-channels).
+### Reguła profilu administratora {#profile-adopt}
+
+Jeśli administrator lub inny bot utworzył już regułę profilu serwera, zajmuje ona jedyne miejsce: Twoje reguły się nie zmieszczą, dopóki istnieje (z Premium [stosuje je RaidProtect](#profile-raidprotect)). Wybierz ją w „**Przejmij regułę…**”: jej słowa i regexy stają się Twoimi regułami, jej wykluczone role stają się wykluczone ze wszystkich Twoich reguł profili, a oryginał jest usuwany przy zapisie, tuż przed utworzeniem reguły RaidProtect.
 
 ## 🛡️ Filtry Discorda {#discord}
 
@@ -320,6 +355,7 @@ RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**, aby tworzyć i zmien
 
 - „**Listy Discorda**”: zaznacz listy do blokowania: „**Wulgaryzmy**”, „**Treści seksualne**” i „**Obelgi i wyzwiska**”. Dwie ostatnie są domyślnie zaznaczone.
 - „**Dozwolone słowa**”: słowa nigdy niezablokowane, nawet jeśli są na liście. Jedno słowo na linię lub po przecinku, co najwyżej 60 znaków na słowo i co najwyżej 1 000 słów. Dżokery `*` Discorda są akceptowane.
+- „**Słowa dozwolone przez RaidProtect**”: słowa, które listy Discorda błędnie blokują w języku serwera. W przypadku francuskiego jedna lista dozwala słowo „retard” („spóźnienie”) i wszystkie jego formy: Discord bierze je za obelgę. Zaznacz ją w oknie dozwolonych słów. RaidProtect dba o aktualność tych list: przechodzą na najnowszą wersję z [Premium](/pl/premium) albo gdy klikniesz „**Zaktualizuj reguły**” bez Premium.
 - „**Najczęściej blokowane słowa**” <span className="badge-premium">Premium</span>: 20 słów z list Discorda, które zablokowały najwięcej wiadomości w ciągu ostatnich 30 dni. Wybierz je w „**Dozwól**”, aby dodać je do dozwolonych słów. RaidProtect zachowuje tylko słowo, nigdy wiadomość.
 
 ### Ustawienia wspólne {#discord-common}

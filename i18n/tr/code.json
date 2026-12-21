@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Bilet satışı",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Görseller, Dosya uzantıları, Mesajlar, Diğer sunucular, Üye profilleri, Discord filtreleri"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Muaf roller"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Rol seçin"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Yeniden adlandırma rolü"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Karantinadaki üyelere verilir, karantina kalkınca geri alınır. Takma Adı Değiştir izni olmalıdır."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Rol yok"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Yeniden adlandırma"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, özel karakterler ve seçilen kelimeler, Discord tarafından karantinaya alınır."
   }
 }

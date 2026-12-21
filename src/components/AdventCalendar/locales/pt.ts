@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "Uma regra sobre as mensagens reúne palavras e regex, e a regra Links pega os links sem https://.",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "O AutoMod está completo",
+      items: [
+        "O [cargo de renomeação](/docs/features/automod#profile-common) é escolhido na tela dos perfis, e o RaidProtect pode criá-lo para você.",
+        "As [palavras permitidas pelo RaidProtect](/docs/features/automod#discord-words) deixam passar as que o Discord bloqueia por engano.",
+        "A [renomeação automática](/docs/features/automod#profile-rename) corrige o apelido dos membros colocados em quarentena por causa do nome (Premium).",
+        "Quando as vagas do Discord estão cheias, o próprio RaidProtect [aplica suas regras](/docs/features/automod#rules-raidprotect) (Premium).",
+      ],
+    },
   },
 };
 

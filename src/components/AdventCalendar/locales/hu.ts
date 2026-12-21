@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "Egy üzenetszabály szavakat és regexeket is egyesít, a Hivatkozások szabály pedig a https:// nélküli hivatkozásokat is elkapja.",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "Teljes az AutoMod",
+      items: [
+        "Az [átnevezési szerepkör](/docs/features/automod#profile-common) a profilok képernyőjén választható ki, és a RaidProtect létre is hozhatja helyetted.",
+        "[A RaidProtect által engedélyezett szavak](/docs/features/automod#discord-words) átengedik azt, amit a Discord tévesen blokkol.",
+        "Az [automatikus átnevezés](/docs/features/automod#profile-rename) kijavítja a nevük miatt karanténba tett tagok becenevét (Prémium).",
+        "Ha a Discordnál betelnek a helyek, a RaidProtect [maga alkalmazza a szabályaidat](/docs/features/automod#rules-raidprotect) (Prémium).",
+      ],
+    },
   },
 };
 

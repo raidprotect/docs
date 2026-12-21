@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新的详细列表。
 
+## 3.15.0 Automod Update（2026/12/21） {#3-15-0}
+
+在降临节日历的第 21 天，AutoMod 已全部完成。
+
+- 被豁免的身份组和[改名身份组](./features/automod.md#profile-common)可直接在成员资料界面中选择。RaidProtect 可以为您创建改名身份组。
+- [RaidProtect 允许的词语](./features/automod.md#discord-words)：被 Discord 误拦的词语列表，可在标记词语中勾选。第一个列表允许法语中的“retard”（意为“迟到、延误”）及其变体。
+- [示例](./features/automod.md#rules-settings)：当应放行的消息被拦截时，界面会指出是哪个词语或正则表达式造成的。
+- [Automod](./features/automod.md)：过滤器按新的顺序显示（图片、文件、消息、其他服务器、成员资料、Discord 过滤器），每条现成规则都有自己的图标。“列表顶部的名称”规则现在名为“Hoisting”。
+- [自动改名](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>：当资料规则隔离某位成员时，RaidProtect 会修正其昵称（开头的符号、花式字母、其他文字）。每条规则单独启用。
+- [由 RaidProtect 执行的规则](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>：当 Discord 的名额已满或规则的例外过多时，由 RaidProtect 自己执行。
+- 资料规则可以有[自己的豁免角色](./features/automod.md#profile-raidprotect) <span className="badge-premium">Premium</span>。
+- [日志](./features/logs.md#families)：表情符号被创建或修改时，日志旁会显示它的图片。
+- 对第 [17](#3-11-0)、[19](#3-13-0) 和 [20](#3-14-0) 天的 AutoMod 新功能的最后修复。
+- 一些修复，让速度更快并避免错误。
+
 ## 3.14.0 成员资料（2026/12/20） {#3-14-0}
 
 在降临节日历的第 20 天，AutoMod 也会留意成员的名称。

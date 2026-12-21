@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "กฎข้อความหนึ่งกฎรวมทั้งคำและ regex และกฎลิงก์จับลิงก์ที่ไม่มี https:// ด้วย",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "AutoMod สมบูรณ์แล้ว",
+      items: [
+        "[บทบาทสำหรับเปลี่ยนชื่อ](/docs/features/automod#profile-common)เลือกได้ในหน้าจอโปรไฟล์ และ RaidProtect สร้างให้คุณได้",
+        "[คำที่ RaidProtect อนุญาต](/docs/features/automod#discord-words)ช่วยให้คำที่ Discord บล็อกผิดพลาดผ่านได้",
+        "[การเปลี่ยนชื่ออัตโนมัติ](/docs/features/automod#profile-rename)แก้ชื่อเล่นของสมาชิกที่ถูกกักกันเพราะชื่อ (Premium)",
+        "เมื่อช่องที่ Discord เต็ม RaidProtect จะ[บังคับใช้กฎของคุณเอง](/docs/features/automod#rules-raidprotect) (Premium)",
+      ],
+    },
   },
 };
 

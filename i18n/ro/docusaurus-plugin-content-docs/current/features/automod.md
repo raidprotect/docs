@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** din RaidProtect grupează filtrele care șterg automat un conținut nedorit imediat ce este postat. Fiecare filtru are propria sancțiune pentru autorul mesajului.
 
-Filtrele apar în ordinea Imagini, Mesaje, Profilurile membrilor, Alte servere, Fișiere, apoi Filtrele Discord.
+Filtrele apar în ordinea Imagini, Fișiere, Mesaje, Alte servere, Profilurile membrilor, apoi Filtrele Discord.
 
 Pentru a-l deschide:
 
@@ -27,11 +27,57 @@ Filtrul **Imagini** șterge imaginile de înșelătorie cunoscute (înșelători
 
 Toate detaliile, sancțiunea și catalogul de imagini se găsesc pe pagina [Imagini de înșelătorie](./scam-images.md).
 
+## 📎 Extensii de fișiere {#files}
+
+Filtrul **Extensii de fișiere** șterge fișierele a căror extensie este refuzată. Poți bloca anumite extensii (listă neagră) sau poți permite doar anumite extensii (listă albă), pe tot serverul sau canal cu canal. Echipa ta (permisiunile **Gestionează serverul** sau **Gestionează mesajele**) nu este niciodată vizată.
+
+Fișierele unui mesaj redirecționat contează și ele, iar un fir urmează regulile canalului său.
+
+### Configurare {#files-config}
+
+1. În Automod, apasă pe „**Configurează**” lângă „**Fișiere**” (filtrul Extensii de fișiere).
+2. Activează filtrul cu comutatorul din dreapta sus.
+3. Sub „**Tot serverul**”, alege un mod: „**Dezactivat**”, „**Listă neagră**” sau „**Listă albă**”.
+4. Bifează **grupuri** (Executabile, Imagini, Videoclipuri, Audio, Arhive, Documente) și/sau introdu alte extensii separate prin virgule, de exemplu `exe, msi`. Punctul este opțional. O regulă acceptă cel mult 50 de extensii libere, pe lângă grupuri.
+
+<Settings start="files" />
+
+:::warning
+O listă albă fără nicio extensie nu acceptă niciun fișier: orice fișier trimis este șters.
+:::
+
+### Reguli pe canal și pe categorie {#files-channels}
+
+În selectorul „**Adaugă, modifică sau scoate un canal**”, alege „**Adaugă un canal**” pentru a da o regulă unui canal, unui fir sau unei categorii, sau alege un canal deja setat pentru a-i schimba regula. Pentru a scoate o regulă, alege modul „**Șterge**”. O regulă de categorie se aplică tuturor canalelor ei.
+
+Regulile se adună, cu excepția unei extensii numite de mai multe reguli: decide regula **cea mai precisă** (canal, apoi categorie, apoi server). De exemplu, un `.exe` permis într-un canal trece în ciuda listei negre a serverului. O extensie pe care nicio regulă nu o numește trece prin toate regulile.
+
+| | Gratuit | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Reguli pe canal** | 1 (primul canal setat) | 20 de canale sau categorii |
+| **Regulă de categorie** | Nu | Da |
+
+Fără Premium, regulile în plus sunt păstrate, dar inactive.
+
+### Fișiere corupte {#files-disguised}
+
+Un fișier redenumit pentru a trece drept imagine sau videoclip (un `.exe` redenumit în `.png`) este recunoscut: Discord nu îl poate citi ca pe o imagine adevărată. O listă albă îl refuză mereu. Opțiunea „**Refuză mereu fișierele corupte**” îl șterge și în toate canalele, chiar și fără listă albă.
+
+### Sancțiune {#files-sanction}
+
+Fiecare fișier refuzat este șters împreună cu mesajul lui. În „**Sancțiunea mesajelor șterse**”, alege în plus o sancțiune pentru autorul lui sau „**Doar mesajul este șters**”. Sancțiunea se aplică cel mult o dată pe minut și pe membru.
+
+Fiecare mesaj șters este notat în [logurile tale de moderare](./moderation.mdx#logs), cu fișierul, canalul și extensia în cauză. Sancțiunile apar în [istoricul sancțiunilor](./sanctions.mdx) cu motivul „Fișier cu extensie refuzată”.
+
+### Excepții {#files-ignored}
+
+În partea de jos a ecranului, apasă pe „**Modifică**” lângă „**Excepții**” pentru a alege rolurile și membrii ale căror fișiere trec mereu, cel mult 25 pentru fiecare selector. Pentru un canal, dă-i mai bine [propria regulă](#files-channels).
+
 ## ✉️ Mesaje {#rules}
 
 Regulile **Mesaje** blochează în mesaje cuvinte, regex-uri sau [regulile gata făcute](#rules-catalog) ale RaidProtect. La fel ca [Filtrele Discord](#discord), trec prin AutoMod din Discord: mesajul este blocat înainte de a fi trimis.
 
-Discord acceptă doar 6 reguli de cuvinte pe server. RaidProtect îți așază toate regulile în ele, până la **25 de reguli**: „**Loc la Discord**” arată câte dintre cele 6 sunt folosite, inclusiv cele ale altor administratori sau ale altor boți.
+Discord acceptă doar 6 reguli de cuvinte pe server. RaidProtect îți așază toate regulile în ele, până la **25 de reguli**: „**Loc la Discord**” arată câte dintre cele 6 sunt folosite, inclusiv cele ale altor administratori sau ale altor boți. Cu [Premium](/ro/premium), RaidProtect [aplică singur](#rules-raidprotect) regulile care nu încap.
 
 Pentru a le deschide, apasă pe „**Configurează**” lângă „**Mesaje**” în Automod.
 
@@ -73,14 +119,29 @@ Apasă pe o regulă în „**Modifică o regulă…**” pentru a seta:
 
 | Setare | Efect |
 | --- | --- |
-| „**Cuvinte permise & Excepții**” | Cuvintele permise nu declanșează niciodată regula, chiar dacă conțin un cuvânt blocat: cel mult 100, cel mult 60 de caractere fiecare, jokerii `*` sunt acceptați. Excepțiile sunt rolurile (cel mult 20) și canalele sau categoriile (cel mult 25) ale căror mesaje trec. O categorie acoperă toate canalele ei. Discord nu poate excepta un singur membru: pot fi exceptate doar roluri și canale. |
+| „**Cuvinte permise & Excepții**” | Cuvintele permise nu declanșează niciodată regula, chiar dacă conțin un cuvânt blocat: cel mult 100, cel mult 60 de caractere fiecare, jokerii `*` sunt acceptați. Excepțiile sunt rolurile și canalele sau categoriile (cel mult 25 din fiecare) ale căror mesaje trec. O categorie acoperă toate canalele ei. Discord acceptă 20 de roluri pe regulă: peste această limită, regula trebuie să fie [aplicată de RaidProtect](#rules-raidprotect). Un singur membru nu poate fi exceptat. |
 | „**Nume, mesaj și motiv**” | Numele regulii, mesajul afișat autorului mesajului blocat în locul celui de la Discord și motivul atașat sancțiunilor. Un mesaj propriu regulii o costă una dintre cele 6 reguli Discord, împărțită doar cu regulile care au același mesaj. |
 | „**Sancțiune**” | Sancțiunea RaidProtect aplicată când regula blochează un mesaj. O regulă nouă începe cu un timeout de 10 minute. „**Niciuna, doar mesajul blocat**” nu sancționează. Dacă mai multe reguli blochează același mesaj, se aplică sancțiunea cea mai grea. |
-| „**Exemple**” | Mesaje pe care regula trebuie să le blocheze și altele, apropiate, pe care trebuie să le lase să treacă. Cel mult 10 în fiecare listă. |
+| „**Exemple**” | Mesaje pe care regula trebuie să le blocheze și altele, apropiate, pe care trebuie să le lase să treacă. Cel mult 10 în fiecare listă. Când un mesaj care trebuia să treacă este blocat, ecranul citează cuvântul sau regex-ul responsabil. |
 
-Sub descrierea regulii, „**Execuție**” spune unde rulează: „**Discord, regula „Mesaje”**” sau „**Neaplicată**” cu motivul (cele 6 reguli Discord sunt pline, prea multe excepții, un tipar pe care Discord nu îl poate citi).
+Sub descrierea regulii, un rând spune unde rulează: „**Discord, regula „Mesaje”**”, „**RaidProtect**” cu Premium sau „**Neaplicată**” cu motivul (cele 6 reguli Discord sunt pline, prea multe excepții, un tipar pe care Discord nu îl poate citi).
 
-Când cele 6 reguli Discord sunt pline, locurile revin celor mai vechi reguli. Lista o semnalează: dezactivează o regulă care poate aștepta, iar locul ei revine următoarei la salvare. Dacă o regulă adoptată nu găsește loc, ecranul avertizează că originalul va fi șters din Discord fără a fi înlocuit: fă-i loc sau scoate-o ca să păstrezi originalul.
+Când cele 6 reguli Discord sunt pline, locurile revin celor mai vechi reguli. Fără Premium, lista semnalează acest lucru: dezactivează o regulă care poate aștepta, iar locul ei revine următoarei la salvare. Dacă o regulă adoptată nu găsește loc, ecranul avertizează că originalul va fi șters din Discord fără a fi înlocuit: fă-i loc sau scoate-o ca să păstrezi originalul.
+
+### Reguli aplicate de RaidProtect <span className="badge-premium">Premium</span> {#rules-raidprotect}
+
+Cu [Premium](/ro/premium), o regulă care nu încape la Discord este aplicată de RaidProtect, cu aceleași cuvinte, aceleași excepții și aceeași sancțiune. Este cazul când:
+
+- cele 6 reguli de cuvinte Discord sunt pline;
+- regula exceptează mai mult de 20 de roluri;
+- Discord nu îi poate citi tiparul;
+- o [regulă de profil](#profile-raidprotect) are propriile excepții sau regula de profil a serverului aparține unui administrator ori altui bot.
+
+Discord blochează un mesaj înainte de trimitere. RaidProtect, în schimb, îl șterge imediat după și verifică și mesajele modificate. Membrii care au permisiunea **Administrator** sau **Gestionează serverul** nu sunt vizați niciodată, la fel ca la Discord.
+
+„**Buget de execuție**”, în partea de sus a listei, arată partea deja folosită de aceste reguli. O regulă care l-ar depăși este refuzată: simplific-o sau dezactivează alta. Dacă o regulă devine prea grea de verificat, RaidProtect o oprește, iar ecranul ei spune asta: modifică-i tiparul ca s-o repornești.
+
+Dacă serverul pierde Premium, aceste reguli sunt păstrate, dar nu mai sunt aplicate.
 
 ### Verificări înainte de salvare {#rules-checks}
 
@@ -105,55 +166,6 @@ RaidProtect are nevoie de permisiunea **Gestionează serverul** pentru a-și cre
 RaidProtect nu modifică regulile de cuvinte create de un administrator sau de alt bot. Ele sunt listate în „**Regulile altor administratori**”.
 
 Alege una în „**Adoptă o regulă…**” pentru a o gestiona din RaidProtect: devine o singură regulă, cu cuvintele, regex-urile, excepțiile și mesajul ei, iar originalul este șters după ce regulile RaidProtect sunt create.
-
-## 👤 Profilurile membrilor {#profile}
-
-Regulile **Profilurile membrilor** depistează numele problematice: simboluri pentru a urca în capul listei de membri, litere stilizate, alte alfabete sau cuvinte și regex-uri la alegerea ta. Membrul este **pus în carantină de Discord**: cât timp numele lui se potrivește, nu mai poate scrie, reacționa sau intra pe un canal vocal. Carantina se ridică de îndată ce își schimbă numele.
-
-Discord acceptă doar **o regulă de profil pe server**, de cel mult 10 regex-uri și 1 000 de cuvinte. RaidProtect îți așază în ea toate regulile de profil, până la **10 reguli**: „**Regula de profil din Discord**” arată locul folosit.
-
-Pentru a le deschide, apasă pe „**Configurează**” lângă „**Profilurile membrilor**” în Automod.
-
-<Settings start="profileRules" />
-
-### Adaugă o regulă {#profile-add}
-
-Alege tipul regulii în meniul „**Adaugă o regulă…**”:
-
-| Tip | Ce depistează regula |
-| --- | --- |
-| **Listă de cuvinte** | Numele care conțin unul dintre cuvinte. Aceleași limite și aceiași jokeri ca pentru [mesaje](#rules-add). |
-| **Regex** | Numele în care unul dintre regex-uri găsește o porțiune. Cel mult 10, în dialectul Discord. |
-| **Nume în capul listei** | Numele care încep cu un simbol (`!`, `.`, `(`…) pentru a urca în capul listei de membri. |
-| **Caractere speciale în nume** | Numele cu litere stilizate (𝓐, Ⓐ, Ａ, ᴀ), care scapă de căutare și de filtre. |
-| **Alfabete permise în nume** | Numele scrise într-un alt alfabet decât cele alese (latin, chirilic, grec, ebraic, arab, coreean, japonez, chinez, thailandez, indian). Cifrele, punctuația și emoji-urile trec mereu. |
-
-Ultimele trei sunt reguli gata făcute, întreținute de RaidProtect ca cele pentru [mesaje](#rules-catalog).
-
-### Setări comune {#profile-common}
-
-Cum Discord are o singură regulă de profil, două setări valorează pentru toate regulile tale de profil:
-
-| Setare | Efect |
-| --- | --- |
-| „**Roluri exceptate**” | Membrii lor nu sunt niciodată puși în carantină din cauza numelui. Cel mult 20 de roluri. |
-| „**Rol de redenumire**” | Dat membrilor puși în carantină și retras de îndată ce numele lor este corectat. Dă-i permisiunea **Schimbă porecla** ca să-și poată corecta singuri numele. |
-
-O regulă de profil nu poate avea propriile excepții: setează-le aici.
-
-:::warning
-Pentru a da rolul de redenumire, RaidProtect are nevoie de permisiunea **Gestionează rolurile**, iar rolul lui trebuie să fie plasat deasupra rolului de redenumire. Ecranul te avertizează dacă lipsește ceva.
-:::
-
-### Setările unei reguli {#profile-settings}
-
-Apasă pe o regulă în „**Modifică o regulă…**” pentru a-i seta numele, motivul și exemplele. O regulă de cuvinte sau de regex poate aplica și o „**Sancțiune în plus**” peste carantină, cu motivul drept justificare. „**Niciuna, doar carantina**” nu sancționează. Regulile gata făcute pun în carantină, fără sancțiune.
-
-Regulile de profil trec prin aceleași [verificări](#rules-checks) și aceeași [salvare](#rules-save) ca regulile pentru mesaje.
-
-### Regula de profil a unui administrator {#profile-adopt}
-
-Dacă un administrator sau un alt bot a creat deja regula de profil a serverului, ea ocupă singurul loc: regulile tale nu încap cât timp există. Alege-o în „**Adoptă regula…**”: cuvintele și regex-urile ei devin regulile tale, rolurile ei exceptate trec în setările comune, iar originalul este șters la salvare, chiar înainte de crearea celei a RaidProtect.
 
 ## 🔗 Alte servere {#servers}
 
@@ -251,51 +263,74 @@ Pentru a permite doar invitațiile partenerilor tăi, setează „**Invitație**
 
 Fiecare sancțiune și fiecare carantină sunt notate în [logurile tale de moderare](./moderation.mdx#logs), cu serverul și canalul în cauză. Un mesaj șters fără sancțiune („**Doar mesajul este șters**”) este notat și el. Sancțiunile apar în [istoricul sancțiunilor](./sanctions.mdx), cu motivele „Invitație către un server refuzată”, „Invitație de prieteni sau de grup refuzată” (Premium), „Mesaj redirecționat, link de canal sau de eveniment al unui server refuzat” sau „Tag de server refuzat”.
 
-## 📎 Extensii de fișiere {#files}
+## 👤 Profilurile membrilor {#profile}
 
-Filtrul **Extensii de fișiere** șterge fișierele a căror extensie este refuzată. Poți bloca anumite extensii (listă neagră) sau poți permite doar anumite extensii (listă albă), pe tot serverul sau canal cu canal. Echipa ta (permisiunile **Gestionează serverul** sau **Gestionează mesajele**) nu este niciodată vizată.
+Regulile **Profilurile membrilor** depistează numele problematice: simboluri pentru a urca în capul listei de membri, litere stilizate, alte alfabete sau cuvinte și regex-uri la alegerea ta. Membrul este **pus în carantină de Discord**: cât timp numele lui se potrivește, nu mai poate scrie, reacționa sau intra pe un canal vocal. Carantina se ridică de îndată ce își schimbă numele.
 
-Fișierele unui mesaj redirecționat contează și ele, iar un fir urmează regulile canalului său.
+Discord acceptă doar **o regulă de profil pe server**, de cel mult 10 regex-uri și 1 000 de cuvinte. RaidProtect îți așază în ea toate regulile de profil, până la **10 reguli**: „**Regula de profil din Discord**” arată locul folosit. Cu [Premium](/ro/premium), RaidProtect [le aplică singur](#profile-raidprotect) pe cele care nu încap.
 
-### Configurare {#files-config}
+Pentru a le deschide, apasă pe „**Configurează**” lângă „**Profilurile membrilor**” în Automod.
 
-1. În Automod, apasă pe „**Configurează**” lângă „**Fișiere**” (filtrul Extensii de fișiere).
-2. Activează filtrul cu comutatorul din dreapta sus.
-3. Sub „**Tot serverul**”, alege un mod: „**Dezactivat**”, „**Listă neagră**” sau „**Listă albă**”.
-4. Bifează **grupuri** (Executabile, Imagini, Videoclipuri, Audio, Arhive, Documente) și/sau introdu alte extensii separate prin virgule, de exemplu `exe, msi`. Punctul este opțional. O regulă acceptă cel mult 50 de extensii libere, pe lângă grupuri.
+<Settings start="profileRules" />
 
-<Settings start="files" />
+### Adaugă o regulă {#profile-add}
+
+Alege tipul regulii în meniul „**Adaugă o regulă…**”:
+
+| Tip | Ce depistează regula |
+| --- | --- |
+| **Listă de cuvinte** | Numele care conțin unul dintre cuvinte. Aceleași limite și aceiași jokeri ca pentru [mesaje](#rules-add). |
+| **Regex** | Numele în care unul dintre regex-uri găsește o porțiune. Cel mult 10, în dialectul Discord. |
+| **Hoisting** | Numele care încep cu un simbol (`!`, `.`, `(`…) pentru a urca în capul listei de membri. |
+| **Caractere speciale în nume** | Numele cu litere stilizate (𝓐, Ⓐ, Ａ, ᴀ), care scapă de căutare și de filtre. |
+| **Alfabete permise în nume** | Numele scrise într-un alt alfabet decât cele alese (latin, chirilic, grec, ebraic, arab, coreean, japonez, chinez, thailandez, indian). Cifrele, punctuația și emoji-urile trec mereu. |
+
+Ultimele trei sunt reguli gata făcute, întreținute de RaidProtect ca cele pentru [mesaje](#rules-catalog).
+
+### Roluri exceptate și rol de redenumire {#profile-common}
+
+Două setări sunt valabile pentru toate regulile tale de profil. Se aleg în partea de sus a ecranului „**Profilurile membrilor**”:
+
+| Setare | Efect |
+| --- | --- |
+| „**Roluri exceptate**” | Membrii lor nu sunt niciodată puși în carantină din cauza numelui. Cel mult 20 de roluri. |
+| „**Rol de redenumire**” | Dat membrilor puși în carantină și retras de îndată ce numele lor este corectat. Cu permisiunea **Schimbă porecla**, își pot corecta singuri numele. „**Creează unul pentru mine**” creează un rol care are doar această permisiune. |
 
 :::warning
-O listă albă fără nicio extensie nu acceptă niciun fișier: orice fișier trimis este șters.
+Pentru a da rolul de redenumire, RaidProtect are nevoie de permisiunea **Gestionează rolurile**, iar rolul lui trebuie să fie plasat deasupra rolului de redenumire. Un rol care are permisiuni de moderare sau este gestionat de o integrare nu este dat niciodată. Ecranul te avertizează dacă există o problemă.
 :::
 
-### Reguli pe canal și pe categorie {#files-channels}
+### Setările unei reguli {#profile-settings}
 
-În selectorul „**Adaugă, modifică sau scoate un canal**”, alege „**Adaugă un canal**” pentru a da o regulă unui canal, unui fir sau unei categorii, sau alege un canal deja setat pentru a-i schimba regula. Pentru a scoate o regulă, alege modul „**Șterge**”. O regulă de categorie se aplică tuturor canalelor ei.
+Apasă pe o regulă în „**Modifică o regulă…**” pentru a-i seta numele, motivul, cuvintele permise și, pentru o regulă de cuvinte sau de regex, exemplele. O regulă de cuvinte sau de regex poate aplica și o „**Sancțiune în plus**” peste carantină, cu motivul drept justificare. „**Niciuna, doar carantina**” nu sancționează. Regulile gata făcute pun în carantină, fără sancțiune.
 
-Regulile se adună, cu excepția unei extensii numite de mai multe reguli: decide regula **cea mai precisă** (canal, apoi categorie, apoi server). De exemplu, un `.exe` permis într-un canal trece în ciuda listei negre a serverului. O extensie pe care nicio regulă nu o numește trece prin toate regulile.
+Regulile de profil trec prin aceleași [verificări](#rules-checks) și aceeași [salvare](#rules-save) ca regulile pentru mesaje.
 
-| | Gratuit | <span className="badge-premium">Premium</span> |
-|---|---|---|
-| **Reguli pe canal** | 1 (primul canal setat) | 20 de canale sau categorii |
-| **Regulă de categorie** | Nu | Da |
+### Redenumire automată <span className="badge-premium">Premium</span> {#profile-rename}
 
-Fără Premium, regulile în plus sunt păstrate, dar inactive.
+Cu [Premium](/ro/premium), RaidProtect poate corecta singur porecla unui membru pus în carantină, ceea ce ridică și carantina. Comutatorul „**Redenumire automată**” se află pe ecranul fiecăreia dintre cele trei reguli gata făcute:
 
-### Fișiere corupte {#files-disguised}
+| Regulă | Ce face RaidProtect |
+| --- | --- |
+| **Hoisting** | Elimină simbolurile de la începutul poreclei. |
+| **Caractere speciale în nume** | Înlocuiește literele stilizate cu litere obișnuite. |
+| **Alfabete permise în nume** | Elimină literele din celelalte alfabete sau preia un alt nume al membrului (numele afișat sau numele de utilizator). |
 
-Un fișier redenumit pentru a trece drept imagine sau videoclip (un `.exe` redenumit în `.png`) este recunoscut: Discord nu îl poate citi ca pe o imagine adevărată. O listă albă îl refuză mereu. Opțiunea „**Refuză mereu fișierele corupte**” îl șterge și în toate canalele, chiar și fără listă albă.
+Un membru este redenumit doar după ce regula l-a pus în carantină. Dacă nu se găsește niciun nume corect, primește în schimb [rolul de redenumire](#profile-common).
 
-### Sancțiune {#files-sanction}
+:::warning
+RaidProtect are nevoie de permisiunea **Gestionează poreclele** pentru a redenumi un membru. Fără ea, redenumirea este în pauză, iar ecranul spune asta.
+:::
 
-Fiecare fișier refuzat este șters împreună cu mesajul lui. În „**Sancțiunea mesajelor șterse**”, alege în plus o sancțiune pentru autorul lui sau „**Doar mesajul este șters**”. Sancțiunea se aplică cel mult o dată pe minut și pe membru.
+### Reguli de profil aplicate de RaidProtect <span className="badge-premium">Premium</span> {#profile-raidprotect}
 
-Fiecare mesaj șters este notat în [logurile tale de moderare](./moderation.mdx#logs), cu fișierul, canalul și extensia în cauză. Sancțiunile apar în [istoricul sancțiunilor](./sanctions.mdx) cu motivul „Fișier cu extensie refuzată”.
+Cu [Premium](/ro/premium), o regulă de profil poate avea propriile roluri exceptate, pe lângă cele ale tuturor regulilor: apasă pe „**Modifică**” lângă „**Cuvinte permise & Excepții**”, pe ecranul regulii. Discord nu poate face asta, așa că RaidProtect aplică singur această regulă, la fel ca pe cele care nu încap în regula de profil din Discord.
 
-### Excepții {#files-ignored}
+Numele membrilor este verificat la sosirea lor și la fiecare schimbare. Un nume refuzat pune membrul în carantină cu [rolul Jail](./sanctions.mdx#jail), iar carantina se ridică de îndată ce numele lui nu mai este problematic. Fără un rol Jail configurat, aceste reguli nu pun pe nimeni în carantină: ecranul semnalează acest lucru.
 
-În partea de jos a ecranului, apasă pe „**Modifică**” lângă „**Excepții**” pentru a alege rolurile și membrii ale căror fișiere trec mereu, cel mult 25 pentru fiecare selector. Pentru un canal, dă-i mai bine [propria regulă](#files-channels).
+### Regula de profil a unui administrator {#profile-adopt}
+
+Dacă un administrator sau un alt bot a creat deja regula de profil a serverului, ea ocupă singurul loc: regulile tale nu încap cât timp există (cu Premium, [RaidProtect le aplică](#profile-raidprotect)). Alege-o în „**Adoptă regula…**”: cuvintele și regex-urile ei devin regulile tale, rolurile ei exceptate devin cele ale tuturor regulilor tale de profil, iar originalul este șters la salvare, chiar înainte de crearea celei a RaidProtect.
 
 ## 🛡️ Filtrele Discord {#discord}
 
@@ -320,6 +355,7 @@ RaidProtect are nevoie de permisiunea **Gestionează serverul** pentru a crea ș
 
 - „**Listele Discord**”: bifează listele de blocat: „**Vulgarități**”, „**Conținut sexual**” și „**Insulte și injurii**”. Ultimele două sunt bifate implicit.
 - „**Cuvinte permise**”: cuvinte niciodată blocate, chiar dacă sunt într-o listă. Un cuvânt pe linie sau separate prin virgule, cel mult 60 de caractere pe cuvânt și cel mult 1 000 de cuvinte. Jokerii `*` ai Discord sunt acceptați.
+- „**Cuvinte permise de RaidProtect**”: cuvinte pe care listele Discord le blochează pe nedrept în limba serverului. Pentru franceză, o listă permite „retard” (care în franceză înseamnă „întârziere”) și toate formele sale. Bifeaz-o în fereastra cuvintelor permise. RaidProtect ține aceste liste la zi: urmează ultima versiune cu [Premium](/ro/premium) sau când apeși pe „**Actualizează regulile**” fără Premium.
 - „**Cele mai blocate cuvinte**” <span className="badge-premium">Premium</span>: cele 20 de cuvinte din listele Discord care au blocat cele mai multe mesaje în ultimele 30 de zile. Alege-le în „**Permite**” ca să le adaugi la cuvintele tale permise. RaidProtect păstrează doar cuvântul, niciodată mesajul.
 
 ### Setări comune {#discord-common}

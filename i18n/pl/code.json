@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Sprzedaż biletów",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Obrazy, Rozszerzenia plików, Wiadomości, Inne serwery, Profile członków, Filtry Discorda"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Wykluczone role"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Wybierz role"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Rola zmiany pseudonimu"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Nadawana członkom w kwarantannie, zabierana po jej zakończeniu. Musi mieć uprawnienie Zmiana pseudonimu."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Brak roli"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Zmiana pseudonimu"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, znaki specjalne i wybrane słowa, objęte kwarantanną przez Discord."
   }
 }

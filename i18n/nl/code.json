@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Ticketverkoop",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Afbeeldingen, Bestandsextensies, Berichten, Andere servers, Ledenprofielen, Filters van Discord"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Vrijgestelde rollen"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Kies rollen"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Hernoemrol"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Wordt gegeven aan leden in quarantaine en weggehaald bij opheffing. De rol moet de permissie Bijnaam wijzigen hebben."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Geen rol"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Hernoemen"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, speciale tekens en gekozen woorden, in quarantaine gezet door Discord."
   }
 }

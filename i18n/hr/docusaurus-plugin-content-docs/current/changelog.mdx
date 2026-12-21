@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Pogledajte detaljan popis promjena koje su unesene u RaidProtect.
 
+## 3.15.0 Automod Update (21. 12. 2026.) {#3-15-0}
+
+Na 21. dan adventskog kalendara AutoMod je potpun.
+
+- Izuzete uloge i [uloga za preimenovanje](./features/automod.md#profile-common) odabiru se izravno na zaslonu Profili članova. RaidProtect može stvoriti ulogu za preimenovanje umjesto vas.
+- [Riječi koje RaidProtect dopušta](./features/automod.md#discord-words): popisi riječi koje Discord pogrešno blokira, a označavaju se u Označenim riječima. Prvi dopušta francusku riječ „retard“ („kašnjenje“) i njezine oblike.
+- [Primjeri](./features/automod.md#rules-settings): kad je poruka koju treba propustiti blokirana, zaslon navodi riječ ili regex koji je to uzrokovao.
+- [Automod](./features/automod.md): filtri se prikazuju novim redom (Slike, Datoteke, Poruke, Drugi poslužitelji, Profili članova, Discordovi filtri), a svako gotovo pravilo ima svoju ikonu. Pravilo „Imena na vrhu popisa“ sada se zove „Hoisting“.
+- [Automatsko preimenovanje](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>: kad pravilo profila stavi člana u karantenu, RaidProtect ispravlja njegov nadimak (simboli na početku, stilizirana slova, druga pisma). Uključuje se zasebno za svako pravilo.
+- [Pravila koja primjenjuje RaidProtect](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>: kad su mjesta u Discordu popunjena ili pravilo ima previše iznimki, RaidProtect ga primjenjuje sam.
+- Pravilo profila može imati [vlastite izuzete uloge](./features/automod.md#profile-raidprotect) <span className="badge-premium">Premium</span>.
+- [Zapisnici](./features/logs.md#families): slika emojija prikazuje se pokraj zapisa kad je emoji izrađen ili izmijenjen.
+- Posljednji ispravci AutoMod novosti iz dana [17](#3-11-0), [19](#3-13-0) i [20](#3-14-0).
+- Ispravci za veću brzinu i manje pogrešaka.
+
 ## 3.14.0 Profili članova (20. 12. 2026.) {#3-14-0}
 
 Na 20. dan adventskog kalendara AutoMod nadzire i imena članova.

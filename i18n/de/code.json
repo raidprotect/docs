@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Ticketverkauf",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Bilder, Dateiendungen, Nachrichten, Andere Server, Mitgliederprofile, Filter von Discord"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Ausgenommene Rollen"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Rollen wählen"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Umbenennungsrolle"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Wird Mitgliedern in Quarantäne gegeben und bei Aufhebung entfernt. Sie muss die Berechtigung Nickname ändern haben."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Keine Rolle"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Umbenennung"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, Sonderzeichen und gewählte Wörter, von Discord unter Quarantäne gestellt."
   }
 }

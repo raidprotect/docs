@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "Pravilo za poruke okuplja riječi i regexe, a pravilo Poveznice hvata poveznice bez https://.",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "AutoMod je potpun",
+      items: [
+        "[Uloga za preimenovanje](/docs/features/automod#profile-common) odabire se na zaslonu profila, a RaidProtect je može stvoriti umjesto vas.",
+        "[Riječi koje RaidProtect dopušta](/docs/features/automod#discord-words) propuštaju ono što Discord pogrešno blokira.",
+        "[Automatsko preimenovanje](/docs/features/automod#profile-rename) ispravlja nadimak članova stavljenih u karantenu zbog imena (Premium).",
+        "Kad su mjesta u Discordu popunjena, RaidProtect [sam primjenjuje vaša pravila](/docs/features/automod#rules-raidprotect) (Premium).",
+      ],
+    },
   },
 };
 

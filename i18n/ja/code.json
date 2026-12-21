@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "チケット販売",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "画像、ファイル拡張子、メッセージ、他のサーバー、メンバーのプロフィール、Discord のフィルター"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "除外するロール"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "ロールを選択"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "名前変更ロール"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "隔離されたメンバーに付与され、解除時に外されます。「ニックネームを変更」権限が必要です。"
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "ロールなし"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "名前変更"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting、特殊文字、指定した単語を、Discord が隔離します。"
   }
 }

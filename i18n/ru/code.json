@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Продажа билетов",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Изображения, Расширения файлов, Сообщения, Другие серверы, Профили участников, Фильтры Discord"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Исключённые роли"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Выберите роли"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Роль для переименования"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Выдаётся участникам в карантине и снимается при его снятии. У роли должно быть право «Изменение никнейма»."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Без роли"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Переименование"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, специальные символы и выбранные слова: Discord отправляет в карантин."
   }
 }

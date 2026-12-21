@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Podrobný seznam změn, které byly v RaidProtectu provedeny.
 
+## 3.15.0 Automod Update (21. 12. 2026) {#3-15-0}
+
+Ve 21. dni adventního kalendáře je AutoMod kompletní.
+
+- Vyjmuté role a [role pro přejmenování](./features/automod.md#profile-common) se vybírají přímo na obrazovce Profily členů. RaidProtect může roli pro přejmenování vytvořit za vás.
+- [Slova povolená RaidProtectem](./features/automod.md#discord-words): seznamy slov, která Discord blokuje neprávem, k zaškrtnutí v Označených slovech. První povoluje francouzské slovo „retard“ („zpoždění“) a jeho tvary.
+- [Příklady](./features/automod.md#rules-settings): když se zablokuje zpráva, která má projít, obrazovka uvede slovo nebo regex, které to způsobily.
+- [Automod](./features/automod.md): filtry se zobrazují v novém pořadí (Obrázky, Soubory, Zprávy, Jiné servery, Profily členů, Filtry Discordu) a každé hotové pravidlo má svou ikonu. Pravidlo „Jména na začátku seznamu“ se teď jmenuje „Hoisting“.
+- [Automatické přejmenování](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>: když profilové pravidlo dá člena do karantény, RaidProtect opraví jeho přezdívku (symboly na začátku, stylizovaná písmena, jiná písma). Zapíná se u každého pravidla zvlášť.
+- [Pravidla uplatňovaná RaidProtectem](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>: když jsou místa v Discordu obsazená nebo má pravidlo příliš mnoho výjimek, RaidProtect ho uplatňuje sám.
+- Profilové pravidlo může mít [vlastní vyjmuté role](./features/automod.md#profile-raidprotect) <span className="badge-premium">Premium</span>.
+- [Logy](./features/logs.md#families): když se emoji vytvoří nebo upraví, zobrazí se jeho obrázek vedle logu.
+- Poslední opravy novinek AutoModu ze dnů [17](#3-11-0), [19](#3-13-0) a [20](#3-14-0).
+- Opravy pro větší rychlost a méně chyb.
+
 ## 3.14.0 Profily členů (20. 12. 2026) {#3-14-0}
 
 Ve 20. dni adventního kalendáře AutoMod hlídá i jména členů.

@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Bilietų pardavimas",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Vaizdai, Failų plėtiniai, Žinutės, Kiti serveriai, Narių profiliai, Discord filtrai"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Rolės su išimtimi"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Pasirinkite roles"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Pervadinimo rolė"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Suteikiama nariams karantine, atimama jį panaikinus. Ji turi turėti leidimą Keisti slapyvardį."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Be rolės"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Pervadinimas"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, specialieji simboliai ir pasirinkti žodžiai, patalpinami į Discord karantiną."
   }
 }

@@ -29,7 +29,7 @@ Maga a RaidProtect naplói (az „**Általános**”, a „**Moderáció**” é
 | **Tagok** | Érkezések (a fiók korával) és távozások (a csatlakozás dátumával és a szerepkörökkel), létrehozott vagy törölt meghívók, elfogadott szabályzat, hozzáadott vagy elvett szerepkörök, becenevek, avatarok, inaktivitás miatt eltávolított tagok és boostok. |
 | **Üzenetek** | Törölt üzenetek, azzal együtt, hogy ki törölte őket, módosított üzenetek, tömeges törlések, kitűzött vagy a kitűzésből eltávolított üzenetek. |
 | **Hang** <span className="badge-premium">Prémium</span> | Csatlakozások, kilépések a munkamenet hosszával, csatornaváltások, mikrofon, hang, kamera és képernyőmegosztás. A csapat műveletei (némítás, süketítés, áthelyezés, lecsatlakoztatás) külön szerepelnek, a végrehajtójukkal. Elindított, módosított vagy befejezett színpadok, valamint a felszólalóvá váló vagy jelentkező tagok. |
-| **Emojik és reakciók** | Létrehozott, módosított vagy törölt emojik, matricák és soundboard-hangok. A hozzáadott vagy eltávolított reakciók csak a [Prémiumban](/hu/premium) érhetők el, és alapértelmezés szerint nincsenek bejelölve. |
+| **Emojik és reakciók** | Létrehozott, módosított vagy törölt emojik, matricák és soundboard-hangok. Emoji létrehozásakor vagy módosításakor a képe megjelenik a napló mellett. A hozzáadott vagy eltávolított reakciók csak a [Prémiumban](/hu/premium) érhetők el, és alapértelmezés szerint nincsenek bejelölve. |
 
 A módosított üzenet megmutatja az előtte és az utána állapotot. Hosszú üzenetnél csak a módosult sorok jelennek meg.
 

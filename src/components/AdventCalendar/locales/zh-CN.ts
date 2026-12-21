@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "一条消息规则可以同时包含词语和正则表达式，链接规则也会拦截不带 https:// 的链接。",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "AutoMod 已全部完成",
+      items: [
+        "[改名身份组](/docs/features/automod#profile-common)可在资料界面中选择，RaidProtect 也可以为您创建。",
+        "[RaidProtect 允许的词语](/docs/features/automod#discord-words)会放行被 Discord 误拦的词语。",
+        "[自动改名](/docs/features/automod#profile-rename)会修正因名称被隔离的成员的昵称（Premium）。",
+        "当 Discord 的名额已满时，RaidProtect 会[自己执行您的规则](/docs/features/automod#rules-raidprotect)（Premium）。",
+      ],
+    },
   },
 };
 

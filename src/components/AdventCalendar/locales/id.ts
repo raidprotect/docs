@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "Satu aturan pesan menggabungkan kata dan regex, dan aturan Tautan juga menangkap tautan tanpa https://.",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "AutoMod sudah lengkap",
+      items: [
+        "[Peran penggantian nama](/docs/features/automod#profile-common) dipilih di layar profil, dan RaidProtect bisa membuatkannya untukmu.",
+        "[Kata yang diizinkan RaidProtect](/docs/features/automod#discord-words) meloloskan kata yang keliru diblokir Discord.",
+        "[Penggantian nama otomatis](/docs/features/automod#profile-rename) memperbaiki nama panggilan anggota yang dikarantina karena namanya (Premium).",
+        "Saat slot di Discord penuh, RaidProtect [menerapkan sendiri aturanmu](/docs/features/automod#rules-raidprotect) (Premium).",
+      ],
+    },
   },
 };
 

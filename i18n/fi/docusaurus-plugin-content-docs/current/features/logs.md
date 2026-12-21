@@ -29,7 +29,7 @@ RaidProtectin omat lokit (”**Yleiset**”-, ”**Moderointi**”- ja ”**Capt
 | **Jäsenet** | Liittymiset (tilin iän kanssa) ja poistumiset (liittymispäivän ja roolien kanssa), luodut tai poistetut kutsut, hyväksytyt säännöt, lisätyt tai poistetut roolit, lempinimet, avatarit, passiivisuuden vuoksi poistetut jäsenet ja tehostukset. |
 | **Viestit** | Poistetut viestit ja niiden poistaja, muokatut viestit, massapoistot sekä kiinnitetyt tai irrotetut viestit. |
 | **Ääni** <span className="badge-premium">Premium</span> | Liittymiset, poistumiset istunnon kestoineen, kanavanvaihdot, mikrofoni, ääni, kamera ja näytönjako. Tiimin toimet (mykistys, kuulon estäminen, siirto, yhteyden katkaisu) kirjataan erikseen tekijöineen. Käynnistetyt, muokatut tai päättyneet Stage-tilaisuudet sekä puheenvuoron ottavat tai kättä nostavat jäsenet. |
-| **Emojit ja reaktiot** | Luodut, muokatut tai poistetut emojit, tarrat ja Soundboardin äänet. Lisätyt tai poistetut reaktiot ovat vain [Premiumille](/fi/premium), ja niiden valinta on oletuksena poistettu. |
+| **Emojit ja reaktiot** | Luodut, muokatut tai poistetut emojit, tarrat ja Soundboardin äänet. Emojin kuva näkyy lokin vieressä, kun emoji luodaan tai sitä muokataan. Lisätyt tai poistetut reaktiot ovat vain [Premiumille](/fi/premium), ja niiden valinta on oletuksena poistettu. |
 
 Muokattu viesti näyttää tilanteen ennen ja jälkeen. Pitkässä viestissä näytetään vain muuttuneet rivit.
 

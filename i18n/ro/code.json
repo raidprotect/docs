@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Ticketing",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Imagini, Extensii de fișiere, Mesaje, Alte servere, Profilurile membrilor, Filtrele Discord"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Roluri exceptate"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Alege roluri"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Rol de redenumire"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Dat membrilor aflați în carantină, retras la ridicare. Trebuie să aibă permisiunea Schimbă porecla."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Niciun rol"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Redenumire"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, caractere speciale și cuvinte alese, puse în carantină de Discord."
   }
 }

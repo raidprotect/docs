@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Ticketing",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Images, File extensions, Messages, Other servers, Member profiles, Discord filters"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Exempt roles"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Choose roles"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Rename role"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Given to quarantined members, removed when the quarantine ends. It must have the Change Nickname permission."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "No role"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Rename"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, special characters and chosen words, put in quarantine by Discord."
   }
 }

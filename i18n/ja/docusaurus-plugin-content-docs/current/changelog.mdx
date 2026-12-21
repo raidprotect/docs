@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect に加えられた変更の詳細な一覧です。
 
+## 3.15.0 Automod Update（2026 年 12 月 21 日） {#3-15-0}
+
+アドベントカレンダーの 21 日目に、AutoMod が完成しました。
+
+- 除外するロールと[名前変更ロール](./features/automod.md#profile-common)は、「**メンバーのプロフィール**」画面で直接選べます。名前変更ロールは RaidProtect に作成してもらうこともできます。
+- [RaidProtect の許可単語](./features/automod.md#discord-words)：Discord が誤ってブロックする単語のリストで、「**指定ワード**」でチェックを入れて使います。最初のリストは、フランス語で「遅れ」を意味する「retard」とその変化形を許可します。
+- [例](./features/automod.md#rules-settings)：通すべきメッセージがブロックされると、原因の単語や正規表現が画面に表示されます。
+- [Automod](./features/automod.md)：フィルターの表示順が新しくなり（画像、ファイル、メッセージ、他のサーバー、メンバーのプロフィール、Discord のフィルター）、既成ルールにそれぞれアイコンが付きました。ルール「リストの先頭に出る名前」の名前は「Hoisting」に変わりました。
+- [自動名前変更](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>：プロフィールのルールがメンバーを隔離すると、RaidProtect がニックネームを直します（先頭の記号、装飾された文字、別の文字体系）。ルールごとに有効にします。
+- [RaidProtect が適用するルール](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>：Discord の枠が埋まっている場合や、ルールの例外が多すぎる場合は、RaidProtect が自分で適用します。
+- プロフィールのルールに、[独自の除外するロール](./features/automod.md#profile-raidprotect)を設定できるようになりました <span className="badge-premium">Premium</span>。
+- [ログ](./features/logs.md#families)：絵文字が作成または変更されると、ログの横にその画像が表示されます。
+- [17](#3-11-0)、[19](#3-13-0)、[20](#3-14-0) 日目の AutoMod 新機能に対する最後の修正。
+- 動作を速くし、エラーを防ぐための修正。
+
 ## 3.14.0 メンバーのプロフィール（2026 年 12 月 20 日） {#3-14-0}
 
 アドベントカレンダーの 20 日目に、AutoMod がメンバーの名前も監視するようになりました。
