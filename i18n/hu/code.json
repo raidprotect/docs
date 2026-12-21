@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "Képek, Üzenetek, Más szerverek, Fájlkiterjesztések, A Discord szűrői"
+  },
+  "mockup.v2.profile.name": {
+    "message": "Tagprofilok"
+  },
+  "mockup.v2.profile.short": {
+    "message": "Névsor elejére törekvő nevek, speciális karakterek és választott szavak, amelyeket a Discord karanténba tesz."
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "Névsor elejére törekvő nevek"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "Speciális karakterek a névben"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "Profilok"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "Blokkolja a szimbólummal kezdődő neveket, amelyek a lista elejére akarnak kerülni."
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "Blokkolja a stilizált betűs neveket (𝓐, Ⓐ, Ａ, ᴀ)."
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "Engedélyezett ábécék a névben"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "Blokkolja a kiválasztottaktól eltérő ábécével írt neveket."
+  },
+  "mockup.v2.profile.description": {
+    "message": "Tedd karanténba azokat a tagokat, akiknek a neve problémás: szimbólumok a lista elejére kerüléshez, speciális karakterek, más ábécék, tetszőleges szavak. A Discordnak csak egy profilszabálya van: a RaidProtect ebbe helyezi el mindezeket."
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Profilszabály a Discordnál"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 regex · `{keywords}`/1000 szó"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "A Discord szerverenként egy profilszabályt fogad el, 10 regexszel és 1000 szóval: a RaidProtect ebbe helyezi el az összes szabályodat."
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "Közös beállítások"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "Mentesített szerepkörök: nincs"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "Átnevezési szerepkör: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "Átnevezendő"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "A Discordnak csak egy profilszabálya van: ezek a szerepkörök mentesek az összes profilszabályod alól."
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "Legtöbbet blokkolt szavak"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "Az elmúlt 30 nap"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "A Discord listáinak azon szavai, amelyek a legtöbb üzenetet blokkolták, engedélyezhetők, ha nem okoznak problémát."
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "Képek, Üzenetek, Tagprofilok, Más szerverek, Fájlkiterjesztések, A Discord szűrői"
   }
 }

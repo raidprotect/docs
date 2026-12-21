@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "채널 순서가 바뀌면 남는 [로그](/docs/features/logs#families)가 생기고, 로그에서 멘션된 멤버는 이름으로 표시됩니다.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "AutoMod가 이름도 살펴봐요",
+      items: [
+        "[프로필 규칙](/docs/features/automod#profile)이 목록 맨 위 이름, 꾸민 이름, 다른 문자 체계의 이름을 격리해요.",
+        "[이름 변경 역할](/docs/features/automod#profile-common)로 격리된 멤버가 직접 별명을 고칠 수 있어요.",
+        "Discord 목록이 [가장 많이 차단한 단어](/docs/features/automod#discord-words)를 클릭 한 번으로 허용해요(프리미엄).",
+        "메시지 규칙 하나에 단어와 정규식을 함께 넣을 수 있고, 링크 규칙은 https:// 없는 링크도 잡아요.",
+      ],
+    },
   },
 };
 

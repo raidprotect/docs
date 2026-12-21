@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "Automod RaidProtect ustawia AutoMod Discorda (spam wzmianek, spam, oznaczone słowa, Twoje własne słowa, regexy i gotowe reguły) i automatycznie usuwa obrazy oszustw, pliki z zabronionymi rozszerzeniami i odwołania do innych serwerów Discord: zaproszenia, przekazane wiadomości, linki do kanałów lub wydarzeń oraz tagi serwerów."
+description: "Automod RaidProtect ustawia AutoMod Discorda (spam wzmianek, spam, oznaczone słowa, Twoje własne słowa, regexy, gotowe reguły, nazwy członków) i automatycznie usuwa obrazy oszustw, pliki z zabronionymi rozszerzeniami i odwołania do innych serwerów Discord: zaproszenia, przekazane wiadomości, linki do kanałów lub wydarzeń oraz tagi serwerów."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** RaidProtect zbiera filtry, które automatycznie usuwają niechciane treści zaraz po opublikowaniu. Każdy filtr ma własną karę dla autora wiadomości.
 
-Filtry wyświetlają się w kolejności Obrazy, Wiadomości, Inne serwery, Pliki, a potem Filtry Discorda.
+Filtry wyświetlają się w kolejności Obrazy, Wiadomości, Profile członków, Inne serwery, Pliki, a potem Filtry Discorda.
 
 Aby go otworzyć:
 
@@ -31,7 +31,7 @@ Wszystkie szczegóły, kara i katalog obrazów są na stronie [Obrazy oszustw](
 
 Reguły **Wiadomości** blokują w wiadomościach słowa, regexy lub [gotowe reguły](#rules-catalog) RaidProtect. Podobnie jak [Filtry Discorda](#discord), przechodzą przez AutoMod Discorda: wiadomość jest blokowana, zanim zostanie wysłana.
 
-Discord przyjmuje tylko 6 reguł słów na serwer. RaidProtect mieści w nich wszystkie Twoje reguły, do **100 reguł**: „**Miejsce w Discordzie**” pokazuje, ile z 6 jest zajętych, łącznie z regułami innych administratorów lub innych botów.
+Discord przyjmuje tylko 6 reguł słów na serwer. RaidProtect mieści w nich wszystkie Twoje reguły, do **25 reguł**: „**Miejsce w Discordzie**” pokazuje, ile z 6 jest zajętych, łącznie z regułami innych administratorów lub innych botów.
 
 Aby je otworzyć, kliknij „**Konfiguruj**” obok „**Wiadomości**” w Automodzie.
 
@@ -44,11 +44,13 @@ Wybierz typ reguły w menu „**Dodaj regułę…**”:
 | Typ | Co blokuje reguła |
 | --- | --- |
 | **Lista słów** | Wiadomości, które zawierają jedno ze słów. Jedno słowo lub wyrażenie na linię, każde co najwyżej 60 znaków, i co najwyżej 1 000 słów. Dżokery Discorda są akceptowane: `słowo*` blokuje to, co zaczyna się od „słowo”, a `*słowo*` wszystko, co je zawiera. |
-| **Regex** | Wiadomości, w których regex znajduje fragment. Zapisuje się go w dialekcie Discorda (Rust), co najwyżej 260 znaków, bez asercji w przód lub wstecz i bez odwołań wstecznych. Regex, którego Discord by nie przyjął, jest zgłaszany przed zapisaniem, z fragmentem, który sprawia problem. |
+| **Regex** | Wiadomości, w których jeden z regexów znajduje fragment. Jeden regex na linię, co najwyżej 10, każdy co najwyżej 260 znaków, w dialekcie Discorda (Rust): bez asercji w przód lub wstecz i bez odwołań wstecznych. Regex, którego Discord by nie przyjął, jest zgłaszany przed zapisaniem, z fragmentem, który sprawia problem. Dla wprawionych: źle napisany regex blokuje zwykłe wiadomości. Najpierw wypróbuj go na [regex101](https://regex101.com/?flavor=rust). |
 | **Wzmianki** | Wzmianki członków i ról wpisane w wiadomości: wszystkie oprócz wybranych albo tylko wybrane (co najwyżej 25 członków i 25 ról). Ping odpowiedzi zawsze przechodzi, a reguła nie dotyczy `@everyone` i `@here`. |
 | **Gotowa reguła** | Zobacz [Gotowe reguły](#rules-catalog). |
 
-Reguła słów lub regexu wymaga co najmniej jednego **przykładu** wiadomości do zablokowania: zobacz [Sprawdzanie](#rules-checks).
+Reguła słów może też dostać regexy, i odwrotnie: jej ekran ma linię „**Zablokowane słowa**” i linię „**Regex**”, a reguła blokuje wiadomość, gdy tylko jedno z dwojga coś znajdzie. Zalecany jest **przykład** wiadomości do zablokowania: zobacz [Sprawdzanie](#rules-checks).
+
+Serwer ma co najwyżej 25 reguł dla wiadomości. Aby dodać kolejną, usuń inną.
 
 ### Gotowe reguły {#rules-catalog}
 
@@ -60,7 +62,7 @@ RaidProtect pisze i utrzymuje te reguły za Ciebie:
 | **Dozwolone alfabety** | Wiadomości napisane innym alfabetem niż wybrane (łaciński, cyrylica, grecki, hebrajski, arabski, koreański, japoński, chiński, tajski, indyjski). Cyfry, interpunkcja i emoji zawsze przechodzą. |
 | **Zalgo** | Tekst przeładowany nałożonymi na siebie znakami diakrytycznymi, który wchodzi na sąsiednie wiadomości. |
 | **Niewidoczne znaki** | Niewidoczne spacje, które służą do omijania filtrów lub wysyłania pustych wiadomości. |
-| **Linki** | Wiadomości, które zawierają link, łącznie z ukrytymi linkami. GIF-y z selektora i linki Discorda też się do nich zaliczają: dodaj `*tenor.com*` lub `*discord.com/channels*` do dozwolonych słów, aby je przepuścić. |
+| **Linki** | Wiadomości, które zawierają link, w tym ukryte linki oraz linki bez `https://` do rozszerzeń domen najczęściej używanych w oszustwach (`.top`, `.cfd`, `.sbs`, `.xin`…). Dotyczy to też GIF-ów z selektora i linków Discorda: dodaj `*tenor.com*` lub `*discord.com/channels*` do dozwolonych słów, aby je przepuszczać. |
 | **Formatowanie** | Wybrane formatowanie: duże nagłówki, mały tekst, cytaty, listy, bloki kodu, spoilery, ukryte linki. |
 
 Gdy reguła ma nową wersję, mówi o tym jej linia „**Wersja**”. Bez Premium kliknij „**Zaktualizuj**”. Z [Premium](/pl/premium) reguła sama przechodzi na najnowszą wersję.
@@ -71,13 +73,14 @@ Kliknij regułę w „**Edytuj regułę…**”, aby ustawić:
 
 | Ustawienie | Działanie |
 | --- | --- |
-| „**Dozwolone słowa**” | Słowa, które nigdy nie uruchamiają reguły, nawet jeśli zawierają zablokowane słowo. Co najwyżej 100, każde co najwyżej 60 znaków, dżokery `*` są akceptowane. |
-| „**Wyjątki**” | Role (co najwyżej 20) oraz kanały lub kategorie (co najwyżej 25), których wiadomości przechodzą. Kategoria obejmuje wszystkie swoje kanały. Discord nie potrafi wykluczyć pojedynczego członka: reguła, która wyklucza członka, nie jest stosowana. |
+| „**Dozwolone słowa i wyjątki**” | Dozwolone słowa nigdy nie uruchamiają reguły, nawet jeśli zawierają zablokowane słowo: co najwyżej 100, każde co najwyżej 60 znaków, dżokery `*` są akceptowane. Wyjątki to role (co najwyżej 20) oraz kanały lub kategorie (co najwyżej 25), których wiadomości przechodzą. Kategoria obejmuje wszystkie swoje kanały. Discord nie potrafi wykluczyć pojedynczego członka: wykluczyć można tylko role i kanały. |
 | „**Nazwa, komunikat i powód**” | Nazwa reguły, komunikat wyświetlany autorowi zablokowanej wiadomości zamiast komunikatu Discorda oraz powód dołączany do kar. Własny komunikat kosztuje regułę jedną z 6 reguł Discorda, dzieloną tylko z regułami o tym samym komunikacie. |
-| „**Kara**” | Kara RaidProtect nakładana, gdy reguła blokuje wiadomość. Nowa reguła zaczyna od timeoutu na 10 minut. „**Brak, tylko zablokowana wiadomość**” nie nakłada kary. |
+| „**Kara**” | Kara RaidProtect nakładana, gdy reguła blokuje wiadomość. Nowa reguła zaczyna od timeoutu na 10 minut. „**Brak, tylko zablokowana wiadomość**” nie nakłada kary. Jeśli kilka reguł blokuje tę samą wiadomość, stosowana jest najcięższa kara. |
 | „**Przykłady**” | Wiadomości, które reguła musi blokować, oraz inne, podobne, które musi przepuszczać. Co najwyżej 10 na każdej liście. |
 
-Linia „**Wykonanie**” mówi, gdzie działa reguła: „**Discord, reguła „Wiadomości”**” albo „**Niestosowana**” z powodem (6 reguł Discorda jest zajętych, za dużo wyjątków, wykluczony członek, wzorzec, którego Discord nie potrafi odczytać).
+Pod opisem reguły „**Wykonanie**” mówi, gdzie ona działa: „**Discord, reguła „Wiadomości”**” albo „**Niestosowana**” z powodem (6 reguł Discorda jest zajętych, za dużo wyjątków, wzorzec, którego Discord nie potrafi odczytać).
+
+Gdy 6 reguł Discorda jest zajętych, miejsca przypadają najstarszym regułom. Lista to sygnalizuje: wyłącz regułę, która może poczekać, a jej miejsce wróci do następnej przy zapisie. Jeśli przejęta reguła nie znajdzie miejsca, ekran ostrzeże, że oryginał zostanie usunięty z Discorda bez zastąpienia: zrób dla niej miejsce albo usuń ją, aby zachować oryginał.
 
 ### Sprawdzanie przed zapisaniem {#rules-checks}
 
@@ -101,7 +104,56 @@ RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**, aby tworzyć swoje r
 
 RaidProtect nie zmienia reguł słów utworzonych przez administratora lub innego bota. Są wymienione w „**Reguły innych administratorów**”.
 
-Wybierz jedną z nich w „**Przejmij regułę…**”, aby zarządzać nią z RaidProtect: jej słowa, regex, wyjątki i komunikat zostają przejęte, a oryginał jest usuwany po utworzeniu reguł RaidProtect. Dodaj do niej przykład wiadomości do zablokowania: będzie wymagany, gdy tylko zmienią się jej słowa lub regex.
+Wybierz jedną z nich w „**Przejmij regułę…**”, aby zarządzać nią z RaidProtect: staje się jedną regułą, ze swoimi słowami, regexami, wyjątkami i komunikatem, a oryginał jest usuwany po utworzeniu reguł RaidProtect.
+
+## 👤 Profile członków {#profile}
+
+Reguły **Profile członków** wychwytują nazwy, które sprawiają problem: symbole pozwalające wskoczyć na górę listy członków, stylizowane litery, inne alfabety albo słowa i regexy według Twojego wyboru. Członek zostaje **objęty kwarantanną przez Discord**: dopóki jego nazwa pasuje, nie może pisać, reagować ani dołączać do kanału głosowego. Kwarantanna kończy się, gdy tylko zmieni nazwę.
+
+Discord przyjmuje tylko **jedną regułę profilu na serwer**, z co najwyżej 10 regexami i 1 000 słów. RaidProtect mieści w niej wszystkie Twoje reguły profili, do **10 reguł**: „**Reguła profilu w Discordzie**” pokazuje zajęte miejsce.
+
+Aby je otworzyć, kliknij „**Konfiguruj**” obok „**Profile członków**” w Automodzie.
+
+<Settings start="profileRules" />
+
+### Dodaj regułę {#profile-add}
+
+Wybierz typ reguły w menu „**Dodaj regułę…**”:
+
+| Typ | Co wychwytuje reguła |
+| --- | --- |
+| **Lista słów** | Nazwy, które zawierają jedno ze słów. Te same limity i te same dżokery co dla [wiadomości](#rules-add). |
+| **Regex** | Nazwy, w których jeden z regexów znajduje fragment. Co najwyżej 10, w dialekcie Discorda. |
+| **Nazwy na górze listy** | Nazwy zaczynające się od symbolu (`!`, `.`, `(`…), aby wskoczyć na górę listy członków. |
+| **Znaki specjalne w nazwie** | Nazwy ze stylizowanych liter (𝓐, Ⓐ, Ａ, ᴀ), które umykają wyszukiwaniu i filtrom. |
+| **Dozwolone alfabety w nazwie** | Nazwy w innym alfabecie niż wybrane (łaciński, cyrylica, grecki, hebrajski, arabski, koreański, japoński, chiński, tajski, indyjski). Cyfry, interpunkcja i emoji zawsze przechodzą. |
+
+Ostatnie trzy to gotowe reguły, utrzymywane przez RaidProtect tak jak te dla [wiadomości](#rules-catalog).
+
+### Ustawienia wspólne {#profile-common}
+
+Ponieważ Discord ma tylko jedną regułę profilu, dwa ustawienia dotyczą wszystkich Twoich reguł profili:
+
+| Ustawienie | Działanie |
+| --- | --- |
+| „**Wykluczone role**” | Ich członkowie nigdy nie trafiają do kwarantanny z powodu nazwy. Co najwyżej 20 ról. |
+| „**Rola do zmiany nazwy**” | Nadawana członkom w kwarantannie i zabierana, gdy tylko ich nazwa zostanie poprawiona. Nadaj jej uprawnienie **Zmień pseudonim**, aby mogli sami poprawić swoją nazwę. |
+
+Reguła profilu nie może mieć własnych wyjątków: ustaw je tutaj.
+
+:::warning
+Aby nadać rolę do zmiany nazwy, RaidProtect potrzebuje uprawnienia **Zarządzaj rolami**, a jego rola musi być umieszczona nad rolą do zmiany nazwy. Ekran ostrzega, jeśli czegoś brakuje.
+:::
+
+### Ustawienia reguły {#profile-settings}
+
+Kliknij regułę w „**Edytuj regułę…**”, aby ustawić jej nazwę, powód i przykłady. Reguła słów lub regexów może też nałożyć „**Dodatkową karę**” oprócz kwarantanny, z powodem jako uzasadnieniem. „**Brak, tylko kwarantanna**” nie nakłada kary. Gotowe reguły nakładają kwarantannę, bez kary.
+
+Reguły profili przechodzą przez te same [sprawdzenia](#rules-checks) i ten sam [zapis](#rules-save) co reguły dla wiadomości.
+
+### Reguła profilu administratora {#profile-adopt}
+
+Jeśli administrator lub inny bot utworzył już regułę profilu serwera, zajmuje ona jedyne miejsce: Twoje reguły się nie zmieszczą, dopóki istnieje. Wybierz ją w „**Przejmij regułę…**”: jej słowa i regexy stają się Twoimi regułami, jej wykluczone role trafiają do ustawień wspólnych, a oryginał jest usuwany przy zapisie, tuż przed utworzeniem reguły RaidProtect.
 
 ## 🔗 Inne serwery {#servers}
 
@@ -268,6 +320,7 @@ RaidProtect potrzebuje uprawnienia **Zarządzaj serwerem**, aby tworzyć i zmien
 
 - „**Listy Discorda**”: zaznacz listy do blokowania: „**Wulgaryzmy**”, „**Treści seksualne**” i „**Obelgi i wyzwiska**”. Dwie ostatnie są domyślnie zaznaczone.
 - „**Dozwolone słowa**”: słowa nigdy niezablokowane, nawet jeśli są na liście. Jedno słowo na linię lub po przecinku, co najwyżej 60 znaków na słowo i co najwyżej 1 000 słów. Dżokery `*` Discorda są akceptowane.
+- „**Najczęściej blokowane słowa**” <span className="badge-premium">Premium</span>: 20 słów z list Discorda, które zablokowały najwięcej wiadomości w ciągu ostatnich 30 dni. Wybierz je w „**Dozwól**”, aby dodać je do dozwolonych słów. RaidProtect zachowuje tylko słowo, nigdy wiadomość.
 
 ### Ustawienia wspólne {#discord-common}
 

@@ -37,7 +37,7 @@ RaidProtect 자체의 로그(“**일반**”, “**Moderation**”, “**캡차
 
 작업을 실행한 사람이 **사유**를 입력했다면(Discord의 감사 로그에 표시돼요) 그 사유가 로그에 나타나요. 역할과 관련된 로그에는 [`/roleinfo`](./utilities.mdx#roleinfo) 정보를 여는 “**역할**” 버튼이, 채널이나 스레드와 관련된 로그에는 [`/channel info`](./utilities.mdx#channel-info)로 연결되는 “**채널**” 버튼이, 이모지와 관련된 로그에는 [`/emojis info`](./utilities.mdx#emojis-info)로 연결되는 “**이모지**” 버튼이 붙어요.
 
-RaidProtect가 직접 삭제한 메시지(스팸 방지, 허니팟, 사기 방지, `/clear`)는 해당 모듈의 로그에 남고, 중복되지 않아요.
+RaidProtect가 직접 삭제한 메시지(스팸 방지, 허니팟, 사기 방지, `/clear`)는 해당 모듈의 로그에 남고, 중복되지 않아요. RaidProtect가 제재 없이 메시지를 삭제할 때(예를 들어 [허니팟의 제재 전 대기 시간](./honeypot.md#grace) 동안), 삭제된 메시지의 로그는 원인으로 끝나요: `허니팟 (제재 전 유예 시간)`.
 
 ## 🎨 로그 형식 {#format}
 

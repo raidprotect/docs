@@ -7,6 +7,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Entdecken Sie die detaillierte Liste der Änderungen an RaidProtect.
 
+## 3.14.0 Mitgliederprofile (20/12/2026) {#3-14-0}
+
+An Tag 20 des Adventskalenders überwacht der AutoMod auch die Namen der Mitglieder.
+
+- [Mitgliederprofile](./features/automod.md#profile): Stellen Sie Mitglieder unter Quarantäne, deren Name ein Problem darstellt (Symbole, um in der Liste nach oben zu rutschen, Sonderzeichen, andere Alphabete, Wörter oder Regex Ihrer Wahl), unter `/settings` > Schutz > Automod > Mitgliederprofile.
+- RaidProtect bringt Ihre Profilregeln in der einzigen Profilregel unter, die Discord pro Server akzeptiert: Discord wendet sie selbst an. Fertige Regeln: Namen am Listenanfang, Sonderzeichen, erlaubte Alphabete.
+- Eine [Umbenennungsrolle](./features/automod.md#profile-common) kann Mitgliedern unter Quarantäne gegeben werden, damit sie ihren Spitznamen korrigieren, und wird entfernt, sobald der Name korrigiert ist. Eine Wort- oder Regex-Regel kann auch eine Sanktion verhängen.
+- [Meistblockierte Wörter](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: die 20 Wörter aus den Listen von Discord, die in den letzten 30 Tagen die meisten Nachrichten blockiert haben, mit einem Klick zulassen.
+- Eine [Regel für Nachrichten](./features/automod.md#rules-add) kann jetzt Wörter und bis zu 10 Regex gleichzeitig enthalten. Ein Server hat höchstens 25 Regeln für Nachrichten und 10 Profilregeln.
+- Die fertige Regel [Links](./features/automod.md#rules-catalog) fängt auch ohne https:// geschriebene Links zu den von Betrügern am häufigsten genutzten Domain-Endungen ab.
+- Wenn die Plätze bei Discord voll sind, sagt die Regelliste, welche Regeln sie belegen und wie man einen freigibt.
+- [Logs](./features/logs.md): Wenn RaidProtect eine Nachricht ohne Sanktion löscht, zum Beispiel während der Frist vor der Sanktion des HoneyPot, nennt der Log der gelöschten Nachricht die Ursache.
+- Korrekturen für mehr Geschwindigkeit und weniger Fehler.
+
 ## 3.13.0 AutoMod-Regeln (19/12/2026) {#3-13-0}
 
 An Tag 19 des Adventskalenders schreiben Sie Ihre eigenen AutoMod-Regeln für Nachrichten, und ein neues Log verfolgt die Reihenfolge der Kanäle.

@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Scopri l'elenco dettagliato delle modifiche apportate a RaidProtect.
 
+## 3.14.0 Profili dei membri (20/12/2026) {#3-14-0}
+
+Al giorno 20 del calendario dell'Avvento, l'AutoMod sorveglia anche i nomi dei membri.
+
+- [Profili dei membri](./features/automod.md#profile): metti in quarantena i membri il cui nome crea problemi (simboli per salire nell'elenco, caratteri speciali, altri alfabeti, parole o regex a tua scelta), in `/settings` > Protezione > Automod > Profili dei membri.
+- RaidProtect sistema le tue regole di profilo nell'unica regola di profilo che Discord accetta per server: Discord le applica da solo. Regole già pronte: nomi in cima all'elenco, caratteri speciali, alfabeti consentiti.
+- Un [ruolo di rinomina](./features/automod.md#profile-common) può essere dato ai membri in quarantena perché correggano il nickname, e viene tolto una volta corretto il nome. Anche una regola di parole o di regex può applicare una sanzione.
+- [Parole più bloccate](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: le 20 parole degli elenchi di Discord che hanno bloccato più messaggi negli ultimi 30 giorni, da consentire con un clic.
+- Una [regola sui messaggi](./features/automod.md#rules-add) può ora contenere parole e fino a 10 regex insieme. Un server ha al massimo 25 regole sui messaggi e 10 regole di profilo.
+- La regola già pronta [Link](./features/automod.md#rules-catalog) intercetta anche i link scritti senza https:// verso le estensioni di dominio più usate dalle truffe.
+- Quando i posti su Discord sono pieni, l'elenco delle regole dice quali li occupano e come liberarne uno.
+- [Log](./features/logs.md): quando RaidProtect elimina un messaggio senza sanzione, durante il ritardo prima della sanzione dell'HoneyPot per esempio, il log del messaggio eliminato lo dice e indica la causa.
+- Correzioni per guadagnare in rapidità ed evitare errori.
+
 ## 3.13.0 Regole dell'AutoMod (19/12/2026) {#3-13-0}
 
 Al giorno 19 del calendario dell'Avvento, scrivi le tue regole AutoMod sui messaggi, e un nuovo log segue l'ordine dei canali.

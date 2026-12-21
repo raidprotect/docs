@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "频道重新排列时会有一条[日志](/docs/features/logs#families)，日志中提及的成员会显示其名称。",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "AutoMod 也会留意名称",
+      items: [
+        "[资料规则](/docs/features/automod#profile)会隔离排到列表顶部的名称、花式名称或使用其他文字的名称。",
+        "[改名角色](/docs/features/automod#profile-common)让被隔离的成员自己修改昵称。",
+        "Discord 列表[拦截最多的词语](/docs/features/automod#discord-words)，一键即可允许（Premium）。",
+        "一条消息规则可以同时包含词语和正则表达式，链接规则也会拦截不带 https:// 的链接。",
+      ],
+    },
   },
 };
 

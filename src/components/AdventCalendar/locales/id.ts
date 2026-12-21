@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "[Log](/docs/features/logs#families) saat urutan kanal diubah, dan anggota yang di-mention di log ditampilkan dengan namanya.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "AutoMod juga mengawasi nama",
+      items: [
+        "[Aturan profil](/docs/features/automod#profile) mengarantina nama di puncak daftar, bergaya, atau dalam aksara lain.",
+        "[Peran penamaan ulang](/docs/features/automod#profile-common) memungkinkan anggota yang dikarantina memperbaiki nickname.",
+        "[Kata paling banyak diblokir](/docs/features/automod#discord-words) oleh daftar Discord, bisa diizinkan dengan satu klik (Premium).",
+        "Satu aturan pesan menggabungkan kata dan regex, dan aturan Tautan juga menangkap tautan tanpa https://.",
+      ],
+    },
   },
 };
 

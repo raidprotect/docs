@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "[Log](/docs/features/logs#families) při přeřazení kanálů a členové zmínění v logech zobrazení svým jménem.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "AutoMod hlídá i jména",
+      items: [
+        "[Profilová pravidla](/docs/features/automod#profile) dávají do karantény jména na začátku seznamu, stylizovaná nebo v jiném písmu.",
+        "[Role pro přejmenování](/docs/features/automod#profile-common) nechá členy v karanténě opravit si přezdívku.",
+        "[Nejčastěji blokovaná slova](/docs/features/automod#discord-words) ze seznamů Discordu, k povolení jedním kliknutím (Premium).",
+        "Pravidlo pro zprávy spojí slova a regexy a pravidlo Odkazy zachytí i odkazy bez https://.",
+      ],
+    },
   },
 };
 

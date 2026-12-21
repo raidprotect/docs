@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "Bilder, Meldinger, Andre servere, Filtyper, Discords filtre"
+  },
+  "mockup.v2.profile.name": {
+    "message": "Medlemsprofiler"
+  },
+  "mockup.v2.profile.short": {
+    "message": "Navn øverst i listen, spesialtegn og valgte ord, satt i karantene av Discord."
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "Navn øverst i listen"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "Spesialtegn i navnet"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "Profiler"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "Blokkerer navn som starter med et symbol for å havne øverst i listen."
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "Blokkerer navn med stiliserte bokstaver (𝓐, Ⓐ, Ａ, ᴀ)."
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "Tillatte alfabeter i navnet"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "Blokkerer navn skrevet med et annet alfabet enn de valgte."
+  },
+  "mockup.v2.profile.description": {
+    "message": "Sett medlemmer med problematiske navn i karantene: symboler for å havne øverst i listen, spesialtegn, andre alfabeter, ord du velger selv. Discord har bare én profilregel: RaidProtect samler alle disse i den."
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Discords profilregel"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 regex · `{keywords}`/1 000 ord"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord godtar bare én profilregel per server, med 10 regex og 1 000 ord: RaidProtect samler alle reglene dine i den."
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "Felles innstillinger"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "Unntatte roller: ingen"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "Rolle for navnebytte: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "Må endre navn"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discord har bare én profilregel: disse rollene er unntatt fra alle profilreglene dine."
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "Mest blokkerte ord"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "De siste 30 dagene"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Ordene på Discords lister som har blokkert flest meldinger, til å tillate hvis de ikke skaper problemer."
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "Bilder, Meldinger, Medlemsprofiler, Andre servere, Filtyper, Discords filtre"
   }
 }

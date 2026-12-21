@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Tässä on yksityiskohtainen luettelo RaidProtectiin tehdyistä muutoksista.
 
+## 3.14.0 Jäsenprofiilit (20.12.2026) {#3-14-0}
+
+Adventtikalenterin päivänä 20 AutoMod valvoo myös jäsenten nimiä.
+
+- [Jäsenprofiilit](./features/automod.md#profile): aseta karanteeniin jäsenet, joiden nimi on ongelmallinen (symbolit, joilla nimi nousee luettelon kärkeen, erikoismerkit, muut aakkoset, valitsemasi sanat tai regex-lausekkeet), kohdassa `/settings` > Suojaus > Automod > Jäsenprofiilit.
+- RaidProtect sijoittaa profiilisääntösi siihen yhteen profiilisääntöön, jonka Discord sallii palvelinta kohti: Discord soveltaa niitä itse. Valmiit säännöt: nimet luettelon kärjessä, erikoismerkit, sallitut aakkoset.
+- [Uudelleennimeämisrooli](./features/automod.md#profile-common) voidaan antaa karanteenissa oleville jäsenille, jotta he korjaavat lempinimensä, ja se poistetaan, kun nimi on korjattu. Sana- tai regex-sääntö voi myös antaa rangaistuksen.
+- [Eniten estetyt sanat](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 20 Discordin listojen sanaa, jotka ovat estäneet eniten viestejä viimeisten 30 päivän aikana, sallittavissa yhdellä napsautuksella.
+- [Viestisääntö](./features/automod.md#rules-add) voi nyt sisältää sanoja ja enintään 10 regex-lauseketta samanaikaisesti. Palvelimella on enintään 25 viestisääntöä ja 10 profiilisääntöä.
+- Valmis sääntö [Linkit](./features/automod.md#rules-catalog) tarttuu myös ilman https://-alkua kirjoitettuihin linkkeihin huijareiden eniten käyttämiin verkkotunnuspäätteisiin.
+- Kun Discordin paikat ovat täynnä, sääntölista kertoo, millä säännöillä ne ovat ja miten yhden saa vapautettua.
+- [Lokit](./features/logs.md): kun RaidProtect poistaa viestin ilman rangaistusta, esimerkiksi HoneyPotin rangaistusta edeltävän viiveen aikana, poistetun viestin loki kertoo syyn.
+- Korjauksia nopeuden parantamiseksi ja virheiden välttämiseksi.
+
 ## 3.13.0 AutoModin säännöt (19.12.2026) {#3-13-0}
 
 Adventtikalenterin päivänä 19 kirjoitat omat AutoMod-sääntösi viesteille, ja uusi loki seuraa kanavien järjestystä.

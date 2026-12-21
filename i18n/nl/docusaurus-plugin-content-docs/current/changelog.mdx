@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Bekijk de gedetailleerde lijst met wijzigingen die in RaidProtect zijn doorgevoerd.
 
+## 3.14.0 Ledenprofielen (20-12-2026) {#3-14-0}
+
+Op dag 20 van de adventskalender let de AutoMod ook op de namen van leden.
+
+- [Ledenprofielen](./features/automod.md#profile): zet leden met een problematische naam in quarantaine (symbolen om bovenaan de lijst te komen, speciale tekens, andere alfabetten, woorden of regexen naar keuze), in `/settings` > Bescherming > Automod > Ledenprofielen.
+- RaidProtect brengt je profielregels onder in de ene profielregel die Discord per server accepteert: Discord past ze zelf toe. Kant-en-klare regels: namen bovenaan de lijst, speciale tekens, toegestane alfabetten.
+- Een [rol voor naamswijziging](./features/automod.md#profile-common) kan worden gegeven aan leden in quarantaine zodat ze hun bijnaam aanpassen, en wordt weggehaald zodra de naam is aangepast. Een woord- of regexregel kan ook een sanctie opleggen.
+- [Meest geblokkeerde woorden](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: de 20 woorden uit de lijsten van Discord die de afgelopen 30 dagen de meeste berichten hebben geblokkeerd, met één klik toe te staan.
+- Een [regel voor berichten](./features/automod.md#rules-add) kan nu tegelijk woorden en tot 10 regexen bevatten. Een server heeft maximaal 25 regels voor berichten en 10 profielregels.
+- De kant-en-klare regel [Links](./features/automod.md#rules-catalog) vangt ook links zonder https:// naar de domeinextensies die het vaakst door oplichters worden gebruikt.
+- Als de plaatsen bij Discord vol zijn, zegt de lijst met regels welke regels ze hebben en hoe je er een vrijmaakt.
+- [Logs](./features/logs.md): als RaidProtect een bericht verwijdert zonder sanctie, bijvoorbeeld tijdens de wachttijd vóór sanctie van de HoneyPot, zegt de log van het verwijderde bericht dat en geeft de oorzaak.
+- Verbeteringen voor meer snelheid en om fouten te voorkomen.
+
 ## 3.13.0 Regels van de AutoMod (19-12-2026) {#3-13-0}
 
 Op dag 19 van de adventskalender schrijf je je eigen AutoMod-regels voor berichten, en een nieuwe log volgt de volgorde van de kanalen.

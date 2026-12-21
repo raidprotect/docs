@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtectov Automod podešava Discordov AutoMod (spam spominjanja, spam, označene riječi, vaše vlastite riječi, regexi i gotova pravila) i automatski uklanja slike prijevara, datoteke s odbijenim ekstenzijama i upućivanja na druge Discord poslužitelje: pozivnice, proslijeđene poruke, poveznice na kanale ili događaje i oznake poslužitelja."
+description: "RaidProtectov Automod podešava Discordov AutoMod (spam spominjanja, spam, označene riječi, vaše vlastite riječi, regexi i gotova pravila, imena članova) i automatski uklanja slike prijevara, datoteke s odbijenim ekstenzijama i upućivanja na druge Discord poslužitelje: pozivnice, proslijeđene poruke, poveznice na kanale ili događaje i oznake poslužitelja."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtectov **Automod** okuplja filtre koji automatski uklanjaju neželjeni sadržaj čim se objavi. Svaki filtar ima vlastitu sankciju za autora poruke.
 
-Filtri se prikazuju ovim redom: Slike, Poruke, Drugi poslužitelji, Datoteke, zatim Discordovi filtri.
+Filtri se prikazuju ovim redom: Slike, Poruke, Profili članova, Drugi poslužitelji, Datoteke, zatim Discordovi filtri.
 
 Za otvaranje:
 
@@ -31,7 +31,7 @@ Sve pojedinosti, sankcija i katalog slika nalaze se na stranici [Slike prijevara
 
 Pravila **Poruke** blokiraju riječi, regexe ili [gotova pravila](#rules-catalog) RaidProtecta u porukama. Kao i [Discordovi filtri](#discord), prolaze kroz Discordov AutoMod: poruka se blokira prije nego što je poslana.
 
-Discord prihvaća samo 6 pravila riječi po poslužitelju. RaidProtect u njih smješta sva vaša pravila, do **100 pravila**: „**Mjesto u Discordu**“ pokazuje koliko je od tih 6 zauzeto, uključujući pravila drugih administratora ili drugih botova.
+Discord prihvaća samo 6 pravila riječi po poslužitelju. RaidProtect u njih smješta sva vaša pravila, do **25 pravila**: „**Mjesto u Discordu**“ pokazuje koliko je od tih 6 zauzeto, uključujući pravila drugih administratora ili drugih botova.
 
 Za otvaranje kliknite „**Podesi**“ pokraj „**Poruke**“ u Automodu.
 
@@ -44,11 +44,13 @@ Odaberite vrstu pravila u izborniku „**Dodaj pravilo…**“:
 | Vrsta | Što pravilo blokira |
 | --- | --- |
 | **Popis riječi** | Poruke koje sadrže neku od riječi. Jedna riječ ili izraz po retku, najviše 60 znakova svaki i najviše 1000 riječi. Prihvaćaju se Discordovi zamjenski znakovi: `riječ*` blokira ono što počinje s „riječ“, a `*riječ*` sve što to sadrži. |
-| **Regex** | Poruke u kojima regex pronađe podudaranje. Piše se u Discordovom dijalektu (Rust), najviše 260 znakova, bez provjera unaprijed ili unatrag i bez povratnih referenci. Regex koji bi Discord odbio označava se prije spremanja, zajedno s problematičnim dijelom. |
+| **Regex** | Poruke u kojima neki od regexa pronađe podudaranje. Jedan regex po retku, najviše 10, svaki najviše 260 znakova, u Discordovom dijalektu (Rust): bez provjera unaprijed ili unatrag i bez povratnih referenci. Regex koji bi Discord odbio označava se prije spremanja, zajedno s problematičnim dijelom. Samo za iskusne: loše napisan regex blokira obične poruke. Prvo ga isprobajte na [regex101](https://regex101.com/?flavor=rust). |
 | **Spominjanja** | Spominjanja članova i uloga napisana u poruci: sva osim odabranih ili samo odabrana (najviše 25 članova i 25 uloga). Ping u odgovoru uvijek prolazi, a `@everyone` i `@here` nisu obuhvaćeni. |
 | **Gotovo pravilo** | Pogledajte [Gotova pravila](#rules-catalog). |
 
-Pravilo riječi ili regexa traži barem jedan **primjer** poruke koju treba blokirati: pogledajte [Provjere](#rules-checks).
+Pravilo riječi može dobiti i regexe, i obrnuto: njegov zaslon ima redak „**Blokirane riječi**“ i redak „**Regex**“, a poruku blokira čim bilo koji od njih nešto pronađe. Preporučuje se **primjer** poruke koju treba blokirati: pogledajte [Provjere](#rules-checks).
+
+Poslužitelj može imati najviše 25 pravila za poruke. Da biste dodali još jedno, izbrišite neko drugo.
 
 ### Gotova pravila {#rules-catalog}
 
@@ -60,7 +62,7 @@ RaidProtect piše i održava ova pravila za vas:
 | **Dopuštena pisma** | Poruke napisane drugim pismom od odabranih (latinica, ćirilica, grčko, hebrejsko, arapsko, korejsko, japansko, kinesko, tajlandsko, indijsko). Brojke, interpunkcija i emojiji uvijek prolaze. |
 | **Zalgo** | Tekst pretrpan naslaganim naglascima, koji se prelijeva preko susjednih poruka. |
 | **Nevidljivi znakovi** | Nevidljivi razmaci kojima se zaobilaze filtri ili šalju prazne poruke. |
-| **Poveznice** | Poruke koje sadrže poveznicu, uključujući skrivene poveznice. GIF-ovi iz birača i Discordove poveznice također se ubrajaju: dodajte `*tenor.com*` ili `*discord.com/channels*` dopuštenim riječima da ih propustite. |
+| **Poveznice** | Poruke koje sadrže poveznicu, uključujući skrivene poveznice i poveznice napisane bez `https://` prema nastavcima domena koje prevaranti najviše koriste (`.top`, `.cfd`, `.sbs`, `.xin`…). GIF-ovi iz birača i Discordove poveznice također se ubrajaju: dodajte `*tenor.com*` ili `*discord.com/channels*` dopuštenim riječima da ih propustite. |
 | **Oblikovanje** | Odabrano oblikovanje: veliki naslovi, mali tekst, citati, popisi, blokovi koda, spojleri, skrivene poveznice. |
 
 Kad pravilo ima novu verziju, to piše u njegovom retku „**Verzija**“. Bez Premiuma kliknite „**Ažuriraj**“. Uz [Premium](/hr/premium) samo prelazi na najnoviju verziju.
@@ -71,13 +73,14 @@ Kliknite pravilo u „**Izmijeni pravilo…**“ da biste podesili:
 
 | Postavka | Učinak |
 | --- | --- |
-| „**Dopuštene riječi**“ | Riječi koje nikad ne pokreću pravilo, čak i ako sadrže blokiranu riječ. Najviše 100, najviše 60 znakova svaka, zamjenski znakovi `*` su prihvaćeni. |
-| „**Iznimke**“ | Uloge (najviše 20) te kanali ili kategorije (najviše 25) čije poruke prolaze. Kategorija obuhvaća sve svoje kanale. Discord ne može izuzeti pojedinačnog člana: pravilo koje izuzima člana ne primjenjuje se. |
+| „**Dopuštene riječi i iznimke**“ | Dopuštene riječi nikad ne pokreću pravilo, čak i ako sadrže blokiranu riječ: najviše 100, najviše 60 znakova svaka, zamjenski znakovi `*` su prihvaćeni. Iznimke su uloge (najviše 20) te kanali ili kategorije (najviše 25) čije poruke prolaze. Kategorija obuhvaća sve svoje kanale. Discord ne može izuzeti pojedinačnog člana: izuzeti se mogu samo uloge i kanali. |
 | „**Naziv, poruka i razlog**“ | Naziv pravila, poruka koju autor blokirane poruke vidi umjesto Discordove i razlog koji se prilaže sankcijama. Vlastita poruka pravila zauzima jedno od 6 Discordovih pravila, koje dijeli samo s pravilima s istom porukom. |
-| „**Sankcija**“ | RaidProtectova sankcija koja se primjenjuje kad pravilo blokira poruku. Novo pravilo počinje s timeoutom od 10 minuta. „**Nema, samo blokirana poruka**“ ne sankcionira. |
+| „**Sankcija**“ | RaidProtectova sankcija koja se primjenjuje kad pravilo blokira poruku. Novo pravilo počinje s timeoutom od 10 minuta. „**Nema, samo blokirana poruka**“ ne sankcionira. | Ako više pravila blokira istu poruku, primjenjuje se najteža sankcija.
 | „**Primjeri**“ | Poruke koje pravilo mora blokirati i druge, slične, koje mora propustiti. Najviše 10 na svakom popisu. |
 
-Redak „**Izvršavanje**“ kaže gdje pravilo radi: „**Discord, pravilo „Poruke“**“ ili „**Nije primijenjeno**“ s razlogom (6 Discordovih pravila je popunjeno, previše iznimki, izuzeti član, uzorak koji Discord ne zna pročitati).
+Ispod opisa pravila „**Izvršavanje**“ kaže gdje pravilo radi: „**Discord, pravilo „Poruke“**“ ili „**Nije primijenjeno**“ s razlogom (6 Discordovih pravila je popunjeno, previše iznimki, uzorak koji Discord ne zna pročitati).
+
+Kad je svih 6 Discordovih pravila popunjeno, mjesta idu najstarijim pravilima. Popis to pokazuje: deaktivirajte pravilo koje može pričekati i njegovo mjesto pri spremanju prelazi na sljedeće. Ako preuzeto pravilo ne nađe mjesto, zaslon upozorava da će izvornik biti izbrisan iz Discorda bez zamjene: oslobodite mu mjesto ili ga uklonite da biste zadržali izvornik.
 
 ### Provjere prije spremanja {#rules-checks}
 
@@ -101,7 +104,56 @@ RaidProtectu je potrebno dopuštenje **Upravljanje poslužiteljem** za stvaranje
 
 RaidProtect ne mijenja pravila riječi koja je izradio administrator ili drugi bot. Navedena su u „**Pravila drugih administratora**“.
 
-Odaberite jedno u „**Preuzmi pravilo…**“ da biste njime upravljali iz RaidProtecta: preuzimaju se njegove riječi, regexi, iznimke i poruka, a izvornik se briše kad se izrade pravila RaidProtecta. Dodajte mu primjer poruke koju treba blokirati: tražit će se čim se promijene njegove riječi ili regex.
+Odaberite jedno u „**Preuzmi pravilo…**“ da biste njime upravljali iz RaidProtecta: postaje jedno pravilo sa svojim riječima, regexima, iznimkama i porukom, a izvornik se briše kad se izrade pravila RaidProtecta.
+
+## 👤 Profili članova {#profile}
+
+Pravila **Profila članova** otkrivaju imena koja stvaraju problem: simbole kojima se ime penje na vrh popisa članova, stilizirana slova, druga pisma ili riječi i regexe po vašem izboru. Član se **stavlja u karantenu putem Discorda**: dok god se ime podudara, ne može pisati, reagirati ni se pridružiti glasovnom kanalu. Karantena se ukida čim promijeni ime.
+
+Discord prihvaća samo **jedno pravilo profila po poslužitelju**, s najviše 10 regexa i 1000 riječi. RaidProtect u njega smješta sva vaša pravila profila, do **10 pravila**: „**Discordovo pravilo za profile**“ pokazuje zauzeto mjesto.
+
+Za otvaranje kliknite „**Podesi**“ pokraj „**Profili članova**“ u Automodu.
+
+<Settings start="profileRules" />
+
+### Dodavanje pravila {#profile-add}
+
+Odaberite vrstu pravila u izborniku „**Dodaj pravilo…**“:
+
+| Vrsta | Što pravilo otkriva |
+| --- | --- |
+| **Popis riječi** | Imena koja sadrže neku od riječi. Ista ograničenja i isti zamjenski znakovi kao za [poruke](#rules-add). |
+| **Regex** | Imena u kojima neki od regexa pronađe podudaranje. Najviše 10, u Discordovom dijalektu. |
+| **Imena na vrhu popisa** | Imena koja počinju simbolom (`!`, `.`, `(`…) kako bi se popela na vrh popisa članova. |
+| **Posebni znakovi u imenu** | Imena sa stiliziranim slovima (𝓐, Ⓐ, Ａ, ᴀ), koja izmiču pretraživanju i filtrima. |
+| **Dopuštena pisma u imenu** | Imena napisana drugim pismom od odabranih (latinično, ćirilično, grčko, hebrejsko, arapsko, korejsko, japansko, kinesko, tajlandsko, indijsko). Brojevi, interpunkcija i emojiji uvijek prolaze. |
+
+Posljednja tri su gotova pravila koja RaidProtect održava kao i ona za [poruke](#rules-catalog).
+
+### Zajedničke postavke {#profile-common}
+
+Budući da Discord ima samo jedno pravilo profila, dvije postavke vrijede za sva vaša pravila profila:
+
+| Postavka | Učinak |
+| --- | --- |
+| „**Izuzete uloge**“ | Njihovi članovi nikad se ne stavljaju u karantenu zbog imena. Najviše 20 uloga. |
+| „**Uloga za preimenovanje**“ | Daje se članovima u karanteni i uklanja čim se ime ispravi. Dajte joj dopuštenje **Promjena nadimka** kako bi sami mogli ispraviti ime. |
+
+Pravilo profila ne može imati vlastite iznimke: podesite ih ovdje.
+
+:::warning
+Za davanje uloge za preimenovanje RaidProtectu je potrebno dopuštenje **Upravljanje ulogama**, a njegova uloga mora biti iznad uloge za preimenovanje. Zaslon upozorava ako nešto nedostaje.
+:::
+
+### Postavke pravila {#profile-settings}
+
+Kliknite pravilo u „**Izmijeni pravilo…**“ da biste podesili njegov naziv, razlog i primjere. Pravilo riječi ili regexa može uz karantenu dati i „**Dodatnu sankciju**“, s razlogom kao obrazloženjem. „**Nema, samo karantena**“ ne sankcionira. Gotova pravila stavljaju u karantenu, bez sankcije.
+
+Pravila profila prolaze iste [provjere](#rules-checks) i isto [spremanje](#rules-save) kao pravila za poruke.
+
+### Pravilo profila administratora {#profile-adopt}
+
+Ako je administrator ili drugi bot već izradio pravilo profila poslužitelja, ono zauzima jedino mjesto: vaša pravila ne stanu dok ono postoji. Odaberite ga u „**Preuzmi pravilo…**“: njegove riječi i regexi postaju vaša pravila, njegove izuzete uloge prelaze u zajedničke postavke, a izvornik se briše pri spremanju, neposredno prije izrade pravila RaidProtecta.
 
 ## 🔗 Drugi poslužitelji {#servers}
 
@@ -268,6 +320,7 @@ RaidProtectu je potrebno dopuštenje **Upravljanje poslužiteljem** za stvaranje
 
 - „**Discordovi popisi**“: označite popise koje treba blokirati, „**Psovke**“, „**Seksualni sadržaj**“ i „**Uvrede i pogrde**“. Posljednja dva označena su prema zadanim postavkama.
 - „**Dopuštene riječi**“: riječi koje se nikad ne blokiraju, čak ni ako su na popisu. Jedna riječ po retku ili odvojene zarezima, najviše 60 znakova po riječi i najviše 1000 riječi. Discordovi zamjenski znakovi `*` su dopušteni.
+- „**Najčešće blokirane riječi**“ <span className="badge-premium">Premium</span>: 20 riječi s Discordovih popisa koje su blokirale najviše poruka u zadnjih 30 dana. Odaberite ih u „**Dopusti**“ da biste ih dodali svojim dopuštenim riječima. RaidProtect čuva samo riječ, nikad poruku.
 
 ### Zajedničke postavke {#discord-common}
 

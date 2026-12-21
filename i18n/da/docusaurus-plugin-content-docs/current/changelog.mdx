@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Her finder du den detaljerede liste over de ændringer, der er lavet i RaidProtect.
 
+## 3.14.0 Medlemsprofiler (20. december 2026) {#3-14-0}
+
+På dag 20 i adventskalenderen holder AutoMod også øje med medlemmernes navne.
+
+- [Medlemsprofiler](./features/automod.md#profile): sæt medlemmer, hvis navn giver problemer, i karantæne (symboler for at komme øverst på listen, specialtegn, andre alfabeter, ord eller regex efter eget valg) i `/settings` > Beskyttelse > Automod > Medlemsprofiler.
+- RaidProtect samler dine profilregler i den ene profilregel, som Discord accepterer pr. server: Discord anvender dem selv. Færdige regler: navne øverst på listen, specialtegn, tilladte alfabeter.
+- En [omdøbningsrolle](./features/automod.md#profile-common) kan gives til medlemmer i karantæne, så de retter deres kaldenavn, og fjernes, når navnet er rettet. En ord- eller regexregel kan også give en sanktion.
+- [Mest blokerede ord](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: de 20 ord på Discords lister, der har blokeret flest beskeder de seneste 30 dage, til at tillade med et klik.
+- En [regel for beskeder](./features/automod.md#rules-add) kan nu indeholde ord og op til 10 regex på samme tid. En server har højst 25 regler for beskeder og 10 profilregler.
+- Den færdige regel [Links](./features/automod.md#rules-catalog) fanger også links skrevet uden https:// til de domæneendelser, som svindlere bruger mest.
+- Når pladserne hos Discord er fyldt op, siger reglisten, hvilke regler der har dem, og hvordan man frigør en.
+- [Logs](./features/logs.md): når RaidProtect sletter en besked uden sanktion, for eksempel under HoneyPots ventetid før sanktion, angiver loggen for den slettede besked årsagen.
+- Rettelser for at gøre tingene hurtigere og undgå fejl.
+
 ## 3.13.0 AutoMod-regler (19. december 2026) {#3-13-0}
 
 På dag 19 i adventskalenderen skriver du dine egne AutoMod-regler for beskeder, og en ny log følger kanalernes rækkefølge.

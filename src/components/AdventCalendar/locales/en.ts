@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "A [log](/docs/features/logs#families) when channels are reordered, and members mentioned in logs shown by name.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "The AutoMod watches names too",
+      items: [
+        "[Profile rules](/docs/features/automod#profile) put in quarantine names at the top of the list, stylized or in another alphabet.",
+        "A [rename role](/docs/features/automod#profile-common) lets quarantined members fix their nickname.",
+        "The [most blocked words](/docs/features/automod#discord-words) of Discord's lists, to allow in one click (Premium).",
+        "A message rule combines words and regexes, and the Links rule catches links without https://.",
+      ],
+    },
   },
 };
 

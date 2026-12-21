@@ -37,7 +37,7 @@ Anggota yang di-mention dalam log ditampilkan dengan namanya, bahkan jika mereka
 
 Jika pelaku tindakan memberikan **alasan** (terlihat di log audit Discord), alasan itu muncul di log. Log yang berkaitan dengan peran memiliki tombol “**Peran**” yang membuka lembar [`/roleinfo`](./utilities.mdx#roleinfo)-nya, log yang berkaitan dengan kanal atau utas memiliki tombol “**Kanal**” menuju [`/channel info`](./utilities.mdx#channel-info), dan log yang berkaitan dengan emoji memiliki tombol “**Emoji**” menuju [`/emojis info`](./utilities.mdx#emojis-info).
 
-Pesan yang dihapus oleh RaidProtect sendiri (anti-spam, HoneyPot, anti-penipuan, `/clear`) tetap berada di log modul yang bersangkutan, tanpa duplikat.
+Pesan yang dihapus oleh RaidProtect sendiri (anti-spam, HoneyPot, anti-penipuan, `/clear`) tetap berada di log modul yang bersangkutan, tanpa duplikat. Saat RaidProtect menghapus pesan tanpa sanksi, misalnya selama [jeda sebelum sanksi HoneyPot](./honeypot.md#grace), log pesan yang dihapus diakhiri dengan penyebabnya: `Honeypot (tenggang waktu sebelum sanksi)`.
 
 ## 🎨 Format log {#format}
 

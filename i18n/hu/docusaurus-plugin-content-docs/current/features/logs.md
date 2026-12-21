@@ -37,7 +37,7 @@ A naplóban említett tagok a nevükkel jelennek meg, akkor is, ha nem látják 
 
 Ha a művelet végrehajtója megadott egy **indoklást** (a Discord auditnaplójában látható), az megjelenik a naplóban. A szerepkörhöz kapcsolódó naplókon van egy „**Szerepkör**” gomb, amely megnyitja a [`/roleinfo`](./utilities.mdx#roleinfo) adatlapját, a csatornához vagy szálhoz kapcsolódókon egy „**Csatorna**” gomb a [`/channel info`](./utilities.mdx#channel-info) parancshoz, az emojihoz kapcsolódókon pedig egy „**Emoji**” gomb az [`/emojis info`](./utilities.mdx#emojis-info) parancshoz.
 
-A RaidProtect által törölt üzenetek (anti-spam, HoneyPot, csalásvédelem, `/clear`) az érintett modul naplóiban maradnak, duplikálás nélkül.
+A RaidProtect által törölt üzenetek (anti-spam, HoneyPot, csalásvédelem, `/clear`) az érintett modul naplóiban maradnak, duplikálás nélkül. Amikor a RaidProtect szankció nélkül töröl egy üzenetet, például a [HoneyPot szankció előtti késleltetése](./honeypot.md#grace) alatt, a törölt üzenet naplója az okkal végződik: `Honeypot (türelmi idő a szankció előtt)`.
 
 ## 🎨 A naplók formátuma {#format}
 

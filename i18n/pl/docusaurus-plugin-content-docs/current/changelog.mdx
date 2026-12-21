@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Szczegółowa lista zmian wprowadzonych w RaidProtect.
 
+## 3.14.0 Profile członków (20.12.2026) {#3-14-0}
+
+W 20. dniu kalendarza adwentowego AutoMod pilnuje też nazw członków.
+
+- [Profile członków](./features/automod.md#profile): izoluj w kwarantannie członków, których nazwa sprawia problem (symbole pozwalające wskoczyć na górę listy, znaki specjalne, inne alfabety, słowa lub regexy według Twojego wyboru), w `/settings` > Ochrona > Automod > Profile członków.
+- RaidProtect mieści Twoje reguły profili w jedynej regule profilu, jaką Discord przyjmuje na serwer: Discord stosuje je sam. Gotowe reguły: nazwy na górze listy, znaki specjalne, dozwolone alfabety.
+- [Rolę do zmiany nazwy](./features/automod.md#profile-common) można nadać członkom w kwarantannie, aby poprawili swój pseudonim, i jest zabierana, gdy nazwa zostanie poprawiona. Reguła słów lub regexów może też nałożyć karę.
+- [Najczęściej blokowane słowa](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 20 słów z list Discorda, które zablokowały najwięcej wiadomości w ciągu ostatnich 30 dni, do dozwolenia jednym kliknięciem.
+- [Reguła dla wiadomości](./features/automod.md#rules-add) może teraz zawierać naraz słowa i do 10 regexów. Serwer ma co najwyżej 25 reguł dla wiadomości i 10 reguł profili.
+- Gotowa reguła [Linki](./features/automod.md#rules-catalog) wyłapuje też linki bez https:// do rozszerzeń domen najczęściej używanych w oszustwach.
+- Gdy miejsca w Discordzie są zajęte, lista reguł mówi, które je mają i jak zwolnić jedno.
+- [Logi](./features/logs.md): gdy RaidProtect usuwa wiadomość bez kary, na przykład podczas zwłoki przed karą w HoneyPot, log usuniętej wiadomości o tym informuje i podaje przyczynę.
+- Poprawki dla większej szybkości i mniejszej liczby błędów.
+
 ## 3.13.0 Reguły AutoMod (19.12.2026) {#3-13-0}
 
 W 19. dniu kalendarza adwentowego piszesz własne reguły AutoMod dla wiadomości, a nowy log śledzi kolejność kanałów.

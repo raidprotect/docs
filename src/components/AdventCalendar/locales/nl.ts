@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "Een [log](/docs/features/logs#families) wanneer de kanalen worden herschikt, en leden die in logs worden vermeld, verschijnen met hun naam.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "De AutoMod let ook op namen",
+      items: [
+        "De [profielregels](/docs/features/automod#profile) zetten namen bovenaan de lijst, gestileerde namen en namen in een ander alfabet in quarantaine.",
+        "Met een [rol voor naamswijziging](/docs/features/automod#profile-common) kunnen leden in quarantaine hun bijnaam aanpassen.",
+        "De [meest geblokkeerde woorden](/docs/features/automod#discord-words) uit de lijsten van Discord, met één klik toe te staan (Premium).",
+        "Een regel voor berichten bundelt woorden en regexen, en de regel Links vangt ook links zonder https://.",
+      ],
+    },
   },
 };
 

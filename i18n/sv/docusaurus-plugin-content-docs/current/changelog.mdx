@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Här hittar du den detaljerade listan över de ändringar som har gjorts i RaidProtect.
 
+## 3.14.0 Medlemsprofiler (2026-12-20) {#3-14-0}
+
+Dag 20 i adventskalendern övervakar AutoMod också medlemmarnas namn.
+
+- [Medlemsprofiler](./features/automod.md#profile): sätt medlemmar vars namn skapar problem i karantän (symboler för att hamna överst i listan, specialtecken, andra alfabet, ord eller regex som du väljer) i `/settings` > Skydd > Automod > Medlemsprofiler.
+- RaidProtect samlar dina profilregler i den enda profilregel som Discord godtar per server: Discord tillämpar dem själv. Färdiga regler: namn överst i listan, specialtecken, tillåtna alfabet.
+- En [namnbytesroll](./features/automod.md#profile-common) kan ges till medlemmar i karantän så att de rättar sitt smeknamn, och tas bort när namnet är rättat. En ord- eller regexregel kan också ge en sanktion.
+- [Mest blockerade ord](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: de 20 orden i Discords listor som blockerade flest meddelanden de senaste 30 dagarna, att tillåta med ett klick.
+- En [regel för meddelanden](./features/automod.md#rules-add) kan nu innehålla ord och upp till 10 regex samtidigt. En server har högst 25 regler för meddelanden och 10 profilregler.
+- Den färdiga regeln [Länkar](./features/automod.md#rules-catalog) fångar också länkar skrivna utan https:// till de domänändelser som bedragare använder mest.
+- När platserna hos Discord är fulla visar regellistan vilka regler som har dem och hur man frigör en.
+- [Loggar](./features/logs.md): när RaidProtect raderar ett meddelande utan sanktion, till exempel under HoneyPots tid före sanktion, anger loggen för det raderade meddelandet orsaken.
+- Rättningar för bättre snabbhet och färre fel.
+
 ## 3.13.0 AutoMod-regler (2026-12-19) {#3-13-0}
 
 Dag 19 i adventskalendern skriver du dina egna AutoMod-regler för meddelanden, och en ny logg följer kanalernas ordning.

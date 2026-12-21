@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "[Napló](/docs/features/logs#families) a csatornák átrendezésekor, és a naplókban említett tagok a nevükkel jelennek meg.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "Az AutoMod a nevekre is figyel",
+      items: [
+        "A [profilszabályok](/docs/features/automod#profile) karanténba teszik a lista elejére törekvő, a stilizált vagy más ábécével írt neveket.",
+        "Egy [átnevezési szerepkör](/docs/features/automod#profile-common) lehetővé teszi a karanténba tett tagoknak, hogy kijavítsák a becenevüket.",
+        "A Discord listáinak [legtöbbet blokkolt szavai](/docs/features/automod#discord-words), egy kattintással engedélyezhetően (Prémium).",
+        "Egy üzenetszabály szavakat és regexeket is egyesít, a Hivatkozások szabály pedig a https:// nélküli hivatkozásokat is elkapja.",
+      ],
+    },
   },
 };
 

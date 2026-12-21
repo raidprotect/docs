@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "Automod của RaidProtect cấu hình AutoMod của Discord (spam nhắc tên, spam, từ bị gắn cờ, từ của riêng bạn, regex và quy tắc dựng sẵn) và tự động gỡ các hình ảnh lừa đảo, các tệp có phần mở rộng bị từ chối và các tham chiếu đến máy chủ Discord khác: lời mời, tin nhắn được chuyển tiếp, liên kết kênh hoặc sự kiện và tag máy chủ."
+description: "Automod của RaidProtect cấu hình AutoMod của Discord (spam nhắc tên, spam, từ bị gắn cờ, từ của riêng bạn, regex và quy tắc dựng sẵn, tên thành viên) và tự động gỡ các hình ảnh lừa đảo, các tệp có phần mở rộng bị từ chối và các tham chiếu đến máy chủ Discord khác: lời mời, tin nhắn được chuyển tiếp, liên kết kênh hoặc sự kiện và tag máy chủ."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** của RaidProtect gom các bộ lọc tự động gỡ nội dung không mong muốn ngay khi nó được đăng. Mỗi bộ lọc có hình phạt riêng cho tác giả tin nhắn.
 
-Các bộ lọc được hiển thị theo thứ tự Hình ảnh, Tin nhắn, Máy chủ khác, Tệp, rồi Bộ lọc của Discord.
+Các bộ lọc được hiển thị theo thứ tự Hình ảnh, Tin nhắn, Hồ sơ thành viên, Máy chủ khác, Tệp, rồi Bộ lọc của Discord.
 
 Để mở nó:
 
@@ -31,7 +31,7 @@ Toàn bộ chi tiết, hình phạt và danh mục hình ảnh nằm ở trang [
 
 Các quy tắc **Tin nhắn** chặn từ, regex hoặc các [quy tắc dựng sẵn](#rules-catalog) của RaidProtect trong tin nhắn. Giống như [Bộ lọc của Discord](#discord), chúng chạy qua AutoMod của Discord: tin nhắn bị chặn trước khi được gửi.
 
-Discord chỉ chấp nhận 6 quy tắc từ khóa cho mỗi máy chủ. RaidProtect xếp tất cả quy tắc của bạn vào đó, tối đa **100 quy tắc**: “**Chỗ trống tại Discord**” cho biết bao nhiêu trong 6 quy tắc đang được dùng, kể cả quy tắc của quản trị viên khác hoặc bot khác.
+Discord chỉ chấp nhận 6 quy tắc từ khóa cho mỗi máy chủ. RaidProtect xếp tất cả quy tắc của bạn vào đó, tối đa **25 quy tắc**: “**Chỗ trống tại Discord**” cho biết bao nhiêu trong 6 quy tắc đang được dùng, kể cả quy tắc của quản trị viên khác hoặc bot khác.
 
 Để mở chúng, nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**” trong Automod.
 
@@ -44,11 +44,13 @@ Chọn loại quy tắc trong menu “**Thêm một quy tắc…**”:
 | Loại | Quy tắc chặn gì |
 | --- | --- |
 | **Danh sách từ** | Tin nhắn chứa một trong các từ. Mỗi dòng một từ hoặc cụm từ, mỗi mục tối đa 60 ký tự và tối đa 1.000 từ. Ký tự đại diện của Discord được chấp nhận: `từ*` chặn những gì bắt đầu bằng “từ”, `*từ*` chặn mọi thứ chứa nó. |
-| **Regex** | Tin nhắn mà regex tìm thấy một đoạn khớp. Regex được viết theo cú pháp của Discord (Rust), tối đa 260 ký tự, không có kiểm tra phía trước hoặc phía sau và không có tham chiếu ngược. Một regex mà Discord sẽ từ chối được báo trước khi lưu, kèm đoạn gây lỗi. |
+| **Regex** | Tin nhắn mà một trong các regex tìm thấy một đoạn khớp. Mỗi dòng một regex, tối đa 10 regex, mỗi regex tối đa 260 ký tự, theo cú pháp của Discord (Rust): không có kiểm tra phía trước hoặc phía sau và không có tham chiếu ngược. Một regex mà Discord sẽ từ chối được báo trước khi lưu, kèm đoạn gây lỗi. Dành cho người đã quen: một regex viết sai sẽ chặn cả những tin nhắn bình thường. Hãy thử nó trước trên [regex101](https://regex101.com/?flavor=rust). |
 | **Lượt nhắc** | Lượt nhắc thành viên và vai trò được viết trong tin nhắn: tất cả trừ những mục đã chọn, hoặc chỉ những mục đã chọn (tối đa 25 thành viên và 25 vai trò). Ping của một câu trả lời luôn được cho qua, còn `@everyone` và `@here` không bị ảnh hưởng. |
 | **Quy tắc dựng sẵn** | Xem [Quy tắc dựng sẵn](#rules-catalog). |
 
-Một quy tắc từ khóa hoặc regex cần ít nhất một **ví dụ** về tin nhắn cần chặn: xem [Kiểm tra](#rules-checks).
+Một quy tắc từ khóa cũng có thể nhận regex, và ngược lại: màn hình của nó có một dòng “**Từ bị chặn**” và một dòng “**Regex**”, và nó chặn tin nhắn ngay khi một trong hai tìm thấy gì đó. Nên có một **ví dụ** về tin nhắn cần chặn: xem [Kiểm tra](#rules-checks).
+
+Một máy chủ có tối đa 25 quy tắc tin nhắn. Để thêm quy tắc nữa, hãy xóa một quy tắc khác.
 
 ### Quy tắc dựng sẵn {#rules-catalog}
 
@@ -60,7 +62,7 @@ RaidProtect viết và duy trì các quy tắc này cho bạn:
 | **Bảng chữ cái được phép** | Tin nhắn viết bằng bảng chữ cái khác với những bảng đã chọn (Latinh, Kirin, Hy Lạp, Do Thái, Ả Rập, Hàn, Nhật, Trung, Thái, Ấn Độ). Chữ số, dấu câu và emoji luôn được cho qua. |
 | **Zalgo** | Văn bản bị chồng chất dấu, tràn sang các tin nhắn bên cạnh. |
 | **Ký tự vô hình** | Các khoảng trắng vô hình dùng để lách bộ lọc hoặc gửi tin nhắn trống. |
-| **Liên kết** | Tin nhắn chứa liên kết, kể cả liên kết ẩn. GIF từ bộ chọn và liên kết Discord cũng thuộc loại này: thêm `*tenor.com*` hoặc `*discord.com/channels*` vào từ được phép để cho chúng qua. |
+| **Liên kết** | Tin nhắn chứa liên kết, kể cả liên kết ẩn và liên kết viết không có `https://` tới các đuôi tên miền bị lừa đảo dùng nhiều nhất (`.top`, `.cfd`, `.sbs`, `.xin`…). GIF từ bộ chọn và liên kết Discord cũng thuộc loại này: thêm `*tenor.com*` hoặc `*discord.com/channels*` vào từ được phép để cho chúng qua. |
 | **Định dạng văn bản** | Định dạng đã chọn: tiêu đề lớn, chữ nhỏ, trích dẫn, danh sách, khối mã, spoiler, liên kết ẩn. |
 
 Khi một quy tắc có phiên bản mới, dòng “**Phiên bản**” sẽ cho biết. Không có Premium, hãy nhấp vào “**Cập nhật**”. Với [Premium](/vi/premium), quy tắc tự chuyển sang phiên bản mới nhất.
@@ -71,13 +73,14 @@ Nhấp vào một quy tắc trong “**Chỉnh sửa một quy tắc…**” đ�
 
 | Cài đặt | Tác dụng |
 | --- | --- |
-| “**Từ được phép**” | Những từ không bao giờ kích hoạt quy tắc, kể cả khi chúng chứa một từ bị chặn. Tối đa 100, mỗi từ tối đa 60 ký tự, chấp nhận ký tự đại diện `*`. |
-| “**Ngoại lệ**” | Các vai trò (tối đa 20) và kênh hoặc danh mục (tối đa 25) có tin nhắn được cho qua. Một danh mục bao gồm tất cả các kênh của nó. Discord không thể miễn trừ riêng một thành viên: quy tắc miễn trừ một thành viên sẽ không được áp dụng. |
+| “**Từ được phép & Ngoại lệ**” | Từ được phép không bao giờ kích hoạt quy tắc, kể cả khi chúng chứa một từ bị chặn: tối đa 100, mỗi từ tối đa 60 ký tự, chấp nhận ký tự đại diện `*`. Ngoại lệ là các vai trò (tối đa 20) và kênh hoặc danh mục (tối đa 25) có tin nhắn được cho qua. Một danh mục bao gồm tất cả các kênh của nó. Discord không thể miễn trừ riêng một thành viên: chỉ vai trò và kênh mới có thể được miễn trừ. |
 | “**Tên, thông báo và lý do**” | Tên của quy tắc, thông báo hiển thị cho tác giả của tin nhắn bị chặn thay cho thông báo của Discord, và lý do kèm theo các hình phạt. Một thông báo riêng cho quy tắc sẽ chiếm một trong 6 quy tắc của Discord, chỉ dùng chung với các quy tắc có cùng thông báo. |
-| “**Hình phạt**” | Hình phạt RaidProtect áp dụng khi quy tắc chặn một tin nhắn. Một quy tắc mới bắt đầu với timeout 10 phút. “**Không có, chỉ chặn tin nhắn**” không xử phạt. |
+| “**Hình phạt**” | Hình phạt RaidProtect áp dụng khi quy tắc chặn một tin nhắn. Một quy tắc mới bắt đầu với timeout 10 phút. “**Không có, chỉ chặn tin nhắn**” không xử phạt. Nếu nhiều quy tắc chặn cùng một tin nhắn, hình phạt nặng nhất được áp dụng. |
 | “**Ví dụ**” | Những tin nhắn quy tắc phải chặn, và những tin nhắn khác, gần giống, mà nó phải cho qua. Tối đa 10 trong mỗi danh sách. |
 
-Dòng “**Thực thi**” cho biết quy tắc chạy ở đâu: “**Discord, quy tắc “Tin nhắn”**”, hoặc “**Không được áp dụng**” kèm lý do (6 quy tắc của Discord đã đầy, quá nhiều ngoại lệ, một thành viên được miễn trừ, một mẫu mà Discord không đọc được).
+Dưới phần mô tả của quy tắc, dòng “**Thực thi**” cho biết nó chạy ở đâu: “**Discord, quy tắc “Tin nhắn”**”, hoặc “**Không được áp dụng**” kèm lý do (6 quy tắc của Discord đã đầy, quá nhiều ngoại lệ, một mẫu mà Discord không đọc được).
+
+Khi 6 quy tắc của Discord đã đầy, các chỗ trống được dành cho những quy tắc cũ nhất. Danh sách sẽ báo điều đó: hãy tắt một quy tắc có thể chờ, và chỗ của nó sẽ chuyển cho quy tắc kế tiếp khi lưu. Nếu một quy tắc được tiếp nhận không tìm được chỗ, màn hình cảnh báo rằng quy tắc gốc sẽ bị xóa khỏi Discord mà không có gì thay thế: hãy nhường chỗ cho nó, hoặc gỡ nó ra để giữ lại quy tắc gốc.
 
 ### Kiểm tra trước khi lưu {#rules-checks}
 
@@ -101,7 +104,56 @@ RaidProtect cần quyền **Quản lý máy chủ** để tạo các quy tắc A
 
 RaidProtect không sửa các quy tắc từ khóa do một quản trị viên hoặc một bot khác tạo. Chúng được liệt kê trong “**Quy tắc của quản trị viên khác**”.
 
-Chọn một quy tắc trong “**Tiếp nhận một quy tắc…**” để quản lý nó từ RaidProtect: từ, regex, ngoại lệ và thông báo của nó được giữ lại, và quy tắc gốc bị xóa khi các quy tắc của RaidProtect đã được tạo. Hãy thêm cho nó một ví dụ về tin nhắn cần chặn: ví dụ này sẽ được yêu cầu ngay khi từ hoặc regex của nó thay đổi.
+Chọn một quy tắc trong “**Tiếp nhận một quy tắc…**” để quản lý nó từ RaidProtect: nó trở thành một quy tắc duy nhất, với từ, regex, ngoại lệ và thông báo của nó, và quy tắc gốc bị xóa khi các quy tắc của RaidProtect đã được tạo.
+
+## 👤 Hồ sơ thành viên {#profile}
+
+Các quy tắc **Hồ sơ thành viên** phát hiện những cái tên có vấn đề: ký hiệu để leo lên đầu danh sách thành viên, chữ cái cách điệu, bảng chữ cái khác, hoặc từ và regex do bạn chọn. Thành viên bị **Discord cách ly**: chừng nào tên còn khớp, họ không thể viết, thả biểu cảm hay vào kênh thoại. Việc cách ly được gỡ ngay khi họ đổi tên.
+
+Discord chỉ chấp nhận **một quy tắc hồ sơ cho mỗi máy chủ**, tối đa 10 regex và 1.000 từ. RaidProtect xếp tất cả quy tắc hồ sơ của bạn vào đó, tối đa **10 quy tắc**: “**Quy tắc hồ sơ của Discord**” cho biết chỗ đã dùng.
+
+Để mở chúng, nhấp vào “**Cấu hình**” bên cạnh “**Hồ sơ thành viên**” trong Automod.
+
+<Settings start="profileRules" />
+
+### Thêm một quy tắc {#profile-add}
+
+Chọn loại quy tắc trong menu “**Thêm một quy tắc…**”:
+
+| Loại | Quy tắc phát hiện gì |
+| --- | --- |
+| **Danh sách từ** | Những tên chứa một trong các từ. Cùng giới hạn và cùng ký tự đại diện như với [tin nhắn](#rules-add). |
+| **Regex** | Những tên mà một trong các regex tìm thấy một đoạn khớp. Tối đa 10, theo cú pháp của Discord. |
+| **Tên đứng đầu danh sách** | Những tên bắt đầu bằng một ký hiệu (`!`, `.`, `(`…) để leo lên đầu danh sách thành viên. |
+| **Ký tự đặc biệt trong tên** | Những tên viết bằng chữ cái cách điệu (𝓐, Ⓐ, Ａ, ᴀ), thoát khỏi tìm kiếm và bộ lọc. |
+| **Bảng chữ cái được phép trong tên** | Những tên viết bằng bảng chữ cái khác với những bảng đã chọn (Latinh, Kirin, Hy Lạp, Do Thái, Ả Rập, Hàn, Nhật, Trung, Thái, Ấn Độ). Chữ số, dấu câu và emoji luôn được cho qua. |
+
+Ba loại cuối là các quy tắc dựng sẵn, được RaidProtect duy trì như những quy tắc của [tin nhắn](#rules-catalog).
+
+### Thiết lập chung {#profile-common}
+
+Vì Discord chỉ có một quy tắc hồ sơ, hai thiết lập áp dụng cho tất cả quy tắc hồ sơ của bạn:
+
+| Thiết lập | Tác dụng |
+| --- | --- |
+| “**Vai trò được miễn trừ**” | Thành viên của chúng không bao giờ bị cách ly vì tên. Tối đa 20 vai trò. |
+| “**Vai trò đổi tên**” | Được trao cho thành viên bị cách ly, và gỡ ngay khi tên của họ được sửa. Hãy cho nó quyền **Đổi biệt danh** để họ tự sửa được tên của mình. |
+
+Một quy tắc hồ sơ không thể có ngoại lệ riêng: hãy đặt chúng ở đây.
+
+:::warning
+Để trao vai trò đổi tên, RaidProtect cần quyền **Quản lý vai trò**, và vai trò của nó phải nằm trên vai trò đổi tên. Màn hình sẽ báo nếu thiếu gì đó.
+:::
+
+### Cài đặt của một quy tắc {#profile-settings}
+
+Nhấp vào một quy tắc trong “**Chỉnh sửa một quy tắc…**” để điều chỉnh tên, lý do và ví dụ của nó. Một quy tắc từ khóa hoặc regex cũng có thể áp dụng một “**Hình phạt bổ sung**” ngoài việc cách ly, với lý do làm nội dung ghi chú. “**Không có, chỉ cách ly**” không xử phạt. Các quy tắc dựng sẵn chỉ cách ly, không xử phạt.
+
+Các quy tắc hồ sơ trải qua cùng các [bước kiểm tra](#rules-checks) và cùng cách [lưu](#rules-save) như các quy tắc tin nhắn.
+
+### Quy tắc hồ sơ của quản trị viên {#profile-adopt}
+
+Nếu một quản trị viên hoặc một bot khác đã tạo quy tắc hồ sơ của máy chủ, nó chiếm chỗ duy nhất: các quy tắc của bạn không vào được chừng nào nó còn tồn tại. Chọn nó trong “**Tiếp nhận quy tắc…**”: từ và regex của nó trở thành các quy tắc của bạn, các vai trò được miễn trừ của nó chuyển sang thiết lập chung, và quy tắc gốc bị xóa khi lưu, ngay trước khi quy tắc của RaidProtect được tạo.
 
 ## 🔗 Máy chủ khác {#servers}
 
@@ -268,6 +320,7 @@ RaidProtect cần quyền **Quản lý máy chủ** để tạo và chỉnh sử
 
 - “**Danh sách của Discord**”: chọn các danh sách cần chặn: “**Lời tục tĩu**”, “**Nội dung khiêu dâm**” và “**Lăng mạ và xúc phạm**”. Hai danh sách cuối được chọn theo mặc định.
 - “**Từ được phép**”: những từ không bao giờ bị chặn, kể cả khi nằm trong một danh sách. Mỗi dòng một từ hoặc cách nhau bằng dấu phẩy, tối đa 60 ký tự mỗi từ và tối đa 1.000 từ. Ký tự đại diện `*` của Discord được chấp nhận.
+- “**Từ bị chặn nhiều nhất**” <span className="badge-premium">Premium</span>: 20 từ trong các danh sách của Discord đã chặn nhiều tin nhắn nhất trong 30 ngày qua. Chọn chúng trong “**Cho phép**” để thêm vào từ được phép của bạn. RaidProtect chỉ giữ từ đó, không bao giờ giữ tin nhắn.
 
 ### Thiết lập chung {#discord-common}
 

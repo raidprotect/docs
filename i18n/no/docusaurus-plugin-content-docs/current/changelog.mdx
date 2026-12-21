@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Her finner du den detaljerte listen over endringene som er gjort i RaidProtect.
 
+## 3.14.0 Medlemsprofiler (20.12.2026) {#3-14-0}
+
+På dag 20 i adventskalenderen holder AutoMod også øye med navnene til medlemmene.
+
+- [Medlemsprofiler](./features/automod.md#profile): sett medlemmer med problematiske navn i karantene (symboler for å havne øverst i listen, spesialtegn, andre alfabeter, ord eller regex du velger selv), i `/settings` > Beskyttelse > Automod > Medlemsprofiler.
+- RaidProtect samler profilreglene dine i den ene profilregelen Discord godtar per server: Discord bruker dem selv. Ferdiglagde regler: navn øverst i listen, spesialtegn, tillatte alfabeter.
+- En [rolle for navnebytte](./features/automod.md#profile-common) kan gis til medlemmer i karantene slik at de retter kallenavnet, og fjernes når navnet er rettet. En ord- eller regexregel kan også gi en sanksjon.
+- [Mest blokkerte ord](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: de 20 ordene på Discords lister som har blokkert flest meldinger de siste 30 dagene, til å tillate med ett klikk.
+- En [regel for meldinger](./features/automod.md#rules-add) kan nå inneholde ord og opptil 10 regex samtidig. En server har maks 25 regler for meldinger og 10 profilregler.
+- Den ferdiglagde regelen [Lenker](./features/automod.md#rules-catalog) fanger også lenker skrevet uten https:// til domeneendelsene svindlere bruker mest.
+- Når plassene hos Discord er fulle, viser regellisten hvilke regler som har dem og hvordan du frigjør en.
+- [Logger](./features/logs.md): når RaidProtect sletter en melding uten sanksjon, for eksempel under HoneyPots ventetid før sanksjon, oppgir loggen for den slettede meldingen årsaken.
+- Rettelser for bedre hastighet og færre feil.
+
 ## 3.13.0 AutoMod-regler (19.12.2026) {#3-13-0}
 
 På dag 19 i adventskalenderen skriver du dine egne AutoMod-regler for meldinger, og en ny logg følger rekkefølgen på kanalene.

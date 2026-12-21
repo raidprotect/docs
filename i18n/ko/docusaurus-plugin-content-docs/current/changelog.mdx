@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
 
+## 3.14.0 멤버 프로필 (2026년 12월 20일) {#3-14-0}
+
+어드벤트 캘린더 20일 차에 AutoMod가 멤버 이름도 살펴봐요.
+
+- [멤버 프로필](./features/automod.md#profile): 이름이 문제가 되는 멤버(목록 맨 위로 올라가려는 기호, 특수 문자, 다른 문자 체계, 직접 정한 단어나 정규식)를 격리해요. `/settings` > 보호 > Automod > 멤버 프로필에서 설정해요.
+- RaidProtect는 프로필 규칙을 Discord가 서버마다 받는 하나뿐인 프로필 규칙에 담아요. 적용은 Discord가 직접 해요. 목록 맨 위 이름, 특수 문자, 허용 문자 체계의 기본 제공 규칙이 있어요.
+- 격리된 멤버에게 [이름 변경 역할](./features/automod.md#profile-common)을 줘서 이름을 고치게 하고, 고치면 빼 줄 수 있어요. 단어나 정규식 규칙은 제재를 함께 줄 수도 있어요.
+- [가장 많이 차단된 단어](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 최근 30일 동안 Discord 목록이 가장 많은 메시지를 차단한 단어 20개를 클릭 한 번으로 허용해요.
+- [메시지 규칙](./features/automod.md#rules-add) 하나에 이제 단어와 최대 10개의 정규식을 함께 넣을 수 있어요. 서버마다 메시지 규칙은 최대 25개, 프로필 규칙은 최대 10개예요.
+- 기본 제공 규칙 [링크](./features/automod.md#rules-catalog)는 사기에 가장 많이 쓰이는 도메인 확장자로 가는 `https://` 없는 링크도 잡아요.
+- Discord의 자리가 다 차면, 규칙 목록에 어떤 규칙이 자리를 쓰는지와 자리를 비우는 방법이 나와요.
+- [로그](./features/logs.md): RaidProtect가 제재 없이 메시지를 삭제할 때(예를 들어 허니팟의 제재 전 대기 시간 동안), 삭제된 메시지의 로그에 그 사실과 원인이 나와요.
+- 속도를 높이고 오류를 줄이는 수정이 들어갔어요.
+
 ## 3.13.0 AutoMod 규칙 (2026년 12월 19일) {#3-13-0}
 
 어드벤트 캘린더 19일 차에 메시지에 쓸 AutoMod 규칙을 직접 만들 수 있고, 새 로그가 채널 순서를 기록해요.

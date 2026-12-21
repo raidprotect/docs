@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "圖片、訊息、其他伺服器、檔案副檔名、Discord 過濾器"
+  },
+  "mockup.v2.profile.name": {
+    "message": "成員檔案"
+  },
+  "mockup.v2.profile.short": {
+    "message": "清單頂端的名稱、特殊字元與您選擇的字詞，由 Discord 隔離。"
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "清單頂端的名稱"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "名稱中的特殊字元"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "檔案"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "封鎖以符號開頭、想排到清單頂端的名稱。"
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "封鎖使用花式字母（𝓐、Ⓐ、Ａ、ᴀ）的名稱。"
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "名稱中允許的文字系統"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "封鎖以所選文字系統以外的文字撰寫的名稱。"
+  },
+  "mockup.v2.profile.description": {
+    "message": "隔離名稱有問題的成員：為排到清單頂端而使用的符號、特殊字元、其他文字系統、您選擇的字詞。Discord 只有一條檔案規則：RaidProtect 會把這些都放進去。"
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Discord 的檔案規則"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 條正規表示式 · `{keywords}`/1,000 個字詞"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord 每個伺服器只接受一條檔案規則，最多 10 條正規表示式與 1,000 個字詞：RaidProtect 會把您的所有規則放進去。"
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "通用設定"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "豁免的身分組：無"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "改名身分組：{role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "待改名"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discord 只有一條檔案規則：這些身分組會被豁免於您所有的檔案規則。"
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "最常被封鎖的字詞"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "最近 30 天"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Discord 的清單中封鎖訊息最多的字詞，如果沒有問題就允許它們。"
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "圖片、訊息、成員檔案、其他伺服器、檔案副檔名、Discord 過濾器"
   }
 }

@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "チャンネルが並べ替えられたときの[ログ](/docs/features/logs#families)が加わり、ログでメンションされたメンバーは名前で表示されます。",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "AutoMod が名前も監視します",
+      items: [
+        "[プロフィールのルール](/docs/features/automod#profile)が、一覧の先頭に出る名前、装飾された名前、別の文字体系の名前を隔離します。",
+        "[名前変更用ロール](/docs/features/automod#profile-common)で、隔離されたメンバーが自分でニックネームを直せます。",
+        "Discord のリストが[最もブロックした単語](/docs/features/automod#discord-words)を、ワンクリックで許可できます（Premium）。",
+        "メッセージのルールは単語と正規表現をまとめて持てるようになり、リンクのルールは https:// のないリンクもブロックします。",
+      ],
+    },
   },
 };
 

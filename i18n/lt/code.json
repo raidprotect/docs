@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "Vaizdai, Žinutės, Kiti serveriai, Failų plėtiniai, Discord filtrai"
+  },
+  "mockup.v2.profile.name": {
+    "message": "Narių profiliai"
+  },
+  "mockup.v2.profile.short": {
+    "message": "Vardai sąrašo viršuje, specialieji simboliai ir pasirinkti žodžiai, patalpinami į Discord karantiną."
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "Vardai sąrašo viršuje"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "Specialieji simboliai varde"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "Profiliai"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "Blokuoja vardus, prasidedančius simboliu, kad patektų į sąrašo viršų."
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "Blokuoja vardus su stilizuotomis raidėmis (𝓐, Ⓐ, Ａ, ᴀ)."
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "Leidžiamos abėcėlės varde"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "Blokuoja vardus, parašytus kita abėcėle nei pasirinktos."
+  },
+  "mockup.v2.profile.description": {
+    "message": "Patalpinkite į karantiną narius, kurių vardas kelia problemų: simboliai, iškeliantys į sąrašo viršų, specialieji simboliai, kitos abėcėlės, jūsų pasirinkti žodžiai. Discord turi tik vieną profilio taisyklę: RaidProtect sutalpina į ją visas šias."
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Discord profilio taisyklė"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 regex · `{keywords}`/1 000 žodžių"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord priima tik vieną profilio taisyklę viename serveryje, su 10 regex ir 1 000 žodžių: RaidProtect sutalpina į ją visas jūsų taisykles."
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "Bendri nustatymai"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "Išimtos rolės: nėra"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "Pervadinimo rolė: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "Pervadinti"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discord turi tik vieną profilio taisyklę: šios rolės išimtos iš visų jūsų profilio taisyklių."
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "Dažniausiai blokuojami žodžiai"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "Pastarosios 30 dienų"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Discord sąrašų žodžiai, kurie užblokavo daugiausia žinučių, leidžiami, jei nekelia problemų."
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "Vaizdai, Žinutės, Narių profiliai, Kiti serveriai, Failų plėtiniai, Discord filtrai"
   }
 }

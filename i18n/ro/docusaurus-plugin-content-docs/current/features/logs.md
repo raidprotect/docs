@@ -37,7 +37,7 @@ Membrii menționați într-un log apar cu numele lor, chiar dacă nu văd canalu
 
 Când autorul unei acțiuni a dat un **motiv** (vizibil în jurnalul de audit din Discord), acesta apare în log. Logurile legate de un rol au un buton „**Rol**” care deschide fișa sa [`/roleinfo`](./utilities.mdx#roleinfo), cele legate de un canal sau de un fir au un buton „**Canal**” către [`/channel info`](./utilities.mdx#channel-info), iar cele legate de un emoji au un buton „**Emoji**” către [`/emojis info`](./utilities.mdx#emojis-info).
 
-Mesajele șterse chiar de RaidProtect (anti-spam, HoneyPot, anti-înșelăciune, `/clear`) rămân în logurile modulului respectiv, fără dubluri.
+Mesajele șterse chiar de RaidProtect (anti-spam, HoneyPot, anti-înșelăciune, `/clear`) rămân în logurile modulului respectiv, fără dubluri. Când RaidProtect șterge un mesaj fără sancțiune, de exemplu în timpul [întârzierii înainte de sancțiune a HoneyPot](./honeypot.md#grace), logul mesajului șters se încheie cu cauza: `Honeypot (termen de grație înainte de sancțiune)`.
 
 ## 🎨 Formatul logurilor {#format}
 

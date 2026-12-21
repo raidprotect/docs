@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "[Žurnalas](/docs/features/logs#families), kai kanalai pertvarkomi, o žurnaluose paminėti nariai rodomi savo vardu.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "AutoMod stebi ir vardus",
+      items: [
+        "[Profilio taisyklės](/docs/features/automod#profile) patalpina į karantiną vardus sąrašo viršuje, stilizuotus vardus ar vardus kita abėcėle.",
+        "[Pervadinimo rolė](/docs/features/automod#profile-common) leidžia nariams karantine pataisyti slapyvardį.",
+        "[Dažniausiai blokuojami žodžiai](/docs/features/automod#discord-words) Discord sąrašuose, leidžiami vienu paspaudimu (Premium).",
+        "Žinučių taisyklė sujungia žodžius ir regex, o taisyklė Nuorodos sugauna nuorodas be https://.",
+      ],
+    },
   },
 };
 

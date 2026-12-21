@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "El Automod de RaidProtect ajusta el AutoMod de Discord (spam de menciones, spam, palabras marcadas, tus propias palabras, regex y reglas ya preparadas) y elimina automáticamente las imágenes de estafa, los archivos de extensiones rechazadas y las referencias a otros servidores de Discord: invitaciones, mensajes reenviados, enlaces de canal o de evento y etiquetas de servidor."
+description: "El Automod de RaidProtect ajusta el AutoMod de Discord (spam de menciones, spam, palabras marcadas, tus propias palabras, regex, reglas ya preparadas, nombres de los miembros) y elimina automáticamente las imágenes de estafa, los archivos de extensiones rechazadas y las referencias a otros servidores de Discord: invitaciones, mensajes reenviados, enlaces de canal o de evento y etiquetas de servidor."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 El **Automod** de RaidProtect reúne los filtros que eliminan automáticamente un contenido no deseado en cuanto se publica. Cada filtro tiene su propia sanción para el autor del mensaje.
 
-Los filtros se muestran en el orden Imágenes, Mensajes, Otros servidores, Archivos y luego Filtros de Discord.
+Los filtros se muestran en el orden Imágenes, Mensajes, Perfiles de los miembros, Otros servidores, Archivos y luego Filtros de Discord.
 
 Para abrirlo:
 
@@ -31,7 +31,7 @@ Todo el detalle, la sanción y el catálogo de imágenes están en la página [I
 
 Las reglas **Mensajes** bloquean palabras, regex o las [reglas ya preparadas](#rules-catalog) de RaidProtect en los mensajes. Como los [Filtros de Discord](#discord), pasan por el AutoMod de Discord: el mensaje se bloquea antes de enviarse.
 
-Discord solo acepta 6 reglas de palabras por servidor. RaidProtect coloca en ellas todas tus reglas, hasta **100 reglas**: “**Espacio en Discord**” muestra cuántas de las 6 están en uso, incluidas las de otros administradores o de otros bots.
+Discord solo acepta 6 reglas de palabras por servidor. RaidProtect coloca en ellas todas tus reglas, hasta **25 reglas**: “**Espacio en Discord**” muestra cuántas de las 6 están en uso, incluidas las de otros administradores o de otros bots.
 
 Para abrirlas, haz clic en “**Configurar**” junto a “**Mensajes**” en el Automod.
 
@@ -44,11 +44,13 @@ Elige el tipo de regla en el menú “**Añadir una regla…**”:
 | Tipo | Lo que bloquea la regla |
 | --- | --- |
 | **Lista de palabras** | Los mensajes que contienen una de las palabras. Una palabra o expresión por línea, 60 caracteres como máximo cada una y 1000 palabras como máximo. Se aceptan los comodines de Discord: `palabra*` bloquea lo que empieza por “palabra”, `*palabra*` todo lo que lo contiene. |
-| **Regex** | Los mensajes en los que la regex encuentra un fragmento. Se escribe en el dialecto de Discord (Rust), 260 caracteres como máximo, sin aserciones hacia delante o hacia atrás ni referencias hacia atrás. Una regex que Discord rechazaría se señala antes de guardar, con el fragmento en cuestión. |
+| **Regex** | Los mensajes en los que una de las regex encuentra un fragmento. Una regex por línea, 10 como máximo, 260 caracteres como máximo cada una, en el dialecto de Discord (Rust): sin aserciones hacia delante o hacia atrás ni referencias hacia atrás. Una regex que Discord rechazaría se señala antes de guardar, con el fragmento en cuestión. Reservado a los habituados: una regex mal escrita bloquea mensajes corrientes. Pruébala primero en [regex101](https://regex101.com/?flavor=rust). |
 | **Menciones** | Las menciones de miembros y de roles escritas en un mensaje: todas salvo las elegidas, o solo las elegidas (25 miembros y 25 roles como máximo). El ping de una respuesta siempre pasa, y `@everyone` y `@here` no se ven afectados. |
 | **Regla ya preparada** | Ver [Reglas ya preparadas](#rules-catalog). |
 
-Una regla de palabras o de regex requiere al menos un **ejemplo** de mensaje que bloquear: ver [Comprobaciones](#rules-checks).
+Una regla de palabras también puede recibir regex, y a la inversa: su pantalla tiene una línea “**Palabras bloqueadas**” y una línea “**Regex**”, y bloquea el mensaje en cuanto una de las dos encuentra algo. Se aconseja un **ejemplo** de mensaje que bloquear: ver [Comprobaciones](#rules-checks).
+
+Un servidor tiene como máximo 25 reglas sobre los mensajes. Para añadir una más, elimina otra.
 
 ### Reglas ya preparadas {#rules-catalog}
 
@@ -60,7 +62,7 @@ RaidProtect escribe y mantiene estas reglas por ti:
 | **Alfabetos permitidos** | Los mensajes escritos en un alfabeto distinto de los elegidos (latino, cirílico, griego, hebreo, árabe, coreano, japonés, chino, tailandés, indio). Las cifras, la puntuación y los emojis siempre pasan. |
 | **Zalgo** | El texto sobrecargado de acentos apilados, que se desborda sobre los mensajes vecinos. |
 | **Caracteres invisibles** | Los espacios invisibles que sirven para eludir los filtros o enviar mensajes vacíos. |
-| **Enlaces** | Los mensajes que contienen un enlace, incluidos los enlaces ocultos. Los GIF del selector y los enlaces de Discord también cuentan: añade `*tenor.com*` o `*discord.com/channels*` a las palabras permitidas para dejarlos pasar. |
+| **Enlaces** | Los mensajes que contienen un enlace, incluidos los enlaces ocultos y los enlaces escritos sin `https://` hacia las extensiones de dominio más usadas por las estafas (`.top`, `.cfd`, `.sbs`, `.xin`…). Los GIF del selector y los enlaces de Discord también cuentan: añade `*tenor.com*` o `*discord.com/channels*` a las palabras permitidas para dejarlos pasar. |
 | **Formato de texto** | El formato elegido: títulos grandes, texto pequeño, citas, listas, bloques de código, spoilers, enlaces ocultos. |
 
 Cuando una regla tiene una nueva versión, su línea “**Versión**” lo indica. Sin Premium, haz clic en “**Actualizar**”. Con [Premium](/es/premium), pasa sola a la última versión.
@@ -71,13 +73,14 @@ Haz clic en una regla en “**Modificar una regla…**” para ajustar:
 
 | Ajuste | Efecto |
 | --- | --- |
-| “**Palabras permitidas**” | Palabras que nunca activan la regla, aunque contengan una palabra bloqueada. 100 como máximo, 60 caracteres como máximo cada una, se aceptan comodines `*`. |
-| “**Excepciones**” | Los roles (20 como máximo) y los canales o categorías (25 como máximo) cuyos mensajes pasan. Una categoría cubre todos sus canales. Discord no puede eximir a un solo miembro: una regla que exime a un miembro no se aplica. |
+| “**Palabras permitidas & Excepciones**” | Las palabras permitidas nunca activan la regla, aunque contengan una palabra bloqueada: 100 como máximo, 60 caracteres como máximo cada una, se aceptan comodines `*`. Las excepciones son los roles (20 como máximo) y los canales o categorías (25 como máximo) cuyos mensajes pasan. Una categoría cubre todos sus canales. Discord no puede eximir a un solo miembro: solo se pueden eximir roles y canales. |
 | “**Nombre, mensaje y motivo**” | El nombre de la regla, el mensaje que ve el autor del mensaje bloqueado en lugar del de Discord, y el motivo que acompaña a las sanciones. Un mensaje propio de la regla le cuesta una de las 6 reglas de Discord, compartida solo con las reglas que tienen el mismo mensaje. |
-| “**Sanción**” | La sanción de RaidProtect que se aplica cuando la regla bloquea un mensaje. Una regla nueva empieza con un timeout de 10 minutos. “**Ninguna, solo se bloquea el mensaje**” no sanciona. |
+| “**Sanción**” | La sanción de RaidProtect que se aplica cuando la regla bloquea un mensaje. Una regla nueva empieza con un timeout de 10 minutos. “**Ninguna, solo se bloquea el mensaje**” no sanciona. Si varias reglas bloquean el mismo mensaje, se aplica la sanción más pesada. |
 | “**Ejemplos**” | Mensajes que la regla debe bloquear, y otros, parecidos, que debe dejar pasar. 10 como máximo en cada lista. |
 
-La línea “**Ejecución**” indica dónde funciona la regla: “**Discord, regla «Mensajes»**”, o “**No aplicada**” con el motivo (las 6 reglas de Discord están llenas, demasiadas excepciones, un miembro eximido, un patrón que Discord no sabe leer).
+Bajo la descripción de la regla, “**Ejecución**” indica dónde funciona: “**Discord, regla «Mensajes»**”, o “**No aplicada**” con el motivo (las 6 reglas de Discord están llenas, demasiadas excepciones, un patrón que Discord no sabe leer).
+
+Cuando las 6 reglas de Discord están llenas, los espacios van a las reglas más antiguas. La lista lo señala: desactiva una regla que pueda esperar, y su espacio pasa a la siguiente al guardar. Si una regla adoptada no encuentra espacio, la pantalla avisa de que la original se eliminará de Discord sin ser sustituida: hazle sitio, o retírala para conservar la original.
 
 ### Comprobaciones antes de guardar {#rules-checks}
 
@@ -101,7 +104,56 @@ RaidProtect necesita el permiso **Gestionar servidor** para crear sus reglas de 
 
 RaidProtect no modifica las reglas de palabras creadas por un administrador u otro bot. Se listan en “**Reglas de otros administradores**”.
 
-Elige una en “**Adoptar una regla…**” para gestionarla desde RaidProtect: se retoman sus palabras, regex, excepciones y mensaje, y la original se elimina una vez creadas las reglas de RaidProtect. Añádele un ejemplo de mensaje que bloquear: se pedirá en cuanto cambien sus palabras o su regex.
+Elige una en “**Adoptar una regla…**” para gestionarla desde RaidProtect: pasa a ser una sola regla, con sus palabras, regex, excepciones y mensaje, y la original se elimina una vez creadas las reglas de RaidProtect.
+
+## 👤 Perfiles de los miembros {#profile}
+
+Las reglas de **Perfiles de los miembros** detectan los nombres que dan problemas: símbolos para subir al principio de la lista de miembros, letras estilizadas, otros alfabetos, o palabras y regex de tu elección. El miembro es **puesto en cuarentena por Discord**: mientras su nombre coincida, ya no puede escribir, reaccionar ni unirse a un canal de voz. La cuarentena se levanta en cuanto cambia de nombre.
+
+Discord solo acepta **una regla de perfil por servidor**, de 10 regex y 1000 palabras como máximo. RaidProtect coloca en ella todas tus reglas de perfil, hasta **10 reglas**: “**Regla de perfil de Discord**” muestra el espacio usado.
+
+Para abrirlas, haz clic en “**Configurar**” junto a “**Perfiles de los miembros**” en el Automod.
+
+<Settings start="profileRules" />
+
+### Añadir una regla {#profile-add}
+
+Elige el tipo de regla en el menú “**Añadir una regla…**”:
+
+| Tipo | Lo que detecta la regla |
+| --- | --- |
+| **Lista de palabras** | Los nombres que contienen una de las palabras. Mismos límites y mismos comodines que para los [mensajes](#rules-add). |
+| **Regex** | Los nombres en los que una de las regex encuentra un fragmento. 10 como máximo, en el dialecto de Discord. |
+| **Nombres al principio de la lista** | Los nombres que empiezan por un símbolo (`!`, `.`, `(`…) para subir al principio de la lista de miembros. |
+| **Caracteres especiales en el nombre** | Los nombres en letras estilizadas (𝓐, Ⓐ, Ａ, ᴀ), que escapan a la búsqueda y a los filtros. |
+| **Alfabetos permitidos en el nombre** | Los nombres escritos en un alfabeto distinto de los elegidos (latino, cirílico, griego, hebreo, árabe, coreano, japonés, chino, tailandés, indio). Los números, la puntuación y los emojis siempre pasan. |
+
+Las tres últimas son reglas ya preparadas, mantenidas por RaidProtect como las de los [mensajes](#rules-catalog).
+
+### Ajustes comunes {#profile-common}
+
+Como Discord solo tiene una regla de perfil, dos ajustes valen para todas tus reglas de perfil:
+
+| Ajuste | Efecto |
+| --- | --- |
+| “**Roles eximidos**” | Sus miembros nunca son puestos en cuarentena por su nombre. 20 roles como máximo. |
+| “**Rol para renombrar**” | Se da a los miembros puestos en cuarentena y se retira en cuanto se corrige su nombre. Dale el permiso **Cambiar apodo** para que puedan corregir su nombre ellos mismos. |
+
+Una regla de perfil no puede tener sus propias excepciones: configúralas aquí.
+
+:::warning
+Para dar el rol para renombrar, RaidProtect necesita el permiso **Gestionar roles**, y su rol debe estar por encima del rol para renombrar. La pantalla avisa si falta algo.
+:::
+
+### Ajustes de una regla {#profile-settings}
+
+Haz clic en una regla en “**Modificar una regla…**” para ajustar su nombre, su motivo y sus ejemplos. Una regla de palabras o de regex también puede aplicar una “**Sanción adicional**” a la cuarentena, con el motivo como razón. “**Ninguna, solo la cuarentena**” no sanciona. Las reglas ya preparadas ponen en cuarentena, sin sanción.
+
+Las reglas de perfil pasan por las mismas [comprobaciones](#rules-checks) y el mismo [guardado](#rules-save) que las reglas sobre los mensajes.
+
+### Regla de perfil de un administrador {#profile-adopt}
+
+Si un administrador u otro bot ya ha creado la regla de perfil del servidor, ocupa el único espacio: tus reglas no caben mientras exista. Elígela en “**Adoptar la regla…**”: sus palabras y regex pasan a ser tus reglas, sus roles eximidos pasan a los ajustes comunes, y la original se elimina al guardar, justo antes de crear la de RaidProtect.
 
 ## 🔗 Otros servidores {#servers}
 
@@ -268,6 +320,7 @@ RaidProtect necesita el permiso **Gestionar servidor** para crear y modificar la
 
 - “**Listas de Discord**”: marca las listas que bloquear, “**Groserías**”, “**Contenido sexual**” e “**Insultos e improperios**”. Las dos últimas están marcadas por defecto.
 - “**Palabras permitidas**”: palabras que nunca se bloquean, aunque estén en una lista. Una palabra por línea o separadas por comas, 60 caracteres como máximo por palabra y 1000 palabras como máximo. Se aceptan los comodines `*` de Discord.
+- “**Palabras más bloqueadas**” <span className="badge-premium">Premium</span>: las 20 palabras de las listas de Discord que más mensajes han bloqueado en los últimos 30 días. Elígelas en “**Permitir**” para añadirlas a tus palabras permitidas. RaidProtect solo guarda la palabra, nunca el mensaje.
 
 ### Ajustes comunes {#discord-common}
 

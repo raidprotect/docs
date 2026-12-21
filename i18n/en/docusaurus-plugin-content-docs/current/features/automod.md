@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtect's Automod sets Discord's AutoMod (mention spam, spam, flagged words, your own words, regexes and ready-made rules) and automatically removes scam images, files with refused extensions and references to other Discord servers: invites, forwarded messages, channel or event links and server tags."
+description: "RaidProtect's Automod sets Discord's AutoMod (mention spam, spam, flagged words, your own words, regexes, ready-made rules, member names) and automatically removes scam images, files with refused extensions and references to other Discord servers: invites, forwarded messages, channel or event links and server tags."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtect's **Automod** brings together the filters that automatically remove unwanted content as soon as it is posted. Each filter has its own sanction for the message's author.
 
-The filters are displayed in the order Images, Messages, Other servers, Files, then Discord filters.
+The filters are displayed in the order Images, Messages, Member profiles, Other servers, Files, then Discord filters.
 
 To open it:
 
@@ -31,7 +31,7 @@ All the details, the sanction and the image catalog are on the [Scam images](./s
 
 The **Messages** rules block words, regexes or RaidProtect's [ready-made rules](#rules-catalog) in messages. Like the [Discord filters](#discord), they go through Discord's AutoMod: the message is blocked before it is sent.
 
-Discord only accepts 6 word rules per server. RaidProtect fits all your rules into them, up to **100 rules**: "**Discord slots**" shows how many of the 6 are used, including those of other administrators or other bots.
+Discord only accepts 6 word rules per server. RaidProtect fits all your rules into them, up to **25 rules**: "**Discord slots**" shows how many of the 6 are used, including those of other administrators or other bots.
 
 To open them, click "**Configure**" next to "**Messages**" in the Automod.
 
@@ -44,11 +44,13 @@ Choose the rule type in the "**Add a rule…**" menu:
 | Type | What the rule blocks |
 | --- | --- |
 | **Word list** | Messages that contain one of the words. One word or phrase per line, 60 characters at most each and 1,000 words at most. Discord's wildcards are accepted: `word*` blocks anything that starts with "word", `*word*` anything that contains it. |
-| **Regex** | Messages in which the regex finds a match. It is written in Discord's dialect (Rust), 260 characters at most, without lookahead or lookbehind assertions or backreferences. A regex that Discord would refuse is flagged before saving, with the part at fault. |
+| **Regex** | Messages in which one of the regexes finds a match. One regex per line, 10 at most, 260 characters at most each, in Discord's dialect (Rust): without lookahead or lookbehind assertions or backreferences. A regex that Discord would refuse is flagged before saving, with the part at fault. Meant for experienced users: a badly written regex blocks ordinary messages. Try it first on [regex101](https://regex101.com/?flavor=rust). |
 | **Mentions** | Member and role mentions written in a message: all except the chosen ones, or only the chosen ones (25 members and 25 roles at most). The ping of a reply always goes through, and `@everyone` and `@here` are not affected. |
 | **Ready-made rule** | See [Ready-made rules](#rules-catalog). |
 
-A word or regex rule requires at least one **example** of a message to block: see [Checks](#rules-checks).
+A word rule can also receive regexes, and the other way round: its screen has a "**Blocked words**" line and a "**Regex**" line, and it blocks the message as soon as either finds something. An **example** of a message to block is recommended: see [Checks](#rules-checks).
+
+A server has 25 message rules at most. To add one beyond that, delete another.
 
 ### Ready-made rules {#rules-catalog}
 
@@ -60,7 +62,7 @@ RaidProtect writes and maintains these rules for you:
 | **Allowed alphabets** | Messages written in an alphabet other than the chosen ones (Latin, Cyrillic, Greek, Hebrew, Arabic, Korean, Japanese, Chinese, Thai, Indian). Digits, punctuation and emojis always go through. |
 | **Zalgo** | Text overloaded with stacked accents, which spills over neighboring messages. |
 | **Invisible characters** | Invisible spaces used to get around filters or to send empty messages. |
-| **Links** | Messages that contain a link, masked links included. GIFs from the picker and Discord links count too: add `*tenor.com*` or `*discord.com/channels*` to the allowed words to let them through. |
+| **Links** | Messages that contain a link, masked links and links written without `https://` to the domain extensions most used by scams (`.top`, `.cfd`, `.sbs`, `.xin`…) included. GIFs from the picker and Discord links count too: add `*tenor.com*` or `*discord.com/channels*` to the allowed words to let them through. |
 | **Formatting** | The chosen formatting: large headings, small text, quotes, lists, code blocks, spoilers, masked links. |
 
 When a rule has a new version, its "**Version**" line says so. Without Premium, click "**Update**". With [Premium](/en/premium), it moves to the latest version on its own.
@@ -71,13 +73,14 @@ Click a rule in "**Edit a rule…**" to set:
 
 | Setting | Effect |
 | --- | --- |
-| "**Allowed words**" | Words that never trigger the rule, even if they contain a blocked word. 100 at most, 60 characters at most each, `*` wildcards accepted. |
-| "**Exceptions**" | The roles (20 at most) and the channels or categories (25 at most) whose messages go through. A category covers all its channels. Discord can't exempt a single member: a rule that exempts a member is not applied. |
+| "**Allowed words & Exceptions**" | Allowed words never trigger the rule, even if they contain a blocked word: 100 at most, 60 characters at most each, `*` wildcards accepted. Exceptions are the roles (20 at most) and the channels or categories (25 at most) whose messages go through. A category covers all its channels. Discord can't exempt a single member: only roles and channels can be. |
 | "**Name, message and reason**" | The rule's name, the message shown to the author of the blocked message instead of Discord's, and the reason attached to sanctions. A message specific to the rule costs it one of Discord's 6 rules, shared only with the rules that have the same message. |
-| "**Sanction**" | The RaidProtect sanction applied when the rule blocks a message. A new rule starts with a 10-minute timeout. "**None, message blocked only**" applies no sanction. |
+| "**Sanction**" | The RaidProtect sanction applied when the rule blocks a message. A new rule starts with a 10-minute timeout. "**None, message blocked only**" applies no sanction. If several rules block the same message, the heaviest sanction applies. |
 | "**Examples**" | Messages the rule must block, and other, similar ones it must let through. 10 at most in each list. |
 
-The "**Enforcement**" line says where the rule runs: "**Discord, rule "Messages"**", or "**Not applied**" with the reason (Discord's 6 rules are full, too many exceptions, an exempted member, a pattern Discord can't read).
+Under the rule's description, "**Enforcement**" says where it runs: "**Discord, rule "Messages"**", or "**Not applied**" with the reason (Discord's 6 rules are full, too many exceptions, a pattern Discord can't read).
+
+When Discord's 6 rules are full, the slots go to the oldest rules. The list flags it: disable a rule that can wait, and its slot goes to the next one when you save. If an adopted rule finds no slot, the screen warns that the original will be deleted from Discord without being replaced: make room for it, or remove it to keep the original.
 
 ### Checks before saving {#rules-checks}
 
@@ -101,7 +104,56 @@ RaidProtect needs the **Manage Server** permission to create its AutoMod rules, 
 
 RaidProtect doesn't edit word rules created by an administrator or another bot. They are listed in "**Rules from other administrators**".
 
-Choose one in "**Adopt a rule…**" to manage it from RaidProtect: its words, regexes, exceptions and message are taken over, and the original is deleted once RaidProtect's rules are created. Add an example of a message to block to it: it will be required as soon as its words or regex change.
+Choose one in "**Adopt a rule…**" to manage it from RaidProtect: it becomes a single rule, with its words, regexes, exceptions and message, and the original is deleted once RaidProtect's rules are created.
+
+## 👤 Member profiles {#profile}
+
+The **Member profiles** rules spot problem names: symbols to climb to the top of the member list, stylized letters, other alphabets, or words and regexes of your choice. The member is **put in quarantine by Discord**: as long as their name matches, they can no longer write, react or join a voice channel. The quarantine is lifted as soon as they change their name.
+
+Discord only accepts **one profile rule per server**, with 10 regexes and 1,000 words at most. RaidProtect fits all your profile rules into it, up to **10 rules**: "**Discord profile rule**" shows the space used.
+
+To open them, click "**Configure**" next to "**Member profiles**" in the Automod.
+
+<Settings start="profileRules" />
+
+### Add a rule {#profile-add}
+
+Choose the rule type in the "**Add a rule…**" menu:
+
+| Type | What the rule spots |
+| --- | --- |
+| **Word list** | Names that contain one of the words. Same limits and same wildcards as for [messages](#rules-add). |
+| **Regex** | Names in which one of the regexes finds a match. 10 at most, in Discord's dialect. |
+| **Names at the top of the list** | Names that start with a symbol (`!`, `.`, `(`…) to climb to the top of the member list. |
+| **Special characters in the name** | Names in stylized letters (𝓐, Ⓐ, Ａ, ᴀ), which escape search and filters. |
+| **Allowed alphabets in the name** | Names written in an alphabet other than the chosen ones (Latin, Cyrillic, Greek, Hebrew, Arabic, Korean, Japanese, Chinese, Thai, Indian). Digits, punctuation and emojis always go through. |
+
+The last three are ready-made rules, maintained by RaidProtect like those for [messages](#rules-catalog).
+
+### Common settings {#profile-common}
+
+Since Discord has only one profile rule, two settings apply to all your profile rules:
+
+| Setting | Effect |
+| --- | --- |
+| "**Exempted roles**" | Their members are never put in quarantine for their name. 20 roles at most. |
+| "**Rename role**" | Given to members put in quarantine, removed as soon as their name is fixed. Give it the **Change Nickname** permission so they can fix their name themselves. |
+
+A profile rule can't have its own exceptions: set them here.
+
+:::warning
+To give the rename role, RaidProtect needs the **Manage Roles** permission, and its role must be placed above the rename role. The screen warns you if something is missing.
+:::
+
+### Rule settings {#profile-settings}
+
+Click a rule in "**Edit a rule…**" to set its name, reason and examples. A word or regex rule can also apply an "**Additional sanction**" on top of the quarantine, with the reason as its motive. "**None, quarantine only**" applies no sanction. Ready-made rules put in quarantine, without a sanction.
+
+Profile rules go through the same [checks](#rules-checks) and the same [save](#rules-save) as message rules.
+
+### An administrator's profile rule {#profile-adopt}
+
+If an administrator or another bot has already created the server's profile rule, it takes the only slot: your rules can't fit in as long as it exists. Choose it in "**Adopt the rule…**": its words and regexes become your rules, its exempted roles go into the common settings, and the original is deleted on save, just before RaidProtect's is created.
 
 ## 🔗 Other servers {#servers}
 
@@ -268,6 +320,7 @@ RaidProtect needs the **Manage Server** permission to create and edit Discord's 
 
 - "**Discord lists**": check the lists to block, "**Profanity**", "**Sexual content**" and "**Slurs**". The last two are checked by default.
 - "**Allowed words**": words that are never blocked, even if they are in a list. One word per line or comma-separated, 60 characters at most per word and 1,000 words at most. Discord's `*` wildcards are accepted.
+- "**Most blocked words**" <span className="badge-premium">Premium</span>: the 20 words from Discord's lists that blocked the most messages over the last 30 days. Choose them in "**Allow**" to add them to your allowed words. RaidProtect only keeps the word, never the message.
 
 ### Common settings {#discord-common}
 

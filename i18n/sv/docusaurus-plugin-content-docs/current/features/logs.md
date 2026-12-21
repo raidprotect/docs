@@ -37,7 +37,7 @@ Medlemmar som nämns i en logg visas med sitt namn, även om de inte ser loggkan
 
 När utföraren av en åtgärd har angett en **orsak** (synlig i Discords granskningslogg) visas den i loggen. Loggar som rör en roll har en knapp ”**Roll**” som öppnar rollens kort från [`/roleinfo`](./utilities.mdx#roleinfo), loggar som rör en kanal eller en tråd har en knapp ”**Kanal**” till [`/channel info`](./utilities.mdx#channel-info), och loggar som rör en emoji har en knapp ”**Emoji**” till [`/emojis info`](./utilities.mdx#emojis-info).
 
-Meddelanden som RaidProtect själv raderar (antispam, HoneyPot, skydd mot bluffar, `/clear`) stannar i loggarna för den berörda modulen, utan dubbletter.
+Meddelanden som RaidProtect själv raderar (antispam, HoneyPot, skydd mot bluffar, `/clear`) stannar i loggarna för den berörda modulen, utan dubbletter. När RaidProtect raderar ett meddelande utan sanktion, till exempel under [HoneyPots tid före sanktion](./honeypot.md#grace), slutar loggen för det raderade meddelandet med orsaken: `Honeypot (respitperiod före sanktionen)`.
 
 ## 🎨 Loggformat {#format}
 

@@ -37,7 +37,7 @@ Redaguota žinutė rodoma prieš ir po pakeitimo. Ilgoje žinutėje rodomos tik 
 
 Kai veiksmo autorius nurodė **priežastį** (matoma Discord audito žurnale), ji pasirodo žurnalo įraše. Žurnalų įrašai, susiję su role, turi mygtuką „**Rolė**“, atveriantį jos kortelę [`/roleinfo`](./utilities.mdx#roleinfo), susiję su kanalu ar gija turi mygtuką „**Kanalas**“, vedantį į [`/channel info`](./utilities.mdx#channel-info), o susiję su emoji turi mygtuką „**Emoji**“, vedantį į [`/emojis info`](./utilities.mdx#emojis-info).
 
-Žinutės, kurias ištrynė pats RaidProtect (antispam, HoneyPot, apsauga nuo sukčiavimo, `/clear`), lieka atitinkamo modulio žurnaluose, be dubliavimo.
+Žinutės, kurias ištrynė pats RaidProtect (antispam, HoneyPot, apsauga nuo sukčiavimo, `/clear`), lieka atitinkamo modulio žurnaluose, be dubliavimo. Kai RaidProtect ištrina žinutę be sankcijos, pavyzdžiui, per [HoneyPot delsą prieš sankciją](./honeypot.md#grace), ištrintos žinutės žurnalas baigiasi priežastimi: `Honeypot (lengvatinis laikotarpis iki sankcijos)`.
 
 ## 🎨 Žurnalų formatas {#format}
 

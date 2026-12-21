@@ -37,7 +37,7 @@ RaidProtect 本身的紀錄（「**一般**」、「**管理**」和「**驗證�
 
 當動作的執行者提供了**原因**（可在 Discord 的審核日誌中看到），原因會顯示在紀錄中。與身分組相關的紀錄附有「**身分組**」按鈕，可開啟其 [`/roleinfo`](./utilities.mdx#roleinfo) 資訊卡；與頻道或討論串相關的紀錄附有「**頻道**」按鈕，可前往 [`/channel info`](./utilities.mdx#channel-info)；與表情符號相關的紀錄則附有「**表情符號**」按鈕，可前往 [`/emojis info`](./utilities.mdx#emojis-info)。
 
-由 RaidProtect 本身刪除的訊息（Antispam、HoneyPot、反詐騙、`/clear`）會保留在相關模組的紀錄中，不會重複記錄。
+由 RaidProtect 本身刪除的訊息（Antispam、HoneyPot、反詐騙、`/clear`）會保留在相關模組的紀錄中，不會重複記錄。 當 RaidProtect 刪除訊息但不施加處罰時（例如在 [HoneyPot 的處罰前寬限期](./honeypot.md#grace)內），已刪除訊息的紀錄結尾會註明原因：`Honeypot（處罰前的寬限時間）`。
 
 ## 🎨 紀錄格式 {#format}
 

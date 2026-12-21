@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "Automod RaidProtect mengatur AutoMod Discord (spam mention, spam, kata ditandai, kata-katamu sendiri, regex, dan aturan siap pakai) dan menghapus otomatis gambar penipuan, file dengan ekstensi yang ditolak, dan rujukan ke server Discord lain: undangan, pesan terusan, tautan kanal atau acara, dan tag server."
+description: "Automod RaidProtect mengatur AutoMod Discord (spam mention, spam, kata ditandai, kata-katamu sendiri, regex, dan aturan siap pakai, nama anggota) dan menghapus otomatis gambar penipuan, file dengan ekstensi yang ditolak, dan rujukan ke server Discord lain: undangan, pesan terusan, tautan kanal atau acara, dan tag server."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** RaidProtect mengumpulkan filter yang menghapus otomatis konten yang tidak diinginkan begitu konten itu diposting. Setiap filter punya sanksi sendiri untuk pengirim pesan.
 
-Filter ditampilkan dengan urutan Gambar, Pesan, Server lain, File, lalu Filter Discord.
+Filter ditampilkan dengan urutan Gambar, Pesan, Profil anggota, Server lain, File, lalu Filter Discord.
 
 Untuk membukanya:
 
@@ -31,7 +31,7 @@ Detail lengkap, sanksi, dan katalog gambar ada di halaman [Gambar penipuan](./sc
 
 Aturan **Pesan** memblokir kata, regex, atau [aturan siap pakai](#rules-catalog) RaidProtect di dalam pesan. Seperti [Filter Discord](#discord), aturan ini berjalan lewat AutoMod Discord: pesan diblokir sebelum terkirim.
 
-Discord hanya menerima 6 aturan kata per server. RaidProtect menaruh semua aturanmu di dalamnya, hingga **100 aturan**: "**Slot di Discord**" menunjukkan berapa dari 6 slot yang terpakai, termasuk aturan milik administrator lain atau bot lain.
+Discord hanya menerima 6 aturan kata per server. RaidProtect menaruh semua aturanmu di dalamnya, hingga **25 aturan**: "**Slot di Discord**" menunjukkan berapa dari 6 slot yang terpakai, termasuk aturan milik administrator lain atau bot lain.
 
 Untuk membukanya, klik "**Atur**" di samping "**Pesan**" di Automod.
 
@@ -44,11 +44,13 @@ Pilih jenis aturan di menu "**Tambah aturan…**":
 | Jenis | Yang diblokir aturan |
 | --- | --- |
 | **Daftar kata** | Pesan yang berisi salah satu kata. Satu kata atau frasa per baris, masing-masing paling banyak 60 karakter, dan paling banyak 1000 kata. Wildcard Discord diterima: `kata*` memblokir yang diawali "kata", `*kata*` semua yang mengandungnya. |
-| **Regex** | Pesan yang di dalamnya regex menemukan kecocokan. Ditulis dalam dialek Discord (Rust), paling banyak 260 karakter, tanpa lookahead atau lookbehind dan tanpa backreference. Regex yang akan ditolak Discord ditandai sebelum disimpan, beserta bagian yang bermasalah. |
+| **Regex** | Pesan yang di dalamnya salah satu regex menemukan kecocokan. Satu regex per baris, paling banyak 10, masing-masing paling banyak 260 karakter, dalam dialek Discord (Rust): tanpa lookahead atau lookbehind dan tanpa backreference. Regex yang akan ditolak Discord ditandai sebelum disimpan, beserta bagian yang bermasalah. Khusus yang sudah terbiasa: regex yang salah tulis akan memblokir pesan biasa. Coba dulu di [regex101](https://regex101.com/?flavor=rust). |
 | **Mention** | Mention anggota dan peran yang ditulis dalam pesan: semua kecuali yang dipilih, atau hanya yang dipilih (paling banyak 25 anggota dan 25 peran). Ping dari balasan selalu lolos, dan `@everyone` serta `@here` tidak terpengaruh. |
 | **Aturan siap pakai** | Lihat [Aturan siap pakai](#rules-catalog). |
 
-Aturan kata atau regex memerlukan setidaknya satu **contoh** pesan yang harus diblokir: lihat [Pemeriksaan](#rules-checks).
+Aturan kata juga bisa menerima regex, dan sebaliknya: layarnya punya baris "**Kata yang diblokir**" dan baris "**Regex**", dan aturan itu memblokir pesan begitu salah satunya menemukan sesuatu. Sebaiknya sertakan satu **contoh** pesan yang harus diblokir: lihat [Pemeriksaan](#rules-checks).
+
+Sebuah server punya paling banyak 25 aturan pesan. Untuk menambah aturan lagi, hapus aturan lain.
 
 ### Aturan siap pakai {#rules-catalog}
 
@@ -60,7 +62,7 @@ RaidProtect menulis dan merawat aturan ini untukmu:
 | **Aksara yang diizinkan** | Pesan yang ditulis dengan aksara selain yang dipilih (Latin, Sirilik, Yunani, Ibrani, Arab, Korea, Jepang, Tionghoa, Thai, India). Angka, tanda baca, dan emoji selalu lolos. |
 | **Zalgo** | Teks yang dipenuhi tanda aksen bertumpuk, yang meluber ke pesan di sekitarnya. |
 | **Karakter tak terlihat** | Spasi tak terlihat yang dipakai untuk mengakali filter atau mengirim pesan kosong. |
-| **Tautan** | Pesan yang berisi tautan, termasuk tautan tersamar. GIF dari pemilih dan tautan Discord juga termasuk: tambahkan `*tenor.com*` atau `*discord.com/channels*` ke kata yang diizinkan agar lolos. |
+| **Tautan** | Pesan yang berisi tautan, termasuk tautan tersamar dan tautan yang ditulis tanpa `https://` ke ekstensi domain yang paling sering dipakai penipuan (`.top`, `.cfd`, `.sbs`, `.xin`…). GIF dari pemilih dan tautan Discord juga termasuk: tambahkan `*tenor.com*` atau `*discord.com/channels*` ke kata yang diizinkan agar lolos. |
 | **Format teks** | Format yang dipilih: judul besar, teks kecil, kutipan, daftar, blok kode, spoiler, tautan tersamar. |
 
 Saat sebuah aturan punya versi baru, baris "**Versi**"-nya memberi tahu. Tanpa Premium, klik "**Perbarui**". Dengan [Premium](/id/premium), aturan itu beralih sendiri ke versi terbaru.
@@ -71,13 +73,14 @@ Klik sebuah aturan di "**Ubah sebuah aturan…**" untuk mengatur:
 
 | Pengaturan | Efek |
 | --- | --- |
-| "**Kata yang diizinkan**" | Kata yang tidak pernah memicu aturan, meskipun berisi kata yang diblokir. Paling banyak 100, masing-masing paling banyak 60 karakter, wildcard `*` diterima. |
-| "**Pengecualian**" | Peran (paling banyak 20) dan kanal atau kategori (paling banyak 25) yang pesannya lolos. Sebuah kategori mencakup semua kanalnya. Discord tidak bisa mengecualikan satu anggota saja: aturan yang mengecualikan seorang anggota tidak diterapkan. |
+| "**Kata yang diizinkan & Pengecualian**" | Kata yang diizinkan tidak pernah memicu aturan, meskipun berisi kata yang diblokir: paling banyak 100, masing-masing paling banyak 60 karakter, wildcard `*` diterima. Pengecualian adalah peran (paling banyak 20) dan kanal atau kategori (paling banyak 25) yang pesannya lolos. Sebuah kategori mencakup semua kanalnya. Discord tidak bisa mengecualikan satu anggota saja: hanya peran dan kanal yang bisa dikecualikan. |
 | "**Nama, pesan, dan alasan**" | Nama aturan, pesan yang ditampilkan kepada pengirim pesan yang diblokir sebagai ganti pesan Discord, dan alasan yang disertakan pada sanksi. Pesan khusus untuk aturan memakan satu dari 6 aturan Discord, yang hanya dibagi dengan aturan yang memiliki pesan yang sama. |
-| "**Sanksi**" | Sanksi RaidProtect yang dijatuhkan saat aturan memblokir pesan. Aturan baru dimulai dengan timeout 10 menit. "**Tidak ada, hanya pesan diblokir**" tidak menjatuhkan sanksi. |
+| "**Sanksi**" | Sanksi RaidProtect yang dijatuhkan saat aturan memblokir pesan. Aturan baru dimulai dengan timeout 10 menit. "**Tidak ada, hanya pesan diblokir**" tidak menjatuhkan sanksi. Kalau beberapa aturan memblokir pesan yang sama, sanksi terberat yang diterapkan. |
 | "**Contoh**" | Pesan yang harus diblokir aturan, dan pesan lain yang mirip yang harus diloloskan. Paling banyak 10 di setiap daftar. |
 
-Baris "**Penerapan**" menunjukkan tempat aturan berjalan: "**Discord, aturan "Pesan"**", atau "**Tidak diterapkan**" beserta alasannya (6 aturan Discord sudah penuh, terlalu banyak pengecualian, ada anggota yang dikecualikan, pola yang tidak bisa dibaca Discord).
+Di bawah deskripsi aturan, baris "**Penerapan**" menunjukkan tempat aturan berjalan: "**Discord, aturan "Pesan"**", atau "**Tidak diterapkan**" beserta alasannya (6 aturan Discord sudah penuh, terlalu banyak pengecualian, pola yang tidak bisa dibaca Discord).
+
+Kalau 6 aturan Discord sudah penuh, slot diberikan ke aturan yang paling lama. Daftar aturan memberi tahu hal itu: nonaktifkan aturan yang bisa menunggu, dan slotnya berpindah ke aturan berikutnya saat disimpan. Kalau aturan yang diambil alih tidak kebagian slot, layar memperingatkan bahwa aturan aslinya akan dihapus dari Discord tanpa pengganti: sediakan slot untuknya, atau lepaskan aturan itu agar aslinya tetap ada.
 
 ### Pemeriksaan sebelum menyimpan {#rules-checks}
 
@@ -101,7 +104,56 @@ RaidProtect membutuhkan izin **Kelola Server** untuk membuat aturan AutoMod-nya,
 
 RaidProtect tidak mengubah aturan kata yang dibuat oleh administrator atau bot lain. Aturan itu tercantum di "**Aturan dari administrator lain**".
 
-Pilih salah satunya di "**Ambil alih aturan…**" untuk mengelolanya dari RaidProtect: kata, regex, pengecualian, dan pesannya diambil, dan aslinya dihapus setelah aturan RaidProtect dibuat. Tambahkan contoh pesan yang harus diblokir: contoh ini akan diminta begitu kata atau regex-nya berubah.
+Pilih salah satunya di "**Ambil alih aturan…**" untuk mengelolanya dari RaidProtect: aturan itu menjadi satu aturan, dengan kata, regex, pengecualian, dan pesannya, dan aslinya dihapus setelah aturan RaidProtect dibuat.
+
+## 👤 Profil anggota {#profile}
+
+Aturan **Profil anggota** mendeteksi nama yang bermasalah: simbol agar naik ke puncak daftar anggota, huruf bergaya, aksara lain, atau kata dan regex pilihanmu. Anggota **dikarantina oleh Discord**: selama namanya cocok, dia tidak bisa menulis, memberi reaksi, atau masuk ke kanal suara. Karantina berakhir begitu dia mengganti nama.
+
+Discord hanya menerima **satu aturan profil per server**, dengan paling banyak 10 regex dan 1.000 kata. RaidProtect menaruh semua aturan profilmu di dalamnya, hingga **10 aturan**: "**Aturan profil Discord**" menunjukkan slot yang terpakai.
+
+Untuk membukanya, klik "**Atur**" di samping "**Profil anggota**" di Automod.
+
+<Settings start="profileRules" />
+
+### Tambah aturan {#profile-add}
+
+Pilih jenis aturan di menu "**Tambah aturan…**":
+
+| Jenis | Yang dideteksi aturan |
+| --- | --- |
+| **Daftar kata** | Nama yang berisi salah satu kata. Batas dan wildcard yang sama seperti untuk [pesan](#rules-add). |
+| **Regex** | Nama yang di dalamnya salah satu regex menemukan kecocokan. Paling banyak 10, dalam dialek Discord. |
+| **Nama di puncak daftar** | Nama yang diawali simbol (`!`, `.`, `(`…) agar naik ke puncak daftar anggota. |
+| **Karakter khusus dalam nama** | Nama dengan huruf bergaya (𝓐, Ⓐ, Ａ, ᴀ), yang lolos dari pencarian dan filter. |
+| **Aksara yang diizinkan dalam nama** | Nama yang ditulis dengan aksara selain yang dipilih (Latin, Sirilik, Yunani, Ibrani, Arab, Korea, Jepang, Tionghoa, Thai, India). Angka, tanda baca, dan emoji selalu lolos. |
+
+Tiga yang terakhir adalah aturan siap pakai, yang dirawat RaidProtect seperti yang untuk [pesan](#rules-catalog).
+
+### Pengaturan bersama {#profile-common}
+
+Karena Discord hanya punya satu aturan profil, dua pengaturan berlaku untuk semua aturan profilmu:
+
+| Pengaturan | Efek |
+| --- | --- |
+| "**Peran yang dikecualikan**" | Anggotanya tidak pernah dikarantina karena nama. Paling banyak 20 peran. |
+| "**Peran penamaan ulang**" | Diberikan kepada anggota yang dikarantina, dan dicabut begitu namanya diperbaiki. Beri peran ini izin **Ubah Nama Panggilan** agar mereka bisa memperbaiki nama sendiri. |
+
+Aturan profil tidak bisa punya pengecualian sendiri: atur di sini.
+
+:::warning
+Untuk memberikan peran penamaan ulang, RaidProtect membutuhkan izin **Kelola Peran**, dan perannya harus berada di atas peran penamaan ulang. Layar memberi tahu kalau ada yang kurang.
+:::
+
+### Pengaturan sebuah aturan {#profile-settings}
+
+Klik sebuah aturan di "**Ubah sebuah aturan…**" untuk mengatur nama, alasan, dan contohnya. Aturan kata atau regex juga bisa menjatuhkan "**Sanksi tambahan**" selain karantina, dengan alasan sebagai keterangannya. "**Tidak ada, hanya karantina**" tidak menjatuhkan sanksi. Aturan siap pakai hanya mengarantina, tanpa sanksi.
+
+Aturan profil melewati [pemeriksaan](#rules-checks) yang sama dan [penyimpanan](#rules-save) yang sama seperti aturan pesan.
+
+### Aturan profil milik administrator {#profile-adopt}
+
+Kalau seorang administrator atau bot lain sudah membuat aturan profil server, aturan itu memakai satu-satunya slot: aturanmu tidak bisa masuk selama aturan itu ada. Pilih di "**Ambil alih aturan…**": kata dan regex-nya menjadi aturanmu, peran yang dikecualikannya pindah ke pengaturan bersama, dan aslinya dihapus saat disimpan, tepat sebelum aturan RaidProtect dibuat.
 
 ## 🔗 Server lain {#servers}
 
@@ -268,6 +320,7 @@ RaidProtect membutuhkan izin **Kelola Server** untuk membuat dan mengubah aturan
 
 - "**Daftar Discord**": centang daftar yang akan diblokir, "**Kata kasar**", "**Konten seksual**", dan "**Hinaan dan makian**". Dua yang terakhir dicentang secara default.
 - "**Kata yang diizinkan**": kata yang tidak pernah diblokir, meski ada di sebuah daftar. Satu kata per baris atau dipisah koma, maksimal 60 karakter per kata dan 1.000 kata. Wildcard `*` Discord diterima.
+- "**Kata paling banyak diblokir**" <span className="badge-premium">Premium</span>: 20 kata dari daftar Discord yang memblokir pesan terbanyak dalam 30 hari terakhir. Pilih kata-kata itu di "**Izinkan**" untuk menambahkannya ke kata yang diizinkan. RaidProtect hanya menyimpan katanya, tidak pernah pesannya.
 
 ### Pengaturan bersama {#discord-common}
 

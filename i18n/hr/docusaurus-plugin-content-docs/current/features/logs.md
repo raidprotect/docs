@@ -37,7 +37,7 @@ Izmijenjena poruka prikazuje stanje prije i poslije. Kod duge poruke prikazuju s
 
 Kad je autor radnje naveo **razlog** (vidljiv u Discordovu zapisniku revizije), on se prikazuje u zapisniku. Zapisnici povezani s ulogom imaju gumb „**Uloga**” koji otvara njezin karton [`/roleinfo`](./utilities.mdx#roleinfo), oni povezani s kanalom ili nitima imaju gumb „**Kanal**” prema [`/channel info`](./utilities.mdx#channel-info), a oni povezani s emojijem imaju gumb „**Emoji**” prema [`/emojis info`](./utilities.mdx#emojis-info).
 
-Poruke koje je izbrisao sam RaidProtect (anti-spam, HoneyPot, zaštita od prijevara, `/clear`) ostaju u zapisnicima pripadajućeg modula, bez duplikata.
+Poruke koje je izbrisao sam RaidProtect (anti-spam, HoneyPot, zaštita od prijevara, `/clear`) ostaju u zapisnicima pripadajućeg modula, bez duplikata. Kad RaidProtect izbriše poruku bez sankcije, na primjer tijekom [HoneyPotova odgode prije sankcije](./honeypot.md#grace), zapisnik izbrisane poruke završava uzrokom: `Honeypot (odgoda prije sankcije)`.
 
 ## 🎨 Oblik zapisnika {#format}
 

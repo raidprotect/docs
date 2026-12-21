@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "Một [nhật ký](/docs/features/logs#families) khi các kênh được sắp xếp lại, và thành viên được nhắc trong nhật ký hiển thị bằng tên.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "AutoMod cũng theo dõi tên",
+      items: [
+        "Các [quy tắc hồ sơ](/docs/features/automod#profile) cách ly những tên đứng đầu danh sách, cách điệu hoặc viết bằng bảng chữ cái khác.",
+        "Một [vai trò đổi tên](/docs/features/automod#profile-common) cho phép thành viên bị cách ly sửa biệt danh.",
+        "[Từ bị chặn nhiều nhất](/docs/features/automod#discord-words) bởi các danh sách của Discord, cho phép chỉ bằng một cú nhấp (Premium).",
+        "Một quy tắc tin nhắn gom cả từ và regex, và quy tắc Liên kết bắt cả các liên kết không có https://.",
+      ],
+    },
   },
 };
 

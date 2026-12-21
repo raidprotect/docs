@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "Images, Messages, Other servers, File extensions, Discord filters"
+  },
+  "mockup.v2.profile.name": {
+    "message": "Member profiles"
+  },
+  "mockup.v2.profile.short": {
+    "message": "Names at the top of the list, special characters and chosen words, put in quarantine by Discord."
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "Names at the top of the list"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "Special characters in the name"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "Profiles"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "Blocks names that start with a symbol to climb the list."
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "Blocks names in stylized letters (𝓐, Ⓐ, Ａ, ᴀ)."
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "Allowed alphabets in the name"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "Blocks names written in an alphabet other than the chosen ones."
+  },
+  "mockup.v2.profile.description": {
+    "message": "Put in quarantine the members whose name is a problem: symbols to climb the list, special characters, other alphabets, words of your choice. Discord has only one profile rule: RaidProtect fits all of these into it."
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Discord profile rule"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 regexes · `{keywords}`/1,000 words"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord accepts a single profile rule per server, with 10 regexes and 1,000 words: RaidProtect fits all your rules into it."
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "Common settings"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "Exempted roles: none"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "Rename role: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "To rename"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discord has only one profile rule: these roles are exempted from all your profile rules."
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "Most blocked words"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "The last 30 days"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "The words from Discord's lists that blocked the most messages, to allow if they are not a problem."
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "Images, Messages, Member profiles, Other servers, File extensions, Discord filters"
   }
 }

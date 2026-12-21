@@ -37,7 +37,7 @@ Os membros mencionados em um log aparecem com o nome, mesmo que não vejam o can
 
 Quando o autor de uma ação deu um **motivo** (visível no registro de auditoria do Discord), ele aparece no log. Os logs ligados a um cargo têm um botão “**Cargo**” que abre a sua ficha [`/roleinfo`](./utilities.mdx#roleinfo), os ligados a um canal ou a um tópico, um botão “**Canal**” para [`/channel info`](./utilities.mdx#channel-info), e os ligados a um emoji, um botão “**Emoji**” para [`/emojis info`](./utilities.mdx#emojis-info).
 
-As mensagens excluídas pelo próprio RaidProtect (anti-spam, HoneyPot, antigolpe, `/clear`) ficam nos logs do módulo correspondente, sem duplicata.
+As mensagens excluídas pelo próprio RaidProtect (anti-spam, HoneyPot, antigolpe, `/clear`) ficam nos logs do módulo correspondente, sem duplicata. Quando o RaidProtect exclui uma mensagem sem sanção, durante o [prazo antes da sanção do HoneyPot](./honeypot.md#grace) por exemplo, o log da mensagem excluída termina com a causa: `Honeypot (prazo de tolerância antes da sanção)`.
 
 ## 🎨 Formato dos logs {#format}
 

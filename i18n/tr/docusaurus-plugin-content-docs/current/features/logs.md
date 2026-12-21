@@ -37,7 +37,7 @@ Bir logda bahsedilen üyeler, log kanalını göremeseler ya da sunucudan yeni a
 
 Bir eylemin yapanı bir **sebep** verdiğinde (Discord denetim kaydında görünür), bu sebep logda yer alır. Bir role bağlı logların, o rolün [`/roleinfo`](./utilities.mdx#roleinfo) kartını açan bir “**Rol**” düğmesi vardır; bir kanala veya bir alt başlığa bağlı olanların [`/channel info`](./utilities.mdx#channel-info) kartına giden bir “**Kanal**” düğmesi, bir emojiye bağlı olanların ise [`/emojis info`](./utilities.mdx#emojis-info) kartına giden bir “**Emoji**” düğmesi vardır.
 
-RaidProtect'in kendisinin sildiği mesajlar (anti-spam, HoneyPot, anti-scam, `/clear`) ilgili modülün loglarında kalır, tekrar edilmez.
+RaidProtect'in kendisinin sildiği mesajlar (anti-spam, HoneyPot, anti-scam, `/clear`) ilgili modülün loglarında kalır, tekrar edilmez. RaidProtect bir mesajı yaptırım uygulamadan sildiğinde, örneğin [HoneyPot'un yaptırımdan önceki gecikmesi](./honeypot.md#grace) sırasında, silinen mesajın logu nedenle biter: `Honeypot (yaptırımdan önceki bekleme süresi)`.
 
 ## 🎨 Log biçimi {#format}
 

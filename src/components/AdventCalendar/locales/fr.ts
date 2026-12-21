@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "Un [log](/docs/features/logs#families) quand les salons sont réordonnés, et les membres mentionnés dans les logs affichés par leur nom.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "L'AutoMod surveille aussi les noms",
+      items: [
+        "Les [règles de profil](/docs/features/automod#profile) mettent en quarantaine les noms en tête de liste, stylisés ou dans un autre alphabet.",
+        "Un [rôle de renommage](/docs/features/automod#profile-common) laisse les membres en quarantaine corriger leur pseudo.",
+        "Les [mots les plus bloqués](/docs/features/automod#discord-words) par les listes de Discord, à autoriser en un clic (Premium).",
+        "Une règle sur les messages réunit mots et regex, et la règle Liens attrape les liens sans https://.",
+      ],
+    },
   },
 };
 

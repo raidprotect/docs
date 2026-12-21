@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "Kuvat, Viestit, Muut palvelimet, Tiedostopäätteet, Discordin suodattimet"
+  },
+  "mockup.v2.profile.name": {
+    "message": "Jäsenprofiilit"
+  },
+  "mockup.v2.profile.short": {
+    "message": "Nimet luettelon kärjessä, erikoismerkit ja valitut sanat, asetetaan Discordin karanteeniin."
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "Nimet luettelon kärjessä"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "Erikoismerkit nimessä"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "Profiilit"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "Estää nimet, jotka alkavat symbolilla noustakseen luettelon kärkeen."
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "Estää nimet, joissa on tyyliteltyjä kirjaimia (𝓐, Ⓐ, Ａ, ᴀ)."
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "Sallitut aakkoset nimessä"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "Estää nimet, jotka on kirjoitettu muilla kuin valituilla aakkosilla."
+  },
+  "mockup.v2.profile.description": {
+    "message": "Aseta karanteeniin jäsenet, joiden nimi on ongelmallinen: symbolit, joilla nimi nousee luettelon kärkeen, erikoismerkit, muut aakkoset, valitsemasi sanat. Discordilla on vain yksi profiilisääntö: RaidProtect sijoittaa kaikki nämä siihen."
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Discordin profiilisääntö"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 regex · `{keywords}`/1 000 sanaa"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord sallii vain yhden profiilisäännön palvelinta kohti, 10 regex-lauseketta ja 1 000 sanaa: RaidProtect sijoittaa siihen kaikki sääntösi."
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "Yhteiset asetukset"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "Vapautetut roolit: ei yhtään"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "Uudelleennimeämisrooli: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "Nimi vaihdettava"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discordilla on vain yksi profiilisääntö: nämä roolit on vapautettu kaikista profiilisäännöistäsi."
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "Eniten estetyt sanat"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "Viimeiset 30 päivää"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Discordin listojen sanat, jotka ovat estäneet eniten viestejä, sallittavissa, jos ne eivät aiheuta ongelmia."
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "Kuvat, Viestit, Jäsenprofiilit, Muut palvelimet, Tiedostopäätteet, Discordin suodattimet"
   }
 }

@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Lihat daftar lengkap perubahan yang telah dilakukan pada RaidProtect.
 
+## 3.14.0 Profil anggota (20/12/2026) {#3-14-0}
+
+Di hari ke-20 kalender Adven, AutoMod juga mengawasi nama anggota.
+
+- [Profil anggota](./features/automod.md#profile): karantina anggota yang namanya bermasalah (simbol agar naik ke puncak daftar, karakter khusus, aksara lain, kata atau regex pilihanmu), di `/settings` > Perlindungan > Automod > Profil anggota.
+- RaidProtect menaruh aturan profilmu di satu-satunya aturan profil yang diterima Discord per server: Discord sendiri yang menerapkannya. Aturan siap pakai: nama di puncak daftar, karakter khusus, aksara yang diizinkan.
+- [Peran penamaan ulang](./features/automod.md#profile-common) bisa diberikan kepada anggota yang dikarantina agar mereka memperbaiki nickname, dan dicabut setelah nama diperbaiki. Aturan kata atau regex juga bisa menjatuhkan sanksi.
+- [Kata paling banyak diblokir](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 20 kata dari daftar Discord yang memblokir pesan terbanyak dalam 30 hari terakhir, bisa diizinkan dengan satu klik.
+- [Aturan pesan](./features/automod.md#rules-add) sekarang bisa berisi kata dan hingga 10 regex sekaligus. Sebuah server punya paling banyak 25 aturan pesan dan 10 aturan profil.
+- Aturan siap pakai [Tautan](./features/automod.md#rules-catalog) juga menangkap tautan yang ditulis tanpa https:// ke ekstensi domain yang paling sering dipakai penipuan.
+- Saat slot di Discord penuh, daftar aturan menyebutkan aturan mana yang mendapat slot dan cara mengosongkan satu.
+- [Log](./features/logs.md): saat RaidProtect menghapus pesan tanpa sanksi, misalnya selama jeda sebelum sanksi HoneyPot, log pesan yang dihapus menyebutkannya dan memberi penyebabnya.
+- Perbaikan agar lebih cepat dan menghindari error.
+
 ## 3.13.0 Aturan AutoMod (19/12/2026) {#3-13-0}
 
 Di hari ke-19 kalender Adven, kamu menulis aturan AutoMod sendiri untuk pesan, dan log baru mengikuti urutan kanal.

@@ -37,7 +37,7 @@ Members mentioned in a log are shown by name, even if they can't see the logs ch
 
 When the author of an action gave a **reason** (visible in Discord's audit log), it appears in the log. Role-related logs have a "**Role**" button that opens its [`/roleinfo`](./utilities.mdx#roleinfo) card, those related to a channel or a thread have a "**Channel**" button to [`/channel info`](./utilities.mdx#channel-info), and those related to an emoji have an "**Emoji**" button to [`/emojis info`](./utilities.mdx#emojis-info).
 
-Messages deleted by RaidProtect itself (anti-spam, HoneyPot, anti-scam, `/clear`) stay in the logs of the module concerned, without duplicates.
+Messages deleted by RaidProtect itself (anti-spam, HoneyPot, anti-scam, `/clear`) stay in the logs of the module concerned, without duplicates. When RaidProtect deletes a message without a sanction, during the [HoneyPot's delay before sanction](./honeypot.md#grace) for example, the deleted message log ends with the cause: `Honeypot (grace delay before the sanction)`.
 
 ## 🎨 Log format {#format}
 

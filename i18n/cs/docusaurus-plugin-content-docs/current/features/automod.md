@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "Automod RaidProtectu nastavuje AutoMod Discordu (spam zmínek, spam, označená slova, vaše vlastní slova, regexy a hotová pravidla) a automaticky odstraňuje podvodné obrázky, soubory se zakázanými příponami a odkazy na jiné servery Discord: pozvánky, přeposlané zprávy, odkazy na kanály či události a tagy serverů."
+description: "Automod RaidProtectu nastavuje AutoMod Discordu (spam zmínek, spam, označená slova, vaše vlastní slova, regexy, hotová pravidla, jména členů) a automaticky odstraňuje podvodné obrázky, soubory se zakázanými příponami a odkazy na jiné servery Discord: pozvánky, přeposlané zprávy, odkazy na kanály či události a tagy serverů."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** RaidProtectu seskupuje filtry, které nežádoucí obsah automaticky odstraní, jakmile je zveřejněn. Každý filtr má vlastní sankci pro autora zprávy.
 
-Filtry se zobrazují v pořadí Obrázky, Zprávy, Jiné servery, Soubory a Filtry Discordu.
+Filtry se zobrazují v pořadí Obrázky, Zprávy, Profily členů, Jiné servery, Soubory a Filtry Discordu.
 
 Otevřete ho takto:
 
@@ -31,7 +31,7 @@ Všechny podrobnosti, sankci a katalog obrázků najdete na stránce [Podvodné
 
 Pravidla **Zprávy** blokují ve zprávách slova, regexy nebo [hotová pravidla](#rules-catalog) RaidProtectu. Stejně jako [Filtry Discordu](#discord) procházejí AutoModem Discordu: zpráva se zablokuje ještě před odesláním.
 
-Discord přijímá jen 6 pravidel slov na server. RaidProtect do nich uloží všechna vaše pravidla, až **100 pravidel**: „**Místo v Discordu**“ ukazuje, kolik z 6 je obsazeno, včetně pravidel jiných administrátorů nebo jiných botů.
+Discord přijímá jen 6 pravidel slov na server. RaidProtect do nich uloží všechna vaše pravidla, až **25 pravidel**: „**Místo v Discordu**“ ukazuje, kolik z 6 je obsazeno, včetně pravidel jiných administrátorů nebo jiných botů.
 
 Otevřete je kliknutím na „**Nastavit**“ vedle položky „**Zprávy**“ v Automodu.
 
@@ -44,11 +44,13 @@ Vyberte typ pravidla v nabídce „**Přidat pravidlo…**“:
 | Typ | Co pravidlo blokuje |
 | --- | --- |
 | **Seznam slov** | Zprávy, které obsahují některé ze slov. Jedno slovo nebo výraz na řádek, každé nejvýše 60 znaků a nejvýše 1 000 slov. Zástupné znaky Discordu jsou povolené: `slovo*` blokuje vše, co začíná na „slovo“, `*slovo*` vše, co ho obsahuje. |
-| **Regex** | Zprávy, ve kterých regex najde shodu. Píše se v dialektu Discordu (Rust), nejvýše 260 znaků, bez dopředných a zpětných asercí (lookahead, lookbehind) a bez zpětných odkazů. Regex, který by Discord odmítl, se ohlásí před uložením i s problematickým úsekem. |
+| **Regex** | Zprávy, ve kterých některý z regexů najde shodu. Jeden regex na řádek, nejvýše 10, každý nejvýše 260 znaků, v dialektu Discordu (Rust): bez dopředných a zpětných asercí (lookahead, lookbehind) a bez zpětných odkazů. Regex, který by Discord odmítl, se ohlásí před uložením i s problematickým úsekem. Jen pro zkušené: špatně napsaný regex blokuje běžné zprávy. Nejdřív ho vyzkoušejte na [regex101](https://regex101.com/?flavor=rust). |
 | **Zmínky** | Zmínky členů a rolí napsané ve zprávě: všechny kromě vybraných, nebo jen vybrané (nejvýše 25 členů a 25 rolí). Ping odpovědi projde vždy a `@everyone` a `@here` se to netýká. |
 | **Hotové pravidlo** | Viz [Hotová pravidla](#rules-catalog). |
 
-Pravidlo slov nebo regexu vyžaduje alespoň jeden **příklad** zprávy k zablokování: viz [Kontroly](#rules-checks).
+Pravidlo slov může dostat i regexy a naopak: jeho obrazovka má řádek „**Blokovaná slova**“ a řádek „**Regex**“ a pravidlo zprávu zablokuje, jakmile cokoli najde jedno z nich. Doporučuje se **příklad** zprávy k zablokování: viz [Kontroly](#rules-checks).
+
+Server má nejvýše 25 pravidel pro zprávy. Chcete-li přidat další, jiné smažte.
 
 ### Hotová pravidla {#rules-catalog}
 
@@ -60,7 +62,7 @@ RaidProtect tato pravidla píše a udržuje za vás:
 | **Povolená písma** | Zprávy psané jiným písmem než vybranými (latinka, cyrilice, řecké písmo, hebrejské, arabské, korejské, japonské, čínské, thajské, indické). Číslice, interpunkce a emoji projdou vždy. |
 | **Zalgo** | Text přetížený navršenými diakritickými znaménky, který přetéká do sousedních zpráv. |
 | **Neviditelné znaky** | Neviditelné mezery, kterými se obcházejí filtry nebo posílají prázdné zprávy. |
-| **Odkazy** | Zprávy, které obsahují odkaz, včetně maskovaných odkazů. Patří sem i GIFy z výběru a odkazy na Discord: přidejte `*tenor.com*` nebo `*discord.com/channels*` mezi povolená slova, aby prošly. |
+| **Odkazy** | Zprávy, které obsahují odkaz, včetně skrytých odkazů a odkazů bez `https://` na přípony domén, které podvodníci používají nejčastěji (`.top`, `.cfd`, `.sbs`, `.xin`…). Patří sem i GIFy z výběru a odkazy Discordu: přidejte `*tenor.com*` nebo `*discord.com/channels*` k povoleným slovům, aby prošly. |
 | **Formátování** | Vybrané formátování: velké nadpisy, malý text, citace, seznamy, bloky kódu, spoilery, maskované odkazy. |
 
 Když má pravidlo novou verzi, ukáže to jeho řádek „**Verze**“. Bez Premia klikněte na „**Aktualizovat**“. S [Premiem](/cs/premium) přejde na nejnovější verzi samo.
@@ -71,13 +73,14 @@ Klikněte na pravidlo v „**Upravit pravidlo…**“ a nastavte:
 
 | Nastavení | Účinek |
 | --- | --- |
-| „**Povolená slova**“ | Slova, která pravidlo nikdy nespustí, ani když obsahují blokované slovo. Nejvýše 100, každé nejvýše 60 znaků, zástupné znaky `*` jsou povolené. |
-| „**Výjimky**“ | Role (nejvýše 20) a kanály nebo kategorie (nejvýše 25), jejichž zprávy projdou. Kategorie zahrnuje všechny své kanály. Discord neumí vyjmout jednotlivého člena: pravidlo, které vyjímá člena, se neuplatní. |
+| „**Povolená slova a výjimky**“ | Povolená slova pravidlo nikdy nespustí, ani když obsahují blokované slovo: nejvýše 100, každé nejvýše 60 znaků, zástupné znaky `*` jsou povolené. Výjimky jsou role (nejvýše 20) a kanály nebo kategorie (nejvýše 25), jejichž zprávy projdou. Kategorie zahrnuje všechny své kanály. Discord neumí vyjmout jednotlivého člena: vyjmout lze jen role a kanály. |
 | „**Název, zpráva a důvod**“ | Název pravidla, zpráva zobrazená autorovi blokované zprávy místo zprávy Discordu a důvod připojený k sankcím. Vlastní zpráva stojí pravidlo jedno ze 6 pravidel Discordu, které sdílí jen s pravidly se stejnou zprávou. |
-| „**Sankce**“ | Sankce RaidProtectu udělená, když pravidlo zablokuje zprávu. Nové pravidlo začíná timeoutem na 10 minut. „**Žádná, jen blokace zprávy**“ nesankcionuje. |
+| „**Sankce**“ | Sankce RaidProtectu udělená, když pravidlo zablokuje zprávu. Nové pravidlo začíná timeoutem na 10 minut. „**Žádná, jen blokace zprávy**“ nesankcionuje. Pokud stejnou zprávu blokuje více pravidel, uplatní se nejpřísnější sankce. |
 | „**Příklady**“ | Zprávy, které pravidlo musí zablokovat, a jiné, podobné, které musí propustit. Nejvýše 10 v každém seznamu. |
 
-Řádek „**Provádění**“ říká, kde pravidlo běží: „**Discord, pravidlo „Zprávy“**“, nebo „**Neuplatňuje se**“ s důvodem (6 pravidel Discordu je obsazeno, příliš mnoho výjimek, vyjmutý člen, vzor, který Discord neumí přečíst).
+Pod popisem pravidla říká „**Provádění**“, kde běží: „**Discord, pravidlo „Zprávy“**“, nebo „**Neuplatňuje se**“ s důvodem (6 pravidel Discordu je obsazeno, příliš mnoho výjimek, vzor, který Discord neumí přečíst).
+
+Když je 6 pravidel Discordu obsazeno, místa připadnou nejstarším pravidlům. Seznam to ohlásí: vypněte pravidlo, které počká, a jeho místo se při uložení vrátí dalšímu. Pokud převzaté pravidlo nenajde místo, obrazovka upozorní, že originál bude z Discordu smazán bez náhrady: uvolněte mu místo, nebo ho odeberte, aby originál zůstal.
 
 ### Kontroly před uložením {#rules-checks}
 
@@ -101,7 +104,56 @@ RaidProtect potřebuje oprávnění **Spravovat server**, aby mohl vytvářet sv
 
 RaidProtect neupravuje pravidla slov vytvořená administrátorem nebo jiným botem. Jsou uvedena v „**Pravidla jiných správců**“.
 
-Vyberte jedno v „**Převzít pravidlo…**“, abyste ho spravovali z RaidProtectu: jeho slova, regexy, výjimky a zpráva se převezmou a originál se smaže, jakmile budou pravidla RaidProtectu vytvořena. Přidejte k němu příklad zprávy k zablokování: bude vyžadován, jakmile se jeho slova nebo regex změní.
+Vyberte jedno v „**Převzít pravidlo…**“, abyste ho spravovali z RaidProtectu: stane se jedním pravidlem, s jeho slovy, regexy, výjimkami a zprávou, a originál se smaže, jakmile budou pravidla RaidProtectu vytvořena.
+
+## 👤 Profily členů {#profile}
+
+Pravidla **Profily členů** zachytí jména, která dělají potíže: symboly pro posun na začátek seznamu členů, stylizovaná písmena, jiná písma, nebo slova a regexy podle vašeho výběru. Člen je **Discordem dán do karantény**: dokud jeho jméno odpovídá, nemůže psát, reagovat ani vstoupit do hlasového kanálu. Karanténa skončí, jakmile si změní jméno.
+
+Discord přijímá jen **jedno profilové pravidlo na server**, s nejvýše 10 regexy a 1 000 slovy. RaidProtect do něj uloží všechna vaše profilová pravidla, až **10 pravidel**: „**Profilové pravidlo v Discordu**“ ukazuje obsazené místo.
+
+Otevřete je kliknutím na „**Nastavit**“ vedle položky „**Profily členů**“ v Automodu.
+
+<Settings start="profileRules" />
+
+### Přidání pravidla {#profile-add}
+
+Vyberte typ pravidla v nabídce „**Přidat pravidlo…**“:
+
+| Typ | Co pravidlo zachytí |
+| --- | --- |
+| **Seznam slov** | Jména, která obsahují některé ze slov. Stejné limity a stejné zástupné znaky jako u [zpráv](#rules-add). |
+| **Regex** | Jména, ve kterých některý z regexů najde shodu. Nejvýše 10, v dialektu Discordu. |
+| **Jména na začátku seznamu** | Jména, která začínají symbolem (`!`, `.`, `(`…), aby se posunula na začátek seznamu členů. |
+| **Speciální znaky ve jménu** | Jména ve stylizovaných písmenech (𝓐, Ⓐ, Ａ, ᴀ), která unikají vyhledávání a filtrům. |
+| **Povolená písma ve jménu** | Jména v jiném písmu než vybraných (latinka, cyrilice, řečtina, hebrejština, arabština, korejština, japonština, čínština, thajština, indická písma). Číslice, interpunkce a emoji projdou vždy. |
+
+Poslední tři jsou hotová pravidla, která RaidProtect udržuje stejně jako ta pro [zprávy](#rules-catalog).
+
+### Společná nastavení {#profile-common}
+
+Protože Discord má jen jedno profilové pravidlo, dvě nastavení platí pro všechna vaše profilová pravidla:
+
+| Nastavení | Účinek |
+| --- | --- |
+| „**Vyjmuté role**“ | Jejich členové nejsou kvůli jménu nikdy dáni do karantény. Nejvýše 20 rolí. |
+| „**Role pro přejmenování**“ | Dává se členům v karanténě a odebere se, jakmile je jejich jméno opravené. Dejte jí oprávnění **Změnit přezdívku**, aby si jméno mohli opravit sami. |
+
+Profilové pravidlo nemůže mít vlastní výjimky: nastavte je tady.
+
+:::warning
+K přidělení role pro přejmenování potřebuje RaidProtect oprávnění **Spravovat role** a jeho role musí být nad rolí pro přejmenování. Obrazovka upozorní, pokud něco chybí.
+:::
+
+### Nastavení pravidla {#profile-settings}
+
+Klikněte na pravidlo v „**Upravit pravidlo…**“ a nastavte jeho název, důvod a příklady. Pravidlo slov nebo regexů může k karanténě udělit i „**Sankci navíc**“, s důvodem jako zdůvodněním. „**Žádná, jen karanténa**“ nesankcionuje. Hotová pravidla dávají do karantény, bez sankce.
+
+Profilová pravidla procházejí stejnými [kontrolami](#rules-checks) a stejným [uložením](#rules-save) jako pravidla pro zprávy.
+
+### Profilové pravidlo správce {#profile-adopt}
+
+Pokud správce nebo jiný bot profilové pravidlo serveru už vytvořil, zabírá jediné místo: vaše pravidla se tam nevejdou, dokud existuje. Vyberte ho v „**Převzít pravidlo…**“: jeho slova a regexy se stanou vašimi pravidly, jeho vyjmuté role přejdou do společných nastavení a originál se při uložení smaže, těsně před vytvořením pravidla RaidProtectu.
 
 ## 🔗 Jiné servery {#servers}
 
@@ -268,6 +320,7 @@ RaidProtect potřebuje oprávnění **Spravovat server**, aby mohl vytvářet a�
 
 - „**Seznamy Discordu**“: zaškrtněte seznamy, které se mají blokovat, „**Vulgarismy**“, „**Sexuální obsah**“ a „**Urážky a nadávky**“. Poslední dva jsou zaškrtnuté ve výchozím stavu.
 - „**Povolená slova**“: slova, která se nikdy neblokují, ani když jsou v seznamu. Jedno slovo na řádek nebo oddělená čárkami, nejvýše 60 znaků na slovo a nejvýše 1 000 slov. Zástupné znaky `*` z Discordu jsou povolené.
+- „**Nejčastěji blokovaná slova**“ <span className="badge-premium">Premium</span>: 20 slov ze seznamů Discordu, která za posledních 30 dní zablokovala nejvíc zpráv. Vyberte je v „**Povolit**“, aby se přidala k vašim povoleným slovům. RaidProtect si ponechá jen slovo, nikdy zprávu.
 
 ### Společná nastavení {#discord-common}
 

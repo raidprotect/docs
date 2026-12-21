@@ -7,6 +7,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Discover the detailed list of changes made to RaidProtect.
 
+## 3.14.0 Member profiles (12/20/2026) {#3-14-0}
+
+On day 20 of the Advent Calendar, the AutoMod also watches members' names.
+
+- [Member profiles](./features/automod.md#profile): put in quarantine the members whose name is a problem (symbols to climb the list, special characters, other alphabets, words or regexes of your choice), in `/settings` > Protection > Automod > Member profiles.
+- RaidProtect fits your profile rules into the single profile rule that Discord accepts per server: Discord enforces them itself. Ready-made rules: names at the top of the list, special characters, allowed alphabets.
+- A [rename role](./features/automod.md#profile-common) can be given to quarantined members so they fix their nickname, and removed once the name is fixed. A word or regex rule can also apply a sanction.
+- [Most blocked words](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: the 20 words from Discord's lists that blocked the most messages over the last 30 days, to allow in one click.
+- A [message rule](./features/automod.md#rules-add) can now contain words and up to 10 regexes at once. A server has 25 message rules and 10 profile rules at most.
+- The ready-made [Links](./features/automod.md#rules-catalog) rule also catches links written without https:// to the domain extensions most used by scams.
+- When Discord's slots are full, the list of rules says which ones have them and how to free one.
+- [Logs](./features/logs.md): when RaidProtect deletes a message without a sanction, during the HoneyPot's delay before sanction for example, the deleted message log says so and gives the cause.
+- Fixes for more speed and fewer errors.
+
 ## 3.13.0 AutoMod rules (12/19/2026) {#3-13-0}
 
 On day 19 of the Advent Calendar, you write your own AutoMod rules for messages, and a new log tracks the channel order.

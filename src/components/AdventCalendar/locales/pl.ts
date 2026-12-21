@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "[Log](/docs/features/logs#families), gdy zmienia się kolejność kanałów, a członkowie wspomniani w logach są wyświetlani z nazwą.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "AutoMod pilnuje też nazw",
+      items: [
+        "[Reguły profili](/docs/features/automod#profile) izolują w kwarantannie nazwy na górze listy, stylizowane lub w innym alfabecie.",
+        "[Rola do zmiany nazwy](/docs/features/automod#profile-common) pozwala członkom w kwarantannie poprawić pseudonim.",
+        "[Najczęściej blokowane słowa](/docs/features/automod#discord-words) z list Discorda, do dozwolenia jednym kliknięciem (Premium).",
+        "Reguła dla wiadomości łączy słowa i regexy, a reguła Linki wyłapuje też linki bez https://.",
+      ],
+    },
   },
 };
 

@@ -37,7 +37,7 @@ Członkowie wspomniani w logu są wyświetlani z nazwą, nawet jeśli nie widz
 
 Gdy autor akcji podał **powód** (widoczny w dzienniku zdarzeń Discorda), pojawia się on w logu. Logi związane z rolą mają przycisk „**Rola**”, który otwiera jej kartę [`/roleinfo`](./utilities.mdx#roleinfo), logi związane z kanałem lub wątkiem mają przycisk „**Kanał**” prowadzący do [`/channel info`](./utilities.mdx#channel-info), a logi związane z emoji mają przycisk „**Emoji**” prowadzący do [`/emojis info`](./utilities.mdx#emojis-info).
 
-Wiadomości usunięte przez samego RaidProtect (anti-spam, HoneyPot, anti-scam, `/clear`) zostają w logach danego modułu, bez duplikatów.
+Wiadomości usunięte przez samego RaidProtect (anti-spam, HoneyPot, anti-scam, `/clear`) zostają w logach danego modułu, bez duplikatów. Gdy RaidProtect usuwa wiadomość bez kary, na przykład podczas [zwłoki przed karą w HoneyPot](./honeypot.md#grace), log usuniętej wiadomości kończy się przyczyną: `Honeypot (czas karencji przed sankcją)`.
 
 ## 🎨 Format logów {#format}
 

@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "[Loki](/docs/features/logs#families), kun kanavat järjestetään uudelleen, ja lokeissa mainitut jäsenet näytetään nimellään.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "AutoMod valvoo myös nimiä",
+      items: [
+        "[Profiilisäännöt](/docs/features/automod#profile) asettavat karanteeniin luettelon kärkeen nousevat, tyylitellyt tai muilla aakkosilla kirjoitetut nimet.",
+        "[Uudelleennimeämisrooli](/docs/features/automod#profile-common) antaa karanteenissa olevien jäsenten korjata lempinimensä.",
+        "Discordin listojen [eniten estetyt sanat](/docs/features/automod#discord-words), sallittavissa yhdellä napsautuksella (Premium).",
+        "Viestisääntö yhdistää sanat ja regex-lausekkeet, ja Linkit-sääntö tarttuu ilman https://-alkua oleviin linkkeihin.",
+      ],
+    },
   },
 };
 
