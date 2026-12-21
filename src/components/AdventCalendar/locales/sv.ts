@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "En regel för meddelanden samlar ord och regex, och regeln Länkar fångar länkar utan https://.",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "RaidProtect rättar smeknamnen",
+      items: [
+        "[Automatiskt namnbyte](/docs/features/automod#profile-rename) rättar smeknamnet på medlemmar som satts i karantän för sitt namn (Premium).",
+        "När platserna hos Discord är fulla [tillämpar RaidProtect dina regler själv](/docs/features/automod#rules-raidprotect) (Premium).",
+        "[Namnbytesrollen](/docs/features/automod#profile-common) väljs på skärmen för profiler, och RaidProtect kan skapa den åt dig.",
+        "[Ord som RaidProtect tillåter](/docs/features/automod#discord-words) släpper igenom det som Discord felaktigt blockerar.",
+      ],
+    },
   },
 };
 

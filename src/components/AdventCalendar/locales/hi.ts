@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "मैसेज का एक नियम शब्द और regex दोनों रखता है, और लिंक नियम `https://` के बिना लिखे लिंक भी पकड़ता है।",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "RaidProtect निकनेम ठीक करता है",
+      items: [
+        "[अपने-आप नाम बदलना](/docs/features/automod#profile-rename) नाम की वजह से क्वारंटीन में डाले गए मेंबर का निकनेम ठीक करता है (Premium)।",
+        "जब Discord में जगहें भर जाती हैं, तो RaidProtect [आपके नियम खुद लागू करता है](/docs/features/automod#rules-raidprotect) (Premium)।",
+        "[नाम बदलने का रोल](/docs/features/automod#profile-common) प्रोफ़ाइल स्क्रीन पर चुना जाता है, और RaidProtect उसे आपके लिए बना सकता है।",
+        "[RaidProtect के अनुमत शब्द](/docs/features/automod#discord-words) उन शब्दों को गुज़रने देते हैं जिन्हें Discord गलती से ब्लॉक करता है।",
+      ],
+    },
   },
 };
 

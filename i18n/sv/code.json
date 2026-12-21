@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Biljettförsäljning",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Bilder, Filändelser, Meddelanden, Andra servrar, Medlemsprofiler, Discords filter"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Undantagna roller"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Välj roller"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Namnbytesroll"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Ges till medlemmar i karantän och tas bort när karantänen hävs. Den måste ha behörigheten Ändra smeknamn."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Ingen roll"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Namnbyte"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, specialtecken och valda ord, satta i karantän av Discord."
   }
 }

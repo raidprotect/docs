@@ -7,6 +7,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descubra a lista detalhada das alterações feitas no RaidProtect.
 
+## 3.15.0 Renomeação automática (21/12/2026) {#3-15-0}
+
+No dia 21 do calendário do Advento, o RaidProtect corrige os apelidos e aplica ele mesmo as regras que o Discord não consegue aceitar.
+
+- [Renomeação automática](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>: quando uma regra de perfil coloca um membro em quarentena, o RaidProtect corrige o apelido dele (símbolos no início, letras estilizadas, outros alfabetos). Ela é ativada regra por regra.
+- [Regras aplicadas pelo RaidProtect](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>: quando as vagas do Discord estão cheias ou uma regra tem exceções demais, o próprio RaidProtect a aplica.
+- Uma regra de perfil pode ter [seus próprios cargos isentos](./features/automod.md#profile-raidprotect) <span className="badge-premium">Premium</span>.
+- Os cargos isentos e o [cargo de renomeação](./features/automod.md#profile-common) são escolhidos diretamente na tela Perfis dos membros. O RaidProtect pode criar o cargo de renomeação para você.
+- [Palavras permitidas pelo RaidProtect](./features/automod.md#discord-words): listas de palavras que o Discord bloqueia por engano, para marcar em Palavras sinalizadas. A primeira permite “retard” (que em francês significa “atraso”) e suas formas.
+- [Exemplos](./features/automod.md#rules-settings): quando uma mensagem que deveria passar é bloqueada, a tela cita a palavra ou a regex responsável.
+- [Automod](./features/automod.md): os filtros aparecem em uma nova ordem (Imagens, Arquivos, Mensagens, Outros servidores, Perfis dos membros, Filtros do Discord), e cada regra pronta tem seu ícone. A regra “Nomes no topo da lista” agora se chama “Hoisting”.
+- [Logs](./features/logs.md#families): a imagem do emoji aparece ao lado do log quando ele é criado ou modificado.
+- Correções para ganhar velocidade e evitar erros.
+
 ## 3.14.0 Perfis dos membros (20/12/2026) {#3-14-0}
 
 No dia 20 do calendário do Advento, o AutoMod também vigia os nomes dos membros.

@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtect'in **Automod**'u, istenmeyen bir içerik gönderilir gönderilmez onu otomatik olarak kaldıran filtreleri bir araya getirir. Her filtrenin, mesajın yazarı için kendi yaptırımı vardır.
 
-Filtreler Görseller, Mesajlar, Üye profilleri, Diğer sunucular, Dosyalar, ardından Discord filtreleri sırasıyla listelenir.
+Filtreler Görseller, Dosyalar, Mesajlar, Diğer sunucular, Üye profilleri, ardından Discord filtreleri sırasıyla listelenir.
 
 Açmak için:
 
@@ -27,11 +27,57 @@ Bir filtre devre dışı olduğu sürece, ekranının altı bunu hatırlatır: �
 
 Tüm ayrıntılar, yaptırım ve görsel kataloğu [Dolandırıcılık görselleri](./scam-images.md) sayfasındadır.
 
+## 📎 Dosya uzantıları {#files}
+
+**Dosya uzantıları** filtresi, uzantısı reddedilen dosyaları siler. Bazı uzantıları engelleyebilir (kara liste) veya yalnızca bazılarına izin verebilirsiniz (beyaz liste); tüm sunucuda ya da kanal kanal. Ekibiniz (**Sunucuyu Yönet** veya **Mesajları Yönet** izinleri) asla hedef alınmaz.
+
+İletilen bir mesajın dosyaları da sayılır ve bir alt başlık kendi kanalının kurallarına uyar.
+
+### Yapılandırma {#files-config}
+
+1. Automod içinde “**Dosyalar**” (Dosya uzantıları filtresi) yanındaki “**Yapılandır**”a tıklayın.
+2. Filtreyi sağ üstteki anahtarla etkinleştirin.
+3. “**Tüm sunucu**” altında bir mod seçin: “**Devre dışı**”, “**Kara liste**” veya “**Beyaz liste**”.
+4. **Grupları** (Yürütülebilir dosyalar, Görseller, Videolar, Ses, Arşivler, Belgeler) işaretleyin ve/veya virgülle ayrılmış başka uzantılar girin, örneğin `exe, msi`. Nokta isteğe bağlıdır. Bir kural, gruplara ek olarak en fazla 50 serbest uzantı kabul eder.
+
+<Settings start="files" />
+
+:::warning
+Uzantısız bir beyaz liste hiçbir dosyayı kabul etmez: gönderilen her dosya silinir.
+:::
+
+### Kanal ve kategori kuralları {#files-channels}
+
+“**Kanal ekle, düzenle veya kaldır**” seçicisinde bir kanala, alt başlığa veya kategoriye kural vermek için “**Kanal ekle**”yi, kuralını değiştirmek için ise zaten ayarlanmış bir kanalı seçin. Bir kuralı kaldırmak için “**Sil**” modunu seçin. Bir kategori kuralı tüm kanalları için geçerlidir.
+
+Kurallar toplanır; birden fazla kuralın adını verdiği bir uzantı hariç: bu durumda **en belirgin** kural karar verir (kanal, sonra kategori, sonra sunucu). Örneğin bir kanalda izin verilen bir `.exe`, sunucunun kara listesine rağmen geçer. Hiçbir kuralın adını vermediği bir uzantı tüm kurallardan geçer.
+
+| | Ücretsiz | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Kanal kuralları** | 1 (ayarlanan ilk kanal) | 20 kanal veya kategori |
+| **Kategori kuralı** | Hayır | Evet |
+
+Premium olmadan fazla kurallar korunur ama etkin değildir.
+
+### Bozuk dosyalar {#files-disguised}
+
+Görsel veya video gibi görünmek için yeniden adlandırılmış bir dosya (`.png` olarak yeniden adlandırılmış bir `.exe`) tanınır: Discord onu gerçek bir görsel olarak okuyamaz. Bir beyaz liste onu her zaman reddeder. “**Bozuk dosyaları her zaman reddet**” seçeneği, beyaz liste olmasa bile onu tüm kanallarda siler.
+
+### Yaptırım {#files-sanction}
+
+Reddedilen her dosya mesajıyla birlikte silinir. “**Silinen mesajların yaptırımı**” içinde ayrıca yazarı için bir yaptırım ya da “**Yalnızca mesaj silinir**” seçin. Yaptırım, üye başına dakikada en fazla bir kez uygulanır.
+
+Silinen her mesaj; ilgili dosya, kanal ve uzantıyla birlikte [moderasyon loglarınıza](./moderation.mdx#logs) yazılır. Yaptırımlar “Reddedilen uzantıda dosya” gerekçesiyle [yaptırım geçmişinde](./sanctions.mdx) görünür.
+
+### İstisnalar {#files-ignored}
+
+Ekranın altında, dosyaları her zaman geçen rolleri ve üyeleri seçmek için “**İstisnalar**” yanındaki “**Düzenle**”ye tıklayın, her seçici için en fazla 25. Bir kanal için bunun yerine ona [kendi kuralını](#files-channels) verin.
+
 ## ✉️ Mesajlar {#rules}
 
 **Mesajlar** kuralları, mesajlardaki kelimeleri, regex'leri ya da RaidProtect'in [hazır kurallarını](#rules-catalog) engeller. [Discord filtreleri](#discord) gibi Discord'un AutoMod'undan geçerler: mesaj gönderilmeden önce engellenir.
 
-Discord sunucu başına yalnızca 6 kelime kuralı kabul eder. RaidProtect tüm kurallarınızı bunlara yerleştirir, **25 kurala** kadar: “**Discord'daki yer**” 6 kuraldan kaçının kullanıldığını gösterir, diğer yöneticilerin ya da diğer botların kuralları dahil.
+Discord sunucu başına yalnızca 6 kelime kuralı kabul eder. RaidProtect tüm kurallarınızı bunlara yerleştirir, **25 kurala** kadar: “**Discord'daki yer**” 6 kuraldan kaçının kullanıldığını gösterir, diğer yöneticilerin ya da diğer botların kuralları dahil. [Premium](/tr/premium) ile RaidProtect, buna sığmayan kuralları [kendisi uygular](#rules-raidprotect).
 
 Açmak için Automod'da “**Mesajlar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
 
@@ -73,14 +119,29 @@ Ayarlamak için “**Bir kuralı düzenle…**” menüsünde bir kurala tıklay
 
 | Ayar | Etki |
 | --- | --- |
-| “**İzin verilen kelimeler ve istisnalar**” | İzin verilen kelimeler, engellenen bir kelime içerseler bile kuralı asla tetiklemez: en fazla 100, her biri en fazla 60 karakter, `*` jokerleri kabul edilir. İstisnalar, mesajları geçen roller (en fazla 20) ile kanallar veya kategorilerdir (en fazla 25). Bir kategori tüm kanallarını kapsar. Discord tek bir üyeyi muaf tutamaz: yalnızca roller ve kanallar muaf tutulabilir. |
+| “**İzin verilen kelimeler ve istisnalar**” | İzin verilen kelimeler, engellenen bir kelime içerseler bile kuralı asla tetiklemez: en fazla 100, her biri en fazla 60 karakter, `*` jokerleri kabul edilir. İstisnalar, mesajları geçen roller ile kanallar veya kategorilerdir (her birinden en fazla 25). Bir kategori tüm kanallarını kapsar. Discord kural başına 20 rol kabul eder: bunun ötesinde kuralın [RaidProtect tarafından uygulanması](#rules-raidprotect) gerekir. Tek bir üye muaf tutulamaz. |
 | “**Ad, mesaj ve neden**” | Kuralın adı, engellenen mesajın yazarına Discord'unki yerine gösterilen mesaj ve yaptırımlara eklenen neden. Kurala özel bir mesaj, Discord'un 6 kuralından birini kullanır; bu kural yalnızca aynı mesaja sahip kurallarla paylaşılır. |
 | “**Yaptırım**” | Kural bir mesajı engellediğinde uygulanan RaidProtect yaptırımı. Yeni bir kural 10 dakikalık bir timeout ile başlar. “**Yok, yalnızca mesaj engellenir**” yaptırım uygulamaz. Birden fazla kural aynı mesajı engellerse en ağır yaptırım uygulanır. |
-| “**Örnekler**” | Kuralın engellemesi gereken mesajlar ve geçirmesi gereken, onlara yakın başka mesajlar. Her listede en fazla 10. |
+| “**Örnekler**” | Kuralın engellemesi gereken mesajlar ve geçirmesi gereken, onlara yakın başka mesajlar. Her listede en fazla 10. Geçirilmesi gereken bir mesaj engellendiğinde ekran, buna neden olan kelimeyi ya da regex'i belirtir. |
 
-Kuralın açıklamasının altında “**Yürütme**” satırı kuralın nerede çalıştığını söyler: “**Discord, “Mesajlar” kuralı**” ya da nedeniyle birlikte “**Uygulanmıyor**” (Discord'un 6 kuralı dolu, çok fazla istisna, Discord'un okuyamadığı bir desen).
+Kuralın açıklamasının altında bir satır kuralın nerede çalıştığını söyler: “**Discord, “Mesajlar” kuralı**”, Premium ile “**RaidProtect**” ya da nedeniyle birlikte “**Uygulanmıyor**” (Discord'un 6 kuralı dolu, çok fazla istisna, Discord'un okuyamadığı bir desen).
 
-Discord'un 6 kuralı dolduğunda yerler en eski kurallara gider. Liste bunu belirtir: bekleyebilecek bir kuralı devre dışı bırakın, kaydederken yeri sıradakine geçer. Devralınan bir kural yer bulamazsa ekran, orijinalin yerine bir şey konmadan Discord'dan silineceği konusunda uyarır: ona yer açın ya da orijinali korumak için kuralı listeden çıkarın.
+Discord'un 6 kuralı dolduğunda yerler en eski kurallara gider. Premium olmadan liste bunu belirtir: bekleyebilecek bir kuralı devre dışı bırakın, kaydederken yeri sıradakine geçer. Devralınan bir kural yer bulamazsa ekran, orijinalin yerine bir şey konmadan Discord'dan silineceği konusunda uyarır: ona yer açın ya da orijinali korumak için kuralı listeden çıkarın.
+
+### RaidProtect'in uyguladığı kurallar <span className="badge-premium">Premium</span> {#rules-raidprotect}
+
+[Premium](/tr/premium) ile Discord'a sığmayan bir kuralı aynı kelimeler, aynı istisnalar ve aynı yaptırımla RaidProtect uygular. Bu şu durumlarda olur:
+
+- Discord'un 6 kelime kuralı doludur;
+- kural 20'den fazla rolü muaf tutar;
+- Discord kuralın desenini okuyamaz;
+- bir [profil kuralının](#profile-raidprotect) kendi istisnaları vardır ya da sunucunun profil kuralı bir yöneticiye veya başka bir bota aittir.
+
+Discord bir mesajı gönderilmeden önce engeller. RaidProtect ise onu hemen ardından siler ve düzenlenen mesajları da denetler. **Yönetici** veya **Sunucuyu Yönet** iznine sahip üyeler, Discord'da olduğu gibi asla hedef alınmaz.
+
+Listenin üstündeki “**Çalıştırma bütçesi**”, bu kuralların şimdiden kullandığı payı gösterir. Bütçeyi aşırtacak bir kural reddedilir: onu hafifletin ya da başka bir kuralı devre dışı bırakın. Bir kuralı denetlemek fazla ağır hale gelirse RaidProtect onu durdurur ve kuralın ekranı bunu belirtir: yeniden başlatmak için desenini değiştirin.
+
+Sunucu Premium'u kaybederse bu kurallar korunur ama artık uygulanmaz.
 
 ### Kaydetmeden önceki kontroller {#rules-checks}
 
@@ -105,55 +166,6 @@ RaidProtect'in AutoMod kurallarını oluşturmak için **Sunucuyu Yönet** iznin
 RaidProtect bir yöneticinin ya da başka bir botun oluşturduğu kelime kurallarını değiştirmez. Bunlar “**Diğer yöneticilerin kuralları**” bölümünde listelenir.
 
 RaidProtect'ten yönetmek için “**Bir kuralı devral…**” menüsünden birini seçin: kelimeleri, regex'leri, istisnaları ve mesajıyla tek bir kural olur, orijinali de RaidProtect'in kuralları oluşturulduktan sonra silinir.
-
-## 👤 Üye profilleri {#profile}
-
-**Üye profilleri** kuralları sorunlu adları yakalar: üye listesinin en üstüne çıkmak için kullanılan semboller, süslü harfler, başka alfabeler ya da seçtiğiniz kelimeler ve regex'ler. Üye **Discord tarafından karantinaya alınır**: adı eşleştiği sürece yazamaz, tepki veremez ve sesli kanallara katılamaz. Adını değiştirdiği anda karantina kalkar.
-
-Discord sunucu başına yalnızca **bir profil kuralı** kabul eder, en fazla 10 regex ve 1.000 kelimeyle. RaidProtect tüm profil kurallarınızı buna yerleştirir, **10 kurala** kadar: “**Discord'daki profil kuralı**” kullanılan yeri gösterir.
-
-Açmak için Automod'da “**Üye profilleri**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-
-<Settings start="profileRules" />
-
-### Kural ekleyin {#profile-add}
-
-“**Kural ekle…**” menüsünden kural türünü seçin:
-
-| Tür | Kuralın yakaladığı |
-| --- | --- |
-| **Kelime listesi** | Kelimelerden birini içeren adlar. [Mesajlarla](#rules-add) aynı sınırlar ve aynı jokerler. |
-| **Regex** | Regex'lerden birinin bir eşleşme bulduğu adlar. En fazla 10, Discord'un lehçesinde. |
-| **Listenin başındaki adlar** | Üye listesinin en üstüne çıkmak için bir sembolle (`!`, `.`, `(`…) başlayan adlar. |
-| **Addaki özel karakterler** | Aramadan ve filtrelerden kaçan süslü harflerle yazılmış adlar (𝓐, Ⓐ, Ａ, ᴀ). |
-| **Addaki izin verilen alfabeler** | Seçilenlerden başka bir alfabeyle yazılmış adlar (Latin, Kiril, Yunan, İbrani, Arap, Kore, Japon, Çin, Tay, Hint). Rakamlar, noktalama işaretleri ve emojiler her zaman geçer. |
-
-Son üçü hazır kurallardır, RaidProtect bunları [mesajlardakiler](#rules-catalog) gibi sürdürür.
-
-### Ortak ayarlar {#profile-common}
-
-Discord'un tek bir profil kuralı olduğundan, iki ayar tüm profil kurallarınız için geçerlidir:
-
-| Ayar | Etki |
-| --- | --- |
-| “**Muaf roller**” | Üyeleri adları yüzünden asla karantinaya alınmaz. En fazla 20 rol. |
-| “**Yeniden adlandırma rolü**” | Karantinadaki üyelere verilir, adları düzeltilir düzeltilmez geri alınır. Adlarını kendileri düzeltebilsin diye ona **Takma Adı Değiştir** iznini verin. |
-
-Bir profil kuralının kendi istisnaları olamaz: onları burada ayarlayın.
-
-:::warning
-Yeniden adlandırma rolünü verebilmek için RaidProtect'in **Rolleri Yönet** iznine ihtiyacı vardır ve rolü yeniden adlandırma rolünün üzerinde olmalıdır. Bir şey eksikse ekran uyarır.
-:::
-
-### Bir profil kuralının ayarları {#profile-settings}
-
-Adını, nedenini ve örneklerini ayarlamak için “**Bir kuralı düzenle…**” menüsünde bir kurala tıklayın. Bir kelime ya da regex kuralı, karantinanın üstüne neden gerekçe gösterilerek bir “**Ek yaptırım**” da uygulayabilir. “**Yok, yalnızca karantina**” yaptırım uygulamaz. Hazır kurallar yaptırım olmadan karantinaya alır.
-
-Profil kuralları, mesaj kurallarıyla aynı [kontrollerden](#rules-checks) ve aynı [kayıttan](#rules-save) geçer.
-
-### Bir yöneticinin profil kuralı {#profile-adopt}
-
-Bir yönetici ya da başka bir bot sunucunun profil kuralını zaten oluşturmuşsa tek yeri o tutar: o var olduğu sürece kurallarınız sığmaz. Onu “**Bir kuralı devral…**” menüsünden seçin: kelimeleri ve regex'leri sizin kurallarınız olur, muaf rolleri ortak ayarlara geçer, orijinali de kayıt sırasında, RaidProtect'in kuralı oluşturulmadan hemen önce silinir.
 
 ## 🔗 Diğer sunucular {#servers}
 
@@ -251,51 +263,74 @@ Yalnızca ortaklarınızın davetlerine izin vermek için “**Davet**”i “**
 
 Her yaptırım ve her karantina, ilgili sunucu ve kanalla birlikte [moderasyon loglarınıza](./moderation.mdx#logs) yazılır. Yaptırımsız silinen bir mesaj (“**Yalnızca mesaj silinir**”) da kaydedilir. Yaptırımlar, “Reddedilen sunucuya davet”, “Reddedilen arkadaş veya grup daveti” (Premium), “Reddedilen sunucudan iletilen mesaj veya kanal bağlantısı” veya “Reddedilen sunucunun etiketi” gerekçeleriyle [yaptırım geçmişinde](./sanctions.mdx) görünür.
 
-## 📎 Dosya uzantıları {#files}
+## 👤 Üye profilleri {#profile}
 
-**Dosya uzantıları** filtresi, uzantısı reddedilen dosyaları siler. Bazı uzantıları engelleyebilir (kara liste) veya yalnızca bazılarına izin verebilirsiniz (beyaz liste); tüm sunucuda ya da kanal kanal. Ekibiniz (**Sunucuyu Yönet** veya **Mesajları Yönet** izinleri) asla hedef alınmaz.
+**Üye profilleri** kuralları sorunlu adları yakalar: üye listesinin en üstüne çıkmak için kullanılan semboller, süslü harfler, başka alfabeler ya da seçtiğiniz kelimeler ve regex'ler. Üye **Discord tarafından karantinaya alınır**: adı eşleştiği sürece yazamaz, tepki veremez ve sesli kanallara katılamaz. Adını değiştirdiği anda karantina kalkar.
 
-İletilen bir mesajın dosyaları da sayılır ve bir alt başlık kendi kanalının kurallarına uyar.
+Discord sunucu başına yalnızca **bir profil kuralı** kabul eder, en fazla 10 regex ve 1.000 kelimeyle. RaidProtect tüm profil kurallarınızı buna yerleştirir, **10 kurala** kadar: “**Discord'daki profil kuralı**” kullanılan yeri gösterir. [Premium](/tr/premium) ile RaidProtect, buna sığmayanları [kendisi uygular](#profile-raidprotect).
 
-### Yapılandırma {#files-config}
+Açmak için Automod'da “**Üye profilleri**” yanındaki “**Yapılandır**” düğmesine tıklayın.
 
-1. Automod içinde “**Dosyalar**” (Dosya uzantıları filtresi) yanındaki “**Yapılandır**”a tıklayın.
-2. Filtreyi sağ üstteki anahtarla etkinleştirin.
-3. “**Tüm sunucu**” altında bir mod seçin: “**Devre dışı**”, “**Kara liste**” veya “**Beyaz liste**”.
-4. **Grupları** (Yürütülebilir dosyalar, Görseller, Videolar, Ses, Arşivler, Belgeler) işaretleyin ve/veya virgülle ayrılmış başka uzantılar girin, örneğin `exe, msi`. Nokta isteğe bağlıdır. Bir kural, gruplara ek olarak en fazla 50 serbest uzantı kabul eder.
+<Settings start="profileRules" />
 
-<Settings start="files" />
+### Kural ekleyin {#profile-add}
+
+“**Kural ekle…**” menüsünden kural türünü seçin:
+
+| Tür | Kuralın yakaladığı |
+| --- | --- |
+| **Kelime listesi** | Kelimelerden birini içeren adlar. [Mesajlarla](#rules-add) aynı sınırlar ve aynı jokerler. |
+| **Regex** | Regex'lerden birinin bir eşleşme bulduğu adlar. En fazla 10, Discord'un lehçesinde. |
+| **Hoisting** | Üye listesinin en üstüne çıkmak için bir sembolle (`!`, `.`, `(`…) başlayan adlar. |
+| **Addaki özel karakterler** | Aramadan ve filtrelerden kaçan süslü harflerle yazılmış adlar (𝓐, Ⓐ, Ａ, ᴀ). |
+| **Addaki izin verilen alfabeler** | Seçilenlerden başka bir alfabeyle yazılmış adlar (Latin, Kiril, Yunan, İbrani, Arap, Kore, Japon, Çin, Tay, Hint). Rakamlar, noktalama işaretleri ve emojiler her zaman geçer. |
+
+Son üçü hazır kurallardır, RaidProtect bunları [mesajlardakiler](#rules-catalog) gibi sürdürür.
+
+### Muaf roller ve yeniden adlandırma rolü {#profile-common}
+
+İki ayar tüm profil kurallarınız için geçerlidir. Bunlar “**Üye profilleri**” ekranının üst kısmında seçilir:
+
+| Ayar | Etki |
+| --- | --- |
+| “**Muaf roller**” | Üyeleri adları yüzünden asla karantinaya alınmaz. En fazla 20 rol. |
+| “**Yeniden adlandırma rolü**” | Karantinadaki üyelere verilir, adları düzeltilir düzeltilmez geri alınır. **Takma Adı Değiştir** izniyle adlarını kendileri düzeltebilirler. “**Benim için bir tane oluştur**” yalnızca bu izne sahip bir rol oluşturur. |
 
 :::warning
-Uzantısız bir beyaz liste hiçbir dosyayı kabul etmez: gönderilen her dosya silinir.
+Yeniden adlandırma rolünü verebilmek için RaidProtect'in **Rolleri Yönet** iznine ihtiyacı vardır ve rolü yeniden adlandırma rolünün üzerinde olmalıdır. Moderasyon izinleri olan ya da bir entegrasyonun yönettiği bir rol asla verilmez. Bir sorun varsa ekran uyarır.
 :::
 
-### Kanal ve kategori kuralları {#files-channels}
+### Bir profil kuralının ayarları {#profile-settings}
 
-“**Kanal ekle, düzenle veya kaldır**” seçicisinde bir kanala, alt başlığa veya kategoriye kural vermek için “**Kanal ekle**”yi, kuralını değiştirmek için ise zaten ayarlanmış bir kanalı seçin. Bir kuralı kaldırmak için “**Sil**” modunu seçin. Bir kategori kuralı tüm kanalları için geçerlidir.
+Adını, nedenini, izin verilen kelimelerini ve bir kelime ya da regex kuralıysa örneklerini ayarlamak için “**Bir kuralı düzenle…**” menüsünde bir kurala tıklayın. Bir kelime ya da regex kuralı, karantinanın üstüne neden gerekçe gösterilerek bir “**Ek yaptırım**” da uygulayabilir. “**Yok, yalnızca karantina**” yaptırım uygulamaz. Hazır kurallar yaptırım olmadan karantinaya alır.
 
-Kurallar toplanır; birden fazla kuralın adını verdiği bir uzantı hariç: bu durumda **en belirgin** kural karar verir (kanal, sonra kategori, sonra sunucu). Örneğin bir kanalda izin verilen bir `.exe`, sunucunun kara listesine rağmen geçer. Hiçbir kuralın adını vermediği bir uzantı tüm kurallardan geçer.
+Profil kuralları, mesaj kurallarıyla aynı [kontrollerden](#rules-checks) ve aynı [kayıttan](#rules-save) geçer.
 
-| | Ücretsiz | <span className="badge-premium">Premium</span> |
-|---|---|---|
-| **Kanal kuralları** | 1 (ayarlanan ilk kanal) | 20 kanal veya kategori |
-| **Kategori kuralı** | Hayır | Evet |
+### Otomatik yeniden adlandırma <span className="badge-premium">Premium</span> {#profile-rename}
 
-Premium olmadan fazla kurallar korunur ama etkin değildir.
+[Premium](/tr/premium) ile RaidProtect, karantinaya alınan bir üyenin takma adını kendisi düzeltebilir, bu da karantinayı kaldırır. “**Otomatik yeniden adlandırma**” anahtarı üç hazır kuralın her birinin ekranında bulunur:
 
-### Bozuk dosyalar {#files-disguised}
+| Kural | RaidProtect'in yaptığı |
+| --- | --- |
+| **Hoisting** | Takma adın başındaki sembolleri kaldırır. |
+| **Addaki özel karakterler** | Süslü harfleri sıradan harflerle değiştirir. |
+| **Addaki izin verilen alfabeler** | Diğer alfabelerin harflerini kaldırır ya da üyenin başka bir adını (görünen adını veya kullanıcı adını) kullanır. |
 
-Görsel veya video gibi görünmek için yeniden adlandırılmış bir dosya (`.png` olarak yeniden adlandırılmış bir `.exe`) tanınır: Discord onu gerçek bir görsel olarak okuyamaz. Bir beyaz liste onu her zaman reddeder. “**Bozuk dosyaları her zaman reddet**” seçeneği, beyaz liste olmasa bile onu tüm kanallarda siler.
+Bir üye ancak kural tarafından karantinaya alındıktan sonra yeniden adlandırılır. Uygun bir ad bulunamazsa bunun yerine [yeniden adlandırma rolünü](#profile-common) alır.
 
-### Yaptırım {#files-sanction}
+:::warning
+RaidProtect'in bir üyeyi yeniden adlandırmak için **Takma Adları Yönet** iznine ihtiyacı vardır. Bu izin yoksa yeniden adlandırma duraklatılır ve ekran bunu belirtir.
+:::
 
-Reddedilen her dosya mesajıyla birlikte silinir. “**Silinen mesajların yaptırımı**” içinde ayrıca yazarı için bir yaptırım ya da “**Yalnızca mesaj silinir**” seçin. Yaptırım, üye başına dakikada en fazla bir kez uygulanır.
+### RaidProtect'in uyguladığı profil kuralları <span className="badge-premium">Premium</span> {#profile-raidprotect}
 
-Silinen her mesaj; ilgili dosya, kanal ve uzantıyla birlikte [moderasyon loglarınıza](./moderation.mdx#logs) yazılır. Yaptırımlar “Reddedilen uzantıda dosya” gerekçesiyle [yaptırım geçmişinde](./sanctions.mdx) görünür.
+[Premium](/tr/premium) ile bir profil kuralının, tüm kurallarınkine ek olarak kendi muaf rolleri olabilir: kuralın ekranında “**İzin verilen kelimeler ve istisnalar**” yanındaki “**Düzenle**” düğmesine tıklayın. Discord bunu yapamaz, bu yüzden Discord'un profil kuralına sığmayanlar gibi bu kuralı da RaidProtect kendisi uygular.
 
-### İstisnalar {#files-ignored}
+Üyelerin adları sunucuya katıldıklarında ve her değişiklikte denetlenir. Reddedilen bir ad, üyeyi [Jail rolüyle](./sanctions.mdx#jail) karantinaya alır ve adı sorun olmaktan çıktığı anda karantina kalkar. Yapılandırılmış bir Jail rolü yoksa bu kurallar kimseyi karantinaya almaz: ekran bunu bildirir.
 
-Ekranın altında, dosyaları her zaman geçen rolleri ve üyeleri seçmek için “**İstisnalar**” yanındaki “**Düzenle**”ye tıklayın, her seçici için en fazla 25. Bir kanal için bunun yerine ona [kendi kuralını](#files-channels) verin.
+### Bir yöneticinin profil kuralı {#profile-adopt}
+
+Bir yönetici ya da başka bir bot sunucunun profil kuralını zaten oluşturmuşsa tek yeri o tutar: o var olduğu sürece kurallarınız sığmaz (Premium ile [bunları RaidProtect uygular](#profile-raidprotect)). Onu “**Bir kuralı devral…**” menüsünden seçin: kelimeleri ve regex'leri sizin kurallarınız olur, muaf rolleri tüm profil kurallarınızın muaf rolleri olur, orijinali de kayıt sırasında, RaidProtect'in kuralı oluşturulmadan hemen önce silinir.
 
 ## 🛡️ Discord filtreleri {#discord}
 
@@ -320,6 +355,7 @@ RaidProtect'in Discord'un AutoMod kurallarını oluşturmak ve düzenlemek için
 
 - “**Discord listeleri**”: engellenecek listeleri işaretleyin: “**Küfürler**”, “**Cinsel içerik**” ve “**Hakaretler**”. Son ikisi varsayılan olarak işaretlidir.
 - “**İzin verilen kelimeler**”: bir listede olsalar bile asla engellenmeyen kelimeler. Satır başına bir kelime ya da virgülle ayrılmış; kelime başına en fazla 60 karakter ve en fazla 1.000 kelime. Discord'un `*` joker karakterleri kabul edilir.
+- “**RaidProtect'in izin verdiği kelimeler**”: Discord listelerinin sunucunun dilinde yanlışlıkla engellediği kelimeler. Fransızca için bir liste, “retard” (Fransızcada “gecikme”) kelimesine ve tüm biçimlerine izin verir. Bunu izin verilen kelimeler penceresinde işaretleyin. RaidProtect bu listeleri güncel tutar: [Premium](/tr/premium) ile ya da Premium olmadan “**Kuralları güncelle**” düğmesine tıkladığınızda son sürüme geçerler.
 - “**En çok engellenen kelimeler**” <span className="badge-premium">Premium</span>: Discord listelerinde son 30 günde en çok mesajı engelleyen 20 kelime. İzin verilen kelimelerinize eklemek için bunları “**İzin ver**” menüsünden seçin. RaidProtect yalnızca kelimeyi saklar, mesajı asla.
 
 ### Ortak ayarlar {#discord-common}

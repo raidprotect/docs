@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "Eine Regel für Nachrichten vereint Wörter und Regex, und die Regel Links fängt Links ohne https:// ab.",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "RaidProtect korrigiert die Spitznamen",
+      items: [
+        "Die [automatische Umbenennung](/docs/features/automod#profile-rename) korrigiert den Spitznamen von Mitgliedern, die wegen ihres Namens unter Quarantäne stehen (Premium).",
+        "Wenn die Plätze bei Discord voll sind, [wendet RaidProtect Ihre Regeln selbst an](/docs/features/automod#rules-raidprotect) (Premium).",
+        "Die [Umbenennungsrolle](/docs/features/automod#profile-common) wird auf dem Bildschirm der Profile gewählt, und RaidProtect kann sie für Sie erstellen.",
+        "Die [von RaidProtect erlaubten Wörter](/docs/features/automod#discord-words) lassen durch, was Discord zu Unrecht blockiert.",
+      ],
+    },
   },
 };
 

@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** RaidProtectu seskupuje filtry, které nežádoucí obsah automaticky odstraní, jakmile je zveřejněn. Každý filtr má vlastní sankci pro autora zprávy.
 
-Filtry se zobrazují v pořadí Obrázky, Zprávy, Profily členů, Jiné servery, Soubory a Filtry Discordu.
+Filtry se zobrazují v pořadí Obrázky, Soubory, Zprávy, Jiné servery, Profily členů a Filtry Discordu.
 
 Otevřete ho takto:
 
@@ -27,11 +27,57 @@ Filtr **Obrázky** maže známé podvodné obrázky (kryptopodvody, falešné gi
 
 Všechny podrobnosti, sankci a katalog obrázků najdete na stránce [Podvodné obrázky](./scam-images.md).
 
+## 📎 Přípony souborů {#files}
+
+Filtr **Přípony souborů** maže soubory se zakázanou příponou. Můžete zablokovat některé přípony (blacklist) nebo povolit jen některé (whitelist), na celém serveru nebo po jednotlivých kanálech. Váš tým (oprávnění **Spravovat server** nebo **Spravovat zprávy**) se nikdy nefiltruje.
+
+Počítají se i soubory z přeposlané zprávy a vlákno se řídí pravidly svého kanálu.
+
+### Nastavení {#files-config}
+
+1. V Automodu klikněte na „**Nastavit**“ vedle položky „**Soubory**“ (filtr Přípony souborů).
+2. Zapněte filtr přepínačem vpravo nahoře.
+3. V části „**Celý server**“ vyberte režim: „**Vypnuto**“, „**Blacklist**“ nebo „**Whitelist**“.
+4. Zaškrtněte **skupiny** (Spustitelné soubory, Obrázky, Videa, Audio, Archivy, Dokumenty) nebo zadejte další přípony oddělené čárkami, například `exe, msi`. Tečka je nepovinná. Jedno pravidlo přijme nejvýše 50 volných přípon navíc ke skupinám.
+
+<Settings start="files" />
+
+:::warning
+Whitelist bez přípony nepřijme žádný soubor: každý odeslaný soubor se smaže.
+:::
+
+### Pravidla podle kanálu a kategorie {#files-channels}
+
+Ve výběru „**Přidat, upravit nebo odebrat kanál**“ zvolte „**Přidat kanál**“, chcete-li dát pravidlo kanálu, vláknu nebo kategorii, nebo už nastavený kanál, chcete-li změnit jeho pravidlo. Chcete-li pravidlo odebrat, zvolte režim „**Smazat**“. Pravidlo kategorie platí pro všechny její kanály.
+
+Pravidla se sčítají, kromě přípony pojmenované více pravidly: rozhoduje **nejpřesnější** pravidlo (kanál, poté kategorie, poté server). Například `.exe` povolený v kanálu projde navzdory blacklistu serveru. Přípona, kterou nepojmenuje žádné pravidlo, prochází všemi pravidly.
+
+| | Zdarma | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Pravidla podle kanálu** | 1 (první nastavený kanál) | 20 kanálů nebo kategorií |
+| **Pravidlo kategorie** | Ne | Ano |
+
+Bez Premium se nadbytečná pravidla uchovají, ale jsou neaktivní.
+
+### Poškozené soubory {#files-disguised}
+
+Soubor přejmenovaný tak, aby se vydával za obrázek nebo video (`.exe` přejmenovaný na `.png`), se rozpozná: Discord ho nedokáže přečíst jako skutečný obrázek. Whitelist ho odmítne vždy. Volba „**Vždy odmítat poškozené soubory**“ ho smaže také ve všech kanálech, i bez whitelistu.
+
+### Sankce {#files-sanction}
+
+Každý odmítnutý soubor se smaže spolu se svou zprávou. V položce „**Sankce za smazané zprávy**“ vyberte navíc sankci pro jeho autora, nebo „**Pouze smazání zprávy**“. Sankce se uplatní nejvýše jednou za minutu na člena.
+
+Každá smazaná zpráva se zapíše do vašich [moderátorských logů](./moderation.mdx#logs) spolu se souborem, kanálem a dotčenou příponou. Sankce se objeví v [historii sankcí](./sanctions.mdx) s důvodem „Soubor se zakázanou příponou“.
+
+### Výjimky {#files-ignored}
+
+V dolní části obrazovky klikněte na „**Upravit**“ vedle položky „**Výjimky**“ a vyberte role a členy, jejichž soubory projdou vždy, nejvýše 25 pro každý výběr. U kanálu mu raději dejte [jeho vlastní pravidlo](#files-channels).
+
 ## ✉️ Zprávy {#rules}
 
 Pravidla **Zprávy** blokují ve zprávách slova, regexy nebo [hotová pravidla](#rules-catalog) RaidProtectu. Stejně jako [Filtry Discordu](#discord) procházejí AutoModem Discordu: zpráva se zablokuje ještě před odesláním.
 
-Discord přijímá jen 6 pravidel slov na server. RaidProtect do nich uloží všechna vaše pravidla, až **25 pravidel**: „**Místo v Discordu**“ ukazuje, kolik z 6 je obsazeno, včetně pravidel jiných administrátorů nebo jiných botů.
+Discord přijímá jen 6 pravidel slov na server. RaidProtect do nich uloží všechna vaše pravidla, až **25 pravidel**: „**Místo v Discordu**“ ukazuje, kolik z 6 je obsazeno, včetně pravidel jiných administrátorů nebo jiných botů. S [Premium](/cs/premium) RaidProtect [sám uplatňuje](#rules-raidprotect) pravidla, která se tam nevejdou.
 
 Otevřete je kliknutím na „**Nastavit**“ vedle položky „**Zprávy**“ v Automodu.
 
@@ -73,14 +119,29 @@ Klikněte na pravidlo v „**Upravit pravidlo…**“ a nastavte:
 
 | Nastavení | Účinek |
 | --- | --- |
-| „**Povolená slova a výjimky**“ | Povolená slova pravidlo nikdy nespustí, ani když obsahují blokované slovo: nejvýše 100, každé nejvýše 60 znaků, zástupné znaky `*` jsou povolené. Výjimky jsou role (nejvýše 20) a kanály nebo kategorie (nejvýše 25), jejichž zprávy projdou. Kategorie zahrnuje všechny své kanály. Discord neumí vyjmout jednotlivého člena: vyjmout lze jen role a kanály. |
+| „**Povolená slova a výjimky**“ | Povolená slova pravidlo nikdy nespustí, ani když obsahují blokované slovo: nejvýše 100, každé nejvýše 60 znaků, zástupné znaky `*` jsou povolené. Výjimky jsou role a kanály nebo kategorie (od každého nejvýše 25), jejichž zprávy projdou. Kategorie zahrnuje všechny své kanály. Discord přijímá 20 rolí na pravidlo: nad tento počet musí pravidlo [uplatňovat RaidProtect](#rules-raidprotect). Jednotlivého člena vyjmout nelze. |
 | „**Název, zpráva a důvod**“ | Název pravidla, zpráva zobrazená autorovi blokované zprávy místo zprávy Discordu a důvod připojený k sankcím. Vlastní zpráva stojí pravidlo jedno ze 6 pravidel Discordu, které sdílí jen s pravidly se stejnou zprávou. |
 | „**Sankce**“ | Sankce RaidProtectu udělená, když pravidlo zablokuje zprávu. Nové pravidlo začíná timeoutem na 10 minut. „**Žádná, jen blokace zprávy**“ nesankcionuje. Pokud stejnou zprávu blokuje více pravidel, uplatní se nejpřísnější sankce. |
-| „**Příklady**“ | Zprávy, které pravidlo musí zablokovat, a jiné, podobné, které musí propustit. Nejvýše 10 v každém seznamu. |
+| „**Příklady**“ | Zprávy, které pravidlo musí zablokovat, a jiné, podobné, které musí propustit. Nejvýše 10 v každém seznamu. Když se zablokuje zpráva, která má projít, obrazovka uvede slovo nebo regex, které to způsobily. |
 
-Pod popisem pravidla říká „**Provádění**“, kde běží: „**Discord, pravidlo „Zprávy“**“, nebo „**Neuplatňuje se**“ s důvodem (6 pravidel Discordu je obsazeno, příliš mnoho výjimek, vzor, který Discord neumí přečíst).
+Pod popisem pravidla řádek říká, kde běží: „**Discord, pravidlo „Zprávy“**“, „**RaidProtect**“ s Premium, nebo „**Neuplatňuje se**“ s důvodem (6 pravidel Discordu je obsazeno, příliš mnoho výjimek, vzor, který Discord neumí přečíst).
 
-Když je 6 pravidel Discordu obsazeno, místa připadnou nejstarším pravidlům. Seznam to ohlásí: vypněte pravidlo, které počká, a jeho místo se při uložení vrátí dalšímu. Pokud převzaté pravidlo nenajde místo, obrazovka upozorní, že originál bude z Discordu smazán bez náhrady: uvolněte mu místo, nebo ho odeberte, aby originál zůstal.
+Když je 6 pravidel Discordu obsazeno, místa připadnou nejstarším pravidlům. Bez Premium to seznam ohlásí: vypněte pravidlo, které počká, a jeho místo se při uložení vrátí dalšímu. Pokud převzaté pravidlo nenajde místo, obrazovka upozorní, že originál bude z Discordu smazán bez náhrady: uvolněte mu místo, nebo ho odeberte, aby originál zůstal.
+
+### Pravidla uplatňovaná RaidProtectem <span className="badge-premium">Premium</span> {#rules-raidprotect}
+
+S [Premium](/cs/premium) uplatňuje pravidlo, které se do Discordu nevejde, RaidProtect, se stejnými slovy, stejnými výjimkami a stejnou sankcí. Děje se to, když:
+
+- je 6 pravidel slov Discordu obsazeno;
+- pravidlo vyjímá více než 20 rolí;
+- Discord neumí přečíst jeho vzor;
+- má [profilové pravidlo](#profile-raidprotect) vlastní výjimky nebo profilové pravidlo serveru patří správci či jinému botovi.
+
+Discord zablokuje zprávu ještě před odesláním. RaidProtect ji smaže hned po odeslání a kontroluje i upravené zprávy. Členů s oprávněním **Administrátor** nebo **Spravovat server** se pravidla nikdy netýkají, stejně jako u Discordu.
+
+„**Rozpočet provádění**“ nahoře v seznamu ukazuje, jakou část už tato pravidla využívají. Pravidlo, které by ho překročilo, se odmítne: zjednodušte ho, nebo vypněte jiné. Pokud se kontrola pravidla stane příliš náročnou, RaidProtect ho vypne a jeho obrazovka to uvede: upravte jeho vzor, aby se znovu spustilo.
+
+Pokud server o Premium přijde, tato pravidla zůstanou uložená, ale už se neuplatňují.
 
 ### Kontroly před uložením {#rules-checks}
 
@@ -105,55 +166,6 @@ RaidProtect potřebuje oprávnění **Spravovat server**, aby mohl vytvářet sv
 RaidProtect neupravuje pravidla slov vytvořená administrátorem nebo jiným botem. Jsou uvedena v „**Pravidla jiných správců**“.
 
 Vyberte jedno v „**Převzít pravidlo…**“, abyste ho spravovali z RaidProtectu: stane se jedním pravidlem, s jeho slovy, regexy, výjimkami a zprávou, a originál se smaže, jakmile budou pravidla RaidProtectu vytvořena.
-
-## 👤 Profily členů {#profile}
-
-Pravidla **Profily členů** zachytí jména, která dělají potíže: symboly pro posun na začátek seznamu členů, stylizovaná písmena, jiná písma, nebo slova a regexy podle vašeho výběru. Člen je **Discordem dán do karantény**: dokud jeho jméno odpovídá, nemůže psát, reagovat ani vstoupit do hlasového kanálu. Karanténa skončí, jakmile si změní jméno.
-
-Discord přijímá jen **jedno profilové pravidlo na server**, s nejvýše 10 regexy a 1 000 slovy. RaidProtect do něj uloží všechna vaše profilová pravidla, až **10 pravidel**: „**Profilové pravidlo v Discordu**“ ukazuje obsazené místo.
-
-Otevřete je kliknutím na „**Nastavit**“ vedle položky „**Profily členů**“ v Automodu.
-
-<Settings start="profileRules" />
-
-### Přidání pravidla {#profile-add}
-
-Vyberte typ pravidla v nabídce „**Přidat pravidlo…**“:
-
-| Typ | Co pravidlo zachytí |
-| --- | --- |
-| **Seznam slov** | Jména, která obsahují některé ze slov. Stejné limity a stejné zástupné znaky jako u [zpráv](#rules-add). |
-| **Regex** | Jména, ve kterých některý z regexů najde shodu. Nejvýše 10, v dialektu Discordu. |
-| **Jména na začátku seznamu** | Jména, která začínají symbolem (`!`, `.`, `(`…), aby se posunula na začátek seznamu členů. |
-| **Speciální znaky ve jménu** | Jména ve stylizovaných písmenech (𝓐, Ⓐ, Ａ, ᴀ), která unikají vyhledávání a filtrům. |
-| **Povolená písma ve jménu** | Jména v jiném písmu než vybraných (latinka, cyrilice, řečtina, hebrejština, arabština, korejština, japonština, čínština, thajština, indická písma). Číslice, interpunkce a emoji projdou vždy. |
-
-Poslední tři jsou hotová pravidla, která RaidProtect udržuje stejně jako ta pro [zprávy](#rules-catalog).
-
-### Společná nastavení {#profile-common}
-
-Protože Discord má jen jedno profilové pravidlo, dvě nastavení platí pro všechna vaše profilová pravidla:
-
-| Nastavení | Účinek |
-| --- | --- |
-| „**Vyjmuté role**“ | Jejich členové nejsou kvůli jménu nikdy dáni do karantény. Nejvýše 20 rolí. |
-| „**Role pro přejmenování**“ | Dává se členům v karanténě a odebere se, jakmile je jejich jméno opravené. Dejte jí oprávnění **Změnit přezdívku**, aby si jméno mohli opravit sami. |
-
-Profilové pravidlo nemůže mít vlastní výjimky: nastavte je tady.
-
-:::warning
-K přidělení role pro přejmenování potřebuje RaidProtect oprávnění **Spravovat role** a jeho role musí být nad rolí pro přejmenování. Obrazovka upozorní, pokud něco chybí.
-:::
-
-### Nastavení pravidla {#profile-settings}
-
-Klikněte na pravidlo v „**Upravit pravidlo…**“ a nastavte jeho název, důvod a příklady. Pravidlo slov nebo regexů může k karanténě udělit i „**Sankci navíc**“, s důvodem jako zdůvodněním. „**Žádná, jen karanténa**“ nesankcionuje. Hotová pravidla dávají do karantény, bez sankce.
-
-Profilová pravidla procházejí stejnými [kontrolami](#rules-checks) a stejným [uložením](#rules-save) jako pravidla pro zprávy.
-
-### Profilové pravidlo správce {#profile-adopt}
-
-Pokud správce nebo jiný bot profilové pravidlo serveru už vytvořil, zabírá jediné místo: vaše pravidla se tam nevejdou, dokud existuje. Vyberte ho v „**Převzít pravidlo…**“: jeho slova a regexy se stanou vašimi pravidly, jeho vyjmuté role přejdou do společných nastavení a originál se při uložení smaže, těsně před vytvořením pravidla RaidProtectu.
 
 ## 🔗 Jiné servery {#servers}
 
@@ -251,51 +263,74 @@ Chcete-li povolit jen pozvánky svých partnerů, nastavte „**Pozvánka**“ n
 
 Každá sankce a každá karanténa se zapíše do vašich [moderátorských logů](./moderation.mdx#logs) spolu s dotčeným serverem a kanálem. Zapíše se i zpráva smazaná bez sankce („**Pouze smazání zprávy**“). Sankce se objeví v [historii sankcí](./sanctions.mdx) s důvody „Pozvánka na server zamítnuta“, „Pozvánka od přítele nebo do skupiny zamítnuta“ (Premium), „Přeposlaná zpráva, odkaz na kanál nebo událost serveru zamítnuty“ nebo „Tag serveru zamítnut“.
 
-## 📎 Přípony souborů {#files}
+## 👤 Profily členů {#profile}
 
-Filtr **Přípony souborů** maže soubory se zakázanou příponou. Můžete zablokovat některé přípony (blacklist) nebo povolit jen některé (whitelist), na celém serveru nebo po jednotlivých kanálech. Váš tým (oprávnění **Spravovat server** nebo **Spravovat zprávy**) se nikdy nefiltruje.
+Pravidla **Profily členů** zachytí jména, která dělají potíže: symboly pro posun na začátek seznamu členů, stylizovaná písmena, jiná písma, nebo slova a regexy podle vašeho výběru. Člen je **Discordem dán do karantény**: dokud jeho jméno odpovídá, nemůže psát, reagovat ani vstoupit do hlasového kanálu. Karanténa skončí, jakmile si změní jméno.
 
-Počítají se i soubory z přeposlané zprávy a vlákno se řídí pravidly svého kanálu.
+Discord přijímá jen **jedno profilové pravidlo na server**, s nejvýše 10 regexy a 1 000 slovy. RaidProtect do něj uloží všechna vaše profilová pravidla, až **10 pravidel**: „**Profilové pravidlo v Discordu**“ ukazuje obsazené místo. S [Premium](/cs/premium) RaidProtect [sám uplatňuje](#profile-raidprotect) ta, která se tam nevejdou.
 
-### Nastavení {#files-config}
+Otevřete je kliknutím na „**Nastavit**“ vedle položky „**Profily členů**“ v Automodu.
 
-1. V Automodu klikněte na „**Nastavit**“ vedle položky „**Soubory**“ (filtr Přípony souborů).
-2. Zapněte filtr přepínačem vpravo nahoře.
-3. V části „**Celý server**“ vyberte režim: „**Vypnuto**“, „**Blacklist**“ nebo „**Whitelist**“.
-4. Zaškrtněte **skupiny** (Spustitelné soubory, Obrázky, Videa, Audio, Archivy, Dokumenty) nebo zadejte další přípony oddělené čárkami, například `exe, msi`. Tečka je nepovinná. Jedno pravidlo přijme nejvýše 50 volných přípon navíc ke skupinám.
+<Settings start="profileRules" />
 
-<Settings start="files" />
+### Přidání pravidla {#profile-add}
+
+Vyberte typ pravidla v nabídce „**Přidat pravidlo…**“:
+
+| Typ | Co pravidlo zachytí |
+| --- | --- |
+| **Seznam slov** | Jména, která obsahují některé ze slov. Stejné limity a stejné zástupné znaky jako u [zpráv](#rules-add). |
+| **Regex** | Jména, ve kterých některý z regexů najde shodu. Nejvýše 10, v dialektu Discordu. |
+| **Hoisting** | Jména, která začínají symbolem (`!`, `.`, `(`…), aby se posunula na začátek seznamu členů. |
+| **Speciální znaky ve jménu** | Jména ve stylizovaných písmenech (𝓐, Ⓐ, Ａ, ᴀ), která unikají vyhledávání a filtrům. |
+| **Povolená písma ve jménu** | Jména v jiném písmu než vybraných (latinka, cyrilice, řečtina, hebrejština, arabština, korejština, japonština, čínština, thajština, indická písma). Číslice, interpunkce a emoji projdou vždy. |
+
+Poslední tři jsou hotová pravidla, která RaidProtect udržuje stejně jako ta pro [zprávy](#rules-catalog).
+
+### Vyjmuté role a role pro přejmenování {#profile-common}
+
+Dvě nastavení platí pro všechna vaše profilová pravidla. Vybírají se nahoře na obrazovce „**Profily členů**“:
+
+| Nastavení | Účinek |
+| --- | --- |
+| „**Vyjmuté role**“ | Jejich členové nejsou kvůli jménu nikdy dáni do karantény. Nejvýše 20 rolí. |
+| „**Role pro přejmenování**“ | Dává se členům v karanténě a odebere se, jakmile je jejich jméno opravené. S oprávněním **Změnit přezdívku** si jméno mohou opravit sami. „**Vytvořit jeden za mě**“ vytvoří roli, která má jen toto oprávnění. |
 
 :::warning
-Whitelist bez přípony nepřijme žádný soubor: každý odeslaný soubor se smaže.
+K přidělení role pro přejmenování potřebuje RaidProtect oprávnění **Spravovat role** a jeho role musí být nad rolí pro přejmenování. Role s moderátorskými oprávněními nebo spravovaná integrací se nikdy nepřidělí. Obrazovka upozorní, pokud je nějaký problém.
 :::
 
-### Pravidla podle kanálu a kategorie {#files-channels}
+### Nastavení pravidla {#profile-settings}
 
-Ve výběru „**Přidat, upravit nebo odebrat kanál**“ zvolte „**Přidat kanál**“, chcete-li dát pravidlo kanálu, vláknu nebo kategorii, nebo už nastavený kanál, chcete-li změnit jeho pravidlo. Chcete-li pravidlo odebrat, zvolte režim „**Smazat**“. Pravidlo kategorie platí pro všechny její kanály.
+Klikněte na pravidlo v „**Upravit pravidlo…**“ a nastavte jeho název, důvod, povolená slova a u pravidla slov nebo regexů také příklady. Pravidlo slov nebo regexů může k karanténě udělit i „**Sankci navíc**“, s důvodem jako zdůvodněním. „**Žádná, jen karanténa**“ nesankcionuje. Hotová pravidla dávají do karantény, bez sankce.
 
-Pravidla se sčítají, kromě přípony pojmenované více pravidly: rozhoduje **nejpřesnější** pravidlo (kanál, poté kategorie, poté server). Například `.exe` povolený v kanálu projde navzdory blacklistu serveru. Přípona, kterou nepojmenuje žádné pravidlo, prochází všemi pravidly.
+Profilová pravidla procházejí stejnými [kontrolami](#rules-checks) a stejným [uložením](#rules-save) jako pravidla pro zprávy.
 
-| | Zdarma | <span className="badge-premium">Premium</span> |
-|---|---|---|
-| **Pravidla podle kanálu** | 1 (první nastavený kanál) | 20 kanálů nebo kategorií |
-| **Pravidlo kategorie** | Ne | Ano |
+### Automatické přejmenování <span className="badge-premium">Premium</span> {#profile-rename}
 
-Bez Premium se nadbytečná pravidla uchovají, ale jsou neaktivní.
+S [Premium](/cs/premium) může RaidProtect sám opravit přezdívku člena v karanténě, čímž karanténa skončí. Přepínač „**Automatické přejmenování**“ je na obrazovce každého ze tří hotových pravidel:
 
-### Poškozené soubory {#files-disguised}
+| Pravidlo | Co RaidProtect udělá |
+| --- | --- |
+| **Hoisting** | Odstraní symboly na začátku přezdívky. |
+| **Speciální znaky ve jménu** | Nahradí stylizovaná písmena běžnými. |
+| **Povolená písma ve jménu** | Odstraní písmena jiných písem, nebo převezme jiné jméno člena (zobrazované jméno nebo uživatelské jméno). |
 
-Soubor přejmenovaný tak, aby se vydával za obrázek nebo video (`.exe` přejmenovaný na `.png`), se rozpozná: Discord ho nedokáže přečíst jako skutečný obrázek. Whitelist ho odmítne vždy. Volba „**Vždy odmítat poškozené soubory**“ ho smaže také ve všech kanálech, i bez whitelistu.
+Člen se přejmenuje, až když ho pravidlo dá do karantény. Pokud se nepodaří najít vhodné jméno, dostane místo toho [roli pro přejmenování](#profile-common).
 
-### Sankce {#files-sanction}
+:::warning
+K přejmenování člena potřebuje RaidProtect oprávnění **Spravovat přezdívky**. Bez něj je přejmenování pozastavené a obrazovka to uvede.
+:::
 
-Každý odmítnutý soubor se smaže spolu se svou zprávou. V položce „**Sankce za smazané zprávy**“ vyberte navíc sankci pro jeho autora, nebo „**Pouze smazání zprávy**“. Sankce se uplatní nejvýše jednou za minutu na člena.
+### Profilová pravidla uplatňovaná RaidProtectem <span className="badge-premium">Premium</span> {#profile-raidprotect}
 
-Každá smazaná zpráva se zapíše do vašich [moderátorských logů](./moderation.mdx#logs) spolu se souborem, kanálem a dotčenou příponou. Sankce se objeví v [historii sankcí](./sanctions.mdx) s důvodem „Soubor se zakázanou příponou“.
+S [Premium](/cs/premium) může mít profilové pravidlo vlastní vyjmuté role, navíc k těm společným pro všechna pravidla: klikněte na „**Upravit**“ vedle položky „**Povolená slova a výjimky**“ na obrazovce pravidla. Discord to neumí, takže toto pravidlo uplatňuje sám RaidProtect, stejně jako ta, která se do profilového pravidla Discordu nevejdou.
 
-### Výjimky {#files-ignored}
+Jména členů se kontrolují při jejich příchodu a při každé změně. Nepovolené jméno dá člena do karantény pomocí [role jailu](./sanctions.mdx#jail) a ta skončí, jakmile jméno přestane dělat potíže. Bez nastavené role jailu tato pravidla nikoho do karantény nedají: obrazovka na to upozorní.
 
-V dolní části obrazovky klikněte na „**Upravit**“ vedle položky „**Výjimky**“ a vyberte role a členy, jejichž soubory projdou vždy, nejvýše 25 pro každý výběr. U kanálu mu raději dejte [jeho vlastní pravidlo](#files-channels).
+### Profilové pravidlo správce {#profile-adopt}
+
+Pokud správce nebo jiný bot profilové pravidlo serveru už vytvořil, zabírá jediné místo: vaše pravidla se tam nevejdou, dokud existuje (s Premium [je uplatňuje RaidProtect](#profile-raidprotect)). Vyberte ho v „**Převzít pravidlo…**“: jeho slova a regexy se stanou vašimi pravidly, jeho vyjmuté role budou vyjmuté ze všech vašich profilových pravidel a originál se při uložení smaže, těsně před vytvořením pravidla RaidProtectu.
 
 ## 🛡️ Filtry Discordu {#discord}
 
@@ -320,6 +355,7 @@ RaidProtect potřebuje oprávnění **Spravovat server**, aby mohl vytvářet a�
 
 - „**Seznamy Discordu**“: zaškrtněte seznamy, které se mají blokovat, „**Vulgarismy**“, „**Sexuální obsah**“ a „**Urážky a nadávky**“. Poslední dva jsou zaškrtnuté ve výchozím stavu.
 - „**Povolená slova**“: slova, která se nikdy neblokují, ani když jsou v seznamu. Jedno slovo na řádek nebo oddělená čárkami, nejvýše 60 znaků na slovo a nejvýše 1 000 slov. Zástupné znaky `*` z Discordu jsou povolené.
+- „**Slova povolená RaidProtectem**“: slova, která seznamy Discordu v jazyce serveru blokují neprávem. Pro francouzštinu jeden seznam povoluje slovo „retard“ („zpoždění“) a všechny jeho tvary: Discord ho považuje za urážku. Zaškrtněte ho v okně povolených slov. RaidProtect tyto seznamy udržuje aktuální: na nejnovější verzi přejdou s [Premium](/cs/premium), nebo když bez Premium kliknete na „**Aktualizovat pravidla**“.
 - „**Nejčastěji blokovaná slova**“ <span className="badge-premium">Premium</span>: 20 slov ze seznamů Discordu, která za posledních 30 dní zablokovala nejvíc zpráv. Vyberte je v „**Povolit**“, aby se přidala k vašim povoleným slovům. RaidProtect si ponechá jen slovo, nikdy zprávu.
 
 ### Společná nastavení {#discord-common}

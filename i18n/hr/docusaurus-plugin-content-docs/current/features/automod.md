@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtectov **Automod** okuplja filtre koji automatski uklanjaju neželjeni sadržaj čim se objavi. Svaki filtar ima vlastitu sankciju za autora poruke.
 
-Filtri se prikazuju ovim redom: Slike, Poruke, Profili članova, Drugi poslužitelji, Datoteke, zatim Discordovi filtri.
+Filtri se prikazuju ovim redom: Slike, Datoteke, Poruke, Drugi poslužitelji, Profili članova, zatim Discordovi filtri.
 
 Za otvaranje:
 
@@ -27,11 +27,57 @@ Filtar **Slike** briše poznate slike prijevara (kripto prijevare, lažne nagrad
 
 Sve pojedinosti, sankcija i katalog slika nalaze se na stranici [Slike prijevara](./scam-images.md).
 
+## 📎 Ekstenzije datoteka {#files}
+
+Filtar **Ekstenzije datoteka** briše datoteke čija je ekstenzija odbijena. Možete blokirati određene ekstenzije (crna lista) ili dopustiti samo određene (bijela lista), na cijelom poslužitelju ili kanal po kanal. Vaš tim (dopuštenja **Upravljanje poslužiteljem** ili **Upravljanje porukama**) nikad nije na meti.
+
+Datoteke iz proslijeđene poruke također se računaju, a nit prati pravila svojeg kanala.
+
+### Konfiguracija {#files-config}
+
+1. U Automodu kliknite „**Podesi**“ pokraj „**Datoteke**“ (filtar Ekstenzije datoteka).
+2. Uključite filtar prekidačem gore desno.
+3. Pod „**Cijeli poslužitelj**“ odaberite način: „**Isključeno**“, „**Crna lista**“ ili „**Bijela lista**“.
+4. Označite **skupine** (Izvršne datoteke, Slike, Videozapisi, Audio, Arhive, Dokumenti) i/ili upišite druge ekstenzije odvojene zarezima, na primjer `exe, msi`. Točka je neobavezna. Pravilo prihvaća najviše 50 slobodnih ekstenzija, uz skupine.
+
+<Settings start="files" />
+
+:::warning
+Bijela lista bez ekstenzija ne prihvaća nijednu datoteku: svaka poslana datoteka se briše.
+:::
+
+### Pravila po kanalu i po kategoriji {#files-channels}
+
+U biraču „**Dodaj, izmijeni ili ukloni kanal**“ odaberite „**Dodaj kanal**“ kako biste kanalu, niti ili kategoriji dali pravilo, ili već postavljeni kanal kako biste promijenili njegovo pravilo. Za uklanjanje pravila odaberite način „**Obriši**“. Pravilo kategorije vrijedi za sve njezine kanale.
+
+Pravila se zbrajaju, osim za ekstenziju koju imenuje više pravila: odlučuje **najpreciznije** pravilo (kanal, zatim kategorija, zatim poslužitelj). Na primjer, `.exe` dopušten u jednom kanalu prolazi unatoč crnoj listi poslužitelja. Ekstenzija koju nijedno pravilo ne imenuje prolazi kroz sva pravila.
+
+| | Besplatno | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Pravila po kanalu** | 1 (prvi postavljeni kanal) | 20 kanala ili kategorija |
+| **Pravilo kategorije** | Ne | Da |
+
+Bez Premiuma se višak pravila čuva, ali su neaktivna.
+
+### Oštećene datoteke {#files-disguised}
+
+Datoteka preimenovana kako bi se predstavljala kao slika ili videozapis (`.exe` preimenovan u `.png`) prepoznaje se: Discord je ne zna pročitati kao pravu sliku. Bijela lista je uvijek odbija. Opcija „**Uvijek odbij oštećene datoteke**“ briše je i u svim kanalima, čak i bez bijele liste.
+
+### Sankcija {#files-sanction}
+
+Svaka odbijena datoteka se briše zajedno sa svojom porukom. U „**Sankcija za obrisane poruke**“ odaberite dodatno i sankciju za autora ili „**Samo brisanje poruke**“. Sankcija se primjenjuje najviše jednom u minuti po članu.
+
+Svaka obrisana poruka bilježi se u vašim [zapisnicima moderacije](./moderation.mdx#logs), s datotekom, kanalom i ekstenzijom koja je uzrok. Sankcije se pojavljuju u [povijesti sankcija](./sanctions.mdx) s razlogom „Datoteka s odbijenom ekstenzijom“.
+
+### Iznimke {#files-ignored}
+
+Na dnu zaslona kliknite „**Uredi**“ pokraj „**Iznimke**“ kako biste odabrali uloge i članove čije datoteke uvijek prolaze, najviše 25 za svaki birač. Za kanal mu radije dodijelite [vlastito pravilo](#files-channels).
+
 ## ✉️ Poruke {#rules}
 
 Pravila **Poruke** blokiraju riječi, regexe ili [gotova pravila](#rules-catalog) RaidProtecta u porukama. Kao i [Discordovi filtri](#discord), prolaze kroz Discordov AutoMod: poruka se blokira prije nego što je poslana.
 
-Discord prihvaća samo 6 pravila riječi po poslužitelju. RaidProtect u njih smješta sva vaša pravila, do **25 pravila**: „**Mjesto u Discordu**“ pokazuje koliko je od tih 6 zauzeto, uključujući pravila drugih administratora ili drugih botova.
+Discord prihvaća samo 6 pravila riječi po poslužitelju. RaidProtect u njih smješta sva vaša pravila, do **25 pravila**: „**Mjesto u Discordu**“ pokazuje koliko je od tih 6 zauzeto, uključujući pravila drugih administratora ili drugih botova. Uz [Premium](/hr/premium) RaidProtect [sam primjenjuje](#rules-raidprotect) pravila koja ondje ne stanu.
 
 Za otvaranje kliknite „**Podesi**“ pokraj „**Poruke**“ u Automodu.
 
@@ -73,14 +119,29 @@ Kliknite pravilo u „**Izmijeni pravilo…**“ da biste podesili:
 
 | Postavka | Učinak |
 | --- | --- |
-| „**Dopuštene riječi i iznimke**“ | Dopuštene riječi nikad ne pokreću pravilo, čak i ako sadrže blokiranu riječ: najviše 100, najviše 60 znakova svaka, zamjenski znakovi `*` su prihvaćeni. Iznimke su uloge (najviše 20) te kanali ili kategorije (najviše 25) čije poruke prolaze. Kategorija obuhvaća sve svoje kanale. Discord ne može izuzeti pojedinačnog člana: izuzeti se mogu samo uloge i kanali. |
+| „**Dopuštene riječi i iznimke**“ | Dopuštene riječi nikad ne pokreću pravilo, čak i ako sadrže blokiranu riječ: najviše 100, najviše 60 znakova svaka, zamjenski znakovi `*` su prihvaćeni. Iznimke su uloge te kanali ili kategorije (najviše 25 od svake vrste) čije poruke prolaze. Kategorija obuhvaća sve svoje kanale. Discord prihvaća 20 uloga po pravilu: iznad toga pravilo mora [primjenjivati RaidProtect](#rules-raidprotect). Pojedinačni član ne može se izuzeti. |
 | „**Naziv, poruka i razlog**“ | Naziv pravila, poruka koju autor blokirane poruke vidi umjesto Discordove i razlog koji se prilaže sankcijama. Vlastita poruka pravila zauzima jedno od 6 Discordovih pravila, koje dijeli samo s pravilima s istom porukom. |
-| „**Sankcija**“ | RaidProtectova sankcija koja se primjenjuje kad pravilo blokira poruku. Novo pravilo počinje s timeoutom od 10 minuta. „**Nema, samo blokirana poruka**“ ne sankcionira. | Ako više pravila blokira istu poruku, primjenjuje se najteža sankcija.
-| „**Primjeri**“ | Poruke koje pravilo mora blokirati i druge, slične, koje mora propustiti. Najviše 10 na svakom popisu. |
+| „**Sankcija**“ | RaidProtectova sankcija koja se primjenjuje kad pravilo blokira poruku. Novo pravilo počinje s timeoutom od 10 minuta. „**Nema, samo blokirana poruka**“ ne sankcionira. Ako više pravila blokira istu poruku, primjenjuje se najteža sankcija. |
+| „**Primjeri**“ | Poruke koje pravilo mora blokirati i druge, slične, koje mora propustiti. Najviše 10 na svakom popisu. Kad je poruka koju treba propustiti blokirana, zaslon navodi riječ ili regex koji je to uzrokovao. |
 
-Ispod opisa pravila „**Izvršavanje**“ kaže gdje pravilo radi: „**Discord, pravilo „Poruke“**“ ili „**Nije primijenjeno**“ s razlogom (6 Discordovih pravila je popunjeno, previše iznimki, uzorak koji Discord ne zna pročitati).
+Ispod opisa pravila jedan redak kaže gdje pravilo radi: „**Discord, pravilo „Poruke“**“, „**RaidProtect**“ uz Premium ili „**Nije primijenjeno**“ s razlogom (6 Discordovih pravila je popunjeno, previše iznimki, uzorak koji Discord ne zna pročitati).
 
-Kad je svih 6 Discordovih pravila popunjeno, mjesta idu najstarijim pravilima. Popis to pokazuje: deaktivirajte pravilo koje može pričekati i njegovo mjesto pri spremanju prelazi na sljedeće. Ako preuzeto pravilo ne nađe mjesto, zaslon upozorava da će izvornik biti izbrisan iz Discorda bez zamjene: oslobodite mu mjesto ili ga uklonite da biste zadržali izvornik.
+Kad je svih 6 Discordovih pravila popunjeno, mjesta idu najstarijim pravilima. Bez Premiuma popis to pokazuje: deaktivirajte pravilo koje može pričekati i njegovo mjesto pri spremanju prelazi na sljedeće. Ako preuzeto pravilo ne nađe mjesto, zaslon upozorava da će izvornik biti izbrisan iz Discorda bez zamjene: oslobodite mu mjesto ili ga uklonite da biste zadržali izvornik.
+
+### Pravila koja primjenjuje RaidProtect <span className="badge-premium">Premium</span> {#rules-raidprotect}
+
+Uz [Premium](/hr/premium) pravilo koje ne stane u Discord primjenjuje RaidProtect, s istim riječima, istim iznimkama i istom sankcijom. To se događa kad:
+
+- je svih 6 Discordovih pravila riječi popunjeno;
+- pravilo izuzima više od 20 uloga;
+- Discord ne zna pročitati njegov uzorak;
+- [pravilo profila](#profile-raidprotect) ima vlastite iznimke ili pravilo profila poslužitelja pripada administratoru ili drugom botu.
+
+Discord blokira poruku prije slanja. RaidProtect je pak briše odmah nakon slanja, a provjerava i izmijenjene poruke. Pravila nikad ne pogađaju članove s dopuštenjem **Administrator** ili **Upravljanje poslužiteljem**, kao ni kod Discorda.
+
+„**Proračun izvršavanja**“ na vrhu popisa pokazuje koliki su dio ta pravila već iskoristila. Pravilo zbog kojeg bi bio premašen odbija se: pojednostavnite ga ili deaktivirajte neko drugo. Ako provjera nekog pravila postane prezahtjevna, RaidProtect ga isključuje i to piše na njegovu zaslonu: izmijenite njegov uzorak da biste ga ponovno pokrenuli.
+
+Ako poslužitelj izgubi Premium, ta se pravila čuvaju, ali se više ne primjenjuju.
 
 ### Provjere prije spremanja {#rules-checks}
 
@@ -105,55 +166,6 @@ RaidProtectu je potrebno dopuštenje **Upravljanje poslužiteljem** za stvaranje
 RaidProtect ne mijenja pravila riječi koja je izradio administrator ili drugi bot. Navedena su u „**Pravila drugih administratora**“.
 
 Odaberite jedno u „**Preuzmi pravilo…**“ da biste njime upravljali iz RaidProtecta: postaje jedno pravilo sa svojim riječima, regexima, iznimkama i porukom, a izvornik se briše kad se izrade pravila RaidProtecta.
-
-## 👤 Profili članova {#profile}
-
-Pravila **Profila članova** otkrivaju imena koja stvaraju problem: simbole kojima se ime penje na vrh popisa članova, stilizirana slova, druga pisma ili riječi i regexe po vašem izboru. Član se **stavlja u karantenu putem Discorda**: dok god se ime podudara, ne može pisati, reagirati ni se pridružiti glasovnom kanalu. Karantena se ukida čim promijeni ime.
-
-Discord prihvaća samo **jedno pravilo profila po poslužitelju**, s najviše 10 regexa i 1000 riječi. RaidProtect u njega smješta sva vaša pravila profila, do **10 pravila**: „**Discordovo pravilo za profile**“ pokazuje zauzeto mjesto.
-
-Za otvaranje kliknite „**Podesi**“ pokraj „**Profili članova**“ u Automodu.
-
-<Settings start="profileRules" />
-
-### Dodavanje pravila {#profile-add}
-
-Odaberite vrstu pravila u izborniku „**Dodaj pravilo…**“:
-
-| Vrsta | Što pravilo otkriva |
-| --- | --- |
-| **Popis riječi** | Imena koja sadrže neku od riječi. Ista ograničenja i isti zamjenski znakovi kao za [poruke](#rules-add). |
-| **Regex** | Imena u kojima neki od regexa pronađe podudaranje. Najviše 10, u Discordovom dijalektu. |
-| **Imena na vrhu popisa** | Imena koja počinju simbolom (`!`, `.`, `(`…) kako bi se popela na vrh popisa članova. |
-| **Posebni znakovi u imenu** | Imena sa stiliziranim slovima (𝓐, Ⓐ, Ａ, ᴀ), koja izmiču pretraživanju i filtrima. |
-| **Dopuštena pisma u imenu** | Imena napisana drugim pismom od odabranih (latinično, ćirilično, grčko, hebrejsko, arapsko, korejsko, japansko, kinesko, tajlandsko, indijsko). Brojevi, interpunkcija i emojiji uvijek prolaze. |
-
-Posljednja tri su gotova pravila koja RaidProtect održava kao i ona za [poruke](#rules-catalog).
-
-### Zajedničke postavke {#profile-common}
-
-Budući da Discord ima samo jedno pravilo profila, dvije postavke vrijede za sva vaša pravila profila:
-
-| Postavka | Učinak |
-| --- | --- |
-| „**Izuzete uloge**“ | Njihovi članovi nikad se ne stavljaju u karantenu zbog imena. Najviše 20 uloga. |
-| „**Uloga za preimenovanje**“ | Daje se članovima u karanteni i uklanja čim se ime ispravi. Dajte joj dopuštenje **Promjena nadimka** kako bi sami mogli ispraviti ime. |
-
-Pravilo profila ne može imati vlastite iznimke: podesite ih ovdje.
-
-:::warning
-Za davanje uloge za preimenovanje RaidProtectu je potrebno dopuštenje **Upravljanje ulogama**, a njegova uloga mora biti iznad uloge za preimenovanje. Zaslon upozorava ako nešto nedostaje.
-:::
-
-### Postavke pravila {#profile-settings}
-
-Kliknite pravilo u „**Izmijeni pravilo…**“ da biste podesili njegov naziv, razlog i primjere. Pravilo riječi ili regexa može uz karantenu dati i „**Dodatnu sankciju**“, s razlogom kao obrazloženjem. „**Nema, samo karantena**“ ne sankcionira. Gotova pravila stavljaju u karantenu, bez sankcije.
-
-Pravila profila prolaze iste [provjere](#rules-checks) i isto [spremanje](#rules-save) kao pravila za poruke.
-
-### Pravilo profila administratora {#profile-adopt}
-
-Ako je administrator ili drugi bot već izradio pravilo profila poslužitelja, ono zauzima jedino mjesto: vaša pravila ne stanu dok ono postoji. Odaberite ga u „**Preuzmi pravilo…**“: njegove riječi i regexi postaju vaša pravila, njegove izuzete uloge prelaze u zajedničke postavke, a izvornik se briše pri spremanju, neposredno prije izrade pravila RaidProtecta.
 
 ## 🔗 Drugi poslužitelji {#servers}
 
@@ -251,51 +263,74 @@ Za dopuštanje samo pozivnica vaših partnera postavite „**Pozivnica**“ na �
 
 Svaka sankcija i svaka karantena bilježe se u vašim [zapisnicima moderacije](./moderation.mdx#logs), s dotičnim poslužiteljem i kanalom. Poruka obrisana bez sankcije („**Samo brisanje poruke**“) također se bilježi. Sankcije se pojavljuju u [povijesti sankcija](./sanctions.mdx), s razlozima „Odbijena pozivnica na poslužitelj“, „Odbijena pozivnica prijatelja ili grupe“ (Premium), „Odbijena proslijeđena poruka, poveznica na kanal ili događaj poslužitelja“ ili „Odbijena oznaka poslužitelja“.
 
-## 📎 Ekstenzije datoteka {#files}
+## 👤 Profili članova {#profile}
 
-Filtar **Ekstenzije datoteka** briše datoteke čija je ekstenzija odbijena. Možete blokirati određene ekstenzije (crna lista) ili dopustiti samo određene (bijela lista), na cijelom poslužitelju ili kanal po kanal. Vaš tim (dopuštenja **Upravljanje poslužiteljem** ili **Upravljanje porukama**) nikad nije na meti.
+Pravila **Profila članova** otkrivaju imena koja stvaraju problem: simbole kojima se ime penje na vrh popisa članova, stilizirana slova, druga pisma ili riječi i regexe po vašem izboru. Član se **stavlja u karantenu putem Discorda**: dok god se ime podudara, ne može pisati, reagirati ni se pridružiti glasovnom kanalu. Karantena se ukida čim promijeni ime.
 
-Datoteke iz proslijeđene poruke također se računaju, a nit prati pravila svojeg kanala.
+Discord prihvaća samo **jedno pravilo profila po poslužitelju**, s najviše 10 regexa i 1000 riječi. RaidProtect u njega smješta sva vaša pravila profila, do **10 pravila**: „**Discordovo pravilo za profile**“ pokazuje zauzeto mjesto. Uz [Premium](/hr/premium) RaidProtect [sam primjenjuje](#profile-raidprotect) ona koja ondje ne stanu.
 
-### Konfiguracija {#files-config}
+Za otvaranje kliknite „**Podesi**“ pokraj „**Profili članova**“ u Automodu.
 
-1. U Automodu kliknite „**Podesi**“ pokraj „**Datoteke**“ (filtar Ekstenzije datoteka).
-2. Uključite filtar prekidačem gore desno.
-3. Pod „**Cijeli poslužitelj**“ odaberite način: „**Isključeno**“, „**Crna lista**“ ili „**Bijela lista**“.
-4. Označite **skupine** (Izvršne datoteke, Slike, Videozapisi, Audio, Arhive, Dokumenti) i/ili upišite druge ekstenzije odvojene zarezima, na primjer `exe, msi`. Točka je neobavezna. Pravilo prihvaća najviše 50 slobodnih ekstenzija, uz skupine.
+<Settings start="profileRules" />
 
-<Settings start="files" />
+### Dodavanje pravila {#profile-add}
+
+Odaberite vrstu pravila u izborniku „**Dodaj pravilo…**“:
+
+| Vrsta | Što pravilo otkriva |
+| --- | --- |
+| **Popis riječi** | Imena koja sadrže neku od riječi. Ista ograničenja i isti zamjenski znakovi kao za [poruke](#rules-add). |
+| **Regex** | Imena u kojima neki od regexa pronađe podudaranje. Najviše 10, u Discordovom dijalektu. |
+| **Hoisting** | Imena koja počinju simbolom (`!`, `.`, `(`…) kako bi se popela na vrh popisa članova. |
+| **Posebni znakovi u imenu** | Imena sa stiliziranim slovima (𝓐, Ⓐ, Ａ, ᴀ), koja izmiču pretraživanju i filtrima. |
+| **Dopuštena pisma u imenu** | Imena napisana drugim pismom od odabranih (latinično, ćirilično, grčko, hebrejsko, arapsko, korejsko, japansko, kinesko, tajlandsko, indijsko). Brojevi, interpunkcija i emojiji uvijek prolaze. |
+
+Posljednja tri su gotova pravila koja RaidProtect održava kao i ona za [poruke](#rules-catalog).
+
+### Izuzete uloge i uloga za preimenovanje {#profile-common}
+
+Dvije postavke vrijede za sva vaša pravila profila. Odabiru se na vrhu zaslona „**Profili članova**“:
+
+| Postavka | Učinak |
+| --- | --- |
+| „**Izuzete uloge**“ | Njihovi članovi nikad se ne stavljaju u karantenu zbog imena. Najviše 20 uloga. |
+| „**Uloga za preimenovanje**“ | Daje se članovima u karanteni i uklanja čim se ime ispravi. S dopuštenjem **Promjena nadimka** mogu sami ispraviti ime. „**Stvori jedan za mene**“ stvara ulogu koja ima samo to dopuštenje. |
 
 :::warning
-Bijela lista bez ekstenzija ne prihvaća nijednu datoteku: svaka poslana datoteka se briše.
+Za davanje uloge za preimenovanje RaidProtectu je potrebno dopuštenje **Upravljanje ulogama**, a njegova uloga mora biti iznad uloge za preimenovanje. Uloga koja ima moderatorska dopuštenja ili kojom upravlja integracija nikad se ne daje. Zaslon upozorava ako postoji problem.
 :::
 
-### Pravila po kanalu i po kategoriji {#files-channels}
+### Postavke pravila {#profile-settings}
 
-U biraču „**Dodaj, izmijeni ili ukloni kanal**“ odaberite „**Dodaj kanal**“ kako biste kanalu, niti ili kategoriji dali pravilo, ili već postavljeni kanal kako biste promijenili njegovo pravilo. Za uklanjanje pravila odaberite način „**Obriši**“. Pravilo kategorije vrijedi za sve njezine kanale.
+Kliknite pravilo u „**Izmijeni pravilo…**“ da biste podesili njegov naziv, razlog, dopuštene riječi i, za pravilo riječi ili regexa, primjere. Pravilo riječi ili regexa može uz karantenu dati i „**Dodatnu sankciju**“, s razlogom kao obrazloženjem. „**Nema, samo karantena**“ ne sankcionira. Gotova pravila stavljaju u karantenu, bez sankcije.
 
-Pravila se zbrajaju, osim za ekstenziju koju imenuje više pravila: odlučuje **najpreciznije** pravilo (kanal, zatim kategorija, zatim poslužitelj). Na primjer, `.exe` dopušten u jednom kanalu prolazi unatoč crnoj listi poslužitelja. Ekstenzija koju nijedno pravilo ne imenuje prolazi kroz sva pravila.
+Pravila profila prolaze iste [provjere](#rules-checks) i isto [spremanje](#rules-save) kao pravila za poruke.
 
-| | Besplatno | <span className="badge-premium">Premium</span> |
-|---|---|---|
-| **Pravila po kanalu** | 1 (prvi postavljeni kanal) | 20 kanala ili kategorija |
-| **Pravilo kategorije** | Ne | Da |
+### Automatsko preimenovanje <span className="badge-premium">Premium</span> {#profile-rename}
 
-Bez Premiuma se višak pravila čuva, ali su neaktivna.
+Uz [Premium](/hr/premium) RaidProtect može sam ispraviti nadimak člana u karanteni, čime se karantena ukida. Prekidač „**Automatsko preimenovanje**“ nalazi se na zaslonu svakog od tri gotova pravila:
 
-### Oštećene datoteke {#files-disguised}
+| Pravilo | Što RaidProtect radi |
+| --- | --- |
+| **Hoisting** | Uklanja simbole s početka nadimka. |
+| **Posebni znakovi u imenu** | Zamjenjuje stilizirana slova običnim slovima. |
+| **Dopuštena pisma u imenu** | Uklanja slova drugih pisama ili preuzima drugo ime člana (njegovo prikazano ime ili korisničko ime). |
 
-Datoteka preimenovana kako bi se predstavljala kao slika ili videozapis (`.exe` preimenovan u `.png`) prepoznaje se: Discord je ne zna pročitati kao pravu sliku. Bijela lista je uvijek odbija. Opcija „**Uvijek odbij oštećene datoteke**“ briše je i u svim kanalima, čak i bez bijele liste.
+Član se preimenuje tek kad ga pravilo stavi u karantenu. Ako se ne može pronaći ispravno ime, umjesto toga dobiva [ulogu za preimenovanje](#profile-common).
 
-### Sankcija {#files-sanction}
+:::warning
+RaidProtectu je za preimenovanje člana potrebno dopuštenje **Upravljanje nadimcima**. Bez njega je preimenovanje pauzirano i to piše na zaslonu.
+:::
 
-Svaka odbijena datoteka se briše zajedno sa svojom porukom. U „**Sankcija za obrisane poruke**“ odaberite dodatno i sankciju za autora ili „**Samo brisanje poruke**“. Sankcija se primjenjuje najviše jednom u minuti po članu.
+### Pravila profila koja primjenjuje RaidProtect <span className="badge-premium">Premium</span> {#profile-raidprotect}
 
-Svaka obrisana poruka bilježi se u vašim [zapisnicima moderacije](./moderation.mdx#logs), s datotekom, kanalom i ekstenzijom koja je uzrok. Sankcije se pojavljuju u [povijesti sankcija](./sanctions.mdx) s razlogom „Datoteka s odbijenom ekstenzijom“.
+Uz [Premium](/hr/premium) pravilo profila može imati vlastite izuzete uloge, uz one koje vrijede za sva pravila: kliknite „**Izmijeni**“ pokraj „**Dopuštene riječi i iznimke**“ na zaslonu pravila. Discord to ne može, pa RaidProtect to pravilo primjenjuje sam, kao i ona koja ne stanu u Discordovo pravilo profila.
 
-### Iznimke {#files-ignored}
+Ime članova provjerava se pri dolasku i pri svakoj promjeni. Odbijeno ime stavlja člana u karantenu s [ulogom Jail](./sanctions.mdx#jail), a ona se ukida čim ime više ne stvara problem. Ako uloga Jail nije postavljena, ta pravila nikoga ne stavljaju u karantenu: zaslon to pokazuje.
 
-Na dnu zaslona kliknite „**Uredi**“ pokraj „**Iznimke**“ kako biste odabrali uloge i članove čije datoteke uvijek prolaze, najviše 25 za svaki birač. Za kanal mu radije dodijelite [vlastito pravilo](#files-channels).
+### Pravilo profila administratora {#profile-adopt}
+
+Ako je administrator ili drugi bot već izradio pravilo profila poslužitelja, ono zauzima jedino mjesto: vaša pravila ne stanu dok ono postoji (uz Premium [ih primjenjuje RaidProtect](#profile-raidprotect)). Odaberite ga u „**Preuzmi pravilo…**“: njegove riječi i regexi postaju vaša pravila, njegove izuzete uloge postaju izuzete uloge svih vaših pravila profila, a izvornik se briše pri spremanju, neposredno prije izrade pravila RaidProtecta.
 
 ## 🛡️ Discordovi filtri {#discord}
 
@@ -320,6 +355,7 @@ RaidProtectu je potrebno dopuštenje **Upravljanje poslužiteljem** za stvaranje
 
 - „**Discordovi popisi**“: označite popise koje treba blokirati, „**Psovke**“, „**Seksualni sadržaj**“ i „**Uvrede i pogrde**“. Posljednja dva označena su prema zadanim postavkama.
 - „**Dopuštene riječi**“: riječi koje se nikad ne blokiraju, čak ni ako su na popisu. Jedna riječ po retku ili odvojene zarezima, najviše 60 znakova po riječi i najviše 1000 riječi. Discordovi zamjenski znakovi `*` su dopušteni.
+- „**Riječi koje RaidProtect dopušta**“: riječi koje Discordovi popisi pogrešno blokiraju na jeziku poslužitelja. Za francuski jedan popis dopušta francusku riječ „retard“ („kašnjenje“) i sve njezine oblike. Označite ga u prozoru dopuštenih riječi. RaidProtect te popise održava ažurnima: prelaze na najnoviju verziju uz [Premium](/hr/premium) ili, bez Premiuma, kad kliknete „**Ažuriraj pravila**“.
 - „**Najčešće blokirane riječi**“ <span className="badge-premium">Premium</span>: 20 riječi s Discordovih popisa koje su blokirale najviše poruka u zadnjih 30 dana. Odaberite ih u „**Dopusti**“ da biste ih dodali svojim dopuštenim riječima. RaidProtect čuva samo riječ, nikad poruku.
 
 ### Zajedničke postavke {#discord-common}

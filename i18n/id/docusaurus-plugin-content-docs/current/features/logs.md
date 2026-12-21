@@ -29,7 +29,7 @@ Log RaidProtect sendiri (kanal “**Umum**”, “**Moderasi**”, dan “**Capt
 | **Anggota** | Kedatangan (dengan usia akun) dan kepergian (dengan tanggal bergabung dan peran), undangan yang dibuat atau dihapus, aturan yang disetujui, peran yang ditambahkan atau dicabut, nama panggilan, avatar, anggota tidak aktif yang dikeluarkan, dan boost. |
 | **Pesan** | Pesan yang dihapus, beserta siapa yang menghapusnya, pesan yang diedit, penghapusan massal, pesan yang disematkan atau dilepas sematannya. |
 | **Suara** <span className="badge-premium">Premium</span> | Kedatangan, kepergian dengan durasi sesi, perpindahan kanal, mikrofon, suara, kamera, dan berbagi layar. Tindakan staf (membisukan, menulikan, memindahkan, memutus) dicatat terpisah, lengkap dengan pelakunya. Stage yang dimulai, diubah, atau diakhiri, serta anggota yang mulai berbicara atau mengangkat tangan. |
-| **Emoji dan reaksi** | Emoji, stiker, dan suara soundboard yang dibuat, diubah, atau dihapus. Reaksi yang ditambahkan atau dicabut hanya tersedia untuk [Premium](/id/premium) dan tidak dicentang secara default. |
+| **Emoji dan reaksi** | Emoji, stiker, dan suara soundboard yang dibuat, diubah, atau dihapus. Gambar emoji ditampilkan di samping log saat emoji dibuat atau diubah. Reaksi yang ditambahkan atau dicabut hanya tersedia untuk [Premium](/id/premium) dan tidak dicentang secara default. |
 
 Pesan yang diedit menampilkan kondisi sebelum dan sesudah. Untuk pesan yang panjang, hanya baris yang berubah yang ditampilkan.
 

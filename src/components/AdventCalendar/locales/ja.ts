@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "メッセージのルールは単語と正規表現をまとめて持てるようになり、リンクのルールは https:// のないリンクもブロックします。",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "RaidProtect がニックネームを直します",
+      items: [
+        "[自動名前変更](/docs/features/automod#profile-rename)が、名前を理由に隔離されたメンバーのニックネームを直します（Premium）。",
+        "Discord の枠が埋まっていても、RaidProtect が[ルールを自分で適用](/docs/features/automod#rules-raidprotect)します（Premium）。",
+        "[名前変更ロール](/docs/features/automod#profile-common)はプロフィールの画面で選べ、RaidProtect に作成してもらうこともできます。",
+        "[RaidProtect の許可単語](/docs/features/automod#discord-words)が、Discord が誤ってブロックする単語を通します。",
+      ],
+    },
   },
 };
 

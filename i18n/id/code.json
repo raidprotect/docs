@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Penjualan tiket",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Gambar, Ekstensi file, Pesan, Server lain, Profil anggota, Filter Discord"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Peran yang dikecualikan"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Pilih peran"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Peran penggantian nama"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Diberikan kepada anggota yang dikarantina, dicabut saat karantina berakhir. Peran ini harus memiliki izin Ubah Nama Panggilan."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Tanpa peran"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Ganti Nama"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, karakter khusus, dan kata pilihan, dikarantina oleh Discord."
   }
 }

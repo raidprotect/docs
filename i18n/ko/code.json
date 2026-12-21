@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "티켓 판매",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "이미지, 파일 확장자, 메시지, 다른 서버, 멤버 프로필, Discord 필터"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "예외 역할"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "역할 선택"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "이름 변경 역할"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "격리된 멤버에게 부여하고, 격리가 해제되면 회수해요. 닉네임 변경 권한이 있어야 해요."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "역할 없음"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "이름 변경"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, 특수 문자, 직접 정한 단어를 Discord가 격리해요."
   }
 }

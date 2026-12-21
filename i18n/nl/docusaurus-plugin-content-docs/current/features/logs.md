@@ -29,7 +29,7 @@ De logs van RaidProtect zelf (de kanalen “**Algemeen**”, “**Moderatie**”
 | **Leden** | Aankomsten (met de leeftijd van het account) en vertrekken (met de aankomstdatum en de rollen), gemaakte of verwijderde uitnodigingen, geaccepteerde regels, toegevoegde of verwijderde rollen, bijnamen, avatars, verwijderde inactieve leden en boosts. |
 | **Berichten** | Verwijderde berichten, met wie ze heeft verwijderd, gewijzigde berichten, bulkverwijderingen, vastgemaakte of losgemaakte berichten. |
 | **Spraak** <span className="badge-premium">Premium</span> | Aankomsten, vertrekken met de duur van de sessie, kanaalwijzigingen, microfoon, geluid, camera en schermdelen. De acties van het team (dempen, doofzetten, verplaatsen, loskoppelen) staan apart, met hun dader. Gestarte, gewijzigde of beëindigde stages, en leden die het woord nemen of hun hand opsteken. |
-| **Emoji's en reacties** | Emoji's, stickers en geluiden van het soundboard die zijn gemaakt, gewijzigd of verwijderd. Toegevoegde of verwijderde reacties zijn voorbehouden aan [Premium](/nl/premium) en staan standaard uitgevinkt. |
+| **Emoji's en reacties** | Emoji's, stickers en geluiden van het soundboard die zijn gemaakt, gewijzigd of verwijderd. De afbeelding van de emoji verschijnt naast de log wanneer die wordt gemaakt of gewijzigd. Toegevoegde of verwijderde reacties zijn voorbehouden aan [Premium](/nl/premium) en staan standaard uitgevinkt. |
 
 Een gewijzigd bericht toont de situatie voor en na. Bij een lang bericht worden alleen de gewijzigde regels getoond.
 

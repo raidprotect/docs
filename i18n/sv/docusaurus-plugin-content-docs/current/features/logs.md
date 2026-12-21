@@ -29,7 +29,7 @@ RaidProtects egna loggar (kanalerna ”**Allmänt**”, ”**Moderering**” och
 | **Medlemmar** | Nya medlemmar (med kontots ålder) och avhopp (med datum för inträde och roller), inbjudningar som skapas eller raderas, godkända regler, roller som läggs till eller tas bort, smeknamn, avatarer, inaktiva medlemmar som tas bort och boostar. |
 | **Meddelanden** | Raderade meddelanden, med vem som raderade dem, ändrade meddelanden, massradering, fästa eller lossade meddelanden. |
 | **Röst** <span className="badge-premium">Premium</span> | Anslutningar, avhopp med sessionens längd, kanalbyten, mikrofon, ljud, kamera och skärmdelning. Personalens åtgärder (tysta, stänga av ljud, flytta, koppla från) loggas separat, med sin utförare. Scener som startas, ändras eller avslutas, och medlemmar som tar ordet eller räcker upp handen. |
-| **Emojis och reaktioner** | Emojis, stickers och soundboard-ljud som skapas, ändras eller raderas. Reaktioner som läggs till eller tas bort är förbehållna [Premium](/sv/premium) och är avmarkerade som standard. |
+| **Emojis och reaktioner** | Emojis, stickers och soundboard-ljud som skapas, ändras eller raderas. Emojins bild visas bredvid loggen när den skapas eller ändras. Reaktioner som läggs till eller tas bort är förbehållna [Premium](/sv/premium) och är avmarkerade som standard. |
 
 Ett ändrat meddelande visar före och efter. För ett långt meddelande visas bara de rader som har ändrats.
 

@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新內容的詳細清單。
 
+## 3.15.0 自動改名 (21/12/2026) {#3-15-0}
+
+在降臨曆的第 21 天，RaidProtect 會修正暱稱，並自行執行 Discord 放不下的規則。
+
+- [自動改名](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>：當檔案規則隔離某位成員時，RaidProtect 會修正其暱稱（開頭的符號、花式字母、其他文字系統）。每條規則單獨啟用。
+- [由 RaidProtect 執行的規則](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>：當 Discord 的名額已滿或規則的例外過多時，由 RaidProtect 自行執行。
+- 檔案規則可以有[自己的豁免身分組](./features/automod.md#profile-raidprotect) <span className="badge-premium">Premium</span>。
+- 豁免的身分組與[改名身分組](./features/automod.md#profile-common)可直接在成員檔案畫面中選擇。RaidProtect 可以為您建立改名身分組。
+- [RaidProtect 允許的字詞](./features/automod.md#discord-words)：被 Discord 誤封的字詞清單，可在標記字詞中勾選。第一份清單允許法文中的「retard」（意為「遲到、延誤」）及其變化形。
+- [範例](./features/automod.md#rules-settings)：當應放行的訊息被封鎖時，畫面會指出是哪個字詞或正規表示式造成的。
+- [Automod](./features/automod.md)：過濾器依新的順序顯示（圖片、檔案、訊息、其他伺服器、成員檔案、Discord 過濾器），每條現成規則都有自己的圖示。「清單頂端的名稱」規則現在名為「Hoisting」。
+- [紀錄](./features/logs.md#families)：表情符號被建立或修改時，紀錄旁會顯示它的圖片。
+- 一些修正，讓速度更快並避免錯誤。
+
 ## 3.14.0 成員檔案 (20/12/2026) {#3-14-0}
 
 在降臨曆的第 20 天，AutoMod 也會留意成員的名稱。

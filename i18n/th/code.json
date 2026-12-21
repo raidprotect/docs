@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "ระบบขายตั๋ว",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "รูปภาพ, นามสกุลไฟล์, ข้อความ, เซิร์ฟเวอร์อื่น, โปรไฟล์สมาชิก, ตัวกรองของ Discord"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "บทบาทที่ยกเว้น"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "เลือกบทบาท"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "บทบาทสำหรับเปลี่ยนชื่อ"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "มอบให้สมาชิกที่ถูกกักกัน และถอนเมื่อปลดกักกัน ต้องมีสิทธิ์เปลี่ยนชื่อเล่น"
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "ไม่มีบทบาท"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "เปลี่ยนชื่อ"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting อักขระพิเศษ และคำที่เลือก ถูก Discord กักกัน"
   }
 }

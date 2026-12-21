@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "A message rule combines words and regexes, and the Links rule catches links without https://.",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "RaidProtect fixes nicknames",
+      items: [
+        "[Automatic renaming](/docs/features/automod#profile-rename) fixes the nickname of members put in quarantine for their name (Premium).",
+        "When Discord's slots are full, RaidProtect [runs your rules itself](/docs/features/automod#rules-raidprotect) (Premium).",
+        "The [rename role](/docs/features/automod#profile-common) is chosen on the profiles screen, and RaidProtect can create it for you.",
+        "The [words allowed by RaidProtect](/docs/features/automod#discord-words) let through those that Discord wrongly blocks.",
+      ],
+    },
   },
 };
 

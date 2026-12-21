@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 A RaidProtect **Automodja** azokat a szűrőket fogja össze, amelyek a nemkívánatos tartalmat azonnal, a közzététele után automatikusan eltávolítják. Minden szűrőnek saját szankciója van az üzenet szerzőjére.
 
-A szűrők ebben a sorrendben jelennek meg: Képek, Üzenetek, Tagprofilok, Más szerverek, Fájlok, majd a Discord szűrői.
+A szűrők ebben a sorrendben jelennek meg: Képek, Fájlok, Üzenetek, Más szerverek, Tagprofilok, majd a Discord szűrői.
 
 Megnyitásához:
 
@@ -27,11 +27,57 @@ A **Képek** szűrő törli az ismert átverős képeket (kriptoátverések, ham
 
 A részletek, a szankció és a képkatalógus az [Átverős képek](./scam-images.md) oldalon találhatók.
 
+## 📎 Fájlkiterjesztések {#files}
+
+A **Fájlkiterjesztések** szűrő törli azokat a fájlokat, amelyeknek a kiterjesztése tiltott. Letilthatsz bizonyos kiterjesztéseket (tiltólista), vagy csak bizonyosakat engedélyezhetsz (engedélyezőlista), az egész szerveren vagy csatornánként. A csapatodat (**Szerver kezelése** vagy **Üzenetek kezelése** jogosultság) sosem érinti.
+
+A továbbított üzenetek fájljai is számítanak, a szál pedig a csatornája szabályait követi.
+
+### Beállítás {#files-config}
+
+1. Az Automodban kattints a „**Beállítás**” gombra a „**Fájlok**” mellett (a Fájlkiterjesztések szűrő).
+2. Kapcsold be a szűrőt a jobb felső kapcsolóval.
+3. A „**Az egész szerver**” alatt válassz módot: „**Kikapcsolva**”, „**Tiltólista**” vagy „**Engedélyezőlista**”.
+4. Jelölj be **csoportokat** (Futtatható fájlok, Képek, Videók, Hang, Archívumok, Dokumentumok), és/vagy adj meg további, vesszővel elválasztott kiterjesztéseket, például `exe, msi`. A pont elhagyható. Egy szabály legfeljebb 50 szabad kiterjesztést fogad el, a csoportokon felül.
+
+<Settings start="files" />
+
+:::warning
+A kiterjesztés nélküli engedélyezőlista egyetlen fájlt sem fogad el: minden elküldött fájl törlődik.
+:::
+
+### Csatornánkénti és kategóriánkénti szabályok {#files-channels}
+
+A „**Csatorna hozzáadása, módosítása vagy eltávolítása**” választóban válaszd a „**Csatorna hozzáadása**” lehetőséget, hogy szabályt adj egy csatornának, szálnak vagy kategóriának, vagy egy már beállított csatornát, hogy módosítsd a szabályát. Szabály eltávolításához válaszd a „**Törlés**” módot. A kategóriaszabály a kategória összes csatornájára érvényes.
+
+A szabályok összeadódnak, kivéve azt a kiterjesztést, amelyet több szabály is megnevez: ekkor a **legpontosabb** szabály dönt (csatorna, majd kategória, majd szerver). Például egy csatornában engedélyezett `.exe` átmegy a szerver tiltólistája ellenére. Az a kiterjesztés, amelyet egyetlen szabály sem nevez meg, minden szabályon átmegy.
+
+| | Ingyenes | <span className="badge-premium">Prémium</span> |
+|---|---|---|
+| **Csatornánkénti szabályok** | 1 (az első beállított csatorna) | 20 csatorna vagy kategória |
+| **Kategóriaszabály** | Nem | Igen |
+
+Prémium nélkül a többletszabályok megmaradnak, de inaktívak.
+
+### Sérült fájlok {#files-disguised}
+
+Az a fájl, amelyet átneveztek, hogy képnek vagy videónak adja ki magát (egy `.png`-re átnevezett `.exe`), felismerésre kerül: a Discord nem tudja valódi képként beolvasni. Az engedélyezőlista mindig elutasítja. A „**A sérült fájlok mindig elutasítva**” beállítás minden csatornában is törli, engedélyezőlista nélkül is.
+
+### Szankció {#files-sanction}
+
+Minden elutasított fájl törlődik az üzenetével együtt. A „**A törölt üzenetek szankciója**” mezőben válassz mellé szankciót a szerzőjének, vagy a „**Csak az üzenet törlése**” lehetőséget. A szankció tagonként és percenként legfeljebb egyszer lép életbe.
+
+Minden törölt üzenet bekerül a [moderációs naplóidba](./moderation.mdx#logs), a kiváltó fájllal, csatornával és kiterjesztéssel. A szankciók a [szankciótörténetben](./sanctions.mdx) jelennek meg az „Elutasított kiterjesztésű fájl” indokkal.
+
+### Kivételek {#files-ignored}
+
+A képernyő alján kattints a „**Szerkesztés**” gombra a „**Kivételek**” mellett, hogy kiválaszd azokat a szerepköröket és tagokat, akiknek a fájljai mindig átmennek, választónként legfeljebb 25-öt. Egy csatornának inkább adj [saját szabályt](#files-channels).
+
 ## ✉️ Üzenetek {#rules}
 
 Az **Üzenetek** szabályai szavakat, regexeket vagy a RaidProtect [kész szabályait](#rules-catalog) blokkolják az üzenetekben. [A Discord szűrőihez](#discord) hasonlóan a Discord AutoModján keresztül futnak: az üzenet még elküldés előtt blokkolódik.
 
-A Discord szerverenként csak 6 szószabályt fogad el. A RaidProtect ezekbe helyezi el az összes szabályodat, legfeljebb **25 szabályt**: a „**Hely a Discordnál**” megmutatja, hányat használsz a 6-ból, beleértve más adminisztrátorok vagy más botok szabályait is.
+A Discord szerverenként csak 6 szószabályt fogad el. A RaidProtect ezekbe helyezi el az összes szabályodat, legfeljebb **25 szabályt**: a „**Hely a Discordnál**” megmutatja, hányat használsz a 6-ból, beleértve más adminisztrátorok vagy más botok szabályait is. A [Prémiummal](/hu/premium) a RaidProtect [maga alkalmazza](#rules-raidprotect) azokat a szabályokat, amelyek nem férnek el ott.
 
 Megnyitásukhoz kattints a „**Beállítás**” gombra az „**Üzenetek**” mellett az Automodban.
 
@@ -73,14 +119,29 @@ Kattints egy szabályra a „**Szabály szerkesztése…**” menüben a beáll�
 
 | Beállítás | Hatás |
 | --- | --- |
-| „**Engedélyezett szavak és kivételek**” | Az engedélyezett szavak soha nem indítják el a szabályt, még ha blokkolt szót tartalmaznak is: legfeljebb 100, egyenként legfeljebb 60 karakter, a `*` helyettesítő karakter használható. A kivételek azok a szerepkörök (legfeljebb 20) és csatornák vagy kategóriák (legfeljebb 25), amelyek üzenetei átmennek. Egy kategória az összes csatornáját lefedi. A Discord nem tud egyetlen tagot kivételként kezelni: csak szerepkörök és csatornák lehetnek kivételek. |
+| „**Engedélyezett szavak és kivételek**” | Az engedélyezett szavak soha nem indítják el a szabályt, még ha blokkolt szót tartalmaznak is: legfeljebb 100, egyenként legfeljebb 60 karakter, a `*` helyettesítő karakter használható. A kivételek azok a szerepkörök és csatornák vagy kategóriák (mindkettőből legfeljebb 25), amelyek üzenetei átmennek. Egy kategória az összes csatornáját lefedi. A Discord szabályonként 20 szerepkört fogad el: e fölött a szabályt a [RaidProtectnek kell alkalmaznia](#rules-raidprotect). Egyetlen tag nem lehet kivétel. |
 | „**Név, üzenet és indok**” | A szabály neve, a blokkolt üzenet szerzőjének a Discord üzenete helyett megjelenített üzenet, és a szankciókhoz csatolt indok. A szabály saját üzenete elvesz egyet a Discord 6 szabályából, amelyen csak az azonos üzenetű szabályokkal osztozik. |
 | „**Szankció**” | A RaidProtect-szankció, amely akkor kerül kiszabásra, amikor a szabály blokkol egy üzenetet. Egy új szabály 10 perces időkorláttal indul. A „**Nincs, csak az üzenet blokkolása**” nem szankcionál. Ha több szabály is blokkolja ugyanazt az üzenetet, a legsúlyosabb szankció érvényes. |
-| „**Példák**” | Üzenetek, amelyeket a szabálynak blokkolnia kell, és más, hasonló üzenetek, amelyeket át kell engednie. Mindkét listában legfeljebb 10. |
+| „**Példák**” | Üzenetek, amelyeket a szabálynak blokkolnia kell, és más, hasonló üzenetek, amelyeket át kell engednie. Mindkét listában legfeljebb 10. Ha egy átengedendő üzenet blokkolódik, a képernyő megnevezi az ezt okozó szót vagy regexet. |
 
-A szabály leírása alatt a „**Futtatás**” megmutatja, hol fut: „**Discord, „Üzenetek” szabály**”, vagy „**Nincs alkalmazva**” az okkal együtt (a Discord 6 szabálya betelt, túl sok kivétel, egy minta, amelyet a Discord nem tud olvasni).
+A szabály leírása alatt egy sor megmutatja, hol fut: „**Discord, „Üzenetek” szabály**”, Prémiummal „**RaidProtect**”, vagy „**Nincs alkalmazva**” az okkal együtt (a Discord 6 szabálya betelt, túl sok kivétel, egy minta, amelyet a Discord nem tud olvasni).
 
-Ha a Discord 6 szabálya betelt, a helyek a legrégebbi szabályoké lesznek. A lista jelzi ezt: kapcsolj ki egy szabályt, amely várhat, és a helye mentéskor a következőre száll. Ha egy átvett szabály nem talál helyet, a képernyő figyelmeztet, hogy az eredetit a Discordról helyettesítés nélkül töröljük: csinálj neki helyet, vagy távolítsd el, hogy az eredeti megmaradjon.
+Ha a Discord 6 szabálya betelt, a helyek a legrégebbi szabályoké lesznek. Prémium nélkül a lista jelzi ezt: kapcsolj ki egy szabályt, amely várhat, és a helye mentéskor a következőre száll. Ha egy átvett szabály nem talál helyet, a képernyő figyelmeztet, hogy az eredetit a Discordról helyettesítés nélkül töröljük: csinálj neki helyet, vagy távolítsd el, hogy az eredeti megmaradjon.
+
+### A RaidProtect által alkalmazott szabályok <span className="badge-premium">Prémium</span> {#rules-raidprotect}
+
+A [Prémiummal](/hu/premium) a Discordnál el nem férő szabályt a RaidProtect alkalmazza, ugyanazokkal a szavakkal, ugyanazokkal a kivételekkel és ugyanazzal a szankcióval. Ez történik, ha:
+
+- a Discord 6 szószabálya betelt;
+- a szabály 20-nál több szerepkört vesz ki;
+- a Discord nem tudja olvasni a mintáját;
+- egy [profilszabálynak](#profile-raidprotect) saját kivételei vannak, vagy a szerver profilszabálya egy adminisztrátoré vagy egy másik boté.
+
+A Discord még elküldés előtt blokkolja az üzenetet. A RaidProtect viszont közvetlenül utána törli, és a módosított üzeneteket is ellenőrzi. Az **Adminisztrátor** vagy a **Szerver kezelése** jogosultsággal rendelkező tagokra a szabályok soha nem vonatkoznak, ahogy a Discordnál sem.
+
+A lista tetején a „**Futtatási keret**” megmutatja, mekkora részt használnak már ezek a szabályok. Az a szabály, amely miatt a keret túllépné a határt, elutasításra kerül: egyszerűsítsd, vagy kapcsolj ki egy másikat. Ha egy szabály ellenőrzése túl megterhelővé válik, a RaidProtect leállítja, és ezt a szabály képernyője jelzi: módosítsd a mintáját az újraindításhoz.
+
+Ha a szerver elveszíti a Prémiumot, ezek a szabályok megmaradnak, de már nem lesznek alkalmazva.
 
 ### Ellenőrzések mentés előtt {#rules-checks}
 
@@ -105,55 +166,6 @@ A RaidProtectnek szüksége van a **Szerver kezelése** jogosultságra az AutoMo
 A RaidProtect nem módosítja az adminisztrátorok vagy más botok által létrehozott szószabályokat. Ezek a „**Más adminisztrátorok szabályai**” alatt jelennek meg.
 
 Válassz ki egyet a „**Szabály átvétele…**” menüben, hogy a RaidProtectből kezeld: egyetlen szabály lesz belőle, a szavaival, regexeivel, kivételeivel és üzenetével, az eredetit pedig törli, miután a RaidProtect szabályai létrejöttek.
-
-## 👤 Tagprofilok {#profile}
-
-A **Tagprofilok** szabályai a problémás neveket szúrják ki: szimbólumok a taglista elejére kerüléshez, stilizált betűk, más ábécék, illetve tetszőleges szavak és regexek. A tagot **a Discord karanténba teszi**: amíg a neve megfelel a szabálynak, nem írhat, nem reagálhat és nem csatlakozhat hangcsatornához. A karantén megszűnik, amint megváltoztatja a nevét.
-
-A Discord szerverenként csak **egy profilszabályt** fogad el, legfeljebb 10 regexszel és 1000 szóval. A RaidProtect ebbe helyezi el az összes profilszabályodat, legfeljebb **10 szabályt**: a „**Profilszabály a Discordnál**” megmutatja a használt helyet.
-
-Megnyitásukhoz kattints a „**Beállítás**” gombra a „**Tagprofilok**” mellett az Automodban.
-
-<Settings start="profileRules" />
-
-### Szabály hozzáadása {#profile-add}
-
-Válaszd ki a szabály típusát a „**Szabály hozzáadása…**” menüben:
-
-| Típus | Mit szúr ki a szabály |
-| --- | --- |
-| **Szólista** | Azokat a neveket, amelyek tartalmazzák valamelyik szót. Ugyanazok a korlátok és ugyanazok a helyettesítő karakterek, mint az [üzeneteknél](#rules-add). |
-| **Regex** | Azokat a neveket, amelyekben valamelyik regex egyezést talál. Legfeljebb 10, a Discord dialektusában. |
-| **Névsor elejére törekvő nevek** | Azokat a neveket, amelyek szimbólummal (`!`, `.`, `(`…) kezdődnek, hogy a taglista elejére kerüljenek. |
-| **Speciális karakterek a névben** | A stilizált betűs neveket (𝓐, Ⓐ, Ａ, ᴀ), amelyek kicsúsznak a keresésből és a szűrők alól. |
-| **Engedélyezett ábécék a névben** | Azokat a neveket, amelyek a kiválasztottaktól eltérő ábécével íródtak (latin, cirill, görög, héber, arab, koreai, japán, kínai, thai, indiai). A számok, az írásjelek és az emojik mindig átmennek. |
-
-Az utolsó három kész szabály, amelyet a RaidProtect ugyanúgy karbantart, mint az [üzenetekét](#rules-catalog).
-
-### Közös beállítások {#profile-common}
-
-Mivel a Discordnak csak egy profilszabálya van, két beállítás az összes profilszabályodra érvényes:
-
-| Beállítás | Hatás |
-| --- | --- |
-| „**Mentesített szerepkörök**” | Tagjaikat a nevük miatt soha nem teszik karanténba. Legfeljebb 20 szerepkör. |
-| „**Átnevezési szerepkör**” | A karanténba tett tagok kapják meg, és a nevük kijavításakor azonnal visszavonódik. Add meg neki a **Becenév megváltoztatása** jogosultságot, hogy a tagok maguk javíthassák ki a nevüket. |
-
-Egy profilszabálynak nem lehetnek saját kivételei: itt add meg őket.
-
-:::warning
-Az átnevezési szerepkör kiadásához a RaidProtectnek szüksége van a **Szerepkörök kezelése** jogosultságra, és a szerepkörének az átnevezési szerepkör fölött kell lennie. A képernyő figyelmeztet, ha valami hiányzik.
-:::
-
-### Egy szabály beállításai {#profile-settings}
-
-Kattints egy szabályra a „**Szabály szerkesztése…**” menüben a nevének, az indokának és a példáinak beállításához. Egy szó- vagy regexszabály a karanténon felül „**Extra szankciót**” is kiszabhat, az indokkal mint megjegyzéssel. A „**Nincs, csak a karantén**” nem szankcionál. A kész szabályok karanténba tesznek, szankció nélkül.
-
-A profilszabályok ugyanazokon az [ellenőrzéseken](#rules-checks) és ugyanazon a [mentésen](#rules-save) mennek át, mint az üzenetszabályok.
-
-### Egy adminisztrátor profilszabálya {#profile-adopt}
-
-Ha egy adminisztrátor vagy egy másik bot már létrehozta a szerver profilszabályát, az foglalja el az egyetlen helyet: a te szabályaid nem férnek be, amíg létezik. Válaszd ki a „**Szabály átvétele…**” menüben: a szavai és regexei a te szabályaiddá válnak, a mentesített szerepkörei átkerülnek a közös beállításokba, az eredetit pedig mentéskor törli, közvetlenül a RaidProtect szabályának létrehozása előtt.
 
 ## 🔗 Más szerverek {#servers}
 
@@ -251,51 +263,74 @@ Ha csak a partnereid meghívóit akarod engedélyezni, állítsd a „**Meghív�
 
 Minden szankció és minden karantén bekerül a [moderációs naplóidba](./moderation.mdx#logs), az érintett szerverrel és csatornával. A szankció nélkül törölt üzenet („**Csak az üzenet törlése**”) szintén bekerül. A szankciók a [szankciótörténetben](./sanctions.mdx) jelennek meg, a „Szerverre mutató meghívó elutasítva”, „Baráti vagy csoportos meghívó elutasítva” (Prémium), „Továbbított üzenet, szerver csatornájára vagy eseményére mutató hivatkozás elutasítva” vagy „Szervercímke elutasítva” indokkal.
 
-## 📎 Fájlkiterjesztések {#files}
+## 👤 Tagprofilok {#profile}
 
-A **Fájlkiterjesztések** szűrő törli azokat a fájlokat, amelyeknek a kiterjesztése tiltott. Letilthatsz bizonyos kiterjesztéseket (tiltólista), vagy csak bizonyosakat engedélyezhetsz (engedélyezőlista), az egész szerveren vagy csatornánként. A csapatodat (**Szerver kezelése** vagy **Üzenetek kezelése** jogosultság) sosem érinti.
+A **Tagprofilok** szabályai a problémás neveket szúrják ki: szimbólumok a taglista elejére kerüléshez, stilizált betűk, más ábécék, illetve tetszőleges szavak és regexek. A tagot **a Discord karanténba teszi**: amíg a neve megfelel a szabálynak, nem írhat, nem reagálhat és nem csatlakozhat hangcsatornához. A karantén megszűnik, amint megváltoztatja a nevét.
 
-A továbbított üzenetek fájljai is számítanak, a szál pedig a csatornája szabályait követi.
+A Discord szerverenként csak **egy profilszabályt** fogad el, legfeljebb 10 regexszel és 1000 szóval. A RaidProtect ebbe helyezi el az összes profilszabályodat, legfeljebb **10 szabályt**: a „**Profilszabály a Discordnál**” megmutatja a használt helyet. A [Prémiummal](/hu/premium) a RaidProtect [maga alkalmazza](#profile-raidprotect) azokat, amelyek nem férnek el benne.
 
-### Beállítás {#files-config}
+Megnyitásukhoz kattints a „**Beállítás**” gombra a „**Tagprofilok**” mellett az Automodban.
 
-1. Az Automodban kattints a „**Beállítás**” gombra a „**Fájlok**” mellett (a Fájlkiterjesztések szűrő).
-2. Kapcsold be a szűrőt a jobb felső kapcsolóval.
-3. A „**Az egész szerver**” alatt válassz módot: „**Kikapcsolva**”, „**Tiltólista**” vagy „**Engedélyezőlista**”.
-4. Jelölj be **csoportokat** (Futtatható fájlok, Képek, Videók, Hang, Archívumok, Dokumentumok), és/vagy adj meg további, vesszővel elválasztott kiterjesztéseket, például `exe, msi`. A pont elhagyható. Egy szabály legfeljebb 50 szabad kiterjesztést fogad el, a csoportokon felül.
+<Settings start="profileRules" />
 
-<Settings start="files" />
+### Szabály hozzáadása {#profile-add}
+
+Válaszd ki a szabály típusát a „**Szabály hozzáadása…**” menüben:
+
+| Típus | Mit szúr ki a szabály |
+| --- | --- |
+| **Szólista** | Azokat a neveket, amelyek tartalmazzák valamelyik szót. Ugyanazok a korlátok és ugyanazok a helyettesítő karakterek, mint az [üzeneteknél](#rules-add). |
+| **Regex** | Azokat a neveket, amelyekben valamelyik regex egyezést talál. Legfeljebb 10, a Discord dialektusában. |
+| **Hoisting** | Azokat a neveket, amelyek szimbólummal (`!`, `.`, `(`…) kezdődnek, hogy a taglista elejére kerüljenek. |
+| **Speciális karakterek a névben** | A stilizált betűs neveket (𝓐, Ⓐ, Ａ, ᴀ), amelyek kicsúsznak a keresésből és a szűrők alól. |
+| **Engedélyezett ábécék a névben** | Azokat a neveket, amelyek a kiválasztottaktól eltérő ábécével íródtak (latin, cirill, görög, héber, arab, koreai, japán, kínai, thai, indiai). A számok, az írásjelek és az emojik mindig átmennek. |
+
+Az utolsó három kész szabály, amelyet a RaidProtect ugyanúgy karbantart, mint az [üzenetekét](#rules-catalog).
+
+### Mentesített szerepkörök és átnevezési szerepkör {#profile-common}
+
+Két beállítás az összes profilszabályodra érvényes. A „**Tagprofilok**” képernyő tetején választhatod ki őket:
+
+| Beállítás | Hatás |
+| --- | --- |
+| „**Kivett szerepkörök**” | Tagjaikat a nevük miatt soha nem teszik karanténba. Legfeljebb 20 szerepkör. |
+| „**Átnevezési szerepkör**” | A karanténba tett tagok kapják meg, és a nevük kijavításakor azonnal visszavonódik. A **Becenév megváltoztatása** jogosultsággal maguk javíthatják ki a nevüket. A „**Hozz létre egyet nekem**” olyan szerepkört hoz létre, amelynek csak ez a jogosultsága van. |
 
 :::warning
-A kiterjesztés nélküli engedélyezőlista egyetlen fájlt sem fogad el: minden elküldött fájl törlődik.
+Az átnevezési szerepkör kiadásához a RaidProtectnek szüksége van a **Szerepkörök kezelése** jogosultságra, és a szerepkörének az átnevezési szerepkör fölött kell lennie. A moderálási jogosultságokkal rendelkező vagy egy integráció által kezelt szerepkört soha nem adja ki. A képernyő figyelmeztet, ha probléma van.
 :::
 
-### Csatornánkénti és kategóriánkénti szabályok {#files-channels}
+### Egy szabály beállításai {#profile-settings}
 
-A „**Csatorna hozzáadása, módosítása vagy eltávolítása**” választóban válaszd a „**Csatorna hozzáadása**” lehetőséget, hogy szabályt adj egy csatornának, szálnak vagy kategóriának, vagy egy már beállított csatornát, hogy módosítsd a szabályát. Szabály eltávolításához válaszd a „**Törlés**” módot. A kategóriaszabály a kategória összes csatornájára érvényes.
+Kattints egy szabályra a „**Szabály szerkesztése…**” menüben a nevének, az indokának, az engedélyezett szavainak és szó- vagy regexszabály esetén a példáinak beállításához. Egy szó- vagy regexszabály a karanténon felül „**Extra szankciót**” is kiszabhat, az indokkal mint megjegyzéssel. A „**Nincs, csak a karantén**” nem szankcionál. A kész szabályok karanténba tesznek, szankció nélkül.
 
-A szabályok összeadódnak, kivéve azt a kiterjesztést, amelyet több szabály is megnevez: ekkor a **legpontosabb** szabály dönt (csatorna, majd kategória, majd szerver). Például egy csatornában engedélyezett `.exe` átmegy a szerver tiltólistája ellenére. Az a kiterjesztés, amelyet egyetlen szabály sem nevez meg, minden szabályon átmegy.
+A profilszabályok ugyanazokon az [ellenőrzéseken](#rules-checks) és ugyanazon a [mentésen](#rules-save) mennek át, mint az üzenetszabályok.
 
-| | Ingyenes | <span className="badge-premium">Prémium</span> |
-|---|---|---|
-| **Csatornánkénti szabályok** | 1 (az első beállított csatorna) | 20 csatorna vagy kategória |
-| **Kategóriaszabály** | Nem | Igen |
+### Automatikus átnevezés <span className="badge-premium">Prémium</span> {#profile-rename}
 
-Prémium nélkül a többletszabályok megmaradnak, de inaktívak.
+A [Prémiummal](/hu/premium) a RaidProtect maga is kijavíthatja a karanténba tett tag becenevét, és ezzel a karantén megszűnik. Az „**Automatikus átnevezés**” kapcsoló a három kész szabály mindegyikének képernyőjén megtalálható:
 
-### Sérült fájlok {#files-disguised}
+| Szabály | Mit tesz a RaidProtect |
+| --- | --- |
+| **Hoisting** | Eltávolítja a becenév elején álló szimbólumokat. |
+| **Speciális karakterek a névben** | A stilizált betűket hagyományos betűkre cseréli. |
+| **Engedélyezett ábécék a névben** | Eltávolítja más ábécék betűit, vagy átveszi a tag egy másik nevét (a megjelenített nevét vagy a felhasználónevét). |
 
-Az a fájl, amelyet átneveztek, hogy képnek vagy videónak adja ki magát (egy `.png`-re átnevezett `.exe`), felismerésre kerül: a Discord nem tudja valódi képként beolvasni. Az engedélyezőlista mindig elutasítja. A „**A sérült fájlok mindig elutasítva**” beállítás minden csatornában is törli, engedélyezőlista nélkül is.
+Egy tag csak akkor kap új nevet, ha a szabály karanténba tette. Ha nem található megfelelő név, helyette az [átnevezési szerepkört](#profile-common) kapja meg.
 
-### Szankció {#files-sanction}
+:::warning
+Egy tag átnevezéséhez a RaidProtectnek szüksége van a **Becenevek kezelése** jogosultságra. Enélkül az átnevezés szünetel, és ezt a képernyő jelzi.
+:::
 
-Minden elutasított fájl törlődik az üzenetével együtt. A „**A törölt üzenetek szankciója**” mezőben válassz mellé szankciót a szerzőjének, vagy a „**Csak az üzenet törlése**” lehetőséget. A szankció tagonként és percenként legfeljebb egyszer lép életbe.
+### A RaidProtect által alkalmazott profilszabályok <span className="badge-premium">Prémium</span> {#profile-raidprotect}
 
-Minden törölt üzenet bekerül a [moderációs naplóidba](./moderation.mdx#logs), a kiváltó fájllal, csatornával és kiterjesztéssel. A szankciók a [szankciótörténetben](./sanctions.mdx) jelennek meg az „Elutasított kiterjesztésű fájl” indokkal.
+A [Prémiummal](/hu/premium) egy profilszabálynak saját mentesített szerepkörei is lehetnek az összes szabályra érvényeseken felül: kattints a „**Szerkesztés**” gombra az „**Engedélyezett szavak és kivételek**” mellett, a szabály képernyőjén. A Discord erre nem képes, ezért ezt a szabályt a RaidProtect maga alkalmazza, akárcsak azokat, amelyek nem férnek el a Discord profilszabályában.
 
-### Kivételek {#files-ignored}
+A tagok nevét érkezéskor és minden változtatáskor ellenőrzi. Az elutasított név miatt a tag a [Jail szerepkörrel](./sanctions.mdx#jail) karanténba kerül, amely megszűnik, amint a neve már nem problémás. Beállított Jail szerepkör nélkül ezek a szabályok senkit sem tesznek karanténba: a képernyő jelzi ezt.
 
-A képernyő alján kattints a „**Szerkesztés**” gombra a „**Kivételek**” mellett, hogy kiválaszd azokat a szerepköröket és tagokat, akiknek a fájljai mindig átmennek, választónként legfeljebb 25-öt. Egy csatornának inkább adj [saját szabályt](#files-channels).
+### Egy adminisztrátor profilszabálya {#profile-adopt}
+
+Ha egy adminisztrátor vagy egy másik bot már létrehozta a szerver profilszabályát, az foglalja el az egyetlen helyet: a te szabályaid nem férnek be, amíg létezik (a Prémiummal [a RaidProtect alkalmazza őket](#profile-raidprotect)). Válaszd ki a „**Szabály átvétele…**” menüben: a szavai és regexei a te szabályaiddá válnak, a mentesített szerepkörei az összes profilszabályodra érvényesek lesznek, az eredetit pedig mentéskor törli, közvetlenül a RaidProtect szabályának létrehozása előtt.
 
 ## 🛡️ A Discord szűrői {#discord}
 
@@ -320,6 +355,7 @@ A RaidProtectnek szüksége van a **Szerver kezelése** jogosultságra a Discord
 
 - „**A Discord listái**”: jelöld be a blokkolandó listákat: „**Durva szavak**”, „**Szexuális tartalom**” és „**Sértések és szidalmak**”. Az utolsó kettő alapértelmezetten be van jelölve.
 - „**Engedélyezett szavak**”: soha nem blokkolt szavak, még ha szerepelnek is egy listán. Soronként egy szó vagy vesszővel elválasztva, szavanként legfeljebb 60 karakter, összesen legfeljebb 1000 szó. A Discord `*` joker karakterei használhatók.
+- „**A RaidProtect által engedélyezett szavak**”: olyan szavak, amelyeket a Discord listái tévesen blokkolnak a szerver nyelvén. A francia nyelvhez egy lista engedélyezi a francia „retard” szót (jelentése „késés”) és minden alakját. Jelöld be az engedélyezett szavak ablakában. A RaidProtect naprakészen tartja ezeket a listákat: a [Prémiummal](/hu/premium) maguktól a legújabb verzióra váltanak, Prémium nélkül pedig akkor, amikor a „**Szabályok frissítése**” gombra kattintasz.
 - „**Legtöbbet blokkolt szavak**” <span className="badge-premium">Prémium</span>: a Discord listáinak az a 20 szava, amely az elmúlt 30 napban a legtöbb üzenetet blokkolta. Válaszd ki őket az „**Engedélyezés**” menüben, hogy hozzáadd őket az engedélyezett szavaidhoz. A RaidProtect csak a szót őrzi meg, soha az üzenetet.
 
 ### Közös beállítások {#discord-common}

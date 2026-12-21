@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "메시지 규칙 하나에 단어와 정규식을 함께 넣을 수 있고, 링크 규칙은 https:// 없는 링크도 잡아요.",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "RaidProtect가 별명을 고쳐요",
+      items: [
+        "[자동 이름 변경](/docs/features/automod#profile-rename)이 이름 때문에 격리된 멤버의 별명을 고쳐요(프리미엄).",
+        "Discord의 자리가 다 차면 RaidProtect가 [규칙을 직접 적용](/docs/features/automod#rules-raidprotect)해요(프리미엄).",
+        "[이름 변경 역할](/docs/features/automod#profile-common)을 프로필 화면에서 고르고, RaidProtect가 대신 만들어 줄 수도 있어요.",
+        "[RaidProtect 허용 단어](/docs/features/automod#discord-words)가 Discord가 잘못 차단하는 단어를 통과시켜요.",
+      ],
+    },
   },
 };
 

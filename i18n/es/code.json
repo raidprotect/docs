@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Venta de entradas",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Imágenes, Extensiones de archivo, Mensajes, Otros servidores, Perfiles de los miembros, Filtros de Discord"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Roles eximidos"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Elegir roles"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Rol de cambio de apodo"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Se da a los miembros en cuarentena y se retira al levantarla. Debe tener el permiso Cambiar apodo."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Ningún rol"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Cambio de apodo"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, caracteres especiales y palabras elegidas, puestos en cuarentena por Discord."
   }
 }

@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Tässä on yksityiskohtainen luettelo RaidProtectiin tehdyistä muutoksista.
 
+## 3.15.0 Automaattinen uudelleennimeäminen (21.12.2026) {#3-15-0}
+
+Adventtikalenterin päivänä 21 RaidProtect korjaa lempinimiä ja soveltaa itse sääntöjä, joita Discord ei pysty ottamaan vastaan.
+
+- [Automaattinen uudelleennimeäminen](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>: kun profiilisääntö asettaa jäsenen karanteeniin, RaidProtect korjaa hänen lempinimensä (alussa olevat symbolit, tyylitellyt kirjaimet, muut aakkoset). Se otetaan käyttöön sääntö kerrallaan.
+- [RaidProtectin soveltamat säännöt](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>: kun Discordin paikat ovat täynnä tai säännöllä on liikaa poikkeuksia, RaidProtect soveltaa sitä itse.
+- Profiilisäännöllä voi olla [omia vapautettuja rooleja](./features/automod.md#profile-raidprotect) <span className="badge-premium">Premium</span>.
+- Vapautetut roolit ja [uudelleennimeämisrooli](./features/automod.md#profile-common) valitaan suoraan Jäsenprofiilit-näytöllä. RaidProtect voi luoda uudelleennimeämisroolin puolestasi.
+- [RaidProtectin sallimat sanat](./features/automod.md#discord-words): listoja sanoista, jotka Discord estää virheellisesti. Ne valitaan kohdassa Liputetut sanat. Ensimmäinen sallii ranskan sanan ”retard” (”myöhästyminen”) ja sen muodot.
+- [Esimerkit](./features/automod.md#rules-settings): kun läpi päästettävä viesti estetään, näyttö kertoo, mikä sana tai regex sen aiheutti.
+- [Automod](./features/automod.md): suodattimet näytetään uudessa järjestyksessä (Kuvat, Tiedostot, Viestit, Muut palvelimet, Jäsenprofiilit, Discordin suodattimet), ja jokaisella valmiilla säännöllä on oma kuvakkeensa. Säännön ”Nimet luettelon kärjessä” nimi on nyt ”Hoisting”.
+- [Lokit](./features/logs.md#families): emojin kuva näkyy lokin vieressä, kun emoji luodaan tai sitä muokataan.
+- Korjauksia nopeuden parantamiseksi ja virheiden välttämiseksi.
+
 ## 3.14.0 Jäsenprofiilit (20.12.2026) {#3-14-0}
 
 Adventtikalenterin päivänä 20 AutoMod valvoo myös jäsenten nimiä.

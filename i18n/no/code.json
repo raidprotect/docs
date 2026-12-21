@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Billettsalg",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Bilder, Filtyper, Meldinger, Andre servere, Medlemsprofiler, Discords filtre"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Unntatte roller"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Velg roller"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Rolle for omdøping"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Gis til medlemmer i karantene og fjernes når karantenen oppheves. Den må ha tillatelsen Endre kallenavn."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Ingen rolle"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Omdøping"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, spesialtegn og valgte ord, satt i karantene av Discord."
   }
 }

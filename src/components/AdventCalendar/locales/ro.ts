@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "O regulă pentru mesaje reunește cuvinte și regex-uri, iar regula Linkuri prinde și linkurile fără https://.",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "RaidProtect corectează poreclele",
+      items: [
+        "[Redenumirea automată](/docs/features/automod#profile-rename) corectează porecla membrilor puși în carantină din cauza numelui (Premium).",
+        "Când locurile de la Discord sunt pline, RaidProtect [îți aplică singur regulile](/docs/features/automod#rules-raidprotect) (Premium).",
+        "[Rolul de redenumire](/docs/features/automod#profile-common) se alege pe ecranul profilurilor, iar RaidProtect îl poate crea pentru tine.",
+        "[Cuvintele permise de RaidProtect](/docs/features/automod#discord-words) le lasă să treacă pe cele pe care Discord le blochează pe nedrept.",
+      ],
+    },
   },
 };
 

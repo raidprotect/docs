@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "票务",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "图片、文件扩展名、消息、其他服务器、成员资料、Discord 过滤器"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "被豁免的身份组"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "选择身份组"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "改名身份组"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "授予被隔离的成员，解除隔离时移除。它必须拥有“更改昵称”权限。"
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "无身份组"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "改名"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting、特殊字符和您选择的词语，由 Discord 隔离。"
   }
 }

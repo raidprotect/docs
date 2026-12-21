@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "Een regel voor berichten bundelt woorden en regexen, en de regel Links vangt ook links zonder https://.",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "RaidProtect past bijnamen aan",
+      items: [
+        "[Automatisch hernoemen](/docs/features/automod#profile-rename) past de bijnaam aan van leden die om hun naam in quarantaine staan (Premium).",
+        "Als de plaatsen bij Discord vol zijn, [past RaidProtect je regels zelf toe](/docs/features/automod#rules-raidprotect) (Premium).",
+        "De [hernoemrol](/docs/features/automod#profile-common) kies je op het scherm met profielen, en RaidProtect kan hem voor je aanmaken.",
+        "De [door RaidProtect toegestane woorden](/docs/features/automod#discord-words) laten door wat Discord ten onrechte blokkeert.",
+      ],
+    },
   },
 };
 

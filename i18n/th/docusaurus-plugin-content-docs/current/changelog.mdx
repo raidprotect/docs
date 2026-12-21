@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 รายการการเปลี่ยนแปลงโดยละเอียดที่เกิดขึ้นกับ RaidProtect
 
+## 3.15.0 เปลี่ยนชื่ออัตโนมัติ (21 ธันวาคม 2026) {#3-15-0}
+
+ในวันที่ 21 ของปฏิทินเทศกาลอาเดวนต์ RaidProtect แก้ชื่อเล่นและบังคับใช้กฎที่ Discord รับไม่ได้ด้วยตัวเอง
+
+- [เปลี่ยนชื่ออัตโนมัติ](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>: เมื่อกฎโปรไฟล์กักกันสมาชิก RaidProtect จะแก้ชื่อเล่นของสมาชิกนั้น (สัญลักษณ์หน้าชื่อ ตัวอักษรตกแต่ง ตัวอักษรอื่น) เปิดใช้แยกกันในแต่ละกฎ
+- [กฎที่ RaidProtect บังคับใช้](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>: เมื่อช่องที่ Discord เต็มหรือกฎมีข้อยกเว้นมากเกินไป RaidProtect จะบังคับใช้กฎนั้นเอง
+- กฎโปรไฟล์มี[บทบาทที่ยกเว้นของตัวเอง](./features/automod.md#profile-raidprotect)ได้ <span className="badge-premium">Premium</span>
+- บทบาทที่ยกเว้นและ[บทบาทสำหรับเปลี่ยนชื่อ](./features/automod.md#profile-common)เลือกได้โดยตรงในหน้าจอโปรไฟล์สมาชิก RaidProtect สร้างบทบาทสำหรับเปลี่ยนชื่อให้คุณได้
+- [คำที่ RaidProtect อนุญาต](./features/automod.md#discord-words): รายการคำที่ Discord บล็อกผิดพลาด ติ๊กเลือกได้ในคำที่ถูกแจ้ง รายการแรกอนุญาตคำภาษาฝรั่งเศส “retard” (“ความล่าช้า”) และรูปต่าง ๆ ของคำนี้
+- [ตัวอย่าง](./features/automod.md#rules-settings): เมื่อข้อความที่ต้องปล่อยผ่านถูกบล็อก หน้าจอจะระบุคำหรือ regex ที่เป็นสาเหตุ
+- [Automod](./features/automod.md): ตัวกรองแสดงตามลำดับใหม่ (รูปภาพ ไฟล์ ข้อความ เซิร์ฟเวอร์อื่น โปรไฟล์สมาชิก ตัวกรองของ Discord) และกฎสำเร็จรูปแต่ละกฎมีไอคอนของตัวเอง กฎ “ชื่อที่ขึ้นต้นรายการ” เปลี่ยนชื่อเป็น “Hoisting” แล้ว
+- [Logs](./features/logs.md#families): รูปของอีโมจิจะแสดงข้าง Logs เมื่ออีโมจิถูกสร้างหรือแก้ไข
+- แก้ไขเพื่อให้เร็วขึ้นและหลีกเลี่ยงข้อผิดพลาด
+
 ## 3.14.0 โปรไฟล์สมาชิก (20 ธันวาคม 2026) {#3-14-0}
 
 ในวันที่ 20 ของปฏิทินเทศกาลอาเดวนต์ AutoMod ตรวจดูชื่อของสมาชิกด้วย

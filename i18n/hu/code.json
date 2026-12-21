@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Jegyértékesítés",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Képek, Fájlkiterjesztések, Üzenetek, Más szerverek, Tagprofilok, A Discord szűrői"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Kivett szerepkörök"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Válassz szerepköröket"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Átnevezési szerepkör"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "A karanténba tett tagok megkapják, a feloldáskor elveszik. Rendelkeznie kell a Becenév megváltoztatása joggal."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Nincs szerepkör"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Átnevezés"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, speciális karakterek és választott szavak, amelyeket a Discord karanténba tesz."
   }
 }

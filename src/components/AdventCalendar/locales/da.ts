@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "En regel for beskeder samler ord og regex, og reglen Links fanger links uden https://.",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "RaidProtect retter kaldenavnene",
+      items: [
+        "[Automatisk omdøbning](/docs/features/automod#profile-rename) retter kaldenavnet på medlemmer, der er i karantæne på grund af deres navn (Premium).",
+        "Når pladserne hos Discord er fyldt op, [anvender RaidProtect selv dine regler](/docs/features/automod#rules-raidprotect) (Premium).",
+        "[Omdøbningsrollen](/docs/features/automod#profile-common) vælges på skærmen med profiler, og RaidProtect kan oprette den for dig.",
+        "[Ord, der er tilladt af RaidProtect](/docs/features/automod#discord-words), slipper igennem, når Discord fejlagtigt blokerer dem.",
+      ],
+    },
   },
 };
 

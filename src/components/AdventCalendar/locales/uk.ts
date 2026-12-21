@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "Правило для повідомлень поєднує слова й регулярні вирази, а правило «Посилання» ловить посилання без https://.",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "RaidProtect виправляє псевдоніми",
+      items: [
+        "[Автоперейменування](/docs/features/automod#profile-rename) виправляє псевдонім учасників, які потрапили на карантин через ім’я (Premium).",
+        "Коли місця в Discord заповнені, RaidProtect [сам застосовує ваші правила](/docs/features/automod#rules-raidprotect) (Premium).",
+        "[Роль для перейменування](/docs/features/automod#profile-common) обирається на екрані профілів, і RaidProtect може створити її за вас.",
+        "[Слова, дозволені RaidProtect](/docs/features/automod#discord-words), пропускають те, що Discord блокує помилково.",
+      ],
+    },
   },
 };
 

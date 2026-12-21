@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Venda de ingressos",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Imagens, Extensões de arquivo, Mensagens, Outros servidores, Perfis dos membros, Filtros do Discord"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Cargos isentos"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Escolher cargos"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Cargo de renomeação"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Dado aos membros em quarentena, retirado ao liberá-los. Deve ter a permissão Alterar apelido."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Nenhum cargo"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Renomeação"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, caracteres especiais e palavras escolhidas, colocados em quarentena pelo Discord."
   }
 }

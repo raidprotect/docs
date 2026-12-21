@@ -29,7 +29,7 @@ Logi samego RaidProtect (kanały „**Ogólne**”, „**Moderacja**” i „**
 | **Członkowie** | Dołączenia (z wiekiem konta) i wyjścia (z datą dołączenia i rolami), utworzone lub usunięte zaproszenia, zaakceptowany regulamin, dodane lub usunięte role, pseudonimy, awatary, usunięci nieaktywni członkowie i boosty. |
 | **Wiadomości** | Usunięte wiadomości, z informacją, kto je usunął, edytowane wiadomości, usunięcia zbiorcze, wiadomości przypięte lub odpięte. |
 | **Głos** <span className="badge-premium">Premium</span> | Dołączenia, wyjścia z czasem trwania sesji, zmiany kanału, mikrofon, dźwięk, kamera i udostępnianie ekranu. Akcje staffu (wyciszenie, ogłuszenie, przeniesienie, rozłączenie) są osobno, z ich autorem. Sceny rozpoczęte, zmienione lub zakończone oraz członkowie, którzy zabierają głos lub podnoszą rękę. |
-| **Emoji i reakcje** | Emoji, naklejki i dźwięki soundboardu: utworzone, zmienione lub usunięte. Dodane lub usunięte reakcje są dostępne tylko w [Premium](/pl/premium) i domyślnie odznaczone. |
+| **Emoji i reakcje** | Emoji, naklejki i dźwięki soundboardu: utworzone, zmienione lub usunięte. Obraz emoji wyświetla się obok logu, gdy zostanie ono utworzone lub zmienione. Dodane lub usunięte reakcje są dostępne tylko w [Premium](/pl/premium) i domyślnie odznaczone. |
 
 Edytowana wiadomość pokazuje stan przed zmianą i po niej. W długiej wiadomości wyświetlane są tylko zmienione linie.
 

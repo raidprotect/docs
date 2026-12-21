@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "Bir mesaj kuralı kelimeleri ve regex'leri birleştirir, Bağlantılar kuralı da https:// olmayan bağlantıları yakalar.",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "RaidProtect takma adları düzeltiyor",
+      items: [
+        "[Otomatik yeniden adlandırma](/docs/features/automod#profile-rename), adları yüzünden karantinaya alınan üyelerin takma adını düzeltir (Premium).",
+        "Discord'daki yerler dolduğunda RaidProtect [kurallarınızı kendisi uygular](/docs/features/automod#rules-raidprotect) (Premium).",
+        "[Yeniden adlandırma rolü](/docs/features/automod#profile-common) profiller ekranında seçilir ve RaidProtect onu sizin için oluşturabilir.",
+        "[RaidProtect'in izin verdiği kelimeler](/docs/features/automod#discord-words), Discord'un yanlışlıkla engellediği kelimelerin geçmesini sağlar.",
+      ],
+    },
   },
 };
 

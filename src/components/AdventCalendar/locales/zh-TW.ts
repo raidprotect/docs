@@ -209,6 +209,16 @@ const locale: AdventLocale = {
         "一條訊息規則可以同時包含字詞與正規表示式，連結規則也會封鎖不帶 https:// 的連結。",
       ],
     },
+    21: {
+      emoji: '1398382611042275368',
+      title: "RaidProtect 會修正暱稱",
+      items: [
+        "[自動改名](/docs/features/automod#profile-rename)會修正因名稱被隔離的成員的暱稱（Premium）。",
+        "當 Discord 的名額已滿時，RaidProtect 會[自行執行您的規則](/docs/features/automod#rules-raidprotect)（Premium）。",
+        "[改名身分組](/docs/features/automod#profile-common)可在檔案畫面中選擇，RaidProtect 也可以為您建立。",
+        "[RaidProtect 允許的字詞](/docs/features/automod#discord-words)會放行被 Discord 誤封的字詞。",
+      ],
+    },
   },
 };
 

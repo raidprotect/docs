@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Biglietteria",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Immagini, Estensioni dei file, Messaggi, Altri server, Profili dei membri, Filtri di Discord"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Ruoli esentati"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Scegli dei ruoli"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Ruolo di rinomina"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Assegnato ai membri in quarantena, rimosso alla revoca. Deve avere il permesso Cambia nickname."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Nessun ruolo"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Rinomina"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, caratteri speciali e parole scelte, messi in quarantena da Discord."
   }
 }

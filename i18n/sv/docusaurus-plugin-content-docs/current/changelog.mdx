@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Här hittar du den detaljerade listan över de ändringar som har gjorts i RaidProtect.
 
+## 3.15.0 Automatiskt namnbyte (2026-12-21) {#3-15-0}
+
+Dag 21 i adventskalendern rättar RaidProtect smeknamn och tillämpar själv de regler som Discord inte har plats för.
+
+- [Automatiskt namnbyte](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>: när en profilregel sätter en medlem i karantän rättar RaidProtect smeknamnet (symboler i början, stiliserade bokstäver, andra alfabet). Det aktiveras regel för regel.
+- [Regler som tillämpas av RaidProtect](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>: när platserna hos Discord är fulla eller en regel har för många undantag tillämpar RaidProtect den själv.
+- En profilregel kan ha [egna undantagna roller](./features/automod.md#profile-raidprotect) <span className="badge-premium">Premium</span>.
+- De undantagna rollerna och [namnbytesrollen](./features/automod.md#profile-common) väljs direkt på skärmen Medlemsprofiler. RaidProtect kan skapa namnbytesrollen åt dig.
+- [Ord som RaidProtect tillåter](./features/automod.md#discord-words): listor med ord som Discord felaktigt blockerar, att kryssa i under Flaggade ord. Den första tillåter ”retard” (franska för ”försening”) och dess former på franska.
+- [Exempel](./features/automod.md#rules-settings): när ett meddelande som ska släppas igenom blockeras visar skärmen vilket ord eller vilken regex som är orsaken.
+- [Automod](./features/automod.md): filtren visas i en ny ordning (Bilder, Filer, Meddelanden, Andra servrar, Medlemsprofiler, Discords filter), och varje färdig regel har sin egen ikon. Regeln ”Namn överst i listan” heter nu ”Hoisting”.
+- [Loggar](./features/logs.md#families): emojins bild visas bredvid loggen när den skapas eller ändras.
+- Rättningar för bättre snabbhet och färre fel.
+
 ## 3.14.0 Medlemsprofiler (2026-12-20) {#3-14-0}
 
 Dag 20 i adventskalendern övervakar AutoMod också medlemmarnas namn.

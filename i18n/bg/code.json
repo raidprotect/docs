@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Продажба на билети",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Изображения, Разширения на файлове, Съобщения, Други сървъри, Профили на членовете, Филтри на Discord"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Освободени роли"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Изберете роли"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Роля за преименуване"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Дава се на членовете под карантина и се премахва при отменянето ѝ. Трябва да има разрешението Промяна на псевдонима."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Няма роля"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Преименуване"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, специални знаци и избрани думи, поставяни под карантина от Discord."
   }
 }

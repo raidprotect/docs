@@ -8997,5 +8997,29 @@
   "business.instance.rule.value": {
     "message": "Bán vé",
     "description": "Hero visual: value of the event"
+  },
+  "mockup.v2.automod.sectionsOrderV2": {
+    "message": "Hình ảnh, Phần mở rộng tệp, Tin nhắn, Máy chủ khác, Hồ sơ thành viên, Bộ lọc của Discord"
+  },
+  "mockup.v2.profile.common.rolesField": {
+    "message": "Vai trò được miễn trừ"
+  },
+  "mockup.v2.profile.common.rolesPlaceholder": {
+    "message": "Chọn vai trò"
+  },
+  "mockup.v2.profile.rename.name": {
+    "message": "Vai trò đổi tên"
+  },
+  "mockup.v2.profile.rename.description": {
+    "message": "Được cấp cho thành viên bị cách ly, và gỡ khi hết cách ly. Vai trò này phải có quyền Đổi biệt danh."
+  },
+  "mockup.v2.profile.rename.placeholder": {
+    "message": "Không có vai trò"
+  },
+  "mockup.v2.profile.rename.default": {
+    "message": "Đổi tên"
+  },
+  "mockup.v2.profile.shortHoisting": {
+    "message": "Hoisting, ký tự đặc biệt và từ do bạn chọn, bị Discord cách ly."
   }
 }

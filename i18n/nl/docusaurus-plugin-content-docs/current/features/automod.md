@@ -7,7 +7,7 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 De **Automod** van RaidProtect bundelt de filters die ongewenste inhoud automatisch verwijderen zodra die wordt geplaatst. Elk filter heeft zijn eigen sanctie voor de auteur van het bericht.
 
-De filters verschijnen in de volgorde Afbeeldingen, Berichten, Ledenprofielen, Andere servers, Bestanden en daarna Filters van Discord.
+De filters verschijnen in de volgorde Afbeeldingen, Bestanden, Berichten, Andere servers, Ledenprofielen en daarna Filters van Discord.
 
 Om hem te openen:
 
@@ -27,11 +27,57 @@ Het filter **Afbeeldingen** verwijdert bekende oplichtingsafbeeldingen (cryptosc
 
 Alle details, de sanctie en de afbeeldingencatalogus staan op de pagina [Oplichtingsafbeeldingen](./scam-images.md).
 
+## 📎 Bestandsextensies {#files}
+
+Het filter **Bestandsextensies** verwijdert bestanden waarvan de extensie wordt geweigerd. Je kunt bepaalde extensies blokkeren (blokkeerlijst) of alleen bepaalde toestaan (toegestane lijst), voor de hele server of kanaal per kanaal. Je team (machtigingen **Server beheren** of **Berichten beheren**) wordt nooit geviseerd.
+
+Bestanden in een doorgestuurd bericht tellen ook mee, en een thread volgt de regels van zijn kanaal.
+
+### Configuratie {#files-config}
+
+1. Klik in de Automod op “**Configureren**” naast “**Bestanden**” (het filter Bestandsextensies).
+2. Schakel het filter in met de schakelaar rechtsboven.
+3. Kies onder “**Hele server**” een modus: “**Uitgeschakeld**”, “**Blokkeerlijst**” of “**Toegestane lijst**”.
+4. Vink **groepen** aan (Uitvoerbare bestanden, Afbeeldingen, Video's, Audio, Archieven, Documenten) en/of vul andere extensies in, gescheiden door komma's, bijvoorbeeld `exe, msi`. De punt is optioneel. Een regel accepteert maximaal 50 vrije extensies, naast de groepen.
+
+<Settings start="files" />
+
+:::warning
+Een toegestane lijst zonder extensie accepteert geen enkel bestand: elk verstuurd bestand wordt verwijderd.
+:::
+
+### Regels per kanaal en per categorie {#files-channels}
+
+Kies in de kiezer “**Een kanaal toevoegen, wijzigen of verwijderen**” de optie “**Kanaal toevoegen**” om een regel te geven aan een kanaal, een thread of een categorie, of kies een kanaal dat al is ingesteld om zijn regel te wijzigen. Om een regel te verwijderen, kies je de modus “**Verwijderen**”. Een categorieregel geldt voor al haar kanalen.
+
+De regels tellen op, behalve voor een extensie die door meerdere regels wordt genoemd: dan beslist de **meest specifieke** regel (kanaal, dan categorie, dan server). Een `.exe` die in een kanaal is toegestaan, komt bijvoorbeeld door ondanks de blokkeerlijst van de server. Een extensie die geen enkele regel noemt, gaat door alle regels heen.
+
+| | Gratis | <span className="badge-premium">Premium</span> |
+|---|---|---|
+| **Regels per kanaal** | 1 (het eerste ingestelde kanaal) | 20 kanalen of categorieën |
+| **Categorieregel** | Nee | Ja |
+
+Zonder Premium blijven de overtollige regels bewaard, maar zijn ze niet actief.
+
+### Beschadigde bestanden {#files-disguised}
+
+Een bestand dat is hernoemd om voor een afbeelding of video door te gaan (een `.exe` die is hernoemd naar `.png`) wordt herkend: Discord kan het niet als een echte afbeelding lezen. Een toegestane lijst weigert het altijd. De optie “**Beschadigde bestanden altijd weigeren**” verwijdert het ook in alle kanalen, zelfs zonder toegestane lijst.
+
+### Sanctie {#files-sanction}
+
+Elk geweigerd bestand wordt samen met zijn bericht verwijderd. Kies bij “**Sanctie voor verwijderde berichten**” ook een sanctie voor de auteur, of “**Alleen het bericht verwijderen**”. De sanctie geldt hooguit één keer per minuut per lid.
+
+Elk verwijderd bericht wordt vastgelegd in je [moderatielogs](./moderation.mdx#logs), met het bestand, het kanaal en de extensie die de oorzaak is. De sancties verschijnen in de [sanctiegeschiedenis](./sanctions.mdx) met de reden “Bestand met een geweigerde extensie”.
+
+### Uitzonderingen {#files-ignored}
+
+Klik onderaan het scherm op “**Bewerken**” naast “**Uitzonderingen**” om de rollen en leden te kiezen wier bestanden altijd doorkomen, maximaal 25 per kiezer. Geef een kanaal liever [zijn eigen regel](#files-channels).
+
 ## ✉️ Berichten {#rules}
 
 De regels **Berichten** blokkeren woorden, regexen of de [kant-en-klare regels](#rules-catalog) van RaidProtect in berichten. Net als de [Filters van Discord](#discord) lopen ze via de AutoMod van Discord: het bericht wordt geblokkeerd voordat het wordt verstuurd.
 
-Discord accepteert maar 6 woordregels per server. RaidProtect brengt al je regels daarin onder, tot **25 regels**: “**Ruimte bij Discord**” toont hoeveel van de 6 er in gebruik zijn, ook die van andere beheerders of andere bots.
+Discord accepteert maar 6 woordregels per server. RaidProtect brengt al je regels daarin onder, tot **25 regels**: “**Ruimte bij Discord**” toont hoeveel van de 6 er in gebruik zijn, ook die van andere beheerders of andere bots. Met [Premium](/nl/premium) [past RaidProtect de regels die er niet in passen zelf toe](#rules-raidprotect).
 
 Om ze te openen klik je in de Automod op “**Configureren**” naast “**Berichten**”.
 
@@ -73,14 +119,29 @@ Klik op een regel in “**Een regel bewerken…**” om in te stellen:
 
 | Instelling | Effect |
 | --- | --- |
-| “**Toegestane woorden & uitzonderingen**” | Toegestane woorden activeren de regel nooit, ook als ze een geblokkeerd woord bevatten: maximaal 100, elk maximaal 60 tekens, jokertekens `*` geaccepteerd. Uitzonderingen zijn de rollen (maximaal 20) en de kanalen of categorieën (maximaal 25) waarvan de berichten doorkomen. Een categorie dekt al haar kanalen. Discord kan geen afzonderlijk lid uitzonderen: alleen rollen en kanalen kunnen worden uitgezonderd. |
+| “**Toegestane woorden & uitzonderingen**” | Toegestane woorden activeren de regel nooit, ook als ze een geblokkeerd woord bevatten: maximaal 100, elk maximaal 60 tekens, jokertekens `*` geaccepteerd. Uitzonderingen zijn de rollen en de kanalen of categorieën (maximaal 25 van elk) waarvan de berichten doorkomen. Een categorie dekt al haar kanalen. Discord accepteert 20 rollen per regel: daarboven moet de regel [door RaidProtect worden toegepast](#rules-raidprotect). Een afzonderlijk lid kan niet worden uitgezonderd. |
 | “**Naam, bericht en reden**” | De naam van de regel, het bericht dat de auteur van het geblokkeerde bericht ziet in plaats van dat van Discord, en de reden die bij de sancties komt. Een eigen bericht voor de regel kost haar een van de 6 regels van Discord, die ze alleen deelt met regels die hetzelfde bericht hebben. |
 | “**Sanctie**” | De sanctie van RaidProtect wanneer de regel een bericht blokkeert. Een nieuwe regel begint met een time-out van 10 minuten. “**Geen, alleen bericht geblokkeerd**” sanctioneert niet. Als meerdere regels hetzelfde bericht blokkeren, geldt de zwaarste sanctie. |
-| “**Voorbeelden**” | Berichten die de regel moet blokkeren, en andere, vergelijkbare, die hij moet doorlaten. Maximaal 10 in elke lijst. |
+| “**Voorbeelden**” | Berichten die de regel moet blokkeren, en andere, vergelijkbare, die hij moet doorlaten. Maximaal 10 in elke lijst. Als een bericht dat door moet komen wordt geblokkeerd, noemt het scherm het woord of de regex die dat veroorzaakt. |
 
-Onder de beschrijving van de regel zegt “**Uitvoering**” waar ze draait: “**Discord, regel “Berichten”**”, of “**Niet toegepast**” met de reden (de 6 regels van Discord zijn vol, te veel uitzonderingen, een patroon dat Discord niet kan lezen).
+Onder de beschrijving van de regel zegt een regel tekst waar ze draait: “**Discord, regel “Berichten”**”, “**RaidProtect**” met Premium, of “**Niet toegepast**” met de reden (de 6 regels van Discord zijn vol, te veel uitzonderingen, een patroon dat Discord niet kan lezen).
 
-Als de 6 regels van Discord vol zijn, gaan de plaatsen naar de oudste regels. De lijst meldt dat: schakel een regel uit die kan wachten, en haar plaats gaat bij het opslaan naar de volgende. Als een overgenomen regel geen plaats vindt, waarschuwt het scherm dat het origineel uit Discord wordt verwijderd zonder vervangen te worden: maak plaats voor de regel, of haal haar weg om het origineel te houden.
+Als de 6 regels van Discord vol zijn, gaan de plaatsen naar de oudste regels. Zonder Premium meldt de lijst dat: schakel een regel uit die kan wachten, en haar plaats gaat bij het opslaan naar de volgende. Als een overgenomen regel geen plaats vindt, waarschuwt het scherm dat het origineel uit Discord wordt verwijderd zonder vervangen te worden: maak plaats voor de regel, of haal haar weg om het origineel te houden.
+
+### Regels toegepast door RaidProtect <span className="badge-premium">Premium</span> {#rules-raidprotect}
+
+Met [Premium](/nl/premium) wordt een regel die niet bij Discord past door RaidProtect toegepast, met dezelfde woorden, dezelfde uitzonderingen en dezelfde sanctie. Dat gebeurt wanneer:
+
+- de 6 woordregels van Discord vol zijn;
+- de regel meer dan 20 rollen uitzondert;
+- Discord het patroon niet kan lezen;
+- een [profielregel](#profile-raidprotect) eigen uitzonderingen heeft, of de profielregel van de server van een beheerder of een andere bot is.
+
+Discord blokkeert een bericht voordat het wordt verstuurd. RaidProtect verwijdert het meteen erna, en controleert ook bewerkte berichten. Leden met de machtiging **Beheerder** of **Server beheren** worden nooit geraakt, net als bij Discord.
+
+“**Uitvoeringsbudget**”, bovenaan de lijst, toont het deel dat deze regels al gebruiken. Een regel die het budget zou overschrijden, wordt geweigerd: maak de regel lichter of schakel een andere uit. Als een regel te zwaar wordt om te controleren, schakelt RaidProtect de regel uit en meldt het scherm van de regel dat: wijzig het patroon om de regel opnieuw te starten.
+
+Als de server Premium verliest, blijven deze regels bewaard, maar worden ze niet meer toegepast.
 
 ### Controles vóór het opslaan {#rules-checks}
 
@@ -105,55 +166,6 @@ RaidProtect heeft de machtiging **Server beheren** nodig om zijn AutoMod-regels 
 RaidProtect wijzigt geen woordregels die door een beheerder of een andere bot zijn gemaakt. Ze staan in “**Regels van andere beheerders**”.
 
 Kies er een in “**Een regel overnemen…**” om hem vanuit RaidProtect te beheren: hij wordt één regel, met zijn woorden, regexen, uitzonderingen en bericht, en het origineel wordt verwijderd zodra de regels van RaidProtect zijn aangemaakt.
-
-## 👤 Ledenprofielen {#profile}
-
-De regels **Ledenprofielen** herkennen namen die problemen geven: symbolen om bovenaan de ledenlijst te komen, gestileerde letters, andere alfabetten, of woorden en regexen naar keuze. Het lid wordt **door Discord in quarantaine gezet**: zolang de naam overeenkomt, kan het lid niet meer schrijven, reageren of een spraakkanaal betreden. De quarantaine wordt opgeheven zodra de naam verandert.
-
-Discord accepteert maar **één profielregel per server**, van maximaal 10 regexen en 1.000 woorden. RaidProtect brengt al je profielregels daarin onder, tot **10 regels**: “**Profielregel van Discord**” toont de gebruikte ruimte.
-
-Om ze te openen klik je in de Automod op “**Configureren**” naast “**Ledenprofielen**”.
-
-<Settings start="profileRules" />
-
-### Een regel toevoegen {#profile-add}
-
-Kies het type regel in het menu “**Een regel toevoegen…**”:
-
-| Type | Wat de regel herkent |
-| --- | --- |
-| **Woordenlijst** | Namen die een van de woorden bevatten. Dezelfde grenzen en dezelfde jokertekens als bij [berichten](#rules-add). |
-| **Regex** | Namen waarin een van de regexen een fragment vindt. Maximaal 10, in het dialect van Discord. |
-| **Namen bovenaan de lijst** | Namen die met een symbool beginnen (`!`, `.`, `(`…) om bovenaan de ledenlijst te komen. |
-| **Speciale tekens in de naam** | Namen in gestileerde letters (𝓐, Ⓐ, Ａ, ᴀ), die aan de zoekfunctie en de filters ontsnappen. |
-| **Toegestane alfabetten in de naam** | Namen in een ander alfabet dan de gekozen (Latijns, Cyrillisch, Grieks, Hebreeuws, Arabisch, Koreaans, Japans, Chinees, Thai, Indiaas). Cijfers, leestekens en emoji's komen altijd door. |
-
-De laatste drie zijn kant-en-klare regels, onderhouden door RaidProtect zoals die van de [berichten](#rules-catalog).
-
-### Gemeenschappelijke instellingen {#profile-common}
-
-Omdat Discord maar één profielregel heeft, gelden twee instellingen voor al je profielregels:
-
-| Instelling | Effect |
-| --- | --- |
-| “**Uitgezonderde rollen**” | Hun leden worden nooit om hun naam in quarantaine gezet. Maximaal 20 rollen. |
-| “**Rol voor naamswijziging**” | Wordt gegeven aan leden in quarantaine en weggehaald zodra hun naam is aangepast. Geef hem de machtiging **Bijnaam wijzigen** zodat ze hun naam zelf kunnen aanpassen. |
-
-Een profielregel kan geen eigen uitzonderingen hebben: stel ze hier in.
-
-:::warning
-Om de rol voor naamswijziging te geven heeft RaidProtect de machtiging **Rollen beheren** nodig, en zijn rol moet boven de rol voor naamswijziging staan. Het scherm waarschuwt als er iets ontbreekt.
-:::
-
-### Instellingen van een regel {#profile-settings}
-
-Klik op een regel in “**Een regel bewerken…**” om haar naam, reden en voorbeelden in te stellen. Een woord- of regexregel kan ook een “**Extra sanctie**” bovenop de quarantaine opleggen, met de reden als motief. “**Geen, alleen quarantaine**” sanctioneert niet. De kant-en-klare regels zetten in quarantaine, zonder sanctie.
-
-Profielregels doorlopen dezelfde [controles](#rules-checks) en hetzelfde [opslaan](#rules-save) als de regels voor berichten.
-
-### Profielregel van een beheerder {#profile-adopt}
-
-Als een beheerder of een andere bot de profielregel van de server al heeft gemaakt, neemt die de enige plaats in: je regels passen er niet bij zolang hij bestaat. Kies hem in “**De regel overnemen…**”: zijn woorden en regexen worden jouw regels, zijn uitgezonderde rollen gaan naar de gemeenschappelijke instellingen, en het origineel wordt bij het opslaan verwijderd, vlak voordat die van RaidProtect wordt aangemaakt.
 
 ## 🔗 Andere servers {#servers}
 
@@ -251,51 +263,74 @@ Om alleen de uitnodigingen van je partners toe te staan, zet je “**Uitnodiging
 
 Elke sanctie en elke quarantaine wordt vastgelegd in je [moderatielogs](./moderation.mdx#logs), met de betrokken server en het betrokken kanaal. Een bericht dat zonder sanctie is verwijderd (“**Alleen het bericht verwijderen**”) wordt ook vastgelegd. De sancties verschijnen in de [sanctiegeschiedenis](./sanctions.mdx), met de redenen “Uitnodiging voor een server geweigerd”, “Vrienden- of groepsuitnodiging geweigerd” (Premium), “Doorgestuurd bericht, kanaal- of evenementlink van een server geweigerd” of “Servertag geweigerd”.
 
-## 📎 Bestandsextensies {#files}
+## 👤 Ledenprofielen {#profile}
 
-Het filter **Bestandsextensies** verwijdert bestanden waarvan de extensie wordt geweigerd. Je kunt bepaalde extensies blokkeren (blokkeerlijst) of alleen bepaalde toestaan (toegestane lijst), voor de hele server of kanaal per kanaal. Je team (machtigingen **Server beheren** of **Berichten beheren**) wordt nooit geviseerd.
+De regels **Ledenprofielen** herkennen namen die problemen geven: symbolen om bovenaan de ledenlijst te komen, gestileerde letters, andere alfabetten, of woorden en regexen naar keuze. Het lid wordt **door Discord in quarantaine gezet**: zolang de naam overeenkomt, kan het lid niet meer schrijven, reageren of een spraakkanaal betreden. De quarantaine wordt opgeheven zodra de naam verandert.
 
-Bestanden in een doorgestuurd bericht tellen ook mee, en een thread volgt de regels van zijn kanaal.
+Discord accepteert maar **één profielregel per server**, van maximaal 10 regexen en 1.000 woorden. RaidProtect brengt al je profielregels daarin onder, tot **10 regels**: “**Profielregel van Discord**” toont de gebruikte ruimte. Met [Premium](/nl/premium) [past RaidProtect de regels die er niet in passen zelf toe](#profile-raidprotect).
 
-### Configuratie {#files-config}
+Om ze te openen klik je in de Automod op “**Configureren**” naast “**Ledenprofielen**”.
 
-1. Klik in de Automod op “**Configureren**” naast “**Bestanden**” (het filter Bestandsextensies).
-2. Schakel het filter in met de schakelaar rechtsboven.
-3. Kies onder “**Hele server**” een modus: “**Uitgeschakeld**”, “**Blokkeerlijst**” of “**Toegestane lijst**”.
-4. Vink **groepen** aan (Uitvoerbare bestanden, Afbeeldingen, Video's, Audio, Archieven, Documenten) en/of vul andere extensies in, gescheiden door komma's, bijvoorbeeld `exe, msi`. De punt is optioneel. Een regel accepteert maximaal 50 vrije extensies, naast de groepen.
+<Settings start="profileRules" />
 
-<Settings start="files" />
+### Een regel toevoegen {#profile-add}
+
+Kies het type regel in het menu “**Een regel toevoegen…**”:
+
+| Type | Wat de regel herkent |
+| --- | --- |
+| **Woordenlijst** | Namen die een van de woorden bevatten. Dezelfde grenzen en dezelfde jokertekens als bij [berichten](#rules-add). |
+| **Regex** | Namen waarin een van de regexen een fragment vindt. Maximaal 10, in het dialect van Discord. |
+| **Hoisting** | Namen die met een symbool beginnen (`!`, `.`, `(`…) om bovenaan de ledenlijst te komen. |
+| **Speciale tekens in de naam** | Namen in gestileerde letters (𝓐, Ⓐ, Ａ, ᴀ), die aan de zoekfunctie en de filters ontsnappen. |
+| **Toegestane alfabetten in de naam** | Namen in een ander alfabet dan de gekozen (Latijns, Cyrillisch, Grieks, Hebreeuws, Arabisch, Koreaans, Japans, Chinees, Thai, Indiaas). Cijfers, leestekens en emoji's komen altijd door. |
+
+De laatste drie zijn kant-en-klare regels, onderhouden door RaidProtect zoals die van de [berichten](#rules-catalog).
+
+### Uitgezonderde rollen en hernoemrol {#profile-common}
+
+Twee instellingen gelden voor al je profielregels. Je kiest ze bovenaan het scherm “**Ledenprofielen**”:
+
+| Instelling | Effect |
+| --- | --- |
+| “**Vrijgestelde rollen**” | Hun leden worden nooit om hun naam in quarantaine gezet. Maximaal 20 rollen. |
+| “**Hernoemrol**” | Wordt gegeven aan leden in quarantaine en weggehaald zodra hun naam is aangepast. Met de machtiging **Bijnaam wijzigen** kunnen ze hun naam zelf aanpassen. “**Maak er een voor mij aan**” maakt een rol aan die alleen deze machtiging heeft. |
 
 :::warning
-Een toegestane lijst zonder extensie accepteert geen enkel bestand: elk verstuurd bestand wordt verwijderd.
+Om de hernoemrol te geven heeft RaidProtect de machtiging **Rollen beheren** nodig, en zijn rol moet boven de hernoemrol staan. Een rol met moderatiemachtigingen, of die door een integratie wordt beheerd, wordt nooit gegeven. Het scherm waarschuwt als er een probleem is.
 :::
 
-### Regels per kanaal en per categorie {#files-channels}
+### Instellingen van een regel {#profile-settings}
 
-Kies in de kiezer “**Een kanaal toevoegen, wijzigen of verwijderen**” de optie “**Kanaal toevoegen**” om een regel te geven aan een kanaal, een thread of een categorie, of kies een kanaal dat al is ingesteld om zijn regel te wijzigen. Om een regel te verwijderen, kies je de modus “**Verwijderen**”. Een categorieregel geldt voor al haar kanalen.
+Klik op een regel in “**Een regel bewerken…**” om haar naam, reden, toegestane woorden en, voor een woord- of regexregel, haar voorbeelden in te stellen. Een woord- of regexregel kan ook een “**Extra sanctie**” bovenop de quarantaine opleggen, met de reden als motief. “**Geen, alleen quarantaine**” sanctioneert niet. De kant-en-klare regels zetten in quarantaine, zonder sanctie.
 
-De regels tellen op, behalve voor een extensie die door meerdere regels wordt genoemd: dan beslist de **meest specifieke** regel (kanaal, dan categorie, dan server). Een `.exe` die in een kanaal is toegestaan, komt bijvoorbeeld door ondanks de blokkeerlijst van de server. Een extensie die geen enkele regel noemt, gaat door alle regels heen.
+Profielregels doorlopen dezelfde [controles](#rules-checks) en hetzelfde [opslaan](#rules-save) als de regels voor berichten.
 
-| | Gratis | <span className="badge-premium">Premium</span> |
-|---|---|---|
-| **Regels per kanaal** | 1 (het eerste ingestelde kanaal) | 20 kanalen of categorieën |
-| **Categorieregel** | Nee | Ja |
+### Automatisch hernoemen <span className="badge-premium">Premium</span> {#profile-rename}
 
-Zonder Premium blijven de overtollige regels bewaard, maar zijn ze niet actief.
+Met [Premium](/nl/premium) kan RaidProtect zelf de bijnaam aanpassen van een lid in quarantaine, waardoor de quarantaine wordt opgeheven. De schakelaar “**Automatisch hernoemen**” staat op het scherm van elk van de drie kant-en-klare regels:
 
-### Beschadigde bestanden {#files-disguised}
+| Regel | Wat RaidProtect doet |
+| --- | --- |
+| **Hoisting** | Haalt de symbolen aan het begin van de bijnaam weg. |
+| **Speciale tekens in de naam** | Vervangt gestileerde letters door gewone letters. |
+| **Toegestane alfabetten in de naam** | Haalt de letters uit andere alfabetten weg, of neemt een andere naam van het lid over (de weergavenaam of de gebruikersnaam). |
 
-Een bestand dat is hernoemd om voor een afbeelding of video door te gaan (een `.exe` die is hernoemd naar `.png`) wordt herkend: Discord kan het niet als een echte afbeelding lezen. Een toegestane lijst weigert het altijd. De optie “**Beschadigde bestanden altijd weigeren**” verwijdert het ook in alle kanalen, zelfs zonder toegestane lijst.
+Een lid wordt pas hernoemd nadat de regel het in quarantaine heeft gezet. Als er geen geschikte naam kan worden gevonden, krijgt het lid in plaats daarvan de [hernoemrol](#profile-common).
 
-### Sanctie {#files-sanction}
+:::warning
+RaidProtect heeft de machtiging **Bijnamen beheren** nodig om een lid te hernoemen. Zonder die machtiging is het hernoemen gepauzeerd en meldt het scherm dat.
+:::
 
-Elk geweigerd bestand wordt samen met zijn bericht verwijderd. Kies bij “**Sanctie voor verwijderde berichten**” ook een sanctie voor de auteur, of “**Alleen het bericht verwijderen**”. De sanctie geldt hooguit één keer per minuut per lid.
+### Profielregels toegepast door RaidProtect <span className="badge-premium">Premium</span> {#profile-raidprotect}
 
-Elk verwijderd bericht wordt vastgelegd in je [moderatielogs](./moderation.mdx#logs), met het bestand, het kanaal en de extensie die de oorzaak is. De sancties verschijnen in de [sanctiegeschiedenis](./sanctions.mdx) met de reden “Bestand met een geweigerde extensie”.
+Met [Premium](/nl/premium) kan een profielregel eigen uitgezonderde rollen hebben, naast die van alle regels: klik op het scherm van de regel op “**Bewerken**” naast “**Toegestane woorden & uitzonderingen**”. Discord kan dat niet, dus past RaidProtect deze regel zelf toe, net als de regels die niet in de profielregel van Discord passen.
 
-### Uitzonderingen {#files-ignored}
+De namen van leden worden gecontroleerd wanneer ze lid worden van de server en bij elke wijziging. Een geweigerde naam zet het lid in quarantaine met de [jailrol](./sanctions.mdx#jail), en die wordt opgeheven zodra de naam geen probleem meer geeft. Zonder ingestelde jailrol zetten deze regels niemand in quarantaine: het scherm meldt dat.
 
-Klik onderaan het scherm op “**Bewerken**” naast “**Uitzonderingen**” om de rollen en leden te kiezen wier bestanden altijd doorkomen, maximaal 25 per kiezer. Geef een kanaal liever [zijn eigen regel](#files-channels).
+### Profielregel van een beheerder {#profile-adopt}
+
+Als een beheerder of een andere bot de profielregel van de server al heeft gemaakt, neemt die de enige plaats in: je regels passen er niet bij zolang hij bestaat (met Premium [past RaidProtect ze toe](#profile-raidprotect)). Kies hem in “**De regel overnemen…**”: zijn woorden en regexen worden jouw regels, zijn uitgezonderde rollen gelden voortaan voor al je profielregels, en het origineel wordt bij het opslaan verwijderd, vlak voordat die van RaidProtect wordt aangemaakt.
 
 ## 🛡️ Filters van Discord {#discord}
 
@@ -320,6 +355,7 @@ RaidProtect heeft de machtiging **Server beheren** nodig om de AutoMod-regels va
 
 - “**Lijsten van Discord**”: vink de lijsten aan die je wilt blokkeren: “**Grof taalgebruik**”, “**Seksuele inhoud**” en “**Scheldwoorden en beledigingen**”. De laatste twee zijn standaard aangevinkt.
 - “**Toegestane woorden**”: woorden die nooit worden geblokkeerd, ook niet als ze op een lijst staan. Eén woord per regel of gescheiden door komma's, maximaal 60 tekens per woord en maximaal 1.000 woorden. De jokertekens `*` van Discord worden geaccepteerd.
+- “**Door RaidProtect toegestane woorden**”: woorden die de lijsten van Discord ten onrechte blokkeren in de taal van de server. Voor het Frans staat een lijst “retard” (Frans voor “vertraging”) en alle vormen ervan toe. Vink de lijst aan in het venster met toegestane woorden. RaidProtect houdt deze lijsten bij: ze volgen de nieuwste versie met [Premium](/nl/premium), of wanneer je zonder Premium op “**Regels bijwerken**” klikt.
 - “**Meest geblokkeerde woorden**” <span className="badge-premium">Premium</span>: de 20 woorden uit de lijsten van Discord die de afgelopen 30 dagen de meeste berichten hebben geblokkeerd. Kies ze in “**Toestaan**” om ze aan je toegestane woorden toe te voegen. RaidProtect bewaart alleen het woord, nooit het bericht.
 
 ### Gemeenschappelijke instellingen {#discord-common}
