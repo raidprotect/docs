@@ -3,6 +3,8 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 
 const FILE = new URL('../src/components/TierBadge/styles.module.css', import.meta.url);
+// Badge Premium des titres, du sommaire et de la sidebar de la doc (CSS global).
+const DOC_FILE = new URL('../src/css/custom.css', import.meta.url);
 const f = (n) => +n.toFixed(2);
 const ease = (t) => (t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t));
 
@@ -26,6 +28,11 @@ function shine(t) {
   return `translateX(${f(x)}px)`;
 }
 
+// Même reflet, en pourcentage de la largeur du badge de la doc.
+function docShine(t) {
+  return shine(t).replace(/translateX\((-?[\d.]+)px\)/, (_, x) => `translateX(${f(x * 0.8)}%)`);
+}
+
 function keyframes(name, fn, duration, steps = 48) {
   let out = `@keyframes ${name} {`;
   for (let i = 0; i <= steps; i++) out += ` ${f((i / steps) * 100)}% { transform: ${fn((i / steps) * duration)}; }`;
@@ -39,8 +46,17 @@ const block = [
   keyframes('shine', shine, DURATIONS.shine, 36),
 ].join('\n');
 
-const css = readFileSync(FILE, 'utf8');
+const docBlock = [
+  keyframes('rp-badge-wobble', wobble, DURATIONS.wobble),
+  keyframes('rp-badge-shine', docShine, DURATIONS.shine, 36),
+].join('\n');
+
 const start = '/* keyframes:start */', end = '/* keyframes:end */';
-const a = css.indexOf(start), b = css.indexOf(end);
-writeFileSync(FILE, `${css.slice(0, a + start.length)}\n${block}\n${css.slice(b)}`);
+function inject(file, content) {
+  const css = readFileSync(file, 'utf8');
+  const a = css.indexOf(start), b = css.indexOf(end);
+  writeFileSync(file, `${css.slice(0, a + start.length)}\n${content}\n${css.slice(b)}`);
+}
+inject(FILE, block);
+inject(DOC_FILE, docBlock);
 console.log('ok');
