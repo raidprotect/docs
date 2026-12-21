@@ -257,6 +257,9 @@
 }
 
 .offerName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0 0 6px 0;
   font-family: var(--ifm-heading-font-family);
   color: #fff;
@@ -371,4 +374,9 @@
     grid-template-columns: minmax(0, 1fr);
     max-width: 460px;
   }
+}
+
+.offerBadge {
+  width: 28px;
+  height: 28px;
 }

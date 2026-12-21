@@ -3,6 +3,7 @@ import Layout from '@theme/Layout';
 import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {localizedRedirectUrl} from '@site/src/utils/links';
+import TierBadge from '@site/src/components/TierBadge';
 import styles from './business.module.css';
 
 type Brand = {name: string; logo?: string; url?: string};
@@ -479,9 +480,12 @@ export default function Business(): ReactNode {
       })}>
       <main className={styles.page}>
         {/* HERO */}
-        <section className={styles.hero}>
+        <section className={styles.hero} data-tier-hover>
           <div className={styles.container}>
-            <span className={styles.eyebrow}>RaidProtect Business</span>
+            <span className={styles.eyebrow}>
+              <TierBadge tier="business" className={styles.eyebrowBadge} />
+              RaidProtect Business
+            </span>
             <h1 className={styles.title}>
               <Translate id="business.hero.title" description="Business hero title, first line">
                 Bien plus qu’un bot :
