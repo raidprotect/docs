@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "Το RaidProtect διορθώνει τα ψευδώνυμα",
+      title: "Το AutoMod είναι πλήρες",
       items: [
-        "Η [αυτόματη μετονομασία](/docs/features/automod#profile-rename) διορθώνει το ψευδώνυμο των μελών που μπήκαν σε καραντίνα λόγω του ονόματός τους (Premium).",
-        "Όταν οι θέσεις στο Discord είναι γεμάτες, το RaidProtect [εφαρμόζει το ίδιο τους κανόνες σας](/docs/features/automod#rules-raidprotect) (Premium).",
         "Ο [ρόλος μετονομασίας](/docs/features/automod#profile-common) επιλέγεται στην οθόνη των προφίλ, και το RaidProtect μπορεί να τον δημιουργήσει για εσάς.",
         "Οι [λέξεις που επιτρέπονται από το RaidProtect](/docs/features/automod#discord-words) αφήνουν να περνούν όσες το Discord αποκλείει εσφαλμένα.",
+        "Η [αυτόματη μετονομασία](/docs/features/automod#profile-rename) διορθώνει το ψευδώνυμο των μελών που μπήκαν σε καραντίνα λόγω του ονόματός τους (Premium).",
+        "Όταν οι θέσεις στο Discord είναι γεμάτες, το RaidProtect [εφαρμόζει το ίδιο τους κανόνες σας](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
   },

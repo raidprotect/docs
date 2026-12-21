@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "RaidProtect memperbaiki nama panggilan",
+      title: "AutoMod sudah lengkap",
       items: [
-        "[Penggantian nama otomatis](/docs/features/automod#profile-rename) memperbaiki nama panggilan anggota yang dikarantina karena namanya (Premium).",
-        "Saat slot di Discord penuh, RaidProtect [menerapkan sendiri aturanmu](/docs/features/automod#rules-raidprotect) (Premium).",
         "[Peran penggantian nama](/docs/features/automod#profile-common) dipilih di layar profil, dan RaidProtect bisa membuatkannya untukmu.",
         "[Kata yang diizinkan RaidProtect](/docs/features/automod#discord-words) meloloskan kata yang keliru diblokir Discord.",
+        "[Penggantian nama otomatis](/docs/features/automod#profile-rename) memperbaiki nama panggilan anggota yang dikarantina karena namanya (Premium).",
+        "Saat slot di Discord penuh, RaidProtect [menerapkan sendiri aturanmu](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
   },

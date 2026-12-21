@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "RaidProtect retter kallenavn",
+      title: "AutoMod er komplett",
       items: [
-        "[Automatisk omdøping](/docs/features/automod#profile-rename) retter kallenavnet til medlemmer som er satt i karantene på grunn av navnet (Premium).",
-        "Når plassene hos Discord er fulle, [bruker RaidProtect reglene dine selv](/docs/features/automod#rules-raidprotect) (Premium).",
         "[Rollen for navnebytte](/docs/features/automod#profile-common) velges på profilskjermen, og RaidProtect kan opprette den for deg.",
         "[Ord tillatt av RaidProtect](/docs/features/automod#discord-words) slipper gjennom det Discord feilaktig blokkerer.",
+        "[Automatisk omdøping](/docs/features/automod#profile-rename) retter kallenavnet til medlemmer som er satt i karantene på grunn av navnet (Premium).",
+        "Når plassene hos Discord er fulle, [bruker RaidProtect reglene dine selv](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
   },

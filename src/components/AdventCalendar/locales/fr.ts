@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "RaidProtect corrige les pseudos",
+      title: "L'AutoMod est complet",
       items: [
-        "Le [renommage automatique](/docs/features/automod#profile-rename) corrige le pseudo des membres mis en quarantaine pour leur nom (Premium).",
-        "Quand les places de Discord sont pleines, RaidProtect [applique vos règles lui-même](/docs/features/automod#rules-raidprotect) (Premium).",
         "Le [rôle de renommage](/docs/features/automod#profile-common) se choisit sur l'écran des profils, et RaidProtect peut le créer pour vous.",
         "Les [mots autorisés par RaidProtect](/docs/features/automod#discord-words) laissent passer ceux que Discord bloque à tort.",
+        "Le [renommage automatique](/docs/features/automod#profile-rename) corrige le pseudo des membres mis en quarantaine pour leur nom (Premium).",
+        "Quand les places de Discord sont pleines, RaidProtect [applique vos règles lui-même](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
   },

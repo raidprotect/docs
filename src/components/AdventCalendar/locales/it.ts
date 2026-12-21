@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "RaidProtect corregge i nickname",
+      title: "L'AutoMod è completo",
       items: [
-        "La [rinomina automatica](/docs/features/automod#profile-rename) corregge il nickname dei membri messi in quarantena per il nome (Premium).",
-        "Quando i posti su Discord sono pieni, RaidProtect [applica direttamente le tue regole](/docs/features/automod#rules-raidprotect) (Premium).",
         "Il [ruolo di rinomina](/docs/features/automod#profile-common) si sceglie nella schermata dei profili, e RaidProtect può crearlo per te.",
         "Le [parole consentite da RaidProtect](/docs/features/automod#discord-words) lasciano passare quelle che Discord blocca a torto.",
+        "La [rinomina automatica](/docs/features/automod#profile-rename) corregge il nickname dei membri messi in quarantena per il nome (Premium).",
+        "Quando i posti su Discord sono pieni, RaidProtect [applica direttamente le tue regole](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
   },

@@ -6,18 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
 
-## 3.15.0 자동 이름 변경 (2026년 12월 21일) {#3-15-0}
+## 3.15.0 Automod Update (2026년 12월 21일) {#3-15-0}
 
-어드벤트 캘린더 21일 차에 RaidProtect가 별명을 고치고, Discord가 받지 못하는 규칙을 직접 적용해요.
+어드벤트 캘린더 21일 차에 AutoMod가 완성됐어요.
 
+- 제외 역할과 [이름 변경 역할](./features/automod.md#profile-common)을 멤버 프로필 화면에서 바로 골라요. 이름 변경 역할은 RaidProtect가 대신 만들어 줄 수도 있어요.
+- [RaidProtect 허용 단어](./features/automod.md#discord-words): Discord가 잘못 차단하는 단어 목록으로, 신고된 단어에서 체크해요. 첫 번째 목록은 프랑스어로 ‘늦음’을 뜻하는 “retard”와 그 변형을 허용해요.
 - [자동 이름 변경](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>: 프로필 규칙이 멤버를 격리하면 RaidProtect가 별명을 고쳐요(앞에 붙은 기호, 꾸민 글자, 다른 문자 체계). 규칙마다 따로 켜요.
 - [RaidProtect가 적용하는 규칙](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>: Discord의 자리가 다 찼거나 규칙에 예외가 너무 많으면 RaidProtect가 직접 적용해요.
 - 프로필 규칙마다 [자체 제외 역할](./features/automod.md#profile-raidprotect)을 둘 수 있어요 <span className="badge-premium">Premium</span>.
-- 제외 역할과 [이름 변경 역할](./features/automod.md#profile-common)을 멤버 프로필 화면에서 바로 골라요. 이름 변경 역할은 RaidProtect가 대신 만들어 줄 수도 있어요.
-- [RaidProtect 허용 단어](./features/automod.md#discord-words): Discord가 잘못 차단하는 단어 목록으로, 신고된 단어에서 체크해요. 첫 번째 목록은 프랑스어로 ‘늦음’을 뜻하는 “retard”와 그 변형을 허용해요.
 - [예시](./features/automod.md#rules-settings): 통과시켜야 하는 메시지가 차단되면, 원인이 된 단어나 정규식이 화면에 나와요.
 - [Automod](./features/automod.md): 필터가 새 순서(이미지, 파일, 메시지, 다른 서버, 멤버 프로필, Discord 필터)로 표시되고, 기본 제공 규칙마다 아이콘이 생겼어요. “목록 맨 위 이름” 규칙의 이름은 이제 “Hoisting”이에요.
 - [로그](./features/logs.md#families): 이모지가 생성되거나 수정되면 로그 옆에 그 이미지가 표시돼요.
+- [17](#3-11-0)일, [19](#3-13-0)일, [20](#3-14-0)일 차 AutoMod 새 기능의 마지막 수정이 들어갔어요.
 - 속도를 높이고 오류를 줄이는 수정이 들어갔어요.
 
 ## 3.14.0 멤버 프로필 (2026년 12월 20일) {#3-14-0}

@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "RaidProtect 会修正昵称",
+      title: "AutoMod 已全部完成",
       items: [
-        "[自动改名](/docs/features/automod#profile-rename)会修正因名称被隔离的成员的昵称（Premium）。",
-        "当 Discord 的名额已满时，RaidProtect 会[自己执行您的规则](/docs/features/automod#rules-raidprotect)（Premium）。",
         "[改名身份组](/docs/features/automod#profile-common)可在资料界面中选择，RaidProtect 也可以为您创建。",
         "[RaidProtect 允许的词语](/docs/features/automod#discord-words)会放行被 Discord 误拦的词语。",
+        "[自动改名](/docs/features/automod#profile-rename)会修正因名称被隔离的成员的昵称（Premium）。",
+        "当 Discord 的名额已满时，RaidProtect 会[自己执行您的规则](/docs/features/automod#rules-raidprotect)（Premium）。",
       ],
     },
   },

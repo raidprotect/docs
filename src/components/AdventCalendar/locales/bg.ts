@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "RaidProtect поправя прякорите",
+      title: "AutoMod е завършен",
       items: [
-        "[Автоматичното преименуване](/docs/features/automod#profile-rename) поправя прякора на членовете под карантина заради името си (Premium).",
-        "Когато местата в Discord са заети, RaidProtect [прилага правилата ти сам](/docs/features/automod#rules-raidprotect) (Premium).",
         "[Ролята за преименуване](/docs/features/automod#profile-common) се избира на екрана с профилите и RaidProtect може да я създаде вместо теб.",
         "[Думите, разрешени от RaidProtect](/docs/features/automod#discord-words), пропускат това, което Discord блокира погрешно.",
+        "[Автоматичното преименуване](/docs/features/automod#profile-rename) поправя прякора на членовете под карантина заради името си (Premium).",
+        "Когато местата в Discord са заети, RaidProtect [прилага правилата ти сам](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
   },

@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "RaidProtect korjaa lempinimet",
+      title: "AutoMod on valmis",
       items: [
-        "[Automaattinen uudelleennimeäminen](/docs/features/automod#profile-rename) korjaa nimensä vuoksi karanteeniin asetettujen jäsenten lempinimet (Premium).",
-        "Kun Discordin paikat ovat täynnä, RaidProtect [soveltaa sääntöjäsi itse](/docs/features/automod#rules-raidprotect) (Premium).",
         "[Uudelleennimeämisrooli](/docs/features/automod#profile-common) valitaan profiilien näytöllä, ja RaidProtect voi luoda sen puolestasi.",
         "[RaidProtectin sallimat sanat](/docs/features/automod#discord-words) päästävät läpi sen, minkä Discord estää virheellisesti.",
+        "[Automaattinen uudelleennimeäminen](/docs/features/automod#profile-rename) korjaa nimensä vuoksi karanteeniin asetettujen jäsenten lempinimet (Premium).",
+        "Kun Discordin paikat ovat täynnä, RaidProtect [soveltaa sääntöjäsi itse](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
   },

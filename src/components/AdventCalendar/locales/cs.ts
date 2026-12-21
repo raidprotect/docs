@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "RaidProtect opravuje přezdívky",
+      title: "AutoMod je kompletní",
       items: [
-        "[Automatické přejmenování](/docs/features/automod#profile-rename) opraví přezdívku členům, kteří jsou kvůli jménu v karanténě (Premium).",
-        "Když jsou místa v Discordu obsazená, RaidProtect [uplatňuje vaše pravidla sám](/docs/features/automod#rules-raidprotect) (Premium).",
         "[Role pro přejmenování](/docs/features/automod#profile-common) se vybírá na obrazovce profilů a RaidProtect ji může vytvořit za vás.",
         "[Slova povolená RaidProtectem](/docs/features/automod#discord-words) propustí to, co Discord blokuje neprávem.",
+        "[Automatické přejmenování](/docs/features/automod#profile-rename) opraví přezdívku členům, kteří jsou kvůli jménu v karanténě (Premium).",
+        "Když jsou místa v Discordu obsazená, RaidProtect [uplatňuje vaše pravidla sám](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
   },

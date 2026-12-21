@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "RaidProtect korrigiert die Spitznamen",
+      title: "Der AutoMod ist komplett",
       items: [
-        "Die [automatische Umbenennung](/docs/features/automod#profile-rename) korrigiert den Spitznamen von Mitgliedern, die wegen ihres Namens unter Quarantäne stehen (Premium).",
-        "Wenn die Plätze bei Discord voll sind, [wendet RaidProtect Ihre Regeln selbst an](/docs/features/automod#rules-raidprotect) (Premium).",
         "Die [Umbenennungsrolle](/docs/features/automod#profile-common) wird auf dem Bildschirm der Profile gewählt, und RaidProtect kann sie für Sie erstellen.",
         "Die [von RaidProtect erlaubten Wörter](/docs/features/automod#discord-words) lassen durch, was Discord zu Unrecht blockiert.",
+        "Die [automatische Umbenennung](/docs/features/automod#profile-rename) korrigiert den Spitznamen von Mitgliedern, die wegen ihres Namens unter Quarantäne stehen (Premium).",
+        "Wenn die Plätze bei Discord voll sind, [wendet RaidProtect Ihre Regeln selbst an](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
   },

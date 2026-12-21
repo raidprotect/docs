@@ -6,18 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Lihat daftar lengkap perubahan yang telah dilakukan pada RaidProtect.
 
-## 3.15.0 Penggantian nama otomatis (21/12/2026) {#3-15-0}
+## 3.15.0 Automod Update (21/12/2026) {#3-15-0}
 
-Di hari ke-21 kalender Adven, RaidProtect memperbaiki nama panggilan dan menerapkan sendiri aturan yang tidak bisa ditampung Discord.
+Di hari ke-21 kalender Adven, AutoMod sudah lengkap.
 
+- Peran yang dikecualikan dan [peran penggantian nama](./features/automod.md#profile-common) dipilih langsung di layar Profil anggota. RaidProtect bisa membuatkan peran penggantian nama untukmu.
+- [Kata yang diizinkan RaidProtect](./features/automod.md#discord-words): daftar kata yang keliru diblokir Discord, untuk dicentang di Kata ditandai. Daftar pertama mengizinkan kata bahasa Prancis “retard” (“keterlambatan”) dan bentuk-bentuknya.
 - [Penggantian nama otomatis](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>: saat aturan profil mengarantina anggota, RaidProtect memperbaiki nama panggilannya (simbol di awal, huruf bergaya, aksara lain). Fitur ini diaktifkan per aturan.
 - [Aturan yang diterapkan RaidProtect](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>: saat slot di Discord penuh atau sebuah aturan punya terlalu banyak pengecualian, RaidProtect menerapkannya sendiri.
 - Aturan profil bisa punya [peran yang dikecualikan sendiri](./features/automod.md#profile-raidprotect) <span className="badge-premium">Premium</span>.
-- Peran yang dikecualikan dan [peran penggantian nama](./features/automod.md#profile-common) dipilih langsung di layar Profil anggota. RaidProtect bisa membuatkan peran penggantian nama untukmu.
-- [Kata yang diizinkan RaidProtect](./features/automod.md#discord-words): daftar kata yang keliru diblokir Discord, untuk dicentang di Kata ditandai. Daftar pertama mengizinkan kata bahasa Prancis “retard” (“keterlambatan”) dan bentuk-bentuknya.
 - [Contoh](./features/automod.md#rules-settings): saat pesan yang harus diloloskan malah diblokir, layar menyebutkan kata atau regex penyebabnya.
 - [Automod](./features/automod.md): filter ditampilkan dengan urutan baru (Gambar, File, Pesan, Server lain, Profil anggota, Filter Discord), dan setiap aturan siap pakai punya ikonnya sendiri. Aturan “Nama di puncak daftar” sekarang bernama “Hoisting”.
 - [Log](./features/logs.md#families): gambar emoji ditampilkan di samping log saat emoji dibuat atau diubah.
+- Perbaikan terakhir untuk fitur baru AutoMod dari hari [17](#3-11-0), [19](#3-13-0) dan [20](#3-14-0).
 - Perbaikan agar lebih cepat dan menghindari error.
 
 ## 3.14.0 Profil anggota (20/12/2026) {#3-14-0}

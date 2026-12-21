@@ -6,18 +6,19 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Szczegółowa lista zmian wprowadzonych w RaidProtect.
 
-## 3.15.0 Automatyczna zmiana pseudonimu (21.12.2026) {#3-15-0}
+## 3.15.0 Automod Update (21.12.2026) {#3-15-0}
 
-W 21. dniu kalendarza adwentowego RaidProtect poprawia pseudonimy i sam stosuje reguły, których Discord nie może przyjąć.
+W 21. dniu kalendarza adwentowego AutoMod jest kompletny.
 
+- Wykluczone role i [rolę do zmiany nazwy](./features/automod.md#profile-common) wybiera się bezpośrednio na ekranie Profile członków. RaidProtect może utworzyć rolę do zmiany nazwy za Ciebie.
+- [Słowa dozwolone przez RaidProtect](./features/automod.md#discord-words): listy słów, które Discord blokuje błędnie, do zaznaczenia w Oznaczonych słowach. Pierwsza dozwala francuskie słowo „retard” („spóźnienie”) i jego formy.
 - [Automatyczna zmiana pseudonimu](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>: gdy reguła profilu obejmuje członka kwarantanną, RaidProtect poprawia jego pseudonim (symbole na początku, stylizowane litery, inne alfabety). Włącza się ją osobno dla każdej reguły.
 - [Reguły stosowane przez RaidProtect](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>: gdy miejsca w Discordzie są zajęte albo reguła ma za dużo wyjątków, RaidProtect stosuje ją sam.
 - Reguła profilu może mieć [własne wykluczone role](./features/automod.md#profile-raidprotect) <span className="badge-premium">Premium</span>.
-- Wykluczone role i [rolę do zmiany nazwy](./features/automod.md#profile-common) wybiera się bezpośrednio na ekranie Profile członków. RaidProtect może utworzyć rolę do zmiany nazwy za Ciebie.
-- [Słowa dozwolone przez RaidProtect](./features/automod.md#discord-words): listy słów, które Discord blokuje błędnie, do zaznaczenia w Oznaczonych słowach. Pierwsza dozwala francuskie słowo „retard” („spóźnienie”) i jego formy.
 - [Przykłady](./features/automod.md#rules-settings): gdy wiadomość do przepuszczenia zostaje zablokowana, ekran podaje słowo lub regex, które to spowodowały.
 - [Automod](./features/automod.md): filtry wyświetlają się w nowej kolejności (Obrazy, Pliki, Wiadomości, Inne serwery, Profile członków, Filtry Discorda), a każda gotowa reguła ma swoją ikonę. Reguła „Nazwy na górze listy” nazywa się teraz „Hoisting”.
 - [Logi](./features/logs.md#families): obraz emoji wyświetla się obok logu, gdy zostanie ono utworzone lub zmienione.
+- Ostatnie poprawki do nowości AutoMod z dni [17](#3-11-0), [19](#3-13-0) i [20](#3-14-0).
 - Poprawki dla większej szybkości i mniejszej liczby błędów.
 
 ## 3.14.0 Profile członków (20.12.2026) {#3-14-0}

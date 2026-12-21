@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "RaidProtect исправляет никнеймы",
+      title: "AutoMod полностью готов",
       items: [
-        "[Автопереименование](/docs/features/automod#profile-rename) исправляет никнейм участников, попавших в карантин из-за имени (Premium).",
-        "Когда места в Discord заняты, RaidProtect [сам применяет ваши правила](/docs/features/automod#rules-raidprotect) (Premium).",
         "[Роль для переименования](/docs/features/automod#profile-common) выбирается на экране профилей, и RaidProtect может создать её за вас.",
         "[Слова, разрешённые RaidProtect](/docs/features/automod#discord-words), пропускают то, что Discord блокирует ошибочно.",
+        "[Автопереименование](/docs/features/automod#profile-rename) исправляет никнейм участников, попавших в карантин из-за имени (Premium).",
+        "Когда места в Discord заняты, RaidProtect [сам применяет ваши правила](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
   },

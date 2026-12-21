@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "RaidProtect taiso slapyvardžius",
+      title: "AutoMod užbaigtas",
       items: [
-        "[Automatinis pervadinimas](/docs/features/automod#profile-rename) pataiso narių, dėl vardo patalpintų į karantiną, slapyvardžius (Premium).",
-        "Kai Discord vietos užpildytos, RaidProtect [pats taiko jūsų taisykles](/docs/features/automod#rules-raidprotect) (Premium).",
         "[Pervadinimo rolė](/docs/features/automod#profile-common) pasirenkama profilių ekrane, o RaidProtect gali ją sukurti už jus.",
         "[RaidProtect leidžiami žodžiai](/docs/features/automod#discord-words) praleidžia tai, ką Discord blokuoja klaidingai.",
+        "[Automatinis pervadinimas](/docs/features/automod#profile-rename) pataiso narių, dėl vardo patalpintų į karantiną, slapyvardžius (Premium).",
+        "Kai Discord vietos užpildytos, RaidProtect [pats taiko jūsų taisykles](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
   },

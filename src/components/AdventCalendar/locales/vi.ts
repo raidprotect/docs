@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "RaidProtect sửa biệt danh",
+      title: "AutoMod đã hoàn thiện",
       items: [
-        "[Tự động đổi tên](/docs/features/automod#profile-rename) sửa biệt danh của các thành viên bị cách ly vì tên của họ (Premium).",
-        "Khi các chỗ tại Discord đã đầy, RaidProtect [tự áp dụng các quy tắc của bạn](/docs/features/automod#rules-raidprotect) (Premium).",
         "[Vai trò đổi tên](/docs/features/automod#profile-common) được chọn trên màn hình hồ sơ, và RaidProtect có thể tạo vai trò này cho bạn.",
         "[Từ được RaidProtect cho phép](/docs/features/automod#discord-words) giúp những từ bị Discord chặn nhầm được cho qua.",
+        "[Tự động đổi tên](/docs/features/automod#profile-rename) sửa biệt danh của các thành viên bị cách ly vì tên của họ (Premium).",
+        "Khi các chỗ tại Discord đã đầy, RaidProtect [tự áp dụng các quy tắc của bạn](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
   },

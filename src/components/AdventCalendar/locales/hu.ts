@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "A RaidProtect kijavítja a beceneveket",
+      title: "Teljes az AutoMod",
       items: [
-        "Az [automatikus átnevezés](/docs/features/automod#profile-rename) kijavítja a nevük miatt karanténba tett tagok becenevét (Prémium).",
-        "Ha a Discordnál betelnek a helyek, a RaidProtect [maga alkalmazza a szabályaidat](/docs/features/automod#rules-raidprotect) (Prémium).",
         "Az [átnevezési szerepkör](/docs/features/automod#profile-common) a profilok képernyőjén választható ki, és a RaidProtect létre is hozhatja helyetted.",
         "[A RaidProtect által engedélyezett szavak](/docs/features/automod#discord-words) átengedik azt, amit a Discord tévesen blokkol.",
+        "Az [automatikus átnevezés](/docs/features/automod#profile-rename) kijavítja a nevük miatt karanténba tett tagok becenevét (Prémium).",
+        "Ha a Discordnál betelnek a helyek, a RaidProtect [maga alkalmazza a szabályaidat](/docs/features/automod#rules-raidprotect) (Prémium).",
       ],
     },
   },

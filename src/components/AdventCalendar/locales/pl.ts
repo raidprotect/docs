@@ -211,12 +211,12 @@ const locale: AdventLocale = {
     },
     21: {
       emoji: '1398382611042275368',
-      title: "RaidProtect poprawia pseudonimy",
+      title: "AutoMod jest kompletny",
       items: [
-        "[Automatyczna zmiana pseudonimu](/docs/features/automod#profile-rename) poprawia pseudonim członków objętych kwarantanną z powodu nazwy (Premium).",
-        "Gdy miejsca w Discordzie są zajęte, RaidProtect [sam stosuje Twoje reguły](/docs/features/automod#rules-raidprotect) (Premium).",
         "[Rolę do zmiany nazwy](/docs/features/automod#profile-common) wybiera się na ekranie profili, a RaidProtect może utworzyć ją za Ciebie.",
         "[Słowa dozwolone przez RaidProtect](/docs/features/automod#discord-words) przepuszczają to, co Discord blokuje błędnie.",
+        "[Automatyczna zmiana pseudonimu](/docs/features/automod#profile-rename) poprawia pseudonim członków objętych kwarantanną z powodu nazwy (Premium).",
+        "Gdy miejsca w Discordzie są zajęte, RaidProtect [sam stosuje Twoje reguły](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
   },
