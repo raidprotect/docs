@@ -3,6 +3,7 @@ import Layout from '@theme/Layout';
 import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {localizedRedirectUrl} from '@site/src/utils/links';
+import TierBadge from '@site/src/components/TierBadge';
 import styles from './business.module.css';
 
 type Brand = {name: string; logo?: string; url?: string};
@@ -228,9 +229,9 @@ type Moderator = {
 // rendu. langs = langues parlées (TODO : à confirmer par personne, défaut fr).
 const MODERATORS: Moderator[] = [
   {avatar: '/img/avatar/derrios.webp', name: 'Arthur', handle: 'derrios', badges: ['mod', 'hse', 'botdev', 'buggold'], langs: ['fr'], created: '2016-12', since: ''},
-  {avatar: '/img/avatar/grifgrif.webp', name: 'Varyn', handle: 'grifgrif', badges: ['mod', 'hse', 'botdev'], langs: ['fr', 'en'], created: '2018-01', since: ''},
-  {avatar: '/img/avatar/ichii.webp', name: 'Ethan', handle: 'ichiidev', badges: ['mod', 'hse', 'botdev'], langs: ['fr', 'en'], created: '2019-01', since: ''},
-  {avatar: '/img/avatar/chancesphere.webp', name: 'Dillan', handle: 'chancesphere574', badges: ['mod'], langs: ['fr', 'en'], created: '2016-09', since: ''},
+  {avatar: '/img/avatar/grifgrif.webp', name: 'Varyn', handle: 'grifgrif', badges: ['mod', 'hse', 'botdev'], langs: ['en', 'fr'], created: '2018-01', since: ''},
+  {avatar: '/img/avatar/chancesphere.webp', name: 'Dillan', handle: 'chancesphere574', badges: ['mod'], langs: ['en', 'fr'], created: '2016-09', since: ''},
+  {avatar: '/img/avatar/ichii.webp', name: 'Ethan', handle: 'ichiidev', badges: ['mod', 'hse', 'botdev'], langs: ['en', 'fr'], created: '2019-01', since: ''},
   {avatar: '/img/avatar/mapidae.webp', name: 'Mattéo', handle: 'mapidae', badges: ['mod'], langs: ['fr'], created: '2018-05', since: ''},
   {avatar: '/img/avatar/syfor.webp', name: 'Pierre', handle: 'syfor', badges: ['mod', 'buggold'], langs: ['fr', 'en'], created: '2018-01', since: ''},
 ];
@@ -322,6 +323,115 @@ function ModeratorCard({mod}: {mod: Moderator}): ReactNode {
             )}
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+// Équipe montrée près des boutons de réservation : Zallom n'est pas dans la grille des modérateurs.
+const ZALLOM: Moderator = {avatar: '/img/avatar/zallom.webp', name: 'Matthias', handle: 'zallom', badges: ['botdev', 'buggold'], langs: ['fr', 'en'], created: '', since: ''};
+const TEAM: Moderator[] = [MODERATORS[0], ZALLOM, ...MODERATORS.slice(1, 3)];
+
+// Petit profil façon Discord au survol d'un visage : nom, pseudo, badges, langues.
+function TeamFace({person}: {person: Moderator}): ReactNode {
+  const {
+    i18n: {currentLocale},
+  } = useDocusaurusContext();
+  return (
+    <span className={styles.teamFace} tabIndex={0}>
+      <img src={person.avatar} alt={person.name} loading="lazy" />
+      <span className={styles.teamCard} role="tooltip">
+        <img className={styles.teamCardAvatar} src={person.avatar} alt="" loading="lazy" />
+        <span className={styles.teamCardName}>{person.name}</span>
+        <span className={styles.teamCardHandle}>@{person.handle}</span>
+        <span className={styles.teamCardRow}>
+          {person.badges.map((b) => (
+            <img key={b} src={`/img/business/badges/${BADGES[b].file}.svg`} alt={translate({id: `business.badge.${b}`, message: BADGES[b].label, description: 'Discord badge label'})} title={translate({id: `business.badge.${b}`, message: BADGES[b].label, description: 'Discord badge label'})} />
+          ))}
+          <span className={styles.teamCardLangs}>
+            {person.langs.map((l) => (
+              <img key={l} src={`/img/lang/${l}.svg`} alt={langLabel(l, currentLocale)} title={langLabel(l, currentLocale)} />
+            ))}
+          </span>
+        </span>
+      </span>
+    </span>
+  );
+}
+
+function TeamStack({size = 34, people = TEAM}: {size?: number; people?: Moderator[]}): ReactNode {
+  return (
+    <span className={styles.teamStack} style={{'--size': `${size}px`} as React.CSSProperties}>
+      {people.map((m) => (
+        <TeamFace key={m.handle} person={m} />
+      ))}
+    </span>
+  );
+}
+
+// Rassurance sous les boutons « Réserver un appel » : l'équipe, la durée, aucun engagement.
+function CallNote(): ReactNode {
+  return (
+    <p className={styles.callNote}>
+      <TeamStack />
+      <span>
+        <Translate id="business.call.note" description="Under the book-a-call buttons: length and commitment of the call">
+          Un appel de 30 minutes avec l’équipe, sans engagement.
+        </Translate>
+      </span>
+    </p>
+  );
+}
+
+// Visuel du hero : la console de l'instance dédiée d'un client (données d'illustration).
+function InstanceCard(): ReactNode {
+  const rows: {id: string; label: string; value: string; tone: 'ok' | 'alert' | 'info'}[] = [
+    {id: 'audit', label: 'Audit de sécurité', value: '96/100', tone: 'ok'},
+    {id: 'raid', label: 'Raid de 340 comptes bloqué', value: 'il y a 2 min', tone: 'alert'},
+    {id: 'rule', label: 'Règle sur-mesure déployée', value: 'Billetterie', tone: 'info'},
+  ];
+  return (
+    <div className={styles.instance} aria-hidden="true">
+      <div className={styles.instanceHead}>
+        <TierBadge tier="business" className={styles.instanceBadge} />
+        <div className={styles.instanceTitle}>
+          <strong>
+            <Translate id="business.instance.title" description="Hero visual: name of the client's dedicated instance">
+              Instance dédiée
+            </Translate>
+          </strong>
+          <span>
+            <Translate id="business.instance.region" description="Hero visual: where the instance runs">
+              Isolée · Hébergée dans l’UE
+            </Translate>
+          </span>
+        </div>
+        <span className={styles.instanceLive}>
+          <Translate id="business.instance.live" description="Hero visual: status pill, the instance is running">
+            En ligne
+          </Translate>
+        </span>
+      </div>
+      <ul className={styles.instanceRows}>
+        {rows.map((r) => (
+          <li key={r.id} className={styles[`row_${r.tone}`]}>
+            <span className={styles.rowDot} />
+            <span className={styles.rowLabel}>
+              {translate({id: `business.instance.${r.id}.label`, message: r.label, description: 'Hero visual: event of the dedicated instance'})}
+            </span>
+            <span className={styles.rowValue}>
+              {translate({id: `business.instance.${r.id}.value`, message: r.value, description: 'Hero visual: value of the event'})}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div className={styles.instanceFoot}>
+        <TeamStack size={28} people={MODERATORS.slice(0, 3)} />
+        <span>
+          <Translate id="business.instance.team" description="Hero visual: the moderators watching the server">
+            3 modérateurs certifiés en ligne
+          </Translate>
+        </span>
       </div>
     </div>
   );
@@ -479,9 +589,13 @@ export default function Business(): ReactNode {
       })}>
       <main className={styles.page}>
         {/* HERO */}
-        <section className={styles.hero}>
-          <div className={styles.container}>
-            <span className={styles.eyebrow}>RaidProtect Business</span>
+        <section className={styles.hero} data-tier-hover>
+          <div className={`${styles.container} ${styles.heroGrid}`}>
+            <div className={styles.heroText}>
+            <span className={styles.eyebrow}>
+              <TierBadge tier="business" className={styles.eyebrowBadge} />
+              RaidProtect Business
+            </span>
             <h1 className={styles.title}>
               <Translate id="business.hero.title" description="Business hero title, first line">
                 Bien plus qu’un bot :
@@ -512,6 +626,9 @@ export default function Business(): ReactNode {
                 </Translate>
               </a>
             </div>
+            <CallNote />
+            </div>
+            <InstanceCard />
           </div>
         </section>
 
@@ -528,30 +645,25 @@ export default function Business(): ReactNode {
                 <BrandLogo key={b.name} brand={b} />
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* POUR QUI */}
-        <section className={styles.section}>
-          <div className={styles.container}>
-            <div className={styles.sectionHead}>
-              <span className={styles.sectionEyebrow}>
-                <Translate id="business.who.eyebrow" description="Who-is-it-for section eyebrow">
-                  Pour qui ?
-                </Translate>
-              </span>
-              <h2 className={styles.sectionTitle}>
-                <Translate id="business.who.title" description="Who-is-it-for section title">
-                  Quand le standard ne suffit plus
-                </Translate>
-              </h2>
-              <p className={styles.sectionSub}>
-                <Translate id="business.who.sub" description="Who-is-it-for section paragraph">
-                  Grandes communautés, marques, médias, créateurs : à cette échelle, une faille de
-                  sécurité ou un raid engage votre image. Il vous faut plus qu’un abonnement : un
-                  interlocuteur, des garanties et une protection gérée par des humains.
-                </Translate>
-              </p>
+            <div className={styles.statsGrid}>
+              {STATS.map((s) => {
+                const raw = counts?.[s.countKey];
+                const {value, unit} =
+                  raw != null
+                    ? formatCount(raw)
+                    : {value: s.fbValue, unit: s.fbUnit};
+                return (
+                  <div key={s.id} className={styles.statCard}>
+                    <span className={styles.statValue}>
+                      {value}
+                      <span className={styles.statUnit}>{unit}</span>
+                    </span>
+                    <span className={styles.statLabel}>
+                      {translate({id: `business.stats.${s.id}`, message: s.label, description: 'Stat label'})}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -593,9 +705,10 @@ export default function Business(): ReactNode {
               ))}
             </div>
             <div className={styles.sectionCta}>
-              <a href="#contact" className={styles.ctaPrimary}>
+              <a href={appointmentUrl} target="_blank" rel="noopener noreferrer" className={styles.ctaPrimary}>
                 {callLabel}
               </a>
+              <CallNote />
             </div>
           </div>
         </section>
@@ -698,32 +811,6 @@ export default function Business(): ReactNode {
           </div>
         </section>
 
-        {/* CHIFFRES */}
-        <section className={styles.section}>
-          <div className={styles.container}>
-            <div className={styles.statsGrid}>
-              {STATS.map((s) => {
-                const raw = counts?.[s.countKey];
-                const {value, unit} =
-                  raw != null
-                    ? formatCount(raw)
-                    : {value: s.fbValue, unit: s.fbUnit};
-                return (
-                  <div key={s.id} className={styles.statCard}>
-                    <span className={styles.statValue}>
-                      {value}
-                      <span className={styles.statUnit}>{unit}</span>
-                    </span>
-                    <span className={styles.statLabel}>
-                      {translate({id: `business.stats.${s.id}`, message: s.label, description: 'Stat label'})}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
         {/* CTA FINAL */}
         <section id="contact" className={styles.finalCta}>
           <div className={styles.container}>
@@ -745,6 +832,7 @@ export default function Business(): ReactNode {
               className={styles.ctaPrimary}>
               {callLabel}
             </a>
+            <CallNote />
             <p className={styles.fcaNote}>
               <Translate
                 id="business.final.fcaNote"

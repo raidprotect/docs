@@ -8953,5 +8953,49 @@
   },
   "mockup.v2.automod.sectionsOrderProfiles": {
     "message": "Images, Messages, Member profiles, Other servers, File extensions, Discord filters"
+  },
+  "business.call.note": {
+    "message": "A 30-minute call with the team, no commitment.",
+    "description": "Under the book-a-call buttons: length and commitment of the call"
+  },
+  "business.instance.title": {
+    "message": "Dedicated instance",
+    "description": "Hero visual: name of the client's dedicated instance"
+  },
+  "business.instance.region": {
+    "message": "Isolated · Hosted in the EU",
+    "description": "Hero visual: where the instance runs"
+  },
+  "business.instance.live": {
+    "message": "Online",
+    "description": "Hero visual: status pill, the instance is running"
+  },
+  "business.instance.team": {
+    "message": "3 certified moderators online",
+    "description": "Hero visual: the moderators watching the server"
+  },
+  "business.instance.audit.label": {
+    "message": "Security audit",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.audit.value": {
+    "message": "96/100",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.raid.label": {
+    "message": "Raid of 340 accounts blocked",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.raid.value": {
+    "message": "2 min ago",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.rule.label": {
+    "message": "Custom rule deployed",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.rule.value": {
+    "message": "Ticketing",
+    "description": "Hero visual: value of the event"
   }
 }

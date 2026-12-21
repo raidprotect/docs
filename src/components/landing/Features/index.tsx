@@ -12,6 +12,7 @@ import ModerationMockup from '@site/src/components/DiscordMessage/mockups/modera
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
 import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
 import TagRoleConceptMockup from '@site/src/components/DiscordMessage/mockups/tag-role-concept';
+import TierBadge from '@site/src/components/TierBadge';
 import styles from './styles.module.css';
 
 /* Les mockups sont animés en continu : on ne les monte que lorsque la ligne
@@ -278,8 +279,9 @@ export default function Features(): ReactNode {
             </Translate>
           </p>
           <div className={styles.offerCards}>
-            <div className={clsx(styles.offerCard, styles.offerCardFounder)}>
+            <div className={clsx(styles.offerCard, styles.offerCardFounder)} data-tier-hover>
               <h3 className={clsx(styles.offerName, styles.offerNameFounder)}>
+                <TierBadge tier="founder" className={styles.offerBadge} />
                 <Translate id="landing.features.further.founder.name" description="Founder offer card name (plan name)">Founder</Translate>
               </h3>
               <div className={styles.offerPrice}>
@@ -304,8 +306,9 @@ export default function Features(): ReactNode {
               </div>
             </div>
 
-            <div className={clsx(styles.offerCard, styles.offerCardBusiness)}>
+            <div className={clsx(styles.offerCard, styles.offerCardBusiness)} data-tier-hover>
               <h3 className={clsx(styles.offerName, styles.offerNameBusiness)}>
+                <TierBadge tier="business" className={styles.offerBadge} />
                 <Translate id="landing.features.further.business.name" description="Business offer card name">Business</Translate>
               </h3>
               <div className={styles.offerPrice}>

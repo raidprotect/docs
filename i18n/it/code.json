@@ -8953,5 +8953,49 @@
   },
   "mockup.v2.automod.sectionsOrderProfiles": {
     "message": "Immagini, Messaggi, Profili dei membri, Altri server, Estensioni dei file, Filtri di Discord"
+  },
+  "business.call.note": {
+    "message": "Una chiamata di 30 minuti con il team, senza impegno.",
+    "description": "Under the book-a-call buttons: length and commitment of the call"
+  },
+  "business.instance.title": {
+    "message": "Istanza dedicata",
+    "description": "Hero visual: name of the client's dedicated instance"
+  },
+  "business.instance.region": {
+    "message": "Isolata · Ospitata nell’UE",
+    "description": "Hero visual: where the instance runs"
+  },
+  "business.instance.live": {
+    "message": "Online",
+    "description": "Hero visual: status pill, the instance is running"
+  },
+  "business.instance.team": {
+    "message": "3 moderatori certificati online",
+    "description": "Hero visual: the moderators watching the server"
+  },
+  "business.instance.audit.label": {
+    "message": "Audit di sicurezza",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.audit.value": {
+    "message": "96/100",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.raid.label": {
+    "message": "Raid di 340 account bloccato",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.raid.value": {
+    "message": "2 min fa",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.rule.label": {
+    "message": "Regola su misura attivata",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.rule.value": {
+    "message": "Biglietteria",
+    "description": "Hero visual: value of the event"
   }
 }

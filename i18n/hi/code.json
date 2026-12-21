@@ -8953,5 +8953,49 @@
   },
   "mockup.v2.automod.sectionsOrderProfiles": {
     "message": "इमेज, मैसेज, मेंबर प्रोफ़ाइल, अन्य सर्वर, फ़ाइल एक्सटेंशन, Discord के फ़िल्टर"
+  },
+  "business.call.note": {
+    "message": "टीम के साथ 30 मिनट की कॉल, बिना किसी बाध्यता के।",
+    "description": "Under the book-a-call buttons: length and commitment of the call"
+  },
+  "business.instance.title": {
+    "message": "डेडिकेटेड इंस्टेंस",
+    "description": "Hero visual: name of the client's dedicated instance"
+  },
+  "business.instance.region": {
+    "message": "पृथक · EU में होस्टिंग",
+    "description": "Hero visual: where the instance runs"
+  },
+  "business.instance.live": {
+    "message": "ऑनलाइन",
+    "description": "Hero visual: status pill, the instance is running"
+  },
+  "business.instance.team": {
+    "message": "3 सर्टिफाइड मॉडरेटर ऑनलाइन",
+    "description": "Hero visual: the moderators watching the server"
+  },
+  "business.instance.audit.label": {
+    "message": "सिक्योरिटी ऑडिट",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.audit.value": {
+    "message": "96/100",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.raid.label": {
+    "message": "340 अकाउंट का रेड ब्लॉक किया गया",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.raid.value": {
+    "message": "2 मिनट पहले",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.rule.label": {
+    "message": "कस्टम नियम लागू किया गया",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.rule.value": {
+    "message": "टिकट बिक्री",
+    "description": "Hero visual: value of the event"
   }
 }

@@ -835,6 +835,9 @@
 }
 
 .tierName {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--ifm-heading-font-family);
   font-size: 1.4rem;
   margin: 0 0 0.2rem;
@@ -1380,6 +1383,9 @@
 }
 
 .passName {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
   margin-top: auto;
   font-family: var(--ifm-heading-font-family);
   font-size: clamp(2.2rem, 5vw, 3.1rem);
@@ -1839,4 +1845,15 @@
 @keyframes captchaFill {
   from { background: var(--rp-surface-strong); }
   to { background: var(--ifm-color-primary); }
+}
+
+/* Badges d'abonnement (TierBadge), animés au survol de la carte. */
+.tierBadge {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.passBadge {
+  width: 0.8em;
+  height: 0.8em;
 }

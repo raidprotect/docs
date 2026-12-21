@@ -1,0 +1,49 @@
+/* Badges d'abonnement : immobiles, animés une fois au survol de leur zone ([data-tier-hover]). */
+.badge {
+  display: inline-block;
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  overflow: visible;
+}
+
+.wobble,
+.twinkle,
+.shine {
+  transform-origin: 0 0;
+}
+
+.shine {
+  transform: translateX(-150px);
+}
+
+.play .wobble {
+  animation: wobble 1.6s linear both;
+  animation-delay: var(--d, 0s);
+}
+
+.play .twinkle {
+  animation: twinkle 1.2s linear both;
+  animation-delay: var(--d, 0s);
+}
+
+.play .shine {
+  animation: shine 1.45s linear both;
+  animation-delay: var(--d, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play .wobble,
+  .play .twinkle,
+  .play .shine {
+    animation: none;
+  }
+}
+
+/* Généré par scripts/tier-badge-keyframes.mjs */
+/* keyframes:start */
+@keyframes wobble { 0% { transform: rotate(0deg) scale(1,0.98); } 2.08% { transform: rotate(3.3deg) scale(0.97,0.97); } 4.17% { transform: rotate(5.43deg) scale(0.95,0.96); } 6.25% { transform: rotate(6.26deg) scale(0.94,0.96); } 8.33% { transform: rotate(5.9deg) scale(0.93,0.97); } 10.42% { transform: rotate(4.63deg) scale(0.92,0.97); } 12.5% { transform: rotate(2.83deg) scale(0.92,0.97); } 14.58% { transform: rotate(0.9deg) scale(0.92,0.96); } 16.67% { transform: rotate(-0.81deg) scale(0.93,0.96); } 18.75% { transform: rotate(-2.07deg) scale(0.93,0.96); } 20.83% { transform: rotate(-2.75deg) scale(0.93,0.96); } 22.92% { transform: rotate(-2.85deg) scale(0.94,0.96); } 25% { transform: rotate(-2.45deg) scale(0.95,0.96); } 27.08% { transform: rotate(-1.73deg) scale(0.95,0.97); } 29.17% { transform: rotate(-0.85deg) scale(0.96,0.97); } 31.25% { transform: rotate(0deg) scale(0.97,0.98); } 33.33% { transform: rotate(0.69deg) scale(0.97,0.98); } 35.42% { transform: rotate(1.14deg) scale(0.98,0.99); } 37.5% { transform: rotate(1.31deg) scale(0.98,0.99); } 39.58% { transform: rotate(1.24deg) scale(0.99,0.99); } 41.67% { transform: rotate(0.97deg) scale(0.99,0.99); } 43.75% { transform: rotate(0.59deg) scale(0.99,1); } 45.83% { transform: rotate(0.19deg) scale(0.99,1); } 47.92% { transform: rotate(-0.17deg) scale(0.99,1); } 50% { transform: rotate(-0.43deg) scale(0.99,1); } 52.08% { transform: rotate(-0.58deg) scale(0.99,1); } 54.17% { transform: rotate(-0.6deg) scale(0.99,1); } 56.25% { transform: rotate(-0.51deg) scale(0.99,1); } 58.33% { transform: rotate(-0.36deg) scale(1,1); } 60.42% { transform: rotate(-0.18deg) scale(1,1); } 62.5% { transform: rotate(0deg) scale(1,1); } 64.58% { transform: rotate(0.14deg) scale(1,1); } 66.67% { transform: rotate(0.24deg) scale(1,1); } 68.75% { transform: rotate(0.28deg) scale(1,1); } 70.83% { transform: rotate(0.26deg) scale(1,1); } 72.92% { transform: rotate(0.2deg) scale(1,1); } 75% { transform: rotate(0.12deg) scale(1,1); } 77.08% { transform: rotate(0.04deg) scale(1,1); } 79.17% { transform: rotate(-0.04deg) scale(1,1); } 81.25% { transform: rotate(-0.09deg) scale(1,1); } 83.33% { transform: rotate(-0.12deg) scale(1,1); } 85.42% { transform: rotate(-0.13deg) scale(1,1); } 87.5% { transform: rotate(-0.11deg) scale(1,1); } 89.58% { transform: rotate(-0.08deg) scale(1,1); } 91.67% { transform: rotate(-0.04deg) scale(1,1); } 93.75% { transform: rotate(0deg) scale(1,1); } 95.83% { transform: rotate(0.03deg) scale(1,1); } 97.92% { transform: rotate(0.05deg) scale(1,1); } 100% { transform: rotate(0.06deg) scale(1,1); } }
+@keyframes twinkle { 0% { transform: rotate(0deg) scale(1); } 2.08% { transform: rotate(-7.5deg) scale(0.78); } 4.17% { transform: rotate(-13.23deg) scale(0.63); } 6.25% { transform: rotate(-17.51deg) scale(0.53); } 8.33% { transform: rotate(-20.61deg) scale(0.48); } 10.42% { transform: rotate(-22.73deg) scale(0.45); } 12.5% { transform: rotate(-24.08deg) scale(0.45); } 14.58% { transform: rotate(-24.79deg) scale(0.46); } 16.67% { transform: rotate(-25deg) scale(0.49); } 18.75% { transform: rotate(-24.82deg) scale(0.52); } 20.83% { transform: rotate(-24.34deg) scale(0.55); } 22.92% { transform: rotate(-23.63deg) scale(0.59); } 25% { transform: rotate(-22.74deg) scale(0.62); } 27.08% { transform: rotate(-21.74deg) scale(0.68); } 29.17% { transform: rotate(-20.67deg) scale(0.72); } 31.25% { transform: rotate(-19.54deg) scale(0.76); } 33.33% { transform: rotate(-18.39deg) scale(0.78); } 35.42% { transform: rotate(-17.25deg) scale(0.8); } 37.5% { transform: rotate(-16.12deg) scale(0.82); } 39.58% { transform: rotate(-15.01deg) scale(0.83); } 41.67% { transform: rotate(-13.95deg) scale(0.84); } 43.75% { transform: rotate(-12.92deg) scale(0.86); } 45.83% { transform: rotate(-11.95deg) scale(0.87); } 47.92% { transform: rotate(-11.02deg) scale(0.89); } 50% { transform: rotate(-10.15deg) scale(0.9); } 52.08% { transform: rotate(-9.33deg) scale(0.92); } 54.17% { transform: rotate(-8.56deg) scale(0.93); } 56.25% { transform: rotate(-7.85deg) scale(0.94); } 58.33% { transform: rotate(-7.18deg) scale(0.95); } 60.42% { transform: rotate(-6.56deg) scale(0.96); } 62.5% { transform: rotate(-5.99deg) scale(0.97); } 64.58% { transform: rotate(-5.47deg) scale(0.97); } 66.67% { transform: rotate(-4.98deg) scale(0.97); } 68.75% { transform: rotate(-4.53deg) scale(0.98); } 70.83% { transform: rotate(-4.12deg) scale(0.98); } 72.92% { transform: rotate(-3.74deg) scale(0.98); } 75% { transform: rotate(-3.4deg) scale(0.98); } 77.08% { transform: rotate(-3.08deg) scale(0.99); } 79.17% { transform: rotate(-2.79deg) scale(0.99); } 81.25% { transform: rotate(-2.53deg) scale(0.99); } 83.33% { transform: rotate(-2.29deg) scale(0.99); } 85.42% { transform: rotate(-2.07deg) scale(0.99); } 87.5% { transform: rotate(-1.87deg) scale(0.99); } 89.58% { transform: rotate(-1.69deg) scale(1); } 91.67% { transform: rotate(-1.53deg) scale(1); } 93.75% { transform: rotate(-1.38deg) scale(1); } 95.83% { transform: rotate(-1.24deg) scale(1); } 97.92% { transform: rotate(-1.12deg) scale(1); } 100% { transform: rotate(-1.01deg) scale(1); } }
+@keyframes shine { 0% { transform: translateX(-150px); } 2.78% { transform: translateX(-146.13px); } 5.56% { transform: translateX(-135.23px); } 8.33% { transform: translateX(-118.4px); } 11.11% { transform: translateX(-96.72px); } 13.89% { transform: translateX(-71.29px); } 16.67% { transform: translateX(-43.2px); } 19.44% { transform: translateX(-13.53px); } 22.22% { transform: translateX(16.64px); } 25% { transform: translateX(46.2px); } 27.78% { transform: translateX(74.07px); } 30.56% { transform: translateX(99.16px); } 33.33% { transform: translateX(120.38px); } 36.11% { transform: translateX(136.65px); } 38.89% { transform: translateX(146.87px); } 41.67% { transform: translateX(150px); } 44.44% { transform: translateX(150px); } 47.22% { transform: translateX(150px); } 50% { transform: translateX(150px); } 52.78% { transform: translateX(150px); } 55.56% { transform: translateX(150px); } 58.33% { transform: translateX(150px); } 61.11% { transform: translateX(146.87px); } 63.89% { transform: translateX(136.65px); } 66.67% { transform: translateX(120.38px); } 69.44% { transform: translateX(99.16px); } 72.22% { transform: translateX(74.07px); } 75% { transform: translateX(46.2px); } 77.78% { transform: translateX(16.64px); } 80.56% { transform: translateX(-13.53px); } 83.33% { transform: translateX(-43.2px); } 86.11% { transform: translateX(-71.29px); } 88.89% { transform: translateX(-96.72px); } 91.67% { transform: translateX(-118.4px); } 94.44% { transform: translateX(-135.23px); } 97.22% { transform: translateX(-146.13px); } 100% { transform: translateX(-150px); } }
+/* keyframes:end */

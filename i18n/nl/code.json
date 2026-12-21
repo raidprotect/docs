@@ -8953,5 +8953,49 @@
   },
   "mockup.v2.automod.sectionsOrderProfiles": {
     "message": "Afbeeldingen, Berichten, Ledenprofielen, Andere servers, Bestandsextensies, Filters van Discord"
+  },
+  "business.call.note": {
+    "message": "Een gesprek van 30 minuten met het team, vrijblijvend.",
+    "description": "Under the book-a-call buttons: length and commitment of the call"
+  },
+  "business.instance.title": {
+    "message": "Toegewijde instantie",
+    "description": "Hero visual: name of the client's dedicated instance"
+  },
+  "business.instance.region": {
+    "message": "Geïsoleerd · Gehost in de EU",
+    "description": "Hero visual: where the instance runs"
+  },
+  "business.instance.live": {
+    "message": "Online",
+    "description": "Hero visual: status pill, the instance is running"
+  },
+  "business.instance.team": {
+    "message": "3 gecertificeerde moderators online",
+    "description": "Hero visual: the moderators watching the server"
+  },
+  "business.instance.audit.label": {
+    "message": "Beveiligingsaudit",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.audit.value": {
+    "message": "96/100",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.raid.label": {
+    "message": "Raid van 340 accounts geblokkeerd",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.raid.value": {
+    "message": "2 min geleden",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.rule.label": {
+    "message": "Regel op maat actief",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.rule.value": {
+    "message": "Ticketverkoop",
+    "description": "Hero visual: value of the event"
   }
 }

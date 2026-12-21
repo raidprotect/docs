@@ -8,6 +8,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
 import { localizedRedirectUrl } from '@site/src/utils/links'
 import Servers from '@site/src/components/landing/Servers'
 import IdentityMockup from '@site/src/components/IdentityMockup'
+import TierBadge, { type Tier as BadgeTier } from '@site/src/components/TierBadge'
 import styles from './premium.module.css'
 
 /** Type de mise en scène CSS associée à chaque avantage (aucune image). */
@@ -245,7 +246,7 @@ function FounderPass({ taken }: { taken?: number }): React.ReactNode {
             to="https://raidprotect.bot/founder"
             className={styles.passWrap}
             aria-label={translate({ id: 'premium.hero.cta.subscribe', message: "S'abonner pour 2,99 $/mois HT" })}>
-            <div className={styles.pass} ref={ref} onMouseMove={onMove} onMouseLeave={onLeave}>
+            <div className={styles.pass} ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} data-tier-hover>
                 <div className={styles.passMain}>
                     <div className={styles.passTop}>
                         <img src="/img/rp-mark.svg" alt="" width={34} height={34} />
@@ -253,7 +254,7 @@ function FounderPass({ taken }: { taken?: number }): React.ReactNode {
                             {translate({ id: 'premium.pass.seat', message: 'n° {seat}' }, { seat: String(seat).padStart(3, '0') })}
                         </span>
                     </div>
-                    <div className={styles.passName}>Founder</div>
+                    <div className={styles.passName}><TierBadge tier="founder" className={styles.passBadge} />Founder</div>
                     <div className={styles.passPrice}>
                         <s>{translate({ id: 'premium.tier.founder.priceStrike', message: '5,99 $' })}</s>
                         <strong>{translate({ id: 'premium.tier.founder.price', message: '2,99 $' })}</strong>
@@ -739,6 +740,15 @@ export default function PremiumPage(): React.ReactNode {
         },
     ]
 
+    // Badge d'abonnement de chaque offre payante.
+    const BADGES: Partial<Record<Tier['id'], BadgeTier>> = { premium: 'founder', enterprise: 'business' }
+    const tierName = (tier: Tier) => (
+        <div className={styles.tierName}>
+            {BADGES[tier.id] && <TierBadge tier={BADGES[tier.id]} className={styles.tierBadge} />}
+            {tier.name}
+        </div>
+    )
+
     const TIERS: Tier[] = [
         {
             id: 'free',
@@ -1080,8 +1090,9 @@ export default function PremiumPage(): React.ReactNode {
                                             >
                                                 <div
                                                     className={`${styles.tierCard} ${tier.highlight ? styles.tierCardHighlight : ''}`}
+                                                    data-tier-hover
                                                 >
-                                                    <div className={styles.tierName}>{tier.name}</div>
+                                                    {tierName(tier)}
                                                     <div className={styles.tierTagline}>{tier.tagline}</div>
                                                     <div className={styles.tierPrice}>
                                                         {tier.priceStrike && (
@@ -1152,9 +1163,10 @@ export default function PremiumPage(): React.ReactNode {
                                 <div
                                     key={tier.id}
                                     className={`${styles.stackCard} ${tier.highlight ? styles.stackCardHighlight : ''}`}
+                                    data-tier-hover
                                 >
                                     <div className={styles.stackHead}>
-                                        <div className={styles.tierName}>{tier.name}</div>
+                                        {tierName(tier)}
                                         <div className={styles.tierTagline}>{tier.tagline}</div>
                                         <div className={styles.tierPrice}>
                                             {tier.priceStrike && (

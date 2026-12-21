@@ -8953,5 +8953,49 @@
   },
   "mockup.v2.automod.sectionsOrderProfiles": {
     "message": "Εικόνες, Μηνύματα, Προφίλ μελών, Άλλοι διακομιστές, Επεκτάσεις αρχείων, Φίλτρα του Discord"
+  },
+  "business.call.note": {
+    "message": "Μια κλήση 30 λεπτών με την ομάδα, χωρίς δέσμευση.",
+    "description": "Under the book-a-call buttons: length and commitment of the call"
+  },
+  "business.instance.title": {
+    "message": "Αποκλειστικό instance",
+    "description": "Hero visual: name of the client's dedicated instance"
+  },
+  "business.instance.region": {
+    "message": "Απομονωμένο · Φιλοξενείται στην ΕΕ",
+    "description": "Hero visual: where the instance runs"
+  },
+  "business.instance.live": {
+    "message": "Σε σύνδεση",
+    "description": "Hero visual: status pill, the instance is running"
+  },
+  "business.instance.team": {
+    "message": "3 πιστοποιημένοι συντονιστές σε σύνδεση",
+    "description": "Hero visual: the moderators watching the server"
+  },
+  "business.instance.audit.label": {
+    "message": "Έλεγχος ασφαλείας",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.audit.value": {
+    "message": "96/100",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.raid.label": {
+    "message": "Μπλοκαρίστηκε raid 340 λογαριασμών",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.raid.value": {
+    "message": "πριν από 2 λεπτά",
+    "description": "Hero visual: value of the event"
+  },
+  "business.instance.rule.label": {
+    "message": "Ενεργός προσαρμοσμένος κανόνας",
+    "description": "Hero visual: event of the dedicated instance"
+  },
+  "business.instance.rule.value": {
+    "message": "Έκδοση εισιτηρίων",
+    "description": "Hero visual: value of the event"
   }
 }

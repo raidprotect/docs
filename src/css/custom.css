@@ -518,7 +518,8 @@ body:not(.editor-page) [class*="expandButton"] {
 :root {
   --badge-experiment-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2v7.53a2 2 0 0 1-.21.9L4.72 20.55A1 1 0 0 0 5.62 22h12.76a1 1 0 0 0 .9-1.45l-5.07-10.12a2 2 0 0 1-.21-.9V2'/%3E%3Cpath d='M8.5 2h7'/%3E%3Cpath d='M7 16h10'/%3E%3C/svg%3E");
   --badge-experiment-color: #3ba55c;
-  --badge-premium-image: url('/img/icons/premium.png');
+  --badge-premium-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath d='M50 -0C50 -1.16 49.91 -2.34 49.57 -3.47C49.23 -4.59 48.56 -5.83 47.99 -6.74C47.42 -7.66 46.91 -8.29 46.14 -8.97C45.38 -9.65 44.46 -10.29 43.42 -10.83C42.38 -11.36 41.01 -11.77 39.9 -12.2C38.79 -12.63 37.92 -12.96 36.78 -13.39C35.65 -13.81 34.35 -14.27 33.09 -14.73C31.83 -15.2 30.58 -15.63 29.22 -16.2C27.86 -16.76 26.29 -17.3 24.94 -18.12C23.59 -18.94 22.25 -19.97 21.11 -21.11C19.97 -22.25 18.94 -23.59 18.12 -24.94C17.3 -26.29 16.76 -27.86 16.2 -29.22C15.63 -30.58 15.2 -31.83 14.73 -33.09C14.27 -34.35 13.81 -35.65 13.39 -36.78C12.96 -37.92 12.63 -38.79 12.2 -39.9C11.77 -41.01 11.36 -42.38 10.83 -43.42C10.29 -44.46 9.65 -45.38 8.97 -46.14C8.29 -46.91 7.66 -47.42 6.74 -47.99C5.83 -48.56 4.59 -49.23 3.47 -49.57C2.34 -49.91 1.16 -50 0 -50C-1.16 -50 -2.34 -49.91 -3.47 -49.57C-4.59 -49.23 -5.83 -48.56 -6.74 -47.99C-7.66 -47.42 -8.29 -46.91 -8.97 -46.14C-9.65 -45.38 -10.29 -44.46 -10.83 -43.42C-11.36 -42.38 -11.77 -41.01 -12.2 -39.9C-12.63 -38.79 -12.96 -37.92 -13.39 -36.78C-13.81 -35.65 -14.27 -34.35 -14.73 -33.09C-15.2 -31.83 -15.63 -30.58 -16.2 -29.22C-16.76 -27.86 -17.3 -26.29 -18.12 -24.94C-18.94 -23.59 -19.97 -22.25 -21.11 -21.11C-22.25 -19.97 -23.59 -18.94 -24.94 -18.12C-26.29 -17.3 -27.86 -16.76 -29.22 -16.2C-30.58 -15.63 -31.83 -15.2 -33.09 -14.73C-34.35 -14.27 -35.65 -13.81 -36.78 -13.39C-37.92 -12.96 -38.79 -12.63 -39.9 -12.2C-41.01 -11.77 -42.38 -11.36 -43.42 -10.83C-44.46 -10.29 -45.38 -9.65 -46.14 -8.97C-46.91 -8.29 -47.42 -7.66 -47.99 -6.74C-48.56 -5.83 -49.23 -4.59 -49.57 -3.47C-49.91 -2.34 -50 -1.16 -50 -0C-50 1.16 -49.91 2.34 -49.57 3.47C-49.23 4.59 -48.56 5.83 -47.99 6.74C-47.42 7.66 -46.91 8.29 -46.14 8.97C-45.38 9.65 -44.46 10.29 -43.42 10.83C-42.38 11.36 -41.01 11.77 -39.9 12.2C-38.79 12.63 -37.92 12.96 -36.78 13.39C-35.65 13.81 -34.35 14.27 -33.09 14.73C-31.83 15.2 -30.58 15.63 -29.22 16.2C-27.86 16.76 -26.29 17.3 -24.94 18.12C-23.59 18.94 -22.25 19.97 -21.11 21.11C-19.97 22.25 -18.94 23.59 -18.12 24.94C-17.3 26.29 -16.76 27.86 -16.2 29.22C-15.63 30.58 -15.2 31.83 -14.73 33.09C-14.27 34.35 -13.81 35.65 -13.39 36.78C-12.96 37.92 -12.63 38.79 -12.2 39.9C-11.77 41.01 -11.36 42.38 -10.83 43.42C-10.29 44.46 -9.65 45.38 -8.97 46.14C-8.29 46.91 -7.66 47.42 -6.74 47.99C-5.83 48.56 -4.59 49.23 -3.47 49.57C-2.34 49.91 -1.16 50 -0 50C1.16 50 2.34 49.91 3.47 49.57C4.59 49.23 5.83 48.56 6.74 47.99C7.66 47.42 8.29 46.91 8.97 46.14C9.65 45.38 10.29 44.46 10.83 43.42C11.36 42.38 11.77 41.01 12.2 39.9C12.63 38.79 12.96 37.92 13.39 36.78C13.81 35.65 14.27 34.35 14.73 33.09C15.2 31.83 15.63 30.58 16.2 29.22C16.76 27.86 17.3 26.29 18.12 24.94C18.94 23.59 19.97 22.25 21.11 21.11C22.25 19.97 23.59 18.94 24.94 18.12C26.29 17.3 27.86 16.76 29.22 16.2C30.58 15.63 31.83 15.2 33.09 14.73C34.35 14.27 35.65 13.81 36.78 13.39C37.92 12.96 38.79 12.63 39.9 12.2C41.01 11.77 42.38 11.36 43.42 10.83C44.46 10.29 45.38 9.65 46.14 8.97C46.91 8.29 47.42 7.66 47.99 6.74C48.56 5.83 49.23 4.59 49.57 3.47C49.91 2.34 50 1.16 50 -0Z'/%3E%3C/svg%3E");
+  --badge-premium-color: #ffaa22;
 }
 
 .badge-experiment,
@@ -541,9 +542,46 @@ body:not(.editor-page) [class*="expandButton"] {
 }
 
 .badge-premium {
-  background: var(--badge-premium-image) center / contain no-repeat;
+  position: relative;
+  -webkit-mask: var(--badge-premium-mask) center / contain no-repeat;
+  mask: var(--badge-premium-mask) center / contain no-repeat;
+  background: var(--badge-premium-color);
+  transform-origin: center;
   cursor: pointer;
 }
+
+/* Reflet du badge Founder (une bande fine, une large), découpé par le masque de l'étoile. */
+.badge-premium::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 38%, rgb(255 255 255 / 42%) 38% 43%, transparent 43% 49%, rgb(255 255 255 / 42%) 49% 66%, transparent 66%);
+  transform: translateX(-120%);
+}
+
+/* Comme les badges du site : une seule animation quand la souris arrive sur le titre, le lien ou le badge. */
+:is(h1, h2, h3, h4, h5, .menu__link, .table-of-contents__link):hover .badge-premium,
+.badge-premium:hover {
+  animation: rp-badge-wobble 1.6s linear 0.1s both;
+}
+
+:is(h1, h2, h3, h4, h5, .menu__link, .table-of-contents__link):hover .badge-premium::after,
+.badge-premium:hover::after {
+  animation: rp-badge-shine 1.45s linear 0.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-premium,
+  .badge-premium::after {
+    animation: none !important;
+  }
+}
+
+/* Généré par scripts/tier-badge-keyframes.mjs */
+/* keyframes:start */
+@keyframes rp-badge-wobble { 0% { transform: rotate(0deg) scale(1,0.98); } 2.08% { transform: rotate(3.3deg) scale(0.97,0.97); } 4.17% { transform: rotate(5.43deg) scale(0.95,0.96); } 6.25% { transform: rotate(6.26deg) scale(0.94,0.96); } 8.33% { transform: rotate(5.9deg) scale(0.93,0.97); } 10.42% { transform: rotate(4.63deg) scale(0.92,0.97); } 12.5% { transform: rotate(2.83deg) scale(0.92,0.97); } 14.58% { transform: rotate(0.9deg) scale(0.92,0.96); } 16.67% { transform: rotate(-0.81deg) scale(0.93,0.96); } 18.75% { transform: rotate(-2.07deg) scale(0.93,0.96); } 20.83% { transform: rotate(-2.75deg) scale(0.93,0.96); } 22.92% { transform: rotate(-2.85deg) scale(0.94,0.96); } 25% { transform: rotate(-2.45deg) scale(0.95,0.96); } 27.08% { transform: rotate(-1.73deg) scale(0.95,0.97); } 29.17% { transform: rotate(-0.85deg) scale(0.96,0.97); } 31.25% { transform: rotate(0deg) scale(0.97,0.98); } 33.33% { transform: rotate(0.69deg) scale(0.97,0.98); } 35.42% { transform: rotate(1.14deg) scale(0.98,0.99); } 37.5% { transform: rotate(1.31deg) scale(0.98,0.99); } 39.58% { transform: rotate(1.24deg) scale(0.99,0.99); } 41.67% { transform: rotate(0.97deg) scale(0.99,0.99); } 43.75% { transform: rotate(0.59deg) scale(0.99,1); } 45.83% { transform: rotate(0.19deg) scale(0.99,1); } 47.92% { transform: rotate(-0.17deg) scale(0.99,1); } 50% { transform: rotate(-0.43deg) scale(0.99,1); } 52.08% { transform: rotate(-0.58deg) scale(0.99,1); } 54.17% { transform: rotate(-0.6deg) scale(0.99,1); } 56.25% { transform: rotate(-0.51deg) scale(0.99,1); } 58.33% { transform: rotate(-0.36deg) scale(1,1); } 60.42% { transform: rotate(-0.18deg) scale(1,1); } 62.5% { transform: rotate(0deg) scale(1,1); } 64.58% { transform: rotate(0.14deg) scale(1,1); } 66.67% { transform: rotate(0.24deg) scale(1,1); } 68.75% { transform: rotate(0.28deg) scale(1,1); } 70.83% { transform: rotate(0.26deg) scale(1,1); } 72.92% { transform: rotate(0.2deg) scale(1,1); } 75% { transform: rotate(0.12deg) scale(1,1); } 77.08% { transform: rotate(0.04deg) scale(1,1); } 79.17% { transform: rotate(-0.04deg) scale(1,1); } 81.25% { transform: rotate(-0.09deg) scale(1,1); } 83.33% { transform: rotate(-0.12deg) scale(1,1); } 85.42% { transform: rotate(-0.13deg) scale(1,1); } 87.5% { transform: rotate(-0.11deg) scale(1,1); } 89.58% { transform: rotate(-0.08deg) scale(1,1); } 91.67% { transform: rotate(-0.04deg) scale(1,1); } 93.75% { transform: rotate(0deg) scale(1,1); } 95.83% { transform: rotate(0.03deg) scale(1,1); } 97.92% { transform: rotate(0.05deg) scale(1,1); } 100% { transform: rotate(0.06deg) scale(1,1); } }
+@keyframes rp-badge-shine { 0% { transform: translateX(-120%); } 2.78% { transform: translateX(-116.9%); } 5.56% { transform: translateX(-108.18%); } 8.33% { transform: translateX(-94.72%); } 11.11% { transform: translateX(-77.38%); } 13.89% { transform: translateX(-57.03%); } 16.67% { transform: translateX(-34.56%); } 19.44% { transform: translateX(-10.82%); } 22.22% { transform: translateX(13.31%); } 25% { transform: translateX(36.96%); } 27.78% { transform: translateX(59.26%); } 30.56% { transform: translateX(79.33%); } 33.33% { transform: translateX(96.3%); } 36.11% { transform: translateX(109.32%); } 38.89% { transform: translateX(117.5%); } 41.67% { transform: translateX(120%); } 44.44% { transform: translateX(120%); } 47.22% { transform: translateX(120%); } 50% { transform: translateX(120%); } 52.78% { transform: translateX(120%); } 55.56% { transform: translateX(120%); } 58.33% { transform: translateX(120%); } 61.11% { transform: translateX(117.5%); } 63.89% { transform: translateX(109.32%); } 66.67% { transform: translateX(96.3%); } 69.44% { transform: translateX(79.33%); } 72.22% { transform: translateX(59.26%); } 75% { transform: translateX(36.96%); } 77.78% { transform: translateX(13.31%); } 80.56% { transform: translateX(-10.82%); } 83.33% { transform: translateX(-34.56%); } 86.11% { transform: translateX(-57.03%); } 88.89% { transform: translateX(-77.38%); } 91.67% { transform: translateX(-94.72%); } 94.44% { transform: translateX(-108.18%); } 97.22% { transform: translateX(-116.9%); } 100% { transform: translateX(-120%); } }
+/* keyframes:end */
 
 .sidebar-badged {
   display: inline-flex;
