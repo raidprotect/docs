@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Pogledajte detaljan popis promjena koje su unesene u RaidProtect.
 
+## 3.14.0 Profili članova (20. 12. 2026.) {#3-14-0}
+
+Na 20. dan adventskog kalendara AutoMod nadzire i imena članova.
+
+- [Profili članova](./features/automod.md#profile): stavite u karantenu članove čije ime stvara problem (simboli za penjanje na vrh popisa, posebni znakovi, druga pisma, riječi ili regexi po vašem izboru) u `/settings` > Zaštita > Automod > Profili članova.
+- RaidProtect vaša pravila profila smješta u jedino pravilo profila koje Discord prihvaća po poslužitelju: Discord ih sam primjenjuje. Gotova pravila: imena na vrhu popisa, posebni znakovi, dopuštena pisma.
+- [Uloga za preimenovanje](./features/automod.md#profile-common) može se dati članovima u karanteni da isprave nadimak, a uklanja se kad se ime ispravi. Pravilo riječi ili regexa može dati i sankciju.
+- [Najčešće blokirane riječi](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 20 riječi s Discordovih popisa koje su blokirale najviše poruka u zadnjih 30 dana, za dopuštanje jednim klikom.
+- [Pravilo za poruke](./features/automod.md#rules-add) sada može sadržavati riječi i do 10 regexa istodobno. Poslužitelj ima najviše 25 pravila za poruke i 10 pravila profila.
+- Gotovo pravilo [Poveznice](./features/automod.md#rules-catalog) hvata i poveznice napisane bez https:// prema nastavcima domena koje prevaranti najviše koriste.
+- Kad su mjesta u Discordu popunjena, popis pravila kaže koja ih imaju i kako osloboditi jedno.
+- [Zapisnici](./features/logs.md): kad RaidProtect izbriše poruku bez sankcije, na primjer tijekom HoneyPotove odgode prije sankcije, zapisnik izbrisane poruke navodi uzrok.
+- Ispravci za veću brzinu i manje pogrešaka.
+
 ## 3.13.0 Pravila AutoModa (19. 12. 2026.) {#3-13-0}
 
 Na 19. dan adventskog kalendara pišete vlastita pravila AutoModa za poruke, a novi zapisnik prati redoslijed kanala.

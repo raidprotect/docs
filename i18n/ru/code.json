@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "Изображения, Сообщения, Другие серверы, Расширения файлов, Фильтры Discord"
+  },
+  "mockup.v2.profile.name": {
+    "message": "Профили участников"
+  },
+  "mockup.v2.profile.short": {
+    "message": "Имена в начале списка, специальные символы и выбранные слова: Discord отправляет в карантин."
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "Имена в начале списка"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "Специальные символы в имени"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "Профили"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "Блокирует имена, которые начинаются с символа, чтобы подняться в начало списка."
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "Блокирует имена из стилизованных букв (𝓐, Ⓐ, Ａ, ᴀ)."
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "Разрешённые алфавиты в имени"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "Блокирует имена, написанные не теми алфавитами, что выбраны."
+  },
+  "mockup.v2.profile.description": {
+    "message": "Отправляйте в карантин участников с проблемным именем: символы для подъёма в начало списка, специальные символы, другие алфавиты, слова на ваш выбор. У Discord одно правило профиля: RaidProtect размещает в нём все эти правила."
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Правило профиля в Discord"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 regex · `{keywords}`/1 000 слов"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord принимает одно правило профиля на сервер, не более 10 regex и 1 000 слов: RaidProtect размещает в нём все ваши правила."
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "Общие настройки"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "Исключённые роли: нет"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "Роль для переименования: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "На переименование"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "У Discord одно правило профиля: эти роли исключены из всех ваших правил профиля."
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "Самые блокируемые слова"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "Последние 30 дней"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Слова из списков Discord, которые заблокировали больше всего сообщений: разрешите их, если они не мешают."
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "Изображения, Сообщения, Профили участников, Другие серверы, Расширения файлов, Фильтры Discord"
   }
 }

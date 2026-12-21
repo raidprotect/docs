@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "De Automod van RaidProtect stelt de AutoMod van Discord in (vermeldingsspam, spam, gemarkeerde woorden, je eigen woorden, regexen en kant-en-klare regels) en verwijdert automatisch oplichtingsafbeeldingen, bestanden met geweigerde extensies en verwijzingen naar andere Discord-servers: uitnodigingen, doorgestuurde berichten, kanaal- of evenementlinks en servertags."
+description: "De Automod van RaidProtect stelt de AutoMod van Discord in (vermeldingsspam, spam, gemarkeerde woorden, je eigen woorden, regexen, kant-en-klare regels, namen van leden) en verwijdert automatisch oplichtingsafbeeldingen, bestanden met geweigerde extensies en verwijzingen naar andere Discord-servers: uitnodigingen, doorgestuurde berichten, kanaal- of evenementlinks en servertags."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 De **Automod** van RaidProtect bundelt de filters die ongewenste inhoud automatisch verwijderen zodra die wordt geplaatst. Elk filter heeft zijn eigen sanctie voor de auteur van het bericht.
 
-De filters verschijnen in de volgorde Afbeeldingen, Berichten, Andere servers, Bestanden en daarna Filters van Discord.
+De filters verschijnen in de volgorde Afbeeldingen, Berichten, Ledenprofielen, Andere servers, Bestanden en daarna Filters van Discord.
 
 Om hem te openen:
 
@@ -31,7 +31,7 @@ Alle details, de sanctie en de afbeeldingencatalogus staan op de pagina [Oplicht
 
 De regels **Berichten** blokkeren woorden, regexen of de [kant-en-klare regels](#rules-catalog) van RaidProtect in berichten. Net als de [Filters van Discord](#discord) lopen ze via de AutoMod van Discord: het bericht wordt geblokkeerd voordat het wordt verstuurd.
 
-Discord accepteert maar 6 woordregels per server. RaidProtect brengt al je regels daarin onder, tot **100 regels**: “**Ruimte bij Discord**” toont hoeveel van de 6 er in gebruik zijn, ook die van andere beheerders of andere bots.
+Discord accepteert maar 6 woordregels per server. RaidProtect brengt al je regels daarin onder, tot **25 regels**: “**Ruimte bij Discord**” toont hoeveel van de 6 er in gebruik zijn, ook die van andere beheerders of andere bots.
 
 Om ze te openen klik je in de Automod op “**Configureren**” naast “**Berichten**”.
 
@@ -44,11 +44,13 @@ Kies het type regel in het menu “**Een regel toevoegen…**”:
 | Type | Wat de regel blokkeert |
 | --- | --- |
 | **Woordenlijst** | Berichten die een van de woorden bevatten. Eén woord of uitdrukking per regel, elk maximaal 60 tekens en maximaal 1.000 woorden. De jokertekens van Discord worden geaccepteerd: `woord*` blokkeert wat met „woord” begint, `*woord*` alles wat het bevat. |
-| **Regex** | Berichten waarin de regex een fragment vindt. Je schrijft hem in het dialect van Discord (Rust), maximaal 260 tekens, zonder lookahead, lookbehind of terugverwijzingen. Een regex die Discord zou weigeren, wordt vóór het opslaan gemeld, met het fragment dat het probleem geeft. |
+| **Regex** | Berichten waarin een van de regexen een fragment vindt. Eén regex per regel, maximaal 10, elk maximaal 260 tekens, in het dialect van Discord (Rust): zonder lookahead, lookbehind of terugverwijzingen. Een regex die Discord zou weigeren, wordt vóór het opslaan gemeld, met het fragment dat het probleem geeft. Alleen voor gevorderden: een slecht geschreven regex blokkeert gewone berichten. Probeer hem eerst uit op [regex101](https://regex101.com/?flavor=rust). |
 | **Vermeldingen** | Vermeldingen van leden en rollen in een bericht: allemaal behalve de gekozen, of alleen de gekozen (maximaal 25 leden en 25 rollen). De ping van een antwoord komt altijd door, en `@everyone` en `@here` vallen er niet onder. |
 | **Kant-en-klare regel** | Zie [Kant-en-klare regels](#rules-catalog). |
 
-Een woord- of regexregel vraagt minstens één **voorbeeld** van een bericht om te blokkeren: zie [Controles](#rules-checks).
+Een woordregel kan ook regexen krijgen, en omgekeerd: het scherm heeft een regel “**Geblokkeerde woorden**” en een regel “**Regex**”, en de regel blokkeert het bericht zodra een van de twee iets vindt. Een **voorbeeld** van een te blokkeren bericht wordt aangeraden: zie [Controles](#rules-checks).
+
+Een server heeft maximaal 25 regels voor berichten. Om er een bij te maken, verwijder je er eerst een andere.
 
 ### Kant-en-klare regels {#rules-catalog}
 
@@ -60,7 +62,7 @@ RaidProtect schrijft en onderhoudt deze regels voor je:
 | **Toegestane alfabetten** | Berichten in een ander alfabet dan de gekozen (Latijns, Cyrillisch, Grieks, Hebreeuws, Arabisch, Koreaans, Japans, Chinees, Thai, Indiaas). Cijfers, leestekens en emoji's komen altijd door. |
 | **Zalgo** | Tekst die overladen is met opgestapelde accenten en over de berichten ernaast heen loopt. |
 | **Onzichtbare tekens** | Onzichtbare spaties die worden gebruikt om filters te omzeilen of lege berichten te sturen. |
-| **Links** | Berichten met een link, ook gemaskeerde links. GIF's uit de kiezer en Discord-links vallen er ook onder: voeg `*tenor.com*` of `*discord.com/channels*` toe aan de toegestane woorden om ze door te laten. |
+| **Links** | Berichten met een link, ook gemaskeerde links en links zonder `https://` naar de domeinextensies die het vaakst door oplichters worden gebruikt (`.top`, `.cfd`, `.sbs`, `.xin`…). GIF's uit de kiezer en Discord-links vallen er ook onder: voeg `*tenor.com*` of `*discord.com/channels*` toe aan de toegestane woorden om ze door te laten. |
 | **Opmaak** | De gekozen opmaak: grote koppen, kleine tekst, citaten, lijsten, codeblokken, spoilers, gemaskeerde links. |
 
 Als een regel een nieuwe versie heeft, staat dat in de regel “**Versie**”. Zonder Premium klik je op “**Bijwerken**”. Met [Premium](/nl/premium) gaat hij vanzelf naar de nieuwste versie.
@@ -71,13 +73,14 @@ Klik op een regel in “**Een regel bewerken…**” om in te stellen:
 
 | Instelling | Effect |
 | --- | --- |
-| “**Toegestane woorden**” | Woorden die de regel nooit activeren, ook als ze een geblokkeerd woord bevatten. Maximaal 100, elk maximaal 60 tekens, jokertekens `*` geaccepteerd. |
-| “**Uitzonderingen**” | De rollen (maximaal 20) en de kanalen of categorieën (maximaal 25) waarvan de berichten doorkomen. Een categorie dekt al haar kanalen. Discord kan geen afzonderlijk lid uitzonderen: een regel die een lid uitzondert, wordt niet toegepast. |
+| “**Toegestane woorden & uitzonderingen**” | Toegestane woorden activeren de regel nooit, ook als ze een geblokkeerd woord bevatten: maximaal 100, elk maximaal 60 tekens, jokertekens `*` geaccepteerd. Uitzonderingen zijn de rollen (maximaal 20) en de kanalen of categorieën (maximaal 25) waarvan de berichten doorkomen. Een categorie dekt al haar kanalen. Discord kan geen afzonderlijk lid uitzonderen: alleen rollen en kanalen kunnen worden uitgezonderd. |
 | “**Naam, bericht en reden**” | De naam van de regel, het bericht dat de auteur van het geblokkeerde bericht ziet in plaats van dat van Discord, en de reden die bij de sancties komt. Een eigen bericht voor de regel kost haar een van de 6 regels van Discord, die ze alleen deelt met regels die hetzelfde bericht hebben. |
-| “**Sanctie**” | De sanctie van RaidProtect wanneer de regel een bericht blokkeert. Een nieuwe regel begint met een time-out van 10 minuten. “**Geen, alleen bericht geblokkeerd**” sanctioneert niet. |
+| “**Sanctie**” | De sanctie van RaidProtect wanneer de regel een bericht blokkeert. Een nieuwe regel begint met een time-out van 10 minuten. “**Geen, alleen bericht geblokkeerd**” sanctioneert niet. Als meerdere regels hetzelfde bericht blokkeren, geldt de zwaarste sanctie. |
 | “**Voorbeelden**” | Berichten die de regel moet blokkeren, en andere, vergelijkbare, die hij moet doorlaten. Maximaal 10 in elke lijst. |
 
-De regel “**Uitvoering**” zegt waar de regel draait: “**Discord, regel “Berichten”**”, of “**Niet toegepast**” met de reden (de 6 regels van Discord zijn vol, te veel uitzonderingen, een uitgezonderd lid, een patroon dat Discord niet kan lezen).
+Onder de beschrijving van de regel zegt “**Uitvoering**” waar ze draait: “**Discord, regel “Berichten”**”, of “**Niet toegepast**” met de reden (de 6 regels van Discord zijn vol, te veel uitzonderingen, een patroon dat Discord niet kan lezen).
+
+Als de 6 regels van Discord vol zijn, gaan de plaatsen naar de oudste regels. De lijst meldt dat: schakel een regel uit die kan wachten, en haar plaats gaat bij het opslaan naar de volgende. Als een overgenomen regel geen plaats vindt, waarschuwt het scherm dat het origineel uit Discord wordt verwijderd zonder vervangen te worden: maak plaats voor de regel, of haal haar weg om het origineel te houden.
 
 ### Controles vóór het opslaan {#rules-checks}
 
@@ -101,7 +104,56 @@ RaidProtect heeft de machtiging **Server beheren** nodig om zijn AutoMod-regels 
 
 RaidProtect wijzigt geen woordregels die door een beheerder of een andere bot zijn gemaakt. Ze staan in “**Regels van andere beheerders**”.
 
-Kies er een in “**Een regel overnemen…**” om hem vanuit RaidProtect te beheren: de woorden, regexen, uitzonderingen en het bericht worden overgenomen, en het origineel wordt verwijderd zodra de regels van RaidProtect zijn aangemaakt. Voeg er een voorbeeld van een te blokkeren bericht aan toe: dat wordt gevraagd zodra de woorden of de regex veranderen.
+Kies er een in “**Een regel overnemen…**” om hem vanuit RaidProtect te beheren: hij wordt één regel, met zijn woorden, regexen, uitzonderingen en bericht, en het origineel wordt verwijderd zodra de regels van RaidProtect zijn aangemaakt.
+
+## 👤 Ledenprofielen {#profile}
+
+De regels **Ledenprofielen** herkennen namen die problemen geven: symbolen om bovenaan de ledenlijst te komen, gestileerde letters, andere alfabetten, of woorden en regexen naar keuze. Het lid wordt **door Discord in quarantaine gezet**: zolang de naam overeenkomt, kan het lid niet meer schrijven, reageren of een spraakkanaal betreden. De quarantaine wordt opgeheven zodra de naam verandert.
+
+Discord accepteert maar **één profielregel per server**, van maximaal 10 regexen en 1.000 woorden. RaidProtect brengt al je profielregels daarin onder, tot **10 regels**: “**Profielregel van Discord**” toont de gebruikte ruimte.
+
+Om ze te openen klik je in de Automod op “**Configureren**” naast “**Ledenprofielen**”.
+
+<Settings start="profileRules" />
+
+### Een regel toevoegen {#profile-add}
+
+Kies het type regel in het menu “**Een regel toevoegen…**”:
+
+| Type | Wat de regel herkent |
+| --- | --- |
+| **Woordenlijst** | Namen die een van de woorden bevatten. Dezelfde grenzen en dezelfde jokertekens als bij [berichten](#rules-add). |
+| **Regex** | Namen waarin een van de regexen een fragment vindt. Maximaal 10, in het dialect van Discord. |
+| **Namen bovenaan de lijst** | Namen die met een symbool beginnen (`!`, `.`, `(`…) om bovenaan de ledenlijst te komen. |
+| **Speciale tekens in de naam** | Namen in gestileerde letters (𝓐, Ⓐ, Ａ, ᴀ), die aan de zoekfunctie en de filters ontsnappen. |
+| **Toegestane alfabetten in de naam** | Namen in een ander alfabet dan de gekozen (Latijns, Cyrillisch, Grieks, Hebreeuws, Arabisch, Koreaans, Japans, Chinees, Thai, Indiaas). Cijfers, leestekens en emoji's komen altijd door. |
+
+De laatste drie zijn kant-en-klare regels, onderhouden door RaidProtect zoals die van de [berichten](#rules-catalog).
+
+### Gemeenschappelijke instellingen {#profile-common}
+
+Omdat Discord maar één profielregel heeft, gelden twee instellingen voor al je profielregels:
+
+| Instelling | Effect |
+| --- | --- |
+| “**Uitgezonderde rollen**” | Hun leden worden nooit om hun naam in quarantaine gezet. Maximaal 20 rollen. |
+| “**Rol voor naamswijziging**” | Wordt gegeven aan leden in quarantaine en weggehaald zodra hun naam is aangepast. Geef hem de machtiging **Bijnaam wijzigen** zodat ze hun naam zelf kunnen aanpassen. |
+
+Een profielregel kan geen eigen uitzonderingen hebben: stel ze hier in.
+
+:::warning
+Om de rol voor naamswijziging te geven heeft RaidProtect de machtiging **Rollen beheren** nodig, en zijn rol moet boven de rol voor naamswijziging staan. Het scherm waarschuwt als er iets ontbreekt.
+:::
+
+### Instellingen van een regel {#profile-settings}
+
+Klik op een regel in “**Een regel bewerken…**” om haar naam, reden en voorbeelden in te stellen. Een woord- of regexregel kan ook een “**Extra sanctie**” bovenop de quarantaine opleggen, met de reden als motief. “**Geen, alleen quarantaine**” sanctioneert niet. De kant-en-klare regels zetten in quarantaine, zonder sanctie.
+
+Profielregels doorlopen dezelfde [controles](#rules-checks) en hetzelfde [opslaan](#rules-save) als de regels voor berichten.
+
+### Profielregel van een beheerder {#profile-adopt}
+
+Als een beheerder of een andere bot de profielregel van de server al heeft gemaakt, neemt die de enige plaats in: je regels passen er niet bij zolang hij bestaat. Kies hem in “**De regel overnemen…**”: zijn woorden en regexen worden jouw regels, zijn uitgezonderde rollen gaan naar de gemeenschappelijke instellingen, en het origineel wordt bij het opslaan verwijderd, vlak voordat die van RaidProtect wordt aangemaakt.
 
 ## 🔗 Andere servers {#servers}
 
@@ -268,6 +320,7 @@ RaidProtect heeft de machtiging **Server beheren** nodig om de AutoMod-regels va
 
 - “**Lijsten van Discord**”: vink de lijsten aan die je wilt blokkeren: “**Grof taalgebruik**”, “**Seksuele inhoud**” en “**Scheldwoorden en beledigingen**”. De laatste twee zijn standaard aangevinkt.
 - “**Toegestane woorden**”: woorden die nooit worden geblokkeerd, ook niet als ze op een lijst staan. Eén woord per regel of gescheiden door komma's, maximaal 60 tekens per woord en maximaal 1.000 woorden. De jokertekens `*` van Discord worden geaccepteerd.
+- “**Meest geblokkeerde woorden**” <span className="badge-premium">Premium</span>: de 20 woorden uit de lijsten van Discord die de afgelopen 30 dagen de meeste berichten hebben geblokkeerd. Kies ze in “**Toestaan**” om ze aan je toegestane woorden toe te voegen. RaidProtect bewaart alleen het woord, nooit het bericht.
 
 ### Gemeenschappelijke instellingen {#discord-common}
 

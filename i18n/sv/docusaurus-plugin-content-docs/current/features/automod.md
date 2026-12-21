@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtects Automod ställer in Discords AutoMod (nämningsspam, spam, flaggade ord, dina egna ord, regex och färdiga regler) och tar automatiskt bort bedrägeribilder, filer med nekade filändelser och referenser till andra Discord-servrar: inbjudningar, vidarebefordrade meddelanden, kanal- eller evenemangslänkar och servertaggar."
+description: "RaidProtects Automod ställer in Discords AutoMod (nämningsspam, spam, flaggade ord, dina egna ord, regex och färdiga regler, medlemmarnas namn) och tar automatiskt bort bedrägeribilder, filer med nekade filändelser och referenser till andra Discord-servrar: inbjudningar, vidarebefordrade meddelanden, kanal- eller evenemangslänkar och servertaggar."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtects **Automod** samlar de filter som automatiskt tar bort oönskat innehåll så fort det postas. Varje filter har sin egen sanktion för den som skrev meddelandet.
 
-Filtren visas i ordningen Bilder, Meddelanden, Andra servrar, Filer och sedan Discords filter.
+Filtren visas i ordningen Bilder, Meddelanden, Medlemsprofiler, Andra servrar, Filer och sedan Discords filter.
 
 Så här öppnar du den:
 
@@ -31,7 +31,7 @@ Alla detaljer, sanktionen och bildkatalogen finns på sidan [Bedrägeribilder](.
 
 Reglerna under **Meddelanden** blockerar ord, regex eller RaidProtects [färdiga regler](#rules-catalog) i meddelanden. Precis som [Discords filter](#discord) går de via Discords AutoMod: meddelandet blockeras innan det skickas.
 
-Discord godtar bara 6 ordregler per server. RaidProtect samlar alla dina regler i dem, upp till **100 regler**: ”**Plats hos Discord**” visar hur många av de 6 som används, inklusive andra administratörers eller andra botars.
+Discord godtar bara 6 ordregler per server. RaidProtect samlar alla dina regler i dem, upp till **25 regler**: ”**Plats hos Discord**” visar hur många av de 6 som används, inklusive andra administratörers eller andra botars.
 
 För att öppna dem klickar du på ”**Konfigurera**” bredvid ”**Meddelanden**” i Automod.
 
@@ -44,11 +44,13 @@ Välj regeltyp i menyn ”**Lägg till en regel…**”:
 | Typ | Vad regeln blockerar |
 | --- | --- |
 | **Ordlista** | Meddelanden som innehåller något av orden. Ett ord eller uttryck per rad, högst 60 tecken vardera och högst 1 000 ord. Discords jokertecken fungerar: `ord*` blockerar det som börjar med ”ord”, `*ord*` allt som innehåller det. |
-| **Regex** | Meddelanden där regexen hittar en träff. Den skrivs i Discords dialekt (Rust), högst 260 tecken, utan lookahead, lookbehind eller bakåtreferenser. En regex som Discord skulle neka flaggas innan du sparar, med den del som orsakar problemet. |
+| **Regex** | Meddelanden där någon av regexerna hittar en träff. En regex per rad, högst 10, högst 260 tecken vardera, i Discords dialekt (Rust): utan lookahead, lookbehind eller bakåtreferenser. En regex som Discord skulle neka flaggas innan du sparar, med den del som orsakar problemet. Reserverad för vana användare: en dåligt skriven regex blockerar vanliga meddelanden. Testa den först på [regex101](https://regex101.com/?flavor=rust). |
 | **Omnämnanden** | Omnämnanden av medlemmar och roller som skrivs i ett meddelande: alla utom de valda, eller bara de valda (högst 25 medlemmar och 25 roller). Pingen i ett svar går alltid igenom, och `@everyone` och `@here` berörs inte. |
 | **Färdig regel** | Se [Färdiga regler](#rules-catalog). |
 
-En ord- eller regexregel kräver minst ett **exempel** på ett meddelande som ska blockeras: se [Kontroller](#rules-checks).
+En ordregel kan också få regex, och tvärtom: dess skärm har en rad ”**Blockerade ord**” och en rad ”**Regex**”, och den blockerar meddelandet så fort någon av dem hittar något. Ett **exempel** på ett meddelande som ska blockeras rekommenderas: se [Kontroller](#rules-checks).
+
+En server har högst 25 regler för meddelanden. För att lägga till en till tar du bort en annan.
 
 ### Färdiga regler {#rules-catalog}
 
@@ -60,7 +62,7 @@ RaidProtect skriver och underhåller de här reglerna åt dig:
 | **Tillåtna alfabet** | Meddelanden som skrivs med ett annat alfabet än de valda (latinskt, kyrilliskt, grekiskt, hebreiskt, arabiskt, koreanskt, japanskt, kinesiskt, thailändskt, indiskt). Siffror, skiljetecken och emojis går alltid igenom. |
 | **Zalgo** | Text som är överlastad med staplade accenter och som flödar över på meddelandena runt omkring. |
 | **Osynliga tecken** | Osynliga mellanslag som används för att kringgå filter eller skicka tomma meddelanden. |
-| **Länkar** | Meddelanden som innehåller en länk, även maskerade länkar. GIF:ar från väljaren och Discord-länkar räknas också: lägg till `*tenor.com*` eller `*discord.com/channels*` bland de tillåtna orden för att släppa igenom dem. |
+| **Länkar** | Meddelanden som innehåller en länk, även maskerade länkar och länkar skrivna utan `https://` till de domänändelser som bedragare använder mest (`.top`, `.cfd`, `.sbs`, `.xin`…). GIF:ar från väljaren och Discord-länkar räknas också: lägg till `*tenor.com*` eller `*discord.com/channels*` bland de tillåtna orden för att släppa igenom dem. |
 | **Formatering** | Den valda formateringen: stora rubriker, liten text, citat, listor, kodblock, spoilers, maskerade länkar. |
 
 När en regel har en ny version visar regelns rad ”**Version**” det. Utan Premium klickar du på ”**Uppdatera**”. Med [Premium](/sv/premium) går den själv över till den senaste versionen.
@@ -71,13 +73,14 @@ Klicka på en regel i ”**Ändra en regel…**” för att ställa in:
 
 | Inställning | Effekt |
 | --- | --- |
-| ”**Tillåtna ord**” | Ord som aldrig utlöser regeln, även om de innehåller ett blockerat ord. Högst 100, högst 60 tecken vardera, jokertecken `*` fungerar. |
-| ”**Undantag**” | De roller (högst 20) och kanaler eller kategorier (högst 25) vars meddelanden går igenom. En kategori omfattar alla sina kanaler. Discord kan inte undanta en enskild medlem: en regel som undantar en medlem tillämpas inte. |
+| ”**Tillåtna ord och undantag**” | De tillåtna orden utlöser aldrig regeln, även om de innehåller ett blockerat ord: högst 100, högst 60 tecken vardera, jokertecken `*` fungerar. Undantagen är de roller (högst 20) och kanaler eller kategorier (högst 25) vars meddelanden går igenom. En kategori omfattar alla sina kanaler. Discord kan inte undanta en enskild medlem: bara roller och kanaler kan undantas. |
 | ”**Namn, meddelande och orsak**” | Regelns namn, meddelandet som visas för avsändaren av det blockerade meddelandet i stället för Discords, och orsaken som följer med sanktionerna. Ett eget meddelande kostar regeln en av Discords 6 regler, som den bara delar med regler som har samma meddelande. |
-| ”**Sanktion**” | RaidProtect-sanktionen som tillämpas när regeln blockerar ett meddelande. En ny regel börjar med en timeout på 10 minuter. ”**Ingen, bara blockerat meddelande**” sanktionerar inte. |
+| ”**Sanktion**” | RaidProtect-sanktionen som tillämpas när regeln blockerar ett meddelande. En ny regel börjar med en timeout på 10 minuter. ”**Ingen, bara blockerat meddelande**” sanktionerar inte. Om flera regler blockerar samma meddelande gäller den tyngsta sanktionen. |
 | ”**Exempel**” | Meddelanden som regeln måste blockera, och andra, liknande, som den måste släppa igenom. Högst 10 i varje lista. |
 
-Raden ”**Körning**” visar var regeln körs: ”**Discord, regeln ”Meddelanden”**”, eller ”**Tillämpas inte**” med orsaken (Discords 6 regler är fulla, för många undantag, en undantagen medlem, ett mönster som Discord inte kan läsa).
+Under regelns beskrivning visar ”**Körning**” var den körs: ”**Discord, regeln ”Meddelanden”**”, eller ”**Tillämpas inte**” med orsaken (Discords 6 regler är fulla, för många undantag, ett mönster som Discord inte kan läsa).
+
+När Discords 6 regler är fulla går platserna till de äldsta reglerna. Listan visar det: inaktivera en regel som kan vänta, så går dess plats till nästa regel när du sparar. Om en övertagen regel inte hittar någon plats varnar skärmen för att originalet raderas från Discord utan att ersättas: gör plats åt den, eller ta bort den för att behålla originalet.
 
 ### Kontroller innan du sparar {#rules-checks}
 
@@ -101,7 +104,56 @@ RaidProtect behöver behörigheten **Hantera server** för att skapa sina AutoMo
 
 RaidProtect ändrar inte ordregler som skapats av en administratör eller en annan bot. De listas under ”**Andra administratörers regler**”.
 
-Välj en i ”**Ta över en regel…**” för att hantera den från RaidProtect: dess ord, regex, undantag och meddelande tas över, och originalet raderas när RaidProtects regler har skapats. Lägg till ett exempel på ett meddelande som ska blockeras: det krävs så fort dess ord eller regex ändras.
+Välj en i ”**Ta över en regel…**” för att hantera den från RaidProtect: den blir en enda regel, med sina ord, regex, undantag och meddelande, och originalet raderas när RaidProtects regler har skapats.
+
+## 👤 Medlemsprofiler {#profile}
+
+Reglerna under **Medlemsprofiler** upptäcker namn som skapar problem: symboler för att hamna överst i medlemslistan, stiliserade bokstäver, andra alfabet, eller ord och regex som du väljer. Medlemmen **sätts i karantän av Discord**: så länge namnet matchar kan hen inte skriva, reagera eller gå med i en röstkanal. Karantänen hävs så fort medlemmen byter namn.
+
+Discord godtar bara **en profilregel per server**, med högst 10 regex och 1 000 ord. RaidProtect samlar alla dina profilregler i den, upp till **10 regler**: ”**Discords profilregel**” visar hur mycket plats som används.
+
+För att öppna dem klickar du på ”**Konfigurera**” bredvid ”**Medlemsprofiler**” i Automod.
+
+<Settings start="profileRules" />
+
+### Lägg till en regel {#profile-add}
+
+Välj regeltyp i menyn ”**Lägg till en regel…**”:
+
+| Typ | Vad regeln upptäcker |
+| --- | --- |
+| **Ordlista** | Namn som innehåller något av orden. Samma gränser och samma jokertecken som för [meddelanden](#rules-add). |
+| **Regex** | Namn där någon av regexerna hittar en träff. Högst 10, i Discords dialekt. |
+| **Namn överst i listan** | Namn som börjar med en symbol (`!`, `.`, `(`…) för att hamna överst i medlemslistan. |
+| **Specialtecken i namnet** | Namn med stiliserade bokstäver (𝓐, Ⓐ, Ａ, ᴀ), som undgår sökningen och filtren. |
+| **Tillåtna alfabet i namnet** | Namn som skrivs med ett annat alfabet än de valda (latinskt, kyrilliskt, grekiskt, hebreiskt, arabiskt, koreanskt, japanskt, kinesiskt, thailändskt, indiskt). Siffror, skiljetecken och emojis går alltid igenom. |
+
+De tre sista är färdiga regler, som RaidProtect underhåller på samma sätt som de för [meddelanden](#rules-catalog).
+
+### Gemensamma inställningar {#profile-common}
+
+Eftersom Discord bara har en profilregel gäller två inställningar för alla dina profilregler:
+
+| Inställning | Effekt |
+| --- | --- |
+| ”**Undantagna roller**” | Deras medlemmar sätts aldrig i karantän på grund av sitt namn. Högst 20 roller. |
+| ”**Namnbytesroll**” | Ges till medlemmar som satts i karantän och tas bort så fort namnet är rättat. Ge den behörigheten **Ändra smeknamn** så att de kan rätta sitt namn själva. |
+
+En profilregel kan inte ha egna undantag: ställ in dem här.
+
+:::warning
+För att ge namnbytesrollen behöver RaidProtect behörigheten **Hantera roller**, och dess roll måste ligga ovanför namnbytesrollen. Skärmen varnar om något saknas.
+:::
+
+### En regels inställningar {#profile-settings}
+
+Klicka på en regel i ”**Ändra en regel…**” för att ställa in dess namn, orsak och exempel. En ord- eller regexregel kan också ge en ”**Extra sanktion**” utöver karantänen, med orsaken som skäl. ”**Ingen, bara karantän**” sanktionerar inte. De färdiga reglerna sätter i karantän, utan sanktion.
+
+Profilreglerna går via samma [kontroller](#rules-checks) och samma [sparande](#rules-save) som reglerna för meddelanden.
+
+### En administratörs profilregel {#profile-adopt}
+
+Om en administratör eller en annan bot redan har skapat serverns profilregel tar den den enda platsen: dina regler får inte plats så länge den finns. Välj den i ”**Ta över regeln…**”: dess ord och regex blir dina regler, dess undantagna roller flyttas till de gemensamma inställningarna, och originalet raderas när du sparar, strax innan RaidProtects regel skapas.
 
 ## 🔗 Andra servrar {#servers}
 
@@ -268,6 +320,7 @@ RaidProtect behöver behörigheten **Hantera server** för att skapa och ändra 
 
 - ”**Discords listor**”: kryssa i de listor som ska blockeras, ”**Svordomar**”, ”**Sexuellt innehåll**” och ”**Förolämpningar och okvädningsord**”. De två sista är ikryssade som standard.
 - ”**Tillåtna ord**”: ord som aldrig blockeras, även om de finns i en lista. Ett ord per rad eller kommaseparerade, högst 60 tecken per ord och högst 1 000 ord. Discords jokertecken `*` fungerar.
+- ”**Mest blockerade ord**” <span className="badge-premium">Premium</span>: de 20 orden i Discords listor som blockerade flest meddelanden de senaste 30 dagarna. Välj dem i ”**Tillåt**” för att lägga till dem bland dina tillåtna ord. RaidProtect sparar bara ordet, aldrig meddelandet.
 
 ### Gemensamma inställningar {#discord-common}
 

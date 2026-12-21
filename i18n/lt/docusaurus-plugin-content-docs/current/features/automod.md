@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtect Automod nustato Discord AutoMod (paminėjimų šlamštas, šlamštas, pažymėti žodžiai, jūsų pačių žodžiai, regex ir paruoštos taisyklės) ir automatiškai pašalina sukčiavimo paveikslėlius, failus su draudžiamais plėtiniais ir nuorodas į kitus Discord serverius: kvietimus, persiųstas žinutes, kanalų ar renginių nuorodas ir serverių žymas."
+description: "RaidProtect Automod nustato Discord AutoMod (paminėjimų šlamštas, šlamštas, pažymėti žodžiai, jūsų pačių žodžiai, regex, paruoštos taisyklės ir narių vardai) ir automatiškai pašalina sukčiavimo paveikslėlius, failus su draudžiamais plėtiniais ir nuorodas į kitus Discord serverius: kvietimus, persiųstas žinutes, kanalų ar renginių nuorodas ir serverių žymas."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtect **Automod** sujungia filtrus, kurie nepageidaujamą turinį pašalina automatiškai, vos jis paskelbiamas. Kiekvienas filtras turi savo sankciją žinutės autoriui.
 
-Filtrai rodomi tokia tvarka: Vaizdai, Žinutės, Kiti serveriai, Failai, tada Discord filtrai.
+Filtrai rodomi tokia tvarka: Vaizdai, Žinutės, Narių profiliai, Kiti serveriai, Failai, tada Discord filtrai.
 
 Kaip jį atidaryti:
 
@@ -31,7 +31,7 @@ Visa informacija, sankcija ir paveikslėlių katalogas pateikiami puslapyje [Suk
 
 Taisyklės **Žinutės** blokuoja žinutėse žodžius, regex arba paruoštas RaidProtect [taisykles](#rules-catalog). Kaip ir [Discord filtrai](#discord), jos veikia per Discord AutoMod: žinutė užblokuojama dar prieš ją išsiunčiant.
 
-Discord priima tik 6 žodžių taisykles viename serveryje. RaidProtect sutalpina į jas visas jūsų taisykles, iki **100 taisyklių**: „**Vietos Discord**“ rodo, kiek iš 6 yra užimta, įskaitant kitų administratorių ar kitų botų taisykles.
+Discord priima tik 6 žodžių taisykles viename serveryje. RaidProtect sutalpina į jas visas jūsų taisykles, iki **25 taisyklių**: „**Vietos Discord**“ rodo, kiek iš 6 yra užimta, įskaitant kitų administratorių ar kitų botų taisykles.
 
 Kad jas atidarytumėte, Automod spustelėkite „**Konfigūruoti**“ šalia „**Žinutės**“.
 
@@ -44,11 +44,13 @@ Meniu „**Pridėti taisyklę…**“ pasirinkite taisyklės tipą:
 | Tipas | Ką taisyklė blokuoja |
 | --- | --- |
 | **Žodžių sąrašas** | Žinutes, kuriose yra bent vienas iš žodžių. Vienas žodis ar posakis eilutėje, kiekvienas ne ilgesnis nei 60 simbolių, iš viso ne daugiau kaip 1 000 žodžių. Tinka Discord pakaitos simboliai: `žodis*` blokuoja tai, kas prasideda „žodis“, `*žodis*` viską, kas tai turi. |
-| **Regex** | Žinutes, kuriose regex randa atitikmenį. Ji rašoma Discord dialektu (Rust), ne ilgesnė nei 260 simbolių, be žvilgsnio į priekį ar atgal ir be atgalinių nuorodų. Regex, kurios Discord nepriimtų, pažymima prieš išsaugant, nurodant probleminę vietą. |
+| **Regex** | Žinutes, kuriose bent viena regex randa atitikmenį. Viena regex eilutėje, ne daugiau kaip 10, kiekviena ne ilgesnė nei 260 simbolių, Discord dialektu (Rust): be žvilgsnio į priekį ar atgal ir be atgalinių nuorodų. Regex, kurios Discord nepriimtų, pažymima prieš išsaugant, nurodant probleminę vietą. Tik patyrusiems: blogai parašyta regex blokuoja įprastas žinutes. Pirmiausia išbandykite ją [regex101](https://regex101.com/?flavor=rust). |
 | **Paminėjimai** | Žinutėje parašytus narių ir rolių paminėjimus: visus, išskyrus pasirinktus, arba tik pasirinktus (daugiausia 25 nariai ir 25 rolės). Atsakymo pingas visada praeina, o `@everyone` ir `@here` neliečiami. |
 | **Paruošta taisyklė** | Žr. [Paruoštos taisyklės](#rules-catalog). |
 
-Žodžių ar regex taisyklei reikia bent vieno blokuotinos žinutės **pavyzdžio**: žr. [Patikros](#rules-checks).
+Žodžių taisyklei galima pridėti ir regex, ir atvirkščiai: jos ekrane yra eilutė „**Blokuojami žodžiai**“ ir eilutė „**Regex**“, o žinutę ji blokuoja, vos kuri nors iš jų ką nors randa. Rekomenduojama nurodyti blokuotinos žinutės **pavyzdį**: žr. [Patikros](#rules-checks).
+
+Serveryje gali būti ne daugiau kaip 25 žinučių taisyklės. Norėdami pridėti dar vieną, ištrinkite kokią nors kitą.
 
 ### Paruoštos taisyklės {#rules-catalog}
 
@@ -60,7 +62,7 @@ Meniu „**Pridėti taisyklę…**“ pasirinkite taisyklės tipą:
 | **Leidžiamos abėcėlės** | Žinutes, parašytas kita abėcėle nei pasirinktos (lotynų, kirilica, graikų, hebrajų, arabų, korėjiečių, japonų, kinų, tajų, indų). Skaitmenys, skyrybos ženklai ir emoji visada praeina. |
 | **Zalgo** | Tekstą, perkrautą vienas ant kito sukrautais diakritiniais ženklais, kuris išlenda ant gretimų žinučių. |
 | **Nematomi simboliai** | Nematomus tarpus, naudojamus filtrams apeiti ar tuščioms žinutėms siųsti. |
-| **Nuorodos** | Žinutes, kuriose yra nuoroda, įskaitant paslėptas nuorodas. GIF iš parinkiklio ir Discord nuorodos taip pat yra nuorodos: pridėkite `*tenor.com*` arba `*discord.com/channels*` prie leidžiamų žodžių, kad jas praleistumėte. |
+| **Nuorodos** | Žinutes, kuriose yra nuoroda, įskaitant paslėptas nuorodas ir be `https://` parašytas nuorodas į sukčių dažniausiai naudojamus domenų galūnes (`.top`, `.cfd`, `.sbs`, `.xin`…). GIF iš parinkiklio ir Discord nuorodos taip pat yra nuorodos: pridėkite `*tenor.com*` arba `*discord.com/channels*` prie leidžiamų žodžių, kad jas praleistumėte. |
 | **Formatavimas** | Pasirinktą formatavimą: didelės antraštės, smulkus tekstas, citatos, sąrašai, kodo blokai, spoileriai, paslėptos nuorodos. |
 
 Kai taisyklė turi naują versiją, tai parodo jos eilutė „**Versija**“. Be Premium spustelėkite „**Atnaujinti**“. Su [Premium](/lt/premium) ji pati pereina prie naujausios versijos.
@@ -71,13 +73,14 @@ Spustelėkite taisyklę skiltyje „**Keisti taisyklę…**“, kad nustatytumė
 
 | Nustatymas | Poveikis |
 | --- | --- |
-| „**Leidžiami žodžiai**“ | Žodžiai, kurie niekada nesuaktyvina taisyklės, net jei juose yra užblokuotas žodis. Daugiausia 100, kiekvienas ne ilgesnis nei 60 simbolių, tinka pakaitos simboliai `*`. |
-| „**Išimtys**“ | Rolės (daugiausia 20) ir kanalai ar kategorijos (daugiausia 25), kurių žinutės praeina. Kategorija apima visus savo kanalus. Discord negali padaryti išimties vienam nariui: taisyklė, kuri daro išimtį nariui, netaikoma. |
+| „**Leidžiami žodžiai ir išimtys**“ | Leidžiami žodžiai niekada nesuaktyvina taisyklės, net jei juose yra užblokuotas žodis: daugiausia 100, kiekvienas ne ilgesnis nei 60 simbolių, tinka pakaitos simboliai `*`. Išimtys yra rolės (daugiausia 20) ir kanalai ar kategorijos (daugiausia 25), kurių žinutės praeina. Kategorija apima visus savo kanalus. Discord negali padaryti išimties vienam nariui: išimtimis gali būti tik rolės ir kanalai. |
 | „**Pavadinimas, žinutė ir priežastis**“ | Taisyklės pavadinimas, žinutė, rodoma užblokuotos žinutės autoriui vietoj Discord žinutės, ir priežastis, pridedama prie sankcijų. Atskira taisyklės žinutė užima vieną iš 6 Discord taisyklių, kuria dalijamasi tik su taisyklėmis, turinčiomis tą pačią žinutę. |
-| „**Sankcija**“ | RaidProtect sankcija, skiriama, kai taisyklė užblokuoja žinutę. Nauja taisyklė pradeda nuo 10 minučių laikino apribojimo. „**Nėra, tik užblokuojama žinutė**“ nebaudžia. |
+| „**Sankcija**“ | RaidProtect sankcija, skiriama, kai taisyklė užblokuoja žinutę. Nauja taisyklė pradeda nuo 10 minučių laikino apribojimo. „**Nėra, tik užblokuojama žinutė**“ nebaudžia. | Jei kelios taisyklės blokuoja tą pačią žinutę, taikoma sunkiausia sankcija.
 | „**Pavyzdžiai**“ | Žinutės, kurias taisyklė turi užblokuoti, ir kitos, panašios, kurias ji turi praleisti. Daugiausia 10 kiekviename sąraše. |
 
-Eilutė „**Vykdymas**“ nurodo, kur veikia taisyklė: „**Discord, taisyklė „Žinutės“**“ arba „**Netaikoma**“ su priežastimi (6 Discord taisyklės užpildytos, per daug išimčių, išimtis nariui, šablonas, kurio Discord negali perskaityti).
+Po taisyklės aprašu eilutė „**Vykdymas**“ nurodo, kur veikia taisyklė: „**Discord, taisyklė „Žinutės“**“ arba „**Netaikoma**“ su priežastimi (6 Discord taisyklės užpildytos, per daug išimčių, šablonas, kurio Discord negali perskaityti).
+
+Kai 6 Discord taisyklės užpildytos, vietos atitenka seniausioms taisyklėms. Sąrašas tai parodo: išjunkite taisyklę, kuri gali palaukti, ir jos vieta išsaugant pereis kitai. Jei perimta taisyklė nerado vietos, ekranas įspėja, kad originalas bus ištrintas iš Discord be pakaitalo: atlaisvinkite jai vietos arba pašalinkite ją, kad išsaugotumėte originalą.
 
 ### Patikros prieš išsaugant {#rules-checks}
 
@@ -101,7 +104,56 @@ RaidProtect reikia leidimo **Tvarkyti serverį**, kad sukurtų savo AutoMod tais
 
 RaidProtect nekeičia žodžių taisyklių, kurias sukūrė administratorius ar kitas botas. Jos išvardytos skiltyje „**Kitų administratorių taisyklės**“.
 
-Pasirinkite vieną skiltyje „**Perimti taisyklę…**“, kad valdytumėte ją per RaidProtect: perimami jos žodžiai, regex, išimtys ir žinutė, o originalas ištrinamas, kai sukuriamos RaidProtect taisyklės. Pridėkite jai blokuotinos žinutės pavyzdį: jo bus paprašyta, vos pasikeis jos žodžiai ar regex.
+Pasirinkite vieną skiltyje „**Perimti taisyklę…**“, kad valdytumėte ją per RaidProtect: ji tampa viena taisykle su savo žodžiais, regex, išimtimis ir žinute, o originalas ištrinamas, kai sukuriamos RaidProtect taisyklės.
+
+## 👤 Narių profiliai {#profile}
+
+**Narių profilių** taisyklės aptinka vardus, kurie kelia problemų: simbolius, kuriais vardas iškeliamas į narių sąrašo viršų, stilizuotas raides, kitas abėcėles arba jūsų pasirinktus žodžius ir regex. Narys **patalpinamas į Discord karantiną**: kol vardas atitinka, jis negali rašyti, reaguoti ar jungtis prie balso kanalo. Karantinas panaikinamas, vos narys pakeičia vardą.
+
+Discord priima tik **vieną profilio taisyklę viename serveryje**, ne daugiau kaip su 10 regex ir 1 000 žodžių. RaidProtect sutalpina į ją visas jūsų profilio taisykles, iki **10 taisyklių**: „**Discord profilio taisyklė**“ rodo užimtą vietą.
+
+Kad jas atidarytumėte, Automod spustelėkite „**Konfigūruoti**“ šalia „**Narių profiliai**“.
+
+<Settings start="profileRules" />
+
+### Taisyklės pridėjimas {#profile-add}
+
+Meniu „**Pridėti taisyklę…**“ pasirinkite taisyklės tipą:
+
+| Tipas | Ką taisyklė aptinka |
+| --- | --- |
+| **Žodžių sąrašas** | Vardus, kuriuose yra bent vienas iš žodžių. Tie patys apribojimai ir tie patys pakaitos simboliai kaip [žinutėms](#rules-add). |
+| **Regex** | Vardus, kuriuose bent viena regex randa atitikmenį. Ne daugiau kaip 10, Discord dialektu. |
+| **Vardai sąrašo viršuje** | Vardus, prasidedančius simboliu (`!`, `.`, `(`…), kad patektų į narių sąrašo viršų. |
+| **Specialieji simboliai varde** | Vardus su stilizuotomis raidėmis (𝓐, Ⓐ, Ａ, ᴀ), kurie išvengia paieškos ir filtrų. |
+| **Leidžiamos abėcėlės varde** | Vardus, parašytus kita abėcėle nei pasirinktos (lotyniška, kirilica, graikų, hebrajų, arabų, korėjiečių, japonų, kinų, tajų, indų). Skaičiai, skyrybos ženklai ir emoji visada praeina. |
+
+Paskutinės trys yra paruoštos taisyklės, kurias RaidProtect prižiūri taip pat kaip [žinučių](#rules-catalog) taisykles.
+
+### Bendri nustatymai {#profile-common}
+
+Kadangi Discord turi tik vieną profilio taisyklę, du nustatymai galioja visoms jūsų profilio taisyklėms:
+
+| Nustatymas | Poveikis |
+| --- | --- |
+| „**Išimtos rolės**“ | Jų nariai niekada nepatalpinami į karantiną dėl vardo. Daugiausia 20 rolių. |
+| „**Pervadinimo rolė**“ | Suteikiama nariams karantine ir pašalinama, vos vardas pataisomas. Suteikite jai leidimą **Keisti slapyvardį**, kad jie patys galėtų pataisyti vardą. |
+
+Profilio taisyklė negali turėti savo išimčių: nustatykite jas čia.
+
+:::warning
+Kad suteiktų pervadinimo rolę, RaidProtect reikia leidimo **Valdyti roles**, o jo rolė turi būti aukščiau už pervadinimo rolę. Ekranas įspėja, jei ko nors trūksta.
+:::
+
+### Taisyklės nustatymai {#profile-settings}
+
+Spustelėkite taisyklę skiltyje „**Keisti taisyklę…**“, kad nustatytumėte jos pavadinimą, priežastį ir pavyzdžius. Žodžių ar regex taisyklė gali skirti ir „**Papildomą sankciją**“ be karantino, o priežastis nurodoma kaip pagrindas. „**Nėra, tik karantinas**“ neskiria sankcijos. Paruoštos taisyklės patalpina į karantiną be sankcijos.
+
+Profilio taisyklės praeina tas pačias [patikras](#rules-checks) ir tą patį [išsaugojimą](#rules-save) kaip žinučių taisyklės.
+
+### Administratoriaus profilio taisyklė {#profile-adopt}
+
+Jei administratorius ar kitas botas jau sukūrė serverio profilio taisyklę, ji užima vienintelę vietą: jūsų taisyklės netelpa, kol ji egzistuoja. Pasirinkite ją skiltyje „**Perimti taisyklę…**“: jos žodžiai ir regex tampa jūsų taisyklėmis, jos išimtos rolės perkeliamos į bendrus nustatymus, o originalas ištrinamas išsaugant, prieš pat sukuriant RaidProtect taisyklę.
 
 ## 🔗 Kiti serveriai {#servers}
 
@@ -268,6 +320,7 @@ RaidProtect reikia leidimo **Tvarkyti serverį**, kad galėtų kurti ir keisti D
 
 - „**Discord sąrašai**“: pažymėkite blokuotinus sąrašus, „**Keiksmažodžiai**“, „**Seksualinis turinys**“ ir „**Įžeidimai ir keiksmai**“. Paskutiniai du pažymėti pagal numatytuosius nustatymus.
 - „**Leidžiami žodžiai**“: žodžiai, kurie niekada neblokuojami, net jei yra sąraše. Žodis eilutėje arba atskirti kableliais, ne daugiau kaip 60 simbolių žodžiui ir ne daugiau kaip 1 000 žodžių. Discord pakaitos simboliai `*` leidžiami.
+- „**Dažniausiai blokuojami žodžiai**“ <span className="badge-premium">Premium</span>: 20 Discord sąrašų žodžių, kurie per pastarąsias 30 dienų užblokavo daugiausia žinučių. Pasirinkite juos skiltyje „**Leisti**“, kad pridėtumėte prie leidžiamų žodžių. RaidProtect saugo tik žodį, niekada žinutės.
 
 ### Bendri nustatymai {#discord-common}
 

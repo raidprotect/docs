@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "Εικόνες, Μηνύματα, Άλλοι διακομιστές, Επεκτάσεις αρχείων, Φίλτρα του Discord"
+  },
+  "mockup.v2.profile.name": {
+    "message": "Προφίλ μελών"
+  },
+  "mockup.v2.profile.short": {
+    "message": "Ονόματα στην κορυφή της λίστας, ειδικοί χαρακτήρες και επιλεγμένες λέξεις, σε καραντίνα από το Discord."
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "Ονόματα στην κορυφή της λίστας"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "Ειδικοί χαρακτήρες στο όνομα"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "Προφίλ"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "Αποκλείει τα ονόματα που ξεκινούν με σύμβολο για να ανεβούν στην κορυφή της λίστας."
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "Αποκλείει τα ονόματα με στυλιζαρισμένα γράμματα (𝓐, Ⓐ, Ａ, ᴀ)."
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "Επιτρεπόμενα αλφάβητα στο όνομα"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "Αποκλείει τα ονόματα γραμμένα σε άλλο αλφάβητο από τα επιλεγμένα."
+  },
+  "mockup.v2.profile.description": {
+    "message": "Βάλτε σε καραντίνα τα μέλη με προβληματικό όνομα: σύμβολα για να ανεβούν στη λίστα, ειδικοί χαρακτήρες, άλλα αλφάβητα, λέξεις της επιλογής σας. Το Discord έχει έναν μόνο κανόνα προφίλ: το RaidProtect χωράει σε αυτόν όλους αυτούς τους κανόνες."
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Κανόνας προφίλ στο Discord"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 regex · `{keywords}`/1.000 λέξεις"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Το Discord δέχεται έναν κανόνα προφίλ ανά διακομιστή, με 10 regex και 1.000 λέξεις: το RaidProtect χωράει σε αυτόν όλους τους κανόνες σας."
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "Κοινές ρυθμίσεις"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "Εξαιρούμενοι ρόλοι: κανένας"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "Ρόλος μετονομασίας: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "Για μετονομασία"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Το Discord έχει έναν μόνο κανόνα προφίλ: αυτοί οι ρόλοι εξαιρούνται από όλους τους κανόνες προφίλ σας."
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "Πιο αποκλεισμένες λέξεις"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "Τελευταίες 30 ημέρες"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Οι λέξεις των λιστών του Discord που έχουν αποκλείσει τα περισσότερα μηνύματα, για να τις επιτρέψετε αν δεν δημιουργούν πρόβλημα."
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "Εικόνες, Μηνύματα, Προφίλ μελών, Άλλοι διακομιστές, Επεκτάσεις αρχείων, Φίλτρα του Discord"
   }
 }

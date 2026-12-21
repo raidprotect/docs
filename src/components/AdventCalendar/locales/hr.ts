@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "[Zapisnik](/docs/features/logs#families) kad se promijeni redoslijed kanala, a članovi spomenuti u zapisnicima prikazuju se svojim imenom.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "AutoMod nadzire i imena",
+      items: [
+        "[Pravila profila](/docs/features/automod#profile) stavljaju u karantenu imena na vrhu popisa, stilizirana imena ili imena u drugom pismu.",
+        "[Uloga za preimenovanje](/docs/features/automod#profile-common) omogućuje članovima u karanteni da isprave nadimak.",
+        "[Najčešće blokirane riječi](/docs/features/automod#discord-words) s Discordovih popisa, za dopuštanje jednim klikom (Premium).",
+        "Pravilo za poruke okuplja riječi i regexe, a pravilo Poveznice hvata poveznice bez https://.",
+      ],
+    },
   },
 };
 

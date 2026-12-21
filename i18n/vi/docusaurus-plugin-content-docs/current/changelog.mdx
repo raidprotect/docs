@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Khám phá danh sách chi tiết các thay đổi đã được thực hiện trên RaidProtect.
 
+## 3.14.0 Hồ sơ thành viên (20/12/2026) {#3-14-0}
+
+Vào ngày 20 của lịch Mùa Vọng, AutoMod cũng theo dõi tên của các thành viên.
+
+- [Hồ sơ thành viên](./features/automod.md#profile): cách ly những thành viên có tên có vấn đề (ký hiệu để leo lên đầu danh sách, ký tự đặc biệt, bảng chữ cái khác, từ hoặc regex do bạn chọn), trong `/settings` > Bảo vệ > Automod > Hồ sơ thành viên.
+- RaidProtect xếp các quy tắc hồ sơ của bạn vào quy tắc hồ sơ duy nhất mà Discord chấp nhận cho mỗi máy chủ: chính Discord áp dụng chúng. Có sẵn các quy tắc dựng sẵn: tên đứng đầu danh sách, ký tự đặc biệt, bảng chữ cái được phép.
+- Một [vai trò đổi tên](./features/automod.md#profile-common) có thể được trao cho thành viên bị cách ly để họ sửa biệt danh, và được gỡ khi tên đã sửa. Một quy tắc từ hoặc regex cũng có thể áp dụng hình phạt.
+- [Từ bị chặn nhiều nhất](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 20 từ trong các danh sách của Discord đã chặn nhiều tin nhắn nhất trong 30 ngày qua, cho phép chỉ bằng một cú nhấp.
+- Một [quy tắc tin nhắn](./features/automod.md#rules-add) giờ có thể chứa đồng thời từ và tối đa 10 regex. Một máy chủ có tối đa 25 quy tắc tin nhắn và 10 quy tắc hồ sơ.
+- Quy tắc dựng sẵn [Liên kết](./features/automod.md#rules-catalog) cũng bắt các liên kết viết không có https:// tới các đuôi tên miền bị lừa đảo dùng nhiều nhất.
+- Khi các chỗ tại Discord đã đầy, danh sách quy tắc cho biết quy tắc nào đang giữ chỗ và cách giải phóng một chỗ.
+- [Nhật ký](./features/logs.md): khi RaidProtect xóa một tin nhắn mà không xử phạt, chẳng hạn trong thời gian chờ trước khi HoneyPot xử phạt, nhật ký tin nhắn đã xóa nêu rõ điều đó và cho biết nguyên nhân.
+- Các bản sửa lỗi để chạy nhanh hơn và tránh lỗi.
+
 ## 3.13.0 Quy tắc AutoMod (19/12/2026) {#3-13-0}
 
 Vào ngày 19 của lịch Mùa Vọng, bạn tự viết các quy tắc AutoMod cho tin nhắn, và một nhật ký mới theo dõi thứ tự các kênh.

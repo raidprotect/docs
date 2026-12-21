@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "Gambar, Pesan, Server lain, Ekstensi file, Filter Discord"
+  },
+  "mockup.v2.profile.name": {
+    "message": "Profil anggota"
+  },
+  "mockup.v2.profile.short": {
+    "message": "Nama di puncak daftar, karakter khusus, dan kata pilihan, dikarantina oleh Discord."
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "Nama di puncak daftar"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "Karakter khusus dalam nama"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "Profil"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "Memblokir nama yang diawali simbol agar naik ke puncak daftar."
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "Memblokir nama dengan huruf bergaya (𝓐, Ⓐ, Ａ, ᴀ)."
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "Aksara yang diizinkan dalam nama"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "Memblokir nama yang ditulis dengan aksara selain yang dipilih."
+  },
+  "mockup.v2.profile.description": {
+    "message": "Karantina anggota yang namanya bermasalah: simbol agar naik ke puncak daftar, karakter khusus, aksara lain, kata pilihan Anda. Discord hanya punya satu aturan profil: RaidProtect menaruh semuanya di dalamnya."
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Aturan profil Discord"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 regex · `{keywords}`/1.000 kata"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord menerima satu aturan profil per server, dengan 10 regex dan 1.000 kata: RaidProtect menaruh semua aturan Anda di dalamnya."
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "Pengaturan bersama"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "Peran yang dikecualikan: tidak ada"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "Peran penamaan ulang: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "Perlu diganti nama"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discord hanya punya satu aturan profil: peran-peran ini dikecualikan dari semua aturan profil Anda."
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "Kata paling banyak diblokir"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "30 hari terakhir"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Kata dari daftar Discord yang paling banyak memblokir pesan, izinkan jika tidak bermasalah."
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "Gambar, Pesan, Profil anggota, Server lain, Ekstensi file, Filter Discord"
   }
 }

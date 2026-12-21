@@ -37,7 +37,7 @@ In einem Log erwähnte Mitglieder werden mit ihrem Namen angezeigt, auch wenn si
 
 Hat der Urheber einer Aktion einen **Grund** angegeben (sichtbar im Audit-Log von Discord), erscheint er im Log. Rollenbezogene Logs haben eine Schaltfläche „**Rolle**“, die ihr Profil [`/roleinfo`](./utilities.mdx#roleinfo) öffnet, Logs zu einem Kanal oder Thread eine Schaltfläche „**Kanal**“ zu [`/channel info`](./utilities.mdx#channel-info) und Logs zu einem Emoji eine Schaltfläche „**Emoji**“ zu [`/emojis info`](./utilities.mdx#emojis-info).
 
-Von RaidProtect selbst gelöschte Nachrichten (Anti-Spam, HoneyPot, Betrugsschutz, `/clear`) bleiben in den Logs des betreffenden Moduls, ohne Dopplung.
+Von RaidProtect selbst gelöschte Nachrichten (Anti-Spam, HoneyPot, Betrugsschutz, `/clear`) bleiben in den Logs des betreffenden Moduls, ohne Dopplung. Wenn RaidProtect eine Nachricht ohne Sanktion löscht, zum Beispiel während der [Frist vor der Sanktion des HoneyPot](./honeypot.md#grace), endet der Log der gelöschten Nachricht mit der Ursache: `Honeypot (Gnadenfrist vor der Sanktion)`.
 
 ## 🎨 Log-Format {#format}
 

@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "Obrázky, Zprávy, Jiné servery, Přípony souborů, Filtry Discordu"
+  },
+  "mockup.v2.profile.name": {
+    "message": "Profily členů"
+  },
+  "mockup.v2.profile.short": {
+    "message": "Jména na začátku seznamu, speciální znaky a vybraná slova, dávaná Discordem do karantény."
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "Jména na začátku seznamu"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "Speciální znaky ve jménu"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "Profily"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "Blokuje jména, která začínají symbolem, aby se posunula na začátek seznamu."
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "Blokuje jména ve stylizovaných písmenech (𝓐, Ⓐ, Ａ, ᴀ)."
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "Povolená písma ve jménu"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "Blokuje jména v jiném písmu než vybraných."
+  },
+  "mockup.v2.profile.description": {
+    "message": "Dávejte do karantény členy, jejichž jméno dělá potíže: symboly pro posun na začátek seznamu, speciální znaky, jiná písma, slova podle vašeho výběru. Discord má jen jedno profilové pravidlo: RaidProtect do něj ukládá všechna tato pravidla."
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Profilové pravidlo v Discordu"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 regexů · `{keywords}`/1 000 slov"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord přijímá jedno profilové pravidlo na server, s 10 regexy a 1 000 slovy: RaidProtect do něj uloží všechna vaše pravidla."
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "Společná nastavení"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "Vyjmuté role: žádné"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "Role pro přejmenování: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "K přejmenování"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discord má jen jedno profilové pravidlo: tyto role jsou vyjmuty ze všech vašich profilových pravidel."
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "Nejčastěji blokovaná slova"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "Posledních 30 dní"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Slova ze seznamů Discordu, která zablokovala nejvíc zpráv, k povolení, pokud nedělají potíže."
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "Obrázky, Zprávy, Profily členů, Jiné servery, Přípony souborů, Filtry Discordu"
   }
 }

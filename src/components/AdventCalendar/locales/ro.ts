@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "Un [log](/docs/features/logs#families) când canalele sunt reordonate, iar membrii menționați în loguri apar cu numele lor.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "AutoMod urmărește și numele",
+      items: [
+        "[Regulile de profil](/docs/features/automod#profile) pun în carantină numele din capul listei, stilizate sau într-un alt alfabet.",
+        "Un [rol de redenumire](/docs/features/automod#profile-common) lasă membrii în carantină să-și corecteze porecla.",
+        "[Cele mai blocate cuvinte](/docs/features/automod#discord-words) din listele Discord, de permis cu un singur clic (Premium).",
+        "O regulă pentru mesaje reunește cuvinte și regex-uri, iar regula Linkuri prinde și linkurile fără https://.",
+      ],
+    },
   },
 };
 

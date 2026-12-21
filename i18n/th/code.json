@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "รูปภาพ, ข้อความ, เซิร์ฟเวอร์อื่น, นามสกุลไฟล์, ตัวกรองของ Discord"
+  },
+  "mockup.v2.profile.name": {
+    "message": "โปรไฟล์สมาชิก"
+  },
+  "mockup.v2.profile.short": {
+    "message": "ชื่อที่ขึ้นต้นรายการ อักขระพิเศษ และคำที่เลือก ถูก Discord กักกัน"
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "ชื่อที่ขึ้นต้นรายการ"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "อักขระพิเศษในชื่อ"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "โปรไฟล์"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "บล็อกชื่อที่ขึ้นต้นด้วยสัญลักษณ์เพื่อให้ขึ้นไปอยู่บนสุดของรายการ"
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "บล็อกชื่อที่เป็นตัวอักษรตกแต่ง (𝓐, Ⓐ, Ａ, ᴀ)"
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "ตัวอักษรที่อนุญาตในชื่อ"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "บล็อกชื่อที่เขียนด้วยตัวอักษรอื่นนอกจากที่เลือก"
+  },
+  "mockup.v2.profile.description": {
+    "message": "กักกันสมาชิกที่มีชื่อเป็นปัญหา: สัญลักษณ์เพื่อให้ขึ้นไปอยู่บนสุดของรายการ อักขระพิเศษ ตัวอักษรอื่น คำที่คุณเลือก Discord มีกฎโปรไฟล์เพียงกฎเดียว: RaidProtect จัดกฎเหล่านี้ทั้งหมดลงในนั้น"
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "กฎโปรไฟล์ของ Discord"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 regex · `{keywords}`/1,000 คำ"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord รับกฎโปรไฟล์เพียงกฎเดียวต่อเซิร์ฟเวอร์ ไม่เกิน 10 regex และ 1,000 คำ: RaidProtect จัดกฎทั้งหมดของคุณลงในนั้น"
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "การตั้งค่าที่ใช้ร่วมกัน"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "บทบาทที่ยกเว้น: ไม่มี"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "บทบาทเปลี่ยนชื่อ: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "ต้องเปลี่ยนชื่อ"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discord มีกฎโปรไฟล์เพียงกฎเดียว: บทบาทเหล่านี้ได้รับการยกเว้นจากกฎโปรไฟล์ทั้งหมดของคุณ"
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "คำที่ถูกบล็อกมากที่สุด"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "30 วันที่ผ่านมา"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "คำในรายการของ Discord ที่บล็อกข้อความมากที่สุด ควรอนุญาตหากไม่เป็นปัญหา"
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "รูปภาพ, ข้อความ, โปรไฟล์สมาชิก, เซิร์ฟเวอร์อื่น, นามสกุลไฟล์, ตัวกรองของ Discord"
   }
 }

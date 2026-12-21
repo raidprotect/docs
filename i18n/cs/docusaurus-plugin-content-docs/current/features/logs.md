@@ -37,7 +37,7 @@ Upravená zpráva ukazuje stav před a po. U dlouhé zprávy se zobrazí jen z
 
 Když autor akce uvedl **důvod** (viditelný v protokolu auditu Discordu), objeví se v logu. Logy týkající se role mají tlačítko „**Role**“, které otevře její kartu [`/roleinfo`](./utilities.mdx#roleinfo), logy týkající se kanálu nebo vlákna tlačítko „**Kanál**“ vedoucí na [`/channel info`](./utilities.mdx#channel-info) a logy týkající se emoji tlačítko „**Emoji**“ vedoucí na [`/emojis info`](./utilities.mdx#emojis-info).
 
-Zprávy smazané samotným RaidProtectem (anti-spam, HoneyPot, ochrana proti podvodům, `/clear`) zůstávají v lozích příslušného modulu, bez duplicit.
+Zprávy smazané samotným RaidProtectem (anti-spam, HoneyPot, ochrana proti podvodům, `/clear`) zůstávají v lozích příslušného modulu, bez duplicit. Když RaidProtect smaže zprávu bez sankce, například během [odkladu před sankcí v HoneyPotu](./honeypot.md#grace), log smazané zprávy končí příčinou: `Honeypot (odklad před sankcí)`.
 
 ## 🎨 Formát logů {#format}
 

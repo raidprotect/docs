@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtectin Automod säätää Discordin AutoModin (mainintaspämmi, spämmi, liputetut sanat, omat sanasi, regex-lausekkeet ja valmiit säännöt) ja poistaa automaattisesti huijauskuvat, kielletyn tiedostopäätteen tiedostot ja viittaukset muihin Discord-palvelimiin: kutsut, välitetyt viestit, kanava- tai tapahtumalinkit ja palvelimen tagit."
+description: "RaidProtectin Automod säätää Discordin AutoModin (mainintaspämmi, spämmi, liputetut sanat, omat sanasi, regex-lausekkeet ja valmiit säännöt, jäsenten nimet) ja poistaa automaattisesti huijauskuvat, kielletyn tiedostopäätteen tiedostot ja viittaukset muihin Discord-palvelimiin: kutsut, välitetyt viestit, kanava- tai tapahtumalinkit ja palvelimen tagit."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtectin **Automod** kokoaa yhteen suodattimet, jotka poistavat ei-toivotun sisällön automaattisesti heti, kun se julkaistaan. Jokaisella suodattimella on oma rangaistuksensa viestin kirjoittajalle.
 
-Suodattimet näytetään järjestyksessä Kuvat, Viestit, Muut palvelimet, Tiedostot ja sitten Discordin suodattimet.
+Suodattimet näytetään järjestyksessä Kuvat, Viestit, Jäsenprofiilit, Muut palvelimet, Tiedostot ja sitten Discordin suodattimet.
 
 Avaa se näin:
 
@@ -31,7 +31,7 @@ Kaikki yksityiskohdat, rangaistus ja kuvaluettelo ovat [Huijauskuvat](./scam-ima
 
 **Viestit**-säännöt estävät viesteistä sanoja, regex-lausekkeita tai RaidProtectin [valmiita sääntöjä](#rules-catalog). Kuten [Discordin suodattimet](#discord), ne kulkevat Discordin AutoModin kautta: viesti estetään ennen kuin se lähtee.
 
-Discord sallii vain 6 sanasääntöä palvelinta kohti. RaidProtect sijoittaa niihin kaikki sääntösi, enintään **100 sääntöä**: ”**Tila Discordissa**” näyttää, kuinka moni kuudesta on käytössä, myös muiden ylläpitäjien tai muiden bottien säännöt.
+Discord sallii vain 6 sanasääntöä palvelinta kohti. RaidProtect sijoittaa niihin kaikki sääntösi, enintään **25 sääntöä**: ”**Tila Discordissa**” näyttää, kuinka moni kuudesta on käytössä, myös muiden ylläpitäjien tai muiden bottien säännöt.
 
 Avaa ne napsauttamalla Automodissa ”**Määritä**” kohdan ”**Viestit**” vieressä.
 
@@ -44,11 +44,13 @@ Valitse säännön tyyppi valikosta ”**Lisää sääntö…**”:
 | Tyyppi | Mitä sääntö estää |
 | --- | --- |
 | **Sanalista** | Viestit, joissa on jokin sanoista. Yksi sana tai ilmaus riviä kohti, kukin enintään 60 merkkiä, ja enintään 1000 sanaa. Discordin jokerimerkit hyväksytään: `sana*` estää sen, mikä alkaa ”sana”, ja `*sana*` kaiken, missä se esiintyy. |
-| **Regex** | Viestit, joista regex löytää osuman. Se kirjoitetaan Discordin murteella (Rust), enintään 260 merkkiä, ilman eteen- tai taaksepäin katsovia väitteitä ja ilman takaisinviittauksia. Regex, jonka Discord hylkäisi, ilmoitetaan ennen tallennusta ongelmakohdan kera. |
+| **Regex** | Viestit, joista jokin regex-lausekkeista löytää osuman. Yksi regex per rivi, enintään 10, kukin enintään 260 merkkiä, Discordin murteella (Rust): ilman eteen- tai taaksepäin katsovia väitteitä ja ilman takaisinviittauksia. Regex, jonka Discord hylkäisi, ilmoitetaan ennen tallennusta ongelmakohdan kera. Vain tottuneille: huonosti kirjoitettu regex estää tavallisia viestejä. Kokeile sitä ensin [regex101](https://regex101.com/?flavor=rust):ssä. |
 | **Maininnat** | Viestiin kirjoitetut jäsenten ja roolien maininnat: kaikki paitsi valitut tai vain valitut (enintään 25 jäsentä ja 25 roolia). Vastauksen ping menee aina läpi, eivätkä `@everyone` ja `@here` kuulu tähän. |
 | **Valmis sääntö** | Katso [Valmiit säännöt](#rules-catalog). |
 
-Sana- tai regex-sääntö vaatii vähintään yhden **esimerkin** estettävästä viestistä: katso [Tarkistukset](#rules-checks).
+Sanasääntöön voi lisätä myös regex-lausekkeita ja päinvastoin: sen näytössä on rivi ”**Estetyt sanat**” ja rivi ”**Regex**”, ja sääntö estää viestin heti, kun jompikumpi löytää jotakin. **Esimerkki** estettävästä viestistä on suositeltava: katso [Tarkistukset](#rules-checks).
+
+Palvelimella on enintään 25 viestisääntöä. Jos haluat lisätä uuden, poista jokin toinen.
 
 ### Valmiit säännöt {#rules-catalog}
 
@@ -60,7 +62,7 @@ RaidProtect kirjoittaa ja ylläpitää nämä säännöt puolestasi:
 | **Sallitut aakkoset** | Viestit, jotka on kirjoitettu muulla kuin valituilla aakkosilla (latinalainen, kyrillinen, kreikkalainen, heprealainen, arabialainen, korealainen, japanilainen, kiinalainen, thai, intialainen). Numerot, välimerkit ja emojit menevät aina läpi. |
 | **Zalgo** | Päällekkäisillä aksenteilla ylikuormitettu teksti, joka valuu viereisten viestien päälle. |
 | **Näkymättömät merkit** | Näkymättömät välilyönnit, joilla kierretään suodattimia tai lähetetään tyhjiä viestejä. |
-| **Linkit** | Viestit, joissa on linkki, myös piilotetut linkit. Valitsimen GIFit ja Discord-linkit kuuluvat näihin: lisää `*tenor.com*` tai `*discord.com/channels*` sallittuihin sanoihin, jotta ne menevät läpi. |
+| **Linkit** | Viestit, joissa on linkki, myös piilotetut linkit sekä ilman `https://`-alkua kirjoitetut linkit huijareiden eniten käyttämiin verkkotunnuspäätteisiin (`.top`, `.cfd`, `.sbs`, `.xin`…). Valitsimen GIFit ja Discord-linkit kuuluvat näihin: lisää `*tenor.com*` tai `*discord.com/channels*` sallittuihin sanoihin, jotta ne menevät läpi. |
 | **Muotoilu** | Valittu muotoilu: isot otsikot, pieni teksti, lainaukset, listat, koodilohkot, spoilerit, piilotetut linkit. |
 
 Kun säännöstä on uusi versio, sen ”**Versio**”-rivi kertoo sen. Ilman Premiumia napsauta ”**Päivitä**”. [Premiumilla](/fi/premium) se siirtyy itse uusimpaan versioon.
@@ -71,13 +73,14 @@ Napsauta sääntöä kohdassa ”**Muokkaa sääntöä…**” säätääksesi:
 
 | Asetus | Vaikutus |
 | --- | --- |
-| ”**Sallitut sanat**” | Sanat, jotka eivät koskaan laukaise sääntöä, vaikka niissä olisi estetty sana. Enintään 100, kukin enintään 60 merkkiä, jokerimerkit `*` hyväksytään. |
-| ”**Poikkeukset**” | Roolit (enintään 20) sekä kanavat tai kategoriat (enintään 25), joiden viestit menevät läpi. Kategoria kattaa kaikki kanavansa. Discord ei osaa vapauttaa yksittäistä jäsentä: sääntöä, joka vapauttaa jäsenen, ei sovelleta. |
+| ”**Sallitut sanat ja poikkeukset**” | Sallitut sanat eivät koskaan laukaise sääntöä, vaikka niissä olisi estetty sana: enintään 100, kukin enintään 60 merkkiä, jokerimerkit `*` hyväksytään. Poikkeukset ovat roolit (enintään 20) sekä kanavat tai kategoriat (enintään 25), joiden viestit menevät läpi. Kategoria kattaa kaikki kanavansa. Discord ei osaa vapauttaa yksittäistä jäsentä: vain rooleja ja kanavia voi vapauttaa. |
 | ”**Nimi, viesti ja syy**” | Säännön nimi, estetyn viestin kirjoittajalle Discordin viestin sijaan näytettävä viesti ja rangaistuksiin liitettävä syy. Säännön oma viesti vie siltä yhden Discordin kuudesta säännöstä, jonka se jakaa vain samaa viestiä käyttävien sääntöjen kanssa. |
-| ”**Rangaistus**” | RaidProtectin rangaistus, joka annetaan, kun sääntö estää viestin. Uusi sääntö alkaa 10 minuutin aikakatkaisulla. ”**Ei mitään, vain viesti estetään**” ei rankaise. |
+| ”**Rangaistus**” | RaidProtectin rangaistus, joka annetaan, kun sääntö estää viestin. Uusi sääntö alkaa 10 minuutin aikakatkaisulla. ”**Ei mitään, vain viesti estetään**” ei rankaise. | Jos useampi sääntö estää saman viestin, raskain rangaistus on voimassa.
 | ”**Esimerkit**” | Viestejä, jotka säännön pitää estää, ja muita, samankaltaisia, jotka sen pitää päästää läpi. Enintään 10 kummassakin listassa. |
 
-”**Suoritus**”-rivi kertoo, missä sääntö toimii: ”**Discord, sääntö ”Viestit”**” tai ”**Ei sovelleta**” syyn kera (Discordin 6 sääntöä ovat täynnä, liikaa poikkeuksia, vapautettu jäsen, kuvio, jota Discord ei osaa lukea).
+Säännön kuvauksen alla ”**Suoritus**” kertoo, missä sääntö toimii: ”**Discord, sääntö ”Viestit”**” tai ”**Ei sovelleta**” syyn kera (Discordin 6 sääntöä ovat täynnä, liikaa poikkeuksia, kuvio, jota Discord ei osaa lukea).
+
+Kun Discordin 6 sääntöä ovat täynnä, paikat menevät vanhimmille säännöille. Luettelo kertoo tämän: poista käytöstä sääntö, joka voi odottaa, niin sen paikka siirtyy seuraavalle tallennettaessa. Jos omaksi otettu sääntö ei saa paikkaa, näyttö varoittaa, että alkuperäinen poistetaan Discordista ilman korvaajaa: tee sille tilaa tai poista se säilyttääksesi alkuperäisen.
 
 ### Tarkistukset ennen tallennusta {#rules-checks}
 
@@ -101,7 +104,56 @@ RaidProtect tarvitsee oikeuden **Hallinnoi palvelinta** luodakseen AutoMod-sää
 
 RaidProtect ei muokkaa ylläpitäjän tai toisen botin luomia sanasääntöjä. Ne listataan kohdassa ”**Muiden ylläpitäjien säännöt**”.
 
-Valitse sellainen kohdasta ”**Ota sääntö omaksesi…**” hallitaksesi sitä RaidProtectista: sen sanat, regex-lausekkeet, poikkeukset ja viesti otetaan mukaan, ja alkuperäinen poistetaan, kun RaidProtectin säännöt on luotu. Lisää sille esimerkki estettävästä viestistä: sitä pyydetään heti, kun sen sanat tai regex muuttuvat.
+Valitse sellainen kohdasta ”**Ota sääntö omaksesi…**” hallitaksesi sitä RaidProtectista: siitä tulee yksi sääntö sanoineen, regex-lausekkeineen, poikkeuksineen ja viesteineen, ja alkuperäinen poistetaan, kun RaidProtectin säännöt on luotu.
+
+## 👤 Jäsenprofiilit {#profile}
+
+**Jäsenprofiilit**-säännöt tunnistavat ongelmalliset nimet: symbolit, joilla nimi nousee jäsenluettelon kärkeen, tyyliteltyjä kirjaimia, muita aakkosia tai valitsemasi sanat ja regex-lausekkeet. Jäsen **asetetaan Discordin karanteeniin**: niin kauan kuin nimi täsmää, hän ei voi kirjoittaa, reagoida eikä liittyä äänikanavalle. Karanteeni päättyy heti, kun hän vaihtaa nimeä.
+
+Discord sallii vain **yhden profiilisäännön palvelinta kohti**, enintään 10 regex-lauseketta ja 1 000 sanaa. RaidProtect sijoittaa siihen kaikki profiilisääntösi, enintään **10 sääntöä**: ”**Discordin profiilisääntö**” näyttää käytetyn tilan.
+
+Avaa ne napsauttamalla Automodissa ”**Määritä**” kohdan ”**Jäsenprofiilit**” vieressä.
+
+<Settings start="profileRules" />
+
+### Säännön lisääminen {#profile-add}
+
+Valitse säännön tyyppi valikosta ”**Lisää sääntö…**”:
+
+| Tyyppi | Mitä sääntö tunnistaa |
+| --- | --- |
+| **Sanalista** | Nimet, joissa on jokin sanoista. Samat rajat ja samat jokerimerkit kuin [viesteissä](#rules-add). |
+| **Regex** | Nimet, joista jokin regex-lausekkeista löytää osuman. Enintään 10, Discordin murteella. |
+| **Nimet luettelon kärjessä** | Nimet, jotka alkavat symbolilla (`!`, `.`, `(`…) nousta jäsenluettelon kärkeen. |
+| **Erikoismerkit nimessä** | Tyylitellyt kirjaimet nimessä (𝓐, Ⓐ, Ａ, ᴀ), jotka livahtavat haun ja suodattimien ohi. |
+| **Sallitut aakkoset nimessä** | Nimet, jotka on kirjoitettu muilla kuin valituilla aakkosilla (latinalaiset, kyrilliset, kreikkalaiset, heprealaiset, arabialaiset, korealaiset, japanilaiset, kiinalaiset, thaimaalaiset, intialaiset). Numerot, välimerkit ja emojit menevät aina läpi. |
+
+Kolme viimeistä ovat valmiita sääntöjä, joita RaidProtect ylläpitää samoin kuin [viestien](#rules-catalog) säännöt.
+
+### Yhteiset asetukset {#profile-common}
+
+Koska Discordilla on vain yksi profiilisääntö, kaksi asetusta koskee kaikkia profiilisääntöjäsi:
+
+| Asetus | Vaikutus |
+| --- | --- |
+| ”**Vapautetut roolit**” | Niiden jäseniä ei koskaan aseteta karanteeniin nimen vuoksi. Enintään 20 roolia. |
+| ”**Uudelleennimeämisrooli**” | Annetaan karanteenissa oleville jäsenille ja poistetaan heti, kun nimi on korjattu. Anna sille **Vaihda lempinimeä** -oikeus, jotta he voivat korjata nimensä itse. |
+
+Profiilisäännöllä ei voi olla omia poikkeuksia: säädä ne täällä.
+
+:::warning
+Uudelleennimeämisroolin antamiseen RaidProtect tarvitsee **Hallitse rooleja** -oikeuden, ja sen roolin on oltava uudelleennimeämisroolin yläpuolella. Näyttö varoittaa, jos jotakin puuttuu.
+:::
+
+### Säännön asetukset {#profile-settings}
+
+Napsauta sääntöä kohdassa ”**Muokkaa sääntöä…**” säätääksesi sen nimeä, syytä ja esimerkkejä. Sana- tai regex-sääntö voi antaa karanteenin lisäksi ”**Lisärangaistuksen**”, jonka perusteena on syy. ”**Ei mitään, vain karanteeni**” ei rankaise. Valmiit säännöt asettavat karanteeniin ilman rangaistusta.
+
+Profiilisäännöt käyvät läpi samat [tarkistukset](#rules-checks) ja saman [tallennuksen](#rules-save) kuin viestisäännöt.
+
+### Ylläpitäjän profiilisääntö {#profile-adopt}
+
+Jos ylläpitäjä tai toinen botti on jo luonut palvelimen profiilisäännön, se vie ainoan paikan: sääntösi eivät mahdu mukaan niin kauan kuin se on olemassa. Valitse se kohdasta ”**Ota sääntö omaksesi…**”: sen sanoista ja regex-lausekkeista tulee sääntöjäsi, sen vapautetut roolit siirtyvät yhteisiin asetuksiin, ja alkuperäinen poistetaan tallennettaessa, juuri ennen RaidProtectin säännön luomista.
 
 ## 🔗 Muut palvelimet {#servers}
 
@@ -268,6 +320,7 @@ RaidProtect tarvitsee oikeuden **Hallinnoi palvelinta**, jotta se voi luoda ja m
 
 - ”**Discordin listat**”: valitse estettävät listat, ”**Kirosanat**”, ”**Seksuaalinen sisältö**” ja ”**Haukkumasanat ja loukkaukset**”. Kaksi jälkimmäistä on oletuksena valittuina.
 - ”**Sallitut sanat**”: sanat, joita ei koskaan estetä, vaikka ne olisivat jollakin listalla. Yksi sana per rivi tai pilkuilla erotettuina, enintään 60 merkkiä sanaa kohti ja enintään 1 000 sanaa. Discordin `*`-jokerimerkit kelpaavat.
+- ”**Eniten estetyt sanat**” <span className="badge-premium">Premium</span>: 20 Discordin listojen sanaa, jotka ovat estäneet eniten viestejä viimeisten 30 päivän aikana. Valitse ne kohdasta ”**Salli**” lisätäksesi ne sallittuihin sanoihisi. RaidProtect säilyttää vain sanan, ei koskaan viestiä.
 
 ### Yhteiset asetukset {#discord-common}
 

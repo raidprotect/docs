@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "画像、メッセージ、他のサーバー、ファイル拡張子、Discord のフィルター"
+  },
+  "mockup.v2.profile.name": {
+    "message": "メンバーのプロフィール"
+  },
+  "mockup.v2.profile.short": {
+    "message": "リストの先頭に出る名前、特殊文字、指定した単語を、Discord が隔離します。"
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "リストの先頭に出る名前"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "名前の特殊文字"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "プロフィール"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "リストの上に出るために、記号で始まる名前をブロックします。"
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "装飾された文字（𝓐、Ⓐ、Ａ、ᴀ）の名前をブロックします。"
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "名前で許可する文字体系"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "選んだもの以外の文字体系で書かれた名前をブロックします。"
+  },
+  "mockup.v2.profile.description": {
+    "message": "名前に問題のあるメンバーを隔離します。リストの上に出るための記号、特殊文字、別の文字体系、指定した単語などです。Discord にはプロフィールのルールが 1 つしかないため、RaidProtect がこれらをまとめて収めます。"
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Discord のプロフィールルール"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 個の正規表現 · `{keywords}`/1,000 語"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord が受け付けるプロフィールのルールは、サーバーごとに 1 つ（正規表現 10 個、単語 1,000 語まで）です。RaidProtect はあなたのルールをすべてその中に収めます。"
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "共通の設定"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "除外するロール：なし"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "名前変更用ロール：{role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "名前を変更"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discord にはプロフィールのルールが 1 つしかないため、これらのロールはすべてのプロフィールのルールから除外されます。"
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "最もブロックされた単語"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "直近 30 日間"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Discord のリストで最も多くのメッセージをブロックした単語です。問題がなければ許可してください。"
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "画像、メッセージ、メンバーのプロフィール、他のサーバー、ファイル拡張子、Discord のフィルター"
   }
 }

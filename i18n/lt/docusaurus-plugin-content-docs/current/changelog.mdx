@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Čia rasite išsamų RaidProtect pakeitimų sąrašą.
 
+## 3.14.0 Narių profiliai (2026-12-20) {#3-14-0}
+
+Advento kalendoriaus 20 dieną AutoMod stebi ir narių vardus.
+
+- [Narių profiliai](./features/automod.md#profile): patalpinkite į karantiną narius, kurių vardas kelia problemų (simboliai, iškeliantys į sąrašo viršų, specialieji simboliai, kitos abėcėlės, jūsų pasirinkti žodžiai ar regex), skiltyje `/settings` > Apsauga > Automod > Narių profiliai.
+- RaidProtect sutalpina jūsų profilio taisykles į vienintelę profilio taisyklę, kurią Discord priima viename serveryje: Discord pats jas taiko. Paruoštos taisyklės: vardai sąrašo viršuje, specialieji simboliai, leidžiamos abėcėlės.
+- [Pervadinimo rolę](./features/automod.md#profile-common) galima suteikti nariams karantine, kad pataisytų slapyvardį, ir ji pašalinama, kai vardas pataisomas. Žodžių ar regex taisyklė gali skirti ir sankciją.
+- [Dažniausiai blokuojami žodžiai](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 20 Discord sąrašų žodžių, kurie per pastarąsias 30 dienų užblokavo daugiausia žinučių, leidžiami vienu paspaudimu.
+- [Žinučių taisyklėje](./features/automod.md#rules-add) dabar gali būti žodžių ir iki 10 regex vienu metu. Serveryje gali būti ne daugiau kaip 25 žinučių taisyklės ir 10 profilio taisyklių.
+- Paruošta taisyklė [Nuorodos](./features/automod.md#rules-catalog) sugauna ir be https:// parašytas nuorodas į sukčių dažniausiai naudojamas domenų galūnes.
+- Kai Discord vietos užpildytos, taisyklių sąrašas nurodo, kurios taisyklės jas turi ir kaip atlaisvinti vieną.
+- [Žurnalai](./features/logs.md): kai RaidProtect ištrina žinutę be sankcijos, pavyzdžiui, per HoneyPot delsą prieš sankciją, ištrintos žinutės žurnalas nurodo priežastį.
+- Pataisymai spartai pagerinti ir klaidoms išvengti.
+
 ## 3.13.0 AutoMod taisyklės (2026-12-19) {#3-13-0}
 
 Advento kalendoriaus 19 dieną rašote savo AutoMod taisykles žinutėms, o naujas žurnalas seka kanalų tvarką.

@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descoperă lista detaliată a modificărilor aduse în RaidProtect.
 
+## 3.14.0 Profilurile membrilor (20.12.2026) {#3-14-0}
+
+În ziua 20 a calendarului de Advent, AutoMod urmărește și numele membrilor.
+
+- [Profilurile membrilor](./features/automod.md#profile): pune în carantină membrii al căror nume este problematic (simboluri pentru a urca în capul listei, caractere speciale, alte alfabete, cuvinte sau regex-uri la alegerea ta), în `/settings` > Protecție > Automod > Profilurile membrilor.
+- RaidProtect îți așază regulile de profil în singura regulă de profil pe care Discord o acceptă pe server: Discord le aplică singur. Reguli gata făcute: nume în capul listei, caractere speciale, alfabete permise.
+- Un [rol de redenumire](./features/automod.md#profile-common) poate fi dat membrilor în carantină ca să-și corecteze porecla și este retras după ce numele a fost corectat. O regulă de cuvinte sau de regex poate aplica și o sancțiune.
+- [Cele mai blocate cuvinte](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: cele 20 de cuvinte din listele Discord care au blocat cele mai multe mesaje în ultimele 30 de zile, de permis cu un singur clic.
+- O [regulă pentru mesaje](./features/automod.md#rules-add) poate acum conține deodată cuvinte și până la 10 regex-uri. Un server are cel mult 25 de reguli pentru mesaje și 10 reguli de profil.
+- Regula gata făcută [Linkuri](./features/automod.md#rules-catalog) prinde și linkurile scrise fără https:// către extensiile de domeniu cele mai folosite de înșelătorii.
+- Când locurile de la Discord sunt pline, lista de reguli spune care le au și cum eliberezi unul.
+- [Loguri](./features/logs.md): când RaidProtect șterge un mesaj fără sancțiune, de exemplu în timpul întârzierii înainte de sancțiune a HoneyPot, logul mesajului șters spune asta și dă cauza.
+- Remedieri pentru mai multă viteză și mai puține erori.
+
 ## 3.13.0 Reguli AutoMod (19.12.2026) {#3-13-0}
 
 În ziua 19 a calendarului de Advent, îți scrii propriile reguli AutoMod pentru mesaje, iar un log nou urmărește ordinea canalelor.

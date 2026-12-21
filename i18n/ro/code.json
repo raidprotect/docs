@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "Imagini, Mesaje, Alte servere, Extensii de fișiere, Filtrele Discord"
+  },
+  "mockup.v2.profile.name": {
+    "message": "Profilurile membrilor"
+  },
+  "mockup.v2.profile.short": {
+    "message": "Nume în capul listei, caractere speciale și cuvinte alese, puse în carantină de Discord."
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "Nume în capul listei"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "Caractere speciale în nume"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "Profiluri"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "Blochează numele care încep cu un simbol pentru a urca în capul listei."
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "Blochează numele cu litere stilizate (𝓐, Ⓐ, Ａ, ᴀ)."
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "Alfabete permise în nume"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "Blochează numele scrise într-un alt alfabet decât cele alese."
+  },
+  "mockup.v2.profile.description": {
+    "message": "Pune în carantină membrii al căror nume este problematic: simboluri pentru a urca în capul listei, caractere speciale, alte alfabete, cuvinte la alegerea ta. Discord are o singură regulă de profil: RaidProtect așază în ea toate aceste reguli."
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Regula de profil din Discord"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 regex-uri · `{keywords}`/1 000 de cuvinte"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord acceptă o singură regulă de profil pe server, de 10 regex-uri și 1 000 de cuvinte: RaidProtect îți așază în ea toate regulile."
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "Setări comune"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "Roluri exceptate: niciunul"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "Rol de redenumire: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "De redenumit"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discord are o singură regulă de profil: aceste roluri sunt exceptate de la toate regulile tale de profil."
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "Cele mai blocate cuvinte"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "Ultimele 30 de zile"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Cuvintele din listele Discord care au blocat cele mai multe mesaje, de permis dacă nu pun probleme."
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "Imagini, Mesaje, Profilurile membrilor, Alte servere, Extensii de fișiere, Filtrele Discord"
   }
 }

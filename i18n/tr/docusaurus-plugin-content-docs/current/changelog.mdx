@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
+## 3.14.0 Üye profilleri (20.12.2026) {#3-14-0}
+
+Advent takviminin 20. gününde AutoMod üyelerin adlarını da izliyor.
+
+- [Üye profilleri](./features/automod.md#profile): adı sorunlu üyeleri karantinaya alın (listenin en üstüne çıkmak için semboller, özel karakterler, başka alfabeler, seçtiğiniz kelimeler ya da regex'ler), `/settings` > Koruma > Automod > Üye profilleri.
+- RaidProtect profil kurallarınızı Discord'un sunucu başına kabul ettiği tek profil kuralına yerleştirir: kuralları Discord'un kendisi uygular. Hazır kurallar: listenin başındaki adlar, özel karakterler, izin verilen alfabeler.
+- Karantinadaki üyelere takma adlarını düzeltsinler diye bir [yeniden adlandırma rolü](./features/automod.md#profile-common) verilebilir, ad düzelince rol geri alınır. Bir kelime ya da regex kuralı yaptırım da uygulayabilir.
+- [En çok engellenen kelimeler](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: Discord listelerinde son 30 günde en çok mesajı engelleyen 20 kelime, tek tıkla izin verilebilir.
+- Bir [mesaj kuralı](./features/automod.md#rules-add) artık aynı anda kelimeler ve en fazla 10 regex içerebilir. Bir sunucuda en fazla 25 mesaj kuralı ve 10 profil kuralı olur.
+- Hazır [Bağlantılar](./features/automod.md#rules-catalog) kuralı, dolandırıcılıkta en çok kullanılan alan adı uzantılarına https:// olmadan yazılmış bağlantıları da yakalar.
+- Discord'daki yerler dolduğunda kural listesi, yerlerin hangi kurallarda olduğunu ve birini nasıl boşaltacağınızı söyler.
+- [Loglar](./features/logs.md): RaidProtect bir mesajı yaptırım uygulamadan sildiğinde, örneğin HoneyPot'un yaptırımdan önceki gecikmesi sırasında, silinen mesajın logu bunu söyler ve nedeni belirtir.
+- Daha hızlı çalışmak ve hataları önlemek için düzeltmeler.
+
 ## 3.13.0 AutoMod kuralları (19.12.2026) {#3-13-0}
 
 Advent Takvimi'nin 19. gününde mesajlar için kendi AutoMod kurallarınızı yazıyorsunuz ve yeni bir log kanalların sırasını takip ediyor.

@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "頻道重新排列時會有一則[紀錄](/docs/features/logs#families)，紀錄中提及的成員會顯示其名稱。",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "AutoMod 也會留意名稱",
+      items: [
+        "[檔案規則](/docs/features/automod#profile)會隔離排到清單頂端的名稱、花式名稱或使用其他文字系統的名稱。",
+        "[改名身分組](/docs/features/automod#profile-common)讓被隔離的成員自己修改暱稱。",
+        "Discord 清單[封鎖最多的字詞](/docs/features/automod#discord-words)，一鍵即可允許（Premium）。",
+        "一條訊息規則可以同時包含字詞與正規表示式，連結規則也會封鎖不帶 https:// 的連結。",
+      ],
+    },
   },
 };
 

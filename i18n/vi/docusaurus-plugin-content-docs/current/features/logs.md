@@ -37,7 +37,7 @@ Các thành viên được nhắc trong một nhật ký hiển thị bằng tê
 
 Khi người thực hiện một hành động đã đưa ra **lý do** (hiển thị trong nhật ký kiểm tra của Discord), lý do đó xuất hiện trong nhật ký. Các nhật ký liên quan đến một vai trò có một nút “**Vai trò**” để mở thông tin [`/roleinfo`](./utilities.mdx#roleinfo) của vai trò đó, các nhật ký liên quan đến một kênh hoặc một chủ đề có một nút “**Kênh**” dẫn tới [`/channel info`](./utilities.mdx#channel-info), và các nhật ký liên quan đến một emoji có một nút “**Emoji**” dẫn tới [`/emojis info`](./utilities.mdx#emojis-info).
 
-Các tin nhắn do chính RaidProtect xóa (chống spam, HoneyPot, chống lừa đảo, `/clear`) vẫn nằm trong nhật ký của mô-đun liên quan, không bị trùng lặp.
+Các tin nhắn do chính RaidProtect xóa (chống spam, HoneyPot, chống lừa đảo, `/clear`) vẫn nằm trong nhật ký của mô-đun liên quan, không bị trùng lặp. Khi RaidProtect xóa một tin nhắn mà không xử phạt, chẳng hạn trong [thời gian chờ trước khi HoneyPot xử phạt](./honeypot.md#grace), nhật ký tin nhắn đã xóa kết thúc bằng nguyên nhân: `Honeypot (thời gian ân hạn trước khi xử phạt)`.
 
 ## 🎨 Định dạng nhật ký {#format}
 

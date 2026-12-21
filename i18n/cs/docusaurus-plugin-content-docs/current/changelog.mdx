@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Podrobný seznam změn, které byly v RaidProtectu provedeny.
 
+## 3.14.0 Profily členů (20. 12. 2026) {#3-14-0}
+
+Ve 20. dni adventního kalendáře AutoMod hlídá i jména členů.
+
+- [Profily členů](./features/automod.md#profile): dávejte do karantény členy, jejichž jméno dělá potíže (symboly pro posun na začátek seznamu, speciální znaky, jiná písma, slova nebo regexy podle vašeho výběru), v `/settings` > Ochrana > Automod > Profily členů.
+- RaidProtect ukládá vaše profilová pravidla do jediného profilového pravidla, které Discord na server přijímá: Discord je uplatňuje sám. Hotová pravidla: jména na začátku seznamu, speciální znaky, povolená písma.
+- [Roli pro přejmenování](./features/automod.md#profile-common) lze dát členům v karanténě, aby si opravili přezdívku, a odebere se, jakmile je jméno opravené. Pravidlo slov nebo regexů může také udělit sankci.
+- [Nejčastěji blokovaná slova](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 20 slov ze seznamů Discordu, která za posledních 30 dní zablokovala nejvíc zpráv, k povolení jedním kliknutím.
+- [Pravidlo pro zprávy](./features/automod.md#rules-add) může nově obsahovat slova a až 10 regexů současně. Server má nejvýše 25 pravidel pro zprávy a 10 profilových pravidel.
+- Hotové pravidlo [Odkazy](./features/automod.md#rules-catalog) zachytí i odkazy bez https:// na přípony domén, které podvodníci používají nejčastěji.
+- Když jsou místa v Discordu obsazená, seznam pravidel říká, která pravidla je mají a jak jedno uvolnit.
+- [Logy](./features/logs.md): když RaidProtect smaže zprávu bez sankce, například během odkladu před sankcí v HoneyPotu, log smazané zprávy to uvede a uvede příčinu.
+- Opravy pro větší rychlost a méně chyb.
+
 ## 3.13.0 Pravidla AutoModu (19. 12. 2026) {#3-13-0}
 
 V 19. dni adventního kalendáře si píšete vlastní pravidla AutoModu pro zprávy a nový log sleduje pořadí kanálů.

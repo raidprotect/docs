@@ -7,6 +7,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descubra a lista detalhada das alterações feitas no RaidProtect.
 
+## 3.14.0 Perfis dos membros (20/12/2026) {#3-14-0}
+
+No dia 20 do calendário do Advento, o AutoMod também vigia os nomes dos membros.
+
+- [Perfis dos membros](./features/automod.md#profile): coloque em quarentena os membros cujo nome causa problemas (símbolos para subir na lista, caracteres especiais, outros alfabetos, palavras ou regex da sua escolha), em `/settings` > Proteção > Automod > Perfis dos membros.
+- O RaidProtect organiza suas regras de perfil na única regra de perfil que o Discord aceita por servidor: o próprio Discord as aplica. Regras prontas: nomes no topo da lista, caracteres especiais, alfabetos permitidos.
+- Um [cargo de renomeação](./features/automod.md#profile-common) pode ser dado aos membros em quarentena para que corrijam o apelido, e é retirado quando o nome é corrigido. Uma regra de palavras ou de regex também pode aplicar uma sanção.
+- [Palavras mais bloqueadas](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: as 20 palavras das listas do Discord que mais bloquearam mensagens nos últimos 30 dias, para permitir com um clique.
+- Uma [regra sobre as mensagens](./features/automod.md#rules-add) agora pode conter palavras e até 10 regex ao mesmo tempo. Um servidor tem no máximo 25 regras sobre as mensagens e 10 regras de perfil.
+- A regra pronta [Links](./features/automod.md#rules-catalog) também pega os links escritos sem https:// para as extensões de domínio mais usadas por golpes.
+- Quando as vagas no Discord estão cheias, a lista de regras diz quais as ocupam e como liberar uma.
+- [Logs](./features/logs.md): quando o RaidProtect exclui uma mensagem sem sanção, durante o prazo antes da sanção do HoneyPot por exemplo, o log da mensagem excluída diz isso e informa a causa.
+- Correções para ganhar velocidade e evitar erros.
+
 ## 3.13.0 Regras do AutoMod (19/12/2026) {#3-13-0}
 
 No dia 19 do calendário do Advento, você escreve suas próprias regras do AutoMod para as mensagens, e um novo log acompanha a ordem dos canais.

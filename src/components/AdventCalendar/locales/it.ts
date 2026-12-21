@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "Un [log](/docs/features/logs#families) quando i canali vengono riordinati, e i membri menzionati nei log mostrati con il loro nome.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "L'AutoMod sorveglia anche i nomi",
+      items: [
+        "Le [regole di profilo](/docs/features/automod#profile) mettono in quarantena i nomi in cima all'elenco, stilizzati o in un altro alfabeto.",
+        "Un [ruolo di rinomina](/docs/features/automod#profile-common) lascia ai membri in quarantena la possibilità di correggere il nickname.",
+        "Le [parole più bloccate](/docs/features/automod#discord-words) dagli elenchi di Discord, da consentire con un clic (Premium).",
+        "Una regola sui messaggi riunisce parole e regex, e la regola Link intercetta i link senza https://.",
+      ],
+    },
   },
 };
 

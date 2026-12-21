@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "Obrazy, Wiadomości, Inne serwery, Rozszerzenia plików, Filtry Discorda"
+  },
+  "mockup.v2.profile.name": {
+    "message": "Profile członków"
+  },
+  "mockup.v2.profile.short": {
+    "message": "Nazwy na górze listy, znaki specjalne i wybrane słowa, objęte kwarantanną przez Discord."
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "Nazwy na górze listy"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "Znaki specjalne w nazwie"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "Profile"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "Blokuje nazwy zaczynające się od symbolu, aby wskoczyć na górę listy."
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "Blokuje nazwy ze stylizowanych liter (𝓐, Ⓐ, Ａ, ᴀ)."
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "Dozwolone alfabety w nazwie"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "Blokuje nazwy w innym alfabecie niż wybrane."
+  },
+  "mockup.v2.profile.description": {
+    "message": "Obejmij kwarantanną członków, których nazwa sprawia problem: symbole pozwalające wskoczyć na górę listy, znaki specjalne, inne alfabety, słowa według Twojego wyboru. Discord ma tylko jedną regułę profilu: RaidProtect mieści w niej wszystkie te reguły."
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Reguła profilu w Discordzie"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 regexów · `{keywords}`/1 000 słów"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord przyjmuje jedną regułę profilu na serwer, z 10 regexami i 1 000 słów: RaidProtect mieści w niej wszystkie Twoje reguły."
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "Ustawienia wspólne"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "Wykluczone role: brak"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "Rola do zmiany nazwy: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "Do zmiany nazwy"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discord ma tylko jedną regułę profilu: te role są wykluczone ze wszystkich Twoich reguł profili."
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "Najczęściej blokowane słowa"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "Ostatnie 30 dni"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Słowa z list Discorda, które zablokowały najwięcej wiadomości, do dozwolenia, jeśli nie sprawiają problemu."
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "Obrazy, Wiadomości, Profile członków, Inne serwery, Rozszerzenia plików, Filtry Discorda"
   }
 }

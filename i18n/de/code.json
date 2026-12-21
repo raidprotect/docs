@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "Bilder, Nachrichten, Andere Server, Dateiendungen, Filter von Discord"
+  },
+  "mockup.v2.profile.name": {
+    "message": "Mitgliederprofile"
+  },
+  "mockup.v2.profile.short": {
+    "message": "Namen am Listenanfang, Sonderzeichen und gewählte Wörter, von Discord unter Quarantäne gestellt."
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "Namen am Listenanfang"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "Sonderzeichen im Namen"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "Profile"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "Blockiert Namen, die mit einem Symbol beginnen, um in der Liste nach oben zu rutschen."
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "Blockiert Namen in stilisierten Buchstaben (𝓐, Ⓐ, Ａ, ᴀ)."
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "Erlaubte Alphabete im Namen"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "Blockiert Namen, die in einem anderen Alphabet als den gewählten geschrieben sind."
+  },
+  "mockup.v2.profile.description": {
+    "message": "Stellen Sie Mitglieder unter Quarantäne, deren Name ein Problem darstellt: Symbole, um in der Liste nach oben zu rutschen, Sonderzeichen, andere Alphabete, Wörter Ihrer Wahl. Discord hat nur eine Profilregel: RaidProtect bringt alle diese darin unter."
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Profilregel von Discord"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 Regex · `{keywords}`/1 000 Wörter"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord akzeptiert nur eine Profilregel pro Server, mit 10 Regex und 1 000 Wörtern: RaidProtect bringt alle Ihre Regeln darin unter."
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "Gemeinsame Einstellungen"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "Ausgenommene Rollen: keine"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "Umbenennungsrolle: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "Umzubenennen"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discord hat nur eine Profilregel: Diese Rollen sind von allen Ihren Profilregeln ausgenommen."
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "Meistblockierte Wörter"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "Die letzten 30 Tage"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Die Wörter aus den Listen von Discord, die die meisten Nachrichten blockiert haben, zum Zulassen, wenn sie kein Problem darstellen."
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "Bilder, Nachrichten, Mitgliederprofile, Andere Server, Dateiendungen, Filter von Discord"
   }
 }

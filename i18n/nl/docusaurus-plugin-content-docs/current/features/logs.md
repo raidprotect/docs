@@ -37,7 +37,7 @@ Leden die in een log worden vermeld, verschijnen met hun naam, ook als ze het lo
 
 Als de dader van een actie een **reden** heeft opgegeven (zichtbaar in het auditlog van Discord), verschijnt die in de log. Logs over een rol hebben een knop “**Rol**” die het overzicht van [`/roleinfo`](./utilities.mdx#roleinfo) opent, logs over een kanaal of een thread een knop “**Kanaal**” naar [`/channel info`](./utilities.mdx#channel-info), en logs over een emoji een knop “**Emoji**” naar [`/emojis info`](./utilities.mdx#emojis-info).
 
-Berichten die RaidProtect zelf verwijdert (antispam, HoneyPot, antioplichting, `/clear`) blijven in de logs van de betreffende module, zonder dubbele vermelding.
+Berichten die RaidProtect zelf verwijdert (antispam, HoneyPot, antioplichting, `/clear`) blijven in de logs van de betreffende module, zonder dubbele vermelding. Als RaidProtect een bericht verwijdert zonder sanctie, bijvoorbeeld tijdens de [wachttijd vóór sanctie van de HoneyPot](./honeypot.md#grace), eindigt de log van het verwijderde bericht met de oorzaak: `Honeypot (uitstel vóór de sanctie)`.
 
 ## 🎨 Logformaat {#format}
 

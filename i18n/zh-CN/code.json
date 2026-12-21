@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "图片、消息、其他服务器、文件扩展名、Discord 过滤器"
+  },
+  "mockup.v2.profile.name": {
+    "message": "成员资料"
+  },
+  "mockup.v2.profile.short": {
+    "message": "列表顶部的名称、特殊字符和您选择的词语，由 Discord 隔离。"
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "列表顶部的名称"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "名称中的特殊字符"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "资料"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "拦截以符号开头、想排到列表顶部的名称。"
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "拦截使用花式字母（𝓐、Ⓐ、Ａ、ᴀ）的名称。"
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "名称中允许的文字"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "拦截使用所选文字以外的文字书写的名称。"
+  },
+  "mockup.v2.profile.description": {
+    "message": "隔离名称有问题的成员：为排到列表顶部而使用的符号、特殊字符、其他文字、您选择的词语。Discord 只有一条资料规则：RaidProtect 会把这些都放进去。"
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Discord 的资料规则"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 条正则表达式 · `{keywords}`/1,000 个词语"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord 每个服务器只接受一条资料规则，最多 10 条正则表达式和 1,000 个词语：RaidProtect 会把您的所有规则放进去。"
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "通用设置"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "豁免的角色：无"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "改名角色：{role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "待改名"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discord 只有一条资料规则：这些角色会被豁免于您所有的资料规则。"
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "拦截最多的词语"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "最近 30 天"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Discord 的列表中拦截消息最多的词语，如果没有问题就允许它们。"
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "图片、消息、成员资料、其他服务器、文件扩展名、Discord 过滤器"
   }
 }

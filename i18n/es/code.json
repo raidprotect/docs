@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "Imágenes, Mensajes, Otros servidores, Extensiones de archivo, Filtros de Discord"
+  },
+  "mockup.v2.profile.name": {
+    "message": "Perfiles de los miembros"
+  },
+  "mockup.v2.profile.short": {
+    "message": "Nombres al principio de la lista, caracteres especiales y palabras elegidas, puestos en cuarentena por Discord."
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "Nombres al principio de la lista"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "Caracteres especiales en el nombre"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "Perfiles"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "Bloquea los nombres que empiezan por un símbolo para subir en la lista."
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "Bloquea los nombres en letras estilizadas (𝓐, Ⓐ, Ａ, ᴀ)."
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "Alfabetos permitidos en el nombre"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "Bloquea los nombres escritos en un alfabeto distinto de los elegidos."
+  },
+  "mockup.v2.profile.description": {
+    "message": "Pon en cuarentena a los miembros cuyo nombre da problemas: símbolos para subir en la lista, caracteres especiales, otros alfabetos, palabras de tu elección. Discord solo tiene una regla de perfil: RaidProtect coloca en ella todas estas."
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Regla de perfil de Discord"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 regex · `{keywords}`/1000 palabras"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord acepta una sola regla de perfil por servidor, de 10 regex y 1000 palabras: RaidProtect coloca en ella todas tus reglas."
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "Ajustes comunes"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "Roles eximidos: ninguno"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "Rol para renombrar: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "Por renombrar"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discord solo tiene una regla de perfil: estos roles quedan eximidos de todas tus reglas de perfil."
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "Palabras más bloqueadas"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "Los últimos 30 días"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Las palabras de las listas de Discord que más mensajes han bloqueado, para permitirlas si no dan problemas."
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "Imágenes, Mensajes, Perfiles de los miembros, Otros servidores, Extensiones de archivo, Filtros de Discord"
   }
 }

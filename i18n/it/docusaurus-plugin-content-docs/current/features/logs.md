@@ -37,7 +37,7 @@ I membri menzionati in un log vengono mostrati con il loro nome, anche se non ve
 
 Quando l'autore di un'azione ha indicato un **motivo** (visibile nel registro di controllo di Discord), questo appare nel log. I log legati a un ruolo hanno un pulsante “**Ruolo**” che apre la sua scheda [`/roleinfo`](./utilities.mdx#roleinfo), quelli legati a un canale o a un thread un pulsante “**Canale**” verso [`/channel info`](./utilities.mdx#channel-info), e quelli legati a un'emoji un pulsante “**Emoji**” verso [`/emojis info`](./utilities.mdx#emojis-info).
 
-I messaggi eliminati da RaidProtect stesso (anti-spam, HoneyPot, anti-truffa, `/clear`) restano nei log del modulo interessato, senza doppioni.
+I messaggi eliminati da RaidProtect stesso (anti-spam, HoneyPot, anti-truffa, `/clear`) restano nei log del modulo interessato, senza doppioni. Quando RaidProtect elimina un messaggio senza sanzione, durante il [ritardo prima della sanzione dell'HoneyPot](./honeypot.md#grace) per esempio, il log del messaggio eliminato termina con la causa: `Honeypot (periodo di tolleranza prima della sanzione)`.
 
 ## 🎨 Formato dei log {#format}
 

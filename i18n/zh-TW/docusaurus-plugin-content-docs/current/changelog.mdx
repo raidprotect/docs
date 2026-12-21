@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新內容的詳細清單。
 
+## 3.14.0 成員檔案 (20/12/2026) {#3-14-0}
+
+在降臨曆的第 20 天，AutoMod 也會留意成員的名稱。
+
+- [成員檔案](./features/automod.md#profile)：在 `/settings` > 防護 > Automod > 成員檔案中，隔離名稱有問題的成員（排到清單頂端的符號、特殊字元、其他文字系統、您選擇的字詞或正規表示式）。
+- RaidProtect 會把您的檔案規則放進 Discord 每個伺服器只接受的那一條檔案規則中：由 Discord 自己執行。有現成規則：清單頂端的名稱、特殊字元、允許的文字系統。
+- 可以向被隔離的成員授予[改名身分組](./features/automod.md#profile-common)，讓他們修改暱稱，改好後收回。字詞或正規表示式規則還可以施加處罰。
+- [最常被封鎖的字詞](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>：最近 30 天內 Discord 的清單封鎖訊息最多的 20 個字詞，一鍵即可允許。
+- [訊息規則](./features/automod.md#rules-add)現在可以同時包含字詞與最多 10 條正規表示式。一個伺服器最多有 25 條訊息規則與 10 條檔案規則。
+- 現成規則[連結](./features/automod.md#rules-catalog)也會封鎖指向詐騙最常用網域後綴、不帶 https:// 的連結。
+- 當 Discord 的名額已滿時，規則清單會說明哪些規則占用了名額，以及如何騰出一個。
+- [紀錄](./features/logs.md)：當 RaidProtect 刪除訊息但不施加處罰時（例如在 HoneyPot 的處罰前寬限期內），已刪除訊息的紀錄會說明這一點並給出原因。
+- 一些修正，讓速度更快並避免錯誤。
+
 ## 3.13.0 AutoMod 規則 (19/12/2026) {#3-13-0}
 
 在降臨曆的第 19 天，您可以為訊息撰寫自己的 AutoMod 規則，還有一則新紀錄會追蹤頻道的順序。

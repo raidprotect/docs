@@ -37,7 +37,7 @@ Medlemmer som omtales i en logg, vises med navnet sitt, selv om de ikke ser logg
 
 Når utføreren av en handling har oppgitt en **årsak** (synlig i Discords revisjonslogg), vises den i loggen. Logger knyttet til en rolle har en knapp «**Rolle**» som åpner kortet [`/roleinfo`](./utilities.mdx#roleinfo), logger knyttet til en kanal eller en tråd har en knapp «**Kanal**» til [`/channel info`](./utilities.mdx#channel-info), og logger knyttet til en emoji har en knapp «**Emoji**» til [`/emojis info`](./utilities.mdx#emojis-info).
 
-Meldinger som RaidProtect selv sletter (antispam, HoneyPot, anti-svindel, `/clear`) blir værende i loggene til modulen det gjelder, uten duplikater.
+Meldinger som RaidProtect selv sletter (antispam, HoneyPot, anti-svindel, `/clear`) blir værende i loggene til modulen det gjelder, uten duplikater. Når RaidProtect sletter en melding uten sanksjon, for eksempel under [HoneyPots ventetid før sanksjon](./honeypot.md#grace), avsluttes loggen for den slettede meldingen med årsaken: `Honeypot (frist før sanksjonen)`.
 
 ## 🎨 Loggformat {#format}
 

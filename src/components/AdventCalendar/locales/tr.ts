@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "Kanallar yeniden sıralandığında bir [log](/docs/features/logs#families) ve loglarda bahsedilen üyeler adlarıyla görünür.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "AutoMod adlara da bakıyor",
+      items: [
+        "[Profil kuralları](/docs/features/automod#profile) listenin başındaki, süslü harfli ya da başka alfabedeki adları karantinaya alır.",
+        "Bir [yeniden adlandırma rolü](/docs/features/automod#profile-common) karantinadaki üyelerin takma adlarını düzeltmesini sağlar.",
+        "Discord listelerinin [en çok engellenen kelimeleri](/docs/features/automod#discord-words), tek tıkla izin verilebilir (Premium).",
+        "Bir mesaj kuralı kelimeleri ve regex'leri birleştirir, Bağlantılar kuralı da https:// olmayan bağlantıları yakalar.",
+      ],
+    },
   },
 };
 

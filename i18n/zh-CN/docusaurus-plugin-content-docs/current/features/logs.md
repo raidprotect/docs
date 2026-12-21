@@ -37,7 +37,7 @@ RaidProtect 自身的日志（“**常规**”、“**管理**”和“**验证�
 
 当操作的执行者填写了**原因**（可在 Discord 的审核日志中查看）时，该原因会显示在日志中。与角色相关的日志带有“**身份组**”按钮，可打开该角色的 [`/roleinfo`](./utilities.mdx#roleinfo) 信息卡；与频道或子区相关的日志带有“**频道**”按钮，指向 [`/channel info`](./utilities.mdx#channel-info)；与表情相关的日志带有“**表情**”按钮，指向 [`/emojis info`](./utilities.mdx#emojis-info)。
 
-由 RaidProtect 自身删除的消息（Antispam、HoneyPot、反诈骗、`/clear`）会保留在相应模块的日志中，不会重复记录。
+由 RaidProtect 自身删除的消息（Antispam、HoneyPot、反诈骗、`/clear`）会保留在相应模块的日志中，不会重复记录。 当 RaidProtect 删除消息但不施加处罚时（例如在 [HoneyPot 的处罚前宽限期](./honeypot.md#grace)内），已删除消息的日志末尾会注明原因：`蜜罐（处罚前的宽限期）`。
 
 ## 🎨 日志格式 {#format}
 

@@ -6,6 +6,20 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Ismerd meg a RaidProtecten végrehajtott módosítások részletes listáját.
 
+## 3.14.0 Tagprofilok (2026. 12. 20.) {#3-14-0}
+
+Az adventi naptár 20. napján az AutoMod a tagok nevére is figyel.
+
+- [Tagprofilok](./features/automod.md#profile): karanténba teheted azokat a tagokat, akiknek a neve problémás (szimbólumok a lista elejére kerüléshez, speciális karakterek, más ábécék, tetszőleges szavak vagy regexek), a `/settings` > Védelem > Automod > Tagprofilok menüpontban.
+- A RaidProtect a profilszabályaidat abba az egyetlen profilszabályba helyezi, amelyet a Discord szerverenként elfogad: a Discord maga alkalmazza őket. Kész szabályok: névsor-elejére törekvő nevek, speciális karakterek, engedélyezett ábécék.
+- Az [átnevezési szerepkör](./features/automod.md#profile-common) odaadható a karanténba tett tagoknak, hogy kijavítsák a becenevüket, és a név kijavítása után visszavonódik. A szó- vagy regexszabály szankciót is kiszabhat.
+- [Legtöbbet blokkolt szavak](./features/automod.md#discord-words) <span className="badge-premium">Prémium</span>: a Discord listáinak az a 20 szava, amely az elmúlt 30 napban a legtöbb üzenetet blokkolta, egy kattintással engedélyezhetően.
+- Egy [üzenetszabály](./features/automod.md#rules-add) mostantól egyszerre tartalmazhat szavakat és legfeljebb 10 regexet. Egy szerveren legfeljebb 25 üzenetszabály és 10 profilszabály lehet.
+- A kész [Hivatkozások](./features/automod.md#rules-catalog) szabály a `https://` nélkül írt hivatkozásokat is elkapja, ha a csalások által leggyakrabban használt domainkiterjesztésekre mutatnak.
+- Ha a Discordnál betelnek a helyek, a szabálylista megmondja, mely szabályoknál vannak, és hogyan szabadíthatsz fel egyet.
+- [Naplók](./features/logs.md): amikor a RaidProtect szankció nélkül töröl egy üzenetet, például a HoneyPot szankció előtti késleltetése alatt, a törölt üzenet naplója ezt jelzi, és megadja az okot.
+- Javítások a gyorsabb működésért és a hibák elkerüléséért.
+
 ## 3.13.0 Az AutoMod szabályai (2026. 12. 19.) {#3-13-0}
 
 Az adventi naptár 19. napján saját AutoMod-szabályokat írhatsz az üzenetekre, és egy új napló követi a csatornák sorrendjét.

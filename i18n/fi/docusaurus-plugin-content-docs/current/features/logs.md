@@ -37,7 +37,7 @@ Lokissa mainitut jäsenet näytetään nimellään, vaikka he eivät näkisi lok
 
 Kun toiminnon tekijä on antanut **syyn** (näkyy Discordin tarkastuslokissa), se näkyy lokissa. Rooliin liittyvissä lokeissa on ”**Rooli**”-painike, joka avaa roolin [`/roleinfo`](./utilities.mdx#roleinfo)-kortin, kanavaan tai ketjuun liittyvissä lokeissa ”**Kanava**”-painike, joka vie komentoon [`/channel info`](./utilities.mdx#channel-info), ja emojiin liittyvissä lokeissa ”**Emoji**”-painike, joka vie komentoon [`/emojis info`](./utilities.mdx#emojis-info).
 
-Viestit, jotka RaidProtect itse on poistanut (anti-spam, HoneyPot, huijaustentorjunta, `/clear`), jäävät kyseisen moduulin lokeihin ilman kaksoiskappaleita.
+Viestit, jotka RaidProtect itse on poistanut (anti-spam, HoneyPot, huijaustentorjunta, `/clear`), jäävät kyseisen moduulin lokeihin ilman kaksoiskappaleita. Kun RaidProtect poistaa viestin ilman rangaistusta, esimerkiksi [HoneyPotin rangaistusta edeltävän viiveen](./honeypot.md#grace) aikana, poistetun viestin loki päättyy syyhyn: `Honeypot (armonaika ennen rangaistusta)`.
 
 ## 🎨 Lokien muoto {#format}
 

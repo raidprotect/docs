@@ -8887,5 +8887,71 @@
   },
   "mockup.v2.automod.sectionsOrder": {
     "message": "Hình ảnh, Tin nhắn, Máy chủ khác, Phần mở rộng tệp, Bộ lọc của Discord"
+  },
+  "mockup.v2.profile.name": {
+    "message": "Hồ sơ thành viên"
+  },
+  "mockup.v2.profile.short": {
+    "message": "Tên đứng đầu danh sách, ký tự đặc biệt và từ do bạn chọn, bị Discord cách ly."
+  },
+  "mockup.v2.profile.catalog.hoisting.name": {
+    "message": "Tên đứng đầu danh sách"
+  },
+  "mockup.v2.profile.catalog.special.name": {
+    "message": "Ký tự đặc biệt trong tên"
+  },
+  "mockup.v2.profile.ruleName": {
+    "message": "Hồ sơ"
+  },
+  "mockup.v2.profile.catalog.hoisting.description": {
+    "message": "Chặn những tên bắt đầu bằng một ký hiệu để leo lên đầu danh sách."
+  },
+  "mockup.v2.profile.catalog.special.description": {
+    "message": "Chặn những tên viết bằng chữ cái cách điệu (𝓐, Ⓐ, Ａ, ᴀ)."
+  },
+  "mockup.v2.profile.catalog.alphabets.name": {
+    "message": "Bảng chữ cái được phép trong tên"
+  },
+  "mockup.v2.profile.catalog.alphabets.description": {
+    "message": "Chặn những tên viết bằng bảng chữ cái khác với những bảng đã chọn."
+  },
+  "mockup.v2.profile.description": {
+    "message": "Cách ly những thành viên có tên có vấn đề: ký hiệu để leo lên đầu danh sách, ký tự đặc biệt, bảng chữ cái khác, từ do bạn chọn. Discord chỉ có một quy tắc hồ sơ: RaidProtect xếp tất cả các quy tắc này vào đó."
+  },
+  "mockup.v2.profile.slotsName": {
+    "message": "Quy tắc hồ sơ của Discord"
+  },
+  "mockup.v2.profile.slotsUsed": {
+    "message": "`{regexes}`/10 regex · `{keywords}`/1 000 từ"
+  },
+  "mockup.v2.profile.slotsHint": {
+    "message": "Discord chấp nhận một quy tắc hồ sơ duy nhất cho mỗi máy chủ, tối đa 10 regex và 1 000 từ: RaidProtect xếp tất cả quy tắc của bạn vào đó."
+  },
+  "mockup.v2.profile.common.name": {
+    "message": "Thiết lập chung"
+  },
+  "mockup.v2.profile.common.rolesNone": {
+    "message": "Vai trò được miễn trừ: không có"
+  },
+  "mockup.v2.profile.common.renameRole": {
+    "message": "Vai trò đổi tên: {role}"
+  },
+  "mockup.v2.profile.sample.renameRole": {
+    "message": "Cần đổi tên"
+  },
+  "mockup.v2.profile.common.hint": {
+    "message": "Discord chỉ có một quy tắc hồ sơ: các vai trò này được miễn trừ khỏi tất cả quy tắc hồ sơ của bạn."
+  },
+  "mockup.v2.native.presets.top.name": {
+    "message": "Từ bị chặn nhiều nhất"
+  },
+  "mockup.v2.native.presets.top.value": {
+    "message": "30 ngày qua"
+  },
+  "mockup.v2.native.presets.top.hint": {
+    "message": "Các từ trong danh sách của Discord đã chặn nhiều tin nhắn nhất, nên cho phép nếu chúng không gây vấn đề."
+  },
+  "mockup.v2.automod.sectionsOrderProfiles": {
+    "message": "Hình ảnh, Tin nhắn, Hồ sơ thành viên, Máy chủ khác, Phần mở rộng tệp, Bộ lọc của Discord"
   }
 }

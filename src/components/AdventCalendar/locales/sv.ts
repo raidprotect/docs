@@ -199,6 +199,16 @@ const locale: AdventLocale = {
         "En [logg](/docs/features/logs#families) när kanalernas ordning ändras, och medlemmar som nämns i loggarna visas med sitt namn.",
       ],
     },
+    20: {
+      emoji: '1451994060561715453',
+      title: "AutoMod övervakar också namnen",
+      items: [
+        "[Profilreglerna](/docs/features/automod#profile) sätter namn som hamnar överst i listan, är stiliserade eller skrivs med ett annat alfabet i karantän.",
+        "En [namnbytesroll](/docs/features/automod#profile-common) låter medlemmar i karantän rätta sitt smeknamn.",
+        "De [mest blockerade orden](/docs/features/automod#discord-words) i Discords listor, att tillåta med ett klick (Premium).",
+        "En regel för meddelanden samlar ord och regex, och regeln Länkar fångar länkar utan https://.",
+      ],
+    },
   },
 };
 
