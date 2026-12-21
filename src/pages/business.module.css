@@ -34,8 +34,288 @@
 
 .hero {
   position: relative;
-  padding: 130px 0 40px;
-  text-align: center;
+  padding: 120px 0 56px;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 56px;
+}
+
+.heroText .title {
+  margin-left: 0;
+}
+
+.heroText .subtitle {
+  margin-left: 0;
+}
+
+.heroText .ctas {
+  justify-content: flex-start;
+}
+
+/* === Visuel du hero : console de l'instance dédiée === */
+
+.instance {
+  position: relative;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(165, 97, 163, 0.22) 0%, transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgba(211, 95, 95, 0.18) 0%, transparent 60%),
+    #0d0920;
+  box-shadow:
+    0 40px 80px -30px rgba(211, 95, 95, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  transform: perspective(1200px) rotateY(-8deg) rotateX(4deg);
+  transition: transform 0.5s ease;
+}
+
+.hero:hover .instance {
+  transform: perspective(1200px) rotateY(-3deg) rotateX(2deg);
+}
+
+.instanceHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--biz-border);
+}
+
+.instanceBadge {
+  width: 44px;
+  height: 44px;
+}
+
+.instanceTitle {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.instanceTitle strong {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.1rem;
+}
+
+.instanceTitle span {
+  color: var(--biz-text-muted);
+  font-size: 0.85rem;
+}
+
+.instanceLive {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(67, 181, 129, 0.14);
+  color: #5fd39b;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.instanceLive::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 0 currentColor;
+  animation: livePulse 2s ease-out infinite;
+}
+
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(95, 211, 155, 0.6); }
+  100% { box-shadow: 0 0 0 8px rgba(95, 211, 155, 0); }
+}
+
+.instanceRows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.instanceRows li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--biz-surface-strong);
+  font-size: 0.92rem;
+}
+
+.rowDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.row_ok .rowDot { background: #5fd39b; }
+.row_alert .rowDot { background: var(--biz-primary); }
+.row_info .rowDot { background: #8f9cf9; }
+
+.rowLabel {
+  color: #fff;
+  font-weight: 600;
+}
+
+.rowValue {
+  color: var(--biz-text-muted);
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+.row_ok .rowValue {
+  color: #5fd39b;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.instanceFoot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--biz-text-soft);
+  font-size: 0.88rem;
+}
+
+/* === Équipe et rassurance sous les boutons de réservation === */
+
+.teamStack {
+  display: inline-flex;
+  flex: none;
+}
+
+.teamFace {
+  position: relative;
+  display: inline-flex;
+  outline: none;
+}
+
+.teamFace + .teamFace {
+  margin-left: calc(var(--size, 34px) * -0.32);
+}
+
+.teamFace > img {
+  width: var(--size, 34px);
+  height: var(--size, 34px);
+  border-radius: 50%;
+  border: 2px solid var(--biz-bg);
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.teamFace:hover,
+.teamFace:focus-visible {
+  z-index: 5;
+}
+
+.teamFace:hover > img,
+.teamFace:focus-visible > img {
+  transform: translateY(-3px) scale(1.08);
+}
+
+/* Profil façon Discord au survol d'un visage. */
+.teamCard {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: max-content;
+  min-width: 190px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: #111214;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7);
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  pointer-events: none;
+}
+
+.teamFace:hover .teamCard,
+.teamFace:focus-visible .teamCard {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.teamCardAvatar {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+}
+
+.teamCardName {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.teamCardHandle {
+  color: var(--biz-text-muted);
+  font-size: 0.85rem;
+}
+
+.teamCardRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.teamCardRow img {
+  width: 20px;
+  height: 20px;
+}
+
+.teamCardLangs {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 6px;
+  padding-left: 8px;
+  border-left: 1px solid var(--biz-border);
+}
+
+.teamCardLangs img {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+}
+
+.callNote {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 0;
+  color: var(--biz-text-soft);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.sectionCta .callNote,
+.finalCta .callNote {
+  justify-content: center;
 }
 
 .hero::before {
@@ -151,6 +431,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .instance,
+  .instanceLive::before {
+    transition: none;
+    animation: none;
+  }
+
   .ctaPrimary:hover,
   .ctaSecondary:hover {
     transform: none;
@@ -160,7 +446,14 @@
 /* === BANDEAU CONFIANCE === */
 
 .trust {
-  padding: 6px 0 40px;
+  padding: 30px 0 50px;
+  border-top: 1px solid var(--biz-border);
+  border-bottom: 1px solid var(--biz-border);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.trust .statsGrid {
+  margin-top: 36px;
 }
 
 .trustLabel {
@@ -257,12 +550,31 @@
   line-height: 1.6;
 }
 
-/* === OFFRE (grille de cartes) === */
+/* === OFFRE : les deux piliers en grand, le reste en dessous === */
 
 .offerGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
+}
+
+.offerCard:nth-child(-n + 2) {
+  grid-column: span 2;
+  padding: 34px 32px;
+  border-color: rgba(211, 95, 95, 0.28);
+  background:
+    radial-gradient(90% 120% at 0% 0%, rgba(211, 95, 95, 0.18) 0%, transparent 65%),
+    var(--biz-surface);
+}
+
+.offerCard:nth-child(-n + 2) .offerIcon {
+  background: var(--biz-gradient-cta);
+  border: 0;
+  color: #fff;
+}
+
+.offerCard:nth-child(-n + 2) .offerName {
+  font-size: 1.45rem;
 }
 
 .offerCard {
@@ -725,6 +1037,17 @@
 /* === Adaptatif === */
 
 @media (max-width: 900px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .instance,
+  .hero:hover .instance {
+    transform: none;
+  }
+  .offerCard:nth-child(-n + 2) {
+    grid-column: span 2;
+  }
   .offerGrid,
   .steps,
   .statsGrid {
@@ -743,6 +1066,9 @@
   .steps,
   .statsGrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .offerCard:nth-child(-n + 2) {
+    grid-column: auto;
   }
   .statsGrid {
     max-width: 320px;
