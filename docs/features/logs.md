@@ -29,7 +29,7 @@ Les logs de RaidProtect lui-même (salons “**Général**”, “**Moderation**
 | **Membres** | Arrivées (avec l'âge du compte) et départs (avec la date d'arrivée et les rôles), invitations créées ou supprimées, règlement accepté, rôles ajoutés ou retirés, pseudos, avatars, membres inactifs retirés et boosts. |
 | **Messages** | Messages supprimés, avec qui les a supprimés, messages modifiés, suppressions en masse, messages épinglés ou désépinglés. |
 | **Vocal** <span className="badge-premium">Premium</span> | Arrivées, départs avec la durée de la session, changements de salon, micro, son, caméra et partage d'écran. Les actions du staff (rendre muet, mettre en sourdine, déplacer, déconnecter) sont à part, avec leur auteur. Conférences lancées, modifiées ou terminées, et membres qui prennent la parole ou lèvent la main. |
-| **Emojis et réactions** | Emojis, stickers et sons du soundboard créés, modifiés ou supprimés. Les réactions ajoutées ou retirées sont réservées au [Premium](/premium) et décochées par défaut. |
+| **Emojis et réactions** | Emojis, stickers et sons du soundboard créés, modifiés ou supprimés. L'image de l'emoji s'affiche à côté du log quand il est créé ou modifié. Les réactions ajoutées ou retirées sont réservées au [Premium](/premium) et décochées par défaut. |
 
 Un message modifié montre l'avant et l'après. Pour un long message, seules les lignes changées sont affichées.
 
