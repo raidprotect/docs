@@ -134,6 +134,12 @@ const IDS = {
   iconChecking: "1398382560437866506",
   iconCustomize: "1484589022281076777",
   iconExportWhite: "1398382597431759039",
+  iconTrashWhite: "/img/icons/bot/iconTrashWhite.png",
+  iconNSFW: "/img/icons/bot/iconNSFW.png",
+  iconGore: "/img/icons/bot/iconGore.png",
+  iconGambling: "/img/icons/bot/iconGambling.png",
+  iconPiracy: "/img/icons/bot/iconPiracy.png",
+  iconRules: "/img/icons/bot/iconRules.png",
   iconHeart: "1398382606420148350",
   iconImportWhite: "1455545115656585446",
   iconRestricted: "1412742703434698818",
@@ -192,10 +198,11 @@ const ANIMATED = new Set<IconName>(["iconPremium", "iconAlert"]);
 
 /* Emoji dans un texte markdown. */
 export const i = (name: IconName) =>
-  `![](https://cdn.discordapp.com/emojis/${IDS[name]}.${ANIMATED.has(name) ? "gif" : "webp"})`;
+  IDS[name].startsWith("/") ? `![](${IDS[name]})` : `![](https://cdn.discordapp.com/emojis/${IDS[name]}.${ANIMATED.has(name) ? "gif" : "webp"})`;
 
 /* Emoji d'un composant (bouton, option). */
-export const ce = (name: IconName) => ({ name, id: IDS[name], ...(ANIMATED.has(name) ? { animated: true } : {}) });
+export const ce = (name: IconName): { name: string; id?: string; animated?: boolean } =>
+  IDS[name].startsWith("/") ? { name: IDS[name] } : { name, id: IDS[name], ...(ANIMATED.has(name) ? { animated: true } : {}) };
 
 export const COLORS = {
   default: 0xd35f5f,
@@ -333,6 +340,10 @@ export interface ScreenOpts {
   command?: boolean;
   docs?: string | false;
   extraNav?: Component[];
+  /* Retour vers un autre écran que l'étape précédente du fil. */
+  back?: string;
+  /* Faux : sans le bouton du serveur support. */
+  support?: boolean;
   notices?: Array<{ content: string; accent?: number; buttons?: Component[] }>;
   accent?: number;
   below?: Component[];
@@ -341,10 +352,10 @@ export interface ScreenOpts {
 export const SUPPORT_URL = "https://discord.gg/raidprotect";
 export const docsUrl = (suffix: string) => `https://raidprotect.bot/docs/${suffix}`;
 
-export function navRow(back: string | null, docs?: string | false, extra: Component[] = []) {
+export function navRow(back: string | null, docs?: string | false, extra: Component[] = [], support = true) {
   return row(
     ...(back !== null ? [btn({ emoji: "iconPreviousWhite", id: back })] : []),
-    btn({ label: t("support", "Serveur Support"), style: 5, emoji: "iconSupportWhite", url: SUPPORT_URL }),
+    ...(support ? [btn({ label: t("support", "Serveur Support"), style: 5, emoji: "iconSupportWhite", url: SUPPORT_URL })] : []),
     ...(docs ? [btn({ label: "Documentation", style: 5, emoji: "iconDocsWhite", url: docsUrl(docs) })] : []),
     ...extra
   );
@@ -364,7 +375,7 @@ export function breadcrumb(tab: Tab, crumbs: Crumb[]) {
 export function screen(o: ScreenOpts): Component[] {
   const head = `## ${o.icon ? `${i(o.icon)} ` : ""}${o.title}${o.desc ? `\n\n${o.desc}` : ""}`;
   const crumbs = o.crumbs ?? [{ label: o.title }];
-  const back = crumbs.length > 1 ? crumbs[crumbs.length - 2].id ?? `home:${o.tab}` : `home:${o.tab}`;
+  const back = o.back ?? (crumbs.length > 1 ? crumbs[crumbs.length - 2].id ?? `home:${o.tab}` : `home:${o.tab}`);
   const body = o.body ?? [];
   const rows = o.rows ?? [];
   const inner: Component[] = [
@@ -373,7 +384,7 @@ export function screen(o: ScreenOpts): Component[] {
     ...(body.length ? [sep(), ...body] : []),
     ...(rows.length ? [sep(body.length === 0), ...rows] : []),
     sep(),
-    navRow(o.command ? null : back, o.docs, o.extraNav),
+    navRow(o.command ? null : back, o.docs, o.extraNav, o.support),
   ];
   return [
     ...(o.notices ?? []).map((n) =>

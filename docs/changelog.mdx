@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Découvrez la liste détaillée des modifications qui ont été apportées à RaidProtect.
 
+## 3.16.0 Liens (22/12/2026) {#3-16-0}
+
+Au jour 22 du calendrier de l'Avent, RaidProtect vérifie les liens postés par vos membres.
+
+- [Analyse des liens](./features/automod.md#links-scan) : RaidProtect suit chaque lien jusqu'à sa destination, même raccourci ou écrit sans `https://`, et le compare à des listes de sites malveillants. Elle s'active dans `/settings` > Protection > Automod > Liens.
+- Choisissez ce qui est supprimé : liens dangereux (hameçonnage, arnaques, virus, IP loggers), liens suspects qui imitent un site connu, sites pour adultes et sites choquants. Les deux derniers restent permis dans les salons 18+.
+- Choisissez ensuite l'[action](./features/automod.md#links-action) : supprimer seulement, envoyer une alerte à votre équipe, ou sanctionner automatiquement.
+- Chaque [alerte](./features/automod.md#links-alerts) est un signalement, avec le lien, l'adresse à laquelle il mène et la raison. Votre équipe la prend en charge, choisit une sanction, supprime le message ou autorise le domaine. Elle arrive dans votre salon de signalement, ou dans celui de votre choix.
+- [Tester un lien](./features/automod.md#links-test) : collez un lien pour savoir ce que RaidProtect en ferait.
+- [Liens](./features/automod.md#links) : le blocage, l'analyse et les invitations sont réunis sur un seul écran, avec une seule liste de 25 [domaines autorisés](./features/automod.md#links-domains) (100 avec le Premium).
+- [`/display`](./features/display.mdx#plain) : un panneau peut s'afficher sans conteneur, pour se fondre dans votre salon. La case se coche à la création ou à la modification.
+- [Images d'arnaque](./features/scam-images.md) : les images WebP, animées comprises, sont aussi vérifiées.
+- [Réglages avancés des liens](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span> : supprimez aussi les liens raccourcis et les sites de jeux d'argent, de rencontres ou de piratage, avec une action par type de lien et les thèmes permis dans les salons 18+.
+- Corrections pour gagner en rapidité et éviter des erreurs.
+
 ## 3.15.0 Automod Update (21/12/2026) {#3-15-0}
 
 Au jour 21 du calendrier de l'Avent, l'AutoMod est complet.
