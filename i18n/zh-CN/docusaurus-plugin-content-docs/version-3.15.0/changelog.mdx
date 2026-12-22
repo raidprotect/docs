@@ -110,6 +110,17 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
   - 新增按钮[“**成员资历**”](./features/tag-role.md#seniority)：设置成员已佩戴标签的时长。他会获得已达成的等级，并失去不再满足的等级。
   - 如果 RaidProtect 无法再管理标签角色（“**管理角色**”权限被移除、角色被置于其角色之上或被删除），标签角色会被停用，您的日志会说明原因。
   - [ScamLens](./features/scam-images.md)：每起诈骗事件只有一条日志，每删除一条消息就会更新，处罚生效时也会一并显示。
+- **第 13 天（12 月 13 日），ScamLens**：
+  - 与已知诈骗相似但无法确定的图片会被删除，不执行处罚，日志中会显示该图片。
+  - 发送超过 15 分钟后才被识别的诈骗，其卡片会说明是谁发布的、在哪里、来自哪个名单、消息是否已被删除，以及为何没有自动处罚。“**处罚**”和“**忽略**”按钮位于将要执行的处罚上方。
+  - [日志](./features/logs.md)：同一频道的日志会合并到一条消息中，相同的按钮只显示一次。
+  - [Antispam](./features/anti-spam.mdx)：自定义处罚时长最短可设为 1 分钟，此前为 5 分钟。 <SuggestionLink id="613" />
+  - “**发送至验证码**”成为 [`/sanctions search`](./features/sanctions.mdx#search) 和 `/sanctions clear` 的一种类型，验证码启用时，也是 `/modview` 处罚菜单中的一个选项。
+  - `/sanctions stats` 和 `/invites` 的排行榜会在提及之后显示用户名。
+  - 欢迎卡片可以显示印地语、泰语和韩语的名称。
+  - 修复：
+    - 一旦识别出诈骗图片，ScamLens 的[立即处罚](./features/scam-images.md#sanction)会重新生效。
+    - Softban、反突袭的踢出日志、子区和隐藏频道中的菜单，以及 `/clear` 的延迟删除。
 
 ## 3.8.0 Logging Update（2026/12/12） {#3-8-0}
 

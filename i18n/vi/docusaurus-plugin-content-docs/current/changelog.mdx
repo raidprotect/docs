@@ -110,6 +110,17 @@ Sau [Logging Update](#3-8-0) của ngày 12, lịch Mùa Vọng tiếp tục v�
   - Nút mới [“**Thâm niên của một thành viên**”](./features/tag-role.md#seniority): cho biết một thành viên đã đeo tag được bao lâu. Họ nhận các cấp bậc đạt được và mất các cấp không còn đạt.
   - Nếu RaidProtect không còn quản lý được Vai trò Tag (bị gỡ quyền “**Quản lý vai trò**”, vai trò nằm trên vai trò của nó hoặc đã bị xóa), Vai trò Tag sẽ bị tắt và nhật ký của bạn cho biết lý do.
   - [ScamLens](./features/scam-images.md): chỉ một nhật ký cho mỗi vụ lừa đảo, được cập nhật sau mỗi tin nhắn bị xóa, kèm hình phạt khi nó được áp dụng.
+- **Ngày 13 (13/12), ScamLens**:
+  - Một hình ảnh giống với một vụ lừa đảo đã biết nhưng chưa chắc chắn sẽ bị xóa mà không có hình phạt, và nhật ký hiển thị hình ảnh đó.
+  - Thẻ của một vụ lừa đảo được nhận ra hơn 15 phút sau khi gửi cho biết ai đã đăng, ở đâu, từ danh sách nào, tin nhắn đã bị xóa hay chưa và vì sao không có hình phạt tự động. Hai nút “**Xử phạt**” và “**Bỏ qua**” nằm phía trên hình phạt sẽ được áp dụng.
+  - [Nhật ký](./features/logs.md): các nhật ký của cùng một kênh được gộp trong một tin nhắn, và các nút giống nhau chỉ hiển thị một lần.
+  - [Chống spam](./features/anti-spam.mdx): thời lượng hình phạt tùy chỉnh có thể xuống tới 1 phút, thay vì 5. <SuggestionLink id="613" />
+  - “**Gửi tới captcha**” trở thành một loại của [`/sanctions search`](./features/sanctions.mdx#search) và `/sanctions clear`, cũng như một tùy chọn trong menu hình phạt của `/modview` khi captcha đang bật.
+  - Bảng xếp hạng của `/sanctions stats` và `/invites` hiển thị tên người dùng sau lượt nhắc đến.
+  - Thẻ chào mừng hiển thị được tên bằng tiếng Hindi, tiếng Thái và tiếng Hàn.
+  - Sửa lỗi:
+    - [Hình phạt ngay lập tức](./features/scam-images.md#sanction) của ScamLens lại được áp dụng ngay khi nhận ra một hình ảnh lừa đảo.
+    - Softban, nhật ký đuổi của tính năng chống raid, menu trong chủ đề và kênh ẩn, và việc xóa trì hoãn của `/clear`.
 
 ## 3.8.0 Logging Update (12/12/2026) {#3-8-0}
 
