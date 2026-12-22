@@ -29,7 +29,7 @@ Advento kalendoriaus 20 dieną AutoMod stebi ir narių vardus.
 - RaidProtect sutalpina jūsų profilio taisykles į vienintelę profilio taisyklę, kurią Discord priima viename serveryje: Discord pats jas taiko. Paruoštos taisyklės: vardai sąrašo viršuje, specialieji simboliai, leidžiamos abėcėlės.
 - [Pervadinimo rolę](./features/automod.md#profile-common) galima suteikti nariams karantine, kad pataisytų slapyvardį, ir ji pašalinama, kai vardas pataisomas. Žodžių ar regex taisyklė gali skirti ir sankciją.
 - [Dažniausiai blokuojami žodžiai](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 20 Discord sąrašų žodžių, kurie per pastarąsias 30 dienų užblokavo daugiausia žinučių, leidžiami vienu paspaudimu.
-- [Žinučių taisyklėje](./features/automod.md#rules-add) dabar gali būti žodžių ir iki 10 regex vienu metu. Serveryje gali būti ne daugiau kaip 25 žinučių taisyklės ir 10 profilio taisyklių.
+- [Žinučių taisyklėje](./features/automod.md#rules-add) dabar gali būti žodžių ir iki 10 regex vienu metu. Serveryje gali būti ne daugiau kaip 25 žinučių taisyklės ir 10 profilio taisyklių. <SuggestionLink id="617" />
 - Paruošta taisyklė [Nuorodos](./features/automod.md#rules-catalog) sugauna ir be https:// parašytas nuorodas į sukčių dažniausiai naudojamas domenų galūnes.
 - Kai Discord vietos užpildytos, taisyklių sąrašas nurodo, kurios taisyklės jas turi ir kaip atlaisvinti vieną.
 - [Žurnalai](./features/logs.md): kai RaidProtect ištrina žinutę be sankcijos, pavyzdžiui, per HoneyPot delsą prieš sankciją, ištrintos žinutės žurnalas nurodo priežastį.
@@ -39,7 +39,7 @@ Advento kalendoriaus 20 dieną AutoMod stebi ir narių vardus.
 
 Advento kalendoriaus 19 dieną rašote savo AutoMod taisykles žinutėms, o naujas žurnalas seka kanalų tvarką.
 
-- [Žinutės](./features/automod.md#rules): blokuokite žodžius, regex arba paruoštas RaidProtect taisykles (abėcėlės, zalgo, nematomi simboliai, nuorodos, emoji, formatavimas), skiltyje `/settings` > Apsauga > Automod > Žinutės.
+- [Žinutės](./features/automod.md#rules): blokuokite žodžius, regex arba paruoštas RaidProtect taisykles (abėcėlės, zalgo, nematomi simboliai, nuorodos, emoji, formatavimas), skiltyje `/settings` > Apsauga > Automod > Žinutės. <SuggestionLink id="347" />
 - Iki 100 taisyklių, kurias Discord AutoMod taiko prieš išsiunčiant žinutę. RaidProtect sutalpina jas į 6 žodžių taisykles, kurias Discord priima viename serveryje.
 - Kiekviena taisyklė turi savo leidžiamus žodžius, išimtines roles ir kanalus, žinutę autoriui ir sankciją.
 - Discord jau sukurtas žodžių taisykles galima [perimti](./features/automod.md#rules-adopt) ir valdyti per RaidProtect.
@@ -54,7 +54,7 @@ Advento kalendoriaus 19 dieną rašote savo AutoMod taisykles žinutėms, o nauj
 
 Advento kalendoriaus 18 dieną RaidProtect išsaugo jūsų serverio struktūrą ir atkuria ją keliais paspaudimais.
 
-- [Atsarginės kopijos](./features/backup.md): `/backup` išsaugo kategorijas, kanalus, roles, kanalų leidimus, serverio nustatymus, emoji, lipdukus ir garsus. Jos atidaromos ir iš `/settings` > Įrankiai > Atsarginės kopijos.
+- [Atsarginės kopijos](./features/backup.md): `/backup` išsaugo kategorijas, kanalus, roles, kanalų leidimus, serverio nustatymus, emoji, lipdukus ir garsus. Jos atidaromos ir iš `/settings` > Įrankiai > Atsarginės kopijos. <SuggestionLink id="98" />
 - 1 atsarginė kopija be Premium, 5 su Premium, laikomos, kol jos neištrinamos. Kiekvieną galima pervadinti, ištrinti, o ji parodo, kas serveryje pasikeitė nuo tada.
 - [Atkūrimas](./features/backup.md#restore) su privaloma peržiūra, dviem režimais: iš naujo sukurti trūkstamus elementus arba pakeisti serverį (serverio pavadinimą reikia perrašyti). Meniu „Elementai“ atkuria tik pasirinktas roles, kanalus ir kategorijas.
 - RaidProtect nustatymai, rodę į iš naujo sukurtą kanalą ar rolę, pasikeičia kartu (jail rolė, žurnalų kanalai, captcha…).
@@ -67,9 +67,9 @@ Advento kalendoriaus 18 dieną RaidProtect išsaugo jūsų serverio struktūrą 
 Advento kalendoriaus 17 dieną Discord AutoMod filtrai nustatomi iš RaidProtect.
 
 - [Discord filtrai](./features/automod.md#discord): Discord AutoMod filtrai (paminėjimų šlamštas, šlamštas ir pažymėti žodžiai) nustatomi `/settings` > Apsauga > Automod > Discord filtrai.
-- Paminėjimų šlamštas: žinutė, viršijanti tam tikrą paminėjimų skaičių (nuo 1 iki 50), užblokuojama, kartu su Discord paminėjimų atakų aptikimu.
+- Paminėjimų šlamštas: žinutė, viršijanti tam tikrą paminėjimų skaičių (nuo 1 iki 50), užblokuojama, kartu su Discord paminėjimų atakų aptikimu. <SuggestionLink id="537" /> <SuggestionLink id="125" />
 - Pažymėti žodžiai: pasirinkite Discord sąrašus ir leidžiamus žodžius.
-- Kiekvienam filtrui: išimtys rolėms ir kanalams, žinutė autoriui, įspėjimo kanalas ir RaidProtect sankcija (įspėjimas, timeout, mute, jail, pašalinimas, softban arba blokavimas).
+- Kiekvienam filtrui: išimtys rolėms ir kanalams, žinutė autoriui, įspėjimo kanalas ir RaidProtect sankcija (įspėjimas, timeout, mute, jail, pašalinimas, softban arba blokavimas). <SuggestionLink id="614" />
 - Discord jau nustatytas filtras perimamas su savo nustatymais ir niekada nepakeičiamas. Pakeitimai siunčiami į Discord išsaugant.
 - Nauji Discord komponentai: spalvų parinkiklis [sveikinimo žinutės spalvoms](./features/onboarding.md#welcome-color) ir meniu „...“ [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [dvigubų paskyrų įspėjimuose](./features/alt-accounts.md#alerts) ir [sankcijos informacijoje](./features/sanctions.mdx#info).
 - Pataisymai, kad viskas veiktų greičiau ir būtų išvengta klaidų.
@@ -104,7 +104,7 @@ Po 12 dienos [Logging Update](#3-8-0) Advento kalendorius tęsiasi su viena nauj
   - Kai RaidProtect neturi žurnalų kanalo ir negali jo sukurti, jis rašo į serverio saugumo įspėjimų arba bendruomenės naujienų kanalą ir paaiškina, kaip pasirinkti kanalą.
   - Pataisymai spartai padidinti ir klaidoms išvengti.
 - **14 diena (gruodžio 14 d.), Tag rolė ir ScamLens**:
-  - [Tag rolė](./features/tag-role.md#tiers): **pakopos** visuose serveriuose. Narys, kuris išlaiko serverio žymą, laikui bėgant gauna kitas roles, kiekvieną po Jūsų pasirinkto laiko (iki 1 metų). Nemokamoje versijoje 1 pakopa be žymos rolės, su **Premium** 4. Pakopos nustatomos `/tagrole` eilutėje „**Pakopos**“. Jos gali kauptis arba viena keisti kitą, kaip pasirinksite.
+  - [Tag rolė](./features/tag-role.md#tiers): **pakopos** visuose serveriuose. Narys, kuris išlaiko serverio žymą, laikui bėgant gauna kitas roles, kiekvieną po Jūsų pasirinkto laiko (iki 1 metų). Nemokamoje versijoje 1 pakopa be žymos rolės, su **Premium** 4. Pakopos nustatomos `/tagrole` eilutėje „**Pakopos**“. Jos gali kauptis arba viena keisti kitą, kaip pasirinksite. <SuggestionLink id="520" />
   - <span className="badge-premium">Premium</span> [Pakopų skelbimas](./features/tag-role.md#tiers): žinutė pamini narį, kai jis pasiekia pakopą.
   - Atidėjimo laikas: kai narys pašalina žymą, jis savo roles išlaiko 30 sekundžių arba 1 minutę, o su **Premium** iki 1 valandos. Jei žymą jis grąžina laiku, niekas nesikeičia.
   - Naujas mygtukas [„**Nario stažas**“](./features/tag-role.md#seniority): nurodykite, kiek laiko narys nešioja žymą. Jis gauna pasiektas pakopas ir praranda tas, kurių nebepasiekia.
@@ -114,7 +114,7 @@ Po 12 dienos [Logging Update](#3-8-0) Advento kalendorius tęsiasi su viena nauj
   - Paveikslėlis, panašus į žinomą sukčiavimą, bet be tikrumo, ištrinamas be sankcijos, o žurnale rodomas paveikslėlis.
   - Sukčiavimo kortelėje, atpažintame praėjus daugiau nei 15 minučių nuo išsiuntimo, nurodoma, kas jį paskelbė, kur, iš kokio sąrašo, ar žinutė ištrinta ir kodėl automatinės sankcijos nebuvo. Mygtukai „**Skirti sankciją**“ ir „**Praleisti**“ yra virš sankcijos, kuri bus pritaikyta.
   - [Žurnalai](./features/logs.md): to paties kanalo žurnalai sujungiami į vieną žinutę, o vienodi mygtukai rodomi tik vieną kartą.
-  - [Antispamas](./features/anti-spam.mdx): pasirinktinė sankcijos trukmė gali būti net 1 minutė, o ne 5.
+  - [Antispamas](./features/anti-spam.mdx): pasirinktinė sankcijos trukmė gali būti net 1 minutė, o ne 5. <SuggestionLink id="613" />
   - „**Siųsti į captcha**“ tampa [`/sanctions search`](./features/sanctions.mdx#search) ir `/sanctions clear` tipu bei `/modview` sankcijų meniu parinktimi, kai captcha aktyvi.
   - `/sanctions stats` ir `/invites` reitinguose po paminėjimo rodomas vartotojo vardas.
   - Sveikinimo kortelėje rodomi vardai hindi, tajų ir korėjiečių kalbomis.
@@ -126,10 +126,10 @@ Po 12 dienos [Logging Update](#3-8-0) Advento kalendorius tęsiasi su viena nauj
 
 Po viešosios beta versijos Premium serveriuose Logging Update pasiekia visus serverius. Dabartiniai Jūsų žurnalų kanalai ir toliau gaus savo žurnalus, kol jų nepakeisite [žurnalų nustatymuose](./features/logs.md#config). Išsamiau skaitykite [mūsų straipsnyje](/blog/3.8.0-logging-update).
 
-- Nauji [serverio žurnalai](./features/logs.md), suskirstyti į penkias šeimas: techniniai (serveris, kanalai ir rolės), nariai, žinutės, balso kanalai, emoji ir reakcijos. Kiekviena šeima turi savo kanalą, o kiekvieną tipą galima išjungti arba [siųsti kitur](./features/logs.md#config).
+- Nauji [serverio žurnalai](./features/logs.md), suskirstyti į penkias šeimas: techniniai (serveris, kanalai ir rolės), nariai, žinutės, balso kanalai, emoji ir reakcijos. Kiekviena šeima turi savo kanalą, o kiekvieną tipą galima išjungti arba [siųsti kitur](./features/logs.md#config). <SuggestionLink id="466" /> <SuggestionLink id="395" />
 - Kiekvienas žurnalo įrašas prasideda autoriumi („@modo sukūrė kanalą #bendras.“) ir rodo pakeitimo būseną prieš ir po, įskaitant leidimus.
 - Nauji žurnalų tipai: webhooks, integracijos, pridėti ar pašalinti botai su jų role, prisegtos žinutės, pašalinti neaktyvūs nariai, boost, slapyvardžiai, emoji, lipdukai, soundboard garsai ir reakcijos.
-- Ištrintos žinutės žurnalas nurodo, kas ją ištrynė. Redaguota žinutė rodoma prieš ir po, o ilgos žinutės atveju rodomos tik pakeistos eilutės.
+- Ištrintos žinutės žurnalas nurodo, kas ją ištrynė. Redaguota žinutė rodoma prieš ir po, o ilgos žinutės atveju rodomos tik pakeistos eilutės. <SuggestionLink id="189" />
 - Balso žurnalai: sesijos trukmė išėjus ir komandos veiksmai (nutildymas, garso išjungimas, perkėlimas, atjungimas) su jų autoriumi.
 - Trys [žurnalų formatai](./features/logs.md#format): Numatytasis, Rėmelis ir Kompaktiškas.
 - Nauji žurnalų tipai: Discord AutoMod taisyklės, suplanuoti renginiai ir besidominantys nariai, konferencijos ir kalbėjimo eilės, narių avatarai ir perrikiuotos rolės.
@@ -140,7 +140,7 @@ Po viešosios beta versijos Premium serveriuose Logging Update pasiekia visus se
 - Serverio žurnalai nustatomi [`/settings`](./features/logs.md#config) > **Moderavimas** > **Serverio žurnalai**, o formatas pasirenkamas ekrano viršuje. RaidProtect žurnalų kanalai (Bendrasis, Moderation, Captcha) perkelti į **Įrankiai** > **RaidProtect žurnalai**.
 - `/snipe` ir `/modview` snipe dalis dabar siekia tiek pat toli, kiek [žinučių atmintis](./features/logs.md#cache) (30 minučių, Premium 24 valandos), užuot siekusios vieną valandą.
 - [ScamLens](./features/scam-images.md) geriau išvalo sukčiavimo vaizdų šlamšto likučius.
-- Captcha: langas „**Sudėtingumas**“ leidžia pasirinkti, kuriuos [uždavinius](./features/captcha.md#difficulty) siūlo Activity: „**Dėlionė**“, „**Sujungti taškus**“ arba abu.
+- Captcha: langas „**Sudėtingumas**“ leidžia pasirinkti, kuriuos [uždavinius](./features/captcha.md#difficulty) siūlo Activity: „**Dėlionė**“, „**Sujungti taškus**“ arba abu. <SuggestionLink id="84" />
 - Captcha: jei Activity neatsidaro, dar kartą spustelėjus „**Patikrinti**“ išsiunčiama [patikros naršyklėje](./features/captcha.md#fallback) nuoroda, nereikia perrašinėti kodo.
 - `/modview` nurodo, kai narys turi iš naujo praeiti captcha.
 - Dešiniuoju pelės klavišu atidaromas veiksmas **Skirti sankciją** botui siūlo tik blokavimą, softban, pašalinimą ir timeout.
@@ -155,9 +155,9 @@ Po viešosios beta versijos Premium serveriuose Logging Update pasiekia visus se
 Nuo gruodžio 1 d. kasdien išleidžiame po naujovę: tai RaidProtect Advento kalendorius. Čia pateikiamos 1–11 dienos, nuo versijos 3.7.0 iki 3.7.12. 12 diena yra [Logging Update](#3-8-0).
 
 - **11 diena (gruodžio 11 d.), captcha ir sveikinimas**:
-  - Nauja komanda [`/reverify`](./features/captcha.md#reverify) ir dešiniuoju pelės klavišu atidaromas veiksmas **Siųsti į captcha** nariui: jis praranda savo roles, iš naujo praeina captcha ir atgauna jas patikrintas. Prieinama visuose serveriuose.
+  - Nauja komanda [`/reverify`](./features/captcha.md#reverify) ir dešiniuoju pelės klavišu atidaromas veiksmas **Siųsti į captcha** nariui: jis praranda savo roles, iš naujo praeina captcha ir atgauna jas patikrintas. Prieinama visuose serveriuose. <SuggestionLink id="556" />
   - [Nepatikrintų narių priminimas](./features/captcha.md#reminder) (**Premium**): pasirinktomis dienomis RaidProtect paminėja rolę **@Nepatikrintas** captcha kanale, o paskui ištrina žinutę, kad praneštų tiems, kurie jos neišsprendė.
-  - [Laikas iki pašalinimo](./features/captcha.md#timeout) captcha atveju: iki 1 valandos, su **Premium** iki 24 valandų. Jei laikas ilgesnis nei 15 minučių, ekrane prašoma įjungti PM užrakinimą.
+  - [Laikas iki pašalinimo](./features/captcha.md#timeout) captcha atveju: iki 1 valandos, su **Premium** iki 24 valandų. Jei laikas ilgesnis nei 15 minučių, ekrane prašoma įjungti PM užrakinimą. <SuggestionLink id="590" />
   - Sveikinimo žinutė: nauja [parinktis](./features/onboarding.md#welcome-mention) „**Ištrinti sveikinimą, jei narys greitai išeina**“, jei narys palieka serverį per 30 minučių (su **Premium** per 24 valandas).
   - Naujas kintamasis [`{server.human_count}`](./features/onboarding.md#welcome-text): narių skaičius be botų. Sveikinimo kortelė nario numeryje nebeskaičiuoja botų. <SuggestionLink id="610" />
 - **10 diena (gruodžio 10 d.), sankcijos**:
@@ -189,7 +189,7 @@ Nuo gruodžio 1 d. kasdien išleidžiame po naujovę: tai RaidProtect Advento ka
   - [ScamLens](./features/scam-images.md#working) analizuoja ir vaizdus, pridėtus prie žinutės ją redaguojant.
   - Pataisymas: [anti-spam](./features/anti-spam.mdx) skaičiuoja daugiausia 2 nuorodas žinutėje, o žinutė su keliomis nuorodomis viena nebeužveikia nuorodų ribos.
 - **6 diena (gruodžio 6 d.), informacijos kortelės**:
-  - Nauja komanda [`/roleinfo`](./features/utilities.mdx#roleinfo): viskas apie rolę, įskaitant pavojingus leidimus, kuriuos ji gauna kanalų perrašymuose. Moderatoriai taip pat mato RaidProtect nustatymus, kurie ją naudoja, ir įspėjimą, jei ji yra aukščiau už RaidProtect arba ją gali paminėti visi.
+  - Nauja komanda [`/roleinfo`](./features/utilities.mdx#roleinfo): viskas apie rolę, įskaitant pavojingus leidimus, kuriuos ji gauna kanalų perrašymuose. Moderatoriai taip pat mato RaidProtect nustatymus, kurie ją naudoja, ir įspėjimą, jei ji yra aukščiau už RaidProtect arba ją gali paminėti visi. <SuggestionLink id="224" />
   - Nauja komanda [`/channel info`](./features/utilities.mdx#channel-info): kas mato kanalą, kiekvienos rolės perrašymai (pavojingi leidimai paryškinti), įspėjimas, jei @everyone turi pavojingą leidimą, ir RaidProtect moduliai, kurie jį naudoja.
   - Nauja komanda [`/emojis info`](./features/utilities.mdx#emojis-info): serverio, kito serverio arba numatytasis emoji, nurodant, kas jį pridėjo, kurioms rolėms jis rezervuotas ir kiek vietų serveryje liko.
   - Nauja komanda [`/emojis roles`](./features/utilities.mdx#emojis-roles): pasirinkite roles, kurios gali naudoti emoji, arba visas roles, išskyrus kelias.
@@ -347,7 +347,7 @@ Identity Update yra eksperimentinis ir jau prieinamas beta versijoje. Jo turinys
   - Nauja [komanda `/transparency`](./features/transparency.md#command), pagal poreikį rodanti paskutinio pasibaigusio laikotarpio santrauką.
 - Nauja [komanda `/audit`](./features/audit.md): išsamus serverio **saugumo auditas** su bendru balu, [detaliomis patikromis](./features/audit.md#checks) (patikros lygis, leidimai, kanalai) ir [pataisymais vienu paspaudimu](./features/audit.md#fix). Administratoriaus roles galima įtraukti į Authentication Manager tiesiai iš audito.
 - Naujas [pašalinimo režimas](./features/raid-mode.md#kick-mode) (**Premium**) RaidMode ir Join lock: atvykėliai pašalinami su paaiškinamuoju PM ir kvietimo mygtuku sugrįžti, užuot naudojus vietinį kvietimų pristabdymą. Nauja [komanda `/bypass raid`](./features/raid-mode.md#bypass-raid) leidžia jam veikiant įleisti konkrečius naudotojus. <SuggestionLink id="144" />
-- [Komandos žinutėmis](./guides/prefix.md#permissions) dabar gali sekti **Discord komandų leidimus** (skirtukas Integracijos) per naują `/settings` parinktį. <SuggestionLink id="369" />
+- [Komandos žinutėmis](./guides/prefix.md#permissions) dabar gali sekti **Discord komandų leidimus** (skirtukas Integracijos) per naują `/settings` parinktį. <SuggestionLink id="369" /> <SuggestionLink id="578" />
 - RaidProtect dabar atsako po **Discord saugumo įspėjimais**, kai juos sukelia [PM užrakinimas](./features/dm-lock.mdx), cituodamas įspėjimą ir paaiškindamas, kur pakoreguoti nustatymą.
 - [Mažiausio paskyros amžiaus](./features/raid-mode.md#minage) pašalinimo žurnalas dabar rodo reikalaujamą ribą kaip laiko žymą.
 - Nustatymai ir diegimas:
@@ -370,7 +370,7 @@ Identity Update yra eksperimentinis ir jau prieinamas beta versijoje. Jo turinys
 - Nauja [komanda `/modview`](./features/moderation.mdx#modview), atverianti centralizuotą nario moderavimo vaizdą (sankcijos, pastaba, snipe). <SuggestionLink id="544" />
 - Nauja [komanda `/note`](./features/moderation.mdx#note), skirta pridėti ar pakeisti nario moderavimo pastabą. <SuggestionLink id="545" />
 - Nauja [komanda `/nick`](./features/moderation.mdx#nick), skirta pakeisti ar atstatyti nario slapyvardį serveryje.
-- RaidProtect **avataro**, **reklamjuostės** ir **slapyvardžio rašymo stiliaus** pritaikymas (**Premium**).
+- RaidProtect **avataro**, **reklamjuostės** ir **slapyvardžio rašymo stiliaus** pritaikymas (**Premium**). <SuggestionLink id="116" />
 - Naujas modulis **[HoneyPot](./features/honeypot.md)**: spąstų kanalas, automatiškai baudžiantis nulaužtas paskyras ir šlamšto robotus ir papildantis ScamLens katalogą. <SuggestionLink id="560" />
 - Naujas komandų žinutėmis apdorojimas.
 - Automatinis užbaigimas slash komandų parametruose `duration`.
@@ -438,7 +438,7 @@ Identity Update yra eksperimentinis ir jau prieinamas beta versijoje. Jo turinys
 - Nauja [komanda `/my-sanctions`](./features/utilities.mdx#my-sanctions), leidžianti nariams peržiūrėti savo sankcijas.
 - Naujas nustatymas [Sankcijų privatumas](./features/sanctions.mdx#sanctions-privacy) asmeninių sankcijų prieigai valdyti.
 - Naujas nustatymas [Medijų rodymas](./features/sanctions.mdx#show-medias) sankcijų priežastyse.
-- Pertvarkyti filtrai [`/sanctions search`](./features/sanctions.mdx#search) ir pridėtas [moderatoriaus tipo](./features/sanctions.mdx#search) filtras.
+- Pertvarkyti filtrai [`/sanctions search`](./features/sanctions.mdx#search) ir pridėtas [moderatoriaus tipo](./features/sanctions.mdx#search) filtras. <SuggestionLink id="568" />
 - Sankcijų [importas / eksportas](./features/sanctions.mdx#import-export) per palaikymo botą.
 - **[Informacinių skydelių](./features/display.mdx)** sistema (`/display public`).
 - Nauja narių **[blokavimo](./features/utilities.mdx#block)** nuo tam tikrų RaidProtect funkcijų serveryje sistema.
@@ -467,7 +467,7 @@ Identity Update yra eksperimentinis ir jau prieinamas beta versijoje. Jo turinys
   - Blokavimai, pašalinimai ir timeout pridedami į istoriją ir įrašomi į žurnalus. <SuggestionLink id="151" />
   - Sankcijos pranešimo privačios žinutės gavimo patvirtinimas.
 - Nauji sankcijų žurnalai.
-- Galimybė sukonfigūruoti atskirą sankcijoms skirtą žurnalų kanalą. <SuggestionLink id="466" />
+- Galimybė sukonfigūruoti atskirą sankcijoms skirtą žurnalų kanalą. <SuggestionLink id="466" /> <SuggestionLink id="185" />
 - Nauja [komanda `/warn`](./features/moderation.mdx#warn). <SuggestionLink id="52" />
 - Nauja [komanda `/untimeout`](./features/moderation.mdx#untimeout). <SuggestionLink id="52" />
 - Nauja [komanda `/tempban`](./features/moderation.mdx#tempban). <SuggestionLink id="524" />
@@ -548,7 +548,7 @@ Identity Update yra eksperimentinis ir jau prieinamas beta versijoje. Jo turinys
 - Išplėstiniai nustatymai:
   - Galimybė kiekvieną funkciją įjungti ar išjungti atskirai. <SuggestionLink id="356" />
   - [Captcha](./features/captcha.md#config) laiko ir bandymų skaičiaus iki pašalinimo pasirinkimas. <SuggestionLink id="363" />
-  - Galimybė pasirinkti [captcha](./features/captcha.md) patikros kanalą. <SuggestionLink id="385" />
+  - Galimybė pasirinkti [captcha](./features/captcha.md) patikros kanalą. <SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
   - Naudotojų, rolių ir kategorijų ignoravimas [anti-spam](./features/anti-spam.mdx#ignore). <SuggestionLink id="362" />
   - [Hibridinių komandų prefikso](./guides/prefix.md) pasirinkimas. <SuggestionLink id="103" />
   - Parinktis pasirinkti, ar [komanda `/lock`](./features/channel-lock.md) užrakintą kanalą pervadina su `🔒`.

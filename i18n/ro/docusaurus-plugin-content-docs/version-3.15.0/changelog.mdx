@@ -29,7 +29,7 @@ Descoperă lista detaliată a modificărilor aduse în RaidProtect.
 - RaidProtect îți așază regulile de profil în singura regulă de profil pe care Discord o acceptă pe server: Discord le aplică singur. Reguli gata făcute: nume în capul listei, caractere speciale, alfabete permise.
 - Un [rol de redenumire](./features/automod.md#profile-common) poate fi dat membrilor în carantină ca să-și corecteze porecla și este retras după ce numele a fost corectat. O regulă de cuvinte sau de regex poate aplica și o sancțiune.
 - [Cele mai blocate cuvinte](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: cele 20 de cuvinte din listele Discord care au blocat cele mai multe mesaje în ultimele 30 de zile, de permis cu un singur clic.
-- O [regulă pentru mesaje](./features/automod.md#rules-add) poate acum conține deodată cuvinte și până la 10 regex-uri. Un server are cel mult 25 de reguli pentru mesaje și 10 reguli de profil.
+- O [regulă pentru mesaje](./features/automod.md#rules-add) poate acum conține deodată cuvinte și până la 10 regex-uri. Un server are cel mult 25 de reguli pentru mesaje și 10 reguli de profil. <SuggestionLink id="617" />
 - Regula gata făcută [Linkuri](./features/automod.md#rules-catalog) prinde și linkurile scrise fără https:// către extensiile de domeniu cele mai folosite de înșelătorii.
 - Când locurile de la Discord sunt pline, lista de reguli spune care le au și cum eliberezi unul.
 - [Loguri](./features/logs.md): când RaidProtect șterge un mesaj fără sancțiune, de exemplu în timpul întârzierii înainte de sancțiune a HoneyPot, logul mesajului șters spune asta și dă cauza.
@@ -39,7 +39,7 @@ Descoperă lista detaliată a modificărilor aduse în RaidProtect.
 
 În ziua 19 a calendarului de Advent, îți scrii propriile reguli AutoMod pentru mesaje, iar un log nou urmărește ordinea canalelor.
 
-- [Mesaje](./features/automod.md#rules): blochează cuvinte, regex-uri sau regulile gata făcute ale RaidProtect (alfabete, zalgo, caractere invizibile, linkuri, emoji, formatare), în `/settings` > Protecție > Automod > Mesaje.
+- [Mesaje](./features/automod.md#rules): blochează cuvinte, regex-uri sau regulile gata făcute ale RaidProtect (alfabete, zalgo, caractere invizibile, linkuri, emoji, formatare), în `/settings` > Protecție > Automod > Mesaje. <SuggestionLink id="347" />
 - Până la 100 de reguli, aplicate de AutoMod din Discord înainte ca mesajul să fie trimis. RaidProtect le așază în cele 6 reguli de cuvinte pe care Discord le acceptă pe server.
 - Fiecare regulă are cuvintele ei permise, rolurile și canalele exceptate, mesajul pentru autor și sancțiunea ei.
 - Regulile de cuvinte create deja în Discord pot fi [adoptate](./features/automod.md#rules-adopt) și gestionate din RaidProtect.
@@ -54,7 +54,7 @@ Descoperă lista detaliată a modificărilor aduse în RaidProtect.
 
 În ziua 18 a calendarului de Advent, RaidProtect salvează structura serverului tău și o restaurează în câteva clicuri.
 
-- [Copii de rezervă](./features/backup.md): `/backup` salvează categoriile, canalele, rolurile, permisiunile canalelor, setările serverului, emoji-urile, stickerele și sunetele. Se deschide și din `/settings` > Utilitare > Copii de rezervă.
+- [Copii de rezervă](./features/backup.md): `/backup` salvează categoriile, canalele, rolurile, permisiunile canalelor, setările serverului, emoji-urile, stickerele și sunetele. Se deschide și din `/settings` > Utilitare > Copii de rezervă. <SuggestionLink id="98" />
 - 1 copie de rezervă fără Premium, 5 cu Premium, păstrate până la ștergere. Fiecare se redenumește, se șterge și arată ce s-a schimbat pe server de atunci.
 - [Restaurare](./features/backup.md#restore) cu o previzualizare obligatorie, în două moduri: recrearea a ce lipsește sau înlocuirea serverului (numele serverului trebuie rescris). Meniul „Elemente” restaurează doar rolurile, canalele și categoriile alese.
 - Setările RaidProtect care vizau un canal sau un rol recreat îl urmează (rolul de jail, canalele logurilor, captcha…).
@@ -67,9 +67,9 @@ Descoperă lista detaliată a modificărilor aduse în RaidProtect.
 În ziua 17 a calendarului Adventului, filtrele AutoMod ale Discord se reglează din RaidProtect.
 
 - [Filtrele Discord](./features/automod.md#discord): filtrele AutoMod ale Discord (spam de mențiuni, spam și cuvinte semnalate) se reglează din `/settings` > Protecție > Automod > Filtrele Discord.
-- Spam de mențiuni: un mesaj care depășește un număr de mențiuni (de la 1 la 50) este blocat, împreună cu detectarea raidurilor de mențiuni de către Discord.
+- Spam de mențiuni: un mesaj care depășește un număr de mențiuni (de la 1 la 50) este blocat, împreună cu detectarea raidurilor de mențiuni de către Discord. <SuggestionLink id="537" /> <SuggestionLink id="125" />
 - Cuvinte semnalate: alege listele Discord și cuvintele de permis.
-- Pentru fiecare filtru: roluri și canale exceptate, mesajul afișat autorului, canalul alertei și sancțiunea RaidProtect (avertisment, timeout, mute, jail, excludere, softban sau ban).
+- Pentru fiecare filtru: roluri și canale exceptate, mesajul afișat autorului, canalul alertei și sancțiunea RaidProtect (avertisment, timeout, mute, jail, excludere, softban sau ban). <SuggestionLink id="614" />
 - Un filtru deja reglat în Discord este preluat cu setările lui și nu este niciodată înlocuit. Modificările pleacă spre Discord la salvare.
 - Componente noi de la Discord: selectorul de culori pentru [culorile mesajului de bun venit](./features/onboarding.md#welcome-color) și meniuri „...” în [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [alertele de conturi duble](./features/alt-accounts.md#alerts) și [detaliile unei sancțiuni](./features/sanctions.mdx#info).
 - Corecturi pentru mai multă viteză și mai puține erori.
@@ -104,7 +104,7 @@ După [Logging Update](#3-8-0) din ziua 12, calendarul Adventului continuă cu o
   - Când RaidProtect nu are un canal de loguri și nu poate crea unul, scrie în canalul de alerte de securitate sau de actualizări ale comunității serverului și explică cum să alegi unul.
   - Remedieri pentru mai multă viteză și pentru a evita erori.
 - **Ziua 14 (14.12), Rol de Tag și ScamLens**:
-  - [Rol de Tag](./features/tag-role.md#tiers): **trepte** pe toate serverele. Un membru care păstrează eticheta serverului primește alte roluri în timp, fiecare după durata aleasă de tine (până la 1 an). 1 treaptă în versiunea gratuită, pe lângă rolul etichetei, și 4 cu **Premium**. Treptele se configurează din rândul „**Trepte**” al comenzii `/tagrole`. Se cumulează sau se înlocuiesc, la alegere.
+  - [Rol de Tag](./features/tag-role.md#tiers): **trepte** pe toate serverele. Un membru care păstrează eticheta serverului primește alte roluri în timp, fiecare după durata aleasă de tine (până la 1 an). 1 treaptă în versiunea gratuită, pe lângă rolul etichetei, și 4 cu **Premium**. Treptele se configurează din rândul „**Trepte**” al comenzii `/tagrole`. Se cumulează sau se înlocuiesc, la alegere. <SuggestionLink id="520" />
   - <span className="badge-premium">Premium</span> [Anunțul treptelor](./features/tag-role.md#tiers): un mesaj menționează membrul când trece de o treaptă.
   - Termen de grație: când un membru își retrage eticheta, își păstrează rolurile 30 de secunde sau 1 minut, și până la 1 oră cu **Premium**. Dacă pune eticheta la loc la timp, nu se schimbă nimic.
   - Buton nou [„**Vechimea unui membru**”](./features/tag-role.md#seniority): indică de cât timp poartă un membru eticheta. Primește treptele atinse și le pierde pe cele pe care nu le mai atinge.
@@ -114,7 +114,7 @@ După [Logging Update](#3-8-0) din ziua 12, calendarul Adventului continuă cu o
   - O imagine care seamănă cu o înșelătorie cunoscută, fără certitudine, este ștearsă fără sancțiune, iar logul arată imaginea.
   - Cardul unei înșelătorii recunoscute la mai mult de 15 minute după trimitere spune cine a postat-o, unde, din ce listă, dacă mesajul a fost șters și de ce nu a existat sancțiune automată. Butoanele „**Sancționează**” și „**Ignoră**” sunt deasupra sancțiunii care va fi aplicată.
   - [Loguri](./features/logs.md): logurile aceluiași canal sosesc grupate într-un singur mesaj, iar butoanele identice apar o singură dată.
-  - [Anti-spam](./features/anti-spam.mdx): o durată de sancțiune personalizată coboară până la 1 minut, în loc de 5.
+  - [Anti-spam](./features/anti-spam.mdx): o durată de sancțiune personalizată coboară până la 1 minut, în loc de 5. <SuggestionLink id="613" />
   - „**Trimite la captcha**” devine un tip de [`/sanctions search`](./features/sanctions.mdx#search) și de `/sanctions clear`, și o opțiune a meniului de sancțiuni din `/modview` când captcha este activ.
   - Clasamentele din `/sanctions stats` și `/invites` afișează numele de utilizator după mențiune.
   - Cardul de bun venit afișează numele în hindi, thailandeză și coreeană.
@@ -126,10 +126,10 @@ După [Logging Update](#3-8-0) din ziua 12, calendarul Adventului continuă cu o
 
 După beta publică pe serverele Premium, Logging Update ajunge pe toate serverele. Canalele tale de loguri actuale continuă să primească logurile cât timp nu le înlocuiești în [setările logurilor](./features/logs.md#config). Detaliile sunt în [articolul nostru](/blog/3.8.0-logging-update).
 
-- [Loguri ale serverului](./features/logs.md) noi, în cinci familii: tehnic (server, canale și roluri), membri, mesaje, vocal, emoji și reacții. Fiecare familie are canalul ei, iar fiecare tip poate fi dezactivat sau [trimis în altă parte](./features/logs.md#config).
+- [Loguri ale serverului](./features/logs.md) noi, în cinci familii: tehnic (server, canale și roluri), membri, mesaje, vocal, emoji și reacții. Fiecare familie are canalul ei, iar fiecare tip poate fi dezactivat sau [trimis în altă parte](./features/logs.md#config). <SuggestionLink id="466" /> <SuggestionLink id="395" />
 - Fiecare log începe cu autorul lui („@moderator a creat canalul #general.”) și arată starea dinainte și de după o modificare, inclusiv permisiunile.
 - Tipuri noi de loguri: webhookuri, integrări, boți adăugați sau eliminați împreună cu rolul lor, mesaje fixate, membri inactivi eliminați, boosturi, porecle, emoji, stickere, sunete din soundboard și reacții.
-- Logul unui mesaj șters spune cine l-a șters. Un mesaj modificat arată starea dinainte și de după, cu doar rândurile schimbate pentru un mesaj lung.
+- Logul unui mesaj șters spune cine l-a șters. Un mesaj modificat arată starea dinainte și de după, cu doar rândurile schimbate pentru un mesaj lung. <SuggestionLink id="189" />
 - Loguri vocale: durata sesiunii la ieșire și acțiunile echipei (dezactivarea microfonului, dezactivarea sunetului, mutarea, deconectarea) cu autorul lor.
 - Trei [formate de loguri](./features/logs.md#format): Implicit, Încadrat și Compact.
 - Tipuri noi de loguri: regulile AutoMod de la Discord, evenimentele programate și membrii interesați, conferințele și luările de cuvânt, avatarele membrilor și rolurile reordonate.
@@ -140,7 +140,7 @@ După beta publică pe serverele Premium, Logging Update ajunge pe toate servere
 - Logurile serverului se reglează în [`/settings`](./features/logs.md#config) > **Moderare** > **Logurile serverului**, cu formatul în partea de sus a ecranului. Canalele de loguri ale RaidProtect (General, Moderation, Captcha) trec în **Utilitare** > **Logurile RaidProtect**.
 - `/snipe` și partea snipe din `/modview` merg înapoi cât [mesajele din memorie](./features/logs.md#cache) (30 de minute, 24 de ore cu Premium), în loc de o oră.
 - [ScamLens](./features/scam-images.md) curăță mai bine rămășițele unui spam cu imagini de înșelătorie.
-- Captcha: fereastra „**Dificultate**” permite alegerea [probelor propuse](./features/captcha.md#difficulty) de Activity: „**Puzzle**”, „**Unește punctele**” sau ambele.
+- Captcha: fereastra „**Dificultate**” permite alegerea [probelor propuse](./features/captcha.md#difficulty) de Activity: „**Puzzle**”, „**Unește punctele**” sau ambele. <SuggestionLink id="84" />
 - Captcha: dacă Activity nu se deschide, un nou clic pe „**Verifică**” retrimite linkul de [verificare în browser](./features/captcha.md#fallback), fără cod de rescris.
 - `/modview` arată când un membru trebuie să treacă din nou prin captcha.
 - Clicul dreapta **Sancționează** pe un bot propune doar ban, softban, excludere și timeout.
@@ -155,9 +155,9 @@ După beta publică pe serverele Premium, Logging Update ajunge pe toate servere
 Din 1 decembrie lansăm câte o noutate pe zi: este calendarul Adventului RaidProtect. Iată zilele 1–11, de la versiunile 3.7.0 la 3.7.12. În ziua 12 vine [Logging Update](#3-8-0).
 
 - **Ziua 11 (11.12), captcha și bun venit**:
-  - Comandă nouă [`/reverify`](./features/captcha.md#reverify) și clic dreapta **Trimite la captcha** pe un membru: acesta își pierde rolurile, trece din nou prin captcha și le recapătă după ce este verificat. Disponibilă pe toate serverele.
+  - Comandă nouă [`/reverify`](./features/captcha.md#reverify) și clic dreapta **Trimite la captcha** pe un membru: acesta își pierde rolurile, trece din nou prin captcha și le recapătă după ce este verificat. Disponibilă pe toate serverele. <SuggestionLink id="556" />
   - [Reamintirea pentru neverificați](./features/captcha.md#reminder) (**Premium**): în zilele alese, RaidProtect menționează rolul **@Neverificat** în canalul captcha, apoi șterge mesajul, ca să notifice pe cei care nu l-au rezolvat.
-  - [Termenul până la excludere](./features/captcha.md#timeout) din captcha: până la 1 oră, 24 de ore cu **Premium**. Peste 15 minute, ecranul cere activarea Blocării mesajelor private.
+  - [Termenul până la excludere](./features/captcha.md#timeout) din captcha: până la 1 oră, 24 de ore cu **Premium**. Peste 15 minute, ecranul cere activarea Blocării mesajelor private. <SuggestionLink id="590" />
   - Mesaj de bun venit: [opțiune](./features/onboarding.md#welcome-mention) nouă „**Șterge mesajul de bun venit dacă membrul pleacă repede**”, dacă membrul părăsește serverul în 30 de minute (24 de ore cu **Premium**).
   - Variabilă nouă [`{server.human_count}`](./features/onboarding.md#welcome-text), numărul de membri fără boți. Cardul de bun venit nu mai numără boții în numărul de membru. <SuggestionLink id="610" />
 - **Ziua 10 (10.12), sancțiuni**:
@@ -189,7 +189,7 @@ Din 1 decembrie lansăm câte o noutate pe zi: este calendarul Adventului RaidPr
   - [ScamLens](./features/scam-images.md#working) analizează și imaginile adăugate unui mesaj prin modificarea lui.
   - Remediere: [anti-spam](./features/anti-spam.mdx) numără cel mult 2 linkuri pe mesaj, iar un mesaj cu mai multe linkuri nu mai declanșează singur pragul de linkuri.
 - **Ziua 6 (06.12), fișe de informații**:
-  - Comandă nouă [`/roleinfo`](./features/utilities.mdx#roleinfo): tot despre un rol, inclusiv permisiunile periculoase pe care le primește în suprascrierile canalelor. Moderatorii văd și setările RaidProtect care îl folosesc, plus o alertă dacă este deasupra lui RaidProtect sau poate fi menționat de oricine.
+  - Comandă nouă [`/roleinfo`](./features/utilities.mdx#roleinfo): tot despre un rol, inclusiv permisiunile periculoase pe care le primește în suprascrierile canalelor. Moderatorii văd și setările RaidProtect care îl folosesc, plus o alertă dacă este deasupra lui RaidProtect sau poate fi menționat de oricine. <SuggestionLink id="224" />
   - Comandă nouă [`/channel info`](./features/utilities.mdx#channel-info): cine vede un canal, suprascrierile fiecărui rol (permisiunile periculoase cu aldine), o alertă dacă @everyone are acolo o permisiune periculoasă și modulele RaidProtect care îl folosesc.
   - Comandă nouă [`/emojis info`](./features/utilities.mdx#emojis-info): un emoji de pe server, de pe alt server sau implicit, cu cine l-a adăugat, rolurile pentru care este rezervat și locurile rămase pe server.
   - Comandă nouă [`/emojis roles`](./features/utilities.mdx#emojis-roles): alege rolurile care pot folosi un emoji sau toate rolurile cu excepția câtorva.
@@ -347,7 +347,7 @@ Identity Update este în experimentare și este deja disponibilă în beta. Con�
   - [Comandă `/transparency`](./features/transparency.md#command) nouă pentru a afișa la cerere rezumatul ultimei perioade încheiate.
 - [Comandă `/audit`](./features/audit.md) nouă: un **audit de securitate** complet al serverului cu un scor global, [verificări detaliate](./features/audit.md#checks) (nivelul de verificare, permisiuni, canale) și [corecturi cu un singur clic](./features/audit.md#fix). Rolurile de administrator pot fi integrate în Authentication Manager direct din audit.
 - [Mod de excludere](./features/raid-mode.md#kick-mode) nou (**Premium**) pentru modul anti-raid și Blocarea intrărilor: cei care sosesc sunt excluși cu un mesaj privat explicativ și un buton de invitație pentru a reveni, în loc de pauza nativă a invitațiilor. Noua [comandă `/bypass raid`](./features/raid-mode.md#bypass-raid) lasă să intre anumiți utilizatori cât timp este activ. <SuggestionLink id="144" />
-- [Comenzile prin mesaje](./guides/prefix.md#permissions) pot urma acum **permisiunile comenzilor Discord** (fila Integrări) printr-o opțiune nouă din `/settings`. <SuggestionLink id="369" />
+- [Comenzile prin mesaje](./guides/prefix.md#permissions) pot urma acum **permisiunile comenzilor Discord** (fila Integrări) printr-o opțiune nouă din `/settings`. <SuggestionLink id="369" /> <SuggestionLink id="578" />
 - RaidProtect răspunde acum sub **alertele de securitate Discord** când sunt provocate de [Blocarea mesajelor private](./features/dm-lock.mdx), citând alerta și explicând unde se ajustează setarea.
 - Logul de excludere al [vârstei minime a contului](./features/raid-mode.md#minage) afișează acum pragul cerut sub formă de timestamp.
 - Setări și instalare:
@@ -370,7 +370,7 @@ Identity Update este în experimentare și este deja disponibilă în beta. Con�
 - [Comandă `/modview`](./features/moderation.mdx#modview) nouă pentru a deschide o vedere de moderare centralizată a unui membru (sancțiuni, notă, snipe). <SuggestionLink id="544" />
 - [Comandă `/note`](./features/moderation.mdx#note) nouă pentru a adăuga sau modifica nota de moderare a unui membru. <SuggestionLink id="545" />
 - [Comandă `/nick`](./features/moderation.mdx#nick) nouă pentru a schimba sau reseta porecla unui membru pe server.
-- Personalizarea **avatarului**, a **bannerului** și a **stilului de scriere a poreclei** RaidProtect (**Premium**).
+- Personalizarea **avatarului**, a **bannerului** și a **stilului de scriere a poreclei** RaidProtect (**Premium**). <SuggestionLink id="116" />
 - Modul nou **[HoneyPot](./features/honeypot.md)**: un canal-capcană care sancționează automat conturile sparte și roboții de spam și care alimentează catalogul ScamLens. <SuggestionLink id="560" />
 - Parsare nouă a comenzilor prin mesaje.
 - Autocompletare în parametrii `duration` ale comenzilor slash.
@@ -438,7 +438,7 @@ Identity Update este în experimentare și este deja disponibilă în beta. Con�
 - [Comandă `/my-sanctions`](./features/utilities.mdx#my-sanctions) nouă, care permite membrilor să își consulte propriile sancțiuni.
 - Setare nouă [Confidențialitatea sancțiunilor](./features/sanctions.mdx#sanctions-privacy) pentru a controla accesul la sancțiunile personale.
 - Setare nouă [Afișează media](./features/sanctions.mdx#show-medias) în motivele sancțiunilor.
-- Refacerea vizuală a filtrelor din [`/sanctions search`](./features/sanctions.mdx#search) și adăugarea filtrului [tipul moderatorului](./features/sanctions.mdx#search).
+- Refacerea vizuală a filtrelor din [`/sanctions search`](./features/sanctions.mdx#search) și adăugarea filtrului [tipul moderatorului](./features/sanctions.mdx#search). <SuggestionLink id="568" />
 - [Import / Export al sancțiunilor](./features/sanctions.mdx#import-export) prin botul de suport.
 - Sistem de **[Panouri de informare](./features/display.mdx)** (`/display public`).
 - Sistem nou de **[blocare a membrilor](./features/utilities.mdx#block)** de la anumite funcționalități RaidProtect pe un server.
@@ -467,7 +467,7 @@ Identity Update este în experimentare și este deja disponibilă în beta. Con�
   - Ban-urile, excluderile și timeout-urile sunt adăugate în istoric și înregistrate în loguri. <SuggestionLink id="151" />
   - Confirmare de primire a mesajului privat de notificare a sancțiunii.
 - Loguri noi pentru sancțiuni.
-- Posibilitatea de a configura un canal de loguri dedicat sancțiunilor. <SuggestionLink id="466" />
+- Posibilitatea de a configura un canal de loguri dedicat sancțiunilor. <SuggestionLink id="466" /> <SuggestionLink id="185" />
 - [Comandă `/warn`](./features/moderation.mdx#warn) nouă. <SuggestionLink id="52" />
 - [Comandă `/untimeout`](./features/moderation.mdx#untimeout) nouă. <SuggestionLink id="52" />
 - [Comandă `/tempban`](./features/moderation.mdx#tempban) nouă. <SuggestionLink id="524" />
@@ -548,7 +548,7 @@ Identity Update este în experimentare și este deja disponibilă în beta. Con�
 - Setări avansate:
   - Activarea/dezactivarea fiecărei funcționalități individual. <SuggestionLink id="356" />
   - Alegerea termenului și a numărului de încercări înainte de excludere de către [captcha](./features/captcha.md#config). <SuggestionLink id="363" />
-  - Posibilitatea de a alege canalul de verificare pentru [captcha](./features/captcha.md). <SuggestionLink id="385" />
+  - Posibilitatea de a alege canalul de verificare pentru [captcha](./features/captcha.md). <SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
   - Ignorarea utilizatorilor/rolurilor/categoriilor în [anti-spam](./features/anti-spam.mdx#ignore). <SuggestionLink id="362" />
   - Alegerea [prefixului comenzilor hibride](./guides/prefix.md). <SuggestionLink id="103" />
   - Opțiune pentru a alege dacă [comanda `/lock`](./features/channel-lock.md) redenumește canalul blocat cu `🔒`.

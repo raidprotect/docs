@@ -29,7 +29,7 @@ Op dag 20 van de adventskalender let de AutoMod ook op de namen van leden.
 - RaidProtect brengt je profielregels onder in de ene profielregel die Discord per server accepteert: Discord past ze zelf toe. Kant-en-klare regels: namen bovenaan de lijst, speciale tekens, toegestane alfabetten.
 - Een [rol voor naamswijziging](./features/automod.md#profile-common) kan worden gegeven aan leden in quarantaine zodat ze hun bijnaam aanpassen, en wordt weggehaald zodra de naam is aangepast. Een woord- of regexregel kan ook een sanctie opleggen.
 - [Meest geblokkeerde woorden](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: de 20 woorden uit de lijsten van Discord die de afgelopen 30 dagen de meeste berichten hebben geblokkeerd, met één klik toe te staan.
-- Een [regel voor berichten](./features/automod.md#rules-add) kan nu tegelijk woorden en tot 10 regexen bevatten. Een server heeft maximaal 25 regels voor berichten en 10 profielregels.
+- Een [regel voor berichten](./features/automod.md#rules-add) kan nu tegelijk woorden en tot 10 regexen bevatten. Een server heeft maximaal 25 regels voor berichten en 10 profielregels. <SuggestionLink id="617" />
 - De kant-en-klare regel [Links](./features/automod.md#rules-catalog) vangt ook links zonder https:// naar de domeinextensies die het vaakst door oplichters worden gebruikt.
 - Als de plaatsen bij Discord vol zijn, zegt de lijst met regels welke regels ze hebben en hoe je er een vrijmaakt.
 - [Logs](./features/logs.md): als RaidProtect een bericht verwijdert zonder sanctie, bijvoorbeeld tijdens de wachttijd vóór sanctie van de HoneyPot, zegt de log van het verwijderde bericht dat en geeft de oorzaak.
@@ -39,7 +39,7 @@ Op dag 20 van de adventskalender let de AutoMod ook op de namen van leden.
 
 Op dag 19 van de adventskalender schrijf je je eigen AutoMod-regels voor berichten, en een nieuwe log volgt de volgorde van de kanalen.
 
-- [Berichten](./features/automod.md#rules): blokkeer woorden, regexen of de kant-en-klare regels van RaidProtect (alfabetten, zalgo, onzichtbare tekens, links, emoji's, opmaak), in `/settings` > Bescherming > Automod > Berichten.
+- [Berichten](./features/automod.md#rules): blokkeer woorden, regexen of de kant-en-klare regels van RaidProtect (alfabetten, zalgo, onzichtbare tekens, links, emoji's, opmaak), in `/settings` > Bescherming > Automod > Berichten. <SuggestionLink id="347" />
 - Tot 100 regels, toegepast door de AutoMod van Discord voordat het bericht wordt verstuurd. RaidProtect brengt ze onder in de 6 woordregels die Discord per server accepteert.
 - Elke regel heeft zijn eigen toegestane woorden, uitgezonderde rollen en kanalen, bericht aan de auteur en sanctie.
 - Woordregels die al in Discord zijn gemaakt, kun je [overnemen](./features/automod.md#rules-adopt) en vanuit RaidProtect beheren.
@@ -54,7 +54,7 @@ Op dag 19 van de adventskalender schrijf je je eigen AutoMod-regels voor bericht
 
 Op dag 18 van de adventskalender maakt RaidProtect een back-up van de structuur van je server en herstelt die in een paar klikken.
 
-- [Back-ups](./features/backup.md): `/backup` legt categorieën, kanalen, rollen, kanaalmachtigingen, serverinstellingen, emoji's, stickers en geluiden vast. Het opent ook vanuit `/settings` > Hulpmiddelen > Back-ups.
+- [Back-ups](./features/backup.md): `/backup` legt categorieën, kanalen, rollen, kanaalmachtigingen, serverinstellingen, emoji's, stickers en geluiden vast. Het opent ook vanuit `/settings` > Hulpmiddelen > Back-ups. <SuggestionLink id="98" />
 - 1 back-up zonder Premium, 5 met Premium, bewaard tot ze worden verwijderd. Elke back-up kun je hernoemen, verwijderen en laat zien wat er sindsdien op de server is veranderd.
 - [Herstel](./features/backup.md#restore) met een verplichte voorvertoning, in twee modi: opnieuw aanmaken wat ontbreekt, of de server vervangen (de naam van de server moet worden overgetypt). Het menu “Items” herstelt alleen de gekozen rollen, kanalen en categorieën.
 - De instellingen van RaidProtect die naar een opnieuw aangemaakt kanaal of een opnieuw aangemaakte rol verwezen, gaan ermee mee (jailrol, logkanalen, captcha…).
@@ -67,9 +67,9 @@ Op dag 18 van de adventskalender maakt RaidProtect een back-up van de structuur 
 Op dag 17 van de Adventskalender stel je de AutoMod-filters van Discord in vanuit RaidProtect.
 
 - [Filters van Discord](./features/automod.md#discord): de AutoMod-filters van Discord (vermeldingsspam, spam en gemarkeerde woorden) stel je in via `/settings` > Bescherming > Automod > Filters van Discord.
-- Vermeldingsspam: een bericht met meer vermeldingen dan het ingestelde aantal (van 1 tot 50) wordt geblokkeerd, samen met de detectie van vermeldingsraids van Discord.
+- Vermeldingsspam: een bericht met meer vermeldingen dan het ingestelde aantal (van 1 tot 50) wordt geblokkeerd, samen met de detectie van vermeldingsraids van Discord. <SuggestionLink id="537" /> <SuggestionLink id="125" />
 - Gemarkeerde woorden: kies de lijsten van Discord en de woorden die je wilt toestaan.
-- Per filter: vrijgestelde rollen en kanalen, het bericht dat aan de auteur wordt getoond, waarschuwingskanaal en RaidProtect-sanctie (waarschuwing, time-out, mute, jail, kick, softban of ban).
+- Per filter: vrijgestelde rollen en kanalen, het bericht dat aan de auteur wordt getoond, waarschuwingskanaal en RaidProtect-sanctie (waarschuwing, time-out, mute, jail, kick, softban of ban). <SuggestionLink id="614" />
 - Een filter dat al in Discord is ingesteld, wordt met zijn instellingen overgenomen en nooit vervangen. Wijzigingen gaan naar Discord bij het opslaan.
 - Nieuwe componenten van Discord: de kleurkiezer voor de [kleuren van het welkomstbericht](./features/onboarding.md#welcome-color), en “...”-menu's in [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), de [alerts voor dubbele accounts](./features/alt-accounts.md#alerts) en de [details van een sanctie](./features/sanctions.mdx#info).
 - Verbeteringen voor meer snelheid en om fouten te voorkomen.
@@ -104,7 +104,7 @@ Na de [Logging Update](#3-8-0) van dag 12 gaat de Adventskalender door met elke 
   - Als RaidProtect geen logkanaal heeft en er geen kan maken, schrijft het in het kanaal voor veiligheidsmeldingen of communityupdates van de server en legt het uit hoe je er een kiest.
   - Verbeteringen voor meer snelheid en om fouten te voorkomen.
 - **Dag 14 (14-12), Tagrol en ScamLens**:
-  - [Tagrol](./features/tag-role.md#tiers): **niveaus** op alle servers. Een lid dat de servertag blijft dragen, krijgt na verloop van tijd andere rollen, elk na de duur die je kiest (tot 1 jaar). 1 niveau in de gratis versie naast de tagrol, en 4 met **Premium**. De niveaus stel je in via de regel “**Niveaus**” van `/tagrole`. Ze worden opgeteld of vervangen elkaar, naar keuze.
+  - [Tagrol](./features/tag-role.md#tiers): **niveaus** op alle servers. Een lid dat de servertag blijft dragen, krijgt na verloop van tijd andere rollen, elk na de duur die je kiest (tot 1 jaar). 1 niveau in de gratis versie naast de tagrol, en 4 met **Premium**. De niveaus stel je in via de regel “**Niveaus**” van `/tagrole`. Ze worden opgeteld of vervangen elkaar, naar keuze. <SuggestionLink id="520" />
   - <span className="badge-premium">Premium</span> [Niveaumelding](./features/tag-role.md#tiers): een bericht vermeldt het lid wanneer het een niveau bereikt.
   - Uitstel: wanneer een lid de tag weghaalt, behoudt het zijn rollen nog 30 seconden of 1 minuut, en tot 1 uur met **Premium**. Zet het lid de tag op tijd terug, dan verandert er niets.
   - Nieuwe knop [“**Anciënniteit van een lid**”](./features/tag-role.md#seniority): geef aan hoe lang een lid de tag al draagt. Het krijgt de bereikte niveaus en verliest de niveaus die het niet meer haalt.
@@ -114,7 +114,7 @@ Na de [Logging Update](#3-8-0) van dag 12 gaat de Adventskalender door met elke 
   - Een afbeelding die lijkt op een bekende oplichting, zonder zekerheid, wordt zonder sanctie verwijderd, en de log toont de afbeelding.
   - De kaart van een oplichting die meer dan 15 minuten na het verzenden wordt herkend, vermeldt wie hem heeft geplaatst, waar, uit welke lijst, of het bericht is verwijderd en waarom er geen automatische sanctie is toegepast. De knoppen “**Sanctioneren**” en “**Negeren**” staan boven de sanctie die wordt toegepast.
   - [Logs](./features/logs.md): de logs van hetzelfde kanaal komen gebundeld in één bericht, en identieke knoppen worden maar één keer getoond.
-  - [Antispam](./features/anti-spam.mdx): een aangepaste sanctieduur kan tot 1 minuut, in plaats van 5.
+  - [Antispam](./features/anti-spam.mdx): een aangepaste sanctieduur kan tot 1 minuut, in plaats van 5. <SuggestionLink id="613" />
   - “**Naar de captcha sturen**” wordt een type van [`/sanctions search`](./features/sanctions.mdx#search) en van `/sanctions clear`, en een optie in het sanctiemenu van `/modview` wanneer de captcha actief is.
   - De ranglijsten van `/sanctions stats` en `/invites` tonen de gebruikersnaam na de vermelding.
   - De welkomstkaart toont namen in het Hindi, Thai en Koreaans.
@@ -126,10 +126,10 @@ Na de [Logging Update](#3-8-0) van dag 12 gaat de Adventskalender door met elke 
 
 Na de openbare bèta op Premium-servers komt de Logging Update nu naar alle servers. Je huidige logkanalen blijven hun logs ontvangen zolang je ze niet vervangt in de [loginstellingen](./features/logs.md#config). De details staan in [ons artikel](/blog/3.8.0-logging-update).
 
-- Nieuwe [serverlogs](./features/logs.md) in vijf families: technisch (server, kanalen en rollen), leden, berichten, spraak, emoji's en reacties. Elke familie heeft haar eigen kanaal en elk type kan worden uitgezet of [ergens anders heen worden gestuurd](./features/logs.md#config).
+- Nieuwe [serverlogs](./features/logs.md) in vijf families: technisch (server, kanalen en rollen), leden, berichten, spraak, emoji's en reacties. Elke familie heeft haar eigen kanaal en elk type kan worden uitgezet of [ergens anders heen worden gestuurd](./features/logs.md#config). <SuggestionLink id="466" /> <SuggestionLink id="395" />
 - Elke log begint met de auteur (“@modo heeft het kanaal #algemeen gemaakt.”) en toont de situatie voor en na een wijziging, machtigingen inbegrepen.
 - Nieuwe logtypes: webhooks, integraties, toegevoegde of verwijderde bots met hun rol, vastgemaakte berichten, verwijderde inactieve leden, boosts, bijnamen, emoji's, stickers, geluiden van het soundboard en reacties.
-- De log van een gewist bericht vermeldt wie het heeft gewist. Een bewerkt bericht toont de situatie voor en na, bij een lang bericht alleen met de gewijzigde regels.
+- De log van een gewist bericht vermeldt wie het heeft gewist. Een bewerkt bericht toont de situatie voor en na, bij een lang bericht alleen met de gewijzigde regels. <SuggestionLink id="189" />
 - Spraaklogs: duur van de sessie bij het vertrek, en acties van het team (dempen, doofzetten, verplaatsen, verbinding verbreken) met hun auteur.
 - Drie [logformaten](./features/logs.md#format): Standaard, Kader en Compact.
 - Nieuwe logtypes: AutoMod-regels van Discord, geplande evenementen en geïnteresseerde leden, conferenties en sprekersverzoeken, avatars van leden en herordende rollen.
@@ -140,7 +140,7 @@ Na de openbare bèta op Premium-servers komt de Logging Update nu naar alle serv
 - De serverlogs stel je in via [`/settings`](./features/logs.md#config) > **Moderatie** > **Serverlogs**, met het formaat bovenaan het scherm. De logkanalen van RaidProtect (Algemeen, Moderatie, Captcha) staan nu onder **Hulpmiddelen** > **RaidProtect-logs**.
 - `/snipe` en het snipe-onderdeel van `/modview` reiken even ver terug als de [berichten in het geheugen](./features/logs.md#cache) (30 minuten, 24 uur met Premium), in plaats van een uur.
 - [ScamLens](./features/scam-images.md) ruimt de resten van een spam met oplichtingsafbeeldingen beter op.
-- Captcha: in het venster “**Moeilijkheid**” kies je welke [opdrachten](./features/captcha.md#difficulty) de Activity aanbiedt: “**Puzzel**”, “**Punten verbinden**” of allebei.
+- Captcha: in het venster “**Moeilijkheid**” kies je welke [opdrachten](./features/captcha.md#difficulty) de Activity aanbiedt: “**Puzzel**”, “**Punten verbinden**” of allebei. <SuggestionLink id="84" />
 - Captcha: als de Activity niet opent, stuurt een nieuwe klik op “**Verifiëren**” de link voor [verificatie in de browser](./features/captcha.md#fallback) opnieuw, zonder code om over te typen.
 - `/modview` geeft aan wanneer een lid de captcha opnieuw moet doen.
 - Het rechtsklikmenu **Sanctioneren** op een bot biedt alleen ban, softban, kick en time-out aan.
@@ -155,9 +155,9 @@ Na de openbare bèta op Premium-servers komt de Logging Update nu naar alle serv
 Sinds 1 december brengen we elke dag iets nieuws uit: dit is de Adventskalender van RaidProtect. Hier zie je dag 1 tot en met 11, van versie 3.7.0 tot 3.7.12. Dag 12 is de [Logging Update](#3-8-0).
 
 - **Dag 11 (11-12), captcha en welkom**:
-  - Nieuw commando [`/reverify`](./features/captcha.md#reverify) en rechtsklikmenu **Naar de captcha sturen** op een lid: het lid verliest zijn rollen, doet de captcha opnieuw en krijgt ze terug zodra het is geverifieerd. Beschikbaar op alle servers.
+  - Nieuw commando [`/reverify`](./features/captcha.md#reverify) en rechtsklikmenu **Naar de captcha sturen** op een lid: het lid verliest zijn rollen, doet de captcha opnieuw en krijgt ze terug zodra het is geverifieerd. Beschikbaar op alle servers. <SuggestionLink id="556" />
   - [Herinnering aan niet-geverifieerden](./features/captcha.md#reminder) (**Premium**): op de gekozen dagen vermeldt RaidProtect de rol **@Niet geverifieerd** in het captchakanaal en wist het bericht daarna, om degenen die de captcha niet hebben opgelost een melding te sturen.
-  - [Tijd tot kick](./features/captcha.md#timeout) van de captcha: tot 1 uur, 24 uur met **Premium**. Bij meer dan 15 minuten vraagt het scherm om DM's sluiten in te schakelen.
+  - [Tijd tot kick](./features/captcha.md#timeout) van de captcha: tot 1 uur, 24 uur met **Premium**. Bij meer dan 15 minuten vraagt het scherm om DM's sluiten in te schakelen. <SuggestionLink id="590" />
   - Welkomstbericht: nieuwe [optie](./features/onboarding.md#welcome-mention) “**Welkom wissen als het lid snel weggaat**”, als het lid de server binnen 30 minuten verlaat (24 uur met **Premium**).
   - Nieuwe variabele [`{server.human_count}`](./features/onboarding.md#welcome-text), het aantal leden zonder bots. De welkomstkaart telt bots niet meer mee in het lidnummer. <SuggestionLink id="610" />
 - **Dag 10 (10-12), sancties**:
@@ -189,7 +189,7 @@ Sinds 1 december brengen we elke dag iets nieuws uit: dit is de Adventskalender 
   - [ScamLens](./features/scam-images.md#working) analyseert ook afbeeldingen die bij het bewerken aan een bericht worden toegevoegd.
   - Opgelost: de [antispam](./features/anti-spam.mdx) telt maximaal 2 links per bericht, en een bericht met meerdere links activeert niet meer alleen de linkdrempel.
 - **Dag 6 (06-12), infokaarten**:
-  - Nieuw commando [`/roleinfo`](./features/utilities.mdx#roleinfo): alles over een rol, inclusief de gevaarlijke machtigingen die de rol krijgt via de overschrijvingen van kanalen. Moderators zien ook de instellingen van RaidProtect die de rol gebruiken, en een waarschuwing als de rol boven RaidProtect staat of door iedereen kan worden vermeld.
+  - Nieuw commando [`/roleinfo`](./features/utilities.mdx#roleinfo): alles over een rol, inclusief de gevaarlijke machtigingen die de rol krijgt via de overschrijvingen van kanalen. Moderators zien ook de instellingen van RaidProtect die de rol gebruiken, en een waarschuwing als de rol boven RaidProtect staat of door iedereen kan worden vermeld. <SuggestionLink id="224" />
   - Nieuw commando [`/channel info`](./features/utilities.mdx#channel-info): wie een kanaal ziet, de overschrijvingen van elke rol (gevaarlijke machtigingen vetgedrukt), een waarschuwing als @everyone er een gevaarlijke machtiging heeft, en de modules van RaidProtect die het kanaal gebruiken.
   - Nieuw commando [`/emojis info`](./features/utilities.mdx#emojis-info): een emoji van de server, van een andere server of een standaardemoji, met wie hem heeft toegevoegd, de rollen waaraan hij is voorbehouden en de resterende plekken van de server.
   - Nieuw commando [`/emojis roles`](./features/utilities.mdx#emojis-roles): kies de rollen die een emoji mogen gebruiken, of alle rollen behalve enkele.
@@ -347,7 +347,7 @@ De Identity Update is een experiment en al beschikbaar in de bèta. De inhoud ka
   - Nieuw [commando `/transparency`](./features/transparency.md#command) om op verzoek het overzicht van de laatst verstreken periode te tonen.
 - Nieuw [commando `/audit`](./features/audit.md): een volledige **beveiligingsaudit** van de server met een totaalscore, [gedetailleerde controles](./features/audit.md#checks) (verificatieniveau, machtigingen, kanalen) en [correcties met één klik](./features/audit.md#fix). Beheerdersrollen kunnen rechtstreeks vanuit de audit in de Authentication Manager worden opgenomen.
 - Nieuwe [kickmodus](./features/raid-mode.md#kick-mode) (**Premium**) voor RaidMode en Joins sluiten: nieuwkomers worden gekickt met een uitleg in DM en een uitnodigingsknop om terug te komen, in plaats van de ingebouwde pauze van uitnodigingen. Het nieuwe [commando `/bypass raid`](./features/raid-mode.md#bypass-raid) laat specifieke gebruikers binnen terwijl de modus actief is. <SuggestionLink id="144" />
-- De [commando's via berichten](./guides/prefix.md#permissions) kunnen voortaan de **commandomachtigingen van Discord** volgen (tabblad Integraties) via een nieuwe optie van `/settings`. <SuggestionLink id="369" />
+- De [commando's via berichten](./guides/prefix.md#permissions) kunnen voortaan de **commandomachtigingen van Discord** volgen (tabblad Integraties) via een nieuwe optie van `/settings`. <SuggestionLink id="369" /> <SuggestionLink id="578" />
 - RaidProtect antwoordt voortaan onder de **veiligheidsmeldingen van Discord** wanneer die door [DM's sluiten](./features/dm-lock.mdx) zijn veroorzaakt, met een verwijzing naar de melding en uitleg over waar je de instelling aanpast.
 - De kicklog van de [minimale accountleeftijd](./features/raid-mode.md#minage) toont de vereiste drempel voortaan als timestamp.
 - Instellingen en setup:
@@ -370,7 +370,7 @@ De Identity Update is een experiment en al beschikbaar in de bèta. De inhoud ka
 - Nieuw [commando `/modview`](./features/moderation.mdx#modview) om een gecentraliseerd moderatieoverzicht van een lid te openen (sancties, notitie, snipe). <SuggestionLink id="544" />
 - Nieuw [commando `/note`](./features/moderation.mdx#note) om de moderatienotitie van een lid toe te voegen of te wijzigen. <SuggestionLink id="545" />
 - Nieuw [commando `/nick`](./features/moderation.mdx#nick) om de bijnaam van een lid op de server te wijzigen of te herstellen.
-- Aanpassing van de **avatar**, de **banner** en de **schrijfstijl van de bijnaam** van RaidProtect (**Premium**).
+- Aanpassing van de **avatar**, de **banner** en de **schrijfstijl van de bijnaam** van RaidProtect (**Premium**). <SuggestionLink id="116" />
 - Nieuwe module **[HoneyPot](./features/honeypot.md)**: een valkanaal dat gehackte accounts en spamrobots automatisch sanctioneert en de ScamLens-catalogus voedt. <SuggestionLink id="560" />
 - Nieuwe verwerking van commando's via berichten.
 - Autocomplete in de parameters `duration` van de slash-commando's.
@@ -438,7 +438,7 @@ De Identity Update is een experiment en al beschikbaar in de bèta. De inhoud ka
 - Nieuw [commando `/my-sanctions`](./features/utilities.mdx#my-sanctions) waarmee leden hun eigen sancties kunnen bekijken.
 - Nieuwe instelling [Privacy van sancties](./features/sanctions.mdx#sanctions-privacy) om de toegang tot persoonlijke sancties te regelen.
 - Nieuwe instelling [Media tonen](./features/sanctions.mdx#show-medias) in sanctiereden.
-- Nieuw uiterlijk van de filters in [`/sanctions search`](./features/sanctions.mdx#search) en toevoeging van het filter [type moderator](./features/sanctions.mdx#search).
+- Nieuw uiterlijk van de filters in [`/sanctions search`](./features/sanctions.mdx#search) en toevoeging van het filter [type moderator](./features/sanctions.mdx#search). <SuggestionLink id="568" />
 - [Import / export van sancties](./features/sanctions.mdx#import-export) via de supportbot.
 - Systeem van **[Infopanelen](./features/display.mdx)** (`/display public`).
 - Nieuw systeem voor het **[blokkeren van leden](./features/utilities.mdx#block)** voor bepaalde functies van RaidProtect op een server.
@@ -467,7 +467,7 @@ De Identity Update is een experiment en al beschikbaar in de bèta. De inhoud ka
   - Bans, kicks en time-outs worden aan de geschiedenis toegevoegd en gelogd. <SuggestionLink id="151" />
   - Ontvangstbevestiging van het privébericht met de sanctiemelding.
 - Nieuwe logs voor sancties.
-- Mogelijkheid om een logkanaal in te stellen dat speciaal voor sancties is. <SuggestionLink id="466" />
+- Mogelijkheid om een logkanaal in te stellen dat speciaal voor sancties is. <SuggestionLink id="466" /> <SuggestionLink id="185" />
 - Nieuw [commando `/warn`](./features/moderation.mdx#warn). <SuggestionLink id="52" />
 - Nieuw [commando `/untimeout`](./features/moderation.mdx#untimeout). <SuggestionLink id="52" />
 - Nieuw [commando `/tempban`](./features/moderation.mdx#tempban). <SuggestionLink id="524" />
@@ -548,7 +548,7 @@ De Identity Update is een experiment en al beschikbaar in de bèta. De inhoud ka
 - Geavanceerde instellingen:
   - Elke functie afzonderlijk in- of uitschakelen. <SuggestionLink id="356" />
   - Keuze van de wachttijd en het aantal pogingen vóór de kick door de [captcha](./features/captcha.md#config). <SuggestionLink id="363" />
-  - Keuze van het verificatiekanaal voor de [captcha](./features/captcha.md) is mogelijk. <SuggestionLink id="385" />
+  - Keuze van het verificatiekanaal voor de [captcha](./features/captcha.md) is mogelijk. <SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
   - Gebruikers/rollen/categorieën negeren in de [antispam](./features/anti-spam.mdx#ignore). <SuggestionLink id="362" />
   - Keuze van het [voorvoegsel van hybride commando's](./guides/prefix.md). <SuggestionLink id="103" />
   - Optie om te kiezen of het [commando `/lock`](./features/channel-lock.md) het vergrendelde kanaal hernoemt met `🔒`.

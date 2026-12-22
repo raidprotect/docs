@@ -29,7 +29,7 @@ Vào ngày 20 của lịch Mùa Vọng, AutoMod cũng theo dõi tên của các 
 - RaidProtect xếp các quy tắc hồ sơ của bạn vào quy tắc hồ sơ duy nhất mà Discord chấp nhận cho mỗi máy chủ: chính Discord áp dụng chúng. Có sẵn các quy tắc dựng sẵn: tên đứng đầu danh sách, ký tự đặc biệt, bảng chữ cái được phép.
 - Một [vai trò đổi tên](./features/automod.md#profile-common) có thể được trao cho thành viên bị cách ly để họ sửa biệt danh, và được gỡ khi tên đã sửa. Một quy tắc từ hoặc regex cũng có thể áp dụng hình phạt.
 - [Từ bị chặn nhiều nhất](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 20 từ trong các danh sách của Discord đã chặn nhiều tin nhắn nhất trong 30 ngày qua, cho phép chỉ bằng một cú nhấp.
-- Một [quy tắc tin nhắn](./features/automod.md#rules-add) giờ có thể chứa đồng thời từ và tối đa 10 regex. Một máy chủ có tối đa 25 quy tắc tin nhắn và 10 quy tắc hồ sơ.
+- Một [quy tắc tin nhắn](./features/automod.md#rules-add) giờ có thể chứa đồng thời từ và tối đa 10 regex. Một máy chủ có tối đa 25 quy tắc tin nhắn và 10 quy tắc hồ sơ. <SuggestionLink id="617" />
 - Quy tắc dựng sẵn [Liên kết](./features/automod.md#rules-catalog) cũng bắt các liên kết viết không có https:// tới các đuôi tên miền bị lừa đảo dùng nhiều nhất.
 - Khi các chỗ tại Discord đã đầy, danh sách quy tắc cho biết quy tắc nào đang giữ chỗ và cách giải phóng một chỗ.
 - [Nhật ký](./features/logs.md): khi RaidProtect xóa một tin nhắn mà không xử phạt, chẳng hạn trong thời gian chờ trước khi HoneyPot xử phạt, nhật ký tin nhắn đã xóa nêu rõ điều đó và cho biết nguyên nhân.
@@ -39,7 +39,7 @@ Vào ngày 20 của lịch Mùa Vọng, AutoMod cũng theo dõi tên của các 
 
 Vào ngày 19 của lịch Mùa Vọng, bạn tự viết các quy tắc AutoMod cho tin nhắn, và một nhật ký mới theo dõi thứ tự các kênh.
 
-- [Tin nhắn](./features/automod.md#rules): chặn từ, regex hoặc các quy tắc dựng sẵn của RaidProtect (bảng chữ cái, zalgo, ký tự vô hình, liên kết, emoji, định dạng văn bản), trong `/settings` > Bảo vệ > Automod > Tin nhắn.
+- [Tin nhắn](./features/automod.md#rules): chặn từ, regex hoặc các quy tắc dựng sẵn của RaidProtect (bảng chữ cái, zalgo, ký tự vô hình, liên kết, emoji, định dạng văn bản), trong `/settings` > Bảo vệ > Automod > Tin nhắn. <SuggestionLink id="347" />
 - Tối đa 100 quy tắc, được AutoMod của Discord áp dụng trước khi tin nhắn được gửi. RaidProtect xếp chúng vào 6 quy tắc từ khóa mà Discord chấp nhận cho mỗi máy chủ.
 - Mỗi quy tắc có từ được phép, vai trò và kênh được miễn trừ, thông báo cho tác giả và hình phạt riêng.
 - Các quy tắc từ khóa đã tạo trong Discord có thể được [tiếp nhận](./features/automod.md#rules-adopt) và quản lý từ RaidProtect.
@@ -54,7 +54,7 @@ Vào ngày 19 của lịch Mùa Vọng, bạn tự viết các quy tắc AutoMod
 
 Vào ngày 18 của lịch Mùa Vọng, RaidProtect sao lưu cấu trúc máy chủ của bạn và khôi phục chỉ với vài cú nhấp.
 
-- [Sao lưu](./features/backup.md): `/backup` lưu lại danh mục, kênh, vai trò, quyền của kênh, cài đặt máy chủ, emoji, sticker và âm thanh. Cũng có thể mở từ `/settings` > Tiện ích > Sao lưu.
+- [Sao lưu](./features/backup.md): `/backup` lưu lại danh mục, kênh, vai trò, quyền của kênh, cài đặt máy chủ, emoji, sticker và âm thanh. Cũng có thể mở từ `/settings` > Tiện ích > Sao lưu. <SuggestionLink id="98" />
 - 1 bản sao lưu khi không có Premium, 5 bản với Premium, được giữ cho đến khi bạn xóa. Mỗi bản có thể đổi tên, xóa và cho biết máy chủ đã thay đổi những gì kể từ đó.
 - [Khôi phục](./features/backup.md#restore) với bản xem trước bắt buộc, theo hai chế độ: tạo lại những gì còn thiếu, hoặc thay thế máy chủ (phải gõ lại tên máy chủ). Menu “Mục” chỉ khôi phục các vai trò, kênh và danh mục đã chọn.
 - Các thiết lập của RaidProtect nhắm đến một kênh hoặc vai trò được tạo lại sẽ chuyển sang bản mới (vai trò jail, kênh nhật ký, captcha…).
@@ -67,9 +67,9 @@ Vào ngày 18 của lịch Mùa Vọng, RaidProtect sao lưu cấu trúc máy ch
 Vào ngày 17 của lịch Mùa Vọng, các bộ lọc AutoMod của Discord được cấu hình ngay từ RaidProtect.
 
 - [Bộ lọc của Discord](./features/automod.md#discord): các bộ lọc AutoMod của Discord (spam nhắc tên, spam và từ bị gắn cờ) được cấu hình từ `/settings` > Bảo vệ > Automod > Bộ lọc của Discord.
-- Spam nhắc tên: tin nhắn vượt quá một số lượt nhắc (từ 1 đến 50) bị chặn, kèm tính năng phát hiện raid nhắc tên của Discord.
+- Spam nhắc tên: tin nhắn vượt quá một số lượt nhắc (từ 1 đến 50) bị chặn, kèm tính năng phát hiện raid nhắc tên của Discord. <SuggestionLink id="537" /> <SuggestionLink id="125" />
 - Từ bị gắn cờ: chọn các danh sách của Discord và những từ được phép.
-- Với mỗi bộ lọc: vai trò và kênh được miễn, thông báo hiển thị cho tác giả, kênh cảnh báo và hình phạt của RaidProtect (cảnh cáo, timeout, mute, jail, đuổi, softban hoặc cấm).
+- Với mỗi bộ lọc: vai trò và kênh được miễn, thông báo hiển thị cho tác giả, kênh cảnh báo và hình phạt của RaidProtect (cảnh cáo, timeout, mute, jail, đuổi, softban hoặc cấm). <SuggestionLink id="614" />
 - Một bộ lọc đã được cấu hình trong Discord sẽ được tiếp nhận cùng các thiết lập của nó, không bao giờ bị thay thế. Các thay đổi được gửi đến Discord khi bạn lưu.
 - Các thành phần mới của Discord: bộ chọn màu cho [màu của tin nhắn chào mừng](./features/onboarding.md#welcome-color), và các menu “...” trong [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [cảnh báo tài khoản phụ](./features/alt-accounts.md#alerts) và [chi tiết của một hình phạt](./features/sanctions.mdx#info).
 - Các bản sửa lỗi giúp nhanh hơn và tránh sai sót.
@@ -104,7 +104,7 @@ Sau [Logging Update](#3-8-0) của ngày 12, lịch Mùa Vọng tiếp tục v�
   - Khi RaidProtect không có kênh nhật ký và không thể tạo, nó sẽ ghi vào kênh cảnh báo bảo mật hoặc kênh cập nhật cộng đồng của máy chủ, và hướng dẫn cách chọn một kênh.
   - Các bản sửa lỗi giúp nhanh hơn và tránh lỗi.
 - **Ngày 14 (14/12), Vai trò Tag và ScamLens**:
-  - [Vai trò Tag](./features/tag-role.md#tiers): các **cấp bậc** trên mọi máy chủ. Thành viên giữ tag của máy chủ sẽ nhận thêm các vai trò theo thời gian, mỗi vai trò sau khoảng thời gian bạn chọn (tối đa 1 năm). 1 cấp bậc ở bản miễn phí ngoài vai trò của tag, và 4 với **Premium**. Các cấp bậc được thiết lập từ dòng “**Cấp bậc**” của `/tagrole`. Chúng cộng dồn hoặc thay thế nhau, tùy bạn chọn.
+  - [Vai trò Tag](./features/tag-role.md#tiers): các **cấp bậc** trên mọi máy chủ. Thành viên giữ tag của máy chủ sẽ nhận thêm các vai trò theo thời gian, mỗi vai trò sau khoảng thời gian bạn chọn (tối đa 1 năm). 1 cấp bậc ở bản miễn phí ngoài vai trò của tag, và 4 với **Premium**. Các cấp bậc được thiết lập từ dòng “**Cấp bậc**” của `/tagrole`. Chúng cộng dồn hoặc thay thế nhau, tùy bạn chọn. <SuggestionLink id="520" />
   - <span className="badge-premium">Premium</span> [Thông báo cấp bậc](./features/tag-role.md#tiers): một tin nhắn nhắc đến thành viên khi họ lên một cấp bậc.
   - Thời gian ân hạn: khi một thành viên gỡ tag, họ giữ các vai trò trong 30 giây hoặc 1 phút, và tối đa 1 giờ với **Premium**. Nếu họ đeo lại tag kịp lúc, không có gì thay đổi.
   - Nút mới [“**Thâm niên của một thành viên**”](./features/tag-role.md#seniority): cho biết một thành viên đã đeo tag được bao lâu. Họ nhận các cấp bậc đạt được và mất các cấp không còn đạt.
@@ -115,10 +115,10 @@ Sau [Logging Update](#3-8-0) của ngày 12, lịch Mùa Vọng tiếp tục v�
 
 Sau bản beta công khai trên các máy chủ Premium, Logging Update đến với mọi máy chủ. Các kênh nhật ký hiện tại của bạn vẫn tiếp tục nhận nhật ký chừng nào bạn chưa thay chúng trong [thiết lập nhật ký](./features/logs.md#config). Chi tiết có trong [bài viết của chúng tôi](/blog/3.8.0-logging-update).
 
-- [Nhật ký máy chủ](./features/logs.md) mới chia thành năm nhóm: kỹ thuật (máy chủ, kênh và vai trò), thành viên, tin nhắn, thoại, emoji và biểu cảm. Mỗi nhóm có kênh riêng, và mỗi loại có thể tắt hoặc [gửi sang nơi khác](./features/logs.md#config).
+- [Nhật ký máy chủ](./features/logs.md) mới chia thành năm nhóm: kỹ thuật (máy chủ, kênh và vai trò), thành viên, tin nhắn, thoại, emoji và biểu cảm. Mỗi nhóm có kênh riêng, và mỗi loại có thể tắt hoặc [gửi sang nơi khác](./features/logs.md#config). <SuggestionLink id="466" /> <SuggestionLink id="395" />
 - Mỗi nhật ký bắt đầu bằng người thực hiện (“@modo đã tạo kênh #chung.”) và hiển thị trạng thái trước và sau của một thay đổi, kể cả quyền.
 - Các loại nhật ký mới: webhook, tích hợp, bot được thêm hoặc gỡ cùng vai trò của chúng, tin nhắn được ghim, thành viên không hoạt động bị loại, lượt boost, biệt danh, emoji, sticker, âm thanh soundboard và biểu cảm.
-- Nhật ký của một tin nhắn bị xóa cho biết ai đã xóa nó. Một tin nhắn được sửa hiển thị trạng thái trước và sau, chỉ với những dòng thay đổi nếu là tin nhắn dài.
+- Nhật ký của một tin nhắn bị xóa cho biết ai đã xóa nó. Một tin nhắn được sửa hiển thị trạng thái trước và sau, chỉ với những dòng thay đổi nếu là tin nhắn dài. <SuggestionLink id="189" />
 - Nhật ký thoại: thời lượng phiên khi rời đi, và các hành động của đội ngũ (tắt tiếng, tắt nghe, di chuyển, ngắt kết nối) kèm người thực hiện.
 - Ba [định dạng nhật ký](./features/logs.md#format): Mặc định, Khung và Gọn.
 - Các loại nhật ký mới: quy tắc AutoMod của Discord, sự kiện đã lên lịch và thành viên quan tâm, sân khấu và lượt phát biểu, ảnh đại diện của thành viên và vai trò được sắp xếp lại.
@@ -129,7 +129,7 @@ Sau bản beta công khai trên các máy chủ Premium, Logging Update đến v
 - Nhật ký máy chủ được chỉnh trong [`/settings`](./features/logs.md#config) > **Kiểm duyệt** > **Nhật ký máy chủ**, với định dạng ở đầu màn hình. Các kênh nhật ký của RaidProtect (Chung, Kiểm duyệt, Captcha) chuyển sang **Tiện ích** > **Nhật ký RaidProtect**.
 - `/snipe` và phần snipe của `/modview` cũng truy ngược xa bằng [tin nhắn trong bộ nhớ](./features/logs.md#cache) (30 phút, 24 giờ với Premium), thay vì một giờ.
 - [ScamLens](./features/scam-images.md) dọn tốt hơn những gì còn sót lại sau một đợt spam hình ảnh lừa đảo.
-- Captcha: cửa sổ “**Độ khó**” cho phép chọn [thử thách được đề xuất](./features/captcha.md#difficulty) bởi Activity, “**Câu đố**”, “**Nối các điểm**” hoặc cả hai.
+- Captcha: cửa sổ “**Độ khó**” cho phép chọn [thử thách được đề xuất](./features/captcha.md#difficulty) bởi Activity, “**Câu đố**”, “**Nối các điểm**” hoặc cả hai. <SuggestionLink id="84" />
 - Captcha: nếu Activity không mở được, một lần nhấp nữa vào “**Xác minh**” sẽ gửi lại liên kết [xác minh trong trình duyệt](./features/captcha.md#fallback), không cần chép mã.
 - `/modview` cho biết khi một thành viên phải làm lại captcha.
 - Nhấp chuột phải **Xử phạt** vào một bot chỉ đề xuất cấm, softban, đuổi và timeout.
@@ -144,9 +144,9 @@ Sau bản beta công khai trên các máy chủ Premium, Logging Update đến v
 Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày: đó là lịch Mùa Vọng của RaidProtect. Đây là các ngày 1 đến 11, từ phiên bản 3.7.0 đến 3.7.12. Ngày 12 là [Logging Update](#3-8-0).
 
 - **Ngày 11 (11/12), captcha và chào mừng**:
-  - Lệnh mới [`/reverify`](./features/captcha.md#reverify), và nhấp chuột phải **Gửi tới captcha** vào một thành viên: họ mất các vai trò, làm lại captcha và nhận lại chúng sau khi xác minh. Có trên mọi máy chủ.
+  - Lệnh mới [`/reverify`](./features/captcha.md#reverify), và nhấp chuột phải **Gửi tới captcha** vào một thành viên: họ mất các vai trò, làm lại captcha và nhận lại chúng sau khi xác minh. Có trên mọi máy chủ. <SuggestionLink id="556" />
   - [Nhắc người chưa xác minh](./features/captcha.md#reminder) (**Premium**): vào các ngày bạn chọn, RaidProtect nhắc đến vai trò **@Chưa xác minh** trong kênh captcha rồi xóa tin nhắn, để thông báo cho những người chưa giải captcha.
-  - [Thời gian chờ trước khi đuổi](./features/captcha.md#timeout) của captcha: tối đa 1 giờ, 24 giờ với **Premium**. Quá 15 phút, màn hình yêu cầu bật Đóng tin nhắn riêng.
+  - [Thời gian chờ trước khi đuổi](./features/captcha.md#timeout) của captcha: tối đa 1 giờ, 24 giờ với **Premium**. Quá 15 phút, màn hình yêu cầu bật Đóng tin nhắn riêng. <SuggestionLink id="590" />
   - Tin nhắn chào mừng: [tùy chọn](./features/onboarding.md#welcome-mention) mới “**Xóa lời chào nếu thành viên rời đi sớm**”, nếu thành viên rời máy chủ trong vòng 30 phút (24 giờ với **Premium**).
   - Biến mới [`{server.human_count}`](./features/onboarding.md#welcome-text), số thành viên không tính bot. Thẻ chào mừng không còn tính bot vào số thứ tự thành viên. <SuggestionLink id="610" />
 - **Ngày 10 (10/12), hình phạt**:
@@ -178,7 +178,7 @@ Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày
   - [ScamLens](./features/scam-images.md#working) cũng phân tích các hình ảnh được thêm vào một tin nhắn khi chỉnh sửa nó.
   - Sửa lỗi: [chống spam](./features/anti-spam.mdx) tính tối đa 2 liên kết mỗi tin nhắn, và một tin nhắn có nhiều liên kết không còn tự mình kích hoạt ngưỡng liên kết.
 - **Ngày 6 (06/12), thông tin chi tiết**:
-  - Lệnh mới [`/roleinfo`](./features/utilities.mdx#roleinfo): mọi thông tin về một vai trò, bao gồm cả các quyền nguy hiểm mà nó nhận được trong phần ghi đè quyền của các kênh. Người kiểm duyệt còn thấy các thiết lập của RaidProtect sử dụng nó, và một cảnh báo nếu nó cao hơn RaidProtect hoặc ai cũng có thể nhắc đến.
+  - Lệnh mới [`/roleinfo`](./features/utilities.mdx#roleinfo): mọi thông tin về một vai trò, bao gồm cả các quyền nguy hiểm mà nó nhận được trong phần ghi đè quyền của các kênh. Người kiểm duyệt còn thấy các thiết lập của RaidProtect sử dụng nó, và một cảnh báo nếu nó cao hơn RaidProtect hoặc ai cũng có thể nhắc đến. <SuggestionLink id="224" />
   - Lệnh mới [`/channel info`](./features/utilities.mdx#channel-info): ai thấy một kênh, ghi đè quyền của từng vai trò (quyền nguy hiểm được in đậm), một cảnh báo nếu @everyone có một quyền nguy hiểm trong đó, và các mô-đun RaidProtect sử dụng kênh.
   - Lệnh mới [`/emojis info`](./features/utilities.mdx#emojis-info): một emoji của máy chủ, của máy chủ khác hoặc mặc định, kèm người đã thêm nó, các vai trò được dành riêng và các ô emoji còn lại của máy chủ.
   - Lệnh mới [`/emojis roles`](./features/utilities.mdx#emojis-roles): chọn các vai trò được dùng một emoji, hoặc mọi vai trò trừ một vài vai trò.
@@ -336,7 +336,7 @@ Identity Update đang thử nghiệm và đã có sẵn ở dạng beta. Nội d
   - [Lệnh `/transparency`](./features/transparency.md#command) mới để hiển thị theo yêu cầu bản tóm tắt của kỳ vừa qua.
 - [Lệnh `/audit`](./features/audit.md) mới: một **bản kiểm tra bảo mật** đầy đủ của máy chủ với điểm tổng, các [mục kiểm tra chi tiết](./features/audit.md#checks) (mức độ xác minh, quyền, kênh) và [cách sửa chỉ với một cú nhấp](./features/audit.md#fix). Các vai trò quản trị có thể được tích hợp vào Authentification Manager trực tiếp từ bản kiểm tra.
 - [Chế độ đuổi](./features/raid-mode.md#kick-mode) mới (**Premium**) cho chế độ raid và Đóng tham gia: những người mới vào bị đuổi kèm một tin nhắn riêng giải thích và một nút lời mời để quay lại, thay cho chế độ tạm dừng lời mời gốc. [Lệnh `/bypass raid`](./features/raid-mode.md#bypass-raid) mới cho phép những người dùng cụ thể vào trong lúc nó đang hoạt động. <SuggestionLink id="144" />
-- [Lệnh bằng tin nhắn](./guides/prefix.md#permissions) nay có thể theo **quyền lệnh của Discord** (thẻ Tích hợp) qua một tùy chọn mới của `/settings`. <SuggestionLink id="369" />
+- [Lệnh bằng tin nhắn](./guides/prefix.md#permissions) nay có thể theo **quyền lệnh của Discord** (thẻ Tích hợp) qua một tùy chọn mới của `/settings`. <SuggestionLink id="369" /> <SuggestionLink id="578" />
 - RaidProtect nay trả lời bên dưới các **cảnh báo an ninh của Discord** khi chúng do [Đóng tin nhắn riêng](./features/dm-lock.mdx) gây ra, trích dẫn cảnh báo và giải thích nơi chỉnh thiết lập.
 - Nhật ký đuổi của [tuổi tài khoản tối thiểu](./features/raid-mode.md#minage) nay hiển thị ngưỡng yêu cầu dưới dạng dấu thời gian.
 - Thiết lập và cài đặt:
@@ -359,7 +359,7 @@ Identity Update đang thử nghiệm và đã có sẵn ở dạng beta. Nội d
 - [Lệnh `/modview`](./features/moderation.mdx#modview) mới để mở chế độ xem kiểm duyệt tập trung của một thành viên (hình phạt, ghi chú, snipe). <SuggestionLink id="544" />
 - [Lệnh `/note`](./features/moderation.mdx#note) mới để thêm hoặc sửa ghi chú kiểm duyệt của một thành viên. <SuggestionLink id="545" />
 - [Lệnh `/nick`](./features/moderation.mdx#nick) mới để đổi hoặc đặt lại biệt danh của một thành viên trên máy chủ.
-- Tùy chỉnh **ảnh đại diện**, **biểu ngữ** và **kiểu chữ biệt danh** của RaidProtect (**Premium**).
+- Tùy chỉnh **ảnh đại diện**, **biểu ngữ** và **kiểu chữ biệt danh** của RaidProtect (**Premium**). <SuggestionLink id="116" />
 - Mô-đun **[HoneyPot](./features/honeypot.md)** mới: một kênh bẫy tự động xử phạt các tài khoản bị chiếm và bot spam, và bổ sung vào danh mục ScamLens. <SuggestionLink id="560" />
 - Phân tích cú pháp mới cho các lệnh bằng tin nhắn.
 - Tự động gợi ý trong các tham số `duration` của lệnh slash.
@@ -427,7 +427,7 @@ Identity Update đang thử nghiệm và đã có sẵn ở dạng beta. Nội d
 - [Lệnh `/my-sanctions`](./features/utilities.mdx#my-sanctions) mới để cho phép các thành viên xem hình phạt của chính họ.
 - Thiết lập mới [Quyền riêng tư của hình phạt](./features/sanctions.mdx#sanctions-privacy) để kiểm soát quyền truy cập các hình phạt cá nhân.
 - Thiết lập mới [Hiển thị nội dung đa phương tiện](./features/sanctions.mdx#show-medias) trong lý do hình phạt.
-- Thiết kế lại giao diện các bộ lọc trong [`/sanctions search`](./features/sanctions.mdx#search) và thêm bộ lọc [loại người kiểm duyệt](./features/sanctions.mdx#search).
+- Thiết kế lại giao diện các bộ lọc trong [`/sanctions search`](./features/sanctions.mdx#search) và thêm bộ lọc [loại người kiểm duyệt](./features/sanctions.mdx#search). <SuggestionLink id="568" />
 - [Nhập / Xuất hình phạt](./features/sanctions.mdx#import-export) qua bot hỗ trợ.
 - Hệ thống **[Bảng thông tin](./features/display.mdx)** (`/display public`).
 - Hệ thống **[chặn thành viên](./features/utilities.mdx#block)** mới khỏi một số tính năng của RaidProtect trên một máy chủ.
@@ -456,7 +456,7 @@ Identity Update đang thử nghiệm và đã có sẵn ở dạng beta. Nội d
   - Các lệnh cấm, đuổi và timeout được thêm vào lịch sử và ghi nhật ký. <SuggestionLink id="151" />
   - Biên nhận của tin nhắn riêng thông báo hình phạt.
 - Nhật ký mới cho các hình phạt.
-- Có thể cấu hình một kênh nhật ký riêng cho các hình phạt. <SuggestionLink id="466" />
+- Có thể cấu hình một kênh nhật ký riêng cho các hình phạt. <SuggestionLink id="466" /> <SuggestionLink id="185" />
 - [Lệnh `/warn`](./features/moderation.mdx#warn) mới. <SuggestionLink id="52" />
 - [Lệnh `/untimeout`](./features/moderation.mdx#untimeout) mới. <SuggestionLink id="52" />
 - [Lệnh `/tempban`](./features/moderation.mdx#tempban) mới. <SuggestionLink id="524" />
@@ -537,7 +537,7 @@ Identity Update đang thử nghiệm và đã có sẵn ở dạng beta. Nội d
 - Thiết lập nâng cao:
   - Bật/tắt từng tính năng riêng lẻ. <SuggestionLink id="356" />
   - Chọn thời gian chờ và số lần thử trước khi [captcha](./features/captcha.md#config) đuổi. <SuggestionLink id="363" />
-  - Có thể chọn kênh xác minh cho [captcha](./features/captcha.md). <SuggestionLink id="385" />
+  - Có thể chọn kênh xác minh cho [captcha](./features/captcha.md). <SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
   - Bỏ qua người dùng/vai trò/danh mục trong [antispam](./features/anti-spam.mdx#ignore). <SuggestionLink id="362" />
   - Chọn [tiền tố của các lệnh kết hợp](./guides/prefix.md). <SuggestionLink id="103" />
   - Tùy chọn để chọn xem [lệnh `/lock`](./features/channel-lock.md) có đổi tên kênh bị khóa kèm `🔒` hay không.

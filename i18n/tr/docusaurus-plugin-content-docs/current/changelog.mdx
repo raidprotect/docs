@@ -29,7 +29,7 @@ Advent takviminin 20. gününde AutoMod üyelerin adlarını da izliyor.
 - RaidProtect profil kurallarınızı Discord'un sunucu başına kabul ettiği tek profil kuralına yerleştirir: kuralları Discord'un kendisi uygular. Hazır kurallar: listenin başındaki adlar, özel karakterler, izin verilen alfabeler.
 - Karantinadaki üyelere takma adlarını düzeltsinler diye bir [yeniden adlandırma rolü](./features/automod.md#profile-common) verilebilir, ad düzelince rol geri alınır. Bir kelime ya da regex kuralı yaptırım da uygulayabilir.
 - [En çok engellenen kelimeler](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: Discord listelerinde son 30 günde en çok mesajı engelleyen 20 kelime, tek tıkla izin verilebilir.
-- Bir [mesaj kuralı](./features/automod.md#rules-add) artık aynı anda kelimeler ve en fazla 10 regex içerebilir. Bir sunucuda en fazla 25 mesaj kuralı ve 10 profil kuralı olur.
+- Bir [mesaj kuralı](./features/automod.md#rules-add) artık aynı anda kelimeler ve en fazla 10 regex içerebilir. Bir sunucuda en fazla 25 mesaj kuralı ve 10 profil kuralı olur. <SuggestionLink id="617" />
 - Hazır [Bağlantılar](./features/automod.md#rules-catalog) kuralı, dolandırıcılıkta en çok kullanılan alan adı uzantılarına https:// olmadan yazılmış bağlantıları da yakalar.
 - Discord'daki yerler dolduğunda kural listesi, yerlerin hangi kurallarda olduğunu ve birini nasıl boşaltacağınızı söyler.
 - [Loglar](./features/logs.md): RaidProtect bir mesajı yaptırım uygulamadan sildiğinde, örneğin HoneyPot'un yaptırımdan önceki gecikmesi sırasında, silinen mesajın logu bunu söyler ve nedeni belirtir.
@@ -39,7 +39,7 @@ Advent takviminin 20. gününde AutoMod üyelerin adlarını da izliyor.
 
 Advent Takvimi'nin 19. gününde mesajlar için kendi AutoMod kurallarınızı yazıyorsunuz ve yeni bir log kanalların sırasını takip ediyor.
 
-- [Mesajlar](./features/automod.md#rules): kelimeleri, regex'leri ya da RaidProtect'in hazır kurallarını (alfabeler, zalgo, görünmez karakterler, bağlantılar, emojiler, biçimlendirme) engelleyin, `/settings` > Koruma > Automod > Mesajlar bölümünden.
+- [Mesajlar](./features/automod.md#rules): kelimeleri, regex'leri ya da RaidProtect'in hazır kurallarını (alfabeler, zalgo, görünmez karakterler, bağlantılar, emojiler, biçimlendirme) engelleyin, `/settings` > Koruma > Automod > Mesajlar bölümünden. <SuggestionLink id="347" />
 - Discord'un AutoMod'u tarafından mesaj gönderilmeden önce uygulanan en fazla 100 kural. RaidProtect bunları Discord'un sunucu başına kabul ettiği 6 kelime kuralına yerleştirir.
 - Her kuralın kendi izin verilen kelimeleri, muaf tutulan rolleri ve kanalları, yazara gösterilen mesajı ve yaptırımı vardır.
 - Discord'da önceden oluşturulmuş kelime kuralları [devralınabilir](./features/automod.md#rules-adopt) ve RaidProtect'ten yönetilebilir.
@@ -54,7 +54,7 @@ Advent Takvimi'nin 19. gününde mesajlar için kendi AutoMod kurallarınızı y
 
 Advent Takvimi'nin 18. gününde RaidProtect sunucunuzun yapısını yedekler ve birkaç tıkla geri yükler.
 
-- [Yedekler](./features/backup.md): `/backup` kategorileri, kanalları, rolleri, kanal izinlerini, sunucu ayarlarını, emojileri, çıkartmaları ve sesleri dondurur. `/settings` > Araçlar > Yedekler bölümünden de açılır.
+- [Yedekler](./features/backup.md): `/backup` kategorileri, kanalları, rolleri, kanal izinlerini, sunucu ayarlarını, emojileri, çıkartmaları ve sesleri dondurur. `/settings` > Araçlar > Yedekler bölümünden de açılır. <SuggestionLink id="98" />
 - Premium olmadan 1 yedek, Premium ile 5 yedek, silinene kadar saklanır. Her biri yeniden adlandırılır, silinir ve sunucuda o günden beri nelerin değiştiğini gösterir.
 - Zorunlu bir önizlemeyle [geri yükleme](./features/backup.md#restore), iki modda: eksik olanı yeniden oluşturmak ya da sunucuyu değiştirmek (sunucunun adı yeniden yazılır). “Öğeler” menüsü yalnızca seçilen rolleri, kanalları ve kategorileri geri yükler.
 - Yeniden oluşturulan bir kanalı ya da rolü hedefleyen RaidProtect ayarları onu takip eder (jail rolü, log kanalları, captcha…).
@@ -67,9 +67,9 @@ Advent Takvimi'nin 18. gününde RaidProtect sunucunuzun yapısını yedekler ve
 Advent Takvimi'nin 17. gününde Discord'un AutoMod filtreleri RaidProtect'ten ayarlanıyor.
 
 - [Discord filtreleri](./features/automod.md#discord): Discord'un AutoMod filtreleri (mention spam'i, spam ve işaretli kelimeler) `/settings` > Koruma > Automod > Discord filtreleri bölümünden ayarlanır.
-- Mention spam'i: mention sayısı belirli bir sınırı (1 ile 50 arası) aşan bir mesaj, Discord'un mention baskını tespitiyle birlikte engellenir.
+- Mention spam'i: mention sayısı belirli bir sınırı (1 ile 50 arası) aşan bir mesaj, Discord'un mention baskını tespitiyle birlikte engellenir. <SuggestionLink id="537" /> <SuggestionLink id="125" />
 - İşaretli kelimeler: Discord'un listelerini ve izin verilecek kelimeleri seçin.
-- Her filtre için: muaf tutulan roller ve kanallar, yazara gösterilen mesaj, uyarı kanalı ve RaidProtect yaptırımı (uyarı, timeout, mute, jail, atma, softban veya yasaklama).
+- Her filtre için: muaf tutulan roller ve kanallar, yazara gösterilen mesaj, uyarı kanalı ve RaidProtect yaptırımı (uyarı, timeout, mute, jail, atma, softban veya yasaklama). <SuggestionLink id="614" />
 - Discord'da zaten ayarlanmış bir filtre ayarlarıyla birlikte devralınır, asla değiştirilmez. Değişiklikler kaydedildiğinde Discord'a gönderilir.
 - Discord'un yeni bileşenleri: [karşılama mesajının renkleri](./features/onboarding.md#welcome-color) için renk seçici ve [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [çift hesap uyarıları](./features/alt-accounts.md#alerts) ile [bir yaptırımın ayrıntısında](./features/sanctions.mdx#info) “...” menüleri.
 - Daha hızlı çalışmak ve hataları önlemek için düzeltmeler.
@@ -104,7 +104,7 @@ Advent Takvimi'nin 16. gününde RaidProtect, Discord'un tüm dillerinde kullan�
   - RaidProtect'in log kanalı yoksa ve oluşturamıyorsa, sunucunun güvenlik uyarıları veya topluluk güncellemeleri kanalına yazar ve nasıl bir kanal seçileceğini açıklar.
   - Hız kazandıran ve hataları önleyen düzeltmeler.
 - **14. gün (14.12), Etiket Rolü ve ScamLens**:
-  - [Etiket Rolü](./features/tag-role.md#tiers): tüm sunucularda **kademeler**. Sunucu etiketini taşımaya devam eden bir üye, zamanla başka roller alır; her biri sizin seçtiğiniz sürenin ardından (1 yıla kadar). Ücretsiz sürümde etiket rolüne ek olarak 1 kademe, **Premium** ile 4 kademe. Kademeler `/tagrole` komutundaki “**Kademeler**” satırından ayarlanır. Birikebilir veya yer değiştirebilir, seçim sizin.
+  - [Etiket Rolü](./features/tag-role.md#tiers): tüm sunucularda **kademeler**. Sunucu etiketini taşımaya devam eden bir üye, zamanla başka roller alır; her biri sizin seçtiğiniz sürenin ardından (1 yıla kadar). Ücretsiz sürümde etiket rolüne ek olarak 1 kademe, **Premium** ile 4 kademe. Kademeler `/tagrole` komutundaki “**Kademeler**” satırından ayarlanır. Birikebilir veya yer değiştirebilir, seçim sizin. <SuggestionLink id="520" />
   - <span className="badge-premium">Premium</span> [Kademe duyurusu](./features/tag-role.md#tiers): bir üye bir kademeye ulaştığında bir mesaj onu etiketler.
   - Tolerans süresi: bir üye etiketi çıkardığında rollerini 30 saniye veya 1 dakika, **Premium** ile 1 saate kadar korur. Etiketi zamanında geri takarsa hiçbir şey değişmez.
   - Yeni [“**Üyenin kıdemi**”](./features/tag-role.md#seniority) butonu: bir üyenin etiketi ne kadar süredir taşıdığını belirtin. Ulaştığı kademeleri alır, artık ulaşamadıklarını kaybeder.
@@ -114,7 +114,7 @@ Advent Takvimi'nin 16. gününde RaidProtect, Discord'un tüm dillerinde kullan�
   - Bilinen bir dolandırıcılığa benzeyen ama kesin olmayan bir görsel yaptırımsız silinir ve log görseli gösterir.
   - Gönderildikten 15 dakikadan sonra tanınan bir dolandırıcılığın kartı, kimin nereye gönderdiğini, hangi listeden geldiğini, mesajın silinip silinmediğini ve neden otomatik yaptırım uygulanmadığını söyler. “**Yaptırım uygula**” ve “**Yok say**” butonları, uygulanacak yaptırımın üstündedir.
   - [Loglar](./features/logs.md): aynı kanalın logları tek bir mesajda toplanır ve aynı butonlar yalnızca bir kez gösterilir.
-  - [Anti-spam](./features/anti-spam.mdx): özel bir yaptırım süresi 5 yerine 1 dakikaya kadar inebilir.
+  - [Anti-spam](./features/anti-spam.mdx): özel bir yaptırım süresi 5 yerine 1 dakikaya kadar inebilir. <SuggestionLink id="613" />
   - “**Captcha'ya gönder**”, [`/sanctions search`](./features/sanctions.mdx#search) ve `/sanctions clear` için bir tür olur; captcha etkinken `/modview` yaptırım menüsünde de bir seçenektir.
   - `/sanctions stats` ve `/invites` sıralamaları, etiketten sonra kullanıcı adını gösterir.
   - Karşılama kartı Hintçe, Tayca ve Korece isimleri gösterir.
@@ -126,10 +126,10 @@ Advent Takvimi'nin 16. gününde RaidProtect, Discord'un tüm dillerinde kullan�
 
 Premium sunucularda herkese açık betasının ardından Logging Update tüm sunuculara geliyor. Mevcut log kanallarınız, onları [log ayarlarından](./features/logs.md#config) değiştirmediğiniz sürece loglarını almaya devam eder. Ayrıntılar [makalemizde](/blog/3.8.0-logging-update).
 
-- Beş ailede yeni [sunucu logları](./features/logs.md): teknik (sunucu, kanallar ve roller), üyeler, mesajlar, ses, emojiler ve tepkiler. Her ailenin kendi kanalı vardır ve her tür kapatılabilir veya [başka bir yere gönderilebilir](./features/logs.md#config).
+- Beş ailede yeni [sunucu logları](./features/logs.md): teknik (sunucu, kanallar ve roller), üyeler, mesajlar, ses, emojiler ve tepkiler. Her ailenin kendi kanalı vardır ve her tür kapatılabilir veya [başka bir yere gönderilebilir](./features/logs.md#config). <SuggestionLink id="466" /> <SuggestionLink id="395" />
 - Her log, yapanıyla başlar (“@modo #genel kanalını oluşturdu.”) ve izinler dahil bir değişikliğin öncesini ve sonrasını gösterir.
 - Yeni log türleri: webhook'lar, entegrasyonlar, rolleriyle birlikte eklenen veya çıkarılan botlar, sabitlenen mesajlar, çıkarılan etkin olmayan üyeler, takviyeler, takma adlar, emojiler, çıkartmalar, soundboard sesleri ve tepkiler.
-- Silinen bir mesajın logu, onu kimin sildiğini söyler. Düzenlenen bir mesaj öncesini ve sonrasını gösterir, uzun bir mesajda yalnızca değişen satırlarla.
+- Silinen bir mesajın logu, onu kimin sildiğini söyler. Düzenlenen bir mesaj öncesini ve sonrasını gösterir, uzun bir mesajda yalnızca değişen satırlarla. <SuggestionLink id="189" />
 - Ses logları: ayrılışta oturum süresi ve ekibin eylemleri (susturma, sağırlaştırma, taşıma, bağlantıyı kesme) yapanıyla birlikte.
 - Üç [log biçimi](./features/logs.md#format): Varsayılan, Çerçeveli ve Kompakt.
 - Yeni log türleri: Discord AutoMod kuralları, planlanmış etkinlikler ve ilgilenen üyeler, sahne etkinlikleri ve söz alma, üyelerin avatarları ve yeniden sıralanan roller.
@@ -140,7 +140,7 @@ Premium sunucularda herkese açık betasının ardından Logging Update tüm sun
 - Sunucu logları [`/settings`](./features/logs.md#config) > **Moderasyon** > **Sunucu logları** bölümünden ayarlanır, biçim ekranın üstündedir. RaidProtect'in log kanalları (Genel, Moderasyon, Captcha) **Araçlar** > **RaidProtect logları** bölümüne taşınır.
 - `/snipe` ve `/modview`'in snipe bölümü artık bir saat yerine [bellekteki mesajlar](./features/logs.md#cache) kadar (30 dakika, Premium'da 24 saat) geriye gider.
 - [ScamLens](./features/scam-images.md), bir dolandırıcılık görseli spamının kalıntılarını daha iyi temizler.
-- Captcha: “**Zorluk**” penceresi, Activity'nin sunduğu [sınavları](./features/captcha.md#difficulty) seçmenize izin verir: “**Bulmaca**”, “**Noktaları birleştir**” veya ikisi birden.
+- Captcha: “**Zorluk**” penceresi, Activity'nin sunduğu [sınavları](./features/captcha.md#difficulty) seçmenize izin verir: “**Bulmaca**”, “**Noktaları birleştir**” veya ikisi birden. <SuggestionLink id="84" />
 - Captcha: Activity açılmazsa “**Doğrula**”ya yeniden tıklamak, kopyalanacak kod olmadan [tarayıcıda doğrulama](./features/captcha.md#fallback) bağlantısını yeniden gönderir.
 - `/modview`, bir üyenin captcha'yı ne zaman yeniden geçmesi gerektiğini belirtir.
 - Bir botta sağ tıkla **Yaptırım uygula** yalnızca yasaklamayı, softban'ı, atmayı ve timeout'u sunar.
@@ -155,9 +155,9 @@ Premium sunucularda herkese açık betasının ardından Logging Update tüm sun
 1 Aralık'tan beri her gün bir yenilik yayınlıyoruz: bu, RaidProtect'in Advent Takvimi. İşte 3.7.0'dan 3.7.12'ye kadarki sürümlerle 1'den 11'e kadar olan günler. 12. gün ise [Logging Update](#3-8-0).
 
 - **11. gün (11.12), captcha ve karşılama**:
-  - Yeni [`/reverify`](./features/captcha.md#reverify) komutu ve bir üyeye sağ tıkla **Captcha'ya gönder**: üye rollerini kaybeder, captcha'yı yeniden yapar ve doğrulandığında rollerini geri alır. Tüm sunucularda kullanılabilir.
+  - Yeni [`/reverify`](./features/captcha.md#reverify) komutu ve bir üyeye sağ tıkla **Captcha'ya gönder**: üye rollerini kaybeder, captcha'yı yeniden yapar ve doğrulandığında rollerini geri alır. Tüm sunucularda kullanılabilir. <SuggestionLink id="556" />
   - [Doğrulanmamışlara hatırlatma](./features/captcha.md#reminder) (**Premium**): seçilen günlerde RaidProtect, captcha kanalında **@Doğrulanmamış** rolünü etiketler ve ardından mesajı siler; böylece captcha'yı çözmemiş üyeler bilgilendirilir.
-  - Captcha'da [atılmadan önceki süre](./features/captcha.md#timeout): 1 saate kadar, **Premium** ile 24 saate kadar. 15 dakikanın üzerinde ekran, DM Kapatma'yı etkinleştirmenizi ister.
+  - Captcha'da [atılmadan önceki süre](./features/captcha.md#timeout): 1 saate kadar, **Premium** ile 24 saate kadar. 15 dakikanın üzerinde ekran, DM Kapatma'yı etkinleştirmenizi ister. <SuggestionLink id="590" />
   - Karşılama mesajı: yeni [seçenek](./features/onboarding.md#welcome-mention) “**Üye çabuk ayrılırsa karşılamayı sil**”, üye 30 dakika içinde (**Premium** ile 24 saat) sunucudan ayrılırsa.
   - Yeni [`{server.human_count}`](./features/onboarding.md#welcome-text) değişkeni: botlar hariç üye sayısı. Karşılama kartı artık üye numarasında botları saymıyor. <SuggestionLink id="610" />
 - **10. gün (10.12), yaptırımlar**:
@@ -189,7 +189,7 @@ Premium sunucularda herkese açık betasının ardından Logging Update tüm sun
   - [ScamLens](./features/scam-images.md#working), bir mesaj düzenlenerek eklenen görselleri de analiz eder.
   - Düzeltme: [anti-spam](./features/anti-spam.mdx) mesaj başına en fazla 2 bağlantı sayar ve birkaç bağlantı içeren bir mesaj artık tek başına bağlantı eşiğini tetiklemez.
 - **6. gün (06.12), bilgi kartları**:
-  - Yeni [`/roleinfo`](./features/utilities.mdx#roleinfo) komutu: bir rol hakkında her şey, kanal geçersiz kılmalarında aldığı tehlikeli izinler dahil. Moderatörler ayrıca onu kullanan RaidProtect ayarlarını ve rol RaidProtect'in üstündeyse veya herkes tarafından etiketlenebiliyorsa bir uyarı görür.
+  - Yeni [`/roleinfo`](./features/utilities.mdx#roleinfo) komutu: bir rol hakkında her şey, kanal geçersiz kılmalarında aldığı tehlikeli izinler dahil. Moderatörler ayrıca onu kullanan RaidProtect ayarlarını ve rol RaidProtect'in üstündeyse veya herkes tarafından etiketlenebiliyorsa bir uyarı görür. <SuggestionLink id="224" />
   - Yeni [`/channel info`](./features/utilities.mdx#channel-info) komutu: bir kanalı kimin gördüğü, her rolün geçersiz kılmaları (tehlikeli izinler kalın), @everyone'ın orada tehlikeli bir izni varsa bir uyarı ve onu kullanan RaidProtect modülleri.
   - Yeni [`/emojis info`](./features/utilities.mdx#emojis-info) komutu: sunucunun, başka bir sunucunun veya varsayılan bir emoji; onu kimin eklediği, ayrıldığı roller ve sunucuda kalan yuvalarla birlikte.
   - Yeni [`/emojis roles`](./features/utilities.mdx#emojis-roles) komutu: bir emojiyi kullanabilecek rolleri ya da birkaçı hariç tüm rolleri seçin.
@@ -347,7 +347,7 @@ Identity Update deneme aşamasındadır ve şimdiden beta olarak kullanılabilir
   - Kapanmış son dönemin özetini istek üzerine göstermek için yeni [`/transparency` komutu](./features/transparency.md#command).
 - Yeni [`/audit` komutu](./features/audit.md): genel bir puan, [ayrıntılı denetimler](./features/audit.md#checks) (doğrulama düzeyi, izinler, kanallar) ve [tek tıkla düzeltmeler](./features/audit.md#fix) ile sunucunun eksiksiz bir **güvenlik denetimi**. Yönetici rolleri doğrudan denetimden Authentification Manager'a eklenebilir.
 - Baskın modu ve Join lock için yeni [atma modu](./features/raid-mode.md#kick-mode) (**Premium**): yeni gelenler, davetlerin yerel duraklatması yerine, bir açıklama DM'i ve geri dönmek için bir davet düğmesiyle atılır. Yeni [`/bypass raid` komutu](./features/raid-mode.md#bypass-raid), mod etkinken belirli kullanıcıların girmesine izin verir. <SuggestionLink id="144" />
-- [Mesaj komutları](./guides/prefix.md#permissions) artık `/settings` içindeki yeni bir seçenekle **Discord komut izinlerini** (Entegrasyonlar sekmesi) izleyebilir. <SuggestionLink id="369" />
+- [Mesaj komutları](./guides/prefix.md#permissions) artık `/settings` içindeki yeni bir seçenekle **Discord komut izinlerini** (Entegrasyonlar sekmesi) izleyebilir. <SuggestionLink id="369" /> <SuggestionLink id="578" />
 - RaidProtect artık [DM Kapatma](./features/dm-lock.mdx) kaynaklı **Discord güvenlik uyarılarının** altında yanıt verir; uyarıyı alıntılar ve ayarın nereden değiştirileceğini açıklar.
 - [Minimum hesap yaşı](./features/raid-mode.md#minage) atma logu artık gereken eşiği bir zaman damgası olarak gösterir.
 - Ayarlar ve kurulum:
@@ -370,7 +370,7 @@ Identity Update deneme aşamasındadır ve şimdiden beta olarak kullanılabilir
 - Bir üyenin merkezi moderasyon görünümünü (yaptırımlar, not, snipe) açmak için yeni [`/modview` komutu](./features/moderation.mdx#modview). <SuggestionLink id="544" />
 - Bir üyenin moderasyon notunu eklemek veya değiştirmek için yeni [`/note` komutu](./features/moderation.mdx#note). <SuggestionLink id="545" />
 - Bir üyenin sunucudaki takma adını değiştirmek veya sıfırlamak için yeni [`/nick` komutu](./features/moderation.mdx#nick).
-- RaidProtect'in **avatarının**, **banner'ının** ve **takma adının yazı stilinin** özelleştirilmesi (**Premium**).
+- RaidProtect'in **avatarının**, **banner'ının** ve **takma adının yazı stilinin** özelleştirilmesi (**Premium**). <SuggestionLink id="116" />
 - Yeni **[HoneyPot](./features/honeypot.md)** modülü: ele geçirilmiş hesapları ve spam botlarını otomatik olarak cezalandıran ve ScamLens kataloğunu besleyen bir tuzak kanal. <SuggestionLink id="560" />
 - Mesaj komutlarının yeni ayrıştırılması.
 - Slash komutlarının `duration` parametrelerinde otomatik tamamlama.
@@ -438,7 +438,7 @@ Identity Update deneme aşamasındadır ve şimdiden beta olarak kullanılabilir
 - Üyelerin kendi yaptırımlarını görüntülemesini sağlayan yeni [`/yaptirimlarim` komutu](./features/utilities.mdx#my-sanctions).
 - Kişisel yaptırımlara erişimi denetlemek için yeni [Cezaların Gizliliği](./features/sanctions.mdx#sanctions-privacy) ayarı.
 - Yaptırım sebeplerinde yeni [Medyaları göster](./features/sanctions.mdx#show-medias) ayarı.
-- [`/sanctions search`](./features/sanctions.mdx#search) içindeki filtrelerin görsel yeniden tasarımı ve [moderatör türü](./features/sanctions.mdx#search) filtresinin eklenmesi.
+- [`/sanctions search`](./features/sanctions.mdx#search) içindeki filtrelerin görsel yeniden tasarımı ve [moderatör türü](./features/sanctions.mdx#search) filtresinin eklenmesi. <SuggestionLink id="568" />
 - Destek botu aracılığıyla [yaptırımların içe / dışa aktarılması](./features/sanctions.mdx#import-export).
 - **[Bilgi panelleri](./features/display.mdx)** sistemi (`/display public`).
 - Üyelerin bir sunucuda RaidProtect'in bazı özelliklerinden **[engellenmesi](./features/utilities.mdx#block)** için yeni sistem.
@@ -467,7 +467,7 @@ Identity Update deneme aşamasındadır ve şimdiden beta olarak kullanılabilir
   - Yasaklamalar, atmalar ve timeout'lar geçmişe eklenir ve loglanır. <SuggestionLink id="151" />
   - Yaptırım bildirimi özel mesajının alındı bildirimi.
 - Yaptırımlar için yeni loglar.
-- Yaptırımlara ayrılmış bir log kanalı yapılandırma imkânı. <SuggestionLink id="466" />
+- Yaptırımlara ayrılmış bir log kanalı yapılandırma imkânı. <SuggestionLink id="466" /> <SuggestionLink id="185" />
 - Yeni [`/warn` komutu](./features/moderation.mdx#warn). <SuggestionLink id="52" />
 - Yeni [`/untimeout` komutu](./features/moderation.mdx#untimeout). <SuggestionLink id="52" />
 - Yeni [`/tempban` komutu](./features/moderation.mdx#tempban). <SuggestionLink id="524" />
@@ -548,7 +548,7 @@ Identity Update deneme aşamasındadır ve şimdiden beta olarak kullanılabilir
 - Gelişmiş ayarlar:
   - Her özelliği tek tek etkinleştirme/devre dışı bırakma. <SuggestionLink id="356" />
   - [Captcha](./features/captcha.md#config) tarafından atılmadan önceki sürenin ve deneme sayısının seçimi. <SuggestionLink id="363" />
-  - [Captcha](./features/captcha.md) için doğrulama kanalı seçimi mümkün. <SuggestionLink id="385" />
+  - [Captcha](./features/captcha.md) için doğrulama kanalı seçimi mümkün. <SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
   - [Antispam](./features/anti-spam.mdx#ignore) içinde kullanıcıları/rolleri/kategorileri yok sayma. <SuggestionLink id="362" />
   - [Hibrit komutların ön ekinin](./guides/prefix.md) seçimi. <SuggestionLink id="103" />
   - [`/lock` komutunun](./features/channel-lock.md) kilitli kanalı `🔒` ile yeniden adlandırıp adlandırmayacağını seçme seçeneği.

@@ -30,7 +30,7 @@ No dia 20 do calendário do Advento, o AutoMod também vigia os nomes dos membro
 - O RaidProtect organiza suas regras de perfil na única regra de perfil que o Discord aceita por servidor: o próprio Discord as aplica. Regras prontas: nomes no topo da lista, caracteres especiais, alfabetos permitidos.
 - Um [cargo de renomeação](./features/automod.md#profile-common) pode ser dado aos membros em quarentena para que corrijam o apelido, e é retirado quando o nome é corrigido. Uma regra de palavras ou de regex também pode aplicar uma sanção.
 - [Palavras mais bloqueadas](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: as 20 palavras das listas do Discord que mais bloquearam mensagens nos últimos 30 dias, para permitir com um clique.
-- Uma [regra sobre as mensagens](./features/automod.md#rules-add) agora pode conter palavras e até 10 regex ao mesmo tempo. Um servidor tem no máximo 25 regras sobre as mensagens e 10 regras de perfil.
+- Uma [regra sobre as mensagens](./features/automod.md#rules-add) agora pode conter palavras e até 10 regex ao mesmo tempo. Um servidor tem no máximo 25 regras sobre as mensagens e 10 regras de perfil. <SuggestionLink id="617" />
 - A regra pronta [Links](./features/automod.md#rules-catalog) também pega os links escritos sem https:// para as extensões de domínio mais usadas por golpes.
 - Quando as vagas no Discord estão cheias, a lista de regras diz quais as ocupam e como liberar uma.
 - [Logs](./features/logs.md): quando o RaidProtect exclui uma mensagem sem sanção, durante o prazo antes da sanção do HoneyPot por exemplo, o log da mensagem excluída diz isso e informa a causa.
@@ -40,7 +40,7 @@ No dia 20 do calendário do Advento, o AutoMod também vigia os nomes dos membro
 
 No dia 19 do calendário do Advento, você escreve suas próprias regras do AutoMod para as mensagens, e um novo log acompanha a ordem dos canais.
 
-- [Mensagens](./features/automod.md#rules): bloqueie palavras, regex ou as regras prontas do RaidProtect (alfabetos, zalgo, caracteres invisíveis, links, emojis, formatação), em `/settings` > Proteção > Automod > Mensagens.
+- [Mensagens](./features/automod.md#rules): bloqueie palavras, regex ou as regras prontas do RaidProtect (alfabetos, zalgo, caracteres invisíveis, links, emojis, formatação), em `/settings` > Proteção > Automod > Mensagens. <SuggestionLink id="347" />
 - Até 100 regras, aplicadas pelo AutoMod do Discord antes do envio da mensagem. O RaidProtect as organiza nas 6 regras de palavras que o Discord aceita por servidor.
 - Cada regra tem suas palavras permitidas, seus cargos e canais isentos, sua mensagem ao autor e sua sanção.
 - As regras de palavras já criadas no Discord podem ser [adotadas](./features/automod.md#rules-adopt) e gerenciadas a partir do RaidProtect.
@@ -55,7 +55,7 @@ No dia 19 do calendário do Advento, você escreve suas próprias regras do Auto
 
 No dia 18 do calendário do Advento, o RaidProtect guarda a estrutura do seu servidor e a restaura em poucos cliques.
 
-- [Backups](./features/backup.md): `/backup` guarda as categorias, canais, cargos, permissões dos canais, configurações do servidor, emojis, stickers e sons. Também abre em `/settings` > Utilitários > Backups.
+- [Backups](./features/backup.md): `/backup` guarda as categorias, canais, cargos, permissões dos canais, configurações do servidor, emojis, stickers e sons. Também abre em `/settings` > Utilitários > Backups. <SuggestionLink id="98" />
 - 1 backup sem Premium, 5 com Premium, mantidos até serem excluídos. Cada um pode ser renomeado, excluído e mostra o que mudou no servidor desde então.
 - [Restauração](./features/backup.md#restore) com prévia obrigatória, em dois modos: recriar o que falta, ou substituir o servidor (o nome do servidor deve ser copiado). O menu “Elementos” restaura apenas os cargos, canais e categorias escolhidos.
 - As configurações do RaidProtect que apontavam para um canal ou um cargo recriado o acompanham (cargo de jail, canais dos logs, captcha...).
@@ -68,9 +68,9 @@ No dia 18 do calendário do Advento, o RaidProtect guarda a estrutura do seu ser
 No dia 17 do calendário do Advento, os filtros do AutoMod do Discord são ajustados a partir do RaidProtect.
 
 - [Filtros do Discord](./features/automod.md#discord): os filtros do AutoMod do Discord (spam de menções, spam e palavras sinalizadas) são ajustados em `/settings` > Proteção > Automod > Filtros do Discord.
-- Spam de menções: uma mensagem acima de um número de menções (de 1 a 50) é bloqueada, com a detecção de raids de menções do Discord.
+- Spam de menções: uma mensagem acima de um número de menções (de 1 a 50) é bloqueada, com a detecção de raids de menções do Discord. <SuggestionLink id="537" /> <SuggestionLink id="125" />
 - Palavras sinalizadas: escolha as listas do Discord e as palavras permitidas.
-- Para cada filtro: cargos e canais isentos, mensagem exibida ao autor, canal do alerta e sanção do RaidProtect (aviso, timeout, mute, jail, expulsão, softban ou banimento).
+- Para cada filtro: cargos e canais isentos, mensagem exibida ao autor, canal do alerta e sanção do RaidProtect (aviso, timeout, mute, jail, expulsão, softban ou banimento). <SuggestionLink id="614" />
 - Um filtro já ajustado no Discord é retomado com seus ajustes, nunca substituído. As alterações vão para o Discord ao salvar.
 - Novos componentes do Discord: o seletor de cores para as [cores da mensagem de boas-vindas](./features/onboarding.md#welcome-color) e menus “...” em [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), nos [alertas de contas duplicadas](./features/alt-accounts.md#alerts) e nos [detalhes de uma sanção](./features/sanctions.mdx#info).
 - Correções para ganhar velocidade e evitar erros.
@@ -105,7 +105,7 @@ Depois da [Logging Update](#3-8-0) do dia 12, o calendário do Advento continua 
   - Quando o RaidProtect não tem canal de logs e não consegue criar um, ele escreve no canal de alertas de segurança ou de atualizações da comunidade do servidor, e explica como escolher um.
   - Correções para ganhar velocidade e evitar erros.
 - **Dia 14 (14/12), Cargo de Tag e ScamLens**:
-  - [Cargo de Tag](./features/tag-role.md#tiers): **níveis** em todos os servidores. Um membro que mantém a tag do servidor recebe outros cargos com o tempo, cada um após a duração que você escolher (até 1 ano). 1 nível na versão gratuita além do cargo da tag, e 4 com o **Premium**. Os níveis são configurados na linha “**Níveis**” do `/tagrole`. Eles se acumulam ou se substituem, à sua escolha.
+  - [Cargo de Tag](./features/tag-role.md#tiers): **níveis** em todos os servidores. Um membro que mantém a tag do servidor recebe outros cargos com o tempo, cada um após a duração que você escolher (até 1 ano). 1 nível na versão gratuita além do cargo da tag, e 4 com o **Premium**. Os níveis são configurados na linha “**Níveis**” do `/tagrole`. Eles se acumulam ou se substituem, à sua escolha. <SuggestionLink id="520" />
   - <span className="badge-premium">Premium</span> [Anúncio dos níveis](./features/tag-role.md#tiers): uma mensagem menciona o membro quando ele alcança um nível.
   - Tempo de tolerância: quando um membro remove a tag, ele mantém seus cargos por 30 segundos ou 1 minuto, e até 1 hora com o **Premium**. Se ele recolocar a tag a tempo, nada muda.
   - Novo botão [“**Antiguidade de um membro**”](./features/tag-role.md#seniority): indique há quanto tempo um membro usa a tag. Ele recebe os níveis alcançados e perde os que não alcança mais.
@@ -115,7 +115,7 @@ Depois da [Logging Update](#3-8-0) do dia 12, o calendário do Advento continua 
   - Uma imagem parecida com um golpe conhecido, sem certeza, é apagada sem sanção, e o log mostra a imagem.
   - O cartão de um golpe reconhecido mais de 15 minutos após o envio diz quem o postou, onde, a partir de qual lista, se a mensagem foi apagada e por que não houve sanção automática. Os botões “**Sancionar**” e “**Ignorar**” ficam acima da sanção que será aplicada.
   - [Logs](./features/logs.md): os logs de um mesmo canal chegam agrupados em uma única mensagem, e botões idênticos aparecem uma só vez.
-  - [Antispam](./features/anti-spam.mdx): uma duração de sanção personalizada vai até 1 minuto, em vez de 5.
+  - [Antispam](./features/anti-spam.mdx): uma duração de sanção personalizada vai até 1 minuto, em vez de 5. <SuggestionLink id="613" />
   - “**Enviar ao captcha**” passa a ser um tipo de [`/sanctions search`](./features/sanctions.mdx#search) e de `/sanctions clear`, e uma opção do menu de sanção do `/modview` quando o captcha está ativo.
   - Os rankings de `/sanctions stats` e `/invites` exibem o nome de usuário depois da menção.
   - O cartão de boas-vindas exibe nomes em híndi, tailandês e coreano.
@@ -127,10 +127,10 @@ Depois da [Logging Update](#3-8-0) do dia 12, o calendário do Advento continua 
 
 Depois do beta público nos servidores Premium, a Logging Update chega a todos os servidores. Seus canais de logs atuais continuam recebendo os logs enquanto você não os substituir nas [configurações dos logs](./features/logs.md#config). Os detalhes estão em [nosso artigo](/blog/3.8.0-logging-update).
 
-- Novos [logs do servidor](./features/logs.md) em cinco famílias: técnico (servidor, canais e cargos), membros, mensagens, voz, emojis e reações. Cada família tem o seu canal, e cada tipo pode ser desativado ou [enviado para outro lugar](./features/logs.md#config).
+- Novos [logs do servidor](./features/logs.md) em cinco famílias: técnico (servidor, canais e cargos), membros, mensagens, voz, emojis e reações. Cada família tem o seu canal, e cada tipo pode ser desativado ou [enviado para outro lugar](./features/logs.md#config). <SuggestionLink id="466" /> <SuggestionLink id="395" />
 - Cada log começa pelo seu autor (“@mod criou o canal #geral.”) e mostra o antes e o depois de uma modificação, permissões incluídas.
 - Novos tipos de logs: webhooks, integrações, bots adicionados ou removidos com o seu cargo, mensagens fixadas, membros inativos removidos, boosts, apelidos, emojis, figurinhas, sons da soundboard e reações.
-- O log de uma mensagem excluída diz quem a excluiu. Uma mensagem editada mostra o antes e o depois, com apenas as linhas alteradas para uma mensagem longa.
+- O log de uma mensagem excluída diz quem a excluiu. Uma mensagem editada mostra o antes e o depois, com apenas as linhas alteradas para uma mensagem longa. <SuggestionLink id="189" />
 - Logs de voz: duração da sessão na saída, e ações da equipe (silenciar, ensurdecer, mover, desconectar) com o seu autor.
 - Três [formatos de logs](./features/logs.md#format): Padrão, Destacado e Compacto.
 - Novos tipos de logs: regras do AutoMod do Discord, eventos programados e membros interessados, palcos e falas, avatares dos membros e cargos reordenados.
@@ -141,7 +141,7 @@ Depois do beta público nos servidores Premium, a Logging Update chega a todos o
 - Os logs do servidor são configurados em [`/settings`](./features/logs.md#config) > **Moderação** > **Logs do servidor**, com o formato no topo da tela. Os canais de logs do RaidProtect (Diversos, Moderação, Captcha) passam para **Utilitários** > **Logs RaidProtect**.
 - O `/snipe` e a parte snipe do `/modview` remontam tão longe quanto as [mensagens na memória](./features/logs.md#cache) (30 minutos, 24 horas no Premium), em vez de uma hora.
 - O [ScamLens](./features/scam-images.md) limpa melhor os restos de um spam de imagens de golpe.
-- Captcha: a janela “**Dificuldade**” permite escolher as [provas oferecidas](./features/captcha.md#difficulty) pela Activity, “**Quebra-cabeça**”, “**Ligar os pontos**” ou as duas.
+- Captcha: a janela “**Dificuldade**” permite escolher as [provas oferecidas](./features/captcha.md#difficulty) pela Activity, “**Quebra-cabeça**”, “**Ligar os pontos**” ou as duas. <SuggestionLink id="84" />
 - Captcha: se a Activity não abrir, um novo clique em “**Verificar**” reenvia o link da [verificação no navegador](./features/captcha.md#fallback), sem código para copiar.
 - O `/modview` indica quando um membro precisa refazer o captcha.
 - O clique direito **Sancionar** em um bot só oferece banimento, softban, expulsão e timeout.
@@ -156,9 +156,9 @@ Depois do beta público nos servidores Premium, a Logging Update chega a todos o
 Desde 1º de dezembro, lançamos uma novidade por dia: é o calendário do Advento do RaidProtect. Aqui estão os dias 1 a 11, das versões 3.7.0 a 3.7.12. O dia 12 é a [Logging Update](#3-8-0).
 
 - **Dia 11 (11/12), captcha e boas-vindas**:
-  - Novo comando [`/reverify`](./features/captcha#reverify), e clique direito **Enviar ao captcha** em um membro: ele perde seus cargos, refaz o captcha e os recupera depois de verificado. Disponível em todos os servidores.
+  - Novo comando [`/reverify`](./features/captcha#reverify), e clique direito **Enviar ao captcha** em um membro: ele perde seus cargos, refaz o captcha e os recupera depois de verificado. Disponível em todos os servidores. <SuggestionLink id="556" />
   - [Lembrete aos não verificados](./features/captcha#reminder) (**Premium**): nos dias escolhidos, o RaidProtect menciona o cargo **@Não verificado** no canal do captcha e depois apaga a mensagem, para notificar quem não o resolveu.
-  - [Prazo antes da expulsão](./features/captcha#timeout) do captcha: até 1 hora, 24 horas com o **Premium**. Depois de 15 minutos, a tela pede que se ative o Bloqueio de DMs.
+  - [Prazo antes da expulsão](./features/captcha#timeout) do captcha: até 1 hora, 24 horas com o **Premium**. Depois de 15 minutos, a tela pede que se ative o Bloqueio de DMs. <SuggestionLink id="590" />
   - Mensagem de boas-vindas: nova [opção](./features/onboarding#welcome-mention) “**Excluir a boas-vindas se o membro sair logo**”, se o membro sair do servidor em até 30 minutos (24 horas com o **Premium**).
   - Nova variável [`{server.human_count}`](./features/onboarding#welcome-text), o número de membros sem os bots. O cartão de boas-vindas não conta mais os bots no número de membro. <SuggestionLink id="610" />
 - **Dia 10 (10/12), sanções**:
@@ -190,7 +190,7 @@ Desde 1º de dezembro, lançamos uma novidade por dia: é o calendário do Adven
   - O [ScamLens](./features/scam-images.md#working) também analisa as imagens adicionadas a uma mensagem ao editá-la.
   - Correção: o [anti-spam](./features/anti-spam.mdx) conta no máximo 2 links por mensagem, e uma mensagem com vários links não aciona mais sozinha o limite de links.
 - **Dia 6 (06/12), fichas de informação**:
-  - Novo comando [`/roleinfo`](./features/utilities.mdx#roleinfo): tudo sobre um cargo, incluindo as permissões perigosas que ele recebe nos overrides dos canais. Os moderadores também veem as configurações do RaidProtect que o usam, e um alerta se ele estiver acima do RaidProtect ou for mencionável por todos.
+  - Novo comando [`/roleinfo`](./features/utilities.mdx#roleinfo): tudo sobre um cargo, incluindo as permissões perigosas que ele recebe nos overrides dos canais. Os moderadores também veem as configurações do RaidProtect que o usam, e um alerta se ele estiver acima do RaidProtect ou for mencionável por todos. <SuggestionLink id="224" />
   - Novo comando [`/channel info`](./features/utilities.mdx#channel-info): quem vê um canal, os overrides de cada cargo (permissões perigosas em negrito), um alerta se o @everyone tiver uma permissão perigosa nele, e os módulos do RaidProtect que o usam.
   - Novo comando [`/emojis info`](./features/utilities.mdx#emojis-info): um emoji do servidor, de outro servidor ou padrão, com quem o adicionou, os cargos aos quais ele é reservado e os espaços restantes do servidor.
   - Novo comando [`/emojis roles`](./features/utilities.mdx#emojis-roles): escolha os cargos que podem usar um emoji, ou todos os cargos exceto alguns.
@@ -348,7 +348,7 @@ A Identity Update está em experimentação e já disponível em beta. Seu conte
   - Novo [comando `/transparency`](./features/transparency.md#command) para exibir sob demanda o resumo do último período decorrido.
 - Novo [comando `/audit`](./features/audit.md): uma **auditoria de segurança** completa do servidor com uma pontuação geral, [verificações detalhadas](./features/audit.md#checks) (nível de verificação, permissões, canais) e [correções em um clique](./features/audit.md#fix). Os cargos admin podem ser integrados ao Authentification Manager diretamente a partir da auditoria.
 - Novo [modo de expulsão](./features/raid-mode.md#kick-mode) (**Premium**) para o modo raid e o Bloqueio de Entradas: os novos membros são expulsos com uma DM de explicação e um botão de convite para voltar, em vez da pausa nativa dos convites. O novo [comando `/bypass raid`](./features/raid-mode.md#bypass-raid) permite a entrada de usuários específicos enquanto ele está ativo. <SuggestionLink id="144" />
-- Os [comandos por mensagem](./guides/prefix.md#permissions) agora podem seguir as **permissões de comandos do Discord** (aba Integrações) através de uma nova opção em `/settings`. <SuggestionLink id="369" />
+- Os [comandos por mensagem](./guides/prefix.md#permissions) agora podem seguir as **permissões de comandos do Discord** (aba Integrações) através de uma nova opção em `/settings`. <SuggestionLink id="369" /> <SuggestionLink id="578" />
 - O RaidProtect agora responde sob os **alertas de segurança do Discord** quando são causados pelo [Bloqueio de DMs](./features/dm-lock.mdx), citando o alerta e explicando onde ajustar a configuração.
 - O log de expulsão da [idade mínima de conta](./features/raid-mode.md#minage) agora exibe o limite exigido em forma de timestamp.
 - Configurações e setup:
@@ -371,7 +371,7 @@ A Identity Update está em experimentação e já disponível em beta. Seu conte
 - Novo [comando `/modview`](./features/moderation.mdx#modview) para abrir uma visualização de moderação centralizada de um membro (sanções, nota, snipe). <SuggestionLink id="544" />
 - Novo [comando `/note`](./features/moderation.mdx#note) para adicionar ou modificar a nota de moderação de um membro. <SuggestionLink id="545" />
 - Novo [comando `/nick`](./features/moderation.mdx#nick) para alterar ou redefinir o apelido de um membro no servidor.
-- Personalização do **avatar**, do **banner** e do **estilo de escrita do nome** do RaidProtect (**Premium**).
+- Personalização do **avatar**, do **banner** e do **estilo de escrita do nome** do RaidProtect (**Premium**). <SuggestionLink id="116" />
 - Novo módulo **[HoneyPot](./features/honeypot.md)**: um canal-armadilha que sanciona automaticamente as contas invadidas e os bots de spam, e que alimenta o catálogo do ScamLens. <SuggestionLink id="560" />
 - Novo parsing dos comandos por mensagem.
 - Autocomplete nos parâmetros `duration` dos slash commands.
@@ -439,7 +439,7 @@ A Identity Update está em experimentação e já disponível em beta. Seu conte
 - Novo [comando `/minhas-sancoes`](./features/utilities.mdx#my-sanctions) para permitir que os membros vejam as suas próprias sanções.
 - Nova configuração de [Privacidade das Sanções](./features/sanctions.mdx#sanctions-privacy) para controlar o acesso às sanções pessoais.
 - Nova configuração [Mostrar mídias](./features/sanctions.mdx#show-medias) nos motivos das sanções.
-- Redesenho visual dos filtros em [`/sanctions search`](./features/sanctions.mdx#search) e adição do filtro [tipo de moderador](./features/sanctions.mdx#search).
+- Redesenho visual dos filtros em [`/sanctions search`](./features/sanctions.mdx#search) e adição do filtro [tipo de moderador](./features/sanctions.mdx#search). <SuggestionLink id="568" />
 - [Importar / Exportar sanções](./features/sanctions.mdx#import-export) através do bot de suporte.
 - Sistema de **[Painéis de informação](./features/display.mdx)** (`/display public`).
 - Novo sistema de **[bloqueio de membros](./features/utilities.mdx#block)** para determinadas funcionalidades do RaidProtect em um servidor.
@@ -468,7 +468,7 @@ A Identity Update está em experimentação e já disponível em beta. Seu conte
   - Banimentos, expulsões e timeouts são adicionados ao histórico e registrados. <SuggestionLink id="151" />
   - Aviso de recebimento da mensagem privada de notificação de sanção.
 - Novos logs para as sanções.
-- Possibilidade de configurar um canal de logs dedicado às sanções. <SuggestionLink id="466" />
+- Possibilidade de configurar um canal de logs dedicado às sanções. <SuggestionLink id="466" /> <SuggestionLink id="185" />
 - Novo [comando `/warn`](./features/moderation.mdx#warn). <SuggestionLink id="52" />
 - Novo [comando `/untimeout`](./features/moderation.mdx#untimeout). <SuggestionLink id="52" />
 - Novo [comando `/tempban`](./features/moderation.mdx#tempban). <SuggestionLink id="524" />
@@ -549,7 +549,7 @@ A Identity Update está em experimentação e já disponível em beta. Seu conte
 - Configurações avançadas:
   - Ativar/desativar cada funcionalidade individualmente. <SuggestionLink id="356" />
   - Escolher o atraso e o número de tentativas antes da expulsão pelo [captcha](./features/captcha.md#config). <SuggestionLink id="363" />
-  - Opção de selecionar o canal de verificação para o [captcha](./features/captcha.md). <SuggestionLink id="385" />
+  - Opção de selecionar o canal de verificação para o [captcha](./features/captcha.md). <SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
   - Ignorar usuários/cargos/categorias no [anti-spam](./features/anti-spam.mdx#ignore). <SuggestionLink id="362" />
   - Escolher o [prefixo para comandos híbridos](./guides/prefix.md). <SuggestionLink id="103" />
   - Opção para escolher se o [comando `/lock`](./features/channel-lock.md) renomeia o canal bloqueado com `🔒`.

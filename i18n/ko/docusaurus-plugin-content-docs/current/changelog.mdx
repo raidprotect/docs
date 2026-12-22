@@ -29,7 +29,7 @@ RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
 - RaidProtect는 프로필 규칙을 Discord가 서버마다 받는 하나뿐인 프로필 규칙에 담아요. 적용은 Discord가 직접 해요. 목록 맨 위 이름, 특수 문자, 허용 문자 체계의 기본 제공 규칙이 있어요.
 - 격리된 멤버에게 [이름 변경 역할](./features/automod.md#profile-common)을 줘서 이름을 고치게 하고, 고치면 빼 줄 수 있어요. 단어나 정규식 규칙은 제재를 함께 줄 수도 있어요.
 - [가장 많이 차단된 단어](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 최근 30일 동안 Discord 목록이 가장 많은 메시지를 차단한 단어 20개를 클릭 한 번으로 허용해요.
-- [메시지 규칙](./features/automod.md#rules-add) 하나에 이제 단어와 최대 10개의 정규식을 함께 넣을 수 있어요. 서버마다 메시지 규칙은 최대 25개, 프로필 규칙은 최대 10개예요.
+- [메시지 규칙](./features/automod.md#rules-add) 하나에 이제 단어와 최대 10개의 정규식을 함께 넣을 수 있어요. 서버마다 메시지 규칙은 최대 25개, 프로필 규칙은 최대 10개예요. <SuggestionLink id="617" />
 - 기본 제공 규칙 [링크](./features/automod.md#rules-catalog)는 사기에 가장 많이 쓰이는 도메인 확장자로 가는 `https://` 없는 링크도 잡아요.
 - Discord의 자리가 다 차면, 규칙 목록에 어떤 규칙이 자리를 쓰는지와 자리를 비우는 방법이 나와요.
 - [로그](./features/logs.md): RaidProtect가 제재 없이 메시지를 삭제할 때(예를 들어 허니팟의 제재 전 대기 시간 동안), 삭제된 메시지의 로그에 그 사실과 원인이 나와요.
@@ -39,7 +39,7 @@ RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
 
 어드벤트 캘린더 19일 차에 메시지에 쓸 AutoMod 규칙을 직접 만들 수 있고, 새 로그가 채널 순서를 기록해요.
 
-- [메시지](./features/automod.md#rules): 단어, 정규식, RaidProtect의 기본 제공 규칙(문자 체계, 잘고 텍스트, 보이지 않는 문자, 링크, 이모지, 서식)을 차단해요. `/settings` > 보호 > Automod > 메시지에서 설정해요.
+- [메시지](./features/automod.md#rules): 단어, 정규식, RaidProtect의 기본 제공 규칙(문자 체계, 잘고 텍스트, 보이지 않는 문자, 링크, 이모지, 서식)을 차단해요. `/settings` > 보호 > Automod > 메시지에서 설정해요. <SuggestionLink id="347" />
 - 규칙은 최대 100개이고, 메시지가 전송되기 전에 Discord의 AutoMod가 적용해요. RaidProtect는 Discord가 서버마다 받는 단어 규칙 6개에 이 규칙들을 나눠 담아요.
 - 규칙마다 허용 단어, 제외할 역할과 채널, 작성자에게 보낼 메시지, 제재를 따로 정할 수 있어요.
 - Discord에서 이미 만든 단어 규칙을 [가져와서](./features/automod.md#rules-adopt) RaidProtect에서 관리할 수 있어요.
@@ -54,7 +54,7 @@ RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
 
 어드벤트 캘린더 18일 차에 RaidProtect가 서버 구조를 백업하고 클릭 몇 번으로 복원해요.
 
-- [백업](./features/backup.md): `/backup`으로 카테고리, 채널, 역할, 채널 권한, 서버 설정, 이모지, 스티커, 사운드를 저장해요. `/settings` > 유틸리티 > 백업에서도 열 수 있어요.
+- [백업](./features/backup.md): `/backup`으로 카테고리, 채널, 역할, 채널 권한, 서버 설정, 이모지, 스티커, 사운드를 저장해요. `/settings` > 유틸리티 > 백업에서도 열 수 있어요. <SuggestionLink id="98" />
 - 프리미엄이 없으면 백업 1개, 프리미엄이 있으면 5개이고, 삭제할 때까지 보관돼요. 백업마다 이름을 바꾸고 삭제할 수 있고, 그 뒤로 서버에서 바뀐 것도 보여 줘요.
 - [복원](./features/backup.md#restore)은 미리보기를 꼭 거치고, 모드는 두 가지예요. 없어진 것 다시 만들기, 또는 서버 교체(서버 이름을 입력해야 해요). “항목” 메뉴로 고른 역할, 채널, 카테고리만 복원할 수도 있어요.
 - 다시 만든 채널이나 역할을 가리키던 RaidProtect 설정이 그대로 따라가요(Jail 역할, 로그 채널, 캡차 등).
@@ -67,9 +67,9 @@ RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
 어드벤트 캘린더 17일 차에 Discord AutoMod 필터를 RaidProtect에서 설정할 수 있어요.
 
 - [Discord 필터](./features/automod.md#discord): Discord AutoMod 필터(멘션 도배, 스팸, 신고된 단어)를 `/settings` > 보호 > Automod > Discord 필터에서 설정해요.
-- 멘션 도배: 정한 멘션 수(1~50)를 넘는 메시지를 차단하고, Discord의 멘션 레이드 감지도 함께 써요.
+- 멘션 도배: 정한 멘션 수(1~50)를 넘는 메시지를 차단하고, Discord의 멘션 레이드 감지도 함께 써요. <SuggestionLink id="537" /> <SuggestionLink id="125" />
 - 신고된 단어: Discord 목록과 허용할 단어를 고를 수 있어요.
-- 필터마다 예외 역할과 채널, 작성자에게 보여 줄 메시지, 알림 채널, RaidProtect 제재(경고, 타임아웃, 음소거, Jail, 추방, 소프트밴, 차단)를 정할 수 있어요.
+- 필터마다 예외 역할과 채널, 작성자에게 보여 줄 메시지, 알림 채널, RaidProtect 제재(경고, 타임아웃, 음소거, Jail, 추방, 소프트밴, 차단)를 정할 수 있어요. <SuggestionLink id="614" />
 - 이미 Discord에서 설정한 필터는 설정 그대로 이어받고 절대 교체하지 않아요. 변경 사항은 저장할 때 Discord로 전송돼요.
 - Discord의 새 컴포넌트: [환영 메시지 색상](./features/onboarding.md#welcome-color)의 색상 선택기, 그리고 [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [부계정 알림](./features/alt-accounts.md#alerts), [제재 상세 정보](./features/sanctions.mdx#info)의 “...” 메뉴예요.
 - 속도를 높이고 오류를 줄이는 수정이 들어갔어요.
@@ -104,7 +104,7 @@ RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
   - RaidProtect에 로그 채널이 없고 만들 수도 없으면, 서버의 보안 알림 채널이나 커뮤니티 업데이트 채널에 기록하고 채널을 고르는 방법을 안내해요.
   - 속도를 높이고 오류를 줄이는 수정이 들어갔어요.
 - **14일 차 (12월 14일), 태그 역할과 ScamLens**:
-  - [태그 역할](./features/tag-role.md#tiers): 모든 서버에서 **단계**를 쓸 수 있어요. 서버 태그를 계속 달고 있는 멤버는 시간이 지나면 다른 역할을 받아요. 각 역할은 원하는 기간(최대 1년)이 지난 뒤에 부여돼요. 무료 버전은 태그 역할에 더해 1단계, **프리미엄**은 4단계예요. 단계는 `/tagrole`의 “**단계**” 줄에서 설정해요. 누적할지 대체할지는 자유롭게 고를 수 있어요.
+  - [태그 역할](./features/tag-role.md#tiers): 모든 서버에서 **단계**를 쓸 수 있어요. 서버 태그를 계속 달고 있는 멤버는 시간이 지나면 다른 역할을 받아요. 각 역할은 원하는 기간(최대 1년)이 지난 뒤에 부여돼요. 무료 버전은 태그 역할에 더해 1단계, **프리미엄**은 4단계예요. 단계는 `/tagrole`의 “**단계**” 줄에서 설정해요. 누적할지 대체할지는 자유롭게 고를 수 있어요. <SuggestionLink id="520" />
   - <span className="badge-premium">Premium</span> [단계 알림](./features/tag-role.md#tiers): 멤버가 단계에 도달하면 그 멤버를 멘션하는 메시지가 올라와요.
   - 유예 시간: 멤버가 태그를 없애도 30초 또는 1분 동안은 역할이 유지돼요. **프리미엄**은 최대 1시간이에요. 제때 태그를 다시 달면 아무것도 바뀌지 않아요.
   - 새 버튼 [“**멤버의 착용 기간**”](./features/tag-role.md#seniority): 멤버가 태그를 단 지 얼마나 됐는지 지정해요. 그 멤버는 도달한 단계의 역할을 받고, 더 이상 도달하지 못한 단계의 역할은 잃어요.
@@ -114,7 +114,7 @@ RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
   - 알려진 사기와 비슷하지만 확실하지 않은 이미지는 제재 없이 삭제되고, 로그에 이미지가 표시돼요.
   - 전송 후 15분이 지나 확인된 사기의 카드에는 누가, 어디에, 어느 목록에서 올렸는지, 메시지가 삭제되었는지, 왜 자동 제재가 없었는지가 표시돼요. “**제재**”와 “**무시**” 버튼은 적용될 제재 위에 있어요.
   - [로그](./features/logs.md): 같은 채널의 로그는 하나의 메시지로 묶여서 오고, 똑같은 버튼은 한 번만 표시돼요.
-  - [스팸 방지](./features/anti-spam.mdx): 사용자 지정 제재 기간을 5분이 아니라 1분까지 줄일 수 있어요.
+  - [스팸 방지](./features/anti-spam.mdx): 사용자 지정 제재 기간을 5분이 아니라 1분까지 줄일 수 있어요. <SuggestionLink id="613" />
   - “**캡차로 보내기**”가 [`/sanctions search`](./features/sanctions.mdx#search)와 `/sanctions clear`의 유형이 되었고, 캡차가 켜져 있으면 `/modview`의 제재 메뉴에서도 고를 수 있어요.
   - `/sanctions stats`와 `/invites`의 순위에 멘션 뒤에 사용자 이름이 표시돼요.
   - 환영 카드가 힌디어, 태국어, 한국어 이름을 표시해요.
@@ -126,10 +126,10 @@ RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
 
 프리미엄 서버에서 공개 베타를 거친 Logging Update가 모든 서버에 적용돼요. [로그 설정](./features/logs.md#config)에서 바꾸지 않는 한 지금 쓰는 로그 채널은 계속 로그를 받아요. 자세한 내용은 [공지 글](/blog/3.8.0-logging-update)에서 확인하세요.
 
-- 새로운 [서버 로그](./features/logs.md)가 다섯 가지 계열로 나뉘어요. 기술(서버, 채널, 역할), 멤버, 메시지, 음성, 이모지와 반응이에요. 계열마다 채널이 있고, 유형별로 끄거나 [다른 곳으로 보낼](./features/logs.md#config) 수 있어요.
+- 새로운 [서버 로그](./features/logs.md)가 다섯 가지 계열로 나뉘어요. 기술(서버, 채널, 역할), 멤버, 메시지, 음성, 이모지와 반응이에요. 계열마다 채널이 있고, 유형별로 끄거나 [다른 곳으로 보낼](./features/logs.md#config) 수 있어요. <SuggestionLink id="466" /> <SuggestionLink id="395" />
 - 모든 로그는 작성자로 시작해요(“@관리자님이 #일반 채널을 만들었어요.”). 권한을 포함해 변경 전후의 내용도 보여 줘요.
 - 새 로그 유형이 추가됐어요. 웹후크, 연동, 역할과 함께 추가되거나 제거된 봇, 고정된 메시지, 정리된 비활동 멤버, 부스트, 별명, 이모지, 스티커, 사운드보드 효과음, 반응이에요.
-- 삭제된 메시지 로그에 삭제한 사람이 표시돼요. 수정된 메시지는 변경 전후를 보여 주고, 긴 메시지는 바뀐 줄만 보여 줘요.
+- 삭제된 메시지 로그에 삭제한 사람이 표시돼요. 수정된 메시지는 변경 전후를 보여 주고, 긴 메시지는 바뀐 줄만 보여 줘요. <SuggestionLink id="189" />
 - 음성 로그: 나갈 때 세션 시간이 표시되고, 운영진의 조치(음소거, 헤드폰 음소거, 이동, 연결 끊기)가 실행한 사람과 함께 기록돼요.
 - [로그 형식](./features/logs.md#format)이 세 가지예요. 기본, 박스, 간결이에요.
 - 새 로그 유형이 더 추가됐어요. Discord AutoMod 규칙, 예약된 이벤트와 관심 있는 멤버, 스테이지와 발언자, 멤버 아바타, 순서가 바뀐 역할이에요.
@@ -140,7 +140,7 @@ RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
 - 서버 로그는 [`/settings`](./features/logs.md#config) > **관리** > **서버 로그**에서 설정하고, 형식은 화면 맨 위에서 고르세요. RaidProtect 로그 채널(일반, 관리, 캡차)은 **유틸리티** > **RaidProtect 로그**로 옮겨졌어요.
 - `/snipe`와 `/modview`의 snipe 부분은 이제 1시간이 아니라 [메모리에 보관된 메시지](./features/logs.md#cache)만큼(30분, 프리미엄은 24시간) 거슬러 올라가요.
 - [ScamLens](./features/scam-images.md)가 사기 이미지 스팸이 남긴 흔적을 더 깔끔하게 정리해요.
-- 캡차: “**난이도**” 창에서 Activity가 내는 [문제 유형](./features/captcha.md#difficulty)을 “**퍼즐**”, “**점 잇기**”, 또는 둘 다로 고를 수 있어요.
+- 캡차: “**난이도**” 창에서 Activity가 내는 [문제 유형](./features/captcha.md#difficulty)을 “**퍼즐**”, “**점 잇기**”, 또는 둘 다로 고를 수 있어요. <SuggestionLink id="84" />
 - 캡차: Activity가 열리지 않을 때 “**인증하기**”를 다시 누르면 코드를 따로 옮겨 적을 필요 없이 [브라우저 인증](./features/captcha.md#fallback) 링크를 다시 보내 줘요.
 - `/modview`에 멤버가 캡차를 다시 통과해야 하는지 표시돼요.
 - 봇에 대한 마우스 오른쪽 클릭 **제재**에서는 차단, 소프트밴, 추방, 타임아웃만 선택할 수 있어요.
@@ -155,9 +155,9 @@ RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
 12월 1일부터 하루에 하나씩 새로운 기능을 선보이고 있어요. RaidProtect의 어드벤트 캘린더예요. 여기에는 3.7.0부터 3.7.12까지, 1일 차부터 11일 차까지 담겨 있어요. 12일 차는 [Logging Update](#3-8-0)예요.
 
 - **11일 차 (12월 11일), 캡차와 환영**:
-  - 새 명령어 [`/reverify`](./features/captcha.md#reverify)와 멤버에 대한 마우스 오른쪽 클릭 **캡차로 보내기**: 멤버의 역할을 제거하고 캡차를 다시 거치게 한 뒤, 인증을 마치면 역할을 돌려줘요. 모든 서버에서 사용할 수 있어요.
+  - 새 명령어 [`/reverify`](./features/captcha.md#reverify)와 멤버에 대한 마우스 오른쪽 클릭 **캡차로 보내기**: 멤버의 역할을 제거하고 캡차를 다시 거치게 한 뒤, 인증을 마치면 역할을 돌려줘요. 모든 서버에서 사용할 수 있어요. <SuggestionLink id="556" />
   - [미인증 멤버 알림](./features/captcha.md#reminder)(**프리미엄**): 정해 둔 요일에 RaidProtect가 캡차 채널에서 **@미인증** 역할을 멘션한 뒤 메시지를 지워서, 아직 캡차를 풀지 않은 멤버에게 알림을 보내요.
-  - 캡차의 [추방까지 제한 시간](./features/captcha.md#timeout): 최대 1시간, **프리미엄**은 24시간이에요. 15분을 넘기면 화면에서 DM 차단을 켜도록 안내해요.
+  - 캡차의 [추방까지 제한 시간](./features/captcha.md#timeout): 최대 1시간, **프리미엄**은 24시간이에요. 15분을 넘기면 화면에서 DM 차단을 켜도록 안내해요. <SuggestionLink id="590" />
   - 환영 메시지: 새 [옵션](./features/onboarding.md#welcome-mention) “**멤버가 금방 나가면 환영 메시지 삭제**”가 생겼어요. 멤버가 30분 안에(**프리미엄**은 24시간) 서버를 떠나면 삭제해요.
   - 새 변수 [`{server.human_count}`](./features/onboarding.md#welcome-text)는 봇을 제외한 멤버 수예요. 환영 카드의 멤버 번호에도 더 이상 봇이 포함되지 않아요. <SuggestionLink id="610" />
 - **10일 차 (12월 10일), 제재**:
@@ -189,7 +189,7 @@ RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
   - [ScamLens](./features/scam-images.md#working)가 메시지를 수정하면서 추가한 이미지도 분석해요.
   - 수정: [스팸 방지](./features/anti-spam.mdx)가 메시지당 링크를 최대 2개까지만 세고, 링크가 여러 개 든 메시지 하나만으로 링크 임계값이 작동하지 않아요.
 - **6일 차 (12월 6일), 정보 화면**:
-  - 새 명령어 [`/roleinfo`](./features/utilities.mdx#roleinfo): 채널 권한 덮어쓰기로 받는 위험한 권한까지 포함해 역할의 모든 정보를 보여 줘요. 관리자는 해당 역할을 사용하는 RaidProtect 설정도 볼 수 있고, RaidProtect보다 위에 있거나 모두가 멘션할 수 있는 역할이면 경고도 표시돼요.
+  - 새 명령어 [`/roleinfo`](./features/utilities.mdx#roleinfo): 채널 권한 덮어쓰기로 받는 위험한 권한까지 포함해 역할의 모든 정보를 보여 줘요. 관리자는 해당 역할을 사용하는 RaidProtect 설정도 볼 수 있고, RaidProtect보다 위에 있거나 모두가 멘션할 수 있는 역할이면 경고도 표시돼요. <SuggestionLink id="224" />
   - 새 명령어 [`/channel info`](./features/utilities.mdx#channel-info): 채널을 볼 수 있는 사람, 역할별 권한 덮어쓰기(위험한 권한은 굵게), @everyone에게 위험한 권한이 있을 때의 경고, 그 채널을 사용하는 RaidProtect 모듈을 보여 줘요.
   - 새 명령어 [`/emojis info`](./features/utilities.mdx#emojis-info): 서버의 이모지, 다른 서버의 이모지, 기본 이모지에 대해 추가한 사람, 사용이 제한된 역할, 서버에 남은 이모지 슬롯을 보여 줘요.
   - 새 명령어 [`/emojis roles`](./features/utilities.mdx#emojis-roles): 이모지를 사용할 수 있는 역할을 고르거나, 일부 역할을 뺀 모든 역할을 지정해요.
@@ -347,7 +347,7 @@ Identity Update는 실험 중이며 이미 베타에서 사용할 수 있어요.
   - 새 [`/transparency` 명령어](./features/transparency.md#command)로 지난 기간의 요약을 원할 때 볼 수 있어요.
 - 새 [`/audit` 명령어](./features/audit.md): 종합 점수와 [세부 점검](./features/audit.md#checks)(인증 수준, 권한, 채널), [한 번에 고치기](./features/audit.md#fix)를 제공하는 서버 **보안 감사**예요. 감사 화면에서 바로 관리자 역할을 Authentication Manager에 넣을 수 있어요.
 - 레이드 모드와 조인 락의 새 [추방 모드](./features/raid-mode.md#kick-mode)(**프리미엄**): Discord의 기본 초대 일시 중지 대신, 신규 멤버를 추방하면서 이유를 설명하는 DM과 다시 들어올 수 있는 초대 링크 버튼을 보내요. 새 [`/bypass raid` 명령어](./features/raid-mode.md#bypass-raid)로 추방 모드가 켜져 있는 동안 특정 사용자를 들여보낼 수 있어요. <SuggestionLink id="144" />
-- [메시지 명령어](./guides/prefix.md#permissions)가 `/settings`의 새 옵션으로 **Discord 명령어 권한**(연동 탭)을 따를 수 있어요. <SuggestionLink id="369" />
+- [메시지 명령어](./guides/prefix.md#permissions)가 `/settings`의 새 옵션으로 **Discord 명령어 권한**(연동 탭)을 따를 수 있어요. <SuggestionLink id="369" /> <SuggestionLink id="578" />
 - RaidProtect가 [DM 차단](./features/dm-lock.mdx) 때문에 생긴 **Discord 안전 알림** 아래에 응답해요. 해당 알림을 인용하고 설정을 조정할 위치를 알려 줘요.
 - [최소 계정 나이](./features/raid-mode.md#minage)의 추방 로그에 요구 기준이 타임스탬프로 표시돼요.
 - 설정과 설치:
@@ -370,7 +370,7 @@ Identity Update는 실험 중이며 이미 베타에서 사용할 수 있어요.
 - 멤버 한 명에 대한 관리 정보(제재, 메모, snipe)를 한 화면에 모아 보여 주는 새 [`/modview` 명령어](./features/moderation.mdx#modview). <SuggestionLink id="544" />
 - 멤버의 관리 메모를 추가하거나 수정하는 새 [`/note` 명령어](./features/moderation.mdx#note). <SuggestionLink id="545" />
 - 서버에서 멤버의 별명을 바꾸거나 초기화하는 새 [`/nick` 명령어](./features/moderation.mdx#nick).
-- RaidProtect의 **아바타**, **배너**, **별명 스타일**을 꾸밀 수 있어요(**프리미엄**).
+- RaidProtect의 **아바타**, **배너**, **별명 스타일**을 꾸밀 수 있어요(**프리미엄**). <SuggestionLink id="116" />
 - 새 **[허니팟](./features/honeypot.md)** 모듈: 해킹당한 계정과 스팸 봇을 자동으로 제재하는 함정 채널이고, ScamLens 카탈로그에도 정보를 보내요. <SuggestionLink id="560" />
 - 메시지 명령어 파싱 방식이 새로워졌어요.
 - 슬래시 명령어의 `duration` 매개변수에 자동 완성이 생겼어요.
@@ -438,7 +438,7 @@ Identity Update는 실험 중이며 이미 베타에서 사용할 수 있어요.
 - 멤버가 자신의 제재를 확인할 수 있게 하는 새 [`/my-sanctions` 명령어](./features/utilities.mdx#my-sanctions).
 - 개인 제재 접근을 제어하는 새 [제재 비공개 설정](./features/sanctions.mdx#sanctions-privacy).
 - 제재 사유 속 미디어에 대한 새 [미디어 표시](./features/sanctions.mdx#show-medias) 설정.
-- [`/sanctions search`](./features/sanctions.mdx#search)의 필터 화면을 새로 만들고 [관리자 유형](./features/sanctions.mdx#search) 필터를 추가했어요.
+- [`/sanctions search`](./features/sanctions.mdx#search)의 필터 화면을 새로 만들고 [관리자 유형](./features/sanctions.mdx#search) 필터를 추가했어요. <SuggestionLink id="568" />
 - 지원 봇을 통한 [제재 가져오기 / 내보내기](./features/sanctions.mdx#import-export).
 - **[안내 패널](./features/display.mdx)** 시스템(`/display public`).
 - 서버에서 멤버가 RaidProtect의 일부 기능을 쓰지 못하게 하는 새 **[멤버 차단](./features/utilities.mdx#block)** 시스템.
@@ -467,7 +467,7 @@ Identity Update는 실험 중이며 이미 베타에서 사용할 수 있어요.
   - 차단, 추방, 타임아웃이 기록에 추가되고 로그로 남아요. <SuggestionLink id="151" />
   - 제재 알림 개인 메시지의 수신 확인.
 - 제재 로그가 새로 생겼어요.
-- 제재 전용 로그 채널을 설정할 수 있어요. <SuggestionLink id="466" />
+- 제재 전용 로그 채널을 설정할 수 있어요. <SuggestionLink id="466" /> <SuggestionLink id="185" />
 - 새 [`/warn` 명령어](./features/moderation.mdx#warn). <SuggestionLink id="52" />
 - 새 [`/untimeout` 명령어](./features/moderation.mdx#untimeout). <SuggestionLink id="52" />
 - 새 [`/tempban` 명령어](./features/moderation.mdx#tempban). <SuggestionLink id="524" />
@@ -548,7 +548,7 @@ Identity Update는 실험 중이며 이미 베타에서 사용할 수 있어요.
 - 고급 설정:
   - 기능마다 따로 켜고 끌 수 있어요. <SuggestionLink id="356" />
   - [캡차](./features/captcha.md#config)로 추방하기까지의 제한 시간과 시도 횟수를 고를 수 있어요. <SuggestionLink id="363" />
-  - [캡차](./features/captcha.md)의 인증 채널을 고를 수 있어요. <SuggestionLink id="385" />
+  - [캡차](./features/captcha.md)의 인증 채널을 고를 수 있어요. <SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
   - [스팸 방지](./features/anti-spam.mdx#ignore)에서 사용자, 역할, 카테고리를 무시할 수 있어요. <SuggestionLink id="362" />
   - [하이브리드 명령어의 접두사](./guides/prefix.md)를 고를 수 있어요. <SuggestionLink id="103" />
   - [`/lock` 명령어](./features/channel-lock.md)가 잠근 채널의 이름에 `🔒`를 붙일지 고르는 옵션.

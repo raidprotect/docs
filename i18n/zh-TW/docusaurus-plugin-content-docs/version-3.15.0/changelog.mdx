@@ -29,7 +29,7 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 - RaidProtect 會把您的檔案規則放進 Discord 每個伺服器只接受的那一條檔案規則中：由 Discord 自己執行。有現成規則：清單頂端的名稱、特殊字元、允許的文字系統。
 - 可以向被隔離的成員授予[改名身分組](./features/automod.md#profile-common)，讓他們修改暱稱，改好後收回。字詞或正規表示式規則還可以施加處罰。
 - [最常被封鎖的字詞](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>：最近 30 天內 Discord 的清單封鎖訊息最多的 20 個字詞，一鍵即可允許。
-- [訊息規則](./features/automod.md#rules-add)現在可以同時包含字詞與最多 10 條正規表示式。一個伺服器最多有 25 條訊息規則與 10 條檔案規則。
+- [訊息規則](./features/automod.md#rules-add)現在可以同時包含字詞與最多 10 條正規表示式。一個伺服器最多有 25 條訊息規則與 10 條檔案規則。 <SuggestionLink id="617" />
 - 現成規則[連結](./features/automod.md#rules-catalog)也會封鎖指向詐騙最常用網域後綴、不帶 https:// 的連結。
 - 當 Discord 的名額已滿時，規則清單會說明哪些規則占用了名額，以及如何騰出一個。
 - [紀錄](./features/logs.md)：當 RaidProtect 刪除訊息但不施加處罰時（例如在 HoneyPot 的處罰前寬限期內），已刪除訊息的紀錄會說明這一點並給出原因。
@@ -39,7 +39,7 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 在降臨曆的第 19 天，您可以為訊息撰寫自己的 AutoMod 規則，還有一則新紀錄會追蹤頻道的順序。
 
-- [訊息](./features/automod.md#rules)：在 `/settings` > 防護 > Automod > 訊息中，封鎖字詞、正規表示式或 RaidProtect 的現成規則（文字系統、zalgo、隱形字元、連結、表情符號、格式）。
+- [訊息](./features/automod.md#rules)：在 `/settings` > 防護 > Automod > 訊息中，封鎖字詞、正規表示式或 RaidProtect 的現成規則（文字系統、zalgo、隱形字元、連結、表情符號、格式）。 <SuggestionLink id="347" />
 - 最多 100 條規則，由 Discord 的 AutoMod 在訊息送出前套用。RaidProtect 會把它們放進 Discord 每個伺服器接受的 6 條字詞規則中。
 - 每條規則都有自己的允許字詞、豁免的身分組與頻道、給作者的訊息以及處罰。
 - 已在 Discord 中建立的字詞規則可以被[接管](./features/automod.md#rules-adopt)，並從 RaidProtect 管理。
@@ -54,7 +54,7 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 在降臨曆的第 18 天，RaidProtect 會備份您伺服器的結構，並只需幾次點擊即可還原。
 
-- [備份](./features/backup.md)：`/backup` 會儲存類別、頻道、身分組、頻道權限、伺服器設定、表情符號、貼圖與音效。也可從 `/settings` > 工具 > 備份中開啟。
+- [備份](./features/backup.md)：`/backup` 會儲存類別、頻道、身分組、頻道權限、伺服器設定、表情符號、貼圖與音效。也可從 `/settings` > 工具 > 備份中開啟。 <SuggestionLink id="98" />
 - 沒有 Premium 時 1 個備份，使用 Premium 時 5 個，會一直保留到您刪除為止。每個備份都可以重新命名、刪除，並顯示此後伺服器發生了哪些變化。
 - [還原](./features/backup.md#restore)必須先預覽，有兩種模式：重新建立缺少的內容，或取代伺服器（需重新輸入伺服器名稱）。「項目」選單只會還原所選的身分組、頻道與類別。
 - RaidProtect 中指向被重新建立的頻道或身分組的設定會隨之更新（監禁身分組、紀錄頻道、驗證碼等）。
@@ -67,9 +67,9 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 在降臨曆的第 17 天，Discord 的 AutoMod 過濾器可以直接在 RaidProtect 中設定。
 
 - [Discord 過濾器](./features/automod.md#discord)：Discord 的 AutoMod 過濾器（提及垃圾訊息、垃圾訊息和標記字詞）可在 `/settings` > 防護 > Automod > Discord 過濾器中設定。
-- 提及垃圾訊息：提及數超過上限（1 到 50）的訊息會被封鎖，並支援 Discord 的提及突襲偵測。
+- 提及垃圾訊息：提及數超過上限（1 到 50）的訊息會被封鎖，並支援 Discord 的提及突襲偵測。 <SuggestionLink id="537" /> <SuggestionLink id="125" />
 - 標記字詞：選擇 Discord 的清單和允許的字詞。
-- 每個過濾器都可設定：豁免的身分組和頻道、顯示給作者的訊息、警示頻道，以及 RaidProtect 的處罰（警告、超時、禁言、監禁、踢出、軟停權或停權）。
+- 每個過濾器都可設定：豁免的身分組和頻道、顯示給作者的訊息、警示頻道，以及 RaidProtect 的處罰（警告、超時、禁言、監禁、踢出、軟停權或停權）。 <SuggestionLink id="614" />
 - 已在 Discord 中設定的過濾器會連同其設定一併沿用，絕不會被取代。變更會在儲存時同步到 Discord。
 - Discord 的新元件：用於[歡迎訊息顏色](./features/onboarding.md#welcome-color)的選色器，以及 [`/display`](./features/display.mdx#edit)、[`/alt`](./features/alt-accounts.md)、[多帳號提醒](./features/alt-accounts.md#alerts)和[處罰詳細資訊](./features/sanctions.mdx#info)中的「...」選單。
 - 修正了一些問題，以提升速度並避免出錯。
@@ -104,7 +104,7 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
   - 當 RaidProtect 沒有紀錄頻道且無法建立時，它會寫入伺服器的安全提醒頻道或社群更新頻道，並說明如何選擇一個頻道。
   - 修正了一些問題，提升速度並避免出錯。
 - **第 14 天（12/14），標籤角色與 ScamLens**：
-  - [標籤角色](./features/tag-role.md#tiers)：所有伺服器都能使用**階層**。保持伺服器標籤的成員會隨著時間獲得其他身分組，每個身分組在您設定的時間之後給予（最長 1 年）。免費版在標籤角色之外有 1 個階層，**Premium** 有 4 個。階層在 `/tagrole` 的「**階層**」一列中設定。階層可以累加或取代，由您選擇。
+  - [標籤角色](./features/tag-role.md#tiers)：所有伺服器都能使用**階層**。保持伺服器標籤的成員會隨著時間獲得其他身分組，每個身分組在您設定的時間之後給予（最長 1 年）。免費版在標籤角色之外有 1 個階層，**Premium** 有 4 個。階層在 `/tagrole` 的「**階層**」一列中設定。階層可以累加或取代，由您選擇。 <SuggestionLink id="520" />
   - <span className="badge-premium">Premium</span> [階層公告](./features/tag-role.md#tiers)：成員達成某個階層時，會有一則訊息提及該成員。
   - 寬限時間：成員移除標籤後，仍會保留身分組 30 秒或 1 分鐘，**Premium** 最長 1 小時。如果他及時重新戴上標籤，一切維持不變。
   - 新增按鈕[「**成員資歷**」](./features/tag-role.md#seniority)：設定成員已配戴標籤的時間。他會獲得已達成的階層，並失去不再符合的階層。
@@ -115,10 +115,10 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Logging Update 先在 [Premium](/zh-TW/premium) 伺服器推出公開測試版，現在已開放給所有伺服器。只要您沒有在[紀錄設定](./features/logs.md#config)中替換，目前的紀錄頻道會繼續收到紀錄。詳情請見[我們的文章](/blog/3.8.0-logging-update)。
 
-- 新的[伺服器紀錄](./features/logs.md)分為五個類別：技術（伺服器、頻道與身分組），成員，訊息，語音，表情符號與反應。每個類別都有自己的頻道，每個類型都可以停用或[發送到其他地方](./features/logs.md#config)。
+- 新的[伺服器紀錄](./features/logs.md)分為五個類別：技術（伺服器、頻道與身分組），成員，訊息，語音，表情符號與反應。每個類別都有自己的頻道，每個類型都可以停用或[發送到其他地方](./features/logs.md#config)。 <SuggestionLink id="466" /> <SuggestionLink id="395" />
 - 每則紀錄都以執行者開頭（「@管理員 建立了頻道 #一般。」），並顯示修改前後的內容，包含權限。
 - 新的紀錄類型：Webhook、整合、新增或移除的機器人與其身分組、釘選的訊息、被移除的不活躍成員、加成、暱稱、表情符號、貼圖、音效板音效與反應。
-- 已刪除訊息的紀錄會註明刪除者。修改的訊息會顯示修改前後的內容，長訊息則只顯示有變更的行。
+- 已刪除訊息的紀錄會註明刪除者。修改的訊息會顯示修改前後的內容，長訊息則只顯示有變更的行。 <SuggestionLink id="189" />
 - 語音紀錄：離開時顯示工作階段時長，並記錄工作人員的動作（靜音、拒聽、移動、中斷連線）與其執行者。
 - 三種[紀錄格式](./features/logs.md#format)：預設、嵌入與精簡。
 - 新的紀錄類型：Discord 的 AutoMod 規則、活動與感興趣的成員、舞台與發言、成員頭像，以及重新排序的身分組。
@@ -129,7 +129,7 @@ Logging Update 先在 [Premium](/zh-TW/premium) 伺服器推出公開測試版�
 - 伺服器紀錄在 [`/settings`](./features/logs.md#config) >「**管理**」>「**伺服器紀錄**」中設定，格式位於畫面頂端。RaidProtect 本身的紀錄頻道（一般、管理、驗證碼）移到「**工具**」>「**RaidProtect 紀錄**」。
 - `/snipe` 與 `/modview` 的 snipe 部分現在能回溯到與[記憶體中的訊息](./features/logs.md#cache)相同的範圍（30 分鐘，Premium 為 24 小時），而不是一小時。
 - [ScamLens](./features/scam-images.md) 能更徹底地清除詐騙圖片洗版後殘留的訊息。
-- 驗證碼：「**難度**」視窗可選擇 Activity [提供的挑戰](./features/captcha.md#difficulty)：「**拼圖**」、「**連接圓點**」，或兩者皆選。
+- 驗證碼：「**難度**」視窗可選擇 Activity [提供的挑戰](./features/captcha.md#difficulty)：「**拼圖**」、「**連接圓點**」，或兩者皆選。 <SuggestionLink id="84" />
 - 驗證碼：若 Activity 無法開啟，再次點擊「**驗證**」會重新發送[在瀏覽器中驗證](./features/captcha.md#fallback)的連結，無需抄寫驗證碼。
 - `/modview` 會顯示成員何時必須重新通過驗證碼。
 - 對機器人按右鍵的「**處罰**」，只提供停權、軟停權、踢出與超時。
@@ -144,9 +144,9 @@ Logging Update 先在 [Premium](/zh-TW/premium) 伺服器推出公開測試版�
 從 12 月 1 日起，我們每天推出一項新功能：這就是 RaidProtect 的降臨曆。以下是第 1 至 11 天，從 3.7.0 到 3.7.12 版。第 12 天則是 [Logging Update](#3-8-0)。
 
 - **第 11 天（12/11），驗證碼與歡迎**：
-  - 新增 [`/reverify`](./features/captcha.md#reverify) 指令，以及對成員按右鍵的「**送往驗證碼**」：他會失去身分組，重新完成驗證碼，通過後身分組會歸還給他。所有伺服器皆可使用。
+  - 新增 [`/reverify`](./features/captcha.md#reverify) 指令，以及對成員按右鍵的「**送往驗證碼**」：他會失去身分組，重新完成驗證碼，通過後身分組會歸還給他。所有伺服器皆可使用。 <SuggestionLink id="556" />
   - [未驗證成員提醒](./features/captcha.md#reminder)（**Premium**）：在所選日子，RaidProtect 會在驗證碼頻道提及 **@未驗證** 角色，隨後刪除該訊息，通知尚未完成驗證的成員。
-  - 驗證碼的[踢出前的時間](./features/captcha.md#timeout)：最長 1 小時，**Premium** 最長 24 小時。超過 15 分鐘時，畫面會提示啟用私訊鎖定。
+  - 驗證碼的[踢出前的時間](./features/captcha.md#timeout)：最長 1 小時，**Premium** 最長 24 小時。超過 15 分鐘時，畫面會提示啟用私訊鎖定。 <SuggestionLink id="590" />
   - 歡迎訊息：新增[選項](./features/onboarding.md#welcome-mention)「**成員很快離開時刪除歡迎訊息**」，適用於成員在 30 分鐘內（**Premium** 為 24 小時）離開伺服器的情況。
   - 新增變數 [`{server.human_count}`](./features/onboarding.md#welcome-text)，即不含機器人的成員數。歡迎卡片的成員編號不再計入機器人。 <SuggestionLink id="610" />
 - **第 10 天（12/10），處罰**：
@@ -178,7 +178,7 @@ Logging Update 先在 [Premium](/zh-TW/premium) 伺服器推出公開測試版�
   - [ScamLens](./features/scam-images.md#working) 也會分析透過編輯訊息而新增的圖片。
   - 修正：[Antispam](./features/anti-spam.mdx) 每則訊息最多計算 2 個連結，含有多個連結的訊息不會再單獨觸發連結閾值。
 - **第 6 天（12/06），資訊卡**：
-  - 新增 [`/roleinfo`](./features/utilities.mdx#roleinfo) 指令：身分組的完整資訊，包括它在頻道權限覆寫中獲得的危險權限。管理人員還能看到使用它的 RaidProtect 設定，以及當它高於 RaidProtect 或所有人皆可提及時的警示。
+  - 新增 [`/roleinfo`](./features/utilities.mdx#roleinfo) 指令：身分組的完整資訊，包括它在頻道權限覆寫中獲得的危險權限。管理人員還能看到使用它的 RaidProtect 設定，以及當它高於 RaidProtect 或所有人皆可提及時的警示。 <SuggestionLink id="224" />
   - 新增 [`/channel info`](./features/utilities.mdx#channel-info) 指令：誰能看到某個頻道、每個身分組的權限覆寫（危險權限以粗體顯示）、當 @everyone 在其中擁有危險權限時的警示，以及使用它的 RaidProtect 模組。
   - 新增 [`/emojis info`](./features/utilities.mdx#emojis-info) 指令：伺服器的、其他伺服器的或預設的表情符號，附上新增者、限定使用的身分組，以及伺服器剩餘的欄位。
   - 新增 [`/emojis roles`](./features/utilities.mdx#emojis-roles) 指令：選擇可以使用某個表情符號的身分組，或除少數身分組外的所有身分組。
@@ -336,7 +336,7 @@ Identity Update 處於實驗階段，目前已可在測試版中使用。其內�
   - 新增 [`/transparency` 指令](./features/transparency.md#command)，隨時顯示最近一個結束期間的彙總。
 - 新增 [`/audit` 指令](./features/audit.md)：對伺服器進行完整的**安全稽核**，包含整體評分、[詳細檢查](./features/audit.md#checks)（驗證等級、權限、頻道）與[一鍵修復](./features/audit.md#fix)。管理員角色可以直接從稽核整合到 Authentification Manager。
 - 新增突襲模式與加入鎖定的[踢出模式](./features/raid-mode.md#kick-mode)（**Premium**）：新加入者會被踢出，並收到說明用的私訊與可返回的邀請按鈕，而不是 Discord 原生的邀請暫停。新的 [`/bypass raid` 指令](./features/raid-mode.md#bypass-raid)可在其啟用期間讓特定使用者進入。 <SuggestionLink id="144" />
-- [訊息指令](./guides/prefix.md#permissions)現在可以透過 `/settings` 的新選項，遵循 **Discord 指令權限**（整合分頁）。 <SuggestionLink id="369" />
+- [訊息指令](./guides/prefix.md#permissions)現在可以透過 `/settings` 的新選項，遵循 **Discord 指令權限**（整合分頁）。 <SuggestionLink id="369" /> <SuggestionLink id="578" />
 - 當[私訊鎖定](./features/dm-lock.mdx)引發 **Discord 安全警示**時，RaidProtect 現在會在警示下方回應，引用該警示並說明該在哪裡調整設定。
 - [帳號最短註冊時長](./features/raid-mode.md#minage)的踢出紀錄現在會以時間戳記顯示所需的門檻。
 - 設定與安裝：
@@ -359,7 +359,7 @@ Identity Update 處於實驗階段，目前已可在測試版中使用。其內�
 - 新增 [`/modview` 指令](./features/moderation.mdx#modview)，用以開啟成員的集中式管理檢視（處罰、備註、snipe）。<SuggestionLink id="544" />
 - 新增 [`/note` 指令](./features/moderation.mdx#note)，用以新增或編輯成員的管理備註。<SuggestionLink id="545" />
 - 新增 [`/nick` 指令](./features/moderation.mdx#nick)，用以變更或重設成員在伺服器上的暱稱。
-- 自訂 RaidProtect 的**頭像**、**橫幅**與**暱稱書寫風格**（**Premium**）。
+- 自訂 RaidProtect 的**頭像**、**橫幅**與**暱稱書寫風格**（**Premium**）。 <SuggestionLink id="116" />
 - 新增 [**HoneyPot**](./features/honeypot.md) 模組：一個陷阱頻道，會自動處罰被盜帳號與垃圾訊息機器人，並為 ScamLens 目錄提供資料。<SuggestionLink id="560" />
 - 全新的訊息指令解析。
 - 斜線指令的 `duration` 參數支援自動完成。
@@ -427,7 +427,7 @@ Identity Update 處於實驗階段，目前已可在測試版中使用。其內�
 - 新增 [`/my-sanctions` 指令](./features/utilities.mdx#my-sanctions)，讓成員查看自己的處罰。
 - 新增[處罰隱私](./features/sanctions.mdx#sanctions-privacy)設定，用以控制對個人處罰的存取。
 - 新增處罰原因中的[顯示媒體](./features/sanctions.mdx#show-medias)設定。
-- [`/sanctions search`](./features/sanctions.mdx#search) 的篩選條件視覺改版，並新增[管理人員類型](./features/sanctions.mdx#search)篩選。
+- [`/sanctions search`](./features/sanctions.mdx#search) 的篩選條件視覺改版，並新增[管理人員類型](./features/sanctions.mdx#search)篩選。 <SuggestionLink id="568" />
 - 透過支援機器人[匯入／匯出處罰](./features/sanctions.mdx#import-export)。
 - [**資訊面板**](./features/display.mdx)系統（`/display public`）。
 - 全新的[**封鎖成員**](./features/utilities.mdx#block)系統，用以在伺服器上阻止成員使用 RaidProtect 的某些功能。
@@ -456,7 +456,7 @@ Identity Update 處於實驗階段，目前已可在測試版中使用。其內�
   - 停權、踢出與超時會加入紀錄並被記錄。<SuggestionLink id="151" />
   - 處罰通知私訊的回執。
 - 新增處罰的紀錄。
-- 可設定專門用於處罰的紀錄頻道。 <SuggestionLink id="466" />
+- 可設定專門用於處罰的紀錄頻道。 <SuggestionLink id="466" /> <SuggestionLink id="185" />
 - 新增 [`/warn` 指令](./features/moderation.mdx#warn)。<SuggestionLink id="52" />
 - 新增 [`/untimeout` 指令](./features/moderation.mdx#untimeout)。<SuggestionLink id="52" />
 - 新增 [`/tempban` 指令](./features/moderation.mdx#tempban)。<SuggestionLink id="524" />
@@ -537,7 +537,7 @@ Identity Update 處於實驗階段，目前已可在測試版中使用。其內�
 - 進階設定：
   - 可個別啟用／停用每項功能。<SuggestionLink id="356" />
   - 可選擇[驗證碼](./features/captcha.md#config)踢出前的延遲與嘗試次數。<SuggestionLink id="363" />
-  - 可選擇[驗證碼](./features/captcha.md)的驗證頻道。<SuggestionLink id="385" />
+  - 可選擇[驗證碼](./features/captcha.md)的驗證頻道。<SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
   - 在 [Antispam](./features/anti-spam.mdx#ignore) 中忽略使用者／角色／分類。<SuggestionLink id="362" />
   - 選擇[混合指令的前綴](./guides/prefix.md)。<SuggestionLink id="103" />
   - 可選擇 [`/lock` 指令](./features/channel-lock.md)是否以 `🔒` 重新命名被鎖定的頻道。
