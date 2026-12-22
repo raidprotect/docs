@@ -51,10 +51,10 @@ type Stats = {
 }
 
 const FALLBACK_STATS: Stats = {
-    servers: 415000,
-    users: 63000000,
-    captcha: 14515925,
-    antispam: 1435257,
+    servers: 433440,
+    users: 68490000,
+    captcha: 18601260,
+    antispam: 1928009,
     founder: 60,
 }
 

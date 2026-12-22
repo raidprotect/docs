@@ -540,9 +540,9 @@ const STATS: {
   fbUnit: string;
   label: string;
 }[] = [
-  {id: 'servers', countKey: 'servers', fbValue: '400', fbUnit: 'K+', label: 'serveurs protégés'},
-  {id: 'users', countKey: 'users', fbValue: '55', fbUnit: 'M+', label: 'utilisateurs protégés'},
-  {id: 'spam', countKey: 'antispam', fbValue: '1.4', fbUnit: 'M+', label: 'spams bloqués'},
+  {id: 'servers', countKey: 'servers', fbValue: '433.4', fbUnit: 'K+', label: 'serveurs protégés'},
+  {id: 'users', countKey: 'users', fbValue: '68.5', fbUnit: 'M+', label: 'utilisateurs protégés'},
+  {id: 'spam', countKey: 'antispam', fbValue: '1.9', fbUnit: 'M+', label: 'spams bloqués'},
 ];
 
 export default function Business(): ReactNode {
