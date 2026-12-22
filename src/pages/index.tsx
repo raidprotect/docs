@@ -379,7 +379,7 @@ export default function Home(): ReactNode {
                     message: 'Serveurs sécurisés',
                     description: 'About stat label: number of secured servers',
                   })}
-                  fallback="400k"
+                  fallback="433k"
                 />
                 <StatCounter
                   rawValue={counts?.captcha}
@@ -388,7 +388,7 @@ export default function Home(): ReactNode {
                     message: 'Captchas résolus',
                     description: 'About stat label: number of captchas solved',
                   })}
-                  fallback="14.5M"
+                  fallback="18.6M"
                 />
                 <StatCounter
                   rawValue={counts?.antispam}
@@ -397,7 +397,7 @@ export default function Home(): ReactNode {
                     message: 'Spams bloqués',
                     description: 'About stat label: number of spam messages blocked',
                   })}
-                  fallback="1.4M"
+                  fallback="1.9M"
                 />
                 <StatCounter
                   rawValue={counts?.users}
@@ -406,7 +406,7 @@ export default function Home(): ReactNode {
                     message: 'Utilisateurs protégés',
                     description: 'About stat label: number of protected users',
                   })}
-                  fallback="55M"
+                  fallback="68.5M"
                 />
               </div>
             </div>
