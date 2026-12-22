@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, caractere speciale și cuvinte alese, puse în carantină de Discord."
+  },
+  "press.meta.title": {
+    "message": "Presă"
+  },
+  "press.meta.description": {
+    "message": "Logourile și culorile RaidProtect, pentru un articol, un videoclip sau o prezentare."
+  },
+  "press.copied": {
+    "message": "Copiat"
+  },
+  "press.hero.title": {
+    "message": "Vorbești despre RaidProtect?"
+  },
+  "press.hero.subtitle": {
+    "message": "Iată logourile și culorile noastre, pentru un articol, un videoclip sau o prezentare."
+  },
+  "press.hero.cta": {
+    "message": "Descarcă toate logourile (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logouri"
+  },
+  "press.logo.full": {
+    "message": "Logo complet"
+  },
+  "press.logo.full.use": {
+    "message": "Pentru fundaluri închise"
+  },
+  "press.logo.background": {
+    "message": "Logo cu fundal"
+  },
+  "press.logo.background.use": {
+    "message": "Pictograma botului"
+  },
+  "press.logo.color": {
+    "message": "Logo color"
+  },
+  "press.logo.color.use": {
+    "message": "Fundal transparent"
+  },
+  "press.logo.white": {
+    "message": "Logo alb"
+  },
+  "press.logo.black": {
+    "message": "Logo negru"
+  },
+  "press.usage": {
+    "message": "Aceste logouri servesc pentru a vorbi despre RaidProtect. Te rugăm să nu le modifici și să nu le folosești pentru alt bot."
+  },
+  "press.colors.title": {
+    "message": "Culori"
+  },
+  "press.colors.hint": {
+    "message": "Dă clic pe o culoare pentru a-i copia codul."
+  },
+  "press.color.red": {
+    "message": "Roșu RaidProtect"
+  },
+  "press.color.red.use": {
+    "message": "Culoarea mărcii"
+  },
+  "press.color.night": {
+    "message": "Albastru de noapte"
+  },
+  "press.color.night.use": {
+    "message": "Fundalurile"
+  },
+  "press.color.purple": {
+    "message": "Violet"
+  },
+  "press.color.purple.use": {
+    "message": "În degrade cu roșul"
+  },
+  "press.color.white": {
+    "message": "Alb"
+  },
+  "press.color.white.use": {
+    "message": "Textele și emblema"
+  },
+  "press.blog.title": {
+    "message": "Ultimele noastre articole"
+  },
+  "press.blog.text": {
+    "message": "Actualizările botului, bilanțurile noastre despre înșelătorii și amenințările momentului pe Discord."
+  },
+  "press.blog.cta": {
+    "message": "Citește blogul"
+  },
+  "press.contact.title": {
+    "message": "Mai multe informații?"
+  },
+  "press.contact.text": {
+    "message": "Pentru un articol, un podcast sau un videoclip, hai să vorbim sau scrie-ne la {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Fundal transparent"
+  },
+  "press.logo.black.use": {
+    "message": "Fundal transparent"
+  },
+  "press.contact.cta": {
+    "message": "Rezervă un apel"
   }
 }

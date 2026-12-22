@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting อักขระพิเศษ และคำที่เลือก ถูก Discord กักกัน"
+  },
+  "press.meta.title": {
+    "message": "สื่อมวลชน"
+  },
+  "press.meta.description": {
+    "message": "โลโก้และสีของ RaidProtect สำหรับใช้ในบทความ วิดีโอ หรืองานนำเสนอ"
+  },
+  "press.copied": {
+    "message": "คัดลอกแล้ว"
+  },
+  "press.hero.title": {
+    "message": "กำลังพูดถึง RaidProtect อยู่ใช่ไหม"
+  },
+  "press.hero.subtitle": {
+    "message": "นี่คือโลโก้และสีของเรา สำหรับบทความ วิดีโอ หรืองานนำเสนอ"
+  },
+  "press.hero.cta": {
+    "message": "ดาวน์โหลดโลโก้ทั้งหมด (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "โลโก้"
+  },
+  "press.logo.full": {
+    "message": "โลโก้แบบเต็ม"
+  },
+  "press.logo.full.use": {
+    "message": "สำหรับพื้นหลังสีเข้ม"
+  },
+  "press.logo.background": {
+    "message": "โลโก้พร้อมพื้นหลัง"
+  },
+  "press.logo.background.use": {
+    "message": "ไอคอนของบอท"
+  },
+  "press.logo.color": {
+    "message": "โลโก้สี"
+  },
+  "press.logo.color.use": {
+    "message": "พื้นหลังโปร่งใส"
+  },
+  "press.logo.white": {
+    "message": "โลโก้สีขาว"
+  },
+  "press.logo.black": {
+    "message": "โลโก้สีดำ"
+  },
+  "press.usage": {
+    "message": "โลโก้เหล่านี้มีไว้สำหรับพูดถึง RaidProtect โปรดอย่าดัดแปลงหรือนำไปใช้กับบอทอื่น"
+  },
+  "press.colors.title": {
+    "message": "สี"
+  },
+  "press.colors.hint": {
+    "message": "คลิกที่สีเพื่อคัดลอกโค้ด"
+  },
+  "press.color.red": {
+    "message": "แดง RaidProtect"
+  },
+  "press.color.red.use": {
+    "message": "สีของแบรนด์"
+  },
+  "press.color.night": {
+    "message": "น้ำเงินราตรี"
+  },
+  "press.color.night.use": {
+    "message": "พื้นหลัง"
+  },
+  "press.color.purple": {
+    "message": "ม่วง"
+  },
+  "press.color.purple.use": {
+    "message": "ไล่เฉดกับสีแดง"
+  },
+  "press.color.white": {
+    "message": "ขาว"
+  },
+  "press.color.white.use": {
+    "message": "ข้อความและตราสัญลักษณ์"
+  },
+  "press.blog.title": {
+    "message": "บทความล่าสุดของเรา"
+  },
+  "press.blog.text": {
+    "message": "อัปเดตของบอท รายงานของเราเกี่ยวกับการหลอกลวง และภัยคุกคามล่าสุดบน Discord"
+  },
+  "press.blog.cta": {
+    "message": "อ่านบล็อก"
+  },
+  "press.contact.title": {
+    "message": "ต้องการข้อมูลเพิ่มเติมไหม"
+  },
+  "press.contact.text": {
+    "message": "สำหรับบทความ พอดแคสต์ หรือวิดีโอ มาคุยกัน หรือเขียนถึงเราที่ {email}"
+  },
+  "press.logo.white.use": {
+    "message": "พื้นหลังโปร่งใส"
+  },
+  "press.logo.black.use": {
+    "message": "พื้นหลังโปร่งใส"
+  },
+  "press.contact.cta": {
+    "message": "จองการโทร"
   }
 }

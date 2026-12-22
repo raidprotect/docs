@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, 특수 문자, 직접 정한 단어를 Discord가 격리해요."
+  },
+  "press.meta.title": {
+    "message": "언론"
+  },
+  "press.meta.description": {
+    "message": "기사, 영상, 발표 자료에 사용할 수 있는 RaidProtect 로고와 색상이에요."
+  },
+  "press.copied": {
+    "message": "복사됨"
+  },
+  "press.hero.title": {
+    "message": "RaidProtect를 소개하시나요?"
+  },
+  "press.hero.subtitle": {
+    "message": "기사, 영상, 발표 자료에 쓸 수 있는 로고와 색상을 준비했어요."
+  },
+  "press.hero.cta": {
+    "message": "모든 로고 다운로드 (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "로고"
+  },
+  "press.logo.full": {
+    "message": "전체 로고"
+  },
+  "press.logo.full.use": {
+    "message": "어두운 배경용"
+  },
+  "press.logo.background": {
+    "message": "배경이 있는 로고"
+  },
+  "press.logo.background.use": {
+    "message": "봇 아이콘"
+  },
+  "press.logo.color": {
+    "message": "컬러 로고"
+  },
+  "press.logo.color.use": {
+    "message": "투명 배경"
+  },
+  "press.logo.white": {
+    "message": "흰색 로고"
+  },
+  "press.logo.black": {
+    "message": "검은색 로고"
+  },
+  "press.usage": {
+    "message": "이 로고는 RaidProtect를 소개하기 위한 거예요. 수정하거나 다른 봇에 사용하지 말아 주세요."
+  },
+  "press.colors.title": {
+    "message": "색상"
+  },
+  "press.colors.hint": {
+    "message": "색상을 클릭하면 코드가 복사돼요."
+  },
+  "press.color.red": {
+    "message": "RaidProtect 레드"
+  },
+  "press.color.red.use": {
+    "message": "브랜드 색상"
+  },
+  "press.color.night": {
+    "message": "나이트 블루"
+  },
+  "press.color.night.use": {
+    "message": "배경"
+  },
+  "press.color.purple": {
+    "message": "퍼플"
+  },
+  "press.color.purple.use": {
+    "message": "레드와 그라데이션으로 사용"
+  },
+  "press.color.white": {
+    "message": "화이트"
+  },
+  "press.color.white.use": {
+    "message": "텍스트와 엠블럼"
+  },
+  "press.blog.title": {
+    "message": "최신 글"
+  },
+  "press.blog.text": {
+    "message": "봇 업데이트, 사기 관련 보고서, Discord의 최신 위협을 다뤄요."
+  },
+  "press.blog.cta": {
+    "message": "블로그 읽기"
+  },
+  "press.contact.title": {
+    "message": "더 궁금한 점이 있나요?"
+  },
+  "press.contact.text": {
+    "message": "기사, 팟캐스트, 영상에 관해 이야기 나눠요. {email}(으)로 메일을 보내셔도 돼요."
+  },
+  "press.logo.white.use": {
+    "message": "투명 배경"
+  },
+  "press.logo.black.use": {
+    "message": "투명 배경"
+  },
+  "press.contact.cta": {
+    "message": "통화 예약하기"
   }
 }

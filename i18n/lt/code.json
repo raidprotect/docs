@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, specialieji simboliai ir pasirinkti žodžiai, patalpinami į Discord karantiną."
+  },
+  "press.meta.title": {
+    "message": "Spaudai"
+  },
+  "press.meta.description": {
+    "message": "RaidProtect logotipai ir spalvos straipsniui, vaizdo įrašui ar pristatymui."
+  },
+  "press.copied": {
+    "message": "Nukopijuota"
+  },
+  "press.hero.title": {
+    "message": "Kalbate apie RaidProtect?"
+  },
+  "press.hero.subtitle": {
+    "message": "Štai mūsų logotipai ir spalvos straipsniui, vaizdo įrašui ar pristatymui."
+  },
+  "press.hero.cta": {
+    "message": "Atsisiųsti visus logotipus (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logotipai"
+  },
+  "press.logo.full": {
+    "message": "Visas logotipas"
+  },
+  "press.logo.full.use": {
+    "message": "Tamsiam fonui"
+  },
+  "press.logo.background": {
+    "message": "Logotipas su fonu"
+  },
+  "press.logo.background.use": {
+    "message": "Boto piktograma"
+  },
+  "press.logo.color": {
+    "message": "Spalvotas logotipas"
+  },
+  "press.logo.color.use": {
+    "message": "Permatomas fonas"
+  },
+  "press.logo.white": {
+    "message": "Baltas logotipas"
+  },
+  "press.logo.black": {
+    "message": "Juodas logotipas"
+  },
+  "press.usage": {
+    "message": "Šie logotipai skirti kalbėti apie RaidProtect. Prašome jų nekeisti ir nenaudoti kitam botui."
+  },
+  "press.colors.title": {
+    "message": "Spalvos"
+  },
+  "press.colors.hint": {
+    "message": "Spustelėkite spalvą, kad nukopijuotumėte jos kodą."
+  },
+  "press.color.red": {
+    "message": "RaidProtect raudona"
+  },
+  "press.color.red.use": {
+    "message": "Prekės ženklo spalva"
+  },
+  "press.color.night": {
+    "message": "Nakties mėlyna"
+  },
+  "press.color.night.use": {
+    "message": "Fonai"
+  },
+  "press.color.purple": {
+    "message": "Violetinė"
+  },
+  "press.color.purple.use": {
+    "message": "Pereina į raudoną"
+  },
+  "press.color.white": {
+    "message": "Balta"
+  },
+  "press.color.white.use": {
+    "message": "Tekstai ir emblema"
+  },
+  "press.blog.title": {
+    "message": "Naujausi mūsų straipsniai"
+  },
+  "press.blog.text": {
+    "message": "Boto atnaujinimai, mūsų sukčiavimo apžvalgos ir dabartinės grėsmės „Discord“."
+  },
+  "press.blog.cta": {
+    "message": "Skaityti tinklaraštį"
+  },
+  "press.contact.title": {
+    "message": "Daugiau informacijos?"
+  },
+  "press.contact.text": {
+    "message": "Dėl straipsnio, tinklalaidės ar vaizdo įrašo pasikalbėkime arba rašykite mums adresu {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Permatomas fonas"
+  },
+  "press.logo.black.use": {
+    "message": "Permatomas fonas"
+  },
+  "press.contact.cta": {
+    "message": "Užsisakyti skambutį"
   }
 }

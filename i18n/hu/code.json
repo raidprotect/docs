@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, speciális karakterek és választott szavak, amelyeket a Discord karanténba tesz."
+  },
+  "press.meta.title": {
+    "message": "Sajtó"
+  },
+  "press.meta.description": {
+    "message": "A RaidProtect logói és színei cikkhez, videóhoz vagy prezentációhoz."
+  },
+  "press.copied": {
+    "message": "Másolva"
+  },
+  "press.hero.title": {
+    "message": "A RaidProtectről beszélsz?"
+  },
+  "press.hero.subtitle": {
+    "message": "Itt vannak a logóink és a színeink cikkhez, videóhoz vagy prezentációhoz."
+  },
+  "press.hero.cta": {
+    "message": "Összes logó letöltése (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logók"
+  },
+  "press.logo.full": {
+    "message": "Teljes logó"
+  },
+  "press.logo.full.use": {
+    "message": "Sötét háttérhez"
+  },
+  "press.logo.background": {
+    "message": "Logó háttérrel"
+  },
+  "press.logo.background.use": {
+    "message": "A bot ikonja"
+  },
+  "press.logo.color": {
+    "message": "Színes logó"
+  },
+  "press.logo.color.use": {
+    "message": "Átlátszó háttér"
+  },
+  "press.logo.white": {
+    "message": "Fehér logó"
+  },
+  "press.logo.black": {
+    "message": "Fekete logó"
+  },
+  "press.usage": {
+    "message": "Ezek a logók arra valók, hogy a RaidProtectről beszélj velük. Kérjük, ne módosítsd őket, és ne használd más bothoz."
+  },
+  "press.colors.title": {
+    "message": "Színek"
+  },
+  "press.colors.hint": {
+    "message": "Kattints egy színre a kódja másolásához."
+  },
+  "press.color.red": {
+    "message": "RaidProtect-piros"
+  },
+  "press.color.red.use": {
+    "message": "A márka színe"
+  },
+  "press.color.night": {
+    "message": "Éjkék"
+  },
+  "press.color.night.use": {
+    "message": "Hátterek"
+  },
+  "press.color.purple": {
+    "message": "Lila"
+  },
+  "press.color.purple.use": {
+    "message": "Színátmenetben a pirossal"
+  },
+  "press.color.white": {
+    "message": "Fehér"
+  },
+  "press.color.white.use": {
+    "message": "Szövegek és embléma"
+  },
+  "press.blog.title": {
+    "message": "Legújabb cikkeink"
+  },
+  "press.blog.text": {
+    "message": "A bot frissítései, a csalásokról szóló összefoglalóink és a Discord aktuális fenyegetései."
+  },
+  "press.blog.cta": {
+    "message": "Blog olvasása"
+  },
+  "press.contact.title": {
+    "message": "További információ?"
+  },
+  "press.contact.text": {
+    "message": "Cikkhez, podcasthoz vagy videóhoz beszéljünk, vagy írj nekünk az {email} címre."
+  },
+  "press.logo.white.use": {
+    "message": "Átlátszó háttér"
+  },
+  "press.logo.black.use": {
+    "message": "Átlátszó háttér"
+  },
+  "press.contact.cta": {
+    "message": "Hívás foglalása"
   }
 }

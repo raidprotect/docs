@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, specialtecken och valda ord, satta i karantän av Discord."
+  },
+  "press.meta.title": {
+    "message": "Press"
+  },
+  "press.meta.description": {
+    "message": "RaidProtects logotyper och färger, för en artikel, en video eller en presentation."
+  },
+  "press.copied": {
+    "message": "Kopierat"
+  },
+  "press.hero.title": {
+    "message": "Ska du berätta om RaidProtect?"
+  },
+  "press.hero.subtitle": {
+    "message": "Här är våra logotyper och färger, för en artikel, en video eller en presentation."
+  },
+  "press.hero.cta": {
+    "message": "Ladda ner alla logotyper (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logotyper"
+  },
+  "press.logo.full": {
+    "message": "Fullständig logotyp"
+  },
+  "press.logo.full.use": {
+    "message": "För mörka bakgrunder"
+  },
+  "press.logo.background": {
+    "message": "Logotyp med bakgrund"
+  },
+  "press.logo.background.use": {
+    "message": "Botens ikon"
+  },
+  "press.logo.color": {
+    "message": "Logotyp i färg"
+  },
+  "press.logo.color.use": {
+    "message": "Genomskinlig bakgrund"
+  },
+  "press.logo.white": {
+    "message": "Vit logotyp"
+  },
+  "press.logo.black": {
+    "message": "Svart logotyp"
+  },
+  "press.usage": {
+    "message": "De här logotyperna är till för att berätta om RaidProtect. Ändra dem inte och använd dem inte för en annan bot."
+  },
+  "press.colors.title": {
+    "message": "Färger"
+  },
+  "press.colors.hint": {
+    "message": "Klicka på en färg för att kopiera koden."
+  },
+  "press.color.red": {
+    "message": "RaidProtect-röd"
+  },
+  "press.color.red.use": {
+    "message": "Varumärkets färg"
+  },
+  "press.color.night": {
+    "message": "Nattblå"
+  },
+  "press.color.night.use": {
+    "message": "Bakgrunder"
+  },
+  "press.color.purple": {
+    "message": "Lila"
+  },
+  "press.color.purple.use": {
+    "message": "I toning med det röda"
+  },
+  "press.color.white": {
+    "message": "Vit"
+  },
+  "press.color.white.use": {
+    "message": "Texter och emblem"
+  },
+  "press.blog.title": {
+    "message": "Våra senaste artiklar"
+  },
+  "press.blog.text": {
+    "message": "Uppdateringar av boten, våra rapporter om bedrägerier och aktuella hot på Discord."
+  },
+  "press.blog.cta": {
+    "message": "Läs bloggen"
+  },
+  "press.contact.title": {
+    "message": "Mer information?"
+  },
+  "press.contact.text": {
+    "message": "För en artikel, en podd eller en video: låt oss prata, eller skriv till oss på {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Genomskinlig bakgrund"
+  },
+  "press.logo.black.use": {
+    "message": "Genomskinlig bakgrund"
+  },
+  "press.contact.cta": {
+    "message": "Boka ett samtal"
   }
 }

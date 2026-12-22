@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting、特殊字符和您选择的词语，由 Discord 隔离。"
+  },
+  "press.meta.title": {
+    "message": "媒体"
+  },
+  "press.meta.description": {
+    "message": "RaidProtect 的标志和配色，可用于文章、视频或演示文稿。"
+  },
+  "press.copied": {
+    "message": "已复制"
+  },
+  "press.hero.title": {
+    "message": "想介绍 RaidProtect？"
+  },
+  "press.hero.subtitle": {
+    "message": "这里有我们的标志和配色，可用于文章、视频或演示文稿。"
+  },
+  "press.hero.cta": {
+    "message": "下载全部标志（ZIP）"
+  },
+  "press.logos.title": {
+    "message": "标志"
+  },
+  "press.logo.full": {
+    "message": "完整标志"
+  },
+  "press.logo.full.use": {
+    "message": "适用于深色背景"
+  },
+  "press.logo.background": {
+    "message": "带背景的标志"
+  },
+  "press.logo.background.use": {
+    "message": "机器人的图标"
+  },
+  "press.logo.color": {
+    "message": "彩色标志"
+  },
+  "press.logo.color.use": {
+    "message": "透明背景"
+  },
+  "press.logo.white": {
+    "message": "白色标志"
+  },
+  "press.logo.black": {
+    "message": "黑色标志"
+  },
+  "press.usage": {
+    "message": "这些标志用于介绍 RaidProtect。请勿修改，也不要用于其他机器人。"
+  },
+  "press.colors.title": {
+    "message": "配色"
+  },
+  "press.colors.hint": {
+    "message": "点击颜色即可复制代码。"
+  },
+  "press.color.red": {
+    "message": "RaidProtect 红"
+  },
+  "press.color.red.use": {
+    "message": "品牌色"
+  },
+  "press.color.night": {
+    "message": "夜蓝"
+  },
+  "press.color.night.use": {
+    "message": "背景"
+  },
+  "press.color.purple": {
+    "message": "紫色"
+  },
+  "press.color.purple.use": {
+    "message": "与红色组成渐变"
+  },
+  "press.color.white": {
+    "message": "白色"
+  },
+  "press.color.white.use": {
+    "message": "文字和徽标"
+  },
+  "press.blog.title": {
+    "message": "最新文章"
+  },
+  "press.blog.text": {
+    "message": "机器人更新、诈骗情况报告，以及 Discord 上的最新威胁。"
+  },
+  "press.blog.cta": {
+    "message": "阅读博客"
+  },
+  "press.contact.title": {
+    "message": "想了解更多？"
+  },
+  "press.contact.text": {
+    "message": "如需撰写文章、制作播客或视频，欢迎与我们聊聊，或发送邮件至 {email}。"
+  },
+  "press.logo.white.use": {
+    "message": "透明背景"
+  },
+  "press.logo.black.use": {
+    "message": "透明背景"
+  },
+  "press.contact.cta": {
+    "message": "预约通话"
   }
 }

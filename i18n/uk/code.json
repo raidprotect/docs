@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, спеціальні символи та обрані слова: Discord ставить на карантин."
+  },
+  "press.meta.title": {
+    "message": "Пресі"
+  },
+  "press.meta.description": {
+    "message": "Логотипи й кольори RaidProtect для статті, відео чи презентації."
+  },
+  "press.copied": {
+    "message": "Скопійовано"
+  },
+  "press.hero.title": {
+    "message": "Розповідаєте про RaidProtect?"
+  },
+  "press.hero.subtitle": {
+    "message": "Тут наші логотипи й кольори для статті, відео чи презентації."
+  },
+  "press.hero.cta": {
+    "message": "Завантажити всі логотипи (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Логотипи"
+  },
+  "press.logo.full": {
+    "message": "Повний логотип"
+  },
+  "press.logo.full.use": {
+    "message": "Для темного тла"
+  },
+  "press.logo.background": {
+    "message": "Логотип із тлом"
+  },
+  "press.logo.background.use": {
+    "message": "Іконка бота"
+  },
+  "press.logo.color": {
+    "message": "Кольоровий логотип"
+  },
+  "press.logo.color.use": {
+    "message": "Прозоре тло"
+  },
+  "press.logo.white": {
+    "message": "Білий логотип"
+  },
+  "press.logo.black": {
+    "message": "Чорний логотип"
+  },
+  "press.usage": {
+    "message": "Ці логотипи потрібні, щоб розповідати про RaidProtect. Будь ласка, не змінюйте їх і не використовуйте для іншого бота."
+  },
+  "press.colors.title": {
+    "message": "Кольори"
+  },
+  "press.colors.hint": {
+    "message": "Натисніть на колір, щоб скопіювати його код."
+  },
+  "press.color.red": {
+    "message": "Червоний RaidProtect"
+  },
+  "press.color.red.use": {
+    "message": "Колір бренду"
+  },
+  "press.color.night": {
+    "message": "Нічний синій"
+  },
+  "press.color.night.use": {
+    "message": "Тло"
+  },
+  "press.color.purple": {
+    "message": "Фіолетовий"
+  },
+  "press.color.purple.use": {
+    "message": "У градієнті з червоним"
+  },
+  "press.color.white": {
+    "message": "Білий"
+  },
+  "press.color.white.use": {
+    "message": "Тексти та емблема"
+  },
+  "press.blog.title": {
+    "message": "Наші останні статті"
+  },
+  "press.blog.text": {
+    "message": "Оновлення бота, наші звіти про шахрайство та актуальні загрози в Discord."
+  },
+  "press.blog.cta": {
+    "message": "Читати блог"
+  },
+  "press.contact.title": {
+    "message": "Потрібно більше інформації?"
+  },
+  "press.contact.text": {
+    "message": "Для статті, подкасту чи відео поговорімо, або напишіть нам на {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Прозоре тло"
+  },
+  "press.logo.black.use": {
+    "message": "Прозоре тло"
+  },
+  "press.contact.cta": {
+    "message": "Забронювати дзвінок"
   }
 }
