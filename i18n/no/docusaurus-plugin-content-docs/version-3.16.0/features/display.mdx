@@ -1,0 +1,110 @@
+---
+title: Infopaneler
+description: "Kommandoen /display i RaidProtect oppretter og administrerer offentlige infopaneler og paneler kun for staben på Discord-serveren din."
+---
+
+import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
+
+<DisplayMockup />
+
+Kommandoen `/display` lar deg opprette og administrere infopaneler som RaidProtect publiserer på serveren din. Den har to deler:
+
+- `/display public`: paneler for medlemmene dine (DM-lås, sanksjoner, rapportering …).
+- `/display staff`: paneler forbeholdt teamet ditt ([DISCON](./discon.md), å ta en rolle, dokumentasjon, å gå på vakt).
+
+Bruk kommandoen: ```/display public``` eller ```/display staff```
+
+:::info
+Begge underkommandoene krever tillatelsen «**Administrer server**».
+:::
+
+## ❓ Slik fungerer det {#working}
+
+Hvert infopanel publiseres av boten i en kanal du velger. Du har flere plasser til å opprette uavhengige paneler, hvert med sitt eget innhold og sine egne funksjoner.
+
+:::info
+**Grenser for offentlige paneler:** 2 plasser i gratisversjonen, 4 i [premium](/no/premium)-versjonen, pluss 1 plass forbeholdt Fengsel-innhold. Panelet til [captcha](./captcha.md) bruker ikke opp en plass.
+:::
+
+## 📄 Innholdstyper {#content}
+
+Hvert offentlige panel kan inneholde én eller flere av følgende innholdstyper:
+
+- **DM-lås**: Forteller medlemmene hva status for [DM-låsen](./dm-lock.mdx) er. Viser om DM-er er låst eller ikke, og forklarer at bare venner, staben, boter og tidligere kontakter kan sende DM-er.
+- **Fengsel**: Viser en melding til medlemmer i jail, om at tilgangen deres til serveren er begrenset fordi de har brutt reglene.
+- **Sanksjoner**: Forteller medlemmene hvordan de kan se historikken over sine egne sanksjoner med kommandoen `/my-sanctions`.
+- **Rapportering**: Forklarer medlemmene hvordan de kan rapportere en bruker eller en melding med kommandoen `/report` eller kontekstmenyen (høyreklikk).
+
+## ⚙️ Funksjoner {#features}
+
+I tillegg til innholdet kan hvert offentlige panel aktivere interaktive funksjoner:
+
+- **Oversettelse**: Legger til en knapp som lar medlemmene oversette panelet til alle språk Discord støtter.
+- **Tilgang til sanksjoner**: Legger til en knapp «**Se mine sanksjoner**» som lar medlemmene se sanksjonene sine direkte.
+- **Rapport**: Legger til en knapp «**Rapporter et medlem**» for å raskt rapportere en bruker.
+
+### Vis uten beholder {#plain}
+
+Hvis du vil at et panel skal gli inn i kanalen, uten ramme eller farget kant, krysser du av for «**Vis uten beholder**» når du oppretter eller redigerer det. Valget gjelder bare for dette panelet, enten det er offentlig eller for staben.
+
+{/* TODO: Legg til et skjermbilde av /display public */}
+
+## 📌 Reserverte plasser {#reserved-slot}
+
+Noen paneler styres av modulen sin, ikke av `/display`:
+
+- **Fengsel**: den siste offentlige plassen er reservert for Fengsel-innhold. Kanalen settes bare i `/settings`, fanen «**Moderering**», «**Sanksjoner**», og deretter [Jail](./sanctions.mdx#jail) («**Endre kanalen**»). Du kan derimot legge til innhold og funksjoner der fra `/display public`.
+- **Captcha**: panelet til [captcha](./captcha.md) opprettes og fjernes av captchaen selv (`/settings`, fanen «**Ankomster**», «**Captcha**»). Det kan verken opprettes eller slettes fra `/display`.
+- **DISCON**: panelet til [DISCON](./discon.md#panel) bruker den reserverte plassen i `/display staff`. Kanalen settes bare med `/discon`.
+
+## 🛡️ Stabspaneler {#staff}
+
+Kommandoen `/display staff` administrerer paneler for teamet ditt, som skal publiseres i kanaler forbeholdt staben.
+
+Bruk kommandoen: ```/display staff```
+
+:::info
+**Grenser for stabspaneler:** 1 plass i gratisversjonen, 4 i [premium](/no/premium)-versjonen, pluss 1 plass forbeholdt [DISCON](./discon.md)-panelet.
+:::
+
+### Innhold forbeholdt staben {#staff-content}
+
+Hvert stabsinnhold legger automatisk til sin egen knapp i panelet:
+
+- **DISCON**: serverens farenivå og de fem knappene. Dette innholdet er forbeholdt DISCON-plassen, som styres fra [DISCON-konfigurasjonen](./discon.md#config). Du kan legge til annet innhold i dette panelet fra `/display staff`.
+- **Ta en rolle**: en knapp som åpner valget av roller beskyttet av [Authentication Manager](./authentication-manager.mdx#auth), på samme måte som kommandoen `/auth`.
+- **Dokumentasjon**: en knapp til moderasjonsdokumentasjonen og en påminnelse om nyttige kommandoer (`/modview`, `/sanctions`, `/clear`).
+- **På vakt**: en knapp som legger til eller fjerner [vaktrollen](./moderation.mdx#onduty), på samme måte som kommandoen `/onduty`.
+
+Funksjonen **Oversettelse** er også tilgjengelig på stabspaneler.
+
+:::warning
+Knappene på stabspaneler sjekker ikke tillatelsene til den som klikker: **det er tilgangen til kanalen som fungerer som kontroll**. Publiser dem bare i kanaler forbeholdt teamet ditt.
+:::
+
+## 🔄 Oppdatering av paneler {#update}
+
+Når du endrer botens språk, eller RaidProtect oppdaterer innholdet i panelene, markerer en indikator panelene som ikke er oppdatert. Velg da «**Oppdater**» i «...»-menyen til plassen for å oppdatere panelet.
+
+## ✏️ Rediger eller slett et panel {#edit}
+
+I menyen `/display public` eller `/display staff` har hver opptatte plass en «...»-meny for å:
+
+- **Redigere**: Endre kanalen, innholdet, funksjonene eller [visningen uten beholder](#plain) for panelet.
+- **Slette**: Fjerne panelet fra kanalen og frigjøre plassen.
+
+Kanalen til de reserverte plassene (Fengsel, DISCON) endres fra modulen deres.
+
+## Ofte stilte spørsmål {#faq}
+
+### Hva er forskjellen på `/display public` og `/display staff`?
+
+`/display public` publiserer paneler for medlemmene dine (DM-er, sanksjoner, rapportering). `/display staff` publiserer paneler for teamet ditt: DISCON-nivå, å ta en beskyttet rolle, dokumentasjon og å gå på vakt.
+
+### Hvor mange paneler kan jeg opprette?
+
+Offentlig: 2 paneler i gratisversjonen, 4 i premium, pluss Fengsel-plassen. Stab: 1 panel i gratisversjonen, 4 i premium, pluss DISCON-plassen.
+
+### Hvorfor kan jeg ikke slette panelet til captcha eller DISCON?
+
+Disse panelene hører til modulen sin: captcha styres i `/settings` og DISCON med `/discon`. Hvis du sletter dem fra `/display`, ødelegges funksjonen uten varsel.

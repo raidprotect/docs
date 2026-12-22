@@ -1,0 +1,638 @@
+---
+title: Újdonságok
+---
+
+import SuggestionLink from '@site/src/components/SuggestionLink';
+
+Ismerd meg a RaidProtecten végrehajtott módosítások részletes listáját.
+
+## 3.16.0 Hivatkozások (2026. 12. 22.) {#3-16-0}
+
+Az adventi naptár 22. napján a RaidProtect ellenőrzi a tagjaid által közzétett hivatkozásokat.
+
+- [Hivatkozások elemzése](./features/automod.md#links-scan): a RaidProtect minden hivatkozást követ a céljáig, akkor is, ha rövidített vagy `https://` nélkül írták, és összeveti a rosszindulatú oldalak listáival. A `/settings` > Védelem > Automod > Hivatkozások képernyőn kapcsolható be.
+- Válaszd ki, mi törlődjön: a veszélyes hivatkozások (adathalászat, átverések, vírusok, IP-loggerek), az ismert oldalt utánzó gyanús hivatkozások, a felnőtteknek szóló oldalak és a sokkoló oldalak. Az utóbbi kettő a 18+ csatornákban engedélyezett marad.
+- Ezután válaszd ki a [műveletet](./features/automod.md#links-action): csak törlés, riasztás küldése a csapatodnak vagy automatikus szankció.
+- Minden [riasztás](./features/automod.md#links-alerts) egy jelentés, benne a hivatkozással, a címmel, ahová vezet, és az indokkal. A csapatod átveszi, szankciót választ, törli az üzenetet vagy engedélyezi a domaint. A jelentéscsatornádba vagy egy általad választott csatornába érkezik.
+- [Hivatkozás tesztelése](./features/automod.md#links-test): illessz be egy hivatkozást, és megtudod, mit tenne vele a RaidProtect.
+- [Hivatkozások](./features/automod.md#links): a blokkolás, az elemzés és a meghívók egyetlen képernyőre kerültek, egyetlen, 25 [engedélyezett domaint](./features/automod.md#links-domains) tartalmazó listával (Prémiummal 100).
+- [`/display`](./features/display.mdx#plain): egy panel tároló nélkül is megjeleníthető, hogy beleolvadjon a csatornádba. A jelölőnégyzetet létrehozáskor vagy szerkesztéskor jelölheted be.
+- [Átverős képek](./features/scam-images.md): a RaidProtect már a WebP-képeket is ellenőrzi, az animáltakat is.
+- [A hivatkozások speciális beállításai](./features/automod.md#links-advanced) <span className="badge-premium">Prémium</span>: töröld a rövidített hivatkozásokat, valamint a szerencsejáték-, társkereső és kalózoldalakat is, hivatkozástípusonként külön művelettel és a 18+ csatornákban engedélyezett témák kiválasztásával.
+- Javítások a gyorsabb működésért és a hibák elkerüléséért.
+
+## 3.15.0 Automod Update (2026. 12. 21.) {#3-15-0}
+
+Az adventi naptár 21. napján teljes az AutoMod.
+
+- A mentesített szerepkörök és az [átnevezési szerepkör](./features/automod.md#profile-common) közvetlenül a Tagprofilok képernyőn választhatók ki. A RaidProtect létre is hozhatja helyetted az átnevezési szerepkört.
+- [A RaidProtect által engedélyezett szavak](./features/automod.md#discord-words): a Discord által tévesen blokkolt szavak listái, amelyeket a Megjelölt szavaknál jelölhetsz be. Az első a francia „retard” szót (jelentése „késés”) és alakjait engedélyezi.
+- [Példák](./features/automod.md#rules-settings): ha egy átengedendő üzenet blokkolódik, a képernyő megnevezi az ezt okozó szót vagy regexet.
+- [Automod](./features/automod.md): a szűrők új sorrendben jelennek meg (Képek, Fájlok, Üzenetek, Más szerverek, Tagprofilok, A Discord szűrői), és minden kész szabálynak saját ikonja van. A „Névsor elejére törekvő nevek” szabály neve mostantól „Hoisting”.
+- [Automatikus átnevezés](./features/automod.md#profile-rename) <span className="badge-premium">Prémium</span>: amikor egy profilszabály karanténba tesz egy tagot, a RaidProtect kijavítja a becenevét (szimbólumok az elején, stilizált betűk, más ábécék). Szabályonként kapcsolható be.
+- [A RaidProtect által alkalmazott szabályok](./features/automod.md#rules-raidprotect) <span className="badge-premium">Prémium</span>: ha a Discordnál betelnek a helyek, vagy egy szabálynak túl sok kivétele van, a RaidProtect maga alkalmazza.
+- Egy profilszabálynak [saját mentesített szerepkörei](./features/automod.md#profile-raidprotect) is lehetnek <span className="badge-premium">Prémium</span>.
+- [Naplók](./features/logs.md#families): emoji létrehozásakor vagy módosításakor a képe megjelenik a napló mellett.
+- Az utolsó javítások a következő napok AutoMod-újdonságaihoz: [17](#3-11-0), [19](#3-13-0) és [20](#3-14-0).
+- Javítások a gyorsabb működésért és a hibák elkerüléséért.
+
+## 3.14.0 Tagprofilok (2026. 12. 20.) {#3-14-0}
+
+Az adventi naptár 20. napján az AutoMod a tagok nevére is figyel.
+
+- [Tagprofilok](./features/automod.md#profile): karanténba teheted azokat a tagokat, akiknek a neve problémás (szimbólumok a lista elejére kerüléshez, speciális karakterek, más ábécék, tetszőleges szavak vagy regexek), a `/settings` > Védelem > Automod > Tagprofilok menüpontban.
+- A RaidProtect a profilszabályaidat abba az egyetlen profilszabályba helyezi, amelyet a Discord szerverenként elfogad: a Discord maga alkalmazza őket. Kész szabályok: névsor-elejére törekvő nevek, speciális karakterek, engedélyezett ábécék.
+- Az [átnevezési szerepkör](./features/automod.md#profile-common) odaadható a karanténba tett tagoknak, hogy kijavítsák a becenevüket, és a név kijavítása után visszavonódik. A szó- vagy regexszabály szankciót is kiszabhat.
+- [Legtöbbet blokkolt szavak](./features/automod.md#discord-words) <span className="badge-premium">Prémium</span>: a Discord listáinak az a 20 szava, amely az elmúlt 30 napban a legtöbb üzenetet blokkolta, egy kattintással engedélyezhetően.
+- Egy [üzenetszabály](./features/automod.md#rules-add) mostantól egyszerre tartalmazhat szavakat és legfeljebb 10 regexet. Egy szerveren legfeljebb 25 üzenetszabály és 10 profilszabály lehet. <SuggestionLink id="617" />
+- A kész [Hivatkozások](./features/automod.md#rules-catalog) szabály a `https://` nélkül írt hivatkozásokat is elkapja, ha a csalások által leggyakrabban használt domainkiterjesztésekre mutatnak.
+- Ha a Discordnál betelnek a helyek, a szabálylista megmondja, mely szabályoknál vannak, és hogyan szabadíthatsz fel egyet.
+- [Naplók](./features/logs.md): amikor a RaidProtect szankció nélkül töröl egy üzenetet, például a HoneyPot szankció előtti késleltetése alatt, a törölt üzenet naplója ezt jelzi, és megadja az okot.
+- Javítások a gyorsabb működésért és a hibák elkerüléséért.
+
+## 3.13.0 Az AutoMod szabályai (2026. 12. 19.) {#3-13-0}
+
+Az adventi naptár 19. napján saját AutoMod-szabályokat írhatsz az üzenetekre, és egy új napló követi a csatornák sorrendjét.
+
+- [Üzenetek](./features/automod.md#rules): blokkolj szavakat, regexeket vagy a RaidProtect kész szabályait (ábécék, zalgo, láthatatlan karakterek, hivatkozások, emojik, formázás) a `/settings` > Védelem > Automod > Üzenetek menüpontban. <SuggestionLink id="347" />
+- Legfeljebb 100 szabály, amelyeket a Discord AutoModja alkalmaz az üzenet elküldése előtt. A RaidProtect abba a 6 szószabályba helyezi el őket, amelyet a Discord szerverenként elfogad.
+- Minden szabálynak saját engedélyezett szavai, mentesített szerepkörei és csatornái, a szerzőnek szóló üzenete és szankciója van.
+- A Discordban már létrehozott szószabályok [átvehetők](./features/automod.md#rules-adopt) és a RaidProtectből kezelhetők.
+- A RaidProtect minden szabályt [mentés előtt ellenőriz](./features/automod.md#rules-checks): példákon teszteli, és figyelmeztet, ha hétköznapi üzeneteket blokkolna.
+- A [kész szabályok](./features/automod.md#rules-catalog) a Prémium szervereken maguktól frissülnek, a többin egy gombbal.
+- [Naplók](./features/logs.md#families): új napló, amikor valaki átrendezi a csatornákat, az áthelyezett csatornákkal (legfeljebb 15), a Technikai családban.
+- A naplóban említett tagok a nevükkel jelennek meg, akkor is, ha nem látják a naplócsatornát, vagy épp most hagyták el a szervert. Soha nem kapnak értesítést. A meghívók kódként jelennek meg.
+- [Mentések](./features/backup.md#modes): új mód, az „Újralétrehozás és helyreállítás”, amely törlés nélkül állítja vissza a neveket, a jogosultságokat és a sorrendet. A visszaállítás összefoglalója a RaidProtect-naplókba kerül.
+- Javítások a gyorsabb működésért és a hibák elkerüléséért.
+
+## 3.12.0 Mentések (2026. 12. 18.) {#3-12-0}
+
+Az adventi naptár 18. napján a RaidProtect elmenti a szervered szerkezetét, és néhány kattintással visszaállítja.
+
+- [Mentések](./features/backup.md): a `/backup` rögzíti a kategóriákat, csatornákat, szerepköröket, csatornajogosultságokat, szerverbeállításokat, emojikat, matricákat és hangokat. A `/settings` > Eszközök > Mentések menüpontból is megnyitható. <SuggestionLink id="98" />
+- 1 mentés Prémium nélkül, 5 a Prémiummal, a törlésükig megőrizve. Mindegyik átnevezhető, törölhető, és megmutatja, mi változott azóta a szerveren.
+- [Visszaállítás](./features/backup.md#restore) kötelező előnézettel, két módban: a hiányzó újralétrehozása, vagy a szerver cseréje (a szerver nevét be kell másolni). Az „Elemek” menü csak a kiválasztott szerepköröket, csatornákat és kategóriákat állítja vissza.
+- A RaidProtect azon beállításai, amelyek egy újra létrehozott csatornát vagy szerepkört céloztak, követik azt (jail-szerepkör, naplócsatornák, captcha…).
+- [Ki állíthat vissza](./features/backup.md#access): alapértelmezés szerint csak a tulajdonos. Megnyithatja az adminisztrátorok előtt.
+- Az utolsó 10 visszaállítás [előzményei](./features/backup.md#history), és naplók a létrehozott, törölt és visszaállított mentésekről.
+- Javítások a gyorsabb működésért és a hibák elkerüléséért.
+
+## 3.11.0 AutoMod Discord (2026. 12. 17.) {#3-11-0}
+
+Az adventi naptár 17. napján a Discord AutoMod szűrői a RaidProtectből állíthatók be.
+
+- [A Discord szűrői](./features/automod.md#discord): a Discord AutoMod szűrői (említésspam, spam és megjelölt szavak) a `/settings` > Védelem > Automod > A Discord szűrői menüpontból állíthatók be.
+- Említésspam: az adott számnál (1 és 50 között) több említést tartalmazó üzenet blokkolva lesz, a Discord említésraid-felismerésével együtt. <SuggestionLink id="537" /> <SuggestionLink id="125" />
+- Megjelölt szavak: válaszd ki a Discord listáit és az engedélyezendő szavakat.
+- Minden szűrőnél: kivett szerepkörök és csatornák, a szerzőnek megjelenített üzenet, riasztási csatorna és RaidProtect-szankció (figyelmeztetés, időkorlát, némítás, jail, kirúgás, softban vagy kitiltás). <SuggestionLink id="614" />
+- A Discordban már beállított szűrőt a beállításaival együtt átvesszük, soha nem írjuk felül. A módosítások mentéskor kerülnek a Discordhoz.
+- Új Discord-komponensek: a színválasztó az [üdvözlőüzenet színeihez](./features/onboarding.md#welcome-color), valamint „...” menük a [`/display`](./features/display.mdx#edit), az [`/alt`](./features/alt-accounts.md), a [dupla fiók riasztások](./features/alt-accounts.md#alerts) és a [szankció adatlapja](./features/sanctions.mdx#info) esetében.
+- Javítások a gyorsabb működésért és a hibák elkerüléséért.
+
+## 3.10.0 Rosetta Update (2026. 12. 16.) {#3-10-0}
+
+Az adventi naptár 16. napján a RaidProtect a Discord összes nyelvén elérhetővé válik, a szálak antispamjával együtt. A részletek [a cikkünkben](/blog/3.10.0-rosetta-update) olvashatók.
+
+- [Nyelvek](./language.md): a RaidProtect a Discord összes nyelvén elérhető, vagyis 19-cel több nyelven, összesen 30-on. Újak a bolgár, a koreai, a horvát, a dán, a finn, a görög, a hindi, a magyar, az indonéz, a litván, a holland, a norvég, a lengyel, a román, az orosz, a svéd, a cseh, a thai és az ukrán.
+- A szerver nyelvét a `/settings` „**Általános**” lapján vagy a `/setup` közben választhatod ki, két menüből (latin betűs nyelvek, más írásrendszerek), minden nyelv a zászlajával.
+- A weboldalra mutató hivatkozások a szerver nyelvén nyílnak meg.
+- Az üdvözlőkártya megjeleníti a cirill és a görög betűvel írt neveket.
+- A szálak [antispamja](./features/anti-spam.mdx#threads): az a tag, aki rövid idő alatt túl sok szálat vagy fórumbejegyzést hoz létre, a választott szankciót kapja. A sorozat szálai törlődnek, ahogy azok is, amelyeket a következő 5 percben hoz létre.
+- A küszöb 60 másodpercenként 3, 5, 10 vagy 20 szál (alapértelmezés szerint 5). Minden szankció lehetséges (alapértelmezés szerint jail), vagy csak a szálak törlése.
+- A `/settings` „**Védelem**” > Antispam > „**Szálak és bejegyzések**” menüpontban kapcsolható be. Az antispam által figyelmen kívül hagyott csatornák, szerepkörök és tagok itt is érvényesek (a szál a csatornáját vagy fórumát követi), és a „**Szálak kezelése**” jogosultság staffnak számít.
+- Az [antispam naplói](./features/anti-spam.mdx#logs) felsorolják, mi lett törölve, és azt is megmondják, mit nem sikerült törölni és miért.
+- A szerver tulajdonosát az antispam és az automod soha nem célozza, még akkor sem, ha szerepkörök vagy tagok figyelmen kívül vannak hagyva.
+- [Naplók](./features/logs.md): a `/settings` „**Moderálás**” > „**A szerver naplói**” menüpontban egy család több naplótípusa egyszerre küldhető másik csatornába.
+- A naplóval együtt küldött fájlok, például a tömeges törlés üzeneteinek listája, magához a naplóhoz csatolódnak.
+- Javítások a gyorsabb működésért és a hibák elkerüléséért.
+
+## 3.8.1-től 3.9.0-ig Adventi naptár, 2026. december, 2. rész {#3-8-1}
+
+A 12. napi [Logging Update](#3-8-0) után az adventi naptár napi egy újdonsággal folytatódik. Az 1.–11. nap az [1. részben](#3-7-0) található.
+
+- **15. nap (12. 15.), 3.9.0, a meghívók antispamja**:
+  - [Antispam](./features/anti-spam.mdx#invites) a meghívókhoz: az a tag, aki rövid idő alatt túl sok meghívót hoz létre, a választott szankciót kapja. A sorozat meghívói törlődnek, ahogy azok is, amelyeket a következő 5 percben hoz létre.
+  - A küszöb 60 másodpercenként 3, 5, 10 vagy 20 meghívó (alapértelmezés szerint 5), vagy bármilyen szám 2 és 50 között. Minden szankció lehetséges (alapértelmezés szerint jail), vagy csak a meghívók törlése.
+  - A botokat (meghívókövetés, partnerségek) alapértelmezés szerint figyelmen kívül hagyja, de a tagokhoz hasonlóan számolhatók.
+  - A `/settings` „**Védelem**” > Antispam > „**Meghívók**” menüpontban vagy a [`/invites`](./features/invites.md) parancsból kapcsolható be. Az antispam által figyelmen kívül hagyott csatornák, szerepkörök és tagok itt is érvényesek.
+  - Több beállításmódosítás kerül a RaidProtect naplóiba, az előtte és utána értékkel.
+  - Ha a RaidProtectnek nincs naplócsatornája, és nem tud létrehozni egyet, a szerver biztonsági riasztási vagy közösségi frissítési csatornájába ír, és elmagyarázza, hogyan választhatsz ki egyet.
+  - Javítások a gyorsabb működésért és a hibák elkerüléséért.
+- **14. nap (12. 14.), Szervercímke szerepkör és ScamLens**:
+  - [Szervercímke szerepkör](./features/tag-role.md#tiers): **szintek** minden szerveren. Aki megtartja a szerver címkéjét, idővel további szerepköröket kap, mindegyiket az általad választott idő után (legfeljebb 1 év). Ingyenesen 1 szint jár a címke szerepköre mellett, a **Prémiummal** 4. A szinteket a `/tagrole` „**Szintek**” sorából állíthatod be. Összeadódhatnak vagy lecserélhetik egymást, ahogy kéred. <SuggestionLink id="520" />
+  - <span className="badge-premium">Premium</span> [Szintek bejelentése](./features/tag-role.md#tiers): egy üzenet megemlíti a tagot, amikor szintet lép.
+  - Türelmi idő: ha egy tag leveszi a címkét, 30 másodpercig vagy 1 percig megtartja a szerepköreit, a **Prémiummal** akár 1 óráig. Ha időben visszateszi a címkét, semmi sem változik.
+  - Új [„**Tag régisége**”](./features/tag-role.md#seniority) gomb: add meg, mióta viseli a tag a címkét. Megkapja az elért szinteket, és elveszíti azokat, amelyeket már nem ér el.
+  - Ha a RaidProtect már nem tudja kezelni a Szervercímke szerepkört (elvett „**Szerepkörök kezelése**” jogosultság, a sajátja fölé helyezett vagy törölt szerepkör), a Szervercímke szerepkör kikapcsol, és a naplóid megmondják, miért.
+  - [ScamLens](./features/scam-images.md): incidensenként egyetlen napló egy átverésnél, minden törölt üzenetnél frissítve, a szankcióval együtt, amikor megszületik.
+- **13. nap (12. 13.), ScamLens**:
+  - Az ismert átveréshez hasonlító, de bizonytalan képet szankció nélkül törli a bot, és a napló megmutatja a képet.
+  - A küldés után több mint 15 perccel felismert átverés kártyája megmondja, ki küldte, hol, melyik listából, törölték-e az üzenetet, és miért nem volt automatikus szankció. A „**Szankcionálás**” és a „**Kihagyás**” gomb az alkalmazandó szankció fölött áll.
+  - [Naplók](./features/logs.md): az egy csatornába tartozó naplók egyetlen üzenetben érkeznek, az azonos gombok pedig csak egyszer jelennek meg.
+  - [Antispam](./features/anti-spam.mdx): az egyéni szankcióidő 5 helyett már 1 percig lemehet. <SuggestionLink id="613" />
+  - A „**Küldés a captchához**” a [`/sanctions search`](./features/sanctions.mdx#search) és a `/sanctions clear` egyik típusa lesz, valamint a `/modview` szankciómenüjének egyik lehetősége, ha a captcha aktív.
+  - A `/sanctions stats` és az `/invites` ranglistái a megemlítés után a felhasználónevet is mutatják.
+  - Az üdvözlőkártya megjeleníti a hindi, thai és koreai neveket.
+  - Javítás:
+    - A ScamLens [azonnali szankciója](./features/scam-images.md#sanction) újra érvénybe lép, amint egy átverős képet felismer.
+    - Softban, az antiraid kirúgási naplói, a szálakban és a rejtett csatornákban lévő menük, valamint a `/clear` késleltetett törlése.
+
+## 3.8.0 Logging Update (2026. 12. 12.) {#3-8-0}
+
+A Prémium szervereken zajlott nyilvános béta után a Logging Update minden szerverre megérkezik. A jelenlegi naplócsatornáid addig is megkapják a naplóikat, amíg le nem cseréled őket a [naplóbeállításokban](./features/logs.md#config). A részletek [a cikkünkben](/blog/3.8.0-logging-update) olvashatók.
+
+- Új [szervernaplók](./features/logs.md) öt családban: technikai (szerver, csatornák és szerepkörök), tagok, üzenetek, hangcsatorna, emojik és reakciók. Minden családnak saját csatornája van, és minden típus kikapcsolható vagy [máshová küldhető](./features/logs.md#config). <SuggestionLink id="466" /> <SuggestionLink id="395" />
+- Minden napló a szerzőjével kezdődik („@moderátor létrehozta a #általános csatornát.”), és megmutatja a módosítás előtti és utáni állapotot, a jogosultságokat is beleértve.
+- Új naplótípusok: webhookok, integrációk, hozzáadott vagy eltávolított botok a szerepkörükkel, kitűzött üzenetek, eltávolított inaktív tagok, boostok, becenevek, emojik, matricák, a hangpult hangjai és reakciók.
+- A törölt üzenet naplója megmondja, ki törölte. A módosított üzenet megmutatja a módosítás előtti és utáni állapotot, hosszú üzenetnél csak a megváltozott sorokkal. <SuggestionLink id="189" />
+- Hangcsatorna-naplók: a munkamenet időtartama a távozáskor, valamint a csapat műveletei (némítás, süketítés, áthelyezés, leválasztás) a végrehajtójukkal.
+- Három [naplóformátum](./features/logs.md#format): Alapértelmezett, Keretes és Kompakt.
+- Új naplótípusok: a Discord AutoMod-szabályai, ütemezett események és az érdeklődő tagok, színpadi csatornák és felszólalások, a tagok avatarjai és az átrendezett szerepkörök.
+- Az auditnaplóból származó naplók megjelenítik a művelet végrehajtója által megadott indokot.
+- A naplók „**Szerepkör**”, „**Csatorna**” és „**Emoji**” gombjai megnyitják a [`/roleinfo`](./features/utilities.mdx#roleinfo), a [`/channel info`](./features/utilities.mdx#channel-info) és az [`/emojis info`](./features/utilities.mdx#emojis-info) adatlapjait.
+- Új „**Üzenetek a szerveren**” négyzet a [jelentésekben](./features/reports.md): a jelentés szála átveszi a csatorna legutóbbi üzeneteit, a törölt üzeneteket is beleértve.
+- A **Prémiumnak** fenntartva: a Kompakt formátum, a hangcsatorna-naplók (a színpadi csatornákat is beleértve), a reakciók és az eseményre érdeklődő tagok naplói, a törölt üzenetek mellékleteinek másolata, [24 óra üzenet a memóriában](./features/logs.md#cache) 30 perc helyett, és legfeljebb 15 naplócsatorna 3 helyett.
+- A szervernaplók a [`/settings`](./features/logs.md#config) parancsban állíthatók: **Moderálás** > **A szerver naplói**, a formátummal a képernyő tetején. A RaidProtect naplócsatornái (Általános, Moderáció, Captcha) az **Eszközök** > **RaidProtect-naplók** alá kerültek.
+- A `/snipe` és a `/modview` snipe-része ugyanolyan messzire nyúlik vissza, mint a [memóriában lévő üzenetek](./features/logs.md#cache) (30 perc, Prémiummal 24 óra), egy óra helyett.
+- A [ScamLens](./features/scam-images.md) jobban feltakarítja egy átverős képspam maradékait.
+- Captcha: a „**Nehézség**” ablakban kiválaszthatod, [mely feladatokat kínálja](./features/captcha.md#difficulty) az Activity: „**Puzzle**”, „**Pontok összekötése**” vagy mindkettőt. <SuggestionLink id="84" />
+- Captcha: ha az Activity nem nyílik meg, az „**Ellenőrzés**” gombra kattintva újra megkapod a [böngészős ellenőrzés](./features/captcha.md#fallback) linkjét, másolandó kód nélkül.
+- A `/modview` jelzi, ha egy tagnak újra el kell végeznie a captchát.
+- A **Sanction User** jobb klikkes menü egy boton csak a kitiltást, a softbant, a kirúgást és az időkorlátot kínálja fel.
+- Javítás:
+  - A captcha kirúgási indoka megmondja, hogy lejárt-e a határidő, vagy elfogytak-e a próbálkozások.
+  - A jail vagy a mute többé nem oldódik fel túl korán, ha a tagon még fut egy másik, ugyanilyen típusú szankció.
+  - Egy szerver, amelyről a RaidProtect kilépett, ideiglenes szankciója többé nem marad függőben.
+  - A **Sanction User** jobb klikkes menü magán a RaidProtecten érthető üzenetet jelenít meg.
+
+## 3.7.X Adventi naptár, 2026. december, 1. rész {#3-7-0}
+
+December 1. óta naponta egy újdonságot adunk ki: ez a RaidProtect adventi naptára. Itt van az 1.–11. nap, a 3.7.0-tól a 3.7.12-es verzióig. A 12. nap a [Logging Update](#3-8-0).
+
+- **11. nap (12. 11.), captcha és üdvözlés**:
+  - Új [`/reverify`](./features/captcha.md#reverify) parancs és **Küldés a captchához** jobb klikkes menüpont egy tagnál: elveszíti a szerepköreit, újra elvégzi a captchát, és az ellenőrzés után visszakapja őket. Minden szerveren elérhető. <SuggestionLink id="556" /> <SuggestionLink id="33" />
+  - [Emlékeztető az ellenőrizetlenek számára](./features/captcha.md#reminder) (**Prémium**): a választott napokon a RaidProtect megemlíti a **@Nem ellenőrzött** szerepkört a captcha csatornájában, majd törli az üzenetet, hogy értesítse azokat, akik még nem oldották meg.
+  - A captcha [kirúgás előtti határideje](./features/captcha.md#timeout): legfeljebb 1 óra, **Prémiummal** 24 óra. 15 percen túl a képernyő kéri a Privát üzenetek zárolásának bekapcsolását. <SuggestionLink id="590" />
+  - Üdvözlő üzenet: új „**Az üdvözlés törlése, ha a tag gyorsan távozik**” [opció](./features/onboarding.md#welcome-mention), ha a tag 30 percen (**Prémiummal** 24 órán) belül elhagyja a szervert.
+  - Új [`{server.human_count}`](./features/onboarding.md#welcome-text) változó: a tagok száma a botok nélkül. Az üdvözlőkártya a tagsorszámban már nem számolja a botokat. <SuggestionLink id="610" />
+- **10. nap (12. 10.), szankciók**:
+  - Új [`/sanctions stats`](./features/sanctions.mdx#stats) parancs: a szerver szankciói 7 naptól 12 hónapig, grafikonnal, típusok szerinti megoszlással, a legaktívabb moderátorokkal és a legtöbbször szankcionált tagokkal. Időszakonként legfeljebb 2 000 szankcióig ingyenes, a **Prémiummal** 100 000-ig; az utolsó 7 nap mindig elérhető marad.
+  - Új `reason` opció a [`/sanctions search`](./features/sanctions.mdx#search) parancson: a szankciót az indokának egy szava alapján találod meg.
+  - „**Átalakítás jaillé**” gomb egy folyamatban lévő kitiltásnál: a kitiltás feloldódik, a tag pedig [visszatérésekor jailbe kerül](./features/sanctions.mdx#ban-to-jail). <SuggestionLink id="606" />
+  - A [`/sanctions clear`](./features/sanctions.mdx#clear) elfogadja a `/sanctions search` szűrőit: típus, moderátor, moderátortípus és állapot. <SuggestionLink id="612" />
+  - A [nyilvános modlog](./features/transparency.md#modlog) többé nem értesíti sem a szankcionált tagot, sem a moderátort.
+  - [Automod](./features/automod.md#files-ignored), Fájlkiterjesztések szűrő: kivételek szerepkörönként és tagonként. A csatornánkénti szabályok egyetlen választóból adhatók hozzá, módosíthatók és távolíthatók el.
+  - Javítás: az [egyéni képlista](./features/scam-images.md#delete-list) újra törölhető.
+- **9. nap (12. 09.), moderálás**:
+  - Új `public` opció a `/sanctions info`, a `/sanctions search` és a `/modview` parancson, valamint „**Nyilvánossá tétel**” gomb a válaszaik alatt: a válasz [megjelenik a csatornában](./features/sanctions.mdx#public), hogy az egész csapat láthassa az üzenetet. <SuggestionLink id="551" />
+  - Új [`/sanctions clear`](./features/sanctions.mdx#clear) parancs: ürítsd ki egy tag szankciótörténetét, vagy az egész szerverét (csak a tulajdonos). A még folyamatban lévő szankciók (kitiltások, jailek, némítások…) megmaradnak. <SuggestionLink id="548" />
+  - [Lakat a becenéven](./features/sanctions.mdx#jail-nickname): a jailben lévő tag beceneve előtt egy 🔒 áll, amelyet a kiengedéskor eltávolítunk. A `/settings` parancs Jail képernyőjén kapcsolható be. <SuggestionLink id="602" />
+  - [Automod](./features/automod.md): a kikapcsolt szűrő (képek, más szerverekre való hivatkozások, fájlkiterjesztések) mostantól jelzi ezt a képernyője alján, egy bekapcsoló gombbal.
+  - Javítás: a raidhullám által captchához visszaküldött tag az ellenőrzése után már nem kap második üdvözlő üzenetet.
+- **8. nap (12. 08.)**:
+  - Új [„**Hierarchia**”](./setup.md#hierarchy) képernyő a `/settings` „**Általános**” lapján: azok a szerepkörök, amelyeket a RaidProtect nem tud sem megadni, sem elvenni, sem szankcionálni, és hogy miért.
+  - Az [anti-spam](./features/anti-spam.mdx#config) menüvé válik, spamtípusonként egy-egy elemmel. Az üzenetek az első; az alapértelmezett időtartam és a szankció nyilvános üzenete a saját képernyőjére kerül. A „**Kihagyás**” alatt a képernyő jelzi, hogy a csapat a jogosultságai miatt mentesül-e.
+  - Új `delete-invites` opció a `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` és `/tempjail` parancsokon, és új négyzet a jobb klikkes Sanction User ablakban: a RaidProtect a szankció alkalmazása után [törli a tag által létrehozott meghívókat](./features/sanctions.mdx#delete-invites). A szankció naplója megadja a törölt meghívók számát.
+  - <span className="badge-premium">Prémium</span> Vagy automatikusan a választott szankciók után, a Discordról végrehajtott kitiltásokat és kirúgásokat is beleértve. A szankciók „**A szankcionált tag takarítása**” sora ezt a beállítást és a kitiltáskor törölt üzeneteket fogja össze.
+  - Az egyéni URL megjelenik a [legtöbbet használt meghívók](./features/invites.md#stats) között, amint használták.
+  - <span className="badge-premium">Prémium</span> [Automatikus meghívókorlát](./features/invites.md#auto-limit) az `/invites` parancsban (999, 990 vagy 950): ezen túl a legrégebbi és legkevésbé használt meghívók törlődnek. Már nem tesztelés alatt áll.
+- **7. nap (12. 07.), meghívók**:
+  - Új [`/invites`](./features/invites.md) parancs: a szerver meghívói a Discord 1 000-es korlátjához képest, a lejáró vagy már felhasznált meghívók arányával, a 3 legtöbbet használt meghívóval és a 3 fő létrehozóval, meghívott személyek vagy létrehozott meghívók szerint rangsorolva.
+  - A létrehozott meghívók [grafikonja](./features/invites.md#chart) az elmúlt 15 napra, a törölt meghívókat is beleértve.
+  - [Hozz létre speciális meghívókat](./features/invites.md#create): kínált vagy egyéni lejárat és felhasználásszám, ideiglenes tagság, érkezéskor adott szerepkörök, valamint egy felhasználólistának (azonosítók vagy fájl) fenntartott meghívók.
+  - A meghívó soha nem ad érzékeny jogosultságokkal rendelkező szerepkört (adminisztrátor, kezelés, moderálás…).
+  - A [ScamLens](./features/scam-images.md#working) az üzenet szerkesztésekor hozzáadott képeket is elemzi.
+  - Javítás: az [anti-spam](./features/anti-spam.mdx) üzenetenként legfeljebb 2 linket számol, és a több linket tartalmazó üzenet már önmagában nem váltja ki a linkküszöböt.
+- **6. nap (12. 06.), információs adatlapok**:
+  - Új [`/roleinfo`](./features/utilities.mdx#roleinfo) parancs: minden egy szerepkörről, a csatornák felülbírálásaiban kapott veszélyes jogosultságokat is beleértve. A moderátorok azokat a RaidProtect-beállításokat is látják, amelyek használják, valamint egy riasztást, ha a RaidProtect felett van, vagy mindenki megemlítheti. <SuggestionLink id="224" />
+  - Új [`/channel info`](./features/utilities.mdx#channel-info) parancs: ki látja a csatornát, az egyes szerepkörök felülbírálásai (a veszélyes jogosultságok félkövérrel), egy riasztás, ha az @everyone veszélyes jogosultságot kapott benne, és a RaidProtect modulok, amelyek használják.
+  - Új [`/emojis info`](./features/utilities.mdx#emojis-info) parancs: egy emoji a szerverről, egy másik szerverről vagy alapértelmezett, azzal, hogy ki adta hozzá, mely szerepkörök számára van fenntartva, és hány hely maradt a szerveren.
+  - Új [`/emojis roles`](./features/utilities.mdx#emojis-roles) parancs: válaszd ki, mely szerepkörök használhatnak egy emojit, vagy az összes szerepkört néhány kivételével.
+- **5. nap (12. 05.), captcha**:
+  - Új [captcha a Discordon belül](./features/captcha.md#keypad), az Activity nélkül: a tag egy összekevert számbillentyűzeten beírja a képen látható kódot.
+  - Új feladat az [Activityben](./features/captcha.md#activity): a pontok sorrendben való összekötése, az ujj felemelése nélkül.
+  - A captcha jobban ellenáll a támadásoknak, és a sikeres ellenőrzés naplója megadja az elvégzett feladatot és a ráfordított időt.
+  - A captcha üzenete automatikusan újra elküldésre kerül, ha törölték.
+  - Javítás: az @everyone többé nem adható [automatikus szerepkörként](./features/onboarding.md#autorole), sem az érkezőknek, sem a botoknak (a Discord minden érkezéskor hibával elutasította).
+- **4. nap (12. 04.), az üdvözlő üzenet átdolgozása**:
+  - Új [Megjelenés](./features/onboarding.md#welcome-look) ablak: az üzenet beágyazásként vagy a Discord új elrendezésében, és az üdvözlőkártya háttere (RaidProtect-színátmenet, világos vagy sötét egyszínű, vagy tetszőleges szín a **Prémiummal**).
+  - [Több üdvözlőszöveg](./features/onboarding.md#welcome-text), amelyek közül minden érkezéskor véletlenszerűen húz a rendszer: 2, vagy a **Prémiummal** 4.
+  - Új `{user.created}` változó: az érkező fiókjának létrehozási dátuma.
+  - [A szerverútmutató gombjai](./features/onboarding.md#welcome-buttons): a Szerverútmutatód műveletei egykattintásos gombokká válnak.
+  - A szöveg nem kötelező: a kártya önmagában is elküldhető.
+  - A tag megemlítése az új [Beállítások](./features/onboarding.md#welcome-mention) ablakban állítható.
+- **3. nap (12. 03.)**:
+  - [Automod](./features/automod.md), Más szerverek szűrő: a [szerverlisták](./features/automod.md#servers-lists) saját képernyőt kaptak, a **Prémiummal** listánként 25 hellyel több (25 helyett 50).
+  - Új [listakapcsolók](./features/automod.md#servers-switches): a Discord által **hitelesített szerverek** és a **10 000-nél több tagú szerverek** engedélyezése, a **18+ szerverek** és az **1 000-nél kevesebb tagú szerverek** elutasítása. A két tagszám-küszöb a **Prémiummal** testreszabható.
+  - [ScamLens](./features/scam-images.md): a képkatalógus minden listájának [saját szankciója](./features/scam-images.md#list-sanction) van (**Prémium**).
+  - A Discord AutoModja: a [szankciók](./features/sanctions.mdx#working) indoka megnevezi a kiváltott szabályt, és idézi a blokkolt részletet. A Discord által már blokkolt üzenet többé nem törlődik másodszor, és a szűrőink csak akkor szankcionálják, ha az ő szankciójuk súlyosabb.
+  - Gyorsparancsok a `/settings` parancsban: a „**Hozz létre egyet nekem**” több csatorna- és szerepkörválasztón is megjelenik, és az érzékeny jogosultságai miatt elutasított szerepkör egy kattintással javítható a „**Jogosultságok elvétele**” gombbal.
+  - A „**A captcha tesztelése**” gomb a Captcha képernyő tetején megnyitja az [Activityt tesztmódban](./features/captcha.md#test-mode).
+- **2. nap (12. 02.), a captcha frissítése**:
+  - A klasszikus captcha vége: az egész ellenőrzés az [Activity puzzle-jén](./features/captcha.md#activity) keresztül zajlik, az interaktív captchán. A még a régi captchán lévő szerverek automatikusan átállnak rá, megtartva a beállításaikat, és magyarázó üzenetet kapnak a naplóikban. A részletek [a cikkünkben](/hu/blog/3.7.0-interactive-captcha) olvashatók.
+  - [Ha az Activity nem nyílik meg](./features/captcha.md#fallback), a tag a böngészőjében is ellenőrizheti magát, egy olyan oldalon, amely a Discord proxyján megy át.
+  - Új beállítás az [Activity hozzájárulásához](./features/captcha.md#consent): kikapcsolva, az EGT-tagoktól kérve vagy mindenkitől kérve.
+  - A **@Nem ellenőrzött** szerepkör jogosultságaira és az általa látott csatornákra vonatkozó, [a Captcha képernyő riasztásai](./features/captcha.md#alerts) rendben lévőként megjelölhetők.
+  - A captcha [kirúgás előtti határideje](./features/captcha.md#timeout) által tervezett kirúgások többé nem vesznek el a bot újraindulásakor.
+  - Az [anti-spam](./features/anti-spam.mdx) elnézőbb a Discordról küldött GIF-ekkel.
+  - A legtöbb régebbi parancs átáll a beágyazásokról a Discord V2-es komponenseire.
+- **1. nap (12. 01.)**:
+  - [Automod](./features/automod.md), Más szerverek szűrő: új [Kivételek](./features/automod.md#servers-ignored) képernyő. A csatornákon kívül a szűrő szerepköröket és tagokat is figyelmen kívül hagyhat, minden szerveren.
+  - A [szankciók](./features/sanctions.mdx#config) beállítóképernyője tömörebb: a beállításai a „**Szinkronizálási beállítások**” és a „**Láthatósági beállítások**” alá kerültek.
+  - Javítás:
+    - [Anti-spam](./features/anti-spam.mdx): ugyanazon oldal több szakasza csak egyszer számít linknek, és a figyelmen kívül hagyott csatornákat a több csatornás spam észlelése is figyelmen kívül hagyja.
+    - A naplókhoz csatolt `.txt` fájlok megtartják az ékezeteiket és az emojijaikat.
+    - A [HoneyPot](./features/honeypot.md) és a [ScamLens](./features/scam-images.md) többé nem szankcionálja kétszer ugyanazt az üzenetet.
+    - Az [üdvözlő üzenet](./features/onboarding.md#welcome-buttons) többé nem romlik el, ha az egyik emojiját törölték.
+    - A `/joinlock` hibaüzenetei érthetőbbek.
+
+## Identity Update <span className="badge-experiment">Kísérleti</span> {#identity-update}
+
+:::info Kísérleti fázis
+Az Identity Update kísérleti fázisban van, és már elérhető a bétában. A tartalma még változhat.
+:::
+
+- Új [`/alt`](./features/alt-accounts.md#alt) parancs és [többes fiókok](./features/alt-accounts.md): kapcsold össze ugyanannak a személynek a fiókjait, válaszd ki a fő fiókját, és a szankciói (kitiltás, kirúgás, mute, jail, időkorlát, softban) kiterjednek a kapcsolt fiókokra. Ha az egyiknél feloldod a szankciót, mindegyiknél feloldódik. <SuggestionLink id="404" /> <SuggestionLink id="263" />
+- A [kapcsolt fiókok szankciói](./features/alt-accounts.md#modes) típusonként állíthatók, egy **Csapda** móddal és egy [kijátszás szankciójával](./features/alt-accounts.md#evasion) azon kapcsolt fiók számára, amely a szankció alatt érkezik vagy ír.
+- A szerveren nem lévő kapcsolt fiókok az érkezésükkor szankciót kapnak.
+- A csoportra kiterjesztett szankció a `/sanctions` és a `/modview` parancsban [csoportos szankcióvá](./features/alt-accounts.md#group-sanction) válik: egy lépésben visszavonható, törölhető vagy módosítható az összes fiókra.
+- A szankciók naplói megemlítik a kapcsolt fiókokat, egy „**Kapcsolt fiókok**” gombbal, amely a `/alt` panelre visz beágyazásos formátumban.
+- Új [Egy fiók személyenként](./features/alt-accounts.md#single-account) beállítás: a másodlagos fiókok karanténba kerülnek.
+- A [captcha](./features/captcha.md#activity-alts) felismeri a többes fiókokat: maga köti össze azokat a fiókokat, amelyekről biztos, hogy ugyanaz a személy használja őket, és felkínálja a csapatodnak a valószínű kapcsolatokat.
+- A [kapcsolt fiókok szankciói](./features/alt-accounts.md#modes) a **Prémiumnak** vannak fenntartva. Prémium nélkül a `/alt` korlátlanul köt össze és kérdez le fiókokat, és az Egy fiók személyenként beállítás elérhető marad.
+
+## 3.6.0 Shield Update (2026. 10. 28.) {#3-6-0}
+
+- Új **[DISCON](./features/discon.md)**: a szerver veszélyszintje öt fokozatban, egy kattintással állítható a `/discon` paranccsal vagy egy [csapatpanelről](./features/discon.md#panel). Minden szint automatikusan megszigorítja a szervert (ellenőrzés, captcha, privát üzenetek zárolása, RaidMode, zárolás), és egy [hangcsatorna](./features/discon.md#voice) mutatja az aktuális szintet.
+- [Anti-spam](./features/anti-spam.mdx) V3, a 3.5.0 óta már mindenkinél él:
+  - Új észlelőmotor: közel azonos duplikátumok, ismételt linkek, emojik és értelmetlen szöveg, flood, valamint a több csatornára szétterített spam.
+  - [Előbeállítások](./features/anti-spam.mdx#presets) és családonkénti szankciók, egy [haladó móddal](./features/anti-spam.mdx#advanced), amelyben minden kiváltót és annak [időtartamát](./features/anti-spam.mdx#duration) beállíthatod.
+  - Új [opció](./features/anti-spam.mdx#ignore) a nevükben „spam” szót tartalmazó csatornák figyelésére, amelyeket addig mindig figyelmen kívül hagyott. <SuggestionLink id="600" />
+- Új [megelőző lassított mód](./features/slowmode.md) (**Prémium**): a kiválasztott csatornák lassított módja magától igazodik az általad megadott üzenetforgalomhoz.
+- [Automod](./features/automod.md):
+  - Új [Más szerverek](./features/automod.md#servers) szűrő: meghívók, továbbított üzenetek, csatorna- vagy eseménylinkek és más szerverek címkéi, tiltólistával vagy engedélyezőlistával. [Figyelmen kívül hagyhat csatornákat és kategóriákat](./features/automod.md#servers-ignored), például a partnerségi csatornádat.
+  - Új [Fájlkiterjesztések](./features/automod.md#files) szűrő: tilts le kiterjesztéscsoportokat, vagy engedélyezz csak bizonyosakat, az egész szerveren vagy csatornánként, még akkor is, ha a fájlt más kiterjesztés alá álcázták. A csatornánkénti szabályok száma magasabb a **Prémium** szervereken. <SuggestionLink id="505" />
+  - A [ScamLens](./features/scam-images.md) [egyéni képkatalógusa](./features/scam-images.md#catalog) (**Prémium**) a saját átverős képeid blokkolásához.
+- Új [telepítővarázsló](./setup.md#wizard): szakaszról szakaszra vezetett folyamat, a szerverednek megfelelően javasolt védelmekkel, és egy auditelőnézettel a végén.
+- Új **antibot** a [Botok érkezése](./features/onboarding.md#bots) alatt: a szerverhez csatlakozó botoknak automatikusan adott szerepkörök és az engedély nélküli botok kirúgása, a [`/bypass bot`](./features/onboarding.md#bypass-bot) paranccsal pedig beengedhetsz egyet. <SuggestionLink id="244" />
+- Új **Karantén** szankció, amely szinkronban van a [Discord karanténjával](./features/sanctions.mdx#discord-quarantine).
+- Új [Intelligens kiváltás](./features/captcha.md#trigger) a captchához: a raidek mellett azokat az érkezőket is ellenőrzi, akiknek a fiókja gyanúsnak tűnik.
+- [A captcha Activityje](./features/captcha.md#activity): **Prémium** szerveren a szerver ikonja váltja fel a RaidProtect logóját.
+- [A captcha tesztelése](./features/captcha.md#test-mode) már nem kéri tesztmód bekapcsolását: a csapatod (tulajdonos, **Adminisztrátor** vagy **Szerver kezelése**) mindig rákattinthat az „**Ellenőrzés**” gombra a kipróbáláshoz, anélkül hogy bármilyen művelet végrehajtódna.
+- Új [RaidProtect-főoldal](./features/utilities.mdx#activity-home) az Activityben: a „**Launch**” gomb megnyitja a védelmeink demóit és a minijátékokat ranglistákkal, a szervereden és privát üzenetben is a bottal.
+- [Üdvözlő üzenet](./features/onboarding.md#welcome-buttons): minden gombnak lehet saját emojija.
+- [HoneyPot](./features/honeypot.md): új [szankció előtti türelmi idő](./features/honeypot.md#grace), amely időt hagy a jóhiszemű tagnak, hogy jelezze, tévedett.
+- [HoneyPot](./features/honeypot.md#sanction): a kitiltás és a jail lehet végleges.
+- A Discord AutoModja által blokkolt minden üzenet egy csendes [figyelmeztetést](./features/sanctions.mdx#working) hoz létre „Discord Automod” néven. Nem jár, ha a tag ugyanabban a pillanatban súlyosabb szankciót kap, és kikapcsolható a „**Figyelmeztetés az AutoMod által blokkolt üzenetekre**” beállítással (`/settings`, „**Moderálás**” lap, „**Szankciók**”).
+- A [`/lock` és az `/unlock`](./features/channel-lock.md#lock) egy egész kategóriát zárol és old fel, és a csatornái szinkronban maradnak. <SuggestionLink id="595" />
+- A [`/lock`, az `/unlock`](./features/channel-lock.md#lock) és a [`/slowmode`](./features/moderation.mdx#slowmode): új `silent` opció, hogy a csatornában közlemény nélkül hajtsd végre a műveletet.
+- Új beállítás a [kitiltáskor törölt üzenetekhez](./features/sanctions.mdx#ban-delete): az alapértelmezetten törölt előzmények a `/ban`, a `?ban` és a `/tempban` esetén. <SuggestionLink id="592" />
+- Az [`/unjail`](./features/moderation.mdx#unjail) megtagadja a karantén feloldását (minimális fiókkor, Discord), és megmondja, hogyan tehető meg. A jail lejárta nem veszi el a karanténban lévő tag szerepkörét.
+- Javítás:
+  - Az `/unlock` pontosan visszaállítja a zárolás előtti jogosultságokat, és a RaidProtect többé nem veszíti el a saját hozzáféréseit.
+  - Az `/auth` jelzi a kikapcsolt szerepkört ahelyett, hogy álmunkamenetet nyitna.
+  - A [jailbe](./features/moderation.mdx#jail) küldött tag le lesz választva a hangcsatornáról.
+  - A [captcha](./features/captcha.md) nem ellenőrzött szerepköre többé nem választható automatikus szerepkörnek.
+  - [Minimális fiókkor](./features/onboarding.md#minage-action): a jail karanténná válik, amely automatikusan feloldódik, amint a fiók eléri a megkövetelt kort. A folyamatban lévő karanténok igazodnak, ha módosítod a minimális kort: feloldódnak, ha csökken vagy ki van kapcsolva, meghosszabbodnak, ha nő.
+  - [Authentication Manager](./features/authentication-manager.mdx#manage-methods): átnevezhetsz egy Passkey-t.
+  - Az Authentication Manager [különálló jogosultsági szerepköre](./features/authentication-manager.mdx#strategies): az eredeti szerepkör csatornajogosultságai átkerülnek a 🔑 szerepkörre.
+  - Az [`/auth`](./features/authentication-manager.mdx#auth) egyetlen paranccsal több védett szerepkört ad meg egyszerre. <SuggestionLink id="601" />
+  - [`/auth`](./features/authentication-manager.mdx#logs-tab): a munkamenetek naplózásra kerülnek az Authentication Manager naplócsatornájában.
+  - A [`/snipe`](./features/moderation.mdx#snipe) figyelmeztet, ha az üzenetek gyorsítótárazása ki van kapcsolva, és felajánlja a bekapcsolását. A használata automatikusan bekapcsolja a gyorsítótárazást.
+  - Több napló hozzáadva.
+  - Az a tag, aki kiengedése után ismét beleesik a [HoneyPotba](./features/honeypot.md), újra szankciót kap.
+  - A [DISCON](./features/discon.md) csatornalétrehozó gombjai többé nem maradnak szürkék, ha a csatornákat kézzel törölték.
+  - [Minimális fiókkor](./features/onboarding.md#minage-action): a captcha érkezési naplója jelzi, ha egy tagot visszatartanak, és a `/bypass minage` megnevezi a ténylegesen alkalmazott műveletet.
+  - A RaidProtect jail vagy mute alkalmazása előtt ellenőrzi, hogy van-e joga egy szerepkörhöz és egy csatorna jogosultságaihoz.
+  - Az [anti-spam](./features/anti-spam.mdx) azokat az üzeneteket is számolja, amelyeket a [Más szerverek](./features/automod.md#servers) szűrő már törölt: aki ugyanazt a meghívót ismételten beilleszti, szankciót kap.
+  - Különféle javítások és fordításjavítások.
+
+## 3.5.0 Onboarding Update (2026. 10. 19.) {#3-5-0}
+
+- A **[`/settings`](./setup.md#settings)** átdolgozása: öt lapos irányítópult (Általános, Érkezések, Védelem, Moderálás, Eszközök), a Discord új felületével (V2-es komponensek) és beviteli ablakokkal a szöveget igénylő beállításokhoz. Egy **Új** jelvény jelzi az új beállításokat. A [Prémium](/hu/premium) beállítások láthatók maradnak: a Prémiumra csak a módosításukhoz van szükség. <SuggestionLink id="583" />
+- Érkezések:
+  - Új [üdvözlő üzenet](./features/onboarding.md#welcome-message), a tag nevére szóló üdvözlőkártyával, változókkal és gombokkal. Nem kerül elküldésre, amíg a RaidMode vagy a Join lock aktív, hogy ne üdvözöljük egy raid fiókjait. <SuggestionLink id="110" />
+  - Az [automatikus szerepköröknek](./features/onboarding.md#autorole) mostantól saját beállításuk van, a captchától elkülönítve, és több szerepkört is elfogadnak. Az ellenőrzés teljesítése után kapják meg őket. <SuggestionLink id="586" /> <SuggestionLink id="166" />
+  - A [minimális fiókkor](./features/onboarding.md#minage) [több műveletet](./features/onboarding.md#minage-action) kínál: a túl új fiók kirúgása, jailbe helyezése a megkövetelt korig, vagy egy captchán való megállítása, amelyet csak a kor elérése után tud megoldani. <SuggestionLink id="555" />
+  - Te választod ki az [Auto RaidMode](./features/raid-mode.md#action) reakcióját egy raid alatt: a meghívók blokkolása, az érkezők kirúgása (**Prémium**), captchára küldésük, vagy a raid végéig a captchánál való várakoztatásuk. Csak a meghívók blokkolásához kell még, hogy a Discord Közösség be legyen kapcsolva a szerveren.
+  - A [captcha](./features/captcha.md) új Panel [megjelenítési módot](./features/captcha.md#display-mode) és Automatikus vagy Mindig [kiváltást](./features/captcha.md#trigger) kapott. A beállítása jelzi azokat a csatornákat és szerepköröket, amelyekkel megkerülhető az ellenőrzés, egy gombbal a javításukhoz.
+  - Panel módban a captcha [a Discord elhagyása nélkül nyílik meg](./features/captcha.md#activity): a robotoknak nehezebb puzzle, a szervered színeivel. Ha egy eredmény kétséges, a csapatod jelentést kap, és eldönti, beengedi-e a tagot.
+  - Új [tesztmód](./features/captcha.md#test-mode): a csapatod elvégezheti a captchát a kipróbáláshoz, anélkül hogy bármilyen művelet végrehajtódna.
+- Védelem:
+  - Az [Authentication Manager](./features/authentication-manager.mdx) mostantól a `/settings` parancsban állítható be, és a hitelesítési oldalai le vannak fordítva.
+  - A [Privát üzenetek zárolása](./features/dm-lock.mdx) egy beviteli ablakban állítható.
+- Moderálás:
+  - Új [`/onduty`](./features/moderation.mdx#onduty) parancs és szolgálatban lévő szerepkör az elérhető moderátorok jelzésére.
+  - Új [`/display staff`](./features/display.mdx#staff) panelek a csapatcsatornáidba: szerepkör felvétele, szolgálatba állás, a hasznos parancsok emlékeztetője.
+  - A `/discord-sanctions` globális statisztikát jelenít meg, ha nincs megadva felhasználó.
+- Eszközök:
+  - Új [`/inviteinfo`](./features/utilities.mdx#inviteinfo) parancs. A `/userinfo` és az `/inviteinfo` a saját fiókodra is telepíthető, hogy bárhol használhasd őket.
+  - Új [`/privacy`](./features/utilities.mdx#privacy) parancs, és új **Üzenetek gyorsítótárazása** beállítás, amely ahhoz kell, hogy a [`/snipe`](./guides/malfunctions.md#snipe) megtalálja a törölt üzeneteket.
+  - A [`/feedback`](./features/utilities.mdx#feedback) diagnosztikát kínál, amikor anti-spam problémát jelentesz.
+- Általános:
+  - A RaidProtect mostantól [11 nyelven](./language.md) beszél, az olasz, a török, a vietnami, a japán, valamint az egyszerűsített és a hagyományos kínai megjelenésével. Alapértelmezés szerint [a szerver nyelvét követi](./language.md#follow). <SuggestionLink id="575" /> <SuggestionLink id="585" />
+  - Új [időzóna](./setup.md#timezone) a szerverhez, amelyet az átláthatósági összefoglalók használnak.
+  - Az [üzenetes parancsok](./guides/prefix.md) és a [jogosultságaik](./guides/prefix.md#permissions) két külön képernyőn állíthatók. A Discordban (Integrációk) beállított parancsjogosultságok a „Sanction User” menü (jobb klikk egy tagon) szankcióira is vonatkoznak.
+  - A [bot testreszabása](./setup.md#customize) (**Prémium**) mostantól a `/settings` parancsban állítható.
+- Különféle javítások és fordításjavítások.
+
+## 3.4.0 Antispam Update (2026. 07. 18.) {#3-4-0}
+
+- [Anti-spam](./features/anti-spam.mdx) V2:
+  - **Több csatornás spam**: külön szankció, ha a spam több csatornára terjed ki (alapértelmezés szerint Jail, legalább Időkorlát).
+  - Új **mellékletspam** [kiváltó](./features/anti-spam.mdx#triggers) (alapértelmezés szerint kikapcsolva).
+  - [Szimuláció](./features/anti-spam.mdx#simulation), hogy megértsd, miért kapott szankciót egy spam, vagy miért nem.
+  - A spamüzenetek mostantól **a szankciótól függetlenül törlődnek** (kitiltás, jail, mute, kirúgás vagy időkorlát).
+  - Az **anti-átverés szankció beállítható** az [anti-spam szankciómenüjéből](./features/anti-spam.mdx#triggers), és alapértelmezés szerint a [HoneyPot szankcióját](./features/honeypot.md#sanction) követi; az anti-átverés incidensek azonnal szankciót kapnak és naplózásra kerülnek. <SuggestionLink id="573" />
+  - Minden kiváltó külön kikapcsolható az új **Kikapcsolás** opcióval, és az érzékenységi szinteket egy egyszerű kapcsoló váltja fel.
+  - A **Mute** és a **Jail** szankció korlátozott időtartamú időkorlátra vált, ha a megfelelő szerepkör nincs beállítva.
+  - A gazdag beágyazásokat küldő selfbotokat észleli a rendszer, és a ScamLens által blokkolt átveréseket beleszámolja a [HoneyPot](./features/honeypot.md) megjelölt fiókjainak számlálójába.
+- A **[Jelentések](./features/reports.md)** rendszerének teljes átdolgozása: <SuggestionLink id="503" />
+  - A jelentések mostantól **incidensekbe** vannak csoportosítva: ugyanazt a tagot célzó több jelentés egyetlen incidensbe olvad össze, [beállítható csoportosítási móddal](./features/reports.md#group).
+  - A jelentési parancsok mostantól egy **indokablakot** nyitnak, a profiljelentéseknél (a hang- és privát üzenetbeli tevékenységet is beleértve) egy „mit jelentesz?” listával.
+  - Minden incidens mostantól egy **szálat** nyit a jelentés alatt: a jelentett tag profilkártyája, üzenetenkénti indokfejlécek, a megoldó moderátor neve és az elutasítási jegyzetek.
+  - Új [a jelentő értesítése](./features/reports.md#notify): a jelentők privát üzenetben értesíthetők, amikor a jelentésüket feldolgozták, beállítható részletességgel (az elfogadott/elutasított eredményig). <SuggestionLink id="550" />
+  - Új [megbízható szerepkör](./features/reports.md#trusted-role) (**Prémium**): a megbízható tagok a jelentéssel **24 órás megelőző időkorlátot** szabhatnak ki, és sürgős jelentéseik újra megemlítik a moderátori szerepkört.
+  - Új [védelem a hamis jelentők ellen](./features/reports.md#bad-reporters): az ismétlődő hamis jelentők felismerhetők, letilthatók vagy automatikusan szankcionálhatók (a küszöb, az időablak és a mód beállítható).
+  - A nyitott incidensek automatikusan lezáródnak, amikor a tag szankciót kap.
+  - A megelőző szankciók véglegesítésre kerülnek, ha egy jelentést elfogadnak, és visszavonásra, ha elutasítanak.
+- Új **[Átláthatóság](./features/transparency.md)** rendszer:
+  - A szerver moderálási tevékenységének [rendszeres összefoglalói](./features/transparency.md#recaps), amelyek egy beállítható ütemezés szerint automatikusan megjelennek.
+  - Új [nyilvános modlog](./features/transparency.md#modlog): a szankciók közzétehetők egy nyilvános csatornában, típus és forrás szerint szűrve, egy írásvédett #public-modlog csatorna egykattintásos létrehozásával.
+  - Új [`/transparency` parancs](./features/transparency.md#command) a legutóbb lezárult időszak összefoglalójának igény szerinti megjelenítéséhez.
+- Új [`/audit` parancs](./features/audit.md): a szerver teljes **biztonsági auditja** összpontszámmal, [részletes ellenőrzésekkel](./features/audit.md#checks) (ellenőrzési szint, jogosultságok, csatornák) és [egykattintásos javításokkal](./features/audit.md#fix). Az adminisztrátori szerepkörök közvetlenül az auditból beépíthetők az Authentication Managerbe.
+- Új [kirúgás mód](./features/raid-mode.md#kick-mode) (**Prémium**) a RaidModehoz és a Join lockhoz: az újonnan érkezők kirúgásra kerülnek egy magyarázó privát üzenettel és egy meghívógombbal a visszatéréshez, a meghívók natív szüneteltetése helyett. Az új [`/bypass raid` parancs](./features/raid-mode.md#bypass-raid) bizonyos felhasználókat beenged, amíg aktív. <SuggestionLink id="144" />
+- Az [üzenetes parancsok](./guides/prefix.md#permissions) mostantól követhetik a **Discord parancsjogosultságait** (Integrációk lap) a `/settings` egy új opciójával. <SuggestionLink id="369" /> <SuggestionLink id="578" />
+- A RaidProtect mostantól a **Discord biztonsági riasztásai** alatt válaszol, ha azokat a [Privát üzenetek zárolása](./features/dm-lock.mdx) okozta: idézi a riasztást, és elmagyarázza, hol kell módosítani a beállítást.
+- A [minimális fiókkor](./features/raid-mode.md#minage) kirúgási naplója mostantól időbélyegként jeleníti meg a megkövetelt küszöböt.
+- Beállítások és telepítés:
+  - A `/settings` főmenüje logikus sorokba lett átrendezve.
+  - A telepítési üzenet mostantól közvetlenül linkeli a parancsokat, és egy gombot kínál a naplócsatorna módosításához.
+  - A **captcha kikapcsolása** gomb megjelenik, ha a captcha csatornáját törölték.
+- A Discord-réteg belső migrációja megosztott könyvtárakra (`@fca.gg/discord`) a következő frissítések felgyorsításához.
+- Javítás:
+  - Érthetőbb hibaüzenetek, amelyek megkülönböztetik az **időkorlátot** és a **mute-ot**, valamint az adminisztrátori célpontokat a szerepkör-hierarchia blokkolásaitól.
+  - A Discord AutoMod időkorlátainak automatikus átalakítása javítva.
+  - A `/serverinfo` javítása: az egyéni URL, a szabályok és a statisztikák elérése.
+  - A `/discord-sanctions` alias és az üzenetes parancsok előtagjának használata javítva.
+  - A szerepkör-csere móddal az adminisztrátorokra alkalmazott Jail javítása.
+  - A webhook-URL-ek érvényesítésének szigorítása.
+  - Különféle javítások: szankciónaplók, captcha, a Privát üzenetek zárolásának üzenetei, moderálási jegyzetek, a Prémium észlelése.
+  - Különféle fordításjavítások.
+
+## 3.3.3 (2026. 04. 30.) {#3-3-3}
+
+- Új [`/modview` parancs](./features/moderation.mdx#modview) egy tag központosított moderálási nézetének megnyitásához (szankciók, jegyzet, snipe). <SuggestionLink id="544" />
+- Új [`/note` parancs](./features/moderation.mdx#note) egy tag moderálási jegyzetének hozzáadásához vagy módosításához. <SuggestionLink id="545" />
+- Új [`/nick` parancs](./features/moderation.mdx#nick) egy tag szerveren használt becenevének megváltoztatásához vagy visszaállításához.
+- A RaidProtect **avatarjának**, **bannerének** és **becenevének írásstílusának** testreszabása (**Prémium**). <SuggestionLink id="116" />
+- Új **[HoneyPot](./features/honeypot.md)** modul: egy csapdacsatorna, amely automatikusan szankcionálja a feltört fiókokat és a spamrobotokat, és táplálja a ScamLens katalógusát. <SuggestionLink id="560" />
+- Új értelmezés az üzenetes parancsokhoz.
+- Automatikus kiegészítés a slash parancsok `duration` paramétereiben.
+- Szankciók:
+  - Új [`/softban` parancs](./features/moderation.mdx#softban) egy tag kitiltásához, majd a kitiltás feloldásához az üzenetei törlése érdekében.
+  - Új [`silent` opció](./features/moderation.mdx) az összes szankcióparancson, hogy a célpont ne kapjon privát értesítést. <SuggestionLink id="545" />
+  - Új [`delete-messages` paraméter](./features/moderation.mdx#ban) a `/ban` és a `/tempban` parancson az üzenetelőzmények törléséhez.
+  - Új [Minden szerepkör lecserélése](./features/sanctions.mdx#jail-roles) mód: a Jail szankció a bebörtönzés idejére elveszi a tag összes szerepkörét, és a kiengedésekor visszaállítja őket <SuggestionLink id="552" />
+  - Lehetőség a szankciók [teljes kikapcsolására](./features/sanctions.mdx#disable) a szerveren.
+  - Lehetőség [indok hozzáadására a `/sanctions delete` parancshoz](./features/sanctions.mdx#delete).
+  - Az időtartammal járó szankciók naplóiban a **végső időtartam** is megjelenik az időbélyeg mellett.
+  - A szankciók privát üzeneteinek kézbesítési visszaigazolása jobban követhető: megkapta, zárt privát üzenetek, lejárt, csendes.
+  - Egy **szerver-meghívót tartalmazó gomb** az értesítő privát üzenetekben kirúgás, softban vagy ideiglenes kitiltás után. <SuggestionLink id="570" />
+- Új [`/serverinfo` parancs](./features/utilities.mdx#serverinfo) a szerver adatainak megtekintéséhez. <SuggestionLink id="264" />
+- Új [`/snipe` parancs](./features/moderation.mdx#snipe) egy csatorna vagy felhasználó legutóbb törölt üzenetének lekéréséhez az elmúlt egy óráról (átmeneti megoldás a naplófrissítésig).
+- Új [`/feedback` parancs](./features/utilities.mdx#feedback) vélemény, javaslat megosztásához vagy hiba jelentéséhez közvetlenül a Discordról.
+- Az [anti-spam](./features/anti-spam.mdx#duration) által kiszabott szankciók **időtartamának** megválasztása. <SuggestionLink id="559" />
+- Lehetőség a **privát üzenetek automatikus lezárására** az [Auto RaidMode](./features/raid-mode.md#close-dm) bekapcsolásakor. <SuggestionLink id="521" />
+- A Discord AutoModja által kiszabott időkorlátok automatikusan [szerepkörös mute-tá alakulnak](./features/sanctions.mdx#mute-threshold), ha meghaladják a beállított mute küszöböt (**nyilvános bétában a Prémium szervereknek**).
+- Új `[duration]` paraméter a [`/lock`](./features/channel-lock.md#lock-duration) és a [`/slowmode`](./features/moderation.mdx#slowmode) parancsokon a módosítás ideiglenes alkalmazásához. <SuggestionLink id="515" />
+- Javítás:
+  - A szankciók lejáratával kapcsolatos hibák javítása.
+  - Különféle fordításjavítások.
+
+## 3.3.2 (2026. 03. 20.) {#3-3-2}
+
+- Új **[Authentication Manager](./features/authentication-manager.mdx)** (AM) rendszer a Discord-szerepkörökhöz való hozzáférés hitelesítéssel történő védelmére.
+  - Új [`/auth` parancs](./features/authentication-manager.mdx#auth) a hitelesítéshez és egy védett szerepkör megszerzéséhez.
+  - Új [`/auth-profile` parancs](./features/authentication-manager.mdx#auth-profile) a hitelesítési profil (PIN, OTP, Passkey-k) kezeléséhez.
+  - Új [`/auth-settings` parancs](./features/authentication-manager.mdx#auth-settings) a védett szerepkörök és az engedélyezett felhasználók beállításához.
+  - [Biztonsági fokozatok](./features/authentication-manager.mdx#grades) rendszere (S-től E-ig) a beállított módszerek alapján.
+  - [Passkey-k (WebAuthn)](./features/authentication-manager.mdx#methods), [PIN-kódok](./features/authentication-manager.mdx#methods) (egyszerű és megerősített) és [OTP (2FA)](./features/authentication-manager.mdx#methods) támogatása.
+  - Ideiglenes munkamenetek lejárattal és automatikus visszavonással.
+  - Menedzserek rendszere jogosultsági felső korláttal.
+- Naplók:
+  - Új naplómotor egy külön frissítés előkészítéseként.
+  - A `/clear` tömeges törlésének naplói.
+  - Az Anti-átverés és az Auto RaidMode beállításai módosításainak naplói.
+- Új **Prémium** rendszer.
+  - Megnövelt korlátok az Authentication Managerhez és az információs panelekhez.
+  - Testreszabható [szankciónevek](./features/sanctions.mdx#custom-names) (név, ige és a privát üzenet megfogalmazása).
+  - Korai hozzáférés az új kísérleti funkciókhoz.
+- A RaidProtect megszemélyesítésének észlelése és megakadályozása.
+- Javítás:
+  - Az unmute és az untimeout hibáinak javítása.
+  - A Jail telepítésének javítása.
+  - Az „anti-spam blokkolva” hiba javítása néhány szerveren.
+  - Különféle fordításjavítások.
+- Teljesítmény és stabilitás:
+  - A tagok, a jogosultságok és az üzenetek gyorsítótárának optimalizálása.
+  - A szankciók lejárata mostantól másodpercre pontos.
+
+## 3.3.1 (2026. 02. 09.) {#3-3-1}
+
+- [Többnyelvűség](./language.md) (a német, a spanyol és a portugál hozzáadása).
+- Új **[Jail](./features/sanctions.mdx#jail)** rendszer.
+  - Új [`/jail` parancs](./features/moderation.mdx#jail) egy tag jailbe zárásához.
+  - Új [`/tempjail` parancs](./features/moderation.mdx#tempjail) egy tag ideiglenes jailbe zárásához.
+  - Új [`/unjail` parancs](./features/moderation.mdx#unjail) egy tag kiengedéséhez.
+  - A Jail szerepkör és az információs csatorna beállítása a `/settings` parancson keresztül.
+- Új **[szerepkörös Mute](./features/sanctions.mdx#mute)** rendszer: egy [beállítható küszöb](./features/sanctions.mdx#mute-threshold) fölött a bot a Discord időkorlátja helyett Mute szerepkört ad.
+  - A `/timeout` és az `/untimeout` parancs [`/mute`](./features/moderation.mdx#timeout) és [`/unmute`](./features/moderation.mdx#untimeout) lesz. A küszöb alatt alapértelmezés szerint továbbra is a Discord időkorlátját használja.
+  - Új `[force_timeout]` paraméter a Discord időkorlátjának az időtartamtól függetlenül való kikényszerítéséhez.
+- [Szankcionálás a helyi menüvel](./features/moderation.mdx#context-menu) (jobb klikk egy profilon).
+- Új [`/my-sanctions` parancs](./features/utilities.mdx#my-sanctions), hogy a tagok megtekinthessék a saját szankcióikat.
+- Új [A szankciók adatvédelme](./features/sanctions.mdx#sanctions-privacy) beállítás a személyes szankciókhoz való hozzáférés szabályozására.
+- Új [Médiák megjelenítése](./features/sanctions.mdx#show-medias) beállítás a szankciók indokaiban.
+- A szűrők vizuális átdolgozása a [`/sanctions search`](./features/sanctions.mdx#search) parancsban, és a [moderátortípus](./features/sanctions.mdx#search) szűrő hozzáadása. <SuggestionLink id="568" />
+- A szankciók [importálása / exportálása](./features/sanctions.mdx#import-export) a support boton keresztül.
+- Az **[információs panelek](./features/display.mdx)** rendszere (`/display public`).
+- Új rendszer a tagok **letiltására** a RaidProtect bizonyos funkcióiból egy szerveren, a [letiltás](./features/utilities.mdx#block) néven.
+  - Új [`/block add` parancs](./features/utilities.mdx#block-add).
+  - Új [`/block remove` parancs](./features/utilities.mdx#block-remove).
+  - Új [`/block list` parancs](./features/utilities.mdx#block-list).
+- Új [`/prune` parancs](./features/utilities.mdx#prune) az inaktív tagok eltávolításához pontosabb feltételekkel. <SuggestionLink id="256" />
+- Új [`/channel clear` parancs](./features/utilities.mdx#channel-clear) egy csatorna törléséhez és újralétrehozásához. <SuggestionLink id="543" />
+- Naplók a `/bypass` parancsokhoz. <SuggestionLink id="546" />
+- Új **Anti-átverés** modul.
+- Javítás:
+  - A captcha kezelésének javítása.
+  - Az előtagok érvényesítésének javítása.
+  - Fordításjavítások.
+- Teljesítmény és stabilitás:
+  - Új fordítási keretrendszer ([`@fca.gg/hermes` v1.2.1](https://github.com/FCAgreatgoals/hermes)).
+
+## 3.3.0 Moderation Update (2025. 12. 19.) {#3-3-0}
+
+- Új **[Szankciótörténet](./features/sanctions.mdx)** funkció.
+  - Új [`/sanctions search` parancs](./features/sanctions.mdx#search).
+  - Új [`/sanctions info` parancs](./features/sanctions.mdx#info).
+  - Új [`/sanctions edit` parancs](./features/sanctions.mdx#edit).
+  - Új [`/sanctions delete` parancs](./features/sanctions.mdx#delete).
+  - Az automod szankciói bekerülnek a szankciótörténetbe.
+  - A kitiltások, kirúgások és időkorlátok bekerülnek a történetbe, és naplózásra kerülnek. <SuggestionLink id="151" />
+  - A szankció értesítő privát üzenetének kézbesítési visszaigazolása.
+- Új naplók a szankciókhoz.
+- Lehetőség a szankcióknak szánt külön naplócsatorna beállítására. <SuggestionLink id="466" /> <SuggestionLink id="185" />
+- Új [`/warn` parancs](./features/moderation.mdx#warn). <SuggestionLink id="52" />
+- Új [`/untimeout` parancs](./features/moderation.mdx#untimeout). <SuggestionLink id="52" />
+- Új [`/tempban` parancs](./features/moderation.mdx#tempban). <SuggestionLink id="524" />
+- A [RaidMode](./features/raid-mode.md#raid-mode) és az [Auto RaidMode](./features/raid-mode.md#duration) egy bizonyos idő után automatikusan kikapcsol. <SuggestionLink id="37" />
+- Új [duration] paraméter a [`/raidmode` parancshoz](./features/raid-mode.md#raid-mode). <SuggestionLink id="37" />
+- Új [`/joinlock` parancs](./features/join-lock.mdx) a meghívók határozatlan ideig tartó lezárásához.
+- Új [`/channel duplicate` parancs](./features/utilities.mdx#channel-duplicate) egy csatorna szigorú másolásához. <SuggestionLink id="225" />
+- Új `/changelog` parancs, valamint gombok a `/settings` és az `/about` parancsban a változásnapló megtekintéséhez.
+- A [Minimális fiókkor](./features/raid-mode.md#minage) privát üzenetének kézbesítési visszaigazolása.
+- Javítás:
+  - A cooldownok kezelésének javítása.
+  - Különféle fordítási hibák javítása.
+  - A szankciók indokainak maximális méretének növelése (512).
+- Teljesítmény és stabilitás:
+  - Az üzenetek gyorsítótárának optimalizálása.
+  - Az adatbázis-tárolás optimalizálása.
+  - A szankciók lejáratának kezelése (`@fca.gg/midway` v1.3.2).
+  - Az emojik kezelésének átdolgozása ([`@fca.gg/glyph` v1.1.1](https://github.com/FCAgreatgoals/glyph)).
+
+## 3.2.1 (2025. 09. 03.) {#3-2-1}
+
+- Új [`/ds` parancs](./features/utilities.mdx#discord-sanctions), amellyel megtekinthetők egy felhasználó Discord-szankciói.
+- Az anti-spam mostantól képes megállítani a slash parancsok spamjét.
+- Új anti-spam kiváltó: [Külső parancsok spamje](./features/anti-spam.mdx#triggers).
+- Új [`/slowmode` parancs](./features/moderation.mdx#slowmode), amellyel bekapcsolható vagy módosítható egy csatorna lassított módja.
+- Új [`/unban` parancs](./features/moderation.mdx#unban). <SuggestionLink id="296" />
+- Új [`/bypass captcha` parancs](./features/captcha.md#bypass) egy olyan felhasználó elfogadásához, aki nem tudja megoldani a captchát.
+- Új [reason] paraméter a [`/lock` és az `/unlock` parancsokhoz](./features/channel-lock.md). <SuggestionLink id="516" />
+- Javítás:
+  - Különféle fordítási hibák.
+  - Az **indok** jobb figyelembevétele a `/timeout` parancsban.
+  - A bot indulási idejének és a parancsok végrehajtási idejének optimalizálása.
+  - Az előtagos parancsok értelmezésének és érvényesítésének javítása.
+  - Az **alapértelmezett avatarokkal** kapcsolatos hibák javítása.
+
+## 3.2.0 Protection Update (2025. 07. 10.) {#3-2-0}
+
+- Új [Privát üzenetek zárolása](./features/dm-lock.mdx) funkció.
+- Az anti-spam által alkalmazott [szankciók](./features/anti-spam.mdx#triggers) megválasztása. <SuggestionLink id="85" />
+- Új [anti-spam naplók](./features/anti-spam.mdx#logs) (több rálátás az észlelésekre).
+- A [minimális fiókkor](./features/raid-mode.md#minage) bekapcsolása captcha nélkül. <SuggestionLink id="314" />
+- Új [/bypass minage parancs](./features/raid-mode.md#bypass-minage) egy olyan felhasználó elfogadásához, aki nem éri el a megkövetelt fiókkort. <SuggestionLink id="447" />
+- A [`/userinfo` parancs](./features/utilities.mdx#userinfo) teljes átdolgozása.
+- Új naplók a bot beállításainak fontos módosításairól.
+- Javítás:
+  - Az anti-spam mostantól a szálakban is működik.
+  - A [`/lock` parancs](./features/channel-lock.md) mostantól támogatja a fórum- és médiacsatornákat, és a csatornákkal együtt a szálakat is zárolja.
+  - A [captcha](./features/captcha.md) többé nem blokkolja az új tagokat, ha a botnak nincsenek meg a szükséges jogosultságai.
+  - A [`/clear` parancs](./features/moderation.mdx#clear) hibájának javítása, ha a botnak nincsenek meg a szükséges jogosultságai egy csatornában.
+- Jobb UI/UX:
+  - Pontosítás arról, hogy a tag-, szerepkör- és csatornaválasztókba lehet írni.
+  - A `COMMUNITY` funkció meglétének ellenőrzése az Auto RaidMode beállításakor.
+- Teljesítmény és stabilitás:
+  - Az emojik kezelésének átdolgozása ([`@fca.gg/glyph` v0.1.0](https://github.com/FCAgreatgoals/glyph)).
+  - Rövidebb indulási idő és a klaszterek monitorozása (`@fca.gg/midway` v1.3.1).
+  - A ráta-korlátok jobb kezelése és a késleltetések csökkentése (`@fca.gg/iris` v1.1.4).
+  - A Sentry integrálása a hibakezeléshez és a fejlesztői támogatás javításához ([`@fca.gg/kino` v1.0.0](https://github.com/FCAgreatgoals/kino)).
+
+## 3.1.1 (2025. 05. 21.) {#3-1-1}
+
+- Új [Szervercímke-szerepkör](./features/tag-role.md) funkció. <SuggestionLink id="512" />
+- Új [`/timeout`](./features/moderation.mdx#timeout) moderálási parancs. <SuggestionLink id="52" />
+- A frissítések automatikus követése az egyes szerverek általános naplócsatornájában.
+- Teljesítmény és stabilitás:
+  - Az anti-spam tartós állapotainak tisztítása.
+  - A memóriaszivárgások javítása.
+  - Az adatbázis-hívások optimalizálása.
+  - A bot általános gyorsaságának javítása.
+
+## 3.1.0 Interactions Update (2025. 03. 12.) {#3-1-0}
+
+- A **slash parancsok** hozzáadása. <SuggestionLink id="463" />
+- [Többnyelvűség](./language.md) (az angol hozzáadása). <SuggestionLink id="109" />
+- Új [`/report`](./features/reports.md) funkció. <SuggestionLink id="164" />
+- Új beállítási parancsok:
+  - A [`/settings`](./setup.md#settings) interaktív panelként.
+  - A [`/setup`](./setup.md#install) üdvözlési folyamatként.
+- Haladó beállítások:
+  - Az egyes funkciók külön be- és kikapcsolása. <SuggestionLink id="356" />
+  - A [captcha](./features/captcha.md#config) általi kirúgás előtti határidő és próbálkozásszám megválasztása. <SuggestionLink id="363" />
+  - A [captcha](./features/captcha.md) ellenőrzőcsatornájának megválasztása. <SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
+  - Felhasználók/szerepkörök/kategóriák figyelmen kívül hagyása az [anti-spamben](./features/anti-spam.mdx#ignore). <SuggestionLink id="362" />
+  - A [hibrid parancsok előtagjának](./guides/prefix.md) megválasztása. <SuggestionLink id="103" />
+  - Opció annak megválasztására, hogy a [`/lock` parancs](./features/channel-lock.md) átnevezi-e a zárolt csatornát a `🔒` jellel.
+- Jobb UX:
+  - Az előtag megjelenik a bot pingelésekor, és a megemlítés univerzális előtagként működik. <SuggestionLink id="193" />
+  - A [captcha](./features/captcha.md) kikapcsolása már nem törli a hozzá tartozó szerepkört és csatornát. <SuggestionLink id="43" />
+  - A csatornákkal és szerepkörökkel kapcsolatos jogosultsági problémák automatikus észlelése. <SuggestionLink id="65" />
+  - Az ellenőrzőcsatorna láthatóságának automatikus ellenőrzése a Discord üdvözlési folyamatában.
+  - Az üzenetek egységesítése.
+- A bot teljesítményének és stabilitásának javítása.
+
+## 3.0.0 (2023. 01. 14.) {#3-0-0}
+
+- Teljes újraírás a jövőbeli frissítések előkészítésére és a bot stabilizálására.
+- Az összes eddig ismert hiba javítása.
+- A [`?raidmode` parancs](./features/raid-mode.md) mostantól a „Meghívások szüneteltetése” funkciót használja.
+- Privát üzenet automatikus küldése az érintett tagnak szankció alkalmazásakor. <SuggestionLink id="426" />
+
+## 2.2.0 (2020. 04. 13.) {#2-2-0}
+
+- A bot teljesítményének javítása.
+- Jelentős módosítások a projekt belső architektúrájában.
+
+## 2.1.3 (2019. 10. 13.) {#2-1-3}
+
+- A feketelista és a hozzá tartozó parancsok eltávolítása.
+- Lehetőség bármely felhasználó kitiltására az azonosítójával, még ha nincs is az adott szerveren. <SuggestionLink id="113" /> <SuggestionLink id="148" /> <SuggestionLink id="398" />
+- A kitiltás indoka megjelenik a [`?ban` parancs](./features/moderation.mdx#ban) válaszában.
+- A [`?raidmode` parancs](./features/raid-mode.md) mostantól a tagok kirúgásának jogosultságát igényli.
+- A kirúgás idejének módosítása, ha a captcha nincs teljesítve (5 perc). <SuggestionLink id="129" />
+- Különféle belső fejlesztések.
+
+## 2.1.2 (2019. 04. 17.) {#2-1-2}
+
+- A [`?userinfo` parancs](./features/utilities.mdx#userinfo) hozzáadása. <SuggestionLink id="29" />
+- ~~A `?lockall` és az `?unlockall` parancs hozzáadása~~ (A funkció megszűnt).
+- A [`?kick`](./features/moderation.mdx#kick) és a [`?ban`](./features/moderation.mdx#ban) parancs hozzáadása.
+- A [minimális kor a captchán](./features/raid-mode.md#minage) hozzáadása (lehetőség a szerverhez való hozzáféréshez szükséges minimális fiókkor megadására).
+- Lehetőség a parancsokat meghívó üzenetek automatikus törlésének beállítására. <SuggestionLink id="26" />
+- A naplócsatorna automatikusan újra létrejön, ha törölték.
+- Az adatbázis-kapcsolat átdolgozása.
+- Hibajavítások és különféle fejlesztések.
+
+## 2.1.1 (2019. 02. 21.) {#2-1-1}
+
+- A `?settings captcha` megszüntetése (a `?captcha` váltja fel).
+- A captcha [naplócsatornájának](./features/captcha.md#logs) megadási lehetősége.
+- A captchával kompatibilis [automatikus szerepkör](./features/captcha.md#autorole) hozzáadása. <SuggestionLink id="508" />
+- A [captcha](./features/captcha.md) egyszerűsítése (5/6 helyes betű szükséges).
+- Egyéb kisebb módosítások.
+
+## 2.1.0 (2019. 02. 16.) {#2-1-0}
+
+- A captcha hozzáadása (`?settings captcha`). <SuggestionLink id="11" />
+- Az anti-spam biztonsági szintjének hozzáadása (`?settings spamlevel`). <SuggestionLink id="25" />
+- Az `?about` és az `?invite` parancs hozzáadása.
+- A [`?clear` parancs](./features/moderation.mdx#clear) hozzáadása.
+- Különféle módosítások és hibajavítások.
+
+## 2.0.1 (2019. 02. 04.) {#2-0-1}
+
+- A súgó (`?help`) újraírása.
+- Hibák megszüntetése a [`?lock`](./features/channel-lock.md#lock) és az [`?unlock`](./features/channel-lock.md#unlock) parancsban.
+
+## 2.0.0 (2019. 01. 26.) {#2-0-0}
+
+- Az [anti-spam](./features/anti-spam.mdx) hozzáadása.
+- Az [automatikus RaidMode](./features/raid-mode.md#config) hozzáadása.
+- A naplócsatorna hozzáadása.
+- A bot beállításának hozzáadása.
+- A [csatornák zárolásának](./features/channel-lock.md) hozzáadása.
+- Számos különféle módosítás.
