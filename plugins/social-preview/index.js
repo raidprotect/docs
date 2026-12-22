@@ -250,7 +250,8 @@ function extractTitle(html) {
   return decode(m[1]).replace(/\s*\|\s*RaidProtect\s*$/, '').trim();
 }
 
-const el = (type, style, children) => ({type, props: {style, ...(children !== undefined ? {children} : {})}});
+// Satori ne met plus border-box par défaut.
+const el = (type, style, children) => ({type, props: {style: {boxSizing: 'border-box', ...style}, ...(children !== undefined ? {children} : {})}});
 
 module.exports = function socialPreviewPlugin(context) {
   const {currentLocale, defaultLocale} = context.i18n;
