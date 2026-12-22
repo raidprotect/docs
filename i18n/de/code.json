@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, Sonderzeichen und gewählte Wörter, von Discord unter Quarantäne gestellt."
+  },
+  "press.meta.title": {
+    "message": "Presse"
+  },
+  "press.meta.description": {
+    "message": "Die Logos und Farben von RaidProtect für einen Artikel, ein Video oder eine Präsentation."
+  },
+  "press.copied": {
+    "message": "Kopiert"
+  },
+  "press.hero.title": {
+    "message": "Sie berichten über RaidProtect?"
+  },
+  "press.hero.subtitle": {
+    "message": "Hier finden Sie unsere Logos und Farben für einen Artikel, ein Video oder eine Präsentation."
+  },
+  "press.hero.cta": {
+    "message": "Alle Logos herunterladen (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logos"
+  },
+  "press.logo.full": {
+    "message": "Vollständiges Logo"
+  },
+  "press.logo.full.use": {
+    "message": "Für dunkle Hintergründe"
+  },
+  "press.logo.background": {
+    "message": "Logo mit Hintergrund"
+  },
+  "press.logo.background.use": {
+    "message": "Das Icon des Bots"
+  },
+  "press.logo.color": {
+    "message": "Farbiges Logo"
+  },
+  "press.logo.color.use": {
+    "message": "Transparenter Hintergrund"
+  },
+  "press.logo.white": {
+    "message": "Weißes Logo"
+  },
+  "press.logo.black": {
+    "message": "Schwarzes Logo"
+  },
+  "press.usage": {
+    "message": "Diese Logos sind dafür da, über RaidProtect zu berichten. Bitte verändern Sie sie nicht und verwenden Sie sie nicht für einen anderen Bot."
+  },
+  "press.colors.title": {
+    "message": "Farben"
+  },
+  "press.colors.hint": {
+    "message": "Klicken Sie auf eine Farbe, um ihren Code zu kopieren."
+  },
+  "press.color.red": {
+    "message": "RaidProtect-Rot"
+  },
+  "press.color.red.use": {
+    "message": "Die Farbe der Marke"
+  },
+  "press.color.night": {
+    "message": "Nachtblau"
+  },
+  "press.color.night.use": {
+    "message": "Hintergründe"
+  },
+  "press.color.purple": {
+    "message": "Violett"
+  },
+  "press.color.purple.use": {
+    "message": "Im Verlauf mit dem Rot"
+  },
+  "press.color.white": {
+    "message": "Weiß"
+  },
+  "press.color.white.use": {
+    "message": "Texte und Emblem"
+  },
+  "press.blog.title": {
+    "message": "Unsere neuesten Artikel"
+  },
+  "press.blog.text": {
+    "message": "Updates des Bots, unsere Berichte über Betrugsmaschen und die aktuellen Bedrohungen auf Discord."
+  },
+  "press.blog.cta": {
+    "message": "Zum Blog"
+  },
+  "press.contact.title": {
+    "message": "Mehr Informationen?"
+  },
+  "press.contact.text": {
+    "message": "Für einen Artikel, einen Podcast oder ein Video: Sprechen wir darüber oder schreiben Sie uns an {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Transparenter Hintergrund"
+  },
+  "press.logo.black.use": {
+    "message": "Transparenter Hintergrund"
+  },
+  "press.contact.cta": {
+    "message": "Termin buchen"
   }
 }

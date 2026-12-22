@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, специални знаци и избрани думи, поставяни под карантина от Discord."
+  },
+  "press.meta.title": {
+    "message": "За медиите"
+  },
+  "press.meta.description": {
+    "message": "Логата и цветовете на RaidProtect за статия, видео или презентация."
+  },
+  "press.copied": {
+    "message": "Копирано"
+  },
+  "press.hero.title": {
+    "message": "Говориш за RaidProtect?"
+  },
+  "press.hero.subtitle": {
+    "message": "Ето нашите лога и цветове за статия, видео или презентация."
+  },
+  "press.hero.cta": {
+    "message": "Изтегли всички лога (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Лога"
+  },
+  "press.logo.full": {
+    "message": "Пълно лого"
+  },
+  "press.logo.full.use": {
+    "message": "За тъмен фон"
+  },
+  "press.logo.background": {
+    "message": "Лого с фон"
+  },
+  "press.logo.background.use": {
+    "message": "Иконата на бота"
+  },
+  "press.logo.color": {
+    "message": "Цветно лого"
+  },
+  "press.logo.color.use": {
+    "message": "Прозрачен фон"
+  },
+  "press.logo.white": {
+    "message": "Бяло лого"
+  },
+  "press.logo.black": {
+    "message": "Черно лого"
+  },
+  "press.usage": {
+    "message": "Тези лога служат, за да се говори за RaidProtect. Моля, не ги променяй и не ги използвай за друг бот."
+  },
+  "press.colors.title": {
+    "message": "Цветове"
+  },
+  "press.colors.hint": {
+    "message": "Кликни върху цвят, за да копираш кода му."
+  },
+  "press.color.red": {
+    "message": "Червено RaidProtect"
+  },
+  "press.color.red.use": {
+    "message": "Цветът на марката"
+  },
+  "press.color.night": {
+    "message": "Нощно синьо"
+  },
+  "press.color.night.use": {
+    "message": "Фоновете"
+  },
+  "press.color.purple": {
+    "message": "Лилаво"
+  },
+  "press.color.purple.use": {
+    "message": "В преливане с червеното"
+  },
+  "press.color.white": {
+    "message": "Бяло"
+  },
+  "press.color.white.use": {
+    "message": "Текстовете и емблемата"
+  },
+  "press.blog.title": {
+    "message": "Последните ни статии"
+  },
+  "press.blog.text": {
+    "message": "Обновленията на бота, нашите отчети за измамите и актуалните заплахи в Discord."
+  },
+  "press.blog.cta": {
+    "message": "Прочети блога"
+  },
+  "press.contact.title": {
+    "message": "Повече информация?"
+  },
+  "press.contact.text": {
+    "message": "За статия, подкаст или видео нека поговорим или ни пиши на {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Прозрачен фон"
+  },
+  "press.logo.black.use": {
+    "message": "Прозрачен фон"
+  },
+  "press.contact.cta": {
+    "message": "Резервирай разговор"
   }
 }

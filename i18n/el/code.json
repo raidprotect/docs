@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, ειδικοί χαρακτήρες και επιλεγμένες λέξεις, σε καραντίνα από το Discord."
+  },
+  "press.meta.title": {
+    "message": "Τύπος"
+  },
+  "press.meta.description": {
+    "message": "Τα λογότυπα και τα χρώματα του RaidProtect, για ένα άρθρο, ένα βίντεο ή μια παρουσίαση."
+  },
+  "press.copied": {
+    "message": "Αντιγράφηκε"
+  },
+  "press.hero.title": {
+    "message": "Μιλάτε για το RaidProtect;"
+  },
+  "press.hero.subtitle": {
+    "message": "Εδώ θα βρείτε τα λογότυπα και τα χρώματά μας, για ένα άρθρο, ένα βίντεο ή μια παρουσίαση."
+  },
+  "press.hero.cta": {
+    "message": "Λήψη όλων των λογότυπων (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Λογότυπα"
+  },
+  "press.logo.full": {
+    "message": "Πλήρες λογότυπο"
+  },
+  "press.logo.full.use": {
+    "message": "Για σκούρο φόντο"
+  },
+  "press.logo.background": {
+    "message": "Λογότυπο με φόντο"
+  },
+  "press.logo.background.use": {
+    "message": "Το εικονίδιο του bot"
+  },
+  "press.logo.color": {
+    "message": "Έγχρωμο λογότυπο"
+  },
+  "press.logo.color.use": {
+    "message": "Διαφανές φόντο"
+  },
+  "press.logo.white": {
+    "message": "Λευκό λογότυπο"
+  },
+  "press.logo.black": {
+    "message": "Μαύρο λογότυπο"
+  },
+  "press.usage": {
+    "message": "Αυτά τα λογότυπα προορίζονται για να μιλάτε για το RaidProtect. Παρακαλούμε μην τα τροποποιείτε και μην τα χρησιμοποιείτε για άλλο bot."
+  },
+  "press.colors.title": {
+    "message": "Χρώματα"
+  },
+  "press.colors.hint": {
+    "message": "Κάντε κλικ σε ένα χρώμα για να αντιγράψετε τον κωδικό του."
+  },
+  "press.color.red": {
+    "message": "Κόκκινο RaidProtect"
+  },
+  "press.color.red.use": {
+    "message": "Το χρώμα της μάρκας"
+  },
+  "press.color.night": {
+    "message": "Μπλε της νύχτας"
+  },
+  "press.color.night.use": {
+    "message": "Τα φόντα"
+  },
+  "press.color.purple": {
+    "message": "Μωβ"
+  },
+  "press.color.purple.use": {
+    "message": "Σε διαβάθμιση με το κόκκινο"
+  },
+  "press.color.white": {
+    "message": "Λευκό"
+  },
+  "press.color.white.use": {
+    "message": "Τα κείμενα και το έμβλημα"
+  },
+  "press.blog.title": {
+    "message": "Τα τελευταία μας άρθρα"
+  },
+  "press.blog.text": {
+    "message": "Οι ενημερώσεις του bot, οι απολογισμοί μας για τις απάτες και οι τρέχουσες απειλές στο Discord."
+  },
+  "press.blog.cta": {
+    "message": "Διαβάστε το blog"
+  },
+  "press.contact.title": {
+    "message": "Περισσότερες πληροφορίες;"
+  },
+  "press.contact.text": {
+    "message": "Για ένα άρθρο, ένα podcast ή ένα βίντεο, ας μιλήσουμε ή γράψτε μας στο {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Διαφανές φόντο"
+  },
+  "press.logo.black.use": {
+    "message": "Διαφανές φόντο"
+  },
+  "press.contact.cta": {
+    "message": "Κλείστε μια κλήση"
   }
 }

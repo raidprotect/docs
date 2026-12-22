@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, speciale tekens en gekozen woorden, in quarantaine gezet door Discord."
+  },
+  "press.meta.title": {
+    "message": "Pers"
+  },
+  "press.meta.description": {
+    "message": "De logo’s en kleuren van RaidProtect, voor een artikel, een video of een presentatie."
+  },
+  "press.copied": {
+    "message": "Gekopieerd"
+  },
+  "press.hero.title": {
+    "message": "Heb je het over RaidProtect?"
+  },
+  "press.hero.subtitle": {
+    "message": "Hier zijn onze logo’s en kleuren, voor een artikel, een video of een presentatie."
+  },
+  "press.hero.cta": {
+    "message": "Alle logo’s downloaden (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logo’s"
+  },
+  "press.logo.full": {
+    "message": "Volledig logo"
+  },
+  "press.logo.full.use": {
+    "message": "Voor donkere achtergronden"
+  },
+  "press.logo.background": {
+    "message": "Logo met achtergrond"
+  },
+  "press.logo.background.use": {
+    "message": "Het icoon van de bot"
+  },
+  "press.logo.color": {
+    "message": "Logo in kleur"
+  },
+  "press.logo.color.use": {
+    "message": "Transparante achtergrond"
+  },
+  "press.logo.white": {
+    "message": "Wit logo"
+  },
+  "press.logo.black": {
+    "message": "Zwart logo"
+  },
+  "press.usage": {
+    "message": "Deze logo’s zijn bedoeld om over RaidProtect te praten. Pas ze niet aan en gebruik ze niet voor een andere bot."
+  },
+  "press.colors.title": {
+    "message": "Kleuren"
+  },
+  "press.colors.hint": {
+    "message": "Klik op een kleur om de code te kopiëren."
+  },
+  "press.color.red": {
+    "message": "RaidProtect-rood"
+  },
+  "press.color.red.use": {
+    "message": "De kleur van het merk"
+  },
+  "press.color.night": {
+    "message": "Nachtblauw"
+  },
+  "press.color.night.use": {
+    "message": "Achtergronden"
+  },
+  "press.color.purple": {
+    "message": "Paars"
+  },
+  "press.color.purple.use": {
+    "message": "In verloop met het rood"
+  },
+  "press.color.white": {
+    "message": "Wit"
+  },
+  "press.color.white.use": {
+    "message": "Teksten en embleem"
+  },
+  "press.blog.title": {
+    "message": "Onze nieuwste artikelen"
+  },
+  "press.blog.text": {
+    "message": "De updates van de bot, onze overzichten van oplichting en de actuele dreigingen op Discord."
+  },
+  "press.blog.cta": {
+    "message": "Lees de blog"
+  },
+  "press.contact.title": {
+    "message": "Meer informatie?"
+  },
+  "press.contact.text": {
+    "message": "Voor een artikel, een podcast of een video: laten we praten, of schrijf ons via {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Transparante achtergrond"
+  },
+  "press.logo.black.use": {
+    "message": "Transparante achtergrond"
+  },
+  "press.contact.cta": {
+    "message": "Een gesprek inplannen"
   }
 }

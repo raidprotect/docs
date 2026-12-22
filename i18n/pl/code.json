@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, znaki specjalne i wybrane słowa, objęte kwarantanną przez Discord."
+  },
+  "press.meta.title": {
+    "message": "Dla mediów"
+  },
+  "press.meta.description": {
+    "message": "Logo i kolory RaidProtect do artykułu, filmu lub prezentacji."
+  },
+  "press.copied": {
+    "message": "Skopiowano"
+  },
+  "press.hero.title": {
+    "message": "Mówisz o RaidProtect?"
+  },
+  "press.hero.subtitle": {
+    "message": "Oto nasze logo i kolory do artykułu, filmu lub prezentacji."
+  },
+  "press.hero.cta": {
+    "message": "Pobierz wszystkie logo (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logo"
+  },
+  "press.logo.full": {
+    "message": "Pełne logo"
+  },
+  "press.logo.full.use": {
+    "message": "Na ciemne tło"
+  },
+  "press.logo.background": {
+    "message": "Logo z tłem"
+  },
+  "press.logo.background.use": {
+    "message": "Ikona bota"
+  },
+  "press.logo.color": {
+    "message": "Logo w kolorze"
+  },
+  "press.logo.color.use": {
+    "message": "Przezroczyste tło"
+  },
+  "press.logo.white": {
+    "message": "Białe logo"
+  },
+  "press.logo.black": {
+    "message": "Czarne logo"
+  },
+  "press.usage": {
+    "message": "Te logo służą do mówienia o RaidProtect. Prosimy ich nie modyfikować ani nie używać dla innego bota."
+  },
+  "press.colors.title": {
+    "message": "Kolory"
+  },
+  "press.colors.hint": {
+    "message": "Kliknij kolor, aby skopiować jego kod."
+  },
+  "press.color.red": {
+    "message": "Czerwień RaidProtect"
+  },
+  "press.color.red.use": {
+    "message": "Kolor marki"
+  },
+  "press.color.night": {
+    "message": "Nocny granat"
+  },
+  "press.color.night.use": {
+    "message": "Tła"
+  },
+  "press.color.purple": {
+    "message": "Fiolet"
+  },
+  "press.color.purple.use": {
+    "message": "W gradiencie z czerwienią"
+  },
+  "press.color.white": {
+    "message": "Biel"
+  },
+  "press.color.white.use": {
+    "message": "Teksty i emblemat"
+  },
+  "press.blog.title": {
+    "message": "Nasze najnowsze artykuły"
+  },
+  "press.blog.text": {
+    "message": "Aktualizacje bota, nasze podsumowania oszustw i bieżące zagrożenia na Discordzie."
+  },
+  "press.blog.cta": {
+    "message": "Czytaj bloga"
+  },
+  "press.contact.title": {
+    "message": "Więcej informacji?"
+  },
+  "press.contact.text": {
+    "message": "W sprawie artykułu, podcastu lub filmu porozmawiajmy albo napisz do nas na {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Przezroczyste tło"
+  },
+  "press.logo.black.use": {
+    "message": "Przezroczyste tło"
+  },
+  "press.contact.cta": {
+    "message": "Umów rozmowę"
   }
 }
