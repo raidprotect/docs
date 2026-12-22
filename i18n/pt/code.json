@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, caracteres especiais e palavras escolhidas, colocados em quarentena pelo Discord."
+  },
+  "press.meta.title": {
+    "message": "Imprensa"
+  },
+  "press.meta.description": {
+    "message": "Os logos e as cores do RaidProtect, para usar em um artigo, um vídeo ou uma apresentação."
+  },
+  "press.copied": {
+    "message": "Copiado"
+  },
+  "press.hero.title": {
+    "message": "Vai falar do RaidProtect?"
+  },
+  "press.hero.subtitle": {
+    "message": "Aqui estão nossos logos e nossas cores, para um artigo, um vídeo ou uma apresentação."
+  },
+  "press.hero.cta": {
+    "message": "Baixar todos os logos (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logos"
+  },
+  "press.logo.full": {
+    "message": "Logo completo"
+  },
+  "press.logo.full.use": {
+    "message": "Para fundos escuros"
+  },
+  "press.logo.background": {
+    "message": "Logo com fundo"
+  },
+  "press.logo.background.use": {
+    "message": "O ícone do bot"
+  },
+  "press.logo.color": {
+    "message": "Logo colorido"
+  },
+  "press.logo.color.use": {
+    "message": "Fundo transparente"
+  },
+  "press.logo.white": {
+    "message": "Logo branco"
+  },
+  "press.logo.black": {
+    "message": "Logo preto"
+  },
+  "press.usage": {
+    "message": "Estes logos servem para falar do RaidProtect. Pedimos que não os modifique nem os use para outro bot."
+  },
+  "press.colors.title": {
+    "message": "Cores"
+  },
+  "press.colors.hint": {
+    "message": "Clique em uma cor para copiar o código."
+  },
+  "press.color.red": {
+    "message": "Vermelho RaidProtect"
+  },
+  "press.color.red.use": {
+    "message": "A cor da marca"
+  },
+  "press.color.night": {
+    "message": "Azul-noite"
+  },
+  "press.color.night.use": {
+    "message": "Os fundos"
+  },
+  "press.color.purple": {
+    "message": "Violeta"
+  },
+  "press.color.purple.use": {
+    "message": "Em degradê com o vermelho"
+  },
+  "press.color.white": {
+    "message": "Branco"
+  },
+  "press.color.white.use": {
+    "message": "Os textos e o emblema"
+  },
+  "press.blog.title": {
+    "message": "Nossos últimos artigos"
+  },
+  "press.blog.text": {
+    "message": "As atualizações do bot, nossos balanços sobre golpes e as ameaças do momento no Discord."
+  },
+  "press.blog.cta": {
+    "message": "Ler o blog"
+  },
+  "press.contact.title": {
+    "message": "Mais informações?"
+  },
+  "press.contact.text": {
+    "message": "Para um artigo, um podcast ou um vídeo, vamos conversar ou escreva para {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Fundo transparente"
+  },
+  "press.logo.black.use": {
+    "message": "Fundo transparente"
+  },
+  "press.contact.cta": {
+    "message": "Agendar uma chamada"
   }
 }

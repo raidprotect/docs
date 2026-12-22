@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, specialtegn og valgte ord, sat i karantæne af Discord."
+  },
+  "press.meta.title": {
+    "message": "Presse"
+  },
+  "press.meta.description": {
+    "message": "RaidProtects logoer og farver til en artikel, en video eller en præsentation."
+  },
+  "press.copied": {
+    "message": "Kopieret"
+  },
+  "press.hero.title": {
+    "message": "Skal du omtale RaidProtect?"
+  },
+  "press.hero.subtitle": {
+    "message": "Her er vores logoer og farver til en artikel, en video eller en præsentation."
+  },
+  "press.hero.cta": {
+    "message": "Download alle logoer (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logoer"
+  },
+  "press.logo.full": {
+    "message": "Fuldt logo"
+  },
+  "press.logo.full.use": {
+    "message": "Til mørke baggrunde"
+  },
+  "press.logo.background": {
+    "message": "Logo med baggrund"
+  },
+  "press.logo.background.use": {
+    "message": "Bottens ikon"
+  },
+  "press.logo.color": {
+    "message": "Logo i farve"
+  },
+  "press.logo.color.use": {
+    "message": "Gennemsigtig baggrund"
+  },
+  "press.logo.white": {
+    "message": "Hvidt logo"
+  },
+  "press.logo.black": {
+    "message": "Sort logo"
+  },
+  "press.usage": {
+    "message": "Disse logoer er til at omtale RaidProtect. Du bedes ikke ændre dem eller bruge dem til en anden bot."
+  },
+  "press.colors.title": {
+    "message": "Farver"
+  },
+  "press.colors.hint": {
+    "message": "Klik på en farve for at kopiere dens kode."
+  },
+  "press.color.red": {
+    "message": "RaidProtect-rød"
+  },
+  "press.color.red.use": {
+    "message": "Brandets farve"
+  },
+  "press.color.night": {
+    "message": "Natblå"
+  },
+  "press.color.night.use": {
+    "message": "Baggrunde"
+  },
+  "press.color.purple": {
+    "message": "Lilla"
+  },
+  "press.color.purple.use": {
+    "message": "I overgang med den røde"
+  },
+  "press.color.white": {
+    "message": "Hvid"
+  },
+  "press.color.white.use": {
+    "message": "Tekster og emblem"
+  },
+  "press.blog.title": {
+    "message": "Vores seneste artikler"
+  },
+  "press.blog.text": {
+    "message": "Opdateringer af botten, vores rapporter om svindel og de aktuelle trusler på Discord."
+  },
+  "press.blog.cta": {
+    "message": "Læs bloggen"
+  },
+  "press.contact.title": {
+    "message": "Mere information?"
+  },
+  "press.contact.text": {
+    "message": "Til en artikel, en podcast eller en video: Lad os tage en snak, eller skriv til os på {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Gennemsigtig baggrund"
+  },
+  "press.logo.black.use": {
+    "message": "Gennemsigtig baggrund"
+  },
+  "press.contact.cta": {
+    "message": "Book et opkald"
   }
 }

@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, karakter khusus, dan kata pilihan, dikarantina oleh Discord."
+  },
+  "press.meta.title": {
+    "message": "Pers"
+  },
+  "press.meta.description": {
+    "message": "Logo dan warna RaidProtect, untuk dipakai di artikel, video, atau presentasi."
+  },
+  "press.copied": {
+    "message": "Disalin"
+  },
+  "press.hero.title": {
+    "message": "Mau membahas RaidProtect?"
+  },
+  "press.hero.subtitle": {
+    "message": "Ini logo dan warna kami, untuk artikel, video, atau presentasi."
+  },
+  "press.hero.cta": {
+    "message": "Unduh semua logo (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logo"
+  },
+  "press.logo.full": {
+    "message": "Logo lengkap"
+  },
+  "press.logo.full.use": {
+    "message": "Untuk latar gelap"
+  },
+  "press.logo.background": {
+    "message": "Logo dengan latar"
+  },
+  "press.logo.background.use": {
+    "message": "Ikon bot"
+  },
+  "press.logo.color": {
+    "message": "Logo berwarna"
+  },
+  "press.logo.color.use": {
+    "message": "Latar transparan"
+  },
+  "press.logo.white": {
+    "message": "Logo putih"
+  },
+  "press.logo.black": {
+    "message": "Logo hitam"
+  },
+  "press.usage": {
+    "message": "Logo ini dipakai untuk membahas RaidProtect. Mohon jangan mengubahnya atau memakainya untuk bot lain."
+  },
+  "press.colors.title": {
+    "message": "Warna"
+  },
+  "press.colors.hint": {
+    "message": "Klik sebuah warna untuk menyalin kodenya."
+  },
+  "press.color.red": {
+    "message": "Merah RaidProtect"
+  },
+  "press.color.red.use": {
+    "message": "Warna merek"
+  },
+  "press.color.night": {
+    "message": "Biru malam"
+  },
+  "press.color.night.use": {
+    "message": "Latar belakang"
+  },
+  "press.color.purple": {
+    "message": "Ungu"
+  },
+  "press.color.purple.use": {
+    "message": "Bergradasi dengan merah"
+  },
+  "press.color.white": {
+    "message": "Putih"
+  },
+  "press.color.white.use": {
+    "message": "Teks dan emblem"
+  },
+  "press.blog.title": {
+    "message": "Artikel terbaru kami"
+  },
+  "press.blog.text": {
+    "message": "Pembaruan bot, laporan kami tentang penipuan, dan ancaman terkini di Discord."
+  },
+  "press.blog.cta": {
+    "message": "Baca blog"
+  },
+  "press.contact.title": {
+    "message": "Info lebih lanjut?"
+  },
+  "press.contact.text": {
+    "message": "Untuk artikel, podcast, atau video, mari mengobrol atau tulis ke {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Latar transparan"
+  },
+  "press.logo.black.use": {
+    "message": "Latar transparan"
+  },
+  "press.contact.cta": {
+    "message": "Pesan panggilan"
   }
 }

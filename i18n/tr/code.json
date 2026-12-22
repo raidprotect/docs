@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, özel karakterler ve seçilen kelimeler, Discord tarafından karantinaya alınır."
+  },
+  "press.meta.title": {
+    "message": "Basın"
+  },
+  "press.meta.description": {
+    "message": "Bir makalede, videoda veya sunumda kullanabileceğiniz RaidProtect logoları ve renkleri."
+  },
+  "press.copied": {
+    "message": "Kopyalandı"
+  },
+  "press.hero.title": {
+    "message": "RaidProtect’ten mi bahsediyorsunuz?"
+  },
+  "press.hero.subtitle": {
+    "message": "Makaleniz, videonuz veya sunumunuz için logolarımız ve renklerimiz burada."
+  },
+  "press.hero.cta": {
+    "message": "Tüm logoları indir (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logolar"
+  },
+  "press.logo.full": {
+    "message": "Tam logo"
+  },
+  "press.logo.full.use": {
+    "message": "Koyu arka planlar için"
+  },
+  "press.logo.background": {
+    "message": "Arka planlı logo"
+  },
+  "press.logo.background.use": {
+    "message": "Botun simgesi"
+  },
+  "press.logo.color": {
+    "message": "Renkli logo"
+  },
+  "press.logo.color.use": {
+    "message": "Şeffaf arka plan"
+  },
+  "press.logo.white": {
+    "message": "Beyaz logo"
+  },
+  "press.logo.black": {
+    "message": "Siyah logo"
+  },
+  "press.usage": {
+    "message": "Bu logolar RaidProtect’ten bahsetmek içindir. Lütfen onları değiştirmeyin ve başka bir bot için kullanmayın."
+  },
+  "press.colors.title": {
+    "message": "Renkler"
+  },
+  "press.colors.hint": {
+    "message": "Kodunu kopyalamak için bir renge tıklayın."
+  },
+  "press.color.red": {
+    "message": "RaidProtect kırmızısı"
+  },
+  "press.color.red.use": {
+    "message": "Markanın rengi"
+  },
+  "press.color.night": {
+    "message": "Gece mavisi"
+  },
+  "press.color.night.use": {
+    "message": "Arka planlar"
+  },
+  "press.color.purple": {
+    "message": "Mor"
+  },
+  "press.color.purple.use": {
+    "message": "Kırmızıyla renk geçişinde"
+  },
+  "press.color.white": {
+    "message": "Beyaz"
+  },
+  "press.color.white.use": {
+    "message": "Metinler ve amblem"
+  },
+  "press.blog.title": {
+    "message": "Son makalelerimiz"
+  },
+  "press.blog.text": {
+    "message": "Bot güncellemeleri, dolandırıcılık raporlarımız ve Discord’daki güncel tehditler."
+  },
+  "press.blog.cta": {
+    "message": "Blogu oku"
+  },
+  "press.contact.title": {
+    "message": "Daha fazla bilgi?"
+  },
+  "press.contact.text": {
+    "message": "Bir makale, podcast veya video için görüşelim ya da bize {email} adresinden yazın."
+  },
+  "press.logo.white.use": {
+    "message": "Şeffaf arka plan"
+  },
+  "press.logo.black.use": {
+    "message": "Şeffaf arka plan"
+  },
+  "press.contact.cta": {
+    "message": "Görüşme ayarla"
   }
 }

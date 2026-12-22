@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, खास अक्षर और चुने हुए शब्द, Discord के क्वारंटीन में।"
+  },
+  "press.meta.title": {
+    "message": "प्रेस"
+  },
+  "press.meta.description": {
+    "message": "किसी लेख, वीडियो या प्रेज़ेंटेशन में इस्तेमाल के लिए RaidProtect के लोगो और रंग।"
+  },
+  "press.copied": {
+    "message": "कॉपी हो गया"
+  },
+  "press.hero.title": {
+    "message": "RaidProtect के बारे में बता रहे हैं?"
+  },
+  "press.hero.subtitle": {
+    "message": "किसी लेख, वीडियो या प्रेज़ेंटेशन के लिए हमारे लोगो और रंग यहाँ हैं।"
+  },
+  "press.hero.cta": {
+    "message": "सभी लोगो डाउनलोड करें (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "लोगो"
+  },
+  "press.logo.full": {
+    "message": "पूरा लोगो"
+  },
+  "press.logo.full.use": {
+    "message": "गहरे बैकग्राउंड के लिए"
+  },
+  "press.logo.background": {
+    "message": "बैकग्राउंड वाला लोगो"
+  },
+  "press.logo.background.use": {
+    "message": "बॉट का आइकन"
+  },
+  "press.logo.color": {
+    "message": "रंगीन लोगो"
+  },
+  "press.logo.color.use": {
+    "message": "पारदर्शी बैकग्राउंड"
+  },
+  "press.logo.white": {
+    "message": "सफ़ेद लोगो"
+  },
+  "press.logo.black": {
+    "message": "काला लोगो"
+  },
+  "press.usage": {
+    "message": "ये लोगो RaidProtect के बारे में बताने के लिए हैं। कृपया इन्हें न बदलें और किसी दूसरे बॉट के लिए इस्तेमाल न करें।"
+  },
+  "press.colors.title": {
+    "message": "रंग"
+  },
+  "press.colors.hint": {
+    "message": "कोड कॉपी करने के लिए किसी रंग पर क्लिक करें।"
+  },
+  "press.color.red": {
+    "message": "RaidProtect लाल"
+  },
+  "press.color.red.use": {
+    "message": "ब्रांड का रंग"
+  },
+  "press.color.night": {
+    "message": "गहरा नीला"
+  },
+  "press.color.night.use": {
+    "message": "बैकग्राउंड"
+  },
+  "press.color.purple": {
+    "message": "बैंगनी"
+  },
+  "press.color.purple.use": {
+    "message": "लाल के साथ ग्रेडिएंट में"
+  },
+  "press.color.white": {
+    "message": "सफ़ेद"
+  },
+  "press.color.white.use": {
+    "message": "टेक्स्ट और प्रतीक"
+  },
+  "press.blog.title": {
+    "message": "हमारे नए लेख"
+  },
+  "press.blog.text": {
+    "message": "बॉट के अपडेट, स्कैम पर हमारी रिपोर्ट और Discord पर मौजूदा ख़तरे।"
+  },
+  "press.blog.cta": {
+    "message": "ब्लॉग पढ़ें"
+  },
+  "press.contact.title": {
+    "message": "और जानकारी चाहिए?"
+  },
+  "press.contact.text": {
+    "message": "किसी लेख, पॉडकास्ट या वीडियो के लिए हमसे बात करें या {email} पर लिखें।"
+  },
+  "press.logo.white.use": {
+    "message": "पारदर्शी बैकग्राउंड"
+  },
+  "press.logo.black.use": {
+    "message": "पारदर्शी बैकग्राउंड"
+  },
+  "press.contact.cta": {
+    "message": "कॉल बुक करें"
   }
 }

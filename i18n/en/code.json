@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, special characters and chosen words, put in quarantine by Discord."
+  },
+  "press.meta.title": {
+    "message": "Press"
+  },
+  "press.meta.description": {
+    "message": "RaidProtect’s logos and colors, to use in an article, a video or a presentation."
+  },
+  "press.copied": {
+    "message": "Copied"
+  },
+  "press.hero.title": {
+    "message": "Talking about RaidProtect?"
+  },
+  "press.hero.subtitle": {
+    "message": "Here are our logos and colors, for an article, a video or a presentation."
+  },
+  "press.hero.cta": {
+    "message": "Download all logos (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logos"
+  },
+  "press.logo.full": {
+    "message": "Full logo"
+  },
+  "press.logo.full.use": {
+    "message": "For dark backgrounds"
+  },
+  "press.logo.background": {
+    "message": "Logo with background"
+  },
+  "press.logo.background.use": {
+    "message": "The bot’s icon"
+  },
+  "press.logo.color": {
+    "message": "Color logo"
+  },
+  "press.logo.color.use": {
+    "message": "Transparent background"
+  },
+  "press.logo.white": {
+    "message": "White logo"
+  },
+  "press.logo.black": {
+    "message": "Black logo"
+  },
+  "press.usage": {
+    "message": "These logos are for talking about RaidProtect. Please don’t modify them or use them for another bot."
+  },
+  "press.colors.title": {
+    "message": "Colors"
+  },
+  "press.colors.hint": {
+    "message": "Click a color to copy its code."
+  },
+  "press.color.red": {
+    "message": "RaidProtect red"
+  },
+  "press.color.red.use": {
+    "message": "The brand color"
+  },
+  "press.color.night": {
+    "message": "Night blue"
+  },
+  "press.color.night.use": {
+    "message": "Backgrounds"
+  },
+  "press.color.purple": {
+    "message": "Purple"
+  },
+  "press.color.purple.use": {
+    "message": "In a gradient with the red"
+  },
+  "press.color.white": {
+    "message": "White"
+  },
+  "press.color.white.use": {
+    "message": "Text and the emblem"
+  },
+  "press.blog.title": {
+    "message": "Our latest articles"
+  },
+  "press.blog.text": {
+    "message": "Bot updates, our reports on scams and the current threats on Discord."
+  },
+  "press.blog.cta": {
+    "message": "Read the blog"
+  },
+  "press.contact.title": {
+    "message": "More information?"
+  },
+  "press.contact.text": {
+    "message": "For an article, a podcast or a video, let’s talk or write to us at {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Transparent background"
+  },
+  "press.logo.black.use": {
+    "message": "Transparent background"
+  },
+  "press.contact.cta": {
+    "message": "Book a call"
   }
 }

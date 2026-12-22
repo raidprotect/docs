@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, speciální znaky a vybraná slova, dávaná Discordem do karantény."
+  },
+  "press.meta.title": {
+    "message": "Pro média"
+  },
+  "press.meta.description": {
+    "message": "Loga a barvy RaidProtectu pro článek, video nebo prezentaci."
+  },
+  "press.copied": {
+    "message": "Zkopírováno"
+  },
+  "press.hero.title": {
+    "message": "Píšete o RaidProtectu?"
+  },
+  "press.hero.subtitle": {
+    "message": "Tady jsou naše loga a barvy pro článek, video nebo prezentaci."
+  },
+  "press.hero.cta": {
+    "message": "Stáhnout všechna loga (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Loga"
+  },
+  "press.logo.full": {
+    "message": "Celé logo"
+  },
+  "press.logo.full.use": {
+    "message": "Na tmavé pozadí"
+  },
+  "press.logo.background": {
+    "message": "Logo s pozadím"
+  },
+  "press.logo.background.use": {
+    "message": "Ikona bota"
+  },
+  "press.logo.color": {
+    "message": "Barevné logo"
+  },
+  "press.logo.color.use": {
+    "message": "Průhledné pozadí"
+  },
+  "press.logo.white": {
+    "message": "Bílé logo"
+  },
+  "press.logo.black": {
+    "message": "Černé logo"
+  },
+  "press.usage": {
+    "message": "Tato loga slouží k tomu, abyste mohli mluvit o RaidProtectu. Prosíme, neupravujte je a nepoužívejte je pro jiného bota."
+  },
+  "press.colors.title": {
+    "message": "Barvy"
+  },
+  "press.colors.hint": {
+    "message": "Kliknutím na barvu zkopírujete její kód."
+  },
+  "press.color.red": {
+    "message": "Červená RaidProtect"
+  },
+  "press.color.red.use": {
+    "message": "Barva značky"
+  },
+  "press.color.night": {
+    "message": "Noční modrá"
+  },
+  "press.color.night.use": {
+    "message": "Pozadí"
+  },
+  "press.color.purple": {
+    "message": "Fialová"
+  },
+  "press.color.purple.use": {
+    "message": "V přechodu s červenou"
+  },
+  "press.color.white": {
+    "message": "Bílá"
+  },
+  "press.color.white.use": {
+    "message": "Texty a emblém"
+  },
+  "press.blog.title": {
+    "message": "Naše nejnovější články"
+  },
+  "press.blog.text": {
+    "message": "Aktualizace bota, naše přehledy podvodů a aktuální hrozby na Discordu."
+  },
+  "press.blog.cta": {
+    "message": "Číst blog"
+  },
+  "press.contact.title": {
+    "message": "Více informací?"
+  },
+  "press.contact.text": {
+    "message": "Chystáte článek, podcast nebo video? Promluvme si, nebo nám napište na {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Průhledné pozadí"
+  },
+  "press.logo.black.use": {
+    "message": "Průhledné pozadí"
+  },
+  "press.contact.cta": {
+    "message": "Rezervovat hovor"
   }
 }

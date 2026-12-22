@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting、特殊文字、指定した単語を、Discord が隔離します。"
+  },
+  "press.meta.title": {
+    "message": "プレス"
+  },
+  "press.meta.description": {
+    "message": "記事、動画、プレゼンテーションで使える RaidProtect のロゴとカラーです。"
+  },
+  "press.copied": {
+    "message": "コピーしました"
+  },
+  "press.hero.title": {
+    "message": "RaidProtect を紹介しますか？"
+  },
+  "press.hero.subtitle": {
+    "message": "記事、動画、プレゼンテーション向けのロゴとカラーをご用意しました。"
+  },
+  "press.hero.cta": {
+    "message": "すべてのロゴをダウンロード（ZIP）"
+  },
+  "press.logos.title": {
+    "message": "ロゴ"
+  },
+  "press.logo.full": {
+    "message": "フルロゴ"
+  },
+  "press.logo.full.use": {
+    "message": "暗い背景用"
+  },
+  "press.logo.background": {
+    "message": "背景付きロゴ"
+  },
+  "press.logo.background.use": {
+    "message": "ボットのアイコン"
+  },
+  "press.logo.color": {
+    "message": "カラーロゴ"
+  },
+  "press.logo.color.use": {
+    "message": "背景透過"
+  },
+  "press.logo.white": {
+    "message": "白のロゴ"
+  },
+  "press.logo.black": {
+    "message": "黒のロゴ"
+  },
+  "press.usage": {
+    "message": "これらのロゴは RaidProtect を紹介するためのものです。改変したり、別のボットに使用したりしないでください。"
+  },
+  "press.colors.title": {
+    "message": "カラー"
+  },
+  "press.colors.hint": {
+    "message": "色をクリックするとコードをコピーできます。"
+  },
+  "press.color.red": {
+    "message": "RaidProtect レッド"
+  },
+  "press.color.red.use": {
+    "message": "ブランドカラー"
+  },
+  "press.color.night": {
+    "message": "ナイトブルー"
+  },
+  "press.color.night.use": {
+    "message": "背景"
+  },
+  "press.color.purple": {
+    "message": "パープル"
+  },
+  "press.color.purple.use": {
+    "message": "赤とのグラデーション"
+  },
+  "press.color.white": {
+    "message": "ホワイト"
+  },
+  "press.color.white.use": {
+    "message": "テキストとエンブレム"
+  },
+  "press.blog.title": {
+    "message": "最新の記事"
+  },
+  "press.blog.text": {
+    "message": "ボットのアップデート、詐欺に関するレポート、Discord での最新の脅威をお届けします。"
+  },
+  "press.blog.cta": {
+    "message": "ブログを読む"
+  },
+  "press.contact.title": {
+    "message": "さらに詳しく知りたいですか？"
+  },
+  "press.contact.text": {
+    "message": "記事、ポッドキャスト、動画については、ぜひお話ししましょう。{email} へのメールも歓迎です。"
+  },
+  "press.logo.white.use": {
+    "message": "背景透過"
+  },
+  "press.logo.black.use": {
+    "message": "背景透過"
+  },
+  "press.contact.cta": {
+    "message": "通話を予約する"
   }
 }

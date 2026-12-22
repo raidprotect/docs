@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, erikoismerkit ja valitut sanat, asetetaan Discordin karanteeniin."
+  },
+  "press.meta.title": {
+    "message": "Lehdistö"
+  },
+  "press.meta.description": {
+    "message": "RaidProtectin logot ja värit artikkeliin, videoon tai esitykseen."
+  },
+  "press.copied": {
+    "message": "Kopioitu"
+  },
+  "press.hero.title": {
+    "message": "Kerrotko RaidProtectista?"
+  },
+  "press.hero.subtitle": {
+    "message": "Tässä ovat logomme ja värimme artikkeliin, videoon tai esitykseen."
+  },
+  "press.hero.cta": {
+    "message": "Lataa kaikki logot (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logot"
+  },
+  "press.logo.full": {
+    "message": "Koko logo"
+  },
+  "press.logo.full.use": {
+    "message": "Tummalle taustalle"
+  },
+  "press.logo.background": {
+    "message": "Logo taustalla"
+  },
+  "press.logo.background.use": {
+    "message": "Botin kuvake"
+  },
+  "press.logo.color": {
+    "message": "Värillinen logo"
+  },
+  "press.logo.color.use": {
+    "message": "Läpinäkyvä tausta"
+  },
+  "press.logo.white": {
+    "message": "Valkoinen logo"
+  },
+  "press.logo.black": {
+    "message": "Musta logo"
+  },
+  "press.usage": {
+    "message": "Nämä logot on tarkoitettu RaidProtectista kertomiseen. Älä muokkaa niitä tai käytä niitä toiseen bottiin."
+  },
+  "press.colors.title": {
+    "message": "Värit"
+  },
+  "press.colors.hint": {
+    "message": "Kopioi värin koodi napsauttamalla väriä."
+  },
+  "press.color.red": {
+    "message": "RaidProtect-punainen"
+  },
+  "press.color.red.use": {
+    "message": "Brändin väri"
+  },
+  "press.color.night": {
+    "message": "Yönsininen"
+  },
+  "press.color.night.use": {
+    "message": "Taustat"
+  },
+  "press.color.purple": {
+    "message": "Violetti"
+  },
+  "press.color.purple.use": {
+    "message": "Liukuvärinä punaisen kanssa"
+  },
+  "press.color.white": {
+    "message": "Valkoinen"
+  },
+  "press.color.white.use": {
+    "message": "Tekstit ja tunnus"
+  },
+  "press.blog.title": {
+    "message": "Uusimmat artikkelimme"
+  },
+  "press.blog.text": {
+    "message": "Botin päivitykset, raporttimme huijauksista ja Discordin ajankohtaiset uhat."
+  },
+  "press.blog.cta": {
+    "message": "Lue blogia"
+  },
+  "press.contact.title": {
+    "message": "Lisätietoja?"
+  },
+  "press.contact.text": {
+    "message": "Jos teet artikkelia, podcastia tai videota, jutellaan tai kirjoita meille osoitteeseen {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Läpinäkyvä tausta"
+  },
+  "press.logo.black.use": {
+    "message": "Läpinäkyvä tausta"
+  },
+  "press.contact.cta": {
+    "message": "Varaa puhelu"
   }
 }

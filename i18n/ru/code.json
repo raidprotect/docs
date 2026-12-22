@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, специальные символы и выбранные слова: Discord отправляет в карантин."
+  },
+  "press.meta.title": {
+    "message": "Прессе"
+  },
+  "press.meta.description": {
+    "message": "Логотипы и цвета RaidProtect для статьи, видео или презентации."
+  },
+  "press.copied": {
+    "message": "Скопировано"
+  },
+  "press.hero.title": {
+    "message": "Рассказываете о RaidProtect?"
+  },
+  "press.hero.subtitle": {
+    "message": "Здесь наши логотипы и цвета для статьи, видео или презентации."
+  },
+  "press.hero.cta": {
+    "message": "Скачать все логотипы (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Логотипы"
+  },
+  "press.logo.full": {
+    "message": "Полный логотип"
+  },
+  "press.logo.full.use": {
+    "message": "Для тёмного фона"
+  },
+  "press.logo.background": {
+    "message": "Логотип с фоном"
+  },
+  "press.logo.background.use": {
+    "message": "Иконка бота"
+  },
+  "press.logo.color": {
+    "message": "Цветной логотип"
+  },
+  "press.logo.color.use": {
+    "message": "Прозрачный фон"
+  },
+  "press.logo.white": {
+    "message": "Белый логотип"
+  },
+  "press.logo.black": {
+    "message": "Чёрный логотип"
+  },
+  "press.usage": {
+    "message": "Эти логотипы нужны, чтобы рассказывать о RaidProtect. Пожалуйста, не изменяйте их и не используйте для другого бота."
+  },
+  "press.colors.title": {
+    "message": "Цвета"
+  },
+  "press.colors.hint": {
+    "message": "Нажмите на цвет, чтобы скопировать его код."
+  },
+  "press.color.red": {
+    "message": "Красный RaidProtect"
+  },
+  "press.color.red.use": {
+    "message": "Цвет бренда"
+  },
+  "press.color.night": {
+    "message": "Ночной синий"
+  },
+  "press.color.night.use": {
+    "message": "Фоны"
+  },
+  "press.color.purple": {
+    "message": "Фиолетовый"
+  },
+  "press.color.purple.use": {
+    "message": "В градиенте с красным"
+  },
+  "press.color.white": {
+    "message": "Белый"
+  },
+  "press.color.white.use": {
+    "message": "Тексты и эмблема"
+  },
+  "press.blog.title": {
+    "message": "Наши последние статьи"
+  },
+  "press.blog.text": {
+    "message": "Обновления бота, наши отчёты о мошенничестве и актуальные угрозы в Discord."
+  },
+  "press.blog.cta": {
+    "message": "Читать блог"
+  },
+  "press.contact.title": {
+    "message": "Нужно больше информации?"
+  },
+  "press.contact.text": {
+    "message": "Для статьи, подкаста или видео давайте поговорим, или напишите нам на {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Прозрачный фон"
+  },
+  "press.logo.black.use": {
+    "message": "Прозрачный фон"
+  },
+  "press.contact.cta": {
+    "message": "Записаться на звонок"
   }
 }

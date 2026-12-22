@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, posebni znakovi i odabrane riječi, stavljeni u karantenu putem Discorda."
+  },
+  "press.meta.title": {
+    "message": "Mediji"
+  },
+  "press.meta.description": {
+    "message": "Logotipi i boje RaidProtecta za članak, video ili prezentaciju."
+  },
+  "press.copied": {
+    "message": "Kopirano"
+  },
+  "press.hero.title": {
+    "message": "Govorite o RaidProtectu?"
+  },
+  "press.hero.subtitle": {
+    "message": "Ovdje su naši logotipi i boje za članak, video ili prezentaciju."
+  },
+  "press.hero.cta": {
+    "message": "Preuzmi sve logotipe (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logotipi"
+  },
+  "press.logo.full": {
+    "message": "Puni logotip"
+  },
+  "press.logo.full.use": {
+    "message": "Za tamne pozadine"
+  },
+  "press.logo.background": {
+    "message": "Logotip s pozadinom"
+  },
+  "press.logo.background.use": {
+    "message": "Ikona bota"
+  },
+  "press.logo.color": {
+    "message": "Logotip u boji"
+  },
+  "press.logo.color.use": {
+    "message": "Prozirna pozadina"
+  },
+  "press.logo.white": {
+    "message": "Bijeli logotip"
+  },
+  "press.logo.black": {
+    "message": "Crni logotip"
+  },
+  "press.usage": {
+    "message": "Ovi logotipi služe za predstavljanje RaidProtecta. Molimo vas da ih ne mijenjate i ne koristite za drugog bota."
+  },
+  "press.colors.title": {
+    "message": "Boje"
+  },
+  "press.colors.hint": {
+    "message": "Kliknite boju da biste kopirali njezin kôd."
+  },
+  "press.color.red": {
+    "message": "RaidProtect crvena"
+  },
+  "press.color.red.use": {
+    "message": "Boja brenda"
+  },
+  "press.color.night": {
+    "message": "Noćno plava"
+  },
+  "press.color.night.use": {
+    "message": "Pozadine"
+  },
+  "press.color.purple": {
+    "message": "Ljubičasta"
+  },
+  "press.color.purple.use": {
+    "message": "U prijelazu s crvenom"
+  },
+  "press.color.white": {
+    "message": "Bijela"
+  },
+  "press.color.white.use": {
+    "message": "Tekstovi i amblem"
+  },
+  "press.blog.title": {
+    "message": "Naši najnoviji članci"
+  },
+  "press.blog.text": {
+    "message": "Ažuriranja bota, naši izvještaji o prijevarama i trenutačne prijetnje na Discordu."
+  },
+  "press.blog.cta": {
+    "message": "Čitaj blog"
+  },
+  "press.contact.title": {
+    "message": "Više informacija?"
+  },
+  "press.contact.text": {
+    "message": "Za članak, podcast ili video, razgovarajmo ili nam pišite na {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Prozirna pozadina"
+  },
+  "press.logo.black.use": {
+    "message": "Prozirna pozadina"
+  },
+  "press.contact.cta": {
+    "message": "Rezervirajte poziv"
   }
 }

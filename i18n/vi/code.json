@@ -9021,5 +9021,107 @@
   },
   "mockup.v2.profile.shortHoisting": {
     "message": "Hoisting, ký tự đặc biệt và từ do bạn chọn, bị Discord cách ly."
+  },
+  "press.meta.title": {
+    "message": "Báo chí"
+  },
+  "press.meta.description": {
+    "message": "Logo và màu sắc của RaidProtect, dùng cho bài viết, video hoặc bài thuyết trình."
+  },
+  "press.copied": {
+    "message": "Đã sao chép"
+  },
+  "press.hero.title": {
+    "message": "Bạn muốn nói về RaidProtect?"
+  },
+  "press.hero.subtitle": {
+    "message": "Đây là logo và màu sắc của chúng tôi, dành cho bài viết, video hoặc bài thuyết trình."
+  },
+  "press.hero.cta": {
+    "message": "Tải tất cả logo (ZIP)"
+  },
+  "press.logos.title": {
+    "message": "Logo"
+  },
+  "press.logo.full": {
+    "message": "Logo đầy đủ"
+  },
+  "press.logo.full.use": {
+    "message": "Dành cho nền tối"
+  },
+  "press.logo.background": {
+    "message": "Logo có nền"
+  },
+  "press.logo.background.use": {
+    "message": "Biểu tượng của bot"
+  },
+  "press.logo.color": {
+    "message": "Logo màu"
+  },
+  "press.logo.color.use": {
+    "message": "Nền trong suốt"
+  },
+  "press.logo.white": {
+    "message": "Logo trắng"
+  },
+  "press.logo.black": {
+    "message": "Logo đen"
+  },
+  "press.usage": {
+    "message": "Các logo này dùng để nói về RaidProtect. Vui lòng không chỉnh sửa hoặc dùng chúng cho bot khác."
+  },
+  "press.colors.title": {
+    "message": "Màu sắc"
+  },
+  "press.colors.hint": {
+    "message": "Nhấp vào một màu để sao chép mã."
+  },
+  "press.color.red": {
+    "message": "Đỏ RaidProtect"
+  },
+  "press.color.red.use": {
+    "message": "Màu của thương hiệu"
+  },
+  "press.color.night": {
+    "message": "Xanh đêm"
+  },
+  "press.color.night.use": {
+    "message": "Màu nền"
+  },
+  "press.color.purple": {
+    "message": "Tím"
+  },
+  "press.color.purple.use": {
+    "message": "Chuyển sắc cùng màu đỏ"
+  },
+  "press.color.white": {
+    "message": "Trắng"
+  },
+  "press.color.white.use": {
+    "message": "Chữ và biểu trưng"
+  },
+  "press.blog.title": {
+    "message": "Bài viết mới nhất"
+  },
+  "press.blog.text": {
+    "message": "Các bản cập nhật của bot, báo cáo của chúng tôi về lừa đảo và những mối đe dọa hiện nay trên Discord."
+  },
+  "press.blog.cta": {
+    "message": "Đọc blog"
+  },
+  "press.contact.title": {
+    "message": "Cần thêm thông tin?"
+  },
+  "press.contact.text": {
+    "message": "Với bài viết, podcast hoặc video, hãy trao đổi với chúng tôi hoặc viết thư tới {email}."
+  },
+  "press.logo.white.use": {
+    "message": "Nền trong suốt"
+  },
+  "press.logo.black.use": {
+    "message": "Nền trong suốt"
+  },
+  "press.contact.cta": {
+    "message": "Đặt lịch gọi"
   }
 }
