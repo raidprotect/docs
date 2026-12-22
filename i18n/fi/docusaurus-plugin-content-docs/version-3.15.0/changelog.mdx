@@ -29,7 +29,7 @@ Adventtikalenterin päivänä 20 AutoMod valvoo myös jäsenten nimiä.
 - RaidProtect sijoittaa profiilisääntösi siihen yhteen profiilisääntöön, jonka Discord sallii palvelinta kohti: Discord soveltaa niitä itse. Valmiit säännöt: nimet luettelon kärjessä, erikoismerkit, sallitut aakkoset.
 - [Uudelleennimeämisrooli](./features/automod.md#profile-common) voidaan antaa karanteenissa oleville jäsenille, jotta he korjaavat lempinimensä, ja se poistetaan, kun nimi on korjattu. Sana- tai regex-sääntö voi myös antaa rangaistuksen.
 - [Eniten estetyt sanat](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 20 Discordin listojen sanaa, jotka ovat estäneet eniten viestejä viimeisten 30 päivän aikana, sallittavissa yhdellä napsautuksella.
-- [Viestisääntö](./features/automod.md#rules-add) voi nyt sisältää sanoja ja enintään 10 regex-lauseketta samanaikaisesti. Palvelimella on enintään 25 viestisääntöä ja 10 profiilisääntöä.
+- [Viestisääntö](./features/automod.md#rules-add) voi nyt sisältää sanoja ja enintään 10 regex-lauseketta samanaikaisesti. Palvelimella on enintään 25 viestisääntöä ja 10 profiilisääntöä. <SuggestionLink id="617" />
 - Valmis sääntö [Linkit](./features/automod.md#rules-catalog) tarttuu myös ilman https://-alkua kirjoitettuihin linkkeihin huijareiden eniten käyttämiin verkkotunnuspäätteisiin.
 - Kun Discordin paikat ovat täynnä, sääntölista kertoo, millä säännöillä ne ovat ja miten yhden saa vapautettua.
 - [Lokit](./features/logs.md): kun RaidProtect poistaa viestin ilman rangaistusta, esimerkiksi HoneyPotin rangaistusta edeltävän viiveen aikana, poistetun viestin loki kertoo syyn.
@@ -39,7 +39,7 @@ Adventtikalenterin päivänä 20 AutoMod valvoo myös jäsenten nimiä.
 
 Adventtikalenterin päivänä 19 kirjoitat omat AutoMod-sääntösi viesteille, ja uusi loki seuraa kanavien järjestystä.
 
-- [Viestit](./features/automod.md#rules): estä sanoja, regex-lausekkeita tai RaidProtectin valmiita sääntöjä (aakkoset, zalgo, näkymättömät merkit, linkit, emojit, muotoilu) kohdassa `/settings` > Suojaus > Automod > Viestit.
+- [Viestit](./features/automod.md#rules): estä sanoja, regex-lausekkeita tai RaidProtectin valmiita sääntöjä (aakkoset, zalgo, näkymättömät merkit, linkit, emojit, muotoilu) kohdassa `/settings` > Suojaus > Automod > Viestit. <SuggestionLink id="347" />
 - Enintään 100 sääntöä, joita Discordin AutoMod soveltaa ennen viestin lähtemistä. RaidProtect sijoittaa ne kuuteen sanasääntöön, jotka Discord sallii palvelinta kohti.
 - Jokaisella säännöllä on omat sallitut sanansa, vapautetut roolit ja kanavat, viesti kirjoittajalle ja rangaistus.
 - Discordissa jo luodut sanasäännöt voi [ottaa omaksi](./features/automod.md#rules-adopt) ja hallita RaidProtectista.
@@ -54,7 +54,7 @@ Adventtikalenterin päivänä 19 kirjoitat omat AutoMod-sääntösi viesteille, 
 
 Adventtikalenterin päivänä 18 RaidProtect tallentaa palvelimesi rakenteen ja palauttaa sen muutamalla napsautuksella.
 
-- [Varmuuskopiot](./features/backup.md): `/backup` tallentaa kategoriat, kanavat, roolit, kanavien oikeudet, palvelimen asetukset, emojit, tarrat ja äänet. Sen voi avata myös kohdasta `/settings` > Työkalut > Varmuuskopiot.
+- [Varmuuskopiot](./features/backup.md): `/backup` tallentaa kategoriat, kanavat, roolit, kanavien oikeudet, palvelimen asetukset, emojit, tarrat ja äänet. Sen voi avata myös kohdasta `/settings` > Työkalut > Varmuuskopiot. <SuggestionLink id="98" />
 - 1 varmuuskopio ilman Premiumia, 5 Premiumilla, ja ne säilyvät, kunnes ne poistetaan. Jokaisen voi nimetä uudelleen, poistaa ja nähdä, mikä palvelimella on muuttunut sen jälkeen.
 - [Palautus](./features/backup.md#restore) pakollisella esikatselulla kahdessa tilassa: luo puuttuva uudelleen tai korvaa palvelin (palvelimen nimi kirjoitetaan uudelleen). ”Kohteet”-valikko palauttaa vain valitut roolit, kanavat ja kategoriat.
 - RaidProtectin asetukset, jotka viittasivat uudelleen luotuun kanavaan tai rooliin, seuraavat sitä (jail-rooli, lokien kanavat, captcha…).
@@ -67,9 +67,9 @@ Adventtikalenterin päivänä 18 RaidProtect tallentaa palvelimesi rakenteen ja 
 Adventtikalenterin päivänä 17 Discordin AutoMod-suodattimet säädetään RaidProtectista.
 
 - [Discordin suodattimet](./features/automod.md#discord): Discordin AutoMod-suodattimet (mainintaspämmi, spämmi ja liputetut sanat) säädetään kohdassa `/settings` > Suojaus > Automod > Discordin suodattimet.
-- Mainintaspämmi: viesti, jossa on enemmän mainintoja kuin sallittu määrä (1–50), estetään, ja Discordin mainintaraidien tunnistus on mukana.
+- Mainintaspämmi: viesti, jossa on enemmän mainintoja kuin sallittu määrä (1–50), estetään, ja Discordin mainintaraidien tunnistus on mukana. <SuggestionLink id="537" /> <SuggestionLink id="125" />
 - Liputetut sanat: valitse Discordin listat ja sallittavat sanat.
-- Jokaiselle suodattimelle: vapautetut roolit ja kanavat, kirjoittajalle näytettävä viesti, hälytyskanava ja RaidProtectin rangaistus (varoitus, aikakatkaisu, mute, jail, poisto palvelimelta, softban tai porttikielto).
+- Jokaiselle suodattimelle: vapautetut roolit ja kanavat, kirjoittajalle näytettävä viesti, hälytyskanava ja RaidProtectin rangaistus (varoitus, aikakatkaisu, mute, jail, poisto palvelimelta, softban tai porttikielto). <SuggestionLink id="614" />
 - Jo Discordissa säädetty suodatin otetaan käyttöön asetuksineen, eikä sitä koskaan korvata. Muutokset lähetetään Discordiin tallennettaessa.
 - Uudet Discord-komponentit: värinvalitsin [tervetuloviestin väreille](./features/onboarding.md#welcome-color) sekä ”...”-valikot komennossa [`/display`](./features/display.mdx#edit), komennossa [`/alt`](./features/alt-accounts.md), [kaksoistilihälytyksissä](./features/alt-accounts.md#alerts) ja [rangaistuksen tiedoissa](./features/sanctions.mdx#info).
 - Korjauksia nopeuden parantamiseksi ja virheiden välttämiseksi.
@@ -104,7 +104,7 @@ Päivän 12 [Logging Updaten](#3-8-0) jälkeen adventtikalenteri jatkuu yhdellä
   - Kun RaidProtectilla ei ole lokikanavaa eikä se voi luoda sellaista, se kirjoittaa palvelimen turvahälytysten tai yhteisöpäivitysten kanavalle ja kertoo, miten kanava valitaan.
   - Korjauksia nopeuden parantamiseksi ja virheiden välttämiseksi.
 - **Päivä 14 (14.12.), Tagirooli ja ScamLens**:
-  - [Tagirooli](./features/tag-role.md#tiers): **portaat** kaikilla palvelimilla. Jäsen, joka pitää palvelimen tagia, saa ajan myötä lisää rooleja, kukin valitsemasi ajan kuluttua (enintään 1 vuosi). Ilmaisversiossa 1 porras tagiroolin lisäksi ja **Premiumilla** 4. Portaat määritetään komennon `/tagrole` rivillä ”**Portaat**”. Ne voivat kertyä tai korvata toisensa, valintasi mukaan.
+  - [Tagirooli](./features/tag-role.md#tiers): **portaat** kaikilla palvelimilla. Jäsen, joka pitää palvelimen tagia, saa ajan myötä lisää rooleja, kukin valitsemasi ajan kuluttua (enintään 1 vuosi). Ilmaisversiossa 1 porras tagiroolin lisäksi ja **Premiumilla** 4. Portaat määritetään komennon `/tagrole` rivillä ”**Portaat**”. Ne voivat kertyä tai korvata toisensa, valintasi mukaan. <SuggestionLink id="520" />
   - <span className="badge-premium">Premium</span> [Porrasilmoitus](./features/tag-role.md#tiers): viesti mainitsee jäsenen, kun hän saavuttaa portaan.
   - Armoaika: kun jäsen poistaa tagin, hän pitää roolinsa 30 sekuntia tai 1 minuutin, ja **Premiumilla** jopa 1 tunnin. Jos hän ottaa tagin takaisin ajoissa, mikään ei muutu.
   - Uusi painike [”**Jäsenen tagiaika**”](./features/tag-role.md#seniority): kerro, kuinka kauan jäsen on pitänyt tagia. Hän saa saavuttamansa portaat ja menettää ne, joita hän ei enää saavuta.
@@ -114,7 +114,7 @@ Päivän 12 [Logging Updaten](#3-8-0) jälkeen adventtikalenteri jatkuu yhdellä
   - Tunnettua huijausta muistuttava, mutta epävarma kuva poistetaan ilman rangaistusta, ja loki näyttää kuvan.
   - Yli 15 minuuttia lähettämisen jälkeen tunnistetun huijauksen kortti kertoo, kuka sen julkaisi, missä, miltä listalta, onko viesti poistettu ja miksi automaattista rangaistusta ei tullut. Painikkeet ”**Rankaise**” ja ”**Ohita**” ovat toteutettavan rangaistuksen yläpuolella.
   - [Lokit](./features/logs.md): saman kanavan lokit saapuvat ryhmiteltyinä yhteen viestiin, ja samanlaiset painikkeet näytetään vain kerran.
-  - [Anti-spam](./features/anti-spam.mdx): mukautettu rangaistuksen kesto voi olla jopa 1 minuutti, aiemman 5 minuutin sijaan.
+  - [Anti-spam](./features/anti-spam.mdx): mukautettu rangaistuksen kesto voi olla jopa 1 minuutti, aiemman 5 minuutin sijaan. <SuggestionLink id="613" />
   - ”**Lähetä captchaan**” on nyt tyyppi komennoissa [`/sanctions search`](./features/sanctions.mdx#search) ja `/sanctions clear` sekä valinta komennon `/modview` rangaistusvalikossa, kun captcha on käytössä.
   - Komentojen `/sanctions stats` ja `/invites` sijoituslistat näyttävät käyttäjänimen maininnan jälkeen.
   - Tervetulokortti näyttää nimet hindiksi, thaiksi ja koreaksi.
@@ -126,10 +126,10 @@ Päivän 12 [Logging Updaten](#3-8-0) jälkeen adventtikalenteri jatkuu yhdellä
 
 Julkisen betan jälkeen Premium-palvelimilla Logging Update tulee kaikille palvelimille. Nykyiset lokikanavasi saavat lokeja edelleen, kunnes korvaat ne [lokien asetuksissa](./features/logs.md#config). Lisätietoja löydät [artikkelistamme](/blog/3.8.0-logging-update).
 
-- Uudet [palvelinlokit](./features/logs.md) viidessä ryhmässä: tekniset (palvelin, kanavat ja roolit), jäsenet, viestit, ääni sekä emojit ja reaktiot. Jokaisella ryhmällä on oma kanavansa, ja jokaisen tyypin voi poistaa käytöstä tai [lähettää muualle](./features/logs.md#config).
+- Uudet [palvelinlokit](./features/logs.md) viidessä ryhmässä: tekniset (palvelin, kanavat ja roolit), jäsenet, viestit, ääni sekä emojit ja reaktiot. Jokaisella ryhmällä on oma kanavansa, ja jokaisen tyypin voi poistaa käytöstä tai [lähettää muualle](./features/logs.md#config). <SuggestionLink id="466" /> <SuggestionLink id="395" />
 - Jokainen loki alkaa tekijällä (”@moderaattori loi kanavan #yleinen.”) ja näyttää muutoksen ennen ja jälkeen, oikeudet mukaan lukien.
 - Uusia lokityyppejä: webhookit, integraatiot, lisätyt tai poistetut botit rooleineen, kiinnitetyt viestit, poistetut epäaktiiviset jäsenet, tehostukset, lempinimet, emojit, tarrat, Soundboardin äänet ja reaktiot.
-- Poistetun viestin loki kertoo, kuka sen poisti. Muokattu viesti näyttää muutoksen ennen ja jälkeen, ja pitkässä viestissä vain muuttuneet rivit.
+- Poistetun viestin loki kertoo, kuka sen poisti. Muokattu viesti näyttää muutoksen ennen ja jälkeen, ja pitkässä viestissä vain muuttuneet rivit. <SuggestionLink id="189" />
 - Äänilokit: istunnon kesto lähdettäessä sekä tiimin toimet (mykistys, kuulokkeiden mykistys, siirto, yhteyden katkaisu) tekijöineen.
 - Kolme [lokien muotoa](./features/logs.md#format): Oletus, Kehys ja Tiivis.
 - Uusia lokityyppejä: Discordin AutoMod-säännöt, ajastetut tapahtumat ja niistä kiinnostuneet jäsenet, lavakanavat ja puheenvuorot, jäsenten avatarit sekä uudelleenjärjestetyt roolit.
@@ -140,7 +140,7 @@ Julkisen betan jälkeen Premium-palvelimilla Logging Update tulee kaikille palve
 - Palvelinlokit säädetään kohdassa [`/settings`](./features/logs.md#config) > **Moderointi** > **Palvelimen lokit**, ja muoto on näytön yläreunassa. RaidProtectin lokikanavat (Yleiset, Moderation, Captcha) siirtyvät kohtaan **Työkalut** > **RaidProtect-lokit**.
 - `/snipe` ja `/modview`-komennon snipe-osa ulottuvat yhtä kauas taaksepäin kuin [muistissa olevat viestit](./features/logs.md#cache) (30 minuuttia, Premiumilla 24 tuntia) tunnin sijaan.
 - [ScamLens](./features/scam-images.md) siivoaa huijauskuvaspämmin jäänteet paremmin.
-- Captcha: ikkunassa ”**Vaikeus**” valitset [tehtävät](./features/captcha.md#difficulty), joita Activity tarjoaa: ”**Pulma**”, ”**Yhdistä pisteet**” tai molemmat.
+- Captcha: ikkunassa ”**Vaikeus**” valitset [tehtävät](./features/captcha.md#difficulty), joita Activity tarjoaa: ”**Pulma**”, ”**Yhdistä pisteet**” tai molemmat. <SuggestionLink id="84" />
 - Captcha: jos Activity ei avaudu, uusi napsautus painikkeesta ”**Vahvista**” lähettää uudelleen linkin [selaimessa vahvistamiseen](./features/captcha.md#fallback), eikä koodia tarvitse kirjoittaa käsin.
 - `/modview` näyttää, kun jäsenen on suoritettava captcha uudelleen.
 - Botin hiiren kakkospainikkeella avattava **Rankaise** tarjoaa vain porttikiellon, softbanin, palvelimelta poiston ja aikakatkaisun.
@@ -155,9 +155,9 @@ Julkisen betan jälkeen Premium-palvelimilla Logging Update tulee kaikille palve
 Joulukuun 1. päivästä lähtien julkaisemme yhden uutuuden päivässä: tämä on RaidProtectin adventtikalenteri. Tässä ovat päivät 1–11, versiot 3.7.0–3.7.12. Päivänä 12 on [Logging Update](#3-8-0).
 
 - **Päivä 11 (11.12.), captcha ja tervetuloa**:
-  - Uusi komento [`/reverify`](./features/captcha.md#reverify) ja hiiren kakkospainikkeella avattava **Lähetä captchaan** jäsenelle: hän menettää roolinsa, suorittaa captchan uudelleen ja saa roolit takaisin vahvistuttuaan. Käytettävissä kaikilla palvelimilla.
+  - Uusi komento [`/reverify`](./features/captcha.md#reverify) ja hiiren kakkospainikkeella avattava **Lähetä captchaan** jäsenelle: hän menettää roolinsa, suorittaa captchan uudelleen ja saa roolit takaisin vahvistuttuaan. Käytettävissä kaikilla palvelimilla. <SuggestionLink id="556" /> <SuggestionLink id="33" />
   - [Muistutus vahvistamattomille](./features/captcha.md#reminder) (**Premium**): valitsemanaan päivinä RaidProtect mainitsee roolin **@Vahvistamaton** captcha-kanavalla ja poistaa sitten viestin, jotta ilmoitus tavoittaa ne, jotka eivät ole suorittaneet captchaa.
-  - Captchan [aika ennen poistoa](./features/captcha.md#timeout): enintään 1 tunti, **Premiumilla** 24 tuntia. Yli 15 minuutin ajalla näyttö pyytää ottamaan käyttöön yksityisviestien lukituksen.
+  - Captchan [aika ennen poistoa](./features/captcha.md#timeout): enintään 1 tunti, **Premiumilla** 24 tuntia. Yli 15 minuutin ajalla näyttö pyytää ottamaan käyttöön yksityisviestien lukituksen. <SuggestionLink id="590" />
   - Tervetuloviesti: uusi [valinta](./features/onboarding.md#welcome-mention) ”**Poista tervetuloviesti, jos jäsen lähtee pian**”, jos jäsen poistuu palvelimelta 30 minuutin sisällä (**Premiumilla** 24 tunnin sisällä).
   - Uusi muuttuja [`{server.human_count}`](./features/onboarding.md#welcome-text): jäsenten määrä ilman botteja. Tervetulokortti ei enää laske botteja jäsennumeroon. <SuggestionLink id="610" />
 - **Päivä 10 (10.12.), rangaistukset**:
@@ -189,7 +189,7 @@ Joulukuun 1. päivästä lähtien julkaisemme yhden uutuuden päivässä: tämä
   - [ScamLens](./features/scam-images.md#working) analysoi myös kuvat, jotka lisätään viestiin sitä muokattaessa.
   - Korjaus: [anti-spam](./features/anti-spam.mdx) laskee enintään 2 linkkiä viestiä kohti, eikä pelkkä viesti, jossa on useita linkkejä, enää laukaise linkkirajaa yksin.
 - **Päivä 6 (6.12.), tietokortit**:
-  - Uusi komento [`/roleinfo`](./features/utilities.mdx#roleinfo): kaikki roolista, myös vaaralliset oikeudet, jotka se saa kanavien kanavakohtaisista oikeusasetuksista. Moderaattorit näkevät myös ne RaidProtectin asetukset, jotka käyttävät roolia, sekä hälytyksen, jos rooli on RaidProtectin yläpuolella tai kaikkien mainittavissa.
+  - Uusi komento [`/roleinfo`](./features/utilities.mdx#roleinfo): kaikki roolista, myös vaaralliset oikeudet, jotka se saa kanavien kanavakohtaisista oikeusasetuksista. Moderaattorit näkevät myös ne RaidProtectin asetukset, jotka käyttävät roolia, sekä hälytyksen, jos rooli on RaidProtectin yläpuolella tai kaikkien mainittavissa. <SuggestionLink id="224" />
   - Uusi komento [`/channel info`](./features/utilities.mdx#channel-info): kuka kanavan näkee, jokaisen roolin kanavakohtaiset oikeusasetukset (vaaralliset oikeudet lihavoituina), hälytys, jos @everyone-roolilla on siellä vaarallinen oikeus, sekä kanavaa käyttävät RaidProtectin moduulit.
   - Uusi komento [`/emojis info`](./features/utilities.mdx#emojis-info): palvelimen, toisen palvelimen tai oletusemoji, tiedot siitä, kuka sen lisäsi, mille rooleille se on varattu ja kuinka monta paikkaa palvelimella on jäljellä.
   - Uusi komento [`/emojis roles`](./features/utilities.mdx#emojis-roles): valitse roolit, jotka voivat käyttää emojia, tai kaikki roolit muutamaa lukuun ottamatta.
@@ -347,7 +347,7 @@ Identity Update on kokeiluvaiheessa ja jo saatavilla betana. Sen sisältö voi v
   - Uusi [komento `/transparency`](./features/transparency.md#command), joka näyttää pyydettäessä viimeksi päättyneen jakson yhteenvedon.
 - Uusi [komento `/audit`](./features/audit.md): palvelimen täydellinen **turvallisuusauditointi** kokonaispisteineen, [yksityiskohtaisine tarkistuksineen](./features/audit.md#checks) (vahvistustaso, oikeudet, kanavat) ja [yhden napsautuksen korjauksineen](./features/audit.md#fix). Ylläpitäjäroolit voi liittää Authentication Manageriin suoraan auditoinnista.
 - Uusi [poistotila](./features/raid-mode.md#kick-mode) (**Premium**) RaidModelle ja join lockille: uudet saapujat poistetaan palvelimelta selittävällä yksityisviestillä ja kutsupainikkeella paluuta varten Discordin natiivin kutsujen keskeytyksen sijaan. Uusi [komento `/bypass raid`](./features/raid-mode.md#bypass-raid) päästää tietyt käyttäjät sisään sen ollessa käytössä. <SuggestionLink id="144" />
-- [Viestikomennot](./guides/prefix.md#permissions) voivat nyt noudattaa **Discordin komento-oikeuksia** (Integraatiot-välilehti) uuden `/settings`-valinnan kautta. <SuggestionLink id="369" />
+- [Viestikomennot](./guides/prefix.md#permissions) voivat nyt noudattaa **Discordin komento-oikeuksia** (Integraatiot-välilehti) uuden `/settings`-valinnan kautta. <SuggestionLink id="369" /> <SuggestionLink id="578" />
 - RaidProtect vastaa nyt **Discordin turvallisuushälytysten** alla, kun ne johtuvat [yksityisviestien lukituksesta](./features/dm-lock.mdx), lainaa hälytyksen ja selittää, mistä asetusta voi säätää.
 - [Tilin vähimmäisiän](./features/raid-mode.md#minage) palvelimelta poiston loki näyttää nyt vaaditun kynnyksen aikaleimana.
 - Asetukset ja setup:
@@ -370,7 +370,7 @@ Identity Update on kokeiluvaiheessa ja jo saatavilla betana. Sen sisältö voi v
 - Uusi [komento `/modview`](./features/moderation.mdx#modview), joka avaa jäsenen keskitetyn moderointinäkymän (rangaistukset, muistiinpano, snipe). <SuggestionLink id="544" />
 - Uusi [komento `/note`](./features/moderation.mdx#note), jolla lisätään tai muokataan jäsenen moderointimuistiinpanoa. <SuggestionLink id="545" />
 - Uusi [komento `/nick`](./features/moderation.mdx#nick), jolla vaihdetaan tai nollataan jäsenen lempinimi palvelimella.
-- RaidProtectin **avatarin**, **bannerin** ja **lempinimen kirjoitustyylin** mukautus (**Premium**).
+- RaidProtectin **avatarin**, **bannerin** ja **lempinimen kirjoitustyylin** mukautus (**Premium**). <SuggestionLink id="116" />
 - Uusi **[HoneyPot](./features/honeypot.md)**-moduuli: ansakanava, joka rankaisee automaattisesti kaapatut tilit ja spämmirobotit ja syöttää ScamLens-luetteloa. <SuggestionLink id="560" />
 - Viestikomentojen uusi jäsennys.
 - Automaattinen täydennys slash-komentojen `duration`-parametreihin.
@@ -438,7 +438,7 @@ Identity Update on kokeiluvaiheessa ja jo saatavilla betana. Sen sisältö voi v
 - Uusi [komento `/my-sanctions`](./features/utilities.mdx#my-sanctions), jonka avulla jäsenet voivat tarkastella omia rangaistuksiaan.
 - Uusi asetus [Rangaistusten yksityisyys](./features/sanctions.mdx#sanctions-privacy) henkilökohtaisten rangaistusten näkyvyyden hallintaan.
 - Uusi asetus [Näytä media](./features/sanctions.mdx#show-medias) rangaistusten syissä.
-- Suodattimien visuaalinen uudistus komennossa [`/sanctions search`](./features/sanctions.mdx#search) ja [moderaattorin tyypin](./features/sanctions.mdx#search) suodatin lisätty.
+- Suodattimien visuaalinen uudistus komennossa [`/sanctions search`](./features/sanctions.mdx#search) ja [moderaattorin tyypin](./features/sanctions.mdx#search) suodatin lisätty. <SuggestionLink id="568" />
 - Rangaistusten [tuonti ja vienti](./features/sanctions.mdx#import-export) tukibotin kautta.
 - **[Tietopaneelien](./features/display.mdx)** järjestelmä (`/display public`).
 - Uusi **[jäsenten esto](./features/utilities.mdx#block)** tietyistä RaidProtectin ominaisuuksista palvelimella.
@@ -467,7 +467,7 @@ Identity Update on kokeiluvaiheessa ja jo saatavilla betana. Sen sisältö voi v
   - Porttikiellot, palvelimelta poistot ja aikakatkaisut lisätään historiaan ja kirjataan lokiin. <SuggestionLink id="151" />
   - Rangaistuksen ilmoittavan yksityisviestin kuittaus.
 - Uudet rangaistusten lokit.
-- Mahdollisuus määrittää rangaistuksille oma lokikanava. <SuggestionLink id="466" />
+- Mahdollisuus määrittää rangaistuksille oma lokikanava. <SuggestionLink id="466" /> <SuggestionLink id="185" />
 - Uusi [komento `/warn`](./features/moderation.mdx#warn). <SuggestionLink id="52" />
 - Uusi [komento `/untimeout`](./features/moderation.mdx#untimeout). <SuggestionLink id="52" />
 - Uusi [komento `/tempban`](./features/moderation.mdx#tempban). <SuggestionLink id="524" />
@@ -548,7 +548,7 @@ Identity Update on kokeiluvaiheessa ja jo saatavilla betana. Sen sisältö voi v
 - Edistyneet asetukset:
   - Jokaisen ominaisuuden ottaminen käyttöön tai poistaminen käytöstä erikseen. <SuggestionLink id="356" />
   - Viiveen ja yritysten määrän valinta ennen [captchan](./features/captcha.md#config) suorittamaa palvelimelta poistoa. <SuggestionLink id="363" />
-  - [Captchan](./features/captcha.md) vahvistuskanavan valinta mahdollista. <SuggestionLink id="385" />
+  - [Captchan](./features/captcha.md) vahvistuskanavan valinta mahdollista. <SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
   - Käyttäjien, roolien ja kategorioiden ohitus [anti-spamissa](./features/anti-spam.mdx#ignore). <SuggestionLink id="362" />
   - [Hybridikomentojen etuliitteen](./guides/prefix.md) valinta. <SuggestionLink id="103" />
   - Valinta siitä, nimeääkö [komento `/lock`](./features/channel-lock.md) lukitun kanavan uudelleen merkillä `🔒`.

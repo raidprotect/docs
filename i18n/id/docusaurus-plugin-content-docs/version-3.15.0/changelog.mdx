@@ -29,7 +29,7 @@ Di hari ke-20 kalender Adven, AutoMod juga mengawasi nama anggota.
 - RaidProtect menaruh aturan profilmu di satu-satunya aturan profil yang diterima Discord per server: Discord sendiri yang menerapkannya. Aturan siap pakai: nama di puncak daftar, karakter khusus, aksara yang diizinkan.
 - [Peran penamaan ulang](./features/automod.md#profile-common) bisa diberikan kepada anggota yang dikarantina agar mereka memperbaiki nickname, dan dicabut setelah nama diperbaiki. Aturan kata atau regex juga bisa menjatuhkan sanksi.
 - [Kata paling banyak diblokir](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 20 kata dari daftar Discord yang memblokir pesan terbanyak dalam 30 hari terakhir, bisa diizinkan dengan satu klik.
-- [Aturan pesan](./features/automod.md#rules-add) sekarang bisa berisi kata dan hingga 10 regex sekaligus. Sebuah server punya paling banyak 25 aturan pesan dan 10 aturan profil.
+- [Aturan pesan](./features/automod.md#rules-add) sekarang bisa berisi kata dan hingga 10 regex sekaligus. Sebuah server punya paling banyak 25 aturan pesan dan 10 aturan profil. <SuggestionLink id="617" />
 - Aturan siap pakai [Tautan](./features/automod.md#rules-catalog) juga menangkap tautan yang ditulis tanpa https:// ke ekstensi domain yang paling sering dipakai penipuan.
 - Saat slot di Discord penuh, daftar aturan menyebutkan aturan mana yang mendapat slot dan cara mengosongkan satu.
 - [Log](./features/logs.md): saat RaidProtect menghapus pesan tanpa sanksi, misalnya selama jeda sebelum sanksi HoneyPot, log pesan yang dihapus menyebutkannya dan memberi penyebabnya.
@@ -39,7 +39,7 @@ Di hari ke-20 kalender Adven, AutoMod juga mengawasi nama anggota.
 
 Di hari ke-19 kalender Adven, kamu menulis aturan AutoMod sendiri untuk pesan, dan log baru mengikuti urutan kanal.
 
-- [Pesan](./features/automod.md#rules): blokir kata, regex, atau aturan siap pakai RaidProtect (aksara, zalgo, karakter tak terlihat, tautan, emoji, format teks), di `/settings` > Perlindungan > Automod > Pesan.
+- [Pesan](./features/automod.md#rules): blokir kata, regex, atau aturan siap pakai RaidProtect (aksara, zalgo, karakter tak terlihat, tautan, emoji, format teks), di `/settings` > Perlindungan > Automod > Pesan. <SuggestionLink id="347" />
 - Hingga 100 aturan, diterapkan oleh AutoMod Discord sebelum pesan terkirim. RaidProtect menaruhnya di 6 aturan kata yang diterima Discord per server.
 - Setiap aturan punya kata yang diizinkan, peran dan kanal yang dikecualikan, pesan untuk pengirim, dan sanksinya sendiri.
 - Aturan kata yang sudah dibuat di Discord bisa [diambil alih](./features/automod.md#rules-adopt) dan dikelola dari RaidProtect.
@@ -54,7 +54,7 @@ Di hari ke-19 kalender Adven, kamu menulis aturan AutoMod sendiri untuk pesan, d
 
 Di hari ke-18 kalender Adven, RaidProtect menyimpan struktur servermu dan memulihkannya dalam beberapa klik.
 
-- [Cadangan](./features/backup.md): `/backup` menyimpan kategori, kanal, peran, izin kanal, pengaturan server, emoji, stiker, dan suara. Menu ini juga terbuka dari `/settings` > Utilitas > Cadangan.
+- [Cadangan](./features/backup.md): `/backup` menyimpan kategori, kanal, peran, izin kanal, pengaturan server, emoji, stiker, dan suara. Menu ini juga terbuka dari `/settings` > Utilitas > Cadangan. <SuggestionLink id="98" />
 - 1 cadangan tanpa Premium, 5 dengan Premium, disimpan sampai dihapus. Setiap cadangan bisa diganti namanya, dihapus, dan menunjukkan apa yang berubah di server sejak itu.
 - [Pemulihan](./features/backup.md#restore) dengan pratinjau wajib, dalam dua mode: membuat ulang yang hilang, atau mengganti server (nama server harus diketik ulang). Menu “Elemen” hanya memulihkan peran, kanal, dan kategori yang dipilih.
 - Pengaturan RaidProtect yang menunjuk kanal atau peran yang dibuat ulang ikut berpindah (peran jail, kanal log, captcha…).
@@ -67,9 +67,9 @@ Di hari ke-18 kalender Adven, RaidProtect menyimpan struktur servermu dan memuli
 Di hari ke-17 kalender Adven, filter AutoMod Discord bisa diatur dari RaidProtect.
 
 - [Filter Discord](./features/automod.md#discord): filter AutoMod Discord (spam mention, spam, dan kata ditandai) diatur dari `/settings` > Perlindungan > Automod > Filter Discord.
-- Spam mention: pesan yang melebihi sejumlah mention (dari 1 sampai 50) diblokir, dengan deteksi raid mention dari Discord.
+- Spam mention: pesan yang melebihi sejumlah mention (dari 1 sampai 50) diblokir, dengan deteksi raid mention dari Discord. <SuggestionLink id="537" /> <SuggestionLink id="125" />
 - Kata ditandai: pilih daftar Discord dan kata yang diizinkan.
-- Untuk setiap filter: peran dan kanal yang dikecualikan, pesan untuk pengirim, kanal peringatan, dan sanksi RaidProtect (peringatan, timeout, mute, jail, kick, softban, atau ban).
+- Untuk setiap filter: peran dan kanal yang dikecualikan, pesan untuk pengirim, kanal peringatan, dan sanksi RaidProtect (peringatan, timeout, mute, jail, kick, softban, atau ban). <SuggestionLink id="614" />
 - Filter yang sudah diatur di Discord diambil beserta pengaturannya, tidak pernah diganti. Perubahan dikirim ke Discord saat disimpan.
 - Komponen baru dari Discord: pemilih warna untuk [warna pesan selamat datang](./features/onboarding.md#welcome-color), dan menu “...” di [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [peringatan akun ganda](./features/alt-accounts.md#alerts), dan [detail sebuah sanksi](./features/sanctions.mdx#info).
 - Perbaikan agar lebih cepat dan menghindari error.
@@ -104,7 +104,7 @@ Setelah [Logging Update](#3-8-0) di hari ke-12, kalender Adven berlanjut dengan 
   - Jika RaidProtect tidak punya kanal log dan tidak bisa membuatnya, dia menulis di kanal peringatan keamanan atau pembaruan komunitas server, dan menjelaskan cara memilih kanal.
   - Perbaikan agar lebih cepat dan menghindari error.
 - **Hari ke-14 (14/12), Peran Tag dan ScamLens**:
-  - [Peran Tag](./features/tag-role.md#tiers): **tingkatan** di semua server. Anggota yang terus memakai tag server menerima peran lain seiring waktu, masing-masing setelah durasi pilihanmu (hingga 1 tahun). 1 tingkatan di versi gratis selain peran tag, dan 4 dengan **Premium**. Tingkatan diatur dari baris “**Tingkatan**” pada `/tagrole`. Tingkatan bisa ditumpuk atau saling menggantikan, sesuai pilihanmu.
+  - [Peran Tag](./features/tag-role.md#tiers): **tingkatan** di semua server. Anggota yang terus memakai tag server menerima peran lain seiring waktu, masing-masing setelah durasi pilihanmu (hingga 1 tahun). 1 tingkatan di versi gratis selain peran tag, dan 4 dengan **Premium**. Tingkatan diatur dari baris “**Tingkatan**” pada `/tagrole`. Tingkatan bisa ditumpuk atau saling menggantikan, sesuai pilihanmu. <SuggestionLink id="520" />
   - <span className="badge-premium">Premium</span> [Pengumuman tingkatan](./features/tag-role.md#tiers): sebuah pesan menyebut anggota saat dia naik tingkatan.
   - Masa tenggang: saat anggota melepas tag, dia tetap memegang perannya selama 30 detik atau 1 menit, dan hingga 1 jam dengan **Premium**. Jika dia memasang tag lagi tepat waktu, tidak ada yang berubah.
   - Tombol baru [“**Masa bergabung anggota**”](./features/tag-role.md#seniority): tentukan sudah berapa lama seorang anggota memakai tag. Dia menerima tingkatan yang tercapai dan kehilangan yang tidak lagi tercapai.
@@ -114,7 +114,7 @@ Setelah [Logging Update](#3-8-0) di hari ke-12, kalender Adven berlanjut dengan 
   - Gambar yang mirip penipuan yang dikenal, tanpa kepastian, dihapus tanpa sanksi, dan log menampilkan gambarnya.
   - Kartu penipuan yang dikenali lebih dari 15 menit setelah dikirim menyebutkan siapa yang memostingnya, di mana, dari daftar mana, apakah pesan sudah dihapus, dan mengapa tidak ada sanksi otomatis. Tombol “**Beri sanksi**” dan “**Abaikan**” berada di atas sanksi yang akan diterapkan.
   - [Log](./features/logs.md): log dari kanal yang sama dikelompokkan dalam satu pesan, dan tombol yang sama hanya ditampilkan sekali.
-  - [Anti-spam](./features/anti-spam.mdx): durasi sanksi kustom bisa turun hingga 1 menit, bukan 5.
+  - [Anti-spam](./features/anti-spam.mdx): durasi sanksi kustom bisa turun hingga 1 menit, bukan 5. <SuggestionLink id="613" />
   - “**Kirim ke captcha**” menjadi jenis di [`/sanctions search`](./features/sanctions.mdx#search) dan `/sanctions clear`, serta opsi di menu sanksi `/modview` saat captcha aktif.
   - Peringkat `/sanctions stats` dan `/invites` menampilkan nama pengguna setelah mention.
   - Kartu sambutan menampilkan nama dalam huruf Hindi, Thai, dan Korea.
@@ -126,10 +126,10 @@ Setelah [Logging Update](#3-8-0) di hari ke-12, kalender Adven berlanjut dengan 
 
 Setelah beta publik di server Premium, Logging Update hadir untuk semua server. Kanal log yang kamu pakai sekarang tetap menerima lognya selama belum kamu ganti di [pengaturan log](./features/logs.md#config). Detailnya ada di [artikel kami](/blog/3.8.0-logging-update).
 
-- [Log server](./features/logs.md) baru dalam lima keluarga: teknis (server, kanal, dan peran), anggota, pesan, suara, serta emoji dan reaksi. Setiap keluarga punya kanalnya sendiri, dan setiap jenis bisa dimatikan atau [dikirim ke tempat lain](./features/logs.md#config).
+- [Log server](./features/logs.md) baru dalam lima keluarga: teknis (server, kanal, dan peran), anggota, pesan, suara, serta emoji dan reaksi. Setiap keluarga punya kanalnya sendiri, dan setiap jenis bisa dimatikan atau [dikirim ke tempat lain](./features/logs.md#config). <SuggestionLink id="466" /> <SuggestionLink id="395" />
 - Setiap log diawali dengan pelakunya ("@modo membuat kanal #umum.") dan menampilkan kondisi sebelum dan sesudah perubahan, termasuk izin.
 - Jenis log baru: webhook, integrasi, bot yang ditambahkan atau dikeluarkan beserta perannya, pesan yang disematkan, anggota tidak aktif yang dikeluarkan, boost, nama panggilan, emoji, stiker, suara soundboard, dan reaksi.
-- Log pesan yang dihapus menyebutkan siapa yang menghapusnya. Pesan yang diedit menampilkan kondisi sebelum dan sesudah, dengan hanya baris yang berubah untuk pesan panjang.
+- Log pesan yang dihapus menyebutkan siapa yang menghapusnya. Pesan yang diedit menampilkan kondisi sebelum dan sesudah, dengan hanya baris yang berubah untuk pesan panjang. <SuggestionLink id="189" />
 - Log suara: durasi sesi saat keluar, serta tindakan staf (membisukan, menulikan, memindahkan, memutus koneksi) beserta pelakunya.
 - Tiga [format log](./features/logs.md#format): Default, Embed, dan Ringkas.
 - Jenis log baru: aturan AutoMod Discord, acara terjadwal dan anggota yang tertarik, konferensi dan sesi bicara, avatar anggota, dan peran yang diurutkan ulang.
@@ -140,7 +140,7 @@ Setelah beta publik di server Premium, Logging Update hadir untuk semua server. 
 - Log server diatur di [`/settings`](./features/logs.md#config) > **Moderasi** > **Log server**, dengan format di bagian atas layar. Kanal log RaidProtect (Umum, Moderation, Captcha) pindah ke **Utilitas** > **Log RaidProtect**.
 - `/snipe` dan bagian snipe dari `/modview` kini menjangkau sejauh [pesan di memori](./features/logs.md#cache) (30 menit, 24 jam di Premium), bukan satu jam.
 - [ScamLens](./features/scam-images.md) lebih baik dalam membersihkan sisa-sisa spam gambar penipuan.
-- Captcha: jendela "**Tingkat kesulitan**" memungkinkanmu memilih [tantangan yang ditawarkan](./features/captcha.md#difficulty) oleh Activity, "**Puzzle**", "**Hubungkan titik**", atau keduanya.
+- Captcha: jendela "**Tingkat kesulitan**" memungkinkanmu memilih [tantangan yang ditawarkan](./features/captcha.md#difficulty) oleh Activity, "**Puzzle**", "**Hubungkan titik**", atau keduanya. <SuggestionLink id="84" />
 - Captcha: jika Activity tidak terbuka, klik "**Verifikasi**" sekali lagi akan mengirim ulang tautan [verifikasi di browser](./features/captcha.md#fallback), tanpa kode yang harus disalin.
 - `/modview` menunjukkan kapan seorang anggota harus mengulang captcha.
 - Klik kanan **Beri Sanksi** pada bot hanya menawarkan ban, softban, kick, dan timeout.
@@ -155,9 +155,9 @@ Setelah beta publik di server Premium, Logging Update hadir untuk semua server. 
 Sejak 1 Desember, kami merilis satu hal baru setiap hari: inilah kalender Adven RaidProtect. Berikut hari ke-1 sampai ke-11, dari versi 3.7.0 hingga 3.7.12. Hari ke-12 adalah [Logging Update](#3-8-0).
 
 - **Hari ke-11 (11/12), captcha dan sambutan**:
-  - Perintah baru [`/reverify`](./features/captcha.md#reverify), dan klik kanan **Kirim ke captcha** pada seorang anggota: anggota kehilangan perannya, mengulang captcha, dan mendapatkan perannya kembali setelah terverifikasi. Tersedia di semua server.
+  - Perintah baru [`/reverify`](./features/captcha.md#reverify), dan klik kanan **Kirim ke captcha** pada seorang anggota: anggota kehilangan perannya, mengulang captcha, dan mendapatkan perannya kembali setelah terverifikasi. Tersedia di semua server. <SuggestionLink id="556" /> <SuggestionLink id="33" />
   - [Pengingat untuk yang belum terverifikasi](./features/captcha.md#reminder) (**Premium**): pada hari-hari yang kamu pilih, RaidProtect me-mention peran **@Belum terverifikasi** di kanal captcha lalu menghapus pesannya, untuk memberi tahu mereka yang belum menyelesaikannya.
-  - [Batas waktu sebelum kick](./features/captcha.md#timeout) captcha: hingga 1 jam, 24 jam dengan **Premium**. Di atas 15 menit, layar meminta kamu mengaktifkan Penutupan DM.
+  - [Batas waktu sebelum kick](./features/captcha.md#timeout) captcha: hingga 1 jam, 24 jam dengan **Premium**. Di atas 15 menit, layar meminta kamu mengaktifkan Penutupan DM. <SuggestionLink id="590" />
   - Pesan selamat datang: [opsi](./features/onboarding.md#welcome-mention) baru "**Hapus sambutan jika anggota cepat pergi**", jika anggota meninggalkan server dalam 30 menit (24 jam dengan **Premium**).
   - Variabel baru [`{server.human_count}`](./features/onboarding.md#welcome-text), jumlah anggota tanpa bot. Kartu selamat datang tidak lagi menghitung bot dalam nomor anggota. <SuggestionLink id="610" />
 - **Hari ke-10 (10/12), sanksi**:
@@ -189,7 +189,7 @@ Sejak 1 Desember, kami merilis satu hal baru setiap hari: inilah kalender Adven 
   - [ScamLens](./features/scam-images.md#working) juga menganalisis gambar yang ditambahkan ke pesan saat diedit.
   - Perbaikan: [anti-spam](./features/anti-spam.mdx) menghitung paling banyak 2 tautan per pesan, dan satu pesan dengan beberapa tautan tidak lagi memicu ambang tautan sendirian.
 - **Hari ke-6 (06/12), kartu informasi**:
-  - Perintah baru [`/roleinfo`](./features/utilities.mdx#roleinfo): semua tentang sebuah peran, termasuk izin berbahaya yang diterimanya lewat override kanal. Moderator juga melihat pengaturan RaidProtect yang memakainya, serta peringatan jika peran itu berada di atas RaidProtect atau bisa di-mention oleh semua orang.
+  - Perintah baru [`/roleinfo`](./features/utilities.mdx#roleinfo): semua tentang sebuah peran, termasuk izin berbahaya yang diterimanya lewat override kanal. Moderator juga melihat pengaturan RaidProtect yang memakainya, serta peringatan jika peran itu berada di atas RaidProtect atau bisa di-mention oleh semua orang. <SuggestionLink id="224" />
   - Perintah baru [`/channel info`](./features/utilities.mdx#channel-info): siapa yang melihat sebuah kanal, override setiap peran (izin berbahaya dicetak tebal), peringatan jika @everyone memiliki izin berbahaya di sana, dan modul RaidProtect yang memakainya.
   - Perintah baru [`/emojis info`](./features/utilities.mdx#emojis-info): sebuah emoji dari server ini, dari server lain, atau bawaan, dengan siapa yang menambahkannya, peran yang boleh memakainya, dan slot server yang tersisa.
   - Perintah baru [`/emojis roles`](./features/utilities.mdx#emojis-roles): pilih peran yang boleh memakai sebuah emoji, atau semua peran kecuali beberapa.
@@ -347,7 +347,7 @@ Identity Update sedang dalam tahap eksperimen dan sudah tersedia di beta. Isinya
   - [Perintah `/transparency`](./features/transparency.md#command) baru untuk menampilkan rekap periode terakhir sesuai permintaan.
 - [Perintah `/audit`](./features/audit.md) baru: **audit keamanan** server yang lengkap dengan skor keseluruhan, [pemeriksaan terperinci](./features/audit.md#checks) (tingkat verifikasi, izin, kanal), dan [perbaikan sekali klik](./features/audit.md#fix). Peran admin bisa dimasukkan ke Authentication Manager langsung dari audit.
 - [Mode kick](./features/raid-mode.md#kick-mode) baru (**Premium**) untuk mode raid dan Join lock: anggota baru di-kick dengan DM penjelasan dan tombol undangan untuk kembali, alih-alih jeda undangan bawaan Discord. [Perintah `/bypass raid`](./features/raid-mode.md#bypass-raid) yang baru membiarkan pengguna tertentu masuk selama mode ini aktif. <SuggestionLink id="144" />
-- [Perintah lewat pesan](./guides/prefix.md#permissions) kini bisa mengikuti **izin perintah Discord** (tab Integrasi) lewat opsi baru di `/settings`. <SuggestionLink id="369" />
+- [Perintah lewat pesan](./guides/prefix.md#permissions) kini bisa mengikuti **izin perintah Discord** (tab Integrasi) lewat opsi baru di `/settings`. <SuggestionLink id="369" /> <SuggestionLink id="578" />
 - RaidProtect kini membalas di bawah **peringatan keamanan Discord** saat peringatan itu disebabkan oleh [Penutupan DM](./features/dm-lock.mdx), dengan mengutip peringatannya dan menjelaskan di mana pengaturannya bisa disesuaikan.
 - Log kick [usia akun minimum](./features/raid-mode.md#minage) kini menampilkan ambang yang disyaratkan dalam bentuk timestamp.
 - Pengaturan dan pemasangan:
@@ -370,7 +370,7 @@ Identity Update sedang dalam tahap eksperimen dan sudah tersedia di beta. Isinya
 - [Perintah `/modview`](./features/moderation.mdx#modview) baru untuk membuka tampilan moderasi terpusat dari seorang anggota (sanksi, catatan, snipe). <SuggestionLink id="544" />
 - [Perintah `/note`](./features/moderation.mdx#note) baru untuk menambah atau mengubah catatan moderasi seorang anggota. <SuggestionLink id="545" />
 - [Perintah `/nick`](./features/moderation.mdx#nick) baru untuk mengubah atau mengatur ulang nama panggilan seorang anggota di server.
-- Kustomisasi **avatar**, **banner**, dan **gaya penulisan nama panggilan** RaidProtect (**Premium**).
+- Kustomisasi **avatar**, **banner**, dan **gaya penulisan nama panggilan** RaidProtect (**Premium**). <SuggestionLink id="116" />
 - Modul **[HoneyPot](./features/honeypot.md)** baru: kanal jebakan yang secara otomatis memberi sanksi kepada akun yang diretas dan robot spam, serta memasok katalog ScamLens. <SuggestionLink id="560" />
 - Parsing baru untuk perintah lewat pesan.
 - Autocomplete pada parameter `duration` di slash command.
@@ -438,7 +438,7 @@ Identity Update sedang dalam tahap eksperimen dan sudah tersedia di beta. Isinya
 - [Perintah `/my-sanctions`](./features/utilities.mdx#my-sanctions) baru agar anggota bisa melihat sanksi mereka sendiri.
 - Pengaturan baru [Kerahasiaan sanksi](./features/sanctions.mdx#sanctions-privacy) untuk mengontrol akses ke sanksi pribadi.
 - Pengaturan baru [Tampilkan media](./features/sanctions.mdx#show-medias) pada alasan sanksi.
-- Tampilan baru untuk filter di [`/sanctions search`](./features/sanctions.mdx#search) dan penambahan filter [jenis moderator](./features/sanctions.mdx#search).
+- Tampilan baru untuk filter di [`/sanctions search`](./features/sanctions.mdx#search) dan penambahan filter [jenis moderator](./features/sanctions.mdx#search). <SuggestionLink id="568" />
 - [Impor / Ekspor sanksi](./features/sanctions.mdx#import-export) lewat bot dukungan.
 - Sistem **[Panel informasi](./features/display.mdx)** (`/display public`).
 - Sistem **[pemblokiran anggota](./features/utilities.mdx#block)** baru dari fitur-fitur tertentu RaidProtect di sebuah server.
@@ -467,7 +467,7 @@ Identity Update sedang dalam tahap eksperimen dan sudah tersedia di beta. Isinya
   - Ban, kick, dan timeout ditambahkan ke riwayat dan dicatat di log. <SuggestionLink id="151" />
   - Tanda terima pesan pribadi notifikasi sanksi.
 - Log baru untuk sanksi.
-- Kemungkinan untuk mengatur kanal log yang khusus untuk sanksi. <SuggestionLink id="466" />
+- Kemungkinan untuk mengatur kanal log yang khusus untuk sanksi. <SuggestionLink id="466" /> <SuggestionLink id="185" />
 - [Perintah `/warn`](./features/moderation.mdx#warn) baru. <SuggestionLink id="52" />
 - [Perintah `/untimeout`](./features/moderation.mdx#untimeout) baru. <SuggestionLink id="52" />
 - [Perintah `/tempban`](./features/moderation.mdx#tempban) baru. <SuggestionLink id="524" />
@@ -548,7 +548,7 @@ Identity Update sedang dalam tahap eksperimen dan sudah tersedia di beta. Isinya
 - Pengaturan lanjutan:
   - Mengaktifkan/menonaktifkan setiap fitur secara terpisah. <SuggestionLink id="356" />
   - Pilihan batas waktu dan jumlah percobaan sebelum kick oleh [captcha](./features/captcha.md#config). <SuggestionLink id="363" />
-  - Kemungkinan memilih kanal verifikasi untuk [captcha](./features/captcha.md). <SuggestionLink id="385" />
+  - Kemungkinan memilih kanal verifikasi untuk [captcha](./features/captcha.md). <SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
   - Mengabaikan pengguna/peran/kategori di [anti-spam](./features/anti-spam.mdx#ignore). <SuggestionLink id="362" />
   - Pilihan [prefiks perintah hibrida](./guides/prefix.md). <SuggestionLink id="103" />
   - Opsi untuk memilih apakah [perintah `/lock`](./features/channel-lock.md) mengganti nama kanal yang dikunci dengan `🔒`.

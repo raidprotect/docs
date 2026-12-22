@@ -29,7 +29,7 @@ Na 20. dan adventskog kalendara AutoMod nadzire i imena članova.
 - RaidProtect vaša pravila profila smješta u jedino pravilo profila koje Discord prihvaća po poslužitelju: Discord ih sam primjenjuje. Gotova pravila: imena na vrhu popisa, posebni znakovi, dopuštena pisma.
 - [Uloga za preimenovanje](./features/automod.md#profile-common) može se dati članovima u karanteni da isprave nadimak, a uklanja se kad se ime ispravi. Pravilo riječi ili regexa može dati i sankciju.
 - [Najčešće blokirane riječi](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 20 riječi s Discordovih popisa koje su blokirale najviše poruka u zadnjih 30 dana, za dopuštanje jednim klikom.
-- [Pravilo za poruke](./features/automod.md#rules-add) sada može sadržavati riječi i do 10 regexa istodobno. Poslužitelj ima najviše 25 pravila za poruke i 10 pravila profila.
+- [Pravilo za poruke](./features/automod.md#rules-add) sada može sadržavati riječi i do 10 regexa istodobno. Poslužitelj ima najviše 25 pravila za poruke i 10 pravila profila. <SuggestionLink id="617" />
 - Gotovo pravilo [Poveznice](./features/automod.md#rules-catalog) hvata i poveznice napisane bez https:// prema nastavcima domena koje prevaranti najviše koriste.
 - Kad su mjesta u Discordu popunjena, popis pravila kaže koja ih imaju i kako osloboditi jedno.
 - [Zapisnici](./features/logs.md): kad RaidProtect izbriše poruku bez sankcije, na primjer tijekom HoneyPotove odgode prije sankcije, zapisnik izbrisane poruke navodi uzrok.
@@ -39,7 +39,7 @@ Na 20. dan adventskog kalendara AutoMod nadzire i imena članova.
 
 Na 19. dan adventskog kalendara pišete vlastita pravila AutoModa za poruke, a novi zapisnik prati redoslijed kanala.
 
-- [Poruke](./features/automod.md#rules): blokirajte riječi, regexe ili gotova pravila RaidProtecta (pisma, zalgo, nevidljivi znakovi, poveznice, emojiji, oblikovanje), u `/settings` > Zaštita > Automod > Poruke.
+- [Poruke](./features/automod.md#rules): blokirajte riječi, regexe ili gotova pravila RaidProtecta (pisma, zalgo, nevidljivi znakovi, poveznice, emojiji, oblikovanje), u `/settings` > Zaštita > Automod > Poruke. <SuggestionLink id="347" />
 - Do 100 pravila koja Discordov AutoMod primjenjuje prije slanja poruke. RaidProtect ih smješta u 6 pravila riječi koja Discord prihvaća po poslužitelju.
 - Svako pravilo ima svoje dopuštene riječi, izuzete uloge i kanale, poruku autoru i sankciju.
 - Pravila riječi već izrađena u Discordu mogu se [preuzeti](./features/automod.md#rules-adopt) i njima upravljati iz RaidProtecta.
@@ -54,7 +54,7 @@ Na 19. dan adventskog kalendara pišete vlastita pravila AutoModa za poruke, a n
 
 Na 18. dan adventskog kalendara RaidProtect sprema strukturu vašeg poslužitelja i vraća je u nekoliko klikova.
 
-- [Sigurnosne kopije](./features/backup.md): `/backup` bilježi kategorije, kanale, uloge, dopuštenja kanala, postavke poslužitelja, emojije, naljepnice i zvukove. Otvara se i iz `/settings` > Alati > Sigurnosne kopije.
+- [Sigurnosne kopije](./features/backup.md): `/backup` bilježi kategorije, kanale, uloge, dopuštenja kanala, postavke poslužitelja, emojije, naljepnice i zvukove. Otvara se i iz `/settings` > Alati > Sigurnosne kopije. <SuggestionLink id="98" />
 - 1 sigurnosna kopija bez Premiuma, 5 uz Premium, čuvaju se dok se ne izbrišu. Svaka se može preimenovati, izbrisati i prikazuje što se od tada promijenilo na poslužitelju.
 - [Vraćanje](./features/backup.md#restore) s obveznim pregledom, u dva načina: ponovno stvaranje onoga što nedostaje ili zamjena poslužitelja (naziv poslužitelja treba prepisati). Izbornik „Elementi” vraća samo odabrane uloge, kanale i kategorije.
 - RaidProtectove postavke koje su upućivale na ponovno stvoren kanal ili ulogu prate promjenu (jail uloga, kanali zapisnika, captcha…).
@@ -67,9 +67,9 @@ Na 18. dan adventskog kalendara RaidProtect sprema strukturu vašeg poslužitelj
 Na 17. dan adventskog kalendara Discordovi AutoMod filtri podešavaju se iz RaidProtecta.
 
 - [Discordovi filtri](./features/automod.md#discord): Discordovi AutoMod filtri (spam spominjanja, spam i označene riječi) podešavaju se u `/settings` > Zaštita > Automod > Discordovi filtri.
-- Spam spominjanja: poruka s više od određenog broja spominjanja (od 1 do 50) blokira se, uz Discordovo otkrivanje navala spominjanja.
+- Spam spominjanja: poruka s više od određenog broja spominjanja (od 1 do 50) blokira se, uz Discordovo otkrivanje navala spominjanja. <SuggestionLink id="537" /> <SuggestionLink id="125" />
 - Označene riječi: odaberite Discordove popise i riječi koje treba dopustiti.
-- Za svaki filtar: izuzete uloge i kanali, poruka autoru, kanal alerta i RaidProtectova sankcija (upozorenje, timeout, mute, jail, izbacivanje, softban ili ban).
+- Za svaki filtar: izuzete uloge i kanali, poruka autoru, kanal alerta i RaidProtectova sankcija (upozorenje, timeout, mute, jail, izbacivanje, softban ili ban). <SuggestionLink id="614" />
 - Filtar koji je već podešen u Discordu preuzima se s njegovim postavkama i nikad se ne zamjenjuje. Promjene se šalju Discordu pri spremanju.
 - Nove Discordove komponente: birač boja za [boje poruke dobrodošlice](./features/onboarding.md#welcome-color) te izbornici „...“ u [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [upozorenjima o duplim računima](./features/alt-accounts.md#alerts) i [pojedinostima sankcije](./features/sanctions.mdx#info).
 - Ispravci za veću brzinu i izbjegavanje pogrešaka.
@@ -104,7 +104,7 @@ Nakon [Logging Updatea](#3-8-0) 12. dana adventski kalendar nastavlja s jednom n
   - Kad RaidProtect nema kanal za zapisnike i ne može ga stvoriti, piše u kanal sigurnosnih upozorenja ili ažuriranja zajednice poslužitelja i objašnjava kako odabrati kanal.
   - Ispravci za veću brzinu i manje pogrešaka.
 - **14. dan (14. 12.), uloga za tag i ScamLens**:
-  - [Uloga za tag](./features/tag-role.md#tiers): **razine** na svim poslužiteljima. Član koji zadrži tag poslužitelja s vremenom dobiva dodatne uloge, svaku nakon trajanja koje sami odaberete (do 1 godine). 1 razina u besplatnoj verziji uz ulogu za tag i 4 uz **Premium**. Razine se postavljaju u retku „**Razine**“ naredbe `/tagrole`. Zbrajaju se ili zamjenjuju, po vašem izboru.
+  - [Uloga za tag](./features/tag-role.md#tiers): **razine** na svim poslužiteljima. Član koji zadrži tag poslužitelja s vremenom dobiva dodatne uloge, svaku nakon trajanja koje sami odaberete (do 1 godine). 1 razina u besplatnoj verziji uz ulogu za tag i 4 uz **Premium**. Razine se postavljaju u retku „**Razine**“ naredbe `/tagrole`. Zbrajaju se ili zamjenjuju, po vašem izboru. <SuggestionLink id="520" />
   - <span className="badge-premium">Premium</span> [Obavijest o razinama](./features/tag-role.md#tiers): poruka spominje člana kad dosegne razinu.
   - Odgodno razdoblje: kad član ukloni tag, zadržava svoje uloge 30 sekundi ili 1 minutu, a do 1 sat uz **Premium**. Ako tag vrati na vrijeme, ništa se ne mijenja.
   - Novi gumb [„**Staž člana**“](./features/tag-role.md#seniority): navedite koliko dugo član nosi tag. Dobiva dosegnute razine i gubi one koje više ne doseže.
@@ -114,7 +114,7 @@ Nakon [Logging Updatea](#3-8-0) 12. dana adventski kalendar nastavlja s jednom n
   - Slika koja nalikuje poznatoj prijevari, ali bez sigurnosti, briše se bez sankcije, a zapisnik prikazuje sliku.
   - Kartica prijevare prepoznate više od 15 minuta nakon slanja navodi tko ju je objavio, gdje, s kojeg popisa, je li poruka izbrisana i zašto nije bilo automatske sankcije. Gumbi „**Sankcioniraj**“ i „**Zanemari**“ nalaze se iznad sankcije koja će se primijeniti.
   - [Zapisnici](./features/logs.md): zapisnici istog kanala stižu grupirani u jednu poruku, a identični se gumbi prikazuju samo jednom.
-  - [Anti-spam](./features/anti-spam.mdx): prilagođeno trajanje sankcije može biti i do 1 minute, umjesto 5.
+  - [Anti-spam](./features/anti-spam.mdx): prilagođeno trajanje sankcije može biti i do 1 minute, umjesto 5. <SuggestionLink id="613" />
   - „**Pošalji na captchu**“ postaje vrsta u [`/sanctions search`](./features/sanctions.mdx#search) i `/sanctions clear` te opcija u izborniku sankcija naredbe `/modview` kad je captcha aktivna.
   - Ljestvice naredbi `/sanctions stats` i `/invites` prikazuju korisničko ime nakon spomena.
   - Kartica dobrodošlice prikazuje imena na hindskom, tajlandskom i korejskom.
@@ -126,10 +126,10 @@ Nakon [Logging Updatea](#3-8-0) 12. dana adventski kalendar nastavlja s jednom n
 
 Nakon javne bete na Premium poslužiteljima, Logging Update stiže na sve poslužitelje. Vaši trenutačni kanali zapisnika i dalje primaju svoje zapisnike dok ih ne zamijenite u [postavkama zapisnika](./features/logs.md#config). Pojedinosti su u [našem članku](/blog/3.8.0-logging-update).
 
-- Novi [zapisnici poslužitelja](./features/logs.md) u pet skupina: tehnički (poslužitelj, kanali i uloge), članovi, poruke, glasovni kanali, emojiji i reakcije. Svaka skupina ima svoj kanal, a svaka se vrsta može isključiti ili [poslati drugdje](./features/logs.md#config).
+- Novi [zapisnici poslužitelja](./features/logs.md) u pet skupina: tehnički (poslužitelj, kanali i uloge), članovi, poruke, glasovni kanali, emojiji i reakcije. Svaka skupina ima svoj kanal, a svaka se vrsta može isključiti ili [poslati drugdje](./features/logs.md#config). <SuggestionLink id="466" /> <SuggestionLink id="395" />
 - Svaki zapisnik počinje svojim autorom („@moderator je stvorio kanal #općenito.“) i prikazuje stanje prije i poslije izmjene, uključujući dopuštenja.
 - Nove vrste zapisnika: webhookovi, integracije, botovi dodani ili uklonjeni s njihovom ulogom, prikvačene poruke, uklonjeni neaktivni članovi, boostovi, nadimci, emojiji, naljepnice, zvukovi soundboarda i reakcije.
-- Zapisnik izbrisane poruke navodi tko ju je izbrisao. Izmijenjena poruka prikazuje stanje prije i poslije, a kod duge poruke samo promijenjene retke.
+- Zapisnik izbrisane poruke navodi tko ju je izbrisao. Izmijenjena poruka prikazuje stanje prije i poslije, a kod duge poruke samo promijenjene retke. <SuggestionLink id="189" />
 - Glasovni zapisnici: trajanje sesije pri odlasku i radnje osoblja (utišavanje, gluhoća, premještanje, odspajanje) s njihovim autorom.
 - Tri [oblika zapisnika](./features/logs.md#format): Zadano, Okvir i Kompaktno.
 - Nove vrste zapisnika: Discordova pravila AutoModa, zakazani događaji i zainteresirani članovi, stageovi i govornici, avatari članova i promijenjen redoslijed uloga.
@@ -140,7 +140,7 @@ Nakon javne bete na Premium poslužiteljima, Logging Update stiže na sve poslu�
 - Zapisnici poslužitelja postavljaju se u [`/settings`](./features/logs.md#config) > **Moderacija** > **Zapisnici poslužitelja**, s oblikom na vrhu zaslona. Kanali zapisnika RaidProtecta (Općenito, Moderacija, Captcha) prelaze u **Alati** > **Zapisnici RaidProtecta**.
 - `/snipe` i dio `/modview` koji se odnosi na snipe sežu unatrag koliko i [poruke u memoriji](./features/logs.md#cache) (30 minuta, 24 sata s Premiumom), umjesto jednog sata.
 - [ScamLens](./features/scam-images.md) bolje čisti ostatke spama slika prijevara.
-- Captcha: prozor „**Težina**“ omogućuje odabir [zadataka koje nudi](./features/captcha.md#difficulty) Activity, „**Zagonetka**“, „**Spoji točkice**“ ili oboje.
+- Captcha: prozor „**Težina**“ omogućuje odabir [zadataka koje nudi](./features/captcha.md#difficulty) Activity, „**Zagonetka**“, „**Spoji točkice**“ ili oboje. <SuggestionLink id="84" />
 - Captcha: ako se Activity ne otvori, novi klik na „**Provjeri**“ ponovno šalje poveznicu za [provjeru u pregledniku](./features/captcha.md#fallback), bez koda za prepisivanje.
 - `/modview` navodi kad član mora ponovno proći captchu.
 - Desni klik **Sankcioniraj** na botu nudi samo ban, softban, izbacivanje i privremeno isključivanje.
@@ -155,9 +155,9 @@ Nakon javne bete na Premium poslužiteljima, Logging Update stiže na sve poslu�
 Od 1. prosinca svaki dan objavljujemo jednu novost: to je RaidProtectov adventski kalendar. Ovo su dani od 1. do 11., verzije od 3.7.0 do 3.7.12. Dvanaestog dana stiže [Logging Update](#3-8-0).
 
 - **Dan 11. (11. 12.), captcha i dobrodošlica**:
-  - Nova naredba [`/reverify`](./features/captcha.md#reverify) i desni klik **Pošalji na captchu** na članu: gubi svoje uloge, ponovno prolazi captchu i vraćaju mu se kad bude provjeren. Dostupno na svim poslužiteljima.
+  - Nova naredba [`/reverify`](./features/captcha.md#reverify) i desni klik **Pošalji na captchu** na članu: gubi svoje uloge, ponovno prolazi captchu i vraćaju mu se kad bude provjeren. Dostupno na svim poslužiteljima. <SuggestionLink id="556" /> <SuggestionLink id="33" />
   - [Podsjetnik neprovjerenima](./features/captcha.md#reminder) (**Premium**): na odabrane dane RaidProtect spominje ulogu **@Neprovjereni** u kanalu captche pa briše poruku, kako bi obavijestio one koji je nisu riješili.
-  - [Rok prije izbacivanja](./features/captcha.md#timeout) zbog captche: do 1 sat, 24 sata s **Premiumom**. Nakon 15 minuta zaslon traži da uključite Zatvaranje privatnih poruka.
+  - [Rok prije izbacivanja](./features/captcha.md#timeout) zbog captche: do 1 sat, 24 sata s **Premiumom**. Nakon 15 minuta zaslon traži da uključite Zatvaranje privatnih poruka. <SuggestionLink id="590" />
   - Poruka dobrodošlice: nova [opcija](./features/onboarding.md#welcome-mention) „**Izbrisati dobrodošlicu ako član brzo ode**“, ako član napusti poslužitelj unutar 30 minuta (24 sata s **Premiumom**).
   - Nova varijabla [`{server.human_count}`](./features/onboarding.md#welcome-text), broj članova bez botova. Kartica dobrodošlice više ne broji botove u rednom broju člana. <SuggestionLink id="610" />
 - **Dan 10. (10. 12.), sankcije**:
@@ -189,7 +189,7 @@ Od 1. prosinca svaki dan objavljujemo jednu novost: to je RaidProtectov adventsk
   - [ScamLens](./features/scam-images.md#working) analizira i slike dodane poruci njezinom izmjenom.
   - Ispravak: [anti-spam](./features/anti-spam.mdx) broji najviše 2 poveznice po poruci, a poruka s više poveznica više sama ne aktivira prag poveznica.
 - **Dan 6. (06. 12.), informativne kartice**:
-  - Nova naredba [`/roleinfo`](./features/utilities.mdx#roleinfo): sve o ulozi, uključujući opasna dopuštenja koja dobiva u izmjenama dopuštenja (overrides) kanala. Moderatori vide i postavke RaidProtecta koje je koriste te upozorenje ako je iznad RaidProtecta ili je svi mogu spominjati.
+  - Nova naredba [`/roleinfo`](./features/utilities.mdx#roleinfo): sve o ulozi, uključujući opasna dopuštenja koja dobiva u izmjenama dopuštenja (overrides) kanala. Moderatori vide i postavke RaidProtecta koje je koriste te upozorenje ako je iznad RaidProtecta ili je svi mogu spominjati. <SuggestionLink id="224" />
   - Nova naredba [`/channel info`](./features/utilities.mdx#channel-info): tko vidi kanal, izmjene dopuštenja (overrides) svake uloge (opasna dopuštenja podebljana), upozorenje ako @everyone u njemu ima opasno dopuštenje i moduli RaidProtecta koji ga koriste.
   - Nova naredba [`/emojis info`](./features/utilities.mdx#emojis-info): emoji s poslužitelja, s drugog poslužitelja ili zadani, s podatkom tko ga je dodao, kojim je ulogama rezerviran i koliko je mjesta ostalo na poslužitelju.
   - Nova naredba [`/emojis roles`](./features/utilities.mdx#emojis-roles): odaberite uloge koje mogu koristiti emoji ili sve uloge osim nekoliko njih.
@@ -347,7 +347,7 @@ Identity Update je u eksperimentu i već je dostupan u beti. Njegov sadržaj se 
   - Nova [naredba `/transparency`](./features/transparency.md#command) za prikaz sažetka posljednjeg proteklog razdoblja na zahtjev.
 - Nova [naredba `/audit`](./features/audit.md): potpuna **sigurnosna revizija** poslužitelja s ukupnom ocjenom, [detaljnim provjerama](./features/audit.md#checks) (razina provjere, dopuštenja, kanali) i [ispravcima jednim klikom](./features/audit.md#fix). Administratorske uloge mogu se uključiti u Authentication Manager izravno iz revizije.
 - Novi [način izbacivanja](./features/raid-mode.md#kick-mode) (**Premium**) za RaidMode i Join Lock: pridošlice se izbacuju uz privatnu poruku s objašnjenjem i gumb s pozivnicom za povratak, umjesto izvornog zaustavljanja pozivnica. Nova [naredba `/bypass raid`](./features/raid-mode.md#bypass-raid) propušta određene korisnike dok je način aktivan. <SuggestionLink id="144" />
-- [Naredbe putem poruka](./guides/prefix.md#permissions) sada mogu pratiti **dopuštenja naredbi Discorda** (kartica Integracije) novom opcijom u `/settings`. <SuggestionLink id="369" />
+- [Naredbe putem poruka](./guides/prefix.md#permissions) sada mogu pratiti **dopuštenja naredbi Discorda** (kartica Integracije) novom opcijom u `/settings`. <SuggestionLink id="369" /> <SuggestionLink id="578" />
 - RaidProtect sada odgovara ispod **Discordovih sigurnosnih upozorenja** kad ih uzrokuje [Zatvaranje privatnih poruka](./features/dm-lock.mdx), citira upozorenje i objašnjava gdje prilagoditi postavku.
 - Zapis izbacivanja zbog [minimalne starosti računa](./features/raid-mode.md#minage) sada prikazuje traženi prag kao vremensku oznaku.
 - Postavke i setup:
@@ -370,7 +370,7 @@ Identity Update je u eksperimentu i već je dostupan u beti. Njegov sadržaj se 
 - Nova [naredba `/modview`](./features/moderation.mdx#modview) za otvaranje središnjeg moderatorskog pregleda člana (sankcije, bilješka, snipe). <SuggestionLink id="544" />
 - Nova [naredba `/note`](./features/moderation.mdx#note) za dodavanje ili izmjenu moderatorske bilješke o članu. <SuggestionLink id="545" />
 - Nova [naredba `/nick`](./features/moderation.mdx#nick) za promjenu ili poništavanje nadimka člana na poslužitelju.
-- Prilagodba **avatara**, **bannera** i **stila pisanja nadimka** RaidProtecta (**Premium**).
+- Prilagodba **avatara**, **bannera** i **stila pisanja nadimka** RaidProtecta (**Premium**). <SuggestionLink id="116" />
 - Novi modul **[HoneyPot](./features/honeypot.md)**: kanal-zamka koji automatski sankcionira hakirane račune i spam robote te hrani katalog ScamLensa. <SuggestionLink id="560" />
 - Novo parsiranje naredbi putem poruka.
 - Automatsko dovršavanje u parametrima `duration` slash naredbi.
@@ -438,7 +438,7 @@ Identity Update je u eksperimentu i već je dostupan u beti. Njegov sadržaj se 
 - Nova [naredba `/my-sanctions`](./features/utilities.mdx#my-sanctions) kojom članovi mogu pregledavati vlastite sankcije.
 - Nova postavka [Povjerljivost sankcija](./features/sanctions.mdx#sanctions-privacy) za kontrolu pristupa osobnim sankcijama.
 - Nova postavka [Prikaz medija](./features/sanctions.mdx#show-medias) u razlozima sankcija.
-- Novi izgled filtara u [`/sanctions search`](./features/sanctions.mdx#search) i dodan filtar [vrste moderatora](./features/sanctions.mdx#search).
+- Novi izgled filtara u [`/sanctions search`](./features/sanctions.mdx#search) i dodan filtar [vrste moderatora](./features/sanctions.mdx#search). <SuggestionLink id="568" />
 - [Uvoz / izvoz sankcija](./features/sanctions.mdx#import-export) preko bota podrške.
 - Sustav **[Informativnih ploča](./features/display.mdx)** (`/display public`).
 - Novi sustav **[blokiranja članova](./features/utilities.mdx#block)** iz određenih značajki RaidProtecta na poslužitelju.
@@ -467,7 +467,7 @@ Identity Update je u eksperimentu i već je dostupan u beti. Njegov sadržaj se 
   - Banovi, izbacivanja i privremena isključivanja dodaju se u povijest i bilježe. <SuggestionLink id="151" />
   - Potvrda primitka privatne poruke s obavijesti o sankciji.
 - Novi zapisnici za sankcije.
-- Mogućnost postavljanja kanala zapisnika namijenjenog sankcijama. <SuggestionLink id="466" />
+- Mogućnost postavljanja kanala zapisnika namijenjenog sankcijama. <SuggestionLink id="466" /> <SuggestionLink id="185" />
 - Nova [naredba `/warn`](./features/moderation.mdx#warn). <SuggestionLink id="52" />
 - Nova [naredba `/untimeout`](./features/moderation.mdx#untimeout). <SuggestionLink id="52" />
 - Nova [naredba `/tempban`](./features/moderation.mdx#tempban). <SuggestionLink id="524" />
@@ -548,7 +548,7 @@ Identity Update je u eksperimentu i već je dostupan u beti. Njegov sadržaj se 
 - Napredno postavljanje:
   - Uključivanje/isključivanje svake značajke zasebno. <SuggestionLink id="356" />
   - Odabir roka i broja pokušaja prije izbacivanja zbog [captche](./features/captcha.md#config). <SuggestionLink id="363" />
-  - Moguć je odabir kanala za provjeru za [captchu](./features/captcha.md). <SuggestionLink id="385" />
+  - Moguć je odabir kanala za provjeru za [captchu](./features/captcha.md). <SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
   - Zanemarivanje korisnika/uloga/kategorija u [antispamu](./features/anti-spam.mdx#ignore). <SuggestionLink id="362" />
   - Odabir [prefiksa hibridnih naredbi](./guides/prefix.md). <SuggestionLink id="103" />
   - Opcija kojom birate preimenuje li [naredba `/lock`](./features/channel-lock.md) zaključani kanal s `🔒`.

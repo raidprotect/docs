@@ -29,7 +29,7 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 - RaidProtect 会把您的资料规则放进 Discord 每个服务器只接受的那一条资料规则中：由 Discord 自己执行。有现成规则：列表顶部的名称、特殊字符、允许的文字。
 - 可以向被隔离的成员授予[改名角色](./features/automod.md#profile-common)，让他们修改昵称，改好后收回。词语或正则表达式规则还可以施加处罚。
 - [拦截最多的词语](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>：最近 30 天里 Discord 的列表拦截消息最多的 20 个词语，一键即可允许。
-- [消息规则](./features/automod.md#rules-add)现在可以同时包含词语和最多 10 条正则表达式。一个服务器最多有 25 条消息规则和 10 条资料规则。
+- [消息规则](./features/automod.md#rules-add)现在可以同时包含词语和最多 10 条正则表达式。一个服务器最多有 25 条消息规则和 10 条资料规则。 <SuggestionLink id="617" />
 - 现成规则[链接](./features/automod.md#rules-catalog)也会拦截指向诈骗最常用域名后缀、不带 https:// 的链接。
 - 当 Discord 的名额已满时，规则列表会说明哪些规则占用了名额，以及如何腾出一个。
 - [日志](./features/logs.md)：当 RaidProtect 删除消息但不施加处罚时（例如在 HoneyPot 的处罚前宽限期内），已删除消息的日志会说明这一点并给出原因。
@@ -39,7 +39,7 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 在降临节日历的第 19 天，您可以为消息编写自己的 AutoMod 规则，还有一个新日志会记录频道的顺序。
 
-- [消息](./features/automod.md#rules)：在 `/settings` > 防护 > Automod > 消息中，拦截词语、正则表达式或 RaidProtect 的现成规则（文字、zalgo、不可见字符、链接、表情符号、格式）。
+- [消息](./features/automod.md#rules)：在 `/settings` > 防护 > Automod > 消息中，拦截词语、正则表达式或 RaidProtect 的现成规则（文字、zalgo、不可见字符、链接、表情符号、格式）。 <SuggestionLink id="347" />
 - 最多 100 条规则，由 Discord 的 AutoMod 在消息发送前执行。RaidProtect 会把它们放进 Discord 每个服务器接受的 6 条词语规则中。
 - 每条规则都有自己的允许词语、豁免的角色和频道、给发送者的消息以及处罚。
 - 已在 Discord 中创建的词语规则可以被[接管](./features/automod.md#rules-adopt)，并从 RaidProtect 管理。
@@ -54,7 +54,7 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 在降临节日历的第 18 天，RaidProtect 会备份您服务器的结构，并只需几次点击即可恢复。
 
-- [备份](./features/backup.md)：`/backup` 会保存分类、频道、角色、频道权限、服务器设置、表情符号、贴纸和音效。也可从 `/settings` > 实用工具 > 备份中打开。
+- [备份](./features/backup.md)：`/backup` 会保存分类、频道、角色、频道权限、服务器设置、表情符号、贴纸和音效。也可从 `/settings` > 实用工具 > 备份中打开。 <SuggestionLink id="98" />
 - 没有 Premium 时 1 个备份，使用 Premium 时 5 个，会一直保留到您删除为止。每个备份都可以重命名、删除，并显示此后服务器发生了哪些变化。
 - [恢复](./features/backup.md#restore)必须先预览，有两种模式：重新创建缺少的内容，或替换服务器（需重新输入服务器名称）。“项目”菜单只会恢复所选的角色、频道和分类。
 - RaidProtect 中指向被重新创建的频道或角色的设置会随之更新（监禁角色、日志频道、验证码等）。
@@ -67,9 +67,9 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 在降临节日历的第 17 天，Discord 的 AutoMod 过滤器可以直接在 RaidProtect 中配置。
 
 - [Discord 过滤器](./features/automod.md#discord)：Discord 的 AutoMod 过滤器（提及垃圾信息、垃圾信息和标记词语）可在 `/settings` > 防护 > Automod > Discord 过滤器中配置。
-- 提及垃圾信息：提及次数超过上限（1 到 50）的消息会被拦截，并支持 Discord 的提及袭击检测。
+- 提及垃圾信息：提及次数超过上限（1 到 50）的消息会被拦截，并支持 Discord 的提及袭击检测。 <SuggestionLink id="537" /> <SuggestionLink id="125" />
 - 标记词语：选择 Discord 的列表和允许的词语。
-- 每个过滤器都可设置：豁免的角色和频道、显示给发送者的消息、警报频道，以及 RaidProtect 的处罚（警告、超时、禁言、监禁、踢出、软封禁或封禁）。
+- 每个过滤器都可设置：豁免的角色和频道、显示给发送者的消息、警报频道，以及 RaidProtect 的处罚（警告、超时、禁言、监禁、踢出、软封禁或封禁）。 <SuggestionLink id="614" />
 - 已在 Discord 中配置的过滤器会连同其设置一并沿用，绝不会被替换。更改会在保存时同步到 Discord。
 - Discord 的新组件：用于[欢迎消息颜色](./features/onboarding.md#welcome-color)的选色器，以及 [`/display`](./features/display.mdx#edit)、[`/alt`](./features/alt-accounts.md)、[多账号提醒](./features/alt-accounts.md#alerts)和[处罚详情](./features/sanctions.mdx#info)中的“...”菜单。
 - 修复了一些问题，以提升速度并避免出错。
@@ -104,21 +104,32 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
   - 当 RaidProtect 没有日志频道且无法创建时，它会写入服务器的安全提醒频道或社区更新频道，并说明如何选择一个频道。
   - 修复了一些问题，提升速度并避免出错。
 - **第 14 天（12 月 14 日），标签角色与 ScamLens**：
-  - [标签角色](./features/tag-role.md#tiers)：所有服务器都可使用**等级**。保持服务器标签的成员会随着时间获得其他角色，每个角色在您设定的时长之后发放（最长 1 年）。免费版在标签角色之外有 1 个等级，**Premium** 有 4 个。等级在 `/tagrole` 的“**等级**”一行中设置。等级可以叠加或替换，由您选择。
+  - [标签角色](./features/tag-role.md#tiers)：所有服务器都可使用**等级**。保持服务器标签的成员会随着时间获得其他角色，每个角色在您设定的时长之后发放（最长 1 年）。免费版在标签角色之外有 1 个等级，**Premium** 有 4 个。等级在 `/tagrole` 的“**等级**”一行中设置。等级可以叠加或替换，由您选择。 <SuggestionLink id="520" />
   - <span className="badge-premium">Premium</span> [等级公告](./features/tag-role.md#tiers)：成员达成某个等级时，会有一条消息提及该成员。
   - 宽限时间：成员移除标签后，仍会保留角色 30 秒或 1 分钟，**Premium** 最长 1 小时。如果他及时重新佩戴标签，一切保持不变。
   - 新增按钮[“**成员资历**”](./features/tag-role.md#seniority)：设置成员已佩戴标签的时长。他会获得已达成的等级，并失去不再满足的等级。
   - 如果 RaidProtect 无法再管理标签角色（“**管理角色**”权限被移除、角色被置于其角色之上或被删除），标签角色会被停用，您的日志会说明原因。
   - [ScamLens](./features/scam-images.md)：每起诈骗事件只有一条日志，每删除一条消息就会更新，处罚生效时也会一并显示。
+- **第 13 天（12 月 13 日），ScamLens**：
+  - 与已知诈骗相似但无法确定的图片会被删除，不执行处罚，日志中会显示该图片。
+  - 发送超过 15 分钟后才被识别的诈骗，其卡片会说明是谁发布的、在哪里、来自哪个名单、消息是否已被删除，以及为何没有自动处罚。“**处罚**”和“**忽略**”按钮位于将要执行的处罚上方。
+  - [日志](./features/logs.md)：同一频道的日志会合并到一条消息中，相同的按钮只显示一次。
+  - [Antispam](./features/anti-spam.mdx)：自定义处罚时长最短可设为 1 分钟，此前为 5 分钟。 <SuggestionLink id="613" />
+  - “**发送至验证码**”成为 [`/sanctions search`](./features/sanctions.mdx#search) 和 `/sanctions clear` 的一种类型，验证码启用时，也是 `/modview` 处罚菜单中的一个选项。
+  - `/sanctions stats` 和 `/invites` 的排行榜会在提及之后显示用户名。
+  - 欢迎卡片可以显示印地语、泰语和韩语的名称。
+  - 修复：
+    - 一旦识别出诈骗图片，ScamLens 的[立即处罚](./features/scam-images.md#sanction)会重新生效。
+    - Softban、反突袭的踢出日志、子区和隐藏频道中的菜单，以及 `/clear` 的延迟删除。
 
 ## 3.8.0 Logging Update（2026/12/12） {#3-8-0}
 
 Logging Update 在 Premium 服务器上完成公开测试后，现已面向所有服务器推出。在您于[日志设置](./features/logs.md#config)中替换它们之前，您现有的日志频道会继续接收日志。详情请参阅[我们的文章](/blog/3.8.0-logging-update)。
 
-- 全新的[服务器日志](./features/logs.md)，分为五个类别：技术（服务器、频道和角色），成员，消息，语音，表情符号和反应。每个类别都有自己的频道，每个类型都可以关闭或[发送到其他频道](./features/logs.md#config)。
+- 全新的[服务器日志](./features/logs.md)，分为五个类别：技术（服务器、频道和角色），成员，消息，语音，表情符号和反应。每个类别都有自己的频道，每个类型都可以关闭或[发送到其他频道](./features/logs.md#config)。 <SuggestionLink id="466" /> <SuggestionLink id="395" />
 - 每条日志都以执行者开头（“@modo 创建了频道 #常规。”），并显示修改前后的内容，包括权限。
 - 新增日志类型：Webhook、集成、机器人的添加或移除及其角色、置顶消息、被清理的不活跃成员、助力、昵称、表情符号、贴纸、音效板声音和反应。
-- 被删除消息的日志会注明删除者。被编辑的消息会显示编辑前后的内容，较长的消息只显示改动的行。
+- 被删除消息的日志会注明删除者。被编辑的消息会显示编辑前后的内容，较长的消息只显示改动的行。 <SuggestionLink id="189" />
 - 语音日志：离开时显示会话时长，并记录团队的操作（禁言、禁听、移动、断开连接）及其执行者。
 - 三种[日志格式](./features/logs.md#format)：默认、卡片和紧凑。
 - 新增日志类型：Discord 的 AutoMod 规则、活动及感兴趣的成员、舞台及上台发言、成员头像以及角色的重新排序。
@@ -129,7 +140,7 @@ Logging Update 在 Premium 服务器上完成公开测试后，现已面向所�
 - 服务器日志在 [`/settings`](./features/logs.md#config) > **管理** > **服务器日志** 中设置，日志格式位于该界面顶部。RaidProtect 自身的日志频道（常规、管理、验证码）移到了 **实用工具** > **RaidProtect 日志**。
 - `/snipe` 和 `/modview` 的 snipe 部分现在能回溯到[内存中的消息](./features/logs.md#cache)的范围（30 分钟，Premium 为 24 小时），而不再是一小时。
 - [ScamLens](./features/scam-images.md) 能更好地清理诈骗图片刷屏后残留的内容。
-- 验证码：“**难度**”窗口可以选择 Activity 所提供的[挑战](./features/captcha.md#difficulty)：“**拼图**”、“**连接各点**”，或两者都选。
+- 验证码：“**难度**”窗口可以选择 Activity 所提供的[挑战](./features/captcha.md#difficulty)：“**拼图**”、“**连接各点**”，或两者都选。 <SuggestionLink id="84" />
 - 验证码：如果 Activity 无法打开，再次点击“**验证**”会重新发送[在浏览器中验证](./features/captcha.md#fallback)的链接，无需抄写代码。
 - `/modview` 会提示成员何时需要重新通过验证码。
 - 对机器人使用右键菜单的“**处罚**”时，只提供封禁、softban、踢出和超时。
@@ -144,9 +155,9 @@ Logging Update 在 Premium 服务器上完成公开测试后，现已面向所�
 从 12 月 1 日起，我们每天推出一项新功能：这就是 RaidProtect 的降临节日历。这些新功能按天汇总于此，以下是第 1 至 11 天，对应 3.7.0 至 3.7.12 版本。第 12 天是 [Logging Update](#3-8-0)。
 
 - **第 11 天（12 月 11 日），验证码与欢迎**：
-  - 新增 [`/reverify`](./features/captcha.md#reverify) 命令，以及对成员右键点击的“**发送至验证码**”：他会失去身份组，重新完成验证码，通过后身份组会归还给他。所有服务器均可使用。
+  - 新增 [`/reverify`](./features/captcha.md#reverify) 命令，以及对成员右键点击的“**发送至验证码**”：他会失去身份组，重新完成验证码，通过后身份组会归还给他。所有服务器均可使用。 <SuggestionLink id="556" /> <SuggestionLink id="33" />
   - [未验证成员提醒](./features/captcha.md#reminder)（**Premium**）：在所选日期，RaidProtect 会在验证频道提及 **@未验证** 身份组，随后删除该消息，通知尚未完成验证的成员。
-  - 验证码的[踢出前的时间](./features/captcha.md#timeout)：最长 1 小时，**Premium** 最长 24 小时。超过 15 分钟时，界面会提示启用私信锁定。
+  - 验证码的[踢出前的时间](./features/captcha.md#timeout)：最长 1 小时，**Premium** 最长 24 小时。超过 15 分钟时，界面会提示启用私信锁定。 <SuggestionLink id="590" />
   - 欢迎消息：新增[选项](./features/onboarding.md#welcome-mention)“**成员很快离开时删除欢迎消息**”，适用于成员在 30 分钟内（**Premium** 为 24 小时）离开服务器的情况。
   - 新增变量 [`{server.human_count}`](./features/onboarding.md#welcome-text)，即不含机器人的成员数量。欢迎卡片的成员序号不再计入机器人。 <SuggestionLink id="610" />
 - **第 10 天（12 月 10 日），处罚**：
@@ -178,7 +189,7 @@ Logging Update 在 Premium 服务器上完成公开测试后，现已面向所�
   - [ScamLens](./features/scam-images.md#working) 也会分析通过编辑消息添加的图片。
   - 修复：[Antispam](./features/anti-spam.mdx) 每条消息最多计算 2 个链接，包含多个链接的单条消息不会再独自触发链接阈值。
 - **第 6 天（12 月 6 日），信息卡**：
-  - 新增 [`/roleinfo`](./features/utilities.mdx#roleinfo) 命令：显示角色的全部信息，包括它在频道权限覆盖中获得的危险权限。管理人员还能看到使用该角色的 RaidProtect 设置，以及当它高于 RaidProtect 或所有人可提及时的警报。
+  - 新增 [`/roleinfo`](./features/utilities.mdx#roleinfo) 命令：显示角色的全部信息，包括它在频道权限覆盖中获得的危险权限。管理人员还能看到使用该角色的 RaidProtect 设置，以及当它高于 RaidProtect 或所有人可提及时的警报。 <SuggestionLink id="224" />
   - 新增 [`/channel info`](./features/utilities.mdx#channel-info) 命令：谁能看到某个频道、每个角色的权限覆盖（危险权限以粗体显示）、当 @everyone 在其中拥有危险权限时的警报，以及使用该频道的 RaidProtect 模块。
   - 新增 [`/emojis info`](./features/utilities.mdx#emojis-info) 命令：本服务器、其他服务器或 Discord 默认的表情，附带添加者、限定使用的角色以及服务器剩余的表情位。
   - 新增 [`/emojis roles`](./features/utilities.mdx#emojis-roles) 命令：选择可以使用某个表情的角色，或除少数角色外的所有角色。
@@ -336,7 +347,7 @@ Identity Update 处于试验阶段，目前已可在测试版中使用。其内�
   - 新增 [`/transparency` 命令](./features/transparency.md#command)，可按需显示上一个已结束周期的汇总。
 - 新增 [`/audit` 命令](./features/audit.md)：对服务器进行完整的**安全审计**，给出总体评分、[详细检查](./features/audit.md#checks)（验证级别、权限、频道）和[一键修复](./features/audit.md#fix)。管理员角色可直接在审计界面中接入 Authentification Manager。
 - 突袭模式和加入锁定新增[踢出模式](./features/raid-mode.md#kick-mode)（**Premium**）：新成员会被踢出，并收到附带说明的私信和用于重新加入的邀请按钮，取代原生的邀请暂停。新增的 [`/bypass raid` 命令](./features/raid-mode.md#bypass-raid)可在该模式生效期间放行特定用户。 <SuggestionLink id="144" />
-- [消息命令](./guides/prefix.md#permissions)现在可以通过 `/settings` 的新选项遵循 **Discord 命令权限**（整合选项卡）。 <SuggestionLink id="369" />
+- [消息命令](./guides/prefix.md#permissions)现在可以通过 `/settings` 的新选项遵循 **Discord 命令权限**（整合选项卡）。 <SuggestionLink id="369" /> <SuggestionLink id="578" />
 - 当 Discord 的**安全警示**由[私信锁定](./features/dm-lock.mdx)引起时，RaidProtect 现在会在警示下方回复，引用该警示并说明在哪里调整该设置。
 - [账号最短年龄](./features/raid-mode.md#minage)的踢出日志现在会以时间戳形式显示所需的阈值。
 - 设置与安装：
@@ -359,7 +370,7 @@ Identity Update 处于试验阶段，目前已可在测试版中使用。其内�
 - 新增 [`/modview` 命令](./features/moderation.mdx#modview)，用于打开成员的集中式管理视图（处罚、备注、snipe）。<SuggestionLink id="544" />
 - 新增 [`/note` 命令](./features/moderation.mdx#note)，用于添加或编辑成员的管理备注。<SuggestionLink id="545" />
 - 新增 [`/nick` 命令](./features/moderation.mdx#nick)，用于更改或重置成员在服务器上的昵称。
-- 可自定义 RaidProtect 的**头像**、**横幅**和**昵称的书写样式**（**Premium**）。
+- 可自定义 RaidProtect 的**头像**、**横幅**和**昵称的书写样式**（**Premium**）。 <SuggestionLink id="116" />
 - 新增 **[HoneyPot](./features/honeypot.md)** 模块：一个陷阱频道，会自动处罚被盗账号和垃圾信息机器人，并为 ScamLens 目录提供数据。<SuggestionLink id="560" />
 - 新的消息命令解析方式。
 - 斜杠命令的 `duration` 参数支持自动补全。
@@ -427,7 +438,7 @@ Identity Update 处于试验阶段，目前已可在测试版中使用。其内�
 - 新增 [`/my-sanctions` 命令](./features/utilities.mdx#my-sanctions)，让成员查看自己的处罚。
 - 新增[处罚隐私](./features/sanctions.mdx#sanctions-privacy)设置，用于控制对个人处罚的访问。
 - 新增[显示媒体](./features/sanctions.mdx#show-medias)设置，作用于处罚原因。
-- [`/sanctions search`](./features/sanctions.mdx#search) 中的筛选器在视觉上重新设计，并新增[管理人员类型](./features/sanctions.mdx#search)筛选器。
+- [`/sanctions search`](./features/sanctions.mdx#search) 中的筛选器在视觉上重新设计，并新增[管理人员类型](./features/sanctions.mdx#search)筛选器。 <SuggestionLink id="568" />
 - 通过支持机器人[导入/导出处罚](./features/sanctions.mdx#import-export)。
 - **[信息面板](./features/display.mdx)** 系统（`/display public`）。
 - 全新的 **[成员屏蔽](./features/utilities.mdx#block)** 系统，可在服务器上禁止成员使用 RaidProtect 的部分功能。
@@ -456,7 +467,7 @@ Identity Update 处于试验阶段，目前已可在测试版中使用。其内�
   - 封禁、踢出和超时会被加入记录并生成日志。<SuggestionLink id="151" />
   - 处罚通知私信的送达回执。
 - 新的处罚日志。
-- 可配置处罚专用的日志频道。 <SuggestionLink id="466" />
+- 可配置处罚专用的日志频道。 <SuggestionLink id="466" /> <SuggestionLink id="185" />
 - 新增 [`/warn` 命令](./features/moderation.mdx#warn)。<SuggestionLink id="52" />
 - 新增 [`/untimeout` 命令](./features/moderation.mdx#untimeout)。<SuggestionLink id="52" />
 - 新增 [`/tempban` 命令](./features/moderation.mdx#tempban)。<SuggestionLink id="524" />
@@ -537,7 +548,7 @@ Identity Update 处于试验阶段，目前已可在测试版中使用。其内�
 - 高级设置：
   - 可单独启用/停用每项功能。<SuggestionLink id="356" />
   - 可设置[验证码](./features/captcha.md#config)踢出前的时限和尝试次数。<SuggestionLink id="363" />
-  - 可为[验证码](./features/captcha.md)选择验证频道。<SuggestionLink id="385" />
+  - 可为[验证码](./features/captcha.md)选择验证频道。<SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
   - 可在 [Antispam](./features/anti-spam.mdx#ignore) 中忽略用户/角色/分类。<SuggestionLink id="362" />
   - 可选择[混合命令的前缀](./guides/prefix.md)。<SuggestionLink id="103" />
   - 新增选项，可选择 [`/lock` 命令](./features/channel-lock.md)是否为被锁定的频道加上 `🔒` 重命名。

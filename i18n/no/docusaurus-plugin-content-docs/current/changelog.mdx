@@ -29,7 +29,7 @@ På dag 20 i adventskalenderen holder AutoMod også øye med navnene til medlemm
 - RaidProtect samler profilreglene dine i den ene profilregelen Discord godtar per server: Discord bruker dem selv. Ferdiglagde regler: navn øverst i listen, spesialtegn, tillatte alfabeter.
 - En [rolle for navnebytte](./features/automod.md#profile-common) kan gis til medlemmer i karantene slik at de retter kallenavnet, og fjernes når navnet er rettet. En ord- eller regexregel kan også gi en sanksjon.
 - [Mest blokkerte ord](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: de 20 ordene på Discords lister som har blokkert flest meldinger de siste 30 dagene, til å tillate med ett klikk.
-- En [regel for meldinger](./features/automod.md#rules-add) kan nå inneholde ord og opptil 10 regex samtidig. En server har maks 25 regler for meldinger og 10 profilregler.
+- En [regel for meldinger](./features/automod.md#rules-add) kan nå inneholde ord og opptil 10 regex samtidig. En server har maks 25 regler for meldinger og 10 profilregler. <SuggestionLink id="617" />
 - Den ferdiglagde regelen [Lenker](./features/automod.md#rules-catalog) fanger også lenker skrevet uten https:// til domeneendelsene svindlere bruker mest.
 - Når plassene hos Discord er fulle, viser regellisten hvilke regler som har dem og hvordan du frigjør en.
 - [Logger](./features/logs.md): når RaidProtect sletter en melding uten sanksjon, for eksempel under HoneyPots ventetid før sanksjon, oppgir loggen for den slettede meldingen årsaken.
@@ -39,7 +39,7 @@ På dag 20 i adventskalenderen holder AutoMod også øye med navnene til medlemm
 
 På dag 19 i adventskalenderen skriver du dine egne AutoMod-regler for meldinger, og en ny logg følger rekkefølgen på kanalene.
 
-- [Meldinger](./features/automod.md#rules): blokker ord, regex eller RaidProtects ferdiglagde regler (alfabeter, zalgo, usynlige tegn, lenker, emojier, formatering), i `/settings` > Beskyttelse > Automod > Meldinger.
+- [Meldinger](./features/automod.md#rules): blokker ord, regex eller RaidProtects ferdiglagde regler (alfabeter, zalgo, usynlige tegn, lenker, emojier, formatering), i `/settings` > Beskyttelse > Automod > Meldinger. <SuggestionLink id="347" />
 - Opptil 100 regler, brukt av Discords AutoMod før meldingen sendes. RaidProtect samler dem i de 6 ordreglene Discord godtar per server.
 - Hver regel har egne tillatte ord, unntatte roller og kanaler, melding til forfatteren og sanksjon.
 - Ordregler som allerede er opprettet i Discord, kan [overtas](./features/automod.md#rules-adopt) og styres fra RaidProtect.
@@ -54,7 +54,7 @@ På dag 19 i adventskalenderen skriver du dine egne AutoMod-regler for meldinger
 
 På dag 18 i adventskalenderen tar RaidProtect sikkerhetskopi av strukturen på serveren din og gjenoppretter den med noen få klikk.
 
-- [Sikkerhetskopier](./features/backup.md): `/backup` fryser kategorier, kanaler, roller, kanaltillatelser, serverinnstillinger, emojier, klistremerker og lyder. Den åpnes også fra `/settings` > Verktøy > Sikkerhetskopier.
+- [Sikkerhetskopier](./features/backup.md): `/backup` fryser kategorier, kanaler, roller, kanaltillatelser, serverinnstillinger, emojier, klistremerker og lyder. Den åpnes også fra `/settings` > Verktøy > Sikkerhetskopier. <SuggestionLink id="98" />
 - 1 sikkerhetskopi uten Premium, 5 med Premium, beholdt til de slettes. Hver av dem kan få nytt navn, slettes og viser hva som har endret seg på serveren siden.
 - [Gjenoppretting](./features/backup.md#restore) med en obligatorisk forhåndsvisning, i to moduser: opprett på nytt det som mangler, eller erstatt serveren (navnet på serveren må skrives av). Menyen «Elementer» gjenoppretter bare de valgte rollene, kanalene og kategoriene.
 - Innstillingene i RaidProtect som pekte på en kanal eller en rolle som er opprettet på nytt, følger med (jailrolle, loggkanaler, captcha …).
@@ -67,9 +67,9 @@ På dag 18 i adventskalenderen tar RaidProtect sikkerhetskopi av strukturen på 
 På dag 17 av adventskalenderen stiller du inn Discords AutoMod-filtre fra RaidProtect.
 
 - [Discords filtre](./features/automod.md#discord): Discords AutoMod-filtre (omtalespam, spam og flaggede ord) stiller du inn fra `/settings` > Beskyttelse > Automod > Discords filtre.
-- Omtalespam: en melding med flere omtaler enn det valgte antallet (fra 1 til 50) blokkeres, sammen med Discords oppdagelse av omtaleraid.
+- Omtalespam: en melding med flere omtaler enn det valgte antallet (fra 1 til 50) blokkeres, sammen med Discords oppdagelse av omtaleraid. <SuggestionLink id="537" /> <SuggestionLink id="125" />
 - Flaggede ord: velg Discords lister og ordene som skal tillates.
-- For hvert filter: unntatte roller og kanaler, meldingen som vises til avsenderen, alarmkanal og RaidProtect-sanksjon (advarsel, timeout, mute, jail, utkastelse, softban eller utestengelse).
+- For hvert filter: unntatte roller og kanaler, meldingen som vises til avsenderen, alarmkanal og RaidProtect-sanksjon (advarsel, timeout, mute, jail, utkastelse, softban eller utestengelse). <SuggestionLink id="614" />
 - Et filter som allerede er stilt inn i Discord, overtas med innstillingene sine og blir aldri erstattet. Endringene sendes til Discord når du lagrer.
 - Nye komponenter fra Discord: fargevelgeren for [fargene på velkomstmeldingen](./features/onboarding.md#welcome-color), og «...»-menyer i [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [varslene om dobbeltkontoer](./features/alt-accounts.md#alerts) og [detaljene om en sanksjon](./features/sanctions.mdx#info).
 - Rettelser for å gjøre ting raskere og unngå feil.
@@ -104,7 +104,7 @@ Etter [Logging Update](#3-8-0) på dag 12 fortsetter adventskalenderen med én n
   - Når RaidProtect ikke har noen loggkanal og ikke kan opprette en, skriver den i kanalen for sikkerhetsvarsler eller samfunnsoppdateringer på serveren, og forklarer hvordan du velger en.
   - Rettelser for bedre hastighet og for å unngå feil.
 - **Dag 14 (14.12), Servermerke-rolle og ScamLens**:
-  - [Servermerke-rolle](./features/tag-role.md#tiers): **trinn** på alle servere. Et medlem som beholder serverens merke, får flere roller over tid, hver etter en varighet du velger (opptil 1 år). 1 trinn i gratisversjonen i tillegg til merkerollen, og 4 med **Premium**. Trinnene stilles inn fra linjen «**Trinn**» i `/tagrole`. De kan legges oppå hverandre eller erstatte hverandre, som du vil.
+  - [Servermerke-rolle](./features/tag-role.md#tiers): **trinn** på alle servere. Et medlem som beholder serverens merke, får flere roller over tid, hver etter en varighet du velger (opptil 1 år). 1 trinn i gratisversjonen i tillegg til merkerollen, og 4 med **Premium**. Trinnene stilles inn fra linjen «**Trinn**» i `/tagrole`. De kan legges oppå hverandre eller erstatte hverandre, som du vil. <SuggestionLink id="520" />
   - <span className="badge-premium">Premium</span> [Kunngjøring av trinn](./features/tag-role.md#tiers): en melding nevner medlemmet når det passerer et trinn.
   - Utsettelse: når et medlem fjerner merket, beholder det rollene sine i 30 sekunder eller 1 minutt, og opptil 1 time med **Premium**. Hvis medlemmet setter merket på igjen i tide, endres ingenting.
   - Ny knapp [«**Medlemmets ansiennitet**»](./features/tag-role.md#seniority): angi hvor lenge et medlem har båret merket. Medlemmet får trinnene det har nådd og mister de det ikke lenger når.
@@ -114,7 +114,7 @@ Etter [Logging Update](#3-8-0) på dag 12 fortsetter adventskalenderen med én n
   - Et bilde som ligner på en kjent svindel, uten sikkerhet, slettes uten sanksjon, og loggen viser bildet.
   - Kortet for en svindel som gjenkjennes mer enn 15 minutter etter at den ble sendt, forteller hvem som postet den, hvor, fra hvilken liste, om meldingen er slettet og hvorfor ingen automatisk sanksjon ble gitt. Knappene «**Sanksjoner**» og «**Hopp over**» står over sanksjonen som vil bli brukt.
   - [Logger](./features/logs.md): loggene fra samme kanal samles i én enkelt melding, og identiske knapper vises bare én gang.
-  - [Anti-spam](./features/anti-spam.mdx): en egendefinert sanksjonsvarighet kan gå ned til 1 minutt, i stedet for 5.
+  - [Anti-spam](./features/anti-spam.mdx): en egendefinert sanksjonsvarighet kan gå ned til 1 minutt, i stedet for 5. <SuggestionLink id="613" />
   - «**Send til captcha**» blir en type i [`/sanctions search`](./features/sanctions.mdx#search) og `/sanctions clear`, og et valg i sanksjonsmenyen til `/modview` når captchaen er aktiv.
   - Rangeringene i `/sanctions stats` og `/invites` viser brukernavnet etter omtalen.
   - Velkomstkortet viser navn på hindi, thai og koreansk.
@@ -126,10 +126,10 @@ Etter [Logging Update](#3-8-0) på dag 12 fortsetter adventskalenderen med én n
 
 Etter den offentlige betaen på Premium-servere kommer Logging Update nå til alle servere. De nåværende loggkanalene dine fortsetter å motta loggene sine helt til du erstatter dem i [logginnstillingene](./features/logs.md#config). Detaljene finner du i [artikkelen vår](/blog/3.8.0-logging-update).
 
-- Nye [serverlogger](./features/logs.md) i fem familier: teknisk (server, kanaler og roller), medlemmer, meldinger, tale, emojier og reaksjoner. Hver familie har sin egen kanal, og hver type kan slås av eller [sendes et annet sted](./features/logs.md#config).
+- Nye [serverlogger](./features/logs.md) i fem familier: teknisk (server, kanaler og roller), medlemmer, meldinger, tale, emojier og reaksjoner. Hver familie har sin egen kanal, og hver type kan slås av eller [sendes et annet sted](./features/logs.md#config). <SuggestionLink id="466" /> <SuggestionLink id="395" />
 - Hver logg begynner med den som utførte handlingen («@mod opprettet kanalen #generelt.») og viser før og etter ved en endring, tillatelser inkludert.
 - Nye typer logger: webhooks, integrasjoner, boter som legges til eller fjernes sammen med rollen sin, festede meldinger, inaktive medlemmer som fjernes, boosts, kallenavn, emojier, klistremerker, lyder i soundboard og reaksjoner.
-- Loggen for en slettet melding sier hvem som slettet den. En redigert melding viser før og etter, og for en lang melding bare linjene som er endret.
+- Loggen for en slettet melding sier hvem som slettet den. En redigert melding viser før og etter, og for en lang melding bare linjene som er endret. <SuggestionLink id="189" />
 - Tale-logger: varigheten på økten ved avslutning, og handlinger fra staben (mute, døving, flytting, frakobling) med den som utførte dem.
 - Tre [loggformater](./features/logs.md#format): Standard, Innramming og Kompakt.
 - Nye typer logger: Discords AutoMod-regler, planlagte arrangementer og interesserte medlemmer, scener og talerett, medlemmenes avatarer og roller som er flyttet om.
@@ -140,7 +140,7 @@ Etter den offentlige betaen på Premium-servere kommer Logging Update nå til al
 - Serverloggene stilles inn i [`/settings`](./features/logs.md#config) > **Moderering** > **Serverlogger**, med formatet øverst på skjermen. RaidProtects loggkanaler (Generelt, Moderasjon, Captcha) flyttes til **Verktøy** > **RaidProtect-logger**.
 - `/snipe` og snipe-delen av `/modview` går nå like langt tilbake som [meldingene i minnet](./features/logs.md#cache) (30 minutter, 24 timer med Premium), i stedet for én time.
 - [ScamLens](./features/scam-images.md) rydder bedre opp etter spam med svindelbilder.
-- Captcha: vinduet «**Vanskelighetsgrad**» lar deg velge [oppgavene som tilbys](./features/captcha.md#difficulty) av Activity, «**Puslespill**», «**Koble prikkene**» eller begge.
+- Captcha: vinduet «**Vanskelighetsgrad**» lar deg velge [oppgavene som tilbys](./features/captcha.md#difficulty) av Activity, «**Puslespill**», «**Koble prikkene**» eller begge. <SuggestionLink id="84" />
 - Captcha: hvis Activity ikke åpnes, sender et nytt klikk på «**Verifiser**» lenken for [verifisering i nettleseren](./features/captcha.md#fallback) på nytt, uten kode som må skrives av.
 - `/modview` viser når et medlem må ta captchaen på nytt.
 - Høyreklikk-menyen **Sanction User** på en bot tilbyr bare utestengelse, softban, utkastelse og timeout.
@@ -155,9 +155,9 @@ Etter den offentlige betaen på Premium-servere kommer Logging Update nå til al
 Siden 1. desember har vi lansert én nyhet per dag: det er RaidProtects adventskalender. Her er dag 1 til 11, fra versjon 3.7.0 til 3.7.12. Dag 12 er [Logging Update](#3-8-0).
 
 - **Dag 11 (11.12), captcha og velkomst**:
-  - Ny kommando [`/reverify`](./features/captcha.md#reverify), og høyreklikk-menyen **Send til captcha** på et medlem: medlemmet mister rollene sine, tar captchaen på nytt og får rollene tilbake når verifiseringen er bestått. Tilgjengelig på alle servere.
+  - Ny kommando [`/reverify`](./features/captcha.md#reverify), og høyreklikk-menyen **Send til captcha** på et medlem: medlemmet mister rollene sine, tar captchaen på nytt og får rollene tilbake når verifiseringen er bestått. Tilgjengelig på alle servere. <SuggestionLink id="556" /> <SuggestionLink id="33" />
   - [Påminnelse til uverifiserte](./features/captcha.md#reminder) (**Premium**): på dagene du velger, nevner RaidProtect rollen **@Ikke verifisert** i captcha-kanalen og sletter deretter meldingen, for å varsle de som ikke har løst den.
-  - [Frist før utkasting](./features/captcha.md#timeout) i captchaen: opptil 1 time, 24 timer med **Premium**. Over 15 minutter ber skjermen deg om å slå på Stengte DM.
+  - [Frist før utkasting](./features/captcha.md#timeout) i captchaen: opptil 1 time, 24 timer med **Premium**. Over 15 minutter ber skjermen deg om å slå på Stengte DM. <SuggestionLink id="590" />
   - Velkomstmelding: nytt [alternativ](./features/onboarding.md#welcome-mention) «**Slett velkomsten hvis medlemmet drar raskt**», hvis medlemmet forlater serveren innen 30 minutter (24 timer med **Premium**).
   - Ny variabel [`{server.human_count}`](./features/onboarding.md#welcome-text), antall medlemmer uten boter. Velkomstkortet teller ikke lenger boter i medlemsnummeret. <SuggestionLink id="610" />
 - **Dag 10 (10.12), sanksjoner**:
@@ -189,7 +189,7 @@ Siden 1. desember har vi lansert én nyhet per dag: det er RaidProtects adventsk
   - [ScamLens](./features/scam-images.md#working) analyserer også bilder som legges til i en melding ved redigering.
   - Rettelse: [anti-spam](./features/anti-spam.mdx) teller maks. 2 lenker per melding, og en melding med flere lenker utløser ikke lenger alene lenketerskelen.
 - **Dag 6 (06.12), informasjonskort**:
-  - Ny kommando [`/roleinfo`](./features/utilities.mdx#roleinfo): alt om en rolle, også de farlige tillatelsene den får i kanalenes overstyringer. Moderatorer ser også RaidProtect-innstillingene som bruker den, og en advarsel hvis den ligger over RaidProtect eller kan nevnes av alle.
+  - Ny kommando [`/roleinfo`](./features/utilities.mdx#roleinfo): alt om en rolle, også de farlige tillatelsene den får i kanalenes overstyringer. Moderatorer ser også RaidProtect-innstillingene som bruker den, og en advarsel hvis den ligger over RaidProtect eller kan nevnes av alle. <SuggestionLink id="224" />
   - Ny kommando [`/channel info`](./features/utilities.mdx#channel-info): hvem som ser en kanal, overstyringene for hver rolle (farlige tillatelser i fet skrift), en advarsel hvis @everyone har en farlig tillatelse der, og RaidProtect-modulene som bruker den.
   - Ny kommando [`/emojis info`](./features/utilities.mdx#emojis-info): en emoji fra serveren, fra en annen server eller en standard emoji, med hvem som la den til, rollene den er forbeholdt og de gjenværende plassene på serveren.
   - Ny kommando [`/emojis roles`](./features/utilities.mdx#emojis-roles): velg rollene som kan bruke en emoji, eller alle roller unntatt noen få.
@@ -347,7 +347,7 @@ Identity Update er under utprøving og allerede tilgjengelig i beta. Innholdet k
   - Ny [kommando `/transparency`](./features/transparency.md#command) for å vise oppsummeringen av den siste perioden som er gått, ved behov.
 - Ny [kommando `/audit`](./features/audit.md): en fullstendig **sikkerhetsrevisjon** av serveren med en totalscore, [detaljerte kontroller](./features/audit.md#checks) (verifiseringsnivå, tillatelser, kanaler) og [rettelser med ett klikk](./features/audit.md#fix). Administratorrollene kan legges inn i Authentication Manager direkte fra revisjonen.
 - Ny [utkastelsesmodus](./features/raid-mode.md#kick-mode) (**Premium**) for raidmodus og Join lock: nyankomne kastes ut med en forklarende DM og en invitasjonsknapp for å komme tilbake, i stedet for den innebygde pausen i invitasjoner. Den nye [kommandoen `/bypass raid`](./features/raid-mode.md#bypass-raid) slipper inn bestemte brukere mens modusen er aktiv. <SuggestionLink id="144" />
-- [Meldingskommandoene](./guides/prefix.md#permissions) kan nå følge **kommandotillatelsene i Discord** (fanen Integrasjoner) via et nytt alternativ i `/settings`. <SuggestionLink id="369" />
+- [Meldingskommandoene](./guides/prefix.md#permissions) kan nå følge **kommandotillatelsene i Discord** (fanen Integrasjoner) via et nytt alternativ i `/settings`. <SuggestionLink id="369" /> <SuggestionLink id="578" />
 - RaidProtect svarer nå under **Discords sikkerhetsvarsler** når de skyldes [Stengte DM](./features/dm-lock.mdx), ved å sitere varselet og forklare hvor innstillingen kan justeres.
 - Utkastelsesloggen for [minstealder for konto](./features/raid-mode.md#minage) viser nå den påkrevde terskelen som et tidsstempel.
 - Innstillinger og oppsett:
@@ -370,7 +370,7 @@ Identity Update er under utprøving og allerede tilgjengelig i beta. Innholdet k
 - Ny [kommando `/modview`](./features/moderation.mdx#modview) for å åpne en samlet modereringsvisning av et medlem (sanksjoner, notat, snipe). <SuggestionLink id="544" />
 - Ny [kommando `/note`](./features/moderation.mdx#note) for å legge til eller endre modereringsnotatet til et medlem. <SuggestionLink id="545" />
 - Ny [kommando `/nick`](./features/moderation.mdx#nick) for å endre eller tilbakestille kallenavnet til et medlem på serveren.
-- Tilpasning av **avatar**, **banner** og **skrivestil for kallenavnet** til RaidProtect (**Premium**).
+- Tilpasning av **avatar**, **banner** og **skrivestil for kallenavnet** til RaidProtect (**Premium**). <SuggestionLink id="116" />
 - Ny modul **[HoneyPot](./features/honeypot.md)**: en fellekanal som automatisk sanksjonerer kaprede kontoer og spamroboter, og som mater ScamLens-katalogen. <SuggestionLink id="560" />
 - Ny tolkning av meldingskommandoer.
 - Autofullføring i parameterne `duration` i slash-kommandoer.
@@ -438,7 +438,7 @@ Identity Update er under utprøving og allerede tilgjengelig i beta. Innholdet k
 - Ny [kommando `/my-sanctions`](./features/utilities.mdx#my-sanctions) slik at medlemmer kan se sine egne sanksjoner.
 - Ny innstilling [Personvern for sanksjoner](./features/sanctions.mdx#sanctions-privacy) for å styre tilgangen til personlige sanksjoner.
 - Ny innstilling [Vis medier](./features/sanctions.mdx#show-medias) i sanksjonsårsaker.
-- Ny visuell utforming av filtrene i [`/sanctions search`](./features/sanctions.mdx#search) og tillegg av filteret [type moderator](./features/sanctions.mdx#search).
+- Ny visuell utforming av filtrene i [`/sanctions search`](./features/sanctions.mdx#search) og tillegg av filteret [type moderator](./features/sanctions.mdx#search). <SuggestionLink id="568" />
 - [Import / eksport av sanksjoner](./features/sanctions.mdx#import-export) via støtteboten.
 - System med **[Informasjonspaneler](./features/display.mdx)** (`/display public`).
 - Nytt system for **[blokkering av medlemmer](./features/utilities.mdx#block)** fra enkelte funksjoner i RaidProtect på en server.
@@ -467,7 +467,7 @@ Identity Update er under utprøving og allerede tilgjengelig i beta. Innholdet k
   - Utestengelser, utkastelser og timeouts legges til i historikken og logges. <SuggestionLink id="151" />
   - Kvittering for den private meldingen med varsel om sanksjonen.
 - Nye logger for sanksjoner.
-- Mulighet for å sette opp en loggkanal som er dedikert til sanksjoner. <SuggestionLink id="466" />
+- Mulighet for å sette opp en loggkanal som er dedikert til sanksjoner. <SuggestionLink id="466" /> <SuggestionLink id="185" />
 - Ny [kommando `/warn`](./features/moderation.mdx#warn). <SuggestionLink id="52" />
 - Ny [kommando `/untimeout`](./features/moderation.mdx#untimeout). <SuggestionLink id="52" />
 - Ny [kommando `/tempban`](./features/moderation.mdx#tempban). <SuggestionLink id="524" />
@@ -548,7 +548,7 @@ Identity Update er under utprøving og allerede tilgjengelig i beta. Innholdet k
 - Avanserte innstillinger:
   - Slå hver funksjon av eller på hver for seg. <SuggestionLink id="356" />
   - Valg av frist og antall forsøk før utkastelse av [captchaen](./features/captcha.md#config). <SuggestionLink id="363" />
-  - Mulighet for å velge verifiseringskanal for [captchaen](./features/captcha.md). <SuggestionLink id="385" />
+  - Mulighet for å velge verifiseringskanal for [captchaen](./features/captcha.md). <SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
   - Ignorere brukere/roller/kategorier i [anti-spam](./features/anti-spam.mdx#ignore). <SuggestionLink id="362" />
   - Valg av [prefiks for hybridkommandoene](./guides/prefix.md). <SuggestionLink id="103" />
   - Alternativ for å velge om [kommandoen `/lock`](./features/channel-lock.md) gir den låste kanalen nytt navn med `🔒`.
