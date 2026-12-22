@@ -332,7 +332,7 @@ Identity Update は実験中で、すでにベータで利用できます。内�
   - 新しい**無効にする**オプションで、各トリガーを個別に無効にできます。感度のレベルは、シンプルなスイッチに置き換わりました。
   - 対応するロールが未設定の場合、**ミュート**と **Jail** は上限付きのタイムアウトに切り替わります。
   - リッチエンベッドを送信するセルフボットを検出するようになり、ScamLens がブロックした詐欺が、[ハニーポット](./features/honeypot.md)の報告アカウント数のカウンターに加算されます。
-- **[通報](./features/reports.md)**システムを全面的に刷新： <SuggestionLink id="503" />
+- [**通報**](./features/reports.md)システムを全面的に刷新： <SuggestionLink id="503" />
   - 通報は**インシデント**にまとめられるようになりました。同じメンバーに対する複数の通報は 1 つのインシデントに集約され、[まとめ方は設定可能](./features/reports.md#group)です。
   - 通報コマンドが**理由入力のモーダル**を開くようになりました。プロフィールの通報では「何を通報しますか」の一覧（ボイスと DM での活動を含む）があります。
   - インシデントごとに、通報の下に**スレッド**が作成されます。通報されたメンバーのプロフィールカード、メッセージごとの理由ヘッダー、対応したモデレーター名、却下メモが含まれます。
@@ -341,7 +341,7 @@ Identity Update は実験中で、すでにベータで利用できます。内�
   - 新しい[虚偽の通報者への対策](./features/reports.md#bad-reporters)：繰り返す虚偽の通報者を検知し、自動でブロックまたは処罰できます（しきい値、集計期間、モードは設定可能）。
   - 開いているインシデントは、メンバーが処罰されると自動で閉じられます。
   - 予防的な処罰は、通報が承認されると書き換えられ、却下されると取り消されます。
-- 新しい**[透明性](./features/transparency.md)**システム：
+- 新しい[**透明性**](./features/transparency.md)システム：
   - サーバーのモデレーション活動の[定期まとめ](./features/transparency.md#recaps)。設定可能なスケジュールで自動投稿されます。
   - 新しい[公開モデレーションログ](./features/transparency.md#modlog)：処罰を公開チャンネルに投稿でき、種類と発生源で絞り込めます。読み取り専用の #public-modlog チャンネルをワンクリックで作成できます。
   - 新しい [`/transparency` コマンド](./features/transparency.md#command)：直近に終了した期間のまとめを、必要なときに表示します。
@@ -431,7 +431,7 @@ Identity Update は実験中で、すでにベータで利用できます。内�
   - 新しい [`/tempjail` コマンド](./features/moderation.mdx#tempjail)：メンバーを一時的に監禁します。
   - 新しい [`/unjail` コマンド](./features/moderation.mdx#unjail)：メンバーを解放します。
   - `/settings` で Jail ロールと案内チャンネルを設定。
-- 新しい**[ロールによるミュート](./features/sanctions.mdx#mute)**システム：[設定可能なしきい値](./features/sanctions.mdx#mute-threshold)を超えると、ボットは Discord のタイムアウトの代わりにミュートロールを付与します。
+- 新しい[**ロールによるミュート**](./features/sanctions.mdx#mute)システム：[設定可能なしきい値](./features/sanctions.mdx#mute-threshold)を超えると、ボットは Discord のタイムアウトの代わりにミュートロールを付与します。
   - `/timeout` と `/untimeout` コマンドは、[`/mute`](./features/moderation.mdx#timeout) と [`/unmute`](./features/moderation.mdx#untimeout) になりました。しきい値を下回る場合は、既定で Discord のタイムアウトが使われます。
   - 期間にかかわらず Discord のタイムアウトを強制する、新しい `[force_timeout]` パラメーター。
 - [コンテキストメニューからの処罰](./features/moderation.mdx#context-menu)（プロフィールを右クリック）。
@@ -440,8 +440,8 @@ Identity Update は実験中で、すでにベータで利用できます。内�
 - 処罰の理由内のメディアに関する、新しい[メディアを表示](./features/sanctions.mdx#show-medias)設定。
 - [`/sanctions search`](./features/sanctions.mdx#search) のフィルターを視覚的に刷新し、[モデレーターの種類](./features/sanctions.mdx#search)フィルターを追加。 <SuggestionLink id="568" />
 - サポートボット経由の[処罰のインポート／エクスポート](./features/sanctions.mdx#import-export)。
-- **[情報パネル](./features/display.mdx)**システム（`/display public`）。
-- サーバー上で RaidProtect の一部の機能をメンバーが使えないようにする、新しい**[メンバーのブロック](./features/utilities.mdx#block)**システム。
+- [**情報パネル**](./features/display.mdx)システム（`/display public`）。
+- サーバー上で RaidProtect の一部の機能をメンバーが使えないようにする、新しい[**メンバーのブロック**](./features/utilities.mdx#block)システム。
   - 新しい [`/block add` コマンド](./features/utilities.mdx#block-add)。
   - 新しい [`/block remove` コマンド](./features/utilities.mdx#block-remove)。
   - 新しい [`/block list` コマンド](./features/utilities.mdx#block-list)。
