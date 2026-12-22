@@ -7,6 +7,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Discover the detailed list of changes made to RaidProtect.
 
+## 3.16.0 Links (12/22/2026) {#3-16-0}
+
+On day 22 of the Advent Calendar, RaidProtect checks the links posted by your members.
+
+- [Link scanning](./features/automod.md#links-scan): RaidProtect follows every link to its destination, even when it is shortened or written without `https://`, and compares it with lists of malicious sites. Enable it in `/settings` > Protection > Automod > Links.
+- Choose what gets deleted: dangerous links (phishing, scams, viruses, IP loggers), suspicious links that imitate a well-known site, adult sites and shocking sites. The last two remain allowed in 18+ channels.
+- Then choose the [action](./features/automod.md#links-action): delete only, send an alert to your team, or sanction automatically.
+- Each [alert](./features/automod.md#links-alerts) is a report, with the link, the address it leads to and the reason. Your team takes charge of it, chooses a sanction, deletes the message or allows the domain. It arrives in your report channel, or in the channel of your choice.
+- [Test a link](./features/automod.md#links-test): paste a link to find out what RaidProtect would do with it.
+- [Links](./features/automod.md#links): blocking, scanning and invites are brought together on a single screen, with a single list of 25 [allowed domains](./features/automod.md#links-domains) (100 with Premium).
+- [`/display`](./features/display.mdx#plain): a panel can be shown without a container, to blend into your channel. Check the box when you create or edit it.
+- [Scam images](./features/scam-images.md): WebP images, animated ones included, are now checked too.
+- [Advanced link settings](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: also delete shortened links and gambling, dating or piracy sites, with one action per link type and the themes allowed in 18+ channels.
+- Fixes for more speed and fewer errors.
+
 ## 3.15.0 Automod Update (12/21/2026) {#3-15-0}
 
 On day 21 of the Advent Calendar, the AutoMod is complete.

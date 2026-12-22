@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Bestill en samtale"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Filtre som automatisk sletter uønskede meldinger, som kjente svindelbilder. Hvert filter har sin egen sanksjon for avsenderen."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Varsle"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Meldingen blir stående, og et varsel sendes til varselkanalen din"
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Slett"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Slett og varsle"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Meldingen slettes, og teamet ditt velger sanksjonen fra varselet."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Meldingen slettes, uten sanksjon"
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Slett og sanksjoner"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Meldingen slettes, og avsenderen får sanksjonen som er valgt under listen."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Tillatt i 18+-kanaler."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "Et avkrysset tema blir verken slettet eller varslet i en aldersbegrenset kanal."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Tillatt i 18+-kanaler"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Ingen tema tillatt"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Tillatt i 18+-kanaler: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Velg hva som skal skje med hver type lenke. En lenke som ikke står på noen liste, slipper gjennom."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Én handling per type lenke, og temaene som er tillatt i 18+-kanaler."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Avanserte innstillinger"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Ingen lenke"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Å slette forkortede lenker og nettsteder for pengespill, dating eller piratkopiering, og å stille inn hver type lenke, krever premium. Farlige eller mistenkelige lenker og nettsteder for voksne eller støtende nettsteder er fortsatt gratis, også bak en omdirigering."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Avanserte innstillinger"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Tomt: rapportkanalen, ellers moderasjonsloggene, uten omtale."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Varselkanal"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Kanal: {channel} (rapportkanalen)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Omtale: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Annen omtale"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Varsler"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Ikke nevn noen"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "En kort melding i kanalen, som fjernes etter 8 sekunder"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Slettet melding"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Gi medlemmet beskjed"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Et medlem som får en melding slettet, får beskjed om det i kanalen."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Tomt: samme omtale som for rapporter. Høyst én omtale hvert 5. minutt."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Rolle som skal nevnes"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Blokkerer meldinger som inneholder en lenke, unntatt til de tillatte domenene dine. En GIF fra velgeren regnes som en lenke: tillat `tenor.com` for å slippe GIF-er gjennom."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord nekter alle meldinger som inneholder en lenke, unntatt til de tillatte domenene dine. Dette er meldingsregelen «Lenker»."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Også de som listene dine i «Andre servere» godtar."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "«Andre servere» sorterer dem med listene dine: denne regelen blokkerer dem ikke."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Blokker også invitasjoner"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "For å godta noen av dem, aktiver «Andre servere» med en liste: denne regelen blokkerer dem da ikke lenger."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Blokker lenker"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Kryss av for det RaidProtect sletter. Varslet uten å bli slettet: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Slettede lenker"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Ingen slettede lenker"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "To måter: blokker alle lenker unntatt de du tillater, eller la dem slippe gjennom og slett bare de farlige. Når begge er aktive, kontrollerer analysen bare det blokkeringen slipper gjennom."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "Ett per linje eller atskilt med komma, maks {max}. Underdomenene deres slipper også gjennom."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Tillatte domener"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Gjelder for blokkering og analyse, underdomener inkludert. Hver endring gjelder med en gang."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "«Blokker lenker» slipper disse domenene gjennom, og analysen sletter dem aldri. Hvis ett står på en liste over skadelige nettsteder, får du en varsling. Hvis det omdirigerer et annet sted, kontrolleres målet."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Tillatte domener ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Phishing, svindel, virus eller IP logger (Grabify…) som registrerer medlemmers IP-adresse."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Farlige lenker"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic og andre datingsider."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Datingsider"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Nettkasinoer og spill på nett."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Pengespill"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Ekte vold, skader."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Støtende nettsteder (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Pornografi og erotikk."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Nettsteder for voksne"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Filmer, serier, spill og programvare som deles ulovlig."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Piratkopiering"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly o.l., eller lenke til et annet nettsted. Alltid fulgt og kontrollert, avkrysset eller ei."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Forkortede lenker og omdirigeringer"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Etterligner et kjent nettsted eller omdirigerer unormalt. Uten bevis: nettstedet kan være ærlig."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Mistenkelige lenker"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Alt som gjelder lenker postet i meldinger."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Bare serverne på hvitelisten din"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Blokkert sammen med de andre lenkene"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "De settes opp i «Andre servere»: svarteliste, hviteliste eller alle nektet."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "«Blokker lenker» stanser dem. For å godta noen av dem, aktiver «Andre servere» med en liste."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "«Blokker lenker» slipper dem gjennom: «Andre servere» sorterer dem med listene dine."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Invitasjoner"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Alle godtatt"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Lenker"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Meldingene deres og meldinger fra webhooks, aldri sanksjonert"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Boter"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Kontroller også"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Teamet ditt og boter kontrolleres ikke."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Medlemmer som administrerer serveren eller meldinger, unntatt eieren"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Teamet ditt"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Slett og send et varsel"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Teamet ditt velger sanksjonen fra varselet."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Handling"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Hva RaidProtect gjør med lenkene som er krysset av ovenfor. Et medlem får høyst én sanksjon per minutt."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Bare sletting av meldingen"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Velg en handling"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect følger hver lenke som postes, også forkortede eller skrevet uten «https://», og sammenligner den med lister over skadelige nettsteder. Lenker fra teamet ditt og boter kontrolleres ikke, med mindre du velger det i unntakene."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Følger hver lenke til målet og sammenligner den med lister over skadelige nettsteder."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Lenkeanalyse"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "«Blokker lenker» er aktiv: analysen kontrollerer bare det den slipper gjennom (unntatte roller og kanaler, tillatte domener)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Lenkeanalyse"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Blokkering, analyse, invitasjoner og tillatte domener"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Test en lenke"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect følger den og sier hva som ville skjedd med den, uten å slette noe."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Lenke"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Test en lenke"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Lenker"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Slett regelen"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Meldinger fra unntatte roller og i unntatte kanaler slippes gjennom."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Unntak"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Ingen"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Meldinger"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, regelen «{rule}»"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord blokkerer meldingen før den sendes."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Aktiver den for at den sendes til Discord ved lagring."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Deaktivert"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Sanksjon"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Gis når regelen blokkerer en melding."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Ingen, bare blokkert melding"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Velg en sanksjon"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "En egen melding for regelen koster en Discord-regel, som bare deles med regler som har samme melding."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Melding: Discords egen"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Navn, melding og årsak"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Årsak: navnet på regelen"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Legg til servere"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Lim inn en eller flere invitasjoner"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Gjelder meldinger som viser til en annen server: invitasjon, videresendt melding eller kanallenke, vist servermerke. For hver av dem kan du nekte enkelte servere (svarteliste) eller bare godta enkelte (hviteliste). Din egen server slipper alltid gjennom, og teamet ditt rammes aldri."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Sanksjonens varighet"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Ignorerte kanaler og kategorier"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Inkludert trådene deres; en kategori dekker alle kanalene sine. Maks 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Unntak"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Velg kanaler eller kategorier"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Ignorerte roller"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Meldinger fra et medlem med en av disse rollene slipper gjennom. Maks 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Velg roller"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Kanaler, roller og medlemmer som denne regelen slipper gjennom."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "{channels} kanal(er), {roles} rolle(r), {users} medlem(mer)"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Unntak"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Ignorerte medlemmer"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Meldinger fra disse medlemmene slipper gjennom. Maks 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Velg medlemmer"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Sletter videresendinger og kanal- eller arrangementslenker fra alle servere som ikke står på hvitelisten"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Sletter videresendinger og kanal- eller arrangementslenker fra en server på svartelisten"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Videresendt melding, kanal- eller arrangementslenke"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Videresendte meldinger og kanal- eller arrangementslenker slipper gjennom"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord nekter alle invitasjoner før de sendes, uavhengig av listene dine"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Sletter invitasjoner til alle servere som ikke står på hvitelisten"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Sletter invitasjoner til en server på svartelisten"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Invitasjon"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Invitasjoner slipper gjennom"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Karantene for alle merker som ikke står på hvitelisten"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Karantene for merket til en server på svartelisten"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Vist servermerke"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Servermerker overvåkes ikke"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Hviteliste ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Hviteliste: legg til eller fjern"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Svarteliste ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Svarteliste: legg til eller fjern"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Serverne som nektes (svarteliste) og de som godtas (hviteliste) av hver atferd som er satt til denne listen. Legg til en server med invitasjonen eller ID-en."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "{count} ekstra servere"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Premium: {count} ekstra plasser"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Lister"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Nektede eller godtatte servere, verifiserte, små og store servere, 18+ og private invitasjoner."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Svarteliste: {block} · Hviteliste: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Serverlister"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Alle nektet"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Hviteliste"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Svarteliste"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Deaktivert"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Velg en modus"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Andre servere"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Invitasjoner til venner og private grupper"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Invitasjoner til venner og grupper"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Behandles annerledes enn serverinvitasjoner"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "«Blokker lenker» (Automod › Lenker) stanser allerede invitasjoner. For å godta noen av dem, velg en liste og aktiver dette filteret."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Sanksjon for slettede meldinger"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Hver nektet melding slettes; sanksjonen gis høyst én gang per minutt og per medlem. Et nektet merke gir karantene, som oppheves så snart medlemmet fjerner det."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Bare slett meldingen"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Velg en sanksjon"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Invitasjoner til en server merket 18+ av Discord, uten å telle i listen."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "Servere for 18+"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Ikke tatt med"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Ta med"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Invitasjoner til en server med over {members} medlemmer (kan tilpasses med premium {icon}), uten å telle i listen."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Servere med over {members} medlemmer"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Invitasjoner til en server med under {members} medlemmer (kan tilpasses med premium {icon}), uten å telle i listen."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Servere med under {members} medlemmer"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Invitasjoner til en server verifisert av Discord (merkevarer, utgivere, skapere), og dens offisielle servere, uten å telle i listen."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Verifiserte servere"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Henvisninger til andre servere"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Slått på"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Slått av"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Reklameserver"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Partnerserver"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Tillatte domener (skjermen Lenker)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Sletting av forkortede lenker og nettsteder for pengespill, dating eller piratkopiering"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Egen handling for hver type lenke"
   }
 }

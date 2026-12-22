@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Görüşme ayarla"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Bilinen dolandırıcılık görselleri gibi istenmeyen mesajları otomatik silen filtreler. Her filtrenin yazarı için kendi yaptırımı vardır."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Bildir"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Mesaj kalır, uyarı kanalınıza bir uyarı gönderilir."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Sil"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Sil ve uyar"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Mesaj silinir, yaptırımı ekibiniz uyarıdan seçer."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Mesaj silinir, yaptırım uygulanmaz."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Sil ve yaptırım uygula"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Mesaj silinir ve yazarına listenin altında seçilen yaptırım uygulanır."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "18+ kanallarda izinli."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "İşaretli bir tema, erişimi kısıtlı bir kanalda ne silinir ne bildirilir."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "18+ kanallarda izinli"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "İzin verilen tema yok"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "18+ kanallarda izinli: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Her bağlantı türüyle ne yapılacağını seçin. Hiçbir listede olmayan bağlantı geçer."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Bağlantı türü başına bir işlem ve 18+ kanallarda izin verilen temalar."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Gelişmiş ayarlar"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Bağlantı yok"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Kısaltılmış bağlantıları ve kumar, flört veya korsanlık sitelerini silmek ve her bağlantı türünü ayarlamak premium gerektirir. Tehlikeli veya şüpheli bağlantılar ile yetişkin siteleri ve rahatsız edici siteler, yönlendirmenin arkasında olsa bile ücretsiz kalır."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Gelişmiş ayarlar"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Boş: bildirim kanalı, o da yoksa moderasyon logları, bahsetme olmadan."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Uyarı kanalı"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Kanal: {channel} (bildirim kanalı)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Bahsetme: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Diğer bahsetme"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Uyarılar"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Kimseden bahsetme"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Kanalda 8 saniye sonra silinen kısa bir mesaj"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Silinen mesaj"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Üyeyi bilgilendir"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Mesajı silinen üye kanalda bilgilendirilir."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Boş: bildirimlerde kullanılan bahsetme. En fazla 5 dakikada bir bahsetme."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Bahsedilecek rol"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "İzin verilen alan adlarınız dışında bağlantı içeren mesajları engeller. Seçicideki bir GIF de bağlantı sayılır: GIF'lerin geçmesi için `tenor.com` alan adına izin verin."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord, izin verilen alan adlarınız dışında bağlantı içeren her mesajı reddeder. Bu, mesajların “Bağlantılar” kuralıdır."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "“Diğer sunucular” listelerinizin kabul ettikleri bile."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "“Diğer sunucular” onları listelerinize göre ayırır: bu kural onları engellemez."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Davetleri de engelle"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "Bazılarını kabul etmek için “Diğer sunucular”ı bir listeyle etkinleştirin: bu kural onları artık engellemez."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Bağlantıları engelle"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "RaidProtect'in sileceklerini işaretleyin. Silinmeden bildirilenler: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Silinen bağlantılar"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Silinen bağlantı yok"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "İki yol var: izin verdikleriniz dışındaki tüm bağlantıları engellemek ya da hepsini geçirip yalnızca tehlikeli olanları silmek. İkisi birlikte etkinse tarama yalnızca engellemenin geçirdiklerini kontrol eder."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "Satır başına bir tane veya virgülle ayırın, en fazla {max}. Alt alan adları da geçer."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "İzin verilen alan adları"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Hem engelleme hem tarama için geçerlidir, alt alan adları dahil. Her değişiklik hemen uygulanır."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "“Bağlantıları engelle” bu alan adlarını geçirir ve tarama bunları asla silmez. Biri zararlı site listesinde yer alırsa uyarı alırsınız; başka bir yere yönlendirirse vardığı adres kontrol edilir."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "İzin verilen alan adları ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Oltalama, dolandırıcılık, virüs veya üyelerin IP adresini kaydeden IP logger (Grabify…)."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Tehlikeli bağlantılar"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic ve diğer flört siteleri."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Flört siteleri"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Çevrim içi kumarhaneler ve bahis."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Kumar"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Gerçek şiddet, yaralanmalar."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Rahatsız edici siteler (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Pornografi ve erotizm."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Yetişkin siteleri"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Yasa dışı paylaşılan filmler, diziler, oyunlar ve yazılımlar."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Korsanlık"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly ve benzerleri ya da başka siteye giden bağlantı. İşaretli olsun olmasın hep kontrol edilir."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Kısaltılmış bağlantılar ve yönlendirmeler"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Bilinen bir siteyi taklit eder veya olağan dışı yönlendirir. Kanıt değil: site dürüst olabilir."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Şüpheli bağlantılar"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Mesajlarda paylaşılan bağlantılarla ilgili her şey."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Yalnızca beyaz listenizdeki sunucular"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Diğer bağlantılarla birlikte engellenir"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "“Diğer sunucular” içinde ayarlanır: kara liste, beyaz liste veya tümü reddedilir."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "“Bağlantıları engelle” bunları durdurur. Bazılarını kabul etmek için “Diğer sunucular”ı bir listeyle etkinleştirin."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "“Bağlantıları engelle” bunları geçirir: “Diğer sunucular” bunları listelerinize göre ayırır."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Davetler"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Tümü kabul edilir"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Bağlantılar"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Botların ve webhook'ların mesajları; asla yaptırım uygulanmaz"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Botlar"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Bunları da kontrol et"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Ekibiniz ve botlar kontrol edilmez."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Sunucu sahibi hariç, sunucuyu veya mesajları yöneten üyeler"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Ekibiniz"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Sil ve uyarı gönder"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Yaptırımı ekibiniz uyarıdan seçer."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "İşlem"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "RaidProtect'in yukarıda işaretli bağlantılara ne yaptığı. Bir üye dakikada en fazla bir yaptırım alır."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Yalnızca mesaj silinir"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Bir işlem seçin"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect, paylaşılan her bağlantıyı (kısaltılmış veya “https://” olmadan yazılmış olsa bile) izler ve zararlı site listeleriyle karşılaştırır. İstisnalarda aksini seçmediğiniz sürece ekibinizin ve botların bağlantıları kontrol edilmez."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Her bağlantıyı vardığı adrese kadar izler ve zararlı site listeleriyle karşılaştırır."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Bağlantı taraması"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "“Bağlantıları engelle” etkin: tarama yalnızca onun geçirdiklerini kontrol eder (muaf roller ve kanallar, izin verilen alan adları)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Bağlantı taraması"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Engelleme, tarama, davetler ve izin verilen alan adları"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Bağlantı test et"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect bağlantıyı izler ve hiçbir şey silmeden ona ne yapacağını söyler."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Bağlantı"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Bağlantı test et"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Bağlantılar"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Kuralı sil"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Muaf tutulan rollerin ve kanalların mesajları geçer."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "İstisnalar"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Yok"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Mesajlar"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, “{rule}” kuralı"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord mesajı gönderilmeden önce engeller."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Kaydedildiğinde Discord'a gönderilmesi için etkinleştirin."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Devre dışı"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Yaptırım"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Kural bir mesajı engellediğinde uygulanır."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Yok, yalnızca mesaj engellenir"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Bir yaptırım seçin"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Kuralın kendi mesajı ona bir Discord kuralına mal olur; yalnızca aynı mesaja sahip kurallarla paylaşılır."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Mesaj: Discord'unki"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Ad, mesaj ve neden"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Neden: kuralın adı"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Sunucu ekle"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Bir veya birkaç davet yapıştırın"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Başka bir sunucuya yönlendiren mesajları hedefler: davet, iletilen mesaj veya kanal bağlantısı, görüntülenen sunucu etiketi. Her biri için bazı sunucuları reddedin (kara liste) ya da yalnızca bazılarını kabul edin (beyaz liste). Kendi sunucunuz her zaman geçer, ekibiniz asla hedef alınmaz."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Yaptırım süresi"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Yok sayılan kanallar ve kategoriler"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Alt başlıklar dahil; bir kategori tüm kanallarını kapsar. En fazla 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "İstisnalar"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Kanal veya kategori seç"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Yok sayılan roller"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Bu rollerden birine sahip üyelerin mesajları geçer. En fazla 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Rol seç"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Bu kuralın geçmesine izin verdiği kanallar, roller ve üyeler."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "{channels} kanal, {roles} rol, {users} üye"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "İstisnalar"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Yok sayılan üyeler"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Bu üyelerin mesajları geçer. En fazla 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Üye seç"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Beyaz liste dışındaki her sunucudan iletileri, kanal ve etkinlik bağlantılarını siler"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Kara listedeki bir sunucudan iletileri, kanal ve etkinlik bağlantılarını siler"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "İletilen mesaj, kanal veya etkinlik bağlantısı"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "İletilen mesajlar ile kanal ve etkinlik bağlantıları geçer"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord, listelerinize bakmadan her daveti gönderilmeden önce reddeder"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Beyaz liste dışındaki her sunucuya giden davetleri siler"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Kara listedeki bir sunucuya giden davetleri siler"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Davet"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Davetler geçer"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Beyaz liste dışındaki her etiket için karantina"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Kara listedeki bir sunucunun etiketi için karantina"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Görüntülenen sunucu etiketi"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Sunucu etiketleri izlenmez"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Beyaz liste ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "İzin listesi: ekle veya çıkar"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Kara liste ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Kara liste: ekle veya çıkar"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Bu listeye ayarlanmış her davranışın reddettiği (kara liste) ve kabul ettiği (beyaz liste) sunucular. Bir sunucuyu daveti veya kimliğiyle ekleyin."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "{count} ek sunucu"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Premium: {count} ek yer"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Listeler"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Reddedilen veya kabul edilen, doğrulanmış, küçük ve büyük sunucular, 18+ ve özel davetler."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Kara liste: {block} · Beyaz liste: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Sunucu listeleri"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Tümü reddedilir"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Beyaz liste"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Kara liste"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Kapalı"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Bir mod seçin"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Diğer sunucular"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Arkadaş ve özel grup davetleri"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Arkadaş ve grup davetleri"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Sunucu davetlerinden farklı işlenir"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "“Bağlantıları engelle” (AutoMod › Bağlantılar) davetleri zaten durduruyor. Bazılarını kabul etmek için bir liste seçin ve bu filtreyi etkinleştirin."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Silinen mesajların yaptırımı"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Reddedilen her mesaj silinir; yaptırım üye başına dakikada en fazla bir kez uygulanır. Reddedilen bir etiket üyeyi karantinaya alır, etiketi kaldırdığı anda karantina kalkar."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Yalnızca mesaj silinir"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Bir yaptırım seçin"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Discord'un 18+ olarak işaretlediği bir sunucuya giden davetler, listeye sayılmaz."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "18+ sunucular"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Dahil değil"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Dahil et"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "{members} üyeden büyük bir sunucuya giden davetler (premium ile özelleştirilebilir {icon}), listeye sayılmaz."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "{members} üyeden büyük sunucular"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "{members} üyeden küçük bir sunucuya giden davetler (premium ile özelleştirilebilir {icon}), listeye sayılmaz."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "{members} üyeden küçük sunucular"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Discord'un doğruladığı bir sunucuya (markalar, yayıncılar, içerik üreticileri) ve resmi sunucularına giden davetler, listeye sayılmaz."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Doğrulanmış sunucular"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Diğer sunuculara yapılan atıflar"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Etkin"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Devre dışı"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Reklam sunucusu"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Partner sunucu"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "İzin verilen alan adları (Bağlantılar ekranı)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Kısaltılmış bağlantıların ve kumar, flört ya da korsanlık sitelerinin silinmesi"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Her bağlantı türüne özel işlem"
   }
 }

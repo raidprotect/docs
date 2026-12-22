@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新的详细列表。
 
+## 3.16.0 链接（2026/12/22） {#3-16-0}
+
+在降临节日历的第 22 天，RaidProtect 开始检查您的成员发布的链接。
+
+- [链接分析](./features/automod.md#links-scan)：RaidProtect 会追踪每个链接直至其最终目的地，即使是短链接或不带 `https://` 的链接，并将其与恶意网站列表进行比对。可在 `/settings` > 防护 > Automod > 链接中启用。
+- 选择要删除的内容：危险链接（网络钓鱼、诈骗、病毒、IP logger）、模仿知名网站的可疑链接、成人网站和猎奇血腥网站。后两者在 18+ 频道中仍然允许。
+- 然后选择[操作](./features/automod.md#links-action)：仅删除、向您的团队发送警报，或自动处罚。
+- 每条[警报](./features/automod.md#links-alerts)都是一次举报，包含链接、链接通向的地址以及原因。您的团队可以受理警报、选择处罚、删除消息或允许该域名。警报会发送到您的举报频道，或您选择的频道。
+- [测试链接](./features/automod.md#links-test)：粘贴一个链接，即可了解 RaidProtect 会如何处理它。
+- [链接](./features/automod.md#links)：拦截、分析和邀请链接集中在同一个界面中，共用一份最多 25 个[允许的域名](./features/automod.md#links-domains)的列表（使用 Premium 时为 100 个）。
+- [`/display`](./features/display.mdx#plain)：面板可以不使用容器显示，融入您的频道。在创建或编辑面板时勾选即可。
+- [诈骗图片](./features/scam-images.md)：现在也会检查 WebP 图片，包括动态图片。
+- [链接的高级设置](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>：还可以删除短链接以及赌博、交友或盗版网站，为每种链接类型设置各自的操作，并选择在 18+ 频道中允许的主题。
+- 一些修复，让速度更快并避免错误。
+
 ## 3.15.0 Automod Update（2026/12/21） {#3-15-0}
 
 在降临节日历的第 21 天，AutoMod 已全部完成。

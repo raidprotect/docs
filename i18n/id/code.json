@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Pesan panggilan"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Filter yang menghapus pesan tak diinginkan secara otomatis, seperti gambar penipuan yang sudah dikenal. Setiap filter punya sanksi sendiri untuk pengirimnya."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Laporkan"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Pesan tetap ada, peringatan dikirim ke kanal peringatan kamu."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Hapus"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Hapus dan beri peringatan"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Pesan dihapus, dan tim Anda memilih sanksi dari peringatan."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Pesan dihapus, tanpa sanksi."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Hapus dan beri sanksi"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Pesan dihapus dan pengirimnya menerima sanksi yang dipilih di bawah daftar."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Diizinkan di kanal 18+."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "Tema yang dicentang tidak dihapus maupun dilaporkan di kanal dengan akses terbatas."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Diizinkan di kanal 18+"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Tidak ada tema yang diizinkan"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Diizinkan di kanal 18+: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Pilih tindakan untuk setiap jenis tautan. Tautan yang tidak ada di daftar mana pun lolos."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Satu tindakan per jenis tautan, dan tema yang diizinkan di kanal 18+."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Pengaturan lanjutan"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Tidak ada tautan"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Menghapus tautan pendek serta situs judi, kencan, atau pembajakan, dan mengatur setiap jenis tautan, membutuhkan premium. Tautan berbahaya atau mencurigakan serta situs dewasa atau mengerikan tetap gratis, bahkan di balik pengalihan."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Pengaturan lanjutan"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Kosong: kanal laporan, jika tidak ada, log moderasi, tanpa mention."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Kanal peringatan"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Kanal: {channel} (kanal laporan)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Mention: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Mention lain"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Peringatan"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Jangan mention siapa pun"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Pesan singkat di kanal, dihapus setelah 8 detik"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Pesan dihapus"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Beri tahu anggota"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Anggota yang pesannya dihapus diberi tahu di kanal."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Kosong: mention untuk laporan. Paling banyak satu mention setiap 5 menit."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Peran yang di-mention"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Memblokir pesan yang berisi tautan, kecuali ke domain yang kamu izinkan. GIF dari pemilih dihitung sebagai tautan: izinkan `tenor.com` agar GIF lolos."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord menolak setiap pesan yang berisi tautan, kecuali ke domain yang kamu izinkan. Ini adalah aturan “Tautan” untuk pesan."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Termasuk yang diterima oleh daftar “Server lain” kamu."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "“Server lain” menyaringnya dengan daftar kamu: aturan ini tidak memblokirnya."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Blokir juga undangan"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "Untuk menerima sebagian undangan, aktifkan “Server lain” dengan sebuah daftar: aturan ini tidak akan memblokirnya lagi."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Blokir tautan"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Centang apa yang dihapus RaidProtect. Hanya dilaporkan tanpa dihapus: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Tautan yang dihapus"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Tidak ada tautan yang dihapus"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Ada dua cara: blokir semua tautan kecuali yang kamu izinkan, atau biarkan lolos dan hapus hanya yang berbahaya. Jika keduanya aktif, pemindaian hanya memeriksa tautan yang dibiarkan lolos oleh pemblokiran."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "Satu per baris atau dipisah koma, maksimal {max}. Subdomainnya juga lolos."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Domain yang diizinkan"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Berlaku untuk pemblokiran dan pemindaian, termasuk subdomain. Setiap perubahan langsung diterapkan."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "“Blokir tautan” membiarkan domain ini lolos dan pemindaian tidak pernah menghapusnya. Jika salah satunya ada di daftar situs berbahaya, kamu mendapat peringatan; jika mengalihkan ke tempat lain, tujuannya diperiksa."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Domain yang diizinkan ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Phishing, penipuan, virus, atau IP logger (Grabify…) yang merekam alamat IP anggota."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Tautan berbahaya"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic, dan situs kencan lainnya."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Situs kencan"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Kasino dan taruhan daring."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Judi"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Kekerasan nyata dan luka."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Situs mengerikan (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Pornografi dan konten erotis."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Situs dewasa"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Film, serial, gim, dan perangkat lunak yang dibagikan secara ilegal."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Pembajakan"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly dan sejenisnya, atau tautan ke situs lain. Selalu diperiksa, dicentang atau tidak."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Tautan pendek dan pengalihan"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Meniru situs terkenal atau pengalihan tidak wajar. Belum terbukti: situs bisa saja jujur."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Tautan mencurigakan"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Semua yang berkaitan dengan tautan yang dikirim di pesan."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Hanya server di daftar putihmu"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Diblokir bersama tautan lain"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "Diatur di “Server lain”: daftar hitam, daftar putih, atau semua ditolak."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "“Blokir tautan” menghentikannya. Untuk menerima sebagian undangan, aktifkan “Server lain” dengan sebuah daftar."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "“Blokir tautan” membiarkannya lolos: “Server lain” menyaringnya dengan daftar kamu."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Undangan"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Semua diterima"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Tautan"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Pesan bot dan webhook, tidak pernah disanksi"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Bot"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Periksa juga"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Tim kamu dan bot tidak diperiksa."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Anggota yang mengelola server atau pesan, kecuali pemilik"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Tim kamu"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Hapus dan kirim peringatan"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Tim Anda memilih sanksi dari peringatan."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Tindakan"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Yang dilakukan RaidProtect pada tautan yang dicentang di atas. Seorang anggota menerima paling banyak satu sanksi per menit."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Hanya hapus pesan"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Pilih tindakan"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect mengikuti setiap tautan yang dikirim, termasuk yang dipendekkan atau ditulis tanpa “https://”, lalu mencocokkannya dengan daftar situs berbahaya. Tautan dari tim kamu dan bot tidak diperiksa, kecuali kamu mengaturnya di pengecualian."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Mengikuti setiap tautan sampai ke tujuannya dan mencocokkannya dengan daftar situs berbahaya."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Pemindaian tautan"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "“Blokir tautan” aktif: pemindaian hanya memeriksa tautan yang dibiarkan lolos olehnya (peran dan kanal yang dikecualikan, domain yang diizinkan)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Pemindaian tautan"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Pemblokiran, pemindaian, undangan, dan domain yang diizinkan"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Uji tautan"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect mengikutinya dan memberi tahu apa yang akan dilakukan, tanpa menghapus apa pun."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Tautan"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Uji tautan"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Tautan"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Hapus aturan"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Pesan dari peran dan kanal yang dikecualikan tetap lolos."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Pengecualian"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Tidak ada"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Pesan"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, aturan \"{rule}\""
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord memblokir pesan sebelum terkirim."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Aktifkan agar aturan ini dikirim ke Discord saat disimpan."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Nonaktif"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Sanksi"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Dijatuhkan saat aturan memblokir sebuah pesan."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Tidak ada, hanya pesan diblokir"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Pilih sanksi"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Pesan khusus untuk sebuah aturan memakai satu aturan Discord, yang hanya dibagi dengan aturan yang berpesan sama."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Pesan: bawaan Discord"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Nama, pesan, dan alasan"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Alasan: nama aturan"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Tambah server"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Tempel satu atau beberapa undangan"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Menyasar pesan yang mengarah ke server lain: undangan, pesan terusan atau tautan kanal, tag server yang ditampilkan. Untuk masing-masing, tolak server tertentu (daftar hitam) atau hanya terima server tertentu (daftar putih). Server kamu selalu lolos, dan tim kamu tidak pernah disasar."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Durasi sanksi"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Kanal dan kategori yang diabaikan"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Termasuk utasnya; satu kategori mencakup semua kanalnya. Maksimal 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Pengecualian"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Pilih kanal atau kategori"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Peran yang diabaikan"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Pesan anggota yang memiliki salah satu peran ini dibiarkan lolos. Maksimal 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Pilih peran"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Kanal, peran, dan anggota yang dibiarkan lolos oleh aturan ini."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "{channels} kanal, {roles} peran, {users} anggota"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Pengecualian"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Anggota yang diabaikan"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Pesan anggota ini dibiarkan lolos. Maksimal 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Pilih anggota"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Menghapus pesan terusan dan tautan kanal atau acara dari server mana pun di luar daftar putih"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Menghapus pesan terusan dan tautan kanal atau acara dari server di daftar hitam"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Pesan terusan, tautan kanal atau acara"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Pesan terusan dan tautan kanal atau acara dibiarkan lolos"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord menolak semua undangan sebelum terkirim, apa pun isi daftarmu"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Menghapus undangan ke server mana pun di luar daftar putih"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Menghapus undangan ke server yang ada di daftar hitam"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Undangan"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Undangan dibiarkan lolos"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Karantina untuk tag mana pun di luar daftar putih"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Karantina untuk tag server yang ada di daftar hitam"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Tag server yang ditampilkan"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Tag server tidak dipantau"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Daftar putih ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Daftar putih: tambah atau lepas"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Daftar hitam ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Daftar hitam: tambah atau lepas"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Server yang ditolak (daftar hitam) dan diterima (daftar putih) oleh setiap perilaku yang diatur pada daftar ini. Tambahkan server lewat undangan atau ID-nya."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "{count} server tambahan"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Premium: {count} slot tambahan"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Daftar"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Server yang ditolak atau diterima, terverifikasi, server kecil dan besar, 18+, dan undangan privat."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Daftar hitam: {block} · Daftar putih: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Daftar server"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Semua ditolak"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Daftar putih"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Daftar hitam"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Nonaktif"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Pilih mode"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Server lain"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Undangan teman dan grup privat"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Undangan teman dan grup"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Diperlakukan berbeda dari undangan server"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "“Blokir tautan” (Automod › Tautan) sudah menghentikan undangan. Untuk menerima sebagian undangan, pilih sebuah daftar dan aktifkan filter ini."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Sanksi untuk pesan yang dihapus"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Setiap pesan yang ditolak dihapus; sanksi diterapkan paling banyak sekali per menit per anggota. Tag yang ditolak memicu karantina, dicabut begitu anggota melepas tag itu."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Hanya hapus pesan"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Pilih sanksi"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Undangan ke server yang ditandai 18+ oleh Discord, tanpa dihitung dalam daftar."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "Server 18+"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Tidak disertakan"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Sertakan"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Undangan ke server dengan anggota lebih dari {members} (bisa disesuaikan dengan premium {icon}), tanpa dihitung dalam daftar."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Server dengan anggota lebih dari {members}"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Undangan ke server dengan anggota kurang dari {members} (bisa disesuaikan dengan premium {icon}), tanpa dihitung dalam daftar."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Server dengan anggota kurang dari {members}"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Undangan ke server yang diverifikasi Discord (merek, penerbit, kreator), beserta server resminya, tanpa dihitung dalam daftar."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Server terverifikasi"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Rujukan ke server lain"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Aktif"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Nonaktif"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Server Promosi"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Server Partner"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Domain yang diizinkan (layar Tautan)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Penghapusan tautan pendek serta situs judi, kencan, atau pembajakan"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Tindakan khusus untuk setiap jenis tautan"
   }
 }

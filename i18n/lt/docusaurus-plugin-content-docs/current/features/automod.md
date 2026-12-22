@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtect Automod nustato Discord AutoMod (paminėjimų šlamštas, šlamštas, pažymėti žodžiai, jūsų pačių žodžiai, regex, paruoštos taisyklės ir narių vardai) ir automatiškai pašalina sukčiavimo paveikslėlius, failus su draudžiamais plėtiniais ir nuorodas į kitus Discord serverius: kvietimus, persiųstas žinutes, kanalų ar renginių nuorodas ir serverių žymas."
+description: "RaidProtect Automod nustato Discord AutoMod (paminėjimų šlamštas, šlamštas, pažymėti žodžiai, jūsų pačių žodžiai, regex, paruoštos taisyklės ir narių vardai), analizuoja nuorodas ir automatiškai pašalina sukčiavimo paveikslėlius, failus su draudžiamais plėtiniais ir nuorodas į kitus Discord serverius: kvietimus, persiųstas žinutes, kanalų ar renginių nuorodas ir serverių žymas."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtect **Automod** sujungia filtrus, kurie nepageidaujamą turinį pašalina automatiškai, vos jis paskelbiamas. Kiekvienas filtras turi savo sankciją žinutės autoriui.
 
-Filtrai rodomi tokia tvarka: Vaizdai, Failai, Žinutės, Kiti serveriai, Narių profiliai, tada Discord filtrai.
+Filtrai rodomi tokia tvarka: Vaizdai, Failai, Nuorodos, Žinutės, Kiti serveriai, Narių profiliai, tada Discord filtrai.
 
 Kaip jį atidaryti:
 
@@ -73,6 +73,98 @@ Kiekviena ištrinta žinutė įrašoma į Jūsų [moderavimo žurnalus](./modera
 
 Ekrano apačioje spustelėkite „**Keisti**“ šalia „**Išimtys**“, kad pasirinktumėte roles ir narius, kurių failai praleidžiami visada, daugiausia 25 kiekviename parinkiklyje. Kanalui geriau suteikite [jo paties taisyklę](#files-channels).
 
+## 🌐 Nuorodos {#links}
+
+Ekrane **Nuorodos** surinkta viskas, kas susiję su žinutėse paskelbtomis nuorodomis: jų blokavimas, analizė, kvietimų rūšiavimas ir vienas bendras leidžiamų domenų sąrašas.
+
+Yra du būdai:
+
+- **[Blokuoti nuorodas](#links-block)**: atmetamos visos nuorodos, išskyrus tas, kurias leidžiate.
+- **[Analizuoti nuorodas](#links-scan)**: nuorodos praleidžiamos, o RaidProtect ištrina tik tas, kurios kelia problemų.
+
+Galite įjungti abu: tada analizė tikrina tai, ką blokavimas praleidžia (išimtas roles ir kanalus, leidžiamus domenus).
+
+Norėdami jį atidaryti, Automod spustelėkite „**Konfigūruoti**“ šalia „**Nuorodos**“.
+
+<Settings start="links" />
+
+### Blokuoti nuorodas {#links-block}
+
+Discord dar prieš išsiunčiant atmeta kiekvieną žinutę, kurioje yra nuoroda, išskyrus nuorodas į jūsų [leidžiamus domenus](#links-domains). Tai [paruošta taisyklė](#rules-catalog) „**Nuorodos**“ iš skilties Žinutės: jos nustatymai tokie patys (išimtys, žinutė autoriui, sankcija), o į Discord ji išsiunčiama, kai spustelite „**Išsaugoti**“.
+
+GIF iš Discord parinkiklio laikomas nuoroda. Kad GIF būtų praleidžiami, pridėkite `tenor.com` prie leidžiamų domenų.
+
+### Nuorodų analizė {#links-scan}
+
+RaidProtect seka kiekvieną paskelbtą nuorodą iki galutinio adreso, net jei ji sutrumpinta ar parašyta be `https://`, ir palygina ją su kenkėjiškų svetainių sąrašais. Redaguotos žinutės taip pat tikrinamos. Pagal numatytuosius nustatymus analizė išjungta:
+
+1. Ekrane Nuorodos spustelėkite „**Konfigūruoti**“ šalia „**Nuorodų analizė**“.
+2. Įjunkite ją jungikliu viršuje dešinėje.
+3. Skiltyje „**Ištrinamos nuorodos**“ pažymėkite, ką RaidProtect turi ištrinti.
+4. Skiltyje „**Veiksmas**“ pasirinkite, kas vyksta toliau.
+
+<Settings start="linkScan" />
+
+| Nuorodos tipas | Kas jam priklauso | Iš pradžių |
+| --- | --- | --- |
+| **Pavojingos nuorodos** | Phishing, sukčiavimas, virusai arba IP logger, kuris įrašo narių IP adresus. | Ištrinamos |
+| **Įtartinos nuorodos** | Imituoja žinomą svetainę arba neįprastai nukreipia. Įrodymų nėra: svetainė gali būti sąžininga. | Apie jas perspėjama |
+| **Suaugusiųjų svetainės** | Pornografija ir erotika. | Praleidžiamos |
+| **Šokiruojančios svetainės (gore)** | Tikras smurtas, sužalojimai. | Praleidžiamos |
+| **Azartiniai lošimai** <span className="badge-premium">Premium</span> | Internetiniai kazino ir lažybos. | Praleidžiami |
+| **Pažinčių svetainės** <span className="badge-premium">Premium</span> | Tinder, Badoo, Meetic ir kitos pažinčių svetainės. | Praleidžiamos |
+| **Piratavimas** <span className="badge-premium">Premium</span> | Filmai, serialai, žaidimai ir programinė įranga, dalijami neteisėtai. | Praleidžiama |
+| **Sutrumpintos nuorodos ir nukreipimai** <span className="badge-premium">Premium</span> | bit.ly ir panašios arba nuoroda, vedanti į kitą svetainę. | Praleidžiamos |
+
+Apie pavojingą ar įtartiną nuorodą, kurios žymėjimą nuimate, jūsų komanda vis tiek perspėjama. Suaugusiųjų svetainės ir šokiruojančios svetainės lieka leidžiamos 18+ kanaluose. Sutrumpinta nuoroda visada sekama iki galo: jei ji veda į pavojingą svetainę, ji laikoma pavojinga nuoroda, net ir be Premium.
+
+### Veiksmas {#links-action}
+
+Veiksmas galioja visoms pažymėtoms nuorodoms:
+
+- „**Tik žinutės ištrynimas**“: žinutė dingsta, sankcija netaikoma.
+- „**Ištrinti ir siųsti perspėjimą**“: žinutė dingsta, o jūsų komanda sankciją pasirenka [perspėjime](#links-alerts).
+- **Sankcija**: žinutė dingsta, o jos autorius automatiškai nubaudžiamas jūsų pasirinktam laikui. Narys gauna daugiausia vieną sankciją per minutę.
+
+Ištrintos žinutės autorius apie tai informuojamas kanale trumpa žinute, kuri ištrinama po 8 sekundžių. Ją galite išjungti skiltyje „**Perspėjimai**“.
+
+### Perspėjimai {#links-alerts}
+
+Kiekvienas perspėjimas yra [pranešimas](./reports.md): jame rodoma nuoroda, adresas, į kurį ji veda, ir priežastis. Jūsų komanda jį perima, pasirenka sankciją, ištrina žinutę mygtuku „**Ištrinti žinutę**“ arba ateityje praleidžia svetainę mygtuku „**Leisti šį domeną**“.
+
+Žinutei ištrinti reikia leidimo **Tvarkyti žinutes**, o domenui leisti reikia leidimo **Tvarkyti serverį**.
+
+Perspėjimai ateina į jūsų [pranešimų kanalą](./reports.md#config-channel), o jei jo neturite, į moderavimo žurnalus. Spustelėkite „**Keisti**“ šalia „**Perspėjimai**“, kad pasirinktumėte kitą kanalą, paminėtiną rolę arba nieko neminėtumėte. Paminėjimas siunčiamas ne dažniau kaip kas 5 minutes.
+
+### Leidžiami domenai {#links-domains}
+
+Vienas sąrašas galioja ir blokavimui, ir analizei, įskaitant subdomenus. Domenus rašykite taip: `pavyzdys.lt`, po vieną eilutėje arba atskirtus kableliais. Kiekvienas pakeitimas pritaikomas iš karto.
+
+Leidžiamo domeno analizė niekada neištrina. Jei jis yra kenkėjiškų svetainių sąraše, gaunate perspėjimą. Jei jis nukreipia į kitą svetainę, tikrinama būtent ji.
+
+**Ribos:** 25 domenai, 100 su [Premium](/lt/premium).
+
+### Kvietimai {#links-invites}
+
+Discord kvietimai nustatomi skiltyje [Kiti serveriai](#servers), o ekranas Nuorodos primena, kas su jais vyksta. Kai įjungta „**Blokuoti nuorodas**“:
+
+- jei Kiti serveriai juos rūšiuoja pagal sąrašą, blokavimas juos praleidžia ir sprendžia jūsų sąrašai;
+- kitu atveju jie blokuojami kaip ir kitos nuorodos.
+
+Parinktis „**Blokuoti ir kvietimus**“ taisyklėje Nuorodos atmeta juos visus, net tuos, kuriuos priima jūsų sąrašai.
+
+### Išbandyti nuorodą {#links-test}
+
+Analizės ekrano apačioje spustelėkite „**Išbandyti nuorodą**“ ir įklijuokite adresą: RaidProtect patikrina, kur jis veda, ir pasako, ką su juo darytų, nieko neištrindamas.
+
+### Išimtys {#links-ignored}
+
+Pagal numatytuosius nustatymus analizė netikrina nei jūsų komandos (leidimai **Tvarkyti serverį** arba **Tvarkyti žinutes**), nei botų. Skiltyje „**Išimtys**“ galite juos įtraukti, išskyrus serverio savininką, ir pasirinkti kanalus, roles bei narius, kurių nuorodos visada praleidžiamos. Botas niekada nebaudžiamas, ištrinama tik jo žinutė.
+
+### Išplėstiniai nustatymai <span className="badge-premium">Premium</span> {#links-advanced}
+
+Su [Premium](/lt/premium) kiekvienas nuorodų tipas turi savo veiksmą: perspėti, ištrinti, ištrinti ir perspėti arba ištrinti ir nubausti. Taip pat pasirenkate temas, leidžiamas 18+ kanaluose.
+
 ## ✉️ Žinutės {#rules}
 
 Taisyklės **Žinutės** blokuoja žinutėse žodžius, regex arba paruoštas RaidProtect [taisykles](#rules-catalog). Kaip ir [Discord filtrai](#discord), jos veikia per Discord AutoMod: žinutė užblokuojama dar prieš ją išsiunčiant.
@@ -104,11 +196,12 @@ Serveryje gali būti ne daugiau kaip 25 žinučių taisyklės. Norėdami pridėt
 
 | Taisyklė | Ką ji blokuoja |
 | --- | --- |
-| **Įprastieji emoji** | Unicode emoji (😀, 🎉…), įskaitant vėliavas. Pasirinktiniai serverių emoji praeina. |
+| **Įprastieji emoji** | Unicode emoji (😀, 🎉…), įskaitant vėliavas. Pasirinktiniai serverių emoji praeina, kaip ir tie, kuriuos pridedate skiltyje „**Leidžiami emoji**“. |
 | **Leidžiamos abėcėlės** | Žinutes, parašytas kita abėcėle nei pasirinktos (lotynų, kirilica, graikų, hebrajų, arabų, korėjiečių, japonų, kinų, tajų, indų). Skaitmenys, skyrybos ženklai ir emoji visada praeina. |
 | **Zalgo** | Tekstą, perkrautą vienas ant kito sukrautais diakritiniais ženklais, kuris išlenda ant gretimų žinučių. |
 | **Nematomi simboliai** | Nematomus tarpus, naudojamus filtrams apeiti ar tuščioms žinutėms siųsti. |
-| **Nuorodos** | Žinutes, kuriose yra nuoroda, įskaitant paslėptas nuorodas ir be `https://` parašytas nuorodas į sukčių dažniausiai naudojamus domenų galūnes (`.top`, `.cfd`, `.sbs`, `.xin`…). GIF iš parinkiklio ir Discord nuorodos taip pat yra nuorodos: pridėkite `*tenor.com*` arba `*discord.com/channels*` prie leidžiamų žodžių, kad jas praleistumėte. |
+| **Nuorodos** | Žinutes, kuriose yra nuoroda, įskaitant paslėptas nuorodas ir be `https://` parašytas nuorodas į sukčių dažniausiai naudojamus domenų galūnes (`.top`, `.cfd`, `.sbs`, `.xin`…). Ji įjungiama ir ekrane [Nuorodos](#links-block) bei paiso jūsų [leidžiamų domenų](#links-domains). |
+| **Kvietimai** | Visus Discord kvietimus, išskyrus pasirinktinį jūsų serverio adresą. Ji įjungiama ir režimu „**Visi atmesti**“ skiltyje [Kiti serveriai](#servers-working). |
 | **Formatavimas** | Pasirinktą formatavimą: didelės antraštės, smulkus tekstas, citatos, sąrašai, kodo blokai, spoileriai, paslėptos nuorodos. |
 
 Kai taisyklė turi naują versiją, tai parodo jos eilutė „**Versija**“. Be Premium spustelėkite „**Atnaujinti**“. Su [Premium](/lt/premium) ji pati pereina prie naujausios versijos.
@@ -119,7 +212,7 @@ Spustelėkite taisyklę skiltyje „**Keisti taisyklę…**“, kad nustatytumė
 
 | Nustatymas | Poveikis |
 | --- | --- |
-| „**Leidžiami žodžiai ir išimtys**“ | Leidžiami žodžiai niekada nesuaktyvina taisyklės, net jei juose yra užblokuotas žodis: daugiausia 100, kiekvienas ne ilgesnis nei 60 simbolių, tinka pakaitos simboliai `*`. Išimtys yra rolės ir kanalai ar kategorijos (daugiausia po 25), kurių žinutės praeina. Kategorija apima visus savo kanalus. Discord priima 20 rolių vienoje taisyklėje: jei jų daugiau, taisyklę turi [taikyti RaidProtect](#rules-raidprotect). Vienam nariui išimties padaryti negalima. |
+| „**Leidžiami žodžiai ir išimtys**“ | Leidžiami žodžiai niekada nesuaktyvina taisyklės, net jei juose yra užblokuotas žodis: daugiausia 100, kiekvienas ne ilgesnis nei 60 simbolių, tinka pakaitos simboliai `*`. Taisyklės Zalgo, Nematomi simboliai ir Formatavimas jų neturi. Išimtys yra rolės ir kanalai ar kategorijos (daugiausia po 25), kurių žinutės praeina. Kategorija apima visus savo kanalus. Discord priima 20 rolių vienoje taisyklėje: jei jų daugiau, taisyklę turi [taikyti RaidProtect](#rules-raidprotect). Vienam nariui išimties padaryti negalima. |
 | „**Pavadinimas, žinutė ir priežastis**“ | Taisyklės pavadinimas, žinutė, rodoma užblokuotos žinutės autoriui vietoj Discord žinutės, ir priežastis, pridedama prie sankcijų. Atskira taisyklės žinutė užima vieną iš 6 Discord taisyklių, kuria dalijamasi tik su taisyklėmis, turinčiomis tą pačią žinutę. |
 | „**Sankcija**“ | RaidProtect sankcija, skiriama, kai taisyklė užblokuoja žinutę. Nauja taisyklė pradeda nuo 10 minučių laikino apribojimo. „**Nėra, tik užblokuojama žinutė**“ nebaudžia. Jei kelios taisyklės blokuoja tą pačią žinutę, taikoma sunkiausia sankcija. |
 | „**Pavyzdžiai**“ | Žinutės, kurias taisyklė turi užblokuoti, ir kitos, panašios, kurias ji turi praleisti. Daugiausia 10 kiekviename sąraše. Kai praleistina žinutė užblokuojama, ekranas nurodo žodį arba regex, dėl kurio taip nutiko. |
@@ -178,6 +271,7 @@ Trys elgsenos nustatomos atskirai, kiekviena vienu iš šių režimų:
 - „**Išjungta**“: niekas nefiltruojama.
 - „**Juodasis sąrašas**“: sąraše esantys serveriai atmetami, kiti praleidžiami.
 - „**Baltasis sąrašas**“: praleidžiami tik sąraše esantys serveriai, visi kiti atmetami.
+- „**Visi atmesti**“, tik kvietimams: Discord atmeta kiekvieną kvietimą dar prieš išsiunčiant, neatsižvelgdamas į jūsų sąrašus. Tai [paruošta taisyklė](#rules-catalog) „**Kvietimai**“.
 
 | Elgsena | Kas vyksta, jei ji atmetama |
 |---|---|
@@ -376,6 +470,10 @@ Pakeitimai siunčiami į Discord, kai išsaugote.
 Discord priima tik po vieną kiekvieno tipo filtrą serveriui. Jei jau nustatėte kurį nors serverio nustatymuose, RaidProtect jį perima su jo nustatymais ir pavadinimu: jį keičia, niekada nepakeičia kitu.
 
 ## Dažniausiai užduodami klausimai {#faq}
+
+### Kaip užblokuoti nuorodas savo Discord serveryje?
+
+Skiltyje `/settings` > Apsauga > Automod > Nuorodos įjunkite „**Blokuoti nuorodas**“, pridėkite savo [leidžiamus domenus](#links-domains) ir išsaugokite. Jei norite nuorodas praleisti ir ištrinti tik pavojingas, vietoj to įjunkite [nuorodų analizę](#links-scan).
 
 ### Ar mano partneriai vis dar gali dalytis savo kvietimu?
 

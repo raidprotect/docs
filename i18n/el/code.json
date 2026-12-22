@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Κλείστε μια κλήση"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Φίλτρα που διαγράφουν αυτόματα τα ανεπιθύμητα μηνύματα, όπως γνωστές εικόνες απάτης. Κάθε φίλτρο έχει τη δική του κύρωση για τον συντάκτη."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Ειδοποίηση"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Το μήνυμα μένει, μια ειδοποίηση στέλνεται στο κανάλι ειδοποιήσεών σας."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Διαγραφή"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Διαγραφή και ειδοποίηση"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Το μήνυμα διαγράφεται και η ομάδα σας επιλέγει την κύρωση από την ειδοποίηση."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Το μήνυμα διαγράφεται, χωρίς κύρωση."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Διαγραφή και κύρωση"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Το μήνυμα διαγράφεται και ο συντάκτης του δέχεται την κύρωση που επιλέχθηκε κάτω από τη λίστα."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Επιτρέπονται στα κανάλια 18+."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "Ένα επιλεγμένο θέμα δεν διαγράφεται ούτε επισημαίνεται σε κανάλι με όριο ηλικίας."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Επιτρέπονται στα κανάλια 18+"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Κανένα θέμα δεν επιτρέπεται"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Επιτρέπονται στα κανάλια 18+: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Επιλέξτε τι γίνεται με κάθε τύπο συνδέσμου. Ένας σύνδεσμος που δεν ανήκει σε καμία λίστα περνά."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Μία ενέργεια ανά τύπο συνδέσμου και τα θέματα που επιτρέπονται στα κανάλια 18+."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Σύνθετες ρυθμίσεις"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Κανένας σύνδεσμος"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Η διαγραφή συντομευμένων συνδέσμων και ιστότοπων τυχερών παιχνιδιών, γνωριμιών ή πειρατείας και η ρύθμιση κάθε τύπου συνδέσμου απαιτούν premium. Οι επικίνδυνοι ή ύποπτοι σύνδεσμοι και οι ιστότοποι για ενηλίκους ή οι σοκαριστικοί ιστότοποι παραμένουν δωρεάν, ακόμη και πίσω από ανακατεύθυνση."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Σύνθετες ρυθμίσεις"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Κενό: το κανάλι αναφορών μελών, αλλιώς οι καταγραφές συντονισμού, χωρίς αναφορά."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Κανάλι ειδοποιήσεων"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Κανάλι: {channel} (αυτό των αναφορών μελών)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Αναφορά: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Άλλη αναφορά"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Ειδοποιήσεις"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Να μην αναφέρεται κανείς"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Ένα σύντομο μήνυμα στο κανάλι, που σβήνεται μετά από 8 δευτερόλεπτα"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Διαγραμμένο μήνυμα"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Ενημέρωση του μέλους"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Ένα μέλος του οποίου το μήνυμα διαγράφεται ενημερώνεται στο κανάλι."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Κενό: η αναφορά που ισχύει για τις αναφορές μελών. Το πολύ μία αναφορά ανά 5 λεπτά."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Ρόλος προς αναφορά"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Αποκλείει τα μηνύματα που περιέχουν σύνδεσμο, εκτός από προς τα επιτρεπόμενα domain σας. Ένα GIF από τον επιλογέα μετρά ως σύνδεσμος: επιτρέψτε το `tenor.com` για να περνούν τα GIF."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Το Discord απορρίπτει κάθε μήνυμα που περιέχει σύνδεσμο, εκτός από προς τα επιτρεπόμενα domain σας. Είναι ο κανόνας «Σύνδεσμοι» των μηνυμάτων."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Ακόμη και όσες δέχονται οι λίστες των «Άλλοι διακομιστές»."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "Οι «Άλλοι διακομιστές» τις ταξινομούν με τις λίστες σας: αυτός ο κανόνας δεν τις αποκλείει."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Αποκλεισμός και των προσκλήσεων"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "Για να δέχεστε ορισμένες, ενεργοποιήστε τους «Άλλοι διακομιστές» με μια λίστα: αυτός ο κανόνας δεν θα τις αποκλείει πια."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Αποκλεισμός συνδέσμων"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Επιλέξτε τι διαγράφει το RaidProtect. Με ειδοποίηση χωρίς διαγραφή: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Διαγραμμένοι σύνδεσμοι"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Κανένας σύνδεσμος δεν διαγράφεται"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Δύο τρόποι: αποκλεισμός όλων των συνδέσμων, εκτός από όσους επιτρέπετε, ή να περνούν και να διαγράφονται μόνο οι επικίνδυνοι. Όταν είναι ενεργοί και οι δύο, η ανάλυση ελέγχει μόνο όσα αφήνει να περάσουν ο αποκλεισμός."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "Ένα ανά γραμμή ή χωρισμένα με κόμματα, έως {max}. Περνούν και τα subdomain τους."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Επιτρεπόμενα domain"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Ισχύουν για τον αποκλεισμό και για την ανάλυση, μαζί με τα subdomain. Κάθε αλλαγή εφαρμόζεται αμέσως."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "Ο κανόνας «Αποκλεισμός συνδέσμων» αφήνει αυτά τα domain να περνούν και η ανάλυση δεν τα διαγράφει ποτέ. Αν κάποιο βρίσκεται σε λίστα κακόβουλων ιστότοπων, λαμβάνετε ειδοποίηση· αν ανακατευθύνει αλλού, ελέγχεται ο προορισμός του."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Επιτρεπόμενα domain ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Phishing, απάτη, ιοί ή IP logger (Grabify…), που καταγράφει τη διεύθυνση IP των μελών."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Επικίνδυνοι σύνδεσμοι"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic και άλλοι ιστότοποι γνωριμιών."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Ιστότοποι γνωριμιών"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Διαδικτυακά καζίνο και στοιχήματα."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Τυχερά παιχνίδια"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Πραγματική βία, τραυματισμοί."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Σοκαριστικοί ιστότοποι (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Πορνογραφία και ερωτικό περιεχόμενο."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Ιστότοποι για ενηλίκους"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Ταινίες, σειρές, παιχνίδια και λογισμικό που μοιράζονται παράνομα."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Πειρατεία"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly κ.ά. ή σύνδεσμος προς άλλον ιστότοπο. Ακολουθούνται και ελέγχονται πάντα, επιλεγμένοι ή όχι."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Συντομευμένοι σύνδεσμοι και ανακατευθύνσεις"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Μιμείται γνωστό ιστότοπο ή ανακατευθύνει ασυνήθιστα. Όχι απόδειξη: μπορεί να είναι έντιμος."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Ύποπτοι σύνδεσμοι"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Ό,τι αφορά τους συνδέσμους που δημοσιεύονται στα μηνύματα."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Μόνο οι διακομιστές της λίστας επιτρεπόμενων"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Αποκλείονται μαζί με τους άλλους συνδέσμους"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "Ρυθμίζονται στους «Άλλοι διακομιστές»: λίστα αποκλεισμού, λίστα επιτρεπόμενων ή όλες απορριπτέες."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "Ο κανόνας «Αποκλεισμός συνδέσμων» τις σταματά. Για να δέχεστε ορισμένες, ενεργοποιήστε τους «Άλλοι διακομιστές» με μια λίστα."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "Ο κανόνας «Αποκλεισμός συνδέσμων» τις αφήνει να περάσουν: οι «Άλλοι διακομιστές» τις ταξινομούν με τις λίστες σας."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Προσκλήσεις"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Όλες γίνονται δεκτές"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Σύνδεσμοι"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Τα μηνύματά τους και των webhook, χωρίς ποτέ κύρωση"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Τα bot"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Να ελέγχονται επίσης"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Η ομάδα σας και τα bot δεν ελέγχονται."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Μέλη που διαχειρίζονται τον διακομιστή ή τα μηνύματα, εκτός από τον κάτοχο"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Η ομάδα σας"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Διαγραφή και αποστολή ειδοποίησης"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Η ομάδα σας επιλέγει την κύρωση από την ειδοποίηση."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Ενέργεια"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Τι κάνει το RaidProtect με τους συνδέσμους που επιλέξατε παραπάνω. Ένα μέλος δέχεται το πολύ μία κύρωση ανά λεπτό."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Μόνο διαγραφή του μηνύματος"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Επιλέξτε ενέργεια"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "Το RaidProtect ακολουθεί κάθε σύνδεσμο που δημοσιεύεται, ακόμη και συντομευμένο ή γραμμένο χωρίς «https://», και τον συγκρίνει με λίστες κακόβουλων ιστότοπων. Οι σύνδεσμοι της ομάδας σας και των bot δεν ελέγχονται, εκτός αν το επιλέξετε στις εξαιρέσεις."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Ακολουθεί κάθε σύνδεσμο ως τον προορισμό του και τον συγκρίνει με λίστες κακόβουλων ιστότοπων."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Ανάλυση συνδέσμων"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "Ο κανόνας «Αποκλεισμός συνδέσμων» είναι ενεργός: η ανάλυση ελέγχει μόνο όσα αφήνει να περάσουν (εξαιρεμένοι ρόλοι και κανάλια, επιτρεπόμενα domain)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Ανάλυση συνδέσμων"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Αποκλεισμός, ανάλυση, προσκλήσεις και επιτρεπόμενα domain"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Δοκιμή συνδέσμου"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "Το RaidProtect τον ακολουθεί και σας λέει τι θα έκανε με αυτόν, χωρίς να διαγράψει τίποτα."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Σύνδεσμος"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Δοκιμή συνδέσμου"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Σύνδεσμοι"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Διαγραφή κανόνα"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Τα μηνύματα των ρόλων και των καναλιών που εξαιρούνται περνούν."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Εξαιρέσεις"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Καμία"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Μηνύματα"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, κανόνας «{rule}»"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Το Discord αποκλείει το μήνυμα πριν από την αποστολή του."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Ενεργοποιήστε τον για να σταλεί στο Discord κατά την αποθήκευση."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Απενεργοποιημένος"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Κύρωση"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Εφαρμόζεται όταν ο κανόνας αποκλείει ένα μήνυμα."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Καμία, μόνο αποκλεισμός του μηνύματος"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Επιλέξτε κύρωση"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Ένα μήνυμα ειδικό για τον κανόνα του κοστίζει έναν κανόνα Discord, που μοιράζεται μόνο με κανόνες που έχουν το ίδιο μήνυμα."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Μήνυμα: αυτό του Discord"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Όνομα, μήνυμα και λόγος"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Λόγος: το όνομα του κανόνα"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Προσθήκη διακομιστών"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Επικολλήστε μία ή περισσότερες προσκλήσεις"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Στοχεύει μηνύματα που παραπέμπουν σε άλλον διακομιστή: πρόσκληση, προωθημένο μήνυμα ή σύνδεσμο καναλιού, εμφανιζόμενη ετικέτα διακομιστή. Για καθένα, αρνηθείτε ορισμένους διακομιστές (λίστα αποκλεισμού) ή αποδεχθείτε μόνο ορισμένους (λίστα επιτρεπόμενων). Ο διακομιστής σας περνά πάντα και η ομάδα σας δεν στοχεύεται ποτέ."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Διάρκεια της κύρωσης"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Κανάλια και κατηγορίες που αγνοούνται"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Μαζί με τα νήματά τους· μια κατηγορία καλύπτει όλα τα κανάλια της. Έως 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Εξαιρέσεις"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Επιλέξτε κανάλια ή κατηγορίες"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Ρόλοι που αγνοούνται"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Τα μηνύματα ενός μέλους με έναν από αυτούς τους ρόλους περνούν. Έως 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Επιλέξτε ρόλους"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Κανάλια, ρόλοι και μέλη που αυτός ο κανόνας αφήνει να περνούν."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "{channels} κανάλι(-α), {roles} ρόλος(-οι), {users} μέλος(-η)"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Εξαιρέσεις"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Μέλη που αγνοούνται"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Τα μηνύματα αυτών των μελών περνούν. Έως 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Επιλέξτε μέλη"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Διαγράφει προωθήσεις και συνδέσμους καναλιού ή εκδήλωσης από οποιονδήποτε διακομιστή εκτός της λίστας επιτρεπόμενων"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Διαγράφει προωθήσεις και συνδέσμους καναλιού ή εκδήλωσης από διακομιστή της λίστας αποκλεισμού"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Προωθημένο μήνυμα, σύνδεσμος καναλιού ή εκδήλωσης"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Τα προωθημένα μηνύματα και οι σύνδεσμοι καναλιού ή εκδήλωσης περνούν"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Το Discord απορρίπτει κάθε πρόσκληση πριν σταλεί, ανεξάρτητα από τις λίστες σας"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Διαγράφει τις προσκλήσεις προς οποιονδήποτε διακομιστή εκτός της λίστας επιτρεπόμενων"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Διαγράφει τις προσκλήσεις προς διακομιστή της λίστας αποκλεισμού"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Πρόσκληση"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Οι προσκλήσεις περνούν"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Καραντίνα για κάθε ετικέτα εκτός της λίστας επιτρεπόμενων"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Καραντίνα για την ετικέτα διακομιστή της λίστας αποκλεισμού"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Εμφανιζόμενη ετικέτα διακομιστή"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Οι ετικέτες διακομιστών δεν παρακολουθούνται"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Λίστα επιτρεπόμενων ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Λίστα επιτρεπόμενων: προσθήκη ή αφαίρεση"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Λίστα αποκλεισμού ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Λίστα αποκλεισμού: προσθήκη ή αφαίρεση"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Οι διακομιστές που απορρίπτονται (λίστα αποκλεισμού) και αυτοί που γίνονται δεκτοί (λίστα επιτρεπόμενων) από κάθε συμπεριφορά που έχει οριστεί σε αυτή τη λίστα. Προσθέστε έναν διακομιστή με την πρόσκληση ή το αναγνωριστικό του."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "{count} επιπλέον διακομιστές"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Premium: {count} επιπλέον θέσεις"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Λίστες"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Διακομιστές που απορρίπτονται ή γίνονται δεκτοί, επαληθευμένοι, μικροί και μεγάλοι διακομιστές, 18+ και ιδιωτικές προσκλήσεις."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Λίστα αποκλεισμού: {block} · Λίστα επιτρεπόμενων: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Λίστες διακομιστών"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Όλες απορρίπτονται"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Λίστα επιτρεπόμενων"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Λίστα αποκλεισμού"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Απενεργοποιημένο"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Επιλέξτε λειτουργία"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Άλλοι διακομιστές"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Προσκλήσεις φίλων και ιδιωτικών ομάδων"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Προσκλήσεις φίλων και ομάδων"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Αντιμετωπίζονται διαφορετικά από τις προσκλήσεις διακομιστών"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "Ο κανόνας «Αποκλεισμός συνδέσμων» (Automod › Σύνδεσμοι) σταματά ήδη τις προσκλήσεις. Για να δέχεστε ορισμένες, επιλέξτε μια λίστα και ενεργοποιήστε αυτό το φίλτρο."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Κύρωση για τα μηνύματα που διαγράφονται"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Κάθε μήνυμα που απορρίπτεται διαγράφεται· η κύρωση εφαρμόζεται το πολύ μία φορά το λεπτό ανά μέλος. Μια ετικέτα που απορρίπτεται θέτει σε καραντίνα, η οποία αίρεται μόλις το μέλος την αφαιρέσει."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Μόνο διαγραφή του μηνύματος"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Επιλέξτε κύρωση"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Προσκλήσεις προς διακομιστή που το Discord έχει επισημάνει ως 18+, χωρίς να προσμετρώνται στη λίστα."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "Διακομιστές 18+"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Δεν περιλαμβάνεται"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Συμπερίληψη"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Προσκλήσεις προς διακομιστή με περισσότερα από {members} μέλη (προσαρμόσιμο με premium {icon}), χωρίς να προσμετρώνται στη λίστα."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Διακομιστές με περισσότερα από {members} μέλη"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Προσκλήσεις προς διακομιστή με λιγότερα από {members} μέλη (προσαρμόσιμο με premium {icon}), χωρίς να προσμετρώνται στη λίστα."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Διακομιστές με λιγότερα από {members} μέλη"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Προσκλήσεις προς διακομιστή επαληθευμένο από το Discord (επωνυμίες, εκδότες, δημιουργοί) και τους επίσημους διακομιστές του, χωρίς να προσμετρώνται στη λίστα."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Επαληθευμένοι διακομιστές"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Αναφορές σε άλλους διακομιστές"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Ενεργοποιημένη"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Απενεργοποιημένη"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Διακομιστής διαφήμισης"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Συνεργαζόμενος διακομιστής"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Επιτρεπόμενα domain (οθόνη Σύνδεσμοι)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Διαγραφή συντομευμένων συνδέσμων και ιστότοπων τυχερών παιχνιδιών, γνωριμιών ή πειρατείας"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Ξεχωριστή ενέργεια για κάθε τύπο συνδέσμου"
   }
 }

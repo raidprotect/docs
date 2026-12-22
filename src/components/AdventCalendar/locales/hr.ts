@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "Kad su mjesta u Discordu popunjena, RaidProtect [sam primjenjuje vaša pravila](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect provjerava poveznice",
+      items: [
+        "[Analiza poveznica](/docs/features/automod#links-scan) prati svaku poveznicu do odredišta i uspoređuje je s popisima zlonamjernih stranica.",
+        "Opasne, sumnjive, za odrasle ili šokantne poveznice: [obrišite ih, upozorite svoj tim ili sankcionirajte](/docs/features/automod#links-action).",
+        "Niste sigurni? Zalijepite poveznicu u [Testiraj poveznicu](/docs/features/automod#links-test) da saznate što bi RaidProtect s njom učinio.",
+        "Ploča [`/display`](/docs/features/display#plain) može se prikazati bez spremnika, da se stopi s vašim kanalom.",
+      ],
+    },
   },
 };
 

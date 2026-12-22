@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "कॉल बुक करें"
+  },
+  "mockup.v2.automod.description": {
+    "message": "ऐसे फ़िल्टर जो अवांछित मैसेज अपने-आप हटा देते हैं, जैसे ज्ञात ठगी वाली इमेज। हर फ़िल्टर की लेखक के लिए अपनी सज़ा होती है।"
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "सूचित करें"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "मैसेज बना रहता है, आपके अलर्ट चैनल में एक अलर्ट जाता है।"
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "हटाएँ"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "हटाएँ और अलर्ट भेजें"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "मैसेज हटाया जाता है और आपकी टीम अलर्ट से सज़ा चुनती है।"
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "मैसेज हटाया जाता है, बिना सज़ा के।"
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "हटाएँ और सज़ा दें"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "मैसेज हटाया जाता है और उसके लेखक को सूची के नीचे चुनी गई सज़ा मिलती है।"
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "18+ चैनलों में अनुमत।"
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "चुनी गई थीम आयु-प्रतिबंधित चैनल में न हटाई जाती है, न सूचित की जाती है।"
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "18+ चैनलों में अनुमत"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "कोई थीम अनुमत नहीं"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "18+ चैनलों में अनुमत: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "हर प्रकार के लिंक के लिए कार्रवाई चुनें। जो लिंक किसी सूची में नहीं है, वह पास होता है।"
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "हर प्रकार के लिंक की एक कार्रवाई, और 18+ चैनलों में अनुमत थीम।"
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "उन्नत सेटिंग"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "कोई लिंक नहीं"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} छोटे किए गए लिंक और जुआ, डेटिंग या पायरेसी वाली साइटें हटाने और हर प्रकार के लिंक को अलग से सेट करने के लिए प्रीमियम चाहिए। ख़तरनाक या संदिग्ध लिंक और वयस्क या विचलित करने वाली साइटें मुफ़्त रहती हैं, रीडायरेक्ट के पीछे भी।"
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "उन्नत सेटिंग"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "खाली: रिपोर्ट चैनल, नहीं तो मॉडरेशन लॉग, बिना मेंशन के।"
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "अलर्ट चैनल"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "चैनल: {channel} (रिपोर्ट वाला चैनल)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "मेंशन: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "अन्य मेंशन"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "अलर्ट"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "किसी को मेंशन न करें"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "चैनल में एक छोटा मैसेज, जो 8 सेकंड बाद मिट जाता है"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "हटाया गया मैसेज"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "मेंबर को सूचित करें"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "जिस मेंबर का मैसेज हटाया जाता है, उसे चैनल में इसकी सूचना दी जाती है।"
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "खाली: रिपोर्ट वाला मेंशन। हर 5 मिनट में अधिकतम एक मेंशन।"
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "मेंशन करने के लिए रोल"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "लिंक वाले मैसेज ब्लॉक करता है, सिवाय आपके अनुमत डोमेन के। सिलेक्टर का GIF भी लिंक गिना जाता है: GIF पास करने के लिए `tenor.com` को अनुमति दें।"
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord लिंक वाले हर मैसेज को रोकता है, सिवाय आपके अनुमत डोमेन के। यह मैसेज का « लिंक » नियम है।"
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "« अन्य सर्वर » की आपकी सूचियाँ जिन्हें स्वीकार करती हैं, वे भी।"
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "« अन्य सर्वर » इन्हें आपकी सूचियों से छाँटता है: यह नियम इन्हें ब्लॉक नहीं करता।"
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "इनवाइट भी ब्लॉक करें"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "कुछ इनवाइट स्वीकार करने के लिए सूची के साथ « अन्य सर्वर » चालू करें: तब यह नियम उन्हें ब्लॉक नहीं करेगा।"
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "लिंक ब्लॉक करें"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "चुनें कि RaidProtect क्या हटाए। हटाए बिना केवल सूचित किए जाते हैं: {list}।"
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "हटाए जाने वाले लिंक"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "कोई लिंक नहीं हटाया जाता"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "दो तरीके हैं: अपने अनुमत लिंक छोड़कर सभी लिंक ब्लॉक करें, या उन्हें पास होने दें और केवल ख़तरनाक वाले हटाएँ। दोनों चालू हों तो जाँच केवल उन्हीं लिंक को देखती है जिन्हें ब्लॉकिंग पास होने देती है।"
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "हर पंक्ति में एक या कॉमा से अलग, अधिकतम {max}। इनके सबडोमेन भी पास होते हैं।"
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "अनुमत डोमेन"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "ब्लॉकिंग और जाँच दोनों के लिए मान्य, सबडोमेन समेत। हर बदलाव तुरंत लागू होता है।"
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "« लिंक ब्लॉक करें » इन डोमेन को पास होने देता है और लिंक जाँच इन्हें कभी नहीं हटाती। अगर इनमें से कोई ख़तरनाक साइटों की सूची में है, तो आपको अलर्ट मिलता है; अगर वह कहीं और रीडायरेक्ट करता है, तो उसकी मंज़िल जाँची जाती है।"
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "अनुमत डोमेन ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "फ़िशिंग, स्कैम, वायरस, या IP logger (Grabify…), जो मेंबर का IP पता दर्ज करता है।"
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "ख़तरनाक लिंक"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic और अन्य डेटिंग साइटें।"
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "डेटिंग साइटें"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "ऑनलाइन कैसीनो और सट्टेबाज़ी।"
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "जुआ"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "असली हिंसा, चोटें।"
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "विचलित करने वाली साइटें (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "पोर्नोग्राफ़ी और कामुक सामग्री।"
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "वयस्क साइटें"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "अवैध रूप से साझा की गई फ़िल्में, सीरीज़, गेम और सॉफ़्टवेयर।"
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "पायरेसी"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly आदि, या दूसरी साइट पर ले जाने वाला लिंक। चुना हो या नहीं, हमेशा फ़ॉलो और जाँचा जाता है।"
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "छोटे किए गए लिंक और रीडायरेक्ट"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "किसी जानी-पहचानी साइट की नकल या असामान्य रीडायरेक्ट। सबूत नहीं: साइट ईमानदार हो सकती है।"
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "संदिग्ध लिंक"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "मैसेज में पोस्ट किए गए लिंक से जुड़ी हर चीज़।"
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "केवल आपकी अनुमति सूची के सर्वर"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "बाकी लिंक के साथ ब्लॉक"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "इन्हें « अन्य सर्वर » में सेट किया जाता है: ब्लॉकलिस्ट, अनुमति सूची या सभी रोके गए।"
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "« लिंक ब्लॉक करें » इन्हें रोकता है। कुछ इनवाइट स्वीकार करने के लिए सूची के साथ « अन्य सर्वर » चालू करें।"
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "« लिंक ब्लॉक करें » इन्हें पास होने देता है: « अन्य सर्वर » इन्हें आपकी सूचियों से छाँटता है।"
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "इनवाइट"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "सभी स्वीकार"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "लिंक"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "उनके और वेबहुक के मैसेज, जिन पर कभी सज़ा नहीं होती"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "बॉट"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "इनकी भी जाँच करें"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "आपकी टीम और बॉट की जाँच नहीं होती।"
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "सर्वर या मैसेज मैनेज करने वाले मेंबर, मालिक को छोड़कर"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "आपकी टीम"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "हटाएँ और अलर्ट भेजें"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "आपकी टीम अलर्ट से सज़ा चुनती है।"
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "कार्रवाई"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "ऊपर चुने गए लिंक के साथ RaidProtect क्या करता है। एक सदस्य को हर मिनट ज़्यादा से ज़्यादा एक सज़ा मिलती है।"
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "केवल मैसेज हटाया जाए"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "कार्रवाई चुनें"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect हर पोस्ट किए गए लिंक को फ़ॉलो करता है, चाहे वह छोटा किया गया हो या « https:// » के बिना लिखा हो, और उसे ख़तरनाक साइटों की सूचियों से मिलाता है। आपकी टीम और बॉट के लिंक की जाँच नहीं होती, जब तक आप अपवादों में इसे न चुनें।"
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "हर लिंक को उसकी मंज़िल तक फ़ॉलो करता है और ख़तरनाक साइटों की सूचियों से मिलाता है।"
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "लिंक जाँच"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "« लिंक ब्लॉक करें » चालू है: जाँच केवल उन्हीं लिंक को देखती है जिन्हें वह पास होने देता है (छूट वाले रोल और चैनल, अनुमत डोमेन)।"
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "लिंक जाँच"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "ब्लॉकिंग, जाँच, इनवाइट और अनुमत डोमेन"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "लिंक टेस्ट करें"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect इसे फ़ॉलो करके बताता है कि वह इसके साथ क्या करेगा, कुछ भी हटाए बिना।"
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "लिंक"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "लिंक टेस्ट करें"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "लिंक"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "नियम हटाएँ"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "छूट दिए गए रोल और चैनल के मैसेज निकल जाते हैं।"
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "अपवाद"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "कोई नहीं"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "मैसेज"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, नियम « {rule} »"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord मैसेज को भेजे जाने से पहले ब्लॉक करता है।"
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "इसे चालू करें ताकि सेव करते समय यह Discord को भेजा जाए।"
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "बंद"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "सज़ा"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "जब नियम कोई मैसेज ब्लॉक करे तब दी जाती है।"
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "कोई नहीं, सिर्फ़ मैसेज ब्लॉक"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "सज़ा चुनें"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "नियम का अपना मैसेज उसके लिए एक Discord नियम खर्च करता है, जो सिर्फ़ उन नियमों के साथ साझा होता है जिनका मैसेज वही है।"
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "मैसेज: Discord वाला"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "नाम, मैसेज और कारण"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "कारण: नियम का नाम"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "सर्वर जोड़ें"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "एक या कई इनवाइट पेस्ट करें"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "उन मैसेज को निशाना बनाता है जो किसी दूसरे सर्वर की ओर ले जाते हैं: इनवाइट, फ़ॉरवर्ड किया गया मैसेज या चैनल लिंक, दिखाया गया सर्वर टैग। हर एक के लिए कुछ सर्वर रोकें (ब्लॉकलिस्ट) या केवल कुछ को स्वीकार करें (अनुमति सूची)। आपका अपना सर्वर हमेशा पास होता है, और आपकी टीम कभी निशाने पर नहीं आती।"
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "सज़ा की अवधि"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "अनदेखे चैनल और कैटेगरी"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "उनके थ्रेड समेत; एक कैटेगरी अपने सभी चैनलों को कवर करती है। अधिकतम 25।"
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "अपवाद"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "चैनल या कैटेगरी चुनें"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "अनदेखे रोल"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "इनमें से कोई रोल रखने वाले मेंबर के मैसेज पास होते हैं। अधिकतम 25।"
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "रोल चुनें"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "वे चैनल, रोल और मेंबर जिन्हें यह नियम छोड़ देता है।"
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "{channels} चैनल, {roles} रोल, {users} मेंबर"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "अपवाद"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "अनदेखे मेंबर"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "इन मेंबर के मैसेज पास होते हैं। अधिकतम 25।"
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "मेंबर चुनें"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "अनुमति सूची से बाहर के हर सर्वर के फ़ॉरवर्ड और चैनल या इवेंट लिंक हटाता है"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "ब्लॉकलिस्ट वाले सर्वर के फ़ॉरवर्ड और चैनल या इवेंट लिंक हटाता है"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "फ़ॉरवर्ड किया गया मैसेज, चैनल या इवेंट लिंक"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "फ़ॉरवर्ड किए गए मैसेज और चैनल या इवेंट लिंक पास होते हैं"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord भेजने से पहले हर इनवाइट को रोकता है, आपकी सूचियों से कोई फ़र्क़ नहीं पड़ता"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "अनुमति सूची से बाहर के हर सर्वर के इनवाइट हटाता है"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "ब्लॉकलिस्ट वाले सर्वर के इनवाइट हटाता है"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "इनवाइट"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "इनवाइट पास होते हैं"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "अनुमति सूची से बाहर के हर टैग पर क्वारंटीन"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "ब्लॉकलिस्ट वाले सर्वर के टैग पर क्वारंटीन"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "दिखाया गया सर्वर टैग"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "सर्वर टैग की निगरानी नहीं होती"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "अनुमति सूची ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "अनुमति सूची: जोड़ें या हटाएँ"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "ब्लॉकलिस्ट ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "ब्लॉकलिस्ट: जोड़ें या हटाएँ"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "इस सूची पर सेट हर व्यवहार के लिए रोके गए सर्वर (ब्लॉकलिस्ट) और स्वीकार किए गए सर्वर (अनुमति सूची)। सर्वर को उसके इनवाइट या आइडी से जोड़ें।"
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "{count} अतिरिक्त सर्वर"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "प्रीमियम: {count} जगह और"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "सूचियाँ"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "रोके या स्वीकार किए गए सर्वर, वेरिफ़ाइड, छोटे और बड़े सर्वर, 18+ और निजी इनवाइट।"
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "ब्लॉकलिस्ट: {block} · अनुमति सूची: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "सर्वर की सूचियाँ"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "सभी रोके गए"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "अनुमति सूची"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "ब्लॉकलिस्ट"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "बंद"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "मोड चुनें"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "अन्य सर्वर"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "दोस्त और निजी ग्रुप के इनवाइट"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "दोस्त और ग्रुप के इनवाइट"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "सर्वर के इनवाइट से अलग तरह से संभाले जाते हैं"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "« लिंक ब्लॉक करें » (AutoMod › लिंक) इनवाइट को पहले ही रोक देता है। कुछ इनवाइट स्वीकार करने के लिए कोई सूची चुनें और यह फ़िल्टर चालू करें।"
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "हटाए गए मैसेज की सज़ा"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "हर रोका गया मैसेज हटाया जाता है; सज़ा प्रति मेंबर हर मिनट में अधिकतम एक बार लागू होती है। रोका गया टैग क्वारंटीन करता है, जो मेंबर के उसे हटाते ही खत्म हो जाता है।"
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "केवल मैसेज हटाया जाए"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "सज़ा चुनें"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Discord द्वारा 18+ चिह्नित सर्वर के इनवाइट, सूची में गिने बिना।"
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "18+ सर्वर"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "शामिल नहीं"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "शामिल करें"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "{members} से ज़्यादा मेंबर वाले सर्वर के इनवाइट (प्रीमियम {icon} के साथ बदला जा सकता है), सूची में गिने बिना।"
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "{members} से ज़्यादा मेंबर वाले सर्वर"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "{members} से कम मेंबर वाले सर्वर के इनवाइट (प्रीमियम {icon} के साथ बदला जा सकता है), सूची में गिने बिना।"
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "{members} से कम मेंबर वाले सर्वर"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Discord द्वारा वेरिफ़ाई किए गए सर्वर (ब्रांड, प्रकाशक, क्रिएटर) और उनके आधिकारिक सर्वर के इनवाइट, सूची में गिने बिना।"
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "वेरिफ़ाइड सर्वर"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "अन्य सर्वर के संदर्भ"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "चालू"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "बंद"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "विज्ञापन सर्वर"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "पार्टनर सर्वर"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "अनुमत डोमेन (लिंक स्क्रीन)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "छोटे किए गए लिंक और जुए, डेटिंग या पायरेसी की साइटें हटाना"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "हर प्रकार के लिंक के लिए अलग कार्रवाई"
   }
 }

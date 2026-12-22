@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "Khi các chỗ tại Discord đã đầy, RaidProtect [tự áp dụng các quy tắc của bạn](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect kiểm tra liên kết",
+      items: [
+        "Tính năng [phân tích liên kết](/docs/features/automod#links-scan) lần theo từng liên kết đến tận đích và đối chiếu với các danh sách trang web độc hại.",
+        "Liên kết nguy hiểm, đáng ngờ, trang web người lớn hoặc gây sốc: [xóa, cảnh báo đội ngũ của bạn hoặc xử phạt](/docs/features/automod#links-action).",
+        "Còn nghi ngờ? Dán một liên kết vào [Thử một liên kết](/docs/features/automod#links-test) để biết RaidProtect sẽ xử lý nó ra sao.",
+        "Một bảng [`/display`](/docs/features/display#plain) có thể hiển thị không có khung để hòa vào kênh của bạn.",
+      ],
+    },
   },
 };
 

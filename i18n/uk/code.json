@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Забронювати дзвінок"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Фільтри, що автоматично видаляють небажані повідомлення, як-от відомі шахрайські зображення. Кожен фільтр має власну санкцію для автора."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Сповістити"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Повідомлення лишається, сповіщення надходить у ваш канал сповіщень"
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Видалити"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Видалити й сповістити"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Повідомлення видаляється, а ваша команда обирає санкцію у сповіщенні."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Повідомлення видаляється, без санкції"
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Видалити й покарати"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Повідомлення видаляється, а автор отримує санкцію, обрану під списком."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Дозволено в каналах 18+."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "Позначену тематику не видаляють і не позначають сповіщенням у каналі з віковим обмеженням."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Дозволено в каналах 18+"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Жодної тематики не дозволено"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Дозволено в каналах 18+: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Оберіть, що робити з кожним типом посилань. Посилання, якого немає в жодному списку, проходить."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Дія для кожного типу посилань і тематики, дозволені в каналах 18+."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Розширені налаштування"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Жодних посилань"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Щоб видаляти скорочені посилання та сайти азартних ігор, знайомств чи піратства й налаштовувати кожен тип посилань, потрібен преміум. Небезпечні чи підозрілі посилання та сайти для дорослих чи шокувальні сайти лишаються безкоштовними, навіть за переадресацією."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Розширені налаштування"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Порожньо: канал скарг, інакше логи модерації, без згадки."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Канал сповіщень"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Канал: {channel} (канал скарг)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Згадка: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Інша згадка"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Сповіщення"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Нікого не згадувати"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Коротке повідомлення в каналі, яке зникає через 8 секунд"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Видалене повідомлення"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Сповістити учасника"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Учасника, чиє повідомлення видалено, сповіщають про це в каналі."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Порожньо: згадка, як для скарг. Не більше однієї згадки за 5 хвилин."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Роль для згадки"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Блокує повідомлення з посиланням, окрім посилань на ваші дозволені домени. GIF із селектора вважається посиланням: дозвольте `tenor.com`, щоб GIF проходили."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord відхиляє будь-яке повідомлення з посиланням, окрім посилань на ваші дозволені домени. Це правило «Посилання» для повідомлень."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Навіть ті, що приймають списки «Інші сервери»."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "«Інші сервери» відбирають їх за вашими списками: це правило їх не блокує."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Блокувати й запрошення"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "Щоб приймати деякі з них, увімкніть «Інші сервери» зі списком: це правило їх більше не блокуватиме."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Блокувати посилання"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Позначте, що видаляє RaidProtect. Лише сповіщення, без видалення: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Видалені посилання"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Жодних видалених посилань"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Два підходи: блокувати всі посилання, окрім дозволених, або пропускати їх і видаляти лише небезпечні. Разом аналіз перевіряє лише те, що пропускає блокування."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "По одному в рядок або через коми, не більше {max}. Їхні піддомени теж проходять."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Дозволені домени"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Діють і для блокування, і для аналізу, разом із піддоменами. Кожна зміна застосовується одразу."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "«Блокувати посилання» пропускає ці домени, а аналіз їх ніколи не видаляє. Якщо якийсь є в списку шкідливих сайтів, ви отримаєте сповіщення; якщо він переадресовує деінде, кінцева адреса перевіряється."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Дозволені домени ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Фішинг, шахрайство, віруси або IP logger (Grabify…), що записує IP-адресу учасників."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Небезпечні посилання"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic та інші сайти знайомств."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Сайти знайомств"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Онлайн-казино та ставки."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Азартні ігри"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Реальне насильство, травми."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Шокувальні сайти (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Порнографія та еротика."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Сайти для дорослих"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Фільми, серіали, ігри та програми, поширювані незаконно."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Піратство"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly та подібні або посилання на інший сайт. Завжди простежуються й перевіряються."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Скорочені посилання та переадресації"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Імітує відомий сайт або аномально переадресовує. Не доказ: сайт може бути чесним."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Підозрілі посилання"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Усе, що стосується посилань у повідомленнях."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Лише сервери з вашого білого списку"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Блокуються разом з іншими посиланнями"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "Вони налаштовуються в «Інші сервери»: чорний список, білий список або всі заборонені."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "«Блокувати посилання» їх зупиняє. Щоб приймати деякі з них, увімкніть «Інші сервери» зі списком."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "«Блокувати посилання» їх пропускає: «Інші сервери» відбирають їх за вашими списками."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Запрошення"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Усі дозволені"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Посилання"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Їхні повідомлення та повідомлення вебхуків, без санкцій"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Боти"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Також перевіряються"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Ваша команда та боти не перевіряються."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Учасники, які керують сервером або повідомленнями, крім власника"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Ваша команда"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Видалити й надіслати сповіщення"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Ваша команда обирає санкцію у сповіщенні."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Дія"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Що RaidProtect робить із позначеними вище посиланнями. Учасник отримує не більше однієї санкції на хвилину."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Лише видалення повідомлення"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Оберіть дію"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect простежує кожне надіслане посилання, навіть скорочене чи написане без «https://», і звіряє його зі списками шкідливих сайтів. Посилання вашої команди та ботів не перевіряються, якщо ви не оберете це у винятках."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Простежує кожне посилання до кінцевої адреси та звіряє його зі списками шкідливих сайтів."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Аналіз посилань"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "«Блокувати посилання» активне: аналіз перевіряє лише те, що воно пропускає (винятки за ролями й каналами, дозволені домени)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Аналіз посилань"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Блокування, аналіз, запрошення та дозволені домени"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Перевірити посилання"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect простежить його й скаже, що зробив би з ним, нічого не видаляючи."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Посилання"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Перевірити посилання"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Посилання"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Видалити правило"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Повідомлення учасників виключених ролей і з виключених каналів проходять."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Винятки"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Немає"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Повідомлення"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, правило «{rule}»"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord блокує повідомлення до надсилання."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Увімкніть його, щоб воно відправилося в Discord під час збереження."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Вимкнено"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Санкція"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Застосовується, коли правило блокує повідомлення."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Жодної, лише блокування повідомлення"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Оберіть санкцію"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Власне повідомлення правила займає одне правило Discord, яке ділять лише правила з таким самим повідомленням."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Повідомлення: від Discord"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Назва, повідомлення й причина"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Причина: назва правила"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Додати сервери"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Вставте одне чи кілька запрошень"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Стосується повідомлень, що ведуть на інший сервер: запрошення, пересланого повідомлення чи посилання на канал, показаного тега сервера. Для кожного типу забороняйте певні сервери (чорний список) або приймайте лише певні (білий список). Ваш сервер завжди проходить, а вашу команду це ніколи не зачіпає."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Тривалість санкції"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Ігноровані канали та категорії"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Разом з їхніми гілками; категорія охоплює всі свої канали. Не більше 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Винятки"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Оберіть канали або категорії"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Ігноровані ролі"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Повідомлення учасника з однією з цих ролей проходять. Не більше 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Оберіть ролі"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Канали, ролі та учасники, яких це правило пропускає."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "Каналів: {channels}, ролей: {roles}, учасників: {users}"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Винятки"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Ігноровані учасники"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Повідомлення цих учасників проходять. Не більше 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Оберіть учасників"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Видаляє пересилання та посилання на канали чи події будь-якого сервера поза білим списком"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Видаляє пересилання та посилання на канали чи події сервера з чорного списку"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Переслане повідомлення, посилання на канал чи подію"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Переслані повідомлення та посилання на канали чи події проходять"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord відхиляє будь-яке запрошення до надсилання, незалежно від ваших списків"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Видаляє запрошення на будь-який сервер поза білим списком"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Видаляє запрошення на сервер із чорного списку"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Запрошення"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Запрошення проходять"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Карантин для будь-якого тега поза білим списком"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Карантин для тега сервера з чорного списку"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Показаний тег сервера"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Теги серверів не відстежуються"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Білий список ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Білий список: додати або прибрати"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Чорний список ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Чорний список: додати або прибрати"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Сервери, заборонені (чорний список) і прийняті (білий список) кожною поведінкою, налаштованою на цей список. Додайте сервер за запрошенням або ідентифікатором."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "Додаткових серверів: {count}"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Преміум: додаткових місць: {count}"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Списки"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Заборонені чи прийняті сервери, верифіковані, малі й великі сервери, 18+ та приватні запрошення."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Чорний список: {block} · Білий список: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Списки серверів"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Усі заборонені"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Білий список"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Чорний список"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Вимкнено"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Оберіть режим"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Інші сервери"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Запрошення в друзі та приватні групи"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Запрошення в друзі та групи"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Обробляються інакше, ніж запрошення на сервери"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "«Блокувати посилання» (AutoMod › Посилання) уже зупиняє запрошення. Щоб приймати деякі з них, оберіть список і увімкніть цей фільтр."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Санкція за видалені повідомлення"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Кожне заборонене повідомлення видаляється; санкція застосовується не частіше разу на хвилину для учасника. Заборонений тег ставить на карантин, який знімається, щойно учасник його прибере."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Лише видалення повідомлення"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Оберіть санкцію"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Запрошення на сервер, позначений Discord як 18+, не рахуючись у списку."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "Сервери 18+"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Не включено"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Включити"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Запрошення на сервер більш ніж з {members} учасників (змінюється з преміумом {icon}), не рахуючись у списку."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Сервери більш ніж з {members} учасників"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Запрошення на сервер менш ніж з {members} учасників (змінюється з преміумом {icon}), не рахуючись у списку."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Сервери менш ніж з {members} учасників"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Запрошення на сервер, верифікований Discord (бренди, видавці, автори), та його офіційні сервери, не рахуючись у списку."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Верифіковані сервери"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Посилання на інші сервери"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Увімкнена"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Вимкнена"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Сервер реклами"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Сервер-партнер"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Дозволені домени (екран Посилання)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Видалення скорочених посилань і сайтів азартних ігор, знайомств або піратства"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Окрема дія для кожного типу посилань"
   }
 }

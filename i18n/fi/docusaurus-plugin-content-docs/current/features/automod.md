@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtectin Automod säätää Discordin AutoModin (mainintaspämmi, spämmi, liputetut sanat, omat sanasi, regex-lausekkeet ja valmiit säännöt, jäsenten nimet) ja poistaa automaattisesti huijauskuvat, kielletyn tiedostopäätteen tiedostot ja viittaukset muihin Discord-palvelimiin: kutsut, välitetyt viestit, kanava- tai tapahtumalinkit ja palvelimen tagit."
+description: "RaidProtectin Automod säätää Discordin AutoModin (mainintaspämmi, spämmi, liputetut sanat, omat sanasi, regex-lausekkeet ja valmiit säännöt, jäsenten nimet), analysoi linkit ja poistaa automaattisesti huijauskuvat, kielletyn tiedostopäätteen tiedostot ja viittaukset muihin Discord-palvelimiin: kutsut, välitetyt viestit, kanava- tai tapahtumalinkit ja palvelimen tagit."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtectin **Automod** kokoaa yhteen suodattimet, jotka poistavat ei-toivotun sisällön automaattisesti heti, kun se julkaistaan. Jokaisella suodattimella on oma rangaistuksensa viestin kirjoittajalle.
 
-Suodattimet näytetään järjestyksessä Kuvat, Tiedostot, Viestit, Muut palvelimet, Jäsenprofiilit ja sitten Discordin suodattimet.
+Suodattimet näytetään järjestyksessä Kuvat, Tiedostot, Linkit, Viestit, Muut palvelimet, Jäsenprofiilit ja sitten Discordin suodattimet.
 
 Avaa se näin:
 
@@ -73,6 +73,98 @@ Jokainen poistettu viesti kirjataan [moderointilokeihisi](./moderation.mdx#logs)
 
 Napsauta näkymän alareunassa ”**Muokkaa**” kohdan ”**Poikkeukset**” vieressä valitaksesi roolit ja jäsenet, joiden tiedostot menevät aina läpi, enintään 25 jokaiseen valitsimeen. Kanavalle kannattaa antaa pikemminkin [oma sääntö](#files-channels).
 
+## 🌐 Linkit {#links}
+
+**Linkit**-näkymä kokoaa yhteen kaiken viesteissä lähetettyihin linkkeihin liittyvän: linkkien estämisen, niiden analysoinnin, kutsujen lajittelun ja yhden yhteisen listan sallituista verkkotunnuksista.
+
+Tapoja on kaksi:
+
+- **[Estä linkit](#links-block)**: kaikki linkit hylätään, paitsi ne, jotka sallit.
+- **[Analysoi linkit](#links-scan)**: linkit menevät läpi, ja RaidProtect poistaa vain ongelmalliset.
+
+Voit ottaa molemmat käyttöön: silloin analyysi tarkistaa sen, minkä esto päästää läpi (vapautetut roolit ja kanavat, sallitut verkkotunnukset).
+
+Avaa se napsauttamalla Automodissa ”**Määritä**” kohdan ”**Linkit**” vieressä.
+
+<Settings start="links" />
+
+### Estä linkit {#links-block}
+
+Discord hylkää jokaisen linkin sisältävän viestin ennen lähetystä, paitsi jos linkki vie [sallittuihin verkkotunnuksiisi](#links-domains). Kyseessä on Viestit-kohdan [valmis sääntö](#rules-catalog) ”**Linkit**”: siinä on samat asetukset (poikkeukset, viesti kirjoittajalle, rangaistus), ja se lähtee Discordiin, kun napsautat ”**Tallenna**”.
+
+Discordin valitsimesta lähetetty GIF lasketaan linkiksi. Lisää `tenor.com` sallittuihin verkkotunnuksiin, jotta GIFit menevät läpi.
+
+### Linkkien analyysi {#links-scan}
+
+RaidProtect seuraa jokaisen lähetetyn linkin perille asti, vaikka se olisi lyhennetty tai kirjoitettu ilman `https://`-alkua, ja vertaa sitä haitallisten sivustojen listoihin. Myös muokatut viestit tarkistetaan. Analyysi on oletuksena pois käytöstä:
+
+1. Napsauta Linkit-näkymässä ”**Määritä**” kohdan ”**Linkkien analyysi**” vieressä.
+2. Ota se käyttöön oikean yläkulman kytkimellä.
+3. Valitse kohdassa ”**Poistetut linkit**”, mitä RaidProtect poistaa.
+4. Valitse kohdassa ”**Toiminto**”, mitä sen jälkeen tapahtuu.
+
+<Settings start="linkScan" />
+
+| Linkin tyyppi | Mitä se sisältää | Aluksi |
+| --- | --- | --- |
+| **Vaaralliset linkit** | Tietojenkalastelu, huijaus, virus tai IP-loggeri, joka tallentaa jäsenten IP-osoitteen. | Poistetaan |
+| **Epäilyttävät linkit** | Jäljittelevät tunnettua sivustoa tai ohjaavat eteenpäin epätavallisella tavalla. Varmaa näyttöä ei ole: sivusto voi olla asiallinen. | Hälytetään |
+| **Aikuissivustot** | Pornografia ja eroottinen sisältö. | Menevät läpi |
+| **Järkyttävät sivustot (gore)** | Todellinen väkivalta ja vammat. | Menevät läpi |
+| **Rahapelit** <span className="badge-premium">Premium</span> | Nettikasinot ja vedonlyönti. | Menevät läpi |
+| **Treffisivustot** <span className="badge-premium">Premium</span> | Tinder, Badoo, Meetic ja muut treffisivustot. | Menevät läpi |
+| **Piratismi** <span className="badge-premium">Premium</span> | Laittomasti jaetut elokuvat, sarjat, pelit ja ohjelmistot. | Menevät läpi |
+| **Lyhytlinkit ja uudelleenohjaukset** <span className="badge-premium">Premium</span> | bit.ly ja muut vastaavat tai linkki, joka vie toiselle sivustolle. | Menevät läpi |
+
+Vaikka poistaisit vaarallisten tai epäilyttävien linkkien valinnan, tiimisi saa niistä silti hälytyksen. Aikuissivustot ja järkyttävät sivustot ovat edelleen sallittuja 18+-kanavilla. Lyhytlinkki seurataan aina perille: jos se vie vaaralliselle sivustolle, sitä käsitellään vaarallisena linkkinä, myös ilman Premiumia.
+
+### Toiminto {#links-action}
+
+Toiminto koskee kaikkia valittuja linkkejä:
+
+- ”**Vain viesti poistetaan**”: viesti katoaa ilman rangaistusta.
+- ”**Poista ja lähetä hälytys**”: viesti katoaa, ja tiimisi valitsee rangaistuksen [hälytyksestä](#links-alerts).
+- **Rangaistus**: viesti katoaa ja sen kirjoittajaa rangaistaan automaattisesti valitsemasi keston ajan. Jäsen saa enintään yhden rangaistuksen minuutissa.
+
+Poistetun viestin kirjoittajalle kerrotaan asiasta kanavalla lyhyellä viestillä, joka poistuu 8 sekunnin kuluttua. Voit ottaa sen pois käytöstä kohdassa ”**Hälytykset**”.
+
+### Hälytykset {#links-alerts}
+
+Jokainen hälytys on [ilmoitus](./reports.md): se näyttää linkin, osoitteen, johon linkki vie, ja syyn. Tiimisi ottaa sen käsiteltäväksi, valitsee rangaistuksen, poistaa viestin painikkeella ”**Poista viesti**” tai päästää sivuston jatkossa läpi painikkeella ”**Salli tämä verkkotunnus**”.
+
+Viestin poistaminen vaatii oikeuden **Hallinnoi viestejä**, verkkotunnuksen salliminen oikeuden **Hallinnoi palvelinta**.
+
+Hälytykset saapuvat [ilmoituskanavallesi](./reports.md#config-channel) tai moderointilokeihisi, jos sinulla ei ole sellaista. Napsauta ”**Muokkaa**” kohdan ”**Hälytykset**” vieressä, niin voit valita toisen kanavan ja mainittavan roolin tai olla mainitsematta ketään. Maininta lähetetään enintään 5 minuutin välein.
+
+### Sallitut verkkotunnukset {#links-domains}
+
+Sama lista koskee sekä estoa että analyysia, aliverkkotunnukset mukaan lukien. Kirjoita verkkotunnukset muodossa `esimerkki.fi`, yksi riviä kohti tai pilkuilla erotettuina. Jokainen muutos tulee voimaan heti.
+
+Analyysi ei koskaan poista sallittua verkkotunnusta. Jos se on haitallisten sivustojen listalla, saat hälytyksen. Jos se ohjaa toiselle sivustolle, tarkistetaan kohdesivusto.
+
+**Rajat:** 25 verkkotunnusta, 100 [Premiumilla](/fi/premium).
+
+### Kutsut {#links-invites}
+
+Discord-kutsut määritetään kohdassa [Muut palvelimet](#servers), ja Linkit-näkymä muistuttaa, mitä niille tapahtuu. Kun ”**Estä linkit**” on käytössä:
+
+- jos Muut palvelimet lajittelee ne listan avulla, esto päästää ne läpi ja listasi ratkaisevat;
+- muuten ne estetään kuten muutkin linkit.
+
+Linkit-säännön valinta ”**Estä myös kutsut**” hylkää ne kaikki, myös ne, jotka listasi hyväksyvät.
+
+### Testaa linkkiä {#links-test}
+
+Napsauta analyysin näkymän alareunassa ”**Testaa linkkiä**” ja liitä osoite: RaidProtect seuraa sen perille ja kertoo, mitä se tekisi linkille, poistamatta mitään.
+
+### Poikkeukset {#links-ignored}
+
+Oletuksena analyysi ei tarkista tiimiäsi (oikeus **Hallinnoi palvelinta** tai **Hallinnoi viestejä**) eikä botteja. Kohdassa ”**Poikkeukset**” voit ottaa ne mukaan, palvelimen omistajaa lukuun ottamatta, ja valita kanavat, roolit ja jäsenet, joiden linkit menevät aina läpi. Bottia ei koskaan rangaista, vain sen viesti poistetaan.
+
+### Lisäasetukset <span className="badge-premium">Premium</span> {#links-advanced}
+
+[Premiumilla](/fi/premium) jokaisella linkkityypillä on oma toimintonsa: hälytä, poista, poista ja hälytä tai poista ja rankaise. Valitset myös 18+-kanavilla sallitut aiheet.
+
 ## ✉️ Viestit {#rules}
 
 **Viestit**-säännöt estävät viesteistä sanoja, regex-lausekkeita tai RaidProtectin [valmiita sääntöjä](#rules-catalog). Kuten [Discordin suodattimet](#discord), ne kulkevat Discordin AutoModin kautta: viesti estetään ennen kuin se lähtee.
@@ -104,11 +196,12 @@ RaidProtect kirjoittaa ja ylläpitää nämä säännöt puolestasi:
 
 | Sääntö | Mitä se estää |
 | --- | --- |
-| **Natiivit emojit** | Unicode-emojit (😀, 🎉…), liput mukaan lukien. Palvelinten mukautetut emojit menevät läpi. |
+| **Natiivit emojit** | Unicode-emojit (😀, 🎉…), liput mukaan lukien. Palvelinten mukautetut emojit menevät läpi, samoin ne, jotka lisäät kohtaan ”**Sallitut emojit**”. |
 | **Sallitut aakkoset** | Viestit, jotka on kirjoitettu muulla kuin valituilla aakkosilla (latinalainen, kyrillinen, kreikkalainen, heprealainen, arabialainen, korealainen, japanilainen, kiinalainen, thai, intialainen). Numerot, välimerkit ja emojit menevät aina läpi. |
 | **Zalgo** | Päällekkäisillä aksenteilla ylikuormitettu teksti, joka valuu viereisten viestien päälle. |
 | **Näkymättömät merkit** | Näkymättömät välilyönnit, joilla kierretään suodattimia tai lähetetään tyhjiä viestejä. |
-| **Linkit** | Viestit, joissa on linkki, myös piilotetut linkit sekä ilman `https://`-alkua kirjoitetut linkit huijareiden eniten käyttämiin verkkotunnuspäätteisiin (`.top`, `.cfd`, `.sbs`, `.xin`…). Valitsimen GIFit ja Discord-linkit kuuluvat näihin: lisää `*tenor.com*` tai `*discord.com/channels*` sallittuihin sanoihin, jotta ne menevät läpi. |
+| **Linkit** | Viestit, joissa on linkki, myös piilotetut linkit sekä ilman `https://`-alkua kirjoitetut linkit huijareiden eniten käyttämiin verkkotunnuspäätteisiin (`.top`, `.cfd`, `.sbs`, `.xin`…). Sen voi ottaa käyttöön myös [Linkit](#links-block)-näkymästä, ja se noudattaa [sallittuja verkkotunnuksiasi](#links-domains). |
+| **Kutsut** | Kaikki Discord-kutsut, paitsi palvelimesi mukautettu osoite. Se otetaan käyttöön myös kohdan [Muut palvelimet](#servers-working) tilalla ”**Kaikki estetty**”. |
 | **Muotoilu** | Valittu muotoilu: isot otsikot, pieni teksti, lainaukset, listat, koodilohkot, spoilerit, piilotetut linkit. |
 
 Kun säännöstä on uusi versio, sen ”**Versio**”-rivi kertoo sen. Ilman Premiumia napsauta ”**Päivitä**”. [Premiumilla](/fi/premium) se siirtyy itse uusimpaan versioon.
@@ -119,7 +212,7 @@ Napsauta sääntöä kohdassa ”**Muokkaa sääntöä…**” säätääksesi:
 
 | Asetus | Vaikutus |
 | --- | --- |
-| ”**Sallitut sanat ja poikkeukset**” | Sallitut sanat eivät koskaan laukaise sääntöä, vaikka niissä olisi estetty sana: enintään 100, kukin enintään 60 merkkiä, jokerimerkit `*` hyväksytään. Poikkeukset ovat roolit sekä kanavat tai kategoriat (kumpiakin enintään 25), joiden viestit menevät läpi. Kategoria kattaa kaikki kanavansa. Discord hyväksyy 20 roolia sääntöä kohti: jos niitä on enemmän, [RaidProtectin on sovellettava](#rules-raidprotect) sääntöä. Yksittäistä jäsentä ei voi vapauttaa. |
+| ”**Sallitut sanat ja poikkeukset**” | Sallitut sanat eivät koskaan laukaise sääntöä, vaikka niissä olisi estetty sana: enintään 100, kukin enintään 60 merkkiä, jokerimerkit `*` hyväksytään. Säännöissä Zalgo, Näkymättömät merkit ja Muotoilu niitä ei ole. Poikkeukset ovat roolit sekä kanavat tai kategoriat (kumpiakin enintään 25), joiden viestit menevät läpi. Kategoria kattaa kaikki kanavansa. Discord hyväksyy 20 roolia sääntöä kohti: jos niitä on enemmän, [RaidProtectin on sovellettava](#rules-raidprotect) sääntöä. Yksittäistä jäsentä ei voi vapauttaa. |
 | ”**Nimi, viesti ja syy**” | Säännön nimi, estetyn viestin kirjoittajalle Discordin viestin sijaan näytettävä viesti ja rangaistuksiin liitettävä syy. Säännön oma viesti vie siltä yhden Discordin kuudesta säännöstä, jonka se jakaa vain samaa viestiä käyttävien sääntöjen kanssa. |
 | ”**Rangaistus**” | RaidProtectin rangaistus, joka annetaan, kun sääntö estää viestin. Uusi sääntö alkaa 10 minuutin aikakatkaisulla. ”**Ei mitään, vain viesti estetään**” ei rankaise. Jos useampi sääntö estää saman viestin, raskain rangaistus on voimassa. |
 | ”**Esimerkit**” | Viestejä, jotka säännön pitää estää, ja muita, samankaltaisia, jotka sen pitää päästää läpi. Enintään 10 kummassakin listassa. Kun läpi päästettävä viesti estetään, näyttö kertoo, mikä sana tai regex sen aiheutti. |
@@ -178,6 +271,7 @@ Kolme toimintoa määritetään erikseen, ja kullekin valitaan jokin näistä ti
 - ”**Pois käytöstä**”: mitään ei suodateta.
 - ”**Estolista**”: listalla olevat palvelimet hylätään, muut menevät läpi.
 - ”**Sallittujen lista**”: vain listalla olevat palvelimet menevät läpi, kaikki muut hylätään.
+- ”**Kaikki estetty**”, vain kutsuille: Discord hylkää kaikki kutsut ennen lähetystä listoistasi välittämättä. Kyseessä on [valmis sääntö](#rules-catalog) ”**Kutsut**”.
 
 | Toiminto | Mitä tapahtuu, jos se hylätään |
 |---|---|
@@ -376,6 +470,10 @@ Muutokset lähetetään Discordiin, kun tallennat.
 Discord sallii vain yhden kunkin tyypin suodattimen palvelinta kohti. Jos olet jo säätänyt sellaisen palvelimen asetuksissa, RaidProtect ottaa sen käyttöön asetuksineen ja nimineen: se muokkaa sitä eikä koskaan korvaa sitä.
 
 ## Usein kysytyt kysymykset {#faq}
+
+### Miten estän linkit Discord-palvelimellani?
+
+Ota kohdassa `/settings` > Suojaus > Automod > Linkit käyttöön ”**Estä linkit**”, lisää [sallitut verkkotunnuksesi](#links-domains) ja tallenna. Jos haluat päästää linkit läpi ja poistaa vain vaaralliset, ota sen sijaan käyttöön [linkkien analyysi](#links-scan).
 
 ### Voivatko kumppanini yhä jakaa kutsunsa?
 

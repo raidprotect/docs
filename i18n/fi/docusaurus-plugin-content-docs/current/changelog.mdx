@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Tässä on yksityiskohtainen luettelo RaidProtectiin tehdyistä muutoksista.
 
+## 3.16.0 Linkit (22.12.2026) {#3-16-0}
+
+Adventtikalenterin päivänä 22 RaidProtect tarkistaa jäsentesi lähettämät linkit.
+
+- [Linkkien analyysi](./features/automod.md#links-scan): RaidProtect seuraa jokaisen linkin perille asti, vaikka se olisi lyhennetty tai kirjoitettu ilman `https://`-alkua, ja vertaa sitä haitallisten sivustojen listoihin. Se otetaan käyttöön kohdassa `/settings` > Suojaus > Automod > Linkit.
+- Valitse, mitä poistetaan: vaaralliset linkit (tietojenkalastelu, huijaukset, virukset, IP-loggerit), tunnettua sivustoa jäljittelevät epäilyttävät linkit, aikuissivustot ja järkyttävät sivustot. Kaksi viimeistä ovat edelleen sallittuja 18+-kanavilla.
+- Valitse sitten [toiminto](./features/automod.md#links-action): pelkkä poisto, hälytys tiimillesi tai automaattinen rangaistus.
+- Jokainen [hälytys](./features/automod.md#links-alerts) on ilmoitus, jossa näkyvät linkki, osoite, johon se vie, ja syy. Tiimisi ottaa sen käsiteltäväksi, valitsee rangaistuksen, poistaa viestin tai sallii verkkotunnuksen. Se saapuu ilmoituskanavallesi tai valitsemallesi kanavalle.
+- [Testaa linkkiä](./features/automod.md#links-test): liitä linkki, niin näet, mitä RaidProtect tekisi sille.
+- [Linkit](./features/automod.md#links): esto, analyysi ja kutsut ovat samassa näkymässä, ja niillä on yksi yhteinen 25 [sallitun verkkotunnuksen](./features/automod.md#links-domains) lista (100 Premiumilla).
+- [`/display`](./features/display.mdx#plain): paneelin voi näyttää ilman säiliötä, jolloin se sulautuu kanavaan. Valinta tehdään paneelia luotaessa tai muokattaessa.
+- [Huijauskuvat](./features/scam-images.md): myös WebP-kuvat tarkistetaan, animoidut mukaan lukien.
+- [Linkkien lisäasetukset](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: poista myös lyhytlinkit sekä rahapeli-, treffi- ja piratismisivustot, valitse toiminto kullekin linkkityypille ja 18+-kanavilla sallitut aiheet.
+- Korjauksia nopeuden parantamiseksi ja virheiden välttämiseksi.
+
 ## 3.15.0 Automod Update (21.12.2026) {#3-15-0}
 
 Adventtikalenterin päivänä 21 AutoMod on valmis.

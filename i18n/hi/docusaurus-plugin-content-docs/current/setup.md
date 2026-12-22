@@ -72,7 +72,7 @@ Discord का [कम्युनिटी मोड](./guides/community.md) �
 
 - **सामान्य**: [भाषा](./language.md), [मैसेज कमांड](./guides/prefix.md), [परमिशन](./guides/prefix.md#permissions), सर्वर का टाइम ज़ोन और [रोल की हायरार्की](#hierarchy)।
 - **आगमन**: [ऑटो रेडमोड](./features/raid-mode.md), [कैप्चा](./features/captcha.md), [खाते की न्यूनतम आयु](./features/onboarding.md#minage), [ऑटो रोल](./features/onboarding.md#autorole) और [वेलकम मैसेज](./features/onboarding.md#welcome-message)।
-- **सुरक्षा**: [DISCON](./features/discon.md), [एंटी-स्पैम](./features/anti-spam.mdx), [Automod](./features/automod.md) ([इमेज फ़िल्टर](./features/scam-images.md), [अन्य सर्वर](./features/automod.md#servers) और [फ़ाइल एक्सटेंशन](./features/automod.md#files)), [हनीपॉट](./features/honeypot.md), [एहतियाती स्लोमोड](./features/slowmode.md), [ऑथेंटिकेशन मैनेजर](./features/authentication-manager.mdx) और [DM बंद करना](./features/dm-lock.mdx)।
+- **सुरक्षा**: [DISCON](./features/discon.md), [एंटी-स्पैम](./features/anti-spam.mdx), [Automod](./features/automod.md) ([इमेज फ़िल्टर](./features/scam-images.md), [लिंक](./features/automod.md#links), [अन्य सर्वर](./features/automod.md#servers) और [फ़ाइल एक्सटेंशन](./features/automod.md#files)), [हनीपॉट](./features/honeypot.md), [एहतियाती स्लोमोड](./features/slowmode.md), [ऑथेंटिकेशन मैनेजर](./features/authentication-manager.mdx) और [DM बंद करना](./features/dm-lock.mdx)।
 - **मॉडरेशन**: [सज़ाएँ](./features/sanctions.mdx), [डबल अकाउंट](./features/alt-accounts.md)\*, लॉग, [रिपोर्ट](./features/reports.md) और [पारदर्शिता](./features/transparency.md)।
 - **उपयोगिताएँ**: [टैग रोल](./features/tag-role.md), [चैनल लॉक](./features/channel-lock.md), [ड्यूटी रोल](./features/moderation.mdx#onduty) और मैसेज कैश।
 

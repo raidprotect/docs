@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Rezervovat hovor"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Filtry, které automaticky mažou nežádoucí zprávy, například známé podvodné obrázky. Každý filtr má vlastní sankci pro autora."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Nahlásit"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Zpráva zůstane, do vašeho kanálu pro upozornění přijde hlášení."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Smazat"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Smazat a upozornit"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Zpráva se smaže a váš tým vybere sankci z upozornění."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Zpráva se smaže, bez sankce."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Smazat a sankcionovat"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Zpráva se smaže a její autor dostane sankci zvolenou pod seznamem."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Povoleno v kanálech 18+."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "Zaškrtnuté téma se v kanálu s omezeným přístupem nemaže ani nehlásí."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Povoleno v kanálech 18+"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Žádné téma nepovoleno"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Povoleno v kanálech 18+: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Zvolte, co se stane s každým typem odkazu. Odkaz, který není v žádném seznamu, projde."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Jedna akce pro každý typ odkazu a témata povolená v kanálech 18+."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Rozšířená nastavení"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Žádný odkaz"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Mazání zkrácených odkazů a stránek s hazardními hrami, seznamkami nebo pirátstvím a nastavení každého typu odkazu vyžaduje premium. Nebezpečné nebo podezřelé odkazy a stránky pro dospělé nebo šokující stránky zůstávají zdarma, i za přesměrováním."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Rozšířená nastavení"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Prázdné: kanál pro nahlášení, jinak moderátorské logy, bez zmínky."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Kanál pro upozornění"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Kanál: {channel} (ten pro nahlášení)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Zmínka: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Jiná zmínka"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Upozornění"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Nikoho nezmiňovat"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Krátká zpráva v kanálu, po 8 sekundách zmizí"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Smazaná zpráva"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Informovat člena"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Člen, jehož zpráva je smazána, se to dozví v kanálu."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Prázdné: zmínka jako u nahlášení. Nejvýše jedna zmínka za 5 minut."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Role ke zmínění"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Blokuje zprávy obsahující odkaz, kromě odkazů na vaše povolené domény. GIF z výběru se počítá jako odkaz: povolte `tenor.com`, aby GIFy prošly."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord odmítne každou zprávu s odkazem, kromě odkazů na vaše povolené domény. Jde o pravidlo zpráv „Odkazy“."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "I ty, které seznamy v „Jiné servery“ přijímají."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "„Jiné servery“ je třídí podle vašich seznamů: toto pravidlo je neblokuje."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Blokovat také pozvánky"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "Chcete-li některé přijímat, zapněte „Jiné servery“ se seznamem: toto pravidlo je už blokovat nebude."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Blokovat odkazy"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Zaškrtněte, co RaidProtect maže. Hlášeno bez smazání: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Mazané odkazy"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Žádné mazané odkazy"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Dva způsoby: blokovat všechny odkazy kromě těch, které povolíte, nebo je nechat projít a mazat jen nebezpečné. Při společném použití analýza kontroluje jen to, co blokování propustí."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "Jedna na řádek nebo oddělené čárkami, nejvýše {max}. Projdou i jejich subdomény."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Povolené domény"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Platí pro blokování i pro analýzu, včetně subdomén. Každá změna se uplatní hned."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "„Blokovat odkazy“ tyto domény pouští a analýza je nikdy nemaže. Pokud je některá na seznamu škodlivých stránek, dostanete upozornění; pokud přesměrovává jinam, kontroluje se její cíl."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Povolené domény ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Phishing, podvod, virus nebo IP logger (Grabify…), který zaznamená IP adresu členů."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Nebezpečné odkazy"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic a další seznamky."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Seznamky"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Online kasina a sázky."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Hazardní hry"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Skutečné násilí, zranění."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Šokující stránky (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Pornografie a erotika."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Stránky pro dospělé"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Filmy, seriály, hry a software sdílené nelegálně."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Pirátství"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly a další, nebo odkaz na jinou stránku. Vždy sledovány a kontrolovány, zaškrtnuté či ne."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Zkrácené odkazy a přesměrování"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Napodobuje známou stránku nebo se neobvykle přesměrovává. Bez důkazu: stránka může být poctivá."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Podezřelé odkazy"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Vše o odkazech odeslaných ve zprávách."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Jen servery z vašeho whitelistu"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Blokovány spolu s ostatními odkazy"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "Nastavují se v „Jiné servery“: blacklist, whitelist nebo všechny odmítnuty."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "„Blokovat odkazy“ je zastaví. Chcete-li některé přijímat, zapněte „Jiné servery“ se seznamem."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "„Blokovat odkazy“ je nechává projít: „Jiné servery“ je třídí podle vašich seznamů."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Pozvánky"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Všechny přijaty"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Odkazy"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Jejich zprávy a zprávy webhooků, nikdy nesankcionované"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Boti"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Kontrolovat také"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Váš tým a boti se nekontrolují."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Členové, kteří spravují server nebo zprávy, kromě vlastníka"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Váš tým"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Smazat a poslat upozornění"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Váš tým vybere sankci z upozornění."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Akce"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Co RaidProtect udělá s odkazy zaškrtnutými výše. Člen dostane nejvýše jednu sankci za minutu."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Jen smazání zprávy"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Vyberte akci"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect sleduje každý odeslaný odkaz, i zkrácený nebo zapsaný bez „https://“, a porovnává ho se seznamy škodlivých stránek. Odkazy od vašeho týmu a botů se nekontrolují, pokud to nezvolíte ve výjimkách."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Sleduje každý odkaz až do cíle a porovnává ho se seznamy škodlivých stránek."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Analýza odkazů"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "„Blokovat odkazy“ je aktivní: analýza kontroluje jen to, co propustí (vyloučené role a kanály, povolené domény)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Analýza odkazů"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Blokování, analýza, pozvánky a povolené domény"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Otestovat odkaz"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect ho prověří a řekne, co by s ním udělal, aniž by cokoli smazal."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Odkaz"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Otestovat odkaz"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Odkazy"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Smazat pravidlo"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Zprávy z vyjmutých rolí a kanálů projdou."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Výjimky"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Žádné"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Zprávy"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, pravidlo „{rule}“"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord zprávu zablokuje před odesláním."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Zapněte ho, aby se při uložení odeslalo do Discordu."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Vypnuté"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Sankce"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Udělí se, když pravidlo zablokuje zprávu."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Žádná, jen blokace zprávy"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Vyberte sankci"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Vlastní zpráva pravidla ho stojí jedno pravidlo Discordu, sdílené jen s pravidly se stejnou zprávou."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Zpráva: výchozí z Discordu"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Název, zpráva a důvod"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Důvod: název pravidla"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Přidat servery"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Vložte jednu nebo více pozvánek"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Cílí na zprávy, které odkazují na jiný server: pozvánka, přeposlaná zpráva nebo odkaz na kanál, zobrazený tag serveru. U každého druhu můžete některé servery odmítnout (blacklist) nebo přijmout jen některé (whitelist). Váš server projde vždy a váš tým není nikdy cílem."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Délka sankce"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Ignorované kanály a kategorie"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Včetně jejich vláken; kategorie zahrnuje všechny své kanály. Nejvýše 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Výjimky"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Vyberte kanály nebo kategorie"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Ignorované role"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Zprávy člena s některou z těchto rolí projdou. Nejvýše 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Vyberte role"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Kanály, role a členové, které toto pravidlo propouští."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "Kanály: {channels}, role: {roles}, členové: {users}"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Výjimky"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Ignorovaní členové"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Zprávy těchto členů projdou. Nejvýše 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Vyberte členy"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Maže přeposlané zprávy a odkazy na kanál či událost z jakéhokoli serveru mimo whitelist"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Maže přeposlané zprávy a odkazy na kanál či událost ze serveru z blacklistu"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Přeposlaná zpráva, odkaz na kanál nebo událost"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Přeposlané zprávy a odkazy na kanál či událost projdou"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord odmítne každou pozvánku před odesláním, bez ohledu na vaše seznamy"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Maže pozvánky na jakýkoli server mimo whitelist"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Maže pozvánky na server z blacklistu"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Pozvánka"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Pozvánky projdou"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Karanténa pro jakýkoli tag mimo whitelist"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Karanténa pro tag serveru z blacklistu"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Zobrazený tag serveru"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Tagy serverů se nesledují"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Whitelist ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Whitelist: přidat nebo odebrat"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Blacklist ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Blacklist: přidat nebo odebrat"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Servery odmítnuté (blacklist) a přijaté (whitelist) každým chováním nastaveným podle seznamu. Server přidáte jeho pozvánkou nebo identifikátorem."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "Servery navíc: {count}"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Premium: {count} míst navíc"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Seznamy"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Odmítnuté nebo přijaté servery, ověřené, malé a velké servery, 18+ a soukromé pozvánky."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Blacklist: {block} · Whitelist: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Seznamy serverů"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Všechny odmítnuty"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Whitelist"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Blacklist"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Vypnuto"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Vyberte režim"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Jiné servery"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Pozvánky od přátel a do soukromých skupin"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Pozvánky od přátel a do skupin"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Zacházení odlišné od pozvánek na servery"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "„Blokovat odkazy“ (AutoMod › Odkazy) už pozvánky zastavuje. Chcete-li některé přijímat, zvolte seznam a zapněte tento filtr."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Sankce za smazané zprávy"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Každá odmítnutá zpráva se smaže; sankce se uplatní nejvýše jednou za minutu na člena. Odmítnutý tag znamená karanténu, která skončí, jakmile ho člen odebere."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Pouze smazání zprávy"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Vyberte sankci"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Pozvánky na server označený Discordem jako 18+, bez započtení do seznamu."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "Servery 18+"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Nezahrnuto"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Zahrnout"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Pozvánky na server s více než {members} členy (lze upravit s premiem {icon}), bez započtení do seznamu."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Servery s více než {members} členy"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Pozvánky na server s méně než {members} členy (lze upravit s premiem {icon}), bez započtení do seznamu."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Servery s méně než {members} členy"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Pozvánky na server ověřený Discordem (značky, vydavatelé, tvůrci) a jeho oficiální servery, bez započtení do seznamu."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Ověřené servery"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Odkazy na jiné servery"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Zapnuto"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Vypnuto"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Reklamní server"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Partnerský server"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Povolené domény (obrazovka Odkazy)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Mazání zkrácených odkazů a stránek s hazardními hrami, seznamek a pirátských stránek"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Vlastní akce pro každý typ odkazu"
   }
 }

@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Boka ett samtal"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Filter som automatiskt raderar oönskade meddelanden, till exempel kända bedrägeribilder. Varje filter har sin egen sanktion för avsändaren."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Avisera"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Meddelandet ligger kvar, en avisering skickas till din aviseringskanal."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Radera"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Radera och avisera"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Meddelandet raderas och ditt team väljer sanktionen från aviseringen."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Meddelandet raderas, utan sanktion."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Radera och sanktionera"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Meddelandet raderas och avsändaren får sanktionen som valts under listan."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Tillåtet i 18+-kanaler."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "Ett markerat tema raderas eller aviseras inte i en åldersbegränsad kanal."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Tillåtet i 18+-kanaler"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Inget tema tillåtet"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Tillåtet i 18+-kanaler: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Välj vad som ska hända med varje typ av länk. En länk som inte finns i någon lista släpps igenom."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "En åtgärd per länktyp, och teman som tillåts i 18+-kanaler."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Avancerade inställningar"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Inga länkar"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Att radera förkortade länkar och webbplatser för spel om pengar, dejting eller piratkopiering, och att ställa in varje länktyp, kräver premium. Farliga eller misstänkta länkar och vuxenwebbplatser eller chockerande webbplatser förblir gratis, även bakom en omdirigering."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Avancerade inställningar"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Tomt: kanalen för anmälningar, annars modereringsloggarna, utan omnämnande."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Aviseringskanal"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Kanal: {channel} (kanalen för anmälningar)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Omnämnande: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Annat omnämnande"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Aviseringar"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Nämn ingen"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Ett kort meddelande i kanalen som tas bort efter 8 sekunder"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Raderat meddelande"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Meddela medlemmen"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "En medlem vars meddelande raderas får veta det i kanalen."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Tomt: samma omnämnande som för anmälningar. Högst ett omnämnande var 5:e minut."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Roll att nämna"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Blockerar meddelanden som innehåller en länk, utom till dina tillåtna domäner. En GIF från väljaren räknas som en länk: tillåt `tenor.com` för att släppa igenom GIF:ar."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord nekar alla meddelanden som innehåller en länk, utom till dina tillåtna domäner. Det är meddelanderegeln ”Länkar”."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Även de som dina listor i ”Andra servrar” godkänner."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "”Andra servrar” sorterar dem med dina listor: den här regeln blockerar dem inte."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Blockera även inbjudningar"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "För att godkänna några, aktivera ”Andra servrar” med en lista: den här regeln blockerar dem då inte längre."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Blockera länkar"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Markera vad RaidProtect raderar. Aviseras utan att raderas: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Raderade länkar"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Inga raderade länkar"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Två sätt: blockera alla länkar utom de du tillåter, eller släpp igenom dem och radera bara de farliga. Tillsammans kontrollerar analysen bara det blockeringen släpper igenom."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "En per rad eller separerade med kommatecken, högst {max}. Underdomäner släpps också igenom."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Tillåtna domäner"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Gäller för blockering och för analys, underdomäner inräknade. Varje ändring gäller direkt."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "”Blockera länkar” släpper igenom de här domänerna och analysen raderar dem aldrig. Om en finns på en lista över skadliga webbplatser får du en varning; om den omdirigerar någon annanstans kontrolleras målet."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Tillåtna domäner ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Nätfiske, bedrägeri, virus eller IP logger (Grabify…) som sparar medlemmars IP-adress."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Farliga länkar"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic och andra dejtingsajter."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Dejtingsajter"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Nätkasinon och vadslagning på nätet."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Spel om pengar"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Verkligt våld, skador."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Chockerande webbplatser (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Pornografi och erotik."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Vuxenwebbplatser"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Filmer, serier, spel och programvara som delas olagligt."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Piratkopiering"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly m.fl. eller länk till en annan webbplats. Följs och kontrolleras alltid, markerade eller ej."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Förkortade länkar och omdirigeringar"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Imiterar en känd webbplats eller omdirigerar onormalt. Inget bevis: sajten kan vara ärlig."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Misstänkta länkar"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Allt som rör länkar som postas i meddelanden."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Bara servrarna på din vitlista"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Blockeras med de andra länkarna"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "De ställs in i ”Andra servrar”: svartlista, vitlista eller alla nekas."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "”Blockera länkar” stoppar dem. För att godkänna några, aktivera ”Andra servrar” med en lista."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "”Blockera länkar” släpper igenom dem: ”Andra servrar” sorterar dem med dina listor."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Inbjudningar"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Alla godkänns"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Länkar"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Deras och webhookars meddelanden, sanktioneras aldrig"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Botar"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Kontrollera även"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Ditt team och botar kontrolleras inte."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Medlemmar som hanterar servern eller meddelanden, utom ägaren"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Ditt team"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Radera och skicka en avisering"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Ditt team väljer sanktionen från aviseringen."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Åtgärd"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Vad RaidProtect gör med länkarna som är markerade ovan. En medlem får högst en sanktion per minut."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Bara meddelandet raderas"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Välj en åtgärd"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect följer varje länk som postas, även om den är förkortad eller skriven utan ”https://”, och jämför den med listor över skadliga webbplatser. Länkar från ditt team och botar kontrolleras inte, om du inte väljer det bland undantagen."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Följer varje länk till målet och jämför den med listor över skadliga webbplatser."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Länkanalys"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "”Blockera länkar” är aktiv: analysen kontrollerar bara det den släpper igenom (undantagna roller och kanaler, tillåtna domäner)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Länkanalys"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Blockering, analys, inbjudningar och tillåtna domäner"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Testa en länk"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect följer den och visar vad den skulle göra med den, utan att radera något."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Länk"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Testa en länk"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Länkar"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Ta bort regeln"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Meddelanden från undantagna roller och i undantagna kanaler släpps igenom."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Undantag"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Inga"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Meddelanden"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, regeln ”{rule}”"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord blockerar meddelandet innan det skickas."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Aktivera den så skickas den till Discord när du sparar."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Inaktiverad"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Sanktion"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Tillämpas när regeln blockerar ett meddelande."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Ingen, bara blockerat meddelande"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Välj en sanktion"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Ett eget meddelande för regeln kostar en Discord-regel, som bara delas med regler med samma meddelande."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Meddelande: Discords"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Namn, meddelande och orsak"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Orsak: regelns namn"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Lägg till servrar"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Klistra in en eller flera inbjudningar"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Gäller meddelanden som leder till en annan server: inbjudan, vidarebefordrat meddelande eller kanallänk, visad servertagg. För var och en kan du neka vissa servrar (svartlista) eller bara godkänna vissa (vitlista). Din egen server går alltid igenom, och ditt team berörs aldrig."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Sanktionens varaktighet"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Ignorerade kanaler och kategorier"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Inklusive deras trådar; en kategori täcker alla dess kanaler. Högst 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Undantag"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Välj kanaler eller kategorier"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Ignorerade roller"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Meddelanden från en medlem med någon av de här rollerna släpps igenom. Högst 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Välj roller"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Kanaler, roller och medlemmar som den här regeln släpper igenom."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "{channels} kanal(er), {roles} roll(er), {users} medlem(mar)"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Undantag"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Ignorerade medlemmar"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Meddelanden från de här medlemmarna släpps igenom. Högst 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Välj medlemmar"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Raderar vidarebefordringar samt kanal- och evenemangslänkar från alla servrar utanför vitlistan"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Raderar vidarebefordringar samt kanal- och evenemangslänkar från en server på svartlistan"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Vidarebefordrat meddelande, kanal- eller evenemangslänk"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Vidarebefordrade meddelanden samt kanal- och evenemangslänkar släpps igenom"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord nekar alla inbjudningar innan de skickas, oavsett dina listor"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Raderar inbjudningar till alla servrar utanför vitlistan"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Raderar inbjudningar till en server på svartlistan"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Inbjudan"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Inbjudningar släpps igenom"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Karantän för alla taggar utanför vitlistan"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Karantän för taggen från en server på svartlistan"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Visad servertagg"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Servertaggar övervakas inte"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Vitlista ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Vitlista: lägg till eller ta bort"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Svartlista ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Svartlista: lägg till eller ta bort"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Servrarna som nekas (svartlista) och de som godkänns (vitlista) av varje beteende som är inställt på den här listan. Lägg till en server via dess inbjudan eller ID."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "{count} servrar till"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Premium: {count} platser till"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Listor"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Nekade eller godkända servrar, verifierade, små och stora servrar, 18+ och privata inbjudningar."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Svartlista: {block} · Vitlista: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Serverlistor"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Alla nekas"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Vitlista"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Svartlista"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Av"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Välj ett läge"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Andra servrar"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Vän- och gruppinbjudningar"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Vän- och gruppinbjudningar"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Hanteras annorlunda än serverinbjudningar"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "”Blockera länkar” (AutoMod › Länkar) stoppar redan inbjudningar. För att godkänna några, välj en lista och aktivera det här filtret."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Sanktion för raderade meddelanden"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Varje nekat meddelande raderas; sanktionen tillämpas högst en gång per minut och medlem. En nekad tagg ger karantän, som hävs så fort medlemmen tar bort den."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Bara meddelandet raderas"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Välj en sanktion"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Inbjudningar till en server som Discord markerat 18+, utan att räknas i listan."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "18+-servrar"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Inte inkluderad"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Inkludera"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Inbjudningar till en server med fler än {members} medlemmar (kan anpassas med premium {icon}), utan att räknas i listan."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Servrar med fler än {members} medlemmar"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Inbjudningar till en server med färre än {members} medlemmar (kan anpassas med premium {icon}), utan att räknas i listan."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Servrar med färre än {members} medlemmar"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Inbjudningar till en server verifierad av Discord (varumärken, utgivare, skapare), och dess officiella servrar, utan att räknas i listan."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Verifierade servrar"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Referenser till andra servrar"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Aktiverad"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Avaktiverad"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Reklamserver"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Partnerserver"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Tillåtna domäner (skärmen Länkar)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Radering av förkortade länkar och webbplatser för spel om pengar, dejting eller piratkopiering"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Egen åtgärd för varje typ av länk"
   }
 }

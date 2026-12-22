@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtectov Automod podešava Discordov AutoMod (spam spominjanja, spam, označene riječi, vaše vlastite riječi, regexi i gotova pravila, imena članova) i automatski uklanja slike prijevara, datoteke s odbijenim ekstenzijama i upućivanja na druge Discord poslužitelje: pozivnice, proslijeđene poruke, poveznice na kanale ili događaje i oznake poslužitelja."
+description: "RaidProtectov Automod podešava Discordov AutoMod (spam spominjanja, spam, označene riječi, vaše vlastite riječi, regexi i gotova pravila, imena članova), analizira poveznice i automatski uklanja slike prijevara, datoteke s odbijenim ekstenzijama i upućivanja na druge Discord poslužitelje: pozivnice, proslijeđene poruke, poveznice na kanale ili događaje i oznake poslužitelja."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtectov **Automod** okuplja filtre koji automatski uklanjaju neželjeni sadržaj čim se objavi. Svaki filtar ima vlastitu sankciju za autora poruke.
 
-Filtri se prikazuju ovim redom: Slike, Datoteke, Poruke, Drugi poslužitelji, Profili članova, zatim Discordovi filtri.
+Filtri se prikazuju ovim redom: Slike, Datoteke, Poveznice, Poruke, Drugi poslužitelji, Profili članova, zatim Discordovi filtri.
 
 Za otvaranje:
 
@@ -73,6 +73,98 @@ Svaka obrisana poruka bilježi se u vašim [zapisnicima moderacije](./moderation
 
 Na dnu zaslona kliknite „**Uredi**“ pokraj „**Iznimke**“ kako biste odabrali uloge i članove čije datoteke uvijek prolaze, najviše 25 za svaki birač. Za kanal mu radije dodijelite [vlastito pravilo](#files-channels).
 
+## 🌐 Poveznice {#links}
+
+Zaslon **Poveznice** okuplja sve što se tiče poveznica objavljenih u porukama: njihovo blokiranje, analizu, razvrstavanje pozivnica i jedan jedini popis dopuštenih domena.
+
+Dva su načina:
+
+- **[Blokiranje poveznica](#links-block)**: sve se poveznice odbijaju, osim onih koje dopustite.
+- **[Analiza poveznica](#links-scan)**: poveznice prolaze, a RaidProtect briše samo one koje su problematične.
+
+Možete uključiti oboje: analiza tada provjerava ono što blokiranje propusti (izuzete uloge i kanale, dopuštene domene).
+
+Da ga otvorite, kliknite „**Podesi**“ pokraj „**Poveznice**“ u Automodu.
+
+<Settings start="links" />
+
+### Blokiranje poveznica {#links-block}
+
+Discord prije slanja odbija svaku poruku koja sadrži poveznicu, osim prema vašim [dopuštenim domenama](#links-domains). To je [gotovo pravilo](#rules-catalog) „**Poveznice**“ iz Poruka: ima iste postavke (iznimke, poruka autoru, sankcija) i šalje se Discordu kad kliknete „**Spremi**“.
+
+GIF iz Discordova birača računa se kao poveznica. Dodajte `tenor.com` dopuštenim domenama da propustite GIF-ove.
+
+### Analiza poveznica {#links-scan}
+
+RaidProtect prati svaku objavljenu poveznicu do odredišta, čak i kad je skraćena ili napisana bez `https://`, i uspoređuje je s popisima zlonamjernih stranica. Provjeravaju se i izmijenjene poruke. Analiza je prema zadanim postavkama isključena:
+
+1. Na zaslonu Poveznice kliknite „**Podesi**“ pokraj „**Analiza poveznica**“.
+2. Uključite je prekidačem u gornjem desnom kutu.
+3. U „**Obrisane poveznice**“ označite što RaidProtect briše.
+4. U „**Radnja**“ odaberite što se događa nakon toga.
+
+<Settings start="linkScan" />
+
+| Vrsta poveznice | Što obuhvaća | Na početku |
+| --- | --- | --- |
+| **Opasne poveznice** | Phishing, prijevara, virus ili IP logger, koji bilježi IP adresu članova. | Brišu se |
+| **Sumnjive poveznice** | Oponašaju poznatu stranicu ili preusmjeravaju na neuobičajen način. Bez dokaza: stranica može biti poštena. | Prijavljuju se |
+| **Stranice za odrasle** | Pornografija i erotski sadržaj. | Prolaze |
+| **Šokantne stranice (gore)** | Stvarno nasilje, ozljede. | Prolaze |
+| **Kockanje** <span className="badge-premium">Premium</span> | Internetska kasina i klađenje. | Prolaze |
+| **Stranice za upoznavanje** <span className="badge-premium">Premium</span> | Tinder, Badoo, Meetic i druge stranice za upoznavanje. | Prolaze |
+| **Piratstvo** <span className="badge-premium">Premium</span> | Filmovi, serije, igre i softver koji se dijele nezakonito. | Prolaze |
+| **Skraćene poveznice i preusmjeravanja** <span className="badge-premium">Premium</span> | bit.ly i slične, ili poveznica koja vodi na drugu stranicu. | Prolaze |
+
+Opasna ili sumnjiva poveznica koju odznačite i dalje se prijavljuje vašem timu. Stranice za odrasle i šokantne stranice ostaju dopuštene u kanalima 18+. Skraćena poveznica uvijek se prati do odredišta: ako vodi na opasnu stranicu, s njom se postupa kao s opasnom poveznicom, i bez Premiuma.
+
+### Radnja {#links-action}
+
+Radnja vrijedi za sve označene poveznice:
+
+- „**Samo brisanje poruke**“: poruka nestaje, bez sankcije.
+- „**Obriši i pošalji upozorenje**“: poruka nestaje, a vaš tim odabire sankciju iz [upozorenja](#links-alerts).
+- **Sankcija**: poruka nestaje, a njezin se autor automatski sankcionira, u trajanju koje odaberete. Član dobiva najviše jednu sankciju u minuti.
+
+Autor obrisane poruke dobiva obavijest o tome u kanalu, kratkom porukom koja se uklanja nakon 8 sekundi. Možete je isključiti u „**Upozorenja**“.
+
+### Upozorenja {#links-alerts}
+
+Svako je upozorenje [prijava](./reports.md): prikazuje poveznicu, adresu na koju vodi i razlog. Vaš je tim preuzima, odabire sankciju, briše poruku gumbom „**Obriši poruku**“ ili ubuduće propušta tu stranicu gumbom „**Dopusti ovu domenu**“.
+
+Za brisanje poruke potrebno je dopuštenje **Upravljanje porukama**, a za dopuštanje domene **Upravljanje poslužiteljem**.
+
+Upozorenja stižu u vaš [kanal prijava](./reports.md#config-channel) ili, ako ga nemate, u zapisnike moderacije. Kliknite „**Uredi**“ pokraj „**Upozorenja**“ da odaberete drugi kanal, ulogu za spominjanje ili da se ne spominje nitko. Spominjanje se šalje najviše jednom u 5 minuta.
+
+### Dopuštene domene {#links-domains}
+
+Jedan popis vrijedi i za blokiranje i za analizu, uključujući poddomene. Domene pišite u obliku `primjer.hr`, jednu po retku ili odvojene zarezima. Svaka se izmjena primjenjuje odmah.
+
+Analiza nikad ne briše dopuštenu domenu. Ako se nalazi na popisu zlonamjernih stranica, dobivate upozorenje. Ako preusmjerava na drugu stranicu, provjerava se odredište.
+
+**Ograničenja:** 25 domena, 100 uz [Premium](/hr/premium).
+
+### Pozivnice {#links-invites}
+
+Discordove pozivnice podešavaju se u [Drugi poslužitelji](#servers), a zaslon Poveznice podsjeća što se s njima događa. Kad je uključeno „**Blokiraj poveznice**“:
+
+- ako ih Drugi poslužitelji razvrstavaju pomoću popisa, blokiranje ih propušta i odlučuju vaši popisi;
+- u suprotnom se blokiraju kao i ostale poveznice.
+
+Opcija „**Blokiraj i pozivnice**“ u pravilu Poveznice odbija ih sve, čak i one koje vaši popisi prihvaćaju.
+
+### Testiraj poveznicu {#links-test}
+
+Na dnu zaslona analize kliknite „**Testiraj poveznicu**“ i zalijepite adresu: RaidProtect provjerava kamo vodi i govori vam što bi s njom učinio, a da ništa ne obriše.
+
+### Iznimke {#links-ignored}
+
+Prema zadanim postavkama analiza ne provjerava ni vaš tim (dopuštenja **Upravljanje poslužiteljem** ili **Upravljanje porukama**) ni botove. U „**Iznimke**“ možete ih uključiti, osim vlasnika poslužitelja, te odabrati kanale, uloge i članove čije poveznice uvijek prolaze. Bot se nikad ne sankcionira, briše se samo njegova poruka.
+
+### Napredne postavke <span className="badge-premium">Premium</span> {#links-advanced}
+
+Uz [Premium](/hr/premium) svaka vrsta poveznice ima vlastitu radnju: prijavi, obriši, obriši i upozori ili obriši i sankcioniraj. Birate i teme dopuštene u kanalima 18+.
+
 ## ✉️ Poruke {#rules}
 
 Pravila **Poruke** blokiraju riječi, regexe ili [gotova pravila](#rules-catalog) RaidProtecta u porukama. Kao i [Discordovi filtri](#discord), prolaze kroz Discordov AutoMod: poruka se blokira prije nego što je poslana.
@@ -104,11 +196,12 @@ RaidProtect piše i održava ova pravila za vas:
 
 | Pravilo | Što blokira |
 | --- | --- |
-| **Nativni emojiji** | Unicode emojije (😀, 🎉…), uključujući zastave. Prilagođeni emojiji poslužitelja prolaze. |
+| **Nativni emojiji** | Unicode emojije (😀, 🎉…), uključujući zastave. Prilagođeni emojiji poslužitelja prolaze, kao i oni koje dodate u „**Dopušteni emojiji**“. |
 | **Dopuštena pisma** | Poruke napisane drugim pismom od odabranih (latinica, ćirilica, grčko, hebrejsko, arapsko, korejsko, japansko, kinesko, tajlandsko, indijsko). Brojke, interpunkcija i emojiji uvijek prolaze. |
 | **Zalgo** | Tekst pretrpan naslaganim naglascima, koji se prelijeva preko susjednih poruka. |
 | **Nevidljivi znakovi** | Nevidljivi razmaci kojima se zaobilaze filtri ili šalju prazne poruke. |
-| **Poveznice** | Poruke koje sadrže poveznicu, uključujući skrivene poveznice i poveznice napisane bez `https://` prema nastavcima domena koje prevaranti najviše koriste (`.top`, `.cfd`, `.sbs`, `.xin`…). GIF-ovi iz birača i Discordove poveznice također se ubrajaju: dodajte `*tenor.com*` ili `*discord.com/channels*` dopuštenim riječima da ih propustite. |
+| **Poveznice** | Poruke koje sadrže poveznicu, uključujući skrivene poveznice i poveznice napisane bez `https://` prema nastavcima domena koje prevaranti najviše koriste (`.top`, `.cfd`, `.sbs`, `.xin`…). Uključuje se i sa zaslona [Poveznice](#links-block) i slijedi vaše [dopuštene domene](#links-domains). |
+| **Pozivnice** | Sve Discordove pozivnice, osim prilagođene adrese vašeg poslužitelja. Uključuje se i načinom „**Sve odbijene**“ u [Drugi poslužitelji](#servers-working). |
 | **Oblikovanje** | Odabrano oblikovanje: veliki naslovi, mali tekst, citati, popisi, blokovi koda, spojleri, skrivene poveznice. |
 
 Kad pravilo ima novu verziju, to piše u njegovom retku „**Verzija**“. Bez Premiuma kliknite „**Ažuriraj**“. Uz [Premium](/hr/premium) samo prelazi na najnoviju verziju.
@@ -119,7 +212,7 @@ Kliknite pravilo u „**Izmijeni pravilo…**“ da biste podesili:
 
 | Postavka | Učinak |
 | --- | --- |
-| „**Dopuštene riječi i iznimke**“ | Dopuštene riječi nikad ne pokreću pravilo, čak i ako sadrže blokiranu riječ: najviše 100, najviše 60 znakova svaka, zamjenski znakovi `*` su prihvaćeni. Iznimke su uloge te kanali ili kategorije (najviše 25 od svake vrste) čije poruke prolaze. Kategorija obuhvaća sve svoje kanale. Discord prihvaća 20 uloga po pravilu: iznad toga pravilo mora [primjenjivati RaidProtect](#rules-raidprotect). Pojedinačni član ne može se izuzeti. |
+| „**Dopuštene riječi i iznimke**“ | Dopuštene riječi nikad ne pokreću pravilo, čak i ako sadrže blokiranu riječ: najviše 100, najviše 60 znakova svaka, zamjenski znakovi `*` su prihvaćeni. Pravila Zalgo, Nevidljivi znakovi i Oblikovanje nemaju ih. Iznimke su uloge te kanali ili kategorije (najviše 25 od svake vrste) čije poruke prolaze. Kategorija obuhvaća sve svoje kanale. Discord prihvaća 20 uloga po pravilu: iznad toga pravilo mora [primjenjivati RaidProtect](#rules-raidprotect). Pojedinačni član ne može se izuzeti. |
 | „**Naziv, poruka i razlog**“ | Naziv pravila, poruka koju autor blokirane poruke vidi umjesto Discordove i razlog koji se prilaže sankcijama. Vlastita poruka pravila zauzima jedno od 6 Discordovih pravila, koje dijeli samo s pravilima s istom porukom. |
 | „**Sankcija**“ | RaidProtectova sankcija koja se primjenjuje kad pravilo blokira poruku. Novo pravilo počinje s timeoutom od 10 minuta. „**Nema, samo blokirana poruka**“ ne sankcionira. Ako više pravila blokira istu poruku, primjenjuje se najteža sankcija. |
 | „**Primjeri**“ | Poruke koje pravilo mora blokirati i druge, slične, koje mora propustiti. Najviše 10 na svakom popisu. Kad je poruka koju treba propustiti blokirana, zaslon navodi riječ ili regex koji je to uzrokovao. |
@@ -178,6 +271,7 @@ Tri ponašanja podešavaju se zasebno, svako u jednom od ovih načina:
 - „**Isključeno**“: ništa se ne filtrira.
 - „**Crna lista**“: poslužitelji s popisa se odbijaju, ostali prolaze.
 - „**Bijela lista**“: prolaze samo poslužitelji s popisa, svi ostali se odbijaju.
+- „**Sve odbijene**“, samo za pozivnice: Discord odbija svaku pozivnicu prije slanja, bez obzira na vaše popise. To je [gotovo pravilo](#rules-catalog) „**Pozivnice**“.
 
 | Ponašanje | Što se događa ako je odbijeno |
 |---|---|
@@ -376,6 +470,10 @@ Promjene se šalju Discordu kad spremite.
 Discord prihvaća samo jedan filtar svake vrste po poslužitelju. Ako ste ga već podesili u postavkama poslužitelja, RaidProtect ga preuzima s njegovim postavkama i nazivom: mijenja ga, nikad ga ne zamjenjuje.
 
 ## Često postavljana pitanja {#faq}
+
+### Kako blokirati poveznice na svom Discord poslužitelju?
+
+U `/settings` > Zaštita > Automod > Poveznice uključite „**Blokiraj poveznice**“, dodajte svoje [dopuštene domene](#links-domains) i spremite. Ako želite propustiti poveznice i brisati samo opasne, umjesto toga uključite [analizu poveznica](#links-scan).
 
 ### Mogu li moji partneri i dalje dijeliti svoju pozivnicu?
 

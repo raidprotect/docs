@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Ismerd meg a RaidProtecten végrehajtott módosítások részletes listáját.
 
+## 3.16.0 Hivatkozások (2026. 12. 22.) {#3-16-0}
+
+Az adventi naptár 22. napján a RaidProtect ellenőrzi a tagjaid által közzétett hivatkozásokat.
+
+- [Hivatkozások elemzése](./features/automod.md#links-scan): a RaidProtect minden hivatkozást követ a céljáig, akkor is, ha rövidített vagy `https://` nélkül írták, és összeveti a rosszindulatú oldalak listáival. A `/settings` > Védelem > Automod > Hivatkozások képernyőn kapcsolható be.
+- Válaszd ki, mi törlődjön: a veszélyes hivatkozások (adathalászat, átverések, vírusok, IP-loggerek), az ismert oldalt utánzó gyanús hivatkozások, a felnőtteknek szóló oldalak és a sokkoló oldalak. Az utóbbi kettő a 18+ csatornákban engedélyezett marad.
+- Ezután válaszd ki a [műveletet](./features/automod.md#links-action): csak törlés, riasztás küldése a csapatodnak vagy automatikus szankció.
+- Minden [riasztás](./features/automod.md#links-alerts) egy jelentés, benne a hivatkozással, a címmel, ahová vezet, és az indokkal. A csapatod átveszi, szankciót választ, törli az üzenetet vagy engedélyezi a domaint. A jelentéscsatornádba vagy egy általad választott csatornába érkezik.
+- [Hivatkozás tesztelése](./features/automod.md#links-test): illessz be egy hivatkozást, és megtudod, mit tenne vele a RaidProtect.
+- [Hivatkozások](./features/automod.md#links): a blokkolás, az elemzés és a meghívók egyetlen képernyőre kerültek, egyetlen, 25 [engedélyezett domaint](./features/automod.md#links-domains) tartalmazó listával (Prémiummal 100).
+- [`/display`](./features/display.mdx#plain): egy panel tároló nélkül is megjeleníthető, hogy beleolvadjon a csatornádba. A jelölőnégyzetet létrehozáskor vagy szerkesztéskor jelölheted be.
+- [Átverős képek](./features/scam-images.md): a RaidProtect már a WebP-képeket is ellenőrzi, az animáltakat is.
+- [A hivatkozások speciális beállításai](./features/automod.md#links-advanced) <span className="badge-premium">Prémium</span>: töröld a rövidített hivatkozásokat, valamint a szerencsejáték-, társkereső és kalózoldalakat is, hivatkozástípusonként külön művelettel és a 18+ csatornákban engedélyezett témák kiválasztásával.
+- Javítások a gyorsabb működésért és a hibák elkerüléséért.
+
 ## 3.15.0 Automod Update (2026. 12. 21.) {#3-15-0}
 
 Az adventi naptár 21. napján teljes az AutoMod.

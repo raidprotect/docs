@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Bekijk de gedetailleerde lijst met wijzigingen die in RaidProtect zijn doorgevoerd.
 
+## 3.16.0 Links (22-12-2026) {#3-16-0}
+
+Op dag 22 van de adventskalender controleert RaidProtect de links die je leden plaatsen.
+
+- [Linkanalyse](./features/automod.md#links-scan): RaidProtect volgt elke link tot aan de bestemming, ook als die is ingekort of zonder `https://` is geschreven, en vergelijkt die met lijsten van kwaadaardige sites. Je schakelt de analyse in via `/settings` > Bescherming > Automod > Links.
+- Kies wat er wordt verwijderd: gevaarlijke links (phishing, oplichting, virussen, IP-loggers), verdachte links die een bekende site nabootsen, sites voor volwassenen en schokkende sites. De laatste twee blijven toegestaan in 18+-kanalen.
+- Kies daarna de [actie](./features/automod.md#links-action): alleen verwijderen, een alert naar je team sturen, of automatisch een sanctie geven.
+- Elke [alert](./features/automod.md#links-alerts) is een melding, met de link, het adres waar die naartoe leidt en de reden. Je team pakt de alert op, kiest een sanctie, verwijdert het bericht of staat het domein toe. De alert komt binnen in je meldingskanaal, of in een kanaal naar keuze.
+- [Een link testen](./features/automod.md#links-test): plak een link om te zien wat RaidProtect ermee zou doen.
+- [Links](./features/automod.md#links): de blokkering, de analyse en de uitnodigingen staan samen op één scherm, met één lijst van 25 [toegestane domeinen](./features/automod.md#links-domains) (100 met Premium).
+- [`/display`](./features/display.mdx#plain): een paneel kan zonder container worden getoond, zodat het opgaat in je kanaal. Je vinkt het vakje aan bij het maken of bewerken.
+- [Oplichtingsafbeeldingen](./features/scam-images.md): WebP-afbeeldingen, ook geanimeerde, worden nu ook gecontroleerd.
+- [Geavanceerde instellingen voor links](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: verwijder ook ingekorte links en gok-, dating- of piraterijsites, met een actie per soort link en de thema's die zijn toegestaan in 18+-kanalen.
+- Verbeteringen voor meer snelheid en om fouten te voorkomen.
+
 ## 3.15.0 Automod Update (21-12-2026) {#3-15-0}
 
 Op dag 21 van de adventskalender is de AutoMod compleet.

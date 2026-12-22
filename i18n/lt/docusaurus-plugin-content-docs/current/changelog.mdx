@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Čia rasite išsamų RaidProtect pakeitimų sąrašą.
 
+## 3.16.0 Nuorodos (2026-12-22) {#3-16-0}
+
+Advento kalendoriaus 22 dieną RaidProtect tikrina jūsų narių skelbiamas nuorodas.
+
+- [Nuorodų analizė](./features/automod.md#links-scan): RaidProtect seka kiekvieną nuorodą iki galutinio adreso, net jei ji sutrumpinta ar parašyta be `https://`, ir palygina ją su kenkėjiškų svetainių sąrašais. Ji įjungiama skiltyje `/settings` > Apsauga > Automod > Nuorodos.
+- Pasirinkite, kas ištrinama: pavojingos nuorodos (phishing, sukčiavimas, virusai, IP logger), įtartinos nuorodos, imituojančios žinomą svetainę, suaugusiųjų svetainės ir šokiruojančios svetainės. Paskutiniai du tipai lieka leidžiami 18+ kanaluose.
+- Tada pasirinkite [veiksmą](./features/automod.md#links-action): tik ištrinti, siųsti perspėjimą jūsų komandai arba nubausti automatiškai.
+- Kiekvienas [perspėjimas](./features/automod.md#links-alerts) yra pranešimas su nuoroda, adresu, į kurį ji veda, ir priežastimi. Jūsų komanda jį perima, pasirenka sankciją, ištrina žinutę arba leidžia domeną. Jis ateina į jūsų pranešimų kanalą arba į kitą jūsų pasirinktą kanalą.
+- [Išbandyti nuorodą](./features/automod.md#links-test): įklijuokite nuorodą ir sužinokite, ką RaidProtect su ja darytų.
+- [Nuorodos](./features/automod.md#links): blokavimas, analizė ir kvietimai sutelkti viename ekrane su vienu 25 [leidžiamų domenų](./features/automod.md#links-domains) sąrašu (100 su Premium).
+- [`/display`](./features/display.mdx#plain): skydelis gali būti rodomas be konteinerio, kad įsilietų į jūsų kanalą. Parinktis pažymima kuriant arba redaguojant.
+- [Sukčiavimo paveikslėliai](./features/scam-images.md): taip pat tikrinami WebP paveikslėliai, įskaitant animuotus.
+- [Išplėstiniai nuorodų nustatymai](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: ištrinkite ir sutrumpintas nuorodas bei azartinių lošimų, pažinčių ar piratavimo svetaines, su atskiru veiksmu kiekvienam nuorodų tipui ir pasirenkamomis temomis, leidžiamomis 18+ kanaluose.
+- Pataisymai spartai pagerinti ir klaidoms išvengti.
+
 ## 3.15.0 Automod Update (2026-12-21) {#3-15-0}
 
 Advento kalendoriaus 21 dieną AutoMod yra užbaigtas.

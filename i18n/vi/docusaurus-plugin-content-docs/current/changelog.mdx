@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Khám phá danh sách chi tiết các thay đổi đã được thực hiện trên RaidProtect.
 
+## 3.16.0 Liên kết (22/12/2026) {#3-16-0}
+
+Vào ngày 22 của lịch Mùa Vọng, RaidProtect kiểm tra các liên kết do thành viên của bạn đăng.
+
+- [Phân tích liên kết](./features/automod.md#links-scan): RaidProtect lần theo từng liên kết đến tận đích, kể cả khi nó được rút gọn hoặc viết không có `https://`, và đối chiếu với các danh sách trang web độc hại. Bật tính năng này trong `/settings` > Bảo vệ > Automod > Liên kết.
+- Chọn những gì bị xóa: liên kết nguy hiểm (phishing, lừa đảo, virus, IP logger), liên kết đáng ngờ bắt chước một trang web nổi tiếng, trang web người lớn và trang web gây sốc. Hai loại cuối vẫn được phép trong các kênh 18+.
+- Sau đó chọn [hành động](./features/automod.md#links-action): chỉ xóa, gửi cảnh báo cho đội ngũ của bạn, hoặc tự động xử phạt.
+- Mỗi [cảnh báo](./features/automod.md#links-alerts) là một báo cáo, kèm liên kết, địa chỉ mà liên kết dẫn đến và lý do. Đội ngũ của bạn tiếp nhận cảnh báo, chọn hình phạt, xóa tin nhắn hoặc cho phép tên miền. Cảnh báo đến kênh báo cáo của bạn, hoặc kênh do bạn chọn.
+- [Thử một liên kết](./features/automod.md#links-test): dán một liên kết để biết RaidProtect sẽ xử lý nó ra sao.
+- [Liên kết](./features/automod.md#links): tính năng chặn, phân tích và lời mời được gom trên một màn hình duy nhất, với một danh sách duy nhất gồm 25 [tên miền được phép](./features/automod.md#links-domains) (100 với Premium).
+- [`/display`](./features/display.mdx#plain): một bảng có thể hiển thị không có khung để hòa vào kênh của bạn. Đánh dấu ô này khi tạo hoặc chỉnh sửa bảng.
+- [Hình ảnh lừa đảo](./features/scam-images.md): các hình ảnh WebP, kể cả ảnh động, cũng được kiểm tra.
+- [Cài đặt nâng cao của liên kết](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: xóa cả liên kết rút gọn và các trang web cờ bạc, hẹn hò hoặc vi phạm bản quyền, với hành động riêng cho từng loại liên kết và các chủ đề được phép trong các kênh 18+.
+- Các bản sửa lỗi để chạy nhanh hơn và tránh lỗi.
+
 ## 3.15.0 Automod Update (21/12/2026) {#3-15-0}
 
 Vào ngày 21 của lịch Mùa Vọng, AutoMod đã hoàn thiện.

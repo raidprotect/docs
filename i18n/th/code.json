@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "จองการโทร"
+  },
+  "mockup.v2.automod.description": {
+    "message": "ตัวกรองที่ลบข้อความไม่พึงประสงค์โดยอัตโนมัติ เช่น รูปภาพหลอกลวงที่รู้จัก แต่ละตัวกรองมีบทลงโทษของตัวเองสำหรับผู้ส่ง"
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "แจ้งเตือน"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "ข้อความยังอยู่ และมีการแจ้งเตือนส่งไปที่ช่องแจ้งเตือนของคุณ"
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "ลบ"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "ลบและแจ้งเตือน"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "ลบข้อความ แล้วทีมของคุณเลือกบทลงโทษจากการแจ้งเตือน"
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "ลบข้อความ โดยไม่ลงโทษ"
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "ลบและลงโทษ"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "ลบข้อความ และผู้เขียนจะได้รับบทลงโทษที่เลือกไว้ใต้รายการ"
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "อนุญาตในช่อง 18+"
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "ธีมที่เลือกไว้จะไม่ถูกลบหรือแจ้งเตือนในช่องที่จำกัดอายุ"
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "อนุญาตในช่อง 18+"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "ไม่อนุญาตธีมใดเลย"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "อนุญาตในช่อง 18+: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "เลือกสิ่งที่จะทำกับลิงก์แต่ละประเภท ลิงก์ที่ไม่อยู่ในรายการใดจะผ่านได้"
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "หนึ่งการดำเนินการต่อประเภทลิงก์ และธีมที่อนุญาตในช่อง 18+"
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "การตั้งค่าขั้นสูง"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "ไม่มีลิงก์"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} การลบลิงก์ย่อและเว็บไซต์การพนัน หาคู่ หรือละเมิดลิขสิทธิ์ และการตั้งค่าแต่ละประเภทลิงก์ ต้องใช้พรีเมียม ลิงก์อันตรายหรือน่าสงสัย และเว็บไซต์สำหรับผู้ใหญ่หรือสยดสยอง ยังใช้ได้ฟรี แม้อยู่หลังการเปลี่ยนเส้นทาง"
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "การตั้งค่าขั้นสูง"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "เว้นว่าง: ใช้ช่องรายงาน หากไม่มีจะใช้ Logs การดูแล โดยไม่กล่าวถึงใคร"
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "ช่องแจ้งเตือน"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "ช่อง: {channel} (ช่องรายงาน)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "การกล่าวถึง: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "การกล่าวถึงอื่น"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "การแจ้งเตือน"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "ไม่กล่าวถึงใคร"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "ข้อความสั้น ๆ ในช่อง ซึ่งจะถูกลบหลัง 8 วินาที"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "ข้อความที่ถูกลบ"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "แจ้งให้สมาชิกทราบ"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "สมาชิกที่ข้อความถูกลบจะได้รับแจ้งในช่องนั้น"
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "เว้นว่าง: ใช้การกล่าวถึงของการรายงาน กล่าวถึงไม่เกินหนึ่งครั้งทุก 5 นาที"
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "บทบาทที่จะกล่าวถึง"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "บล็อกข้อความที่มีลิงก์ ยกเว้นลิงก์ไปยังโดเมนที่คุณอนุญาต GIF จากตัวเลือกนับเป็นลิงก์: อนุญาต `tenor.com` เพื่อให้ GIF ผ่านได้"
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord ปฏิเสธข้อความที่มีลิงก์ทุกข้อความ ยกเว้นลิงก์ไปยังโดเมนที่คุณอนุญาต นี่คือกฎ “ลิงก์” ของข้อความ"
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "รวมถึงคำเชิญที่รายการของ “เซิร์ฟเวอร์อื่น” อนุญาตด้วย"
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "“เซิร์ฟเวอร์อื่น” คัดแยกคำเชิญตามรายการของคุณ: กฎนี้จะไม่บล็อกคำเชิญ"
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "บล็อกคำเชิญด้วย"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "หากต้องการอนุญาตบางคำเชิญ ให้เปิด “เซิร์ฟเวอร์อื่น” พร้อมรายการ: กฎนี้จะไม่บล็อกคำเชิญอีกต่อไป"
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "บล็อกลิงก์"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "เลือกสิ่งที่ RaidProtect จะลบ แจ้งเตือนโดยไม่ลบ: {list}"
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "ลิงก์ที่ถูกลบ"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "ไม่มีลิงก์ที่ถูกลบ"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "มีสองวิธี: บล็อกทุกลิงก์ ยกเว้นลิงก์ที่คุณอนุญาต หรือปล่อยให้ผ่านแล้วลบเฉพาะลิงก์อันตราย เมื่อใช้ทั้งสองอย่าง การตรวจสอบจะดูเฉพาะลิงก์ที่การบล็อกปล่อยผ่าน"
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "บรรทัดละหนึ่งโดเมนหรือคั่นด้วยจุลภาค สูงสุด {max} รายการ โดเมนย่อยผ่านได้ด้วย"
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "โดเมนที่อนุญาต"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "ใช้กับทั้งการบล็อกและการตรวจสอบ รวมโดเมนย่อย ทุกการเปลี่ยนแปลงมีผลทันที"
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "“บล็อกลิงก์” ปล่อยโดเมนเหล่านี้ผ่าน และการตรวจสอบลิงก์จะไม่ลบลิงก์เหล่านี้เลย หากโดเมนใดอยู่ในรายชื่อเว็บไซต์อันตราย คุณจะได้รับการแจ้งเตือน หากโดเมนนั้นเปลี่ยนเส้นทางไปที่อื่น ปลายทางจะถูกตรวจสอบ"
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "โดเมนที่อนุญาต ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "ฟิชชิง หลอกลวง ไวรัส หรือ IP logger (Grabify…) ที่บันทึกที่อยู่ IP ของสมาชิก"
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "ลิงก์อันตราย"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic และเว็บไซต์หาคู่อื่น ๆ"
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "เว็บไซต์หาคู่"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "คาสิโนและการเดิมพันออนไลน์"
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "การพนัน"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "ความรุนแรงจริงและการบาดเจ็บ"
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "เว็บไซต์สยดสยอง (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "สื่อลามกและเนื้อหาเชิงกามารมณ์"
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "เว็บไซต์สำหรับผู้ใหญ่"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "ภาพยนตร์ ซีรีส์ เกม และซอฟต์แวร์ที่แชร์อย่างผิดกฎหมาย"
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "การละเมิดลิขสิทธิ์"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly และอื่น ๆ หรือลิงก์ที่พาไปเว็บไซต์อื่น ติดตามและตรวจสอบเสมอ ไม่ว่าจะเลือกหรือไม่"
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "ลิงก์ย่อและการเปลี่ยนเส้นทาง"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "เลียนแบบเว็บไซต์ที่รู้จักหรือเปลี่ยนเส้นทางผิดปกติ ไม่มีหลักฐาน: เว็บไซต์อาจสุจริต"
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "ลิงก์น่าสงสัย"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "ทุกอย่างเกี่ยวกับลิงก์ที่โพสต์ในข้อความ"
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "เฉพาะเซิร์ฟเวอร์ในรายการอนุญาตของคุณ"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "บล็อกพร้อมกับลิงก์อื่น"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "ตั้งค่าได้ใน “เซิร์ฟเวอร์อื่น”: รายการบล็อก รายการอนุญาต หรือบล็อกทั้งหมด"
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "“บล็อกลิงก์” บล็อกคำเชิญอยู่ หากต้องการอนุญาตบางคำเชิญ ให้เปิด “เซิร์ฟเวอร์อื่น” พร้อมรายการ"
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "“บล็อกลิงก์” ปล่อยคำเชิญผ่าน: “เซิร์ฟเวอร์อื่น” คัดแยกคำเชิญตามรายการของคุณ"
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "คำเชิญ"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "อนุญาตทั้งหมด"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "ลิงก์"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "ข้อความของบอทและเว็บฮุก ซึ่งจะไม่ถูกลงโทษ"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "บอท"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "ตรวจสอบด้วย"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "ทีมของคุณและบอทจะไม่ถูกตรวจสอบ"
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "สมาชิกที่จัดการเซิร์ฟเวอร์หรือข้อความ ยกเว้นเจ้าของเซิร์ฟเวอร์"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "ทีมของคุณ"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "ลบและส่งการแจ้งเตือน"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "ทีมของคุณเลือกบทลงโทษจากการแจ้งเตือน"
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "การดำเนินการ"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "สิ่งที่ RaidProtect ทำกับลิงก์ที่เลือกไว้ด้านบน สมาชิกได้รับบทลงโทษไม่เกินหนึ่งครั้งต่อนาที"
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "ลบข้อความเท่านั้น"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "เลือกการดำเนินการ"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect ติดตามทุกลิงก์ที่โพสต์ แม้จะเป็นลิงก์ย่อหรือไม่มี “https://” และเทียบกับรายชื่อเว็บไซต์อันตราย ลิงก์ของทีมงานและบอทจะไม่ถูกตรวจสอบ เว้นแต่คุณเลือกไว้ในข้อยกเว้น"
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "ติดตามทุกลิงก์ไปยังปลายทางและเทียบกับรายชื่อเว็บไซต์อันตราย"
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "การตรวจสอบลิงก์"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "กฎ “บล็อกลิงก์” เปิดอยู่: การตรวจสอบจะดูเฉพาะลิงก์ที่กฎนั้นปล่อยผ่าน (บทบาทและช่องที่ยกเว้น โดเมนที่อนุญาต)"
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "การตรวจสอบลิงก์"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "การบล็อก การตรวจสอบ คำเชิญ และโดเมนที่อนุญาต"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "ทดสอบลิงก์"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect จะติดตามลิงก์และบอกว่าจะจัดการอย่างไร โดยไม่ลบอะไร"
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "ลิงก์"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "ทดสอบลิงก์"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "ลิงก์"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "ลบกฎ"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "ข้อความจากบทบาทและช่องที่ยกเว้นจะผ่านได้"
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "ข้อยกเว้น"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "ไม่มี"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "ข้อความ"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord กฎ “{rule}”"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord บล็อกข้อความก่อนส่ง"
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "เปิดใช้งานเพื่อให้ส่งไปยัง Discord เมื่อบันทึก"
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "ปิดอยู่"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "บทลงโทษ"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "ใช้เมื่อกฎบล็อกข้อความ"
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "ไม่มี บล็อกข้อความอย่างเดียว"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "เลือกบทลงโทษ"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "ข้อความเฉพาะของกฎใช้กฎ Discord เพิ่มหนึ่งข้อ ซึ่งใช้ร่วมได้เฉพาะกับกฎที่มีข้อความเดียวกัน"
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "ข้อความ: ของ Discord"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "ชื่อ ข้อความ และเหตุผล"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "เหตุผล: ชื่อกฎ"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "เพิ่มเซิร์ฟเวอร์"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "วางคำเชิญหนึ่งรายการหรือมากกว่า"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "จัดการข้อความที่พาไปยังเซิร์ฟเวอร์อื่น ได้แก่ คำเชิญ ข้อความที่ส่งต่อหรือลิงก์ช่อง และแท็กเซิร์ฟเวอร์ที่แสดงอยู่ แต่ละอย่างเลือกบล็อกบางเซิร์ฟเวอร์ (รายการบล็อก) หรืออนุญาตเฉพาะบางเซิร์ฟเวอร์ (รายการอนุญาต) ได้ เซิร์ฟเวอร์ของคุณผ่านเสมอ และทีมงานจะไม่ถูกตรวจ"
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "ระยะเวลาบทลงโทษ"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "ช่องและหมวดหมู่ที่ข้าม"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "รวมเธรดของช่อง หมวดหมู่ครอบคลุมทุกช่องในหมวด สูงสุด 25 รายการ"
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "ข้อยกเว้น"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "เลือกช่องหรือหมวดหมู่"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "บทบาทที่ข้าม"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "ข้อความของสมาชิกที่มีบทบาทเหล่านี้ผ่านได้ สูงสุด 25 รายการ"
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "เลือกบทบาท"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "ช่อง บทบาท และสมาชิกที่กฎนี้ปล่อยผ่าน"
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "{channels} ช่อง, {roles} บทบาท, {users} สมาชิก"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "ข้อยกเว้น"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "สมาชิกที่ข้าม"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "ข้อความของสมาชิกเหล่านี้ผ่านได้ สูงสุด 25 รายการ"
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "เลือกสมาชิก"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "ลบการส่งต่อและลิงก์ช่องหรือกิจกรรมจากเซิร์ฟเวอร์ที่ไม่อยู่ในรายการอนุญาต"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "ลบการส่งต่อและลิงก์ช่องหรือกิจกรรมจากเซิร์ฟเวอร์ในรายการบล็อก"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "ข้อความที่ส่งต่อ ลิงก์ช่อง หรือลิงก์กิจกรรม"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "ปล่อยข้อความที่ส่งต่อและลิงก์ช่องหรือกิจกรรมผ่าน"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord ปฏิเสธคำเชิญทุกรายการก่อนส่ง โดยไม่สนใจรายการของคุณ"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "ลบคำเชิญไปยังเซิร์ฟเวอร์ใดๆ ที่ไม่อยู่ในรายการอนุญาต"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "ลบคำเชิญไปยังเซิร์ฟเวอร์ในรายการบล็อก"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "คำเชิญ"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "ปล่อยคำเชิญผ่าน"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "กักกันสมาชิกที่แสดงแท็กนอกรายการอนุญาต"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "กักกันสมาชิกที่แสดงแท็กของเซิร์ฟเวอร์ในรายการบล็อก"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "แท็กเซิร์ฟเวอร์ที่แสดงอยู่"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "ไม่ตรวจสอบแท็กเซิร์ฟเวอร์"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "รายการอนุญาต ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "รายการอนุญาต: เพิ่มหรือนำออก"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "รายการบล็อก ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "รายการบล็อก: เพิ่มหรือนำออก"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "เซิร์ฟเวอร์ที่ถูกบล็อก (รายการบล็อก) และที่ได้รับอนุญาต (รายการอนุญาต) ในแต่ละพฤติกรรมที่ตั้งให้ใช้รายการนี้ เพิ่มเซิร์ฟเวอร์ด้วยคำเชิญหรือ ID"
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "เซิร์ฟเวอร์เพิ่มเติม {count} แห่ง"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "พรีเมียม: เพิ่มอีก {count} ที่"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "รายการ"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "เซิร์ฟเวอร์ที่ถูกบล็อกหรืออนุญาต เซิร์ฟเวอร์ที่ยืนยันแล้ว เล็ก ใหญ่ 18+ และคำเชิญส่วนตัว"
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "รายการบล็อก: {block} · รายการอนุญาต: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "รายการเซิร์ฟเวอร์"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "บล็อกทั้งหมด"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "รายการอนุญาต"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "รายการบล็อก"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "ปิดใช้งาน"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "เลือกโหมด"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "เซิร์ฟเวอร์อื่น"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "คำเชิญเพื่อนและกลุ่มส่วนตัว"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "คำเชิญเพื่อนและกลุ่ม"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "จัดการต่างจากคำเชิญเซิร์ฟเวอร์"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "“บล็อกลิงก์” (Automod › ลิงก์) บล็อกคำเชิญอยู่แล้ว หากต้องการอนุญาตบางคำเชิญ ให้เลือกรายการและเปิดตัวกรองนี้"
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "บทลงโทษสำหรับข้อความที่ถูกลบ"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "ข้อความที่ไม่ผ่านทุกข้อความจะถูกลบ บทลงโทษใช้ไม่เกินหนึ่งครั้งต่อนาทีต่อสมาชิก แท็กที่ไม่ผ่านจะถูกกักกัน และปลดเมื่อสมาชิกถอดแท็กออก"
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "ลบข้อความเท่านั้น"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "เลือกบทลงโทษ"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "คำเชิญไปยังเซิร์ฟเวอร์ที่ Discord ทำเครื่องหมาย 18+ โดยไม่นับในรายการ"
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "เซิร์ฟเวอร์ 18+"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "ไม่รวม"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "รวมไว้"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "คำเชิญไปยังเซิร์ฟเวอร์ที่มีสมาชิกมากกว่า {members} คน (ปรับแต่งได้ด้วยพรีเมียม {icon}) โดยไม่นับในรายการ"
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "เซิร์ฟเวอร์ที่มีสมาชิกมากกว่า {members} คน"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "คำเชิญไปยังเซิร์ฟเวอร์ที่มีสมาชิกน้อยกว่า {members} คน (ปรับแต่งได้ด้วยพรีเมียม {icon}) โดยไม่นับในรายการ"
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "เซิร์ฟเวอร์ที่มีสมาชิกน้อยกว่า {members} คน"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "คำเชิญไปยังเซิร์ฟเวอร์ที่ Discord ยืนยันแล้ว (แบรนด์ ผู้จัดพิมพ์ ครีเอเตอร์) และเซิร์ฟเวอร์ทางการ โดยไม่นับในรายการ"
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "เซิร์ฟเวอร์ที่ยืนยันแล้ว"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "การอ้างถึงเซิร์ฟเวอร์อื่น"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "เปิดใช้งานแล้ว"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "ปิดใช้งานแล้ว"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "เซิร์ฟเวอร์โฆษณา"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "เซิร์ฟเวอร์พาร์ตเนอร์"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "โดเมนที่อนุญาต (หน้าจอลิงก์)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "ลบลิงก์ย่อและเว็บไซต์การพนัน เว็บไซต์หาคู่ หรือเว็บไซต์ละเมิดลิขสิทธิ์"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "การดำเนินการแยกตามประเภทลิงก์"
   }
 }

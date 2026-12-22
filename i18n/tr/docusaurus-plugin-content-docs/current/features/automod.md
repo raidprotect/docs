@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtect'in Automod'u Discord AutoMod'unu (mention spam'i, spam, işaretli kelimeler, kendi kelimeleriniz, regex'ler, hazır kurallar ve üye adları) ayarlar; dolandırıcılık görsellerini, reddedilen uzantılardaki dosyaları ve diğer Discord sunucularına yapılan göndermeleri otomatik olarak kaldırır: davetler, iletilen mesajlar, kanal veya etkinlik bağlantıları ve sunucu etiketleri."
+description: "RaidProtect'in Automod'u Discord AutoMod'unu (mention spam'i, spam, işaretli kelimeler, kendi kelimeleriniz, regex'ler, hazır kurallar ve üye adları) ayarlar, bağlantıları tarar; dolandırıcılık görsellerini, reddedilen uzantılardaki dosyaları ve diğer Discord sunucularına yapılan göndermeleri otomatik olarak kaldırır: davetler, iletilen mesajlar, kanal veya etkinlik bağlantıları ve sunucu etiketleri."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtect'in **Automod**'u, istenmeyen bir içerik gönderilir gönderilmez onu otomatik olarak kaldıran filtreleri bir araya getirir. Her filtrenin, mesajın yazarı için kendi yaptırımı vardır.
 
-Filtreler Görseller, Dosyalar, Mesajlar, Diğer sunucular, Üye profilleri, ardından Discord filtreleri sırasıyla listelenir.
+Filtreler Görseller, Dosyalar, Bağlantılar, Mesajlar, Diğer sunucular, Üye profilleri, ardından Discord filtreleri sırasıyla listelenir.
 
 Açmak için:
 
@@ -73,6 +73,98 @@ Silinen her mesaj; ilgili dosya, kanal ve uzantıyla birlikte [moderasyon loglar
 
 Ekranın altında, dosyaları her zaman geçen rolleri ve üyeleri seçmek için “**İstisnalar**” yanındaki “**Düzenle**”ye tıklayın, her seçici için en fazla 25. Bir kanal için bunun yerine ona [kendi kuralını](#files-channels) verin.
 
+## 🌐 Bağlantılar {#links}
+
+**Bağlantılar** ekranı, mesajlarda paylaşılan bağlantılarla ilgili her şeyi bir araya getirir: bağlantıları engellemek, taramak, davetleri ayıklamak ve tek bir izin verilen alan adları listesi.
+
+İki yol var:
+
+- **[Bağlantıları engelleme](#links-block)**: izin verdikleriniz dışında tüm bağlantılar reddedilir.
+- **[Bağlantıları tarama](#links-scan)**: bağlantılar geçer, RaidProtect yalnızca sorunlu olanları siler.
+
+İkisini birden etkinleştirebilirsiniz: bu durumda tarama, engellemenin geçirdiklerini kontrol eder (muaf roller ve kanallar, izin verilen alan adları).
+
+Açmak için Automod'da “**Bağlantılar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+
+<Settings start="links" />
+
+### Bağlantıları engelleme {#links-block}
+
+Discord, [izin verilen alan adlarınıza](#links-domains) gidenler dışında, bağlantı içeren her mesajı gönderilmeden önce reddeder. Bu, Mesajlar bölümündeki “**Bağlantılar**” [hazır kuralıdır](#rules-catalog): aynı ayarlara sahiptir (istisnalar, yazara gösterilen mesaj, yaptırım) ve “**Kaydet**” düğmesine tıkladığınızda Discord'a gönderilir.
+
+Discord'un seçicisinden gönderilen bir GIF bağlantı sayılır. GIF'lerin geçmesi için izin verilen alan adlarına `tenor.com` ekleyin.
+
+### Bağlantı taraması {#links-scan}
+
+RaidProtect, kısaltılmış ya da `https://` olmadan yazılmış olsa bile paylaşılan her bağlantıyı gittiği yere kadar izler ve kötü amaçlı site listeleriyle karşılaştırır. Düzenlenen mesajlar da kontrol edilir. Tarama varsayılan olarak devre dışıdır:
+
+1. Bağlantılar ekranında “**Bağlantı taraması**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+2. Sağ üstteki anahtarla etkinleştirin.
+3. “**Silinen bağlantılar**” bölümünde RaidProtect'in neleri sileceğini işaretleyin.
+4. “**İşlem**” bölümünde ardından ne olacağını seçin.
+
+<Settings start="linkScan" />
+
+| Bağlantı türü | Neleri kapsar | Başlangıçta |
+| --- | --- | --- |
+| **Tehlikeli bağlantılar** | Kimlik avı, dolandırıcılık, virüs ya da üyelerin IP adresini kaydeden IP logger. | Silinir |
+| **Şüpheli bağlantılar** | Bilinen bir siteyi taklit eder ya da olağan dışı biçimde yönlendirir. Kanıt yoktur: site dürüst olabilir. | Bildirilir |
+| **Yetişkin siteleri** | Pornografi ve erotizm. | Geçer |
+| **Rahatsız edici siteler (gore)** | Gerçek şiddet, yaralanmalar. | Geçer |
+| **Kumar** <span className="badge-premium">Premium</span> | Çevrim içi kumarhaneler ve bahis. | Geçer |
+| **Flört siteleri** <span className="badge-premium">Premium</span> | Tinder, Badoo, Meetic ve diğer flört siteleri. | Geçer |
+| **Korsanlık** <span className="badge-premium">Premium</span> | Yasa dışı paylaşılan filmler, diziler, oyunlar ve yazılımlar. | Geçer |
+| **Kısaltılmış bağlantılar ve yönlendirmeler** <span className="badge-premium">Premium</span> | bit.ly ve benzerleri ya da başka bir siteye götüren bağlantı. | Geçer |
+
+İşaretini kaldırdığınız tehlikeli veya şüpheli bir bağlantı ekibinize yine de bildirilir. Yetişkin siteleri ve rahatsız edici siteler 18+ kanallarda izinli kalır. Kısaltılmış bir bağlantı her zaman izlenir: tehlikeli bir siteye götürüyorsa, Premium olmadan da tehlikeli bağlantı olarak işlenir.
+
+### İşlem {#links-action}
+
+İşlem, işaretlenen tüm bağlantılar için geçerlidir:
+
+- “**Yalnızca mesaj silinir**”: mesaj kaybolur, yaptırım uygulanmaz.
+- “**Sil ve uyarı gönder**”: mesaj kaybolur ve ekibiniz yaptırımı [uyarıdan](#links-alerts) seçer.
+- **Bir yaptırım**: mesaj kaybolur ve yazarına, seçtiğiniz süreyle otomatik olarak yaptırım uygulanır. Bir üye dakikada en fazla bir yaptırım alır.
+
+Silinen bir mesajın yazarı, kanalda 8 saniye sonra silinen kısa bir mesajla bilgilendirilir. Bunu “**Uyarılar**” bölümünden kapatabilirsiniz.
+
+### Uyarılar {#links-alerts}
+
+Her uyarı bir [bildirimdir](./reports.md): bağlantıyı, götürdüğü adresi ve nedeni gösterir. Ekibiniz uyarıyı ele alır, bir yaptırım seçer, “**Mesajı sil**” ile mesajı siler ya da “**Bu alan adına izin ver**” ile sitenin bundan sonra geçmesini sağlar.
+
+Mesajı silmek için **Mesajları Yönet** izni, bir alan adına izin vermek için **Sunucuyu Yönet** izni gerekir.
+
+Uyarılar [bildirim kanalınıza](./reports.md#config-channel), yoksa moderasyon loglarınıza gelir. Başka bir kanal veya bahsedilecek rolü seçmek ya da kimseden bahsetmemek için “**Uyarılar**” yanındaki “**Düzenle**” düğmesine tıklayın. En fazla 5 dakikada bir bahsetme gönderilir.
+
+### İzin verilen alan adları {#links-domains}
+
+Alt alan adları dahil, hem engelleme hem de tarama için tek bir liste geçerlidir. Alan adlarını `ornek.com` gibi, her satıra bir tane ya da virgülle ayırarak yazın. Her değişiklik hemen uygulanır.
+
+İzin verilen bir alan adı tarama tarafından asla silinmez. Kötü amaçlı site listelerinden birinde yer alıyorsa bir uyarı alırsınız. Başka bir siteye yönlendiriyorsa gidilen site kontrol edilir.
+
+**Sınırlar:** 25 alan adı, [Premium](/tr/premium) ile 100.
+
+### Davetler {#links-invites}
+
+Discord davetleri [Diğer sunucular](#servers) bölümünde ayarlanır; Bağlantılar ekranı da onlara ne olduğunu hatırlatır. “**Bağlantıları engelle**” etkinken:
+
+- Diğer sunucular davetleri bir listeyle ayıklıyorsa engelleme onları geçirir ve kararı listeleriniz verir;
+- aksi halde diğer bağlantılar gibi engellenirler.
+
+Bağlantılar kuralındaki “**Davetleri de engelle**” seçeneği, listelerinizin kabul ettikleri dahil tüm davetleri reddeder.
+
+### Bağlantı test etme {#links-test}
+
+Tarama ekranının altında “**Bağlantı test et**” düğmesine tıklayın ve adresi yapıştırın: RaidProtect bağlantıyı izler ve hiçbir şey silmeden ona ne yapacağını söyler.
+
+### İstisnalar {#links-ignored}
+
+Tarama varsayılan olarak ne ekibinizi (**Sunucuyu Yönet** veya **Mesajları Yönet** izinleri) ne de botları kontrol eder. “**İstisnalar**” bölümünde, sunucu sahibi hariç, onları dahil edebilir ve bağlantıları her zaman geçen kanalları, rolleri ve üyeleri seçebilirsiniz. Bir bota asla yaptırım uygulanmaz, yalnızca mesajı silinir.
+
+### Gelişmiş ayarlar <span className="badge-premium">Premium</span> {#links-advanced}
+
+[Premium](/tr/premium) ile her bağlantı türünün kendi işlemi olur: bildir, sil, sil ve uyar ya da sil ve yaptırım uygula. 18+ kanallarda izin verilen temaları da siz seçersiniz.
+
 ## ✉️ Mesajlar {#rules}
 
 **Mesajlar** kuralları, mesajlardaki kelimeleri, regex'leri ya da RaidProtect'in [hazır kurallarını](#rules-catalog) engeller. [Discord filtreleri](#discord) gibi Discord'un AutoMod'undan geçerler: mesaj gönderilmeden önce engellenir.
@@ -104,11 +196,12 @@ RaidProtect bu kuralları sizin için yazar ve güncel tutar:
 
 | Kural | Engelledikleri |
 | --- | --- |
-| **Yerel emojiler** | Bayraklar dahil Unicode emojiler (😀, 🎉…). Sunucuların özel emojileri geçer. |
+| **Yerel emojiler** | Bayraklar dahil Unicode emojiler (😀, 🎉…). Sunucuların özel emojileri ve “**İzin verilen emojiler**” bölümüne eklediğiniz emojiler geçer. |
 | **İzin verilen alfabeler** | Seçilenlerden başka bir alfabeyle yazılan mesajlar (Latin, Kiril, Yunan, İbrani, Arap, Korece, Japonca, Çince, Tay, Hint). Rakamlar, noktalama işaretleri ve emojiler her zaman geçer. |
 | **Zalgo** | Üst üste yığılmış aksanlarla aşırı yüklenmiş ve komşu mesajlara taşan metin. |
 | **Görünmez karakterler** | Filtreleri atlatmak ya da boş mesaj göndermek için kullanılan görünmez boşluklar. |
-| **Bağlantılar** | Gizli bağlantılar ve dolandırıcılıkta en çok kullanılan alan adı uzantılarına `https://` olmadan yazılmış bağlantılar (`.top`, `.cfd`, `.sbs`, `.xin`…) dahil, bağlantı içeren mesajlar. Seçicideki GIF'ler ve Discord bağlantıları da bunlara girer: geçmeleri için izin verilen kelimelere `*tenor.com*` ya da `*discord.com/channels*` ekleyin. |
+| **Bağlantılar** | Gizli bağlantılar ve dolandırıcılıkta en çok kullanılan alan adı uzantılarına `https://` olmadan yazılmış bağlantılar (`.top`, `.cfd`, `.sbs`, `.xin`…) dahil, bağlantı içeren mesajlar. [Bağlantılar](#links-block) ekranından da etkinleştirilir ve [izin verilen alan adlarınıza](#links-domains) uyar. |
+| **Davetler** | Sunucunuzun özel adresi dışındaki tüm Discord davetleri. [Diğer sunucular](#servers-working) bölümündeki “**Tümü reddedilir**” moduyla da etkinleştirilir. |
 | **Biçimlendirme** | Seçilen biçimlendirme: büyük başlıklar, küçük metin, alıntılar, listeler, kod blokları, spoiler'lar, gizli bağlantılar. |
 
 Bir kuralın yeni bir sürümü olduğunda “**Sürüm**” satırı bunu belirtir. Premium olmadan “**Güncelle**” düğmesine tıklayın. [Premium](/tr/premium) ile kural son sürüme kendiliğinden geçer.
@@ -119,7 +212,7 @@ Ayarlamak için “**Bir kuralı düzenle…**” menüsünde bir kurala tıklay
 
 | Ayar | Etki |
 | --- | --- |
-| “**İzin verilen kelimeler ve istisnalar**” | İzin verilen kelimeler, engellenen bir kelime içerseler bile kuralı asla tetiklemez: en fazla 100, her biri en fazla 60 karakter, `*` jokerleri kabul edilir. İstisnalar, mesajları geçen roller ile kanallar veya kategorilerdir (her birinden en fazla 25). Bir kategori tüm kanallarını kapsar. Discord kural başına 20 rol kabul eder: bunun ötesinde kuralın [RaidProtect tarafından uygulanması](#rules-raidprotect) gerekir. Tek bir üye muaf tutulamaz. |
+| “**İzin verilen kelimeler ve istisnalar**” | İzin verilen kelimeler, engellenen bir kelime içerseler bile kuralı asla tetiklemez: en fazla 100, her biri en fazla 60 karakter, `*` jokerleri kabul edilir. Zalgo, Görünmez karakterler ve Biçimlendirme kurallarında izin verilen kelime bulunmaz. İstisnalar, mesajları geçen roller ile kanallar veya kategorilerdir (her birinden en fazla 25). Bir kategori tüm kanallarını kapsar. Discord kural başına 20 rol kabul eder: bunun ötesinde kuralın [RaidProtect tarafından uygulanması](#rules-raidprotect) gerekir. Tek bir üye muaf tutulamaz. |
 | “**Ad, mesaj ve neden**” | Kuralın adı, engellenen mesajın yazarına Discord'unki yerine gösterilen mesaj ve yaptırımlara eklenen neden. Kurala özel bir mesaj, Discord'un 6 kuralından birini kullanır; bu kural yalnızca aynı mesaja sahip kurallarla paylaşılır. |
 | “**Yaptırım**” | Kural bir mesajı engellediğinde uygulanan RaidProtect yaptırımı. Yeni bir kural 10 dakikalık bir timeout ile başlar. “**Yok, yalnızca mesaj engellenir**” yaptırım uygulamaz. Birden fazla kural aynı mesajı engellerse en ağır yaptırım uygulanır. |
 | “**Örnekler**” | Kuralın engellemesi gereken mesajlar ve geçirmesi gereken, onlara yakın başka mesajlar. Her listede en fazla 10. Geçirilmesi gereken bir mesaj engellendiğinde ekran, buna neden olan kelimeyi ya da regex'i belirtir. |
@@ -178,6 +271,7 @@ RaidProtect'ten yönetmek için “**Bir kuralı devral…**” menüsünden bir
 - “**Devre dışı**”: hiçbir şey filtrelenmez.
 - “**Kara liste**”: listedeki sunucular reddedilir, diğerleri geçer.
 - “**Beyaz liste**”: yalnızca listedeki sunucular geçer, diğerlerinin hepsi reddedilir.
+- “**Tümü reddedilir**”, yalnızca davetler için: Discord, listelerinizi dikkate almadan her daveti gönderilmeden önce reddeder. Bu, “**Davetler**” [hazır kuralıdır](#rules-catalog).
 
 | Davranış | Reddedilirse ne olur |
 |---|---|
@@ -376,6 +470,10 @@ Değişiklikler kaydettiğinizde Discord'a gönderilir.
 Discord, sunucu başına her türden yalnızca bir filtreye izin verir. Sunucu ayarlarında zaten bir tane ayarladıysanız RaidProtect onu ayarları ve adıyla devralır: onu düzenler, asla değiştirmez.
 
 ## Sık sorulan sorular {#faq}
+
+### Discord sunucumda bağlantıları nasıl engellerim?
+
+`/settings` > Koruma > Automod > Bağlantılar bölümünde “**Bağlantıları engelle**” seçeneğini etkinleştirin, [izin verilen alan adlarınızı](#links-domains) ekleyin ve kaydedin. Bağlantıların geçmesini ve yalnızca tehlikeli olanların silinmesini istiyorsanız bunun yerine [bağlantı taramasını](#links-scan) etkinleştirin.
 
 ### Ortaklarım davetlerini hâlâ paylaşabilir mi?
 

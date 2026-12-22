@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Varaa puhelu"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Suodattimet, jotka poistavat ei-toivotut viestit automaattisesti, kuten tunnetut huijauskuvat. Jokaisella suodattimella on oma rangaistuksensa tekijälle."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Hälytä"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Viesti jää näkyviin, hälytys lähetetään hälytyskanavallesi."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Poista"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Poista ja hälytä"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Viesti poistetaan, ja tiimisi valitsee rangaistuksen hälytyksestä."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Viesti poistetaan ilman rangaistusta."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Poista ja rankaise"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Viesti poistetaan ja sen lähettäjä saa listan alla valitun rangaistuksen."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Sallittu 18+-kanavilla."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "Rastitettua aihetta ei poisteta eikä siitä hälytetä ikärajoitetulla kanavalla."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Sallittu 18+-kanavilla"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Ei sallittuja aiheita"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Sallittu 18+-kanavilla: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Valitse, mitä kullekin linkkityypille tehdään. Linkki, joka ei ole missään listassa, menee läpi."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Yksi toiminto linkkityyppiä kohti ja 18+-kanavilla sallitut aiheet."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Lisäasetukset"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Ei linkkejä"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Lyhennettyjen linkkien sekä rahapeli-, treffi- ja piratismisivustojen poistaminen ja jokaisen linkkityypin säätäminen vaatii premiumin. Vaaralliset ja epäilyttävät linkit sekä aikuissivustot ja järkyttävät sivustot pysyvät ilmaisina, myös uudelleenohjauksen takana."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Lisäasetukset"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Tyhjä: ilmoituskanava, muuten moderointilokit, ilman mainintaa."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Hälytyskanava"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Kanava: {channel} (ilmoituskanava)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Maininta: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Muu maininta"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Hälytykset"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Älä mainitse ketään"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Lyhyt viesti kanavalle, poistuu 8 sekunnin kuluttua"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Poistettu viesti"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Kerro jäsenelle"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Jäsenelle, jonka viesti poistetaan, kerrotaan siitä kanavalla."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Tyhjä: ilmoitusten maininta. Enintään yksi maininta 5 minuutin välein."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Mainittava rooli"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Estää linkin sisältävät viestit, paitsi sallittuihin verkkotunnuksiisi vievät. Valitsimen GIF lasketaan linkiksi: salli `tenor.com`, niin GIFit pääsevät läpi."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord estää jokaisen linkin sisältävän viestin, paitsi sallittuihin verkkotunnuksiisi vievät. Tämä on viestien ”Linkit”-sääntö."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Myös ne, jotka ”Muut palvelimet” -listasi hyväksyvät."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "”Muut palvelimet” käsittelee ne listojesi mukaan: tämä sääntö ei estä niitä."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Estä myös kutsut"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "Jos haluat sallia joitakin, ota käyttöön ”Muut palvelimet” ja valitse lista: tämä sääntö ei enää estä niitä."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Estä linkit"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Rastita, mitä RaidProtect poistaa. Hälytetään poistamatta: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Poistetut linkit"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Ei poistettavia linkkejä"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Kaksi tapaa: estä kaikki linkit paitsi sallimasi, tai päästä ne läpi ja poista vain vaaralliset. Yhdessä käytettäessä analyysi tarkistaa vain ne, jotka esto päästää läpi."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "Yksi per rivi tai pilkuin erotettuina, enintään {max}. Myös aliverkkotunnukset menevät läpi."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Sallitut verkkotunnukset"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Koskevat estämistä ja analyysia, aliverkkotunnukset mukaan lukien. Jokainen muutos tulee voimaan heti."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "”Estä linkit” päästää nämä verkkotunnukset läpi, eikä analyysi koskaan poista niitä. Jos jokin niistä on haitallisten sivustojen listalla, saat hälytyksen; jos se ohjaa muualle, sen määränpää tarkistetaan."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Sallitut verkkotunnukset ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Tietojenkalastelu, huijaus, virus tai IP logger (Grabify…), joka tallentaa jäsenten IP-osoitteen."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Vaaralliset linkit"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic ja muut treffisivustot."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Treffisivustot"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Nettikasinot ja vedonlyönti."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Rahapelit"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Todellinen väkivalta ja vammat."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Järkyttävät sivustot (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Pornografia ja eroottinen sisältö."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Aikuissivustot"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Laittomasti jaetut elokuvat, sarjat, pelit ja ohjelmistot."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Piratismi"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly ym. tai toiselle sivustolle vievä linkki. Seurataan ja tarkistetaan aina, rastilla tai ilman."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Lyhytlinkit ja uudelleenohjaukset"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Jäljittelee tunnettua sivustoa tai ohjaa poikkeavasti. Ei todiste: sivusto voi olla rehellinen."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Epäilyttävät linkit"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Kaikki viesteissä lähetettyihin linkkeihin liittyvä."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Vain sallittujen listalla olevat palvelimet"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Estetty muiden linkkien mukana"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "Ne säädetään kohdassa ”Muut palvelimet”: estolista, sallittujen lista tai kaikki estetty."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "”Estä linkit” pysäyttää ne. Jos haluat sallia joitakin, ota käyttöön ”Muut palvelimet” ja valitse lista."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "”Estä linkit” päästää ne läpi: ”Muut palvelimet” lajittelee ne listojesi mukaan."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Kutsut"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Kaikki sallittu"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Linkit"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Niiden ja webhookien viestit, joista ei koskaan rangaista"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Botit"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Tarkista myös"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Tiimiäsi ja botteja ei tarkisteta."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Palvelinta tai viestejä hallinnoivat jäsenet, omistajaa lukuun ottamatta"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Tiimisi"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Poista ja lähetä hälytys"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Tiimisi valitsee rangaistuksen hälytyksestä."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Toiminto"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Mitä RaidProtect tekee yllä valituille linkeille. Jäsen saa enintään yhden rangaistuksen minuutissa."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Vain viesti poistetaan"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Valitse toiminto"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect seuraa jokaisen lähetetyn linkin, myös lyhennetyn tai ilman ”https://”-alkua kirjoitetun, ja vertaa sitä haitallisten sivustojen listoihin. Tiimisi ja bottien linkkejä ei tarkisteta, ellet valitse niin poikkeuksissa."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Seuraa jokaisen linkin määränpäähän asti ja vertaa sitä haitallisten sivustojen listoihin."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Linkkien analyysi"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "”Estä linkit” on käytössä: analyysi tarkistaa vain sen läpäisemät linkit (poikkeusroolit ja -kanavat, sallitut verkkotunnukset)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Linkkien analyysi"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Estäminen, analyysi, kutsut ja sallitut verkkotunnukset"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Testaa linkkiä"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect seuraa linkin ja kertoo, mitä se tekisi sille, poistamatta mitään."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Linkki"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Testaa linkkiä"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Linkit"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Poista sääntö"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Poikkeuksena olevien roolien viestit ja poikkeuksena olevien kanavien viestit menevät läpi."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Poikkeukset"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Ei yhtään"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Viestit"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, sääntö ”{rule}”"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord estää viestin ennen lähetystä."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Ota se käyttöön, niin se siirtyy Discordille tallennettaessa."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Pois käytöstä"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Rangaistus"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Annetaan, kun sääntö estää viestin."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Ei mitään, vain viesti estetään"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Valitse rangaistus"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Säännön oma viesti vie sille oman Discord-säännön, jonka se jakaa vain samaa viestiä käyttävien sääntöjen kanssa."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Viesti: Discordin oma"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Nimi, viesti ja syy"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Syy: säännön nimi"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Lisää palvelimia"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Liitä yksi tai useampi kutsu"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Kohdistuu viesteihin, jotka viittaavat toiseen palvelimeen: kutsu, välitetty viesti tai kanavalinkki, näkyvillä oleva palvelimen tagi. Voit kunkin kohdalla estää tiettyjä palvelimia (estolista) tai hyväksyä vain tietyt (sallittujen lista). Oma palvelimesi pääsee aina läpi, eikä tiimiäsi koskaan kohdisteta."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Rangaistuksen kesto"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Ohitetut kanavat ja kategoriat"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Ketjut mukaan lukien; kategoria kattaa kaikki kanavansa. Enintään 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Poikkeukset"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Valitse kanavia tai kategorioita"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Ohitetut roolit"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Näitä rooleja kantavan jäsenen viestit menevät läpi. Enintään 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Valitse rooleja"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Kanavat, roolit ja jäsenet, jotka tämä sääntö päästää läpi."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "{channels} kanava(a), {roles} rooli(a), {users} jäsen(tä)"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Poikkeukset"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Ohitetut jäsenet"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Näiden jäsenten viestit menevät läpi. Enintään 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Valitse jäseniä"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Poistaa kaikkien sallittujen listan ulkopuolisten palvelinten välitykset sekä kanava- ja tapahtumalinkit"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Poistaa estolistalla olevan palvelimen välitykset sekä kanava- ja tapahtumalinkit"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Välitetty viesti, kanava- tai tapahtumalinkki"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Välitetyt viestit sekä kanava- ja tapahtumalinkit menevät läpi"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord estää kaikki kutsut ennen lähettämistä, listoistasi riippumatta"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Poistaa kutsut kaikille palvelimille, jotka eivät ole sallittujen listalla"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Poistaa kutsut estolistalla olevalle palvelimelle"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Kutsu"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Kutsut menevät läpi"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Karanteeni kaikista sallittujen listan ulkopuolisista tageista"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Karanteeni estolistalla olevan palvelimen tagista"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Näkyvä palvelimen tagi"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Palvelimen tageja ei valvota"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Sallittujen lista ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Sallittujen lista: lisää tai poista"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Estolista ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Estolista: lisää tai poista"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Palvelimet, jotka kukin tähän listaan asetettu toiminto estää (estolista) tai hyväksyy (sallittujen lista). Lisää palvelin kutsun tai tunnisteen avulla."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "{count} lisäpalvelinta"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Premium: {count} paikkaa lisää"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Listat"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Estetyt tai hyväksytyt palvelimet, vahvistetut, pienet ja suuret palvelimet, 18+ ja yksityiskutsut."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Estolista: {block} · Sallittujen lista: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Palvelinlistat"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Kaikki estetty"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Sallittujen lista"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Estolista"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Pois käytöstä"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Valitse tila"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Muut palvelimet"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Kaveri- ja ryhmäkutsut"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Kaveri- ja ryhmäkutsut"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Käsitellään eri tavalla kuin palvelinkutsut"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "”Estä linkit” (AutoMod › Linkit) pysäyttää kutsut jo. Jos haluat sallia joitakin, valitse lista ja ota tämä suodatin käyttöön."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Poistettujen viestien rangaistus"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Jokainen hylätty viesti poistetaan; rangaistus annetaan enintään kerran minuutissa jäsentä kohti. Hylätty tagi aiheuttaa karanteenin, joka päättyy heti, kun jäsen poistaa tagin."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Vain viesti poistetaan"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Valitse rangaistus"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Kutsut Discordin 18+ merkitsemälle palvelimelle, laskematta listaan."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "18+ palvelimet"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Ei mukana"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Ota mukaan"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Kutsut palvelimelle, jolla on yli {members} jäsentä (muokattavissa premiumilla {icon}), laskematta listaan."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Yli {members} jäsenen palvelimet"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Kutsut palvelimelle, jolla on alle {members} jäsentä (muokattavissa premiumilla {icon}), laskematta listaan."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Alle {members} jäsenen palvelimet"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Kutsut Discordin vahvistamalle palvelimelle (brändit, julkaisijat, sisällöntuottajat) ja sen virallisille palvelimille, laskematta listaan."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Vahvistetut palvelimet"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Viittaukset muihin palvelimiin"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Käytössä"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Pois käytöstä"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Mainospalvelin"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Kumppanipalvelin"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Sallitut verkkotunnukset (Linkit-näkymä)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Lyhytlinkkien sekä rahapeli-, treffi- ja piratismisivustojen poisto"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Oma toiminto kullekin linkkityypille"
   }
 }

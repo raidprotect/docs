@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "Automod của RaidProtect cấu hình AutoMod của Discord (spam nhắc tên, spam, từ bị gắn cờ, từ của riêng bạn, regex và quy tắc dựng sẵn, tên thành viên) và tự động gỡ các hình ảnh lừa đảo, các tệp có phần mở rộng bị từ chối và các tham chiếu đến máy chủ Discord khác: lời mời, tin nhắn được chuyển tiếp, liên kết kênh hoặc sự kiện và tag máy chủ."
+description: "Automod của RaidProtect cấu hình AutoMod của Discord (spam nhắc tên, spam, từ bị gắn cờ, từ của riêng bạn, regex và quy tắc dựng sẵn, tên thành viên), phân tích các liên kết và tự động gỡ các hình ảnh lừa đảo, các tệp có phần mở rộng bị từ chối và các tham chiếu đến máy chủ Discord khác: lời mời, tin nhắn được chuyển tiếp, liên kết kênh hoặc sự kiện và tag máy chủ."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** của RaidProtect gom các bộ lọc tự động gỡ nội dung không mong muốn ngay khi nó được đăng. Mỗi bộ lọc có hình phạt riêng cho tác giả tin nhắn.
 
-Các bộ lọc được hiển thị theo thứ tự Hình ảnh, Tệp, Tin nhắn, Máy chủ khác, Hồ sơ thành viên, rồi Bộ lọc của Discord.
+Các bộ lọc được hiển thị theo thứ tự Hình ảnh, Tệp, Liên kết, Tin nhắn, Máy chủ khác, Hồ sơ thành viên, rồi Bộ lọc của Discord.
 
 Để mở nó:
 
@@ -73,6 +73,98 @@ Mỗi tin nhắn bị xóa đều được ghi trong [nhật ký kiểm duyệt]
 
 Ở cuối màn hình, nhấp vào “**Chỉnh sửa**” bên cạnh “**Ngoại lệ**” để chọn các vai trò và thành viên có tệp luôn được qua, tối đa 25 cho mỗi bộ chọn. Với một kênh, hãy đặt cho nó [quy tắc riêng](#files-channels).
 
+## 🌐 Liên kết {#links}
+
+Màn hình **Liên kết** gom mọi thứ liên quan đến liên kết được đăng trong tin nhắn: chặn, phân tích, phân loại lời mời, và một danh sách tên miền được phép duy nhất.
+
+Có hai cách làm:
+
+- **[Chặn liên kết](#links-block)**: mọi liên kết đều bị từ chối, trừ những liên kết bạn cho phép.
+- **[Phân tích liên kết](#links-scan)**: các liên kết được cho qua, và RaidProtect chỉ xóa những liên kết có vấn đề.
+
+Bạn có thể bật cả hai: khi đó, tính năng phân tích kiểm tra những gì tính năng chặn cho qua (vai trò và kênh được miễn trừ, tên miền được phép).
+
+Để mở màn hình này, nhấp vào “**Cấu hình**” bên cạnh “**Liên kết**” trong Automod.
+
+<Settings start="links" />
+
+### Chặn liên kết {#links-block}
+
+Discord từ chối mọi tin nhắn chứa liên kết trước khi gửi, trừ liên kết đến các [tên miền được phép](#links-domains) của bạn. Đây là [quy tắc dựng sẵn](#rules-catalog) “**Liên kết**” của mục Tin nhắn: nó có cùng các cài đặt (ngoại lệ, thông báo cho tác giả, hình phạt) và được gửi tới Discord khi bạn nhấp vào “**Lưu**”.
+
+GIF từ bộ chọn của Discord được tính là liên kết. Hãy thêm `tenor.com` vào các tên miền được phép để cho GIF qua.
+
+### Phân tích liên kết {#links-scan}
+
+RaidProtect lần theo từng liên kết được đăng đến tận đích, kể cả khi nó được rút gọn hoặc viết không có `https://`, và đối chiếu với các danh sách trang web độc hại. Các tin nhắn bị sửa cũng được kiểm tra. Tính năng phân tích mặc định tắt:
+
+1. Trong màn hình Liên kết, nhấp vào “**Cấu hình**” bên cạnh “**Phân tích liên kết**”.
+2. Bật tính năng bằng công tắc ở phía trên bên phải.
+3. Trong “**Liên kết bị xóa**”, đánh dấu những gì RaidProtect sẽ xóa.
+4. Trong “**Hành động**”, chọn điều xảy ra tiếp theo.
+
+<Settings start="linkScan" />
+
+| Loại liên kết | Nội dung | Ban đầu |
+| --- | --- | --- |
+| **Liên kết nguy hiểm** | Phishing, lừa đảo, virus, hoặc IP logger, công cụ ghi lại địa chỉ IP của thành viên. | Bị xóa |
+| **Liên kết đáng ngờ** | Bắt chước một trang web nổi tiếng hoặc chuyển hướng bất thường. Không có bằng chứng: trang web có thể vẫn đàng hoàng. | Được báo |
+| **Trang web người lớn** | Khiêu dâm và gợi dục. | Được qua |
+| **Trang web gây sốc (máu me)** | Bạo lực có thật, thương tích. | Được qua |
+| **Cờ bạc** <span className="badge-premium">Premium</span> | Sòng bạc và cá cược trực tuyến. | Được qua |
+| **Trang hẹn hò** <span className="badge-premium">Premium</span> | Tinder, Badoo, Meetic và các trang hẹn hò khác. | Được qua |
+| **Vi phạm bản quyền** <span className="badge-premium">Premium</span> | Phim, series, trò chơi và phần mềm được chia sẻ trái phép. | Được qua |
+| **Liên kết rút gọn và chuyển hướng** <span className="badge-premium">Premium</span> | bit.ly và các dịch vụ tương tự, hoặc liên kết dẫn đến một trang web khác. | Được qua |
+
+Liên kết nguy hiểm hoặc đáng ngờ mà bạn bỏ đánh dấu vẫn được báo cho đội ngũ của bạn. Trang web người lớn và trang web gây sốc vẫn được phép trong các kênh 18+. Liên kết rút gọn luôn được lần theo: nếu nó dẫn đến một trang web nguy hiểm, nó được xử lý như một liên kết nguy hiểm, không cần Premium.
+
+### Hành động {#links-action}
+
+Hành động áp dụng cho mọi liên kết được đánh dấu:
+
+- “**Chỉ xóa tin nhắn**”: tin nhắn biến mất, không kèm hình phạt.
+- “**Xóa và gửi cảnh báo**”: tin nhắn biến mất, và đội ngũ của bạn chọn hình phạt từ [cảnh báo](#links-alerts).
+- **Một hình phạt**: tin nhắn biến mất và tác giả tự động bị xử phạt, với thời lượng do bạn chọn. Mỗi thành viên nhận tối đa một hình phạt mỗi phút.
+
+Tác giả của tin nhắn bị xóa được thông báo trong kênh bằng một tin nhắn ngắn, tự xóa sau 8 giây. Bạn có thể tắt thông báo này trong “**Cảnh báo**”.
+
+### Cảnh báo {#links-alerts}
+
+Mỗi cảnh báo là một [báo cáo](./reports.md): nó hiển thị liên kết, địa chỉ mà liên kết dẫn đến và lý do. Đội ngũ của bạn tiếp nhận cảnh báo, chọn hình phạt, xóa tin nhắn bằng “**Xóa tin nhắn**”, hoặc cho trang web qua trong tương lai bằng “**Cho phép tên miền này**”.
+
+Xóa tin nhắn cần quyền **Quản lý tin nhắn**, cho phép một tên miền cần quyền **Quản lý máy chủ**.
+
+Các cảnh báo đến [kênh báo cáo](./reports.md#config-channel) của bạn, hoặc nhật ký kiểm duyệt nếu bạn không có kênh đó. Nhấp vào “**Chỉnh sửa**” bên cạnh “**Cảnh báo**” để chọn kênh khác, vai trò cần mention, hoặc không mention ai. Mention được gửi tối đa 5 phút một lần.
+
+### Tên miền được phép {#links-domains}
+
+Một danh sách duy nhất dùng cho cả tính năng chặn và phân tích, bao gồm cả tên miền phụ. Hãy viết tên miền theo dạng `example.com`, mỗi dòng một tên miền hoặc phân tách bằng dấu phẩy. Mỗi thay đổi được áp dụng ngay.
+
+Tính năng phân tích không bao giờ xóa một tên miền được phép. Nếu tên miền có trong một danh sách trang web độc hại, bạn nhận được cảnh báo. Nếu nó chuyển hướng đến một trang web khác, đích đến mới là thứ được kiểm tra.
+
+**Giới hạn:** 25 tên miền, 100 với [Premium](/vi/premium).
+
+### Lời mời {#links-invites}
+
+Lời mời Discord được cấu hình trong [Máy chủ khác](#servers), và màn hình Liên kết nhắc lại cách chúng được xử lý. Khi “**Chặn liên kết**” đang bật:
+
+- nếu Máy chủ khác phân loại lời mời bằng một danh sách, tính năng chặn cho chúng qua và các danh sách của bạn quyết định;
+- nếu không, chúng bị chặn như các liên kết khác.
+
+Tùy chọn “**Chặn cả lời mời**”, trong quy tắc Liên kết, từ chối tất cả lời mời, kể cả những lời mời mà danh sách của bạn chấp nhận.
+
+### Thử một liên kết {#links-test}
+
+Ở cuối màn hình phân tích, nhấp vào “**Thử một liên kết**” và dán địa chỉ: RaidProtect lần theo liên kết và cho bạn biết nó sẽ xử lý ra sao, mà không xóa gì.
+
+### Ngoại lệ {#links-ignored}
+
+Theo mặc định, tính năng phân tích không kiểm tra đội ngũ của bạn (quyền **Quản lý máy chủ** hoặc **Quản lý tin nhắn**) lẫn các bot. Trong “**Ngoại lệ**”, bạn có thể đưa họ vào diện kiểm tra, trừ chủ sở hữu máy chủ, và chọn các kênh, vai trò và thành viên có liên kết luôn được qua. Bot không bao giờ bị xử phạt, chỉ tin nhắn của nó bị xóa.
+
+### Cài đặt nâng cao <span className="badge-premium">Premium</span> {#links-advanced}
+
+Với [Premium](/vi/premium), mỗi loại liên kết có hành động riêng: báo, xóa, xóa và cảnh báo, hoặc xóa và xử phạt. Bạn cũng chọn các chủ đề được phép trong các kênh 18+.
+
 ## ✉️ Tin nhắn {#rules}
 
 Các quy tắc **Tin nhắn** chặn từ, regex hoặc các [quy tắc dựng sẵn](#rules-catalog) của RaidProtect trong tin nhắn. Giống như [Bộ lọc của Discord](#discord), chúng chạy qua AutoMod của Discord: tin nhắn bị chặn trước khi được gửi.
@@ -104,11 +196,12 @@ RaidProtect viết và duy trì các quy tắc này cho bạn:
 
 | Quy tắc | Nó chặn gì |
 | --- | --- |
-| **Emoji gốc** | Emoji Unicode (😀, 🎉…), kể cả cờ. Emoji tùy chỉnh của máy chủ được cho qua. |
+| **Emoji gốc** | Emoji Unicode (😀, 🎉…), kể cả cờ. Emoji tùy chỉnh của máy chủ được cho qua, cũng như những emoji bạn thêm vào “**Emoji được phép**”. |
 | **Bảng chữ cái được phép** | Tin nhắn viết bằng bảng chữ cái khác với những bảng đã chọn (Latinh, Kirin, Hy Lạp, Do Thái, Ả Rập, Hàn, Nhật, Trung, Thái, Ấn Độ). Chữ số, dấu câu và emoji luôn được cho qua. |
 | **Zalgo** | Văn bản bị chồng chất dấu, tràn sang các tin nhắn bên cạnh. |
 | **Ký tự vô hình** | Các khoảng trắng vô hình dùng để lách bộ lọc hoặc gửi tin nhắn trống. |
-| **Liên kết** | Tin nhắn chứa liên kết, kể cả liên kết ẩn và liên kết viết không có `https://` tới các đuôi tên miền bị lừa đảo dùng nhiều nhất (`.top`, `.cfd`, `.sbs`, `.xin`…). GIF từ bộ chọn và liên kết Discord cũng thuộc loại này: thêm `*tenor.com*` hoặc `*discord.com/channels*` vào từ được phép để cho chúng qua. |
+| **Liên kết** | Tin nhắn chứa liên kết, kể cả liên kết ẩn và liên kết viết không có `https://` tới các đuôi tên miền bị lừa đảo dùng nhiều nhất (`.top`, `.cfd`, `.sbs`, `.xin`…). Quy tắc này cũng bật được từ màn hình [Liên kết](#links-block) và tuân theo các [tên miền được phép](#links-domains) của bạn. |
+| **Lời mời** | Mọi lời mời Discord, trừ địa chỉ tùy chỉnh của máy chủ của bạn. Quy tắc này cũng được bật bằng chế độ “**Từ chối tất cả**” của [Máy chủ khác](#servers-working). |
 | **Định dạng văn bản** | Định dạng đã chọn: tiêu đề lớn, chữ nhỏ, trích dẫn, danh sách, khối mã, spoiler, liên kết ẩn. |
 
 Khi một quy tắc có phiên bản mới, dòng “**Phiên bản**” sẽ cho biết. Không có Premium, hãy nhấp vào “**Cập nhật**”. Với [Premium](/vi/premium), quy tắc tự chuyển sang phiên bản mới nhất.
@@ -119,7 +212,7 @@ Nhấp vào một quy tắc trong “**Chỉnh sửa một quy tắc…**” đ�
 
 | Cài đặt | Tác dụng |
 | --- | --- |
-| “**Từ được phép & Ngoại lệ**” | Từ được phép không bao giờ kích hoạt quy tắc, kể cả khi chúng chứa một từ bị chặn: tối đa 100, mỗi từ tối đa 60 ký tự, chấp nhận ký tự đại diện `*`. Ngoại lệ là các vai trò và các kênh hoặc danh mục (tối đa 25 cho mỗi loại) có tin nhắn được cho qua. Một danh mục bao gồm tất cả các kênh của nó. Discord chấp nhận 20 vai trò cho mỗi quy tắc: vượt quá số đó, quy tắc phải do [RaidProtect áp dụng](#rules-raidprotect). Không thể miễn trừ riêng một thành viên. |
+| “**Từ được phép & Ngoại lệ**” | Từ được phép không bao giờ kích hoạt quy tắc, kể cả khi chúng chứa một từ bị chặn: tối đa 100, mỗi từ tối đa 60 ký tự, chấp nhận ký tự đại diện `*`. Các quy tắc Zalgo, Ký tự vô hình và Định dạng văn bản không có từ được phép. Ngoại lệ là các vai trò và các kênh hoặc danh mục (tối đa 25 cho mỗi loại) có tin nhắn được cho qua. Một danh mục bao gồm tất cả các kênh của nó. Discord chấp nhận 20 vai trò cho mỗi quy tắc: vượt quá số đó, quy tắc phải do [RaidProtect áp dụng](#rules-raidprotect). Không thể miễn trừ riêng một thành viên. |
 | “**Tên, thông báo và lý do**” | Tên của quy tắc, thông báo hiển thị cho tác giả của tin nhắn bị chặn thay cho thông báo của Discord, và lý do kèm theo các hình phạt. Một thông báo riêng cho quy tắc sẽ chiếm một trong 6 quy tắc của Discord, chỉ dùng chung với các quy tắc có cùng thông báo. |
 | “**Hình phạt**” | Hình phạt RaidProtect áp dụng khi quy tắc chặn một tin nhắn. Một quy tắc mới bắt đầu với timeout 10 phút. “**Không có, chỉ chặn tin nhắn**” không xử phạt. Nếu nhiều quy tắc chặn cùng một tin nhắn, hình phạt nặng nhất được áp dụng. |
 | “**Ví dụ**” | Những tin nhắn quy tắc phải chặn, và những tin nhắn khác, gần giống, mà nó phải cho qua. Tối đa 10 trong mỗi danh sách. Khi một tin nhắn cần cho qua lại bị chặn, màn hình nêu rõ từ hoặc regex gây ra việc đó. |
@@ -178,6 +271,7 @@ Ba hành vi được chỉnh riêng, mỗi hành vi ở một trong các chế �
 - “**Tắt**”: không lọc gì.
 - “**Danh sách chặn**”: các máy chủ trong danh sách bị từ chối, các máy chủ khác được qua.
 - “**Danh sách cho phép**”: chỉ các máy chủ trong danh sách được qua, tất cả các máy chủ khác bị từ chối.
+- “**Từ chối tất cả**”, chỉ dành cho lời mời: Discord từ chối mọi lời mời trước khi gửi, không xét đến các danh sách của bạn. Đây là [quy tắc dựng sẵn](#rules-catalog) “**Lời mời**”.
 
 | Hành vi | Điều xảy ra nếu bị từ chối |
 |---|---|
@@ -376,6 +470,10 @@ Các thay đổi được gửi đến Discord khi bạn lưu.
 Discord chỉ cho phép một bộ lọc mỗi loại trên mỗi máy chủ. Nếu bạn đã cấu hình một bộ lọc trong phần cài đặt máy chủ, RaidProtect tiếp nhận nó cùng các thiết lập và tên của nó: chỉ chỉnh sửa, không bao giờ thay thế.
 
 ## Câu hỏi thường gặp {#faq}
+
+### Làm sao để chặn liên kết trên máy chủ Discord của tôi?
+
+Trong `/settings` > Bảo vệ > Automod > Liên kết, bật “**Chặn liên kết**”, thêm các [tên miền được phép](#links-domains) của bạn rồi lưu. Để cho các liên kết qua và chỉ xóa liên kết nguy hiểm, hãy bật [phân tích liên kết](#links-scan) thay vào đó.
 
 ### Các đối tác của tôi có còn chia sẻ được lời mời của họ không?
 

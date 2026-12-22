@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "Kun Discordin paikat ovat täynnä, RaidProtect [soveltaa sääntöjäsi itse](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect tarkistaa linkit",
+      items: [
+        "[Linkkien analyysi](/docs/features/automod#links-scan) seuraa jokaisen linkin perille asti ja vertaa sitä haitallisten sivustojen listoihin.",
+        "Vaaralliset, epäilyttävät ja järkyttävät linkit sekä aikuissivustot: [poista, hälytä tiimisi tai rankaise](/docs/features/automod#links-action).",
+        "Epäilyttääkö? Liitä linkki kohtaan [Testaa linkkiä](/docs/features/automod#links-test), niin näet, mitä RaidProtect tekisi sille.",
+        "[`/display`](/docs/features/display#plain)-paneelin voi näyttää ilman säiliötä, jolloin se sulautuu kanavaan.",
+      ],
+    },
   },
 };
 

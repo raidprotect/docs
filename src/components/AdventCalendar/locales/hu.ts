@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "Ha a Discordnál betelnek a helyek, a RaidProtect [maga alkalmazza a szabályaidat](/docs/features/automod#rules-raidprotect) (Prémium).",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "A RaidProtect ellenőrzi a hivatkozásokat",
+      items: [
+        "A [hivatkozások elemzése](/docs/features/automod#links-scan) minden hivatkozást követ a céljáig, és összeveti a rosszindulatú oldalak listáival.",
+        "Veszélyes, gyanús, felnőtteknek szóló vagy sokkoló hivatkozások: [töröld, riaszd a csapatodat, vagy szankcionálj](/docs/features/automod#links-action).",
+        "Bizonytalan vagy? Illessz be egy hivatkozást a [Hivatkozás tesztelése](/docs/features/automod#links-test) ablakba, és megtudod, mit tenne vele a RaidProtect.",
+        "Egy [`/display`](/docs/features/display#plain) panel tároló nélkül is megjeleníthető, hogy beleolvadjon a csatornádba.",
+      ],
+    },
   },
 };
 

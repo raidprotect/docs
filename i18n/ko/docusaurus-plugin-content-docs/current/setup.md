@@ -72,7 +72,7 @@ Discord의 [커뮤니티 모드](./guides/community.md)가 필요한 설정은 �
 
 - **일반**: [언어](./language.md), [메시지 명령어](./guides/prefix.md), [권한](./guides/prefix.md#permissions), 서버 시간대, [역할 계층](#hierarchy).
 - **입장**: [자동 레이드 모드](./features/raid-mode.md), [캡차](./features/captcha.md), [최소 계정 나이](./features/onboarding.md#minage), [자동 역할](./features/onboarding.md#autorole), [환영 메시지](./features/onboarding.md#welcome-message).
-- **보호**: [DISCON](./features/discon.md), [스팸 방지](./features/anti-spam.mdx), [Automod](./features/automod.md)([이미지 필터](./features/scam-images.md), [다른 서버](./features/automod.md#servers), [파일 확장자](./features/automod.md#files)), [허니팟](./features/honeypot.md), [예방 슬로우 모드](./features/slowmode.md), [인증 매니저](./features/authentication-manager.mdx), [DM 차단](./features/dm-lock.mdx).
+- **보호**: [DISCON](./features/discon.md), [스팸 방지](./features/anti-spam.mdx), [Automod](./features/automod.md)([이미지 필터](./features/scam-images.md), [링크](./features/automod.md#links), [다른 서버](./features/automod.md#servers), [파일 확장자](./features/automod.md#files)), [허니팟](./features/honeypot.md), [예방 슬로우 모드](./features/slowmode.md), [인증 매니저](./features/authentication-manager.mdx), [DM 차단](./features/dm-lock.mdx).
 - **관리**: [제재](./features/sanctions.mdx), [부계정](./features/alt-accounts.md)\*, 로그, [신고](./features/reports.md), [투명성](./features/transparency.md).
 - **유틸리티**: [태그 역할](./features/tag-role.md), [채널 잠금](./features/channel-lock.md), [근무 중 역할](./features/moderation.mdx#onduty), 메시지 캐시.
 

@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
+## 3.16.0 Bağlantılar (22.12.2026) {#3-16-0}
+
+Advent takviminin 22. gününde RaidProtect, üyelerinizin paylaştığı bağlantıları kontrol ediyor.
+
+- [Bağlantı taraması](./features/automod.md#links-scan): RaidProtect, kısaltılmış ya da `https://` olmadan yazılmış olsa bile her bağlantıyı gittiği yere kadar izler ve kötü amaçlı site listeleriyle karşılaştırır. `/settings` > Koruma > Automod > Bağlantılar bölümünden etkinleştirilir.
+- Neyin silineceğini seçin: tehlikeli bağlantılar (kimlik avı, dolandırıcılık, virüs, IP logger), bilinen bir siteyi taklit eden şüpheli bağlantılar, yetişkin siteleri ve rahatsız edici siteler. Son ikisi 18+ kanallarda izinli kalır.
+- Ardından [işlemi](./features/automod.md#links-action) seçin: yalnızca silmek, ekibinize uyarı göndermek ya da otomatik olarak yaptırım uygulamak.
+- Her [uyarı](./features/automod.md#links-alerts); bağlantıyı, götürdüğü adresi ve nedeni içeren bir bildirimdir. Ekibiniz uyarıyı ele alır, bir yaptırım seçer, mesajı siler ya da alan adına izin verir. Uyarı, bildirim kanalınıza ya da seçtiğiniz kanala gelir.
+- [Bağlantı test et](./features/automod.md#links-test): RaidProtect'in ona ne yapacağını öğrenmek için bir bağlantı yapıştırın.
+- [Bağlantılar](./features/automod.md#links): engelleme, tarama ve davetler, 25 [izin verilen alan adından](./features/automod.md#links-domains) oluşan tek bir listeyle (Premium ile 100) tek ekranda toplandı.
+- [`/display`](./features/display.mdx#plain): bir panel, kanalınıza karışması için kapsayıcı olmadan gösterilebilir. Kutu, paneli oluştururken veya düzenlerken işaretlenir.
+- [Dolandırıcılık görselleri](./features/scam-images.md): hareketli olanlar dahil WebP görselleri de kontrol edilir.
+- [Bağlantıların gelişmiş ayarları](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: kısaltılmış bağlantıları ve kumar, flört ya da korsanlık sitelerini de silin; her bağlantı türü için ayrı bir işlem ve 18+ kanallarda izin verilen temaları seçin.
+- Hız kazandıran ve hataları önleyen düzeltmeler.
+
 ## 3.15.0 Automod Update (21.12.2026) {#3-15-0}
 
 Advent takviminin 21. gününde AutoMod tamamlandı.

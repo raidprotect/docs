@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtect's Automod sets Discord's AutoMod (mention spam, spam, flagged words, your own words, regexes, ready-made rules, member names) and automatically removes scam images, files with refused extensions and references to other Discord servers: invites, forwarded messages, channel or event links and server tags."
+description: "RaidProtect's Automod sets Discord's AutoMod (mention spam, spam, flagged words, your own words, regexes, ready-made rules, member names), scans links and automatically removes scam images, files with refused extensions and references to other Discord servers: invites, forwarded messages, channel or event links and server tags."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtect's **Automod** brings together the filters that automatically remove unwanted content as soon as it is posted. Each filter has its own sanction for the message's author.
 
-The filters are displayed in the order Images, Files, Messages, Other servers, Member profiles, then Discord filters.
+The filters are displayed in the order Images, Files, Links, Messages, Other servers, Member profiles, then Discord filters.
 
 To open it:
 
@@ -73,6 +73,98 @@ Each deleted message is noted in your [moderation logs](./moderation.mdx#logs), 
 
 At the bottom of the screen, click "**Edit**" next to "**Exceptions**" to choose the roles and members whose files always go through, 25 at most for each selector. For a channel, give it [its own rule](#files-channels) instead.
 
+## 🌐 Links {#links}
+
+The **Links** screen brings together everything about the links posted in messages: blocking them, scanning them, sorting invites, and a single list of allowed domains.
+
+There are two ways to go about it:
+
+- **[Block links](#links-block)**: all links are refused, except the ones you allow.
+- **[Scan links](#links-scan)**: links go through, and RaidProtect only deletes the ones that cause a problem.
+
+You can enable both: scanning then checks what blocking lets through (exempted roles and channels, allowed domains).
+
+To open it, click "**Configure**" next to "**Links**" in Automod.
+
+<Settings start="links" />
+
+### Block links {#links-block}
+
+Discord refuses any message that contains a link, before it is sent, except links to your [allowed domains](#links-domains). This is the "**Links**" [ready-made rule](#rules-catalog) from Messages: it has the same settings (exceptions, message to the author, sanction) and is sent to Discord when you click "**Save**".
+
+A GIF from Discord's picker counts as a link. Add `tenor.com` to the allowed domains to let GIFs through.
+
+### Link scanning {#links-scan}
+
+RaidProtect follows every posted link to its destination, even when it is shortened or written without `https://`, and compares it with lists of malicious sites. Edited messages are checked too. Scanning is disabled by default:
+
+1. On the Links screen, click "**Configure**" next to "**Link scanning**".
+2. Enable it with the switch at the top right.
+3. Under "**Deleted links**", check what RaidProtect deletes.
+4. Under "**Action**", choose what happens next.
+
+<Settings start="linkScan" />
+
+| Link type | What it covers | By default |
+| --- | --- | --- |
+| **Dangerous links** | Phishing, scams, viruses, or IP loggers, which record members' IP addresses. | Deleted |
+| **Suspicious links** | Imitate a well-known site or redirect in an unusual way. There is no proof: the site may be honest. | Reported |
+| **Adult sites** | Pornography and erotic content. | Go through |
+| **Shocking sites (gore)** | Real violence, injuries. | Go through |
+| **Gambling** <span className="badge-premium">Premium</span> | Online casinos and betting. | Go through |
+| **Dating sites** <span className="badge-premium">Premium</span> | Tinder, Badoo, Meetic and other dating sites. | Go through |
+| **Piracy** <span className="badge-premium">Premium</span> | Films, series, games and software shared illegally. | Go through |
+| **Shortened links and redirects** <span className="badge-premium">Premium</span> | bit.ly and others, or a link that leads to another site. | Go through |
+
+A dangerous or suspicious link that you uncheck is still reported to your team. Adult sites and shocking sites remain allowed in 18+ channels. A shortened link is always followed: if it leads to a dangerous site, it is handled as a dangerous link, without Premium.
+
+### Action {#links-action}
+
+The action applies to all the checked links:
+
+- "**Delete the message only**": the message disappears, without a sanction.
+- "**Delete and send an alert**": the message disappears, and your team chooses the sanction from the [alert](#links-alerts).
+- **A sanction**: the message disappears and its author is sanctioned automatically, for the duration of your choice. A member receives one sanction per minute at most.
+
+The author of a deleted message is told so in the channel by a short message, removed after 8 seconds. You can turn it off under "**Alerts**".
+
+### Alerts {#links-alerts}
+
+Each alert is a [report](./reports.md): it shows the link, the address it leads to and the reason. Your team takes charge of it, chooses a sanction, deletes the message with "**Delete message**", or lets the site through in the future with "**Allow this domain**".
+
+Deleting the message requires the **Manage Messages** permission, allowing a domain requires **Manage Server**.
+
+Alerts arrive in your [report channel](./reports.md#config-channel), or in your moderation logs if you don't have one. Click "**Edit**" next to "**Alerts**" to choose another channel, the role to mention, or to mention no one. A mention is sent every 5 minutes at most.
+
+### Allowed domains {#links-domains}
+
+A single list applies to both blocking and scanning, subdomains included. Write domains like `example.com`, one per line or separated by commas. Each change applies right away.
+
+An allowed domain is never deleted by scanning. If it appears in a list of malicious sites, you receive an alert. If it redirects to another site, the destination is what gets checked.
+
+**Limits:** 25 domains, 100 with [Premium](/en/premium).
+
+### Invites {#links-invites}
+
+Discord invites are set in [Other servers](#servers), and the Links screen reminds you what happens to them. When "**Block links**" is enabled:
+
+- if Other servers sorts them with a list, blocking lets them through and your lists decide;
+- otherwise, they are blocked like the other links.
+
+The "**Also block invites**" option, in the Links rule, refuses them all, even those your lists accept.
+
+### Test a link {#links-test}
+
+At the bottom of the scanning screen, click "**Test a link**" and paste the address: RaidProtect follows it and tells you what it would do with it, without deleting anything.
+
+### Exceptions {#links-ignored}
+
+By default, scanning checks neither your team (**Manage Server** or **Manage Messages** permissions) nor bots. Under "**Exceptions**", you can include them, except the server owner, and choose channels, roles and members whose links always go through. A bot is never sanctioned, only its message is deleted.
+
+### Advanced settings <span className="badge-premium">Premium</span> {#links-advanced}
+
+With [Premium](/en/premium), each link type has its own action: report, delete, delete and alert, or delete and sanction. You also choose the themes allowed in 18+ channels.
+
 ## ✉️ Messages {#rules}
 
 The **Messages** rules block words, regexes or RaidProtect's [ready-made rules](#rules-catalog) in messages. Like the [Discord filters](#discord), they go through Discord's AutoMod: the message is blocked before it is sent.
@@ -104,11 +196,12 @@ RaidProtect writes and maintains these rules for you:
 
 | Rule | What it blocks |
 | --- | --- |
-| **Native emojis** | Unicode emojis (😀, 🎉…), flags included. Custom server emojis go through. |
+| **Native emojis** | Unicode emojis (😀, 🎉…), flags included. Custom server emojis go through, as do the ones you add to "**Allowed emojis**". |
 | **Allowed alphabets** | Messages written in an alphabet other than the chosen ones (Latin, Cyrillic, Greek, Hebrew, Arabic, Korean, Japanese, Chinese, Thai, Indian). Digits, punctuation and emojis always go through. |
 | **Zalgo** | Text overloaded with stacked accents, which spills over neighboring messages. |
 | **Invisible characters** | Invisible spaces used to get around filters or to send empty messages. |
-| **Links** | Messages that contain a link, masked links and links written without `https://` to the domain extensions most used by scams (`.top`, `.cfd`, `.sbs`, `.xin`…) included. GIFs from the picker and Discord links count too: add `*tenor.com*` or `*discord.com/channels*` to the allowed words to let them through. |
+| **Links** | Messages that contain a link, masked links and links written without `https://` to the domain extensions most used by scams (`.top`, `.cfd`, `.sbs`, `.xin`…) included. It can also be enabled from the [Links](#links-block) screen and follows your [allowed domains](#links-domains). |
+| **Invites** | All Discord invites, except your server's custom address. It can also be enabled with the "**All refused**" mode of [Other servers](#servers-working). |
 | **Formatting** | The chosen formatting: large headings, small text, quotes, lists, code blocks, spoilers, masked links. |
 
 When a rule has a new version, its "**Version**" line says so. Without Premium, click "**Update**". With [Premium](/en/premium), it moves to the latest version on its own.
@@ -119,7 +212,7 @@ Click a rule in "**Edit a rule…**" to set:
 
 | Setting | Effect |
 | --- | --- |
-| "**Allowed words & Exceptions**" | Allowed words never trigger the rule, even if they contain a blocked word: 100 at most, 60 characters at most each, `*` wildcards accepted. Exceptions are the roles and the channels or categories (25 at most of each) whose messages go through. A category covers all its channels. Discord accepts 20 roles per rule: beyond that, the rule must be [run by RaidProtect](#rules-raidprotect). A single member can't be exempted. |
+| "**Allowed words & Exceptions**" | Allowed words never trigger the rule, even if they contain a blocked word: 100 at most, 60 characters at most each, `*` wildcards accepted. The Zalgo, Invisible characters and Formatting rules have none. Exceptions are the roles and the channels or categories (25 at most of each) whose messages go through. A category covers all its channels. Discord accepts 20 roles per rule: beyond that, the rule must be [run by RaidProtect](#rules-raidprotect). A single member can't be exempted. |
 | "**Name, message and reason**" | The rule's name, the message shown to the author of the blocked message instead of Discord's, and the reason attached to sanctions. A message specific to the rule costs it one of Discord's 6 rules, shared only with the rules that have the same message. |
 | "**Sanction**" | The RaidProtect sanction applied when the rule blocks a message. A new rule starts with a 10-minute timeout. "**None, message blocked only**" applies no sanction. If several rules block the same message, the heaviest sanction applies. |
 | "**Examples**" | Messages the rule must block, and other, similar ones it must let through. 10 at most in each list. When a message to let through is blocked, the screen quotes the word or regex at fault. |
@@ -178,6 +271,7 @@ Three behaviors are set separately, each on one of these modes:
 - "**Disabled**": nothing is filtered.
 - "**Blocklist**": the servers on the list are refused, the others get through.
 - "**Allowlist**": only the servers on the list get through, all the others are refused.
+- "**All refused**", for invites only: Discord refuses any invite before it is sent, regardless of your lists. This is the "**Invites**" [ready-made rule](#rules-catalog).
 
 | Behavior | What happens if it is refused |
 |---|---|
@@ -376,6 +470,10 @@ Changes are sent to Discord when you save.
 Discord only accepts one filter of each type per server. If you have already set one in the server settings, RaidProtect takes it over with its settings and its name: it edits it, it never replaces it.
 
 ## Frequently asked questions {#faq}
+
+### How do I block links on my Discord server?
+
+In `/settings` > Protection > Automod > Links, enable "**Block links**", add your [allowed domains](#links-domains) and save. To let links through and only delete the dangerous ones, enable [link scanning](#links-scan) instead.
 
 ### Can my partners still share their invite?
 

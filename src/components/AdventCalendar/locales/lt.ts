@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "Kai Discord vietos užpildytos, RaidProtect [pats taiko jūsų taisykles](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect tikrina nuorodas",
+      items: [
+        "[Nuorodų analizė](/docs/features/automod#links-scan) seka kiekvieną nuorodą iki galutinio adreso ir palygina ją su kenkėjiškų svetainių sąrašais.",
+        "Pavojingos, įtartinos, suaugusiųjų ar šokiruojančios nuorodos: [ištrinkite, perspėkite savo komandą arba nubauskite](/docs/features/automod#links-action).",
+        "Abejojate? Įklijuokite nuorodą į [Išbandyti nuorodą](/docs/features/automod#links-test) ir sužinokite, ką RaidProtect su ja darytų.",
+        "[`/display`](/docs/features/display#plain) skydelis gali būti rodomas be konteinerio, kad įsilietų į jūsų kanalą.",
+      ],
+    },
   },
 };
 

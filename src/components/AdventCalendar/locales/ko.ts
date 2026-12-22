@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "Discord의 자리가 다 차면 RaidProtect가 [규칙을 직접 적용](/docs/features/automod#rules-raidprotect)해요(프리미엄).",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect가 링크를 검사해요",
+      items: [
+        "[링크 검사](/docs/features/automod#links-scan)가 모든 링크를 최종 목적지까지 따라가서 악성 사이트 목록과 비교해요.",
+        "위험한 링크, 의심스러운 링크, 성인 사이트, 충격적인 사이트: [삭제하거나, 운영진에게 알리거나, 제재하세요](/docs/features/automod#links-action).",
+        "의심스러운 링크가 있나요? [링크 테스트](/docs/features/automod#links-test)에 붙여 넣으면 RaidProtect가 어떻게 처리할지 알 수 있어요.",
+        "[`/display`](/docs/features/display#plain) 패널을 컨테이너 없이 표시해 채널에 자연스럽게 어우러지게 할 수 있어요.",
+      ],
+    },
   },
 };
 

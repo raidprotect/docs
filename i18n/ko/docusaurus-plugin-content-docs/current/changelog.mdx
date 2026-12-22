@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
 
+## 3.16.0 링크 (2026년 12월 22일) {#3-16-0}
+
+어드벤트 캘린더 22일 차에 RaidProtect가 멤버가 올린 링크를 검사해요.
+
+- [링크 검사](./features/automod.md#links-scan): RaidProtect가 단축 링크나 `https://` 없이 쓴 링크까지 모든 링크를 최종 목적지까지 따라가서 악성 사이트 목록과 비교해요. `/settings` > 보호 > Automod > 링크에서 켜요.
+- 삭제할 것을 고르세요. 위험한 링크(피싱, 사기, 바이러스, IP 로거), 유명한 사이트를 흉내 내는 의심스러운 링크, 성인 사이트, 충격적인 사이트가 있어요. 마지막 두 가지는 18+ 채널에서 계속 허용돼요.
+- 그다음 [조치](./features/automod.md#links-action)를 고르세요. 삭제만 하기, 운영진에게 알림 보내기, 자동으로 제재하기 중에서 골라요.
+- [알림](./features/automod.md#links-alerts)은 하나하나가 신고이고, 링크, 링크가 이어지는 주소, 사유가 담겨 있어요. 운영진은 신고를 담당하고, 제재를 고르거나, 메시지를 삭제하거나, 도메인을 허용할 수 있어요. 알림은 신고 채널이나 직접 고른 채널로 가요.
+- [링크 테스트](./features/automod.md#links-test): 링크를 붙여 넣으면 RaidProtect가 어떻게 처리할지 알 수 있어요.
+- [링크](./features/automod.md#links): 차단, 검사, 초대 링크가 한 화면에 모였고, [허용 도메인](./features/automod.md#links-domains) 목록도 하나로 합쳐졌어요(25개, Premium은 100개).
+- [`/display`](./features/display.mdx#plain): 패널을 컨테이너 없이 표시해 채널에 자연스럽게 어우러지게 할 수 있어요. 패널을 만들거나 수정할 때 체크해요.
+- [사기 이미지](./features/scam-images.md): 움직이는 이미지를 포함한 WebP 이미지도 검사해요.
+- [링크 고급 설정](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: 단축 링크와 도박, 데이팅, 불법 복제 사이트도 삭제할 수 있어요. 링크 종류마다 조치를 따로 정하고, 18+ 채널에서 허용할 주제도 골라요.
+- 속도를 높이고 오류를 줄이는 수정이 들어갔어요.
+
 ## 3.15.0 Automod Update (2026년 12월 21일) {#3-15-0}
 
 어드벤트 캘린더 21일 차에 AutoMod가 완성됐어요.

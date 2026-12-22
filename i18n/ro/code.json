@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Rezervă un apel"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Filtre care șterg automat mesajele nedorite, precum imaginile de înșelătorie cunoscute. Fiecare filtru are propria sancțiune pentru autor."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Semnalează"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Mesajul rămâne, o alertă ajunge în canalul tău de alerte."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Șterge"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Șterge și alertează"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Mesajul este șters, iar echipa ta alege sancțiunea din alertă."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Mesajul este șters, fără sancțiune."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Șterge și sancționează"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Mesajul este șters, iar autorul primește sancțiunea aleasă sub listă."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Permise în canalele 18+."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "O temă bifată nu este ștearsă și nici semnalată într-un canal cu restricție de vârstă."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Permise în canalele 18+"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Nicio temă permisă"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Permise în canalele 18+: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Alege ce se face cu fiecare tip de link. Un link care nu este în nicio listă trece."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "O acțiune pentru fiecare tip de link și temele permise în canalele 18+."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Setări avansate"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Niciun link"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Ștergerea linkurilor scurtate și a site-urilor de jocuri de noroc, întâlniri sau piraterie și reglarea fiecărui tip de link necesită premium. Linkurile periculoase sau suspecte și site-urile pentru adulți sau șocante rămân gratuite, chiar și în spatele unei redirecționări."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Setări avansate"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Gol: canalul rapoartelor, altfel logurile de moderare, fără mențiune."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Canal de alertă"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Canal: {channel} (cel al rapoartelor)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Mențiune: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Altă mențiune"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Alerte"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Nu menționa pe nimeni"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Un mesaj scurt în canal, șters după 8 secunde"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Mesaj șters"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Anunță membrul"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Un membru al cărui mesaj este șters este anunțat în canal."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Gol: mențiunea rapoartelor. Cel mult o mențiune la fiecare 5 minute."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Rol de menționat"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Blochează mesajele care conțin un link, cu excepția celor către domeniile tale permise. Un GIF din selector contează ca link: permite `tenor.com` ca să lași GIF-urile să treacă."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord refuză orice mesaj care conține un link, cu excepția celor către domeniile tale permise. Aceasta este regula „Linkuri” din mesaje."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Chiar și pe cele pe care listele din „Alte servere” le acceptă."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "„Alte servere” le triază cu listele tale: această regulă nu le blochează."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Blochează și invitațiile"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "Ca să accepți unele, activează „Alte servere” cu o listă: această regulă nu le va mai bloca."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Blochează linkurile"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Bifează ce șterge RaidProtect. Semnalate fără a fi șterse: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Linkuri șterse"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Niciun link șters"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Două moduri: blochezi toate linkurile, în afară de cele permise de tine, sau le lași să treacă și ștergi doar pe cele periculoase. Împreună, analiza verifică doar ce lasă blocarea să treacă."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "Unul pe linie sau separate prin virgule, cel mult {max}. Și subdomeniile lor trec."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Domenii permise"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Valabile pentru blocare și pentru analiză, subdomeniile incluse. Fiecare modificare se aplică imediat."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "„Blochează linkurile” lasă să treacă aceste domenii, iar analiza nu le șterge niciodată. Dacă unul figurează într-o listă de site-uri rău intenționate, primești o alertă; dacă redirecționează în altă parte, destinația este verificată."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Domenii permise ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Phishing, înșelătorie, viruși sau IP logger (Grabify…), care înregistrează IP-ul membrilor."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Linkuri periculoase"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic și alte site-uri de întâlniri."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Site-uri de întâlniri"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Cazinouri și pariuri online."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Jocuri de noroc"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Violență reală, răni."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Site-uri șocante (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Pornografie și conținut erotic."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Site-uri pentru adulți"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Filme, seriale, jocuri și programe distribuite ilegal."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Piraterie"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly și altele, sau link care duce la alt site. Mereu urmărite și verificate, bifate sau nu."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Linkuri scurtate și redirecționări"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Imită un site cunoscut sau redirecționează anormal. Fără dovadă: site-ul poate fi cinstit."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Linkuri suspecte"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Tot ce ține de linkurile postate în mesaje."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Doar serverele din lista ta albă"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Blocate odată cu celelalte linkuri"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "Se reglează în „Alte servere”: listă neagră, listă albă sau toate refuzate."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "„Blochează linkurile” le oprește. Ca să accepți unele, activează „Alte servere” cu o listă."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "„Blochează linkurile” le lasă să treacă: „Alte servere” le triază cu listele tale."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Invitații"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Toate acceptate"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Linkuri"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Mesajele lor și ale webhook-urilor, fără sancțiuni"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Boții"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Verifică și"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Echipa ta și boții nu sunt verificați."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Membrii care gestionează serverul sau mesajele, cu excepția proprietarului"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Echipa ta"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Șterge și trimite o alertă"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Echipa ta alege sancțiunea din alertă."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Acțiune"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Ce face RaidProtect cu linkurile bifate mai sus. Un membru primește cel mult o sancțiune pe minut."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Doar mesajul șters"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Alege o acțiune"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect urmărește fiecare link postat, chiar scurtat sau scris fără „https://”, și îl compară cu liste de site-uri rău intenționate. Linkurile echipei tale și ale boților nu sunt verificate, decât dacă alegi asta în excepții."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Urmărește fiecare link până la destinație și îl compară cu liste de site-uri rău intenționate."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Analiza linkurilor"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "„Blochează linkurile” este activ: analiza verifică doar ce lasă el să treacă (roluri și canale exceptate, domenii permise)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Analiza linkurilor"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Blocare, analiză, invitații și domenii permise"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Testează un link"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect îl urmărește și îți spune ce ar face cu el, fără să șteargă nimic."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Link"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Testează un link"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Linkuri"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Șterge regula"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Mesajele din rolurile și canalele exceptate trec."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Excepții"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Nicio excepție"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Mesaje"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, regula „{rule}”"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord blochează mesajul înainte de trimitere."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Activeaz-o pentru ca la salvare să plece spre Discord."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Dezactivată"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Sancțiune"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Aplicată când regula blochează un mesaj."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Niciuna, doar mesajul blocat"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Alege o sancțiune"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Un mesaj propriu regulii îi consumă o regulă Discord, partajată doar cu regulile care au același mesaj."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Mesaj: cel de la Discord"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Nume, mesaj și motiv"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Motiv: numele regulii"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Adaugă servere"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Lipește una sau mai multe invitații"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Vizează mesajele care trimit către un alt server: invitație, mesaj redirecționat sau link de canal, tag de server afișat. Pentru fiecare, refuză anumite servere (listă neagră) sau acceptă doar anumite servere (listă albă). Serverul tău trece mereu, iar echipa ta nu este niciodată vizată."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Durata sancțiunii"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Canale și categorii ignorate"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Inclusiv firele lor; o categorie acoperă toate canalele ei. Maxim 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Excepții"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Alege canale sau categorii"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Roluri ignorate"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Mesajele unui membru cu unul dintre aceste roluri trec. Maxim 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Alege roluri"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Canale, roluri și membri pe care această regulă îi lasă să treacă."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "Canale: {channels}, roluri: {roles}, membri: {users}"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Excepții"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Membri ignorați"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Mesajele acestor membri trec. Maxim 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Alege membri"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Șterge redirecționările și linkurile de canal sau de eveniment ale oricărui server din afara listei albe"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Șterge redirecționările și linkurile de canal sau de eveniment ale unui server din lista neagră"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Mesaj redirecționat, link de canal sau de eveniment"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Mesajele redirecționate și linkurile de canal sau de eveniment trec"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord refuză orice invitație înainte de trimitere, indiferent de listele tale"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Șterge invitațiile către orice server din afara listei albe"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Șterge invitațiile către un server din lista neagră"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Invitație"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Invitațiile trec"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Carantină pentru orice tag din afara listei albe"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Carantină pentru tagul unui server din lista neagră"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Tag de server afișat"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Tagurile de server nu sunt monitorizate"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Listă albă ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Listă albă: adaugă sau scoate"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Listă neagră ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Listă neagră: adaugă sau scoate"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Serverele refuzate (listă neagră) și cele acceptate (listă albă) de fiecare comportament setat pe această listă. Adaugă un server prin invitația sau identificatorul lui."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "{count} servere suplimentare"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Premium: {count} locuri în plus"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Liste"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Servere refuzate sau acceptate, verificate, mici și mari, 18+ și invitații private."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Listă neagră: {block} · Listă albă: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Liste de servere"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Toate refuzate"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Listă albă"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Listă neagră"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Dezactivat"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Alege un mod"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Alte servere"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Invitații de prieteni și de grup privat"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Invitații de prieteni și de grup"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Tratate diferit față de invitațiile de servere"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "„Blochează linkurile” (Automod › Linkuri) oprește deja invitațiile. Ca să accepți unele, alege o listă și activează acest filtru."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Sancțiunea mesajelor șterse"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Fiecare mesaj refuzat este șters; sancțiunea se aplică cel mult o dată pe minut și pe membru. Un tag refuzat pune în carantină, ridicată imediat ce membrul îl scoate."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Doar mesajul este șters"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Alege o sancțiune"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Invitații către un server marcat 18+ de Discord, fără a conta în listă."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "Servere 18+"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Neinclus"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Include"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Invitații către un server cu mai mult de {members} membri (personalizabil cu premium {icon}), fără a conta în listă."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Servere cu mai mult de {members} membri"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Invitații către un server cu mai puțin de {members} membri (personalizabil cu premium {icon}), fără a conta în listă."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Servere cu mai puțin de {members} membri"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Invitații către un server verificat de Discord (mărci, editori, creatori) și serverele lui oficiale, fără a conta în listă."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Servere verificate"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Trimiteri la alte servere"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Activată"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Dezactivată"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Server de reclame"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Server partener"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Domenii permise (ecranul Linkuri)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Ștergerea linkurilor scurtate și a site-urilor de jocuri de noroc, de întâlniri sau de piraterie"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Acțiune proprie pentru fiecare tip de link"
   }
 }

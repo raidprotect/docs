@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Užsisakyti skambutį"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Filtrai, automatiškai šalinantys nepageidaujamas žinutes, pavyzdžiui, žinomus sukčiavimo vaizdus. Kiekvienas filtras turi savo autoriaus sankciją."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Perspėti"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Žinutė lieka, perspėjimas išsiunčiamas į jūsų perspėjimų kanalą."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Ištrinti"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Ištrinti ir perspėti"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Žinutė ištrinama, o jūsų komanda sankciją pasirenka perspėjime."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Žinutė ištrinama, sankcija netaikoma."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Ištrinti ir nubausti"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Žinutė ištrinama, o autorius gauna po sąrašu pasirinktą sankciją."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Leidžiama 18+ kanaluose."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "Pažymėta tema neištrinama ir dėl jos neperspėjama amžiaus apribotame kanale."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Leidžiama 18+ kanaluose"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Jokia tema neleidžiama"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Leidžiama 18+ kanaluose: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Pasirinkite, ką daryti su kiekvieno tipo nuoroda. Nuoroda, kurios nėra jokiame sąraše, praleidžiama."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Vienas veiksmas kiekvienam nuorodos tipui ir temos, leidžiamos 18+ kanaluose."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Išplėstiniai nustatymai"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Jokių nuorodų"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Sutrumpintų nuorodų ir azartinių lošimų, pažinčių ar piratavimo svetainių trynimui bei kiekvieno nuorodos tipo nustatymui reikia premium. Pavojingos ar įtartinos nuorodos ir suaugusiųjų ar šokiruojančios svetainės lieka nemokamos, net už nukreipimo."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Išplėstiniai nustatymai"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Tuščia: pranešimų kanalas, kitaip moderavimo žurnalai, be paminėjimo."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Perspėjimų kanalas"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Kanalas: {channel} (pranešimų kanalas)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Paminėjimas: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Kitas paminėjimas"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Perspėjimai"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Nieko nepaminėti"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Trumpa žinutė kanale, ištrinama po 8 sekundžių"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Ištrinta žinutė"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Informuoti narį"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Narys, kurio žinutė ištrinama, apie tai informuojamas kanale."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Tuščia: pranešimų paminėjimas. Ne daugiau kaip vienas paminėjimas per 5 minutes."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Paminėtina rolė"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Blokuoja žinutes su nuoroda, išskyrus nuorodas į jūsų leidžiamus domenus. Parinkiklio GIF laikomas nuoroda: leiskite `tenor.com`, kad GIF būtų praleisti."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord atmeta bet kokią žinutę su nuoroda, išskyrus nuorodas į jūsų leidžiamus domenus. Tai žinučių taisyklė „Nuorodos“."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Net tuos, kuriuos priima jūsų „Kiti serveriai“ sąrašai."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "Juos pagal jūsų sąrašus tvarko „Kiti serveriai“: ši taisyklė jų neblokuoja."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Blokuoti ir kvietimus"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "Norėdami kai kuriuos priimti, įjunkite „Kiti serveriai“ su sąrašu: ši taisyklė jų nebeblokuos."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Blokuoti nuorodas"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Pažymėkite, ką RaidProtect ištrina. Perspėjama, bet netrinama: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Ištrinamos nuorodos"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Nieko netrinama"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Du būdai: blokuoti visas nuorodas, išskyrus jūsų leidžiamas, arba jas praleisti ir trinti tik pavojingas. Kartu veikiant, analizė tikrina tik tai, ką blokavimas praleidžia."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "Po vieną eilutėje arba atskirti kableliais, daugiausia {max}. Subdomenai irgi praleidžiami."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Leidžiami domenai"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Galioja blokavimui ir analizei, įskaitant subdomenus. Kiekvienas pakeitimas pritaikomas iškart."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "„Blokuoti nuorodas“ praleidžia šiuos domenus, o analizė jų niekada netrina. Jei kuris nors yra kenkėjiškų svetainių sąraše, gaunate perspėjimą; jei nukreipia kitur, tikrinamas galutinis adresas."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Leidžiami domenai ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Duomenų viliojimas, sukčiavimas, virusai arba IP logger (Grabify…), įrašantis narių IP adresus."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Pavojingos nuorodos"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic ir kitos pažinčių svetainės."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Pažinčių svetainės"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Internetiniai kazino ir lažybos."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Azartiniai lošimai"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Tikras smurtas, sužalojimai."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Šokiruojančios svetainės (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Pornografija ir erotika."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Suaugusiųjų svetainės"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Filmai, serialai, žaidimai ir programinė įranga, dalijami neteisėtai."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Piratavimas"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly ir kt. arba nuoroda į kitą svetainę. Visada seka ir tikrina, pažymėta ar ne."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Sutrumpintos nuorodos ir nukreipimai"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Imituoja žinomą svetainę arba neįprastai nukreipia. Be įrodymų: svetainė gali būti sąžininga."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Įtartinos nuorodos"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Viskas, kas susiję su žinutėse paskelbtomis nuorodomis."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Tik jūsų baltajame sąraše esantys serveriai"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Blokuojami kartu su kitomis nuorodomis"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "Jie nustatomi skiltyje „Kiti serveriai“: juodasis sąrašas, baltasis sąrašas arba visi atmesti."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "„Blokuoti nuorodas“ jas sustabdo. Norėdami kai kurias priimti, įjunkite „Kiti serveriai“ su sąrašu."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "„Blokuoti nuorodas“ jų nestabdo: „Kiti serveriai“ jas tvarko pagal jūsų sąrašus."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Kvietimai"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Visi priimami"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Nuorodos"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Jų ir webhook žinutės, už jas niekada nebaudžiama"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Botai"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Taip pat tikrinti"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Jūsų komanda ir botai netikrinami."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Nariai, tvarkantys serverį ar žinutes, išskyrus savininką"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Jūsų komanda"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Ištrinti ir siųsti perspėjimą"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Jūsų komanda sankciją pasirenka perspėjime."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Veiksmas"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Ką RaidProtect daro su aukščiau pažymėtomis nuorodomis. Narys gauna ne daugiau kaip vieną sankciją per minutę."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Tik žinutės ištrynimas"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Pasirinkite veiksmą"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect seka kiekvieną paskelbtą nuorodą, net sutrumpintą ar parašytą be „https://“, ir lygina ją su kenkėjiškų svetainių sąrašais. Jūsų komandos ir botų nuorodos netikrinamos, nebent tai pasirinksite išimtyse."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Seka kiekvieną nuorodą iki galutinio adreso ir lygina ją su kenkėjiškų svetainių sąrašais."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Nuorodų analizė"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "Veikia „Blokuoti nuorodas“: analizė tikrina tik tai, ką ši taisyklė praleidžia (išimtys rolėms ir kanalams, leidžiami domenai)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Nuorodų analizė"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Blokavimas, analizė, kvietimai ir leidžiami domenai"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Išbandyti nuorodą"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect ją atseka ir pasako, ką su ja darytų, nieko neištrindamas."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Nuoroda"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Išbandyti nuorodą"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Nuorodos"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Ištrinti taisyklę"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Išimtimis laikomų rolių žinutės ir išimtimis laikomų kanalų žinutės praleidžiamos."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Išimtys"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Nėra"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Žinutės"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, taisyklė „{rule}“"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord blokuoja žinutę prieš ją išsiunčiant."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Įjunkite, kad ji būtų išsiųsta į Discord išsaugant."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Išjungta"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Sankcija"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Taikoma, kai taisyklė užblokuoja žinutę."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Nėra, tik užblokuojama žinutė"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Pasirinkite sankciją"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Taisyklės savoji žinutė kainuoja jai vieną Discord taisyklę, dalijamą tik su taisyklėmis, turinčiomis tą pačią žinutę."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Žinutė: Discord numatytoji"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Pavadinimas, žinutė ir priežastis"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Priežastis: taisyklės pavadinimas"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Pridėti serverių"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Įklijuokite vieną ar kelis kvietimus"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Nukreipta į žinutes, vedančias į kitą serverį: kvietimą, persiųstą žinutę ar kanalo nuorodą, rodomą serverio žymą. Kiekvienam atvejui galite drausti tam tikrus serverius (juodasis sąrašas) arba priimti tik tam tikrus (baltasis sąrašas). Jūsų serveris visada praleidžiamas, o jūsų komanda niekada netikrinama."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Sankcijos trukmė"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Ignoruojami kanalai ir kategorijos"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Įskaitant jų gijas; kategorija apima visus savo kanalus. Daugiausia 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Išimtys"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Pasirinkite kanalus ar kategorijas"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Ignoruojamos rolės"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Žinutės nario, turinčio vieną iš šių rolių, praleidžiamos. Daugiausia 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Pasirinkite roles"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Kanalai, rolės ir nariai, kuriuos ši taisyklė praleidžia."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "Kanalų: {channels}, rolių: {roles}, narių: {users}"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Išimtys"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Ignoruojami nariai"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Šių narių žinutės praleidžiamos. Daugiausia 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Pasirinkite narius"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Šalina persiuntimus ir kanalų ar renginių nuorodas iš bet kurio serverio, kurio nėra baltajame sąraše"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Šalina persiuntimus ir kanalų ar renginių nuorodas iš juodajame sąraše esančio serverio"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Persiųsta žinutė, kanalo ar renginio nuoroda"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Persiųstos žinutės ir kanalų ar renginių nuorodos praleidžiamos"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord atmeta bet kokį kvietimą prieš išsiunčiant, nepaisydamas jūsų sąrašų"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Šalina kvietimus į bet kurį serverį, kurio nėra baltajame sąraše"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Šalina kvietimus į juodajame sąraše esantį serverį"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Kvietimas"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Kvietimai praleidžiami"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Karantinas už bet kurią žymą, kurios nėra baltajame sąraše"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Karantinas už juodajame sąraše esančio serverio žymą"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Rodoma serverio žyma"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Serverių žymos nestebimos"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Baltasis sąrašas ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Baltasis sąrašas: pridėti ar pašalinti"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Juodasis sąrašas ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Juodasis sąrašas: pridėti ar pašalinti"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Serveriai, kuriuos atmeta (juodasis sąrašas) ir kuriuos priima (baltasis sąrašas) kiekvienas šiam sąrašui nustatytas elgesys. Pridėkite serverį pagal kvietimą arba identifikatorių."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "Papildomų serverių: {count}"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Premium: papildomų vietų: {count}"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Sąrašai"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Atmesti ar priimti serveriai, patvirtinti, maži ir dideli serveriai, 18+ ir privatūs kvietimai."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Juodasis sąrašas: {block} · Baltasis sąrašas: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Serverių sąrašai"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Visi atmesti"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Baltasis sąrašas"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Juodasis sąrašas"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Išjungta"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Pasirinkite režimą"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Kiti serveriai"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Draugų ir privačių grupių kvietimai"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Draugų ir grupių kvietimai"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Apdorojami kitaip nei serverių kvietimai"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "„Blokuoti nuorodas“ (AutoMod › Nuorodos) jau sustabdo kvietimus. Norėdami kai kuriuos priimti, pasirinkite sąrašą ir įjunkite šį filtrą."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Ištrintų žinučių sankcija"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Kiekviena atmesta žinutė ištrinama; sankcija taikoma ne dažniau kaip kartą per minutę vienam nariui. Atmesta žyma sukelia karantiną, kuris panaikinamas, kai narys ją pašalina."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Tik žinutės ištrynimas"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Pasirinkite sankciją"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Kvietimai į serverį, Discord pažymėtą kaip 18+, neįskaitant į sąrašą."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "18+ serveriai"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Neįtraukta"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Įtraukti"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Kvietimai į serverį, turintį daugiau nei {members} narių (pritaikoma su premium {icon}), neįskaitant į sąrašą."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Serveriai, turintys daugiau nei {members} narių"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Kvietimai į serverį, turintį mažiau nei {members} narių (pritaikoma su premium {icon}), neįskaitant į sąrašą."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Serveriai, turintys mažiau nei {members} narių"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Kvietimai į Discord patvirtintą serverį (prekių ženklai, leidėjai, kūrėjai) ir jo oficialius serverius, neįskaitant į sąrašą."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Patvirtinti serveriai"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Nuorodos į kitus serverius"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Įjungta"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Išjungta"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Reklamos serveris"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Partnerių serveris"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Leidžiami domenai (ekranas Nuorodos)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Sutrumpintų nuorodų ir azartinių lošimų, pažinčių ar piratavimo svetainių ištrynimas"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Atskiras veiksmas kiekvienam nuorodų tipui"
   }
 }

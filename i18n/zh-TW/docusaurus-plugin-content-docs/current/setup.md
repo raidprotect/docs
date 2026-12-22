@@ -72,7 +72,7 @@ Discord 的[社群模式](./guides/community.md)只有少數設定才需要，�
 
 - **一般**：[語言](./language.md)、[訊息指令](./guides/prefix.md)、[權限](./guides/prefix.md#permissions)、伺服器時區以及[身分組層級](#hierarchy)。
 - **新成員加入**：[Auto RaidMode](./features/raid-mode.md)、[驗證碼](./features/captcha.md)、[帳號最短註冊時長](./features/onboarding.md#minage)、[自動身分組](./features/onboarding.md#autorole)與[歡迎訊息](./features/onboarding.md#welcome-message)。
-- **防護**：[DISCON](./features/discon.md)、[Antispam](./features/anti-spam.mdx)、[Automod](./features/automod.md)（[圖片過濾器](./features/scam-images.md)、[其他伺服器](./features/automod.md#servers)與[副檔名](./features/automod.md#files)）、[HoneyPot](./features/honeypot.md)、[預防性慢速模式](./features/slowmode.md)、[Authentification Manager](./features/authentication-manager.mdx) 與[私訊鎖定](./features/dm-lock.mdx)。
+- **防護**：[DISCON](./features/discon.md)、[Antispam](./features/anti-spam.mdx)、[Automod](./features/automod.md)（[圖片過濾器](./features/scam-images.md)、[連結](./features/automod.md#links)、[其他伺服器](./features/automod.md#servers)與[副檔名](./features/automod.md#files)）、[HoneyPot](./features/honeypot.md)、[預防性慢速模式](./features/slowmode.md)、[Authentification Manager](./features/authentication-manager.mdx) 與[私訊鎖定](./features/dm-lock.mdx)。
 - **管理**：[處罰](./features/sanctions.mdx)、[多帳號](./features/alt-accounts.md)\*、紀錄、[檢舉](./features/reports.md)與[透明度](./features/transparency.md)。
 - **工具**：[標籤角色](./features/tag-role.md)、[頻道鎖定](./features/channel-lock.md)、[在勤角色](./features/moderation.mdx#onduty)與訊息快取。
 

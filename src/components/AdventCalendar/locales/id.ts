@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "Saat slot di Discord penuh, RaidProtect [menerapkan sendiri aturanmu](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect memeriksa tautan",
+      items: [
+        "[Pemindaian tautan](/docs/features/automod#links-scan) mengikuti setiap tautan sampai ke tujuannya dan mencocokkannya dengan daftar situs berbahaya.",
+        "Tautan berbahaya, mencurigakan, dewasa, atau mengerikan: [hapus, beri tahu timmu, atau beri sanksi](/docs/features/automod#links-action).",
+        "Ragu? Tempel tautan di [Uji tautan](/docs/features/automod#links-test) untuk mengetahui apa yang akan dilakukan RaidProtect terhadapnya.",
+        "Panel [`/display`](/docs/features/display#plain) bisa ditampilkan tanpa kontainer, agar menyatu dengan kanalmu.",
+      ],
+    },
   },
 };
 

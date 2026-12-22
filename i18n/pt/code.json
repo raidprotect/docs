@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Agendar uma chamada"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Filtros que apagam automaticamente mensagens indesejadas, como imagens de golpe conhecidas. Cada filtro tem sua própria sanção para o autor."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Sinalizar"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "A mensagem fica e um alerta é enviado ao seu canal de alertas."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Apagar"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Apagar e alertar"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "A mensagem é apagada, e sua equipe escolhe a sanção pelo alerta."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "A mensagem é apagada, sem sanção."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Apagar e punir"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "A mensagem é apagada e o autor recebe a sanção escolhida abaixo da lista."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Permitido nos canais 18+."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "Um tema marcado não é apagado nem sinalizado em um canal com restrição de idade."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Permitido nos canais 18+"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Nenhum tema permitido"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Permitido nos canais 18+: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Escolha o que fazer com cada tipo de link. Um link que não está em nenhuma lista passa."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Uma ação por tipo de link e os temas permitidos nos canais 18+."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Configurações avançadas"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Nenhum link"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Apagar links encurtados e sites de jogos de azar, relacionamento ou pirataria, e configurar cada tipo de link, requer o premium. Os links perigosos ou suspeitos e os sites adultos ou chocantes continuam gratuitos, mesmo atrás de um redirecionamento."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Configurações avançadas"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Vazio: o canal de denúncias, senão os logs de moderação, sem menção."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Canal de alerta"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Canal: {channel} (o das denúncias)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Menção: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Outra menção"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Alertas"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Não mencionar ninguém"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Uma mensagem curta no canal, apagada após 8 segundos"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Mensagem apagada"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Avisar o membro"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Um membro que tem a mensagem apagada é avisado disso no canal."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Vazio: a menção das denúncias. No máximo uma menção a cada 5 minutos."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Cargo a mencionar"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Bloqueia as mensagens que contêm um link, exceto para seus domínios permitidos. Um GIF do seletor conta como link: permita `tenor.com` para deixar os GIFs passarem."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "O Discord recusa qualquer mensagem que contenha um link, exceto para seus domínios permitidos. É a regra « Links » das mensagens."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Até os que as suas listas de « Outros servidores » aceitam."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "« Outros servidores » os tria com as suas listas: esta regra não os bloqueia."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Bloquear também os convites"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "Para aceitar alguns, ative « Outros servidores » com uma lista: esta regra deixará de bloqueá-los."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Bloquear links"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Marque o que o RaidProtect apaga. Sinalizados sem serem apagados: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Links apagados"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Nenhum link apagado"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Há duas formas: bloquear todos os links, exceto os que você permite, ou deixá-los passar e apagar só os perigosos. Juntas, a análise verifica apenas o que o bloqueio deixa passar."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "Um por linha ou separados por vírgulas, no máximo {max}. Os subdomínios deles também passam."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Domínios permitidos"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Valem para o bloqueio e para a análise, incluindo os subdomínios. Cada alteração se aplica na hora."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "« Bloquear links » deixa esses domínios passarem e a análise nunca os apaga. Se um deles estiver em uma lista de sites maliciosos, você recebe um alerta; se redirecionar para outro lugar, o destino é verificado."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Domínios permitidos ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Phishing, golpe, vírus ou IP logger (Grabify…), que registra o IP dos membros."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Links perigosos"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic e outros sites de relacionamento."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Sites de relacionamento"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Cassinos e apostas online."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Jogos de azar"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Violência real, ferimentos."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Sites chocantes (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Pornografia e erotismo."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Sites adultos"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Filmes, séries, jogos e programas compartilhados ilegalmente."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Pirataria"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly e outros, ou link que leva a outro site. Sempre seguidos e verificados, marcados ou não."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Links encurtados e redirecionamentos"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Imita um site conhecido ou redireciona de forma anormal. Sem prova: o site pode ser honesto."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Links suspeitos"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Tudo sobre os links postados nas mensagens."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Somente os servidores da sua lista de permissão"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Bloqueados com os outros links"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "Eles são definidos em « Outros servidores »: lista de bloqueio, lista de permissão ou todos recusados."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "« Bloquear links » barra os convites. Para aceitar alguns, ative « Outros servidores » com uma lista."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "« Bloquear links » deixa os convites passarem: « Outros servidores » os tria com as suas listas."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Convites"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Todos aceitos"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Links"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Mensagens deles e de webhooks, sem nunca punir"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Os bots"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Verificar também"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Sua equipe e os bots não são verificados."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Membros que gerenciam o servidor ou as mensagens, exceto o dono"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Sua equipe"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Apagar e enviar um alerta"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Sua equipe escolhe a sanção pelo alerta."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Ação"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "O que o RaidProtect faz com os links marcados acima. Um membro recebe no máximo uma sanção por minuto."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Apenas apagar a mensagem"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Escolher uma ação"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "O RaidProtect segue cada link postado, mesmo encurtado ou escrito sem « https:// », e o compara com listas de sites maliciosos. Os links da sua equipe e dos bots não são verificados, a menos que você escolha isso nas exceções."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Segue cada link até o destino e o compara com listas de sites maliciosos."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Análise de links"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "« Bloquear links » está ativo: a análise verifica só o que ele deixa passar (cargos e canais isentos, domínios permitidos)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Análise de links"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Bloqueio, análise, convites e domínios permitidos"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Testar um link"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "O RaidProtect segue o link e diz o que faria com ele, sem apagar nada."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Link"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Testar um link"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Links"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Excluir a regra"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "As mensagens dos cargos e dos canais isentos passam."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Exceções"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Nenhuma"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Mensagens"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, regra « {rule} »"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "O Discord bloqueia a mensagem antes do envio."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Ative-a para que ela siga para o Discord ao salvar."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Desativada"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Sanção"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Aplicada quando a regra bloqueia uma mensagem."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Nenhuma, só a mensagem bloqueada"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Escolher uma sanção"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Uma mensagem própria da regra lhe custa uma regra do Discord, compartilhada apenas com as regras que têm a mesma mensagem."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Mensagem: a do Discord"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Nome, mensagem e motivo"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Motivo: o nome da regra"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Adicionar servidores"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Cole um ou mais convites"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Mira mensagens que levam a outro servidor: convite, mensagem encaminhada ou link de canal, tag de servidor exibida. Para cada um, recuse certos servidores (lista de bloqueio) ou aceite apenas alguns (lista de permissão). Seu servidor sempre passa, e sua equipe nunca é alvo."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Duração da sanção"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Canais e categorias ignorados"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Tópicos incluídos; uma categoria cobre todos os seus canais. No máximo 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Exceções"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Escolher canais ou categorias"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Cargos ignorados"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "As mensagens de um membro com um desses cargos passam. No máximo 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Escolher cargos"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Canais, cargos e membros que esta regra deixa passar."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "{channels} canal(is), {roles} cargo(s), {users} membro(s)"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Exceções"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Membros ignorados"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "As mensagens desses membros passam. No máximo 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Escolher membros"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Apaga encaminhamentos e links de canal ou evento de qualquer servidor fora da lista de permissão"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Apaga encaminhamentos e links de canal ou de evento de um servidor da lista de bloqueio"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Mensagem encaminhada, link de canal ou de evento"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Mensagens encaminhadas e links de canal ou de evento passam"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "O Discord recusa qualquer convite antes do envio, sem considerar suas listas"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Apaga convites para qualquer servidor fora da lista de permissão"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Apaga convites para um servidor da lista de bloqueio"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Convite"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Os convites passam"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Quarentena para qualquer tag fora da lista de permissão"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Quarentena para a tag de um servidor da lista de bloqueio"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Tag de servidor exibida"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "As tags de servidor não são monitoradas"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Lista de permissão ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Lista branca: adicionar ou remover"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Lista de bloqueio ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Lista negra: adicionar ou remover"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Os servidores recusados (lista de bloqueio) e os aceitos (lista de permissão) por cada comportamento configurado nesta lista. Adicione um servidor pelo convite ou pelo ID."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "{count} servidores adicionais"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Premium: {count} vagas a mais"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Listas"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Servidores recusados ou aceitos, verificados, pequenos e grandes, 18+ e convites privados."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Lista de bloqueio: {block} · Lista de permissão: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Listas de servidores"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Todos recusados"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Lista de permissão"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Lista de bloqueio"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Desativado"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Escolher um modo"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Outros servidores"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Convites de amizade e de grupo privado"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Convites de amizade e de grupo"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Tratados de forma diferente dos convites de servidores"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "« Bloquear links » (AutoMod › Links) já barra os convites. Para aceitar alguns, escolha uma lista e ative este filtro."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Sanção das mensagens apagadas"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Toda mensagem recusada é apagada; a sanção é aplicada no máximo uma vez por minuto por membro. Uma tag recusada coloca o membro em quarentena, retirada assim que ele a remove."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Apenas apagar a mensagem"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Escolher uma sanção"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Convites para um servidor marcado como 18+ pelo Discord, sem contar na lista."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "Servidores 18+"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Não incluído"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Incluir"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Convites para um servidor com mais de {members} membros (personalizável com premium {icon}), sem contar na lista."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Servidores com mais de {members} membros"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Convites para um servidor com menos de {members} membros (personalizável com premium {icon}), sem contar na lista."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Servidores com menos de {members} membros"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Convites para um servidor verificado pelo Discord (marcas, editoras, criadores) e seus servidores oficiais, sem contar na lista."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Servidores verificados"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Referências a outros servidores"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Ativado"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Desativado"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Servidor de divulgação"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Servidor parceiro"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Domínios permitidos (tela Links)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Remoção dos links encurtados e dos sites de jogos de azar, de relacionamento ou de pirataria"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Ação própria para cada tipo de link"
   }
 }

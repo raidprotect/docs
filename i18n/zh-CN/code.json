@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "预约通话"
+  },
+  "mockup.v2.automod.description": {
+    "message": "自动删除不良消息的过滤器，例如已知的诈骗图片。每个过滤器对发送者有各自的处罚。"
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "上报"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "消息保留，并向您的警报频道发送一条警报。"
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "删除"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "删除并警报"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "删除消息，由您的团队在警报中选择处罚。"
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "删除消息，不施加处罚。"
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "删除并处罚"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "删除消息，并对发送者施加列表下方所选的处罚。"
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "在 18+ 频道中允许。"
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "勾选的主题在限制访问的频道中既不会被删除，也不会被上报。"
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "在 18+ 频道中允许"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "不允许任何主题"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "在 18+ 频道中允许：{list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "选择如何处理每种类型的链接。不在任何列表中的链接会放行。"
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "为每种链接类型设置操作，以及在 18+ 频道中允许的主题。"
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "高级设置"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "无链接"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} 删除短链接以及赌博、交友或盗版网站，以及为每种链接类型单独设置操作，需要 Premium。危险或可疑链接以及成人或猎奇血腥网站仍然免费，即使它们藏在重定向之后。"
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "高级设置"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "留空：使用举报频道，否则使用管理日志，不提及任何人。"
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "警报频道"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "频道：{channel}（举报频道）"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "提及：{mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "其他提及"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "警报"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "不提及任何人"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "在频道中发送一条简短消息，8 秒后删除"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "消息删除告知"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "告知成员"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "消息被删除的成员会在频道中收到告知。"
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "留空：使用举报的提及设置。最多每 5 分钟提及一次。"
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "要提及的身份组"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "拦截包含链接的消息，指向您允许的域名的链接除外。选择器中的 GIF 也算作链接：允许 `tenor.com` 即可放行 GIF。"
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord 会拒绝任何包含链接的消息，指向您允许的域名的链接除外。这是消息的“链接”规则。"
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "包括“其他服务器”列表中接受的邀请链接。"
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "“其他服务器”会按您的列表筛选邀请链接：此规则不会拦截它们。"
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "同时拦截邀请链接"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "若要接受部分邀请链接，请启用“其他服务器”并选择一份列表：此规则将不再拦截它们。"
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "拦截链接"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "勾选 RaidProtect 要删除的内容。仅上报、不删除：{list}。"
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "删除的链接"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "不删除任何链接"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "有两种方式：拦截所有链接（您允许的除外），或放行链接、只删除危险的链接。两者同时启用时，分析只检查拦截所放行的内容。"
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "每行一个或用逗号分隔，最多 {max} 个。其子域名同样放行。"
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "允许的域名"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "同时适用于拦截和分析，包含子域名。每次修改立即生效。"
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "“拦截链接”会放行这些域名，链接分析也不会删除它们。如果其中某个域名出现在恶意网站列表中，您会收到警报；如果它重定向到别处，则会检查其目标。"
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "允许的域名（{count}）"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "钓鱼、诈骗、病毒，或会记录成员 IP 地址的 IP logger（Grabify…）。"
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "危险链接"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder、Badoo、Meetic 等交友网站。"
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "交友网站"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "网上赌场和网上投注。"
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "赌博"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "真实暴力、伤口。"
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "猎奇血腥网站（gore）"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "色情和情色内容。"
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "成人网站"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "非法共享的电影、剧集、游戏和软件。"
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "盗版"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly 等短链接，或会跳转到其他网站的链接。无论是否勾选，始终会被追踪并检查。"
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "短链接和重定向"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "仿冒知名网站或异常重定向。并无实证：正常网站也可能被归入此类。"
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "可疑链接"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "与消息中发布的链接有关的一切设置。"
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "仅限白名单中的服务器"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "与其他链接一起拦截"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "在“其他服务器”中设置：黑名单、白名单或全部拒绝。"
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "“拦截链接”会拦截它们。若要接受部分邀请链接，请启用“其他服务器”并选择一份列表。"
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "“拦截链接”会放行它们：“其他服务器”按您的列表筛选。"
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "邀请链接"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "全部接受"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "链接"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "机器人和 Webhook 的消息，它们绝不会被处罚"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "机器人"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "同时检查"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "不检查您的团队和机器人。"
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "可管理服务器或消息的成员，服主除外"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "您的团队"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "删除并发送警报"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "由您的团队在警报中选择处罚。"
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "操作"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "RaidProtect 对上方勾选的链接执行的操作。每位成员每分钟最多受到一次处罚。"
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "仅删除消息"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "选择操作"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect 会追踪发布的每个链接（即使是短链接或没有写“https://”的链接），并与恶意网站列表比对。您的团队和机器人发送的链接不会被检查，除非您在例外中选择检查。"
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "追踪每个链接直到最终目标，并与恶意网站列表比对。"
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "链接分析"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "“拦截链接”已启用：分析只检查它放行的内容（豁免的身份组和频道、允许的域名）。"
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "链接分析"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "拦截、分析、邀请链接和允许的域名"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "测试链接"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect 会追踪该链接并告诉您它会如何处理，但不会删除任何内容。"
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "链接"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "测试链接"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "链接"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "删除规则"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "被豁免的身份组和频道中的消息会放行。"
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "例外"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "无"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "消息"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord，规则“{rule}”"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord 在消息发送前将其拦截。"
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "启用后，保存时它会发送到 Discord。"
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "已停用"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "处罚"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "规则拦截消息时施加。"
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "无，仅拦截消息"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "选择处罚"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "规则专属的消息会多占用一条 Discord 规则，只与消息相同的规则共用。"
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "消息：Discord 的默认消息"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "名称、消息和原因"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "原因：规则名称"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "添加服务器"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "粘贴一个或多个邀请"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "针对指向其他服务器的消息：邀请、转发的消息或频道链接、显示的服务器标签。每种情况可拒绝某些服务器（黑名单），或仅接受某些服务器（白名单）。您的服务器始终放行，您的团队不会被处理。"
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "处罚时长"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "忽略的频道和分类"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "包括子区；类别对其下所有频道生效。最多 25 个。"
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "例外"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "选择频道或分类"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "忽略的身份组"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "拥有这些身份组之一的成员，其消息会被放行。最多 25 个。"
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "选择身份组"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "此规则放行的频道、身份组和成员。"
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "{channels} 个频道，{roles} 个身份组，{users} 名成员"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "例外"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "忽略的成员"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "这些成员的消息会被放行。最多 25 个。"
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "选择成员"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "删除来自白名单以外任何服务器的转发消息、频道链接和活动链接"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "删除来自黑名单服务器的转发消息、频道链接和活动链接"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "转发的消息、频道链接或活动链接"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "放行转发的消息、频道链接和活动链接"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord 在发送前拒绝所有邀请链接，不受您的名单影响"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "删除指向白名单以外任何服务器的邀请链接"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "删除指向黑名单服务器的邀请链接"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "邀请链接"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "放行邀请链接"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "显示白名单以外的任何标签时隔离"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "显示黑名单服务器的标签时隔离"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "显示的服务器标签"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "不监控服务器标签"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "白名单（{count}）"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "白名单：添加或移除"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "黑名单（{count}）"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "黑名单：添加或移除"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "每种设为使用名单的行为所拒绝（黑名单）和接受（白名单）的服务器。可通过邀请链接或 ID 添加服务器。"
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "另有 {count} 个服务器"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "高级版：额外 {count} 个位置"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "名单"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "被拒绝或接受的服务器、已验证、小型和大型服务器、18+ 以及私人邀请。"
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "黑名单：{block} · 白名单：{allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "服务器名单"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "全部拒绝"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "白名单"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "黑名单"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "已停用"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "选择模式"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "其他服务器"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "好友和私人群组邀请"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "好友和群组邀请"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "与服务器邀请区别处理"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "“拦截链接”（AutoMod › 链接）已拦截邀请链接。若要接受部分邀请链接，请选择一份列表并启用此过滤器。"
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "被删除消息的处罚"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "每条被拒绝的消息都会被删除；每位成员每分钟最多受到一次处罚。显示被拒绝的标签会被隔离，移除标签后立即解除。"
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "仅删除消息"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "选择处罚"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "指向被 Discord 标记为 18+ 的服务器的邀请，不计入名单。"
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "18+ 服务器"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "未纳入"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "纳入"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "指向成员多于 {members} 的服务器的邀请（高级版 {icon} 可自定义），不计入名单。"
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "成员多于 {members} 的服务器"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "指向成员少于 {members} 的服务器的邀请（高级版 {icon} 可自定义），不计入名单。"
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "成员少于 {members} 的服务器"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "指向 Discord 已验证服务器（品牌、发行商、创作者）及其官方服务器的邀请，不计入名单。"
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "已验证服务器"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "对其他服务器的引用"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "已启用"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "已停用"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "广告服务器"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "合作伙伴服务器"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "允许的域名（“链接”界面）"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "删除短链接以及赌博、交友或盗版网站"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "每种链接类型各自的操作"
   }
 }

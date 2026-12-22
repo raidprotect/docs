@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Đặt lịch gọi"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Các bộ lọc tự động xóa tin nhắn không mong muốn, như những hình ảnh lừa đảo đã biết. Mỗi bộ lọc có hình phạt riêng cho tác giả."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Báo"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Tin nhắn được giữ lại, một cảnh báo được gửi vào kênh cảnh báo của bạn."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Xóa"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Xóa và cảnh báo"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Tin nhắn bị xóa, và đội ngũ của bạn chọn hình phạt từ cảnh báo."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Tin nhắn bị xóa, không kèm hình phạt."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Xóa và xử phạt"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Tin nhắn bị xóa và tác giả nhận hình phạt đã chọn bên dưới danh sách."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Được phép trong kênh 18+."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "Chủ đề được chọn sẽ không bị xóa hay báo trong kênh giới hạn độ tuổi."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Được phép trong các kênh 18+"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Không cho phép chủ đề nào"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Được phép trong các kênh 18+: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Chọn cách xử lý từng loại liên kết. Liên kết không thuộc danh sách nào sẽ được cho qua."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Một hành động cho mỗi loại liên kết, và các chủ đề được phép trong kênh 18+."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Cài đặt nâng cao"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Không có liên kết"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Xóa liên kết rút gọn và trang cờ bạc, hẹn hò hoặc vi phạm bản quyền, và chỉnh từng loại liên kết, cần premium. Liên kết nguy hiểm hoặc đáng ngờ và trang người lớn hoặc gây sốc vẫn miễn phí, kể cả sau một lần chuyển hướng."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Cài đặt nâng cao"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Để trống: kênh báo cáo, nếu không thì nhật ký kiểm duyệt, không mention."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Kênh cảnh báo"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Kênh: {channel} (kênh báo cáo)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Mention: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Mention khác"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Cảnh báo"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Không mention ai"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Một tin nhắn ngắn trong kênh, tự xóa sau 8 giây"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Tin nhắn bị xóa"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Báo cho thành viên biết"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Thành viên có tin nhắn bị xóa sẽ được thông báo trong kênh."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Để trống: dùng mention của báo cáo. Tối đa một lần mention mỗi 5 phút."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Vai trò cần mention"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Chặn các tin nhắn chứa liên kết, trừ liên kết đến các tên miền được phép của bạn. GIF từ bộ chọn được tính là liên kết: hãy cho phép `tenor.com` để GIF được qua."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord từ chối mọi tin nhắn chứa liên kết, trừ liên kết đến các tên miền được phép của bạn. Đây là quy tắc « Liên kết » của tin nhắn."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Kể cả những lời mời mà danh sách của « Máy chủ khác » chấp nhận."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "« Máy chủ khác » xử lý chúng theo các danh sách của bạn: quy tắc này không chặn chúng."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Chặn cả lời mời"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "Để chấp nhận một số lời mời, hãy bật « Máy chủ khác » cùng một danh sách: quy tắc này sẽ không chặn chúng nữa."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Chặn liên kết"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Chọn những gì RaidProtect xóa. Chỉ báo mà không xóa: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Liên kết bị xóa"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Không xóa liên kết nào"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Có hai cách: chặn mọi liên kết trừ những liên kết bạn cho phép, hoặc cho qua và chỉ xóa liên kết nguy hiểm. Khi bật cả hai, phần phân tích chỉ kiểm tra những gì phần chặn cho qua."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "Mỗi dòng một tên miền hoặc cách nhau bằng dấu phẩy, tối đa {max}. Tính cả tên miền phụ."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Tên miền được phép"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Áp dụng cho việc chặn và phân tích, tính cả tên miền phụ. Mỗi thay đổi có hiệu lực ngay."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "« Chặn liên kết » cho qua các tên miền này và phần phân tích không bao giờ xóa chúng. Nếu một tên miền nằm trong danh sách trang độc hại, bạn sẽ nhận được cảnh báo; nếu nó chuyển hướng đi nơi khác, đích đến sẽ được kiểm tra."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Tên miền được phép ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Phishing, lừa đảo, virus, hoặc IP logger (Grabify…) ghi lại địa chỉ IP của thành viên."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Liên kết nguy hiểm"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic và các trang hẹn hò khác."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Trang hẹn hò"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Sòng bạc và cá cược trực tuyến."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Cờ bạc"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Bạo lực có thật, thương tích."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Trang web gây sốc (máu me)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Khiêu dâm và gợi dục."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Trang web người lớn"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Phim, series, trò chơi và phần mềm được chia sẻ trái phép."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Vi phạm bản quyền"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly và các trang khác, hoặc liên kết dẫn đến trang khác. Luôn được theo dõi và kiểm tra."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Liên kết rút gọn và chuyển hướng"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Nhái trang nổi tiếng hoặc chuyển hướng bất thường. Chưa có bằng chứng: trang đó có thể vô tội."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Liên kết đáng ngờ"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Mọi thứ liên quan đến liên kết được đăng trong tin nhắn."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Chỉ các máy chủ trong danh sách cho phép của bạn"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Bị chặn cùng các liên kết khác"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "Chúng được đặt trong « Máy chủ khác »: danh sách chặn, danh sách cho phép hoặc từ chối tất cả."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "« Chặn liên kết » đang chặn chúng. Để chấp nhận một số lời mời, hãy bật « Máy chủ khác » cùng một danh sách."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "« Chặn liên kết » cho chúng qua: « Máy chủ khác » sắp xếp chúng theo các danh sách của bạn."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Lời mời"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Chấp nhận tất cả"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Liên kết"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Tin nhắn của bot và webhook, không bao giờ bị xử phạt"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Các bot"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Kiểm tra cả"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Đội ngũ của bạn và các bot không được kiểm tra."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Thành viên quản lý máy chủ hoặc tin nhắn, trừ chủ sở hữu"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Đội ngũ của bạn"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Xóa và gửi cảnh báo"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Đội ngũ của bạn chọn hình phạt từ cảnh báo."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Hành động"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Việc RaidProtect làm với các liên kết đã chọn ở trên. Mỗi thành viên nhận tối đa một hình phạt mỗi phút."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Chỉ xóa tin nhắn"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Chọn một hành động"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect đi theo mọi liên kết được đăng, kể cả liên kết rút gọn hoặc viết không có « https:// », và so với danh sách các trang độc hại. Liên kết của đội ngũ và của bot không được kiểm tra, trừ khi bạn chọn trong phần ngoại lệ."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Đi theo từng liên kết đến đích và so với danh sách các trang độc hại."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Phân tích liên kết"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "« Chặn liên kết » đang bật: phần phân tích chỉ kiểm tra những gì quy tắc này cho qua (vai trò và kênh được miễn, tên miền được phép)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Phân tích liên kết"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Chặn, phân tích, lời mời và tên miền được phép"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Thử một liên kết"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect đi theo liên kết và cho bạn biết sẽ xử lý ra sao, không xóa gì cả."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Liên kết"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Thử một liên kết"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Liên kết"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Xóa quy tắc"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Tin nhắn của các vai trò và kênh được miễn trừ vẫn được đăng."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Ngoại lệ"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Không có"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Tin nhắn"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, quy tắc “{rule}”"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord chặn tin nhắn trước khi gửi."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Hãy bật quy tắc để nó được gửi tới Discord khi lưu."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Đã tắt"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Hình phạt"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Áp dụng khi quy tắc chặn một tin nhắn."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Không có, chỉ chặn tin nhắn"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Chọn một hình phạt"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Thông báo riêng cho một quy tắc sẽ tốn một quy tắc của Discord, chỉ dùng chung với các quy tắc có cùng thông báo."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Thông báo: mặc định của Discord"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Tên, thông báo và lý do"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Lý do: tên của quy tắc"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Thêm máy chủ"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Dán một hoặc nhiều lời mời"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Nhắm vào các tin nhắn dẫn tới máy chủ khác: lời mời, tin nhắn được chuyển tiếp hoặc liên kết kênh, tag máy chủ được hiển thị. Với mỗi loại, từ chối một số máy chủ (danh sách chặn) hoặc chỉ chấp nhận một số máy chủ (danh sách cho phép). Máy chủ của bạn luôn được qua, và đội ngũ của bạn không bao giờ bị nhắm đến."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Thời hạn hình phạt"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Kênh và danh mục bị bỏ qua"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Bao gồm cả chủ đề; một danh mục áp dụng cho mọi kênh của nó. Tối đa 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Ngoại lệ"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Chọn kênh hoặc danh mục"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Vai trò bị bỏ qua"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Tin nhắn của thành viên có một trong các vai trò này được cho qua. Tối đa 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Chọn vai trò"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Các kênh, vai trò và thành viên được quy tắc này cho qua."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "{channels} kênh, {roles} vai trò, {users} thành viên"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Ngoại lệ"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Thành viên bị bỏ qua"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Tin nhắn của các thành viên này được cho qua. Tối đa 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Chọn thành viên"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Xóa tin chuyển tiếp, liên kết kênh và sự kiện của máy chủ không có trong danh sách cho phép"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Xóa tin chuyển tiếp, liên kết kênh và sự kiện của máy chủ trong danh sách chặn"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Tin chuyển tiếp, liên kết kênh hoặc sự kiện"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Tin chuyển tiếp, liên kết kênh và sự kiện được qua"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord từ chối mọi lời mời trước khi gửi, bất kể danh sách của bạn"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Xóa lời mời đến mọi máy chủ không có trong danh sách cho phép"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Xóa lời mời đến máy chủ trong danh sách chặn"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Lời mời"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Lời mời được qua"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Cách ly khi hiển thị tag không có trong danh sách cho phép"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Cách ly khi hiển thị tag của máy chủ trong danh sách chặn"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Tag máy chủ được hiển thị"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Tag máy chủ không được giám sát"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Danh sách cho phép ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Danh sách trắng: thêm hoặc bỏ"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Danh sách chặn ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Danh sách đen: thêm hoặc bỏ"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Các máy chủ bị từ chối (danh sách chặn) và được chấp nhận (danh sách cho phép) bởi mỗi hành vi đặt theo danh sách này. Thêm máy chủ bằng lời mời hoặc ID của nó."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "{count} máy chủ bổ sung"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Premium: thêm {count} chỗ"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Danh sách"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Máy chủ bị từ chối hoặc được chấp nhận, đã xác minh, máy chủ nhỏ và lớn, 18+ và lời mời riêng."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Danh sách chặn: {block} · Danh sách cho phép: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Danh sách máy chủ"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Từ chối tất cả"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Danh sách cho phép"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Danh sách chặn"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Tắt"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Chọn chế độ"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Máy chủ khác"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Lời mời kết bạn và nhóm riêng"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Lời mời kết bạn và nhóm"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Được xử lý khác với lời mời máy chủ"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "« Chặn liên kết » (AutoMod › Liên kết) đã chặn lời mời. Để chấp nhận một số lời mời, hãy chọn một danh sách và bật bộ lọc này."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Hình phạt cho tin nhắn bị xóa"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Mọi tin nhắn bị từ chối đều bị xóa; hình phạt áp dụng tối đa một lần mỗi phút cho mỗi thành viên. Tag bị từ chối khiến thành viên bị cách ly, được gỡ ngay khi họ bỏ tag."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Chỉ xóa tin nhắn"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Chọn hình phạt"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Lời mời đến máy chủ được Discord gắn nhãn 18+, không tính vào danh sách."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "Máy chủ 18+"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Không bao gồm"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Bao gồm"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Lời mời đến máy chủ trên {members} thành viên (tùy chỉnh được với premium {icon}), không tính vào danh sách."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Máy chủ trên {members} thành viên"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Lời mời đến máy chủ dưới {members} thành viên (tùy chỉnh được với premium {icon}), không tính vào danh sách."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Máy chủ dưới {members} thành viên"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Lời mời đến máy chủ được Discord xác minh (thương hiệu, nhà phát hành, nhà sáng tạo) và các máy chủ chính thức của nó, không tính vào danh sách."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Máy chủ đã xác minh"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Tham chiếu đến máy chủ khác"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Đã bật"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Đã tắt"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Máy chủ quảng cáo"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Máy chủ đối tác"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Tên miền được phép (màn hình Liên kết)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Xóa liên kết rút gọn và các trang web cờ bạc, hẹn hò hoặc vi phạm bản quyền"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Hành động riêng cho từng loại liên kết"
   }
 }

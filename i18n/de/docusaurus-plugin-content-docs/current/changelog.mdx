@@ -7,6 +7,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Entdecken Sie die detaillierte Liste der Änderungen an RaidProtect.
 
+## 3.16.0 Links (22/12/2026) {#3-16-0}
+
+An Tag 22 des Adventskalenders prüft RaidProtect die Links, die Ihre Mitglieder posten.
+
+- [Link-Analyse](./features/automod.md#links-scan): RaidProtect verfolgt jeden Link bis zu seinem Ziel, auch wenn er gekürzt oder ohne `https://` geschrieben ist, und vergleicht ihn mit Listen schädlicher Seiten. Sie wird in `/settings` > Schutz > Automod > Links aktiviert.
+- Wählen Sie, was gelöscht wird: gefährliche Links (Phishing, Betrug, Viren, IP-Logger), verdächtige Links, die eine bekannte Seite nachahmen, Seiten für Erwachsene und schockierende Seiten. Die letzten beiden bleiben in 18+-Kanälen erlaubt.
+- Wählen Sie dann die [Aktion](./features/automod.md#links-action): nur löschen, einen Alarm an Ihr Team senden oder automatisch sanktionieren.
+- Jeder [Alarm](./features/automod.md#links-alerts) ist eine Meldung mit dem Link, der Adresse, zu der er führt, und dem Grund. Ihr Team übernimmt ihn, wählt eine Sanktion, löscht die Nachricht oder erlaubt die Domain. Er landet in Ihrem Meldekanal oder in einem Kanal Ihrer Wahl.
+- [Link testen](./features/automod.md#links-test): Fügen Sie einen Link ein, um zu erfahren, was RaidProtect damit machen würde.
+- [Links](./features/automod.md#links): Blockierung, Analyse und Einladungen sind auf einem einzigen Bildschirm vereint, mit einer einzigen Liste von 25 [erlaubten Domains](./features/automod.md#links-domains) (100 mit Premium).
+- [`/display`](./features/display.mdx#plain): Ein Panel kann ohne Container angezeigt werden, damit es sich in Ihren Kanal einfügt. Das Kästchen kreuzen Sie beim Erstellen oder Bearbeiten an.
+- [Betrugsbilder](./features/scam-images.md): WebP-Bilder, auch animierte, werden jetzt ebenfalls geprüft.
+- [Erweiterte Link-Einstellungen](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: Löschen Sie auch Kurzlinks sowie Glücksspiel-, Dating- und Piraterieseiten, mit einer Aktion pro Linktyp und den in 18+-Kanälen erlaubten Themen.
+- Korrekturen für mehr Geschwindigkeit und weniger Fehler.
+
 ## 3.15.0 Automod Update (21/12/2026) {#3-15-0}
 
 An Tag 21 des Adventskalenders ist der AutoMod komplett.

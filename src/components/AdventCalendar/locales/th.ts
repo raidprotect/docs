@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "เมื่อช่องที่ Discord เต็ม RaidProtect จะ[บังคับใช้กฎของคุณเอง](/docs/features/automod#rules-raidprotect) (Premium)",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect ตรวจสอบลิงก์",
+      items: [
+        "[การตรวจสอบลิงก์](/docs/features/automod#links-scan)ตามทุกลิงก์ไปจนถึงปลายทาง แล้วเทียบกับรายการเว็บไซต์อันตราย",
+        "ลิงก์อันตราย ลิงก์น่าสงสัย เว็บไซต์สำหรับผู้ใหญ่ หรือเว็บไซต์สยดสยอง: [ลบ แจ้งเตือนทีมของคุณ หรือลงโทษ](/docs/features/automod#links-action)",
+        "ไม่แน่ใจใช่ไหม วางลิงก์ใน[ทดสอบลิงก์](/docs/features/automod#links-test)เพื่อดูว่า RaidProtect จะจัดการกับลิงก์นั้นอย่างไร",
+        "แผง [`/display`](/docs/features/display#plain) แสดงโดยไม่มีคอนเทนเนอร์ได้ เพื่อให้กลมกลืนกับช่องของคุณ",
+      ],
+    },
   },
 };
 
