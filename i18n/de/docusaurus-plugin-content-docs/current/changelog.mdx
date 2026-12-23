@@ -7,6 +7,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Entdecken Sie die detaillierte Liste der Änderungen an RaidProtect.
 
+## 3.17.0 Backup Update (23/12/2026) {#3-17-0}
+
+An Tag 23 des Adventskalenders führt RaidProtect ein automatisches Backup Ihres Servers und kann genau bestimmte Änderungen rückgängig machen.
+
+- [Automatisches Backup](./features/backup.md#automatic): RaidProtect hält den Zustand des Servers von vor 2 Tagen fest, ohne dass Sie etwas aktivieren müssen. Es zählt nicht zu Ihrem Limit und wartet auf Sie, falls RaidProtect gekickt wird.
+- [Rückgängig machen](./features/backup.md#undo): Haken Sie die Änderungen an, die zurückgenommen werden sollen, und der Rest des Servers bleibt unberührt. Eine Vorschau zeigt vorher, was sich ändern wird, bis zu 500 Änderungen auf einmal.
+- [Filter](./features/backup.md#undo-filters) nach Mitglied, Zeitraum und Typ, die sich kombinieren lassen. Nach einem gehackten Konto ist [alles, was das Mitglied geändert hat](./features/backup.md#undo-member), mit einem Mal angehakt.
+- Die Änderungen werden auch festgehalten, wenn die Logs des Servers nicht aktiviert sind.
+- [RaidProtect-Einstellungen](./features/backup.md#rewire): Sie folgen den neu erstellten Kanälen und Rollen.
+- [Verlauf](./features/backup.md#history): Er zeigt auch die Rückgängigmachungen.
+- [30 Tage](./features/backup.md#automatic) automatisches Backup und Rückgängigmachen statt 2, und schnellere Wiederherstellungen <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Links (22/12/2026) {#3-16-0}
 
 An Tag 22 des Adventskalenders prüft RaidProtect die Links, die Ihre Mitglieder posten.
@@ -249,9 +261,11 @@ Seit dem 1. Dezember veröffentlichen wir jeden Tag eine Neuerung: Das ist der A
 
 ## Identity Update <span className="badge-experiment">Experiment</span> {#identity-update}
 
-:::info Experiment
+<ExperimentCard title="Identity Update">
+
 Die Identity Update befindet sich in der Experimentierphase und ist bereits als Beta verfügbar. Ihr Inhalt kann sich noch ändern.
-:::
+
+</ExperimentCard>
 
 - Neuer Befehl [`/alt`](./features/alt-accounts.md#alt) und [Zweitkonten](./features/alt-accounts.md): Verknüpfen Sie die Konten ein und derselben Person, wählen Sie ihr Hauptkonto, und ihre Sanktionen (Bann, Kick, Mute, Jail, Timeout, Softban) erstrecken sich auf die verknüpften Konten. Die Sanktion eines Kontos aufzuheben, hebt sie für alle auf. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Sanktionen der verknüpften Konten](./features/alt-accounts.md#modes) pro Typ einstellbar, mit einem Modus **Falle** und einer [Umgehungssanktion](./features/alt-accounts.md#evasion) für das verknüpfte Konto, das während der Sanktion ankommt oder schreibt.

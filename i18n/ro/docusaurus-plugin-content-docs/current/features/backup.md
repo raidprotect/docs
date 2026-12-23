@@ -1,129 +1,213 @@
 ---
 title: Copii de rezervă
-description: "Copiile de rezervă RaidProtect salvează structura serverului tău Discord (canale, roluri, permisiuni, setări, emoji-uri) și o restaurează în câteva clicuri după un raid sau o greșeală."
+description: "Fă copii de rezervă ale serverului tău Discord cu RaidProtect (canale, roluri, permisiuni, setări, emoji-uri), restaurează-l după un raid și anulează modificările unui membru în câteva clicuri."
 ---
 
-O **copie de rezervă** salvează structura serverului tău la un moment dat: categorii, canale, roluri, permisiunile canalelor, setările serverului, emoji-uri, stickere și sunete. După un raid, un cont de staff compromis sau o manevră greșită, o restaurezi din Discord: RaidProtect recreează ce lipsește sau readuce tot serverul așa cum era.
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-## ⚙️ Deschide copiile de rezervă {#open}
+Un raid, un cont de staff compromis sau o manevră greșită? Cu `/backup`, readuci serverul așa cum era, fără să refaci totul de mână.
 
-1. Folosește comanda `/backup`, sau [comanda `/settings`](../setup.md#settings) și apoi fila „**Utilitare**”.
-2. În `/settings`, apasă „**Configurează**” lângă „**Copii de rezervă**”.
+| Situația ta | Ce ai de făcut |
+| --- | --- |
+| Un membru a stricat tot, sau un canal a fost șters din greșeală | [Revino la starea anterioară](#undo): sunt anulate doar modificările alese. |
+| Tot serverul este afectat | [Restaurează o copie de rezervă](#restore): serverul revine la starea dintr-o zi anume. |
+| Pregătești o schimbare mare | [Creează o copie de rezervă](#create) înainte să începi. |
 
-Meniul listează copiile de rezervă ale serverului, cu numele, data, numărul de canale și de roluri, identificatorul (de exemplu `b_4J3`) și persoana care a creat-o. O pictogramă apare după numele unei copii de rezervă când serverul s-a schimbat de atunci. Meniul arată și [cine poate restaura](#access) și [istoricul restaurărilor](#history).
+## ❓ Cum funcționează? {#working}
 
-Crearea și redenumirea unei copii de rezervă cer permisiunea „**Administrator**”. Ștergerea ei este rezervată celor care o pot [restaura](#access).
+RaidProtect păstrează două lucruri pentru tine, fără nimic de activat:
+
+- **Starea serverului** de acum 2 zile: este [copia de rezervă automată](#automatic).
+- **Fiecare modificare făcută de atunci**, cu autorul și data ei: asta îți permite să [revii la starea anterioară](#undo).
+
+Poți adăuga propriile copii de rezervă. RaidProtect nu restaurează niciodată nimic de unul singur: o **previzualizare** arată ce se va schimba, și nimic nu se mișcă până nu confirmi.
+
+Totul se face în `/backup`, sau în `/settings` > Utilitare > Copii de rezervă. Apasă pe butoane ca să încerci:
+
+<Settings start="backup" />
 
 ## 💾 Creează o copie de rezervă {#create}
 
 1. În `/backup`, apasă „**Creează**”.
-2. Dă-i un nume sau lasă câmpul gol pentru a o numi „Copie de rezervă”: data ei apare întotdeauna alături.
+2. Dă-i un nume, apoi trimite.
 
-O copie de rezervă este păstrată până când o ștergi.
+Este păstrată până când o ștergi. Ai dreptul la **1 copie de rezervă**, sau la **5** cu <PremiumTag />
 
-**Limite:** 1 copie de rezervă fără Premium, 5 cu [Premium](/ro/premium). Când limita este atinsă, șterge o copie de rezervă pentru a crea alta.
-
-| Păstrat într-o copie de rezervă | Nepăstrat |
+| Păstrat | Nepăstrat |
 | --- | --- |
-| Categorii și canale, cu permisiunile lor (overrides) | Mesajele |
-| Roluri, cu permisiunile și ordinea lor | Membrii și rolurile lor |
-| Setările serverului (nume, notificări, canale de sistem…) | Proprietatea serverului |
-| Emoji-uri, stickere și sunete | Fișierele pe care Discord nu le mai păstrează |
+| Categorii, canale și permisiunile lor | Mesajele |
+| Roluri, permisiunile și ordinea lor | Membrii și rolurile lor |
+| Setările serverului | |
+| Emoji-uri, stickere și sunete | |
 
-RaidProtect nu copiază imaginile: un emoji, un sticker, un sunet sau pictograma serverului revin cât timp Discord păstrează fișierul original. În caz contrar, rezultatul restaurării spune asta.
+### Detaliul unei copii de rezervă {#card}
 
-## 🔎 Detaliul unei copii de rezervă {#card}
+Apasă „**Deschide**” ca să vezi ce conține o copie de rezervă și ce s-a schimbat pe server de atunci. Meniul „**…**” permite să o redenumești sau să o ștergi.
 
-Apasă „**Deschide**” lângă o copie de rezervă pentru a vedea data ei, persoana care a creat-o și conținutul (categorii, canale, roluri).
+## 🕒 Copia de rezervă automată {#automatic}
 
-Partea „**De la această copie**” numără ce s-a schimbat pe server de atunci: canale și roluri create, șterse sau modificate, setări ale serverului modificate, ordinea canalelor sau a rolurilor schimbată, emoji-uri, stickere și sunete modificate.
+Există una pe server. Avansează în fiecare zi, ca să ai mereu o stare recentă la îndemână, chiar dacă nu ai creat niciodată o copie de rezervă.
 
-Trei butoane:
+| | Fără Premium | <PremiumTag /> |
+| --- | --- | --- |
+| Poți merge înapoi până la | 2 zile | 30 de zile |
 
-- „**Restaurează**” deschide [previzualizarea restaurării](#restore), în modul „**Recreează și restabilește**”. Un membru care nu poate restaura vede de ce deasupra copiei de rezervă, iar butonul este gri.
-- „**Redenumește**” îi schimbă numele.
-- „**Șterge**” o elimină, după confirmare. O copie de rezervă ștearsă nu mai poate fi recuperată. Doar cei care pot restaura au acest buton.
+- Nu intră în limita ta de copii de rezervă.
+- Dacă RaidProtect este expulzat în timpul unui raid, o regăsești când îl inviți din nou.
+
+<details>
+<summary>De ce meniul afișează „În pregătire”?</summary>
+
+Tocmai ai adăugat RaidProtect: îți înregistrează serverul pentru prima dată. Modificările făcute între timp sunt deja păstrate. Copia de rezervă începe să avanseze după ce trec cele 2 zile (sau cele 30 de zile).
+
+</details>
+
+## ⏪ Revenire la starea anterioară {#undo}
+
+Revenirea la starea anterioară anulează **doar modificările pe care le alegi**. Restul serverului nu se mișcă.
+
+1. În `/backup`, deschide „**Copie de rezervă automată**”.
+2. Dacă e nevoie, filtrează după membru, după perioadă sau după tip, apoi apasă „**Vezi modificările**”.
+3. Bifează modificările de anulat. Cu un filtru, sunt deja bifate.
+4. Apasă „**Vezi previzualizarea**” ca să verifici ce se va schimba.
+5. Apasă „**Revino la starea anterioară**”.
+
+<Settings start="backupAuto" />
+
+### După un cont compromis {#undo-member}
+
+1. **Retrage-i membrului permisiunile, sau banează-l.** Altfel poate relua în timp ce RaidProtect repară.
+2. În „**Filtrează după membru**”, alege contul lui.
+3. În „**Filtrează după perioadă**”, indică momentul în care a început totul.
+
+Tot ce a modificat de atunci este deja bifat: rămâne doar să verifici previzualizarea.
+
+### Filtrele {#undo-filters}
+
+Cele trei filtre se combină. Pentru o perioadă precisă, apasă „**Alege date…**” și scrie pur și simplu `14/12 18:00` sau `2026-12-14 18:00`.
+
+O revenire la starea anterioară anulează **cel mult 500 de modificări**. Dincolo de această limită, pornește una a doua, sau [restaurează o copie de rezervă](#restore).
+
+### Ce se anulează {#undo-kinds}
+
+| Se anulează | Nu se anulează |
+| --- | --- |
+| Canale, categorii și roluri create, șterse sau modificate | Mesaje șterse |
+| Setările serverului | Membri expulzați sau banați |
+| Emoji-uri, stickere, sunete, webhookuri și evenimente | Boți și integrări eliminate |
+| Roluri date sau retrase unui membru, porecle | Invitații, thread-uri și reguli AutoMod șterse |
+| Boți, invitații, thread-uri și reguli AutoMod adăugate | |
+
+:::warning
+Un canal recreat revine **fără mesajele lui**. Un webhook recreat își schimbă adresa: înlocuiește-o pe cea veche peste tot unde o foloseai.
+:::
+
+<details>
+<summary>O modificare bifată nu apare în previzualizare?</summary>
+
+Previzualizarea spune câte modificări sunt lăsate deoparte și de ce:
+
+- serverul este deja ca înainte;
+- canalul sau rolul modificat nu mai există: bifează și ștergerea lui ca să-l regăsești;
+- rolul este deasupra celui al RaidProtect: urcă rolul RaidProtect, apoi apasă „**Reîmprospătează**”;
+- lipsesc informații pentru a o anula.
+
+</details>
+
+<details>
+<summary>Lista modificărilor este goală?</summary>
+
+RaidProtect citește modificările din jurnalul de audit al Discord: are nevoie de permisiunea „**Vizualizează jurnalul de audit**”. Nu trebuie să activezi [logurile](./logs.md).
+
+</details>
 
 ## ♻️ Restaurează o copie de rezervă {#restore}
 
-O restaurare începe întotdeauna cu o **previzualizare**: RaidProtect compară serverul cu copia de rezervă și listează ce va face, fără să modifice nimic.
+1. În `/backup`, apasă „**Deschide**” lângă o copie de rezervă, apoi „**Restaurează**”.
+2. Alege un [mod](#modes).
+3. Citește previzualizarea, apoi confirmă.
 
-### Trei moduri {#modes}
+<Settings start="backupRestore" />
 
-Alege modul în meniul „**Mod**” al previzualizării:
+### Ce mod să alegi? {#modes}
 
-| Mod | Ce face RaidProtect |
-| --- | --- |
-| **Recreează ce lipsește** | Recreează categoriile, canalele, rolurile, emoji-urile, stickerele și sunetele șterse. Nimic nu este șters sau redenumit: ce a fost creat de la copia de rezervă este păstrat. |
-| **Recreează și restabilește** | Recreează ce lipsește și readuce ce există ca în copia de rezervă: nume, permisiuni, ordinea canalelor și a rolurilor, setările serverului. Nimic nu este șters. |
-| **Înlocuiește serverul** | Aliniază serverul la copia de rezervă: recreează ce lipsește, readuce cum era ce a fost modificat, șterge ce a fost creat de atunci și restabilește ordinea canalelor și a rolurilor. Pictograma, bannerul și imaginile serverului revin și ele. |
+| Mod | Recreează ce lipsește | Readuce ce s-a schimbat | Șterge ce este nou |
+| --- | :---: | :---: | :---: |
+| **Recreează ce lipsește** | ✅ | ❌ | ❌ |
+| **Recreează și restabilește** | ✅ | ✅ | ❌ |
+| **Înlocuiește serverul** | ✅ | ✅ | ✅ |
 
-Pentru a înlocui serverul, rescrie numele lui, apoi apasă pe „**Confirmă**”, sau pe „**Păstrează serverul așa cum este**” ca să renunți.
+Dacă ai dubii, păstrează „**Recreează și restabilește**”: nimic nu este șters.
 
 :::danger
-O înlocuire nu se poate anula. Un canal șters își pierde mesajele, iar un rol șters este scos de la membrii săi.
+„**Înlocuiește serverul**” nu se anulează. Un canal șters își pierde mesajele, iar un rol șters este retras membrilor lui. De aceea RaidProtect îți cere să copiezi numele serverului înainte de a începe.
 :::
 
 ### Restaurează doar o parte {#partial}
 
-În previzualizare, meniul „**Elemente**” limitează restaurarea la rolurile, canalele și categoriile pe care le alegi. Un canal își aduce categoria cu el. Restul serverului nu este atins.
+În previzualizare, meniul „**Elemente**” permite să alegi doar anumite roluri, canale sau categorii. Emoji-urile, stickerele, sunetele și imaginile serverului revin doar cu o restaurare completă.
 
-Emoji-urile, stickerele, sunetele și imaginile serverului revin doar printr-o restaurare completă.
+<details>
+<summary>Previzualizarea spune că un element nu poate fi restaurat?</summary>
 
-### Ce semnalează previzualizarea {#blocked}
-
-Înainte de a porni ceva, previzualizarea spune ce nu se va putea face:
-
-- un rol plasat deasupra rolului RaidProtect nu poate fi nici recreat, nici modificat, nici șters. Urcă rolul RaidProtect, apoi apasă „**Reîmprospătează**”;
-- un rol plasat deasupra celui mai înalt rol al tău nu poate fi nici recreat, nici modificat, nici șters de tine. Proprietarul serverului sau un membru plasat mai sus o poate face;
-- rolurile RaidProtect își păstrează permisiunile actuale și nu sunt șterse niciodată;
-- rolul unui bot, al unei integrări sau al boost-urilor nu se recreează: doar Discord îl creează;
-- un server de comunitate își păstrează întotdeauna canalul de reguli și pe cel de actualizări;
-- RaidProtect nu dă o permisiune pe care nu o are el însuși și nu retrage o permisiune pe care nu o are;
-- dacă unele canale setează „**Gestionează permisiunile**” în overrides, RaidProtect are nevoie de permisiunea „**Administrator**”: Discord permite asta doar unui administrator. Dă-o rolului RaidProtect în Setările serverului > Roluri, apoi relansează previzualizarea.
-
-Previzualizarea avertizează și când un rol recreat sau modificat va primi permisiuni periculoase, mai ales când le primesc **toți membrii serverului** (@everyone). Continuă doar dacă știi de unde vin aceste permisiuni.
-
-Spune și când un canal recreat va fi gol și ce setări ale RaidProtect vor urma ce este recreat.
-
-### Setările RaidProtect urmează {#rewire}
-
-Când un canal sau un rol folosit de RaidProtect este recreat, setarea care îl viza trece pe versiunea recreată: rolul de jail sau rolul de mute al [sancțiunilor](./sanctions.mdx), canalele [logurilor](./logs.md), canalul și rolul [captcha](./captcha.md), rolurile și canalele ignorate de [anti-spam](./anti-spam.mdx) și de [automod](./automod.md) și celelalte. Rezultatul spune câte setări au urmat.
-
-Dacă canalul captcha dispăruse, captcha s-a dezactivat: reactivează-l în `/settings`.
-
-### În timpul restaurării {#progress}
-
-RaidProtect face aproximativ o modificare pe secundă, pas cu pas: roluri, categorii și canale, permisiunile canalelor, ordine, setările serverului, apoi emoji-uri, stickere și sunete. Restaurarea continuă dacă închizi mesajul. Rezumatul sosește în mesaj (cel mult 14 minute) și în canalul [logurilor RaidProtect](./moderation.mdx#logs), cu detaliul a ce s-a făcut: roluri și canale recreate, readuse cum erau sau șterse, ordine restabilită…
-
-- „**Anulează restaurarea**” o oprește. Ce s-a făcut deja rămâne.
-- O singură restaurare pe rând pentru fiecare server.
-- Restaurările trec printr-o coadă comună, în care serverele Premium au prioritate.
-- Fără Premium, o restaurare la fiecare 10 minute. Cu [Premium](/ro/premium), fără așteptare.
-
-Dacă Discord refuză mai multe modificări la rând (o permisiune retrasă de la RaidProtect, de exemplu), restaurarea se oprește. Rezultatul listează eșecurile și motivul lor: rezolvă ce blochează, apoi relansează previzualizarea pentru a găsi ce a rămas.
-
-## 🔐 Cine poate restaura {#access}
-
-O restaurare recreează, modifică sau șterge canale și roluri. Implicit, **doar proprietarul serverului** poate lansa una.
-
-Proprietarul o poate deschide administratorilor din „**Cine poate restaura**”, în `/backup`:
-
-| Alegere | Cine restaurează |
+| Ce blochează | Ce ai de făcut |
 | --- | --- |
-| **Doar proprietarul** | Nimeni altcineva în afară de proprietar. Aceasta este setarea implicită. |
-| **Administratorii** | Proprietarul și toți administratorii serverului. |
+| Rolul este deasupra celui al RaidProtect | Urcă rolul RaidProtect, apoi apasă „**Reîmprospătează**”. |
+| Rolul este deasupra rolului tău | Cere proprietarului, sau unui membru aflat mai sus. |
+| RaidProtect nu are permisiunea de redat | Dă-o rolului RaidProtect. |
+| Un canal setează „**Gestionează permisiunile**” | Dă-i RaidProtect permisiunea „**Administrator**”: Discord o cere. |
+| Este rolul unui bot sau al boosturilor | Nimic: doar Discord îl poate recrea. |
+
+RaidProtect nu șterge niciodată propriile roluri, nici canalul regulilor și cel al actualizărilor dintr-un server de comunitate.
+
+</details>
+
+<details>
+<summary>Previzualizarea vorbește despre permisiuni periculoase?</summary>
+
+Un rol va primi permisiuni sensibile, uneori chiar **toți membrii serverului** (@everyone). Continuă doar dacă știi de unde vin.
+
+</details>
+
+<details>
+<summary>Un emoji sau o imagine nu a revenit?</summary>
+
+RaidProtect nu copiază imaginile. Ele revin cât timp Discord păstrează fișierul original. Altfel, rezultatul îți spune.
+
+</details>
+
+## ⏳ În timpul operației {#progress}
+
+RaidProtect face modificările una câte una. Poți închide mesajul: totul continuă, iar rezumatul sosește în [logurile RaidProtect](./moderation.mdx#logs). Poți și anula, dar ce s-a făcut deja rămâne.
+
+<details>
+<summary>De ce nu pornește imediat?</summary>
+
+Pe fiecare server rulează o singură operație odată, iar o coadă este comună tuturor serverelor. Un server care a făcut deja multe modificări într-o oră așteaptă și el puțin: ecranul indică ora de pornire, iar totul pornește fără tine. Serverele [Premium](/ro/premium) trec înainte și merg mai repede.
+
+</details>
+
+<details>
+<summary>Există eșecuri în rezultat?</summary>
+
+Rezultatul indică motivul fiecărui eșec. Rezolvă ce blochează, apoi relansează previzualizarea: ea arată doar ce a rămas de făcut.
+
+</details>
+
+### Setările tale RaidProtect urmează {#rewire}
+
+Un canal de loguri sau un rol de jail șters, apoi recreat? RaidProtect folosește noua versiune, fără nimic de setat. Singura excepție: dacă canalul [captcha](./captcha.md) dispăruse, reactivează captcha în `/settings`.
+
+## 🔐 Cine poate restaura? {#access}
+
+Implicit, **doar proprietarul serverului** poate restaura, reveni la starea anterioară sau șterge o copie de rezervă. Îl poate permite tuturor administratorilor în `/backup` > „**Cine poate restaura**”.
+
+Administratorii pot oricând să creeze o copie de rezervă și să vadă lista modificărilor.
 
 :::warning
-Un cont de administrator compromis ar putea înlocui serverul cu o copie de rezervă. Deschide restaurarea doar administratorilor de încredere.
+Un cont de administrator compromis ar putea înlocui tot serverul. Deschide restaurarea doar dacă ai încredere în fiecare administrator.
 :::
 
-Cei care pot restaura o copie de rezervă sunt și singurii care o pot șterge.
+## 📜 Istoric {#history}
 
-## 📜 Istoricul restaurărilor {#history}
-
-Butonul „**Istoric**” din `/backup` arată ultimele 10 restaurări ale serverului, de la cea mai recentă la cea mai veche: copia de rezervă și modul folosite, numărul de modificări făcute și de eșecuri, persoana care a lansat-o și când.
-
-Fiecare restaurare are un identificator (de exemplu `r_8KQ2ZD`), reluat în motivul modificărilor din jurnalul de audit al Discord.
-
-[Logurile serverului](./logs.md) notează fiecare copie de rezervă creată sau ștearsă. Restaurările merg în canalul [logurilor RaidProtect](./moderation.mdx#logs).
+Butonul „**Istoric**” din `/backup` arată ultimele 10 restaurări și reveniri la starea anterioară: cine, când și rezultatul. [Logurile serverului](./logs.md) notează și fiecare copie de rezervă creată sau ștearsă.

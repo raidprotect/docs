@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Khám phá danh sách chi tiết các thay đổi đã được thực hiện trên RaidProtect.
 
+## 3.17.0 Backup Update (23/12/2026) {#3-17-0}
+
+Vào ngày 23 của lịch Mùa Vọng, RaidProtect giữ một bản sao lưu tự động cho máy chủ của bạn và biết hoàn tác những thay đổi cụ thể.
+
+- [Sao lưu tự động](./features/backup.md#automatic): RaidProtect giữ trạng thái máy chủ của 2 ngày trước, không cần bật gì cả. Nó không tính vào giới hạn sao lưu của bạn và vẫn chờ bạn nếu RaidProtect bị đuổi.
+- [Hoàn tác thay đổi](./features/backup.md#undo): chọn các thay đổi cần hoàn tác, phần còn lại của máy chủ không bị động đến. Một bản xem trước cho thấy trước những gì sẽ thay đổi, tối đa 500 thay đổi mỗi lần.
+- [Bộ lọc](./features/backup.md#undo-filters) theo thành viên, khoảng thời gian và loại, kết hợp được với nhau. Sau khi một tài khoản bị chiếm quyền, [mọi thứ thành viên đó đã thay đổi](./features/backup.md#undo-member) được chọn sẵn chỉ bằng một lần.
+- Các thay đổi được giữ lại kể cả khi nhật ký máy chủ chưa được bật.
+- [Thiết lập của RaidProtect](./features/backup.md#rewire): chúng đi theo các kênh và vai trò được tạo lại.
+- [Lịch sử](./features/backup.md#history): hiển thị cả những lần hoàn tác thay đổi.
+- [30 ngày](./features/backup.md#automatic) sao lưu tự động và hoàn tác thay đổi, thay vì 2, cùng việc khôi phục nhanh hơn <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Liên kết (22/12/2026) {#3-16-0}
 
 Vào ngày 22 của lịch Mùa Vọng, RaidProtect kiểm tra các liên kết do thành viên của bạn đăng.
@@ -248,9 +260,11 @@ Từ ngày 1 tháng 12, chúng tôi ra mắt một tính năng mới mỗi ngày
 
 ## Identity Update <span className="badge-experiment">Thử nghiệm</span> {#identity-update}
 
-:::info Thử nghiệm
+<ExperimentCard title="Identity Update">
+
 Identity Update đang thử nghiệm và đã có sẵn ở dạng beta. Nội dung của nó vẫn có thể thay đổi.
-:::
+
+</ExperimentCard>
 
 - Lệnh mới [`/alt`](./features/alt-accounts.md#alt) và [tài khoản phụ](./features/alt-accounts.md): liên kết các tài khoản của cùng một người, chọn tài khoản chính của họ, và các hình phạt của họ (cấm, đuổi, mute, jail, timeout, softban) được mở rộng sang các tài khoản liên kết. Gỡ hình phạt của một tài khoản là gỡ cho tất cả. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Hình phạt cho tài khoản liên kết](./features/alt-accounts.md#modes) có thể chỉnh theo từng loại, với chế độ **Bẫy** và một [hình phạt né tránh](./features/alt-accounts.md#evasion) cho tài khoản liên kết xuất hiện hoặc viết tin nhắn trong lúc có hình phạt.

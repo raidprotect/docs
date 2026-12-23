@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Her finder du den detaljerede liste over de ændringer, der er lavet i RaidProtect.
 
+## 3.17.0 Backup Update (23. december 2026) {#3-17-0}
+
+På dag 23 i adventskalenderen gemmer RaidProtect en automatisk sikkerhedskopi af din server og kan fortryde bestemte ændringer.
+
+- [Automatisk sikkerhedskopi](./features/backup.md#automatic): RaidProtect gemmer serverens tilstand fra for 2 dage siden, uden at du skal aktivere noget. Den tæller ikke med i din grænse og venter på dig, hvis RaidProtect bliver smidt ud.
+- [Gå tilbage](./features/backup.md#undo): markér de ændringer, der skal fortrydes, og resten af serveren rører sig ikke. En forhåndsvisning viser først, hvad der kommer til at ændre sig, op til 500 ændringer ad gangen.
+- [Filtre](./features/backup.md#undo-filters) efter medlem, periode og type, som kan kombineres. Efter en kapret konto er [alt, medlemmet har ændret](./features/backup.md#undo-member), markeret med ét slag.
+- Ændringerne gemmes, også selv om serverens logs ikke er aktiveret.
+- [RaidProtects indstillinger](./features/backup.md#rewire): de følger med de kanaler og roller, der oprettes igen.
+- [Historik](./features/backup.md#history): den viser også tilbagegangene.
+- [30 dage](./features/backup.md#automatic) med automatisk sikkerhedskopi og tilbagegang i stedet for 2 og hurtigere gendannelser <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Links (22. december 2026) {#3-16-0}
 
 På dag 22 i adventskalenderen kontrollerer RaidProtect de links, dine medlemmer poster.
@@ -248,9 +260,11 @@ Siden 1. december udgiver vi en nyhed om dagen: det er RaidProtects adventskalen
 
 ## Identity Update <span className="badge-experiment">Eksperiment</span> {#identity-update}
 
-:::info Eksperiment
+<ExperimentCard title="Identity Update">
+
 Identity Update er et eksperiment og allerede tilgængelig i beta. Indholdet kan stadig ændre sig.
-:::
+
+</ExperimentCard>
 
 - Ny kommando [`/alt`](./features/alt-accounts.md#alt) og [dobbeltkonti](./features/alt-accounts.md): knyt en persons konti sammen, vælg vedkommendes hovedkonto, og sanktionerne (bandlysning, udsmidning, mute, jail, timeout, softban) udvides til de tilknyttede konti. Når sanktionen ophæves for én, ophæves den for alle. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Sanktioner for tilknyttede konti](./features/alt-accounts.md#modes) kan indstilles pr. type med en tilstand **Fælde** og en [sanktion for omgåelse](./features/alt-accounts.md#evasion) til den tilknyttede konto, der ankommer eller skriver, mens sanktionen løber.

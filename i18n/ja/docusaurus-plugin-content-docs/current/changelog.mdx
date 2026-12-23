@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect に加えられた変更の詳細な一覧です。
 
+## 3.17.0 Backup Update（2026 年 12 月 23 日） {#3-17-0}
+
+アドベントカレンダーの 23 日目に、RaidProtect がサーバーの自動バックアップを保管し、選んだ変更だけを元に戻せるようになりました。
+
+- [自動バックアップ](./features/backup.md#automatic)：何も有効にしなくても、RaidProtect が 2 日前のサーバーの状態を保管します。上限には含まれず、RaidProtect がキックされても残っています。
+- [巻き戻す](./features/backup.md#undo)：元に戻したい変更にチェックを入れると、サーバーのそれ以外の部分は変わりません。最初にプレビューで変わる内容を確認でき、一度に最大 500 件まで戻せます。
+- メンバー、期間、種類で[絞り込み](./features/backup.md#undo-filters)でき、組み合わせて使えます。アカウントが乗っ取られたあとは、[そのメンバーが変えたものすべて](./features/backup.md#undo-member)に一度でチェックが入ります。
+- サーバーのログが有効でなくても、変更は保管されます。
+- [RaidProtect の設定](./features/backup.md#rewire)：作り直されたチャンネルとロールに追従します。
+- [履歴](./features/backup.md#history)：巻き戻しも表示されます。
+- 自動バックアップと巻き戻しが 2 日ではなく [30 日](./features/backup.md#automatic)になり、復元も速くなります <span className="badge-premium">Premium</span>
+
 ## 3.16.0 リンク（2026 年 12 月 22 日） {#3-16-0}
 
 アドベントカレンダーの 22 日目に、RaidProtect がメンバーの投稿したリンクを確認するようになりました。
@@ -248,9 +260,11 @@ Premium サーバーでの公開ベータを経て、Logging Update がすべて
 
 ## Identity Update <span className="badge-experiment">実験中</span> {#identity-update}
 
-:::info 実験中
+<ExperimentCard title="Identity Update">
+
 Identity Update は実験中で、すでにベータで利用できます。内容は今後変更される可能性があります。
-:::
+
+</ExperimentCard>
 
 - 新コマンド [`/alt`](./features/alt-accounts.md#alt) と[複数アカウント](./features/alt-accounts.md)：同一人物のアカウントを連携し、主アカウントを選べます。その人物への処罰（BAN、キック、ミュート、Jail、タイムアウト、ソフトBAN）は、連携したアカウントにも及びます。いずれかの処罰を解除すると、全員の処罰が解除されます。 <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [連携アカウントの処罰](./features/alt-accounts.md#modes)を処罰の種類ごとに設定できます。**罠**モードと、処罰中に参加または書き込みをした連携アカウント向けの[回避への処罰](./features/alt-accounts.md#evasion)があります。

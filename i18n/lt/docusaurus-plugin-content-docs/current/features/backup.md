@@ -1,129 +1,213 @@
 ---
 title: Atsarginės kopijos
-description: "RaidProtect atsarginės kopijos išsaugo jūsų Discord serverio struktūrą (kanalus, roles, leidimus, nustatymus, emoji) ir po atakos ar klaidos atkuria ją keliais paspaudimais."
+description: "Sukurkite savo Discord serverio atsarginę kopiją su RaidProtect (kanalai, rolės, leidimai, nustatymai, emoji), atkurkite jį po atakos ir keliais paspaudimais atšaukite nario atliktus pakeitimus."
 ---
 
-**Atsarginė kopija** išsaugo jūsų serverio struktūrą tam tikru momentu: kategorijas, kanalus, roles, kanalų leidimus, serverio nustatymus, emoji, lipdukus ir garsus. Po atakos, nulaužtos personalo paskyros ar suklydimo ją atkuriate iš Discord: RaidProtect iš naujo sukuria tai, ko trūksta, arba grąžina visą serverį į ankstesnę būseną.
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-## ⚙️ Atsarginių kopijų atidarymas {#open}
+Ataka, nulaužta personalo paskyra ar suklydimas? Su `/backup` grąžinate serverį į ankstesnę būseną, nieko nereikia daryti iš naujo ranka.
 
-1. Įvykdykite komandą `/backup` arba [komandą `/settings`](../setup.md#settings), tada atidarykite skirtuką „**Įrankiai**“.
-2. `/settings` paspauskite „**Konfigūruoti**“ šalia „**Atsarginės kopijos**“.
+| Jūsų situacija | Ką daryti |
+| --- | --- |
+| Narys viską sugriovė arba kanalas buvo ištrintas per klaidą | [Grįžkite atgal](#undo): atšaukiami tik jūsų pasirinkti pakeitimai. |
+| Paveiktas visas serveris | [Atkurkite atsarginę kopiją](#restore): serveris grįžta į konkrečios dienos būseną. |
+| Ruošiatės dideliam pakeitimui | Prieš pradėdami [sukurkite atsarginę kopiją](#create). |
 
-Meniu išvardija serverio atsargines kopijas, kiekvienai nurodydamas pavadinimą, datą, kanalų ir rolių skaičių, identifikatorių (pavyzdžiui, `b_4J3`) ir autorių. Jei serveris nuo tada pasikeitė, šalia atsarginės kopijos pavadinimo rodoma piktograma. Meniu taip pat rodo, [kas gali atkurti](#access), ir [atkūrimų istoriją](#history).
+## ❓ Kaip tai veikia? {#working}
 
-Atsarginei kopijai sukurti ir pervadinti reikia leidimo „**Administratorius**“. Ištrinti ją gali tik tie, kurie gali ją [atkurti](#access).
+RaidProtect jums išsaugo du dalykus, nieko nereikia įjungti:
+
+- **Serverio būseną prieš 2 dienas**: tai [automatinė atsarginė kopija](#automatic).
+- **Kiekvieną nuo tada atliktą pakeitimą**, su jo autoriumi ir data: būtent dėl to galite [grįžti atgal](#undo).
+
+Prie jų galite pridėti savo atsargines kopijas. RaidProtect niekada nieko neatkuria pats: **peržiūra** parodo, kas pasikeis, ir niekas nejuda, kol nepatvirtinate.
+
+Viskas vyksta per `/backup` arba `/settings` > Įrankiai > Atsarginės kopijos. Paspauskite mygtukus, kad išbandytumėte:
+
+<Settings start="backup" />
 
 ## 💾 Atsarginės kopijos kūrimas {#create}
 
-1. `/backup` paspauskite „**Sukurti**“.
-2. Suteikite jai pavadinimą arba palikite lauką tuščią, kad ji vadintųsi „Atsarginė kopija“: data visada rodoma šalia.
+1. Komandoje `/backup` paspauskite „**Sukurti**“.
+2. Suteikite jai pavadinimą ir išsiųskite.
 
-Atsarginė kopija laikoma tol, kol jos neištrinsite.
+Ji saugoma tol, kol ją ištrinsite. Galite turėti **1 atsarginę kopiją**, o su <PremiumTag /> **5**.
 
-**Limitai:** 1 atsarginė kopija be Premium, 5 su [Premium](/lt/premium). Pasiekus limitą, ištrinkite vieną atsarginę kopiją, kad sukurtumėte kitą.
-
-| Išsaugoma atsarginėje kopijoje | Neišsaugoma |
+| Išsaugoma | Neišsaugoma |
 | --- | --- |
-| Kategorijos ir kanalai su jų leidimais (overrides) | Žinutės |
-| Rolės su leidimais ir tvarka | Nariai ir jų rolės |
-| Serverio nustatymai (pavadinimas, pranešimai, sistemos kanalai…) | Serverio nuosavybė |
-| Emoji, lipdukai ir garsai | Failai, kurių Discord nebesaugo |
+| Kategorijos, kanalai ir jų leidimai | Žinutės |
+| Rolės, jų leidimai ir tvarka | Nariai ir jų rolės |
+| Serverio nustatymai | |
+| Emoji, lipdukai ir garsai | |
 
-RaidProtect nekopijuoja paveikslėlių: emoji, lipdukas, garsas ar serverio piktograma sugrįžta tol, kol Discord saugo originalų failą. Kitaip tai nurodo atkūrimo rezultatas.
+### Atsarginės kopijos informacija {#card}
 
-## 🔎 Atsarginės kopijos informacija {#card}
+Paspauskite „**Atidaryti**“, kad pamatytumėte, ką atsarginė kopija turi ir kas serveryje pasikeitė nuo tada. Meniu „**…**“ leidžia ją pervadinti arba ištrinti.
 
-Paspauskite „**Atidaryti**“ šalia atsarginės kopijos, kad pamatytumėte jos datą, autorių ir turinį (kategorijas, kanalus, roles).
+## 🕒 Automatinė atsarginė kopija {#automatic}
 
-Dalis „**Nuo šios kopijos**“ suskaičiuoja, kas serveryje pasikeitė nuo tada: sukurtus, ištrintus ar pakeistus kanalus ir roles, pakeistus serverio nustatymus, pasikeitusią kanalų ar rolių tvarką, pakeistus emoji, lipdukus ir garsus.
+Kiekvienas serveris turi vieną. Ji juda į priekį kasdien, todėl visada turite neseną būseną po ranka, net jei niekada nesukūrėte atsarginės kopijos.
 
-Trys mygtukai:
+| | Be Premium | <PremiumTag /> |
+| --- | --- | --- |
+| Galite grįžti iki | 2 dienų | 30 dienų |
 
-- „**Atkurti**“ atidaro [atkūrimo peržiūrą](#restore) režimu „**Sukurti ir atkurti**“. Narys, kuris negali atkurti, virš atsarginės kopijos mato kodėl, o mygtukas yra pilkas.
-- „**Pervadinti**“ pakeičia jos pavadinimą.
-- „**Ištrinti**“ ją pašalina, po patvirtinimo. Ištrintos atsarginės kopijos atgauti neįmanoma. Šį mygtuką mato tik tie, kurie gali atkurti.
+- Ji neįskaičiuojama į jūsų atsarginių kopijų limitą.
+- Jei RaidProtect per ataką išmetamas iš serverio, ją rasite jį vėl pakvietę.
+
+<details>
+<summary>Kodėl meniu rodo „Ruošiama“?</summary>
+
+Ką tik pridėjote RaidProtect: jis pirmą kartą išsaugo jūsų serverį. Per tą laiką atlikti pakeitimai jau saugomi. Atsarginė kopija pradeda judėti į priekį, kai praeina 2 dienos (arba 30 dienų).
+
+</details>
+
+## ⏪ Grįžimas atgal {#undo}
+
+Grįžimas atgal atšaukia **tik jūsų pasirinktus pakeitimus**. Likusi serverio dalis nejuda.
+
+1. Komandoje `/backup` atidarykite „**Automatinė atsarginė kopija**“.
+2. Jei reikia, filtruokite pagal narį, laikotarpį ar tipą, tada paspauskite „**Peržiūrėti pakeitimus**“.
+3. Pažymėkite pakeitimus, kuriuos reikia atšaukti. Jei naudojote filtrą, jie jau pažymėti.
+4. Paspauskite „**Peržiūrėti**“, kad pamatytumėte, kas pasikeis.
+5. Paspauskite „**Grįžti atgal**“.
+
+<Settings start="backupAuto" />
+
+### Po nulaužtos paskyros {#undo-member}
+
+1. **Atimkite nario leidimus arba jį užblokuokite.** Kitaip jis gali pradėti iš naujo, kol RaidProtect taiso.
+2. Meniu „**Filtruoti pagal narį**“ pasirinkite jo paskyrą.
+3. Meniu „**Filtruoti pagal laikotarpį**“ nurodykite, kada viskas prasidėjo.
+
+Viskas, ką jis nuo tada pakeitė, jau pažymėta: lieka tik patikrinti peržiūrą.
+
+### Filtrai {#undo-filters}
+
+Trys filtrai derinami. Tiksliam laikotarpiui paspauskite „**Pasirinkti datas…**“ ir tiesiog įrašykite `14/12 18:00` arba `2026-12-14 18:00`.
+
+Vienas grįžimas atgal atšaukia **daugiausia 500 pakeitimų**. Jei jų daugiau, paleiskite antrą arba [atkurkite atsarginę kopiją](#restore).
+
+### Ką galima atšaukti {#undo-kinds}
+
+| Atšaukiama | Neatšaukiama |
+| --- | --- |
+| Sukurti, ištrinti ar pakeisti kanalai, kategorijos ir rolės | Ištrintos žinutės |
+| Serverio nustatymai | Išmesti ar užblokuoti nariai |
+| Emoji, lipdukai, garsai, webhook ir renginiai | Pašalinti botai ir integracijos |
+| Nariui suteiktos ar atimtos rolės, slapyvardžiai | Ištrinti kvietimai, gijos ir AutoMod taisyklės |
+| Pridėti botai, kvietimai, gijos ir AutoMod taisyklės | |
+
+:::warning
+Iš naujo sukurtas kanalas grįžta **be savo žinučių**. Iš naujo sukurto webhook adresas pasikeičia: pakeiskite seną visur, kur jį naudojote.
+:::
+
+<details>
+<summary>Pažymėto pakeitimo nėra peržiūroje?</summary>
+
+Peržiūra nurodo, kiek pakeitimų paliekama nuošalyje ir kodėl:
+
+- serveris jau yra toks, koks buvo;
+- pakeisto kanalo ar rolės jau nėra: pažymėkite ir jo ištrynimą, kad jį atgautumėte;
+- rolė yra aukščiau už RaidProtect rolę: pakelkite RaidProtect rolę, tada paspauskite „**Atnaujinti**“;
+- trūksta informacijos, kad pakeitimą būtų galima atšaukti.
+
+</details>
+
+<details>
+<summary>Pakeitimų sąrašas tuščias?</summary>
+
+RaidProtect skaito pakeitimus iš Discord audito žurnalo: jam reikia leidimo „**Peržiūrėti audito žurnalą**“. [Žurnalų](./logs.md) įjungti nereikia.
+
+</details>
 
 ## ♻️ Atsarginės kopijos atkūrimas {#restore}
 
-Atkūrimas visada prasideda **peržiūra**: RaidProtect palygina serverį su atsargine kopija ir išvardija, ką darys, nieko nekeisdamas.
+1. Komandoje `/backup` paspauskite „**Atidaryti**“ šalia atsarginės kopijos, tada „**Atkurti**“.
+2. Pasirinkite [režimą](#modes).
+3. Perskaitykite peržiūrą, tada patvirtinkite.
 
-### Trys režimai {#modes}
+<Settings start="backupRestore" />
 
-Peržiūros meniu „**Režimas**“ pasirinkite režimą:
+### Kurį režimą rinktis? {#modes}
 
-| Režimas | Ką daro RaidProtect |
-| --- | --- |
-| **Iš naujo sukurti trūkstamus** | Iš naujo sukuria ištrintas kategorijas, kanalus, roles, emoji, lipdukus ir garsus. Niekas netrinama ir nepervadinama: tai, kas sukurta po atsarginės kopijos, lieka. |
-| **Sukurti ir atkurti** | Iš naujo sukuria trūkstamus elementus ir grąžina esamus į atsarginės kopijos būseną: pavadinimus, leidimus, kanalų ir rolių tvarką, serverio nustatymus. Niekas netrinama. |
-| **Pakeisti serverį** | Suderina serverį su atsargine kopija: iš naujo sukuria trūkstamus elementus, grąžina ankstesnę pakeistų elementų būseną, ištrina tai, kas sukurta vėliau, ir atkuria kanalų bei rolių tvarką. Grįžta ir serverio piktograma, reklaminė juosta bei paveikslėliai. |
+| Režimas | Sukuria iš naujo, ko trūksta | Atkuria tai, kas pasikeitė | Ištrina tai, kas nauja |
+| --- | :---: | :---: | :---: |
+| **Sukurti, ko trūksta** | ✅ | ❌ | ❌ |
+| **Sukurti ir atkurti** | ✅ | ✅ | ❌ |
+| **Pakeisti serverį** | ✅ | ✅ | ✅ |
 
-Norėdami pakeisti serverį, perrašykite jo pavadinimą, tada spustelėkite „**Patvirtinti**“ arba „**Palikti serverį kaip yra**“, jei persigalvojote.
+Jei abejojate, rinkitės „**Sukurti ir atkurti**“: nieko neištrinama.
 
 :::danger
-Pakeitimo atšaukti negalima. Ištrintas kanalas praranda savo žinutes, o ištrinta rolė pašalinama iš jos narių.
+„**Pakeisti serverį**“ atšaukti negalima. Ištrintas kanalas praranda žinutes, o ištrinta rolė atimama iš narių. Todėl RaidProtect prieš pradėdamas paprašo iš naujo įrašyti serverio pavadinimą.
 :::
 
 ### Atkurti tik dalį {#partial}
 
-Peržiūroje meniu „**Elementai**“ apriboja atkūrimą jūsų pasirinktomis rolėmis, kanalais ir kategorijomis. Kanalas pasiima savo kategoriją. Likusi serverio dalis neliečiama.
+Peržiūroje meniu „**Elementai**“ leidžia pasirinkti tik tam tikras roles, kanalus ar kategorijas. Serverio emoji, lipdukai, garsai ir vaizdai grįžta tik atlikus pilną atkūrimą.
 
-Emoji, lipdukai, garsai ir serverio paveikslėliai grįžta tik atlikus visą atkūrimą.
+<details>
+<summary>Peržiūra sako, kad elemento atkurti negalima?</summary>
 
-### Į ką peržiūra atkreipia dėmesį {#blocked}
-
-Prieš ką nors paleisdama, peržiūra nurodo, ko nebus galima atlikti:
-
-- rolės, esančios virš RaidProtect rolės, negalima iš naujo sukurti, pakeisti ar ištrinti. Pakelkite RaidProtect rolę, tada paspauskite „**Atnaujinti**“;
-- rolės, esančios virš Jūsų aukščiausios rolės, Jūs negalite iš naujo sukurti, pakeisti ar ištrinti. Tai gali padaryti serverio savininkas arba aukščiau esantis narys;
-- RaidProtect rolės išlaiko dabartinius leidimus ir niekada nėra ištrinamos;
-- boto, integracijos ar boostų rolė iš naujo nekuriama: ją sukuria tik Discord;
-- bendruomenės serveris visada išlaiko taisyklių ir naujinimų kanalus;
-- RaidProtect neduoda leidimo, kurio pats neturi, ir nepanaikina leidimo, kurio neturi;
-- jei kanalų leidimuose (overrides) nustatomas „**Tvarkyti leidimus**“, RaidProtect reikia leidimo „**Administratorius**“: Discord tai leidžia daryti tik administratoriui. Suteikite jį RaidProtect rolei skiltyje Serverio nustatymai > Rolės, tada iš naujo paleiskite peržiūrą.
-
-Peržiūra taip pat įspėja, kai iš naujo sukurta ar pakeista rolė gaus pavojingų leidimų, ypač kai juos gauna **visi serverio nariai** (@everyone). Tęskite tik jei žinote, iš kur šie leidimai atsirado.
-
-Ji taip pat nurodo, kai iš naujo sukurtas kanalas bus tuščias, ir kurie RaidProtect nustatymai pasekins iš naujo sukurtus elementus.
-
-### RaidProtect nustatymai pasikeičia kartu {#rewire}
-
-Kai iš naujo sukuriamas RaidProtect naudojamas kanalas ar rolė, į jį rodęs nustatymas pereina prie iš naujo sukurtos versijos: [sankcijų](./sanctions.mdx) jail rolė ar mute rolė, [žurnalų](./logs.md) kanalai, [captcha](./captcha.md) kanalas ir rolės, [anti-spam](./anti-spam.mdx) ir [automod](./automod.md) ignoruojamos rolės bei kanalai ir kita. Rezultatas nurodo, kiek nustatymų pasikeitė kartu.
-
-Jei captcha kanalas buvo dingęs, captcha išsijungė: vėl įjunkite ją `/settings`.
-
-### Atkūrimo metu {#progress}
-
-RaidProtect atlieka maždaug vieną pakeitimą per sekundę, žingsnis po žingsnio: rolės, kategorijos ir kanalai, kanalų leidimai, tvarka, serverio nustatymai, tada emoji, lipdukai ir garsai. Atkūrimas tęsiasi, net jei uždarysite žinutę. Santrauka ateina į žinutę (daugiausia per 14 minučių) ir į [RaidProtect žurnalų](./moderation.mdx#logs) kanalą, su to, kas padaryta, detalėmis: iš naujo sukurtos, grąžintos į ankstesnę būseną ar ištrintos rolės ir kanalai, atkurta tvarka…
-
-- „**Atšaukti atkūrimą**“ jį sustabdo. Tai, kas jau padaryta, lieka.
-- Viename serveryje vienu metu galimas tik vienas atkūrimas.
-- Atkūrimai eina per bendrą eilę, kurioje Premium serveriai aptarnaujami pirmi.
-- Be Premium, vienas atkūrimas kas 10 minučių. Su [Premium](/lt/premium) laukti nereikia.
-
-Jei Discord kelis pakeitimus iš eilės atmeta (pavyzdžiui, RaidProtect panaikintas leidimas), atkūrimas sustoja. Rezultatas išvardija nesėkmes ir jų priežastį: ištaisykite, kas trukdo, tada iš naujo paleiskite peržiūrą, kad rastumėte likusius.
-
-## 🔐 Kas gali atkurti {#access}
-
-Atkūrimas iš naujo sukuria, keičia ar ištrina kanalus ir roles. Pagal numatytuosius nustatymus jį gali paleisti **tik serverio savininkas**.
-
-Savininkas gali atverti jį administratoriams skiltyje „**Kas gali atkurti**“, `/backup`:
-
-| Pasirinkimas | Kas atkuria |
+| Kas trukdo | Ką daryti |
 | --- | --- |
-| **Tik savininkas** | Niekas, išskyrus savininką. Tai numatytasis nustatymas. |
-| **Administratoriai** | Savininkas ir visi serverio administratoriai. |
+| Rolė yra aukščiau už RaidProtect rolę | Pakelkite RaidProtect rolę, tada paspauskite „**Atnaujinti**“. |
+| Rolė yra aukščiau už jūsų rolę | Paprašykite savininko arba aukščiau esančio nario. |
+| RaidProtect neturi leidimo, kurį reikia grąžinti | Suteikite jį RaidProtect rolei. |
+| Kanalas nustato „**Tvarkyti leidimus**“ | Suteikite RaidProtect leidimą „**Administratorius**“: to reikalauja Discord. |
+| Boto arba boost rolė | Nieko: sukurti iš naujo gali tik Discord. |
+
+RaidProtect niekada netrina savo rolių, taip pat bendruomenės serverio taisyklių ir naujienų kanalo.
+
+</details>
+
+<details>
+<summary>Peržiūra kalba apie pavojingus leidimus?</summary>
+
+Rolė gaus jautrių leidimų, kartais net **visi serverio nariai** (@everyone). Tęskite tik jei žinote, iš kur jie atsiranda.
+
+</details>
+
+<details>
+<summary>Emoji ar vaizdas negrįžo?</summary>
+
+RaidProtect nekopijuoja vaizdų. Jie grįžta tol, kol Discord saugo originalų failą. Priešingu atveju rezultate tai nurodoma.
+
+</details>
+
+## ⏳ Operacijos metu {#progress}
+
+RaidProtect pakeitimus atlieka po vieną. Žinutę galite uždaryti: viskas tęsiasi, o santrauka ateina į [RaidProtect žurnalus](./moderation.mdx#logs). Operaciją galite ir atšaukti, bet kas jau atlikta, lieka.
+
+<details>
+<summary>Kodėl ji nepasileidžia iš karto?</summary>
+
+Viename serveryje vienu metu vyksta tik viena operacija, o eilė bendra visiems serveriams. Serveris, kuris per valandą jau atliko daug pakeitimų, taip pat šiek tiek palaukia: ekrane nurodomas pradžios laikas, o viskas prasideda be jūsų. [Premium](/lt/premium) serveriai aptarnaujami pirmi ir veikia greičiau.
+
+</details>
+
+<details>
+<summary>Rezultate yra nesėkmių?</summary>
+
+Rezultatas nurodo kiekvienos nesėkmės priežastį. Ištaisykite tai, kas trukdo, tada iš naujo paleiskite peržiūrą: ji rodo tik tai, kas dar liko padaryti.
+
+</details>
+
+### Jūsų RaidProtect nustatymai seka {#rewire}
+
+Ištrintas, o paskui iš naujo sukurtas žurnalų kanalas ar jail rolė? RaidProtect naudoja naująją, nieko nereikia nustatyti. Vienintelė išimtis: jei [captcha](./captcha.md) kanalas buvo dingęs, iš naujo įjunkite captcha skiltyje `/settings`.
+
+## 🔐 Kas gali atkurti? {#access}
+
+Pagal numatytuosius nustatymus **tik serverio savininkas** gali atkurti, grįžti atgal arba ištrinti atsarginę kopiją. Jis gali tai leisti visiems administratoriams skiltyje `/backup` > „**Kas gali atkurti**“.
+
+Administratoriai visada gali sukurti atsarginę kopiją ir matyti pakeitimų sąrašą.
 
 :::warning
-Nulaužta administratoriaus paskyra galėtų pakeisti serverį atsargine kopija. Atverkite atkūrimą tik administratoriams, kuriais pasitikite.
+Nulaužta administratoriaus paskyra galėtų pakeisti visą serverį. Atkūrimą atverkite tik jei pasitikite kiekvienu administratoriumi.
 :::
 
-Tie, kurie gali atkurti atsarginę kopiją, yra ir vieninteliai, galintys ją ištrinti.
+## 📜 Istorija {#history}
 
-## 📜 Atkūrimų istorija {#history}
-
-Mygtukas „**Istorija**“ `/backup` rodo 10 paskutinių serverio atkūrimų, nuo naujausio iki seniausio: naudotą atsarginę kopiją ir režimą, atliktų pakeitimų ir nesėkmių skaičių, kas jį paleido ir kada.
-
-Kiekvienas atkūrimas turi identifikatorių (pavyzdžiui, `r_8KQ2ZD`), kuris kartojamas pakeitimų priežastyje Discord audito žurnale.
-
-[Serverio žurnalai](./logs.md) užfiksuoja kiekvieną sukurtą ar ištrintą atsarginę kopiją. Atkūrimai patenka į [RaidProtect žurnalų](./moderation.mdx#logs) kanalą.
+Mygtukas „**Istorija**“ komandoje `/backup` rodo paskutinius 10 atkūrimų ir grįžimų atgal: kas, kada ir koks rezultatas. [Serverio žurnalai](./logs.md) taip pat fiksuoja kiekvieną sukurtą ar ištrintą atsarginę kopiją.

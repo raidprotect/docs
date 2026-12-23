@@ -1162,10 +1162,6 @@
     "message": "Komutu kopyala",
     "description": "Aria-label of the copy button on command cells"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "Sürüm",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "editor.sidebar.title": {
     "message": "Dosyalar"
   },
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "Her bağlantı türüne özel işlem"
+  },
+  "experimentCard.title": {
+    "message": "Görüşlerin önemli"
+  },
+  "experimentCard.cta": {
+    "message": "Görüş bildir"
+  },
+  "premiumPromo.title": {
+    "message": "Premium ile daha fazlası"
+  },
+  "premiumPromo.cta": {
+    "message": "Premium'u keşfet"
+  },
+  "premiumPromo.only": {
+    "message": "Premium sunuculara özel"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "Rol eklendi"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "Emoji silindi"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "Kategori silindi"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "Yeniden oluşturulacak kategori, 2 kanalıyla"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "Kanal silindi"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "{category} içinde yeniden oluşturulacak kanal"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "Rol düzenlendi"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "İzinler"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "Eski haline getirilecek rol"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "Kanal oluşturuldu"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "Silinecek kanal"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "Kanal düzenlendi"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "Eski haline getirilecek kanal"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "Geri alınacak: `1` × **{kind}**"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- Silinen kanallar: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- Yeniden oluşturulan kategoriler: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- Yeniden oluşturulan kanallar: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- Yeniden oluşturulan emojiler: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- Eski haline getirilen kanallar: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- Eski haline getirilen roller: `{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- « {kind} » geri al: `1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "Yeniden oluşturulan bir kanal boştur: mesajlar saklanmaz."
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "Yeniden oluşturulan bir kanalı veya rolü hedefleyen RaidProtect ayarları ona geçer."
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "Bir görsel veya ses, Discord dosyasını sakladığı sürece geri gelir. Aksi halde sonuç bunu belirtir."
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "Aç"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "Üyeye göre filtrele"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "{from} tarihinden beri"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "Döneme göre filtrele"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "Son 1 saat"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "Son 6 saat"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "Son 24 saat"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "Tarih seç…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "Sunucu"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "Kanallar ve alt başlıklar"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "Roller"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "Emojiler, çıkartmalar ve sesler"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "Webhook'lar, AutoMod ve botlar"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "Üyeler"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "Davetler ve etkinlikler"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "Türe göre filtrele"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "Yedekler"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "Yedek, sunucu yapısını belirli bir andaki haliyle dondurur: kategoriler, kanallar, roller, izin geçersiz kılmaları, ayarlar, emojiler, çıkartmalar ve sesler. Eksikleri yeniden oluşturarak ya da sunucuyu değiştirerek geri yükleyebilirsiniz."
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "Geçmiş"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "Elle yedekler"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "1 içinde `1` **yedek**"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "1 içinde `0` **yedek**"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "Oluştur"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "Premium olmadan bir yedek. {premium} Premium ile beş."
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **kanal** · `18` **rol**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "Otomatik yedek"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "Sunucunun {date} tarihindeki hali"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "Son 2 günde hiçbir değişiklik bulunmadı"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "Hiçbir şey yapmadan hep hazır: RaidProtect sunucunun 2 gün önceki halini, ardından o günden beri yapılan her değişikliği saklar. Bunları tek tek ya da üye üye geri alabilir. {premium} Premium ile 30 gün."
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "Kim geri yükleyebilir"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "Yalnızca sahip, {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "Sahip ve yöneticiler"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "Bu yedekten beri"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "Değişiklik yok"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "Geri yükle"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**İçerik** `6` **kategori** · `42` **kanal**\n`18` **rol** · `57` **izin geçersiz kılması**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "Bu filtrelerle hiçbir değişiklik bulunmadı."
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "Son 2 günde hiçbir değişiklik bulunmadı."
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "Otomatik yedek"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "Geri dön"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "Değişiklikleri gör"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**Sunucunun şu tarihteki hali:** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "RaidProtect bunu her gün, geçmişten çıkan değişikliklerle ilerletir. Sınırınıza sayılmaz."
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "Yeniden adlandır"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "Sil"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**Oluşturulma** {date}\n**Oluşturan** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "« {name} » yedeğini sil"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "{creator} tarafından {date} tarihinde oluşturuldu; `42` **kanal** ve `18` **rol** içeriyor."
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "Silinen bir yedek geri getirilemez."
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "Yedeği koru"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "{member} tarafından geri alındı"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "Bu filtrelerle {member} kullanıcısının hiçbir değişikliği bulunmadı."
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "Geri dön"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "Sunucudaki her değişiklik burada, en yeniden en eskiye listelenir. Geri alınacakları işaretleyin: RaidProtect sunucuyu bunlardan önceki haline getirir."
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "Premium olmadan: 2 günlük geçmiş. {premium} Premium ile: 30 gün."
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "Geri alınacak değişiklikleri işaretle"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "Hiçbir değişiklik işaretlenmedi."
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "Hepsini işaretle"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "Hiçbirini işaretleme"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "Önizlemeyi gör"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "Önizleme"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "Sunucuyu önceki haline getirmek için:"
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "Geri dön"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "Sunucuyu olduğu gibi bırak"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "Geri dön"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "Sunucuyu önceki haline getirmek için:"
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "Silinen bir kanal mesajlarını kaybeder, silinen bir rol üyelerinden alınır: bunlar geri getirilemez."
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "Geri dönüş tamamlandı"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "Eksikleri yeniden oluştur"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "Hiçbir şey silinmez veya yeniden adlandırılmaz."
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "Eksikleri yeniden oluşturur, başka hiçbir şeye dokunmaz."
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "Eksik olan her şey yeniden oluşturulur. Yalnızca onu geri yüklemek için bir rol, kanal veya kategori seçin."
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "Yeniden oluştur ve eski haline getir"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "Yeniden adlandırır ve yeniden sıralar, hiçbir şeyi silmez."
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "Eksikleri yeniden oluşturur, var olanları yedekteki haline getirir (adlar, izinler, sıralama, sunucu ayarları); hiçbir şeyi silmez."
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "Eksik olan her şey yeniden oluşturulur, değişen her şey eski haline getirilir. Yalnızca onu geri yüklemek için bir rol, kanal veya kategori seçin."
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "Sunucuyu değiştir"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "Siler, yeniden adlandırır ve yeniden sıralar."
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "Sunucuyu yedeğe uydurur: siler, yeniden adlandırır ve yeniden sıralar."
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "Sunucunun tamamı hizalanır. Yalnızca onu geri yüklemek için bir rol, kanal veya kategori seçin."
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **otomatik yedek** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- {date} tarihli **{name}** yedeği (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` öğe zaten yerinde."
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "Yedekten sonra oluşturulanlar korunur: `1` kanal, `0` rol."
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "Sunucuyu değiştir"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "Mod"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "Öğeler"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "Geri yüklenecekleri seç"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "Hepsini geri yükle"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "Sunucuyu otomatik yedekle değiştir"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "Otomatik yedeğin bir kısmını geri yükle"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "Sunucuyu « {name} » ile değiştir"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "« {name} » yedeğinin bir kısmını geri yükle"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` öğe zaten yedekle aynı olduğundan dokunulmayacak."
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "Silinen bir kanal mesajlarını kaybeder, silinen bir rol üyelerinden alınır. Bu değiştirme geri alınamaz."
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "Geri yükleme tamamlandı"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "Yedekler"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "Geri yüklemeler"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "Bu sunucunun son geri yüklemeleri, en yeniden en eskiye. RaidProtect son 10 tanesini saklar."
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "Geri dönüş"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "yeniden oluştur ve eski haline getir"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "`11` **değişiklik yapıldı**, `1` **başarısız**."
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "Önizlemeyi yeniden başlat"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "Otomatik yedek"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "eksikleri yeniden oluştur, kısmen"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "Kim geri yükleyebilir"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "Geri yükleme kanalları ve rolleri yeniden oluşturur, değiştirir veya siler. Kimin başlatabileceğini seçin: bu seçim sunucu sahibi olarak size aittir. Yedek oluşturmak, yeniden adlandırmak ve silmek, {backup} veya {settings} kullanabilen herkese açık kalır: varsayılan olarak yöneticiler ya da Sunucu Ayarları > Entegrasyonlar bölümünde seçilen üyeler."
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "Kim geri yükleyebilir"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "Yalnızca sahip"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "Sizden başka kimse geri yükleyemez."
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "Yöneticiler"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "Her sunucu yöneticisi geri yükleyebilir."
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "Bu sunucuda sizden başka kimse yedek geri yükleyemez."
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "Ele geçirilmiş bir yönetici hesabı sunucuyu bir yedekle değiştirebilir."
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "Seçim kaydedildi."
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "Onaylamak için sunucunun adını yeniden yazın: **{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "Sunucu adı"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "Sunucunun bir kısmını geri yükle"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "Sunucuyu değiştir"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "Yedek oluştur"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "Yedek, sunucunun kategorilerini, kanallarını, rollerini, izin geçersiz kılmalarını, ayarlarını, emojilerini, çıkartmalarını ve seslerini saklar. Mesajları ve üyeleri saklamaz."
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "Ad"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "« Yedek » olarak adlandırmak için boş bırakın: tarihi her zaman yanında görünür."
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "Yedeği yeniden adlandır"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "Ad"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "Tarih seç"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "Tarihler sunucunun saatine göre okunur: **{zone}**. Bu, {command} içinden ayarlanır."
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "Başlangıç"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "Örn. 14/12 18:00, 2026-12-14 18:00. Boş: geçmişin başından itibaren."
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "Bitiş"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "Boş: şimdiye kadar."
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "Geri dön"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "`{id}` yedeği oluşturuldu."
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "`{id}` yedeği silindi."
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} değişiklik"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} değişiklik"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} değişiklik"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} değişiklik"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "Geri alınacak `{count}` **değişiklik**"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "Geri alınacak `{count}` **değişiklik**"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "Geri alınacak `{count}` **değişiklik**"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "Geri alınacak `{count}` **değişiklik**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **kanal oluşturuldu**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **kanal oluşturuldu**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **kanal oluşturuldu**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **kanal oluşturuldu**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **kanal silindi**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **kanal silindi**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **kanal silindi**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **kanal silindi**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **kanal değiştirildi**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **kanal değiştirildi**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **kanal değiştirildi**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **kanal değiştirildi**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **rol değiştirildi**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **rol değiştirildi**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **rol değiştirildi**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **rol değiştirildi**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **emoji, çıkartma veya ses değişti**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **emoji, çıkartma veya ses değişti**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **emoji, çıkartma veya ses değişti**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **emoji, çıkartma veya ses değişti**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **değişiklik** · sonuncusu {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **değişiklik** · sonuncusu {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **değişiklik** · sonuncusu {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **değişiklik** · sonuncusu {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "`{count}` **değişiklik** filtrelerinizle eşleşiyor."
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "`{count}` **değişiklik** filtrelerinizle eşleşiyor."
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "`{count}` **değişiklik** filtrelerinizle eşleşiyor."
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "`{count}` **değişiklik** filtrelerinizle eşleşiyor."
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "`{count}` **değişiklik bulundu**. Bir üye, bir dönem, bir değişiklik türü seçin ya da üçünü birden."
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "`{count}` **değişiklik bulundu**. Bir üye, bir dönem, bir değişiklik türü seçin ya da üçünü birden."
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "`{count}` **değişiklik bulundu**. Bir üye, bir dönem, bir değişiklik türü seçin ya da üçünü birden."
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "`{count}` **değişiklik bulundu**. Bir üye, bir dönem, bir değişiklik türü seçin ya da üçünü birden."
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "`{count}` **değişiklik işaretlendi**."
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "`{count}` **değişiklik işaretlendi**."
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "`{count}` **değişiklik işaretlendi**."
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "`{count}` **değişiklik işaretlendi**."
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- `{count}` değişiklik için geri dönüş"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- `{count}` değişiklik için geri dönüş"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- `{count}` değişiklik için geri dönüş"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- `{count}` değişiklik için geri dönüş"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{picked}` içinden `{count}` **değişiklik geri alındı**."
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{picked}` içinden `{count}` **değişiklik geri alındı**."
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{picked}` içinden `{count}` **değişiklik geri alındı**."
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{picked}` içinden `{count}` **değişiklik geri alındı**."
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "Eksik olan `{all}` içinden yeniden oluşturulacak `{count}` **öğe**."
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "Eksik olan `{all}` içinden yeniden oluşturulacak `{count}` **öğe**."
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "Eksik olan `{all}` içinden yeniden oluşturulacak `{count}` **öğe**."
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "Eksik olan `{all}` içinden yeniden oluşturulacak `{count}` **öğe**."
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "Tüm sunucuyu eski haline getirecek `{all}` içinden `{count}` **değişiklik**."
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "Tüm sunucuyu eski haline getirecek `{all}` içinden `{count}` **değişiklik**."
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "Tüm sunucuyu eski haline getirecek `{all}` içinden `{count}` **değişiklik**."
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "Tüm sunucuyu eski haline getirecek `{all}` içinden `{count}` **değişiklik**."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "Tüm sunucuyu hizalayacak `{all}` içinden `{count}` **değişiklik**."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "Tüm sunucuyu hizalayacak `{all}` içinden `{count}` **değişiklik**."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "Tüm sunucuyu hizalayacak `{all}` içinden `{count}` **değişiklik**."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "Tüm sunucuyu hizalayacak `{all}` içinden `{count}` **değişiklik**."
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "Saklanan `{saved}` öğe içinden yeniden oluşturulacak `{count}` **öğe**."
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "Saklanan `{saved}` öğe içinden yeniden oluşturulacak `{count}` **öğe**."
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "Saklanan `{saved}` öğe içinden yeniden oluşturulacak `{count}` **öğe**."
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "Saklanan `{saved}` öğe içinden yeniden oluşturulacak `{count}` **öğe**."
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "Sunucuyu saklanan `{saved}` öğeye geri döndürmek için `{count}` **değişiklik**, hiçbir şey silinmeden."
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "Sunucuyu saklanan `{saved}` öğeye geri döndürmek için `{count}` **değişiklik**, hiçbir şey silinmeden."
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "Sunucuyu saklanan `{saved}` öğeye geri döndürmek için `{count}` **değişiklik**, hiçbir şey silinmeden."
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "Sunucuyu saklanan `{saved}` öğeye geri döndürmek için `{count}` **değişiklik**, hiçbir şey silinmeden."
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "Sunucuyu saklanan `{saved}` öğeye uydurmak için `{count}` **değişiklik**."
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "Sunucuyu saklanan `{saved}` öğeye uydurmak için `{count}` **değişiklik**."
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "Sunucuyu saklanan `{saved}` öğeye uydurmak için `{count}` **değişiklik**."
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "Sunucuyu saklanan `{saved}` öğeye uydurmak için `{count}` **değişiklik**."
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "{count} öğeyi yeniden oluştur"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "{count} öğeyi yeniden oluştur"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "{count} öğeyi yeniden oluştur"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "{count} öğeyi yeniden oluştur"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "{count} değişikliği uygula"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "{count} değişikliği uygula"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "{count} değişikliği uygula"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "{count} değişikliği uygula"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "`{all}` içinden `{count}` öğe seçildi: sunucunun geri kalanına dokunulmaz."
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "`{all}` içinden `{count}` öğe seçildi: sunucunun geri kalanına dokunulmaz."
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "`{all}` içinden `{count}` öğe seçildi: sunucunun geri kalanına dokunulmaz."
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "`{all}` içinden `{count}` öğe seçildi: sunucunun geri kalanına dokunulmaz."
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **değişiklik**:"
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **değişiklik**:"
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **değişiklik**:"
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **değişiklik**:"
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "`{count}` **değişiklik yapıldı**."
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "`{count}` **değişiklik yapıldı**."
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "`{count}` **değişiklik yapıldı**."
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "`{count}` **değişiklik yapıldı**."
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "`{count}` **değişiklik yapıldı**."
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "`{count}` **değişiklik yapıldı**."
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "`{count}` **değişiklik yapıldı**."
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "`{count}` **değişiklik yapıldı**."
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "Yeniden oluşturulacak `{count}` **kategori**"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "Yeniden oluşturulacak `{count}` **kategori**"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "Yeniden oluşturulacak `{count}` **kategori**"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "Yeniden oluşturulacak `{count}` **kategori**"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "Yeniden oluşturulacak `{count}` **kanal**"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "Yeniden oluşturulacak `{count}` **kanal**"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "Yeniden oluşturulacak `{count}` **kanal**"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "Yeniden oluşturulacak `{count}` **kanal**"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "Yeniden oluşturulacak `{count}` **emoji**"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "Yeniden oluşturulacak `{count}` **emoji**"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "Yeniden oluşturulacak `{count}` **emoji**"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "Yeniden oluşturulacak `{count}` **emoji**"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "Eski haline getirilecek `{count}` **kanal**"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "Eski haline getirilecek `{count}` **kanal**"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "Eski haline getirilecek `{count}` **kanal**"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "Eski haline getirilecek `{count}` **kanal**"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "Eski haline getirilecek `{count}` **rol**"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "Eski haline getirilecek `{count}` **rol**"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "Eski haline getirilecek `{count}` **rol**"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "Eski haline getirilecek `{count}` **rol**"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "Silinecek `{count}` **kanal**"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "Silinecek `{count}` **kanal**"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "Silinecek `{count}` **kanal**"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "Silinecek `{count}` **kanal**"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "Onayla"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "Topluluk"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "genel"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "duyurular"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "Üye"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "turnuva"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "kurallar"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "Etkinlikten önce"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "14/12 18:00"
   }
 }

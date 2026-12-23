@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Čia rasite išsamų RaidProtect pakeitimų sąrašą.
 
+## 3.17.0 Backup Update (2026-12-23) {#3-17-0}
+
+Advento kalendoriaus 23 dieną RaidProtect saugo automatinę jūsų serverio atsarginę kopiją ir moka atšaukti konkrečius pakeitimus.
+
+- [Automatinė atsarginė kopija](./features/backup.md#automatic): RaidProtect saugo serverio būseną prieš 2 dienas, nieko nereikia įjungti. Ji neįskaičiuojama į jūsų limitą ir laukia, jei RaidProtect išmetamas iš serverio.
+- [Grįžimas atgal](./features/backup.md#undo): pažymėkite pakeitimus, kuriuos reikia atšaukti, o likusi serverio dalis nejuda. Peržiūra pirmiausia parodo, kas pasikeis, iki 500 pakeitimų vienu metu.
+- [Filtrai](./features/backup.md#undo-filters) pagal narį, laikotarpį ir tipą, kurie derinami. Po nulaužtos paskyros [viskas, ką narys pakeitė](./features/backup.md#undo-member), pažymima iš karto.
+- Pakeitimai saugomi, net jei serverio žurnalai neįjungti.
+- [RaidProtect nustatymai](./features/backup.md#rewire): jie seka iš naujo sukurtus kanalus ir roles.
+- [Istorija](./features/backup.md#history): ji rodo ir grįžimus atgal.
+- [30 dienų](./features/backup.md#automatic) automatinės atsarginės kopijos ir grįžimo atgal vietoj 2 bei greitesni atkūrimai <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Nuorodos (2026-12-22) {#3-16-0}
 
 Advento kalendoriaus 22 dieną RaidProtect tikrina jūsų narių skelbiamas nuorodas.
@@ -248,9 +260,11 @@ Nuo gruodžio 1 d. kasdien išleidžiame po naujovę: tai RaidProtect Advento ka
 
 ## Identity Update <span className="badge-experiment">Eksperimentas</span> {#identity-update}
 
-:::info Eksperimentas
+<ExperimentCard title="Identity Update">
+
 Identity Update yra eksperimentinis ir jau prieinamas beta versijoje. Jo turinys dar gali keistis.
-:::
+
+</ExperimentCard>
 
 - Nauja komanda [`/alt`](./features/alt-accounts.md#alt) ir [dvigubos paskyros](./features/alt-accounts.md): susiekite to paties asmens paskyras, pasirinkite jo pagrindinę paskyrą, ir jo sankcijos (blokavimas, pašalinimas, mute, jail, timeout, softban) taikomos susietoms paskyroms. Panaikinus vienos sankciją, ji panaikinama visoms. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Susietų paskyrų sankcijos](./features/alt-accounts.md#modes) nustatomos pagal tipą, su režimu **Spąstai** ir [apėjimo sankcija](./features/alt-accounts.md#evasion) susietai paskyrai, kuri atvyksta ar rašo sankcijos metu.

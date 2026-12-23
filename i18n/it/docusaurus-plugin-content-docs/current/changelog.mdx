@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Scopri l'elenco dettagliato delle modifiche apportate a RaidProtect.
 
+## 3.17.0 Backup Update (23/12/2026) {#3-17-0}
+
+Al giorno 23 del calendario dell'Avvento, RaidProtect conserva un backup automatico del tuo server e sa annullare modifiche precise.
+
+- [Backup automatico](./features/backup.md#automatic): RaidProtect conserva lo stato del server di 2 giorni fa, senza niente da attivare. Non conta nel tuo limite e ti aspetta se RaidProtect viene espulso.
+- [Tornare indietro](./features/backup.md#undo): selezioni le modifiche da annullare e il resto del server non si muove. Un'anteprima mostra prima cosa cambierà, fino a 500 modifiche alla volta.
+- [Filtri](./features/backup.md#undo-filters) per membro, per periodo e per tipo, che si combinano. Dopo un account hackerato, [tutto ciò che il membro ha modificato](./features/backup.md#undo-member) viene selezionato in un colpo solo.
+- Le modifiche vengono conservate anche se i log del server non sono attivati.
+- [Impostazioni di RaidProtect](./features/backup.md#rewire): seguono i canali e i ruoli ricreati.
+- [Cronologia](./features/backup.md#history): mostra anche i ritorni indietro.
+- [30 giorni](./features/backup.md#automatic) di backup automatico e di ritorno indietro, invece di 2, e ripristini più veloci <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Link (22/12/2026) {#3-16-0}
 
 Al giorno 22 del calendario dell'Avvento, RaidProtect controlla i link pubblicati dai tuoi membri.
@@ -248,9 +260,11 @@ Dal 1° dicembre pubblichiamo una novità al giorno: è il calendario dell'Avven
 
 ## Identity Update <span className="badge-experiment">Sperimentazione</span> {#identity-update}
 
-:::info Sperimentazione
+<ExperimentCard title="Identity Update">
+
 L'Identity Update è in fase di sperimentazione ed è già disponibile in beta. Il suo contenuto può ancora cambiare.
-:::
+
+</ExperimentCard>
 
 - Nuovo comando [`/alt`](./features/alt-accounts.md#alt) e [doppi account](./features/alt-accounts.md): collega gli account di una stessa persona, scegli il suo account principale, e le sue sanzioni (bando, espulsione, mute, jail, timeout, softban) si estendono agli account collegati. Revocare la sanzione di uno la revoca per tutti. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Sanzioni degli account collegati](./features/alt-accounts.md#modes) regolabili per tipo, con una modalità **Trappola** e una [sanzione di elusione](./features/alt-accounts.md#evasion) per l'account collegato che arriva o scrive durante la sanzione.

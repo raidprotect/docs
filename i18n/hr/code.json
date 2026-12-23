@@ -649,10 +649,6 @@
   "mockup.thread.messages": {
     "message": "{count} poruka"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "Verzija",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "communities.tabs.security": {
     "message": "Sigurnost",
     "description": "Carousel tab label: base security universe"
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "Zasebna radnja za svaku vrstu poveznice"
+  },
+  "experimentCard.title": {
+    "message": "Vaše mišljenje je važno"
+  },
+  "experimentCard.cta": {
+    "message": "Pošalji mišljenje"
+  },
+  "premiumPromo.title": {
+    "message": "Više mogućnosti uz Premium"
+  },
+  "premiumPromo.cta": {
+    "message": "Otkrij Premium"
+  },
+  "premiumPromo.only": {
+    "message": "Samo za Premium servere"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "Uloga dodana"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "Emoji izbrisan"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "Kategorija izbrisana"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "Kategorija za ponovnu izradu, s 2 kanala"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "Kanal izbrisan"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "Kanal za ponovnu izradu u {category}"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "Uloga izmijenjena"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "Dopuštenja"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "Uloga za vraćanje u prijašnje stanje"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "Kanal stvoren"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "Kanal za brisanje"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "Kanal izmijenjen"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "Kanal za vraćanje u prijašnje stanje"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "`1` × **{kind}** za poništiti"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- Izbrisani kanali: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- Ponovno izrađene kategorije: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- Ponovno izrađeni kanali: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- Ponovno izrađeni emojiji: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- Kanali vraćeni u prijašnje stanje: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- Uloge vraćene u prijašnje stanje: `{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- Poništiti „{kind}“: `1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "Ponovno izrađen kanal je prazan: poruke se ne čuvaju."
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "Postavke RaidProtecta koje su upućivale na ponovno izrađen kanal ili ulogu pratit će ga."
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "Slika ili zvuk vraća se dok Discord čuva njezinu datoteku. Inače to piše u rezultatu."
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "Otvori"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "Filtriraj po članu"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "Od {from}"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "Filtriraj po razdoblju"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "Od prije 1 sat"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "Od prije 6 sati"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "Od prije 24 sata"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "Odaberi datume…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "Poslužitelj"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "Kanali i niti"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "Uloge"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "Emojiji, naljepnice i zvukovi"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "Webhookovi, AutoMod i botovi"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "Članovi"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "Pozivnice i događaji"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "Filtriraj po vrsti"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "Sigurnosne kopije"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "Sigurnosna kopija bilježi strukturu poslužitelja u određenom trenutku: kategorije, kanale, uloge, dozvole kanala, postavke, emojije, naljepnice i zvukove. Možete je vratiti ponovnom izradom onoga što nedostaje ili zamjenom poslužitelja."
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "Povijest"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "Ručne sigurnosne kopije"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1` **sigurnosna kopija** od 1"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0` **sigurnosnih kopija** od 1"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "Izradi"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "Bez premiuma jedna sigurnosna kopija. {premium} S premiumom pet."
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **kanala** · `18` **uloga**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "Automatska sigurnosna kopija"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "Stanje poslužitelja na dan {date}"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "Nijedna promjena u posljednjih 2 dana"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "Uvijek tu, bez ikakva truda: RaidProtect čuva stanje poslužitelja od prije 2 dana, zatim svaku promjenu otad, koju zna poništiti jednu po jednu ili član po član. {premium} S premiumom 30 dana."
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "Tko može vraćati"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "Samo vlasnik, {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "Vlasnik i administratori"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "Od ove sigurnosne kopije"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "Nema promjena"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "Vrati"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**Sadržaj** `6` **kategorija** · `42` **kanala**\n`18` **uloga** · `57` **dozvola kanala**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "Nijedna promjena s ovim filtrima."
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "Nijedna promjena u posljednjih 2 dana."
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "Automatska sigurnosna kopija"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "Povratak na prethodno stanje"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "Prikaži promjene"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**Stanje poslužitelja na dan** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "RaidProtect je svaki dan pomiče naprijed promjenama koje izlaze iz povijesti. Ne ulazi u vaše ograničenje."
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "Preimenuj"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "Izbriši"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**Izrada** {date}\n**Autor** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "Izbriši sigurnosnu kopiju „{name}“"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "Izrađena {date}, autor {creator}. Čuva `42` **kanala** i `18` **uloga**."
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "Izbrisana sigurnosna kopija ne može se povratiti."
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "Zadrži sigurnosnu kopiju"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "Poništeno: {member}"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "Nijedna promjena korisnika {member} s ovim filtrima."
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "Povratak na prethodno stanje"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "Ovdje je navedena svaka promjena poslužitelja, od najnovije do najstarije. Označite one koje treba poništiti: RaidProtect vraća poslužitelj u stanje prije njih."
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "Bez premiuma: povijest od 2 dana. {premium} S premiumom: 30 dana."
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "Označite promjene za poništiti"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "Nijedna promjena nije označena."
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "Označi sve"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "Odznači sve"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "Prikaži pregled"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "Pregled"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "Za vraćanje poslužitelja u stanje prije:"
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "Poništi promjene"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "Ostavi poslužitelj kakav jest"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "Povratak na prethodno stanje"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "Za vraćanje poslužitelja u stanje prije:"
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "Izbrisani kanal gubi svoje poruke, a izbrisana uloga uklanja se njezinim članovima: to se ne može vratiti."
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "Povratak je završen"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "Ponovno izradi što nedostaje"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "Ništa se ne briše ni preimenuje."
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "Ponovno izrađuje što nedostaje i ne dira ništa drugo."
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "Sve što nedostaje bit će ponovno izrađeno. Odaberite ulogu, kanal ili kategoriju da vratite samo to."
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "Ponovno izradi i vrati u prijašnje stanje"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "Preimenuje i mijenja redoslijed, ništa ne briše."
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "Ponovno izrađuje što nedostaje i vraća postojeće kako je u sigurnosnoj kopiji (nazivi, dozvole, redoslijed, postavke poslužitelja), bez brisanja."
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "Sve što nedostaje bit će ponovno izrađeno, a sve što se promijenilo vraćeno u prijašnje stanje. Odaberite ulogu, kanal ili kategoriju da vratite samo to."
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "Zamijeni poslužitelj"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "Briše, preimenuje i mijenja redoslijed."
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "Poravnava poslužitelj sa sigurnosnom kopijom: briše, preimenuje i mijenja redoslijed."
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "Cijeli poslužitelj bit će poravnat. Odaberite ulogu, kanal ili kategoriju da vratite samo to."
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **automatska sigurnosna kopija** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- sigurnosna kopija **{name}** od {date} (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` elemenata je već na mjestu."
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "Ono što je izrađeno nakon sigurnosne kopije ostaje: `1` kanal, `0` uloga."
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "Zamijeni poslužitelj"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "Način"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "Elementi"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "Odaberite što se vraća"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "Vrati sve"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "Zamijeni poslužitelj automatskom sigurnosnom kopijom"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "Vrati dio automatske sigurnosne kopije"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "Zamijeni poslužitelj sigurnosnom kopijom „{name}“"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "Vrati dio kopije „{name}“"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` elemenata je već identično sigurnosnoj kopiji i neće biti mijenjano."
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "Izbrisani kanal gubi svoje poruke, a izbrisana uloga uklanja se njezinim članovima. Ova zamjena se ne može poništiti."
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "Vraćanje je završeno"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "Sigurnosne kopije"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "Vraćanja"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "Posljednja vraćanja ovog poslužitelja, od najnovijeg do najstarijeg. RaidProtect čuva posljednjih 10."
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "Povratak na prethodno stanje"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "ponovna izrada i vraćanje u prijašnje stanje"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "`11` **učinjenih promjena**, `1` **neuspjeh**."
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "Ponovno pokreni pregled"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "Automatska sigurnosna kopija"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "ponovna izrada onoga što nedostaje, djelomično"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "Tko može vraćati"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "Vraćanje ponovno izrađuje, mijenja ili briše kanale i uloge. Odaberite tko ga smije pokrenuti: taj izbor pripada vama kao vlasniku poslužitelja. Izrada, preimenovanje i brisanje sigurnosne kopije ostaje otvoreno svima koji smiju koristiti {backup} ili {settings}: administratorima po zadanom ili članovima odabranim u Postavke poslužitelja > Integracije."
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "Tko može vraćati"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "Samo vlasnik"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "Nitko osim vas ne vraća."
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "Administratori"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "Svaki administrator poslužitelja može vraćati."
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "Nitko osim vas ne može vraćati sigurnosnu kopiju na ovom poslužitelju."
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "Probijen administratorski račun mogao bi zamijeniti poslužitelj sigurnosnom kopijom."
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "Izbor spremljen."
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "Za potvrdu prepišite naziv poslužitelja: **{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "Naziv poslužitelja"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "Vrati dio poslužitelja"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "Zamijeni poslužitelj"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "Izradi sigurnosnu kopiju"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "Sigurnosna kopija čuva kategorije, kanale, uloge, dozvole kanala, postavke, emojije, naljepnice i zvukove poslužitelja. Ne čuva poruke ni članove."
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "Naziv"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "Ostavite prazno za naziv „Sigurnosna kopija“: njezin se datum uvijek prikazuje uz naziv."
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "Preimenuj sigurnosnu kopiju"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "Naziv"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "Odaberi datume"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "Datumi se čitaju prema vremenu poslužitelja: **{zone}**. Postavlja se u {command}."
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "Od"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "Npr. 14/12 18:00, 2026-12-14 18:00. Prazno: od početka povijesti."
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "Do"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "Prazno: do sada."
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "Povratak na prethodno stanje"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "Sigurnosna kopija `{id}` izrađena."
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "Sigurnosna kopija `{id}` izbrisana."
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} promjena"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} promjena"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} promjena"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} promjena"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "`{count}` **promjena** za poništiti"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "`{count}` **promjena** za poništiti"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "`{count}` **promjena** za poništiti"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "`{count}` **promjena** za poništiti"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **izrađen kanal**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **izrađenih kanala**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **izrađenih kanala**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **izrađenih kanala**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **izbrisan kanal**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **izbrisanih kanala**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **izbrisanih kanala**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **izbrisanih kanala**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **izmijenjen kanal**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **izmijenjenih kanala**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **izmijenjenih kanala**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **izmijenjenih kanala**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **izmijenjena uloga**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **izmijenjenih uloga**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **izmijenjenih uloga**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **izmijenjenih uloga**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **emotikon, naljepnica ili zvuk se promijenio**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **emotikona, naljepnica ili zvukova se promijenilo**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **emotikona, naljepnica ili zvukova se promijenilo**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **emotikona, naljepnica ili zvukova se promijenilo**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **promjena** · posljednja {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **promjena** · posljednja {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **promjena** · posljednja {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **promjena** · posljednja {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "`{count}` **promjena odgovara** vašim filtrima."
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "`{count}` **promjena odgovara** vašim filtrima."
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "`{count}` **promjena odgovara** vašim filtrima."
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "`{count}` **promjena odgovara** vašim filtrima."
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "`{count}` **uočena promjena**. Odaberite člana, razdoblje, vrstu promjene ili sve troje odjednom."
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "`{count}` **uočenih promjena**. Odaberite člana, razdoblje, vrstu promjene ili sve troje odjednom."
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "`{count}` **uočenih promjena**. Odaberite člana, razdoblje, vrstu promjene ili sve troje odjednom."
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "`{count}` **uočenih promjena**. Odaberite člana, razdoblje, vrstu promjene ili sve troje odjednom."
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "`{count}` **označena promjena**."
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "`{count}` **označenih promjena**."
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "`{count}` **označenih promjena**."
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "`{count}` **označenih promjena**."
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- povratak za `{count}` promjenu"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- povratak za `{count}` promjena"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- povratak za `{count}` promjena"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- povratak za `{count}` promjena"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{count}` **poništena promjena** od `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{count}` **poništenih promjena** od `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{count}` **poništenih promjena** od `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{count}` **poništenih promjena** od `{picked}`."
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "`{count}` **element** za ponovnu izradu, od `{all}` koji nedostaju."
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "`{count}` **elemenata** za ponovnu izradu, od `{all}` koji nedostaju."
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "`{count}` **elemenata** za ponovnu izradu, od `{all}` koji nedostaju."
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "`{count}` **elemenata** za ponovnu izradu, od `{all}` koji nedostaju."
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "`{count}` **promjena**, od `{all}` koje bi vratile cijeli poslužitelj u prijašnje stanje."
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "`{count}` **promjena**, od `{all}` koje bi vratile cijeli poslužitelj u prijašnje stanje."
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "`{count}` **promjena**, od `{all}` koje bi vratile cijeli poslužitelj u prijašnje stanje."
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "`{count}` **promjena**, od `{all}` koje bi vratile cijeli poslužitelj u prijašnje stanje."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "`{count}` **promjena**, od `{all}` koje bi poravnale cijeli poslužitelj."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "`{count}` **promjena**, od `{all}` koje bi poravnale cijeli poslužitelj."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "`{count}` **promjena**, od `{all}` koje bi poravnale cijeli poslužitelj."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "`{count}` **promjena**, od `{all}` koje bi poravnale cijeli poslužitelj."
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "`{count}` **element** za ponovnu izradu od `{saved}` spremljenih."
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "`{count}` **elemenata** za ponovnu izradu od `{saved}` spremljenih."
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "`{count}` **elemenata** za ponovnu izradu od `{saved}` spremljenih."
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "`{count}` **elemenata** za ponovnu izradu od `{saved}` spremljenih."
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "`{count}` **promjena** za vraćanje poslužitelja na njegovih `{saved}` spremljenih elemenata, bez brisanja."
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "`{count}` **promjena** za vraćanje poslužitelja na njegovih `{saved}` spremljenih elemenata, bez brisanja."
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "`{count}` **promjena** za vraćanje poslužitelja na njegovih `{saved}` spremljenih elemenata, bez brisanja."
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "`{count}` **promjena** za vraćanje poslužitelja na njegovih `{saved}` spremljenih elemenata, bez brisanja."
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "`{count}` **promjena** za poravnavanje poslužitelja s njegovih `{saved}` spremljenih elemenata."
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "`{count}` **promjena** za poravnavanje poslužitelja s njegovih `{saved}` spremljenih elemenata."
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "`{count}` **promjena** za poravnavanje poslužitelja s njegovih `{saved}` spremljenih elemenata."
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "`{count}` **promjena** za poravnavanje poslužitelja s njegovih `{saved}` spremljenih elemenata."
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "Ponovno izradi {count} element"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "Ponovno izradi {count} elemenata"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "Ponovno izradi {count} elemenata"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "Ponovno izradi {count} elemenata"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "Primijeni {count} promjenu"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "Primijeni {count} promjena"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "Primijeni {count} promjena"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "Primijeni {count} promjena"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "`{count}` odabrani element od `{all}`: ostatak poslužitelja ne mijenja se."
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "`{count}` odabranih elemenata od `{all}`: ostatak poslužitelja ne mijenja se."
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "`{count}` odabranih elemenata od `{all}`: ostatak poslužitelja ne mijenja se."
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "`{count}` odabranih elemenata od `{all}`: ostatak poslužitelja ne mijenja se."
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **promjena**:"
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **promjena**:"
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **promjena**:"
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **promjena**:"
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "`{count}` **učinjena promjena**."
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "`{count}` **učinjenih promjena**."
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "`{count}` **učinjenih promjena**."
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "`{count}` **učinjenih promjena**."
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "`{count}` **učinjena promjena**."
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "`{count}` **učinjenih promjena**."
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "`{count}` **učinjenih promjena**."
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "`{count}` **učinjenih promjena**."
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "`{count}` **kategorija** za ponovnu izradu"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "`{count}` **kategorija** za ponovnu izradu"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "`{count}` **kategorija** za ponovnu izradu"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "`{count}` **kategorija** za ponovnu izradu"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "`{count}` **kanal** za ponovnu izradu"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "`{count}` **kanala** za ponovnu izradu"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "`{count}` **kanala** za ponovnu izradu"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "`{count}` **kanala** za ponovnu izradu"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "`{count}` **emoji** za ponovnu izradu"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "`{count}` **emojija** za ponovnu izradu"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "`{count}` **emojija** za ponovnu izradu"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "`{count}` **emojija** za ponovnu izradu"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "`{count}` **kanal** za vraćanje u prijašnje stanje"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "`{count}` **kanala** za vraćanje u prijašnje stanje"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "`{count}` **kanala** za vraćanje u prijašnje stanje"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "`{count}` **kanala** za vraćanje u prijašnje stanje"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "`{count}` **uloga** za vraćanje u prijašnje stanje"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "`{count}` **uloga** za vraćanje u prijašnje stanje"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "`{count}` **uloga** za vraćanje u prijašnje stanje"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "`{count}` **uloga** za vraćanje u prijašnje stanje"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "`{count}` **kanal** za brisanje"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "`{count}` **kanala** za brisanje"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "`{count}` **kanala** za brisanje"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "`{count}` **kanala** za brisanje"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "Potvrdi"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "Zajednica"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "općenito"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "obavijesti"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "Član"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "turnir"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "pravila"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "Prije događaja"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "14/12 18:00"
   }
 }

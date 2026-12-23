@@ -1162,10 +1162,6 @@
     "message": "Sao chép lệnh",
     "description": "Aria-label of the copy button on command cells"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "Version",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "editor.sidebar.title": {
     "message": "Tệp"
   },
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "Hành động riêng cho từng loại liên kết"
+  },
+  "experimentCard.title": {
+    "message": "Ý kiến của bạn rất quan trọng"
+  },
+  "experimentCard.cta": {
+    "message": "Gửi góp ý"
+  },
+  "premiumPromo.title": {
+    "message": "Tiến xa hơn với Premium"
+  },
+  "premiumPromo.cta": {
+    "message": "Khám phá Premium"
+  },
+  "premiumPromo.only": {
+    "message": "Dành riêng cho máy chủ Premium"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "Đã thêm vai trò"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "Emoji đã bị xóa"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "Danh mục đã bị xóa"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "Danh mục cần tạo lại, kèm 2 kênh"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "Kênh đã bị xóa"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "Kênh cần tạo lại trong {category}"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "Vai trò đã được sửa"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "Quyền"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "Vai trò cần đưa về như trước"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "Kênh đã được tạo"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "Kênh cần xóa"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "Kênh đã được sửa"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "Kênh cần đưa về như trước"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "`1` × **{kind}** cần hoàn tác"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- Kênh bị xóa: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- Danh mục được tạo lại: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- Kênh được tạo lại: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- Emoji được tạo lại: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- Kênh được đưa về như trước: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- Vai trò được đưa về như trước: `{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- Hoàn tác « {kind} »: `1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "Kênh được tạo lại sẽ trống: tin nhắn không được lưu."
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "Các cài đặt RaidProtect trỏ đến một kênh hoặc vai trò được tạo lại sẽ trỏ theo nó."
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "Hình ảnh hoặc âm thanh sẽ trở lại chừng nào Discord còn giữ tệp của nó. Nếu không, kết quả sẽ cho biết."
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "Mở"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "Lọc theo thành viên"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "Từ {from}"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "Lọc theo khoảng thời gian"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "Từ 1 giờ trước"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "Từ 6 giờ trước"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "Từ 24 giờ trước"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "Chọn ngày…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "Máy chủ"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "Kênh và chủ đề"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "Vai trò"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "Emoji, sticker và âm thanh"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "Webhook, AutoMod và bot"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "Thành viên"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "Lời mời và sự kiện"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "Lọc theo loại"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "Sao lưu"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "Bản sao lưu lưu lại cấu trúc máy chủ tại một thời điểm: danh mục, kênh, vai trò, quyền ghi đè, cài đặt, emoji, sticker và âm thanh. Bạn có thể khôi phục bằng cách tạo lại những gì còn thiếu, hoặc thay thế máy chủ."
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "Lịch sử"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "Sao lưu thủ công"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1` **bản sao lưu** trên 1"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0` **bản sao lưu** trên 1"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "Tạo"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "Không có premium, được một bản sao lưu. {premium} Có premium, được năm bản."
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **kênh** · `18` **vai trò**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "Sao lưu tự động"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "Trạng thái máy chủ ngày {date}"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "Không phát hiện thay đổi nào trong 2 ngày qua"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "Luôn có sẵn mà không cần làm gì: RaidProtect giữ trạng thái máy chủ của 2 ngày trước, cùng mọi thay đổi từ đó đến nay mà nó có thể hoàn tác từng cái hoặc theo từng thành viên. {premium} Có premium, là 30 ngày."
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "Ai có thể khôi phục"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "Chỉ chủ sở hữu, {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "Chủ sở hữu và quản trị viên"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "Kể từ bản sao lưu này"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "Không có thay đổi"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "Khôi phục"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**Nội dung** `6` **danh mục** · `42` **kênh**\n`18` **vai trò** · `57` **quyền ghi đè**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "Không phát hiện thay đổi nào với các bộ lọc này."
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "Không phát hiện thay đổi nào trong 2 ngày qua."
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "Sao lưu tự động"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "Hoàn tác thay đổi"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "Xem các thay đổi"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**Trạng thái máy chủ ngày** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "RaidProtect cập nhật nó mỗi ngày với các thay đổi rời khỏi lịch sử. Nó không tính vào giới hạn của bạn."
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "Đổi tên"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "Xóa"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**Tạo lúc** {date}\n**Tạo bởi** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "Xóa bản sao lưu « {name} »"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "Được tạo {date} bởi {creator}, giữ `42` **kênh** và `18` **vai trò**."
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "Bản sao lưu đã xóa không thể lấy lại."
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "Giữ bản sao lưu"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "Đã hoàn tác bởi {member}"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "Không phát hiện thay đổi nào của {member} với các bộ lọc này."
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "Hoàn tác thay đổi"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "Mọi thay đổi của máy chủ được liệt kê ở đây, từ mới nhất đến cũ nhất. Hãy chọn những thay đổi cần hoàn tác: RaidProtect đưa máy chủ về như trước khi có chúng."
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "Không có premium: lịch sử 2 ngày. {premium} Có premium: 30 ngày."
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "Chọn các thay đổi cần hoàn tác"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "Chưa chọn thay đổi nào."
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "Chọn tất cả"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "Bỏ chọn tất cả"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "Xem trước"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "Xem trước"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "Để đưa máy chủ về như trước:"
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "Hoàn tác"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "Giữ nguyên máy chủ"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "Hoàn tác thay đổi"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "Để đưa máy chủ về như trước:"
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "Kênh bị xóa sẽ mất tin nhắn, và vai trò bị xóa sẽ bị gỡ khỏi các thành viên: không thể lấy lại."
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "Đã hoàn tác xong"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "Tạo lại những gì còn thiếu"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "Không xóa hay đổi tên gì cả."
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "Tạo lại những gì còn thiếu và không động đến thứ khác."
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "Mọi thứ còn thiếu đều được tạo lại. Hãy chọn một vai trò, kênh hoặc danh mục để chỉ khôi phục phần đó."
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "Tạo lại và đưa về như trước"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "Đổi tên và sắp xếp lại, không xóa gì cả."
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "Tạo lại những gì còn thiếu và đưa những gì đang có về như trong bản sao lưu (tên, quyền, thứ tự, cài đặt máy chủ), không xóa gì cả."
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "Mọi thứ còn thiếu đều được tạo lại và mọi thứ đã thay đổi đều được đưa về như trước. Hãy chọn một vai trò, kênh hoặc danh mục để chỉ khôi phục phần đó."
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "Thay thế máy chủ"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "Xóa, đổi tên và sắp xếp lại."
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "Đưa máy chủ khớp với bản sao lưu: xóa, đổi tên và sắp xếp lại."
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "Toàn bộ máy chủ được đưa khớp. Hãy chọn một vai trò, kênh hoặc danh mục để chỉ khôi phục phần đó."
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **sao lưu tự động** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- bản sao lưu **{name}** ngày {date} (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` mục đã có sẵn đúng chỗ."
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "Những gì được tạo kể từ bản sao lưu sẽ được giữ lại: `1` kênh, `0` vai trò."
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "Thay thế máy chủ"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "Chế độ"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "Các mục"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "Chọn những gì được khôi phục"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "Khôi phục tất cả"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "Thay thế máy chủ bằng bản sao lưu tự động"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "Khôi phục một phần của bản sao lưu tự động"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "Thay thế máy chủ bằng « {name} »"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "Khôi phục một phần của « {name} »"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` mục đã giống bản sao lưu và sẽ không bị động đến."
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "Kênh bị xóa sẽ mất tin nhắn, và vai trò bị xóa sẽ bị gỡ khỏi các thành viên. Việc thay thế này không thể hoàn tác."
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "Đã khôi phục xong"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "Sao lưu"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "Các lần khôi phục"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "Các lần khôi phục gần nhất của máy chủ này, từ mới nhất đến cũ nhất. RaidProtect giữ 10 lần gần nhất."
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "Hoàn tác thay đổi"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "tạo lại và đưa về như trước"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "`11` **thay đổi đã làm**, `1` **lỗi**."
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "Chạy lại bản xem trước"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "Sao lưu tự động"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "tạo lại những gì còn thiếu, một phần"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "Ai có thể khôi phục"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "Việc khôi phục tạo lại, sửa hoặc xóa kênh và vai trò. Hãy chọn ai có thể bắt đầu một lần khôi phục: quyết định này thuộc về bạn, với tư cách chủ sở hữu máy chủ. Tạo, đổi tên và xóa bản sao lưu vẫn mở cho ai có thể dùng {backup} hoặc {settings}: quản trị viên theo mặc định, hoặc các thành viên được chọn trong Cài đặt máy chủ > Tích hợp."
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "Ai có thể khôi phục"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "Chỉ chủ sở hữu"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "Không ai khác ngoài bạn được khôi phục."
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "Quản trị viên"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "Mọi quản trị viên của máy chủ đều có thể khôi phục."
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "Không ai khác ngoài bạn có thể khôi phục bản sao lưu trên máy chủ này."
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "Tài khoản quản trị viên bị chiếm đoạt có thể thay thế máy chủ bằng một bản sao lưu."
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "Đã lưu lựa chọn."
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "Để xác nhận, hãy nhập lại tên máy chủ: **{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "Tên máy chủ"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "Khôi phục một phần máy chủ"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "Thay thế máy chủ"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "Tạo bản sao lưu"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "Bản sao lưu giữ danh mục, kênh, vai trò, quyền ghi đè, cài đặt, emoji, sticker và âm thanh của máy chủ. Nó không giữ tin nhắn và thành viên."
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "Tên"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "Để trống để đặt tên « Sao lưu »: ngày tạo luôn hiển thị bên cạnh."
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "Đổi tên bản sao lưu"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "Tên"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "Chọn ngày"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "Ngày được đọc theo giờ của máy chủ: **{zone}**. Múi giờ được đặt trong {command}."
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "Từ"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "VD: 14/12 18:00, hôm qua 18:00, 3 giờ trước. Để trống: từ đầu lịch sử."
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "Đến"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "Để trống: đến bây giờ."
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "Hoàn tác"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "Đã tạo bản sao lưu `{id}`."
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "Đã xóa bản sao lưu `{id}`."
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} thay đổi"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} thay đổi"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} thay đổi"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} thay đổi"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "`{count}` **thay đổi** có thể hoàn tác"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "`{count}` **thay đổi** có thể hoàn tác"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "`{count}` **thay đổi** có thể hoàn tác"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "`{count}` **thay đổi** có thể hoàn tác"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **kênh được tạo**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **kênh được tạo**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **kênh được tạo**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **kênh được tạo**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **kênh bị xóa**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **kênh bị xóa**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **kênh bị xóa**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **kênh bị xóa**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **kênh được sửa**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **kênh được sửa**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **kênh được sửa**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **kênh được sửa**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **vai trò được sửa**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **vai trò được sửa**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **vai trò được sửa**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **vai trò được sửa**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **emoji, sticker hoặc âm thanh đã thay đổi**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **emoji, sticker hoặc âm thanh đã thay đổi**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **emoji, sticker hoặc âm thanh đã thay đổi**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **emoji, sticker hoặc âm thanh đã thay đổi**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **thay đổi** · gần nhất {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **thay đổi** · gần nhất {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **thay đổi** · gần nhất {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **thay đổi** · gần nhất {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "`{count}` **thay đổi khớp** với bộ lọc của bạn."
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "`{count}` **thay đổi khớp** với bộ lọc của bạn."
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "`{count}` **thay đổi khớp** với bộ lọc của bạn."
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "`{count}` **thay đổi khớp** với bộ lọc của bạn."
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "`{count}` **thay đổi được phát hiện**. Hãy chọn một thành viên, một khoảng thời gian, một loại thay đổi, hoặc cả ba cùng lúc."
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "`{count}` **thay đổi được phát hiện**. Hãy chọn một thành viên, một khoảng thời gian, một loại thay đổi, hoặc cả ba cùng lúc."
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "`{count}` **thay đổi được phát hiện**. Hãy chọn một thành viên, một khoảng thời gian, một loại thay đổi, hoặc cả ba cùng lúc."
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "`{count}` **thay đổi được phát hiện**. Hãy chọn một thành viên, một khoảng thời gian, một loại thay đổi, hoặc cả ba cùng lúc."
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "`{count}` **thay đổi đã chọn**."
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "`{count}` **thay đổi đã chọn**."
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "`{count}` **thay đổi đã chọn**."
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "`{count}` **thay đổi đã chọn**."
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- hoàn tác `{count}` thay đổi"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- hoàn tác `{count}` thay đổi"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- hoàn tác `{count}` thay đổi"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- hoàn tác `{count}` thay đổi"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{count}` **thay đổi đã hoàn tác** trên `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{count}` **thay đổi đã hoàn tác** trên `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{count}` **thay đổi đã hoàn tác** trên `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{count}` **thay đổi đã hoàn tác** trên `{picked}`."
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "`{count}` **mục** cần tạo lại, trong tổng số `{all}` mục còn thiếu."
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "`{count}` **mục** cần tạo lại, trong tổng số `{all}` mục còn thiếu."
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "`{count}` **mục** cần tạo lại, trong tổng số `{all}` mục còn thiếu."
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "`{count}` **mục** cần tạo lại, trong tổng số `{all}` mục còn thiếu."
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "`{count}` **thay đổi**, trong tổng số `{all}` thay đổi để đưa toàn bộ máy chủ về như trước."
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "`{count}` **thay đổi**, trong tổng số `{all}` thay đổi để đưa toàn bộ máy chủ về như trước."
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "`{count}` **thay đổi**, trong tổng số `{all}` thay đổi để đưa toàn bộ máy chủ về như trước."
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "`{count}` **thay đổi**, trong tổng số `{all}` thay đổi để đưa toàn bộ máy chủ về như trước."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "`{count}` **thay đổi**, trong tổng số `{all}` thay đổi để đưa toàn bộ máy chủ khớp."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "`{count}` **thay đổi**, trong tổng số `{all}` thay đổi để đưa toàn bộ máy chủ khớp."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "`{count}` **thay đổi**, trong tổng số `{all}` thay đổi để đưa toàn bộ máy chủ khớp."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "`{count}` **thay đổi**, trong tổng số `{all}` thay đổi để đưa toàn bộ máy chủ khớp."
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "`{count}` **mục** cần tạo lại trên `{saved}` mục đã sao lưu."
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "`{count}` **mục** cần tạo lại trên `{saved}` mục đã sao lưu."
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "`{count}` **mục** cần tạo lại trên `{saved}` mục đã sao lưu."
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "`{count}` **mục** cần tạo lại trên `{saved}` mục đã sao lưu."
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "`{count}` **thay đổi** để đưa máy chủ về như `{saved}` mục đã sao lưu, không xóa gì cả."
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "`{count}` **thay đổi** để đưa máy chủ về như `{saved}` mục đã sao lưu, không xóa gì cả."
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "`{count}` **thay đổi** để đưa máy chủ về như `{saved}` mục đã sao lưu, không xóa gì cả."
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "`{count}` **thay đổi** để đưa máy chủ về như `{saved}` mục đã sao lưu, không xóa gì cả."
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "`{count}` **thay đổi** để đưa máy chủ khớp với `{saved}` mục đã sao lưu."
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "`{count}` **thay đổi** để đưa máy chủ khớp với `{saved}` mục đã sao lưu."
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "`{count}` **thay đổi** để đưa máy chủ khớp với `{saved}` mục đã sao lưu."
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "`{count}` **thay đổi** để đưa máy chủ khớp với `{saved}` mục đã sao lưu."
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "Tạo lại {count} mục"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "Tạo lại {count} mục"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "Tạo lại {count} mục"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "Tạo lại {count} mục"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "Áp dụng {count} thay đổi"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "Áp dụng {count} thay đổi"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "Áp dụng {count} thay đổi"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "Áp dụng {count} thay đổi"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "`{count}` mục được chọn trên `{all}`: phần còn lại của máy chủ không bị động đến."
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "`{count}` mục được chọn trên `{all}`: phần còn lại của máy chủ không bị động đến."
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "`{count}` mục được chọn trên `{all}`: phần còn lại của máy chủ không bị động đến."
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "`{count}` mục được chọn trên `{all}`: phần còn lại của máy chủ không bị động đến."
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **thay đổi**:"
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **thay đổi**:"
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **thay đổi**:"
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **thay đổi**:"
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "`{count}` **thay đổi đã làm**."
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "`{count}` **thay đổi đã làm**."
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "`{count}` **thay đổi đã làm**."
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "`{count}` **thay đổi đã làm**."
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "`{count}` **thay đổi đã làm**."
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "`{count}` **thay đổi đã làm**."
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "`{count}` **thay đổi đã làm**."
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "`{count}` **thay đổi đã làm**."
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "`{count}` **danh mục** cần tạo lại"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "`{count}` **danh mục** cần tạo lại"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "`{count}` **danh mục** cần tạo lại"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "`{count}` **danh mục** cần tạo lại"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "`{count}` **kênh** cần tạo lại"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "`{count}` **kênh** cần tạo lại"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "`{count}` **kênh** cần tạo lại"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "`{count}` **kênh** cần tạo lại"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "`{count}` **emoji** cần tạo lại"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "`{count}` **emoji** cần tạo lại"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "`{count}` **emoji** cần tạo lại"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "`{count}` **emoji** cần tạo lại"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "`{count}` **kênh** cần đưa về như trước"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "`{count}` **kênh** cần đưa về như trước"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "`{count}` **kênh** cần đưa về như trước"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "`{count}` **kênh** cần đưa về như trước"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "`{count}` **vai trò** cần đưa về như trước"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "`{count}` **vai trò** cần đưa về như trước"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "`{count}` **vai trò** cần đưa về như trước"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "`{count}` **vai trò** cần đưa về như trước"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "`{count}` **kênh** cần xóa"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "`{count}` **kênh** cần xóa"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "`{count}` **kênh** cần xóa"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "`{count}` **kênh** cần xóa"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "Xác nhận"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "Cộng đồng"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "chung"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "thông-báo"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "Thành viên"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "giải-đấu"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "quy-tắc"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "Trước sự kiện"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "hôm qua 18:00"
   }
 }

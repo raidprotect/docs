@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 รายการการเปลี่ยนแปลงโดยละเอียดที่เกิดขึ้นกับ RaidProtect
 
+## 3.17.0 Backup Update (23 ธันวาคม 2026) {#3-17-0}
+
+ในวันที่ 23 ของปฏิทินเทศกาลอาเดวนต์ RaidProtect เก็บการสำรองอัตโนมัติของเซิร์ฟเวอร์คุณ และย้อนการเปลี่ยนแปลงที่เจาะจงได้
+
+- [การสำรองอัตโนมัติ](./features/backup.md#automatic): RaidProtect เก็บสถานะเซิร์ฟเวอร์เมื่อ 2 วันก่อน โดยไม่ต้องเปิดใช้อะไร ไม่นับรวมในขีดจำกัดของคุณ และรอคุณอยู่หาก RaidProtect ถูกเตะออก
+- [ย้อนกลับ](./features/backup.md#undo): ติ๊กการเปลี่ยนแปลงที่ต้องการย้อน แล้วส่วนที่เหลือของเซิร์ฟเวอร์ไม่ขยับ ตัวอย่างจะแสดงสิ่งที่กำลังจะเปลี่ยนก่อน ครั้งละไม่เกิน 500 การเปลี่ยนแปลง
+- [ตัวกรอง](./features/backup.md#undo-filters)ตามสมาชิก ช่วงเวลา และประเภท ใช้ร่วมกันได้ หลังบัญชีถูกแฮ็ก [ทุกอย่างที่สมาชิกคนนั้นเปลี่ยน](./features/backup.md#undo-member)จะถูกติ๊กในครั้งเดียว
+- การเปลี่ยนแปลงถูกเก็บไว้แม้ไม่ได้เปิดบันทึกของเซิร์ฟเวอร์
+- [การตั้งค่า RaidProtect](./features/backup.md#rewire): ตามไปกับช่องและบทบาทที่สร้างใหม่
+- [ประวัติ](./features/backup.md#history): แสดงการย้อนกลับด้วย
+- [30 วัน](./features/backup.md#automatic)สำหรับการสำรองอัตโนมัติและการย้อนกลับ แทนที่จะเป็น 2 และกู้คืนได้เร็วขึ้น <span className="badge-premium">Premium</span>
+
 ## 3.16.0 ลิงก์ (22 ธันวาคม 2026) {#3-16-0}
 
 ในวันที่ 22 ของปฏิทินเทศกาลอาเดวนต์ RaidProtect ตรวจสอบลิงก์ที่สมาชิกของคุณโพสต์
@@ -248,9 +260,11 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 ## Identity Update <span className="badge-experiment">ทดลอง</span> {#identity-update}
 
-:::info ทดลอง
+<ExperimentCard title="Identity Update">
+
 Identity Update อยู่ระหว่างการทดลองและมีให้ใช้ในเบต้าแล้ว เนื้อหาอาจยังเปลี่ยนแปลงได้
-:::
+
+</ExperimentCard>
 
 - คำสั่งใหม่ [`/alt`](./features/alt-accounts.md#alt) และ[บัญชีซ้ำ](./features/alt-accounts.md): เชื่อมโยงบัญชีของคนคนเดียวกัน เลือกบัญชีหลัก และบทลงโทษของบุคคลนั้น (แบน เตะ Mute Jail Timeout Softban) จะขยายไปยังบัญชีที่เชื่อมโยง การยกเลิกบทลงโทษของบัญชีหนึ่งจะยกเลิกให้ทุกบัญชี <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [บทลงโทษของบัญชีที่เชื่อมโยง](./features/alt-accounts.md#modes)ตั้งค่าได้ตามประเภท พร้อมโหมด **กับดัก** และ[บทลงโทษการเลี่ยง](./features/alt-accounts.md#evasion)สำหรับบัญชีที่เชื่อมโยงซึ่งเข้ามาหรือพิมพ์ข้อความระหว่างที่บทลงโทษมีผลอยู่

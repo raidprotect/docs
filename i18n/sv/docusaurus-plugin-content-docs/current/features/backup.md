@@ -1,129 +1,213 @@
 ---
 title: Säkerhetskopior
-description: "RaidProtects säkerhetskopior sparar strukturen på din Discord-server (kanaler, roller, behörigheter, inställningar, emojis) och återställer den med några klick efter en raid eller ett misstag."
+description: "Säkerhetskopiera din Discord-server med RaidProtect (kanaler, roller, behörigheter, inställningar, emojis), återställ den efter en raid och ångra en medlems ändringar med några klick."
 ---
 
-En **säkerhetskopia** sparar strukturen på din server vid en viss tidpunkt: kategorier, kanaler, roller, kanalernas behörigheter, serverns inställningar, emojis, stickers och ljud. Efter en raid, ett kapat teamkonto eller ett misstag återställer du den från Discord: RaidProtect skapar om det som saknas, eller sätter tillbaka hela servern som den var.
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-## ⚙️ Öppna säkerhetskopiorna {#open}
+En raid, ett kapat teamkonto eller ett misstag? Med `/backup` sätter du tillbaka servern som den var, utan att göra om allt för hand.
 
-1. Kör kommandot `/backup`, eller [kommandot `/settings`](../setup.md#settings) och sedan fliken ”**Verktyg**”.
-2. I `/settings`, klicka på ”**Konfigurera**” bredvid ”**Säkerhetskopior**”.
+| Din situation | Vad du gör |
+| --- | --- |
+| En medlem har ställt till det, eller en kanal raderades av misstag | [Gå tillbaka](#undo): bara de ändringar du väljer ångras. |
+| Hela servern är drabbad | [Återställ en säkerhetskopia](#restore): servern får tillbaka sitt tillstånd från en viss dag. |
+| Du förbereder en stor ändring | [Skapa en säkerhetskopia](#create) innan du börjar. |
 
-Menyn listar serverns säkerhetskopior, med namn, datum, antal kanaler och roller, ID (till exempel `b_4J3`) och personen som skapade den. En ikon visas efter namnet på en säkerhetskopia när servern har ändrats sedan dess. Menyn visar också [vem som kan återställa](#access) och [återställningshistoriken](#history).
+## ❓ Hur fungerar det? {#working}
 
-Att skapa och byta namn på en säkerhetskopia kräver behörigheten ”**Administratör**”. Att radera den är förbehållet dem som kan [återställa](#access) den.
+RaidProtect sparar två saker åt dig, utan att du aktiverar något:
+
+- **Serverns tillstånd** för 2 dagar sedan: det är den [automatiska säkerhetskopian](#automatic).
+- **Varje ändring sedan dess**, med författare och datum: det gör det möjligt att [gå tillbaka](#undo).
+
+Du kan lägga till egna säkerhetskopior. RaidProtect återställer aldrig något på egen hand: en **förhandsvisning** visar vad som kommer att ändras, och ingenting rörs förrän du har bekräftat.
+
+Allt sker i `/backup`, eller i `/settings` > Verktyg > Säkerhetskopior. Klicka på knapparna för att prova:
+
+<Settings start="backup" />
 
 ## 💾 Skapa en säkerhetskopia {#create}
 
 1. I `/backup`, klicka på ”**Skapa**”.
-2. Ge den ett namn, eller lämna fältet tomt så heter den ”Säkerhetskopia”: datumet visas alltid bredvid.
+2. Ge den ett namn och skicka.
 
-En säkerhetskopia sparas tills du raderar den.
+Den sparas tills du raderar den. Du har rätt till **1 säkerhetskopia**, eller **5** med <PremiumTag />
 
-**Gränser:** 1 säkerhetskopia utan Premium, 5 med [Premium](/sv/premium). När gränsen är nådd raderar du en säkerhetskopia för att kunna skapa en ny.
-
-| Sparas i en säkerhetskopia | Sparas inte |
+| Sparas | Sparas inte |
 | --- | --- |
-| Kategorier och kanaler, med sina behörigheter (overrides) | Meddelanden |
-| Roller, med sina behörigheter och sin ordning | Medlemmar och deras roller |
-| Serverns inställningar (namn, aviseringar, systemkanaler…) | Serverns ägarskap |
-| Emojis, stickers och ljud | Filer som Discord inte längre sparar |
+| Kategorier, kanaler och deras behörigheter | Meddelanden |
+| Roller, deras behörigheter och deras ordning | Medlemmar och deras roller |
+| Serverns inställningar | |
+| Emojis, stickers och ljud | |
 
-RaidProtect kopierar inte bilderna: en emoji, en sticker, ett ljud eller serverns ikon kommer tillbaka så länge Discord sparar originalfilen. Annars säger återställningens resultat det.
+### Detaljerna för en säkerhetskopia {#card}
 
-## 🔎 Detaljerna för en säkerhetskopia {#card}
+Klicka på ”**Öppna**” för att se vad en säkerhetskopia innehåller och vad som har ändrats på servern sedan dess. Menyn ”**…**” låter dig byta namn på den eller radera den.
 
-Klicka på ”**Öppna**” bredvid en säkerhetskopia för att se dess datum, personen som skapade den och innehållet (kategorier, kanaler, roller).
+## 🕒 Den automatiska säkerhetskopian {#automatic}
 
-Delen ”**Från den här säkerhetskopian**” räknar vad som har ändrats på servern sedan dess: kanaler och roller som skapats, raderats eller ändrats, ändrade serverinställningar, ändrad ordning på kanaler eller roller, ändrade emojis, stickers och ljud.
+Det finns en per server. Den flyttas fram varje dag, så att du alltid har ett färskt tillstånd till hands, även om du aldrig har skapat någon säkerhetskopia.
 
-Tre knappar:
+| | Utan Premium | <PremiumTag /> |
+| --- | --- | --- |
+| Du kan gå tillbaka | 2 dagar | 30 dagar |
 
-- ”**Återställ**” öppnar [förhandsvisningen av återställningen](#restore), i läget ”**Återskapa och återställ**”. En medlem som inte kan återställa ser varför ovanför säkerhetskopian, och knappen är gråtonad.
-- ”**Byt namn**” ändrar namnet.
-- ”**Radera**” tar bort den, efter bekräftelse. En raderad säkerhetskopia går inte att få tillbaka. Bara de som kan återställa har den här knappen.
+- Den räknas inte mot din gräns för säkerhetskopior.
+- Om RaidProtect blir utkastat under en raid finns den kvar när du bjuder in den igen.
+
+<details>
+<summary>Varför visar menyn ”Under förberedelse”?</summary>
+
+Du har precis lagt till RaidProtect: den sparar din server för första gången. Ändringar som görs under tiden sparas redan. Säkerhetskopian börjar flyttas fram när de 2 dagarna (eller 30 dagarna) har gått.
+
+</details>
+
+## ⏪ Gå tillbaka {#undo}
+
+Att gå tillbaka ångrar **bara de ändringar du väljer**. Resten av servern rörs inte.
+
+1. I `/backup`, öppna ”**Automatisk säkerhetskopia**”.
+2. Filtrera vid behov efter medlem, period eller typ och klicka sedan på ”**Visa ändringarna**”.
+3. Markera ändringarna som ska ångras. Med ett filter är de redan markerade.
+4. Klicka på ”**Visa förhandsvisning**” för att se vad som kommer att ändras.
+5. Klicka på ”**Gå tillbaka**”.
+
+<Settings start="backupAuto" />
+
+### Efter ett kapat konto {#undo-member}
+
+1. **Ta bort medlemmens behörigheter, eller banna medlemmen.** Annars kan hen börja om medan RaidProtect lagar.
+2. I ”**Filtrera efter medlem**”, välj medlemmens konto.
+3. I ”**Filtrera efter period**”, ange när allt började.
+
+Allt medlemmen har ändrat sedan dess är redan markerat: du behöver bara kontrollera förhandsvisningen.
+
+### Filtren {#undo-filters}
+
+De tre filtren kombineras. För en exakt period, klicka på ”**Välj datum…**” och skriv bara `14/12 18:00` eller `2026-12-14 18:00`.
+
+Ett återgående ångrar **högst 500 ändringar**. Är det fler kör du ett till, eller [återställer en säkerhetskopia](#restore).
+
+### Vad som kan ångras {#undo-kinds}
+
+| Kan ångras | Kan inte ångras |
+| --- | --- |
+| Kanaler, kategorier och roller som skapats, raderats eller ändrats | Raderade meddelanden |
+| Serverns inställningar | Medlemmar som kickats eller bannats |
+| Emojis, stickers, ljud, webhooks och evenemang | Botar och integrationer som tagits bort |
+| Roller som getts till eller tagits från en medlem, smeknamn | Inbjudningar, trådar och AutoMod-regler som raderats |
+| Botar, inbjudningar, trådar och AutoMod-regler som lagts till | |
+
+:::warning
+En kanal som skapas om kommer tillbaka **utan sina meddelanden**. En webhook som skapas om får en ny adress: ersätt den gamla överallt där du använde den.
+:::
+
+<details>
+<summary>En markerad ändring finns inte i förhandsvisningen?</summary>
+
+Förhandsvisningen säger hur många ändringar som lämnas utanför, och varför:
+
+- servern är redan som förut;
+- kanalen eller rollen som ändrades finns inte längre: markera också dess radering för att få tillbaka den;
+- rollen ligger över RaidProtects roll: flytta upp RaidProtects roll och klicka sedan på ”**Uppdatera**”;
+- det saknas information för att ångra den.
+
+</details>
+
+<details>
+<summary>Listan med ändringar är tom?</summary>
+
+RaidProtect läser ändringarna i Discords granskningslogg: den behöver behörigheten ”**Visa granskningslogg**”. Du behöver inte aktivera [loggarna](./logs.md).
+
+</details>
 
 ## ♻️ Återställa en säkerhetskopia {#restore}
 
-En återställning börjar alltid med en **förhandsvisning**: RaidProtect jämför servern med säkerhetskopian och listar vad den tänker göra, utan att ändra något.
+1. I `/backup`, klicka på ”**Öppna**” bredvid en säkerhetskopia och sedan på ”**Återställ**”.
+2. Välj ett [läge](#modes).
+3. Läs förhandsvisningen och bekräfta.
 
-### Tre lägen {#modes}
+<Settings start="backupRestore" />
 
-Välj läge i förhandsvisningens meny ”**Läge**”:
+### Vilket läge ska du välja? {#modes}
 
-| Läge | Vad RaidProtect gör |
-| --- | --- |
-| **Skapa om det som saknas** | Skapar om raderade kategorier, kanaler, roller, emojis, stickers och ljud. Inget raderas eller byter namn: det som skapats sedan säkerhetskopian behålls. |
-| **Återskapa och återställ** | Skapar om det som saknas och återställer det som finns som det var i säkerhetskopian: namn, behörigheter, ordningen på kanaler och roller, serverns inställningar. Inget raderas. |
-| **Ersätt servern** | Anpassar servern efter säkerhetskopian: skapar om det som saknas, återställer det som ändrats, raderar det som skapats sedan dess och återställer ordningen på kanaler och roller. Serverns ikon, banner och bilder kommer också tillbaka. |
+| Läge | Återskapar det som saknas | Sätter tillbaka det som ändrats | Raderar det som är nytt |
+| --- | :---: | :---: | :---: |
+| **Återskapa det som saknas** | ✅ | ❌ | ❌ |
+| **Återskapa och återställ** | ✅ | ✅ | ❌ |
+| **Ersätt servern** | ✅ | ✅ | ✅ |
 
-För att ersätta servern skriver du av dess namn och klickar sedan på ”**Bekräfta**”, eller på ”**Behåll servern som den är**” för att avstå.
+Är du osäker, behåll ”**Återskapa och återställ**”: ingenting raderas.
 
 :::danger
-En ersättning kan inte ångras. En raderad kanal förlorar sina meddelanden, och en raderad roll tas bort från sina medlemmar.
+”**Ersätt servern**” kan inte ångras. En raderad kanal förlorar sina meddelanden, och en raderad roll tas bort från sina medlemmar. RaidProtect ber dig därför skriva av serverns namn innan det börjar.
 :::
 
 ### Återställa bara en del {#partial}
 
-I förhandsvisningen begränsar menyn ”**Objekt**” återställningen till de roller, kanaler och kategorier du väljer. En kanal tar med sig sin kategori. Resten av servern berörs inte.
+I förhandsvisningen låter menyn ”**Objekt**” dig välja bara vissa roller, kanaler eller kategorier. Serverns emojis, stickers, ljud och bilder kommer bara tillbaka med en fullständig återställning.
 
-Emojis, stickers, ljud och serverns bilder kommer bara tillbaka med en fullständig återställning.
+<details>
+<summary>Förhandsvisningen säger att ett objekt inte kan återställas?</summary>
 
-### Vad förhandsvisningen varnar för {#blocked}
-
-Innan något startas säger förhandsvisningen vad som inte kan göras:
-
-- en roll som ligger över RaidProtects roll kan varken skapas om, ändras eller raderas. Flytta upp RaidProtects roll och klicka sedan på ”**Uppdatera**”;
-- en roll som ligger över din högsta roll kan du varken skapa om, ändra eller radera. Serverns ägare, eller en medlem som ligger högre, kan göra det;
-- RaidProtects roller behåller sina nuvarande behörigheter och raderas aldrig;
-- rollen för en bot, en integration eller boosts skapas inte om: bara Discord skapar den;
-- en communityserver behåller alltid sin regelkanal och sin kanal för uppdateringar;
-- RaidProtect ger inte en behörighet som den inte själv har, och tar inte bort en behörighet som den inte har;
-- om kanaler ställer in ”**Hantera behörigheter**” i sina overrides behöver RaidProtect behörigheten ”**Administratör**”: Discord låter bara en administratör göra det. Ge den till RaidProtects roll i Serverinställningar > Roller och kör sedan förhandsvisningen igen.
-
-Förhandsvisningen varnar också när en roll som skapas om eller ändras kommer att få farliga behörigheter, och särskilt när det är **alla medlemmar på servern** (@everyone) som får dem. Fortsätt bara om du vet var behörigheterna kommer ifrån.
-
-Den säger också när en återskapad kanal blir tom, och vilka av RaidProtects inställningar som följer med det som skapas om.
-
-### RaidProtects inställningar följer med {#rewire}
-
-När en kanal eller roll som RaidProtect använder skapas om flyttas inställningen som pekade på den till den återskapade versionen: jail-rollen eller mute-rollen för [sanktioner](./sanctions.mdx), kanalerna för [loggarna](./logs.md), kanalen och rollen för [captchan](./captcha.md), roller och kanaler som [anti-spam](./anti-spam.mdx) och [automod](./automod.md) ignorerar, och andra. Resultatet anger hur många inställningar som följde med.
-
-Om captchans kanal hade försvunnit stängdes captchan av: aktivera den igen i `/settings`.
-
-### Under återställningen {#progress}
-
-RaidProtect gör ungefär en ändring per sekund, steg för steg: roller, kategorier och kanaler, kanalernas behörigheter, ordning, serverns inställningar, sedan emojis, stickers och ljud. Återställningen fortsätter om du stänger meddelandet. Sammanfattningen kommer i meddelandet (inom 14 minuter) och i kanalen för [RaidProtect-loggar](./moderation.mdx#logs), med detaljer om vad som gjordes: roller och kanaler som skapats om, återställts eller raderats, återställd ordning…
-
-- ”**Avbryt återställningen**” stoppar den. Det som redan är gjort blir kvar.
-- Bara en återställning åt gången per server.
-- Återställningarna går genom en gemensam kö, där Premium-servrar går före.
-- Utan Premium, en återställning var 10:e minut. Med [Premium](/sv/premium) ingen väntan.
-
-Om Discord nekar flera ändringar i rad (till exempel en behörighet som tagits från RaidProtect) stoppas återställningen. Resultatet listar misslyckandena och orsaken: åtgärda det som blockerar och starta sedan förhandsvisningen igen för att se vad som återstår.
-
-## 🔐 Vem kan återställa {#access}
-
-En återställning skapar, ändrar eller raderar kanaler och roller. Som standard kan **bara serverns ägare** starta en.
-
-Ägaren kan öppna det för administratörerna via ”**Vem kan återställa**”, i `/backup`:
-
-| Val | Vem återställer |
+| Vad som blockerar | Vad du gör |
 | --- | --- |
-| **Bara ägaren** | Ingen annan än ägaren. Det är standardinställningen. |
-| **Administratörer** | Ägaren och alla serverns administratörer. |
+| Rollen ligger över RaidProtects roll | Flytta upp RaidProtects roll och klicka sedan på ”**Uppdatera**”. |
+| Rollen ligger över din | Be ägaren, eller en medlem som ligger högre. |
+| RaidProtect saknar behörigheten som ska ges tillbaka | Ge den till RaidProtects roll. |
+| En kanal ställer in ”**Hantera behörigheter**” | Ge behörigheten ”**Administratör**” till RaidProtect: Discord kräver det. |
+| Det är rollen för en bot eller för boosts | Inget: bara Discord kan skapa om den. |
+
+RaidProtect raderar aldrig sina egna roller, och inte heller regelkanalen och uppdateringskanalen på en communityserver.
+
+</details>
+
+<details>
+<summary>Förhandsvisningen nämner farliga behörigheter?</summary>
+
+En roll kommer att få känsliga behörigheter, ibland till och med **alla medlemmar på servern** (@everyone). Fortsätt bara om du vet var de kommer ifrån.
+
+</details>
+
+<details>
+<summary>En emoji eller en bild kom inte tillbaka?</summary>
+
+RaidProtect kopierar inte bilderna. De kommer tillbaka så länge Discord behåller originalfilen. Annars säger resultatet det.
+
+</details>
+
+## ⏳ Under åtgärden {#progress}
+
+RaidProtect gör ändringarna en i taget. Du kan stänga meddelandet: allt fortsätter, och sammanfattningen kommer i [RaidProtects loggar](./moderation.mdx#logs). Du kan också avbryta, men det som redan är gjort blir kvar.
+
+<details>
+<summary>Varför startar det inte direkt?</summary>
+
+Bara en åtgärd körs åt gången per server, och en kö delas av alla servrar. En server som redan har gjort många ändringar den senaste timmen får också vänta lite: skärmen anger starttiden, och allt startar utan att du gör något. [Premium](/sv/premium)-servrar går före och går snabbare.
+
+</details>
+
+<details>
+<summary>Det finns misslyckanden i resultatet?</summary>
+
+Resultatet anger orsaken till varje misslyckande. Åtgärda det som blockerar och starta sedan om förhandsvisningen: den visar bara det som återstår.
+
+</details>
+
+### Dina RaidProtect-inställningar följer med {#rewire}
+
+Raderades och skapades en loggkanal eller en jail-roll om? RaidProtect använder den nya versionen, utan att du ställer in något. Enda undantaget: om [captchans](./captcha.md) kanal hade försvunnit, aktivera captchan igen i `/settings`.
+
+## 🔐 Vem kan återställa? {#access}
+
+Som standard kan **bara serverns ägare** återställa, gå tillbaka eller radera en säkerhetskopia. Ägaren kan tillåta det för alla administratörer i `/backup` > ”**Vem kan återställa**”.
+
+Administratörer kan alltid skapa en säkerhetskopia och se listan med ändringar.
 
 :::warning
-Ett kapat administratörskonto skulle kunna ersätta servern med en säkerhetskopia. Öppna bara återställningen för administratörer du litar på.
+Ett kapat administratörskonto skulle kunna ersätta hela servern. Öppna återställningen bara om du litar på varje administratör.
 :::
 
-De som kan återställa en säkerhetskopia är också de enda som kan radera den.
+## 📜 Historik {#history}
 
-## 📜 Återställningshistorik {#history}
-
-Knappen ”**Historik**” i `/backup` visar serverns 10 senaste återställningar, från den senaste till den äldsta: säkerhetskopian och läget som användes, antalet ändringar och misslyckanden, personen som startade den och när.
-
-Varje återställning har ett ID (till exempel `r_8KQ2ZD`), som återkommer som orsak till ändringarna i Discords granskningslogg.
-
-[Serverloggarna](./logs.md) noterar varje säkerhetskopia som skapas eller raderas. Återställningar hamnar i kanalen för [RaidProtect-loggar](./moderation.mdx#logs).
+Knappen ”**Historik**” i `/backup` visar de 10 senaste återställningarna och återgångarna: vem, när och resultatet. [Serverloggarna](./logs.md) noterar också varje säkerhetskopia som skapas eller raderas.

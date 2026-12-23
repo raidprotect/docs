@@ -1162,10 +1162,6 @@
     "message": "Copiar o comando",
     "description": "Aria-label of the copy button on command cells"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "Version",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "editor.sidebar.title": {
     "message": "Files"
   },
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "Ação própria para cada tipo de link"
+  },
+  "experimentCard.title": {
+    "message": "Sua opinião conta"
+  },
+  "experimentCard.cta": {
+    "message": "Dar minha opinião"
+  },
+  "premiumPromo.title": {
+    "message": "Vá mais longe com o Premium"
+  },
+  "premiumPromo.cta": {
+    "message": "Conhecer o Premium"
+  },
+  "premiumPromo.only": {
+    "message": "Exclusivo para servidores Premium"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "Cargo adicionado"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "Emoji excluído"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "Categoria excluída"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "Categoria a recriar, com 2 canais"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "Canal excluído"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "Canal a recriar em {category}"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "Cargo editado"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "Permissões"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "Cargo a restaurar ao estado anterior"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "Canal criado"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "Canal a excluir"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "Canal editado"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "Canal a restaurar ao estado anterior"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "`1` × **{kind}** a desfazer"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- Canais excluídos: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- Categorias recriadas: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- Canais recriados: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- Emojis recriados: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- Canais restaurados ao estado anterior: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- Cargos restaurados ao estado anterior: `{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- Desfazer « {kind} »: `1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "Um canal recriado fica vazio: as mensagens não são guardadas."
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "As configurações do RaidProtect que apontavam para um canal ou cargo recriado passarão a apontar para o novo."
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "Uma imagem ou um som volta enquanto o Discord guardar o arquivo. Caso contrário, o resultado informa."
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "Abrir"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "Filtrar por membro"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "Desde {from}"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "Filtrar por período"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "Desde 1 hora"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "Desde 6 horas"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "Desde 24 horas"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "Escolher datas…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "Servidor"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "Canais e tópicos"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "Cargos"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "Emojis, stickers e sons"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "Webhooks, AutoMod e bots"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "Membros"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "Convites e eventos"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "Filtrar por tipo"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "Backups"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "Um backup congela a estrutura do servidor em um determinado momento: categorias, canais, cargos, overrides, configurações, emojis, stickers e sons. Você pode restaurá-lo recriando o que falta ou substituindo o servidor."
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "Histórico"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "Backups manuais"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1` **backup** de 1"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0` **backup** de 1"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "Criar"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "Sem Premium, um backup. {premium} Com Premium, cinco."
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **canais** · `18` **cargos**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "Backup automático"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "Estado do servidor em {date}"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "Nenhuma alteração detectada nos últimos 2 dias"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "Sempre disponível, sem fazer nada: o RaidProtect guarda o estado do servidor de 2 dias atrás e cada alteração feita desde então, que ele sabe desfazer uma a uma ou membro por membro. {premium} Com Premium, 30 dias."
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "Quem pode restaurar"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "Somente o dono, {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "O dono e os administradores"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "Desde este backup"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "Nenhuma alteração"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "Restaurar"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**Conteúdo** `6` **categorias** · `42` **canais**\n`18` **cargos** · `57` **overrides**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "Nenhuma alteração detectada com esses filtros."
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "Nenhuma alteração detectada nos últimos 2 dias."
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "Backup automático"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "Voltar atrás"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "Ver as alterações"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**Estado do servidor em** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "O RaidProtect o avança todo dia com as alterações que saem do histórico. Ele não conta no seu limite."
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "Renomear"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "Excluir"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**Criação** {date}\n**Criado por** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "Excluir o backup « {name} »"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "Criado em {date} por {creator}, ele guarda `42` **canais** e `18` **cargos**."
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "Um backup excluído não pode ser recuperado."
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "Manter o backup"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "Desfeita por {member}"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "Nenhuma alteração de {member} detectada com esses filtros."
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "Voltar atrás"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "Cada alteração do servidor está listada aqui, da mais recente à mais antiga. Marque as que devem ser desfeitas: o RaidProtect devolve o servidor ao estado anterior a elas."
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "Sem Premium: 2 dias de histórico. {premium} Com Premium: 30 dias."
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "Marcar as alterações a desfazer"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "Nenhuma alteração marcada."
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "Marcar tudo"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "Desmarcar tudo"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "Ver a prévia"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "Prévia"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "Para devolver o servidor ao estado anterior:"
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "Voltar atrás"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "Manter o servidor como está"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "Voltar atrás"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "Para devolver o servidor ao estado anterior:"
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "Um canal excluído perde suas mensagens, e um cargo excluído é removido de seus membros: isso não pode ser recuperado."
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "Retorno concluído"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "Recriar o que falta"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "Nada é excluído nem renomeado."
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "Recria o que falta e não toca em mais nada."
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "Tudo o que falta é recriado. Escolha um cargo, um canal ou uma categoria para restaurar somente isso."
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "Recriar e restabelecer"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "Renomeia e reordena, não exclui nada."
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "Recria o que falta e restabelece o que existe como no backup (nomes, permissões, ordem, configurações do servidor), sem excluir nada."
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "Tudo o que falta é recriado e tudo o que mudou é restabelecido. Escolha um cargo, um canal ou uma categoria para restaurar somente isso."
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "Substituir o servidor"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "Exclui, renomeia e reordena."
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "Alinha o servidor ao backup: exclui, renomeia e reordena."
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "Todo o servidor é alinhado. Escolha um cargo, um canal ou uma categoria para restaurar somente isso."
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **backup automático** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- backup **{name}** de {date} (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` itens já estão no lugar."
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "O que foi criado desde o backup é mantido: `1` canal, `0` cargo."
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "Substituir o servidor"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "Modo"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "Itens"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "Escolher o que é restaurado"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "Restaurar tudo"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "Substituir o servidor pelo backup automático"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "Restaurar uma parte do backup automático"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "Substituir o servidor por « {name} »"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "Restaurar uma parte de « {name} »"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` itens já são idênticos ao backup e não serão tocados."
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "Um canal excluído perde suas mensagens, e um cargo excluído é removido de seus membros. Esta substituição não pode ser desfeita."
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "Restauração concluída"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "Backups"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "Restaurações"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "As últimas restaurações deste servidor, da mais recente à mais antiga. O RaidProtect guarda as últimas 10."
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "Retorno"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "recriar e restabelecer"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "`11` **alterações feitas**, `1` **falha**."
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "Refazer a prévia"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "Backup automático"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "recriar o que falta, em parte"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "Quem pode restaurar"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "Uma restauração recria, altera ou exclui canais e cargos. Escolha quem pode iniciá-la: essa escolha cabe a você, como dono do servidor. Criar, renomear e excluir um backup continua aberto a quem pode usar {backup} ou {settings}: os administradores por padrão, ou os membros escolhidos em Configurações do servidor > Integrações."
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "Quem pode restaurar"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "Somente o dono"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "Ninguém além de você restaura."
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "Os administradores"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "Qualquer administrador do servidor pode restaurar."
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "Ninguém além de você pode restaurar um backup neste servidor."
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "Uma conta de administrador invadida poderia substituir o servidor por um backup."
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "Escolha salva."
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "Para confirmar, digite o nome do servidor: **{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "Nome do servidor"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "Restaurar uma parte do servidor"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "Substituir o servidor"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "Criar um backup"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "O backup guarda as categorias, os canais, os cargos, os overrides, as configurações, os emojis, os stickers e os sons do servidor. Não guarda mensagens nem membros."
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "Nome"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "Deixe vazio para chamá-lo de « Backup »: a data sempre aparece ao lado."
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "Renomear o backup"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "Nome"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "Escolher datas"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "As datas são lidas no horário do servidor: **{zone}**. Ele é definido em {command}."
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "De"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "Ex.: 14/12 18:00, ontem 18:00, 14 de dezembro. Vazio: desde o início do histórico."
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "Até"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "Vazio: até agora."
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "Voltar atrás"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "Backup `{id}` criado."
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "Backup `{id}` excluído."
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} alteração"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} alterações"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} alterações"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} alterações"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "`{count}` **alteração** para desfazer"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "`{count}` **alterações** para desfazer"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "`{count}` **alterações** para desfazer"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "`{count}` **alterações** para desfazer"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **canal criado**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **canais criados**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **canais criados**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **canais criados**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **canal excluído**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **canais excluídos**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **canais excluídos**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **canais excluídos**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **canal editado**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **canais editados**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **canais editados**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **canais editados**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **cargo editado**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **cargos editados**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **cargos editados**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **cargos editados**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **emoji, figurinha ou som alterado**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **emojis, figurinhas ou sons alterados**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **emojis, figurinhas ou sons alterados**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **emojis, figurinhas ou sons alterados**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **alteração** · a última {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **alterações** · a última {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **alterações** · a última {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **alterações** · a última {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "`{count}` **alteração corresponde** aos seus filtros."
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "`{count}` **alterações correspondem** aos seus filtros."
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "`{count}` **alterações correspondem** aos seus filtros."
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "`{count}` **alterações correspondem** aos seus filtros."
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "`{count}` **alteração detectada**. Escolha um membro, um período, um tipo de alteração, ou os três ao mesmo tempo."
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "`{count}` **alterações detectadas**. Escolha um membro, um período, um tipo de alteração, ou os três ao mesmo tempo."
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "`{count}` **alterações detectadas**. Escolha um membro, um período, um tipo de alteração, ou os três ao mesmo tempo."
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "`{count}` **alterações detectadas**. Escolha um membro, um período, um tipo de alteração, ou os três ao mesmo tempo."
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "`{count}` **alteração marcada**."
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "`{count}` **alterações marcadas**."
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "`{count}` **alterações marcadas**."
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "`{count}` **alterações marcadas**."
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- retorno de `{count}` alteração"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- retorno de `{count}` alterações"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- retorno de `{count}` alterações"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- retorno de `{count}` alterações"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{count}` **alteração desfeita** de `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{count}` **alterações desfeitas** de `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{count}` **alterações desfeitas** de `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{count}` **alterações desfeitas** de `{picked}`."
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "`{count}` **item** a recriar, dos `{all}` que faltam."
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "`{count}` **itens** a recriar, dos `{all}` que faltam."
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "`{count}` **itens** a recriar, dos `{all}` que faltam."
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "`{count}` **itens** a recriar, dos `{all}` que faltam."
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "`{count}` **alteração**, das `{all}` que restabeleceriam todo o servidor."
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "`{count}` **alterações**, das `{all}` que restabeleceriam todo o servidor."
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "`{count}` **alterações**, das `{all}` que restabeleceriam todo o servidor."
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "`{count}` **alterações**, das `{all}` que restabeleceriam todo o servidor."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "`{count}` **alteração**, das `{all}` que alinhariam todo o servidor."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "`{count}` **alterações**, das `{all}` que alinhariam todo o servidor."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "`{count}` **alterações**, das `{all}` que alinhariam todo o servidor."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "`{count}` **alterações**, das `{all}` que alinhariam todo o servidor."
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "`{count}` **item** a recriar, de `{saved}` salvos."
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "`{count}` **itens** a recriar, de `{saved}` salvos."
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "`{count}` **itens** a recriar, de `{saved}` salvos."
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "`{count}` **itens** a recriar, de `{saved}` salvos."
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "`{count}` **alteração** para restabelecer o servidor aos seus `{saved}` itens salvos, sem excluir nada."
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "`{count}` **alterações** para restabelecer o servidor aos seus `{saved}` itens salvos, sem excluir nada."
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "`{count}` **alterações** para restabelecer o servidor aos seus `{saved}` itens salvos, sem excluir nada."
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "`{count}` **alterações** para restabelecer o servidor aos seus `{saved}` itens salvos, sem excluir nada."
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "`{count}` **alteração** para alinhar o servidor aos seus `{saved}` itens salvos."
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "`{count}` **alterações** para alinhar o servidor aos seus `{saved}` itens salvos."
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "`{count}` **alterações** para alinhar o servidor aos seus `{saved}` itens salvos."
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "`{count}` **alterações** para alinhar o servidor aos seus `{saved}` itens salvos."
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "Recriar {count} item"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "Recriar {count} itens"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "Recriar {count} itens"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "Recriar {count} itens"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "Aplicar {count} alteração"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "Aplicar {count} alterações"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "Aplicar {count} alterações"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "Aplicar {count} alterações"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "`{count}` item escolhido de `{all}`: o resto do servidor não é tocado."
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "`{count}` itens escolhidos de `{all}`: o resto do servidor não é tocado."
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "`{count}` itens escolhidos de `{all}`: o resto do servidor não é tocado."
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "`{count}` itens escolhidos de `{all}`: o resto do servidor não é tocado."
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **alteração**:"
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **alterações**:"
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **alterações**:"
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **alterações**:"
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "`{count}` **alteração feita**."
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "`{count}` **alterações feitas**."
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "`{count}` **alterações feitas**."
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "`{count}` **alterações feitas**."
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "`{count}` **alteração feita**."
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "`{count}` **alterações feitas**."
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "`{count}` **alterações feitas**."
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "`{count}` **alterações feitas**."
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "`{count}` **categoria** a recriar"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "`{count}` **categorias** a recriar"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "`{count}` **categorias** a recriar"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "`{count}` **categorias** a recriar"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "`{count}` **canal** a recriar"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "`{count}` **canais** a recriar"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "`{count}` **canais** a recriar"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "`{count}` **canais** a recriar"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "`{count}` **emoji** a recriar"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "`{count}` **emojis** a recriar"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "`{count}` **emojis** a recriar"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "`{count}` **emojis** a recriar"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "`{count}` **canal** a restaurar ao estado anterior"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "`{count}` **canais** a restaurar ao estado anterior"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "`{count}` **canais** a restaurar ao estado anterior"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "`{count}` **canais** a restaurar ao estado anterior"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "`{count}` **cargo** a restaurar ao estado anterior"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "`{count}` **cargos** a restaurar ao estado anterior"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "`{count}` **cargos** a restaurar ao estado anterior"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "`{count}` **cargos** a restaurar ao estado anterior"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "`{count}` **canal** a excluir"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "`{count}` **canais** a excluir"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "`{count}` **canais** a excluir"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "`{count}` **canais** a excluir"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "Confirmar"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "Comunidade"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "geral"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "anúncios"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "Membro"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "torneio"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "regras"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "Antes do evento"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "ontem 18:00"
   }
 }

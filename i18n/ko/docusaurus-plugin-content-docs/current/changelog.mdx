@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
 
+## 3.17.0 Backup Update (2026년 12월 23일) {#3-17-0}
+
+어드벤트 캘린더 23일 차에 RaidProtect가 서버의 자동 백업을 보관하고, 고른 변경만 되돌릴 수 있어요.
+
+- [자동 백업](./features/backup.md#automatic): 아무것도 켜지 않아도 RaidProtect가 2일 전의 서버 상태를 보관해요. 한도에 포함되지 않고, RaidProtect가 추방되어도 그대로 남아 있어요.
+- [되돌리기](./features/backup.md#undo): 되돌릴 변경에 체크하면 서버의 나머지는 그대로예요. 미리보기로 무엇이 바뀌는지 먼저 보여 주고, 한 번에 최대 500개까지 되돌려요.
+- 멤버, 기간, 유형별 [필터](./features/backup.md#undo-filters)를 함께 쓸 수 있어요. 계정이 탈취된 뒤에는 [그 멤버가 바꾼 것 전부](./features/backup.md#undo-member)가 한 번에 체크돼요.
+- 서버 로그를 켜지 않아도 변경이 보관돼요.
+- [RaidProtect 설정](./features/backup.md#rewire): 다시 만든 채널과 역할을 따라가요.
+- [기록](./features/backup.md#history): 되돌리기도 보여 줘요.
+- 자동 백업과 되돌리기가 2일 대신 [30일](./features/backup.md#automatic)이고, 복원도 더 빨라요 <span className="badge-premium">Premium</span>
+
 ## 3.16.0 링크 (2026년 12월 22일) {#3-16-0}
 
 어드벤트 캘린더 22일 차에 RaidProtect가 멤버가 올린 링크를 검사해요.
@@ -248,9 +260,11 @@ RaidProtect에 적용된 변경 사항을 자세히 확인해 보세요.
 
 ## Identity Update <span className="badge-experiment">실험 중</span> {#identity-update}
 
-:::info 실험 중
+<ExperimentCard title="Identity Update">
+
 Identity Update는 실험 중이며 이미 베타에서 사용할 수 있어요. 내용은 앞으로 바뀔 수 있어요.
-:::
+
+</ExperimentCard>
 
 - 새 명령어 [`/alt`](./features/alt-accounts.md#alt)와 [부계정](./features/alt-accounts.md): 같은 사람의 계정을 연결하고 주 계정을 정하면, 그 사람의 제재(차단, 추방, 음소거, Jail, 타임아웃, 소프트밴)가 연결된 계정으로 확대돼요. 한 계정의 제재를 해제하면 모든 계정이 해제돼요. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [연결된 계정의 제재](./features/alt-accounts.md#modes)를 유형별로 설정할 수 있고, **함정** 모드와 제재 중에 입장하거나 글을 쓰는 연결된 계정을 위한 [우회 제재](./features/alt-accounts.md#evasion)가 생겼어요.

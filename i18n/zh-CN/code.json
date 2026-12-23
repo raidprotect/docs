@@ -718,10 +718,6 @@
   "sidebar.badge.premium": {
     "message": "Premium"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "版本",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "communities.tabs.security": {
     "message": "安全",
     "description": "Carousel tab label: base security universe"
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "每种链接类型各自的操作"
+  },
+  "experimentCard.title": {
+    "message": "您的反馈很重要"
+  },
+  "experimentCard.cta": {
+    "message": "提供反馈"
+  },
+  "premiumPromo.title": {
+    "message": "Premium 助您更进一步"
+  },
+  "premiumPromo.cta": {
+    "message": "了解 Premium"
+  },
+  "premiumPromo.only": {
+    "message": "Premium 服务器专属"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "已添加身份组"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "表情已删除"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "分类已删除"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "待重新创建的分类，含 2 个频道"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "频道已删除"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "待在 {category} 中重新创建的频道"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "身份组已修改"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "权限"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "待还原的身份组"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "频道已创建"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "待删除的频道"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "频道已修改"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "待还原的频道"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "`1` × **{kind}** 待撤销"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- 删除的频道：`{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- 重新创建的分类：`{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- 重新创建的频道：`{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- 重新创建的表情：`{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- 还原的频道：`{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- 还原的身份组：`{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- 撤销“{kind}”：`1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "重新创建的频道是空的：消息不会被保留。"
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "原本指向已重新创建的频道或身份组的 RaidProtect 设置，会改为指向新的。"
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "只要 Discord 仍保留文件，图片或音效就会恢复。否则结果中会说明。"
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "打开"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "按成员筛选"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "自 {from} 起"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "按时间段筛选"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "最近 1 小时"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "最近 6 小时"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "最近 24 小时"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "选择日期…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "服务器"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "频道和子区"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "身份组"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "表情、贴纸和音效"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "Webhook、AutoMod 和机器人"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "成员"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "邀请和活动"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "按类型筛选"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "备份"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "备份会记录服务器在某一时刻的结构：分类、频道、身份组、权限覆盖、设置、表情、贴纸和音效。你可以通过重新创建缺失的内容，或替换整个服务器来恢复它。"
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "历史记录"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "手动备份"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1` **个备份**，上限 1 个"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0` **个备份**，上限 1 个"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "创建"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "没有 Premium 时可保留一个备份。{premium} 有 Premium 可保留五个。"
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **个频道** · `18` **个身份组**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "自动备份"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "服务器在 {date} 的状态"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "最近 2 天内未发现任何更改"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "无需任何操作，始终可用：RaidProtect 会保留服务器 2 天前的状态，以及此后的每一项更改，可逐条或按成员撤销。{premium} 有 Premium 则为 30 天。"
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "谁可以恢复"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "仅所有者，{owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "所有者和管理员"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "自此备份以来"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "没有更改"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "恢复"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**内容** `6` **个分类** · `42` **个频道**\n`18` **个身份组** · `57` **项权限覆盖**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "按这些筛选条件未发现任何更改。"
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "最近 2 天内未发现任何更改。"
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "自动备份"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "回退"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "查看更改"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**服务器状态时间** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "RaidProtect 每天会把移出历史范围的更改并入其中，使其向前推进。它不计入你的上限。"
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "重命名"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "删除"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**创建时间** {date}\n**创建者** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "删除备份“{name}”"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "由 {creator} 于 {date} 创建，包含 `42` **个频道**和 `18` **个身份组**。"
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "删除后的备份无法找回。"
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "保留备份"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "已由 {member} 撤销"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "按这些筛选条件未发现 {member} 的任何更改。"
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "回退"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "服务器的每一项更改都列在这里，从新到旧排列。勾选要撤销的更改：RaidProtect 会把服务器恢复到这些更改之前的样子。"
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "没有 Premium 时保留 2 天历史。{premium} 有 Premium 则保留 30 天。"
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "勾选要撤销的更改"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "未勾选任何更改。"
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "全选"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "全不选"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "查看预览"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "预览"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "要把服务器恢复到更改之前："
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "回退"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "保持服务器现状"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "回退"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "要把服务器恢复到更改之前："
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "被删除的频道会丢失其消息，被删除的身份组会从其成员身上移除：这些无法找回。"
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "回退已完成"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "重新创建缺失的内容"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "不会删除或重命名任何内容。"
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "重新创建缺失的内容，不改动其他任何东西。"
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "所有缺失的内容都会被重新创建。选择某个身份组、频道或分类，即可只恢复它。"
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "重新创建并还原"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "会重命名并重新排序，不会删除任何内容。"
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "重新创建缺失的内容，并让现有内容与备份一致（名称、权限、顺序、服务器设置），不删除任何东西。"
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "所有缺失的内容都会被重新创建，所有已更改的内容都会被还原。选择某个身份组、频道或分类，即可只恢复它。"
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "替换服务器"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "会删除、重命名并重新排序。"
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "让服务器与备份一致：删除、重命名并重新排序。"
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "整个服务器都会与备份对齐。选择某个身份组、频道或分类，即可只恢复它。"
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **自动备份** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- 备份 **{name}**，创建于 {date} (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` 项已在原位。"
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "自备份以来创建的内容会保留：`1` 个频道，`0` 个身份组。"
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "替换服务器"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "模式"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "项目"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "选择要恢复的内容"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "全部恢复"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "用自动备份替换服务器"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "恢复自动备份的一部分"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "用“{name}”替换服务器"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "恢复“{name}”的一部分"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` 项已与备份一致，不会被改动。"
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "被删除的频道会丢失其消息，被删除的身份组会从其成员身上移除。此替换无法撤销。"
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "恢复已完成"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "备份"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "恢复记录"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "此服务器最近的恢复记录，从新到旧排列。RaidProtect 保留最近 10 条。"
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "回退"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "重新创建并还原"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "已完成 `11` **项更改**，`1` **项失败**。"
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "重新生成预览"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "自动备份"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "重新创建缺失的内容（部分）"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "谁可以恢复"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "恢复会重新创建、修改或删除频道和身份组。请选择谁可以发起恢复：作为服务器所有者，这由你决定。创建、重命名和删除备份仍向可使用 {backup} 或 {settings} 的人开放：默认是管理员，或在 服务器设置 > 集成 中选定的成员。"
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "谁可以恢复"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "仅所有者"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "除你之外无人可以恢复。"
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "管理员"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "任何服务器管理员都可以恢复。"
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "除你之外，无人可以在此服务器上恢复备份。"
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "被盗用的管理员账号可能用备份替换整个服务器。"
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "选择已保存。"
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "请重新输入服务器名称以确认：**{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "服务器名称"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "恢复服务器的一部分"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "替换服务器"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "创建备份"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "备份会保存服务器的分类、频道、身份组、权限覆盖、设置、表情、贴纸和音效，不保存消息和成员。"
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "名称"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "留空则命名为“备份”：其日期始终显示在旁边。"
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "重命名备份"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "名称"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "选择日期"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "日期按服务器时间解读：**{zone}**。可在 {command} 中设置。"
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "从"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "例如 14/12 18:00、昨天 18 点。留空：从历史记录开头起。"
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "至"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "留空：直到现在。"
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "回退"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "已创建备份 `{id}`。"
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "已删除备份 `{id}`。"
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} 项更改"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} 项更改"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} 项更改"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} 项更改"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "`{count}` **项更改**可撤销"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "`{count}` **项更改**可撤销"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "`{count}` **项更改**可撤销"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "`{count}` **项更改**可撤销"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **个频道已创建**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **个频道已创建**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **个频道已创建**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **个频道已创建**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **个频道已删除**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **个频道已删除**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **个频道已删除**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **个频道已删除**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **个频道已修改**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **个频道已修改**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **个频道已修改**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **个频道已修改**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **个身份组已修改**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **个身份组已修改**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **个身份组已修改**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **个身份组已修改**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **个表情、贴纸或音效已更改**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **个表情、贴纸或音效已更改**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **个表情、贴纸或音效已更改**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **个表情、贴纸或音效已更改**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **项更改** · 最近一次 {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **项更改** · 最近一次 {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **项更改** · 最近一次 {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **项更改** · 最近一次 {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "`{count}` **项更改**符合你的筛选条件。"
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "`{count}` **项更改**符合你的筛选条件。"
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "`{count}` **项更改**符合你的筛选条件。"
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "`{count}` **项更改**符合你的筛选条件。"
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "已发现 `{count}` **项更改**。请选择成员、时间段、更改类型，或三者同时选择。"
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "已发现 `{count}` **项更改**。请选择成员、时间段、更改类型，或三者同时选择。"
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "已发现 `{count}` **项更改**。请选择成员、时间段、更改类型，或三者同时选择。"
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "已发现 `{count}` **项更改**。请选择成员、时间段、更改类型，或三者同时选择。"
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "已勾选 `{count}` **项更改**。"
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "已勾选 `{count}` **项更改**。"
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "已勾选 `{count}` **项更改**。"
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "已勾选 `{count}` **项更改**。"
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- 回退 `{count}` 项更改"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- 回退 `{count}` 项更改"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- 回退 `{count}` 项更改"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- 回退 `{count}` 项更改"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "已撤销 `{count}` **项更改**，共 `{picked}` 项。"
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "已撤销 `{count}` **项更改**，共 `{picked}` 项。"
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "已撤销 `{count}` **项更改**，共 `{picked}` 项。"
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "已撤销 `{count}` **项更改**，共 `{picked}` 项。"
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "缺失的 `{all}` 项中，有 `{count}` **项**待重新创建。"
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "缺失的 `{all}` 项中，有 `{count}` **项**待重新创建。"
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "缺失的 `{all}` 项中，有 `{count}` **项**待重新创建。"
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "缺失的 `{all}` 项中，有 `{count}` **项**待重新创建。"
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "共 `{count}` **项更改**，而让整个服务器还原需要 `{all}` 项。"
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "共 `{count}` **项更改**，而让整个服务器还原需要 `{all}` 项。"
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "共 `{count}` **项更改**，而让整个服务器还原需要 `{all}` 项。"
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "共 `{count}` **项更改**，而让整个服务器还原需要 `{all}` 项。"
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "共 `{count}` **项更改**，而让整个服务器对齐需要 `{all}` 项。"
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "共 `{count}` **项更改**，而让整个服务器对齐需要 `{all}` 项。"
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "共 `{count}` **项更改**，而让整个服务器对齐需要 `{all}` 项。"
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "共 `{count}` **项更改**，而让整个服务器对齐需要 `{all}` 项。"
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "已保存的 `{saved}` 项中，有 `{count}` **项**待重新创建。"
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "已保存的 `{saved}` 项中，有 `{count}` **项**待重新创建。"
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "已保存的 `{saved}` 项中，有 `{count}` **项**待重新创建。"
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "已保存的 `{saved}` 项中，有 `{count}` **项**待重新创建。"
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "为使服务器恢复到其已保存的 `{saved}` 项，共 `{count}` **项更改**，不会删除任何内容。"
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "为使服务器恢复到其已保存的 `{saved}` 项，共 `{count}` **项更改**，不会删除任何内容。"
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "为使服务器恢复到其已保存的 `{saved}` 项，共 `{count}` **项更改**，不会删除任何内容。"
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "为使服务器恢复到其已保存的 `{saved}` 项，共 `{count}` **项更改**，不会删除任何内容。"
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "共 `{count}` **项更改**，使服务器与其已保存的 `{saved}` 项保持一致。"
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "共 `{count}` **项更改**，使服务器与其已保存的 `{saved}` 项保持一致。"
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "共 `{count}` **项更改**，使服务器与其已保存的 `{saved}` 项保持一致。"
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "共 `{count}` **项更改**，使服务器与其已保存的 `{saved}` 项保持一致。"
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "重新创建 {count} 项"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "重新创建 {count} 项"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "重新创建 {count} 项"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "重新创建 {count} 项"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "应用 {count} 项更改"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "应用 {count} 项更改"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "应用 {count} 项更改"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "应用 {count} 项更改"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "已选 `{count}` 项，共 `{all}` 项：服务器的其余部分不受影响。"
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "已选 `{count}` 项，共 `{all}` 项：服务器的其余部分不受影响。"
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "已选 `{count}` 项，共 `{all}` 项：服务器的其余部分不受影响。"
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "已选 `{count}` 项，共 `{all}` 项：服务器的其余部分不受影响。"
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **项更改**："
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **项更改**："
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **项更改**："
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **项更改**："
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "已完成 `{count}` **项更改**。"
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "已完成 `{count}` **项更改**。"
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "已完成 `{count}` **项更改**。"
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "已完成 `{count}` **项更改**。"
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "已完成 `{count}` **项更改**。"
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "已完成 `{count}` **项更改**。"
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "已完成 `{count}` **项更改**。"
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "已完成 `{count}` **项更改**。"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "`{count}` **个分类**待重新创建"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "`{count}` **个分类**待重新创建"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "`{count}` **个分类**待重新创建"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "`{count}` **个分类**待重新创建"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "`{count}` **个频道**待重新创建"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "`{count}` **个频道**待重新创建"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "`{count}` **个频道**待重新创建"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "`{count}` **个频道**待重新创建"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "`{count}` **个表情**待重新创建"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "`{count}` **个表情**待重新创建"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "`{count}` **个表情**待重新创建"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "`{count}` **个表情**待重新创建"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "`{count}` **个频道**待还原"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "`{count}` **个频道**待还原"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "`{count}` **个频道**待还原"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "`{count}` **个频道**待还原"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "`{count}` **个身份组**待还原"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "`{count}` **个身份组**待还原"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "`{count}` **个身份组**待还原"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "`{count}` **个身份组**待还原"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "`{count}` **个频道**待删除"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "`{count}` **个频道**待删除"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "`{count}` **个频道**待删除"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "`{count}` **个频道**待删除"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "确认"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "社区"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "常规"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "公告"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "成员"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "锦标赛"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "规则"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "活动之前"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "昨天 18 点"
   }
 }

@@ -649,10 +649,6 @@
   "mockup.thread.messages": {
     "message": "{count} meldinger"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "Versjon",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "communities.tabs.security": {
     "message": "Sikkerhet",
     "description": "Carousel tab label: base security universe"
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "Egen handling for hver type lenke"
+  },
+  "experimentCard.title": {
+    "message": "Tilbakemeldingen din betyr noe"
+  },
+  "experimentCard.cta": {
+    "message": "Gi tilbakemelding"
+  },
+  "premiumPromo.title": {
+    "message": "Kom lenger med Premium"
+  },
+  "premiumPromo.cta": {
+    "message": "Oppdag Premium"
+  },
+  "premiumPromo.only": {
+    "message": "Kun for Premium-servere"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "Rolle lagt til"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "Emoji slettet"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "Kategori slettet"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "Kategori som opprettes på nytt, med 2 kanaler"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "Kanal slettet"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "Kanal som opprettes på nytt i {category}"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "Rolle endret"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "Tillatelser"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "Rolle som settes tilbake"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "Kanal opprettet"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "Kanal som slettes"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "Kanal endret"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "Kanal som settes tilbake"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "`1` × **{kind}** å angre"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- Kanaler slettet: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- Kategorier opprettet på nytt: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- Kanaler opprettet på nytt: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- Emojis opprettet på nytt: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- Kanaler satt tilbake: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- Roller satt tilbake: `{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- Angre «{kind}»: `1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "En gjenopprettet kanal er tom: meldinger tas ikke vare på."
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "RaidProtect-innstillinger som pekte på en gjenopprettet kanal eller rolle følger den."
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "Et bilde eller en lyd kommer tilbake så lenge Discord beholder filen. Ellers sier resultatet fra om det."
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "Åpne"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "Filtrer etter medlem"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "Siden {from}"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "Filtrer etter periode"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "Siden 1 time"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "Siden 6 timer"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "Siden 24 timer"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "Velg datoer…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "Server"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "Kanaler og tråder"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "Roller"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "Emojis, stickers og lyder"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "Webhooks, AutoMod og bots"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "Medlemmer"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "Invitasjoner og arrangementer"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "Filtrer etter type"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "Sikkerhetskopier"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "En sikkerhetskopi fryser serverstrukturen på et gitt tidspunkt: kategorier, kanaler, roller, overstyringer, innstillinger, emojis, stickers og lyder. Du kan gjenopprette den ved å opprette det som mangler, eller ved å erstatte serveren."
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "Historikk"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "Manuelle sikkerhetskopier"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1` **sikkerhetskopi** av 1"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0` **sikkerhetskopi** av 1"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "Opprett"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "Uten premium: én sikkerhetskopi. {premium} Med premium: fem."
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **kanaler** · `18` **roller**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "Automatisk sikkerhetskopi"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "Serverens tilstand {date}"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "Ingen endringer funnet de siste 2 dagene"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "Alltid på plass uten at du gjør noe: RaidProtect beholder serverens tilstand fra for 2 dager siden, og deretter hver endring som er gjort siden, som kan angres én etter én eller medlem for medlem. {premium} Med premium: 30 dager."
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "Hvem kan gjenopprette"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "Bare eieren, {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "Eieren og administratorene"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "Siden denne sikkerhetskopien"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "Ingen endringer"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "Gjenopprett"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**Innhold** `6` **kategorier** · `42` **kanaler**\n`18` **roller** · `57` **overstyringer**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "Ingen endringer funnet med disse filtrene."
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "Ingen endringer funnet de siste 2 dagene."
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "Automatisk sikkerhetskopi"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "Gå tilbake i tid"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "Se endringene"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**Serverens tilstand per** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "RaidProtect flytter den fram hver dag med endringene som går ut av historikken. Den teller ikke mot grensen din."
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "Gi nytt navn"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "Slett"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**Opprettet** {date}\n**Opprettet av** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "Slett sikkerhetskopien «{name}»"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "Opprettet {date} av {creator}, inneholder den `42` **kanaler** og `18` **roller**."
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "En slettet sikkerhetskopi kan ikke hentes tilbake."
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "Behold sikkerhetskopien"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "Angret av {member}"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "Ingen endringer fra {member} funnet med disse filtrene."
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "Gå tilbake i tid"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "Hver endring på serveren er listet her, fra den nyeste til den eldste. Merk de som skal angres: RaidProtect setter serveren tilbake slik den var før dem."
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "Uten premium: 2 dagers historikk. {premium} Med premium: 30 dager."
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "Merk endringene som skal angres"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "Ingen endringer merket."
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "Merk alle"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "Fjern alle merker"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "Se forhåndsvisning"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "Forhåndsvisning"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "For å sette serveren tilbake slik den var:"
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "Gå tilbake i tid"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "La serveren stå som den er"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "Gå tilbake i tid"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "For å sette serveren tilbake slik den var:"
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "En slettet kanal mister meldingene sine, og en slettet rolle fjernes fra medlemmene: det kan ikke hentes tilbake."
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "Tilbakegang fullført"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "Opprett det som mangler"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "Ingenting slettes eller får nytt navn."
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "Oppretter det som mangler og rører ikke noe annet."
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "Alt som mangler opprettes på nytt. Velg en rolle, en kanal eller en kategori for å gjenopprette bare det."
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "Opprett og tilbakestill"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "Endrer navn og rekkefølge, sletter ingenting."
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "Oppretter det som mangler og setter det som finnes tilbake som i sikkerhetskopien (navn, tillatelser, rekkefølge, serverinnstillinger), uten å slette noe."
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "Alt som mangler opprettes på nytt, og alt som har endret seg settes tilbake. Velg en rolle, en kanal eller en kategori for å gjenopprette bare det."
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "Erstatt serveren"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "Sletter, gir nytt navn og endrer rekkefølge."
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "Tilpasser serveren til sikkerhetskopien: sletter, gir nytt navn og endrer rekkefølge."
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "Hele serveren tilpasses. Velg en rolle, en kanal eller en kategori for å gjenopprette bare det."
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **automatisk sikkerhetskopi** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- sikkerhetskopi **{name}** fra {date} (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` elementer er allerede på plass."
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "Det som er opprettet siden sikkerhetskopien beholdes: `1` kanal, `0` rolle."
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "Erstatt serveren"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "Modus"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "Elementer"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "Velg hva som gjenopprettes"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "Gjenopprett alt"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "Erstatt serveren med den automatiske sikkerhetskopien"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "Gjenopprett en del av den automatiske sikkerhetskopien"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "Erstatt serveren med «{name}»"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "Gjenopprett en del av «{name}»"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` elementer er allerede identiske med sikkerhetskopien og røres ikke."
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "En slettet kanal mister meldingene sine, og en slettet rolle fjernes fra medlemmene. Denne erstatningen kan ikke angres."
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "Gjenoppretting fullført"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "Sikkerhetskopier"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "Gjenopprettinger"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "De siste gjenopprettingene på denne serveren, fra den nyeste til den eldste. RaidProtect beholder de siste 10."
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "Tilbakegang"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "opprett og tilbakestill"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "`11` **endringer gjort**, `1` **feil**."
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "Start forhåndsvisningen på nytt"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "Automatisk sikkerhetskopi"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "opprett det som mangler, delvis"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "Hvem kan gjenopprette"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "En gjenoppretting oppretter, endrer eller sletter kanaler og roller. Velg hvem som kan starte en: dette valget er ditt, som serverens eier. Å opprette, gi nytt navn til og slette en sikkerhetskopi er fortsatt åpent for dem som kan bruke {backup} eller {settings}: administratorene som standard, eller medlemmene som er valgt i Serverinnstillinger > Integrasjoner."
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "Hvem kan gjenopprette"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "Bare eieren"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "Ingen andre enn deg gjenoppretter."
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "Administratorene"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "Hver administrator på serveren kan gjenopprette."
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "Ingen andre enn deg kan gjenopprette en sikkerhetskopi på denne serveren."
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "En kapret administratorkonto kunne erstattet serveren med en sikkerhetskopi."
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "Valget er lagret."
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "For å bekrefte, skriv inn servernavnet: **{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "Servernavn"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "Gjenopprett en del av serveren"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "Erstatt serveren"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "Opprett en sikkerhetskopi"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "Sikkerhetskopien tar vare på serverens kategorier, kanaler, roller, overstyringer, innstillinger, emojis, stickers og lyder. Den tar ikke vare på meldinger eller medlemmer."
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "Navn"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "La stå tomt for å kalle den «Sikkerhetskopi»: datoen vises alltid ved siden av."
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "Gi sikkerhetskopien nytt navn"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "Navn"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "Velg datoer"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "Datoene leses i serverens tid: **{zone}**. Den stilles inn i {command}."
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "Fra"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "F.eks. 14/12 18:00, 2026-12-14 18:00. Tomt: fra starten av historikken."
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "Til"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "Tomt: til nå."
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "Gå tilbake i tid"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "Sikkerhetskopi `{id}` opprettet."
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "Sikkerhetskopi `{id}` slettet."
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} endring"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} endringer"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} endringer"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} endringer"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "`{count}` **endring** å angre"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "`{count}` **endringer** å angre"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "`{count}` **endringer** å angre"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "`{count}` **endringer** å angre"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **kanal opprettet**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **kanaler opprettet**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **kanaler opprettet**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **kanaler opprettet**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **kanal slettet**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **kanaler slettet**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **kanaler slettet**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **kanaler slettet**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **kanal endret**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **kanaler endret**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **kanaler endret**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **kanaler endret**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **rolle endret**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **roller endret**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **roller endret**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **roller endret**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **emoji, klistremerke eller lyd endret**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **emojier, klistremerker eller lyder endret**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **emojier, klistremerker eller lyder endret**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **emojier, klistremerker eller lyder endret**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **endring** · siste {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **endringer** · siste {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **endringer** · siste {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **endringer** · siste {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "`{count}` **endring samsvarer** med filtrene dine."
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "`{count}` **endringer samsvarer** med filtrene dine."
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "`{count}` **endringer samsvarer** med filtrene dine."
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "`{count}` **endringer samsvarer** med filtrene dine."
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "`{count}` **endring funnet**. Velg et medlem, en periode, en type endring, eller alle tre samtidig."
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "`{count}` **endringer funnet**. Velg et medlem, en periode, en type endring, eller alle tre samtidig."
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "`{count}` **endringer funnet**. Velg et medlem, en periode, en type endring, eller alle tre samtidig."
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "`{count}` **endringer funnet**. Velg et medlem, en periode, en type endring, eller alle tre samtidig."
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "`{count}` **endring merket**."
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "`{count}` **endringer merket**."
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "`{count}` **endringer merket**."
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "`{count}` **endringer merket**."
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- tilbakegang på `{count}` endring"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- tilbakegang på `{count}` endringer"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- tilbakegang på `{count}` endringer"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- tilbakegang på `{count}` endringer"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{count}` **endring angret** av `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{count}` **endringer angret** av `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{count}` **endringer angret** av `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{count}` **endringer angret** av `{picked}`."
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "`{count}` **element** å opprette på nytt, av de `{all}` som mangler."
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "`{count}` **elementer** å opprette på nytt, av de `{all}` som mangler."
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "`{count}` **elementer** å opprette på nytt, av de `{all}` som mangler."
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "`{count}` **elementer** å opprette på nytt, av de `{all}` som mangler."
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "`{count}` **endring**, av de `{all}` som ville satt hele serveren tilbake."
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "`{count}` **endringer**, av de `{all}` som ville satt hele serveren tilbake."
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "`{count}` **endringer**, av de `{all}` som ville satt hele serveren tilbake."
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "`{count}` **endringer**, av de `{all}` som ville satt hele serveren tilbake."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "`{count}` **endring**, av de `{all}` som ville tilpasset hele serveren."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "`{count}` **endringer**, av de `{all}` som ville tilpasset hele serveren."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "`{count}` **endringer**, av de `{all}` som ville tilpasset hele serveren."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "`{count}` **endringer**, av de `{all}` som ville tilpasset hele serveren."
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "`{count}` **element** å opprette på nytt av `{saved}` lagrede."
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "`{count}` **elementer** å opprette på nytt av `{saved}` lagrede."
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "`{count}` **elementer** å opprette på nytt av `{saved}` lagrede."
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "`{count}` **elementer** å opprette på nytt av `{saved}` lagrede."
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "`{count}` **endring** for å sette serveren tilbake til de `{saved}` lagrede elementene, uten å slette noe."
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "`{count}` **endringer** for å sette serveren tilbake til de `{saved}` lagrede elementene, uten å slette noe."
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "`{count}` **endringer** for å sette serveren tilbake til de `{saved}` lagrede elementene, uten å slette noe."
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "`{count}` **endringer** for å sette serveren tilbake til de `{saved}` lagrede elementene, uten å slette noe."
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "`{count}` **endring** for å tilpasse serveren til de `{saved}` lagrede elementene."
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "`{count}` **endringer** for å tilpasse serveren til de `{saved}` lagrede elementene."
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "`{count}` **endringer** for å tilpasse serveren til de `{saved}` lagrede elementene."
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "`{count}` **endringer** for å tilpasse serveren til de `{saved}` lagrede elementene."
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "Opprett {count} element på nytt"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "Opprett {count} elementer på nytt"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "Opprett {count} elementer på nytt"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "Opprett {count} elementer på nytt"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "Bruk {count} endring"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "Bruk {count} endringer"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "Bruk {count} endringer"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "Bruk {count} endringer"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "`{count}` element valgt av `{all}`: resten av serveren røres ikke."
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "`{count}` elementer valgt av `{all}`: resten av serveren røres ikke."
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "`{count}` elementer valgt av `{all}`: resten av serveren røres ikke."
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "`{count}` elementer valgt av `{all}`: resten av serveren røres ikke."
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **endring**:"
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **endringer**:"
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **endringer**:"
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **endringer**:"
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "`{count}` **endring gjort**."
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "`{count}` **endringer gjort**."
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "`{count}` **endringer gjort**."
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "`{count}` **endringer gjort**."
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "`{count}` **endring gjort**."
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "`{count}` **endringer gjort**."
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "`{count}` **endringer gjort**."
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "`{count}` **endringer gjort**."
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "`{count}` **kategori** å opprette på nytt"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "`{count}` **kategorier** å opprette på nytt"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "`{count}` **kategorier** å opprette på nytt"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "`{count}` **kategorier** å opprette på nytt"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "`{count}` **kanal** å opprette på nytt"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "`{count}` **kanaler** å opprette på nytt"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "`{count}` **kanaler** å opprette på nytt"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "`{count}` **kanaler** å opprette på nytt"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "`{count}` **emoji** å opprette på nytt"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "`{count}` **emojis** å opprette på nytt"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "`{count}` **emojis** å opprette på nytt"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "`{count}` **emojis** å opprette på nytt"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "`{count}` **kanal** å sette tilbake"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "`{count}` **kanaler** å sette tilbake"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "`{count}` **kanaler** å sette tilbake"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "`{count}` **kanaler** å sette tilbake"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "`{count}` **rolle** å sette tilbake"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "`{count}` **roller** å sette tilbake"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "`{count}` **roller** å sette tilbake"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "`{count}` **roller** å sette tilbake"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "`{count}` **kanal** å slette"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "`{count}` **kanaler** å slette"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "`{count}` **kanaler** å slette"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "`{count}` **kanaler** å slette"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "Bekreft"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "Fellesskap"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "generelt"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "kunngjøringer"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "Medlem"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "turnering"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "regler"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "Før arrangementet"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "14/12 18:00"
   }
 }

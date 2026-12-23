@@ -1,129 +1,213 @@
 ---
 title: Sao lưu
-description: "Sao lưu của RaidProtect lưu lại cấu trúc máy chủ Discord của bạn (kênh, vai trò, quyền, thiết lập, emoji) và khôi phục chỉ với vài cú nhấp sau một cuộc raid hoặc một sai sót."
+description: "Sao lưu máy chủ Discord của bạn với RaidProtect (kênh, vai trò, quyền, cài đặt, emoji), khôi phục sau một cuộc raid và hoàn tác các thay đổi của một thành viên chỉ với vài cú nhấp."
 ---
 
-Một **bản sao lưu** lưu lại cấu trúc máy chủ của bạn tại một thời điểm: danh mục, kênh, vai trò, quyền của kênh, cài đặt máy chủ, emoji, sticker và âm thanh. Sau một cuộc raid, một tài khoản nhân viên bị chiếm quyền hoặc một thao tác nhầm, bạn khôi phục nó ngay từ Discord: RaidProtect tạo lại những gì còn thiếu, hoặc đưa cả máy chủ về như cũ.
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-## ⚙️ Mở phần sao lưu {#open}
+Một cuộc raid, một tài khoản nhân viên bị chiếm quyền hay một thao tác nhầm? Với `/backup`, bạn đưa máy chủ về như trước mà không phải làm lại mọi thứ bằng tay.
 
-1. Dùng lệnh `/backup`, hoặc [lệnh `/settings`](../setup.md#settings) rồi mở thẻ “**Tiện ích**”.
-2. Trong `/settings`, nhấp vào “**Cấu hình**” bên cạnh “**Sao lưu**”.
+| Tình huống của bạn | Cần làm gì |
+| --- | --- |
+| Một thành viên phá hỏng mọi thứ, hoặc một kênh bị xóa nhầm | [Hoàn tác thay đổi](#undo): chỉ những thay đổi bạn chọn mới bị hoàn tác. |
+| Cả máy chủ bị ảnh hưởng | [Khôi phục một bản sao lưu](#restore): máy chủ trở về trạng thái của một ngày nhất định. |
+| Bạn chuẩn bị một thay đổi lớn | [Tạo một bản sao lưu](#create) trước khi bắt đầu. |
 
-Menu liệt kê các bản sao lưu của máy chủ, mỗi bản gồm tên, ngày, số kênh và số vai trò, mã định danh (như `b_4J3`) và người đã tạo. Một biểu tượng xuất hiện sau tên của bản sao lưu khi máy chủ đã thay đổi kể từ đó. Menu cũng cho biết [ai có thể khôi phục](#access) và [lịch sử khôi phục](#history).
+## ❓ Hoạt động như thế nào? {#working}
 
-Tạo và đổi tên một bản sao lưu cần quyền “**Quản trị viên**”. Chỉ những người có thể [khôi phục](#access) nó mới xóa được nó.
+RaidProtect giữ hai thứ cho bạn, không cần bật gì cả:
+
+- **Trạng thái máy chủ** của 2 ngày trước: đó là [bản sao lưu tự động](#automatic).
+- **Mỗi thay đổi đã diễn ra từ đó**, kèm người thực hiện và thời gian: nhờ vậy bạn có thể [hoàn tác thay đổi](#undo).
+
+Bạn có thể thêm các bản sao lưu của riêng mình. RaidProtect không bao giờ tự khôi phục bất cứ thứ gì: một **bản xem trước** cho thấy những gì sẽ thay đổi, và không có gì thay đổi cho đến khi bạn xác nhận.
+
+Mọi thứ đều nằm trong `/backup`, hoặc trong `/settings` > Tiện ích > Sao lưu. Nhấp vào các nút để thử:
+
+<Settings start="backup" />
 
 ## 💾 Tạo một bản sao lưu {#create}
 
 1. Trong `/backup`, nhấp vào “**Tạo**”.
-2. Đặt tên cho bản sao lưu, hoặc để trống ô này để nó mang tên “Sao lưu”: ngày của bản sao lưu luôn hiện bên cạnh.
+2. Đặt tên cho nó, rồi gửi.
 
-Một bản sao lưu được giữ cho đến khi bạn xóa nó.
+Bản sao lưu được giữ cho đến khi bạn xóa nó. Bạn có **1 bản sao lưu**, hoặc **5 bản** với <PremiumTag />
 
-**Giới hạn:** 1 bản sao lưu khi không có Premium, 5 bản với [Premium](/vi/premium). Khi đã đạt giới hạn, hãy xóa một bản sao lưu để tạo bản khác.
-
-| Được lưu trong bản sao lưu | Không được lưu |
+| Được lưu | Không được lưu |
 | --- | --- |
-| Danh mục và kênh, kèm quyền của chúng (overrides) | Tin nhắn |
-| Vai trò, kèm quyền và thứ tự của chúng | Thành viên và vai trò của họ |
-| Cài đặt máy chủ (tên, thông báo, kênh hệ thống…) | Quyền sở hữu máy chủ |
-| Emoji, sticker và âm thanh | Các tệp mà Discord không còn giữ |
+| Danh mục, kênh và quyền của chúng | Tin nhắn |
+| Vai trò, quyền và thứ tự của chúng | Thành viên và vai trò của họ |
+| Cài đặt máy chủ | |
+| Emoji, sticker và âm thanh | |
 
-RaidProtect không sao chép hình ảnh: một emoji, sticker, âm thanh hay biểu tượng máy chủ sẽ trở lại miễn là Discord còn giữ tệp gốc. Nếu không, kết quả khôi phục sẽ cho bạn biết.
+### Chi tiết một bản sao lưu {#card}
 
-## 🔎 Chi tiết một bản sao lưu {#card}
+Nhấp vào “**Mở**” để xem một bản sao lưu chứa gì, và máy chủ đã thay đổi gì kể từ đó. Menu “**…**” cho phép đổi tên hoặc xóa bản sao lưu.
 
-Nhấp vào “**Mở**” bên cạnh một bản sao lưu để xem ngày của nó, người đã tạo và nội dung (danh mục, kênh, vai trò).
+## 🕒 Sao lưu tự động {#automatic}
 
-Phần “**Từ bản sao lưu này**” đếm những gì đã thay đổi trên máy chủ kể từ đó: kênh và vai trò được tạo, bị xóa hoặc bị sửa, cài đặt máy chủ bị sửa, thứ tự kênh hoặc vai trò bị đổi, emoji, sticker và âm thanh bị sửa.
+Mỗi máy chủ có một bản. Nó tiến lên mỗi ngày, để bạn luôn có sẵn một trạng thái gần đây, kể cả khi bạn chưa từng tạo bản sao lưu nào.
 
-Có ba nút:
+| | Không có Premium | <PremiumTag /> |
+| --- | --- | --- |
+| Bạn có thể quay lại | 2 ngày | 30 ngày |
 
-- “**Khôi phục**” mở [bản xem trước khôi phục](#restore), ở chế độ “**Tạo lại và đưa về như trước**”. Một thành viên không thể khôi phục sẽ thấy lý do ở phía trên bản sao lưu, và nút bị làm mờ.
-- “**Đổi tên**” thay đổi tên của bản sao lưu.
-- “**Xóa**” gỡ bản sao lưu sau khi bạn xác nhận. Một bản sao lưu đã xóa không thể lấy lại. Chỉ những người có thể khôi phục mới có nút này.
+- Nó không tính vào giới hạn sao lưu của bạn.
+- Nếu RaidProtect bị đuổi trong một cuộc raid, bạn sẽ thấy lại nó khi mời bot trở lại.
+
+<details>
+<summary>Tại sao menu hiển thị “Đang chuẩn bị”?</summary>
+
+Bạn vừa thêm RaidProtect: bot đang ghi lại máy chủ của bạn lần đầu tiên. Những thay đổi diễn ra trong lúc chờ đã được lưu. Bản sao lưu chỉ bắt đầu tiến lên sau khi qua 2 ngày (hoặc 30 ngày).
+
+</details>
+
+## ⏪ Hoàn tác thay đổi {#undo}
+
+Việc này hoàn tác **chỉ những thay đổi bạn chọn**. Phần còn lại của máy chủ không bị động đến.
+
+1. Trong `/backup`, mở “**Sao lưu tự động**”.
+2. Nếu cần, lọc theo thành viên, khoảng thời gian hoặc loại, rồi nhấp vào “**Xem các thay đổi**”.
+3. Chọn các thay đổi cần hoàn tác. Khi đã lọc, chúng đã được chọn sẵn.
+4. Nhấp vào “**Xem trước**” để kiểm tra những gì sẽ thay đổi.
+5. Nhấp vào “**Hoàn tác**”.
+
+<Settings start="backupAuto" />
+
+### Sau khi một tài khoản bị chiếm quyền {#undo-member}
+
+1. **Gỡ quyền của thành viên đó, hoặc cấm họ.** Nếu không, họ có thể làm lại trong lúc RaidProtect đang sửa.
+2. Trong “**Lọc theo thành viên**”, chọn tài khoản của họ.
+3. Trong “**Lọc theo khoảng thời gian**”, cho biết mọi chuyện bắt đầu từ lúc nào.
+
+Mọi thứ họ đã thay đổi từ đó đã được chọn sẵn: chỉ còn việc kiểm tra bản xem trước.
+
+### Các bộ lọc {#undo-filters}
+
+Ba bộ lọc kết hợp được với nhau. Để chọn một khoảng thời gian chính xác, nhấp vào “**Chọn ngày…**” rồi gõ đơn giản `14/12 18:00`, `hôm qua 18:00` hoặc `3 giờ trước`.
+
+Mỗi lần hoàn tác tối đa **500 thay đổi**. Nhiều hơn thế, hãy làm thêm một lần nữa, hoặc [khôi phục một bản sao lưu](#restore).
+
+### Những gì hoàn tác được {#undo-kinds}
+
+| Hoàn tác được | Không hoàn tác được |
+| --- | --- |
+| Kênh, danh mục và vai trò được tạo, xóa hoặc sửa | Tin nhắn đã xóa |
+| Cài đặt máy chủ | Thành viên bị đuổi hoặc bị cấm |
+| Emoji, sticker, âm thanh, webhook và sự kiện | Bot và tích hợp đã bị gỡ |
+| Vai trò được trao hoặc gỡ của một thành viên, biệt danh | Lời mời, luồng và quy tắc AutoMod đã bị xóa |
+| Bot, lời mời, luồng và quy tắc AutoMod được thêm vào | |
+
+:::warning
+Một kênh được tạo lại sẽ trở về **không có tin nhắn**. Một webhook được tạo lại sẽ đổi địa chỉ: hãy thay địa chỉ cũ ở mọi nơi bạn từng dùng.
+:::
+
+<details>
+<summary>Một thay đổi đã chọn không có trong bản xem trước?</summary>
+
+Bản xem trước cho biết có bao nhiêu thay đổi bị bỏ qua, và vì sao:
+
+- máy chủ đã giống như trước rồi;
+- kênh hoặc vai trò bị sửa không còn nữa: hãy chọn cả việc xóa nó để lấy lại;
+- vai trò nằm trên vai trò của RaidProtect: hãy nâng vai trò của RaidProtect lên, rồi nhấp vào “**Làm mới**”;
+- thiếu thông tin để hoàn tác nó.
+
+</details>
+
+<details>
+<summary>Danh sách thay đổi trống?</summary>
+
+RaidProtect đọc các thay đổi trong nhật ký hoạt động của Discord: bot cần quyền “**Xem nhật ký kiểm tra**”. Bạn không cần bật [nhật ký](./logs.md).
+
+</details>
 
 ## ♻️ Khôi phục một bản sao lưu {#restore}
 
-Việc khôi phục luôn bắt đầu bằng một **bản xem trước**: RaidProtect so sánh máy chủ với bản sao lưu và liệt kê những gì nó sẽ làm, mà không thay đổi gì.
+1. Trong `/backup`, nhấp vào “**Mở**” bên cạnh một bản sao lưu, rồi nhấp vào “**Khôi phục**”.
+2. Chọn một [chế độ](#modes).
+3. Đọc bản xem trước, rồi xác nhận.
 
-### Ba chế độ {#modes}
+<Settings start="backupRestore" />
 
-Chọn chế độ trong menu “**Chế độ**” của bản xem trước:
+### Nên chọn chế độ nào? {#modes}
 
-| Chế độ | RaidProtect làm gì |
-| --- | --- |
-| **Tạo lại những gì còn thiếu** | Tạo lại các danh mục, kênh, vai trò, emoji, sticker và âm thanh đã bị xóa. Không có gì bị xóa hay đổi tên: những gì được tạo sau bản sao lưu vẫn được giữ. |
-| **Tạo lại và đưa về như trước** | Tạo lại những gì còn thiếu và đưa những gì đang có về như trong bản sao lưu: tên, quyền, thứ tự kênh và vai trò, cài đặt máy chủ. Không có gì bị xóa. |
-| **Thay thế máy chủ** | Đưa máy chủ về giống bản sao lưu: tạo lại những gì còn thiếu, trả lại như cũ những gì đã bị sửa, xóa những gì được tạo sau đó và khôi phục thứ tự kênh và vai trò. Biểu tượng, biểu ngữ và các hình ảnh của máy chủ cũng trở lại. |
+| Chế độ | Tạo lại những gì còn thiếu | Đưa những gì đã đổi về như trước | Xóa những gì mới thêm |
+| --- | :---: | :---: | :---: |
+| **Tạo lại những gì còn thiếu** | ✅ | ❌ | ❌ |
+| **Tạo lại và đưa về như trước** | ✅ | ✅ | ❌ |
+| **Thay thế máy chủ** | ✅ | ✅ | ✅ |
 
-Để thay thế máy chủ, hãy gõ lại tên máy chủ, rồi nhấp vào “**Xác nhận**”, hoặc vào “**Giữ nguyên máy chủ**” để bỏ qua.
+Nếu còn phân vân, hãy giữ “**Tạo lại và đưa về như trước**”: không có gì bị xóa.
 
 :::danger
-Việc thay thế không thể hoàn tác. Một kênh bị xóa sẽ mất tin nhắn, và một vai trò bị xóa sẽ bị gỡ khỏi các thành viên của nó.
+“**Thay thế máy chủ**” không thể hoàn tác. Một kênh bị xóa sẽ mất tin nhắn, và một vai trò bị xóa sẽ bị gỡ khỏi các thành viên của nó. Vì vậy, RaidProtect yêu cầu bạn gõ lại tên máy chủ trước khi bắt đầu.
 :::
 
 ### Chỉ khôi phục một phần {#partial}
 
-Trong bản xem trước, menu “**Mục**” giới hạn việc khôi phục ở các vai trò, kênh và danh mục mà bạn chọn. Một kênh kéo theo danh mục của nó. Phần còn lại của máy chủ không bị đụng đến.
+Trong bản xem trước, menu “**Các mục**” cho phép chỉ chọn một số vai trò, kênh hoặc danh mục. Emoji, sticker, âm thanh và hình ảnh của máy chủ chỉ trở lại khi khôi phục toàn bộ.
 
-Emoji, sticker, âm thanh và hình ảnh của máy chủ chỉ trở lại khi khôi phục toàn bộ.
+<details>
+<summary>Bản xem trước báo một mục không khôi phục được?</summary>
 
-### Những gì bản xem trước báo {#blocked}
+| Nguyên nhân | Cần làm gì |
+| --- | --- |
+| Vai trò nằm trên vai trò của RaidProtect | Nâng vai trò của RaidProtect lên, rồi nhấp vào “**Làm mới**”. |
+| Vai trò nằm trên vai trò của bạn | Nhờ chủ máy chủ, hoặc một thành viên có vai trò cao hơn. |
+| RaidProtect không có quyền cần trao lại | Trao quyền đó cho vai trò của RaidProtect. |
+| Một kênh đặt quyền “**Quản lý quyền**” | Trao quyền “**Quản trị viên**” cho RaidProtect: Discord yêu cầu điều này. |
+| Đó là vai trò của một bot hoặc của lượt boost | Không làm được gì: chỉ Discord mới tạo lại được. |
 
-Trước khi bắt đầu bất cứ điều gì, bản xem trước cho biết những gì sẽ không làm được:
+RaidProtect không bao giờ xóa các vai trò của chính nó, cũng như kênh quy tắc và kênh cập nhật của một máy chủ cộng đồng.
 
-- một vai trò nằm trên vai trò của RaidProtect không thể được tạo lại, sửa hay xóa. Hãy nâng vai trò của RaidProtect lên, rồi nhấp vào “**Làm mới**”;
-- một vai trò nằm trên vai trò cao nhất của bạn thì bạn không thể tạo lại, sửa hay xóa. Chủ sở hữu máy chủ, hoặc một thành viên có vai trò cao hơn, có thể làm việc đó;
-- các vai trò của RaidProtect giữ nguyên quyền hiện tại và không bao giờ bị xóa;
-- vai trò của một bot, một tích hợp hoặc của lượt boost không thể tạo lại: chỉ Discord tạo ra nó;
-- một máy chủ cộng đồng luôn giữ kênh quy tắc và kênh cập nhật của nó;
-- RaidProtect không cấp một quyền mà chính nó không có, và không gỡ một quyền mà nó không có;
-- nếu có kênh đặt quyền “**Quản lý quyền**” trong overrides của chúng, RaidProtect cần quyền “**Quản trị viên**”: Discord chỉ cho phép quản trị viên làm việc này. Hãy cấp quyền đó cho vai trò của RaidProtect trong Cài đặt máy chủ > Vai trò, rồi chạy lại bản xem trước.
+</details>
 
-Bản xem trước cũng cảnh báo khi một vai trò được tạo lại hoặc bị sửa sẽ nhận các quyền nguy hiểm, nhất là khi **tất cả thành viên của máy chủ** (@everyone) nhận chúng. Chỉ tiếp tục nếu bạn biết các quyền này đến từ đâu.
+<details>
+<summary>Bản xem trước nhắc đến các quyền nguy hiểm?</summary>
 
-Bản xem trước cũng cho biết khi nào một kênh được tạo lại sẽ trống, và những thiết lập nào của RaidProtect sẽ theo những gì được tạo lại.
+Một vai trò sắp nhận các quyền nhạy cảm, đôi khi là cho **tất cả thành viên của máy chủ** (@everyone). Chỉ tiếp tục nếu bạn biết các quyền đó đến từ đâu.
+
+</details>
+
+<details>
+<summary>Một emoji hoặc hình ảnh không trở lại?</summary>
+
+RaidProtect không sao chép hình ảnh. Chúng trở lại miễn là Discord còn giữ tệp gốc. Nếu không, kết quả sẽ cho bạn biết.
+
+</details>
+
+## ⏳ Trong lúc thực hiện {#progress}
+
+RaidProtect thực hiện từng thay đổi một. Bạn có thể đóng tin nhắn: mọi thứ vẫn tiếp tục, và bản tóm tắt được gửi vào [nhật ký RaidProtect](./moderation.mdx#logs). Bạn cũng có thể hủy, nhưng những gì đã làm xong vẫn giữ nguyên.
+
+<details>
+<summary>Tại sao không bắt đầu ngay?</summary>
+
+Mỗi máy chủ chỉ chạy một thao tác tại một thời điểm, và một hàng đợi chung được dùng cho tất cả máy chủ. Một máy chủ đã thực hiện nhiều thay đổi trong một giờ cũng phải chờ một chút: màn hình cho biết giờ bắt đầu, và mọi thứ tự chạy mà bạn không cần làm gì. Các máy chủ [Premium](/vi/premium) được ưu tiên và nhanh hơn.
+
+</details>
+
+<details>
+<summary>Có lỗi trong kết quả?</summary>
+
+Kết quả cho biết lý do của từng lỗi. Hãy sửa chỗ đang gây cản trở, rồi chạy lại bản xem trước: nó chỉ hiển thị những gì còn phải làm.
+
+</details>
 
 ### Các thiết lập của RaidProtect đi theo {#rewire}
 
-Khi một kênh hoặc vai trò mà RaidProtect đang dùng được tạo lại, thiết lập nhắm đến nó sẽ chuyển sang bản được tạo lại: vai trò jail hoặc vai trò mute của [hình phạt](./sanctions.mdx), các kênh của [nhật ký](./logs.md), kênh và vai trò của [captcha](./captcha.md), các vai trò và kênh bị bỏ qua bởi [chống spam](./anti-spam.mdx) và [automod](./automod.md), cùng những thiết lập khác. Kết quả cho biết có bao nhiêu thiết lập đã đi theo.
+Một kênh nhật ký hoặc vai trò jail bị xóa rồi được tạo lại? RaidProtect dùng bản mới, bạn không phải chỉnh gì. Chỉ có một ngoại lệ: nếu kênh của [captcha](./captcha.md) đã biến mất, hãy bật lại captcha trong `/settings`.
 
-Nếu kênh captcha đã biến mất, captcha đã tự tắt: hãy bật lại trong `/settings`.
+## 🔐 Ai có thể khôi phục? {#access}
 
-### Trong lúc khôi phục {#progress}
+Theo mặc định, **chỉ chủ máy chủ** mới có thể khôi phục, hoàn tác thay đổi hoặc xóa một bản sao lưu. Chủ máy chủ có thể cho phép tất cả quản trị viên trong `/backup` > “**Ai có thể khôi phục**”.
 
-RaidProtect thực hiện khoảng một thay đổi mỗi giây, từng bước một: vai trò, danh mục và kênh, quyền của kênh, thứ tự, cài đặt máy chủ, rồi emoji, sticker và âm thanh. Việc khôi phục vẫn tiếp tục nếu bạn đóng tin nhắn. Bản tóm tắt sẽ đến trong tin nhắn (tối đa 14 phút) và trong kênh [nhật ký RaidProtect](./moderation.mdx#logs), kèm chi tiết những gì đã làm: vai trò và kênh được tạo lại, đưa về như trước hoặc bị xóa, thứ tự được khôi phục…
-
-- “**Hủy khôi phục**” dừng việc này lại. Những gì đã làm xong vẫn giữ nguyên.
-- Mỗi máy chủ chỉ khôi phục một lần tại một thời điểm.
-- Các lần khôi phục đi qua một hàng đợi chung, nơi các máy chủ Premium được ưu tiên.
-- Không có Premium, 10 phút một lần khôi phục. Với [Premium](/vi/premium), không phải chờ.
-
-Nếu Discord từ chối nhiều thay đổi liên tiếp (chẳng hạn một quyền bị gỡ khỏi RaidProtect), việc khôi phục sẽ dừng lại. Kết quả liệt kê các lỗi và lý do: hãy sửa điều đang cản trở, rồi chạy lại bản xem trước để tìm phần còn lại.
-
-## 🔐 Ai có thể khôi phục {#access}
-
-Một lần khôi phục sẽ tạo lại, sửa hoặc xóa kênh và vai trò. Theo mặc định, **chỉ chủ máy chủ** mới có thể bắt đầu một lần khôi phục.
-
-Chủ máy chủ có thể mở quyền này cho quản trị viên từ “**Ai có thể khôi phục**”, trong `/backup`:
-
-| Lựa chọn | Ai khôi phục |
-| --- | --- |
-| **Chỉ chủ máy chủ** | Không ai khác ngoài chủ máy chủ. Đây là thiết lập mặc định. |
-| **Quản trị viên** | Chủ máy chủ và tất cả quản trị viên của máy chủ. |
+Quản trị viên luôn có thể tạo bản sao lưu và xem danh sách thay đổi.
 
 :::warning
-Một tài khoản quản trị viên bị chiếm quyền có thể thay thế máy chủ bằng một bản sao lưu. Chỉ mở quyền khôi phục cho những quản trị viên bạn tin tưởng.
+Một tài khoản quản trị viên bị chiếm quyền có thể thay thế toàn bộ máy chủ. Chỉ mở quyền khôi phục nếu bạn tin tưởng từng quản trị viên.
 :::
 
-Những người có thể khôi phục một bản sao lưu cũng là những người duy nhất có thể xóa nó.
+## 📜 Lịch sử {#history}
 
-## 📜 Lịch sử khôi phục {#history}
-
-Nút “**Lịch sử**” trong `/backup` hiển thị 10 lần khôi phục gần nhất của máy chủ, từ mới nhất đến cũ nhất: bản sao lưu và chế độ đã dùng, số thay đổi đã thực hiện và số lỗi, người đã bắt đầu và thời điểm.
-
-Mỗi lần khôi phục có một mã định danh (như `r_8KQ2ZD`), được ghi trong lý do của các thay đổi trong nhật ký hoạt động của Discord.
-
-[Nhật ký máy chủ](./logs.md) ghi lại mỗi bản sao lưu được tạo hoặc bị xóa. Các lần khôi phục được gửi vào kênh [nhật ký RaidProtect](./moderation.mdx#logs).
+Nút “**Lịch sử**” trong `/backup` hiển thị 10 lần khôi phục và hoàn tác gần nhất: ai làm, khi nào và kết quả. [Nhật ký máy chủ](./logs.md) cũng ghi lại mỗi bản sao lưu được tạo hoặc bị xóa.

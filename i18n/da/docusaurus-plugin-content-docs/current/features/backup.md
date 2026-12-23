@@ -1,129 +1,213 @@
 ---
 title: Sikkerhedskopier
-description: "RaidProtects sikkerhedskopier fastholder strukturen på din Discord-server (kanaler, roller, tilladelser, indstillinger, emojis) og gendanner den med få klik efter et raid eller en fejl."
+description: "Tag sikkerhedskopi af din Discord-server med RaidProtect (kanaler, roller, tilladelser, indstillinger, emojis), gendan den efter et raid, og fortryd et medlems ændringer med få klik."
 ---
 
-En **sikkerhedskopi** fastholder strukturen på din server på et givent tidspunkt: kategorier, kanaler, roller, kanaltilladelser, serverindstillinger, emojis, stickers og lyde. Efter et raid, en kapret konto hos en fra staben eller en fejl gendanner du den fra Discord: RaidProtect genopretter det, der mangler, eller sætter hele serveren tilbage, som den var.
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-## ⚙️ Åbn sikkerhedskopierne {#open}
+Et raid, en kapret konto hos en fra staben eller en fejl? Med `/backup` sætter du din server tilbage, som den var, uden at gøre det hele om i hånden.
 
-1. Brug kommandoen `/backup`, eller [kommandoen `/settings`](../setup.md#settings) og derefter fanen »**Værktøjer**«.
-2. I `/settings` klikker du på »**Indstil**« ud for »**Sikkerhedskopier**«.
+| Din situation | Hvad du skal gøre |
+| --- | --- |
+| Et medlem har ødelagt det hele, eller en kanal er slettet ved en fejl | [Gå tilbage](#undo): kun de valgte ændringer fortrydes. |
+| Hele serveren er ramt | [Gendan en sikkerhedskopi](#restore): serveren vender tilbage til tilstanden på en bestemt dag. |
+| Du forbereder en stor ændring | [Opret en sikkerhedskopi](#create), før du går i gang. |
 
-Menuen viser serverens sikkerhedskopier med navn, dato, antal kanaler og roller, id (som `b_4J3`) og ophavsmand for hver af dem. Et ikon står efter navnet på en sikkerhedskopi, når serveren er ændret siden. Menuen viser også, [hvem der kan gendanne](#access), og [historikken over gendannelser](#history).
+## ❓ Hvordan virker det? {#working}
 
-For at oprette og omdøbe en sikkerhedskopi skal du have tilladelsen »**Administrator**«. Kun dem, der kan [gendanne](#access) den, kan slette den.
+RaidProtect gemmer to ting til dig, uden at du skal aktivere noget:
+
+- **Serverens tilstand** fra for 2 dage siden: det er den [automatiske sikkerhedskopi](#automatic).
+- **Hver ændring siden da**, med ophavsmand og dato: det er det, der gør, at du kan [gå tilbage](#undo).
+
+Dertil kan du lægge dine egne sikkerhedskopier. RaidProtect gendanner aldrig noget af sig selv: En **forhåndsvisning** viser, hvad der kommer til at ændre sig, og intet rykker sig, før du har bekræftet.
+
+Det hele foregår i `/backup` eller i `/settings` > Værktøjer > Sikkerhedskopier. Klik på knapperne for at prøve det:
+
+<Settings start="backup" />
 
 ## 💾 Opret en sikkerhedskopi {#create}
 
 1. Klik på »**Opret**« i `/backup`.
-2. Giv den et navn, eller lad feltet stå tomt, så den hedder »Sikkerhedskopi«: datoen vises altid ved siden af.
+2. Giv den et navn, og send.
 
-En sikkerhedskopi gemmes, indtil du sletter den.
+Den gemmes, indtil du sletter den. Du har ret til **1 sikkerhedskopi**, eller **5** med <PremiumTag />
 
-**Grænser:** 1 sikkerhedskopi uden Premium, 5 med [Premium](/da/premium). Når grænsen er nået, skal du slette en sikkerhedskopi for at oprette en anden.
-
-| Gemt i en sikkerhedskopi | Ikke gemt |
+| Gemt | Ikke gemt |
 | --- | --- |
-| Kategorier og kanaler med deres tilladelser (overrides) | Beskeder |
-| Roller med deres tilladelser og rækkefølge | Medlemmer og deres roller |
-| Serverindstillinger (navn, notifikationer, systemkanaler…) | Ejerskabet af serveren |
-| Emojis, stickers og lyde | Filer, som Discord ikke længere gemmer |
+| Kategorier, kanaler og deres tilladelser | Beskederne |
+| Roller, deres tilladelser og deres rækkefølge | Medlemmerne og deres roller |
+| Serverindstillinger | |
+| Emojis, stickers og lyde | |
 
-RaidProtect kopierer ikke billeder: en emoji, en sticker, en lyd eller serverens ikon kommer tilbage, så længe Discord gemmer den oprindelige fil. Ellers fortæller resultatet af gendannelsen det.
+### Detaljer om en sikkerhedskopi {#card}
 
-## 🔎 Detaljer om en sikkerhedskopi {#card}
+Klik på »**Åbn**« for at se, hvad en sikkerhedskopi indeholder, og hvad der er ændret på serveren siden da. Menuen »**…**« bruger du til at omdøbe eller slette den.
 
-Klik på »**Åbn**« ud for en sikkerhedskopi for at se dens dato, ophavsmand og indhold (kategorier, kanaler, roller).
+## 🕒 Den automatiske sikkerhedskopi {#automatic}
 
-Afsnittet »**Siden denne sikkerhedskopi**« tæller, hvad der er ændret på serveren siden da: kanaler og roller, der er oprettet, slettet eller ændret, serverindstillinger, der er ændret, kanaler eller roller, hvis rækkefølge er ændret, og emojis, stickers og lyde, der er ændret.
+Der er én pr. server. Den rykker frem hver dag, så du altid har en frisk tilstand ved hånden, selv om du aldrig har oprettet en sikkerhedskopi.
 
-Tre knapper:
+| | Uden Premium | <PremiumTag /> |
+| --- | --- | --- |
+| Du kan gå tilbage til | 2 dage | 30 dage |
 
-- »**Gendan**« åbner [forhåndsvisningen af gendannelsen](#restore) i tilstanden »**Genopret og sæt tilbage**«. Et medlem, der ikke kan gendanne, ser årsagen over sikkerhedskopien, og knappen er grå.
-- »**Omdøb**« ændrer navnet.
-- »**Slet**« fjerner den efter bekræftelse. En slettet sikkerhedskopi kan ikke findes igen. Kun dem, der kan gendanne, har denne knap.
+- Den tæller ikke med i din grænse for sikkerhedskopier.
+- Hvis RaidProtect bliver smidt ud under et raid, finder du den igen, når du inviterer botten på ny.
+
+<details>
+<summary>Hvorfor viser menuen »Under forberedelse«?</summary>
+
+Du har lige tilføjet RaidProtect: Botten registrerer din server for første gang. De ændringer, der sker i mellemtiden, bliver allerede gemt. Sikkerhedskopien begynder at rykke frem, når de 2 dage (eller 30 dage) er gået.
+
+</details>
+
+## ⏪ Gå tilbage {#undo}
+
+Når du går tilbage, fortrydes **kun de ændringer, du vælger**. Resten af serveren rører sig ikke.
+
+1. Åbn den »**Automatisk sikkerhedskopi**« i `/backup`.
+2. Filtrer om nødvendigt efter medlem, periode eller type, og klik derefter på »**Se ændringerne**«.
+3. Markér de ændringer, der skal fortrydes. Med et filter er de allerede markeret.
+4. Klik på »**Se forhåndsvisningen**« for at kontrollere, hvad der kommer til at ændre sig.
+5. Klik på »**Gå tilbage**«.
+
+<Settings start="backupAuto" />
+
+### Efter en kapret konto {#undo-member}
+
+1. **Fjern medlemmets tilladelser, eller udeluk medlemmet.** Ellers kan medlemmet begynde forfra, mens RaidProtect reparerer.
+2. Vælg medlemmets konto under »**Filtrer efter medlem**«.
+3. Angiv under »**Filtrer efter periode**«, hvornår det hele begyndte.
+
+Alt, hvad medlemmet har ændret siden da, er allerede markeret: Du skal bare kontrollere forhåndsvisningen.
+
+### Filtrene {#undo-filters}
+
+De tre filtre kan kombineres. Til en præcis periode klikker du på »**Vælg datoer…**« og skriver blot `14/12 18:00` eller `2026-12-14 18:00`.
+
+Når du går tilbage, fortrydes der **højst 500 ændringer**. Ud over det starter du en ny omgang eller [gendanner en sikkerhedskopi](#restore).
+
+### Hvad der kan fortrydes {#undo-kinds}
+
+| Kan fortrydes | Kan ikke fortrydes |
+| --- | --- |
+| Oprettede, slettede eller ændrede kanaler, kategorier og roller | Slettede beskeder |
+| Serverindstillinger | Smidte ud eller udelukkede medlemmer |
+| Emojis, stickers, lyde, webhooks og begivenheder | Fjernede bots og integrationer |
+| Roller givet til eller fjernet fra et medlem, kaldenavne | Slettede invitationer, tråde og AutoMod-regler |
+| Tilføjede bots, invitationer, tråde og AutoMod-regler | |
+
+:::warning
+En genoprettet kanal kommer tilbage **uden sine beskeder**. En genoprettet webhook får en ny adresse: Udskift den gamle overalt, hvor du brugte den.
+:::
+
+<details>
+<summary>Mangler en markeret ændring i forhåndsvisningen?</summary>
+
+Forhåndsvisningen siger, hvor mange ændringer der udelades, og hvorfor:
+
+- serveren er allerede som før;
+- den ændrede kanal eller rolle findes ikke længere: Markér også dens sletning for at få den tilbage;
+- rollen ligger over RaidProtects rolle: Flyt RaidProtects rolle op, og klik derefter på »**Opdatér**«;
+- der mangler oplysninger til at fortryde den.
+
+</details>
+
+<details>
+<summary>Er listen over ændringer tom?</summary>
+
+RaidProtect læser ændringerne i Discords auditlog: Botten skal have tilladelsen »**Se auditlog**«. Du behøver ikke aktivere [logs](./logs.md).
+
+</details>
 
 ## ♻️ Gendan en sikkerhedskopi {#restore}
 
-En gendannelse begynder altid med en **forhåndsvisning**: RaidProtect sammenligner serveren med sikkerhedskopien og viser, hvad den vil gøre, uden at ændre noget.
+1. Klik i `/backup` på »**Åbn**« ud for en sikkerhedskopi og derefter på »**Gendan**«.
+2. Vælg en [tilstand](#modes).
+3. Læs forhåndsvisningen, og bekræft.
 
-### Tre tilstande {#modes}
+<Settings start="backupRestore" />
 
-Vælg tilstanden i menuen »**Tilstand**« i forhåndsvisningen:
+### Hvilken tilstand skal du vælge? {#modes}
 
-| Tilstand | Hvad RaidProtect gør |
-| --- | --- |
-| **Genopret det, der mangler** | Genopretter slettede kategorier, kanaler, roller, emojis, stickers og lyde. Intet slettes eller omdøbes: det, der er oprettet siden sikkerhedskopien, bliver. |
-| **Genopret og sæt tilbage** | Genopretter det, der mangler, og sætter det, der findes, tilbage som i sikkerhedskopien: navne, tilladelser, rækkefølgen af kanaler og roller, serverindstillinger. Intet slettes. |
-| **Erstat serveren** | Bringer serveren i overensstemmelse med sikkerhedskopien: genopretter det, der mangler, sætter det ændrede tilbage, sletter det, der er oprettet siden, og genskaber rækkefølgen af kanaler og roller. Serverens ikon, banner og billeder kommer også tilbage. |
+| Tilstand | Genopretter det, der mangler | Sætter det ændrede tilbage | Sletter det, der er nyt |
+| --- | :---: | :---: | :---: |
+| **Genopret det, der mangler** | ✅ | ❌ | ❌ |
+| **Genopret og sæt tilbage** | ✅ | ✅ | ❌ |
+| **Erstat serveren** | ✅ | ✅ | ✅ |
 
-For at erstatte serveren skal du skrive dens navn af og derefter klikke på »**Bekræft**« eller på »**Behold serveren, som den er**« for at fortryde.
+I tvivl så behold »**Genopret og sæt tilbage**«: Der slettes intet.
 
 :::danger
-En erstatning kan ikke fortrydes. En slettet kanal mister sine beskeder, og en slettet rolle fjernes fra sine medlemmer.
+»**Erstat serveren**« kan ikke fortrydes. En slettet kanal mister sine beskeder, og en slettet rolle fjernes fra sine medlemmer. RaidProtect beder dig derfor skrive serverens navn af, før det går i gang.
 :::
 
 ### Gendan kun en del {#partial}
 
-I forhåndsvisningen begrænser menuen »**Elementer**« gendannelsen til de roller, kanaler og kategorier, du vælger. En kanal tager sin kategori med sig. Resten af serveren røres ikke.
+I forhåndsvisningen kan du i menuen »**Elementer**« vælge kun bestemte roller, kanaler eller kategorier. Serverens emojis, stickers, lyde og billeder kommer kun tilbage ved en fuld gendannelse.
 
-Emojis, stickers, lyde og serverens billeder kommer kun tilbage med en fuld gendannelse.
+<details>
+<summary>Siger forhåndsvisningen, at et element ikke kan gendannes?</summary>
 
-### Hvad forhåndsvisningen advarer om {#blocked}
-
-Før noget startes, viser forhåndsvisningen, hvad der ikke kan lade sig gøre:
-
-- en rolle placeret over RaidProtects rolle kan hverken genoprettes, ændres eller slettes. Flyt RaidProtects rolle op, og klik derefter på »**Opdater**«;
-- en rolle placeret over din højeste rolle kan hverken genoprettes, ændres eller slettes af dig. Serverens ejer eller et medlem, der er placeret højere, kan gøre det;
-- RaidProtects roller beholder deres nuværende tilladelser og slettes aldrig;
-- rollen til en bot, en integration eller boosts genoprettes ikke: kun Discord opretter den;
-- en fællesskabsserver beholder altid sin regelkanal og sin opdateringskanal;
-- RaidProtect giver ikke en tilladelse, som den ikke selv har, og fjerner ikke en tilladelse, som den ikke har;
-- hvis kanaler angiver »**Administrer tilladelser**« i deres overrides, har RaidProtect brug for tilladelsen »**Administrator**«: Discord lader kun en administrator gøre det. Giv den til RaidProtects rolle i Serverindstillinger > Roller, og kør derefter forhåndsvisningen igen.
-
-Forhåndsvisningen advarer også, når en genoprettet eller ændret rolle vil få farlige tilladelser, og især når det er **alle serverens medlemmer** (@everyone), der får dem. Fortsæt kun, hvis du ved, hvor disse tilladelser kommer fra.
-
-Den fortæller også, når en genoprettet kanal bliver tom, og hvilke af RaidProtects indstillinger der følger det genoprettede.
-
-### RaidProtects indstillinger følger med {#rewire}
-
-Når en kanal eller en rolle, som RaidProtect bruger, genoprettes, flyttes den indstilling, der pegede på den, til den genoprettede udgave: jailrollen eller muterollen i [sanktioner](./sanctions.mdx), kanalerne til [logs](./logs.md), kanalen og rollerne til [captcha](./captcha.md), roller og kanaler, som [antispam](./anti-spam.mdx) og [automod](./automod.md) ignorerer, og andre. Resultatet fortæller, hvor mange indstillinger der fulgte med.
-
-Hvis captchaens kanal var forsvundet, blev captchaen deaktiveret: aktivér den igen i `/settings`.
-
-### Under gendannelsen {#progress}
-
-RaidProtect foretager omkring én ændring i sekundet, trin for trin: roller, kategorier og kanaler, kanaltilladelser, rækkefølge, serverindstillinger og til sidst emojis, stickers og lyde. Gendannelsen fortsætter, hvis du lukker beskeden. Oversigten kommer i beskeden (højst 14 minutter) og i kanalen for [RaidProtect-logs](./moderation.mdx#logs), med detaljer om, hvad der er gjort: roller og kanaler genoprettet, sat tilbage eller slettet, rækkefølge genskabt…
-
-- »**Annuller gendannelsen**« stopper den. Det, der allerede er gjort, bliver.
-- Kun én gendannelse ad gangen pr. server.
-- Gendannelser går gennem en fælles kø, hvor Premium-servere kommer først.
-- Uden Premium én gendannelse hvert 10. minut. Med [Premium](/da/premium) ingen ventetid.
-
-Hvis Discord afviser flere ændringer i træk (for eksempel en tilladelse, der er fjernet fra RaidProtect), stopper gendannelsen. Resultatet viser fejlene og årsagen til dem: ret det, der blokerer, og start derefter forhåndsvisningen igen for at finde resten.
-
-## 🔐 Hvem der kan gendanne {#access}
-
-En gendannelse genopretter, ændrer eller sletter kanaler og roller. Som standard kan **kun serverens ejer** starte en.
-
-Ejeren kan åbne den for administratorer under »**Hvem kan gendanne**« i `/backup`:
-
-| Valg | Hvem gendanner |
+| Hvad der blokerer | Hvad du skal gøre |
 | --- | --- |
-| **Kun ejeren** | Ingen andre end ejeren. Det er standardindstillingen. |
-| **Administratorer** | Ejeren og alle serverens administratorer. |
+| Rollen ligger over RaidProtects rolle | Flyt RaidProtects rolle op, og klik derefter på »**Opdatér**«. |
+| Rollen ligger over din | Spørg ejeren eller et medlem, der står højere. |
+| RaidProtect har ikke den tilladelse, der skal gives tilbage | Giv den til RaidProtects rolle. |
+| En kanal indstiller »**Administrer tilladelser**« | Giv RaidProtect tilladelsen »**Administrator**«: Det kræver Discord. |
+| Det er rollen for en bot eller for boosts | Intet: Kun Discord kan oprette den igen. |
+
+RaidProtect sletter aldrig sine egne roller, og heller ikke regelkanalen og opdateringskanalen på en fællesskabsserver.
+
+</details>
+
+<details>
+<summary>Taler forhåndsvisningen om farlige tilladelser?</summary>
+
+En rolle får følsomme tilladelser, nogle gange endda **alle serverens medlemmer** (@everyone). Fortsæt kun, hvis du ved, hvor de kommer fra.
+
+</details>
+
+<details>
+<summary>Er en emoji eller et billede ikke kommet tilbage?</summary>
+
+RaidProtect kopierer ikke billeder. De kommer tilbage, så længe Discord beholder den oprindelige fil. Ellers fortæller resultatet det.
+
+</details>
+
+## ⏳ Mens det kører {#progress}
+
+RaidProtect udfører ændringerne én ad gangen. Du kan lukke beskeden: Det hele fortsætter, og oversigten kommer i [RaidProtects logs](./moderation.mdx#logs). Du kan også annullere, men det, der allerede er gjort, bliver ved med at gælde.
+
+<details>
+<summary>Hvorfor starter det ikke med det samme?</summary>
+
+Der kører kun én handling ad gangen pr. server, og en kø deles af alle servere. En server, der allerede har lavet mange ændringer på en time, venter også lidt: Skærmen viser starttidspunktet, og det hele går i gang uden dig. [Premium](/da/premium)-servere kommer foran og går hurtigere.
+
+</details>
+
+<details>
+<summary>Er der fejl i resultatet?</summary>
+
+Resultatet giver årsagen til hver fejl. Ret det, der blokerer, og kør forhåndsvisningen igen: Den viser kun, hvad der mangler at blive gjort.
+
+</details>
+
+### Dine RaidProtect-indstillinger følger med {#rewire}
+
+Er en logkanal eller en jail-rolle slettet og oprettet igen? RaidProtect bruger den nye version, uden at du skal indstille noget. Én undtagelse: Hvis kanalen til [captcha](./captcha.md) var forsvundet, skal du aktivere captcha igen i `/settings`.
+
+## 🔐 Hvem kan gendanne? {#access}
+
+Som standard kan **kun serverens ejer** gendanne, gå tilbage eller slette en sikkerhedskopi. Ejeren kan tillade det for alle administratorer i `/backup` > »**Hvem kan gendanne**«.
+
+Administratorer kan altid oprette en sikkerhedskopi og se listen over ændringer.
 
 :::warning
-En kapret administratorkonto kunne erstatte serveren med en sikkerhedskopi. Åbn kun for gendannelse for administratorer, du stoler på.
+En kapret administratorkonto kunne erstatte hele serveren. Åbn kun for gendannelse, hvis du har tillid til hver eneste administrator.
 :::
 
-Dem, der kan gendanne en sikkerhedskopi, er også de eneste, der kan slette den.
+## 📜 Historik {#history}
 
-## 📜 Historik over gendannelser {#history}
-
-Knappen »**Historik**« i `/backup` viser serverens 10 seneste gendannelser, fra den nyeste til den ældste: den brugte sikkerhedskopi og tilstand, antallet af udførte ændringer og fejl, hvem der startede den, og hvornår.
-
-Hver gendannelse har et id (som `r_8KQ2ZD`), som gentages i årsagen til ændringerne i Discords overvågningslog.
-
-[Serverens logs](./logs.md) noterer hver sikkerhedskopi, der oprettes eller slettes. Gendannelser går til kanalen for [RaidProtect-logs](./moderation.mdx#logs).
+Knappen »**Historik**« i `/backup` viser de seneste 10 gendannelser og tilbagegange: hvem, hvornår og resultatet. [Serverens logs](./logs.md) noterer også hver sikkerhedskopi, der oprettes eller slettes.

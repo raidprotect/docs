@@ -649,10 +649,6 @@
   "mockup.thread.messages": {
     "message": "{count} meddelanden"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "Version",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "communities.tabs.security": {
     "message": "Säkerhet",
     "description": "Carousel tab label: base security universe"
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "Egen åtgärd för varje typ av länk"
+  },
+  "experimentCard.title": {
+    "message": "Din feedback är viktig"
+  },
+  "experimentCard.cta": {
+    "message": "Ge feedback"
+  },
+  "premiumPromo.title": {
+    "message": "Kom längre med Premium"
+  },
+  "premiumPromo.cta": {
+    "message": "Upptäck Premium"
+  },
+  "premiumPromo.only": {
+    "message": "Endast för Premium-servrar"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "Roll tillagd"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "Emoji raderad"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "Kategori raderad"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "Kategori att återskapa, med 2 kanaler"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "Kanal raderad"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "Kanal att återskapa i {category}"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "Roll ändrad"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "Behörigheter"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "Roll att sätta tillbaka som förut"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "Kanal skapad"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "Kanal att radera"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "Kanal ändrad"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "Kanal att sätta tillbaka som förut"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "`1` × **{kind}** att ångra"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- Raderade kanaler: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- Återskapade kategorier: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- Återskapade kanaler: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- Återskapade emojis: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- Kanaler som sätts tillbaka som förut: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- Roller som sätts tillbaka som förut: `{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- Ångra ”{kind}”: `1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "En återskapad kanal är tom: meddelanden sparas inte."
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "RaidProtect-inställningar som pekade på en återskapad kanal eller roll följer med den."
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "En bild eller ett ljud kommer tillbaka så länge Discord behåller filen. Annars säger resultatet det."
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "Öppna"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "Filtrera efter medlem"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "Sedan {from}"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "Filtrera efter period"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "Sedan 1 timme"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "Sedan 6 timmar"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "Sedan 24 timmar"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "Välj datum…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "Server"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "Kanaler och trådar"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "Roller"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "Emojis, stickers och ljud"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "Webhooks, AutoMod och botar"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "Medlemmar"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "Inbjudningar och evenemang"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "Filtrera efter typ"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "Säkerhetskopior"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "En säkerhetskopia fryser serverns struktur vid en given tidpunkt: kategorier, kanaler, roller, overrides, inställningar, emojis, stickers och ljud. Du kan återställa den genom att återskapa det som saknas, eller genom att ersätta servern."
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "Historik"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "Manuella säkerhetskopior"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1` **säkerhetskopia** av 1"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0` **säkerhetskopior** av 1"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "Skapa"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "Utan premium: en säkerhetskopia. {premium} Med premium: fem."
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **kanaler** · `18` **roller**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "Automatisk säkerhetskopia"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "Serverns tillstånd den {date}"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "Inga ändringar upptäckta de senaste 2 dagarna"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "Alltid där utan att du gör något: RaidProtect sparar serverns tillstånd för 2 dagar sedan, sedan varje ändring som gjorts därefter, och kan ångra dem en i taget eller medlem för medlem. {premium} Med premium: 30 dagar."
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "Vem kan återställa"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "Bara ägaren, {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "Ägaren och administratörer"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "Sedan den här säkerhetskopian"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "Inga ändringar"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "Återställ"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**Innehåll** `6` **kategorier** · `42` **kanaler**\n`18` **roller** · `57` **overrides**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "Inga ändringar upptäckta med de här filtren."
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "Inga ändringar upptäckta de senaste 2 dagarna."
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "Automatisk säkerhetskopia"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "Gå tillbaka"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "Visa ändringarna"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**Serverns tillstånd den** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "RaidProtect flyttar fram den varje dag med de ändringar som lämnar historiken. Den räknas inte mot din gräns."
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "Byt namn"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "Radera"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**Skapad** {date}\n**Skapad av** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "Radera säkerhetskopian ”{name}”"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "Skapad {date} av {creator}, den innehåller `42` **kanaler** och `18` **roller**."
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "En raderad säkerhetskopia kan inte fås tillbaka."
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "Behåll säkerhetskopian"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "Ångrad av {member}"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "Inga ändringar av {member} upptäckta med de här filtren."
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "Gå tillbaka"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "Varje ändring på servern listas här, från den nyaste till den äldsta. Markera de som ska ångras: RaidProtect sätter tillbaka servern som den var före dem."
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "Utan premium: 2 dagars historik. {premium} Med premium: 30 dagar."
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "Markera ändringar att ångra"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "Ingen ändring markerad."
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "Markera alla"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "Avmarkera alla"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "Visa förhandsvisning"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "Förhandsvisning"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "För att sätta tillbaka servern som den var:"
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "Gå tillbaka"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "Behåll servern som den är"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "Gå tillbaka"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "För att sätta tillbaka servern som den var:"
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "En raderad kanal förlorar sina meddelanden och en raderad roll tas bort från sina medlemmar: det går inte att få tillbaka."
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "Ångrande klart"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "Återskapa det som saknas"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "Inget raderas eller byter namn."
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "Återskapar det som saknas och rör inget annat."
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "Allt som saknas återskapas. Välj en roll, en kanal eller en kategori för att bara återställa det."
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "Återskapa och återställ"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "Byter namn och ändrar ordning, raderar inget."
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "Återskapar det som saknas och sätter tillbaka det som finns som i säkerhetskopian (namn, behörigheter, ordning, serverinställningar), utan att radera något."
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "Allt som saknas återskapas och allt som ändrats sätts tillbaka. Välj en roll, en kanal eller en kategori för att bara återställa det."
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "Ersätt servern"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "Raderar, byter namn och ändrar ordning."
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "Anpassar servern efter säkerhetskopian: raderar, byter namn och ändrar ordning."
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "Hela servern anpassas. Välj en roll, en kanal eller en kategori för att bara återställa det."
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **automatisk säkerhetskopia** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- säkerhetskopian **{name}** från {date} (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` objekt är redan på plats."
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "Det som skapats sedan säkerhetskopian behålls: `1` kanal, `0` roller."
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "Ersätt servern"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "Läge"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "Objekt"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "Välj vad som återställs"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "Återställ allt"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "Ersätt servern med den automatiska säkerhetskopian"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "Återställ en del av den automatiska säkerhetskopian"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "Ersätt servern med ”{name}”"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "Återställ en del av ”{name}”"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` objekt är redan identiska med säkerhetskopian och lämnas orörda."
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "En raderad kanal förlorar sina meddelanden och en raderad roll tas bort från sina medlemmar. Den här ersättningen kan inte ångras."
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "Återställning klar"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "Säkerhetskopior"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "Återställningar"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "Serverns senaste återställningar, från den nyaste till den äldsta. RaidProtect sparar de 10 senaste."
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "Gå tillbaka"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "återskapa och återställ"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "`11` **genomförda ändringar**, `1` **misslyckande**."
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "Starta om förhandsvisningen"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "Automatisk säkerhetskopia"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "återskapa det som saknas, delvis"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "Vem kan återställa"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "En återställning återskapar, ändrar eller raderar kanaler och roller. Välj vem som kan starta en: det valet är ditt, som serverns ägare. Att skapa, byta namn på och radera en säkerhetskopia är fortsatt öppet för den som kan använda {backup} eller {settings}: administratörer som standard, eller de medlemmar som valts i Serverinställningar > Integrationer."
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "Vem kan återställa"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "Bara ägaren"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "Ingen annan än du återställer."
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "Administratörer"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "Alla serverns administratörer kan återställa."
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "Ingen annan än du kan återställa en säkerhetskopia på den här servern."
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "Ett kapat administratörskonto skulle kunna ersätta servern med en säkerhetskopia."
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "Valet har sparats."
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "För att bekräfta, skriv av serverns namn: **{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "Serverns namn"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "Återställ en del av servern"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "Ersätt servern"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "Skapa en säkerhetskopia"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "Säkerhetskopian sparar serverns kategorier, kanaler, roller, overrides, inställningar, emojis, stickers och ljud. Den sparar varken meddelanden eller medlemmar."
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "Namn"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "Lämna tomt för att kalla den ”Säkerhetskopia”: datumet visas alltid bredvid."
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "Byt namn på säkerhetskopian"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "Namn"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "Välj datum"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "Datumen läses i serverns tid: **{zone}**. Den ställs in i {command}."
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "Från"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "T.ex. 14/12 18:00, 2026-12-14 18:00. Tomt: från historikens början."
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "Till"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "Tomt: till nu."
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "Gå tillbaka"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "Säkerhetskopian `{id}` har skapats."
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "Säkerhetskopian `{id}` har raderats."
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} ändring"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} ändringar"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} ändringar"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} ändringar"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "`{count}` **ändring** att ångra"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "`{count}` **ändringar** att ångra"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "`{count}` **ändringar** att ångra"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "`{count}` **ändringar** att ångra"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **skapad kanal**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **skapade kanaler**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **skapade kanaler**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **skapade kanaler**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **raderad kanal**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **raderade kanaler**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **raderade kanaler**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **raderade kanaler**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **ändrad kanal**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **ändrade kanaler**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **ändrade kanaler**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **ändrade kanaler**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **ändrad roll**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **ändrade roller**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **ändrade roller**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **ändrade roller**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **emoji, sticker eller ljud har ändrats**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **emojis, stickers eller ljud har ändrats**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **emojis, stickers eller ljud har ändrats**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **emojis, stickers eller ljud har ändrats**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **ändring** · den senaste {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **ändringar** · den senaste {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **ändringar** · den senaste {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **ändringar** · den senaste {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "`{count}` **ändring matchar** dina filter."
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "`{count}` **ändringar matchar** dina filter."
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "`{count}` **ändringar matchar** dina filter."
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "`{count}` **ändringar matchar** dina filter."
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "`{count}` **ändring upptäckt**. Välj en medlem, en period, en typ av ändring, eller alla tre på en gång."
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "`{count}` **ändringar upptäckta**. Välj en medlem, en period, en typ av ändring, eller alla tre på en gång."
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "`{count}` **ändringar upptäckta**. Välj en medlem, en period, en typ av ändring, eller alla tre på en gång."
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "`{count}` **ändringar upptäckta**. Välj en medlem, en period, en typ av ändring, eller alla tre på en gång."
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "`{count}` **markerad ändring**."
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "`{count}` **markerade ändringar**."
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "`{count}` **markerade ändringar**."
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "`{count}` **markerade ändringar**."
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- ångrande av `{count}` ändring"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- ångrande av `{count}` ändringar"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- ångrande av `{count}` ändringar"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- ångrande av `{count}` ändringar"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{count}` **ångrad ändring** av `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{count}` **ångrade ändringar** av `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{count}` **ångrade ändringar** av `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{count}` **ångrade ändringar** av `{picked}`."
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "`{count}` **objekt** att återskapa, av de `{all}` som saknas."
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "`{count}` **objekt** att återskapa, av de `{all}` som saknas."
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "`{count}` **objekt** att återskapa, av de `{all}` som saknas."
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "`{count}` **objekt** att återskapa, av de `{all}` som saknas."
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "`{count}` **ändring**, av de `{all}` som skulle sätta tillbaka hela servern."
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "`{count}` **ändringar**, av de `{all}` som skulle sätta tillbaka hela servern."
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "`{count}` **ändringar**, av de `{all}` som skulle sätta tillbaka hela servern."
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "`{count}` **ändringar**, av de `{all}` som skulle sätta tillbaka hela servern."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "`{count}` **ändring**, av de `{all}` som skulle anpassa hela servern."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "`{count}` **ändringar**, av de `{all}` som skulle anpassa hela servern."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "`{count}` **ändringar**, av de `{all}` som skulle anpassa hela servern."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "`{count}` **ändringar**, av de `{all}` som skulle anpassa hela servern."
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "`{count}` **objekt** att återskapa av `{saved}` sparade."
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "`{count}` **objekt** att återskapa av `{saved}` sparade."
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "`{count}` **objekt** att återskapa av `{saved}` sparade."
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "`{count}` **objekt** att återskapa av `{saved}` sparade."
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "`{count}` **ändring** för att sätta tillbaka servern efter dess `{saved}` sparade objekt, utan att radera något."
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "`{count}` **ändringar** för att sätta tillbaka servern efter dess `{saved}` sparade objekt, utan att radera något."
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "`{count}` **ändringar** för att sätta tillbaka servern efter dess `{saved}` sparade objekt, utan att radera något."
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "`{count}` **ändringar** för att sätta tillbaka servern efter dess `{saved}` sparade objekt, utan att radera något."
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "`{count}` **ändring** för att anpassa servern efter dess `{saved}` sparade objekt."
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "`{count}` **ändringar** för att anpassa servern efter dess `{saved}` sparade objekt."
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "`{count}` **ändringar** för att anpassa servern efter dess `{saved}` sparade objekt."
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "`{count}` **ändringar** för att anpassa servern efter dess `{saved}` sparade objekt."
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "Återskapa {count} objekt"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "Återskapa {count} objekt"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "Återskapa {count} objekt"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "Återskapa {count} objekt"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "Tillämpa {count} ändring"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "Tillämpa {count} ändringar"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "Tillämpa {count} ändringar"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "Tillämpa {count} ändringar"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "`{count}` valt objekt av `{all}`: resten av servern lämnas orörd."
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "`{count}` valda objekt av `{all}`: resten av servern lämnas orörd."
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "`{count}` valda objekt av `{all}`: resten av servern lämnas orörd."
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "`{count}` valda objekt av `{all}`: resten av servern lämnas orörd."
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **ändring**:"
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **ändringar**:"
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **ändringar**:"
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **ändringar**:"
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "`{count}` **genomförd ändring**."
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "`{count}` **genomförda ändringar**."
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "`{count}` **genomförda ändringar**."
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "`{count}` **genomförda ändringar**."
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "`{count}` **genomförd ändring**."
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "`{count}` **genomförda ändringar**."
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "`{count}` **genomförda ändringar**."
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "`{count}` **genomförda ändringar**."
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "`{count}` **kategori** att återskapa"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "`{count}` **kategorier** att återskapa"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "`{count}` **kategorier** att återskapa"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "`{count}` **kategorier** att återskapa"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "`{count}` **kanal** att återskapa"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "`{count}` **kanaler** att återskapa"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "`{count}` **kanaler** att återskapa"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "`{count}` **kanaler** att återskapa"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "`{count}` **emoji** att återskapa"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "`{count}` **emojis** att återskapa"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "`{count}` **emojis** att återskapa"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "`{count}` **emojis** att återskapa"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "`{count}` **kanal** att sätta tillbaka som förut"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "`{count}` **kanaler** att sätta tillbaka som förut"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "`{count}` **kanaler** att sätta tillbaka som förut"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "`{count}` **kanaler** att sätta tillbaka som förut"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "`{count}` **roll** att sätta tillbaka som förut"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "`{count}` **roller** att sätta tillbaka som förut"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "`{count}` **roller** att sätta tillbaka som förut"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "`{count}` **roller** att sätta tillbaka som förut"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "`{count}` **kanal** att radera"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "`{count}` **kanaler** att radera"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "`{count}` **kanaler** att radera"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "`{count}` **kanaler** att radera"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "Bekräfta"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "Gemenskap"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "allmänt"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "nyheter"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "Medlem"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "turnering"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "regler"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "Före evenemanget"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "14/12 18:00"
   }
 }

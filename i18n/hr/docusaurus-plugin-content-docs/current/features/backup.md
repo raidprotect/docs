@@ -1,129 +1,213 @@
 ---
 title: Sigurnosne kopije
-description: "RaidProtectove sigurnosne kopije bilježe strukturu vašeg Discord poslužitelja (kanale, uloge, dopuštenja, postavke, emojije) i vraćaju je u nekoliko klikova nakon navale ili pogreške."
+description: "Izradite sigurnosnu kopiju svojeg Discord poslužitelja uz RaidProtect (kanali, uloge, dopuštenja, postavke, emojiji), vratite ga nakon navale i poništite promjene jednog člana u nekoliko klikova."
 ---
 
-**Sigurnosna kopija** bilježi strukturu vašeg poslužitelja u određenom trenutku: kategorije, kanale, uloge, dopuštenja kanala, postavke poslužitelja, emojije, naljepnice i zvukove. Nakon navale, preuzetog računa nekog iz osoblja ili pogrešnog poteza vraćate je iz Discorda: RaidProtect ponovno stvara ono što nedostaje ili vraća cijeli poslužitelj u prijašnje stanje.
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-## ⚙️ Otvaranje sigurnosnih kopija {#open}
+Navala, preuzet račun nekoga iz osoblja ili pogrešan potez? S `/backup` poslužitelj vraćate kakav je bio, bez ručnog obnavljanja svega.
 
-1. Pokrenite naredbu `/backup` ili [naredbu `/settings`](../setup.md#settings), a zatim karticu „**Alati**”.
-2. U `/settings` kliknite „**Podesi**” pokraj „**Sigurnosne kopije**”.
+| Vaša situacija | Što učiniti |
+| --- | --- |
+| Član je sve pokvario ili je kanal greškom izbrisan | [Povratak na prethodno stanje](#undo): poništavaju se samo odabrane promjene. |
+| Pogođen je cijeli poslužitelj | [Vratite sigurnosnu kopiju](#restore): poslužitelj se vraća u stanje određenog dana. |
+| Pripremate veliku promjenu | [Izradite sigurnosnu kopiju](#create) prije početka. |
 
-Izbornik navodi sigurnosne kopije poslužitelja, uz naziv, datum, broj kanala i uloga, identifikator (poput `b_4J3`) i autora svake od njih. Ikona slijedi naziv sigurnosne kopije kad se poslužitelj od tada promijenio. Izbornik prikazuje i [tko može vraćati](#access) te [povijest vraćanja](#history).
+## ❓ Kako to funkcionira? {#working}
 
-Za izradu i preimenovanje sigurnosne kopije potrebno je dopuštenje „**Administrator**”. Brisanje je rezervirano za one koji je mogu [vratiti](#access).
+RaidProtect za vas čuva dvije stvari, bez ičega za uključiti:
+
+- **Stanje poslužitelja** od prije 2 dana: to je [automatska sigurnosna kopija](#automatic).
+- **Svaku promjenu učinjenu od tada**, s autorom i datumom: zahvaljujući tome možete [poništavati promjene](#undo).
+
+Možete dodati vlastite sigurnosne kopije. RaidProtect nikada ništa ne vraća sam: **pregled** pokazuje što će se promijeniti, a ništa se ne mijenja dok ne potvrdite.
+
+Sve se događa u `/backup` ili u `/settings` > Alati > Sigurnosne kopije. Kliknite gumbe da biste isprobali:
+
+<Settings start="backup" />
 
 ## 💾 Izrada sigurnosne kopije {#create}
 
-1. U `/backup` kliknite „**Izradi**”.
-2. Dajte joj naziv ili ostavite polje prazno da se zove „Sigurnosna kopija”: datum se uvijek prikazuje pokraj nje.
+1. U `/backup` kliknite „**Izradi**“.
+2. Dajte joj naziv i pošaljite.
 
-Sigurnosna kopija čuva se dok je ne izbrišete.
+Čuva se dok je ne izbrišete. Imate pravo na **1 sigurnosnu kopiju** ili na **5** uz <PremiumTag />
 
-**Ograničenja:** 1 sigurnosna kopija bez Premiuma, 5 uz [Premium](/hr/premium). Kad se dosegne ograničenje, izbrišite jednu sigurnosnu kopiju da biste izradili drugu.
-
-| Sprema se u sigurnosnu kopiju | Ne sprema se |
+| Sprema se | Ne sprema se |
 | --- | --- |
-| Kategorije i kanali, s njihovim dopuštenjima (overrides) | Poruke |
-| Uloge, s dopuštenjima i redoslijedom | Članovi i njihove uloge |
-| Postavke poslužitelja (naziv, obavijesti, sistemski kanali…) | Vlasništvo nad poslužiteljem |
-| Emojiji, naljepnice i zvukovi | Datoteke koje Discord više ne čuva |
+| Kategorije, kanali i njihova dopuštenja | Poruke |
+| Uloge, njihova dopuštenja i redoslijed | Članovi i njihove uloge |
+| Postavke poslužitelja | |
+| Emojiji, naljepnice i zvukovi | |
 
-RaidProtect ne kopira slike: emoji, naljepnica, zvuk ili ikona poslužitelja vraćaju se sve dok Discord čuva izvornu datoteku. Inače to navodi rezultat vraćanja.
+### Pojedinosti sigurnosne kopije {#card}
 
-## 🔎 Pojedinosti sigurnosne kopije {#card}
+Kliknite „**Otvori**“ da biste vidjeli što sigurnosna kopija sadrži i što se na poslužitelju promijenilo od tada. Izbornik „**…**“ omogućuje preimenovanje ili brisanje.
 
-Kliknite „**Otvori**” pokraj sigurnosne kopije da biste vidjeli njezin datum, autora i sadržaj (kategorije, kanale, uloge).
+## 🕒 Automatska sigurnosna kopija {#automatic}
 
-Dio „**Od ove kopije**” broji što se od tada promijenilo na poslužitelju: kanale i uloge koji su izrađeni, izbrisani ili izmijenjeni, izmijenjene postavke poslužitelja, promijenjen redoslijed kanala ili uloga, izmijenjene emojije, naljepnice i zvukove.
+Postoji jedna po poslužitelju. Pomiče se svaki dan, da uvijek imate pri ruci svježe stanje, čak i ako nikada niste izradili sigurnosnu kopiju.
 
-Tri gumba:
+| | Bez Premiuma | <PremiumTag /> |
+| --- | --- | --- |
+| Možete se vratiti do | 2 dana | 30 dana |
 
-- „**Vrati**” otvara [pregled vraćanja](#restore), u načinu „**Ponovno izradi i vrati u prijašnje stanje**”. Član koji ne može vraćati vidi razlog iznad sigurnosne kopije, a gumb je zasivljen.
-- „**Preimenuj**” mijenja joj naziv.
-- „**Izbriši**” je uklanja, nakon potvrde. Izbrisana sigurnosna kopija ne može se pronaći. Ovaj gumb imaju samo oni koji mogu vraćati.
+- Ne ulazi u vaše ograničenje sigurnosnih kopija.
+- Ako RaidProtect bude izbačen tijekom navale, ponovno ćete je pronaći kad ga opet pozovete.
+
+<details>
+<summary>Zašto izbornik prikazuje „U pripremi“?</summary>
+
+Upravo ste dodali RaidProtect: poslužitelj bilježi prvi put. Promjene učinjene u međuvremenu već su sačuvane. Sigurnosna kopija počinje se pomicati kad prođu 2 dana (ili 30 dana).
+
+</details>
+
+## ⏪ Povratak na prethodno stanje {#undo}
+
+Povratak poništava **samo promjene koje odaberete**. Ostatak poslužitelja ostaje nedirnut.
+
+1. U `/backup` otvorite „**Automatska sigurnosna kopija**“.
+2. Po potrebi filtrirajte po članu, razdoblju ili vrsti, pa kliknite „**Prikaži promjene**“.
+3. Označite promjene koje treba poništiti. S filtrom su već označene.
+4. Kliknite „**Prikaži pregled**“ da provjerite što će se promijeniti.
+5. Kliknite „**Poništi promjene**“.
+
+<Settings start="backupAuto" />
+
+### Nakon preuzetog računa {#undo-member}
+
+1. **Oduzmite članu dopuštenja ili ga banirajte.** Inače može nastaviti dok RaidProtect popravlja.
+2. U „**Filtriraj po članu**“ odaberite njegov račun.
+3. U „**Filtriraj po razdoblju**“ navedite kad je sve počelo.
+
+Sve što je od tada promijenio već je označeno: preostaje samo provjeriti pregled.
+
+### Filtri {#undo-filters}
+
+Tri filtra mogu se kombinirati. Za točno razdoblje kliknite „**Odaberi datume…**“ i jednostavno upišite `14/12 18:00` ili `2026-12-14 18:00`.
+
+Jedan povratak poništava **najviše 500 promjena**. Ako ih ima više, pokrenite drugi ili [vratite sigurnosnu kopiju](#restore).
+
+### Što se može poništiti {#undo-kinds}
+
+| Može se poništiti | Ne može se poništiti |
+| --- | --- |
+| Kanali, kategorije i uloge izrađeni, izbrisani ili izmijenjeni | Izbrisane poruke |
+| Postavke poslužitelja | Izbačeni ili banirani članovi |
+| Emojiji, naljepnice, zvukovi, webhookovi i događaji | Uklonjeni botovi i integracije |
+| Uloge dodane članu ili oduzete, nadimci | Izbrisane pozivnice, niti i pravila AutoMod |
+| Dodani botovi, pozivnice, niti i pravila AutoMod | |
+
+:::warning
+Ponovno izrađen kanal vraća se **bez poruka**. Ponovno izrađen webhook mijenja adresu: zamijenite staru svugdje gdje ste je koristili.
+:::
+
+<details>
+<summary>Označene promjene nema u pregledu?</summary>
+
+Pregled kaže koliko je promjena ostavljeno po strani i zašto:
+
+- poslužitelj je već kao prije;
+- izmijenjeni kanal ili uloga više ne postoji: označite i njegovo brisanje da ga vratite;
+- uloga je iznad uloge RaidProtecta: podignite ulogu RaidProtecta, pa kliknite „**Osvježi**“;
+- nedostaju informacije da bi se promjena poništila.
+
+</details>
+
+<details>
+<summary>Popis promjena je prazan?</summary>
+
+RaidProtect čita promjene iz Discordova zapisnika revizije: treba mu dopuštenje „**Pregled zapisnika revizije**“. Ne morate uključivati [zapisnike](./logs.md).
+
+</details>
 
 ## ♻️ Vraćanje sigurnosne kopije {#restore}
 
-Vraćanje uvijek počinje **pregledom**: RaidProtect uspoređuje poslužitelj sa sigurnosnom kopijom i navodi što će učiniti, bez ikakve izmjene.
+1. U `/backup` kliknite „**Otvori**“ pokraj sigurnosne kopije, a zatim „**Vrati**“.
+2. Odaberite [način](#modes).
+3. Pročitajte pregled i potvrdite.
 
-### Tri načina {#modes}
+<Settings start="backupRestore" />
 
-Odaberite način u izborniku „**Način**” u pregledu:
+### Koji način odabrati? {#modes}
 
-| Način | Što radi RaidProtect |
-| --- | --- |
-| **Ponovno stvori što nedostaje** | Ponovno stvara izbrisane kategorije, kanale, uloge, emojije, naljepnice i zvukove. Ništa se ne briše niti preimenuje: ono što je izrađeno nakon sigurnosne kopije ostaje. |
-| **Ponovno izradi i vrati u prijašnje stanje** | Ponovno stvara što nedostaje i vraća ono što postoji kako je bilo u sigurnosnoj kopiji: nazive, dopuštenja, redoslijed kanala i uloga, postavke poslužitelja. Ništa se ne briše. |
-| **Zamijeni poslužitelj** | Poravnava poslužitelj sa sigurnosnom kopijom: ponovno stvara što nedostaje, vraća kako je bilo ono što je izmijenjeno, briše ono što je izrađeno nakon toga i obnavlja redoslijed kanala i uloga. Vraćaju se i ikona, banner i slike poslužitelja. |
+| Način | Ponovno izrađuje što nedostaje | Vraća što se promijenilo | Briše što je novo |
+| --- | :---: | :---: | :---: |
+| **Ponovno izradi što nedostaje** | ✅ | ❌ | ❌ |
+| **Ponovno izradi i vrati u prijašnje stanje** | ✅ | ✅ | ❌ |
+| **Zamijeni poslužitelj** | ✅ | ✅ | ✅ |
 
-Za zamjenu poslužitelja prepišite njegov naziv, zatim kliknite „**Potvrdi**”, ili „**Ostavi poslužitelj kakav jest**” da odustanete.
+Ako niste sigurni, ostanite na „**Ponovno izradi i vrati u prijašnje stanje**“: ništa se ne briše.
 
 :::danger
-Zamjena se ne može poništiti. Izbrisani kanal gubi svoje poruke, a izbrisana uloga uklanja se njezinim članovima.
+„**Zamijeni poslužitelj**“ ne može se poništiti. Izbrisani kanal gubi poruke, a izbrisana uloga oduzima se njezinim članovima. Zato RaidProtect traži da prije početka prepišete naziv poslužitelja.
 :::
 
 ### Vraćanje samo dijela {#partial}
 
-U pregledu izbornik „**Elementi**” ograničava vraćanje na uloge, kanale i kategorije koje odaberete. Kanal sa sobom nosi svoju kategoriju. Ostatak poslužitelja ostaje netaknut.
+U pregledu izbornik „**Elementi**“ omogućuje odabir samo nekih uloga, kanala ili kategorija. Emojiji, naljepnice, zvukovi i slike poslužitelja vraćaju se samo cjelovitim vraćanjem.
 
-Emojiji, naljepnice, zvukovi i slike poslužitelja vraćaju se samo potpunim vraćanjem.
+<details>
+<summary>Pregled kaže da se element ne može vratiti?</summary>
 
-### Na što pregled upozorava {#blocked}
-
-Prije pokretanja bilo čega, pregled navodi što se neće moći učiniti:
-
-- uloga smještena iznad RaidProtectove uloge ne može se ponovno stvoriti, izmijeniti ni izbrisati. Podignite RaidProtectovu ulogu, a zatim kliknite „**Osvježi**”;
-- ulogu smještenu iznad vaše najviše uloge ne možete sami ponovno stvoriti, izmijeniti ni izbrisati. Vlasnik poslužitelja ili član smješten više to može učiniti;
-- RaidProtectove uloge zadržavaju svoja trenutačna dopuštenja i nikad se ne brišu;
-- uloga bota, integracije ili boostova ne stvara se ponovno: stvara je samo Discord;
-- poslužitelj zajednice uvijek zadržava svoj kanal s pravilima i kanal s ažuriranjima;
-- RaidProtect ne daje dopuštenje koje sam nema i ne uklanja dopuštenje koje nema;
-- ako neki kanali u svojim overridesima podešavaju „**Upravljanje dopuštenjima**”, RaidProtect treba dopuštenje „**Administrator**”: Discord to dopušta samo administratoru. Dodijelite ga RaidProtectovoj ulozi u Postavke poslužitelja > Uloge, a zatim ponovno pokrenite pregled.
-
-Pregled upozorava i kad će ponovno stvorena ili izmijenjena uloga dobiti opasna dopuštenja, a osobito kad ih dobivaju **svi članovi poslužitelja** (@everyone). Nastavite samo ako znate odakle ta dopuštenja dolaze.
-
-Navodi i kad će ponovno stvoren kanal biti prazan te koje će RaidProtectove postavke pratiti ponovno stvoreno.
-
-### RaidProtectove postavke prate promjene {#rewire}
-
-Kad se ponovno stvori kanal ili uloga koju RaidProtect koristi, postavka koja je na nju upućivala prelazi na ponovno stvorenu inačicu: jail uloga ili mute uloga u [sankcijama](./sanctions.mdx), kanali [zapisnika](./logs.md), kanal i uloge [captche](./captcha.md), uloge i kanali koje ignoriraju [anti-spam](./anti-spam.mdx) i [automod](./automod.md) te ostalo. Rezultat navodi koliko je postavki pratilo promjenu.
-
-Ako je kanal captche nestao, captcha se isključila: ponovno je uključite u `/settings`.
-
-### Tijekom vraćanja {#progress}
-
-RaidProtect radi otprilike jednu promjenu u sekundi, korak po korak: uloge, kategorije i kanali, dopuštenja kanala, redoslijed, postavke poslužitelja, a zatim emojiji, naljepnice i zvukovi. Vraćanje se nastavlja ako zatvorite poruku. Sažetak stiže u poruci (najkasnije za 14 minuta) i u kanal [zapisnika RaidProtecta](./moderation.mdx#logs), s pojedinostima o tome što je učinjeno: uloge i kanali ponovno stvoreni, vraćeni kako su bili ili izbrisani, obnovljen redoslijed…
-
-- „**Poništi vraćanje**” ga zaustavlja. Ono što je već učinjeno ostaje.
-- Samo jedno vraćanje istodobno po poslužitelju.
-- Vraćanja prolaze kroz zajednički red čekanja u kojem Premium poslužitelji idu preko reda.
-- Bez Premiuma jedno vraćanje svakih 10 minuta. Uz [Premium](/hr/premium) nema čekanja.
-
-Ako Discord odbije nekoliko promjena zaredom (na primjer uklonjeno dopuštenje RaidProtectu), vraćanje se zaustavlja. Rezultat navodi neuspjehe i njihov razlog: otklonite što blokira, a zatim ponovno pokrenite pregled da biste pronašli ostatak.
-
-## 🔐 Tko može vraćati {#access}
-
-Vraćanje ponovno stvara, mijenja ili briše kanale i uloge. Prema zadanim postavkama pokrenuti ga može **samo vlasnik poslužitelja**.
-
-Vlasnik ga može otvoriti administratorima u „**Tko može vraćati**”, u `/backup`:
-
-| Odabir | Tko vraća |
+| Što blokira | Što učiniti |
 | --- | --- |
-| **Samo vlasnik** | Nitko osim vlasnika. To je zadana postavka. |
-| **Administratori** | Vlasnik i svi administratori poslužitelja. |
+| Uloga je iznad uloge RaidProtecta | Podignite ulogu RaidProtecta, pa kliknite „**Osvježi**“. |
+| Uloga je iznad vaše | Zamolite vlasnika ili člana s višom ulogom. |
+| RaidProtect nema dopuštenje koje treba ponovno dodijeliti | Dajte ga ulozi RaidProtecta. |
+| Kanal postavlja „**Upravljanje dopuštenjima**“ | Dajte RaidProtectu dopuštenje „**Administrator**“: Discord to zahtijeva. |
+| Riječ je o ulozi bota ili boostova | Ništa: samo je Discord može ponovno izraditi. |
+
+RaidProtect nikada ne briše vlastite uloge, ni kanal s pravilima i kanal s novostima zajednice.
+
+</details>
+
+<details>
+<summary>Pregled govori o opasnim dopuštenjima?</summary>
+
+Uloga će dobiti osjetljiva dopuštenja, ponekad čak i **svi članovi poslužitelja** (@everyone). Nastavite samo ako znate odakle dolaze.
+
+</details>
+
+<details>
+<summary>Emoji ili slika nije vraćena?</summary>
+
+RaidProtect ne kopira slike. Vraćaju se dok Discord čuva izvornu datoteku. Inače vam to kaže rezultat.
+
+</details>
+
+## ⏳ Tijekom operacije {#progress}
+
+RaidProtect radi promjene jednu po jednu. Poruku možete zatvoriti: sve se nastavlja, a sažetak stiže u [zapisnike RaidProtecta](./moderation.mdx#logs). Možete i otkazati, ali ono što je već učinjeno ostaje.
+
+<details>
+<summary>Zašto ne počinje odmah?</summary>
+
+Na poslužitelju se istodobno izvodi samo jedna operacija, a red čekanja dijele svi poslužitelji. Poslužitelj koji je već učinio mnogo promjena u jednom satu također malo čeka: zaslon navodi vrijeme početka, a sve kreće bez vas. [Premium](/hr/premium) poslužitelji prolaze preko reda i rade brže.
+
+</details>
+
+<details>
+<summary>U rezultatu ima neuspjeha?</summary>
+
+Rezultat navodi razlog svakog neuspjeha. Popravite što blokira, pa ponovno pokrenite pregled: prikazuje samo ono što je preostalo.
+
+</details>
+
+### Vaše postavke RaidProtecta prate promjene {#rewire}
+
+Izbrisan, pa ponovno izrađen kanal zapisnika ili uloga jaila? RaidProtect koristi novu verziju, bez ičega za podesiti. Jedina iznimka: ako je kanal [captche](./captcha.md) nestao, ponovno uključite captchu u `/settings`.
+
+## 🔐 Tko može vraćati? {#access}
+
+Prema zadanim postavkama **samo vlasnik poslužitelja** može vraćati, poništavati promjene ili brisati sigurnosnu kopiju. Može to dopustiti svim administratorima u `/backup` > „**Tko može vraćati**“.
+
+Administratori uvijek mogu izraditi sigurnosnu kopiju i vidjeti popis promjena.
 
 :::warning
-Preuzeti administratorski račun mogao bi zamijeniti poslužitelj sigurnosnom kopijom. Vraćanje otvorite samo administratorima kojima vjerujete.
+Probijen administratorski račun mogao bi zamijeniti cijeli poslužitelj. Vraćanje otvorite samo ako vjerujete svakom administratoru.
 :::
 
-Oni koji mogu vratiti sigurnosnu kopiju jedini je mogu i izbrisati.
+## 📜 Povijest {#history}
 
-## 📜 Povijest vraćanja {#history}
-
-Gumb „**Povijest**” u `/backup` prikazuje 10 posljednjih vraćanja poslužitelja, od najnovijeg do najstarijeg: korištenu sigurnosnu kopiju i način, broj učinjenih promjena i neuspjeha, tko ga je pokrenuo i kada.
-
-Svako vraćanje ima identifikator (poput `r_8KQ2ZD`), koji se ponavlja u razlogu promjena u zapisniku revizije Discorda.
-
-[Zapisnici poslužitelja](./logs.md) bilježe svaku izrađenu ili izbrisanu sigurnosnu kopiju. Vraćanja idu u kanal [zapisnika RaidProtecta](./moderation.mdx#logs).
+Gumb „**Povijest**“ u `/backup` prikazuje posljednjih 10 vraćanja i povrataka: tko, kad i rezultat. [Zapisnici poslužitelja](./logs.md) bilježe i svaku izrađenu ili izbrisanu sigurnosnu kopiju.

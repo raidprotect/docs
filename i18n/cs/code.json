@@ -649,10 +649,6 @@
   "mockup.thread.messages": {
     "message": "{count} zpráv"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "Verze",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "communities.tabs.security": {
     "message": "Bezpečnost",
     "description": "Carousel tab label: base security universe"
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "Vlastní akce pro každý typ odkazu"
+  },
+  "experimentCard.title": {
+    "message": "Na vašem názoru záleží"
+  },
+  "experimentCard.cta": {
+    "message": "Sdělit názor"
+  },
+  "premiumPromo.title": {
+    "message": "Více možností s Premium"
+  },
+  "premiumPromo.cta": {
+    "message": "Objevit Premium"
+  },
+  "premiumPromo.only": {
+    "message": "Pouze pro servery Premium"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "Role přidána"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "Emoji smazáno"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "Kategorie smazána"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "Kategorie k opětovnému vytvoření, s 2 kanály"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "Kanál smazán"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "Kanál k opětovnému vytvoření v {category}"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "Role upravena"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "Oprávnění"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "Role k vrácení do původního stavu"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "Kanál vytvořen"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "Kanál ke smazání"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "Kanál upraven"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "Kanál k vrácení do původního stavu"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "`1` × **{kind}** k vrácení"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- Smazané kanály: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- Znovu vytvořené kategorie: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- Znovu vytvořené kanály: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- Znovu vytvořená emoji: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- Kanály vrácené do původního stavu: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- Role vrácené do původního stavu: `{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- Vrátit „{kind}“: `1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "Znovu vytvořený kanál je prázdný: zprávy se neuchovávají."
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "Nastavení RaidProtectu, která mířila na znovu vytvořený kanál nebo roli, ji budou sledovat."
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "Obrázek nebo zvuk se vrátí, dokud Discord drží jeho soubor. Jinak to uvede výsledek."
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "Otevřít"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "Filtrovat podle člena"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "Od {from}"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "Filtrovat podle období"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "Od 1 hodiny"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "Od 6 hodin"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "Od 24 hodin"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "Vybrat data…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "Server"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "Kanály a vlákna"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "Role"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "Emoji, nálepky a zvuky"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "Webhooky, AutoMod a boti"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "Členové"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "Pozvánky a události"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "Filtrovat podle typu"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "Zálohy"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "Záloha zachytí strukturu serveru v daném okamžiku: kategorie, kanály, role, přepsání oprávnění, nastavení, emoji, nálepky a zvuky. Můžete ji obnovit tak, že se znovu vytvoří, co chybí, nebo že se jí nahradí server."
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "Historie"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "Ruční zálohy"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1` **záloha** z 1"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0` **záloh** z 1"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "Vytvořit"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "Bez premium jedna záloha. {premium} S premium pět."
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **kanálů** · `18` **rolí**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "Automatická záloha"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "Stav serveru k {date}"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "Za posledních 2 dní nebyla zjištěna žádná změna"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "Je tu bez jakékoli práce: RaidProtect drží stav serveru před 2 dny a pak každou změnu od té doby, kterou umí vrátit jednotlivě nebo člen po členu. {premium} S premium 30 dní."
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "Kdo může obnovovat"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "Pouze vlastník, {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "Vlastník a správci"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "Od této zálohy"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "Žádná změna"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "Obnovit"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**Obsah** `6` **kategorií** · `42` **kanálů**\n`18` **rolí** · `57` **přepsání oprávnění**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "S těmito filtry nebyla zjištěna žádná změna."
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "Za posledních 2 dní nebyla zjištěna žádná změna."
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "Automatická záloha"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "Vrácení změn"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "Zobrazit změny"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**Stav serveru k** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "RaidProtect ji každý den posouvá dál o změny, které vypadnou z historie. Nepočítá se do vašeho limitu."
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "Přejmenovat"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "Smazat"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**Vytvořena** {date}\n**Vytvořil(a)** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "Smazat zálohu „{name}“"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "Vytvořil(a) {creator} {date}, uchovává `42` **kanálů** a `18` **rolí**."
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "Smazanou zálohu nelze získat zpět."
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "Ponechat zálohu"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "Vrátil(a) {member}"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "S těmito filtry nebyla zjištěna žádná změna od {member}."
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "Vrácení změn"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "Zde je každá změna serveru, od nejnovější po nejstarší. Zaškrtněte ty, které se mají vrátit: RaidProtect server vrátí do stavu před nimi."
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "Bez premium historie 2 dní. {premium} S premium 30 dní."
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "Zaškrtněte změny k vrácení"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "Žádná změna není zaškrtnutá."
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "Zaškrtnout vše"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "Odškrtnout vše"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "Zobrazit náhled"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "Náhled"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "Aby byl server jako předtím:"
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "Vrátit změny"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "Ponechat server beze změny"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "Vrácení změn"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "Aby byl server jako předtím:"
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "Smazaný kanál přijde o zprávy a smazaná role se členům odebere: nelze to získat zpět."
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "Vrácení změn dokončeno"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "Znovu vytvořit, co chybí"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "Nic se nemaže ani nepřejmenovává."
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "Znovu vytvoří, co chybí, a nic jiného se nedotkne."
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "Vše, co chybí, se znovu vytvoří. Vyberte roli, kanál nebo kategorii, abyste obnovili jen to."
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "Znovu vytvořit a obnovit"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "Přejmenuje a přeřadí, nic nemaže."
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "Znovu vytvoří, co chybí, a vrátí stávající položky do stavu zálohy (názvy, oprávnění, pořadí, nastavení serveru), aniž by cokoli smazalo."
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "Vše, co chybí, se znovu vytvoří a vše, co se změnilo, se obnoví. Vyberte roli, kanál nebo kategorii, abyste obnovili jen to."
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "Nahradit server"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "Maže, přejmenovává a přeřazuje."
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "Přizpůsobí server záloze: maže, přejmenovává a přeřazuje."
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "Celý server se přizpůsobí. Vyberte roli, kanál nebo kategorii, abyste obnovili jen to."
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **automatická záloha** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- záloha **{name}** z {date} (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` položek je už na místě."
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "Co vzniklo od zálohy, zůstává: `1` kanál, `0` rolí."
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "Nahradit server"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "Režim"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "Položky"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "Vyberte, co se obnoví"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "Obnovit vše"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "Nahradit server automatickou zálohou"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "Obnovit část automatické zálohy"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "Nahradit server zálohou „{name}“"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "Obnovit část zálohy „{name}“"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` položek je už shodných se zálohou a nebudou dotčeny."
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "Smazaný kanál přijde o zprávy a smazaná role se členům odebere. Toto nahrazení nelze vrátit."
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "Obnovení dokončeno"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "Zálohy"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "Obnovení"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "Poslední obnovení tohoto serveru, od nejnovějšího po nejstarší. RaidProtect drží posledních 10."
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "Vrácení změn"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "znovu vytvořit a obnovit"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "`11` **provedených změn**, `1` **selhání**."
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "Spustit náhled znovu"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "Automatická záloha"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "znovu vytvořit, co chybí, částečně"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "Kdo může obnovovat"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "Obnovení znovu vytváří, upravuje nebo maže kanály a role. Vyberte, kdo ho může spustit: toto rozhodnutí náleží vám jako vlastníkovi serveru. Vytvářet, přejmenovat a mazat zálohy může i nadále každý, kdo může používat {backup} nebo {settings}: ve výchozím stavu správci, nebo členové vybraní v Nastavení serveru > Integrace."
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "Kdo může obnovovat"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "Pouze vlastník"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "Nikdo jiný než vy neobnovuje."
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "Správci"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "Každý správce serveru může obnovovat."
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "Nikdo jiný než vy nemůže na tomto serveru obnovit zálohu."
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "Napadený účet správce by mohl server nahradit zálohou."
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "Volba uložena."
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "Pro potvrzení přepište název serveru: **{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "Název serveru"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "Obnovit část serveru"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "Nahradit server"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "Vytvořit zálohu"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "Záloha uchová kategorie, kanály, role, přepsání oprávnění, nastavení, emoji, nálepky a zvuky serveru. Neuchová zprávy ani členy."
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "Název"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "Nechte prázdné pro název „Záloha“: její datum se vždy zobrazí vedle něj."
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "Přejmenovat zálohu"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "Název"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "Vybrat data"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "Data se čtou v čase serveru: **{zone}**. Nastavuje se v {command}."
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "Od"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "Např. 14/12 18:00, 2026-12-14 18:00. Prázdné: od začátku historie."
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "Do"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "Prázdné: do teď."
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "Vrácení změn"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "Záloha `{id}` vytvořena."
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "Záloha `{id}` smazána."
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} změna"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} změn"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} změn"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} změn"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "`{count}` **změna** k vrácení"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "`{count}` **změn** k vrácení"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "`{count}` **změn** k vrácení"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "`{count}` **změn** k vrácení"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **vytvořený kanál**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **vytvořených kanálů**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **vytvořených kanálů**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **vytvořených kanálů**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **smazaný kanál**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **smazaných kanálů**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **smazaných kanálů**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **smazaných kanálů**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **upravený kanál**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **upravených kanálů**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **upravených kanálů**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **upravených kanálů**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **upravená role**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **upravených rolí**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **upravených rolí**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **upravených rolí**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **změněné emoji, sticker nebo zvuk**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **změněných emoji, stickerů nebo zvuků**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **změněných emoji, stickerů nebo zvuků**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **změněných emoji, stickerů nebo zvuků**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **změna** · poslední {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **změn** · poslední {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **změn** · poslední {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **změn** · poslední {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "`{count}` **změna odpovídá** vašim filtrům."
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "`{count}` **změn odpovídá** vašim filtrům."
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "`{count}` **změn odpovídá** vašim filtrům."
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "`{count}` **změn odpovídá** vašim filtrům."
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "`{count}` **zjištěná změna**. Vyberte člena, období, typ změny, nebo všechno najednou."
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "`{count}` **zjištěných změn**. Vyberte člena, období, typ změny, nebo všechno najednou."
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "`{count}` **zjištěných změn**. Vyberte člena, období, typ změny, nebo všechno najednou."
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "`{count}` **zjištěných změn**. Vyberte člena, období, typ změny, nebo všechno najednou."
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "`{count}` **zaškrtnutá změna**."
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "`{count}` **zaškrtnutých změn**."
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "`{count}` **zaškrtnutých změn**."
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "`{count}` **zaškrtnutých změn**."
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- vrácení změn u `{count}` změny"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- vrácení změn u `{count}` změn"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- vrácení změn u `{count}` změn"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- vrácení změn u `{count}` změn"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{count}` **vrácená změna** z `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{count}` **vrácených změn** z `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{count}` **vrácených změn** z `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{count}` **vrácených změn** z `{picked}`."
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "`{count}` **položka** k opětovnému vytvoření z `{all}`, které chybí."
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "`{count}` **položek** k opětovnému vytvoření z `{all}`, které chybí."
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "`{count}` **položek** k opětovnému vytvoření z `{all}`, které chybí."
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "`{count}` **položek** k opětovnému vytvoření z `{all}`, které chybí."
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "`{count}` **změna** z `{all}`, které by obnovily celý server."
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "`{count}` **změn** z `{all}`, které by obnovily celý server."
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "`{count}` **změn** z `{all}`, které by obnovily celý server."
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "`{count}` **změn** z `{all}`, které by obnovily celý server."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "`{count}` **změna** z `{all}`, které by přizpůsobily celý server."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "`{count}` **změn** z `{all}`, které by přizpůsobily celý server."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "`{count}` **změn** z `{all}`, které by přizpůsobily celý server."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "`{count}` **změn** z `{all}`, které by přizpůsobily celý server."
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "`{count}` **položka** k opětovnému vytvoření z `{saved}` uložených."
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "`{count}` **položek** k opětovnému vytvoření z `{saved}` uložených."
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "`{count}` **položek** k opětovnému vytvoření z `{saved}` uložených."
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "`{count}` **položek** k opětovnému vytvoření z `{saved}` uložených."
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "`{count}` **změna** k obnovení serveru podle jeho `{saved}` uložených položek, bez mazání."
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "`{count}` **změn** k obnovení serveru podle jeho `{saved}` uložených položek, bez mazání."
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "`{count}` **změn** k obnovení serveru podle jeho `{saved}` uložených položek, bez mazání."
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "`{count}` **změn** k obnovení serveru podle jeho `{saved}` uložených položek, bez mazání."
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "`{count}` **změna** k přizpůsobení serveru jeho `{saved}` uloženým položkám."
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "`{count}` **změn** k přizpůsobení serveru jeho `{saved}` uloženým položkám."
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "`{count}` **změn** k přizpůsobení serveru jeho `{saved}` uloženým položkám."
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "`{count}` **změn** k přizpůsobení serveru jeho `{saved}` uloženým položkám."
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "Znovu vytvořit {count} položku"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "Znovu vytvořit {count} položek"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "Znovu vytvořit {count} položek"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "Znovu vytvořit {count} položek"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "Použít {count} změnu"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "Použít {count} změn"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "Použít {count} změn"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "Použít {count} změn"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "`{count}` vybraná položka z `{all}`: zbytek serveru zůstane beze změny."
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "`{count}` vybraných položek z `{all}`: zbytek serveru zůstane beze změny."
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "`{count}` vybraných položek z `{all}`: zbytek serveru zůstane beze změny."
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "`{count}` vybraných položek z `{all}`: zbytek serveru zůstane beze změny."
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **změna**:"
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **změn**:"
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **změn**:"
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **změn**:"
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "`{count}` **provedená změna**."
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "`{count}` **provedených změn**."
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "`{count}` **provedených změn**."
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "`{count}` **provedených změn**."
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "`{count}` **provedená změna**."
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "`{count}` **provedených změn**."
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "`{count}` **provedených změn**."
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "`{count}` **provedených změn**."
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "`{count}` **kategorie** k opětovnému vytvoření"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "`{count}` **kategorií** k opětovnému vytvoření"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "`{count}` **kategorií** k opětovnému vytvoření"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "`{count}` **kategorií** k opětovnému vytvoření"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "`{count}` **kanál** k opětovnému vytvoření"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "`{count}` **kanálů** k opětovnému vytvoření"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "`{count}` **kanálů** k opětovnému vytvoření"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "`{count}` **kanálů** k opětovnému vytvoření"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "`{count}` **emoji** k opětovnému vytvoření"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "`{count}` **emoji** k opětovnému vytvoření"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "`{count}` **emoji** k opětovnému vytvoření"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "`{count}` **emoji** k opětovnému vytvoření"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "`{count}` **kanál** k vrácení do původního stavu"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "`{count}` **kanálů** k vrácení do původního stavu"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "`{count}` **kanálů** k vrácení do původního stavu"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "`{count}` **kanálů** k vrácení do původního stavu"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "`{count}` **role** k vrácení do původního stavu"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "`{count}` **rolí** k vrácení do původního stavu"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "`{count}` **rolí** k vrácení do původního stavu"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "`{count}` **rolí** k vrácení do původního stavu"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "`{count}` **kanál** ke smazání"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "`{count}` **kanálů** ke smazání"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "`{count}` **kanálů** ke smazání"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "`{count}` **kanálů** ke smazání"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "Potvrdit"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "Komunita"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "obecné"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "oznámení"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "Člen"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "turnaj"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "pravidla"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "Před událostí"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "14/12 18:00"
   }
 }

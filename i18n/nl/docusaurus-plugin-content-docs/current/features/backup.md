@@ -1,129 +1,213 @@
 ---
 title: Back-ups
-description: "Met de back-ups van RaidProtect leg je de structuur van je Discord-server vast (kanalen, rollen, machtigingen, instellingen, emoji's) en herstel je die in een paar klikken na een raid of een vergissing."
+description: "Maak met RaidProtect een back-up van je Discord-server (kanalen, rollen, machtigingen, instellingen, emoji's), herstel hem na een raid en draai de wijzigingen van een lid in een paar klikken terug."
 ---
 
-Een **back-up** legt de structuur van je server vast op een bepaald moment: categorieën, kanalen, rollen, kanaalmachtigingen, serverinstellingen, emoji's, stickers en geluiden. Na een raid, een gekaapt staffaccount of een verkeerde handeling herstel je hem vanuit Discord: RaidProtect maakt opnieuw aan wat ontbreekt, of zet de hele server terug zoals hij was.
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-## ⚙️ De back-ups openen {#open}
+Een raid, een gekaapt staffaccount of een verkeerde handeling? Met `/backup` zet je je server terug zoals hij was, zonder alles met de hand opnieuw te doen.
 
-1. Gebruik het commando `/backup`, of het [commando `/settings`](../setup.md#settings) en dan het tabblad “**Hulpmiddelen**”.
-2. Klik in `/settings` op “**Configureren**” naast “**Back-ups**”.
+| Jouw situatie | Wat je moet doen |
+| --- | --- |
+| Een lid heeft alles kapotgemaakt, of een kanaal is per ongeluk verwijderd | [Terugdraaien](#undo): alleen de gekozen wijzigingen worden ongedaan gemaakt. |
+| De hele server is getroffen | [Een back-up herstellen](#restore): de server gaat terug naar de staat van een bepaalde dag. |
+| Je bereidt een grote wijziging voor | [Een back-up maken](#create) voordat je begint. |
 
-Het menu toont de back-ups van de server, met per back-up de naam, de datum, het aantal kanalen en rollen, de id (zoals `b_4J3`) en wie hem heeft gemaakt. Een icoon volgt op de naam van een back-up als de server sindsdien is veranderd. Het menu toont ook [wie mag herstellen](#access) en de [geschiedenis van de herstellingen](#history).
+## ❓ Hoe werkt het? {#working}
 
-Een back-up maken en hernoemen vraagt de machtiging “**Beheerder**”. Verwijderen is voorbehouden aan wie hem kan [herstellen](#access).
+RaidProtect bewaart twee dingen voor je, zonder dat je iets hoeft in te schakelen:
+
+- **De staat van de server** van 2 dagen geleden: dat is de [automatische back-up](#automatic).
+- **Elke wijziging sindsdien**, met de dader en de datum: daarmee kun je [terugdraaien](#undo).
+
+Daar kun je je eigen back-ups aan toevoegen. RaidProtect herstelt nooit uit zichzelf iets: een **voorbeeld** toont wat er gaat veranderen, en er gebeurt niets voordat je bevestigt.
+
+Alles gaat via `/backup`, of via `/settings` > Hulpmiddelen > Back-ups. Klik op de knoppen om het uit te proberen:
+
+<Settings start="backup" />
 
 ## 💾 Een back-up maken {#create}
 
-1. Klik in `/backup` op “**Aanmaken**”.
-2. Geef hem een naam, of laat het veld leeg om hem “Back-up” te noemen: de datum staat er altijd naast.
+1. Klik in `/backup` op “**Maken**”.
+2. Geef hem een naam en verstuur.
 
-Een back-up blijft bewaard tot je hem verwijdert.
+Hij blijft bewaard tot je hem verwijdert. Je hebt recht op **1 back-up**, of op **5** met <PremiumTag />
 
-**Limieten:** 1 back-up zonder Premium, 5 met [Premium](/nl/premium). Is de limiet bereikt, verwijder dan een back-up om een andere te maken.
-
-| Bewaard in een back-up | Niet bewaard |
+| Opgeslagen | Niet opgeslagen |
 | --- | --- |
-| Categorieën en kanalen, met hun machtigingen (overrides) | De berichten |
-| Rollen, met hun machtigingen en hun volgorde | De leden en hun rollen |
-| Serverinstellingen (naam, meldingen, systeemkanalen…) | Het eigendom van de server |
-| Emoji's, stickers en geluiden | Bestanden die Discord niet meer bewaart |
+| Categorieën, kanalen en hun machtigingen | De berichten |
+| Rollen, hun machtigingen en hun volgorde | De leden en hun rollen |
+| Serverinstellingen | |
+| Emoji's, stickers en geluiden | |
 
-RaidProtect kopieert de afbeeldingen niet: een emoji, een sticker, een geluid of het servericoon komt terug zolang Discord het oorspronkelijke bestand bewaart. Anders staat dat in het resultaat van het herstel.
+### Het detail van een back-up {#card}
 
-## 🔎 Het detail van een back-up {#card}
+Klik op “**Openen**” om te zien wat een back-up bevat en wat er sindsdien op de server is veranderd. Met het menu “**…**” hernoem of verwijder je hem.
 
-Klik op “**Openen**” naast een back-up om de datum, wie hem heeft gemaakt en de inhoud te zien (categorieën, kanalen, rollen).
+## 🕒 De automatische back-up {#automatic}
 
-Het deel “**Sinds deze back-up**” telt wat er sindsdien op de server is veranderd: kanalen en rollen die zijn gemaakt, verwijderd of gewijzigd, gewijzigde serverinstellingen, een veranderde volgorde van kanalen of rollen, gewijzigde emoji's, stickers en geluiden.
+Er is er één per server. Hij schuift elke dag op, zodat je altijd een recente staat bij de hand hebt, ook als je nooit een back-up hebt gemaakt.
 
-Drie knoppen:
+| | Zonder Premium | <PremiumTag /> |
+| --- | --- | --- |
+| Je kunt teruggaan tot | 2 dagen | 30 dagen |
 
-- “**Herstellen**” opent de [voorvertoning van het herstel](#restore), in de modus “**Opnieuw aanmaken en terugzetten**”. Een lid dat niet kan herstellen, ziet boven de back-up waarom, en de knop is grijs.
-- “**Hernoemen**” verandert de naam.
-- “**Verwijderen**” haalt hem weg, na bevestiging. Een verwijderde back-up krijg je niet terug. Alleen wie kan herstellen, heeft deze knop.
+- Hij telt niet mee voor je limiet van back-ups.
+- Als RaidProtect tijdens een raid wordt gekickt, vind je hem terug zodra je de bot opnieuw uitnodigt.
+
+<details>
+<summary>Waarom staat er “Wordt voorbereid” in het menu?</summary>
+
+Je hebt RaidProtect net toegevoegd: de bot legt je server voor het eerst vast. De wijzigingen in de tussentijd worden al bewaard. De back-up begint op te schuiven zodra de 2 dagen (of 30 dagen) voorbij zijn.
+
+</details>
+
+## ⏪ Terugdraaien {#undo}
+
+Bij terugdraaien worden **alleen de wijzigingen die je kiest** ongedaan gemaakt. De rest van de server blijft zoals het is.
+
+1. Open in `/backup` de “**Automatische back-up**”.
+2. Filter zo nodig op lid, periode of type en klik dan op “**Wijzigingen bekijken**”.
+3. Vink de wijzigingen aan die ongedaan moeten worden gemaakt. Met een filter zijn ze al aangevinkt.
+4. Klik op “**Voorbeeld bekijken**” om te controleren wat er gaat veranderen.
+5. Klik op “**Terugdraaien**”.
+
+<Settings start="backupAuto" />
+
+### Na een gekaapt account {#undo-member}
+
+1. **Haal de machtigingen van het lid weg, of ban het.** Anders kan het opnieuw beginnen terwijl RaidProtect herstelt.
+2. Kies bij “**Filteren op lid**” het account van het lid.
+3. Geef bij “**Filteren op periode**” aan wanneer alles begon.
+
+Alles wat het lid sindsdien heeft veranderd, is al aangevinkt: je hoeft alleen nog het voorbeeld te controleren.
+
+### De filters {#undo-filters}
+
+De drie filters kun je combineren. Klik voor een precieze periode op “**Datums kiezen…**” en schrijf gewoon `14/12 18:00`, `gisteren 18:00` of `3 uur geleden`.
+
+Een terugdraaiactie maakt **maximaal 500 wijzigingen** ongedaan. Wil je meer, start dan een tweede, of [herstel een back-up](#restore).
+
+### Wat je kunt terugdraaien {#undo-kinds}
+
+| Kan worden teruggedraaid | Kan niet worden teruggedraaid |
+| --- | --- |
+| Gemaakte, verwijderde of gewijzigde kanalen, categorieën en rollen | Verwijderde berichten |
+| Serverinstellingen | Gekickte of gebande leden |
+| Emoji's, stickers, geluiden, webhooks en evenementen | Verwijderde bots en integraties |
+| Rollen die aan een lid zijn gegeven of afgenomen, bijnamen | Verwijderde uitnodigingen, threads en AutoMod-regels |
+| Toegevoegde bots, uitnodigingen, threads en AutoMod-regels | |
+
+:::warning
+Een opnieuw aangemaakt kanaal komt terug **zonder zijn berichten**. Een opnieuw aangemaakte webhook krijgt een nieuw adres: vervang het oude overal waar je het gebruikte.
+:::
+
+<details>
+<summary>Staat een aangevinkte wijziging niet in het voorbeeld?</summary>
+
+Het voorbeeld zegt hoeveel wijzigingen worden overgeslagen, en waarom:
+
+- de server is al zoals daarvoor;
+- het gewijzigde kanaal of de gewijzigde rol bestaat niet meer: vink ook het verwijderen ervan aan om het terug te krijgen;
+- de rol staat boven die van RaidProtect: zet de rol van RaidProtect hoger en klik dan op “**Vernieuwen**”;
+- er ontbreekt informatie om het ongedaan te maken.
+
+</details>
+
+<details>
+<summary>Is de lijst met wijzigingen leeg?</summary>
+
+RaidProtect leest de wijzigingen uit het auditlog van Discord: daarvoor heeft de bot de machtiging “**Auditlog bekijken**” nodig. Je hoeft de [logs](./logs.md) niet in te schakelen.
+
+</details>
 
 ## ♻️ Een back-up herstellen {#restore}
 
-Een herstel begint altijd met een **voorvertoning**: RaidProtect vergelijkt de server met de back-up en toont wat het gaat doen, zonder iets te wijzigen.
+1. Klik in `/backup` op “**Openen**” naast een back-up en dan op “**Herstellen**”.
+2. Kies een [modus](#modes).
+3. Lees het voorbeeld en bevestig.
 
-### Drie modi {#modes}
+<Settings start="backupRestore" />
 
-Kies de modus in het menu “**Modus**” van de voorvertoning:
+### Welke modus kiezen? {#modes}
 
-| Modus | Wat RaidProtect doet |
-| --- | --- |
-| **Opnieuw aanmaken wat ontbreekt** | Maakt de verwijderde categorieën, kanalen, rollen, emoji's, stickers en geluiden opnieuw aan. Er wordt niets verwijderd of hernoemd: wat sinds de back-up is gemaakt, blijft staan. |
-| **Opnieuw aanmaken en terugzetten** | Maakt opnieuw aan wat ontbreekt en zet wat bestaat terug zoals in de back-up: namen, machtigingen, volgorde van kanalen en rollen, serverinstellingen. Er wordt niets verwijderd. |
-| **De server vervangen** | Zet de server gelijk aan de back-up: maakt opnieuw aan wat ontbreekt, zet terug wat is gewijzigd, verwijdert wat sindsdien is gemaakt en herstelt de volgorde van kanalen en rollen. Het icoon, de banner en de afbeeldingen van de server komen ook terug. |
+| Modus | Maakt aan wat ontbreekt | Zet gewijzigde dingen terug | Verwijdert wat nieuw is |
+| --- | :---: | :---: | :---: |
+| **Ontbrekende items hercreëren** | ✅ | ❌ | ❌ |
+| **Opnieuw aanmaken en terugzetten** | ✅ | ✅ | ❌ |
+| **Server vervangen** | ✅ | ✅ | ✅ |
 
-Om de server te vervangen, typ je de naam ervan over en klik je op “**Bevestigen**”, of op “**Server laten zoals hij is**” om af te zien.
+Twijfel je? Kies dan “**Opnieuw aanmaken en terugzetten**”: er wordt niets verwijderd.
 
 :::danger
-Een vervanging kun je niet ongedaan maken. Een verwijderd kanaal verliest zijn berichten en een verwijderde rol wordt bij haar leden weggehaald.
+“**Server vervangen**” kan niet ongedaan worden gemaakt. Een verwijderd kanaal verliest zijn berichten, en een verwijderde rol wordt bij de leden weggehaald. RaidProtect vraagt je daarom om de naam van de server over te typen voordat het begint.
 :::
 
-### Slechts een deel herstellen {#partial}
+### Maar een deel herstellen {#partial}
 
-In de voorvertoning beperkt het menu “**Items**” het herstel tot de rollen, kanalen en categorieën die je kiest. Een kanaal neemt zijn categorie mee. De rest van de server blijft onaangeroerd.
+In het voorbeeld kun je in het menu “**Items**” alleen bepaalde rollen, kanalen of categorieën kiezen. De emoji's, stickers, geluiden en afbeeldingen van de server komen alleen terug bij een volledig herstel.
 
-Emoji's, stickers, geluiden en afbeeldingen van de server komen alleen terug bij een volledig herstel.
+<details>
+<summary>Zegt het voorbeeld dat een item niet kan worden hersteld?</summary>
 
-### Wat de voorvertoning meldt {#blocked}
-
-Voordat er iets start, zegt de voorvertoning wat niet kan:
-
-- een rol boven de rol van RaidProtect kan niet opnieuw worden aangemaakt, gewijzigd of verwijderd. Verplaats de rol van RaidProtect omhoog en klik dan op “**Vernieuwen**”;
-- een rol boven je hoogste rol kan niet door jou opnieuw worden aangemaakt, gewijzigd of verwijderd. De eigenaar van de server, of een lid dat hoger staat, kan dat wel;
-- de rollen van RaidProtect houden hun huidige machtigingen en worden nooit verwijderd;
-- de rol van een bot, een integratie of de boosts wordt niet opnieuw aangemaakt: alleen Discord maakt die;
-- een communityserver houdt altijd zijn regelskanaal en zijn updateskanaal;
-- RaidProtect geeft geen machtiging die het zelf niet heeft, en haalt geen machtiging weg die het niet heeft;
-- als kanalen “**Machtigingen beheren**” instellen in hun overrides, heeft RaidProtect de machtiging “**Beheerder**” nodig: Discord laat dat alleen aan een beheerder over. Geef die aan de rol van RaidProtect in Serverinstellingen > Rollen en start de voorvertoning daarna opnieuw.
-
-De voorvertoning waarschuwt ook wanneer een opnieuw aangemaakte of gewijzigde rol gevaarlijke machtigingen gaat krijgen, en vooral wanneer **alle leden van de server** (@everyone) ze krijgen. Ga alleen door als je weet waar die machtigingen vandaan komen.
-
-Het meldt ook wanneer een opnieuw aangemaakt kanaal leeg zal zijn, en welke instellingen van RaidProtect meegaan met wat opnieuw wordt aangemaakt.
-
-### De instellingen van RaidProtect gaan mee {#rewire}
-
-Wanneer een kanaal of een rol die RaidProtect gebruikt opnieuw wordt aangemaakt, gaat de instelling die ernaar verwees over op de nieuwe versie: jailrol of mute-rol van de [sancties](./sanctions.mdx), kanalen van de [logs](./logs.md), kanaal en rol van de [captcha](./captcha.md), rollen en kanalen die door de [anti-spam](./anti-spam.mdx) en de [automod](./automod.md) worden genegeerd, en de andere. Het resultaat zegt hoeveel instellingen zijn meegegaan.
-
-Als het captchakanaal was verdwenen, is de captcha uitgeschakeld: schakel hem weer in via `/settings`.
-
-### Tijdens het herstel {#progress}
-
-RaidProtect doet ongeveer één wijziging per seconde, stap voor stap: rollen, categorieën en kanalen, kanaalmachtigingen, volgorde, serverinstellingen, dan emoji's, stickers en geluiden. Het herstel gaat door als je het bericht sluit. De samenvatting komt in het bericht (uiterlijk na 14 minuten) en in het kanaal van de [logs van RaidProtect](./moderation.mdx#logs), met het detail van wat er is gedaan: rollen en kanalen die opnieuw zijn aangemaakt, teruggezet of verwijderd, volgorde hersteld…
-
-- “**Herstelling annuleren**” stopt het. Wat al is gedaan, blijft.
-- Per server kan er maar één herstel tegelijk lopen.
-- De herstellen gaan door een gedeelde wachtrij, waarin Premium-servers voorrang krijgen.
-- Zonder Premium kan er elke 10 minuten één herstel. Met [Premium](/nl/premium) hoef je niet te wachten.
-
-Als Discord meerdere wijzigingen na elkaar weigert (bijvoorbeeld omdat RaidProtect een machtiging is afgenomen), stopt het herstel. Het resultaat toont de mislukkingen en hun reden: los op wat blokkeert en start de voorvertoning opnieuw om te zien wat er nog over is.
-
-## 🔐 Wie mag herstellen {#access}
-
-Een herstel maakt kanalen en rollen opnieuw aan, wijzigt of verwijdert ze. Standaard kan **alleen de eigenaar van de server** er een starten.
-
-De eigenaar kan het openstellen voor beheerders via “**Wie mag herstellen**”, in `/backup`:
-
-| Keuze | Wie herstelt |
+| Wat het blokkeert | Wat je moet doen |
 | --- | --- |
-| **Alleen de eigenaar** | Niemand anders dan de eigenaar. Dit is de standaardinstelling. |
-| **Beheerders** | De eigenaar en alle beheerders van de server. |
+| De rol staat boven die van RaidProtect | Zet de rol van RaidProtect hoger en klik dan op “**Vernieuwen**”. |
+| De rol staat boven die van jou | Vraag het aan de eigenaar, of aan een lid dat hoger staat. |
+| RaidProtect heeft de machtiging niet die het moet teruggeven | Geef die machtiging aan de rol van RaidProtect. |
+| Een kanaal stelt “**Machtigingen beheren**” in | Geef RaidProtect de machtiging “**Beheerder**”: Discord eist dat. |
+| Het is de rol van een bot of van de boosts | Niets: alleen Discord kan die opnieuw aanmaken. |
+
+RaidProtect verwijdert nooit zijn eigen rollen, en ook niet het regelkanaal en het updatekanaal van een communityserver.
+
+</details>
+
+<details>
+<summary>Spreekt het voorbeeld van gevaarlijke machtigingen?</summary>
+
+Een rol krijgt gevoelige machtigingen, soms zelfs **alle leden van de server** (@everyone). Ga alleen door als je weet waar ze vandaan komen.
+
+</details>
+
+<details>
+<summary>Is een emoji of een afbeelding niet teruggekomen?</summary>
+
+RaidProtect kopieert geen afbeeldingen. Ze komen terug zolang Discord het originele bestand bewaart. Anders staat het in het resultaat.
+
+</details>
+
+## ⏳ Tijdens de actie {#progress}
+
+RaidProtect doet de wijzigingen één voor één. Je kunt het bericht sluiten: alles gaat door, en de samenvatting komt in de [logs van RaidProtect](./moderation.mdx#logs). Je kunt ook annuleren, maar wat al is gedaan, blijft zoals het is.
+
+<details>
+<summary>Waarom start het niet meteen?</summary>
+
+Per server loopt maar één actie tegelijk, en een wachtrij wordt gedeeld door alle servers. Een server die in één uur al veel wijzigingen heeft gedaan, wacht ook even: het scherm geeft het starttijdstip, en alles begint zonder dat je iets doet. [Premium](/nl/premium)-servers gaan voor en zijn sneller.
+
+</details>
+
+<details>
+<summary>Staan er mislukkingen in het resultaat?</summary>
+
+Het resultaat geeft de reden van elke mislukking. Los op wat het blokkeert en start het voorbeeld opnieuw: het toont alleen wat er nog te doen is.
+
+</details>
+
+### Je RaidProtect-instellingen gaan mee {#rewire}
+
+Is een logkanaal of een jailrol verwijderd en opnieuw aangemaakt? RaidProtect gebruikt de nieuwe versie, zonder dat je iets hoeft in te stellen. Eén uitzondering: als het kanaal van de [captcha](./captcha.md) was verdwenen, schakel je de captcha opnieuw in via `/settings`.
+
+## 🔐 Wie kan herstellen? {#access}
+
+Standaard kan **alleen de eigenaar van de server** herstellen, terugdraaien of een back-up verwijderen. Hij kan het in `/backup` > “**Wie kan herstellen**” voor alle beheerders toestaan.
+
+Beheerders kunnen altijd een back-up maken en de lijst met wijzigingen zien.
 
 :::warning
-Een gekaapt beheerdersaccount zou de server kunnen vervangen door een back-up. Stel het herstel alleen open voor beheerders die je vertrouwt.
+Een gekaapt beheerdersaccount zou de hele server kunnen vervangen. Open het herstellen alleen als je elke beheerder vertrouwt.
 :::
 
-Wie een back-up kan herstellen, is ook de enige die hem kan verwijderen.
+## 📜 Geschiedenis {#history}
 
-## 📜 Geschiedenis van de herstellingen {#history}
-
-De knop “**Geschiedenis**” van `/backup` toont de laatste 10 herstellen van de server, van de meest recente naar de oudste: de gebruikte back-up en modus, het aantal gemaakte wijzigingen en mislukkingen, wie het herstel startte en wanneer.
-
-Elk herstel heeft een id (zoals `r_8KQ2ZD`), die terugkomt in de reden van de wijzigingen in het auditlog van Discord.
-
-De [logs van de server](./logs.md) noteren elke back-up die wordt gemaakt of verwijderd. Herstellen gaan naar het kanaal van de [logs van RaidProtect](./moderation.mdx#logs).
+De knop “**Geschiedenis**” in `/backup` toont de laatste 10 herstelacties en terugdraaiacties: wie, wanneer en het resultaat. De [logs van de server](./logs.md) noteren ook elke back-up die wordt gemaakt of verwijderd.

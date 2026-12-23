@@ -649,10 +649,6 @@
   "mockup.thread.messages": {
     "message": "{count} съобщения"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "Версия",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "communities.tabs.security": {
     "message": "Сигурност",
     "description": "Carousel tab label: base security universe"
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "Отделно действие за всеки вид връзка"
+  },
+  "experimentCard.title": {
+    "message": "Мнението ти е важно"
+  },
+  "experimentCard.cta": {
+    "message": "Дай мнение"
+  },
+  "premiumPromo.title": {
+    "message": "Повече възможности с Premium"
+  },
+  "premiumPromo.cta": {
+    "message": "Открий Premium"
+  },
+  "premiumPromo.only": {
+    "message": "Само за Premium сървъри"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "Добавена роля"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "Изтрит емотикон"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "Изтрита категория"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "Категория за пресъздаване, с 2 канала"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "Изтрит канал"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "Канал за пресъздаване в {category}"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "Променена роля"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "Разрешения"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "Роля за връщане както е била"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "Създаден канал"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "Канал за изтриване"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "Променен канал"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "Канал за връщане както е бил"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "`1` × **{kind}** за отмяна"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- Изтрити канали: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- Пресъздадени категории: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- Пресъздадени канали: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- Пресъздадени емоджита: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- Канали, върнати както са били: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- Роли, върнати както са били: `{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- Отмяна на „{kind}“: `1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "Пресъздаденият канал е празен: съобщенията не се пазят."
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "Настройките на RaidProtect, които сочеха към пресъздаден канал или роля, ще го следват."
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "Изображението или звукът се връщат, докато Discord пази файла им. Иначе резултатът го казва."
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "Отвори"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "Филтър по член"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "От {from}"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "Филтър по период"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "От 1 час"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "От 6 часа"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "От 24 часа"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "Избери дати…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "Сървър"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "Канали и нишки"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "Роли"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "Емоджита, стикери и звуци"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "Webhooks, AutoMod и ботове"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "Членове"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "Покани и събития"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "Филтър по тип"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "Резервни копия"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "Резервното копие запазва структурата на сървъра в даден момент: категории, канали, роли, специфични права, настройки, емоджита, стикери и звуци. Можеш да го възстановиш, като пресъздадеш липсващото или като замениш сървъра."
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "История"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "Ръчни резервни копия"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1` **резервно копие** от 1"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0` **резервно копие** от 1"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "Създай"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "Без премиум: едно копие. {premium} С премиум: пет."
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **канала** · `18` **роли**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "Автоматично резервно копие"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "Състояние на сървъра към {date}"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "Няма засечени промени през последните 2 дни"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "Винаги налично без нищо да правиш: RaidProtect пази състоянието на сървъра отпреди 2 дни, после всяка промяна оттогава, която може да отмени една по една или член по член. {premium} С премиум: 30 дни."
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "Кой може да възстановява"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "Само собственикът, {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "Собственикът и администраторите"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "От това резервно копие"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "Няма промени"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "Възстанови"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**Съдържание** `6` **категории** · `42` **канала**\n`18` **роли** · `57` **специфични права**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "Няма засечени промени с тези филтри."
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "Няма засечени промени през последните 2 дни."
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "Автоматично резервно копие"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "Връщане назад"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "Виж промените"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**Състояние на сървъра към** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "RaidProtect го придвижва всеки ден с промените, които излизат от историята. Не се брои в лимита ти."
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "Преименувай"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "Изтрий"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**Създадено** {date}\n**Създадено от** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "Изтриване на резервно копие „{name}“"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "Създадено {date} от {creator}, съдържа `42` **канала** и `18` **роли**."
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "Изтритото резервно копие не може да се върне."
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "Запази копието"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "Отменено от {member}"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "Няма засечени промени от {member} с тези филтри."
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "Връщане назад"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "Тук са изброени всички промени по сървъра, от най-новата към най-старата. Избери кои да се отменят: RaidProtect връща сървъра както е бил преди тях."
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "Без премиум: история за 2 дни. {premium} С премиум: 30 дни."
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "Избери промените за отмяна"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "Няма избрани промени."
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "Избери всички"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "Махни всички"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "Виж прегледа"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "Преглед"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "За да върнем сървъра както е бил преди:"
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "Върни назад"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "Остави сървъра както е"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "Връщане назад"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "За да върнем сървъра както е бил преди:"
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "Изтритият канал губи съобщенията си, а изтритата роля се отнема от членовете си: това не може да се върне."
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "Връщането назад приключи"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "Пресъздай липсващото"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "Нищо не се изтрива и не се преименува."
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "Пресъздава липсващото и не пипа нищо друго."
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "Всичко липсващо се пресъздава. Избери роля, канал или категория, за да възстановиш само тях."
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "Пресъздай и върни както е било"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "Преименува и пренарежда, нищо не изтрива."
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "Пресъздава липсващото и връща съществуващото както е в резервното копие (имена, права, ред, настройки на сървъра), без да изтрива нищо."
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "Всичко липсващо се пресъздава, а всичко променено се връща както е било. Избери роля, канал или категория, за да възстановиш само тях."
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "Замени сървъра"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "Изтрива, преименува и пренарежда."
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "Изравнява сървъра с резервното копие: изтрива, преименува и пренарежда."
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "Целият сървър се изравнява. Избери роля, канал или категория, за да възстановиш само тях."
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **автоматично резервно копие** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- резервно копие **{name}** от {date} (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` елемента са вече на място."
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "Създаденото след резервното копие се запазва: `1` канал, `0` роля."
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "Замени сървъра"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "Режим"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "Елементи"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "Избери какво да се възстанови"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "Възстанови всичко"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "Замяна на сървъра с автоматичното резервно копие"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "Възстановяване на част от автоматичното резервно копие"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "Замяна на сървъра с „{name}“"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "Възстановяване на част от „{name}“"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` елемента са вече идентични с резервното копие и няма да бъдат променяни."
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "Изтритият канал губи съобщенията си, а изтритата роля се отнема от членовете си. Тази замяна не може да се отмени."
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "Възстановяването приключи"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "Резервни копия"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "Възстановявания"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "Последните възстановявания на този сървър, от най-новото към най-старото. RaidProtect пази последните 10."
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "Връщане назад"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "пресъздаване и връщане както е било"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "`11` **направени промени**, `1` **грешка**."
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "Нов преглед"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "Автоматично резервно копие"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "пресъздаване на липсващото, частично"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "Кой може да възстановява"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "Възстановяването пресъздава, променя или изтрива канали и роли. Избери кой може да стартира такова: изборът е твой като собственик на сървъра. Създаването, преименуването и изтриването на резервно копие остава достъпно за всеки, който може да използва {backup} или {settings}: администраторите по подразбиране или членовете, избрани в Настройки на сървъра > Интеграции."
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "Кой може да възстановява"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "Само собственикът"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "Никой друг освен теб не възстановява."
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "Администраторите"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "Всеки администратор на сървъра може да възстановява."
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "Никой друг освен теб не може да възстановява резервно копие на този сървър."
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "Пробит администраторски акаунт би могъл да замени сървъра с резервно копие."
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "Изборът е записан."
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "За потвърждение препиши името на сървъра: **{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "Име на сървъра"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "Възстановяване на част от сървъра"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "Замяна на сървъра"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "Създаване на резервно копие"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "Резервното копие запазва категориите, каналите, ролите, специфичните права, настройките, емоджитата, стикерите и звуците на сървъра. Не запазва нито съобщения, нито членове."
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "Име"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "Остави празно за името „Резервно копие“: датата му винаги се показва до него."
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "Преименуване на копието"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "Име"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "Избор на дати"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "Датите се четат по времето на сървъра: **{zone}**. Задава се в {command}."
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "От"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "Напр. 14 Dec 18:00, yesterday 6pm, 3 hours ago. Празно: от началото на историята."
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "До"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "Празно: до сега."
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "Връщане назад"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "Резервно копие `{id}` е създадено."
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "Резервно копие `{id}` е изтрито."
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} промяна"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} промени"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} промени"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} промени"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "`{count}` **промяна** за отмяна"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "`{count}` **промени** за отмяна"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "`{count}` **промени** за отмяна"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "`{count}` **промени** за отмяна"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **създаден канал**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **създадени канала**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **създадени канала**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **създадени канала**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **изтрит канал**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **изтрити канала**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **изтрити канала**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **изтрити канала**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **променен канал**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **променени канала**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **променени канала**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **променени канала**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **променена роля**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **променени роли**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **променени роли**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **променени роли**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **променена емоджи, стикер или звук**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **променени емоджита, стикери или звукове**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **променени емоджита, стикери или звукове**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **променени емоджита, стикери или звукове**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **промяна** · последната {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **промени** · последната {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **промени** · последната {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **промени** · последната {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "`{count}` **промяна отговаря** на филтрите ти."
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "`{count}` **промени отговарят** на филтрите ти."
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "`{count}` **промени отговарят** на филтрите ти."
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "`{count}` **промени отговарят** на филтрите ти."
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "`{count}` **засечена промяна**. Избери член, период, вид промяна или всичките три наведнъж."
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "`{count}` **засечени промени**. Избери член, период, вид промяна или всичките три наведнъж."
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "`{count}` **засечени промени**. Избери член, период, вид промяна или всичките три наведнъж."
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "`{count}` **засечени промени**. Избери член, период, вид промяна или всичките три наведнъж."
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "`{count}` **избрана промяна**."
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "`{count}` **избрани промени**."
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "`{count}` **избрани промени**."
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "`{count}` **избрани промени**."
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- връщане назад на `{count}` промяна"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- връщане назад на `{count}` промени"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- връщане назад на `{count}` промени"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- връщане назад на `{count}` промени"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{count}` **отменена промяна** от `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{count}` **отменени промени** от `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{count}` **отменени промени** от `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{count}` **отменени промени** от `{picked}`."
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "`{count}` **елемент** за пресъздаване от `{all}` липсващи."
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "`{count}` **елемента** за пресъздаване от `{all}` липсващи."
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "`{count}` **елемента** за пресъздаване от `{all}` липсващи."
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "`{count}` **елемента** за пресъздаване от `{all}` липсващи."
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "`{count}` **промяна** от `{all}`, които биха върнали целия сървър както е бил."
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "`{count}` **промени** от `{all}`, които биха върнали целия сървър както е бил."
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "`{count}` **промени** от `{all}`, които биха върнали целия сървър както е бил."
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "`{count}` **промени** от `{all}`, които биха върнали целия сървър както е бил."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "`{count}` **промяна** от `{all}`, които биха изравнили целия сървър."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "`{count}` **промени** от `{all}`, които биха изравнили целия сървър."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "`{count}` **промени** от `{all}`, които биха изравнили целия сървър."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "`{count}` **промени** от `{all}`, които биха изравнили целия сървър."
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "`{count}` **елемент** за пресъздаване от `{saved}` запазени."
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "`{count}` **елемента** за пресъздаване от `{saved}` запазени."
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "`{count}` **елемента** за пресъздаване от `{saved}` запазени."
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "`{count}` **елемента** за пресъздаване от `{saved}` запазени."
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "`{count}` **промяна** за връщане на сървъра към `{saved}` запазени елемента, без нищо да се изтрива."
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "`{count}` **промени** за връщане на сървъра към `{saved}` запазени елемента, без нищо да се изтрива."
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "`{count}` **промени** за връщане на сървъра към `{saved}` запазени елемента, без нищо да се изтрива."
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "`{count}` **промени** за връщане на сървъра към `{saved}` запазени елемента, без нищо да се изтрива."
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "`{count}` **промяна** за изравняване на сървъра с `{saved}` запазени елемента."
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "`{count}` **промени** за изравняване на сървъра с `{saved}` запазени елемента."
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "`{count}` **промени** за изравняване на сървъра с `{saved}` запазени елемента."
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "`{count}` **промени** за изравняване на сървъра с `{saved}` запазени елемента."
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "Пресъздай {count} елемент"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "Пресъздай {count} елемента"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "Пресъздай {count} елемента"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "Пресъздай {count} елемента"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "Приложи {count} промяна"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "Приложи {count} промени"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "Приложи {count} промени"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "Приложи {count} промени"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "`{count}` избран елемент от `{all}`: останалата част от сървъра не се пипа."
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "`{count}` избрани елемента от `{all}`: останалата част от сървъра не се пипа."
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "`{count}` избрани елемента от `{all}`: останалата част от сървъра не се пипа."
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "`{count}` избрани елемента от `{all}`: останалата част от сървъра не се пипа."
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **промяна**:"
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **промени**:"
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **промени**:"
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **промени**:"
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "`{count}` **направена промяна**."
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "`{count}` **направени промени**."
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "`{count}` **направени промени**."
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "`{count}` **направени промени**."
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "`{count}` **направена промяна**."
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "`{count}` **направени промени**."
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "`{count}` **направени промени**."
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "`{count}` **направени промени**."
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "`{count}` **категория** за пресъздаване"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "`{count}` **категории** за пресъздаване"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "`{count}` **категории** за пресъздаване"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "`{count}` **категории** за пресъздаване"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "`{count}` **канал** за пресъздаване"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "`{count}` **канала** за пресъздаване"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "`{count}` **канала** за пресъздаване"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "`{count}` **канала** за пресъздаване"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "`{count}` **емоджи** за пресъздаване"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "`{count}` **емоджита** за пресъздаване"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "`{count}` **емоджита** за пресъздаване"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "`{count}` **емоджита** за пресъздаване"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "`{count}` **канал** за връщане както са били"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "`{count}` **канала** за връщане както са били"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "`{count}` **канала** за връщане както са били"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "`{count}` **канала** за връщане както са били"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "`{count}` **роля** за връщане както са били"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "`{count}` **роли** за връщане както са били"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "`{count}` **роли** за връщане както са били"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "`{count}` **роли** за връщане както са били"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "`{count}` **канал** за изтриване"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "`{count}` **канала** за изтриване"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "`{count}` **канала** за изтриване"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "`{count}` **канала** за изтриване"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "Потвърди"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "Общност"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "общ"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "обяви"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "Член"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "турнир"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "правила"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "Преди събитието"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "yesterday 6pm"
   }
 }

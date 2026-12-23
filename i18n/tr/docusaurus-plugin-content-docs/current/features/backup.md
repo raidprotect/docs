@@ -1,129 +1,213 @@
 ---
 title: Yedekler
-description: "RaidProtect yedekleri Discord sunucunuzun yapısını (kanallar, roller, izinler, ayarlar, emojiler) dondurur ve bir raidden ya da bir hatadan sonra birkaç tıkla geri yükler."
+description: "RaidProtect ile Discord sunucunuzu yedekleyin (kanallar, roller, izinler, ayarlar, emojiler), bir raidden sonra geri yükleyin ve bir üyenin yaptığı değişiklikleri birkaç tıkla geri alın."
 ---
 
-Bir **yedek**, sunucunuzun yapısını belli bir anda dondurur: kategoriler, kanallar, roller, kanal izinleri, sunucu ayarları, emojiler, çıkartmalar ve sesler. Bir raidden, ele geçirilmiş bir yetkili hesabından ya da yanlış bir işlemden sonra yedeği Discord'dan geri yüklersiniz: RaidProtect eksik olanı yeniden oluşturur ya da tüm sunucuyu eski haline getirir.
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-## ⚙️ Yedekleri açın {#open}
+Bir raid, ele geçirilmiş bir yetkili hesabı ya da yanlış bir işlem mi? `/backup` ile sunucunuzu her şeyi elle yeniden yapmadan eski haline getirirsiniz.
 
-1. `/backup` komutunu çalıştırın ya da [`/settings` komutunu](../setup.md#settings) ve ardından “**Araçlar**” sekmesini açın.
-2. `/settings` içinde “**Yedekler**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+| Durumunuz | Yapmanız gereken |
+| --- | --- |
+| Bir üye her şeyi bozdu ya da bir kanal yanlışlıkla silindi | [Geri dönün](#undo): yalnızca seçtiğiniz değişiklikler geri alınır. |
+| Sunucunun tamamı etkilendi | [Bir yedeği geri yükleyin](#restore): sunucu belirli bir günün haline döner. |
+| Büyük bir değişiklik hazırlıyorsunuz | Başlamadan önce [bir yedek oluşturun](#create). |
 
-Menü sunucunun yedeklerini listeler: her biri için adı, tarihi, kanal ve rol sayısı, kimliği (`b_4J3` gibi) ve onu oluşturan kişi. Sunucu o günden beri değiştiyse bir yedeğin adının ardından bir simge gelir. Menü ayrıca [kimlerin geri yükleyebileceğini](#access) ve [geri yükleme geçmişini](#history) gösterir.
+## ❓ Nasıl çalışır? {#working}
 
-Bir yedeği oluşturmak ve yeniden adlandırmak için “**Yönetici**” izni gerekir. Silmek ise onu [geri yükleyebilenlere](#access) ayrılmıştır.
+RaidProtect sizin için iki şeyi saklar, hiçbir şeyi etkinleştirmenize gerek yoktur:
+
+- **Sunucunun 2 gün önceki hali**: bu, [otomatik yedektir](#automatic).
+- **O günden beri yapılan her değişiklik**, yapanın adı ve tarihiyle: [geri dönmeyi](#undo) mümkün kılan budur.
+
+Buna kendi yedeklerinizi ekleyebilirsiniz. RaidProtect hiçbir şeyi kendiliğinden geri yüklemez: bir **önizleme** nelerin değişeceğini gösterir ve siz onaylamadan hiçbir şey değişmez.
+
+Her şey `/backup` içinde ya da `/settings` > Araçlar > Yedekler bölümünde yapılır. Denemek için düğmelere tıklayın:
+
+<Settings start="backup" />
 
 ## 💾 Yedek oluşturun {#create}
 
 1. `/backup` içinde “**Oluştur**” düğmesine tıklayın.
-2. Ona bir ad verin ya da “Yedek” adını almasını istiyorsanız alanı boş bırakın: tarihi her zaman yanında görünür.
+2. Ona bir ad verin, ardından gönderin.
 
-Bir yedek, siz silene kadar saklanır.
+Yedek, siz silene kadar saklanır. **1 yedek** hakkınız var, <PremiumTag /> ile **5**.
 
-**Sınırlar:** Premium olmadan 1 yedek, [Premium](/tr/premium) ile 5 yedek. Sınıra ulaşınca, başka bir yedek oluşturmak için bir yedeği silin.
-
-| Yedekte saklananlar | Saklanmayanlar |
+| Yedeklenenler | Yedeklenmeyenler |
 | --- | --- |
-| Kategoriler ve kanallar, izinleriyle (overrides) birlikte | Mesajlar |
-| Roller, izinleri ve sıralarıyla birlikte | Üyeler ve rolleri |
-| Sunucu ayarları (ad, bildirimler, sistem kanalları…) | Sunucunun sahipliği |
-| Emojiler, çıkartmalar ve sesler | Discord'un artık saklamadığı dosyalar |
+| Kategoriler, kanallar ve izinleri | Mesajlar |
+| Roller, izinleri ve sıraları | Üyeler ve rolleri |
+| Sunucu ayarları | |
+| Emojiler, çıkartmalar ve sesler | |
 
-RaidProtect görselleri kopyalamaz: bir emoji, çıkartma, ses ya da sunucu simgesi, Discord asıl dosyasını sakladığı sürece geri gelir. Aksi halde geri yükleme sonucu bunu belirtir.
+### Bir yedeğin ayrıntısı {#card}
 
-## 🔎 Bir yedeğin ayrıntısı {#card}
+Bir yedeğin içeriğini ve sunucuda o günden beri nelerin değiştiğini görmek için “**Aç**” düğmesine tıklayın. “**…**” menüsü yedeği yeniden adlandırmanızı ya da silmenizi sağlar.
 
-Bir yedeğin tarihini, onu oluşturan kişiyi ve içeriğini (kategoriler, kanallar, roller) görmek için yanındaki “**Aç**” düğmesine tıklayın.
+## 🕒 Otomatik yedek {#automatic}
 
-“**Bu yedekten beri**” bölümü, o günden beri sunucuda neyin değiştiğini sayar: oluşturulan, silinen ya da değiştirilen kanallar ve roller, değiştirilen sunucu ayarları, değişen kanal ya da rol sıralaması, değiştirilen emojiler, çıkartmalar ve sesler.
+Sunucu başına bir tane vardır. Her gün ilerler; böylece hiç yedek oluşturmamış olsanız bile elinizde hep yakın tarihli bir hal bulunur.
 
-Üç düğme var:
+| | Premium olmadan | <PremiumTag /> |
+| --- | --- | --- |
+| Geri gidebileceğiniz süre | 2 gün | 30 gün |
 
-- “**Geri yükle**” [geri yükleme önizlemesini](#restore) “**Yeniden oluştur ve eski haline getir**” modunda açar. Geri yükleyemeyen bir üye nedenini yedeğin üstünde görür ve düğme gri olur.
-- “**Yeniden adlandır**” adını değiştirir.
-- “**Sil**” onaydan sonra yedeği kaldırır. Silinen bir yedek geri getirilemez. Bu düğme yalnızca geri yükleyebilenlerde vardır.
+- Yedek sınırınıza sayılmaz.
+- RaidProtect bir raid sırasında sunucudan atılırsa, onu yeniden davet ettiğinizde yedeği bulursunuz.
+
+<details>
+<summary>Menü neden “Hazırlanıyor” yazıyor?</summary>
+
+RaidProtect'i yeni eklediniz: sunucunuzu ilk kez kaydediyor. Bu arada yapılan değişiklikler zaten saklanıyor. Yedek, 2 gün (ya da 30 gün) geçtikten sonra ilerlemeye başlar.
+
+</details>
+
+## ⏪ Geri dönün {#undo}
+
+Geri dönüş **yalnızca seçtiğiniz değişiklikleri** geri alır. Sunucunun geri kalanına dokunulmaz.
+
+1. `/backup` içinde “**Otomatik yedek**” seçeneğini açın.
+2. Gerekirse üyeye, döneme ya da türe göre filtreleyin, ardından “**Değişiklikleri gör**” düğmesine tıklayın.
+3. Geri alınacak değişiklikleri işaretleyin. Bir filtre kullandıysanız bunlar zaten işaretlidir.
+4. Nelerin değişeceğini kontrol etmek için “**Önizlemeyi gör**” düğmesine tıklayın.
+5. “**Geri dön**” düğmesine tıklayın.
+
+<Settings start="backupAuto" />
+
+### Ele geçirilmiş bir hesaptan sonra {#undo-member}
+
+1. **Üyenin izinlerini kaldırın ya da onu yasaklayın.** Aksi halde RaidProtect onarırken yeniden başlayabilir.
+2. “**Üyeye göre filtrele**” menüsünde üyenin hesabını seçin.
+3. “**Döneme göre filtrele**” menüsünde her şeyin ne zaman başladığını belirtin.
+
+Üyenin o günden beri yaptığı her şey zaten işaretlidir: yalnızca önizlemeyi kontrol etmeniz kalır.
+
+### Filtreler {#undo-filters}
+
+Üç filtre birlikte kullanılabilir. Kesin bir dönem için “**Tarih seç…**” seçeneğine tıklayın ve `14/12 18:00` ya da `2026-12-14 18:00` yazın.
+
+Bir geri dönüş **en fazla 500 değişikliği** geri alır. Fazlası için ikinci bir geri dönüş başlatın ya da [bir yedeği geri yükleyin](#restore).
+
+### Nelerin geri alınabildiği {#undo-kinds}
+
+| Geri alınır | Geri alınmaz |
+| --- | --- |
+| Oluşturulan, silinen ya da değiştirilen kanallar, kategoriler ve roller | Silinen mesajlar |
+| Sunucu ayarları | Atılan ya da yasaklanan üyeler |
+| Emojiler, çıkartmalar, sesler, webhook'lar ve etkinlikler | Çıkarılan botlar ve entegrasyonlar |
+| Bir üyeye verilen ya da üyeden alınan roller, takma adlar | Silinen davetler, alt başlıklar ve AutoMod kuralları |
+| Eklenen botlar, davetler, alt başlıklar ve AutoMod kuralları | |
+
+:::warning
+Yeniden oluşturulan bir kanal **mesajları olmadan** geri gelir. Yeniden oluşturulan bir webhook'un adresi değişir: eski adresi kullandığınız her yerde yenisiyle değiştirin.
+:::
+
+<details>
+<summary>İşaretlediğim bir değişiklik önizlemede yok mu?</summary>
+
+Önizleme, kaç değişikliğin dışarıda bırakıldığını ve nedenini belirtir:
+
+- sunucu zaten eski halindedir;
+- değiştirilen kanal ya da rol artık yoktur: onu geri getirmek için silinmesini de işaretleyin;
+- rol, RaidProtect'in rolünün üzerindedir: RaidProtect'in rolünü yukarı taşıyın, ardından “**Yenile**” düğmesine tıklayın;
+- geri almak için gereken bilgiler eksiktir.
+
+</details>
+
+<details>
+<summary>Değişiklik listesi boş mu?</summary>
+
+RaidProtect değişiklikleri Discord'un denetim kaydından okur: “**Denetim Kaydını Görüntüle**” iznine ihtiyacı vardır. [Logları](./logs.md) etkinleştirmeniz gerekmez.
+
+</details>
 
 ## ♻️ Bir yedeği geri yükleyin {#restore}
 
-Geri yükleme her zaman bir **önizleme** ile başlar: RaidProtect sunucuyu yedekle karşılaştırır ve hiçbir şeyi değiştirmeden yapacaklarını listeler.
+1. `/backup` içinde bir yedeğin yanındaki “**Aç**” düğmesine, ardından “**Geri yükle**” düğmesine tıklayın.
+2. Bir [mod](#modes) seçin.
+3. Önizlemeyi okuyun, ardından onaylayın.
 
-### Üç mod {#modes}
+<Settings start="backupRestore" />
 
-Modu önizlemedeki “**Mod**” menüsünden seçin:
+### Hangi modu seçmeli? {#modes}
 
-| Mod | RaidProtect ne yapar |
-| --- | --- |
-| **Eksik olanı yeniden oluştur** | Silinen kategorileri, kanalları, rolleri, emojileri, çıkartmaları ve sesleri yeniden oluşturur. Hiçbir şey silinmez ya da yeniden adlandırılmaz: yedekten sonra oluşturulanlar korunur. |
-| **Yeniden oluştur ve eski haline getir** | Eksik olanı yeniden oluşturur ve var olanı yedekteki haline getirir: adlar, izinler, kanalların ve rollerin sırası, sunucu ayarları. Hiçbir şey silinmez. |
-| **Sunucuyu değiştir** | Sunucuyu yedeğe eşitler: eksik olanı yeniden oluşturur, değiştirilenleri eski haline getirir, sonradan oluşturulanları siler ve kanalların ile rollerin sırasını geri getirir. Sunucunun simgesi, afişi ve görselleri de geri gelir. |
+| Mod | Eksik olanı yeniden oluşturur | Değişen şeyi eski haline getirir | Yeni olanı siler |
+| --- | :---: | :---: | :---: |
+| **Eksikleri yeniden oluştur** | ✅ | ❌ | ❌ |
+| **Yeniden oluştur ve eski haline getir** | ✅ | ✅ | ❌ |
+| **Sunucuyu değiştir** | ✅ | ✅ | ✅ |
 
-Sunucuyu değiştirmek için sunucunun adını yeniden yazın, ardından “**Onayla**” düğmesine ya da vazgeçmek için “**Sunucuyu olduğu gibi bırak**” düğmesine tıklayın.
+Emin değilseniz “**Yeniden oluştur ve eski haline getir**” modunu tutun: hiçbir şey silinmez.
 
 :::danger
-Bir değiştirme geri alınamaz. Silinen bir kanal mesajlarını kaybeder, silinen bir rol de üyelerinden alınır.
+“**Sunucuyu değiştir**” geri alınamaz. Silinen bir kanal mesajlarını kaybeder, silinen bir rol de üyelerinden alınır. Bu yüzden RaidProtect başlamadan önce sunucunun adını yeniden yazmanızı ister.
 :::
 
 ### Yalnızca bir kısmını geri yükleyin {#partial}
 
-Önizlemede “**Öğeler**” menüsü, geri yüklemeyi seçtiğiniz rollerle, kanallarla ve kategorilerle sınırlar. Bir kanal kategorisini de beraberinde getirir. Sunucunun geri kalanına dokunulmaz.
+Önizlemede “**Öğeler**” menüsü yalnızca belirli rolleri, kanalları ya da kategorileri seçmenizi sağlar. Sunucunun emojileri, çıkartmaları, sesleri ve görselleri yalnızca tam bir geri yüklemeyle geri gelir.
 
-Emojiler, çıkartmalar, sesler ve sunucu görselleri yalnızca tam bir geri yüklemeyle geri gelir.
+<details>
+<summary>Önizleme bir öğenin geri yüklenemeyeceğini mi söylüyor?</summary>
 
-### Önizlemenin bildirdikleri {#blocked}
-
-Herhangi bir şeyi başlatmadan önce önizleme, nelerin yapılamayacağını söyler:
-
-- RaidProtect'in rolünün üstündeki bir rol yeniden oluşturulamaz, değiştirilemez ya da silinemez. RaidProtect'in rolünü yükseltin, ardından “**Yenile**” düğmesine tıklayın;
-- en yüksek rolünüzün üstündeki bir rol sizin tarafınızdan yeniden oluşturulamaz, değiştirilemez ya da silinemez. Bunu sunucu sahibi ya da daha yukarıda yer alan bir üye yapabilir;
-- RaidProtect'in rolleri mevcut izinlerini korur ve hiçbir zaman silinmez;
-- bir botun, bir entegrasyonun ya da boostların rolü yeniden oluşturulamaz: onu yalnızca Discord oluşturur;
-- bir topluluk sunucusu kurallar kanalını ve güncellemeler kanalını her zaman korur;
-- RaidProtect kendisinde olmayan bir izni veremez ve kendisinde olmayan bir izni geri alamaz;
-- kanallar izinlerinde (overrides) “**İzinleri Yönet**” iznini ayarlıyorsa RaidProtect'in “**Yönetici**” iznine ihtiyacı vardır: Discord bunu yalnızca bir yöneticiye izin verir. Bu izni Sunucu Ayarları > Roller bölümünden RaidProtect'in rolüne verin, ardından önizlemeyi yeniden başlatın.
-
-Önizleme ayrıca yeniden oluşturulan ya da değiştirilen bir rol tehlikeli izinler alacaksa, özellikle de bu izinleri **sunucunun tüm üyeleri** (@everyone) alıyorsa uyarır. Yalnızca bu izinlerin nereden geldiğini biliyorsanız devam edin.
-
-Ayrıca yeniden oluşturulan bir kanalın boş olacağını ve yeniden oluşturulanları hangi RaidProtect ayarlarının izleyeceğini de söyler.
-
-### RaidProtect ayarları takip eder {#rewire}
-
-RaidProtect'in kullandığı bir kanal ya da rol yeniden oluşturulduğunda, onu hedefleyen ayar yeniden oluşturulan sürüme geçer: [yaptırımların](./sanctions.mdx) jail rolü ya da mute rolü, [logların](./logs.md) kanalları, [captcha](./captcha.md) kanalı ve rolü, [anti-spam](./anti-spam.mdx) ile [automod](./automod.md) tarafından yok sayılan roller ve kanallar, ve diğerleri. Sonuç kaç ayarın takip ettiğini söyler.
-
-Captcha kanalı silinmişse captcha kapanmıştır: `/settings` içinden yeniden açın.
-
-### Geri yükleme sırasında {#progress}
-
-RaidProtect saniyede yaklaşık bir değişiklik yapar, adım adım: roller, kategoriler ve kanallar, kanal izinleri, sıralama, sunucu ayarları, ardından emojiler, çıkartmalar ve sesler. Mesajı kapatsanız bile geri yükleme devam eder. Özet mesajda (en fazla 14 dakika içinde) ve [RaidProtect loglarının](./moderation.mdx#logs) kanalında, yapılanların ayrıntısıyla birlikte yer alır: yeniden oluşturulan, eski haline getirilen ya da silinen roller ve kanallar, geri getirilen sıralama…
-
-- “**Geri yüklemeyi iptal et**” onu durdurur. Önceden yapılanlar olduğu gibi kalır.
-- Sunucu başına aynı anda tek bir geri yükleme.
-- Geri yüklemeler ortak bir kuyruktan geçer ve Premium sunucular öne geçer.
-- Premium olmadan 10 dakikada bir geri yükleme. [Premium](/tr/premium) ile bekleme yok.
-
-Discord art arda birkaç değişikliği reddederse (örneğin RaidProtect'ten bir izin alınmışsa), geri yükleme durur. Sonuç hataları ve nedenlerini listeler: engelleyen şeyi düzeltin, ardından kalanları bulmak için önizlemeyi yeniden başlatın.
-
-## 🔐 Kimler geri yükleyebilir {#access}
-
-Bir geri yükleme kanalları ve rolleri yeniden oluşturur, değiştirir ya da siler. Varsayılan olarak yalnızca **sunucu sahibi** bir geri yükleme başlatabilir.
-
-Sahip, `/backup` içinde “**Kimler geri yükleyebilir**” bölümünden bunu yöneticilere açabilir:
-
-| Seçenek | Kim geri yükler |
+| Engelleyen | Yapılacak |
 | --- | --- |
-| **Yalnızca sahip** | Sahipten başka kimse. Varsayılan ayar budur. |
-| **Yöneticiler** | Sahip ve sunucunun tüm yöneticileri. |
+| Rol, RaidProtect'in rolünün üzerinde | RaidProtect'in rolünü yukarı taşıyın, ardından “**Yenile**” düğmesine tıklayın. |
+| Rol sizin rolünüzün üzerinde | Sunucu sahibinden ya da daha yukarıdaki bir üyeden isteyin. |
+| RaidProtect'in geri verilecek izni yok | Bu izni RaidProtect'in rolüne verin. |
+| Bir kanal “**İzinleri Yönet**” iznini ayarlıyor | RaidProtect'e “**Yönetici**” iznini verin: Discord bunu gerektirir. |
+| Bir botun ya da boost'ların rolü | Yapılacak bir şey yok: yalnızca Discord yeniden oluşturabilir. |
+
+RaidProtect kendi rollerini, ayrıca topluluk sunucusundaki kurallar ve güncellemeler kanalını asla silmez.
+
+</details>
+
+<details>
+<summary>Önizleme tehlikeli izinlerden mi söz ediyor?</summary>
+
+Bir rol hassas izinler alacak, hatta bazen **sunucunun tüm üyeleri** (@everyone) alacak. Bu izinlerin nereden geldiğini biliyorsanız devam edin.
+
+</details>
+
+<details>
+<summary>Bir emoji ya da görsel geri gelmedi mi?</summary>
+
+RaidProtect görselleri kopyalamaz. Discord özgün dosyayı sakladığı sürece görseller geri gelir. Aksi halde sonuç bunu belirtir.
+
+</details>
+
+## ⏳ İşlem sırasında {#progress}
+
+RaidProtect değişiklikleri tek tek yapar. Mesajı kapatabilirsiniz: her şey sürer ve özet [RaidProtect loglarına](./moderation.mdx#logs) gelir. İşlemi iptal de edebilirsiniz, ancak yapılanlar yapılmış kalır.
+
+<details>
+<summary>İşlem neden hemen başlamıyor?</summary>
+
+Sunucu başına aynı anda yalnızca bir işlem çalışır ve tüm sunucular ortak bir kuyruğu paylaşır. Bir saat içinde çok fazla değişiklik yapmış bir sunucu da biraz bekler: ekran başlama saatini verir ve her şey sizsiz başlar. [Premium](/tr/premium) sunucular öne geçer ve daha hızlı ilerler.
+
+</details>
+
+<details>
+<summary>Sonuçta başarısız olanlar mı var?</summary>
+
+Sonuç, her başarısızlığın nedenini verir. Engelleyen şeyi düzeltin, ardından önizlemeyi yeniden başlatın: yalnızca yapılacak kalanları gösterir.
+
+</details>
+
+### RaidProtect ayarlarınız takip eder {#rewire}
+
+Silinip yeniden oluşturulan bir log kanalı ya da jail rolü mü var? RaidProtect, hiçbir ayar yapmanız gerekmeden yenisini kullanır. Tek istisna: [captcha](./captcha.md) kanalı kaybolmuşsa `/settings` içinde captcha'yı yeniden etkinleştirin.
+
+## 🔐 Kimler geri yükleyebilir? {#access}
+
+Varsayılan olarak yalnızca **sunucu sahibi** bir yedeği geri yükleyebilir, geri dönüş yapabilir ya da silebilir. `/backup` > “**Kim geri yükleyebilir**” bölümünden tüm yöneticilere izin verebilir.
+
+Yöneticiler her zaman bir yedek oluşturabilir ve değişiklik listesini görebilir.
 
 :::warning
-Ele geçirilmiş bir yönetici hesabı sunucuyu bir yedekle değiştirebilir. Geri yüklemeyi yalnızca güvendiğiniz yöneticilere açın.
+Ele geçirilmiş bir yönetici hesabı sunucunun tamamını değiştirebilir. Geri yüklemeyi yalnızca her yöneticiye güveniyorsanız açın.
 :::
 
-Bir yedeği geri yükleyebilenler, onu silebilecek tek kişilerdir.
+## 📜 Geçmiş {#history}
 
-## 📜 Geri yükleme geçmişi {#history}
-
-`/backup` içindeki “**Geçmiş**” düğmesi sunucunun son 10 geri yüklemesini en yeniden en eskiye doğru gösterir: kullanılan yedek ve mod, yapılan değişiklik ve hata sayısı, onu başlatan kişi ve ne zaman.
-
-Her geri yüklemenin bir kimliği vardır (`r_8KQ2ZD` gibi). Bu kimlik, Discord'un denetim kaydındaki değişikliklerin nedeninde yer alır.
-
-[Sunucu logları](./logs.md) oluşturulan ya da silinen her yedeği kaydeder. Geri yüklemeler [RaidProtect loglarının](./moderation.mdx#logs) kanalına gider.
+`/backup` içindeki “**Geçmiş**” düğmesi son 10 geri yüklemeyi ve geri dönüşü gösterir: kim yaptı, ne zaman ve sonuç. [Sunucu logları](./logs.md) ayrıca oluşturulan ya da silinen her yedeği not eder.

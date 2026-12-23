@@ -649,10 +649,6 @@
   "mockup.thread.messages": {
     "message": "메시지 {count}개"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "버전",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "communities.tabs.security": {
     "message": "보안",
     "description": "Carousel tab label: base security universe"
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "링크 종류별 개별 조치"
+  },
+  "experimentCard.title": {
+    "message": "여러분의 의견이 중요해요"
+  },
+  "experimentCard.cta": {
+    "message": "의견 보내기"
+  },
+  "premiumPromo.title": {
+    "message": "Premium으로 더 많은 기능을"
+  },
+  "premiumPromo.cta": {
+    "message": "Premium 알아보기"
+  },
+  "premiumPromo.only": {
+    "message": "Premium 서버 전용"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "역할 추가"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "이모지 삭제"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "카테고리 삭제"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "다시 만들 카테고리, 채널 2개 포함"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "채널 삭제"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "{category}에 다시 만들 채널"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "역할 수정"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "권한"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "이전 상태로 되돌릴 역할"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "채널 생성"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "삭제할 채널"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "채널 수정"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "이전 상태로 되돌릴 채널"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "되돌릴 **{kind}** `1`개"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- 삭제되는 채널: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- 다시 만들어지는 카테고리: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- 다시 만들어지는 채널: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- 다시 만들어지는 이모지: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- 이전 상태로 돌아가는 채널: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- 이전 상태로 돌아가는 역할: `{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- 「{kind}」 되돌리기: `1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "다시 만든 채널은 비어 있어요. 메시지는 보관되지 않아요."
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "다시 만든 채널이나 역할을 가리키던 RaidProtect 설정은 새 항목을 따라가요."
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "이미지나 사운드는 Discord가 파일을 보관하는 동안에만 돌아와요. 그렇지 않으면 결과에 표시돼요."
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "열기"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "멤버별로 필터"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "{from} 이후"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "기간별로 필터"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "최근 1시간"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "최근 6시간"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "최근 24시간"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "날짜 선택…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "서버"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "채널과 스레드"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "역할"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "이모지, 스티커, 사운드"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "웹후크, AutoMod, 봇"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "멤버"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "초대와 이벤트"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "유형별로 필터"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "백업"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "백업은 특정 시점의 서버 구조를 보관해요. 카테고리, 채널, 역할, 권한 덮어쓰기, 설정, 이모지, 스티커, 사운드가 포함돼요. 없는 항목만 다시 만들거나 서버 전체를 교체해서 복원할 수 있어요."
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "기록"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "수동 백업"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1`**개** / 최대 1개"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0`**개** / 최대 1개"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "만들기"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "프리미엄이 없으면 1개예요. {premium} 프리미엄은 5개예요."
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "채널 `42`**개** · 역할 `18`**개**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "자동 백업"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "{date}의 서버 상태"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "최근 2일 동안 확인된 변경이 없어요"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "아무것도 하지 않아도 항상 있어요. RaidProtect가 2일 전의 서버 상태와 그 뒤의 모든 변경을 보관하며, 변경은 하나씩 또는 멤버별로 되돌릴 수 있어요. {premium} 프리미엄은 30일이에요."
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "복원 가능한 사람"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "소유자만, {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "소유자와 관리자"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "이 백업 이후"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "변경 없음"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "복원"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**내용** 카테고리 `6`**개** · 채널 `42`**개**\n역할 `18`**개** · 권한 덮어쓰기 `57`**개**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "이 필터에 해당하는 변경이 없어요."
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "최근 2일 동안 확인된 변경이 없어요."
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "자동 백업"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "되돌리기"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "변경 사항 보기"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**서버 상태 시점** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "RaidProtect가 기록에서 빠지는 변경을 반영해 매일 앞으로 옮겨요. 한도에 포함되지 않아요."
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "이름 변경"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "삭제"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**생성** {date}\n**만든 사람** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "백업 「{name}」 삭제"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "{creator}님이 {date}에 만들었고, 채널 `42`**개**와 역할 `18`**개**가 들어 있어요."
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "삭제한 백업은 되찾을 수 없어요."
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "백업 유지"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "{member}님이 되돌림"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "이 필터에 해당하는 {member}님의 변경이 없어요."
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "되돌리기"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "서버의 모든 변경이 최신순으로 나열돼요. 되돌릴 변경을 선택하면 RaidProtect가 서버를 그 변경 이전 상태로 돌려요."
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "프리미엄이 없으면 기록은 2일이에요. {premium} 프리미엄은 30일이에요."
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "되돌릴 변경 선택"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "선택한 변경이 없어요."
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "모두 선택"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "모두 해제"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "미리보기"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "미리보기"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "서버를 이전 상태로 되돌리려면:"
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "되돌리기"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "서버를 그대로 두기"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "되돌리기"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "서버를 이전 상태로 되돌리려면:"
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "삭제된 채널은 메시지를 잃고, 삭제된 역할은 멤버에게서 제거돼요. 이는 되찾을 수 없어요."
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "되돌리기 완료"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "없는 항목 다시 만들기"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "삭제하거나 이름을 바꾸는 것은 없어요."
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "없는 항목만 다시 만들고 다른 것은 건드리지 않아요."
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "없는 항목을 모두 다시 만들어요. 역할, 채널, 카테고리를 선택하면 그것만 복원해요."
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "다시 만들고 되돌리기"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "이름과 순서를 바꾸지만 삭제는 하지 않아요."
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "없는 항목을 다시 만들고, 있는 항목은 백업과 같게 되돌려요(이름, 권한, 순서, 서버 설정). 아무것도 삭제하지 않아요."
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "없는 항목은 모두 다시 만들고, 바뀐 항목은 모두 이전 상태로 되돌려요. 역할, 채널, 카테고리를 선택하면 그것만 복원해요."
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "서버 교체"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "삭제, 이름 변경, 순서 변경을 해요."
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "서버를 백업과 같게 맞춰요. 삭제, 이름 변경, 순서 변경을 해요."
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "서버 전체를 맞춰요. 역할, 채널, 카테고리를 선택하면 그것만 복원해요."
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **자동 백업** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- {date}의 백업 **{name}** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}`개 항목은 이미 제자리에 있어요."
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "백업 이후에 만들어진 항목은 유지돼요: 채널 `1`개, 역할 `0`개."
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "서버 교체"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "모드"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "항목"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "복원할 항목 선택"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "전체 복원"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "서버를 자동 백업으로 교체"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "자동 백업의 일부 복원"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "서버를 「{name}」로 교체"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "「{name}」의 일부 복원"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}`개 항목은 이미 백업과 같아서 건드리지 않아요."
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "삭제된 채널은 메시지를 잃고, 삭제된 역할은 멤버에게서 제거돼요. 이 교체는 되돌릴 수 없어요."
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "복원 완료"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "백업"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "복원 기록"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "이 서버의 최근 복원을 최신순으로 보여 줘요. RaidProtect는 최근 10건을 보관해요."
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "되돌리기"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "다시 만들고 이전 상태로 되돌리기"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "완료된 변경 `11`**개**, 실패 `1`**건**."
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "미리보기 다시 열기"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "자동 백업"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "없는 항목 다시 만들기, 일부"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "복원 가능한 사람"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "복원하면 채널과 역할이 다시 만들어지거나 수정되거나 삭제돼요. 복원을 시작할 수 있는 사람은 서버 소유자인 당신이 정해요. 백업 만들기, 이름 변경, 삭제는 {backup} 또는 {settings}를 사용할 수 있는 사람이면 계속 가능해요. 기본은 관리자이고, 서버 설정 > 연동에서 선택한 멤버도 해당돼요."
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "복원 가능한 사람"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "소유자만"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "당신 외에는 아무도 복원할 수 없어요."
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "관리자"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "서버의 모든 관리자가 복원할 수 있어요."
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "이 서버에서는 당신 외에 아무도 백업을 복원할 수 없어요."
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "관리자 계정이 탈취되면 서버가 백업으로 교체될 수 있어요."
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "선택을 저장했어요."
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "확인하려면 서버 이름을 그대로 입력해 주세요: **{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "서버 이름"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "서버 일부 복원"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "서버 교체"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "백업 만들기"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "백업에는 서버의 카테고리, 채널, 역할, 권한 덮어쓰기, 설정, 이모지, 스티커, 사운드가 포함돼요. 메시지와 멤버는 포함되지 않아요."
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "이름"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "비워 두면 「백업」으로 불러요. 날짜는 항상 옆에 표시돼요."
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "백업 이름 변경"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "이름"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "날짜 선택"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "날짜는 서버 시간대인 **{zone}** 기준으로 읽어요. 시간대는 {command}에서 설정해요."
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "시작"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "예: 14/12 18:00, 2026-12-14 18:00. 비워 두면 기록의 처음부터예요."
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "끝"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "비워 두면 지금까지예요."
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "되돌리기"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "백업 `{id}`을(를) 만들었어요."
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "백업 `{id}`을(를) 삭제했어요."
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "변경 {count}개"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "변경 {count}개"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "변경 {count}개"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "변경 {count}개"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "되돌릴 변경 `{count}`**개**"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "되돌릴 변경 `{count}`**개**"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "되돌릴 변경 `{count}`**개**"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "되돌릴 변경 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "생성된 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "생성된 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "생성된 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "생성된 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "삭제된 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "삭제된 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "삭제된 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "삭제된 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "수정된 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "수정된 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "수정된 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "수정된 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "수정된 역할 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "수정된 역할 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "수정된 역할 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "수정된 역할 `{count}`**개**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **이모지, 스티커 또는 사운드가 변경됐어요**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **이모지, 스티커 또는 사운드가 변경됐어요**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **이모지, 스티커 또는 사운드가 변경됐어요**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **이모지, 스티커 또는 사운드가 변경됐어요**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "변경 `{count}`**개** · 마지막 변경 {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "변경 `{count}`**개** · 마지막 변경 {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "변경 `{count}`**개** · 마지막 변경 {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "변경 `{count}`**개** · 마지막 변경 {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "필터에 해당하는 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "필터에 해당하는 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "필터에 해당하는 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "필터에 해당하는 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "확인된 변경 `{count}`**개**. 멤버, 기간, 변경 유형 중 하나 또는 모두를 선택해 주세요."
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "확인된 변경 `{count}`**개**. 멤버, 기간, 변경 유형 중 하나 또는 모두를 선택해 주세요."
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "확인된 변경 `{count}`**개**. 멤버, 기간, 변경 유형 중 하나 또는 모두를 선택해 주세요."
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "확인된 변경 `{count}`**개**. 멤버, 기간, 변경 유형 중 하나 또는 모두를 선택해 주세요."
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "선택한 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "선택한 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "선택한 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "선택한 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- 변경 `{count}`개 되돌리기"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- 변경 `{count}`개 되돌리기"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- 변경 `{count}`개 되돌리기"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- 변경 `{count}`개 되돌리기"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{picked}`개 중 `{count}`**개**를 되돌렸어요."
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{picked}`개 중 `{count}`**개**를 되돌렸어요."
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{picked}`개 중 `{count}`**개**를 되돌렸어요."
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{picked}`개 중 `{count}`**개**를 되돌렸어요."
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "없는 항목 `{all}`개 중 다시 만들 항목 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "없는 항목 `{all}`개 중 다시 만들 항목 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "없는 항목 `{all}`개 중 다시 만들 항목 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "없는 항목 `{all}`개 중 다시 만들 항목 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "서버 전체를 되돌리는 `{all}`개 중 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "서버 전체를 되돌리는 `{all}`개 중 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "서버 전체를 되돌리는 `{all}`개 중 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "서버 전체를 되돌리는 `{all}`개 중 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "서버 전체를 맞추는 `{all}`개 중 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "서버 전체를 맞추는 `{all}`개 중 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "서버 전체를 맞추는 `{all}`개 중 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "서버 전체를 맞추는 `{all}`개 중 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "저장된 `{saved}`개 중 다시 만들 항목 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "저장된 `{saved}`개 중 다시 만들 항목 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "저장된 `{saved}`개 중 다시 만들 항목 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "저장된 `{saved}`개 중 다시 만들 항목 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "저장된 항목 `{saved}`개로 서버를 되돌리기 위한 변경 `{count}`**개**. 삭제는 하지 않아요."
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "저장된 항목 `{saved}`개로 서버를 되돌리기 위한 변경 `{count}`**개**. 삭제는 하지 않아요."
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "저장된 항목 `{saved}`개로 서버를 되돌리기 위한 변경 `{count}`**개**. 삭제는 하지 않아요."
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "저장된 항목 `{saved}`개로 서버를 되돌리기 위한 변경 `{count}`**개**. 삭제는 하지 않아요."
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "저장된 항목 `{saved}`개에 서버를 맞추기 위한 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "저장된 항목 `{saved}`개에 서버를 맞추기 위한 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "저장된 항목 `{saved}`개에 서버를 맞추기 위한 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "저장된 항목 `{saved}`개에 서버를 맞추기 위한 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "{count}개 항목 다시 만들기"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "{count}개 항목 다시 만들기"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "{count}개 항목 다시 만들기"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "{count}개 항목 다시 만들기"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "변경 {count}개 적용"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "변경 {count}개 적용"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "변경 {count}개 적용"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "변경 {count}개 적용"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "`{all}`개 중 `{count}`개 선택됨. 서버의 나머지는 건드리지 않아요."
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "`{all}`개 중 `{count}`개 선택됨. 서버의 나머지는 건드리지 않아요."
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "`{all}`개 중 `{count}`개 선택됨. 서버의 나머지는 건드리지 않아요."
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "`{all}`개 중 `{count}`개 선택됨. 서버의 나머지는 건드리지 않아요."
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "변경 `{count}`**개**:"
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "변경 `{count}`**개**:"
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "변경 `{count}`**개**:"
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "변경 `{count}`**개**:"
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "완료된 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "완료된 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "완료된 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "완료된 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "완료된 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "완료된 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "완료된 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "완료된 변경 `{count}`**개**."
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "다시 만들 카테고리 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "다시 만들 카테고리 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "다시 만들 카테고리 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "다시 만들 카테고리 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "다시 만들 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "다시 만들 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "다시 만들 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "다시 만들 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "다시 만들 이모지 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "다시 만들 이모지 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "다시 만들 이모지 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "다시 만들 이모지 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "이전 상태로 되돌릴 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "이전 상태로 되돌릴 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "이전 상태로 되돌릴 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "이전 상태로 되돌릴 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "이전 상태로 되돌릴 역할 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "이전 상태로 되돌릴 역할 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "이전 상태로 되돌릴 역할 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "이전 상태로 되돌릴 역할 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "삭제할 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "삭제할 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "삭제할 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "삭제할 채널 `{count}`**개**"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "확인"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "커뮤니티"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "일반"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "공지"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "멤버"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "토너먼트"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "규칙"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "이벤트 전"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "14/12 18:00"
   }
 }

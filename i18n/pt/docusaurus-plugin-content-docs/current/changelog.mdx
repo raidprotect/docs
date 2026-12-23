@@ -7,6 +7,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descubra a lista detalhada das alterações feitas no RaidProtect.
 
+## 3.17.0 Backup Update (23/12/2026) {#3-17-0}
+
+No dia 23 do calendário do Advento, o RaidProtect guarda um backup automático do seu servidor e sabe desfazer alterações específicas.
+
+- [Backup automático](./features/backup.md#automatic): o RaidProtect guarda o estado do servidor de 2 dias atrás, sem nada para ativar. Ele não conta no seu limite e espera por você se o RaidProtect for expulso.
+- [Voltar atrás](./features/backup.md#undo): marque as alterações a desfazer, e o resto do servidor não se mexe. Uma prévia mostra antes o que vai mudar, até 500 alterações por vez.
+- [Filtros](./features/backup.md#undo-filters) por membro, por período e por tipo, que se combinam. Depois de uma conta hackeada, [tudo o que o membro alterou](./features/backup.md#undo-member) é marcado de uma vez.
+- As alterações são mantidas mesmo que os logs do servidor não estejam ativados.
+- [Configurações do RaidProtect](./features/backup.md#rewire): elas acompanham os canais e os cargos recriados.
+- [Histórico](./features/backup.md#history): ele também mostra as voltas atrás.
+- [30 dias](./features/backup.md#automatic) de backup automático e de volta atrás, em vez de 2, e restaurações mais rápidas <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Links (22/12/2026) {#3-16-0}
 
 No dia 22 do calendário do Advento, o RaidProtect verifica os links postados pelos seus membros.
@@ -249,9 +261,11 @@ Desde 1º de dezembro, lançamos uma novidade por dia: é o calendário do Adven
 
 ## Identity Update <span className="badge-experiment">Experimentação</span> {#identity-update}
 
-:::info Experimentação
+<ExperimentCard title="Identity Update">
+
 A Identity Update está em experimentação e já disponível em beta. Seu conteúdo ainda pode evoluir.
-:::
+
+</ExperimentCard>
 
 - Novo comando [`/alt`](./features/alt-accounts.md#alt) e [contas duplicadas](./features/alt-accounts.md): vincule as contas de uma mesma pessoa, escolha a conta principal dela, e as sanções dela (banimento, expulsão, mute, jail, timeout, softban) se estendem às contas vinculadas. Remover a sanção de uma a remove para todas. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Sanções das contas vinculadas](./features/alt-accounts.md#modes) configuráveis por tipo, com um modo **Armadilha** e uma [sanção de evasão](./features/alt-accounts.md#evasion) para a conta vinculada que chega ou escreve durante a sanção.

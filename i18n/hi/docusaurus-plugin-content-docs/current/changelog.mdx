@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect में किए गए बदलावों की विस्तृत सूची देखें।
 
+## 3.17.0 Backup Update (23 दिसंबर 2026) {#3-17-0}
+
+एडवेंट कैलेंडर के दिन 23 पर RaidProtect आपके सर्वर का ऑटोमैटिक बैकअप रखता है और कुछ खास बदलाव पलट सकता है।
+
+- [ऑटोमैटिक बैकअप](./features/backup.md#automatic): RaidProtect बिना कुछ चालू किए 2 दिन पहले की सर्वर स्थिति रखता है। वह आपकी सीमा में नहीं गिना जाता और RaidProtect को निकाले जाने पर आपका इंतज़ार करता है।
+- [पीछे लौटना](./features/backup.md#undo): जो बदलाव पलटने हैं उन पर टिक करें, और सर्वर का बाकी हिस्सा नहीं हिलता। पहले एक प्रीव्यू दिखाता है कि क्या बदलेगा, एक बार में 500 बदलाव तक।
+- मेंबर, अवधि और प्रकार से [फ़िल्टर](./features/backup.md#undo-filters), जो साथ में लगते हैं। हैक हुए अकाउंट के बाद [मेंबर के किए सारे बदलाव](./features/backup.md#undo-member) एक साथ टिक हो जाते हैं।
+- बदलाव तब भी रखे जाते हैं जब सर्वर के लॉग चालू न हों।
+- [RaidProtect की सेटिंग](./features/backup.md#rewire): वे दोबारा बनाए गए चैनल और रोल के साथ चलती हैं।
+- [इतिहास](./features/backup.md#history): वह पीछे लौटने की कार्रवाइयाँ भी दिखाता है।
+- ऑटोमैटिक बैकअप और पीछे लौटने के लिए 2 की जगह [30 दिन](./features/backup.md#automatic), और तेज़ रिस्टोर <span className="badge-premium">Premium</span>
+
 ## 3.16.0 लिंक (22 दिसंबर 2026) {#3-16-0}
 
 एडवेंट कैलेंडर के दिन 22 पर RaidProtect आपके मेंबर के पोस्ट किए लिंक जाँचता है।
@@ -248,9 +260,11 @@ Premium सर्वर पर सार्वजनिक बीटा के �
 
 ## Identity Update <span className="badge-experiment">प्रयोग</span> {#identity-update}
 
-:::info प्रयोग
+<ExperimentCard title="Identity Update">
+
 Identity Update प्रयोग में है और बीटा में पहले से उपलब्ध है। इसकी सामग्री अभी बदल सकती है।
-:::
+
+</ExperimentCard>
 
 - नई कमांड [`/alt`](./features/alt-accounts.md#alt) और [डबल अकाउंट](./features/alt-accounts.md): एक ही व्यक्ति के अकाउंट जोड़ें, उसका मुख्य अकाउंट चुनें, और उसकी सज़ाएँ (बैन, किक, म्यूट, जेल, टाइमआउट, सॉफ़्टबैन) जुड़े हुए अकाउंट तक पहुँचती हैं। एक की सज़ा हटाने से सबकी हट जाती है। <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [जुड़े अकाउंट की सज़ाएँ](./features/alt-accounts.md#modes) प्रकार के हिसाब से सेट की जा सकती हैं, जिसमें **जाल** मोड है और सज़ा के दौरान आने या लिखने वाले जुड़े अकाउंट के लिए [बचने की सज़ा](./features/alt-accounts.md#evasion) है।

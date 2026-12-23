@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Bekijk de gedetailleerde lijst met wijzigingen die in RaidProtect zijn doorgevoerd.
 
+## 3.17.0 Backup Update (23-12-2026) {#3-17-0}
+
+Op dag 23 van de adventskalender houdt RaidProtect een automatische back-up van je server bij en kan het bepaalde wijzigingen ongedaan maken.
+
+- [Automatische back-up](./features/backup.md#automatic): RaidProtect bewaart de staat van de server van 2 dagen geleden, zonder dat je iets hoeft in te schakelen. Hij telt niet mee voor je limiet en staat voor je klaar als RaidProtect wordt gekickt.
+- [Terugdraaien](./features/backup.md#undo): vink de wijzigingen aan die ongedaan moeten worden gemaakt, en de rest van de server blijft zoals het is. Een voorbeeld toont eerst wat er gaat veranderen, tot 500 wijzigingen tegelijk.
+- [Filters](./features/backup.md#undo-filters) op lid, periode en type, die je kunt combineren. Na een gekaapt account is [alles wat het lid heeft veranderd](./features/backup.md#undo-member) in één keer aangevinkt.
+- De wijzigingen worden bewaard, ook als de logs van de server niet zijn ingeschakeld.
+- [Instellingen van RaidProtect](./features/backup.md#rewire): ze gaan mee met opnieuw aangemaakte kanalen en rollen.
+- [Geschiedenis](./features/backup.md#history): ze toont ook de terugdraaiacties.
+- [30 dagen](./features/backup.md#automatic) automatische back-up en terugdraaien in plaats van 2, en snellere herstelacties <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Links (22-12-2026) {#3-16-0}
 
 Op dag 22 van de adventskalender controleert RaidProtect de links die je leden plaatsen.
@@ -248,9 +260,11 @@ Sinds 1 december brengen we elke dag iets nieuws uit: dit is de Adventskalender 
 
 ## Identity Update <span className="badge-experiment">Experiment</span> {#identity-update}
 
-:::info Experiment
+<ExperimentCard title="Identity Update">
+
 De Identity Update is een experiment en al beschikbaar in de bèta. De inhoud kan nog veranderen.
-:::
+
+</ExperimentCard>
 
 - Nieuw commando [`/alt`](./features/alt-accounts.md#alt) en [dubbele accounts](./features/alt-accounts.md): koppel de accounts van dezelfde persoon, kies het hoofdaccount, en zijn sancties (ban, kick, mute, jail, time-out, softban) worden uitgebreid naar de gekoppelde accounts. Een sanctie opheffen voor het ene account heft haar voor allemaal op. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Sancties voor gekoppelde accounts](./features/alt-accounts.md#modes) die je per type instelt, met een modus **Valstrik** en een [sanctie voor omzeiling](./features/alt-accounts.md#evasion) voor het gekoppelde account dat tijdens de sanctie joint of schrijft.
