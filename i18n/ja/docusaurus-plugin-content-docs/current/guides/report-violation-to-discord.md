@@ -22,7 +22,7 @@ Discord には、善意を持たないユーザーもいます。コミュニテ
 
 ## 📪 _Trust & Safety_ チームに違反を通報する {#report-to-tns}
 
-通報はとても簡単で、数分で済みます。まず、**専用フォーム**（**https://dis.gd/report**）にアクセスしてください。
+通報はとても簡単で、数分で済みます。まず、**専用フォーム**（**[https://dis.gd/report](https://dis.gd/report)**）にアクセスしてください。
 
 ![Discord の通報のスクリーンショット](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
 

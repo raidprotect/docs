@@ -101,20 +101,19 @@
   line-height: 1.6em;
 }
 
-/* Deux actions sur la même ligne quoi qu'il arrive : le bouton plein
-   « Ajouter le bot » et le lien vers la doc de la fonctionnalité. On interdit
-   le retour à la ligne et la coupure des libellés. */
+/* Le bouton plein et le lien vers la doc tiennent sur une ligne quand la langue
+   le permet ; sinon le lien passe dessous, sans jamais déborder de la colonne. */
 .actions {
   display: flex;
   align-items: center;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 12px 20px;
 }
 
 .addBot {
   display: inline-block;
-  flex-shrink: 0;
-  white-space: nowrap;
+  max-width: 100%;
+  text-align: center;
   border: 1px solid var(--color-darker-primary);
   border-radius: var(--radius-lg);
   background-color: var(--color-darker-primary);
@@ -143,7 +142,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  white-space: nowrap;
+  max-width: 100%;
   color: var(--color-primary-rp);
   font-size: 18px;
   font-weight: 500;
@@ -157,6 +156,7 @@
 }
 
 .ctaArrow {
+  flex-shrink: 0;
   width: 20px;
   height: 20px;
   transition: transform 0.3s;
@@ -204,18 +204,6 @@
 
   .description {
     max-width: none;
-  }
-}
-
-/* Le bouton et le lien doc restent sur une seule ligne sur desktop et tablette.
-   Sur téléphone, certains libellés longs (ex. « Récompenser mes membres » +
-   « Mettre en place le Rôle de Tag ») ne peuvent pas tenir côte à côte sans
-   déborder : on autorise alors le retour à la ligne pour préserver la mise en
-   page. */
-@media (max-width: 650px) {
-  .actions {
-    flex-wrap: wrap;
-    gap: 12px 20px;
   }
 }
 

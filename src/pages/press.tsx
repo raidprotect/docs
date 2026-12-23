@@ -3,7 +3,7 @@ import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {localizedRedirectUrl} from '@site/src/utils/links';
+import {localizedAppointmentUrl} from '@site/src/utils/links';
 import styles from './press.module.css';
 
 const ASSETS = '/img/press';
@@ -89,7 +89,7 @@ export default function Press(): ReactNode {
     i18n: {currentLocale, defaultLocale},
     siteConfig: {url: siteUrl},
   } = useDocusaurusContext();
-  const appointmentUrl = localizedRedirectUrl(siteUrl, currentLocale, defaultLocale, '/appointment');
+  const appointmentUrl = localizedAppointmentUrl(siteUrl, currentLocale, defaultLocale);
 
   return (
     <Layout
@@ -102,7 +102,7 @@ export default function Press(): ReactNode {
       })}>
       <main className={styles.page}>
         <section className={styles.hero}>
-          <img className={styles.heroEmblem} src={`${ASSETS}/raidprotect-emblem-white.svg`} alt="" aria-hidden />
+          <img className={styles.heroEmblem} src={`${ASSETS}/raidprotect-logo-white.svg`} alt="" aria-hidden />
           <div className={styles.container}>
             <h1>
               <Translate id="press.hero.title" description="Press page hero title">

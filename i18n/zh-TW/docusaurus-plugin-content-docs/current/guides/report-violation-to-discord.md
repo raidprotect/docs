@@ -22,7 +22,7 @@ description: "在 Discord 上遇到惡意使用者？學習如何向 Discord 檢
 
 ## 📪 向*信任與安全*團隊檢舉違規 {#report-to-tns}
 
-檢舉非常簡單，只需幾分鐘。首先，前往**專用表單**，連結為 **https://dis.gd/report**。
+檢舉非常簡單，只需幾分鐘。首先，前往**專用表單**，連結為 **[https://dis.gd/report](https://dis.gd/report)**。
 
 ![Discord 檢舉的截圖](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
 
