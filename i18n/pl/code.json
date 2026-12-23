@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Umów rozmowę"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Filtry, które automatycznie usuwają niechciane wiadomości, takie jak znane obrazy oszustw. Każdy filtr ma własną karę dla autora."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Zgłoś"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Wiadomość zostaje, a alert trafia na Twój kanał alertów."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Usuń"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Usuń i powiadom"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Wiadomość jest usuwana, a Twój zespół wybiera karę z alertu."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Wiadomość jest usuwana, bez kary."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Usuń i ukarz"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Wiadomość jest usuwana, a autor dostaje karę wybraną pod listą."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Dozwolone na kanałach 18+."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "Zaznaczona kategoria nie jest usuwana ani zgłaszana na kanale z ograniczonym dostępem."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Dozwolone na kanałach 18+"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Żadna kategoria nie jest dozwolona"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Dozwolone na kanałach 18+: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Wybierz, co zrobić z każdym typem linku. Link, którego nie ma na żadnej liście, przechodzi."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Jedna akcja na typ linku oraz kategorie dozwolone na kanałach 18+."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Ustawienia zaawansowane"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Brak linków"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Usuwanie skróconych linków oraz stron hazardowych, randkowych lub pirackich, a także ustawianie każdego typu linku osobno wymaga premium. Niebezpieczne lub podejrzane linki oraz strony dla dorosłych lub szokujące pozostają darmowe, nawet za przekierowaniem."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Ustawienia zaawansowane"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Puste: kanał zgłoszeń, w razie braku logi moderacji, bez wzmianki."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Kanał alertów"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Kanał: {channel} (kanał zgłoszeń)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Wzmianka: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Inna wzmianka"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Alerty"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Nie oznaczaj nikogo"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Krótka wiadomość na kanale, usuwana po 8 sekundach"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Usunięta wiadomość"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Poinformuj członka"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Członek, którego wiadomość zostaje usunięta, dostaje o tym informację na kanale."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Puste: wzmianka ze zgłoszeń. Najwyżej jedna wzmianka na 5 minut."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Rola do oznaczenia"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Blokuje wiadomości z linkiem, z wyjątkiem linków do Twoich dozwolonych domen. GIF z selektora liczy się jako link: zezwól na `tenor.com`, aby GIF-y przechodziły."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord odrzuca każdą wiadomość z linkiem, z wyjątkiem linków do Twoich dozwolonych domen. To reguła „Linki” dla wiadomości."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Nawet te, które listy z „Inne serwery” akceptują."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "„Inne serwery” sortuje je według Twoich list: ta reguła ich nie blokuje."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Blokuj też zaproszenia"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "Aby akceptować niektóre, włącz „Inne serwery” z listą: ta reguła przestanie je blokować."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Blokuj linki"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Zaznacz, co RaidProtect usuwa. Zgłaszane bez usuwania: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Usuwane linki"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Żaden link nie jest usuwany"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Są dwa sposoby: blokować wszystkie linki oprócz dozwolonych albo je przepuszczać i usuwać tylko niebezpieczne. Gdy oba są włączone, analiza sprawdza tylko to, co blokowanie przepuszcza."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "Po jednej w linii lub po przecinku, maksymalnie {max}. Ich subdomeny też przechodzą."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Dozwolone domeny"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Dotyczą blokowania i analizy, razem z subdomenami. Każda zmiana działa od razu."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "„Blokuj linki” przepuszcza te domeny, a analiza nigdy ich nie usuwa. Jeśli któraś jest na liście szkodliwych stron, dostajesz alert; jeśli przekierowuje gdzie indziej, jej cel jest sprawdzany."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Dozwolone domeny ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Phishing, oszustwo, wirus lub IP logger (Grabify…), który zapisuje adres IP członków."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Niebezpieczne linki"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic i inne strony randkowe."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Strony randkowe"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Kasyna i zakłady online."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Gry hazardowe"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Prawdziwa przemoc, obrażenia."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Strony szokujące (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Pornografia i erotyka."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Strony dla dorosłych"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Filmy, seriale, gry i programy udostępniane nielegalnie."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Piractwo"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly i inne lub link prowadzący na inną stronę. Zawsze śledzone i sprawdzane, zaznaczone czy nie."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Skrócone linki i przekierowania"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Naśladuje znaną stronę lub dziwnie przekierowuje. Bez dowodu: strona może być uczciwa."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Podejrzane linki"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Wszystko, co dotyczy linków publikowanych w wiadomościach."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Tylko serwery z Twojej białej listy"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Blokowane razem z innymi linkami"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "Ustawia się je w „Inne serwery”: czarna lista, biała lista lub wszystkie odrzucone."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "„Blokuj linki” je zatrzymuje. Aby akceptować niektóre, włącz „Inne serwery” z listą."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "„Blokuj linki” je przepuszcza: „Inne serwery” sortuje je według Twoich list."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Zaproszenia"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Wszystkie akceptowane"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Linki"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Ich wiadomości i wiadomości webhooków, nigdy nie są karane"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Boty"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Sprawdzaj również"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Twój zespół i boty nie są sprawdzane."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Członkowie zarządzający serwerem lub wiadomościami, oprócz właściciela"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Twój zespół"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Usuń i wyślij alert"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Twój zespół wybiera karę z alertu."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Działanie"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Co RaidProtect robi z linkami zaznaczonymi powyżej. Członek dostaje najwyżej jedną karę na minutę."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Tylko usunięcie wiadomości"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Wybierz działanie"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect śledzi każdy opublikowany link, nawet skrócony lub zapisany bez „https://”, i porównuje go z listami szkodliwych stron. Linki Twojego zespołu i botów nie są sprawdzane, chyba że wybierzesz to w wyjątkach."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Śledzi każdy link aż do celu i porównuje go z listami szkodliwych stron."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Analiza linków"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "„Blokuj linki” jest włączone: analiza sprawdza tylko to, co ta reguła przepuszcza (wyjęte role i kanały, dozwolone domeny)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Analiza linków"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Blokowanie, analiza, zaproszenia i dozwolone domeny"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Przetestuj link"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect prześledzi go i powie, co by z nim zrobił, niczego nie usuwając."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Link"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Przetestuj link"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Linki"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Usuń regułę"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Wiadomości z wykluczonych ról i kanałów są przepuszczane."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Wyjątki"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Brak"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Wiadomości"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, reguła „{rule}”"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord blokuje wiadomość przed wysłaniem."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Włącz ją, aby przy zapisie trafiła do Discorda."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Wyłączona"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Kara"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Nakładana, gdy reguła blokuje wiadomość."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Brak, tylko zablokowana wiadomość"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Wybierz karę"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Własny komunikat reguły zajmuje jedną regułę Discorda, współdzieloną tylko z regułami o tym samym komunikacie."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Komunikat: ten z Discorda"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Nazwa, komunikat i powód"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Powód: nazwa reguły"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Dodaj serwery"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Wklej jedno lub kilka zaproszeń"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Dotyczy wiadomości odsyłających do innego serwera: zaproszenie, przekazana wiadomość lub link do kanału, wyświetlany tag serwera. Dla każdego typu odrzuć wybrane serwery (czarna lista) albo przyjmuj tylko wybrane (biała lista). Twój serwer zawsze przechodzi, a Twój zespół nigdy nie jest celem."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Czas trwania kary"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Ignorowane kanały i kategorie"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Wraz z wątkami; kategoria obejmuje wszystkie swoje kanały. Maksymalnie 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Wyjątki"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Wybierz kanały lub kategorie"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Ignorowane role"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Wiadomości członka z jedną z tych ról przechodzą. Maksymalnie 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Wybierz role"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Kanały, role i członkowie, których ta reguła pomija."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "Kanały: {channels}, role: {roles}, członkowie: {users}"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Wyjątki"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Ignorowani członkowie"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Wiadomości tych członków przechodzą. Maksymalnie 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Wybierz członków"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Usuwa przekazane wiadomości i linki do kanałów lub wydarzeń z każdego serwera spoza białej listy"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Usuwa przekazane wiadomości i linki do kanałów lub wydarzeń z serwera z czarnej listy"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Przekazana wiadomość, link do kanału lub wydarzenia"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Przekazane wiadomości i linki do kanałów lub wydarzeń przechodzą"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord odrzuca każde zaproszenie przed wysłaniem, niezależnie od Twoich list"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Usuwa zaproszenia do każdego serwera spoza białej listy"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Usuwa zaproszenia do serwera z czarnej listy"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Zaproszenie"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Zaproszenia przechodzą"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Kwarantanna za każdy tag spoza białej listy"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Kwarantanna za tag serwera z czarnej listy"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Wyświetlany tag serwera"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Tagi serwerów nie są monitorowane"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Biała lista ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Biała lista: dodaj lub usuń"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Czarna lista ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Czarna lista: dodaj lub usuń"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Serwery odrzucane (czarna lista) i akceptowane (biała lista) przez każde zachowanie ustawione na tę listę. Dodaj serwer przez jego zaproszenie lub identyfikator."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "Dodatkowe serwery: {count}"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Premium: dodatkowe miejsca: {count}"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Listy"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Serwery odrzucane lub akceptowane, zweryfikowane, małe i duże serwery, 18+ i zaproszenia prywatne."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Czarna lista: {block} · Biała lista: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Listy serwerów"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Wszystkie odrzucone"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Biała lista"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Czarna lista"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Wyłączone"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Wybierz tryb"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Inne serwery"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Zaproszenia do znajomych i grup prywatnych"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Zaproszenia do znajomych i grup"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Traktowane inaczej niż zaproszenia do serwerów"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "„Blokuj linki” (Automod › Linki) już zatrzymuje zaproszenia. Aby akceptować niektóre, wybierz listę i włącz ten filtr."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Kara za usunięte wiadomości"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Każda odrzucona wiadomość jest usuwana; kara jest nakładana najwyżej raz na minutę dla członka. Odrzucony tag skutkuje kwarantanną, zdejmowaną, gdy członek go usunie."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Tylko usunięcie wiadomości"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Wybierz karę"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Zaproszenia do serwera oznaczonego przez Discord jako 18+, bez wliczania do listy."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "Serwery 18+"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Nieuwzględnione"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Uwzględnij"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Zaproszenia do serwera powyżej {members} członków (do dostosowania z premium {icon}), bez wliczania do listy."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Serwery powyżej {members} członków"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Zaproszenia do serwera poniżej {members} członków (do dostosowania z premium {icon}), bez wliczania do listy."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Serwery poniżej {members} członków"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Zaproszenia do serwera zweryfikowanego przez Discord (marki, wydawcy, twórcy) i jego oficjalnych serwerów, bez wliczania do listy."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Serwery zweryfikowane"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Odwołania do innych serwerów"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Włączona"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Wyłączona"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Serwer reklamowy"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Serwer partnerski"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Dozwolone domeny (ekran Linki)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Usuwanie skróconych linków oraz stron hazardowych, randkowych i pirackich"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Osobne działanie dla każdego typu linku"
   }
 }

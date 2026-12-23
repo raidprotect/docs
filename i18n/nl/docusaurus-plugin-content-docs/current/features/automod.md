@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "De Automod van RaidProtect stelt de AutoMod van Discord in (vermeldingsspam, spam, gemarkeerde woorden, je eigen woorden, regexen, kant-en-klare regels, namen van leden) en verwijdert automatisch oplichtingsafbeeldingen, bestanden met geweigerde extensies en verwijzingen naar andere Discord-servers: uitnodigingen, doorgestuurde berichten, kanaal- of evenementlinks en servertags."
+description: "De Automod van RaidProtect stelt de AutoMod van Discord in (vermeldingsspam, spam, gemarkeerde woorden, je eigen woorden, regexen, kant-en-klare regels, namen van leden), analyseert links en verwijdert automatisch oplichtingsafbeeldingen, bestanden met geweigerde extensies en verwijzingen naar andere Discord-servers: uitnodigingen, doorgestuurde berichten, kanaal- of evenementlinks en servertags."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 De **Automod** van RaidProtect bundelt de filters die ongewenste inhoud automatisch verwijderen zodra die wordt geplaatst. Elk filter heeft zijn eigen sanctie voor de auteur van het bericht.
 
-De filters verschijnen in de volgorde Afbeeldingen, Bestanden, Berichten, Andere servers, Ledenprofielen en daarna Filters van Discord.
+De filters verschijnen in de volgorde Afbeeldingen, Bestanden, Links, Berichten, Andere servers, Ledenprofielen en daarna Filters van Discord.
 
 Om hem te openen:
 
@@ -73,6 +73,98 @@ Elk verwijderd bericht wordt vastgelegd in je [moderatielogs](./moderation.mdx#l
 
 Klik onderaan het scherm op “**Bewerken**” naast “**Uitzonderingen**” om de rollen en leden te kiezen wier bestanden altijd doorkomen, maximaal 25 per kiezer. Geef een kanaal liever [zijn eigen regel](#files-channels).
 
+## 🌐 Links {#links}
+
+Het scherm **Links** brengt alles samen over de links die in berichten worden geplaatst: ze blokkeren, ze analyseren, uitnodigingen sorteren, en één lijst met toegestane domeinen.
+
+Er zijn twee manieren:
+
+- **[Links blokkeren](#links-block)**: alle links worden geweigerd, behalve de links die je toestaat.
+- **[Links analyseren](#links-scan)**: links komen door, en RaidProtect verwijdert alleen de links die een probleem vormen.
+
+Je kunt beide inschakelen: de analyse controleert dan wat de blokkering doorlaat (uitgezonderde rollen en kanalen, toegestane domeinen).
+
+Om het te openen, klik je in de Automod op “**Configureren**” naast “**Links**”.
+
+<Settings start="links" />
+
+### Links blokkeren {#links-block}
+
+Discord weigert elk bericht met een link nog vóór het verzenden, behalve links naar je [toegestane domeinen](#links-domains). Dit is de [kant-en-klare regel](#rules-catalog) “**Links**” van Berichten: die heeft dezelfde instellingen (uitzonderingen, bericht aan de auteur, sanctie) en gaat naar Discord wanneer je op “**Opslaan**” klikt.
+
+Een GIF uit de kiezer van Discord telt als een link. Voeg `tenor.com` toe aan de toegestane domeinen om GIF's door te laten.
+
+### Linkanalyse {#links-scan}
+
+RaidProtect volgt elke geplaatste link tot aan de bestemming, ook als die is ingekort of zonder `https://` is geschreven, en vergelijkt die met lijsten van kwaadaardige sites. Bewerkte berichten worden ook gecontroleerd. De analyse is standaard uitgeschakeld:
+
+1. Klik op het scherm Links op “**Configureren**” naast “**Linkanalyse**”.
+2. Schakel de analyse in met de schakelaar rechtsboven.
+3. Vink bij “**Verwijderde links**” aan wat RaidProtect verwijdert.
+4. Kies bij “**Actie**” wat er daarna gebeurt.
+
+<Settings start="linkScan" />
+
+| Soort link | Wat eronder valt | Standaard |
+| --- | --- | --- |
+| **Gevaarlijke links** | Phishing, oplichting, virussen of IP-loggers, die het IP-adres van leden vastleggen. | Verwijderd |
+| **Verdachte links** | Bootsen een bekende site na of leiden op een ongewone manier om. Zonder bewijs: de site kan eerlijk zijn. | Gemeld |
+| **Sites voor volwassenen** | Pornografie en erotiek. | Komen door |
+| **Schokkende sites (gore)** | Echt geweld, verwondingen. | Komen door |
+| **Gokken** <span className="badge-premium">Premium</span> | Online casino's en weddenschappen. | Komen door |
+| **Datingsites** <span className="badge-premium">Premium</span> | Tinder, Badoo, Meetic en andere datingsites. | Komen door |
+| **Piraterij** <span className="badge-premium">Premium</span> | Illegaal gedeelde films, series, games en software. | Komen door |
+| **Ingekorte links en omleidingen** <span className="badge-premium">Premium</span> | bit.ly en andere, of een link die naar een andere site leidt. | Komen door |
+
+Een gevaarlijke of verdachte link die je uitvinkt, wordt nog steeds aan je team gemeld. Sites voor volwassenen en schokkende sites blijven toegestaan in 18+-kanalen. Een ingekorte link wordt altijd gevolgd: leidt die naar een gevaarlijke site, dan wordt die behandeld als een gevaarlijke link, ook zonder Premium.
+
+### Actie {#links-action}
+
+De actie geldt voor alle aangevinkte links:
+
+- “**Alleen het bericht verwijderen**”: het bericht verdwijnt, zonder sanctie.
+- “**Verwijderen en een alert sturen**”: het bericht verdwijnt, en je team kiest de sanctie vanuit de [alert](#links-alerts).
+- **Een sanctie**: het bericht verdwijnt en de auteur krijgt automatisch een sanctie, met de duur die jij kiest. Een lid krijgt maximaal één sanctie per minuut.
+
+De auteur van een verwijderd bericht krijgt dat in het kanaal te horen via een kort bericht, dat na 8 seconden verdwijnt. Je kunt dit uitzetten bij “**Alerts**”.
+
+### Alerts {#links-alerts}
+
+Elke alert is een [melding](./reports.md): die toont de link, het adres waar die naartoe leidt en de reden. Je team pakt de alert op, kiest een sanctie, verwijdert het bericht met “**Bericht verwijderen**”, of laat de site voortaan door met “**Dit domein toestaan**”.
+
+Voor het verwijderen van het bericht is de machtiging **Berichten beheren** nodig, voor het toestaan van een domein **Server beheren**.
+
+Alerts komen binnen in je [meldingskanaal](./reports.md#config-channel), of in je moderatielogs als je er geen hebt. Klik op “**Bewerken**” naast “**Alerts**” om een ander kanaal of de te vermelden rol te kiezen, of om niemand te vermelden. Er wordt maximaal één vermelding per 5 minuten verstuurd.
+
+### Toegestane domeinen {#links-domains}
+
+Eén lijst geldt voor zowel de blokkering als de analyse, subdomeinen inbegrepen. Schrijf domeinen als `voorbeeld.nl`, één per regel of gescheiden door komma's. Elke wijziging geldt meteen.
+
+Een toegestaan domein wordt nooit door de analyse verwijderd. Staat het op een lijst van kwaadaardige sites, dan krijg je een alert. Leidt het om naar een andere site, dan wordt de bestemming gecontroleerd.
+
+**Limieten:** 25 domeinen, 100 met [Premium](/nl/premium).
+
+### Uitnodigingen {#links-invites}
+
+Discord-uitnodigingen stel je in bij [Andere servers](#servers), en het scherm Links laat zien wat ermee gebeurt. Als “**Links blokkeren**” actief is:
+
+- als Andere servers ze met een lijst sorteert, laat de blokkering ze door en beslissen je lijsten;
+- anders worden ze geblokkeerd zoals de andere links.
+
+De optie “**Ook uitnodigingen blokkeren**”, in de regel Links, weigert ze allemaal, ook de uitnodigingen die je lijsten accepteren.
+
+### Een link testen {#links-test}
+
+Klik onderaan het scherm van de analyse op “**Een link testen**” en plak het adres: RaidProtect volgt het en vertelt je wat het ermee zou doen, zonder iets te verwijderen.
+
+### Uitzonderingen {#links-ignored}
+
+Standaard controleert de analyse je team (machtigingen **Server beheren** of **Berichten beheren**) en bots niet. Bij “**Uitzonderingen**” kun je ze opnemen, behalve de eigenaar van de server, en kanalen, rollen en leden kiezen van wie de links altijd doorkomen. Een bot krijgt nooit een sanctie, alleen het bericht wordt verwijderd.
+
+### Geavanceerde instellingen <span className="badge-premium">Premium</span> {#links-advanced}
+
+Met [Premium](/nl/premium) heeft elke soort link een eigen actie: melden, verwijderen, verwijderen en melden, of verwijderen en sanctioneren. Je kiest ook welke thema's zijn toegestaan in 18+-kanalen.
+
 ## ✉️ Berichten {#rules}
 
 De regels **Berichten** blokkeren woorden, regexen of de [kant-en-klare regels](#rules-catalog) van RaidProtect in berichten. Net als de [Filters van Discord](#discord) lopen ze via de AutoMod van Discord: het bericht wordt geblokkeerd voordat het wordt verstuurd.
@@ -104,11 +196,12 @@ RaidProtect schrijft en onderhoudt deze regels voor je:
 
 | Regel | Wat hij blokkeert |
 | --- | --- |
-| **Unicode-emoji's** | Unicode-emoji's (😀, 🎉…), vlaggen inbegrepen. Aangepaste emoji's van servers komen door. |
+| **Unicode-emoji's** | Unicode-emoji's (😀, 🎉…), vlaggen inbegrepen. Aangepaste emoji's van servers komen door, net als de emoji's die je toevoegt bij “**Toegestane emoji's**”. |
 | **Toegestane alfabetten** | Berichten in een ander alfabet dan de gekozen (Latijns, Cyrillisch, Grieks, Hebreeuws, Arabisch, Koreaans, Japans, Chinees, Thai, Indiaas). Cijfers, leestekens en emoji's komen altijd door. |
 | **Zalgo** | Tekst die overladen is met opgestapelde accenten en over de berichten ernaast heen loopt. |
 | **Onzichtbare tekens** | Onzichtbare spaties die worden gebruikt om filters te omzeilen of lege berichten te sturen. |
-| **Links** | Berichten met een link, ook gemaskeerde links en links zonder `https://` naar de domeinextensies die het vaakst door oplichters worden gebruikt (`.top`, `.cfd`, `.sbs`, `.xin`…). GIF's uit de kiezer en Discord-links vallen er ook onder: voeg `*tenor.com*` of `*discord.com/channels*` toe aan de toegestane woorden om ze door te laten. |
+| **Links** | Berichten met een link, ook gemaskeerde links en links zonder `https://` naar de domeinextensies die het vaakst door oplichters worden gebruikt (`.top`, `.cfd`, `.sbs`, `.xin`…). Je kunt de regel ook inschakelen via het scherm [Links](#links-block), en die volgt je [toegestane domeinen](#links-domains). |
+| **Uitnodigingen** | Alle Discord-uitnodigingen, behalve het aangepaste adres van je server. Je kunt de regel ook inschakelen met de modus “**Alle geweigerd**” van [Andere servers](#servers-working). |
 | **Opmaak** | De gekozen opmaak: grote koppen, kleine tekst, citaten, lijsten, codeblokken, spoilers, gemaskeerde links. |
 
 Als een regel een nieuwe versie heeft, staat dat in de regel “**Versie**”. Zonder Premium klik je op “**Bijwerken**”. Met [Premium](/nl/premium) gaat hij vanzelf naar de nieuwste versie.
@@ -119,7 +212,7 @@ Klik op een regel in “**Een regel bewerken…**” om in te stellen:
 
 | Instelling | Effect |
 | --- | --- |
-| “**Toegestane woorden & uitzonderingen**” | Toegestane woorden activeren de regel nooit, ook als ze een geblokkeerd woord bevatten: maximaal 100, elk maximaal 60 tekens, jokertekens `*` geaccepteerd. Uitzonderingen zijn de rollen en de kanalen of categorieën (maximaal 25 van elk) waarvan de berichten doorkomen. Een categorie dekt al haar kanalen. Discord accepteert 20 rollen per regel: daarboven moet de regel [door RaidProtect worden toegepast](#rules-raidprotect). Een afzonderlijk lid kan niet worden uitgezonderd. |
+| “**Toegestane woorden & uitzonderingen**” | Toegestane woorden activeren de regel nooit, ook als ze een geblokkeerd woord bevatten: maximaal 100, elk maximaal 60 tekens, jokertekens `*` geaccepteerd. De regels Zalgo, Onzichtbare tekens en Opmaak hebben er geen. Uitzonderingen zijn de rollen en de kanalen of categorieën (maximaal 25 van elk) waarvan de berichten doorkomen. Een categorie dekt al haar kanalen. Discord accepteert 20 rollen per regel: daarboven moet de regel [door RaidProtect worden toegepast](#rules-raidprotect). Een afzonderlijk lid kan niet worden uitgezonderd. |
 | “**Naam, bericht en reden**” | De naam van de regel, het bericht dat de auteur van het geblokkeerde bericht ziet in plaats van dat van Discord, en de reden die bij de sancties komt. Een eigen bericht voor de regel kost haar een van de 6 regels van Discord, die ze alleen deelt met regels die hetzelfde bericht hebben. |
 | “**Sanctie**” | De sanctie van RaidProtect wanneer de regel een bericht blokkeert. Een nieuwe regel begint met een time-out van 10 minuten. “**Geen, alleen bericht geblokkeerd**” sanctioneert niet. Als meerdere regels hetzelfde bericht blokkeren, geldt de zwaarste sanctie. |
 | “**Voorbeelden**” | Berichten die de regel moet blokkeren, en andere, vergelijkbare, die hij moet doorlaten. Maximaal 10 in elke lijst. Als een bericht dat door moet komen wordt geblokkeerd, noemt het scherm het woord of de regex die dat veroorzaakt. |
@@ -178,6 +271,7 @@ Drie gedragingen stel je apart in, elk met een van deze modi:
 - “**Uitgeschakeld**”: er wordt niets gefilterd.
 - “**Blokkeerlijst**”: de servers op de lijst worden geweigerd, de andere komen door.
 - “**Toegestane lijst**”: alleen de servers op de lijst komen door, alle andere worden geweigerd.
+- “**Alle geweigerd**”, alleen voor uitnodigingen: Discord weigert elke uitnodiging vóór het verzenden, zonder rekening te houden met je lijsten. Dit is de [kant-en-klare regel](#rules-catalog) “**Uitnodigingen**”.
 
 | Gedrag | Wat er gebeurt als het wordt geweigerd |
 |---|---|
@@ -376,6 +470,10 @@ Wijzigingen gaan naar Discord wanneer je opslaat.
 Discord accepteert maar één filter van elk type per server. Als je er al een hebt ingesteld in de serverinstellingen, neemt RaidProtect het over met zijn instellingen en zijn naam: het wijzigt het, het vervangt het nooit.
 
 ## Veelgestelde vragen {#faq}
+
+### Hoe blokkeer ik links op mijn Discord-server?
+
+Schakel in `/settings` > Bescherming > Automod > Links “**Links blokkeren**” in, voeg je [toegestane domeinen](#links-domains) toe en sla op. Wil je links doorlaten en alleen de gevaarlijke verwijderen, schakel dan de [linkanalyse](#links-scan) in.
 
 ### Kunnen mijn partners nog steeds hun uitnodiging delen?
 

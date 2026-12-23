@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "Когато местата в Discord са заети, RaidProtect [прилага правилата ти сам](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect проверява връзките",
+      items: [
+        "[Анализът на връзките](/docs/features/automod#links-scan) проследява всяка връзка до крайния ѝ адрес и я сравнява със списъци със зловредни сайтове.",
+        "Опасни, съмнителни, за възрастни или шокиращи връзки: [изтривай, уведомявай екипа си или санкционирай](/docs/features/automod#links-action).",
+        "Съмняваш се? Постави връзка в [Тестване на връзка](/docs/features/automod#links-test), за да разбереш какво би направил RaidProtect с нея.",
+        "Панел [`/display`](/docs/features/display#plain) може да се показва без контейнер, за да се слее с канала ти.",
+      ],
+    },
   },
 };
 

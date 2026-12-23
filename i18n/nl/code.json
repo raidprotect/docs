@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Een gesprek inplannen"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Filters die ongewenste berichten automatisch verwijderen, zoals bekende oplichtingsafbeeldingen. Elk filter heeft zijn eigen sanctie voor de afzender."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Melden"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Het bericht blijft staan, er gaat een alert naar je alertkanaal."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Verwijderen"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Verwijderen en melden"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Het bericht wordt verwijderd en je team kiest de sanctie vanuit de alert."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Het bericht wordt verwijderd, zonder sanctie."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Verwijderen en sanctioneren"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Het bericht wordt verwijderd en de auteur krijgt de sanctie die onder de lijst is gekozen."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Toegestaan in 18+-kanalen."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "Een aangevinkt thema wordt niet verwijderd of gemeld in een kanaal met leeftijdsbeperking."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Toegestaan in 18+-kanalen"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Geen thema toegestaan"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Toegestaan in 18+-kanalen: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Kies wat er met elk type link gebeurt. Een link die op geen enkele lijst staat, komt door."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Een actie per type link, en de thema's die in 18+-kanalen zijn toegestaan."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Geavanceerde instellingen"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Geen links"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Ingekorte links en sites voor gokken, dating of piraterij verwijderen, en elk type link afzonderlijk instellen, vereist premium. Gevaarlijke of verdachte links en sites voor volwassenen of schokkende sites blijven gratis, ook achter een omleiding."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Geavanceerde instellingen"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Leeg: het meldingenkanaal, anders de moderatielogs, zonder vermelding."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Alertkanaal"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Kanaal: {channel} (dat van de meldingen)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Vermelding: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Andere vermelding"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Alerts"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Niemand vermelden"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Een kort bericht in het kanaal, dat na 8 seconden verdwijnt"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Bericht verwijderd"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Het lid informeren"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Een lid van wie een bericht wordt verwijderd, krijgt dat in het kanaal te horen."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Leeg: de vermelding voor meldingen. Hooguit één vermelding per 5 minuten."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Te vermelden rol"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Blokkeert berichten met een link, behalve naar je toegestane domeinen. Een GIF uit de kiezer telt als link: sta `tenor.com` toe om GIF's door te laten."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord weigert elk bericht met een link, behalve naar je toegestane domeinen. Dit is de berichtregel “Links”."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Ook die welke de lijsten van “Andere servers” accepteren."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "“Andere servers” sorteert ze met je lijsten: deze regel blokkeert ze niet."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Ook uitnodigingen blokkeren"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "Om er enkele te accepteren, activeer je “Andere servers” met een lijst: deze regel blokkeert ze dan niet meer."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Links blokkeren"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Vink aan wat RaidProtect verwijdert. Gemeld zonder te verwijderen: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Verwijderde links"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Geen verwijderde links"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Twee manieren: alle links blokkeren, behalve die je toestaat, of ze doorlaten en alleen de gevaarlijke verwijderen. Samen controleert de analyse alleen wat het blokkeren doorlaat."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "Eén per regel of gescheiden door komma's, maximaal {max}. Ook hun subdomeinen komen door."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Toegestane domeinen"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Gelden voor het blokkeren en voor de analyse, subdomeinen inbegrepen. Elke wijziging geldt meteen."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "“Links blokkeren” laat deze domeinen door en de analyse verwijdert ze nooit. Staat er een op een lijst van kwaadaardige sites, dan krijg je een melding; leidt het ergens anders heen, dan wordt de bestemming gecontroleerd."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Toegestane domeinen ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Phishing, oplichting, virussen of IP logger (Grabify…), die het IP-adres van leden vastlegt."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Gevaarlijke links"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic en andere datingsites."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Datingsites"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Online casino's en weddenschappen."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Gokken"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Echt geweld, verwondingen."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Schokkende sites (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Pornografie en erotiek."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Sites voor volwassenen"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Illegaal gedeelde films, series, games en software."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Piraterij"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly en andere, of een link naar een andere site. Altijd gevolgd en gecontroleerd."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Ingekorte links en omleidingen"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Bootst een bekende site na of leidt ongebruikelijk om. Geen bewijs: de site kan eerlijk zijn."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Verdachte links"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Alles over de links die in berichten worden geplaatst."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Alleen de servers op je toegestane lijst"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Geblokkeerd met de andere links"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "Ze worden ingesteld in “Andere servers”: blokkeerlijst, toegestane lijst of alle geweigerd."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "“Links blokkeren” houdt ze tegen. Om er enkele te accepteren, activeer je “Andere servers” met een lijst."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "“Links blokkeren” laat ze door: “Andere servers” sorteert ze met je lijsten."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Uitnodigingen"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Alle geaccepteerd"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Links"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Hun berichten en die van webhooks, nooit gesanctioneerd"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Bots"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Ook controleren"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Je team en de bots worden niet gecontroleerd."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Leden die de server of berichten beheren, behalve de eigenaar"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Je team"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Verwijderen en een alert sturen"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Je team kiest de sanctie vanuit de alert."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Actie"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Wat RaidProtect doet met de hierboven aangevinkte links. Een lid krijgt hooguit één sanctie per minuut."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Alleen het bericht verwijderen"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Kies een actie"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect volgt elke geplaatste link, ook als die is ingekort of zonder “https://” is geschreven, en vergelijkt die met lijsten van kwaadaardige sites. Links van je team en van bots worden niet gecontroleerd, tenzij je daarvoor kiest bij de uitzonderingen."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Volgt elke link tot de eindbestemming en vergelijkt die met lijsten van kwaadaardige sites."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Linkanalyse"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "“Links blokkeren” is actief: de analyse controleert alleen wat die regel doorlaat (uitgezonderde rollen en kanalen, toegestane domeinen)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Linkanalyse"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Blokkeren, analyse, uitnodigingen en toegestane domeinen"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Link testen"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect volgt de link en zegt wat het ermee zou doen, zonder iets te verwijderen."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Link"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Een link testen"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Links"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Regel verwijderen"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Berichten van vrijgestelde rollen en in vrijgestelde kanalen komen door."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Uitzonderingen"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Geen"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Berichten"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, regel “{rule}”"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord blokkeert het bericht vóór het verzenden."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Schakel haar in zodat ze bij het opslaan naar Discord gaat."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Uitgeschakeld"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Sanctie"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Opgelegd wanneer de regel een bericht blokkeert."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Geen, alleen bericht geblokkeerd"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Kies een sanctie"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Een eigen bericht kost de regel een Discord-regel, die alleen wordt gedeeld met regels met hetzelfde bericht."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Bericht: dat van Discord"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Naam, bericht en reden"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Reden: de naam van de regel"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Servers toevoegen"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Plak een of meer uitnodigingen"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Richt zich op berichten die naar een andere server verwijzen: uitnodiging, doorgestuurd bericht of kanaallink, getoonde servertag. Weiger per soort bepaalde servers (blokkeerlijst) of accepteer er alleen enkele (toegestane lijst). Je eigen server komt altijd door en je team wordt nooit getroffen."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Duur van de sanctie"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Genegeerde kanalen en categorieën"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Inclusief hun threads; een categorie dekt al haar kanalen. Maximaal 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Uitzonderingen"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Kies kanalen of categorieën"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Genegeerde rollen"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Berichten van een lid met een van deze rollen komen door. Maximaal 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Kies rollen"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Kanalen, rollen en leden die deze regel doorlaat."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "{channels} kanaal/kanalen, {roles} rol(len), {users} lid/leden"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Uitzonderingen"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Genegeerde leden"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Berichten van deze leden komen door. Maximaal 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Kies leden"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Verwijdert doorgestuurde berichten en kanaal- of evenementlinks van elke server die niet op de toegestane lijst staat"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Verwijdert doorgestuurde berichten en kanaal- of evenementlinks van een server op de blokkeerlijst"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Doorgestuurd bericht, kanaal- of evenementlink"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Doorgestuurde berichten en kanaal- of evenementlinks komen door"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord weigert elke uitnodiging vóór verzending, ongeacht je lijsten"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Verwijdert uitnodigingen naar elke server die niet op de toegestane lijst staat"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Verwijdert uitnodigingen naar een server op de blokkeerlijst"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Uitnodiging"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Uitnodigingen komen door"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Quarantaine voor elke tag die niet op de toegestane lijst staat"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Quarantaine voor de tag van een server op de blokkeerlijst"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Getoonde servertag"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Servertags worden niet bewaakt"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Toegestane lijst ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Toegestane lijst: toevoegen of verwijderen"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Blokkeerlijst ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Blokkeerlijst: toevoegen of verwijderen"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "De servers die worden geweigerd (blokkeerlijst) en geaccepteerd (toegestane lijst) door elk gedrag dat op deze lijst is ingesteld. Voeg een server toe via zijn uitnodiging of ID."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "{count} extra servers"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Premium: {count} extra plekken"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Lijsten"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Geweigerde of geaccepteerde servers, geverifieerde, kleine en grote servers, 18+ en privéuitnodigingen."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Blokkeerlijst: {block} · Toegestane lijst: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Serverlijsten"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Alle geweigerd"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Toegestane lijst"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Blokkeerlijst"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Uitgeschakeld"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Kies een modus"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Andere servers"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Vriends- en privégroepsuitnodigingen"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Vriends- en groepsuitnodigingen"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Anders behandeld dan serveruitnodigingen"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "“Links blokkeren” (Automod › Links) houdt uitnodigingen al tegen. Om er enkele te accepteren, kies je een lijst en activeer je dit filter."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Sanctie voor verwijderde berichten"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Elk geweigerd bericht wordt verwijderd; de sanctie geldt hooguit één keer per minuut per lid. Een geweigerde tag zet het lid in quarantaine, opgeheven zodra het de tag verwijdert."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Alleen het bericht verwijderen"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Kies een sanctie"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Uitnodigingen naar een server die Discord als 18+ markeert, zonder mee te tellen in de lijst."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "18+-servers"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Niet opgenomen"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Opnemen"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Uitnodigingen naar een server met meer dan {members} leden (aanpasbaar met premium {icon}), zonder mee te tellen in de lijst."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Servers met meer dan {members} leden"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Uitnodigingen naar een server met minder dan {members} leden (aanpasbaar met premium {icon}), zonder mee te tellen in de lijst."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Servers met minder dan {members} leden"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Uitnodigingen naar een door Discord geverifieerde server (merken, uitgevers, makers) en zijn officiële servers, zonder mee te tellen in de lijst."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Geverifieerde servers"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Verwijzingen naar andere servers"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Ingeschakeld"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Uitgeschakeld"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Reclameserver"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Partnerserver"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Toegestane domeinen (scherm Links)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Verwijderen van ingekorte links en van gok-, dating- of piraterijsites"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Eigen actie voor elke soort link"
   }
 }

@@ -27,6 +27,9 @@ export interface State {
   jailNicknameLock: boolean;
   serverRefs: boolean;
   files: boolean;
+  linkScan: boolean;
+  linkBlock: boolean;
+  linkInvites: boolean;
   filesDisguised: boolean;
   nativeMentions: boolean;
   nativeRaid: boolean;
@@ -58,6 +61,9 @@ export const INITIAL: State = {
   jailNicknameLock: false,
   serverRefs: true,
   files: true,
+  linkScan: true,
+  linkBlock: false,
+  linkInvites: false,
   filesDisguised: true,
   nativeMentions: false,
   nativeRaid: true,

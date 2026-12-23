@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Podrobný seznam změn, které byly v RaidProtectu provedeny.
 
+## 3.16.0 Odkazy (22. 12. 2026) {#3-16-0}
+
+Ve 22. dni adventního kalendáře RaidProtect kontroluje odkazy, které posílají vaši členové.
+
+- [Analýza odkazů](./features/automod.md#links-scan): RaidProtect sleduje každý odkaz až do cíle, i když je zkrácený nebo napsaný bez `https://`, a porovnává ho se seznamy škodlivých stránek. Zapíná se v `/settings` > Ochrana > Automod > Odkazy.
+- Vyberte, co se má mazat: nebezpečné odkazy (phishing, podvody, viry, IP loggery), podezřelé odkazy napodobující známou stránku, stránky pro dospělé a šokující stránky. Poslední dva typy zůstávají povolené v kanálech 18+.
+- Pak vyberte [akci](./features/automod.md#links-action): jen smazat, poslat upozornění vašemu týmu, nebo automaticky sankcionovat.
+- Každé [upozornění](./features/automod.md#links-alerts) je nahlášení s odkazem, adresou, na kterou vede, a důvodem. Váš tým ho převezme, vybere sankci, smaže zprávu nebo povolí doménu. Přijde do vašeho kanálu pro nahlášení, nebo do kanálu, který si vyberete.
+- [Otestovat odkaz](./features/automod.md#links-test): vložte odkaz a zjistíte, co by s ním RaidProtect udělal.
+- [Odkazy](./features/automod.md#links): blokování, analýza a pozvánky jsou na jedné obrazovce, s jediným seznamem 25 [povolených domén](./features/automod.md#links-domains) (100 s Premiem).
+- [`/display`](./features/display.mdx#plain): panel se může zobrazit bez kontejneru, aby splynul s vaším kanálem. Volba se zaškrtává při vytváření nebo úpravě.
+- [Podvodné obrázky](./features/scam-images.md): kontrolují se i obrázky WebP, včetně animovaných.
+- [Rozšířená nastavení odkazů](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: mažte také zkrácené odkazy a stránky s hazardními hrami, seznamky nebo pirátské stránky, s vlastní akcí pro každý typ odkazu a s výběrem témat povolených v kanálech 18+.
+- Opravy pro větší rychlost a méně chyb.
+
 ## 3.15.0 Automod Update (21. 12. 2026) {#3-15-0}
 
 Ve 21. dni adventního kalendáře je AutoMod kompletní.

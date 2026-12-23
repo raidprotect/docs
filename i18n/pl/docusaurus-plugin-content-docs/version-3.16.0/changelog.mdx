@@ -1,0 +1,637 @@
+---
+title: Nowości
+---
+
+import SuggestionLink from '@site/src/components/SuggestionLink';
+
+Szczegółowa lista zmian wprowadzonych w RaidProtect.
+
+## 3.16.0 Linki (22.12.2026) {#3-16-0}
+
+W 22. dniu kalendarza adwentowego RaidProtect sprawdza linki publikowane przez Twoich członków.
+
+- [Analiza linków](./features/automod.md#links-scan): RaidProtect podąża za każdym linkiem aż do celu, nawet jeśli jest skrócony lub zapisany bez `https://`, i porównuje go z listami złośliwych stron. Włącza się ją w `/settings` > Ochrona > Automod > Linki.
+- Wybierz, co jest usuwane: niebezpieczne linki (phishing, oszustwa, wirusy, IP loggery), podejrzane linki podszywające się pod znaną stronę, strony dla dorosłych i strony szokujące. Dwa ostatnie typy pozostają dozwolone na kanałach 18+.
+- Następnie wybierz [działanie](./features/automod.md#links-action): tylko usunąć, wysłać alert do Twojego zespołu albo ukarać automatycznie.
+- Każdy [alert](./features/automod.md#links-alerts) to zgłoszenie z linkiem, adresem, do którego prowadzi, i powodem. Twój zespół podejmuje je, wybiera karę, usuwa wiadomość lub zezwala na domenę. Alert trafia na Twój kanał zgłoszeń albo na inny wybrany kanał.
+- [Przetestuj link](./features/automod.md#links-test): wklej link, aby dowiedzieć się, co RaidProtect by z nim zrobił.
+- [Linki](./features/automod.md#links): blokowanie, analiza i zaproszenia są zebrane na jednym ekranie, z jedną listą 25 [dozwolonych domen](./features/automod.md#links-domains) (100 z Premium).
+- [`/display`](./features/display.mdx#plain): panel może wyświetlać się bez kontenera, aby wtopić się w Twój kanał. Opcję zaznacza się przy tworzeniu lub edycji.
+- [Obrazy oszustw](./features/scam-images.md): obrazy WebP, także animowane, również są sprawdzane.
+- [Zaawansowane ustawienia linków](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: usuwaj też skrócone linki oraz strony hazardowe, randkowe i pirackie, z osobnym działaniem dla każdego typu linku i wyborem kategorii dozwolonych na kanałach 18+.
+- Poprawki dla większej szybkości i mniejszej liczby błędów.
+
+## 3.15.0 Automod Update (21.12.2026) {#3-15-0}
+
+W 21. dniu kalendarza adwentowego AutoMod jest kompletny.
+
+- Wykluczone role i [rolę do zmiany nazwy](./features/automod.md#profile-common) wybiera się bezpośrednio na ekranie Profile członków. RaidProtect może utworzyć rolę do zmiany nazwy za Ciebie.
+- [Słowa dozwolone przez RaidProtect](./features/automod.md#discord-words): listy słów, które Discord blokuje błędnie, do zaznaczenia w Oznaczonych słowach. Pierwsza dozwala francuskie słowo „retard” („spóźnienie”) i jego formy.
+- [Przykłady](./features/automod.md#rules-settings): gdy wiadomość do przepuszczenia zostaje zablokowana, ekran podaje słowo lub regex, które to spowodowały.
+- [Automod](./features/automod.md): filtry wyświetlają się w nowej kolejności (Obrazy, Pliki, Wiadomości, Inne serwery, Profile członków, Filtry Discorda), a każda gotowa reguła ma swoją ikonę. Reguła „Nazwy na górze listy” nazywa się teraz „Hoisting”.
+- [Automatyczna zmiana pseudonimu](./features/automod.md#profile-rename) <span className="badge-premium">Premium</span>: gdy reguła profilu obejmuje członka kwarantanną, RaidProtect poprawia jego pseudonim (symbole na początku, stylizowane litery, inne alfabety). Włącza się ją osobno dla każdej reguły.
+- [Reguły stosowane przez RaidProtect](./features/automod.md#rules-raidprotect) <span className="badge-premium">Premium</span>: gdy miejsca w Discordzie są zajęte albo reguła ma za dużo wyjątków, RaidProtect stosuje ją sam.
+- Reguła profilu może mieć [własne wykluczone role](./features/automod.md#profile-raidprotect) <span className="badge-premium">Premium</span>.
+- [Logi](./features/logs.md#families): obraz emoji wyświetla się obok logu, gdy zostanie ono utworzone lub zmienione.
+- Ostatnie poprawki do nowości AutoMod z dni [17](#3-11-0), [19](#3-13-0) i [20](#3-14-0).
+- Poprawki dla większej szybkości i mniejszej liczby błędów.
+
+## 3.14.0 Profile członków (20.12.2026) {#3-14-0}
+
+W 20. dniu kalendarza adwentowego AutoMod pilnuje też nazw członków.
+
+- [Profile członków](./features/automod.md#profile): izoluj w kwarantannie członków, których nazwa sprawia problem (symbole pozwalające wskoczyć na górę listy, znaki specjalne, inne alfabety, słowa lub regexy według Twojego wyboru), w `/settings` > Ochrona > Automod > Profile członków.
+- RaidProtect mieści Twoje reguły profili w jedynej regule profilu, jaką Discord przyjmuje na serwer: Discord stosuje je sam. Gotowe reguły: nazwy na górze listy, znaki specjalne, dozwolone alfabety.
+- [Rolę do zmiany nazwy](./features/automod.md#profile-common) można nadać członkom w kwarantannie, aby poprawili swój pseudonim, i jest zabierana, gdy nazwa zostanie poprawiona. Reguła słów lub regexów może też nałożyć karę.
+- [Najczęściej blokowane słowa](./features/automod.md#discord-words) <span className="badge-premium">Premium</span>: 20 słów z list Discorda, które zablokowały najwięcej wiadomości w ciągu ostatnich 30 dni, do dozwolenia jednym kliknięciem.
+- [Reguła dla wiadomości](./features/automod.md#rules-add) może teraz zawierać naraz słowa i do 10 regexów. Serwer ma co najwyżej 25 reguł dla wiadomości i 10 reguł profili. <SuggestionLink id="617" />
+- Gotowa reguła [Linki](./features/automod.md#rules-catalog) wyłapuje też linki bez https:// do rozszerzeń domen najczęściej używanych w oszustwach.
+- Gdy miejsca w Discordzie są zajęte, lista reguł mówi, które je mają i jak zwolnić jedno.
+- [Logi](./features/logs.md): gdy RaidProtect usuwa wiadomość bez kary, na przykład podczas zwłoki przed karą w HoneyPot, log usuniętej wiadomości o tym informuje i podaje przyczynę.
+- Poprawki dla większej szybkości i mniejszej liczby błędów.
+
+## 3.13.0 Reguły AutoMod (19.12.2026) {#3-13-0}
+
+W 19. dniu kalendarza adwentowego piszesz własne reguły AutoMod dla wiadomości, a nowy log śledzi kolejność kanałów.
+
+- [Wiadomości](./features/automod.md#rules): blokuj słowa, regexy lub gotowe reguły RaidProtect (alfabety, zalgo, niewidoczne znaki, linki, emoji, formatowanie) w `/settings` > Ochrona > Automod > Wiadomości. <SuggestionLink id="347" />
+- Do 100 reguł, stosowanych przez AutoMod Discorda przed wysłaniem wiadomości. RaidProtect mieści je w 6 regułach słów, które Discord przyjmuje na serwer.
+- Każda reguła ma własne dozwolone słowa, wykluczone role i kanały, komunikat dla autora i karę.
+- Reguły słów utworzone już w Discordzie można [przejąć](./features/automod.md#rules-adopt) i zarządzać nimi z RaidProtect.
+- Każda reguła jest [sprawdzana przed zapisaniem](./features/automod.md#rules-checks): RaidProtect testuje ją na przykładach i ostrzega, jeśli blokowałaby zwykłe wiadomości.
+- [Gotowe reguły](./features/automod.md#rules-catalog) aktualizują się same na serwerach Premium, a na pozostałych jednym przyciskiem.
+- [Logi](./features/logs.md#families): nowy log, gdy ktoś zmienia kolejność kanałów, z przeniesionymi kanałami (co najwyżej 15), w rodzinie Techniczna.
+- Członkowie wspomniani w logu są wyświetlani z nazwą, nawet jeśli nie widzą kanału logów albo właśnie opuścili serwer. Nigdy nie dostają powiadomienia. Zaproszenia są wyświetlane jako kod.
+- [Kopie zapasowe](./features/backup.md#modes): nowy tryb „Odtwórz i przywróć stan”, który przywraca nazwy, uprawnienia i kolejność, niczego nie usuwając. Podsumowanie przywracania trafia do logów RaidProtect.
+- Poprawki dla większej szybkości i mniejszej liczby błędów.
+
+## 3.12.0 Kopie zapasowe (18.12.2026) {#3-12-0}
+
+W 18. dniu kalendarza adwentowego RaidProtect zapisuje strukturę Twojego serwera i przywraca ją kilkoma kliknięciami.
+
+- [Kopie zapasowe](./features/backup.md): `/backup` zapisuje kategorie, kanały, role, uprawnienia kanałów, ustawienia serwera, emoji, naklejki i dźwięki. Otwiera się też z `/settings` > Narzędzia > Kopie zapasowe. <SuggestionLink id="98" />
+- 1 kopia zapasowa bez Premium, 5 z Premium, przechowywane do usunięcia. Każdą można przemianować i usunąć, a także zobaczyć, co zmieniło się na serwerze od tego czasu.
+- [Przywracanie](./features/backup.md#restore) z obowiązkowym podglądem, w dwóch trybach: odtworzenie tego, czego brakuje, albo zastąpienie serwera (trzeba przepisać nazwę serwera). Menu „Elementy” przywraca tylko wybrane role, kanały i kategorie.
+- Ustawienia RaidProtect, które wskazywały na odtworzony kanał lub rolę, podążają za nimi (rola jail, kanały logów, captcha…).
+- [Kto może przywracać](./features/backup.md#access): domyślnie tylko właściciel. Może to udostępnić administratorom.
+- [Historia](./features/backup.md#history) 10 ostatnich przywróceń oraz logi utworzonych, usuniętych i przywróconych kopii zapasowych.
+- Poprawki dla większej szybkości i mniejszej liczby błędów.
+
+## 3.11.0 AutoMod Discord (17.12.2026) {#3-11-0}
+
+W 17. dniu kalendarza adwentowego filtry AutoMod Discorda ustawia się z poziomu RaidProtect.
+
+- [Filtry Discorda](./features/automod.md#discord): filtry AutoMod Discorda (spam wzmianek, spam i oznaczone słowa) ustawisz w `/settings` > Ochrona > Automod > Filtry Discorda.
+- Spam wzmianek: wiadomość z większą liczbą wzmianek niż ustawiona (od 1 do 50) jest blokowana, razem z wykrywaniem rajdów wzmianek przez Discord. <SuggestionLink id="537" /> <SuggestionLink id="125" />
+- Oznaczone słowa: wybierz listy Discorda i słowa do dopuszczenia.
+- Dla każdego filtra: wykluczone role i kanały, komunikat wyświetlany autorowi, kanał alertu i kara RaidProtect (ostrzeżenie, timeout, wyciszenie, jail, wyrzucenie, softban lub ban). <SuggestionLink id="614" />
+- Filtr ustawiony już w Discordzie jest przejmowany wraz ze swoimi ustawieniami i nigdy nie jest zastępowany. Zmiany trafiają do Discorda po zapisaniu.
+- Nowe komponenty Discorda: selektor kolorów dla [kolorów wiadomości powitalnej](./features/onboarding.md#welcome-color) oraz menu „...” w [`/display`](./features/display.mdx#edit), [`/alt`](./features/alt-accounts.md), [alertach o podwójnych kontach](./features/alt-accounts.md#alerts) i [szczegółach kary](./features/sanctions.mdx#info).
+- Poprawki, by działało szybciej i bez błędów.
+
+## 3.10.0 Rosetta Update (16.12.2026) {#3-10-0}
+
+W 16. dniu kalendarza adwentowego RaidProtect trafia do wszystkich języków Discorda, razem z antyspamem wątków. Szczegóły znajdziesz w [naszym artykule](/blog/3.10.0-rosetta-update).
+
+- [Języki](./language.md): RaidProtect jest dostępny we wszystkich językach Discorda, czyli o 19 więcej, w sumie 30. Dochodzą bułgarski, koreański, chorwacki, duński, fiński, grecki, hindi, węgierski, indonezyjski, litewski, niderlandzki, norweski, polski, rumuński, rosyjski, szwedzki, czeski, tajski i ukraiński.
+- Język serwera wybierasz w `/settings` > Ogólne albo podczas `/setup`, w dwóch menu (alfabet łaciński, inne alfabety), każdy język z własną flagą.
+- Linki do strony otwierają się w języku serwera.
+- Karta powitalna wyświetla nazwy zapisane cyrylicą i alfabetem greckim.
+- [Antyspam](./features/anti-spam.mdx#threads) wątków: członek, który w krótkim czasie tworzy zbyt wiele wątków lub postów na forum, otrzymuje wybraną przez Ciebie karę. Wątki z serii są usuwane, tak samo jak te, które utworzy w ciągu kolejnych 5 minut.
+- Próg to 3, 5, 10 lub 20 wątków w 60 sekund (domyślnie 5). Możliwe są wszystkie kary (domyślnie jail) albo samo usuwanie wątków.
+- Włączasz go w `/settings` > Ochrona > Antyspam > Wątki i posty. Kanały, role i członkowie ignorowani przez antyspam obowiązują także tutaj (wątek podąża za swoim kanałem lub forum), a uprawnienie „**Zarządzaj wątkami**” liczy się jako staff.
+- [Logi antyspamu](./features/anti-spam.mdx#logs) wymieniają, co zostało usunięte, i mówią, czego nie udało się usunąć oraz dlaczego.
+- Właściciel serwera nigdy nie jest celem antyspamu ani automoda, nawet gdy role lub członkowie są ignorowani.
+- [Logi](./features/logs.md): w `/settings` > Moderacja > Logi serwera kilka typów logów z jednej rodziny można przenieść na inny kanał za jednym razem.
+- Pliki wysyłane razem z logiem, na przykład lista wiadomości z masowego usunięcia, są dołączane do samego logu.
+- Poprawki dla większej szybkości i unikania błędów.
+
+## 3.8.1 do 3.9.0 Kalendarz adwentowy grudnia 2026, część 2 {#3-8-1}
+
+Po [Logging Update](#3-8-0) z dnia 12 kalendarz adwentowy trwa dalej, z jedną nowością dziennie. Dni od 1 do 11 znajdziesz w [części 1](#3-7-0).
+
+- **Dzień 15 (15.12), 3.9.0, antyspam zaproszeń**:
+  - [Antyspam](./features/anti-spam.mdx#invites) zaproszeń: członek, który w krótkim czasie tworzy zbyt wiele zaproszeń, otrzymuje wybraną przez Ciebie karę. Zaproszenia z serii są usuwane, tak samo jak te, które utworzy w ciągu kolejnych 5 minut.
+  - Próg to 3, 5, 10 lub 20 zaproszeń w 60 sekund (domyślnie 5) albo dowolna liczba od 2 do 50. Możliwe są wszystkie kary (domyślnie jail) albo samo usuwanie zaproszeń.
+  - Boty (śledzenie zaproszeń, partnerstwa) są domyślnie ignorowane i można je liczyć tak jak członków.
+  - Włączasz go w `/settings` > Ochrona > Antyspam > Zaproszenia albo z komendy [`/invites`](./features/invites.md). Kanały, role i członkowie ignorowani przez antyspam obowiązują także tutaj.
+  - Więcej zmian ustawień jest zapisywanych w logach RaidProtect, z wartością przed i po zmianie.
+  - Gdy RaidProtect nie ma kanału logów i nie może go utworzyć, pisze na kanale alertów bezpieczeństwa lub aktualizacji społeczności serwera i wyjaśnia, jak go wybrać.
+  - Poprawki dla większej szybkości i unikania błędów.
+- **Dzień 14 (14.12), Rola Tagu i ScamLens**:
+  - [Rola Tagu](./features/tag-role.md#tiers): **progi** na wszystkich serwerach. Członek, który zachowuje tag serwera, z czasem otrzymuje kolejne role, każdą po wybranym przez Ciebie czasie (do 1 roku). 1 próg w wersji darmowej oprócz roli tagu i 4 z **Premium**. Progi ustawiasz w wierszu „**Progi**” komendy `/tagrole`. Kumulują się albo zastępują, do wyboru. <SuggestionLink id="520" />
+  - <span className="badge-premium">Premium</span> [Ogłoszenie progów](./features/tag-role.md#tiers): wiadomość oznacza członka, gdy osiągnie próg.
+  - Czas na powrót: gdy członek zdejmie tag, zachowuje role przez 30 sekund lub 1 minutę, a z **Premium** do 1 godziny. Jeśli założy tag z powrotem na czas, nic się nie zmienia.
+  - Nowy przycisk [„**Staż członka**”](./features/tag-role.md#seniority): wskaż, od jak dawna członek nosi tag. Otrzymuje osiągnięte progi i traci te, których już nie osiąga.
+  - Jeśli RaidProtect nie może już zarządzać Rolą Tagu (odebrane uprawnienie „**Zarządzaj rolami**”, rola umieszczona wyżej niż jego rola albo usunięta), Rola Tagu zostaje wyłączona, a Twoje logi podają powód.
+  - [ScamLens](./features/scam-images.md): jeden log na incydent oszustwa, aktualizowany przy każdej usuniętej wiadomości, z karą, gdy zostanie nałożona.
+- **Dzień 13 (13.12), ScamLens**:
+  - Obraz podobny do znanego oszustwa, bez pewności, jest usuwany bez kary, a log pokazuje ten obraz.
+  - Karta oszustwa rozpoznanego ponad 15 minut po wysłaniu mówi, kto je opublikował, gdzie, z której listy, czy wiadomość została usunięta i dlaczego nie było automatycznej kary. Przyciski „**Ukarz**” i „**Ignoruj**” znajdują się nad karą, która zostanie zastosowana.
+  - [Logi](./features/logs.md): logi z jednego kanału trafiają zgrupowane w jednej wiadomości, a identyczne przyciski wyświetlają się tylko raz.
+  - [Antyspam](./features/anti-spam.mdx): niestandardowy czas kary może wynosić nawet 1 minutę zamiast 5. <SuggestionLink id="613" />
+  - „**Wyślij do captchy**” staje się typem [`/sanctions search`](./features/sanctions.mdx#search) i `/sanctions clear` oraz opcją menu kary w `/modview`, gdy captcha jest aktywna.
+  - Rankingi `/sanctions stats` i `/invites` pokazują nazwę użytkownika po wzmiance.
+  - Karta powitalna wyświetla nazwy w języku hindi, tajskim i koreańskim.
+  - Poprawki:
+    - [Natychmiastowa kara](./features/scam-images.md#sanction) ScamLens znów jest stosowana, gdy tylko rozpoznany zostanie obraz z oszustwem.
+    - Softban, logi wyrzuceń antyrajdu, menu w wątkach i ukrytych kanałach oraz opóźnione usuwanie w `/clear`.
+
+## 3.8.0 Logging Update (12.12.2026) {#3-8-0}
+
+Po publicznej becie na serwerach Premium Logging Update trafia na wszystkie serwery. Twoje obecne kanały logów nadal będą otrzymywać logi, dopóki nie zastąpisz ich w [ustawieniach logów](./features/logs.md#config). Szczegóły znajdziesz w [naszym artykule](/blog/3.8.0-logging-update).
+
+- Nowe [logi serwera](./features/logs.md) w pięciu rodzinach: techniczne (serwer, kanały i role), członkowie, wiadomości, kanały głosowe oraz emoji i reakcje. Każda rodzina ma własny kanał, a każdy typ można wyłączyć albo [wysyłać gdzie indziej](./features/logs.md#config). <SuggestionLink id="466" /> <SuggestionLink id="395" />
+- Każdy log zaczyna się od autora („@moderator utworzył(a) kanał #ogólny.”) i pokazuje stan przed zmianą i po niej, łącznie z uprawnieniami.
+- Nowe typy logów: webhooki, integracje, dodawanie i usuwanie botów wraz z ich rolą, przypięte wiadomości, usunięci nieaktywni członkowie, ulepszenia serwera, pseudonimy, emoji, naklejki, dźwięki soundboardu i reakcje.
+- Log usuniętej wiadomości mówi, kto ją usunął. Edytowana wiadomość pokazuje stan przed zmianą i po niej, a w przypadku długiej wiadomości tylko zmienione linie. <SuggestionLink id="189" />
+- Logi kanałów głosowych: czas trwania sesji przy wyjściu oraz działania zespołu (wyciszenie, ogłuszenie, przeniesienie, rozłączenie) wraz z ich autorem.
+- Trzy [formaty logów](./features/logs.md#format): Domyślny, Ramka i Kompaktowy.
+- Nowe typy logów: reguły AutoMod Discorda, zaplanowane wydarzenia i zainteresowani członkowie, wydarzenia na scenie i prośby o głos, awatary członków oraz zmiana kolejności ról.
+- Logi pochodzące z dziennika zdarzeń pokazują powód podany przez autora działania.
+- Przyciski „**Rola**”, „**Kanał**” i „**Emoji**” w logach otwierają karty komend [`/roleinfo`](./features/utilities.mdx#roleinfo), [`/channel info`](./features/utilities.mdx#channel-info) i [`/emojis info`](./features/utilities.mdx#emojis-info).
+- Nowe pole wyboru „**Wiadomości na serwerze**” w [zgłoszeniach](./features/reports.md): wątek zgłoszenia zawiera ostatnie wiadomości z kanału, także te usunięte.
+- Tylko dla **Premium**: format Kompaktowy, logi kanałów głosowych (także wydarzeń na scenie), reakcji i członków zainteresowanych wydarzeniem, kopia załączników usuniętych wiadomości, [24 godziny wiadomości w pamięci](./features/logs.md#cache) zamiast 30 minut oraz do 15 kanałów logów zamiast 3.
+- Logi serwera ustawia się w [`/settings`](./features/logs.md#config) > **Moderacja** > **Logi serwera**, a format znajduje się u góry ekranu. Kanały logów RaidProtect (Ogólne, Moderation, Captcha) przeniosły się do **Narzędzia** > **Logi RaidProtect**.
+- `/snipe` i część snipe w `/modview` sięgają teraz tak daleko wstecz, jak [wiadomości w pamięci](./features/logs.md#cache) (30 minut, 24 godziny w Premium), zamiast jednej godziny.
+- [ScamLens](./features/scam-images.md) lepiej sprząta po spamie obrazami oszustw.
+- Captcha: okno „**Trudność**” pozwala wybrać [zadania oferowane](./features/captcha.md#difficulty) przez Activity: „**Łamigłówka**”, „**Połącz kropki**” lub oba. <SuggestionLink id="84" />
+- Captcha: jeśli Activity się nie otwiera, ponowne kliknięcie „**Zweryfikuj**” wysyła ponownie link do [weryfikacji w przeglądarce](./features/captcha.md#fallback), bez kodu do przepisywania.
+- `/modview` pokazuje, kiedy członek musi ponownie przejść captchę.
+- Kliknięcie prawym przyciskiem myszy i wybranie **Ukarz** na bocie oferuje tylko ban, softban, wyrzucenie i timeout.
+- Poprawki:
+  - Powód wyrzucenia przez captchę mówi, czy przekroczono czas, czy wyczerpano próby.
+  - Jail lub mute nie jest już zdejmowany zbyt wcześnie, gdy członek ma jeszcze inną karę tego samego typu.
+  - Tymczasowa kara na serwerze, który RaidProtect opuścił, nie czeka już w nieskończoność.
+  - Kliknięcie prawym przyciskiem myszy i wybranie **Ukarz** na samym RaidProtect pokazuje czytelny komunikat.
+
+## 3.7.X Kalendarz adwentowy grudnia 2026, część 1 {#3-7-0}
+
+Od 1 grudnia wypuszczamy jedną nowość dziennie: to kalendarz adwentowy RaidProtect. Oto dni od 1 do 11, czyli wersje od 3.7.0 do 3.7.12. Dzień 12 to [Logging Update](#3-8-0).
+
+- **Dzień 11 (11.12), captcha i powitania**:
+  - Nowa komenda [`/reverify`](./features/captcha.md#reverify) oraz kliknięcie prawym przyciskiem myszy na członku i wybranie **Wyślij do captchy**: traci on role, ponownie przechodzi captchę i odzyskuje je po weryfikacji. Dostępne na wszystkich serwerach. <SuggestionLink id="556" /> <SuggestionLink id="33" />
+  - [Przypomnienie dla niezweryfikowanych](./features/captcha.md#reminder) (**Premium**): w wybrane dni RaidProtect wspomina rolę **@Niezweryfikowany** na kanale captchy, a potem usuwa wiadomość, aby powiadomić osoby, które jej nie przeszły.
+  - [Czas do wyrzucenia](./features/captcha.md#timeout) przez captchę: do 1 godziny, a z **Premium** do 24 godzin. Powyżej 15 minut ekran prosi o włączenie blokady wiadomości prywatnych. <SuggestionLink id="590" />
+  - Wiadomość powitalna: nowa [opcja](./features/onboarding.md#welcome-mention) „**Usuń powitanie, jeśli członek szybko odejdzie**”, gdy członek opuści serwer w ciągu 30 minut (24 godzin z **Premium**).
+  - Nowa zmienna [`{server.human_count}`](./features/onboarding.md#welcome-text), czyli liczba członków bez botów. Karta powitalna nie wlicza już botów do numeru członka. <SuggestionLink id="610" />
+- **Dzień 10 (10.12), kary**:
+  - Nowa komenda [`/sanctions stats`](./features/sanctions.mdx#stats): kary serwera z okresu od 7 dni do 12 miesięcy, z wykresem, podziałem według typu, najaktywniejszymi moderatorami i najczęściej karanymi członkami. Za darmo do 2 000 kar w okresie, z **Premium** do 100 000, a ostatnie 7 dni są zawsze dostępne.
+  - Nowa opcja `reason` w [`/sanctions search`](./features/sanctions.mdx#search): znajdź karę po słowie z jej powodu.
+  - Przycisk „**Zamień w jail**” przy trwającym banie: ban zostaje zdjęty, a członek jest [wsadzany do jaila po powrocie](./features/sanctions.mdx#ban-to-jail). <SuggestionLink id="606" />
+  - [`/sanctions clear`](./features/sanctions.mdx#clear) przyjmuje filtry z `/sanctions search`: typ, moderatora, typ moderatora i status. <SuggestionLink id="612" />
+  - [Publiczny modlog](./features/transparency.md#modlog) nie powiadamia już ukaranego członka ani moderatora.
+  - [Automod](./features/automod.md#files-ignored), filtr Rozszerzenia plików: wyjątki dla ról i członków. Reguły dla poszczególnych kanałów dodaje się, edytuje i usuwa z jednego selektora.
+  - Poprawka: [własną listę obrazów](./features/scam-images.md#delete-list) można znów usunąć.
+- **Dzień 9 (09.12), moderacja**:
+  - Nowa opcja `public` w `/sanctions info`, `/sanctions search` i `/modview` oraz przycisk „**Upublicznij**” pod ich odpowiedziami: odpowiedź [wyświetla się na kanale](./features/sanctions.mdx#public), aby cały zespół mógł zobaczyć wiadomość. <SuggestionLink id="551" />
+  - Nowa komenda [`/sanctions clear`](./features/sanctions.mdx#clear): wyczyść kartotekę członka albo całego serwera (tylko właściciel). Kary, które nadal trwają (bany, jaile, mute…), zostają zachowane. <SuggestionLink id="548" />
+  - [Kłódka przy pseudonimie](./features/sanctions.mdx#jail-nickname): członek w jailu nosi 🔒 przed pseudonimem, zdejmowane przy uwolnieniu. Włączasz ją na ekranie jaila w `/settings`. <SuggestionLink id="602" />
+  - [Automod](./features/automod.md): wyłączony filtr (obrazy, odwołania do innych serwerów, rozszerzenia plików) sygnalizuje to teraz u dołu swojego ekranu, z przyciskiem do jego włączenia.
+  - Poprawka: członek odesłany do captchy przez falę rajdu nie dostaje już drugiej wiadomości powitalnej po weryfikacji.
+- **Dzień 8 (08.12)**:
+  - Nowy ekran [„**Hierarchia**”](./setup.md#hierarchy) w zakładce „**Ogólne**” w `/settings`: role, których RaidProtect nie może ani nadać, ani odebrać, ani ukarać, i dlaczego.
+  - [Anti-spam](./features/anti-spam.mdx#config) staje się menu z osobnym wpisem dla każdego typu spamu. Pierwszym są wiadomości, a domyślny czas i publiczna wiadomość o karze przechodzą na jego ekran. W części „**Ignorowane**” ekran pokazuje, czy zespół jest zwolniony dzięki swoim uprawnieniom.
+  - Nowa opcja `delete-invites` w `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` i `/tempjail` oraz nowe pole w oknie Ukarz z menu prawego przycisku myszy: po nałożeniu kary RaidProtect [usuwa zaproszenia utworzone przez członka](./features/sanctions.mdx#delete-invites). Log kary podaje liczbę usuniętych zaproszeń.
+  - <span className="badge-premium">Premium</span> Albo automatycznie po wybranych przez Ciebie karach, także po banach i wyrzuceniach wykonanych z poziomu Discorda. Wiersz „**Czyszczenie po ukaranym członku**” w karach łączy to ustawienie z wiadomościami usuwanymi przy banie.
+  - Własny adres URL pojawia się wśród [najczęściej używanych zaproszeń](./features/invites.md#stats), gdy tylko ktoś go użyje.
+  - <span className="badge-premium">Premium</span> [Automatyczny limit zaproszeń](./features/invites.md#auto-limit) w `/invites` (999, 990 lub 950): po jego przekroczeniu usuwane są najstarsze i najrzadziej używane zaproszenia. Nie jest już w fazie testów.
+- **Dzień 7 (07.12), zaproszenia**:
+  - Nowa komenda [`/invites`](./features/invites.md): zaproszenia serwera na tle limitu 1 000 zaproszeń w Discordzie, z udziałem wygasających lub już użytych, 3 najczęściej używanymi zaproszeniami i 3 głównymi twórcami, uszeregowanymi według zaproszonych osób albo utworzonych zaproszeń.
+  - [Wykres](./features/invites.md#chart) zaproszeń utworzonych w ciągu ostatnich 15 dni, razem z usuniętymi.
+  - [Twórz zaawansowane zaproszenia](./features/invites.md#create): wygaśnięcie i liczba użyć do wyboru lub własne, członkostwo tymczasowe, role nadawane przy dołączeniu oraz zaproszenia zarezerwowane dla listy użytkowników (identyfikatory lub plik).
+  - Zaproszenie nigdy nie nadaje roli z wrażliwymi uprawnieniami (administrator, zarządzanie, moderacja…).
+  - [ScamLens](./features/scam-images.md#working) analizuje też obrazy dodane do wiadomości przez jej edycję.
+  - Poprawka: [anti-spam](./features/anti-spam.mdx) liczy najwyżej 2 linki na wiadomość, a wiadomość z wieloma linkami nie przekracza już sama progu linków.
+- **Dzień 6 (06.12), karty informacyjne**:
+  - Nowa komenda [`/roleinfo`](./features/utilities.mdx#roleinfo): wszystko o roli, łącznie z niebezpiecznymi uprawnieniami, które otrzymuje w nadpisaniach kanałów. Moderatorzy widzą też ustawienia RaidProtect, które z niej korzystają, oraz alert, jeśli rola jest wyżej niż RaidProtect albo może ją wspomnieć każdy. <SuggestionLink id="224" />
+  - Nowa komenda [`/channel info`](./features/utilities.mdx#channel-info): kto widzi kanał, nadpisania każdej roli (niebezpieczne uprawnienia pogrubione), alert, jeśli @everyone ma tam niebezpieczne uprawnienie, oraz moduły RaidProtect, które z niego korzystają.
+  - Nowa komenda [`/emojis info`](./features/utilities.mdx#emojis-info): emoji z serwera, z innego serwera lub domyślne, z informacją, kto je dodał, do jakich ról jest zarezerwowane i ile miejsc zostało na serwerze.
+  - Nowa komenda [`/emojis roles`](./features/utilities.mdx#emojis-roles): wybierz role, które mogą używać emoji, albo wszystkie role z wyjątkiem kilku.
+- **Dzień 5 (05.12), captcha**:
+  - Nowa [captcha w Discordzie](./features/captcha.md#keypad), bez Activity: członek wpisuje kod z obrazka na przemieszanej klawiaturze.
+  - Nowe zadanie w [Activity](./features/captcha.md#activity): połącz kropki po kolei, bez odrywania palca.
+  - Captcha lepiej znosi ataki, a log udanej weryfikacji podaje zaliczone zadanie i uzyskany czas.
+  - Wiadomość captchy jest automatycznie wysyłana ponownie, jeśli została usunięta.
+  - Poprawka: @everyone nie jest już nadawane jako [rola automatyczna](./features/onboarding.md#autorole), ani przy dołączeniu, ani botom (Discord odrzucał to z błędem przy każdym dołączeniu).
+- **Dzień 4 (04.12), nowa wiadomość powitalna**:
+  - Nowe okno [Wygląd](./features/onboarding.md#welcome-look): wiadomość jako embed albo w nowym układzie Discorda oraz tło karty powitalnej (gradient RaidProtect, jednolite jasne lub ciemne albo kolor wybrany przez Ciebie z **Premium**).
+  - [Kilka tekstów powitalnych](./features/onboarding.md#welcome-text), losowanych przy każdym dołączeniu: 2, a z **Premium** 4.
+  - Nowa zmienna `{user.created}`: data utworzenia konta nowego członka.
+  - [Przyciski przewodnika po serwerze](./features/onboarding.md#welcome-buttons): działania z Twojego Server Guide stają się przyciskami jednym kliknięciem.
+  - Tekst jest opcjonalny: karta może zostać wysłana sama.
+  - Wspomnienie członka ustawia się w nowym oknie [Opcje](./features/onboarding.md#welcome-mention).
+- **Dzień 3 (03.12)**:
+  - [Automod](./features/automod.md), filtr Inne serwery: [listy serwerów](./features/automod.md#servers-lists) mają własny ekran, a z **Premium** o 25 miejsc więcej na listę (50 zamiast 25).
+  - Nowe [przełączniki list](./features/automod.md#servers-switches): zezwalaj na wszystkie **serwery zweryfikowane** przez Discord i **serwery z ponad 10 000 członków**, odrzucaj **serwery 18+** i **serwery z mniej niż 1 000 członków**. Oba progi liczby członków można dostosować z **Premium**.
+  - [ScamLens](./features/scam-images.md): każda lista katalogu obrazów ma [własną karę](./features/scam-images.md#list-sanction) (**Premium**).
+  - AutoMod Discorda: powód [kar](./features/sanctions.mdx#working) wskazuje wyzwoloną regułę i cytuje zablokowany fragment. Wiadomość zablokowana już przez Discorda nie jest usuwana po raz drugi, a nasze filtry karzą ją tylko wtedy, gdy ich kara jest cięższa.
+  - Skróty w `/settings`: „**Utwórz dla mnie**” pojawia się w kolejnych selektorach kanałów i ról, a rolę odrzuconą z powodu wrażliwych uprawnień można naprawić jednym kliknięciem przyciskiem „**Usuń te uprawnienia**”.
+  - Przycisk „**Przetestuj captchę**” u góry ekranu Captcha otwiera [Activity w trybie testowym](./features/captcha.md#test-mode).
+- **Dzień 2 (02.12), aktualizacja captchy**:
+  - Koniec klasycznej captchy: cała weryfikacja odbywa się przez [łamigłówkę w Activity](./features/captcha.md#activity), czyli interaktywną captchę. Serwery, które nadal korzystały ze starej captchy, przechodzą na nią automatycznie, zachowując swoje ustawienia, i dostają w logach wiadomość z wyjaśnieniem. Szczegóły znajdziesz w [naszym artykule](/pl/blog/3.7.0-interactive-captcha).
+  - [Jeśli Activity się nie otwiera](./features/captcha.md#fallback), członek może zweryfikować się w przeglądarce, na stronie przechodzącej przez proxy Discorda.
+  - Nowe ustawienie [zgody w Activity](./features/captcha.md#consent): wyłączona, wymagana od członków EOG albo od wszystkich.
+  - [Alerty na ekranie Captcha](./features/captcha.md#alerts) dotyczące uprawnień roli **@Niezweryfikowany** i kanałów, które widzi, można oznaczyć jako OK.
+  - Wyrzucenia zaplanowane przez [czas do wyrzucenia](./features/captcha.md#timeout) nie giną już po restarcie bota.
+  - [Anti-spam](./features/anti-spam.mdx) jest bardziej tolerancyjny wobec GIF-ów wysyłanych z Discorda.
+  - Większość starszych komend przechodzi z embedów na komponenty V2 Discorda.
+- **Dzień 1 (01.12)**:
+  - [Automod](./features/automod.md), filtr Inne serwery: nowy ekran [Wyjątki](./features/automod.md#servers-ignored). Oprócz kanałów filtr może ignorować role i członków, na wszystkich serwerach.
+  - Ekran ustawień [kar](./features/sanctions.mdx#config) jest bardziej zwarty: jego opcje są pogrupowane w „**Opcje synchronizacji**” i „**Ustawienia widoczności**”.
+  - Poprawka:
+    - [Anti-spam](./features/anti-spam.mdx): kilka sekcji tej samej strony liczy się jako jeden link, a kanały ignorowane są ignorowane także przez wykrywanie spamu na wielu kanałach.
+    - Pliki `.txt` dołączane do logów zachowują polskie znaki i emoji.
+    - [HoneyPot](./features/honeypot.md) i [ScamLens](./features/scam-images.md) nie karzą już dwa razy tej samej wiadomości.
+    - [Wiadomość powitalna](./features/onboarding.md#welcome-buttons) nie psuje się już, gdy jedno z jej emoji zostało usunięte.
+    - Błędy `/joinlock` są czytelniejsze.
+
+## Identity Update <span className="badge-experiment">Eksperyment</span> {#identity-update}
+
+:::info Eksperyment
+Identity Update jest w fazie eksperymentu i jest już dostępny w becie. Jego zawartość może się jeszcze zmienić.
+:::
+
+- Nowa komenda [`/alt`](./features/alt-accounts.md#alt) i [podwójne konta](./features/alt-accounts.md): połącz konta tej samej osoby, wybierz jej konto główne, a jej kary (ban, wyrzucenie, mute, jail, timeout, softban) obejmą też powiązane konta. Zdjęcie kary z jednego konta zdejmuje ją ze wszystkich. <SuggestionLink id="404" /> <SuggestionLink id="263" />
+- [Kary dla powiązanych kont](./features/alt-accounts.md#modes) ustawiane według typu, z trybem **Pułapka** i [karą za obejście](./features/alt-accounts.md#evasion) dla powiązanego konta, które dołącza lub pisze w trakcie kary.
+- Powiązane konta nieobecne na serwerze są karane przy dołączeniu.
+- Kara rozszerzona na grupę staje się [karą grupową](./features/alt-accounts.md#group-sanction) w `/sanctions` i `/modview`: można ją anulować, usunąć lub zmienić jednym ruchem dla wszystkich kont.
+- Logi kar wymieniają powiązane konta, z przyciskiem „**Powiązane konta**” prowadzącym do panelu `/alt` w formacie embeda.
+- Nowe ustawienie [Jedno konto na osobę](./features/alt-accounts.md#single-account): konta dodatkowe trafiają do kwarantanny.
+- [Captcha](./features/captcha.md#activity-alts) wykrywa podwójne konta: sama łączy konta, co do których ma pewność, że należą do tej samej osoby, a prawdopodobne powiązania podsuwa Twojemu zespołowi.
+- [Kary dla powiązanych kont](./features/alt-accounts.md#modes) są zarezerwowane dla **Premium**. Bez Premium `/alt` łączy i wyświetla konta bez ograniczeń, a Jedno konto na osobę pozostaje dostępne.
+
+## 3.6.0 Shield Update (28.10.2026) {#3-6-0}
+
+- Nowy **[DISCON](./features/discon.md)**: pięciostopniowy poziom zagrożenia serwera, ustawiany jednym kliknięciem komendą `/discon` albo z [panelu dla zespołu](./features/discon.md#panel). Każdy poziom automatycznie zaostrza ochronę serwera (weryfikacja, captcha, blokada wiadomości prywatnych, RaidMode, blokada kanałów), a [kanał głosowy](./features/discon.md#voice) pokazuje aktualny poziom.
+- [Anti-spam](./features/anti-spam.mdx) V3, aktywny dla wszystkich już od wersji 3.5.0:
+  - Nowy silnik wykrywania: prawie identyczne duplikaty, powtarzane linki, emoji i bezsensowne znaki, flood oraz spam rozproszony na wielu kanałach.
+  - [Ustawienia wstępne](./features/anti-spam.mdx#presets) i kary dla każdej rodziny, z [trybem zaawansowanym](./features/anti-spam.mdx#advanced), w którym ustawisz każdy wyzwalacz i jego [czas trwania](./features/anti-spam.mdx#duration).
+  - Nowa [opcja](./features/anti-spam.mdx#ignore) monitorowania kanałów, których nazwa zawiera „spam”, a które dotąd były zawsze ignorowane. <SuggestionLink id="600" />
+- Nowy [prewencyjny slowmode](./features/slowmode.md) (**Premium**): tryb powolny wybranych kanałów dostosowuje się sam, aby utrzymać ustalone przez Ciebie tempo wiadomości.
+- [Automod](./features/automod.md):
+  - Nowy filtr [Inne serwery](./features/automod.md#servers): zaproszenia, przekazane wiadomości, linki do kanałów lub wydarzeń oraz tagi innych serwerów, jako czarna lub biała lista. Może [ignorować kanały i kategorie](./features/automod.md#servers-ignored), na przykład Twój kanał partnerstw.
+  - Nowy filtr [Rozszerzenia plików](./features/automod.md#files): blokuj grupy rozszerzeń albo zezwalaj tylko na wybrane, na całym serwerze lub kanał po kanale, nawet gdy plik jest ukryty pod innym rozszerzeniem. Na serwerach **Premium** reguł dla kanałów może być więcej. <SuggestionLink id="505" />
+  - [Własny katalog obrazów](./features/scam-images.md#catalog) w [ScamLens](./features/scam-images.md) (**Premium**), aby blokować własne obrazy oszustw.
+- Nowy [kreator instalacji](./setup.md#wizard): prowadzona ścieżka sekcja po sekcji, ochrony dobrane do Twojego serwera i podgląd audytu na koniec.
+- Nowy **antybot** w [Dołączaniu botów](./features/onboarding.md#bots): role nadawane automatycznie botom, które dołączają do serwera, oraz wyrzucanie nieautoryzowanych botów, z komendą [`/bypass bot`](./features/onboarding.md#bypass-bot), aby wpuścić wybranego. <SuggestionLink id="244" />
+- Nowa kara **Kwarantanna**, zsynchronizowana z [kwarantanną Discorda](./features/sanctions.mdx#discord-quarantine).
+- Nowy [Inteligentny](./features/captcha.md#trigger) wyzwalacz captchy: oprócz rajdów weryfikuje nowych członków, których konto wygląda podejrzanie.
+- [Activity captchy](./features/captcha.md#activity): na serwerze **Premium** ikona serwera zastępuje logo RaidProtect.
+- [Przetestowanie captchy](./features/captcha.md#test-mode) nie wymaga już włączania trybu testowego: Twój zespół (właściciel, **Administrator** lub **Zarządzaj serwerem**) może zawsze kliknąć „**Zweryfikuj**”, aby ją wypróbować, bez nakładania jakichkolwiek działań.
+- Nowa [strona główna RaidProtect](./features/utilities.mdx#activity-home) w Activity: przycisk „**Launch**” otwiera dema naszych zabezpieczeń i minigry z rankingami, na Twoim serwerze oraz w wiadomościach prywatnych z botem.
+- [Wiadomość powitalna](./features/onboarding.md#welcome-buttons): każdy przycisk może mieć własne emoji.
+- [HoneyPot](./features/honeypot.md): nowa [zwłoka przed karą](./features/honeypot.md#grace), która daje członkowi działającemu w dobrej wierze czas, aby powiedzieć, że się pomylił.
+- [HoneyPot](./features/honeypot.md#sanction): ban i jail mogą być permanentne.
+- Każda wiadomość zablokowana przez AutoMod Discorda tworzy cichy [warn](./features/sanctions.mdx#working) w imieniu „Discord Automod”. Nie jest nadawany, gdy członek otrzymuje w tym samym czasie cięższą karę, i można go wyłączyć ustawieniem „**Warn za wiadomości zablokowane przez AutoMod**” (`/settings`, zakładka „**Moderacja**”, „**Kary**”).
+- [`/lock` i `/unlock`](./features/channel-lock.md#lock) blokują i odblokowują całą kategorię, a jej kanały pozostają zsynchronizowane. <SuggestionLink id="595" />
+- [`/lock`, `/unlock`](./features/channel-lock.md#lock) i [`/slowmode`](./features/moderation.mdx#slowmode): nowa opcja `silent`, aby działać bez ogłoszenia na kanale.
+- Nowe ustawienie [usuwania wiadomości przy banie](./features/sanctions.mdx#ban-delete): historia usuwana domyślnie przez `/ban`, `?ban` i `/tempban`. <SuggestionLink id="592" />
+- [`/unjail`](./features/moderation.mdx#unjail) odmawia zdjęcia kwarantanny (minimalny wiek konta, Discord) i wskazuje, jak to zrobić. Koniec jaila zostawia na miejscu rolę członka objętego kwarantanną.
+- Poprawki:
+  - `/unlock` przywraca dokładnie te uprawnienia, które obowiązywały przed zablokowaniem, a RaidProtect nie traci już własnych dostępów.
+  - `/auth` zgłasza wyłączoną rolę zamiast otwierać fałszywą sesję.
+  - Członek wysłany do [jaila](./features/moderation.mdx#jail) jest rozłączany z kanału głosowego.
+  - Roli niezweryfikowanych z [captchy](./features/captcha.md) nie można już wybrać jako roli automatycznej.
+  - [Minimalny wiek konta](./features/onboarding.md#minage-action): jail zamienia się w kwarantannę, zdejmowaną automatycznie, gdy konto osiągnie wymagany wiek. Trwające kwarantanny dostosowują się, gdy zmienisz minimalny wiek: są zdejmowane, jeśli się go obniży lub wyłączy, i przedłużane, jeśli się go podniesie.
+  - [Authentication Manager](./features/authentication-manager.mdx#manage-methods): możesz zmienić nazwę passkeya.
+  - [Oddzielna rola uprawnień](./features/authentication-manager.mdx#strategies) w Authentication Manager: uprawnienia kanałów roli pierwotnej przechodzą na rolę 🔑.
+  - [`/auth`](./features/authentication-manager.mdx#auth) nadaje kilka chronionych ról naraz, jedną komendą. <SuggestionLink id="601" />
+  - [`/auth`](./features/authentication-manager.mdx#logs-tab): sesje są zapisywane w kanale logów Authentication Manager.
+  - [`/snipe`](./features/moderation.mdx#snipe) ostrzega, gdy zapamiętywanie wiadomości jest wyłączone, i proponuje jego włączenie. Samo użycie komendy włącza zapamiętywanie z urzędu.
+  - Dodano kilka logów.
+  - Członek, który po zwolnieniu znów wpada w [HoneyPot](./features/honeypot.md), jest ukarany ponownie.
+  - Przyciski tworzenia kanałów [DISCON](./features/discon.md) nie pozostają już wyszarzone, gdy te kanały zostały usunięte ręcznie.
+  - [Minimalny wiek konta](./features/onboarding.md#minage-action): log dołączenia z captchy wskazuje, że członek jest wstrzymany, a `/bypass minage` podaje faktycznie zastosowane działanie.
+  - RaidProtect sprawdza, czy ma prawa do roli i do uprawnień kanału, zanim nałoży jail lub mute.
+  - [Anti-spam](./features/anti-spam.mdx) liczy też wiadomości już usunięte przez filtr [Inne serwery](./features/automod.md#servers): członek, który w kółko wkleja to samo zaproszenie, zostaje ukarany.
+  - Różne poprawki oraz poprawki tłumaczeń.
+
+## 3.5.0 Onboarding Update (19.10.2026) {#3-5-0}
+
+- Przebudowa **[`/settings`](./setup.md#settings)**: panel z pięcioma zakładkami (Ogólne, Dołączenia, Ochrona, Moderacja, Narzędzia), z nowym interfejsem Discorda (Components V2) i oknami do wpisywania ustawień wymagających tekstu. Plakietka **Nowość** oznacza nowe ustawienia. Ustawienia [Premium](/pl/premium) pozostają widoczne: Premium jest wymagane tylko do ich zmiany. <SuggestionLink id="583" />
+- Dołączenia:
+  - Nowa [wiadomość powitalna](./features/onboarding.md#welcome-message) z kartą powitalną na imię członka, zmiennymi i przyciskami. Nie jest wysyłana, dopóki działa RaidMode lub Join Lock, aby nie witać kont z rajdu. <SuggestionLink id="110" />
+  - [Role automatyczne](./features/onboarding.md#autorole) mają teraz własne ustawienie, oddzielone od captchy, i przyjmują kilka ról. Są nadawane po przejściu weryfikacji. <SuggestionLink id="586" /> <SuggestionLink id="166" />
+  - [Minimalny wiek konta](./features/onboarding.md#minage) oferuje [kilka działań](./features/onboarding.md#minage-action): wyrzucenie zbyt młodego konta, wsadzenie go do jaila do wymaganego wieku albo zatrzymanie go na captchy, którą będzie mógł rozwiązać dopiero po osiągnięciu tego wieku. <SuggestionLink id="555" />
+  - Wybierasz reakcję [Auto RaidMode](./features/raid-mode.md#action) podczas rajdu: blokada zaproszeń, wyrzucanie nowo przybyłych (**Premium**), wysyłanie ich do captchy albo kazanie im czekać na captchy do końca rajdu. Tylko blokada zaproszeń nadal wymaga włączonej na serwerze społeczności Discorda.
+  - [Captcha](./features/captcha.md) zyskuje [tryb wyświetlania](./features/captcha.md#display-mode) Panel oraz [wyzwalacz](./features/captcha.md#trigger) Automatyczny lub Zawsze. Jej konfiguracja wskazuje kanały i role, które pozwalają obejść weryfikację, z przyciskiem do ich naprawy.
+  - W trybie Panel captcha [otwiera się bez opuszczania Discorda](./features/captcha.md#activity): trudniejsza dla robotów łamigłówka w kolorach Twojego serwera. Jeśli wynik budzi wątpliwości, Twój zespół dostaje raport i decyduje, czy wpuścić członka.
+  - Nowy [tryb testowy](./features/captcha.md#test-mode): Twój zespół może przejść captchę, aby ją wypróbować, bez nakładania jakichkolwiek działań.
+- Ochrona:
+  - [Authentication Manager](./features/authentication-manager.mdx) konfiguruje się teraz w `/settings`, a jego strony uwierzytelniania są przetłumaczone.
+  - [Blokadę wiadomości prywatnych](./features/dm-lock.mdx) ustawia się w oknie do wpisywania.
+- Moderacja:
+  - Nowa komenda [`/onduty`](./features/moderation.mdx#onduty) i rola „na służbie”, aby sygnalizować dostępnych moderatorów.
+  - Nowe panele [`/display staff`](./features/display.mdx#staff) do opublikowania na kanałach zespołu: branie roli, przechodzenie na służbę, przypomnienie przydatnych komend.
+  - `/discord-sanctions` wyświetla statystyki globalne, gdy nie podano użytkownika.
+- Narzędzia:
+  - Nowa komenda [`/inviteinfo`](./features/utilities.mdx#inviteinfo). `/userinfo` i `/inviteinfo` instalują się też na Twoim koncie, aby używać ich wszędzie.
+  - Nowa komenda [`/privacy`](./features/utilities.mdx#privacy) i nowe ustawienie **Pamięć podręczna wiadomości**, konieczne, aby [`/snipe`](./guides/malfunctions.md#snipe) odnajdywał usunięte wiadomości.
+  - [`/feedback`](./features/utilities.mdx#feedback) proponuje diagnostykę, gdy zgłaszasz problem z anti-spamem.
+- Ogólne:
+  - RaidProtect mówi teraz w [11 językach](./language.md) dzięki dodaniu włoskiego, tureckiego, wietnamskiego, japońskiego oraz chińskiego uproszczonego i tradycyjnego. Domyślnie [podąża za językiem serwera](./language.md#follow). <SuggestionLink id="575" /> <SuggestionLink id="585" />
+  - Nowa [strefa czasowa](./setup.md#timezone) serwera, używana przez podsumowania przejrzystości.
+  - [Komendy tekstowe](./guides/prefix.md) i ich [uprawnienia](./guides/prefix.md#permissions) ustawia się na dwóch osobnych ekranach. Uprawnienia komend ustawione w Discordzie (Integracje) obowiązują też przy karach z menu „Ukarz” (prawy przycisk myszy na członku).
+  - [Personalizację bota](./setup.md#customize) (**Premium**) ustawia się teraz w `/settings`.
+- Różne poprawki oraz poprawki tłumaczeń.
+
+## 3.4.0 Antispam Update (18.07.2026) {#3-4-0}
+
+- [Anti-spam](./features/anti-spam.mdx) V2:
+  - **Spam na wielu kanałach**: osobna kara, gdy spam rozlewa się na kilka kanałów (domyślnie Jail, minimum Timeout).
+  - Nowy [wyzwalacz](./features/anti-spam.mdx#triggers) **spam załącznikami** (domyślnie wyłączony).
+  - [Symulacja](./features/anti-spam.mdx#simulation), aby zrozumieć, dlaczego spam został ukarany albo nie.
+  - Wiadomości spamowe są teraz **usuwane niezależnie od kary** (ban, jail, mute, wyrzucenie lub timeout).
+  - **Karę anti-scam można skonfigurować** w [menu kar anti-spamu](./features/anti-spam.mdx#triggers) i domyślnie podąża ona za [karą HoneyPota](./features/honeypot.md#sanction); incydenty anti-scam są karane i logowane natychmiast. <SuggestionLink id="573" />
+  - Każdy wyzwalacz można wyłączyć osobno nową opcją **Wyłącz**, a poziomy czułości zastępuje prosty przełącznik.
+  - Kary **Mute** i **Jail** przechodzą na ograniczony timeout, gdy odpowiednia rola nie jest skonfigurowana.
+  - Selfboty wysyłające rich embedy są wykrywane, a oszustwa zablokowane przez ScamLens liczą się do licznika zgłoszonych kont w [HoneyPocie](./features/honeypot.md).
+- Kompletna przebudowa systemu **[Zgłoszeń](./features/reports.md)**: <SuggestionLink id="503" />
+  - Zgłoszenia są teraz grupowane w **incydenty**: kilka zgłoszeń dotyczących tego samego członka zwija się w jeden incydent, z [konfigurowalnym trybem grupowania](./features/reports.md#group).
+  - Komendy zgłoszeń otwierają teraz **modal z powodem**, z listą „co zgłaszasz” przy zgłoszeniach profilu (w tym aktywności głosowej i w wiadomościach prywatnych).
+  - Każdy incydent otwiera teraz **wątek** pod zgłoszeniem: karta profilu zgłoszonego członka, nagłówki powodu przy każdej wiadomości, imię moderatora rozstrzygającego i notatki o odrzuceniu.
+  - Nowe [powiadomienie zgłaszającego](./features/reports.md#notify): zgłaszający mogą być powiadamiani w wiadomości prywatnej, gdy ich zgłoszenie zostanie rozpatrzone, z konfigurowalnym poziomem szczegółowości (aż do werdyktu przyjęte/odrzucone). <SuggestionLink id="550" />
+  - Nowa [rola zaufana](./features/reports.md#trusted-role) (**Premium**): zaufani członkowie mogą zgłaszając nałożyć **prewencyjny timeout na 24 godziny**, a ich pilne zgłoszenia ponownie wspominają rolę moderacji.
+  - Nowa [ochrona przed złymi zgłaszającymi](./features/reports.md#bad-reporters): recydywiści składający fałszywe zgłoszenia mogą być wykrywani, blokowani lub karani automatycznie (próg, okno i tryb do skonfigurowania).
+  - Otwarte incydenty są automatycznie zamykane, gdy członek zostaje ukarany.
+  - Kary prewencyjne są przepisywane, gdy zgłoszenie zostaje przyjęte, i anulowane, gdy zostaje odrzucone.
+- Nowy system **[Przejrzystości](./features/transparency.md)**:
+  - [Cykliczne podsumowania](./features/transparency.md#recaps) aktywności moderacji serwera, publikowane automatycznie według konfigurowalnego harmonogramu.
+  - Nowy [publiczny modlog](./features/transparency.md#modlog): kary mogą być publikowane na kanale publicznym, filtrowane według typu i źródła, z utworzeniem jednym kliknięciem kanału #public-modlog tylko do odczytu.
+  - Nowa [komenda `/transparency`](./features/transparency.md#command) do wyświetlenia na żądanie podsumowania ostatniego zakończonego okresu.
+- Nowa [komenda `/audit`](./features/audit.md): pełny **audyt bezpieczeństwa** serwera z ogólnym wynikiem, [szczegółowymi kontrolami](./features/audit.md#checks) (poziom weryfikacji, uprawnienia, kanały) i [poprawkami jednym kliknięciem](./features/audit.md#fix). Role administratorów można włączyć do Authentication Manager bezpośrednio z audytu.
+- Nowy [tryb wyrzucania](./features/raid-mode.md#kick-mode) (**Premium**) dla RaidMode i Join Lock: nowo przybyli są wyrzucani z wiadomością prywatną z wyjaśnieniem i przyciskiem zaproszenia, aby wrócić, zamiast natywnej pauzy zaproszeń. Nowa [komenda `/bypass raid`](./features/raid-mode.md#bypass-raid) wpuszcza wybranych użytkowników, gdy tryb jest aktywny. <SuggestionLink id="144" />
+- [Komendy tekstowe](./guides/prefix.md#permissions) mogą teraz podążać za **uprawnieniami komend Discorda** (zakładka Integracje) dzięki nowej opcji w `/settings`. <SuggestionLink id="369" /> <SuggestionLink id="578" />
+- RaidProtect odpowiada teraz pod **alertami bezpieczeństwa Discorda**, gdy są wywołane przez [blokadę wiadomości prywatnych](./features/dm-lock.mdx), cytując alert i wyjaśniając, gdzie dostosować ustawienie.
+- Log wyrzucenia z powodu [minimalnego wieku konta](./features/raid-mode.md#minage) pokazuje teraz wymagany próg jako znacznik czasu.
+- Ustawienia i konfiguracja:
+  - Menu główne `/settings` zostało uporządkowane w logiczne wiersze.
+  - Wiadomość konfiguracji linkuje teraz bezpośrednio do komend i proponuje przycisk zmiany kanału logów.
+  - Gdy kanał captchy został usunięty, pojawia się przycisk **wyłącz captchę**.
+- Wewnętrzna migracja warstwy Discorda na współdzielone biblioteki (`@fca.gg/discord`), aby przyspieszyć kolejne aktualizacje.
+- Poprawki:
+  - Czytelniejsze komunikaty o błędach, odróżniające **timeout** od **mute** oraz cele będące administratorami od blokad hierarchii ról.
+  - Poprawiono automatyczną konwersję timeoutów z AutoMod Discorda.
+  - Poprawiono `/serverinfo`: dostęp do własnego adresu URL, zasad i statystyk.
+  - Poprawiono alias `/discord-sanctions` i użycie prefiksu komend tekstowych.
+  - Poprawiono Jail nakładany na administratorów w trybie zastępowania ról.
+  - Zaostrzono walidację adresów URL webhooków.
+  - Różne poprawki: logi kar, captcha, wiadomości blokady wiadomości prywatnych, notatki moderacji, wykrywanie Premium.
+  - Różne poprawki tłumaczeń.
+
+## 3.3.3 (30.04.2026) {#3-3-3}
+
+- Nowa [komenda `/modview`](./features/moderation.mdx#modview), która otwiera scentralizowany widok moderacji członka (kary, notatka, snipe). <SuggestionLink id="544" />
+- Nowa [komenda `/note`](./features/moderation.mdx#note) do dodawania lub edycji notatki moderacji o członku. <SuggestionLink id="545" />
+- Nowa [komenda `/nick`](./features/moderation.mdx#nick) do zmiany lub resetowania pseudonimu członka na serwerze.
+- Personalizacja **awatara**, **banera** i **stylu pisania pseudonimu** RaidProtect (**Premium**). <SuggestionLink id="116" />
+- Nowy moduł **[HoneyPot](./features/honeypot.md)**: kanał-pułapka, który automatycznie karze przejęte konta i boty spamujące, a także zasila katalog ScamLens. <SuggestionLink id="560" />
+- Nowe parsowanie komend tekstowych.
+- Autouzupełnianie w parametrach `duration` komend ukośnikowych.
+- Kary:
+  - Nowa [komenda `/softban`](./features/moderation.mdx#softban), która banuje, a następnie odbanowuje członka, aby usunąć jego wiadomości.
+  - Nowa [opcja `silent`](./features/moderation.mdx) we wszystkich komendach kar, aby nie powiadamiać celu w wiadomości prywatnej. <SuggestionLink id="545" />
+  - Nowy [parametr `delete-messages`](./features/moderation.mdx#ban) w komendach `/ban` i `/tempban`, aby usunąć historię wiadomości.
+  - Nowy tryb [Zastąp rolą jail](./features/sanctions.mdx#jail-roles): kara Jail odbiera członkowi wszystkie role na czas uwięzienia i przywraca je po uwolnieniu. <SuggestionLink id="552" />
+  - Możliwość [całkowitego wyłączenia kar](./features/sanctions.mdx#disable) na serwerze.
+  - Możliwość dodania [powodu do `/sanctions delete`](./features/sanctions.mdx#delete).
+  - Wyświetlanie **ostatecznego czasu trwania** obok znacznika czasu w logach kar czasowych.
+  - Lepsze śledzenie potwierdzenia doręczenia wiadomości prywatnej o karze: odebrana, wiadomości prywatne zamknięte, wygasła, silent.
+  - Przycisk z **zaproszeniem na serwer** w wiadomościach prywatnych po wyrzuceniu, softbanie lub banie czasowym. <SuggestionLink id="570" />
+- Nowa [komenda `/serverinfo`](./features/utilities.mdx#serverinfo) do sprawdzania informacji o serwerze. <SuggestionLink id="264" />
+- Nowa [komenda `/snipe`](./features/moderation.mdx#snipe), która odzyskuje ostatnią usuniętą wiadomość z kanału lub od użytkownika z ostatniej godziny (rozwiązanie tymczasowe do czasu aktualizacji logów).
+- Nowa [komenda `/feedback`](./features/utilities.mdx#feedback), aby podzielić się opinią, sugestią lub zgłosić błąd bezpośrednio z Discorda.
+- Wybór **czasu trwania** kar nakładanych przez [anti-spam](./features/anti-spam.mdx#duration). <SuggestionLink id="559" />
+- Możliwość **automatycznego zamykania wiadomości prywatnych** po włączeniu [Auto RaidMode](./features/raid-mode.md#close-dm). <SuggestionLink id="521" />
+- Timeouty nakładane przez AutoMod Discorda są automatycznie [zamieniane na mute przez rolę](./features/sanctions.mdx#mute-threshold), gdy przekraczają skonfigurowany próg mute (w **publicznej wersji beta dla serwerów Premium**).
+- Nowy parametr `[duration]` w komendach [`/lock`](./features/channel-lock.md#lock-duration) i [`/slowmode`](./features/moderation.mdx#slowmode), aby zastosować zmianę tymczasowo. <SuggestionLink id="515" />
+- Poprawki:
+  - Poprawiono błędy przy wygasaniu kar.
+  - Różne poprawki tłumaczeń.
+
+## 3.3.2 (20.03.2026) {#3-3-2}
+
+- Nowy system **[Authentication Manager](./features/authentication-manager.mdx)** (AM), który chroni dostęp do ról Discorda za pomocą uwierzytelniania.
+  - Nowa [komenda `/auth`](./features/authentication-manager.mdx#auth), aby uwierzytelnić się i otrzymać chronioną rolę.
+  - Nowa [komenda `/auth-profile`](./features/authentication-manager.mdx#auth-profile) do zarządzania własnym profilem uwierzytelniania (PIN, OTP, passkeye).
+  - Nowa [komenda `/auth-settings`](./features/authentication-manager.mdx#auth-settings) do konfigurowania chronionych ról i uprawnionych użytkowników.
+  - System [poziomów bezpieczeństwa](./features/authentication-manager.mdx#grades) (od S do E) oparty na skonfigurowanych metodach.
+  - Obsługa [passkeyów (WebAuthn)](./features/authentication-manager.mdx#methods), [kodów PIN](./features/authentication-manager.mdx#methods) (zwykłych i wzmocnionych) oraz [OTP (2FA)](./features/authentication-manager.mdx#methods).
+  - Sesje tymczasowe z wygasaniem i automatycznym odwoływaniem.
+  - System zarządców z limitem uprawnień.
+- Logi:
+  - Nowy silnik logów w oczekiwaniu na dedykowaną aktualizację.
+  - Logi masowego usuwania przez `/clear`.
+  - Logi zmian ustawień Anti-Scam i Auto RaidMode.
+- Nowy system **Premium**.
+  - Zwiększone limity dla Authentication Manager i paneli informacyjnych.
+  - [Nazwy kar](./features/sanctions.mdx#custom-names) do dostosowania (nazwa, czasownik i sformułowanie w wiadomości prywatnej).
+  - Wczesny dostęp do nowych funkcji eksperymentalnych.
+- Wykrywanie i blokowanie podszywania się pod RaidProtect.
+- Poprawki:
+  - Poprawiono błędy przy zdejmowaniu mute i timeoutu.
+  - Poprawiono konfigurację Jaila.
+  - Poprawiono „zablokowany anti-spam” na niektórych serwerach.
+  - Różne poprawki tłumaczeń.
+- Wydajność i stabilność:
+  - Optymalizacja pamięci podręcznej członków, uprawnień i wiadomości.
+  - Wygasanie kar jest teraz dokładne co do sekundy.
+
+## 3.3.1 (09.02.2026) {#3-3-1}
+
+- [Internacjonalizacja](./language.md) (dodano niemiecki, hiszpański i portugalski).
+- Nowy system **[Jail](./features/sanctions.mdx#jail)**.
+  - Nowa [komenda `/jail`](./features/moderation.mdx#jail), aby uwięzić członka.
+  - Nowa [komenda `/tempjail`](./features/moderation.mdx#tempjail), aby uwięzić członka czasowo.
+  - Nowa [komenda `/unjail`](./features/moderation.mdx#unjail), aby uwolnić członka.
+  - Konfiguracja roli Jail i kanału informacyjnego przez `/settings`.
+- Nowy system **[Mute przez rolę](./features/sanctions.mdx#mute)**: powyżej [konfigurowalnego progu](./features/sanctions.mdx#mute-threshold) bot nadaje rolę Mute zamiast timeoutu Discorda.
+  - Komendy `/timeout` i `/untimeout` stają się [`/mute`](./features/moderation.mdx#timeout) i [`/unmute`](./features/moderation.mdx#untimeout). Timeout Discorda jest nadal używany domyślnie poniżej progu.
+  - Nowy parametr `[force_timeout]`, aby wymusić timeout Discorda niezależnie od czasu trwania.
+- [Karanie z menu kontekstowego](./features/moderation.mdx#context-menu) (prawy przycisk myszy na profilu).
+- Nowa [komenda `/my-sanctions`](./features/utilities.mdx#my-sanctions), dzięki której członkowie mogą sprawdzać własne kary.
+- Nowe ustawienie [Prywatność kar](./features/sanctions.mdx#sanctions-privacy), które kontroluje dostęp do osobistych kar.
+- Nowe ustawienie [Pokazuj multimedia](./features/sanctions.mdx#show-medias) w powodach kar.
+- Odnowiony wygląd filtrów w [`/sanctions search`](./features/sanctions.mdx#search) i dodany filtr [typu moderatora](./features/sanctions.mdx#search). <SuggestionLink id="568" />
+- [Import / eksport kar](./features/sanctions.mdx#import-export) przez bota wsparcia.
+- System **[Paneli informacyjnych](./features/display.mdx)** (`/display public`).
+- Nowy system **[blokowania członków](./features/utilities.mdx#block)** w niektórych funkcjach RaidProtect na serwerze.
+  - Nowa [komenda `/block add`](./features/utilities.mdx#block-add).
+  - Nowa [komenda `/block remove`](./features/utilities.mdx#block-remove).
+  - Nowa [komenda `/block list`](./features/utilities.mdx#block-list).
+- Nowa [komenda `/prune`](./features/utilities.mdx#prune), która usuwa nieaktywnych członków według dokładniejszych warunków. <SuggestionLink id="256" />
+- Nowa [komenda `/channel clear`](./features/utilities.mdx#channel-clear), która usuwa i odtwarza kanał. <SuggestionLink id="543" />
+- Logi komend `/bypass`. <SuggestionLink id="546" />
+- Nowy moduł **Anti-Scam**.
+- Poprawki:
+  - Ulepszono obsługę captchy.
+  - Poprawiono walidację prefiksów.
+  - Poprawki tłumaczeń.
+- Wydajność i stabilność:
+  - Nowy framework tłumaczeń ([`@fca.gg/hermes` v1.2.1](https://github.com/FCAgreatgoals/hermes)).
+
+## 3.3.0 Moderation Update (19.12.2025) {#3-3-0}
+
+- Nowa funkcja **[Historia kar](./features/sanctions.mdx)**.
+  - Nowa [komenda `/sanctions search`](./features/sanctions.mdx#search).
+  - Nowa [komenda `/sanctions info`](./features/sanctions.mdx#info).
+  - Nowa [komenda `/sanctions edit`](./features/sanctions.mdx#edit).
+  - Nowa [komenda `/sanctions delete`](./features/sanctions.mdx#delete).
+  - Kary z automodu są dodawane do historii kar.
+  - Bany, wyrzucenia i timeouty są dodawane do historii i logowane. <SuggestionLink id="151" />
+  - Potwierdzenie doręczenia wiadomości prywatnej z powiadomieniem o karze.
+- Nowe logi kar.
+- Możliwość skonfigurowania kanału logów przeznaczonego dla kar. <SuggestionLink id="466" /> <SuggestionLink id="185" />
+- Nowa [komenda `/warn`](./features/moderation.mdx#warn). <SuggestionLink id="52" />
+- Nowa [komenda `/untimeout`](./features/moderation.mdx#untimeout). <SuggestionLink id="52" />
+- Nowa [komenda `/tempban`](./features/moderation.mdx#tempban). <SuggestionLink id="524" />
+- [RaidMode](./features/raid-mode.md#raid-mode) i [Auto RaidMode](./features/raid-mode.md#duration) wyłączają się automatycznie po pewnym czasie. <SuggestionLink id="37" />
+- Nowy parametr [duration] w [komendzie `/raidmode`](./features/raid-mode.md#raid-mode). <SuggestionLink id="37" />
+- Nowa [komenda `/joinlock`](./features/join-lock.mdx), aby zamknąć zaproszenia bezterminowo.
+- Nowa [komenda `/channel duplicate`](./features/utilities.mdx#channel-duplicate), aby wiernie zduplikować kanał. <SuggestionLink id="225" />
+- Nowa komenda `/changelog` oraz przyciski w `/settings` i `/about`, aby przeglądać listę zmian.
+- Potwierdzenie doręczenia wiadomości prywatnej o [minimalnym wieku](./features/raid-mode.md#minage).
+- Poprawki:
+  - Ulepszono obsługę cooldownów.
+  - Poprawiono różne błędy tłumaczeń.
+  - Zwiększono maksymalną długość powodów kar (512).
+- Wydajność i stabilność:
+  - Optymalizacja pamięci podręcznej wiadomości.
+  - Optymalizacja przechowywania w bazie danych.
+  - Obsługa wygasania kar (`@fca.gg/midway` v1.3.2).
+  - Przebudowa obsługi emoji ([`@fca.gg/glyph` v1.1.1](https://github.com/FCAgreatgoals/glyph)).
+
+## 3.2.1 (03.09.2025) {#3-2-1}
+
+- Nowa [komenda `/ds`](./features/utilities.mdx#discord-sanctions), która pozwala sprawdzić kary Discorda użytkownika.
+- Anti-spam potrafi teraz zatrzymać spam komendami ukośnikowymi.
+- Nowy wyzwalacz anti-spamu: [spam komendami zewnętrznymi](./features/anti-spam.mdx#triggers).
+- Nowa [komenda `/slowmode`](./features/moderation.mdx#slowmode), która pozwala włączyć lub zmienić tryb powolny kanału.
+- Nowa [komenda `/unban`](./features/moderation.mdx#unban). <SuggestionLink id="296" />
+- Nowa [komenda `/bypass captcha`](./features/captcha.md#bypass), aby zaakceptować użytkownika, któremu nie udaje się rozwiązać captchy.
+- Nowy parametr [reason] w [komendach `/lock` i `/unlock`](./features/channel-lock.md). <SuggestionLink id="516" />
+- Poprawki:
+  - Różne błędy tłumaczeń.
+  - Lepsze uwzględnianie **powodu** w komendzie `/timeout`.
+  - Optymalizacje czasu uruchamiania bota i czasu wykonywania komend.
+  - Poprawki w interpretacji i walidacji komend z prefiksem.
+  - Poprawiono błędy związane z **domyślnymi awatarami**.
+
+## 3.2.0 Protection Update (10.07.2025) {#3-2-0}
+
+- Nowa funkcja [Blokada wiadomości prywatnych](./features/dm-lock.mdx).
+- Wybór [kar](./features/anti-spam.mdx#triggers) nakładanych przez anti-spam. <SuggestionLink id="85" />
+- Nowe [logi anti-spamu](./features/anti-spam.mdx#logs) (lepsza widoczność wykryć).
+- Włączenie [minimalnego wieku konta](./features/raid-mode.md#minage) bez captchy. <SuggestionLink id="314" />
+- Nowa [komenda /bypass minage](./features/raid-mode.md#bypass-minage), aby zaakceptować użytkownika, który nie ma wymaganego wieku konta. <SuggestionLink id="447" />
+- Całkowita przebudowa [komendy `/userinfo`](./features/utilities.mdx#userinfo).
+- Nowe logi przy ważnych zmianach konfiguracji bota.
+- Poprawki:
+  - Anti-spam działa teraz w wątkach.
+  - [Komenda `/lock`](./features/channel-lock.md) obsługuje teraz kanały forum i multimedia oraz blokuje wątki razem z kanałami.
+  - [Captcha](./features/captcha.md) nie blokuje już nowych członków, gdy bot nie ma potrzebnych uprawnień.
+  - Poprawiono błąd [komendy `/clear`](./features/moderation.mdx#clear), gdy bot nie ma potrzebnych uprawnień na kanale.
+- Ulepszony interfejs i wygoda użytkowania:
+  - Doprecyzowanie, że w menu wyboru członków, ról i kanałów można pisać.
+  - Sprawdzanie obecności funkcji `COMMUNITY` przy konfiguracji Auto RaidMode.
+- Wydajność i stabilność:
+  - Przebudowa obsługi emoji ([`@fca.gg/glyph` v0.1.0](https://github.com/FCAgreatgoals/glyph)).
+  - Skrócenie czasu uruchamiania i monitoring klastrów (`@fca.gg/midway` v1.3.1).
+  - Lepsza obsługa limitów zapytań i mniejsze opóźnienia (`@fca.gg/iris` v1.1.4).
+  - Integracja Sentry do obsługi błędów i lepsze wsparcie dla deweloperów ([`@fca.gg/kino` v1.0.0](https://github.com/FCAgreatgoals/kino)).
+
+## 3.1.1 (21.05.2025) {#3-1-1}
+
+- Nowa funkcja [Tag roli](./features/tag-role.md). <SuggestionLink id="512" />
+- Nowa komenda moderacji [`/timeout`](./features/moderation.mdx#timeout). <SuggestionLink id="52" />
+- Automatyczne śledzenie aktualizacji na ogólnym kanale logów każdego serwera.
+- Wydajność i stabilność:
+  - Czyszczenie trwałych stanów anti-spamu.
+  - Naprawa wycieków pamięci.
+  - Optymalizacja zapytań do bazy danych.
+  - Ogólne przyspieszenie bota.
+
+## 3.1.0 Interactions Update (12.03.2025) {#3-1-0}
+
+- Dodano **komendy ukośnikowe**. <SuggestionLink id="463" />
+- [Internacjonalizacja](./language.md) (dodano angielski). <SuggestionLink id="109" />
+- Nowa funkcja [`/report`](./features/reports.md). <SuggestionLink id="164" />
+- Nowe komendy konfiguracji:
+  - [`/settings`](./setup.md#settings) w postaci interaktywnego panelu.
+  - [`/setup`](./setup.md#install) w postaci kreatora wprowadzającego.
+- Zaawansowane ustawienia:
+  - Włączanie i wyłączanie każdej funkcji osobno. <SuggestionLink id="356" />
+  - Wybór czasu i liczby prób przed wyrzuceniem przez [captchę](./features/captcha.md#config). <SuggestionLink id="363" />
+  - Możliwość wyboru kanału weryfikacji dla [captchy](./features/captcha.md). <SuggestionLink id="385" /> <SuggestionLink id="298" /> <SuggestionLink id="108" />
+  - Ignorowanie użytkowników, ról i kategorii w [anti-spamie](./features/anti-spam.mdx#ignore). <SuggestionLink id="362" />
+  - Wybór [prefiksu komend hybrydowych](./guides/prefix.md). <SuggestionLink id="103" />
+  - Opcja wyboru, czy [komenda `/lock`](./features/channel-lock.md) zmienia nazwę zablokowanego kanału, dodając `🔒`.
+- Lepsza wygoda użytkowania:
+  - Prefiks wyświetlany po wspomnieniu bota, a wspomnienie jako uniwersalny prefiks. <SuggestionLink id="193" />
+  - Wyłączenie [captchy](./features/captcha.md) nie usuwa już powiązanej roli i kanału. <SuggestionLink id="43" />
+  - Automatyczne wykrywanie problemów z uprawnieniami związanych z kanałami i rolami. <SuggestionLink id="65" />
+  - Automatyczna kontrola widoczności kanału weryfikacji w procesie wprowadzenia Discorda.
+  - Ujednolicenie wiadomości.
+- Lepsza wydajność i stabilność bota.
+
+## 3.0.0 (14.01.2023) {#3-0-0}
+
+- Całkowite przepisanie, aby przygotować przyszłe aktualizacje i ustabilizować bota.
+- Naprawa wszystkich znanych do dziś błędów.
+- [Komenda `?raidmode`](./features/raid-mode.md) korzysta teraz z funkcji „Wstrzymaj zaproszenia”.
+- Automatyczne wysyłanie wiadomości prywatnej do członka, którego dotyczy kara, w chwili jej nałożenia. <SuggestionLink id="426" />
+
+## 2.2.0 (13.04.2020) {#2-2-0}
+
+- Poprawa wydajności bota.
+- Poważne zmiany w wewnętrznej architekturze projektu.
+
+## 2.1.3 (13.10.2019) {#2-1-3}
+
+- Usunięcie czarnej listy i powiązanych komend.
+- Możliwość zbanowania dowolnego użytkownika na podstawie jego identyfikatora, nawet jeśli nie ma go na danym serwerze. <SuggestionLink id="113" /> <SuggestionLink id="148" /> <SuggestionLink id="398" />
+- Wyświetlanie powodu bana w odpowiedzi [komendy `?ban`](./features/moderation.mdx#ban).
+- [Komenda `?raidmode`](./features/raid-mode.md) wymaga teraz uprawnienia do wyrzucania członków.
+- Zmiana czasu do wyrzucenia, jeśli captcha nie zostanie ukończona (5 minut). <SuggestionLink id="129" />
+- Różne ulepszenia wewnętrzne.
+
+## 2.1.2 (17.04.2019) {#2-1-2}
+
+- Dodano [komendę `?userinfo`](./features/utilities.mdx#userinfo). <SuggestionLink id="29" />
+- ~~Dodano komendy `?lockall` i `?unlockall`~~ (funkcja usunięta).
+- Dodano komendy [`?kick`](./features/moderation.mdx#kick) i [`?ban`](./features/moderation.mdx#ban).
+- Dodano [min-age w captchy](./features/raid-mode.md#minage) (możliwość ustawienia minimalnego wieku konta, aby uzyskać dostęp do serwera).
+- Możliwość skonfigurowania automatycznego usuwania wiadomości wywołujących komendy. <SuggestionLink id="26" />
+- Kanał logów odtwarza się automatycznie, jeśli został usunięty.
+- Przebudowa połączenia z bazą danych.
+- Poprawki błędów i różne ulepszenia.
+
+## 2.1.1 (21.02.2019) {#2-1-1}
+
+- Usunięto `?settings captcha` (zastąpione przez `?captcha`).
+- Dodano możliwość ustawienia [kanału logów](./features/captcha.md#logs) dla captchy.
+- Dodano [rolę automatyczną](./features/captcha.md#autorole) zgodną z captchą. <SuggestionLink id="508" />
+- Uproszczenie [captchy](./features/captcha.md) (wymagane 5 z 6 poprawnych liter).
+- Inne drobne zmiany.
+
+## 2.1.0 (16.02.2019) {#2-1-0}
+
+- Dodano captchę (`?settings captcha`). <SuggestionLink id="11" />
+- Dodano poziom bezpieczeństwa anti-spamu (`?settings spamlevel`). <SuggestionLink id="25" />
+- Dodano komendy `?about` i `?invite`.
+- Dodano [komendę `?clear`](./features/moderation.mdx#clear).
+- Różne zmiany i poprawki błędów.
+
+## 2.0.1 (04.02.2019) {#2-0-1}
+
+- Przepisano pomoc (`?help`).
+- Usunięto błędy w [`?lock`](./features/channel-lock.md#lock) i [`?unlock`](./features/channel-lock.md#unlock).
+
+## 2.0.0 (26.01.2019) {#2-0-0}
+
+- Dodano [anti-spam](./features/anti-spam.mdx).
+- Dodano [automatyczny RaidMode](./features/raid-mode.md#config).
+- Dodano kanał logów.
+- Dodano konfigurację bota.
+- Dodano [blokowanie kanałów](./features/channel-lock.md).

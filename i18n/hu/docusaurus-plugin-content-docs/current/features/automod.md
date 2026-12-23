@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "A RaidProtect Automodja beállítja a Discord AutoModját (említésspam, spam, megjelölt szavak, saját szavaid, regexek, kész szabályok, tagnevek), és automatikusan eltávolítja az átverős képeket, a tiltott kiterjesztésű fájlokat és a más Discord-szerverekre mutató hivatkozásokat: meghívókat, továbbított üzeneteket, csatorna- vagy eseményhivatkozásokat és szervercímkéket."
+description: "A RaidProtect Automodja beállítja a Discord AutoModját (említésspam, spam, megjelölt szavak, saját szavaid, regexek, kész szabályok, tagnevek), elemzi a hivatkozásokat, és automatikusan eltávolítja az átverős képeket, a tiltott kiterjesztésű fájlokat és a más Discord-szerverekre mutató hivatkozásokat: meghívókat, továbbított üzeneteket, csatorna- vagy eseményhivatkozásokat és szervercímkéket."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 A RaidProtect **Automodja** azokat a szűrőket fogja össze, amelyek a nemkívánatos tartalmat azonnal, a közzététele után automatikusan eltávolítják. Minden szűrőnek saját szankciója van az üzenet szerzőjére.
 
-A szűrők ebben a sorrendben jelennek meg: Képek, Fájlok, Üzenetek, Más szerverek, Tagprofilok, majd a Discord szűrői.
+A szűrők ebben a sorrendben jelennek meg: Képek, Fájlok, Hivatkozások, Üzenetek, Más szerverek, Tagprofilok, majd a Discord szűrői.
 
 Megnyitásához:
 
@@ -73,6 +73,98 @@ Minden törölt üzenet bekerül a [moderációs naplóidba](./moderation.mdx#lo
 
 A képernyő alján kattints a „**Szerkesztés**” gombra a „**Kivételek**” mellett, hogy kiválaszd azokat a szerepköröket és tagokat, akiknek a fájljai mindig átmennek, választónként legfeljebb 25-öt. Egy csatornának inkább adj [saját szabályt](#files-channels).
 
+## 🌐 Hivatkozások {#links}
+
+A **Hivatkozások** képernyőn együtt van minden, ami az üzenetekben közzétett hivatkozásokkal kapcsolatos: a blokkolásuk, az elemzésük, a meghívók szűrése és az engedélyezett domainek egyetlen, közös listája.
+
+Két módszer közül választhatsz:
+
+- **[Hivatkozások blokkolása](#links-block)**: minden hivatkozás elutasítva, kivéve azokat, amelyeket engedélyezel.
+- **[Hivatkozások elemzése](#links-scan)**: a hivatkozások átmennek, a RaidProtect csak a problémásakat törli.
+
+Mindkettőt bekapcsolhatod: ekkor az elemzés azt ellenőrzi, amit a blokkolás átenged (mentesített szerepkörök és csatornák, engedélyezett domainek).
+
+A megnyitásához kattints az Automodban a „**Beállítás**” gombra a „**Hivatkozások**” mellett.
+
+<Settings start="links" />
+
+### Hivatkozások blokkolása {#links-block}
+
+A Discord még küldés előtt elutasít minden hivatkozást tartalmazó üzenetet, kivéve, ha a hivatkozás az [engedélyezett domainjeidre](#links-domains) mutat. Ez az Üzenetek „**Hivatkozások**” nevű [kész szabálya](#rules-catalog): ugyanazok a beállításai (kivételek, üzenet a szerzőnek, szankció), és akkor megy el a Discordnak, amikor a „**Mentés**” gombra kattintasz.
+
+A Discord választójából küldött GIF hivatkozásnak számít. Add hozzá a `tenor.com` domaint az engedélyezett domainekhez, hogy a GIF-ek átmenjenek.
+
+### Hivatkozások elemzése {#links-scan}
+
+A RaidProtect minden közzétett hivatkozást követ a céljáig, akkor is, ha rövidített vagy `https://` nélkül írták, és összeveti a rosszindulatú oldalak listáival. A szerkesztett üzeneteket is ellenőrzi. Az elemzés alapértelmezetten ki van kapcsolva:
+
+1. A Hivatkozások képernyőn kattints a „**Beállítás**” gombra a „**Hivatkozások elemzése**” mellett.
+2. Kapcsold be a jobb felső kapcsolóval.
+3. A „**Törölt hivatkozások**” résznél jelöld be, mit töröljön a RaidProtect.
+4. A „**Művelet**” résznél válaszd ki, mi történjen ezután.
+
+<Settings start="linkScan" />
+
+| Hivatkozástípus | Mit tartalmaz | Kezdetben |
+| --- | --- | --- |
+| **Veszélyes hivatkozások** | Adathalászat, átverés, vírus vagy IP-logger, amely rögzíti a tagok IP-címét. | Törlődnek |
+| **Gyanús hivatkozások** | Ismert oldalt utánoznak, vagy szokatlan módon irányítanak át. Bizonyíték nincs: az oldal tisztességes is lehet. | Riasztást küld |
+| **Felnőtteknek szóló oldalak** | Pornográfia és erotikus tartalmak. | Átmennek |
+| **Sokkoló oldalak (gore)** | Valódi erőszak, sérülések. | Átmennek |
+| **Szerencsejáték** <span className="badge-premium">Prémium</span> | Online kaszinók és fogadás. | Átmennek |
+| **Társkereső oldalak** <span className="badge-premium">Prémium</span> | Tinder, Badoo, Meetic és más társkereső oldalak. | Átmennek |
+| **Kalózkodás** <span className="badge-premium">Prémium</span> | Illegálisan megosztott filmek, sorozatok, játékok és szoftverek. | Átmennek |
+| **Rövidített hivatkozások és átirányítások** <span className="badge-premium">Prémium</span> | bit.ly és hasonlók, vagy más oldalra vezető hivatkozás. | Átmennek |
+
+Ha a veszélyes vagy a gyanús hivatkozásoknál kiveszed a jelölést, a csapatod továbbra is riasztást kap róluk. A felnőtteknek szóló és a sokkoló oldalak a 18+ csatornákban engedélyezettek maradnak. A rövidített hivatkozást a RaidProtect mindig követi: ha veszélyes oldalra vezet, veszélyes hivatkozásként kezeli, Prémium nélkül is.
+
+### Művelet {#links-action}
+
+A művelet minden bejelölt hivatkozásra érvényes:
+
+- „**Csak az üzenet törlése**”: az üzenet eltűnik, szankció nélkül.
+- „**Törlés és riasztás küldése**”: az üzenet eltűnik, a csapatod pedig a [riasztásból](#links-alerts) választ szankciót.
+- **Szankció**: az üzenet eltűnik, a szerzője pedig automatikusan szankciót kap, az általad választott időtartammal. Egy tag percenként legfeljebb egy szankciót kap.
+
+A törölt üzenet szerzőjét a csatornában egy rövid üzenet értesíti, amely 8 másodperc után törlődik. Ezt a „**Riasztások**” résznél kapcsolhatod ki.
+
+### Riasztások {#links-alerts}
+
+Minden riasztás egy [jelentés](./reports.md): megmutatja a hivatkozást, a címet, ahová vezet, és az indokot. A csapatod átveszi, szankciót választ, törli az üzenetet az „**Üzenet törlése**” gombbal, vagy a jövőben átengedi az oldalt a „**Domain engedélyezése**” gombbal.
+
+Az üzenet törléséhez az **Üzenetek kezelése**, egy domain engedélyezéséhez a **Szerver kezelése** jogosultság szükséges.
+
+A riasztások a [jelentéscsatornádba](./reports.md#config-channel) érkeznek, vagy ha nincs ilyen, a moderációs naplóidba. Kattints a „**Szerkesztés**” gombra a „**Riasztások**” mellett, ha másik csatornát vagy megemlítendő szerepkört választanál, vagy ha senkit sem szeretnél megemlíteni. Megemlítés legfeljebb 5 percenként történik.
+
+### Engedélyezett domainek {#links-domains}
+
+Egyetlen lista érvényes a blokkolásra és az elemzésre is, az aldomainekkel együtt. A domaineket `pelda.hu` formában írd be, soronként egyet vagy vesszővel elválasztva. Minden módosítás azonnal életbe lép.
+
+Az engedélyezett domaint az elemzés soha nem törli. Ha szerepel egy rosszindulatú oldalakat tartalmazó listán, riasztást kapsz. Ha másik oldalra irányít át, a RaidProtect a céloldalt ellenőrzi.
+
+**Korlátok:** 25 domain, [Prémiummal](/hu/premium) 100.
+
+### Meghívók {#links-invites}
+
+A Discord-meghívókat a [Más szerverek](#servers) résznél állíthatod be, a Hivatkozások képernyő pedig emlékeztet arra, mi történik velük. Amikor a „**Hivatkozások blokkolása**” aktív:
+
+- ha a Más szerverek listával szűri őket, a blokkolás átengedi őket, és a listáid döntenek;
+- egyébként ugyanúgy blokkolva vannak, mint a többi hivatkozás.
+
+A Hivatkozások szabály „**A meghívókat is blokkolja**” beállítása mindet elutasítja, még azokat is, amelyeket a listáid elfogadnak.
+
+### Hivatkozás tesztelése {#links-test}
+
+Az elemzés képernyőjének alján kattints a „**Hivatkozás tesztelése**” gombra, és illeszd be a címet: a RaidProtect követi, és megmondja, mit tenne vele, anélkül hogy bármit törölne.
+
+### Kivételek {#links-ignored}
+
+Az elemzés alapértelmezetten sem a csapatodat (**Szerver kezelése** vagy **Üzenetek kezelése** jogosultság), sem a botokat nem ellenőrzi. A „**Kivételek**” résznél felveheted őket az ellenőrzésbe, a szerver tulajdonosa kivételével, és kiválaszthatod azokat a csatornákat, szerepköröket és tagokat, amelyek hivatkozásai mindig átmennek. Egy bot soha nem kap szankciót, csak az üzenete törlődik.
+
+### Speciális beállítások <span className="badge-premium">Prémium</span> {#links-advanced}
+
+A [Prémiummal](/hu/premium) minden hivatkozástípusnak saját művelete van: jelzés, törlés, törlés és riasztás, vagy törlés és szankció. A 18+ csatornákban engedélyezett témákat is te választod ki.
+
 ## ✉️ Üzenetek {#rules}
 
 Az **Üzenetek** szabályai szavakat, regexeket vagy a RaidProtect [kész szabályait](#rules-catalog) blokkolják az üzenetekben. [A Discord szűrőihez](#discord) hasonlóan a Discord AutoModján keresztül futnak: az üzenet még elküldés előtt blokkolódik.
@@ -104,11 +196,12 @@ Ezeket a szabályokat a RaidProtect írja és tartja karban helyetted:
 
 | Szabály | Mit blokkol |
 | --- | --- |
-| **Natív emojik** | A Unicode-emojikat (😀, 🎉…), a zászlókkal együtt. A szerverek egyéni emojijai átmennek. |
+| **Natív emojik** | A Unicode-emojikat (😀, 🎉…), a zászlókkal együtt. A szerverek egyéni emojijai átmennek, ahogy azok is, amelyeket az „**Engedélyezett emojik**” közé felveszel. |
 | **Engedélyezett ábécék** | A kiválasztottaktól eltérő ábécével írt üzeneteket (latin, cirill, görög, héber, arab, koreai, japán, kínai, thai, indiai). A számok, az írásjelek és az emojik mindig átmennek. |
 | **Zalgo** | Az egymásra halmozott ékezetekkel túlterhelt szöveget, amely átlóg a szomszédos üzenetekre. |
 | **Láthatatlan karakterek** | A láthatatlan szóközöket, amelyekkel a szűrőket kerülik meg vagy üres üzeneteket küldenek. |
-| **Hivatkozások** | Azokat az üzeneteket, amelyek hivatkozást tartalmaznak, a rejtett hivatkozásokat és a `https://` nélkül írt, a csalások által leggyakrabban használt domainkiterjesztésekre (`.top`, `.cfd`, `.sbs`, `.xin`…) mutató hivatkozásokat is beleértve. A választóból küldött GIF-ek és a Discord-hivatkozások is ide tartoznak: add hozzá a `*tenor.com*` vagy a `*discord.com/channels*` kifejezést az engedélyezett szavakhoz, hogy átmenjenek. |
+| **Hivatkozások** | Azokat az üzeneteket, amelyek hivatkozást tartalmaznak, a rejtett hivatkozásokat és a `https://` nélkül írt, a csalások által leggyakrabban használt domainkiterjesztésekre (`.top`, `.cfd`, `.sbs`, `.xin`…) mutató hivatkozásokat is beleértve. A [Hivatkozások](#links-block) képernyőről is bekapcsolható, és az [engedélyezett domainjeidet](#links-domains) követi. |
+| **Meghívók** | Az összes Discord-meghívót, a szervered egyéni címe kivételével. A [Más szerverek](#servers-working) „**Mind elutasítva**” módja is bekapcsolja. |
 | **Formázás** | A kiválasztott formázást: nagy címsorok, kis szöveg, idézetek, listák, kódblokkok, spoilerek, rejtett hivatkozások. |
 
 Ha egy szabálynak új verziója van, a „**Verzió**” sora jelzi. Prémium nélkül kattints a „**Frissítés**” gombra. A [Prémiummal](/hu/premium) magától frissül a legújabb verzióra.
@@ -119,7 +212,7 @@ Kattints egy szabályra a „**Szabály szerkesztése…**” menüben a beáll�
 
 | Beállítás | Hatás |
 | --- | --- |
-| „**Engedélyezett szavak és kivételek**” | Az engedélyezett szavak soha nem indítják el a szabályt, még ha blokkolt szót tartalmaznak is: legfeljebb 100, egyenként legfeljebb 60 karakter, a `*` helyettesítő karakter használható. A kivételek azok a szerepkörök és csatornák vagy kategóriák (mindkettőből legfeljebb 25), amelyek üzenetei átmennek. Egy kategória az összes csatornáját lefedi. A Discord szabályonként 20 szerepkört fogad el: e fölött a szabályt a [RaidProtectnek kell alkalmaznia](#rules-raidprotect). Egyetlen tag nem lehet kivétel. |
+| „**Engedélyezett szavak és kivételek**” | Az engedélyezett szavak soha nem indítják el a szabályt, még ha blokkolt szót tartalmaznak is: legfeljebb 100, egyenként legfeljebb 60 karakter, a `*` helyettesítő karakter használható. A Zalgo, a Láthatatlan karakterek és a Formázás szabálynál nincsenek ilyenek. A kivételek azok a szerepkörök és csatornák vagy kategóriák (mindkettőből legfeljebb 25), amelyek üzenetei átmennek. Egy kategória az összes csatornáját lefedi. A Discord szabályonként 20 szerepkört fogad el: e fölött a szabályt a [RaidProtectnek kell alkalmaznia](#rules-raidprotect). Egyetlen tag nem lehet kivétel. |
 | „**Név, üzenet és indok**” | A szabály neve, a blokkolt üzenet szerzőjének a Discord üzenete helyett megjelenített üzenet, és a szankciókhoz csatolt indok. A szabály saját üzenete elvesz egyet a Discord 6 szabályából, amelyen csak az azonos üzenetű szabályokkal osztozik. |
 | „**Szankció**” | A RaidProtect-szankció, amely akkor kerül kiszabásra, amikor a szabály blokkol egy üzenetet. Egy új szabály 10 perces időkorláttal indul. A „**Nincs, csak az üzenet blokkolása**” nem szankcionál. Ha több szabály is blokkolja ugyanazt az üzenetet, a legsúlyosabb szankció érvényes. |
 | „**Példák**” | Üzenetek, amelyeket a szabálynak blokkolnia kell, és más, hasonló üzenetek, amelyeket át kell engednie. Mindkét listában legfeljebb 10. Ha egy átengedendő üzenet blokkolódik, a képernyő megnevezi az ezt okozó szót vagy regexet. |
@@ -178,6 +271,7 @@ Három viselkedés állítható külön-külön, mindegyik az alábbi módok egy
 - „**Kikapcsolva**”: semmi sem kerül szűrésre.
 - „**Tiltólista**”: a listán lévő szerverek elutasítva, a többi átmegy.
 - „**Engedélyezőlista**”: csak a listán lévő szerverek mennek át, az összes többi elutasítva.
+- „**Mind elutasítva**”, csak a meghívóknál: a Discord minden meghívót még küldés előtt elutasít, a listáid figyelembevétele nélkül. Ez a „**Meghívók**” nevű [kész szabály](#rules-catalog).
 
 | Viselkedés | Mi történik elutasítás esetén |
 |---|---|
@@ -376,6 +470,10 @@ A módosítások mentéskor kerülnek a Discordhoz.
 A Discord szerverenként minden típusból csak egy szűrőt fogad el. Ha már beállítottál egyet a szerver beállításaiban, a RaidProtect átveszi a beállításaival és a nevével együtt: módosítja, soha nem cseréli le.
 
 ## Gyakori kérdések {#faq}
+
+### Hogyan blokkolhatom a hivatkozásokat a Discord-szerveremen?
+
+A `/settings` > Védelem > Automod > Hivatkozások képernyőn kapcsold be a „**Hivatkozások blokkolása**” beállítást, add hozzá az [engedélyezett domainjeidet](#links-domains), és mentsd el. Ha átengednéd a hivatkozásokat, és csak a veszélyeseket törölnéd, inkább a [hivatkozások elemzését](#links-scan) kapcsold be.
 
 ### A partnereim továbbra is megoszthatják a meghívójukat?
 

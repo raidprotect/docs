@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Szczegółowa lista zmian wprowadzonych w RaidProtect.
 
+## 3.16.0 Linki (22.12.2026) {#3-16-0}
+
+W 22. dniu kalendarza adwentowego RaidProtect sprawdza linki publikowane przez Twoich członków.
+
+- [Analiza linków](./features/automod.md#links-scan): RaidProtect podąża za każdym linkiem aż do celu, nawet jeśli jest skrócony lub zapisany bez `https://`, i porównuje go z listami złośliwych stron. Włącza się ją w `/settings` > Ochrona > Automod > Linki.
+- Wybierz, co jest usuwane: niebezpieczne linki (phishing, oszustwa, wirusy, IP loggery), podejrzane linki podszywające się pod znaną stronę, strony dla dorosłych i strony szokujące. Dwa ostatnie typy pozostają dozwolone na kanałach 18+.
+- Następnie wybierz [działanie](./features/automod.md#links-action): tylko usunąć, wysłać alert do Twojego zespołu albo ukarać automatycznie.
+- Każdy [alert](./features/automod.md#links-alerts) to zgłoszenie z linkiem, adresem, do którego prowadzi, i powodem. Twój zespół podejmuje je, wybiera karę, usuwa wiadomość lub zezwala na domenę. Alert trafia na Twój kanał zgłoszeń albo na inny wybrany kanał.
+- [Przetestuj link](./features/automod.md#links-test): wklej link, aby dowiedzieć się, co RaidProtect by z nim zrobił.
+- [Linki](./features/automod.md#links): blokowanie, analiza i zaproszenia są zebrane na jednym ekranie, z jedną listą 25 [dozwolonych domen](./features/automod.md#links-domains) (100 z Premium).
+- [`/display`](./features/display.mdx#plain): panel może wyświetlać się bez kontenera, aby wtopić się w Twój kanał. Opcję zaznacza się przy tworzeniu lub edycji.
+- [Obrazy oszustw](./features/scam-images.md): obrazy WebP, także animowane, również są sprawdzane.
+- [Zaawansowane ustawienia linków](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: usuwaj też skrócone linki oraz strony hazardowe, randkowe i pirackie, z osobnym działaniem dla każdego typu linku i wyborem kategorii dozwolonych na kanałach 18+.
+- Poprawki dla większej szybkości i mniejszej liczby błędów.
+
 ## 3.15.0 Automod Update (21.12.2026) {#3-15-0}
 
 W 21. dniu kalendarza adwentowego AutoMod jest kompletny.

@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Резервирай разговор"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Филтри, които автоматично изтриват нежеланите съобщения, като познатите измамни изображения. Всеки филтър има собствена санкция за автора."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Сигнализиране"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Съобщението остава, сигнал отива в канала ти за известия."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Изтриване"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Изтриване и известие"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Съобщението се изтрива, а екипът ви избира санкцията от известието."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Съобщението се изтрива, без санкция."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Изтриване и санкция"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Съобщението се изтрива, а авторът получава санкцията, избрана под списъка."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Разрешено в каналите 18+."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "Отметната тема не се изтрива и не се сигнализира в канал с ограничен достъп."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Разрешени в каналите 18+"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Няма разрешена тема"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Разрешени в каналите 18+: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Избери какво да се прави с всеки вид връзка. Връзка, която не е в нито един списък, минава."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Едно действие за всеки вид връзка и темите, разрешени в каналите 18+."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Разширени настройки"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Няма връзка"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Изтриването на съкратени връзки и сайтове за хазарт, запознанства или пиратство и настройката на всеки вид връзка изискват премиум. Опасните или съмнителните връзки и сайтовете за възрастни или шокиращите сайтове остават безплатни, дори зад пренасочване."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Разширени настройки"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Празно: каналът за сигнали, иначе логовете на модерацията, без споменаване."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Канал за известия"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Канал: {channel} (каналът за сигнали)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Споменаване: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Друго споменаване"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Известия"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Не споменавай никого"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Кратко съобщение в канала, изтрито след 8 секунди"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Изтрито съобщение"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Уведоми члена"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Член, чието съобщение е изтрито, бива уведомен за това в канала."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Празно: споменаването при сигнали. Най-много едно споменаване на всеки 5 минути."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Роля за споменаване"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Блокира съобщенията, които съдържат връзка, освен към разрешените ти домейни. GIF от селектора се брои за връзка: разреши `tenor.com`, за да минават GIF-овете."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord отказва всяко съобщение с връзка, освен към разрешените ти домейни. Това е правилото „Връзки“ за съобщенията."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Дори тези, които списъците ти в „Други сървъри“ приемат."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "„Други сървъри“ ги подрежда с твоите списъци: това правило не ги блокира."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Блокирай и поканите"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "За да приемаш някои, включи „Други сървъри“ със списък: това правило вече няма да ги блокира."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Блокиране на връзките"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Отметни какво RaidProtect изтрива. Сигнализирани, без да се изтриват: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Изтривани връзки"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Няма изтривани връзки"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Два начина: блокирай всички връзки, освен разрешените от теб, или ги остави да минават и изтривай само опасните. Заедно анализът проверява само това, което блокирането пропуска."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "По един на ред или разделени със запетаи, най-много {max}. Поддомейните им също минават."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Разрешени домейни"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Важат за блокирането и за анализа, включително поддомейните. Всяка промяна се прилага веднага."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "„Блокиране на връзките“ пропуска тези домейни и анализът никога не ги изтрива. Ако някой е в списък със злонамерени сайтове, получаваш предупреждение; ако пренасочва другаде, крайният му адрес се проверява."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Разрешени домейни ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Фишинг, измама, вирус или IP logger (Grabify…), който записва IP адреса на членовете."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Опасни връзки"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic и други сайтове за запознанства."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Сайтове за запознанства"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Онлайн казина и залози."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Хазарт"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Реално насилие, наранявания."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Шокиращи сайтове (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Порнография и еротика."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Сайтове за възрастни"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Филми, сериали, игри и софтуер, споделяни незаконно."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Пиратство"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly и други или връзка към друг сайт. Винаги се проследяват и проверяват, отметнати или не."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Съкратени връзки и пренасочвания"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Имитира познат сайт или пренасочва необичайно. Не е доказателство: сайтът може да е почтен."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Съмнителни връзки"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Всичко за връзките, публикувани в съобщенията."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Само сървърите от белия ти списък"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Блокирани заедно с другите връзки"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "Настройват се в „Други сървъри“: черен списък, бял списък или всички отказани."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "„Блокиране на връзките“ ги спира. За да приемаш някои, включи „Други сървъри“ със списък."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "„Блокиране на връзките“ ги пропуска: „Други сървъри“ ги подрежда с твоите списъци."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Покани"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Всички приети"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Връзки"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Техните съобщения и тези от уебхукове, никога не се санкционират"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Ботовете"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Проверявай също"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Екипът ти и ботовете не се проверяват."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Членове, управляващи сървъра или съобщенията, без собственика"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Твоят екип"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Изтриване и изпращане на известие"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Екипът ви избира санкцията от известието."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Действие"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Какво прави RaidProtect с отметнатите по-горе връзки. Член получава най-много една санкция в минута."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Само изтриване на съобщението"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Избери действие"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect проследява всяка публикувана връзка, дори съкратена или написана без „https://“, и я сверява със списъци на злонамерени сайтове. Връзките на екипа ти и на ботовете не се проверяват, освен ако не избереш това в изключенията."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Проследява всяка връзка до крайния ѝ адрес и я сверява със списъци на злонамерени сайтове."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Анализ на връзките"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "„Блокиране на връзките“ е включено: анализът проверява само това, което то пропуска (изключени роли и канали, разрешени домейни)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Анализ на връзките"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Блокиране, анализ, покани и разрешени домейни"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Тествай връзка"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect я проследява и ти казва какво би направил с нея, без да трие нищо."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Връзка"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Тестване на връзка"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Връзки"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Изтриване на правилото"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Съобщенията от освободените роли и канали преминават."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Изключения"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Няма"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Съобщения"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, правило «{rule}»"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord блокира съобщението преди изпращането му."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Включете го, за да замине към Discord при запазване."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Изключено"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Санкция"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Налага се, когато правилото блокира съобщение."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Няма, само блокиране на съобщението"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Изберете санкция"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Собствено съобщение за правилото му струва правило в Discord, което се споделя само с правилата със същото съобщение."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Съобщение: това на Discord"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Име, съобщение и причина"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Причина: името на правилото"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Добави сървъри"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Постави една или повече покани"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Засяга съобщенията, които водят към друг сървър: покана, препратено съобщение или връзка към канал, показан таг на сървър. За всяко от тях откажи някои сървъри (черен списък) или приеми само някои (бял списък). Твоят сървър винаги минава, а екипът ти никога не е засегнат."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Продължителност на санкцията"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Игнорирани канали и категории"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Включително нишките им; категорията покрива всичките си канали. До 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Изключения"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Избери канали или категории"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Игнорирани роли"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Съобщенията на член с някоя от тези роли минават. До 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Избери роли"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Канали, роли и членове, които това правило пропуска."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "Канали: {channels}, роли: {roles}, членове: {users}"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Изключения"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Игнорирани членове"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Съобщенията на тези членове минават. До 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Избери членове"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Изтрива препратените съобщения и връзките към канали или събития на всеки сървър извън белия списък"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Изтрива препратените съобщения и връзките към канали или събития на сървър от черния списък"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Препратено съобщение, връзка към канал или събитие"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Препратените съобщения и връзките към канали или събития минават"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord отказва всяка покана преди изпращане, независимо от списъците ти"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Изтрива поканите към всеки сървър извън белия списък"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Изтрива поканите към сървър от черния списък"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Покана"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Поканите минават"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Карантина за всеки таг извън белия списък"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Карантина за тага на сървър от черния списък"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Показан таг на сървър"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Таговете на сървъри не се следят"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Бял списък ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Бял списък: добави или премахни"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Черен списък ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Черен списък: добави или премахни"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Сървърите, отказани (черен списък) и приети (бял списък) от всяко поведение, настроено на този списък. Добави сървър с негова покана или идентификатор."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "Допълнителни сървъри: {count}"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Премиум: {count} места повече"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Списъци"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Отказани или приети сървъри, потвърдени, малки и големи сървъри, 18+ и частни покани."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Черен списък: {block} · Бял списък: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Списъци със сървъри"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Всички отказани"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Бял списък"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Черен списък"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Изключено"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Избери режим"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Други сървъри"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Покани за приятел и за частна група"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Покани за приятел и за група"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Обработват се различно от поканите за сървъри"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "„Блокиране на връзките“ (AutoMod › Връзки) вече спира поканите. За да приемаш някои, избери списък и включи този филтър."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Санкция за изтритите съобщения"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Всяко отказано съобщение се изтрива; санкцията се прилага най-много веднъж в минута на член. Отказан таг води до карантина, вдигната щом членът го махне."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Само изтриване на съобщението"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Избери санкция"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Покани към сървър, маркиран от Discord като 18+, без да се броят в списъка."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "Сървъри 18+"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Не са включени"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Включи"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Покани към сървър с повече от {members} членове (настройва се с премиум {icon}), без да се броят в списъка."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Сървъри с повече от {members} членове"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Покани към сървър с по-малко от {members} членове (настройва се с премиум {icon}), без да се броят в списъка."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Сървъри с по-малко от {members} членове"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Покани към сървър, потвърден от Discord (марки, издатели, създатели), и официалните му сървъри, без да се броят в списъка."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Потвърдени сървъри"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Препратки към други сървъри"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Включена"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Изключена"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Рекламен сървър"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Партньорски сървър"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Разрешени домейни (екран Връзки)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Изтриване на съкратени връзки и сайтове за хазарт, запознанства или пиратство"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Отделно действие за всеки вид връзка"
   }
 }

@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "Discord の枠が埋まっていても、RaidProtect が[ルールを自分で適用](/docs/features/automod#rules-raidprotect)します（Premium）。",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect がリンクを確認",
+      items: [
+        "[リンクスキャン](/docs/features/automod#links-scan)は、すべてのリンクを最終的なリンク先までたどり、悪質なサイトのリストと照合します。",
+        "危険なリンク、不審なリンク、アダルトサイト、過激なサイト：[削除、運営チームへのアラート、処罰](/docs/features/automod#links-action)から選べます。",
+        "迷ったら、[リンクをテスト](/docs/features/automod#links-test)にリンクを貼り付けてください。RaidProtect がどう扱うかがわかります。",
+        "[`/display`](/docs/features/display#plain) のパネルをコンテナなしで表示し、チャンネルになじませることができます。",
+      ],
+    },
   },
 };
 

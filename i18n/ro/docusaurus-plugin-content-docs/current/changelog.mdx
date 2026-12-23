@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descoperă lista detaliată a modificărilor aduse în RaidProtect.
 
+## 3.16.0 Linkuri (22.12.2026) {#3-16-0}
+
+În ziua 22 a calendarului de Advent, RaidProtect verifică linkurile postate de membrii tăi.
+
+- [Analiza linkurilor](./features/automod.md#links-scan): RaidProtect urmărește fiecare link până la destinație, chiar dacă este scurtat sau scris fără `https://`, și îl compară cu liste de site-uri rău intenționate. Se activează în `/settings` > Protecție > Automod > Linkuri.
+- Alege ce se șterge: linkuri periculoase (phishing, înșelătorii, viruși, IP loggere), linkuri suspecte care imită un site cunoscut, site-uri pentru adulți și site-uri șocante. Ultimele două rămân permise în canalele 18+.
+- Alege apoi [acțiunea](./features/automod.md#links-action): doar ștergere, trimiterea unei alerte către echipa ta sau sancționare automată.
+- Fiecare [alertă](./features/automod.md#links-alerts) este un raport, cu linkul, adresa la care duce și motivul. Echipa ta o preia, alege o sancțiune, șterge mesajul sau permite domeniul. Ajunge în canalul tău de rapoarte sau în cel ales de tine.
+- [Testează un link](./features/automod.md#links-test): lipește un link ca să afli ce ar face RaidProtect cu el.
+- [Linkuri](./features/automod.md#links): blocarea, analiza și invitațiile sunt reunite pe un singur ecran, cu o singură listă de 25 de [domenii permise](./features/automod.md#links-domains) (100 cu Premium).
+- [`/display`](./features/display.mdx#plain): un panou poate fi afișat fără container, ca să se integreze în canalul tău. Caseta se bifează la creare sau la modificare.
+- [Imagini de înșelătorie](./features/scam-images.md): imaginile WebP, inclusiv cele animate, sunt și ele verificate.
+- [Setări avansate pentru linkuri](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: șterge și linkurile scurtate și site-urile de jocuri de noroc, de întâlniri sau de piraterie, cu o acțiune pentru fiecare tip de link și cu temele permise în canalele 18+.
+- Remedieri pentru mai multă viteză și mai puține erori.
+
 ## 3.15.0 Automod Update (21.12.2026) {#3-15-0}
 
 În ziua 21 a calendarului de Advent, AutoMod este complet.

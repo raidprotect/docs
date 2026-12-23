@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Pogledajte detaljan popis promjena koje su unesene u RaidProtect.
 
+## 3.16.0 Poveznice (22. 12. 2026.) {#3-16-0}
+
+Na 22. dan adventskog kalendara RaidProtect provjerava poveznice koje objavljuju vaši članovi.
+
+- [Analiza poveznica](./features/automod.md#links-scan): RaidProtect prati svaku poveznicu do odredišta, čak i kad je skraćena ili napisana bez `https://`, i uspoređuje je s popisima zlonamjernih stranica. Uključuje se u `/settings` > Zaštita > Automod > Poveznice.
+- Odaberite što se briše: opasne poveznice (phishing, prijevare, virusi, IP loggeri), sumnjive poveznice koje oponašaju poznatu stranicu, stranice za odrasle i šokantne stranice. Posljednje dvije vrste ostaju dopuštene u kanalima 18+.
+- Zatim odaberite [radnju](./features/automod.md#links-action): samo obrisati, poslati upozorenje vašem timu ili automatski sankcionirati.
+- Svako je [upozorenje](./features/automod.md#links-alerts) prijava s poveznicom, adresom na koju vodi i razlogom. Vaš je tim preuzima, odabire sankciju, briše poruku ili dopušta domenu. Stiže u vaš kanal prijava ili u kanal po vašem izboru.
+- [Testiraj poveznicu](./features/automod.md#links-test): zalijepite poveznicu da saznate što bi RaidProtect s njom učinio.
+- [Poveznice](./features/automod.md#links): blokiranje, analiza i pozivnice okupljeni su na jednom zaslonu, s jednim popisom od 25 [dopuštenih domena](./features/automod.md#links-domains) (100 uz Premium).
+- [`/display`](./features/display.mdx#plain): ploča se može prikazati bez spremnika, da se stopi s vašim kanalom. Opcija se označava pri stvaranju ili uređivanju.
+- [Slike prijevara](./features/scam-images.md): provjeravaju se i slike WebP, uključujući animirane.
+- [Napredne postavke poveznica](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: brišite i skraćene poveznice te stranice za kockanje, upoznavanje ili piratstvo, uz zasebnu radnju za svaku vrstu poveznice i odabir tema dopuštenih u kanalima 18+.
+- Ispravci za veću brzinu i manje pogrešaka.
+
 ## 3.15.0 Automod Update (21. 12. 2026.) {#3-15-0}
 
 Na 21. dan adventskog kalendara AutoMod je potpun.

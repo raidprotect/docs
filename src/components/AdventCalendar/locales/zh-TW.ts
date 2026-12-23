@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "當 Discord 的名額已滿時，RaidProtect 會[自行執行您的規則](/docs/features/automod#rules-raidprotect)（Premium）。",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect 檢查連結",
+      items: [
+        "[連結分析](/docs/features/automod#links-scan)會追蹤每個連結直到其最終目的地，並與惡意網站清單進行比對。",
+        "危險連結、可疑連結、成人網站或驚悚網站：[刪除、向您的團隊發送警示或施加處罰](/docs/features/automod#links-action)。",
+        "不確定？在[測試連結](/docs/features/automod#links-test)中貼上一個連結，即可了解 RaidProtect 會如何處理它。",
+        "[`/display`](/docs/features/display#plain) 面板可以不使用容器顯示，融入您的頻道。",
+      ],
+    },
   },
 };
 

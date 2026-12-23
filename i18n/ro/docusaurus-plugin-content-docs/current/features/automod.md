@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "Automod din RaidProtect reglează AutoMod din Discord (spam de mențiuni, spam, cuvinte semnalate, propriile tale cuvinte, regex-uri, reguli gata făcute, numele membrilor) și șterge automat imaginile de înșelătorie, fișierele cu extensii refuzate și trimiterile la alte servere Discord: invitații, mesaje redirecționate, linkuri de canal sau de eveniment și taguri de server."
+description: "Automod din RaidProtect reglează AutoMod din Discord (spam de mențiuni, spam, cuvinte semnalate, propriile tale cuvinte, regex-uri, reguli gata făcute, numele membrilor), analizează linkurile și șterge automat imaginile de înșelătorie, fișierele cu extensii refuzate și trimiterile la alte servere Discord: invitații, mesaje redirecționate, linkuri de canal sau de eveniment și taguri de server."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** din RaidProtect grupează filtrele care șterg automat un conținut nedorit imediat ce este postat. Fiecare filtru are propria sancțiune pentru autorul mesajului.
 
-Filtrele apar în ordinea Imagini, Fișiere, Mesaje, Alte servere, Profilurile membrilor, apoi Filtrele Discord.
+Filtrele apar în ordinea Imagini, Fișiere, Linkuri, Mesaje, Alte servere, Profilurile membrilor, apoi Filtrele Discord.
 
 Pentru a-l deschide:
 
@@ -73,6 +73,98 @@ Fiecare mesaj șters este notat în [logurile tale de moderare](./moderation.mdx
 
 În partea de jos a ecranului, apasă pe „**Modifică**” lângă „**Excepții**” pentru a alege rolurile și membrii ale căror fișiere trec mereu, cel mult 25 pentru fiecare selector. Pentru un canal, dă-i mai bine [propria regulă](#files-channels).
 
+## 🌐 Linkuri {#links}
+
+Ecranul **Linkuri** reunește tot ce ține de linkurile postate în mesaje: blocarea lor, analiza lor, filtrarea invitațiilor și o singură listă de domenii permise.
+
+Ai două variante:
+
+- **[Blochează linkurile](#links-block)**: toate linkurile sunt refuzate, în afară de cele pe care le permiți.
+- **[Analizează linkurile](#links-scan)**: linkurile trec, iar RaidProtect le șterge doar pe cele care pun probleme.
+
+Le poți activa pe amândouă: analiza verifică atunci ce lasă blocarea să treacă (roluri și canale exceptate, domenii permise).
+
+Pentru a-l deschide, apasă pe „**Configurează**” lângă „**Linkuri**” în Automod.
+
+<Settings start="links" />
+
+### Blochează linkurile {#links-block}
+
+Discord refuză orice mesaj care conține un link, înainte de trimitere, în afară de cele către [domeniile tale permise](#links-domains). Este [regula gata făcută](#rules-catalog) „**Linkuri**” din Mesaje: are aceleași setări (excepții, mesaj către autor, sancțiune) și pleacă spre Discord când apeși pe „**Salvează**”.
+
+Un GIF din selectorul Discord contează ca link. Adaugă `tenor.com` la domeniile permise ca să lași GIF-urile să treacă.
+
+### Analiza linkurilor {#links-scan}
+
+RaidProtect urmărește fiecare link postat până la destinație, chiar dacă este scurtat sau scris fără `https://`, și îl compară cu liste de site-uri rău intenționate. Mesajele modificate sunt și ele verificate. Analiza este dezactivată implicit:
+
+1. În ecranul Linkuri, apasă pe „**Configurează**” lângă „**Analiza linkurilor**”.
+2. Activeaz-o cu comutatorul din dreapta sus.
+3. În „**Linkuri șterse**”, bifează ce șterge RaidProtect.
+4. În „**Acțiune**”, alege ce se întâmplă apoi.
+
+<Settings start="linkScan" />
+
+| Tip de link | Ce conține | La început |
+| --- | --- | --- |
+| **Linkuri periculoase** | Phishing, înșelătorii, viruși sau IP loggere, care înregistrează adresa IP a membrilor. | Șterse |
+| **Linkuri suspecte** | Imită un site cunoscut sau redirecționează în mod anormal. Fără dovezi: site-ul poate fi de bună-credință. | Semnalate |
+| **Site-uri pentru adulți** | Pornografie și conținut erotic. | Trec |
+| **Site-uri șocante (gore)** | Violență reală, răni. | Trec |
+| **Jocuri de noroc** <span className="badge-premium">Premium</span> | Cazinouri și pariuri online. | Trec |
+| **Site-uri de întâlniri** <span className="badge-premium">Premium</span> | Tinder, Badoo, Meetic și alte site-uri de întâlniri. | Trec |
+| **Piraterie** <span className="badge-premium">Premium</span> | Filme, seriale, jocuri și programe distribuite ilegal. | Trec |
+| **Linkuri scurtate și redirecționări** <span className="badge-premium">Premium</span> | bit.ly și altele asemenea, sau un link care duce la alt site. | Trec |
+
+Un link periculos sau suspect pe care îl debifezi este în continuare semnalat echipei tale. Site-urile pentru adulți și site-urile șocante rămân permise în canalele 18+. Un link scurtat este urmărit mereu: dacă duce la un site periculos, este tratat ca un link periculos, fără Premium.
+
+### Acțiune {#links-action}
+
+Acțiunea este valabilă pentru toate linkurile bifate:
+
+- „**Doar mesajul șters**”: mesajul dispare, fără sancțiune.
+- „**Șterge și trimite o alertă**”: mesajul dispare, iar echipa ta alege sancțiunea din [alertă](#links-alerts).
+- **O sancțiune**: mesajul dispare și autorul lui este sancționat automat, cu durata aleasă de tine. Un membru primește cel mult o sancțiune pe minut.
+
+Autorul unui mesaj șters este anunțat în canal printr-un mesaj scurt, șters după 8 secunde. Îl poți dezactiva în „**Alerte**”.
+
+### Alerte {#links-alerts}
+
+Fiecare alertă este un [raport](./reports.md): arată linkul, adresa la care duce și motivul. Echipa ta o preia, alege o sancțiune, șterge mesajul cu „**Șterge mesajul**” sau lasă site-ul să treacă pe viitor cu „**Permite acest domeniu**”.
+
+Ștergerea mesajului cere permisiunea **Gestionează mesajele**, iar permiterea unui domeniu cere **Gestionează serverul**.
+
+Alertele ajung în [canalul tău de rapoarte](./reports.md#config-channel) sau în logurile tale de moderare, dacă nu ai unul. Apasă pe „**Modifică**” lângă „**Alerte**” pentru a alege alt canal, rolul de menționat sau pentru a nu menționa pe nimeni. Se trimite cel mult o mențiune la fiecare 5 minute.
+
+### Domenii permise {#links-domains}
+
+O singură listă este valabilă pentru blocare și pentru analiză, inclusiv pentru subdomenii. Scrie domeniile sub forma `exemplu.ro`, câte unul pe linie sau separate prin virgule. Fiecare modificare se aplică imediat.
+
+Un domeniu permis nu este niciodată șters de analiză. Dacă apare într-o listă de site-uri rău intenționate, primești o alertă. Dacă redirecționează către alt site, este verificată destinația.
+
+**Limite:** 25 de domenii, 100 cu [Premium](/ro/premium).
+
+### Invitații {#links-invites}
+
+Invitațiile Discord se setează în [Alte servere](#servers), iar ecranul Linkuri amintește ce se întâmplă cu ele. Când „**Blochează linkurile**” este activ:
+
+- dacă Alte servere le filtrează cu o listă, blocarea le lasă să treacă și decid listele tale;
+- altfel, sunt blocate la fel ca celelalte linkuri.
+
+Opțiunea „**Blochează și invitațiile**”, din regula Linkuri, le refuză pe toate, chiar și pe cele pe care listele tale le acceptă.
+
+### Testează un link {#links-test}
+
+În partea de jos a ecranului analizei, apasă pe „**Testează un link**” și lipește adresa: RaidProtect o urmărește și îți spune ce ar face cu ea, fără să șteargă nimic.
+
+### Excepții {#links-ignored}
+
+Implicit, analiza nu verifică nici echipa ta (permisiunile **Gestionează serverul** sau **Gestionează mesajele**), nici boții. În „**Excepții**”, îi poți include, cu excepția proprietarului serverului, și poți alege canale, roluri și membri ale căror linkuri trec mereu. Un bot nu este niciodată sancționat, doar mesajul lui este șters.
+
+### Setări avansate <span className="badge-premium">Premium</span> {#links-advanced}
+
+Cu [Premium](/ro/premium), fiecare tip de link are propria acțiune: semnalează, șterge, șterge și alertează sau șterge și sancționează. Alegi și temele permise în canalele 18+.
+
 ## ✉️ Mesaje {#rules}
 
 Regulile **Mesaje** blochează în mesaje cuvinte, regex-uri sau [regulile gata făcute](#rules-catalog) ale RaidProtect. La fel ca [Filtrele Discord](#discord), trec prin AutoMod din Discord: mesajul este blocat înainte de a fi trimis.
@@ -104,11 +196,12 @@ RaidProtect scrie și întreține aceste reguli pentru tine:
 
 | Regulă | Ce blochează |
 | --- | --- |
-| **Emoji native** | Emoji-urile Unicode (😀, 🎉…), inclusiv steagurile. Emoji-urile personalizate ale serverelor trec. |
+| **Emoji native** | Emoji-urile Unicode (😀, 🎉…), inclusiv steagurile. Emoji-urile personalizate ale serverelor trec, la fel ca cele pe care le adaugi în „**Emoji permise**”. |
 | **Alfabete permise** | Mesajele scrise cu alt alfabet decât cele alese (latin, chirilic, grec, ebraic, arab, coreean, japonez, chinezesc, thailandez, indian). Cifrele, punctuația și emoji-urile trec mereu. |
 | **Zalgo** | Textul încărcat cu accente suprapuse, care se revarsă peste mesajele vecine. |
 | **Caractere invizibile** | Spațiile invizibile folosite pentru a ocoli filtrele sau pentru a trimite mesaje goale. |
-| **Linkuri** | Mesajele care conțin un link, inclusiv linkurile ascunse și linkurile scrise fără `https://` către extensiile de domeniu cele mai folosite de înșelătorii (`.top`, `.cfd`, `.sbs`, `.xin`…). GIF-urile din selector și linkurile Discord sunt incluse: adaugă `*tenor.com*` sau `*discord.com/channels*` la cuvintele permise ca să le lași să treacă. |
+| **Linkuri** | Mesajele care conțin un link, inclusiv linkurile ascunse și linkurile scrise fără `https://` către extensiile de domeniu cele mai folosite de înșelătorii (`.top`, `.cfd`, `.sbs`, `.xin`…). Se activează și din ecranul [Linkuri](#links-block) și ține cont de [domeniile tale permise](#links-domains). |
+| **Invitații** | Toate invitațiile Discord, în afară de adresa personalizată a serverului tău. Se activează și cu modul „**Toate refuzate**” din [Alte servere](#servers-working). |
 | **Formatare** | Formatarea aleasă: titluri mari, text mic, citate, liste, blocuri de cod, spoilere, linkuri mascate. |
 
 Când o regulă are o versiune nouă, linia ei „**Versiune**” o spune. Fără Premium, apasă pe „**Actualizează**”. Cu [Premium](/ro/premium), trece singură la ultima versiune.
@@ -119,7 +212,7 @@ Apasă pe o regulă în „**Modifică o regulă…**” pentru a seta:
 
 | Setare | Efect |
 | --- | --- |
-| „**Cuvinte permise & Excepții**” | Cuvintele permise nu declanșează niciodată regula, chiar dacă conțin un cuvânt blocat: cel mult 100, cel mult 60 de caractere fiecare, jokerii `*` sunt acceptați. Excepțiile sunt rolurile și canalele sau categoriile (cel mult 25 din fiecare) ale căror mesaje trec. O categorie acoperă toate canalele ei. Discord acceptă 20 de roluri pe regulă: peste această limită, regula trebuie să fie [aplicată de RaidProtect](#rules-raidprotect). Un singur membru nu poate fi exceptat. |
+| „**Cuvinte permise & Excepții**” | Cuvintele permise nu declanșează niciodată regula, chiar dacă conțin un cuvânt blocat: cel mult 100, cel mult 60 de caractere fiecare, jokerii `*` sunt acceptați. Regulile Zalgo, Caractere invizibile și Formatare nu au cuvinte permise. Excepțiile sunt rolurile și canalele sau categoriile (cel mult 25 din fiecare) ale căror mesaje trec. O categorie acoperă toate canalele ei. Discord acceptă 20 de roluri pe regulă: peste această limită, regula trebuie să fie [aplicată de RaidProtect](#rules-raidprotect). Un singur membru nu poate fi exceptat. |
 | „**Nume, mesaj și motiv**” | Numele regulii, mesajul afișat autorului mesajului blocat în locul celui de la Discord și motivul atașat sancțiunilor. Un mesaj propriu regulii o costă una dintre cele 6 reguli Discord, împărțită doar cu regulile care au același mesaj. |
 | „**Sancțiune**” | Sancțiunea RaidProtect aplicată când regula blochează un mesaj. O regulă nouă începe cu un timeout de 10 minute. „**Niciuna, doar mesajul blocat**” nu sancționează. Dacă mai multe reguli blochează același mesaj, se aplică sancțiunea cea mai grea. |
 | „**Exemple**” | Mesaje pe care regula trebuie să le blocheze și altele, apropiate, pe care trebuie să le lase să treacă. Cel mult 10 în fiecare listă. Când un mesaj care trebuia să treacă este blocat, ecranul citează cuvântul sau regex-ul responsabil. |
@@ -178,6 +271,7 @@ Trei comportamente se reglează separat, fiecare într-unul dintre aceste moduri
 - „**Dezactivat**”: nimic nu este filtrat.
 - „**Listă neagră**”: serverele din listă sunt refuzate, celelalte trec.
 - „**Listă albă**”: trec doar serverele din listă, toate celelalte sunt refuzate.
+- „**Toate refuzate**”, doar pentru invitații: Discord refuză orice invitație înainte de trimitere, fără să țină cont de listele tale. Este [regula gata făcută](#rules-catalog) „**Invitații**”.
 
 | Comportament | Ce se întâmplă dacă este refuzat |
 |---|---|
@@ -376,6 +470,10 @@ Modificările pleacă spre Discord când salvezi.
 Discord acceptă un singur filtru de fiecare tip pe server. Dacă ai reglat deja unul în setările serverului, RaidProtect îl preia cu setările și cu numele lui: îl modifică, nu îl înlocuiește niciodată.
 
 ## Întrebări frecvente {#faq}
+
+### Cum blochez linkurile pe serverul meu Discord?
+
+În `/settings` > Protecție > Automod > Linkuri, activează „**Blochează linkurile**”, adaugă [domeniile tale permise](#links-domains) și salvează. Ca să lași linkurile să treacă și să le ștergi doar pe cele periculoase, activează mai degrabă [analiza linkurilor](#links-scan).
 
 ### Pot partenerii mei să-și distribuie în continuare invitația?
 

@@ -72,7 +72,7 @@ Discord の[コミュニティモード](./guides/community.md)が必要なの�
 
 - **全般**：[言語](./language.md)、[メッセージコマンド](./guides/prefix.md)、[権限](./guides/prefix.md#permissions)、サーバーのタイムゾーン、[ロール階層](#hierarchy)。
 - **参加**：[オート RaidMode](./features/raid-mode.md)、[キャプチャ](./features/captcha.md)、[アカウントの最低作成日数](./features/onboarding.md#minage)、[自動ロール](./features/onboarding.md#autorole)、[ようこそメッセージ](./features/onboarding.md#welcome-message)。
-- **保護**：[DISCON](./features/discon.md)、[スパム対策](./features/anti-spam.mdx)、[Automod](./features/automod.md)（[画像フィルター](./features/scam-images.md)、[他のサーバー](./features/automod.md#servers)、[ファイルの拡張子](./features/automod.md#files)）、[ハニーポット](./features/honeypot.md)、[予防スローモード](./features/slowmode.md)、[Authentification Manager](./features/authentication-manager.mdx)、[DM の遮断](./features/dm-lock.mdx)。
+- **保護**：[DISCON](./features/discon.md)、[スパム対策](./features/anti-spam.mdx)、[Automod](./features/automod.md)（[画像フィルター](./features/scam-images.md)、[リンク](./features/automod.md#links)、[他のサーバー](./features/automod.md#servers)、[ファイルの拡張子](./features/automod.md#files)）、[ハニーポット](./features/honeypot.md)、[予防スローモード](./features/slowmode.md)、[Authentification Manager](./features/authentication-manager.mdx)、[DM の遮断](./features/dm-lock.mdx)。
 - **モデレーション**：[処罰](./features/sanctions.mdx)、[複数アカウント](./features/alt-accounts.md)\*、ログ、[通報](./features/reports.md)、[透明性](./features/transparency.md)。
 - **ユーティリティ**：[タグロール](./features/tag-role.md)、[チャンネルロック](./features/channel-lock.md)、[勤務中ロール](./features/moderation.mdx#onduty)、メッセージのキャッシュ。
 

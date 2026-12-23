@@ -72,7 +72,7 @@ RaidProtect ตั้งค่าด้วยสองคำสั่ง คื�
 
 - **ทั่วไป**: [ภาษา](./language.md), [คำสั่งผ่านข้อความ](./guides/prefix.md), [สิทธิ์](./guides/prefix.md#permissions), เขตเวลาของเซิร์ฟเวอร์ และ[ลำดับชั้นบทบาท](#hierarchy)
 - **การเข้าร่วม**: [Auto RaidMode](./features/raid-mode.md), [Captcha](./features/captcha.md), [อายุบัญชีขั้นต่ำ](./features/onboarding.md#minage), [บทบาทอัตโนมัติ](./features/onboarding.md#autorole) และ[ข้อความต้อนรับ](./features/onboarding.md#welcome-message)
-- **การป้องกัน**: [DISCON](./features/discon.md), [ป้องกันสแปม](./features/anti-spam.mdx), [Automod](./features/automod.md) ([ตัวกรองรูปภาพ](./features/scam-images.md), [เซิร์ฟเวอร์อื่น](./features/automod.md#servers) และ[นามสกุลไฟล์](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [โหมดช้าเชิงป้องกัน](./features/slowmode.md), [Authentification Manager](./features/authentication-manager.mdx) และ[ปิด DM](./features/dm-lock.mdx)
+- **การป้องกัน**: [DISCON](./features/discon.md), [ป้องกันสแปม](./features/anti-spam.mdx), [Automod](./features/automod.md) ([ตัวกรองรูปภาพ](./features/scam-images.md), [ลิงก์](./features/automod.md#links), [เซิร์ฟเวอร์อื่น](./features/automod.md#servers) และ[นามสกุลไฟล์](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [โหมดช้าเชิงป้องกัน](./features/slowmode.md), [Authentification Manager](./features/authentication-manager.mdx) และ[ปิด DM](./features/dm-lock.mdx)
 - **การดูแล**: [บทลงโทษ](./features/sanctions.mdx), [บัญชีซ้ำ](./features/alt-accounts.md)\*, Logs, [รายงาน](./features/reports.md) และ[ความโปร่งใส](./features/transparency.md)
 - **เครื่องมือ**: [บทบาทแท็ก](./features/tag-role.md), [ล็อกช่อง](./features/channel-lock.md), [บทบาทผู้ปฏิบัติหน้าที่](./features/moderation.mdx#onduty) และการแคชข้อความ
 

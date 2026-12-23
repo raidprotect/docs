@@ -253,20 +253,24 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       tab: "protection",
       icon: "iconFilter",
       title: "Automod",
-      desc: t(
-        "automod.desc",
-        "Les filtres qui reconnaissent un contenu déjà vu ailleurs et le retirent avant qu'il ne circule. Chacun décide de la sanction appliquée à son auteur."
-      ),
+      desc: t("automod.description", "Des filtres qui suppriment automatiquement les messages indésirables, comme les images d'arnaque connues. Chaque filtre a sa propre sanction pour l'auteur."),
       crumbs: [{ label: "Automod" }],
       docs: "features/automod",
       body: [
         setting("iconScamLens", "Images", t("automod.default", "Par défaut"), configure("imageFilter", "iconScamLensWhite"), t("automod.imagesHint", "Arnaques connues, comparées par empreinte")),
         setting(
-          "iconFilter",
+          "iconRules",
           t("files.name", "Extensions de fichiers"),
           t("files.short", "Fichiers bloqués ou seuls autorisés, par salon"),
           configure("files"),
           t("files.hint", "Supprime les fichiers d'une extension refusée, sur tout le serveur ou dans certains salons.")
+        ),
+        setting(
+          "iconLinks",
+          t("automod.links.name", "Liens"),
+          t("automod.links.short", "Blocage, analyse, invitations et domaines autorisés"),
+          configure("links"),
+          t("automod.links.hint", "Tout ce qui touche aux liens postés dans les messages.")
         ),
         setting(
           "iconCustomize",
@@ -536,20 +540,8 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
     });
   };
 
-  const SERVER_KINDS: Array<[string, string, IconName, number]> = [
-    ["link", t("servers.link", "Invitation"), "iconLinks", 2],
-    ["forward", t("servers.forward", "Message transféré ou lien de salon"), "iconLinks", 0],
-    ["tag", t("servers.tag", "Tag de serveur affiché"), "iconTag", 1],
-  ];
-
-  const serverModes = (selected: number): Opt[] => [
-    { label: t("disabled", "Désactivé"), emoji: "iconToggleDisable", default: selected === 0 },
-    { label: t("servers.blocklist", "Liste noire"), emoji: "iconFail", default: selected === 1 },
-    { label: t("servers.allowlist", "Liste blanche"), emoji: "iconSuccess", default: selected === 2 },
-  ];
-
   /* Filtre coupé : rappel sous l'écran, comme le bot, avec un bouton qui ne fait que l'activer. */
-  const disabledBelow = (on: boolean, key: "imageFilter" | "serverRefs" | "files"): Component[] =>
+  const disabledBelow = (on: boolean, key: "imageFilter" | "serverRefs" | "files" | "linkScan"): Component[] =>
     on
       ? []
       : [
@@ -562,57 +554,274 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
           ),
         ];
 
+  /* Automod > Liens. Les ids `automod.*` reprennent les clés des traductions du bot. */
+  const fill = (message: string, vars: Record<string, string>) => message.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
+  const plain = (icon: IconName, name: string, value: string, accessory: Component, hint: string) =>
+    section(`### ${i(icon)} ${name}\n${value}\n-# ${hint}`, accessory);
+  const automodSanctions = (selected?: string): Opt[] =>
+    ["Avertissement", "Timeout", "Mute", "Emprisonnement", "Expulsion", "Softban", "Bannissement"].map((label) => ({
+      label: sanctionLabel(label),
+      emoji: SANCTIONS.find(([name]) => name === label)![1],
+      default: label === selected,
+    }));
+  const automodDurations = (): Opt[] => [
+    { label: "10 minutes", emoji: "iconTime" },
+    { label: t("oneHour", "1 heure"), emoji: "iconTime" },
+    { label: t("oneDay", "1 jour"), emoji: "iconTime", default: true },
+    { label: t("sevenDays", "7 jours"), emoji: "iconTime" },
+    custom(),
+  ];
+  const enabledF = (on: boolean) => (on ? t("state.enabledFeminine", "Activée") : t("state.disabledFeminine", "Désactivée"));
+  const automodCrumb = { label: "Automod", id: "automod" };
+  const linksCrumb = { label: t("automod.links.name", "Liens"), id: "links" };
+
+  /* « Autres serveurs » trie les invitations de l'exemple avec une liste blanche. */
+  const inviteState = () => (s.serverRefs ? t("automod.links.invites.allowlist", "Seuls les serveurs de votre liste blanche") : s.linkBlock ? t("automod.links.invites.blockedByLinks", "Bloquées avec les autres liens") : t("automod.links.invites.off", "Toutes acceptées"));
+  const inviteHint = () =>
+    !s.linkBlock ? t("automod.links.invites.hint", "Elles se règlent dans « Autres serveurs » : liste noire, liste blanche ou toutes refusées.") : s.serverRefs ? t("automod.links.invites.hints.sorted", "« Bloquer les liens » les laisse passer : « Autres serveurs » les trie avec vos listes.") : t("automod.links.invites.hints.blocked", "« Bloquer les liens » les arrête. Pour en accepter certaines, activez « Autres serveurs » avec une liste.");
+  const domainsSetting = () =>
+    setting("iconSuccess", fill(t("automod.links.domains.name", "Domaines autorisés ({count})"), { count: "2/25" }), "`tenor.com`, `raidprotect.bot`", edit("modal:linkDomains"), t("automod.links.domains.hint", "Valables pour le blocage et pour l'analyse, sous-domaines compris. Chaque modification s'applique tout de suite."));
+
+  const links = (): Component[] =>
+    screen({
+      tab: "protection",
+      icon: "iconLinks",
+      title: t("automod.links.title", "Liens"),
+      desc: t("automod.links.description", "Deux façons de faire : bloquer tous les liens, sauf ceux que vous autorisez, ou les laisser passer et ne supprimer que les dangereux. Ensemble, l'analyse ne vérifie que ce que le blocage laisse passer."),
+      crumbs: [automodCrumb, { label: t("automod.links.name", "Liens") }],
+      docs: "features/automod#links",
+      body: [
+        setting(
+          "iconBlock",
+          t("automod.links.block.name", "Bloquer les liens"),
+          s.linkBlock ? t("enabled", "Activé") : t("disabled", "Désactivé"),
+          s.linkBlock ? configure("linkRule") : toggle(false, "toggle:linkBlock"),
+          t("automod.links.block.hint", "Discord refuse tout message qui contient un lien, sauf vers vos domaines autorisés. C'est la règle « Liens » des messages.")
+        ),
+        sep(),
+        setting("iconSearch", t("automod.links.scan.name", "Analyse des liens"), enabledF(s.linkScan), configure("linkScan"), s.linkBlock ? t("automod.links.scan.reach.left", "« Bloquer les liens » est actif : l'analyse ne vérifie que ce qu'il laisse passer (rôles et salons exemptés, domaines autorisés).") : t("automod.links.scan.hint", "Suit chaque lien jusqu'à sa destination et le compare à des listes de sites malveillants.")),
+        sep(),
+        setting("iconInvite", t("automod.links.invites.name", "Invitations"), inviteState(), configure("serverRefs"), inviteHint()),
+        sep(),
+        domainsSetting(),
+      ],
+    });
+
+  const linkRule = (): Component[] =>
+    screen({
+      tab: "protection",
+      icon: "iconLinks",
+      title: t("automod.links.block.name", "Bloquer les liens"),
+      desc: `${t("automod.links.block.description", "Bloque les messages qui contiennent un lien, sauf vers vos domaines autorisés. Un GIF du sélecteur compte comme un lien : autorisez `tenor.com` pour laisser passer les GIF.")}\n${
+        s.linkBlock
+          ? `${i("iconAMManager")} **${fill(t("automod.rules.placement.discord", "Discord, règle « {rule} »"), { rule: t("automod.rules.name", "Messages") })}**\n-# ${t("automod.rules.placement.hint.discord", "Discord bloque le message avant son envoi.")}`
+          : `${i("iconToggleDisable")} **${t("automod.rules.placement.off", "Désactivée")}**\n-# ${t("automod.rules.placement.hint.off", "Activez-la pour qu'elle parte vers Discord à l'enregistrement.")}`
+      }`,
+      accessory: toggle(s.linkBlock, "toggle:linkBlock"),
+      crumbs: [automodCrumb, { label: t("automod.rules.name", "Messages"), id: "contentRules" }, { label: t("automod.links.block.name", "Bloquer les liens") }],
+      back: "links",
+      support: false,
+      docs: "features/automod#links-block",
+      extraNav: [btn({ label: t("automod.rules.delete", "Supprimer la règle"), style: 4, emoji: "iconTrashWhite" })],
+      body: [
+        domainsSetting(),
+        s.serverRefs
+          ? setting(
+              "iconInvite",
+              t("automod.links.block.invites.name", "Bloquer aussi les invitations"),
+              s.linkInvites ? t("enabled", "Activé") : t("disabled", "Désactivé"),
+              toggle(s.linkInvites, "toggle:linkInvites"),
+              s.linkInvites ? t("automod.links.block.invites.blocked", "Même celles que vos listes d'« Autres serveurs » acceptent.") : t("automod.links.block.invites.left", "« Autres serveurs » les trie avec vos listes : cette règle ne les bloque pas.")
+            )
+          : setting("iconInvite", t("automod.links.invites.name", "Invitations"), t("automod.links.invites.blockedByLinks", "Bloquées avec les autres liens"), configure("serverRefs"), t("automod.links.block.invites.unsorted", "Pour en accepter certaines, activez « Autres serveurs » avec une liste : cette règle ne les bloquera plus.")),
+        setting("iconChannelText", t("automod.rules.exceptions.name", "Exceptions"), t("automod.rules.exceptions.none", "Aucune"), edit(), t("automod.rules.exceptions.hintRoles", "Les messages des rôles et des salons exemptés passent.")),
+        setting("iconCustom", t("automod.rules.texts.name", "Nom, message et raison"), [t("automod.rules.texts.messageDefault", "Message : celui de Discord"), t("automod.rules.texts.reasonDefault", "Raison : le nom de la règle")], edit(), t("automod.rules.texts.hint", "Un message propre à la règle lui coûte une règle Discord, partagée seulement avec les règles qui ont le même message.")),
+        sep(),
+        heading("iconSanctions", t("automod.rules.sanction.field", "Sanction"), t("automod.rules.sanction.hint", "Posée quand la règle bloque un message.")),
+        select(t("automod.rules.sanction.placeholder", "Choisir une sanction"), [{ label: t("automod.rules.sanction.none", "Aucune, message bloqué seulement"), emoji: "iconTrash", default: true }, ...automodSanctions()]),
+      ],
+    });
+
+  const LINK_GROUPS: Array<[string, string, string, IconName, boolean]> = [
+    ["danger", t("automod.links.groups.danger.name", "Liens dangereux"), t("automod.links.groups.danger.hint", "Hameçonnage, arnaque, virus, ou IP logger (Grabify…), qui enregistre l'adresse IP des membres."), "iconWarning", false],
+    ["suspect", t("automod.links.groups.suspect.name", "Liens suspects"), t("automod.links.groups.suspect.hint", "Imite un site connu ou redirige de façon anormale. Sans preuve : le site peut être honnête."), "iconReport", false],
+    ["nsfw", t("automod.links.groups.nsfw.name", "Sites pour adultes"), `${t("automod.links.groups.nsfw.hint", "Pornographie et érotisme.")} ${t("automod.links.advanced.adultAllowed", "Permis dans les salons 18+.")}`, "iconNSFW", false],
+    ["gore", t("automod.links.groups.gore.name", "Sites choquants (gore)"), `${t("automod.links.groups.gore.hint", "Violence réelle, blessures.")} ${t("automod.links.advanced.adultAllowed", "Permis dans les salons 18+.")}`, "iconGore", false],
+    ["gambling", t("automod.links.groups.gambling.name", "Jeux d'argent"), t("automod.links.groups.gambling.hint", "Casinos et paris en ligne."), "iconGambling", true],
+    ["dating", t("automod.links.groups.dating.name", "Sites de rencontres"), t("automod.links.groups.dating.hint", "Tinder, Badoo, Meetic et autres sites de rencontres."), "iconHeart", true],
+    ["piracy", t("automod.links.groups.piracy.name", "Piratage"), t("automod.links.groups.piracy.hint", "Films, séries, jeux et logiciels partagés illégalement."), "iconPiracy", true],
+    ["shortener", t("automod.links.groups.shortener.name", "Liens raccourcis et redirections"), t("automod.links.groups.shortener.hint", "bit.ly et autres, ou lien qui mène à un autre site. Toujours suivis et vérifiés, cochés ou non."), "iconLinks", true],
+  ];
+  const linkGroups = (checked: string[], premium = false): Opt[] =>
+    LINK_GROUPS.map(([key, label, description, emoji, reserved]) => ({
+      label,
+      description,
+      emoji: reserved && !premium ? "iconPremium" : emoji,
+      default: checked.includes(key),
+    }));
+  const groupName = (key: string) => LINK_GROUPS.find(([k]) => k === key)![1];
+
+  const linkScan = (): Component[] =>
+    screen({
+      tab: "protection",
+      icon: "iconSearch",
+      title: t("automod.links.scan.title", "Analyse des liens"),
+      desc: t("automod.links.scan.description", "RaidProtect suit chaque lien posté, même raccourci ou écrit sans « https:// », et le compare à des listes de sites malveillants. Les liens de votre équipe et des bots ne sont pas vérifiés, sauf si vous le choisissez dans les exceptions."),
+      accessory: toggle(s.linkScan, "toggle:linkScan"),
+      crumbs: [automodCrumb, linksCrumb, { label: t("automod.links.scan.name", "Analyse des liens") }],
+      docs: "features/automod#links-scan",
+      support: false,
+      extraNav: [btn({ label: t("automod.links.test.button", "Tester un lien"), emoji: "iconSearchWhite", id: "modal:linkTest" })],
+      below: [
+        ...(s.linkBlock ? [container([text(`${i("iconInfo")} ${t("automod.links.scan.reach.left", "« Bloquer les liens » est actif : l'analyse ne vérifie que ce qu'il laisse passer (rôles et salons exemptés, domaines autorisés).")}`)])] : []),
+        ...disabledBelow(s.linkScan, "linkScan"),
+      ],
+      body: [
+        heading("iconTrash", t("automod.links.deleted.name", "Liens supprimés"), fill(t("automod.links.deleted.alerted", "Cochez ce que RaidProtect supprime. Signalés sans être supprimés : {list}."), { list: groupName("suspect") })),
+        select(t("automod.links.deleted.placeholder", "Aucun lien supprimé"), linkGroups(["danger"]), false, 8),
+        heading("iconSanctions", t("automod.links.sanction.field", "Action"), t("automod.links.sanction.hint", "Ce que RaidProtect fait des liens cochés ci-dessus. Un membre reçoit une sanction par minute au plus.")),
+        select(t("automod.links.sanction.placeholder", "Choisir une action"), [
+          { label: t("automod.links.sanction.none", "Supprimer le message seulement"), emoji: "iconTrash", default: true },
+          { label: t("automod.links.sanction.alert", "Supprimer et envoyer une alerte"), description: t("automod.links.sanction.alertDescription", "Votre équipe choisit la sanction depuis l'alerte."), emoji: "iconMentions" },
+          ...automodSanctions(),
+        ]),
+        sep(),
+        setting(
+          "iconMentions",
+          t("automod.links.alerts.name", "Alertes"),
+          [fill(t("automod.links.alerts.from.reports", "Salon : {channel} (celui des signalements)"), { channel: CH("signalements") }), fill(t("automod.links.alerts.mention", "Mention : {mention}"), { mention: "@here" })],
+          edit("modal:linkAlerts"),
+          t("automod.links.alerts.notified", "Un membre dont le message est supprimé en est averti dans le salon.")
+        ),
+        plain("iconHide", t("automod.servers.ignored.name", "Exceptions"), fill(t("automod.servers.ignored.summary", "{channels} salon(s), {roles} rôle(s), {users} membre(s)"), { channels: "0", roles: "0", users: "0" }), edit("modal:linkIgnored"), t("automod.links.options.none", "Votre équipe et les bots ne sont pas vérifiés.")),
+        setting(
+          "iconSettings",
+          t("automod.links.advanced.name", "Réglages avancés"),
+          fill(t("automod.links.advanced.adultValue", "Permis dans les salons 18+ : {list}"), { list: `${groupName("nsfw")}, ${groupName("gore")}` }),
+          configure("linkAdvanced", "iconPremium"),
+          t("automod.links.advanced.hint", "Une action par type de lien, et les thèmes permis dans les salons 18+.")
+        ),
+      ],
+    });
+
+  const linkAdvanced = (): Component[] =>
+    screen({
+      tab: "protection",
+      icon: "iconSettings",
+      title: t("automod.links.advanced.title", "Réglages avancés"),
+      desc: t("automod.links.advanced.description", "Choisissez quoi faire de chaque type de lien. Un lien qui n'est dans aucune liste passe."),
+      crumbs: [automodCrumb, linksCrumb, { label: t("automod.links.scan.name", "Analyse des liens"), id: "linkScan" }, { label: t("automod.links.advanced.name", "Réglages avancés") }],
+      docs: "features/automod#links-advanced",
+      below: [
+        container([text(fill(t("automod.links.advanced.premiumRequired", "{icon} Supprimer les liens raccourcis et les sites de jeux d'argent, de rencontres ou de piratage, et régler chaque type de lien, nécessite le premium. Les liens dangereux ou suspects et les sites pour adultes ou choquants restent gratuits, même derrière une redirection."), { icon: i("iconPremium") }))], COLORS.premium),
+        ...disabledBelow(s.linkScan, "linkScan"),
+      ],
+      body: [
+        heading("iconInfo", t("automod.links.actions.alert", "Signaler"), t("automod.links.actions.alertDescription", "Le message reste, une alerte part dans votre salon d'alertes.")),
+        select(t("automod.links.advanced.placeholder", "Aucun lien"), linkGroups(["suspect"], true), false, 8),
+        heading("iconTrash", t("automod.links.actions.delete", "Supprimer"), t("automod.links.actions.deleteDescription", "Le message est supprimé, sans sanction.")),
+        select(t("automod.links.advanced.placeholder", "Aucun lien"), linkGroups(["danger"], true), false, 8),
+        heading("iconMentions", t("automod.links.actions.deleteAlert", "Supprimer et alerter"), t("automod.links.actions.deleteAlertDescription", "Le message est supprimé, et votre équipe choisit la sanction depuis l'alerte.")),
+        select(t("automod.links.advanced.placeholder", "Aucun lien"), linkGroups([], true), false, 8),
+        heading("iconSanctions", t("automod.links.actions.sanction", "Supprimer et sanctionner"), t("automod.links.actions.sanctionDescription", "Le message est supprimé et son auteur reçoit la sanction choisie sous la liste.")),
+        select(t("automod.links.advanced.placeholder", "Aucun lien"), linkGroups([], true), false, 8),
+        sep(),
+        heading("iconChannelText", t("automod.links.advanced.adultLabel", "Permis dans les salons 18+"), t("automod.links.advanced.adultDescription", "Un thème coché n'est ni supprimé ni signalé dans un salon à accès restreint.")),
+        select(
+          t("automod.links.advanced.adultPlaceholder", "Aucun thème permis"),
+          LINK_GROUPS.slice(2, 7).map(([key, label, , emoji]) => ({ label, emoji, default: key === "nsfw" || key === "gore" })),
+          false,
+          5
+        ),
+      ],
+    });
+
+  /* « Désactivé » n'existe pas pour les invitations quand « Bloquer les liens » est actif. */
   const serverRefs = (): Component[] =>
     screen({
       tab: "protection",
       icon: "iconLinks",
-      title: t("servers.title", "Références à d'autres serveurs"),
-      desc: t(
-        "servers.desc",
-        "Choisissez, pour chaque comportement, une liste noire (ces serveurs sont refusés) ou une liste blanche (seuls ces serveurs passent). Votre serveur passe toujours, et votre équipe (Gérer le serveur, Gérer les messages) n'est jamais visée."
-      ),
+      title: t("automod.servers.title", "Références à d'autres serveurs"),
+      desc: t("automod.servers.description", "Vise les messages qui renvoient vers un autre serveur : invitation, message transféré ou lien de salon, tag de serveur affiché. Pour chacun, refusez certains serveurs (liste noire) ou n'acceptez que certains (liste blanche). Votre serveur passe toujours, et votre équipe n'est jamais visée."),
       accessory: toggle(s.serverRefs, "toggle:serverRefs"),
-      crumbs: [{ label: "Automod", id: "automod" }, { label: t("servers.name", "Autres serveurs") }],
+      crumbs: [automodCrumb, { label: t("automod.servers.name", "Autres serveurs") }],
       docs: "features/automod#servers",
       below: disabledBelow(s.serverRefs, "serverRefs"),
       body: [
-        ...SERVER_KINDS.flatMap(([, label, icon, mode]) => [
-          heading(icon, label),
-          select(t("servers.modePh", "Choisir un mode"), serverModes(mode)),
-          ...(label === t("servers.link", "Invitation") && mode !== 0
-            ? [
-                text(`-# ${i("iconPremium")} ${t("servers.private.heading", "Invitations d'ami et de groupe privé, réglables séparément en premium")}`),
-                select(t("servers.private.placeholder", "Invitations d'ami et de groupe"), [
-                  { label: t("servers.private.follow", "Suivre la liste"), description: t("servers.private.followDesc", "Passent en liste noire, supprimées en liste blanche"), emoji: "iconLinks", default: true },
-                  { label: t("servers.private.allow", "Toujours autorisées"), description: t("servers.private.allowDesc", "Invitations d'ami et de groupe privé acceptées, quelle que soit la liste"), emoji: "iconPremium" },
-                  { label: t("servers.private.block", "Toujours supprimées"), description: t("servers.private.blockDesc", "Invitations d'ami et de groupe privé supprimées, quelle que soit la liste"), emoji: "iconPremium" },
-                ]),
-              ]
-            : []),
+        heading("iconLinks", t("automod.servers.kinds.link.name", "Invitation"), s.linkBlock && !s.serverRefs ? t("automod.servers.refuseAll.byLinks", "« Bloquer les liens » (Automod › Liens) arrête déjà les invitations. Pour en accepter certaines, choisissez une liste et activez ce filtre.") : undefined),
+        select(t("automod.servers.modes.placeholder", "Choisir un mode"), [
+          ...(s.linkBlock ? [] : [{ label: t("automod.servers.modes.off", "Désactivé"), description: t("automod.servers.kinds.link.off", "Les invitations passent"), emoji: "iconToggleDisable" as IconName }]),
+          { label: t("automod.servers.modes.blocklist", "Liste noire"), description: t("automod.servers.kinds.link.blocklist", "Supprime les invitations vers un serveur de la liste noire"), emoji: "iconFail" },
+          { label: t("automod.servers.modes.allowlist", "Liste blanche"), description: t("automod.servers.kinds.link.allowlist", "Supprime les invitations vers tout serveur hors liste blanche"), emoji: "iconSuccess", default: true },
+          { label: t("automod.servers.modes.all", "Toutes refusées"), description: t("automod.servers.kinds.link.all", "Discord refuse toute invitation avant l'envoi, sans tenir compte de vos listes"), emoji: "iconBlock" },
+        ]),
+        heading("iconLinks", t("automod.servers.kinds.forward.name", "Message transféré, lien de salon ou d'événement")),
+        select(t("automod.servers.modes.placeholder", "Choisir un mode"), [
+          { label: t("automod.servers.modes.off", "Désactivé"), description: t("automod.servers.kinds.forward.off", "Les messages transférés et liens de salon ou d'événement passent"), emoji: "iconToggleDisable", default: true },
+          { label: t("automod.servers.modes.blocklist", "Liste noire"), description: t("automod.servers.kinds.forward.blocklist", "Supprime transferts et liens de salon ou d'événement d'un serveur de la liste noire"), emoji: "iconFail" },
+          { label: t("automod.servers.modes.allowlist", "Liste blanche"), description: t("automod.servers.kinds.forward.allowlist", "Supprime transferts et liens de salon ou d'événement de tout serveur hors liste blanche"), emoji: "iconSuccess" },
+        ]),
+        heading("iconTag", t("automod.servers.kinds.tag.name", "Tag de serveur affiché")),
+        select(t("automod.servers.modes.placeholder", "Choisir un mode"), [
+          { label: t("automod.servers.modes.off", "Désactivé"), description: t("automod.servers.kinds.tag.off", "Les tags de serveur ne sont pas surveillés"), emoji: "iconToggleDisable" },
+          { label: t("automod.servers.modes.blocklist", "Liste noire"), description: t("automod.servers.kinds.tag.blocklist", "Quarantaine pour le tag d'un serveur de la liste noire"), emoji: "iconFail", default: true },
+          { label: t("automod.servers.modes.allowlist", "Liste blanche"), description: t("automod.servers.kinds.tag.allowlist", "Quarantaine pour tout tag hors liste blanche"), emoji: "iconSuccess" },
         ]),
         sep(),
-        heading("iconSanctions", t("servers.sanction", "Sanction des messages supprimés")),
-        select(t("sanctionPh", "Sélectionner une sanction"), [
-          { label: t("servers.none", "Message supprimé seulement"), emoji: "iconTrash" },
-          ...SANCTIONS.map(([label, emoji]) => ({ label: sanctionLabel(label), emoji, default: label === "Timeout" })),
-        ]),
-        select(t("durationPh", "Sélectionner une durée"), [
-          { label: "10 minutes", emoji: "iconTime" },
-          { label: t("oneHour", "1 heure"), emoji: "iconTime" },
-          { label: t("oneDay", "1 jour"), emoji: "iconTime", default: true },
-          { label: t("sevenDays", "7 jours"), emoji: "iconTime" },
-          custom(),
-        ]),
+        heading("iconSanctions", t("automod.servers.sanction.field", "Sanction des messages supprimés"), t("automod.servers.sanction.hint", "Chaque message refusé est supprimé ; la sanction s'applique au plus une fois par minute et par membre. Un tag refusé met en quarantaine, levée dès que le membre le retire.")),
+        select(t("automod.servers.sanction.placeholder", "Choisir une sanction"), [{ label: t("automod.servers.sanction.none", "Message supprimé seulement"), emoji: "iconTrash" }, ...automodSanctions("Timeout")]),
+        select(t("automod.servers.duration.placeholder", "Durée de la sanction"), automodDurations()),
         sep(),
-        text(
-          `### ${i("iconFail")} ${t("servers.blockList", "Liste noire")} (1)\n- **Serveur de pub** \`123456789012345678\`\n### ${i("iconSuccess")} ${t("servers.allowList", "Liste blanche")} (1)\n- **Serveur partenaire** \`234567890123456789\``
-        ),
-        row(
-          btn({ label: t("servers.add", "Ajouter un serveur"), style: 1, emoji: "iconCreateWhite" }),
-          btn({ label: t("servers.remove", "Retirer"), style: 2, emoji: "iconTrash" })
-        ),
+        plain("iconFail", t("automod.servers.lists.name", "Listes"), fill(t("automod.servers.lists.summary", "Liste noire : {block} · Liste blanche : {allow}"), { block: "1", allow: "1" }), configure("serverLists"), t("automod.servers.lists.short", "Serveurs refusés ou acceptés, vérifiés, petits et grands serveurs, 18+ et invitations privées.")),
+        plain("iconChannelText", t("automod.servers.ignored.name", "Exceptions"), fill(t("automod.servers.ignored.summary", "{channels} salon(s), {roles} rôle(s), {users} membre(s)"), { channels: "0", roles: "0", users: "0" }), edit("modal:serverIgnored"), t("automod.servers.ignored.short", "Salons, rôles et membres que cette règle laisse passer.")),
       ],
     });
+
+  const listSwitch = (name: string, detail: string) =>
+    section(
+      `${i("iconToggleDisable")} **${name}** · ${t("automod.servers.switches.excluded", "Non inclus")}\n-# ${detail}`,
+      btn({ label: t("automod.servers.switches.include", "Inclure"), emoji: "iconToggleDisable" })
+    );
+  const listSelects = (placeholder: string, name: string, id: string, emoji: IconName): Component[] => [
+    select(placeholder, [
+      { label: t("automod.servers.add.option", "Ajouter des serveurs"), description: t("automod.servers.add.optionDescription", "Collez une ou plusieurs invitations"), emoji: "iconCreate" },
+      { label: name, description: id, emoji },
+    ]),
+    select(fill(t("automod.servers.lists.extra", "{count} serveurs supplémentaires"), { count: "25" }), [{ label: fill(t("automod.servers.lists.extraPremium", "Premium : {count} places en plus"), { count: "25" }), emoji: "iconPremium", default: true }], true),
+  ];
+  const listCount = (message: string) => fill(message, { count: "1" });
+  const members = (message: string, count: string) => fill(message, { members: count, icon: i("iconPremium") });
+
+  const serverLists = (): Component[] =>
+    screen({
+      tab: "protection",
+      icon: "iconLinks",
+      title: t("automod.servers.lists.title", "Listes de serveurs"),
+      desc: t("automod.servers.lists.description", "Les serveurs refusés (liste noire) et ceux acceptés (liste blanche) par chaque comportement réglé sur cette liste. Ajoutez un serveur par son invitation ou son identifiant."),
+      crumbs: [automodCrumb, { label: t("automod.servers.name", "Autres serveurs"), id: "serverRefs" }, { label: t("automod.servers.lists.name", "Listes") }],
+      docs: "features/automod#servers-lists",
+      body: [
+        heading("iconFail", listCount(t("automod.servers.lists.block", "Liste noire ({count})"))),
+        ...listSelects(t("automod.servers.lists.blocklistPlaceholder", "Liste noire : ajouter ou retirer"), t("servers.sample.ads", "Serveur de pub"), "123456789012345678", "iconFail"),
+        listSwitch(t("automod.servers.switches.adult.name", "Serveurs 18+"), t("automod.servers.switches.adult.detail", "Invitations vers un serveur marqué 18+ par Discord, sans compter dans la liste.")),
+        listSwitch(members(t("automod.servers.switches.small.name", "Serveurs de moins de {members} membres"), "1 000"), members(t("automod.servers.switches.small.detailFree", "Invitations vers un serveur de moins de {members} membres (personnalisable avec premium {icon}), sans compter dans la liste."), "1 000")),
+        sep(),
+        heading("iconSuccess", listCount(t("automod.servers.lists.allow", "Liste blanche ({count})"))),
+        ...listSelects(t("automod.servers.lists.allowlistPlaceholder", "Liste blanche : ajouter ou retirer"), t("servers.sample.partner", "Serveur partenaire"), "234567890123456789", "iconSuccess"),
+        listSwitch(t("automod.servers.switches.verified.name", "Serveurs vérifiés"), t("automod.servers.switches.verified.detail", "Invitations vers un serveur vérifié par Discord (marques, éditeurs, créateurs), et ses serveurs officiels, sans compter dans la liste.")),
+        listSwitch(members(t("automod.servers.switches.large.name", "Serveurs de plus de {members} membres"), "10 000"), members(t("automod.servers.switches.large.detailFree", "Invitations vers un serveur de plus de {members} membres (personnalisable avec premium {icon}), sans compter dans la liste."), "10 000")),
+        sep(),
+        heading("iconInvite", t("automod.servers.private.name", "Invitations d'ami et de groupe privé")),
+        select(t("automod.servers.private.placeholder", "Invitations d'ami et de groupe"), [{ label: t("automod.servers.private.premiumOption", "Traitées différemment des invitations de serveurs"), emoji: "iconPremium", default: true }], true),
+      ],
+    });
+
+  const ignoredFields = (): ModalItem[] => [
+    docBlock(t("automod.servers.ignored.short", "Salons, rôles et membres que cette règle laisse passer.")),
+    { type: "field", label: t("automod.servers.ignored.field", "Salons et catégories ignorés"), description: t("automod.servers.ignored.hint", "Leurs fils compris ; une catégorie couvre tous ses salons. 25 au plus."), input: { kind: "channel", placeholder: t("automod.servers.ignored.placeholder", "Choisir des salons ou des catégories") } },
+    { type: "field", label: t("automod.servers.ignored.rolesField", "Rôles ignorés"), description: t("automod.servers.ignored.rolesHint", "Les messages d'un membre portant l'un de ces rôles passent. 25 au plus."), input: { kind: "role", placeholder: t("automod.servers.ignored.rolesPlaceholder", "Choisir des rôles") } },
+    { type: "field", label: t("automod.servers.ignored.usersField", "Membres ignorés"), description: t("automod.servers.ignored.usersHint", "Les messages de ces membres passent. 25 au plus."), input: { kind: "user", placeholder: t("automod.servers.ignored.usersPlaceholder", "Choisir des membres") } },
+  ];
 
   const FILE_GROUPS: Array<[string, string]> = [
     [t("files.groups.executables", "Exécutables"), "exe, msi, msix, appx, bat, cmd, com, scr, pif, cpl, ps1, vbs…"],
@@ -882,6 +1091,37 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
     );
 
   const modals: Record<string, () => ModalData> = {
+    linkDomains: () => ({
+      title: t("automod.links.domains.field", "Domaines autorisés"),
+      items: [
+        docBlock(t("automod.links.domains.modalHint", "« Bloquer les liens » laisse passer ces domaines et l'analyse ne les supprime jamais. Si l'un figure dans une liste de sites malveillants, vous recevez une alerte ; s'il redirige ailleurs, sa destination est vérifiée.")),
+        textField(t("automod.links.domains.field", "Domaines autorisés"), "exemple.fr, boutique.exemple.com", "tenor.com\nraidprotect.bot", fill(t("automod.links.domains.description", "Un par ligne ou séparés par des virgules, {max} au plus. Leurs sous-domaines passent aussi."), { max: "25" }), true),
+      ],
+    }),
+    linkAlerts: () => ({
+      title: t("automod.links.alerts.name", "Alertes"),
+      items: [
+        { type: "field", label: t("automod.links.alerts.channelField", "Salon d'alerte"), description: t("automod.links.alerts.channelDescription", "Vide : le salon des signalements, sinon les logs de modération, sans mention."), input: { kind: "channel" } },
+        { type: "field", label: t("automod.links.alerts.roleField", "Rôle à mentionner"), description: t("automod.links.alerts.roleDescription", "Vide : la mention des signalements. Une mention toutes les 5 minutes au plus."), input: { kind: "role" } },
+        checkField(t("automod.links.alerts.mentionField", "Autre mention"), [{ label: "@here" }, { label: "@everyone" }, { label: t("automod.links.alerts.noneOption", "Ne mentionner personne") }]),
+        checkField(t("automod.links.alerts.noticeField", "Message supprimé"), [{ label: t("automod.links.alerts.noticeOption", "Avertir le membre"), description: t("automod.links.alerts.noticeDescription", "Un court message dans le salon, effacé après 8 secondes"), checked: true }]),
+      ],
+    }),
+    linkIgnored: () => ({
+      title: t("automod.servers.ignored.title", "Exceptions"),
+      items: [
+        ...ignoredFields(),
+        checkField(t("automod.links.options.label", "Vérifier aussi"), [
+          { label: t("automod.links.options.staffOption", "Votre équipe"), description: t("automod.links.options.staffDescription", "Membres qui gèrent le serveur ou les messages, sauf le propriétaire") },
+          { label: t("automod.links.options.botsOption", "Les bots"), description: t("automod.links.options.botsDescription", "Leurs messages et ceux des webhooks, jamais sanctionnés") },
+        ]),
+      ],
+    }),
+    linkTest: () => ({
+      title: t("automod.links.test.title", "Tester un lien"),
+      items: [textField(t("automod.links.test.field", "Lien"), "https://exemple.fr/page", undefined, t("automod.links.test.description", "RaidProtect le suit et vous dit ce qu'il en ferait, sans rien supprimer."))],
+    }),
+    serverIgnored: () => ({ title: t("automod.servers.ignored.title", "Exceptions"), items: ignoredFields() }),
     antispamFamily: () => ({
       title: t("antispam.familyModal", "Sanction des déclencheurs"),
       items: [
@@ -1012,7 +1252,12 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       imageFilter,
       contentRules,
       profileRules,
+      links,
+      linkRule,
+      linkScan,
+      linkAdvanced,
       serverRefs,
+      serverLists,
       files,
       nativeFilters,
       native_mentions: nativeScreen(NATIVE[0]),
@@ -1031,6 +1276,9 @@ export function protectionPart({ s, flip }: Ctx, disconState: { level: number; s
       "toggle:imageFilter": flip("imageFilter"),
       "toggle:serverRefs": flip("serverRefs"),
       "toggle:files": flip("files"),
+      "toggle:linkScan": flip("linkScan"),
+      "toggle:linkBlock": flip("linkBlock"),
+      "toggle:linkInvites": flip("linkInvites"),
       "toggle:filesDisguised": flip("filesDisguised"),
       "toggle:nativeMentions": flip("nativeMentions"),
       "toggle:nativeRaid": flip("nativeRaid"),

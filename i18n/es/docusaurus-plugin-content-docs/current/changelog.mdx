@@ -7,6 +7,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descubre la lista detallada de cambios realizados en RaidProtect.
 
+## 3.16.0 Enlaces (22/12/2026) {#3-16-0}
+
+En el día 22 del calendario de Adviento, RaidProtect verifica los enlaces que publican tus miembros.
+
+- [Análisis de enlaces](./features/automod.md#links-scan): RaidProtect sigue cada enlace hasta su destino, aunque esté acortado o escrito sin `https://`, y lo compara con listas de sitios maliciosos. Se activa en `/settings` > Protección > Automod > Enlaces.
+- Elige qué se elimina: enlaces peligrosos (phishing, estafas, virus, IP loggers), enlaces sospechosos que imitan un sitio conocido, sitios para adultos y sitios impactantes. Los dos últimos siguen permitidos en los canales 18+.
+- Elige después la [acción](./features/automod.md#links-action): solo eliminar, enviar una alerta a tu equipo o sancionar automáticamente.
+- Cada [alerta](./features/automod.md#links-alerts) es un reporte, con el enlace, la dirección a la que lleva y el motivo. Tu equipo la atiende, elige una sanción, elimina el mensaje o permite el dominio. Llega a tu canal de reportes, o al que elijas.
+- [Probar un enlace](./features/automod.md#links-test): pega un enlace para saber qué haría RaidProtect con él.
+- [Enlaces](./features/automod.md#links): el bloqueo, el análisis y las invitaciones se reúnen en una sola pantalla, con una sola lista de 25 [dominios permitidos](./features/automod.md#links-domains) (100 con el Premium).
+- [`/display`](./features/display.mdx#plain): un panel puede mostrarse sin contenedor, para integrarse en tu canal. La casilla se marca al crearlo o al editarlo.
+- [Imágenes de estafa](./features/scam-images.md): las imágenes WebP, incluidas las animadas, también se verifican.
+- [Ajustes avanzados de los enlaces](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: elimina también los enlaces acortados y los sitios de juegos de azar, de citas o de piratería, con una acción por tipo de enlace y los temas permitidos en los canales 18+.
+- Correcciones para ganar rapidez y evitar errores.
+
 ## 3.15.0 Automod Update (21/12/2026) {#3-15-0}
 
 En el día 21 del calendario de Adviento, el AutoMod está completo.

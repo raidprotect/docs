@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "Gdy miejsca w Discordzie są zajęte, RaidProtect [sam stosuje Twoje reguły](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect sprawdza linki",
+      items: [
+        "[Analiza linków](/docs/features/automod#links-scan) podąża za każdym linkiem aż do celu i porównuje go z listami złośliwych stron.",
+        "Linki niebezpieczne, podejrzane, dla dorosłych lub szokujące: [usuwaj, powiadamiaj swój zespół lub karz](/docs/features/automod#links-action).",
+        "Masz wątpliwości? Wklej link w [Przetestuj link](/docs/features/automod#links-test), aby dowiedzieć się, co RaidProtect by z nim zrobił.",
+        "Panel [`/display`](/docs/features/display#plain) może wyświetlać się bez kontenera, aby wtopić się w Twój kanał.",
+      ],
+    },
   },
 };
 

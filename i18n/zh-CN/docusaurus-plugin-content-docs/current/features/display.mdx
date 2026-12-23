@@ -43,6 +43,10 @@ import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 - **查看处罚**：添加“**查看我的处罚**”按钮，让成员直接查看自己的处罚。
 - **举报**：添加“**举报成员**”按钮，用于快速举报用户。
 
+### 不使用容器显示 {#plain}
+
+要让面板融入您的频道，不带边框和彩色条，请在创建或编辑面板时勾选“**不使用容器显示**”。该选择仅对这个面板有效，公开面板和工作人员面板均可使用。
+
 {/* TODO: Ajouter une capture d'écran de /display public */}
 
 ## 📌 保留的位置 {#reserved-slot}
@@ -86,7 +90,7 @@ import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
 在 `/display public` 或 `/display staff` 菜单中，每个已占用的位置都有一个“...”菜单，可用于：
 
-- **编辑**：更改面板的频道、内容或功能。
+- **编辑**：更改面板的频道、内容、功能或[不使用容器显示](#plain)的设置。
 - **删除**：从频道中移除面板并释放该位置。
 
 保留位置（监禁、DISCON）的频道需在其所属模块中修改。

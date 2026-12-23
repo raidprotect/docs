@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtects Automod indstiller Discords AutoMod (omtale-spam, spam, markerede ord, dine egne ord, regex og færdige regler, medlemmers navne) og fjerner automatisk svindelbilleder, filer med afviste filtypenavne og henvisninger til andre Discord-servere: invitationer, videresendte beskeder, kanal- eller begivenhedslinks og servertags."
+description: "RaidProtects Automod indstiller Discords AutoMod (omtale-spam, spam, markerede ord, dine egne ord, regex og færdige regler, medlemmers navne), analyserer links og fjerner automatisk svindelbilleder, filer med afviste filtypenavne og henvisninger til andre Discord-servere: invitationer, videresendte beskeder, kanal- eller begivenhedslinks og servertags."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtects **Automod** samler de filtre, der automatisk fjerner uønsket indhold, så snart det bliver postet. Hvert filter har sin egen sanktion for beskedens afsender.
 
-Filtrene vises i rækkefølgen Billeder, Filer, Beskeder, Andre servere, Medlemsprofiler og derefter Discords filtre.
+Filtrene vises i rækkefølgen Billeder, Filer, Links, Beskeder, Andre servere, Medlemsprofiler og derefter Discords filtre.
 
 Sådan åbner du den:
 
@@ -73,6 +73,98 @@ Hver slettet besked noteres i dine [modereringslogs](./moderation.mdx#logs) med 
 
 Klik på »**Rediger**« ud for »**Undtagelser**« nederst på skærmen for at vælge de roller og medlemmer, hvis filer altid slipper igennem, højst 25 for hver vælger. For en kanal er det bedre at give den [sin egen regel](#files-channels).
 
+## 🌐 Links {#links}
+
+Skærmen **Links** samler alt om links, der postes i beskeder: at blokere dem, analysere dem, sortere invitationer og én enkelt liste over tilladte domæner.
+
+Der er to måder at gøre det på:
+
+- **[Bloker links](#links-block)**: alle links afvises, undtagen dem du tillader.
+- **[Analysér links](#links-scan)**: links går igennem, og RaidProtect sletter kun dem, der er et problem.
+
+Du kan aktivere begge dele: analysen kontrollerer så det, som blokeringen lader slippe igennem (undtagne roller og kanaler, tilladte domæner).
+
+For at åbne den skal du klikke på »**Indstil**« ud for »**Links**« i Automod.
+
+<Settings start="links" />
+
+### Bloker links {#links-block}
+
+Discord afviser enhver besked, der indeholder et link, før den sendes, undtagen links til dine [tilladte domæner](#links-domains). Det er den [færdige regel](#rules-catalog) »**Links**« under Beskeder: den har de samme indstillinger (undtagelser, besked til forfatteren, sanktion) og sendes til Discord, når du klikker på »**Gem**«.
+
+En GIF fra Discords vælger tæller som et link. Tilføj `tenor.com` til de tilladte domæner for at lade GIF'er slippe igennem.
+
+### Linkanalyse {#links-scan}
+
+RaidProtect følger hvert postet link til dets destination, også når det er forkortet eller skrevet uden `https://`, og sammenligner det med lister over ondsindede sider. Redigerede beskeder kontrolleres også. Analysen er deaktiveret som standard:
+
+1. Klik på »**Indstil**« ud for »**Linkanalyse**« på skærmen Links.
+2. Aktivér den med kontakten øverst til højre.
+3. Markér under »**Slettede links**«, hvad RaidProtect sletter.
+4. Vælg under »**Handling**«, hvad der derefter sker.
+
+<Settings start="linkScan" />
+
+| Linktype | Hvad den omfatter | Som standard |
+| --- | --- | --- |
+| **Farlige links** | Phishing, svindel, virus eller IP-loggere, som registrerer medlemmernes IP-adresse. | Slettes |
+| **Mistænkelige links** | Efterligner en kendt side eller omdirigerer på en unormal måde. Uden bevis: siden kan være ærlig. | Udløser en alarm |
+| **Sider for voksne** | Pornografi og erotik. | Går igennem |
+| **Chokerende sider (gore)** | Reel vold, kvæstelser. | Går igennem |
+| **Pengespil** <span className="badge-premium">Premium</span> | Onlinekasinoer og -væddemål. | Går igennem |
+| **Dating-sider** <span className="badge-premium">Premium</span> | Tinder, Badoo, Meetic og andre dating-sider. | Går igennem |
+| **Piratkopiering** <span className="badge-premium">Premium</span> | Film, serier, spil og software, der deles ulovligt. | Går igennem |
+| **Forkortede links og omdirigeringer** <span className="badge-premium">Premium</span> | bit.ly og andre, eller et link, der fører til en anden side. | Går igennem |
+
+Hvis du fjerner markeringen af farlige eller mistænkelige links, får dit team stadig en alarm om dem. Sider for voksne og chokerende sider er fortsat tilladt i 18+-kanaler. Et forkortet link følges altid: hvis det fører til en farlig side, behandles det som et farligt link, også uden Premium.
+
+### Handling {#links-action}
+
+Handlingen gælder for alle de markerede links:
+
+- »**Kun sletning af beskeden**«: beskeden forsvinder, uden sanktion.
+- »**Slet og send en alarm**«: beskeden forsvinder, og dit team vælger sanktionen fra [alarmen](#links-alerts).
+- **En sanktion**: beskeden forsvinder, og forfatteren får automatisk en sanktion med den varighed, du vælger. Et medlem får højst én sanktion i minuttet.
+
+Forfatteren til en slettet besked får det at vide i kanalen med en kort besked, som fjernes efter 8 sekunder. Du kan slå den fra under »**Alarmer**«.
+
+### Alarmer {#links-alerts}
+
+Hver alarm er en [anmeldelse](./reports.md): den viser linket, den adresse, det fører til, og begrundelsen. Dit team tager den i behandling, vælger en sanktion, sletter beskeden med »**Slet beskeden**« eller lader siden slippe igennem fremover med »**Tillad dette domæne**«.
+
+At slette beskeden kræver tilladelsen **Administrer beskeder**, og at tillade et domæne kræver **Administrer server**.
+
+Alarmerne kommer ind i din [anmeldelseskanal](./reports.md#config-channel) eller i dine moderationslogs, hvis du ikke har en. Klik på »**Rediger**« ud for »**Alarmer**« for at vælge en anden kanal, den rolle, der skal omtales, eller for ikke at omtale nogen. Der sendes højst én omtale hvert 5. minut.
+
+### Tilladte domæner {#links-domains}
+
+Én enkelt liste gælder for både blokeringen og analysen, inklusive underdomæner. Skriv domænerne som `eksempel.dk`, ét pr. linje eller adskilt af kommaer. Hver ændring gælder med det samme.
+
+Et tilladt domæne slettes aldrig af analysen. Hvis det står på en liste over ondsindede sider, får du en alarm. Hvis det omdirigerer til en anden side, er det destinationen, der kontrolleres.
+
+**Grænser:** 25 domæner, 100 med [Premium](/da/premium).
+
+### Invitationer {#links-invites}
+
+Discord-invitationer indstilles under [Andre servere](#servers), og skærmen Links viser, hvad der sker med dem. Når »**Bloker links**« er aktiv:
+
+- hvis Andre servere sorterer dem med en liste, lader blokeringen dem slippe igennem, og dine lister bestemmer;
+- ellers blokeres de ligesom de andre links.
+
+Indstillingen »**Bloker også invitationer**« i reglen Links afviser dem alle, også dem dine lister accepterer.
+
+### Test et link {#links-test}
+
+Klik på »**Test et link**« nederst på analysens skærm, og indsæt adressen: RaidProtect følger den og fortæller dig, hvad den ville gøre ved den, uden at slette noget.
+
+### Undtagelser {#links-ignored}
+
+Som standard kontrollerer analysen hverken dit team (tilladelserne **Administrer server** eller **Administrer beskeder**) eller bots. Under »**Undtagelser**« kan du medtage dem, undtagen serverens ejer, og vælge kanaler, roller og medlemmer, hvis links altid går igennem. En bot får aldrig en sanktion, kun dens besked slettes.
+
+### Avancerede indstillinger <span className="badge-premium">Premium</span> {#links-advanced}
+
+Med [Premium](/da/premium) har hver linktype sin egen handling: send alarm, slet, slet og alarmér eller slet og sanktionér. Du vælger også, hvilke temaer der er tilladt i 18+-kanaler.
+
 ## ✉️ Beskeder {#rules}
 
 Reglerne under **Beskeder** blokerer ord, regex eller RaidProtects [færdige regler](#rules-catalog) i beskeder. Ligesom [Discords filtre](#discord) går de gennem Discords AutoMod: beskeden blokeres, før den sendes.
@@ -104,11 +196,12 @@ RaidProtect skriver og vedligeholder disse regler for dig:
 
 | Regel | Hvad den blokerer |
 | --- | --- |
-| **Native emojis** | Unicode-emojis (😀, 🎉…), inklusive flag. Serverens brugerdefinerede emojis går igennem. |
+| **Native emojis** | Unicode-emojis (😀, 🎉…), inklusive flag. Serverens brugerdefinerede emojis går igennem, ligesom dem du tilføjer under »**Tilladte emojis**«. |
 | **Tilladte alfabeter** | Beskeder skrevet i et andet alfabet end de valgte (latinsk, kyrillisk, græsk, hebraisk, arabisk, koreansk, japansk, kinesisk, thai, indisk). Tal, tegnsætning og emojis går altid igennem. |
 | **Zalgo** | Tekst overlæsset med stablede accenter, som flyder ind over nabobeskederne. |
 | **Usynlige tegn** | Usynlige mellemrum, der bruges til at omgå filtre eller sende tomme beskeder. |
-| **Links** | Beskeder, der indeholder et link, også maskerede links og links skrevet uden `https://` til de domæneendelser, som svindlere bruger mest (`.top`, `.cfd`, `.sbs`, `.xin`…). GIF'er fra vælgeren og Discord-links tæller med: tilføj `*tenor.com*` eller `*discord.com/channels*` til de tilladte ord for at lade dem passere. |
+| **Links** | Beskeder, der indeholder et link, også maskerede links og links skrevet uden `https://` til de domæneendelser, som svindlere bruger mest (`.top`, `.cfd`, `.sbs`, `.xin`…). Den kan også aktiveres fra skærmen [Links](#links-block) og følger dine [tilladte domæner](#links-domains). |
+| **Invitationer** | Alle Discord-invitationer, undtagen din servers brugerdefinerede adresse. Den kan også aktiveres med tilstanden »**Alle afvist**« under [Andre servere](#servers-working). |
 | **Formatering** | Den valgte formatering: store overskrifter, lille tekst, citater, lister, kodeblokke, spoilere, maskerede links. |
 
 Når en regel har en ny version, viser dens linje »**Version**« det. Uden Premium klikker du på »**Opdatér**«. Med [Premium](/da/premium) skifter den selv til den nyeste version.
@@ -119,7 +212,7 @@ Klik på en regel i »**Rediger en regel…**« for at indstille:
 
 | Indstilling | Effekt |
 | --- | --- |
-| »**Tilladte ord og undtagelser**« | De tilladte ord udløser aldrig reglen, selv hvis de indeholder et blokeret ord: højst 100, højst 60 tegn hver, jokertegn `*` accepteres. Undtagelserne er de roller og kanaler eller kategorier (højst 25 af hver), hvis beskeder går igennem. En kategori dækker alle sine kanaler. Discord accepterer 20 roller pr. regel: derover skal reglen [anvendes af RaidProtect](#rules-raidprotect). Et enkelt medlem kan ikke undtages. |
+| »**Tilladte ord og undtagelser**« | De tilladte ord udløser aldrig reglen, selv hvis de indeholder et blokeret ord: højst 100, højst 60 tegn hver, jokertegn `*` accepteres. Reglerne Zalgo, Usynlige tegn og Formatering har ingen. Undtagelserne er de roller og kanaler eller kategorier (højst 25 af hver), hvis beskeder går igennem. En kategori dækker alle sine kanaler. Discord accepterer 20 roller pr. regel: derover skal reglen [anvendes af RaidProtect](#rules-raidprotect). Et enkelt medlem kan ikke undtages. |
 | »**Navn, besked og begrundelse**« | Reglens navn, beskeden, der vises til afsenderen af den blokerede besked i stedet for Discords, og begrundelsen, der følger med sanktionerne. En besked, der er særlig for reglen, koster den en af Discords 6 regler, som den kun deler med regler, der har samme besked. |
 | »**Sanktion**« | RaidProtect-sanktionen, der gives, når reglen blokerer en besked. En ny regel starter med en timeout på 10 minutter. »**Ingen, kun blokeret besked**« sanktionerer ikke. Hvis flere regler blokerer den samme besked, gælder den tungeste sanktion. |
 | »**Eksempler**« | Beskeder, som reglen skal blokere, og andre, lignende, som den skal lade passere. Højst 10 på hver liste. Når en besked, der skal passere, bliver blokeret, viser skærmen det ord eller den regex, der er årsagen. |
@@ -178,6 +271,7 @@ Tre adfærd indstilles hver for sig, hver på en af disse tilstande:
 - »**Deaktiveret**«: intet filtreres.
 - »**Sortliste**«: serverne på listen afvises, de andre slipper igennem.
 - »**Hvidliste**«: kun serverne på listen slipper igennem, alle de andre afvises.
+- »**Alle afvist**«, kun for invitationer: Discord afviser enhver invitation, før den sendes, uanset dine lister. Det er den [færdige regel](#rules-catalog) »**Invitationer**«.
 
 | Adfærd | Hvad der sker, hvis den afvises |
 |---|---|
@@ -376,6 +470,10 @@ Hvert filter har sine egne indstillinger:
 Discord accepterer kun ét filter af hver type pr. server. Hvis du allerede har indstillet et i serverens indstillinger, overtager RaidProtect det med dets indstillinger og navn: det ændrer det, men erstatter det aldrig.
 
 ## Ofte stillede spørgsmål {#faq}
+
+### Hvordan blokerer jeg links på min Discord-server?
+
+Aktivér »**Bloker links**« i `/settings` > Beskyttelse > Automod > Links, tilføj dine [tilladte domæner](#links-domains), og gem. Hvis du vil lade links slippe igennem og kun slette de farlige, skal du i stedet aktivere [linkanalysen](#links-scan).
 
 ### Kan mine partnere stadig dele deres invitation?
 

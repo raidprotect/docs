@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "Discord'daki yerler dolduğunda RaidProtect [kurallarınızı kendisi uygular](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect bağlantıları kontrol ediyor",
+      items: [
+        "[Bağlantı taraması](/docs/features/automod#links-scan) her bağlantıyı gittiği yere kadar izler ve kötü amaçlı site listeleriyle karşılaştırır.",
+        "Tehlikeli, şüpheli, yetişkinlere yönelik ya da rahatsız edici bağlantılar: [silin, ekibinizi uyarın ya da yaptırım uygulayın](/docs/features/automod#links-action).",
+        "Emin değil misiniz? RaidProtect'in ona ne yapacağını öğrenmek için [Bağlantı test et](/docs/features/automod#links-test) bölümüne bir bağlantı yapıştırın.",
+        "Bir [`/display`](/docs/features/display#plain) paneli, kanalınıza karışması için kapsayıcı olmadan gösterilebilir.",
+      ],
+    },
   },
 };
 

@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect に加えられた変更の詳細な一覧です。
 
+## 3.16.0 リンク（2026 年 12 月 22 日） {#3-16-0}
+
+アドベントカレンダーの 22 日目に、RaidProtect がメンバーの投稿したリンクを確認するようになりました。
+
+- [リンクスキャン](./features/automod.md#links-scan)：RaidProtect は、短縮リンクや `https://` なしで書かれたリンクも含め、すべてのリンクを最終的なリンク先までたどり、悪質なサイトのリストと照合します。`/settings` > 保護 > Automod > リンクで有効にします。
+- 削除するものを選べます：危険なリンク（フィッシング、詐欺、ウイルス、IP ロガー）、有名なサイトに似せた不審なリンク、アダルトサイト、過激なサイト。最後の 2 つは、18+チャンネルでは引き続き許可されます。
+- 続いて[アクション](./features/automod.md#links-action)を選びます：削除のみ、運営チームへのアラートの送信、または自動の処罰。
+- [アラート](./features/automod.md#links-alerts)はそれぞれ 1 件の通報で、リンク、リンク先のアドレス、理由が表示されます。運営チームは通報を担当し、処罰を選んだり、メッセージを削除したり、ドメインを許可したりできます。アラートは通報チャンネル、または選んだチャンネルに届きます。
+- [リンクをテスト](./features/automod.md#links-test)：リンクを貼り付けると、RaidProtect がどう扱うかがわかります。
+- [リンク](./features/automod.md#links)：ブロック、スキャン、招待が 1 つの画面にまとまり、[許可ドメイン](./features/automod.md#links-domains)のリストも 1 つになりました（25 個まで、Premium では 100 個まで）。
+- [`/display`](./features/display.mdx#plain)：パネルをコンテナなしで表示し、チャンネルになじませることができます。作成時または編集時にチェックを入れます。
+- [詐欺画像](./features/scam-images.md)：アニメーションを含む WebP 画像も確認するようになりました。
+- [リンクの詳細設定](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>：短縮リンクや、ギャンブル、出会い系、違法コピーのサイトも削除できます。リンクの種類ごとのアクションと、18+チャンネルで許可するカテゴリも設定できます。
+- 動作を速くし、エラーを防ぐための修正。
+
 ## 3.15.0 Automod Update（2026 年 12 月 21 日） {#3-15-0}
 
 アドベントカレンダーの 21 日目に、AutoMod が完成しました。

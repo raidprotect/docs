@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "통화 예약하기"
+  },
+  "mockup.v2.automod.description": {
+    "message": "알려진 사기 이미지 같은 원치 않는 메시지를 자동으로 삭제하는 필터예요. 필터마다 작성자에게 적용할 제재가 따로 있어요."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "알림만 보내기"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "메시지는 남고, 알림 채널로 알림이 가요"
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "삭제"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "삭제 및 알림"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "메시지를 삭제하고, 팀이 알림에서 제재를 선택해요"
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "제재 없이 메시지를 삭제해요"
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "삭제 및 제재"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "메시지를 삭제하고 목록 아래에서 정한 제재를 작성자에게 내려요"
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "18+ 채널에서 허용."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "체크한 주제는 연령 제한 채널에서 삭제되지도, 알림이 가지도 않아요."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "18+ 채널에서 허용"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "허용된 주제 없음"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "18+ 채널에서 허용: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "링크 유형별로 처리 방법을 고르세요. 어떤 목록에도 없는 링크는 통과해요."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "링크 유형별 조치와 18+ 채널에서 허용할 주제를 설정해요."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "고급 설정"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "링크 없음"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} 단축 링크와 도박, 데이팅, 불법 복제 사이트를 삭제하고 링크 유형별로 설정하려면 프리미엄이 필요해요. 위험하거나 의심스러운 링크와 성인 사이트, 충격적인 사이트는 리디렉션 뒤에 있어도 계속 무료예요."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "고급 설정"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "비우면: 신고 채널, 없으면 관리 로그로 보내며 멘션은 없어요."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "알림 채널"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "채널: {channel} (신고 채널)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "멘션: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "기타 멘션"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "알림"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "아무도 멘션하지 않기"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "채널에 짧은 메시지를 남기고 8초 후에 지워요"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "삭제된 메시지"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "멤버에게 알리기"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "메시지가 삭제된 멤버에게는 채널에서 알려 줘요."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "비우면: 신고에 쓰는 멘션. 멘션은 5분에 최대 한 번이에요."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "멘션할 역할"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "허용 도메인으로 가는 링크를 뺀, 링크가 든 메시지를 차단해요. 선택기의 GIF도 링크로 취급해요. GIF를 통과시키려면 `tenor.com`을 허용하세요."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "허용 도메인으로 가는 링크를 뺀, 링크가 든 모든 메시지를 Discord가 거부해요. 메시지의 「링크」 규칙이에요."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "「다른 서버」의 목록이 허용하는 초대 링크도 차단해요."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "「다른 서버」가 설정한 목록으로 초대 링크를 가려요. 이 규칙은 초대 링크를 차단하지 않아요."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "초대 링크도 함께 차단"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "일부 초대 링크를 허용하려면 목록을 설정하고 「다른 서버」를 켜세요. 이 규칙은 더 이상 초대 링크를 차단하지 않아요."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "링크 차단"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "RaidProtect가 삭제할 링크를 체크하세요. 삭제하지 않고 알림만 보내는 링크: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "삭제할 링크"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "삭제할 링크 없음"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "방법은 두 가지예요. 허용한 링크를 뺀 모든 링크를 차단하거나, 링크를 통과시키고 위험한 링크만 삭제해요. 둘을 함께 쓰면 링크 검사는 차단이 통과시킨 링크만 확인해요."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "한 줄에 하나씩 또는 쉼표로 구분, 최대 {max}개. 하위 도메인도 통과해요."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "허용 도메인"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "차단과 검사 모두에 적용되며 하위 도메인도 포함해요. 변경 사항은 바로 적용돼요."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "「링크 차단」은 이 도메인을 통과시키고, 링크 검사도 이 도메인을 삭제하지 않아요. 악성 사이트 목록에 있으면 알림이 오고, 다른 곳으로 리디렉션되면 그 목적지를 검사해요."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "허용 도메인 ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "피싱, 사기, 바이러스, 또는 멤버의 IP 주소를 기록하는 IP logger(Grabify…)예요."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "위험한 링크"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic 등 데이팅 사이트예요."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "데이팅 사이트"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "온라인 카지노와 베팅이에요."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "도박"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "실제 폭력과 부상 장면이에요."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "충격적인 사이트 (고어)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "음란물과 선정적인 콘텐츠예요."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "성인 사이트"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "영화, 시리즈, 게임, 소프트웨어를 불법으로 공유하는 사이트예요."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "불법 복제"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly 등의 단축 링크나 다른 사이트로 이어지는 링크예요. 체크 여부와 상관없이 항상 따라가 검사해요."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "단축 링크 및 리디렉션"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "알려진 사이트를 흉내 내거나 비정상적으로 리디렉션해요. 증거는 아니라서 정상 사이트일 수 있어요."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "의심스러운 링크"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "메시지에 게시된 링크에 관한 모든 설정이에요."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "허용 목록의 서버만"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "다른 링크와 함께 차단"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "「다른 서버」에서 설정해요. 차단 목록, 허용 목록, 모두 거부 중에서 고르세요."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "「링크 차단」이 초대 링크를 막고 있어요. 일부를 허용하려면 목록을 설정하고 「다른 서버」를 켜세요."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "「링크 차단」은 초대 링크를 통과시켜요. 「다른 서버」가 설정한 목록으로 초대 링크를 가려요."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "초대 링크"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "모두 허용"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "링크"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "봇과 웹훅의 메시지이며, 제재하지 않아요"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "봇"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "추가 검사 대상"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "운영진과 봇은 검사하지 않아요."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "서버나 메시지를 관리하는 멤버 (소유자 제외)"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "운영진"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "삭제하고 알림 보내기"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "팀이 알림에서 제재를 선택해요."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "조치"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "위에서 선택한 링크에 RaidProtect가 하는 조치예요. 멤버는 1분에 최대 한 번만 제재를 받아요."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "메시지 삭제만"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "조치 선택"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect는 게시된 모든 링크를 단축 링크나 「https://」 없이 쓴 링크까지 따라가 악성 사이트 목록과 대조해요. 운영진과 봇의 링크는 예외 설정에서 선택하지 않는 한 검사하지 않아요."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "모든 링크를 최종 목적지까지 따라가 악성 사이트 목록과 대조해요."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "링크 검사"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "「링크 차단」이 켜져 있어요. 링크 검사는 차단이 통과시키는 링크만 확인해요 (예외 역할과 채널, 허용 도메인)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "링크 검사"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "차단, 검사, 초대 링크, 허용 도메인"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "링크 테스트"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect가 링크를 따라가 어떻게 처리할지 알려 줘요. 아무것도 삭제하지 않아요."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "링크"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "링크 테스트"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "링크"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "규칙 삭제"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "예외로 둔 역할과 채널의 메시지는 통과해요."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "예외"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "없음"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "메시지"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, 규칙 \"{rule}\""
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord가 전송 전에 메시지를 차단해요."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "활성화하면 저장할 때 Discord로 전송돼요."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "비활성화됨"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "제재"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "규칙이 메시지를 차단할 때 부과해요."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "없음, 메시지 차단만"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "제재 선택"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "규칙 전용 메시지는 Discord 규칙 슬롯을 하나 차지해요. 메시지가 같은 규칙끼리만 슬롯을 공유해요."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "메시지: Discord 기본 메시지"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "이름, 메시지, 사유"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "사유: 규칙 이름"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "서버 추가"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "초대 링크를 하나 이상 붙여 넣으세요"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "다른 서버로 연결되는 메시지를 대상으로 해요: 초대 링크, 전달된 메시지, 채널 링크, 표시된 서버 태그. 각 항목마다 특정 서버를 거부(차단 목록)하거나 특정 서버만 허용(허용 목록)할 수 있어요. 이 서버는 항상 통과하며 운영진은 대상이 되지 않아요."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "제재 지속 시간"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "무시할 채널과 카테고리"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "스레드도 포함돼요. 카테고리는 그 안의 모든 채널에 적용돼요. 최대 25개."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "예외"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "채널 또는 카테고리 선택"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "무시할 역할"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "이 역할 중 하나를 가진 멤버의 메시지는 통과해요. 최대 25개."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "역할 선택"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "이 규칙이 통과시키는 채널, 역할, 멤버."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "채널 {channels}개, 역할 {roles}개, 멤버 {users}명"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "예외"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "무시할 멤버"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "이 멤버들의 메시지는 통과해요. 최대 25명."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "멤버 선택"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "허용 목록에 없는 모든 서버의 전달 메시지와 채널, 이벤트 링크를 삭제해요"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "차단 목록에 있는 서버의 전달 메시지와 채널, 이벤트 링크를 삭제해요"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "전달된 메시지, 채널 또는 이벤트 링크"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "전달된 메시지와 채널, 이벤트 링크를 허용해요"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord가 목록과 상관없이 모든 초대 링크를 전송 전에 거부해요"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "허용 목록에 없는 모든 서버의 초대 링크를 삭제해요"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "차단 목록에 있는 서버의 초대 링크를 삭제해요"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "초대 링크"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "초대 링크를 허용해요"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "허용 목록에 없는 모든 태그를 격리해요"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "차단 목록에 있는 서버의 태그를 격리해요"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "표시된 서버 태그"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "서버 태그를 감시하지 않아요"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "허용 목록 ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "허용 목록: 추가 또는 제거"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "차단 목록 ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "차단 목록: 추가 또는 제거"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "이 목록을 따르도록 설정된 각 동작에서 거부되는 서버(차단 목록)와 허용되는 서버(허용 목록)예요. 초대 링크나 ID로 서버를 추가하세요."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "서버 {count}개 추가"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "프리미엄: {count}개 추가"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "목록"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "거부 또는 허용 서버, 인증 서버, 소규모와 대규모 서버, 18+, 비공개 초대."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "차단 목록: {block} · 허용 목록: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "서버 목록"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "모두 거부"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "허용 목록"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "차단 목록"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "비활성화"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "모드 선택"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "다른 서버"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "친구 및 비공개 그룹 초대"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "친구 및 그룹 초대"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "서버 초대와 다르게 처리"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "「링크 차단」(Automod › 링크)이 이미 초대 링크를 막고 있어요. 일부를 허용하려면 목록을 선택하고 이 필터를 켜세요."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "삭제된 메시지의 제재"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "거부된 메시지는 모두 삭제되고, 제재는 멤버당 1분에 최대 한 번 적용돼요. 거부된 태그는 격리되며, 멤버가 태그를 제거하면 해제돼요."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "메시지 삭제만"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "제재 선택"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Discord가 18+로 표시한 서버의 초대 링크이며, 목록 개수에는 포함되지 않아요."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "18+ 서버"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "포함 안 됨"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "포함"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "멤버가 {members}명을 넘는 서버의 초대 링크 (프리미엄 {icon}에서 변경 가능)이며, 목록 개수에는 포함되지 않아요."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "멤버 {members}명 초과 서버"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "멤버가 {members}명 미만인 서버의 초대 링크 (프리미엄 {icon}에서 변경 가능)이며, 목록 개수에는 포함되지 않아요."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "멤버 {members}명 미만 서버"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Discord가 인증한 서버(브랜드, 퍼블리셔, 크리에이터)와 그 공식 서버의 초대 링크이며, 목록 개수에는 포함되지 않아요."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "인증된 서버"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "다른 서버 언급"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "활성화됨"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "비활성화됨"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "홍보 서버"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "제휴 서버"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "허용 도메인 (링크 화면)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "단축 링크와 도박, 데이팅, 불법 복제 사이트 삭제"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "링크 종류별 개별 조치"
   }
 }

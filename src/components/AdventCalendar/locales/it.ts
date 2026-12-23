@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "Quando i posti su Discord sono pieni, RaidProtect [applica direttamente le tue regole](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect controlla i link",
+      items: [
+        "L'[analisi dei link](/docs/features/automod#links-scan) segue ogni link fino alla sua destinazione e lo confronta con elenchi di siti malevoli.",
+        "Link pericolosi, sospetti, per adulti o scioccanti: [elimina, avvisa il tuo team o sanziona](/docs/features/automod#links-action).",
+        "Un dubbio? Incolla un link in [Prova un link](/docs/features/automod#links-test) per sapere cosa ne farebbe RaidProtect.",
+        "Un pannello [`/display`](/docs/features/display#plain) può essere mostrato senza contenitore, per integrarsi nel tuo canale.",
+      ],
+    },
   },
 };
 

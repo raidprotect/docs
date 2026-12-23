@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Rezervirajte poziv"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Filtri koji automatski brišu neželjene poruke, poput poznatih slika prijevara. Svaki filtar ima vlastitu sankciju za autora."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Prijavi"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Poruka ostaje, a upozorenje se šalje u vaš kanal upozorenja."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Obriši"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Obriši i upozori"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Poruka se briše, a vaš tim odabire sankciju iz upozorenja."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Poruka se briše, bez sankcije."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Obriši i sankcioniraj"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Poruka se briše, a njezin autor dobiva sankciju odabranu ispod popisa."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Dopušteno u kanalima 18+."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "Označena tema se ne briše niti prijavljuje u kanalu s ograničenim pristupom."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Dopušteno u kanalima 18+"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Nijedna tema nije dopuštena"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Dopušteno u kanalima 18+: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Odaberite što učiniti sa svakom vrstom poveznice. Poveznica koja nije ni na jednom popisu prolazi."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Jedna radnja po vrsti poveznice i teme dopuštene u kanalima 18+."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Napredne postavke"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Nijedna poveznica"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} Brisanje skraćenih poveznica i stranica za kockanje, upoznavanje ili piratstvo te podešavanje svake vrste poveznice zahtijeva premium. Opasne ili sumnjive poveznice i stranice za odrasle ili šokantne stranice ostaju besplatne, čak i iza preusmjeravanja."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Napredne postavke"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Prazno: kanal prijava, inače zapisnici moderacije, bez spominjanja."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Kanal upozorenja"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Kanal: {channel} (kanal prijava)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Spominjanje: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Drugo spominjanje"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Upozorenja"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Ne spominji nikoga"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Kratka poruka u kanalu, uklanja se nakon 8 sekundi"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Obrisana poruka"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "Obavijesti člana"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Član čija je poruka obrisana dobiva obavijest o tome u kanalu."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Prazno: spominjanje iz prijava. Najviše jedno spominjanje svakih 5 minuta."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Uloga za spominjanje"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Blokira poruke koje sadrže poveznicu, osim one na vaše dopuštene domene. GIF iz birača računa se kao poveznica: dopustite `tenor.com` da GIF-ovi prođu."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord odbija svaku poruku koja sadrži poveznicu, osim one na vaše dopuštene domene. To je pravilo „Poveznice“ za poruke."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Čak i one koje popisi iz „Drugi poslužitelji“ prihvaćaju."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "„Drugi poslužitelji“ ih razvrstava prema vašim popisima: ovo pravilo ih ne blokira."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "Blokiraj i pozivnice"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "Da biste neke prihvatili, uključite „Drugi poslužitelji“ s popisom: ovo ih pravilo više neće blokirati."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Blokiraj poveznice"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Označite što RaidProtect briše. Prijavljeno bez brisanja: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Obrisane poveznice"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Nijedna poveznica nije obrisana"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Dva načina: blokirajte sve poveznice osim onih koje dopustite ili ih propustite i brišite samo opasne. Kad su oba aktivna, analiza provjerava samo ono što blokiranje propušta."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "Jedna po retku ili odvojene zarezima, najviše {max}. Prolaze i njihove poddomene."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Dopuštene domene"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "Vrijede za blokiranje i za analizu, uključujući poddomene. Svaka se promjena primjenjuje odmah."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "„Blokiraj poveznice“ propušta ove domene, a analiza ih nikad ne briše. Ako se neka nalazi na popisu zlonamjernih stranica, dobivate upozorenje; ako preusmjerava drugamo, provjerava se njezino odredište."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Dopuštene domene ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Phishing, prijevara, virus ili IP logger (Grabify…), koji bilježi IP adresu članova."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Opasne poveznice"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic i druge stranice za upoznavanje."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Stranice za upoznavanje"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Internetska kasina i klađenje."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Kockanje"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Stvarno nasilje, ozljede."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Šokantne stranice (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Pornografija i erotski sadržaj."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Stranice za odrasle"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Filmovi, serije, igre i softver koji se dijele nezakonito."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Piratstvo"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly i slični ili poveznica na drugoj stranici. Uvijek se prate i provjeravaju, označeni ili ne."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Skraćene poveznice i preusmjeravanja"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Oponaša poznatu stranicu ili neuobičajeno preusmjerava. Nije dokaz: stranica može biti poštena."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Sumnjive poveznice"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Sve što se tiče poveznica objavljenih u porukama."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Samo poslužitelji s vaše bijele liste"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "Blokirane s ostalim poveznicama"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "Podešavaju se u „Drugi poslužitelji“: crna lista, bijela lista ili sve odbijene."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "„Blokiraj poveznice“ ih zaustavlja. Da biste neke prihvatili, uključite „Drugi poslužitelji“ s popisom."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "„Blokiraj poveznice“ ih propušta: „Drugi poslužitelji“ ih razvrstava prema vašim popisima."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Pozivnice"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Sve prihvaćene"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Poveznice"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Njihove poruke i poruke webhookova, nikad se ne sankcioniraju"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "Botovi"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Dodatna provjera"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "Vaš tim i botovi ne provjeravaju se."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "Članovi koji upravljaju poslužiteljem ili porukama, osim vlasnika"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "Vaš tim"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Obriši i pošalji upozorenje"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "Vaš tim odabire sankciju iz upozorenja."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Radnja"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Što RaidProtect radi s gore označenim poveznicama. Član dobiva najviše jednu sankciju u minuti."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Samo brisanje poruke"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Odaberite radnju"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect prati svaku objavljenu poveznicu, čak i skraćenu ili napisanu bez „https://“, i uspoređuje je s popisima zlonamjernih stranica. Poveznice vašeg tima i botova ne provjeravaju se, osim ako to odaberete u iznimkama."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Prati svaku poveznicu do njezina odredišta i uspoređuje je s popisima zlonamjernih stranica."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Analiza poveznica"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "„Blokiraj poveznice“ je aktivno: analiza provjerava samo ono što ono propušta (izuzete uloge i kanale, dopuštene domene)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Analiza poveznica"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Blokiranje, analiza, pozivnice i dopuštene domene"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Testiraj poveznicu"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect je prati i kaže vam što bi s njom učinio, bez ikakvog brisanja."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Poveznica"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Testiraj poveznicu"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Poveznice"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Obriši pravilo"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "Poruke iz izuzetih uloga i kanala prolaze."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Iznimke"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Nema"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Poruke"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, pravilo „{rule}“"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord blokira poruku prije slanja."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Uključite ga da se pri spremanju pošalje Discordu."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Isključeno"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Sankcija"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Primjenjuje se kad pravilo blokira poruku."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Nema, samo blokirana poruka"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Odaberite sankciju"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "Poruka specifična za pravilo troši jedno Discordovo pravilo, koje dijeli samo s pravilima koja imaju istu poruku."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Poruka: ona iz Discorda"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Naziv, poruka i razlog"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Razlog: naziv pravila"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Dodaj poslužitelje"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Zalijepite jednu ili više pozivnica"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Cilja poruke koje upućuju na drugi poslužitelj: pozivnica, proslijeđena poruka ili poveznica na kanal, prikazana oznaka poslužitelja. Za svako od toga odbijte neke poslužitelje (crna lista) ili prihvatite samo neke (bijela lista). Vaš poslužitelj uvijek prolazi, a vaš tim nikad nije na meti."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "Trajanje sankcije"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Zanemareni kanali i kategorije"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "Uključujući njihove niti; kategorija pokriva sve svoje kanale. Najviše 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Iznimke"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Odaberite kanale ili kategorije"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Zanemarene uloge"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Poruke člana s jednom od ovih uloga prolaze. Najviše 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Odaberite uloge"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Kanali, uloge i članovi koje ovo pravilo propušta."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "Kanala: {channels}, uloga: {roles}, članova: {users}"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Iznimke"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Zanemareni članovi"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Poruke ovih članova prolaze. Najviše 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Odaberite članove"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Briše proslijeđene poruke i poveznice na kanale ili događaje svakog poslužitelja izvan bijele liste"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Briše proslijeđene poruke i poveznice na kanale ili događaje poslužitelja s crne liste"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Proslijeđena poruka, poveznica na kanal ili događaj"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "Proslijeđene poruke i poveznice na kanale ili događaje prolaze"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord odbija svaku pozivnicu prije slanja, bez obzira na vaše popise"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Briše pozivnice za svaki poslužitelj izvan bijele liste"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Briše pozivnice za poslužitelj s crne liste"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Pozivnica"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "Pozivnice prolaze"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Karantena za svaku oznaku izvan bijele liste"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Karantena za oznaku poslužitelja s crne liste"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Prikazana oznaka poslužitelja"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "Oznake poslužitelja se ne nadziru"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Bijela lista ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Bijela lista: dodaj ili ukloni"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Crna lista ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Crna lista: dodaj ili ukloni"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Poslužitelji koje odbija (crna lista) i koje prihvaća (bijela lista) svako ponašanje postavljeno na ovaj popis. Dodajte poslužitelj putem njegove pozivnice ili ID-a."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "Dodatnih poslužitelja: {count}"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Premium: {count} dodatnih mjesta"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Popisi"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Odbijeni ili prihvaćeni poslužitelji, provjereni, mali i veliki poslužitelji, 18+ i privatne pozivnice."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Crna lista: {block} · Bijela lista: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Popisi poslužitelja"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Sve odbijene"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Bijela lista"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Crna lista"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Isključeno"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Odaberite način"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Drugi poslužitelji"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Pozivnice za prijatelje i privatne grupe"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Pozivnice za prijatelje i grupe"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "Obrađuju se drukčije od pozivnica poslužitelja"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "„Blokiraj poveznice“ (Automod › Poveznice) već zaustavlja pozivnice. Da biste neke prihvatili, odaberite popis i uključite ovaj filtar."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "Sankcija za obrisane poruke"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Svaka odbijena poruka se briše; sankcija se primjenjuje najviše jednom u minuti po članu. Odbijena oznaka stavlja u karantenu, koja se skida čim član ukloni oznaku."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Samo brisanje poruke"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Odaberite sankciju"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Pozivnice za poslužitelj koji je Discord označio kao 18+, bez ulaska u popis."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "Poslužitelji 18+"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Nije uključeno"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Uključi"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "Pozivnice za poslužitelj s više od {members} članova (prilagodljivo uz premium {icon}), bez ulaska u popis."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "Poslužitelji s više od {members} članova"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "Pozivnice za poslužitelj s manje od {members} članova (prilagodljivo uz premium {icon}), bez ulaska u popis."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "Poslužitelji s manje od {members} članova"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Pozivnice za poslužitelj koji je Discord provjerio (brendovi, izdavači, kreatori) i njegove službene poslužitelje, bez ulaska u popis."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Provjereni poslužitelji"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Upućivanja na druge poslužitelje"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Uključena"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Isključena"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Reklamni poslužitelj"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Partnerski poslužitelj"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Dopuštene domene (zaslon Poveznice)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Brisanje skraćenih poveznica te stranica za kockanje, upoznavanje ili piratstvo"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Zasebna radnja za svaku vrstu poveznice"
   }
 }

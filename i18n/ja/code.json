@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "通話を予約する"
+  },
+  "mockup.v2.automod.description": {
+    "message": "既知の詐欺画像など、望ましくないメッセージを自動で削除するフィルターです。投稿者への処罰はフィルターごとに決めます。"
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "通知する"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "メッセージは残り、アラートチャンネルにアラートが送られます。"
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "削除する"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "削除してアラートを送る"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "メッセージは削除され、処罰はチームがアラートから選びます。"
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "メッセージは削除され、処罰はありません。"
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "削除して処罰する"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "メッセージは削除され、投稿者にはリストの下で選んだ処罰が科されます。"
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "18+チャンネルでは許可。"
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "チェックしたカテゴリは、年齢制限チャンネルでは削除も通知もされません。"
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "18+チャンネルで許可"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "許可するカテゴリなし"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "18+チャンネルで許可：{list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "リンクの種類ごとの対応を選びます。どのリストにもないリンクは通過します。"
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "リンクの種類ごとのアクションと、18+チャンネルで許可するカテゴリ。"
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "詳細設定"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "リンクなし"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} 短縮リンクや、ギャンブル・出会い系・違法コピーのサイトの削除、リンクの種類ごとの設定にはプレミアムが必要です。危険なリンクや不審なリンク、アダルトサイトや過激なサイトは、リダイレクト先でも引き続き無料です。"
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "詳細設定"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "空欄の場合は通報チャンネル、なければモデレーションログに、メンションなしで送ります。"
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "アラートチャンネル"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "チャンネル：{channel}（通報チャンネル）"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "メンション：{mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "その他のメンション"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "アラート"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "誰にもメンションしない"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "チャンネルに短いメッセージを表示し、8秒後に削除します"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "メッセージ削除時"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "メンバーに知らせる"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "メッセージが削除されたメンバーには、チャンネルで知らせます。"
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "空欄の場合は通報と同じメンション。メンションは最大で5分に1回です。"
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "メンションするロール"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "許可ドメイン以外へのリンクを含むメッセージをブロックします。セレクターの GIF もリンクとして扱われます。GIF を通すには `tenor.com` を許可してください。"
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "許可ドメイン以外へのリンクを含むメッセージを、Discord が拒否します。メッセージの「リンク」ルールです。"
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "「他のサーバー」のリストで許可されている招待もブロックします。"
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "招待は「他のサーバー」がリストに従って振り分けます。このルールではブロックしません。"
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "招待もブロック"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "一部の招待を許可するには、リストを設定して「他のサーバー」を有効にしてください。このルールは招待をブロックしなくなります。"
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "リンクをブロック"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "RaidProtect が削除するものにチェックを入れてください。削除せず通知のみ：{list}。"
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "削除するリンク"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "削除するリンクなし"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "方法は2つあります。許可したもの以外のリンクをすべてブロックするか、リンクを通過させて危険なものだけ削除するかです。両方を有効にした場合、スキャンはブロックを通過したものだけを確認します。"
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "1行に1つ、またはカンマ区切りで最大{max}件。サブドメインも通過します。"
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "許可ドメイン"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "ブロックにもスキャンにも適用され、サブドメインも含みます。変更はすぐに反映されます。"
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "「リンクをブロック」はこれらのドメインを通過させ、リンクスキャンも削除しません。悪質サイトのリストに載っている場合は通知が届き、別の場所へリダイレクトする場合はその移動先が確認されます。"
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "許可ドメイン（{count}）"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "フィッシング、詐欺、ウイルス、メンバーの IP アドレスを記録する IP logger（Grabify など）。"
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "危険なリンク"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder、Badoo、Meetic などの出会い系サイト。"
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "出会い系サイト"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "オンラインカジノや賭博。"
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "ギャンブル"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "実際の暴力や負傷。"
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "過激なサイト（グロ）"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "ポルノや性的なコンテンツ。"
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "アダルトサイト"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "映画、ドラマ、ゲーム、ソフトウェアの違法な共有。"
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "違法コピー"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly など、別のサイトへ移動するリンク。チェックの有無に関係なく、常にたどって確認します。"
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "短縮リンクとリダイレクト"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "有名サイトを装う、または異常なリダイレクト。確証はなく、正当なサイトの場合もあります。"
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "不審なリンク"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "メッセージに投稿されたリンクに関するすべての設定です。"
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "ホワイトリストのサーバーのみ"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "他のリンクと一緒にブロック"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "「他のサーバー」で設定します：ブラックリスト、ホワイトリスト、またはすべて拒否。"
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "「リンクをブロック」が招待を止めています。一部の招待を許可するには、リストを設定して「他のサーバー」を有効にしてください。"
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "「リンクをブロック」は招待を通過させます。「他のサーバー」が、設定したリストに従って振り分けます。"
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "招待"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "すべて許可"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "リンク"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "ボットと Webhook のメッセージ。処罰はされません"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "ボット"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "追加の確認対象"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "運営チームとボットは確認されません。"
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "サーバーやメッセージを管理するメンバー（オーナーを除く）"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "運営チーム"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "削除してアラートを送信"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "処罰はチームがアラートから選びます。"
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "アクション"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "上で選んだリンクに対するRaidProtectの対応です。メンバーへの処罰は1分に1回までです。"
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "メッセージの削除のみ"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "アクションを選択"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect は投稿されたすべてのリンクを、短縮されたものや「https://」なしで書かれたものも含めてたどり、悪質サイトのリストと照合します。運営チームとボットのリンクは、例外設定で選ばない限り確認されません。"
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "すべてのリンクを最終的な移動先までたどり、悪質サイトのリストと照合します。"
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "リンクスキャン"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "「リンクをブロック」が有効です。スキャンが確認するのは、ブロックを通過したものだけです（除外されたロールやチャンネル、許可ドメイン）。"
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "リンクスキャン"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "ブロック、スキャン、招待、許可ドメイン"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "リンクをテスト"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect がリンクをたどり、どう処理するかを表示します。何も削除しません。"
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "リンク"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "リンクをテスト"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "リンク"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "ルールを削除"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "除外したロールとチャンネルのメッセージは通過します。"
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "例外"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "なし"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "メッセージ"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord、ルール「{rule}」"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord が送信前にメッセージをブロックします。"
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "有効にすると、保存時に Discord へ送られます。"
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "無効"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "処罰"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "ルールがメッセージをブロックしたときに科します。"
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "なし（メッセージのブロックのみ）"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "処罰を選択"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "ルール独自のメッセージには Discord のルールを 1 件使います。共有できるのは同じメッセージのルールだけです。"
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "メッセージ：Discord 標準"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "名前、メッセージ、理由"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "理由：ルール名"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "サーバーを追加"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "招待を1つ以上貼り付け"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "他のサーバーへ誘導するメッセージを対象にします：招待、転送されたメッセージやチャンネルへのリンク、表示されたサーバータグ。それぞれ、特定のサーバーを拒否（ブラックリスト）するか、特定のサーバーのみ許可（ホワイトリスト）するかを選べます。自サーバーは常に許可され、運営チームは対象外です。"
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "処罰の期間"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "無視するチャンネルとカテゴリー"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "スレッドを含みます。カテゴリーはその全チャンネルに適用されます。最大 25。"
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "例外"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "チャンネルまたはカテゴリーを選択"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "無視するロール"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "これらのロールを持つメンバーのメッセージは通過します。最大 25。"
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "ロールを選択"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "このルールが通過させるチャンネル、ロール、メンバー。"
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "チャンネル {channels}、ロール {roles}、メンバー {users}"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "例外"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "無視するメンバー"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "これらのメンバーのメッセージは通過します。最大 25。"
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "メンバーを選択"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "ホワイトリスト外のサーバーの転送とチャンネル・イベントのリンクを削除"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "ブラックリストのサーバーの転送とチャンネル・イベントのリンクを削除"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "転送メッセージ、チャンネルまたはイベントのリンク"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "転送メッセージとチャンネル・イベントのリンクは許可されます"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "リストに関係なく、Discord がすべての招待を送信前に拒否します"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "ホワイトリスト外のサーバーへの招待を削除"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "ブラックリストのサーバーへの招待を削除"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "招待"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "招待は許可されます"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "ホワイトリスト外のタグを隔離"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "ブラックリストのサーバーのタグを隔離"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "表示中のサーバータグ"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "サーバータグは監視されません"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "ホワイトリスト（{count}）"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "許可リスト：追加または削除"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "ブラックリスト（{count}）"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "ブロックリスト：追加または削除"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "このリストに設定された各動作で、拒否するサーバー（ブラックリスト）と許可するサーバー（ホワイトリスト）です。招待リンクまたはIDでサーバーを追加できます。"
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "追加サーバー {count} 件"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "プレミアム：{count} 件分の枠を追加"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "リスト"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "拒否・許可するサーバー、認証済み、小規模・大規模サーバー、18+、プライベート招待。"
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "ブラックリスト：{block}・ホワイトリスト：{allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "サーバーリスト"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "すべて拒否"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "ホワイトリスト"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "ブラックリスト"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "無効"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "モードを選択"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "他のサーバー"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "フレンド・グループDMの招待"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "フレンド・グループ招待"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "サーバーの招待とは別に扱う"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "「リンクをブロック」（Automod › リンク）がすでに招待をブロックしています。一部の招待を許可するには、リストを選んでこのフィルターを有効にしてください。"
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "削除したメッセージへの処罰"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "拒否されたメッセージはすべて削除されます。処罰はメンバーごとに1分に1回までです。拒否されたタグを表示すると隔離され、外すとすぐに解除されます。"
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "メッセージの削除のみ"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "処罰を選択"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "Discordが18+に指定したサーバーへの招待。リストの件数には含まれません。"
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "18+サーバー"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "含まない"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "含める"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "メンバー{members}人超のサーバーへの招待（プレミアム {icon} で変更可能）。リストの件数には含まれません。"
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "メンバー{members}人超のサーバー"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "メンバー{members}人未満のサーバーへの招待（プレミアム {icon} で変更可能）。リストの件数には含まれません。"
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "メンバー{members}人未満のサーバー"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "Discordが認証したサーバー（ブランド、パブリッシャー、クリエイター）とその公式サーバーへの招待。リストの件数には含まれません。"
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "認証済みサーバー"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "他のサーバーへの参照"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "有効"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "無効"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "宣伝サーバー"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "パートナーサーバー"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "許可ドメイン（リンク画面）"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "短縮リンクと、ギャンブル、出会い系、違法コピーのサイトの削除"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "リンクの種類ごとの個別アクション"
   }
 }

@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "Hívás foglalása"
+  },
+  "mockup.v2.automod.description": {
+    "message": "Szűrők, amelyek automatikusan törlik a nemkívánatos üzeneteket, például az ismert átverésképeket. Minden szűrőnek saját szankciója van a szerző számára."
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "Jelzés"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "Az üzenet marad, riasztás kerül a riasztási csatornádba."
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "Törlés"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "Törlés és riasztás"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "Az üzenet törlődik, a csapatod pedig a riasztásból választ szankciót."
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "Az üzenet törlődik, szankció nélkül."
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "Törlés és szankció"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "Az üzenet törlődik, a szerzője pedig a lista alatt választott szankciót kapja."
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "Engedélyezett a 18+ csatornákban."
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "A bejelölt témát korhatáros csatornában sem törli, sem nem jelzi."
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "Engedélyezett a 18+ csatornákban"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "Nincs engedélyezett téma"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "Engedélyezett a 18+ csatornákban: {list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "Válaszd ki, mi történjen az egyes hivatkozástípusokkal. Az egyik listán sem szereplő hivatkozás átmegy."
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "Egy művelet hivatkozástípusonként, és a 18+ csatornákban engedélyezett témák."
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "Speciális beállítások"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "Nincs hivatkozás"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} A rövidített hivatkozások, valamint a szerencsejáték-, társkereső és kalózoldalak törléséhez és az egyes hivatkozástípusok beállításához prémium szükséges. A veszélyes vagy gyanús hivatkozások és a felnőtteknek szóló vagy sokkoló oldalak kezelése ingyenes marad, átirányítás mögött is."
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "Speciális beállítások"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "Üresen: a jelentések csatornája, ennek híján a moderációs naplók, megemlítés nélkül."
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "Riasztási csatorna"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "Csatorna: {channel} (a jelentéseké)"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "Megemlítés: {mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "Egyéb megemlítés"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "Riasztások"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "Senki megemlítése"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "Rövid üzenet a csatornában, amely 8 másodperc után törlődik"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "Törölt üzenet"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "A tag értesítése"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "Az a tag, akinek az üzenete törlődik, értesítést kap erről a csatornában."
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "Üresen: a jelentéseknél használt megemlítés. Legfeljebb 5 percenként egy."
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "Megemlítendő szerepkör"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "Blokkolja a hivatkozást tartalmazó üzeneteket, kivéve az engedélyezett domainekre mutatókat. A választóból származó GIF is hivatkozásnak számít: engedélyezd a `tenor.com` domaint, hogy a GIF-ek átmenjenek."
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "A Discord elutasít minden hivatkozást tartalmazó üzenetet, kivéve az engedélyezett domainekre mutatókat. Ez az üzenetek „Hivatkozások” szabálya."
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "Azokat is, amelyeket a „Más szerverek” listái elfogadnak."
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "A „Más szerverek” a listáid alapján szűri őket: ez a szabály nem blokkolja őket."
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "A meghívókat is blokkolja"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "Egyesek elfogadásához kapcsold be a „Más szerverek” szűrőt egy listával: ez a szabály már nem blokkolja őket."
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "Hivatkozások blokkolása"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "Jelöld be, amit a RaidProtect töröl. Törlés nélkül jelezve: {list}."
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "Törölt hivatkozások"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "Nincs törölt hivatkozás"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "Két mód van: minden hivatkozást blokkolni, kivéve az engedélyezetteket, vagy átengedni őket, és csak a veszélyeseket törölni. Együtt az elemzés csak azt ellenőrzi, amit a blokkolás átenged."
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "Soronként egy vagy vesszővel elválasztva, legfeljebb {max}. Az aldomainjeik is átmennek."
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "Engedélyezett domainek"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "A blokkolásra és az elemzésre is érvényesek, az aldomaineket is beleértve. Minden módosítás azonnal életbe lép."
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "A „Hivatkozások blokkolása” átengedi ezeket a domaineket, és az elemzés sosem törli őket. Ha valamelyik kártékony oldalak listáján szerepel, riasztást kapsz; ha máshová irányít át, a célját ellenőrzi."
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "Engedélyezett domainek ({count})"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "Adathalászat, átverés, vírus vagy IP logger (Grabify…), amely rögzíti a tagok IP-címét."
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "Veszélyes hivatkozások"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder, Badoo, Meetic és más társkereső oldalak."
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "Társkereső oldalak"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "Online kaszinók és fogadás."
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "Szerencsejáték"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "Valódi erőszak, sérülések."
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "Sokkoló oldalak (gore)"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "Pornográfia és erotikus tartalmak."
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "Felnőtteknek szóló oldalak"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "Illegálisan megosztott filmek, sorozatok, játékok és szoftverek."
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "Kalózkodás"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly és társai, átirányító hivatkozások. Mindig követve és ellenőrizve, bejelölve is, nem is."
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "Rövidített hivatkozások és átirányítások"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "Ismert oldalt utánoz vagy rendellenesen irányít át. Nem bizonyíték: az oldal lehet tisztességes."
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "Gyanús hivatkozások"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "Minden, ami az üzenetekben közzétett hivatkozásokkal kapcsolatos."
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "Csak az engedélyezőlistádon lévő szerverek"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "A többi hivatkozással együtt blokkolva"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "A „Más szerverek” alatt állíthatók: tiltólista, engedélyezőlista vagy mind elutasítva."
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "A „Hivatkozások blokkolása” leállítja őket. Egyesek elfogadásához kapcsold be a „Más szerverek” szűrőt egy listával."
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "A „Hivatkozások blokkolása” átengedi őket: a „Más szerverek” a listáid alapján szűri őket."
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "Meghívók"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "Mind elfogadva"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "Hivatkozások"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "Az ő üzeneteik és a webhookoké, szankció soha nem jár értük"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "A botok"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "Ellenőrzés ezekre is"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "A csapatod és a botok nincsenek ellenőrizve."
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "A szervert vagy az üzeneteket kezelő tagok, a tulajdonos kivételével"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "A csapatod"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "Törlés és riasztás küldése"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "A csapatod a riasztásból választ szankciót."
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "Művelet"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "Mit tesz a RaidProtect a fent bejelölt hivatkozásokkal. Egy tag percenként legfeljebb egy szankciót kap."
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "Csak az üzenet törlése"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "Válassz műveletet"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "A RaidProtect minden elküldött hivatkozást követ, még a rövidítetteket és a „https://” nélkül írtakat is, és összeveti a kártékony oldalak listáival. A csapatod és a botok hivatkozásait nem ellenőrzi, hacsak a kivételeknél nem kéred."
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "Minden hivatkozást a céljáig követ, és összeveti a kártékony oldalak listáival."
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "Hivatkozások elemzése"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "A „Hivatkozások blokkolása” aktív: az elemzés csak azt ellenőrzi, amit átenged (kivételes szerepkörök és csatornák, engedélyezett domainek)."
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "Hivatkozások elemzése"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "Blokkolás, elemzés, meghívók és engedélyezett domainek"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "Hivatkozás tesztelése"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "A RaidProtect követi, és megmondja, mit tenne vele, anélkül hogy bármit törölne."
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "Hivatkozás"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "Hivatkozás tesztelése"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "Hivatkozások"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "Szabály törlése"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "A kivett szerepkörök és csatornák üzenetei átmennek."
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "Kivételek"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "Nincs"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "Üzenetek"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord, „{rule}” szabály"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "A Discord még küldés előtt blokkolja az üzenetet."
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "Kapcsold be, hogy mentéskor elmenjen a Discordhoz."
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "Kikapcsolva"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "Szankció"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "Akkor kerül kiszabásra, amikor a szabály blokkol egy üzenetet."
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "Nincs, csak az üzenet blokkolása"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "Válassz szankciót"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "A szabály saját üzenete egy Discord-szabályba kerül, amelyen csak az azonos üzenetű szabályok osztoznak."
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "Üzenet: a Discord üzenete"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "Név, üzenet és indok"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "Indok: a szabály neve"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "Szerverek hozzáadása"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "Illessz be egy vagy több meghívót"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "Azokat az üzeneteket célozza, amelyek másik szerverre mutatnak: meghívó, továbbított üzenet vagy csatornahivatkozás, megjelenített szervercímke. Mindegyiknél tilts le bizonyos szervereket (tiltólista), vagy fogadj el csak bizonyosakat (engedélyezőlista). A saját szervered mindig átmegy, a csapatodat pedig soha nem érinti."
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "A szankció időtartama"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "Figyelmen kívül hagyott csatornák és kategóriák"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "A szálaikkal együtt; egy kategória az összes csatornáját lefedi. Legfeljebb 25."
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "Kivételek"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "Válassz csatornákat vagy kategóriákat"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "Figyelmen kívül hagyott szerepkörök"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "Az ilyen szerepkörű tagok üzenetei átmennek. Legfeljebb 25."
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "Válassz szerepköröket"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "Csatornák, szerepkörök és tagok, amelyeket ez a szabály átenged."
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "{channels} csatorna, {roles} szerepkör, {users} tag"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "Kivételek"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "Figyelmen kívül hagyott tagok"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "Ezeknek a tagoknak az üzenetei átmennek. Legfeljebb 25."
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "Válassz tagokat"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "Törli az engedélyezőlistán kívüli szerverek továbbításait és hivatkozásait"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "Törli a tiltólistán lévő szerver továbbításait és csatorna-, eseményhivatkozásait"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "Továbbított üzenet, csatorna- vagy eseményhivatkozás"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "A továbbított üzenetek, csatorna- és eseményhivatkozások átmennek"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "A Discord minden meghívót elutasít az elküldés előtt, a listáidtól függetlenül"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "Törli az engedélyezőlistán kívüli szerverekre mutató meghívókat"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "Törli a tiltólistán lévő szerverre mutató meghívókat"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "Meghívó"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "A meghívók átmennek"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "Karantén az engedélyezőlistán kívüli minden címkéért"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "Karantén a tiltólistán lévő szerver címkéjéért"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "Megjelenített szervercímke"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "A szervercímkéket nem figyeli"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "Engedélyezőlista ({count})"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "Engedélyezőlista: hozzáadás vagy eltávolítás"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "Tiltólista ({count})"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "Tiltólista: hozzáadás vagy eltávolítás"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "Az ezen a listán beállított viselkedések által elutasított (tiltólista) és elfogadott (engedélyezőlista) szerverek. Szervert meghívóval vagy azonosítóval adhatsz hozzá."
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "{count} további szerver"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "Prémium: {count} további hely"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "Listák"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "Elutasított vagy elfogadott, hitelesített, kis és nagy szerverek, 18+ és privát meghívók."
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "Tiltólista: {block} · Engedélyezőlista: {allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "Szerverlisták"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "Mind elutasítva"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "Engedélyezőlista"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "Tiltólista"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "Kikapcsolva"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "Válassz módot"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "Más szerverek"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "Barát- és privátcsoport-meghívók"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "Barát- és csoportmeghívók"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "A szervermeghívóktól eltérően kezelve"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "A „Hivatkozások blokkolása” (AutoMod › Hivatkozások) már leállítja a meghívókat. Egyesek elfogadásához válassz listát, és kapcsold be ezt a szűrőt."
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "A törölt üzenetek szankciója"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "Minden elutasított üzenet törlődik; a szankció tagonként legfeljebb percenként egyszer érvényesül. Az elutasított címke karanténba kerül, amely megszűnik, amint a tag leveszi."
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "Csak az üzenet törlése"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "Válassz szankciót"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "A Discord által 18+ jelöléssel ellátott szerverre mutató meghívók, a listába nem számítva."
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "18+ szerverek"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "Nincs felvéve"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "Felvétel"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "{members} tagnál nagyobb szerverre mutató meghívók (prémiummal testreszabható {icon}), a listába nem számítva."
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "{members} tagnál nagyobb szerverek"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "{members} tagnál kisebb szerverre mutató meghívók (prémiummal testreszabható {icon}), a listába nem számítva."
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "{members} tagnál kisebb szerverek"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "A Discord által hitelesített szerverre (márkák, kiadók, alkotók) és hivatalos szervereire mutató meghívók, a listába nem számítva."
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "Hitelesített szerverek"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "Hivatkozások más szerverekre"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "Bekapcsolva"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "Kikapcsolva"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "Reklámszerver"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "Partnerszerver"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "Engedélyezett domainek (Hivatkozások képernyő)"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "Rövidített hivatkozások, valamint szerencsejáték-, társkereső és kalózoldalak törlése"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "Saját művelet minden hivatkozástípushoz"
   }
 }

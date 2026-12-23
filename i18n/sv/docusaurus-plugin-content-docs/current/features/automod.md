@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "RaidProtects Automod ställer in Discords AutoMod (nämningsspam, spam, flaggade ord, dina egna ord, regex och färdiga regler, medlemmarnas namn) och tar automatiskt bort bedrägeribilder, filer med nekade filändelser och referenser till andra Discord-servrar: inbjudningar, vidarebefordrade meddelanden, kanal- eller evenemangslänkar och servertaggar."
+description: "RaidProtects Automod ställer in Discords AutoMod (nämningsspam, spam, flaggade ord, dina egna ord, regex och färdiga regler, medlemmarnas namn), analyserar länkar och tar automatiskt bort bedrägeribilder, filer med nekade filändelser och referenser till andra Discord-servrar: inbjudningar, vidarebefordrade meddelanden, kanal- eller evenemangslänkar och servertaggar."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 RaidProtects **Automod** samlar de filter som automatiskt tar bort oönskat innehåll så fort det postas. Varje filter har sin egen sanktion för den som skrev meddelandet.
 
-Filtren visas i ordningen Bilder, Filer, Meddelanden, Andra servrar, Medlemsprofiler och sedan Discords filter.
+Filtren visas i ordningen Bilder, Filer, Länkar, Meddelanden, Andra servrar, Medlemsprofiler och sedan Discords filter.
 
 Så här öppnar du den:
 
@@ -73,6 +73,98 @@ Varje raderat meddelande noteras i dina [modereringsloggar](./moderation.mdx#log
 
 Längst ned på skärmen klickar du på ”**Ändra**” bredvid ”**Undantag**” för att välja de roller och medlemmar vars filer alltid släpps igenom, högst 25 för varje väljare. För en kanal ger du den hellre [sin egen regel](#files-channels).
 
+## 🌐 Länkar {#links}
+
+Skärmen **Länkar** samlar allt som rör länkar som postas i meddelanden: blockera dem, analysera dem, sortera inbjudningar, och en enda lista med tillåtna domäner.
+
+Det finns två sätt att göra det på:
+
+- **[Blockera länkar](#links-block)**: alla länkar nekas, utom de du tillåter.
+- **[Analysera länkar](#links-scan)**: länkarna släpps igenom, och RaidProtect raderar bara de som är ett problem.
+
+Du kan aktivera båda: analysen kontrollerar då det som blockeringen släpper igenom (undantagna roller och kanaler, tillåtna domäner).
+
+Öppna den genom att klicka på ”**Konfigurera**” bredvid ”**Länkar**” i Automod.
+
+<Settings start="links" />
+
+### Blockera länkar {#links-block}
+
+Discord nekar alla meddelanden som innehåller en länk, innan de skickas, utom länkar till dina [tillåtna domäner](#links-domains). Det är den [färdiga regeln](#rules-catalog) ”**Länkar**” under Meddelanden: den har samma inställningar (undantag, meddelande till avsändaren, sanktion) och skickas till Discord när du klickar på ”**Spara**”.
+
+En GIF från Discords väljare räknas som en länk. Lägg till `tenor.com` bland de tillåtna domänerna för att släppa igenom GIF:ar.
+
+### Länkanalys {#links-scan}
+
+RaidProtect följer varje postad länk till dess mål, även om den är förkortad eller skriven utan `https://`, och jämför den med listor över skadliga webbplatser. Redigerade meddelanden kontrolleras också. Analysen är inaktiverad som standard:
+
+1. På skärmen Länkar klickar du på ”**Konfigurera**” bredvid ”**Länkanalys**”.
+2. Aktivera den med reglaget uppe till höger.
+3. Under ”**Raderade länkar**” kryssar du i det som RaidProtect ska radera.
+4. Under ”**Åtgärd**” väljer du vad som händer sedan.
+
+<Settings start="linkScan" />
+
+| Typ av länk | Vad den omfattar | Från början |
+| --- | --- | --- |
+| **Farliga länkar** | Nätfiske, bedrägeri, virus eller IP-loggare, som sparar medlemmarnas IP-adress. | Raderas |
+| **Misstänkta länkar** | Härmar en känd webbplats eller omdirigerar på ett onormalt sätt. Inget är bevisat: webbplatsen kan vara ärlig. | Aviseras |
+| **Vuxenwebbplatser** | Pornografi och erotik. | Släpps igenom |
+| **Chockerande webbplatser (gore)** | Verkligt våld, skador. | Släpps igenom |
+| **Spel om pengar** <span className="badge-premium">Premium</span> | Nätkasinon och vadslagning på nätet. | Släpps igenom |
+| **Dejtingsajter** <span className="badge-premium">Premium</span> | Tinder, Badoo, Meetic och andra dejtingsajter. | Släpps igenom |
+| **Piratkopiering** <span className="badge-premium">Premium</span> | Filmer, serier, spel och programvara som delas olagligt. | Släpps igenom |
+| **Förkortade länkar och omdirigeringar** <span className="badge-premium">Premium</span> | bit.ly och liknande, eller en länk som leder till en annan webbplats. | Släpps igenom |
+
+Om du avmarkerar farliga eller misstänkta länkar får ditt team ändå en avisering om dem. Vuxenwebbplatser och chockerande webbplatser är fortfarande tillåtna i 18+-kanaler. En förkortad länk följs alltid: leder den till en farlig webbplats behandlas den som en farlig länk, utan Premium.
+
+### Åtgärd {#links-action}
+
+Åtgärden gäller för alla ikryssade länkar:
+
+- ”**Bara meddelandet raderas**”: meddelandet försvinner, utan sanktion.
+- ”**Radera och skicka en avisering**”: meddelandet försvinner, och ditt team väljer sanktionen från [aviseringen](#links-alerts).
+- **En sanktion**: meddelandet försvinner och avsändaren sanktioneras automatiskt, med den varaktighet du väljer. En medlem får högst en sanktion per minut.
+
+Avsändaren till ett raderat meddelande får veta det i kanalen genom ett kort meddelande som tas bort efter 8 sekunder. Du kan stänga av det under ”**Aviseringar**”.
+
+### Aviseringar {#links-alerts}
+
+Varje avisering är en [anmälan](./reports.md): den visar länken, adressen den leder till och orsaken. Ditt team tar hand om den, väljer en sanktion, raderar meddelandet med ”**Radera meddelandet**” eller släpper igenom webbplatsen i fortsättningen med ”**Tillåt den här domänen**”.
+
+För att radera meddelandet krävs behörigheten **Hantera meddelanden**, för att tillåta en domän krävs **Hantera server**.
+
+Aviseringarna kommer till din [anmälningskanal](./reports.md#config-channel), eller till dina modereringsloggar om du inte har någon. Klicka på ”**Ändra**” bredvid ”**Aviseringar**” för att välja en annan kanal, rollen som ska nämnas, eller att inte nämna någon. En nämning skickas högst var 5:e minut.
+
+### Tillåtna domäner {#links-domains}
+
+En enda lista gäller för både blockeringen och analysen, underdomäner inräknade. Skriv domänerna som `exempel.se`, en per rad eller kommaseparerade. Varje ändring gäller direkt.
+
+En tillåten domän raderas aldrig av analysen. Om den finns i en lista över skadliga webbplatser får du en avisering. Om den omdirigerar till en annan webbplats är det målet som kontrolleras.
+
+**Gränser:** 25 domäner, 100 med [Premium](/sv/premium).
+
+### Inbjudningar {#links-invites}
+
+Discord-inbjudningar ställs in under [Andra servrar](#servers), och skärmen Länkar påminner om vad som händer med dem. När ”**Blockera länkar**” är aktivt:
+
+- om Andra servrar sorterar dem med en lista släpper blockeringen igenom dem och dina listor avgör;
+- annars blockeras de som andra länkar.
+
+Alternativet ”**Blockera även inbjudningar**”, i regeln Länkar, nekar alla inbjudningar, även de som dina listor godkänner.
+
+### Testa en länk {#links-test}
+
+Längst ner på analysens skärm klickar du på ”**Testa en länk**” och klistrar in adressen: RaidProtect följer den och berättar vad som skulle hända med den, utan att radera något.
+
+### Undantag {#links-ignored}
+
+Som standard kontrollerar analysen varken ditt team (behörigheten **Hantera server** eller **Hantera meddelanden**) eller botar. Under ”**Undantag**” kan du inkludera dem, utom serverns ägare, och välja kanaler, roller och medlemmar vars länkar alltid släpps igenom. En bot sanktioneras aldrig, bara dess meddelande raderas.
+
+### Avancerade inställningar <span className="badge-premium">Premium</span> {#links-advanced}
+
+Med [Premium](/sv/premium) har varje typ av länk sin egen åtgärd: avisera, radera, radera och avisera, eller radera och sanktionera. Du väljer också vilka teman som är tillåtna i 18+-kanaler.
+
 ## ✉️ Meddelanden {#rules}
 
 Reglerna under **Meddelanden** blockerar ord, regex eller RaidProtects [färdiga regler](#rules-catalog) i meddelanden. Precis som [Discords filter](#discord) går de via Discords AutoMod: meddelandet blockeras innan det skickas.
@@ -104,11 +196,12 @@ RaidProtect skriver och underhåller de här reglerna åt dig:
 
 | Regel | Vad den blockerar |
 | --- | --- |
-| **Inbyggda emojis** | Unicode-emojis (😀, 🎉…), flaggor inräknade. Servrarnas anpassade emojis går igenom. |
+| **Inbyggda emojis** | Unicode-emojis (😀, 🎉…), flaggor inräknade. Servrarnas anpassade emojis går igenom, liksom de du lägger till under ”**Tillåtna emojis**”. |
 | **Tillåtna alfabet** | Meddelanden som skrivs med ett annat alfabet än de valda (latinskt, kyrilliskt, grekiskt, hebreiskt, arabiskt, koreanskt, japanskt, kinesiskt, thailändskt, indiskt). Siffror, skiljetecken och emojis går alltid igenom. |
 | **Zalgo** | Text som är överlastad med staplade accenter och som flödar över på meddelandena runt omkring. |
 | **Osynliga tecken** | Osynliga mellanslag som används för att kringgå filter eller skicka tomma meddelanden. |
-| **Länkar** | Meddelanden som innehåller en länk, även maskerade länkar och länkar skrivna utan `https://` till de domänändelser som bedragare använder mest (`.top`, `.cfd`, `.sbs`, `.xin`…). GIF:ar från väljaren och Discord-länkar räknas också: lägg till `*tenor.com*` eller `*discord.com/channels*` bland de tillåtna orden för att släppa igenom dem. |
+| **Länkar** | Meddelanden som innehåller en länk, även maskerade länkar och länkar skrivna utan `https://` till de domänändelser som bedragare använder mest (`.top`, `.cfd`, `.sbs`, `.xin`…). Den kan också aktiveras från skärmen [Länkar](#links-block) och följer dina [tillåtna domäner](#links-domains). |
+| **Inbjudningar** | Alla Discord-inbjudningar, utom din servers anpassade adress. Den aktiveras också med läget ”**Alla nekas**” under [Andra servrar](#servers-working). |
 | **Formatering** | Den valda formateringen: stora rubriker, liten text, citat, listor, kodblock, spoilers, maskerade länkar. |
 
 När en regel har en ny version visar regelns rad ”**Version**” det. Utan Premium klickar du på ”**Uppdatera**”. Med [Premium](/sv/premium) går den själv över till den senaste versionen.
@@ -119,7 +212,7 @@ Klicka på en regel i ”**Ändra en regel…**” för att ställa in:
 
 | Inställning | Effekt |
 | --- | --- |
-| ”**Tillåtna ord och undantag**” | De tillåtna orden utlöser aldrig regeln, även om de innehåller ett blockerat ord: högst 100, högst 60 tecken vardera, jokertecken `*` fungerar. Undantagen är de roller och kanaler eller kategorier (högst 25 av varje) vars meddelanden går igenom. En kategori omfattar alla sina kanaler. Discord godtar 20 roller per regel: över det måste regeln [tillämpas av RaidProtect](#rules-raidprotect). En enskild medlem kan inte undantas. |
+| ”**Tillåtna ord och undantag**” | De tillåtna orden utlöser aldrig regeln, även om de innehåller ett blockerat ord: högst 100, högst 60 tecken vardera, jokertecken `*` fungerar. Reglerna Zalgo, Osynliga tecken och Formatering har inga. Undantagen är de roller och kanaler eller kategorier (högst 25 av varje) vars meddelanden går igenom. En kategori omfattar alla sina kanaler. Discord godtar 20 roller per regel: över det måste regeln [tillämpas av RaidProtect](#rules-raidprotect). En enskild medlem kan inte undantas. |
 | ”**Namn, meddelande och orsak**” | Regelns namn, meddelandet som visas för avsändaren av det blockerade meddelandet i stället för Discords, och orsaken som följer med sanktionerna. Ett eget meddelande kostar regeln en av Discords 6 regler, som den bara delar med regler som har samma meddelande. |
 | ”**Sanktion**” | RaidProtect-sanktionen som tillämpas när regeln blockerar ett meddelande. En ny regel börjar med en timeout på 10 minuter. ”**Ingen, bara blockerat meddelande**” sanktionerar inte. Om flera regler blockerar samma meddelande gäller den tyngsta sanktionen. |
 | ”**Exempel**” | Meddelanden som regeln måste blockera, och andra, liknande, som den måste släppa igenom. Högst 10 i varje lista. När ett meddelande som ska släppas igenom blockeras visar skärmen vilket ord eller vilken regex som är orsaken. |
@@ -178,6 +271,7 @@ Tre beteenden ställs in var för sig, var och en i ett av de här lägena:
 - ”**Av**”: ingenting filtreras.
 - ”**Svartlista**”: servrarna på listan nekas, alla andra släpps igenom.
 - ”**Vitlista**”: bara servrarna på listan släpps igenom, alla andra nekas.
+- ”**Alla nekas**”, bara för inbjudningar: Discord nekar alla inbjudningar innan de skickas, utan hänsyn till dina listor. Det är den [färdiga regeln](#rules-catalog) ”**Inbjudningar**”.
 
 | Beteende | Vad som händer om det nekas |
 |---|---|
@@ -376,6 +470,10 @@ Varje filter har sina egna inställningar:
 Discord godtar bara ett filter av varje typ per server. Om du redan har ställt in ett i serverns inställningar tar RaidProtect över det med dess inställningar och namn: det ändrar det och ersätter det aldrig.
 
 ## Vanliga frågor {#faq}
+
+### Hur blockerar jag länkar på min Discord-server?
+
+I `/settings` > Skydd > Automod > Länkar aktiverar du ”**Blockera länkar**”, lägger till dina [tillåtna domäner](#links-domains) och sparar. Vill du släppa igenom länkar och bara radera de farliga aktiverar du i stället [länkanalysen](#links-scan).
 
 ### Kan mina partners fortfarande dela sin inbjudan?
 

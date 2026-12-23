@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "El Automod de RaidProtect ajusta el AutoMod de Discord (spam de menciones, spam, palabras marcadas, tus propias palabras, regex, reglas ya preparadas, nombres de los miembros) y elimina automáticamente las imágenes de estafa, los archivos de extensiones rechazadas y las referencias a otros servidores de Discord: invitaciones, mensajes reenviados, enlaces de canal o de evento y etiquetas de servidor."
+description: "El Automod de RaidProtect ajusta el AutoMod de Discord (spam de menciones, spam, palabras marcadas, tus propias palabras, regex, reglas ya preparadas, nombres de los miembros), analiza los enlaces y elimina automáticamente las imágenes de estafa, los archivos de extensiones rechazadas y las referencias a otros servidores de Discord: invitaciones, mensajes reenviados, enlaces de canal o de evento y etiquetas de servidor."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 El **Automod** de RaidProtect reúne los filtros que eliminan automáticamente un contenido no deseado en cuanto se publica. Cada filtro tiene su propia sanción para el autor del mensaje.
 
-Los filtros se muestran en el orden Imágenes, Archivos, Mensajes, Otros servidores, Perfiles de los miembros y luego Filtros de Discord.
+Los filtros se muestran en el orden Imágenes, Archivos, Enlaces, Mensajes, Otros servidores, Perfiles de los miembros y luego Filtros de Discord.
 
 Para abrirlo:
 
@@ -73,6 +73,98 @@ Cada mensaje eliminado se anota en tus [logs de moderación](./moderation.mdx#lo
 
 Al final de la pantalla, haz clic en “**Editar**” junto a “**Excepciones**” para elegir los roles y los miembros cuyos archivos siempre pasan, 25 como máximo por cada selector. Para un canal, dale mejor [su propia regla](#files-channels).
 
+## 🌐 Enlaces {#links}
+
+La pantalla **Enlaces** reúne todo lo relativo a los enlaces publicados en los mensajes: bloquearlos, analizarlos, filtrar las invitaciones y una sola lista de dominios permitidos.
+
+Hay dos formas de hacerlo:
+
+- **[Bloquear enlaces](#links-block)**: se rechazan todos los enlaces, salvo los que permitas.
+- **[Analizar los enlaces](#links-scan)**: los enlaces pasan, y RaidProtect solo elimina los que dan problemas.
+
+Puedes activar las dos: el análisis verifica entonces lo que el bloqueo deja pasar (roles y canales eximidos, dominios permitidos).
+
+Para abrirla, haz clic en “**Configurar**” junto a “**Enlaces**” en el Automod.
+
+<Settings start="links" />
+
+### Bloquear enlaces {#links-block}
+
+Discord rechaza cualquier mensaje que contenga un enlace, antes de su envío, salvo hacia tus [dominios permitidos](#links-domains). Es la [regla ya preparada](#rules-catalog) “**Enlaces**” de Mensajes: tiene los mismos ajustes (excepciones, mensaje al autor, sanción) y se envía a Discord cuando haces clic en “**Guardar**”.
+
+Un GIF del selector de Discord cuenta como un enlace. Añade `tenor.com` a los dominios permitidos para dejar pasar los GIF.
+
+### Análisis de enlaces {#links-scan}
+
+RaidProtect sigue cada enlace publicado hasta su destino, aunque esté acortado o escrito sin `https://`, y lo compara con listas de sitios maliciosos. Los mensajes editados también se verifican. El análisis está desactivado por defecto:
+
+1. En la pantalla Enlaces, haz clic en “**Configurar**” junto a “**Análisis de enlaces**”.
+2. Actívalo con el interruptor de arriba a la derecha.
+3. En “**Enlaces eliminados**”, marca lo que RaidProtect elimina.
+4. En “**Acción**”, elige qué ocurre después.
+
+<Settings start="linkScan" />
+
+| Tipo de enlace | Qué contiene | Al principio |
+| --- | --- | --- |
+| **Enlaces peligrosos** | Phishing, estafas, virus o IP loggers, que registran la dirección IP de los miembros. | Eliminados |
+| **Enlaces sospechosos** | Imitan un sitio conocido o redirigen de forma anormal. Sin pruebas: el sitio puede ser legítimo. | Señalados |
+| **Sitios para adultos** | Pornografía y contenido erótico. | Pasan |
+| **Sitios impactantes (gore)** | Violencia real, heridas. | Pasan |
+| **Juegos de azar** <span className="badge-premium">Premium</span> | Casinos y apuestas en línea. | Pasan |
+| **Sitios de citas** <span className="badge-premium">Premium</span> | Tinder, Badoo, Meetic y otros sitios de citas. | Pasan |
+| **Piratería** <span className="badge-premium">Premium</span> | Películas, series, juegos y programas compartidos de forma ilegal. | Pasan |
+| **Enlaces acortados y redirecciones** <span className="badge-premium">Premium</span> | bit.ly y similares, o un enlace que lleva a otro sitio. | Pasan |
+
+Un enlace peligroso o sospechoso que desmarques se sigue señalando a tu equipo. Los sitios para adultos y los sitios impactantes siguen permitidos en los canales 18+. Un enlace acortado siempre se sigue: si lleva a un sitio peligroso, se trata como un enlace peligroso, sin Premium.
+
+### Acción {#links-action}
+
+La acción vale para todos los enlaces marcados:
+
+- “**Solo eliminar el mensaje**”: el mensaje desaparece, sin sanción.
+- “**Eliminar y enviar una alerta**”: el mensaje desaparece y tu equipo elige la sanción desde la [alerta](#links-alerts).
+- **Una sanción**: el mensaje desaparece y su autor recibe una sanción automática, con la duración que elijas. Un miembro recibe como máximo una sanción por minuto.
+
+Se avisa al autor de un mensaje eliminado con un mensaje breve en el canal, borrado tras 8 segundos. Puedes desactivarlo en “**Alertas**”.
+
+### Alertas {#links-alerts}
+
+Cada alerta es un [reporte](./reports.md): muestra el enlace, la dirección a la que lleva y el motivo. Tu equipo la atiende, elige una sanción, elimina el mensaje con “**Eliminar el mensaje**” o deja pasar el sitio en el futuro con “**Permitir este dominio**”.
+
+Eliminar el mensaje requiere el permiso **Gestionar mensajes**; permitir un dominio requiere **Gestionar servidor**.
+
+Las alertas llegan a tu [canal de reportes](./reports.md#config-channel), o a tus logs de moderación si no tienes uno. Haz clic en “**Editar**” junto a “**Alertas**” para elegir otro canal, el rol que mencionar, o no mencionar a nadie. Se envía como máximo una mención cada 5 minutos.
+
+### Dominios permitidos {#links-domains}
+
+Una sola lista vale para el bloqueo y para el análisis, subdominios incluidos. Escribe los dominios como `ejemplo.com`, uno por línea o separados por comas. Cada cambio se aplica de inmediato.
+
+El análisis nunca elimina un dominio permitido. Si figura en una lista de sitios maliciosos, recibes una alerta. Si redirige a otro sitio, lo que se verifica es el destino.
+
+**Límites:** 25 dominios, 100 con el [Premium](/es/premium).
+
+### Invitaciones {#links-invites}
+
+Las invitaciones de Discord se ajustan en [Otros servidores](#servers), y la pantalla Enlaces recuerda qué ocurre con ellas. Cuando “**Bloquear enlaces**” está activo:
+
+- si Otros servidores las filtra con una lista, el bloqueo las deja pasar y deciden tus listas;
+- si no, se bloquean como los demás enlaces.
+
+La opción “**Bloquear también las invitaciones**”, en la regla Enlaces, las rechaza todas, incluso las que tus listas aceptan.
+
+### Probar un enlace {#links-test}
+
+Al final de la pantalla del análisis, haz clic en “**Probar un enlace**” y pega la dirección: RaidProtect la sigue y te dice qué haría con ella, sin eliminar nada.
+
+### Excepciones {#links-ignored}
+
+Por defecto, el análisis no verifica ni a tu equipo (permisos **Gestionar servidor** o **Gestionar mensajes**) ni a los bots. En “**Excepciones**”, puedes incluirlos, salvo al propietario del servidor, y elegir canales, roles y miembros cuyos enlaces pasan siempre. Un bot nunca recibe una sanción, solo se elimina su mensaje.
+
+### Ajustes avanzados <span className="badge-premium">Premium</span> {#links-advanced}
+
+Con el [Premium](/es/premium), cada tipo de enlace tiene su propia acción: señalar, eliminar, eliminar y alertar, o eliminar y sancionar. También eliges los temas permitidos en los canales 18+.
+
 ## ✉️ Mensajes {#rules}
 
 Las reglas **Mensajes** bloquean palabras, regex o las [reglas ya preparadas](#rules-catalog) de RaidProtect en los mensajes. Como los [Filtros de Discord](#discord), pasan por el AutoMod de Discord: el mensaje se bloquea antes de enviarse.
@@ -104,11 +196,12 @@ RaidProtect escribe y mantiene estas reglas por ti:
 
 | Regla | Lo que bloquea |
 | --- | --- |
-| **Emojis nativos** | Los emojis Unicode (😀, 🎉...), banderas incluidas. Los emojis personalizados de los servidores pasan. |
+| **Emojis nativos** | Los emojis Unicode (😀, 🎉...), banderas incluidas. Los emojis personalizados de los servidores pasan, igual que los que añadas en “**Emojis permitidos**”. |
 | **Alfabetos permitidos** | Los mensajes escritos en un alfabeto distinto de los elegidos (latino, cirílico, griego, hebreo, árabe, coreano, japonés, chino, tailandés, indio). Las cifras, la puntuación y los emojis siempre pasan. |
 | **Zalgo** | El texto sobrecargado de acentos apilados, que se desborda sobre los mensajes vecinos. |
 | **Caracteres invisibles** | Los espacios invisibles que sirven para eludir los filtros o enviar mensajes vacíos. |
-| **Enlaces** | Los mensajes que contienen un enlace, incluidos los enlaces ocultos y los enlaces escritos sin `https://` hacia las extensiones de dominio más usadas por las estafas (`.top`, `.cfd`, `.sbs`, `.xin`…). Los GIF del selector y los enlaces de Discord también cuentan: añade `*tenor.com*` o `*discord.com/channels*` a las palabras permitidas para dejarlos pasar. |
+| **Enlaces** | Los mensajes que contienen un enlace, incluidos los enlaces ocultos y los enlaces escritos sin `https://` hacia las extensiones de dominio más usadas por las estafas (`.top`, `.cfd`, `.sbs`, `.xin`…). También se activa desde la pantalla [Enlaces](#links-block) y sigue tus [dominios permitidos](#links-domains). |
+| **Invitaciones** | Todas las invitaciones de Discord, salvo la dirección personalizada de tu servidor. También se activa con el modo “**Todas rechazadas**” de [Otros servidores](#servers-working). |
 | **Formato de texto** | El formato elegido: títulos grandes, texto pequeño, citas, listas, bloques de código, spoilers, enlaces ocultos. |
 
 Cuando una regla tiene una nueva versión, su línea “**Versión**” lo indica. Sin Premium, haz clic en “**Actualizar**”. Con [Premium](/es/premium), pasa sola a la última versión.
@@ -119,7 +212,7 @@ Haz clic en una regla en “**Modificar una regla…**” para ajustar:
 
 | Ajuste | Efecto |
 | --- | --- |
-| “**Palabras permitidas & Excepciones**” | Las palabras permitidas nunca activan la regla, aunque contengan una palabra bloqueada: 100 como máximo, 60 caracteres como máximo cada una, se aceptan comodines `*`. Las excepciones son los roles y los canales o categorías (25 como máximo de cada) cuyos mensajes pasan. Una categoría cubre todos sus canales. Discord acepta 20 roles por regla: por encima, la regla debe ser [aplicada por RaidProtect](#rules-raidprotect). No se puede eximir a un solo miembro. |
+| “**Palabras permitidas & Excepciones**” | Las palabras permitidas nunca activan la regla, aunque contengan una palabra bloqueada: 100 como máximo, 60 caracteres como máximo cada una, se aceptan comodines `*`. Las reglas Zalgo, Caracteres invisibles y Formato de texto no las tienen. Las excepciones son los roles y los canales o categorías (25 como máximo de cada) cuyos mensajes pasan. Una categoría cubre todos sus canales. Discord acepta 20 roles por regla: por encima, la regla debe ser [aplicada por RaidProtect](#rules-raidprotect). No se puede eximir a un solo miembro. |
 | “**Nombre, mensaje y motivo**” | El nombre de la regla, el mensaje que ve el autor del mensaje bloqueado en lugar del de Discord, y el motivo que acompaña a las sanciones. Un mensaje propio de la regla le cuesta una de las 6 reglas de Discord, compartida solo con las reglas que tienen el mismo mensaje. |
 | “**Sanción**” | La sanción de RaidProtect que se aplica cuando la regla bloquea un mensaje. Una regla nueva empieza con un timeout de 10 minutos. “**Ninguna, solo se bloquea el mensaje**” no sanciona. Si varias reglas bloquean el mismo mensaje, se aplica la sanción más pesada. |
 | “**Ejemplos**” | Mensajes que la regla debe bloquear, y otros, parecidos, que debe dejar pasar. 10 como máximo en cada lista. Cuando se bloquea un mensaje que debía pasar, la pantalla cita la palabra o la regex responsable. |
@@ -178,6 +271,7 @@ Tres comportamientos se ajustan por separado, cada uno en uno de estos modos:
 - “**Desactivado**”: no se filtra nada.
 - “**Lista negra**”: los servidores de la lista se rechazan, los demás pasan.
 - “**Lista blanca**”: solo pasan los servidores de la lista, todos los demás se rechazan.
+- “**Todas rechazadas**”, solo para las invitaciones: Discord rechaza cualquier invitación antes de su envío, sin tener en cuenta tus listas. Es la [regla ya preparada](#rules-catalog) “**Invitaciones**”.
 
 | Comportamiento | Qué ocurre si se rechaza |
 |---|---|
@@ -376,6 +470,10 @@ Los cambios se envían a Discord cuando guardas.
 Discord solo acepta un filtro de cada tipo por servidor. Si ya has ajustado uno en los ajustes del servidor, RaidProtect lo retoma con sus ajustes y su nombre: lo modifica, nunca lo sustituye.
 
 ## Preguntas frecuentes {#faq}
+
+### ¿Cómo bloquear los enlaces en mi servidor de Discord?
+
+En `/settings` > Protección > Automod > Enlaces, activa “**Bloquear enlaces**”, añade tus [dominios permitidos](#links-domains) y guarda. Para dejar pasar los enlaces y eliminar solo los peligrosos, activa mejor el [análisis de enlaces](#links-scan).
 
 ### ¿Mis socios pueden seguir compartiendo su invitación?
 

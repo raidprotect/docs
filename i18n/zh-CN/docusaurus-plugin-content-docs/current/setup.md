@@ -72,7 +72,7 @@ RaidProtect 通过两个命令进行配置：[`/setup`](#install) 是一次性�
 
 - **常规**：[语言](./language.md)、[消息命令](./guides/prefix.md)、[权限](./guides/prefix.md#permissions)、服务器时区和[角色层级](#hierarchy)。
 - **新成员**：[Auto RaidMode](./features/raid-mode.md)、[验证码](./features/captcha.md)、[账号最短注册时长](./features/onboarding.md#minage)、[自动角色](./features/onboarding.md#autorole)和[欢迎消息](./features/onboarding.md#welcome-message)。
-- **防护**：[DISCON](./features/discon.md)、[Antispam](./features/anti-spam.mdx)、[Automod](./features/automod.md)（[图片过滤器](./features/scam-images.md)、[其他服务器](./features/automod.md#servers)和[文件扩展名](./features/automod.md#files)）、[HoneyPot](./features/honeypot.md)、[预防性慢速模式](./features/slowmode.md)、[Authentification Manager](./features/authentication-manager.mdx) 和[私信锁定](./features/dm-lock.mdx)。
+- **防护**：[DISCON](./features/discon.md)、[Antispam](./features/anti-spam.mdx)、[Automod](./features/automod.md)（[图片过滤器](./features/scam-images.md)、[链接](./features/automod.md#links)、[其他服务器](./features/automod.md#servers)和[文件扩展名](./features/automod.md#files)）、[HoneyPot](./features/honeypot.md)、[预防性慢速模式](./features/slowmode.md)、[Authentification Manager](./features/authentication-manager.mdx) 和[私信锁定](./features/dm-lock.mdx)。
 - **管理**：[处罚](./features/sanctions.mdx)、[多账号](./features/alt-accounts.md)\*、日志、[举报](./features/reports.md)和[透明度](./features/transparency.md)。
 - **实用工具**：[标签角色](./features/tag-role.md)、[频道锁定重命名](./features/channel-lock.md)、[在勤角色](./features/moderation.mdx#onduty)和消息缓存。
 

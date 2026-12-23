@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "Automod RaidProtect mengatur AutoMod Discord (spam mention, spam, kata ditandai, kata-katamu sendiri, regex, dan aturan siap pakai, nama anggota) dan menghapus otomatis gambar penipuan, file dengan ekstensi yang ditolak, dan rujukan ke server Discord lain: undangan, pesan terusan, tautan kanal atau acara, dan tag server."
+description: "Automod RaidProtect mengatur AutoMod Discord (spam mention, spam, kata ditandai, kata-katamu sendiri, regex, dan aturan siap pakai, nama anggota), memindai tautan, dan menghapus otomatis gambar penipuan, file dengan ekstensi yang ditolak, dan rujukan ke server Discord lain: undangan, pesan terusan, tautan kanal atau acara, dan tag server."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 **Automod** RaidProtect mengumpulkan filter yang menghapus otomatis konten yang tidak diinginkan begitu konten itu diposting. Setiap filter punya sanksi sendiri untuk pengirim pesan.
 
-Filter ditampilkan dengan urutan Gambar, File, Pesan, Server lain, Profil anggota, lalu Filter Discord.
+Filter ditampilkan dengan urutan Gambar, File, Tautan, Pesan, Server lain, Profil anggota, lalu Filter Discord.
 
 Untuk membukanya:
 
@@ -73,6 +73,98 @@ Setiap pesan yang dihapus dicatat di [log moderasi](./moderation.mdx#logs) kamu,
 
 Di bagian bawah layar, klik "**Ubah**" di samping "**Pengecualian**" untuk memilih peran dan anggota yang filenya selalu lolos, maksimal 25 untuk setiap pemilih. Untuk sebuah kanal, lebih baik beri [aturan tersendiri](#files-channels).
 
+## 🌐 Tautan {#links}
+
+Layar **Tautan** mengumpulkan semua yang berkaitan dengan tautan yang dikirim di pesan: memblokirnya, memindainya, menyaring undangan, dan satu daftar domain yang diizinkan.
+
+Ada dua cara:
+
+- **[Blokir tautan](#links-block)**: semua tautan ditolak, kecuali yang kamu izinkan.
+- **[Pindai tautan](#links-scan)**: tautan tetap lolos, dan RaidProtect hanya menghapus yang bermasalah.
+
+Kamu bisa mengaktifkan keduanya: pemindaian lalu memeriksa apa yang diloloskan pemblokiran (peran dan kanal yang dikecualikan, domain yang diizinkan).
+
+Untuk membukanya, klik "**Atur**" di samping "**Tautan**" di Automod.
+
+<Settings start="links" />
+
+### Blokir tautan {#links-block}
+
+Discord menolak setiap pesan yang berisi tautan sebelum terkirim, kecuali tautan ke [domain yang diizinkan](#links-domains). Ini adalah [aturan siap pakai](#rules-catalog) "**Tautan**" di bagian Pesan: pengaturannya sama (pengecualian, pesan untuk pengirim, sanksi) dan aturan ini dikirim ke Discord saat kamu mengklik "**Simpan**".
+
+GIF dari pemilih Discord dihitung sebagai tautan. Tambahkan `tenor.com` ke domain yang diizinkan agar GIF lolos.
+
+### Pemindaian tautan {#links-scan}
+
+RaidProtect mengikuti setiap tautan yang dikirim sampai ke tujuannya, bahkan jika dipendekkan atau ditulis tanpa `https://`, lalu mencocokkannya dengan daftar situs berbahaya. Pesan yang diedit juga diperiksa. Pemindaian nonaktif secara default:
+
+1. Di layar Tautan, klik "**Atur**" di samping "**Pemindaian tautan**".
+2. Aktifkan dengan sakelar di kanan atas.
+3. Di "**Tautan yang dihapus**", centang apa yang dihapus RaidProtect.
+4. Di "**Tindakan**", pilih apa yang terjadi selanjutnya.
+
+<Settings start="linkScan" />
+
+| Jenis tautan | Isinya | Awalnya |
+| --- | --- | --- |
+| **Tautan berbahaya** | Phishing, penipuan, virus, atau IP logger, yang mencatat alamat IP anggota. | Dihapus |
+| **Tautan mencurigakan** | Meniru situs terkenal atau mengalihkan secara tidak wajar. Tanpa bukti: situsnya bisa saja jujur. | Dilaporkan |
+| **Situs dewasa** | Pornografi dan konten erotis. | Lolos |
+| **Situs mengerikan (gore)** | Kekerasan nyata dan luka. | Lolos |
+| **Judi** <span className="badge-premium">Premium</span> | Kasino dan taruhan daring. | Lolos |
+| **Situs kencan** <span className="badge-premium">Premium</span> | Tinder, Badoo, Meetic, dan situs kencan lainnya. | Lolos |
+| **Pembajakan** <span className="badge-premium">Premium</span> | Film, serial, gim, dan perangkat lunak yang dibagikan secara ilegal. | Lolos |
+| **Tautan pendek dan pengalihan** <span className="badge-premium">Premium</span> | bit.ly dan sejenisnya, atau tautan yang mengarah ke situs lain. | Lolos |
+
+Tautan berbahaya atau mencurigakan yang tidak kamu centang tetap dilaporkan ke timmu. Situs dewasa dan situs mengerikan tetap diizinkan di kanal 18+. Tautan pendek selalu diikuti: jika mengarah ke situs berbahaya, tautan itu diperlakukan sebagai tautan berbahaya, tanpa Premium.
+
+### Tindakan {#links-action}
+
+Tindakan ini berlaku untuk semua tautan yang dicentang:
+
+- "**Hanya hapus pesan**": pesan dihapus, tanpa sanksi.
+- "**Hapus dan kirim peringatan**": pesan dihapus, dan timmu memilih sanksi dari [peringatan](#links-alerts).
+- **Sebuah sanksi**: pesan dihapus dan pengirimnya otomatis dikenai sanksi, dengan durasi pilihanmu. Seorang anggota menerima paling banyak satu sanksi per menit.
+
+Pengirim pesan yang dihapus diberi tahu di kanal lewat pesan singkat, yang dihapus setelah 8 detik. Kamu bisa mematikannya di "**Peringatan**".
+
+### Peringatan {#links-alerts}
+
+Setiap peringatan adalah sebuah [laporan](./reports.md): isinya tautan, alamat yang dituju, dan alasannya. Timmu menanganinya, memilih sanksi, menghapus pesan dengan "**Hapus pesan**", atau meloloskan situs itu untuk seterusnya dengan "**Izinkan domain ini**".
+
+Menghapus pesan membutuhkan izin **Kelola Pesan**, mengizinkan domain membutuhkan **Kelola Server**.
+
+Peringatan masuk ke [kanal laporan](./reports.md#config-channel), atau ke log moderasi jika kamu tidak punya kanal itu. Klik "**Ubah**" di samping "**Peringatan**" untuk memilih kanal lain, peran yang di-mention, atau tidak me-mention siapa pun. Mention dikirim paling sering setiap 5 menit.
+
+### Domain yang diizinkan {#links-domains}
+
+Satu daftar berlaku untuk pemblokiran dan pemindaian, termasuk subdomain. Tulis domain seperti `example.com`, satu per baris atau dipisah dengan koma. Setiap perubahan langsung berlaku.
+
+Domain yang diizinkan tidak pernah dihapus oleh pemindaian. Jika domain itu ada di daftar situs berbahaya, kamu menerima peringatan. Jika domain itu mengalihkan ke situs lain, tujuannyalah yang diperiksa.
+
+**Batas:** 25 domain, 100 dengan [Premium](/id/premium).
+
+### Undangan {#links-invites}
+
+Undangan Discord diatur di [Server lain](#servers), dan layar Tautan menunjukkan bagaimana undangan itu ditangani. Saat "**Blokir tautan**" aktif:
+
+- jika Server lain menyaring undangan dengan sebuah daftar, pemblokiran meloloskannya dan daftarmu yang menentukan;
+- jika tidak, undangan diblokir seperti tautan lain.
+
+Opsi "**Blokir juga undangan**", di aturan Tautan, menolak semua undangan, termasuk yang diterima oleh daftarmu.
+
+### Uji tautan {#links-test}
+
+Di bagian bawah layar pemindaian, klik "**Uji tautan**" dan tempel alamatnya: RaidProtect mengikutinya dan memberi tahu apa yang akan dilakukannya, tanpa menghapus apa pun.
+
+### Pengecualian {#links-ignored}
+
+Secara default, pemindaian tidak memeriksa timmu (izin **Kelola Server** atau **Kelola Pesan**) maupun bot. Di "**Pengecualian**", kamu bisa menyertakan mereka, kecuali pemilik server, dan memilih kanal, peran, dan anggota yang tautannya selalu lolos. Bot tidak pernah dikenai sanksi, hanya pesannya yang dihapus.
+
+### Pengaturan lanjutan <span className="badge-premium">Premium</span> {#links-advanced}
+
+Dengan [Premium](/id/premium), setiap jenis tautan punya tindakannya sendiri: laporkan, hapus, hapus dan beri peringatan, atau hapus dan beri sanksi. Kamu juga memilih tema yang diizinkan di kanal 18+.
+
 ## ✉️ Pesan {#rules}
 
 Aturan **Pesan** memblokir kata, regex, atau [aturan siap pakai](#rules-catalog) RaidProtect di dalam pesan. Seperti [Filter Discord](#discord), aturan ini berjalan lewat AutoMod Discord: pesan diblokir sebelum terkirim.
@@ -104,11 +196,12 @@ RaidProtect menulis dan merawat aturan ini untukmu:
 
 | Aturan | Yang diblokir |
 | --- | --- |
-| **Emoji bawaan** | Emoji Unicode (😀, 🎉…), termasuk bendera. Emoji kustom server tetap lolos. |
+| **Emoji bawaan** | Emoji Unicode (😀, 🎉…), termasuk bendera. Emoji kustom server tetap lolos, begitu juga emoji yang kamu tambahkan di "**Emoji yang diizinkan**". |
 | **Aksara yang diizinkan** | Pesan yang ditulis dengan aksara selain yang dipilih (Latin, Sirilik, Yunani, Ibrani, Arab, Korea, Jepang, Tionghoa, Thai, India). Angka, tanda baca, dan emoji selalu lolos. |
 | **Zalgo** | Teks yang dipenuhi tanda aksen bertumpuk, yang meluber ke pesan di sekitarnya. |
 | **Karakter tak terlihat** | Spasi tak terlihat yang dipakai untuk mengakali filter atau mengirim pesan kosong. |
-| **Tautan** | Pesan yang berisi tautan, termasuk tautan tersamar dan tautan yang ditulis tanpa `https://` ke ekstensi domain yang paling sering dipakai penipuan (`.top`, `.cfd`, `.sbs`, `.xin`…). GIF dari pemilih dan tautan Discord juga termasuk: tambahkan `*tenor.com*` atau `*discord.com/channels*` ke kata yang diizinkan agar lolos. |
+| **Tautan** | Pesan yang berisi tautan, termasuk tautan tersamar dan tautan yang ditulis tanpa `https://` ke ekstensi domain yang paling sering dipakai penipuan (`.top`, `.cfd`, `.sbs`, `.xin`…). Aturan ini juga bisa diaktifkan dari layar [Tautan](#links-block) dan mengikuti [domain yang diizinkan](#links-domains). |
+| **Undangan** | Semua undangan Discord, kecuali alamat khusus servermu. Aturan ini juga aktif lewat mode "**Semua ditolak**" di [Server lain](#servers-working). |
 | **Format teks** | Format yang dipilih: judul besar, teks kecil, kutipan, daftar, blok kode, spoiler, tautan tersamar. |
 
 Saat sebuah aturan punya versi baru, baris "**Versi**"-nya memberi tahu. Tanpa Premium, klik "**Perbarui**". Dengan [Premium](/id/premium), aturan itu beralih sendiri ke versi terbaru.
@@ -119,7 +212,7 @@ Klik sebuah aturan di "**Ubah sebuah aturan…**" untuk mengatur:
 
 | Pengaturan | Efek |
 | --- | --- |
-| "**Kata yang diizinkan & Pengecualian**" | Kata yang diizinkan tidak pernah memicu aturan, meskipun berisi kata yang diblokir: paling banyak 100, masing-masing paling banyak 60 karakter, wildcard `*` diterima. Pengecualian adalah peran serta kanal atau kategori (masing-masing paling banyak 25) yang pesannya lolos. Sebuah kategori mencakup semua kanalnya. Discord menerima 20 peran per aturan: lebih dari itu, aturan harus [diterapkan oleh RaidProtect](#rules-raidprotect). Satu anggota saja tidak bisa dikecualikan. |
+| "**Kata yang diizinkan & Pengecualian**" | Kata yang diizinkan tidak pernah memicu aturan, meskipun berisi kata yang diblokir: paling banyak 100, masing-masing paling banyak 60 karakter, wildcard `*` diterima. Aturan Zalgo, Karakter tak terlihat, dan Format teks tidak memilikinya. Pengecualian adalah peran serta kanal atau kategori (masing-masing paling banyak 25) yang pesannya lolos. Sebuah kategori mencakup semua kanalnya. Discord menerima 20 peran per aturan: lebih dari itu, aturan harus [diterapkan oleh RaidProtect](#rules-raidprotect). Satu anggota saja tidak bisa dikecualikan. |
 | "**Nama, pesan, dan alasan**" | Nama aturan, pesan yang ditampilkan kepada pengirim pesan yang diblokir sebagai ganti pesan Discord, dan alasan yang disertakan pada sanksi. Pesan khusus untuk aturan memakan satu dari 6 aturan Discord, yang hanya dibagi dengan aturan yang memiliki pesan yang sama. |
 | "**Sanksi**" | Sanksi RaidProtect yang dijatuhkan saat aturan memblokir pesan. Aturan baru dimulai dengan timeout 10 menit. "**Tidak ada, hanya pesan diblokir**" tidak menjatuhkan sanksi. Kalau beberapa aturan memblokir pesan yang sama, sanksi terberat yang diterapkan. |
 | "**Contoh**" | Pesan yang harus diblokir aturan, dan pesan lain yang mirip yang harus diloloskan. Paling banyak 10 di setiap daftar. Saat pesan yang harus diloloskan malah diblokir, layar menyebutkan kata atau regex penyebabnya. |
@@ -178,6 +271,7 @@ Tiga perilaku diatur secara terpisah, masing-masing dengan salah satu mode berik
 - "**Nonaktif**": tidak ada yang disaring.
 - "**Daftar hitam**": server dalam daftar ditolak, yang lain lolos.
 - "**Daftar putih**": hanya server dalam daftar yang lolos, semua yang lain ditolak.
+- "**Semua ditolak**", hanya untuk undangan: Discord menolak setiap undangan sebelum terkirim, tanpa memperhitungkan daftarmu. Ini adalah [aturan siap pakai](#rules-catalog) "**Undangan**".
 
 | Perilaku | Yang terjadi jika ditolak |
 |---|---|
@@ -376,6 +470,10 @@ Perubahan dikirim ke Discord saat kamu menyimpan.
 Discord hanya menerima satu filter per jenis di setiap server. Jika kamu sudah mengatur salah satunya di pengaturan server, RaidProtect mengambilnya beserta pengaturan dan namanya: ia mengubahnya, tidak pernah menggantinya.
 
 ## Pertanyaan yang sering diajukan {#faq}
+
+### Bagaimana cara memblokir tautan di server Discord saya?
+
+Di `/settings` > Perlindungan > Automod > Tautan, aktifkan "**Blokir tautan**", tambahkan [domain yang diizinkan](#links-domains), lalu simpan. Untuk meloloskan tautan dan hanya menghapus yang berbahaya, aktifkan [pemindaian tautan](#links-scan) sebagai gantinya.
 
 ### Apakah partnerku tetap bisa membagikan undangannya?
 

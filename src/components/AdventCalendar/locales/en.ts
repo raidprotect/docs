@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "When Discord's slots are full, RaidProtect [runs your rules itself](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect checks links",
+      items: [
+        "[Link scanning](/docs/features/automod#links-scan) follows every link to its destination and compares it with lists of malicious sites.",
+        "Dangerous, suspicious, adult or shocking links: [delete them, alert your team or sanction](/docs/features/automod#links-action).",
+        "Not sure about a link? Paste it into [Test a link](/docs/features/automod#links-test) to find out what RaidProtect would do with it.",
+        "A [`/display`](/docs/features/display#plain) panel can be shown without a container, to blend into your channel.",
+      ],
+    },
   },
 };
 

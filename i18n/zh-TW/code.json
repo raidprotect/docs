@@ -9123,5 +9123,566 @@
   },
   "press.contact.cta": {
     "message": "預約通話"
+  },
+  "mockup.v2.automod.description": {
+    "message": "自動刪除不當訊息的過濾器，例如已知的詐騙圖片。每個過濾器都有自己對發布者的處罰。"
+  },
+  "mockup.v2.automod.links.actions.alert": {
+    "message": "發出警示"
+  },
+  "mockup.v2.automod.links.actions.alertDescription": {
+    "message": "訊息保留，並向您的警示頻道發送警示。"
+  },
+  "mockup.v2.automod.links.actions.delete": {
+    "message": "刪除"
+  },
+  "mockup.v2.automod.links.actions.deleteAlert": {
+    "message": "刪除並警示"
+  },
+  "mockup.v2.automod.links.actions.deleteAlertDescription": {
+    "message": "刪除訊息，由您的團隊在警示中選擇處罰。"
+  },
+  "mockup.v2.automod.links.actions.deleteDescription": {
+    "message": "刪除訊息，不處罰。"
+  },
+  "mockup.v2.automod.links.actions.sanction": {
+    "message": "刪除並處罰"
+  },
+  "mockup.v2.automod.links.actions.sanctionDescription": {
+    "message": "刪除訊息，並對發送者執行清單下方選擇的處罰。"
+  },
+  "mockup.v2.automod.links.advanced.adultAllowed": {
+    "message": "18+ 頻道中允許。"
+  },
+  "mockup.v2.automod.links.advanced.adultDescription": {
+    "message": "勾選的主題在年齡限制頻道中不會被刪除，也不會發出警示。"
+  },
+  "mockup.v2.automod.links.advanced.adultLabel": {
+    "message": "在 18+ 頻道中允許"
+  },
+  "mockup.v2.automod.links.advanced.adultPlaceholder": {
+    "message": "未允許任何主題"
+  },
+  "mockup.v2.automod.links.advanced.adultValue": {
+    "message": "在 18+ 頻道中允許：{list}"
+  },
+  "mockup.v2.automod.links.advanced.description": {
+    "message": "選擇每種連結的處理方式。不在任何清單中的連結會放行。"
+  },
+  "mockup.v2.automod.links.advanced.hint": {
+    "message": "為每種連結設定動作，以及 18+ 頻道中允許的主題。"
+  },
+  "mockup.v2.automod.links.advanced.name": {
+    "message": "進階設定"
+  },
+  "mockup.v2.automod.links.advanced.placeholder": {
+    "message": "無連結"
+  },
+  "mockup.v2.automod.links.advanced.premiumRequired": {
+    "message": "{icon} 刪除短網址以及賭博、交友或盜版網站，以及為每種連結分別設定，需要 Premium。危險或可疑連結以及成人或驚悚網站仍可免費處理，即使藏在重新導向之後。"
+  },
+  "mockup.v2.automod.links.advanced.title": {
+    "message": "進階設定"
+  },
+  "mockup.v2.automod.links.alerts.channelDescription": {
+    "message": "留空：使用檢舉頻道，否則使用管理紀錄，不提及任何人。"
+  },
+  "mockup.v2.automod.links.alerts.channelField": {
+    "message": "警示頻道"
+  },
+  "mockup.v2.automod.links.alerts.from.reports": {
+    "message": "頻道：{channel}（檢舉頻道）"
+  },
+  "mockup.v2.automod.links.alerts.mention": {
+    "message": "提及：{mention}"
+  },
+  "mockup.v2.automod.links.alerts.mentionField": {
+    "message": "其他提及"
+  },
+  "mockup.v2.automod.links.alerts.name": {
+    "message": "警示"
+  },
+  "mockup.v2.automod.links.alerts.noneOption": {
+    "message": "不提及任何人"
+  },
+  "mockup.v2.automod.links.alerts.noticeDescription": {
+    "message": "在頻道中發送一則簡短訊息，8 秒後刪除"
+  },
+  "mockup.v2.automod.links.alerts.noticeField": {
+    "message": "訊息遭刪除時"
+  },
+  "mockup.v2.automod.links.alerts.noticeOption": {
+    "message": "通知該成員"
+  },
+  "mockup.v2.automod.links.alerts.notified": {
+    "message": "訊息遭刪除的成員會在該頻道中收到通知。"
+  },
+  "mockup.v2.automod.links.alerts.roleDescription": {
+    "message": "留空：沿用檢舉的提及設定。每 5 分鐘最多提及一次。"
+  },
+  "mockup.v2.automod.links.alerts.roleField": {
+    "message": "要提及的身分組"
+  },
+  "mockup.v2.automod.links.block.description": {
+    "message": "封鎖含有連結的訊息，您允許的網域除外。選擇器中的 GIF 也算連結：允許 `tenor.com` 即可放行 GIF。"
+  },
+  "mockup.v2.automod.links.block.hint": {
+    "message": "Discord 會拒絕任何含有連結的訊息，您允許的網域除外。這是訊息的「連結」規則。"
+  },
+  "mockup.v2.automod.links.block.invites.blocked": {
+    "message": "連「其他伺服器」清單接受的邀請也一併封鎖。"
+  },
+  "mockup.v2.automod.links.block.invites.left": {
+    "message": "「其他伺服器」會依您的清單處理邀請：此規則不會封鎖它們。"
+  },
+  "mockup.v2.automod.links.block.invites.name": {
+    "message": "一併封鎖邀請"
+  },
+  "mockup.v2.automod.links.block.invites.unsorted": {
+    "message": "若要接受部分邀請，請啟用「其他伺服器」並選擇一份清單：此規則就不再封鎖它們。"
+  },
+  "mockup.v2.automod.links.block.name": {
+    "message": "封鎖連結"
+  },
+  "mockup.v2.automod.links.deleted.alerted": {
+    "message": "勾選 RaidProtect 要刪除的類型。僅發出警示而不刪除：{list}。"
+  },
+  "mockup.v2.automod.links.deleted.name": {
+    "message": "已刪除的連結"
+  },
+  "mockup.v2.automod.links.deleted.placeholder": {
+    "message": "未刪除任何連結"
+  },
+  "mockup.v2.automod.links.description": {
+    "message": "有兩種做法：封鎖所有連結（您允許的除外），或放行連結而只刪除危險的。兩者並用時，分析只檢查封鎖所放行的連結。"
+  },
+  "mockup.v2.automod.links.domains.description": {
+    "message": "每行一個或以逗號分隔，最多 {max} 個。其子網域也會放行。"
+  },
+  "mockup.v2.automod.links.domains.field": {
+    "message": "允許的網域"
+  },
+  "mockup.v2.automod.links.domains.hint": {
+    "message": "同時適用於封鎖與分析，含子網域。每次修改會立即生效。"
+  },
+  "mockup.v2.automod.links.domains.modalHint": {
+    "message": "「封鎖連結」會放行這些網域，連結分析也絕不會刪除它們。若其中之一列於惡意網站清單，您會收到警示；若它重新導向到別處，則會檢查其目的地。"
+  },
+  "mockup.v2.automod.links.domains.name": {
+    "message": "允許的網域（{count}）"
+  },
+  "mockup.v2.automod.links.groups.danger.hint": {
+    "message": "網路釣魚、詐騙、病毒，或 IP logger（Grabify…），會記錄成員的 IP 位址。"
+  },
+  "mockup.v2.automod.links.groups.danger.name": {
+    "message": "危險連結"
+  },
+  "mockup.v2.automod.links.groups.dating.hint": {
+    "message": "Tinder、Badoo、Meetic 及其他交友網站。"
+  },
+  "mockup.v2.automod.links.groups.dating.name": {
+    "message": "交友網站"
+  },
+  "mockup.v2.automod.links.groups.gambling.hint": {
+    "message": "線上賭場與投注。"
+  },
+  "mockup.v2.automod.links.groups.gambling.name": {
+    "message": "賭博"
+  },
+  "mockup.v2.automod.links.groups.gore.hint": {
+    "message": "真實暴力、傷口。"
+  },
+  "mockup.v2.automod.links.groups.gore.name": {
+    "message": "驚悚網站（血腥）"
+  },
+  "mockup.v2.automod.links.groups.nsfw.hint": {
+    "message": "色情與情色內容。"
+  },
+  "mockup.v2.automod.links.groups.nsfw.name": {
+    "message": "成人網站"
+  },
+  "mockup.v2.automod.links.groups.piracy.hint": {
+    "message": "非法分享的電影、影集、遊戲與軟體。"
+  },
+  "mockup.v2.automod.links.groups.piracy.name": {
+    "message": "盜版"
+  },
+  "mockup.v2.automod.links.groups.shortener.hint": {
+    "message": "bit.ly 等，或導向其他網站的連結。無論是否勾選，一律追蹤並檢查。"
+  },
+  "mockup.v2.automod.links.groups.shortener.name": {
+    "message": "短網址與重新導向"
+  },
+  "mockup.v2.automod.links.groups.suspect.hint": {
+    "message": "仿冒知名網站或異常重新導向。無確證：正常網站也可能被歸入此類。"
+  },
+  "mockup.v2.automod.links.groups.suspect.name": {
+    "message": "可疑連結"
+  },
+  "mockup.v2.automod.links.hint": {
+    "message": "與訊息中發布的連結有關的一切設定。"
+  },
+  "mockup.v2.automod.links.invites.allowlist": {
+    "message": "僅限白名單中的伺服器"
+  },
+  "mockup.v2.automod.links.invites.blockedByLinks": {
+    "message": "與其他連結一併封鎖"
+  },
+  "mockup.v2.automod.links.invites.hint": {
+    "message": "請在「其他伺服器」中設定：黑名單、白名單或全部拒絕。"
+  },
+  "mockup.v2.automod.links.invites.hints.blocked": {
+    "message": "「封鎖連結」會攔下它們。若要接受部分邀請，請啟用「其他伺服器」並選擇一份清單。"
+  },
+  "mockup.v2.automod.links.invites.hints.sorted": {
+    "message": "「封鎖連結」會放行它們：「其他伺服器」會依您的清單處理。"
+  },
+  "mockup.v2.automod.links.invites.name": {
+    "message": "邀請"
+  },
+  "mockup.v2.automod.links.invites.off": {
+    "message": "全部接受"
+  },
+  "mockup.v2.automod.links.name": {
+    "message": "連結"
+  },
+  "mockup.v2.automod.links.options.botsDescription": {
+    "message": "機器人與 Webhook 的訊息，一律不處罰"
+  },
+  "mockup.v2.automod.links.options.botsOption": {
+    "message": "機器人"
+  },
+  "mockup.v2.automod.links.options.label": {
+    "message": "一併檢查"
+  },
+  "mockup.v2.automod.links.options.none": {
+    "message": "不會檢查您的團隊和機器人。"
+  },
+  "mockup.v2.automod.links.options.staffDescription": {
+    "message": "可管理伺服器或訊息的成員，擁有者除外"
+  },
+  "mockup.v2.automod.links.options.staffOption": {
+    "message": "您的團隊"
+  },
+  "mockup.v2.automod.links.sanction.alert": {
+    "message": "刪除並發送警示"
+  },
+  "mockup.v2.automod.links.sanction.alertDescription": {
+    "message": "由您的團隊在警示中選擇處罰。"
+  },
+  "mockup.v2.automod.links.sanction.field": {
+    "message": "動作"
+  },
+  "mockup.v2.automod.links.sanction.hint": {
+    "message": "RaidProtect 對上方勾選的連結執行的動作。每位成員每分鐘最多受到一次處罰。"
+  },
+  "mockup.v2.automod.links.sanction.none": {
+    "message": "僅刪除訊息"
+  },
+  "mockup.v2.automod.links.sanction.placeholder": {
+    "message": "選擇動作"
+  },
+  "mockup.v2.automod.links.scan.description": {
+    "message": "RaidProtect 會追蹤每個發布的連結（即使是短網址或省略了「https://」的連結），並與惡意網站清單比對。您的團隊和機器人發布的連結不會檢查，除非您在例外設定中另行選擇。"
+  },
+  "mockup.v2.automod.links.scan.hint": {
+    "message": "追蹤每個連結直到最終目的地，並與惡意網站清單比對。"
+  },
+  "mockup.v2.automod.links.scan.name": {
+    "message": "連結分析"
+  },
+  "mockup.v2.automod.links.scan.reach.left": {
+    "message": "「封鎖連結」已啟用：分析只檢查它放行的連結（例外的身分組與頻道、允許的網域）。"
+  },
+  "mockup.v2.automod.links.scan.title": {
+    "message": "連結分析"
+  },
+  "mockup.v2.automod.links.short": {
+    "message": "封鎖、分析、邀請與允許的網域"
+  },
+  "mockup.v2.automod.links.test.button": {
+    "message": "測試連結"
+  },
+  "mockup.v2.automod.links.test.description": {
+    "message": "RaidProtect 會追蹤該連結並告訴您它會如何處理，但不會刪除任何內容。"
+  },
+  "mockup.v2.automod.links.test.field": {
+    "message": "連結"
+  },
+  "mockup.v2.automod.links.test.title": {
+    "message": "測試連結"
+  },
+  "mockup.v2.automod.links.title": {
+    "message": "連結"
+  },
+  "mockup.v2.automod.rules.delete": {
+    "message": "刪除規則"
+  },
+  "mockup.v2.automod.rules.exceptions.hintRoles": {
+    "message": "被豁免的身分組與頻道中的訊息會放行。"
+  },
+  "mockup.v2.automod.rules.exceptions.name": {
+    "message": "例外"
+  },
+  "mockup.v2.automod.rules.exceptions.none": {
+    "message": "無"
+  },
+  "mockup.v2.automod.rules.name": {
+    "message": "訊息"
+  },
+  "mockup.v2.automod.rules.placement.discord": {
+    "message": "Discord，規則「{rule}」"
+  },
+  "mockup.v2.automod.rules.placement.hint.discord": {
+    "message": "Discord 會在訊息送出前將其封鎖。"
+  },
+  "mockup.v2.automod.rules.placement.hint.off": {
+    "message": "啟用後，儲存時會送往 Discord。"
+  },
+  "mockup.v2.automod.rules.placement.off": {
+    "message": "已停用"
+  },
+  "mockup.v2.automod.rules.sanction.field": {
+    "message": "處罰"
+  },
+  "mockup.v2.automod.rules.sanction.hint": {
+    "message": "規則封鎖訊息時施加。"
+  },
+  "mockup.v2.automod.rules.sanction.none": {
+    "message": "無，僅封鎖訊息"
+  },
+  "mockup.v2.automod.rules.sanction.placeholder": {
+    "message": "選擇處罰"
+  },
+  "mockup.v2.automod.rules.texts.hint": {
+    "message": "規則專屬的訊息會多占用一條 Discord 規則，只與訊息相同的規則共用。"
+  },
+  "mockup.v2.automod.rules.texts.messageDefault": {
+    "message": "訊息：使用 Discord 的預設訊息"
+  },
+  "mockup.v2.automod.rules.texts.name": {
+    "message": "名稱、訊息與原因"
+  },
+  "mockup.v2.automod.rules.texts.reasonDefault": {
+    "message": "原因：規則名稱"
+  },
+  "mockup.v2.automod.servers.add.option": {
+    "message": "新增伺服器"
+  },
+  "mockup.v2.automod.servers.add.optionDescription": {
+    "message": "貼上一個或多個邀請"
+  },
+  "mockup.v2.automod.servers.description": {
+    "message": "針對指向其他伺服器的訊息：邀請、轉發訊息或頻道連結、顯示的伺服器標籤。每種情況都可拒絕特定伺服器（黑名單），或只接受特定伺服器（白名單）。您的伺服器一律放行，您的團隊也不會被針對。"
+  },
+  "mockup.v2.automod.servers.duration.placeholder": {
+    "message": "處罰時長"
+  },
+  "mockup.v2.automod.servers.ignored.field": {
+    "message": "忽略的頻道和類別"
+  },
+  "mockup.v2.automod.servers.ignored.hint": {
+    "message": "包含討論串；類別對其下所有頻道生效。最多 25 個。"
+  },
+  "mockup.v2.automod.servers.ignored.name": {
+    "message": "例外"
+  },
+  "mockup.v2.automod.servers.ignored.placeholder": {
+    "message": "選擇頻道或類別"
+  },
+  "mockup.v2.automod.servers.ignored.rolesField": {
+    "message": "忽略的身分組"
+  },
+  "mockup.v2.automod.servers.ignored.rolesHint": {
+    "message": "擁有這些身分組之一的成員，其訊息會被放行。最多 25 個。"
+  },
+  "mockup.v2.automod.servers.ignored.rolesPlaceholder": {
+    "message": "選擇身分組"
+  },
+  "mockup.v2.automod.servers.ignored.short": {
+    "message": "此規則放行的頻道、身分組和成員。"
+  },
+  "mockup.v2.automod.servers.ignored.summary": {
+    "message": "{channels} 個頻道，{roles} 個身分組，{users} 名成員"
+  },
+  "mockup.v2.automod.servers.ignored.title": {
+    "message": "例外"
+  },
+  "mockup.v2.automod.servers.ignored.usersField": {
+    "message": "忽略的成員"
+  },
+  "mockup.v2.automod.servers.ignored.usersHint": {
+    "message": "這些成員的訊息會被放行。最多 25 個。"
+  },
+  "mockup.v2.automod.servers.ignored.usersPlaceholder": {
+    "message": "選擇成員"
+  },
+  "mockup.v2.automod.servers.kinds.forward.allowlist": {
+    "message": "刪除來自白名單以外任何伺服器的轉發訊息與頻道、活動連結"
+  },
+  "mockup.v2.automod.servers.kinds.forward.blocklist": {
+    "message": "刪除來自黑名單伺服器的轉發訊息與頻道、活動連結"
+  },
+  "mockup.v2.automod.servers.kinds.forward.name": {
+    "message": "轉發訊息、頻道或活動連結"
+  },
+  "mockup.v2.automod.servers.kinds.forward.off": {
+    "message": "轉發訊息與頻道、活動連結可通過"
+  },
+  "mockup.v2.automod.servers.kinds.link.all": {
+    "message": "Discord 在送出前拒絕所有邀請，不論您的清單內容"
+  },
+  "mockup.v2.automod.servers.kinds.link.allowlist": {
+    "message": "刪除指向白名單以外任何伺服器的邀請"
+  },
+  "mockup.v2.automod.servers.kinds.link.blocklist": {
+    "message": "刪除指向黑名單伺服器的邀請"
+  },
+  "mockup.v2.automod.servers.kinds.link.name": {
+    "message": "邀請"
+  },
+  "mockup.v2.automod.servers.kinds.link.off": {
+    "message": "邀請可通過"
+  },
+  "mockup.v2.automod.servers.kinds.tag.allowlist": {
+    "message": "隔離帶有白名單以外任何標籤的成員"
+  },
+  "mockup.v2.automod.servers.kinds.tag.blocklist": {
+    "message": "隔離帶有黑名單伺服器標籤的成員"
+  },
+  "mockup.v2.automod.servers.kinds.tag.name": {
+    "message": "顯示的伺服器標籤"
+  },
+  "mockup.v2.automod.servers.kinds.tag.off": {
+    "message": "不監控伺服器標籤"
+  },
+  "mockup.v2.automod.servers.lists.allow": {
+    "message": "白名單（{count}）"
+  },
+  "mockup.v2.automod.servers.lists.allowlistPlaceholder": {
+    "message": "白名單：新增或移除"
+  },
+  "mockup.v2.automod.servers.lists.block": {
+    "message": "黑名單（{count}）"
+  },
+  "mockup.v2.automod.servers.lists.blocklistPlaceholder": {
+    "message": "黑名單：新增或移除"
+  },
+  "mockup.v2.automod.servers.lists.description": {
+    "message": "每個設為使用名單的行為所拒絕（黑名單）與接受（白名單）的伺服器。可透過邀請或 ID 新增伺服器。"
+  },
+  "mockup.v2.automod.servers.lists.extra": {
+    "message": "另有 {count} 個伺服器"
+  },
+  "mockup.v2.automod.servers.lists.extraPremium": {
+    "message": "高級版：多 {count} 個名額"
+  },
+  "mockup.v2.automod.servers.lists.name": {
+    "message": "名單"
+  },
+  "mockup.v2.automod.servers.lists.short": {
+    "message": "被拒絕或接受的伺服器、已驗證、小型與大型伺服器、18+ 及私人邀請。"
+  },
+  "mockup.v2.automod.servers.lists.summary": {
+    "message": "黑名單：{block} · 白名單：{allow}"
+  },
+  "mockup.v2.automod.servers.lists.title": {
+    "message": "伺服器名單"
+  },
+  "mockup.v2.automod.servers.modes.all": {
+    "message": "全部拒絕"
+  },
+  "mockup.v2.automod.servers.modes.allowlist": {
+    "message": "白名單"
+  },
+  "mockup.v2.automod.servers.modes.blocklist": {
+    "message": "黑名單"
+  },
+  "mockup.v2.automod.servers.modes.off": {
+    "message": "停用"
+  },
+  "mockup.v2.automod.servers.modes.placeholder": {
+    "message": "選擇模式"
+  },
+  "mockup.v2.automod.servers.name": {
+    "message": "其他伺服器"
+  },
+  "mockup.v2.automod.servers.private.name": {
+    "message": "好友和私人群組邀請"
+  },
+  "mockup.v2.automod.servers.private.placeholder": {
+    "message": "好友和群組邀請"
+  },
+  "mockup.v2.automod.servers.private.premiumOption": {
+    "message": "與伺服器邀請分開處理"
+  },
+  "mockup.v2.automod.servers.refuseAll.byLinks": {
+    "message": "「封鎖連結」（Automod › 連結）已攔下邀請。若要接受部分邀請，請選擇一份清單並啟用此過濾器。"
+  },
+  "mockup.v2.automod.servers.sanction.field": {
+    "message": "被刪除訊息的處罰"
+  },
+  "mockup.v2.automod.servers.sanction.hint": {
+    "message": "每則被拒絕的訊息都會被刪除；每位成員每分鐘最多受到一次處罰。顯示被拒絕的標籤會被隔離，移除標籤後立即解除。"
+  },
+  "mockup.v2.automod.servers.sanction.none": {
+    "message": "僅刪除訊息"
+  },
+  "mockup.v2.automod.servers.sanction.placeholder": {
+    "message": "選擇處罰"
+  },
+  "mockup.v2.automod.servers.switches.adult.detail": {
+    "message": "指向被 Discord 標記為 18+ 的伺服器的邀請，不計入名單。"
+  },
+  "mockup.v2.automod.servers.switches.adult.name": {
+    "message": "18+ 伺服器"
+  },
+  "mockup.v2.automod.servers.switches.excluded": {
+    "message": "未納入"
+  },
+  "mockup.v2.automod.servers.switches.include": {
+    "message": "納入"
+  },
+  "mockup.v2.automod.servers.switches.large.detailFree": {
+    "message": "指向成員多於 {members} 人的伺服器的邀請（高級版 {icon} 可自訂），不計入名單。"
+  },
+  "mockup.v2.automod.servers.switches.large.name": {
+    "message": "成員多於 {members} 人的伺服器"
+  },
+  "mockup.v2.automod.servers.switches.small.detailFree": {
+    "message": "指向成員少於 {members} 人的伺服器的邀請（高級版 {icon} 可自訂），不計入名單。"
+  },
+  "mockup.v2.automod.servers.switches.small.name": {
+    "message": "成員少於 {members} 人的伺服器"
+  },
+  "mockup.v2.automod.servers.switches.verified.detail": {
+    "message": "指向 Discord 已驗證伺服器（品牌、發行商、創作者）及其官方伺服器的邀請，不計入名單。"
+  },
+  "mockup.v2.automod.servers.switches.verified.name": {
+    "message": "已驗證伺服器"
+  },
+  "mockup.v2.automod.servers.title": {
+    "message": "對其他伺服器的引用"
+  },
+  "mockup.v2.state.enabledFeminine": {
+    "message": "已啟用"
+  },
+  "mockup.v2.state.disabledFeminine": {
+    "message": "已停用"
+  },
+  "mockup.v2.servers.sample.ads": {
+    "message": "廣告伺服器"
+  },
+  "mockup.v2.servers.sample.partner": {
+    "message": "合作夥伴伺服器"
+  },
+  "premium.compare.row.linkDomains": {
+    "message": "允許的網域（「連結」畫面）"
+  },
+  "premium.compare.row.linkThemes": {
+    "message": "刪除短網址以及賭博、交友或盜版網站"
+  },
+  "premium.compare.row.linkActions": {
+    "message": "每種連結類型各自的動作"
   }
 }

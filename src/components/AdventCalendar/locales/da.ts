@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "Når pladserne hos Discord er fyldt op, [anvender RaidProtect selv dine regler](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect kontrollerer links",
+      items: [
+        "[Linkanalysen](/docs/features/automod#links-scan) følger hvert link til dets destination og sammenligner det med lister over ondsindede sider.",
+        "Farlige, mistænkelige eller chokerende links eller links til voksensider: [slet dem, giv dit team besked, eller sanktionér](/docs/features/automod#links-action).",
+        "I tvivl? Indsæt et link i [Test et link](/docs/features/automod#links-test) for at se, hvad RaidProtect ville gøre ved det.",
+        "Et [`/display`](/docs/features/display#plain)-panel kan vises uden container, så det falder i ét med din kanal.",
+      ],
+    },
   },
 };
 

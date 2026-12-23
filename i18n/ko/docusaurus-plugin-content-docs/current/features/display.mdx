@@ -43,6 +43,10 @@ import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 - **제재 확인**: 멤버가 자신의 제재를 바로 확인할 수 있는 “**내 제재 보기**” 버튼을 추가해요.
 - **신고**: 사용자를 빠르게 신고할 수 있는 “**멤버 신고**” 버튼을 추가해요.
 
+### 컨테이너 없이 표시 {#plain}
+
+테두리와 색 막대 없이 패널이 채널에 자연스럽게 어우러지게 하려면, 패널을 만들거나 수정할 때 “**컨테이너 없이 표시**”를 체크하세요. 공개 패널이든 운영진 패널이든 그 패널에만 적용돼요.
+
 {/* TODO: /display public 스크린샷 추가 */}
 
 ## 📌 예약된 슬롯 {#reserved-slot}
@@ -86,7 +90,7 @@ import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
 `/display public` 또는 `/display staff` 메뉴에서, 사용 중인 슬롯마다 “...” 메뉴가 있고, 다음을 할 수 있어요.
 
-- **수정**: 패널의 채널, 콘텐츠, 기능을 바꿔요.
+- **수정**: 패널의 채널, 콘텐츠, 기능, [컨테이너 없는 표시](#plain)를 바꿔요.
 - **삭제**: 채널에서 패널을 제거하고 슬롯을 비워요.
 
 예약된 슬롯(감옥, DISCON)의 채널은 해당 모듈에서 바꿔요.

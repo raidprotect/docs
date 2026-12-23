@@ -1,13 +1,13 @@
 ---
 title: Automod
-description: "Der Automod von RaidProtect stellt den AutoMod von Discord ein (Erwähnungsspam, Spam, markierte Wörter, Ihre eigenen Wörter, Regex, fertige Regeln, Namen der Mitglieder) und entfernt automatisch Betrugsbilder, Dateien mit abgelehnten Endungen und Verweise auf andere Discord-Server: Einladungen, weitergeleitete Nachrichten, Kanal- oder Event-Links und Server-Tags."
+description: "Der Automod von RaidProtect stellt den AutoMod von Discord ein (Erwähnungsspam, Spam, markierte Wörter, Ihre eigenen Wörter, Regex, fertige Regeln, Namen der Mitglieder), analysiert Links und entfernt automatisch Betrugsbilder, Dateien mit abgelehnten Endungen und Verweise auf andere Discord-Server: Einladungen, weitergeleitete Nachrichten, Kanal- oder Event-Links und Server-Tags."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 Der **Automod** von RaidProtect bündelt die Filter, die unerwünschte Inhalte automatisch entfernen, sobald sie gepostet werden. Jeder Filter hat seine eigene Sanktion für den Autor der Nachricht.
 
-Die Filter werden in der Reihenfolge Bilder, Dateien, Nachrichten, Andere Server, Mitgliederprofile, dann Filter von Discord angezeigt.
+Die Filter werden in der Reihenfolge Bilder, Dateien, Links, Nachrichten, Andere Server, Mitgliederprofile, dann Filter von Discord angezeigt.
 
 So öffnen Sie ihn:
 
@@ -73,6 +73,98 @@ Jede gelöschte Nachricht wird in Ihren [Moderationslogs](./moderation.mdx#logs)
 
 Klicken Sie unten auf dem Bildschirm neben „**Ausnahmen**“ auf „**Bearbeiten**“, um die Rollen und Mitglieder zu wählen, deren Dateien immer durchkommen, höchstens 25 pro Menü. Geben Sie einem Kanal stattdessen [seine eigene Regel](#files-channels).
 
+## 🌐 Links {#links}
+
+Der Bildschirm **Links** vereint alles rund um die in Nachrichten geposteten Links: sie blockieren, sie analysieren, Einladungen sortieren, und eine einzige Liste erlaubter Domains.
+
+Es gibt zwei Möglichkeiten:
+
+- **[Links blockieren](#links-block)**: Alle Links werden abgelehnt, außer denen, die Sie erlauben.
+- **[Links analysieren](#links-scan)**: Links gehen durch, und RaidProtect löscht nur die problematischen.
+
+Sie können beides aktivieren: Die Analyse prüft dann, was die Blockierung durchlässt (ausgenommene Rollen und Kanäle, erlaubte Domains).
+
+Um ihn zu öffnen, klicken Sie im Automod neben „**Links**“ auf „**Konfigurieren**“.
+
+<Settings start="links" />
+
+### Links blockieren {#links-block}
+
+Discord lehnt jede Nachricht mit einem Link schon vor dem Senden ab, außer bei Links zu Ihren [erlaubten Domains](#links-domains). Das ist die [fertige Regel](#rules-catalog) „**Links**“ der Nachrichten: Sie hat dieselben Einstellungen (Ausnahmen, Nachricht an den Autor, Sanktion) und geht an Discord, wenn Sie auf „**Speichern**“ klicken.
+
+Ein GIF aus der Auswahl von Discord zählt als Link. Fügen Sie `tenor.com` zu den erlaubten Domains hinzu, um GIFs durchzulassen.
+
+### Link-Analyse {#links-scan}
+
+RaidProtect verfolgt jeden geposteten Link bis zu seinem Ziel, auch wenn er gekürzt oder ohne `https://` geschrieben ist, und vergleicht ihn mit Listen schädlicher Seiten. Bearbeitete Nachrichten werden ebenfalls geprüft. Die Analyse ist standardmäßig deaktiviert:
+
+1. Klicken Sie auf dem Bildschirm Links neben „**Link-Analyse**“ auf „**Konfigurieren**“.
+2. Aktivieren Sie sie mit dem Schalter oben rechts.
+3. Kreuzen Sie unter „**Gelöschte Links**“ an, was RaidProtect löscht.
+4. Wählen Sie unter „**Aktion**“, was danach passiert.
+
+<Settings start="linkScan" />
+
+| Linktyp | Was dazugehört | Standardmäßig |
+| --- | --- | --- |
+| **Gefährliche Links** | Phishing, Betrug, Viren oder IP-Logger, die die IP-Adresse der Mitglieder aufzeichnen. | Werden gelöscht |
+| **Verdächtige Links** | Ahmen eine bekannte Seite nach oder leiten auf ungewöhnliche Weise weiter. Ohne Beweis: Die Seite kann seriös sein. | Lösen einen Alarm aus |
+| **Seiten für Erwachsene** | Pornografie und Erotik. | Gehen durch |
+| **Schockierende Seiten (Gore)** | Echte Gewalt, Verletzungen. | Gehen durch |
+| **Glücksspiel** <span className="badge-premium">Premium</span> | Online-Casinos und Online-Wetten. | Gehen durch |
+| **Dating-Seiten** <span className="badge-premium">Premium</span> | Tinder, Badoo, Meetic und andere Dating-Seiten. | Gehen durch |
+| **Piraterie** <span className="badge-premium">Premium</span> | Illegal geteilte Filme, Serien, Spiele und Software. | Gehen durch |
+| **Kurzlinks und Weiterleitungen** <span className="badge-premium">Premium</span> | bit.ly und andere, oder ein Link, der zu einer anderen Seite führt. | Gehen durch |
+
+Bei einem gefährlichen oder verdächtigen Link, den Sie abwählen, erhält Ihr Team weiterhin einen Alarm. Seiten für Erwachsene und schockierende Seiten bleiben in 18+-Kanälen erlaubt. Ein Kurzlink wird immer verfolgt: Führt er zu einer gefährlichen Seite, wird er wie ein gefährlicher Link behandelt, auch ohne Premium.
+
+### Aktion {#links-action}
+
+Die Aktion gilt für alle angekreuzten Links:
+
+- „**Nur Nachricht löschen**“: Die Nachricht verschwindet, ohne Sanktion.
+- „**Löschen und Alarm senden**“: Die Nachricht verschwindet, und Ihr Team wählt die Sanktion im [Alarm](#links-alerts).
+- **Eine Sanktion**: Die Nachricht verschwindet und ihr Autor wird automatisch sanktioniert, mit der Dauer Ihrer Wahl. Ein Mitglied erhält höchstens eine Sanktion pro Minute.
+
+Der Autor einer gelöschten Nachricht wird im Kanal durch eine kurze Nachricht informiert, die nach 8 Sekunden entfernt wird. Sie können sie unter „**Alarme**“ abschalten.
+
+### Alarme {#links-alerts}
+
+Jeder Alarm ist eine [Meldung](./reports.md): Er zeigt den Link, die Adresse, zu der er führt, und den Grund. Ihr Team übernimmt ihn, wählt eine Sanktion, löscht die Nachricht mit „**Nachricht löschen**“ oder lässt die Seite künftig mit „**Diese Domain erlauben**“ durch.
+
+Zum Löschen der Nachricht ist die Berechtigung **Nachrichten verwalten** nötig, zum Erlauben einer Domain **Server verwalten**.
+
+Die Alarme landen in Ihrem [Meldekanal](./reports.md#config-channel) oder in Ihren Moderationslogs, wenn Sie keinen haben. Klicken Sie neben „**Alarme**“ auf „**Bearbeiten**“, um einen anderen Kanal oder die zu erwähnende Rolle zu wählen oder niemanden zu erwähnen. Eine Erwähnung wird höchstens alle 5 Minuten gesendet.
+
+### Erlaubte Domains {#links-domains}
+
+Eine einzige Liste gilt für die Blockierung und für die Analyse, einschließlich Subdomains. Schreiben Sie die Domains wie `beispiel.de`, eine pro Zeile oder durch Kommas getrennt. Jede Änderung gilt sofort.
+
+Eine erlaubte Domain wird von der Analyse nie gelöscht. Steht sie auf einer Liste schädlicher Seiten, erhalten Sie einen Alarm. Leitet sie auf eine andere Seite weiter, wird das Ziel geprüft.
+
+**Grenzen:** 25 Domains, 100 mit [Premium](/de/premium).
+
+### Einladungen {#links-invites}
+
+Discord-Einladungen werden unter [Andere Server](#servers) eingestellt, und der Bildschirm Links zeigt an, was mit ihnen passiert. Wenn „**Links blockieren**“ aktiv ist:
+
+- Sortiert Andere Server sie mit einer Liste, lässt die Blockierung sie durch und Ihre Listen entscheiden;
+- andernfalls werden sie wie die anderen Links blockiert.
+
+Die Option „**Einladungen ebenfalls blockieren**“ in der Regel Links lehnt sie alle ab, auch die, die Ihre Listen akzeptieren.
+
+### Link testen {#links-test}
+
+Klicken Sie unten auf dem Bildschirm der Analyse auf „**Link testen**“ und fügen Sie die Adresse ein: RaidProtect verfolgt sie und sagt Ihnen, was es damit machen würde, ohne etwas zu löschen.
+
+### Ausnahmen {#links-ignored}
+
+Standardmäßig prüft die Analyse weder Ihr Team (Berechtigungen **Server verwalten** oder **Nachrichten verwalten**) noch Bots. Unter „**Ausnahmen**“ können Sie sie einbeziehen, außer dem Besitzer des Servers, und Kanäle, Rollen und Mitglieder wählen, deren Links immer durchgehen. Ein Bot wird nie sanktioniert, nur seine Nachricht wird gelöscht.
+
+### Erweiterte Einstellungen <span className="badge-premium">Premium</span> {#links-advanced}
+
+Mit [Premium](/de/premium) hat jeder Linktyp seine eigene Aktion: alarmieren, löschen, löschen und melden oder löschen und sanktionieren. Sie wählen auch die Themen, die in 18+-Kanälen erlaubt sind.
+
 ## ✉️ Nachrichten {#rules}
 
 Die Regeln für **Nachrichten** blockieren Wörter, Regex oder die [fertigen Regeln](#rules-catalog) von RaidProtect in Nachrichten. Wie die [Filter von Discord](#discord) laufen sie über den AutoMod von Discord: Die Nachricht wird blockiert, bevor sie gesendet wird.
@@ -104,11 +196,12 @@ RaidProtect schreibt und pflegt diese Regeln für Sie:
 
 | Regel | Was sie blockiert |
 | --- | --- |
-| **Native Emojis** | Unicode-Emojis (😀, 🎉…), einschließlich Flaggen. Benutzerdefinierte Emojis der Server gehen durch. |
+| **Native Emojis** | Unicode-Emojis (😀, 🎉…), einschließlich Flaggen. Benutzerdefinierte Emojis der Server gehen durch, ebenso die, die Sie unter „**Erlaubte Emojis**“ hinzufügen. |
 | **Erlaubte Alphabete** | Nachrichten in einem anderen Alphabet als den ausgewählten (Lateinisch, Kyrillisch, Griechisch, Hebräisch, Arabisch, Koreanisch, Japanisch, Chinesisch, Thai, Indisch). Ziffern, Satzzeichen und Emojis gehen immer durch. |
 | **Zalgo** | Text, der mit gestapelten Akzenten überladen ist und in benachbarte Nachrichten hineinragt. |
 | **Unsichtbare Zeichen** | Unsichtbare Leerzeichen, mit denen Filter umgangen oder leere Nachrichten gesendet werden. |
-| **Links** | Nachrichten, die einen Link enthalten, auch maskierte Links und ohne `https://` geschriebene Links zu den von Betrügern am häufigsten genutzten Domain-Endungen (`.top`, `.cfd`, `.sbs`, `.xin` …). GIFs aus der Auswahl und Discord-Links gehören dazu: Fügen Sie `*tenor.com*` oder `*discord.com/channels*` zu den erlaubten Wörtern hinzu, um sie durchzulassen. |
+| **Links** | Nachrichten, die einen Link enthalten, auch maskierte Links und ohne `https://` geschriebene Links zu den von Betrügern am häufigsten genutzten Domain-Endungen (`.top`, `.cfd`, `.sbs`, `.xin` …). Sie lässt sich auch über den Bildschirm [Links](#links-block) aktivieren und richtet sich nach Ihren [erlaubten Domains](#links-domains). |
+| **Einladungen** | Alle Discord-Einladungen, außer der benutzerdefinierten Adresse Ihres Servers. Sie lässt sich auch mit dem Modus „**Alle abgelehnt**“ von [Andere Server](#servers-working) aktivieren. |
 | **Formatierung** | Die ausgewählte Formatierung: große Überschriften, kleiner Text, Zitate, Listen, Codeblöcke, Spoiler, maskierte Links. |
 
 Wenn es eine neue Version einer Regel gibt, zeigt ihre Zeile „**Version**“ das an. Ohne Premium klicken Sie auf „**Aktualisieren**“. Mit [Premium](/de/premium) wechselt sie von selbst zur neuesten Version.
@@ -119,7 +212,7 @@ Klicken Sie in „**Regel bearbeiten …**“ auf eine Regel, um Folgendes einzu
 
 | Einstellung | Wirkung |
 | --- | --- |
-| „**Erlaubte Wörter & Ausnahmen**“ | Erlaubte Wörter lösen die Regel nie aus, auch wenn sie ein blockiertes Wort enthalten: höchstens 100, jeweils höchstens 60 Zeichen, Platzhalter `*` werden akzeptiert. Ausnahmen sind die Rollen und die Kanäle oder Kategorien (jeweils höchstens 25), deren Nachrichten durchgehen. Eine Kategorie umfasst alle ihre Kanäle. Discord akzeptiert 20 Rollen pro Regel: Darüber hinaus muss die Regel [von RaidProtect angewendet](#rules-raidprotect) werden. Ein einzelnes Mitglied kann nicht ausgenommen werden. |
+| „**Erlaubte Wörter & Ausnahmen**“ | Erlaubte Wörter lösen die Regel nie aus, auch wenn sie ein blockiertes Wort enthalten: höchstens 100, jeweils höchstens 60 Zeichen, Platzhalter `*` werden akzeptiert. Die Regeln Zalgo, Unsichtbare Zeichen und Formatierung haben keine. Ausnahmen sind die Rollen und die Kanäle oder Kategorien (jeweils höchstens 25), deren Nachrichten durchgehen. Eine Kategorie umfasst alle ihre Kanäle. Discord akzeptiert 20 Rollen pro Regel: Darüber hinaus muss die Regel [von RaidProtect angewendet](#rules-raidprotect) werden. Ein einzelnes Mitglied kann nicht ausgenommen werden. |
 | „**Name, Nachricht und Grund**“ | Der Name der Regel, die Nachricht, die dem Verfasser der blockierten Nachricht anstelle der von Discord angezeigt wird, und der Grund, der den Sanktionen beigefügt wird. Eine eigene Nachricht kostet die Regel eine der 6 Regeln von Discord, die sie nur mit Regeln mit derselben Nachricht teilt. |
 | „**Sanktion**“ | Die RaidProtect-Sanktion, die verhängt wird, wenn die Regel eine Nachricht blockiert. Eine neue Regel beginnt mit einem Timeout von 10 Minuten. „**Keine, nur die Nachricht wird blockiert**“ sanktioniert nicht. Blockieren mehrere Regeln dieselbe Nachricht, gilt die schwerste Sanktion. |
 | „**Beispiele**“ | Nachrichten, die die Regel blockieren muss, und andere, ähnliche, die sie durchlassen muss. Höchstens 10 in jeder Liste. Wird eine Nachricht blockiert, die durchgehen soll, nennt der Bildschirm das verantwortliche Wort oder die verantwortliche Regex. |
@@ -178,6 +271,7 @@ Drei Verhaltensweisen lassen sich getrennt einstellen, jeweils in einem dieser M
 - „**Deaktiviert**“: Es wird nichts gefiltert.
 - „**Sperrliste**“: Die Server der Liste werden abgelehnt, alle anderen kommen durch.
 - „**Zulassungsliste**“: Nur die Server der Liste kommen durch, alle anderen werden abgelehnt.
+- „**Alle abgelehnt**“, nur für Einladungen: Discord lehnt jede Einladung vor dem Senden ab, unabhängig von Ihren Listen. Das ist die [fertige Regel](#rules-catalog) „**Einladungen**“.
 
 | Verhalten | Was bei einer Ablehnung geschieht |
 |---|---|
@@ -376,6 +470,10 @@ Die Änderungen gehen an Discord, wenn Sie speichern.
 Discord akzeptiert pro Server nur einen Filter jedes Typs. Wenn Sie in den Servereinstellungen schon einen eingestellt haben, übernimmt RaidProtect ihn mit seinen Einstellungen und seinem Namen: Es ändert ihn, es ersetzt ihn nie.
 
 ## Häufig gestellte Fragen {#faq}
+
+### Wie blockiere ich Links auf meinem Discord-Server?
+
+Aktivieren Sie in `/settings` > Schutz > Automod > Links die Option „**Links blockieren**“, fügen Sie Ihre [erlaubten Domains](#links-domains) hinzu und speichern Sie. Um Links durchzulassen und nur die gefährlichen zu löschen, aktivieren Sie stattdessen die [Link-Analyse](#links-scan).
 
 ### Können meine Partner weiterhin ihre Einladung teilen?
 

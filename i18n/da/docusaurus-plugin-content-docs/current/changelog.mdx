@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Her finder du den detaljerede liste over de ændringer, der er lavet i RaidProtect.
 
+## 3.16.0 Links (22. december 2026) {#3-16-0}
+
+På dag 22 i adventskalenderen kontrollerer RaidProtect de links, dine medlemmer poster.
+
+- [Linkanalyse](./features/automod.md#links-scan): RaidProtect følger hvert link til dets destination, også når det er forkortet eller skrevet uden `https://`, og sammenligner det med lister over ondsindede sider. Den aktiveres i `/settings` > Beskyttelse > Automod > Links.
+- Vælg, hvad der slettes: farlige links (phishing, svindel, virus, IP-loggere), mistænkelige links, der efterligner en kendt side, sider for voksne og chokerende sider. De to sidste er fortsat tilladt i 18+-kanaler.
+- Vælg derefter [handlingen](./features/automod.md#links-action): kun slette, sende en alarm til dit team eller sanktionere automatisk.
+- Hver [alarm](./features/automod.md#links-alerts) er en anmeldelse med linket, den adresse, det fører til, og begrundelsen. Dit team tager den i behandling, vælger en sanktion, sletter beskeden eller tillader domænet. Den kommer ind i din anmeldelseskanal eller i en kanal, du selv vælger.
+- [Test et link](./features/automod.md#links-test): indsæt et link for at se, hvad RaidProtect ville gøre ved det.
+- [Links](./features/automod.md#links): blokeringen, analysen og invitationerne er samlet på én skærm med én enkelt liste på 25 [tilladte domæner](./features/automod.md#links-domains) (100 med Premium).
+- [`/display`](./features/display.mdx#plain): et panel kan vises uden container, så det falder i ét med din kanal. Feltet markeres, når panelet oprettes eller redigeres.
+- [Svindelbilleder](./features/scam-images.md): WebP-billeder, også animerede, kontrolleres nu også.
+- [Avancerede indstillinger for links](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: slet også forkortede links og sider med pengespil, dating eller piratkopiering, med én handling pr. linktype og de temaer, der er tilladt i 18+-kanaler.
+- Rettelser for at gøre tingene hurtigere og undgå fejl.
+
 ## 3.15.0 Automod Update (21. december 2026) {#3-15-0}
 
 På dag 21 i adventskalenderen er AutoMod komplet.

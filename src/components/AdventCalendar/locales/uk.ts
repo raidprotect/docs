@@ -219,6 +219,16 @@ const locale: AdventLocale = {
         "Коли місця в Discord заповнені, RaidProtect [сам застосовує ваші правила](/docs/features/automod#rules-raidprotect) (Premium).",
       ],
     },
+    22: {
+      emoji: '1398382619539931267',
+      title: "RaidProtect перевіряє посилання",
+      items: [
+        "[Аналіз посилань](/docs/features/automod#links-scan) переходить за кожним посиланням до кінцевої адреси та звіряє його зі списками шкідливих сайтів.",
+        "Небезпечні, підозрілі, для дорослих чи шокувальні посилання: [видаляйте, сповіщайте команду або карайте](/docs/features/automod#links-action).",
+        "Маєте сумнів? Вставте посилання в розділ [«Перевірити посилання»](/docs/features/automod#links-test), щоб дізнатися, що RaidProtect із ним зробив би.",
+        "Панель [`/display`](/docs/features/display#plain) може показуватися без контейнера, щоб зливатися з каналом.",
+      ],
+    },
   },
 };
 

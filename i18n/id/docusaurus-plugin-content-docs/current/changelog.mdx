@@ -6,6 +6,21 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Lihat daftar lengkap perubahan yang telah dilakukan pada RaidProtect.
 
+## 3.16.0 Tautan (22/12/2026) {#3-16-0}
+
+Di hari ke-22 kalender Adven, RaidProtect memeriksa tautan yang dikirim anggotamu.
+
+- [Pemindaian tautan](./features/automod.md#links-scan): RaidProtect mengikuti setiap tautan sampai ke tujuannya, bahkan jika dipendekkan atau ditulis tanpa `https://`, lalu mencocokkannya dengan daftar situs berbahaya. Fitur ini diaktifkan di `/settings` > Perlindungan > Automod > Tautan.
+- Pilih apa yang dihapus: tautan berbahaya (phishing, penipuan, virus, IP logger), tautan mencurigakan yang meniru situs terkenal, situs dewasa, dan situs mengerikan. Dua yang terakhir tetap diizinkan di kanal 18+.
+- Lalu pilih [tindakannya](./features/automod.md#links-action): hanya hapus, kirim peringatan ke timmu, atau beri sanksi otomatis.
+- Setiap [peringatan](./features/automod.md#links-alerts) adalah sebuah laporan, berisi tautan, alamat yang dituju, dan alasannya. Timmu menanganinya, memilih sanksi, menghapus pesan, atau mengizinkan domainnya. Peringatan masuk ke kanal laporanmu, atau ke kanal pilihanmu.
+- [Uji tautan](./features/automod.md#links-test): tempel tautan untuk mengetahui apa yang akan dilakukan RaidProtect terhadapnya.
+- [Tautan](./features/automod.md#links): pemblokiran, pemindaian, dan undangan dikumpulkan di satu layar, dengan satu daftar berisi 25 [domain yang diizinkan](./features/automod.md#links-domains) (100 dengan Premium).
+- [`/display`](./features/display.mdx#plain): panel bisa ditampilkan tanpa kontainer, agar menyatu dengan kanalmu. Centang opsinya saat membuat atau mengubah panel.
+- [Gambar penipuan](./features/scam-images.md): gambar WebP, termasuk yang beranimasi, juga diperiksa.
+- [Pengaturan lanjutan tautan](./features/automod.md#links-advanced) <span className="badge-premium">Premium</span>: hapus juga tautan pendek serta situs judi, kencan, atau pembajakan, dengan satu tindakan per jenis tautan dan tema yang diizinkan di kanal 18+.
+- Perbaikan agar lebih cepat dan menghindari error.
+
 ## 3.15.0 Automod Update (21/12/2026) {#3-15-0}
 
 Di hari ke-21 kalender Adven, AutoMod sudah lengkap.
