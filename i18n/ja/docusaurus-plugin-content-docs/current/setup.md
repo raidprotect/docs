@@ -19,7 +19,7 @@ RaidProtect は 2 つのコマンドで設定します。基本的な保護を�
 1. **[`/setup`](#install) を実行**して、インストールするモジュールを選びます。RaidProtect がログチャンネルと必要なチャンネル・ロールを作成し、概要を確認したうえで変更を適用します。
 2. **[`/settings`](#settings) の「参加」タブを開き**、[キャプチャ](./features/captcha.md)、[オート RaidMode](./features/raid-mode.md)、[新規メンバーのウェルカム](./features/onboarding.md)を設定します。
 3. **「モデレーション」タブを開き**、ログチャンネルと[処罰](./features/sanctions.mdx)（Jail とミュートのロール）を確認します。
-4. 「保護」タブで**[スパム対策](./features/anti-spam.mdx)を設定**します。始めるにはプリセットで十分です。
+4. 「保護」タブで<strong>[スパム対策](./features/anti-spam.mdx)を設定</strong>します。始めるにはプリセットで十分です。
 
 :::info Discord コミュニティ
 Discord の[コミュニティモード](./guides/community.md)が必要なのは、オート RaidMode の招待ブロックや [DM の遮断](./features/dm-lock.mdx)など、一部の設定だけです。キャプチャはコミュニティなしでも動作します。

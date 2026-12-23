@@ -22,7 +22,7 @@ Discord पर कुछ यूज़र की नीयत हमेशा अ
 
 ## 📪 _Trust & Safety_ टीम को उल्लंघन की रिपोर्ट करें {#report-to-tns}
 
-रिपोर्ट करना बहुत आसान है और इसमें सिर्फ़ कुछ मिनट लगते हैं। सबसे पहले **खास फ़ॉर्म** पर जाएँ, लिंक है **https://dis.gd/report**।
+रिपोर्ट करना बहुत आसान है और इसमें सिर्फ़ कुछ मिनट लगते हैं। सबसे पहले **खास फ़ॉर्म** पर जाएँ, लिंक है [**https://dis.gd/report**](https://dis.gd/report)।
 
 ![Discord रिपोर्ट का स्क्रीनशॉट](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
 
