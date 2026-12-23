@@ -9853,7 +9853,7 @@
     "message": "最近 2 天内未发现任何更改"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "无需任何操作，始终可用：RaidProtect 会保留服务器 2 天前的状态，以及此后的每一项更改，可逐条或按成员撤销。{premium} 有 Premium 则为 30 天。"
+    "message": "RaidProtect 会保留服务器 2 天前的状态，以及此后的每一项更改，可逐条或按成员撤销。{premium} 有 Premium 则为 30 天。"
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "谁可以恢复"

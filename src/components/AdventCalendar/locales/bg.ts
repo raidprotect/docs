@@ -233,7 +233,7 @@ const locale: AdventLocale = {
       emoji: '1398382711457976494',
       title: "Върни сървъра си назад",
       items: [
-        "[Автоматично копие](/docs/features/backup#automatic) пази състоянието на сървъра отпреди 2 дни, без да включваш нищо (30 дни с Premium).",
+        "[Автоматично копие](/docs/features/backup#automatic) пази състоянието на сървъра отпреди 2 дни (30 дни с Premium). Започва от първия ти `/backup`.",
         "С [връщането назад](/docs/features/backup#undo) отменяй само промените, които избереш.",
         "Пробит акаунт? Избери члена и [всичко, което е променил](/docs/features/backup#undo-member), вече е отбелязано.",
         "Филтрирай и [по период или тип](/docs/features/backup#undo-filters), като „14 Dec 18:00“ или само ролите.",

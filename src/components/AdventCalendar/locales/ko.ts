@@ -233,7 +233,7 @@ const locale: AdventLocale = {
       emoji: '1398382711457976494',
       title: "서버를 되돌려요",
       items: [
-        "[자동 백업](/docs/features/backup#automatic)이 아무것도 켜지 않아도 2일 전의 서버 상태를 보관해요(30일은 프리미엄).",
+        "[자동 백업](/docs/features/backup#automatic)이 2일 전의 서버 상태를 보관해요(30일은 프리미엄). 처음 `/backup`을 여는 순간부터 시작돼요.",
         "[되돌리기](/docs/features/backup#undo)로 고른 변경만 되돌릴 수 있어요.",
         "계정이 탈취됐나요? 멤버를 고르면 [그 멤버가 바꾼 것 전부](/docs/features/backup#undo-member)가 이미 체크돼 있어요.",
         "[기간이나 유형](/docs/features/backup#undo-filters)으로도 거를 수 있어요. “14/12 18:00”처럼 쓰거나 역할만 고를 수도 있어요.",

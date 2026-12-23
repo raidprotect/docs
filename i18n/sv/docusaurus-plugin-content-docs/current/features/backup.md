@@ -15,10 +15,10 @@ En raid, ett kapat teamkonto eller ett misstag? Med `/backup` sätter du tillbak
 
 ## ❓ Hur fungerar det? {#working}
 
-RaidProtect sparar två saker åt dig, utan att du aktiverar något:
+RaidProtect sparar två saker åt dig:
 
-- **Serverns tillstånd** för 2 dagar sedan: det är den [automatiska säkerhetskopian](#automatic).
-- **Varje ändring sedan dess**, med författare och datum: det gör det möjligt att [gå tillbaka](#undo).
+- **Serverns tillstånd** för 2 dagar sedan: det är den [automatiska säkerhetskopian](#automatic). Den startar med din första `/backup`.
+- **Varje ändring sedan dess**, med författare och datum: det gör det möjligt att [gå tillbaka](#undo). Du behöver inte aktivera något.
 
 Du kan lägga till egna säkerhetskopior. RaidProtect återställer aldrig något på egen hand: en **förhandsvisning** visar vad som kommer att ändras, och ingenting rörs förrän du har bekräftat.
 
@@ -48,17 +48,20 @@ Klicka på ”**Öppna**” för att se vad en säkerhetskopia innehåller och v
 
 Det finns en per server. Den flyttas fram varje dag, så att du alltid har ett färskt tillstånd till hands, även om du aldrig har skapat någon säkerhetskopia.
 
+**Öppna `/backup` en gång redan nu**: det är det som startar den.
+
 | | Utan Premium | <PremiumTag /> |
 | --- | --- | --- |
 | Du kan gå tillbaka | 2 dagar | 30 dagar |
 
 - Den räknas inte mot din gräns för säkerhetskopior.
-- Om RaidProtect blir utkastat under en raid finns den kvar när du bjuder in den igen.
+- Om RaidProtect blir utkastat under en raid finns den kvar när du bjuder in den igen. Det fungerar bara om `/backup` redan har öppnats en gång.
+- Om den öppnas för första gången efter en raid visar den ändå servern från före ändringarna de senaste 2 dagarna (30 med Premium).
 
 <details>
 <summary>Varför visar menyn ”Under förberedelse”?</summary>
 
-Du har precis lagt till RaidProtect: den sparar din server för första gången. Ändringar som görs under tiden sparas redan. Säkerhetskopian börjar flyttas fram när de 2 dagarna (eller 30 dagarna) har gått.
+RaidProtect läser in din server, direkt efter att `/backup` öppnats för första gången. Vänta en stund och öppna sedan menyn igen.
 
 </details>
 

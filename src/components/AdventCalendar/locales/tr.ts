@@ -233,7 +233,7 @@ const locale: AdventLocale = {
       emoji: '1398382711457976494',
       title: "Sunucunuzda geri dönün",
       items: [
-        "Bir [otomatik yedek](/docs/features/backup#automatic), hiçbir şey etkinleştirmeden sunucunun 2 gün önceki halini saklar (Premium ile 30 gün).",
+        "Bir [otomatik yedek](/docs/features/backup#automatic) sunucunun 2 gün önceki halini saklar (Premium ile 30 gün). Yedek, ilk `/backup` komutunuzla başlar.",
         "[Geri dönüş](/docs/features/backup#undo) ile yalnızca seçtiğiniz değişiklikleri geri alırsınız.",
         "Ele geçirilmiş bir hesap mı? Üyeyi seçin, [değiştirdiği her şey](/docs/features/backup#undo-member) zaten işaretli olsun.",
         "Ayrıca [döneme ya da türe göre](/docs/features/backup#undo-filters) filtreleyin, örneğin “14/12 18:00” ya da yalnızca roller.",

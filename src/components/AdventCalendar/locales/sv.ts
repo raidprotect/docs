@@ -233,7 +233,7 @@ const locale: AdventLocale = {
       emoji: '1398382711457976494',
       title: "Gå tillbaka i tiden på din server",
       items: [
-        "En [automatisk säkerhetskopia](/docs/features/backup#automatic) sparar serverns tillstånd för 2 dagar sedan, utan att du aktiverar något (30 dagar med Premium).",
+        "En [automatisk säkerhetskopia](/docs/features/backup#automatic) sparar serverns tillstånd för 2 dagar sedan (30 dagar med Premium). Den startar med din första `/backup`.",
         "Med [att gå tillbaka](/docs/features/backup#undo) ångrar du bara de ändringar du väljer.",
         "Ett kapat konto? Välj medlemmen, så är [allt hen har ändrat](/docs/features/backup#undo-member) redan markerat.",
         "Filtrera också [efter period eller typ](/docs/features/backup#undo-filters), som ”14/12 18:00” eller bara rollerna.",

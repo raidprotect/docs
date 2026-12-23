@@ -9853,7 +9853,7 @@
     "message": "最近 2 天內未發現變更"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "無需任何操作即可使用：RaidProtect 保留伺服器 2 天前的狀態，以及此後的每一項變更，可逐項或按成員撤銷。{premium} 有 Premium 則為 30 天。"
+    "message": "RaidProtect 保留伺服器 2 天前的狀態，以及此後的每一項變更，可逐項或按成員撤銷。{premium} 有 Premium 則為 30 天。"
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "誰可以還原"

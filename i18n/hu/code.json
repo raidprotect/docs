@@ -9853,7 +9853,7 @@
     "message": "Nincs módosítás az elmúlt 2 napban"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Mindig ott van, teendő nélkül: a RaidProtect megőrzi a szerver 2 nappal ezelőtti állapotát, majd azóta minden módosítást, amelyet egyenként vagy tagonként vissza tud vonni. {premium} Premiummal 30 nap."
+    "message": "A RaidProtect megőrzi a szerver 2 nappal ezelőtti állapotát, majd azóta minden módosítást, amelyet egyenként vagy tagonként vissza tud vonni. {premium} Premiummal 30 nap."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Ki állíthat vissza"

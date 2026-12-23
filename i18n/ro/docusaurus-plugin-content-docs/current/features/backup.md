@@ -15,10 +15,10 @@ Un raid, un cont de staff compromis sau o manevră greșită? Cu `/backup`, read
 
 ## ❓ Cum funcționează? {#working}
 
-RaidProtect păstrează două lucruri pentru tine, fără nimic de activat:
+RaidProtect păstrează două lucruri pentru tine:
 
-- **Starea serverului** de acum 2 zile: este [copia de rezervă automată](#automatic).
-- **Fiecare modificare făcută de atunci**, cu autorul și data ei: asta îți permite să [revii la starea anterioară](#undo).
+- **Starea serverului** de acum 2 zile: este [copia de rezervă automată](#automatic). Pornește de la primul tău `/backup`.
+- **Fiecare modificare făcută de atunci**, cu autorul și data ei: asta îți permite să [revii la starea anterioară](#undo). Nu ai nimic de activat.
 
 Poți adăuga propriile copii de rezervă. RaidProtect nu restaurează niciodată nimic de unul singur: o **previzualizare** arată ce se va schimba, și nimic nu se mișcă până nu confirmi.
 
@@ -48,17 +48,20 @@ Apasă „**Deschide**” ca să vezi ce conține o copie de rezervă și ce s-a
 
 Există una pe server. Avansează în fiecare zi, ca să ai mereu o stare recentă la îndemână, chiar dacă nu ai creat niciodată o copie de rezervă.
 
+**Deschide `/backup` o dată chiar acum**: asta o pornește.
+
 | | Fără Premium | <PremiumTag /> |
 | --- | --- | --- |
 | Poți merge înapoi până la | 2 zile | 30 de zile |
 
 - Nu intră în limita ta de copii de rezervă.
-- Dacă RaidProtect este expulzat în timpul unui raid, o regăsești când îl inviți din nou.
+- Dacă RaidProtect este expulzat în timpul unui raid, o regăsești când îl inviți din nou. Funcționează doar dacă `/backup` a mai fost deschis o dată înainte.
+- Deschisă pentru prima dată după un raid, arată totuși serverul dinaintea modificărilor din ultimele 2 zile (30 cu Premium).
 
 <details>
 <summary>De ce meniul afișează „În pregătire”?</summary>
 
-Tocmai ai adăugat RaidProtect: îți înregistrează serverul pentru prima dată. Modificările făcute între timp sunt deja păstrate. Copia de rezervă începe să avanseze după ce trec cele 2 zile (sau cele 30 de zile).
+RaidProtect îți citește serverul, imediat după prima deschidere a `/backup`. Așteaptă câteva momente, apoi redeschide meniul.
 
 </details>
 

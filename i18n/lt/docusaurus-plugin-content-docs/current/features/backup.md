@@ -15,10 +15,10 @@ Ataka, nulaužta personalo paskyra ar suklydimas? Su `/backup` grąžinate serve
 
 ## ❓ Kaip tai veikia? {#working}
 
-RaidProtect jums išsaugo du dalykus, nieko nereikia įjungti:
+RaidProtect jums išsaugo du dalykus:
 
-- **Serverio būseną prieš 2 dienas**: tai [automatinė atsarginė kopija](#automatic).
-- **Kiekvieną nuo tada atliktą pakeitimą**, su jo autoriumi ir data: būtent dėl to galite [grįžti atgal](#undo).
+- **Serverio būseną prieš 2 dienas**: tai [automatinė atsarginė kopija](#automatic). Ji pradedama nuo pirmosios jūsų `/backup` komandos.
+- **Kiekvieną nuo tada atliktą pakeitimą**, su jo autoriumi ir data: būtent dėl to galite [grįžti atgal](#undo). Nieko nereikia įjungti.
 
 Prie jų galite pridėti savo atsargines kopijas. RaidProtect niekada nieko neatkuria pats: **peržiūra** parodo, kas pasikeis, ir niekas nejuda, kol nepatvirtinate.
 
@@ -48,17 +48,20 @@ Paspauskite „**Atidaryti**“, kad pamatytumėte, ką atsarginė kopija turi i
 
 Kiekvienas serveris turi vieną. Ji juda į priekį kasdien, todėl visada turite neseną būseną po ranka, net jei niekada nesukūrėte atsarginės kopijos.
 
+**Atidarykite `/backup` vieną kartą jau dabar**: taip ji paleidžiama.
+
 | | Be Premium | <PremiumTag /> |
 | --- | --- | --- |
 | Galite grįžti iki | 2 dienų | 30 dienų |
 
 - Ji neįskaičiuojama į jūsų atsarginių kopijų limitą.
-- Jei RaidProtect per ataką išmetamas iš serverio, ją rasite jį vėl pakvietę.
+- Jei RaidProtect per ataką išmetamas iš serverio, ją rasite jį vėl pakvietę. Tai veikia tik tada, jei `/backup` jau buvo kartą atidaryta.
+- Net pirmą kartą atidaryta po atakos, ji rodo serverį prieš paskutinių 2 dienų pakeitimus (su Premium 30 dienų).
 
 <details>
 <summary>Kodėl meniu rodo „Ruošiama“?</summary>
 
-Ką tik pridėjote RaidProtect: jis pirmą kartą išsaugo jūsų serverį. Per tą laiką atlikti pakeitimai jau saugomi. Atsarginė kopija pradeda judėti į priekį, kai praeina 2 dienos (arba 30 dienų).
+RaidProtect nuskaito jūsų serverį iškart po to, kai `/backup` atidaroma pirmą kartą. Palaukite kelias akimirkas ir vėl atidarykite meniu.
 
 </details>
 

@@ -9853,7 +9853,7 @@
     "message": "Nenhuma alteração detectada nos últimos 2 dias"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Sempre disponível, sem fazer nada: o RaidProtect guarda o estado do servidor de 2 dias atrás e cada alteração feita desde então, que ele sabe desfazer uma a uma ou membro por membro. {premium} Com Premium, 30 dias."
+    "message": "O RaidProtect guarda o estado do servidor de 2 dias atrás e cada alteração feita desde então, que ele sabe desfazer uma a uma ou membro por membro. {premium} Com Premium, 30 dias."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Quem pode restaurar"

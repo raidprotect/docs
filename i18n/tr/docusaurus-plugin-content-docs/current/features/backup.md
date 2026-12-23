@@ -15,10 +15,10 @@ Bir raid, ele geçirilmiş bir yetkili hesabı ya da yanlış bir işlem mi? `/b
 
 ## ❓ Nasıl çalışır? {#working}
 
-RaidProtect sizin için iki şeyi saklar, hiçbir şeyi etkinleştirmenize gerek yoktur:
+RaidProtect sizin için iki şeyi saklar:
 
-- **Sunucunun 2 gün önceki hali**: bu, [otomatik yedektir](#automatic).
-- **O günden beri yapılan her değişiklik**, yapanın adı ve tarihiyle: [geri dönmeyi](#undo) mümkün kılan budur.
+- **Sunucunun 2 gün önceki hali**: bu, [otomatik yedektir](#automatic). Yedek, ilk `/backup` komutunuzla başlar.
+- **O günden beri yapılan her değişiklik**, yapanın adı ve tarihiyle: [geri dönmeyi](#undo) mümkün kılan budur. Hiçbir şeyi etkinleştirmenize gerek yoktur.
 
 Buna kendi yedeklerinizi ekleyebilirsiniz. RaidProtect hiçbir şeyi kendiliğinden geri yüklemez: bir **önizleme** nelerin değişeceğini gösterir ve siz onaylamadan hiçbir şey değişmez.
 
@@ -48,17 +48,20 @@ Bir yedeğin içeriğini ve sunucuda o günden beri nelerin değiştiğini görm
 
 Sunucu başına bir tane vardır. Her gün ilerler; böylece hiç yedek oluşturmamış olsanız bile elinizde hep yakın tarihli bir hal bulunur.
 
+**`/backup` komutunu şimdiden bir kez açın**: yedeği başlatan budur.
+
 | | Premium olmadan | <PremiumTag /> |
 | --- | --- | --- |
 | Geri gidebileceğiniz süre | 2 gün | 30 gün |
 
 - Yedek sınırınıza sayılmaz.
-- RaidProtect bir raid sırasında sunucudan atılırsa, onu yeniden davet ettiğinizde yedeği bulursunuz.
+- RaidProtect bir raid sırasında sunucudan atılırsa, onu yeniden davet ettiğinizde yedeği bulursunuz. Bu yalnızca `/backup` daha önce bir kez açıldıysa geçerlidir.
+- İlk kez bir raidden sonra açılsa bile, sunucunun son 2 gündeki (Premium ile 30 gün) değişikliklerden önceki halini gösterir.
 
 <details>
 <summary>Menü neden “Hazırlanıyor” yazıyor?</summary>
 
-RaidProtect'i yeni eklediniz: sunucunuzu ilk kez kaydediyor. Bu arada yapılan değişiklikler zaten saklanıyor. Yedek, 2 gün (ya da 30 gün) geçtikten sonra ilerlemeye başlar.
+`/backup` ilk kez açıldıktan hemen sonra RaidProtect sunucunuzu okur. Birkaç saniye bekleyin, ardından menüyü yeniden açın.
 
 </details>
 

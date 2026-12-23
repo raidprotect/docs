@@ -9853,7 +9853,7 @@
     "message": "Za posledních 2 dní nebyla zjištěna žádná změna"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Je tu bez jakékoli práce: RaidProtect drží stav serveru před 2 dny a pak každou změnu od té doby, kterou umí vrátit jednotlivě nebo člen po členu. {premium} S premium 30 dní."
+    "message": "RaidProtect drží stav serveru před 2 dny a pak každou změnu od té doby, kterou umí vrátit jednotlivě nebo člen po členu. {premium} S premium 30 dní."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Kdo může obnovovat"

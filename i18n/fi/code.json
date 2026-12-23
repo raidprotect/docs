@@ -9853,7 +9853,7 @@
     "message": "Ei havaittuja muutoksia viimeisen 2 päivän aikana"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Aina valmiina ilman toimia: RaidProtect säilyttää palvelimen tilan 2 päivän takaa ja sen jälkeen tehdyt muutokset, jotka se osaa perua yksi kerrallaan tai jäsen kerrallaan. {premium} Premiumilla 30 päivää."
+    "message": "RaidProtect säilyttää palvelimen tilan 2 päivän takaa ja sen jälkeen tehdyt muutokset, jotka se osaa perua yksi kerrallaan tai jäsen kerrallaan. {premium} Premiumilla 30 päivää."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Kuka voi palauttaa"

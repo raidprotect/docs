@@ -9853,7 +9853,7 @@
     "message": "최근 2일 동안 확인된 변경이 없어요"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "아무것도 하지 않아도 항상 있어요. RaidProtect가 2일 전의 서버 상태와 그 뒤의 모든 변경을 보관하며, 변경은 하나씩 또는 멤버별로 되돌릴 수 있어요. {premium} 프리미엄은 30일이에요."
+    "message": "RaidProtect가 2일 전의 서버 상태와 그 뒤의 모든 변경을 보관하며, 변경은 하나씩 또는 멤버별로 되돌릴 수 있어요. {premium} 프리미엄은 30일이에요."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "복원 가능한 사람"

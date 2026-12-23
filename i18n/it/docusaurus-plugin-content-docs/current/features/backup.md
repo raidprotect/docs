@@ -15,10 +15,10 @@ Un raid, un account dello staff hackerato o un errore di manipolazione? Con `/ba
 
 ## ❓ Come funziona? {#working}
 
-RaidProtect conserva due cose per te, senza niente da attivare:
+RaidProtect conserva due cose per te:
 
-- **Lo stato del server** di 2 giorni fa: è il [backup automatico](#automatic).
-- **Ogni modifica fatta da allora**, con il suo autore e la sua data: è ciò che permette di [tornare indietro](#undo).
+- **Lo stato del server** di 2 giorni fa: è il [backup automatico](#automatic). Parte dal tuo primo `/backup`.
+- **Ogni modifica fatta da allora**, con il suo autore e la sua data: è ciò che permette di [tornare indietro](#undo). Non c'è niente da attivare.
 
 Puoi aggiungere i tuoi backup. RaidProtect non ripristina mai nulla da solo: un'**anteprima** mostra cosa cambierà, e niente si muove finché non confermi.
 
@@ -48,17 +48,20 @@ Clicca su “**Apri**” per vedere cosa contiene un backup, e cosa è cambiato 
 
 Ce n'è uno per server. Avanza ogni giorno, così hai sempre uno stato recente a portata di mano, anche se non hai mai creato un backup.
 
+**Apri `/backup` una volta già adesso**: è ciò che lo avvia.
+
 | | Senza Premium | <PremiumTag /> |
 | --- | --- | --- |
 | Puoi tornare indietro fino a | 2 giorni | 30 giorni |
 
 - Non conta nel tuo limite di backup.
-- Se RaidProtect viene espulso durante un raid, lo ritrovi reinvitandolo.
+- Se RaidProtect viene espulso durante un raid, lo ritrovi reinvitandolo. Funziona solo se `/backup` era già stato aperto una volta.
+- Aperto per la prima volta dopo un raid, mostra comunque il server di prima delle modifiche degli ultimi 2 giorni (30 con il Premium).
 
 <details>
 <summary>Perché il menu mostra “In preparazione”?</summary>
 
-Hai appena aggiunto RaidProtect: sta registrando il tuo server per la prima volta. Le modifiche fatte nel frattempo sono già conservate. Il backup inizia ad avanzare una volta passati i 2 giorni (o i 30 giorni).
+RaidProtect sta leggendo il tuo server, subito dopo la prima apertura di `/backup`. Aspetta qualche istante, poi riapri il menu.
 
 </details>
 

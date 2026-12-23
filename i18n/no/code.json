@@ -9853,7 +9853,7 @@
     "message": "Ingen endringer funnet de siste 2 dagene"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Alltid på plass uten at du gjør noe: RaidProtect beholder serverens tilstand fra for 2 dager siden, og deretter hver endring som er gjort siden, som kan angres én etter én eller medlem for medlem. {premium} Med premium: 30 dager."
+    "message": "RaidProtect beholder serverens tilstand fra for 2 dager siden, og deretter hver endring som er gjort siden, som kan angres én etter én eller medlem for medlem. {premium} Med premium: 30 dager."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Hvem kan gjenopprette"

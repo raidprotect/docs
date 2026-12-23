@@ -15,10 +15,10 @@ Et raid, en kapret konto hos en fra staben eller en fejl? Med `/backup` sætter 
 
 ## ❓ Hvordan virker det? {#working}
 
-RaidProtect gemmer to ting til dig, uden at du skal aktivere noget:
+RaidProtect gemmer to ting til dig:
 
-- **Serverens tilstand** fra for 2 dage siden: det er den [automatiske sikkerhedskopi](#automatic).
-- **Hver ændring siden da**, med ophavsmand og dato: det er det, der gør, at du kan [gå tilbage](#undo).
+- **Serverens tilstand** fra for 2 dage siden: det er den [automatiske sikkerhedskopi](#automatic). Den starter med din første `/backup`.
+- **Hver ændring siden da**, med ophavsmand og dato: det er det, der gør, at du kan [gå tilbage](#undo). Du skal ikke aktivere noget.
 
 Dertil kan du lægge dine egne sikkerhedskopier. RaidProtect gendanner aldrig noget af sig selv: En **forhåndsvisning** viser, hvad der kommer til at ændre sig, og intet rykker sig, før du har bekræftet.
 
@@ -48,17 +48,20 @@ Klik på »**Åbn**« for at se, hvad en sikkerhedskopi indeholder, og hvad der 
 
 Der er én pr. server. Den rykker frem hver dag, så du altid har en frisk tilstand ved hånden, selv om du aldrig har oprettet en sikkerhedskopi.
 
+**Åbn `/backup` én gang nu**: det er det, der starter den.
+
 | | Uden Premium | <PremiumTag /> |
 | --- | --- | --- |
 | Du kan gå tilbage til | 2 dage | 30 dage |
 
 - Den tæller ikke med i din grænse for sikkerhedskopier.
-- Hvis RaidProtect bliver smidt ud under et raid, finder du den igen, når du inviterer botten på ny.
+- Hvis RaidProtect bliver smidt ud under et raid, finder du den igen, når du inviterer botten på ny. Det virker kun, hvis `/backup` allerede har været åbnet én gang.
+- Åbnes den først efter et raid, viser den stadig serveren fra før ændringerne de seneste 2 dage (30 med Premium).
 
 <details>
 <summary>Hvorfor viser menuen »Under forberedelse«?</summary>
 
-Du har lige tilføjet RaidProtect: Botten registrerer din server for første gang. De ændringer, der sker i mellemtiden, bliver allerede gemt. Sikkerhedskopien begynder at rykke frem, når de 2 dage (eller 30 dage) er gået.
+RaidProtect læser din server, lige efter at `/backup` er blevet åbnet for første gang. Vent et øjeblik, og åbn så menuen igen.
 
 </details>
 

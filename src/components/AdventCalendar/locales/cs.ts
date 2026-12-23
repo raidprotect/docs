@@ -233,7 +233,7 @@ const locale: AdventLocale = {
       emoji: '1398382711457976494',
       title: "Vraťte změny na svém serveru",
       items: [
-        "[Automatická záloha](/docs/features/backup#automatic) uchovává stav serveru před 2 dny, bez ničeho k zapnutí (30 dní s Premiem).",
+        "[Automatická záloha](/docs/features/backup#automatic) uchovává stav serveru před 2 dny (30 dní s Premiem). Začíná vaším prvním `/backup`.",
         "S [vrácením změn](/docs/features/backup#undo) vrátíte jen změny, které si vyberete.",
         "Napadený účet? Vyberte člena a [všechno, co změnil](/docs/features/backup#undo-member), je už zaškrtnuté.",
         "Filtrujte také [podle období nebo typu](/docs/features/backup#undo-filters), například `14/12 18:00` nebo jen role.",

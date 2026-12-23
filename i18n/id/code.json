@@ -9853,7 +9853,7 @@
     "message": "Tidak ada perubahan terdeteksi dalam 2 hari terakhir"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Selalu ada tanpa Anda lakukan apa pun: RaidProtect menyimpan keadaan server 2 hari lalu, lalu setiap perubahan sejak saat itu, yang dapat diurungkan satu per satu atau anggota per anggota. {premium} Dengan premium, 30 hari."
+    "message": "RaidProtect menyimpan keadaan server 2 hari lalu, lalu setiap perubahan sejak saat itu, yang dapat diurungkan satu per satu atau anggota per anggota. {premium} Dengan premium, 30 hari."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Siapa yang dapat memulihkan"

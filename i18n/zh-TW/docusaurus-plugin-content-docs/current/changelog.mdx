@@ -10,7 +10,7 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 在降臨曆的第 23 天，RaidProtect 會保留您伺服器的自動備份，並且能復原特定的變更。
 
-- [自動備份](./features/backup.md#automatic)：RaidProtect 會保留伺服器 2 天前的狀態，無須啟用任何設定。它不計入您的備份數量上限，如果 RaidProtect 被踢出，它會一直等著您。
+- [自動備份](./features/backup.md#automatic)：RaidProtect 會保留伺服器 2 天前的狀態。它從您首次使用 `/backup` 時開始。它不計入您的備份數量上限，如果 RaidProtect 被踢出，它會一直等著您。
 - [回溯變更](./features/backup.md#undo)：勾選要復原的變更，伺服器的其餘部分不會受到影響。預覽會先顯示將要發生的變更，一次最多 500 項變更。
 - 依成員、時間範圍與類型[篩選](./features/backup.md#undo-filters)，可以組合使用。帳號被盜之後，[該成員做出的所有變更](./features/backup.md#undo-member)會一次性被勾選。
 - 即使沒有啟用伺服器紀錄，這些變更也會被保存。

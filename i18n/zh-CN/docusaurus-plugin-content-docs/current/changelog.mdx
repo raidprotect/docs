@@ -10,7 +10,7 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 在降临节日历的第 23 天，RaidProtect 会保留您服务器的自动备份，并且能撤销特定的更改。
 
-- [自动备份](./features/backup.md#automatic)：RaidProtect 会保留服务器 2 天前的状态，无需启用任何设置。它不计入您的备份数量上限，如果 RaidProtect 被踢出，它会一直等着您。
+- [自动备份](./features/backup.md#automatic)：RaidProtect 会保留服务器 2 天前的状态。它从您首次使用 `/backup` 时开始。它不计入您的备份数量上限，如果 RaidProtect 被踢出，它会一直等着您。
 - [回退](./features/backup.md#undo)：勾选要撤销的更改，服务器的其余部分不会受到影响。预览会先显示将要发生的更改，一次最多 500 项更改。
 - 按成员、时间段和类型[筛选](./features/backup.md#undo-filters)，可以组合使用。账号被盗之后，[该成员做出的所有更改](./features/backup.md#undo-member)会一次性被勾选。
 - 即使没有启用服务器日志，这些更改也会被保存。

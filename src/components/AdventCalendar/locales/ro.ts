@@ -233,7 +233,7 @@ const locale: AdventLocale = {
       emoji: '1398382711457976494',
       title: "Revino în timp pe serverul tău",
       items: [
-        "O [copie de rezervă automată](/docs/features/backup#automatic) păstrează starea serverului de acum 2 zile, fără să activezi nimic (30 de zile cu Premium).",
+        "O [copie de rezervă automată](/docs/features/backup#automatic) păstrează starea serverului de acum 2 zile (30 de zile cu Premium). Pornește de la primul tău `/backup`.",
         "Cu [revenirea la starea anterioară](/docs/features/backup#undo), anulezi doar modificările pe care le alegi.",
         "Un cont compromis? Alege membrul, iar [tot ce a modificat](/docs/features/backup#undo-member) este deja bifat.",
         "Filtrează și [după perioadă sau după tip](/docs/features/backup#undo-filters), de exemplu „14/12 18:00” sau doar rolurile.",

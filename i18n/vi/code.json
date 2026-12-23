@@ -9853,7 +9853,7 @@
     "message": "Không phát hiện thay đổi nào trong 2 ngày qua"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Luôn có sẵn mà không cần làm gì: RaidProtect giữ trạng thái máy chủ của 2 ngày trước, cùng mọi thay đổi từ đó đến nay mà nó có thể hoàn tác từng cái hoặc theo từng thành viên. {premium} Có premium, là 30 ngày."
+    "message": "RaidProtect giữ trạng thái máy chủ của 2 ngày trước, cùng mọi thay đổi từ đó đến nay mà nó có thể hoàn tác từng cái hoặc theo từng thành viên. {premium} Có premium, là 30 ngày."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Ai có thể khôi phục"

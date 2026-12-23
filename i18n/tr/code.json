@@ -9853,7 +9853,7 @@
     "message": "Son 2 günde hiçbir değişiklik bulunmadı"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Hiçbir şey yapmadan hep hazır: RaidProtect sunucunun 2 gün önceki halini, ardından o günden beri yapılan her değişikliği saklar. Bunları tek tek ya da üye üye geri alabilir. {premium} Premium ile 30 gün."
+    "message": "RaidProtect sunucunun 2 gün önceki halini, ardından o günden beri yapılan her değişikliği saklar. Bunları tek tek ya da üye üye geri alabilir. {premium} Premium ile 30 gün."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Kim geri yükleyebilir"

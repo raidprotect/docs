@@ -15,10 +15,10 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 ## ❓ ¿Cómo funciona? {#working}
 
-RaidProtect guarda dos cosas por ti, sin nada que activar:
+RaidProtect guarda dos cosas por ti:
 
-- **El estado del servidor** de hace 2 días: es la [copia automática](#automatic).
-- **Cada cambio hecho desde entonces**, con su autor y su fecha: es lo que permite [volver atrás](#undo).
+- **El estado del servidor** de hace 2 días: es la [copia automática](#automatic). Empieza con tu primer `/backup`.
+- **Cada cambio hecho desde entonces**, con su autor y su fecha: es lo que permite [volver atrás](#undo). No hay nada que activar.
 
 Puedes añadir tus propias copias. RaidProtect nunca restaura nada por sí solo: una **vista previa** muestra lo que va a cambiar, y nada se mueve hasta que confirmes.
 
@@ -48,17 +48,20 @@ Haz clic en “**Abrir**” para ver lo que contiene una copia y lo que ha cambi
 
 Hay una por servidor. Avanza cada día, para que siempre tengas un estado reciente a mano, aunque nunca hayas creado una copia.
 
+**Abre `/backup` una vez ahora mismo**: es lo que la pone en marcha.
+
 | | Sin Premium | <PremiumTag /> |
 | --- | --- | --- |
 | Puedes remontarte a | 2 días | 30 días |
 
 - No cuenta en tu límite de copias.
-- Si RaidProtect es expulsado durante un raid, la recuperas al volver a invitarlo.
+- Si RaidProtect es expulsado durante un raid, la recuperas al volver a invitarlo. Solo funciona si `/backup` ya se había abierto una vez.
+- Si se abre por primera vez después de un raid, muestra igualmente el servidor de antes de los cambios de los últimos 2 días (30 con Premium).
 
 <details>
 <summary>¿Por qué el menú muestra “En preparación”?</summary>
 
-Acabas de añadir RaidProtect: está guardando tu servidor por primera vez. Los cambios hechos mientras tanto ya se conservan. La copia empieza a avanzar cuando pasan los 2 días (o los 30 días).
+RaidProtect está leyendo tu servidor, justo después de abrir `/backup` por primera vez. Espera unos instantes y vuelve a abrir el menú.
 
 </details>
 

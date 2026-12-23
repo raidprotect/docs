@@ -233,7 +233,7 @@ const locale: AdventLocale = {
       emoji: '1398382711457976494',
       title: "RaidProtect 帮您回退服务器",
       items: [
-        "[自动备份](/docs/features/backup#automatic)会保留服务器 2 天前的状态，无需启用任何设置（Premium 为 30 天）。",
+        "[自动备份](/docs/features/backup#automatic)会保留服务器 2 天前的状态（Premium 为 30 天）。它从您首次使用 `/backup` 时开始。",
         "有了[回退](/docs/features/backup#undo)，只撤销您选择的更改。",
         "账号被盗？选择该成员，[他做出的所有更改](/docs/features/backup#undo-member)就已经被勾选。",
         "还可以[按时间段或类型](/docs/features/backup#undo-filters)筛选，比如“昨天 18 点”，或者只看身份组。",

@@ -15,10 +15,10 @@ Raid, meghackelt staff-fiók vagy elrontott művelet? A `/backup` segítségéve
 
 ## ❓ Hogyan működik? {#working}
 
-A RaidProtect két dolgot őriz meg neked, bekapcsolnod semmit nem kell:
+A RaidProtect két dolgot őriz meg neked:
 
-- **A szerver 2 nappal ezelőtti állapotát**: ez az [automatikus mentés](#automatic).
-- **Minden azóta történt módosítást**, a végrehajtójával és a dátumával: ennek köszönhetően tudsz [visszavonni](#undo).
+- **A szerver 2 nappal ezelőtti állapotát**: ez az [automatikus mentés](#automatic). Az első `/backup` parancsoddal indul.
+- **Minden azóta történt módosítást**, a végrehajtójával és a dátumával: ennek köszönhetően tudsz [visszavonni](#undo). Semmit nem kell bekapcsolnod.
 
 Ehhez hozzáadhatod a saját mentéseidet. A RaidProtect soha nem állít vissza semmit magától: egy **előnézet** megmutatja, mi fog változni, és amíg nem erősíted meg, semmi sem mozdul.
 
@@ -48,17 +48,20 @@ Kattints a „**Megnyitás**” gombra, hogy lásd, mit tartalmaz egy mentés, �
 
 Szerverenként egy van belőle. Minden nap előrelép, így mindig van kéznél friss állapot, még ha soha nem is hoztál létre mentést.
 
+**Nyisd meg a `/backup` parancsot egyszer már most**: ez indítja el.
+
 | | Prémium nélkül | <PremiumTag /> |
 | --- | --- | --- |
 | Ennyire mehetsz vissza | 2 nap | 30 nap |
 
 - Nem számít bele a mentéseid korlátjába.
-- Ha a RaidProtectet egy raid közben kirúgják, újra meghívva visszakapod.
+- Ha a RaidProtectet egy raid közben kirúgják, újra meghívva visszakapod. Ez csak akkor működik, ha a `/backup` parancsot korábban már megnyitották egyszer.
+- Ha csak egy raid után nyitod meg először, akkor is az utolsó 2 nap (Prémiummal 30 nap) módosításai előtti szervert mutatja.
 
 <details>
 <summary>Miért írja a menü azt, hogy „Előkészítés alatt”?</summary>
 
-Most adtad hozzá a RaidProtectet: első alkalommal rögzíti a szerveredet. A közben történt módosításokat már megőrzi. A mentés akkor kezd el előrelépni, ha eltelt a 2 nap (vagy 30 nap).
+A RaidProtect éppen beolvassa a szerveredet, közvetlenül a `/backup` első megnyitása után. Várj néhány pillanatot, majd nyisd meg újra a menüt.
 
 </details>
 

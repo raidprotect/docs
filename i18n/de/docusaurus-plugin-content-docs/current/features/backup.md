@@ -15,10 +15,10 @@ Ein Raid, ein gehacktes Team-Konto oder eine Fehlbedienung? Mit `/backup` bringe
 
 ## ❓ Wie funktioniert das? {#working}
 
-RaidProtect hält zwei Dinge für Sie fest, ohne dass Sie etwas aktivieren müssen:
+RaidProtect hält zwei Dinge für Sie fest:
 
-- **Den Zustand des Servers** von vor 2 Tagen: Das ist das [automatische Backup](#automatic).
-- **Jede Änderung seitdem**, mit Urheber und Datum: Damit können Sie [rückgängig machen](#undo).
+- **Den Zustand des Servers** von vor 2 Tagen: Das ist das [automatische Backup](#automatic). Es startet mit Ihrem ersten `/backup`.
+- **Jede Änderung seitdem**, mit Urheber und Datum: Damit können Sie [rückgängig machen](#undo). Sie müssen nichts aktivieren.
 
 Dazu kommen Ihre eigenen Backups. RaidProtect stellt nie von selbst etwas wieder her: Eine **Vorschau** zeigt, was sich ändern wird, und nichts passiert, bevor Sie bestätigt haben.
 
@@ -48,17 +48,20 @@ Klicken Sie auf „**Öffnen**“, um zu sehen, was ein Backup enthält und was 
 
 Es gibt eines pro Server. Es rückt jeden Tag weiter, damit Sie immer einen aktuellen Zustand zur Hand haben, auch wenn Sie nie ein Backup erstellt haben.
 
+**Öffnen Sie `/backup` jetzt einmal**: Damit startet es.
+
 | | Ohne Premium | <PremiumTag /> |
 | --- | --- | --- |
 | Sie können zurückgehen auf | 2 Tage | 30 Tage |
 
 - Es zählt nicht zu Ihrem Backup-Limit.
-- Wird RaidProtect während eines Raids gekickt, finden Sie es nach der erneuten Einladung wieder.
+- Wird RaidProtect während eines Raids gekickt, finden Sie es nach der erneuten Einladung wieder. Das funktioniert nur, wenn `/backup` schon einmal geöffnet wurde.
+- Wird es erst nach einem Raid zum ersten Mal geöffnet, zeigt es trotzdem den Server von vor den Änderungen der letzten 2 Tage (30 mit Premium).
 
 <details>
 <summary>Warum zeigt das Menü „Wird vorbereitet“?</summary>
 
-Sie haben RaidProtect gerade erst hinzugefügt: Es erfasst Ihren Server zum ersten Mal. Die Änderungen in der Zwischenzeit werden bereits festgehalten. Das Backup beginnt weiterzurücken, sobald die 2 Tage (oder 30 Tage) vergangen sind.
+RaidProtect liest Ihren Server, direkt nachdem `/backup` zum ersten Mal geöffnet wurde. Warten Sie einige Augenblicke und öffnen Sie das Menü dann erneut.
 
 </details>
 

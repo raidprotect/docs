@@ -15,10 +15,10 @@ En raid, en kapret stabskonto eller en feilhandling? Med `/backup` setter du ser
 
 ## ❓ Hvordan fungerer det? {#working}
 
-RaidProtect beholder to ting for deg, uten at du slår noe på:
+RaidProtect beholder to ting for deg:
 
-- **Tilstanden til serveren** fra for 2 dager siden: det er den [automatiske sikkerhetskopien](#automatic).
-- **Hver endring siden da**, med forfatter og dato: det er dette som gjør det mulig å [gå tilbake i tid](#undo).
+- **Tilstanden til serveren** fra for 2 dager siden: det er den [automatiske sikkerhetskopien](#automatic). Den starter med din første `/backup`.
+- **Hver endring siden da**, med forfatter og dato: det er dette som gjør det mulig å [gå tilbake i tid](#undo). Du trenger ikke å slå på noe.
 
 Du kan legge til dine egne sikkerhetskopier. RaidProtect gjenoppretter aldri noe på egen hånd: en **forhåndsvisning** viser hva som kommer til å endres, og ingenting rører seg før du har bekreftet.
 
@@ -48,17 +48,20 @@ Klikk på «**Åpne**» for å se hva en sikkerhetskopi inneholder, og hva som h
 
 Det finnes én per server. Den flyttes fram hver dag, slik at du alltid har en fersk tilstand for hånden, selv om du aldri har opprettet en sikkerhetskopi.
 
+**Åpne `/backup` én gang nå**: det er dette som starter den.
+
 | | Uten Premium | <PremiumTag /> |
 | --- | --- | --- |
 | Du kan gå tilbake | 2 dager | 30 dager |
 
 - Den teller ikke med i grensen din for sikkerhetskopier.
-- Hvis RaidProtect blir kastet ut under en raid, finner du den igjen når du inviterer den på nytt.
+- Hvis RaidProtect blir kastet ut under en raid, finner du den igjen når du inviterer den på nytt. Dette fungerer bare hvis `/backup` allerede har vært åpnet én gang.
+- Åpnes den først etter en raid, viser den likevel serveren fra før endringene de siste 2 dagene (30 med Premium).
 
 <details>
 <summary>Hvorfor viser menyen «Under klargjøring»?</summary>
 
-Du har nettopp lagt til RaidProtect: den registrerer serveren din for første gang. Endringene som gjøres i mellomtiden, er allerede lagret. Sikkerhetskopien begynner å flyttes fram når de 2 dagene (eller 30 dagene) har gått.
+RaidProtect leser serveren din, rett etter at `/backup` ble åpnet for første gang. Vent et øyeblikk, og åpne så menyen på nytt.
 
 </details>
 

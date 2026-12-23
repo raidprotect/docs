@@ -9853,7 +9853,7 @@
     "message": "No changes found in the last 2 days"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Always there with nothing to do: RaidProtect keeps the server state from 2 days ago, then every change made since, which it can undo one by one or member by member. {premium} With premium, 30 days."
+    "message": "RaidProtect keeps the server state from 2 days ago, then every change made since, which it can undo one by one or member by member. {premium} With premium, 30 days."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Who can restore"
