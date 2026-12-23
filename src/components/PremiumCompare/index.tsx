@@ -1,14 +1,13 @@
 import React from 'react';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import TierBadge from '@site/src/components/TierBadge';
 import styles from './styles.module.css';
 
 type Cell = string | boolean;
 
 /* Comparatif gratuit / Premium d'un article : true affiche l'icône Premium, false un tiret. */
 export default function PremiumCompare({free, premium, rows}: {free: string; premium: string; rows: Array<[string, Cell, Cell]>}) {
-  const icon = useBaseUrl('/img/icons/iconPremium.svg');
   const cell = (value: Cell, isPremium: boolean) => {
-    if (value === true) return <img src={icon} alt="✓" className={styles.check} width={20} height={20} />;
+    if (value === true) return <TierBadge tier="founder" title="✓" className={styles.check} />;
     if (value === false) return <span className={styles.none}>—</span>;
     return isPremium ? <strong>{value}</strong> : value;
   };
@@ -20,7 +19,7 @@ export default function PremiumCompare({free, premium, rows}: {free: string; pre
             <th aria-hidden />
             <th>{free}</th>
             <th className={styles.premium}>
-              <img src={icon} alt="" className={styles.headIcon} width={20} height={20} />
+              <TierBadge tier="founder" className={styles.headIcon} />
               {premium}
             </th>
           </tr>

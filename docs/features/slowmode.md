@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 Le **slowmode préventif** de RaidProtect, réservé aux serveurs [Premium](/premium), ajuste automatiquement le [mode lent](./moderation.mdx#slowmode) de vos salons pour tenir un **débit de messages** par minute. Quand un salon s'emballe (annonce, live, afflux de nouveaux membres, début de [raid](/learn/discord-raid)), nous montons le mode lent ; quand il se calme, nous le redescendons. Vos modérateurs n'ont plus à surveiller le chat pour le régler à la main.
 
+<PremiumCard only />
+
 ## ❓ Comment ça marche ? {#working}
 
 - **Un débit de messages** : pour chaque salon régulé, vous choisissez combien de messages par minute il peut recevoir (30 par défaut). Au-delà, le mode lent monte tout seul.

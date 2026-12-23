@@ -229,6 +229,16 @@ const locale: AdventLocale = {
         "Panel [`/display`](/docs/features/display#plain) może wyświetlać się bez kontenera, aby wtopić się w Twój kanał.",
       ],
     },
+    23: {
+      emoji: '1398382711457976494',
+      title: "Cofnij zmiany na swoim serwerze",
+      items: [
+        "[Automatyczna kopia zapasowa](/docs/features/backup#automatic) przechowuje stan serwera sprzed 2 dni, bez niczego do włączania (30 dni z Premium).",
+        "Dzięki [cofaniu zmian](/docs/features/backup#undo) cofasz tylko te zmiany, które wybierzesz.",
+        "Przejęte konto? Wybierz członka, a [wszystko, co zmienił](/docs/features/backup#undo-member), jest już zaznaczone.",
+        "Filtruj też [według okresu lub typu](/docs/features/backup#undo-filters), na przykład `14/12 18:00` albo tylko role.",
+      ],
+    },
   },
 };
 

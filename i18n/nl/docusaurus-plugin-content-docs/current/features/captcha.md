@@ -110,9 +110,11 @@ Met de [Identity Update](./alt-accounts.md) herkent de Activity ook nieuwkomers 
 
 Je krijgt alleen accounts van je eigen server te zien: over andere servers wordt niets gezegd. Het vertrouwensniveau vanaf waar je team een alert krijgt, en dat vanaf waar de captcha zelf koppelt, stel je in bij de [alerts voor dubbele accounts](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Het herkennen van dubbele accounts maakt deel uit van de **Identity Update**, die nog een experiment is: hij is nog niet op alle servers beschikbaar.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Hoe stel je de captcha in? {#config}
 

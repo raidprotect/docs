@@ -5,6 +5,8 @@ description: "RaidProtect sanksjonerer kontoene som Discord flagger som spammere
 
 Discord flagger enkelte kontoer som spammere, men lar dem likevel bli med på servere. Funksjonen **Kontoer flagget av Discord** i RaidProtect, forbeholdt [Premium](/no/premium)-servere, bruker en sanksjon på disse kontoene: når de ankommer, og så snart et medlem som allerede er på serveren, blir flagget.
 
+<PremiumCard only />
+
 ## ❓ Slik fungerer det {#working}
 
 RaidProtect leser flaggene som Discord gjør synlige, uten ekstra forespørsel. Det finnes to flagg, hver med sin sanksjon:

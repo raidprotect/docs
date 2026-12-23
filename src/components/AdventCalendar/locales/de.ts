@@ -229,6 +229,16 @@ const locale: AdventLocale = {
         "Ein [`/display`](/docs/features/display#plain)-Panel kann ohne Container angezeigt werden, damit es sich in Ihren Kanal einfügt.",
       ],
     },
+    23: {
+      emoji: '1398382711457976494',
+      title: "Gehen Sie auf Ihrem Server zurück",
+      items: [
+        "Ein [automatisches Backup](/docs/features/backup#automatic) hält den Zustand des Servers von vor 2 Tagen fest, ohne dass Sie etwas aktivieren (30 Tage mit Premium).",
+        "Mit dem [Rückgängigmachen](/docs/features/backup#undo) nehmen Sie nur die Änderungen zurück, die Sie auswählen.",
+        "Ein gehacktes Konto? Wählen Sie das Mitglied, und [alles, was es geändert hat](/docs/features/backup#undo-member), ist schon angehakt.",
+        "Filtern Sie auch [nach Zeitraum oder Typ](/docs/features/backup#undo-filters), etwa „gestern 18 Uhr“ oder nur die Rollen.",
+      ],
+    },
   },
 };
 

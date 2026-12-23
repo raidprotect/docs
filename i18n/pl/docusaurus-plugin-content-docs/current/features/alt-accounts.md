@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Podwójne konta** pozwalają Twojemu zespołowi zadeklarować, że kilka kont Discord należy do tej samej osoby. [Kary](./sanctions.mdx) nałożone na jedno z nich rozszerzają się wtedy na pozostałe: zbanowany członek nie wraca już z drugim kontem, żeby obejść swoją karę.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Podwójne konta należą do **Identity Update**, są w fazie eksperymentu i już dostępne w becie.
-:::
+
+</ExperimentCard>
 
 ## ❓ Jak to działa? {#working}
 

@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 Den **forebyggende slowmoden** i RaidProtect, forbeholdt [Premium](/no/premium)-servere, justerer automatisk [sakte modus](./moderation.mdx#slowmode) i kanalene dine for å holde en **meldingstakt** per minutt. Når en kanal løper løpsk (kunngjøring, livesending, tilstrømning av nye medlemmer, begynnelsen på et [raid](/no/learn/discord-raid)), øker vi sakte modus, og når den roer seg, setter vi den ned igjen. Moderatorene dine slipper å følge med på chatten for å justere den manuelt.
 
+<PremiumCard only />
+
 ## ❓ Hvordan fungerer det? {#working}
 
 - **En meldingstakt**: for hver regulerte kanal velger du hvor mange meldinger per minutt den kan motta (30 som standard). Over det øker sakte modus av seg selv.

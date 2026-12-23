@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Slowmode preventif** dari RaidProtect, khusus untuk server [Premium](/id/premium), menyesuaikan [mode lambat](./moderation.mdx#slowmode) kanal-kanalmu secara otomatis untuk menjaga **laju pesan** per menit. Saat sebuah kanal mendadak ramai (pengumuman, siaran langsung, lonjakan anggota baru, awal [raid](/id/learn/discord-raid)), kami menaikkan mode lambat; saat kanal tenang, kami menurunkannya lagi. Moderatormu tidak perlu lagi memantau chat untuk mengaturnya secara manual.
 
+<PremiumCard only />
+
 ## ❓ Bagaimana cara kerjanya? {#working}
 
 - **Laju pesan**: untuk setiap kanal yang diatur, kamu memilih berapa pesan per menit yang boleh masuk (30 secara default). Jika melebihinya, mode lambat naik dengan sendirinya.

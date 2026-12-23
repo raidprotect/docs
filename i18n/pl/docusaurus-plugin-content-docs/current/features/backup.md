@@ -1,129 +1,213 @@
 ---
 title: Kopie zapasowe
-description: "Kopie zapasowe RaidProtect zapisują strukturę Twojego serwera Discord (kanały, role, uprawnienia, ustawienia, emoji) i przywracają ją kilkoma kliknięciami po raidzie lub pomyłce."
+description: "Zapisz swój serwer Discord z RaidProtect (kanały, role, uprawnienia, ustawienia, emoji), przywróć go po raidzie i cofnij zmiany jednego członka kilkoma kliknięciami."
 ---
 
-**Kopia zapasowa** zapisuje strukturę Twojego serwera w danym momencie: kategorie, kanały, role, uprawnienia kanałów, ustawienia serwera, emoji, naklejki i dźwięki. Po raidzie, przejętym koncie staffu albo błędnej operacji przywracasz ją z poziomu Discorda: RaidProtect odtwarza to, czego brakuje, albo cofa cały serwer do dawnego stanu.
+import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-## ⚙️ Otwórz kopie zapasowe {#open}
+Raid, przejęte konto staffu albo pomyłka? Dzięki `/backup` przywracasz serwer do poprzedniego stanu, bez odtwarzania wszystkiego ręcznie.
 
-1. Użyj komendy `/backup` albo [komendy `/settings`](../setup.md#settings), a potem zakładki „**Narzędzia**”.
-2. W `/settings` kliknij „**Skonfiguruj**” obok „**Kopie zapasowe**”.
+| Twoja sytuacja | Co zrobić |
+| --- | --- |
+| Członek wszystko zepsuł albo kanał został usunięty przez pomyłkę | [Cofnij zmiany](#undo): cofasz tylko wybrane zmiany. |
+| Dotknęło to całego serwera | [Przywróć kopię zapasową](#restore): serwer wraca do stanu z wybranego dnia. |
+| Szykujesz dużą zmianę | [Utwórz kopię zapasową](#create) przed rozpoczęciem. |
 
-Menu wyświetla kopie zapasowe serwera, a przy każdej jej nazwę, datę, liczbę kanałów i ról, identyfikator (na przykład `b_4J3`) i osobę, która ją utworzyła. Ikona pojawia się za nazwą kopii zapasowej, gdy serwer zmienił się od tego czasu. Menu pokazuje też, [kto może przywracać](#access), oraz [historię przywróceń](#history).
+## ❓ Jak to działa? {#working}
 
-Tworzenie i zmiana nazwy kopii zapasowej wymagają uprawnienia „**Administrator**”. Usuwanie jest zarezerwowane dla osób, które mogą ją [przywrócić](#access).
+RaidProtect przechowuje dla Ciebie dwie rzeczy, bez niczego do włączania:
+
+- **Stan serwera** sprzed 2 dni: to [automatyczna kopia zapasowa](#automatic).
+- **Każdą zmianę wprowadzoną od tego czasu**, z autorem i datą: dzięki temu możesz [cofać zmiany](#undo).
+
+Możesz dodać własne kopie zapasowe. RaidProtect nigdy niczego nie przywraca sam: **podgląd** pokazuje, co się zmieni, a nic się nie rusza, dopóki nie potwierdzisz.
+
+Wszystko odbywa się w `/backup` albo w `/settings` > Narzędzia > Kopie zapasowe. Klikaj przyciski, aby wypróbować:
+
+<Settings start="backup" />
 
 ## 💾 Utwórz kopię zapasową {#create}
 
 1. W `/backup` kliknij „**Utwórz**”.
-2. Nadaj jej nazwę albo zostaw pole puste, aby nazwać ją „Kopia zapasowa”: jej data zawsze wyświetla się obok.
+2. Nadaj jej nazwę i wyślij.
 
-Kopia zapasowa jest przechowywana, dopóki jej nie usuniesz.
+Jest przechowywana, dopóki jej nie usuniesz. Masz prawo do **1 kopii zapasowej** albo do **5** z <PremiumTag />
 
-**Limity:** 1 kopia zapasowa bez Premium, 5 z [Premium](/pl/premium). Gdy limit zostanie osiągnięty, usuń kopię, aby utworzyć kolejną.
-
-| Zapisane w kopii zapasowej | Niezapisane |
+| Zapisane | Niezapisane |
 | --- | --- |
-| Kategorie i kanały wraz z uprawnieniami (overrides) | Wiadomości |
-| Role wraz z uprawnieniami i kolejnością | Członkowie i ich role |
-| Ustawienia serwera (nazwa, powiadomienia, kanały systemowe…) | Własność serwera |
-| Emoji, naklejki i dźwięki | Pliki, których Discord już nie przechowuje |
+| Kategorie, kanały i ich uprawnienia | Wiadomości |
+| Role, ich uprawnienia i kolejność | Członkowie i ich role |
+| Ustawienia serwera | |
+| Emoji, naklejki i dźwięki | |
 
-RaidProtect nie kopiuje obrazów: emoji, naklejka, dźwięk lub ikona serwera wracają, dopóki Discord przechowuje oryginalny plik. W przeciwnym razie mówi o tym wynik przywracania.
+### Szczegóły kopii zapasowej {#card}
 
-## 🔎 Szczegóły kopii zapasowej {#card}
+Kliknij „**Otwórz**”, aby zobaczyć, co zawiera kopia zapasowa i co zmieniło się na serwerze od tego czasu. Menu „**…**” pozwala zmienić jej nazwę albo ją usunąć.
 
-Kliknij „**Otwórz**” obok kopii zapasowej, aby zobaczyć jej datę, osobę, która ją utworzyła, i zawartość (kategorie, kanały, role).
+## 🕒 Automatyczna kopia zapasowa {#automatic}
 
-Sekcja „**Od tej kopii**” zlicza, co zmieniło się na serwerze od tego czasu: kanały i role utworzone, usunięte lub zmienione, zmienione ustawienia serwera, zmieniona kolejność kanałów lub ról, zmienione emoji, naklejki i dźwięki.
+Jest jedna na serwer. Przesuwa się codziennie, aby świeży stan był zawsze pod ręką, nawet jeśli nigdy nie utworzono kopii zapasowej.
 
-Trzy przyciski:
+| | Bez Premium | <PremiumTag /> |
+| --- | --- | --- |
+| Możesz cofnąć się do | 2 dni | 30 dni |
 
-- „**Przywróć**” otwiera [podgląd przywracania](#restore) w trybie „**Odtwórz i przywróć stan**”. Członek, który nie może przywracać, widzi nad kopią zapasową, dlaczego, a przycisk jest wyszarzony.
-- „**Zmień nazwę**” zmienia jej nazwę.
-- „**Usuń**” usuwa ją po potwierdzeniu. Usuniętej kopii zapasowej nie da się odzyskać. Ten przycisk mają tylko osoby, które mogą przywracać.
+- Nie wlicza się do limitu kopii zapasowych.
+- Jeśli RaidProtect zostanie wyrzucony podczas raidu, odnajdziesz ją po ponownym zaproszeniu bota.
+
+<details>
+<summary>Dlaczego menu pokazuje „W przygotowaniu”?</summary>
+
+RaidProtect został dopiero co dodany: zapisuje Twój serwer po raz pierwszy. Zmiany wprowadzone w międzyczasie są już przechowywane. Kopia zapasowa zaczyna się przesuwać, gdy upłyną 2 dni (albo 30 dni).
+
+</details>
+
+## ⏪ Cofnij zmiany {#undo}
+
+Cofanie zmian cofa **tylko te zmiany, które wybierzesz**. Reszta serwera pozostaje nietknięta.
+
+1. W `/backup` otwórz „**Automatyczna kopia zapasowa**”.
+2. W razie potrzeby przefiltruj według członka, okresu lub typu, a potem kliknij „**Zobacz zmiany**”.
+3. Zaznacz zmiany do cofnięcia. Przy filtrze są już zaznaczone.
+4. Kliknij „**Zobacz podgląd**”, aby sprawdzić, co się zmieni.
+5. Kliknij „**Cofnij zmiany**”.
+
+<Settings start="backupAuto" />
+
+### Po przejęciu konta {#undo-member}
+
+1. **Odbierz członkowi uprawnienia albo go zbanuj.** W przeciwnym razie może zacząć od nowa, gdy RaidProtect naprawia.
+2. W „**Filtruj według członka**” wybierz jego konto.
+3. W „**Filtruj według okresu**” wskaż, kiedy wszystko się zaczęło.
+
+Wszystko, co zmienił od tego czasu, jest już zaznaczone: zostaje tylko sprawdzić podgląd.
+
+### Filtry {#undo-filters}
+
+Trzy filtry można łączyć. Aby wybrać dokładny okres, kliknij „**Wybierz daty…**” i wpisz po prostu `14/12 18:00` albo `2026-12-14 18:00`.
+
+Jedno cofnięcie zmian obejmuje **najwyżej 500 zmian**. Jeśli jest ich więcej, uruchom drugie albo [przywróć kopię zapasową](#restore).
+
+### Co można cofnąć {#undo-kinds}
+
+| Można cofnąć | Nie można cofnąć |
+| --- | --- |
+| Kanały, kategorie i role utworzone, usunięte lub zmienione | Usunięte wiadomości |
+| Ustawienia serwera | Członkowie wyrzuceni lub zbanowani |
+| Emoji, naklejki, dźwięki, webhooki i wydarzenia | Usunięte boty i integracje |
+| Role nadane lub odebrane członkowi, pseudonimy | Usunięte zaproszenia, wątki i reguły AutoMod |
+| Dodane boty, zaproszenia, wątki i reguły AutoMod | |
+
+:::warning
+Odtworzony kanał wraca **bez wiadomości**. Odtworzony webhook zmienia adres: zastąp stary wszędzie, gdzie go używasz.
+:::
+
+<details>
+<summary>Zaznaczonej zmiany nie ma w podglądzie?</summary>
+
+Podgląd mówi, ile zmian zostało pominiętych i dlaczego:
+
+- serwer jest już taki jak wcześniej;
+- zmieniony kanał lub rola już nie istnieje: zaznacz też jego usunięcie, aby go odzyskać;
+- rola jest nad rolą RaidProtect: podnieś rolę RaidProtect, a potem kliknij „**Odśwież**”;
+- brakuje informacji, aby ją cofnąć.
+
+</details>
+
+<details>
+<summary>Lista zmian jest pusta?</summary>
+
+RaidProtect odczytuje zmiany z dziennika zdarzeń Discorda: potrzebuje uprawnienia „**Wyświetlaj dziennik zdarzeń**”. Nie musisz włączać [logów](./logs.md).
+
+</details>
 
 ## ♻️ Przywróć kopię zapasową {#restore}
 
-Przywracanie zawsze zaczyna się od **podglądu**: RaidProtect porównuje serwer z kopią zapasową i wypisuje, co zrobi, niczego nie zmieniając.
+1. W `/backup` kliknij „**Otwórz**” obok kopii zapasowej, a potem „**Przywróć**”.
+2. Wybierz [tryb](#modes).
+3. Przeczytaj podgląd i potwierdź.
 
-### Trzy tryby {#modes}
+<Settings start="backupRestore" />
 
-Wybierz tryb w menu „**Tryb**” podglądu:
+### Jaki tryb wybrać? {#modes}
 
-| Tryb | Co robi RaidProtect |
-| --- | --- |
-| **Odtwórz to, czego brakuje** | Odtwarza usunięte kategorie, kanały, role, emoji, naklejki i dźwięki. Nic nie jest usuwane ani przemianowywane: to, co powstało po kopii zapasowej, zostaje. |
-| **Odtwórz i przywróć stan** | Odtwarza to, czego brakuje, i przywraca to, co istnieje, do stanu z kopii zapasowej: nazwy, uprawnienia, kolejność kanałów i ról, ustawienia serwera. Nic nie jest usuwane. |
-| **Zastąp serwer** | Dopasowuje serwer do kopii zapasowej: odtwarza to, czego brakuje, przywraca dawny stan tego, co zmieniono, usuwa to, co powstało od tego czasu, i przywraca kolejność kanałów i ról. Wracają też ikona, baner i obrazy serwera. |
+| Tryb | Odtwarza brakujące | Przywraca zmienione | Usuwa nowe |
+| --- | :---: | :---: | :---: |
+| **Odtwórz brakujące elementy** | ✅ | ❌ | ❌ |
+| **Odtwórz i przywróć stan** | ✅ | ✅ | ❌ |
+| **Zastąp serwer** | ✅ | ✅ | ✅ |
 
-Aby zastąpić serwer, przepisz jego nazwę, a potem kliknij „**Potwierdź**” albo „**Zostaw serwer bez zmian**”, aby zrezygnować.
+Jeśli masz wątpliwości, zostań przy „**Odtwórz i przywróć stan**”: nic nie jest usuwane.
 
 :::danger
-Zastąpienia nie da się cofnąć. Usunięty kanał traci swoje wiadomości, a usunięta rola jest odbierana jej członkom.
+„**Zastąp serwer**” jest nieodwracalne. Usunięty kanał traci wiadomości, a usunięta rola jest odbierana jej członkom. Dlatego RaidProtect prosi Cię o przepisanie nazwy serwera, zanim zaczniesz.
 :::
 
 ### Przywróć tylko część {#partial}
 
-W podglądzie menu „**Elementy**” ogranicza przywracanie do ról, kanałów i kategorii, które wybierzesz. Kanał zabiera ze sobą swoją kategorię. Reszta serwera pozostaje nietknięta.
+W podglądzie menu „**Elementy**” pozwala wybrać tylko niektóre role, kanały lub kategorie. Emoji, naklejki, dźwięki i obrazy serwera wracają tylko przy pełnym przywracaniu.
 
-Emoji, naklejki, dźwięki i obrazy serwera wracają tylko przy pełnym przywracaniu.
+<details>
+<summary>Podgląd mówi, że elementu nie da się przywrócić?</summary>
 
-### O czym informuje podgląd {#blocked}
-
-Zanim cokolwiek ruszy, podgląd mówi, czego nie da się zrobić:
-
-- rola umieszczona nad rolą RaidProtect nie może być ani odtworzona, ani zmieniona, ani usunięta. Podnieś rolę RaidProtect, a potem kliknij „**Odśwież**”;
-- rola umieszczona nad Twoją najwyższą rolą nie może zostać przez Ciebie ani odtworzona, ani zmieniona, ani usunięta. Może to zrobić właściciel serwera lub członek z wyższą rolą;
-- role RaidProtect zachowują swoje obecne uprawnienia i nigdy nie są usuwane;
-- roli bota, integracji lub boostów nie da się odtworzyć: tworzy ją tylko Discord;
-- serwer społeczności zawsze zachowuje kanał z zasadami i kanał z aktualizacjami;
-- RaidProtect nie nadaje uprawnienia, którego sam nie ma, i nie odbiera uprawnienia, którego nie ma;
-- jeśli kanały ustawiają „**Zarządzaj uprawnieniami**” w swoich overrides, RaidProtect potrzebuje uprawnienia „**Administrator**”: Discord pozwala na to tylko administratorowi. Nadaj je roli RaidProtect w Ustawienia serwera > Role, a potem uruchom podgląd ponownie.
-
-Podgląd ostrzega też, gdy odtworzona lub zmieniona rola otrzyma niebezpieczne uprawnienia, a zwłaszcza gdy otrzymują je **wszyscy członkowie serwera** (@everyone). Kontynuuj tylko wtedy, gdy wiesz, skąd pochodzą te uprawnienia.
-
-Informuje też, kiedy odtworzony kanał będzie pusty i które ustawienia RaidProtect pójdą za odtworzonymi elementami.
-
-### Ustawienia RaidProtect podążają za zmianami {#rewire}
-
-Gdy kanał lub rola używane przez RaidProtect zostaną odtworzone, ustawienie, które na nie wskazywało, przechodzi na odtworzoną wersję: rola jail lub rola wyciszenia [kar](./sanctions.mdx), kanały [logów](./logs.md), kanał i rola [captchy](./captcha.md), role i kanały ignorowane przez [anti-spam](./anti-spam.mdx) i [automod](./automod.md) oraz pozostałe. Wynik podaje, ile ustawień podążyło za zmianami.
-
-Jeśli kanał captchy zniknął, captcha została wyłączona: włącz ją ponownie w `/settings`.
-
-### Podczas przywracania {#progress}
-
-RaidProtect wykonuje mniej więcej jedną zmianę na sekundę, krok po kroku: role, kategorie i kanały, uprawnienia kanałów, kolejność, ustawienia serwera, a potem emoji, naklejki i dźwięki. Przywracanie trwa dalej, jeśli zamkniesz wiadomość. Podsumowanie pojawia się w wiadomości (najpóźniej po 14 minutach) i na kanale [logów RaidProtect](./moderation.mdx#logs), ze szczegółami tego, co zrobiono: role i kanały odtworzone, przywrócone do dawnego stanu lub usunięte, przywrócona kolejność…
-
-- „**Anuluj przywracanie**” je zatrzymuje. To, co już zrobiono, zostaje.
-- Tylko jedno przywracanie naraz na serwer.
-- Przywracania trafiają do wspólnej kolejki, w której serwery Premium są przed innymi.
-- Bez Premium jedno przywracanie co 10 minut. Z [Premium](/pl/premium) nie ma czekania.
-
-Jeśli Discord odrzuci kilka zmian z rzędu (na przykład odebrane RaidProtect uprawnienie), przywracanie się zatrzymuje. Wynik wypisuje błędy i ich przyczynę: usuń to, co blokuje, a potem uruchom podgląd ponownie, aby znaleźć to, co zostało.
-
-## 🔐 Kto może przywracać {#access}
-
-Przywracanie odtwarza, zmienia lub usuwa kanały i role. Domyślnie może je uruchomić **tylko właściciel serwera**.
-
-Właściciel może udostępnić je administratorom w „**Kto może przywracać**”, w `/backup`:
-
-| Wybór | Kto przywraca |
+| Co blokuje | Co zrobić |
 | --- | --- |
-| **Tylko właściciel** | Nikt poza właścicielem. To ustawienie domyślne. |
-| **Administratorzy** | Właściciel i wszyscy administratorzy serwera. |
+| Rola jest nad rolą RaidProtect | Podnieś rolę RaidProtect, a potem kliknij „**Odśwież**”. |
+| Rola jest nad Twoją | Poproś właściciela albo członka z wyższą rolą. |
+| RaidProtect nie ma uprawnienia do ponownego nadania | Daj je roli RaidProtect. |
+| Kanał ustawia „**Zarządzaj uprawnieniami**” | Daj RaidProtect uprawnienie „**Administrator**”: Discord tego wymaga. |
+| To rola bota albo boostów | Nic: tylko Discord może ją odtworzyć. |
+
+RaidProtect nigdy nie usuwa własnych ról ani kanału z zasadami i kanału z aktualizacjami serwera społeczności.
+
+</details>
+
+<details>
+<summary>Podgląd mówi o niebezpiecznych uprawnieniach?</summary>
+
+Rola otrzyma wrażliwe uprawnienia, czasem nawet **wszyscy członkowie serwera** (@everyone). Kontynuuj tylko wtedy, gdy wiesz, skąd się biorą.
+
+</details>
+
+<details>
+<summary>Emoji albo obraz nie wrócił?</summary>
+
+RaidProtect nie kopiuje obrazów. Wracają, dopóki Discord przechowuje oryginalny plik. W przeciwnym razie wynik o tym informuje.
+
+</details>
+
+## ⏳ W trakcie operacji {#progress}
+
+RaidProtect wprowadza zmiany jedna po drugiej. Możesz zamknąć wiadomość: wszystko trwa dalej, a podsumowanie trafia do [logów RaidProtect](./moderation.mdx#logs). Możesz też anulować, ale to, co już zrobione, zostaje.
+
+<details>
+<summary>Dlaczego nie zaczyna się od razu?</summary>
+
+Na serwerze działa jedna operacja naraz, a kolejka jest wspólna dla wszystkich serwerów. Serwer, który w ciągu godziny wprowadził już wiele zmian, też chwilę czeka: ekran podaje godzinę startu, a wszystko rusza bez Twojego udziału. Serwery [Premium](/pl/premium) wyprzedzają inne i działają szybciej.
+
+</details>
+
+<details>
+<summary>W wyniku są niepowodzenia?</summary>
+
+Wynik podaje powód każdego niepowodzenia. Napraw to, co blokuje, a potem uruchom podgląd ponownie: pokazuje tylko to, co zostało do zrobienia.
+
+</details>
+
+### Twoje ustawienia RaidProtect podążają za zmianami {#rewire}
+
+Kanał logów albo rola jail została usunięta, a potem odtworzona? RaidProtect używa nowej wersji, bez niczego do ustawiania. Jedyny wyjątek: jeśli kanał [captchy](./captcha.md) zniknął, włącz captchę ponownie w `/settings`.
+
+## 🔐 Kto może przywracać? {#access}
+
+Domyślnie **tylko właściciel serwera** może przywracać, cofać zmiany i usuwać kopię zapasową. Może to udostępnić wszystkim administratorom w `/backup` > „**Kto może przywracać**”.
+
+Administratorzy zawsze mogą utworzyć kopię zapasową i zobaczyć listę zmian.
 
 :::warning
-Przejęte konto administratora mogłoby zastąpić serwer kopią zapasową. Udostępniaj przywracanie tylko zaufanym administratorom.
+Przejęte konto administratora mogłoby zastąpić cały serwer. Otwieraj przywracanie tylko wtedy, gdy ufasz każdemu administratorowi.
 :::
 
-Osoby, które mogą przywrócić kopię zapasową, są też jedynymi, które mogą ją usunąć.
+## 📜 Historia {#history}
 
-## 📜 Historia przywróceń {#history}
-
-Przycisk „**Historia**” w `/backup` pokazuje 10 ostatnich przywróceń serwera, od najnowszego do najstarszego: użytą kopię zapasową i tryb, liczbę wykonanych zmian i błędów, osobę, która je uruchomiła, i kiedy.
-
-Każde przywracanie ma identyfikator (na przykład `r_8KQ2ZD`), powtórzony w powodzie zmian w dzienniku audytu Discorda.
-
-[Logi serwera](./logs.md) notują każdą utworzoną lub usuniętą kopię zapasową. Przywrócenia trafiają na kanał [logów RaidProtect](./moderation.mdx#logs).
+Przycisk „**Historia**” w `/backup` pokazuje 10 ostatnich przywróceń i cofnięć zmian: kto, kiedy i wynik. [Logi serwera](./logs.md) zapisują też każdą utworzoną lub usuniętą kopię zapasową.

@@ -110,9 +110,11 @@ S [Identity Update](./alt-accounts.md) Activity také rozpozná příchozí, kt
 
 Zobrazují se vám jen účty z vašeho serveru: o jiných serverech se neříká nic. Úroveň jistoty, od které je tým upozorněn, a úroveň, od které captcha propojuje sama, se nastavují v [upozorněních na duplicitní účty](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Rozpoznávání duplicitních účtů je součástí **Identity Update**, která je v experimentu: zatím není dostupná na všech serverech.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Jak captchu nastavit? {#config}
 

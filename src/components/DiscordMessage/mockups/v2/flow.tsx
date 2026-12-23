@@ -15,12 +15,15 @@ export interface FlowProps {
   start: string;
   screens: Screens;
   modals?: Record<string, () => ModalData>;
-  actions?: Record<string, () => void>;
+  actions?: Record<string, (values?: string[]) => void>;
+  /* Écrans tous accessibles dans ce mockup, retours compris (sinon : ceux qui descendent de l'écran de départ). */
+  open?: string[];
 }
 
 export function collectIds(components: Component[], out: string[] = []): string[] {
   for (const c of components) {
-    if (c.type === 2 && c.custom_id) out.push(c.custom_id);
+    if ((c.type === 2 || c.type === 3) && c.custom_id) out.push(c.custom_id);
+    if (c.type === 19) out.push(...c.groups.flat().map((item) => item.custom_id));
     if ("components" in c && Array.isArray(c.components)) collectIds(c.components as Component[], out);
     if (c.type === 9 && c.accessory) collectIds([c.accessory as Component], out);
   }
@@ -66,29 +69,41 @@ function lockOutside(components: Component[], scope: Set<string>, screens: Scree
   });
 }
 
-export default function SettingsFlow({ start, screens, modals = {}, actions = {} }: FlowProps) {
+export default function SettingsFlow({ start, screens, modals = {}, actions = {}, open }: FlowProps) {
   const [current, setCurrent] = useState(start);
   const [modal, setModal] = useState<string | null>(null);
 
-  const scope = scopeOf(start, screens);
+  const scope = open ? new Set(open) : scopeOf(start, screens);
   const components = lockOutside((screens[current] ?? screens[start])(), scope, screens);
 
-  const handlers: Record<string, () => void> = {};
-  for (const id of collectIds(components)) {
-    if (actions[id]) handlers[id] = actions[id];
-    else if (id.startsWith("modal:") && modals[id.slice(6)]) handlers[id] = () => setModal(id.slice(6));
-    else if (scope.has(id)) handlers[id] = () => setCurrent(id);
-  }
+  const isModal = (id: string) => id.startsWith("modal:") && !!modals[id.slice(6)];
+  const run = (id: string, values?: string[]) => {
+    const picked = values?.length === 1 ? values[0] : "";
+    if (isModal(picked)) return setModal(picked.slice(6));
+    if (isModal(id)) return setModal(id.slice(6));
+    actions[id]?.(values);
+    if (scope.has(id)) setCurrent(id);
+  };
+
+  const handlers: Record<string, (values?: string[]) => void> = {};
+  for (const id of collectIds(components)) if (actions[id] || isModal(id) || scope.has(id)) handlers[id] = (values) => run(id, values);
+
+  const shown = modal ? modals[modal]?.() : undefined;
+  const submit = shown?.submit;
 
   return (
     <div className={`${concept.animWrap} ${concept.dmWrap} ${concept.cfg} ${styles.flow} ${modal ? styles.withModal : ""}`}>
       <div className={concept.tight}>
         <DiscordMessage key={current} message={{ components }} actions={handlers} />
       </div>
-      {modal && modals[modal] && (
+      {shown && (
         <div className={styles.overlay} onClick={() => setModal(null)}>
           <div onClick={(e) => e.stopPropagation()}>
-            <DiscordModal modal={modals[modal]()} onClose={() => setModal(null)} />
+            <DiscordModal
+              modal={shown}
+              onClose={() => setModal(null)}
+              onSubmit={submit ? () => { setModal(null); run(submit); } : undefined}
+            />
           </div>
         </div>
       )}

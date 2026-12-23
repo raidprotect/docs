@@ -649,10 +649,6 @@
   "mockup.thread.messages": {
     "message": "{count} ข้อความ"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "เวอร์ชัน",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "communities.tabs.security": {
     "message": "ความปลอดภัย",
     "description": "Carousel tab label: base security universe"
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "การดำเนินการแยกตามประเภทลิงก์"
+  },
+  "experimentCard.title": {
+    "message": "ความคิดเห็นของคุณสำคัญ"
+  },
+  "experimentCard.cta": {
+    "message": "แสดงความคิดเห็น"
+  },
+  "premiumPromo.title": {
+    "message": "ไปได้ไกลกว่าด้วย Premium"
+  },
+  "premiumPromo.cta": {
+    "message": "ดู Premium"
+  },
+  "premiumPromo.only": {
+    "message": "เฉพาะเซิร์ฟเวอร์ Premium"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "เพิ่มบทบาท"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "ลบอีโมจิ"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "ลบหมวดหมู่"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "หมวดหมู่ที่ต้องสร้างใหม่ พร้อม 2 ช่อง"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "ลบช่อง"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "ช่องที่ต้องสร้างใหม่ใน {category}"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "แก้ไขบทบาท"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "สิทธิ์"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "บทบาทที่ต้องคืนเป็นเหมือนเดิม"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "สร้างช่อง"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "ช่องที่ต้องลบ"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "แก้ไขช่อง"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "ช่องที่ต้องคืนเป็นเหมือนเดิม"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "`1` × **{kind}** ที่ต้องย้อน"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- ช่องที่ลบ: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- หมวดหมู่ที่สร้างใหม่: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- ช่องที่สร้างใหม่: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- อีโมจิที่สร้างใหม่: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- ช่องที่คืนเป็นเหมือนเดิม: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- บทบาทที่คืนเป็นเหมือนเดิม: `{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- ย้อน “{kind}”: `1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "ช่องที่สร้างใหม่จะว่างเปล่า เพราะไม่ได้เก็บข้อความไว้"
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "การตั้งค่า RaidProtect ที่ชี้ไปยังช่องหรือบทบาทที่สร้างใหม่จะชี้ตามไป"
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "รูปภาพหรือเสียงจะกลับมาตราบใดที่ Discord ยังเก็บไฟล์ไว้ หากไม่ ผลลัพธ์จะแจ้งให้ทราบ"
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "เปิด"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "กรองตามสมาชิก"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "ตั้งแต่ {from}"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "กรองตามช่วงเวลา"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "ตั้งแต่ 1 ชั่วโมงที่แล้ว"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "ตั้งแต่ 6 ชั่วโมงที่แล้ว"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "ตั้งแต่ 24 ชั่วโมงที่แล้ว"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "เลือกวันที่…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "เซิร์ฟเวอร์"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "ช่องและเธรด"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "บทบาท"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "อีโมจิ สติกเกอร์ และเสียง"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "เว็บฮุค AutoMod และบอท"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "สมาชิก"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "คำเชิญและกิจกรรม"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "กรองตามประเภท"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "การสำรองข้อมูล"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "ข้อมูลสำรองจะบันทึกโครงสร้างเซิร์ฟเวอร์ ณ เวลาหนึ่ง ได้แก่ หมวดหมู่ ช่อง บทบาท override การตั้งค่า อีโมจิ สติกเกอร์ และเสียง คุณกู้คืนได้โดยสร้างสิ่งที่ขาดขึ้นใหม่ หรือแทนที่เซิร์ฟเวอร์ทั้งหมด"
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "ประวัติ"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "ข้อมูลสำรองที่สร้างเอง"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1` **ข้อมูลสำรอง** จาก 1"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0` **ข้อมูลสำรอง** จาก 1"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "สร้าง"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "หากไม่มีพรีเมียม สำรองได้หนึ่งรายการ {premium} หากมีพรีเมียม ห้ารายการ"
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **ช่อง** · `18` **บทบาท**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "การสำรองอัตโนมัติ"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "สถานะเซิร์ฟเวอร์ ณ {date}"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "ไม่พบการเปลี่ยนแปลงใน 2 วันที่ผ่านมา"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "พร้อมใช้งานโดยไม่ต้องทำอะไร RaidProtect เก็บสถานะเซิร์ฟเวอร์ย้อนหลัง 2 วัน ตามด้วยทุกการเปลี่ยนแปลงหลังจากนั้น ซึ่งย้อนได้ทีละรายการหรือทีละสมาชิก {premium} หากมีพรีเมียม 30 วัน"
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "ใครกู้คืนได้"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "เฉพาะเจ้าของเซิร์ฟเวอร์ {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "เจ้าของเซิร์ฟเวอร์และผู้ดูแลระบบ"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "ตั้งแต่ข้อมูลสำรองนี้"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "ไม่มีการเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "กู้คืน"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**เนื้อหา** `6` **หมวดหมู่** · `42` **ช่อง**\n`18` **บทบาท** · `57` **override**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "ไม่พบการเปลี่ยนแปลงตามตัวกรองเหล่านี้"
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "ไม่พบการเปลี่ยนแปลงใน 2 วันที่ผ่านมา"
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "การสำรองอัตโนมัติ"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "ย้อนกลับ"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "ดูการเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**สถานะเซิร์ฟเวอร์ ณ** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "RaidProtect ขยับให้ทุกวันตามการเปลี่ยนแปลงที่หลุดออกจากประวัติ และไม่นับรวมในขีดจำกัดของคุณ"
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "เปลี่ยนชื่อ"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "ลบ"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**สร้างเมื่อ** {date}\n**สร้างโดย** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "ลบข้อมูลสำรอง “{name}”"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "สร้างเมื่อ {date} โดย {creator} เก็บ `42` **ช่อง** และ `18` **บทบาท**"
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "ข้อมูลสำรองที่ถูกลบจะกู้คืนไม่ได้"
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "เก็บข้อมูลสำรองไว้"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "ย้อนโดย {member}"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "ไม่พบการเปลี่ยนแปลงของ {member} ตามตัวกรองเหล่านี้"
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "ย้อนกลับ"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "การเปลี่ยนแปลงของเซิร์ฟเวอร์ทุกรายการแสดงไว้ที่นี่ เรียงจากใหม่สุดไปเก่าสุด เลือกรายการที่ต้องย้อน แล้ว RaidProtect จะคืนเซิร์ฟเวอร์ให้เป็นเหมือนก่อนการเปลี่ยนแปลงนั้น"
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "หากไม่มีพรีเมียม: ประวัติ 2 วัน {premium} หากมีพรีเมียม: 30 วัน"
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "เลือกการเปลี่ยนแปลงที่ต้องย้อน"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "ยังไม่ได้เลือกการเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "เลือกทั้งหมด"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "ยกเลิกการเลือกทั้งหมด"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "ดูตัวอย่าง"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "ตัวอย่าง"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "เพื่อคืนเซิร์ฟเวอร์ให้เป็นเหมือนเดิม:"
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "ย้อนกลับ"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "คงเซิร์ฟเวอร์ไว้ตามเดิม"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "ย้อนกลับ"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "เพื่อคืนเซิร์ฟเวอร์ให้เป็นเหมือนเดิม:"
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "ช่องที่ถูกลบจะสูญเสียข้อความ และบทบาทที่ถูกลบจะถูกถอนจากสมาชิก สิ่งเหล่านี้กู้คืนไม่ได้"
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "ย้อนกลับเสร็จสิ้น"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "สร้างสิ่งที่ขาดขึ้นใหม่"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "ไม่ลบและไม่เปลี่ยนชื่ออะไร"
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "สร้างสิ่งที่ขาดขึ้นใหม่ และไม่แตะต้องสิ่งอื่น"
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "สิ่งที่ขาดทั้งหมดจะถูกสร้างขึ้นใหม่ เลือกบทบาท ช่อง หรือหมวดหมู่ เพื่อกู้คืนเฉพาะสิ่งนั้น"
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "สร้างใหม่และคืนค่า"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "เปลี่ยนชื่อและจัดลำดับใหม่ ไม่ลบอะไร"
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "สร้างสิ่งที่ขาดขึ้นใหม่ และคืนสิ่งที่มีอยู่ให้เหมือนในข้อมูลสำรอง (ชื่อ สิทธิ์ ลำดับ การตั้งค่าเซิร์ฟเวอร์) โดยไม่ลบอะไร"
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "สิ่งที่ขาดทั้งหมดจะถูกสร้างขึ้นใหม่ และสิ่งที่เปลี่ยนไปทั้งหมดจะถูกคืนค่า เลือกบทบาท ช่อง หรือหมวดหมู่ เพื่อกู้คืนเฉพาะสิ่งนั้น"
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "แทนที่เซิร์ฟเวอร์"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "ลบ เปลี่ยนชื่อ และจัดลำดับใหม่"
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "ปรับเซิร์ฟเวอร์ให้ตรงกับข้อมูลสำรอง: ลบ เปลี่ยนชื่อ และจัดลำดับใหม่"
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "ทั้งเซิร์ฟเวอร์จะถูกปรับให้ตรงกัน เลือกบทบาท ช่อง หรือหมวดหมู่ เพื่อกู้คืนเฉพาะสิ่งนั้น"
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **การสำรองอัตโนมัติ** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- ข้อมูลสำรอง **{name}** เมื่อ {date} (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` รายการอยู่ในที่ของมันแล้ว"
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "สิ่งที่สร้างหลังการสำรองจะถูกเก็บไว้: `1` ช่อง, `0` บทบาท"
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "แทนที่เซิร์ฟเวอร์"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "โหมด"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "รายการ"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "เลือกสิ่งที่จะกู้คืน"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "กู้คืนทั้งหมด"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "แทนที่เซิร์ฟเวอร์ด้วยการสำรองอัตโนมัติ"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "กู้คืนบางส่วนของการสำรองอัตโนมัติ"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "แทนที่เซิร์ฟเวอร์ด้วย “{name}”"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "กู้คืนบางส่วนของ “{name}”"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` รายการเหมือนกับข้อมูลสำรองอยู่แล้วและจะไม่ถูกแตะต้อง"
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "ช่องที่ถูกลบจะสูญเสียข้อความ และบทบาทที่ถูกลบจะถูกถอนจากสมาชิก การแทนที่นี้ย้อนกลับไม่ได้"
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "กู้คืนเสร็จสิ้น"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "การสำรองข้อมูล"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "การกู้คืน"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "การกู้คืนล่าสุดของเซิร์ฟเวอร์นี้ เรียงจากใหม่สุดไปเก่าสุด RaidProtect เก็บไว้ 10 รายการล่าสุด"
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "ย้อนกลับ"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "สร้างใหม่และคืนค่า"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "`11` **การเปลี่ยนแปลงที่ทำแล้ว**, `1` **ครั้งที่ล้มเหลว**"
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "เปิดตัวอย่างใหม่"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "การสำรองอัตโนมัติ"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "สร้างสิ่งที่ขาดขึ้นใหม่ บางส่วน"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "ใครกู้คืนได้"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "การกู้คืนจะสร้าง แก้ไข หรือลบช่องและบทบาท เลือกว่าใครเริ่มการกู้คืนได้ การเลือกนี้เป็นสิทธิ์ของคุณในฐานะเจ้าของเซิร์ฟเวอร์ การสร้าง เปลี่ยนชื่อ และลบข้อมูลสำรองยังเปิดให้ผู้ที่ใช้ {backup} หรือ {settings} ได้ คือผู้ดูแลระบบโดยค่าเริ่มต้น หรือสมาชิกที่เลือกไว้ที่ การตั้งค่าเซิร์ฟเวอร์ > การเชื่อมต่อ"
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "ใครกู้คืนได้"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "เฉพาะเจ้าของเซิร์ฟเวอร์"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "ไม่มีใครนอกจากคุณที่กู้คืนได้"
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "ผู้ดูแลระบบ"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "ผู้ดูแลระบบของเซิร์ฟเวอร์ทุกคนกู้คืนได้"
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "ไม่มีใครนอกจากคุณที่กู้คืนข้อมูลสำรองบนเซิร์ฟเวอร์นี้ได้"
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "บัญชีผู้ดูแลระบบที่ถูกแฮ็กอาจแทนที่เซิร์ฟเวอร์ด้วยข้อมูลสำรองได้"
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "บันทึกตัวเลือกแล้ว"
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "เพื่อยืนยัน โปรดพิมพ์ชื่อเซิร์ฟเวอร์ให้ตรง: **{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "ชื่อเซิร์ฟเวอร์"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "กู้คืนบางส่วนของเซิร์ฟเวอร์"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "แทนที่เซิร์ฟเวอร์"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "สร้างข้อมูลสำรอง"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "ข้อมูลสำรองจะเก็บหมวดหมู่ ช่อง บทบาท override การตั้งค่า อีโมจิ สติกเกอร์ และเสียงของเซิร์ฟเวอร์ ไม่เก็บข้อความและสมาชิก"
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "ชื่อ"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "เว้นว่างไว้เพื่อใช้ชื่อ “ข้อมูลสำรอง” โดยจะแสดงวันที่ไว้ข้างชื่อเสมอ"
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "เปลี่ยนชื่อข้อมูลสำรอง"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "ชื่อ"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "เลือกวันที่"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "วันที่อ่านตามเวลาของเซิร์ฟเวอร์: **{zone}** ตั้งค่าได้ที่ {command}"
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "จาก"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "เช่น 14/12 18:00, yesterday 6pm, 3 hours ago เว้นว่าง: ตั้งแต่ต้นประวัติ"
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "ถึง"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "เว้นว่าง: จนถึงตอนนี้"
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "ย้อนกลับ"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "สร้างข้อมูลสำรอง `{id}` แล้ว"
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "ลบข้อมูลสำรอง `{id}` แล้ว"
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} การเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} การเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} การเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} การเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "`{count}` **การเปลี่ยนแปลง** ที่ย้อนได้"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "`{count}` **การเปลี่ยนแปลง** ที่ย้อนได้"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "`{count}` **การเปลี่ยนแปลง** ที่ย้อนได้"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "`{count}` **การเปลี่ยนแปลง** ที่ย้อนได้"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **ช่องที่สร้าง**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **ช่องที่สร้าง**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **ช่องที่สร้าง**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **ช่องที่สร้าง**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **ช่องที่ลบ**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **ช่องที่ลบ**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **ช่องที่ลบ**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **ช่องที่ลบ**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **ช่องที่แก้ไข**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **ช่องที่แก้ไข**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **ช่องที่แก้ไข**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **ช่องที่แก้ไข**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **บทบาทที่แก้ไข**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **บทบาทที่แก้ไข**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **บทบาทที่แก้ไข**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **บทบาทที่แก้ไข**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **อีโมจิ สติกเกอร์ หรือเสียงมีการเปลี่ยนแปลง**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **อีโมจิ สติกเกอร์ หรือเสียงมีการเปลี่ยนแปลง**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **อีโมจิ สติกเกอร์ หรือเสียงมีการเปลี่ยนแปลง**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **อีโมจิ สติกเกอร์ หรือเสียงมีการเปลี่ยนแปลง**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **การเปลี่ยนแปลง** · ล่าสุด {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **การเปลี่ยนแปลง** · ล่าสุด {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **การเปลี่ยนแปลง** · ล่าสุด {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **การเปลี่ยนแปลง** · ล่าสุด {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "`{count}` **การเปลี่ยนแปลงตรง** กับตัวกรองของคุณ"
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "`{count}` **การเปลี่ยนแปลงตรง** กับตัวกรองของคุณ"
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "`{count}` **การเปลี่ยนแปลงตรง** กับตัวกรองของคุณ"
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "`{count}` **การเปลี่ยนแปลงตรง** กับตัวกรองของคุณ"
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "`{count}` **พบการเปลี่ยนแปลง** เลือกสมาชิก ช่วงเวลา ประเภทการเปลี่ยนแปลง หรือทั้งสามอย่างพร้อมกัน"
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "`{count}` **พบการเปลี่ยนแปลง** เลือกสมาชิก ช่วงเวลา ประเภทการเปลี่ยนแปลง หรือทั้งสามอย่างพร้อมกัน"
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "`{count}` **พบการเปลี่ยนแปลง** เลือกสมาชิก ช่วงเวลา ประเภทการเปลี่ยนแปลง หรือทั้งสามอย่างพร้อมกัน"
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "`{count}` **พบการเปลี่ยนแปลง** เลือกสมาชิก ช่วงเวลา ประเภทการเปลี่ยนแปลง หรือทั้งสามอย่างพร้อมกัน"
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่เลือก**"
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่เลือก**"
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่เลือก**"
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่เลือก**"
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- ย้อนกลับ `{count}` การเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- ย้อนกลับ `{count}` การเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- ย้อนกลับ `{count}` การเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- ย้อนกลับ `{count}` การเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่ย้อนแล้ว** จาก `{picked}`"
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่ย้อนแล้ว** จาก `{picked}`"
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่ย้อนแล้ว** จาก `{picked}`"
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่ย้อนแล้ว** จาก `{picked}`"
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "`{count}` **รายการ** ที่ต้องสร้างใหม่ จาก `{all}` รายการที่ขาด"
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "`{count}` **รายการ** ที่ต้องสร้างใหม่ จาก `{all}` รายการที่ขาด"
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "`{count}` **รายการ** ที่ต้องสร้างใหม่ จาก `{all}` รายการที่ขาด"
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "`{count}` **รายการ** ที่ต้องสร้างใหม่ จาก `{all}` รายการที่ขาด"
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "`{count}` **การเปลี่ยนแปลง** จาก `{all}` รายการที่จะคืนค่าทั้งเซิร์ฟเวอร์"
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "`{count}` **การเปลี่ยนแปลง** จาก `{all}` รายการที่จะคืนค่าทั้งเซิร์ฟเวอร์"
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "`{count}` **การเปลี่ยนแปลง** จาก `{all}` รายการที่จะคืนค่าทั้งเซิร์ฟเวอร์"
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "`{count}` **การเปลี่ยนแปลง** จาก `{all}` รายการที่จะคืนค่าทั้งเซิร์ฟเวอร์"
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "`{count}` **การเปลี่ยนแปลง** จาก `{all}` รายการที่จะปรับทั้งเซิร์ฟเวอร์ให้ตรงกัน"
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "`{count}` **การเปลี่ยนแปลง** จาก `{all}` รายการที่จะปรับทั้งเซิร์ฟเวอร์ให้ตรงกัน"
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "`{count}` **การเปลี่ยนแปลง** จาก `{all}` รายการที่จะปรับทั้งเซิร์ฟเวอร์ให้ตรงกัน"
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "`{count}` **การเปลี่ยนแปลง** จาก `{all}` รายการที่จะปรับทั้งเซิร์ฟเวอร์ให้ตรงกัน"
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "`{count}` **รายการ** ที่ต้องสร้างใหม่ จาก `{saved}` รายการที่สำรองไว้"
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "`{count}` **รายการ** ที่ต้องสร้างใหม่ จาก `{saved}` รายการที่สำรองไว้"
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "`{count}` **รายการ** ที่ต้องสร้างใหม่ จาก `{saved}` รายการที่สำรองไว้"
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "`{count}` **รายการ** ที่ต้องสร้างใหม่ จาก `{saved}` รายการที่สำรองไว้"
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "`{count}` **การเปลี่ยนแปลง** เพื่อคืนค่าเซิร์ฟเวอร์ให้ตรงกับ `{saved}` รายการที่สำรองไว้ โดยไม่ลบอะไร"
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "`{count}` **การเปลี่ยนแปลง** เพื่อคืนค่าเซิร์ฟเวอร์ให้ตรงกับ `{saved}` รายการที่สำรองไว้ โดยไม่ลบอะไร"
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "`{count}` **การเปลี่ยนแปลง** เพื่อคืนค่าเซิร์ฟเวอร์ให้ตรงกับ `{saved}` รายการที่สำรองไว้ โดยไม่ลบอะไร"
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "`{count}` **การเปลี่ยนแปลง** เพื่อคืนค่าเซิร์ฟเวอร์ให้ตรงกับ `{saved}` รายการที่สำรองไว้ โดยไม่ลบอะไร"
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "`{count}` **การเปลี่ยนแปลง** เพื่อปรับเซิร์ฟเวอร์ให้ตรงกับ `{saved}` รายการที่สำรองไว้"
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "`{count}` **การเปลี่ยนแปลง** เพื่อปรับเซิร์ฟเวอร์ให้ตรงกับ `{saved}` รายการที่สำรองไว้"
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "`{count}` **การเปลี่ยนแปลง** เพื่อปรับเซิร์ฟเวอร์ให้ตรงกับ `{saved}` รายการที่สำรองไว้"
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "`{count}` **การเปลี่ยนแปลง** เพื่อปรับเซิร์ฟเวอร์ให้ตรงกับ `{saved}` รายการที่สำรองไว้"
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "สร้างใหม่ {count} รายการ"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "สร้างใหม่ {count} รายการ"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "สร้างใหม่ {count} รายการ"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "สร้างใหม่ {count} รายการ"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "ดำเนินการ {count} การเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "ดำเนินการ {count} การเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "ดำเนินการ {count} การเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "ดำเนินการ {count} การเปลี่ยนแปลง"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "เลือก `{count}` รายการ จาก `{all}` ส่วนที่เหลือของเซิร์ฟเวอร์ไม่ถูกแตะต้อง"
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "เลือก `{count}` รายการ จาก `{all}` ส่วนที่เหลือของเซิร์ฟเวอร์ไม่ถูกแตะต้อง"
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "เลือก `{count}` รายการ จาก `{all}` ส่วนที่เหลือของเซิร์ฟเวอร์ไม่ถูกแตะต้อง"
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "เลือก `{count}` รายการ จาก `{all}` ส่วนที่เหลือของเซิร์ฟเวอร์ไม่ถูกแตะต้อง"
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **การเปลี่ยนแปลง**:"
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **การเปลี่ยนแปลง**:"
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **การเปลี่ยนแปลง**:"
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **การเปลี่ยนแปลง**:"
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่ทำแล้ว**"
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่ทำแล้ว**"
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่ทำแล้ว**"
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่ทำแล้ว**"
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่ทำแล้ว**"
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่ทำแล้ว**"
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่ทำแล้ว**"
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "`{count}` **การเปลี่ยนแปลงที่ทำแล้ว**"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "`{count}` **หมวดหมู่** ที่ต้องสร้างใหม่"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "`{count}` **หมวดหมู่** ที่ต้องสร้างใหม่"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "`{count}` **หมวดหมู่** ที่ต้องสร้างใหม่"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "`{count}` **หมวดหมู่** ที่ต้องสร้างใหม่"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "`{count}` **ช่อง** ที่ต้องสร้างใหม่"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "`{count}` **ช่อง** ที่ต้องสร้างใหม่"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "`{count}` **ช่อง** ที่ต้องสร้างใหม่"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "`{count}` **ช่อง** ที่ต้องสร้างใหม่"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "`{count}` **อีโมจิ** ที่ต้องสร้างใหม่"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "`{count}` **อีโมจิ** ที่ต้องสร้างใหม่"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "`{count}` **อีโมจิ** ที่ต้องสร้างใหม่"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "`{count}` **อีโมจิ** ที่ต้องสร้างใหม่"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "`{count}` **ช่อง** ที่ต้องคืนเป็นเหมือนเดิม"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "`{count}` **ช่อง** ที่ต้องคืนเป็นเหมือนเดิม"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "`{count}` **ช่อง** ที่ต้องคืนเป็นเหมือนเดิม"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "`{count}` **ช่อง** ที่ต้องคืนเป็นเหมือนเดิม"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "`{count}` **บทบาท** ที่ต้องคืนเป็นเหมือนเดิม"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "`{count}` **บทบาท** ที่ต้องคืนเป็นเหมือนเดิม"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "`{count}` **บทบาท** ที่ต้องคืนเป็นเหมือนเดิม"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "`{count}` **บทบาท** ที่ต้องคืนเป็นเหมือนเดิม"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "`{count}` **ช่อง** ที่ต้องลบ"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "`{count}` **ช่อง** ที่ต้องลบ"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "`{count}` **ช่อง** ที่ต้องลบ"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "`{count}` **ช่อง** ที่ต้องลบ"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "ยืนยัน"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "ชุมชน"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "ทั่วไป"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "ประกาศ"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "สมาชิก"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "ทัวร์นาเมนต์"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "กฎ"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "ก่อนกิจกรรม"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "yesterday 6pm"
   }
 }

@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 RaidProtect 的**預防性慢速模式**僅限 [Premium](/zh-TW/premium) 伺服器使用，會自動調整頻道的[慢速模式](./moderation.mdx#slowmode)，使其維持在您設定的每分鐘**訊息速率**。當頻道失控時（公告、直播、新成員湧入、[突襲](/zh-TW/learn/discord-raid)開始），我們會提高慢速模式；當頻道平靜下來時，再把它降低。您的管理人員不必再盯著聊天室手動調整。
 
+<PremiumCard only />
+
 ## ❓ 運作方式 {#working}
 
 - **訊息速率**：對每個受調節的頻道，您可以選擇它每分鐘可以接收多少則訊息（預設為 30）。超過後，慢速模式會自動提高。

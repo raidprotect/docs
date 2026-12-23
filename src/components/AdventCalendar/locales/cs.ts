@@ -229,6 +229,16 @@ const locale: AdventLocale = {
         "Panel [`/display`](/docs/features/display#plain) se může zobrazit bez kontejneru, aby splynul s vaším kanálem.",
       ],
     },
+    23: {
+      emoji: '1398382711457976494',
+      title: "Vraťte změny na svém serveru",
+      items: [
+        "[Automatická záloha](/docs/features/backup#automatic) uchovává stav serveru před 2 dny, bez ničeho k zapnutí (30 dní s Premiem).",
+        "S [vrácením změn](/docs/features/backup#undo) vrátíte jen změny, které si vyberete.",
+        "Napadený účet? Vyberte člena a [všechno, co změnil](/docs/features/backup#undo-member), je už zaškrtnuté.",
+        "Filtrujte také [podle období nebo typu](/docs/features/backup#undo-filters), například `14/12 18:00` nebo jen role.",
+      ],
+    },
   },
 };
 

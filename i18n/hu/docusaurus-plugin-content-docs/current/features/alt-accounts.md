@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 A **többes fiókok** lehetővé teszik a csapatodnak, hogy kijelentse: több Discord-fiók ugyanahhoz a személyhez tartozik. Az egyik [szankciói](./sanctions.mdx) ilyenkor a többire is kiterjednek: a kitiltott tag nem tér vissza egy második fiókkal, hogy kijátssza a szankcióját.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 A többes fiókok az **Identity Update** részei, kísérleti fázisban vannak, és már elérhetők bétában.
-:::
+
+</ExperimentCard>
 
 ## ❓ Hogyan működik? {#working}
 

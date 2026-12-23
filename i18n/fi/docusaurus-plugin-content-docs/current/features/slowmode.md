@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 RaidProtectin **ennakoiva slowmode** on varattu [Premium](/fi/premium)-palvelimille ja säätää kanaviesi [hidastilaa](./moderation.mdx#slowmode) automaattisesti, jotta **viestitahti** pysyy tavoitteessa viestiä minuutissa. Kun kanava kuumenee (tiedote, livelähetys, uusien jäsenten tulva, [raidin](/fi/learn/discord-raid) alku), nostamme hidastilaa. Kun se rauhoittuu, lasku jatkuu alaspäin. Moderaattoreidesi ei tarvitse enää vahtia chattia säätääkseen sitä käsin.
 
+<PremiumCard only />
+
 ## ❓ Miten se toimii? {#working}
 
 - **Viestitahti**: jokaiselle säädellylle kanavalle valitset, montako viestiä minuutissa se voi saada (oletus 30). Sen ylittyessä hidastila nousee itsestään.

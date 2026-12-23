@@ -110,9 +110,11 @@ Avec l'[Identity Update](./alt-accounts.md), l'Activity repère aussi les arriva
 
 Seuls les comptes de votre serveur vous sont montrés : rien n'est dit des autres serveurs. La confiance à partir de laquelle l'équipe est alertée, et celle à partir de laquelle le captcha lie seul, se règlent dans les [alertes de double compte](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Le repérage des doubles comptes fait partie de l'**Identity Update**, en expérimentation : il n'est pas encore disponible sur tous les serveurs.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Comment configurer le captcha ? {#config}
 

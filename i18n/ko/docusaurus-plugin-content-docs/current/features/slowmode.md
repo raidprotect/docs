@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 RaidProtect의 **예방 슬로우 모드**는 [프리미엄](/ko/premium) 서버 전용 기능으로, 채널의 [슬로우 모드](./moderation.mdx#slowmode)를 자동으로 조정해서 분당 **메시지 속도**를 유지해요. 채널이 과열되면(공지, 라이브, 신규 멤버 유입, [레이드](/ko/learn/discord-raid) 시작 등) 슬로우 모드를 올리고, 진정되면 다시 내려요. 관리자가 채팅을 지켜보며 직접 조정할 필요가 없어요.
 
+<PremiumCard only />
+
 ## ❓ 작동 방식 {#working}
 
 - **메시지 속도**: 조절할 채널마다 분당 받을 메시지 수를 정해요(기본값은 30). 이를 넘으면 슬로우 모드가 저절로 올라가요.

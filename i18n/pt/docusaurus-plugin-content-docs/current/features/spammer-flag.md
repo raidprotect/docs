@@ -5,6 +5,8 @@ description: "O RaidProtect pune as contas que o Discord sinaliza como spammers 
 
 O Discord sinaliza certas contas como spammers, mas as deixa entrar nos servidores. A funcionalidade **Contas sinalizadas pelo Discord** do RaidProtect, reservada aos servidores [Premium](/pt/premium), aplica uma sanção a essas contas: quando chegam, e assim que um membro já presente é sinalizado.
 
+<PremiumCard only />
+
 ## ❓ Funcionamento {#working}
 
 O RaidProtect lê os sinais que o Discord torna visíveis, sem nenhuma requisição adicional. Existem dois sinais, cada um com a sua sanção:

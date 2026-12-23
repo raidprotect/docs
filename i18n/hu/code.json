@@ -649,10 +649,6 @@
   "mockup.thread.messages": {
     "message": "{count} üzenet"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "Verzió",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "communities.tabs.security": {
     "message": "Biztonság",
     "description": "Carousel tab label: base security universe"
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "Saját művelet minden hivatkozástípushoz"
+  },
+  "experimentCard.title": {
+    "message": "Számít a véleményed"
+  },
+  "experimentCard.cta": {
+    "message": "Vélemény küldése"
+  },
+  "premiumPromo.title": {
+    "message": "Több lehetőség a Premiummal"
+  },
+  "premiumPromo.cta": {
+    "message": "A Premium felfedezése"
+  },
+  "premiumPromo.only": {
+    "message": "Csak Premium szervereknek"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "Szerepkör hozzáadva"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "Emoji törölve"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "Kategória törölve"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "Újralétrehozandó kategória, 2 csatornával"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "Csatorna törölve"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "Újralétrehozandó csatorna ebben: {category}"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "Szerepkör módosítva"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "Jogosultságok"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "Korábbi állapotra állítandó szerepkör"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "Csatorna létrehozva"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "Törlendő csatorna"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "Csatorna módosítva"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "Korábbi állapotra állítandó csatorna"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "`1` × **{kind}** visszavonandó"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- Törölt csatornák: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- Újralétrehozott kategóriák: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- Újralétrehozott csatornák: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- Újralétrehozott emojik: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- Korábbi állapotra állított csatornák: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- Korábbi állapotra állított szerepkörök: `{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- „{kind}” visszavonása: `1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "Az újralétrehozott csatorna üres: az üzenetek nem maradnak meg."
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "Az újralétrehozott csatornára vagy szerepkörre mutató RaidProtect-beállítások követni fogják azt."
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "A kép vagy hang addig tér vissza, amíg a Discord megőrzi a fájlját. Egyébként az eredmény jelzi."
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "Megnyitás"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "Szűrés tag szerint"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "Ettől: {from}"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "Szűrés időszak szerint"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "Az elmúlt 1 óra"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "Az elmúlt 6 óra"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "Az elmúlt 24 óra"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "Dátumok megadása…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "Szerver"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "Csatornák és szálak"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "Szerepkörök"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "Emojik, matricák és hangok"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "Webhookok, AutoMod és botok"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "Tagok"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "Meghívók és események"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "Szűrés típus szerint"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "Biztonsági mentések"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "A biztonsági mentés egy adott pillanatban rögzíti a szerver szerkezetét: kategóriák, csatornák, szerepkörök, jogosultság-felülbírálások, beállítások, emojik, matricák és hangok. Visszaállíthatja úgy, hogy újra létrehozza a hiányzót, vagy úgy, hogy lecseréli a szervert."
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "Előzmények"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "Kézi biztonsági mentések"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1` **biztonsági mentés** / 1"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0` **biztonsági mentés** / 1"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "Létrehozás"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "Premium nélkül egy mentés. {premium} Premiummal öt."
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **csatorna** · `18` **szerepkör**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "Automatikus biztonsági mentés"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "A szerver állapota: {date}"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "Nincs módosítás az elmúlt 2 napban"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "Mindig ott van, teendő nélkül: a RaidProtect megőrzi a szerver 2 nappal ezelőtti állapotát, majd azóta minden módosítást, amelyet egyenként vagy tagonként vissza tud vonni. {premium} Premiummal 30 nap."
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "Ki állíthat vissza"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "Csak a tulajdonos, {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "A tulajdonos és az adminisztrátorok"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "E biztonsági mentés óta"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "Nincs módosítás"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "Visszaállítás"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**Tartalom** `6` **kategória** · `42` **csatorna**\n`18` **szerepkör** · `57` **felülbírálás**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "Ezekkel a szűrőkkel nincs módosítás."
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "Nincs módosítás az elmúlt 2 napban."
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "Automatikus biztonsági mentés"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "Visszavonás"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "Módosítások megtekintése"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**A szerver állapota:** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "A RaidProtect naponta előrébb viszi az előzményekből kikerülő módosításokkal. Nem számít bele a korlátba."
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "Átnevezés"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "Törlés"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**Létrehozva** {date}\n**Létrehozta** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "A(z) „{name}” biztonsági mentés törlése"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "{creator} hozta létre ekkor: {date}. Tartalma: `42` **csatorna** és `18` **szerepkör**."
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "A törölt biztonsági mentés nem állítható helyre."
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "Biztonsági mentés megtartása"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "Visszavonta: {member}"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "Ezekkel a szűrőkkel {member} egy módosítása sincs."
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "Visszavonás"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "A szerver minden módosítása itt szerepel, a legfrissebbtől a legrégebbiig. Jelölje ki a visszavonandókat: a RaidProtect a módosítások előtti állapotra állítja vissza a szervert."
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "Premium nélkül 2 nap előzmény. {premium} Premiummal 30 nap."
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "Visszavonandó módosítások kijelölése"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "Nincs kijelölt módosítás."
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "Mind kijelölése"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "Kijelölés törlése"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "Előnézet megtekintése"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "Előnézet"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "A szerver korábbi állapotának visszaállításához:"
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "Visszavonás"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "A szerver maradjon, ahogy van"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "Visszavonás"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "A szerver korábbi állapotának visszaállításához:"
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "A törölt csatorna elveszíti az üzeneteit, a törölt szerepkör pedig lekerül a tagjairól: ez nem állítható helyre."
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "A visszavonás befejeződött"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "A hiányzó újralétrehozása"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "Semmi sem törlődik, és semmi sem kap új nevet."
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "Újra létrehozza a hiányzót, és máshoz nem nyúl."
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "Minden hiányzó elem újra létrejön. Válasszon egy szerepkört, csatornát vagy kategóriát, ha csak azt szeretné visszaállítani."
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "Újralétrehozás és helyreállítás"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "Átnevez és átrendez, semmit sem töröl."
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "Újra létrehozza a hiányzót, és a meglévőt a biztonsági mentés szerinti állapotra állítja (nevek, jogosultságok, sorrend, szerverbeállítások), de semmit sem töröl."
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "Minden hiányzó elem újra létrejön, és minden megváltozott elem helyreáll. Válasszon egy szerepkört, csatornát vagy kategóriát, ha csak azt szeretné visszaállítani."
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "A szerver lecserélése"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "Töröl, átnevez és átrendez."
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "A szervert a biztonsági mentéshez igazítja: töröl, átnevez és átrendez."
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "A teljes szerver igazodik. Válasszon egy szerepkört, csatornát vagy kategóriát, ha csak azt szeretné visszaállítani."
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **automatikus biztonsági mentés** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- **{name}** biztonsági mentés, {date} (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` elem már a helyén van."
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "A biztonsági mentés óta létrehozott elemek megmaradnak: `1` csatorna, `0` szerepkör."
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "Szerver lecserélése"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "Mód"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "Elemek"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "Válassza ki, mi álljon vissza"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "Minden visszaállítása"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "A szerver lecserélése az automatikus biztonsági mentésre"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "Az automatikus biztonsági mentés egy részének visszaállítása"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "A szerver lecserélése a(z) „{name}” mentésre"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "A(z) „{name}” egy részének visszaállítása"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` elem már megegyezik a biztonsági mentéssel, ezért nem módosul."
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "A törölt csatorna elveszíti az üzeneteit, a törölt szerepkör pedig lekerül a tagjairól. Ez a lecserélés nem vonható vissza."
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "A visszaállítás befejeződött"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "Biztonsági mentések"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "Visszaállítások"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "A szerver legutóbbi visszaállításai, a legfrissebbtől a legrégebbiig. A RaidProtect az utolsó 10 darabot őrzi meg."
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "Visszavonás"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "újralétrehozás és helyreállítás"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "`11` **elvégzett módosítás**, `1` **hiba**."
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "Előnézet újraindítása"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "Automatikus biztonsági mentés"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "a hiányzó újralétrehozása, részben"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "Ki állíthat vissza"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "A visszaállítás csatornákat és szerepköröket hoz létre újra, módosít vagy töröl. Válassza ki, ki indíthat ilyet: ez a döntés a szerver tulajdonosát illeti. Biztonsági mentést létrehozni, átnevezni és törölni továbbra is bárki tud, aki használhatja a(z) {backup} vagy {settings} parancsot: alapból az adminisztrátorok, vagy a Szerverbeállítások > Integrációk menüben kiválasztott tagok."
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "Ki állíthat vissza"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "Csak a tulajdonos"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "Rajta kívül senki sem állíthat vissza."
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "Az adminisztrátorok"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "Bármely szerveradminisztrátor visszaállíthat."
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "Rajta kívül senki sem állíthat vissza biztonsági mentést ezen a szerveren."
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "Egy feltört adminisztrátori fiók lecserélhetné a szervert egy biztonsági mentésre."
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "A választás elmentve."
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "A megerősítéshez írja be újra a szerver nevét: **{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "Szerver neve"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "A szerver egy részének visszaállítása"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "A szerver lecserélése"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "Biztonsági mentés létrehozása"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "A biztonsági mentés megőrzi a szerver kategóriáit, csatornáit, szerepköreit, jogosultság-felülbírálásait, beállításait, emojijait, matricáit és hangjait. Az üzeneteket és a tagokat nem menti."
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "Név"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "Hagyja üresen, ha „Biztonsági mentés” legyen a neve: a dátuma mindig látszik mellette."
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "Biztonsági mentés átnevezése"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "Név"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "Dátumok megadása"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "A dátumokat a szerver időzónája szerint értelmezzük: **{zone}**. Ez itt állítható: {command}."
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "Tól"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "Pl. 2026-12-14 18:00. Üres: az előzmények kezdetétől."
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "Ig"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "Üres: a mostanáig."
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "Visszavonás"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "A(z) `{id}` biztonsági mentés létrejött."
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "A(z) `{id}` biztonsági mentés törölve."
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} módosítás"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} módosítás"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} módosítás"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} módosítás"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "`{count}` **visszavonható módosítás**"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "`{count}` **visszavonható módosítás**"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "`{count}` **visszavonható módosítás**"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "`{count}` **visszavonható módosítás**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **létrehozott csatorna**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **létrehozott csatorna**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **létrehozott csatorna**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **létrehozott csatorna**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **törölt csatorna**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **törölt csatorna**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **törölt csatorna**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **törölt csatorna**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **módosított csatorna**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **módosított csatorna**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **módosított csatorna**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **módosított csatorna**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **módosított szerepkör**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **módosított szerepkör**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **módosított szerepkör**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **módosított szerepkör**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **emoji, matrica vagy hang módosult**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **emoji, matrica vagy hang módosult**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **emoji, matrica vagy hang módosult**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **emoji, matrica vagy hang módosult**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **módosítás** · a legutóbbi {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **módosítás** · a legutóbbi {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **módosítás** · a legutóbbi {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **módosítás** · a legutóbbi {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "`{count}` **módosítás felel meg** a szűrőinek."
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "`{count}` **módosítás felel meg** a szűrőinek."
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "`{count}` **módosítás felel meg** a szűrőinek."
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "`{count}` **módosítás felel meg** a szűrőinek."
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "`{count}` **módosítás található**. Válasszon egy tagot, egy időszakot, egy módosítástípust, vagy mindhármat egyszerre."
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "`{count}` **módosítás található**. Válasszon egy tagot, egy időszakot, egy módosítástípust, vagy mindhármat egyszerre."
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "`{count}` **módosítás található**. Válasszon egy tagot, egy időszakot, egy módosítástípust, vagy mindhármat egyszerre."
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "`{count}` **módosítás található**. Válasszon egy tagot, egy időszakot, egy módosítástípust, vagy mindhármat egyszerre."
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "`{count}` **kijelölt módosítás**."
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "`{count}` **kijelölt módosítás**."
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "`{count}` **kijelölt módosítás**."
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "`{count}` **kijelölt módosítás**."
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- `{count}` módosítás visszavonása"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- `{count}` módosítás visszavonása"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- `{count}` módosítás visszavonása"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- `{count}` módosítás visszavonása"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{count}` **visszavont módosítás** a(z) `{picked}` közül."
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{count}` **visszavont módosítás** a(z) `{picked}` közül."
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{count}` **visszavont módosítás** a(z) `{picked}` közül."
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{count}` **visszavont módosítás** a(z) `{picked}` közül."
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "`{count}` **újralétrehozandó elem** a hiányzó `{all}` közül."
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "`{count}` **újralétrehozandó elem** a hiányzó `{all}` közül."
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "`{count}` **újralétrehozandó elem** a hiányzó `{all}` közül."
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "`{count}` **újralétrehozandó elem** a hiányzó `{all}` közül."
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "`{count}` **módosítás** abból a `{all}` módosításból, amely az egész szervert helyreállítaná."
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "`{count}` **módosítás** abból a `{all}` módosításból, amely az egész szervert helyreállítaná."
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "`{count}` **módosítás** abból a `{all}` módosításból, amely az egész szervert helyreállítaná."
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "`{count}` **módosítás** abból a `{all}` módosításból, amely az egész szervert helyreállítaná."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "`{count}` **módosítás** abból a `{all}` módosításból, amely az egész szervert igazítaná."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "`{count}` **módosítás** abból a `{all}` módosításból, amely az egész szervert igazítaná."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "`{count}` **módosítás** abból a `{all}` módosításból, amely az egész szervert igazítaná."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "`{count}` **módosítás** abból a `{all}` módosításból, amely az egész szervert igazítaná."
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "`{count}` **újralétrehozandó elem** a(z) `{saved}` mentett elemből."
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "`{count}` **újralétrehozandó elem** a(z) `{saved}` mentett elemből."
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "`{count}` **újralétrehozandó elem** a(z) `{saved}` mentett elemből."
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "`{count}` **újralétrehozandó elem** a(z) `{saved}` mentett elemből."
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "`{count}` **módosítás**, hogy a szerver visszaálljon a(z) `{saved}` mentett elemre, törlés nélkül."
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "`{count}` **módosítás**, hogy a szerver visszaálljon a(z) `{saved}` mentett elemre, törlés nélkül."
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "`{count}` **módosítás**, hogy a szerver visszaálljon a(z) `{saved}` mentett elemre, törlés nélkül."
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "`{count}` **módosítás**, hogy a szerver visszaálljon a(z) `{saved}` mentett elemre, törlés nélkül."
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "`{count}` **módosítás**, hogy a szerver igazodjon a(z) `{saved}` mentett elemhez."
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "`{count}` **módosítás**, hogy a szerver igazodjon a(z) `{saved}` mentett elemhez."
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "`{count}` **módosítás**, hogy a szerver igazodjon a(z) `{saved}` mentett elemhez."
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "`{count}` **módosítás**, hogy a szerver igazodjon a(z) `{saved}` mentett elemhez."
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "{count} elem újralétrehozása"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "{count} elem újralétrehozása"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "{count} elem újralétrehozása"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "{count} elem újralétrehozása"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "{count} módosítás alkalmazása"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "{count} módosítás alkalmazása"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "{count} módosítás alkalmazása"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "{count} módosítás alkalmazása"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "`{count}` kiválasztott elem a(z) `{all}` közül: a szerver többi része érintetlen marad."
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "`{count}` kiválasztott elem a(z) `{all}` közül: a szerver többi része érintetlen marad."
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "`{count}` kiválasztott elem a(z) `{all}` közül: a szerver többi része érintetlen marad."
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "`{count}` kiválasztott elem a(z) `{all}` közül: a szerver többi része érintetlen marad."
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **módosítás**:"
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **módosítás**:"
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **módosítás**:"
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **módosítás**:"
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "`{count}` **elvégzett módosítás**."
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "`{count}` **elvégzett módosítás**."
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "`{count}` **elvégzett módosítás**."
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "`{count}` **elvégzett módosítás**."
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "`{count}` **elvégzett módosítás**."
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "`{count}` **elvégzett módosítás**."
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "`{count}` **elvégzett módosítás**."
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "`{count}` **elvégzett módosítás**."
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "`{count}` **kategória** újralétrehozása"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "`{count}` **kategória** újralétrehozása"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "`{count}` **kategória** újralétrehozása"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "`{count}` **kategória** újralétrehozása"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "`{count}` **csatorna** újralétrehozása"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "`{count}` **csatorna** újralétrehozása"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "`{count}` **csatorna** újralétrehozása"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "`{count}` **csatorna** újralétrehozása"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "`{count}` **emoji** újralétrehozása"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "`{count}` **emoji** újralétrehozása"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "`{count}` **emoji** újralétrehozása"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "`{count}` **emoji** újralétrehozása"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "`{count}` **csatorna** visszaállítása a korábbi állapotra"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "`{count}` **csatorna** visszaállítása a korábbi állapotra"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "`{count}` **csatorna** visszaállítása a korábbi állapotra"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "`{count}` **csatorna** visszaállítása a korábbi állapotra"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "`{count}` **szerepkör** visszaállítása a korábbi állapotra"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "`{count}` **szerepkör** visszaállítása a korábbi állapotra"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "`{count}` **szerepkör** visszaállítása a korábbi állapotra"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "`{count}` **szerepkör** visszaállítása a korábbi állapotra"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "`{count}` **csatorna** törlése"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "`{count}` **csatorna** törlése"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "`{count}` **csatorna** törlése"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "`{count}` **csatorna** törlése"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "Megerősítés"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "Közösség"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "általános"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "hírek"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "Tag"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "verseny"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "szabályok"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "Az esemény előtt"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "2026-12-14 18:00"
   }
 }

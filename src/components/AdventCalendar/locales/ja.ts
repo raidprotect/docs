@@ -229,6 +229,16 @@ const locale: AdventLocale = {
         "[`/display`](/docs/features/display#plain) のパネルをコンテナなしで表示し、チャンネルになじませることができます。",
       ],
     },
+    23: {
+      emoji: '1398382711457976494',
+      title: "サーバーを巻き戻す",
+      items: [
+        "[自動バックアップ](/docs/features/backup#automatic)は、何も有効にしなくても 2 日前のサーバーの状態を保管します（30 日分は Premium）。",
+        "[巻き戻し](/docs/features/backup#undo)なら、選んだ変更だけを元に戻せます。",
+        "アカウントが乗っ取られた？ メンバーを選ぶだけで、[そのメンバーが変えたものすべて](/docs/features/backup#undo-member)にもうチェックが入っています。",
+        "[期間や種類](/docs/features/backup#undo-filters)でも絞り込めます。「昨日 18:00」のような指定や、ロールだけの指定もできます。",
+      ],
+    },
   },
 };
 

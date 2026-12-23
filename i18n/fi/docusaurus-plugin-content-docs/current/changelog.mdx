@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Tässä on yksityiskohtainen luettelo RaidProtectiin tehdyistä muutoksista.
 
+## 3.17.0 Backup Update (23.12.2026) {#3-17-0}
+
+Adventtikalenterin päivänä 23 RaidProtect säilyttää palvelimestasi automaattisen varmuuskopion ja osaa perua tiettyjä muutoksia.
+
+- [Automaattinen varmuuskopio](./features/backup.md#automatic): RaidProtect säilyttää palvelimen tilan 2 päivän takaa, eikä mitään tarvitse ottaa käyttöön. Se ei kuulu rajaasi ja odottaa sinua, jos RaidProtect potkitaan pois.
+- [Ajassa taaksepäin palaaminen](./features/backup.md#undo): valitse perutettavat muutokset, niin muu palvelin pysyy ennallaan. Esikatselu näyttää ensin, mikä muuttuu, enintään 500 muutosta kerrallaan.
+- [Suodattimet](./features/backup.md#undo-filters) jäsenen, ajanjakson ja tyypin mukaan, jotka voi yhdistää. Kaapatun tilin jälkeen [kaikki jäsenen tekemät muutokset](./features/backup.md#undo-member) valitaan kerralla.
+- Muutokset säilyvät, vaikka palvelimen lokit eivät olisi käytössä.
+- [RaidProtectin asetukset](./features/backup.md#rewire): ne seuraavat uudelleen luotuja kanavia ja rooleja.
+- [Historia](./features/backup.md#history): se näyttää myös ajassa taaksepäin paluut.
+- [30 päivää](./features/backup.md#automatic) automaattista varmuuskopiota ja taaksepäin paluuta 2 päivän sijaan sekä nopeampia palautuksia <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Linkit (22.12.2026) {#3-16-0}
 
 Adventtikalenterin päivänä 22 RaidProtect tarkistaa jäsentesi lähettämät linkit.
@@ -248,9 +260,11 @@ Joulukuun 1. päivästä lähtien julkaisemme yhden uutuuden päivässä: tämä
 
 ## Identity Update <span className="badge-experiment">Kokeilu</span> {#identity-update}
 
-:::info Kokeilu
+<ExperimentCard title="Identity Update">
+
 Identity Update on kokeiluvaiheessa ja jo saatavilla betana. Sen sisältö voi vielä muuttua.
-:::
+
+</ExperimentCard>
 
 - Uusi komento [`/alt`](./features/alt-accounts.md#alt) ja [kaksoistilit](./features/alt-accounts.md): linkitä saman henkilön tilit, valitse hänen pääasiallinen tilinsä, ja hänen rangaistuksensa (porttikielto, palvelimelta poisto, mute, jail, aikakatkaisu, softban) laajenevat linkitettyihin tileihin. Kun yhden rangaistus puretaan, se puretaan kaikilta. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Linkitettyjen tilien rangaistukset](./features/alt-accounts.md#modes) säädetään tyypeittäin, ja käytettävissä on tila **Ansa** sekä [kiertämisrangaistus](./features/alt-accounts.md#evasion) linkitetylle tilille, joka saapuu tai kirjoittaa rangaistuksen aikana.

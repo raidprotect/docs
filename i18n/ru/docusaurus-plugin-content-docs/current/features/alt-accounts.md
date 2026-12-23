@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Двойные аккаунты** позволяют вашей команде указать, что несколько аккаунтов Discord принадлежат одному человеку. [Санкции](./sanctions.mdx) одного из них тогда распространяются и на остальные: забаненный участник не вернётся со вторым аккаунтом, чтобы обойти наказание.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Двойные аккаунты входят в **Identity Update**: функция находится на экспериментальной стадии и уже доступна в бете.
-:::
+
+</ExperimentCard>
 
 ## ❓ Как это работает? {#working}
 

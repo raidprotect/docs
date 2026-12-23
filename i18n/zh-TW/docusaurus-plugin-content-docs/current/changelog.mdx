@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新內容的詳細清單。
 
+## 3.17.0 Backup Update (23/12/2026) {#3-17-0}
+
+在降臨曆的第 23 天，RaidProtect 會保留您伺服器的自動備份，並且能復原特定的變更。
+
+- [自動備份](./features/backup.md#automatic)：RaidProtect 會保留伺服器 2 天前的狀態，無須啟用任何設定。它不計入您的備份數量上限，如果 RaidProtect 被踢出，它會一直等著您。
+- [回溯變更](./features/backup.md#undo)：勾選要復原的變更，伺服器的其餘部分不會受到影響。預覽會先顯示將要發生的變更，一次最多 500 項變更。
+- 依成員、時間範圍與類型[篩選](./features/backup.md#undo-filters)，可以組合使用。帳號被盜之後，[該成員做出的所有變更](./features/backup.md#undo-member)會一次性被勾選。
+- 即使沒有啟用伺服器紀錄，這些變更也會被保存。
+- [RaidProtect 的設定](./features/backup.md#rewire)：它們會跟隨被重新建立的頻道與身分組。
+- [歷史紀錄](./features/backup.md#history)：也會顯示回溯變更。
+- 自動備份與回溯變更最多可回溯 [30 天](./features/backup.md#automatic)，而不是 2 天，還原也更快 <span className="badge-premium">Premium</span>
+
 ## 3.16.0 連結 (22/12/2026) {#3-16-0}
 
 在降臨曆的第 22 天，RaidProtect 開始檢查您的成員發布的連結。
@@ -248,9 +260,11 @@ Logging Update 先在 [Premium](/zh-TW/premium) 伺服器推出公開測試版�
 
 ## Identity Update <span className="badge-experiment">實驗</span> {#identity-update}
 
-:::info 實驗
+<ExperimentCard title="Identity Update">
+
 Identity Update 處於實驗階段，目前已可在測試版中使用。其內容仍可能變動。
-:::
+
+</ExperimentCard>
 
 - 新增 [`/alt`](./features/alt-accounts.md#alt) 指令與[多帳號](./features/alt-accounts.md)：關聯同一個人的帳號，選擇其主帳號，其處罰（停權、踢出、禁言、監禁、超時、軟停權）會延伸到關聯帳號。解除其中一個的處罰，就會解除所有帳號的處罰。 <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [關聯帳號的處罰](./features/alt-accounts.md#modes)可依類型設定，並提供**陷阱**模式，以及針對在處罰期間加入或發言的關聯帳號的[規避處罰](./features/alt-accounts.md#evasion)。

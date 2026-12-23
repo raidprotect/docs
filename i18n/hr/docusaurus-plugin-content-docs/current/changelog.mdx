@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Pogledajte detaljan popis promjena koje su unesene u RaidProtect.
 
+## 3.17.0 Backup Update (23. 12. 2026.) {#3-17-0}
+
+Na 23. dan adventskog kalendara RaidProtect čuva automatsku sigurnosnu kopiju vašeg poslužitelja i zna poništiti točno određene promjene.
+
+- [Automatska sigurnosna kopija](./features/backup.md#automatic): RaidProtect čuva stanje poslužitelja od prije 2 dana, bez ičega za uključiti. Ne ulazi u vaše ograničenje i čeka vas ako RaidProtect bude izbačen.
+- [Povratak na prethodno stanje](./features/backup.md#undo): označite promjene koje treba poništiti, a ostatak poslužitelja ostaje nedirnut. Pregled prvo pokazuje što će se promijeniti, do 500 promjena odjednom.
+- [Filtri](./features/backup.md#undo-filters) po članu, razdoblju i vrsti, koji se kombiniraju. Nakon preuzetog računa [sve što je član promijenio](./features/backup.md#undo-member) označava se odjednom.
+- Promjene se čuvaju čak i ako zapisnici poslužitelja nisu uključeni.
+- [Postavke RaidProtecta](./features/backup.md#rewire): prate ponovno izrađene kanale i uloge.
+- [Povijest](./features/backup.md#history): prikazuje i povrate na prethodno stanje.
+- [30 dana](./features/backup.md#automatic) automatske sigurnosne kopije i povratka umjesto 2, te brža vraćanja <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Poveznice (22. 12. 2026.) {#3-16-0}
 
 Na 22. dan adventskog kalendara RaidProtect provjerava poveznice koje objavljuju vaši članovi.
@@ -248,9 +260,11 @@ Od 1. prosinca svaki dan objavljujemo jednu novost: to je RaidProtectov adventsk
 
 ## Identity Update <span className="badge-experiment">Eksperiment</span> {#identity-update}
 
-:::info Eksperiment
+<ExperimentCard title="Identity Update">
+
 Identity Update je u eksperimentu i već je dostupan u beti. Njegov sadržaj se još može mijenjati.
-:::
+
+</ExperimentCard>
 
 - Nova naredba [`/alt`](./features/alt-accounts.md#alt) i [dupli računi](./features/alt-accounts.md): povežite račune iste osobe, odaberite njezin glavni račun, a njezine se sankcije (ban, izbacivanje, mute, jail, privremeno isključivanje, softban) proširuju na povezane račune. Skidanje sankcije jednom računu skida je svima. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Sankcije povezanih računa](./features/alt-accounts.md#modes) mogu se postaviti po vrsti, uz način **Zamka** i [sankciju za zaobilaženje](./features/alt-accounts.md#evasion) za povezani račun koji dolazi ili piše tijekom sankcije.

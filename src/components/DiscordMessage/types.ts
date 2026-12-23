@@ -113,6 +113,12 @@ export interface ChannelSelect {
   values?: string[];
 }
 
+/* Menu « … » : groupes d'actions séparés par un trait. */
+export interface OverflowMenu {
+  type: 19;
+  groups: Array<Array<{ label: string; custom_id: string; emoji?: DiscordEmoji; danger?: boolean }>>;
+}
+
 export interface TextDisplay {
   type: 10;
   content: string;
@@ -127,7 +133,7 @@ export interface Thumbnail {
 export interface Section {
   type: 9;
   components: TextDisplay[];
-  accessory?: Thumbnail | Button;
+  accessory?: Thumbnail | Button | OverflowMenu;
 }
 
 export interface MediaGalleryItem {
@@ -166,6 +172,7 @@ export type Component =
   | RoleSelect
   | MentionableSelect
   | ChannelSelect
+  | OverflowMenu
   | Section
   | TextDisplay
   | Thumbnail

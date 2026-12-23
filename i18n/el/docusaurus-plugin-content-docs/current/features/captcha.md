@@ -109,9 +109,11 @@ import CaptchaMockup from '@site/src/components/DiscordMessage/mockups/captcha';
 
 Σας εμφανίζονται μόνο οι λογαριασμοί του διακομιστή σας: δεν λέγεται τίποτα για τους άλλους διακομιστές. Η βεβαιότητα από την οποία ειδοποιείται η ομάδα και εκείνη από την οποία το captcha συνδέει μόνο του ρυθμίζονται στις [ειδοποιήσεις διπλού λογαριασμού](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Ο εντοπισμός διπλών λογαριασμών αποτελεί μέρος του **Identity Update**, που βρίσκεται σε πειραματικό στάδιο: δεν είναι ακόμη διαθέσιμος σε όλους τους διακομιστές.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Πώς ρυθμίζεται το captcha; {#config}
 

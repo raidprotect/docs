@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Découvrez la liste détaillée des modifications qui ont été apportées à RaidProtect.
 
+## 3.17.0 Backup Update (23/12/2026) {#3-17-0}
+
+Au jour 23 du calendrier de l'Avent, RaidProtect garde une sauvegarde automatique de votre serveur et sait défaire des changements précis.
+
+- [Sauvegarde automatique](./features/backup.md#automatic) : RaidProtect garde l'état du serveur d'il y a 2 jours, sans rien à activer. Elle ne compte pas dans votre limite et vous attend si RaidProtect est expulsé.
+- [Revenir en arrière](./features/backup.md#undo) : cochez les changements à défaire, et le reste du serveur ne bouge pas. Un aperçu montre d'abord ce qui va changer, jusqu'à 500 changements à la fois.
+- [Filtres](./features/backup.md#undo-filters) par membre, par période et par type, qui se combinent. Après un compte piraté, [tout ce que le membre a changé](./features/backup.md#undo-member) est coché d'un coup.
+- Les changements sont gardés même si les logs du serveur ne sont pas activées.
+- [Réglages de RaidProtect](./features/backup.md#rewire) : ils suivent les salons et les rôles recréés.
+- [Historique](./features/backup.md#history) : il montre aussi les retours en arrière.
+- [30 jours](./features/backup.md#automatic) de sauvegarde automatique et de retour en arrière, au lieu de 2, et des restaurations plus rapides <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Liens (22/12/2026) {#3-16-0}
 
 Au jour 22 du calendrier de l'Avent, RaidProtect vérifie les liens postés par vos membres.
@@ -248,9 +260,11 @@ Depuis le 1er décembre, nous sortons une nouveauté par jour : c'est le calend
 
 ## Identity Update <span className="badge-experiment">Expérimentation</span> {#identity-update}
 
-:::info Expérimentation
+<ExperimentCard title="Identity Update">
+
 L'Identity Update est en expérimentation et déjà disponible en bêta. Son contenu peut encore évoluer.
-:::
+
+</ExperimentCard>
 
 - Nouvelle commande [`/alt`](./features/alt-accounts.md#alt) et [doubles comptes](./features/alt-accounts.md) : liez les comptes d'une même personne, choisissez son compte principal, et ses sanctions (bannissement, expulsion, mute, jail, timeout, softban) s'étendent aux comptes liés. Lever la sanction de l'un la lève pour tous. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Sanctions des comptes liés](./features/alt-accounts.md#modes) réglables par type, avec un mode **Piège** et une [sanction de contournement](./features/alt-accounts.md#evasion) pour le compte lié qui arrive ou écrit pendant la sanction.

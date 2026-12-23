@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Dvigubos paskyros** leidžia Jūsų komandai nurodyti, kad kelios Discord paskyros priklauso tam pačiam asmeniui. Vienos paskyros [sankcijos](./sanctions.mdx) tada išplečiamos ir kitoms: užblokuotas narys nebegrįžta su antra paskyra, kad apeitų savo sankciją.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Dvigubos paskyros įeina į **Identity Update**, kuris dar bandomas ir jau prieinamas beta versijoje.
-:::
+
+</ExperimentCard>
 
 ## ❓ Kaip tai veikia? {#working}
 

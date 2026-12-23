@@ -649,10 +649,6 @@
   "mockup.thread.messages": {
     "message": "{count} žinučių"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "Versija",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "communities.tabs.security": {
     "message": "Saugumas",
     "description": "Carousel tab label: base security universe"
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "Atskiras veiksmas kiekvienam nuorodų tipui"
+  },
+  "experimentCard.title": {
+    "message": "Jūsų nuomonė svarbi"
+  },
+  "experimentCard.cta": {
+    "message": "Pateikti nuomonę"
+  },
+  "premiumPromo.title": {
+    "message": "Daugiau galimybių su Premium"
+  },
+  "premiumPromo.cta": {
+    "message": "Atrasti Premium"
+  },
+  "premiumPromo.only": {
+    "message": "Tik Premium serveriams"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "Rolė pridėta"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "Emocijų piktograma ištrinta"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "Kategorija ištrinta"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "Kategorija iš naujo, su 2 kanalų"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "Kanalas ištrintas"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "Kanalas iš naujo kategorijoje {category}"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "Rolė pakeista"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "Leidimai"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "Rolė, kurią reikia grąžinti į ankstesnę būseną"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "Kanalas sukurtas"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "Kanalas, kurį reikia ištrinti"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "Kanalas pakeistas"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "Kanalas, kurį reikia grąžinti į ankstesnę būseną"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "`1` × **{kind}** atšaukti"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- Ištrinti kanalai: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- Iš naujo sukurtos kategorijos: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- Iš naujo sukurti kanalai: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- Iš naujo sukurti emoji: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- Į ankstesnę būseną grąžinti kanalai: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- Į ankstesnę būseną grąžintos rolės: `{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- Atšaukti „{kind}“: `1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "Iš naujo sukurtas kanalas tuščias: žinutės neišsaugomos."
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "RaidProtect nustatymai, nurodę iš naujo sukurtą kanalą ar rolę, seks paskui jį."
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "Paveikslėlis ar garsas grįžta, kol „Discord“ išlaiko jo failą. Kitaip rezultate tai nurodoma."
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "Atidaryti"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "Filtruoti pagal narį"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "Nuo {from}"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "Filtruoti pagal laikotarpį"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "Per paskutinę valandą"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "Per paskutines 6 valandas"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "Per paskutines 24 valandas"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "Pasirinkti datas…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "Serveris"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "Kanalai ir gijos"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "Rolės"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "Emoji, lipdukai ir garsai"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "Webhook, AutoMod ir botai"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "Nariai"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "Kvietimai ir įvykiai"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "Filtruoti pagal tipą"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "Atsarginės kopijos"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "Atsarginė kopija užfiksuoja serverio struktūrą tam tikru momentu: kategorijas, kanalus, roles, overrides, nustatymus, emoji, lipdukus ir garsus. Ją galima atkurti sukuriant tai, ko trūksta, arba pakeičiant serverį."
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "Istorija"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "Rankinės atsarginės kopijos"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1` **atsarginė kopija** iš 1"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0` **atsarginių kopijų** iš 1"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "Sukurti"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "Be premium, viena atsarginė kopija. {premium} Su premium, penkios."
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **kanalų** · `18` **rolių**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "Automatinė atsarginė kopija"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "Serverio būsena {date}"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "Per paskutines 2 d. pakeitimų nepastebėta"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "Visada paruošta, nieko nedarant: RaidProtect laiko serverio būseną prieš 2 d., o po to ir kiekvieną nuo tada padarytą pakeitimą, kurį gali atšaukti po vieną arba pagal narį. {premium} Su premium, 30 d."
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "Kas gali atkurti"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "Tik savininkas, {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "Savininkas ir administratoriai"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "Nuo šios atsarginės kopijos"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "Jokių pakeitimų"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "Atkurti"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**Turinys** `6` **kategorijų** · `42` **kanalų**\n`18` **rolių** · `57` **overrides**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "Su šiais filtrais pakeitimų nepastebėta."
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "Per paskutines 2 d. pakeitimų nepastebėta."
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "Automatinė atsarginė kopija"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "Grįžti atgal"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "Peržiūrėti pakeitimus"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**Serverio būsena** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "RaidProtect kasdien ją pastumia į priekį pakeitimais, išeinančiais iš istorijos. Ji neįskaičiuojama į jūsų limitą."
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "Pervardyti"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "Ištrinti"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**Sukurta** {date}\n**Sukūrė** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "Ištrinti atsarginę kopiją „{name}“"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "Sukūrė {creator} {date}, joje išsaugota `42` **kanalų** ir `18` **rolių**."
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "Ištrintos atsarginės kopijos atkurti neįmanoma."
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "Palikti atsarginę kopiją"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "Atšaukė {member}"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "Su šiais filtrais nario {member} pakeitimų nepastebėta."
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "Grįžti atgal"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "Čia išvardytas kiekvienas serverio pakeitimas, nuo naujausio iki seniausio. Pažymėkite tuos, kuriuos reikia atšaukti: RaidProtect grąžins serverį į būseną prieš juos."
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "Be premium: 2 d. istorijos. {premium} Su premium: 30 d."
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "Pažymėkite atšaukiamus pakeitimus"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "Nepažymėtas nė vienas pakeitimas."
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "Pažymėti viską"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "Nuimti visas žymas"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "Peržiūrėti"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "Peržiūra"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "Kad serveris grįžtų į ankstesnę būseną:"
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "Grįžti atgal"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "Palikti serverį kaip yra"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "Grįžti atgal"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "Kad serveris grįžtų į ankstesnę būseną:"
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "Ištrintas kanalas praranda žinutes, o ištrinta rolė pašalinama iš jos narių: to atkurti neįmanoma."
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "Grįžimas atgal baigtas"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "Sukurti, ko trūksta"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "Nieko neištrinama ir nepervardijama."
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "Sukuria, ko trūksta, ir daugiau nieko neliečia."
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "Sukuriama viskas, ko trūksta. Pasirinkite rolę, kanalą ar kategoriją, kad atkurtumėte tik tai."
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "Sukurti ir atkurti"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "Pervardija ir pertvarko, nieko neištrina."
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "Sukuria, ko trūksta, ir grąžina esamus elementus į atsarginės kopijos būseną (pavadinimai, leidimai, tvarka, serverio nustatymai), nieko neištrindamas."
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "Sukuriama viskas, ko trūksta, ir atkuriama viskas, kas pasikeitė. Pasirinkite rolę, kanalą ar kategoriją, kad atkurtumėte tik tai."
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "Pakeisti serverį"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "Ištrina, pervardija ir pertvarko."
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "Suderina serverį su atsargine kopija: ištrina, pervardija ir pertvarko."
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "Suderinamas visas serveris. Pasirinkite rolę, kanalą ar kategoriją, kad atkurtumėte tik tai."
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **automatinė atsarginė kopija** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- atsarginė kopija **{name}** nuo {date} (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` elementų jau vietoje."
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "Tai, kas sukurta nuo atsarginės kopijos, paliekama: `1` kanalas, `0` rolių."
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "Pakeisti serverį"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "Režimas"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "Elementai"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "Pasirinkite, ką atkurti"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "Atkurti viską"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "Pakeisti serverį automatine atsargine kopija"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "Atkurti automatinės atsarginės kopijos dalį"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "Pakeisti serverį atsargine kopija „{name}“"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "Atkurti „{name}“ dalį"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` elementų jau identiški atsarginei kopijai ir nebus liečiami."
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "Ištrintas kanalas praranda žinutes, o ištrinta rolė pašalinama iš jos narių. Šio pakeitimo atšaukti neįmanoma."
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "Atkūrimas baigtas"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "Atsarginės kopijos"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "Atkūrimai"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "Paskutiniai šio serverio atkūrimai, nuo naujausio iki seniausio. RaidProtect laiko paskutinius 10."
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "Grįžimas atgal"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "sukurti ir atkurti"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "`11` **pakeitimų atlikta**, `1` **nesėkmė**."
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "Peržiūrėti iš naujo"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "Automatinė atsarginė kopija"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "sukurti, ko trūksta, iš dalies"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "Kas gali atkurti"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "Atkūrimas sukuria, pakeičia arba ištrina kanalus ir roles. Pasirinkite, kas gali jį paleisti: šis pasirinkimas priklauso jums kaip serverio savininkui. Atsarginę kopiją sukurti, pervardyti ir ištrinti vis tiek gali tie, kas gali naudoti {backup} arba {settings}: pagal numatymą administratoriai arba nariai, pasirinkti per Serverio nustatymai > Integracijos."
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "Kas gali atkurti"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "Tik savininkas"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "Be jūsų niekas neatkuria."
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "Administratoriai"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "Bet kuris serverio administratorius gali atkurti."
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "Be jūsų niekas negali atkurti atsarginės kopijos šiame serveryje."
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "Nulaužta administratoriaus paskyra galėtų pakeisti serverį atsargine kopija."
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "Pasirinkimas išsaugotas."
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "Kad patvirtintumėte, įveskite serverio pavadinimą: **{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "Serverio pavadinimas"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "Atkurti serverio dalį"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "Pakeisti serverį"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "Sukurti atsarginę kopiją"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "Atsarginė kopija išsaugo serverio kategorijas, kanalus, roles, overrides, nustatymus, emoji, lipdukus ir garsus. Ji neišsaugo nei žinučių, nei narių."
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "Pavadinimas"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "Palikite tuščią, kad ji vadintųsi „Atsarginė kopija“: jos data visada rodoma šalia."
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "Pervardyti atsarginę kopiją"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "Pavadinimas"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "Pasirinkti datas"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "Datos skaitomos pagal serverio laiką: **{zone}**. Jis nustatomas per {command}."
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "Nuo"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "Pvz. 14/12 18:00, 2026-12-14 18:00. Tuščia: nuo istorijos pradžios."
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "Iki"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "Tuščia: iki dabar."
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "Grįžti atgal"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "Atsarginė kopija `{id}` sukurta."
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "Atsarginė kopija `{id}` ištrinta."
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} pakeitimas"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} pakeitimų"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} pakeitimų"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} pakeitimų"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "`{count}` **pakeitimą** galima atšaukti"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "`{count}` **pakeitimų** galima atšaukti"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "`{count}` **pakeitimų** galima atšaukti"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "`{count}` **pakeitimų** galima atšaukti"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **kanalas sukurtas**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **kanalų sukurta**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **kanalų sukurta**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **kanalų sukurta**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **kanalas ištrintas**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **kanalų ištrinta**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **kanalų ištrinta**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **kanalų ištrinta**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **kanalas pakeistas**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **kanalų pakeista**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **kanalų pakeista**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **kanalų pakeista**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **rolė pakeista**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **rolių pakeista**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **rolių pakeista**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **rolių pakeista**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **jaustukas, lipdukas ar garsas pasikeitė**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **jaustukai, lipdukai ar garsai pasikeitė**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **jaustukai, lipdukai ar garsai pasikeitė**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **jaustukai, lipdukai ar garsai pasikeitė**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **pakeitimas** · paskutinis {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **pakeitimų** · paskutinis {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **pakeitimų** · paskutinis {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **pakeitimų** · paskutinis {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "`{count}` **pakeitimas atitinka** jūsų filtrus."
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "`{count}` **pakeitimai atitinka** jūsų filtrus."
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "`{count}` **pakeitimai atitinka** jūsų filtrus."
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "`{count}` **pakeitimai atitinka** jūsų filtrus."
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "`{count}` **pakeitimas rastas**. Pasirinkite narį, laikotarpį, pakeitimo tipą arba viską kartu."
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "`{count}` **pakeitimai rasti**. Pasirinkite narį, laikotarpį, pakeitimo tipą arba viską kartu."
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "`{count}` **pakeitimai rasti**. Pasirinkite narį, laikotarpį, pakeitimo tipą arba viską kartu."
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "`{count}` **pakeitimai rasti**. Pasirinkite narį, laikotarpį, pakeitimo tipą arba viską kartu."
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "`{count}` **pakeitimas pažymėtas**."
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "`{count}` **pakeitimų pažymėta**."
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "`{count}` **pakeitimų pažymėta**."
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "`{count}` **pakeitimų pažymėta**."
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- grįžimas atgal per `{count}` pakeitimą"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- grįžimas atgal per `{count}` pakeitimų"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- grįžimas atgal per `{count}` pakeitimų"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- grįžimas atgal per `{count}` pakeitimų"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{count}` **pakeitimas atšauktas** iš `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{count}` **pakeitimų atšaukta** iš `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{count}` **pakeitimų atšaukta** iš `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{count}` **pakeitimų atšaukta** iš `{picked}`."
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "`{count}` **elementą** reikia sukurti iš naujo, iš `{all}` trūkstamų."
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "`{count}` **elementų** reikia sukurti iš naujo, iš `{all}` trūkstamų."
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "`{count}` **elementų** reikia sukurti iš naujo, iš `{all}` trūkstamų."
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "`{count}` **elementų** reikia sukurti iš naujo, iš `{all}` trūkstamų."
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "`{count}` **pakeitimas**, iš `{all}`, kurie atkurtų visą serverį."
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "`{count}` **pakeitimų**, iš `{all}`, kurie atkurtų visą serverį."
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "`{count}` **pakeitimų**, iš `{all}`, kurie atkurtų visą serverį."
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "`{count}` **pakeitimų**, iš `{all}`, kurie atkurtų visą serverį."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "`{count}` **pakeitimas**, iš `{all}`, kurie suderintų visą serverį."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "`{count}` **pakeitimų**, iš `{all}`, kurie suderintų visą serverį."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "`{count}` **pakeitimų**, iš `{all}`, kurie suderintų visą serverį."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "`{count}` **pakeitimų**, iš `{all}`, kurie suderintų visą serverį."
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "`{count}` **elementą** reikia sukurti iš naujo, iš `{saved}` išsaugotų."
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "`{count}` **elementų** reikia sukurti iš naujo, iš `{saved}` išsaugotų."
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "`{count}` **elementų** reikia sukurti iš naujo, iš `{saved}` išsaugotų."
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "`{count}` **elementų** reikia sukurti iš naujo, iš `{saved}` išsaugotų."
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "`{count}` **pakeitimas**, kad serveris atitiktų `{saved}` išsaugotų elementų, nieko neištrinant."
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "`{count}` **pakeitimų**, kad serveris atitiktų `{saved}` išsaugotų elementų, nieko neištrinant."
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "`{count}` **pakeitimų**, kad serveris atitiktų `{saved}` išsaugotų elementų, nieko neištrinant."
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "`{count}` **pakeitimų**, kad serveris atitiktų `{saved}` išsaugotų elementų, nieko neištrinant."
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "`{count}` **pakeitimas**, kad serveris atitiktų `{saved}` išsaugotų elementų."
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "`{count}` **pakeitimų**, kad serveris atitiktų `{saved}` išsaugotų elementų."
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "`{count}` **pakeitimų**, kad serveris atitiktų `{saved}` išsaugotų elementų."
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "`{count}` **pakeitimų**, kad serveris atitiktų `{saved}` išsaugotų elementų."
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "Sukurti iš naujo: {count}"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "Sukurti iš naujo: {count}"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "Sukurti iš naujo: {count}"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "Sukurti iš naujo: {count}"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "Taikyti pakeitimų: {count}"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "Taikyti pakeitimų: {count}"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "Taikyti pakeitimų: {count}"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "Taikyti pakeitimų: {count}"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "`{count}` pasirinktas elementas iš `{all}`: likusi serverio dalis neliečiama."
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "`{count}` pasirinktų elementų iš `{all}`: likusi serverio dalis neliečiama."
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "`{count}` pasirinktų elementų iš `{all}`: likusi serverio dalis neliečiama."
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "`{count}` pasirinktų elementų iš `{all}`: likusi serverio dalis neliečiama."
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **pakeitimas**:"
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **pakeitimų**:"
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **pakeitimų**:"
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **pakeitimų**:"
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "`{count}` **pakeitimas atliktas**."
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "`{count}` **pakeitimų atlikta**."
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "`{count}` **pakeitimų atlikta**."
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "`{count}` **pakeitimų atlikta**."
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "`{count}` **pakeitimas atliktas**."
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "`{count}` **pakeitimų atlikta**."
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "`{count}` **pakeitimų atlikta**."
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "`{count}` **pakeitimų atlikta**."
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "`{count}` **kategoriją** reikia sukurti iš naujo"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "`{count}` **kategorijų** reikia sukurti iš naujo"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "`{count}` **kategorijų** reikia sukurti iš naujo"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "`{count}` **kategorijų** reikia sukurti iš naujo"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "`{count}` **kanalą** reikia sukurti iš naujo"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "`{count}` **kanalų** reikia sukurti iš naujo"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "`{count}` **kanalų** reikia sukurti iš naujo"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "`{count}` **kanalų** reikia sukurti iš naujo"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "`{count}` **emoji** reikia sukurti iš naujo"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "`{count}` **emoji** reikia sukurti iš naujo"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "`{count}` **emoji** reikia sukurti iš naujo"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "`{count}` **emoji** reikia sukurti iš naujo"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "`{count}` **kanalą** reikia grąžinti į ankstesnę būseną"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "`{count}` **kanalų** reikia grąžinti į ankstesnę būseną"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "`{count}` **kanalų** reikia grąžinti į ankstesnę būseną"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "`{count}` **kanalų** reikia grąžinti į ankstesnę būseną"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "`{count}` **rolę** reikia grąžinti į ankstesnę būseną"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "`{count}` **rolių** reikia grąžinti į ankstesnę būseną"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "`{count}` **rolių** reikia grąžinti į ankstesnę būseną"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "`{count}` **rolių** reikia grąžinti į ankstesnę būseną"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "`{count}` **kanalą** reikia ištrinti"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "`{count}` **kanalų** reikia ištrinti"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "`{count}` **kanalų** reikia ištrinti"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "`{count}` **kanalų** reikia ištrinti"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "Patvirtinti"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "Bendruomenė"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "bendra"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "naujienos"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "Narys"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "turnyras"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "taisyklės"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "Prieš renginį"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "14/12 18:00"
   }
 }

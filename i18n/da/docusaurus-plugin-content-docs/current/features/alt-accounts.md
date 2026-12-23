@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Alternative konti** lader dit team erklære, at flere Discord-konti tilhører den samme person. Den enes [sanktioner](./sanctions.mdx) udvides så til de andre: et bandlyst medlem vender ikke tilbage med en anden konto for at omgå sin sanktion.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Alternative konti er en del af **Identity Update**, som er under afprøvning og allerede tilgængelig i beta.
-:::
+
+</ExperimentCard>
 
 ## ❓ Hvordan virker det? {#working}
 

@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 Οι **διπλοί λογαριασμοί** επιτρέπουν στην ομάδα σας να δηλώσει ότι πολλοί λογαριασμοί Discord ανήκουν στο ίδιο άτομο. Οι [κυρώσεις](./sanctions.mdx) του ενός επεκτείνονται τότε και στους άλλους: ένα μέλος που έχει αποκλειστεί δεν επιστρέφει πια με δεύτερο λογαριασμό για να παρακάμψει την κύρωσή του.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Οι διπλοί λογαριασμοί αποτελούν μέρος του **Identity Update**, που βρίσκεται σε πειραματικό στάδιο και είναι ήδη διαθέσιμο σε beta.
-:::
+
+</ExperimentCard>
 
 ## ❓ Πώς λειτουργεί; {#working}
 

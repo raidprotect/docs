@@ -110,9 +110,11 @@ RaidProtect 不會取得通過驗證碼的成員的 IP 位址，Activity 本身�
 
 只會向您顯示您伺服器中的帳號：不會透露任何其他伺服器的資訊。團隊收到提醒的可信度門檻，以及驗證碼自行建立連結的可信度門檻，可在[多帳號提醒](./alt-accounts.md#alerts)中設定。
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 多帳號的偵測屬於 **Identity Update**，目前處於實驗階段：尚未在所有伺服器上提供。
-:::
+
+</ExperimentCard>
 
 ## 🚪 如何設定驗證碼？ {#config}
 

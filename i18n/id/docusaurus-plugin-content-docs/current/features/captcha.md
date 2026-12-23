@@ -110,9 +110,11 @@ Dengan [Identity Update](./alt-accounts.md), Activity juga mendeteksi pendatang 
 
 Hanya akun di server kamu yang ditampilkan: tidak ada yang diungkapkan tentang server lain. Tingkat keyakinan yang memicu peringatan ke tim, dan yang membuat captcha menautkan sendiri, diatur di [peringatan akun ganda](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Deteksi akun ganda adalah bagian dari **Identity Update**, yang masih dalam eksperimen: belum tersedia di semua server.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Cara mengatur captcha {#config}
 

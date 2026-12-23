@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Lihat daftar lengkap perubahan yang telah dilakukan pada RaidProtect.
 
+## 3.17.0 Backup Update (23/12/2026) {#3-17-0}
+
+Di hari ke-23 kalender Adven, RaidProtect menyimpan cadangan otomatis servermu dan bisa mengurungkan perubahan tertentu.
+
+- [Cadangan otomatis](./features/backup.md#automatic): RaidProtect menyimpan keadaan server 2 hari lalu, tanpa perlu mengaktifkan apa pun. Cadangan ini tidak dihitung dalam batasmu dan menunggumu jika RaidProtect dikeluarkan.
+- [Urungkan perubahan](./features/backup.md#undo): centang perubahan yang ingin diurungkan, dan sisa server tidak bergerak. Sebuah pratinjau lebih dulu menunjukkan apa yang akan berubah, hingga 500 perubahan sekaligus.
+- [Filter](./features/backup.md#undo-filters) menurut anggota, periode, dan jenis, yang bisa digabung. Setelah akun diretas, [semua yang diubah anggota itu](./features/backup.md#undo-member) tercentang sekaligus.
+- Perubahan tetap tersimpan meskipun log server tidak diaktifkan.
+- [Pengaturan RaidProtect](./features/backup.md#rewire): pengaturan ini mengikuti kanal dan peran yang dibuat ulang.
+- [Riwayat](./features/backup.md#history): riwayat juga menampilkan pengurungan perubahan.
+- [30 hari](./features/backup.md#automatic) cadangan otomatis dan pengurungan perubahan, bukan 2, serta pemulihan yang lebih cepat <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Tautan (22/12/2026) {#3-16-0}
 
 Di hari ke-22 kalender Adven, RaidProtect memeriksa tautan yang dikirim anggotamu.
@@ -248,9 +260,11 @@ Sejak 1 Desember, kami merilis satu hal baru setiap hari: inilah kalender Adven 
 
 ## Identity Update <span className="badge-experiment">Eksperimen</span> {#identity-update}
 
-:::info Eksperimen
+<ExperimentCard title="Identity Update">
+
 Identity Update sedang dalam tahap eksperimen dan sudah tersedia di beta. Isinya masih bisa berubah.
-:::
+
+</ExperimentCard>
 
 - Perintah baru [`/alt`](./features/alt-accounts.md#alt) dan [akun ganda](./features/alt-accounts.md): hubungkan akun-akun milik satu orang, pilih akun utamanya, dan sanksinya (ban, kick, mute, jail, timeout, softban) meluas ke akun-akun yang terhubung. Mencabut sanksi salah satunya akan mencabutnya untuk semua. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Sanksi akun terkait](./features/alt-accounts.md#modes) dapat diatur per jenis, dengan mode **Jebakan** dan [sanksi penghindaran](./features/alt-accounts.md#evasion) untuk akun terkait yang bergabung atau menulis selama sanksi berlangsung.

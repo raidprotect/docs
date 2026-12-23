@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 RaidProtect'te yapılan değişikliklerin ayrıntılı listesini keşfedin.
 
+## 3.17.0 Backup Update (23.12.2026) {#3-17-0}
+
+Advent takviminin 23. gününde RaidProtect, sunucunuzun otomatik bir yedeğini tutuyor ve belirli değişiklikleri geri alabiliyor.
+
+- [Otomatik yedek](./features/backup.md#automatic): RaidProtect, hiçbir şey etkinleştirmenize gerek kalmadan sunucunun 2 gün önceki halini saklar. Sınırınıza sayılmaz ve RaidProtect sunucudan atılırsa sizi bekler.
+- [Geri dönmek](./features/backup.md#undo): geri alınacak değişiklikleri işaretleyin, sunucunun geri kalanına dokunulmaz. Bir önizleme önce nelerin değişeceğini gösterir, her seferinde en fazla 500 değişikliğe kadar.
+- Üyeye, döneme ve türe göre [filtreler](./features/backup.md#undo-filters), birlikte kullanılabilir. Ele geçirilmiş bir hesabın ardından, [üyenin değiştirdiği her şey](./features/backup.md#undo-member) tek seferde işaretlenir.
+- Sunucu logları etkinleştirilmemiş olsa bile değişiklikler saklanır.
+- [RaidProtect ayarları](./features/backup.md#rewire): yeniden oluşturulan kanalları ve rolleri takip eder.
+- [Geçmiş](./features/backup.md#history): geri dönüşleri de gösterir.
+- Otomatik yedek ve geri dönüş için 2 yerine [30 gün](./features/backup.md#automatic) ve daha hızlı geri yüklemeler <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Bağlantılar (22.12.2026) {#3-16-0}
 
 Advent takviminin 22. gününde RaidProtect, üyelerinizin paylaştığı bağlantıları kontrol ediyor.
@@ -248,9 +260,11 @@ Premium sunucularda herkese açık betasının ardından Logging Update tüm sun
 
 ## Identity Update <span className="badge-experiment">Deneme</span> {#identity-update}
 
-:::info Deneme
+<ExperimentCard title="Identity Update">
+
 Identity Update deneme aşamasındadır ve şimdiden beta olarak kullanılabilir. İçeriği hâlâ değişebilir.
-:::
+
+</ExperimentCard>
 
 - Yeni [`/alt`](./features/alt-accounts.md#alt) komutu ve [çift hesaplar](./features/alt-accounts.md): aynı kişiye ait hesapları bağlayın, ana hesabını seçin; yaptırımları (yasaklama, atma, mute, jail, timeout, softban) bağlı hesaplara yayılır. Birinin yaptırımını kaldırmak hepsi için kaldırır. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Bağlı hesapların yaptırımları](./features/alt-accounts.md#modes) türe göre ayarlanabilir; **Tuzak** modu ve yaptırım sürerken gelen veya yazan bağlı hesap için bir [atlatma yaptırımı](./features/alt-accounts.md#evasion) ile birlikte.

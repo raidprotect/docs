@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 RaidProtect の**予防スローモード**は、[Premium](/ja/premium) サーバー専用で、チャンネルの[スローモード](./moderation.mdx#slowmode)を自動で調整し、1 分あたりの**メッセージ速度**を保ちます。チャンネルが過熱したとき（お知らせ、ライブ配信、新規メンバーの流入、[レイド](/ja/learn/discord-raid)の開始時など）はスローモードを引き上げ、落ち着いたら引き下げます。モデレーターがチャットを見張って手動で調整する必要はなくなります。
 
+<PremiumCard only />
+
 ## ❓ 仕組み {#working}
 
 - **メッセージ速度**：調整対象のチャンネルごとに、1 分あたりに受け付けるメッセージ数を選びます（既定は 30）。これを超えると、スローモードが自動で上がります。

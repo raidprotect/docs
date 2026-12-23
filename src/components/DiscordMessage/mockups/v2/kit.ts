@@ -140,6 +140,27 @@ const IDS = {
   iconGambling: "/img/icons/bot/iconGambling.png",
   iconPiracy: "/img/icons/bot/iconPiracy.png",
   iconRules: "/img/icons/bot/iconRules.png",
+  iconLogChannelTextEdited: "/img/icons/bot/iconLogChannelTextEdited.png",
+  iconLogEmojiEdited: "/img/icons/bot/iconLogEmojiEdited.png",
+  iconLogWebhookEdited: "/img/icons/bot/iconLogWebhookEdited.png",
+  iconLogUserInfo: "/img/icons/bot/iconLogUserInfo.png",
+  iconLogInviteCreated: "/img/icons/bot/iconLogInviteCreated.png",
+  iconEmoji: "/img/icons/bot/iconEmoji.png",
+  iconRefresh: "/img/icons/bot/iconRefresh.png",
+  iconUnchecking: "/img/icons/bot/iconUnchecking.png",
+  iconBackup: "/img/icons/bot/iconBackup.png",
+  iconRollback: "/img/icons/bot/iconRollback.png",
+  iconRollbackWhite: "/img/icons/bot/iconRollbackWhite.png",
+  iconChangelog: "/img/icons/bot/iconChangelog.png",
+  iconServerOwner: "/img/icons/bot/iconServerOwner.png",
+  iconLogChannelTextDeleted: "/img/icons/bot/iconLogChannelTextDeleted.png",
+  iconLogChannelTextCreated: "/img/icons/bot/iconLogChannelTextCreated.png",
+  iconLogChannelCategoryDeleted: "/img/icons/bot/iconLogChannelCategoryDeleted.png",
+  iconLogChannelCategoryCreated: "/img/icons/bot/iconLogChannelCategoryCreated.png",
+  iconLogRoleEdited: "/img/icons/bot/iconLogRoleEdited.png",
+  iconLogEmojiDeleted: "/img/icons/bot/iconLogEmojiDeleted.png",
+  iconLogEmojiCreated: "/img/icons/bot/iconLogEmojiCreated.png",
+  iconLogMemberRoleAdded: "/img/icons/bot/iconLogMemberRoleAdded.png",
   iconHeart: "1398382606420148350",
   iconImportWhite: "1455545115656585446",
   iconRestricted: "1412742703434698818",
@@ -258,19 +279,26 @@ export interface Opt {
   description?: string;
   emoji?: IconName;
   default?: boolean;
+  value?: string;
 }
 
 export const opts = (list: Opt[]): SelectOption[] =>
   list.map((o, n) => ({
     label: o.label,
-    value: String(n),
+    value: o.value ?? String(n),
     ...(o.description ? { description: o.description } : {}),
     ...(o.emoji ? { emoji: ce(o.emoji) } : {}),
     ...(o.default ? { default: true } : {}),
   }));
 
-export const select = (placeholder: string, list: Opt[], disabled?: boolean, maxValues?: number): Component =>
-  row({ type: 3, custom_id: `v2-sel-${autoId++}`, placeholder, options: opts(list), ...(disabled ? { disabled } : {}), ...(maxValues ? { max_values: maxValues } : {}) });
+export const select = (placeholder: string, list: Opt[], disabled?: boolean, maxValues?: number, id?: string): Component =>
+  row({ type: 3, custom_id: id ?? `v2-sel-${autoId++}`, placeholder, options: opts(list), ...(disabled ? { disabled } : {}), ...(maxValues ? { max_values: maxValues } : {}) });
+
+/* Menu « … » : un tableau par groupe d'actions. */
+export const menu = (...groups: Array<Array<{ label: string; id: string; emoji?: IconName; danger?: boolean }>>): Component => ({
+  type: 19,
+  groups: groups.map((group) => group.map(({ label, id, emoji, danger }) => ({ label, custom_id: id, danger, ...(emoji ? { emoji: ce(emoji) } : {}) }))),
+});
 
 export const channelSelect = (placeholder: string, values?: string[], disabled?: boolean): Component =>
   row({ type: 8, custom_id: `v2-ch-${autoId++}`, placeholder, values, disabled });

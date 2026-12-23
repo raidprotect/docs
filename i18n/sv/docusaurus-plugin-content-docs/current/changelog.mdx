@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Här hittar du den detaljerade listan över de ändringar som har gjorts i RaidProtect.
 
+## 3.17.0 Backup Update (2026-12-23) {#3-17-0}
+
+Dag 23 i adventskalendern sparar RaidProtect en automatisk säkerhetskopia av din server och kan ångra bestämda ändringar.
+
+- [Automatisk säkerhetskopia](./features/backup.md#automatic): RaidProtect sparar serverns tillstånd för 2 dagar sedan, utan att du aktiverar något. Den räknas inte mot din gräns och väntar på dig om RaidProtect blir utkastat.
+- [Gå tillbaka](./features/backup.md#undo): markera ändringarna som ska ångras, så rörs resten av servern inte. En förhandsvisning visar först vad som kommer att ändras, upp till 500 ändringar åt gången.
+- [Filter](./features/backup.md#undo-filters) efter medlem, period och typ, som kombineras. Efter ett kapat konto markeras [allt medlemmen har ändrat](./features/backup.md#undo-member) på en gång.
+- Ändringarna sparas även om serverloggarna inte är aktiverade.
+- [RaidProtects inställningar](./features/backup.md#rewire): de följer med kanaler och roller som skapas om.
+- [Historik](./features/backup.md#history): den visar också återgångar.
+- [30 dagar](./features/backup.md#automatic) av automatisk säkerhetskopia och återgång, i stället för 2, och snabbare återställningar <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Länkar (2026-12-22) {#3-16-0}
 
 Dag 22 i adventskalendern kontrollerar RaidProtect länkarna som dina medlemmar postar.
@@ -248,9 +260,11 @@ Sedan 1 december släpper vi en nyhet per dag: det är RaidProtects adventskalen
 
 ## Identity Update <span className="badge-experiment">Experiment</span> {#identity-update}
 
-:::info Experiment
+<ExperimentCard title="Identity Update">
+
 Identity Update är under experiment och redan tillgänglig i beta. Innehållet kan fortfarande ändras.
-:::
+
+</ExperimentCard>
 
 - Nytt kommando [`/alt`](./features/alt-accounts.md#alt) och [dubbelkonton](./features/alt-accounts.md): länka samman en persons konton, välj personens huvudkonto, och personens sanktioner (ban, kick, mute, jail, timeout, softban) utsträcks till de länkade kontona. Att häva en sanktion för ett konto hävs den för alla. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Sanktioner för länkade konton](./features/alt-accounts.md#modes) kan ställas in per typ, med ett läge **Fälla** och en [kringgåendesanktion](./features/alt-accounts.md#evasion) för det länkade konto som kommer eller skriver under sanktionen.

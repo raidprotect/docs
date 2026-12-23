@@ -5,6 +5,8 @@ description: "RaidProtect sanktioniert Konten, die Discord als Spammer oder mit 
 
 Discord markiert bestimmte Konten als Spammer, lässt sie aber Server betreten. Die Funktion **Von Discord markierte Konten** von RaidProtect, [Premium](/de/premium)-Servern vorbehalten, wendet auf diese Konten eine Sanktion an: bei ihrem Beitritt und sobald ein bereits anwesendes Mitglied markiert wird.
 
+<PremiumCard only />
+
 ## ❓ Funktionsweise {#working}
 
 RaidProtect liest die Markierungen, die Discord sichtbar macht, ohne zusätzliche Anfrage. Es gibt zwei Markierungen, jede mit ihrer eigenen Sanktion:

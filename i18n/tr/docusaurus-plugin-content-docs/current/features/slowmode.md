@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 Yalnızca [Premium](/tr/premium) sunuculara ayrılmış olan RaidProtect'in **önleyici yavaş modu**, dakika başına **mesaj hızını** tutturmak için kanallarınızın [yavaş modunu](./moderation.mdx#slowmode) otomatik olarak ayarlar. Bir kanal hızlandığında (duyuru, canlı yayın, yeni üye akını, bir [baskın](/tr/learn/discord-raid) başlangıcı) yavaş modu yükseltiriz; sakinleştiğinde düşürürüz. Moderatörlerinizin elle ayarlamak için artık sohbeti izlemesi gerekmez.
 
+<PremiumCard only />
+
 ## ❓ Nasıl çalışır? {#working}
 
 - **Bir mesaj hızı**: düzenlenen her kanal için, dakikada kaç mesaj alabileceğini seçersiniz (varsayılan 30). Bunun üstünde yavaş mod kendiliğinden artar.

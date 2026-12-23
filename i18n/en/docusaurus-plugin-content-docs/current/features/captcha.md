@@ -110,9 +110,11 @@ With the [Identity Update](./alt-accounts.md), the Activity also spots newcomers
 
 Only accounts from your server are shown to you: nothing is said about other servers. The confidence at which the team is alerted, and the one at which the captcha links on its own, are set in the [duplicate account alerts](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Alt account detection is part of the **Identity Update**, in experimentation: it is not yet available on all servers.
-:::
+
+</ExperimentCard>
 
 ## 🚪 How to configure the captcha? {#config}
 

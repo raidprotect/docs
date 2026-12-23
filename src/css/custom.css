@@ -744,3 +744,130 @@ body:not(.editor-page) [class*="expandButton"] {
 .markdown table tbody tr:hover {
   background-color: var(--ifm-color-emphasis-200);
 }
+
+/* Tags et navigation précédent / suivant : même famille que les encarts. */
+a[rel='tag'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(211, 95, 95, 0.14);
+  color: var(--ifm-color-primary-light);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: background-color 0.15s ease;
+}
+
+a[rel='tag']:hover {
+  background: rgba(211, 95, 95, 0.26);
+  color: var(--ifm-color-primary-light);
+}
+
+a[rel='tag']::before,
+a[rel='tag']::after {
+  content: none;
+}
+
+a[rel='tag'] span {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.8rem;
+}
+
+.pagination-nav {
+  gap: 1rem;
+}
+
+.pagination-nav__link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.pagination-nav__link:hover {
+  border-color: rgba(211, 95, 95, 0.55);
+  background: rgba(211, 95, 95, 0.09);
+}
+
+/* Seule sur sa ligne, la carte prend toute la largeur. */
+.pagination-nav__link:only-child {
+  grid-column: 1 / -1;
+}
+
+.pagination-nav__sublabel {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.pagination-nav__link--next .pagination-nav__sublabel {
+  justify-content: flex-end;
+}
+
+.pagination-nav__label {
+  color: #fff;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.pagination-nav__link .pagination-nav__label::before,
+.pagination-nav__link .pagination-nav__label::after {
+  content: none;
+}
+
+.pagination-nav__link--prev .pagination-nav__sublabel::before,
+.pagination-nav__link--next .pagination-nav__sublabel::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--ifm-color-primary);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  transition: translate 0.15s ease;
+}
+
+.pagination-nav__link--prev .pagination-nav__sublabel::before {
+  transform: rotate(-135deg);
+}
+
+.pagination-nav__link--prev:hover .pagination-nav__sublabel::before {
+  translate: -3px 0;
+}
+
+.pagination-nav__link--next:hover .pagination-nav__sublabel::after {
+  translate: 3px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagination-nav__sublabel::before,
+  .pagination-nav__sublabel::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .pagination-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .pagination-nav__link--next {
+    grid-column: auto;
+  }
+}

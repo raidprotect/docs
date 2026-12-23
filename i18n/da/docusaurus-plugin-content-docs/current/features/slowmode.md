@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 RaidProtects **forebyggende langsomme tilstand** er forbeholdt [Premium](/da/premium)-servere og justerer automatisk den [langsomme tilstand](./moderation.mdx#slowmode) i dine kanaler for at holde en bestemt **beskedhastighed** pr. minut. Når en kanal løber løbsk (annoncering, live, tilstrømning af nye medlemmer, begyndelsen på et [raid](/da/learn/discord-raid)), hæver vi den langsomme tilstand. Når den falder til ro, sænker vi den igen. Dine moderatorer behøver ikke længere holde øje med chatten for at justere den manuelt.
 
+<PremiumCard only />
+
 ## ❓ Sådan fungerer det {#working}
 
 - **En beskedhastighed**: for hver reguleret kanal vælger du, hvor mange beskeder pr. minut den må modtage (30 som standard). Ud over det stiger den langsomme tilstand af sig selv.

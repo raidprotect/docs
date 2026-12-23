@@ -7,6 +7,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Discover the detailed list of changes made to RaidProtect.
 
+## 3.17.0 Backup Update (12/23/2026) {#3-17-0}
+
+On day 23 of the Advent Calendar, RaidProtect keeps an automatic backup of your server and can undo specific changes.
+
+- [Automatic backup](./features/backup.md#automatic): RaidProtect keeps the state of the server from 2 days ago, with nothing to enable. It does not count toward your limit and waits for you if RaidProtect is kicked.
+- [Roll back](./features/backup.md#undo): check the changes to undo, and the rest of the server does not move. A preview first shows what is going to change, up to 500 changes at a time.
+- [Filters](./features/backup.md#undo-filters) by member, by period and by type, which can be combined. After a hacked account, [everything the member changed](./features/backup.md#undo-member) is checked in one go.
+- Changes are kept even if the server logs are not enabled.
+- [RaidProtect settings](./features/backup.md#rewire): they follow the channels and roles that are recreated.
+- [History](./features/backup.md#history): it also shows the rollbacks.
+- [30 days](./features/backup.md#automatic) of automatic backup and rollback, instead of 2, and faster restores <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Links (12/22/2026) {#3-16-0}
 
 On day 22 of the Advent Calendar, RaidProtect checks the links posted by your members.
@@ -249,9 +261,11 @@ Since December 1st, we have been releasing one new feature a day: this is RaidPr
 
 ## Identity Update <span className="badge-experiment">Experiment</span> {#identity-update}
 
-:::info Experiment
+<ExperimentCard title="Identity Update">
+
 The Identity Update is an experiment and already available in beta. Its content may still change.
-:::
+
+</ExperimentCard>
 
 - New [`/alt`](./features/alt-accounts.md#alt) command and [alt accounts](./features/alt-accounts.md): link the accounts of a single person, choose their main account, and their sanctions (ban, kick, mute, jail, timeout, softban) extend to the linked accounts. Removing the sanction of one removes it for all. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Linked account sanctions](./features/alt-accounts.md#modes) can be set per type, with a **Trap** mode and an [evasion sanction](./features/alt-accounts.md#evasion) for the linked account that arrives or writes during the sanction.

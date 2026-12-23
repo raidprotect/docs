@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Descoperă lista detaliată a modificărilor aduse în RaidProtect.
 
+## 3.17.0 Backup Update (23.12.2026) {#3-17-0}
+
+În ziua 23 a calendarului de Advent, RaidProtect păstrează o copie de rezervă automată a serverului tău și știe să anuleze modificări precise.
+
+- [Copie de rezervă automată](./features/backup.md#automatic): RaidProtect păstrează starea serverului de acum 2 zile, fără nimic de activat. Nu intră în limita ta și te așteaptă dacă RaidProtect este expulzat.
+- [Revenire la starea anterioară](./features/backup.md#undo): bifezi modificările de anulat, iar restul serverului nu se mișcă. O previzualizare arată mai întâi ce se va schimba, până la 500 de modificări odată.
+- [Filtre](./features/backup.md#undo-filters) după membru, după perioadă și după tip, care se combină. După un cont compromis, [tot ce a modificat membrul](./features/backup.md#undo-member) este bifat dintr-o dată.
+- Modificările sunt păstrate chiar dacă logurile serverului nu sunt activate.
+- [Setările RaidProtect](./features/backup.md#rewire): urmează canalele și rolurile recreate.
+- [Istoric](./features/backup.md#history): arată și revenirile la starea anterioară.
+- [30 de zile](./features/backup.md#automatic) de copie de rezervă automată și de revenire la starea anterioară, în loc de 2, și restaurări mai rapide <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Linkuri (22.12.2026) {#3-16-0}
 
 În ziua 22 a calendarului de Advent, RaidProtect verifică linkurile postate de membrii tăi.
@@ -248,9 +260,11 @@ Din 1 decembrie lansăm câte o noutate pe zi: este calendarul Adventului RaidPr
 
 ## Identity Update <span className="badge-experiment">Experimentare</span> {#identity-update}
 
-:::info Experimentare
+<ExperimentCard title="Identity Update">
+
 Identity Update este în experimentare și este deja disponibilă în beta. Conținutul ei se poate încă schimba.
-:::
+
+</ExperimentCard>
 
 - Comandă nouă [`/alt`](./features/alt-accounts.md#alt) și [conturi duble](./features/alt-accounts.md): leagă conturile aceleiași persoane, alege contul ei principal, iar sancțiunile ei (ban, excludere, mute, jail, timeout, softban) se extind la conturile legate. Dacă ridici sancțiunea unuia, o ridici pentru toate. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Sancțiunile conturilor legate](./features/alt-accounts.md#modes) se pot regla pe tipuri, cu un mod **Capcană** și o [sancțiune de eludare](./features/alt-accounts.md#evasion) pentru contul legat care sosește sau scrie în timpul sancțiunii.

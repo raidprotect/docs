@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 Der **präventive Slowmode** von RaidProtect, [Premium](/de/premium)-Servern vorbehalten, passt den [Langsam-Modus](./moderation.mdx#slowmode) Ihrer Kanäle automatisch an, um eine **Nachrichtenrate** pro Minute zu halten. Wenn ein Kanal ausufert (Ankündigung, Live, Zustrom neuer Mitglieder, Beginn eines [Raids](/de/learn/discord-raid)), erhöhen wir den Langsam-Modus; wenn er sich beruhigt, senken wir ihn wieder. Ihre Moderatoren müssen den Chat nicht mehr beobachten, um ihn von Hand einzustellen.
 
+<PremiumCard only />
+
 ## ❓ Wie funktioniert es? {#working}
 
 - **Eine Nachrichtenrate**: Für jeden regulierten Kanal wählen Sie, wie viele Nachrichten pro Minute er erhalten darf (standardmäßig 30). Darüber steigt der Slowmode von selbst.

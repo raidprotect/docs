@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Slowmode phòng ngừa** của RaidProtect, dành riêng cho các máy chủ [Premium](/vi/premium), tự động điều chỉnh [chế độ chậm](./moderation.mdx#slowmode) của các kênh để giữ một **tốc độ tin nhắn** mỗi phút. Khi một kênh sôi động quá mức (thông báo, livestream, dòng thành viên mới đổ vào, đầu một [đợt raid](/vi/learn/discord-raid)), chúng tôi tăng chế độ chậm; khi nó dịu xuống, chúng tôi hạ xuống. Những người kiểm duyệt của bạn không còn phải theo dõi cuộc trò chuyện để chỉnh thủ công.
 
+<PremiumCard only />
+
 ## ❓ Cách hoạt động {#working}
 
 - **Một tốc độ tin nhắn**: với mỗi kênh được điều tiết, bạn chọn số tin nhắn mỗi phút mà nó có thể nhận (mặc định 30). Vượt quá mức đó, chế độ chậm tự tăng lên.

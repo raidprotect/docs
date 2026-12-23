@@ -5,6 +5,8 @@ description: "RaidProtect sankcionuje účty, které Discord označí jako spamm
 
 Discord některé účty označuje jako spammery, ale nechává je vstupovat na servery. Funkce **Účty označené Discordem** v RaidProtectu, vyhrazená serverům [Premium](/cs/premium), na tyto účty uplatní sankci: při příchodu a také hned, jakmile je označen člen, který už na serveru je.
 
+<PremiumCard only />
+
 ## ❓ Jak to funguje {#working}
 
 RaidProtect čte označení, která Discord zpřístupňuje, bez dalšího dotazu. Existují dvě označení, každé s vlastní sankcí:

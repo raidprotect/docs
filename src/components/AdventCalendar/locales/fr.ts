@@ -229,6 +229,16 @@ const locale: AdventLocale = {
         "Un panneau [`/display`](/docs/features/display#plain) peut s'afficher sans conteneur, pour se fondre dans votre salon.",
       ],
     },
+    23: {
+      emoji: '1398382711457976494',
+      title: "Revenez en arrière sur votre serveur",
+      items: [
+        "Une [sauvegarde automatique](/docs/features/backup#automatic) garde l'état du serveur d'il y a 2 jours, sans rien activer (30 jours avec le Premium).",
+        "Avec le [retour en arrière](/docs/features/backup#undo), défaites seulement les changements que vous choisissez.",
+        "Un compte piraté ? Choisissez le membre, et [tout ce qu'il a changé](/docs/features/backup#undo-member) est déjà coché.",
+        "Filtrez aussi [par période ou par type](/docs/features/backup#undo-filters), comme « hier 18h » ou seulement les rôles.",
+      ],
+    },
   },
 };
 

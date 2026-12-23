@@ -110,9 +110,11 @@ Med [Identity Update](./alt-accounts.md) finder Activity også nye medlemmer, de
 
 Du får kun vist kontiene fra din server: der siges intet om andre servere. Den sikkerhed, hvorfra teamet får en advarsel, og den, hvorfra captchaen linker af sig selv, indstilles i [advarsler om alternative konti](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Registreringen af alternative konti er en del af **Identity Update**, som er på eksperimentstadiet: den er endnu ikke tilgængelig på alle servere.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Sådan indstiller du captchaen {#config}
 

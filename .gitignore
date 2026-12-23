@@ -8,7 +8,6 @@ node_modules
 .docusaurus
 .cache-loader
 docs/edit.mdx
-versioned_docs/*/edit.mdx
 temp-build
 
 # Misc

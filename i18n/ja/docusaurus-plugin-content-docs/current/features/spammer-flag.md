@@ -5,6 +5,8 @@ description: "RaidProtect は、Discord がスパマーまたは異常な DM ア
 
 Discord は一部のアカウントをスパマーとしてフラグ付けしますが、サーバーへの参加は許可します。RaidProtect の **Discord にフラグが付けられたアカウント**機能は、[Premium](/ja/premium) サーバー限定で、そうしたアカウントに処罰を適用します。アカウントが参加した時点と、すでにいるメンバーにフラグが付いた時点で作動します。
 
+<PremiumCard only />
+
 ## ❓ 仕組み {#working}
 
 RaidProtect は、Discord が公開しているフラグを、追加のリクエストなしで読み取ります。フラグは 2 種類あり、それぞれに処罰を設定できます。

@@ -5,6 +5,8 @@ description: "RaidProtect sankcionira račune koje Discord označi kao spamere i
 
 Discord neke račune označava kao spamere, ali im i dalje dopušta pridruživanje poslužiteljima. Funkcija **Računi koje je označio Discord** u RaidProtectu, rezervirana za [Premium](/hr/premium) poslužitelje, primjenjuje sankciju na te račune: pri dolasku i čim se označi član koji je već na poslužitelju.
 
+<PremiumCard only />
+
 ## ❓ Kako radi {#working}
 
 RaidProtect čita oznake koje Discord čini vidljivima, bez dodatnog upita. Postoje dvije oznake, svaka sa svojom sankcijom:

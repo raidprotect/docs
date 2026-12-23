@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 El **slowmode preventivo** de RaidProtect, reservado a los servidores [Premium](/es/premium), ajusta automáticamente el [modo lento](./moderation.mdx#slowmode) de tus canales para mantener un **ritmo de mensajes** por minuto. Cuando un canal se dispara (anuncio, directo, afluencia de nuevos miembros, inicio de un [raid](/es/learn/discord-raid)), subimos el modo lento; cuando se calma, lo bajamos. Tus moderadores ya no tienen que vigilar el chat para ajustarlo a mano.
 
+<PremiumCard only />
+
 ## ❓ ¿Cómo funciona? {#working}
 
 - **Un ritmo de mensajes**: para cada canal regulado, eliges cuántos mensajes por minuto puede recibir (30 por defecto). Por encima, el modo lento sube solo.

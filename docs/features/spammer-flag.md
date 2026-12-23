@@ -5,6 +5,8 @@ description: "RaidProtect sanctionne les comptes que Discord signale comme spamm
 
 Discord signale certains comptes comme spammeurs, mais il les laisse rejoindre les serveurs. La fonctionnalité **Comptes signalés par Discord** de RaidProtect, réservée aux serveurs [Premium](/premium), applique une sanction à ces comptes : à leur arrivée, et dès qu'un membre déjà présent est signalé.
 
+<PremiumCard only />
+
 ## ❓ Fonctionnement {#working}
 
 RaidProtect lit les signalements que Discord rend visibles, sans requête supplémentaire. Deux signalements existent, avec chacun sa sanction :

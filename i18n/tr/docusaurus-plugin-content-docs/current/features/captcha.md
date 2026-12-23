@@ -110,9 +110,11 @@ Bir üye, doğrulama verilerinin silinmesini [privacy@raidprotect.bot](mailto:pr
 
 Size yalnızca sunucunuzun hesapları gösterilir: diğer sunucular hakkında hiçbir şey söylenmez. Ekibin uyarılacağı güven düzeyi ve captcha'nın tek başına bağlayacağı güven düzeyi, [çift hesap uyarılarında](./alt-accounts.md#alerts) ayarlanır.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Çift hesapların tespiti, deneme aşamasında olan **Identity Update**'in parçasıdır: henüz tüm sunucularda kullanılamaz.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Captcha nasıl yapılandırılır? {#config}
 

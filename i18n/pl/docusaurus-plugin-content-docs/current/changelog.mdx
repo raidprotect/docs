@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Szczegółowa lista zmian wprowadzonych w RaidProtect.
 
+## 3.17.0 Backup Update (23.12.2026) {#3-17-0}
+
+W 23. dniu kalendarza adwentowego RaidProtect przechowuje automatyczną kopię zapasową Twojego serwera i potrafi cofać konkretne zmiany.
+
+- [Automatyczna kopia zapasowa](./features/backup.md#automatic): RaidProtect przechowuje stan serwera sprzed 2 dni, bez niczego do włączania. Nie wlicza się do Twojego limitu i czeka na Ciebie, jeśli RaidProtect zostanie wyrzucony.
+- [Cofanie zmian](./features/backup.md#undo): zaznacz zmiany do cofnięcia, a reszta serwera pozostaje nietknięta. Podgląd najpierw pokazuje, co się zmieni, do 500 zmian naraz.
+- [Filtry](./features/backup.md#undo-filters) według członka, okresu i typu, które można łączyć. Po przejęciu konta [wszystko, co członek zmienił](./features/backup.md#undo-member), jest zaznaczane jednym ruchem.
+- Zmiany są przechowywane nawet wtedy, gdy logi serwera nie są włączone.
+- [Ustawienia RaidProtect](./features/backup.md#rewire): podążają za odtworzonymi kanałami i rolami.
+- [Historia](./features/backup.md#history): pokazuje też cofnięcia zmian.
+- [30 dni](./features/backup.md#automatic) automatycznej kopii zapasowej i cofania zmian zamiast 2, oraz szybsze przywracanie <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Linki (22.12.2026) {#3-16-0}
 
 W 22. dniu kalendarza adwentowego RaidProtect sprawdza linki publikowane przez Twoich członków.
@@ -248,9 +260,11 @@ Od 1 grudnia wypuszczamy jedną nowość dziennie: to kalendarz adwentowy RaidP
 
 ## Identity Update <span className="badge-experiment">Eksperyment</span> {#identity-update}
 
-:::info Eksperyment
+<ExperimentCard title="Identity Update">
+
 Identity Update jest w fazie eksperymentu i jest już dostępny w becie. Jego zawartość może się jeszcze zmienić.
-:::
+
+</ExperimentCard>
 
 - Nowa komenda [`/alt`](./features/alt-accounts.md#alt) i [podwójne konta](./features/alt-accounts.md): połącz konta tej samej osoby, wybierz jej konto główne, a jej kary (ban, wyrzucenie, mute, jail, timeout, softban) obejmą też powiązane konta. Zdjęcie kary z jednego konta zdejmuje ją ze wszystkich. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Kary dla powiązanych kont](./features/alt-accounts.md#modes) ustawiane według typu, z trybem **Pułapka** i [karą za obejście](./features/alt-accounts.md#evasion) dla powiązanego konta, które dołącza lub pisze w trakcie kary.

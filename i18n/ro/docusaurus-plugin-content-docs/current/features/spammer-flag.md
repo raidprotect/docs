@@ -5,6 +5,8 @@ description: "RaidProtect sancționează conturile pe care Discord le marchează
 
 Discord marchează unele conturi ca spammeri, dar le lasă să intre pe servere. Funcția **Conturi marcate de Discord** din RaidProtect, rezervată serverelor [Premium](/ro/premium), aplică o sancțiune acestor conturi: la sosirea lor și imediat ce un membru deja prezent este marcat.
 
+<PremiumCard only />
+
 ## ❓ Cum funcționează {#working}
 
 RaidProtect citește marcajele pe care Discord le face vizibile, fără nicio cerere suplimentară. Există două marcaje, fiecare cu sancțiunea ei:

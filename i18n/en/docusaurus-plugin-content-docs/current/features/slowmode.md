@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 RaidProtect's **preventive slowmode**, reserved for [Premium](/en/premium) servers, automatically adjusts your channels' [slowmode](./moderation.mdx#slowmode) to hold a **message rate** per minute. When a channel runs away (announcement, live stream, influx of new members, start of a [raid](/en/learn/discord-raid)), we raise the slowmode; when it calms down, we lower it again. Your moderators no longer have to watch the chat to set it by hand.
 
+<PremiumCard only />
+
 ## ❓ How does it work? {#working}
 
 - **A message rate**: for each regulated channel, you choose how many messages per minute it can receive (30 by default). Beyond that, the slowmode goes up on its own.

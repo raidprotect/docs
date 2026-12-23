@@ -1162,10 +1162,6 @@
     "message": "Copy command",
     "description": "Aria-label of the copy button on command cells"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "Version",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "editor.sidebar.title": {
     "message": "Files"
   },
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "Separate action for each link type"
+  },
+  "experimentCard.title": {
+    "message": "Your feedback matters"
+  },
+  "experimentCard.cta": {
+    "message": "Give feedback"
+  },
+  "premiumPromo.title": {
+    "message": "Go further with Premium"
+  },
+  "premiumPromo.cta": {
+    "message": "Discover Premium"
+  },
+  "premiumPromo.only": {
+    "message": "Reserved for Premium servers"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "Role added"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "Emoji deleted"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "Category deleted"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "Category to recreate, with 2 channels"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "Channel deleted"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "Channel to recreate in {category}"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "Role edited"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "Permissions"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "Role to put back as it was"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "Channel created"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "Channel to delete"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "Channel edited"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "Channel to put back as it was"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "`1` × **{kind}** to undo"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- Channels deleted: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- Categories recreated: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- Channels recreated: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- Emojis recreated: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- Channels put back as before: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- Roles put back as before: `{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- Undo \"{kind}\": `1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "A recreated channel is empty: messages are not kept."
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "RaidProtect settings that pointed to a recreated channel or role will follow it."
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "An image or sound comes back as long as Discord keeps its file. Otherwise, the result says so."
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "Open"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "Filter by member"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "Since {from}"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "Filter by period"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "Since 1 hour"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "Since 6 hours"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "Since 24 hours"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "Choose dates…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "Server"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "Channels and threads"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "Roles"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "Emojis, stickers and sounds"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "Webhooks, AutoMod and bots"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "Members"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "Invites and events"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "Filter by type"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "Backups"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "A backup freezes the server structure at a given moment: categories, channels, roles, overwrites, settings, emojis, stickers and sounds. You can restore it by recreating what is missing, or by replacing the server."
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "History"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "Manual backups"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1` **backup** out of 1"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0` **backup** out of 1"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "Create"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "Without premium, one backup. {premium} With premium, five."
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **channels** · `18` **roles**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "Automatic backup"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "Server state as of {date}"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "No changes found in the last 2 days"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "Always there with nothing to do: RaidProtect keeps the server state from 2 days ago, then every change made since, which it can undo one by one or member by member. {premium} With premium, 30 days."
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "Who can restore"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "The owner only, {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "The owner and administrators"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "Since this backup"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "No changes"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "Restore"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**Content** `6` **categories** · `42` **channels**\n`18` **roles** · `57` **overwrites**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "No changes found with these filters."
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "No changes found in the last 2 days."
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "Automatic backup"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "Roll back"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "View the changes"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**Server state as of** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "RaidProtect moves it forward every day with the changes that leave the history. It does not count toward your limit."
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "Rename"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "Delete"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**Created** {date}\n**Created by** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "Delete the backup \"{name}\""
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "Created {date} by {creator}, it keeps `42` **channels** and `18` **roles**."
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "A deleted backup cannot be recovered."
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "Keep the backup"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "Undone by {member}"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "No changes by {member} found with these filters."
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "Roll back"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "Every change made to the server is listed here, from newest to oldest. Check the ones to undo: RaidProtect puts the server back as it was before them."
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "Without premium: 2 days of history. {premium} With premium: 30 days."
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "Check the changes to undo"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "No changes checked."
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "Check all"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "Uncheck all"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "See the preview"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "Preview"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "To put the server back as it was:"
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "Roll back"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "Keep the server as it is"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "Roll back"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "To put the server back as it was:"
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "A deleted channel loses its messages, and a deleted role is removed from its members: this cannot be recovered."
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "Rollback finished"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "Recreate what is missing"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "Nothing is deleted or renamed."
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "Recreates what is missing and touches nothing else."
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "Everything missing is recreated. Choose a role, a channel or a category to restore only that."
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "Recreate and restore"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "Renames and reorders, deletes nothing."
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "Recreates what is missing and puts what exists back as in the backup (names, permissions, order, server settings), without deleting anything."
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "Everything missing is recreated and everything that changed is restored. Choose a role, a channel or a category to restore only that."
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "Replace the server"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "Deletes, renames and reorders."
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "Aligns the server with the backup: deletes, renames and reorders."
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "The whole server is aligned. Choose a role, a channel or a category to restore only that."
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **automatic backup** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- backup **{name}** from {date} (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` items are already in place."
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "What was created since the backup is kept: `1` channel, `0` role."
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "Replace the server"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "Mode"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "Items"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "Choose what is restored"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "Restore everything"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "Replace the server with the automatic backup"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "Restore part of the automatic backup"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "Replace the server with \"{name}\""
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "Restore part of \"{name}\""
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` items are already identical to the backup and will not be touched."
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "A deleted channel loses its messages, and a deleted role is removed from its members. This replacement cannot be undone."
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "Restore finished"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "Backups"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "Restores"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "The latest restores of this server, from newest to oldest. RaidProtect keeps the last 10."
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "Rollback"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "recreate and restore"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "`11` **changes made**, `1` **failure**."
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "Run the preview again"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "Automatic backup"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "recreate what is missing, in part"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "Who can restore"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "A restore recreates, edits or deletes channels and roles. Choose who can start one: this choice is yours, as the server owner. Creating, renaming and deleting a backup stays open to anyone who can use {backup} or {settings}: administrators by default, or the members chosen in Server Settings > Integrations."
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "Who can restore"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "The owner only"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "No one but you restores."
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "Administrators"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "Any server administrator can restore."
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "No one but you can restore a backup on this server."
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "A hacked administrator account could replace the server with a backup."
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "Choice saved."
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "To confirm, retype the server name: **{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "Server name"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "Restore part of the server"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "Replace the server"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "Create a backup"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "The backup keeps the server's categories, channels, roles, overwrites, settings, emojis, stickers and sounds. It keeps neither messages nor members."
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "Name"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "Leave empty to call it \"Backup\": its date always shows next to it."
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "Rename the backup"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "Name"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "Choose dates"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "Dates are read in the server's time zone: **{zone}**. It is set in {command}."
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "From"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "E.g. 12/14 18:00, yesterday 6pm, 3 hours ago. Empty: from the start of the history."
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "To"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "Empty: until now."
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "Roll back"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "Backup `{id}` created."
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "Backup `{id}` deleted."
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} change"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} changes"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} changes"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} changes"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "`{count}` **change** to undo"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "`{count}` **changes** to undo"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "`{count}` **changes** to undo"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "`{count}` **changes** to undo"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **channel created**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **channels created**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **channels created**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **channels created**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **channel deleted**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **channels deleted**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **channels deleted**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **channels deleted**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **channel edited**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **channels edited**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **channels edited**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **channels edited**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **role edited**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **roles edited**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **roles edited**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **roles edited**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **emoji, sticker or sound changed**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **emojis, stickers or sounds changed**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **emojis, stickers or sounds changed**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **emojis, stickers or sounds changed**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **change** · latest {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **changes** · latest {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **changes** · latest {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **changes** · latest {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "`{count}` **change matches** your filters."
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "`{count}` **changes match** your filters."
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "`{count}` **changes match** your filters."
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "`{count}` **changes match** your filters."
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "`{count}` **change found**. Pick a member, a period, a type of change, or all three at once."
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "`{count}` **changes found**. Pick a member, a period, a type of change, or all three at once."
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "`{count}` **changes found**. Pick a member, a period, a type of change, or all three at once."
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "`{count}` **changes found**. Pick a member, a period, a type of change, or all three at once."
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "`{count}` **change checked**."
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "`{count}` **changes checked**."
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "`{count}` **changes checked**."
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "`{count}` **changes checked**."
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- rollback of `{count}` change"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- rollback of `{count}` changes"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- rollback of `{count}` changes"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- rollback of `{count}` changes"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{count}` **change undone** out of `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{count}` **changes undone** out of `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{count}` **changes undone** out of `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{count}` **changes undone** out of `{picked}`."
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "`{count}` **item** to recreate, out of the `{all}` that are missing."
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "`{count}` **items** to recreate, out of the `{all}` that are missing."
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "`{count}` **items** to recreate, out of the `{all}` that are missing."
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "`{count}` **items** to recreate, out of the `{all}` that are missing."
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "`{count}` **change**, out of the `{all}` that would restore the whole server."
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "`{count}` **changes**, out of the `{all}` that would restore the whole server."
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "`{count}` **changes**, out of the `{all}` that would restore the whole server."
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "`{count}` **changes**, out of the `{all}` that would restore the whole server."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "`{count}` **change**, out of the `{all}` that would align the whole server."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "`{count}` **changes**, out of the `{all}` that would align the whole server."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "`{count}` **changes**, out of the `{all}` that would align the whole server."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "`{count}` **changes**, out of the `{all}` that would align the whole server."
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "`{count}` **item** to recreate out of `{saved}` items saved."
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "`{count}` **items** to recreate out of `{saved}` items saved."
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "`{count}` **items** to recreate out of `{saved}` items saved."
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "`{count}` **items** to recreate out of `{saved}` items saved."
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "`{count}` **change** to restore the server to its `{saved}` saved items, without deleting anything."
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "`{count}` **changes** to restore the server to its `{saved}` saved items, without deleting anything."
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "`{count}` **changes** to restore the server to its `{saved}` saved items, without deleting anything."
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "`{count}` **changes** to restore the server to its `{saved}` saved items, without deleting anything."
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "`{count}` **change** to align the server with its `{saved}` saved items."
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "`{count}` **changes** to align the server with its `{saved}` saved items."
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "`{count}` **changes** to align the server with its `{saved}` saved items."
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "`{count}` **changes** to align the server with its `{saved}` saved items."
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "Recreate {count} item"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "Recreate {count} items"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "Recreate {count} items"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "Recreate {count} items"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "Apply {count} change"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "Apply {count} changes"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "Apply {count} changes"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "Apply {count} changes"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "`{count}` item chosen out of `{all}`: the rest of the server is not touched."
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "`{count}` items chosen out of `{all}`: the rest of the server is not touched."
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "`{count}` items chosen out of `{all}`: the rest of the server is not touched."
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "`{count}` items chosen out of `{all}`: the rest of the server is not touched."
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **change**:"
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **changes**:"
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **changes**:"
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **changes**:"
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "`{count}` **change made**."
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "`{count}` **changes made**."
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "`{count}` **changes made**."
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "`{count}` **changes made**."
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "`{count}` **change made**."
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "`{count}` **changes made**."
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "`{count}` **changes made**."
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "`{count}` **changes made**."
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "`{count}` **category** to recreate"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "`{count}` **categories** to recreate"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "`{count}` **categories** to recreate"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "`{count}` **categories** to recreate"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "`{count}` **channel** to recreate"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "`{count}` **channels** to recreate"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "`{count}` **channels** to recreate"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "`{count}` **channels** to recreate"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "`{count}` **emoji** to recreate"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "`{count}` **emojis** to recreate"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "`{count}` **emojis** to recreate"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "`{count}` **emojis** to recreate"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "`{count}` **channel** to put back as before"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "`{count}` **channels** to put back as before"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "`{count}` **channels** to put back as before"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "`{count}` **channels** to put back as before"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "`{count}` **role** to put back as before"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "`{count}` **roles** to put back as before"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "`{count}` **roles** to put back as before"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "`{count}` **roles** to put back as before"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "`{count}` **channel** to delete"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "`{count}` **channels** to delete"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "`{count}` **channels** to delete"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "`{count}` **channels** to delete"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "Confirm"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "Community"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "general"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "announcements"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "Member"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "tournament"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "rules"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "Before the event"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "yesterday 6pm"
   }
 }

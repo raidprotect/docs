@@ -5,6 +5,8 @@ description: "RaidProtect sanctions the accounts that Discord flags as spammers 
 
 Discord flags some accounts as spammers, but it lets them join servers. RaidProtect's **Accounts flagged by Discord** feature, reserved for [Premium](/en/premium) servers, applies a sanction to these accounts: when they arrive, and as soon as a member already present is flagged.
 
+<PremiumCard only />
+
 ## ❓ How it works {#working}
 
 RaidProtect reads the flags that Discord makes visible, without any extra request. Two flags exist, each with its own sanction:

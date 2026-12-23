@@ -110,9 +110,11 @@ RaidProtect는 캡차를 통과하는 멤버의 IP 주소를 수집하지 않아
 
 내 서버의 계정만 표시되고 다른 서버에 대한 정보는 전혀 알려 주지 않아요. 운영진에게 알림을 보낼 확신도와 캡차가 스스로 연결할 확신도는 [부계정 알림](./alt-accounts.md#alerts)에서 설정해요.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 부계정 탐지는 실험 중인 **Identity Update**의 일부예요. 아직 모든 서버에서 사용할 수 있는 건 아니에요.
-:::
+
+</ExperimentCard>
 
 ## 🚪 캡차 설정 방법 {#config}
 

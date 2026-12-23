@@ -229,6 +229,16 @@ const locale: AdventLocale = {
         "[`/display`](/docs/features/display#plain) 面板可以不使用容器顯示，融入您的頻道。",
       ],
     },
+    23: {
+      emoji: '1398382711457976494',
+      title: "RaidProtect 幫您回溯伺服器",
+      items: [
+        "[自動備份](/docs/features/backup#automatic)會保留伺服器 2 天前的狀態，無須啟用任何設定（Premium 為 30 天）。",
+        "有了[回溯變更](/docs/features/backup#undo)，只復原您選擇的變更。",
+        "帳號被盜？選擇該成員，[他做出的所有變更](/docs/features/backup#undo-member)就已經被勾選。",
+        "還可以[依時間範圍或類型](/docs/features/backup#undo-filters)篩選，例如「昨天 18 點」，或只看身分組。",
+      ],
+    },
   },
 };
 

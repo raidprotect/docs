@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Тут зібрано докладний список змін, внесених у RaidProtect.
 
+## 3.17.0 Backup Update (23.12.2026) {#3-17-0}
+
+У день 23 адвент-календаря RaidProtect зберігає автоматичну резервну копію вашого сервера й уміє скасовувати конкретні зміни.
+
+- [Автоматична копія](./features/backup.md#automatic): RaidProtect зберігає стан сервера 2 дні тому, вмикати нічого не потрібно. Вона не входить у ваш ліміт і чекає на вас, якщо RaidProtect вигнали.
+- [Відкат](./features/backup.md#undo): позначте зміни, які треба скасувати, і решта сервера не зміниться. Спершу попередній перегляд показує, що зміниться, до 500 змін за раз.
+- [Фільтри](./features/backup.md#undo-filters) за учасником, періодом і типом, які поєднуються. Після зламу акаунта [усе, що змінив учасник](./features/backup.md#undo-member), позначається одразу.
+- Зміни зберігаються, навіть якщо логи сервера не ввімкнено.
+- [Налаштування RaidProtect](./features/backup.md#rewire) йдуть за відтвореними каналами й ролями.
+- [Історія](./features/backup.md#history) показує й відкати.
+- [30 днів](./features/backup.md#automatic) автоматичної копії та відкату замість 2, а також швидші відновлення <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Посилання (22.12.2026) {#3-16-0}
 
 У день 22 адвент-календаря RaidProtect перевіряє посилання, які публікують ваші учасники.
@@ -248,9 +260,11 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 ## Identity Update <span className="badge-experiment">Експеримент</span> {#identity-update}
 
-:::info Експеримент
+<ExperimentCard title="Identity Update">
+
 Identity Update перебуває в експерименті й уже доступний у бета-версії. Його вміст ще може змінитися.
-:::
+
+</ExperimentCard>
 
 - Нова команда [`/alt`](./features/alt-accounts.md#alt) і [дублікати акаунтів](./features/alt-accounts.md): зв’яжіть акаунти однієї людини, оберіть її основний акаунт, і її санкції (бан, вигнання, мут, джейл, тайм-аут, софтбан) поширяться на пов’язані акаунти. Зняття санкції з одного знімає її з усіх. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Санкції пов’язаних акаунтів](./features/alt-accounts.md#modes) налаштовуються за типами, з режимом **Пастка** та [санкцією за обхід](./features/alt-accounts.md#evasion) для пов’язаного акаунта, який приходить або пише під час санкції.

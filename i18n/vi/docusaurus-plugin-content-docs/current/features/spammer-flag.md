@@ -5,6 +5,8 @@ description: "RaidProtect xử phạt các tài khoản mà Discord gắn cờ l
 
 Discord gắn cờ một số tài khoản là kẻ spam, nhưng vẫn để chúng vào các máy chủ. Tính năng **Tài khoản bị Discord gắn cờ** của RaidProtect, dành riêng cho các máy chủ [Premium](/vi/premium), áp dụng một hình phạt cho các tài khoản này: khi chúng vào máy chủ, và ngay khi một thành viên đang có mặt bị gắn cờ.
 
+<PremiumCard only />
+
 ## ❓ Cách hoạt động {#working}
 
 RaidProtect đọc các cờ mà Discord để lộ, không cần thêm yêu cầu nào. Có hai loại cờ, mỗi loại có hình phạt riêng:

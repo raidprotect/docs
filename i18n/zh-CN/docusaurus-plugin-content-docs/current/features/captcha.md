@@ -110,9 +110,11 @@ RaidProtect 不会获取通过验证码的成员的 IP 地址，Activity 本身�
 
 只会向您显示您服务器中的账号：不会透露其他服务器的任何情况。团队收到提醒所需的可信度，以及验证码自行关联所需的可信度，可在[多账号提醒](./alt-accounts.md#alerts)中设置。
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 多账号发现属于 **Identity Update**，目前处于实验阶段：尚未在所有服务器上提供。
-:::
+
+</ExperimentCard>
 
 ## 🚪 如何配置验证码？ {#config}
 

@@ -718,10 +718,6 @@
   "sidebar.badge.premium": {
     "message": "Premium"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "版本",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "communities.tabs.security": {
     "message": "安全",
     "description": "Carousel tab label: base security universe"
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "每種連結類型各自的動作"
+  },
+  "experimentCard.title": {
+    "message": "您的意見很重要"
+  },
+  "experimentCard.cta": {
+    "message": "提供意見"
+  },
+  "premiumPromo.title": {
+    "message": "Premium 助您更進一步"
+  },
+  "premiumPromo.cta": {
+    "message": "了解 Premium"
+  },
+  "premiumPromo.only": {
+    "message": "Premium 伺服器專屬"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "已新增身分組"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "表情符號已刪除"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "分類已刪除"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "要重新建立的分類，含 2 個頻道"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "頻道已刪除"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "要在 {category} 重新建立的頻道"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "身分組已修改"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "權限"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "要恢復原樣的身分組"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "頻道已建立"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "要刪除的頻道"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "頻道已修改"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "要恢復原樣的頻道"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "`1` × **{kind}** 待撤銷"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- 刪除的頻道：`{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- 重新建立的分類：`{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- 重新建立的頻道：`{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- 重新建立的表情符號：`{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- 恢復原樣的頻道：`{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- 恢復原樣的身分組：`{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- 撤銷「{kind}」：`1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "重新建立的頻道是空的：訊息不會保留。"
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "原本指向已重新建立之頻道或身分組的 RaidProtect 設定，會改為指向新的項目。"
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "只要 Discord 仍保留檔案，圖片或音效就會恢復。否則結果中會註明。"
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "開啟"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "依成員篩選"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "自 {from} 起"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "依時間範圍篩選"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "最近 1 小時"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "最近 6 小時"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "最近 24 小時"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "選擇日期…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "伺服器"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "頻道與討論串"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "身分組"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "表情符號、貼圖與音效"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "Webhook、AutoMod 與機器人"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "成員"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "邀請與活動"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "依類型篩選"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "備份"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "備份會凍結伺服器在某一時刻的結構：分類、頻道、身分組、權限覆寫、設定、表情符號、貼圖與音效。您可以重新建立缺少的項目，或取代整個伺服器來還原。"
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "紀錄"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "手動備份"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1` **份備份**，上限 1"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0` **份備份**，上限 1"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "建立"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "沒有 Premium 時可有一份備份。{premium} 有 Premium 則可有五份。"
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **個頻道** · `18` **個身分組**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "自動備份"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "伺服器於 {date} 的狀態"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "最近 2 天內未發現變更"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "無需任何操作即可使用：RaidProtect 保留伺服器 2 天前的狀態，以及此後的每一項變更，可逐項或按成員撤銷。{premium} 有 Premium 則為 30 天。"
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "誰可以還原"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "僅限擁有者 {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "擁有者與管理員"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "自此備份以來"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "沒有變更"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "還原"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**內容** `6` **個分類** · `42` **個頻道**\n`18` **個身分組** · `57` **項權限覆寫**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "沒有符合這些篩選條件的變更。"
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "最近 2 天內未發現變更。"
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "自動備份"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "回溯變更"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "查看變更"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**伺服器狀態時間** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "RaidProtect 每天會納入移出紀錄範圍的變更，使其向前推進。它不計入您的上限。"
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "重新命名"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "刪除"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**建立時間** {date}\n**建立者** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "刪除備份「{name}」"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "由 {creator} 於 {date} 建立，內含 `42` **個頻道**與 `18` **個身分組**。"
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "刪除的備份無法找回。"
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "保留備份"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "已由 {member} 撤銷"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "沒有符合這些篩選條件的 {member} 的變更。"
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "回溯變更"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "此處列出伺服器的每一項變更，由新到舊排列。勾選要撤銷的變更：RaidProtect 會將伺服器恢復到這些變更之前的樣子。"
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "沒有 Premium：保留 2 天紀錄。{premium} 有 Premium：30 天。"
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "勾選要撤銷的變更"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "尚未勾選任何變更。"
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "全部勾選"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "全部取消勾選"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "查看預覽"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "預覽"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "要讓伺服器恢復原樣："
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "回溯變更"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "保持伺服器現狀"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "回溯變更"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "要讓伺服器恢復原樣："
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "被刪除的頻道會失去其訊息，被刪除的身分組會從成員身上移除：無法找回。"
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "回溯完成"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "重新建立缺少的項目"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "不會刪除或重新命名任何項目。"
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "重新建立缺少的項目，不更動其他任何內容。"
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "所有缺少的項目都會重新建立。選擇一個身分組、頻道或分類，即可只還原該項目。"
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "重新建立並恢復原樣"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "會重新命名並重新排序，不會刪除任何項目。"
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "重新建立缺少的項目，並讓現有項目恢復為備份中的樣子（名稱、權限、順序、伺服器設定），不刪除任何項目。"
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "所有缺少的項目都會重新建立，所有已變更的項目都會恢復原樣。選擇一個身分組、頻道或分類，即可只還原該項目。"
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "取代伺服器"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "會刪除、重新命名並重新排序。"
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "讓伺服器與備份一致：刪除、重新命名並重新排序。"
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "整個伺服器都會對齊備份。選擇一個身分組、頻道或分類，即可只還原該項目。"
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **自動備份** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- 備份 **{name}**，建立於 {date} (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` 個項目已就位。"
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "自備份以來新建立的內容會保留：`1` 個頻道、`0` 個身分組。"
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "取代伺服器"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "模式"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "項目"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "選擇要還原的內容"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "全部還原"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "以自動備份取代伺服器"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "還原自動備份的一部分"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "以「{name}」取代伺服器"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "還原「{name}」的一部分"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` 個項目已與備份相同，不會被更動。"
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "被刪除的頻道會失去其訊息，被刪除的身分組會從成員身上移除。此次取代無法撤銷。"
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "還原完成"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "備份"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "還原紀錄"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "此伺服器最近的還原，由新到舊排列。RaidProtect 保留最近 10 筆。"
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "回溯變更"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "重新建立並恢復原樣"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "已完成 `11` **項變更**，`1` **項失敗**。"
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "重新預覽"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "自動備份"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "重新建立缺少的項目（部分）"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "誰可以還原"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "還原會重新建立、修改或刪除頻道與身分組。請選擇誰可以發起還原：身為伺服器擁有者，此選擇由您決定。建立、重新命名與刪除備份，仍開放給可使用 {backup} 或 {settings} 的人：預設為管理員，或在「伺服器設定 > 整合」中選定的成員。"
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "誰可以還原"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "僅限擁有者"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "除您之外，沒有人可以還原。"
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "管理員"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "任何伺服器管理員都可以還原。"
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "除您之外，沒有人可以在此伺服器還原備份。"
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "被盜用的管理員帳號可能以備份取代整個伺服器。"
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "選擇已儲存。"
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "請重新輸入伺服器名稱以確認：**{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "伺服器名稱"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "還原伺服器的一部分"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "取代伺服器"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "建立備份"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "備份會保留伺服器的分類、頻道、身分組、權限覆寫、設定、表情符號、貼圖與音效，不包含訊息與成員。"
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "名稱"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "留空則命名為「備份」：旁邊一律會顯示日期。"
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "重新命名備份"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "名稱"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "選擇日期"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "日期以伺服器時區解讀：**{zone}**。可在 {command} 中設定。"
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "自"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "例如 14/12 18:00、昨天 18 點。留空：從紀錄起點開始。"
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "至"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "留空：到現在為止。"
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "回溯變更"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "已建立備份 `{id}`。"
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "已刪除備份 `{id}`。"
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} 項變更"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} 項變更"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} 項變更"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} 項變更"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "`{count}` **項變更**可撤銷"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "`{count}` **項變更**可撤銷"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "`{count}` **項變更**可撤銷"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "`{count}` **項變更**可撤銷"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **個頻道已建立**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **個頻道已建立**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **個頻道已建立**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **個頻道已建立**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **個頻道已刪除**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **個頻道已刪除**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **個頻道已刪除**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **個頻道已刪除**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **個頻道已修改**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **個頻道已修改**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **個頻道已修改**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **個頻道已修改**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **個身分組已修改**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **個身分組已修改**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **個身分組已修改**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **個身分組已修改**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **個表情符號、貼圖或音效已變更**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **個表情符號、貼圖或音效已變更**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **個表情符號、貼圖或音效已變更**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **個表情符號、貼圖或音效已變更**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **項變更** · 最近一次 {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **項變更** · 最近一次 {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **項變更** · 最近一次 {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **項變更** · 最近一次 {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "有 `{count}` **項變更** 符合您的篩選條件。"
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "有 `{count}` **項變更** 符合您的篩選條件。"
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "有 `{count}` **項變更** 符合您的篩選條件。"
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "有 `{count}` **項變更** 符合您的篩選條件。"
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "發現 `{count}` **項變更**。可選擇成員、時段、變更類型，或同時套用三者。"
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "發現 `{count}` **項變更**。可選擇成員、時段、變更類型，或同時套用三者。"
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "發現 `{count}` **項變更**。可選擇成員、時段、變更類型，或同時套用三者。"
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "發現 `{count}` **項變更**。可選擇成員、時段、變更類型，或同時套用三者。"
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "`{count}` **項變更已勾選**。"
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "`{count}` **項變更已勾選**。"
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "`{count}` **項變更已勾選**。"
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "`{count}` **項變更已勾選**。"
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- 回溯 `{count}` 項變更"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- 回溯 `{count}` 項變更"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- 回溯 `{count}` 項變更"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- 回溯 `{count}` 項變更"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{picked}` 項中已撤銷 `{count}` **項變更**。"
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{picked}` 項中已撤銷 `{count}` **項變更**。"
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{picked}` 項中已撤銷 `{count}` **項變更**。"
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{picked}` 項中已撤銷 `{count}` **項變更**。"
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "缺少的 `{all}` 個項目中，有 `{count}` **個項目**要重新建立。"
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "缺少的 `{all}` 個項目中，有 `{count}` **個項目**要重新建立。"
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "缺少的 `{all}` 個項目中，有 `{count}` **個項目**要重新建立。"
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "缺少的 `{all}` 個項目中，有 `{count}` **個項目**要重新建立。"
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "使整個伺服器恢復原樣需要 `{all}` 項變更，其中 `{count}` **項變更**會執行。"
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "使整個伺服器恢復原樣需要 `{all}` 項變更，其中 `{count}` **項變更**會執行。"
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "使整個伺服器恢復原樣需要 `{all}` 項變更，其中 `{count}` **項變更**會執行。"
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "使整個伺服器恢復原樣需要 `{all}` 項變更，其中 `{count}` **項變更**會執行。"
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "使整個伺服器一致需要 `{all}` 項變更，其中 `{count}` **項變更**會執行。"
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "使整個伺服器一致需要 `{all}` 項變更，其中 `{count}` **項變更**會執行。"
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "使整個伺服器一致需要 `{all}` 項變更，其中 `{count}` **項變更**會執行。"
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "使整個伺服器一致需要 `{all}` 項變更，其中 `{count}` **項變更**會執行。"
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "備份共 `{saved}` 個項目，其中 `{count}` **個項目**要重新建立。"
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "備份共 `{saved}` 個項目，其中 `{count}` **個項目**要重新建立。"
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "備份共 `{saved}` 個項目，其中 `{count}` **個項目**要重新建立。"
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "備份共 `{saved}` 個項目，其中 `{count}` **個項目**要重新建立。"
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "共 `{count}` **項變更**，使伺服器恢復為備份的 `{saved}` 個項目，不刪除任何內容。"
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "共 `{count}` **項變更**，使伺服器恢復為備份的 `{saved}` 個項目，不刪除任何內容。"
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "共 `{count}` **項變更**，使伺服器恢復為備份的 `{saved}` 個項目，不刪除任何內容。"
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "共 `{count}` **項變更**，使伺服器恢復為備份的 `{saved}` 個項目，不刪除任何內容。"
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "共 `{count}` **項變更**，使伺服器與其 `{saved}` 個備份項目一致。"
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "共 `{count}` **項變更**，使伺服器與其 `{saved}` 個備份項目一致。"
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "共 `{count}` **項變更**，使伺服器與其 `{saved}` 個備份項目一致。"
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "共 `{count}` **項變更**，使伺服器與其 `{saved}` 個備份項目一致。"
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "重新建立 {count} 個項目"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "重新建立 {count} 個項目"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "重新建立 {count} 個項目"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "重新建立 {count} 個項目"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "套用 {count} 項變更"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "套用 {count} 項變更"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "套用 {count} 項變更"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "套用 {count} 項變更"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "已選擇 `{count}` 個項目（共 `{all}` 個）：伺服器的其餘部分不受影響。"
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "已選擇 `{count}` 個項目（共 `{all}` 個）：伺服器的其餘部分不受影響。"
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "已選擇 `{count}` 個項目（共 `{all}` 個）：伺服器的其餘部分不受影響。"
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "已選擇 `{count}` 個項目（共 `{all}` 個）：伺服器的其餘部分不受影響。"
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **項變更**："
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **項變更**："
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **項變更**："
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **項變更**："
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "已完成 `{count}` **項變更**。"
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "已完成 `{count}` **項變更**。"
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "已完成 `{count}` **項變更**。"
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "已完成 `{count}` **項變更**。"
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "已完成 `{count}` **項變更**。"
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "已完成 `{count}` **項變更**。"
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "已完成 `{count}` **項變更**。"
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "已完成 `{count}` **項變更**。"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "`{count}` **個分類**要重新建立"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "`{count}` **個分類**要重新建立"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "`{count}` **個分類**要重新建立"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "`{count}` **個分類**要重新建立"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "`{count}` **個頻道**要重新建立"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "`{count}` **個頻道**要重新建立"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "`{count}` **個頻道**要重新建立"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "`{count}` **個頻道**要重新建立"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "`{count}` **個表情符號**要重新建立"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "`{count}` **個表情符號**要重新建立"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "`{count}` **個表情符號**要重新建立"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "`{count}` **個表情符號**要重新建立"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "`{count}` **個頻道**要恢復原樣"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "`{count}` **個頻道**要恢復原樣"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "`{count}` **個頻道**要恢復原樣"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "`{count}` **個頻道**要恢復原樣"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "`{count}` **個身分組**要恢復原樣"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "`{count}` **個身分組**要恢復原樣"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "`{count}` **個身分組**要恢復原樣"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "`{count}` **個身分組**要恢復原樣"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "`{count}` **個頻道**要刪除"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "`{count}` **個頻道**要刪除"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "`{count}` **個頻道**要刪除"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "`{count}` **個頻道**要刪除"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "確認"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "社群"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "一般"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "公告"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "成員"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "錦標賽"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "規則"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "活動之前"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "昨天 18 點"
   }
 }

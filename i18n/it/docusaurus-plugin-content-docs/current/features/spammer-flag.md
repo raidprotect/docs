@@ -5,6 +5,8 @@ description: "RaidProtect sanziona gli account che Discord segnala come spammer 
 
 Discord segnala alcuni account come spammer, ma li lascia entrare nei server. La funzione **Account segnalati da Discord** di RaidProtect, riservata ai server [Premium](/it/premium), applica una sanzione a questi account: al loro arrivo, e non appena un membro già presente viene segnalato.
 
+<PremiumCard only />
+
 ## ❓ Funzionamento {#working}
 
 RaidProtect legge le segnalazioni che Discord rende visibili, senza richieste aggiuntive. Esistono due segnalazioni, ciascuna con la sua sanzione:

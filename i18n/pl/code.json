@@ -649,10 +649,6 @@
   "mockup.thread.messages": {
     "message": "{count} wiadomości"
   },
-  "theme.docs.sidebar.versionLabel": {
-    "message": "Wersja",
-    "description": "Label of the version selector in the docs sidebar"
-  },
   "communities.tabs.security": {
     "message": "Bezpieczeństwo",
     "description": "Carousel tab label: base security universe"
@@ -9684,5 +9680,893 @@
   },
   "premium.compare.row.linkActions": {
     "message": "Osobne działanie dla każdego typu linku"
+  },
+  "experimentCard.title": {
+    "message": "Twoja opinia się liczy"
+  },
+  "experimentCard.cta": {
+    "message": "Podziel się opinią"
+  },
+  "premiumPromo.title": {
+    "message": "Więcej możliwości z Premium"
+  },
+  "premiumPromo.cta": {
+    "message": "Odkryj Premium"
+  },
+  "premiumPromo.only": {
+    "message": "Tylko dla serwerów Premium"
+  },
+  "mockup.v2.logs.kinds.member.role.added": {
+    "message": "Rola dodana"
+  },
+  "mockup.v2.logs.kinds.emoji.deleted": {
+    "message": "Emoji usunięte"
+  },
+  "mockup.v2.logs.kinds.channel.category.deleted": {
+    "message": "Kategoria usunięta"
+  },
+  "mockup.v2.backup.preview.pick.options.categoryWith.create": {
+    "message": "Kategoria do odtworzenia, z 2 kanałami"
+  },
+  "mockup.v2.logs.kinds.channel.text.deleted": {
+    "message": "Kanał usunięty"
+  },
+  "mockup.v2.backup.preview.pick.options.channelIn.create": {
+    "message": "Kanał do odtworzenia w {category}"
+  },
+  "mockup.v2.logs.kinds.role.edited": {
+    "message": "Rola zmieniona"
+  },
+  "mockup.v2.logs.fields.permissions": {
+    "message": "Uprawnienia"
+  },
+  "mockup.v2.backup.preview.pick.options.role.edit": {
+    "message": "Rola do przywrócenia do poprzedniego stanu"
+  },
+  "mockup.v2.logs.kinds.channel.text.created": {
+    "message": "Kanał utworzony"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.delete": {
+    "message": "Kanał do usunięcia"
+  },
+  "mockup.v2.logs.kinds.channel.text.edited": {
+    "message": "Kanał zmieniony"
+  },
+  "mockup.v2.backup.preview.pick.options.channel.edit": {
+    "message": "Kanał do przywrócenia do poprzedniego stanu"
+  },
+  "mockup.v2.backup.undo.preview.direct": {
+    "message": "`1` × **{kind}** do cofnięcia"
+  },
+  "mockup.v2.backup.strict.lines.channelsDeleted": {
+    "message": "- Usunięte kanały: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.categoriesCreated": {
+    "message": "- Odtworzone kategorie: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsCreated": {
+    "message": "- Odtworzone kanały: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.emojisCreated": {
+    "message": "- Odtworzone emoji: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.channelsEdited": {
+    "message": "- Kanały przywrócone do poprzedniego stanu: `{count}`"
+  },
+  "mockup.v2.backup.strict.lines.rolesEdited": {
+    "message": "- Role przywrócone do poprzedniego stanu: `{count}`"
+  },
+  "mockup.v2.backup.strict.direct": {
+    "message": "- Cofnij „{kind}”: `1`"
+  },
+  "mockup.v2.backup.preview.notes.empty": {
+    "message": "Odtworzony kanał jest pusty: wiadomości nie są zachowywane."
+  },
+  "mockup.v2.backup.preview.notes.pointers": {
+    "message": "Ustawienia RaidProtect, które wskazywały odtworzony kanał lub rolę, będą wskazywać nową wersję."
+  },
+  "mockup.v2.backup.preview.notes.files": {
+    "message": "Obraz lub dźwięk wraca, dopóki Discord przechowuje jego plik. W przeciwnym razie wynik o tym informuje."
+  },
+  "mockup.v2.backup.buttons.open": {
+    "message": "Otwórz"
+  },
+  "mockup.v2.backup.undo.byPlaceholder": {
+    "message": "Filtruj według członka"
+  },
+  "mockup.v2.backup.undo.range.from": {
+    "message": "Od {from}"
+  },
+  "mockup.v2.backup.undo.sincePlaceholder": {
+    "message": "Filtruj według okresu"
+  },
+  "mockup.v2.backup.undo.since.1h": {
+    "message": "Z ostatniej godziny"
+  },
+  "mockup.v2.backup.undo.since.6h": {
+    "message": "Z ostatnich 6 godzin"
+  },
+  "mockup.v2.backup.undo.since.1d": {
+    "message": "Z ostatnich 24 godzin"
+  },
+  "mockup.v2.backup.undo.datesOption": {
+    "message": "Wybierz daty…"
+  },
+  "mockup.v2.backup.undo.kind.server": {
+    "message": "Serwer"
+  },
+  "mockup.v2.backup.undo.kind.channels": {
+    "message": "Kanały i wątki"
+  },
+  "mockup.v2.backup.undo.kind.roles": {
+    "message": "Role"
+  },
+  "mockup.v2.backup.undo.kind.expressions": {
+    "message": "Emoji, naklejki i dźwięki"
+  },
+  "mockup.v2.backup.undo.kind.integrations": {
+    "message": "Webhooki, AutoMod i boty"
+  },
+  "mockup.v2.backup.undo.kind.members": {
+    "message": "Członkowie"
+  },
+  "mockup.v2.backup.undo.kind.invites": {
+    "message": "Zaproszenia i wydarzenia"
+  },
+  "mockup.v2.backup.undo.kindPlaceholder": {
+    "message": "Filtruj według typu"
+  },
+  "mockup.v2.backup.menu.title": {
+    "message": "Kopie zapasowe"
+  },
+  "mockup.v2.backup.menu.description": {
+    "message": "Kopia zapasowa zapisuje strukturę serwera w danym momencie: kategorie, kanały, role, nadpisania uprawnień, ustawienia, emoji, naklejki i dźwięki. Możesz ją przywrócić, odtwarzając brakujące elementy lub zastępując serwer."
+  },
+  "mockup.v2.backup.buttons.history": {
+    "message": "Historia"
+  },
+  "mockup.v2.backup.menu.manual.name": {
+    "message": "Ręczne kopie zapasowe"
+  },
+  "mockup.v2.backup.menu.manual.value.one": {
+    "message": "`1` **kopia zapasowa** z 1"
+  },
+  "mockup.v2.backup.menu.manual.value.zero": {
+    "message": "`0` **kopii zapasowych** z 1"
+  },
+  "mockup.v2.backup.buttons.create": {
+    "message": "Utwórz"
+  },
+  "mockup.v2.backup.menu.manual.hintFree": {
+    "message": "Bez premium jedna kopia. {premium} Z premium pięć."
+  },
+  "mockup.v2.backup.menu.item.counts": {
+    "message": "`42` **kanałów** · `18` **ról**"
+  },
+  "mockup.v2.backup.menu.auto.name": {
+    "message": "Automatyczna kopia zapasowa"
+  },
+  "mockup.v2.backup.menu.auto.value": {
+    "message": "Stan serwera z dnia {date}"
+  },
+  "mockup.v2.backup.menu.undo.none": {
+    "message": "Brak zmian w ciągu ostatnich 2 dni"
+  },
+  "mockup.v2.backup.menu.auto.hintUndoFree": {
+    "message": "Zawsze pod ręką, bez żadnych działań: RaidProtect przechowuje stan serwera sprzed 2 dni, a potem każdą zmianę od tego czasu, którą potrafi cofnąć pojedynczo lub członek po członku. {premium} Z premium: 30 dni."
+  },
+  "mockup.v2.backup.menu.access.name": {
+    "message": "Kto może przywracać"
+  },
+  "mockup.v2.backup.menu.access.value.OWNER": {
+    "message": "Tylko właściciel, {owner}"
+  },
+  "mockup.v2.backup.menu.access.value.ADMINS": {
+    "message": "Właściciel i administratorzy"
+  },
+  "mockup.v2.backup.card.sinceTitle": {
+    "message": "Od tej kopii zapasowej"
+  },
+  "mockup.v2.backup.card.none": {
+    "message": "Brak zmian"
+  },
+  "mockup.v2.backup.buttons.restore": {
+    "message": "Przywróć"
+  },
+  "mockup.v2.backup.card.contents": {
+    "message": "**Zawartość** `6` **kategorii** · `42` **kanałów**\n`18` **ról** · `57` **nadpisań uprawnień**"
+  },
+  "mockup.v2.backup.undo.emptyFiltered": {
+    "message": "Brak zmian dla tych filtrów."
+  },
+  "mockup.v2.backup.card.undo.none": {
+    "message": "Brak zmian w ciągu ostatnich 2 dni."
+  },
+  "mockup.v2.backup.auto.backupName": {
+    "message": "Automatyczna kopia zapasowa"
+  },
+  "mockup.v2.backup.card.undo.title": {
+    "message": "Cofnij zmiany"
+  },
+  "mockup.v2.backup.buttons.viewChanges": {
+    "message": "Zobacz zmiany"
+  },
+  "mockup.v2.backup.card.stateAuto": {
+    "message": "**Stan serwera z dnia** {date}"
+  },
+  "mockup.v2.backup.card.automatic": {
+    "message": "RaidProtect przesuwa ją codziennie o zmiany, które wychodzą poza historię. Nie wlicza się do Twojego limitu."
+  },
+  "mockup.v2.backup.buttons.rename": {
+    "message": "Zmień nazwę"
+  },
+  "mockup.v2.backup.buttons.delete": {
+    "message": "Usuń"
+  },
+  "mockup.v2.backup.card.created": {
+    "message": "**Utworzenie** {date}\n**Utworzona przez** {creator}"
+  },
+  "mockup.v2.backup.delete.title": {
+    "message": "Usuń kopię zapasową „{name}”"
+  },
+  "mockup.v2.backup.delete.text": {
+    "message": "Utworzona {date} przez {creator}, zawiera `42` **kanałów** i `18` **ról**."
+  },
+  "mockup.v2.backup.delete.warning": {
+    "message": "Usuniętej kopii zapasowej nie da się odzyskać."
+  },
+  "mockup.v2.backup.buttons.keep": {
+    "message": "Zachowaj kopię zapasową"
+  },
+  "mockup.v2.backup.undo.undoneBy": {
+    "message": "Cofnięto przez {member}"
+  },
+  "mockup.v2.backup.undo.emptyMemberFiltered": {
+    "message": "Brak zmian {member} dla tych filtrów."
+  },
+  "mockup.v2.backup.undo.title": {
+    "message": "Cofnij zmiany"
+  },
+  "mockup.v2.backup.undo.description": {
+    "message": "Tu wypisano każdą zmianę serwera, od najnowszej do najstarszej. Zaznacz te do cofnięcia: RaidProtect przywróci serwer do stanu sprzed nich."
+  },
+  "mockup.v2.backup.undo.keptFree": {
+    "message": "Bez premium: historia z 2 dni. {premium} Z premium: 30 dni."
+  },
+  "mockup.v2.backup.undo.pickPlaceholder": {
+    "message": "Zaznacz zmiany do cofnięcia"
+  },
+  "mockup.v2.backup.undo.pickedNone": {
+    "message": "Nie zaznaczono żadnej zmiany."
+  },
+  "mockup.v2.backup.buttons.undoAll": {
+    "message": "Zaznacz wszystko"
+  },
+  "mockup.v2.backup.buttons.undoNone": {
+    "message": "Odznacz wszystko"
+  },
+  "mockup.v2.backup.buttons.undoPreview": {
+    "message": "Zobacz podgląd"
+  },
+  "mockup.v2.backup.preview.title": {
+    "message": "Podgląd"
+  },
+  "mockup.v2.backup.undo.preview.count": {
+    "message": "Aby przywrócić serwer do stanu sprzed:"
+  },
+  "mockup.v2.backup.buttons.undoConfirm": {
+    "message": "Cofnij zmiany"
+  },
+  "mockup.v2.backup.buttons.keepServer": {
+    "message": "Zostaw serwer bez zmian"
+  },
+  "mockup.v2.backup.strict.titleUndo": {
+    "message": "Cofnij zmiany"
+  },
+  "mockup.v2.backup.strict.countUndo": {
+    "message": "Aby przywrócić serwer do stanu sprzed:"
+  },
+  "mockup.v2.backup.strict.warningUndo": {
+    "message": "Usunięty kanał traci swoje wiadomości, a usunięta rola jest odbierana jej członkom: tego nie da się odzyskać."
+  },
+  "mockup.v2.backup.undo.run.doneTitle": {
+    "message": "Cofanie zmian zakończone"
+  },
+  "mockup.v2.backup.preview.mode.add.label": {
+    "message": "Odtwórz brakujące elementy"
+  },
+  "mockup.v2.backup.preview.mode.add.description": {
+    "message": "Nic nie jest usuwane ani przemianowywane."
+  },
+  "mockup.v2.backup.preview.mode.add.hint": {
+    "message": "Odtwarza brakujące elementy i niczego innego nie rusza."
+  },
+  "mockup.v2.backup.preview.pick.allAdd": {
+    "message": "Wszystko, czego brakuje, zostanie odtworzone. Wybierz rolę, kanał lub kategorię, aby przywrócić tylko to."
+  },
+  "mockup.v2.backup.preview.mode.edit.label": {
+    "message": "Odtwórz i przywróć stan"
+  },
+  "mockup.v2.backup.preview.mode.edit.description": {
+    "message": "Zmienia nazwy i kolejność, niczego nie usuwa."
+  },
+  "mockup.v2.backup.preview.mode.edit.hint": {
+    "message": "Odtwarza brakujące elementy i przywraca istniejące do stanu z kopii zapasowej (nazwy, uprawnienia, kolejność, ustawienia serwera), niczego nie usuwając."
+  },
+  "mockup.v2.backup.preview.pick.allEdit": {
+    "message": "Wszystko, czego brakuje, zostanie odtworzone, a wszystko, co się zmieniło, przywrócone. Wybierz rolę, kanał lub kategorię, aby przywrócić tylko to."
+  },
+  "mockup.v2.backup.preview.mode.replace.label": {
+    "message": "Zastąp serwer"
+  },
+  "mockup.v2.backup.preview.mode.replace.description": {
+    "message": "Usuwa, zmienia nazwy i kolejność."
+  },
+  "mockup.v2.backup.preview.mode.replace.hint": {
+    "message": "Dopasowuje serwer do kopii zapasowej: usuwa, zmienia nazwy i kolejność."
+  },
+  "mockup.v2.backup.preview.pick.allReplace": {
+    "message": "Cały serwer zostanie dopasowany. Wybierz rolę, kanał lub kategorię, aby przywrócić tylko to."
+  },
+  "mockup.v2.backup.preview.sourceAuto": {
+    "message": "- **automatyczna kopia zapasowa** (`{id}`)"
+  },
+  "mockup.v2.backup.preview.source": {
+    "message": "- kopia zapasowa **{name}** z dnia {date} (`{id}`)"
+  },
+  "mockup.v2.backup.preview.notes.untouched": {
+    "message": "`{count}` elementów jest już na swoim miejscu."
+  },
+  "mockup.v2.backup.preview.notes.kept": {
+    "message": "To, co utworzono od czasu kopii zapasowej, zostaje: `1` kanał, `0` ról."
+  },
+  "mockup.v2.backup.buttons.replace": {
+    "message": "Zastąp serwer"
+  },
+  "mockup.v2.backup.preview.modeTitle": {
+    "message": "Tryb"
+  },
+  "mockup.v2.backup.preview.pick.title": {
+    "message": "Elementy"
+  },
+  "mockup.v2.backup.preview.pick.placeholder": {
+    "message": "Wybierz, co przywrócić"
+  },
+  "mockup.v2.backup.buttons.pickAll": {
+    "message": "Przywróć wszystko"
+  },
+  "mockup.v2.backup.strict.titleAuto": {
+    "message": "Zastąp serwer automatyczną kopią zapasową"
+  },
+  "mockup.v2.backup.strict.titlePartialAuto": {
+    "message": "Przywróć część automatycznej kopii zapasowej"
+  },
+  "mockup.v2.backup.strict.title": {
+    "message": "Zastąp serwer kopią „{name}”"
+  },
+  "mockup.v2.backup.strict.titlePartial": {
+    "message": "Przywróć część kopii „{name}”"
+  },
+  "mockup.v2.backup.strict.untouched": {
+    "message": "`{count}` elementów jest już identycznych z kopią zapasową i nie zostanie zmieniony."
+  },
+  "mockup.v2.backup.strict.warning": {
+    "message": "Usunięty kanał traci swoje wiadomości, a usunięta rola jest odbierana jej członkom. Tego zastąpienia nie da się cofnąć."
+  },
+  "mockup.v2.backup.restore.doneTitle": {
+    "message": "Przywracanie zakończone"
+  },
+  "mockup.v2.backup.buttons.backups": {
+    "message": "Kopie zapasowe"
+  },
+  "mockup.v2.backup.history.title": {
+    "message": "Przywracania"
+  },
+  "mockup.v2.backup.history.description": {
+    "message": "Ostatnie przywracania tego serwera, od najnowszego do najstarszego. RaidProtect przechowuje ostatnie 10."
+  },
+  "mockup.v2.backup.history.source.logs": {
+    "message": "Cofanie zmian"
+  },
+  "mockup.v2.backup.history.mode.edit": {
+    "message": "odtworzenie i przywrócenie stanu"
+  },
+  "mockup.v2.backup.history.status.FAILED": {
+    "message": "`11` **wykonanych zmian**, `1` **niepowodzenie**."
+  },
+  "mockup.v2.backup.buttons.preview": {
+    "message": "Ponów podgląd"
+  },
+  "mockup.v2.backup.history.source.automatic": {
+    "message": "Automatyczna kopia zapasowa"
+  },
+  "mockup.v2.backup.history.mode.addPartial": {
+    "message": "odtworzenie brakujących elementów, częściowo"
+  },
+  "mockup.v2.backup.access.title": {
+    "message": "Kto może przywracać"
+  },
+  "mockup.v2.backup.access.description": {
+    "message": "Przywracanie odtwarza, zmienia lub usuwa kanały i role. Wybierz, kto może je uruchomić: ta decyzja należy do Ciebie jako właściciela serwera. Tworzenie, zmiana nazwy i usuwanie kopii zapasowej pozostaje dostępne dla każdego, kto może użyć {backup} lub {settings}: domyślnie administratorzy albo członkowie wybrani w Ustawienia serwera > Integracje."
+  },
+  "mockup.v2.backup.access.placeholder": {
+    "message": "Kto może przywracać"
+  },
+  "mockup.v2.backup.access.options.OWNER.label": {
+    "message": "Tylko właściciel"
+  },
+  "mockup.v2.backup.access.options.OWNER.description": {
+    "message": "Nikt poza Tobą nie przywraca."
+  },
+  "mockup.v2.backup.access.options.ADMINS.label": {
+    "message": "Administratorzy"
+  },
+  "mockup.v2.backup.access.options.ADMINS.description": {
+    "message": "Każdy administrator serwera może przywracać."
+  },
+  "mockup.v2.backup.access.hints.OWNER": {
+    "message": "Nikt poza Tobą nie może przywrócić kopii zapasowej na tym serwerze."
+  },
+  "mockup.v2.backup.access.hints.ADMINS": {
+    "message": "Przejęte konto administratora mogłoby zastąpić serwer kopią zapasową."
+  },
+  "mockup.v2.backup.access.saved": {
+    "message": "Zapisano wybór."
+  },
+  "mockup.v2.backup.strict.modalText": {
+    "message": "Aby potwierdzić, przepisz nazwę serwera: **{name}**"
+  },
+  "mockup.v2.backup.strict.modalLabel": {
+    "message": "Nazwa serwera"
+  },
+  "mockup.v2.backup.strict.modalTitlePartial": {
+    "message": "Przywróć część serwera"
+  },
+  "mockup.v2.backup.strict.modalTitle": {
+    "message": "Zastąp serwer"
+  },
+  "mockup.v2.backup.create.modalTitle": {
+    "message": "Utwórz kopię zapasową"
+  },
+  "mockup.v2.backup.create.modalText": {
+    "message": "Kopia zapasowa zachowuje kategorie, kanały, role, nadpisania uprawnień, ustawienia, emoji, naklejki i dźwięki serwera. Nie zachowuje wiadomości ani członków."
+  },
+  "mockup.v2.backup.create.nameLabel": {
+    "message": "Nazwa"
+  },
+  "mockup.v2.backup.create.nameHelp": {
+    "message": "Zostaw puste, aby nazwać ją „Kopia zapasowa”: jej data zawsze wyświetla się obok."
+  },
+  "mockup.v2.backup.rename.modalTitle": {
+    "message": "Zmień nazwę kopii zapasowej"
+  },
+  "mockup.v2.backup.rename.nameLabel": {
+    "message": "Nazwa"
+  },
+  "mockup.v2.backup.undo.dates.modalTitle": {
+    "message": "Wybierz daty"
+  },
+  "mockup.v2.backup.undo.dates.modalText": {
+    "message": "Daty są odczytywane według czasu serwera: **{zone}**. Ustawisz go w {command}."
+  },
+  "mockup.v2.backup.undo.dates.fromLabel": {
+    "message": "Od"
+  },
+  "mockup.v2.backup.undo.dates.fromHelp": {
+    "message": "Np. 14/12 18:00, 2026-12-14 18:00. Puste: od początku historii."
+  },
+  "mockup.v2.backup.undo.dates.toLabel": {
+    "message": "Do"
+  },
+  "mockup.v2.backup.undo.dates.toHelp": {
+    "message": "Puste: do teraz."
+  },
+  "mockup.v2.backup.strict.modalTitleUndo": {
+    "message": "Cofnij zmiany"
+  },
+  "mockup.v2.backup.menu.created": {
+    "message": "Utworzono kopię zapasową `{id}`."
+  },
+  "mockup.v2.backup.menu.deleted": {
+    "message": "Usunięto kopię zapasową `{id}`."
+  },
+  "mockup.v2.backup.undo.actorOption.one": {
+    "message": "{count} zmiana"
+  },
+  "mockup.v2.backup.undo.actorOption.few": {
+    "message": "{count} zmian"
+  },
+  "mockup.v2.backup.undo.actorOption.many": {
+    "message": "{count} zmian"
+  },
+  "mockup.v2.backup.undo.actorOption.other": {
+    "message": "{count} zmian"
+  },
+  "mockup.v2.backup.menu.undo.value.one": {
+    "message": "`{count}` **zmiana** do cofnięcia"
+  },
+  "mockup.v2.backup.menu.undo.value.few": {
+    "message": "`{count}` **zmian** do cofnięcia"
+  },
+  "mockup.v2.backup.menu.undo.value.many": {
+    "message": "`{count}` **zmian** do cofnięcia"
+  },
+  "mockup.v2.backup.menu.undo.value.other": {
+    "message": "`{count}` **zmian** do cofnięcia"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.one": {
+    "message": "`{count}` **kanał utworzony**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.few": {
+    "message": "`{count}` **kanałów utworzonych**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.many": {
+    "message": "`{count}` **kanałów utworzonych**"
+  },
+  "mockup.v2.backup.card.since.channelsCreated.other": {
+    "message": "`{count}` **kanałów utworzonych**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.one": {
+    "message": "`{count}` **kanał usunięty**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.few": {
+    "message": "`{count}` **kanałów usuniętych**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.many": {
+    "message": "`{count}` **kanałów usuniętych**"
+  },
+  "mockup.v2.backup.card.since.channelsDeleted.other": {
+    "message": "`{count}` **kanałów usuniętych**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.one": {
+    "message": "`{count}` **kanał zmieniony**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.few": {
+    "message": "`{count}` **kanałów zmienionych**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.many": {
+    "message": "`{count}` **kanałów zmienionych**"
+  },
+  "mockup.v2.backup.card.since.channelsEdited.other": {
+    "message": "`{count}` **kanałów zmienionych**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.one": {
+    "message": "`{count}` **rola zmieniona**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.few": {
+    "message": "`{count}` **ról zmienionych**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.many": {
+    "message": "`{count}` **ról zmienionych**"
+  },
+  "mockup.v2.backup.card.since.rolesEdited.other": {
+    "message": "`{count}` **ról zmienionych**"
+  },
+  "mockup.v2.backup.card.since.expressions.one": {
+    "message": "`{count}` **emoji, naklejka lub dźwięk zmienione**"
+  },
+  "mockup.v2.backup.card.since.expressions.few": {
+    "message": "`{count}` **emoji, naklejek lub dźwięków zmienionych**"
+  },
+  "mockup.v2.backup.card.since.expressions.many": {
+    "message": "`{count}` **emoji, naklejek lub dźwięków zmienionych**"
+  },
+  "mockup.v2.backup.card.since.expressions.other": {
+    "message": "`{count}` **emoji, naklejek lub dźwięków zmienionych**"
+  },
+  "mockup.v2.backup.card.undo.actor.one": {
+    "message": "`{count}` **zmiana** · ostatnia {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.few": {
+    "message": "`{count}` **zmian** · ostatnia {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.many": {
+    "message": "`{count}` **zmian** · ostatnia {time}"
+  },
+  "mockup.v2.backup.card.undo.actor.other": {
+    "message": "`{count}` **zmian** · ostatnia {time}"
+  },
+  "mockup.v2.backup.card.undo.matching.one": {
+    "message": "`{count}` **zmiana pasuje** do Twoich filtrów."
+  },
+  "mockup.v2.backup.card.undo.matching.few": {
+    "message": "`{count}` **zmian pasuje** do Twoich filtrów."
+  },
+  "mockup.v2.backup.card.undo.matching.many": {
+    "message": "`{count}` **zmian pasuje** do Twoich filtrów."
+  },
+  "mockup.v2.backup.card.undo.matching.other": {
+    "message": "`{count}` **zmian pasuje** do Twoich filtrów."
+  },
+  "mockup.v2.backup.card.undo.found.one": {
+    "message": "`{count}` **wykryta zmiana**. Wybierz członka, okres, rodzaj zmiany albo wszystko naraz."
+  },
+  "mockup.v2.backup.card.undo.found.few": {
+    "message": "`{count}` **wykrytych zmian**. Wybierz członka, okres, rodzaj zmiany albo wszystko naraz."
+  },
+  "mockup.v2.backup.card.undo.found.many": {
+    "message": "`{count}` **wykrytych zmian**. Wybierz członka, okres, rodzaj zmiany albo wszystko naraz."
+  },
+  "mockup.v2.backup.card.undo.found.other": {
+    "message": "`{count}` **wykrytych zmian**. Wybierz członka, okres, rodzaj zmiany albo wszystko naraz."
+  },
+  "mockup.v2.backup.undo.picked.one": {
+    "message": "`{count}` **zaznaczona zmiana**."
+  },
+  "mockup.v2.backup.undo.picked.few": {
+    "message": "`{count}` **zaznaczonych zmian**."
+  },
+  "mockup.v2.backup.undo.picked.many": {
+    "message": "`{count}` **zaznaczonych zmian**."
+  },
+  "mockup.v2.backup.undo.picked.other": {
+    "message": "`{count}` **zaznaczonych zmian**."
+  },
+  "mockup.v2.backup.undo.preview.source.one": {
+    "message": "- cofnięcie `{count}` zmiany"
+  },
+  "mockup.v2.backup.undo.preview.source.few": {
+    "message": "- cofnięcie `{count}` zmian"
+  },
+  "mockup.v2.backup.undo.preview.source.many": {
+    "message": "- cofnięcie `{count}` zmian"
+  },
+  "mockup.v2.backup.undo.preview.source.other": {
+    "message": "- cofnięcie `{count}` zmian"
+  },
+  "mockup.v2.backup.undo.run.summary.one": {
+    "message": "`{count}` **cofnięta zmiana** z `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.few": {
+    "message": "`{count}` **cofniętych zmian** z `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.many": {
+    "message": "`{count}` **cofniętych zmian** z `{picked}`."
+  },
+  "mockup.v2.backup.undo.run.summary.other": {
+    "message": "`{count}` **cofniętych zmian** z `{picked}`."
+  },
+  "mockup.v2.backup.preview.countAddPartial.one": {
+    "message": "`{count}` **element** do odtworzenia, z `{all}` brakujących."
+  },
+  "mockup.v2.backup.preview.countAddPartial.few": {
+    "message": "`{count}` **elementów** do odtworzenia, z `{all}` brakujących."
+  },
+  "mockup.v2.backup.preview.countAddPartial.many": {
+    "message": "`{count}` **elementów** do odtworzenia, z `{all}` brakujących."
+  },
+  "mockup.v2.backup.preview.countAddPartial.other": {
+    "message": "`{count}` **elementów** do odtworzenia, z `{all}` brakujących."
+  },
+  "mockup.v2.backup.preview.countEditPartial.one": {
+    "message": "`{count}` **zmiana**, z `{all}`, które przywróciłyby cały serwer."
+  },
+  "mockup.v2.backup.preview.countEditPartial.few": {
+    "message": "`{count}` **zmian**, z `{all}`, które przywróciłyby cały serwer."
+  },
+  "mockup.v2.backup.preview.countEditPartial.many": {
+    "message": "`{count}` **zmian**, z `{all}`, które przywróciłyby cały serwer."
+  },
+  "mockup.v2.backup.preview.countEditPartial.other": {
+    "message": "`{count}` **zmian**, z `{all}`, które przywróciłyby cały serwer."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.one": {
+    "message": "`{count}` **zmiana**, z `{all}`, które dopasowałyby cały serwer."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.few": {
+    "message": "`{count}` **zmian**, z `{all}`, które dopasowałyby cały serwer."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.many": {
+    "message": "`{count}` **zmian**, z `{all}`, które dopasowałyby cały serwer."
+  },
+  "mockup.v2.backup.preview.countReplacePartial.other": {
+    "message": "`{count}` **zmian**, z `{all}`, które dopasowałyby cały serwer."
+  },
+  "mockup.v2.backup.preview.countAdd.one": {
+    "message": "`{count}` **element** do odtworzenia z `{saved}` zapisanych."
+  },
+  "mockup.v2.backup.preview.countAdd.few": {
+    "message": "`{count}` **elementów** do odtworzenia z `{saved}` zapisanych."
+  },
+  "mockup.v2.backup.preview.countAdd.many": {
+    "message": "`{count}` **elementów** do odtworzenia z `{saved}` zapisanych."
+  },
+  "mockup.v2.backup.preview.countAdd.other": {
+    "message": "`{count}` **elementów** do odtworzenia z `{saved}` zapisanych."
+  },
+  "mockup.v2.backup.preview.countEdit.one": {
+    "message": "`{count}` **zmiana**, aby przywrócić serwer do jego `{saved}` zapisanych elementów, bez usuwania czegokolwiek."
+  },
+  "mockup.v2.backup.preview.countEdit.few": {
+    "message": "`{count}` **zmian**, aby przywrócić serwer do jego `{saved}` zapisanych elementów, bez usuwania czegokolwiek."
+  },
+  "mockup.v2.backup.preview.countEdit.many": {
+    "message": "`{count}` **zmian**, aby przywrócić serwer do jego `{saved}` zapisanych elementów, bez usuwania czegokolwiek."
+  },
+  "mockup.v2.backup.preview.countEdit.other": {
+    "message": "`{count}` **zmian**, aby przywrócić serwer do jego `{saved}` zapisanych elementów, bez usuwania czegokolwiek."
+  },
+  "mockup.v2.backup.preview.countReplace.one": {
+    "message": "`{count}` **zmiana**, aby dopasować serwer do jego `{saved}` zapisanych elementów."
+  },
+  "mockup.v2.backup.preview.countReplace.few": {
+    "message": "`{count}` **zmian**, aby dopasować serwer do jego `{saved}` zapisanych elementów."
+  },
+  "mockup.v2.backup.preview.countReplace.many": {
+    "message": "`{count}` **zmian**, aby dopasować serwer do jego `{saved}` zapisanych elementów."
+  },
+  "mockup.v2.backup.preview.countReplace.other": {
+    "message": "`{count}` **zmian**, aby dopasować serwer do jego `{saved}` zapisanych elementów."
+  },
+  "mockup.v2.backup.buttons.recreate.one": {
+    "message": "Odtwórz {count} element"
+  },
+  "mockup.v2.backup.buttons.recreate.few": {
+    "message": "Odtwórz {count} elementów"
+  },
+  "mockup.v2.backup.buttons.recreate.many": {
+    "message": "Odtwórz {count} elementów"
+  },
+  "mockup.v2.backup.buttons.recreate.other": {
+    "message": "Odtwórz {count} elementów"
+  },
+  "mockup.v2.backup.buttons.apply.one": {
+    "message": "Zastosuj {count} zmianę"
+  },
+  "mockup.v2.backup.buttons.apply.few": {
+    "message": "Zastosuj {count} zmian"
+  },
+  "mockup.v2.backup.buttons.apply.many": {
+    "message": "Zastosuj {count} zmian"
+  },
+  "mockup.v2.backup.buttons.apply.other": {
+    "message": "Zastosuj {count} zmian"
+  },
+  "mockup.v2.backup.preview.pick.some.one": {
+    "message": "`{count}` z `{all}` wybrany element: reszta serwera pozostaje nietknięta."
+  },
+  "mockup.v2.backup.preview.pick.some.few": {
+    "message": "`{count}` z `{all}` wybranych elementów: reszta serwera pozostaje nietknięta."
+  },
+  "mockup.v2.backup.preview.pick.some.many": {
+    "message": "`{count}` z `{all}` wybranych elementów: reszta serwera pozostaje nietknięta."
+  },
+  "mockup.v2.backup.preview.pick.some.other": {
+    "message": "`{count}` z `{all}` wybranych elementów: reszta serwera pozostaje nietknięta."
+  },
+  "mockup.v2.backup.strict.count.one": {
+    "message": "`{count}` **zmiana**:"
+  },
+  "mockup.v2.backup.strict.count.few": {
+    "message": "`{count}` **zmian**:"
+  },
+  "mockup.v2.backup.strict.count.many": {
+    "message": "`{count}` **zmian**:"
+  },
+  "mockup.v2.backup.strict.count.other": {
+    "message": "`{count}` **zmian**:"
+  },
+  "mockup.v2.backup.restore.summary.one": {
+    "message": "`{count}` **wykonana zmiana**."
+  },
+  "mockup.v2.backup.restore.summary.few": {
+    "message": "`{count}` **wykonanych zmian**."
+  },
+  "mockup.v2.backup.restore.summary.many": {
+    "message": "`{count}` **wykonanych zmian**."
+  },
+  "mockup.v2.backup.restore.summary.other": {
+    "message": "`{count}` **wykonanych zmian**."
+  },
+  "mockup.v2.backup.history.status.DONE.one": {
+    "message": "`{count}` **wykonana zmiana**."
+  },
+  "mockup.v2.backup.history.status.DONE.few": {
+    "message": "`{count}` **wykonanych zmian**."
+  },
+  "mockup.v2.backup.history.status.DONE.many": {
+    "message": "`{count}` **wykonanych zmian**."
+  },
+  "mockup.v2.backup.history.status.DONE.other": {
+    "message": "`{count}` **wykonanych zmian**."
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.one": {
+    "message": "`{count}` **kategoria** do odtworzenia"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.few": {
+    "message": "`{count}` **kategorii** do odtworzenia"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.many": {
+    "message": "`{count}` **kategorii** do odtworzenia"
+  },
+  "mockup.v2.backup.preview.lines.categoriesCreated.other": {
+    "message": "`{count}` **kategorii** do odtworzenia"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.one": {
+    "message": "`{count}` **kanał** do odtworzenia"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.few": {
+    "message": "`{count}` **kanałów** do odtworzenia"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.many": {
+    "message": "`{count}` **kanałów** do odtworzenia"
+  },
+  "mockup.v2.backup.preview.lines.channelsCreated.other": {
+    "message": "`{count}` **kanałów** do odtworzenia"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.one": {
+    "message": "`{count}` **emoji** do odtworzenia"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.few": {
+    "message": "`{count}` **emoji** do odtworzenia"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.many": {
+    "message": "`{count}` **emoji** do odtworzenia"
+  },
+  "mockup.v2.backup.preview.lines.emojisCreated.other": {
+    "message": "`{count}` **emoji** do odtworzenia"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.one": {
+    "message": "`{count}` **kanał** do przywrócenia do poprzedniego stanu"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.few": {
+    "message": "`{count}` **kanałów** do przywrócenia do poprzedniego stanu"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.many": {
+    "message": "`{count}` **kanałów** do przywrócenia do poprzedniego stanu"
+  },
+  "mockup.v2.backup.preview.lines.channelsEdited.other": {
+    "message": "`{count}` **kanałów** do przywrócenia do poprzedniego stanu"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.one": {
+    "message": "`{count}` **rola** do przywrócenia do poprzedniego stanu"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.few": {
+    "message": "`{count}` **ról** do przywrócenia do poprzedniego stanu"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.many": {
+    "message": "`{count}` **ról** do przywrócenia do poprzedniego stanu"
+  },
+  "mockup.v2.backup.preview.lines.rolesEdited.other": {
+    "message": "`{count}` **ról** do przywrócenia do poprzedniego stanu"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.one": {
+    "message": "`{count}` **kanał** do usunięcia"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.few": {
+    "message": "`{count}` **kanałów** do usunięcia"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.many": {
+    "message": "`{count}` **kanałów** do usunięcia"
+  },
+  "mockup.v2.backup.preview.lines.channelsDeleted.other": {
+    "message": "`{count}` **kanałów** do usunięcia"
+  },
+  "mockup.v2.backup.strict.confirm": {
+    "message": "Potwierdź"
+  },
+  "mockup.v2.backup.sample.category": {
+    "message": "Społeczność"
+  },
+  "mockup.v2.backup.sample.general": {
+    "message": "ogólne"
+  },
+  "mockup.v2.backup.sample.news": {
+    "message": "ogłoszenia"
+  },
+  "mockup.v2.backup.sample.role": {
+    "message": "Członek"
+  },
+  "mockup.v2.backup.sample.event": {
+    "message": "turniej"
+  },
+  "mockup.v2.backup.sample.rules": {
+    "message": "zasady"
+  },
+  "mockup.v2.backup.sample.name": {
+    "message": "Przed wydarzeniem"
+  },
+  "mockup.v2.backup.sample.from": {
+    "message": "14/12 18:00"
   }
 }

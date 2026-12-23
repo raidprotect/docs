@@ -21,6 +21,8 @@ export type ModalItem =
 export interface ModalData {
   title: string;
   items: ModalItem[];
+  /* Écran ou action lancé par « Envoyer » (rien : la modale se ferme). */
+  submit?: string;
 }
 
 function Input({ input }: { input: ModalInput }) {
@@ -76,7 +78,7 @@ function Input({ input }: { input: ModalInput }) {
   }
 }
 
-export default function DiscordModal({ modal, onClose }: { modal: ModalData; onClose?: () => void }) {
+export default function DiscordModal({ modal, onClose, onSubmit }: { modal: ModalData; onClose?: () => void; onSubmit?: () => void }) {
   return (
     <div className={styles.modal} role="dialog" aria-label={modal.title} data-search-ignore>
       <div className={styles.header}>
@@ -106,7 +108,7 @@ export default function DiscordModal({ modal, onClose }: { modal: ModalData; onC
       </div>
       <div className={styles.footer}>
         <button type="button" className={styles.cancel} onClick={onClose}>{translate({ id: "mockup.modal.cancel", message: "Annuler" })}</button>
-        <button type="button" className={styles.submit} onClick={onClose}>{translate({ id: "mockup.modal.submit", message: "Envoyer" })}</button>
+        <button type="button" className={styles.submit} onClick={onSubmit ?? onClose}>{translate({ id: "mockup.modal.submit", message: "Envoyer" })}</button>
       </div>
     </div>
   );

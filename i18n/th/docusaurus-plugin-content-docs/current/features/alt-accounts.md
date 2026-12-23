@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **บัญชีซ้ำ** ช่วยให้ทีมของคุณระบุได้ว่าบัญชี Discord หลายบัญชีเป็นของคนคนเดียวกัน [บทลงโทษ](./sanctions.mdx)ของบัญชีหนึ่งจึงขยายไปยังบัญชีอื่นด้วย สมาชิกที่ถูกแบนจะกลับเข้ามาด้วยบัญชีที่สองเพื่อเลี่ยงบทลงโทษไม่ได้อีก
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 บัญชีซ้ำเป็นส่วนหนึ่งของ **Identity Update** ที่อยู่ระหว่างการทดลอง และใช้ได้แล้วในเวอร์ชันเบต้า
-:::
+
+</ExperimentCard>
 
 ## ❓ ทำงานอย่างไร {#working}
 

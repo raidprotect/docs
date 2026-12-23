@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Her finner du den detaljerte listen over endringene som er gjort i RaidProtect.
 
+## 3.17.0 Backup Update (23.12.2026) {#3-17-0}
+
+På dag 23 i adventskalenderen beholder RaidProtect en automatisk sikkerhetskopi av serveren din og kan angre bestemte endringer.
+
+- [Automatisk sikkerhetskopi](./features/backup.md#automatic): RaidProtect beholder tilstanden til serveren fra for 2 dager siden, uten at du slår noe på. Den teller ikke med i grensen din og venter på deg hvis RaidProtect blir kastet ut.
+- [Gå tilbake i tid](./features/backup.md#undo): merk endringene som skal angres, så røres ikke resten av serveren. En forhåndsvisning viser først hva som kommer til å endres, opptil 500 endringer om gangen.
+- [Filtre](./features/backup.md#undo-filters) etter medlem, periode og type, som kan kombineres. Etter en kapret konto merkes [alt medlemmet har endret](./features/backup.md#undo-member) med ett klikk.
+- Endringene beholdes selv om serverloggene ikke er slått på.
+- [Innstillinger i RaidProtect](./features/backup.md#rewire): de følger med kanaler og roller som opprettes på nytt.
+- [Historikk](./features/backup.md#history): den viser også tilbakegangene.
+- [30 dager](./features/backup.md#automatic) med automatisk sikkerhetskopi og tilbakegang, i stedet for 2, og raskere gjenopprettinger <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Lenker (22.12.2026) {#3-16-0}
 
 På dag 22 i adventskalenderen kontrollerer RaidProtect lenkene medlemmene dine poster.
@@ -248,9 +260,11 @@ Siden 1. desember har vi lansert én nyhet per dag: det er RaidProtects adventsk
 
 ## Identity Update <span className="badge-experiment">Utprøving</span> {#identity-update}
 
-:::info Utprøving
+<ExperimentCard title="Identity Update">
+
 Identity Update er under utprøving og allerede tilgjengelig i beta. Innholdet kan fortsatt endre seg.
-:::
+
+</ExperimentCard>
 
 - Ny kommando [`/alt`](./features/alt-accounts.md#alt) og [doble kontoer](./features/alt-accounts.md): koble sammen kontoene til én og samme person, velg hovedkontoen, og sanksjonene (utestengelse, utkastelse, mute, jail, timeout, softban) utvides til de koblede kontoene. Oppheves sanksjonen for én, oppheves den for alle. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Sanksjoner for koblede kontoer](./features/alt-accounts.md#modes) kan stilles inn per type, med en **Felle**-modus og en [omgåelsessanksjon](./features/alt-accounts.md#evasion) for den koblede kontoen som kommer inn eller skriver mens sanksjonen pågår.

@@ -110,9 +110,11 @@ Jäsen voi pyytää vahvistustietojensa poistamista osoitteesta [privacy@raidpro
 
 Sinulle näytetään vain oman palvelimesi tilit: muista palvelimista ei kerrota mitään. Luottamus, jonka jälkeen tiimi saa hälytyksen, ja luottamus, jonka jälkeen captcha linkittää itse, säädetään [kaksoistilihälytyksissä](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Kaksoistilien havaitseminen kuuluu **Identity Updateen**, joka on kokeiluvaiheessa: se ei ole vielä käytettävissä kaikilla palvelimilla.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Captchan määrittäminen {#config}
 

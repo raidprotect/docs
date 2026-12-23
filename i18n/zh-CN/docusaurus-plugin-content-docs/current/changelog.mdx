@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 查看 RaidProtect 所有更新的详细列表。
 
+## 3.17.0 Backup Update（2026/12/23） {#3-17-0}
+
+在降临节日历的第 23 天，RaidProtect 会保留您服务器的自动备份，并且能撤销特定的更改。
+
+- [自动备份](./features/backup.md#automatic)：RaidProtect 会保留服务器 2 天前的状态，无需启用任何设置。它不计入您的备份数量上限，如果 RaidProtect 被踢出，它会一直等着您。
+- [回退](./features/backup.md#undo)：勾选要撤销的更改，服务器的其余部分不会受到影响。预览会先显示将要发生的更改，一次最多 500 项更改。
+- 按成员、时间段和类型[筛选](./features/backup.md#undo-filters)，可以组合使用。账号被盗之后，[该成员做出的所有更改](./features/backup.md#undo-member)会一次性被勾选。
+- 即使没有启用服务器日志，这些更改也会被保存。
+- [RaidProtect 的设置](./features/backup.md#rewire)：它们会跟随被重新创建的频道和身份组。
+- [历史记录](./features/backup.md#history)：也会显示回退。
+- 自动备份和回退最多可回溯 [30 天](./features/backup.md#automatic)，而不是 2 天，恢复也更快 <span className="badge-premium">Premium</span>
+
 ## 3.16.0 链接（2026/12/22） {#3-16-0}
 
 在降临节日历的第 22 天，RaidProtect 开始检查您的成员发布的链接。
@@ -248,9 +260,11 @@ Logging Update 在 Premium 服务器上完成公开测试后，现已面向所�
 
 ## Identity Update <span className="badge-experiment">试验中</span> {#identity-update}
 
-:::info 试验中
+<ExperimentCard title="Identity Update">
+
 Identity Update 处于试验阶段，目前已可在测试版中使用。其内容仍可能变动。
-:::
+
+</ExperimentCard>
 
 - 新增 [`/alt`](./features/alt-accounts.md#alt) 命令和[多账号](./features/alt-accounts.md)功能：关联同一个人的多个账号，指定其主账号，该成员的处罚（封禁、踢出、禁言、监禁、超时、软封禁）会扩展到所有关联账号。解除其中一个账号的处罚，所有账号的处罚都会随之解除。 <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [关联账号的处罚](./features/alt-accounts.md#modes)可按类型设置，提供**陷阱**模式，以及针对在处罚期间加入或发言的关联账号的[规避处罚](./features/alt-accounts.md#evasion)。

@@ -110,9 +110,11 @@ Con l'[Identity Update](./alt-accounts.md), l'Activity individua anche i nuovi a
 
 Ti vengono mostrati solo gli account del tuo server: non viene detto nulla degli altri server. La fiducia a partire dalla quale il team viene avvisato, e quella a partire dalla quale il captcha collega da solo, si impostano negli [avvisi di doppio account](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 L'individuazione dei doppi account fa parte dell'**Identity Update**, in fase di sperimentazione: non è ancora disponibile su tutti i server.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Come configurare il captcha? {#config}
 

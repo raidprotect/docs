@@ -6,6 +6,18 @@ import SuggestionLink from '@site/src/components/SuggestionLink';
 
 Podrobný seznam změn, které byly v RaidProtectu provedeny.
 
+## 3.17.0 Backup Update (23. 12. 2026) {#3-17-0}
+
+Ve 23. dni adventního kalendáře RaidProtect uchovává automatickou zálohu vašeho serveru a umí vrátit konkrétní změny.
+
+- [Automatická záloha](./features/backup.md#automatic): RaidProtect uchovává stav serveru před 2 dny, bez ničeho k zapnutí. Nepočítá se do vašeho limitu a čeká na vás, pokud je RaidProtect vyhozen.
+- [Vrácení změn](./features/backup.md#undo): zaškrtněte změny, které se mají vrátit, a zbytek serveru se nehne. Náhled nejdřív ukáže, co se změní, nejvýše 500 změn najednou.
+- [Filtry](./features/backup.md#undo-filters) podle člena, období a typu, které se kombinují. Po napadení účtu se [všechno, co člen změnil](./features/backup.md#undo-member), zaškrtne najednou.
+- Změny se uchovávají, i když nemáte zapnuté logy serveru.
+- [Nastavení RaidProtectu](./features/backup.md#rewire): přizpůsobí se znovu vytvořeným kanálům a rolím.
+- [Historie](./features/backup.md#history): ukazuje i vrácení změn.
+- [30 dní](./features/backup.md#automatic) automatické zálohy a vracení změn místo 2 a rychlejší obnovy <span className="badge-premium">Premium</span>
+
 ## 3.16.0 Odkazy (22. 12. 2026) {#3-16-0}
 
 Ve 22. dni adventního kalendáře RaidProtect kontroluje odkazy, které posílají vaši členové.
@@ -248,9 +260,11 @@ Od 1. prosince vydáváme jednu novinku denně: to je adventní kalendář Raid
 
 ## Identity Update <span className="badge-experiment">Experiment</span> {#identity-update}
 
-:::info Experiment
+<ExperimentCard title="Identity Update">
+
 Identity Update je v experimentu a už je dostupný v betě. Jeho obsah se může ještě změnit.
-:::
+
+</ExperimentCard>
 
 - Nový příkaz [`/alt`](./features/alt-accounts.md#alt) a [dvojité účty](./features/alt-accounts.md): propojte účty téže osoby, zvolte její hlavní účet a její sankce (ban, vyhození, mute, jail, timeout, softban) se rozšíří na propojené účty. Zrušení sankce u jednoho ji zruší u všech. <SuggestionLink id="404" /> <SuggestionLink id="263" />
 - [Sankce propojených účtů](./features/alt-accounts.md#modes) lze nastavit podle typu, s režimem **Past** a [sankcí za obcházení](./features/alt-accounts.md#evasion) pro propojený účet, který přijde nebo píše během sankce.
