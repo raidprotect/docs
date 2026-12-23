@@ -15,10 +15,10 @@ Raid, akun staf yang diretas, atau salah klik? Dengan `/backup`, kamu mengembali
 
 ## ❓ Bagaimana cara kerjanya? {#working}
 
-RaidProtect menyimpan dua hal untukmu, tanpa perlu mengaktifkan apa pun:
+RaidProtect menyimpan dua hal untukmu:
 
-- **Keadaan server** 2 hari lalu: itulah [cadangan otomatis](#automatic).
-- **Setiap perubahan sejak saat itu**, lengkap dengan pelakunya dan tanggalnya: itulah yang memungkinkanmu [mengurungkan perubahan](#undo).
+- **Keadaan server** 2 hari lalu: itulah [cadangan otomatis](#automatic). Cadangan ini dimulai sejak `/backup` pertamamu.
+- **Setiap perubahan sejak saat itu**, lengkap dengan pelakunya dan tanggalnya: itulah yang memungkinkanmu [mengurungkan perubahan](#undo). Tidak ada yang perlu diaktifkan.
 
 Kamu bisa menambahkan cadangan buatanmu sendiri. RaidProtect tidak pernah memulihkan apa pun sendiri: sebuah **pratinjau** menunjukkan apa yang akan berubah, dan tidak ada yang bergerak sebelum kamu mengonfirmasi.
 
@@ -48,17 +48,20 @@ Klik "**Buka**" untuk melihat isi sebuah cadangan, dan apa yang berubah di serve
 
 Ada satu per server. Cadangan ini maju setiap hari, supaya kamu selalu punya keadaan terbaru, bahkan jika belum pernah membuat cadangan.
 
+**Buka `/backup` sekali sekarang juga**: itulah yang memulainya.
+
 | | Tanpa Premium | <PremiumTag /> |
 | --- | --- | --- |
 | Kamu bisa mundur sampai | 2 hari | 30 hari |
 
 - Cadangan ini tidak dihitung dalam batas cadanganmu.
-- Jika RaidProtect dikeluarkan saat raid, kamu menemukannya kembali saat mengundangnya lagi.
+- Jika RaidProtect dikeluarkan saat raid, kamu menemukannya kembali saat mengundangnya lagi. Ini hanya berlaku jika `/backup` sudah pernah dibuka sebelumnya.
+- Meski baru pertama kali dibuka setelah raid, cadangan ini tetap menampilkan server sebelum perubahan 2 hari terakhir (30 dengan Premium).
 
 <details>
 <summary>Kenapa menu menampilkan "Sedang disiapkan"?</summary>
 
-Kamu baru saja menambahkan RaidProtect: bot sedang menyimpan servermu untuk pertama kalinya. Perubahan yang terjadi selama itu sudah tersimpan. Cadangan mulai maju setelah 2 hari (atau 30 hari) berlalu.
+RaidProtect sedang membaca servermu, tepat setelah `/backup` dibuka untuk pertama kalinya. Tunggu beberapa saat, lalu buka menunya lagi.
 
 </details>
 

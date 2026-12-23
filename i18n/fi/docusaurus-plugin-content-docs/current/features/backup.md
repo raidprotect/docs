@@ -15,10 +15,10 @@ Raid, kaapattu tiimitili vai vahinko? Komennolla `/backup` palautat palvelimesi 
 
 ## ❓ Miten tämä toimii? {#working}
 
-RaidProtect säilyttää puolestasi kaksi asiaa, eikä mitään tarvitse ottaa käyttöön:
+RaidProtect säilyttää puolestasi kaksi asiaa:
 
-- **Palvelimen tilan** 2 päivän takaa: se on [automaattinen varmuuskopio](#automatic).
-- **Jokaisen muutoksen sen jälkeen**, tekijän ja päivämäärän kanssa: näin voit [palata ajassa taaksepäin](#undo).
+- **Palvelimen tilan** 2 päivän takaa: se on [automaattinen varmuuskopio](#automatic). Se alkaa ensimmäisestä `/backup`-komennostasi.
+- **Jokaisen muutoksen sen jälkeen**, tekijän ja päivämäärän kanssa: näin voit [palata ajassa taaksepäin](#undo). Mitään ei tarvitse ottaa käyttöön.
 
 Voit lisätä omia varmuuskopioita. RaidProtect ei koskaan palauta mitään omin päin: **esikatselu** näyttää, mikä muuttuu, eikä mikään liiku ennen kuin olet vahvistanut.
 
@@ -48,17 +48,20 @@ Napsauta ”**Avaa**”, niin näet, mitä varmuuskopio sisältää ja mikä pal
 
 Jokaisella palvelimella on yksi. Se etenee joka päivä, jotta sinulla on aina tuore tila saatavilla, vaikka et olisi koskaan luonut varmuuskopiota.
 
+**Avaa `/backup` kerran jo nyt**: se käynnistää varmuuskopion.
+
 | | Ilman Premiumia | <PremiumTag /> |
 | --- | --- | --- |
 | Voit palata taaksepäin | 2 päivää | 30 päivää |
 
 - Se ei kuulu varmuuskopioiden rajaasi.
-- Jos RaidProtect potkitaan pois raidin aikana, löydät sen uudelleen kutsuessasi botin takaisin.
+- Jos RaidProtect potkitaan pois raidin aikana, löydät sen uudelleen kutsuessasi botin takaisin. Tämä toimii vain, jos `/backup` on jo avattu kerran.
+- Vaikka se avattaisiin ensimmäisen kerran vasta raidin jälkeen, se näyttää silti palvelimen ennen viimeisten 2 päivän muutoksia (30 Premiumilla).
 
 <details>
 <summary>Miksi valikossa lukee ”Valmisteilla”?</summary>
 
-Olet juuri lisännyt RaidProtectin: se tallentaa palvelimesi ensimmäistä kertaa. Sillä välin tehdyt muutokset on jo tallennettu. Varmuuskopio alkaa edetä, kun nuo 2 päivää (tai 30 päivää) ovat kuluneet.
+RaidProtect lukee palvelintasi heti sen jälkeen, kun `/backup` on avattu ensimmäisen kerran. Odota hetki ja avaa valikko sitten uudelleen.
 
 </details>
 

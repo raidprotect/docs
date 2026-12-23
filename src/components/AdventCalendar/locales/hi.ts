@@ -233,7 +233,7 @@ const locale: AdventLocale = {
       emoji: '1398382711457976494',
       title: "अपने सर्वर में पीछे लौटें",
       items: [
-        "एक [ऑटोमैटिक बैकअप](/docs/features/backup#automatic) बिना कुछ चालू किए 2 दिन पहले की सर्वर स्थिति रखता है (Premium के साथ 30 दिन)।",
+        "एक [ऑटोमैटिक बैकअप](/docs/features/backup#automatic) 2 दिन पहले की सर्वर स्थिति रखता है (Premium के साथ 30 दिन)। यह आपके पहले `/backup` से शुरू होता है।",
         "[पीछे लौटने](/docs/features/backup#undo) से सिर्फ़ वही बदलाव पलटें जो आप चुनते हैं।",
         "हैक हुआ अकाउंट? मेंबर चुनें, और [उसके किए सारे बदलाव](/docs/features/backup#undo-member) पहले से टिक हैं।",
         "[अवधि या प्रकार से](/docs/features/backup#undo-filters) भी फ़िल्टर करें, जैसे 14/12 18:00 या सिर्फ़ रोल।",

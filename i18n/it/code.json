@@ -9853,7 +9853,7 @@
     "message": "Nessuna modifica rilevata negli ultimi 2 giorni"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Sempre disponibile senza fare nulla: RaidProtect conserva lo stato del server di 2 giorni fa, poi ogni modifica fatta da allora, che sa annullare una alla volta o membro per membro. {premium} Con il premium, 30 giorni."
+    "message": "RaidProtect conserva lo stato del server di 2 giorni fa, poi ogni modifica fatta da allora, che sa annullare una alla volta o membro per membro. {premium} Con il premium, 30 giorni."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Chi può ripristinare"

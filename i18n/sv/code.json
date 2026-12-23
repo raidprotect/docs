@@ -9853,7 +9853,7 @@
     "message": "Inga ändringar upptäckta de senaste 2 dagarna"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Alltid där utan att du gör något: RaidProtect sparar serverns tillstånd för 2 dagar sedan, sedan varje ändring som gjorts därefter, och kan ångra dem en i taget eller medlem för medlem. {premium} Med premium: 30 dagar."
+    "message": "RaidProtect sparar serverns tillstånd för 2 dagar sedan, sedan varje ändring som gjorts därefter, och kan ångra dem en i taget eller medlem för medlem. {premium} Med premium: 30 dagar."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Vem kan återställa"

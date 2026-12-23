@@ -233,7 +233,7 @@ const locale: AdventLocale = {
       emoji: '1398382711457976494',
       title: "Gehen Sie auf Ihrem Server zurück",
       items: [
-        "Ein [automatisches Backup](/docs/features/backup#automatic) hält den Zustand des Servers von vor 2 Tagen fest, ohne dass Sie etwas aktivieren (30 Tage mit Premium).",
+        "Ein [automatisches Backup](/docs/features/backup#automatic) hält den Zustand des Servers von vor 2 Tagen fest (30 Tage mit Premium). Es startet mit Ihrem ersten `/backup`.",
         "Mit dem [Rückgängigmachen](/docs/features/backup#undo) nehmen Sie nur die Änderungen zurück, die Sie auswählen.",
         "Ein gehacktes Konto? Wählen Sie das Mitglied, und [alles, was es geändert hat](/docs/features/backup#undo-member), ist schon angehakt.",
         "Filtern Sie auch [nach Zeitraum oder Typ](/docs/features/backup#undo-filters), etwa „gestern 18 Uhr“ oder nur die Rollen.",

@@ -9853,7 +9853,7 @@
     "message": "Nicio modificare observată în ultimele 2 zile"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Mereu acolo, fără să faci nimic: RaidProtect păstrează starea serverului de acum 2 zile, apoi fiecare modificare făcută de atunci, pe care o poate anula una câte una sau membru cu membru. {premium} Cu premium, 30 zile."
+    "message": "RaidProtect păstrează starea serverului de acum 2 zile, apoi fiecare modificare făcută de atunci, pe care o poate anula una câte una sau membru cu membru. {premium} Cu premium, 30 zile."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Cine poate restaura"

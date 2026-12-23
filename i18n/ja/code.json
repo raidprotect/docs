@@ -9853,7 +9853,7 @@
     "message": "過去 2 日間に検出された変更はありません"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "何もしなくても保存されています。RaidProtect は 2 日前のサーバーの状態と、それ以降のすべての変更を保持し、1 件ずつまたはメンバー単位で元に戻せます。{premium} プレミアムなら 30 日分です。"
+    "message": "RaidProtect は 2 日前のサーバーの状態と、それ以降のすべての変更を保持し、1 件ずつまたはメンバー単位で元に戻せます。{premium} プレミアムなら 30 日分です。"
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "復元できる人"

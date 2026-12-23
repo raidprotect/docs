@@ -233,7 +233,7 @@ const locale: AdventLocale = {
       emoji: '1398382711457976494',
       title: "ย้อนกลับในเซิร์ฟเวอร์ของคุณ",
       items: [
-        "[การสำรองอัตโนมัติ](/docs/features/backup#automatic)เก็บสถานะเซิร์ฟเวอร์เมื่อ 2 วันก่อน โดยไม่ต้องเปิดใช้อะไร (30 วันกับ Premium)",
+        "[การสำรองอัตโนมัติ](/docs/features/backup#automatic)เก็บสถานะเซิร์ฟเวอร์เมื่อ 2 วันก่อน (30 วันกับ Premium) เริ่มตั้งแต่ `/backup` ครั้งแรกของคุณ",
         "ด้วย[การย้อนกลับ](/docs/features/backup#undo) ย้อนเฉพาะการเปลี่ยนแปลงที่คุณเลือก",
         "บัญชีถูกแฮ็ก? เลือกสมาชิก แล้ว[ทุกอย่างที่เขาเปลี่ยน](/docs/features/backup#undo-member)จะถูกติ๊กไว้แล้ว",
         "กรอง[ตามช่วงเวลาหรือประเภท](/docs/features/backup#undo-filters)ได้ด้วย เช่น yesterday 6pm หรือเฉพาะบทบาท",

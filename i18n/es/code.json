@@ -9853,7 +9853,7 @@
     "message": "Ningún cambio detectado en los últimos 2 días"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Siempre disponible sin hacer nada: RaidProtect guarda el estado del servidor de hace 2 días y, después, cada cambio hecho desde entonces, que sabe deshacer uno a uno o miembro a miembro. {premium} Con premium, 30 días."
+    "message": "RaidProtect guarda el estado del servidor de hace 2 días y, después, cada cambio hecho desde entonces, que sabe deshacer uno a uno o miembro a miembro. {premium} Con premium, 30 días."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Quién puede restaurar"

@@ -15,10 +15,10 @@ Een raid, een gekaapt staffaccount of een verkeerde handeling? Met `/backup` zet
 
 ## ❓ Hoe werkt het? {#working}
 
-RaidProtect bewaart twee dingen voor je, zonder dat je iets hoeft in te schakelen:
+RaidProtect bewaart twee dingen voor je:
 
-- **De staat van de server** van 2 dagen geleden: dat is de [automatische back-up](#automatic).
-- **Elke wijziging sindsdien**, met de dader en de datum: daarmee kun je [terugdraaien](#undo).
+- **De staat van de server** van 2 dagen geleden: dat is de [automatische back-up](#automatic). Hij start bij je eerste `/backup`.
+- **Elke wijziging sindsdien**, met de dader en de datum: daarmee kun je [terugdraaien](#undo). Je hoeft niets in te schakelen.
 
 Daar kun je je eigen back-ups aan toevoegen. RaidProtect herstelt nooit uit zichzelf iets: een **voorbeeld** toont wat er gaat veranderen, en er gebeurt niets voordat je bevestigt.
 
@@ -48,17 +48,20 @@ Klik op “**Openen**” om te zien wat een back-up bevat en wat er sindsdien op
 
 Er is er één per server. Hij schuift elke dag op, zodat je altijd een recente staat bij de hand hebt, ook als je nooit een back-up hebt gemaakt.
 
+**Open `/backup` nu één keer**: daarmee start hij.
+
 | | Zonder Premium | <PremiumTag /> |
 | --- | --- | --- |
 | Je kunt teruggaan tot | 2 dagen | 30 dagen |
 
 - Hij telt niet mee voor je limiet van back-ups.
-- Als RaidProtect tijdens een raid wordt gekickt, vind je hem terug zodra je de bot opnieuw uitnodigt.
+- Als RaidProtect tijdens een raid wordt gekickt, vind je hem terug zodra je de bot opnieuw uitnodigt. Dat werkt alleen als `/backup` al een keer was geopend.
+- Als je hem pas na een raid voor het eerst opent, toont hij toch de server van vóór de wijzigingen van de laatste 2 dagen (30 met Premium).
 
 <details>
 <summary>Waarom staat er “Wordt voorbereid” in het menu?</summary>
 
-Je hebt RaidProtect net toegevoegd: de bot legt je server voor het eerst vast. De wijzigingen in de tussentijd worden al bewaard. De back-up begint op te schuiven zodra de 2 dagen (of 30 dagen) voorbij zijn.
+RaidProtect leest je server, vlak nadat `/backup` voor het eerst is geopend. Wacht even en open het menu daarna opnieuw.
 
 </details>
 

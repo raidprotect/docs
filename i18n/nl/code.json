@@ -9853,7 +9853,7 @@
     "message": "Geen wijzigingen gevonden in de afgelopen 2 dagen"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Altijd beschikbaar, zonder iets te doen: RaidProtect bewaart de staat van de server van 2 dagen geleden, plus elke wijziging sindsdien, die het één voor één of lid voor lid ongedaan kan maken. {premium} Met premium 30 dagen."
+    "message": "RaidProtect bewaart de staat van de server van 2 dagen geleden, plus elke wijziging sindsdien, die het één voor één of lid voor lid ongedaan kan maken. {premium} Met premium 30 dagen."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Wie kan herstellen"

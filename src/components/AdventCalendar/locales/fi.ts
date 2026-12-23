@@ -233,7 +233,7 @@ const locale: AdventLocale = {
       emoji: '1398382711457976494',
       title: "Palaa ajassa taaksepäin palvelimellasi",
       items: [
-        "[Automaattinen varmuuskopio](/docs/features/backup#automatic) säilyttää palvelimen tilan 2 päivän takaa, eikä mitään tarvitse ottaa käyttöön (30 päivää Premiumilla).",
+        "[Automaattinen varmuuskopio](/docs/features/backup#automatic) säilyttää palvelimen tilan 2 päivän takaa (30 päivää Premiumilla). Se alkaa ensimmäisestä `/backup`-komennostasi.",
         "[Ajassa taaksepäin palaamalla](/docs/features/backup#undo) perut vain valitsemasi muutokset.",
         "Kaapattu tili? Valitse jäsen, niin [kaikki hänen tekemänsä muutokset](/docs/features/backup#undo-member) on jo valittu.",
         "Suodata myös [ajanjakson tai tyypin mukaan](/docs/features/backup#undo-filters), kuten ”eilen 18:00” tai vain roolit.",

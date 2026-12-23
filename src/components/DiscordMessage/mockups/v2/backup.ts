@@ -261,7 +261,7 @@ export function useBackupPart(): Part {
         openButton("backupAuto"),
         t(
           "backup.menu.auto.hintUndoFree",
-          "Toujours là sans rien faire : RaidProtect garde l'état du serveur d'il y a 2 jours, puis chaque changement fait depuis, qu'il sait défaire un par un ou membre par membre. {premium} Avec premium, 30 jours."
+          "RaidProtect garde l'état du serveur d'il y a 2 jours, puis chaque changement fait depuis, qu'il sait défaire un par un ou membre par membre. {premium} Avec premium, 30 jours."
         ).replace("{premium}", i("iconPremium"))
       ),
       sep(),

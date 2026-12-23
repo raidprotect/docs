@@ -233,7 +233,7 @@ const locale: AdventLocale = {
       emoji: '1398382711457976494',
       title: "Poništite promjene na svom poslužitelju",
       items: [
-        "[Automatska sigurnosna kopija](/docs/features/backup#automatic) čuva stanje poslužitelja od prije 2 dana, bez ičega za uključiti (30 dana uz Premium).",
+        "[Automatska sigurnosna kopija](/docs/features/backup#automatic) čuva stanje poslužitelja od prije 2 dana (30 dana uz Premium). Pokreće se vašim prvim `/backup`.",
         "Uz [povratak na prethodno stanje](/docs/features/backup#undo) poništavate samo promjene koje odaberete.",
         "Preuzet račun? Odaberite člana, a [sve što je promijenio](/docs/features/backup#undo-member) već je označeno.",
         "Filtrirajte i [po razdoblju ili vrsti](/docs/features/backup#undo-filters), na primjer `14/12 18:00` ili samo uloge.",

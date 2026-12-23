@@ -9853,7 +9853,7 @@
     "message": "Per paskutines 2 d. pakeitimų nepastebėta"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Visada paruošta, nieko nedarant: RaidProtect laiko serverio būseną prieš 2 d., o po to ir kiekvieną nuo tada padarytą pakeitimą, kurį gali atšaukti po vieną arba pagal narį. {premium} Su premium, 30 d."
+    "message": "RaidProtect laiko serverio būseną prieš 2 d., o po to ir kiekvieną nuo tada padarytą pakeitimą, kurį gali atšaukti po vieną arba pagal narį. {premium} Su premium, 30 d."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Kas gali atkurti"

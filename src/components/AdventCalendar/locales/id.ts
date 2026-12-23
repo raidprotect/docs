@@ -233,7 +233,7 @@ const locale: AdventLocale = {
       emoji: '1398382711457976494',
       title: "Mundur ke belakang di servermu",
       items: [
-        "Sebuah [cadangan otomatis](/docs/features/backup#automatic) menyimpan keadaan server 2 hari lalu, tanpa perlu mengaktifkan apa pun (30 hari dengan Premium).",
+        "Sebuah [cadangan otomatis](/docs/features/backup#automatic) menyimpan keadaan server 2 hari lalu (30 hari dengan Premium). Cadangan ini dimulai sejak `/backup` pertamamu.",
         "Dengan [pengurungan perubahan](/docs/features/backup#undo), batalkan hanya perubahan yang kamu pilih.",
         "Akun diretas? Pilih anggotanya, dan [semua yang dia ubah](/docs/features/backup#undo-member) sudah tercentang.",
         "Filter juga [menurut periode atau jenis](/docs/features/backup#undo-filters), seperti 14/12 18:00 atau hanya peran.",

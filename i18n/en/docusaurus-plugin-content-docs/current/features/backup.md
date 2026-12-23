@@ -15,10 +15,10 @@ A raid, a hacked staff account or a wrong move? With `/backup`, you put your ser
 
 ## ❓ How does it work? {#working}
 
-RaidProtect keeps two things for you, with nothing to enable:
+RaidProtect keeps two things for you:
 
-- **The state of the server** from 2 days ago: this is the [automatic backup](#automatic).
-- **Every change made since**, with its author and date: this is what lets you [roll back](#undo).
+- **The state of the server** from 2 days ago: this is the [automatic backup](#automatic). It starts with your first `/backup`.
+- **Every change made since**, with its author and date: this is what lets you [roll back](#undo). There is nothing to enable.
 
 You can add your own backups. RaidProtect never restores anything on its own: a **preview** shows what is going to change, and nothing moves until you confirm.
 
@@ -48,17 +48,20 @@ Click "**Open**" to see what a backup contains, and what has changed on the serv
 
 There is one per server. It moves forward every day, so you always have a recent state at hand, even if you never created a backup.
 
+**Open `/backup` once now**: that is what starts it.
+
 | | Without Premium | <PremiumTag /> |
 | --- | --- | --- |
 | You can go back | 2 days | 30 days |
 
 - It does not count toward your backup limit.
-- If RaidProtect is kicked during a raid, you find it again when you reinvite the bot.
+- If RaidProtect is kicked during a raid, you find it again when you reinvite the bot. This only works if `/backup` had already been opened once.
+- Opened for the first time after a raid, it still shows the server from before the changes of the last 2 days (30 with Premium).
 
 <details>
 <summary>Why does the menu show "Being prepared"?</summary>
 
-You have just added RaidProtect: it is saving your server for the first time. The changes made in the meantime are already kept. The backup starts moving forward once the 2 days (or 30 days) have passed.
+RaidProtect is reading your server, right after `/backup` was opened for the first time. Wait a few moments, then open the menu again.
 
 </details>
 

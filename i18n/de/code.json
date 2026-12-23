@@ -9853,7 +9853,7 @@
     "message": "In den letzten 2 Tagen wurde keine Änderung erfasst"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Immer da, ganz ohne Zutun: RaidProtect hält den Zustand des Servers von vor 2 Tagen fest, dazu jede seitdem erfolgte Änderung, die es einzeln oder Mitglied für Mitglied rückgängig machen kann. {premium} Mit Premium 30 Tage."
+    "message": "RaidProtect hält den Zustand des Servers von vor 2 Tagen fest, dazu jede seitdem erfolgte Änderung, die es einzeln oder Mitglied für Mitglied rückgängig machen kann. {premium} Mit Premium 30 Tage."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Wer wiederherstellen kann"

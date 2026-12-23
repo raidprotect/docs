@@ -233,7 +233,7 @@ const locale: AdventLocale = {
       emoji: '1398382711457976494',
       title: "Draai je server terug",
       items: [
-        "Een [automatische back-up](/docs/features/backup#automatic) bewaart de staat van de server van 2 dagen geleden, zonder dat je iets inschakelt (30 dagen met Premium).",
+        "Een [automatische back-up](/docs/features/backup#automatic) bewaart de staat van de server van 2 dagen geleden (30 dagen met Premium). Hij start bij je eerste `/backup`.",
         "Met [terugdraaien](/docs/features/backup#undo) maak je alleen de wijzigingen ongedaan die je kiest.",
         "Een gekaapt account? Kies het lid, en [alles wat het lid heeft veranderd](/docs/features/backup#undo-member) is al aangevinkt.",
         "Filter ook [op periode of type](/docs/features/backup#undo-filters), zoals “gisteren 18:00” of alleen de rollen.",

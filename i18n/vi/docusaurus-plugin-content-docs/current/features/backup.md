@@ -15,10 +15,10 @@ Một cuộc raid, một tài khoản nhân viên bị chiếm quyền hay một
 
 ## ❓ Hoạt động như thế nào? {#working}
 
-RaidProtect giữ hai thứ cho bạn, không cần bật gì cả:
+RaidProtect giữ hai thứ cho bạn:
 
-- **Trạng thái máy chủ** của 2 ngày trước: đó là [bản sao lưu tự động](#automatic).
-- **Mỗi thay đổi đã diễn ra từ đó**, kèm người thực hiện và thời gian: nhờ vậy bạn có thể [hoàn tác thay đổi](#undo).
+- **Trạng thái máy chủ** của 2 ngày trước: đó là [bản sao lưu tự động](#automatic). Bản này bắt đầu từ lần `/backup` đầu tiên của bạn.
+- **Mỗi thay đổi đã diễn ra từ đó**, kèm người thực hiện và thời gian: nhờ vậy bạn có thể [hoàn tác thay đổi](#undo). Không cần bật gì cả.
 
 Bạn có thể thêm các bản sao lưu của riêng mình. RaidProtect không bao giờ tự khôi phục bất cứ thứ gì: một **bản xem trước** cho thấy những gì sẽ thay đổi, và không có gì thay đổi cho đến khi bạn xác nhận.
 
@@ -48,17 +48,20 @@ Nhấp vào “**Mở**” để xem một bản sao lưu chứa gì, và máy c
 
 Mỗi máy chủ có một bản. Nó tiến lên mỗi ngày, để bạn luôn có sẵn một trạng thái gần đây, kể cả khi bạn chưa từng tạo bản sao lưu nào.
 
+**Hãy mở `/backup` một lần ngay bây giờ**: đó là lúc bản sao lưu bắt đầu.
+
 | | Không có Premium | <PremiumTag /> |
 | --- | --- | --- |
 | Bạn có thể quay lại | 2 ngày | 30 ngày |
 
 - Nó không tính vào giới hạn sao lưu của bạn.
-- Nếu RaidProtect bị đuổi trong một cuộc raid, bạn sẽ thấy lại nó khi mời bot trở lại.
+- Nếu RaidProtect bị đuổi trong một cuộc raid, bạn sẽ thấy lại nó khi mời bot trở lại. Điều này chỉ đúng nếu `/backup` đã từng được mở trước đó.
+- Dù được mở lần đầu sau một cuộc raid, nó vẫn cho thấy máy chủ trước những thay đổi của 2 ngày gần nhất (30 với Premium).
 
 <details>
 <summary>Tại sao menu hiển thị “Đang chuẩn bị”?</summary>
 
-Bạn vừa thêm RaidProtect: bot đang ghi lại máy chủ của bạn lần đầu tiên. Những thay đổi diễn ra trong lúc chờ đã được lưu. Bản sao lưu chỉ bắt đầu tiến lên sau khi qua 2 ngày (hoặc 30 ngày).
+RaidProtect đang đọc máy chủ của bạn, ngay sau khi `/backup` được mở lần đầu. Hãy chờ một lát rồi mở lại menu.
 
 </details>
 

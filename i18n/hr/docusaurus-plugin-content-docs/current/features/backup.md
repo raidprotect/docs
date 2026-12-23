@@ -15,10 +15,10 @@ Navala, preuzet račun nekoga iz osoblja ili pogrešan potez? S `/backup` poslu�
 
 ## ❓ Kako to funkcionira? {#working}
 
-RaidProtect za vas čuva dvije stvari, bez ičega za uključiti:
+RaidProtect za vas čuva dvije stvari:
 
-- **Stanje poslužitelja** od prije 2 dana: to je [automatska sigurnosna kopija](#automatic).
-- **Svaku promjenu učinjenu od tada**, s autorom i datumom: zahvaljujući tome možete [poništavati promjene](#undo).
+- **Stanje poslužitelja** od prije 2 dana: to je [automatska sigurnosna kopija](#automatic). Pokreće se vašim prvim `/backup`.
+- **Svaku promjenu učinjenu od tada**, s autorom i datumom: zahvaljujući tome možete [poništavati promjene](#undo). Ništa ne treba uključiti.
 
 Možete dodati vlastite sigurnosne kopije. RaidProtect nikada ništa ne vraća sam: **pregled** pokazuje što će se promijeniti, a ništa se ne mijenja dok ne potvrdite.
 
@@ -48,17 +48,20 @@ Kliknite „**Otvori**“ da biste vidjeli što sigurnosna kopija sadrži i što
 
 Postoji jedna po poslužitelju. Pomiče se svaki dan, da uvijek imate pri ruci svježe stanje, čak i ako nikada niste izradili sigurnosnu kopiju.
 
+**Otvorite `/backup` jednom već sada**: to je pokreće.
+
 | | Bez Premiuma | <PremiumTag /> |
 | --- | --- | --- |
 | Možete se vratiti do | 2 dana | 30 dana |
 
 - Ne ulazi u vaše ograničenje sigurnosnih kopija.
-- Ako RaidProtect bude izbačen tijekom navale, ponovno ćete je pronaći kad ga opet pozovete.
+- Ako RaidProtect bude izbačen tijekom navale, ponovno ćete je pronaći kad ga opet pozovete. To radi samo ako je `/backup` već jednom bio otvoren.
+- Ako je prvi put otvorite tek nakon navale, i dalje prikazuje poslužitelj prije promjena iz posljednja 2 dana (30 uz Premium).
 
 <details>
 <summary>Zašto izbornik prikazuje „U pripremi“?</summary>
 
-Upravo ste dodali RaidProtect: poslužitelj bilježi prvi put. Promjene učinjene u međuvremenu već su sačuvane. Sigurnosna kopija počinje se pomicati kad prođu 2 dana (ili 30 dana).
+RaidProtect čita vaš poslužitelj, odmah nakon prvog otvaranja `/backup`. Pričekajte nekoliko trenutaka, pa ponovno otvorite izbornik.
 
 </details>
 

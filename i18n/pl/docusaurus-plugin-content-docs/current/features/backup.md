@@ -15,10 +15,10 @@ Raid, przejęte konto staffu albo pomyłka? Dzięki `/backup` przywracasz serwer
 
 ## ❓ Jak to działa? {#working}
 
-RaidProtect przechowuje dla Ciebie dwie rzeczy, bez niczego do włączania:
+RaidProtect przechowuje dla Ciebie dwie rzeczy:
 
-- **Stan serwera** sprzed 2 dni: to [automatyczna kopia zapasowa](#automatic).
-- **Każdą zmianę wprowadzoną od tego czasu**, z autorem i datą: dzięki temu możesz [cofać zmiany](#undo).
+- **Stan serwera** sprzed 2 dni: to [automatyczna kopia zapasowa](#automatic). Zaczyna działać od Twojego pierwszego `/backup`.
+- **Każdą zmianę wprowadzoną od tego czasu**, z autorem i datą: dzięki temu możesz [cofać zmiany](#undo). Niczego nie trzeba włączać.
 
 Możesz dodać własne kopie zapasowe. RaidProtect nigdy niczego nie przywraca sam: **podgląd** pokazuje, co się zmieni, a nic się nie rusza, dopóki nie potwierdzisz.
 
@@ -48,17 +48,20 @@ Kliknij „**Otwórz**”, aby zobaczyć, co zawiera kopia zapasowa i co zmieni�
 
 Jest jedna na serwer. Przesuwa się codziennie, aby świeży stan był zawsze pod ręką, nawet jeśli nigdy nie utworzono kopii zapasowej.
 
+**Otwórz `/backup` raz już teraz**: to ją uruchamia.
+
 | | Bez Premium | <PremiumTag /> |
 | --- | --- | --- |
 | Możesz cofnąć się do | 2 dni | 30 dni |
 
 - Nie wlicza się do limitu kopii zapasowych.
-- Jeśli RaidProtect zostanie wyrzucony podczas raidu, odnajdziesz ją po ponownym zaproszeniu bota.
+- Jeśli RaidProtect zostanie wyrzucony podczas raidu, odnajdziesz ją po ponownym zaproszeniu bota. Działa to tylko wtedy, gdy `/backup` było już wcześniej otwarte.
+- Otwarta po raz pierwszy po raidzie, nadal pokazuje serwer sprzed zmian z ostatnich 2 dni (30 z Premium).
 
 <details>
 <summary>Dlaczego menu pokazuje „W przygotowaniu”?</summary>
 
-RaidProtect został dopiero co dodany: zapisuje Twój serwer po raz pierwszy. Zmiany wprowadzone w międzyczasie są już przechowywane. Kopia zapasowa zaczyna się przesuwać, gdy upłyną 2 dni (albo 30 dni).
+RaidProtect odczytuje Twój serwer, zaraz po pierwszym otwarciu `/backup`. Poczekaj chwilę, a potem otwórz menu ponownie.
 
 </details>
 

@@ -9853,7 +9853,7 @@
     "message": "Nijedna promjena u posljednjih 2 dana"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Uvijek tu, bez ikakva truda: RaidProtect čuva stanje poslužitelja od prije 2 dana, zatim svaku promjenu otad, koju zna poništiti jednu po jednu ili član po član. {premium} S premiumom 30 dana."
+    "message": "RaidProtect čuva stanje poslužitelja od prije 2 dana, zatim svaku promjenu otad, koju zna poništiti jednu po jednu ili član po član. {premium} S premiumom 30 dana."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Tko može vraćati"

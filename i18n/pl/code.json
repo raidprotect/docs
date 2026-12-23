@@ -9853,7 +9853,7 @@
     "message": "Brak zmian w ciągu ostatnich 2 dni"
   },
   "mockup.v2.backup.menu.auto.hintUndoFree": {
-    "message": "Zawsze pod ręką, bez żadnych działań: RaidProtect przechowuje stan serwera sprzed 2 dni, a potem każdą zmianę od tego czasu, którą potrafi cofnąć pojedynczo lub członek po członku. {premium} Z premium: 30 dni."
+    "message": "RaidProtect przechowuje stan serwera sprzed 2 dni, a potem każdą zmianę od tego czasu, którą potrafi cofnąć pojedynczo lub członek po członku. {premium} Z premium: 30 dni."
   },
   "mockup.v2.backup.menu.access.name": {
     "message": "Kto może przywracać"

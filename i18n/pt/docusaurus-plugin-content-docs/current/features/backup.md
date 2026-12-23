@@ -15,10 +15,10 @@ Um raid, uma conta da equipe hackeada ou um erro de manipulação? Com `/backup`
 
 ## ❓ Como funciona? {#working}
 
-O RaidProtect guarda duas coisas para você, sem nada para ativar:
+O RaidProtect guarda duas coisas para você:
 
-- **O estado do servidor** de 2 dias atrás: é o [backup automático](#automatic).
-- **Cada alteração feita desde então**, com o autor e a data: é isso que permite [voltar atrás](#undo).
+- **O estado do servidor** de 2 dias atrás: é o [backup automático](#automatic). Ele começa no seu primeiro `/backup`.
+- **Cada alteração feita desde então**, com o autor e a data: é isso que permite [voltar atrás](#undo). Não há nada para ativar.
 
 Você pode adicionar seus próprios backups. O RaidProtect nunca restaura nada por conta própria: uma **prévia** mostra o que vai mudar, e nada se mexe até você confirmar.
 
@@ -48,17 +48,20 @@ Clique em “**Abrir**” para ver o que um backup contém e o que mudou no serv
 
 Há um por servidor. Ele avança todo dia, para você sempre ter um estado recente à mão, mesmo que nunca tenha criado um backup.
 
+**Abra `/backup` uma vez agora mesmo**: é isso que o inicia.
+
 | | Sem Premium | <PremiumTag /> |
 | --- | --- | --- |
 | Você pode voltar até | 2 dias | 30 dias |
 
 - Ele não conta no seu limite de backups.
-- Se o RaidProtect for expulso durante um raid, você o encontra de volta ao convidá-lo de novo.
+- Se o RaidProtect for expulso durante um raid, você o encontra de volta ao convidá-lo de novo. Isso só funciona se `/backup` já tiver sido aberto uma vez.
+- Aberto pela primeira vez depois de um raid, ele ainda mostra o servidor de antes das alterações dos últimos 2 dias (30 com o Premium).
 
 <details>
 <summary>Por que o menu mostra “Em preparação”?</summary>
 
-Você acabou de adicionar o RaidProtect: ele está guardando seu servidor pela primeira vez. As alterações feitas nesse meio-tempo já são mantidas. O backup começa a avançar depois dos 2 dias (ou dos 30 dias).
+O RaidProtect está lendo seu servidor, logo depois da primeira abertura de `/backup`. Espere alguns instantes e abra o menu de novo.
 
 </details>
 

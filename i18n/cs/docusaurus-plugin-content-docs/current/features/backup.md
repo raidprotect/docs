@@ -15,10 +15,10 @@ Nájezd, napadený účet někoho z týmu nebo chybný krok? S `/backup` vrátí
 
 ## ❓ Jak to funguje? {#working}
 
-RaidProtect pro vás uchovává dvě věci, bez ničeho k zapnutí:
+RaidProtect pro vás uchovává dvě věci:
 
-- **Stav serveru** před 2 dny: je to [automatická záloha](#automatic).
-- **Každou změnu provedenou od té doby**, s autorem a datem: díky tomu můžete [vracet změny](#undo).
+- **Stav serveru** před 2 dny: je to [automatická záloha](#automatic). Začíná vaším prvním `/backup`.
+- **Každou změnu provedenou od té doby**, s autorem a datem: díky tomu můžete [vracet změny](#undo). Není třeba nic zapínat.
 
 Můžete přidat vlastní zálohy. RaidProtect nikdy nic neobnovuje sám: **náhled** ukáže, co se změní, a nic se nehne, dokud nepotvrdíte.
 
@@ -48,17 +48,20 @@ Klikněte na „**Otevřít**“ a uvidíte, co záloha obsahuje a co se na serv
 
 Je jedna na server. Posouvá se každý den, abyste měli vždy po ruce čerstvý stav, i když jste nikdy žádnou zálohu nevytvořili.
 
+**Otevřete `/backup` jednou už teď**: tím se spustí.
+
 | | Bez Premium | <PremiumTag /> |
 | --- | --- | --- |
 | Můžete se vrátit až | 2 dny | 30 dní |
 
 - Nepočítá se do vašeho limitu záloh.
-- Pokud je RaidProtect během nájezdu vyhozen, po novém pozvání ji najdete zpět.
+- Pokud je RaidProtect během nájezdu vyhozen, po novém pozvání ji najdete zpět. Funguje to jen tehdy, když už byl `/backup` jednou otevřen.
+- I když ji poprvé otevřete až po nájezdu, ukáže server před změnami z posledních 2 dnů (30 s Premiem).
 
 <details>
 <summary>Proč nabídka ukazuje „Připravuje se“?</summary>
 
-RaidProtect jste právě přidali: ukládá váš server poprvé. Změny provedené mezitím už jsou uchovány. Záloha se začne posouvat, až uplynou 2 dny (nebo 30 dní).
+RaidProtect načítá váš server, hned po prvním otevření `/backup`. Chvíli počkejte a pak nabídku otevřete znovu.
 
 </details>
 
