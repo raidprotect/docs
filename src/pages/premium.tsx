@@ -736,7 +736,7 @@ export default function PremiumPage(): React.ReactNode {
             area: 'beta',
             title: translate({ id: 'premium.feature.beta.title', message: 'Accès anticipé aux nouveautés' }),
             description: translate({ id: 'premium.feature.beta.desc', message: 'Les abonnés reçoivent en avant-première les fonctionnalités en bêta, en ce moment les doubles comptes et les nouvelles logs du serveur : salons, membres, messages, vocal et réactions, avec l\'auteur de chaque action.' }),
-            docsHref: '/docs/beta/features/logs',
+            docsHref: '/docs/features/logs',
         },
     ]
 

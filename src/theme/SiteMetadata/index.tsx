@@ -102,7 +102,6 @@ function useDefaultCanonicalUrl() {
       url: siteUrl,
       baseUrl,
       trailingSlash,
-      customFields: {excludedCanonical},
     },
   } = useDocusaurusContext();
 
@@ -110,28 +109,10 @@ function useDefaultCanonicalUrl() {
   // See https://github.com/facebook/docusaurus/issues/9170
   const {pathname} = useLocation();
 
-  let canonicalPathname = applyTrailingSlash(useBaseUrl(pathname), {
+  const canonicalPathname = applyTrailingSlash(useBaseUrl(pathname), {
     trailingSlash,
     baseUrl,
   });
-
-  // Les pages de la doc bêta (/docs/beta/…, et /<locale>/docs/beta/…) sont
-  // canonicalisées vers leur équivalent stable (/docs/…, servi à la racine de la
-  // version) pour éviter le contenu dupliqué bêta/stable côté SEO. La langue est
-  // préservée. Les chemins listés dans customFields.excludedCanonical (pages
-  // exclusives à la bêta) gardent leur propre canonical.
-  const betaPathRegex = /^(\/(?:en|de|es|pt|it|tr|vi|ja|zh-CN|zh-TW|id|cs|da|hr|lt|hu|nl|no|pl|ro|fi|sv|ko|ru|uk|bg|el|hi|th))?\/docs\/beta(\/|$)/;
-
-  if (
-    betaPathRegex.test(canonicalPathname) &&
-    !(excludedCanonical as string[]).includes(pathname)
-  ) {
-    canonicalPathname = canonicalPathname.replace(
-      betaPathRegex,
-      (_match: string, lang: string | undefined, tail: string) =>
-        `${lang ?? ''}/docs${tail}`,
-    );
-  }
 
   return siteUrl + canonicalPathname;
 }

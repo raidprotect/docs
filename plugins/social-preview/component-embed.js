@@ -477,7 +477,8 @@ module.exports = function injectComponentEmbeds({siteDir, outDir, base, locale, 
     const rel = path.relative(outDir, file).split(path.sep).join('/');
     if (LOCALES.includes(rel.split('/')[0])) continue;
     if (/(^|\/)edit\.html$/.test(rel) || /\/tags\//.test(rel) || /(^|\/)404/.test(rel)) continue;
-    pages.push({rel, kind: 'docs'}); // bêta incluse : non indexée, mais partageable
+    if (rel.startsWith('docs/beta')) continue; // redirections de l'ancienne doc bêta
+    pages.push({rel, kind: 'docs'});
   }
   for (const file of walk(path.join(outDir, 'learn'))) {
     const rel = path.relative(outDir, file).split(path.sep).join('/');
@@ -503,14 +504,7 @@ module.exports = function injectComponentEmbeds({siteDir, outDir, base, locale, 
     const m = meta(r.html);
     if (!m.title) continue;
 
-    // Les pages bêta n'ont pas d'image générée : on reprend celle de la page
-    // stable équivalente, sinon l'image par défaut du site.
-    let image = m.image;
-    const betaTwin = p.rel.match(/^docs\/beta\/(.+)$/);
-    if (betaTwin) {
-      const stable = metaOf(`docs/${betaTwin[1]}`);
-      if (stable && stable.image) image = stable.image;
-    }
+    const image = m.image;
 
     const pageUrl = urlOf(p.rel);
     const onDocs = p.rel === 'docs.html' || p.rel.startsWith('docs/');

@@ -3,10 +3,6 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import type {PluginOptions as SearchOptions} from 'docusaurus-plugin-enhanced-local-search';
 
-import versions from './versions.json';
-
-const lastStableVersion = versions.find((version) => version !== 'beta')
-
 const defaultLocale = 'fr'
 const locales = ['fr', 'en', 'de', 'es', 'pt', 'it', 'tr', 'vi', 'ja', 'zh-CN', 'zh-TW', 'id', 'cs', 'da', 'hr', 'lt', 'hu', 'nl', 'no', 'pl', 'ro', 'fi', 'sv', 'ko', 'ru', 'uk', 'bg', 'el', 'hi', 'th']
 const localePrefixes = locales.filter((locale) => locale !== defaultLocale).join('|')
@@ -350,13 +346,19 @@ export default async function createConfigAsync() {
                     hi: '<strong>🎄 <a href="https://raidprotect.bot/hi/blog/3.7-advent-calendar" data-advent-open>एडवेंट कैलेंडर</a> खुल गया है: क्रिसमस तक हर दिन एक नया फ़ीचर!</strong>',
                     th: '<strong>🎄 <a href="https://raidprotect.bot/th/blog/3.7-advent-calendar" data-advent-open>ปฏิทินเทศกาลอดเวนต์</a>เปิดแล้ว: ฟีเจอร์ใหม่วันละอย่างจนถึงวันคริสต์มาส</strong>'
                 }
-            },
-            excludedCanonical: []
+            }
         },
         clientModules: [require.resolve('./src/clientModules/featureBadges.ts')],
         plugins: [
             require.resolve('./plugins/llms-txt'),
             require.resolve('./plugins/social-preview'),
+            [
+                '@docusaurus/plugin-client-redirects',
+                {
+                    // L'ancienne doc bêta : chaque adresse mène à la même page de la doc.
+                    createRedirects: (path: string) => /^\/docs(\/|$)/.test(path) ? [path.replace('/docs', '/docs/beta')] : undefined,
+                },
+            ],
             [
                 'docusaurus-plugin-enhanced-local-search',
                 {
@@ -689,17 +691,6 @@ export default async function createConfigAsync() {
                         routeBasePath: '/docs',
                         sidebarPath: './sidebars.ts',
                         editUrl: 'https://github.com/raidprotect/docs/tree/master/',
-                        lastVersion: lastStableVersion,
-                        onlyIncludeVersions: ['current', lastStableVersion],
-                        versions: {
-                            current: {
-                                label: 'Bêta 🚧',
-                                path: 'beta'
-                            },
-                            [lastStableVersion]: {
-                                label: `Stable - ${lastStableVersion}`,
-                            }
-                        },
                         admonitions: {
                             keywords: ['note', 'tip', 'info', 'warning', 'danger'],
                             extendDefaults: true
@@ -707,7 +698,6 @@ export default async function createConfigAsync() {
                         breadcrumbs: true,    
                         sidebarCollapsible: true,
                         sidebarCollapsed: false,
-                        editCurrentVersion: false,
                         editLocalizedFiles: true,
                         showLastUpdateAuthor: false,
                         showLastUpdateTime: true,
@@ -725,7 +715,7 @@ export default async function createConfigAsync() {
                     },
                     sitemap: {
                         lastmod: 'date',
-                        ignorePatterns: ['**/beta/**', '/tools/**', '**/tools/**'],
+                        ignorePatterns: ['/tools/**', '**/tools/**'],
                         filename: 'sitemap.xml',
                         changefreq: null,
                         async createSitemapItems(params) {
