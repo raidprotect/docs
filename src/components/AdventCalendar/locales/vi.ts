@@ -229,6 +229,16 @@ const locale: AdventLocale = {
         "Một bảng [`/display`](/docs/features/display#plain) có thể hiển thị không có khung để hòa vào kênh của bạn.",
       ],
     },
+    23: {
+      emoji: '1398382711457976494',
+      title: "Quay lại trạng thái cũ của máy chủ",
+      items: [
+        "[Bản sao lưu tự động](/docs/features/backup#automatic) giữ trạng thái máy chủ của 2 ngày trước, không cần bật gì (30 ngày với Premium).",
+        "Với [hoàn tác thay đổi](/docs/features/backup#undo), bạn chỉ hoàn tác những thay đổi mình chọn.",
+        "Tài khoản bị chiếm quyền? Chọn thành viên đó, và [mọi thứ họ đã thay đổi](/docs/features/backup#undo-member) đã được chọn sẵn.",
+        "Lọc thêm [theo khoảng thời gian hoặc loại](/docs/features/backup#undo-filters), như “hôm qua 18:00” hoặc chỉ các vai trò.",
+      ],
+    },
   },
 };
 

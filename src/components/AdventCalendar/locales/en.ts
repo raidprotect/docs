@@ -229,6 +229,16 @@ const locale: AdventLocale = {
         "A [`/display`](/docs/features/display#plain) panel can be shown without a container, to blend into your channel.",
       ],
     },
+    23: {
+      emoji: '1398382711457976494',
+      title: "Roll back your server",
+      items: [
+        "An [automatic backup](/docs/features/backup#automatic) keeps the state of the server from 2 days ago, with nothing to enable (30 days with Premium).",
+        "With [rolling back](/docs/features/backup#undo), undo only the changes you choose.",
+        "A hacked account? Choose the member, and [everything they changed](/docs/features/backup#undo-member) is already checked.",
+        "Also filter [by period or by type](/docs/features/backup#undo-filters), like “yesterday 6pm” or only roles.",
+      ],
+    },
   },
 };
 

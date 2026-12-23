@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import type { Component, StringSelect } from "./types";
+import type { Component, OverflowMenu, StringSelect } from "./types";
 import { formatDiscordMarkdown } from "./markdown";
 import styles from "./styles.module.css";
 
@@ -91,16 +91,13 @@ function SelectMenu({
   );
 }
 
-function StringSelectMenu({ component }: { component: StringSelect }) {
+/* Liste ouverte sous (ou au-dessus de) son déclencheur, fermée au clic extérieur.
+ * Rendue dans <body> en position fixe : elle passe au-dessus des modales et des conteneurs qui défilent. */
+function useDropdown(minWidth?: number) {
   const [open, setOpen] = useState(false);
-  const multi = (component.max_values ?? 1) > 1;
-  const [selected, setSelected] = useState<string[]>(
-    () => component.options.filter((o) => o.default).map((o) => o.value).slice(0, multi ? undefined : 1)
-  );
   const wrapRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<CSSProperties>({});
-  const current = component.options.filter((o) => selected.includes(o.value));
 
   useEffect(() => {
     if (!open) return;
@@ -113,7 +110,6 @@ function StringSelectMenu({ component }: { component: StringSelect }) {
     return () => document.removeEventListener("pointerdown", close);
   }, [open]);
 
-  // Menu rendu dans <body> en position fixe : il passe au-dessus des modales et des conteneurs qui défilent.
   useLayoutEffect(() => {
     if (!open) return;
     const place = () => {
@@ -123,8 +119,7 @@ function StringSelectMenu({ component }: { component: StringSelect }) {
       const above = rect.top - 8;
       const up = below < 240 && above > below;
       setPosition({
-        left: rect.left,
-        width: rect.width,
+        ...(minWidth ? { right: document.documentElement.clientWidth - rect.right, minWidth } : { left: rect.left, width: rect.width }),
         maxHeight: Math.min(320, up ? above : below),
         ...(up ? { bottom: window.innerHeight - rect.top + 4 } : { top: rect.bottom + 4 }),
       });
@@ -136,7 +131,60 @@ function StringSelectMenu({ component }: { component: StringSelect }) {
       window.removeEventListener("scroll", place, true);
       window.removeEventListener("resize", place);
     };
-  }, [open]);
+  }, [open, minWidth]);
+
+  return { open, setOpen, wrapRef, dropdownRef, position };
+}
+
+function OverflowMenuButton({ component, onNavigate }: { component: OverflowMenu; onNavigate?: (customId: string) => void }) {
+  const { open, setOpen, wrapRef, dropdownRef, position } = useDropdown(180);
+  return (
+    <div ref={wrapRef}>
+      <button
+        type="button"
+        className={`${styles.button} ${styles.buttonSecondary} ${styles.buttonNavigable}`}
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-label="…"
+      >
+        <svg className={styles.buttonEmoji} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+          <circle cx="5" cy="12" r="2" />
+          <circle cx="12" cy="12" r="2" />
+          <circle cx="19" cy="12" r="2" />
+        </svg>
+      </button>
+      {open && createPortal(
+        <div className={styles.selectDropdown} ref={dropdownRef} style={position}>
+          {component.groups.map((group, g) => (
+            <div key={g} className={styles.menuGroup}>
+              {group.map((item) => (
+                <div
+                  key={item.custom_id}
+                  className={`${styles.selectOption} ${item.danger ? styles.menuDanger : ""}`}
+                  onClick={() => { setOpen(false); onNavigate?.(item.custom_id); }}
+                >
+                  {item.emoji && renderEmoji(item.emoji)}
+                  {item.label}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>,
+        document.body
+      )}
+    </div>
+  );
+}
+
+/* `onChange` : la valeur est tenue par le mockup, les options `default` disent ce qui est choisi. */
+function StringSelectMenu({ component, onChange }: { component: StringSelect; onChange?: (values: string[]) => void }) {
+  const { open, setOpen, wrapRef, dropdownRef, position } = useDropdown();
+  const multi = (component.max_values ?? 1) > 1;
+  const defaults = component.options.filter((o) => o.default).map((o) => o.value).slice(0, multi ? undefined : 1);
+  const [local, setLocal] = useState<string[]>(defaults);
+  const selected = onChange ? defaults : local;
+  const setSelected = onChange ?? setLocal;
+  const current = component.options.filter((o) => selected.includes(o.value));
 
   return (
     <div className={styles.selectWrap} ref={wrapRef}>
@@ -191,7 +239,7 @@ export default function ComponentRenderer({
 }: {
   component: Component;
   navigableIds?: Set<string>;
-  onNavigate?: (customId: string) => void;
+  onNavigate?: (customId: string, values?: string[]) => void;
 }) {
   switch (component.type) {
     // Action Row
@@ -242,7 +290,16 @@ export default function ComponentRenderer({
 
     // String Select
     case 3:
-      return <StringSelectMenu component={component} />;
+      return (
+        <StringSelectMenu
+          component={component}
+          onChange={navigableIds?.has(component.custom_id) ? (values) => onNavigate?.(component.custom_id, values) : undefined}
+        />
+      );
+
+    // Menu « … »
+    case 19:
+      return <OverflowMenuButton component={component} onNavigate={onNavigate} />;
 
     // User Select
     case 5:

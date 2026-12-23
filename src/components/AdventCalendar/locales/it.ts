@@ -229,6 +229,16 @@ const locale: AdventLocale = {
         "Un pannello [`/display`](/docs/features/display#plain) può essere mostrato senza contenitore, per integrarsi nel tuo canale.",
       ],
     },
+    23: {
+      emoji: '1398382711457976494',
+      title: "Torna indietro sul tuo server",
+      items: [
+        "Un [backup automatico](/docs/features/backup#automatic) conserva lo stato del server di 2 giorni fa, senza attivare nulla (30 giorni con il Premium).",
+        "Con il [ritorno indietro](/docs/features/backup#undo), annulli solo le modifiche che scegli.",
+        "Un account hackerato? Scegli il membro e [tutto ciò che ha modificato](/docs/features/backup#undo-member) è già selezionato.",
+        "Filtra anche [per periodo o per tipo](/docs/features/backup#undo-filters), come “14/12 18:00” o solo i ruoli.",
+      ],
+    },
   },
 };
 

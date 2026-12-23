@@ -229,6 +229,16 @@ const locale: AdventLocale = {
         "Et [`/display`](/docs/features/display#plain)-panel kan vises uden container, så det falder i ét med din kanal.",
       ],
     },
+    23: {
+      emoji: '1398382711457976494',
+      title: "Gå tilbage på din server",
+      items: [
+        "En [automatisk sikkerhedskopi](/docs/features/backup#automatic) gemmer serverens tilstand fra for 2 dage siden, uden at du aktiverer noget (30 dage med Premium).",
+        "Med [tilbagegang](/docs/features/backup#undo) fortryder du kun de ændringer, du vælger.",
+        "En kapret konto? Vælg medlemmet, og [alt, medlemmet har ændret](/docs/features/backup#undo-member), er allerede markeret.",
+        "Filtrer også [efter periode eller type](/docs/features/backup#undo-filters), som »14/12 18:00« eller kun roller.",
+      ],
+    },
   },
 };
 

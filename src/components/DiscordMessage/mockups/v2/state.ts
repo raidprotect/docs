@@ -79,7 +79,7 @@ export interface Ctx {
 export interface Part {
   screens: Record<string, () => Component[]>;
   modals?: Record<string, () => ModalData>;
-  actions?: Record<string, () => void>;
+  actions?: Record<string, (values?: string[]) => void>;
 }
 
 export function useSettingsState(): Ctx {

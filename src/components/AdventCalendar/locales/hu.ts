@@ -229,6 +229,16 @@ const locale: AdventLocale = {
         "Egy [`/display`](/docs/features/display#plain) panel tároló nélkül is megjeleníthető, hogy beleolvadjon a csatornádba.",
       ],
     },
+    23: {
+      emoji: '1398382711457976494',
+      title: "Vond vissza a szervered változásait",
+      items: [
+        "Egy [automatikus mentés](/docs/features/backup#automatic) a szerver 2 nappal ezelőtti állapotát őrzi, bekapcsolnod semmit nem kell (Prémiummal 30 nap).",
+        "A [visszavonással](/docs/features/backup#undo) csak az általad kiválasztott módosításokat csinálod vissza.",
+        "Meghackelt fiók? Válaszd ki a tagot, és [minden, amit módosított](/docs/features/backup#undo-member), már be van jelölve.",
+        "Szűrhetsz [időszak vagy típus szerint](/docs/features/backup#undo-filters) is, például „2026-12-14 18:00” vagy csak a szerepkörök.",
+      ],
+    },
   },
 };
 

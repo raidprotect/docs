@@ -7,6 +7,7 @@ import { arrivalsPart } from "./arrivals";
 import { protectionPart } from "./protection";
 import { moderationPart } from "./moderation";
 import { utilitiesPart } from "./utilities";
+import { useBackupPart } from "./backup";
 import { useAuthPart } from "./auth";
 import { extrasPart } from "./extras";
 
@@ -17,6 +18,7 @@ function useRegistry(): Part {
   const ctx = useSettingsState();
   const [level, setLevel] = useState(5);
   const auth = useAuthPart();
+  const backup = useBackupPart();
   const parts: Part[] = [
     homePart(ctx),
     generalPart(),
@@ -24,6 +26,7 @@ function useRegistry(): Part {
     protectionPart(ctx, { level, setLevel }),
     moderationPart(ctx),
     utilitiesPart(ctx),
+    backup,
     auth,
     extrasPart(),
   ];
@@ -36,7 +39,9 @@ function useRegistry(): Part {
 
 export function Settings({ start = "home:general" }: { start?: string }) {
   const { screens, modals, actions } = useRegistry();
-  return <SettingsFlow start={start} screens={screens} modals={modals} actions={actions} />;
+  // Les écrans de /backup s'ouvrent les uns les autres : chaque mockup donne accès à tous.
+  const open = start.startsWith("backup") ? Object.keys(screens).filter((id) => id.startsWith("backup")) : undefined;
+  return <SettingsFlow start={start} screens={screens} modals={modals} actions={actions} open={open} />;
 }
 
 export function SettingsModal({ name }: { name: string }) {

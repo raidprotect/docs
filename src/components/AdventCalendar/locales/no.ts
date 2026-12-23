@@ -229,6 +229,16 @@ const locale: AdventLocale = {
         "Et [`/display`](/docs/features/display#plain)-panel kan vises uten beholder, for å gli inn i kanalen.",
       ],
     },
+    23: {
+      emoji: '1398382711457976494',
+      title: "Gå tilbake i tid på serveren din",
+      items: [
+        "En [automatisk sikkerhetskopi](/docs/features/backup#automatic) beholder tilstanden til serveren fra for 2 dager siden, uten at du slår noe på (30 dager med Premium).",
+        "Med [å gå tilbake i tid](/docs/features/backup#undo) angrer du bare endringene du velger.",
+        "En kapret konto? Velg medlemmet, så er [alt vedkommende har endret](/docs/features/backup#undo-member) allerede merket.",
+        "Filtrer også [etter periode eller type](/docs/features/backup#undo-filters), som «14/12 18:00» eller bare rollene.",
+      ],
+    },
   },
 };
 

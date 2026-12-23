@@ -229,6 +229,16 @@ const locale: AdventLocale = {
         "[`/display`](/docs/features/display#plain) skydelis gali būti rodomas be konteinerio, kad įsilietų į jūsų kanalą.",
       ],
     },
+    23: {
+      emoji: '1398382711457976494',
+      title: "Grįžkite atgal savo serveryje",
+      items: [
+        "[Automatinė atsarginė kopija](/docs/features/backup#automatic) saugo serverio būseną prieš 2 dienas, nieko neįjungiant (su Premium 30 dienų).",
+        "Su [grįžimu atgal](/docs/features/backup#undo) atšaukite tik jūsų pasirinktus pakeitimus.",
+        "Nulaužta paskyra? Pasirinkite narį, ir [viskas, ką jis pakeitė](/docs/features/backup#undo-member), jau pažymėta.",
+        "Filtruokite ir [pagal laikotarpį ar tipą](/docs/features/backup#undo-filters), pavyzdžiui „14/12 18:00“ arba tik roles.",
+      ],
+    },
   },
 };
 
