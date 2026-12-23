@@ -5,6 +5,8 @@ description: "RaidProtect rankaisee tilejä, jotka Discord merkitsee spämmääj
 
 Discord merkitsee tiettyjä tilejä spämmääjiksi, mutta päästää ne silti liittymään palvelimille. RaidProtectin **Discordin merkitsemät tilit** -toiminto, joka on varattu [Premium](/fi/premium)-palvelimille, antaa näille tileille rangaistuksen: niiden saapuessa ja heti kun jo paikalla oleva jäsen merkitään.
 
+<PremiumCard only />
+
 ## ❓ Miten se toimii {#working}
 
 RaidProtect lukee merkinnät, jotka Discord tekee näkyviksi, ilman lisäpyyntöjä. Merkintöjä on kaksi, ja kullakin on oma rangaistuksensa:

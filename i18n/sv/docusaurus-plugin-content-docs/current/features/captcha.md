@@ -110,9 +110,11 @@ Med [Identity Update](./alt-accounts.md) upptäcker Activityn också nyanlända 
 
 Du får bara se kontona på din server: ingenting sägs om andra servrar. Säkerheten som krävs för att teamet ska varnas, och den som krävs för att captchan ska länka av sig själv, ställs in under [varningar om dubbelkonton](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Upptäckten av dubbelkonton ingår i **Identity Update**, som är under experiment: den är ännu inte tillgänglig på alla servrar.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Hur ställer jag in captchan? {#config}
 

@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Dupli računi** omogućuju vašem timu da označi da nekoliko Discord računa pripada istoj osobi. [Sankcije](./sanctions.mdx) jednog računa tada se proširuju na ostale: banirani član se više ne vraća s drugim računom kako bi zaobišao svoju sankciju.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Dupli računi dio su **Identity Updatea**, u eksperimentu i već dostupni u beti.
-:::
+
+</ExperimentCard>
 
 ## ❓ Kako to radi? {#working}
 

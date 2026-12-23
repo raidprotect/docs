@@ -110,9 +110,11 @@ RaidProtect は、キャプチャを受けるメンバーの IP アドレスを�
 
 表示されるのはサーバー内のアカウントのみで、他のサーバーについては何も伝えられません。運営チームにアラートを出す確度と、キャプチャが自動で連携する確度は、[複数アカウントのアラート](./alt-accounts.md#alerts)で設定します。
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 複数アカウントの検知は、試験運用中の **Identity Update** の一部です。まだすべてのサーバーでは利用できません。
-:::
+
+</ExperimentCard>
 
 ## 🚪 キャプチャの設定方法 {#config}
 

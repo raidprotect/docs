@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Tài khoản phụ** cho phép đội ngũ của bạn khai báo rằng nhiều tài khoản Discord thuộc về cùng một người. Khi đó [hình phạt](./sanctions.mdx) của tài khoản này được mở rộng sang các tài khoản kia: một thành viên bị cấm sẽ không thể quay lại bằng tài khoản thứ hai để né tránh hình phạt.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Tài khoản phụ thuộc **Identity Update**, đang trong giai đoạn thử nghiệm và đã có sẵn ở dạng beta.
-:::
+
+</ExperimentCard>
 
 ## ❓ Cách hoạt động {#working}
 

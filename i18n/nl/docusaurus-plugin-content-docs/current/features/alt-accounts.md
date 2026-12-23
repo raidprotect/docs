@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 Met **dubbele accounts** kan je team aangeven dat meerdere Discord-accounts van dezelfde persoon zijn. De [sancties](./sanctions.mdx) van het ene account gelden dan ook voor de andere: een verbannen lid komt niet terug met een tweede account om zijn sanctie te omzeilen.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Dubbele accounts maken deel uit van de **Identity Update**, die in experiment is en al beschikbaar is in de bèta.
-:::
+
+</ExperimentCard>
 
 ## ❓ Hoe werkt het? {#working}
 

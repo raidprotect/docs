@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Dobbeltkontoer** lar teamet ditt oppgi at flere Discord-kontoer tilhører én og samme person. [Sanksjonene](./sanctions.mdx) mot den ene utvides da til de andre: et utestengt medlem kommer ikke tilbake med en ny konto for å omgå sanksjonen.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Dobbeltkontoer er en del av **Identity Update**, under utprøving og allerede tilgjengelig i beta.
-:::
+
+</ExperimentCard>
 
 ## ❓ Hvordan fungerer det? {#working}
 

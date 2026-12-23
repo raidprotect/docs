@@ -5,6 +5,8 @@ description: "RaidProtect sanktionerar konton som Discord markerar som spammare 
 
 Discord markerar vissa konton som spammare, men låter dem ändå gå med i servrar. RaidProtects funktion **Konton markerade av Discord**, förbehållen [Premium](/sv/premium)-servrar, tillämpar en sanktion på dessa konton: när de anländer och så fort en medlem som redan finns på servern markeras.
 
+<PremiumCard only />
+
 ## ❓ Så fungerar det {#working}
 
 RaidProtect läser de markeringar som Discord gör synliga, utan några extra förfrågningar. Det finns två markeringar, var och en med sin egen sanktion:

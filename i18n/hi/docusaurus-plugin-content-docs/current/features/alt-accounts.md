@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **डबल अकाउंट** आपकी टीम को यह बताने देते हैं कि कई Discord अकाउंट एक ही व्यक्ति के हैं। तब एक की [सज़ाएँ](./sanctions.mdx) बाकी अकाउंट तक भी पहुँचती हैं: बैन हुआ मेंबर दूसरे अकाउंट से लौटकर अपनी सज़ा से नहीं बच सकता।
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 डबल अकाउंट **Identity Update** का हिस्सा हैं, जो प्रयोग में है और बीटा में पहले से उपलब्ध है।
-:::
+
+</ExperimentCard>
 
 ## ❓ यह कैसे काम करता है? {#working}
 

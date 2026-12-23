@@ -5,6 +5,8 @@ description: "RaidProtect menyanksi akun yang ditandai Discord sebagai spammer a
 
 Discord menandai beberapa akun sebagai spammer, tetapi tetap membiarkannya bergabung ke server. Fitur **Akun yang ditandai Discord** dari RaidProtect, khusus server [Premium](/id/premium), menerapkan sanksi pada akun-akun ini: saat mereka bergabung, dan begitu seorang anggota yang sudah ada ditandai.
 
+<PremiumCard only />
+
 ## ❓ Cara kerja {#working}
 
 RaidProtect membaca tanda yang dibuat terlihat oleh Discord, tanpa permintaan tambahan. Ada dua tanda, masing-masing dengan sanksinya sendiri:

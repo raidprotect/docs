@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Kaksoistilien** avulla tiimisi voi ilmoittaa, että useat Discord-tilit kuuluvat samalle henkilölle. Yhden tilin [rangaistukset](./sanctions.mdx) laajenevat silloin muihin: porttikieltoon asetettu jäsen ei palaa toisella tilillä kiertämään rangaistustaan.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Kaksoistilit kuuluvat **Identity Updateen**, joka on kokeilussa ja jo käytettävissä beetassa.
-:::
+
+</ExperimentCard>
 
 ## ❓ Miten se toimii? {#working}
 

@@ -110,9 +110,11 @@ Con la [Identity Update](./alt-accounts.md), la Activity también detecta a los 
 
 Solo se te muestran las cuentas de tu servidor: no se dice nada de los demás servidores. La confianza a partir de la cual se alerta al equipo, y la a partir de la cual el captcha vincula por sí solo, se ajustan en las [alertas de cuenta duplicada](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 La detección de cuentas duplicadas forma parte de la **Identity Update**, en fase experimental: todavía no está disponible en todos los servidores.
-:::
+
+</ExperimentCard>
 
 ## 🚪 ¿Cómo configurar el captcha? {#config}
 

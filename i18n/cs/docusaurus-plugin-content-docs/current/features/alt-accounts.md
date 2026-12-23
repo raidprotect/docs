@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Duplicitní účty** umožňují vašemu týmu prohlásit, že několik účtů Discord patří téže osobě. [Sankce](./sanctions.mdx) jednoho se pak rozšíří i na ostatní: zabanovaný člen se už nevrátí s druhým účtem, aby sankci obešel.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Duplicitní účty jsou součástí **Identity Update**, která je ve zkušebním provozu a už je dostupná v betě.
-:::
+
+</ExperimentCard>
 
 ## ❓ Jak to funguje? {#working}
 

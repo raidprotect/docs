@@ -110,9 +110,11 @@ Az [Identity Updatetel](./alt-accounts.md) az Activity azokat az érkezőket is 
 
 Csak a saját szervered fiókjait mutatjuk meg neked: a többi szerverről semmit sem árulunk el. Azt a bizonyossági szintet, amelytől kezdve a csapatot riasztjuk, és azt, amelytől kezdve a captcha magától összekapcsol, a [dupla fiók riasztásokban](./alt-accounts.md#alerts) állíthatod be.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 A dupla fiókok felismerése az **Identity Update** része, amely kísérleti fázisban van: még nem érhető el minden szerveren.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Hogyan állítsd be a captchát? {#config}
 

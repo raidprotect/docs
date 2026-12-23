@@ -5,6 +5,8 @@ description: "RaidProtect baudžia paskyras, kurias Discord pažymi kaip šlamš
 
 Discord kai kurias paskyras pažymi kaip šlamšto siuntėjas, bet leidžia joms jungtis prie serverių. RaidProtect funkcija **Discord pažymėtos paskyros**, skirta tik [Premium](/lt/premium) serveriams, taiko sankciją šioms paskyroms: joms atvykus ir vos tik jau esantis narys pažymimas.
 
+<PremiumCard only />
+
 ## ❓ Kaip tai veikia {#working}
 
 RaidProtect skaito žymas, kurias Discord padaro matomas, be papildomos užklausos. Yra dvi žymos, kiekviena su sava sankcija:

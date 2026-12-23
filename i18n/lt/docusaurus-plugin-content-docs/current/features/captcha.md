@@ -110,9 +110,11 @@ Su [Identity Update](./alt-accounts.md) Activity taip pat aptinka atvykstančius
 
 Rodomos tik Jūsų serverio paskyros: apie kitus serverius nesakoma nieko. Patikimumo riba, nuo kurios komanda perspėjama, ir riba, nuo kurios captcha pati susieja paskyras, nustatomos [dvigubų paskyrų perspėjimuose](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Dvigubų paskyrų aptikimas yra **Identity Update** dalis, kuri dar eksperimentinė: ji pasiekiama ne visuose serveriuose.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Kaip nustatyti captcha? {#config}
 

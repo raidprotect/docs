@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **부계정** 기능을 사용하면 운영진이 여러 Discord 계정이 같은 사람의 것이라고 지정할 수 있어요. 한 계정의 [제재](./sanctions.mdx)가 나머지 계정으로 확장되므로, 차단된 멤버가 두 번째 계정으로 돌아와 제재를 피할 수 없어요.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 부계정 기능은 **Identity Update**에 포함되어 있으며, 실험 중이지만 이미 베타에서 사용할 수 있어요.
-:::
+
+</ExperimentCard>
 
 ## ❓ 어떻게 작동하나요? {#working}
 

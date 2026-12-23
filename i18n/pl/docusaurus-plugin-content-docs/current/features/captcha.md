@@ -110,9 +110,11 @@ Dzięki [Identity Update](./alt-accounts.md) Activity wykrywa też nowych człon
 
 Widzisz tylko konta ze swojego serwera: o innych serwerach nic nie jest ujawniane. Poziom pewności, od którego zespół dostaje alert, oraz ten, od którego captcha łączy konta sama, ustawia się w [alertach o podwójnych kontach](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Wykrywanie podwójnych kont należy do **Identity Update**, który jest w fazie eksperymentu: nie jest jeszcze dostępny na wszystkich serwerach.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Jak skonfigurować captchę? {#config}
 

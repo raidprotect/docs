@@ -110,9 +110,11 @@ Cu [Identity Update](./alt-accounts.md), Activity depistează și noii sosiți c
 
 Ți se arată doar conturile serverului tău: nu se spune nimic despre celelalte servere. Încrederea de la care echipa este alertată și cea de la care captcha leagă singur se setează în [alertele de cont dublu](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Depistarea conturilor duble face parte din **Identity Update**, aflat în experimentare: nu este încă disponibil pe toate serverele.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Cum configurezi captcha? {#config}
 

@@ -5,6 +5,8 @@ description: "RaidProtect karze konta, które Discord oznacza jako spamerskie lu
 
 Discord oznacza niektóre konta jako spamerskie, ale pozwala im dołączać do serwerów. Funkcja **Konta oznaczone przez Discord** w RaidProtect, zarezerwowana dla serwerów [Premium](/pl/premium), nakłada karę na te konta: przy ich dołączeniu oraz gdy tylko obecny już członek zostanie oznaczony.
 
+<PremiumCard only />
+
 ## ❓ Jak to działa? {#working}
 
 RaidProtect odczytuje oznaczenia, które Discord udostępnia, bez dodatkowych zapytań. Istnieją dwa oznaczenia, każde z własną karą:

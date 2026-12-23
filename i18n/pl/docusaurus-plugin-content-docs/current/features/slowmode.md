@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Prewencyjny slowmode** w RaidProtect, dostępny tylko na serwerach [Premium](/pl/premium), automatycznie dostosowuje [tryb powolny](./moderation.mdx#slowmode) Twoich kanałów, aby utrzymać określone **tempo wiadomości** na minutę. Gdy kanał się rozpędza (ogłoszenie, transmisja na żywo, napływ nowych członków, początek [rajdu](/pl/learn/discord-raid)), zwiększamy tryb powolny, a gdy się uspokaja, go obniżamy. Twoi moderatorzy nie muszą już pilnować czatu, aby ustawiać go ręcznie.
 
+<PremiumCard only />
+
 ## ❓ Jak to działa? {#working}
 
 - **Tempo wiadomości**: dla każdego regulowanego kanału wybierasz, ile wiadomości na minutę może on przyjąć (domyślnie 30). Po przekroczeniu tej wartości tryb powolny sam rośnie.

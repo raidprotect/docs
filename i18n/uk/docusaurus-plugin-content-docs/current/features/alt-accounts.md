@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Дублікати акаунтів** дають вашій команді змогу оголосити, що кілька акаунтів Discord належать одній людині. [Санкції](./sanctions.mdx) одного з них тоді поширюються на решту: забанений учасник більше не повертається з другим акаунтом, щоб обійти свою санкцію.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Дублікати акаунтів входять до **Identity Update**, який перебуває в експерименті та вже доступний у бета-версії.
-:::
+
+</ExperimentCard>
 
 ## ❓ Як це працює? {#working}
 

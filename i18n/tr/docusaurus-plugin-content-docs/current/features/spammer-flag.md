@@ -5,6 +5,8 @@ description: "RaidProtect, Discord'un spam yapan veya olağandışı DM etkinli�
 
 Discord bazı hesapları spam yapan olarak işaretler ama sunuculara katılmalarına izin verir. RaidProtect'in yalnızca [Premium](/tr/premium) sunuculara ayrılmış **Discord tarafından işaretlenen hesaplar** özelliği bu hesaplara bir yaptırım uygular: katıldıkları anda ve sunucudaki bir üye işaretlendiği anda.
 
+<PremiumCard only />
+
 ## ❓ Nasıl çalışır {#working}
 
 RaidProtect, Discord'un görünür kıldığı işaretleri ek bir istek yapmadan okur. Her birinin kendi yaptırımı olan iki işaret vardır:

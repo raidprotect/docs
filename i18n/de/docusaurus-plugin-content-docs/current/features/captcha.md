@@ -110,9 +110,11 @@ Mit der [Identity Update](./alt-accounts.md) erkennt die Activity auch Neuanköm
 
 Es werden Ihnen nur die Konten Ihres Servers gezeigt: Über andere Server wird nichts gesagt. Die Sicherheit, ab der das Team alarmiert wird, und die, ab der das Captcha selbst verknüpft, werden in den [Doppelkonto-Warnungen](./alt-accounts.md#alerts) eingestellt.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Die Erkennung von Zweitkonten gehört zur **Identity Update**, die sich in der Experimentierphase befindet: Sie ist noch nicht auf allen Servern verfügbar.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Wie konfiguriere ich das Captcha? {#config}
 

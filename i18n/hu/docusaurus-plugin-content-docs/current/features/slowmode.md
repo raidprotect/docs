@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 A RaidProtect **megelőző lassított módja**, amely a [Prémium](/hu/premium) szervereknek van fenntartva, automatikusan igazítja a csatornáid [lassított módját](./moderation.mdx#slowmode), hogy percenként egy meghatározott **üzenetforgalmat** tartson. Ha egy csatorna elszabadul (bejelentés, élő közvetítés, új tagok beáramlása, egy [raid](/hu/learn/discord-raid) kezdete), megemeljük a lassított módot, ha pedig lecsillapodik, visszavesszük. A moderátoraidnak nem kell figyelniük a csevegést, hogy kézzel szabályozzák.
 
+<PremiumCard only />
+
 ## ❓ Hogyan működik? {#working}
 
 - **Egy üzenetforgalom**: minden szabályozott csatornához kiválasztod, percenként hány üzenetet kaphat (alapértelmezés szerint 30). Ezen felül a lassított mód magától emelkedik.

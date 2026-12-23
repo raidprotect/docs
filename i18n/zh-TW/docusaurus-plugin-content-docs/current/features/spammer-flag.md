@@ -5,6 +5,8 @@ description: "RaidProtect 會處罰 Discord 標記為垃圾訊息發送者或私
 
 Discord 會將某些帳號標記為垃圾訊息發送者，但仍允許它們加入伺服器。RaidProtect 的**Discord 標記的帳號**功能僅限 [Premium](/zh-TW/premium) 伺服器使用，會對這些帳號施加處罰：在它們加入時，以及已在伺服器中的成員被標記時。
 
+<PremiumCard only />
+
 ## ❓ 運作方式 {#working}
 
 RaidProtect 會讀取 Discord 公開的標記，無需額外請求。共有兩種標記，各有自己的處罰：

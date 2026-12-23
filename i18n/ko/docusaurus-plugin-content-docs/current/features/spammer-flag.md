@@ -5,6 +5,8 @@ description: "RaidProtect는 Discord가 스패머 또는 비정상적인 DM 활�
 
 Discord는 일부 계정을 스패머로 신고하지만, 그 계정이 서버에 들어오는 것은 막지 않아요. RaidProtect의 **Discord가 신고한 계정** 기능은 [Premium](/ko/premium) 서버 전용으로, 이런 계정이 들어오는 순간과 이미 서버에 있던 멤버가 신고되는 순간에 제재를 적용해요.
 
+<PremiumCard only />
+
 ## ❓ 작동 방식 {#working}
 
 RaidProtect는 Discord가 공개하는 신고 정보를 추가 요청 없이 읽어요. 신고는 두 가지이고, 각각 제재가 달라요.

@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Slowmode-ul preventiv** din RaidProtect, rezervat serverelor [Premium](/ro/premium), ajustează automat [modul lent](./moderation.mdx#slowmode) al canalelor tale pentru a menține un **ritm de mesaje** pe minut. Când un canal se aprinde (anunț, live, aflux de membri noi, început de [raid](/ro/learn/discord-raid)), creștem modul lent; când se liniștește, îl coborâm la loc. Moderatorii tăi nu mai trebuie să supravegheze chatul pentru a-l regla manual.
 
+<PremiumCard only />
+
 ## ❓ Cum funcționează? {#working}
 
 - **Un ritm de mesaje**: pentru fiecare canal reglat, alegi câte mesaje pe minut poate primi (30 implicit). Peste această valoare, modul lent crește singur.

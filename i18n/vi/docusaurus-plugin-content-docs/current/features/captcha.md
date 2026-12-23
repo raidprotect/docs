@@ -110,9 +110,11 @@ Với [Identity Update](./alt-accounts.md), Activity cũng phát hiện những 
 
 Chỉ các tài khoản của máy chủ bạn được hiển thị cho bạn: không có gì được nói về các máy chủ khác. Mức tin cậy từ đó đội ngũ được cảnh báo, và mức từ đó captcha tự liên kết, được đặt trong [cảnh báo tài khoản phụ](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Việc phát hiện tài khoản phụ thuộc **Identity Update**, đang trong giai đoạn thử nghiệm: tính năng này chưa có trên mọi máy chủ.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Cách cấu hình captcha? {#config}
 

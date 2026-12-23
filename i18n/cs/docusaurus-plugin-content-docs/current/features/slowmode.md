@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Preventivní slowmode** v RaidProtectu, vyhrazený pro servery s [Premiem](/cs/premium), automaticky upravuje [pomalý režim](./moderation.mdx#slowmode) vašich kanálů tak, aby se udržel **tok zpráv** za minutu. Když se kanál rozjede (oznámení, živý přenos, příliv nových členů, začátek [raidu](/cs/learn/discord-raid)), pomalý režim zvýšíme. Když se uklidní, zase ho snížíme. Vaši moderátoři už nemusí chat hlídat a ladit ho ručně.
 
+<PremiumCard only />
+
 ## ❓ Jak to funguje? {#working}
 
 - **Tok zpráv**: pro každý regulovaný kanál zvolíte, kolik zpráv za minutu může dostávat (výchozí je 30). Nad tuto hodnotu se pomalý režim zvýší sám.

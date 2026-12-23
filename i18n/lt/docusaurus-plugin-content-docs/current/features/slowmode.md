@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 RaidProtect **prevencinis slowmode**, skirtas tik [Premium](/lt/premium) serveriams, automatiškai koreguoja jūsų kanalų [lėtąjį režimą](./moderation.mdx#slowmode), kad būtų išlaikytas nustatytas **žinučių srautas** per minutę. Kai kanalas įsisiūbuoja (skelbimas, tiesioginė transliacija, naujų narių antplūdis, [reido](/lt/learn/discord-raid) pradžia), lėtąjį režimą padidiname; kai nurimsta, vėl sumažiname. Jūsų moderatoriams nebereikia stebėti pokalbio ir derinti jo rankiniu būdu.
 
+<PremiumCard only />
+
 ## ❓ Kaip tai veikia? {#working}
 
 - **Žinučių srautas**: kiekvienam reguliuojamam kanalui pasirenkate, kiek žinučių per minutę jis gali gauti (pagal numatytuosius nustatymus 30). Viršijus šią ribą lėtasis režimas pats padidėja.

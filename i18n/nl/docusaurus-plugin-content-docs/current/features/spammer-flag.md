@@ -5,6 +5,8 @@ description: "RaidProtect sanctioneert de accounts die Discord markeert als spam
 
 Discord markeert sommige accounts als spammer, maar laat ze wel servers joinen. De functie **Door Discord gemarkeerde accounts** van RaidProtect, voorbehouden aan [Premium](/nl/premium)-servers, past een sanctie toe op deze accounts: bij hun aankomst, en zodra een lid dat al aanwezig is wordt gemarkeerd.
 
+<PremiumCard only />
+
 ## ❓ Werking {#working}
 
 RaidProtect leest de markeringen die Discord zichtbaar maakt, zonder extra verzoek. Er bestaan twee markeringen, elk met zijn eigen sanctie:

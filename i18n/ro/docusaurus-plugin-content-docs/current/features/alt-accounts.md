@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Conturile duble** permit echipei tale să declare că mai multe conturi Discord aparțin aceleiași persoane. [Sancțiunile](./sanctions.mdx) unuia se extind atunci la celelalte: un membru cu ban nu mai revine cu un al doilea cont pentru a ocoli sancțiunea.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Conturile duble fac parte din **Identity Update**, aflat în experimentare și deja disponibil în beta.
-:::
+
+</ExperimentCard>
 
 ## ❓ Cum funcționează? {#working}
 

@@ -110,9 +110,11 @@ Uz [Identity Update](./alt-accounts.md) Activity otkriva i pridošlice koje vjer
 
 Prikazuju vam se samo računi vašeg poslužitelja: o drugim se poslužiteljima ne otkriva ništa. Razina pouzdanosti od koje se tim upozorava i ona od koje captcha sama povezuje postavljaju se u [upozorenjima o duplim računima](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Otkrivanje duplih računa dio je **Identity Updatea**, koji je u eksperimentu: još nije dostupan na svim poslužiteljima.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Kako postaviti captchu? {#config}
 

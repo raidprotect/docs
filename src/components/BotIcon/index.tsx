@@ -1,8 +1,15 @@
 import React from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import TierBadge from '@site/src/components/TierBadge';
 import styles from './styles.module.css';
+
+// Icônes dont on n'a que le PNG du bot (static/img/icons/bot).
+const PNG = new Set(['Backup', 'Refresh', 'Rollback']);
 
 /* Icône du bot (static/img/icons/icon<Name>.svg), à la place d'un emoji dans un titre ou un texte. */
 export default function BotIcon({name}: {name: string}) {
-  return <img src={useBaseUrl(`/img/icons/icon${name}.svg`)} alt="" className={styles.botIcon} width={128} height={128} draggable={false} />;
+  const src = useBaseUrl(PNG.has(name) ? `/img/icons/bot/icon${name}.png` : `/img/icons/icon${name}.svg`);
+  // Le Premium a son badge, le même que sur la page Premium.
+  if (name === 'Premium') return <TierBadge tier="founder" className={styles.botIcon} />;
+  return <img src={src} alt="" className={styles.botIcon} width={128} height={128} draggable={false} />;
 }

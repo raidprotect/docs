@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 I **doppi account** permettono al tuo team di dichiarare che più account Discord appartengono a una stessa persona. Le [sanzioni](./sanctions.mdx) di uno si estendono allora agli altri: un membro bannato non torna più con un secondo account per eludere la sua sanzione.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 I doppi account fanno parte dell'**Identity Update**, in fase di sperimentazione e già disponibile in beta.
-:::
+
+</ExperimentCard>
 
 ## ❓ Come funziona? {#working}
 

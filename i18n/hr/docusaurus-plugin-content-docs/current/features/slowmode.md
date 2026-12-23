@@ -7,6 +7,8 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 RaidProtectov **preventivni slowmode**, rezerviran za [Premium](/hr/premium) poslužitelje, automatski prilagođava [usporeni način](./moderation.mdx#slowmode) Vaših kanala kako bi se održao **protok poruka** u minuti. Kad kanal poludi (objava, prijenos uživo, priljev novih članova, početak [raida](/hr/learn/discord-raid)), povećavamo usporeni način; kad se smiri, ponovno ga spuštamo. Vaši moderatori više ne moraju pratiti chat kako bi ga ručno podešavali.
 
+<PremiumCard only />
+
 ## ❓ Kako to funkcionira? {#working}
 
 - **Protok poruka**: za svaki regulirani kanal birate koliko poruka u minuti smije primiti (prema zadanim postavkama 30). Iznad toga usporeni način sam raste.

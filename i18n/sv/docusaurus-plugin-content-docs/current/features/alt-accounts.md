@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 Med **dubbelkonton** kan ditt team deklarera att flera Discord-konton tillhör en och samma person. [Sanktionerna](./sanctions.mdx) som drabbar ett av kontona gäller då även de andra: en bannad medlem kommer inte tillbaka med ett andra konto för att kringgå sin sanktion.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Dubbelkonton ingår i **Identity Update**, som är under testning och redan tillgänglig i beta.
-:::
+
+</ExperimentCard>
 
 ## ❓ Hur fungerar det? {#working}
 

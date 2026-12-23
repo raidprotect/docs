@@ -5,6 +5,8 @@ description: "A RaidProtect szankcionálja azokat a fiókokat, amelyeket a Disco
 
 A Discord bizonyos fiókokat spammerként jelöl meg, de megengedi nekik, hogy szerverekhez csatlakozzanak. A RaidProtect **Discord által megjelölt fiókok** funkciója, amely a [Premium](/hu/premium) szervereknek van fenntartva, szankciót alkalmaz ezekre a fiókokra: az érkezésükkor, és amint egy már jelen lévő tagot megjelölnek.
 
+<PremiumCard only />
+
 ## ❓ Működés {#working}
 
 A RaidProtect a Discord által láthatóvá tett jelöléseket olvassa, külön kérés nélkül. Két jelölés létezik, mindegyik a saját szankciójával:

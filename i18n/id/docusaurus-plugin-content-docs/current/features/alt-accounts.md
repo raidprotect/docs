@@ -7,9 +7,11 @@ import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/moc
 
 **Akun ganda** memungkinkan timmu menyatakan bahwa beberapa akun Discord dimiliki oleh orang yang sama. [Sanksi](./sanctions.mdx) untuk satu akun lalu meluas ke akun lainnya: anggota yang di-ban tidak bisa kembali dengan akun kedua untuk menghindari sanksinya.
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Akun ganda adalah bagian dari **Identity Update**, yang masih dalam uji coba dan sudah tersedia di beta.
-:::
+
+</ExperimentCard>
 
 ## ❓ Bagaimana cara kerjanya? {#working}
 

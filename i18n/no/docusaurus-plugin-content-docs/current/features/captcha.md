@@ -110,9 +110,11 @@ Med [Identity Update](./alt-accounts.md) oppdager Activityen også nyankomne som
 
 Du får bare se kontoene på serveren din: det sies ingenting om andre servere. Tilliten som må til for at teamet varsles, og tilliten som må til for at captchaet kobler på egen hånd, stiller du inn under [varsler om dobbeltkontoer](./alt-accounts.md#alerts).
 
-:::info Identity Update
+<ExperimentCard title="Identity Update">
+
 Oppdagelsen av dobbeltkontoer er en del av **Identity Update**, som er på eksperimentstadiet: den er ennå ikke tilgjengelig på alle servere.
-:::
+
+</ExperimentCard>
 
 ## 🚪 Slik setter du opp captchaet {#config}
 

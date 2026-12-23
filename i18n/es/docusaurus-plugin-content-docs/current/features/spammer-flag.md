@@ -5,6 +5,8 @@ description: "RaidProtect sanciona las cuentas que Discord marca como spammers o
 
 Discord marca algunas cuentas como spammers, pero las deja unirse a los servidores. La función **Cuentas marcadas por Discord** de RaidProtect, reservada a los servidores [Premium](/es/premium), aplica una sanción a estas cuentas: a su llegada, y en cuanto un miembro ya presente es marcado.
 
+<PremiumCard only />
+
 ## ❓ Funcionamiento {#working}
 
 RaidProtect lee las marcas que Discord hace visibles, sin ninguna petición adicional. Existen dos marcas, cada una con su sanción:
