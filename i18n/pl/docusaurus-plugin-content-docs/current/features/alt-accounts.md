@@ -1,54 +1,68 @@
 ---
-title: Podwójne konta
-description: "Podwójne konta w RaidProtect łączą konta tej samej osoby na Twoim serwerze Discord: zbanowanie jednego banuje pozostałe, bez możliwości obejścia."
+title: "Podwójne konta Discord: wykrywanie i kary"
+sidebar_label: Podwójne konta
+description: "Wykrywaj podwójne konta na serwerze Discord, powiąż je komendą /alt i nie pozwól zbanowanemu członkowi wrócić z drugim kontem."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-**Podwójne konta** pozwalają Twojemu zespołowi zadeklarować, że kilka kont Discord należy do tej samej osoby. [Kary](./sanctions.mdx) nałożone na jedno z nich rozszerzają się wtedy na pozostałe: zbanowany członek nie wraca już z drugim kontem, żeby obejść swoją karę.
+Banujesz członka na swoim serwerze Discord, a on wraca następnego dnia z drugim kontem. **Podwójne konta** RaidProtect pozwalają Twojemu zespołowi zadeklarować, że kilka kont należy do tej samej osoby. [Kary](./sanctions.mdx) jednego z nich obejmują wtedy pozostałe.
 
 <ExperimentCard title="Identity Update">
 
-Podwójne konta należą do **Identity Update**, są w fazie eksperymentu i już dostępne w becie.
+**Identity Update** to eksperyment dostępny tylko dla serwerów <PremiumTag />.
 
 </ExperimentCard>
 
-## ❓ Jak to działa? {#working}
+<InBrief>
 
-- **Jedna grupa na osobę**: grupa zbiera konta, które Twój zespół uznaje za tę samą osobę. Grupy są właściwe dla Twojego serwera: nic nie jest udostępniane innym serwerom.
-- **Wspólne kary** ([Premium](/pl/premium)): ban, wyrzucenie, wyciszenie (mute), jail i timeout rozszerzają się na pozostałe konta grupy, zgodnie z [trybem](#modes), który wybierzesz dla każdej kary. Kara pozostaje przypisana do konta, którego dotyczy, a pozostałe przejmują jej status. Nigdy nie obejmuje kont, które moderują serwer (uprawnienia Administrator, Zarządzaj serwerem, Banuj członków, Wyrzucaj członków lub Moderuj członków), właściciela ani botów. Bez Premium konta można łączyć i przeglądać, ale żadna kara się nie rozszerza: log kary wymienia wtedy pozostałe konta członka.
-- **Wspólne zdjęcie kary**: zdjęcie kary z któregokolwiek z kont zdejmuje ją ze wszystkich, z Premium lub bez.
+- <BotIcon name="User" />**Do czego służy:** powiązanie kont tej samej osoby, żeby nie omijała swoich kar.
+- <BotIcon name="Alert" />**Domyślnie:** przy captchy prawdopodobne podwójne konto alarmuje Twój zespół; bot sam łączy tylko konta o pewności „**Mocne**”.
+- <BotIcon name="Settings" />**Gdzie to ustawić:** <SettingsPath to={['Moderacja', 'Podwójne konta']} />
+
+</InBrief>
+
+## <BotIcon name="User" />Jak działają podwójne konta? {#working}
+
+**Grupa** zbiera konta, które Twój zespół uważa za jedną osobę. Grupy są właściwe dla Twojego serwera: nic nie jest udostępniane innym serwerom. Konto dołącza do grupy na dwa sposoby:
+
+- **Przez Twój zespół**, [komendą `/alt`](#alt).
+- **Przez captchę**: [Activity captchy](./captcha.md#activity-alts) może sama powiązać dwa konta, co do których ma pewność, że należą do tej samej osoby, albo [ostrzec Twój zespół](#alerts) o prawdopodobnym powiązaniu. Opiera się na urządzeniu, [nigdy na adresie IP](#ip).
+
+Gdy konta są powiązane:
+
+- **Wspólne kary** <PremiumTag />: ban, wyrzucenie, wyciszenie, jail i timeout obejmują pozostałe konta grupy, zgodnie z [trybem](#modes) wybranym dla każdej kary. Kara pozostaje na nazwisko wskazanego konta, pozostałe dostają jej status. Timeouty i wyciszenia nałożone przez AutoMod Discorda także są rozszerzane.
+- **Wspólne zdjęcie kary**: zdjęcie kary z dowolnego konta zdejmuje ją ze wszystkich.
 - **Wyszukiwanie grupowe**: [wyszukiwanie kar](./sanctions.mdx#search) konta pokazuje też kary pozostałych kont grupy.
-- **AutoMod Discorda**: timeouty i wyciszenia nałożone przez AutoMod Discorda rozszerzają się również na konta powiązane.
-- **Wykrywane przez captcha**: [Activity captcha](./captcha.md#activity-alts) potrafi samo połączyć dwa konta, co do których jest pewne, że należą do tej samej osoby, albo [powiadomić Twój zespół](#alerts) o prawdopodobnym powiązaniu. Opiera się na urządzeniu, [nigdy na adresie IP](#ip).
 - **Logi**: powiązania, usunięcia i zmiany konta głównego są zapisywane w [logach moderacji](./moderation.mdx#logs). Log kary wymienia konta powiązane z ich nazwą użytkownika i, w formacie embed, ma przycisk „**Powiązane konta**”, który otwiera panel `/alt` ukaranego członka.
 
-**Limity:** brak limitu liczby kont w grupie ani liczby grup. Kara rozszerza się na **10 kont powiązanych** naraz: kolejne są karane przy swojej następnej wiadomości lub po dołączeniu, a przycisk pod karą karze je od razu.
+Kara **nigdy** nie obejmuje kont, które moderują serwer (administracja, zarządzanie serwerem, banowanie, wyrzucanie lub wykluczanie członków), właściciela ani botów.
 
-## 🔗 Łączenie kont komendą /alt {#alt}
+**Limity:** brak limitu liczby kont w grupie ani liczby grup. Kara obejmuje naraz **10 kont powiązanych**: kolejne są karane przy następnej wiadomości lub po dołączeniu, a przycisk pod karą karze je od razu.
 
-Użyj komendy: ```/alt [user] [other]```
+## <BotIcon name="Invite" />Powiązywanie kont komendą /alt {#alt}
 
-- Bez opcji: wyświetla listę grup kont powiązanych na serwerze. Przycisk „**Powiąż konta**” łączy tam dwóch członków serwera albo dwa konta spoza serwera, podając ich identyfikatory.
-- Z `[user]`: wyświetla grupę tego konta albo samo to konto, jeśli nie jest powiązane z żadnym innym. Każde konto pojawia się tam ze swoim stanem (zbanowane na serwerze, na serwerze, nie ma na serwerze, w kwarantannie), konto główne na początku.
-- Z `[user]` i `[other]`: od razu łączy oba konta, uznane za tę samą osobę.
+<Command name="/alt [user] [other]" />
 
-Jeśli któreś z kont grupy jest już zbanowane ([Premium](/pl/premium)), konta powiązane mają wspólny ban: RaidProtect proponuje „**Zbanuj też**” pozostałe konta, „**Zdejmij ban**” ze zbanowanego konta dla wszystkich albo zdecydować „**Później**”.
+- **Bez opcji** komenda wyświetla listę grup kont powiązanych na serwerze. Przycisk „**Powiąż konta**” łączy tam dwóch członków serwera albo dwa konta spoza serwera po identyfikatorach.
+- **Z `[user]`** wyświetla grupę tego konta albo samo to konto, jeśli nie jest powiązane z żadnym innym. Każde konto ma swój stan (zbanowane na serwerze, na serwerze, poza serwerem, w kwarantannie), a konto główne jest na początku.
+- **Z `[user]` i `[other]`** łączy bezpośrednio oba konta, uznane za tę samą osobę.
 
-Zastąp `[user]` i `[other]` wzmianką lub [identyfikatorem](../guides/id.mdx) wybranych kont. Botów nie można łączyć.
+Zastąp `[user]` i `[other]` wzmianką lub [identyfikatorem](../guides/id.mdx) wybranych kont. Boty nie mogą być powiązane. Przyciski `/alt` wymagają tego samego uprawnienia co komenda.
 
-W panelu grupy:
+Jeśli któreś konto z grupy jest już zbanowane, konta powiązane dzielą jeden ban <PremiumTag />. RaidProtect proponuje „**Zbanuj też**” pozostałe konta, „**Zdejmij ban**” ze zbanowanego konta dla wszystkich albo decyzję „**Później**”.
 
-- „**Powiąż członka**” dodaje konto do grupy: członka serwera albo identyfikator Discord konta, którego nie ma na serwerze.
-- Każde konto ma własne menu „...”: „**Konto główne**” robi z niego konto, które zostaje, gdy aktywne jest [Jedno konto na osobę](#single-account), „**Otwórz jego /alt**” pokazuje jego panel, a „**Usuń z grupy**” zrywa powiązanie. Usunięte konto nie jest już traktowane jako ta sama osoba, ale jeśli zostało zbanowane razem z grupą, ban zostaje.
+### Zarządzanie grupą {#manage-group}
+
+W panelu grupy „**Powiąż członka**” dodaje konto: członka serwera albo identyfikator Discord konta spoza serwera. Każde konto ma też menu „...”:
+
+- „**Konto główne**” robi z niego konto, które zostaje, gdy aktywne jest [Jedno konto na osobę](#single-account).
+- „**Otwórz jego /alt**” wyświetla jego panel.
+- „**Usuń z grupy**” zrywa powiązanie. Usunięte konto nie jest już traktowane jako ta sama osoba, ale jeśli zostało zbanowane razem z grupą, ban pozostaje.
 
 Konta powiązane członka znajdziesz też w [widoku moderacji `/modview`](./moderation.mdx#modview), pod przyciskiem „**Zarządzaj**”.
 
-:::info
-Komenda `/alt` i jej przyciski wymagają uprawnienia **Banuj członków**.
-:::
-
-## 🛠️ Konfiguracja podwójnych kont {#config}
+## <BotIcon name="Settings" />Konfiguracja podwójnych kont {#config}
 
 1. Uruchom [komendę `/settings`](../setup.md#settings).
 2. Otwórz zakładkę „**Moderacja**”.
@@ -56,16 +70,17 @@ Komenda `/alt` i jej przyciski wymagają uprawnienia **Banuj członków**.
 
 <Settings start="alts" />
 
-Ekran otwiera się ustawieniem darmowym [Jedno konto na osobę](#single-account), a dalej są kary kont powiązanych, oznaczone Premium tam, gdzie go wymagają.
+Ekran otwiera się na ustawieniu [Jedno konto na osobę](#single-account), a dalej są kary kont powiązanych.
 
 ### Kary kont powiązanych <span className="badge-premium">Premium</span> {#modes}
 
-Dla każdej kary wybierz, jak rozszerza się na grupę:
+<SettingsPath to={['Moderacja', 'Podwójne konta', 'Kary kont powiązanych']} />
 
-1. Na ekranie Podwójne konta kliknij „**Edytuj**” obok „**Kary kont powiązanych**”.
-2. W oknie wybierz tryb dla każdej kary.
+<PremiumCard only compact>
 
-Selektor „**Ustaw wszystko na…**” na ekranie stosuje ten sam tryb do wszystkich kar naraz.
+Dla każdej kary wybierz, jak obejmuje grupę: kliknij „**Edytuj**”, a potem wybierz tryb dla każdej z nich. Selektor „**Ustaw wszystko na…**” na ekranie stosuje ten sam tryb do wszystkich kar naraz.
+
+</PremiumCard>
 
 <SettingsModal name="altsModes" />
 
@@ -78,19 +93,21 @@ Selektor „**Ustaw wszystko na…**” na ekranie stosuje ten sam tryb do wszys
 
 ### Kara grupowa {#group-sanction}
 
-Gdy kara rozszerza się na kilka kont, pojawia się w historii ([`/sanctions`](./sanctions.mdx#search), `/modview`) jako **jedna kara grupowa** (na przykład „**Ban grupowy**”), która wymienia konta, których dotyczy („**Konta**”), ze stanem każdego z nich. Każde konto zachowuje własny wiersz, oznaczony „Część kary grupowej”. Anulowanie, usunięcie lub edycja (powód, czas trwania) kary grupowej działa na wszystkie konta naraz. Konto widzi w `/my-sanctions` tylko własny wiersz.
+Gdy kara obejmuje kilka kont, historia ([`/sanctions`](./sanctions.mdx#search), `/modview`) pokazuje **jedną karę grupową**, na przykład „**Ban grupowy**”. Wymienia dotknięte konta („**Konta**”) wraz ze stanem każdego z nich.
+
+- Anulowanie, usunięcie lub zmiana (powód, czas trwania) kary grupowej dotyczy wszystkich kont naraz.
+- Każde konto zachowuje własny wiersz, oznaczony „Część kary grupowej”. Tylko ten wiersz widzi w `/my-sanctions`.
 
 ### Kara za obejście {#evasion}
 
-Kara za obejście dotyczy konta powiązanego złapanego w trybie „**Pułapka**”: dołącza do serwera lub pisze na nim w trakcie kary swojej grupy.
+<SettingsPath to={['Moderacja', 'Podwójne konta', 'Kara za obejście']} />
 
-1. Na ekranie Podwójne konta kliknij „**Edytuj**” obok „**Kara za obejście**”.
-2. W oknie wybierz „**Kara**” i, w razie potrzeby, jej „**Czas trwania**”.
-
-<SettingsModal name="altsEvasion" />
+Dotyczy powiązanego konta w trybie „**Pułapka**”: wchodzi na serwer lub pisze na nim w trakcie kary swojej grupy. Kliknij „**Edytuj**”, a potem wybierz „**Kara**” i, jeśli trzeba, jej „**Czas trwania**”:
 
 - „**Reszta kary**” *(domyślnie)*: konto dzieli karę grupy do jej końca, bez własnej kary.
 - **Kara** (Ban, Wyrzucenie, Wyciszenie, Jail lub Timeout): jest nakładana bezpośrednio na to konto, z własnym czasem trwania, a potem obowiązuje całą grupę. Wyciszenie lub jail wracają, jeśli konto opuści serwer, a potem na niego wróci. Zostaw czas trwania pusty, aby kara była bezterminowa (np. `1h`, `3d`, `2w`).
+
+<SettingsModal name="altsEvasion" />
 
 :::info
 Timeout zawsze wymaga czasu trwania, maksymalnie 28 dni. Wyciszenie i jail wymagają skonfigurowanej [roli](./sanctions.mdx#config).
@@ -98,12 +115,9 @@ Timeout zawsze wymaga czasu trwania, maksymalnie 28 dni. Wyciszenie i jail wyma
 
 ### Jedno konto na osobę {#single-account}
 
-Przy tym ustawieniu, darmowym tak jak wykrywanie przez captcha, po serwerze porusza się tylko **konto główne** każdej grupy. Pozostałe konta trafiają do **kwarantanny** z [rolą jail](./sanctions.mdx#jail) (kara „**Kwarantanna**” w historii). Wychodzą z niej same, jeśli zostaną kontem głównym albo zostaną usunięte z grupy.
+<SettingsPath to={['Moderacja', 'Podwójne konta', 'Jedno konto na osobę']} />
 
-1. Uruchom [komendę `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Moderacja**”.
-3. Kliknij „**Konfiguruj**” obok „**Podwójne konta**”.
-4. Kliknij „**Włącz**” obok „**Jedno konto na osobę**”.
+Kliknij „**Włącz**”, aby po serwerze poruszało się tylko **konto główne** każdej grupy. Pozostałe konta trafiają do **kwarantanny** z [rolą jail](./sanctions.mdx#jail) (kara „**Kwarantanna**” w historii). Wychodzą z niej same, jeśli zostaną kontem głównym albo usunięte z grupy.
 
 :::info
 To ustawienie wymaga [roli jail](./sanctions.mdx#jail). Jeśli jej nie ma, okno proponuje „**Włącz i skonfiguruj jail**”: ustawienie zostaje włączone, a konta dodatkowe trafiają do kwarantanny, gdy tylko rola istnieje.
@@ -115,12 +129,14 @@ RaidProtect zapamiętuje, czy powiązanie pochodzi od Twojego zespołu, czy od b
 
 ### Alerty o podwójnych kontach {#alerts}
 
-Przy captcha nowy członek prawdopodobnie powiązany z członkiem Twojego serwera alarmuje Twój zespół, który łączy konta lub nie. Powiązanie nałożone z urzędu nie wywołuje alertu. Członek, którego karzesz i którego prawdopodobne podwójne konta RaidProtect zna, jest Ci również zgłaszany, w potwierdzeniu kary albo alertem „**Prawdopodobne podwójne konto: … (ukarany członek)**”.
+<SettingsPath to={['Moderacja', 'Podwójne konta', 'Alerty o podwójnych kontach']} />
 
-1. Uruchom [komendę `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Moderacja**”.
-3. Kliknij „**Konfiguruj**” obok „**Podwójne konta**”.
-4. W wierszu „**Alerty o podwójnych kontach**” kliknij „**Progi**” lub „**Kanał i rola**”. Podsumowanie wiersza opisuje każdy próg i podaje kanał oraz rolę.
+Zespół dostaje alert w dwóch przypadkach:
+
+- **Przy captchy**, gdy nowy członek jest prawdopodobnie powiązany z członkiem Twojego serwera. Zespół decyduje, czy powiązać. Powiązanie nałożone z urzędu nie wysyła alertu.
+- **Przy karze**, gdy RaidProtect zna prawdopodobne podwójne konta ukaranego członka. Są zgłaszane w potwierdzeniu kary albo w alercie „**Prawdopodobne podwójne konto: … (ukarany członek)**”.
+
+Kliknij „**Progi**” lub „**Kanał i rola**”, aby ustawić te alerty. Podsumowanie w wierszu opisuje każdy próg i podaje kanał oraz rolę.
 
 **Progi:**
 
@@ -131,11 +147,27 @@ Przy captcha nowy członek prawdopodobnie powiązany z członkiem Twojego serwe
 
 Próg alertu pozostaje ściśle niższy niż próg automatycznego powiązania.
 
-**Kanał i rola:** wybierz „**Kanał alertów**” (opcjonalnie: w przeciwnym razie kanał [zgłoszeń](./reports.md), potem logi captcha, bez wzmianki) i „**Wzmianka**”: rolę, @everyone lub @here. Pola „**Utwórz kanał**” i „**Utwórz rolę**” pozwalają RaidProtect utworzyć kanał #alerty-podwojnych-kont, zamknięty dla @everyone, oraz rolę „Alerty podwójnych kont”; zaznaczone pole ma pierwszeństwo przed wybranym kanałem lub rolą. Rola dostaje powiadomienie przy pierwszym podejrzanym, potem co 5 alertów lub co godzinę.
+**Kanał i rola:**
 
-W alercie każde prawdopodobne konto ma swój wiersz i menu „...”: „**Powiąż**” lub „**Zostaw niepowiązane**” przy wątpliwości, „**Rozłącz**” lub „**Zostaw powiązane**” przy powiązaniu nałożonym z urzędu. Jeden wybór zastępuje menu wynikiem i nazwą osoby, która zdecydowała; alert jest rozstrzygnięty, gdy rozstrzygnięte są wszystkie jego wiersze.
+- „**Kanał alertów**”: opcjonalny. Bez wybranego kanału alerty trafiają na kanał [zgłoszeń](./reports.md), a potem do logów captchy, bez wzmianki.
+- „**Wzmianka**”: rola, `@everyone` lub `@here`. Rola jest powiadamiana przy pierwszym podejrzeniu, a potem co 5 alertów lub co godzinę.
+- „**Utwórz kanał**” i „**Utwórz rolę**”: RaidProtect tworzy kanał #alerty-podwojnych-kont, zamknięty dla `@everyone`, i rolę „Alerty podwójnych kont”. Zaznaczone pole ma pierwszeństwo przed wybranym kanałem lub rolą.
+
+**Obsługa alertu:** każde prawdopodobne konto ma swój wiersz i menu „...”. Wybierz „**Powiąż**” lub „**Zostaw niepowiązane**” przy wątpliwości, „**Rozłącz**” lub „**Zostaw powiązane**” przy powiązaniu nałożonym z urzędu. Wybór zastępuje menu wynikiem i nazwą osoby, która zdecydowała; alert jest obsłużony, gdy obsłużone są wszystkie jego wiersze.
 
 ## Często zadawane pytania {#faq}
+
+### Jak sprawdzić, czy członek ma podwójne konto na Discordzie?
+
+Dzięki [captchy](./captcha.md#activity-alts) RaidProtect zespół dostaje sygnał o nowym członku, którego prawdopodobnie obsługuje ta sama osoba co członka Twojego serwera. Aby zobaczyć konta już powiązane z członkiem, użyj `/alt` z jego wzmianką lub [identyfikatorem](../guides/id.mdx).
+
+### Jak nie pozwolić zbanowanemu członkowi wrócić z innym kontem?
+
+Powiąż jego konta komendą `/alt`. W trybie „**Od razu**” zbanowanie jednego banuje też wszystkie pozostałe, nawet te, których nie ma na serwerze. Rozszerzanie kar jest zarezerwowane dla serwerów [Premium](/premium).
+
+### Jak zabronić podwójnych kont na serwerze Discord?
+
+Włącz [Jedno konto na osobę](#single-account): tylko konto główne każdej grupy zachowuje dostęp do serwera, pozostałe trafiają do kwarantanny z rolą Jail. Ustawienie działa na konta powiązane przez Twój zespół lub przez captchę.
 
 ### Czy podwójne konta są współdzielone między serwerami?
 
@@ -143,9 +175,9 @@ Nie. Grupy są właściwe dla Twojego serwera i nic nie jest udostępniane inny
 
 ### Czy RaidProtect używa adresu IP do wykrywania podwójnych kont? {#ip}
 
-Nie. Nigdy nie pobieramy adresu IP: bot nie dostaje go od Discorda, a [Activity captcha](./captcha.md#privacy) przechodzi przez proxy Discorda, które go nie przekazuje. Podwójne konta są łączone przez Twój zespół komendą `/alt` albo wykrywane przez sprawdzenie urządzenia, wykonane za zgodą członka. Powiązanie oparte wyłącznie na urządzeniu nigdy nie jest stosowane z urzędu: jest proponowane Twojemu zespołowi. Aby dowiedzieć się więcej, przeczytaj nasz artykuł o [captcha i weryfikacji na Discordzie](/pl/learn/captcha-discord#alts).
+Nie. Nigdy nie pobieramy adresu IP: bot nie dostaje go od Discorda, a [Activity captcha](./captcha.md#privacy) przechodzi przez proxy Discorda, które go nie przekazuje. Podwójne konta są łączone przez Twój zespół komendą `/alt` albo wykrywane przez sprawdzenie urządzenia, wykonane za zgodą członka. Powiązanie oparte wyłącznie na urządzeniu nigdy nie jest stosowane z urzędu: jest proponowane Twojemu zespołowi. Aby dowiedzieć się więcej, przeczytaj nasz artykuł o [captcha i weryfikacji na Discordzie](/learn/captcha-discord#alts).
 
-### Co się dzieje, gdy odbanuję jedno z kont?
+### Co się dzieje, gdy zdejmę ban z jednego z kont?
 
 Zdjęcie kary z jednego z kont zdejmuje ją ze wszystkich kont grupy.
 

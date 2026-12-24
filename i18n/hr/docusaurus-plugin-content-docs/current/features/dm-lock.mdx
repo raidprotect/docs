@@ -1,42 +1,47 @@
 ---
-title: Zatvaranje privatnih poruka
-description: "RaidProtectovo zatvaranje privatnih poruka trajno blokira privatne poruke koje potječu s Vašeg Discord poslužitelja, štit protiv spama i prijevara."
+title: "Blokiranje privatnih poruka među članovima na Discordu"
+sidebar_label: Zatvaranje privatnih poruka
+description: "Blokirajte privatne poruke među članovima svog Discord poslužitelja i zaustavite spam i prijevare, bez ručnog obnavljanja blokade svaka 24 sata."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
-
-<DmLockMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-RaidProtectova značajka **Zatvaranje privatnih poruka** trajno zatvara pristup privatnim porukama (PP) poslanima s poslužitelja, čime nadilazi Discordovo izvorno ograničenje koje to blokiranje dopušta samo na 24 sata putem sigurnosne radnje „Pauziraj izravne poruke”.
+Zlonamjeran račun koji uđe na Vaš Discord poslužitelj može pisati privatne poruke svim Vašim članovima, izvan vidokruga moderatora. **Zatvaranje privatnih poruka** u RaidProtectu blokira takve poruke. Discord nudi tu blokadu najviše na 24 sata; mi je obnavljamo sve dok je držite uključenom.
 
-## 🚦 Slučajevi upotrebe i preporuke {#recommendations}
+<DmLockMockup />
 
-- **Poslužitelji izloženi spamu ili uznemiravanju:** Zatvaranje privatnih poruka osobito se preporučuje javnim zajednicama ili zajednicama s velikom publikom, u kojima je rizik od zlouporabe putem privatnih poruka veći.
-- **Privremeni događaji ili osjetljiva razdoblja:** Pri lansiranjima, važnim objavama ili razdobljima velikog priljeva (npr. natječaji, promocije), uključivanje zatvaranja privatnih poruka pomaže spriječiti pokušaje [phishinga](/hr/learn/token-grabber) ili prijevare.
-- **Zajednice s mladom publikom:** Na poslužiteljima s velikim brojem maloljetnika ograničavanje privatnih poruka može povećati sigurnost i spriječiti neprimjereno ponašanje.
-- **Neprekidna zaštita:** Zahvaljujući automatizaciji nema ranjivog razdoblja zbog zaboravljenog ručnog obnavljanja.
+<InBrief>
 
-## ❓ Kako funkcionira zatvaranje privatnih poruka {#working}
+- <BotIcon name="DmlockWhite" />**Čemu služi:** sprječava spammere i prevarante da pišu privatne poruke Vašim članovima.
+- <BotIcon name="Settings" />**Gdje se podešava:** <SettingsPath to={['Zaštita', 'Zatvaranje privatnih poruka']} /> ili naredba `/dmlock`
 
-RaidProtect automatski obnavlja blokadu privatnih poruka prije njezina isteka, bez ranjivog razdoblja.
+</InBrief>
 
-:::info
-I dalje je moguće slati i primati poruke:
-- od prijatelja
-- od botova
-- od osoblja
-:::
+## <BotIcon name="Alert" />Kada zatvoriti privatne poruke? {#recommendations}
+
+- **Javni ili vrlo posjećeni poslužitelj:** što je više članova, veći je rizik od spama i uznemiravanja u privatnim porukama.
+- **Osjetljivo razdoblje:** lansiranje, važna objava, nagradna igra ili promocija privlače pokušaje [phishinga](/learn/token-grabber) i prijevara.
+- **Mlada zajednica:** na poslužitelju s mnogo maloljetnika ograničavanje privatnih poruka pomaže spriječiti neprimjereno ponašanje.
+
+## <BotIcon name="DmlockWhite" />Kako to radi? {#working}
+
+RaidProtect koristi Discordovu sigurnosnu radnju „Pauziraj privatne poruke”, ograničenu na 24 sata. Obnavlja je prije isteka: privatne poruke se u međuvremenu nikad ne otvore, čak i ako nitko ne misli na to.
+
+Vaši članovi i dalje mogu razmjenjivati privatne poruke s:
+- prijateljima;
+- osobama s kojima su već razmjenjivali poruke;
+- botovima;
+- osobljem.
+
 :::warning
-Discordove funkcije zajednice nužne su za ispravan rad zatvaranja privatnih poruka. [Slijedite naš vodič kako biste provjerili je li zajednica uključena na Vašem poslužitelju.](../guides/community.md)
+Zatvaranje privatnih poruka zahtijeva Discordove funkcije zajednice. [Provjerite je li zajednica uključena na Vašem poslužitelju.](../guides/community.md)
 :::
 
-## 🚩 Postavljanje zatvaranja privatnih poruka {#config}
+## <BotIcon name="Settings" />Zatvaranje privatnih poruka {#config}
 
 1. Pokrenite [naredbu `/settings`](../setup.md#settings).
 2. Otvorite karticu „**Zaštita**”.
@@ -47,22 +52,18 @@ Discordove funkcije zajednice nužne su za ispravan rad zatvaranja privatnih por
 
 ### Naredba /dmlock {#dmlock}
 
-Možete koristiti i naredbu: ```/dmlock```
+<Command name="/dmlock" />
 
-Ona otvara zaslon „**Postavke zatvorenih privatnih poruka**”, s prekidačem za uključivanje ili isključivanje zaštite. Ako nedostaje preduvjet (način rada Zajednica ili dopuštenje „**Upravljanje poslužiteljem**”), okvir Vas o tome obavještava, a gumb „**Osvježi**” omogućuje Vam da nakon ispravka ponovno provjerite. Naredba je rezervirana za članove koji imaju dopuštenje „**Upravljanje poslužiteljem**”.
+Naredba otvara zaslon „**Postavke zatvorenih privatnih poruka**” s prekidačem za uključivanje i isključivanje zaštite. Ako nedostaje preduvjet (zajednica ili dopuštenje „**Upravljanje poslužiteljem**”), prikazuje se okvir s objašnjenjem. Ispravite ga i kliknite „**Osvježi**” za ponovnu provjeru.
 
 <Settings start="dmlockCommand" />
 
-## ℹ️ Naredba /dmlock-info {#info}
+## <BotIcon name="Info" />Obavijestite članove naredbom /dmlock-info {#info}
 
-Naredba `/dmlock-info` omogućuje da članove obavijestite o trenutačnom stanju **zatvaranja privatnih poruka** na poslužitelju. Prikazuje jasnu poruku koja navodi je li ograničenje **uključeno** ili **isključeno**, uz poučno objašnjenje njegove svrhe.
+<Command name="/dmlock-info" />
 
-**Cilj:**
-- Objasniti zašto su privatne poruke ograničene (borba protiv spama, prijevara, phishinga).
-- Smanjiti zbunjenost i ponavljana pitanja novih članova.
-- Podsjetiti na uvjete za nastavak razmjene privatnih poruka (prijatelji, osoblje, botovi, raniji kontakti).
+Novi član koji ne uspije poslati privatnu poruku mogao bi pitati Vaš tim zašto. Ova naredba mu odgovara: prikazuje jesu li privatne poruke na poslužitelju zatvorene ili otvorene, zašto (spam, prijevare, phishing) i s kime se i dalje može dopisivati (prijatelji, osoblje, botovi, raniji kontakti).
 
-**Primjer prikaza**
 <SeparatedBox>
 <Tabs>
   <TabItem value="enable" label="Uključeno" default>
@@ -78,30 +79,38 @@ Naredba `/dmlock-info` omogućuje da članove obavijestite o trenutačnom stanju
 </Tabs>
 </SeparatedBox>
 
-### ⚙️ Dobre prakse
+### Dobre prakse {#bonnes-pratiques}
 
-- Potaknite aktivne članove da koriste `/dmlock-info` kako bi odgovarali na pitanja novih članova.
-- Prikazujte ga redovito ili ga prikvačite u svojim kanalima dobrodošlice.
-- Kombinirajte ga sa svojim pravilima ili obavijestima kako biste podsjetili na politiku poslužitelja protiv spama.
+- Pozovite aktivne članove da koriste `/dmlock-info` kako bi odgovarali na pitanja novih članova.
+- Prikazujte poruku redovito ili je prikvačite u svoje kanale dobrodošlice.
+- Priložite je pravilima ili objavama kako biste podsjetili na antispam politiku poslužitelja.
 
 ## Često postavljana pitanja {#faq}
 
-### Gdje se uključuje zatvaranje privatnih poruka?
+### Kako spriječiti članove Discord poslužitelja da si šalju privatne poruke?
+
+Uključite Zatvaranje privatnih poruka naredbom `/dmlock`. Privatne poruke među članovima koji se ne poznaju su blokirane; prijatelji, raniji kontakti, botovi i osoblje i dalje mogu pisati.
+
+### Gdje uključiti Zatvaranje privatnih poruka?
 
 U `/settings`, na kartici Zaštita, klikom na „Uredi” pokraj „Zatvaranje privatnih poruka”, zatim označavanjem „Zatvori privatne poruke poslužitelja”. Naredba `/dmlock` također otvara zaseban zaslon.
 
-### Zašto ne mogu uključiti zatvaranje privatnih poruka?
+### Zašto ne mogu uključiti Zatvaranje privatnih poruka?
 
 Nedostaje preduvjet: na Vašem poslužitelju mora biti uključen Discordov način rada Zajednica, a RaidProtect mora imati dopuštenje „Upravljanje poslužiteljem”.
 
 ### Koliko dugo privatne poruke ostaju zatvorene?
 
-Dok je zaštita uključena. Discord ograničava svoju sigurnosnu radnju na 24 sata, a mi je automatski obnavljamo dok ne isključite zatvaranje privatnih poruka.
+Sve dok je zaštita uključena. Discord ograničava svoju sigurnosnu radnju na 24 sata, a mi je automatski obnavljamo dok ne isključite Zatvaranje privatnih poruka.
 
-### Mogu li si članovi i dalje pisati privatne poruke?
+### Mogu li članovi i dalje pisati jedni drugima privatne poruke?
 
 Da, ako su prijatelji ili su već razmjenjivali poruke. Botovi i osoblje također uvijek mogu slati privatne poruke.
 
-### Uključuje li DISCON zatvaranje privatnih poruka?
+### Može li se zatvoriti privatne poruke samo tijekom raida?
+
+Da, opcijom [Zatvori privatne poruke](./raid-mode.md#close-dm) u Auto RaidModeu. Privatne poruke se zatvaraju kad se uključi raid mode, a na kraju se vraćaju na prethodnu postavku. Primjenjuje se samo uz radnju „**Blokiraj pozivnice**”.
+
+### Uključuje li DISCON Zatvaranje privatnih poruka?
 
 Da, od razine 3 [DISCON-a](./discon.md). Pri spuštanju razine isključujemo ga samo ako ga je uključio DISCON.

@@ -1,72 +1,73 @@
 ---
-title: Fejl og problemer
-description: "Har du problemer med RaidProtect? Her finder du løsningerne på de mest almindelige fejl, så din bot kommer på fode igen."
+title: "RaidProtect virker ikke: hvad kan du gøre?"
+sidebar_label: Fejl og problemer
+description: "Kommandofejl, anti-spam der ikke reagerer, captcha der omgås: løsninger på de mest almindelige problemer med RaidProtect på Discord."
 ---
 
-Har du problemer med RaidProtect? Løsningen findes sikkert her.
+Viser RaidProtect en fejl, sanktionerer den ikke en spammer, eller lader den medlemmer komme ind uden captcha? Denne side samler de mest almindelige problemer på en Discord-server og viser, hvordan du løser dem.
 
-Nogle gange fungerer tingene ikke helt som forventet. Her er de **mest almindelige problemer**, du kan støde på, og hvordan du løser dem. 🤗 
+Tjek først to ting, som hjælper i de fleste tilfælde nedenfor:
+- RaidProtect har tilladelsen **Administrator**.
+- Dens rolle står på samme niveau som administratorernes. Skærmen [»**Hierarki**«](../setup.md#hierarchy) i `/settings` viser de roller, der står over den.
 
-Hvis denne side ikke svarer på et problem, du oplever, [**så tøv ikke med at kontakte vores support**](https://raidprotect.bot/discord), som med glæde hjælper dig!
+Hvis dit problem ikke står på denne side, eller hvis løsningen ikke er nok, kan du [kontakte vores support](https://raidprotect.bot/discord).
 
 ## Botten viser en fejl, når jeg bruger en kommando {#commands}
 
-Hvis kommandoen ikke bliver udført, **kan RaidProtect vise en fejl** i stedet for det forventede resultat. I de fleste tilfælde står der en anvisning i beskeden, men det kan også være en mere generel besked. Sådan løser du problemet i de fleste tilfælde. 🧐 
+Fejlmeddelelsen siger ofte, hvad der er galt, men den kan også være mere generel. Prøv i denne rækkefølge:
 
-- **Gør det, der står.** Nogle fejl forklarer tydeligt problemet. Hvis botten beder dig om at gøre noget, så gør det.
+1. **Følg det, der står.** Hvis botten beder dig om at gøre noget, så gør det.
+2. **Tjek kommandoens parametre.** Se i [kommandolisten](../commands.mdx), hvordan den skrives. Kantede parenteser (`[]`) skal ikke skrives.
+3. **Tjek botens tilladelser:** tilladelsen **Administrator** og en rolle på samme niveau som administratorernes.
+4. **Prøv kommandoen igen.** Problemet kan være midlertidigt.
 
-- **Kontrollér kommandoens parametre.** Det kan simpelthen være, at kommandoen er skrevet forkert, så se i hjælpen, hvordan den bruges. Husk, at de kantede parenteser ([]) ikke skal med.
-
-- **Kontrollér botens tilladelser.** Den skal have tilladelsen **Administrator** og stå på samme niveau som administratorerne i rollernes rækkefølge.
-
-- **Prøv kommandoen igen.** Nogle gange løser problemet sig, uden at man ved hvorfor.
-
-Hvis du stadig får en fejl, selv om du har fulgt disse råd, så [kontakt vores support](https://raidprotect.bot/discord), så vi kan hjælpe dig. 🤝 
+Fortsætter fejlen? [Kontakt vores support](https://raidprotect.bot/discord).
 
 ## Botens logkanal blev ikke oprettet af sig selv {#logs}
 
-For at give dig besked om de handlinger, den udfører, har RaidProtect brug for en logkanal. Kanalen oprettes automatisk, når botten kommer til serveren for første gang, men nogle gange bliver der ikke oprettet nogen kanal. Sådan afhjælper du det. ⚙️ 
+RaidProtect giver dig besked om sine handlinger i en logkanal. Den opretter kanalen, første gang den kommer ind på din server. Hvis kanalen ikke findes:
 
-- **Sørg for, at botten er Administrator.** For at botten fungerer ordentligt, skal den have tilladelsen Administrator. Hvis det ikke er gjort, så gå til rolleindstillingerne og giv RaidProtect-rollen denne tilladelse. Så skal du bare initialisere botten manuelt, for at alt virker (se lige nedenfor)!
+1. **Giv botten tilladelsen Administrator.** Åbn din servers rolleindstillinger, og giv den til rollen RaidProtect.
+2. **Start installationen igen** med [kommandoen `/setup`](../setup.md#install): logkanalen oprettes sammen med den.
+3. **Vælg selv en kanal,** hvis intet andet hjælper: <SettingsPath to={['Værktøjer', 'RaidProtect-logs']} />, knappen »**Indstil**«.
 
-- **Kontrollér, at botten er korrekt initialiseret.** Det sker normalt automatisk, men du kan fremtvinge initialiseringen med [kommandoen `/setup`](../setup.md#install). Logkanalen bør blive oprettet automatisk.
-
-- **Vælg en kanal manuelt.** Hvis intet virker, så rolig, du kan selv vælge logkanalen! Kør [kommandoen `/settings`](../setup.md#settings), åbn fanen »**Værktøjer**«, og klik på »**Indstil**« ved siden af »**RaidProtect-logs**«. Her kan du vælge en generel kanal og, hvis du vil, en kanal dedikeret til moderering og en anden til captchaen: hvis de to lades tomme, bruges den generelle kanal.
+På denne skærm vælger du en generel kanal og, hvis du vil, en kanal til moderation og en anden til captcha. Hvis de to sidste står tomme, bruger de den generelle kanal.
 
 ## En bruger spammede, men botten sanktionerede ikke vedkommende {#anti-spam}
 
-[Anti-spam](../features/anti-spam.mdx) er en af RaidProtects vigtigste funktioner, og det kan være irriterende, hvis den ikke virker. Men rolig, det meste af tiden er det ikke noget alvorligt. 😇 
+Start med en simulering. På skærmen »**Beskeder**« i [anti-spam](../features/anti-spam.mdx) skal du klikke på »**Simulér**«. For et givet medlem, en given kanal og en given type spam fortæller RaidProtect dig, om anti-spam ville blive udløst, og ellers hvorfor (modul slået fra, kanal eller rolle ignoreret, medlem over botten osv.). [Kommandoen `/feedback`](../features/utilities.mdx#feedback) tilbyder også denne diagnose, når du melder en fejl i anti-spam.
 
-- **Hvis anti-spam beder om, at spammen stopper**, men ikke sanktionerer, skyldes det sandsynligvis manglende tilladelser. Husk, at botten skal have tilladelsen Administrator og stå på samme niveau som administratorerne i rollernes rækkefølge. Skærmen [»**Hierarki**«](../setup.md#hierarchy) i `/settings` viser de roller, der er placeret over den.
+Disse årsager er mulige:
 
-- **Kontrollér anti-spams indstillinger.** Det er dumt nok, men nogle glemmer, at de har ignoreret en kanal. En kanal, hvis navn indeholder »spam«, ignoreres også altid.
+- **Botten beder om, at spammen stopper, men sanktionerer ikke.** Den mangler sandsynligvis en tilladelse: den skal være Administrator og have en rolle på samme niveau som administratorernes. Skærmen [»**Hierarki**«](../setup.md#hierarchy) i `/settings` viser de roller, der står over den.
+- **Kanalen er ignoreret.** Tjek de ignorerede kanaler i anti-spam-indstillingerne. En kanal, hvis navn indeholder »spam«, ignoreres også, så længe kontakten »**Ignorer «spam»-kanaler**« er [slået til](../features/anti-spam.mdx#ignore).
+- **Spammeren er en del af staffen.** Medlemmer med Administrator, Administrer server eller Administrer beskeder ignoreres, så længe du ikke selv har ignoreret nogen roller eller medlemmer. Hvis du tester anti-spam på din egen server, er der derfor risiko for, at den ikke opdager dig.
+- **Spammen er for kort.** Anti-spam reagerer på en mængde beskeder, ikke på én enkelt besked.
+- **Sanktionen er slået fra.** Tjek sanktionen for den pågældende [udløser](../features/anti-spam.mdx#triggers).
 
-- **Kør en simulering.** På skærmen »**Beskeder**« i anti-spam fortæller knappen »**Simulér**« dig for et givent medlem, en given kanal og en given type spam, om anti-spam ville udløses, og hvis ikke, hvorfor (modulet er slukket, kanalen eller rollen er ignoreret, medlemmet står over botten…). [Kommandoen `/feedback`](../features/utilities.mdx#feedback) tilbyder også denne diagnose, når du anmelder en fejl i anti-spam.
-
-- **Kontrollér spammerens tilladelser.** Staff-medlemmer (Administrator, Administrer server, Administrer beskeder) ignoreres, så længe du ikke selv har ignoreret nogen roller eller medlemmer. Hvis du tester anti-spam på din egen server, er der derfor risiko for, at den ikke opdager dig.
-
-- **Er spammen lang nok?** Anti-spam reagerer på et antal beskeder, ikke på en enkelt besked. Vær ikke for hurtig, og kontrollér, at sanktionen for den pågældende [udløser](../features/anti-spam.mdx#triggers) ikke er deaktiveret.
-
-Hvis en spam trods alt stadig ikke opdages, så [kontakt os på vores supportserver](https://raidprotect.bot/discord), og vedhæft et **skærmbillede af problemet**.
+Hvis en spam stadig ikke bliver opdaget, kan du [kontakte os på vores supportserver](https://raidprotect.bot/discord) med et **skærmbillede af problemet**.
 
 ## Brugerne får adgang til serveren uden at bestå captchaen {#captcha}
 
-Dette problem er ret almindeligt, men afhænger af **din servers indstillinger**. Lad os se, hvordan du afhjælper det. 🏥 
+Årsagen ligger oftest i **din servers indstillinger:**
 
-- **Har du en automatisk rolle?** Hvis du har indstillet en bot (andre end RaidProtect) til at give nye ankomne en rolle på din server, kan det forstyrre captchaen. Erstat den med [RaidProtects automatiske roller](../features/onboarding.md#autorole), som gives, når captchaen er bestået.
+- **Er captcha slået til?** Det er en valgfri funktion. Slå den til i <SettingsPath to={['Ankomster', 'Captcha']} /> ved at følge [captcha-siden](../features/captcha.md#config).
+- **Hvad udløser den?** Med »**Automatisk**« gælder captcha kun under et raid eller ved et højt [DISCON](../features/discon.md)-niveau: resten af tiden kommer nye medlemmer direkte ind. Vælg »**Altid**«, for at alle nye medlemmer skal igennem captcha.
+- **Giver en anden bot en rolle ved ankomst?** Den rolle kan åbne dine kanaler før captcha. Erstat den med [RaidProtects automatiske roller](../features/onboarding.md#autorole), som gives, når captcha er bestået.
+- **Omgår en rolle eller en kanal den?** Captcha-skærmen viser de kanaler, som verifikationsrollen stadig kan se, og de roller, der giver adgang til serveren uden at bestå den, med en knap til at rette det.
 
-- **Har du aktiveret captchaen?** Det er en valgfri funktion: aktivér den under fanen »**Ankomster**« i [`/settings`](../setup.md#settings). Se [siden om captchaen](../features/captcha.md#config) for at få mere at vide.
-
-- **Hvordan udløses den?** Med »**Automatisk**« gælder captchaen kun under et raid eller et højt [DISCON](../features/discon.md)-niveau: resten af tiden kommer de nyankomne direkte ind. Vælg »**Altid**«, så hver nyankommen skal tage captchaen.
-
-- **Er der en rolle eller en kanal, der omgår den?** Captchaens skærm viser de kanaler, som verificeringsrollen stadig kan se, og de roller, der giver adgang til serveren uden at tage den, med en knap til at rette det.
+Vises verifikationskanalen ikke for nye medlemmer? Følg guiden [Discord-velkomst og captcha](./onboarding.md).
 
 ## Kommandoen /snipe finder ingen beskeder {#snipe}
 
-[Kommandoen `/snipe`](../features/moderation.mdx#snipe) læser de beskeder, som RaidProtect har i hukommelsen i 30 minutter (24 timer med [Premium](/da/premium)). Uden aktiv anti-spam eller aktive anmeldelser er denne caching slået fra som standard: aktivér »**Caching af beskeder**« under fanen »**Værktøjer**« i [`/settings`](../setup.md#settings). Kun beskeder, der er slettet, efter den blev aktiveret, kan findes.
+[Kommandoen `/snipe`](../features/moderation.mdx#snipe) læser de beskeder, som RaidProtect gemmer i hukommelsen i 30 minutter (24 timer med [Premium](/premium)). Uden aktiv anti-spam eller aktive rapporter gemmes der som standard ingenting.
+
+Slå »**Caching af beskeder**« til i <SettingsPath to={['Værktøjer', 'Caching af beskeder']} />. Kun beskeder, der slettes, efter at den er slået til, kan findes igen.
 
 ## Brugerne kan stadig skrive, når jeg låser en kanal {#lock}
 
-Låsekommandoen virker magisk, men den har også sine svagheder. Som [nævnt i denne dokumentation](../features/channel-lock.md#lock) **virker kommandoen kun på rollen @everyone**. Det betyder, at hvis en rolle i den kanal, du vil låse, udtrykkeligt har tilladelse til at skrive, kan den stadig gøre det. Et billede siger mere end tusind ord, så her er, hvordan det ser ud i praksis. 🔍 
+[Kommandoen `/lock`](../features/channel-lock.md#lock) **virker kun på rollen `@everyone`**. Hvis en anden rolle udtrykkeligt har tilladelse til at skrive i kanalen, kan dens medlemmer stadig skrive.
+
+I kanalens tilladelser skal du sætte »**Send beskeder**« tilbage på skråstregen (/) for den rolle i stedet for det grønne flueben:
 
 ![Skærmbillede af indstillingen til at låse en kanal](../../../../en/docusaurus-plugin-content-docs/current/assets/lock-channel-messages-raidprotect.png)

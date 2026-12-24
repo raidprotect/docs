@@ -1,99 +1,85 @@
 ---
-title: Tunnusten käyttö
-description: "Opi hakemaan Discord-tunnus (käyttäjä, kanava, viesti) kehittäjätilan avulla ja käyttämään sitä RaidProtectin komennoissa."
+title: "Discord-tunnuksen (ID) löytäminen"
+sidebar_label: Tunnusten käyttö
+description: "Löydä Discord-käyttäjän, kanavan, palvelimen tai viestin tunnus (ID) kehittäjätilalla, tietokoneella ja mobiilissa."
 ---
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Discord-tunnukset ovat yksilöllisiä numeroita, joiden avulla jokainen käyttäjä, kanava, palvelin tai viesti voidaan tunnistaa Discordissa tarkasti. Ne ovat luotettava ja pysyvä tapa tunnistaa alustan kohteita.
+Discord-tunnus (tai ID) on yksilöllinen numero, jonka jokainen käyttäjä, kanava, palvelin ja viesti saa. Se ei koskaan muutu, toisin kuin lempinimi. Sen kopioimiseksi sinun on ensin otettava käyttöön Discordin kehittäjätila.
 
-:::note Hyöty moderoinnissa
-Discord-tunnusten käyttö on erityisen hyödyllistä moderointitoimissa, koska sen avulla voit:
-- **Rangaista poissaolevaa käyttäjää**: antaa porttikiellon jollekulle, joka on jo poistunut palvelimelta
-- **Välttää virheet**: tunnistaa oikean henkilön tarkasti, vaikka lempinimet olisivat samanlaisia
-- **Pitää kirjaa**: tunnukset eivät koskaan muutu, toisin kuin lempinimet
-- **Ratkaista erimielisyydet**: selkeä tunnistus erikoismerkkien tapauksessa
-:::
+Moderoinnissa tunnuksen avulla voit:
+- **rangaista poissaolevaa**: antaa porttikiellon jollekin, joka on jo poistunut palvelimelta;
+- **kohdistaa oikeaan henkilöön**, vaikka useilla jäsenillä olisi samankaltainen lempinimi tai paljon erikoismerkkejä;
+- **säilyttää jäljen**: jäsen voi vaihtaa lempinimeä, ei tunnusta.
 
-## Kehittäjätilan käyttöönotto
+## <BotIcon name="Settings" />Kehittäjätilan ottaminen käyttöön {#developer-mode}
 
-Kehittäjätila täytyy ottaa käyttöön, jotta Discord-tunnuksia voi käyttää.
+<Anchor id="activation-du-mode-développeur" />Ilman tätä tilaa Discord ei näytä tunnuksen kopiointivaihtoehtoa.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="desktop" label="Discordin työpöytä- ja verkkoversiossa" default>
 
-    1. **Avaa käyttäjäasetukset**
-    - Napsauta rataskuvaketta ⚙️ käyttöliittymän vasemmassa alareunassa
-
-    2. **Siirry lisäasetuksiin**
-    - Siirry sivupalkissa **Lisäasetukset**-välilehdelle
-
-    3. **Ota kehittäjätila käyttöön**
-    - Ota **”Kehittäjätila”**-asetus käyttöön napsauttamalla kytkintä
-    - Kytkimen pitäisi muuttua siniseksi, kun asetus on käytössä
+    1. **Avaa käyttäjäasetukset**: napsauta hammasratasta vasemmassa alakulmassa.
+    2. **Avaa ”Lisäasetukset”-välilehti** sivupalkista.
+    3. **Ota käyttöön ”Kehittäjätila”.** Kytkin muuttuu siniseksi.
 
   </TabItem>
   <TabItem value="mobile" label="Discordin mobiiliversiossa">
 
-    1. **Avaa käyttäjäasetukset**
-    - Napauta avatariasi oikeassa alakulmassa
-    - Napauta rataskuvaketta ⚙️ käyttöliittymän oikeassa yläkulmassa
-
-    2. **Siirry lisäasetuksiin**
-    - Selaa alas ja napauta **”Lisäasetukset”**
-
-    3. **Ota kehittäjätila käyttöön**
-    - Ota **”Kehittäjätila”**-asetus käyttöön
+    1. **Avaa käyttäjäasetukset**: napauta avatariasi oikeassa alakulmassa ja sitten hammasratasta oikeassa yläkulmassa.
+    2. **Avaa ”Lisäasetukset”** selaamalla luetteloa.
+    3. **Ota käyttöön ”Kehittäjätila”.**
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## Tunnuksen kopiointi
+## <BotIcon name="ID" />Tunnuksen kopiointi {#copier-un-identifiant}
 
-Kun kehittäjätila on käytössä, voit kopioida minkä tahansa kohteen tunnuksen:
+Valitse, minkä tunnuksen haluat:
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="user" label="Käyttäjätunnus" default>
 
-    - **Napsauta hiiren kakkospainikkeella** avataria tai käyttäjänimeä
-    - Valitse **”Kopioi käyttäjätunnus”**
+    1. **Napsauta hiiren kakkospainikkeella** avataria tai käyttäjänimeä.
+    2. Napsauta ”**Kopioi käyttäjätunnus**”.
 
   </TabItem>
   <TabItem value="channel" label="Kanavan tunnus">
 
-    - **Napsauta hiiren kakkospainikkeella** kanavan nimeä kanavaluettelossa
-    - Valitse **”Kopioi kanavan tunnus”**
+    1. **Napsauta hiiren kakkospainikkeella** kanavan nimeä kanavaluettelossa.
+    2. Napsauta ”**Kopioi kanavan tunnus**”.
 
   </TabItem>
   <TabItem value="server" label="Palvelimen tunnus">
 
-    - **Napsauta hiiren kakkospainikkeella** palvelimen nimeä vasemmassa yläkulmassa
-    - Valitse **”Kopioi palvelimen tunnus”**
+    1. **Napsauta hiiren kakkospainikkeella** palvelimen nimeä vasemmassa yläkulmassa.
+    2. Napsauta ”**Kopioi palvelimen tunnus**”.
 
   </TabItem>
   <TabItem value="message" label="Viestin tunnus">
 
-    - **Napsauta hiiren kakkospainikkeella** viestiä
-    - Valitse **”Kopioi viestin tunnus”**
+    1. **Napsauta hiiren kakkospainikkeella** viestiä.
+    2. Napsauta ”**Kopioi viestin tunnus**”.
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## Käyttö RaidProtectin kanssa
+## <BotIcon name="SupportsCommand" />Tunnuksen käyttö RaidProtectin kanssa {#utilisation-avec-raidprotect}
 
-Tunnuksia voi käyttää RaidProtectin komennoissa mainintojen sijaan:
+Liitä RaidProtectin komennoissa tunnus maininnan tilalle:
 
 - [`/ban user:123456789012345678 reason:Palvelimen sääntöjen rikkominen`](../features/moderation#ban)
 - [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
 - [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
 - [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
 
-:::info
-Voit antaa käyttäjälle porttikiellon hänen Discord-tunnuksensa perusteella, vaikka hän ei olisi paikalla tai palvelimellasi.
+:::tip
+Voit antaa käyttäjälle porttikiellon hänen tunnuksellaan, vaikka hän ei olisi yhteydessä tai ei olisi palvelimellasi.
 :::

@@ -9220,7 +9220,7 @@
     "message": "メンションするロール"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "許可ドメイン以外へのリンクを含むメッセージをブロックします。セレクターの GIF もリンクとして扱われます。GIF を通すには `tenor.com` を許可してください。"
+    "message": "許可ドメインとチェックした GIF サイト以外へのリンクを含むメッセージをブロックします。"
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "許可ドメイン以外へのリンクを含むメッセージを、Discord が拒否します。メッセージの「リンク」ルールです。"
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "昨日 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1週間"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2週間"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4週間"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1か月"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2か月"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3か月"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6か月"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1年"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6時間"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3日"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 段階"
+  },
+  "mockup.v2.policies.name": {
+    "message": "モデレーションポリシー"
+  },
+  "mockup.v2.policies.description": {
+    "message": "メンバーの処罰が積み重なったときの RaidProtect の対応です。"
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "処罰のエスカレーション"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "チーム、RaidProtect、AutoMod による処罰が数えられます。段階が適用した処罰は数えられません。"
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "カウント対象期間"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "この期間を過ぎた処罰は数えません。解除された処罰も数えません。"
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "段階"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "段階は、メンバーがその段階の制裁数に達したときに 1 度だけ適用されます。それ以降は次の段階が担当します。"
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "RaidProtect からの提案段階です。変更や削除ができます。エスカレーションが無効の間は何も適用されません。"
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "段階を追加"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "段階を編集または削除"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "メンバーがカウント対象期間中にこの回数の処罰に達すると、RaidProtect はこの段階の処罰を 1 度だけ適用します。複数の段階に同時に達した場合は、最も重いものだけが適用されます。"
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "数える処罰の種類です。チーム、RaidProtect、AutoMod のいずれによる処罰も対象です。"
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "この段階に達するために、メンバーが受ける必要のある処罰の回数です。"
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "段階に達したときに RaidProtect が適用する処罰と、期間がある場合はその長さです。"
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "この期間中に受けた処罰だけが数えられます。"
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "サーバーの設定（1か月）"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "1 時間 まで。それより長いタイムアウトはミュートとして数えます。"
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "さらに、1 時間 を超えるタイムアウト（ミュートロールで適用）も数えます。"
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "保存"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "段階を編集"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "数える処罰"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "処罰の回数"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "適用する処罰"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "処罰の期間"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "削除"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "1 時間 を超えると、ミュートロールで適用されます"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "許可する GIF・画像サイト"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "Discord で選んだ GIF はこれらのサイトへのリンクです。チェックを外すと、そのサイトの GIF はブロックされます。"
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "なし：GIF はブロックされます"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "招待は閉じられ、レイドに参加したアカウントはキックされます。無効にするには、次のコマンドを使用してください"
+  },
+  "featureCard.experiment": {
+    "message": "実験中"
+  },
+  "featureCard.cta": {
+    "message": "機能を見る"
+  },
+  "faq.expandAll": {
+    "message": "すべて開く"
+  },
+  "command.permission": {
+    "message": "必要な権限："
+  },
+  "command.open": {
+    "message": "クリックして詳細を見る"
+  },
+  "sanctionColors.permanent": {
+    "message": "永続"
+  },
+  "sanctionColors.temporary": {
+    "message": "一時的"
+  },
+  "sanctionColors.oneOff": {
+    "message": "単発"
+  },
+  "sanctionColors.lifted": {
+    "message": "処罰の解除"
+  },
+  "sanctionColors.mass": {
+    "message": "一括処理"
+  },
+  "inBrief.title": {
+    "message": "要点"
+  },
+  "mockup.v2.native.description": {
+    "message": "Discord 自身がメッセージの送信前に適用する 3 つのフィルターを、RaidProtect から設定できます。Discord ではサーバーごとに各フィルターを 1 つしか持てません。"
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "{user.mention} さん、**{server.name}** へようこそ！ 🎉"
   }
 }

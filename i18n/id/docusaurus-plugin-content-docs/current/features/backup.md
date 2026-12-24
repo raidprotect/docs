@@ -1,37 +1,51 @@
 ---
-title: Cadangan
-description: "Cadangkan server Discord kamu dengan RaidProtect (kanal, peran, izin, pengaturan, emoji), pulihkan setelah raid, dan urungkan perubahan seorang anggota dalam beberapa klik."
+title: "Cadangan server Discord: buat dan pulihkan"
+sidebar_label: Cadangan
+description: "Cadangkan kanal, peran, izin, dan pengaturan server Discord kamu dengan RaidProtect, pulihkan setelah raid, dan urungkan perubahan seorang anggota."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Raid, akun staf yang diretas, atau salah klik? Dengan `/backup`, kamu mengembalikan server seperti semula tanpa mengulang semuanya secara manual.
+Raid, akun staf yang diretas, atau salah klik? Dengan cadangan RaidProtect, kamu mengembalikan server Discord seperti semula, tanpa mengulang semuanya dengan tangan.
+
+<BackupMockup />
+
+<InBrief>
+
+- <BotIcon name="Backup" />**Fungsinya:** mengembalikan kanal, peran, dan izinnya setelah raid atau kesalahan.
+- <BotIcon name="Time" />**Secara default:** satu cadangan otomatis memungkinkan kamu mundur sampai 2 hari. Cadangan ini mulai berjalan sejak `/backup` pertamamu.
+- <BotIcon name="Settings" />**Di mana menemukannya:** `/backup`, atau <SettingsPath to={['Utilitas', 'Cadangan']} />
+
+</InBrief>
 
 | Situasimu | Yang perlu dilakukan |
 | --- | --- |
-| Seorang anggota merusak semuanya, atau sebuah kanal terhapus karena salah | [Urungkan perubahan](#undo): hanya perubahan yang kamu pilih yang diurungkan. |
-| Seluruh server terkena | [Pulihkan sebuah cadangan](#restore): server kembali ke keadaan pada hari tertentu. |
+| Seorang anggota merusak semuanya, atau sebuah kanal terhapus karena salah | [Urungkan perubahan](#undo): hanya perubahan yang kamu pilih yang dibatalkan. |
+| Seluruh server terdampak | [Pulihkan cadangan](#restore): server kembali ke keadaan pada hari tertentu. |
 | Kamu akan membuat perubahan besar | [Buat cadangan](#create) sebelum mulai. |
 
-## ❓ Bagaimana cara kerjanya? {#working}
+## <BotIcon name="Info" />Bagaimana cara kerjanya? {#working}
 
 RaidProtect menyimpan dua hal untukmu:
 
-- **Keadaan server** 2 hari lalu: itulah [cadangan otomatis](#automatic). Cadangan ini dimulai sejak `/backup` pertamamu.
-- **Setiap perubahan sejak saat itu**, lengkap dengan pelakunya dan tanggalnya: itulah yang memungkinkanmu [mengurungkan perubahan](#undo). Tidak ada yang perlu diaktifkan.
+- **Keadaan server** 2 hari lalu: itulah [cadangan otomatis](#automatic). Cadangan ini mulai berjalan sejak `/backup` pertamamu.
+- **Setiap perubahan sejak itu**, beserta pelaku dan tanggalnya: inilah yang memungkinkan [mengurungkan perubahan](#undo). Tidak ada yang perlu diaktifkan.
 
-Kamu bisa menambahkan cadangan buatanmu sendiri. RaidProtect tidak pernah memulihkan apa pun sendiri: sebuah **pratinjau** menunjukkan apa yang akan berubah, dan tidak ada yang bergerak sebelum kamu mengonfirmasi.
+Kamu bisa menambahkan cadanganmu sendiri. RaidProtect tidak pernah memulihkan apa pun sendiri: sebuah **pratinjau** menunjukkan apa yang akan berubah, dan tidak ada yang bergerak sebelum kamu mengonfirmasi.
 
-Semuanya ada di `/backup`, atau di `/settings` > Utilitas > Cadangan. Klik tombolnya untuk mencoba:
+<Command name="/backup" />
+
+Semuanya berlangsung di perintah ini. Klik tombolnya untuk mencoba:
 
 <Settings start="backup" />
 
-## 💾 Membuat cadangan {#create}
+## <BotIcon name="Backup" />Membuat cadangan {#create}
 
 1. Di `/backup`, klik "**Buat**".
 2. Beri nama, lalu kirim.
 
-Cadangan disimpan sampai kamu menghapusnya. Kamu berhak atas **1 cadangan**, atau **5** dengan <PremiumTag />
+Cadangan disimpan sampai kamu menghapusnya. Kamu berhak atas **1 cadangan**, atau **5** dengan <PremiumTag />.
 
 | Disimpan | Tidak disimpan |
 | --- | --- |
@@ -44,11 +58,11 @@ Cadangan disimpan sampai kamu menghapusnya. Kamu berhak atas **1 cadangan**, ata
 
 Klik "**Buka**" untuk melihat isi sebuah cadangan, dan apa yang berubah di server sejak saat itu. Menu "**…**" memungkinkanmu mengganti nama atau menghapusnya.
 
-## 🕒 Cadangan otomatis {#automatic}
+## <BotIcon name="Time" />Cadangan otomatis {#automatic}
 
 Ada satu per server. Cadangan ini maju setiap hari, supaya kamu selalu punya keadaan terbaru, bahkan jika belum pernah membuat cadangan.
 
-**Buka `/backup` sekali sekarang juga**: itulah yang memulainya.
+**Buka `/backup` satu kali sekarang juga**: itulah yang memulai cadangan ini.
 
 | | Tanpa Premium | <PremiumTag /> |
 | --- | --- | --- |
@@ -65,7 +79,7 @@ RaidProtect sedang membaca servermu, tepat setelah `/backup` dibuka untuk pertam
 
 </details>
 
-## ⏪ Urungkan perubahan {#undo}
+## <BotIcon name="Rollback" />Mengurungkan perubahan {#undo}
 
 Urungkan perubahan hanya membatalkan **perubahan yang kamu pilih**. Sisa server tidak bergerak.
 
@@ -83,11 +97,11 @@ Urungkan perubahan hanya membatalkan **perubahan yang kamu pilih**. Sisa server 
 2. Di "**Filter menurut anggota**", pilih akunnya.
 3. Di "**Filter menurut periode**", tentukan kapan semuanya dimulai.
 
-Semua yang dia ubah sejak saat itu sudah tercentang: tinggal memeriksa pratinjaunya.
+Semua yang ia ubah sejak itu sudah tercentang: tinggal memeriksa pratinjau.
 
 ### Filter {#undo-filters}
 
-Ketiga filter bisa digabung. Untuk periode yang tepat, klik "**Pilih tanggal…**" dan tulis saja `14/12 18:00` atau `2026-12-14 18:00`.
+Ketiga filter bisa digabungkan. Untuk periode tertentu, klik "**Pilih tanggal…**" dan tulis misalnya `14/12 18:00`, atau `2026-12-14 18:00`.
 
 Satu kali pengurungan membatalkan **paling banyak 500 perubahan**. Jika lebih, jalankan yang kedua, atau [pulihkan sebuah cadangan](#restore).
 
@@ -102,13 +116,13 @@ Satu kali pengurungan membatalkan **paling banyak 500 perubahan**. Jika lebih, j
 | Bot, undangan, utas, dan aturan AutoMod yang ditambahkan | |
 
 :::warning
-Kanal yang dibuat ulang kembali **tanpa pesannya**. Webhook yang dibuat ulang berganti alamat: ganti alamat lama di semua tempat yang memakainya.
+Kanal yang dibuat ulang kembali **tanpa pesannya**. Webhook yang dibuat ulang berganti alamat: ganti yang lama di mana pun kamu memakainya.
 :::
 
 <details>
 <summary>Perubahan yang dicentang tidak ada di pratinjau?</summary>
 
-Pratinjau menyebutkan berapa banyak perubahan yang dilewati, dan alasannya:
+Pratinjau menyebutkan berapa perubahan yang dilewati, dan alasannya:
 
 - server sudah seperti sebelumnya;
 - kanal atau peran yang diubah sudah tidak ada: centang juga penghapusannya untuk mendapatkannya kembali;
@@ -124,7 +138,7 @@ RaidProtect membaca perubahan dari log audit Discord: bot butuh izin "**Lihat Lo
 
 </details>
 
-## ♻️ Memulihkan cadangan {#restore}
+## <BotIcon name="Refresh" />Memulihkan cadangan {#restore}
 
 1. Di `/backup`, klik "**Buka**" di samping sebuah cadangan, lalu "**Pulihkan**".
 2. Pilih sebuah [mode](#modes).
@@ -136,9 +150,9 @@ RaidProtect membaca perubahan dari log audit Discord: bot butuh izin "**Lihat Lo
 
 | Mode | Membuat ulang yang hilang | Mengembalikan yang berubah | Menghapus yang baru |
 | --- | :---: | :---: | :---: |
-| **Buat ulang yang hilang** | ✅ | ❌ | ❌ |
-| **Buat ulang dan kembalikan** | ✅ | ✅ | ❌ |
-| **Ganti server** | ✅ | ✅ | ✅ |
+| **Buat ulang yang hilang** | Ya | Tidak | Tidak |
+| **Buat ulang dan kembalikan** | Ya | Ya | Tidak |
+| **Ganti server** | Ya | Ya | Ya |
 
 Jika ragu, pilih "**Buat ulang dan kembalikan**": tidak ada yang dihapus.
 
@@ -159,7 +173,7 @@ Di pratinjau, menu "**Elemen**" memungkinkanmu memilih hanya peran, kanal, atau 
 | Peran berada di atas peranmu | Minta pemilik server, atau anggota yang posisinya lebih tinggi. |
 | RaidProtect tidak punya izin yang harus dikembalikan | Berikan izin itu ke peran RaidProtect. |
 | Sebuah kanal mengatur "**Kelola Izin**" | Berikan izin "**Administrator**" ke RaidProtect: Discord mewajibkannya. |
-| Itu peran milik bot atau boost | Tidak ada: hanya Discord yang bisa membuatnya ulang. |
+| Peran milik bot atau boost | Tidak ada: hanya Discord yang bisa membuatnya ulang. |
 
 RaidProtect tidak pernah menghapus perannya sendiri, ataupun kanal aturan dan kanal pembaruan milik server komunitas.
 
@@ -168,7 +182,7 @@ RaidProtect tidak pernah menghapus perannya sendiri, ataupun kanal aturan dan ka
 <details>
 <summary>Pratinjau menyebut izin berbahaya?</summary>
 
-Sebuah peran akan menerima izin sensitif, kadang bahkan **semua anggota server** (@everyone). Lanjutkan hanya jika kamu tahu dari mana izin itu berasal.
+Sebuah peran akan menerima izin sensitif, kadang bahkan **semua anggota server** (`@everyone`). Lanjutkan hanya jika kamu tahu dari mana izin itu berasal.
 
 </details>
 
@@ -179,29 +193,29 @@ RaidProtect tidak menyalin gambar. Gambar kembali selama Discord masih menyimpan
 
 </details>
 
-## ⏳ Selama proses berjalan {#progress}
+## <BotIcon name="Activity" />Selama proses berjalan {#progress}
 
-RaidProtect melakukan perubahan satu per satu. Kamu boleh menutup pesannya: semuanya tetap berjalan, dan ringkasannya tiba di [log RaidProtect](./moderation.mdx#logs). Kamu juga bisa membatalkan, tetapi yang sudah dikerjakan tetap tidak berubah.
+RaidProtect membuat perubahan satu per satu. Kamu boleh menutup pesannya: semuanya tetap berjalan, dan ringkasannya tiba di [log RaidProtect](./moderation.mdx#logs). Kamu juga bisa membatalkan, tetapi yang sudah selesai tetap berlaku.
 
 <details>
 <summary>Kenapa tidak langsung mulai?</summary>
 
-Hanya satu operasi yang berjalan per server, dan satu antrean dipakai bersama oleh semua server. Server yang sudah membuat banyak perubahan dalam satu jam juga menunggu sebentar: layar menampilkan jam mulainya, dan semuanya berjalan tanpa kamu. Server [Premium](/id/premium) didahulukan dan lebih cepat.
+Hanya satu proses berjalan sekaligus per server, dan antrean dipakai bersama oleh semua server. Server yang sudah banyak membuat perubahan dalam satu jam juga menunggu sebentar: layar menampilkan jam mulainya, dan semuanya berjalan tanpa kamu. Server [Premium](/premium) didahulukan dan lebih cepat.
 
 </details>
 
 <details>
 <summary>Ada kegagalan di hasilnya?</summary>
 
-Hasilnya menyebutkan alasan setiap kegagalan. Perbaiki yang menghalangi, lalu jalankan pratinjau lagi: pratinjau hanya menampilkan yang masih tersisa.
+Hasilnya menyebutkan alasan setiap kegagalan. Perbaiki yang menghambat, lalu jalankan pratinjau lagi: ia hanya menampilkan yang masih tersisa.
 
 </details>
 
 ### Pengaturan RaidProtect ikut berpindah {#rewire}
 
-Kanal log atau peran jail dihapus, lalu dibuat ulang? RaidProtect memakai versi barunya, tanpa perlu mengatur apa pun. Satu-satunya pengecualian: jika kanal [captcha](./captcha.md) sempat hilang, aktifkan captcha lagi di `/settings`.
+Kanal log atau peran jail dihapus, lalu dibuat ulang? RaidProtect memakai versi barunya, tanpa pengaturan apa pun. Satu-satunya pengecualian: jika kanal [captcha](./captcha.md) sudah hilang, aktifkan kembali captcha di `/settings`.
 
-## 🔐 Siapa yang bisa memulihkan? {#access}
+## <BotIcon name="Key" />Siapa yang bisa memulihkan? {#access}
 
 Secara default, **hanya pemilik server** yang bisa memulihkan, mengurungkan perubahan, atau menghapus cadangan. Dia bisa mengizinkannya untuk semua administrator di `/backup` > "**Siapa yang dapat memulihkan**".
 
@@ -211,6 +225,28 @@ Administrator tetap bisa membuat cadangan dan melihat daftar perubahan.
 Akun administrator yang diretas bisa mengganti seluruh server. Buka pemulihan hanya jika kamu percaya pada setiap administrator.
 :::
 
-## 📜 Riwayat {#history}
+## <BotIcon name="AuditLogs" />Riwayat {#history}
 
 Tombol "**Riwayat**" di `/backup` menampilkan 10 pemulihan dan pengurungan terakhir: siapa, kapan, dan hasilnya. [Log server](./logs.md) juga mencatat setiap cadangan yang dibuat atau dihapus.
+
+## Pertanyaan umum {#faq}
+
+### Bagaimana cara memulihkan kanal Discord yang terhapus?
+
+Jalankan `/backup` dan buka "**Cadangan otomatis**". Klik "**Lihat perubahan**", centang penghapusan kanalnya, periksa pratinjau, lalu klik "**Urungkan perubahan**". Kanal dibuat ulang dengan izinnya, tetapi tanpa pesannya. Kamu bisa mundur sampai 2 hari, 30 hari dengan [Premium](/premium). Secara default, [hanya pemilik server](#access) yang bisa melakukannya.
+
+### Bisakah pesan di kanal Discord yang terhapus dipulihkan?
+
+Tidak. Cadangan berisi kanal, peran, izin, dan pengaturan server, tidak pernah pesan. Kanal yang dibuat ulang kembali kosong.
+
+### Bagaimana cara membuat cadangan server Discord?
+
+Jalankan `/backup`, klik "**Buat**", beri nama cadangan, lalu kirim. Cadangan disimpan sampai kamu menghapusnya. Selain itu, RaidProtect memperbarui cadangan otomatis setiap hari, begitu kamu sudah membuka `/backup` satu kali.
+
+### Apa yang harus dilakukan jika akun staf diretas?
+
+Cabut dulu izin anggota itu, atau ban dia. Di `/backup`, buka "**Cadangan otomatis**" lalu filter perubahan pada anggota itu: kamu bisa [membatalkan semua yang ia ubah](#undo-member) tanpa menyentuh bagian server lainnya.
+
+### Apakah cadangan server gratis?
+
+Ya. Kamu berhak atas 1 cadangan buatanmu sendiri, di samping cadangan otomatis yang mundur sampai 2 hari. Dengan [Premium](/premium), jumlahnya menjadi 5 cadangan dan 30 hari, dan prosesmu didahulukan dalam antrean.

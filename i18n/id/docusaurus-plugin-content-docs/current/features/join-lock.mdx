@@ -1,64 +1,81 @@
 ---
-title: Join lock
-description: "Join lock dari RaidProtect memblokir kedatangan anggota baru di server Discord kamu secara berkelanjutan, melampaui batas 24 jam dari Discord."
+title: "Cara menutup server Discord untuk anggota baru"
+sidebar_label: Join lock
+description: "Tutup server Discord kamu untuk anggota baru selama yang kamu mau dengan /joinlock, tanpa batas 24 jam dari Discord."
 ---
 
 import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
 
 {/* <JoinLockMockup /> : disembunyikan untuk sementara */}
 
-Fitur **Join lock** dari RaidProtect menutup akses bagi anggota baru ke server sampai kamu menonaktifkannya. Ini melampaui batasan bawaan Discord, yang hanya bisa memblokirnya selama 24 jam lewat tindakan keamanan "Jeda Undangan".
+Discord memungkinkan kedatangan dijeda, tetapi hanya 24 jam: setelah itu kamu harus mengulanginya dengan tangan. **Join lock** RaidProtect menutup server Discord kamu untuk anggota baru sampai kamu menonaktifkannya.
 
-## 🚦 Kasus penggunaan dan rekomendasi {#recommendations}
+<InBrief>
 
-- **Server privat dan tertutup:** Join lock sangat disarankan untuk server yang harus tetap privat dan tidak menginginkan anggota baru (server perusahaan, tim kecil, grup privat).
-- **Server staf:** Untuk server yang khusus bagi tim moderasi atau administrasi, tempat hanya anggota yang diizinkan yang boleh punya akses.
-- **Server perusahaan atau profesional:** Untuk organisasi yang memakai Discord secara internal dan ingin memastikan hanya karyawan saat ini yang bisa mengakses server.
-- **Komunitas dengan ukuran terbatas:** Untuk server yang sudah mencapai ukuran maksimal yang diinginkan dan tidak mau lagi menerima anggota baru secara permanen.
+- <BotIcon name="Block" />**Fungsinya:** tidak membiarkan siapa pun masuk, tanpa batas waktu.
+- <BotIcon name="Time" />**Secara default:** nonaktif, hanya aktif jika kamu mengaktifkannya sendiri.
+- <BotIcon name="SupportsCommand" />**Perintahnya:** `/joinlock`
 
-## ❓ Cara kerja Join lock {#working}
+</InBrief>
 
-Selama Join lock aktif, RaidProtect menerapkan [tindakan saat raid](./raid-mode.md#action) yang kamu pilih untuk Auto RaidMode kepada anggota baru. Berbeda dengan fitur bawaan Discord yang harus diperbarui secara manual setiap 24 jam, blokirnya bertahan tanpa campur tanganmu sampai kamu menonaktifkannya.
+## <BotIcon name="User" />Kapan sebaiknya menutup servermu? {#recommendations}
 
-| Tindakan saat raid | Efek Join lock |
-|---|---|
-| “**Blokir undangan**” (default) | Undangan server dinonaktifkan: tidak ada anggota baru yang bisa masuk. |
-| “**Kick pendatang baru**” ([Premium](/id/premium)) | Setiap pendatang baru di-kick dan menerima pesan langsung yang menyatakan bahwa kedatangan ditutup. |
-| “**Kirim ke captcha**” | Pendatang baru **bisa masuk setelah menyelesaikan [captcha](./captcha.md)**: jadi server tidak tertutup. |
-| “**Captcha dibekukan saat raid**” | Pendatang baru menunggu di balik captcha selama Join lock aktif. |
+- **Server privat:** kelompok privat atau tim kecil yang tidak menunggu anggota baru.
+- **Server staf:** hanya anggota tim moderasi atau administrasi yang sudah diizinkan yang boleh mengaksesnya.
+- **Server perusahaan:** kamu memakai Discord secara internal dan hanya karyawan saat ini yang boleh mengakses server.
+- **Komunitas dengan ukuran terbatas:** server sudah mencapai ukuran yang kamu inginkan.
+
+Untuk menghentikan gelombang akun selama beberapa menit atau jam, gunakan [mode raid](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />Bagaimana cara kerjanya? {#working}
+
+Join lock menerapkan [tindakan saat raid](./raid-mode.md#action) yang kamu pilih untuk Auto RaidMode pada pendatang. Jadi tindakan itulah yang menentukan apakah server benar-benar tertutup:
+
+| Tindakan saat raid | Yang terjadi pada anggota baru | Server tertutup? |
+|---|---|---|
+| “**Blokir undangan**” (default) | Undangan server dinonaktifkan, tidak ada yang masuk. | Ya |
+| “**Kick pendatang baru**” <PremiumTag /> | Setiap pendatang di-kick, dengan pesan pribadi yang memberi tahu bahwa kedatangan ditutup. | Ya |
+| “**Captcha dibekukan saat raid**” | Pendatang menunggu di balik captcha selama Join lock aktif. | Ya |
+| “**Kirim ke captcha**” | Pendatang **masuk setelah menyelesaikan [captcha](./captcha.md)**. | Tidak |
+
+Anggota yang sudah ada tidak merasakan perbedaan. [Pesan sambutan](./onboarding.md#welcome-message) dijeda selama Join lock aktif.
 
 :::warning
-Untuk server yang benar-benar harus tetap tertutup, pilih “**Blokir undangan**”, “**Kick pendatang baru**”, atau “**Captcha dibekukan saat raid**”. Dengan “**Kirim ke captcha**”, Join lock hanya mewajibkan captcha bagi pendatang baru.
-:::
-:::info
-Anggota yang sudah ada di server tetap aktif dan bisa terus memakai server seperti biasa. [Pesan selamat datang](./onboarding.md#welcome-message) tidak dikirim selama Join lock aktif.
-:::
-:::warning
-Dengan tindakan “**Blokir undangan**”, fitur komunitas Discord wajib aktif agar Join lock berfungsi. [Ikuti panduan kami untuk memeriksa apakah Komunitas sudah aktif di servermu.](../guides/community.md) Tindakan lainnya berfungsi tanpa Komunitas.
+“**Blokir undangan**” membutuhkan fitur komunitas Discord. [Pastikan komunitas aktif di servermu.](../guides/community.md) Tindakan lain berfungsi tanpanya.
 :::
 
-## 🚩 Pengaturan Join lock {#config}
+## <BotIcon name="Settings" />Mengaktifkan atau menonaktifkan Join lock {#config}
 
-Gunakan perintah: ```/joinlock [status]```
+<Command name="/joinlock [status]" />
 
-- Tanpa opsi, perintah menampilkan status Join lock dengan tombol “**Aktifkan**” atau “**Nonaktifkan**”.
-- Ganti `[status]` dengan **True** untuk mengaktifkannya atau **False** untuk langsung menonaktifkannya.
+- **Tanpa opsi**, perintah menampilkan status Join lock, dengan tombol “**Aktifkan**” atau “**Nonaktifkan**”.
+- **`[status]`**: `True` untuk mengaktifkan, `False` untuk langsung menonaktifkan.
 
 ![Tangkapan layar perintah /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
 
-Perintah ini membutuhkan izin **Kelola Server**, dan sebuah pesan dikirim ke kanal log setiap kali statusnya berubah.
+Sebuah pesan diposting di kanal log setiap kali statusnya berubah. Perintah ini juga [bisa dipakai lewat prefiks](../guides/prefix.md).
+
+Untuk mengubah apa yang terjadi pada anggota baru: <SettingsPath to={['Kedatangan', 'Auto RaidMode', 'Tindakan saat raid']} />
 
 :::info
-Perintah `joinlock` [bisa dipakai lewat awalan](../guides/prefix.md). Selama Join lock aktif, [perintah `/raidmode`](./raid-mode.md#enable) tidak tersedia: nonaktifkan Join lock terlebih dahulu.
+Selama Join lock aktif, [perintah `/raidmode`](./raid-mode.md#enable) tidak tersedia: nonaktifkan Join lock terlebih dahulu.
 :::
 
 ## Pertanyaan umum {#faq}
 
+### Bagaimana cara mencegah anggota baru bergabung ke server Discord?
+
+Jalankan `/joinlock` dan klik “**Aktifkan**”. Secara default, undangan server dinonaktifkan dan tidak ada lagi yang bisa masuk. Kamu butuh izin “**Kelola Server**”.
+
+### Berapa lama server Discord bisa ditutup?
+
+Selama yang kamu mau. Tindakan keamanan Discord berhenti setelah 24 jam; Join lock tetap aktif sampai kamu menonaktifkannya, tanpa perlu diperpanjang.
+
 ### Apa bedanya dengan mode raid?
 
-[Mode raid](./raid-mode.md) bersifat sementara (maksimal 24 jam) dan bisa aktif sendiri saat terjadi gelombang serangan. Join lock diaktifkan secara manual dan tetap berlaku sampai kamu menonaktifkannya.
+[Mode raid](./raid-mode.md) bersifat sementara (maksimal 24 jam) dan bisa aktif sendiri saat ada gelombang. Join lock diaktifkan secara manual dan tetap berlaku sampai kamu menonaktifkannya.
 
-### Apakah Komunitas Discord harus diaktifkan?
+### Apakah komunitas Discord harus diaktifkan?
 
 Hanya jika tindakan saat raid dari Auto RaidMode adalah “**Blokir undangan**”. Dengan tindakan lain, Join lock berfungsi tanpa Komunitas.
 

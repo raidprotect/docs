@@ -1,44 +1,49 @@
 ---
-title: Captcha (Verificare)
-description: "Captcha RaidProtect blochează selfboții și raidurile: fiecare membru nou trebuie să dovedească că este om înainte de a accesa serverul tău Discord."
+title: "Captcha Discord: verifică membrii noi la intrare"
+sidebar_label: Captcha (Verificare)
+description: "Pune un captcha la intrarea serverului tău Discord: fiecare membru nou dovedește că e om, iar raidurile și selfboturile rămân afară."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import CaptchaMockup from '@site/src/components/DiscordMessage/mockups/captcha';
 
+[Raidurile](/learn/discord-raid) și [selfboturile](/learn/self-bot) aduc conturi automate pe serverul tău Discord. **Captcha** din RaidProtect le oprește la intrare: fiecare membru nou trebuie să rezolve un mic puzzle înainte de a ajunge la canalele tale. Este opțional, iar tu alegi când îl impui: la fiecare sosire, doar în timpul unui raid, sau și pentru conturile suspecte.
+
 <CaptchaMockup />
 
-**Captcha** RaidProtect îi cere fiecărui membru nou să rezolve un mic puzzle înainte de a accesa serverul tău Discord, ceea ce blochează [selfboții](/ro/learn/self-bot) și [raidurile](/ro/learn/discord-raid), filtrând conturile care nu sunt umane.
+<InBrief>
 
-Este una dintre cele mai populare funcții RaidProtect și rămâne complet opțională. Tu alegi când o impui: la fiecare sosire, doar în timpul unui raid sau și pentru conturile suspecte.
+- <BotIcon name="CaptchaWhite" />**La ce folosește:** lasă oamenii să intre și blochează conturile automate înainte de primul lor mesaj.
+- <BotIcon name="Time" />**Implicit:** odată activat, se aplică la fiecare sosire, cu 3 încercări și 30 de secunde pentru a rezolva puzzle-ul.
+- <BotIcon name="Settings" />**Unde se reglează:** <SettingsPath to={['Sosiri', 'Captcha']} />
 
-:::tip De ce un captcha?
-Un raid se bazează aproape întotdeauna pe conturi de unică folosință, create în serie, care intră toate în câteva secunde. Un om rezolvă un mic puzzle fără efort; un script nu reușește sau este depistat. Captcha oprește astfel aceste conturi **înainte** să poată scrie un singur mesaj.
-:::
+</InBrief>
 
-## ❓ Cum funcționează captcha {#working}
+## <BotIcon name="CaptchaWhite" />Cum funcționează captcha? {#working}
 
-Captcha se bazează pe un rol **@Neverificat** și un canal **#verificare**. Când un utilizator intră pe serverul tău:
-- **Punere în așteptare:** îi dăm rolul **@Neverificat**, care îi limitează accesul doar la canalul **#verificare**. Este menționat acolo, apoi mențiunea este ștearsă: astfel regăsește canalul.
-- **Proba:** în canal, apasă butonul „**Verifică**” din mesajul „**Sistem de verificare**” și rezolvă un puzzle în [Activity RaidProtect](#activity), fără să părăsească Discord. Dacă ai ales [tastatura în Discord](#keypad), introduce în schimb un cod afișat într-o imagine.
-- **Reușită:** rolul **@Neverificat** este retras, iar membrul accesează serverul. [Rolurile automate](./onboarding.md#autorole) și [mesajul de bun venit](./onboarding.md#welcome-message) pleacă în acel moment.
-- **Eșec:** când își epuizează încercările, este exclus, pus în jail sau blocat câteva minute înainte de a putea încerca din nou, în funcție de setarea ta. Fiecare ciclu de încercări epuizat este notat pe membru, chiar dacă părăsește serverul (inclusiv după o încercare ratată): [un al doilea eșec în mai puțin de 24 h](#lock) blochează captcha pentru 24 h.
-- **Loguri:** fiecare sosire este notată în canalul de loguri cu data creării contului, la fel ca reușitele, eșecurile și termenele expirate. Logul unei reușite indică proba trecută („**Puzzle din Activity**”, „**Tastatură în Discord**” sau „**Cod introdus**”) și timpul necesar.
-- **Diagnostic:** RaidProtect depistează singur problemele de permisiuni, de vizibilitate a canalului în [Onboardingul](../guides/onboarding.md) Discord și scurgerile rolului **@Neverificat**, și îți propune să le remediezi.
+Un raid se bazează aproape mereu pe conturi de unică folosință, create în serie, care intră toate în câteva secunde. Un om rezolvă fără efort un mic puzzle; un script nu reușește, sau este depistat. Captcha oprește deci aceste conturi **înainte** să poată scrie un singur mesaj.
 
-Mesajul „**Sistem de verificare**” rămâne pe loc pentru toți cei care sosesc: un singur mesaj, mereu același, și nimeni nu poate scrie în **#verificare**. Butonul său „**Tradu**” îl traduce în limba membrului. Dacă mesajul este șters, RaidProtect îl repostează singur la următoarea sosire, la deschiderea ecranului Captcha sau cu `/display`.
+Se bazează pe un rol **@Neverificat** și pe un canal **#verificare**. Când un utilizator intră pe serverul tău:
 
-:::info
-**Fără excludere implicit.** Un captcha nou nu exclude membrii care nu îl rezolvă: rămân pe server, fără acces, până când sunt verificați. Poți seta un [termen până la excludere](#timeout).
-:::
+1. **Așteaptă la intrare.** Îi dăm rolul **@Neverificat**, care îi limitează accesul doar la canalul **#verificare**. Este menționat acolo, apoi mențiunea este ștearsă: astfel regăsește canalul.
+2. **Face proba.** Apasă butonul „**Verifică**” din mesajul „**Sistem de verificare**” și rezolvă un puzzle în [Activity RaidProtect](#activity), fără să părăsească Discord. Dacă ai ales [tastatura în Discord](#keypad), tastează în schimb un cod afișat într-o imagine.
+3. **Dacă reușește, intră.** Rolul **@Neverificat** este retras, iar membrul accesează serverul. Primește atunci [rolurile automate](./onboarding.md#autorole) și [mesajul de bun venit](./onboarding.md#welcome-message).
+4. **Dacă își epuizează încercările, este sancționat.** În funcție de [setarea ta](#difficulty), este exclus, pus în jail sau blocat câteva minute înainte de a putea încerca din nou. [Un al doilea eșec în mai puțin de 24 h](#lock) blochează captcha timp de 24 h.
+
+**Un membru care nu încearcă captcha nu este exclus implicit.** Rămâne pe server, fără acces, până la verificare. Poți seta un [termen până la excludere](#timeout).
+
+**Mesajul „Sistem de verificare”** este același pentru toți cei care sosesc, iar nimeni nu poate scrie în **#verificare**. Butonul „**Tradu**” îl traduce în limba membrului. Dacă mesajul este șters, RaidProtect îl repostează singur la următoarea sosire, la deschiderea ecranului Captcha sau cu `/display`.
+
+**În loguri**, fiecare sosire este notată cu data creării contului, precum și reușitele, eșecurile și termenele expirate. Logul unei reușite indică proba trecută („**Puzzle din Activity**”, „**Tastatură în Discord**” sau „**Cod introdus**”) și timpul folosit.
+
 :::warning
-**Gestionarea permisiunilor:** permisiunile rolului **@Neverificat** sunt configurate automat de RaidProtect. Poți redenumi rolul și canalul, dar nu le șterge. RaidProtect are nevoie de permisiunile `KICK_MEMBERS` și `MANAGE_ROLES` și trebuie plasat deasupra rolului **@Neverificat**.
+RaidProtect configurează singur permisiunile rolului **@Neverificat**. Poți redenumi rolul și canalul, dar nu le șterge. RaidProtect are nevoie de permisiunile `KICK_MEMBERS` și `MANAGE_ROLES` și trebuie să fie plasat deasupra rolului **@Neverificat**.
 :::
 
 ### Puzzle-ul din Activity {#activity}
 
-Butonul „**Verifică**” deschide **Activity RaidProtect**: membrul rezolvă un mic puzzle direct în Discord, pe computer ca și pe mobil, în culorile serverului tău și cu linkurile de canal din [Onboardingul](../guides/onboarding.md) tău. Pe un server [Premium](/ro/premium) care are o pictogramă, aceasta se afișează în locul siglei RaidProtect. După verificare, își descoperă acolo [cardul de bun venit](./onboarding.md#welcome-message).
+Butonul „**Verifică**” deschide **Activity RaidProtect**: membrul rezolvă un mic puzzle direct în Discord, pe computer ca și pe mobil, în culorile serverului tău și cu linkurile de canal din [Onboardingul](../guides/onboarding.md) tău. Pe un server [Premium](/premium) care are o pictogramă, aceasta se afișează în locul siglei RaidProtect. După verificare, își descoperă acolo [cardul de bun venit](./onboarding.md#welcome-message).
 
 Activity alege la întâmplare una dintre cele două probe ale sale, dintre cele bifate în [Dificultate](#difficulty):
 
@@ -56,7 +61,6 @@ Activity alege la întâmplare una dintre cele două probe ale sale, dintre cele
 - **Verificare de către echipa ta:** în caz de îndoială, membrul rămâne blocat la intrare, fără ca vreun termen să curgă, iar echipa ta primește un raport automat al captcha. Acesta ajunge în canalul [rapoartelor](./reports.md), în lipsa acestuia în [logurile captcha](#logs), iar în lipsa lor în logurile serverului. Odată ce raportul este preluat, propune „**Lasă să intre**”, „**Leagă de alt membru**” (cu [Identity Update](#activity-alts)) și „**Refuză**”, care aplică acțiunea ta de eșec a captcha (excludere, jail sau blocare): meniul sancțiunilor nu apare acolo.
 - **Jail după încercări epuizate:** acest jail nu are durată și deschide și un raport de verificare. „**Lasă să intre**” ridică jailul și validează membrul; în caz contrar, sancționează-l.
 - **Acord refuzat:** dacă etapa de [consimțământ](#consent) este afișată și membrul refuză verificarea dispozitivului său, suferă acțiunea de eșec ca după încercări epuizate (excludere, jail sau blocare).
-- **Ștergerea datelor:** un membru poate cere ștergerea datelor sale de verificare la [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Trece atunci din nou prin captcha, iar sancțiunile sale rămân.
 
 </details>
 
@@ -66,7 +70,7 @@ Pe unele dispozitive, Activity nu pornește. După câteva secunde, membrul prim
 
 ### Tastatura în Discord {#keypad}
 
-Unii membri ezită să deschidă o Activity, pe care o iau drept o înșelătorie. Le poți propune în schimb un captcha care rămâne complet în Discord: în selectorul „**Stare**”, alege „**Tastatură în Discord (nerecomandat)**”.
+Unii membri ezită să deschidă o Activity, pe care o iau drept o înșelătorie. Le poți propune în schimb un cod de tastat pe o tastatură, într-un mesaj Discord: în selectorul „**[Stare](#display-mode)**”, alege „**Tastatură în Discord (nerecomandat)**”.
 
 - Butonul „**Verifică**” îi trimite membrului, într-un mesaj efemer, o imagine cu un cod de 5 caractere (cifre și litere de la A la F) și o tastatură de 16 taste, amestecate la fiecare captcha. „**Șterge**” reia introducerea.
 - Codul este evaluat odată ce este complet. Un cod greșit costă o încercare, cu aceleași [încercări și aceeași acțiune de eșec](#difficulty) ca puzzle-ul.
@@ -83,7 +87,7 @@ Trecerea de la Activity la tastatură, sau invers, păstrează mesajul captcha p
 
 RaidProtect nu preia adresa IP a membrilor care trec prin captcha, iar Activity o arată ea însăși membrului.
 
-- **Verificarea dispozitivului:** pentru a depista automatele și conturile duble, Activity verifică dispozitivul membrului. Ceea ce preluăm servește la recunoașterea unui dispozitiv deja văzut, nu la a afla cine îl folosește. Etapa care informează membrul și îi cere acordul se setează cu [consimțământul](#consent).
+Pentru a depista automatele și conturile duble, Activity verifică dispozitivul membrului. Ce preluăm servește la recunoașterea unui dispozitiv deja văzut, nu la a ști cine îl folosește. Etapa care informează membrul și îi cere acordul se setează cu [consimțământul](#consent).
 
 <details>
 <summary>Ce preia RaidProtect și ce nu preia</summary>
@@ -93,7 +97,9 @@ RaidProtect nu preia adresa IP a membrilor care trec prin captcha, iar Activity 
 
 </details>
 
-Un membru poate cere ștergerea datelor sale de verificare la [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Pentru a înțelege diferitele moduri de a verifica membrii, citește articolul nostru despre [captcha și verificarea pe Discord](/ro/learn/captcha-discord).
+Un membru poate cere ștergerea datelor sale de verificare la [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Refă atunci captcha, iar sancțiunile lui rămân.
+
+Pentru a înțelege diferitele moduri de a verifica membrii, citește articolul nostru despre [captcha și verificarea pe Discord](/learn/captcha-discord).
 
 ### Conturi duble depistate de captcha <span className="badge-experiment">Experimentare</span> {#activity-alts}
 
@@ -112,13 +118,11 @@ Cu [Identity Update](./alt-accounts.md), Activity depistează și noii sosiți c
 
 <ExperimentCard title="Identity Update">
 
-Depistarea conturilor duble face parte din **Identity Update**, aflat în experimentare: nu este încă disponibil pe toate serverele.
+**Identity Update** este un experiment rezervat serverelor <PremiumTag />.
 
 </ExperimentCard>
 
-## 🚪 Cum configurezi captcha? {#config}
-
-Configurarea captcha este simplă și rapidă.
+## <BotIcon name="Settings" />Cum configurez captcha? {#config}
 
 1. Dă [comanda `/settings`](../setup.md#settings).
 2. Deschide fila „**Sosiri**”.
@@ -126,11 +130,13 @@ Configurarea captcha este simplă și rapidă.
 4. Alege canalul în care se vor face captcha-urile sau folosește butonul „**Creează unul pentru mine**”.
 5. Apasă „**Activează**”. Rolul **@Neverificat** este creat, iar permisiunile sale sunt setate în toate canalele.
 
-Captcha pornește cu declanșarea **Permanentă**, cu 3 încercări, 30 de secunde pentru a rezolva puzzle-ul și fără termen până la excludere. Apoi ajustezi fiecare setare din ecranul Captcha, ale cărui secțiuni următoare îi urmează ordinea, de sus în jos.
+Captcha pornește cu declanșarea **Permanentă**, cu 3 încercări, 30 de secunde pentru a rezolva puzzle-ul și fără termen până la excludere. Apoi schimbi fiecare setare pe același ecran. Secțiunile de mai jos îl urmează de sus în jos.
 
 <Settings start="captcha" />
 
 ### Stare {#display-mode}
+
+<SettingsPath to={['Sosiri', 'Captcha', 'Stare']} />
 
 Selectorul „**Stare**” pornește sau oprește captcha:
 
@@ -146,6 +152,8 @@ Pentru ca captcha să fie discret în afara raidurilor, setează mai degrabă [d
 :::
 
 ### Declanșare {#trigger}
+
+<SettingsPath to={['Sosiri', 'Captcha', 'Declanșare']} />
 
 Selectorul „**Declanșare**” alege când cei care sosesc trec prin captcha:
 
@@ -166,7 +174,9 @@ Declanșarea **Inteligentă** evaluează profilul fiecărui nou sosit. Un membru
 
 ### Dificultate {#difficulty}
 
-Rândul „**Dificultate**” rezumă aceste setări. Apasă „**Modifică**” alături pentru a le schimba într-o fereastră.
+<SettingsPath to={['Sosiri', 'Captcha', 'Dificultate']} />
+
+Apasă „**Modifică**” lângă rândul „**Dificultate**”, care rezumă aceste setări, pentru a le schimba într-o fereastră.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -177,13 +187,13 @@ Rândul „**Dificultate**” rezumă aceste setări. Apasă „**Modifică**”
 | „**Timp de rezolvare**” | Dezactivat, 15, 30 sau 45 de secunde, 1, 2, 3 sau 5 minute: timpul acordat pentru a rezolva puzzle-ul, socotit de la prima probă | 30 de secunde |
 | „**Probe propuse**” | „**Puzzle**” (trage piesa până la locul ei) și „**Unește punctele**”, cel puțin una: fiecare probă nouă este aleasă la întâmplare dintre cele bifate. Doar cu Activity | Amândouă |
 
-:::info
-Alegerea „**Încercări epuizate: Jail**” îl pune pe membru în [jail](./sanctions.mdx#jail) în loc să îl excludă. Pentru aceasta este nevoie de un Rol de Jail configurat în fila „**Moderare**” > „**Sancțiuni**”. Alegerea „**Încercări epuizate: Blochează 10 min**” îl păstrează pe membru pe server: așteaptă 10 minute, apoi reîncepe cu încercări noi.
-:::
+Când încercările sunt epuizate:
 
-:::note
-Indiferent de acțiunea aleasă, un al doilea ciclu de încercări epuizat în mai puțin de 24 h blochează captcha pentru 24 h: vezi [blocarea de 24 h](#lock).
-:::
+- „**Încercări epuizate: Exclude**” scoate membrul de pe server.
+- „**Încercări epuizate: Jail**” pune membrul în [jail](./sanctions.mdx#jail). Pentru asta ai nevoie de un rol de jail, configurat în fila „**Moderare**” > „**Sancțiuni**”.
+- „**Încercări epuizate: Blochează 10 min**” păstrează membrul pe server: așteaptă 10 minute, apoi o ia de la capăt cu încercări noi.
+
+În toate cele trei cazuri, un al doilea ciclu de încercări epuizat în mai puțin de 24 h declanșează [blocarea de 24 h](#lock).
 
 :::tip Exemplu de setare
 Pentru un server de comunitate deschis tuturor, păstrează declanșarea **Permanentă**, 3 încercări și 30 de secunde, cu „**Încercări epuizate: Blochează 10 min**”: un membru real care greșește încearcă repede din nou, în timp ce un script își pierde vremea. Pentru un server mai închis, în care se intră mai ales pe bază de invitație, preferă declanșarea **Automată**: captcha se impune doar în timpul unui raid sau al unei alerte DISCON ridicate, conform [Auto RaidMode](./raid-mode.md#action).
@@ -191,9 +201,11 @@ Pentru un server de comunitate deschis tuturor, păstrează declanșarea **Perma
 
 ### Memento pentru neverificați <span className="badge-premium">Premium</span> {#reminder}
 
-Un membru care nu a rezolvat captcha îl uită adesea. Cu [Premium](/ro/premium), RaidProtect îl readuce în atenție: în zilele alese, menționează rolul **@Neverificat** în canalul captcha, apoi șterge mesajul după una-două secunde. Fiecare membru care nu l-a rezolvat primește o notificare care îl readuce la captcha, fără ca în canal să rămână vreo urmă.
+<PremiumCard only compact>
 
-Apasă „**Memento**”, lângă rândul „**Memento pentru neverificați**”, pentru a-l seta într-o fereastră:
+Un membru care nu a rezolvat captcha îl uită adesea. RaidProtect îi amintește: în zilele alese, menționează rolul **@Neverificat** în canalul captcha, apoi șterge mesajul după una sau două secunde. Fiecare membru care nu l-a rezolvat primește o notificare care îl readuce la captcha, fără ca în canal să rămână vreo urmă.
+
+În <SettingsPath to={['Sosiri', 'Captcha', 'Memento pentru neverificați']} />, apasă „**Memento**” pentru a-l seta într-o fereastră:
 
 | Setare | Valori |
 |---|---|
@@ -203,9 +215,11 @@ Apasă „**Memento**”, lângă rândul „**Memento pentru neverificați**”
 
 Ora de trimitere se schimbă în fiecare zi în interiorul intervalului, conform [fusului orar al serverului](./transparency.md#recap-schedule). Nu se trimite nimic dacă niciun membru nu are rolul **@Neverificat**. Dacă RaidProtect nu poate scrie în canalul captcha, rândul „**Memento pentru neverificați**” afișează o alertă și numește permisiunile care lipsesc.
 
+</PremiumCard>
+
 ### Blocare de 24 h la al doilea eșec {#lock}
 
-Fiecare ciclu de încercări epuizat este notat pe membru, chiar dacă părăsește serverul după aceea; un membru care pleacă după o încercare ratată este numărat și el. Un **al doilea eșec în mai puțin de 24 h** blochează captcha pentru 24 h: membrul nu mai poate reîncerca, nici dacă iese și revine pe server.
+Fiecare ciclu de încercări epuizat este notat pe membru, chiar dacă părăsește apoi serverul; un membru care pleacă după o încercare ratată este numărat și el. Un **al doilea eșec în mai puțin de 24 h** blochează captcha timp de 24 h: membrul nu mai poate reîncerca, nici dacă pleacă și apoi revine pe server.
 
 - Cu acțiunea „**Blocare**”, blocarea este prelungită până la sfârșitul acestei blocări, iar logul de eșec o indică.
 - O reușită la captcha șterge blocarea.
@@ -213,17 +227,19 @@ Fiecare ciclu de încercări epuizat este notat pe membru, chiar dacă părăse�
 
 ### Termen până la excludere {#timeout}
 
-Selectorul „**Termen până la excludere**” propune „**Dezactivat**” (implicit), 5, 15 sau 30 de minute, 1 oră sau o „**Valoare personalizată**” de la 30 de secunde la 1 oră, până la 24 de ore cu [Premium](/ro/premium). Acest termen este socotit de la sosirea membrului: dacă nu este verificat la timp, suferă acțiunea ta de eșec (excludere, jail sau blocare). Termenul rezistă unei reporniri a botului.
+<SettingsPath to={['Sosiri', 'Captcha', 'Termen până la excludere']} />
+
+Acest termen se numără de la sosirea membrului: dacă nu este verificat la timp, suferă acțiunea ta de eșec (excludere, jail sau blocare). Termenul este păstrat chiar dacă botul repornește.
+
+Alege „**Dezactivat**” (implicit), 5, 15 sau 30 de minute, 1 oră, sau o „**Valoare personalizată**” de la 30 de secunde la 1 oră, până la 24 de ore cu <PremiumTag />. Un termen de 15 până la 30 de minute îi lasă unui membru real timp să revină pe Discord și să treacă captcha, și scoate conturile care nu vor mai reveni niciodată.
 
 :::warning
 Cu termenul dezactivat, conturile neverificate rămân pe server și pot scrie în mesaje private membrilor tăi. Setează un termen sau blochează mesajele private cu [Blocarea mesajelor private](./dm-lock.mdx). Peste 15 minute, ecranul îți cere și să activezi Blocarea mesajelor private: pe tot acest termen, conturile neverificate rămân pe server.
 :::
 
-:::tip Ce termen să alegi?
-Un termen de 15 până la 30 de minute îi lasă unui membru real timp să revină pe Discord și să treacă prin captcha, evacuând totodată conturile care nu vor mai reveni niciodată.
-:::
-
 ### Consimțământul Activity {#consent}
+
+<SettingsPath to={['Sosiri', 'Captcha', 'Consimțământul Activity']} />
 
 Înainte de puzzle, Activity poate afișa o etapă care informează membrul despre datele preluate și îi cere acordul. Selectorul „**Consimțământul Activity**” alege cui i se afișează:
 
@@ -236,19 +252,19 @@ Un membru care refuză suferă acțiunea ta de eșec, ca după încercări epuiz
 
 ### Loguri {#logs}
 
-Dacă serverul tău este popular, logurile legate de captcha pot aglomera canalul tău principal de loguri. Pentru a le trimite într-un alt canal, apasă „**Modifică**” lângă canalul de verificare, apoi alege unul în „**Logurile captcha**”, sub acest canal. Fără un canal ales, ajung în canalul de loguri al serverului. Găsești această setare și în fila „**Utilitare**” > „**Logurile RaidProtect**”, pe rândul „**Captcha**”.
+Dacă serverul tău este popular, logurile captcha pot aglomera canalul tău principal de loguri. Pentru a le trimite într-un alt canal, deschide <SettingsPath to={['Sosiri', 'Captcha', 'Canal de verificare']} />, apasă „**Modifică**”, apoi alege unul în „**Loguri captcha**”, sub canalul de verificare. Fără canal ales, ajung în canalul de loguri al serverului. Găsești această setare și în fila „**Utilitare**” > „**Logurile RaidProtect**”, la rândul „**Captcha**”.
 
 Canalul captcha nu poate primi loguri, fiindcă membrii neverificați au acces la el: RaidProtect refuză să îl aleagă drept canal de loguri și refuză un canal care primește loguri drept canal captcha.
 
 ### Alertele ecranului Captcha {#alerts}
 
-Ecranul Captcha afișează casete atunci când ceva împiedică verificarea să funcționeze bine:
+RaidProtect depistează singur problemele de permisiuni, un canal de verificare invizibil în [Onboardingul](../guides/onboarding.md) Discord și scurgerile rolului **@Neverificat**. Ecranul Captcha le afișează în casete și propune să le remedieze:
 
 <details>
 <summary>Cele patru alerte posibile și cum le rezolvi</summary>
 
 - **Canal invizibil la sosire:** canalul de verificare nu se află în niciun canal implicit al Onboardingului Discord. Apasă „**Mută în** _categorie_” sau „**Creează o categorie nouă**” pentru ca noi să remediem, sau urmează [ghidul Onboardingului](../guides/onboarding.md).
-- **Scurgeri ale rolului @Neverificat:** roluri acordate de Onboardingul Discord în același timp cu **@Neverificat** ocolesc verificarea, rolul **@Neverificat** are permisiuni, **@everyone** are permisiunea `ADMINISTRATOR` sau canale rămân vizibile membrilor aflați în verificare (sau în jail). Butonul „**Remediază**” închide canalele în cauză. Dacă este intenționat, „**Marchează ca OK**” păstrează alerta stinsă, ca excepțiile [auditului](./audit.md#ignore).
+- **Scurgeri ale rolului @Neverificat:** roluri acordate de Onboardingul Discord în același timp cu **@Neverificat** ocolesc verificarea, rolul **@Neverificat** are permisiuni, `@everyone` are permisiunea `ADMINISTRATOR` sau canale rămân vizibile membrilor aflați în verificare (sau în jail). Butonul „**Remediază**” închide canalele în cauză. Dacă este intenționat, „**Marchează ca OK**” păstrează alerta stinsă, ca excepțiile [auditului](./audit.md#ignore).
 - **Nivel de verificare Ridicat:** acest nivel Discord îi face pe membri să aștepte 10 minute înainte de a putea scrie. Captcha filtrează deja intrarea: nivelul recomandat cu captcha este **Mediu**.
 - **Permisiuni lipsă:** RaidProtect are nevoie de `KICK_MEMBERS` și `MANAGE_ROLES`.
 
@@ -262,38 +278,38 @@ Nu e nimic de activat: un membru al echipei tale deja verificat (proprietarul sa
 
 Butonul „**Testează captcha**”, din partea de sus a ecranului Captcha, deschide și el Activity în același mod (aceeași permisiune necesară), inclusiv înainte de a fi ales un canal de verificare.
 
-## ✨ Funcții suplimentare {#additional-features}
+## <BotIcon name="Role" />Dă un rol după captcha {#autorole}
 
-### Rol automat {#autorole}
+<Anchor id="additional-features" />Când captcha este activ, [rolurile automate](./onboarding.md#autorole) sunt date după reușita lui. Se setează în <SettingsPath to={['Sosiri', 'Roluri automate']} /> și nu mai în captcha. Poți alege mai multe, iar vechea ta setare a fost preluată acolo automat.
 
-Rolul automat nu se mai setează în captcha: s-a alăturat [Rolurilor automate](./onboarding.md#autorole) din fila „**Sosiri**”, care acceptă mai multe roluri. Vechea ta setare a fost preluată acolo automat. Când captcha este activ, aceste roluri sunt acordate după reușita captcha.
+Pune acolo rolul care îți deschide canalele. Dacă canalele tale sunt rezervate acestui rol, un cont care nu a fost verificat nu le vede.
 
-:::tip Acordă rolul de membru după verificare
-Pune în rolurile automate pe cel care îți deschide canalele: este acordat doar la reușita captcha, deci un cont care nu a fost verificat nu îți vede canalele, dacă acestea sunt rezervate acelui rol.
-:::
+## <BotIcon name="User" />Retrimite un membru la captcha {#reverify}
 
-### Retrimite un membru la captcha {#reverify}
+Un cont ți se pare suspect după sosire, sau a intrat înainte să activezi captcha? Retrimite-l la captcha:
 
-Un cont ți se pare suspect după sosire sau a fost verificat înainte să activezi captcha? Retrimite-l la captcha:
+<Command name="/reverify (member) [reason]" />
 
-- cu comanda ```/reverify (member) [reason]```;
-- sau cu clic dreapta pe membru: **Aplicații** → **Trimite la captcha**.
+Poți face și clic dreapta pe membru: **Aplicații** → **Trimite la captcha**.
 
 Membrul pierde rolurile, primește **@Neverificat** și reface verificarea ca un nou sosit. Dacă o trece, rolurile îi sunt redate. Dacă eșuează, se aplică regula ta de eșec (excludere, jail sau blocare), precum și [termenul până la excludere](#timeout). Retrimiterea este înregistrată în cazierul său ca o sancțiune „**Retrimitere la captcha**”.
 
-Este nevoie de permisiunea **Pune membri în timeout**, iar RaidProtect are nevoie de **Gestionează rolurile** și **Exclude membri**. Retrimiterea este refuzată pentru proprietarul serverului, pentru un membru al cărui cel mai înalt rol este la nivelul tău sau deasupra, pentru un membru deja în verificare și pentru un membru aflat în jail: ridică mai întâi jailul, altfel reușita captcha i-ar reda accesul pe care jailul i-l retrage.
+RaidProtect are nevoie de permisiunile **Gestionează rolurile** și **Exclude membri**. Retrimiterea este refuzată pentru:
 
-### Bypass captcha {#bypass}
+- proprietarul serverului;
+- un membru al cărui rol cel mai înalt este la nivelul tău sau deasupra;
+- un membru deja în verificare;
+- un membru în jail: ridică-i mai întâi jailul, altfel reușita la captcha i-ar reda accesul pe care jailul i-l retrage.
 
-Folosește comanda: ```/bypass captcha [user]```
+## <BotIcon name="Key" />Lasă un membru să intre fără captcha {#bypass}
 
-Înlocuiește `[user]` cu [ID-ul](../guides/id.mdx) dorit; acesta va avea 10 minute pentru a intra pe server fără să fie nevoit să rezolve captcha. Dacă utilizatorul este deja prezent, captcha va fi rezolvat automat. Poți folosi comanda și fără a specifica un utilizator, pentru a afla lista actuală a utilizatorilor cu bypass.
+Un partener, un invitat sau un moderator pe care tocmai l-ai recrutat trebuie să intre fără să aștepte? Scutește-l de captcha:
 
-:::tip Pentru cine să o folosești?
-Pentru o persoană de încredere care trebuie să intre fără să aștepte: un partener, un invitat, un moderator pe care tocmai l-ai recrutat. Anunț-o să intre în cele 10 minute care urmează comenzii.
-:::
+<Command name="/bypass captcha [user]" />
 
-## 🤝 Captcha și anti-raid, mai bine împreună {#raid}
+Înlocuiește `[user]` cu [ID-ul](../guides/id.mdx) lui. Are 10 minute pentru a intra pe server fără să rezolve captcha: anunță-l. Dacă este deja prezent, captcha este rezolvat automat. Fără utilizator, comanda afișează lista utilizatorilor scutiți în acest moment.
+
+## <BotIcon name="AntiraidWhite" />Folosește captcha cu anti-raidul {#raid}
 
 Captcha lucrează cu celelalte protecții ale sosirilor:
 - **[Auto RaidMode](./raid-mode.md#action):** cu acțiunea „**Trimite la captcha**”, cei care sosesc într-un val trec prin captcha în loc să fie excluși. Cu „**Captcha înghețat în timpul raidului**”, aceștia așteaptă în fața captcha și îl trec după val.
@@ -302,13 +318,33 @@ Captcha lucrează cu celelalte protecții ale sosirilor:
 
 ## Întrebări frecvente {#faq}
 
+### Cum pun un captcha pe serverul meu Discord?
+
+Adaugă RaidProtect pe serverul tău, apoi dă `/settings`, deschide fila „**Sosiri**” și apasă „**Configurează**” lângă „**Captcha**”. Alege un canal de verificare, sau lasă RaidProtect să creeze unul, apoi apasă „**Activează**”. Rolul **@Neverificat** și permisiunile lui sunt create pentru tine.
+
+### Este captcha RaidProtect gratuit?
+
+Da. [Premium](/premium) adaugă opțiuni: [memento-ul pentru neverificați](#reminder), un [termen până la excludere](#timeout) de până la 24 de ore și pictograma serverului tău în Activity.
+
+### De ce nu văd membrii noi canalul de verificare?
+
+Verifică dacă canalul face parte din canalele implicite ale Onboardingului Discord. Dacă nu, ecranul Captcha afișează o [alertă](#alerts) și îți propune să îl muți într-o categorie sau să creezi una. Poți urma și [ghidul Onboardingului](../guides/onboarding.md).
+
+### Preia captcha adresa IP a membrilor?
+
+Nu. Activity se deschide în Discord și trece prin proxy-ul lui, care nu ne transmite adresa IP. Este valabil și pentru verificarea în browser. Vezi [Confidențialitate](#privacy).
+
+### Cum fac un membru deja prezent să treacă captcha?
+
+Folosește `/reverify (member)`, sau clic dreapta pe membru, apoi **Aplicații** → **Trimite la captcha**. Își pierde rolurile cât timp este verificat și le regăsește dacă reușește.
+
 ### Cât timp ai la dispoziție pentru a rezolva captcha?
 
-Membrul are implicit 3 încercări (de la 1 la 10) și implicit 30 de secunde pentru a rezolva puzzle-ul (poate fi dezactivat, până la 5 minute), socotite de la prima probă. Implicit nu se aplică niciun termen de excludere, dar poți seta unul de până la 1 oră (24 de ore cu [Premium](/ro/premium)).
+Membrul are implicit 3 încercări (de la 1 la 10) și implicit 30 de secunde pentru a rezolva puzzle-ul (poate fi dezactivat, până la 5 minute), socotite de la prima probă. Implicit nu se aplică niciun termen de excludere, dar poți seta unul de până la 1 oră (24 de ore cu [Premium](/premium)).
 
 ### Ce se întâmplă dacă un membru eșuează la captcha?
 
-Când își epuizează încercările, este exclus de pe server sau, dacă ai ales astfel, pus în jail ori blocat 10 minute înainte de a putea încerca din nou. Fiecare ciclu epuizat este notat pe membru, chiar dacă părăsește serverul, după o încercare ratată ca la epuizarea încercărilor: dacă eșuează a doua oară în mai puțin de 24 h, captcha este blocat 24 h și nu mai poate reîncerca, nici dacă iese și revine. O reușită șterge blocarea. Vezi [blocarea de 24 h](#lock).
+Când își epuizează încercările, este exclus de pe server, sau pus în jail ori blocat 10 minute înainte de a putea încerca din nou, dacă ai ales asta. Dacă eșuează a doua oară în mai puțin de 24 h, captcha este blocat 24 h și nu mai poate reîncerca, nici dacă pleacă și revine. O reușită șterge blocarea. Vezi [blocarea de 24 h](#lock).
 
 ### Membrii neverificați sunt excluși automat?
 

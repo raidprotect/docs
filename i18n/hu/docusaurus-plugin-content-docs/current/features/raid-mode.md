@@ -1,150 +1,166 @@
 ---
-title: Anti-raid
-description: "A RaidProtect raid módja azonnal blokkolja a tömeges érkezéseket a Discord-szervereden, automatikusan, amint gyanús hullámot észlel."
+title: "Discord anti-raid bot: védd meg a szervered a raidektől"
+sidebar_label: Anti-raid
+description: "A RaidProtect anti-raidje felismeri a Discord-szervereden megjelenő fiókhullámokat, és automatikusan blokkolja őket. Beállítások, parancsok, gyakori kérdések."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
-
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 
-{/* <RaidModeMockup /> : elavult a 3.5.0-ban (a kirúgást mutatja a raid mód egyetlen műveleteként) */}
+Egy [Discord-raid](/learn/discord-raid) fiókok hulláma, amely másodpercek alatt csatlakozik a szerveredhez, hogy spamelje vagy zaklassa a tagjaidat. A RaidProtect **anti-raidje** felismeri ezt a hullámot, és magától megállítja, akkor is, ha egyetlen moderátor sincs online. Te döntöd el, mit tegyen a bot az érkezőkkel: blokkolja a meghívókat, kirúgja őket, vagy a [captchához](./captcha.md) küldje.
 
-## RaidMode {#raid-mode}
+<RaidModeMockup />
 
-A RaidProtect **RaidModeja** egy vészhelyzeti funkció, amely egy [gyanús érkezési hullám](/hu/learn/discord-raid) alatt kezeli a szerveredhez csatlakozni próbáló új felhasználókat, legfeljebb 24 órán át. A védelmi botunk magától bekapcsolja, amint hullámot észlel, és te is elindíthatod kézzel. Te döntöd el, mit kezdünk az érkezőkkel: blokkoljuk a meghívókat, kirúgjuk őket, vagy a [captchához](./captcha.md) küldjük őket. Ha tartósan le akarod zárni a szervert az új tagok előtt, használd a [`/joinlock` parancsot](./join-lock.mdx).
+<InBrief>
 
-### ❓ Hogyan működik a RaidMode? {#working}
+- <BotIcon name="AntiraidWhite" />**Mire jó:** megállítja a fiókok tömeges érkezését, majd újra megnyitja a szervert, ha a hullám elmúlt.
+- <BotIcon name="Time" />**Alapértelmezés szerint:** 10 érkezésnél 10 másodpercen belül kapcsol be, és 5 percig tart.
+- <BotIcon name="Settings" />**Hol állítható:** <SettingsPath to={['Érkezések', 'Auto RaidMode']} />
 
-- **Észlelés:** az **Auto RaidMode** bekapcsolja a RaidModeot, ha túl sok felhasználó csatlakozik egyszerre a szerveredhez. Alapból 10 másodperc alatt 10 érkezésnél lép működésbe.
-- **Reakció:** a RaidMode alatt az érkezőkre az általad választott [raid alatti művelet](#action) vonatkozik. A módot kiváltó hullám fiókjait is kezeljük: kirúgjuk őket, vagy a captcha-műveleteknél visszaküldjük a captcha mögé.
-- **Vége:** a RaidMode magától kikapcsol a [beállított időtartam](#duration) után, alapból 5 perc múlva.
-- **Naplók:** minden bekapcsoláskor és kikapcsoláskor üzenet kerül a naplócsatornába.
-- **Üdvözlés:** az [üdvözlő üzenet](./onboarding.md#welcome-message) a hullám alatt elnémul, hogy ne árassza el az üdvözlőcsatornát.
+</InBrief>
 
-:::warning
-A „**Meghívók blokkolása**” művelettel (alapértelmezett) a Discord közösségi funkciói elengedhetetlenek a RaidModehoz. [Kövesd az útmutatónkat, és ellenőrizd, hogy a közösség be van-e kapcsolva a szervereden.](../guides/community.md) A többi művelet közösség nélkül is működik.
-:::
+## <BotIcon name="AntiraidWhite" />Hogyan működik az anti-raid? {#raid-mode}
 
-#### Bekapcsolás {#enable}
+<Anchor id="working" />Egy raid alatt a fiókok gyorsabban érkeznek, mint ahogy a moderátoraid kitilthatnák őket. A RaidProtect ezért nem egyenként kezeli őket: **raid módba** kapcsolja a szervert, amely az összes érkezésre egyszerre hat.
 
-A kirúgási jogosultsággal rendelkező felhasználó kézzel is bekapcsolhatja a RaidModeot.
+1. **Felismeri a hullámot.** Az **Auto RaidMode** 10 másodpercen belül számolja az érkezéseket. A küszöböd fölött bekapcsolja a raid módot.
+2. **Blokkolja az érkezőket.** Alapértelmezés szerint a Discord lezárja a meghívókat. Választhatsz [másik műveletet](#action).
+3. **Kezeli a hullámot.** A már belépett fiókokat kirúgja, vagy a captcha mögé küldi vissza, ha captcha-műveletet választottál.
+4. **Újra megnyitja a szervert.** A raid mód a [választott időtartam](#duration) után kikapcsol, legfeljebb 24 óra elteltével.
 
-Használd a parancsot: ```/raidmode [status] [duration]```
+A naplócsatornádban egy üzenet jelzi minden bekapcsolást és kikapcsolást. Az [üdvözlőüzenet](./onboarding.md#welcome-message) ez idő alatt szünetel, hogy ne töltse meg a fogadócsatornát.
 
-- Opció nélkül a parancs megjeleníti a RaidMode állapotát egy gombbal a be- vagy kikapcsoláshoz.
-- A `[status]` helyére írd **True**-t a bekapcsoláshoz, **False**-t a kikapcsoláshoz.
-- A `[duration]` helyére írd a kívánt időtartamot (például `30m` vagy `2h`, legfeljebb 24 óra). Időtartam nélkül az Auto RaidMode időtartamát vesszük át.
-
-A bekapcsolásról automatikusan üzenet kerül a naplócsatornába. A kézi RaidMode ugyanazt a [műveletet](#action) alkalmazza, mint az Auto RaidMode.
-
-#### Kikapcsolás {#disable}
-
-A RaidMode az időtartama végén magától kikapcsol. A `/raidmode` paranccsal korábban is leállíthatod, ha a veszély elmúlt. 😇
-
-:::info
-A `raidmode` parancs [használható előtaggal](../guides/prefix.md).
-:::
-
-### 🚨 Az automatikus RaidMode beállítása {#config}
-
-Ha a szerveredre gyakran érkezik egyszerre sok új tag, érdemes módosítani a küszöböt a téves riasztások elkerülésére. Minden beállítás ugyanazon a képernyőn található.
+## <BotIcon name="Settings" />Az automatikus anti-raid beállítása {#config}
 
 1. Futtasd a [`/settings` parancsot](../setup.md#settings).
 2. Nyisd meg az „**Érkezések**” lapot.
 3. Kattints a „**Beállítás**” gombra az „**Auto RaidMode**” mellett.
+4. Kapcsold be a jobb felső sarokban lévő kapcsolóval.
 
-A képernyő jobb felső sarkában lévő kapcsoló be- vagy kikapcsolja az Auto RaidModeot. A RaidProtectnek szüksége van a `MANAGE_GUILD` jogosultságra.
+Az alábbi összes beállítás ezen a képernyőn van. A RaidProtectnek **Szerver kezelése** jogosultságra van szüksége.
 
 <Settings start="antiraid" />
 
-#### Tagok küszöbe {#threshold}
+### Érkezések száma {#threshold}
 
-1. Futtasd a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg az „**Érkezések**” lapot.
-3. Kattints a „**Beállítás**” gombra az „**Auto RaidMode**” mellett.
-4. A „**Tagok száma / 10 másodperc**” alatt válassz 10, 15, 20 vagy 30 tagot, vagy egy „**Egyéni értéket**”.
+<SettingsPath to={['Érkezések', 'Auto RaidMode', 'Tagok száma / 10 másodperc']} />
 
-A küszöböt egy 10 másodperces ablakon belül számoljuk. Az alapértelmezett érték 10 tag.
+Válassz 10, 15, 20 vagy 30 tagot 10 másodpercen belül, vagy egy „**Egyéni érték**”-et. A legtöbb szerveren a 10 és 20 közötti érték megfelel. Ha nálad gyakran érkezik egyszerre sok tag, emeld ezt a számot: különben egy egyszerű bejelentés vagy partnerség is bekapcsolhatja a raid módot raid nélkül (téves riasztás).
 
-:::note
-A rendszer jó hatékonyságához 10 és 20 közötti tagszámot ajánlunk 10 másodpercen belül.
-:::
+### Időtartam {#duration}
 
-#### A RaidMode időtartama {#duration}
+<SettingsPath to={['Érkezések', 'Auto RaidMode', 'Kikapcsolás előtti időtartam']} />
 
-1. Futtasd a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg az „**Érkezések**” lapot.
-3. Kattints a „**Beállítás**” gombra az „**Auto RaidMode**” mellett.
-4. A „**Kikapcsolás előtti időtartam**” alatt válassz 1, 2, 5 vagy 10 percet, vagy egy 10 másodperc és 24 óra közötti „**Egyéni értéket**” (például `5m 30s`).
+Válassz 1, 2, 5 vagy 10 percet, vagy egy „**Egyéni érték**”-et 10 másodperctől 24 óráig (például `5m 30s`). Alapértelmezés szerint a raid mód 5 percig tart.
 
-Az alapértelmezett időtartam 5 perc.
+### Művelet a raid alatt {#action}
 
-#### Művelet a raid alatt {#action}
+<SettingsPath to={['Érkezések', 'Auto RaidMode', 'Művelet a raid alatt']} />
 
-1. Futtasd a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg az „**Érkezések**” lapot.
-3. Kattints a „**Beállítás**” gombra az „**Auto RaidMode**” mellett.
-4. A „**Művelet a raid alatt**” alatt válaszd ki, mit tegyen a bot az érkezőkkel.
-
-| Művelet | Hatás az érkezőkre | Elérhetőség |
+| Művelet | Mi történik az új fiókokkal | Elérhetőség |
 |---|---|---|
-| „**Meghívók blokkolása**” (alapértelmezett) | A Discord lezárja a szerver meghívóit, új tag nem léphet be. | Ingyenes, közösség szükséges |
-| „**Az érkezők kirúgása**” | Minden érkezőt kirúgunk, és privát üzenetet kap, amely arra hívja, hogy a RaidMode kikapcsolása után térjen vissza. | [Prémium](/hu/premium) |
-| „**Küldés a captchához**” | Az érkezők kirúgás helyett a captchán mennek át. | Ingyenes, aktív captcha szükséges |
-| „**Captcha felfüggesztve a raid alatt**” | Az érkezők a captcha mögött várakoznak, és a hullám után oldják meg. | Ingyenes, aktív captcha szükséges |
-
-:::tip
-A captcha-műveleteknél állítsd a [captcha indítását](./captcha.md#trigger) **Automatikusra**: a captcha ekkor csak a raidek alatt kötelező, a többi időben pedig az érkezők közvetlenül belépnek.
-:::
-
-#### Kirúgás mód <span className="badge-premium">Prémium</span> {#kick-mode}
-
-A régi „**Kirúgás mód**” kapcsoló a [raid alatti művelet](#action) „**Az érkezők kirúgása**” lehetősége lett. Továbbra is [**Prémium**](/hu/premium) szerverekre van fenntartva, és a Discord közössége nélkül is működik. Ha a Prémium lejár, a művelet visszaáll a „**Meghívók blokkolása**” lehetőségre. Hasonlóképpen, az a captcha-művelet, amelynek captchája nem használható, a normál módra esik vissza (a hullámot kirúgjuk, majd blokkoljuk a meghívókat), soha nem a kirúgásra.
-
-#### Privát üzenetek automatikus lezárása {#close-dm}
-
-Beállíthatod az **Auto RaidModeot** úgy, hogy bekapcsolásakor **automatikusan lezárja a szerver privát üzeneteit**. Ez egy további védelmi réteg a raid alatt: az új fiókok nem tudják privátban megkeresni a tagjaidat, hogy [adathalászattal](/hu/learn/token-grabber) vagy átveréssel becsapják őket.
-
-1. Futtasd a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg az „**Érkezések**” lapot.
-3. Kattints a „**Beállítás**” gombra az „**Auto RaidMode**” mellett.
-4. Kattints a „**Bekapcsolás**” gombra a „**Privát üzenetek lezárása**” mellett.
-
-Amikor a RaidMode véget ér, a privát üzenetek visszaállnak a korábbi beállításukra.
-
-:::info
-Ez az opció csak a „**Meghívók blokkolása**” művelettel érvényesül, amely a Discord biztonsági műveletein keresztül megy. Kiegészíti a [tartós privátüzenet-zárolást](./dm-lock.mdx): tartós zárolás nélkül a privát üzenetek csak az aktív raid alatt vannak lezárva.
-:::
-
-### 🎫 A RaidMode bypass {#bypass-raid}
-
-Egy jogos tagot vársz, miközben raid zajlik? Engedd, hogy a RaidMode ellenére csatlakozhasson:
-
-Használd a parancsot: ```/bypass raid [user]```
-
-A `[user]` helyére írd a kívánt [azonosítót](../guides/id.mdx): a felhasználónak 10 perce lesz arra, hogy csatlakozzon a szerverhez anélkül, hogy a RaidMode kirúgná. A parancsot felhasználó megadása nélkül is használhatod, hogy lásd a bypassolt felhasználók aktuális listáját (egyszerre legfeljebb 7 felhasználó).
+| „**Meghívók blokkolása**” (alapértelmezett) | A Discord lezárja a szerver meghívóit, senki nem léphet be. | Ingyenes, közösség szükséges |
+| „**Az érkezők kirúgása**” | Minden érkezőt kirúgunk, privátüzenettel, amely a raid után a visszatérésre hívja. | <PremiumTag /> |
+| „**Küldés a captchára**” | Az érkezőknek sikeresen teljesíteniük kell a captchát a belépéshez. | Ingyenes, aktív captcha szükséges |
+| „**Captcha felfüggesztve a raid alatt**” | Az érkezők megvárják a hullám végét, mielőtt a captchára kerülnének. | Ingyenes, aktív captcha szükséges |
 
 :::warning
-A RaidMode bypass csak az „**Az érkezők kirúgása**” művelettel érvényesül: a meghívó szintjén blokkolt felhasználó nem bypassolható. A captcha-műveleteknél használd inkább a [captcha bypasst](./captcha.md#bypass).
+A „**Meghívók blokkolása**” a Discord közösségi funkcióit igényli. [Ellenőrizd, hogy a közösség be van kapcsolva a szervereden.](../guides/community.md) A többi művelet enélkül is működik.
+
+Ha captcha-műveletet választasz, de a captcha nem használható, a RaidProtect kirúgja a hullámot, majd blokkolja a meghívókat.
 :::
 
-## Minimális fiókkor {#minage}
+:::tip
+Captcha-művelet esetén állítsd a [captcha indítását](./captcha.md#trigger) **Automatikus** értékre: az új tagjaid ekkor csak raid alatt teljesítik.
+:::
 
-A fiók minimális korának külön szakasza van az [Érkezések és üdvözlés](./onboarding.md#minage) oldalon: a fiókkor beállítása, a művelet kiválasztása (kirúgás, jail a megkövetelt korig, belépéskor visszatartás) és a bypass.
+#### Az érkezők kirúgása <span className="badge-premium">Premium</span> {#kick-mode}
 
-### 🎂 A minimális fiókkor bypass {#bypass-minage}
+<PremiumCard only compact>
 
-Használd a ```/bypass minage [user]``` parancsot, amelyet a [minimális fiókkor bypassánál](./onboarding.md#bypass-minage) részletezünk.
+Az „**Az érkezők kirúgása**” művelet a Discord-közösség nélkül is működik. Ez váltja fel a régi „**Kirúgás mód**” kapcsolót. Ha a Premium lejár, a művelet visszaáll a „**Meghívók blokkolása**” értékre.
+
+</PremiumCard>
+
+### Privátüzenetek lezárása raid alatt {#close-dm}
+
+<SettingsPath to={['Érkezések', 'Auto RaidMode', 'Privát üzenetek lezárása']} />
+
+A raiderek gyakran kihasználják a belépést, hogy [átveréseket](/learn/token-grabber) és adathalászatot küldjenek a tagjaidnak privátüzenetben. Ezzel az opcióval a szerver tagjai közötti privátüzenetek lezárulnak, amint az Auto RaidMode bekapcsol, és a végén visszaállnak a korábbi beállításra.
+
+Csak a „**Meghívók blokkolása**” művelettel érvényes. A privátüzenetek tartós lezárásához használd a [Privátüzenetek lezárását](./dm-lock.mdx).
+
+## <BotIcon name="Alert" />A raid mód kézi bekapcsolása vagy leállítása {#enable}
+
+Látod, hogy a küszöb alatt kezdődik egy raid, vagy támadásra számítasz? Ne várj az észlelésre.
+
+<Command name="/raidmode [status] [duration]" />
+
+- **Opció nélkül** a parancs megjeleníti a raid mód állapotát, egy gombbal a bekapcsolásához vagy leállításához.
+- <Anchor id="disable" />**`[status]`**: `True` a bekapcsoláshoz, `False` a leállításhoz.
+- **`[duration]`**: például `30m` vagy `2h`, legfeljebb 24 óra. Időtartam nélkül az Auto RaidMode időtartama érvényes.
+
+A kézi raid mód ugyanazt a [műveletet](#action) alkalmazza, mint az Auto RaidMode. A parancs [előtaggal is használható](../guides/prefix.md).
+
+Ha 24 óránál tovább szeretnéd lezárni a szervert az új tagok elől, használd inkább a `/joinlock` paranccsal a [Belépések lezárását](./join-lock.mdx).
+
+## <BotIcon name="User" />Tag beengedése raid alatt {#bypass-raid}
+
+Megbízható embert vársz? Adj neki 10 percet, hogy kirúgás nélkül csatlakozhasson a szerverhez.
+
+<Command name="/bypass raid [user]" />
+
+A `[user]` helyére írd be az [azonosítóját](../guides/id.mdx). Felhasználó nélkül a parancs az engedélyezett tagok listáját mutatja, egyszerre legfeljebb 7-et.
+
+:::warning
+Ez a parancs csak az „**Az érkezők kirúgása**” művelettel használható. Ha a meghívók blokkolva vannak, a Discord senkit nem enged be. Captcha-művelet esetén használd a [captcha bypassát](./captcha.md#bypass).
+:::
+
+## <BotIcon name="Calendar" />Túl új fiókok elutasítása {#minage}
+
+A raidek gyakran aznap létrehozott fiókokat használnak. Egész évben elutasíthatod őket, nem csak egy hullám alatt.
+
+<FeatureCard icon="Calendar" title="Minimális fiókkor" to="/docs/features/onboarding#minage">
+
+Válaszd ki a kötelező kort és azt, mi történjen a túl fiatal fiókokkal: kirúgás, karantén a kötelező korig, vagy várakozás a captcha mögött.
+
+</FeatureCard>
+
+### Új fiók engedélyezése {#bypass-minage}
+
+<Command name="/bypass minage [user]" />
+
+Mindent elmagyaráz a [minimális fiókkor bypassa](./onboarding.md#bypass-minage).
 
 ## Gyakori kérdések {#faq}
 
+### A Discord-szervereden raid zajlik, mit tegyek?
+
+Azonnal kapcsold be a raid módot a `/raidmode` paranccsal, hogy megállítsd az érkezéseket. Ha a már belépett raiderek spamelnek, zárd le az érintett csatornákat a [`/lock`](./channel-lock.md) paranccsal, vagy állítsd a [DISCON](./discon.md)-t 1. szintre, hogy az `@everyone` elveszítse az írási jogot. Ha elcsendesedett a helyzet, tiltsd ki a megmaradt fiókokat, és állítsd helyre az érintett csatornákat vagy szerepköröket a [mentésekkel](./backup.md).
+
+### Hogyan védhetem meg a Discord-szerveremet a raidektől?
+
+Kapcsold be az Auto RaidModeot, követelj [minimális fiókkort](./onboarding.md#minage), és tegyél egy [captchát](./captcha.md) a belépéshez. Az [anti-spam](./anti-spam.mdx) azok üzeneteit kezeli, akik mégis átjutnak.
+
+### Ingyenes a RaidProtect anti-raidje?
+
+Igen. Az automatikus észlelés, a `/raidmode` parancs, a meghívók blokkolása és a két captcha-művelet ingyenes. Csak az „**Az érkezők kirúgása**” művelet van fenntartva a [Premium](/premium) szervereknek.
+
+### A raid mód raid nélkül kapcsolt be, hogyan előzhetem meg?
+
+Sok tag érkezett egyszerre, például egy bejelentés után. Állítsd le a `/raidmode` paranccsal, majd növeld az [érkezések számát](#threshold) az Auto RaidMode beállításaiban.
+
+### Mi a különbség az anti-raid és az anti-spam között?
+
+Az anti-raid az **érkezéseket** figyeli: megállítja a szerverhez csatlakozó fiókok hullámát. Az [anti-spam](./anti-spam.mdx) az **üzeneteket** figyeli: szankcionálja azt a tagot, aki túl sokat küld.
+
 ### A RaidMode automatikusan bekapcsol?
 
-Igen. Alapból akkor kapcsoljuk be a RaidModeot, amikor 10 felhasználó csatlakozik a szerveredhez 10 másodperc alatt. Ez a küszöb az Auto RaidMode beállításaiban módosítható.
+Igen. Alapértelmezés szerint akkor kapcsoljuk be a raid módot, ha 10 felhasználó csatlakozik a szerveredhez 10 másodperc alatt. Ez a küszöb az Auto RaidMode beállításaiban módosítható.
 
 ### Mit csinál a RaidMode az új érkezőkkel?
 
-A választott műveletétől függ: blokkolja a meghívókat (alapértelmezett), kirúgja az érkezőket ([Prémium](/hu/premium)), a captchához küldi őket, vagy felfüggesztett captcha mögött várakoztatja őket a hullám végéig.
+A választott műveletétől függ: blokkolja a meghívókat (alapértelmezett), kirúgja az érkezőket ([Premium](/premium)), a captchához küldi őket, vagy felfüggesztett captcha mögött várakoztatja őket a hullám végéig.
 
 ### Hogyan kapcsolhatom be kézzel a RaidModeot?
 
@@ -152,12 +168,12 @@ A kirúgási jogosultsággal rendelkező felhasználó futtatja a `/raidmode` pa
 
 ### A RaidMode magától kikapcsol?
 
-Igen. A `/raidmode` parancsban választott időtartam után kapcsol ki, ennek hiányában az Auto RaidMode időtartama után (alapból 5 perc, legfeljebb 24 óra). Ugyanazzal a paranccsal korábban is leállíthatod.
+Igen. A `/raidmode` parancsban választott időtartam után kikapcsol, ennek hiányában az Auto RaidMode időtartama után (alapértelmezés szerint 5 perc, legfeljebb 24 óra). Korábban is leállíthatod ugyanazzal a paranccsal.
 
 ### Be kell kapcsolni a Discord közösségét?
 
-Csak a „**Meghívók blokkolása**” művelethez, amely a Discord meghívózárolását használja. Az „**Az érkezők kirúgása**”, a „**Küldés a captchához**” és a „**Captcha felfüggesztve a raid alatt**” művelet nélküle is működik.
+Csak a „**Meghívók blokkolása**” művelethez, amely a Discord meghívózárolását használja. Az „**Az érkezők kirúgása**”, a „**Küldés a captchára**” és a „**Captcha felfüggesztve a raid alatt**” művelet nélküle is működik.
 
 ### Be lehet engedni egy jogos tagot raid közben?
 
-Igen, a `/bypass raid [user]` paranccsal, ha a művelet „**Az érkezők kirúgása**”: a tagnak ekkor 10 perce van arra, hogy kirúgás nélkül csatlakozzon (egyszerre legfeljebb 7 bypassolt felhasználó). A captcha-műveleteknél használd a `/bypass captcha [user]` parancsot.
+Igen, a `/bypass raid [user]` paranccsal, ha a művelet az „**Az érkezők kirúgása**”: a tag ekkor 10 percet kap, hogy kirúgás nélkül csatlakozzon (egyszerre legfeljebb 7 bypass felhasználó). Captcha-műveleteknél használd a `/bypass captcha [user]` parancsot.

@@ -1,45 +1,52 @@
 ---
-title: Bendruomenės įjungimas
-description: "Įjunkite savo serverio Discord bendruomenę, kad atrakintumėte RaidProtect reikalingus saugumo nustatymus: PM užrakinimą, RaidMode ir kita."
+title: "Bendruomenės įjungimas Discord serveryje"
+sidebar_label: Bendruomenės įjungimas
+description: "Įjunkite bendruomenę savo Discord serveryje per keturis žingsnius, kad veiktų RaidProtect PM užrakinimas ir kvietimų blokavimas."
 ---
 
-Įjungus bendruomenę tampa prieinami keli išplėstiniai Discord saugumo nustatymai, kurių reikia kai kurioms RaidProtect funkcijoms:
-- [PM užrakinimas](../features/dm-lock.mdx) (**DM Lock**);
+Bendruomenė yra Discord režimas, atrakinantis papildomus saugumo nustatymus Jūsų serveryje. Kai kurios RaidProtect apsaugos jais remiasi. Šis vadovas parodo, kaip ją įjungti.
+
+Bendruomenė reikalinga:
+- [PM užrakinimui](../features/dm-lock.mdx);
 - [RaidMode](../features/raid-mode.md) ir [Join Lock](../features/join-lock.mdx), **tik** su veiksmu reido metu „**Blokuoti kvietimus**“ (numatytasis nustatymas).
 
 [Captcha](../features/captcha.md) ir kiti RaidMode veiksmai („**Šalinti atvykstančius**“, „**Siųsti į captcha**“, „**Captcha užšaldyta reido metu**“) veikia ir be bendruomenės.
 
-## 🚦 Reikalavimai {#requirement}
+## <BotIcon name="ServerOwner" />Prieš pradedant {#requirement}
 
-- Būti Discord serverio administratoriumi.
+Turite būti Discord serverio administratorius.
 
-## 🚩 Bendruomenės funkcijų įjungimas {#steps}
+## <BotIcon name="Succeed" />Bendruomenės įjungimas {#steps}
 
-1. **Atidarykite serverio nustatymus**
-   - Paspauskite serverio pavadinimą viršuje kairėje > „Serverio nustatymai“.
+1. **Atidarykite serverio nustatymus.** Spustelėkite serverio pavadinimą viršuje kairėje, tada „**Serverio nustatymai**“.
 
-2. **Eikite į skiltį „Bendruomenė“**
-   - Šoniniame meniu atidarykite skirtuką **Įjungti bendruomenę** ir paspauskite **Pradėti**.
+2. **Šoninėje juostoje atidarykite skirtuką „Įjungti bendruomenę“**, tada spustelėkite „**Pradėti**“. Jei skirtukas vadinasi „**Bendruomenės apžvalga**“, ji jau įjungta: nieko daryti nereikia.
 
-:::note
-Jei jūsų serveryje bendruomenė jau įjungta, skiltis vadinsis **Bendruomenės apžvalga**.
-:::
+   ![Discord bendruomenės įjungimo ekrano kopija](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
 
-3. **Vykdykite įjungimo vedlį**
-   - Įjunkite patikrą el. paštu visiems nariams.
-   - Įjunkite aiškaus turinio filtrą.
-   - Nustatykite taisyklių ir skelbimų kanalą.
-   - Sutikite su bendruomenės serverių naudojimo gairėmis.
+3. **Sekite Discord vedlį**:
+   - įjunkite el. pašto patvirtinimą visiems nariams;
+   - įjunkite aiškaus turinio filtrą;
+   - pasirinkite taisyklių ir skelbimų kanalą;
+   - sutikite su bendruomenės serverių naudojimo taisyklėmis.
 
-4. **Užbaikite sąranką**
-   - Paspauskite „Baigti sąranką“. Kai įjungimas bus užbaigtas, jūsų serveryje atsiras ženklelis „Bendruomenė“.
+4. **Spustelėkite „Baigti sąranką“.** Tada Jūsų serveryje atsiranda ženklelis „Bendruomenė“.
 
-![Discord bendruomenės įjungimo ekrano kopija](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
+## <BotIcon name="Settings" />RaidProtect apsaugų įjungimas {#use}
 
-## 💡 DM Lock ir RaidMode modulių naudojimas po įjungimo {#use}
+Bendruomenė aktyvi? Dabar sureguliuokite apsaugas, kurioms jos reikėjo, su [komanda `/settings`](../setup.md#settings):
 
-1. Įvykdykite [komandą `/settings`](../setup.md#settings).
-2. Norėdami naudoti [PM užrakinimą](../features/dm-lock.mdx), atidarykite skirtuką „**Apsauga**“ ir paspauskite „**Keisti**“ šalia „**PM užrakinimas**“.
-3. Norėdami naudoti [RaidMode](../features/raid-mode.md#config), atidarykite skirtuką „**Atvykimai**“ ir paspauskite „**Konfigūruoti**“ šalia „**Auto RaidMode**“.
+- **[PM užrakinimas](../features/dm-lock.mdx)**: <SettingsPath to={['Apsauga', 'PM užrakinimas']} />, mygtukas „**Keisti**“.
+- **[Reido režimas](../features/raid-mode.md#config)**: <SettingsPath to={['Atvykimai', 'Auto RaidMode']} />, mygtukas „**Konfigūruoti**“.
 
 Jei pranešimo blokas prašė įjungti bendruomenę, paspauskite „**Atnaujinti**“: įjungus bendruomenę jis išnyks.
+
+## Dažni klausimai {#faq}
+
+### Ar bendruomenės įjungimas padaro Discord serverį viešą?
+
+Ne. Discord tai nurodo įjungimo puslapyje: bendruomenė nepadaro Jūsų serverio matomo Serverių atradimo paieškose.
+
+### Ar galima naudoti RaidProtect neįjungus bendruomenės?
+
+Taip. [Captcha](../features/captcha.md) veikia be jos, kaip ir [reido režimas](../features/raid-mode.md#action), jei pasirenkate kitą veiksmą nei „**Blokuoti kvietimus**“. [PM užrakinimui](../features/dm-lock.mdx) bendruomenės vis tiek reikia.

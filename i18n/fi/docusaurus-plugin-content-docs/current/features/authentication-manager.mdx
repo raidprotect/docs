@@ -1,36 +1,41 @@
 ---
-title: Authentication Manager
-description: "RaidProtectin Authentication Manager suojaa arkaluonteisia rooleja aidolla henkilöllisyyden varmistuksella: passkeyt, PIN-koodi ja OTP."
+title: "Discord-ylläpitäjäroolien suojaus ja 2FA-tunnistus"
+sidebar_label: Authentication Manager
+description: "Suojaa Discord-palvelimesi ylläpitäjäroolit: moderaattorit tunnistautuvat passkeyllä, 2FA-koodilla tai PIN-koodilla, ja rooli poistetaan istunnon jälkeen."
 ---
 
 import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
-<AuthenticationManagerMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 
-RaidProtectin **Authentication Manager** (AM) suojaa arkaluonteisimpia Discord-rooleja aidolla henkilöllisyyden varmistuksella. Passkeyjen (WebAuthn), PIN-koodien ja OTP:n ansiosta jäsen saa [arkaluonteisen roolin](/fi/learn/least-privilege) vasta tunnistauduttuaan, ja vain rajatuksi ajaksi. Discordissa moduuli näkyy nimellä ”**Authentification Manager**”.
+Jos ylläpitäjän Discord-tili kaapataan, kaappaaja saa kaikki hänen oikeutensa palvelimellasi. RaidProtectin **Authentication Manager** (AM) suojaa [arkaluonteisimmat roolisi](/learn/least-privilege) kaksivaiheisella tunnistuksella: jäsen saa roolin vasta, kun hän on todistanut henkilöllisyytensä passkeyllä, 2FA-koodilla (OTP) tai PIN-koodilla, ja vain rajatuksi ajaksi. Discordissa moduuli näkyy nimellä ”**Authentification Manager**”.
 
-## ❓ Miten Authentication Manager toimii? {#working}
+<AuthenticationManagerMockup />
 
-Authentication Manager perustuu **suojattuihin rooleihin** ja **tilapäisiin istuntoihin**. Kun ylläpitäjä suojaa roolin AM:llä:
+<InBrief>
+
+- <BotIcon name="AuthManagerWhite" />**Mihin sitä käytetään:** arkaluonteinen rooli annetaan vasta henkilöllisyyden varmistuksen jälkeen ja poistetaan istunnon lopussa.
+- <BotIcon name="Time" />**Oletus:** istunto kestää 10 minuuttia ja vaatii tason A (2FA-koodi).
+- <BotIcon name="Settings" />**Mistä se määritetään:** <SettingsPath to={['Suojaus', 'Authentification Manager']} />
+
+</InBrief>
+
+## <BotIcon name="AuthManagerWhite" />Miten Authentication Manager toimii? {#working}
+
+Authentication Manager perustuu **suojattuihin rooleihin** ja **tilapäisiin istuntoihin**. Kun ylläpitäjä suojaa roolin:
 
 1. Discord-roolia ei enää anneta pysyvästi: sen saaminen vaatii tunnistautumisen.
-2. Valtuutetut jäsenet tunnistautuvat komennolla `/auth` (tai [henkilökuntapaneelin](./display.mdx#staff) painikkeella ”**Ota rooli**”).
-3. Roolille asetetuksi ajaksi luodaan **tilapäinen istunto**.
-4. Kun istunto vanhenee, poistamme roolin automaattisesti.
-
-:::info
-Jokaisen jäsenen on ensin luotava **tunnistautumisprofiili** komennolla `/auth-profile`, ennen kuin hän voi tunnistautua.
-:::
+2. Jokainen valtuutettu jäsen luo kerran oman **tunnistautumisprofiilinsa** komennolla `/auth-profile`. Ilman profiilia hän ei voi tunnistautua.
+3. Kun hän tarvitsee roolia, hän tunnistautuu komennolla `/auth` tai [henkilökuntapaneelin](./display.mdx#staff) ”**Ota rooli**”-painikkeella.
+4. **Tilapäinen istunto** alkaa roolille määritetyksi ajaksi.
+5. Istunnon päättyessä poistamme roolin automaattisesti.
 
 Istunnon aikana jäsenen Discord-toiminnot (porttikiellot, viestien poistot, kiinnitykset, kanavamuutokset…) kirjataan AM:n lokiin kohteineen: näet, mitä kullakin suojatulla roolilla on tehty.
 
-## 🔐 Turvatasot {#grades}
+## <BotIcon name="TrendingUp" />Turvatasot {#grades}
 
 Jokainen tunnistautumistapa antaa **turvatason**. Jokaiselle suojatulle roolille on asetettu vähimmäistaso, jonka jäsenen on saavutettava.
 
@@ -43,11 +48,9 @@ Jokainen tunnistautumistapa antaa **turvatason**. Jokaiselle suojatulle roolille
 | <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | Yksinkertainen PIN, vähintään 6 numeroa |
 | <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | Yksinkertainen PIN, vähintään 4 numeroa |
 
-:::tip
-Käyttöön otetaan automaattisesti korkein taso määrittämistäsi tavoista. Jos sinulla on esimerkiksi yksinkertainen PIN (taso D) ja passkey (taso S), tasosi on **S**.
-:::
+Tasosi on parhaan tapasi taso. Esimerkiksi yksinkertaisella PIN-koodilla (taso D) ja passkeyllä (taso S) tasosi on **S**.
 
-## 🛡️ Tunnistautumistavat {#methods}
+## <BotIcon name="Key" />Tunnistautumistavat {#methods}
 
 <SeparatedBox>
 <Tabs>
@@ -72,7 +75,7 @@ OTP käyttää TOTP-standardia (Time-based One-Time Password), ja se toimii tunn
 </TabItem>
 <TabItem value="passkey" label="Passkey (WebAuthn)">
 
-Passkeyt tarjoavat korkeimman turvallisuustason (taso S). Tunnistautuminen tapahtuu selaimessa seuraavilla tavoilla:
+Passkeyt antavat korkeimman tason (S). Tunnistautuminen tehdään selaimessa:
 
 - **Sormenjälki** tai **kasvojentunnistus** (Touch ID, Face ID, Windows Hello).
 - **Fyysinen suojausavain** (YubiKey jne.).
@@ -83,9 +86,11 @@ Kun käytät passkeytä, selaimessasi avautuu ulkoinen linkki Discordisi kielell
 </Tabs>
 </SeparatedBox>
 
-## 👤 Tunnistautumisprofiili (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Tunnistautumisprofiili (`/auth-profile`) {#auth-profile}
 
-Komento `/auth-profile` hallinnoi henkilökohtaista tunnistautumisprofiiliasi. Se toimii millä tahansa palvelimella ja yksityisviesteissä, ja profiilisi on kaikkialla sama.
+<Command name="/auth-profile" />
+
+Tämä komento hallinnoi henkilökohtaista tunnistautumisprofiiliasi. Se toimii millä tahansa palvelimella ja yksityisviesteissä, ja profiilisi on sama kaikkialla.
 
 <Settings start="authProfile" />
 
@@ -100,7 +105,7 @@ Profiilissasi voit:
 - Lisätä, vaihtaa tai poistaa **PIN-koodin** (yksinkertainen tai vahva).
 - Ottaa käyttöön **2FA-koodin** (OTP) QR-koodilla tai salaisella avaimella sekä luoda sen uudelleen tai poistaa sen.
 - Lisätä **passkeyn** rekisteröintisivulta tai poistaa sellaisen. Jokaisen passkeyn kohdalla näkyvät laitteen nimi ja viimeisin käyttöpäivä.
-- **Nimetä** passkeyn **uudelleen**: painike ”**Muokkaa Passkeyta**” ”**Lisää**”-painikkeen vieressä avaa ikkunan, jossa näkyvät passkeysi ja uusi nimi, jonka voit antaa (esimerkiksi `MacBook`, `iPhone`, `YubiKey`). Uudelleennimeäminen kirjataan tarkastuslokiisi.
+- **Nimeä passkey uudelleen**: painike ”**Muokkaa Passkeyta**” ”**Lisää**”-painikkeen vieressä avaa ikkunan, jossa näkyvät passkeysi ja uusi nimi, jonka voit antaa (esimerkiksi `MacBook`, `iPhone`, `YubiKey`). Uudelleennimeäminen kirjataan tarkastuslokiisi.
 
 Jos sinulla on jo jokin tapa, pyydämme sinua tunnistautumaan ennen kuin lisäät tai muokkaat tapaa. Profiilin alaosa muistuttaa tasostasi ja siitä, minkä tavan lisäämällä pääset askelen ylemmäs.
 
@@ -121,31 +126,27 @@ Profiilissasi näkyvät tilillesi viimeksi tehdyt 3 toimintoa. Painike ”**Näy
 Painike ”**Olen unohtanut tunnistautumistapani**” nollaa tilisi kokonaan. Toiminto:
 
 - poistaa kaikki tunnistautumistapasi (PIN, 2FA, passkeyt);
-- poistaa pääsysi suojattuihin rooleihin käytöstä kaikilla palvelimilla;
+- poistaa pääsysi suojattuihin rooleihin kaikilla palvelimilla;
 - pakottaa sinut määrittämään kaiken uudelleen.
 
 :::danger
 Toimintoa ei voi perua. Kaikki pääsysi evätään heti.
 :::
 
-## 🔑 Tunnistautuminen (`/auth`) {#auth}
+## <BotIcon name="Locking" />Tunnistautuminen (`/auth`) {#auth}
 
-Komennolla `/auth` tunnistaudutaan suojatun roolin saamiseksi.
+<Command name="/auth [role]" />
 
-Käytä komentoa: ```/auth [role]```
+Tämän komennon avulla tunnistaudutaan suojatun roolin saamiseksi.
 
 ### Tunnistautumisen kulku {#auth-flow}
 
 1. Anna komento `/auth` palvelimella tai napsauta ”**Ota rooli**” henkilökuntapaneelissa.
 2. Valikko näyttää saatavilla olevat roolit sekä niiden vaaditun tason ja istunnon keston.
-3. Valitse yksi tai useampi rooli (enintään 10). Yksi tunnistautuminen, vaativimman roolin tasolla, avaa ne kaikki.
+3. Valitse yksi tai useampi rooli (enintään 10). Näkyvissä ovat vain roolit, joihin sinut on liitetty tilalla [**Aktiivinen**](#member-status). Yksi tunnistautuminen, vaativimman roolin tasolla, avaa ne kaikki.
 4. Valitse tunnistautumistapa niistä, jotka yltävät roolin tasolle.
 5. Suorita varmistus (PIN, OTP tai passkey).
 6. Onnistuessa annamme sinulle Discord-roolin tai -roolit ja luomme jokaiselle istunnon. Istunnot kirjataan Authentication Managerin lokeihin.
-
-:::info
-Valikossa näkyvät vain roolit, joihin sinut on liitetty tilalla **Aktiivinen**.
-:::
 
 ### Istuntojen hallinta {#sessions}
 
@@ -156,25 +157,27 @@ Paneeli `/auth` luettelee aktiiviset istuntosi. Jokaiselle voit:
 
 ### Turvallisuus {#auth-security}
 
+Toistuvat epäonnistumiset estävät koodiesi arvaajan:
+
 - **Varoitus**: varoitusviesti näkyy kolmannesta epäonnistuneesta yrityksestä alkaen.
 - **Lukitus**: viiden epäonnistumisen jälkeen tilisi lukitaan 1 tunniksi.
 - **Nollaus**: kymmenen epäonnistumisen jälkeen tilisi nollataan ja kaikki pääsysi evätään.
 
-## ⚙️ Palvelimen asetukset {#auth-settings}
-
-Authentication Managerin asetuspaneeli avataan kahdella tavalla:
+## <BotIcon name="Settings" />Palvelimen määritykset {#auth-settings}
 
 1. Anna [komento `/settings`](../setup.md#settings).
 2. Avaa välilehti ”**Suojaus**”.
 3. Napsauta ”**Määritä**” kohdan ”**Authentification Manager**” vieressä.
 
-Paneeli korvaa silloin koontinäkymän, ja painike ”**Takaisin**” palauttaa Suojaus-välilehdelle. Voit myös käyttää suoraan komentoa `/auth-settings`, joka avaa saman paneelin.
+Paneeli korvaa silloin hallintapaneelin, ja ”**Takaisin**”-painikkeella pääset takaisin Suojaus-välilehdelle.
 
 <Settings start="auth" />
 
-:::info
-Komento `/auth-settings` on oletuksena varattu ylläpitäjille. Jotta ylläpitäjärooliton manager voi käyttää sitä, salli se hänelle kohdassa **Palvelimen asetukset > Integraatiot > RaidProtect**.
-:::
+Komento avaa saman paneelin suoraan:
+
+<Command name="/auth-settings" />
+
+Jotta ei-ylläpitäjä-manageri voi käyttää sitä, salli komento hänelle kohdassa **Palvelimen asetukset > Integraatiot > RaidProtect**.
 
 ### Oikeudet {#permissions}
 
@@ -188,13 +191,13 @@ Komento `/auth-settings` on oletuksena varattu ylläpitäjille. Jotta ylläpitä
 
 Manager, joka ei ole omistaja eikä ylläpitäjä, joutuu tunnistautumaan aina, kun hän avaa paneelin. Tarjoamme hänelle tavat, jotka yltävät **managerien vähimmäistasolle**: ”**Tunnistaudu PIN-koodilla**”, ”**Tunnistaudu OTP:llä**” tai ”**Tunnistaudu Passkeylla**”. Vahva PIN syötetään sekoitetulla näppäimistöllä.
 
-Samat suojaukset kuin komennossa `/auth` ovat voimassa: varoitus kolmannesta epäonnistumisesta alkaen, tunnin lukitus viidennestä epäonnistumisesta ja tilin nollaus kymmenennestä epäonnistumisesta.
+Epäonnistumiset käsitellään [kuten `/auth`-komennolla](#auth-security): varoitus, tunnin lukitus ja sitten tilin nollaus.
 
 ### Palvelimen asetukset {#server-settings}
 
 Napsauta ”**Muokkaa**” kohdan ”**Palvelimen asetukset**” vieressä avataksesi ikkunan ”**Palvelimen Authentification-asetukset**”:
 
-- **Istunnon oletuskesto**: uusille rooleille ehdotettu kesto muodossa `30m`, `2h` tai `1d`. Enintään 8 tuntia ilmaisversiossa ja 24 tuntia [premium](/fi/premium)-versiossa. Oletus: 10 minuuttia.
+- **Istunnon oletuskesto**: uusille rooleille ehdotettu kesto muodossa `30m`, `2h` tai `1d`. Enintään 8 tuntia ilmaisversiossa, 24 tuntia <PremiumTag />-palvelimella. Oletus: 10 minuuttia.
 - **Oletusvähimmäistaso**: uusille rooleille ehdotettu taso. Oletus: A.
 - **Managerien vähimmäistaso**: taso, jonka managerin on saavutettava avatakseen paneelin. Oletus: A.
 - **Webhookin URL (tyhjä = poista)**: Discord-webhook, joka vastaanottaa AM:n lokit (valinnainen). Vain Discord-webhookien URL-osoitteet hyväksytään.
@@ -203,11 +206,9 @@ Managerit eivät voi muokata näitä asetuksia.
 
 ### Roolit-välilehti {#roles-tab}
 
-Roolit-välilehti luettelee suojatut roolisi niiden tasoineen, istuntojen kestoineen ja käyttäjämäärineen. Välilehtien alla lohko ”**Viimeisimmät istunnot**” näyttää tuoreimman istunnon, ja ”**Näytä kaikki**” avaa kaikkien istuntojen luettelon.
+Roolit-välilehti luettelee suojatut roolisi tasoineen, istunnon kestoineen ja käyttäjämäärineen.
 
-:::info
-**Rajat:** 3 roolia ilmaisversiossa, 10 roolia [premium](/fi/premium)-versiossa. Käytöstä poistetut roolit vievät edelleen paikan.
-:::
+**Rajat:** 3 roolia ilmaisversiossa, 10 <PremiumTag />-palvelimella. Käytöstä poistetut roolit vievät edelleen paikan.
 
 #### Roolin lisääminen {#add-role}
 
@@ -234,13 +235,13 @@ Hylkäämme roolin, jota hallinnoi integraatio, roolin, jota käytetään Discor
 
 :::tip
 Jos roolisi **näytetään erillään** jäsenluettelossa, valitse ”**Luo erillinen oikeusrooli**”: jäsenesi säilyttävät roolinsa pysyvästi näkyvissä, ja arkaluonteiset oikeudet annetaan vain tunnistautuneiden istuntojen ajaksi.
-
-Erillisen roolin kanssa näkyvyysroolin kanavien valvontaoikeudet siirtyvät myös `🔑`-roolille. Ylläpitäjäroolin kohdalla asetus ”**Säilytä näkyvyys kaikille kanaville istunnon ulkopuolella**” jättää näkyvyysroolille kaikkien kanavien näkyvyyden istuntojen ulkopuolella. Ilman sitä rooli ei näe mitään ilman ylläpitäjäroolia.
 :::
+
+Erillisellä roolilla näyttörooli siirtää myös kanavamoderoinnin oikeutensa `🔑`-roolille. Ylläpitäjäroolin kohdalla vaihtoehto ”**Säilytä näkyvyys kaikille kanaville istunnon ulkopuolella**” jättää näyttöroolille kaikkien kanavien näkyvyyden istuntojen ulkopuolella; ilman sitä se ei näe enää mitään ilman ylläpitäjäroolia.
 
 #### Ylläpitäjäroolien suojaus komennolla `/audit` {#audit-bulk}
 
-[Tarkastuksen](./audit.md) ylläpitäjärooleja koskeva tarkistus tarjoaa vaihtoehdon ”**Lisää kaikki**”: suojaat kerralla ne ylläpitäjäroolit, joita ei ole vielä suojattu, enintään 5 roolia erää kohden ja vapaiden paikkojesi rajoissa. Tarjolla ovat vain roolit, jotka ovat RaidProtectin ja sinun korkeimman roolisi alapuolella.
+[Tarkastuksen](./audit.md) ylläpitäjäroolien tarkistus tarjoaa vaihtoehdon ”**Lisää kaikki**”: suojaat kerralla ylläpitäjäroolit, joita ei vielä ole suojattu, enintään 5 roolia erää kohden ja vapaiden paikkojesi rajoissa. Tarjolla ovat vain roolit, jotka ovat RaidProtectin ja sinun korkeimman roolisi alapuolella.
 
 #### Roolin muokkaaminen {#edit-role}
 
@@ -258,9 +259,7 @@ Roolin kortissa ”**Poista käytöstä**” asettaa roolin tauolle poistamatta 
 
 Käyttäjät-välilehti luettelee jäsenet, jotka on liitetty vähintään yhteen suojattuun rooliin, tasoineen, rooliemääränsä ja manager-tilansa kanssa.
 
-:::info
-**Rajat:** 20 käyttäjää ilmaisversiossa, 50 [premium](/fi/premium)-versiossa.
-:::
+**Rajat:** 20 käyttäjää ilmaisversiossa, 50 <PremiumTag />-palvelimella.
 
 #### Käyttäjän lisääminen {#add-user}
 
@@ -268,11 +267,7 @@ Käyttäjät-välilehti luettelee jäsenet, jotka on liitetty vähintään yhtee
 2. Napsauta ”**Lisää**”.
 3. Valitse **käyttäjä** ja hänelle liitettävä **Authentification-rooli**.
 
-Jäsen saa yksityisviestin: hän voi käyttää roolia heti, jos hänen tasonsa riittää, muuten häntä kehotetaan määrittämään riittävän tason tunnistautumistapa.
-
-:::info
-Kutsujen määrää rajoitetaan spämmin estämiseksi. Estetyt kutsut voi lähettää myöhemmin uudelleen jäsenen kortista.
-:::
+Jäsen saa yksityisviestin: hän voi käyttää roolia heti, jos hänen tasonsa riittää, muuten häntä kehotetaan määrittämään riittävän tason tapa. Kutsuja rajoitetaan spämmin estämiseksi: estetyt kutsut voi lähettää uudelleen myöhemmin jäsenen kortista.
 
 #### Käyttäjän kortti ja tilat {#member-status}
 
@@ -299,7 +294,7 @@ Lokit-välilehti näyttää Authentication Managerin sivutetun lokin: myönnetyt
 
 ### Istunnot {#sessions-tab}
 
-Erillistä välilehteä ei ole: Roolit-välilehden lohko ”**Viimeisimmät istunnot**” näyttää tuoreimman istunnon, ja ”**Näytä kaikki**” avaa palvelimen kaikkien istuntojen luettelon tiloineen (Aktiivinen, Vanhentunut, Peruttu). ”**Näytä**” näyttää istunnon tiedot ja sen viimeisimmät toiminnot.
+Istunnoille ei ole omaa välilehteä. Paneelin välilehtien alla ”**Viimeisimmät istunnot**”-lohko näyttää tuoreimman istunnon, ja ”**Näytä kaikki**” avaa palvelimen kaikkien istuntojen luettelon tiloineen (Aktiivinen, Vanhentunut, Peruttu). ”**Näytä**” avaa istunnon tiedot ja sen viimeisimmät toiminnot.
 
 ### Perehdytyksen suojaus {#onboarding-protection}
 
@@ -307,9 +302,25 @@ Jos suojattu rooli lisätään Discordin perehdytyksen kysymyksiin, poistamme se
 
 ### Premiumin päättyminen {#premium-end}
 
-[Premium](/fi/premium)-tilauksen päättyessä yli kolme aktiivista roolia poistetaan automaattisesti käytöstä (vanhimmat säilytetään), ja yli 8 tunnin istuntojen kestoksi asetetaan 8 tuntia.
+[Premium](/premium)-tilauksen päättyessä yli kolme aktiivista roolia poistetaan automaattisesti käytöstä (vanhimmat säilytetään), ja yli 8 tunnin istuntojen kestoksi asetetaan 8 tuntia.
 
 ## Usein kysytyt kysymykset {#faq}
+
+### Miten Discord-palvelimen ylläpitäjäroolit suojataan?
+
+Lisää ne Authentication Manageriin: roolia ei enää anneta pysyvästi, vaan jokaisen ylläpitäjän on tunnistauduttava saadakseen sen istunnon ajaksi. Jos haluat suojata useita kerralla, käynnistä [turvatarkastus](./audit.md#fix) komennolla `/audit` ja napsauta ”**Lisää kaikki**” (enintään 5 roolia erää kohden).
+
+### Miten kaapatun ylläpitäjätilin estää tuhoamasta palvelinta?
+
+Älä jätä arkaluonteisia oikeuksia pysyvästi annetuiksi. Suojatulla roolilla Discord-tilin haltuunsa ottanut kaappaaja tarvitsee roolin saamiseen vielä jäsenen passkeyn, 2FA-koodin tai PIN-koodin. 5 epäonnistumisen jälkeen profiili lukitaan 1 tunniksi, ja 10 epäonnistumisen jälkeen kaikki sen pääsyt perutaan.
+
+### Onko Authentication Manager ilmainen?
+
+Kyllä, 3 suojattua roolia ja 20 käyttäjää varten, enintään 8 tunnin istunnoilla. [Premium](/premium)-palvelimet voivat suojata 10 roolia 50 käyttäjälle, enintään 24 tunnin istunnoilla.
+
+### Pitääkö tunnistautua jokaisella palvelimella?
+
+Profiilin luot vain kerran: `/auth-profile` on yhteinen kaikille palvelimille. Istunnot avataan komennolla `/auth` palvelimella, jolla rooli on.
 
 ### Mitä tunnistautumistapoja on käytettävissä?
 
@@ -317,19 +328,19 @@ Tapoja on kolme: PIN-koodi (yksinkertainen tai vahva), OTP (2FA-koodi TOTP-stand
 
 ### Missä Authentication Manager määritetään?
 
-Komennon `/settings` Suojaus-välilehdellä napsauttamalla ”Määritä” kohdan ”Authentification Manager” vieressä tai suoraan komennolla `/auth-settings`.
+`/settings`-komennon Suojaus-välilehdellä napsauttamalla ”**Määritä**” kohdan ”**Authentification Manager**” vieressä tai suoraan komennolla `/auth-settings`.
 
-### Mitä tapahtuu, kun istunto vanhenee?
+### Mitä tapahtuu, kun istunto päättyy?
 
 Poistamme suojatun roolin jäseneltä automaattisesti. Hänen on tunnistauduttava uudelleen komennolla `/auth` saadakseen sen takaisin tai pidennettävä istuntoaan ennen sen vanhenemista.
 
-### Mitä teen, jos unohdan tunnistautumistapani?
+### Mitä tehdä, jos unohdan tunnistautumistapani?
 
-Profiilissasi `/auth-profile` painike ”Olen unohtanut tunnistautumistapani” nollaa tilisi kokonaan: kaikki tapasi poistetaan ja pääsysi evätään. Toimintoa ei voi perua, ja se vaatii kaiken määrittämisen uudelleen.
+`/auth-profile`-profiilissasi ”**Olen unohtanut tunnistautumistapani**”-painike nollaa tilisi kokonaan: kaikki tapasi poistetaan ja pääsysi perutaan. Toimintoa ei voi perua, ja se vaatii täydellisen uudelleenmäärityksen.
 
 ### Montako roolia Authentication Managerilla voi suojata?
 
-Voit suojata 3 roolia ilmaisversiossa ja 10 roolia premium-versiossa, ja käyttäjiä vastaavasti 20 ja 50. Istunnot kestävät enintään 8 tuntia ilmaisversiossa ja 24 tuntia premium-versiossa.
+Voit suojata 3 roolia ilmaisversiossa ja 10 roolia [Premium](/premium)-palvelimella. Käytöstä poistettu rooli lasketaan edelleen tähän rajaan.
 
 ### Voiko manager muokata kaikkea?
 

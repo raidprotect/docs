@@ -1,67 +1,64 @@
 ---
-title: Audit de securitate
-description: "Comanda /audit de la RaidProtect analizează securitatea serverului tău Discord, depistează breșele de configurare și îți propune să le remediezi dintr-un clic."
+title: "Audit de securitate Discord: verifică-ți serverul"
+sidebar_label: Audit de securitate
+description: "Verifică securitatea serverului tău Discord cu /audit: un scor din 100, lista breșelor și un buton care le remediază pe cele mai multe."
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 
+O permisiune în plus pentru `@everyone` sau un [rol de administrator neprotejat](/learn/least-privilege) este suficient ca să pună un server Discord în pericol, iar aceste breșe trec ușor neobservate. **Auditul de securitate** RaidProtect analizează configurația serverului tău, listează breșele și îți propune să le remediezi pe cele mai multe dintr-un clic.
+
 <AuditMockup />
 
-Comanda `/audit` analizează configurarea serverului tău Discord și identifică breșele de securitate: permisiuni prea permisive, nivel de verificare insuficient, [roluri de administrator neprotejate](/ro/learn/least-privilege) etc. Îți propune apoi să remediezi majoritatea problemelor dintr-un clic.
+<InBrief>
 
-Folosește comanda: ```/audit```
+- <BotIcon name="Search" />**La ce folosește:** depistează setările periculoase ale serverului tău și le remediază.
+- <BotIcon name="TrendingUp" />**Rezultat:** un scor din 100 și o notă, de la S la E.
+- <BotIcon name="SupportsCommand" />**Comandă:** `/audit`
 
-:::info
-Comanda este rezervată membrilor cu permisiunea `Administrator`. Raportul este vizibil doar pentru tine (răspuns efemer).
-:::
+</InBrief>
 
-## ❓ Cum funcționează auditul {#working}
+## <BotIcon name="Search" />Lansează auditul de securitate {#working}
 
-RaidProtect atribuie serverului tău un **scor global din 100**, însoțit de o notă (de la **S** la **E**) și o apreciere: **Excelent** (90 și peste), **Bun** (70 și peste), **De îmbunătățit** (40 și peste) sau **Critic** (sub 40).
+<Command name="/audit" />
 
-Raportul este împărțit în trei categorii, fiecare cu propriul scor:
+Doar tu vezi raportul (răspuns efemer). RaidProtect atribuie serverului tău un **scor global din 100**, însoțit de o notă (de la **S** la **E**) și de o apreciere:
 
-- **Configurarea serverului**
-- **Roluri**
-- **Canale**
+| Scor | Apreciere |
+|---|---|
+| 90 și peste | **Excelent** |
+| 70 și peste | **Bun** |
+| 40 și peste | **De îmbunătățit** |
+| Sub 40 | **Critic** |
 
-Apasă butonul „**Detalii**” al unei categorii ca să vezi rezultatul fiecărei verificări, apoi „**Înapoi**” ca să revii la raport. Butonul „**Reîmprospătează**” relansează analiza după modificările tale.
+Raportul este împărțit în trei categorii, fiecare cu propriul scor: **Configurarea serverului**, **Roluri** și **Canale**.
+
+- „**Detalii**” afișează rezultatul fiecărei verificări dintr-o categorie.
+- „**Înapoi**” revine la raport.
+- „**Actualizează**” relansează analiza după modificările tale.
 
 ### Verificările efectuate {#checks}
 
-| Categorie | Verificare |
-|---|---|
-| Configurarea serverului | **Nivel de verificare** |
-| Configurarea serverului | **Filtru de conținut explicit** |
-| Configurarea serverului | **Autentificare în doi pași (2FA) pentru moderare** |
-| Configurarea serverului | **Notificări implicite** |
-| Configurarea serverului | **Alerte de raid** |
-| Configurarea serverului | **Blocarea mesajelor private (server public)** * |
-| Configurarea serverului | **Număr de boți** * |
-| Roluri | **Permisiunile lui @everyone** |
-| Roluri | **Roluri care se atribuie singure** |
-| Roluri | **Roluri acordate prin invitații** |
-| Roluri | **Roluri de administrator** |
-| Roluri | **Boți administratori** * |
-| Canale | **Permisiunile de canal pentru @everyone** |
-| Canale | **Permisiuni de canal redundante** |
-| Canale | **Acordări de exprimare ale rolurilor de echipă** * |
-| Canale | **Webhookuri vechi** * |
+Verificările **orientative** apar în raport, dar nu influențează scorul.
 
-Verificările marcate cu `*` sunt **orientative**: apar în raport, dar nu influențează scorul. **Blocarea mesajelor private (server public)** apare doar pe serverele de comunitate sau publice.
+| Categorie | Contează în scor | Orientative |
+|---|---|---|
+| **Configurarea serverului** | Nivelul de verificare, filtrul de conținut explicit, autentificarea în doi pași (2FA) pentru moderare, notificările implicite, alertele de raid | DM Lock (server public), numărul de boți |
+| **Roluri** | Permisiunile lui `@everyone`, rolurile care se pot obține singur, rolurile date prin invitații, rolurile de administrator | Boți administratori |
+| **Canale** | Permisiunile de canal pentru `@everyone`, permisiunile de canal redundante | Permisiunile de expresie ale rolurilor de echipă, webhook-uri vechi |
 
 Câteva precizări despre aceste verificări:
 
-- **Roluri care se atribuie singure**: sunt vizate rolurile pe care un membru le obține fără moderator, cu sursa lor: primirea de la Discord, [rolul automat](./onboarding.md#autorole) RaidProtect, boost, abonament, integrare sau rol legat.
-- **Acordări de exprimare ale rolurilor de echipă**: un rol care are o permisiune de moderare și care are, pe anumite canale, acordări de exprimare (a scrie, a vorbi…) deja acoperite în altă parte. Le păstrăm, fiindcă lasă echipa să vorbească în timpul unui [`/lock`](./channel-lock.md) sau la nivelul 1 al [DISCON](./discon.md). Verifică doar că fiecare rol listat este într-adevăr un rol de echipă: altfel, scapă de blocări.
+- **DM Lock (server public)**: apare doar pe serverele de comunitate sau publice.
+- **Roluri care se pot obține singur**: sunt rolurile pe care un membru le obține fără moderator. Raportul indică sursa lor: primirea Discord, [rolul automat](./onboarding.md#autorole) RaidProtect, boost, abonament, integrare sau rol legat.
+- **Permisiunile de expresie ale rolurilor de echipă**: un rol care are o permisiune de moderare și care are, pe anumite canale, permisiuni de expresie (scris, vorbit…) acordate deja în altă parte. Le păstrăm, pentru că lasă echipei cuvântul în timpul unui [`/lock`](./channel-lock.md) sau la nivelul 1 al [DISCON](./discon.md). Verifică dacă fiecare rol listat este într-adevăr un rol de echipă: altfel, scapă de blocări.
 
-Dacă RaidProtect nu are permisiunile necesare ca să funcționeze corect, un avertisment dedicat este afișat pe lângă scor. O verificare care cere o permisiune absentă (de exemplu Gestionează webhookurile) este semnalată ca neevaluată.
+### Când auditul nu vede totul {#incomplete}
 
-:::info
-Dacă RaidProtect nu vede anumite canale ale serverului tău, raportul afișează un chenar „**Analiză incompletă**”: aceste canale nu sunt analizate, iar scorul se referă doar la restul.
-:::
+- **Permisiune lipsă:** dacă RaidProtect nu are permisiuni necesare ca să funcționeze corect, un avertisment apare pe lângă scor. O verificare care cere o permisiune absentă (de exemplu Gestionează webhook-urile) este semnalată ca neevaluată.
+- **Canal invizibil:** dacă RaidProtect nu vede anumite canale, raportul afișează un mesaj „**Analiză incompletă**”. Aceste canale nu sunt analizate, iar scorul privește doar restul.
 
-## 🔧 Remediază breșele dintr-un clic {#fix}
+## <BotIcon name="Custom" />Remediază breșele dintr-un clic {#fix}
 
 Verificările care pot fi remediate automat afișează un buton „**Remediază**”:
 
@@ -70,7 +67,7 @@ Verificările care pot fi remediate automat afișează un buton „**Remediază*
 | Nivel de verificare | Trece nivelul de verificare al serverului pe **Mediu** („Mediu” sau mai mult este validat, „Scăzut” dă un avertisment, „Niciunul” un eșec) |
 | Filtru de conținut explicit | Activează filtrul pentru **toți membrii** |
 | Notificări implicite | Trece notificările implicite pe **Doar @mențiuni** |
-| Permisiunile lui @everyone | Retrage permisiunile sensibile ale rolului @everyone |
+| Permisiunile lui `@everyone` | Retrage permisiunile sensibile ale rolului `@everyone` |
 | Permisiuni de canal redundante | Deschide lista canalelor de curățat, apoi „**Remediază tot**” |
 
 Pentru **rolurile de administrator**, nu există remediere automată: auditul îți propune să le protejezi cu butoanele „**Integrează**” sau „**Integrează toate**”, care le adaugă la [Authentication Manager](./authentication-manager.mdx).
@@ -81,7 +78,7 @@ Ca să aplice remedierile, RaidProtect trebuie să aibă permisiunile `Gestionea
 
 ### Permisiuni de canal redundante {#redundant}
 
-O permisiune de canal este **redundantă** atunci când nu schimbă nimic: este deja acordată la nivelul serverului, deja acordată de permisiunea @everyone a canalului sau este o interdicție fără efect. Trebuie atunci modificată în mai multe locuri ca să acționeze cu adevărat, ceea ce creează unghiuri moarte.
+O permisiune de canal este **redundantă** atunci când nu schimbă nimic: este deja acordată la nivelul serverului, deja acordată de permisiunea `@everyone` a canalului sau este o interdicție fără efect. Când vrei să o schimbi, trebuie modificată în mai multe locuri ca să aibă efect cu adevărat, și este ușor să uiți una.
 
 Lista detaliază, canal cu canal, fiecare permisiune și motivul pentru care este redundantă:
 
@@ -91,13 +88,33 @@ Lista detaliază, canal cu canal, fiecare permisiune și motivul pentru care est
 
 Analiza ține cont de blocările în curs, prin [`/lock`](./channel-lock.md) sau prin [DISCON](./discon.md).
 
-## ✅ Treci peste o alertă voită {#ignore}
+## <BotIcon name="Success" />Ignoră o alertă asumată {#ignore}
 
-Unele alerte corespund unor alegeri asumate: un rol de administrator de încredere, o permisiune lăsată pentru `@everyone` în cunoștință de cauză etc. Butonul „**Marchează ca OK**”, disponibil în detaliul unei categorii, îți permite să alegi un element, apoi să îl „**Ignori**”.
+Unele alerte corespund unor alegeri asumate: un rol de administrator de încredere, o permisiune lăsată pentru `@everyone` în cunoștință de cauză etc.
 
-O alertă ignorată dispare din raport și nu mai cântărește în scorul tău. Poți oricând să consulți lista elementelor ignorate (butonul „**Elemente ignorate**”) și să restabilești oricare dintre ele cu „**Restabilește**” sau „**Restabilește toate**”.
+1. Deschide „**Detalii**” ale categoriei.
+2. Apasă pe „**Marchează ca OK**”.
+3. Alege elementul, apoi „**Ignoră**”.
+
+O alertă ignorată dispare din raport și nu mai cântărește în scorul tău. Butonul „**Elemente ignorate**” afișează oricând lista: „**Restabilește**” readuce unul în analiză, „**Restabilește toate**” le readuce pe toate.
 
 ## Întrebări frecvente {#faq}
+
+### Cum aflu dacă serverul meu Discord este bine securizat?
+
+Lansează comanda `/audit` a RaidProtect. Verifică configurația serverului, rolurile și canalele, apoi dă un scor din 100: de la 90 este excelent, sub 40 este critic. Este nevoie de permisiunea `Administrator`.
+
+### Cum îmi securizez serverul Discord?
+
+Începe cu punctele pe care auditul le verifică: un nivel de verificare „**Mediu**” sau mai mare, filtrul de conținut explicit activ pentru toți membrii, autentificarea în doi pași cerută pentru moderare și nicio permisiune sensibilă pentru `@everyone`. Protejează apoi rolurile de administrator cu [Authentication Manager](./authentication-manager.mdx).
+
+### Ce permisiuni să retrag de la `@everyone` pe Discord?
+
+Pe toate cele care servesc la gestionare sau moderare, pentru că fiecare membru al serverului beneficiază de ele: Administrator, Gestionează serverul, Gestionează rolurile, Gestionează canalele, Gestionează webhook-urile, Gestionează mesajele, Gestionează firele, Gestionează poreclele, Gestionează expresiile, Gestionează evenimentele, Banează membri, Exclude membri, Pune membri în timeout, Vezi jurnalul de audit și Menționează `@everyone`. Este principiul [privilegiului minim](/learn/least-privilege). Auditul le depistează la verificarea „**Permisiunile lui `@everyone`**”, iar butonul „**Remediază**” le retrage. Verifică și permisiunile date lui `@everyone` canal cu canal.
+
+### De ce afișează auditul „Analiză incompletă”?
+
+RaidProtect nu vede anumite canale ale serverului tău. Ele nu sunt analizate, iar scorul privește doar restul. Dă-i RaidProtect acces la aceste canale, apoi apasă pe „**Actualizează**”.
 
 ### De ce este suficient nivelul de verificare „Mediu”?
 

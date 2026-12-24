@@ -9220,7 +9220,7 @@
     "message": "Упоминаемая роль"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Блокирует сообщения со ссылкой, кроме ссылок на ваши разрешённые домены. GIF из выбора считается ссылкой: разрешите `tenor.com`, чтобы GIF проходили."
+    "message": "Блокирует сообщения со ссылкой, кроме ссылок на ваши разрешённые домены и отмеченные сайты GIF."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord отклоняет любое сообщение со ссылкой, кроме ссылок на ваши разрешённые домены. Это правило «Ссылки» для сообщений."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "вчера 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 нед."
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 нед."
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 нед."
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 мес."
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 мес."
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 мес."
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 мес."
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 г."
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 ч"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 дн."
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 уровня"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Политики модерации"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Что делает RaidProtect, когда у участника накапливаются санкции."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Эскалация санкций"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Учитываются санкции от команды, RaidProtect и AutoMod. Санкции, которые применяет сам уровень, не учитываются."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Период учёта"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "По истечении этого срока санкция не учитывается. Снятая санкция тоже не учитывается."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Уровни"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Уровень срабатывает один раз, когда участник набирает нужное число санкций. После этого действует следующий уровень."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Уровни, предложенные RaidProtect: измените или удалите их. Ничего не применяется, пока эскалация отключена."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Добавить уровень"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Изменить или удалить уровень"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Когда участник набирает это число санкций за период учёта, RaidProtect применяет к нему санкцию этого уровня, один раз. Если одновременно достигнуты несколько уровней, применяется только самый строгий."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Тип санкции для подсчёта: от команды, от RaidProtect или от AutoMod."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Сколько таких санкций должен получить участник, чтобы достичь уровня."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Что RaidProtect применяет при достижении уровня, а затем длительность, если она есть."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Учитываются только санкции, полученные за этот период."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Как на сервере (1 мес.)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "До 1 часа. Более длинный тайм-аут считается мьютом."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "И тайм-ауты дольше 1 часа, выдаваемые через роль мута."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Сохранить"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Изменить уровень"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Учитываемая санкция"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Количество санкций"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Применяемая санкция"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Длительность санкции"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Удалить"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Дольше 1 часа: через роль мута"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Разрешённые сайты GIF и изображений"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "GIF, выбранный в Discord, является ссылкой на один из этих сайтов: если отметка снята, он блокируется."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Ни один: GIF блокируются"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Приглашения закрыты, а аккаунты этой волны исключаются. Чтобы выключить его, используйте команду"
+  },
+  "featureCard.experiment": {
+    "message": "Эксперимент"
+  },
+  "featureCard.cta": {
+    "message": "Посмотреть функцию"
+  },
+  "faq.expandAll": {
+    "message": "Развернуть всё"
+  },
+  "command.permission": {
+    "message": "Требуемое право:"
+  },
+  "command.open": {
+    "message": "Нажмите, чтобы увидеть подробности"
+  },
+  "sanctionColors.permanent": {
+    "message": "Постоянная"
+  },
+  "sanctionColors.temporary": {
+    "message": "Временная"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Разовая"
+  },
+  "sanctionColors.lifted": {
+    "message": "Санкция снята"
+  },
+  "sanctionColors.mass": {
+    "message": "Массовое действие"
+  },
+  "inBrief.title": {
+    "message": "Кратко"
+  },
+  "mockup.v2.native.description": {
+    "message": "Три фильтра, которые Discord применяет сам, до отправки сообщения, а настраиваются они в RaidProtect. Discord хранит только по одному фильтру каждого вида на сервер."
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Добро пожаловать, {user.mention}, на **{server.name}**! 🎉"
   }
 }

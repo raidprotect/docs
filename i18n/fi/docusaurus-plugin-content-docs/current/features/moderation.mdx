@@ -1,250 +1,268 @@
 ---
-title: Moderointi
-description: "RaidProtectin moderointikomennot (ban, kick, mute, jail, warn) ja keskitetty ModView auttavat moderaattoreitasi hallinnoimaan Discord-palvelintasi."
+title: "Discordin moderointikomennot: ban, kick, mute"
+sidebar_label: Moderointi
+description: "Kaikki RaidProtectin Discord-moderointikomennot: ban, kick, mute, jail, warn, viestien poisto, muistiinpanot ja jäsenen täydellinen kortti."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
 
-{/* <ModerationMockup /> : vanhentunut versiossa 3.5.0 (rangaistusvalitsimen ja ”Avaa Modview”-valikon nimikkeet) */}
-
 import Icon from "@site/src/components/Icon";
 
-Moderaattoriesi työn helpottamiseksi RaidProtectissa on erittäin käytännölliset moderointikomennot, joilla voit käyttää suoraan Discordin omia ominaisuuksia, kuten käyttäjien **[porttikieltoa](/fi/learn/discord-sanctions)** ja **palvelimelta poistamista**.
+Jäsen haukkuu, spämmää tai kiertää sääntöjäsi: moderaattoreidesi täytyy reagoida nopeasti, ja koko tiimin pitää tietää, mitä on tehty. RaidProtectin **moderointikomennoilla** voit varoittaa, mykistää, poistaa palvelimelta tai antaa [porttikiellon](/learn/discord-sanctions) Discord-palvelimesi jäsenelle. Jäsen saa syyn yksityisviestinä, ja rangaistus kirjataan [rangaistushistoriaan](./sanctions.mdx) ja lokeihin.
 
-Näiden toimien lisäksi RaidProtect lähettää rangaistulle käyttäjälle yksityisviestin, jossa kerrotaan rangaistuksen syy, ja tämä kirjataan myös [rangaistushistoriaan](./sanctions.mdx) ja palvelimen lokeihin seurantaasi varten.
+<InBrief>
 
-:::info
-Rangaistuskomennot (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`...) sekä `/nick`, `/clear` ja `/slowmode` ovat [käytettävissä etuliitteellä](../guides/prefix). Komennot `/modview`, `/note`, `/snipe` ja `/onduty` eivät ole.
-:::
+- <BotIcon name="Sanctions" />**Mihin tämä on:** rangaista jäsentä, katsoa hänen korttinsa ja siivota kanava.
+- <BotIcon name="Support" />**Oletus:** rangaistu henkilö saa ilmoituksen yksityisviestillä, paitsi jos käytät valintaa `--silent`.
+- <BotIcon name="ModView" />**Mistä aloittaa:** `/modview` avaa jäsenen kortin ja valikon, josta hänet voi rangaista.
 
-:::info
-Kaikki rangaistuskomennot hyväksyvät valinnan `[--silent]`, jolla kohdetta ei ilmoiteta yksityisviestillä. Ilmoitusyksityisviestit (poisto palvelimelta, softban, määräaikainen porttikielto) sisältävät painikkeen, jossa on kutsu palvelimelle.
+</InBrief>
 
-Komennot `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` ja `/tempjail` hyväksyvät myös `[--delete-invites]`: kun rangaistus on annettu, RaidProtect [poistaa jäsenen luomat kutsut](./sanctions.mdx#delete-invites). Ilman valintaa palvelimen asetus ratkaisee.
-:::
+| Haluat… | Komento |
+|---|---|
+| Nähdä kaiken, mitä tiimi tietää jäsenestä | `/modview` |
+| Antaa porttikiellon pysyvästi tai määräajaksi | `/ban` |
+| Poistaa kaapatun tilin viestit sulkematta sitä pois | `/softban` |
+| Poistaa jäsenen palvelimelta niin, että hän voi palata | `/kick` |
+| Estää jäsentä kirjoittamasta | `/mute` |
+| Eristää jäsenen yhdelle kanavalle | `/jail` |
+| Varoittaa jäsentä | `/warn` |
+| Jättää tiimille muistiinpano | `/note` |
+| Vaihtaa lempinimi | `/nick` |
+| Poistaa useita viestejä | `/clear` |
+| Hidastaa kanavaa | `/slowmode` |
+| Löytää poistettu viesti | `/snipe` |
+| Ilmoittaa olevansa tavoitettavissa | `/onduty` |
 
-## 🔍 Jäsenen moderointinäkymä {#modview}
+## <BotIcon name="SupportsCommand" />Komentojen yhteiset valinnat {#options}
 
-Komento `/modview` avaa jäsenestä **keskitetyn moderointinäkymän**, joka kokoaa kaiken yhteen vastaukseen:
+Tämän sivun komennoissa sulkeiden `( )` sisällä oleva on pakollinen ja hakasulkeiden `[ ]` sisällä oleva valinnainen.
 
-- hänen **viimeisimmät rangaistuksensa** ja painike ”**Näytä kaikki rangaistukset**”;
-- hänen sisäinen **moderointimuistiinpanonsa**, jota voi muokata painikkeella ”**Muokkaa**” (katso [`/note`](#note));
-- hänen **viimeksi poistettu viestinsä** ja linkki ”**Näytä kaikki poistetut viestit (1 h)**” (katso [`/snipe`](#snipe));
-- hänen **linkitetyt tilinsä**, jos palvelimellasi on pääsy [kaksoistileihin](./alt-accounts.md), ja painike ”**Hallinnoi**” moderaattoreille, jotka voivat antaa porttikiellon;
+| Valinta | Mitä se tekee | Komennot |
+|---|---|---|
+| `(user)` tai `(user)` | Kohteena oleva henkilö: maininta tai [tunnus](../guides/id). | Kaikki, jotka kohdistuvat henkilöön |
+| `[reason]` | Rangaistuksen peruste. | Kaikki rangaistukset |
+| `[--silent]` | Ei lähetä yksityisviestiä kohteena olevalle henkilölle. | Kaikki rangaistukset |
+| `[--delete-invites]` | [Poistaa jäsenen luomat kutsut](./sanctions.mdx#delete-invites) rangaistuksen antamisen jälkeen. Ilman valintaa palvelimen asetus ratkaisee. | `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` ja `/tempjail` |
+
+Poiston palvelimelta, softbanin tai määräaikaisen porttikiellon jälkeen yksityisviestissä on painike, jossa on kutsu palata palvelimelle.
+
+Rangaistuskomennot (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`...) sekä `/nick`, `/clear` ja `/slowmode` ovat myös [käytettävissä etuliitteellä](../guides/prefix). Komennot `/modview`, `/note`, `/snipe` ja `/onduty` eivät ole.
+
+## <BotIcon name="ModView" />Katso jäsenen kortti ModViewllä {#modview}
+
+Katso ennen rangaistusta, mitä tiimi jo tietää jäsenestä. `/modview` kokoaa kaiken yhteen vastaukseen.
+
+<Command name="/modview (user) [public]" />
+
+<ModerationMockup animate={false} />
+
+Löydät sieltä:
+
+- hänen **viimeisimmät rangaistuksensa** ja painikkeen ”**Näytä kaikki rangaistukset**”;
+- hänen sisäisen **moderointimuistiinpanonsa**, jota voi muokata painikkeella ”**Muokkaa**” (katso [`/note`](#note));
+- hänen **viimeksi poistetun viestinsä** ja linkin ”**Näytä kaikki poistetut viestit (1 h)**” (katso [`/snipe`](#snipe));
+- hänen **linkitetyt tilinsä**, jos palvelimellasi on pääsy [kaksoistileihin](./alt-accounts.md), sekä painikkeen ”**Hallinnoi**” moderaattoreille, jotka voivat antaa porttikieltoja;
 - ”**Rankaise käyttäjää**”-valitsin, jolla voit toimia saman tien.
 
-Käytä komentoa: ```/modview (user) [public]```
+Kortin saa auki myös profiilin hiiren kakkospainikkeella: **Sovellukset** → **Avaa Modview**.
 
-Korvaa `(user)` haluamallasi maininnalla tai tunnuksella.
+### Julkaise kortti tiimille {#modview-public}
 
-Valinnalla `[public]` tai kortin alla olevalla painikkeella ”**Tee julkiseksi**” [julkaiset kortin kanavalla](./sanctions.mdx#public), jotta koko tiimi voi tarkastella sitä. Se julkaistaan kokonaisena: sisäinen muistiinpano, linkitetyt tilit ja viimeksi poistettu viesti mukaan lukien. Painike avaa ensin vahvistusikkunan ja poistaa sitten yksityisen kopiosi.
+Valinnalla `[public]` tai kortin alla olevalla painikkeella ”**Tee julkiseksi**” [julkaiset kortin kanavalla](./sanctions.mdx#public), jotta koko tiimi voi tarkastella sitä. Painike avaa ensin vahvistusikkunan ja poistaa sitten yksityisen kopiosi.
 
-Julkaistussa kortissa painikkeet ”**Näytä kaikki rangaistukset**” ja ”**Muistiinpano**” avautuvat myös jäsenille, jotka voivat suorittaa komennon `/sanctions` tai `/note`.
+Kortti julkaistaan kokonaisena: sisäinen muistiinpano, linkitetyt tilit ja viimeksi poistettu viesti mukaan lukien. Sen painikkeet ”**Näytä kaikki rangaistukset**” ja ”**Muistiinpano**” avautuvat myös jäsenille, jotka voivat suorittaa komennon `/sanctions` tai `/note`.
 
-:::tip
-Komento on käytettävissä myös kontekstivalikosta: napsauta profiilia hiiren kakkospainikkeella → **Sovellukset** → **Avaa Modview**.
-:::
+## <BotIcon name="Sanctions" />Rankaise hiiren kakkospainikkeella {#context-menu}
 
-## 🖱️ Rankaiseminen kontekstivalikosta {#context-menu}
+Voit rangaista jäsentä kirjoittamatta komentoa: napsauta hänen profiiliaan hiiren kakkospainikkeella ja valitse **Sovellukset** → **Rankaise käyttäjää**. Avautuu ikkuna:
 
-Slash-komentojen lisäksi voit rangaista jäsentä suoraan hänen profiilistaan napsauttamalla hiiren kakkospainikkeella: **Sovellukset** → **Rankaise käyttäjää**.
-
-Avautuvassa ikkunassa voit täyttää:
 - **Rangaistuksen tyyppi**: annettava rangaistus (pakollinen).
-- **Kesto**: kesto porttikiellolle, aikakatkaisulle tai jailille (valinnainen, esim. `1d 2h 30m`).
+- **Kesto**: porttikiellolle, aikakatkaisulle tai jailille (valinnainen, esimerkiksi `1d 2h 30m`).
 - **Syy**: rangaistuksen peruste.
-- **Asetukset**: ”**Tee rangaistuksesta hiljainen**” ei lähetä yksityisviestiä rangaistulle henkilölle. ”**Poista hänen kutsunsa**” poistaa jäsenen luomat kutsut porttikiellon, softbanin, palvelimelta poiston tai jailin yhteydessä. Jos ruutu on tyhjä, [palvelimen asetus](./sanctions.mdx#delete-invites) ratkaisee.
+- **Asetukset**:
+  - ”**Tee rangaistuksesta hiljainen**” ei lähetä yksityisviestiä rangaistulle henkilölle.
+  - ”**Poista hänen kutsunsa**” poistaa jäsenen luomat kutsut porttikiellon, softbanin, palvelimelta poiston tai jailin yhteydessä. Jos ruutu on tyhjä, [palvelimen asetus](./sanctions.mdx#delete-invites) ratkaisee.
 
 Tarjotut tyypit riippuvat oikeuksistasi kunkin komennon osalta (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`), Discordin integraatioasetukset mukaan lukien. Jail näkyy vain, jos [Jail-rooli](./sanctions.mdx#jail) on määritetty. Botille tarjotaan vain porttikielto, softban, poisto palvelimelta ja aikakatkaisu.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Anna käyttäjälle porttikielto {#ban}
 
-Komennolla `/ban` voit kieltää käyttäjältä pääsyn palvelimellesi pysyvästi tai tietyksi ajaksi.
+`/ban` estää käyttäjän pääsyn palvelimellesi pysyvästi tai tietyksi ajaksi.
 
-Käytä komentoa: ```/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+<Command name="/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
 
-Korvaa `(user)` haluamallasi maininnalla tai tunnuksella ja `[reason]` rangaistuksen perusteella.
-
-- `[duration]`: jos se annetaan, porttikielto muuttuu määräaikaiseksi (kuten komennolla [`/tempban`](#tempban)).
-- `[--delete-messages]`: poistettavan historian kesto (esimerkiksi `1h`, `1d`, `7d`). Discord rajoittaa poiston enintään 7 päivään. Ilman tätä valintaa käytetään [viestien poiston porttikiellon yhteydessä](./sanctions.mdx#ban-delete) -asetuksen arvoa.
-- `[--delete-invites]`: poista jäsenen luomat kutsut, kun rangaistus on annettu (katso [Rangaistun jäsenen kutsut](./sanctions.mdx#delete-invites)).
-- `[--silent]`: älä lähetä kohteelle yksityisviestiä.
+- `[duration]`: jos annat sen, porttikielto muuttuu määräaikaiseksi, kuten komennossa [`/tempban`](#tempban).
+- `[--delete-messages]`: poistaa hänen viimeisimmät viestinsä valitulta ajalta (esimerkiksi `1h`, `1d`, `7d`). Discord rajoittaa poiston 7 päivään. Ilman tätä valintaa käytetään asetusta [Porttikiellossa poistetut viestit](./sanctions.mdx#ban-delete).
 
 :::tip
-Voit antaa käyttäjälle porttikiellon hänen [Discord-tunnuksensa](../guides/id) perusteella, vaikka hän ei olisi yhteydessä tai paikalla palvelimellasi.
+Voit antaa käyttäjälle porttikiellon hänen [Discord-tunnuksensa](../guides/id) perusteella, vaikka hän ei olisi paikalla tai palvelimellasi.
 :::
 
-### <Icon src="/img/icons/SanctionsBANTemp.svg" alt="icon SanctionsBANTemp" title=":iconSanctionsBANTemp:"/>  Anna käyttäjälle määräaikainen porttikielto {#tempban}
+### Anna käyttäjälle määräaikainen porttikielto {#tempban}
 
-Komennolla `/tempban` voit kieltää käyttäjältä pääsyn palvelimellesi määräajaksi.
+`/tempban` estää käyttäjän pääsyn palvelimellesi annetun ajan `(duration)`.
 
-Käytä komentoa: ```/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+<Command name="/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
 
-Korvaa `(user)` haluamallasi maininnalla tai tunnuksella, `(duration)` porttikiellon kestolla ja `[reason]` rangaistuksen perusteella. Parametrilla `[--delete-messages]` voit poistaa jäsenen viestihistorian (enintään 7 päivän ajalta).
+`[--delete-messages]` poistaa myös hänen viimeisimmät viestinsä, enintään 7 päivän ajalta.
 
-### <Icon src="/img/icons/SanctionsSOFTBAN.svg" alt="icon SanctionsSOFTBAN" title=":iconSanctionsSOFTBAN:"/> Softbannaa käyttäjä {#softban}
+### Softban käyttäjälle {#softban}
 
-Komento `/softban` antaa jäsenelle porttikiellon ja poistaa sen heti. Näin voit **poistaa hänen viestihistoriansa** sulkematta häntä pysyvästi pois palvelimelta: hän voi palata uudella kutsulla.
+`/softban` antaa jäsenelle porttikiellon ja poistaa sen heti. Se **poistaa hänen viestihistoriansa** sulkematta häntä pysyvästi pois: hän voi palata uudella kutsulla.
 
-Käytä komentoa: ```/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+<Command name="/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
 
-Korvaa `(member)` haluamallasi maininnalla tai tunnuksella ja `[reason]` rangaistuksen perusteella. Parametrilla `[--delete-messages]` voit valita poistettavien viestien keston.
+`[--delete-messages]` valitsee, kuinka pitkältä ajalta viestit poistetaan.
 
 :::tip
-Softban sopii erityisen hyvin **kaapattuihin tileihin**: spämmi siivotaan ja tili vapautetaan sulkematta jäsentä pysyvästi pois, kun hän on suojannut tilinsä.
+Softban sopii hyvin **kaapatuille tileille**: se poistaa tilin lähettämän spämmin, ja jäsen voi palata, kun hänen tilinsä on suojattu.
 :::
 
-### <Icon src="/img/icons/SanctionsUNBAN.svg" alt="icon SanctionsUNBAN" title=":iconSanctionsUNBAN:"/> Poista käyttäjän porttikielto {#unban}
+### Poista käyttäjän porttikielto {#unban}
 
-Komennolla `/unban` voit poistaa aiemmin porttikiellon saaneen käyttäjän porttikiellon, jolloin hän voi liittyä palvelimellesi uudelleen.
+`/unban` poistaa käyttäjän porttikiellon, jolloin hän voi liittyä palvelimellesi uudelleen.
 
-Käytä komentoa: ```/unban (user) [--silent] [reason]```
+<Command name="/unban (user) [--silent] [reason]" />
 
-Korvaa `(user)` haluamallasi tunnuksella ja `[reason]` porttikiellon poiston perusteella.
+Korvaa `(user)` hänen [tunnuksellaan](../guides/id).
 
 ## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> Poista käyttäjä palvelimelta {#kick}
 
-Komennolla `/kick` voit poistaa jäsenen palvelimeltasi antamatta hänelle porttikieltoa. Käyttäjä voi liittyä palvelimelle uudelleen, jos hänellä on voimassa oleva kutsu.
+`/kick` poistaa jäsenen palvelimeltasi antamatta porttikieltoa. Hän voi palata, jos hänellä on voimassa oleva kutsu.
 
-Käytä komentoa: ```/kick (member) [--delete-invites] [--silent] [reason]```
-
-Korvaa `(member)` haluamallasi maininnalla tai tunnuksella ja `[reason]` rangaistuksen perusteella.
+<Command name="/kick (member) [--delete-invites] [--silent] [reason]" />
 
 ## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> Aseta käyttäjälle aikakatkaisu (tai Mute) {#timeout}
 
-Komennolla `/mute` voit rajoittaa jäsenen mahdollisuutta olla vuorovaikutuksessa palvelimella määräajaksi. Tänä aikana jäsen ei voi lähettää viestejä, reagoida, liittyä äänikanaville tai lähettää yksityisviestejä muille jäsenille.
+`/mute` estää jäsentä toimimasta palvelimella tietyn ajan. Hän ei voi enää lähettää viestejä, reagoida, liittyä äänikanavalle eikä lähettää yksityisviestejä muille jäsenille.
 
-Käytä komentoa: ```/mute (member) (duration) [--force-timeout] [--silent] [reason]```
+<Command name="/mute (member) (duration) [--force-timeout] [--silent] [reason]" />
 
-Korvaa `(member)` haluamallasi maininnalla tai tunnuksella, `(duration)` mutetuksen kestolla (esim. `10m`, `1h`, `1d`) ja `[reason]` rangaistuksen perusteella.
+Korvaa `(duration)` mykistyksen kestolla, esimerkiksi `10m`, `1h` tai `1d`.
 
-:::tip
-Valinta `[--force-timeout]` (alias `ft` etuliitteellä) ohittaa kynnyssäännön ja pakottaa Discordin aikakatkaisun käytön, vaikka Mute-rooli olisi määritetty. Kesto ei voi tällöin ylittää 28 päivää.
+### Discordin aikakatkaisu vai Mute-rooli? {#mute-type}
 
-Voit määrittää [Mute-roolin](./sanctions.mdx#mute) ja [mute-kynnyksen](./sanctions.mdx#mute-threshold) `/settings`-komennossa, ”**Moderointi**”-välilehdellä, kohdassa ”**Rangaistukset**”, ”**Mute**”-rivillä. Määritetyn kynnyksen jälkeen botti antaa automaattisesti Mute-roolin Discordin aikakatkaisun sijaan, jolloin kestot voivat ylittää 28 päivää.
-:::
+Discordin aikakatkaisu voi olla enintään 28 päivää. Jos haluat pidemmän, määritä [Mute-rooli](./sanctions.mdx#mute) ja [mute-raja](./sanctions.mdx#mute-threshold):
 
-### <Icon src="/img/icons/SanctionsUNTIMEOUT.svg" alt="icon SanctionsUNTIMEOUT" title=":iconSanctionsUNTIMEOUT:" /> Poista käyttäjän aikakatkaisu {#untimeout}
+<SettingsPath to={['Moderointi', 'Rangaistukset', 'Mute']} />
 
-Komennolla `/unmute` voit poistaa aikakatkaisussa olevan jäsenen rajoitukset heti, jolloin hän saa takaisin kaikki vuorovaikutusmahdollisuutensa palvelimella.
+Rajan ylittyessä botti antaa automaattisesti Mute-roolin Discordin aikakatkaisun sijaan.
 
-Käytä komentoa: ```/unmute (member) [--silent] [reason]```
+Valinta `[--force-timeout]` (etuliitteellä alias `ft`) ohittaa tämän rajan ja pakottaa Discordin aikakatkaisun, vaikka Mute-rooli olisi määritetty. Kesto voi silloin olla enintään 28 päivää.
 
-Korvaa `(member)` haluamallasi maininnalla tai tunnuksella ja `[reason]` aikakatkaisun poiston perusteella.
+### Poista käyttäjän aikakatkaisu {#untimeout}
+
+`/unmute` poistaa heti aikakatkaisussa tai mutessa olevan jäsenen rajoitukset. Hän saa takaisin kaikki toimintamahdollisuutensa palvelimella.
+
+<Command name="/unmute (member) [--silent] [reason]" />
 
 ## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> Aseta käyttäjä jailiin {#jail}
 
-Komennolla `/jail` voit eristää jäsenen antamalla hänelle rajoittavan roolin. Jailin tarkoitus on tarjota vaihtoehto porttikiellolle: jäsen säilyttää hyvin rajoitetun pääsyn palvelimelle sen sijaan, että hänet suljettaisiin kokonaan pois.
+`/jail` eristää jäsenen antamalla hänelle rajoittavan roolin. Se on vaihtoehto porttikiellolle: jäsenellä säilyy hyvin rajattu pääsy palvelimelle sen sijaan, että hänet suljettaisiin kokonaan pois. Hänen yhteytensä äänikanavalta katkaistaan myös.
 
-Käytä komentoa: ```/jail (member) [--delete-invites] [--silent] [reason]```
-
-Korvaa `(member)` haluamallasi maininnalla tai tunnuksella ja `[reason]` rangaistuksen perusteella.
+<Command name="/jail (member) [--delete-invites] [--silent] [reason]" />
 
 :::warning
-[Jail-rooli](./sanctions.mdx#jail) on määritettävä `/settings`-komennossa ennen kuin voit käyttää tätä komentoa. Automaattiset moduulit sen sijaan käyttävät aikakatkaisua, kun Jail-roolia ei ole määritetty. Jailiin asetettu jäsen poistetaan myös äänikanavaltaan.
+Määritä [Jail-rooli](./sanctions.mdx#jail) `/settings`-komennossa ennen tämän komennon käyttöä. Automaattiset moduulit antavat aikakatkaisun, jos Jail-roolia ei ole määritetty.
 :::
 
-### <Icon src="/img/icons/SanctionsJAILTemp.svg" alt="icon SanctionsJAILTemp" title=":iconSanctionsJAILTemp:" /> Aseta käyttäjä määräajaksi jailiin {#tempjail}
+### Aseta käyttäjä määräaikaisesti jailiin {#tempjail}
 
-Komennolla `/tempjail` voit asettaa jäsenen jailiin määräajaksi.
+`/tempjail` asettaa jäsenen jailiin annetuksi ajaksi `(duration)`.
 
-Käytä komentoa: ```/tempjail (member) (duration) [--delete-invites] [--silent] [reason]```
+<Command name="/tempjail (member) (duration) [--delete-invites] [--silent] [reason]" />
 
-Korvaa `(member)` haluamallasi maininnalla tai tunnuksella, `(duration)` jailin kestolla ja `[reason]` rangaistuksen perusteella.
+### Vapauta käyttäjä {#unjail}
 
-### <Icon src="/img/icons/SanctionsUNJAIL.svg" alt="icon SanctionsUNJAIL" title=":iconSanctionsUNJAIL:" /> Vapauta käyttäjä jailista {#unjail}
+`/unjail` poistaa jäsenen Jail-roolin, ja hän saa takaisin tavalliset oikeutensa palvelimella.
 
-Komennolla `/unjail` voit poistaa jäseneltä Jail-roolin, jolloin hän saa takaisin normaalin pääsynsä palvelimelle.
+<Command name="/unjail (member) [--silent] [reason]" />
 
-Käytä komentoa: ```/unjail (member) [--silent] [reason]```
-
-Korvaa `(member)` haluamallasi maininnalla tai tunnuksella ja `[reason]` vapautuksen perusteella.
-
-Karanteenissa oleva jäsen (tilin vähimmäisikä, Discordin karanteeni) ei ole jailissa: `/unjail` kieltäytyy käsittelemästä häntä ja kertoo, miten hänen karanteeninsa poistetaan.
+Karanteenissa oleva jäsen (tilin vähimmäisikä, Discordin karanteeni) ei ole jailissa: `/unjail` kieltäytyy ja kertoo, miten karanteenin voi purkaa.
 
 ## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> Anna käyttäjälle varoitus {#warn}
 
-Komennolla `/warn` voit varoittaa jäsentä virallisesti botin lähettämällä yksityisviestillä.
+`/warn` varoittaa jäsentä virallisesti botin lähettämällä yksityisviestillä.
 
-Käytä komentoa: ```/warn (member) [--silent] [reason]```
+<Command name="/warn (member) [--silent] [reason]" />
 
-Korvaa `(member)` haluamallasi maininnalla tai tunnuksella ja `[reason]` varoituksen perusteella.
+Jos haluat, että raskaampi rangaistus annetaan automaattisesti usean varoituksen jälkeen, ota käyttöön [rangaistusten porrastus](./sanctions.mdx#escalation).
 
-## 📝 Moderointimuistiinpano {#note}
+## <BotIcon name="Custom" />Moderointimuistiinpano {#note}
 
-Komennolla `/note` voit lisätä tai muokata jäsenen **sisäistä moderointimuistiinpanoa** käyttämättä [`/modview`](#modview)-näkymää. Muistiinpano näkyy vain moderaattoreille.
+`/note` lisää tai muokkaa jäsenen **sisäistä moderointimuistiinpanoa** käyttämättä [`/modview`](#modview)-näkymää. Vain moderaattorit näkevät sen.
 
-Käytä komentoa: ```/note (user)```
+<Command name="/note (user)" />
 
-Korvaa `(user)` haluamallasi maininnalla tai tunnuksella. Ikkuna avautuu muistiinpanon kirjoittamista tai muokkaamista varten, enintään 300 merkkiä. Muistiinpanon lisääminen, muokkaaminen ja poistaminen kirjataan [moderointilokeihin](#logs).
+Ikkuna avautuu muistiinpanon kirjoittamista varten, enintään 300 merkkiä. Muistiinpanon lisääminen, muokkaaminen ja poistaminen kirjataan [moderointilokeihin](#logs).
 
-## 🏷️ Jäsenen lempinimen vaihtaminen {#nick}
+## <BotIcon name="ID" />Vaihda jäsenen lempinimi {#nick}
 
-Komennolla `/nick` voit muuttaa jäsenen lempinimen palvelimella tai nollata sen.
+`/nick` muuttaa jäsenen lempinimen palvelimella tai nollaa sen.
 
-Käytä komentoa: ```/nick (user) [pseudo]```
+<Command name="/nick (user) [pseudo]" />
 
-Korvaa `(user)` haluamallasi maininnalla tai tunnuksella. Parametri `[pseudo]` on uusi lempinimi (enintään 32 merkkiä). Jos se jätetään pois, jäsenen lempinimi nollataan.
+`[pseudo]` on uusi lempinimi, enintään 32 merkkiä. Ilman sitä jäsenen lempinimi nollataan.
 
-:::info
-Komento edellyttää Discord-oikeutta **Hallinnoi lempinimiä**, ja se on käytettävissä myös aliaksilla `nickname`, `rename` ja `setnick` [etuliitekomentona](../guides/prefix). Muutokset kirjataan palvelimen lokeihin.
-:::
+Muutokset kirjataan palvelimen lokeihin. [Etuliitekomennossa](../guides/prefix) toimivat myös aliakset `nickname`, `rename` ja `setnick`.
 
-## 🧹 Viestiryhmän poistaminen {#clear}
+## <BotIcon name="Trash" />Poista useita viestejä {#clear}
 
-Komennolla `/clear` voit poistaa nopeasti tietyn määrän viestejä tekstikanavalta. Voit määrittää käyttäjän, jolloin vain hänen viestinsä poistetaan.
+`/clear` poistaa kerralla useita viestejä tekstikanavalta.
 
-Käytä komentoa: ```/clear (amount) [user]```
+<Command name="/clear (amount) [user]" />
 
-Korvaa `(amount)` poistettavien viestien määrällä (2–100). Lisää `[user]` maininnalla tai tunnuksella kohdistaaksesi poiston vain hänen viesteihinsä kanavalla. Etuliitteellä komento vastaa myös aliakseen `clean`.
+- `(amount)`: poistettavien viestien määrä, 2–100.
+- `[user]`: poistaa vain kyseisen henkilön viestit kanavalta.
 
-## 🕒 Hidastilan käyttöönotto kanavalla {#slowmode}
+Etuliitteellä komento vastaa myös aliakseen `clean`.
 
-Komennolla `/slowmode` voit ottaa kanavan hidastilan käyttöön tai muuttaa sitä rajoittaaksesi käyttäjien viestien lähetystiheyttä.
+## <BotIcon name="Time" />Ota slowmode käyttöön kanavalla {#slowmode}
 
-Käytä komentoa: ```/slowmode (delay) [duration] [channel] [reason] [--silent]```
+`/slowmode` ottaa kanavan hidastilan käyttöön tai muuttaa sitä: jokaisen jäsenen täytyy odottaa viestien välillä.
 
-- Korvaa `(delay)` haluamallasi viestien välisellä ajalla (esim. `5s`, `1m`, `10m`, `1h`, enintään 6 tuntia; `0` poistaa käytöstä).
-- Lisää `[duration]` poistaaksesi hidastilan automaattisesti tämän ajan kuluttua (esim. `30m`, `2h`).
-- Lisää `[channel]`, jos haluat ottaa hidastilan käyttöön toisella kanavalla kuin siinä, jolla kirjoitat komennon.
-- Lisää `--silent`, jos et halua ilmoittaa mitään kanavalla.
-- Lisää `[reason]` kertoaksesi syyn, joka tallennetaan palvelimen lokeihin.
+<Command name="/slowmode (delay) [duration] [channel] [reason] [--silent]" />
 
-## 🕵️ Poistetun viestin palauttaminen {#snipe}
+- `(delay)`: odotusaika viestien välillä, esimerkiksi `5s`, `1m`, `10m` tai `1h`, enintään 6 tuntia. `0` poistaa slowmoden käytöstä.
+- `[duration]`: poistaa slowmoden automaattisesti käytöstä tämän ajan kuluttua, esimerkiksi `30m` tai `2h`.
+- `[channel]`: ottaa slowmoden käyttöön muulla kanavalla kuin siinä, jossa kirjoitat komennon.
+- `[reason]`: peruste, joka kirjataan palvelimen lokeihin.
+- `[--silent]`: ei ilmoita kanavalla mitään.
 
-Komento `/snipe` näyttää kanavan **poistetut viestit** sivu kerrallaan, uusimmasta vanhimpaan. Se ulottuu yhtä kauas taakse kuin [muistissa olevat viestit](./logs.md#cache): **30 minuuttia** ilmaisversiossa, **24 tuntia** [Premiumilla](/fi/premium). Komennon `/modview` snipe-osio noudattaa samaa aikaikkunaa.
+## <BotIcon name="Search" />Hae poistettu viesti {#snipe}
 
-Käytä komentoa: ```/snipe [user] [--channel=#channel]```
+`/snipe` näyttää kanavan **poistetut viestit** sivu kerrallaan, uusimmasta vanhimpaan.
 
-- Ilman argumenttia: näyttää nykyisen kanavan poistetut viestit.
-- Valinnalla `[user]`: näyttää vain kyseisen käyttäjän poistetut viestit.
-- Valinnalla `[--channel]`: etsii muulta kanavalta kuin siltä, jolla kirjoitat komennon.
+<Command name="/snipe [user] [--channel=#channel]" />
 
-Vastauksesta voit **rangaista viestin kirjoittajaa**. Vastaus näkyy vain sinulle.
+- **Ilman valintaa**: kanavan poistetut viestit, jolla olet.
+- **`[user]`**: vain kyseisen henkilön poistetut viestit.
+- **`[--channel]`**: hakee muulta kanavalta kuin siltä, jolla kirjoitat komennon.
 
-:::warning
-`/snipe` näkee vain viestit, joita RaidProtect pitää muistissa 30 minuuttia (24 tuntia [Premiumilla](/fi/premium)). Niitä säilytetään vain, jos ”**Viestien välimuisti**” on otettu käyttöön (`/settings`, ”**Työkalut**”-välilehti, oletuksena pois käytöstä) tai jos [anti-spam](./anti-spam.mdx) tai [ilmoitukset](./reports.md) ovat käytössä, mikä ottaa sen käyttöön automaattisesti: `/snipe`-komennon käyttäminen tällöin tallentaa asetuksen, joka pysyy käytössä, vaikka anti-spam ja ilmoitukset katkaistaisiin myöhemmin. Muussa tapauksessa komento kertoo, että viestien välimuisti on pois käytöstä, ja ehdottaa sen käyttöönottoa ylläpitäjälle (tai jäsenelle, jolla on lupa käyttää `/settings`-komentoa, kun integraatioiden oikeuksia sovelletaan).
-:::
+Vastauksesta, jonka näet vain sinä, voit **rangaista viestin kirjoittajaa**.
 
-Viestien välimuistin käyttöönotto:
+### Ota viestien välimuisti käyttöön {#snipe-cache}
 
-1. Anna [komento `/settings`](../setup.md#settings).
-2. Avaa ”**Työkalut**”-välilehti.
-3. Napsauta ”**Ota käyttöön**” ”**Viestien välimuisti**”-rivin vieressä.
+`/snipe` näkee vain [viestit, joita RaidProtect pitää muistissa](./logs.md#cache): **30 minuutin** ajan tai **24 tuntia** <PremiumTag />. `/modview`-komennon snipe-osa noudattaa samaa aikaa. Näitä viestejä ei koskaan kirjoiteta tietokantaan, ja komento `/privacy` näyttää, mitä RaidProtect säilyttää palvelimestasi.
 
-:::info
-Nämä viestit pysyvät muistissa 30 minuuttia (24 tuntia [Premiumilla](/fi/premium)), eikä niitä koskaan kirjoiteta tietokantaan. Komento `/privacy` näyttää, mitä RaidProtect säilyttää palvelimestasi.
-:::
+Jotta viestit säilyvät, ota välimuisti käyttöön, se on oletuksena pois päältä:
 
-## 🟢 Päivystysrooli {#onduty}
+<SettingsPath to={['Työkalut', 'Viestien välimuisti']} />
 
-**Päivystysroolin** avulla moderaattorisi voivat ilmoittaa olevansa tavoitettavissa: komennolla `/onduty` kukin siirtyy päivystykseen tai pois siitä, ja me lisäämme tai poistamme määritetyn roolin.
+Napsauta ”**Ota käyttöön**” asetuksen vieressä. Jos [anti-spam](./anti-spam.mdx) tai [ilmoitukset](./reports.md) ovat käytössä, se toimii jo valmiiksi: `/snipe`-komennon käyttäminen silloin tallentaa asetuksen, joka pysyy käytössä, vaikka anti-spam ja ilmoitukset katkaistaisiin myöhemmin.
 
-Käytä komentoa: ```/onduty```
+Kun välimuisti on pois käytöstä, `/snipe` kertoo siitä ja ehdottaa sen käyttöönottoa ylläpitäjälle tai jäsenelle, jolla on lupa käyttää `/settings`-komentoa, kun integraatioiden oikeuksia sovelletaan.
 
-Vastaus näkyy vain sinulle. Sama vaikutus saadaan ”**Työvuorossa**”-painikkeella [tiimipaneelissa (`/display staff`)](./display.mdx#staff).
+## <BotIcon name="Success" />Päivystysrooli {#onduty}
+
+**Päivystysrooli** antaa moderaattoreillesi mahdollisuuden ilmoittaa olevansa tavoitettavissa. `/onduty`-komennolla jokainen siirtyy palveluun tai pois palvelusta, ja me lisäämme tai poistamme määritetyn roolin.
+
+<Command name="/onduty" />
+
+Vastauksen näet vain sinä. [Tiimipaneelin (`/display staff`)](./display.mdx#staff) painike ”**Päivystyksessä**” tekee saman asian.
 
 ### Päivystysroolin määrittäminen {#onduty-config}
 
@@ -255,32 +273,61 @@ Vastaus näkyy vain sinulle. Sama vaikutus saadaan ”**Työvuorossa**”-painik
 
 <Settings start="onduty" />
 
+RaidProtectilla täytyy olla oikeus **Hallinnoi rooleja**, ja sen roolin täytyy olla päivystysroolin yläpuolella, jotta se voi muokata sitä.
+
 :::warning
-Moderaattorisi ottavat päivystysroolin itsepalveluna: sillä ei saa olla arkaluonteisia oikeuksia. Hylkäämme roolin, jolla on oikeus Ylläpitäjä, Hallinnoi palvelinta, Hallinnoi rooleja, Hallinnoi kanavia, Hallinnoi webhookeja, Hallinnoi viestejä, Hallinnoi ketjuja, Hallinnoi ilmaisuja, Hallinnoi tapahtumia, Poista jäseniä palvelimelta tai Anna jäsenille porttikielto. RaidProtectilla on myös oltava oikeus **Hallinnoi rooleja**, ja sen roolin on oltava päivystysroolin yläpuolella. Virheilmoituksen alla ”**Poista nämä oikeudet**”-painike poistaa ne roolilta puolestasi: tarvitset oikeuden **Hallinnoi rooleja** ja tätä korkeamman roolin, etkä voi poistaa oikeutta, jota sinulla ei itselläsi ole. RaidProtectin on myös voitava muokata tätä roolia.
+Moderaattorisi ottavat tämän roolin itse: sillä ei saa olla arkaluonteisia oikeuksia. Hylkäämme roolin, jolla on Ylläpitäjä, Hallinnoi palvelinta, Hallinnoi rooleja, Hallinnoi kanavia, Hallinnoi webhookeja, Hallinnoi viestejä, Hallinnoi ketjuja, Hallinnoi ilmaisuja, Hallinnoi tapahtumia, Poista jäseniä palvelimelta tai Anna jäsenille porttikielto.
+
+Virheen alla painike ”**Poista nämä oikeudet**” poistaa ne roolilta puolestasi. Tarvitset oikeuden **Hallinnoi rooleja** ja roolin, joka on tämän roolin yläpuolella, etkä voi poistaa oikeutta, jota sinulla ei itselläsi ole.
 :::
 
-## 📋 Moderointilokit {#logs}
+## <BotIcon name="Logs" />Moderointilokit {#logs}
 
-Oletuksena moderointilokit lähetetään RaidProtectin yleiselle lokikanavalle. Voit määrittää oman lokikanavan erottaaksesi moderointitoimet muista lokeista.
+Oletuksena moderointilokit menevät RaidProtectin yleiselle lokikanavalle. Voit antaa niille oman kanavan, jotta ne erotetaan muista lokeista.
 
-1. Anna [komento `/settings`](../setup.md#settings).
-2. Avaa ”**Työkalut**”-välilehti.
-3. Napsauta ”**Määritä**” ”**RaidProtect-lokit**”-rivin vieressä.
-4. Valitse ”**Moderointi**”-valitsimesta kanava, jolle moderointilokit lähetetään, tai käytä painiketta ”**Luo minulle yksi**”.
+<SettingsPath to={['Työkalut', 'RaidProtect-lokit', 'Moderointi']} />
+
+Valitse kanava ”**Moderointi**”-valitsimesta tai käytä painiketta ”**Luo minulle yksi**”.
 
 <Settings start="logs" />
 
-”**RaidProtect-lokit**”-näyttö kokoaa kolme kanavaa: ”**Yleiset**”, ”**Moderointi**” ja ”**Captcha**”. Tyhjäksi jätetty ”**Moderointi**”- tai ”**Captcha**”-kanava ohjaa lokinsa yleiselle kanavalle. ”**Passiiviset moderointilokit**”-kytkin valitsee, kirjaako RaidProtect myös toimet, jotka on tehty botin ulkopuolella. Kanavilla, rooleilla, jäsenillä, viesteillä ja äänikanavilla on omat [palvelimen lokinsa](./logs.md), jotka säädetään ”**Moderointi**”-välilehdellä.
+”**RaidProtect-lokit**”-näkymä kokoaa kolme kanavaa: ”**Yleiset**”, ”**Moderointi**” ja ”**Captcha**”. Tyhjäksi jätetty ”**Moderointi**”- tai ”**Captcha**”-kanava ohjaa lokinsa yleiselle kanavalle. Kytkin ”**Passiiviset moderointilokit**” valitsee, kirjaako RaidProtect myös toimet, jotka on tehty botin ohi.
 
-Jokainen `/settings`-komennossa muutettu asetus jättää myös jäljen ”**Yleiset**”-lokikanavalle: ”@modo muokkasi asetusta **Moduuli › Asetus**: ennen → jälkeen.” Tämä kattaa muun muassa captchan, anti-spamin, anti-raidin, ScamLensin ja kuvaluettelot, Muut palvelimet, HoneyPotin, ennaltaehkäisevän hidastilan, vähimmäisiän, rangaistukset, kaksoistilit, läpinäkyvyysyhteenvedot, aikavyöhykkeen ja viestien välimuistin. RaidProtectin automaattisesti katkaisema asetus merkitään ”automaattisesti”. Mitään ei kirjoiteta, jos arvo ei muutu.
+Kanavilla, rooleilla, jäsenillä, viesteillä ja äänellä on omat [palvelimen lokinsa](./logs.md), jotka asetetaan ”**Moderointi**”-välilehdellä.
+
+### Seuraa asetusten muutoksia {#settings-logs}
+
+Jokainen `/settings`-komennolla muutettu asetus jättää jäljen myös ”**Yleiset**”-lokikanavalle: ”@modaaja muutti **Moduuli › Valinta**: ennen → jälkeen.” RaidProtectin automaattisesti sammuttama asetus merkitään ”automaattisesti”. Mitään ei kirjata, jos arvo ei muutu.
+
+Mukana ovat muun muassa captcha, anti-spam, raidinesto, ScamLens ja kuvaluettelot, Muut palvelimet, HoneyPot, ennakoiva slowmode, tilin vähimmäisikä, rangaistukset, kaksoistilit, läpinäkyvyyden yhteenvedot, aikavyöhyke ja viestien välimuisti.
 
 ## Usein kysytyt kysymykset {#faq}
 
+### Mitä eroa on banilla, kickillä ja mutella Discordissa?
+
+**Ban** estää pääsyn palvelimelle pysyvästi tai tietyksi ajaksi. **Kick** poistaa jäsenen palvelimelta, ja hän voi palata voimassa olevalla kutsulla. **Mute** jättää hänet palvelimelle mutta estää häntä kirjoittamasta, reagoimasta ja liittymästä äänikanaville tietyn ajan.
+
+### Miten annan jollekin määräaikaisen porttikiellon Discordissa?
+
+Käytä `/tempban`-komentoa henkilön ja keston kanssa, esimerkiksi `1d` yhdelle päivälle, tai lisää kesto komentoon `/ban`. Jäsenelle lähetetyssä yksityisviestissä on painike, jossa on kutsu palata.
+
+### Miten poistan useita viestejä kerralla Discordissa?
+
+Käytä `/clear`-komentoa ja poistettavien viestien määrää, 2–100. Lisää käyttäjä, jos haluat poistaa vain hänen viestinsä kanavalta.
+
+### Miten näen poistetun viestin Discordissa?
+
+Käytä [`/snipe`](#snipe)-komentoa kyseisellä kanavalla. RaidProtectin täytyy olla pitänyt viestiä muistissa ennen sen poistoa: ota sitä varten käyttöön [viestien välimuisti](#snipe-cache).
+
+### Ovatko RaidProtectin moderointikomennot ilmaisia?
+
+Kyllä. `/ban`, `/kick`, `/mute`, `/jail`, `/warn` ja muut tämän sivun komennot ovat ilmaisia. [Premiumilla](/premium) `/snipe` ulottuu 24 tuntiin 30 minuutin sijaan, ja rangaistun jäsenen kutsut voidaan poistaa automaattisesti.
+
 ### Miksi /snipe ei löydä yhtään viestiä?
 
-RaidProtect pitää viestejä muistissa vain, jos viestien välimuisti on otettu käyttöön `/settings`-komennon ”**Työkalut**”-välilehdellä tai jos anti-spam tai ilmoitukset ovat käytössä. Saatavilla ovat vain viimeisten 30 minuutin viestit, [Premiumilla](/fi/premium) 24 tuntia.
+RaidProtect pitää viestejä muistissa vain, jos viestien välimuisti on otettu käyttöön `/settings`-komennon ”**Työkalut**”-välilehdellä tai jos anti-spam tai ilmoitukset ovat käytössä. Saatavilla ovat vain viimeisten 30 minuutin viestit, [Premiumilla](/premium) 24 tuntia.
 
-### Mikä oikeus tarvitaan komennon /onduty käyttöön?
+### Mitä oikeutta /onduty vaatii?
 
 Oletuksena oikeus **Hallinnoi viestejä**. Voit säätää sitä Discordin integraatioissa. Ylläpitäjän on ensin määritettävä päivystysrooli `/settings`-komennon ”**Työkalut**”-välilehdellä.
 

@@ -1,23 +1,34 @@
 ---
-title: Forebyggende slowmode
-description: "Den forebyggende slowmoden i RaidProtect justerer automatisk sakte modus i kanalene på Discord-serveren din, så meldingstakten holder seg oversiktlig."
+title: "Automatisk slowmode på Discord: bremse en kanal"
+sidebar_label: Forebyggende slowmode
+description: "Forebyggende slowmode stiller inn sakte modus i Discord-kanalene dine av seg selv: den øker når meldingene kommer for raskt, og går ned igjen når det roer seg."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-Den **forebyggende slowmoden** i RaidProtect, forbeholdt [Premium](/no/premium)-servere, justerer automatisk [sakte modus](./moderation.mdx#slowmode) i kanalene dine for å holde en **meldingstakt** per minutt. Når en kanal løper løpsk (kunngjøring, livesending, tilstrømning av nye medlemmer, begynnelsen på et [raid](/no/learn/discord-raid)), øker vi sakte modus, og når den roer seg, setter vi den ned igjen. Moderatorene dine slipper å følge med på chatten for å justere den manuelt.
+En kunngjøring, en livesending, en bølge av nye medlemmer eller starten på en [raid](/learn/discord-raid), og kanalen ruller for fort til å leses. **Forebyggende slowmode** i RaidProtect justerer da automatisk [sakte modus](./moderation.mdx#slowmode) i Discord-kanalene dine: den øker når en kanal går over styr, og går ned igjen når det roer seg. Moderatorene dine slipper å stille den inn for hånd.
 
 <PremiumCard only />
 
-## ❓ Hvordan fungerer det? {#working}
+<InBrief>
 
-- **En meldingstakt**: for hver regulerte kanal velger du hvor mange meldinger per minutt den kan motta (30 som standard). Over det øker sakte modus av seg selv.
-- **Grenser**: sakte modus holder seg alltid mellom **minimum slowmode** og **maksimum slowmode** du har satt for kanalen.
-- **Kontinuerlig justering**: vi justerer sakte modus etter den faktiske takten, og den øker med en gang når en kanal løper løpsk.
-- **Gradvis nedtrapping**: når kanalen roer seg, går sakte modus litt etter litt tilbake mot minimum.
-- **Revisjonslogg**: hver endring har årsaken «Automatisk slowmode».
+- <BotIcon name="Time" />**Hva den brukes til:** holde en kanal leselig når mange meldinger kommer, uten å sanksjonere noen.
+- <BotIcon name="Filter" />**Som standard:** 30 meldinger per minutt, med sakte modus mellom 0 sekunder og 2 minutter.
+- <BotIcon name="Settings" />**Hvor du stiller den inn:** <SettingsPath to={['Beskyttelse', 'Forebyggende slowmode']} />
 
-## 🛠️ Oppsett av forebyggende slowmode {#config}
+</InBrief>
+
+## <BotIcon name="Time" />Hvordan fungerer forebyggende slowmode? {#working}
+
+En fast sakte modus plager alle når kanalen er rolig, og kan være for lite når den går over styr. RaidProtect tilpasser den derfor til antall meldinger som faktisk sendes.
+
+1. **Du setter en takt.** For hver regulerte kanal velger du hvor mange meldinger per minutt den kan få (30 som standard).
+2. **Sakte modus øker.** Så snart kanalen overskrider denne takten, øker vi med en gang ventetiden mellom to meldinger fra samme medlem.
+3. **Den går ned igjen.** Når kanalen roer seg, går sakte modus gradvis tilbake mot minimum.
+
+Sakte modus holder seg alltid mellom **minimum slowmode** og **maksimum slowmode** du har satt for kanalen. I revisjonsloggen til Discord har hver endring begrunnelsen «Automatisk slowmode».
+
+## <BotIcon name="Settings" />Konfigurere forebyggende slowmode {#config}
 
 ### Legg til en regulert kanal {#add}
 
@@ -25,23 +36,21 @@ Den **forebyggende slowmoden** i RaidProtect, forbeholdt [Premium](/no/premium)-
 2. Åpne fanen «**Beskyttelse**».
 3. Klikk på «**Konfigurer**» ved siden av «**Forebyggende slowmode**».
 4. Klikk på «**Legg til**» ved siden av en ledig plass.
-5. Velg kanalen (tekstkanal, kunngjøringskanal, talekanal eller Stage-kanal: sakte modus i en talekanal regulerer den innebygde tekstkanalen).
+5. Velg kanalen: tekst, kunngjøringer, tale eller scene.
 
 <Settings start="slowmode" />
 
-**Grenser:** 6 regulerte kanaler per server.
+Du kan regulere **6 kanaler** per server. For en talekanal gjelder sakte modus den innebygde tekstkanalen.
 
-:::warning Nødvendige tillatelser
+:::warning Nødvendig tillatelse
 RaidProtect må ha tillatelsen `Administrer kanaler` i hver regulerte kanal.
 :::
 
 ### Juster en kanal {#channel}
 
-1. Kjør [kommandoen `/settings`](../setup.md#settings).
-2. Åpne fanen «**Beskyttelse**».
-3. Klikk på «**Konfigurer**» ved siden av «**Forebyggende slowmode**».
-4. Klikk på «**Rediger**» ved siden av kanalen.
-5. Velg «**Meldingstakt**», «**Minimum slowmode**» og «**Maksimum slowmode**».
+<SettingsPath to={['Beskyttelse', 'Forebyggende slowmode']} />
+
+Klikk på «**Endre**» ved siden av kanalen, og velg deretter «**Meldingstakt**», «**Minimum slowmode**» og «**Maksimum slowmode**».
 
 <Settings start="slowmodeChannel" />
 
@@ -56,28 +65,37 @@ For en verdi som ikke står i listen, klikk på «**Tilpass**» og skriv inn din
 <SettingsModal name="slowmodeCustom" />
 
 Fra skjermen til en kanal kan du også:
-- slå reguleringen av eller på igjen med bryteren øverst til høyre. Når du slår av reguleringen, settes sakte modus i kanalen til 0,
-- klikke på «**Bruk på alle regulerte kanaler**» for å kopiere disse innstillingene til alle de regulerte kanalene dine,
-- klikke på «**Slett**» for å frigjøre plassen.
 
-## 🕒 Forebyggende slowmode og kommandoen /slowmode {#manual}
+- **slå reguleringen av eller på** med bryteren øverst til høyre. Å slå den av setter sakte modus i kanalen til 0 ;
+- **kopiere disse innstillingene** til alle de regulerte kanalene dine med «**Bruk på alle regulerte kanaler**» ;
+- **frigjøre plassen** med «**Slett**».
 
-Hvis en moderator bruker [kommandoen `/slowmode`](./moderation.mdx#slowmode) i en regulert kanal, brukes den manuelle verdien, og den **automatiske reguleringen slås av** for kanalen. En melding varsler om det. For å starte reguleringen på nytt, slå den på igjen fra kanalens skjerm i `/settings`.
+## <BotIcon name="ChannelText" />Stille inn sakte modus for hånd med /slowmode {#manual}
+
+Hvis en moderator bruker [kommandoen `/slowmode`](./moderation.mdx#slowmode) i en regulert kanal, brukes verdien deres og den **automatiske reguleringen deaktiveres** for denne kanalen. En melding forteller det. For å starte den igjen aktiverer du den på nytt fra kanalskjermen i `/settings`.
 
 ## Ofte stilte spørsmål {#faq}
 
-### Hva er forskjellen på forebyggende slowmode og antispam?
+### Hvordan sette på automatisk slowmode på Discord?
+
+Med en [Premium](/premium)-server åpner du `/settings`, fanen «**Beskyttelse**», deretter «**Forebyggende slowmode**», og [legger til en kanal](#add). RaidProtect justerer deretter sakte modus etter antall meldinger per minutt.
+
+### Er forebyggende slowmode gratis?
+
+Nei, den er forbeholdt [Premium](/premium)-servere. [Kommandoen `/slowmode`](./moderation.mdx#slowmode), som stiller inn sakte modus i en kanal for hånd, er ikke omfattet.
+
+### Hva er maksimal varighet for slowmode på Discord?
+
+6 timer mellom to meldinger: det er grensen til Discord. Med forebyggende slowmode velger du maksimum for hver kanal, 2 minutter som standard.
+
+### Hva er forskjellen på forebyggende slowmode og anti-spam?
 
 [Antispam](./anti-spam.mdx) sanksjonerer medlemmer som spammer. Forebyggende slowmode sanksjonerer ingen: den bremser en hel kanal når den samlede takten blir for høy, for å holde samtalen oversiktlig.
 
 ### Hvor mange kanaler kan man regulere?
 
-Opptil 6 kanaler per server, hver med sin egen meldingstakt og sine egne grenser.
+Opptil 6 kanaler per server, hver med sin egen meldingstakt, sitt minimum og sitt maksimum.
 
-### Er forebyggende slowmode gratis?
+### Hva skjer hvis jeg stiller inn sakte modus for hånd?
 
-Nei, den er forbeholdt Premium-servere.
-
-### Hva skjer hvis jeg setter sakte modus manuelt?
-
-Kommandoen /slowmode bruker verdien din og slår av den automatiske reguleringen for kanalen. Du kan slå den på igjen i /settings, fanen Beskyttelse, Forebyggende slowmode.
+Kommandoen `/slowmode` bruker verdien din og deaktiverer den automatiske reguleringen i denne kanalen. Du kan aktivere den på nytt i `/settings`, fanen «**Beskyttelse**», «**Forebyggende slowmode**».

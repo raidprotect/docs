@@ -1,92 +1,98 @@
 ---
-title: Meldingen
-description: "Met het meldingssysteem van RaidProtect kan je community verdachte inhoud en leden doorgeven, met een duidelijke afhandeling voor je moderators."
+title: "Melden op Discord: laat je leden alarm slaan"
+sidebar_label: Meldingen
+description: "Laat je leden een bericht of profiel op je Discord-server melden. Je moderators krijgen een alert en handelen die af vanuit één kanaal."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import ReportsMockup from '@site/src/components/DiscordMessage/mockups/reports';
+
+Je moderators kunnen niet de hele tijd alle kanalen van je Discord-server lezen, maar je leden zien de problemen voorbijkomen. Met de **meldingen** van RaidProtect waarschuwen ze je team voor een verdacht bericht of lid, met een rechtermuisklik, een knop of het commando `/report`. Elke alert komt binnen in een kanaal waar je moderators haar kunnen afhandelen en straffen.
 
 <ReportsMockup />
 
-Met het meldingssysteem van RaidProtect kan je community elk verdacht bericht of lid met een paar klikken doorgeven aan je moderators, via een rechtermuisklik, een speciale knop of het commando `/report`. Je kunt het instellen zodat je team meldingen zo efficiënt mogelijk afhandelt.
+<InBrief>
 
-## ❓ Hoe werken meldingen? {#working}
-Leden kunnen inhoud op 4 manieren melden.
+- <BotIcon name="Report" />**Waarvoor:** alles wat je leden verdacht vinden op één plek ontvangen.
+- <BotIcon name="ChannelText" />**Standaard:** de alerts komen in je algemene logkanaal en vermelden `@here`.
+- <BotIcon name="Settings" />**Waar instellen:** <SettingsPath to={['Moderatie', 'Meldingen']} />
 
-1. **Rechtermuisklik op een bericht**
-Een lid kan met de rechtermuisknop op een bericht klikken dat volgens hem de regels overtreedt, **`Apps`** kiezen en dan op **`Bericht melden`** klikken. Er opent een venster waarin hij de reden van de melding opgeeft.
+</InBrief>
 
-2. **Rechtermuisklik op een profiel**
-Op dezelfde manier kan een lid met de rechtermuisknop op een problematisch profiel klikken, **`Apps`** kiezen en dan op **`Gebruiker melden`** klikken. Er opent een venster waarin hij aangeeft wat hij meldt (profielfoto, gebruikersnaam, bio, activiteit in spraak, activiteit in DM's) en waarom. Het venster biedt ook “**Berichten op de server**” aan: de meldingsthread bevat dan de laatste berichten van het kanaal, **inclusief verwijderde berichten** (als verwijderd gemarkeerd, het gemelde lid in vet), binnen het tijdvenster van de [berichten in het geheugen](./logs.md#cache) (30 minuten, 24 uur met Premium).
+## <BotIcon name="Report" />Hoe meld ik een bericht of lid? {#working}
 
-3. **Knop op een infopaneel**
-Als de functie “Melden” is ingeschakeld op een [infopaneel (`/display public`)](./display.mdx), staat er direct onder het paneel een knop “**Lid melden**”, zodat leden snel een gebruiker kunnen melden.
+Zodra de meldingen [zijn ingeschakeld](#config), hebben je leden 4 methoden. Na een rechtermuisklik of het commando opent een venster om de reden op te geven.
 
-4. **Slash-commando**
-Leden kunnen een gebruiker ook melden met het commando **`/report`** in elk kanaal van de server.
+1. **Rechtermuisklik op een bericht:** kies “**Apps**” en dan “**Bericht melden**”.
+2. **Rechtermuisklik op een profiel:** kies “**Apps**” en dan “**Gebruiker melden**”.
+3. **Knop van een infopaneel:** als de functie “Melding” is ingeschakeld op een [paneel `/display public`](./display.mdx), verschijnt een knop “**Lid melden**” direct onder het paneel.
+4. **Commando `/report`:** het werkt in elk kanaal van de server.
 
-Gebruik het commando: ```/report (member)```
+<Command name="/report (member)" />
 
-Vervang `(member)` door de gewenste gebruiker. De reden vul je daarna in een venster in, net als bij de rechtermuisklik op een profiel.
+Vervang `(member)` door de gewenste gebruiker.
+
+### Wat het lid kan melden {#content}
+
+Bij een lid, gemeld met een rechtermuisklik op zijn profiel of met `/report`, vraagt het venster ook wat het probleem is: profielfoto, gebruikersnaam, bio, activiteit in spraak of activiteit in privéberichten.
+
+Het biedt ook “**Berichten op de server**” aan. De thread van de melding bevat dan de laatste berichten van het kanaal, **verwijderde berichten inbegrepen**: ze zijn als verwijderd gemarkeerd en het gemelde lid staat vetgedrukt. RaidProtect gaat zo ver terug als de [berichten in het geheugen](./logs.md#cache): 30 minuten, of 24 uur op een <PremiumTag />-server.
 
 :::info
-Als je meldingen inschakelt, schakel je ook het [cachen van berichten](./moderation.mdx#snipe) in: RaidProtect bewaart berichten 30 minuten in het geheugen (24 uur met [Premium](/nl/premium)) om de gemelde inhoud aan de alert te koppelen.
+Het inschakelen van meldingen schakelt ook de [berichtencache](./moderation.mdx#snipe) in: daarmee kan de gemelde inhoud aan de alert worden toegevoegd.
 :::
 
-## 🚩 Meldingen instellen {#config}
-
-Meldingen komen binnen in een **meldingskanaal**. Kies je er geen, dan gaan ze naar je algemene logkanaal. Alle instellingen staan op één scherm:
+## <BotIcon name="Settings" />Meldingen instellen {#config}
 
 1. Voer het [commando `/settings`](../setup.md#settings) uit.
 2. Open het tabblad “**Moderatie**”.
 3. Klik op “**Configureren**” naast “**Meldingen**”.
 4. Klik op “**Inschakelen**” rechts van de titel van het scherm om het meldingssysteem aan te zetten.
 
+Alle onderstaande instellingen staan op dit scherm.
+
 <Settings start="reports" />
 
 ### Het kanaal instellen {#config-channel}
 
-1. Voer het [commando `/settings`](../setup.md#settings) uit.
-2. Open het tabblad “**Moderatie**”.
-3. Klik op “**Configureren**” naast “**Meldingen**”.
-4. Klik op “**Bewerken**” naast “**Ontvangst van meldingen**”.
-5. Selecteer in het venster het gewenste kanaal (_bijv. #meldingen of #reports_), of vink “**Maak een kanaal voor mij aan**” aan zodat RaidProtect een privékanaal `meldingen` maakt.
+<SettingsPath to={['Moderatie', 'Meldingen', 'Ontvangst van meldingen']} />
+
+Klik op “**Bewerken**” en selecteer dan het gewenste kanaal (_bijv. #meldingen of #reports_). Je kunt ook “**Maak een kanaal voor mij aan**” aanvinken zodat RaidProtect een privékanaal `meldingen` aanmaakt.
 
 Selecteer je geen kanaal, of het logkanaal, dan volgen meldingen je algemene logkanaal.
 
 <SettingsModal name="reportChannel" />
 
+:::warning
+Het kanaal moet voorbehouden zijn aan moderators en beheerders, zodat meldingen goed worden afgehandeld.
+:::
+
 ### De meldingsrol instellen {#config-role}
 
-1. Voer het [commando `/settings`](../setup.md#settings) uit.
-2. Open het tabblad “**Moderatie**”.
-3. Klik op “**Configureren**” naast “**Meldingen**”.
-4. Klik op “**Bewerken**” naast “**Meldingsrol**”.
-5. Selecteer in het venster de gewenste rol (_bijv. @Moderator of @Meldingen-ping_), of vink een “**Andere vermelding**” aan: `@everyone`, `@here` of “**Maak een rol voor mij aan**” (RaidProtect maakt de rol `Nieuwe melding`).
+<SettingsPath to={['Moderatie', 'Meldingen', 'Meldingsrol']} />
+
+Klik op “**Bewerken**” en selecteer dan de rol die moet worden vermeld (_bijv. @Moderator of @Notifs reports_), of vink een “**Andere vermelding**” aan: `@everyone`, `@here` of “**Maak een rol voor mij aan**” (RaidProtect maakt de rol `Nieuwe melding` aan).
 
 Is er geen rol ingesteld, dan wordt `@here` vermeld.
 
 <SettingsModal name="reportRole" />
 
-:::warning
-Het kanaal moet voorbehouden zijn aan moderators en beheerders, zodat meldingen goed worden afgehandeld.
-:::
-
 ### Meldingen groeperen {#group}
 
-De schakelaar “**Groeperen**” bepaalt hoe meerdere meldingen over hetzelfde lid worden getoond:
+<SettingsPath to={['Moderatie', 'Meldingen', 'Groeperen']} />
 
-- **Ingeschakeld** *(standaard)*: meldingen over hetzelfde lid worden in één alert gegroepeerd.
-- **Uitgeschakeld**: elke melding maakt een eigen aparte alert aan.
+Als meerdere meldingen hetzelfde lid betreffen, kun je ze samen of apart ontvangen. Klik op “**Inschakelen**” of “**Uitschakelen**”:
 
-Klik in het scherm Meldingen op “**Inschakelen**” of “**Uitschakelen**” naast “**Groeperen**”.
+- **Ingeschakeld** *(standaard)*: ze worden in één alert gegroepeerd. De volgende meldingen worden eraan toegevoegd, bijvoorbeeld “**3 berichten & 1 profiel gemeld door 2 gebruikers**”.
+- **Uitgeschakeld**: elke melding maakt haar eigen alert aan.
 
 <a id="config-notify"></a>
 
 ### Melding aan de melder {#notify}
 
-De knop “**Bewerken**” naast “**Melding aan de melder**” opent een venster waarin je kiest wat het lid dat de melding heeft gedaan per DM ontvangt zodra zijn melding is afgehandeld:
+<SettingsPath to={['Moderatie', 'Meldingen', 'Melding aan de melder']} />
+
+Klik op “**Bewerken**” om te kiezen wat het lid dat de melding heeft gedaan, in DM ontvangt zodra de melding is afgehandeld:
 
 | Niveau | Effect |
 |---|---|
@@ -103,74 +109,76 @@ De melder ontvangt maar één bericht per melding, ook als die met andere is geg
 
 ### Vertrouwde rol <span className="badge-premium">Premium</span> {#trusted-role}
 
-Met de “**Vertrouwde rol**” kunnen je meest betrouwbare leden bij nood meteen ingrijpen: wanneer een lid met deze rol een melding doet, kan hij de optie “**Preventieve actie**” aanvinken om de gemelde gebruiker een **preventieve time-out van 24 uur** te geven, in afwachting van de afhandeling door een moderator.
+<SettingsPath to={['Moderatie', 'Meldingen', 'Vertrouwde rol']} />
 
-1. Voer het [commando `/settings`](../setup.md#settings) uit.
-2. Open het tabblad “**Moderatie**”.
-3. Klik op “**Configureren**” naast “**Meldingen**”.
-4. Klik op “**Bewerken**” naast “**Vertrouwde rol**”.
-5. Selecteer in het venster de rol, of vink “**Maak een rol voor mij aan**” aan (RaidProtect maakt de rol `Vertrouwde melder`). Laat het veld leeg om de vertrouwde rol uit te schakelen.
+<PremiumCard only compact>
+
+Met de “**Vertrouwde rol**” kunnen je meest betrouwbare leden bij nood meteen handelen. Wanneer een lid met deze rol een melding doet, kan hij “**Preventieve actie**” aanvinken: de gemelde gebruiker krijgt een **preventieve time-out van 24 uur**, in afwachting van de afhandeling door een moderator.
+
+Klik op “**Bewerken**” en selecteer dan de rol, of vink “**Maak een rol voor mij aan**” aan (RaidProtect maakt de rol `Vertrouwde melder` aan). Laat het veld leeg om de vertrouwde rol uit te schakelen.
 
 Zo werkt de preventieve time-out:
 
-- De preventieve time-out is **stil**: de gemelde gebruiker ontvangt geen DM zolang een moderator de sanctie niet heeft bevestigd.
+- Hij is **stil**: de gemelde gebruiker krijgt geen DM zolang een moderator de sanctie niet heeft bevestigd.
 - De reden is “**Preventieve sanctie:**” gevolgd door de reden van de melding.
 - Gaat de melding over een bericht, dan wordt dat bericht verwijderd.
 - De alert wordt als dringend gemarkeerd: de vermelding wordt voorafgegaan door “**🛑 Dringende melding**”.
 - De sanctie is gekoppeld aan de melding: de moderator die de melding afhandelt, kan haar bevestigen of annuleren.
 
-:::info
-Deze functie is voorbehouden aan [**Premium**](/nl/premium)-servers.
-:::
+</PremiumCard>
 
 ### Reputatie van melders {#bad-reporters}
 
-De knop “**Bewerken**” naast “**Valse melders**” opent het venster “**Reputatie van melders**”, waarmee je kunt ingrijpen bij leden van wie de meldingen regelmatig worden geweigerd:
+<SettingsPath to={['Moderatie', 'Meldingen', 'Valse melders']} />
 
-- **Drempel**: aantal geweigerde meldingen vóór actie (3, 5, 6, 10 of 15; standaard “**Uitgeschakeld**”).
-- **Periode**: de periode waarover wordt geteld (7, 14, 30, 60 of 90 dagen; standaard 30 dagen).
-- **Actie** zodra de drempel is bereikt:
-  - “**Moderators op de hoogte brengen**” *(standaard)*: er wordt een alert verstuurd met de knop “**Meldingen blokkeren**” en een sanctieknop (bijv. “**De melder waarschuwen**”).
-  - “**Automatisch blokkeren**”: het lid kan geen meldingen meer versturen.
-  - “**Automatisch bestraffen**”: de ingestelde sanctie wordt toegepast.
-  - “**Blokkeren en bestraffen**”: combineert de twee vorige acties.
-- **Sanctie**: de sanctie voor de valse melder (standaard Waarschuwing, Time-out, Mute, Kick of Ban).
+Sommige leden melden steeds opnieuw ten onrechte. Klik op “**Bewerken**” om het venster “**Reputatie van melders**” te openen en te bepalen wat er gebeurt als te veel van hun meldingen worden geweigerd:
+
+| Instelling | Functie | Waarden | Standaard |
+|---|---|---|---|
+| **Drempel** | Aantal geweigerde meldingen vóór de actie | 3, 5, 6, 10 of 15 | “**Uitgeschakeld**” |
+| **Periode** | Berekeningsperiode | 7, 14, 30, 60 of 90 dagen | 30 dagen |
+| **Actie** | Wat er gebeurt zodra de drempel is bereikt | Zie hieronder | “**Moderators op de hoogte brengen**” |
+| **Sanctie** | De sanctie die de valse melder krijgt | Waarschuwing, Time-out, Kick of Ban | Waarschuwing |
+
+De mogelijke acties:
+
+- “**Moderators op de hoogte brengen**”: er wordt een alert gestuurd met de knop “**Meldingen blokkeren**” en een sanctieknop (bijv. “**De melder waarschuwen**”).
+- “**Automatisch blokkeren**”: het lid kan geen meldingen meer sturen.
+- “**Automatisch bestraffen**”: de ingestelde sanctie wordt toegepast.
+- “**Blokkeren en bestraffen**”: combineert de twee vorige acties.
 
 <SettingsModal name="reportBad" />
 
+Je kunt een lid ook zelf op elk moment van meldingen uitsluiten met het [commando `/block`](./utilities.mdx#block).
+
 :::info
-Zonder ingestelde [Mute-rol](./sanctions.mdx#mute) valt de sanctie Mute terug op een time-out.
+Als je server een [Mute-rol](./sanctions.mdx#mute) heeft, loopt een time-out die langer is dan je [mutedrempel](./sanctions.mdx#mute-threshold) via die rol.
 :::
 
-:::tip
-Je kunt een lid ook op elk moment handmatig blokkeren voor meldingen met het [commando `/block`](./utilities.mdx#block).
-:::
-
-## Meldingen afhandelen {#manage}
+## <BotIcon name="Sanctions" />Meldingen afhandelen {#manage}
 
 Elke melding komt in het ingestelde kanaal binnen als een alert met meerdere acties:
 
-- **🙋 Oppakken:** Klik op “**Oppakken**” om andere moderators te laten weten dat jij je met deze melding bezighoudt. De knop wordt dan “**Opgepakt**”.
-
-- **✅ Opgelost:** Is de melding terecht maar is er geen sanctie nodig (situatie anders opgelost: waarschuwing in gesprek, bericht door de auteur verwijderd...), klik dan op “**Opgelost**”. De melding wordt als geaccepteerd gemarkeerd, zonder de gemelde gebruiker te sanctioneren. Wil je wel sanctioneren, gebruik dan het menu “**Dit lid sanctioneren…**” hieronder.
-
-- **❌ Weigeren:** Is de melding niet terecht, klik dan op “**Weigeren**”. Weigeringen tellen mee voor de [reputatie van melders](#bad-reporters).
-
-- **⚖️ Sanctioneren:** Met het menu “**Dit lid sanctioneren…**”, beschikbaar zodra de melding is opgepakt, pas je direct een sanctie toe op de gemelde gebruiker, zonder het meldingskanaal te verlaten.
-
-Als [groeperen](#group) is ingeschakeld, worden volgende meldingen over hetzelfde lid aan de bestaande alert toegevoegd (bijvoorbeeld “**3 berichten & 1 profiel gemeld door 2 gebruikers**”) in plaats van een nieuwe te maken.
+- “**Oppakken**” laat de andere moderators weten dat jij deze melding afhandelt. De knop wordt dan “**Opgepakt**”.
+- “**Dit lid sanctioneren…**” is een menu, beschikbaar zodra de melding is opgepakt. Het past direct een sanctie toe op de gemelde gebruiker, zonder het meldingskanaal te verlaten.
+- “**Opgelost**” markeert de melding als geaccepteerd, zonder de gemelde gebruiker te straffen. Gebruik het als de melding klopt maar de situatie al is geregeld: een waarschuwing, een bericht dat de auteur zelf heeft verwijderd…
+- “**Weigeren**” wijst een melding af die niet terecht is. Weigeringen tellen mee voor de [reputatie van melders](#bad-reporters).
 
 :::note
-Zorg dat je moderators goed zijn opgeleid in het gebruik van deze functie en moedig je actieve leden aan er verantwoord mee om te gaan!
+Zorg dat je moderators deze acties kunnen gebruiken, en moedig je actieve leden aan om verantwoord te melden.
 :::
 
 ## Veelgestelde vragen {#faq}
 
-### Hoe meld ik een lid of een bericht?
+### Hoe meld ik een lid of bericht?
 
-Een lid kan met de rechtermuisknop op een bericht of profiel klikken, “Apps” kiezen en dan “Bericht melden” of “Gebruiker melden”. Het kan ook via de knop van een infopaneel of via het commando `/report (member)` in elk kanaal: de reden vul je daarna in een venster in.
+Een lid kan met de rechtermuisknop op een bericht of profiel klikken, “**Apps**” kiezen en dan “**Bericht melden**” of “**Gebruiker melden**”. Het kan ook via de knop van een infopaneel, of met het commando `/report (member)` in elk kanaal: de reden vul je daarna in een venster in.
 
-### Waar komen meldingen binnen?
+### Hoe voeg ik een meldknop toe aan een Discord-server?
+
+Maak een [infopaneel](./display.mdx) met `/display public` en schakel de functie “Melding” in. Onder het paneel verschijnt in het kanaal van je keuze een knop “**Lid melden**”.
+
+### Waar komen de meldingen binnen?
 
 Ze worden verstuurd naar het meldingskanaal dat je instelt, of anders naar je algemene logkanaal. Dit kanaal moet voorbehouden zijn aan moderators en beheerders, zodat meldingen goed worden afgehandeld.
 
@@ -178,6 +186,18 @@ Ze worden verstuurd naar het meldingskanaal dat je instelt, of anders naar je al
 
 De meldingsrol die je instelt, of `@everyone`. Zonder instelling vermeldt RaidProtect `@here`.
 
+### Krijgt het lid dat meldt bericht over het vervolg?
+
+Ja, standaard: het ontvangt een privébericht zodra zijn melding is afgehandeld. Je kunt het ook de uitkomst en de naam van de moderator laten weten, of niets sturen, met de instelling [Melding aan de melder](#notify).
+
+### Kun je de verwijderde berichten van een gemeld lid zien?
+
+Ja, als de melding over de “**Berichten op de server**” gaat: de thread bevat de laatste berichten van het kanaal, ook de verwijderde, met een limiet van 30 minuten (24 uur op een [Premium](/premium)-server).
+
 ### Hoe beperk ik valse meldingen?
 
-De instelling “Valse melders” werkt op leden van wie de meldingen regelmatig worden geweigerd. Je bepaalt een drempel en een telperiode, en daarna een actie: moderators op de hoogte brengen, meldingen blokkeren, bestraffen, of allebei. Je kunt een lid ook handmatig blokkeren met het [commando `/block`](./utilities.mdx#block).
+De instelling “**Valse melders**” werkt op leden van wie de meldingen regelmatig worden geweigerd. Je bepaalt een drempel en een berekeningsperiode, en dan een actie: moderators op de hoogte brengen, meldingen blokkeren, bestraffen, of allebei. Je kunt een lid ook handmatig blokkeren met het [commando `/block`](./utilities.mdx#block).
+
+### Zijn de meldingen van RaidProtect gratis?
+
+Ja. Alleen de [vertrouwde rol](#trusted-role) en het geheugen van berichten dat naar 24 uur wordt verhoogd, zijn voorbehouden aan [Premium](/premium)-servers.

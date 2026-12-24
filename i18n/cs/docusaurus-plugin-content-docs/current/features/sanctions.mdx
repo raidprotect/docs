@@ -1,6 +1,7 @@
 ---
-title: Historie sankcí
-description: "Historie sankcí RaidProtectu shromažďuje všechny vaše moderátorské akce v prohledávatelné a upravitelné databázi, abyste měli jasný přehled."
+title: "Historie sankcí na Discordu: záznamy a eskalace"
+sidebar_label: Historie sankcí
+description: "Najděte všechny sankce na svém Discord serveru: kdo, kdy a proč. Vyhledávání, úpravy, statistiky a automatická eskalace sankcí."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
@@ -11,50 +12,70 @@ import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctio
 
 import Icon from "@site/src/components/Icon";
 
-Historie sankcí RaidProtectu vám umožňuje sledovat a spravovat všechny [sankce](/cs/learn/discord-sanctions) udělené na vašem serveru. Tento systém shromažďuje všechny moderátorské akce v prohledávatelné a upravitelné databázi, což usnadňuje práci vašeho moderátorského týmu.
+Byl už člen varován? Kým a z jakého důvodu? **Historie sankcí** RaidProtectu uchovává všechny [sankce](/learn/discord-sanctions) udělené na vašem Discord serveru. Váš moderátorský tým si může prohlédnout záznamy o členovi, opravit sankci a nechat [eskalaci](#escalation) přísněji postihnout recidivisty.
 
-## ❓ Jak historie funguje {#working}
+<InBrief>
 
-Historie sankcí automaticky zaznamenává všechny moderátorské akce provedené na vašem serveru:
+- <BotIcon name="Sanctions" />**K čemu to je:** vědět, kdo byl sankcionován, kdy, kým a proč.
+- <BotIcon name="Time" />**Ve výchozím stavu:** zaznamenávají se všechny sankce. Eskalace a přístup členů k vlastním sankcím jsou vypnuté.
+- <BotIcon name="Settings" />**Kde to nastavit:** <SettingsPath to={['Moderace', 'Sankce']} />
 
-- **Ruční sankce**: všechny [moderátorské příkazy](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…) se zapisují do historie.
-- **Automatické sankce**: sankce udělené našimi ochrannými moduly ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) se do historie přidávají také.
-- **Bany, vyhození a timeouty**: sankce udělené bez použití RaidProtectu se do historie přidávají také.
-- **AutoMod Discordu**: timeouty udělené AutoModem Discordu se zaznamenávají. Každá zpráva zablokovaná pravidlem AutoModu navíc vytvoří **varování** jménem „**Discord Automod**“, tiché (bez soukromé zprávy), pokud pravidlo už samo neuděluje timeout. Varování se nevytvoří ani tehdy, když člen do 10 sekund od zablokování dostane těžší sankci (timeout, mute, jail, vyhození, softban, ban, karanténa), například od [HoneyPotu](./honeypot.md) nebo [anti-spamu](./anti-spam.mdx) za tutéž zprávu. Jeho důvod uvádí, které pravidlo AutoModu se spustilo, a cituje zablokovanou část. Toto varování je ve výchozím stavu zapnuté a vypnout ho lze v „**Možnosti synchronizace**“: použijte [příkaz `/settings`](../setup.md#settings), záložku „**Moderace**“, „**Sankce**“, „**Upravit**“ a poté zrušte zaškrtnutí „**Varovat autora blokované zprávy**“.
-- **Oznámení o sankcích**: sankcionovaní členové dostanou soukromou zprávu s informací o sankci a jejím důvodu. Bot také odešle podrobné potvrzení o stavu doručení: **doručeno**, **zavřené soukromé zprávy**, **vypršelo** nebo **tiše** (když se použije volba `[--silent]`). U vyhození, softbanů a dočasných banů tato zpráva obsahuje také **tlačítko s pozvánkou na server**, aby se člen mohl po skončení sankce vrátit.
+</InBrief>
 
-:::info
-Každá zaznamenaná sankce obsahuje: sankcionovaného uživatele, odpovědného moderátora, důvod (nejvýše 512 znaků), datum a čas, typ sankce a údaj, zda byl uživatel upozorněn.
-:::
+## <BotIcon name="AuditLogs" />Jak historie funguje {#working}
 
-## 🔍 Vyhledávání sankcí {#search}
+RaidProtect automaticky zaznamenává moderátorské akce provedené na vašem serveru, ať už proběhly přes něj, nebo ne:
 
-Příkaz `/sanctions search` vám umožňuje vyhledávat sankce v historii podle různých kritérií.
+- **Ruční sankce**: všechny [moderátorské příkazy](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…).
+- **Automatické sankce**: sankce od našich ochranných modulů ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…).
+- **Sankce udělené bez RaidProtectu**: bany, vyhození a timeouty provedené jinou cestou.
+- **AutoMod Discordu**: timeouty, které udělí, a [varování za každou blokovanou zprávu](#automod-warn).
 
-Použijte příkaz: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
+Každá zaznamenaná sankce obsahuje sankcionovaného uživatele, odpovědného moderátora, typ sankce, důvod (nejvýše 512 znaků), datum a čas a údaj, zda byl uživatel upozorněn.
 
-- `[user]`: vyhledá všechny sankce konkrétního uživatele. Pokud tento účet patří do skupiny [dvojitých účtů](./alt-accounts.md), zobrazí se i sankce propojených účtů.
-- `[moderator]`: vyhledá všechny sankce udělené konkrétním moderátorem.
-- `[type]`: filtruje podle typu sankce (Ban, Zrušení banu, Vyhození, Jail, Propuštění z jailu, Karanténa, Timeout, Zrušení timeoutu, Mute, Zrušení mute, Varování, Návrat k captchě).
-- `[reason]`: najde sankci podle slova nebo části jejího důvodu.
-- `[date]`: filtruje podle data sankce.
-- `[status]`: filtruje podle stavu sankce (Aktivní, Vypršelá, Zrušená).
-- `[moderator_type]`: filtruje podle typu moderátora (Akce lidí, Automatické akce, Akce RaidProtect, Akce Discordu, Antispam, Vypršení, Antiscam, HoneyPot, Discord Automod, Discord Expiration).
+### Soukromá zpráva sankcionovanému členovi {#notifications}
+
+Sankcionovaný člen dostane soukromou zprávu se sankcí a jejím důvodem. U vyhození, softbanů a dočasných banů obsahuje tato zpráva také **tlačítko s pozvánkou na server**, aby se člen mohl po skončení sankce vrátit.
+
+RaidProtect pak potvrdí stav doručení: **doručeno**, **zavřené soukromé zprávy**, **vypršelo** nebo **tiše** (s volbou `[--silent]`).
+
+### Zprávy blokované AutoModem Discordu {#automod-warn}
+
+Každá zpráva blokovaná pravidlem AutoModu vytvoří **varování** jménem „**Discord Automod**“. Je tiché (bez soukromé zprávy). Jeho důvod uvádí, které pravidlo se spustilo, a cituje blokovanou část.
+
+Varování se nevytvoří:
+
+- pokud pravidlo už samo uděluje timeout;
+- pokud člen dostane těžší sankci (timeout, mute, jail, vyhození, softban, ban, karanténa) do 10 sekund od blokace, například od [HoneyPotu](./honeypot.md) nebo [anti-spamu](./anti-spam.mdx) za tutéž zprávu.
+
+Toto nastavení je ve výchozím stavu zapnuté. Vypnete ho kliknutím na „**Upravit**“ a zrušením zaškrtnutí „**Varovat autora blokované zprávy**“:
+
+<SettingsPath to={['Moderace', 'Sankce', 'Možnosti synchronizace']} />
+
+## <BotIcon name="Search" />Vyhledávání sankcí {#search}
+
+`/sanctions search` najde sankce v historii. Kritéria můžete kombinovat, například všechny bany udělené konkrétním moderátorem.
+
+<Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
+
+- `[user]`: všechny sankce uživatele. Pokud tento účet patří do skupiny [duplicitních účtů](./alt-accounts.md), zobrazí se i sankce propojených účtů.
+- `[moderator]`: všechny sankce udělené moderátorem.
+- `[type]`: typ sankce (Ban, Zrušení banu, Vyhození, Jail, Propuštění z jailu, Karanténa, Timeout, Zrušení timeoutu, Mute, Zrušení mute, Varování, Návrat k captchě).
+- `[reason]`: slovo nebo část důvodu.
+- `[date]`: datum sankce.
+- `[status]`: [stav](#status) sankce (Aktivní, Vypršelá, Zrušená).
+- `[moderator_type]`: kdo sankci udělil (Akce lidí, Automatické akce, Akce RaidProtect, Akce Discordu, Antispam, Expirace, Antiscam, HoneyPot, Eskalace, Discord Automod, Discord Expiration).
 - `[public]`: [zveřejní výsledky v kanálu](#public) místo toho, aby zůstaly jen vám.
 
 ![Snímek obrazovky vyhledávání sankcí](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
 
-:::tip
-Můžete kombinovat více kritérií a zpřesnit tak vyhledávání. Například vyhledat všechny bany udělené konkrétním moderátorem.
-:::
+## <BotIcon name="Info" />Zobrazení sankce {#info}
 
-## ℹ️ Zobrazení sankce {#info}
+`/sanctions info` zobrazí všechny podrobnosti o sankci.
 
-Příkaz `/sanctions info` vám umožňuje získat podrobné informace o konkrétní sankci.
+<Command name="/sanctions info (id) [public]" />
 
-Použijte příkaz: ```/sanctions info (id) [public]```
-
-Místo `(id)` zadejte identifikátor sankce, kterou chcete zobrazit. Přidejte `[public]`, abyste [zveřejnili kartu sankce v kanálu](#public).
+Místo `(id)` zadejte identifikátor sankce. Přidejte `[public]`, abyste [kartu zveřejnili v kanálu](#public).
 
 ![Snímek obrazovky s informacemi o sankci](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
@@ -69,28 +90,28 @@ V menu „...“ karty probíhajícího banu (trvalého, nebo dočasného, kter
 - Akce se zobrazí jen členům s oprávněními **Zabanovat členy** a **Časově omezit členy** a majiteli serveru.
 - Je potřeba nastavená [role jailu](#jail) umístěná pod rolí RaidProtectu. RaidProtect potřebuje oprávnění **Zabanovat členy** a **Spravovat role**.
 
-## 📢 Sdílení odpovědi s týmem {#public}
+## <BotIcon name="ChannelText" />Sdílení odpovědi s týmem {#public}
 
 Odpovědi příkazů `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) a [`/modview`](./moderation.mdx#modview) vidíte jen vy. Aby celý tým viděl tutéž zprávu, zveřejněte je v kanálu:
 
 - pomocí volby `public` příkazu: odpověď se zobrazí rovnou v kanálu;
 - nebo tlačítkem „**Zveřejnit**“ u odpovědi. U `/modview` se nejprve otevře potvrzovací okno a poté se vaše soukromá kopie smaže.
 
+:::warning
 Zveřejněná odpověď je úplná, nic se neskrývá. U karty `/modview` se interní poznámka, propojené účty a poslední smazaná zpráva člena stanou viditelnými pro celý kanál: zveřejněte ji v kanálu určeném jen pro tým.
+:::
 
-U zveřejněné zprávy mohou tlačítka používat jen ten, kdo příkaz spustil, pokud tento příkaz může stále spustit: jeho oprávnění se ověřují při každém kliknutí. Výjimka u zveřejněné karty [`/modview`](./moderation.mdx#modview): tlačítka „**Zobrazit všechny sankce**“ a „**Poznámka**“ se otevírají také členům, kteří mohou použít `/sanctions` nebo `/note`.
+Tlačítka zveřejněné zprávy může používat jen ten, kdo příkaz spustil, a jen dokud může příkaz stále spustit: jeho oprávnění se ověřují při každém kliknutí. Výjimka u zveřejněné karty [`/modview`](./moderation.mdx#modview): tlačítka „**Zobrazit všechny sankce**“ a „**Poznámka**“ se otevírají také členům, kteří mohou použít `/sanctions` nebo `/note`.
+
+RaidProtect potřebuje v kanálu oprávnění **Posílat zprávy** (ve vlákně **Posílat zprávy ve vláknech**). Bez něj zůstane odpověď soukromá, s upozorněním, které uvede chybějící oprávnění.
 
 Důvod, který je příliš dlouhý na to, aby se vešel do tlačítek odpovědi (zejména se složenými emoji), se odmítne se zprávou.
 
-:::info
-RaidProtect potřebuje v kanálu oprávnění **Posílat zprávy** (ve vlákně **Posílat zprávy ve vláknech**). Bez něj zůstane odpověď soukromá, s upozorněním, které uvede chybějící oprávnění.
-:::
+## <BotIcon name="TrendingUp" />Statistiky sankcí {#stats}
 
-## 📈 Statistiky sankcí {#stats}
+`/sanctions stats` shrne sankce na vašem serveru za dané období.
 
-Příkaz `/sanctions stats` shrne sankce na vašem serveru za určité období.
-
-Použijte příkaz: ```/sanctions stats [period] [moderator] [public]```
+<Command name="/sanctions stats [period] [moderator] [public]" />
 
 - `[period]`: posledních 7, 14, 30 *(výchozí)* nebo 90 dní, nebo posledních 12 měsíců. Pod statistikami je výběr, kterým ho můžete změnit.
 - `[moderator]`: jen sankce udělené tímto moderátorem.
@@ -110,39 +131,49 @@ Najdete tam:
 
 Posledních 7 dní je vždy dostupných, bez ohledu na počet sankcí: abyste mohli sledovat probíhající raid. Při více než 100 000 sankcích zvolte kratší období.
 
-## ✏️ Úprava sankce {#edit}
+## <BotIcon name="Custom" />Úprava sankce {#edit}
 
-Příkaz `/sanctions edit` vám umožňuje změnit důvod nebo dobu trvání existující sankce, což se hodí k opravě chyby nebo doplnění podrobností.
+`/sanctions edit` změní důvod nebo délku sankce, abyste mohli opravit chybu nebo doplnit podrobnosti.
 
-Použijte příkaz: ```/sanctions edit (id) [reason] [duration]```
+<Command name="/sanctions edit (id) [reason] [duration]" />
 
-Místo `(id)` zadejte identifikátor upravované sankce, místo `[reason]` nový důvod (nejvýše 512 znaků) a místo `[duration]` novou dobu trvání (např. `1d 2h`).
+- `(id)`: identifikátor upravované sankce.
+- `[reason]`: nový důvod, nejvýše 512 znaků.
+- `[duration]`: nová délka, například `1d 2h`.
 
 ![Snímek obrazovky úpravy sankce](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-edit.webp)
 
 :::warning
-Úprava sankce aktualizuje záznam v historii, ale nemění sankci udělenou na Discordu (například zabanovaný uživatel zůstane zabanovaný).
+Úprava aktualizuje historii, ale nemění sankci uplatněnou na Discordu. Například zabanovaný uživatel zůstane zabanovaný.
 :::
 
-## 🗑️ Smazání sankce {#delete}
+## <BotIcon name="Trash" />Smazání sankce {#delete}
 
-Příkaz `/sanctions delete` vám umožňuje smazat sankci z historie. Tuto akci nelze vrátit zpět.
+Sankce udělená omylem, nebo kterou chcete zrušit před koncem? `/sanctions delete` otevře okno, kde si vyberete:
 
-Použijte příkaz: ```/sanctions delete (id) [reason]```
+- „**Zrušit**“ sankci zruší a ponechá ji v historii označenou jako zrušenou;
+- „**Zrušit a smazat**“ ji zruší a smaže z historie;
+- „**Smazat**“ ji smaže z historie, aniž by ji zrušil.
 
-Místo `(id)` zadejte identifikátor mazané sankce. Parametr `[reason]` slouží k **odůvodnění smazání**, které se zapíše do logů.
+Smazanou sankci už nelze obnovit.
+
+<Command name="/sanctions delete (id) [reason]" />
+
+Místo `(id)` zadejte identifikátor sankce. `[reason]` **zdůvodňuje smazání** a zapíše se do logů.
 
 ![Snímek obrazovky smazání sankce](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
 
-## 🧹 Vyprázdnění záznamů {#clear}
+## <BotIcon name="Backup" />Vyprázdnění záznamů {#clear}
 
-Příkaz `/sanctions clear` najednou smaže historii sankcí jednoho člena nebo celého serveru.
+`/sanctions clear` najednou smaže historii sankcí člena, nebo celého serveru.
 
-Použijte příkaz: ```/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]```
+<Command name="/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]" />
 
 - `[user]`: člen, jehož záznamy vyprazdňujete. Ponecháte-li volbu prázdnou, vyprázdní se záznamy **celého serveru**.
 - `[reason]`: důvod smazání, zapsaný do logů.
 - `[type]`, `[moderator]`, `[moderator_type]` a `[status]`: smažou se jen odpovídající sankce, se stejnými filtry jako u [`/sanctions search`](#search). Zvolené filtry se připomenou v náhledu a v logu.
+
+Vyprázdnění záznamů člena vyžaduje oprávnění **Spravovat server**.
 
 Před každým smazáním náhled ukáže počet mazaných sankcí podle typu. Potvrďte tlačítkem „**Smazat**“, nebo záznamy nechte, jak jsou.
 
@@ -152,36 +183,30 @@ Vyprázdnění záznamů vymaže jen historii, na Discordu se nic nezruší:
 - timeouty se z historie smažou: Discord je zruší sám, až skončí;
 - nahlášení a poznámky se nemění.
 
-Vyprázdnění záznamů člena vyžaduje oprávnění **Spravovat server**.
-
 :::warning
 Vyprázdnění záznamů **celého serveru** je vyhrazeno **majiteli serveru**, lze ho provést jednou za 24 hodin a je nevratné. Pro potvrzení musí majitel v okně přepsat název serveru.
 :::
 
-## Stavy sankcí {#status}
+## <BotIcon name="Success" />Stavy sankcí {#status}
 
-Sankce mohou mít různé stavy:
-
-| **Stav**      | **Emoji**                                                                                                                    | **Význam**                                               |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------| --------------------------------------------------------- |
-| `Aktivní`     | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/>        | Sankce probíhá.                                           |
-| `Vypršelá`    | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/>     | Platnost sankce skončila.                                 |
-| `Zrušená`     | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/>  | Sankci zrušil moderátor.                                  |
-| `Neúspěšná`   | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/>        | Sankci se nepodařilo udělit (chybí oprávnění).            |
+| **Stav** | **Ikona** | **Význam** |
+| --- | --- | --- |
+| `Aktivní` | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/> | Sankce probíhá. |
+| `Vypršelá` | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/> | Sankce vypršela. |
+| `Zrušená` | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/> | Sankci zrušil moderátor. |
+| `Neúspěšná` | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/> | Sankce selhala (chybí oprávnění). |
 
 ### Řešení duplicit {#duplicates}
 
-Pokud se najde dřívější, stále aktivní sankce, můžete:
+Pokud už má člen aktivní sankci, když ho sankcionujete, můžete:
 
-- **Sloučit** obě sankce: doby trvání se sečtou, pokud to jde, a důvody se spojí.
+- **Sloučit** obě sankce: délky se podle možností sečtou a důvody se spojí za sebou.
 - **Zrušit** aktivní sankci a vytvořit novou.
-- **Přepsat** aktivní sankci údaji z nově zadané sankce.
+- **Přepsat** aktivní sankci údaji nové.
 
 ![Snímek obrazovky správy stavů sankcí](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-active-found.webp)
 
-## ⚙️ Nastavení sankcí {#config}
-
-Všechna nastavení sankcí najdete na jedné obrazovce. Přepínače jsou tam seskupeny do dvou řádků, z nichž každý se nastavuje v okně přes „**Upravit**“: „**Možnosti synchronizace**“ ([karanténa Discordu](#discord-quarantine) a varování pro zprávy blokované AutoModem Discordu) a „**Nastavení viditelnosti**“ ([soukromí sankcí](#sanctions-privacy) a [zobrazování médií](#show-medias)). Řádek „**Úklid po sankcionovaném členovi**“ stejným způsobem určuje, co se po sankcionovaném členovi maže: [jeho zprávy](#ban-delete) a [jeho pozvánky](#delete-invites).
+## <BotIcon name="Settings" />Nastavení sankcí {#config}
 
 1. Použijte [příkaz `/settings`](../setup.md#settings).
 2. Otevřete záložku „**Moderace**“.
@@ -189,131 +214,128 @@ Všechna nastavení sankcí najdete na jedné obrazovce. Přepínače jsou tam s
 
 <Settings start="sanctions" />
 
+Všechna nastavení níže najdete na této obrazovce. Některá jsou sdružena do tří řádků, každý se nastavuje v okně přes „**Upravit**“:
+
+| Řádek | Co nastavuje |
+|---|---|
+| „**Možnosti synchronizace**“ | [Karanténa Discordu](#discord-quarantine) a [varování za zprávy blokované AutoModem](#automod-warn) |
+| „**Nastavení viditelnosti**“ | [Soukromí sankcí](#sanctions-privacy) a [zobrazení médií](#show-medias) |
+| „**Úklid po sankcionovaném členovi**“ | Mazání [jeho zpráv](#ban-delete) a [jeho pozvánek](#delete-invites) |
+
 ### Vypnutí sankcí {#disable}
 
-Systém sankcí na svém serveru můžete **úplně vypnout**. Když jsou sankce vypnuté, RaidProtect do historie už žádné sankce nezapisuje a související příkazy jsou nedostupné.
+**Systém sankcí můžete úplně vypnout.** RaidProtect pak do historie nezapisuje žádné sankce a související příkazy jsou nedostupné.
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Moderace**“.
-3. Klikněte na „**Nastavit**“ vedle „**Sankce**“.
-4. Klikněte na „**Vypnout**“ vpravo od nadpisu obrazovky (nebo na „**Zapnout**“, chcete-li je znovu zapnout).
+<SettingsPath to={['Moderace', 'Sankce']} />
 
-### Jail {#jail}
+Klikněte na „**Vypnout**“ vpravo od názvu obrazovky, nebo na „**Zapnout**“ pro opětovné zapnutí.
 
-Nastavte **Jail**, abyste zapnuli moderátorskou sankci přes roli, přísnější než běžný mute. Po nastavení tato role umožňuje izolovat člena s výrazně omezenými oprávněními a odemyká používání příkazů [`/jail`](./moderation.mdx#jail) a [`/tempjail`](./moderation.mdx#tempjail).
+### <BotIcon name="Block" />Jail {#jail}
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Moderace**“.
-3. Klikněte na „**Nastavit**“ vedle „**Sankce**“.
-4. Klikněte na „**Upravit**“ vedle „**Jail**“.
-5. Vyberte existující roli ve výběru, nebo klikněte na „**Vytvořit jeden za mě**“.
+**Jail** izoluje člena rolí s výrazně omezenými oprávněními. Je přísnější než běžný mute. Bez role Jail jsou příkazy [`/jail`](./moderation.mdx#jail) a [`/tempjail`](./moderation.mdx#tempjail) nedostupné.
+
+<SettingsPath to={['Moderace', 'Sankce', 'Jail']} />
+
+Klikněte na „**Upravit**“, poté vyberte existující roli ve výběru, nebo klikněte na „**Vytvořit jeden za mě**“.
 
 <Settings start="jail" />
 
-Tlačítko „**Vytvořit jeden za mě**“ otevře okno, ve kterém roli pojmenujete (ve výchozím stavu `Uvězněný`) a nastavíte **informační kanál** pro členy v jailu:
+Tlačítko „**Vytvořit jeden za mě**“ otevře okno, kde pojmenujete roli (ve výchozím stavu `Uvězněný`) a vyberete **informační kanál** pro členy v jailu:
 
 - **Vybrat existující kanál**: ponechá si svou stávající viditelnost.
 - **Vytvořit nový kanál** zadáním názvu (ve výchozím stavu `omezený-přístup`).
 
-Roli odebíráme oprávnění vidět kanály serveru. V informačním kanálu mohou členové v jailu číst zprávu a historii, ale nemohou psát, reagovat ani vytvářet vlákna. Tento kanál odpovídá vyhrazenému místu v [informačních panelech](./display.mdx), které nastavení Jailu spravuje automaticky.
+Roli odebíráme oprávnění vidět kanály serveru. V informačním kanálu mohou členové v jailu číst zprávu a historii, ale nemohou psát, reagovat ani vytvářet vlákna. Tento kanál odpovídá vyhrazenému místu v [informačních panelech](./display.mdx), které automaticky spravuje nastavení Jailu. Chcete-li ho později změnit, použijte tlačítko „**Upravit kanál**“ na obrazovce Jailu.
 
-:::info
-Pokud je role Jail už nastavená, můžete informační kanál změnit tlačítkem „**Upravit kanál**“ na obrazovce Jailu.
-:::
+Automatické moduly ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [falešní nahlašovatelé](./reports.md#bad-reporters)) nabízejí Jail i bez nastavené role, s poznámkou „**Nenastaveno, použije se Timeout**“: udělenou sankcí je pak timeout.
 
 :::warning
-Pokud role Jail ještě některé kanály zobrazuje, obrazovka Jailu je vypíše v rámečku: odepřete jí v těchto kanálech oprávnění `Zobrazit kanál`, nebo vytvořte novou roli přes „**Vytvořit jeden za mě**“. Dokud na roli Jail nebo Mute stojí aktivní sankce, nelze ji změnit: zrušte tyto sankce, nebo počkejte, až vyprší.
-:::
+Pokud role Jail stále vidí některé kanály, obrazovka Jailu je vypíše v rámečku: odeberte jí v těchto kanálech oprávnění `Zobrazit kanál`, nebo vytvořte novou roli přes „**Vytvořit jeden za mě**“.
 
-:::info
-Bez role Jail jsou příkazy `/jail` a `/tempjail` nedostupné. Automatické moduly ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [falešní nahlašovatelé](./reports.md#bad-reporters)) i tak nabízejí Jail a Mute, s poznámkou „**Nenastaveno, použije se Timeout**“: udělenou sankcí je pak timeout.
+Dokud na roli Jail nebo Mute stojí aktivní sankce, nelze ji změnit: tyto sankce zrušte, nebo počkejte, až vypršejí.
 :::
 
 #### Role při jailu {#jail-roles}
 
-Na obrazovce Jailu výběr „**Správa rolí při jailu**“ určuje, co RaidProtect udělá s rolemi člena, když je uvězněn. Dva režimy:
+<SettingsPath to={['Moderace', 'Sankce', 'Jail', 'Správa rolí při jailu']} />
+
+Tento výběr určuje, co RaidProtect udělá s rolemi člena, když je v jailu:
 
 - „**Přidat roli jailu**“ *(výchozí)*: člen si ponechá své role a přidá se role jailu.
-- „**Nahradit všechny role**“: po dobu uvěznění **odebereme členovi všechny role** a při propuštění mu je vrátíme. Je to přísnější a brání to tomu, aby role s výslovnými oprávněními obešla omezení role Jail.
+- „**Nahradit všechny role**“: **odebereme členovi všechny role** na dobu jailu a po propuštění mu je vrátíme. Je to přísnější: jiná role člena s výslovnými oprávněními už nemůže obejít omezení role Jail.
 
 #### Zámek na přezdívce {#jail-nickname}
 
-Zapněte „**Zámek na přezdívce**“ na obrazovce Jailu, abyste uvězněné členy poznali na první pohled: při jailu RaidProtect přidá 🔒 před přezdívku člena a při propuštění ho odebere. Nastavení je ve výchozím stavu vypnuté.
+<SettingsPath to={['Moderace', 'Sankce', 'Jail', 'Zámek na přezdívce']} />
+
+Díky tomuto nastavení na první pohled poznáte členy v jailu: při uvěznění RaidProtect přidá před přezdívku člena 🔒 a při propuštění ji odebere. Ve výchozím stavu je vypnuté.
 
 RaidProtect potřebuje oprávnění **Spravovat přezdívky** a jeho role musí být nad nejvyšší rolí člena. Přezdívku majitele serveru nelze změnit. Když zámek nelze nasadit nebo odebrat, RaidProtect uvede důvod.
 
-### Synchronizovaná karanténa Discordu {#discord-quarantine}
+### <BotIcon name="SanctionsQUARANTINE" />Synchronizovaná karanténa Discordu {#discord-quarantine}
 
-AutoMod Discordu může dát do karantény člena, jehož profil porušuje pravidlo (přezdívka, tag serveru). S tímto nastavením tuto karanténu sledujeme: člen dostane **roli jailu** a do historie se zapíše sankce **Karanténa** s důvodem podle toho, co AutoMod zablokoval (přezdívka na serveru, zobrazované jméno, uživatelské jméno nebo tag serveru). Člen z ní vyjde, jakmile Discord karanténu zruší.
+AutoMod Discordu může dát do karantény člena, jehož profil porušuje pravidlo (přezdívka, tag serveru). S tímto nastavením RaidProtect karanténu sleduje: člen dostane **roli jailu** a do historie se zapíše sankce **Karanténa**. Její důvod uvádí, co AutoMod zablokoval: přezdívku na serveru, zobrazované jméno, uživatelské jméno nebo tag serveru. Člen z ní vyjde, jakmile ji Discord zruší.
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Moderace**“.
-3. Klikněte na „**Nastavit**“ vedle „**Sankce**“.
-4. Klikněte na „**Upravit**“ vedle „**Možnosti synchronizace**“, poté zaškrtněte „**Synchronizovat karanténu**“ a potvrďte.
+<SettingsPath to={['Moderace', 'Sankce', 'Možnosti synchronizace']} />
 
-:::info
-Toto nastavení vyžaduje [roli Jail](#jail). Jeho vypnutí uvolní karantény, které nastavilo.
-:::
+Klikněte na „**Upravit**“, zaškrtněte „**Synchronizovat karanténu**“ a potvrďte. Nastavení vyžaduje [roli Jail](#jail). Jeho vypnutí uvolní karantény, které nastavilo.
 
-### Úklid po sankcionovaném členovi {#cleanup}
+### <BotIcon name="Trash" />Úklid po sankcionovaném členovi {#cleanup}
 
-Na obrazovce „**Sankce**“ klikněte na „**Upravit**“ vedle „**Úklid po sankcionovaném členovi**“. Okno, které se otevře, určuje, co RaidProtect po sankcionovaném členovi maže: jeho zprávy při banu a jeho pozvánky.
+<SettingsPath to={['Moderace', 'Sankce', 'Úklid po sankcionovaném členovi']} />
+
+Klikněte na „**Upravit**“. Okno, které se otevře, určuje, co RaidProtect po sankcionovaném členovi smaže: jeho zprávy při banu a jeho pozvánky.
 
 <SettingsModal name="sanctionsCleanup" />
 
 #### Zprávy smazané při banu {#ban-delete}
 
-Výběr „**Zprávy smazané při banu**“ určuje historii, která se ve výchozím stavu smaže, když moderátor zabanuje bez uvedení časového okna, bez ohledu na místo zadání: `/ban`, `?ban`, `/tempban`, ale také tlačítka banu na kartách a v nahlášeních (bez `--delete-messages`) a bany rozšířené na [propojené účty](./alt-accounts.md#modes). Automatických banů (anti-spam, HoneyPot…) se to netýká. Zvolte „**Žádné mazání**“ (výchozí), 1 hodinu, 6 hodin, 12 hodin, 1 den, 3 dny nebo 7 dní. Hodnota zadaná v příkazu má přednost.
+Výběr „**Zprávy smazané při banu**“ určuje, které zprávy se ve výchozím stavu smažou, když moderátor zabanuje bez zadané délky. Vyberte „**Žádné mazání**“ (výchozí), 1 hodinu, 6 hodin, 12 hodin, 1 den, 3 dny nebo 7 dní. Hodnota zadaná v příkazu má přednost.
+
+Platí všude, kde může moderátor banovat: `/ban`, `?ban`, `/tempban`, ale také tlačítka banu na kartách a nahlášeních (bez `--delete-messages`) a bany rozšířené na [propojené účty](./alt-accounts.md#modes). Automatické bany (anti-spam, HoneyPot…) se netýkají.
 
 #### Pozvánky sankcionovaného člena {#delete-invites}
 
 Zabanovaný nebo vyhozený člen si ponechá pozvánky, které vytvořil, a ty dál přivádějí lidi. RaidProtect je po udělení sankce může smazat. Dotkne se jen pozvánek vytvořených tímto členem a maže je tempem, které Discord dovolí. Log sankce uvádí počet smazaných pozvánek.
 
 - **Na vyžádání**: volba `delete-invites` u `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` a `/tempjail`, nebo políčko „**Smazat jeho pozvánky**“ v okně [Sankcionovat](./moderation.mdx#context-menu) z nabídky pravého kliknutí.
-- **Automaticky** <span className="badge-premium">Premium</span>: v okně zaškrtněte sankce, po nichž RaidProtect pozvánky smaže („**Ban**“, „**Softban**“, „**Vyhození**“, „**Jail**“). Počítá se i ban či vyhození provedené z Discordu. Ve výchozím stavu není zaškrtnutá žádná sankce. Bez Premium řádek ukazuje „**Jen na vyžádání (automaticky s premium)**“.
+- **Automaticky** <PremiumTag />: v okně zaškrtněte sankce, po kterých RaidProtect smaže pozvánky („**Ban**“, „**Softban**“, „**Vyhození**“, „**Jail**“). Počítá se i ban nebo vyhození provedené z Discordu. Ve výchozím stavu není zaškrtnutá žádná sankce. Bez Premium řádek zobrazuje „**Jen na vyžádání (automaticky s premium)**“.
 
 Volba příkazu a políčko v okně Sankcionovat mají přednost před tímto nastavením.
 
-:::info
 RaidProtect potřebuje oprávnění **Spravovat server**, aby mohl pozvánky číst a mazat. Bez něj to log sankce uvede.
-:::
 
-### Mute {#mute}
+### <BotIcon name="SanctionsMUTE" />Mute {#mute}
 
-Nastavte **roli Mute**, abyste u delších dob používali sankci přes roli místo timeoutu Discordu. Když doba mute překročí stanovený práh, bot členovi automaticky přidělí roli Mute místo udělení timeoutu Discordu.
+Timeout Discordu je omezen na 28 dní. Pro delší doby nastavte **roli Mute**: když délka mutu překročí [nastavený práh](#mute-threshold), bot dá členovi tuto roli místo timeoutu Discordu.
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Moderace**“.
-3. Klikněte na „**Nastavit**“ vedle „**Sankce**“.
-4. Klikněte na „**Upravit**“ vedle „**Mute**“.
-5. Vyberte existující roli ve výběru „**Role Mute**“, nebo klikněte na „**Vytvořit jeden za mě**“ (vytvoříme roli `Umlčený` a odebereme jí psaní ve všech kanálech).
+<SettingsPath to={['Moderace', 'Sankce', 'Mute']} />
+
+Klikněte na „**Upravit**“, poté vyberte existující roli ve výběru „**Role Mute**“, nebo klikněte na „**Vytvořit jeden za mě**“ (vytvoříme roli `Umlčený` a odebereme jí psaní ve všech kanálech).
+
+<Settings start="mute" />
 
 #### Práh Mute {#mute-threshold}
 
+<SettingsPath to={['Moderace', 'Sankce', 'Mute', 'Práh Mute']} />
+
 **Práh mute** se nastavuje na stejné obrazovce jako role. Určuje, od jaké doby bot používá roli Mute místo timeoutu Discordu.
 
-1. Na obrazovce Mute otevřete výběr „**Práh Mute**“.
-2. Zvolte „**Pořád**“, „**1 hodina**“ (výchozí), „**1 den**“, „**Prodloužený timeout (=28 dní)**“ nebo „**Vlastní hodnota**“ (od 0 do 28 dní, např. `3d 1h 15m`).
+Vyberte „**Pořád**“, „**1 hodina**“ (výchozí), „**1 den**“, „**Prodloužený timeout (=28 dní)**“ nebo „**Vlastní hodnota**“ (od 0 do 28 dní, například `3d 1h 15m`). „**Pořád**“ (hodnota 0) nikdy nepoužije timeout Discordu: každý mute jde přes roli.
 
-„**Pořád**“ (hodnota 0) timeout Discordu nepoužije nikdy: každý mute jde přes roli.
-
-:::info
-Limit 28 dní pro timeout stanovuje Discord. Nad tuto dobu se role Mute používá vždy, je-li nastavená. Volba `[--force-timeout]` [příkazu `/mute`](./moderation.mdx#timeout) vynutí timeout Discordu navzdory prahu.
-:::
+Po 28 dnech se role Mute použije vždy, pokud je nastavená. Volba `[--force-timeout]` [příkazu `/mute`](./moderation.mdx#timeout) vynutí timeout Discordu navzdory prahu.
 
 :::info
-**Timeouty udělené AutoModem Discordu** se automaticky převedou na mute přes roli, pokud jejich doba překročí nastavený práh, aby byly v souladu s vašimi ručními sankcemi.
+Práh platí pro **všechny timeouty**: od vašich moderátorů, od automatických ochran RaidProtectu ([anti-spam](./anti-spam.mdx), [Automod](./automod.md), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) i od AutoModu Discordu. Proto už tyto ochrany nenabízejí Mute zvlášť: zvolte timeout a nad prahem se z něj stane mute. Ochrana, která už je nastavená na Mute, si ho ponechá.
 :::
 
-### Soukromí sankcí {#sanctions-privacy}
+### <BotIcon name="Key" />Soukromí sankcí {#sanctions-privacy}
 
-Nastavte úroveň soukromí sankcí, abyste určili, k jakým informacím o **svých vlastních sankcích** mají členové přístup, přes příkaz [`/my-sanctions`](./utilities.mdx#my-sanctions) nebo tlačítko **Zobrazit mé sankce**.
+Vyberte, co mohou členové vidět o **svých vlastních sankcích**, příkazem [`/my-sanctions`](./utilities.mdx#my-sanctions) nebo tlačítkem **Zobrazit mé sankce**.
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Moderace**“.
-3. Klikněte na „**Nastavit**“ vedle „**Sankce**“.
-4. Klikněte na „**Upravit**“ vedle „**Nastavení viditelnosti**“.
-5. V okně zvolte požadovanou „**Úroveň přístupu**“:
+<SettingsPath to={['Moderace', 'Sankce', 'Nastavení viditelnosti', 'Úroveň přístupu']} />
+
+Klikněte na „**Upravit**“ a vyberte „**Úroveň přístupu**“:
 
 | **Úroveň**                           | **Popis**                                                                                           |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
@@ -324,97 +346,162 @@ Nastavte úroveň soukromí sankcí, abyste určili, k jakým informacím o **
 
 <SettingsModal name="sanctionsPrivacy" />
 
-:::note
-Bez ohledu na zvolenou úroveň **moderátoři mají k historii sankcí stále plný přístup** přes moderátorské nástroje.
-:::
+Bez ohledu na úroveň mají **moderátoři úplný přístup** k historii sankcí pomocí moderátorských nástrojů.
 
-### Zobrazování médií {#show-medias}
+### <BotIcon name="Display" />Zobrazení médií {#show-medias}
 
-Nastavte zobrazování médií v důvodech sankcí. Když je tato volba vypnutá (výchozí), odkazy s následujícími příponami se při zobrazení členům (přes [`/my-sanctions`](./utilities.mdx#my-sanctions) nebo oznámení o sankcích) z důvodů sankcí automaticky odstraní:
+Toto nastavení určuje, zda členové vidí v důvodu svých sankcí odkazy na obrázky a videa, přes [`/my-sanctions`](./utilities.mdx#my-sanctions) nebo v přijaté soukromé zprávě. Ve výchozím stavu je vypnuté: odkazy s těmito příponami se pak ze zobrazeného důvodu odstraní.
 
 `png`, `jpg`, `jpeg`, `gif`, `webp`, `webm`, `mp4`
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Moderace**“.
-3. Klikněte na „**Nastavit**“ vedle „**Sankce**“.
-4. Klikněte na „**Upravit**“ vedle „**Nastavení viditelnosti**“.
-5. Zaškrtněte nebo zrušte zaškrtnutí „**Zobrazovat obrázky z důvodu**“ a potvrďte.
+<SettingsPath to={['Moderace', 'Sankce', 'Nastavení viditelnosti']} />
 
-## ✨ Názvy sankcí <span className="badge-premium">Premium</span> {#custom-names}
+Klikněte na „**Upravit**“, zaškrtněte nebo zrušte „**Zobrazovat obrázky z důvodu**“ a potvrďte.
 
-S verzí [Premium](/cs/premium) můžete přizpůsobit název každého typu sankce slovníku svého serveru. Vlastní názvy nahradí výchozí názvy v lozích, vyhledávání a nabídkách. U každého typu můžete nastavit:
+## <BotIcon name="Warning" />Eskalace sankcí {#escalation}
 
-- **Název**: nahraďte výchozí název vlastním, nejvýše 32 znaků (např. „Varování“ → „Žlutá karta“).
-- **Sloveso**: určete sloveso použité ve zprávách, nejvýše 32 znaků (např. „dostal žlutou“). Když zůstane prázdné, použije se název.
-- **Režim soukromé zprávy**: zvolte znění soukromé zprávy zaslané sankcionovanému členovi:
-  - „Byl jste [sloveso]“ (výchozí)
-  - „Obdržel jste [název]“
+Když se členovi sankce nahromadí, eskalace uplatní tu další za vás. Například: při 3. varování timeout na hodinu a při 5. timeout na den. Každému z těchto kroků se říká **stupeň**.
 
-Přizpůsobit lze tyto typy sankcí: Ban, Softban, Zrušení banu, Vyhození, Jail, Propuštění z jailu, Timeout, Zrušení timeoutu, Mute, Zrušení mute a Varování.
+Eskalace je ve výchozím stavu vypnutá. Zapnete ji takto:
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Moderace**“.
-3. Klikněte na „**Nastavit**“ vedle „**Sankce**“.
-4. Klikněte na tlačítko „**Názvy sankcí**“.
-5. Ve výběru zvolte typ sankce, který chcete přizpůsobit, a v okně vyplňte název, sloveso a režim soukromé zprávy.
+<SettingsPath to={['Moderace', 'Zásady moderace']} />
+
+RaidProtect už nabízí stupně: ponechte je, upravte je, nebo je odeberte. Poté klikněte na „**Zapnout**“ vedle „**Eskalace sankcí**“.
+
+<Settings start="policies" />
+
+### Nastavení stupně {#escalation-steps}
+
+Klikněte na „**Přidat stupeň**“, nebo vyberte stupeň v nabídce „**Upravit nebo odebrat stupeň**“.
+
+| Nastavení | Co vybíráte |
+| --- | --- |
+| „**Počítaná sankce**“ | Varování, timeout, mute nebo jail. |
+| „**Počet sankcí**“ | Od 1 do 50. |
+| „**Udělená sankce**“ | Varování, timeout, jail, vyhození, softban nebo ban a poté délka, pokud ji sankce má. |
+| „**Započítávané období**“ | Období serveru, nebo vlastní období tohoto stupně <PremiumTag /> |
+
+Nic se nezmění, dokud nekliknete na „**Uložit**“.
+
+<Settings start="policiesStep" />
+
+:::info
+Chcete-li udělit **mute**, zvolte timeout delší než váš [práh mute](#mute-threshold): půjde pak přes roli Mute. Stupeň, který udílí jail, vyžaduje [roli Jail](#jail).
+:::
+
+### Které sankce se počítají {#escalation-counted}
+
+RaidProtect počítá sankce udělené vaším týmem, RaidProtectem a AutoModem během **započítávaného období**: ve výchozím stavu 30 dní, od 7 dnů do 1 roku. Sankce, která už vypršela, se stále počítá.
+
+Nepočítají se:
+
+- zrušená sankce;
+- sankce uplatněná stupněm;
+- sankce udělené při příchodu člena: [captcha](./captcha.md), [minimální stáří účtu](./onboarding.md#minage) a [Auto RaidMode](./raid-mode.md);
+- sankce rozšířená z [propojeného účtu](./alt-accounts.md).
+
+### Když je stupně dosaženo {#escalation-reached}
+
+- Stupeň se uplatní **jen jednou**, když člen dosáhne přesně tohoto počtu sankcí. Dál se pokračuje následujícím stupněm.
+- Pokud je dosaženo více stupňů najednou, uplatní se pouze ten nejtěžší.
+- Stupeň nikdy nezkrátí probíhající sankci.
+- [Log sankce](#logs) uvádí dosažený stupeň a sankce, které k němu vedly.
+
+### Limity {#escalation-limits}
+
+| | Zdarma | <span className="badge-premium">Premium</span> |
+| --- | --- | --- |
+| **Stupně** | 3 | 10 |
+| **Započítávané období** | Od 7 dnů do 1 roku, ze seznamu | Také vlastní, od 1 dne do 2 let |
+| **Vlastní období pro každý stupeň** | Ne | Ano |
+
+Pokud váš server přijde o Premium, stupně navíc a stupně s vlastním obdobím zůstanou uložené, ale přestanou se uplatňovat.
+
+## <BotIcon name="Language" />Názvy sankcí <span className="badge-premium">Premium</span> {#custom-names}
+
+<PremiumCard only compact>
+
+Přizpůsobte název každého typu sankce slovníku svého serveru. Vaše názvy nahradí výchozí v lozích, vyhledávání a nabídkách.
+
+<SettingsPath to={['Moderace', 'Sankce', 'Názvy sankcí']} />
+
+Vyberte typ sankce ve výběru a vyplňte okno:
+
+- **Název**: vámi zvolený název, nejvýše 32 znaků (například „Varování“ → „Žlutá karta“).
+- **Sloveso**: sloveso použité ve zprávách, nejvýše 32 znaků (například „ukartován(a)“). Pokud ho nevyplníte, použije se název.
+- **Režim soukromé zprávy**: znění soukromé zprávy sankcionovanému členovi, „Byl(a) jste [sloveso]“ (výchozí) nebo „Obdržel(a) jste [název]“.
+
+Přizpůsobit můžete: Ban, Softban, Zrušení banu, Vyhození, Jail, Propuštění z jailu, Timeout, Zrušení timeoutu, Mute, Zrušení mute a Varování.
+
+Nechte pole prázdná, aby se typ sankce vrátil ke svému výchozímu názvu. Tlačítko „**Obnovit vše**“ vrátí všechny názvy na začátek.
+
+Tlačítka „**Exportovat**“ a „**Importovat**“ uloží vaše názvy do souboru JSON a poté je vloží zpět (pole „**Vložte obsah JSON**“), například pro převzetí na jiný server.
+
+</PremiumCard>
 
 <Settings start="sanctionNames" />
 
-Tlačítka „**Exportovat**“ a „**Importovat**“ na obrazovce umožňují uložit vaše názvy do souboru JSON a pak je znovu vložit (pole „**Vložte obsah JSON**“), například pro převzetí na jiný server.
+## <BotIcon name="Support" />Odkaz na odvolání <span className="badge-premium">Premium</span> {#appeal}
 
-:::tip
-Nechte pole prázdná, aby se typ sankce vrátil ke svému výchozímu názvu. Tlačítko „**Obnovit vše**“ vrátí všechny názvy na začátek.
-:::
-
-## 📨 Odkaz na odvolání <span className="badge-premium">Premium</span> {#appeal}
+<PremiumCard only compact>
 
 **Odkaz na odvolání** umožňuje sankcionovaným členům sankci napadnout: tlačítko s vaším odkazem se přidá do soukromých zpráv u všech sankcí kromě varování.
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Moderace**“.
-3. Klikněte na „**Nastavit**“ vedle „**Sankce**“.
-4. Klikněte na tlačítko „**Odkaz na odvolání**“.
-5. Vložte svůj odkaz do okna, nebo pole vyprázdněte, aby se odkaz odebral.
+<SettingsPath to={['Moderace', 'Sankce', 'Odkaz na odvolání']} />
 
-Podporované platformy: Discord, Google Forms, appeal.gg, Appy, DraftBot a FlaviBot.
+Vložte odkaz do okna, nebo pole vyprázdněte, abyste ho odebrali.
 
-:::info
-Tlačítko „**Odkaz na odvolání**“ se zobrazuje jen na serverech s [Premium](/cs/premium).
-:::
+</PremiumCard>
 
-## 🔗 Dvojité účty {#alt}
+## <BotIcon name="User" />Duplicitní účty {#alt}
 
-S Identity Update (v experimentu, už v betě) lze účty, které používá tatáž osoba, propojit příkazem `/alt`: zabanování jednoho zabanuje i ostatní a každá sankce se podle vašeho nastavení rozšíří na celou skupinu. Vše je vysvětleno na stránce [Dvojité účty](./alt-accounts.md).
+<FeatureCard experiment icon="User" to="/docs/features/alt-accounts">
 
-## 📊 Logy sankcí {#logs}
+S **Identity Update**, vyhrazenou serverům <PremiumTag />, propojíte příkazem `/alt` účty téže osoby: zabanování jednoho zabanuje i ostatní a každá sankce se rozšíří na skupinu podle vašeho nastavení.
 
-Pro lepší přehlednost můžete nastavit kanál logů věnovaný přímo sankcím, oddělený od vašich obecných logů.
+</FeatureCard>
+
+## <BotIcon name="Logs" />Logy sankcí {#logs}
+
+Každá sankce zanechá stopu v logech. Můžete vyhradit kanál logům sankcí, oddělený od obecných logů.
 
 ![Snímek obrazovky logu sankce](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs.webp)
 
 ### Nastavení kanálu logů sankcí {#config-logs}
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Moderace**“.
-3. Klikněte na „**Nastavit**“ vedle „**Sankce**“.
-4. Klikněte na „**Upravit**“ vedle „**Logy**“.
-5. Vyberte kanál, do kterého se budou logy sankcí posílat, nebo použijte tlačítko „**Vytvořit jeden za mě**“.
+<SettingsPath to={['Moderace', 'Sankce', 'Logy']} />
 
-Totéž nastavení najdete spolu s ostatními kanály logů na obrazovce „**Logy RaidProtectu**“ záložky „**Nástroje**“ (viz [moderátorské logy](./moderation.mdx#logs)). Bez vyhrazeného kanálu jdou logy sankcí do obecného kanálu logů.
+Klikněte na „**Upravit**“, poté vyberte kanál, nebo použijte tlačítko „**Vytvořit jeden za mě**“. Bez vyhrazeného kanálu jdou logy sankcí do obecného kanálu logů.
 
-:::note
-Přepínač „**Pasivní moderátorské logy**“ (ve výchozím stavu zapnutý) určuje, zda RaidProtect zapisuje i akce provedené bez použití bota (ban z Discordu, AutoMod Discordu…).
-:::
+Stejné nastavení najdete spolu s dalšími kanály logů na obrazovce „**Logy RaidProtectu**“ v záložce „**Nástroje**“ (viz [moderátorské logy](./moderation.mdx#logs)). Na této obrazovce přepínač „**Pasivní moderátorské logy**“ (ve výchozím stavu zapnutý) určuje, zda RaidProtect zapisuje i akce provedené mimo bota (ban z Discordu, AutoMod Discordu…).
 
 ### Logika barev {#logs-color}
 
-![Nastavení logů sankcí](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs-color.webp)
+Barva ikony určuje typ akce: červená pro trvalou sankci, oranžová pro dočasnou, žlutá pro jednorázovou akci, zelená pro zrušenou sankci, fialová pro hromadnou akci.
 
-## 📦 Import a export sankcí {#import-export}
+<SanctionColors />
 
-RaidProtect vám umožňuje importovat nebo exportovat historii sankcí vašeho serveru. Tlačítka „**Exportovat**“ a „**Importovat**“ na obrazovce Sankcí vás odkážou na náš [server podpory](https://raidprotect.bot/discord): kontaktujte nás a uveďte pozvánku na svůj server a při importu také moderátorského bota či boty, které jste používali.
+## <BotIcon name="Changelog" />Import a export sankcí {#import-export}
+
+Historii sankcí svého serveru můžete importovat nebo exportovat, například pokud jste používali jiného moderátorského bota. Tlačítka „**Exportovat**“ a „**Importovat**“ na obrazovce Sankce vás odkážou na náš [server podpory](https://raidprotect.bot/discord): napište nám s pozvánkou na svůj server a u importu uveďte bota nebo boty, které jste používali.
 
 ## Často kladené dotazy {#faq}
+
+### Jak zobrazit historii sankcí člena na Discordu?
+
+Použijte `/sanctions search` s členem v možnosti `[user]`: zobrazí se všechny jeho sankce s důvodem a stavem. Pro rychlý přehled s posledními sankcemi a poznámkou týmu použijte raději [`/modview`](./moderation.mdx#modview).
+
+### Jak smazat varování (warn) na Discordu?
+
+Zjistěte jeho identifikátor příkazem `/sanctions search` a pak spusťte [`/sanctions delete`](#delete) s tímto identifikátorem. Smazání je trvalé a jeho důvod se zapíše do logů.
+
+### Jak automaticky sankcionovat člena po několika varováních?
+
+Zapněte [eskalaci sankcí](#escalation) a nastavte stupeň: například timeout na hodinu při 3. varování. Sankce se uplatní sama, když člen dosáhne tohoto počtu. Eskalace je ve výchozím stavu vypnutá.
+
+### Je historie sankcí zdarma?
+
+Ano. Zaznamenávání, vyhledávání, úpravy a eskalace až do 3 stupňů jsou zdarma. [Premium](/premium) přidává vlastní názvy sankcí, odkaz na odvolání, automatické mazání pozvánek, více stupňů a statistiky až pro 100 000 sankcí.
 
 ### Proč je příkaz /jail nedostupný?
 
@@ -430,4 +517,4 @@ Ano, pokud [soukromí sankcí](#sanctions-privacy) nastavíte na jinou úroveň 
 
 ### Počítají se zprávy blokované AutoModem Discordu jako sankce?
 
-Ano, ve výchozím stavu: každá zablokovaná zpráva vytvoří tiché varování jménem „**Discord Automod**“, pokud pravidlo už samo neuděluje timeout nebo pokud člen ve stejnou chvíli nedostane těžší sankci. Toto varování můžete vypnout v `/settings`, záložka „**Moderace**“, „**Sankce**“, „**Možnosti synchronizace**“: „**Upravit**“ a poté zrušte zaškrtnutí „**Varovat autora blokované zprávy**“. Tato varování se zapisují do logů, jen když jsou zapnuté pasivní moderátorské logy.
+Ano, ve výchozím stavu: každá blokovaná zpráva vytvoří tiché varování jménem „**Discord Automod**“, pokud pravidlo už samo neuděluje timeout nebo pokud člen zároveň nedostane těžší sankci. Toto varování můžete vypnout v `/settings`, záložka „**Moderace**“, „**Sankce**“, „**Možnosti synchronizace**“: „**Upravit**“, poté zrušte zaškrtnutí „**Varovat autora blokované zprávy**“. Tyto varování se zapisují do logů jen tehdy, když jsou zapnuté pasivní moderátorské logy.

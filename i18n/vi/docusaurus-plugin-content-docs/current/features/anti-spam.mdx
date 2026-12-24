@@ -1,6 +1,7 @@
 ---
-title: Chống spam
-description: "Chống spam của RaidProtect tự động phát hiện và xử phạt spam trên máy chủ Discord của bạn: flood, liên kết, lượt nhắc đến, selfbot và spam nhiều kênh."
+title: "Chống spam Discord: chặn spam tự động"
+sidebar_label: Chống spam
+description: "Chống spam của RaidProtect tự xử phạt spam trên máy chủ Discord của bạn: flood, liên kết, nhắc đến, selfbot. Thiết lập, hình phạt và ngoại lệ."
 ---
 
 import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
@@ -10,36 +11,45 @@ import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+Chỉ một tài khoản [spam](/learn/spam-discord) cũng có thể nhấn chìm một kênh Discord trong vài giây: tin nhắn dồn dập, sao chép dán, liên kết, nhắc đến hàng loạt. **Chống spam** của RaidProtect phát hiện tài khoản đó và tự xử phạt, không cần người kiểm duyệt ra tay. Nó cũng nhận ra [selfbot](/learn/self-bot) và spam trải trên nhiều kênh.
+
 <AntiSpamMockup />
 
-**Chống spam** của RaidProtect tự động phát hiện và xử phạt [spam](/vi/learn/spam-discord) trên máy chủ Discord của bạn: tin nhắn dồn dập, màn hình bị tràn ngập, sao chép dán, liên kết, nhắc đến hàng loạt, [selfbot](/vi/learn/self-bot) và spam trải rộng trên nhiều kênh. Sau khi bật, nó lo mọi thứ mà không cần người kiểm duyệt phải can thiệp.
+<InBrief>
 
-## ❓ Chống spam hoạt động thế nào? {#working}
+- <BotIcon name="AntispamWhite" />**Công dụng:** xử phạt thành viên gửi quá nhiều tin nhắn, hoặc tạo quá nhiều luồng hay lời mời.
+- <BotIcon name="Time" />**Mặc định:** tắt. Khi bật, nó dùng [mẫu Tiêu chuẩn](#presets).
+- <BotIcon name="Settings" />**Nơi thiết lập:** <SettingsPath to={['Bảo vệ', 'Chống spam']} />
 
-Chúng tôi phân tích từng tin nhắn bằng cách so sánh nó với các tin nhắn gần đây của tác giả.
+</InBrief>
 
-- **Mười trình kích hoạt**: mỗi loại spam có trình kích hoạt riêng (spam, flood, tệp, trùng lặp, liên kết, lượt nhắc đến, selfbot, lệnh bên ngoài, tin nhắn bị AutoMod chặn, nhiều kênh). Chi tiết nằm trong [bảng các trình kích hoạt](#triggers).
-- **Bốn nhóm**: các trình kích hoạt được gom theo bản chất (**Quá mức**, **Spam**, **Tự động** và **Spam nhiều kênh**), giúp chỉnh hình phạt chỉ với vài cú nhấp.
-- **Hình phạt nặng nhất được áp dụng**: khi một vụ spam vượt qua nhiều trình kích hoạt cùng lúc, chúng tôi áp dụng hình phạt mạnh nhất.
-- **Lý do rõ ràng**: lý do của hình phạt cho biết loại spam đã bị phát hiện.
-- **Nhật ký**: mỗi hình phạt được gửi vào kênh nhật ký của bạn kèm các tin nhắn đã xóa (xem [nhật ký](#logs)).
+## <BotIcon name="AntispamWhite" />Chống spam hoạt động thế nào? {#working}
 
-Chống spam **bị tắt theo mặc định**. Nó được bật trong lúc chạy [lệnh `/setup`](../setup.md) nếu bạn đánh dấu chọn, hoặc bất cứ lúc nào từ `/settings`.
+Một tin nhắn đơn lẻ không phải spam: điều quan trọng là sự lặp lại. Vì vậy chúng tôi so sánh mỗi tin nhắn với các tin nhắn gần đây của chính người gửi.
 
-## 🛡️ Cấu hình chống spam {#config}
+1. **Nhận ra loại spam.** Mười trình kích hoạt, mỗi cái theo dõi một loại spam: quá nhiều tin nhắn, liên kết, nhắc đến, tin nhắn sao chép… Chi tiết nằm trong [bảng trình kích hoạt](#triggers).
+2. **Chọn hình phạt.** Các trình kích hoạt được gom thành bốn nhóm (**Quá mức**, **Spam**, **Tự động** và **Spam nhiều kênh**), mỗi nhóm có hình phạt riêng. Nếu một đợt spam chạm nhiều trình kích hoạt cùng lúc, hình phạt nặng nhất được áp dụng.
+3. **Xử phạt thành viên.** Lý do của hình phạt cho biết loại spam được phát hiện.
+4. **Báo cho bạn.** Hình phạt được gửi vào [kênh nhật ký](#logs) của bạn cùng các tin nhắn đã xóa.
 
-Chống spam nằm trong thẻ “**Bảo vệ**” của `/settings`. Màn hình của nó là một menu, với một mục cho mỗi loại spam:
+## <BotIcon name="Settings" />Thiết lập chống spam {#config}
 
-- “**Tin nhắn**”: spam trong các kênh (flood, trùng lặp, liên kết, nhắc đến, selfbot…). Màn hình của mục này gom công tắc, các hình phạt, mẫu có sẵn, thời lượng mặc định, tin nhắn công khai về hình phạt và phần mô phỏng.
-- “**Luồng và bài đăng**”: tạo hàng loạt luồng và bài đăng diễn đàn (xem [Chống spam luồng](#threads)).
-- “**Lời mời**”: tạo hàng loạt lời mời (xem [Chống spam lời mời](#invites)).
-- “**Lượt vào**”: lượng lớn thành viên vào cùng lúc do [Auto RaidMode](./raid-mode.md) xử lý, và nút của mục này sẽ mở nó.
+Màn hình chống spam là một menu, mỗi loại spam một mục:
 
-Bên dưới các mục, “**Bỏ qua**” gom các kênh, vai trò và thành viên mà không chống spam nào trong menu giám sát.
+| Mục | Điều được theo dõi |
+|---|---|
+| “**Tin nhắn**” | Spam trong các kênh: flood, tin nhắn trùng lặp, liên kết, nhắc đến, selfbot… |
+| “**Luồng và bài đăng**” | Việc tạo luồng và bài đăng diễn đàn dồn dập (xem [Chống spam luồng](#threads)). |
+| “**Lời mời**” | Việc tạo lời mời dồn dập (xem [Chống spam lời mời](#invites)). |
+| “**Thành viên mới**” | Lượng người vào ồ ạt. Nút này mở [Auto RaidMode](./raid-mode.md), nơi xử lý việc đó. |
+
+Bên dưới các mục, “**Bỏ qua**” gom các [kênh, vai trò và thành viên](#ignore) mà không chống spam nào trong menu theo dõi.
 
 <Settings start="antispam" />
 
 ### Bật hoặc tắt chống spam {#toggle}
+
+Bạn có thể đánh dấu chống spam trong [lệnh `/setup`](../setup.md), hoặc bật nó bất cứ lúc nào:
 
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Bảo vệ**”.
@@ -47,9 +57,17 @@ Bên dưới các mục, “**Bỏ qua**” gom các kênh, vai trò và thành 
 4. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**”.
 5. Nhấp vào “**Bật**” (hoặc “**Tắt**”) ở phía trên bên phải màn hình.
 
+Màn hình “**Tin nhắn**” gồm công tắc, các hình phạt, mẫu có sẵn, thời lượng mặc định, tin nhắn công khai về hình phạt và phần mô phỏng.
+
+:::warning Quyền cần thiết
+Chống spam không xử phạt ai nếu RaidProtect không có đồng thời các quyền `Cấm thành viên`, `Đuổi thành viên` và `Loại trừ tạm thời thành viên`.
+:::
+
 ### Chọn một mẫu có sẵn {#presets}
 
-Cách đơn giản nhất để chỉnh chống spam là chọn một **mẫu có sẵn**. Nó đặt một lần hình phạt của từng nhóm:
+<SettingsPath to={['Bảo vệ', 'Chống spam', 'Tin nhắn', 'Chọn một mẫu có sẵn']} />
+
+Một **mẫu có sẵn** đặt hình phạt của từng nhóm chỉ trong một lần. Đây là cách đơn giản nhất để thiết lập chống spam:
 
 | Mẫu có sẵn | Quá mức | Spam | Tự động | Spam nhiều kênh |
 |---|---|---|---|---|
@@ -57,51 +75,41 @@ Cách đơn giản nhất để chỉnh chống spam là chọn một **mẫu c�
 | **Tiêu chuẩn** *(mặc định)* | Timeout | Timeout | Jail | Jail |
 | **Nghiêm ngặt** *(không khuyến nghị)* | Softban | Cấm | Cấm | Cấm |
 
-Mẫu **Nhẹ** không bao giờ đuổi hay cấm: tối đa chỉ là một timeout hoặc jail.
+**Nhẹ** và **Tiêu chuẩn** giữ thành viên lại mà không đuổi họ: nếu chống spam nhầm, họ không mất chỗ trên máy chủ. Jail mà chưa cấu hình vai trò sẽ thành Timeout.
 
-Theo mặc định, RaidProtect giữ thành viên lại mà không đuổi họ đi: một trường hợp dương tính giả không khiến họ mất chỗ trên máy chủ. Một Jail chưa có vai trò được cấu hình sẽ trở thành Timeout. Máy chủ đã chọn hình phạt riêng thì giữ nguyên, và các máy chủ đang dùng Nghiêm ngặt giữ việc cấm các tài khoản tự động.
-
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Bảo vệ**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**”.
-5. Chọn một mẫu trong bộ chọn “**Chọn một mẫu có sẵn**”.
+Máy chủ đã chọn hình phạt riêng thì giữ nguyên, và các máy chủ đang dùng Nghiêm ngặt vẫn giữ việc cấm các tài khoản tự động.
 
 Bộ chọn hiển thị “**Tùy chỉnh**” khi các thiết lập của bạn không khớp với mẫu nào. Trong trường hợp đó, áp dụng một mẫu sẽ ghi đè các thiết lập của bạn: chúng tôi yêu cầu bạn xác nhận bằng cách đánh dấu “**Tôi đã hiểu, áp dụng mẫu**”. Các thời lượng riêng của một số trình kích hoạt khi đó sẽ trở về [thời lượng mặc định](#duration).
 
 <SettingsModal name="antispamPreset" />
 
-### Quản lý các kênh, vai trò và thành viên được bỏ qua {#ignore}
+### Bỏ qua một kênh, vai trò hoặc thành viên {#ignore}
 
-Bạn có thể loại một số kênh, vai trò hoặc thành viên khỏi việc giám sát của chống spam.
+<SettingsPath to={['Bảo vệ', 'Chống spam', 'Bỏ qua']} />
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Bảo vệ**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Bên dưới “**Bỏ qua**”, chọn các trường hợp miễn trừ trong các bộ chọn “**Kênh được bỏ qua**”, “**Vai trò được bỏ qua**” và “**Thành viên được bỏ qua**” (tối đa 25 cho mỗi bộ chọn).
+Chọn các ngoại lệ trong các bộ chọn “**Kênh được bỏ qua**”, “**Vai trò được bỏ qua**” và “**Thành viên được bỏ qua**” (tối đa 25 mỗi loại).
 
 Bộ chọn kênh chấp nhận cả **danh mục** (khi đó tất cả kênh của chúng đều được bỏ qua), cũng như kênh thoại, kênh sân khấu và diễn đàn. Các luồng theo kênh cha của chúng.
 
-:::info Ai được bỏ qua tự động?
-- Các kênh có tên chứa “**spam**” (với một luồng, tên của kênh cha mới được tính). Công tắc “**Bỏ qua các kênh « spam »**”, bên dưới “**Bỏ qua**”, cho phép giám sát cả các kênh này.
-- Các thành viên mà RaidProtect không thể kiểm duyệt (vai trò cao hơn vai trò của nó).
-- **Đội ngũ** (quyền `Quản trị viên`, `Quản lý máy chủ` hoặc `Quản lý tin nhắn`), **chừng nào chưa có vai trò hay thành viên nào bị bỏ qua**. Ngay khi bạn thêm một vai trò hoặc thành viên vào danh sách, chỉ danh sách đó được tính: các thành viên đội ngũ không có trong đó khi đó có thể bị xử phạt. Một dòng bên dưới các bộ chọn cho biết trường hợp nào đang được áp dụng.
+RaidProtect mặc định bỏ qua:
+
+- **Các kênh có tên chứa “spam”.** Với một luồng, tên kênh cha được dùng. Công tắc “**Bỏ qua các kênh “spam”**”, trong “**Bỏ qua**”, cho phép theo dõi cả những kênh này.
+- **Các thành viên RaidProtect không thể kiểm duyệt**, vì vai trò của họ cao hơn vai trò của bot.
+- **Đội ngũ quản lý** (quyền `Quản trị viên`, `Quản lý máy chủ` hoặc `Quản lý tin nhắn`), chừng nào bạn chưa bỏ qua vai trò hay thành viên nào.
+
+:::warning Đội ngũ của bạn có thể bị xử phạt
+Ngay khi bạn thêm một vai trò hoặc thành viên vào danh sách, chỉ danh sách đó được tính: các thành viên đội ngũ không có trong đó có thể bị xử phạt. Một dòng bên dưới các bộ chọn cho biết trường hợp nào đang áp dụng.
 :::
 
-### Cấu hình hình phạt theo trình kích hoạt {#triggers}
+### Chọn hình phạt cho từng loại spam {#triggers}
 
-Chi tiết các hình phạt được mở từ màn hình “**Tin nhắn**”.
+<SettingsPath to={['Bảo vệ', 'Chống spam', 'Tin nhắn', 'Hình phạt']} />
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Bảo vệ**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**”.
-5. Nhấp vào “**Xem chi tiết**” ở bên phải “**Hình phạt**”.
-6. Nhấp vào “**Chỉnh sửa**” bên cạnh nhóm cần chỉnh, rồi chọn “**Hình phạt**” và, nếu cần, “**Thời lượng**”.
+Nhấp “**Xem chi tiết**” ở bên phải “**Hình phạt**”, rồi “**Chỉnh sửa**” cạnh nhóm cần chỉnh. Chọn “**Hình phạt**” và, nếu cần, “**Thời lượng**”. Để đặt lại mọi hình phạt về mặc định, nhấp “**Đặt lại**” ở góc trên bên phải của màn hình này.
 
 <Settings start="antispamSanctions" />
 
-Mỗi nhóm gom các trình kích hoạt cùng bản chất. Dưới đây là các trình kích hoạt mà chúng tôi phát hiện, với hình phạt mặc định (mẫu **Tiêu chuẩn**):
+Mỗi nhóm gom các trình kích hoạt cùng bản chất. Dưới đây là những gì chúng tôi phát hiện, với hình phạt mặc định (mẫu **Tiêu chuẩn**):
 
 | Nhóm | Trình kích hoạt | Điều được phát hiện | Hình phạt mặc định |
 |---|---|---|---|
@@ -111,42 +119,34 @@ Mỗi nhóm gom các trình kích hoạt cùng bản chất. Dưới đây là c
 | **Spam** | Spam trùng lặp | Tin nhắn sao chép dán hoặc gần như giống hệt | Timeout |
 | **Spam** | Spam liên kết | Gửi hàng loạt liên kết (một lời mời Discord được tính là một liên kết, kể cả khi không có `https://`; nhiều phần của cùng một trang chỉ được tính một lần; các liên kết Discord khác và GIF không được tính) | Timeout |
 | **Spam** | Spam nhắc đến | Nhắc đến hàng loạt | Timeout |
-| **Tự động** | Spam bằng selfbot | Dùng [selfbot](/vi/learn/self-bot) để spam | Jail |
-| **Tự động** | Spam lệnh bên ngoài | Dùng [lệnh bên ngoài](/vi/learn/server-raidable) để spam | Jail |
+| **Tự động** | Spam bằng selfbot | Dùng [selfbot](/learn/self-bot) để spam | Jail |
+| **Tự động** | Spam lệnh bên ngoài | Dùng [lệnh bên ngoài](/learn/server-raidable) để spam | Jail |
 | **Tự động** | Spam tin nhắn bị chặn (AutoMod) | Các tin nhắn lặp lại bị [AutoMod của Discord](#automod) chặn | Jail |
 | *(riêng)* | Spam nhiều kênh | Cùng một tin nhắn được đăng trong nhiều kênh trong thời gian ngắn | Jail |
 
-:::info Spam nhiều kênh
-**Spam nhiều kênh** có điểm đặc biệt: hình phạt của nó thay thế hình phạt của trình kích hoạt ban đầu khi spam lan sang nhiều kênh, chỉ khi nó nghiêm khắc hơn. Tắt nó cũng tắt toàn bộ việc giám sát ở quy mô máy chủ.
-:::
+**Spam nhiều kênh** là trường hợp đặc biệt: khi spam lan sang nhiều kênh, hình phạt của nó thay cho hình phạt của trình kích hoạt ban đầu, chỉ khi nó nặng hơn. Tắt nó cũng tắt toàn bộ việc theo dõi ở quy mô máy chủ.
 
-Dưới đây là **[các hình phạt khả dụng](/vi/learn/discord-sanctions)** cho mỗi nhóm hoặc trình kích hoạt:
+Đây là các [hình phạt có sẵn](/learn/discord-sanctions) cho từng nhóm hoặc trình kích hoạt:
 
-- **Cảnh cáo (Warn)**: gửi một cảnh cáo cho thành viên.
-- **Timeout**: làm thành viên bị tắt tiếng trong một khoảng thời gian xác định (tối đa 28 ngày, giới hạn của Discord).
-- **Mute**: cấp [vai trò Mute](./sanctions.mdx#mute) đã được cấu hình trên máy chủ của bạn.
-- **Jail**: cấp [vai trò Jail](./sanctions.mdx#jail) đã được cấu hình trên máy chủ của bạn.
-- **Đuổi (Kick)**: đuổi thành viên khỏi máy chủ.
-- **Softban**: cấm rồi bỏ cấm thành viên ngay lập tức, nhờ đó các tin nhắn của họ bị xóa.
-- **Cấm (Ban)**: cấm thành viên.
-- **Tắt**: tắt hoàn toàn trình kích hoạt, không có hình phạt nào được áp dụng.
+| Hình phạt | Điều xảy ra với thành viên |
+|---|---|
+| **Cảnh cáo (Warn)** | Họ nhận một cảnh cáo. |
+| **Timeout** | Họ bị mute trong một khoảng thời gian định sẵn. Nếu máy chủ của bạn có [vai trò Mute](./sanctions.mdx#mute), timeout dài hơn [ngưỡng mute](./sanctions.mdx#mute-threshold) sẽ dùng vai trò này. Nếu không có vai trò đó, Discord giới hạn ở 28 ngày. |
+| **Jail** | Họ nhận [vai trò Jail](./sanctions.mdx#jail) đã cấu hình trên máy chủ của bạn. |
+| **Đuổi (Kick)** | Họ bị đuổi khỏi máy chủ. |
+| **Softban** | Họ bị cấm rồi được gỡ cấm ngay lập tức, nên tin nhắn của họ bị xóa. |
+| **Cấm (Ban)** | Họ bị cấm. |
+| **Tắt** | Không có gì: trình kích hoạt bị tắt hoàn toàn. |
 
 :::info
-Một **Jail** hoặc **Mute** chưa có vai trò được cấu hình sẽ trở thành **Timeout**: màn hình cho biết điều này bằng “**→ Timeout**”. Hãy nhớ chỉnh các vai trò này trong thẻ “**Kiểm duyệt**”, mô-đun “**Hình phạt**”.
+Khi **Jail** thành **Timeout** vì chưa cấu hình vai trò, màn hình sẽ hiện “**→ Timeout**”. Hãy thiết lập vai trò này trong thẻ “**Kiểm duyệt**”, mô-đun “**Hình phạt**”.
 :::
-
-Để đặt lại mọi hình phạt về mặc định, nhấp vào “**Đặt lại**” ở phía trên bên phải màn hình hình phạt.
 
 #### Chế độ nâng cao: chỉnh từng trình kích hoạt {#advanced}
 
-Nếu bạn muốn một hình phạt khác cho riêng một trình kích hoạt (ví dụ cấm spam liên kết nhưng giữ Softban cho lượt nhắc đến), hãy chuyển sang chế độ nâng cao.
+<SettingsPath to={['Bảo vệ', 'Chống spam', 'Tin nhắn', 'Hình phạt', 'Chế độ nâng cao']} />
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Bảo vệ**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**”.
-5. Nhấp vào “**Xem chi tiết**”, rồi vào “**Chế độ nâng cao**”.
-6. Chọn một hoặc nhiều trình kích hoạt trong “**Chọn các trình kích hoạt cần chỉnh sửa**”, rồi chỉnh hình phạt và thời lượng của chúng.
+Bạn muốn một hình phạt khác cho riêng một trình kích hoạt, ví dụ cấm spam liên kết nhưng giữ Softban cho nhắc đến? Nhấp “**Xem chi tiết**”, rồi “**Chế độ nâng cao**”. Chọn một hoặc nhiều trình kích hoạt trong “**Chọn các trình kích hoạt cần chỉnh sửa**”, rồi đặt hình phạt và thời lượng của chúng.
 
 <SettingsModal name="antispamFamily" />
 
@@ -154,129 +154,113 @@ Chế độ nâng cao vẫn được hiển thị chừng nào một nhóm còn 
 
 #### Thời lượng của hình phạt {#duration}
 
-Các hình phạt có thời lượng (mute, timeout, jail) dùng **thời lượng mặc định**, được đặt là 1 giờ. Bạn có thể đổi nó cho toàn bộ chống spam, hoặc đặt một thời lượng riêng cho một nhóm hay một trình kích hoạt.
+<SettingsPath to={['Bảo vệ', 'Chống spam', 'Tin nhắn', 'Thời lượng mặc định']} />
 
-**Thời lượng mặc định:**
+Timeout và jail dùng **thời lượng mặc định**, là 1 giờ. Để đổi thời lượng này cho toàn bộ chống spam, chọn Vĩnh viễn, 5 phút, 1 giờ hoặc 1 ngày, hoặc “**Giá trị tùy chỉnh**” để nhập giá trị của bạn (ví dụ `30m`, `2h`, `7d`).
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Bảo vệ**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**”.
-5. Chọn một thời lượng trong bộ chọn “**Thời lượng mặc định**” (Vĩnh viễn, 5 phút, 1 giờ hoặc 1 ngày), hoặc “**Giá trị tùy chỉnh**” để nhập thời lượng của riêng bạn (ví dụ `30m`, `2h`, `7d`).
+Để đặt một **thời lượng riêng cho một nhóm hoặc một trình kích hoạt**, chọn một “**Thời lượng**” trong cửa sổ mở bởi “**Chỉnh sửa**” (hoặc bởi chế độ nâng cao), hoặc nhập một “**Thời lượng tùy chỉnh**”. Tùy chọn “**Mặc định (thời lượng chung)**” quay về thời lượng mặc định.
 
-**Thời lượng riêng cho một nhóm hoặc một trình kích hoạt:** trong cửa sổ mở bởi “**Chỉnh sửa**” (hoặc bởi chế độ nâng cao), chọn một “**Thời lượng**”, hoặc nhập một “**Thời lượng tùy chỉnh**”. Tùy chọn “**Mặc định (thời lượng chung)**” quay về thời lượng mặc định.
-
-:::info
-- Một thời lượng tùy chỉnh phải **tối thiểu 1 phút**.
-- “**Vĩnh viễn**” trên một Timeout được đưa về 28 ngày, mức tối đa Discord cho phép.
+- Thời lượng tùy chỉnh phải **tối thiểu 1 phút**.
+- “**Vĩnh viễn**” với Timeout sẽ được đưa về 28 ngày, mức tối đa Discord cho phép, trừ khi đã cấu hình [vai trò Mute](./sanctions.mdx#mute-threshold): khi đó vai trò này sẽ đảm nhận.
 - Thời lượng bị bỏ qua với các hình phạt không có thời lượng (cảnh cáo, đuổi, softban, cấm).
 - Khi spam nhiều kênh tiếp quản, thời lượng của nó được áp dụng.
-:::
 
 ### Tin nhắn công khai về hình phạt <span className="badge-premium">Premium</span> {#public-message}
 
-Theo mặc định, mỗi hình phạt của chống spam được thông báo bằng một **tin nhắn công khai** trong kênh (ví dụ “thành viên đã bị mute”). Các máy chủ [Premium](/vi/premium) có thể ẩn nó để kiểm duyệt kín đáo hơn.
+Mặc định, mỗi hình phạt của chống spam được thông báo bằng một **tin nhắn công khai** trong kênh (ví dụ “thành viên đã bị mute”).
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Bảo vệ**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**”.
-5. Nhấp vào “**Tắt**” bên cạnh “**Tin nhắn công khai về hình phạt**”.
+<PremiumCard only compact>
 
-:::info
+Bạn có thể ẩn tin nhắn này để kiểm duyệt kín đáo hơn: <SettingsPath to={['Bảo vệ', 'Chống spam', 'Tin nhắn', 'Tin nhắn công khai về hình phạt']} />, rồi nhấp “**Tắt**”.
+
 Thiết lập này được dùng chung với [bộ lọc hình ảnh ScamLens](./scam-images.md): tắt nó cũng ẩn các thông báo về hình ảnh lừa đảo bị xóa.
-:::
 
-## 🧵 Chống spam luồng {#threads}
+</PremiumCard>
 
-Một thành viên tạo quá nhiều luồng hoặc bài đăng diễn đàn trong thời gian ngắn sẽ nhận hình phạt do bạn chọn. Các luồng trong loạt đó bị xóa, cũng như những luồng họ tạo trong 5 phút tiếp theo.
+## <BotIcon name="ChannelText" />Chống spam luồng {#threads}
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Bảo vệ**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Nhấp vào “**Cấu hình**” bên cạnh “**Luồng và bài đăng**”.
-5. Nhấp vào “**Bật**”, rồi chỉnh “**Ngưỡng**” và “**Hình phạt**”.
+Thành viên tạo quá nhiều luồng hoặc bài đăng diễn đàn trong thời gian ngắn sẽ nhận hình phạt bạn chọn. Các luồng trong đợt đó bị xóa, cũng như những luồng họ tạo trong 5 phút sau đó.
 
-- **Ngưỡng**: 3, 5, 10 hoặc 20 luồng và bài đăng do cùng một thành viên tạo trong 60 giây. Mặc định là 5.
-- **Hình phạt**: có thể dùng mọi hình phạt, mặc định là jail. Với hình phạt có thời hạn, hãy chọn một thời hạn hoặc nhập thời hạn của bạn (tối thiểu 1 phút). “**Chỉ xóa luồng**” xóa các luồng mà không phạt thành viên.
+<SettingsPath to={['Bảo vệ', 'Chống spam', 'Luồng và bài đăng']} />
 
-Các kênh, vai trò và thành viên được chống spam bỏ qua cũng áp dụng ở đây: một luồng theo kênh hoặc diễn đàn của nó. Khi chưa bỏ qua vai trò hay thành viên nào, đội ngũ máy chủ không bị nhắm tới, và quyền `Quản lý luồng` được tính là đội ngũ. Bot và chủ sở hữu máy chủ không bao giờ bị nhắm tới.
+Nhấp “**Bật**”, rồi thiết lập:
+
+- **“Ngưỡng”**: 3, 5, 10 hoặc 20 luồng và bài đăng do cùng một thành viên tạo trong 60 giây. Mặc định là 5.
+- **“Hình phạt”**: mọi hình phạt đều dùng được, mặc định là jail. Với hình phạt có thời lượng, hãy chọn hoặc nhập thời lượng của bạn (tối thiểu 1 phút). “**Chỉ xóa luồng**” xóa các luồng mà không xử phạt thành viên.
+
+Các [kênh, vai trò và thành viên được bỏ qua](#ignore) của chống spam cũng áp dụng ở đây: một luồng theo kênh hoặc diễn đàn của nó. Chừng nào chưa bỏ qua vai trò hay thành viên nào, đội ngũ máy chủ không bị nhắm đến, và quyền `Quản lý luồng` được tính là đội ngũ. Bot và chủ máy chủ không bao giờ bị nhắm đến.
 
 :::warning Quyền bắt buộc
 Nếu thiếu quyền `Quản lý luồng`, RaidProtect không thể xóa các luồng trong loạt và không thấy được các luồng riêng tư.
 :::
 
-## 🔗 Chống spam lời mời {#invites}
+## <BotIcon name="Invite" />Chống spam lời mời {#invites}
 
-Một thành viên tạo quá nhiều lời mời trong thời gian ngắn sẽ nhận hình phạt do bạn chọn. Các lời mời trong loạt đó bị xóa, cũng như những lời mời họ tạo trong 5 phút tiếp theo.
+Thành viên tạo quá nhiều lời mời trong thời gian ngắn sẽ nhận hình phạt bạn chọn. Các lời mời trong đợt đó bị xóa, cũng như những lời mời họ tạo trong 5 phút sau đó.
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Bảo vệ**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Nhấp vào “**Cấu hình**” bên cạnh “**Lời mời**”.
-5. Nhấp vào “**Bật**”, rồi chỉnh “**Ngưỡng**”, “**Bot**” và “**Hình phạt**”.
+<SettingsPath to={['Bảo vệ', 'Chống spam', 'Lời mời']} />
+
+Nhấp “**Bật**”, rồi thiết lập:
+
+- **“Ngưỡng”**: 3, 5, 10 hoặc 20 lời mời do cùng một thành viên tạo trong 60 giây, hoặc một số tùy ý từ 2 đến 50. Mặc định là 5.
+- **“Bot”**: bot tạo lời mời (theo dõi lời mời, hợp tác) mặc định bị bỏ qua. Bạn có thể tính bot như thành viên: khi đó quyền của bot không còn bảo vệ nó, chỉ “**Bỏ qua**” và một vai trò cao hơn vai trò của RaidProtect mới bảo vệ được.
+- **“Hình phạt”**: mọi hình phạt đều dùng được, mặc định là jail. Với hình phạt có thời lượng, hãy chọn hoặc nhập thời lượng của bạn (tối thiểu 1 phút). “**Chỉ xóa lời mời**” xóa các lời mời mà không xử phạt thành viên.
+
+Các [kênh, vai trò và thành viên được bỏ qua](#ignore) của chống spam cũng áp dụng ở đây. Chừng nào chưa bỏ qua vai trò hay thành viên nào, đội ngũ máy chủ không bị nhắm đến. Chủ máy chủ không bao giờ bị nhắm đến.
 
 Màn hình này cũng mở được từ [lệnh `/invites`](./invites.md), cùng với [giới hạn tự động](./invites.md#auto-limit) của lời mời. Hai thiết lập này độc lập với nhau: giới hạn giữ máy chủ dưới một số lượng lời mời, chống spam phạt người tạo quá nhiều lời mời cùng lúc.
 
-- **Ngưỡng**: 3, 5, 10 hoặc 20 lời mời do cùng một thành viên tạo trong 60 giây, hoặc một số tùy bạn từ 2 đến 50. Mặc định là 5.
-- **Bot**: bot tạo lời mời (theo dõi lời mời, hợp tác) mặc định bị bỏ qua. Bạn có thể tính nó như thành viên: khi đó quyền của bot không còn bảo vệ nó, chỉ mục “**Bỏ qua**” và một vai trò cao hơn RaidProtect mới bảo vệ được.
-- **Hình phạt**: có thể dùng mọi hình phạt, mặc định là jail. Với hình phạt có thời hạn, hãy chọn một thời hạn hoặc nhập thời hạn của bạn (tối thiểu 1 phút). “**Chỉ xóa lời mời**” xóa các lời mời mà không phạt thành viên.
-
-Các kênh, vai trò và thành viên được chống spam bỏ qua cũng áp dụng ở đây. Khi chưa bỏ qua vai trò hay thành viên nào, đội ngũ máy chủ không bị nhắm tới. Chủ sở hữu máy chủ không bao giờ bị nhắm tới.
-
-:::warning Quyền bắt buộc
+:::warning Quyền cần thiết
 - Nếu thiếu quyền `Quản lý kênh`, Discord không báo cho RaidProtect các lời mời được tạo: chống spam không thấy gì.
 - Nếu thiếu quyền `Quản lý máy chủ`, RaidProtect không thể xóa các lời mời trong loạt.
 :::
 
-## 🔎 Mô phỏng một vụ spam {#simulation}
+## <BotIcon name="Search" />Mô phỏng một vụ spam {#simulation}
 
-Một thành viên đã spam mà không bị xử phạt, hoặc ngược lại một thành viên bị xử phạt oan? **Mô phỏng** cho bạn biết chống spam có kích hoạt trong một tình huống cụ thể hay không, và vì sao.
+Một thành viên đã spam mà không bị xử phạt, hoặc ngược lại bị phạt oan? **Mô phỏng** cho bạn biết chống spam có kích hoạt trong một tình huống cụ thể hay không, và vì sao.
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Bảo vệ**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Chống spam**”.
-4. Nhấp vào “**Cấu hình**” bên cạnh “**Tin nhắn**”.
-5. Nhấp vào “**Mô phỏng**”.
-6. Chọn “**Thành viên cần thử**”, “**Kênh cần thử**” và “**Loại spam**”.
+<SettingsPath to={['Bảo vệ', 'Chống spam', 'Tin nhắn', 'Mô phỏng']} />
+
+Chọn “**Thành viên cần thử**”, “**Kênh cần thử**” và “**Loại spam**”.
 
 <SettingsModal name="antispamSimulate" />
 
-Phần mô phỏng kiểm tra các quyền, các trường hợp miễn trừ và hình phạt dự kiến.
+Mô phỏng kiểm tra quyền, các ngoại lệ và hình phạt dự kiến. Kết quả cho biết:
 
-Kết quả cũng cho biết **đỉnh của giờ vừa qua** của thành viên này, tính theo phần trăm của ngưỡng, rồi đến kết luận và hình phạt sẽ được áp dụng.
+- **mức đỉnh trong giờ qua** của thành viên này, theo phần trăm của ngưỡng;
+- kết luận và hình phạt sẽ được áp dụng.
 
-:::warning Quyền cần thiết
-Chống spam không xử phạt ai nếu RaidProtect không có đồng thời các quyền `Cấm thành viên`, `Đuổi thành viên` và `Loại trừ tạm thời thành viên`.
-:::
+## <BotIcon name="Bots" />AutoMod của Discord {#automod}
 
-## 🤖 AutoMod của Discord {#automod}
+**AutoMod của Discord** chặn tin nhắn theo quy tắc của bạn. RaidProtect dùng nó theo hai cách:
 
-RaidProtect làm việc cùng **AutoMod của Discord**:
+- **Xử phạt việc lặp lại**: khi một thành viên liên tục gửi các tin nhắn bị chặn, trình kích hoạt “**Spam tin nhắn bị chặn (AutoMod)**” sẽ xử phạt họ (nhóm **Tự động**). Muốn vậy, quy tắc AutoMod phải gửi **cảnh báo** vào một kênh mà RaidProtect nhìn thấy: nhờ các cảnh báo này chúng tôi nhận ra các tin nhắn bị chặn.
+- **Ghi lại từng tin nhắn bị chặn**: nếu hình phạt đang bật trên máy chủ, mỗi tin nhắn bị một quy tắc AutoMod chặn được ghi như một cảnh cáo trong lịch sử của thành viên, trừ khi quy tắc đã áp dụng timeout. Thành viên không nhận tin nhắn riêng cho cảnh cáo này. Xem thêm ở trang [hình phạt](./sanctions.mdx).
 
-- **Spam tin nhắn bị chặn**: khi một thành viên liên tục gửi các tin nhắn bị các quy tắc AutoMod của bạn chặn, trình kích hoạt “**Spam tin nhắn bị chặn (AutoMod)**” sẽ xử phạt họ (nhóm **Tự động**). Muốn vậy, quy tắc AutoMod phải gửi các **cảnh báo** của nó vào một kênh mà RaidProtect thấy được: nhờ những cảnh báo này mà chúng tôi nhận ra các tin nhắn bị chặn.
-- **Cảnh cáo cho mỗi tin nhắn bị chặn**: nếu các hình phạt đang bật trên máy chủ của bạn, mỗi tin nhắn bị một quy tắc AutoMod chặn được ghi lại như một cảnh cáo trong lịch sử của thành viên, trừ khi quy tắc đã áp dụng một timeout. Thành viên không nhận tin nhắn riêng cho cảnh cáo này. Xem thêm chi tiết ở trang [hình phạt](./sanctions.mdx).
+## <BotIcon name="Time" />Slowmode phòng ngừa <span className="badge-premium">Premium</span> {#slowmode}
 
-## 🐢 Slowmode phòng ngừa <span className="badge-premium">Premium</span> {#slowmode}
+<FeatureCard premium icon="Time" to="/docs/features/slowmode">
 
-Để làm dịu một kênh rất sôi động mà không xử phạt ai, [slowmode phòng ngừa](./slowmode.md) (Premium) tự động điều chỉnh chế độ chậm của các kênh theo tốc độ tin nhắn của chúng.
+Một kênh sôi nổi dù không ai spam? Chế độ chậm của các kênh tự điều chỉnh theo tốc độ tin nhắn, mà không xử phạt ai.
 
-## 📑 Nhật ký của chống spam {#logs}
+</FeatureCard>
+
+## <BotIcon name="Logs" />Nhật ký của chống spam {#logs}
 
 Mỗi hình phạt được gửi vào kênh nhật ký của bạn, kèm loại spam làm lý do. Với mọi hình phạt trừ cảnh cáo, một tệp chứa các tin nhắn đã xóa được đính kèm: bạn có thể tải xuống hoặc mở rộng nó.
 
-Với luồng và lời mời, nhật ký nêu tên thành viên và liệt kê những gì đã bị xóa. Nếu thành viên tạo thêm trong 5 phút tiếp theo, một nhật ký thứ hai sẽ liệt kê chúng.
+Với luồng và lời mời, nhật ký nêu tên thành viên và liệt kê những gì đã bị xóa. Nếu thành viên tạo thêm trong 5 phút sau đó, một nhật ký thứ hai sẽ liệt kê chúng.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="Thu gọn" default>
 
-![Ảnh chụp màn hình nhật ký chống spam](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
+![Nhật ký chống spam RaidProtect với tệp tin nhắn đã xóa ở dạng thu gọn](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
 
   </TabItem>
   <TabItem value="moderator" label="Mở rộng">
 
-![Ảnh chụp màn hình nhật ký chống spam được mở rộng](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
+![Nhật ký chống spam RaidProtect với danh sách tin nhắn đã xóa được mở rộng](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
 
   </TabItem>
 </Tabs>
@@ -284,22 +268,34 @@ Với luồng và lời mời, nhật ký nêu tên thành viên và liệt kê 
 
 ## Câu hỏi thường gặp {#faq}
 
-### Chống spam có hoạt động mà không cần cấu hình không?
+### Làm sao chặn spam trên máy chủ Discord?
 
-Chỉ cần bật nó, trong lúc chạy lệnh `/setup` hoặc trong `/settings`, thẻ Bảo vệ. Khi đó nó dùng mẫu Tiêu chuẩn, phù hợp với đa số máy chủ. Sau đó bạn có thể đổi mẫu hoặc chỉnh từng nhóm.
+Thêm RaidProtect, rồi bật chống spam trong `/settings`, thẻ “**Bảo vệ**”. Bot tự động xử phạt các thành viên gửi quá nhiều tin nhắn, liên kết, tệp hoặc nhắc đến. [HoneyPot](./honeypot.md) bổ sung lớp bảo vệ bằng cách bẫy các tài khoản spam.
 
-### Chống spam có các mức bảo mật (cao, trung bình, thấp) không?
+### Chống spam của RaidProtect có miễn phí không?
+
+Có. Việc phát hiện, các mẫu có sẵn và việc chọn hình phạt đều miễn phí. Chỉ việc ẩn [tin nhắn công khai về hình phạt](#public-message) và [slowmode phòng ngừa](./slowmode.md) dành riêng cho máy chủ [Premium](/premium).
+
+### Chống spam có chạy mà không cần thiết lập không?
+
+Chỉ cần bật nó, trong lệnh `/setup` hoặc trong `/settings`, thẻ “**Bảo vệ**”. Khi đó nó dùng mẫu Tiêu chuẩn, phù hợp với đa số máy chủ. Sau đó bạn có thể đổi mẫu hoặc chỉnh từng nhóm.
+
+### Vì sao bot không xử phạt một thành viên đang spam?
+
+Hãy dùng [mô phỏng](#simulation): nó kiểm tra quyền của RaidProtect, thứ bậc vai trò, các ngoại lệ, kênh và hình phạt của loại spam, rồi cho biết mức hoạt động đỉnh của thành viên so với ngưỡng. Nếu bạn thử bằng chính tài khoản của mình thì thường là bình thường: đội ngũ quản lý mặc định bị bỏ qua.
+
+### Chống spam khác gì AutoMod của Discord?
+
+AutoMod của Discord chặn các tin nhắn vi phạm quy tắc của bạn. Chống spam xét sự lặp lại và xử phạt thành viên. Cả hai làm việc cùng nhau: thành viên liên tục gửi tin nhắn bị [AutoMod](#automod) chặn sẽ bị chống spam xử phạt.
+
+### Chống spam có các mức an toàn (cao, trung bình, thấp) không?
 
 Không có mức độ nhạy: chống spam được bật hoặc tắt. Tuy nhiên có ba mẫu hình phạt (Nhẹ, Tiêu chuẩn và Nghiêm ngặt), và mỗi nhóm hoặc trình kích hoạt có thể nhận hình phạt riêng.
 
-### Có thể loại một số kênh hoặc thành viên khỏi chống spam không?
+### Có thể loại trừ một số kênh hoặc thành viên khỏi chống spam không?
 
-Có, bạn có thể bỏ qua các kênh, danh mục, vai trò hoặc thành viên cụ thể. Các kênh có tên chứa “spam” được bỏ qua tự động. Đội ngũ (Quản trị viên, Quản lý máy chủ, Quản lý tin nhắn) được bỏ qua chừng nào bạn chưa thêm vai trò hay thành viên nào vào danh sách.
+Có, bạn có thể [bỏ qua](#ignore) các kênh, danh mục, vai trò hoặc thành viên cụ thể. Các kênh có tên chứa “spam” được bỏ qua tự động. Đội ngũ quản lý (Quản trị viên, Quản lý máy chủ, Quản lý tin nhắn) được bỏ qua chừng nào bạn chưa thêm vai trò hay thành viên nào vào danh sách.
 
 ### Có thể chọn hình phạt áp dụng cho spam không?
 
-Có. Hãy chọn một mẫu, chỉnh hình phạt của từng nhóm, hoặc chuyển sang chế độ nâng cao để chỉnh từng trình kích hoạt, từ cảnh cáo đến cấm. Bạn cũng có thể tắt hoàn toàn một trình kích hoạt và đặt thời lượng riêng cho từng cái.
-
-### Vì sao một thành viên không bị xử phạt?
-
-Hãy dùng [mô phỏng](#simulation): nó kiểm tra các quyền của RaidProtect, thứ bậc vai trò, các trường hợp miễn trừ, kênh và hình phạt của loại spam, rồi cho biết đỉnh hoạt động của thành viên so với ngưỡng.
+Có. Chọn một [mẫu có sẵn](#presets), đặt hình phạt cho từng nhóm, hoặc chuyển sang [chế độ nâng cao](#advanced) để đặt cho từng trình kích hoạt, từ cảnh cáo đến cấm. Bạn cũng có thể tắt hẳn một trình kích hoạt và đặt thời lượng riêng cho từng cái.

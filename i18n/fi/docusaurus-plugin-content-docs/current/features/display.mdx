@@ -1,47 +1,57 @@
 ---
-title: Tietopaneelit
-description: "RaidProtectin /display-komento luo ja hallinnoi julkisia tietopaneeleita ja vain tiimille tarkoitettuja paneeleita Discord-palvelimellasi."
+title: "Discordin infopaneelit jäsenillesi"
+sidebar_label: Infopaneelit
+description: "Julkaise Discord-palvelimellasi paneeleita, jotka selittävät jäsenille yksityisviestit, rangaistukset ja ilmoitukset, sekä paneeleita tiimillesi."
 ---
 
 import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
+Miksi yksityisviestit on suljettu? Mistä näkee omat rangaistuksensa? Miten jonkun ilmiantaa? **Infopaneeli** vastaa näihin kysymyksiin Discord-palvelimesi kanavalla, ja siinä on painikkeita, joilla voi toimia heti. Luot sen komennolla `/display`, ja RaidProtect julkaisee sen.
+
 <DisplayMockup />
 
-`/display`-komennolla voit luoda ja hallinnoida tietopaneeleita, jotka RaidProtect julkaisee palvelimellasi. Komennolla on kaksi osaa:
+<InBrief>
 
-- `/display public`: paneelit jäsenillesi (yksityisviestien esto, rangaistukset, ilmoitukset…).
-- `/display staff`: vain tiimillesi tarkoitetut paneelit ([DISCON](./discon.md), roolin ottaminen, dokumentaatio, työvuoron aloitus).
+- <BotIcon name="DisplayWhite" />**Mihin sitä käytetään:** kertomaan jäsenillesi asioista kanavalla tai antamaan tiimillesi työpainikkeita.
+- <BotIcon name="Settings" />**Komennot:** `/display public` ja `/display staff`
 
-Käytä komentoa: ```/display public``` tai ```/display staff```
+</InBrief>
 
-:::info
-Molemmat alikomennot vaativat ”**Hallinnoi palvelinta**” -oikeuden.
-:::
+## <BotIcon name="DisplayWhite" />Miten paneelit toimivat? {#working}
 
-## ❓ Toimintatapa {#working}
+Jokainen paneeli on botin julkaisema viesti valitsemallasi kanavalla. Se vie yhden paikan, ja sillä on oma sisältönsä ja omat toimintonsa. Paneeleita on kahta lajia, ja kummallakin on oma komentonsa.
 
-Botti julkaisee jokaisen tietopaneelin valitsemallesi kanavalle. Käytössäsi on useita paikkoja, joihin voit luoda toisistaan riippumattomia paneeleita. Jokaisella on oma sisältönsä ja omat toimintonsa.
+<Command name="/display public" />
 
-:::info
-**Julkisten paneelien rajat:** 2 paikkaa ilmaisversiossa ja 4 [premium](/fi/premium)-versiossa, lisäksi 1 paikka varattuna Vankila-sisällölle. [Captchan](./captcha.md) paneeli ei kuluta paikkaa.
-:::
+Paneeleita jäsenillesi: yksityisviestien lukitus, rangaistukset, ilmoitukset…
 
-## 📄 Sisältötyypit {#content}
+<Command name="/display staff" />
+
+Vain tiimillesi varattuja paneeleita: [DISCON](./discon.md), roolin ottaminen, dokumentaatio, työvuoron aloitus.
+
+| Paikat | Ilmainen | <PremiumTag /> | Lisäksi varattu |
+|---|---|---|---|
+| Julkiset paneelit | 2 | 4 | 1 Vankila-sisällölle |
+| Tiimin paneelit | 1 | 4 | 1 [DISCON](./discon.md)-paneelille |
+
+[Captchan](./captcha.md) paneeli ei vie paikkaa.
+
+## <BotIcon name="Info" />Sisältötyypit {#content}
 
 Jokainen julkinen paneeli voi sisältää yhden tai useamman seuraavista sisällöistä:
 
-- **YV-lukko**: Kertoo jäsenille [yksityisviestien lukituksen](./dm-lock.mdx) tilan. Näyttää, ovatko yksityisviestit lukittu, ja selittää, että vain ystävät, tiimi, botit ja aiemmat yhteyshenkilöt voivat lähettää yksityisviestejä.
-- **Vankila**: Näyttää jailiin joutuneille jäsenille viestin, jonka mukaan heidän pääsyään palvelimelle on rajoitettu sääntöjen rikkomisen vuoksi.
-- **Rangaistukset**: Kertoo jäsenille, miten he näkevät omien rangaistustensa historian `/my-sanctions`-komennolla.
-- **Ilmianto**: Selittää jäsenille, miten käyttäjän tai viestin voi ilmiantaa `/report`-komennolla tai kontekstivalikosta (hiiren kakkospainike).
+- **YV-lukko:** kertoo jäsenille [yksityisviestien lukituksen](./dm-lock.mdx) tilan. Näyttää, onko yksityisviestit lukittu, ja selittää, että vain ystävät, tiimi, botit ja aiemmat yhteystiedot voivat lähettää yksityisviestejä.
+- **Vankila:** näyttää jailiin joutuneille jäsenille viestin, jonka mukaan heidän pääsyään palvelimelle on rajoitettu sääntöjen rikkomisen vuoksi.
+- **Rangaistukset:** kertoo jäsenille, miten he näkevät omien rangaistustensa historian `/my-sanctions`-komennolla.
+- **Ilmianto:** selittää jäsenille, miten käyttäjän tai viestin voi ilmiantaa komennolla `/report` tai kontekstivalikon (oikea napsautus) kautta.
 
-## ⚙️ Toiminnot {#features}
+## <BotIcon name="Custom" />Toiminnot {#features}
 
 Sisällön lisäksi jokaisessa julkisessa paneelissa voi ottaa käyttöön vuorovaikutteisia toimintoja:
 
-- **Käännös**: Lisää painikkeen, jolla jäsenet voivat kääntää paneelin kaikille Discordin tukemille kielille.
-- **Pääsy rangaistuksiin**: Lisää ”**Näytä rangaistukseni**” -painikkeen, jolla jäsenet näkevät rangaistuksensa suoraan.
-- **Ilmoitus**: Lisää ”**Ilmianna jäsen**” -painikkeen, jolla käyttäjän voi ilmiantaa nopeasti.
+- **Käännös:** lisää painikkeen, jolla jäsenet voivat kääntää paneelin kaikille Discordin tukemille kielille.
+- **Pääsy rangaistuksiin:** lisää painikkeen ”**Näytä rangaistukseni**”, jolla jäsenet näkevät rangaistuksensa suoraan.
+- **Ilmianto:** lisää painikkeen ”**Ilmianna jäsen**”, jolla käyttäjän voi ilmiantaa nopeasti.
 
 ### Näytä ilman säiliötä {#plain}
 
@@ -49,22 +59,20 @@ Jos haluat paneelin sulautuvan kanavaan ilman kehystä ja väripalkkia, valitse 
 
 {/* TODO: Lisää kuvakaappaus /display public -komennosta */}
 
-## 📌 Varatut paikat {#reserved-slot}
+## <BotIcon name="Pin" />Varatut paikat {#reserved-slot}
 
 Joitakin paneeleita hallinnoi niiden oma moduuli, ei `/display`:
 
-- **Vankila**: julkisten paneelien viimeinen paikka on varattu Vankila-sisällölle. Sen kanavan voi asettaa vain `/settings`-komennossa, ”**Moderointi**”-välilehdellä, kohdassa ”**Rangaistukset**” ja sitten [Jail](./sanctions.mdx#jail) (”**Muokkaa kanavaa**”). Voit kuitenkin lisätä siihen sisältöjä ja toimintoja `/display public` -komennolla.
-- **Captcha**: [captchan](./captcha.md) paneelin asettaa ja poistaa captcha itse (`/settings`, ”**Saapuvat**”-välilehti, ”**Captcha**”). Sitä ei voi luoda eikä poistaa `/display`-komennolla.
+- **Vankila:** julkisten paneelien viimeinen paikka on varattu Vankila-sisällölle. Sen kanavan voi asettaa vain kohdassa <SettingsPath to={['Moderointi', 'Rangaistukset', 'Jail']} />, painikkeella ”**Muokkaa kanavaa**” ([katso vankila](./sanctions.mdx#jail)). Voit kuitenkin lisätä siihen sisältöjä ja toimintoja komennolla `/display public`.
+- **Captcha:** [captchan](./captcha.md) paneelin asettaa ja poistaa captcha itse (<SettingsPath to={['Saapuvat', 'Captcha']} />). Sitä ei voi luoda eikä poistaa `/display`-komennolla.
 - **DISCON**: [DISCON](./discon.md#panel)-paneeli käyttää `/display staff` -komennon varattua paikkaa. Sen kanavan voi asettaa vain `/discon`-komennolla.
 
-## 🛡️ Tiimin paneelit {#staff}
+## <BotIcon name="User" />Tiimin paneelit {#staff}
 
-`/display staff` -komento hallinnoi tiimillesi tarkoitettuja paneeleita, jotka julkaistaan vain tiimille varatuille kanaville.
+Komento `/display staff` hallinnoi tiimillesi tarkoitettuja paneeleita, jotka julkaistaan vain tiimille varatuille kanaville. Sinulla on 1 paikka tai 4 <PremiumTag />-palvelimella, sekä [DISCONin](./discon.md) paikka.
 
-Käytä komentoa: ```/display staff```
-
-:::info
-**Tiimin paneelien rajat:** 1 paikka ilmaisversiossa ja 4 [premium](/fi/premium)-versiossa, lisäksi 1 paikka varattuna [DISCON](./discon.md)-paneelille.
+:::warning
+Tiimin paneelien painikkeet eivät tarkista napsauttajan oikeuksia: **kanavalle pääsy toimii tarkistuksena**. Julkaise ne vain tiimillesi varatuille kanaville.
 :::
 
 ### Vain tiimille tarkoitetut sisällöt {#staff-content}
@@ -78,24 +86,32 @@ Jokainen tiimin sisältö lisää paneeliin automaattisesti oman painikkeensa:
 
 **Käännös**-toiminto on käytettävissä myös tiimin paneeleissa.
 
-:::warning
-Tiimin paneelien painikkeet eivät tarkista napsauttajan oikeuksia: **kanavalle pääsy toimii tarkistuksena**. Julkaise ne vain tiimillesi varatuille kanaville.
-:::
+## <BotIcon name="Refresh" />Paneelien päivitys {#update}
 
-## 🔄 Paneelien päivitys {#update}
+Kun vaihdat botin kielen tai RaidProtect päivittää paneelien sisältöä, merkki osoittaa paneelit, jotka eivät ole ajan tasalla. Valitse silloin ”**Päivitä**” paikan ”...”-valikosta.
 
-Kun vaihdat botin kielen tai RaidProtect päivittää paneelien sisältöä, merkki ilmoittaa paneeleista, jotka eivät ole ajan tasalla. Valitse silloin paneelin paikan ”...”-valikosta ”**Päivitä**”, niin paneeli päivittyy.
-
-## ✏️ Paneelin muokkaus tai poisto {#edit}
+## <BotIcon name="Settings" />Paneelin muokkaaminen tai poistaminen {#edit}
 
 `/display public` - tai `/display staff` -valikossa jokaisessa käytössä olevassa paikassa on ”...”-valikko seuraaviin toimintoihin:
 
-- **Muokkaa**: Vaihda paneelin kanava, sisältö, toiminnot tai [näyttäminen ilman säiliötä](#plain).
-- **Poista**: Poista paneeli kanavalta ja vapauta paikka.
+- **Muokkaa:** vaihda paneelin kanava, sisältö, toiminnot tai [näyttö ilman säiliötä](#plain).
+- **Poista:** poista paneeli kanavalta ja vapauta paikka.
 
 Varattujen paikkojen (Vankila, DISCON) kanavaa muutetaan niiden omasta moduulista.
 
 ## Usein kysytyt kysymykset {#faq}
+
+### Miten luon Discordiin infopaneelin?
+
+Anna `/display public` ja valitse sitten paneelin kanava, sisältö ja toiminnot. RaidProtect julkaisee sen tälle kanavalle. Tarvitset oikeuden **Hallinnoi palvelinta**.
+
+### Miten poistan paneelin kehyksen ja väripalkin?
+
+Valitse ”**Näytä ilman säiliötä**”, kun luot tai muokkaat paneelia. Asetus muuttaa vain kyseistä paneelia.
+
+### Voivatko jäsenet lukea paneelin omalla kielellään?
+
+Kyllä, jos otat käyttöön **Käännös**-toiminnon. Painike antaa heidän kääntää paneelin kaikille Discordin tukemille kielille.
 
 ### Mitä eroa on `/display public` - ja `/display staff` -komennoilla?
 
@@ -103,7 +119,7 @@ Varattujen paikkojen (Vankila, DISCON) kanavaa muutetaan niiden omasta moduulist
 
 ### Montako paneelia voin luoda?
 
-Julkisia: 2 paneelia ilmaisversiossa ja 4 premiumissa, lisäksi Vankila-paikka. Tiimin paneeleita: 1 paneeli ilmaisversiossa ja 4 premiumissa, lisäksi DISCON-paikka.
+Julkisia: 2 paneelia ilmaisversiossa, 4 [Premiumilla](/premium), sekä Vankila-paikka. Tiimin paneeleita: 1 paneeli ilmaisversiossa, 4 Premiumilla, sekä DISCON-paikka.
 
 ### Miksi en voi poistaa captchan tai DISCONin paneelia?
 

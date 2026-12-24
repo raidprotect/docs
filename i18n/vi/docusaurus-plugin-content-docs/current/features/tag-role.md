@@ -1,48 +1,47 @@
 ---
-title: Vai trò Tag
-description: "Vai trò Tag của RaidProtect tự động cấp một vai trò cho các thành viên đeo tag của máy chủ Discord của bạn, và ghi nhận sự gắn bó của họ."
+title: "Vai trò Tag Discord: thưởng người đeo tag máy chủ"
+sidebar_label: Vai trò Tag
+description: "Tự động cấp vai trò cho thành viên đeo tag của máy chủ Discord, rồi cấp thêm vai trò khác cho những người đeo tag lâu dài."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 import TagRoleConceptMockup from '@site/src/components/DiscordMessage/mockups/tag-role-concept';
 
+Thành viên hiển thị [tag máy chủ của bạn](https://support.discord.com/hc/vi/articles/31444248479639-S%E1%BB%91-Nh%E1%BA%ADn-Di%E1%BB%87n-M%C3%A1y-Ch%E1%BB%A7) trên hồ sơ Discord đang đại diện cho cộng đồng của bạn. **Vai trò Tag** của RaidProtect tự động cấp cho họ một vai trò để đáp lại. Bạn vừa cảm ơn những thành viên trung thành nhất, vừa [khuyến khích người khác làm theo](https://dfr.gg/blog/2025/05/09/revolution-boosts-tags-serveur-publics#tags).
+
 <TagRoleConceptMockup />
 
-Vai trò Tag cho phép tự động cấp một vai trò cho các thành viên thêm [tag của máy chủ bạn](https://support.discord.com/hc/vi/articles/31444248479639-S%E1%BB%91-Nh%E1%BA%ADn-Di%E1%BB%87n-M%C3%A1y-Ch%E1%BB%A7) vào hồ sơ Discord của họ. Khi cấp một vai trò cho các thành viên này, bạn ghi nhận sự gắn bó của họ và khuyến khích họ tích cực đại diện cho máy chủ của bạn. Đây là một cách đơn giản nhưng hiệu quả để củng cố bản sắc chung, đồng thời thưởng cho những đại sứ trung thành nhất của cộng đồng bạn.
+<InBrief>
 
-## ❓ Cách Vai trò Tag hoạt động {#working}
+- <BotIcon name="TagWhite" />**Công dụng:** cấp một vai trò cho thành viên đeo tag máy chủ, và gỡ nó khi họ bỏ tag.
+- <BotIcon name="Settings" />**Nơi cấu hình:** `/tagrole`, hoặc <SettingsPath to={['Tiện ích', 'Vai trò Tag']} />
 
-Cách hoạt động rất đơn giản. Ngay khi một thành viên thêm tag của máy chủ vào hồ sơ Discord của họ, RaidProtect tự động cấp cho họ một vai trò cụ thể.
-Nếu thành viên gỡ tag, vai trò cũng bị gỡ.
+</InBrief>
 
-Chúng tôi phát hiện thay đổi ở lần cập nhật hồ sơ tiếp theo của thành viên (biệt danh, ảnh đại diện, biểu ngữ, vai trò, tag…).
+## <BotIcon name="TagWhite" />Vai trò Tag hoạt động thế nào? {#working}
 
-:::info
-Nếu Tag chưa được bật hoặc máy chủ của bạn chưa có tính năng này, Vai trò Tag sẽ không có tác dụng.
-:::
+Khi một thành viên thêm tag máy chủ vào hồ sơ Discord, RaidProtect cấp cho họ vai trò bạn đã chọn. Nếu họ gỡ tag, vai trò cũng bị gỡ.
 
-## 🎖️ Cấu hình Vai trò Tag {#config}
+Chúng tôi thấy thay đổi ở lần cập nhật hồ sơ tiếp theo của thành viên: biệt danh, ảnh đại diện, biểu ngữ, vai trò, tag... Vì vậy một thành viên đã đeo tag trước khi bạn thiết lập sẽ nhận vai trò ở lần họ sửa hồ sơ tiếp theo.
 
-Việc cấu hình chỉ mất vài cú nhấp:
+Vai trò Tag không có tác dụng nếu máy chủ của bạn chưa có tính năng Tag của Discord, hoặc chưa bật nó.
+
+## <BotIcon name="Settings" />Cấu hình Vai trò Tag {#config}
+
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Tiện ích**”.
 3. Nhấp vào “**Cấu hình**” bên cạnh “**Vai trò Tag**”.
 4. Chọn một vai trò có sẵn qua bộ chọn hoặc nhấp vào “**Tạo một cái cho tôi**”: chúng tôi tạo một vai trò `Tag` không có quyền nào.
-5. Bạn có thể tắt Vai trò Tag bất cứ lúc nào bằng cách nhấp vào nút “**Đặt lại**”.
 
-Mỗi thay đổi cấu hình của Vai trò Tag được ghi vào nhật ký máy chủ của bạn.
+Để tắt Vai trò Tag, nhấp “**Đặt lại**”. Mỗi thay đổi cấu hình đều được ghi trong nhật ký máy chủ của bạn.
 
 <Settings start="tagrole" />
 
-:::tip
-Các thành viên của bạn sẽ có vai trò ở lần chỉnh sửa hồ sơ tiếp theo (Biệt danh, Ảnh đại diện, Biểu ngữ, Vai trò, Tag…).
-:::
-
 ### Lệnh /tagrole {#command}
 
-Dùng lệnh: ```/tagrole```
+<Command name="/tagrole" />
 
-Lệnh mở thẳng màn hình cấu hình Vai trò Tag, không cần qua `/settings`. Lệnh này dành riêng cho các thành viên có quyền “**Quản lý vai trò**”.
+Lệnh mở thẳng màn hình cấu hình Vai trò Tag, không cần qua `/settings`.
 
 ### Các vai trò bị từ chối {#refused-roles}
 
@@ -52,7 +51,7 @@ Vai trò Tag được cấp tự động cho bất kỳ thành viên nào: vì v
 - **Một vai trò được quản lý** bởi một ứng dụng hoặc bởi boost máy chủ: Discord cấm cấp nó thủ công. Hãy tạo một vai trò thông thường thay vào đó.
 - **Một vai trò nằm trên vai trò của RaidProtect**: hãy kéo vai trò của RaidProtect lên trên trong **Cài đặt máy chủ > Vai trò**.
 - **Một vai trò nằm trên vai trò cao nhất của bạn** (trừ với chủ sở hữu máy chủ).
-- **Một vai trò có quyền nhạy cảm**: Quản trị viên, Cấm, Đuổi, Quản lý máy chủ, kênh, tin nhắn, vai trò, webhook, biểu cảm, sự kiện hoặc luồng.
+- **Một vai trò có quyền nhạy cảm**: Quản trị viên, Cấm, Đuổi, Quản lý máy chủ, kênh, tin nhắn, vai trò, webhook, biểu tượng, sự kiện hoặc luồng. Nút “**Gỡ các quyền này**”, bên dưới thông báo lỗi, sẽ gỡ chúng thay bạn.
 
 ### Khung cảnh báo {#warnings}
 
@@ -63,41 +62,55 @@ Màn hình cấu hình cảnh báo bạn khi Vai trò Tag không thể hoạt đ
 
 Sau khi sửa, nhấp vào “**Làm mới**” để kiểm tra lại.
 
-## 🪜 Cấp bậc {#tiers}
+### Khi Vai trò Tag bị tạm ngừng {#suspended}
 
-Cấp bậc thưởng cho các thành viên giữ tag của máy chủ: sau một khoảng thời gian đeo tag do bạn chọn, họ nhận thêm các vai trò khác.
+Nếu RaidProtect không còn cấp được vai trò của tag (quyền “**Quản lý vai trò**” bị gỡ, vai trò bị đặt cao hơn vai trò của bot hoặc vừa nhận một quyền kiểm duyệt), Vai trò Tag bị tạm ngừng. Thiết lập được giữ lại, màn hình và nhật ký của bạn cho biết lý do, và nó tự chạy lại khi sự cố được sửa. Nếu vai trò đã bị xóa, hãy chọn vai trò khác.
+
+## <BotIcon name="TrendingUp" />Cấp bậc {#tiers}
+
+Các cấp bậc thưởng cho thành viên đeo tag lâu dài: sau khoảng thời gian đeo tag do bạn chọn, họ nhận thêm các vai trò khác.
 
 Để thiết lập, dùng `/tagrole` (hoặc mở Vai trò Tag trong `/settings`), rồi mở dòng “**Cấp bậc**”.
 
-- **Vai trò của tag**: cấp đầu tiên, được trao ngay khi thành viên hiển thị tag.
-- **Các cấp bậc tiếp theo**: thêm một vai trò trong bộ chọn, rồi chọn thời gian đeo tag của nó bằng “**Sửa thời gian đeo**”. `0` cấp vai trò ngay khi thành viên hiển thị tag. Nếu không, hãy ghi một khoảng thời gian với các đơn vị `m` (phút), `h` (giờ), `d` (ngày), `w` (tuần), `mo` (tháng) hoặc `y` (năm), tối đa 1 năm (ví dụ: `1h`, `7d`, `1mo`). Bỏ một vai trò khỏi bộ chọn để xóa cấp bậc đó.
-- **Cấp bậc cộng dồn hoặc thay thế**: thành viên giữ mọi cấp bậc đã đạt được, hoặc chỉ cấp cao nhất. Vai trò của tag vẫn được giữ trong cả hai trường hợp.
-- **Thời gian ân hạn**: nếu thành viên đeo lại tag trước khi hết thời hạn này, họ giữ các vai trò và thâm niên. Nếu không, họ mất mọi vai trò cấp bậc và bắt đầu lại từ đầu. Các lựa chọn: Không có, 30 giây, 1, 5, 15 hoặc 30 phút, 1 giờ.
-- <span className="badge-premium">Premium</span> **Thông báo cấp bậc**: một tin nhắn trong kênh bạn chọn, nhắc đến thành viên khi họ lên một cấp bậc. Tin nhắn có thể tùy chỉnh bằng các biến như `{user.mention}`, `{role.mention}` hoặc `{duration}`.
+- **Vai trò của tag**: cấp bậc đầu tiên, được cấp ngay khi thành viên hiển thị tag.
+- **Các cấp bậc tiếp theo**: thêm một vai trò trong bộ chọn, rồi chọn thời gian đeo tag của nó bằng “**Sửa các thời gian đeo tag**”. `0` cấp vai trò ngay khi thành viên hiển thị tag. Nếu không, hãy nhập một khoảng thời gian với các đơn vị `m` (phút), `h` (giờ), `d` (ngày), `w` (tuần), `mo` (tháng) hoặc `y` (năm), tối đa 1 năm (ví dụ: `1h`, `7d`, `1mo`). Gỡ một vai trò khỏi bộ chọn để xóa cấp bậc của nó.
+- **Cấp bậc cộng dồn hoặc thay thế**: thành viên giữ mọi cấp bậc đã đạt, hoặc chỉ cấp cao nhất. Vai trò của tag được giữ trong cả hai trường hợp.
+- **Thời gian ân hạn**: nếu thành viên đeo lại tag trước khi hết thời gian này, họ giữ các vai trò và thâm niên. Nếu không, họ mất mọi vai trò cấp bậc và bắt đầu lại từ đầu. Các lựa chọn: không có, 30 giây, 1, 5, 15 hoặc 30 phút, 1 giờ.
+- **Thông báo cấp bậc** <PremiumTag />: một tin nhắn trong kênh bạn chọn, đề cập thành viên khi họ lên một cấp bậc. Tin nhắn tùy chỉnh được bằng các biến như `{user.mention}`, `{role.mention}` hoặc `{duration}`.
 
-| | Miễn phí | Premium |
+| | Miễn phí | <PremiumTag /> |
 |---|---|---|
 | Cấp bậc, ngoài vai trò của tag | 1 | 4 |
 | Thời gian ân hạn | Tối đa 1 phút | Tối đa 1 giờ |
-| Thông báo cấp bậc | ❌ | ✅ |
+| Thông báo cấp bậc | Không | Có |
 
-Các cấp bậc vượt giới hạn miễn phí vẫn được giữ nếu máy chủ mất Premium, nhưng chúng không còn được áp dụng cho đến khi Premium quay lại: màn hình báo cấp bậc liên quan.
+Các cấp bậc vượt quá giới hạn miễn phí vẫn được giữ nếu máy chủ mất Premium, nhưng không còn áp dụng cho đến khi Premium quay lại: màn hình báo cấp bậc bị ảnh hưởng.
 
-Một thành viên đã có vai trò của tag vào lúc bạn bật các bậc sẽ nhận **30 ngày thâm niên cho mượn**: họ được coi như đã đeo tag từ 30 ngày trước.
+Một cấp bậc đã xóa vẫn còn trên những thành viên đã có nó: hãy gỡ vai trò từ Discord nếu cần.
 
-Màn hình cũng báo cho bạn khi một vai trò cấp bậc không thể được cấp: vai trò đã bị **xóa** trên Discord (hãy xóa cấp bậc đó), vai trò do **một ứng dụng** hoặc boost máy chủ quản lý, vai trò **nằm trên vai trò của RaidProtect**, hoặc thiếu quyền “**Quản lý vai trò**”.
+Thành viên đã có vai trò của tag vào lúc bạn bật các cấp bậc sẽ nhận **30 ngày thâm niên cho mượn**: họ được coi là đã đeo tag từ 30 ngày trước.
+
+Màn hình cũng báo cho bạn khi một vai trò cấp bậc không cấp được: vai trò đã bị **xóa** trên Discord (hãy xóa cấp bậc đó), vai trò **do một ứng dụng quản lý** hoặc do boost máy chủ, vai trò **nằm trên vai trò của RaidProtect**, hoặc thiếu quyền “**Quản lý vai trò**”.
 
 ### Thâm niên của một thành viên {#seniority}
 
 Thâm niên được tính từ lúc RaidProtect thấy thành viên hiển thị tag. Thành viên rời máy chủ sẽ mất thâm niên này.
 
-Nút “**Thâm niên của một thành viên**” đặt thâm niên này bằng tay: chọn thành viên và khoảng thời gian họ đã hiển thị tag (`0` để họ bắt đầu lại từ bây giờ). Họ nhận các cấp bậc mà thâm niên này đạt được và mất các cấp còn lại. Thành viên phải đang hiển thị tag của máy chủ.
-
-:::info
-Nếu RaidProtect không còn cấp được vai trò của tag (bị gỡ quyền “**Quản lý vai trò**”, vai trò nằm trên vai trò của nó hoặc vừa nhận một quyền kiểm duyệt), Vai trò Tag sẽ bị tạm ngưng: thiết lập được giữ lại, màn hình và nhật ký của bạn cho biết lý do, và nó tự hoạt động lại khi vấn đề được khắc phục. Nếu vai trò đã bị xóa, hãy chọn một vai trò khác. Một cấp bậc đã bị xóa vẫn còn trên những thành viên đã có nó: hãy gỡ vai trò từ Discord nếu cần.
-:::
+Nút “**Thâm niên của một thành viên**” chỉnh thâm niên này bằng tay: chọn thành viên và thời gian họ đã hiển thị tag (`0` để họ bắt đầu lại từ bây giờ). Họ nhận các cấp bậc mà thâm niên này đạt tới và mất các cấp còn lại. Thành viên phải đang hiển thị tag máy chủ.
 
 ## Câu hỏi thường gặp {#faq}
+
+### Làm sao để cấp vai trò cho thành viên đeo tag của máy chủ Discord?
+
+Dùng `/tagrole`, rồi chọn một vai trò có sẵn hoặc nhấp “**Tạo một cái cho tôi**”. RaidProtect sau đó cấp vai trò này cho mỗi thành viên hiển thị tag máy chủ, và gỡ nó khi họ bỏ tag.
+
+### Chuyện gì xảy ra nếu thành viên gỡ tag?
+
+Họ mất vai trò. Nếu có thời gian ân hạn, họ giữ các vai trò và thâm niên khi đeo lại tag trước khi hết thời gian đó. Nếu không, họ bắt đầu lại từ đầu.
+
+### Vai trò Tag có miễn phí không?
+
+Có, với 1 cấp bậc ngoài vai trò của tag và tối đa 1 phút ân hạn. [Premium](/premium) nâng lên 4 cấp bậc và 1 giờ, và thêm thông báo cấp bậc trong một kênh.
 
 ### Vì sao một thành viên có tag mà chưa có vai trò?
 
@@ -105,7 +118,7 @@ Chúng tôi phát hiện tag ở lần cập nhật hồ sơ tiếp theo của t
 
 ### Vì sao vai trò của tôi bị từ chối?
 
-Vai trò Tag không thể là một vai trò đã được RaidProtect sử dụng, một vai trò do ứng dụng quản lý, một vai trò nằm trên RaidProtect hoặc trên bạn, cũng không thể là vai trò có quyền nhạy cảm. Bên dưới lỗi, nút “**Gỡ các quyền này**” gỡ chúng khỏi vai trò thay bạn: cần quyền **Quản lý vai trò** và một vai trò cao hơn vai trò này, và bạn không thể gỡ một quyền mà chính bạn không có. RaidProtect cũng phải có thể sửa vai trò đó.
+Vai trò Tag không thể là vai trò RaidProtect đang dùng, vai trò do ứng dụng quản lý, vai trò nằm trên RaidProtect hoặc trên bạn, cũng như vai trò có quyền nhạy cảm. Bên dưới thông báo lỗi, nút “**Gỡ các quyền này**” gỡ chúng khỏi vai trò thay bạn: bạn cần quyền **Quản lý vai trò** và một vai trò cao hơn vai trò này, và bạn không thể gỡ một quyền mà chính bạn không có. RaidProtect cũng phải sửa được vai trò đó.
 
 ### Các bậc của Vai trò Tag hoạt động thế nào?
 

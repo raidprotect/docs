@@ -1,56 +1,21 @@
 ---
-title: Nyelv
-description: "Állítsd a RaidProtect nyelvét a közösségedhez: a bot a Discord összes nyelvén beszél, vagy követi a Discord-szervered nyelvét."
+title: "Discord bot nyelvének megváltoztatása a RaidProtecten"
+sidebar_label: Nyelv
+description: "Változtasd meg a RaidProtect nyelvét a Discord szervereden: 30 nyelv közül választhatsz, vagy követheti a szerver nyelvét automatikusan."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-A RaidProtect-tel kiválaszthatod, milyen nyelven kommunikáljon a bot, hogy a lehető legjobban illeszkedjen a Discord-közösségedhez.
+A RaidProtect a Discord összes nyelvén beszél. Te választod ki, milyen nyelven látják a tagjaid a nyilvános üzeneteit, vagy hagyhatod, hogy a szerver nyelvét kövesse.
 
-**Nyilvános üzenetek:** a beállított nyelv a RaidProtect által a szervereden küldött nyilvános üzenetekre vonatkozik (naplók, captcha, jelentések stb.).
+- **Nyilvános üzenetek** (naplók, captcha, jelentések…): a szerverhez beállított nyelven jelennek meg.
+- **Privát vagy ideiglenes üzenetek**: a bot használójának a nyelvén maradnak.
 
-**Ideiglenes üzenetek:** a privát vagy átmeneti üzenetek annak a felhasználónak a nyelvén jelennek meg, aki a bottal interakcióba lép.
-
-## 🌐 A támogatott nyelvek listája {#supported}
-
-- **Francia**
-- **Angol**
-- **Spanyol**
-- **Német**
-- **Brazil portugál**
-- **Olasz**
-- **Török**
-- **Vietnami**
-- **Indonéz**
-- **Cseh**
-- **Dán**
-- **Horvát**
-- **Litván**
-- **Magyar**
-- **Holland**
-- **Norvég**
-- **Lengyel**
-- **Román**
-- **Finn**
-- **Svéd**
-- **Japán**
-- **Egyszerűsített kínai**
-- **Hagyományos kínai**
-- **Koreai**
-- **Orosz**
-- **Ukrán**
-- **Bolgár**
-- **Görög**
-- **Hindi**
-- **Thai**
-
-Ez a Discord összes nyelve: aki brit angolt vagy latin-amerikai spanyolt használ, angol, illetve spanyol nyelvű üzeneteket kap.
-
-## ⚙️ A bot nyelvének módosítása {#change}
+## <BotIcon name="Settings" />A bot nyelvének megváltoztatása {#change}
 
 1. Add ki a [`/settings` parancsot](./setup.md#settings).
 2. Az „**Általános**” lapon kattints a „**Nyelv**” melletti „**Szerkesztés**” gombra.
-3. Válaszd ki a kívánt nyelvet, majd erősítsd meg. A latin betűs nyelvek az első listában vannak, a többi (japán, kínai, koreai, orosz, ukrán, bolgár, görög, hindi, thai) a másodikban, az „**Egyéb nyelvek**” alatt.
+3. Válaszd ki a kívánt nyelvet, majd hagyd jóvá. A latin ábécés nyelvek az első listában vannak, a többi a másodikban, a „**További nyelvek**” alatt.
 
 <SettingsModal name="lang" />
 
@@ -60,6 +25,23 @@ A módosítás azonnal érvénybe lép, és megjelenik a szerver naplóiban.
 
 Az első lehetőség, „**A szerver nyelvének követése**”, a Discord Közösség beállításaiban megadott fő nyelvet használja. Ez az alapértelmezett beállítás.
 
-:::info
-A RaidProtect nyelvi támogatása folyamatosan bővül! [Javasold](https://suggestions.raidprotect.bot) a botra kívánt nyelveket, vagy [szavazz](https://suggestions.raidprotect.bot) a már javasolt nyelvekre, hogy felkerüljenek.
-:::
+## <BotIcon name="Language" />Elérhető nyelvek {#supported}
+
+| Lista | Nyelvek |
+|---|---|
+| **Latin ábécé** | Francia, angol, spanyol, német, brazil portugál, olasz, török, vietnami, indonéz, cseh, dán, horvát, litván, magyar, holland, norvég, lengyel, román, finn, svéd |
+| „**További nyelvek**” | Japán, egyszerűsített kínai, hagyományos kínai, koreai, orosz, ukrán, bolgár, görög, hindi, thai |
+
+Aki brit angolt vagy latin-amerikai spanyolt használ, az angol, illetve spanyol nyelvet kapja.
+
+Hiányzik egy nyelv? [Javasold, vagy szavazz](https://suggestions.raidprotect.bot) a már javasoltakra.
+
+## Gyakori kérdések {#faq}
+
+### Hogyan állítsam magyarra a RaidProtectet?
+
+A `/settings` parancs „**Általános**” lapján kattints a „**Nyelv**” melletti „**Szerkesztés**” gombra, majd válaszd a magyart. A nyelvet a telepítés közben is kiválaszthatod a `/setup` paranccsal.
+
+### Miért válaszol a bot más nyelven, mint a szerver nyelve?
+
+A privát vagy ideiglenes válaszok a bot használójának a nyelvén jelennek meg, nem a szerveréén. Csak a nyilvános üzenetek követik a `/settings` parancsban választott nyelvet.

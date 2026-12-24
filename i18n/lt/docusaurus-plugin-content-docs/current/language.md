@@ -1,56 +1,21 @@
 ---
-title: Kalba
-description: "Pakeiskite RaidProtect kalbą, kad ji tiktų Jūsų bendruomenei: botas kalba visomis Discord kalbomis arba seka Jūsų Discord serverio kalbą."
+title: "Boto kalbos keitimas Discord serveryje"
+sidebar_label: Kalba
+description: "Pakeiskite RaidProtect kalbą savo Discord serveryje: 30 kalbų, tarp jų ir lietuvių, arba automatiškai sekite serverio kalbą."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect leidžia pasirinkti botui naudojamą kalbą, kad jis kuo geriau tiktų Jūsų Discord bendruomenei.
+RaidProtect kalba visomis Discord kalbomis. Pasirenkate, kokia kalba nariai matys viešas boto žinutes, arba leidžiate jam sekti serverio kalbą.
 
-**Vieši pranešimai:** nustatyta kalba taikoma viešoms žinutėms, kurias RaidProtect siunčia Jūsų serveryje (žurnalai, captcha, pranešimai ir kt.).
+- **Viešos žinutės** (žurnalai, captcha, pranešimai ir kt.): rodomos serveriui pasirinkta kalba.
+- **Privačios arba laikinos žinutės**: lieka botu besinaudojančio asmens kalba.
 
-**Laikinos žinutės:** privačios arba laikinos žinutės rodomos tos kalbos, kuria naudojasi su botu bendraujantis naudotojas.
-
-## 🌐 Palaikomų kalbų sąrašas {#supported}
-
-- **Prancūzų**
-- **Anglų**
-- **Ispanų**
-- **Vokiečių**
-- **Brazilijos portugalų**
-- **Italų**
-- **Turkų**
-- **Vietnamiečių**
-- **Indoneziečių**
-- **Čekų**
-- **Danų**
-- **Kroatų**
-- **Lietuvių**
-- **Vengrų**
-- **Olandų**
-- **Norvegų**
-- **Lenkų**
-- **Rumunų**
-- **Suomių**
-- **Švedų**
-- **Japonų**
-- **Supaprastinta kinų**
-- **Tradicinė kinų**
-- **Korėjiečių**
-- **Rusų**
-- **Ukrainiečių**
-- **Bulgarų**
-- **Graikų**
-- **Hindi**
-- **Tajų**
-
-Tai visos Discord kalbos: narys, kuris naudoja britų anglų arba Lotynų Amerikos ispanų kalbą, gauna anglų arba ispanų kalbą.
-
-## ⚙️ Boto kalbos keitimas {#change}
+## <BotIcon name="Settings" />Kaip pakeisti boto kalbą {#change}
 
 1. Naudokite [komandą `/settings`](./setup.md#settings).
 2. Skirtuke „**Bendra**“ spustelėkite „**Keisti**“ šalia „**Kalba**“.
-3. Pasirinkite norimą kalbą ir patvirtinkite. Lotyniško alfabeto kalbos yra pirmajame sąraše, kitos (japonų, kinų, korėjiečių, rusų, ukrainiečių, bulgarų, graikų, hindi, tajų) antrajame, „**Kitos kalbos**“.
+3. Pasirinkite norimą kalbą ir patvirtinkite. Lotyniško alfabeto kalbos yra pirmajame sąraše, kitos antrajame, „**Kitos kalbos**“.
 
 <SettingsModal name="lang" />
 
@@ -60,6 +25,23 @@ Pakeitimas įsigalioja iš karto ir atsispindi serverio žurnaluose.
 
 Pirmoji parinktis „**Sekti serverio kalbą**“ naudoja pagrindinę kalbą, nustatytą Discord bendruomenės nustatymuose. Tai numatytasis nustatymas.
 
-:::info
-RaidProtect kalbų palaikymas nuolat plečiasi! [Pasiūlykite](https://suggestions.raidprotect.bot) kalbas, kurių norėtumėte matyti, arba [balsuokite](https://suggestions.raidprotect.bot) už jau pasiūlytas kalbas, kad jos būtų greičiau pridėtos.
-:::
+## <BotIcon name="Language" />Palaikomos kalbos {#supported}
+
+| Sąrašas | Kalbos |
+|---|---|
+| **Lotyniškas alfabetas** | Prancūzų, anglų, ispanų, vokiečių, Brazilijos portugalų, italų, turkų, vietnamiečių, indoneziečių, čekų, danų, kroatų, lietuvių, vengrų, olandų, norvegų, lenkų, rumunų, suomių, švedų |
+| „**Kitos kalbos**“ | Japonų, supaprastinta kinų, tradicinė kinų, korėjiečių, rusų, ukrainiečių, bulgarų, graikų, hindi, tajų |
+
+Narys, kuris naudoja britų anglų arba Lotynų Amerikos ispanų kalbą, gauna anglų arba ispanų kalbą.
+
+Trūksta kalbos? [Pasiūlykite ją arba balsuokite](https://suggestions.raidprotect.bot) už jau pasiūlytas.
+
+## Dažniausiai užduodami klausimai {#faq}
+
+### Kaip nustatyti RaidProtect lietuvių kalbą?
+
+Komandoje `/settings`, skirtuke „**Bendra**“, spustelėkite „**Keisti**“ šalia „**Kalba**“, tada pasirinkite lietuvių kalbą. Kalbą galite pasirinkti ir diegimo metu, naudodami `/setup`.
+
+### Kodėl botas atsako kita kalba nei serverio?
+
+Privačios arba laikinos žinutės rodomos botu besinaudojančio asmens kalba, o ne serverio. Tik viešos žinutės seka `/settings` pasirinktą kalbą.

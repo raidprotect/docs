@@ -1,58 +1,75 @@
 ---
-title: Join lock
-description: "RaidProtect'in Join lock özelliği, Discord'un 24 saatlik sınırının ötesinde, Discord sunucunuza yeni katılımları kalıcı olarak engeller."
+title: "Discord sunucusunu yeni üyelere kapatma"
+sidebar_label: Join lock
+description: "Discord'un 24 saatlik sınırı olmadan, /joinlock ile Discord sunucunuzu istediğiniz kadar yeni üyelere kapatın."
 ---
 
 import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
 
 {/* <JoinLockMockup /> : şimdilik gizli */}
 
-RaidProtect'in **Join lock** özelliği, siz devre dışı bırakana kadar sunucuya yeni katılımlara erişimi kapatır; böylece Discord'un bu engellemeye yalnızca “**Katılımları duraklat**” siber güvenlik eylemiyle 24 saat için izin veren yerel sınırlamasını aşar.
+Discord katılımları duraklatmanıza izin verir, ancak yalnızca 24 saatliğine: sonra elle yeniden başlatmak gerekir. RaidProtect'in **Join lock**'u (katılım kilidi) Discord sunucunuzu siz devre dışı bırakana kadar yeni üyelere kapatır.
 
-## 🚦 Kullanım durumları ve öneriler {#recommendations}
+<InBrief>
 
-- **Özel ve kapalı sunucular:** Join lock, özel kalması gereken ve hiçbir yeni katılım istemeyen sunucular (şirket sunucuları, küçük ekipler, özel gruplar) için özellikle önerilir.
-- **Ekip sunucuları:** Yalnızca yetkili üyelerin erişebilmesi gereken, moderasyon veya yönetim ekibine ayrılmış sunucular için.
-- **Şirket veya profesyonel sunucular:** Discord'u dahili olarak kullanan ve sunucuya yalnızca mevcut çalışanların erişebilmesini garanti etmek isteyen kuruluşlar için.
-- **Sınırlı boyutlu topluluklar:** İstenen azami boyuta ulaşmış ve artık kalıcı olarak yeni üye kabul etmek istemeyen sunucular için.
+- <BotIcon name="Block" />**Ne işe yarar:** kimsenin girmesine izin vermemek, süre sınırı olmadan.
+- <BotIcon name="Time" />**Varsayılan:** devre dışıdır, yalnızca elle etkinleşir.
+- <BotIcon name="SupportsCommand" />**Komut:** `/joinlock`
 
-## ❓ Join lock nasıl çalışır {#working}
+</InBrief>
 
-Join lock etkin olduğu sürece RaidProtect, gelenlere Otomatik RaidMode için seçtiğiniz [baskın sırasındaki eylemi](./raid-mode.md#action) uygular. Her 24 saatte bir elle yenilenmesi gereken yerel Discord özelliğinin aksine engelleme, siz devre dışı bırakana kadar müdahale olmadan sürer.
+## <BotIcon name="User" />Sunucu ne zaman kapatılmalı? {#recommendations}
 
-| Baskın sırasındaki eylem | Join lock'un etkisi |
-|---|---|
-| “**Davetleri kilitle**” (varsayılan) | Sunucunun davetleri devre dışı bırakılır: yeni kimse giremez. |
-| “**Gelenleri at**” ([Premium](/tr/premium)) | Her gelen atılır ve katılımların kapalı olduğunu belirten bir özel mesaj alır. |
-| “**Captcha'ya gönder**” | Gelenler **[captcha](./captcha.md)'yı çözdükten sonra girebilir**: sunucu bu nedenle kapalı değildir. |
-| “**Baskın boyunca captcha dondurulur**” | Join lock etkin olduğu sürece gelenler captcha'nın arkasında bekler. |
+- **Özel sunucu:** yeni katılım beklemeyen özel bir grup ya da dar bir ekip.
+- **Ekip sunucusu:** yalnızca moderasyon ya da yönetim ekibinin zaten yetkili üyelerinin erişmesi gerekir.
+- **Şirket sunucusu:** Discord'u kurum içinde kullanıyorsunuz ve sunucuya yalnızca mevcut çalışanlar erişmeli.
+- **Sınırlı büyüklükte topluluk:** sunucu istediğiniz boyuta ulaştı.
+
+Bir hesap dalgasını birkaç dakika ya da birkaç saat durdurmak için bunun yerine [baskın modunu](./raid-mode.md) kullanın.
+
+## <BotIcon name="AntiraidWhite" />Nasıl çalışır? {#working}
+
+Join lock, Otomatik RaidMode için seçtiğiniz [baskın sırasındaki eylemi](./raid-mode.md#action) yeni gelenlere uygular. Sunucunun gerçekten kapanıp kapanmadığına bu eylem karar verir:
+
+| Baskın sırasındaki eylem | Yeni üyelere ne olur | Sunucu kapalı mı? |
+|---|---|---|
+| “**Davetleri kilitle**” (varsayılan) | Sunucu davetleri devre dışı bırakılır, kimse giremez. | Evet |
+| “**Gelenleri at**” <PremiumTag /> | Her yeni gelen atılır, katılımların kapalı olduğunu söyleyen bir özel mesaj alır. | Evet |
+| “**Baskın boyunca captcha dondurulur**” | Join lock etkin olduğu sürece yeni gelenler captcha'nın arkasında bekler. | Evet |
+| “**Captcha'ya gönder**” | Yeni gelenler **[captcha](./captcha.md) çözdükten sonra girer**. | Hayır |
+
+Zaten sunucuda olan üyeler hiçbir fark görmez. Join lock etkin olduğu sürece [karşılama mesajı](./onboarding.md#welcome-message) duraklatılır.
 
 :::warning
-Gerçekten kapalı kalması gereken bir sunucu için “**Davetleri kilitle**”, “**Gelenleri at**” veya “**Baskın boyunca captcha dondurulur**”u seçin. “**Captcha'ya gönder**” ile Join lock yalnızca gelenlere captcha'yı zorunlu kılmakla yetinir.
-:::
-:::info
-Sunucuda zaten bulunan üyeler etkin kalır ve sunucuyu normal şekilde kullanmaya devam edebilir. [Karşılama mesajı](./onboarding.md#welcome-message), Join lock etkin olduğu sürece susar.
-:::
-:::warning
-“**Davetleri kilitle**” eylemiyle, Discord'un topluluk özellikleri Join lock için vazgeçilmezdir. [Sunucunuzda topluluğun etkinleştirildiğini kontrol etmek için rehberimizi izleyin.](../guides/community.md) Diğer eylemler topluluk olmadan çalışır.
+“**Davetleri kilitle**” Discord'un topluluk özelliklerini gerektirir. [Sunucunuzda topluluğun etkin olduğunu kontrol edin.](../guides/community.md) Diğer eylemler bunsuz çalışır.
 :::
 
-## 🚩 Join lock yapılandırması {#config}
+## <BotIcon name="Settings" />Join lock'u etkinleştirme veya devre dışı bırakma {#config}
 
-Şu komutu kullanın: ```/joinlock [status]```
+<Command name="/joinlock [status]" />
 
-- Seçenek olmadan komut, Join lock'un durumunu “**Etkinleştir**” veya “**Devre dışı bırak**” düğmesiyle birlikte gösterir.
-- `[status]` yerine doğrudan etkinleştirmek için **True** ya da devre dışı bırakmak için **False** yazın.
+- **Seçenek olmadan** komut Join lock'un durumunu, bir “**Etkinleştir**” veya “**Devre dışı bırak**” düğmesiyle gösterir.
+- **`[status]`**: etkinleştirmek için `True`, doğrudan devre dışı bırakmak için `False`.
 
 ![/joinlock komutunun ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
 
-Komut **Sunucuyu Yönet** iznini gerektirir ve her durum değişikliğinde log kanalına bir mesaj gönderilir.
+Her durum değişikliğinde log kanalına bir mesaj gönderilir. Komut ayrıca [ön ekle de kullanılabilir](../guides/prefix.md).
+
+Yeni üyelere ne olacağını değiştirmek için: <SettingsPath to={['Katılımlar', 'Otomatik RaidMode', 'Baskın sırasındaki eylem']} />
 
 :::info
-`joinlock` komutu [ön ekle kullanılabilir](../guides/prefix.md). Join lock etkin olduğu sürece [`/raidmode` komutu](./raid-mode.md#enable) kullanılamaz: önce Join lock'u devre dışı bırakın.
+Join lock etkin olduğu sürece [`/raidmode` komutu](./raid-mode.md#enable) kullanılamaz: önce Join lock'u devre dışı bırakın.
 :::
 
 ## Sık sorulan sorular {#faq}
+
+### Bir Discord sunucusuna yeni üyelerin katılması nasıl engellenir?
+
+`/joinlock` yazın ve “**Etkinleştir**”e tıklayın. Varsayılan olarak sunucu davetleri devre dışı bırakılır ve kimse giremez. “**Sunucuyu Yönet**” izni gerekir.
+
+### Bir Discord sunucusu ne kadar süre kapatılabilir?
+
+İstediğiniz kadar. Discord'un güvenlik eylemi 24 saat sonra durur; Join lock siz devre dışı bırakana kadar etkin kalır, yenilemeniz gerekmez.
 
 ### Baskın modundan farkı nedir?
 

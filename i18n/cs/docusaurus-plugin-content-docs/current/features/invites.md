@@ -1,15 +1,23 @@
 ---
-title: Pozvánky
-description: "Příkaz /invites od RaidProtectu ukáže pozvánky vašeho serveru Discordu v poměru k limitu 1 000, včetně jejich statistik, vytváří pokročilé pozvánky a udržuje server pod limitem."
+title: "Pozvánky na Discordu: přehled, limit a úklid"
+sidebar_label: Pozvánky
+description: "Zjistěte, kdo zve na váš Discord server, vytvářejte pozvánky na míru a zůstaňte pod limitem 1 000 příkazem /invites."
 ---
 
-Discord nepřijímá víc než **1 000 pozvánek** na server: po dosažení tohoto počtu už nikdo žádnou nevytvoří, ani vaši členové, ani partneři. Příkaz `/invites` ukáže, jak na tom váš server je, kdo pozvánky vytváří a které se opravdu používají, a vytváří pozvánky s nastavením, které Discord ve svém rozhraní nenabízí.
+Discord server nemůže mít víc než **1 000 pozvánek**: když se tento počet dosáhne, už žádnou nevytvoří nikdo, ani vaši členové, ani partneři. Příkaz `/invites` RaidProtectu ukáže, jak na tom váš server je, kdo pozvánky vytváří a které se skutečně používají. Vytváří také pozvánky s nastavením, které Discord ve svém rozhraní nenabízí.
 
-Použijte příkaz: ```/invites```
+<InBrief>
 
-Odpověď je skrytá: vidíte ji jen vy a nikdo v ní není zmíněn. Příkaz ve výchozím nastavení vyžaduje oprávnění **Spravovat server** a RaidProtect ho potřebuje také, aby mohl pozvánky číst.
+- <BotIcon name="Invite" />**K čemu to je:** sledovat pozvánky serveru, vytvářet je na míru a mazat ty, které už nejsou potřeba.
+- <BotIcon name="Settings" />**Příkaz:** `/invites`
 
-## 📊 Statistiky pozvánek {#stats}
+</InBrief>
+
+<Command name="/invites" />
+
+Odpověď vidíte jen vy a nikdo v ní není zmíněn. RaidProtect také potřebuje oprávnění **Spravovat server**, aby mohl pozvánky číst.
+
+## <BotIcon name="Activity" />Statistiky pozvánek {#stats}
 
 Panel „**Pozvánky serveru**“ zobrazuje počet pozvánek serveru z 1 000. Když se server blíží limitu nebo ho dosáhl, upozorní na to rámeček s připomenutím, že nepotřebné pozvánky je třeba smazat v Nastavení serveru > Pozvánky.
 
@@ -27,12 +35,14 @@ Pod ním oddíl „**Statistiky**“ rozebírá:
 Graf ukazuje pozvánky vytvořené v jednotlivých dnech za posledních 15 dní, s celkovým počtem, obdobím a dnem maxima. Čte se z protokolu auditu Discordu, takže se počítají i pozvánky, které byly mezitím smazány. Bez oprávnění **Zobrazit protokol auditu** RaidProtect vidí jen pozvánky, které jsou stále aktivní, a graf to uvádí.
 
 :::tip
-Máte hodně pozvánek bez vypršení, které nikdy nebyly použity? Právě ty zaplňují limit. Smažte je v Nastavení serveru > Pozvánky a vytvářejte raději pozvánky, které vyprší. [Automatický limit](#auto-limit) to udělá za vás.
+Máte hodně pozvánek bez vypršení, které nikdy nebyly použity? Právě ty zaplňují limit. Smažte je v Nastavení serveru > Pozvánky a vytvářejte raději pozvánky, které vyprší. [Automatický limit](#auto-limit) <PremiumTag /> to udělá za vás.
 :::
 
-## ➕ Vytvoření pozvánky {#create}
+## <BotIcon name="Invite" />Vytvoření pozvánky {#create}
 
-Tlačítko „**Vytvořit pozvánku**“ vedle nadpisu panelu otevře editor. Pozvánku nastavte v jeho nabídkách a pak klikněte na „**Vytvořit**“.
+Tlačítko „**Vytvořit pozvánku**“ vedle nadpisu panelu otevře editor. Nastavte pozvánku v jeho menu a klikněte na „**Vytvořit**“. Tlačítko je zašedlé, když server dosáhl 1 000 pozvánek.
+
+Potřebujete oprávnění **Vytvořit pozvánku** ve zvoleném kanálu a RaidProtect ho potřebuje také.
 
 | Nastavení | Možnosti |
 |---|---|
@@ -51,38 +61,38 @@ Po vytvoření pozvánky RaidProtect shrne její nastavení: kanál, vypršení,
 Pozvánka nikdy neudělí roli s citlivým oprávněním (administrátor, správa, moderace…), ani když ji vytváří majitel: [bezpečnostní audit](./audit.md) by takovou pozvánku okamžitě nahlásil. Editor roli odmítne a pojmenuje dotčená oprávnění.
 :::
 
-:::info
-K vytvoření pozvánky potřebujete oprávnění **Vytvořit pozvánku** ve zvoleném kanálu a RaidProtect také. Tlačítko je zašedlé, když server dosáhl 1 000 pozvánek.
-:::
+## <BotIcon name="Filter" />Automatický limit <span className="badge-premium">Premium</span> {#auto-limit}
 
-## 🔢 Automatický limit <span className="badge-premium">Premium</span> {#auto-limit}
+<PremiumCard only compact>
 
-Jakmile je dosaženo 1 000 pozvánek, nikdo další už žádnou nevytvoří: ani člen, který chce přivést kamaráda do svého hlasového kanálu, ani váš tým, ani vaši partneři. Automatický limit udržuje server pod 1 000 pozvánek, které Discord povoluje: každý může pozvánku vždy vytvořit, když ji potřebuje, a nikdo nemusí uklízet.
+Automatický limit drží server pod 1 000 pozvánkami Discordu. Člen, který chce přivést kamaráda do svého hlasového kanálu, váš tým nebo vaši partneři mohou pozvánku vždy vytvořit, aniž by někdo musel uklízet.
 
 V panelu `/invites` zvolte limit ve výběru v oddílu „**Automatický limit**“: „**Vypnuto**“ *(výchozí)*, nejvýše 999, 990 nebo 950 pozvánek.
 
 Nad limitem každá nová pozvánka smaže jednu starou, ať už byla vytvořena příkazem `/invites`, z Discordu, nebo jiným botem:
 
-- **nejdřív zmizí nejstarší a nejméně používané.** Pozvánka stará 300 dní a nikdy nepoužitá zmizí mnohem dřív než pozvánka stejného stáří použitá 50krát;
-- **nikdy se nemažou:** vlastní URL, pozvánka mladší než jeden den, pozvánka RaidProtectu pro váš server a ta, která byla právě vytvořena.
+- **Nejstarší a nejméně používané odcházejí první.** Pozvánka stará 300 dní a nikdy nepoužitá odejde mnohem dřív než pozvánka stejného stáří použitá 50krát.
+- **Nikdy se nesmažou:** vlastní URL, pozvánka mladší než jeden den, pozvánka RaidProtectu pro váš server a ta, která byla právě vytvořena.
 
 Každé smazání se zaznamená do protokolu auditu Discordu. Pokud máte kanál [logů](./logs.md) serveru, RaidProtect do něj každý průchod shrne: smazané pozvánky a kolik jich zůstává nad limitem, protože nebyly dost staré pozvánky.
 
-:::tip
-Server už zvolený limit překračuje? Panel to uvádí: při příštím vytvoření RaidProtect smaže nejstarší a nejméně používané pozvánky, aby se k limitu vrátil.
-:::
+Je server už nad zvoleným limitem? Panel to uvede: při příštím vytvoření RaidProtect smaže nejstarší a nejméně používané pozvánky, aby se k limitu vrátil. Bez oprávnění **Spravovat server** nemůže smazat žádnou pozvánku a panel na to upozorní.
 
-:::warning
-Bez oprávnění **Spravovat server** RaidProtect nemůže smazat žádnou pozvánku a panel na to upozorní.
-:::
+</PremiumCard>
 
-## 🛡️ Anti-spam pozvánek {#antispam}
+## <BotIcon name="AntispamWhite" />Anti-spam pozvánek {#antispam}
 
-Člen, který vytvoří příliš mnoho pozvánek za krátkou dobu, je sankcionován a pozvánky z dávky se smažou. Nastavení se otevře z `/invites` nebo z anti-spamu v `/settings`: viz [Anti-spam pozvánek](./anti-spam.mdx#invites).
+Vytváří člen za krátkou dobu mnoho pozvánek? Může to zvládnout anti-spam. Nastavení otevřete z `/invites` nebo z anti-spamu v `/settings`.
 
-## 🧹 Prune pozvánek <span className="badge-experiment">Experiment</span> {#prune}
+<FeatureCard icon="AntispamWhite" to="/docs/features/anti-spam#invites">
 
-Prune se testuje na několika serverech. Tlačítko „**Prune**“ pod panelem smaže najednou pozvánky, které splňují **všechny** zvolené podmínky:
+Člen, který za krátkou dobu vytvoří příliš mnoho pozvánek, je sankcionován a pozvánky, které těsně předtím vytvořil, se smažou.
+
+</FeatureCard>
+
+## <BotIcon name="Trash" />Prune pozvánek <span className="badge-experiment">Experiment</span> {#prune}
+
+Prune je velký úklid pozvánek. Testuje se na několika serverech. Tlačítko „**Prune**“ pod panelem smaže najednou pozvánky, které splňují **všechny** zvolené podmínky:
 
 | Podmínka | Co vybírá |
 |---|---|
@@ -95,12 +105,28 @@ Prune se testuje na několika serverech. Tlačítko „**Prune**“ pod panelem 
 
 „**Náhled**“ spočítá dotčené pozvánky a ukáže několik z nich s tvůrcem, použitím a kanálem. Nic se nesmaže, dokud neklepnete na „**Smazat pozvánky**“ s počtem. Mazání pokračuje, i když zprávu zavřete: shrnutí přijde ve zprávě a v logech serveru. Vlastní URL se nikdy nemaže.
 
-| | Zdarma | <span className="badge-premium">Premium</span> |
+| | Zdarma | <PremiumTag /> |
 |---|---|---|
 | Četnost | Jeden prune týdně | Jeden prune denně |
 | Pozvánek na prune | Nejvýše 100: nejdřív nejméně používané, pak nejstarší | Bez limitu |
 
 ## Často kladené otázky {#faq}
+
+### Kolik pozvánek může mít Discord server?
+
+Nejvýše 1 000. Zadejte `/invites` a uvidíte, kolik jich váš server už má a kolik se nikdy nepoužilo.
+
+### Jak zjistit, kdo na Discord serveru zve nejvíc lidí?
+
+Zadejte `/invites` a podívejte se na „**Nejčastější tvůrci**“: oddíl ukazuje 3 členy, kteří přivedli nejvíc lidí. Můžete je seřadit i podle počtu vytvořených pozvánek.
+
+### Jak vytvořit pozvánku na Discordu, která uděluje roli?
+
+V `/invites` klikněte na „**Vytvořit pozvánku**“, vyberte role v „**Role udělené při příchodu**“ a klikněte na „**Vytvořit**“. Role s citlivým oprávněním se odmítnou.
+
+### Jak smazat nepotřebné pozvánky na Discordu?
+
+Ručně v Nastavení serveru > Pozvánky. S [Premium](/premium) [automatický limit](#auto-limit) smaže nejstarší a nejméně používané pozvánky, když server překročí zvolený počet.
 
 ### Co se stane, když server dosáhne 1 000 pozvánek?
 

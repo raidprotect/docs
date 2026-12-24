@@ -1,35 +1,41 @@
 ---
-title: Denunciar uma violação ao Discord
-description: "Encontrou um usuário mal-intencionado no Discord? Saiba como denunciá-lo ao Discord para que seja punido na origem."
+title: "Denunciar uma mensagem ou uma conta ao Discord"
+sidebar_label: Denunciar uma violação ao Discord
+description: "Denuncie uma mensagem ou uma conta ao Discord: quais infrações denunciar, que provas reunir, como preencher o formulário e que resposta esperar."
 ---
-Você encontrou um usuário mal-intencionado no Discord? Denuncie-o para que ele seja sancionado.
 
-No Discord, alguns usuários nem sempre têm boas intenções. Se eles tiverem um comportamento particularmente prejudicial para a comunidade, é recomendável **denunciá-los à equipe de Confiança e Segurança do Discord**. Se a violação for verificada, o usuário poderá enfrentar sanções que vão desde um aviso até a exclusão da conta. 😖
+Um usuário assedia seus membros, divulga conteúdo ilegal ou publica informações privadas? Bani-lo protege seu servidor, mas a conta dele continua ativa em outros lugares. Denuncie-o à equipe de **Confiança e Segurança** do Discord: se a infração for confirmada, ele corre o risco de um aviso, e até da exclusão da conta.
 
-## 🧐 Que tipos de violações devem ser denunciados? {#types-of-violations}
+## <BotIcon name="Warning" />Quais infrações denunciar? {#types-of-violations}
 
-Obviamente, nem todos os tipos de violações são motivo para exclusão de conta. Os comportamentos puníveis estão descritos nas **[Diretrizes da Comunidade](https://discord.com/guidelines) do Discord** (bem como nos [Termos de Serviço](https://discord.com/terms), mas eles são mais jargão jurídico do que diretrizes claras). A lista de tipos de denúncia da página de denúncias é um ótimo resumo para quem não gosta de ler.
+- **Denunciar ao Discord:** os comportamentos **nocivos para a comunidade** (spam, promoção de conteúdo ilegal…) e os **ataques graves a uma pessoa** (doxxing, assédio).
+- **Resolver sem o Discord:** para comportamentos menos graves, **bana** o usuário do seu servidor, ou [bloqueie-o](https://support.discordapp.com/hc/pt-br/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) em todo o Discord.
+- **Se você não é moderador do servidor:** avise também a equipe de moderação, que tem o dever de agir.
 
-Como regra geral, comportamentos que são **prejudiciais para a comunidade** (spam, promoção de conteúdo ilegal, etc.) ou que constituem **danos graves a um usuário** (doxxing, assédio) devem ser denunciados.
+As regras do Discord estão descritas nas [Diretrizes da Comunidade](https://discord.com/guidelines). Os [Termos de Serviço](https://discord.com/terms) são mais jurídicos e menos fáceis de ler. Para ir rápido, a lista dos tipos de relatório, no formulário de denúncia, é um bom resumo.
 
-Para comportamentos menos extremos, **prefira o banimento** (em um servidor) ou o [bloqueio](https://support.discordapp.com/hc/fr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) (em todo o Discord). Se você não for moderador no servidor onde os atos acontecem, não hesite em denunciá-los à equipe de moderação desse servidor, que tem o dever de agir.
+## <BotIcon name="Search" />Reunir as provas {#recover-evidences}
 
-## 🕵️ Reunir provas {#recover-evidences}
+Você precisa de pelo menos um **link de mensagem**, e de vários se possível. As **capturas de tela não servem de nada**: são fáceis demais de falsificar.
 
-Para fazer uma denúncia, você precisa fornecer provas. Antes de tudo, saiba que **capturas de tela não servem para nada**, pois são muito fáceis de falsificar. Você vai precisar obrigatoriamente de um link de mensagem (ou de vários, o que é ainda melhor).
+Na mensagem que você quer denunciar:
 
-**Estes links são muito fáceis de obter**. Em uma mensagem correspondente à violação que você quer denunciar, clique com o botão direito > Copiar link da mensagem (no computador) ou toque e segure > Compartilhar > Copiar para a área de transferência (no celular).
+- **No computador:** clique direito > “**Copiar link da mensagem**”.
+- **No celular:** toque longo > “**Compartilhar**” > “**Copiar**”.
 
-## 📪 Denunciar a violação à equipe de _Confiança e Segurança_ {#report-to-tns}
+## <BotIcon name="Report" />Enviar a denúncia {#report-to-tns}
 
-Fazer uma denúncia é muito fácil e leva apenas alguns minutos. Primeiro, acesse o **formulário dedicado** seguindo o link **https://dis.gd/report**.
+A denúncia leva alguns minutos:
+
+1. Abra o formulário do Discord: **https://dis.gd/report**.
+2. Escolha o tipo de relatório. **As informações pedidas mudam** conforme a sua escolha.
+3. Cole o link da mensagem no lugar indicado. Se você tiver outros, adicione-os na descrição.
+4. Descreva os fatos, da forma mais completa possível e com educação, e depois envie.
 
 ![Captura de tela de denúncia ao Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
 
-Dependendo do tipo de denúncia escolhido, **serão solicitadas diferentes informações**. Insira o link da mensagem obtido no passo anterior no campo apropriado (e opcionalmente outros na descrição). Não hesite em ser **o mais detalhado possível** e não se esqueça das regras básicas de cortesia. 😇
+### A resposta do Discord {#discord-response}
 
-### 📨 A resposta do Discord {#discord-response}
-
-Alguns dias após a sua denúncia (normalmente em menos de uma semana), você deve receber **uma resposta por e-mail** do Discord. Saiba que você não poderá saber quais sanções foram (ou não) aplicadas ao usuário denunciado. 😒
+O Discord **responde por e-mail** alguns dias depois, em geral em menos de uma semana. Ele não dirá se o usuário foi sancionado, nem como.
 
 ![Captura de tela da resposta do Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)

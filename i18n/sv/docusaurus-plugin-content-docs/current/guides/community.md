@@ -1,45 +1,52 @@
 ---
-title: Aktivera Community
-description: "Aktivera Discord-communityn på din server för att låsa upp de säkerhetsinställningar som RaidProtect behöver: Stängda DM, RaidMode med mera."
+title: "Aktivera Community på en Discord-server"
+sidebar_label: Aktivera Community
+description: "Aktivera Community på din Discord-server i fyra steg för att låsa upp RaidProtects stängda DM och blockering av inbjudningar."
 ---
 
-När du aktiverar Community blir flera avancerade säkerhetsinställningar i Discord tillgängliga, och vissa av RaidProtects funktioner behöver dem:
-- [Stängda DM](../features/dm-lock.mdx) (**DM Lock**).
+Community är ett läge i Discord som låser upp fler säkerhetsinställningar på din server. Vissa av RaidProtects skydd bygger på det. Den här guiden visar hur du aktiverar det.
+
+Community behövs för:
+- [Stängda DM](../features/dm-lock.mdx);
 - [RaidMode](../features/raid-mode.md) och [Join lock](../features/join-lock.mdx), **bara** med åtgärden ”**Blockera inbjudningar**” under raiden (standardinställningen).
 
 [Captchan](../features/captcha.md) och de andra åtgärderna i RaidMode (”**Kicka nyanlända**”, ”**Skicka till captcha**”, ”**Captcha fryst under raiden**”) fungerar utan Community.
 
-## 🚦 Krav {#requirement}
+## <BotIcon name="ServerOwner" />Innan du börjar {#requirement}
 
-- Vara administratör för Discord-servern.
+Du måste vara administratör för Discord-servern.
 
-## 🚩 Aktivera Community-funktionerna {#steps}
+## <BotIcon name="Succeed" />Aktivera Community {#steps}
 
-1. **Öppna din servers inställningar**
-   - Klicka på serverns namn uppe till vänster > ”Serverinställningar”.
+1. **Öppna din servers inställningar.** Klicka på serverns namn uppe till vänster och sedan på ”**Serverinställningar**”.
 
-2. **Gå till avsnittet ”Community”**
-   - Gå till fliken **Aktivera Community** i sidofältet och klicka sedan på **Kom igång**.
+2. **Öppna fliken ”Aktivera Community”** i sidofältet och klicka sedan på ”**Kom igång**”. Om fliken heter ”**Community-översikt**” är det redan aktiverat: du behöver inte göra något.
 
-:::note
-Om Community redan är aktiverat på din server heter avsnittet **Community-översikt**.
-:::
+   ![Skärmbild av aktiveringen av Discord Community](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
 
-3. **Följ aktiveringsguiden**
-   - Aktivera e-postverifiering för alla medlemmar.
-   - Aktivera filtret för explicit innehåll.
-   - Ställ in en regelkanal och en kanal för tillkännagivanden.
-   - Godkänn riktlinjerna för användning av Community-servrar.
+3. **Följ Discords guide**:
+   - aktivera e-postverifiering för alla medlemmar;
+   - aktivera filtret för explicit innehåll;
+   - välj en regelkanal och en kanal för tillkännagivanden;
+   - godkänn riktlinjerna för användning av Community-servrar.
 
-4. **Slutför inställningen**
-   - Klicka på ”Slutför inställningen”. Märket ”Community” visas på din server när aktiveringen är klar.
+4. **Klicka på ”Slutför inställningen”.** Märket ”Community” visas då på din server.
 
-![Skärmbild av aktiveringen av Discord Community](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
+## <BotIcon name="Settings" />Aktivera RaidProtects skydd {#use}
 
-## 💡 Använda modulerna Stängda DM och RaidMode efter aktiveringen {#use}
+Är Community aktivt? Ställ nu in de skydd som behövde det, med [kommandot `/settings`](../setup.md#settings):
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. För [Stängda DM](../features/dm-lock.mdx) öppnar du fliken ”**Skydd**” och klickar på ”**Redigera**” bredvid ”**Stängda DM**”.
-3. För [RaidMode](../features/raid-mode.md#config) öppnar du fliken ”**Ankomster**” och klickar på ”**Konfigurera**” bredvid ”**Auto RaidMode**”.
+- **[Stängda DM](../features/dm-lock.mdx)**: <SettingsPath to={['Skydd', 'Stängda DM']} />, knappen ”**Ändra**”.
+- **[Raidläge](../features/raid-mode.md#config)**: <SettingsPath to={['Ankomster', 'Auto RaidMode']} />, knappen ”**Konfigurera**”.
 
 Om en ruta bad dig aktivera Community klickar du på ”**Uppdatera**”: rutan försvinner när Community är aktiverat.
+
+## Vanliga frågor {#faq}
+
+### Gör Community Discord-servern publik?
+
+Nej. Discord anger det på aktiveringssidan: Community gör inte din server synlig i sökningarna i Serverupptäckt.
+
+### Kan man använda RaidProtect utan att aktivera Community?
+
+Ja. [Captchan](../features/captcha.md) fungerar utan det, och [raidläget](../features/raid-mode.md#action) också, om du väljer en annan åtgärd än ”**Blockera inbjudningar**”. [Stängda DM](../features/dm-lock.mdx) kräver däremot alltid Community.

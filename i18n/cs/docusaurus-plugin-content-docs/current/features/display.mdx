@@ -1,47 +1,57 @@
 ---
-title: Informační panely
-description: "Příkaz /display v RaidProtectu vytváří a spravuje veřejné informační panely i panely určené jen pro tým na vašem serveru Discord."
+title: "Informační panely na Discordu pro vaše členy"
+sidebar_label: Informační panely
+description: "Zveřejněte na Discord serveru panely, které členům vysvětlí soukromé zprávy, sankce a nahlášení, a další panely pro váš tým."
 ---
 
 import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
+Proč jsou soukromé zprávy uzavřené? Kde vidím své sankce? Jak někoho nahlásit? **Informační panel** na tyto otázky odpoví v kanálu vašeho Discord serveru a nabídne tlačítka pro okamžitou akci. Vytvoříte ho příkazem `/display` a RaidProtect ho zveřejní.
+
 <DisplayMockup />
 
-Příkaz `/display` vám umožňuje vytvářet a spravovat informační panely, které RaidProtect zveřejňuje na vašem serveru. Má dvě části:
+<InBrief>
 
-- `/display public`: panely pro vaše členy (uzavření soukromých zpráv, sankce, nahlášení…).
-- `/display staff`: panely určené jen pro váš tým ([DISCON](./discon.md), získání role, dokumentace, nástup do služby).
+- <BotIcon name="DisplayWhite" />**K čemu to je:** informovat členy v kanálu nebo dát týmu tlačítka pro práci.
+- <BotIcon name="Settings" />**Příkazy:** `/display public` a `/display staff`
 
-Použijte příkaz: ```/display public``` nebo ```/display staff```
+</InBrief>
 
-:::info
-Oba podpříkazy vyžadují oprávnění „**Spravovat server**“.
-:::
+## <BotIcon name="DisplayWhite" />Jak panely fungují? {#working}
 
-## ❓ Jak to funguje {#working}
+Každý panel je zpráva, kterou bot zveřejní ve zvoleném kanálu. Zabírá jeden slot, má vlastní obsah a vlastní funkce. Existují dva druhy a každý má svůj příkaz.
 
-Každý informační panel zveřejňuje bot v kanálu podle vašeho výběru. Máte k dispozici několik slotů pro vytváření nezávislých panelů, každý s vlastním obsahem a funkcemi.
+<Command name="/display public" />
 
-:::info
-**Limity veřejných panelů:** 2 sloty ve verzi zdarma, 4 ve verzi [premium](/cs/premium), plus 1 slot vyhrazený pro obsah Vězení. Panel [captchy](./captcha.md) slot nezabírá.
-:::
+Panely pro vaše členy: uzavření soukromých zpráv, sankce, nahlášení…
 
-## 📄 Typy obsahu {#content}
+<Command name="/display staff" />
+
+Panely určené jen vašemu týmu: [DISCON](./discon.md), získání role, dokumentace, nástup do služby.
+
+| Sloty | Zdarma | <PremiumTag /> | Navíc vyhrazeno |
+|---|---|---|---|
+| Veřejné panely | 2 | 4 | 1 pro obsah Vězení |
+| Panely pro tým | 1 | 4 | 1 pro panel [DISCON](./discon.md) |
+
+Panel [captchy](./captcha.md) slot nezabírá.
+
+## <BotIcon name="Info" />Druhy obsahu {#content}
 
 Každý veřejný panel může obsahovat jeden nebo více z následujících obsahů:
 
-- **Zámek soukromých zpráv**: Informuje členy o stavu [uzavření soukromých zpráv](./dm-lock.mdx). Zobrazí, zda jsou soukromé zprávy uzavřené, a vysvětlí, že soukromé zprávy mohou posílat jen přátelé, tým, boti a dřívější kontakty.
-- **Vězení**: Zobrazí zprávu určenou členům v jailu s informací, že jejich přístup na server byl omezen kvůli porušení pravidel.
-- **Sankce**: Ukáže členům, jak si pomocí příkazu `/my-sanctions` zobrazit historii svých vlastních sankcí.
-- **Nahlášení**: Vysvětlí členům, jak nahlásit uživatele nebo zprávu pomocí příkazu `/report` nebo kontextové nabídky (kliknutí pravým tlačítkem).
+- **Uzavření soukromých zpráv**: informuje členy o stavu [uzavření soukromých zpráv](./dm-lock.mdx). Ukáže, zda jsou soukromé zprávy uzavřené, a vysvětlí, že je mohou posílat jen přátelé, tým, boti a dřívější kontakty.
+- **Vězení**: zobrazí zprávu pro členy ve vězení, že jim byl omezen přístup k serveru, protože porušili pravidla.
+- **Sankce**: řekne členům, jak si příkazem `/my-sanctions` zobrazí historii svých sankcí.
+- **Nahlášení**: vysvětlí členům, jak nahlásit uživatele nebo zprávu příkazem `/report` nebo kontextovou nabídkou (pravé tlačítko).
 
-## ⚙️ Funkce {#features}
+## <BotIcon name="Custom" />Funkce {#features}
 
 Kromě obsahu může každý veřejný panel zapnout interaktivní funkce:
 
-- **Překlad**: Přidá tlačítko, které členům umožní přeložit panel do všech jazyků podporovaných Discordem.
-- **Přístup k sankcím**: Přidá tlačítko „**Zobrazit mé sankce**“, které členům umožní zobrazit své sankce přímo.
-- **Nahlášení**: Přidá tlačítko „**Nahlásit člena**“ pro rychlé nahlášení uživatele.
+- **Překlad**: přidá tlačítko, kterým členové panel přeloží do všech jazyků podporovaných Discordem.
+- **Přístup k sankcím**: přidá tlačítko „**Zobrazit mé sankce**“, kterým si členové přímo zobrazí své sankce.
+- **Nahlášení**: přidá tlačítko „**Nahlásit člena**“ pro rychlé nahlášení uživatele.
 
 ### Zobrazit bez kontejneru {#plain}
 
@@ -49,22 +59,20 @@ Aby panel splynul s vaším kanálem, bez rámečku a barevného pruhu, zaškrtn
 
 {/* TODO: Přidat snímek obrazovky /display public */}
 
-## 📌 Vyhrazené sloty {#reserved-slot}
+## <BotIcon name="Pin" />Vyhrazené sloty {#reserved-slot}
 
 Některé panely spravuje jejich modul, ne `/display`:
 
-- **Vězení**: poslední veřejný slot je vyhrazen pro obsah Vězení. Jeho kanál se nastavuje jen v `/settings`, na záložce „**Moderace**“, v části „**Sankce**“, poté [Jail](./sanctions.mdx#jail) („**Upravit kanál**“). Obsah a funkce do něj však můžete přidávat v `/display public`.
-- **Captcha**: panel [captchy](./captcha.md) zveřejňuje a odstraňuje sama captcha (`/settings`, záložka „**Příchody**“, „**Captcha**“). V `/display` ho nelze vytvořit ani smazat.
+- **Vězení**: poslední veřejný slot je vyhrazen obsahu Vězení. Jeho kanál se nastavuje jen v <SettingsPath to={['Moderace', 'Sankce', 'Jail']} /> přes „**Upravit kanál**“ ([viz vězení](./sanctions.mdx#jail)). Obsah a funkce k němu však můžete přidat z `/display public`.
+- **Captcha**: panel [captchy](./captcha.md) vkládá a odebírá samotná captcha (<SettingsPath to={['Příchody', 'Captcha']} />). V `/display` ho nelze vytvořit ani smazat.
 - **DISCON**: panel [DISCON](./discon.md#panel) zabírá vyhrazený slot v `/display staff`. Jeho kanál se nastavuje jen příkazem `/discon`.
 
-## 🛡️ Panely pro tým {#staff}
+## <BotIcon name="User" />Panely pro tým {#staff}
 
-Příkaz `/display staff` spravuje panely určené pro váš tým, které se zveřejňují v kanálech jen pro tým.
+Příkaz `/display staff` spravuje panely určené vašemu týmu, které zveřejníte v kanálech jen pro tým. Máte nárok na 1 slot, nebo 4 s <PremiumTag />, plus slot pro [DISCON](./discon.md).
 
-Použijte příkaz: ```/display staff```
-
-:::info
-**Limity panelů pro tým:** 1 slot ve verzi zdarma, 4 ve verzi [premium](/cs/premium), plus 1 slot vyhrazený pro panel [DISCON](./discon.md).
+:::warning
+Tlačítka panelů pro tým nekontrolují oprávnění toho, kdo klikne: **jako kontrola slouží přístup ke kanálu**. Zveřejňujte je jen v kanálech určených pro váš tým.
 :::
 
 ### Obsah jen pro tým {#staff-content}
@@ -78,24 +86,32 @@ Každý obsah pro tým automaticky přidá do panelu své tlačítko:
 
 Funkce **Překlad** je dostupná i na panelech pro tým.
 
-:::warning
-Tlačítka panelů pro tým nekontrolují oprávnění toho, kdo klikne: **jako kontrola slouží přístup ke kanálu**. Zveřejňujte je jen v kanálech určených pro váš tým.
-:::
+## <BotIcon name="Refresh" />Aktualizace panelů {#update}
 
-## 🔄 Aktualizace panelů {#update}
+Když změníte jazyk bota nebo RaidProtect aktualizuje obsah panelů, ukazatel označí panely, které nejsou aktuální. Vyberte pak „**Aktualizovat**“ v nabídce „...“ jejich slotu.
 
-Když změníte jazyk bota nebo RaidProtect aktualizuje obsah panelů, ukazatel upozorní na panely, které nejsou aktuální. Poté v menu „...“ jeho slotu vyberte „**Aktualizovat**“ a panel se obnoví.
-
-## ✏️ Úprava nebo smazání panelu {#edit}
+## <BotIcon name="Settings" />Úprava nebo smazání panelu {#edit}
 
 V nabídce `/display public` nebo `/display staff` má každý obsazený slot menu „...“ pro:
 
-- **Upravit**: Změnit kanál, obsah, funkce nebo [zobrazení bez kontejneru](#plain) panelu.
-- **Smazat**: Odstranit panel z kanálu a uvolnit slot.
+- **Upravit**: změnit kanál, obsah, funkce nebo [zobrazení bez kontejneru](#plain) panelu.
+- **Smazat**: odebrat panel z kanálu a uvolnit slot.
 
 Kanál vyhrazených slotů (Vězení, DISCON) se mění v jejich modulu.
 
 ## Časté otázky {#faq}
+
+### Jak vytvořit informační panel na Discordu?
+
+Zadejte `/display public`, pak vyberte kanál, obsah a funkce panelu. RaidProtect ho v kanálu zveřejní. Potřebujete oprávnění **Spravovat server**.
+
+### Jak z panelu odstranit rámeček a barevný pruh?
+
+Zaškrtněte „**Zobrazit bez kontejneru**“ při vytváření nebo úpravě panelu. Nastavení se týká jen tohoto panelu.
+
+### Mohou členové číst panel ve svém jazyce?
+
+Ano, pokud zapnete funkci **Překlad**. Tlačítko jim pak umožní panel přeložit do všech jazyků podporovaných Discordem.
 
 ### Jaký je rozdíl mezi `/display public` a `/display staff`?
 
@@ -103,7 +119,7 @@ Kanál vyhrazených slotů (Vězení, DISCON) se mění v jejich modulu.
 
 ### Kolik panelů mohu vytvořit?
 
-Veřejné: 2 panely ve verzi zdarma, 4 v premiu, plus slot Vězení. Pro tým: 1 panel ve verzi zdarma, 4 v premiu, plus slot DISCON.
+Veřejně: 2 panely zdarma, 4 s [Premium](/premium), plus slot Vězení. Pro tým: 1 panel zdarma, 4 s Premium, plus slot DISCON.
 
 ### Proč nemohu smazat panel captchy nebo DISCONu?
 

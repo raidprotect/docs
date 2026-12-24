@@ -58,7 +58,7 @@ All RaidProtect commands, grouped by category. Click a command name to access it
 | [`/snipe`](./features/moderation.mdx#snipe) | `/snipe [@user] [--channel=#channel]` | Retrieves the last deleted message in the channel or from a user (30 min, 24 h with Premium; requires [message caching](./features/logs.md#cache)). |
 | [`/modview`](./features/moderation.mdx#modview) | `/modview (@user) [public]` | Opens a centralized moderation view of a member (sanctions, note, snipe), to keep to yourself or to post in the channel. |
 | [`/note`](./features/moderation.mdx#note) | `/note (@user)` | Adds or edits a member's internal moderation note. |
-| [`/nick`](./features/moderation.mdx#nick) | `/nick (@user) [pseudo]` | Changes a member's nickname on the server (empty to reset). |
+| [`/nick`](./features/moderation.mdx#nick) | `/nick (@user) [nickname]` | Changes a member's nickname on the server (empty to reset). |
 | [`/onduty`](./features/moderation.mdx#onduty) | `/onduty` | Adds or removes the "on duty" role from the moderator who uses it. |
 
 ### Channel locking
@@ -80,7 +80,7 @@ All RaidProtect commands, grouped by category. Click a command name to access it
 | [`/sanctions clear`](./features/sanctions.mdx#clear) | `/sanctions clear [@user] [reason] [type] [@moderator] [moderator_type] [status]` | Clears a member's record, or the whole server's (owner only), optionally filtered. Sanctions still running are kept. |
 | [`/sanctions stats`](./features/sanctions.mdx#stats) | `/sanctions stats [period] [@moderator] [public]` | Server sanction statistics over 7 days to 12 months: chart, types, most involved moderators and members. |
 | [`/my-sanctions`](./features/utilities.mdx#my-sanctions) | `/my-sanctions` | Allows a member to view their own sanctions. |
-| [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | Links the accounts of a single person so they share their sanctions (Identity Update, in experimentation, available in beta). |
+| [`/alt`](./features/alt-accounts.md) | `/alt [@user] [@other]` | Links the accounts of a single person so they share their sanctions (Identity Update, an experiment reserved for Premium servers). |
 
 ## Anti-raid {#antiraid}
 

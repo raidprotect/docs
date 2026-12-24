@@ -1,36 +1,41 @@
 ---
-title: Authentication Manager
-description: "Authentication Manager de la RaidProtect îți protejează accesul la rolurile sensibile printr-o verificare reală a identității: passkey-uri, cod PIN și OTP."
+title: "Protejează rolurile de admin Discord: dublă autentificare"
+sidebar_label: Authentication Manager
+description: "Protejează rolurile de admin ale serverului Discord: moderatorii se autentifică cu passkey, cod 2FA sau PIN, iar rolul este retras la finalul sesiunii."
 ---
 
 import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
-<AuthenticationManagerMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 
-**Authentication Manager** (AM) de la RaidProtect protejează accesul la cele mai sensibile roluri Discord ale tale printr-o verificare reală a identității. Datorită passkey-urilor (WebAuthn), codurilor PIN și OTP, un membru primește un [rol sensibil](/ro/learn/least-privilege) abia după ce s-a autentificat și doar pentru o perioadă limitată. În Discord, modulul apare sub numele „**Authentification Manager**”.
+Dacă contul Discord al unui administrator este spart, atacatorul îi preia toate drepturile pe serverul tău. **Authentication Manager** (AM) de la RaidProtect îți protejează [cele mai sensibile roluri](/learn/least-privilege) printr-o dublă autentificare: un membru primește rolul doar după ce își dovedește identitatea cu un passkey, un cod 2FA (OTP) sau un cod PIN, și doar pentru o durată limitată. În Discord, modulul apare sub numele „**Authentification Manager**”.
 
-## ❓ Cum funcționează Authentication Manager? {#working}
+<AuthenticationManagerMockup />
 
-Authentication Manager se bazează pe **roluri protejate** și pe **sesiuni temporare**. Când un administrator protejează un rol cu AM:
+<InBrief>
+
+- <BotIcon name="AuthManagerWhite" />**La ce folosește:** să dai un rol sensibil doar după o verificare de identitate, apoi să îl retragi la finalul sesiunii.
+- <BotIcon name="Time" />**Implicit:** o sesiune durează 10 minute și cere gradul A (cod 2FA).
+- <BotIcon name="Settings" />**Unde se setează:** <SettingsPath to={['Protecție', 'Authentification Manager']} />
+
+</InBrief>
+
+## <BotIcon name="AuthManagerWhite" />Cum funcționează Authentication Manager? {#working}
+
+Authentication Manager se bazează pe **roluri protejate** și **sesiuni temporare**. Când un administrator protejează un rol:
 
 1. Rolul Discord nu mai este atribuit permanent: trebuie să te autentifici ca să îl primești.
-2. Membrii autorizați se autentifică cu comanda `/auth` (sau cu butonul „**Preia un rol**” dintr-un [panou pentru staff](./display.mdx#staff)).
-3. Se creează o **sesiune temporară** pentru durata definită pe rol.
-4. La expirarea sesiunii, retragem automat rolul.
-
-:::info
-Fiecare membru trebuie să își creeze mai întâi **profilul de autentificare** cu `/auth-profile`, înainte de a se putea autentifica.
-:::
+2. Fiecare membru autorizat își creează o dată **profilul de autentificare** cu `/auth-profile`. Fără profil, nu se poate autentifica.
+3. Când are nevoie de rol, se autentifică cu comanda `/auth` sau cu butonul „**Preia un rol**” dintr-un [panou pentru echipă](./display.mdx#staff).
+4. Începe o **sesiune temporară**, pentru durata definită pe rol.
+5. La expirarea sesiunii, retragem automat rolul.
 
 În timpul unei sesiuni, acțiunile Discord ale membrului (ban-uri, ștergeri de mesaje, fixări, modificări de canale etc.) sunt înregistrate în jurnalul AM, împreună cu ținta lor: știi ce s-a făcut cu fiecare rol protejat.
 
-## 🔐 Grade de securitate {#grades}
+## <BotIcon name="TrendingUp" />Grade de securitate {#grades}
 
 Fiecare metodă de autentificare oferă un **grad de securitate**. Fiecare rol protejat cere un grad minim pe care membrul trebuie să îl atingă.
 
@@ -43,11 +48,9 @@ Fiecare metodă de autentificare oferă un **grad de securitate**. Fiecare rol p
 | <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | PIN simplu de cel puțin 6 cifre       |
 | <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | PIN simplu de cel puțin 4 cifre       |
 
-:::tip
-Se reține automat cel mai înalt grad dintre metodele tale configurate. De exemplu, dacă ai un PIN simplu (grad D) și un passkey (grad S), gradul tău va fi **S**.
-:::
+Gradul tău este cel al celei mai bune metode a tale. De exemplu, cu un PIN simplu (grad D) și un passkey (grad S), gradul tău este **S**.
 
-## 🛡️ Metode de autentificare {#methods}
+## <BotIcon name="Key" />Metode de autentificare {#methods}
 
 <SeparatedBox>
 <Tabs>
@@ -72,7 +75,7 @@ OTP folosește standardul TOTP (Time-based One-Time Password), compatibil cu apl
 </TabItem>
 <TabItem value="passkey" label="Passkey (WebAuthn)">
 
-Passkey-urile oferă cel mai înalt nivel de securitate (grad S). Autentificarea se face în browser cu:
+Passkey-urile oferă cel mai înalt grad (S). Autentificarea se face în browser cu:
 
 - **Amprentă digitală** sau **recunoaștere facială** (Touch ID, Face ID, Windows Hello).
 - **Cheie de securitate fizică** (YubiKey etc.).
@@ -83,9 +86,11 @@ Când folosești un passkey, se deschide un link extern în browserul tău, în 
 </Tabs>
 </SeparatedBox>
 
-## 👤 Profilul de autentificare (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Profil de autentificare (`/auth-profile`) {#auth-profile}
 
-Comanda `/auth-profile` îți gestionează profilul personal de autentificare. Funcționează pe orice server și în mesaje private, iar profilul tău este același peste tot.
+<Command name="/auth-profile" />
+
+Această comandă gestionează profilul tău personal de autentificare. Funcționează pe orice server și în mesaje private, iar profilul tău este același peste tot.
 
 <Settings start="authProfile" />
 
@@ -128,24 +133,20 @@ Butonul „**Mi-am uitat metodele de autentificare**” îți resetează complet
 Această acțiune este ireversibilă. Toate accesele tale sunt revocate imediat.
 :::
 
-## 🔑 Autentificarea (`/auth`) {#auth}
+## <BotIcon name="Locking" />Autentificarea (`/auth`) {#auth}
 
-Comanda `/auth` îți permite să te autentifici ca să primești un rol protejat.
+<Command name="/auth [role]" />
 
-Folosește comanda: ```/auth [role]```
+Această comandă te autentifică pentru a obține un rol protejat.
 
 ### Procesul de autentificare {#auth-flow}
 
 1. Rulează comanda `/auth` pe server sau fă clic pe „**Preia un rol**” într-un panou pentru staff.
 2. Un meniu afișează rolurile disponibile, cu gradul cerut și durata sesiunii.
-3. Selectează unul sau mai multe roluri (până la 10). O singură autentificare, la nivelul celui mai exigent rol, le deschide pe toate.
+3. Selectează unul sau mai multe roluri (până la 10). Apar doar rolurile la care ești asignat cu statutul [**Activ**](#member-status). O singură autentificare, la nivelul celui mai exigent rol, le deschide pe toate.
 4. Alege o metodă de autentificare dintre cele care ating gradul rolului.
 5. Efectuează verificarea (PIN, OTP sau passkey).
 6. Dacă reușești, îți atribuim rolul sau rolurile Discord și creăm o sesiune pentru fiecare. Sesiunile sunt înregistrate în logurile Authentication Manager.
-
-:::info
-În meniu apar doar rolurile la care ești asignat cu statutul **Activ**.
-:::
 
 ### Gestionarea sesiunilor {#sessions}
 
@@ -156,25 +157,27 @@ Panoul `/auth` listează sesiunile tale active. Pentru fiecare poți:
 
 ### Securitate {#auth-security}
 
+Eșecurile repetate îl blochează pe cel care încearcă să îți ghicească codurile:
+
 - **Avertisment**: un mesaj de avertizare apare de la 3 încercări eșuate.
 - **Blocare**: după 5 eșecuri, contul tău este blocat timp de 1 oră.
 - **Resetare**: după 10 eșecuri, contul tău este resetat și toate accesele tale sunt revocate.
 
-## ⚙️ Configurarea serverului {#auth-settings}
-
-Panoul de configurare al Authentication Manager se deschide în două moduri:
+## <BotIcon name="Settings" />Configurarea serverului {#auth-settings}
 
 1. Rulează [comanda `/settings`](../setup.md#settings).
 2. Deschide fila „**Protecție**”.
 3. Fă clic pe „**Configurează**”, lângă „**Authentification Manager**”.
 
-Panoul înlocuiește atunci tabloul de bord, cu un buton „**Înapoi**” pentru a reveni la fila Protecție. Poți folosi și direct comanda `/auth-settings`, care deschide același panou.
+Panoul înlocuiește apoi tabloul de bord, cu un buton „**Înapoi**” pentru a reveni la fila Protecție.
 
 <Settings start="auth" />
 
-:::info
-Comanda `/auth-settings` este rezervată implicit administratorilor. Pentru ca un manager care nu este administrator să o poată folosi, permite-o pentru el în **Setări server > Integrări > RaidProtect**.
-:::
+O comandă deschide direct același panou:
+
+<Command name="/auth-settings" />
+
+Pentru ca un manager care nu este administrator să o poată folosi, permite-i-o în **Setări server > Integrări > RaidProtect**.
 
 ### Permisiuni {#permissions}
 
@@ -188,13 +191,13 @@ Comanda `/auth-settings` este rezervată implicit administratorilor. Pentru ca u
 
 Un manager care nu este nici proprietar, nici administrator trebuie să se autentifice la fiecare deschidere a panoului. Îi propunem metodele care ating **gradul minim al managerilor**: „**Autentifică-te cu PIN**”, „**Autentifică-te cu OTP**” sau „**Autentifică-te cu Passkey**”. PIN-ul întărit se introduce pe tastatura cu taste amestecate.
 
-Se aplică aceleași protecții ca pentru `/auth`: avertisment de la 3 eșecuri, blocare de o oră la 5 eșecuri, resetarea contului la 10 eșecuri.
+Eșecurile sunt tratate [ca la `/auth`](#auth-security): avertisment, blocare de o oră, apoi resetarea contului.
 
 ### Setările serverului {#server-settings}
 
 Fă clic pe „**Modifică**”, lângă „**Configurare server**”, ca să deschizi fereastra „**Configurare autentificare server**”:
 
-- **Durata implicită a sesiunii**: durata propusă pentru rolurile noi, în formatul `30m`, `2h` sau `1d`. Până la 8 ore în versiunea gratuită, 24 de ore în versiunea [premium](/ro/premium). Implicit: 10 minute.
+- **Durata implicită a sesiunii**: durata propusă pentru rolurile noi, în formatul `30m`, `2h` sau `1d`. Până la 8 ore în versiunea gratuită, 24 de ore pe un server <PremiumTag />. Implicit: 10 minute.
 - **Gradul minim implicit**: gradul propus pentru rolurile noi. Implicit: A.
 - **Gradul minim al managerilor**: gradul pe care un manager trebuie să îl atingă ca să deschidă panoul. Implicit: A.
 - **URL webhook (gol pentru a șterge)**: webhook Discord care primește logurile AM (opțional). Sunt acceptate doar URL-uri de webhook Discord.
@@ -203,11 +206,9 @@ Managerii nu pot modifica aceste setări.
 
 ### Fila Roluri {#roles-tab}
 
-Fila Roluri listează rolurile tale protejate, cu gradul, durata sesiunii și numărul de utilizatori. Sub file, blocul „**Ultimele sesiuni**” o afișează pe cea mai recentă, iar „**Vezi tot**” deschide lista tuturor sesiunilor.
+Fila Roluri listează rolurile tale protejate cu gradul, durata sesiunii și numărul de utilizatori.
 
-:::info
-**Limite:** 3 roluri în versiunea gratuită, 10 roluri în versiunea [premium](/ro/premium). Rolurile dezactivate ocupă în continuare un loc.
-:::
+**Limite:** 3 roluri în versiunea gratuită, 10 pe un server <PremiumTag />. Rolurile dezactivate ocupă în continuare un loc.
 
 #### Adăugarea unui rol {#add-role}
 
@@ -234,13 +235,13 @@ Refuzăm un rol gestionat de o integrare, un rol folosit în Onboarding-ul Disco
 
 :::tip
 Dacă rolul tău este **afișat separat** în lista de membri, alege „**Creează un rol separat pentru permisiuni**”: membrii tăi își păstrează permanent rolul vizibil, iar permisiunile sensibile sunt atribuite doar în timpul sesiunilor autentificate.
-
-Cu un rol separat, permisiunile de moderare a canalelor ale rolului de afișare trec și ele la rolul `🔑`. Pentru un rol de administrator, opțiunea „**Păstrează vizibilitatea tuturor canalelor în afara sesiunii**” lasă rolului de afișare vizibilitatea tuturor canalelor în afara sesiunilor; fără ea, nu mai vede nimic fără permisiunea de administrator.
 :::
+
+Cu un rol separat, permisiunile de moderare a canalelor ale rolului de afișare trec și ele la rolul `🔑`. Pentru un rol de administrator, opțiunea „**Păstrează vizibilitatea tuturor canalelor în afara sesiunii**” lasă rolului de afișare vizibilitatea tuturor canalelor în afara sesiunilor; fără ea, acesta nu mai vede nimic fără administrator.
 
 #### Protejarea rolurilor de administrator din `/audit` {#audit-bulk}
 
-Controlul rolurilor de administrator din [audit](./audit.md) propune „**Integrează toate**”: protejezi dintr-odată rolurile de administrator care nu sunt încă protejate, cel mult 5 roluri pe lot și în limita locurilor tale libere. Sunt propuse doar rolurile aflate sub RaidProtect și sub cel mai înalt rol al tău.
+Verificarea rolurilor de administrator din [audit](./audit.md) propune „**Integrează toate**”: protejezi dintr-o dată rolurile de administrator care nu sunt încă protejate, cel mult 5 roluri pe lot și în limita locurilor tale libere. Sunt propuse doar rolurile aflate sub RaidProtect și sub cel mai înalt rol al tău.
 
 #### Modificarea unui rol {#edit-role}
 
@@ -258,9 +259,7 @@ Din fișa rolului, „**Dezactivează**” pune rolul în pauză fără să îl 
 
 Fila Utilizatori listează membrii asociați cu cel puțin un rol protejat, cu gradul, numărul de roluri și statutul de manager.
 
-:::info
-**Limite:** 20 de utilizatori în versiunea gratuită, 50 în versiunea [premium](/ro/premium).
-:::
+**Limite:** 20 de utilizatori în versiunea gratuită, 50 pe un server <PremiumTag />.
 
 #### Adăugarea unui utilizator {#add-user}
 
@@ -268,11 +267,7 @@ Fila Utilizatori listează membrii asociați cu cel puțin un rol protejat, cu g
 2. Fă clic pe „**Adaugă**”.
 3. Alege **utilizatorul** și **rolul de autentificare** de asignat.
 
-Membrul primește un mesaj privat: poate folosi rolul imediat dacă gradul lui este suficient, altfel este invitat să configureze o metodă cu un grad suficient.
-
-:::info
-Invitațiile sunt limitate pentru a evita spamul. Cele blocate pot fi retrimise mai târziu din fișa membrului.
-:::
+Membrul primește un mesaj privat: poate folosi rolul imediat dacă gradul lui este suficient, altfel este invitat să configureze o metodă de grad suficient. Invitațiile sunt limitate pentru a evita spamul: cele blocate pot fi retrimise mai târziu din fișa membrului.
 
 #### Fișa utilizatorului și statutele {#member-status}
 
@@ -299,7 +294,7 @@ Fila Loguri afișează jurnalul Authentication Manager, paginat: sesiuni acordat
 
 ### Sesiuni {#sessions-tab}
 
-Nu există o filă dedicată: blocul „**Ultimele sesiuni**” din fila Roluri afișează cea mai recentă sesiune, iar „**Vezi tot**” deschide lista tuturor sesiunilor serverului, cu statutul lor (Activă, Expirată, Revocată). „**Vezi**” afișează detaliul unei sesiuni și ultimele ei acțiuni.
+Sesiunile nu au o filă dedicată. Sub filele panoului, blocul „**Ultimele sesiuni**” afișează cea mai recentă sesiune, iar „**Vezi tot**” deschide lista tuturor sesiunilor serverului cu statutul lor (Activă, Expirată, Revocată). „**Vezi**” afișează detaliul unei sesiuni și ultimele ei acțiuni.
 
 ### Protecția Onboarding-ului {#onboarding-protection}
 
@@ -307,30 +302,46 @@ Dacă un rol protejat este adăugat la întrebările Onboarding-ului Discord, î
 
 ### Sfârșitul Premium {#premium-end}
 
-La sfârșitul unui abonament [Premium](/ro/premium), rolurile active de peste 3 sunt dezactivate automat (cele mai vechi sunt păstrate), iar duratele de sesiune mai mari de 8 ore sunt reduse la 8 ore.
+La sfârșitul unui abonament [Premium](/premium), rolurile active de peste 3 sunt dezactivate automat (cele mai vechi sunt păstrate), iar duratele de sesiune mai mari de 8 ore sunt reduse la 8 ore.
 
 ## Întrebări frecvente {#faq}
+
+### Cum protejezi rolurile de administrator ale unui server Discord?
+
+Adaugă-le în Authentication Manager: rolul nu mai este atribuit permanent, iar fiecare administrator trebuie să se autentifice ca să îl primească pe durata unei sesiuni. Pentru a proteja mai multe dintr-o dată, pornește [auditul de securitate](./audit.md#fix) cu `/audit` și apasă pe „**Integrează toate**” (cel mult 5 roluri pe lot).
+
+### Cum împiedici un cont de admin spart să distrugă serverul?
+
+Nu lăsa permisiuni sensibile atribuite permanent. Cu un rol protejat, un atacator care preia contul Discord trebuie totuși să treacă de passkey-ul, codul 2FA sau PIN-ul membrului ca să obțină rolul. După 5 eșecuri, profilul este blocat 1 oră, iar după 10 eșecuri toate accesele lui sunt revocate.
+
+### Este Authentication Manager gratuit?
+
+Da, pentru 3 roluri protejate și 20 de utilizatori, cu sesiuni de cel mult 8 ore. Serverele [Premium](/premium) pot proteja 10 roluri pentru 50 de utilizatori, cu sesiuni de cel mult 24 de ore.
+
+### Trebuie să te autentifici pe fiecare server?
+
+Îți creezi profilul o singură dată: `/auth-profile` este comun tuturor serverelor. Sesiunile, în schimb, se deschid cu `/auth` pe serverul unde se află rolul.
 
 ### Ce metode de autentificare sunt disponibile?
 
 Există trei metode: codul PIN (simplu sau întărit), OTP (cod 2FA conform standardului TOTP) și passkey-urile (WebAuthn). Passkey-urile oferă cel mai înalt nivel de securitate (grad S).
 
-### Unde configurez Authentication Manager?
+### Unde configurezi Authentication Manager?
 
-În `/settings`, fila Protecție, făcând clic pe „Configurează”, lângă „Authentification Manager”, sau direct cu comanda `/auth-settings`.
+În `/settings`, fila Protecție, apăsând pe „**Configurează**” lângă „**Authentification Manager**”, sau direct cu comanda `/auth-settings`.
 
 ### Ce se întâmplă când expiră o sesiune?
 
 Retragem automat rolul protejat de la membru. Acesta trebuie să se autentifice din nou cu `/auth` ca să îl primească iar sau să își prelungească sesiunea înainte să expire.
 
-### Ce fac dacă îmi uit autentificările?
+### Ce faci dacă îți uiți datele de autentificare?
 
-Din profilul tău `/auth-profile`, butonul „Mi-am uitat metodele de autentificare” îți resetează complet contul: toate metodele tale sunt șterse, iar accesele tale revocate. Această acțiune este ireversibilă și necesită o reconfigurare completă.
+Din profilul tău `/auth-profile`, butonul „**Mi-am uitat metodele de autentificare**” îți resetează complet contul: toate metodele tale sunt șterse, iar accesele revocate. Această acțiune este ireversibilă și necesită o reconfigurare completă.
 
-### Câte roluri pot fi protejate cu Authentication Manager?
+### Câte roluri poți proteja cu Authentication Manager?
 
-Poți proteja 3 roluri în versiunea gratuită și 10 roluri în versiunea premium, pentru 20, respectiv 50 de utilizatori. Sesiunile durează cel mult 8 ore în versiunea gratuită și 24 de ore în versiunea premium.
+Poți proteja 3 roluri în versiunea gratuită și 10 roluri pe un server [Premium](/premium). Un rol dezactivat contează în continuare în această limită.
 
-### Poate un manager să modifice totul?
+### Poate un manager să modifice tot?
 
 Nu. Un manager trebuie să se autentifice la fiecare deschidere a panoului, gestionează doar rolurile și utilizatorii aflați sub el și nu poate modifica configurarea serverului.

@@ -1,42 +1,47 @@
 ---
-title: DM's sluiten
-description: "Met DM's sluiten blokkeert RaidProtect blijvend de privéberichten afkomstig van je Discord-server, een schild tegen spam en oplichting."
+title: "DM's tussen leden van een Discord-server blokkeren"
+sidebar_label: DM-vergrendeling
+description: "Blokkeer DM's tussen leden van je Discord-server tegen spam en oplichting, zonder de blokkade elke 24 uur te hoeven vernieuwen."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
-
-<DmLockMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Met de functie **DM's sluiten** van RaidProtect sluit je de toegang tot de privéberichten (DM's) die vanaf de server worden verstuurd permanent af. Zo gaat het verder dan de ingebouwde beperking van Discord, die deze blokkade met de beveiligingsactie “DM's pauzeren” maar 24 uur toestaat.
+Een kwaadwillend account dat je Discord-server betreedt, kan al je leden een privébericht sturen, buiten het zicht van je moderators. De **DM-vergrendeling** van RaidProtect blokkeert die berichten. Discord biedt deze blokkade voor maximaal 24 uur; wij vernieuwen haar zolang je haar actief houdt.
 
-## 🚦 Gebruiksscenario's en aanbevelingen {#recommendations}
+<DmLockMockup />
 
-- **Servers die blootstaan aan spam of pesterijen:** DM's sluiten wordt vooral aanbevolen voor openbare communities of communities met veel bereik, waar het risico op misbruik via DM's groter is.
-- **Tijdelijke evenementen of gevoelige periodes:** bij lanceringen, belangrijke aankondigingen of drukke periodes (bijv. wedstrijden, acties) voorkom je met DM's sluiten pogingen tot [phishing](/nl/learn/token-grabber) of oplichting.
-- **Communities met een jong publiek:** op servers met veel minderjarigen kan het beperken van DM's de veiligheid vergroten en ongepast gedrag voorkomen.
-- **Doorlopende bescherming:** dankzij de automatisering is er geen kwetsbaar moment doordat iemand vergeet de blokkade handmatig te verlengen.
+<InBrief>
 
-## ❓ Werking van DM's sluiten {#working}
+- <BotIcon name="DmlockWhite" />**Waarvoor:** voorkomen dat spammers en oplichters je leden een DM sturen.
+- <BotIcon name="Settings" />**Waar instellen:** <SettingsPath to={['Bescherming', "DM's sluiten"]} /> of het commando `/dmlock`
 
-RaidProtect verlengt de DM-blokkade automatisch voordat die verloopt, zonder kwetsbaar moment.
+</InBrief>
 
-:::info
-Je kunt nog steeds berichten sturen en ontvangen met:
-- je vrienden
-- bots
-- het team
-:::
+## <BotIcon name="Alert" />Wanneer sluit je de DM's? {#recommendations}
+
+- **Openbare of drukbezochte server:** hoe meer leden, hoe groter het risico op spam en pesterijen via DM.
+- **Gevoelige periode:** een lancering, een belangrijke aankondiging, een wedstrijd of een promotie trekt pogingen tot [phishing](/learn/token-grabber) en oplichting aan.
+- **Jonge community:** op een server met veel minderjarigen helpt het beperken van DM's ongepast gedrag te voorkomen.
+
+## <BotIcon name="DmlockWhite" />Hoe werkt het? {#working}
+
+RaidProtect gebruikt de beveiligingsactie van Discord “DM's pauzeren”, beperkt tot 24 uur. Het vernieuwt haar voordat ze verloopt: de DM's gaan ertussendoor nooit open, ook als niemand eraan denkt.
+
+Je leden kunnen nog steeds DM's uitwisselen met:
+- hun vrienden;
+- mensen met wie ze al eerder contact hadden;
+- bots;
+- het team.
+
 :::warning
-De communityfuncties van Discord zijn onmisbaar voor een goede werking van DM's sluiten. [Volg onze gids om te controleren of Community op je server is ingeschakeld.](../guides/community.md)
+De DM-vergrendeling vereist de communityfuncties van Discord. [Controleer of community is ingeschakeld op je server.](../guides/community.md)
 :::
 
-## 🚩 DM's sluiten instellen {#config}
+## <BotIcon name="Settings" />De DM's sluiten {#config}
 
 1. Gebruik het [commando `/settings`](../setup.md#settings).
 2. Open het tabblad “**Bescherming**”.
@@ -47,22 +52,18 @@ De communityfuncties van Discord zijn onmisbaar voor een goede werking van DM's 
 
 ### Commando /dmlock {#dmlock}
 
-Je kunt ook het commando gebruiken: ```/dmlock```
+<Command name="/dmlock" />
 
-Het opent het scherm “**Gesloten DM's instellen**”, met een schakelaar om de bescherming in of uit te schakelen. Als er een vereiste ontbreekt (communitymodus of de machtiging “**Server beheren**”), meldt een kader dat en kun je met de knop “**Vernieuwen**” opnieuw controleren nadat je het hebt opgelost. Het commando is voorbehouden aan leden met de machtiging “**Server beheren**”.
+Het commando opent het scherm “**Gesloten DM's instellen**”, met een schakelaar om de bescherming in of uit te schakelen. Ontbreekt er een vereiste (community, of de machtiging “**Server beheren**”), dan meldt een vak dat. Herstel het en klik dan op “**Vernieuwen**” om opnieuw te controleren.
 
 <Settings start="dmlockCommand" />
 
-## ℹ️ Commando /dmlock-info {#info}
+## <BotIcon name="Info" />Je leden informeren met /dmlock-info {#info}
 
-Met het commando `/dmlock-info` informeer je leden over de huidige status van **DM's sluiten** op de server. Het toont een duidelijk bericht dat aangeeft of de beperking **ingeschakeld** of **uitgeschakeld** is, met een heldere uitleg over het nut ervan.
+<Command name="/dmlock-info" />
 
-**Doel:**
-- Uitleggen waarom DM's beperkt zijn (strijd tegen spam, oplichting en phishing).
-- Verwarring en terugkerende vragen van nieuwe leden verminderen.
-- Herinneren aan de voorwaarden om via DM's te blijven chatten (vrienden, team, bots, eerdere contacten).
+Een nieuw lid dat geen DM kan sturen, vraagt het vermoedelijk aan je team. Dit commando antwoordt hem: het toont of de DM's op de server gesloten of open zijn, waarom (spam, oplichting, phishing) en met wie hij nog kan praten (vrienden, team, bots, eerdere contacten).
 
-**Voorbeeld van de weergave**
 <SeparatedBox>
 <Tabs>
   <TabItem value="enable" label="Ingeschakeld" default>
@@ -78,30 +79,38 @@ Met het commando `/dmlock-info` informeer je leden over de huidige status van **
 </Tabs>
 </SeparatedBox>
 
-### ⚙️ Best practices
+### Goede werkwijze {#bonnes-pratiques}
 
-- Nodig actieve leden uit om `/dmlock-info` te gebruiken om de vragen van nieuwe leden te beantwoorden.
-- Toon het regelmatig of maak het vast in je welkomstkanalen.
-- Combineer het met je regels of aankondigingen om het antispambeleid van de server in herinnering te brengen.
+- Nodig actieve leden uit om `/dmlock-info` te gebruiken om de vragen van nieuwelingen te beantwoorden.
+- Toon het bericht regelmatig, of pin het in je welkomstkanalen.
+- Voeg het toe aan je regels of aankondigingen om het antispambeleid van de server in herinnering te brengen.
 
 ## Veelgestelde vragen {#faq}
 
-### Waar schakel ik DM's sluiten in?
+### Hoe voorkom ik dat leden van een Discord-server elkaar DM's sturen?
+
+Schakel de DM-vergrendeling in met `/dmlock`. DM's tussen leden die elkaar niet kennen, worden geblokkeerd; vrienden, eerdere contacten, bots en het team kunnen nog steeds schrijven.
+
+### Waar schakel ik de DM-vergrendeling in?
 
 In `/settings`, tabblad Bescherming, door te klikken op “Bewerken” naast “DM's sluiten” en daarna “Privéberichten van de server sluiten” aan te vinken. Het commando `/dmlock` opent ook een eigen scherm.
 
-### Waarom kan ik DM's sluiten niet inschakelen?
+### Waarom kan ik de DM-vergrendeling niet inschakelen?
 
 Er ontbreekt een vereiste: de communitymodus van Discord moet op je server zijn ingeschakeld en RaidProtect moet de machtiging “Server beheren” hebben.
 
-### Hoe lang blijven DM's gesloten?
+### Hoe lang blijven de DM's gesloten?
 
-Zolang de bescherming actief is. Discord beperkt zijn beveiligingsactie tot 24 uur en wij verlengen die automatisch totdat je DM's sluiten uitschakelt.
+Zolang de bescherming actief is. Discord beperkt zijn beveiligingsactie tot 24 uur, en wij vernieuwen haar automatisch tot je de DM-vergrendeling uitschakelt.
 
-### Kunnen leden elkaar nog via DM's schrijven?
+### Kunnen leden elkaar nog DM's sturen?
 
 Ja, als ze vrienden zijn of al eerder contact hebben gehad. Bots en het team kunnen ook altijd DM's sturen.
 
-### Schakelt DISCON DM's sluiten in?
+### Kan ik de DM's alleen tijdens een raid sluiten?
+
+Ja, met de optie [DM's sluiten](./raid-mode.md#close-dm) van de Auto RaidMode. De DM's gaan dicht zodra de raidmodus actief wordt en keren aan het einde terug naar hun vorige instelling. Ze geldt alleen met de actie “**Uitnodigingen blokkeren**”.
+
+### Activeert DISCON de DM-vergrendeling?
 
 Ja, vanaf niveau 3 van [DISCON](./discon.md). Bij het terugzakken schakelen we het alleen uit als DISCON het had ingeschakeld.

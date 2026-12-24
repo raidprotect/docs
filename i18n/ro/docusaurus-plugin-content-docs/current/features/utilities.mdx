@@ -1,6 +1,7 @@
 ---
-title: Utilitare
-description: "Descoperă comenzile utilitare ale RaidProtect pentru a-ți ușura gestionarea de zi cu zi a serverului Discord."
+title: "Comenzi utile Discord: userinfo, prune, canale"
+sidebar_label: Utilitare
+description: "Comenzile utile RaidProtect pentru un server Discord: duplică un canal, exclude membrii inactivi, vezi fișa unui membru sau a unui rol."
 ---
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
@@ -9,42 +10,57 @@ import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Funcții suplimentare pentru a simplifica gestionarea serverului tău. 🔧
+Duplicarea unei categorii, excluderea membrilor inactivi, aflarea cine poate vedea un canal sau verificarea unei invitații: aceste comenzi RaidProtect te scutesc să le faci manual pe serverul tău Discord.
 
-Pe lângă funcțiile principale precum captcha, anti-spam sau anti-raid, RaidProtect oferă mai multe instrumente secundare care pot face gestionarea serverului tău și mai fluidă.
+| Vrei să… | Comanda |
+|---|---|
+| Copiezi un canal sau o categorie | [`/channel duplicate`](#channel-duplicate) |
+| Golești un canal de toate mesajele | [`/channel clear`](#channel-clear) |
+| Afli cine are acces la un canal | [`/channel info`](#channel-info) |
+| Vezi fișa unui utilizator | [`/userinfo`](#userinfo) |
+| Excluzi membrii inactivi | [`/prune`](#prune) |
+| Împiedici pe cineva să folosească RaidProtect | [`/block add`](#block) |
+| Vezi sancțiunile date de Discord unui cont | [`/discord-sanctions`](#discord-sanctions) |
+| Îți consulți propriile sancțiuni | [`/my-sanctions`](#my-sanctions) |
+| Depistezi permisiunile periculoase ale unui rol | [`/roleinfo`](#roleinfo) |
+| Rezervi un emoji unor anumite roluri | [`/emojis roles`](#emojis-roles) |
+| Vezi informațiile serverului | [`/serverinfo`](#serverinfo) |
+| Verifici o invitație înainte să dai clic | [`/inviteinfo`](#inviteinfo) |
+| Afli ce date păstrăm | [`/privacy`](#privacy) |
+| Îți spui părerea sau raportezi un bug | [`/feedback`](#feedback) |
 
-## 📋 Duplicarea unui canal {#channel-duplicate}
+Această pagină prezintă și [memorarea în cache a mesajelor](#message-cache), de care are nevoie `/snipe`, și [mini-jocurile din pagina de start RaidProtect](#activity-home).
 
-Comanda `/channel duplicate` îți permite să duplici complet un canal, inclusiv toate setările, permisiunile și configurările sale. Depășește astfel funcția nativă Discord, care nu poate duplica **categoriile** și **anumite setări specifice**, precum etichetele canalelor forum.
+## <BotIcon name="LogChannelTextCreated" />Duplică un canal {#channel-duplicate}
 
-Folosește comanda: ```/channel duplicate (#channel)```
+Discord nu permite duplicarea **categoriilor** și nici a **anumitor setări**, precum etichetele canalelor forum. Această comandă copiază canalul în întregime.
+
+<Command name="/channel duplicate (#channel)" />
 
 Înlocuiește `(#channel)` cu mențiunea sau [ID-ul](../guides/id.mdx) canalului de duplicat.
 
-### 🎯 Funcții {#duplicate-features}
+### Ce se copiază {#duplicate-features}
 
-Această comandă duplică toate elementele următoare:
+- **Numele** canalului
+- **Permisiunile** rolurilor și ale utilizatorilor
+- **Tipul** canalului (text, vocal, forum etc.)
+- **Setările specifice** tipului de canal
+- **Poziția** în categorie, dacă canalul are una
 
-- **Numele canalului**
-- **Permisiuni** (roluri și utilizatori)
-- **Tipul canalului** (text, vocal, forum etc.)
-- **Setări specifice** în funcție de tipul canalului
-- **Poziția** în categorie (dacă este cazul)
+### Dacă RaidProtect folosește deja acest canal {#duplicate-config}
 
-### ⚙️ Configurări RaidProtect {#duplicate-config}
+Când canalul servește unei setări RaidProtect, botul îți propune să:
 
-Când duplici un canal care are configurări interne RaidProtect, botul îți propune automat să:
+- **înlocuiești** configurarea existentă, pentru a folosi noul canal;
+- **duplici** configurarea, pentru a păstra ambele canale configurate.
 
-- **Înlocuiești** configurarea existentă pentru a folosi noul canal
-- **Duplici** configurarea pentru a păstra ambele canale configurate
+De exemplu, dacă duplici canalul de loguri, alegi dacă logurile trec în noul canal sau dacă ambele canale rămân configurate.
 
-**Exemplu**: dacă duplici canalul de loguri, RaidProtect îți va propune fie să îi actualizeze configurarea pentru ca noul canal să devină canalul de loguri, fie să păstreze ambele canale configurate, după preferința ta.
+## <BotIcon name="Refresh" />Șterge și recreează un canal {#channel-clear}
 
-## 🗑️ Șterge și recreează un canal {#channel-clear}
+Această comandă șterge un canal și îl recreează identic, cu setările, permisiunile și configurările lui RaidProtect.
 
-Comanda `/channel clear` îți permite să ștergi un canal și să îl recreezi identic, păstrându-i setările, permisiunile și configurările RaidProtect.
-
-Folosește comanda: ```/channel clear (#channel)```
+<Command name="/channel clear (#channel)" />
 
 Înlocuiește `(#channel)` cu mențiunea sau [ID-ul](../guides/id.mdx) canalului de recreat.
 
@@ -52,175 +68,55 @@ Folosește comanda: ```/channel clear (#channel)```
 Mesajele și webhookurile canalului vor fi șterse definitiv. Ți se va cere o confirmare înainte de execuție.
 :::
 
-## 🧹 Elimină membri {#prune}
+## <BotIcon name="ChannelText" />Informațiile unui canal {#channel-info}
 
-Comanda `/prune` îți permite să excluzi membrii inactivi de pe serverul tău printr-un meniu interactiv.
+Fișa unui canal arată cine îl poate vedea, override-urile fiecărui rol (permisiunile proprii canalului) și modulele RaidProtect care îl folosesc.
 
-Folosește comanda: ```/prune [duration]```
+<Command name="/channel info [#channel]" />
 
-Înlocuiește `[duration]` cu numărul dorit de zile de inactivitate, de la 1 la 30. Botul afișează un meniu interactiv care îți permite să:
-- Selectezi durata de inactivitate
-- Incluzi sau excluzi anumite roluri
-- Vezi numărul de membri vizați înainte de confirmare
+Fără canal, fișa este cea a canalului în care dai comanda. Răspunsul este efemer: doar tu îl vezi. Comanda este limitată la 5 fișe pe minut și pe membru.
 
-Textul de confirmare arată cine va pleca efectiv:
+Fișa afișează:
 
-| Mod | Fără rol selectat | Cu roluri selectate |
-|---|---|---|
-| **Include** | Doar membrii inactivi **fără niciun rol** | Membrii inactivi care **nu au niciun rol în afara** celor selectate |
-| **Exclude** | Toți membrii inactivi, **indiferent de rolurile lor** | Membrii inactivi care **nu au niciunul dintre rolurile** selectate |
+- **Identitatea canalului**: tip (text, vocal, anunțuri, forum, media, conferință, categorie sau fir), categoria sau canalul părinte, data creării, subiect, mod lent și, în funcție de tip, limita de membri, debitul, regiunea, etichetele, numărul de mesaje sau arhivarea unui fir. O setare dezactivată nu este afișată.
+- **Arhivat**, **Blocat**, **Cu restricție de vârstă** și **Sincronizat cu categoria**, doar atunci când este cazul.
+- **Accesul**: vizibil pentru toți membrii sau privat, apoi override-urile rolurilor (permisiunile periculoase îngroșate), primele 3 și un buton „**Vezi cele N overrides**” pentru restul. Override-urile membrilor sunt doar numărate.
+- **Alertele**: o **setare defectă** atunci când RaidProtect folosește canalul fără a-l putea vedea sau a putea scrie în el și o alertă atunci când `@everyone` are o permisiune periculoasă în canal.
+- **Folosit de RaidProtect**: setările care folosesc canalul (captcha, loguri, bun venit, rapoarte, HoneyPot, DISCON...) și un [`/lock`](./channel-lock.md#lock) sau un [`/slowmode`](./moderation.mdx#slowmode) în curs.
 
-:::info
-Comanda `/prune` este rezervată administratorilor. Sunt propuse doar cele mai de jos 100 de roluri; membrii care au un rol mai înalt sunt excluși din oficiu. Pe un server la care Discord cere permisiunea **Administrator** pentru a elimina membri (funcție de comunitate), RaidProtect trebuie să o aibă și el.
-:::
-
-![Captură de ecran a comenzii prune](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
-
-## 🚫 Blochează utilizatori {#block}
-
-Comanda `/block` îți permite să împiedici un utilizator să folosească anumite funcții RaidProtect pe serverul tău (de exemplu, să trimită rapoarte sau să primească rolul de etichetă).
-
-La blocare sau deblocare, RaidProtect îți propune să alegi funcțiile vizate:
-
-| Tip | Efect |
-|---|---|
-| **Toate interacțiunile** | Blochează toate interacțiunile cu botul |
-| **Reports** | Utilizatorul nu va mai putea face [rapoarte](./reports.md) |
-| **Rol de etichetă** | Utilizatorul nu va mai putea primi [rolul de etichetă](./tag-role.md) |
-
-### Blochează un utilizator {#block-add}
-
-Folosește comanda: ```/block add [@user] [reason]```
-
-### Deblochează un utilizator {#block-remove}
-
-Folosește comanda: ```/block remove [@user] [reason]```
-
-### Listează utilizatorii blocați {#block-list}
-
-Folosește comanda: ```/block list```
-
-## 📢 Panouri de informare {#display}
-
-Consultă [pagina dedicată panourilor de informare](./display.mdx) pentru a afla mai multe despre comenzile `/display public` și [`/display staff`](./display.mdx#staff).
-
-## 📜 Sancțiunile mele {#my-sanctions}
-
-Comanda `/my-sanctions` le permite membrilor să își consulte propriile sancțiuni pe server, în funcție de [nivelul de confidențialitate](./sanctions.mdx#sanctions-privacy) configurat de administratori.
-
-Folosește comanda: ```/my-sanctions```
+[Logurile](./logs.md#families) legate de un canal sau de un fir au un buton „**Canal**” care deschide această fișă, în limita a 10 deschideri pe minut și pe membru.
 
 :::info
-Această comandă este accesibilă și prin butonul **Vezi sancțiunile mele** de pe [panourile de informare](./display.mdx), dacă funcția este activată.
+Un canal pe care nu îl poți vedea, un canal de pe alt server și un canal șters primesc același răspuns: RaidProtect nu dezvăluie că există un canal privat. Firele private sunt rezervate moderatorilor.
 :::
 
-## 🏠 Informații despre server {#serverinfo}
+## <BotIcon name="LogUserInfo" />Informațiile unui utilizator {#userinfo}
 
-Comanda `/serverinfo` afișează **informațiile serverului curent**: nume, proprietar, data creării, numărul de membri, nivelul de boost, funcțiile activate etc.
+Un cont ți se pare suspect? Fișa lui arată data creării și, dacă este pe serverul tău, data sosirii și rolurile.
 
-Folosește comanda: ```/serverinfo```
+<Command name="/userinfo [user]" />
 
-:::info
-Comanda `serverinfo` poate fi [folosită prin prefix](../guides/prefix.md) (alias `ginfo`). Funcționează doar pe un server pe care este instalat RaidProtect.
-:::
+Înlocuiește `[user]` cu mențiunea sau [ID-ul](../guides/id.mdx) dorit. Comanda `userinfo` poate fi folosită și [cu prefix](../guides/prefix.md) (alias `ui`). Dacă adaugi RaidProtect la contul tău Discord, o poți folosi în mesaje private și în grupuri private.
 
-## 🔗 Informații despre o invitație {#inviteinfo}
-
-Comanda `/inviteinfo` analizează o invitație Discord înainte să apeși pe ea: utilă pentru a verifica un parteneriat, o reclamă sau un link primit în mesaje private.
-
-Folosește comanda: ```/inviteinfo (invite)```
-
-Înlocuiește `(invite)` cu codul sau linkul invitației (de ex. `discord.gg/raidprotect`).
-
-Pentru o invitație de server, afișăm în special:
-
-- **Serverul**: nume, insignă și etichetă, ID, numărul de membri și de membri online, nivel de verificare, nivel și boosturi.
-- **Invitația**: canalul de destinație (text, vocal sau conferință), creatorul, numărul de utilizări, data expirării, rolurile atribuite la sosire.
-- **Temele și jocurile** puse în valoare de server (jocurile pot fi apăsate).
-- **Un profil de activitate**: orele de vârf și de acalmie, regularitatea.
-- Un buton „**Intră pe server**”.
-
-Sunt recunoscute și invitațiile de prieten, de grup privat, de activitate și de live. Pentru invitațiile propriului tău server, vezi [`/invites`](./invites.md).
-
-:::info
-Pe un server, răspunsul este efemer, iar comanda cere implicit permisiunea „**Gestionează mesajele**”. Dacă adaugi RaidProtect la contul tău Discord, poți folosi `/inviteinfo` și în mesaje private și în grupuri private: răspunsul este atunci vizibil în conversație. Comanda `inviteinfo` poate fi [folosită prin prefix](../guides/prefix.md) (alias `ii`).
-:::
-
-## 🔐 Datele tale de pe acest server {#privacy}
-
-Comanda `/privacy` afișează ce păstrează RaidProtect despre serverul tău. Este deschisă tuturor membrilor, iar răspunsul este vizibil doar pentru tine.
-
-Folosește comanda: ```/privacy```
-
-- **Întotdeauna**: configurarea aleasă în `/settings` (păstrată cât timp RaidProtect se află pe server) și sancțiunile (membru, moderator, motiv și date) pentru istoricul de moderare.
-- **În funcție de setările tale**: mesajele (30 de minute, 24 de ore în Premium, în memoria vie, niciodată scrise în baza de date) dacă anti-spam, rapoartele sau [memorarea în cache a mesajelor](#message-cache) sunt active; rapoartele (autor, motiv și copia mesajului raportat) dacă sunt activate.
-
-Răspunsul trimite către politica noastră de confidențialitate, care detaliază duratele, partajarea și drepturile tale.
-
-## 🗂️ Memorarea în cache a mesajelor {#message-cache}
-
-Memorarea în cache păstrează **mesajele recente în memoria vie**, niciodată scrise în baza de date: **30 de minute** în versiunea gratuită, **24 de ore** în [Premium](/ro/premium). Alimentează comanda [`/snipe`](./moderation.mdx#snipe) și partea snipe a comenzii `/modview`. Fără ea, aceste comenzi nu găsesc niciun mesaj șters.
-
-1. Dă [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Utilitare**”.
-3. Apasă „**Activează**” lângă „**Memorarea în cache a mesajelor**”.
-
-<Settings start="home:utilities" />
-
-:::info
-Memorarea în cache este **dezactivată implicit**. Este activată din oficiu, și nu poate fi oprită, atunci când [anti-spam](./anti-spam.mdx) sau [rapoartele](./reports.md) sunt active: aceste funcții au nevoie să citească mesajele. Butonul apare atunci estompat.
-:::
-
-## 💬 Spune-ne părerea ta {#feedback}
-
-Comanda `/feedback` îți permite să **împărtășești o părere, o sugestie sau un raport de bug** direct din Discord, fără a fi nevoie să intri pe serverul de suport. Pe un server, cere implicit permisiunea „**Gestionează mesajele**”; funcționează și în mesaje private cu RaidProtect.
-
-Folosește comanda: ```/feedback```
-
-Alege tipul de feedback, apoi completează fereastra care se deschide:
-
-- **Sugestie**: te redirecționăm către pagina de sugestii.
-- **Raportează un bug**: alege categoria (anti-spam, anti-raid, captcha, sancțiuni, Authentication Manager, configurare, comenzi, loguri, altele); raportul tău este transmis echipei noastre.
-- **Feedback general**: notează-ți experiența de la 1 la 5.
-- **Compliment**.
-
-## 🎮 Acasă RaidProtect {#activity-home}
-
-Butonul „**Launch**” al RaidProtect deschide **pagina de start RaidProtect** în Activity Discord. Funcționează pe serverul tău, în mesaje private cu botul și din RaidProtect adăugat la contul tău Discord. Nimic nu este postat în canal.
-
-- **Demonstrații**: protecțiile noastre în acțiune într-un canal Discord în miniatură (anti-spam, anti-raid, captcha și canalul-capcană al [HoneyPot](./honeypot.md)).
-- **Minijocuri**: Firewall, în care aperi pictograma serverului tău împotriva valurilor de roboți, Snek, Ban Hammer și Sortare rapidă.
-- **Clasamente**: pentru fiecare joc, cei mai buni zece jucători ai serverului tău și ai tuturor serverelor, cu locul tău.
-
-## 👤 Informații despre utilizator {#userinfo}
-
-Comanda `/userinfo` îți permite să obții informații detaliate despre un utilizator.
-
-Folosește comanda: ```/userinfo [user]```
-
-Înlocuiește `[user]` cu mențiunea sau ID-ul dorit.
-
-:::info
-Comanda `userinfo` poate fi [folosită prin prefix](../guides/prefix.md) (alias `ui`). Dacă adaugi RaidProtect la contul tău Discord, o poți folosi și în mesaje private și în grupuri private.
-:::
-
-### 📋 Informații afișate {#displayed-userinfo}
+### Pentru toți utilizatorii Discord {#displayed-userinfo}
 
 - **Data creării contului** Discord
-- **Fotografia de profil** a utilizatorului
+- **Poza de profil**
 - **Bannerul de profil**
-- **Insignele de profil**
-  - Insignele Nitro, Booster, Quest și Nume vechi nu sunt afișate.
+- **Insignele de profil**, cu excepția insignelor Nitro, Booster, Quest și Nume vechi
 
+### Pentru un membru al serverului tău {#displayed-memberinfo}
 
-### 🎭 Informații despre un membru al serverului {#displayed-memberinfo}
-
-Dacă ținta este un membru al serverului, informațiile suplimentare includ:
+Fișa afișează în plus:
 
 - **Data sosirii pe server**
 - **Porecla pe server**
 - **Numărul de roluri** și **lista primelor 6 roluri**
-- **Categoria de permisiuni** (vizibilă doar moderatorilor):
+- **Categoria de permisiuni** (vizibilă doar moderatorilor)
+- **Flagurile de membru** (vizibile doar moderatorilor)
+
+**Categoria de permisiuni** rezumă ce poate face membrul pe server:
+
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="Animator" default>
@@ -282,7 +178,10 @@ Dacă ținta este un membru al serverului, informațiile suplimentare includ:
 </Tabs>
 </SeparatedBox>
 
-- **Flaguri de membru** (vizibile doar moderatorilor):
+**Flagurile de membru** sunt indicații de la Discord, afișate sub formă de pictograme:
+
+<details>
+<summary>Vezi semnificația fiecărui flag de membru</summary>
 
 | **Flaguri**                              | **Emoji**                                                                                                              | **Semnificații**                                                  |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -297,62 +196,151 @@ Dacă ținta este un membru al serverului, informațiile suplimentare includ:
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Utilizatorul poate ocoli verificarea serverului.                  |
 | `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Cont marcat ca spammer sau activitate neobișnuită detectată. Vezi [Conturi marcate de Discord](./spammer-flag.md). |
 
-## 🎨 Informații despre un rol {#roleinfo}
+</details>
 
-Comanda `/roleinfo` afișează fișa unui rol al serverului, inclusiv permisiunile periculoase pe care le primește în override-urile canalelor, cele pe care lista de roluri Discord nu le arată niciodată.
+## <BotIcon name="Filter" />Exclude membrii inactivi {#prune}
 
-Folosește comanda: ```/roleinfo [role]```
+Această comandă exclude dintr-o dată membrii care nu s-au conectat de o anumită perioadă. Discord numește asta „eliminare” a membrilor.
 
-Răspunsul este efemer: doar tu îl vezi. Oricine poate da comanda, dar o parte din fișă este rezervată moderatorilor (proprietarul sau un membru care are permisiunea **Administrator**, o permisiune de gestionare sau o permisiune de moderare).
+<Command name="/prune [duration]" />
+
+Înlocuiește `[duration]` cu numărul de zile de inactivitate dorit, de la 1 la 30. Botul afișează un meniu în care poți:
+
+- alege durata de inactivitate;
+- include sau exclude roluri;
+- vedea numărul de membri vizați înainte de a confirma.
+
+![Meniul comenzii /prune RaidProtect pentru eliminarea membrilor inactivi](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
+
+Textul de confirmare arată cine va pleca efectiv:
+
+| Mod | Fără rol selectat | Cu roluri selectate |
+|---|---|---|
+| **Include** | Doar membrii inactivi **fără niciun rol** | Membrii inactivi care **nu au niciun rol în afara** celor selectate |
+| **Exclude** | Toți membrii inactivi, **indiferent de rolurile lor** | Membrii inactivi care **nu au niciunul dintre rolurile** selectate |
+
+Sunt propuse doar cele mai de jos 100 de roluri. Membrii care au un rol mai sus sunt excluși din oficiu.
+
+:::info
+Comanda `/prune` este rezervată administratorilor. Pe un server unde Discord cere permisiunea **Administrator** pentru a elimina membri (funcție de comunitate), RaidProtect trebuie să o aibă și el.
+:::
+
+## <BotIcon name="Block" />Blochează un utilizator {#block}
+
+Un utilizator abuzează de rapoarte sau de altă funcție RaidProtect? Îl poți împiedica să le folosească pe serverul tău. Când îl blochezi sau îl deblochezi, alegi funcțiile vizate:
+
+| Tip | Efect |
+|---|---|
+| **Toate interacțiunile** | Blochează toate interacțiunile cu botul |
+| **Reports** | Utilizatorul nu va mai putea face [rapoarte](./reports.md) |
+| **Rol de etichetă** | Utilizatorul nu va mai putea primi [rolul de etichetă](./tag-role.md) |
+
+### Blochează un utilizator {#block-add}
+
+<Command name="/block add [@user] [reason]" />
+
+### Deblochează un utilizator {#block-remove}
+
+<Command name="/block remove [@user] [reason]" />
+
+### Listează utilizatorii blocați {#block-list}
+
+<Command name="/block list" />
+
+## <BotIcon name="Discord" />Sancțiunile date de Discord {#discord-sanctions}
+
+Discord poate el însuși să sancționeze un cont și publică aceste sancțiuni pentru a respecta [reglementarea europeană](https://transparency.dsa.ec.europa.eu/). Această comandă le afișează pe cele ale unui utilizator.
+
+<Command name="/discord-sanctions [@user]" />
+
+Înlocuiește `[@user]` cu mențiunea sau ID-ul dorit. Comanda este accesibilă și cu clic dreapta pe un profil, prin **`Aplicații`**, apoi **`Discord Sanctions`**.
+
+Fără utilizator, afișează statisticile globale de securitate ale Discord din ultimele 7 zile (filele „**Categorii**”, „**Detecție**” și „**Aplicare**”).
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="Rapoarte găsite" default>
+
+![Rapoarte găsite de comanda /discord-sanctions RaidProtect](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="Niciun raport găsit">
+
+![Răspunsul comenzii /discord-sanctions când nu există niciun raport](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+Comanda permite consultarea rapoartelor emise între 22 august 2024 și 14 august 2025. Aceste informații sunt furnizate direct de Discord și **nu pot fi modificate** de RaidProtect.
+:::
+
+### Informații afișate {#displayed-sanctions}
+
+Fiecare raport indică **data emiterii**, **tipul de conținut**, **tipul de sancțiune** și **flagurile** ei.
+
+**Tipul de sancțiune:**
+
+| **Sancțiuni**                            | **Emoji**                                                                                                              | **Semnificații**                                                  |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Conținut postat de utilizator a fost șters.                       |
+| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | Contul utilizatorului a fost restricționat.                       |
+| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | Contul utilizatorului a fost suspendat.                           |
+| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | Contul utilizatorului a fost șters.                               |
+
+**Flagurile sancțiunii:**
+
+| **Flaguri**                              | **Emoji**                                                                                                              | **Semnificații**                                                  |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Sancțiune aplicată pentru conținut ilegal.                        |
+| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Sancțiune aplicată printr-o detecție automată.                    |
+
+## <BotIcon name="Sanctions" />Consultă-ți propriile sancțiuni {#my-sanctions}
+
+Fiecare membru își poate consulta propriile sancțiuni pe server, după [nivelul de confidențialitate](./sanctions.mdx#sanctions-privacy) configurat de administratori.
+
+<Command name="/my-sanctions" />
+
+Dacă funcția este activată, butonul „**Vezi sancțiunile mele**” din [panourile de informare](./display.mdx) deschide aceeași listă.
+
+## <BotIcon name="Role" />Informațiile unui rol {#roleinfo}
+
+Un rol poate primi permisiuni periculoase într-un singur canal, printr-un override. Lista de roluri a Discord nu arată asta niciodată, fișa RaidProtect da.
+
+<Command name="/roleinfo (@&role)" />
+
+Răspunsul este efemer: doar tu îl vezi. Oricine poate da comanda, în limita a 5 fișe pe minut și pe membru, dar o parte din fișă este rezervată moderatorilor (proprietarul sau un membru care are permisiunea **Administrator**, o permisiune de gestionare sau o permisiune de moderare).
 
 **Pentru toată lumea:**
 
 - **Nume**, mențiune și ID, **pictogramă** sau emoji
 - **Data creării** și **numărul de membri** (niciodată lista membrilor)
 - **Culoare** sau gradient
-- **Poziție** în lista de roluri, cu „deasupra RaidProtect” sau „sub RaidProtect”
+- **Poziția** în lista de roluri, cu „deasupra RaidProtect” sau „sub RaidProtect”
 - **Origine**: rol al unui bot, al unei integrări, al boosturilor, al unui abonament sau rol legat
 - **Afișat separat** și **Mențiunabil**, doar atunci când este cazul
 - **Permisiuni periculoase**: numărul lor și numărul de canale în care rolul are un override
 
 **Pentru moderatori, în plus:**
 
-- **Alerte** în partea de sus a fișei: o **setare defectă** (rolul servește unui modul RaidProtect, dar este plasat deasupra rolului acestuia, deci RaidProtect nu îl poate nici da, nici retrage), un rol **deasupra RaidProtect** (RaidProtect nu poate sancționa un membru care îl poartă), un rol **mențiunabil de toată lumea**.
+- **Alerte** în partea de sus a fișei:
+  - o **setare defectă**: rolul servește unui modul RaidProtect, dar este plasat deasupra rolului acestuia, deci RaidProtect nu îl poate nici da, nici retrage;
+  - un rol **deasupra RaidProtect**: RaidProtect nu poate sancționa un membru care îl poartă;
+  - un rol **mențiunabil de oricine**.
 - Detaliul **permisiunilor periculoase** și al **celorlalte permisiuni**.
 - **Override-urile canalelor**: primele 3, cele care dau o permisiune periculoasă în față, apoi un buton „**Vezi cele N overrides**” care trimite lista completă.
 - **Folosit de RaidProtect**: setările care folosesc rolul (captcha, roluri automate, rolurile boților, jail, mute, Rol de etichetă, rol în serviciu, rol de încredere al rapoartelor, roluri ignorate...), cu un link către fiecare, cel mult 10 rânduri.
 
-:::info
-Comanda `roleinfo` poate fi [folosită prin prefix](../guides/prefix.md) (alias `ri`), doar pe un server. [Logurile](./logs.md#families) legate de un rol au un buton „**Rol**” care deschide această fișă.
-:::
+Comanda `roleinfo` poate fi folosită și [cu prefix](../guides/prefix.md) (alias `ri`), doar pe un server. [Logurile](./logs.md#families) legate de un rol au un buton „**Rol**” care deschide această fișă, în limita a 10 deschideri pe minut și pe membru.
 
-## 📺 Informații despre un canal {#channel-info}
-
-Comanda `/channel info` afișează fișa unui canal: cine îl poate vedea, override-urile fiecărui rol și modulele RaidProtect care îl folosesc.
-
-Folosește comanda: ```/channel info [#channel]```
-
-Fără canal, fișa este cea a canalului în care dai comanda. Răspunsul este efemer. Ca celelalte comenzi `/channel`, cere implicit permisiunea **Gestionează canalele** și este limitată la 5 fișe pe minut și pe membru.
-
-Fișa afișează:
-
-- **Identitatea canalului**: tip (text, vocal, anunțuri, forum, media, conferință, categorie sau fir), categoria sau canalul părinte, data creării, subiect, mod lent și, în funcție de tip, limita de membri, debitul, regiunea, etichetele, numărul de mesaje sau arhivarea unui fir. O setare dezactivată nu este afișată.
-- **Arhivat**, **Blocat**, **Cu restricție de vârstă** și **Sincronizat cu categoria**, doar atunci când este cazul.
-- **Accesul**: vizibil pentru toți membrii sau privat, apoi override-urile rolurilor (permisiunile periculoase îngroșate), primele 3 și un buton „**Vezi cele N overrides**” pentru restul. Override-urile membrilor sunt doar numărate.
-- **Alertele**: o **setare defectă** atunci când RaidProtect folosește canalul fără a-l putea vedea sau a putea scrie în el și o alertă atunci când **@everyone** are o permisiune periculoasă în canal.
-- **Folosit de RaidProtect**: setările care folosesc canalul (captcha, loguri, bun venit, rapoarte, HoneyPot, DISCON...) și un [`/lock`](./channel-lock.md#lock) sau un [`/slowmode`](./moderation.mdx#slowmode) în curs.
-
-:::info
-Un canal pe care nu îl poți vedea, un canal de pe un alt server și un canal șters primesc același răspuns: RaidProtect nu dezvăluie că un canal privat există. Firele private sunt rezervate moderatorilor. [Logurile](./logs.md#families) legate de un canal sau de un fir au un buton „**Canal**” care deschide această fișă.
-:::
-
-## 😀 Emoji ale serverului {#emojis}
+## <BotIcon name="Emoji" />Emoji-urile serverului {#emojis}
 
 Comanda `/emojis` afișează fișa unui emoji și setează ce roluri îl pot folosi. Urmează permisiunea implicită Discord, **Gestionează expresiile**, pe care o poți ajusta în Integrările serverului. Răspunsurile sunt efemere.
 
 ### Fișa unui emoji {#emojis-info}
 
-Folosește comanda: ```/emojis info (emoji)```
+<Command name="/emojis info (emoji)" />
 
 Înlocuiește `(emoji)` cu un emoji al serverului (propus în timpul scrierii), numele sau ID-ul său, sau lipește direct un emoji. Fișa afișează:
 
@@ -363,85 +351,140 @@ Folosește comanda: ```/emojis info (emoji)```
 - O alertă atunci când emoji-ul este **indisponibil**, deoarece serverul a pierdut nivelul de boost care îi dădea locul.
 - Butoanele „**Deschide imaginea**” și „**Gestionează accesul**”, acesta din urmă deschizând `/emojis roles`.
 
-Un emoji lipit de pe un alt server primește o fișă redusă, iar un emoji implicit Discord, propria sa fișă.
+Un emoji lipit de pe alt server primește o fișă redusă, iar un emoji implicit Discord propria fișă. Comanda este limitată la 5 utilizări pe minut și pe membru.
 
-### Rolurile unui emoji {#emojis-roles}
+[Logurile](./logs.md#families) legate de un emoji au un buton „**Emoji**” care deschide fișa lui, în limita a 10 deschideri pe minut.
 
-Folosește comanda: ```/emojis roles (emoji)```
+### Rezervă un emoji unor anumite roluri {#emojis-roles}
 
-Discord permite rezervarea unui emoji personalizat anumitor roluri, dar fără interfața pentru a o face. Cu `/emojis roles`:
+Discord permite rezervarea unui emoji personalizat unor anumite roluri, dar nu are un ecran pentru asta. Această comandă deschide unul.
+
+<Command name="/emojis roles (emoji)" />
 
 1. La „**Cine îl poate folosi**”, alege „**Doar aceste roluri**” sau „**Toate, în afară de aceste roluri**”.
 2. Selectează rolurile.
 3. Apasă „**Salvează**”, activ de îndată ce selecția se schimbă.
 
-Cu „**Toate, în afară de aceste roluri**”, RaidProtect dă acces tuturor celorlalte roluri ale serverului: un membru care are și un alt rol păstrează accesul, iar un membru fără niciun rol îl pierde. Fără niciun rol ales, oricine poate folosi emoji-ul.
+Cu „**Toate, în afară de aceste roluri**”, RaidProtect dă acces tuturor celorlalte roluri ale serverului: un membru care poartă și un alt rol păstrează accesul, iar un membru fără niciun rol îl pierde. Fără niciun rol ales, oricine poate folosi emoji-ul.
+
+Comanda este limitată la 5 utilizări pe minut și pe membru, iar salvările la 3 pe minut.
 
 :::info
-Ai nevoie de permisiunea **Gestionează expresiile**, iar RaidProtect la fel. Emoji gestionate de o integrare (Twitch, de exemplu) nu pot fi rezervate: Discord nu permite. [Logurile](./logs.md#families) legate de un emoji au un buton „**Emoji**” care deschide fișa sa.
+Ai nevoie de permisiunea **Gestionează expresiile**, la fel și RaidProtect. Emoji-urile gestionate de o integrare (Twitch, de exemplu) nu pot fi rezervate: Discord nu permite asta.
 :::
 
-## ⚖️ Sancțiuni Discord {#discord-sanctions}
+## <BotIcon name="Info" />Informațiile serverului {#serverinfo}
 
-Comanda `/discord-sanctions` îți permite să vezi **sancțiunile emise de Discord** împotriva unui utilizator, în conformitate cu [reglementarea europeană](https://transparency.dsa.ec.europa.eu/).
+Fișa serverului pe care te afli: nume, proprietar, data creării, numărul de membri, nivelul de boost, funcțiile activate etc.
 
-Folosește comanda: ```/discord-sanctions [@user]```
+<Command name="/serverinfo" />
 
-Înlocuiește `[@user]` cu mențiunea sau ID-ul dorit. Comanda este accesibilă și cu clic dreapta pe un profil, prin **`Aplicații`** apoi **`Discord Sanctions`**. Fără utilizator, afișează statisticile globale de siguranță ale Discord pe ultimele 7 zile (filele „**Categorii**”, „**Detecție**” și „**Aplicare**”).
+Comanda `serverinfo` poate fi folosită și [cu prefix](../guides/prefix.md) (alias `ginfo`). Funcționează doar pe un server unde RaidProtect este instalat.
 
-### 📋 Informații afișate {#displayed-sanctions}
+## <BotIcon name="Invite" />Informațiile unei invitații {#inviteinfo}
 
-- **Tipul sancțiunii**:
+Un parteneriat, o reclamă sau un link primit în mesaj privat? Analizează invitația înainte să dai clic pe ea.
 
-| **Sancțiuni**                            | **Emoji**                                                                                                              | **Semnificații**                                                  |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Conținut postat de utilizator a fost șters.                       |
-| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | Contul utilizatorului a fost restricționat.                       |
-| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | Contul utilizatorului a fost suspendat.                           |
-| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | Contul utilizatorului a fost șters.                               |
+<Command name="/inviteinfo (invite)" />
 
-- **Data emiterii**
-- **Tipul de conținut**
-- **Flaguri de sancțiune**:
+Înlocuiește `(invite)` cu codul sau linkul invitației (de ex. `discord.gg/raidprotect`).
 
-| **Flaguri**                              | **Emoji**                                                                                                              | **Semnificații**                                                  |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Sancțiune aplicată pentru conținut ilegal.                        |
-| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Sancțiune aplicată printr-o detecție automată.                    |
+Pentru o invitație de server, afișăm în special:
 
-<SeparatedBox>
-<Tabs>
-  <TabItem value="reports-found" label="Rapoarte găsite" default>
+- **Serverul**: nume, insignă și etichetă, ID, numărul de membri și de membri online, nivel de verificare, nivel și boosturi.
+- **Invitația**: canalul de destinație (text, vocal sau conferință), creatorul, numărul de utilizări, data expirării, rolurile atribuite la sosire.
+- **Temele și jocurile** puse în valoare de server (jocurile pot fi apăsate).
+- **Un profil de activitate**: orele de vârf și de acalmie, regularitatea.
+- Un buton „**Intră pe server**”.
 
-![Captură de ecran a Sancțiunilor Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+Sunt recunoscute și invitațiile de prieten, de grup privat, de activitate și de live. Pentru invitațiile propriului tău server, vezi [`/invites`](./invites.md).
 
-  </TabItem>
-  <TabItem value="reports-not-found" label="Niciun raport găsit">
+Pe un server, răspunsul este efemer. Dacă adaugi RaidProtect la contul tău Discord, poți folosi `/inviteinfo` și în mesaje private și în grupuri private: răspunsul este atunci vizibil în conversație. Comanda `inviteinfo` poate fi folosită [cu prefix](../guides/prefix.md) (alias `ii`).
 
-![Captură de ecran a Sancțiunilor Discord, nimic găsit](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+## <BotIcon name="Time" />Memorarea în cache a mesajelor {#message-cache}
 
-  </TabItem>
-</Tabs>
-</SeparatedBox>
+Pentru a regăsi un mesaj șters, RaidProtect trebuie să îl fi păstrat înainte de ștergere. Memorarea în cache păstrează deci **mesajele recente în memoria vie**, niciodată scrise în baza de date: **30 de minute** în versiunea gratuită, **24 de ore** cu <PremiumTag />. Fără ea, comanda [`/snipe`](./moderation.mdx#snipe) și partea snipe din `/modview` nu găsesc niciun mesaj.
 
-:::note
-Comanda permite consultarea rapoartelor emise între 22 august 2024 și 14 august 2025. Aceste informații sunt furnizate direct de Discord și **nu pot fi modificate** de RaidProtect.
-:::
+1. Dă [comanda `/settings`](../setup.md#settings).
+2. Deschide fila „**Utilitare**”.
+3. Apasă „**Activează**” lângă „**Memorarea în cache a mesajelor**”.
+
+<Settings start="home:utilities" />
+
+Memorarea în cache este **dezactivată implicit**. Este activată din oficiu, și nu poate fi oprită, atunci când [anti-spam](./anti-spam.mdx) sau [rapoartele](./reports.md) sunt active: aceste funcții au nevoie să citească mesajele. Butonul apare atunci estompat.
+
+## <BotIcon name="Display" />Panouri de informare {#display}
+
+<FeatureCard icon="Display" to="/docs/features/display">
+
+Publică panouri cu butoane în canalele tale: `/display public` pentru membri, `/display staff` pentru echipă.
+
+</FeatureCard>
+
+## <BotIcon name="Key" />Datele tale pe acest server {#privacy}
+
+Orice membru poate vedea ce păstrează RaidProtect pe server. Răspunsul este vizibil doar pentru tine.
+
+<Command name="/privacy" />
+
+- **Întotdeauna**: configurarea aleasă în `/settings` (păstrată cât timp RaidProtect se află pe server) și sancțiunile (membru, moderator, motiv și date) pentru istoricul de moderare.
+- **După setările tale**:
+  - mesajele, dacă anti-spamul, rapoartele sau [memorarea în cache a mesajelor](#message-cache) sunt active: 30 de minute, 24 de ore în Premium, în memoria vie, niciodată scrise în baza de date;
+  - rapoartele (autor, motiv și copia mesajului raportat), dacă sunt activate.
+
+Răspunsul trimite către politica noastră de confidențialitate, care detaliază duratele, partajarea și drepturile tale.
+
+## <BotIcon name="Support" />Spune-ți părerea {#feedback}
+
+Împărtășește o părere, o sugestie sau un bug direct din Discord, fără să intri pe serverul de suport.
+
+<Command name="/feedback" />
+
+Comanda funcționează și în mesaje private cu RaidProtect. Alege tipul de feedback, apoi completează fereastra care se deschide:
+
+- **Sugestie**: te redirecționăm către pagina de sugestii.
+- **Raportează un bug**: alege categoria (anti-spam, anti-raid, captcha, sancțiuni, Authentication Manager, configurare, comenzi, loguri, altele); raportul tău este transmis echipei noastre.
+- **Feedback general**: notează-ți experiența de la 1 la 5.
+- **Compliment**.
+
+## <BotIcon name="Activity" />Pagina de start RaidProtect {#activity-home}
+
+Butonul „**Launch**” al RaidProtect deschide **pagina de start RaidProtect** în Activity Discord. Funcționează pe serverul tău, în mesaje private cu botul și din RaidProtect adăugat la contul tău Discord. Nimic nu este postat în canal.
+
+- **Demonstrații**: protecțiile noastre în acțiune într-un canal Discord în miniatură (anti-spam, anti-raid, captcha și canalul-capcană al [HoneyPot](./honeypot.md)).
+- **Mini-jocuri**: Firewall, în care aperi pictograma serverului împotriva valurilor de roboți, Snek, Ban Hammer și Tri express.
+- **Clasamente**: pentru fiecare joc, cei mai buni zece jucători ai serverului tău și ai tuturor serverelor, cu locul tău.
 
 ## Întrebări frecvente {#faq}
 
-### De ce `/snipe` nu găsește niciun mesaj?
+### Cum excluzi membrii inactivi de pe un server Discord?
 
-`/snipe` citește mesajele păstrate în memorie timp de 30 de minute (24 de ore în [Premium](/ro/premium)). Activează [memorarea în cache a mesajelor](#message-cache) în fila Utilitare din `/settings`, sau activează anti-spam sau rapoartele, care o activează din oficiu.
+Rulează `/prune`, alege o durată de inactivitate de la 1 la 30 de zile, apoi rolurile de inclus sau de exclus. RaidProtect afișează numărul de membri vizați înainte să îți ceară confirmarea.
 
-### Cum verifici o invitație Discord înainte de a intra pe un server?
+### Cine poate folosi `/prune`?
+
+Doar administratorii, implicit. O previzualizare indică numărul de membri vizați înainte de orice excludere.
+
+### Cum duplici o categorie pe Discord?
+
+Discord nu permite asta, dar RaidProtect da: rulează `/channel duplicate` cu mențiunea sau [ID-ul](../guides/id.mdx) categoriei. Numele, permisiunile și setările ei sunt copiate.
+
+### Cum ștergi toate mesajele unui canal Discord?
+
+Rulează `/channel clear`: canalul este șters, apoi recreat identic, fără mesajele lui. Este definitiv, iar webhookurile canalului se pierd și ele. Pentru a șterge doar o parte din mesaje, folosește [`/clear`](./moderation.mdx#clear).
+
+### Cum vezi data creării unui cont Discord?
+
+Rulează `/userinfo` cu mențiunea sau [ID-ul](../guides/id.mdx) contului. Fișa afișează data creării și, dacă este membru al serverului tău, data sosirii.
+
+### De ce nu găsește `/snipe` niciun mesaj?
+
+`/snipe` citește mesajele păstrate în memorie 30 de minute (24 de ore în [Premium](/premium)). Activează [memorarea în cache a mesajelor](#message-cache) în fila Utilitare din `/settings` sau activează anti-spamul ori rapoartele, care o activează din oficiu.
+
+### Cum verifici o invitație Discord înainte să intri pe un server?
 
 Folosește `/inviteinfo` cu codul sau linkul invitației: afișăm serverul, creatorul său, activitatea sa și rolurile atribuite la sosire.
 
 ### Ce păstrează RaidProtect pe serverul meu?
 
-Comanda `/privacy` detaliază: configurarea și sancțiunile permanent și, în funcție de setările tale, mesajele în memorie (30 de minute, 24 de ore în Premium) și rapoartele.
-
-### Cine poate folosi `/prune`?
-
-Doar administratorii, implicit. O previzualizare indică numărul de membri vizați înainte de orice excludere.
+La comanda `/privacy` găsești detaliile: configurarea și sancțiunile permanent și, după setările tale, mesajele din memorie (30 de minute, 24 de ore în Premium) și rapoartele.

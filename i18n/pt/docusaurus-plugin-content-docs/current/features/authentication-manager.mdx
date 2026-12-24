@@ -1,36 +1,41 @@
 ---
-title: Authentification Manager
-description: "O Authentification Manager do RaidProtect protege o acesso aos seus cargos sensíveis com verificação de identidade real: passkeys, código PIN e OTP."
+title: "Proteger cargos de admin no Discord: autenticação dupla"
+sidebar_label: Authentication Manager
+description: "Proteja os cargos admin do seu servidor Discord: seus moderadores se autenticam com passkey, código 2FA ou PIN, e o cargo é removido após a sessão."
 ---
 
 import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
-<AuthenticationManagerMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 
-O **Authentification Manager** (AM) do RaidProtect protege o acesso aos seus cargos do Discord mais sensíveis com uma verdadeira verificação de identidade. Graças às passkeys (WebAuthn), aos códigos PIN e ao OTP, um membro só obtém um [cargo sensível](/pt/learn/least-privilege) depois de se autenticar, e apenas por uma duração limitada. No Discord, o módulo é exibido com o nome “**Authentification Manager**”.
+Se a conta Discord de um administrador for invadida, o invasor recebe todos os direitos dele no seu servidor. O **Authentication Manager** (AM) do RaidProtect protege seus [cargos mais sensíveis](/learn/least-privilege) com uma autenticação dupla: um membro só obtém o cargo depois de provar sua identidade com uma passkey, um código 2FA (OTP) ou um código PIN, e apenas por um tempo limitado. No Discord, o módulo aparece com o nome “**Gerenciador de Autenticação**”.
 
-## ❓ Como funciona o Authentification Manager? {#working}
+<AuthenticationManagerMockup />
 
-O Authentification Manager se baseia em **cargos protegidos** e **sessões temporárias**. Quando um administrador protege um cargo com o AM:
+<InBrief>
+
+- <BotIcon name="AuthManagerWhite" />**Para que serve:** dar um cargo sensível somente após uma verificação de identidade e retirá-lo no fim da sessão.
+- <BotIcon name="Time" />**Por padrão:** uma sessão dura 10 minutos e exige o grau A (código 2FA).
+- <BotIcon name="Settings" />**Onde configurar:** <SettingsPath to={['Proteção', 'Gerenciador de Autenticação']} />
+
+</InBrief>
+
+## <BotIcon name="AuthManagerWhite" />Como funciona o Authentication Manager? {#working}
+
+O Authentication Manager se baseia em **cargos protegidos** e **sessões temporárias**. Quando um administrador protege um cargo:
 
 1. O cargo do Discord deixa de ser atribuído permanentemente: é preciso se autenticar para obtê-lo.
-2. Os membros autorizados se autenticam com o comando `/auth` (ou o botão “**Obter um cargo**” de um [painel da equipe](./display.mdx#staff)).
-3. Uma **sessão temporária** é criada pela duração definida no cargo.
-4. Quando a sessão expira, removemos automaticamente o cargo.
-
-:::info
-Cada membro deve primeiro criar o seu **perfil de autenticação** com `/auth-profile` antes de poder se autenticar.
-:::
+2. Cada membro autorizado cria uma vez o seu **perfil de autenticação** com `/auth-profile`. Sem perfil, ele não pode se autenticar.
+3. Quando precisa do cargo, ele se autentica com o comando `/auth`, ou com o botão “**Obter um cargo**” de um [painel da equipe](./display.mdx#staff).
+4. Uma **sessão temporária** começa, pela duração definida no cargo.
+5. Quando a sessão expira, removemos o cargo automaticamente.
 
 Durante uma sessão, as ações do Discord do membro (banimentos, exclusões de mensagens, fixações, modificações de canais…) são registradas no registro do AM, com o alvo delas: você sabe o que foi feito com cada cargo protegido.
 
-## 🔐 Graus de segurança {#grades}
+## <BotIcon name="TrendingUp" />Graus de segurança {#grades}
 
 Cada método de autenticação dá um **grau de segurança**. Cada cargo protegido exige um grau mínimo que o membro deve atingir.
 
@@ -43,11 +48,9 @@ Cada método de autenticação dá um **grau de segurança**. Cada cargo protegi
 | <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | PIN simples de 6 dígitos ou mais      |
 | <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | PIN simples de 4 dígitos ou mais      |
 
-:::tip
-O grau mais elevado entre os seus métodos configurados é considerado automaticamente. Por exemplo, se você tiver um PIN simples (grau D) e uma passkey (grau S), o seu grau será **S**.
-:::
+Seu grau é o do seu melhor método. Por exemplo, com um PIN simples (grau D) e uma passkey (grau S), seu grau é **S**.
 
-## 🛡️ Métodos de autenticação {#methods}
+## <BotIcon name="Key" />Métodos de autenticação {#methods}
 
 <SeparatedBox>
 <Tabs>
@@ -72,7 +75,7 @@ O OTP usa o padrão TOTP (Time-based One-Time Password), compatível com aplicat
 </TabItem>
 <TabItem value="passkey" label="Passkey (WebAuthn)">
 
-As passkeys oferecem o nível de segurança mais elevado (grau S). A autenticação é feita no navegador usando:
+As passkeys dão o grau mais alto (S). A autenticação é feita no navegador com:
 
 - **Impressão digital** ou **reconhecimento facial** (Touch ID, Face ID, Windows Hello).
 - **Chave de segurança física** (YubiKey, etc.).
@@ -83,9 +86,11 @@ Ao usar uma passkey, um link externo é aberto no seu navegador, no idioma do se
 </Tabs>
 </SeparatedBox>
 
-## 👤 Perfil de autenticação (`/auth-profile`) {#auth-profile}
+## <BotIcon name="User" />Perfil de autenticação (`/auth-profile`) {#auth-profile}
 
-O comando `/auth-profile` gerencia o seu perfil de autenticação pessoal. Ele funciona em qualquer servidor e por mensagem privada, e o seu perfil é o mesmo em todo lugar.
+<Command name="/auth-profile" />
+
+Este comando gerencia o seu perfil de autenticação pessoal. Ele funciona em qualquer servidor e em mensagem privada, e o seu perfil é o mesmo em todos os lugares.
 
 <Settings start="authProfile" />
 
@@ -120,32 +125,28 @@ Seu perfil exibe as 3 últimas ações realizadas na sua conta. O botão “**Ve
 
 O botão “**Esqueci minhas auths**” redefine completamente a sua conta. Esta ação:
 
-- exclui todos os seus métodos de autenticação (PIN, 2FA, passkeys);
-- desativa os seus acessos aos cargos protegidos em todos os servidores;
+- remove todos os seus métodos de autenticação (PIN, 2FA, passkeys);
+- desativa seus acessos aos cargos protegidos em todos os servidores;
 - obriga você a reconfigurar tudo.
 
 :::danger
 Esta ação é irreversível. Todos os seus acessos são revogados imediatamente.
 :::
 
-## 🔑 Autenticar-se (`/auth`) {#auth}
+## <BotIcon name="Locking" />Autenticar-se (`/auth`) {#auth}
 
-O comando `/auth` permite se autenticar para obter um cargo protegido.
+<Command name="/auth [role]" />
 
-Use o comando: ```/auth [role]```
+Este comando permite se autenticar para obter um cargo protegido.
 
 ### Processo de autenticação {#auth-flow}
 
 1. Execute o comando `/auth` no servidor, ou clique em “**Obter um cargo**” em um painel da equipe.
 2. Um menu exibe os cargos disponíveis com o grau exigido e a duração da sessão.
-3. Selecione um ou mais cargos (até 10). Uma única autenticação, no nível do mais exigente, libera todos eles.
+3. Selecione um ou mais cargos (até 10). Só aparecem os cargos aos quais você está atribuído com o status [**Ativo**](#member-status). Uma única autenticação, no nível do mais exigente, abre todos.
 4. Escolha um método de autenticação entre os que atingem o grau do cargo.
 5. Efetue a verificação (PIN, OTP ou passkey).
-6. Em caso de sucesso, atribuímos a você o cargo ou os cargos do Discord e criamos uma sessão para cada um. As sessões são registradas nos logs do Authentification Manager.
-
-:::info
-Apenas os cargos aos quais você foi atribuído com o status **Ativo** aparecem no menu.
-:::
+6. Em caso de sucesso, atribuímos a você o cargo ou os cargos do Discord e criamos uma sessão para cada um. As sessões são registradas nos logs do Authentication Manager.
 
 ### Gerenciamento das sessões {#sessions}
 
@@ -156,25 +157,27 @@ O painel `/auth` lista as suas sessões ativas. Para cada uma, você pode:
 
 ### Segurança {#auth-security}
 
+Falhas repetidas bloqueiam quem tenta adivinhar seus códigos:
+
 - **Aviso**: uma mensagem de aviso aparece a partir de 3 tentativas falhas.
 - **Bloqueio**: após 5 falhas, a sua conta é bloqueada por 1 hora.
 - **Redefinição**: após 10 falhas, a sua conta é redefinida e todos os seus acessos são revogados.
 
-## ⚙️ Configuração do servidor {#auth-settings}
-
-O painel de configuração do Authentification Manager se abre de duas maneiras:
+## <BotIcon name="Settings" />Configuração do servidor {#auth-settings}
 
 1. Execute o [comando `/settings`](../setup.md#settings).
 2. Abra a aba “**Proteção**”.
-3. Clique em “**Configurar**” ao lado de “**Authentification Manager**”.
+3. Clique em “**Configurar**” ao lado de “**Gerenciador de Autenticação**”.
 
-O painel substitui então o painel de controle, com um botão “**Voltar**” para retornar à aba Proteção. Você também pode usar diretamente o comando `/auth-settings`, que abre o mesmo painel.
+O painel então substitui o painel de controle, com um botão “**Voltar**” para retornar à aba Proteção.
 
 <Settings start="auth" />
 
-:::info
-O comando `/auth-settings` é reservado por padrão aos administradores. Para que um gerenciador não administrador possa usá-lo, autorize o comando para ele em **Configurações do servidor > Integrações > RaidProtect**.
-:::
+Um comando abre diretamente o mesmo painel:
+
+<Command name="/auth-settings" />
+
+Para que um gerenciador que não seja administrador possa usá-lo, autorize o comando para ele em **Configurações do servidor > Integrações > RaidProtect**.
 
 ### Permissões {#permissions}
 
@@ -188,13 +191,13 @@ O comando `/auth-settings` é reservado por padrão aos administradores. Para qu
 
 Um gerenciador que não é proprietário nem administrador deve se autenticar a cada abertura do painel. Oferecemos a ele os métodos que atingem o **grau mínimo dos gerenciadores**: “**Autenticar com PIN**”, “**Autenticar com OTP**” ou “**Autenticar com Passkey**”. O PIN reforçado é digitado no teclado de teclas embaralhadas.
 
-As mesmas proteções que para `/auth` se aplicam: aviso a partir de 3 falhas, bloqueio de uma hora com 5 falhas, redefinição da conta com 10 falhas.
+As falhas são tratadas [como em `/auth`](#auth-security): aviso, bloqueio de uma hora e depois redefinição da conta.
 
 ### Configurações do servidor {#server-settings}
 
 Clique em “**Editar**” ao lado de “**Configuração do servidor**” para abrir a janela “**Configuração Autenticação do Servidor**”:
 
-- **Tempo de Sessão Padrão**: duração proposta para os novos cargos, no formato `30m`, `2h` ou `1d`. Até 8 horas na versão gratuita, 24 horas na versão [premium](/pt/premium). Padrão: 10 minutos.
+- **Duração de sessão padrão**: duração sugerida para os novos cargos, no formato `30m`, `2h` ou `1d`. Até 8 horas na versão gratuita, 24 horas em um servidor <PremiumTag />. Por padrão: 10 minutos.
 - **Grau Mínimo Padrão**: grau proposto para os novos cargos. Padrão: A.
 - **Grau Mín. de Gerenciadores**: grau que um gerenciador deve atingir para abrir o painel. Padrão: A.
 - **URL do Webhook (deixe vazio para limpar)**: webhook do Discord que recebe os logs do AM (opcional). Apenas as URLs de webhook do Discord são aceitas.
@@ -203,15 +206,13 @@ Os gerenciadores não podem modificar essas configurações.
 
 ### Aba Cargos {#roles-tab}
 
-A aba Cargos lista os seus cargos protegidos com o grau, a duração de sessão e o número de usuários deles. Abaixo das abas, o bloco “**Últimas sessões**” exibe a mais recente, e “**Ver tudo**” abre a lista de todas as sessões.
+A aba Cargos lista seus cargos protegidos com o grau, a duração de sessão e o número de usuários.
 
-:::info
-**Limites:** 3 cargos na versão gratuita, 10 cargos na versão [premium](/pt/premium). Os cargos desativados continuam ocupando um espaço.
-:::
+**Limites:** 3 cargos na versão gratuita, 10 em um servidor <PremiumTag />. Os cargos desativados continuam ocupando um espaço.
 
 #### Adicionar um cargo {#add-role}
 
-1. Abra o painel do Authentification Manager (veja [acima](#auth-settings)).
+1. Abra o painel do Authentication Manager (veja [acima](#auth-settings)).
 2. Na aba “**Cargos**”, clique em “**Adicionar**”.
 3. Escolha o **cargo do Discord** a proteger.
 4. Escolha o **grau de segurança mínimo**.
@@ -234,13 +235,13 @@ Recusamos um cargo gerenciado por uma integração, um cargo usado no Processo d
 
 :::tip
 Se o seu cargo for **exibido separadamente** na lista de membros, escolha “**Criar um cargo de permissões separado**”: seus membros mantêm o cargo visível permanentemente, e as permissões sensíveis só são atribuídas durante as sessões autenticadas.
-
-Com um cargo separado, as permissões de moderação de canal do cargo de exibição também passam para o cargo `🔑`. Para um cargo de administrador, a opção “**Manter a visão de todos os canais fora de sessão**” deixa ao cargo de exibição a visão de todos os canais fora das sessões; sem ela, ele não vê mais nada sem o administrador.
 :::
+
+Com um cargo separado, as permissões de moderação de canal do cargo de exibição também passam para o cargo `🔑`. Para um cargo de administrador, a opção “**Manter a visualização de todos os canais fora da sessão**” deixa o cargo de exibição ver todos os canais fora das sessões; sem ela, ele não vê mais nada sem o administrador.
 
 #### Proteger os cargos de administrador a partir de `/audit` {#audit-bulk}
 
-A verificação dos cargos de administrador da [auditoria](./audit.md) propõe “**Integrar tudo**”: você protege de uma só vez os cargos de administrador que ainda não o são, no máximo 5 cargos por lote e dentro do limite dos seus espaços livres. Apenas os cargos situados abaixo do RaidProtect e abaixo do seu cargo mais alto são propostos.
+O controle de cargos de administrador da [auditoria](./audit.md) oferece “**Integrar tudo**”: você protege de uma vez os cargos de administrador que ainda não estão protegidos, no máximo 5 cargos por lote e dentro do limite de espaços livres. Só são oferecidos os cargos situados abaixo do RaidProtect e abaixo do seu cargo mais alto.
 
 #### Modificar um cargo {#edit-role}
 
@@ -252,15 +253,13 @@ Na ficha do cargo, “**Desativar**” coloca o cargo em pausa sem excluí-lo: n
 
 #### Excluir um cargo {#delete-role}
 
-“**Excluir**” remove definitivamente o cargo do Authentification Manager, assim como todas as atribuições de usuários. Uma confirmação é solicitada.
+“**Excluir**” remove definitivamente o cargo do Authentication Manager, assim como todas as atribuições de usuários. Uma confirmação é solicitada.
 
 ### Aba Usuários {#users-tab}
 
 A aba Usuários lista os membros vinculados a pelo menos um cargo protegido, com o grau, o número de cargos e o status de gerenciador deles.
 
-:::info
-**Limites:** 20 usuários na versão gratuita, 50 na versão [premium](/pt/premium).
-:::
+**Limites:** 20 usuários na versão gratuita, 50 em um servidor <PremiumTag />.
 
 #### Adicionar um usuário {#add-user}
 
@@ -268,11 +267,7 @@ A aba Usuários lista os membros vinculados a pelo menos um cargo protegido, com
 2. Clique em “**Adicionar**”.
 3. Escolha o **usuário** e o **cargo de Autenticação** a atribuir a ele.
 
-O membro recebe uma DM: ele pode usar o cargo imediatamente se o grau dele bastar, caso contrário é convidado a configurar um método de grau suficiente.
-
-:::info
-Os convites são limitados para evitar spam. Os que são bloqueados podem ser reenviados mais tarde a partir da ficha do membro.
-:::
+O membro recebe uma DM: ele pode usar o cargo imediatamente se o grau dele for suficiente; senão, é convidado a configurar um método de grau suficiente. Os convites são limitados para evitar spam: os que forem bloqueados podem ser reenviados mais tarde pela ficha do membro.
 
 #### Ficha do usuário e status {#member-status}
 
@@ -295,11 +290,11 @@ Clique em “**Gerenciar**” para abrir a ficha de um membro: o grau dele, o ID
 
 ### Aba Logs {#logs-tab}
 
-A aba Logs exibe o registro do Authentification Manager, paginado: sessões concedidas, prolongadas ou revogadas, mudanças de configuração… O botão em forma de olho abre o detalhe de uma entrada (usuário, ação, tipo, data, cargo e alvo). Os logs também são enviados ao webhook configurado.
+A aba Logs exibe o registro do Authentication Manager, paginado: sessões concedidas, prolongadas ou revogadas, mudanças de configuração… O botão em forma de olho abre o detalhe de uma entrada (usuário, ação, tipo, data, cargo e alvo). Os logs também são enviados ao webhook configurado.
 
 ### Sessões {#sessions-tab}
 
-Não há aba dedicada: o bloco “**Últimas sessões**” da aba Cargos exibe a sessão mais recente, e “**Ver tudo**” abre a lista de todas as sessões do servidor com o status delas (Ativa, Expirada, Revogada). “**Ver**” exibe o detalhe de uma sessão e suas últimas ações.
+As sessões não têm uma aba própria. Abaixo das abas do painel, o bloco “**Últimas sessões**” mostra a sessão mais recente, e “**Ver tudo**” abre a lista de todas as sessões do servidor com o status (Ativa, Expirada, Revogada). “**Ver**” exibe os detalhes de uma sessão e as últimas ações.
 
 ### Proteção do Processo de integração {#onboarding-protection}
 
@@ -307,29 +302,45 @@ Se um cargo protegido for adicionado às perguntas do Processo de integração d
 
 ### Fim do Premium {#premium-end}
 
-No fim de uma assinatura [Premium](/pt/premium), os cargos ativos além de 3 são desativados automaticamente (os mais antigos são mantidos) e as durações de sessão superiores a 8 horas são reduzidas a 8 horas.
+No fim de uma assinatura [Premium](/premium), os cargos ativos além de 3 são desativados automaticamente (os mais antigos são mantidos) e as durações de sessão superiores a 8 horas são reduzidas a 8 horas.
 
 ## Perguntas frequentes {#faq}
+
+### Como proteger os cargos de administrador de um servidor Discord?
+
+Adicione-os ao Authentication Manager: o cargo deixa de ser atribuído permanentemente, e cada administrador precisa se autenticar para obtê-lo durante uma sessão. Para proteger vários de uma vez, execute a [auditoria de segurança](./audit.md#fix) com `/audit` e clique em “**Integrar tudo**” (no máximo 5 cargos por lote).
+
+### Como impedir que uma conta admin invadida destrua o servidor?
+
+Não deixe permissões sensíveis atribuídas permanentemente. Com um cargo protegido, um invasor que assume a conta Discord ainda precisa passar pela passkey, pelo código 2FA ou pelo PIN do membro para obter o cargo. Após 5 falhas, o perfil é bloqueado por 1 hora, e após 10 falhas todos os acessos dele são revogados.
+
+### O Authentication Manager é gratuito?
+
+Sim, para 3 cargos protegidos e 20 usuários, com sessões de no máximo 8 horas. Os servidores [Premium](/premium) podem proteger 10 cargos para 50 usuários, com sessões de no máximo 24 horas.
+
+### É preciso se autenticar em cada servidor?
+
+Você cria o seu perfil uma só vez: `/auth-profile` é comum a todos os servidores. As sessões, por sua vez, são abertas com `/auth` no servidor onde está o cargo.
 
 ### Quais métodos de autenticação estão disponíveis?
 
 Existem três métodos: o código PIN (simples ou reforçado), o OTP (código 2FA no padrão TOTP) e as passkeys (WebAuthn). As passkeys oferecem o nível de segurança mais alto (grau S).
 
-### Onde configurar o Authentification Manager?
+### Onde configurar o Authentication Manager?
 
-Em `/settings`, aba Proteção, clicando em “Configurar” ao lado de “Authentification Manager”, ou diretamente com o comando `/auth-settings`.
+Em `/settings`, aba Proteção, clicando em “**Configurar**” ao lado de “**Gerenciador de Autenticação**”, ou diretamente com o comando `/auth-settings`.
 
 ### O que acontece quando uma sessão expira?
 
 Removemos automaticamente o cargo protegido do membro. Ele deve se reautenticar com `/auth` para obtê-lo de novo, ou prolongar a sua sessão antes que ela expire.
 
-### O que fazer se eu esquecer as minhas credenciais?
+### O que fazer se eu esquecer minhas credenciais?
 
-No seu perfil `/auth-profile`, o botão “**Esqueci minhas auths**” redefine totalmente a sua conta: todos os seus métodos são removidos e os seus acessos revogados. Essa ação é irreversível e exige uma reconfiguração completa.
+No seu perfil `/auth-profile`, o botão “**Esqueci minhas auths**” redefine completamente a sua conta: todos os seus métodos são removidos e seus acessos revogados. Esta ação é irreversível e exige uma reconfiguração completa.
 
-### Quantos cargos é possível proteger com o Authentification Manager?
+### Quantos cargos podem ser protegidos com o Authentication Manager?
 
-Você pode proteger 3 cargos na versão gratuita e 10 cargos na versão premium, para respectivamente 20 e 50 usuários. As sessões duram no máximo 8 horas na versão gratuita e 24 horas na versão premium.
+Você pode proteger 3 cargos na versão gratuita e 10 cargos em um servidor [Premium](/premium). Um cargo desativado continua contando nesse limite.
 
 ### Um gerenciador pode modificar tudo?
 

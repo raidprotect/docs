@@ -1,53 +1,67 @@
 ---
-title: Comandi tramite messaggio
-description: "Attiva i comandi tramite messaggio di RaidProtect in aggiunta agli Slash Command, scegli il loro prefisso e applica loro i permessi di Discord."
+title: "Comandi con prefisso su Discord"
+sidebar_label: Comandi tramite messaggio
+description: "Scrivi ?ban o ?mute in un canale Discord: attiva i comandi con prefisso di RaidProtect, scegli il prefisso e imposta i permessi."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-## Prefisso disattivato (predefinito) {#disabled}
+Preferisci scrivere `?ban` in un canale invece di compilare un comando slash? RaidProtect accetta anche i comandi con prefisso su Discord, chiamati **comandi tramite messaggio** nelle sue impostazioni.
 
-Per impostazione predefinita, RaidProtect usa solo gli Slash Command (`/`). Questo garantisce un utilizzo intuitivo e coerente con gli standard di Discord.
+<Anchor id="disabled" />Per impostazione predefinita sono disattivati e funzionano solo i comandi slash (`/`). Questi restano disponibili anche con un prefisso.
 
-## Comandi tramite messaggio (facoltativo) {#activated}
-
-Se preferisci digitare alcuni comandi in un messaggio, scegli un prefisso, per esempio `?`. Questi comandi diventano allora utilizzabili con esso:
-
-- [`?raidmode`](../features/raid-mode.md) e [`?joinlock`](../features/join-lock.mdx)
-- [`?ban`](../features/moderation.mdx#ban), [`?tempban`](../features/moderation.mdx#tempban), [`?softban`](../features/moderation.mdx#softban) e [`?unban`](../features/moderation.mdx#unban)
-- [`?kick`](../features/moderation.mdx#kick)
-- [`?mute` | `?timeout` | `?tempmute`](../features/moderation.mdx#timeout) e [`?unmute` | `?untimeout` | `?untempmute`](../features/moderation.mdx#untimeout)
-- [`?jail`](../features/moderation.mdx#jail), [`?tempjail`](../features/moderation.mdx#tempjail) e [`?unjail`](../features/moderation.mdx#unjail)
-- [`?warn`](../features/moderation.mdx#warn)
-- [`?slowmode` | `?slow`](../features/moderation.mdx#slowmode)
-- [`?lock`](../features/channel-lock.md#lock) e [`?unlock`](../features/channel-lock.md#unlock)
-- [`?clear` | `?clean`](../features/moderation.mdx#clear)
-- [`?nick` | `?nickname` | `?rename` | `?setnick`](../features/moderation.mdx#nick)
-- [`?userinfo` | `?ui`](../features/utilities.mdx#userinfo), [`?serverinfo` | `?ginfo`](../features/utilities.mdx#serverinfo) e [`?inviteinfo` | `?ii`](../features/utilities.mdx#inviteinfo)
-
-## 💬 Scegliere il prefisso {#config}
+## <BotIcon name="Settings" />Scegliere il prefisso {#config}
 
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Nella scheda “**Generale**”, clicca su “**Modifica**” accanto a “**Comandi tramite messaggio**”.
-3. Scegli un prefisso dall'elenco (`?`, `!`, `>` o `$`), oppure inserisci il tuo in “**Prefisso personalizzato**” (al massimo tre caratteri, ha la precedenza sull'elenco). Scegli “**Disattivato**” per spegnere i comandi tramite messaggio.
+3. Scegli un prefisso dall'elenco (`?`, `!`, `>` o `$`), oppure inserisci il tuo in “**Prefisso personalizzato**” (al massimo tre caratteri, ha la priorità sull'elenco).
 4. Spunta “**Eliminazione all'invocazione**” se vuoi che RaidProtect elimini il messaggio che contiene il comando non appena l'ha letto.
+
+Per disattivare i comandi tramite messaggio, scegli “**Disattivato**” nello stesso elenco.
 
 <SettingsModal name="prefix" />
 
-:::note
-Gli Slash Command (`/`) restano disponibili anche con un prefisso.
-Evita i prefissi già usati da altri bot per evitare conflitti tra comandi.
+:::tip
+Evita un prefisso già usato da un altro bot del tuo server: i loro comandi andrebbero in conflitto.
 :::
 
-## 🔒 Applicare i permessi dei comandi {#permissions}
+## <BotIcon name="SupportsCommand" />Comandi disponibili con un prefisso {#activated}
 
-I permessi dei comandi di RaidProtect si regolano in Discord: **Impostazioni del server → Integrazioni → RaidProtect**. Puoi autorizzare o vietare ogni comando per ruolo, membro o canale. Discord li applica solo agli Slash Command.
+La tabella usa il prefisso `?`: sostituiscilo con il tuo. Le [regole di scrittura](../commands.mdx#prefix) (ordine delle opzioni, durata, motivo) sono nell'elenco dei comandi.
 
-Perché si applichino anche ai comandi tramite messaggio e alle sanzioni proposte dal menu “**Sanzionare**” (clic destro su un membro):
+| Comando | Altri nomi |
+|---|---|
+| [`?raidmode`](../features/raid-mode.md) | |
+| [`?joinlock`](../features/join-lock.mdx) | |
+| [`?ban`](../features/moderation.mdx#ban) | |
+| [`?tempban`](../features/moderation.mdx#tempban) | |
+| [`?softban`](../features/moderation.mdx#softban) | |
+| [`?unban`](../features/moderation.mdx#unban) | |
+| [`?kick`](../features/moderation.mdx#kick) | |
+| [`?mute`](../features/moderation.mdx#timeout) | `?timeout`, `?tempmute` |
+| [`?unmute`](../features/moderation.mdx#untimeout) | `?untimeout`, `?untempmute` |
+| [`?jail`](../features/moderation.mdx#jail) | |
+| [`?tempjail`](../features/moderation.mdx#tempjail) | |
+| [`?unjail`](../features/moderation.mdx#unjail) | |
+| [`?warn`](../features/moderation.mdx#warn) | |
+| [`?slowmode`](../features/moderation.mdx#slowmode) | `?slow` |
+| [`?lock`](../features/channel-lock.md#lock) | |
+| [`?unlock`](../features/channel-lock.md#unlock) | |
+| [`?clear`](../features/moderation.mdx#clear) | `?clean` |
+| [`?nick`](../features/moderation.mdx#nick) | `?nickname`, `?rename`, `?setnick` |
+| [`?userinfo`](../features/utilities.mdx#userinfo) | `?ui` |
+| [`?serverinfo`](../features/utilities.mdx#serverinfo) | `?ginfo` |
+| [`?inviteinfo`](../features/utilities.mdx#inviteinfo) | `?ii` |
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Nella scheda “**Generale**”, clicca su “**Modifica**” accanto a “**Permessi**”.
-3. Spunta “**Applica i permessi delle integrazioni**”.
+## <BotIcon name="Key" />Applicare i permessi dei comandi {#permissions}
+
+In Discord, **Impostazioni server → Integrazioni → RaidProtect** ti permette di autorizzare o vietare ogni comando per ruolo, membro o canale. Ma Discord applica questi permessi solo ai comandi slash.
+
+Un'opzione di RaidProtect li estende ai comandi tramite messaggio e alle sanzioni del menu “**Sanzionare**” (clic destro su un membro):
+
+<SettingsPath to={['Generale', 'Permessi']} />
+
+Clicca su “**Modifica**”, poi spunta “**Applica i permessi delle integrazioni**”.
 
 <SettingsModal name="permissions" />
 
@@ -56,3 +70,17 @@ Un membro autorizzato a usare `/ban` potrà allora bannare dal menu “**Sanzion
 :::warning
 Il menu **Integrazioni** di Discord è disponibile solo nell'app per PC e sul Web, non su mobile.
 :::
+
+## Domande frequenti {#faq}
+
+### Come scrivere un comando con un prefisso su Discord?
+
+Scrivi il prefisso, il nome del comando, poi le sue opzioni in ordine, senza il loro nome. Per esempio, `?warn @membro hai violato di nuovo la regola 3 del server`: tutto ciò che segue il membro diventa il motivo.
+
+### Qual è la differenza tra un comando slash e un comando con prefisso?
+
+Con un comando slash, Discord ti propone ogni opzione in un'interfaccia: non devi memorizzare niente. Un comando con prefisso si scrive in un messaggio normale: bisogna conoscere la sintassi, ma è più veloce da tastiera.
+
+### Tutti i comandi di RaidProtect funzionano con un prefisso?
+
+No, solo quelli della [tabella qui sopra](#activated). Gli altri, come `/sanctions`, `/modview`, `/snipe` o `/audit`, si usano solo in slash.

@@ -9220,7 +9220,7 @@
     "message": "Rolle, der skal omtales"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Blokerer beskeder med et link, undtagen til dine tilladte domæner. En GIF fra vælgeren tæller som et link: tillad `tenor.com` for at lade GIF'er passere."
+    "message": "Blokerer beskeder med et link, undtagen til dine tilladte domæner og de afkrydsede GIF-steder."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord afviser enhver besked med et link, undtagen til dine tilladte domæner. Det er beskedreglen «Links»."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "14/12 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 uge"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 uger"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 uger"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 måned"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 måneder"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 måneder"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 måneder"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 år"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 timer"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 dage"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 trin"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Modereringspolitikker"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Det, RaidProtect gør, når et medlems sanktioner hober sig op."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Eskalering af sanktioner"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Sanktioner fra teamet, RaidProtect og AutoMod tæller. Dem, et trin anvender, tæller ikke."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Optællingsperiode"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Efter denne periode tæller en sanktion ikke længere. En ophævet sanktion tæller heller ikke."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Trin"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Et trin gælder én gang, når medlemmet når sit antal sanktioner. Derefter overtager det næste trin."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Trin foreslået af RaidProtect: rediger eller fjern dem. Intet gælder, før eskaleringen er slået til."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Tilføj et trin"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Rediger eller fjern et trin"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Når et medlem når dette antal sanktioner inden for optællingsperioden, anvender RaidProtect trinnets sanktion, én gang. Hvis flere trin nås samtidig, gælder kun det tungeste."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Typen af sanktion, der tælles, givet af teamet, af RaidProtect eller af AutoMod."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Hvor mange af disse sanktioner medlemmet skal have for at nå trinnet."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Det, RaidProtect anvender, når trinnet nås, derefter dens varighed, hvis den har en."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Kun sanktioner modtaget inden for denne periode tæller."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Serverens (1 måned)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Op til 1 time. Er den længere, tæller en timeout som en mute."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "Og timeouts på mere end 1 time, som går via mute-rollen."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Gem"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Rediger trinnet"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Talt sanktion"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Antal sanktioner"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Anvendt sanktion"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Sanktionens varighed"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Fjern"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Over 1 time går den via mute-rollen"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Tilladte GIF- og billedsteder"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "En GIF fra vælgeren i Discord er et link til et af disse steder: fravalgt bliver den blokeret."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Ingen: GIF'er bliver blokeret"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Invitationerne er lukkede, og kontoene i bølgen smides ud. For at deaktivere det skal du bruge kommandoen"
+  },
+  "featureCard.experiment": {
+    "message": "Eksperiment"
+  },
+  "featureCard.cta": {
+    "message": "Se funktionen"
+  },
+  "faq.expandAll": {
+    "message": "Fold alle ud"
+  },
+  "command.permission": {
+    "message": "Påkrævet tilladelse:"
+  },
+  "command.open": {
+    "message": "Klik for at se detaljerne"
+  },
+  "sanctionColors.permanent": {
+    "message": "Permanent"
+  },
+  "sanctionColors.temporary": {
+    "message": "Midlertidig"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Engangs"
+  },
+  "sanctionColors.lifted": {
+    "message": "Ophævet sanktion"
+  },
+  "sanctionColors.mass": {
+    "message": "Massehandling"
+  },
+  "inBrief.title": {
+    "message": "Kort fortalt"
+  },
+  "mockup.v2.native.description": {
+    "message": "Tre filtre, som Discord selv anvender, før beskeden sendes, indstillet fra RaidProtect. Discord beholder kun ét af hver pr. server."
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Velkommen {user.mention} til **{server.name}**! 🎉"
   }
 }

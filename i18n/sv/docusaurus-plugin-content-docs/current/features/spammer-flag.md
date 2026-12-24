@@ -1,33 +1,44 @@
 ---
-title: Konton markerade av Discord
-description: "RaidProtect sanktionerar konton som Discord markerar som spammare eller med ovanlig DM-aktivitet: karantän, kick eller ban, så fort kontot anländer."
+title: "Spammarkonton på Discord: blockera dem vid ankomst"
+sidebar_label: Konton markerade av Discord
+description: "Sätt i karantän, kicka eller banna konton som Discord markerar som spammare, så fort de går med på din Discord-server."
 ---
 
-Discord markerar vissa konton som spammare, men låter dem ändå gå med i servrar. RaidProtects funktion **Konton markerade av Discord**, förbehållen [Premium](/sv/premium)-servrar, tillämpar en sanktion på dessa konton: när de anländer och så fort en medlem som redan finns på servern markeras.
+Discord markerar vissa konton som spammare, men låter dem gå med på servrar. Med funktionen **Konton markerade av Discord** tillämpar RaidProtect en sanktion på de kontona: när de kommer, och så fort en medlem som redan finns markeras.
 
 <PremiumCard only />
 
-## ❓ Så fungerar det {#working}
+<InBrief>
 
-RaidProtect läser de markeringar som Discord gör synliga, utan några extra förfrågningar. Det finns två markeringar, var och en med sin egen sanktion:
+- <BotIcon name="Warning" />**Vad den gör:** håller spammarkonton som Discord redan känner till borta innan de stör dina medlemmar.
+- <BotIcon name="Sanctions" />**Som standard:** när funktionen är aktiverad sätts ett markerat konto i karantän.
+- <BotIcon name="Settings" />**Var du ställer in den:** <SettingsPath to={['Ankomster', 'Konton markerade av Discord']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />Hur upptäcker RaidProtect markerade konton? {#working}
+
+Discord sätter själv en markering på de här kontona. RaidProtect läser de markeringar som Discord gör synliga, utan extra förfrågningar. Det finns två, och du väljer en sanktion för vardera:
 
 | Markering | Vad det är | Varaktighet |
 |---|---|---|
 | ”**Konto markerat som spammare**” | Discord döljer kontots meddelanden bakom en varning. | Markeringen finns kvar tills Discord tar bort den. |
 | ”**Ovanlig DM-aktivitet**” | Kontot skickar privata meddelanden i bulk. | Discord tar bort den själv, ofta efter några timmar. |
 
-:::info Endast beta
-Markeringen ”**Ovanlig DM-aktivitet**” finns bara i betaversionen av RaidProtect.
-:::
+<ExperimentCard title="Ovanlig DM-aktivitet">
 
-## 🛠️ Konfiguration {#config}
+Den här markeringen är ett experiment och finns bara i betaversionen av RaidProtect.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />Ställ in sanktionerna {#config}
 
 1. Använd [kommandot `/settings`](../setup.md#settings).
 2. Öppna fliken ”**Ankomster**”.
 3. Klicka på ”**Konfigurera**” bredvid ”**Konton markerade av Discord**”.
 4. Aktivera funktionen och välj sedan sanktionen för varje markering.
 
-Att agera på markerade konton är förbehållet Premium-servrar: utan Premium kan skärmen visas, men ingen sanktion tillämpas.
+Utan Premium går skärmen att titta på, men ingen sanktion tillämpas.
 
 ### Sanktionerna {#actions}
 
@@ -49,9 +60,29 @@ Sanktionerna visas i [`/sanctions`](./sanctions.mdx#search) med moderatorn ”**
 - **botarna**;
 - **teamet**: medlemmar som har behörigheten ”**Hantera server**” eller ”**Hantera meddelanden**” (administratörer omfattas också).
 
-RaidProtects roll måste ligga **över** medlemmens högsta roll, och RaidProtect måste ha motsvarande behörighet (”**Hantera roller**”, ”**Kicka medlemmar**” eller ”**Banna medlemmar**”). Annars tillämpas inte sanktionen.
+### Behörigheter som krävs {#permissions}
+
+RaidProtects roll måste ligga **över** medlemmens högsta roll, och RaidProtect måste ha den behörighet som motsvarar sanktionen. Annars tillämpas inte sanktionen.
+
+| Sanktion | RaidProtects behörighet |
+|---|---|
+| Karantän | ”**Hantera roller**” |
+| Kick | ”**Kicka medlemmar**” |
+| Ban | ”**Banna medlemmar**” |
 
 ## Vanliga frågor {#faq}
+
+### Hur blockerar jag spammarkonton på Discord?
+
+Med en [Premium](/premium)-server, aktivera ”**Konton markerade av Discord**” i fliken ”**Ankomster**” i `/settings` och välj sedan karantän, kick eller ban. Sanktionen tillämpas så fort kontot kommer. För medlemmar som spammar utan att vara markerade av Discord, använd [antispam](./anti-spam.mdx).
+
+### Varför markerar Discord ett konto som spammare?
+
+Det är Discord som bestämmer det, inte RaidProtect. På ett konto som är markerat som spammare döljs meddelandena bakom en varning. Markeringen ”**Ovanlig DM-aktivitet**” gäller konton som skickar privata meddelanden i bulk.
+
+### Kan RaidProtect ta bort en spammarkering?
+
+Nej, bara Discord kan ta bort den. RaidProtect hävar karantänen när markeringen försvinner.
 
 ### Varför sanktioneras inte en markerad medlem?
 

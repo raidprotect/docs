@@ -1,67 +1,64 @@
 ---
-title: Audyt bezpieczeństwa
-description: "Komenda /audit RaidProtect analizuje bezpieczeństwo Twojego serwera Discord, wykrywa luki w konfiguracji i proponuje ich naprawę jednym kliknięciem."
+title: "Audyt bezpieczeństwa Discord: sprawdź swój serwer"
+sidebar_label: Audyt bezpieczeństwa
+description: "Sprawdź bezpieczeństwo serwera Discord komendą /audit: wynik na 100, lista luk i przycisk, który naprawia większość z nich."
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 
+Jedno uprawnienie za dużo dla `@everyone` albo [niezabezpieczona rola administratora](/learn/least-privilege) wystarczy, by zagrozić serwerowi Discord, a takie luki łatwo przeoczyć. **Audyt bezpieczeństwa** RaidProtect analizuje konfigurację Twojego serwera, wymienia luki i proponuje naprawić większość jednym kliknięciem.
+
 <AuditMockup />
 
-Komenda `/audit` analizuje konfigurację Twojego serwera Discord i wskazuje luki w zabezpieczeniach: zbyt liberalne uprawnienia, zbyt niski poziom weryfikacji, [niezabezpieczone role administratorów](/pl/learn/least-privilege) i tym podobne. Następnie proponuje naprawę większości problemów jednym kliknięciem.
+<InBrief>
 
-Użyj komendy: ```/audit```
+- <BotIcon name="Search" />**Do czego służy:** wykrywa niebezpieczne ustawienia serwera i pozwala je naprawić.
+- <BotIcon name="TrendingUp" />**Wynik:** ocena na 100 i stopień, od S do E.
+- <BotIcon name="SupportsCommand" />**Komenda:** `/audit`
 
-:::info
-Komenda jest zarezerwowana dla członków z uprawnieniem `Administrator`. Raport widzisz tylko Ty (odpowiedź widoczna tylko dla Ciebie).
-:::
+</InBrief>
 
-## ❓ Jak działa audyt {#working}
+## <BotIcon name="Search" />Uruchom audyt bezpieczeństwa {#working}
 
-RaidProtect przyznaje Twojemu serwerowi **wynik ogólny w skali 100 punktów**, wraz z oceną literową (od **S** do **E**) i opisem: **Doskonały** (90 i więcej), **Dobry** (70 i więcej), **Do poprawy** (40 i więcej) lub **Krytyczny** (poniżej 40).
+<Command name="/audit" />
 
-Raport jest podzielony na trzy kategorie, każda z własnym wynikiem:
+Raport widzisz tylko Ty (odpowiedź efemeryczna). RaidProtect przyznaje w nim serwerowi **wynik ogólny na 100**, ze stopniem (od **S** do **E**) i oceną słowną:
 
-- **Konfiguracja serwera**
-- **Role**
-- **Kanały**
+| Wynik | Ocena |
+|---|---|
+| 90 i więcej | **Doskonały** |
+| 70 i więcej | **Dobry** |
+| 40 i więcej | **Do poprawy** |
+| Poniżej 40 | **Krytyczny** |
 
-Kliknij przycisk „**Szczegóły**” przy kategorii, żeby zobaczyć wynik każdej weryfikacji, a potem „**Wstecz**”, żeby wrócić do raportu. Przycisk „**Odśwież**” uruchamia analizę ponownie po wprowadzeniu zmian.
+Raport dzieli się na trzy kategorie, każda z własnym wynikiem: **Konfiguracja serwera**, **Role** i **Kanały**.
+
+- „**Szczegóły**” pokazuje wynik każdej weryfikacji w kategorii.
+- „**Wstecz**” wraca do raportu.
+- „**Odśwież**” ponownie uruchamia analizę po Twoich zmianach.
 
 ### Wykonywane weryfikacje {#checks}
 
-| Kategoria | Weryfikacja |
-|---|---|
-| Konfiguracja serwera | **Poziom weryfikacji** |
-| Konfiguracja serwera | **Filtr treści dla dorosłych** |
-| Konfiguracja serwera | **Uwierzytelnianie dwuskładnikowe (2FA) dla moderacji** |
-| Konfiguracja serwera | **Domyślne powiadomienia** |
-| Konfiguracja serwera | **Alerty o rajdach** |
-| Konfiguracja serwera | **DM Lock (serwer publiczny)** * |
-| Konfiguracja serwera | **Liczba botów** * |
-| Role | **Uprawnienia @everyone** |
-| Role | **Role przypisywane samodzielnie** |
-| Role | **Role nadawane przez zaproszenia** |
-| Role | **Role administratorów** |
-| Role | **Boty administratorzy** * |
-| Kanały | **Uprawnienia kanałów dla @everyone** |
-| Kanały | **Zbędne uprawnienia kanałów** |
-| Kanały | **Zezwolenia na wypowiedzi dla ról zespołu** * |
-| Kanały | **Stare webhooki** * |
+Weryfikacje **informacyjne** pojawiają się w raporcie, ale nie wpływają na wynik.
 
-Weryfikacje oznaczone `*` mają charakter **orientacyjny**: pojawiają się w raporcie, ale nie wpływają na wynik. **DM Lock (serwer publiczny)** pojawia się tylko na serwerach społecznościowych lub publicznych.
+| Kategoria | Liczą się do wyniku | Informacyjne |
+|---|---|---|
+| **Konfiguracja serwera** | Poziom weryfikacji, filtr treści dla dorosłych, uwierzytelnianie dwuskładnikowe (2FA) dla moderacji, domyślne powiadomienia, alerty o rajdach | DM Lock (serwer publiczny), liczba botów |
+| **Role** | Uprawnienia `@everyone`, role nadawane samodzielnie, role nadawane przez zaproszenia, role administratorów | Boty administratorzy |
+| **Kanały** | Uprawnienia kanałów dla `@everyone`, zbędne uprawnienia kanałów | Uprawnienia do wypowiedzi ról zespołu, stare webhooki |
 
 Kilka wyjaśnień do tych weryfikacji:
 
-- **Role przypisywane samodzielnie**: dotyczy ról, które członek dostaje bez udziału moderatora, wraz z ich źródłem: powitanie Discorda, [rola automatyczna](./onboarding.md#autorole) RaidProtect, boost, subskrypcja, integracja lub rola powiązana.
-- **Zezwolenia na wypowiedzi dla ról zespołu**: rola z uprawnieniem moderacyjnym, która na niektórych kanałach ma zezwolenia na wypowiedzi (pisanie, mówienie…) już objęte gdzie indziej. Zostawiamy je, ponieważ pozwalają zespołowi się wypowiadać podczas [`/lock`](./channel-lock.md) lub na poziomie 1 [DISCON](./discon.md). Sprawdź tylko, czy każda wymieniona rola naprawdę jest rolą zespołu: w przeciwnym razie omija blokady.
+- **DM Lock (serwer publiczny)**: pojawia się tylko na serwerach społeczności lub publicznych.
+- **Role nadawane samodzielnie**: to role, które członek dostaje bez moderatora. Raport podaje ich źródło: powitanie Discorda, [rola automatyczna](./onboarding.md#autorole) RaidProtect, boost, subskrypcja, integracja lub rola powiązana.
+- **Uprawnienia do wypowiedzi ról zespołu**: rola z uprawnieniem moderacyjnym, która na niektórych kanałach ma uprawnienia do wypowiedzi (pisanie, mówienie…) już zapewnione gdzie indziej. Zostawiamy je, bo pozwalają zespołowi mówić podczas [`/lock`](./channel-lock.md) lub na poziomie 1 [DISCON](./discon.md). Sprawdź, czy każda wymieniona rola to rzeczywiście rola zespołu: w przeciwnym razie omija blokady.
 
-Jeśli RaidProtect brakuje uprawnień do poprawnego działania, oprócz wyniku wyświetla się osobne ostrzeżenie. Weryfikacja, która wymaga brakującego uprawnienia (na przykład Zarządzaj webhookami), jest oznaczana jako nieoceniona.
+### Gdy audyt nie widzi wszystkiego {#incomplete}
 
-:::info
-Jeśli RaidProtect nie widzi niektórych kanałów Twojego serwera, raport wyświetla ramkę „**Analiza niepełna**”: te kanały nie są analizowane, a wynik dotyczy tylko reszty.
-:::
+- **Brakujące uprawnienie:** jeśli RaidProtect brakuje uprawnień do poprawnego działania, obok wyniku pojawia się ostrzeżenie. Weryfikacja wymagająca brakującego uprawnienia (na przykład Zarządzanie webhookami) jest oznaczana jako nieoceniona.
+- **Niewidoczny kanał:** jeśli RaidProtect nie widzi niektórych kanałów, raport pokazuje ramkę „**Analiza niepełna**”. Te kanały nie są analizowane, a wynik dotyczy tylko reszty.
 
-## 🔧 Naprawa luk jednym kliknięciem {#fix}
+## <BotIcon name="Custom" />Napraw luki jednym kliknięciem {#fix}
 
 Weryfikacje, które można naprawić automatycznie, wyświetlają przycisk „**Napraw**”:
 
@@ -70,7 +67,7 @@ Weryfikacje, które można naprawić automatycznie, wyświetlają przycisk „**
 | Poziom weryfikacji | Ustawia poziom weryfikacji serwera na **Średni** („Średni” lub wyższy jest zaliczany, „Niski” daje ostrzeżenie, „Brak” błąd) |
 | Filtr treści dla dorosłych | Włącza filtr dla **wszystkich członków** |
 | Domyślne powiadomienia | Ustawia domyślne powiadomienia na **tylko @wzmianki** |
-| Uprawnienia @everyone | Odbiera wrażliwe uprawnienia roli @everyone |
+| Uprawnienia `@everyone` | Odbiera wrażliwe uprawnienia roli `@everyone` |
 | Zbędne uprawnienia kanałów | Otwiera listę kanałów do uporządkowania, a potem „**Napraw wszystko**” |
 
 Dla **ról administratorów** nie ma automatycznej naprawy: audyt proponuje ich ochronę przyciskami „**Dodaj**” lub „**Dodaj wszystkie**”, które dodają je do [Authentication Manager](./authentication-manager.mdx).
@@ -81,7 +78,7 @@ Aby zastosować naprawy, RaidProtect musi mieć uprawnienia `Zarządzaj serwerem
 
 ### Zbędne uprawnienia kanałów {#redundant}
 
-Uprawnienie kanału jest **zbędne**, gdy niczego nie zmienia: jest już przyznane na poziomie serwera, już przyznane przez uprawnienie @everyone kanału albo jest zakazem bez skutku. Trzeba je wtedy zmienić w kilku miejscach, żeby naprawdę zadziałało, co tworzy martwe punkty.
+Uprawnienie kanału jest **zbędne**, gdy niczego nie zmienia: jest już przyznane na poziomie serwera, już przyznane przez uprawnienie `@everyone` kanału albo to odmowa bez skutku. Gdy chcesz je zmienić, trzeba je poprawić w kilku miejscach, żeby naprawdę zadziałało, i łatwo któreś pominąć.
 
 Lista pokazuje, kanał po kanale, każde uprawnienie i powód, dla którego jest zbędne:
 
@@ -91,13 +88,33 @@ Lista pokazuje, kanał po kanale, każde uprawnienie i powód, dla którego jes
 
 Analiza uwzględnia trwające blokady, wywołane przez [`/lock`](./channel-lock.md) lub przez [DISCON](./discon.md).
 
-## ✅ Odrzucenie świadomego alertu {#ignore}
+## <BotIcon name="Success" />Pomiń świadomy alert {#ignore}
 
-Niektóre alerty odpowiadają świadomym decyzjom: zaufana rola administratora, uprawnienie celowo pozostawione dla `@everyone` i tym podobne. Przycisk „**Oznacz jako OK**”, dostępny w szczegółach kategorii, pozwala wybrać element, a potem go „**Ignoruj**”.
+Niektóre alerty to świadome wybory: zaufana rola administratora, uprawnienie pozostawione `@everyone` z pełną świadomością itp.
 
-Zignorowany alert znika z raportu i nie wpływa już na Twój wynik. W każdej chwili możesz zobaczyć listę zignorowanych elementów (przycisk „**Zignorowane elementy**”) i przywrócić dowolny z nich przyciskiem „**Przywróć**” lub „**Przywróć wszystko**”.
+1. Otwórz „**Szczegóły**” kategorii.
+2. Kliknij „**Oznacz jako OK**”.
+3. Wybierz element, a potem „**Zignoruj**”.
+
+Zignorowany alert znika z raportu i nie obniża już wyniku. Przycisk „**Zignorowane elementy**” w każdej chwili pokazuje ich listę: „**Przywróć**” wraca jeden do analizy, „**Przywróć wszystko**” wszystkie.
 
 ## Najczęstsze pytania {#faq}
+
+### Jak sprawdzić, czy mój serwer Discord jest bezpieczny?
+
+Uruchom komendę `/audit` RaidProtect. Sprawdza konfigurację serwera, role i kanały, a potem daje wynik na 100: od 90 jest doskonały, poniżej 40 krytyczny. Potrzebne jest uprawnienie `Administrator`.
+
+### Jak zabezpieczyć serwer Discord?
+
+Zacznij od punktów, które sprawdza audyt: poziom weryfikacji „**Średni**” lub wyższy, filtr treści dla dorosłych włączony dla wszystkich członków, uwierzytelnianie dwuskładnikowe wymagane do moderacji i brak wrażliwych uprawnień dla `@everyone`. Potem zabezpiecz role administratorów przez [Authentication Manager](./authentication-manager.mdx).
+
+### Jakie uprawnienia odebrać `@everyone` na Discordzie?
+
+Wszystkie, które służą do zarządzania lub moderacji, bo korzysta z nich każdy członek serwera: Administrator, Zarządzanie serwerem, Zarządzanie rolami, Zarządzanie kanałami, Zarządzanie webhookami, Zarządzanie wiadomościami, Zarządzanie wątkami, Zarządzanie pseudonimami, Zarządzanie emoji i naklejkami, Zarządzanie wydarzeniami, Banowanie członków, Wyrzucanie członków, Wyciszanie członków, Wyświetlanie dziennika audytu i Wspominanie `@everyone`. Tak działa [zasada najmniejszych uprawnień](/learn/least-privilege). Audyt wychwytuje je w weryfikacji „**Uprawnienia `@everyone`**”, a przycisk „**Napraw**” je odbiera. Sprawdza też uprawnienia nadane `@everyone` kanał po kanale.
+
+### Dlaczego audyt pokazuje „Analiza niepełna”?
+
+RaidProtect nie widzi niektórych kanałów Twojego serwera. Nie są analizowane, a wynik dotyczy tylko reszty. Daj RaidProtect dostęp do tych kanałów, a potem kliknij „**Odśwież**”.
 
 ### Dlaczego poziom weryfikacji „Średni” wystarcza?
 
@@ -107,6 +124,6 @@ Poziom „Średni” odsiewa już konta utworzone mniej niż 5 minut temu, co bl
 
 Discord ignoruje uprawnienia kanałów roli, która ma uprawnienie Administrator. Wymieniamy je osobno, ale nie odbieramy: zaczną działać, jeśli ta rola straci uprawnienie Administrator.
 
-### Czy mogę wykluczyć kanał z analizy zbędnych uprawnień?
+### Czy mogę wykluczyć kanał z analizy zbędnych uprawnień?
 
 Tak: kliknij „**Ignoruj**” obok kanału na liście zbędnych uprawnień. Nie liczy się już w wyniku, a możesz go przywrócić w zignorowanych elementach.

@@ -1,35 +1,41 @@
 ---
-title: Zgłoś naruszenie do Discorda
-description: "Trafił Ci się złośliwy użytkownik na Discordzie? Dowiedz się, jak zgłosić go Discordowi, żeby został ukarany u źródła."
+title: "Jak zgłosić wiadomość lub konto na Discordzie"
+sidebar_label: Zgłoszenie naruszenia do Discorda
+description: "Zgłoś wiadomość lub konto do Discorda: jakie naruszenia zgłaszać, jakie dowody zebrać, jak wypełnić formularz i jakiej odpowiedzi się spodziewać."
 ---
-Trafił Ci się na Discordzie złośliwy użytkownik? Zgłoś go, żeby został ukarany.
 
-Na Discordzie nie każdy ma dobre intencje. Jeśli ktoś zachowuje się szczególnie szkodliwie dla społeczności, warto **zgłosić go zespołowi Trust & Safety Discorda**. Jeśli naruszenie się potwierdzi, użytkownikowi grożą kary od ostrzeżenia po usunięcie konta. 😖
+Użytkownik nęka Twoich członków, rozsyła nielegalne treści albo publikuje prywatne informacje? Ban chroni Twój serwer, ale jego konto nadal działa gdzie indziej. Zgłoś je zespołowi **Trust & Safety** Discorda: jeśli naruszenie się potwierdzi, grozi mu ostrzeżenie, a nawet usunięcie konta.
 
-## 🧐 Jakie naruszenia zgłaszać? {#types-of-violations}
+## <BotIcon name="Warning" />Jakie naruszenia zgłaszać? {#types-of-violations}
 
-Oczywiście nie każde naruszenie kończy się usunięciem konta. Zachowania, za które grożą kary, opisują **[Wytyczne dla społeczności](https://discord.com/guidelines) Discorda** (a także [Regulamin](https://discord.com/terms), ale to bardziej prawniczy żargon niż jasne zasady). Lista rodzajów zgłoszeń na stronie zgłoszeń to bardzo dobre podsumowanie dla tych, którzy nie lubią czytać.
+- **Zgłoś do Discorda:** zachowania **szkodliwe dla społeczności** (spam, promowanie nielegalnych treści itp.) i **poważne krzywdzenie osób** (doxxing, nękanie).
+- **Załatw bez Discorda:** przy mniej poważnych zachowaniach **zbanuj** użytkownika na swoim serwerze albo [zablokuj go](https://support.discordapp.com/hc/pl/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) na całym Discordzie.
+- **Jeśli nie jesteś moderatorem serwera:** powiadom też jego moderatorów, którzy mają obowiązek zareagować.
 
-Zasadniczo zgłaszać należy zachowania **szkodliwe dla społeczności** (spam, promowanie nielegalnych treści itp.) oraz **poważnie godzące w użytkownika** (doxxing, nękanie).
+Zasady Discorda opisują jego [Wytyczne dla społeczności](https://discord.com/guidelines). [Warunki korzystania z usługi](https://discord.com/terms) są bardziej prawnicze i trudniejsze w czytaniu. Żeby szybko się zorientować, wystarczy lista rodzajów zgłoszeń w formularzu, która dobrze je podsumowuje.
 
-W przypadku mniej skrajnych zachowań **lepiej zbanuj użytkownika** (na serwerze) albo [zablokuj go](https://support.discordapp.com/hc/fr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) (na całym Discordzie). Jeśli nie jesteś moderatorem serwera, na którym do tego dochodzi, śmiało zgłoś to zespołowi moderacji tego serwera, który ma obowiązek zareagować.
+## <BotIcon name="Search" />Zbieranie dowodów {#recover-evidences}
 
-## 🕵️ Zbieranie dowodów {#recover-evidences}
+Potrzebujesz co najmniej jednego **linku do wiadomości**, a najlepiej kilku. **Zrzuty ekranu się nie nadają**: zbyt łatwo je sfałszować.
 
-Żeby wysłać zgłoszenie, potrzebujesz dowodów. Przede wszystkim pamiętaj, że **zrzuty ekranu się nie nadają**, bo bardzo łatwo je sfałszować. Konieczny jest co najmniej jeden link do wiadomości (więcej to jeszcze lepiej).
+Na wiadomości, którą chcesz zgłosić:
 
-**Takie linki bardzo łatwo zdobyć**. Na wiadomości dotyczącej naruszenia, które chcesz zgłosić, kliknij prawym przyciskiem myszy > Kopiuj link do wiadomości (na komputerze) lub przytrzymaj > Udostępnij > Kopiuj do schowka (na telefonie).
+- **Na komputerze:** kliknij prawym przyciskiem myszy > „**Kopiuj link do wiadomości**”.
+- **Na telefonie:** przytrzymaj wiadomość > „**Udostępnij**” > „**Kopiuj do schowka**”.
 
-## 📪 Zgłoś naruszenie zespołowi _Trust & Safety_ {#report-to-tns}
+## <BotIcon name="Report" />Wysyłanie zgłoszenia {#report-to-tns}
 
-Zgłoszenie jest bardzo proste i zajmuje tylko kilka minut. Najpierw wejdź na **specjalny formularz** pod adresem **https://dis.gd/report**.
+Zgłoszenie zajmuje kilka minut:
+
+1. Otwórz formularz Discorda: **https://dis.gd/report**.
+2. Wybierz rodzaj zgłoszenia. **Wymagane informacje zależą** od Twojego wyboru.
+3. Wklej link do wiadomości w odpowiednie pole. Jeśli masz kolejne, dodaj je w opisie.
+4. Opisz fakty możliwie dokładnie i grzecznie, a potem wyślij zgłoszenie.
 
 ![Zrzut ekranu zgłoszenia na Discordzie](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
 
-W zależności od wybranego rodzaju zgłoszenia **Discord poprosi o różne informacje**. Wklej link do wiadomości skopiowany w poprzednim kroku w odpowiednie pole (a ewentualne pozostałe w opis). Podaj **jak najwięcej szczegółów** i pamiętaj o podstawowych zasadach kultury. 😇
+### Odpowiedź Discorda {#discord-response}
 
-### 📨 Odpowiedź Discorda {#discord-response}
-
-Kilka dni po zgłoszeniu (zwykle w ciągu tygodnia) powinna przyjść **odpowiedź e-mailem** od Discorda. Pamiętaj, że nie dowiesz się, jakie kary (i czy w ogóle jakieś) spotkały zgłoszonego użytkownika. 😒
+Discord **odpowiada e-mailem** po kilku dniach, zwykle w mniej niż tydzień. Nie napisze jednak, czy użytkownik został ukarany ani w jaki sposób.
 
 ![Zrzut ekranu odpowiedzi Discorda](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)

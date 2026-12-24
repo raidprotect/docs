@@ -1,56 +1,21 @@
 ---
-title: Jazyk
-description: "Změňte jazyk RaidProtectu podle své komunity: bot mluví všemi jazyky Discordu, nebo se řídí jazykem vašeho serveru."
+title: "Změna jazyka RaidProtectu na Discordu"
+sidebar_label: Jazyk
+description: "Změňte jazyk RaidProtectu na svém Discord serveru: 30 jazyků včetně češtiny, nebo ať se řídí jazykem vašeho serveru."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect vám umožňuje zvolit jazyk, kterým bot mluví, aby co nejlépe vyhovoval vaší komunitě na Discordu.
+RaidProtect mluví všemi jazyky Discordu. Vyberete jazyk, který členové uvidí ve veřejných zprávách bota, nebo ho necháte řídit se jazykem serveru.
 
-**Veřejné zprávy:** nastavený jazyk se použije u veřejných zpráv, které RaidProtect posílá na vašem serveru (logy, captcha, nahlášení atd.).
+- **Veřejné zprávy** (logy, captcha, nahlášení…): zobrazují se v jazyce zvoleném pro server.
+- **Soukromé nebo dočasné zprávy**: zůstávají v jazyce toho, kdo bota používá.
 
-**Efemérní zprávy:** soukromé nebo dočasné zprávy se nadále zobrazují v jazyce uživatele, který s botem komunikuje.
-
-## 🌐 Seznam podporovaných jazyků {#supported}
-
-- **Francouzština**
-- **Angličtina**
-- **Španělština**
-- **Němčina**
-- **Brazilská portugalština**
-- **Italština**
-- **Turečtina**
-- **Vietnamština**
-- **Indonéština**
-- **Čeština**
-- **Dánština**
-- **Chorvatština**
-- **Litevština**
-- **Maďarština**
-- **Nizozemština**
-- **Norština**
-- **Polština**
-- **Rumunština**
-- **Finština**
-- **Švédština**
-- **Japonština**
-- **Zjednodušená čínština**
-- **Tradiční čínština**
-- **Korejština**
-- **Ruština**
-- **Ukrajinština**
-- **Bulharština**
-- **Řečtina**
-- **Hindština**
-- **Thajština**
-
-Jsou to všechny jazyky Discordu: člen, který používá britskou angličtinu nebo latinskoamerickou španělštinu, dostane angličtinu nebo španělštinu.
-
-## ⚙️ Změna jazyka bota {#change}
+## <BotIcon name="Settings" />Změna jazyka bota {#change}
 
 1. Použijte [příkaz `/settings`](./setup.md#settings).
 2. Na kartě „**Obecné**“ klikněte na „**Upravit**“ vedle položky „**Jazyk**“.
-3. Vyberte ze seznamu požadovaný jazyk a potvrďte.
+3. Vyberte požadovaný jazyk a potvrďte. Jazyky s latinkou jsou v prvním seznamu, ostatní ve druhém, „**Další jazyky**“.
 
 <SettingsModal name="lang" />
 
@@ -60,6 +25,23 @@ Změna se projeví okamžitě a zapíše se do logů serveru.
 
 První možnost, „**Řídit se jazykem serveru**“, převezme hlavní jazyk nastavený v nastavení Komunity na Discordu. Je to výchozí nastavení.
 
-:::info
-Jazyková podpora RaidProtectu se neustále rozvíjí! [Navrhněte](https://suggestions.raidprotect.bot) jazyky, které byste na botovi rádi viděli, nebo [hlasujte](https://suggestions.raidprotect.bot) pro navržené jazyky, aby byly přidány.
-:::
+## <BotIcon name="Language" />Dostupné jazyky {#supported}
+
+| Seznam | Jazyky |
+|---|---|
+| **Latinka** | francouzština, angličtina, španělština, němčina, brazilská portugalština, italština, turečtina, vietnamština, indonéština, čeština, dánština, chorvatština, litevština, maďarština, nizozemština, norština, polština, rumunština, finština, švédština |
+| „**Další jazyky**“ | japonština, zjednodušená čínština, tradiční čínština, korejština, ruština, ukrajinština, bulharština, řečtina, hindština, thajština |
+
+Člen, který používá britskou angličtinu nebo latinskoamerickou španělštinu, dostane angličtinu nebo španělštinu.
+
+Chybí vám nějaký jazyk? [Navrhněte ho nebo hlasujte](https://suggestions.raidprotect.bot) pro ty, které už někdo navrhl.
+
+## Časté otázky {#faq}
+
+### Jak nastavit RaidProtect v češtině?
+
+V `/settings` na záložce „**Obecné**“ klikněte na „**Upravit**“ vedle položky „**Jazyk**“ a vyberte češtinu. Jazyk můžete zvolit i při instalaci příkazem `/setup`.
+
+### Proč mi bot odpovídá jiným jazykem, než jaký má server?
+
+Soukromé nebo dočasné odpovědi se zobrazují v jazyce toho, kdo bota používá, ne v jazyce serveru. Jazyk nastavený v `/settings` se řídí jen veřejné zprávy.

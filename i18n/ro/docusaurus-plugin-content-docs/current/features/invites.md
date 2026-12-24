@@ -1,15 +1,23 @@
 ---
-title: Invitații
-description: "Comanda /invites de la RaidProtect îți arată invitațiile serverului tău Discord față de limita de 1.000, cu statisticile lor, creează invitații avansate și ține serverul sub limită."
+title: "Invitații Discord: urmărire, limită și curățare"
+sidebar_label: Invitații
+description: "Vezi cine invită pe serverul tău Discord, creează invitații personalizate și rămâi sub limita de 1.000 cu comanda /invites."
 ---
 
-Discord nu acceptă mai mult de **1.000 de invitații** pe server: odată atins acest număr, nimeni nu mai poate crea altele, nici membrii tăi, nici partenerii tăi. Comanda `/invites` îți arată unde se află serverul tău, cine creează invitațiile și care sunt cu adevărat folosite, și creează invitații cu setări pe care Discord nu le oferă în interfața sa.
+Un server Discord nu poate avea mai mult de **1.000 de invitații**: odată atins acest număr, nimeni nu mai poate crea altele, nici membrii tăi, nici partenerii. Comanda `/invites` din RaidProtect îți arată unde se află serverul tău, cine creează invitațiile și care sunt folosite cu adevărat. Creează și invitații cu setări pe care Discord nu le oferă în interfața lui.
 
-Folosește comanda: ```/invites```
+<InBrief>
 
-Răspunsul este efemer: doar tu îl vezi și nimic din el nu menționează pe nimeni. Comanda cere implicit permisiunea **Gestionează serverul**, iar RaidProtect are nevoie de ea ca să citească invitațiile.
+- <BotIcon name="Invite" />**La ce folosește:** urmărești invitațiile serverului, creezi invitații personalizate și ștergi pe cele care nu mai servesc.
+- <BotIcon name="Settings" />**Comanda:** `/invites`
 
-## 📊 Statisticile invitațiilor {#stats}
+</InBrief>
+
+<Command name="/invites" />
+
+Doar tu vezi răspunsul și nimeni nu este menționat în el. Și RaidProtect are nevoie de permisiunea **Gestionează serverul** ca să citească invitațiile.
+
+## <BotIcon name="Activity" />Statisticile invitațiilor {#stats}
 
 Panoul „**Invitațiile serverului**” afișează numărul de invitații ale serverului din 1.000. Când serverul se apropie de limită sau a atins-o, un chenar o semnalează și amintește să ștergi invitațiile inutile din Setări server > Invitații.
 
@@ -27,12 +35,14 @@ Dedesubt, secțiunea „**Statistici**” detaliază:
 Un grafic arată invitațiile create în fiecare zi în ultimele 15 zile, cu totalul, perioada și ziua de vârf. Este citit din jurnalul de audit Discord, deci contează și invitațiile șterse între timp. Fără permisiunea **Vezi jurnalul de audit**, RaidProtect vede doar invitațiile încă active, iar graficul o indică.
 
 :::tip
-Multe invitații fără expirare și niciodată folosite? Ele umplu limita. Șterge-le din Setări server > Invitații și creează în schimb invitații care expiră. [Limita automată](#auto-limit) se ocupă de asta în locul tău.
+Multe invitații fără expirare și niciodată folosite? Ele umplu limita. Șterge-le din Setări server > Invitații și creează în schimb invitații care expiră. [Limita automată](#auto-limit) <PremiumTag /> se ocupă de asta în locul tău.
 :::
 
-## ➕ Creează o invitație {#create}
+## <BotIcon name="Invite" />Creează o invitație {#create}
 
-Butonul „**Creează o invitație**”, lângă titlul panoului, deschide un editor. Setează invitația din meniurile lui, apoi apasă „**Creează**”.
+Butonul „**Creează o invitație**”, lângă titlul panoului, deschide un editor. Setează invitația din meniurile lui, apoi apasă „**Creează**”. Butonul este inactiv când serverul a atins 1.000 de invitații.
+
+Îți trebuie permisiunea **Creează o invitație** în canalul ales, iar RaidProtect are nevoie de ea la fel.
 
 | Setare | Alegeri |
 |---|---|
@@ -51,38 +61,38 @@ După ce invitația este creată, RaidProtect îi rezumă setările: canal, expi
 O invitație nu dă niciodată un rol care are o permisiune sensibilă (administrator, gestionare, moderare…), chiar dacă o creează proprietarul: [auditul de securitate](./audit.md) ar semnala imediat o astfel de invitație. Editorul refuză rolul și numește permisiunile în cauză.
 :::
 
-:::info
-Ca să creezi o invitație, ai nevoie de permisiunea **Creează invitație** în canalul ales, iar RaidProtect la fel. Butonul este gri când serverul a atins 1.000 de invitații.
-:::
+## <BotIcon name="Filter" />Limita automată <span className="badge-premium">Premium</span> {#auto-limit}
 
-## 🔢 Limita automată <span className="badge-premium">Premium</span> {#auto-limit}
+<PremiumCard only compact>
 
-Odată atinse cele 1.000 de invitații, nimeni nu mai poate crea altele: nici membrul care vrea să aducă un prieten în canalul lui vocal, nici echipa ta, nici partenerii tăi. Limita automată ține serverul sub cele 1.000 ale Discord: oricine poate crea în continuare o invitație când are nevoie, fără ca cineva să facă curățenie.
+Limita automată ține serverul sub cele 1.000 de invitații ale Discord. Membrul care vrea să-și aducă un prieten în canalul vocal, echipa ta sau partenerii tăi pot oricând să creeze o invitație, fără ca cineva să facă curat.
 
 În panoul `/invites`, alege limita în selectorul secțiunii „**Limită automată**”: „**Dezactivată**” *(implicit)*, cel mult 999, 990 sau 950 de invitații.
 
 Peste limită, fiecare invitație nouă șterge una veche, fie că a fost creată cu `/invites`, din Discord sau de un alt bot:
 
-- **cele mai vechi și cele mai puțin folosite pleacă primele.** O invitație veche de 300 de zile și niciodată folosită pleacă cu mult înaintea unei invitații de aceeași vechime folosită de 50 de ori;
-- **nu sunt șterse niciodată**: URL-ul personalizat, o invitație de mai puțin de o zi, invitația RaidProtect pentru serverul tău și cea care tocmai a fost creată.
+- **Cele mai vechi și cele mai puțin folosite pleacă primele.** O invitație veche de 300 de zile și niciodată folosită pleacă cu mult înaintea unei invitații de aceeași vârstă folosite de 50 de ori.
+- **Nu sunt șterse niciodată**: URL-ul personalizat, o invitație de mai puțin de o zi, invitația RaidProtect pentru serverul tău și cea care tocmai a fost creată.
 
 Fiecare ștergere este consemnată în jurnalul de audit Discord. Dacă ai un canal de [loguri](./logs.md) al serverului, RaidProtect îți rezumă acolo fiecare trecere: invitațiile șterse și câte rămân peste limită din lipsa unor invitații suficient de vechi.
 
-:::tip
-Serverul depășește deja limita aleasă? Panoul o indică: la următoarea creare, RaidProtect va șterge cele mai vechi și cele mai puțin folosite invitații ca să revină sub limită.
-:::
+Serverul depășește deja limita aleasă? Panoul o arată: la următoarea creare, RaidProtect va șterge cele mai vechi și cele mai puțin folosite invitații ca să revină sub limită. Fără permisiunea **Gestionează serverul**, nu poate șterge nicio invitație, iar panoul o semnalează.
 
-:::warning
-Fără permisiunea **Gestionează serverul**, RaidProtect nu poate șterge nicio invitație, iar panoul o semnalează.
-:::
+</PremiumCard>
 
-## 🛡️ Anti-spam invitații {#antispam}
+## <BotIcon name="AntispamWhite" />Anti-spam invitații {#antispam}
 
-Un membru care creează prea multe invitații într-un timp scurt este sancționat, iar invitațiile din rafală sunt șterse. Setarea se deschide din `/invites` sau din anti-spamul din `/settings`: vezi [Anti-spam invitații](./anti-spam.mdx#invites).
+Un membru creează multe invitații în puțin timp? Anti-spam se poate ocupa de asta. Setarea se deschide din `/invites` sau din anti-spam în `/settings`.
 
-## 🧹 Prune pentru invitații <span className="badge-experiment">Experimental</span> {#prune}
+<FeatureCard icon="AntispamWhite" to="/docs/features/anti-spam#invites">
 
-Prune este în testare pe câteva servere. Butonul „**Prune**”, sub panou, șterge dintr-odată invitațiile care îndeplinesc **toate** condițiile alese:
+Un membru care creează prea multe invitații în puțin timp este sancționat, iar invitațiile pe care tocmai le-a creat la rând sunt șterse.
+
+</FeatureCard>
+
+## <BotIcon name="Trash" />Prune pentru invitații <span className="badge-experiment">Experimental</span> {#prune}
+
+Prune este o mare curățenie a invitațiilor. Este în test pe câteva servere. Butonul „**Prune**”, sub panou, șterge dintr-odată invitațiile care îndeplinesc **toate** condițiile alese:
 
 | Condiție | Ce reține |
 |---|---|
@@ -95,12 +105,28 @@ Prune este în testare pe câteva servere. Butonul „**Prune**”, sub panou, �
 
 „**Previzualizare**” numără invitațiile vizate și arată câteva, cu creatorul, utilizările și canalul lor. Nimic nu este șters până nu apeși „**Șterge N invitații**”. Ștergerea continuă chiar dacă închizi mesajul: rezumatul ajunge în mesaj și în logurile serverului. URL-ul personalizat nu este șters niciodată.
 
-| | Gratuit | <span className="badge-premium">Premium</span> |
+| | Gratuit | <PremiumTag /> |
 |---|---|---|
 | Frecvență | Un prune pe săptămână | Un prune pe zi |
 | Invitații pe prune | Cel mult 100: cele mai puțin folosite, apoi cele mai vechi | Fără limită |
 
 ## Întrebări frecvente {#faq}
+
+### Câte invitații poate avea un server Discord?
+
+Maximum 1.000. Rulează `/invites` ca să vezi câte are deja serverul tău și câte nu au fost folosite niciodată.
+
+### Cum aflu cine invită cei mai mulți oameni pe un server Discord?
+
+Rulează `/invites` și uită-te la „**Cei mai activi creatori**”: secțiunea arată cei 3 membri care au adus cei mai mulți oameni. Îi poți clasa și după numărul de invitații create.
+
+### Cum creez o invitație Discord care dă un rol?
+
+În `/invites`, apasă „**Creează o invitație**”, alege rolurile în „**Roluri oferite la sosire**”, apoi apasă „**Creează**”. Rolurile care au o permisiune sensibilă sunt refuzate.
+
+### Cum șterg invitațiile Discord inutile?
+
+Manual, în Setări server > Invitații. Cu [Premium](/premium), [limita automată](#auto-limit) le șterge pe cele mai vechi și mai puțin folosite când serverul depășește numărul ales.
 
 ### Ce se întâmplă când un server atinge 1.000 de invitații?
 

@@ -1,36 +1,55 @@
 ---
-title: Betrugsbilder
-description: "ScamLens, der Anti-Scam-Schutz von RaidProtect, erkennt und entfernt Betrugsbilder auf Ihrem Discord-Server automatisch. Standardmäßig aktiv, ohne Einrichtung."
+title: "Discord Anti-Scam: Betrugsbilder automatisch blockieren"
+sidebar_label: Betrugsbilder
+description: "ScamLens, der Anti-Scam von RaidProtect, löscht Betrugsbilder auf Ihrem Discord-Server und sanktioniert gehackte Konten. Standardmäßig aktiv."
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect schützt Ihren Server automatisch vor **Betrugsbildern** (Krypto-Betrug, gefälschte Giveaways, gefälschte Casino-Werbung). Dieser Schutz heißt **ScamLens**: Er analysiert gepostete Bilder, löscht die, die bekannte Betrugsversuche sind, und sanktioniert das Konto hinter der Nachricht (oft ein [gehacktes Konto](/de/learn/token-grabber)).
+Ein Mitglied Ihres Discord-Servers postet plötzlich ein falsches Giveaway oder eine Casino-Aktion: Oft verbreitet ein [gehacktes Konto](/learn/token-grabber) einen Betrug. **ScamLens**, der Anti-Scam von RaidProtect, analysiert die geposteten Bilder, löscht bekannte **Betrugsbilder** und sanktioniert das Konto, das sie gesendet hat.
 
 <AntiScamMockup />
 
-:::tip Keine Konfiguration nötig
-ScamLens ist **standardmäßig aktiviert, sobald RaidProtect Ihrem Server beitritt**. Sie sind sofort geschützt, ohne etwas einzustellen.
-:::
+<InBrief>
 
-## ❓ Wie funktioniert es? {#working}
+- <BotIcon name="ScamLens" />**Wofür:** Betrugsbilder (Krypto, falsche Giveaways, falsche Casino-Aktionen) entfernen, bevor ein Mitglied hereinfällt.
+- <BotIcon name="Time" />**Standard:** aktiv, sobald RaidProtect auf Ihrem Server ist, ohne etwas einzustellen.
+- <BotIcon name="Settings" />**Wo einstellen:** <SettingsPath to={['Schutz', 'Automod', 'Bilder']} />
 
-ScamLens vergleicht jedes gepostete Bild mit bekannten Betrugsversuchen, auch Bilder, die einer Nachricht durch Bearbeiten hinzugefügt werden: Sie werden wie die einer neuen Nachricht analysiert. Der Text der Nachrichten dient nicht dazu, einen Betrug zu erkennen. Er dient nur dazu, Kopien einer bearbeiteten Betrugsnachricht zu finden: Derselbe Text, vom selben Autor in anderen Kanälen gepostet, wird mit ihr gelöscht.
+</InBrief>
 
-Je nach gefundener Übereinstimmung:
+## <BotIcon name="ScamLens" />Wie funktioniert das? {#working}
 
-- **Sichere Übereinstimmung**: Die Nachricht wird sofort **gelöscht** und ihr Autor **sanktioniert**. Das Sanktions-Log nennt den betroffenen Kanal.
-- **Unsichere Übereinstimmung**: Die Nachricht wird **vorsichtshalber** gelöscht, ohne Sanktion. Die so gelöschten Nachrichten desselben Mitglieds bilden einen **Vorfall**, der in einem einzigen Moderationslog beschrieben wird: Es wird eine Minute nach der ersten Nachricht gesendet, außer das Mitglied wurde in der Zwischenzeit sanktioniert, und wird dann mit jeder neuen Nachricht ergänzt (betroffene Kanäle, als Spoiler verborgene Bilder). Mit seinen Schaltflächen „**Sanktionieren**“ und „**Ignorieren**“ entscheidet Ihr Team, mit der Berechtigung `Mitglieder im Timeout`. Bestätigt ScamLens den Betrug innerhalb von 15 Minuten nach der letzten Nachricht, wird die Sanktion von selbst verhängt und im Log vermerkt.
-- **Betrug später bestätigt**: RaidProtect löscht die Nachricht, sanktioniert aber nicht von selbst. Eine Karte in Ihren Moderationslogs nennt die vorgesehene Sanktion, mit den Schaltflächen „**Sanktionieren**“ und „**Ignorieren**“. Zum Entscheiden ist die Berechtigung `Mitglieder im Timeout` nötig. Nach 24 Stunden ab dem Senden wird keine Karte mehr gesendet.
+ScamLens vergleicht jedes gepostete Bild mit bekannten Betrügereien. Bilder, die einer Nachricht durch Bearbeiten hinzugefügt werden, werden wie die einer neuen Nachricht analysiert.
 
-Der Sanktionsgrund lautet „Betrug (Krypto-Bilder) erkannt“. Auf einem [Premium](/de/premium)-Server erhält das sanktionierte Mitglied außerdem eine Privatnachricht.
+Was dann folgt, hängt vom Ergebnis ab:
+
+| Ergebnis | Nachricht | Autor |
+|---|---|---|
+| **Sichere Übereinstimmung** | Sofort gelöscht | Sanktioniert. Das Sanktions-Log nennt den betroffenen Kanal. |
+| **Unsichere Übereinstimmung** | Vorsorglich gelöscht | Keine sofortige Sanktion: [Ihr Team entscheidet](#incident). |
+| **Später bestätigter Betrug** | Zu diesem Zeitpunkt gelöscht | Keine automatische Sanktion: [Ihr Team entscheidet](#confirmed-later). |
+
+Der Sanktionsgrund lautet „Betrug (Krypto-Bilder) erkannt“. Auf einem <PremiumTag />-Server erhält das sanktionierte Mitglied außerdem eine Privatnachricht.
+
+Der Text der Nachrichten dient nicht dazu, einen Betrug zu erkennen. Er dient nur dazu, die Kopien einer geänderten Betrugsnachricht wiederzufinden: Derselbe Text, vom selben Autor in anderen Kanälen gepostet, wird mit ihr gelöscht.
 
 ScamLens kümmert sich nur um **Bilder**. Andere Spam-Arten werden vom [Anti-Spam](./anti-spam.mdx) und vom [HoneyPot](./honeypot.md) behandelt.
 
-## 🔧 ScamLens konfigurieren {#config}
+### Unsichere Übereinstimmung {#incident}
 
-ScamLens wird im Modul **Automod** des Tabs „**Schutz**“ auf dem Bildschirm „**Bilderfilter**“ eingestellt.
+Vorsorglich gelöschte Nachrichten desselben Mitglieds bilden einen **Vorfall**, der in einem einzigen Moderations-Log beschrieben wird. Es wird eine Minute nach der ersten Nachricht gesendet, außer das Mitglied wurde inzwischen sanktioniert. Danach wird es mit jeder neuen Nachricht ergänzt: betroffene Kanäle, als Spoiler verdeckte Bilder.
+
+Mit den Schaltflächen „**Sanktionieren**“ und „**Ignorieren**“ im Log entscheidet Ihr Team, mit der Berechtigung `Mitglieder timeouten`. Bestätigt ScamLens den Betrug innerhalb von 15 Minuten nach der letzten Nachricht, wird die Sanktion von selbst verhängt und im Log vermerkt.
+
+### Später bestätigter Betrug {#confirmed-later}
+
+RaidProtect löscht die Nachricht, sanktioniert aber nicht von selbst. Eine Karte in Ihren Moderations-Logs nennt die vorgesehene Sanktion, mit den Schaltflächen „**Sanktionieren**“ und „**Ignorieren**“. Zum Entscheiden ist die Berechtigung `Mitglieder timeouten` nötig. Nach mehr als 24 Stunden seit dem Senden wird keine Karte mehr gesendet.
+
+## <BotIcon name="Settings" />ScamLens konfigurieren {#config}
+
+ScamLens ist einer der Filter des [Automods](./automod.md). Er wird auf dem Bildschirm „**Bilderfilter**“ eingestellt.
 
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Schutz**“.
@@ -45,34 +64,38 @@ Klicken Sie auf dem Bildschirm „**Bilderfilter**“ oben rechts auf „**Deakt
 
 ### Die Sanktion und ihre Dauer wählen {#sanction}
 
-Wählen Sie in der Auswahl „**Angewandte Sanktion**“:
-- „**Standard**“: die Sanktion Ihres [HoneyPot](./honeypot.md#sanction), falls aktiv, andernfalls ein vorübergehender Ausschluss (Timeout);
-- oder eine bestimmte Sanktion: Bann, Softban, Jail, Kick, Mute, Timeout oder Verwarnung.
+| Auswahl | Mögliche Werte | „**Standard**“ |
+|---|---|---|
+| „**Angewandte Sanktion**“ | Bann, Softban, Jail, Kick, Timeout oder Verwarnung | Die Sanktion Ihres [HoneyPots](./honeypot.md#sanction), falls aktiv, sonst ein Timeout |
+| „**Dauer der Sanktion**“ | 5 Minuten, 1 Stunde, 1 Tag oder „**Benutzerdefinierter Wert**“ (zum Beispiel `30m`, `2h`, `7d`) | Die Dauer Ihres HoneyPots, falls aktiv, sonst **1 Tag** |
 
-Wählen Sie in der Auswahl „**Dauer der Sanktion**“ 5 Minuten, 1 Stunde, 1 Tag oder „**Benutzerdefinierter Wert**“ (zum Beispiel `30m`, `2h`, `7d`). Die Option „**Standard**“ folgt der Dauer Ihres HoneyPot, falls aktiv, andernfalls **1 Tag**. Eine hier gewählte Dauer gehört nur zu ScamLens, unabhängig vom Anti-Spam und vom HoneyPot. Sie gilt auch für später nachgeholte Sanktionen.
+Eine hier gewählte Dauer gilt nur für ScamLens, unabhängig vom Anti-Spam und vom HoneyPot. Sie gilt auch für später eingetroffene Sanktionen.
 
-:::info
-- Ein **Jail** oder **Mute** ohne konfigurierte Rolle wird zu einem **Timeout**.
-- Die öffentliche Nachricht, die die Sanktion ankündigt, folgt der Einstellung „**Öffentliche Sanktionsnachricht**“ des [Anti-Spam](./anti-spam.mdx#public-message), mit Premium deaktivierbar.
-:::
+- Ein **Jail** ohne konfigurierte Rolle wird zu einem **Timeout**.
+- Wenn Ihr Server eine [Mute-Rolle](./sanctions.mdx#mute) hat, läuft ein Timeout, das länger als Ihre [Mute-Schwelle](./sanctions.mdx#mute-threshold) ist, über diese Rolle.
+- Die öffentliche Nachricht, die die Sanktion ankündigt, folgt der Einstellung „**Öffentliche Sanktionsnachricht**“ des [Anti-Spams](./anti-spam.mdx#public-message) und lässt sich mit <PremiumTag /> deaktivieren.
 
-## 🗂️ Bilderkatalog <span className="badge-premium">Premium</span> {#catalog}
+## <BotIcon name="Custom" />Bilderkatalog <span className="badge-premium">Premium</span> {#catalog}
 
-Zusätzlich zum globalen Katalog „Crypto Scam“, den wir pflegen und der auf allen Servern gilt, können [Premium](/de/premium)-Server **ihre eigenen Bilder** blockieren, unabhängig von ihrem Inhalt: Screenshots gefälschter Nitro-Angebote, Bilder eines Betrugs, der auf Ihre Community zielt, auf Ihrem Server verbotene Bilder …
+Der globale Katalog „Crypto Scam“, den wir pflegen, gilt auf allen Servern.
+
+<PremiumCard only compact>
+
+Zusätzlich zu diesem Katalog können Sie **Ihre eigenen Bilder** blockieren, unabhängig von ihrem Inhalt: Screenshots von falschem Nitro, Bilder eines Betrugs, der auf Ihre Community zielt, auf Ihrem Server verbotene Bilder …
 
 **Grenzen:** 2 Listen pro Server, 10 Bilder pro Upload.
 
+</PremiumCard>
+
 ### Eine Liste erstellen {#lists}
 
-1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
-2. Öffnen Sie den Tab „**Schutz**“.
-3. Klicken Sie neben „**Automod**“ auf „**Konfigurieren**“.
-4. Klicken Sie neben „**Bilder**“ auf „**Konfigurieren**“.
-5. Klicken Sie unter „**Bilderkatalog**“ auf „**Liste erstellen**“ und geben Sie ihr einen Namen.
-6. Wählen Sie den „**Verifizierungskanal**“ der Liste.
-7. Klicken Sie auf „**Bilder hinzufügen**“ und senden Sie bis zu 10 Bilder. Das Ergebnis nennt die hinzugefügten Bilder, die zugeordneten Varianten, die ignorierten Duplikate und die abgelehnten Bilder.
+<SettingsPath to={['Schutz', 'Automod', 'Bilder', 'Bilderkatalog']} />
 
-Die Bilder einer Liste werden gelöscht, sobald sie auf Ihrem Server wieder auftauchen, und ihr Autor erhält die oben gewählte Sanktion oder die der Liste, falls Sie ihr eine gegeben haben (siehe unten). Der Grund der Sanktion nennt die Liste („Bild aus der Liste ‚_Name_‘“). Ohne Sanktion wird die Löschung in Ihren Moderationslogs festgehalten, mit Kanal und Liste.
+1. Klicken Sie auf „**Liste erstellen**“ und geben Sie ihr einen Namen.
+2. Wählen Sie den „**Verifizierungskanal**“ der Liste.
+3. Klicken Sie auf „**Bilder hinzufügen**“ und senden Sie bis zu 10 Bilder. Das Ergebnis nennt die hinzugefügten Bilder, die zugeordneten Varianten, die ignorierten Duplikate und die abgelehnten Bilder.
+
+Die Bilder einer Liste werden gelöscht, sobald sie auf Ihrem Server wieder auftauchen, und ihr Autor erhält die [Sanktion des Filters](#sanction) oder [die der Liste](#list-sanction), falls Sie ihr eine gegeben haben. Der Sanktionsgrund nennt die Liste („Bild aus der Liste „_Name_““). Ohne Sanktion wird das Löschen in Ihren Moderations-Logs vermerkt, mit Kanal und Liste.
 
 ### Sanktion einer Liste {#list-sanction}
 
@@ -80,22 +103,23 @@ Jede Liste hat ihren eigenen Bildschirm. Klicken Sie neben der Liste auf „**Ei
 
 ### Eine Liste löschen {#delete-list}
 
-Auf dem Bildschirm der Liste löscht „**Liste löschen**“ sie nach Bestätigung: Ihre Referenzbilder werden nicht mehr erkannt, und ihre eigene Sanktion entfällt. Bereits verhängte Sanktionen bleiben bestehen. Das ist endgültig. Eine mit Premium erstellte Liste lässt sich auch nach Ende des Abonnements löschen.
+Auf dem Bildschirm der Liste löscht „**Liste löschen**“ sie nach Bestätigung. Das ist endgültig: Ihre Referenzbilder werden nicht mehr erkannt, und ihre eigene Sanktion verschwindet. Bereits verhängte Sanktionen bleiben. Eine mit Premium erstellte Liste lässt sich auch nach Ende des Abonnements löschen.
 
 ### Verifizierungskanal {#review}
 
 Ähnelt ein Bild einem Bild Ihrer Liste ohne sichere Übereinstimmung, melden wir es im **Verifizierungskanal** der Liste („Überprüfung erforderlich: Liste …“) mit zwei Schaltflächen:
-- „**Bestätigen, es ist verboten**“: Das Bild kommt in den Katalog, die Nachricht wird gelöscht und ihr Autor sanktioniert;
+
+- „**Bestätigen, es ist verboten**“: Das Bild kommt in den Katalog, die Nachricht wird gelöscht und ihr Autor sanktioniert.
 - „**Verwerfen, es ist unbedenklich**“: Dieses Bild löst keine Prüfung mehr aus.
 
-Zum Entscheiden ist die Berechtigung `Server verwalten` nötig. Ohne Verifizierungskanal bleiben unsichere Übereinstimmungen still.
+Zum Entscheiden ist die Berechtigung `Server verwalten` nötig. Ohne Verifizierungskanal werden Sie über unsichere Übereinstimmungen nicht benachrichtigt.
 
-## 📊 Transparenz {#reports}
+## <BotIcon name="Activity" />Transparenz {#reports}
 
 Jeder von ScamLens blockierte Betrug:
 
-- erscheint in den [Transparenz-Zusammenfassungen](./transparency.md#recaps) Ihres Servers („X von ScamLens blockierte Betrugsversuche“);
-- wird im Zähler der gemeldeten Konten des [HoneyPots](./honeypot.md) mitgezählt;
+- erscheint in den [Transparenz-Zusammenfassungen](./transparency.md#recaps) Ihres Servers („X von ScamLens blockierte Betrügereien“);
+- wird im Zähler gemeldeter Konten des [HoneyPots](./honeypot.md) mitgezählt;
 - stärkt den Schutz **aller Server**, die RaidProtect nutzen.
 
 ### Unsere monatlichen Berichte {#recaps}
@@ -111,6 +135,22 @@ Jeden Monat veröffentlichen wir das **[Bedrohungswetter](/blog/tags/threats)**,
 
 ## Häufig gestellte Fragen {#faq}
 
+### Wie blockiert man Betrugsbilder auf Discord?
+
+Fügen Sie RaidProtect Ihrem Server hinzu: ScamLens ist ab dem Beitritt aktiviert. Es löscht bekannte Betrugsbilder und sanktioniert das Konto, das sie postet, ohne etwas einzustellen.
+
+### Warum postet ein Mitglied meines Servers Casino- oder Krypto-Bilder?
+
+Sein Konto ist oft [gehackt](/learn/token-grabber): Jemand anderes nutzt es, um den Betrug zu verbreiten. ScamLens löscht diese Bilder und [sanktioniert das Konto](#sanction).
+
+### Ist ScamLens kostenlos?
+
+Ja. Die Erkennung bekannter Betrugsbilder, das Löschen und die Sanktion sind kostenlos und standardmäßig aktiv. Nur der [Bilderkatalog](#catalog), mit dem Sie Ihre eigenen Bilder blockieren, ist [Premium](/premium)-Servern vorbehalten.
+
+### Wie blockiere ich ein bestimmtes Bild auf meinem Discord-Server?
+
+Erstellen Sie mit [Premium](/premium) eine [Bilderliste](#lists) und fügen Sie das Bild hinzu. Es wird gelöscht, sobald es auf Ihrem Server wieder auftaucht, und sein Autor erhält die Sanktion Ihrer Wahl.
+
 ### Muss man ScamLens konfigurieren?
 
 Nein. ScamLens ist standardmäßig aktiviert, sobald RaidProtect Ihrem Server beitritt. Sie sind sofort geschützt, ohne etwas einzustellen.
@@ -119,10 +159,10 @@ Nein. ScamLens ist standardmäßig aktiviert, sobald RaidProtect Ihrem Server be
 
 Nein, ScamLens kümmert sich nur um Bilder. Standardmäßig blockiert es bekannte Betrugsbilder. Premium-Server können mit dem Bilderkatalog auch ihre eigenen Bilder hinzufügen. Andere Spam-Arten werden vom [Anti-Spam](./anti-spam.mdx) und vom [HoneyPot](./honeypot.md) behandelt.
 
-### Welche Sanktion wird auf ein Betrugsbild angewendet?
+### Welche Sanktion wird bei einem Betrugsbild verhängt?
 
-Standardmäßig wendet ScamLens die Sanktion und Dauer Ihres [HoneyPot](./honeypot.md#sanction) an, oder einen Timeout von einem Tag, wenn der HoneyPot nicht aktiviert ist. Sie können in /settings, Tab Schutz, Modul Automod, Bildschirm Bilderfilter, eine andere Sanktion und eine andere Dauer wählen.
+Standardmäßig verhängt ScamLens die Sanktion und die Dauer Ihres [HoneyPots](./honeypot.md#sanction) oder einen Timeout von einem Tag, wenn der HoneyPot nicht aktiviert ist. Sie können in `/settings`, Tab Schutz, Modul Automod, Bildschirm Bilderfilter, eine andere Sanktion und Dauer wählen.
 
 ### Wie deaktiviert man ScamLens?
 
-Klicken Sie in /settings, Tab Schutz, neben Automod auf „Konfigurieren“, dann neben Bilder, und verwenden Sie den Schalter oben rechts auf dem Bildschirm Bilderfilter.
+Klicken Sie in `/settings`, Tab Schutz, neben Automod und dann neben Bilder auf „**Konfigurieren**“ und nutzen Sie den Schalter oben rechts auf dem Bildschirm Bilderfilter.

@@ -1,45 +1,52 @@
 ---
-title: Uključivanje zajednice
-description: "Uključite zajednicu na svom Discord poslužitelju kako biste otključali sigurnosne postavke koje RaidProtect treba: zatvaranje privatnih poruka, RaidMode i više."
+title: "Uključivanje zajednice na Discord poslužitelju"
+sidebar_label: Uključivanje zajednice
+description: "Uključite zajednicu na svom Discord poslužitelju u četiri koraka i otključajte zatvaranje privatnih poruka i blokiranje pozivnica RaidProtecta."
 ---
 
-Uključivanje zajednice čini dostupnima nekoliko naprednih Discordovih sigurnosnih postavki, koje su potrebne nekim RaidProtectovim značajkama:
-- [Zatvaranje privatnih poruka](../features/dm-lock.mdx) (**DM Lock**);
+Zajednica je Discordov način rada koji na Vašem poslužitelju otključava dodatne sigurnosne postavke. Neke se RaidProtectove zaštite oslanjaju na nju. Ovaj vodič pokazuje kako je uključiti.
+
+Zajednica je potrebna za:
+- [Zatvaranje privatnih poruka](../features/dm-lock.mdx);
 - [RaidMode](../features/raid-mode.md) i [Join lock](../features/join-lock.mdx), **samo** uz radnju tijekom raida „**Blokiraj pozivnice**” (zadana postavka).
 
 [Captcha](../features/captcha.md) i ostale radnje RaidModea („**Izbaci pridošlice**”, „**Pošalji na captchu**”, „**Captcha zamrznuta tijekom raida**”) rade i bez zajednice.
 
-## 🚦 Preduvjeti {#requirement}
+## <BotIcon name="ServerOwner" />Prije početka {#requirement}
 
-- Biti administrator Discord poslužitelja.
+Morate biti administrator Discord poslužitelja.
 
-## 🚩 Uključivanje funkcija zajednice {#steps}
+## <BotIcon name="Succeed" />Uključivanje zajednice {#steps}
 
-1. **Otvorite postavke svog poslužitelja**
-   - Kliknite naziv poslužitelja gore lijevo > „Postavke poslužitelja”.
+1. **Otvorite postavke poslužitelja.** Kliknite naziv poslužitelja gore lijevo, zatim „**Postavke poslužitelja**”.
 
-2. **Otvorite odjeljak „Zajednica”**
-   - U bočnoj traci otvorite karticu **Omogući zajednicu**, zatim kliknite **Započni**.
+2. **Otvorite karticu „Uključi zajednicu”** na bočnoj traci, zatim kliknite „**Započni**”. Ako se kartica zove „**Pregled zajednice**”, već je uključena: ne trebate ništa činiti.
 
-:::note
-Ako je zajednica na Vašem poslužitelju već uključena, odjeljak će se zvati **Pregled zajednice**.
-:::
+   ![Snimka zaslona uključivanja Discord zajednice](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
 
-3. **Slijedite čarobnjak za uključivanje**
-   - Uključite provjeru e-pošte za sve članove.
-   - Uključite filtar eksplicitnog sadržaja.
-   - Postavite kanal za pravila i kanal za obavijesti.
-   - Prihvatite smjernice za korištenje poslužitelja zajednice.
+3. **Slijedite Discordov čarobnjak**:
+   - uključite provjeru e-pošte za sve članove;
+   - uključite filtar eksplicitnog sadržaja;
+   - odaberite kanal s pravilima i kanal s obavijestima;
+   - prihvatite smjernice za zajednice poslužitelja.
 
-4. **Dovršite postavljanje**
-   - Kliknite „Završi postavljanje”. Značka „Zajednica” prikazat će se na Vašem poslužitelju kad se uključivanje dovrši.
+4. **Kliknite „Završi postavljanje”.** Značka „Zajednica” tada se prikazuje na poslužitelju.
 
-![Snimka zaslona uključivanja Discord zajednice](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
+## <BotIcon name="Settings" />Uključivanje RaidProtectovih zaštita {#use}
 
-## 💡 Korištenje modula DM Lock i RaidMode nakon uključivanja {#use}
+Zajednica je aktivna? Sada podesite zaštite kojima je bila potrebna, pomoću [naredbe `/settings`](../setup.md#settings):
 
-1. Pokrenite [naredbu `/settings`](../setup.md#settings).
-2. Za [zatvaranje privatnih poruka](../features/dm-lock.mdx) otvorite karticu „**Zaštita**” i kliknite „**Uredi**” pokraj „**Zatvaranje privatnih poruka**”.
-3. Za [RaidMode](../features/raid-mode.md#config) otvorite karticu „**Dolasci**” i kliknite „**Postavi**” pokraj „**Auto RaidMode**”.
+- **[Zatvaranje privatnih poruka](../features/dm-lock.mdx)**: <SettingsPath to={['Zaštita', 'Zatvaranje privatnih poruka']} />, gumb „**Izmijeni**”.
+- **[Raid način](../features/raid-mode.md#config)**: <SettingsPath to={['Dolasci', 'Auto RaidMode']} />, gumb „**Podesi**”.
 
 Ako Vas je okvir tražio da uključite zajednicu, kliknite „**Osvježi**”: nestat će nakon što se zajednica uključi.
+
+## Često postavljana pitanja {#faq}
+
+### Čini li uključivanje zajednice Discord poslužitelj javnim?
+
+Ne. Discord to navodi na stranici za uključivanje: zajednica ne čini Vaš poslužitelj vidljivim u pretraživanju Otkrivanja poslužitelja.
+
+### Može li se RaidProtect koristiti bez uključivanja zajednice?
+
+Da. [Captcha](../features/captcha.md) radi i bez nje, a tako i [raid način](../features/raid-mode.md#action), ako odaberete drugu radnju od „**Blokiraj pozivnice**”. [Zatvaranje privatnih poruka](../features/dm-lock.mdx) pak uvijek traži zajednicu.

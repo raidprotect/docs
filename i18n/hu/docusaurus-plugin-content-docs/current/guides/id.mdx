@@ -1,99 +1,85 @@
 ---
-title: Azonosítók használata
-description: "Tanuld meg, hogyan szerezheted meg egy Discord-azonosítót (felhasználó, csatorna, üzenet) a fejlesztői móddal, hogy a RaidProtect parancsaiban használhasd."
+title: "Discord azonosító (ID) megkeresése"
+sidebar_label: Azonosítók használata
+description: "Keresd meg egy Discord-felhasználó, csatorna, szerver vagy üzenet azonosítóját (ID) a fejlesztői móddal, számítógépen és mobilon."
 ---
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-A Discord-azonosítók egyedi számok, amelyekkel pontosan azonosítható minden felhasználó, csatorna, szerver vagy üzenet a Discordon. Megbízható és állandó módját jelentik annak, hogy a platformon elemeket azonosíts.
+A Discord-azonosító (ID) egy egyedi szám, amelyet minden felhasználó, csatorna, szerver és üzenet kap. Soha nem változik, a becenévvel ellentétben. A másolásához először be kell kapcsolni a Discord fejlesztői módját.
 
-:::note Miért hasznos a moderációban
-A Discord-azonosítók használata különösen hasznos a moderációs műveleteknél, mert lehetővé teszi, hogy:
-- **Szankcionálj egy jelen nem lévő felhasználót**: Kitilthatsz valakit, aki elhagyta a szervert
-- **Elkerüld a hibákat**: Pontosan azonosíthatod a megfelelő személyt akkor is, ha hasonló becenevek vannak
-- **Nyomot hagyj**: Az azonosítók soha nem változnak, ellentétben a becenevekkel
-- **Megoldd a vitás helyzeteket**: Egyértelmű azonosítás különleges karakterek esetén
-:::
+Moderáláskor az azonosító lehetővé teszi, hogy:
+- **szankcionálj egy távollévőt**: kitilts valakit, aki már elhagyta a szervert;
+- **a megfelelő személyt célozd meg**, akkor is, ha több tagnak hasonló a beceneve, vagy tele van különleges karakterekkel;
+- **nyomon kövess valakit**: a tag megváltoztathatja a becenevét, az azonosítóját nem.
 
-## A fejlesztői mód bekapcsolása
+## <BotIcon name="Settings" />A fejlesztői mód bekapcsolása {#developer-mode}
 
-Az azonosítók használatához be kell kapcsolni a fejlesztői módot.
+<Anchor id="activation-du-mode-développeur" />Ennek a módnak a bekapcsolása nélkül a Discord nem jeleníti meg az azonosító másolására szolgáló lehetőséget.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="desktop" label="Discord Desktop/Web" default>
 
-    1. **Nyisd meg a felhasználói beállításokat**
-    - Kattints a fogaskerék ikonra ⚙️ a felület bal alsó részén
-
-    2. **Lépj a speciális beállításokhoz**
-    - Az oldalsávban nyisd meg a **Speciális** lapot
-
-    3. **Kapcsold be a fejlesztői módot**
-    - Kapcsold be a **„Fejlesztői mód”** lehetőséget a kapcsolóra kattintva
-    - A kapcsolónak kékre kell váltania, ha be van kapcsolva
+    1. **Nyisd meg a felhasználói beállításokat**: kattints a fogaskerék ikonra a bal alsó sarokban.
+    2. **Nyisd meg a „Speciális” lapot** az oldalsávban.
+    3. **Kapcsold be a „Fejlesztői mód” lehetőséget.** A kapcsoló kékre vált.
 
   </TabItem>
   <TabItem value="mobile" label="Discord Mobile">
 
-    1. **Nyisd meg a felhasználói beállításokat**
-    - Koppints az avatarodra a jobb alsó sarokban
-    - Koppints a fogaskerék ikonra ⚙️ a felület jobb felső részén
-
-    2. **Lépj a speciális beállításokhoz**
-    - Görgess le, és koppints a **„Speciális”** menüpontra
-
-    3. **Kapcsold be a fejlesztői módot**
-    - Kapcsold be a **„Fejlesztői mód”** lehetőséget
+    1. **Nyisd meg a felhasználói beállításokat**: koppints az avatarodra a jobb alsó sarokban, majd a fogaskerék ikonra a jobb felső sarokban.
+    2. **Nyisd meg a „Speciális” menüpontot** a lista görgetésével.
+    3. **Kapcsold be a „Fejlesztői mód” lehetőséget.**
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## Azonosító másolása
+## <BotIcon name="ID" />Azonosító másolása {#copier-un-identifiant}
 
-Ha a fejlesztői mód be van kapcsolva, bármelyik elem azonosítóját kimásolhatod:
+Válaszd ki, minek az azonosítójára van szükséged:
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="user" label="Felhasználói azonosító" default>
 
-    - **Jobb klikk** az avatarra vagy a felhasználónévre
-    - Válaszd a **„Felhasználói azonosító másolása”** lehetőséget
+    1. **Jobb klikk** az avatarra vagy a felhasználónévre.
+    2. Kattints a „**Felhasználói azonosító másolása**” lehetőségre.
 
   </TabItem>
   <TabItem value="channel" label="Csatornaazonosító">
 
-    - **Jobb klikk** a csatorna nevére a csatornalistában
-    - Válaszd a **„Csatornaazonosító másolása”** lehetőséget
+    1. **Jobb klikk** a csatorna nevére a csatornalistában.
+    2. Kattints a „**Csatornaazonosító másolása**” lehetőségre.
 
   </TabItem>
   <TabItem value="server" label="Szerverazonosító">
 
-    - **Jobb klikk** a szerver nevére a bal felső sarokban
-    - Válaszd a **„Szerverazonosító másolása”** lehetőséget
+    1. **Jobb klikk** a szerver nevére, a bal felső sarokban.
+    2. Kattints a „**Szerverazonosító másolása**” lehetőségre.
 
   </TabItem>
   <TabItem value="message" label="Üzenetazonosító">
 
-    - **Jobb klikk** egy üzenetre
-    - Válaszd az **„Üzenetazonosító másolása”** lehetőséget
+    1. **Jobb klikk** az üzenetre.
+    2. Kattints az „**Üzenetazonosító másolása**” lehetőségre.
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## Használat a RaidProtecttel
+## <BotIcon name="SupportsCommand" />Azonosító használata a RaidProtecttel {#utilisation-avec-raidprotect}
 
-Az azonosítók a RaidProtect parancsaiban az említések helyett használhatók:
+A RaidProtect parancsaiban az említés helyére illeszd be az azonosítót:
 
 - [`/ban user:123456789012345678 reason:A szerver szabályainak megsértése`](../features/moderation#ban)
 - [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
 - [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
 - [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
 
-:::info
-Egy felhasználót a Discord-azonosítója alapján is kitilthatsz, akkor is, ha nincs online, vagy nincs jelen a szervereden.
+:::tip
+Egy felhasználót az azonosítójával akkor is kitilthatsz, ha nincs online, vagy nincs a szervereden.
 :::

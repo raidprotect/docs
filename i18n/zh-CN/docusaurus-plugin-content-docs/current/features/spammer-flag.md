@@ -1,33 +1,44 @@
 ---
-title: Discord 标记的账号
-description: "RaidProtect 会处罚被 Discord 标记为垃圾信息发送者或私信活动异常的账号：账号一加入就执行隔离、踢出或封禁。"
+title: "Discord 垃圾账号：入服时自动拦截"
+sidebar_label: Discord 标记的账号
+description: "对被 Discord 标记为垃圾信息发送者的账号，在其加入服务器时立即隔离、踢出或封禁。"
 ---
 
-Discord 会将某些账号标记为垃圾信息发送者，但仍允许它们加入服务器。RaidProtect 的 **Discord 标记的账号** 功能仅限 [Premium](/zh-CN/premium) 服务器使用，它会对这些账号执行处罚：在其加入时执行，已在服务器中的成员被标记时也会执行。
+Discord 会把某些账号标记为垃圾信息发送者，却仍允许它们加入服务器。借助 **Discord 标记的账号**功能，RaidProtect 会对这些账号执行处罚：在它们加入时，以及已在服务器内的成员被标记时。
 
 <PremiumCard only />
 
-## ❓ 运作方式 {#working}
+<InBrief>
 
-RaidProtect 读取 Discord 公开的标记，无需额外请求。共有两种标记，各自对应一种处罚：
+- <BotIcon name="Warning" />**用途：** 在垃圾账号打扰您的成员之前，把 Discord 已知的垃圾账号挡在门外。
+- <BotIcon name="Sanctions" />**默认设置：** 启用该功能后，被标记的账号会被隔离。
+- <BotIcon name="Settings" />**在哪里设置：** <SettingsPath to={['新成员', 'Discord 标记的账号']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />RaidProtect 如何识别被标记的账号？ {#working}
+
+这些标记由 Discord 自己添加到账号上。RaidProtect 读取 Discord 公开的标记，无需额外请求。标记有两种，您可以为每种选择一种处罚：
 
 | 标记 | 含义 | 持续时间 |
 |---|---|---|
 | “**账号被标记为垃圾信息发送者**” | Discord 会将该账号的消息隐藏在警告之后。 | 标记会一直保留，直到 Discord 移除它。 |
 | “**异常私信活动**” | 该账号在大量发送私信。 | Discord 会自行移除，通常在几小时内。 |
 
-:::info 仅限测试版
-“**异常私信活动**”标记仅在 RaidProtect 测试版中提供。
-:::
+<ExperimentCard title="异常私信活动">
 
-## 🛠️ 设置 {#config}
+此标记仍处于实验阶段，仅在 RaidProtect 的测试版中提供。
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />配置处罚 {#config}
 
 1. 使用 [`/settings` 命令](../setup.md#settings)。
 2. 打开“**新成员**”选项卡。
 3. 点击“**Discord 标记的账号**”旁边的“**配置**”。
 4. 启用该功能，然后为每种标记选择处罚。
 
-对被标记账号采取行动仅限 Premium 服务器：没有 Premium 时，界面仍可查看，但不会执行任何处罚。
+没有 Premium 时，该界面仍可查看，但不会执行任何处罚。
 
 ### 处罚方式 {#actions}
 
@@ -49,9 +60,29 @@ RaidProtect 读取 Discord 公开的标记，无需额外请求。共有两种�
 - **机器人**；
 - **团队**：拥有“**管理服务器**”或“**管理消息**”权限的成员（管理员同样被涵盖）。
 
-RaidProtect 的角色必须**高于**该成员的最高角色，并且 RaidProtect 必须拥有相应的权限（“**管理角色**”、“**踢出成员**”或“**封禁成员**”）。否则不会执行处罚。
+### 所需权限 {#permissions}
+
+RaidProtect 的身份组必须**高于**该成员的最高身份组，并且 RaidProtect 必须拥有与处罚对应的权限。否则不会执行处罚。
+
+| 处罚 | RaidProtect 所需权限 |
+|---|---|
+| 隔离 | “**管理身份组**” |
+| 踢出 | “**踢出成员**” |
+| 封禁 | “**封禁成员**” |
 
 ## 常见问题 {#faq}
+
+### 如何在 Discord 上拦截垃圾账号？
+
+使用 [Premium](/premium) 服务器，在 `/settings` 的“**新成员**”选项卡中启用“**Discord 标记的账号**”，然后选择隔离、踢出或封禁。账号一加入就会执行处罚。对于发送垃圾信息但没有被 Discord 标记的成员，请使用[反垃圾信息](./anti-spam.mdx)。
+
+### Discord 为什么会把账号标记为垃圾信息发送者？
+
+这是 Discord 的决定，不是 RaidProtect 的。被标记为垃圾信息发送者的账号，其消息会被隐藏在警告之后。“**异常私信活动**”标记针对的是大量发送私信的账号。
+
+### RaidProtect 能移除垃圾信息标记吗？
+
+不能，只有 Discord 可以移除。标记消失后，RaidProtect 会解除隔离。
 
 ### 为什么被标记的成员没有受到处罚？
 

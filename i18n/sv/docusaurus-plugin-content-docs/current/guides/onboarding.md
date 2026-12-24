@@ -1,77 +1,71 @@
 ---
-title: Onboarding och captcha
-description: "Ställ in Discords onboarding så att RaidProtects captcha fungerar: gör verifieringskanalen synlig för nya medlemmar."
+title: "Discord Onboarding och captcha: få dem att fungera ihop"
+sidebar_label: Onboarding och captcha
+description: "Syns inte verifieringskanalen för dina nya medlemmar? Ställ in Discords Onboarding så att de kan klara captchan."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Om kanalen `#verifiering` inte är synlig som standard för nya medlemmar kan de inte klara [captchan](../features/captcha.md) och blir fast. Den här guiden gäller **Discords Onboarding** (Serverinställningar > Onboarding). För RaidProtects välkomstmeddelande och automatiska roller, se sidan [Ankomster och välkomst](../features/onboarding.md).
+Discords **Onboarding** avgör vilka kanaler dina nya medlemmar ser. Om `#verifiering` inte ingår hittar de inte [captchan](../features/captcha.md) och blir fast vid ingången. I de flesta fall åtgärdar RaidProtect problemet åt dig: börja med steg 1.
 
-I de flesta fall rättar RaidProtect till problemet åt dig: börja med steg 1.
+Onboarding finns under **Serverinställningar** > **Onboarding**. För RaidProtects välkomstmeddelande och automatiska roller, se i stället sidan [Ankomster och välkomst](../features/onboarding.md).
 
-## 1️⃣ Låt RaidProtect rätta till det {#auto-fix}
+## <BotIcon name="Settings" />Steg 1: låt RaidProtect åtgärda det {#auto-fix}
 
 1. Kör [kommandot `/settings`](../setup.md#settings).
 2. Öppna fliken ”**Ankomster**”.
 3. Klicka på ”**Konfigurera**” bredvid ”**Captcha**”.
 4. Om en ruta visar att verifieringskanalen **inte är synlig som standard** klickar du på:
-   - ”**Flytta till** _kategori_” för att placera kanalen i en kategori som redan är synlig för nya medlemmar,
+   - ”**Flytta till** _kategori_” för att lägga kanalen i en kategori som nya medlemmar redan ser.
    - eller ”**Skapa en ny kategori**” så att vi skapar en kategori ”Välkommen” som läggs till bland standardkanalerna.
 
-Kanalens behörigheter bevaras när den flyttas.
+Kanalen behåller sina behörigheter när den flyttas.
 
 <Settings start="captcha" />
 
-:::tip
-Samma skärm varnar för **läckor** i rollen `@Overifierad`: roller som Discords Onboarding ger och som kringgår verifieringen, kanaler som fortfarande är synliga för medlemmar som håller på att verifieras. Knappen ”**Åtgärda**” stänger de berörda kanalerna. Se [varningarna på captchaskärmen](../features/captcha.md#alerts).
-:::
+Samma skärm varnar för **läckor** i rollen `@Overifierad`: en roll som Onboarding ger och som kringgår verifieringen, eller en kanal som fortfarande är synlig för medlemmar under verifiering. Knappen ”**Åtgärda**” stänger de berörda kanalerna. Se [varningarna på captchaskärmen](../features/captcha.md#alerts).
 
-## 2️⃣ Kontrollera kanalens behörigheter {#permissions}
+## <BotIcon name="Key" />Steg 2: kontrollera kanalens behörigheter {#permissions}
 
 RaidProtect ställer själv in behörigheterna för kanalen `#verifiering` och rollen `@Overifierad`. Om du har ändrat dem bör du kontrollera dem:
 
-1. Öppna inställningarna för kanalen `#verifiering` (högerklicka > **Redigera kanal**).
-2. På fliken **Behörigheter**:
-   - Kontrollera att `@everyone` **inte har** behörighet att visa kanalen.
-   - Kontrollera att rollen `@Overifierad` **har** behörighet att **visa kanalen** och **läsa meddelandehistoriken**.
-   - `@Overifierad` **får inte** kunna skicka meddelanden: verifieringen sker med knappen ”**Verifiera**”.
+1. Högerklicka på kanalen `#verifiering` och klicka på ”**Ändra kanalen**”.
+2. Öppna fliken ”**Behörigheter**” och kontrollera att:
+   - `@everyone` **inte har** behörighet att se kanalen.
+   - `@Overifierad` **har** behörigheterna **visa kanalen** och **läsa meddelandehistoriken**.
+   - `@Overifierad` **inte kan** skicka meddelanden. Det är normalt: verifieringen sker med knappen ”**Verifiera**”.
 
-## 3️⃣ Kontrollera välkomstkategorin {#default-category}
+## <BotIcon name="ChannelText" />Steg 3: kontrollera standardkanalerna {#default-category}
 
-Om du hellre rättar till det för hand:
+Om du hellre åtgärdar det för hand, utan steg 1:
 
-1. Gå till **Serverinställningar** > **Onboarding**.
-2. I avsnittet **Standardkanaler** kontrollerar du att kategorin som innehåller `#verifiering` är markerad som synlig för nya medlemmar.
-3. Flytta vid behov `#verifiering` till en markerad kategori.
+1. Öppna **Serverinställningar** > **Onboarding**.
+2. I avsnittet **Standardkanaler** kontrollerar du att kategorin som innehåller `#verifiering` är markerad.
+3. Om den inte är det markerar du den eller flyttar `#verifiering` till en markerad kategori.
 4. Spara ändringarna.
 
 ![Skärmbild av kontrollen av välkomstkategorin](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-welcome-category.webp)
 
-## 4️⃣ Uppdatera konfigurationen i RaidProtect {#refresh-config}
+## <BotIcon name="Refresh" />Steg 4: kör om kontrollen i RaidProtect {#refresh-config}
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Ankomster**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Captcha**”.
-4. Om en ruta fortfarande visas klickar du på ”**Uppdatera**” för att köra kontrollen igen. När rutan försvinner fungerar captchan som den ska.
+<SettingsPath to={['Ankomster', 'Captcha']} />
 
-## 5️⃣ Testa med ett testkonto {#test-account}
+Om en ruta fortfarande visas klickar du på ”**Uppdatera**”. När rutan har försvunnit fungerar captchan som den ska.
 
-För att bekräfta att allt är rätt konfigurerat:
+## <BotIcon name="User" />Steg 5: testa med ett annat konto {#test-account}
 
 1. Gå med i servern med ett annat Discord-konto.
-2. Kontrollera att kanalen `#verifiering` syns när du kommer in.
-3. Klicka på ”**Verifiera**” och lös sedan pusslet.
-4. När kontot är verifierat bör det ha åtkomst till de andra kanalerna.
+2. Kontrollera att kanalen `#verifiering` syns när kontot kommer in.
+3. Klicka på ”**Verifiera**” och lös pusslet.
+4. Kontrollera att kontot nu har tillgång till de andra kanalerna.
 
-## 🛠️ Vanliga problem och lösningar {#common-issues}
+## <BotIcon name="Warning" />Vanliga problem och lösningar {#common-issues}
 
 | Problem | Lösning |
 |---------|----------|
-| 🔴 Kanalen `#verifiering` förblir osynlig | Klicka på ”**Flytta till** _kategori_” på captchaskärmen, eller lägg kanalen i en **markerad kategori** i Discords Onboarding. |
-| 🚫 Rollen `@Overifierad` kan inte skriva | Normalt: medlemmen klickar på ”**Verifiera**”. |
-| 🔓 En overifierad medlem ser andra kanaler | Klicka på ”**Åtgärda**” i läckrutan på captchaskärmen och ta bort de roller som Discords Onboarding ger vid ankomsten. |
-| ❌ Captchan fungerar inte efter en ändring | Klicka på ”**Uppdatera**” på captchaskärmen (fliken ”**Ankomster**” i `/settings`). |
+| Kanalen `#verifiering` förblir osynlig | Klicka på ”**Flytta till** _kategori_” på captchaskärmen, eller lägg kanalen i en **markerad kategori** i Onboarding. |
+| Rollen `@Overifierad` kan inte skriva | Det är normalt: medlemmen klickar på ”**Verifiera**”. |
+| En overifierad medlem ser andra kanaler | Klicka på ”**Åtgärda**” i läckrutan på captchaskärmen och ta bort de roller som Onboarding ger vid ankomsten. |
+| Captchan fungerar inte efter en ändring | Klicka på ”**Uppdatera**” på captchaskärmen. |
 
----
-
-✅ Genom att följa de här stegen blir ditt verifieringssystem helt i drift för att välkomna medlemmar tryggt och effektivt blockera botar eller raider.
+För andra captchaproblem, se [problem och fel](./malfunctions.md#captcha).

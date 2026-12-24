@@ -1,15 +1,23 @@
 ---
-title: Kvietimai
-description: "RaidProtect komanda /invites parodo jūsų Discord serverio kvietimus lyginant su 1 000 riba, jų statistiką, kuria išplėstinius kvietimus ir laiko serverį žemiau ribos."
+title: "Discord kvietimai: stebėjimas, riba ir valymas"
+sidebar_label: Kvietimai
+description: "Sužinokite, kas kviečia į Discord serverį, kurkite pritaikytus kvietimus ir neviršykite 1 000 ribos su komanda /invites."
 ---
 
-Discord leidžia ne daugiau kaip **1 000 kvietimų** serveryje: pasiekus šį skaičių niekas nebegali kurti naujų, nei jūsų nariai, nei partneriai. Komanda `/invites` parodo, kaip sekasi jūsų serveriui, kas kuria kvietimus ir kurie iš jų tikrai naudojami, o taip pat kuria kvietimus su nustatymais, kurių Discord savo sąsajoje nesiūlo.
+Discord serveris negali turėti daugiau nei **1 000 kvietimų**: pasiekus šį skaičių niekas nebegali sukurti naujo, nei Jūsų nariai, nei partneriai. RaidProtect komanda `/invites` parodo, kiek kvietimų turi Jūsų serveris, kas juos kuria ir kurie iš tikrųjų naudojami. Ji taip pat sukuria kvietimus su nustatymais, kurių Discord sąsajoje nėra.
 
-Naudokite komandą: ```/invites```
+<InBrief>
 
-Atsakymas yra laikinas: matote jį tik jūs, ir jame niekas nepaminimas. Komandai pagal numatytuosius nustatymus reikia leidimo **Tvarkyti serverį**, o RaidProtect jo reikia ir kvietimams perskaityti.
+- <BotIcon name="Invite" />**Kam skirta:** stebėti serverio kvietimus, kurti pritaikytus ir trinti nebereikalingus.
+- <BotIcon name="Settings" />**Komanda:** `/invites`
 
-## 📊 Kvietimų statistika {#stats}
+</InBrief>
+
+<Command name="/invites" />
+
+Atsakymą mato tik Jūs, ir niekas jame neminimas. RaidProtect taip pat reikia leidimo **Tvarkyti serverį**, kad galėtų skaityti kvietimus.
+
+## <BotIcon name="Activity" />Kvietimų statistika {#stats}
 
 Skydelyje „**Serverio kvietimai**“ rodomas serverio kvietimų skaičius iš 1 000. Kai serveris artėja prie ribos arba ją pasiekė, tai nurodo langelis ir primena ištrinti nereikalingus kvietimus skiltyje Serverio nustatymai > Kvietimai.
 
@@ -27,12 +35,14 @@ Skydelyje „**Serverio kvietimai**“ rodomas serverio kvietimų skaičius iš 
 Grafike rodomi kiekvieną dieną per paskutines 15 dienų sukurti kvietimai, su bendru skaičiumi, laikotarpiu ir piko diena. Jis skaitomas iš Discord audito žurnalo, todėl skaičiuojami ir vėliau ištrinti kvietimai. Be leidimo **Peržiūrėti audito žurnalą** RaidProtect mato tik dar aktyvius kvietimus, ir grafikas tai nurodo.
 
 :::tip
-Daug kvietimų be galiojimo pabaigos, kurių niekas niekada nepanaudojo? Būtent jie užpildo ribą. Ištrinkite juos skiltyje Serverio nustatymai > Kvietimai ir verčiau kurkite kvietimus, kurie baigia galioti. [Automatinė riba](#auto-limit) tai padarys už jus.
+Daug kvietimų be galiojimo pabaigos, kurie niekada nebuvo panaudoti? Būtent jie užpildo ribą. Ištrinkite juos skiltyje Serverio nustatymai > Kvietimai, o vietoj jų kurkite kvietimus su galiojimo pabaiga. [Automatinė riba](#auto-limit) <PremiumTag /> tai padaro už Jus.
 :::
 
-## ➕ Kvietimo kūrimas {#create}
+## <BotIcon name="Invite" />Kvietimo kūrimas {#create}
 
-Mygtukas „**Sukurti kvietimą**“ šalia skydelio pavadinimo atidaro redaktorių. Nustatykite kvietimą jo meniu, tada spustelėkite „**Sukurti**“.
+Mygtukas „**Sukurti kvietimą**“ šalia skydelio pavadinimo atidaro redaktorių. Nustatykite kvietimą jo meniu, tada paspauskite „**Sukurti**“. Mygtukas pilkas, kai serveris pasiekė 1 000 kvietimų.
+
+Pasirinktame kanale Jums reikia leidimo **Kurti kvietimą**, jo reikia ir RaidProtect.
 
 | Nustatymas | Pasirinkimai |
 |---|---|
@@ -51,38 +61,38 @@ Sukūrus kvietimą, RaidProtect apibendrina jo nustatymus: kanalą, galiojimo pa
 Kvietimas niekada nesuteikia rolės, turinčios jautrų leidimą (administravimo, valdymo, moderavimo…), net jei jį kuria savininkas: [saugumo auditas](./audit.md) tokį kvietimą iškart pažymėtų. Redaktorius rolę atmeta ir įvardija leidimus, dėl kurių tai nutiko.
 :::
 
-:::info
-Kad sukurtumėte kvietimą, jums reikia leidimo **Kurti kvietimą** pasirinktame kanale, o RaidProtect to paties. Mygtukas pilkas, kai serveris pasiekė 1 000 kvietimų.
-:::
+## <BotIcon name="Filter" />Automatinė riba <span className="badge-premium">Premium</span> {#auto-limit}
 
-## 🔢 Automatinė riba <span className="badge-premium">Premium</span> {#auto-limit}
+<PremiumCard only compact>
 
-Pasiekus 1 000 kvietimų, niekas nebegali kurti naujų: nei narys, norintis pakviesti draugą į savo balso kanalą, nei jūsų komanda, nei partneriai. Automatinė riba laiko serverį žemiau Discord 1 000: kiekvienas visada gali sukurti kvietimą, kai jo reikia, ir niekam nereikia tvarkytis.
+Automatinė riba laiko serverį žemiau Discord 1 000 kvietimų ribos. Narys, norintis pakviesti draugą į balso kanalą, Jūsų komanda ar partneriai visada gali sukurti kvietimą, ir niekam nereikia valyti rankiniu būdu.
 
 `/invites` skydelyje pasirinkite ribą skilties „**Automatinė riba**“ parinkiklyje: „**Išjungta**“ *(numatyta)*, ne daugiau kaip 999, 990 arba 950 kvietimų.
 
 Viršijus ribą, kiekvienas naujas kvietimas ištrina vieną senesnį, nesvarbu, ar jis sukurtas su `/invites`, per Discord ar kitu botu:
 
-- **pirmiausia išeina seniausi ir mažiausiai naudoti.** 300 dienų senumo niekada nepanaudotas kvietimas išeina gerokai anksčiau nei tokio paties amžiaus 50 kartų panaudotas;
-- **niekada neištrinami**: pasirinktinis URL, mažiau nei vienos dienos senumo kvietimas, RaidProtect kvietimas į jūsų serverį ir ką tik sukurtasis.
+- **Pirmiausia trinami seniausi ir mažiausiai naudoti.** 300 dienų senumo niekada nepanaudotas kvietimas ištrinamas gerokai anksčiau nei tokio paties amžiaus kvietimas, panaudotas 50 kartų.
+- **Niekada netrinami:** pasirinktinis URL, jaunesnis nei vienos dienos kvietimas, RaidProtect kvietimas į Jūsų serverį ir ką tik sukurtas kvietimas.
 
 Kiekvienas ištrynimas įrašomas į Discord audito žurnalą. Jei turite serverio [žurnalų](./logs.md) kanalą, RaidProtect jame apibendrina kiekvieną vykdymą: ištrintus kvietimus ir kiek jų lieka virš ribos dėl pakankamai senų kvietimų trūkumo.
 
-:::tip
-Serveris jau viršija pasirinktą ribą? Skydelis tai nurodo: kitą kartą kuriant kvietimą RaidProtect ištrins seniausius ir mažiausiai naudotus, kad grįžtų į ribą.
-:::
+Serveris jau viršija pasirinktą ribą? Skydelis tai nurodo: kitą kartą kuriant kvietimą RaidProtect ištrins seniausius ir mažiausiai naudotus, kad grįžtų žemiau ribos. Be leidimo **Tvarkyti serverį** jis negali ištrinti jokio kvietimo, ir skydelis tai pažymi.
 
-:::warning
-Be leidimo **Tvarkyti serverį** RaidProtect negali ištrinti jokio kvietimo, ir skydelis tai nurodo.
-:::
+</PremiumCard>
 
-## 🛡️ Kvietimų anti-spam {#antispam}
+## <BotIcon name="AntispamWhite" />Kvietimų antispam {#antispam}
 
-Narys, kuris per trumpą laiką sukuria per daug kvietimų, baudžiamas, o antplūdžio kvietimai ištrinami. Nustatymas atidaromas iš `/invites` arba iš anti-spam skiltyje `/settings`: žr. [Kvietimų anti-spam](./anti-spam.mdx#invites).
+Narys per trumpą laiką sukuria daug kvietimų? Antispam gali tuo pasirūpinti. Nustatymas atidaromas iš `/invites` arba iš `/settings` antispam skiltyje.
 
-## 🧹 Kvietimų prune <span className="badge-experiment">Eksperimentas</span> {#prune}
+<FeatureCard icon="AntispamWhite" to="/docs/features/anti-spam#invites">
 
-Prune bandomas keliuose serveriuose. Mygtukas „**Prune**“ po skydeliu vienu metu ištrina kvietimus, atitinkančius **visas** pasirinktas sąlygas:
+Narys, per trumpą laiką sukūręs per daug kvietimų, baudžiamas, o ką tik paeiliui sukurti jo kvietimai ištrinami.
+
+</FeatureCard>
+
+## <BotIcon name="Trash" />Kvietimų prune <span className="badge-experiment">Eksperimentas</span> {#prune}
+
+Prune yra didelis kvietimų valymas. Jis išbandomas keliuose serveriuose. Mygtukas „**Prune**“ po skydeliu vienu metu ištrina kvietimus, atitinkančius **visas** pasirinktas sąlygas:
 
 | Sąlyga | Ką ji palieka |
 |---|---|
@@ -95,12 +105,28 @@ Prune bandomas keliuose serveriuose. Mygtukas „**Prune**“ po skydeliu vienu 
 
 „**Peržiūra**“ suskaičiuoja paveikiamus kvietimus ir parodo kelis iš jų su kūrėju, panaudojimais ir kanalu. Niekas neištrinama, kol nespustelėjote „**Ištrinti kvietimus: N**“. Trynimas tęsiasi, net jei uždarote žinutę: suvestinė atkeliauja į žinutę ir serverio žurnalus. Pasirinktinis URL niekada netrinamas.
 
-| | Nemokama | <span className="badge-premium">Premium</span> |
+| | Nemokama | <PremiumTag /> |
 |---|---|---|
 | Dažnis | Vienas prune per savaitę | Vienas prune per dieną |
 | Kvietimai per prune | Ne daugiau kaip 100: mažiausiai naudoti, tada seniausi | Be apribojimo |
 
 ## Dažniausiai užduodami klausimai {#faq}
+
+### Kiek kvietimų gali turėti Discord serveris?
+
+Daugiausia 1 000. Įvykdykite `/invites`, kad pamatytumėte, kiek jų jau turi Jūsų serveris ir kiek niekada nebuvo panaudoti.
+
+### Kaip sužinoti, kas Discord serveryje pakviečia daugiausia žmonių?
+
+Įvykdykite `/invites` ir pažiūrėkite „**Aktyviausi kūrėjai**“: skiltyje rodomi 3 nariai, atvedę daugiausia žmonių. Taip pat galite juos rūšiuoti pagal sukurtų kvietimų skaičių.
+
+### Kaip sukurti Discord kvietimą, kuris suteikia rolę?
+
+Skiltyje `/invites` paspauskite „**Sukurti kvietimą**“, „**Atvykus suteikiamos rolės**“ pasirinkite roles, tada paspauskite „**Sukurti**“. Rolės su jautriu leidimu atmetamos.
+
+### Kaip ištrinti nereikalingus Discord kvietimus?
+
+Rankiniu būdu, skiltyje Serverio nustatymai > Kvietimai. Su [Premium](/premium) [automatinė riba](#auto-limit) ištrina seniausius ir mažiausiai naudotus kvietimus, kai serveris viršija pasirinktą skaičių.
 
 ### Kas nutinka, kai serveris pasiekia 1 000 kvietimų?
 

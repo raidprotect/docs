@@ -1,250 +1,268 @@
 ---
-title: 管理
-description: "RaidProtect 的管理指令（ban、kick、mute、jail、warn）與集中式的 ModView，協助您的管理人員管理 Discord 伺服器。"
+title: "Discord 管理指令：停權、踢出、禁言"
+sidebar_label: 管理
+description: "RaidProtect 的 Discord 管理指令：停權、踢出、禁言、監禁、警告、清除訊息、備註，以及成員完整檔案。"
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
 
-{/* <ModerationMockup /> : obsolète en 3.5.0 (libellés du sélecteur de sanction et du menu « Ouvrir Modview ») */}
-
 import Icon from "@site/src/components/Icon";
 
-為了方便您的管理人員作業，RaidProtect 內建了非常實用的管理指令，讓您可以直接與 Discord 的原生功能互動，例如使用者的[**停權**](/zh-TW/learn/discord-sanctions)與**踢出**。
+有成員辱罵、洗版或繞過規則：管理員必須快速反應，整個團隊也要知道做了什麼。RaidProtect 的**管理指令**可以警告、禁言、踢出或[停權](/learn/discord-sanctions)您 Discord 伺服器的成員。成員會透過私訊收到原因，處罰則記錄在[處罰紀錄](./sanctions.mdx)與紀錄頻道中。
 
-除了這些動作之外，RaidProtect 還會傳送私訊給被處罰的使用者，向他說明處罰的原因，同時也會記錄在[處罰紀錄](./sanctions.mdx)與伺服器紀錄中，供您追蹤。
+<InBrief>
 
-:::info
-處罰指令（`/ban`、`/kick`、`/mute`、`/jail`、`/warn`……）以及 `/nick`、`/clear` 和 `/slowmode`，[可使用前綴執行](../guides/prefix)。`/modview`、`/note`、`/snipe` 和 `/onduty` 則不行。
-:::
+- <BotIcon name="Sanctions" />**用途**：處罰成員、查看他的檔案，以及清理頻道。
+- <BotIcon name="Support" />**預設值**：受處罰的人會透過私訊收到通知，使用 `--silent` 選項則不會。
+- <BotIcon name="ModView" />**從哪裡開始**：`/modview` 會開啟成員的檔案，並附有處罰他的選單。
 
-:::info
-所有處罰指令都接受 `[--silent]` 選項，用以不透過私訊通知對象。通知用的私訊（踢出、軟停權、暫時停權）包含一個附有伺服器邀請的按鈕。
+</InBrief>
 
-`/ban`、`/tempban`、`/softban`、`/kick`、`/jail` 和 `/tempjail` 也接受 `[--delete-invites]`：處罰執行後，RaidProtect 會[刪除該成員建立的邀請連結](./sanctions.mdx#delete-invites)。未使用此選項時，則由伺服器設定決定。
-:::
+| 您想要… | 指令 |
+|---|---|
+| 查看團隊掌握的成員資料 | `/modview` |
+| 永久或暫時停權 | `/ban` |
+| 刪除被盜帳號的訊息，但不將其趕出 | `/softban` |
+| 踢出成員（他仍可再回來） | `/kick` |
+| 禁止成員發言 | `/mute` |
+| 將成員隔離在一個頻道中 | `/jail` |
+| 警告成員 | `/warn` |
+| 為團隊留下備註 | `/note` |
+| 更改暱稱 | `/nick` |
+| 刪除多則訊息 | `/clear` |
+| 減慢頻道速度 | `/slowmode` |
+| 找回被刪除的訊息 | `/snipe` |
+| 表示自己有空 | `/onduty` |
 
-## 🔍 成員的管理檢視 {#modview}
+## <BotIcon name="SupportsCommand" />指令的共同選項 {#options}
 
-`/modview` 指令會針對某位成員開啟**集中式的管理檢視**，並整合在單一回覆中：
+在本頁的指令中，圓括號 `( )` 內的是必填，方括號 `[ ]` 內的是選填。
 
-- 他的**最近處罰**，以及「**檢視全部處罰**」按鈕；
-- 他的內部**管理備註**，可透過「**編輯**」修改（見 [`/note`](#note)）；
-- 他的**最後一則被刪除的訊息**，以及「**檢視全部已刪除訊息（1 小時內）**」連結（見 [`/snipe`](#snipe)）；
-- 他的**關聯帳號**（如果您的伺服器可使用[多帳號](./alt-accounts.md)），並提供「**管理**」按鈕給有停權權限的管理人員；
+| 選項 | 作用 | 指令 |
+|---|---|---|
+| `(user)` 或 `(member)` | 對象：他的提及或 [ID](../guides/id)。 | 所有針對某人的指令 |
+| `[reason]` | 處罰的理由。 | 所有處罰 |
+| `[--silent]` | 不向對象發送私訊。 | 所有處罰 |
+| `[--delete-invites]` | 處罰生效後，[刪除該成員建立的邀請](./sanctions.mdx#delete-invites)。未使用此選項時，依伺服器設定而定。 | `/ban`、`/tempban`、`/softban`、`/kick`、`/jail` 與 `/tempjail` |
+
+被踢出、軟停權或暫時停權後，私訊中會附有一個按鈕，內含可重新加入伺服器的邀請。
+
+處罰指令（`/ban`、`/kick`、`/mute`、`/jail`、`/warn` 等），以及 `/nick`、`/clear` 和 `/slowmode`，也可以[用前綴使用](../guides/prefix)。`/modview`、`/note`、`/snipe` 和 `/onduty` 則不行。
+
+## <BotIcon name="ModView" />用 ModView 查看成員檔案 {#modview}
+
+處罰之前，先看看團隊對這位成員已經掌握了什麼。`/modview` 會把一切集中在同一則回覆中。
+
+<Command name="/modview (user) [public]" />
+
+<ModerationMockup animate={false} />
+
+檔案包含：
+
+- 他的**最近處罰**，附有「**檢視全部處罰**」按鈕；
+- 他的內部**管理備註**，可用「**編輯**」修改（見 [`/note`](#note)）；
+- 他的**最後一則被刪除的訊息**，附有「**檢視全部已刪除訊息（1 小時內）**」連結（見 [`/snipe`](#snipe)）；
+- 他的**關聯帳號**（若您的伺服器可使用[多重帳號](./alt-accounts.md)功能），並為有權停權的管理員提供「**管理**」按鈕；
 - 「**處罰該使用者**」選單，可立即採取行動。
 
-使用指令：```/modview (user) [public]```
+在個人檔案上按右鍵也能開啟：「**應用程式**」→「**開啟 Modview**」。
 
-將 `(user)` 替換為想要的提及或 ID。
+### 將檔案發布給團隊 {#modview-public}
 
-使用 `[public]` 選項，或檢視下方的「**公開發布**」按鈕，即可[將檢視發布到頻道中](./sanctions.mdx#public)，讓整個團隊查看。檢視會完整發布，包含內部備註、關聯帳號與最後一則被刪除的訊息。按鈕會先開啟確認視窗，接著刪除您的私人副本。
+使用 `[public]` 選項，或檔案下方的「**公開發布**」按鈕，您就能[將檔案發布到頻道中](./sanctions.mdx#public)，讓整個團隊查看。按鈕會先開啟確認視窗，然後刪除您的私人副本。
 
-在發布的檢視上，「**檢視所有處罰**」與「**備註**」按鈕也開放給可以執行 `/sanctions` 或 `/note` 的成員使用。
+發布的是完整的檔案：包含內部備註、關聯帳號與最後一則被刪除的訊息。檔案上的「**檢視全部處罰**」與「**備註**」按鈕，也開放給可以使用 `/sanctions` 或 `/note` 的成員。
 
-:::tip
-也可以透過情境選單使用此指令：在個人檔案上按右鍵 → **應用程式** → **開啟 Modview**。
-:::
+## <BotIcon name="Sanctions" />用右鍵處罰 {#context-menu}
 
-## 🖱️ 透過情境選單處罰 {#context-menu}
+不必輸入指令也能處罰成員：在他的個人檔案上按右鍵，然後選擇「**應用程式**」→「**處罰使用者**」。會開啟一個視窗：
 
-除了斜線指令之外，您也可以直接從成員的個人檔案按右鍵進行處罰：**應用程式** → **處罰使用者**。
-
-接著會開啟一個視窗，讓您填寫：
-- **處罰類型**：要套用的處罰類型（必填）。
-- **時長**：停權、超時或監禁的時長（選填，例如：`1d 2h 30m`）。
+- **處罰類型**：要套用的處罰（必填）。
+- **時長**：用於停權、超時或監禁（選填，例如 `1d 2h 30m`）。
 - **原因**：處罰的理由。
-- **選項**：「**靜默執行此處罰**」不傳送私訊給被處罰的人。「**刪除其邀請連結**」會刪除該成員建立的邀請連結，適用於停權、軟停權、踢出或監禁；未勾選時，由[伺服器設定](./sanctions.mdx#delete-invites)決定。
+- **選項**：
+  - 「**靜默執行此處罰**」不會向受處罰的人發送私訊。
+  - 「**刪除其邀請連結**」會在停權、軟停權、踢出或監禁時，刪除該成員建立的邀請。若不勾選，則依[伺服器設定](./sanctions.mdx#delete-invites)而定。
 
 所提供的類型取決於您對每個指令（`/ban`、`/softban`、`/jail`、`/kick`、`/mute`、`/warn`）的權限，包括 Discord 整合設定中的設定。只有在已設定[監禁角色](./sanctions.mdx#jail)時，才會出現監禁選項。對機器人僅提供停權、軟停權、踢出和禁言（timeout）。
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> 停權使用者 {#ban}
 
-`/ban` 指令讓您禁止某位使用者存取您的伺服器，可永久停權，也可在指定的時間內停權。
+`/ban` 會禁止使用者進入您的伺服器，可以是永久，也可以是指定的時間。
 
-使用指令：```/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+<Command name="/ban (user) [duration] [--delete-messages=時長] [--delete-invites] [--silent] [reason]" />
 
-將 `(user)` 替換為想要的提及或 ID，並將 `[reason]` 替換為處罰的理由。
-
-- `[duration]`：若有填寫，停權就會變成暫時性（與 [`/tempban`](#tempban) 相同）。
-- `[--delete-messages]`：要刪除的歷史訊息時長（例如 `1h`、`1d`、`7d`）。Discord 限制最多只能刪除 7 天。若未使用此選項，則套用[停權時的訊息刪除](./sanctions.mdx#ban-delete)設定值。
-- `[--delete-invites]`：處罰執行後，刪除該成員建立的邀請連結（請參閱[被處罰成員的邀請連結](./sanctions.mdx#delete-invites)）。
-- `[--silent]`：不傳送私訊給對象。
+- `[duration]`：若指定，停權就會變成暫時的，與 [`/tempban`](#tempban) 相同。
+- `[--delete-messages]`：刪除他在所選時間內的近期訊息（例如 `1h`、`1d`、`7d`）。Discord 最多只能刪除 7 天。未使用此選項時，會套用[封鎖時刪除的訊息](./sanctions.mdx#ban-delete)設定。
 
 :::tip
-您可以憑 [Discord ID](../guides/id) 停權使用者，即使他不在線上，或不在您的伺服器上。
+您可以用使用者的 [Discord ID](../guides/id) 停權他，即使他目前不在線上，或不在您的伺服器中。
 :::
 
-### <Icon src="/img/icons/SanctionsBANTemp.svg" alt="icon SanctionsBANTemp" title=":iconSanctionsBANTemp:"/> 暫時停權使用者 {#tempban}
+### 暫時停權使用者 {#tempban}
 
-`/tempban` 指令讓您暫時禁止某位使用者存取您的伺服器。
+`/tempban` 會在指定的 `(duration)` 內禁止使用者進入您的伺服器。
 
-使用指令：```/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+<Command name="/tempban (user) (duration) [--delete-messages=時長] [--delete-invites] [--silent] [reason]" />
 
-將 `(user)` 替換為想要的提及或 ID、`(duration)` 替換為停權的時長，並將 `[reason]` 替換為處罰的理由。`[--delete-messages]` 參數可刪除該成員的歷史訊息（最多 7 天）。
+`[--delete-messages]` 同樣會刪除他的近期訊息，最多 7 天。
 
-### <Icon src="/img/icons/SanctionsSOFTBAN.svg" alt="icon SanctionsSOFTBAN" title=":iconSanctionsSOFTBAN:"/> 軟停權使用者 {#softban}
+### 軟停權使用者 {#softban}
 
-`/softban` 指令會立即先停權再解除停權某位成員。這樣可以**刪除他的歷史訊息**，又不會將他永久逐出伺服器：他可以憑新的邀請回來。
+`/softban` 會先停權成員，再立即解除停權。這會**刪除他的訊息紀錄**，但不會永久將他排除：他可以用新的邀請回來。
 
-使用指令：```/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+<Command name="/softban (member) [--delete-messages=時長] [--delete-invites] [--silent] [reason]" />
 
-將 `(member)` 替換為想要的提及或 ID，並將 `[reason]` 替換為處罰的理由。`[--delete-messages]` 參數可選擇要刪除的訊息時長。
+`[--delete-messages]` 用來選擇要刪除多長時間內的訊息。
 
 :::tip
-軟停權特別適合**被盜帳號**：清除垃圾訊息並釋放帳號，待成員將帳號恢復安全後，不會將他永久逐出。
+軟停權很適合用在**被盜的帳號**：它會刪除該帳號發送的垃圾訊息，等帳號安全之後，成員就可以回來。
 :::
 
-### <Icon src="/img/icons/SanctionsUNBAN.svg" alt="icon SanctionsUNBAN" title=":iconSanctionsUNBAN:"/> 解除使用者停權 {#unban}
+### 解除停權 {#unban}
 
-`/unban` 指令讓您解除先前被停權使用者的停權，使他能夠再次加入您的伺服器。
+`/unban` 會解除使用者的停權，讓他可以再次加入您的伺服器。
 
-使用指令：```/unban (user) [--silent] [reason]```
+<Command name="/unban (user) [--silent] [reason]" />
 
-將 `(user)` 替換為想要的 ID，並將 `[reason]` 替換為解除停權的理由。
+請將 `(user)` 換成他的 [ID](../guides/id)。
 
 ## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> 踢出使用者 {#kick}
 
-`/kick` 指令讓您將成員逐出伺服器，而不將他停權。使用者只要持有有效的邀請，就能再次加入伺服器。
+`/kick` 會將成員踢出您的伺服器，但不停權。只要他有有效的邀請，就可以再回來。
 
-使用指令：```/kick (member) [--delete-invites] [--silent] [reason]```
-
-將 `(member)` 替換為想要的提及或 ID，並將 `[reason]` 替換為處罰的理由。
+<Command name="/kick (member) [--delete-invites] [--silent] [reason]" />
 
 ## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> 超時（或禁言）使用者 {#timeout}
 
-`/mute` 指令讓您暫時限制成員在伺服器上的互動能力。在此期間，成員將無法發送訊息、加表情、加入語音頻道，也無法傳送私訊給其他成員。
+`/mute` 會在一段時間內禁止成員在伺服器上互動。他無法發送訊息、加上反應、加入語音頻道，也無法向其他成員發送私訊。
 
-使用指令：```/mute (member) (duration) [--force-timeout] [--silent] [reason]```
+<Command name="/mute (member) (duration) [--force-timeout] [--silent] [reason]" />
 
-將 `(member)` 替換為想要的提及或 ID、`(duration)` 替換為禁言的時長（例如：`10m`、`1h`、`1d`），並將 `[reason]` 替換為處罰的理由。
+請將 `(duration)` 換成禁言的時長，例如 `10m`、`1h` 或 `1d`。
 
-:::tip
-`[--force-timeout]` 選項（前綴指令中的別名為 `ft`）可以跳過閾值規則，強制使用 Discord 超時，即使已設定禁言角色也一樣。此時時長不得超過 28 天。
+### Discord 超時還是禁言身分組？ {#mute-type}
 
-您可以在 `/settings` 的「**管理**」分頁、「**處罰**」、「**禁言**」那一行中，設定[禁言角色](./sanctions.mdx#mute)與[禁言閾值](./sanctions.mdx#mute-threshold)。超過所設定的閾值後，機器人會自動套用禁言角色，而不是 Discord 超時，讓時長可以超過 28 天。
-:::
+Discord 的超時不能超過 28 天。若要更久，請設定[禁言身分組](./sanctions.mdx#mute)與[禁言門檻](./sanctions.mdx#mute-threshold)：
 
-### <Icon src="/img/icons/SanctionsUNTIMEOUT.svg" alt="icon SanctionsUNTIMEOUT" title=":iconSanctionsUNTIMEOUT:" /> 解除使用者超時 {#untimeout}
+<SettingsPath to={['管理', '處罰', '禁言']} />
 
-`/unmute` 指令讓您立即解除處於超時狀態的成員的限制，使他恢復在伺服器上的所有互動能力。
+超過門檻時，機器人會自動套用禁言身分組，而不是 Discord 的超時。
 
-使用指令：```/unmute (member) [--silent] [reason]```
+`[--force-timeout]` 選項（前綴指令中的別名為 `ft`）會忽略這個門檻，強制使用 Discord 的超時，即使已設定禁言身分組。此時時長不能超過 28 天。
 
-將 `(member)` 替換為想要的提及或 ID，並將 `[reason]` 替換為解除超時的理由。
+### 解除超時 {#untimeout}
+
+`/unmute` 會立即解除超時或禁言成員的限制。他可以恢復在伺服器上的所有互動能力。
+
+<Command name="/unmute (member) [--silent] [reason]" />
 
 ## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> 監禁使用者 {#jail}
 
-`/jail` 指令讓您透過賦予限制性角色來隔離成員。監禁的目的是提供停權以外的替代方案：成員保有對伺服器非常有限的存取權，而不是被完全逐出。
+`/jail` 會給成員一個限制性的身分組，將他隔離。這是停權的替代方案：成員保有極有限的伺服器存取權，而不是被完全排除。他也會從所在的語音頻道中斷線。
 
-使用指令：```/jail (member) [--delete-invites] [--silent] [reason]```
-
-將 `(member)` 替換為想要的提及或 ID，並將 `[reason]` 替換為處罰的理由。
+<Command name="/jail (member) [--delete-invites] [--silent] [reason]" />
 
 :::warning
-必須先透過 `/settings` 設定[監禁角色](./sanctions.mdx#jail)，才能使用此指令。至於自動模組，在未設定監禁角色時，會改用超時。被監禁的成員也會從其語音頻道中斷開連線。
+使用這個指令前，請先在 `/settings` 中設定[監禁身分組](./sanctions.mdx#jail)。自動模組則在沒有設定監禁身分組時，改為套用超時。
 :::
 
-### <Icon src="/img/icons/SanctionsJAILTemp.svg" alt="icon SanctionsJAILTemp" title=":iconSanctionsJAILTemp:" /> 暫時監禁使用者 {#tempjail}
+### 暫時監禁使用者 {#tempjail}
 
-`/tempjail` 指令讓您在指定的時長內暫時監禁成員。
+`/tempjail` 會在指定的 `(duration)` 內監禁成員。
 
-使用指令：```/tempjail (member) (duration) [--delete-invites] [--silent] [reason]```
+<Command name="/tempjail (member) (duration) [--delete-invites] [--silent] [reason]" />
 
-將 `(member)` 替換為想要的提及或 ID、`(duration)` 替換為監禁的時長，並將 `[reason]` 替換為處罰的理由。
+### 釋放使用者 {#unjail}
 
-### <Icon src="/img/icons/SanctionsUNJAIL.svg" alt="icon SanctionsUNJAIL" title=":iconSanctionsUNJAIL:" /> 釋放使用者 {#unjail}
+`/unjail` 會移除成員的監禁身分組，讓他恢復伺服器的一般存取權。
 
-`/unjail` 指令讓您移除成員的監禁角色，使他恢復對伺服器的正常存取。
+<Command name="/unjail (member) [--silent] [reason]" />
 
-使用指令：```/unjail (member) [--silent] [reason]```
-
-將 `(member)` 替換為想要的提及或 ID，並將 `[reason]` 替換為釋放的理由。
-
-處於隔離狀態的成員（帳號最短註冊時長、Discord 隔離）並非被監禁：`/unjail` 會拒絕執行，並說明如何解除其隔離。
+處於隔離狀態的成員（帳號最低年齡、Discord 隔離）並不在監禁中：`/unjail` 會拒絕處理，並說明如何解除他的隔離。
 
 ## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> 警告使用者 {#warn}
 
-`/warn` 指令讓您透過機器人傳送的私訊，正式警告成員。
+`/warn` 會由機器人發送私訊，正式警告成員。
 
-使用指令：```/warn (member) [--silent] [reason]```
+<Command name="/warn (member) [--silent] [reason]" />
 
-將 `(member)` 替換為想要的提及或 ID，並將 `[reason]` 替換為警告的理由。
+若希望多次警告之後自動施加更重的處罰，請啟用[處罰升級](./sanctions.mdx#escalation)。
 
-## 📝 管理備註 {#note}
+## <BotIcon name="Custom" />管理備註 {#note}
 
-`/note` 指令可以新增或編輯成員的**內部管理備註**，無需經過 [`/modview`](#modview)。備註僅管理人員看得到。
+`/note` 可以新增或修改成員的**內部管理備註**，不必經過 [`/modview`](#modview)。只有管理員看得到。
 
-使用指令：```/note (user)```
+<Command name="/note (user)" />
 
-將 `(user)` 替換為想要的提及或 ID。會開啟一個視窗，供您輸入或編輯備註，最多 300 個字元。備註的新增、編輯與刪除都會記錄在[管理紀錄](#logs)中。
+會開啟一個視窗讓您撰寫備註，最多 300 個字元。新增、修改與刪除備註都會記錄在[管理紀錄](#logs)中。
 
-## 🏷️ 變更成員暱稱 {#nick}
+## <BotIcon name="ID" />更改成員的暱稱 {#nick}
 
-`/nick` 指令讓您修改成員在伺服器上的暱稱，或將其重設。
+`/nick` 會修改成員在伺服器上的暱稱，或將它重設。
 
-使用指令：```/nick (member) [pseudo]```
+<Command name="/nick (member) [pseudo]" />
 
-將 `(member)` 替換為想要的提及或 ID。`[pseudo]` 參數是要套用的新暱稱（最多 32 個字元）。若省略，則會重設成員的暱稱。
+`[pseudo]` 是新的暱稱，最多 32 個字元。不填的話，成員的暱稱會被重設。
 
-:::info
-此指令需要 Discord 的**管理暱稱**權限，並且也可透過別名 `nickname`、`rename` 和 `setnick` 作為[前綴指令](../guides/prefix)使用。變更會記錄在伺服器紀錄中。
-:::
+變更會記錄在伺服器紀錄中。使用[前綴指令](../guides/prefix)時，別名 `nickname`、`rename` 和 `setnick` 也可使用。
 
-## 🧹 刪除一批訊息 {#clear}
+## <BotIcon name="Trash" />一次刪除多則訊息 {#clear}
 
-`/clear` 指令讓您快速刪除文字頻道中一定數量的訊息。您可以指定使用者，只刪除他的訊息。
+`/clear` 可以一次刪除文字頻道中的多則訊息。
 
-使用指令：```/clear (amount) [user]```
+<Command name="/clear (amount) [user]" />
 
-將 `(amount)` 替換為您想刪除的訊息數量（2 到 100）。加上 `[user]`（使用提及或 ID），可只針對該使用者在頻道中的訊息。使用前綴時，此指令也可用別名 `clean`。
+- `(amount)`：要刪除的訊息數量，從 2 到 100。
+- `[user]`：只刪除該使用者在頻道中的訊息。
 
-## 🕒 在頻道中啟用慢速模式 {#slowmode}
+使用前綴時，這個指令也接受別名 `clean`。
 
-`/slowmode` 指令讓您啟用或修改頻道的慢速模式，以限制使用者發送訊息的頻率。
+## <BotIcon name="Time" />在頻道中啟用慢速模式 {#slowmode}
 
-使用指令：```/slowmode (delay) [duration] [channel] [reason] [--silent]```
+`/slowmode` 會啟用或修改頻道的慢速模式：每位成員在兩則訊息之間必須等待一段時間。
 
-- 將 `(delay)` 替換為每則訊息之間想要的間隔（例如：`5s`、`1m`、`10m`、`1h`，最長 6 小時；`0` 表示停用）。
-- 加上 `[duration]`，可在該時間後自動停用慢速模式（例如 `30m`、`2h`）。
-- 如果想將慢速模式套用到您輸入指令的頻道以外的其他頻道，請加上 `[channel]`。
-- 加上 `--silent` 即不在頻道中發布任何公告。
-- 加上 `[reason]` 以說明理由，該理由會記錄在伺服器紀錄中。
+<Command name="/slowmode (delay) [duration] [channel] [reason] [--silent]" />
 
-## 🕵️ 找回已刪除的訊息 {#snipe}
+- `(delay)`：兩則訊息之間的等待時間，例如 `5s`、`1m`、`10m` 或 `1h`，最長 6 小時。`0` 表示停用慢速模式。
+- `[duration]`：經過這段時間後自動停用慢速模式，例如 `30m` 或 `2h`。
+- `[channel]`：將慢速模式套用到您輸入指令之外的其他頻道。
+- `[reason]`：理由，會記錄在伺服器紀錄中。
+- `[--silent]`：不在頻道中公告。
 
-`/snipe` 指令會逐頁顯示頻道中**被刪除的訊息**，由最新到最舊。它能回溯的範圍與[記憶體中的訊息](./logs.md#cache)相同：免費版 **30 分鐘**，[Premium](/zh-TW/premium) 版 **24 小時**。`/modview` 的 snipe 部分採用相同的時間窗。
+## <BotIcon name="Search" />找回被刪除的訊息 {#snipe}
 
-使用指令：```/snipe [user] [--channel=#channel]```
+`/snipe` 會依頁面顯示頻道中的**已刪除訊息**，由新到舊排列。
 
-- 不帶參數：顯示目前頻道中被刪除的訊息。
-- 帶有 `[user]`：僅顯示該使用者被刪除的訊息。
-- 帶有 `[--channel]`：在您輸入指令的頻道以外的其他頻道中搜尋。
+<Command name="/snipe [user] [--channel=#頻道]" />
 
-在回覆中，您可以**處罰某則訊息的作者**。此回覆僅您自己看得到。
+- **不帶選項**：您所在頻道中被刪除的訊息。
+- **`[user]`**：只顯示該使用者被刪除的訊息。
+- **`[--channel]`**：搜尋您輸入指令之外的其他頻道。
 
-:::warning
-`/snipe` 只看得到 RaidProtect 在記憶體中保留的訊息，時間為 30 分鐘（[Premium](/zh-TW/premium) 為 24 小時）。只有在啟用「**訊息快取**」（`/settings`、「**工具**」分頁，預設為停用），或 [Antispam](./anti-spam.mdx) 或[檢舉](./reports.md)處於啟用狀態（這會自動啟用它）時，才會保留這些訊息：此時使用 `/snipe` 會將該設定記錄下來，即使之後關閉 Antispam 與檢舉，它仍會保持啟用。否則，指令會說明訊息快取已停用，並向管理員（或在套用整合權限時，向獲准使用 `/settings` 的成員）提議啟用它。
-:::
+在只有您看得到的回覆中，您可以**處罰訊息的作者**。
 
-啟用訊息快取：
+### 啟用訊息快取 {#snipe-cache}
 
-1. 使用 [`/settings` 指令](../setup.md#settings)。
-2. 開啟「**工具**」分頁。
-3. 點擊「**訊息快取**」旁的「**啟用**」。
+`/snipe` 只看得到 [RaidProtect 保留在記憶體中的訊息](./logs.md#cache)：保留 **30 分鐘**，或 <PremiumTag /> 的 **24 小時**。`/modview` 的 snipe 部分採用相同的時長。這些訊息絕不會寫入資料庫，您也可以用 `/privacy` 指令查看 RaidProtect 在您的伺服器上保留了什麼。
 
-:::info
-這些訊息會在記憶體中保留 30 分鐘（[Premium](/zh-TW/premium) 為 24 小時），且絕不會寫入資料庫。`/privacy` 指令會顯示 RaidProtect 在您伺服器上保留的資料。
-:::
+若要保留這些訊息，請啟用訊息快取（預設為停用）：
 
-## 🟢 在勤角色 {#onduty}
+<SettingsPath to={['工具', '訊息快取']} />
 
-**在勤角色**讓您的管理人員表明自己有空：透過 `/onduty` 指令，每個人都可以切換為在勤或離勤，我們會新增或移除所設定的角色。
+點擊該設定旁的「**啟用**」。如果 [Antispam](./anti-spam.mdx) 或[檢舉](./reports.md)已啟用，快取本來就會自動運作：此時使用 `/snipe` 會儲存這項設定，即使之後 Antispam 與檢舉被關閉，它仍會保持啟用。
 
-使用指令：```/onduty```
+快取停用時，`/snipe` 會告知這一點，並向管理員，或在套用整合權限時向有權使用 `/settings` 的成員提供啟用的選項。
 
-此回覆僅您自己看得到。[工作人員面板（`/display staff`）](./display.mdx#staff)的「**在勤**」按鈕也有相同的效果。
+## <BotIcon name="Success" />在勤角色 {#onduty}
+
+**在勤角色**讓您的管理員可以表示自己有空。使用 `/onduty`，每個人都能切換為在勤或離勤，我們會新增或移除所設定的角色。
+
+<Command name="/onduty" />
+
+回覆只有您看得到。[團隊面板（`/display staff`）](./display.mdx#staff)上的「**在勤**」按鈕也有相同作用。
 
 ### 設定在勤角色 {#onduty-config}
 
@@ -255,35 +273,64 @@ import Icon from "@site/src/components/Icon";
 
 <Settings start="onduty" />
 
+RaidProtect 必須擁有 **管理角色** 權限，且其身分組要位於在勤角色之上，並能修改該角色。
+
 :::warning
-在勤角色是由您的管理人員自助取得的：它不得帶有任何敏感權限。我們會拒絕擁有以下權限的角色：管理員、管理伺服器、管理角色、管理頻道、管理 Webhook、管理訊息、管理討論串、管理表情符號與貼圖、管理活動、踢出成員或停權成員。RaidProtect 也必須擁有**管理角色**權限，且其角色須位於在勤角色之上。出現錯誤訊息時，其下方的「**移除這些權限**」按鈕會替您從該角色中移除它們：需要**管理角色**權限，且您的角色位階要高於該角色，並且您無法移除自己沒有的權限。RaidProtect 也必須能夠修改該角色。
+管理員是自行取得這個角色的：它不能帶有任何敏感權限。若角色擁有管理員、管理伺服器、管理角色、管理頻道、管理 Webhook、管理訊息、管理討論串、管理表情符號與貼圖、管理活動、踢出成員或停權成員，我們會拒絕它。
+
+錯誤訊息下方的「**移除這些權限**」按鈕會代您從角色中移除它們。這需要 **管理角色** 權限，以及高於該角色的身分組，而且您不能移除自己沒有的權限。
 :::
 
-## 📋 管理紀錄 {#logs}
+## <BotIcon name="Logs" />管理紀錄 {#logs}
 
-預設情況下，管理紀錄會發送到 RaidProtect 的一般紀錄頻道。您可以設定專用的紀錄頻道，將管理動作與其他紀錄分開。
+預設情況下，管理紀錄會進入 RaidProtect 的一般紀錄頻道。您可以為它們指定專屬頻道，與其他紀錄分開。
 
-1. 使用 [`/settings` 指令](../setup.md#settings)。
-2. 開啟「**工具**」分頁。
-3. 點擊「**RaidProtect 紀錄**」旁的「**設定**」。
-4. 在「**管理**」選單中，選擇要發送管理紀錄的頻道，或使用「**幫我建立一個**」按鈕。
+<SettingsPath to={['工具', 'RaidProtect 紀錄', '管理']} />
+
+在「**管理**」選單中選擇頻道，或使用「**幫我建立一個**」按鈕。
 
 <Settings start="logs" />
 
-「**RaidProtect 紀錄**」畫面整合了三個頻道：「**一般**」、「**管理**」和「**驗證碼**」。「**管理**」或「**驗證碼**」頻道若留空，其紀錄會轉送到一般頻道。「**被動管理紀錄**」開關決定 RaidProtect 是否也記錄不經過機器人所執行的動作。頻道、身分組、成員、訊息與語音則有各自的[伺服器紀錄](./logs.md)，在「**管理**」分頁中設定。
+「**RaidProtect 紀錄**」畫面集中了三個頻道：「**一般**」、「**管理**」與「**驗證碼**」。「**管理**」或「**驗證碼**」頻道留空時，它們的紀錄會送往一般頻道。「**被動管理紀錄**」開關決定 RaidProtect 是否也記錄不經由機器人執行的操作。
 
-從 `/settings` 修改的每個設定，也會在「**一般**」紀錄頻道留下記錄：「@管理員 修改了 **模組 › 選項**：修改前 → 修改後。」涵蓋的設定包括驗證碼、Antispam、Anti-raid、ScamLens 與圖片清單、其他伺服器、HoneyPot、預防性慢速模式、最短註冊時長、處罰、重複帳號、透明度摘要、時區與訊息快取等。由 RaidProtect 自動停用的設定會標註「自動」。若值沒有改變，則不會寫入任何內容。
+頻道、身分組、成員、訊息與語音有各自的[伺服器紀錄](./logs.md)，在「**管理**」分頁中設定。
+
+### 追蹤設定變更 {#settings-logs}
+
+每個從 `/settings` 修改的設定，也會在「**一般**」紀錄頻道中留下記錄：「@管理員 修改了 **模組 › 選項**：之前 → 之後。」RaidProtect 自動關閉的設定會標註為「自動」。如果數值沒有改變，就不會寫入任何內容。
+
+涵蓋的項目包括驗證碼、Antispam、防突襲、ScamLens 與圖片清單、其他伺服器、HoneyPot、預防性慢速模式、最低年齡、處罰、多重帳號、透明度摘要、時區與訊息快取。
 
 ## 常見問題 {#faq}
 
+### Discord 上的停權、踢出與禁言有什麼差別？
+
+**停權**會禁止進入伺服器，可以是永久，也可以是指定的時間。**踢出**會將成員趕出去，但只要他有有效的邀請就能回來。**禁言**則讓成員留在伺服器，但在一段時間內不能發言、加上反應或加入語音頻道。
+
+### 如何在 Discord 暫時停權某人？
+
+使用 `/tempban` 並指定對象與時長（例如 `1d` 代表一天），或在 `/ban` 加上時長。發送給成員的私訊中會附有一個按鈕，內含可回來的邀請。
+
+### 如何在 Discord 一次刪除多則訊息？
+
+使用 `/clear`，後面接要刪除的訊息數量，從 2 到 100。加上使用者，就只會刪除他在頻道中的訊息。
+
+### 如何查看 Discord 上被刪除的訊息？
+
+在該頻道執行 [`/snipe`](#snipe)。訊息在被刪除之前必須已被 RaidProtect 保留在記憶體中：為此請啟用[訊息快取](#snipe-cache)。
+
+### RaidProtect 的管理指令是免費的嗎？
+
+是的。`/ban`、`/kick`、`/mute`、`/jail`、`/warn` 以及本頁其他指令都是免費的。使用 [Premium](/premium)，`/snipe` 可追溯到 24 小時（而非 30 分鐘），被處罰成員的邀請也能自動刪除。
+
 ### 為什麼 /snipe 找不到任何訊息？
 
-只有在 `/settings` 的「**工具**」分頁中啟用了訊息快取，或 Antispam 或檢舉處於啟用狀態時，RaidProtect 才會在記憶體中保留訊息。且只能取得最近 30 分鐘內的訊息，搭配 [Premium](/zh-TW/premium) 則為 24 小時。
+只有在 `/settings` 的「**工具**」分頁中啟用了訊息快取，或 Antispam 或檢舉處於啟用狀態時，RaidProtect 才會在記憶體中保留訊息。且只能取得最近 30 分鐘內的訊息，搭配 [Premium](/premium) 則為 24 小時。
 
 ### 使用 /onduty 需要什麼權限？
 
 預設為**管理訊息**權限。您可以在 Discord 的整合設定中調整。管理員必須先在 `/settings` 的「**工具**」分頁中設定在勤角色。
 
-### 我可以停權不在我伺服器上的使用者嗎？
+### 可以停權不在我伺服器上的使用者嗎？
 
 可以，使用 `/ban` 並搭配其 [Discord ID](../guides/id)。

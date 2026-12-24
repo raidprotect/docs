@@ -1,77 +1,71 @@
 ---
-title: Processo di benvenuto e Captcha
-description: "Configura il processo di benvenuto di Discord perché il captcha di RaidProtect funzioni: rendi il canale di verifica visibile ai nuovi membri."
+title: "Benvenuto Discord e captcha: farli funzionare insieme"
+sidebar_label: Processo di benvenuto e Captcha
+description: "Il canale di verifica è invisibile ai nuovi membri? Imposta il Processo di benvenuto di Discord perché possano superare il captcha."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Se il canale `#verifica` non è visibile per impostazione predefinita ai nuovi membri, questi non possono superare il [captcha](../features/captcha.md) e restano bloccati. Questa guida riguarda il **Processo di benvenuto di Discord** (Impostazioni del server > Processo di benvenuto). Per il messaggio di benvenuto e i ruoli automatici di RaidProtect, consulta la pagina [Arrivi e benvenuto](../features/onboarding.md).
+Il **Processo di benvenuto** di Discord sceglie i canali che i nuovi membri vedono. Se `#verifica` non ne fa parte, non trovano il [captcha](../features/captcha.md) e restano bloccati all'ingresso. Nella maggior parte dei casi RaidProtect risolve il problema per te: inizia dal passaggio 1.
 
-Nella maggior parte dei casi, RaidProtect corregge il problema per te: inizia dal passaggio 1.
+Il Processo di benvenuto si trova in **Impostazioni server** > **Processo di benvenuto**. Per il messaggio di benvenuto e i ruoli automatici di RaidProtect, consulta piuttosto la pagina [Arrivi e benvenuto](../features/onboarding.md).
 
-## 1️⃣ Lasciare che RaidProtect corregga {#auto-fix}
+## <BotIcon name="Settings" />Passaggio 1: lascia che RaidProtect corregga {#auto-fix}
 
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Arrivi**”.
 3. Clicca su “**Configurare**” accanto a “**Captcha**”.
 4. Se un riquadro segnala che il canale di verifica **non è visibile per impostazione predefinita**, clicca su:
-   - “**Sposta in** _categoria_” per collocare il canale in una categoria già visibile ai nuovi membri;
-   - oppure “**Crea una nuova categoria**” perché creiamo una categoria “Benvenuto” aggiunta ai canali predefiniti.
+   - “**Sposta in** _categoria_” per mettere il canale in una categoria già visibile ai nuovi membri;
+   - oppure “**Crea una nuova categoria**” perché creiamo noi una categoria «Benvenuto» aggiunta ai canali predefiniti.
 
-I permessi del canale vengono conservati durante lo spostamento.
+Il canale mantiene i suoi permessi quando viene spostato.
 
 <Settings start="captcha" />
 
-:::tip
-La stessa schermata segnala le **falle** del ruolo `@Non verificato`: ruoli assegnati dal Processo di benvenuto di Discord che aggirano la verifica, canali ancora visibili ai membri in verifica. Il pulsante “**Correggi**” chiude i canali interessati. Vedi gli [avvisi della schermata Captcha](../features/captcha.md#alerts).
-:::
+La stessa schermata segnala le **falle** del ruolo `@Non verificato`: un ruolo assegnato dal Processo di benvenuto che aggira la verifica, o un canale ancora visibile ai membri in verifica. Il pulsante “**Correggi**” chiude i canali interessati. Vedi gli [avvisi della schermata Captcha](../features/captcha.md#alerts).
 
-## 2️⃣ Verificare i permessi del canale {#permissions}
+## <BotIcon name="Key" />Passaggio 2: verifica i permessi del canale {#permissions}
 
 RaidProtect imposta da solo i permessi del canale `#verifica` e del ruolo `@Non verificato`. Se li hai modificati, verificali:
 
-1. Apri le impostazioni del canale `#verifica` (clic destro > **Modifica canale**).
-2. Nella scheda **Permessi**:
-   - Assicurati che `@everyone` **non abbia** il permesso di vedere il canale.
-   - Verifica che il ruolo `@Non verificato` **abbia** il permesso di **vedere il canale** e **leggere la cronologia dei messaggi**.
-   - `@Non verificato` **non deve** poter inviare messaggi: la verifica si fa con il pulsante “**Verifica**”.
+1. Fai clic destro sul canale `#verifica`, poi clicca su “**Modifica canale**”.
+2. Apri la scheda “**Permessi**” e verifica che:
+   - `@everyone` **non abbia** il permesso di vedere il canale;
+   - `@Non verificato` **abbia** i permessi **vedere il canale** e **leggere la cronologia dei messaggi**;
+   - `@Non verificato` **non possa** inviare messaggi. È normale: la verifica avviene con il pulsante “**Verifica**”.
 
-## 3️⃣ Verificare la categoria di benvenuto {#default-category}
+## <BotIcon name="ChannelText" />Passaggio 3: verifica i canali predefiniti {#default-category}
 
-Se preferisci correggere a mano:
+Se preferisci correggere a mano, senza il passaggio 1:
 
-1. Vai in **Impostazioni del server** > **Processo di benvenuto**.
-2. Nella sezione **Canali predefiniti**, verifica che la categoria contenente `#verifica` sia spuntata come visibile ai nuovi membri.
-3. Se necessario, sposta `#verifica` in una categoria spuntata.
+1. Apri **Impostazioni server** > **Processo di benvenuto**.
+2. Nella sezione **Canali predefiniti**, verifica che la categoria che contiene `#verifica` sia spuntata.
+3. Se non lo è, spuntala o sposta `#verifica` in una categoria spuntata.
 4. Salva le modifiche.
 
 ![Screenshot della verifica della categoria di benvenuto](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-welcome-category.webp)
 
-## 4️⃣ Aggiornare la configurazione in RaidProtect {#refresh-config}
+## <BotIcon name="Refresh" />Passaggio 4: rilancia la verifica in RaidProtect {#refresh-config}
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Arrivi**”.
-3. Clicca su “**Configurare**” accanto a “**Captcha**”.
-4. Se è ancora mostrato un riquadro, clicca su “**Aggiornare**” per rilanciare la verifica. Quando il riquadro scompare, il captcha funziona correttamente.
+<SettingsPath to={['Arrivi', 'Captcha']} />
 
-## 5️⃣ Provare con un account di test {#test-account}
+Se un riquadro è ancora mostrato, clicca su “**Aggiorna**”. Quando il riquadro scompare, il captcha funziona correttamente.
 
-Per confermare che tutto sia configurato bene:
+## <BotIcon name="User" />Passaggio 5: prova con un altro account {#test-account}
 
 1. Unisciti al server con un altro account Discord.
 2. Verifica che il canale `#verifica` sia visibile all'arrivo.
-3. Clicca su “**Verifica**” e poi risolvi il puzzle.
-4. Una volta verificato, l'account dovrebbe avere accesso agli altri canali.
+3. Clicca su “**Verifica**”, poi risolvi il puzzle.
+4. Verifica che l'account abbia ora accesso agli altri canali.
 
-## 🛠️ Problemi frequenti e soluzioni {#common-issues}
+## <BotIcon name="Warning" />Problemi frequenti e soluzioni {#common-issues}
 
 | Problema | Soluzione |
 |---------|----------|
-| 🔴 Il canale `#verifica` resta invisibile | Clicca su “**Sposta in** _categoria_” nella schermata Captcha, oppure metti il canale in una **categoria spuntata** del benvenuto Discord. |
-| 🚫 Il ruolo `@Non verificato` non può scrivere | Normale: il membro clicca su “**Verifica**”. |
-| 🔓 Un membro non verificato vede altri canali | Clicca su “**Correggi**” nel riquadro di falla della schermata Captcha, e togli i ruoli che il Processo di benvenuto Discord assegna all'arrivo. |
-| ❌ Il Captcha non funziona dopo una modifica | Clicca su “**Aggiornare**” nella schermata Captcha (scheda “**Arrivi**” di `/settings`). |
+| Il canale `#verifica` resta invisibile | Clicca su “**Sposta in** _categoria_” nella schermata Captcha, oppure metti il canale in una **categoria spuntata** del Processo di benvenuto. |
+| Il ruolo `@Non verificato` non può scrivere | È normale: il membro clicca su “**Verifica**”. |
+| Un membro non verificato vede altri canali | Clicca su “**Correggi**” nel riquadro di falla della schermata Captcha, e togli i ruoli che il Processo di benvenuto assegna all'arrivo. |
+| Il captcha non funziona dopo una modifica | Clicca su “**Aggiorna**” nella schermata Captcha. |
 
----
-
-✅ Seguendo questi passaggi, il tuo sistema di verifica sarà pienamente operativo per accogliere i membri in sicurezza e bloccare efficacemente bot o raid.
+Per gli altri problemi di captcha, consulta i [malfunzionamenti](./malfunctions.md#captcha).

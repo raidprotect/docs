@@ -1,54 +1,68 @@
 ---
-title: Tài khoản phụ
-description: "Tài khoản phụ của RaidProtect liên kết các tài khoản của cùng một người trên máy chủ Discord của bạn: cấm một tài khoản là cấm các tài khoản còn lại, không thể né tránh."
+title: "Tài khoản phụ Discord: phát hiện và xử phạt"
+sidebar_label: Tài khoản phụ
+description: "Phát hiện tài khoản phụ trên máy chủ Discord, liên kết chúng bằng /alt và chặn thành viên bị cấm quay lại bằng một tài khoản khác."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-**Tài khoản phụ** cho phép đội ngũ của bạn khai báo rằng nhiều tài khoản Discord thuộc về cùng một người. Khi đó [hình phạt](./sanctions.mdx) của tài khoản này được mở rộng sang các tài khoản kia: một thành viên bị cấm sẽ không thể quay lại bằng tài khoản thứ hai để né tránh hình phạt.
+Bạn cấm một thành viên khỏi máy chủ Discord, vậy mà hôm sau họ quay lại bằng một tài khoản khác. Tính năng **tài khoản phụ** của RaidProtect cho phép đội ngũ của bạn khai báo rằng nhiều tài khoản thuộc về cùng một người. [Hình phạt](./sanctions.mdx) của tài khoản này sẽ lan sang các tài khoản còn lại.
 
 <ExperimentCard title="Identity Update">
 
-Tài khoản phụ thuộc **Identity Update**, đang trong giai đoạn thử nghiệm và đã có sẵn ở dạng beta.
+**Identity Update** là một thử nghiệm dành riêng cho máy chủ <PremiumTag />.
 
 </ExperimentCard>
 
-## ❓ Cách hoạt động {#working}
+<InBrief>
 
-- **Một nhóm cho mỗi người**: một nhóm tập hợp các tài khoản mà đội ngũ của bạn coi là cùng một người. Các nhóm là riêng của máy chủ bạn: không có gì được chia sẻ với các máy chủ khác.
-- **Hình phạt dùng chung** ([Premium](/vi/premium)): cấm, đuổi, mute, jail và timeout được mở rộng sang các tài khoản khác trong nhóm, theo [chế độ](#modes) bạn chọn cho từng hình phạt. Hình phạt vẫn mang tên tài khoản bị nhắm đến, các tài khoản khác nhận trạng thái của nó. Hình phạt không bao giờ được mở rộng sang các tài khoản kiểm duyệt máy chủ (quản trị viên, quản lý máy chủ, cấm, đuổi hoặc timeout thành viên), chủ sở hữu máy chủ hay bot. Không có Premium, các tài khoản vẫn liên kết và xem được, nhưng không có hình phạt nào được mở rộng: khi đó nhật ký hình phạt nêu các tài khoản khác của thành viên.
-- **Gỡ chung**: gỡ hình phạt của một tài khoản bất kỳ sẽ gỡ cho tất cả, dù có hay không có Premium.
+- <BotIcon name="User" />**Công dụng:** liên kết các tài khoản của cùng một người, để họ không né được hình phạt.
+- <BotIcon name="Alert" />**Mặc định:** ở captcha, nếu có khả năng là tài khoản phụ, đội ngũ của bạn sẽ được cảnh báo. Bot chỉ tự liên kết các tài khoản có độ tin cậy “**Cao**”.
+- <BotIcon name="Settings" />**Nơi thiết lập:** <SettingsPath to={['Kiểm duyệt', 'Tài khoản phụ']} />
+
+</InBrief>
+
+## <BotIcon name="User" />Tài khoản phụ hoạt động thế nào? {#working}
+
+Một **nhóm** gồm các tài khoản mà đội ngũ của bạn coi là cùng một người. Nhóm chỉ thuộc về máy chủ của bạn, không chia sẻ với máy chủ nào khác. Một tài khoản vào nhóm bằng hai cách:
+
+- **Do đội ngũ của bạn**, bằng [lệnh `/alt`](#alt).
+- **Qua captcha**: [Activity của captcha](./captcha.md#activity-alts) có thể tự liên kết hai tài khoản chắc chắn là cùng một người, hoặc [cảnh báo đội ngũ](#alerts) khi nghi có liên kết. Nó dựa vào thiết bị, [không bao giờ dựa vào địa chỉ IP](#ip).
+
+Sau khi các tài khoản được liên kết:
+
+- **Hình phạt dùng chung** <PremiumTag />: cấm, đuổi, mute, jail và timeout lan sang các tài khoản khác trong nhóm, theo [chế độ](#modes) bạn chọn cho từng hình phạt. Hình phạt vẫn mang tên tài khoản bị nhắm đến, các tài khoản còn lại chỉ nhận trạng thái của nó. Timeout và mute do AutoMod của Discord đặt cũng lan sang.
+- **Gỡ chung**: gỡ hình phạt của bất kỳ tài khoản nào cũng gỡ cho tất cả.
 - **Tìm kiếm theo nhóm**: [tìm kiếm hình phạt](./sanctions.mdx#search) của một tài khoản cũng hiển thị hình phạt của các tài khoản khác trong nhóm.
-- **AutoMod của Discord**: các timeout và mute do AutoMod của Discord áp dụng cũng được mở rộng sang các tài khoản liên kết.
-- **Được captcha phát hiện**: [Activity của captcha](./captcha.md#activity-alts) có thể tự liên kết hai tài khoản mà nó chắc chắn là cùng một người, hoặc [cảnh báo đội ngũ của bạn](#alerts) về một liên kết có thể. Nó dựa vào thiết bị, [không bao giờ dựa vào địa chỉ IP](#ip).
 - **Nhật ký**: các liên kết, việc gỡ và thay đổi tài khoản chính được ghi lại trong [nhật ký kiểm duyệt](./moderation.mdx#logs). Nhật ký của một hình phạt nêu các tài khoản liên kết kèm tên người dùng của chúng và, ở định dạng embed, có một nút “**Tài khoản liên kết**” mở bảng `/alt` của thành viên bị xử phạt.
 
-**Giới hạn:** không có giới hạn về số tài khoản trong mỗi nhóm lẫn số lượng nhóm. Một hình phạt được mở rộng sang **10 tài khoản liên kết** cùng lúc: các tài khoản tiếp theo bị xử phạt ở tin nhắn kế tiếp hoặc khi họ xuất hiện, và nút bên dưới hình phạt xử phạt họ ngay lập tức.
+Hình phạt **không bao giờ** lan sang các tài khoản đang kiểm duyệt máy chủ (quản trị viên, quản lý máy chủ, cấm, đuổi hoặc timeout thành viên), chủ máy chủ và bot.
 
-## 🔗 Liên kết tài khoản với /alt {#alt}
+**Giới hạn:** không giới hạn số tài khoản trong một nhóm hay số nhóm. Một hình phạt lan sang tối đa **10 tài khoản liên kết** cùng lúc. Các tài khoản còn lại bị xử phạt khi họ nhắn tin hoặc tham gia máy chủ, và nút bên dưới hình phạt sẽ xử phạt họ ngay.
 
-Dùng lệnh: ```/alt [thanhvien] [khac]```
+## <BotIcon name="Invite" />Liên kết tài khoản bằng /alt {#alt}
 
-- Không có tùy chọn: hiển thị danh sách các nhóm tài khoản liên kết của máy chủ. Nút “**Liên kết hai tài khoản**” ở đó liên kết hai thành viên của máy chủ, hoặc hai tài khoản vắng mặt bằng ID của họ.
-- Với `[thanhvien]`: hiển thị nhóm của tài khoản đó, hoặc riêng tài khoản đó nếu nó chưa liên kết với tài khoản nào khác. Mỗi tài khoản xuất hiện kèm trạng thái (bị cấm khỏi máy chủ, đang trên máy chủ, không trên máy chủ, đang bị cách ly), tài khoản chính ở đầu.
-- Với `[thanhvien]` và `[khac]`: liên kết trực tiếp hai tài khoản, được khai báo là cùng một người.
+<Command name="/alt [thanhvien] [khac]" />
 
-Nếu một trong các tài khoản của nhóm đã bị cấm ([Premium](/vi/premium)), các tài khoản liên kết dùng chung một lệnh cấm: RaidProtect đề xuất bạn “**Cấm cả nhóm**” để cấm luôn các tài khoản khác, “**Gỡ lệnh cấm**” của tài khoản bị cấm cho tất cả, hoặc quyết định “**Để sau**”.
+- **Không có tùy chọn**, lệnh hiển thị danh sách các nhóm tài khoản liên kết của máy chủ. Nút “**Liên kết hai tài khoản**” ở đó liên kết hai thành viên của máy chủ, hoặc hai tài khoản không có mặt bằng ID của chúng.
+- **Với `[thanhvien]`**, lệnh hiển thị nhóm của tài khoản đó, hoặc riêng tài khoản đó nếu chưa liên kết với tài khoản nào. Mỗi tài khoản hiện kèm trạng thái (bị cấm khỏi máy chủ, trong máy chủ, không trong máy chủ, bị cách ly), tài khoản chính đứng đầu.
+- **Với `[thanhvien]` và `[khac]`**, lệnh liên kết thẳng hai tài khoản, được khai báo là cùng một người.
 
-Hãy thay `[thanhvien]` và `[khac]` bằng lượt nhắc đến hoặc [ID](../guides/id.mdx) của các tài khoản mong muốn. Không thể liên kết bot.
+Thay `[thanhvien]` và `[khac]` bằng lượt đề cập hoặc [ID](../guides/id.mdx) của các tài khoản bạn muốn. Không thể liên kết bot. Các nút của `/alt` cần cùng quyền với lệnh.
 
-Từ bảng điều khiển của một nhóm:
+Nếu một tài khoản trong nhóm đã bị cấm, các tài khoản liên kết dùng chung lệnh cấm đó <PremiumTag />. RaidProtect sẽ đề xuất “**Cấm cả nhóm**” các tài khoản khác, “**Gỡ lệnh cấm**” của tài khoản bị cấm cho tất cả, hoặc chọn “**Để sau**”.
 
-- “**Liên kết thành viên**” thêm một tài khoản vào nhóm: một thành viên của máy chủ, hoặc ID Discord của một tài khoản không có trên máy chủ.
-- Mỗi tài khoản có menu “...” riêng: “**Tài khoản chính**” đặt nó làm tài khoản ở lại khi [Mỗi người một tài khoản](#single-account) đang bật, “**Mở /alt của tài khoản này**” hiển thị bảng của nó và “**Gỡ khỏi nhóm**” cắt liên kết. Một tài khoản bị gỡ không còn được coi là cùng một người, nhưng nếu nó đã bị cấm cùng nhóm thì vẫn bị cấm.
+### Quản lý một nhóm {#manage-group}
+
+Từ bảng của một nhóm, “**Liên kết thành viên**” thêm một tài khoản: một thành viên của máy chủ, hoặc ID Discord của tài khoản không có trong máy chủ. Mỗi tài khoản cũng có menu « ... » riêng:
+
+- “**Tài khoản chính**” đặt nó làm tài khoản được giữ lại khi [Mỗi người một tài khoản](#single-account) được bật.
+- “**Mở /alt của tài khoản này**” hiển thị bảng của nó.
+- “**Gỡ khỏi nhóm**” cắt liên kết. Tài khoản bị gỡ không còn được coi là cùng một người, nhưng nếu đã bị cấm cùng nhóm thì vẫn bị cấm.
 
 Bạn cũng thấy các tài khoản liên kết của một thành viên trong [chế độ xem kiểm duyệt `/modview`](./moderation.mdx#modview), với nút “**Quản lý**”.
 
-:::info
-Lệnh `/alt` và các nút của nó yêu cầu quyền **Cấm thành viên**.
-:::
-
-## 🛠️ Cấu hình tài khoản phụ {#config}
+## <BotIcon name="Settings" />Thiết lập tài khoản phụ {#config}
 
 1. Dùng [lệnh `/settings`](../setup.md#settings).
 2. Mở thẻ “**Kiểm duyệt**”.
@@ -56,16 +70,17 @@ Lệnh `/alt` và các nút của nó yêu cầu quyền **Cấm thành viên**.
 
 <Settings start="alts" />
 
-Màn hình mở đầu bằng thiết lập miễn phí [Mỗi người một tài khoản](#single-account), rồi đến các hình phạt cho tài khoản liên kết, được đánh dấu Premium ở những chỗ cần.
+Màn hình mở ra với thiết lập [Mỗi người một tài khoản](#single-account), tiếp theo là hình phạt cho các tài khoản liên kết.
 
 ### Hình phạt cho tài khoản liên kết <span className="badge-premium">Premium</span> {#modes}
 
-Với mỗi hình phạt, hãy chọn cách nó được mở rộng sang nhóm:
+<SettingsPath to={['Kiểm duyệt', 'Tài khoản phụ', 'Hình phạt cho tài khoản liên kết']} />
 
-1. Trên màn hình Tài khoản phụ, nhấp vào “**Chỉnh sửa**” bên cạnh “**Hình phạt cho tài khoản liên kết**”.
-2. Trong cửa sổ, chọn một chế độ cho từng hình phạt.
+<PremiumCard only compact>
 
-Bộ chọn “**Đặt tất cả thành…**” của màn hình áp dụng cùng một chế độ cho tất cả hình phạt cùng lúc.
+Với mỗi hình phạt, bạn chọn cách nó lan sang nhóm: nhấp “**Chỉnh sửa**”, rồi chọn một chế độ cho từng hình phạt. Bộ chọn “**Đặt tất cả thành…**” trên màn hình áp dụng cùng một chế độ cho mọi hình phạt cùng lúc.
+
+</PremiumCard>
 
 <SettingsModal name="altsModes" />
 
@@ -78,19 +93,21 @@ Bộ chọn “**Đặt tất cả thành…**” của màn hình áp dụng c�
 
 ### Hình phạt nhóm {#group-sanction}
 
-Khi một hình phạt lan sang nhiều tài khoản, nó hiện trong lịch sử ([`/sanctions`](./sanctions.mdx#search), `/modview`) như **một hình phạt nhóm duy nhất** (ví dụ “**Cấm cả nhóm**”), liệt kê các tài khoản liên quan (“**Tài khoản**”) kèm trạng thái của từng tài khoản. Mỗi tài khoản vẫn giữ dòng riêng của mình, được đánh dấu “Thuộc hình phạt nhóm”. Hủy, xóa hoặc sửa (lý do, thời lượng) hình phạt nhóm sẽ tác động lên tất cả tài khoản cùng lúc. Một tài khoản chỉ xem được dòng của chính mình trong `/my-sanctions`.
+Khi một hình phạt lan sang nhiều tài khoản, lịch sử ([`/sanctions`](./sanctions.mdx#search), `/modview`) hiển thị **một hình phạt nhóm duy nhất**, ví dụ “**Cấm cả nhóm**”. Hình phạt liệt kê các tài khoản liên quan (“**Tài khoản**”) cùng trạng thái của từng tài khoản.
+
+- Hủy, xóa hoặc sửa (lý do, thời lượng) hình phạt nhóm sẽ tác động lên tất cả tài khoản cùng lúc.
+- Mỗi tài khoản giữ dòng riêng của nó, ghi “Thuộc hình phạt nhóm”. Đó là dòng duy nhất họ thấy trong `/my-sanctions`.
 
 ### Hình phạt né tránh {#evasion}
 
-Hình phạt né tránh áp dụng cho một tài khoản liên kết bị bắt ở chế độ “**Bẫy**”: nó xuất hiện trên máy chủ hoặc viết tin nhắn trong thời gian nhóm của nó đang bị xử phạt.
+<SettingsPath to={['Kiểm duyệt', 'Tài khoản phụ', 'Hình phạt né tránh']} />
 
-1. Trên màn hình Tài khoản phụ, nhấp vào “**Chỉnh sửa**” bên cạnh “**Hình phạt né tránh**”.
-2. Trong cửa sổ, chọn “**Hình phạt**” và, nếu cần, “**Thời lượng**” của nó.
-
-<SettingsModal name="altsEvasion" />
+Hình phạt này áp dụng cho tài khoản liên kết ở chế độ “**Bẫy**”: tài khoản vào máy chủ hoặc nhắn tin trong lúc nhóm đang bị phạt. Nhấp “**Chỉnh sửa**”, rồi chọn “**Hình phạt**” và, nếu cần, “**Thời lượng**”:
 
 - “**Phần còn lại của hình phạt**” *(mặc định)*: tài khoản dùng chung hình phạt của nhóm cho đến khi kết thúc, không có hình phạt riêng mang tên nó.
 - **Một hình phạt** (Cấm, Đuổi, Mute, Jail hoặc Timeout): hình phạt được áp dụng mang tên tài khoản, với thời lượng riêng, và sau đó có hiệu lực cho cả nhóm. Mute hoặc jail sẽ quay lại nếu tài khoản rời máy chủ rồi tham gia lại. Để trống thời lượng cho hình phạt vĩnh viễn (ví dụ: `1h`, `3d`, `2w`).
+
+<SettingsModal name="altsEvasion" />
 
 :::info
 Timeout luôn cần một thời lượng, tối đa 28 ngày. Mute và jail cần [vai trò](./sanctions.mdx#config) của chúng đã được cấu hình.
@@ -98,12 +115,9 @@ Timeout luôn cần một thời lượng, tối đa 28 ngày. Mute và jail c�
 
 ### Mỗi người một tài khoản {#single-account}
 
-Với thiết lập này, miễn phí giống như việc phát hiện bằng captcha, chỉ **tài khoản chính** của mỗi nhóm được hoạt động trên máy chủ. Các tài khoản khác bị **cách ly** bằng [vai trò jail](./sanctions.mdx#jail) (hình phạt “**Cách ly**” trong lịch sử). Chúng tự ra khỏi cách ly nếu trở thành tài khoản chính hoặc bị gỡ khỏi nhóm.
+<SettingsPath to={['Kiểm duyệt', 'Tài khoản phụ', 'Mỗi người một tài khoản']} />
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Kiểm duyệt**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Tài khoản phụ**”.
-4. Nhấp vào “**Bật**” bên cạnh “**Mỗi người một tài khoản**”.
+Nhấp “**Bật**” để chỉ **tài khoản chính** của mỗi nhóm được hoạt động trên máy chủ. Các tài khoản khác bị **cách ly** bằng [vai trò jail](./sanctions.mdx#jail) (hình phạt “**Cách ly**” trong lịch sử). Chúng tự thoát khỏi cách ly nếu trở thành tài khoản chính hoặc bị gỡ khỏi nhóm.
 
 :::info
 Thiết lập này cần một [vai trò Jail](./sanctions.mdx#jail). Nếu chưa có, một cửa sổ sẽ đề xuất bạn “**Bật và thiết lập jail**”: thiết lập được bật, và các tài khoản phụ bị cách ly ngay khi vai trò tồn tại.
@@ -115,12 +129,14 @@ RaidProtect ghi nhớ một liên kết đến từ đội ngũ của bạn hay 
 
 ### Cảnh báo tài khoản phụ {#alerts}
 
-Ở captcha, một người mới vào có khả năng liên kết với một thành viên trong máy chủ của bạn sẽ cảnh báo đội ngũ của bạn, và đội ngũ quyết định liên kết hay không. Một liên kết được áp dụng tự động thì không gửi cảnh báo. Khi bạn xử phạt một thành viên mà RaidProtect biết có tài khoản phụ có thể, bạn cũng được báo, trong xác nhận hình phạt hoặc qua cảnh báo “**Tài khoản phụ có thể: … (thành viên bị xử phạt)**”.
+<SettingsPath to={['Kiểm duyệt', 'Tài khoản phụ', 'Cảnh báo tài khoản phụ']} />
 
-1. Dùng [lệnh `/settings`](../setup.md#settings).
-2. Mở thẻ “**Kiểm duyệt**”.
-3. Nhấp vào “**Cấu hình**” bên cạnh “**Tài khoản phụ**”.
-4. Ở dòng “**Cảnh báo tài khoản phụ**”, nhấp vào “**Ngưỡng**” hoặc “**Kênh và vai trò**”. Phần tóm tắt của dòng mô tả từng ngưỡng và nêu tên kênh và vai trò.
+Đội ngũ của bạn được cảnh báo trong hai trường hợp:
+
+- **Ở captcha**, khi một người mới vào có khả năng liên quan đến một thành viên của máy chủ. Đội ngũ của bạn chọn liên kết hay không. Liên kết được tạo tự động thì không gửi cảnh báo.
+- **Khi có hình phạt**, khi RaidProtect biết các tài khoản phụ có khả năng của thành viên bị xử phạt. Chúng được báo trong phần xác nhận hình phạt hoặc bằng cảnh báo “**Có thể là tài khoản phụ: … (thành viên bị xử phạt)**”.
+
+Nhấp “**Ngưỡng**” hoặc “**Kênh và vai trò**” để chỉnh các cảnh báo này. Phần tóm tắt trên dòng mô tả từng ngưỡng và nêu tên kênh và vai trò.
 
 **Ngưỡng:**
 
@@ -131,11 +147,27 @@ RaidProtect ghi nhớ một liên kết đến từ đội ngũ của bạn hay 
 
 Ngưỡng cảnh báo luôn thấp hơn hẳn ngưỡng tự động liên kết.
 
-**Kênh và vai trò:** chọn “**Kênh cảnh báo**” (tùy chọn: nếu không, dùng kênh [báo cáo](./reports.md), rồi đến nhật ký của captcha, không nhắc ai) và “**Nhắc đến**”: một vai trò, @everyone hoặc @here. Các ô “**Tạo kênh**” và “**Tạo vai trò**” để RaidProtect tạo một kênh #cảnh-báo-tài-khoản-phụ, đóng với @everyone, và một vai trò “Cảnh báo tài khoản phụ”; ô được chọn sẽ thắng kênh hoặc vai trò đã chọn. Vai trò được nhắc ở nghi vấn đầu tiên, rồi cứ sau 5 cảnh báo hoặc mỗi giờ.
+**Kênh và vai trò:**
 
-Trong một cảnh báo, mỗi tài khoản có thể có một dòng riêng kèm menu “...”: “**Liên kết**” hoặc “**Giữ không liên kết**” cho một nghi ngờ, “**Hủy liên kết**” hoặc “**Giữ liên kết**” cho một liên kết được áp dụng tự động. Một lựa chọn thay menu bằng kết quả và tên người đã quyết định; cảnh báo được xử lý khi mọi dòng của nó đều đã xử lý.
+- “**Kênh cảnh báo**”: không bắt buộc. Nếu không chọn kênh, cảnh báo được gửi vào kênh [báo cáo](./reports.md), rồi vào nhật ký captcha, không đề cập ai.
+- “**Mention**”: một vai trò, `@everyone` hoặc `@here`. Vai trò được báo ở lần nghi ngờ đầu tiên, sau đó cứ 5 cảnh báo hoặc mỗi giờ.
+- “**Tạo kênh**” và “**Tạo vai trò**”: RaidProtect tạo kênh #canh-bao-tai-khoan-phu, đóng với `@everyone`, và vai trò “Cảnh báo tài khoản phụ”. Ô được chọn sẽ được ưu tiên hơn kênh hoặc vai trò đang chọn.
+
+**Xử lý một cảnh báo:** mỗi tài khoản có khả năng có dòng và menu « ... » riêng. Chọn “**Liên kết**” hoặc “**Giữ không liên kết**” khi còn nghi ngờ, “**Hủy liên kết**” hoặc “**Giữ liên kết**” với liên kết được tạo tự động. Lựa chọn sẽ thay menu bằng kết quả và tên người quyết định. Cảnh báo được coi là đã xử lý khi mọi dòng đều xong.
 
 ## Câu hỏi thường gặp {#faq}
+
+### Làm sao biết một thành viên có tài khoản phụ trên Discord?
+
+Với [captcha](./captcha.md#activity-alts) của RaidProtect, một người mới vào có khả năng cùng chủ với một thành viên của máy chủ sẽ được báo cho đội ngũ của bạn. Để xem các tài khoản đã liên kết với một thành viên, dùng `/alt` với lượt đề cập hoặc [ID](../guides/id.mdx) của họ.
+
+### Làm sao chặn thành viên bị cấm quay lại bằng tài khoản khác?
+
+Liên kết các tài khoản của họ bằng `/alt`. Ở chế độ “**Ngay lập tức**”, cấm một tài khoản sẽ cấm luôn mọi tài khoản còn lại, kể cả những tài khoản không có trong máy chủ. Việc lan hình phạt chỉ dành cho máy chủ [Premium](/premium).
+
+### Làm sao cấm tài khoản phụ trên máy chủ Discord?
+
+Bật [Mỗi người một tài khoản](#single-account): chỉ tài khoản chính của mỗi nhóm giữ quyền vào máy chủ, các tài khoản khác bị cách ly bằng vai trò Jail. Thiết lập này tác động lên các tài khoản được liên kết, dù bởi đội ngũ của bạn hay bởi captcha.
 
 ### Tài khoản phụ có được chia sẻ giữa các máy chủ không?
 
@@ -143,13 +175,13 @@ Không. Các nhóm là riêng của máy chủ bạn và không có gì được
 
 ### RaidProtect có dùng địa chỉ IP để phát hiện tài khoản phụ không? {#ip}
 
-Không. Chúng tôi không bao giờ lấy địa chỉ IP: bot không nhận được nó từ Discord, và [Activity của captcha](./captcha.md#privacy) đi qua proxy của Discord, nơi không chuyển nó đi. Tài khoản phụ được đội ngũ của bạn liên kết bằng `/alt`, hoặc được phát hiện nhờ việc kiểm tra thiết bị, thực hiện khi có sự đồng ý của thành viên. Một liên kết chỉ dựa vào thiết bị không bao giờ được áp dụng tự động: nó được đề xuất cho đội ngũ của bạn. Để tìm hiểu thêm, hãy đọc bài viết của chúng tôi về [captcha và xác minh trên Discord](/vi/learn/captcha-discord#alts).
+Không. Chúng tôi không bao giờ lấy địa chỉ IP: bot không nhận được nó từ Discord, và [Activity của captcha](./captcha.md#privacy) đi qua proxy của Discord, nơi không chuyển nó đi. Tài khoản phụ được đội ngũ của bạn liên kết bằng `/alt`, hoặc được phát hiện nhờ việc kiểm tra thiết bị, thực hiện khi có sự đồng ý của thành viên. Một liên kết chỉ dựa vào thiết bị không bao giờ được áp dụng tự động: nó được đề xuất cho đội ngũ của bạn. Để tìm hiểu thêm, hãy đọc bài viết của chúng tôi về [captcha và xác minh trên Discord](/learn/captcha-discord#alts).
 
-### Điều gì xảy ra khi tôi bỏ cấm một trong các tài khoản?
+### Điều gì xảy ra khi tôi gỡ cấm một trong các tài khoản?
 
 Gỡ hình phạt của một tài khoản sẽ gỡ cho tất cả tài khoản trong nhóm.
 
-### Tôi có thể liên kết một tài khoản không có trên máy chủ của mình không?
+### Tôi có thể liên kết tài khoản không có trong máy chủ không?
 
 Có. Trong bảng điều khiển `/alt`, nhấp vào “**Liên kết thành viên**” và nhập ID Discord của tài khoản đó.
 

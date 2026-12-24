@@ -1,99 +1,85 @@
 ---
-title: Bruk av ID-er
-description: "Lær hvordan du henter en Discord-ID (bruker, kanal, melding) med utviklermodus, for å bruke den i RaidProtect-kommandoer."
+title: "Finn en Discord-ID (identifikator)"
+sidebar_label: Bruk av ID-er
+description: "Finn ID-en til en bruker, en kanal, en server eller en melding på Discord med utviklermodus, på datamaskin og mobil."
 ---
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Discord-ID-er er unike numre som identifiserer hver bruker, kanal, server eller melding på Discord helt presist. De er en pålitelig og permanent måte å identifisere elementer på plattformen.
+En Discord-ID er et unikt nummer som hver bruker, kanal, server og melding har. Den endres aldri, i motsetning til et kallenavn. For å kopiere den må du først slå på utviklermodus i Discord.
 
-:::note Nytten for moderering
-Å bruke Discord-ID-er er spesielt nyttig for modereringshandlinger, fordi det lar deg:
-- **Sanksjonere en bruker som ikke er til stede**: Utesteng noen som har forlatt serveren
-- **Unngå feil**: Identifisere riktig person presist, selv med like kallenavn
-- **Beholde et spor**: ID-er endres aldri, i motsetning til kallenavn
-- **Løse konflikter**: Tydelig identifisering ved spesialtegn
-:::
+I moderering lar ID-en deg:
+- **sanksjonere en som ikke er til stede**: utestenge noen som allerede har forlatt serveren ;
+- **ramme riktig person**, selv når flere medlemmer har lignende kallenavn eller mange spesialtegn ;
+- **beholde et spor**: medlemmet kan endre kallenavn, men ikke ID.
 
-## Slå på utviklermodus
+## <BotIcon name="Settings" />Slå på utviklermodus {#developer-mode}
 
-Du må slå på utviklermodus for å bruke Discord-ID-er.
+<Anchor id="activation-du-mode-développeur" />Uten denne modusen viser ikke Discord alternativet for å kopiere en ID.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="desktop" label="På Discord Desktop/Web" default>
 
-    1. **Åpne brukerinnstillingene**
-    - Klikk på tannhjulikonet ⚙️ nederst til venstre i grensesnittet
-
-    2. **Gå til de avanserte innstillingene**
-    - I sidefeltet åpner du fanen **Avansert**
-
-    3. **Slå på utviklermodus**
-    - Slå på alternativet **«Utviklermodus»** ved å klikke på bryteren
-    - Bryteren skal bli blå når den er slått på
+    1. **Åpne brukerinnstillingene**: klikk på tannhjulikonet nederst til venstre.
+    2. **Åpne fanen «Avansert»** i sidefeltet.
+    3. **Slå på alternativet «Utviklermodus».** Bryteren blir blå.
 
   </TabItem>
   <TabItem value="mobile" label="På Discord Mobil">
 
-    1. **Åpne brukerinnstillingene**
-    - Trykk på avataren din nederst til høyre
-    - Trykk på tannhjulikonet ⚙️ øverst til høyre i grensesnittet
-
-    2. **Gå til de avanserte innstillingene**
-    - Bla nedover og trykk på **«Avansert»**
-
-    3. **Slå på utviklermodus**
-    - Slå på alternativet **«Utviklermodus»**
+    1. **Åpne brukerinnstillingene**: trykk på avataren din nederst til høyre, og deretter på tannhjulikonet øverst til høyre.
+    2. **Åpne «Avansert»** ved å bla nedover i listen.
+    3. **Slå på alternativet «Utviklermodus».**
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## Kopier en ID
+## <BotIcon name="ID" />Kopiere en ID {#copier-un-identifiant}
 
-Når utviklermodus er slått på, kan du kopiere ID-en til hvilket som helst element:
+Velg hva du vil ha ID-en til:
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="user" label="Bruker-ID" default>
 
-    - **Høyreklikk** på avataren eller brukernavnet
-    - Velg **«Kopier bruker-ID»**
+    1. **Høyreklikk** på avataren eller brukernavnet.
+    2. Klikk på «**Kopier bruker-ID**».
 
   </TabItem>
   <TabItem value="channel" label="Kanal-ID">
 
-    - **Høyreklikk** på kanalnavnet i kanallisten
-    - Velg **«Kopier kanal-ID»**
+    1. **Høyreklikk** på kanalnavnet i kanallisten.
+    2. Klikk på «**Kopier kanal-ID**».
 
   </TabItem>
   <TabItem value="server" label="Server-ID">
 
-    - **Høyreklikk** på servernavnet øverst til venstre
-    - Velg **«Kopier server-ID»**
+    1. **Høyreklikk** på servernavnet øverst til venstre.
+    2. Klikk på «**Kopier server-ID**».
 
   </TabItem>
   <TabItem value="message" label="Meldings-ID">
 
-    - **Høyreklikk** på en melding
-    - Velg **«Kopier meldings-ID»**
+    1. **Høyreklikk** på meldingen.
+    2. Klikk på «**Kopier meldings-ID**».
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## Bruk med RaidProtect
+## <BotIcon name="SupportsCommand" />Bruke en ID med RaidProtect {#utilisation-avec-raidprotect}
 
-ID-er kan brukes i RaidProtect-kommandoer i stedet for omtaler:
+I RaidProtect-kommandoene limer du inn ID-en i stedet for omtalen:
 
 - [`/ban user:123456789012345678 reason:Brudd på serverreglene`](../features/moderation#ban)
 - [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
 - [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
 - [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
 
-:::info
-Du kan utestenge en bruker ut fra Discord-ID-en, selv om brukeren ikke er pålogget eller til stede på serveren din.
+:::tip
+Du kan utestenge en bruker med ID-en selv om brukeren ikke er pålogget, eller ikke er på serveren din.
 :::

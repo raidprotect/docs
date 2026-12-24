@@ -1,54 +1,68 @@
 ---
-title: Alternative konti
-description: "RaidProtects alternative konti knytter en persons konti sammen på din Discord-server: bandlyser du den ene, bandlyses de andre, uden omgåelse."
+title: "Alternative konti på Discord: find og sanktionér dem"
+sidebar_label: Alternative konti
+description: "Find alternative konti på din Discord-server, knyt dem med /alt, og forhindr et bandlyst medlem i at vende tilbage med en ny konto."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-**Alternative konti** lader dit team erklære, at flere Discord-konti tilhører den samme person. Den enes [sanktioner](./sanctions.mdx) udvides så til de andre: et bandlyst medlem vender ikke tilbage med en anden konto for at omgå sin sanktion.
+Du bandlyser et medlem fra din Discord-server, og dagen efter er vedkommende tilbage med en ny konto. Med RaidProtects **alternative konti** kan dit team erklære, at flere konti tilhører den samme person. Den enes [sanktioner](./sanctions.mdx) udvides så til de andre.
 
 <ExperimentCard title="Identity Update">
 
-Alternative konti er en del af **Identity Update**, som er under afprøvning og allerede tilgængelig i beta.
+**Identity Update** er et eksperiment, der kun er for <PremiumTag />-servere.
 
 </ExperimentCard>
 
-## ❓ Hvordan virker det? {#working}
+<InBrief>
 
-- **En gruppe pr. person**: en gruppe samler de konti, som dit team betragter som den samme person. Grupperne hører til din server: intet deles med andre servere.
-- **Delte sanktioner** ([Premium](/da/premium)): bandlysning, udsmid, mute, jail og timeout udvides til gruppens andre konti efter den [tilstand](#modes), du vælger for hver sanktion. Sanktionen forbliver i den berørte kontos navn, de andre får dens status. Den udvides aldrig til konti, der modererer serveren (tilladelserne Administrator, Administrer server, Bandlys medlemmer, Smid medlemmer ud eller Sæt medlemmer på timeout), til ejeren eller til bots. Uden Premium kan kontoerne knyttes sammen og slås op, men ingen sanktion udvides: sanktionens log nævner så medlemmets andre konti.
-- **Fælles ophævelse**: at ophæve sanktionen på en af kontoerne, uanset hvilken, ophæver den for alle, med eller uden Premium.
+- <BotIcon name="User" />**Hvad de bruges til:** knytte en persons konti sammen, så vedkommende ikke omgår sine sanktioner.
+- <BotIcon name="Alert" />**Som standard:** ved captchaen advarer en sandsynlig alternativ konto dit team. Botten knytter kun selv konti med tilliden »**Stærk**«.
+- <BotIcon name="Settings" />**Hvor du indstiller dem:** <SettingsPath to={['Moderering', 'Alternative konti']} />
+
+</InBrief>
+
+## <BotIcon name="User" />Hvordan virker alternative konti? {#working}
+
+En **gruppe** samler de konti, som dit team ser som den samme person. Grupperne hører til din server: intet deles med andre servere. En konto kommer i en gruppe på to måder:
+
+- **Af dit team** med [kommandoen `/alt`](#alt).
+- **Af captchaen:** [captchaens Activity](./captcha.md#activity-alts) kan selv knytte to konti, som den er sikker på er den samme person, eller [advare dit team](#alerts) om en sandsynlig forbindelse. Den bygger på enheden, [aldrig på IP-adressen](#ip).
+
+Når kontoerne er knyttet sammen:
+
+- **Delte sanktioner** <PremiumTag />: bandlysning, udsmid, mute, jail og timeout udvides til gruppens andre konti efter den [tilstand](#modes), du vælger for hver sanktion. Sanktionen forbliver i den berørte kontos navn, de andre får dens status. Timeouts og mutes fra Discords AutoMod udvides også.
+- **Fælles ophævelse:** ophæver du sanktionen på en af kontoerne, uanset hvilken, ophæves den for alle.
 - **Samlet søgning**: at [søge i sanktionerne](./sanctions.mdx#search) for en konto viser også dem fra gruppens andre konti.
-- **Discords AutoMod**: de timeouts og mutes, som Discords AutoMod sætter, udvides også til de tilknyttede konti.
-- **Opdaget af captchaen**: [captchaens Activity](./captcha.md#activity-alts) kan selv knytte to konti sammen, når den er sikker på, at de er den samme person, eller [advare dit team](#alerts) om en sandsynlig forbindelse. Den støtter sig på enheden, [aldrig på IP-adressen](#ip).
 - **Logs**: forbindelser, fjernelser og skift af hovedkonto registreres i [modereringslogs](./moderation.mdx#logs). En sanktions log nævner de tilknyttede konti med deres brugernavn og har i embed-format en knap »**Tilknyttede konti**«, der åbner panelet `/alt` for det sanktionerede medlem.
 
-**Grænser:** ingen for antallet af konti pr. gruppe eller antallet af grupper. En sanktion udvides til **10 tilknyttede konti** ad gangen: de følgende sanktioneres ved deres næste besked eller ankomst, og knappen under sanktionen sanktionerer dem med det samme.
+En sanktion udvides **aldrig** til konti, der modererer serveren (administration, administration af serveren, bandlysning, udsmid eller udelukkelse af medlemmer), til ejeren eller til bots.
 
-## 🔗 Knyt konti sammen med /alt {#alt}
+**Grænser:** der er ingen grænse for antallet af konti pr. gruppe eller for antallet af grupper. En sanktion udvides til **10 tilknyttede konti** ad gangen: de næste sanktioneres ved deres næste besked eller ved deres ankomst, og knappen under sanktionen sanktionerer dem med det samme.
 
-Brug kommandoen: ```/alt [user] [other]```
+## <BotIcon name="Invite" />Knyt konti sammen med /alt {#alt}
 
-- Uden valgmulighed: viser listen over serverens grupper af tilknyttede konti. Knappen »**Knyt konti**« knytter her to medlemmer af serveren eller to konti, der ikke er på serveren, sammen via deres id'er.
-- Med `[user]`: viser denne kontos gruppe eller kun denne konto, hvis den ikke er knyttet til nogen anden. Hver konto vises med sin status (bandlyst fra serveren, på serveren, ikke på serveren, i karantæne), med hovedkontoen først.
-- Med `[user]` og `[other]`: knytter de to konti direkte sammen, erklæret som den samme person.
+<Command name="/alt [user] [other]" />
 
-Hvis en af gruppens konti allerede er bandlyst ([Premium](/da/premium)), deler de tilknyttede konti den samme bandlysning: RaidProtect foreslår at »**Bandlys også**« de andre konti, at »**Ophæv bandlysningen**« af den bandlyste konto for alle eller at beslutte »**Senere**«.
+- **Uden indstillinger** viser kommandoen listen over serverens grupper af tilknyttede konti. Knappen »**Knyt konti**« knytter to medlemmer af serveren eller to konti, der ikke er på serveren, via deres id'er.
+- **Med `[user]`** viser den kontoens gruppe, eller kontoen alene, hvis den ikke er knyttet til andre. Hver konto vises med sin status (bandlyst fra serveren, på serveren, ikke på serveren, i karantæne), hovedkontoen først.
+- **Med `[user]` og `[other]`** knytter den direkte de to konti, der erklæres som den samme person.
 
-Erstat `[user]` og `[other]` med omtalen eller [id'et](../guides/id.mdx) for de ønskede konti. Bots kan ikke knyttes sammen.
+Erstat `[user]` og `[other]` med omtalen eller [id'et](../guides/id.mdx) på de ønskede konti. Bots kan ikke knyttes. Knapperne i `/alt` kræver den samme tilladelse som kommandoen.
 
-Fra en gruppes panel:
+Hvis en af gruppens konti allerede er bandlyst, deler de tilknyttede konti den samme bandlysning <PremiumTag />. RaidProtect foreslår, at du »**Bandlys også**« de andre konti, »**Ophæv bandlysningen**« af den bandlyste konto for alle eller beslutter »**Senere**«.
 
-- »**Knyt et medlem**« tilføjer en konto til gruppen: et medlem af serveren eller Discord-id'et for en konto, der ikke er på serveren.
-- Hver konto har sin egen menu »...«: »**Hovedkonto**« gør den til den konto, der bliver, når [Én konto pr. person](#single-account) er aktiv, »**Åbn dens /alt**« viser dens panel, og »**Fjern fra gruppen**« bryder linket. En fjernet konto behandles ikke længere som den samme person, men hvis den er blevet bandlyst sammen med gruppen, forbliver den bandlyst.
+### Administrer en gruppe {#manage-group}
+
+I en gruppes panel tilføjer »**Knyt et medlem**« en konto: et medlem af serveren eller Discord-id'et på en konto, der ikke er på serveren. Hver konto har også sin menu »...«:
+
+- »**Hovedkonto**« gør den til den konto, der bliver tilbage, når [Én konto pr. person](#single-account) er aktiv.
+- »**Åbn dens /alt**« viser dens panel.
+- »**Fjern fra gruppen**« bryder forbindelsen. En fjernet konto behandles ikke længere som den samme person, men hvis den blev bandlyst sammen med gruppen, forbliver den bandlyst.
 
 Du finder også et medlems tilknyttede konti i [modereringsvisningen `/modview`](./moderation.mdx#modview) med knappen »**Administrer**«.
 
-:::info
-Kommandoen `/alt` og dens knapper kræver tilladelsen **Bandlys medlemmer**.
-:::
-
-## 🛠️ Indstilling af alternative konti {#config}
+## <BotIcon name="Settings" />Indstilling af alternative konti {#config}
 
 1. Kør [kommandoen `/settings`](../setup.md#settings).
 2. Åbn fanen »**Moderering**«.
@@ -56,16 +70,17 @@ Kommandoen `/alt` og dens knapper kræver tilladelsen **Bandlys medlemmer**.
 
 <Settings start="alts" />
 
-Skærmen åbner på den gratis indstilling [Én konto pr. person](#single-account), og derefter kommer sanktionerne for tilknyttede konti, markeret Premium, hvor de er det.
+Skærmen åbner med indstillingen [Én konto pr. person](#single-account), og derefter kommer sanktionerne for tilknyttede konti.
 
 ### Sanktioner for tilknyttede konti <span className="badge-premium">Premium</span> {#modes}
 
-For hver sanktion vælger du, hvordan den udvides til gruppen:
+<SettingsPath to={['Moderering', 'Alternative konti', 'Sanktioner for tilknyttede konti']} />
 
-1. Klik på »**Rediger**« ud for »**Sanktioner for tilknyttede konti**« på skærmen Alternative konti.
-2. Vælg en tilstand for hver sanktion i vinduet.
+<PremiumCard only compact>
 
-Vælgeren »**Sæt alle til…**« på skærmen anvender den samme tilstand på alle sanktioner på én gang.
+For hver sanktion vælger du, hvordan den udvides til gruppen: klik på »**Rediger**«, og vælg en tilstand for hver. Vælgeren »**Sæt alle til…**« på skærmen anvender den samme tilstand på alle sanktioner på én gang.
+
+</PremiumCard>
 
 <SettingsModal name="altsModes" />
 
@@ -78,19 +93,21 @@ Vælgeren »**Sæt alle til…**« på skærmen anvender den samme tilstand på 
 
 ### Gruppesanktion {#group-sanction}
 
-Når en sanktion udvides til flere konti, vises den i historikken ([`/sanctions`](./sanctions.mdx#search), `/modview`) som **én enkelt gruppesanktion** (for eksempel »**Gruppebandlysning**«), der opregner de berørte konti (»**Konti**«) med hver enkelts status. Hver konto beholder sin egen linje, markeret »Del af gruppesanktionen«. At annullere, slette eller redigere (årsag, varighed) gruppesanktionen virker på alle kontoerne på én gang. En konto ser kun sin egen linje i `/my-sanctions`.
+Når en sanktion udvides til flere konti, viser historikken ([`/sanctions`](./sanctions.mdx#search), `/modview`) **én enkelt gruppesanktion**, for eksempel »**Gruppebandlysning**«. Den viser de berørte konti (»**Konti**«) med hver kontos status.
+
+- Hvis du annullerer, sletter eller ændrer (årsag, varighed) gruppesanktionen, gælder det alle kontoerne på én gang.
+- Hver konto beholder sin egen linje, markeret »Del af gruppesanktionen«. Det er den eneste, kontoen ser i `/my-sanctions`.
 
 ### Sanktion for omgåelse {#evasion}
 
-Sanktionen for omgåelse gælder en tilknyttet konto, der er fanget i tilstanden »**Fælde**«: den kommer ind på serveren eller skriver der under sin gruppes sanktion.
+<SettingsPath to={['Moderering', 'Alternative konti', 'Sanktion for omgåelse']} />
 
-1. Klik på »**Rediger**« ud for »**Sanktion for omgåelse**« på skærmen Alternative konti.
-2. Vælg »**Sanktion**« og om nødvendigt dens »**Varighed**« i vinduet.
-
-<SettingsModal name="altsEvasion" />
+Den gives til en tilknyttet konto i tilstanden »**Fælde**«: den kommer ind på serveren eller skriver, mens gruppens sanktion står på. Klik på »**Rediger**«, og vælg derefter »**Sanktion**« og om nødvendigt dens »**Varighed**«:
 
 - »**Resten af sanktionen**« *(standard)*: kontoen deler gruppens sanktion til dens ophør, uden en sanktion i eget navn.
 - **En sanktion** (Bandlysning, Udsmid, Mute, Jail eller Timeout): den sættes i kontoens navn, med sin egen varighed, og gælder derefter for hele gruppen. En mute eller en jail vender tilbage, hvis kontoen forlader serveren og tilslutter sig igen. Lad varigheden stå tom for en permanent sanktion (fx `1h`, `3d`, `2w`).
+
+<SettingsModal name="altsEvasion" />
 
 :::info
 En timeout kræver altid en varighed på højst 28 dage. Mute og jail kræver, at deres [rolle](./sanctions.mdx#config) er indstillet.
@@ -98,12 +115,9 @@ En timeout kræver altid en varighed på højst 28 dage. Mute og jail kræver, a
 
 ### Én konto pr. person {#single-account}
 
-Med denne indstilling, gratis ligesom opdagelsen via captchaen, er det kun hver gruppes **hovedkonto**, der færdes på serveren. De andre konti sættes i **karantæne** med [jail-rollen](./sanctions.mdx#jail) (sanktionen »**Karantæne**« i historikken). De kommer ud af sig selv, hvis de bliver hovedkonto, eller hvis de fjernes fra gruppen.
+<SettingsPath to={['Moderering', 'Alternative konti', 'Én konto pr. person']} />
 
-1. Kør [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Moderering**«.
-3. Klik på »**Indstil**« ud for »**Alternative konti**«.
-4. Klik på »**Aktivér**« ud for »**Én konto pr. person**«.
+Klik på »**Aktivér**«, så kun gruppens **hovedkonto** færdes på serveren. De andre konti sættes i **karantæne** med [Jail-rollen](./sanctions.mdx#jail) (sanktionen »**Karantæne**« i historikken). De kommer ud af sig selv, hvis de bliver hovedkonto, eller hvis de fjernes fra gruppen.
 
 :::info
 Denne indstilling kræver en [Jail-rolle](./sanctions.mdx#jail). Hvis der ikke er nogen, foreslår et vindue »**Aktivér og indstil jail**«: indstillingen aktiveres, og de sekundære konti sættes i karantæne, så snart rollen findes.
@@ -115,12 +129,14 @@ RaidProtect husker, om en forbindelse kommer fra dit team eller fra botten (som 
 
 ### Advarsler om alternative konti {#alerts}
 
-Ved captchaen advarer en nyankommen, der sandsynligvis er knyttet til et medlem af din server, dit team, som så knytter eller ej. En forbindelse, der er sat automatisk, advarer ikke. Et medlem, som du sanktionerer, og som RaidProtect kender sandsynlige alternative konti til, bliver også meldt til dig, i sanktionens bekræftelse eller med en advarsel »**Sandsynlig alternativ konto: … (sanktioneret medlem)**«.
+<SettingsPath to={['Moderering', 'Alternative konti', 'Advarsler om alternative konti']} />
 
-1. Kør [kommandoen `/settings`](../setup.md#settings).
-2. Åbn fanen »**Moderering**«.
-3. Klik på »**Indstil**« ud for »**Alternative konti**«.
-4. På linjen »**Advarsler om alternative konti**« skal du klikke på »**Grænser**« eller »**Kanal og rolle**«. Linjens oversigt beskriver hver grænse og nævner kanalen og rollen.
+Dit team får en advarsel i to tilfælde:
+
+- **Ved captchaen,** når en nyankommen sandsynligvis er knyttet til et medlem af din server. Dit team vælger, om kontoerne skal knyttes. En forbindelse, der er lagt automatisk, giver ingen advarsel.
+- **Ved en sanktion,** når RaidProtect kender sandsynlige alternative konti til det sanktionerede medlem. De vises i sanktionens bekræftelse eller i en advarsel »**Sandsynlig alternativ konto: … (sanktioneret medlem)**«.
+
+Klik på »**Grænser**« eller »**Kanal og rolle**« for at indstille advarslerne. Linjens oversigt beskriver hver grænse og nævner kanalen og rollen.
 
 **Grænser:**
 
@@ -131,19 +147,35 @@ Ved captchaen advarer en nyankommen, der sandsynligvis er knyttet til et medlem 
 
 Advarselsgrænsen forbliver strengt under grænsen for automatisk forbindelse.
 
-**Kanal og rolle:** vælg »**Advarselskanal**« (valgfrit: ellers kanalen til [anmeldelser](./reports.md), derefter captchaens logs, uden omtale) og »**Omtale**«: en rolle, @everyone eller @here. Felterne »**Opret kanalen**« og »**Opret rollen**« lader RaidProtect oprette en kanal #advarsler-alternative-konti, lukket for @everyone, og en rolle »Advarsler alternative konti«. Et afkrydset felt går forud for den valgte kanal eller rolle. Rollen får besked ved den første mistænkte og derefter for hver 5. advarsel eller hver time.
+**Kanal og rolle:**
 
-I en advarsel har hver sandsynlig konto sin linje og sin menu »...«: »**Link**« eller »**Behold uden link**« for en tvivl, »**Fjern link**« eller »**Behold linket**« for en forbindelse, der er sat automatisk. Et valg erstatter menuen med udfaldet og navnet på den, der traf afgørelsen. Advarslen er behandlet, når alle dens linjer er det.
+- »**Advarselskanal**«: valgfri. Uden valgt kanal går advarslerne til kanalen for [rapporter](./reports.md) og derefter til captchaens logs, uden omtale.
+- »**Omtale**«: en rolle, `@everyone` eller `@here`. Rollen får besked ved den første mistænkte og derefter for hver 5. advarsel eller hver time.
+- »**Opret kanalen**« og »**Opret rollen**«: RaidProtect opretter en kanal #advarsler-alternative-konti, lukket for `@everyone`, og en rolle »Advarsler alternative konti«. Et afkrydset felt går forud for den valgte kanal eller rolle.
+
+**Behandl en advarsel:** hver sandsynlig konto har sin linje og sin menu »...«. Vælg »**Link**« eller »**Behold uden link**« ved tvivl, »**Fjern link**« eller »**Behold linket**« for en forbindelse, der er lagt automatisk. Et valg erstatter menuen med udfaldet og navnet på den, der traf afgørelsen. Advarslen er behandlet, når alle dens linjer er det.
 
 ## Ofte stillede spørgsmål {#faq}
+
+### Hvordan ser jeg, om et medlem har en alternativ konto på Discord?
+
+Med RaidProtects [captcha](./captcha.md#activity-alts) bliver en nyankommen, der sandsynligvis styres af den samme person som et medlem af din server, meldt til dit team. For at se de konti, der allerede er knyttet til et medlem, bruger du `/alt` med medlemmets omtale eller [id](../guides/id.mdx).
+
+### Hvordan forhindrer jeg et bandlyst medlem i at vende tilbage med en anden konto?
+
+Knyt kontoerne sammen med `/alt`. I tilstanden »**Med det samme**« bandlyser du alle de andre, når du bandlyser en, også dem, der ikke er på serveren. Udvidelsen af sanktioner er forbeholdt [Premium](/premium)-servere.
+
+### Hvordan forbyder jeg alternative konti på en Discord-server?
+
+Aktivér [Én konto pr. person](#single-account): kun hovedkontoen i hver gruppe beholder adgang til serveren, de andre sættes i karantæne med Jail-rollen. Indstillingen virker på de konti, der er knyttet af dit team eller af captchaen.
 
 ### Deles alternative konti mellem servere?
 
 Nej. Grupperne hører til din server, og intet deles med andre servere.
 
-### Bruger RaidProtect IP-adressen til at opdage alternative konti? {#ip}
+### Bruger RaidProtect IP-adressen til at finde alternative konti? {#ip}
 
-Nej. Vi henter aldrig IP-adressen: botten modtager den ikke fra Discord, og [captchaens Activity](./captcha.md#privacy) går gennem Discords proxy, som ikke videregiver den. Alternative konti knyttes sammen af dit team med `/alt` eller opdages ved kontrollen af enheden, udført med medlemmets samtykke. En forbindelse, der kun hviler på enheden, anvendes aldrig automatisk: den foreslås til dit team. Læs vores artikel om [captcha og verificering på Discord](/da/learn/captcha-discord#alts) for at vide mere.
+Nej. Vi henter aldrig IP-adressen: botten modtager den ikke fra Discord, og [captchaens Activity](./captcha.md#privacy) går gennem Discords proxy, som ikke videregiver den. Alternative konti knyttes sammen af dit team med `/alt` eller opdages ved kontrollen af enheden, udført med medlemmets samtykke. En forbindelse, der kun hviler på enheden, anvendes aldrig automatisk: den foreslås til dit team. Læs vores artikel om [captcha og verificering på Discord](/learn/captcha-discord#alts) for at vide mere.
 
 ### Hvad sker der, når jeg ophæver bandlysningen af en af kontoerne?
 

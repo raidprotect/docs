@@ -1,15 +1,23 @@
 ---
-title: Invitationer
-description: "RaidProtects kommando /invites viser din Discord-servers invitationer set i forhold til grænsen på 1.000 med statistik, opretter avancerede invitationer og holder serveren under grænsen."
+title: "Discord-invitationer: overblik, grænse og oprydning"
+sidebar_label: Invitationer
+description: "Se, hvem der inviterer på din Discord-server, opret skræddersyede invitationer, og hold dig under grænsen på 1.000 med kommandoen /invites."
 ---
 
-Discord tillader ikke mere end **1.000 invitationer** pr. server: når tallet er nået, kan ingen oprette flere, hverken dine medlemmer eller dine partnere. Kommandoen `/invites` viser dig, hvor din server står, hvem der opretter invitationerne, og hvilke der rent faktisk bruges, og opretter invitationer med indstillinger, som Discord ikke tilbyder i sin grænseflade.
+En Discord-server kan ikke have mere end **1.000 invitationer**: når tallet er nået, kan ingen oprette flere, hverken dine medlemmer eller dine partnere. RaidProtects kommando `/invites` viser dig, hvor din server står, hvem der opretter invitationerne, og hvilke der rent faktisk bruges. Den opretter også invitationer med indstillinger, som Discord ikke tilbyder i sin grænseflade.
 
-Brug kommandoen: ```/invites```
+<InBrief>
 
-Svaret er skjult: kun du kan se det, og intet i det omtaler nogen. Kommandoen kræver som standard tilladelsen **Administrer server**, og RaidProtect har også brug for den for at læse invitationerne.
+- <BotIcon name="Invite" />**Hvad den bruges til:** følge serverens invitationer, oprette skræddersyede og slette dem, der ikke bruges mere.
+- <BotIcon name="Settings" />**Kommandoen:** `/invites`
 
-## 📊 Statistik over invitationer {#stats}
+</InBrief>
+
+<Command name="/invites" />
+
+Kun du ser svaret, og ingen bliver nævnt i det. RaidProtect har også brug for tilladelsen **Administrer server** for at læse invitationerne.
+
+## <BotIcon name="Activity" />Statistik over invitationer {#stats}
 
 Panelet »**Serverens invitationer**« viser serverens antal invitationer ud af 1.000. Når serveren nærmer sig grænsen eller har nået den, gør en boks opmærksom på det og minder om at slette unødvendige invitationer under Serverindstillinger > Invitationer.
 
@@ -27,12 +35,14 @@ Nedenunder gennemgår afsnittet »**Statistik**«:
 Et diagram viser de invitationer, der er oprettet hver dag de seneste 15 dage, med totalen, perioden og dagen med toppen. Det læses fra Discords auditlog, så invitationer, der siden er slettet, tæller også med. Uden tilladelsen **Se auditlog** kan RaidProtect kun se de invitationer, der stadig er aktive, og diagrammet angiver det.
 
 :::tip
-Mange invitationer uden udløb, som aldrig er brugt? Det er dem, der fylder grænsen op. Slet dem under Serverindstillinger > Invitationer, og opret hellere invitationer, der udløber. Den [automatiske grænse](#auto-limit) klarer det for dig.
+Mange invitationer uden udløb, som aldrig er brugt? Det er dem, der fylder grænsen op. Slet dem under Serverindstillinger > Invitationer, og opret hellere invitationer, der udløber. Den [automatiske grænse](#auto-limit) <PremiumTag /> klarer det for dig.
 :::
 
-## ➕ Opret en invitation {#create}
+## <BotIcon name="Invite" />Opret en invitation {#create}
 
-Knappen »**Opret en invitation**« ved siden af panelets titel åbner en editor. Indstil invitationen med menuerne, og klik derefter på »**Opret**«.
+Knappen »**Opret invitation**« ved siden af panelets titel åbner en editor. Indstil invitationen med menuerne, og klik derefter på »**Opret**«. Knappen er nedtonet, når serveren har nået 1.000 invitationer.
+
+Du skal have tilladelsen **Opret invitation** i den valgte kanal, og det skal RaidProtect også.
 
 | Indstilling | Valg |
 |---|---|
@@ -51,38 +61,38 @@ Når invitationen er oprettet, opsummerer RaidProtect dens indstillinger: kanal,
 En invitation giver aldrig en rolle med en følsom tilladelse (administrator, administration, moderering osv.), heller ikke når det er ejeren, der opretter den: [sikkerhedsauditten](./audit.md) ville straks advare om en sådan invitation. Editoren afviser rollen og nævner de tilladelser, der er årsagen.
 :::
 
-:::info
-For at oprette en invitation skal du have tilladelsen **Opret invitation** i den valgte kanal, og det skal RaidProtect også. Knappen er nedtonet, når serveren har nået 1.000 invitationer.
-:::
+## <BotIcon name="Filter" />Automatisk grænse <span className="badge-premium">Premium</span> {#auto-limit}
 
-## 🔢 Automatisk grænse <span className="badge-premium">Premium</span> {#auto-limit}
+<PremiumCard only compact>
 
-Når de 1.000 invitationer er nået, kan ingen oprette flere: hverken medlemmet, der vil have en ven med i sin talekanal, eller dit team eller dine partnere. Den automatiske grænse holder serveren under Discords 1.000: alle kan altid oprette en invitation, når de har brug for det, uden at nogen skal rydde op.
+Den automatiske grænse holder serveren under Discords 1.000 invitationer. Et medlem, der vil have en ven ind i sin talekanal, dit team eller dine partnere kan altid oprette en invitation, uden at nogen behøver rydde op.
 
 I panelet for `/invites` vælger du grænsen i menuen i afsnittet »**Automatisk grænse**«: »**Deaktiveret**« *(standard)*, højst 999, 990 eller 950 invitationer.
 
 Over grænsen sletter hver ny invitation en gammel, uanset om den er oprettet med `/invites`, fra Discord eller af en anden bot:
 
-- **de ældste og de mindst brugte forsvinder først.** En invitation på 300 dage, der aldrig er brugt, forsvinder længe før en invitation af samme alder, der er brugt 50 gange.
-- **slettes aldrig:** det brugerdefinerede URL, en invitation på under en dag, RaidProtects invitation til din server og den, der lige er oprettet.
+- **De ældste og mindst brugte forsvinder først.** En invitation på 300 dage, som aldrig er brugt, forsvinder langt før en invitation på samme alder, der er brugt 50 gange.
+- **Slettes aldrig:** det brugerdefinerede URL, en invitation på under en dag, RaidProtects invitation til din server og den, der lige er oprettet.
 
 Hver sletning bliver noteret i Discords auditlog. Hvis du har en [log](./logs.md)kanal for serveren, opsummerer RaidProtect hver kørsel der: de slettede invitationer og hvor mange der stadig ligger over grænsen, fordi der ikke var invitationer gamle nok.
 
-:::tip
-Overskrider serveren allerede den valgte grænse? Panelet angiver det: ved næste oprettelse sletter RaidProtect de ældste og mindst brugte for at komme tilbage under den.
-:::
+Overskrider serveren allerede den valgte grænse? Panelet viser det: ved næste oprettelse sletter RaidProtect de ældste og mindst brugte for at komme tilbage under den. Uden tilladelsen **Administrer server** kan den ikke slette nogen invitation, og panelet melder det.
 
-:::warning
-Uden tilladelsen **Administrer server** kan RaidProtect ikke slette nogen invitation, og panelet melder det.
-:::
+</PremiumCard>
 
-## 🛡️ Anti-spam for invitationer {#antispam}
+## <BotIcon name="AntispamWhite" />Anti-spam for invitationer {#antispam}
 
-Et medlem, der opretter for mange invitationer på kort tid, sanktioneres, og invitationerne fra udbruddet slettes. Indstillingen åbnes fra `/invites` eller fra antispam i `/settings`: se [Anti-spam for invitationer](./anti-spam.mdx#invites).
+Opretter et medlem mange invitationer på kort tid? Anti-spam kan tage sig af det. Indstillingen åbnes fra `/invites` eller fra anti-spam i `/settings`.
 
-## 🧹 Prune af invitationer <span className="badge-experiment">Eksperiment</span> {#prune}
+<FeatureCard icon="AntispamWhite" to="/docs/features/anti-spam#invites">
 
-Prune er i test på nogle få servere. Knappen »**Prune**« under panelet sletter på én gang de invitationer, der opfylder **alle** de valgte betingelser:
+Et medlem, der opretter for mange invitationer på kort tid, bliver sanktioneret, og de invitationer, vedkommende lige har oprettet i træk, bliver slettet.
+
+</FeatureCard>
+
+## <BotIcon name="Trash" />Prune af invitationer <span className="badge-experiment">Eksperiment</span> {#prune}
+
+Prune er en stor oprydning af invitationer. Den testes på nogle få servere. Knappen »**Prune**« under panelet sletter på én gang de invitationer, der opfylder **alle** de valgte betingelser:
 
 | Betingelse | Hvad den udvælger |
 |---|---|
@@ -95,12 +105,28 @@ Prune er i test på nogle få servere. Knappen »**Prune**« under panelet slett
 
 »**Forhåndsvisning**« tæller de berørte invitationer og viser nogle af dem med deres skaber, deres anvendelser og deres kanal. Intet slettes, før du klikker på »**Slet N invitationer**«. Sletningen fortsætter, selv om du lukker beskeden: opsummeringen kommer i beskeden og i serverens logs. Det brugerdefinerede URL slettes aldrig.
 
-| | Gratis | <span className="badge-premium">Premium</span> |
+| | Gratis | <PremiumTag /> |
 |---|---|---|
 | Hyppighed | Én prune om ugen | Én prune om dagen |
 | Invitationer pr. prune | Højst 100: de mindst brugte, derefter de ældste | Ingen grænse |
 
 ## Ofte stillede spørgsmål {#faq}
+
+### Hvor mange invitationer kan en Discord-server have?
+
+Højst 1.000. Kør `/invites` for at se, hvor mange din server allerede har, og hvor mange der aldrig er brugt.
+
+### Hvordan ser jeg, hvem der inviterer flest på en Discord-server?
+
+Kør `/invites`, og se på »**Største skabere**«: afsnittet viser de 3 medlemmer, der har bragt flest folk ind. Du kan også rangere dem efter antal oprettede invitationer.
+
+### Hvordan opretter jeg en Discord-invitation, der giver en rolle?
+
+I `/invites` skal du klikke på »**Opret invitation**«, vælge rollerne i »**Roller givet ved ankomst**« og derefter klikke på »**Opret**«. Roller med en følsom tilladelse afvises.
+
+### Hvordan sletter jeg unødvendige Discord-invitationer?
+
+I hånden under Serverindstillinger > Invitationer. Med [Premium](/premium) sletter den [automatiske grænse](#auto-limit) de ældste og mindst brugte, når serveren overskrider det valgte antal.
 
 ### Hvad sker der, når en server når 1.000 invitationer?
 

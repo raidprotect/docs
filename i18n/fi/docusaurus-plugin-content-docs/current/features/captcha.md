@@ -1,44 +1,49 @@
 ---
-title: Captcha (vahvistus)
-description: "RaidProtectin captcha estää selfbotit ja raidit: jokaisen uuden jäsenen on todistettava olevansa ihminen ennen kuin hän pääsee Discord-palvelimellesi."
+title: "Discord-captcha: vahvista uudet jäsenet"
+sidebar_label: Captcha (vahvistus)
+description: "Lisää captcha Discord-palvelimesi sisäänkäynnille: jokainen uusi jäsen todistaa olevansa ihminen, ja raidit ja selfbotit pysyvät ulkona."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import CaptchaMockup from '@site/src/components/DiscordMessage/mockups/captcha';
 
+[Raidit](/learn/discord-raid) ja [selfbotit](/learn/self-bot) tuovat Discord-palvelimellesi automaattisia tilejä. RaidProtectin **captcha** pysäyttää ne sisäänkäynnillä: jokaisen uuden jäsenen on ratkaistava pieni pulma ennen kuin hän pääsee kanaville. Se on valinnainen, ja voit itse valita, milloin se vaaditaan: jokaisella saapumisella, vain raidin aikana tai myös epäilyttäville tileille.
+
 <CaptchaMockup />
 
-RaidProtectin **captcha** pyytää jokaista uutta jäsentä ratkaisemaan pienen pulman ennen kuin hän pääsee Discord-palvelimellesi. Näin se estää [selfbotit](/fi/learn/self-bot) ja [raidit](/fi/learn/discord-raid) suodattamalla pois tilit, jotka eivät ole ihmisiä.
+<InBrief>
 
-Se on yksi RaidProtectin suosituimmista ominaisuuksista, ja se on täysin valinnainen. Sinä päätät, milloin se otetaan käyttöön: jokaisella saapumisella, vain raidin aikana tai myös epäilyttäville tileille.
+- <BotIcon name="CaptchaWhite" />**Mihin sitä käytetään:** päästetään sisään ihmiset ja estetään automaattiset tilit ennen niiden ensimmäistä viestiä.
+- <BotIcon name="Time" />**Oletus:** käyttöön otettuna se koskee jokaista saapujaa, ja pulman ratkaisuun on 3 yritystä ja 30 sekuntia.
+- <BotIcon name="Settings" />**Mistä asetetaan:** <SettingsPath to={['Saapujat', 'Captcha']} />
 
-:::tip Miksi captcha?
-Raidi perustuu lähes aina kertakäyttötileihin, jotka on luotu sarjatuotantona ja jotka liittyvät kaikki muutamassa sekunnissa. Ihminen ratkaisee pienen pulman vaivatta, mutta skripti ei onnistu siinä tai paljastuu. Captcha pysäyttää nämä tilit **ennen** kuin ne ehtivät kirjoittaa yhtäkään viestiä.
-:::
+</InBrief>
 
-## ❓ Captchan toiminta {#working}
+## <BotIcon name="CaptchaWhite" />Miten captcha toimii? {#working}
 
-Captcha perustuu rooliin **@Vahvistamaton** ja kanavaan **#vahvistus**. Kun käyttäjä liittyy palvelimellesi:
-- **Odotustila:** annamme hänelle roolin **@Vahvistamaton**, joka rajoittaa pääsyn pelkkään **#vahvistus**-kanavaan. Hänet mainitaan siellä, ja maininta poistetaan sitten: näin kanava pysyy hänen löydettävissään.
-- **Tehtävä:** kanavalla hän napsauttaa ”**Vahvista**”-painiketta viestissä ”**Vahvistusjärjestelmä**” ja ratkaisee pulman [RaidProtect-Activityssä](#activity) poistumatta Discordista. Jos olet valinnut [näppäimistön Discordissa](#keypad), hän kirjoittaa sen sijaan kuvassa näkyvän koodin.
-- **Onnistuminen:** rooli **@Vahvistamaton** poistetaan, ja jäsen pääsee palvelimelle. Hänen [automaattiset roolinsa](./onboarding.md#autorole) ja [tervetuloviestinsä](./onboarding.md#welcome-message) lähtevät tässä vaiheessa.
-- **Epäonnistuminen:** kun yritykset loppuvat, hänet poistetaan palvelimelta, asetetaan jailiin tai estetään muutamaksi minuutiksi ennen uutta yritystä asetuksesi mukaan. Jokainen loppuun käytetty yrityskierros kirjataan jäsenelle, vaikka hän lähtisi palvelimelta (myös epäonnistuneen yrityksen jälkeen): [toinen epäonnistuminen alle 24 tunnin sisällä](#lock) lukitsee captchan 24 tunniksi.
-- **Lokit:** jokainen saapuminen kirjataan lokikanavalle tilin luontipäivän kanssa, samoin onnistumiset, epäonnistumiset ja umpeutuneet määräajat. Onnistumisen lokissa näkyvät suoritettu tehtävä (”**Activityn pulma**”, ”**Näppäimistö Discordissa**” tai ”**Syötetty koodi**”) ja siihen kulunut aika.
-- **Diagnostiikka:** RaidProtect havaitsee itse oikeuksien ja kanavan näkyvyyden ongelmat Discordin [perehdytyksessä](../guides/onboarding.md) sekä roolin **@Vahvistamaton** vuodot ja ehdottaa niiden korjaamista.
+Raidi perustuu lähes aina kertakäyttötileihin, jotka on luotu sarjatuotantona ja jotka liittyvät kaikki muutamassa sekunnissa. Ihminen ratkaisee pienen pulman vaivatta, mutta skripti ei pysty siihen tai paljastuu. Captcha pysäyttää nämä tilit **ennen** kuin ne voivat kirjoittaa yhtään viestiä.
 
-Viesti ”**Vahvistusjärjestelmä**” pysyy paikallaan kaikille saapuville: yksi ja sama viesti, eikä kukaan voi kirjoittaa kanavalle **#vahvistus**. Sen ”**Translate**”-painike kääntää viestin jäsenen kielelle. Jos viesti poistetaan, RaidProtect lähettää sen itse uudelleen seuraavalla saapumisella, Captcha-näyttöä avattaessa tai komennolla `/display`.
+Se perustuu rooliin **@Vahvistamaton** ja kanavaan **#vahvistus**. Kun käyttäjä liittyy palvelimellesi:
 
-:::info
-**Ei poistoa palvelimelta oletuksena.** Uusi captcha ei poista palvelimelta jäseniä, jotka eivät ratkaise sitä: he jäävät palvelimelle ilman pääsyä, kunnes heidät on vahvistettu. Voit asettaa [ajan ennen poistoa](#timeout).
-:::
+1. **Hän odottaa sisäänkäynnillä.** Annamme hänelle roolin **@Vahvistamaton**, joka rajaa hänen pääsynsä pelkkään **#vahvistus**-kanavaan. Hänet mainitaan siellä, ja maininta poistetaan, jotta hän löytää kanavan.
+2. **Hän suorittaa tehtävän.** Hän napsauttaa viestin ”**Vahvistusjärjestelmä**” painiketta ”**Vahvista**” ja ratkaisee pulman [RaidProtectin Activityssä](#activity) poistumatta Discordista. Jos olet valinnut [näppäimistön Discordissa](#keypad), hän kirjoittaa sen sijaan kuvassa näkyvän koodin.
+3. **Jos hän onnistuu, hän pääsee sisään.** Rooli **@Vahvistamaton** poistetaan ja jäsen pääsee palvelimelle. Tällöin hän saa [automaattiset roolinsa](./onboarding.md#autorole) ja [tervetuloviestinsä](./onboarding.md#welcome-message).
+4. **Jos yritykset loppuvat, hän saa rangaistuksen.** [Asetuksesi](#difficulty) mukaan hänet poistetaan palvelimelta, asetetaan jailiin tai estetään muutamaksi minuutiksi ennen uutta yritystä. [Toinen epäonnistuminen alle 24 tunnissa](#lock) lukitsee captchan 24 tunniksi.
+
+**Jäsentä, joka ei yritä captchaa, ei poisteta oletuksena.** Hän pysyy palvelimella ilman pääsyä, kunnes hänet vahvistetaan. Voit asettaa [ajan ennen poistoa](#timeout).
+
+**Viesti ”Vahvistusjärjestelmä”** on kaikille saapujille sama, eikä kukaan voi kirjoittaa kanavalle **#vahvistus**. Sen ”**Translate**”-painike kääntää sen jäsenen kielelle. Jos viesti poistetaan, RaidProtect lähettää sen itse uudelleen seuraavan saapujan yhteydessä, Captcha-näkymän avautuessa tai komennolla `/display`.
+
+**Lokeihin** kirjataan jokainen saapuminen tilin luontipäivän kanssa sekä onnistumiset, epäonnistumiset ja umpeutuneet määräajat. Onnistumisen lokissa näkyy suoritettu tehtävä (”**Activityn pulma**”, ”**Näppäimistö Discordissa**” tai ”**Syötetty koodi**”) ja siihen kulunut aika.
+
 :::warning
-**Oikeuksien hallinta:** RaidProtect määrittää roolin **@Vahvistamaton** oikeudet automaattisesti. Voit nimetä roolin ja kanavan uudelleen, mutta älä poista niitä. RaidProtect tarvitsee oikeudet `KICK_MEMBERS` ja `MANAGE_ROLES`, ja sen on oltava roolin **@Vahvistamaton** yläpuolella.
+RaidProtect asettaa itse roolin **@Vahvistamaton** oikeudet. Voit nimetä roolin ja kanavan uudelleen, mutta älä poista niitä. RaidProtect tarvitsee oikeudet `KICK_MEMBERS` ja `MANAGE_ROLES`, ja sen on oltava roolin **@Vahvistamaton** yläpuolella.
 :::
 
 ### Pulma Activityssä {#activity}
 
-”**Vahvista**”-painike avaa **RaidProtect-Activityn**: jäsen ratkaisee pienen pulman suoraan Discordissa, tietokoneella tai mobiilissa, palvelimesi väreillä ja [perehdytyksesi](../guides/onboarding.md) kanavalinkeillä. [Premium](/fi/premium)-palvelimella, jolla on kuvake, se näytetään RaidProtect-logon sijaan. Vahvistuksen jälkeen hän näkee siellä [tervetulokorttinsa](./onboarding.md#welcome-message).
+”**Vahvista**”-painike avaa **RaidProtect-Activityn**: jäsen ratkaisee pienen pulman suoraan Discordissa, tietokoneella tai mobiilissa, palvelimesi väreillä ja [perehdytyksesi](../guides/onboarding.md) kanavalinkeillä. [Premium](/premium)-palvelimella, jolla on kuvake, se näytetään RaidProtect-logon sijaan. Vahvistuksen jälkeen hän näkee siellä [tervetulokorttinsa](./onboarding.md#welcome-message).
 
 Activity arpoo yhden kahdesta tehtävästään niiden joukosta, jotka on valittu kohdassa [Vaikeus](#difficulty):
 
@@ -56,7 +61,6 @@ Raidin aikana tai jäsenelle, joka on juuri epäonnistunut, Activity voi tarjota
 - **Tiimisi tarkistus:** epäselvässä tapauksessa jäsen pysyy estettynä sisäänkäynnillä ilman kulumassa olevaa määräaikaa, ja tiimisi saa automaattisen captcha-raportin. Se saapuu [ilmoitusten](./reports.md) kanavalle, muuten [captchan lokeihin](#logs), muuten palvelimen lokeihin. Kun raportti on otettu käsiteltäväksi, se tarjoaa vaihtoehdot ”**Päästä sisään**”, ”**Linkitä toiseen jäseneen**” ([Identity Updaten](#activity-alts) kanssa) ja ”**Hylkää**”, joka toteuttaa captchan epäonnistumistoimesi (poisto palvelimelta, jail tai esto): rangaistusvalikkoa ei näytetä.
 - **Jail yritysten loppuessa:** tällä jailillä ei ole kestoa, ja se avaa myös tarkistusraportin. ”**Päästä sisään**” poistaa jailin ja vahvistaa jäsenen. Muussa tapauksessa rankaise häntä.
 - **Suostumus hylätty:** jos [suostumusvaihe](#consent) näytetään ja jäsen kieltäytyy laitteensa tarkistamisesta, hän saa epäonnistumistoimen kuten yritysten loppuessa (poisto palvelimelta, jail tai esto).
-- **Tietojen poisto:** jäsen voi pyytää vahvistustietojensa poistamista osoitteesta [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Hän suorittaa tällöin captchan uudelleen, ja hänen rangaistuksensa säilyvät.
 
 </details>
 
@@ -66,7 +70,7 @@ Joillakin laitteilla Activity ei käynnisty. Muutaman sekunnin kuluttua jäsen s
 
 ### Näppäimistö Discordissa {#keypad}
 
-Jotkut jäsenet epäröivät avata Activityn, koska luulevat sitä huijaukseksi. Voit tarjota heille sen sijaan captchan, joka pysyy kokonaan Discordissa: valitse ”**Tila**”-valitsimesta ”**Näppäimistö Discordissa (ei suositeltu)**”.
+Jotkut jäsenet epäröivät avata Activityn, koska pitävät sitä huijauksena. Voit tarjota heille sen sijaan koodin, joka kirjoitetaan näppäimistöllä Discord-viestissä: valitse ”**[Tila](#display-mode)**”-valitsimesta ”**Näppäimistö Discordissa (ei suositeltu)**”.
 
 - ”**Vahvista**”-painike lähettää jäsenelle vain hänelle näkyvänä viestinä kuvan, jossa on 5 merkin koodi (numeroita ja kirjaimia A–F), sekä 16 näppäimen näppäimistön, joka sekoitetaan jokaisella captchalla. ”**Pyyhi**” aloittaa syötön alusta.
 - Koodi arvioidaan, kun se on kokonainen. Väärä koodi maksaa yhden yrityksen, ja siihen sovelletaan samoja [yrityksiä ja samaa epäonnistumistoimea](#difficulty) kuin pulmaan.
@@ -83,7 +87,7 @@ Siirtyminen Activitystä näppäimistöön tai päinvastoin pitää captcha-vies
 
 RaidProtect ei kerää captchan läpäisevien jäsenten IP-osoitetta, ja Activity näyttää tämän itse jäsenelle.
 
-- **Laitteen tarkistus:** automaattien ja kaksoistilien havaitsemiseksi Activity tarkistaa jäsenen laitteen. Keräämämme tiedot auttavat tunnistamaan jo nähdyn laitteen, eivät selvittämään, kuka sitä käyttää. Vaihe, joka kertoo asiasta jäsenelle ja pyytää hänen suostumustaan, määritetään [suostumuksella](#consent).
+Automaattien ja kaksoistilien tunnistamiseksi Activity tarkistaa jäsenen laitteen. Keräämämme tieto auttaa tunnistamaan jo nähdyn laitteen, ei sitä, kuka sitä käyttää. Vaihe, joka kertoo jäsenelle asiasta ja pyytää hänen suostumustaan, asetetaan [suostumuksella](#consent).
 
 <details>
 <summary>Mitä RaidProtect kerää ja mitä ei</summary>
@@ -93,7 +97,9 @@ RaidProtect ei kerää captchan läpäisevien jäsenten IP-osoitetta, ja Activit
 
 </details>
 
-Jäsen voi pyytää vahvistustietojensa poistamista osoitteesta [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Lue artikkelimme [captchasta ja vahvistuksesta Discordissa](/fi/learn/captcha-discord), niin ymmärrät jäsenten vahvistamisen eri tavat.
+Jäsen voi pyytää vahvistustietojensa poistamista osoitteesta [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Hän suorittaa silloin captchan uudelleen, ja hänen rangaistuksensa säilyvät.
+
+Jos haluat ymmärtää jäsenten vahvistamisen eri tavat, lue artikkelimme [captchasta ja vahvistuksesta Discordissa](/learn/captcha-discord).
 
 ### Captchan havaitsemat kaksoistilit <span className="badge-experiment">Kokeilu</span> {#activity-alts}
 
@@ -112,13 +118,11 @@ Sinulle näytetään vain oman palvelimesi tilit: muista palvelimista ei kerrota
 
 <ExperimentCard title="Identity Update">
 
-Kaksoistilien havaitseminen kuuluu **Identity Updateen**, joka on kokeiluvaiheessa: se ei ole vielä käytettävissä kaikilla palvelimilla.
+**Identity Update** on kokeilu, joka on tarkoitettu vain <PremiumTag />-palvelimille.
 
 </ExperimentCard>
 
-## 🚪 Captchan määrittäminen {#config}
-
-Captchan käyttöönotto on helppoa ja nopeaa.
+## <BotIcon name="Settings" />Miten captcha asetetaan? {#config}
 
 1. Anna [komento `/settings`](../setup.md#settings).
 2. Avaa ”**Saapuvat**”-välilehti.
@@ -126,11 +130,13 @@ Captchan käyttöönotto on helppoa ja nopeaa.
 4. Valitse kanava, jolla captchat suoritetaan, tai käytä painiketta ”**Luo minulle yksi**”.
 5. Napsauta ”**Ota käyttöön**”. Rooli **@Vahvistamaton** luodaan, ja sen oikeudet asetetaan kaikille kanaville.
 
-Captcha käynnistyy laukaisulla **Aina**, 3 yrityksellä, 30 sekunnin ratkaisuajalla ja ilman aikaa ennen poistoa. Säädät sen jälkeen jokaista asetusta Captcha-näytöllä, ja seuraavat osiot noudattavat sen järjestystä ylhäältä alas.
+Captcha alkaa laukaisulla **Aina**, 3 yrityksellä, 30 sekunnilla pulman ratkaisuun ja ilman aikaa ennen poistoa. Voit sen jälkeen muuttaa jokaista asetusta samassa näkymässä. Alla olevat osiot seuraavat sitä ylhäältä alas.
 
 <Settings start="captcha" />
 
 ### Tila {#display-mode}
+
+<SettingsPath to={['Saapujat', 'Captcha', 'Tila']} />
 
 ”**Tila**”-valitsin kytkee captchan päälle tai pois:
 
@@ -146,6 +152,8 @@ Jos haluat captchan olevan huomaamaton raidien ulkopuolella, aseta sen [laukaisu
 :::
 
 ### Laukaisu {#trigger}
+
+<SettingsPath to={['Saapujat', 'Captcha', 'Laukaisu']} />
 
 ”**Laukaisu**”-valitsin määrittää, milloin saapuvat suorittavat captchan:
 
@@ -166,7 +174,9 @@ Laukaisu **Älykäs** arvioi jokaisen saapujan profiilin. Jäsentä, jonka tiimi
 
 ### Vaikeus {#difficulty}
 
-”**Vaikeus**”-rivi tiivistää nämä asetukset. Napsauta sen vieressä ”**Muokkaa**” muuttaaksesi niitä ikkunassa.
+<SettingsPath to={['Saapujat', 'Captcha', 'Vaikeus']} />
+
+Napsauta ”**Muokkaa**” ”**Vaikeus**”-rivin vieressä, joka tiivistää nämä asetukset, muuttaaksesi niitä ikkunassa.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -177,13 +187,13 @@ Laukaisu **Älykäs** arvioi jokaisen saapujan profiilin. Jäsentä, jonka tiimi
 | ”**Ratkaisuaika**” | Pois käytöstä, 15, 30 tai 45 sekuntia, 1, 2, 3 tai 5 minuuttia: pulman ratkaisuun jätetty aika, lasketaan ensimmäisestä tehtävästä alkaen | 30 sekuntia |
 | ”**Tarjotut tehtävät**” | ”**Pulma**” (vedä pala paikalleen) ja ”**Yhdistä pisteet**”, vähintään yksi: jokainen uusi tehtävä arvotaan valittujen joukosta. Vain Activityn kanssa | Molemmat |
 
-:::info
-Valinta ”**Yritykset loppu: Jail**” asettaa jäsenen [jailiin](./sanctions.mdx#jail) poiston sijaan. Se edellyttää Jail-roolin määrittämistä ”**Moderointi**”-välilehdellä kohdassa ”**Rangaistukset**”. Valinta ”**Yritykset loppu: estä 10 min**” pitää jäsenen palvelimella: hän odottaa 10 minuuttia ja aloittaa sitten uusilla yrityksillä.
-:::
+Kun yritykset ovat lopussa:
 
-:::note
-Valitusta toiminnosta riippumatta toinen loppuun käytetty yrityskierros alle 24 tunnin sisällä lukitsee captchan 24 tunniksi: katso [24 tunnin lukitus](#lock).
-:::
+- ”**Yritykset loppu: poista palvelimelta**” poistaa jäsenen palvelimelta.
+- ”**Yritykset loppu: Jail**” asettaa jäsenen [jailiin](./sanctions.mdx#jail). Tämä vaatii Jail-roolin, joka määritetään kohdassa ”**Moderointi**” > ”**Rangaistukset**”.
+- ”**Yritykset loppu: estä 10 min**” pitää jäsenen palvelimella: hän odottaa 10 minuuttia ja aloittaa sitten alusta uusilla yrityksillä.
+
+Kaikissa kolmessa tapauksessa toinen yritysten loppuminen alle 24 tunnissa laukaisee [24 tunnin lukon](#lock).
 
 :::tip Esimerkkiasetus
 Kaikille avoimella yhteisöpalvelimella pidä laukaisuna **Aina**, 3 yritystä ja 30 sekuntia sekä ”**Yritykset loppu: estä 10 min**”: oikea jäsen, joka erehtyy, yrittää pian uudelleen, kun taas skripti tuhlaa aikaansa. Suljetummalla palvelimella, jonne tullaan lähinnä kutsulla, valitse mieluummin laukaisu **Automaattinen**: captcha tulee voimaan vain raidin tai korkean DISCON-hälytyksen aikana [Auto RaidModen](./raid-mode.md#action) mukaan.
@@ -191,9 +201,11 @@ Kaikille avoimella yhteisöpalvelimella pidä laukaisuna **Aina**, 3 yritystä 
 
 ### Muistutus vahvistamattomille <span className="badge-premium">Premium</span> {#reminder}
 
-Jäsen, joka ei ole ratkaissut captchaa, unohtaa sen usein. [Premiumilla](/fi/premium) RaidProtect muistuttaa häntä: valittuina päivinä se mainitsee roolin **@Vahvistamaton** captcha-kanavalla ja poistaa viestinsä sitten yhden tai kahden sekunnin kuluttua. Jokainen jäsen, joka ei ole ratkaissut captchaa, saa ilmoituksen, joka tuo hänet takaisin captchaan, eikä kanavalle jää jälkeä.
+<PremiumCard only compact>
 
-Napsauta ”**Muistutus**” rivin ”**Muistutus vahvistamattomille**” vieressä säätääksesi sitä ikkunassa:
+Jäsen, joka ei ole ratkaissut captchaa, unohtaa sen usein. RaidProtect muistuttaa: valitsemanasi päivinä se mainitsee roolin **@Vahvistamaton** captchan kanavalla ja poistaa viestin sekunnin tai kahden kuluttua. Jokainen jäsen, joka ei ole ratkaissut captchaa, saa ilmoituksen, joka tuo hänet takaisin captchaan, eikä kanavalle jää jälkeä.
+
+Napsauta kohdassa <SettingsPath to={['Saapujat', 'Captcha', 'Muistutus vahvistamattomille']} /> ”**Muistutus**” asettaaksesi sen ikkunassa:
 
 | Asetus | Arvot |
 |---|---|
@@ -203,9 +215,11 @@ Napsauta ”**Muistutus**” rivin ”**Muistutus vahvistamattomille**” vieres
 
 Lähetysaika vaihtelee päivittäin aikavälin sisällä [palvelimen aikavyöhykkeen](./transparency.md#recap-schedule) mukaan. Mitään ei lähetetä, jos kenelläkään jäsenellä ei ole roolia **@Vahvistamaton**. Jos RaidProtect ei voi kirjoittaa captcha-kanavalle, ”**Muistutus vahvistamattomille**”-rivi näyttää hälytyksen ja nimeää puuttuvat oikeudet.
 
+</PremiumCard>
+
 ### 24 tunnin lukitus toisesta epäonnistumisesta {#lock}
 
-Jokainen loppuun käytetty yrityskierros kirjataan jäsenelle, vaikka hän lähtisi palvelimelta sen jälkeen; myös epäonnistuneen yrityksen jälkeen lähtevä jäsen lasketaan. **Toinen epäonnistuminen alle 24 tunnin sisällä** lukitsee captchan 24 tunniksi: jäsen ei voi yrittää uudelleen, vaikka poistuisi palvelimelta ja palaisi.
+Jokainen yritysten loppuminen kirjataan jäsenelle, vaikka hän poistuisi palvelimelta sen jälkeen. Myös epäonnistuneen yrityksen jälkeen lähtenyt jäsen lasketaan. **Toinen epäonnistuminen alle 24 tunnissa** lukitsee captchan 24 tunniksi: jäsen ei voi yrittää uudelleen, vaikka poistuisi palvelimelta ja palaisi.
 
 - Toiminnolla ”**Esto**” esto pidennetään lukituksen loppuun, ja epäonnistumisloki mainitsee sen.
 - Onnistunut captcha poistaa lukituksen.
@@ -213,17 +227,19 @@ Jokainen loppuun käytetty yrityskierros kirjataan jäsenelle, vaikka hän läht
 
 ### Aika ennen poistoa {#timeout}
 
-”**Aika ennen poistoa**”-valitsin tarjoaa vaihtoehdot ”**Pois käytöstä**” (oletus), 5, 15 tai 30 minuuttia, 1 tunti tai ”**Mukautettu arvo**” 30 sekunnista 1 tuntiin, [Premiumilla](/fi/premium) jopa 24 tuntiin. Aika lasketaan jäsenen saapumisesta: jos häntä ei ole vahvistettu ajoissa, hän saa epäonnistumistoimesi (poisto palvelimelta, jail tai esto). Määräaika säilyy botin uudelleenkäynnistyksessä.
+<SettingsPath to={['Saapujat', 'Captcha', 'Aika ennen poistoa']} />
+
+Aika lasketaan jäsenen saapumisesta: jos häntä ei ole vahvistettu ajoissa, hän saa epäonnistumisen toimenpiteen (poisto, jail tai esto). Määräaika säilyy, vaikka botti käynnistyisi uudelleen.
+
+Valitse ”**Pois käytöstä**” (oletus), 5, 15 tai 30 minuuttia, 1 tunti tai ”**Mukautettu arvo**” 30 sekunnista 1 tuntiin, jopa 24 tuntiin <PremiumTag />-palvelimilla. 15–30 minuutin aika antaa oikealle jäsenelle aikaa palata Discordiin ja suorittaa captcha, ja poistaa tilit, jotka eivät koskaan palaa.
 
 :::warning
 Kun aika on pois käytöstä, vahvistamattomat tilit jäävät palvelimelle ja voivat lähettää yksityisviestejä jäsenillesi. Aseta aika tai sulje yksityisviestit [yksityisviestien lukituksella](./dm-lock.mdx). Yli 15 minuutin ajalla näyttö pyytää myös ottamaan yksityisviestien lukituksen käyttöön: koko tämän ajan vahvistamattomat tilit pysyvät palvelimella.
 :::
 
-:::tip Mikä aika kannattaa valita?
-15–30 minuutin aika antaa oikealle jäsenelle mahdollisuuden palata Discordiin ja suorittaa captcha, mutta poistaa tilit, jotka eivät koskaan palaa.
-:::
-
 ### Activityn suostumus {#consent}
+
+<SettingsPath to={['Saapujat', 'Captcha', 'Activityn suostumus']} />
 
 Ennen pulmaa Activity voi näyttää vaiheen, joka kertoo jäsenelle kerätyistä tiedoista ja pyytää hänen suostumustaan. ”**Activityn suostumus**”-valitsin määrittää, kenelle se näytetään:
 
@@ -236,19 +252,19 @@ Jäsen, joka kieltäytyy, saa epäonnistumistoimesi, kuten yritysten loppuessa.
 
 ### Lokit {#logs}
 
-Jos palvelimesi on suosittu, captchaan liittyvät lokit voivat täyttää pääasiallisen lokikanavasi. Voit ohjata ne toiselle kanavalle napsauttamalla ”**Muokkaa**” vahvistuskanavan vieressä ja valitsemalla kanavan kohdasta ”**Captchan lokit**” sen alla. Ilman valittua kanavaa ne menevät palvelimen lokikanavalle. Löydät saman asetuksen myös ”**Työkalut**”-välilehdeltä kohdasta ”**RaidProtect-lokit**”, ”**Captcha**”-riviltä.
+Jos palvelimesi on suosittu, captchan lokit voivat täyttää pääasiallisen lokikanavasi. Jos haluat lähettää ne toiselle kanavalle, avaa <SettingsPath to={['Saapujat', 'Captcha', 'Vahvistuskanava']} />, napsauta ”**Muokkaa**” ja valitse kanava kohdassa ”**Captchan lokit**” vahvistuskanavan alla. Jos kanavaa ei ole valittu, ne menevät palvelimen lokikanavalle. Löydät saman asetuksen myös ”**Työkalut**” > ”**RaidProtect-lokit**” -välilehdeltä, riviltä ”**Captcha**”.
 
 Captchan kanava ei voi vastaanottaa lokeja, koska vahvistamattomilla jäsenillä on sinne pääsy: RaidProtect kieltäytyy valitsemasta sitä lokikanavaksi ja kieltäytyy lokeja vastaanottavasta kanavasta captchan kanavana.
 
 ### Captcha-näytön hälytykset {#alerts}
 
-Captcha-näyttö näyttää huomautuksia, kun jokin estää vahvistuksen toimimasta kunnolla:
+RaidProtect havaitsee itse oikeusongelmat, Discordin [perehdytyksessä](../guides/onboarding.md) näkymättömän vahvistuskanavan ja roolin **@Vahvistamaton** vuodot. Captcha-näkymä näyttää ne kehyksissä ja ehdottaa korjausta:
 
 <details>
 <summary>Neljä mahdollista hälytystä ja niiden korjaaminen</summary>
 
 - **Kanava ei näy saapuessa:** vahvistuskanava ei ole yhdessäkään Discordin perehdytyksen oletuskanavassa. Napsauta ”**Siirrä kategoriaan** _kategoria_” tai ”**Luo uusi kategoria**”, jotta korjaamme sen, tai seuraa [perehdytysopasta](../guides/onboarding.md).
-- **Roolin @Vahvistamaton vuodot:** Discordin perehdytyksen samalla kertaa kuin **@Vahvistamaton** antamat roolit ohittavat vahvistuksen, rooli **@Vahvistamaton** sisältää oikeuksia, **@everyone**-roolilla on oikeus `ADMINISTRATOR`, tai kanavia jää vahvistuksessa olevien jäsenten (tai jailin) nähtäväksi. ”**Korjaa**”-painike sulkee kyseiset kanavat. Jos tämä on tarkoituksellista, ”**Merkitse kunnossa olevaksi**” pitää hälytyksen sammuksissa, kuten [auditoinnin](./audit.md#ignore) poikkeukset.
+- **Roolin @Vahvistamaton vuodot:** Discordin perehdytyksen samalla kertaa kuin **@Vahvistamaton** antamat roolit ohittavat vahvistuksen, rooli **@Vahvistamaton** sisältää oikeuksia, `@everyone`-roolilla on oikeus `ADMINISTRATOR`, tai kanavia jää vahvistuksessa olevien jäsenten (tai jailin) nähtäväksi. ”**Korjaa**”-painike sulkee kyseiset kanavat. Jos tämä on tarkoituksellista, ”**Merkitse kunnossa olevaksi**” pitää hälytyksen sammuksissa, kuten [auditoinnin](./audit.md#ignore) poikkeukset.
 - **Korkea vahvistustaso:** tämä Discordin taso saa odottamaan 10 minuuttia ennen kirjoittamista. Captcha suodattaa sisäänpääsyn jo valmiiksi: captchan kanssa suositeltu taso on **Keskitaso**.
 - **Puuttuvat oikeudet:** RaidProtect tarvitsee oikeudet `KICK_MEMBERS` ja `MANAGE_ROLES`.
 
@@ -262,38 +278,38 @@ Mitään ei tarvitse ottaa käyttöön: jo vahvistettu tiimisi jäsen (omistaja 
 
 ”**Testaa captcha**”-painike Captcha-näytön yläreunassa avaa myös Activityn samalla tavalla (sama vaadittu oikeus), myös ennen vahvistuskanavan valitsemista.
 
-## ✨ Lisäominaisuudet {#additional-features}
+## <BotIcon name="Role" />Rooli captchan jälkeen {#autorole}
 
-### Automaattinen rooli {#autorole}
+<Anchor id="additional-features" />Kun captcha on käytössä, [automaattiset roolit](./onboarding.md#autorole) annetaan sen onnistuttua. Ne asetetaan kohdassa <SettingsPath to={['Saapujat', 'Automaattiset roolit']} />, ei enää captchassa. Voit valita useita, ja aiempi asetuksesi on siirretty sinne automaattisesti.
 
-Automaattista roolia ei enää säädetä captchassa: se on siirretty ”**Saapuvat**”-välilehden [Automaattisiin rooleihin](./onboarding.md#autorole), jotka hyväksyvät useita rooleja. Aiempi asetuksesi on siirretty sinne automaattisesti. Kun captcha on käytössä, nämä roolit annetaan captchan onnistumisen jälkeen.
+Valitse niihin rooli, joka avaa kanavasi. Jos kanavasi on varattu tälle roolille, vahvistamaton tili ei näe niitä.
 
-:::tip Anna jäsenrooli vahvistuksen jälkeen
-Lisää automaattisiin rooleihin se, joka avaa kanavasi: se annetaan vasta captchan onnistuessa, joten vahvistamaton tili ei näe kanaviasi, jos ne on varattu tälle roolille.
-:::
+## <BotIcon name="User" />Jäsenen lähettäminen takaisin captchaan {#reverify}
 
-### Jäsenen palauttaminen captchaan {#reverify}
+Vaikuttaako tili epäilyttävältä saapumisen jälkeen, tai tuliko se sisään ennen kuin otit captchan käyttöön? Lähetä se takaisin captchaan:
 
-Tili vaikuttaa epäilyttävältä saapumisensa jälkeen, tai se vahvistettiin ennen captchan käyttöönottoa? Lähetä se takaisin captchaan:
+<Command name="/reverify (member) [reason]" />
 
-- komennolla ```/reverify (member) [reason]```;
-- tai napsauttamalla jäsentä hiiren kakkospainikkeella: **Sovellukset** → **Lähetä captchaan**.
+Voit myös napsauttaa jäsentä hiiren kakkospainikkeella: **Sovellukset** → **Lähetä captchaan**.
 
 Jäsen menettää roolinsa, saa roolin **@Vahvistamaton** ja suorittaa vahvistuksen uudelleen kuten saapuja. Jos hän onnistuu, hänen roolinsa palautetaan. Jos hän epäonnistuu, epäonnistumissääntösi tulee voimaan (poisto palvelimelta, jail tai esto) sekä [aika ennen poistoa](#timeout). Uudelleenohjaus kirjataan hänen rangaistushistoriaansa rangaistuksena ”**Uudelleenohjaus captchaan**”.
 
-Tarvitset oikeuden **Aseta jäsenille aikakatkaisu**, ja RaidProtect tarvitsee oikeudet **Hallinnoi rooleja** ja **Poista jäseniä palvelimelta**. Uudelleenohjaus evätään palvelimen omistajalta, jäseneltä, jonka korkein rooli on samalla tasolla kuin sinun tai sen yläpuolella, jäseneltä, joka on jo vahvistuksessa, sekä jailissa olevalta jäseneltä: poista ensin hänen jailinsa, sillä muuten captchan läpäiseminen palauttaisi hänelle pääsyn, jonka jail häneltä poistaa.
+RaidProtect tarvitsee oikeudet **Hallinnoi rooleja** ja **Poista jäseniä palvelimelta**. Uudelleenvahvistus evätään:
 
-### Captchan ohitus {#bypass}
+- palvelimen omistajalta;
+- jäseneltä, jonka korkein rooli on sinun roolisi tasolla tai sen yläpuolella;
+- jäseneltä, joka on jo vahvistuksessa;
+- jäseneltä, joka on jailissa: poista ensin hänen jailinsa, muuten captchan läpäisy palauttaisi hänelle pääsyn, jonka jail häneltä poistaa.
 
-Käytä komentoa: ```/bypass captcha [user]```
+## <BotIcon name="Key" />Jäsenen päästäminen sisään ilman captchaa {#bypass}
 
-Korvaa `[user]` halutulla [tunnuksella](../guides/id.mdx). Käyttäjällä on 10 minuuttia aikaa liittyä palvelimelle ilman captchan ratkaisemista. Jos käyttäjä on jo paikalla, captcha ratkaistaan automaattisesti. Voit myös käyttää komentoa ilman käyttäjää nähdäksesi ohituslistan nykyiset käyttäjät.
+Pitääkö kumppanin, vieraan tai juuri palkkaamasi moderaattorin päästä sisään odottamatta? Vapauta hänet captchasta:
 
-:::tip Kenelle tätä käytetään?
-Luotettavalle henkilölle, jonka on päästävä sisään odottamatta: kumppanille, vieraalle tai juuri rekrytoimallesi moderaattorille. Kehota häntä liittymään 10 minuutin kuluessa komennosta.
-:::
+<Command name="/bypass captcha [user]" />
 
-## 🤝 Captcha ja anti-raid toimivat paremmin yhdessä {#raid}
+Korvaa `[user]` hänen [tunnuksellaan](../guides/id.mdx). Hänellä on 10 minuuttia aikaa liittyä palvelimelle ratkaisematta captchaa: kerro hänelle. Jos hän on jo paikalla, captcha ratkaistaan automaattisesti. Ilman käyttäjää komento näyttää luettelon tällä hetkellä vapautetuista käyttäjistä.
+
+## <BotIcon name="AntiraidWhite" />Captcha ja raidisuoja yhdessä {#raid}
 
 Captcha toimii yhdessä muiden saapumissuojien kanssa:
 - **[Auto RaidMode](./raid-mode.md#action):** toiminnolla ”**Ohjaa captchaan**” aallon saapujat suorittavat captchan sen sijaan, että heidät poistettaisiin palvelimelta. Toiminnolla ”**Captcha jäädytetty raidin ajaksi**” he odottavat captchan takana ja suorittavat sen aallon jälkeen.
@@ -302,13 +318,33 @@ Captcha toimii yhdessä muiden saapumissuojien kanssa:
 
 ## Usein kysytyt kysymykset {#faq}
 
+### Miten lisään captchan Discord-palvelimelleni?
+
+Lisää RaidProtect palvelimellesi, anna komento `/settings`, avaa ”**Saapuvat**”-välilehti ja napsauta ”**Määritä**” kohdan ”**Captcha**” vieressä. Valitse vahvistuskanava tai anna RaidProtectin luoda sellainen ja napsauta sitten ”**Ota käyttöön**”. Rooli **@Vahvistamaton** ja sen oikeudet luodaan puolestasi.
+
+### Onko RaidProtectin captcha ilmainen?
+
+Kyllä. [Premium](/premium) lisää vaihtoehtoja: [muistutuksen vahvistamattomille](#reminder), jopa 24 tunnin [ajan ennen poistoa](#timeout) ja palvelimesi kuvakkeen Activityyn.
+
+### Miksi uudet jäsenet eivät näe vahvistuskanavaa?
+
+Varmista, että kanava kuuluu Discordin perehdytyksen oletuskanaviin. Jos ei kuulu, Captcha-näkymä näyttää [hälytyksen](#alerts) ja ehdottaa kanavan siirtämistä kategoriaan tai kategorian luomista. Voit myös seurata [perehdytysoppaan](../guides/onboarding.md) ohjeita.
+
+### Hakeeko captcha jäsenten IP-osoitteen?
+
+Ei. Activity avautuu Discordissa ja kulkee sen välityspalvelimen kautta, joka ei välitä meille IP-osoitetta. Sama pätee selaimessa tehtävään vahvistukseen. Katso [Yksityisyys](#privacy).
+
+### Miten saan jo palvelimella olevan jäsenen suorittamaan captchan?
+
+Käytä komentoa `/reverify (member)` tai napsauta jäsentä hiiren kakkospainikkeella ja valitse **Sovellukset** → **Lähetä captchaan**. Hän menettää roolinsa vahvistuksen ajaksi ja saa ne takaisin, jos onnistuu.
+
 ### Kuinka paljon aikaa captchan ratkaisemiseen on?
 
-Jäsenellä on oletuksena 3 yritystä (1–10) ja 30 sekuntia aikaa ratkaista pulma (voidaan poistaa käytöstä, enintään 5 minuuttia), laskettuna ensimmäisestä tehtävästä alkaen. Poistoaikaa ei ole oletuksena, mutta voit asettaa sellaisen enintään 1 tuntiin ([Premiumilla](/fi/premium) 24 tuntiin).
+Jäsenellä on oletuksena 3 yritystä (1–10) ja 30 sekuntia aikaa ratkaista pulma (voidaan poistaa käytöstä, enintään 5 minuuttia), laskettuna ensimmäisestä tehtävästä alkaen. Poistoaikaa ei ole oletuksena, mutta voit asettaa sellaisen enintään 1 tuntiin ([Premiumilla](/premium) 24 tuntiin).
 
 ### Mitä tapahtuu, jos jäsen epäonnistuu captchassa?
 
-Kun hänen yrityksensä loppuvat, hänet poistetaan palvelimelta, tai hänet asetetaan jailiin tai estetään 10 minuutiksi ennen uutta yritystä, jos olet valinnut niin. Jokainen loppuun käytetty kierros kirjataan jäsenelle, vaikka hän lähtisi palvelimelta, epäonnistuneen yrityksen jälkeen samoin kuin yritysten loppuessa: jos hän epäonnistuu toisen kerran alle 24 tunnin sisällä, captcha lukitaan 24 tunniksi eikä hän voi yrittää uudelleen, vaikka poistuisi ja palaisi. Onnistuminen poistaa lukituksen. Katso [24 tunnin lukitus](#lock).
+Kun yritykset loppuvat, jäsen poistetaan palvelimelta, tai hänet asetetaan jailiin tai estetään 10 minuutiksi ennen uutta yritystä, jos olet valinnut niin. Jos hän epäonnistuu toisen kerran alle 24 tunnissa, captcha lukitaan 24 tunniksi eikä hän voi yrittää uudelleen, vaikka poistuisi ja palaisi. Onnistuminen poistaa lukon. Voit lukea lisää [24 tunnin lukosta](#lock).
 
 ### Poistetaanko vahvistamattomat jäsenet automaattisesti palvelimelta?
 

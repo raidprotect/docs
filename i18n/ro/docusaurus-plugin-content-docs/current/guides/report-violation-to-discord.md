@@ -1,35 +1,41 @@
 ---
-title: Raportează o încălcare către Discord
-description: "Ai dat peste un utilizator rău intenționat pe Discord? Află cum să-l raportezi către Discord, ca să fie sancționat de la sursă."
+title: "Raportează un mesaj sau un cont către Discord"
+sidebar_label: Raportează o încălcare către Discord
+description: "Raportează un mesaj sau un cont către Discord: ce încălcări să raportezi, ce dovezi aduni, cum completezi formularul și ce răspuns să aștepți."
 ---
-Ai întâlnit un utilizator rău intenționat pe Discord? Raportează-l ca să fie sancționat.
 
-Pe Discord, nu toți utilizatorii au intenții bune. Dacă cineva are un comportament deosebit de dăunător pentru comunitate, este recomandat să **îl raportezi echipei Trust & Safety a Discord**. Dacă încălcarea se confirmă, utilizatorul riscă sancțiuni de la avertisment până la ștergerea contului. 😖
+Un utilizator îți hărțuiește membrii, distribuie conținut ilegal sau publică informații private? Banul îți protejează serverul, dar contul lui rămâne activ în altă parte. Raportează-l echipei **Trust & Safety** a Discord: dacă încălcarea se confirmă, riscă un avertisment și chiar ștergerea contului.
 
-## 🧐 Ce tipuri de încălcări trebuie raportate? {#types-of-violations}
+## <BotIcon name="Warning" />Ce încălcări trebuie raportate? {#types-of-violations}
 
-Desigur, nu orice încălcare duce la ștergerea contului. Comportamentele sancționabile sunt descrise în **[Ghidul comunității](https://discord.com/guidelines) Discord** (precum și în [Termenii serviciului](https://discord.com/terms), dar acesta e mai degrabă jargon juridic decât reguli clare). Lista tipurilor de raport de pe pagina de raportare este un rezumat foarte bun pentru cei care nu prea au chef să citească.
+- **De raportat către Discord:** comportamentele **dăunătoare pentru comunitate** (spam, promovarea de conținut ilegal etc.) și **atingerile grave aduse unei persoane** (doxxing, hărțuire).
+- **De rezolvat fără Discord:** pentru comportamentele mai puțin grave, **dă ban** utilizatorului de pe serverul tău sau [blochează-l](https://support.discordapp.com/hc/ro/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) pe tot Discordul.
+- **Dacă nu ești moderator pe server:** anunță și echipa lui de moderare, care trebuie să acționeze.
 
-De regulă, trebuie raportate comportamentele **dăunătoare pentru comunitate** (spam, promovarea de conținut ilegal etc.) sau cele care **aduc o atingere gravă unui utilizator** (doxxing, hărțuire).
+Regulile Discord sunt descrise în [Ghidul comunității](https://discord.com/guidelines). [Termenii serviciului](https://discord.com/terms) sunt mai juridici și mai greu de citit. Ca să mergi repede, lista tipurilor de raport din formularul de raportare e un bun rezumat.
 
-Pentru comportamentele mai puțin grave, **preferă ban-ul** (pe un server) sau [blocarea](https://support.discordapp.com/hc/fr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) (pe tot Discordul). Dacă nu ești moderator pe serverul unde au loc faptele, nu ezita să le raportezi echipei de moderare a serverului respectiv, care este obligată să acționeze.
+## <BotIcon name="Search" />Adună dovezile {#recover-evidences}
 
-## 🕵️ Adunarea dovezilor {#recover-evidences}
+Îți trebuie cel puțin un **link de mesaj**, iar dacă se poate mai multe. **Capturile de ecran nu ajută la nimic**: sunt prea ușor de falsificat.
 
-Ca să faci o raportare, ai nevoie de dovezi. Mai întâi, reține că **capturile de ecran nu ajută la nimic**, pentru că sunt foarte ușor de falsificat. Îți trebuie obligatoriu cel puțin un link de mesaj (mai multe e și mai bine).
+Pe mesajul pe care vrei să-l raportezi:
 
-**Aceste linkuri se obțin foarte ușor**. Pe un mesaj care corespunde încălcării pe care vrei s-o raportezi, fă clic dreapta > Copiază linkul mesajului (pe computer) sau apasă lung > Distribuie > Copiază în clipboard (pe mobil).
+- **Pe computer:** clic dreapta > „**Copiază linkul mesajului**”.
+- **Pe mobil:** apăsare lungă > „**Distribuie**” > „**Copiază în clipboard**”.
 
-## 📪 Raportează încălcarea echipei _Trust & Safety_ {#report-to-tns}
+## <BotIcon name="Report" />Trimite raportul {#report-to-tns}
 
-Raportarea este foarte simplă și durează doar câteva minute. Mai întâi, intră pe **formularul dedicat** de la linkul **https://dis.gd/report**.
+Raportarea durează câteva minute:
+
+1. Deschide formularul Discord: **https://dis.gd/report**.
+2. Alege tipul de raport. **Informațiile cerute diferă** în funcție de alegere.
+3. Lipește linkul mesajului în câmpul potrivit. Dacă ai și altele, adaugă-le în descriere.
+4. Descrie faptele cât mai complet și politicos, apoi trimite.
 
 ![Captură de ecran a raportului Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
 
-În funcție de tipul de raport ales, **ți se vor cere informații diferite**. Introdu linkul mesajului obținut la pasul anterior în câmpul potrivit (iar pe celelalte, eventual, în descriere). Nu ezita să fii **cât mai detaliat** și nu uita regulile elementare de politețe. 😇
+### Răspunsul Discord {#discord-response}
 
-### 📨 Răspunsul Discord {#discord-response}
-
-La câteva zile după raportare (în general în mai puțin de o săptămână), ar trebui să primești **un răspuns prin e-mail** din partea Discord. Reține că nu vei putea afla ce sancțiuni au fost aplicate (sau nu) utilizatorului raportat. 😒
+Discord **îți răspunde prin e-mail** după câteva zile, în general în mai puțin de o săptămână. Nu îți va spune dacă utilizatorul a fost sancționat, nici cum.
 
 ![Captură de ecran a răspunsului Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)

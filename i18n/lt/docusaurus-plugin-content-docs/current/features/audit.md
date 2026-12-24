@@ -1,67 +1,64 @@
 ---
-title: Saugumo auditas
-description: "RaidProtect komanda /audit analizuoja jūsų Discord serverio saugumą, randa konfigūracijos spragas ir siūlo jas ištaisyti vienu paspaudimu."
+title: "Discord serverio saugumo auditas: patikrinkite serverį"
+sidebar_label: Saugumo auditas
+description: "Patikrinkite Discord serverio saugumą su /audit: įvertinimas iš 100, spragų sąrašas ir mygtukas daugumai jų ištaisyti."
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 
+Vieno leidimo per daug `@everyone` rolei ar [neapsaugotos administratoriaus rolės](/learn/least-privilege) pakanka, kad Discord serveris atsidurtų pavojuje, o tokios spragos lengvai lieka nepastebėtos. RaidProtect **saugumo auditas** analizuoja jūsų serverio konfigūraciją, išvardija spragas ir siūlo daugumą jų ištaisyti vienu paspaudimu.
+
 <AuditMockup />
 
-Komanda `/audit` analizuoja jūsų Discord serverio konfigūraciją ir randa saugumo spragas: pernelyg laisvus leidimus, nepakankamą patikros lygį, [neapsaugotas administratorių roles](/lt/learn/least-privilege) ir kt. Tada ji siūlo daugumą problemų ištaisyti vienu paspaudimu.
+<InBrief>
 
-Naudokite komandą: ```/audit```
+- <BotIcon name="Search" />**Kam skirta:** rasti pavojingus serverio nustatymus ir juos ištaisyti.
+- <BotIcon name="TrendingUp" />**Rezultatas:** įvertinimas iš 100 ir pažymys nuo S iki E.
+- <BotIcon name="SupportsCommand" />**Komanda:** `/audit`
 
-:::info
-Komanda skirta tik nariams, turintiems leidimą `Administratorius`. Ataskaitą matote tik jūs (laikinas atsakymas).
-:::
+</InBrief>
 
-## ❓ Kaip veikia auditas {#working}
+## <BotIcon name="Search" />Kaip paleisti saugumo auditą {#working}
 
-RaidProtect jūsų serveriui priskiria **bendrą įvertinimą iš 100**, kartu su klase (nuo **S** iki **E**) ir vertinimu: **Puikus** (90 ir daugiau), **Geras** (70 ir daugiau), **Tobulintinas** (40 ir daugiau) arba **Kritinis** (mažiau nei 40).
+<Command name="/audit" />
 
-Ataskaita suskirstyta į tris kategorijas, kiekviena su savo įvertinimu:
+Ataskaitą matote tik jūs (laikinas atsakymas). RaidProtect skiria jūsų serveriui **bendrą įvertinimą iš 100** su pažymiu (nuo **S** iki **E**) ir vertinimu:
 
-- **Serverio konfigūracija**
-- **Rolės**
-- **Kanalai**
+| Įvertinimas | Vertinimas |
+|---|---|
+| 90 ir daugiau | **Puikus** |
+| 70 ir daugiau | **Geras** |
+| 40 ir daugiau | **Tobulintinas** |
+| Mažiau nei 40 | **Kritinis** |
 
-Spustelėkite kategorijos mygtuką „**Išsami informacija**“, kad pamatytumėte kiekvieno patikrinimo rezultatą, tada „**Atgal**“, kad grįžtumėte į ataskaitą. Mygtukas „**Atnaujinti**“ paleidžia analizę iš naujo po jūsų pakeitimų.
+Ataskaita padalyta į tris kategorijas, kurių kiekviena turi savo įvertinimą: **Serverio konfigūracija**, **Rolės** ir **Kanalai**.
+
+- „**Išsami informacija**“ rodo kiekvieno kategorijos patikrinimo rezultatą.
+- „**Atgal**“ grąžina į ataskaitą.
+- „**Atnaujinti**“ paleidžia analizę iš naujo po jūsų pakeitimų.
 
 ### Atliekami patikrinimai {#checks}
 
-| Kategorija | Patikrinimas |
-|---|---|
-| Serverio konfigūracija | **Patikros lygis** |
-| Serverio konfigūracija | **Atviro turinio filtras** |
-| Serverio konfigūracija | **Dviejų veiksnių autentifikacija (2FA) moderavimui** |
-| Serverio konfigūracija | **Numatytieji pranešimai** |
-| Serverio konfigūracija | **Reidų įspėjimai** |
-| Serverio konfigūracija | **DM Lock (viešas serveris)** * |
-| Serverio konfigūracija | **Botų skaičius** * |
-| Rolės | **@everyone leidimai** |
-| Rolės | **Savaime gaunamos rolės** |
-| Rolės | **Kvietimais suteikiamos rolės** |
-| Rolės | **Administratorių rolės** |
-| Rolės | **Administratoriai botai** * |
-| Kanalai | **Kanalo leidimai @everyone** |
-| Kanalai | **Perteklinių kanalų leidimai** |
-| Kanalai | **Komandos rolių kalbėjimo leidimai** * |
-| Kanalai | **Seni webhooks** * |
+**Informaciniai** patikrinimai rodomi ataskaitoje, bet įvertinimui įtakos neturi.
 
-Patikrinimai, pažymėti `*`, yra **orientaciniai**: jie rodomi ataskaitoje, bet neturi įtakos įvertinimui. **DM Lock (viešas serveris)** rodomas tik bendruomenės ar viešuose serveriuose.
+| Kategorija | Skaičiuojami į įvertinimą | Informaciniai |
+|---|---|---|
+| **Serverio konfigūracija** | Patikros lygis, atviro turinio filtras, dviejų veiksnių autentifikavimas (2FA) moderavimui, numatytieji pranešimai, reidų įspėjimai | DM Lock (viešas serveris), botų skaičius |
+| **Rolės** | `@everyone` leidimai, savarankiškai gaunamos rolės, kvietimais suteikiamos rolės, administratoriaus rolės | Administratoriai botai |
+| **Kanalai** | Kanalų leidimai `@everyone`, pertekliniai kanalų leidimai | Komandos rolių kalbėjimo leidimai, seni webhooks |
 
 Keli paaiškinimai apie šiuos patikrinimus:
 
-- **Savaime gaunamos rolės**: tai rolės, kurias narys gauna be moderatoriaus, nurodant jų šaltinį: Discord pasveikinimas, RaidProtect [automatinė rolė](./onboarding.md#autorole), boost, prenumerata, integracija arba susieta rolė.
-- **Komandos rolių kalbėjimo leidimai**: rolė, turinti moderavimo leidimą ir kai kuriuose kanaluose turinti kalbėjimo leidimus (rašyti, kalbėti…), kurie jau suteikti kitur. Juos paliekame, nes jie leidžia komandai kalbėti per [`/lock`](./channel-lock.md) ar [DISCON](./discon.md) 1 lygį. Tiesiog patikrinkite, ar kiekviena išvardyta rolė tikrai yra komandos rolė: kitu atveju ji išvengia užrakinimų.
+- **DM Lock (viešas serveris)**: rodomas tik bendruomenės ar viešuose serveriuose.
+- **Savarankiškai gaunamos rolės**: tai rolės, kurias narys gauna be moderatoriaus. Ataskaitoje nurodomas jų šaltinis: Discord sveikinimo ekranas, RaidProtect [automatinė rolė](./onboarding.md#autorole), boost, prenumerata, integracija arba susieta rolė.
+- **Komandos rolių kalbėjimo leidimai**: moderavimo leidimą turinti rolė, kuri kai kuriuose kanaluose turi kalbėjimo leidimų (rašyti, kalbėti…), jau suteiktų kitur. Juos paliekame, nes jie leidžia komandai kalbėti per [`/lock`](./channel-lock.md) ar 1 [DISCON](./discon.md) lygyje. Patikrinkite, ar kiekviena išvardyta rolė tikrai yra komandos rolė: kitaip ji išvengia užrakinimų.
 
-Jei RaidProtect trūksta leidimų tinkamai veikti, be įvertinimo rodomas atskiras įspėjimas. Patikrinimas, kuriam reikia nesuteikto leidimo (pavyzdžiui, Tvarkyti webhooks), pažymimas kaip neįvertintas.
+### Kai auditas mato ne viską {#incomplete}
 
-:::info
-Jei RaidProtect nemato kai kurių jūsų serverio kanalų, ataskaitoje rodomas langelis „**Neišsami analizė**“: šie kanalai neanalizuojami, o įvertinimas apima tik likusius.
-:::
+- **Trūksta leidimo:** jei RaidProtect trūksta leidimų tinkamam veikimui, be įvertinimo rodomas įspėjimas. Patikrinimas, kuriam reikia nesuteikto leidimo (pavyzdžiui, Tvarkyti webhooks), pažymimas kaip neįvertintas.
+- **Nematomas kanalas:** jei RaidProtect nemato kai kurių kanalų, ataskaitoje rodomas langelis „**Neišsami analizė**“. Šie kanalai neanalizuojami, o įvertinimas apima tik likusią dalį.
 
-## 🔧 Spragų taisymas vienu paspaudimu {#fix}
+## <BotIcon name="Custom" />Ištaisykite spragas vienu paspaudimu {#fix}
 
 Patikrinimai, kuriuos galima ištaisyti automatiškai, rodo mygtuką „**Taisyti**“:
 
@@ -70,7 +67,7 @@ Patikrinimai, kuriuos galima ištaisyti automatiškai, rodo mygtuką „**Taisyt
 | Patikros lygis | Serverio patikros lygį nustato į **Vidutinis** („Vidutinis“ ar aukštesnis laikomas tinkamu, „Žemas“ duoda įspėjimą, „Nėra“ yra nesėkmė) |
 | Atviro turinio filtras | Įjungia filtrą **visiems nariams** |
 | Numatytieji pranešimai | Numatytuosius pranešimus nustato į **tik @paminėjimai** |
-| @everyone leidimai | Pašalina jautrius leidimus iš @everyone rolės |
+| `@everyone` leidimai | Pašalina jautrius leidimus iš `@everyone` rolės |
 | Perteklinių kanalų leidimai | Atidaro sutvarkytinų kanalų sąrašą, tada „**Taisyti viską**“ |
 
 **Administratorių roliams** automatinio pataisymo nėra: auditas siūlo jas apsaugoti mygtukais „**Įtraukti**“ arba „**Įtraukti visas**“, kurie prideda jas prie [Authentication Manager](./authentication-manager.mdx).
@@ -81,7 +78,7 @@ Kad pritaikytų pataisymus, RaidProtect turi turėti leidimus `Tvarkyti serverį
 
 ### Pertekliniai kanalų leidimai {#redundant}
 
-Kanalo leidimas yra **perteklinis**, kai nieko nekeičia: jis jau suteiktas serverio lygiu, jau suteiktas kanalo @everyone leidimu arba tai yra draudimas be poveikio. Tada, kad jis iš tikrųjų veiktų, jį reikia keisti keliose vietose, o tai sukuria akląsias zonas.
+Kanalo leidimas yra **perteklinis**, kai nieko nekeičia: jis jau suteiktas serverio lygiu, jau suteiktas kanalo `@everyone` leidimu, arba tai draudimas be poveikio. Kai norėsite jį pakeisti, reikės keisti keliose vietose, kad jis tikrai veiktų, ir lengva vieną pamiršti.
 
 Sąraše kanalas po kanalo aprašomas kiekvienas leidimas ir priežastis, kodėl jis perteklinis:
 
@@ -91,22 +88,42 @@ Sąraše kanalas po kanalo aprašomas kiekvienas leidimas ir priežastis, kodėl
 
 Analizė atsižvelgia į vykstančius užrakinimus, atliktus per [`/lock`](./channel-lock.md) ar [DISCON](./discon.md).
 
-## ✅ Sąmoningo įspėjimo atmetimas {#ignore}
+## <BotIcon name="Success" />Kaip atmesti sąmoningą įspėjimą {#ignore}
 
-Kai kurie įspėjimai atitinka sąmoningus pasirinkimus: patikima administratoriaus rolė, sąmoningai `@everyone` paliktas leidimas ir pan. Mygtukas „**Pažymėti kaip tvarkinga**“, prieinamas kategorijos informacijoje, leidžia pasirinkti elementą ir jį „**Ignoruoti**“.
+Kai kurie įspėjimai atitinka sąmoningus sprendimus: patikima administratoriaus rolė, `@everyone` paliktas leidimas sąmoningai ir pan.
 
-Ignoruotas įspėjimas dingsta iš ataskaitos ir nebedaro įtakos jūsų įvertinimui. Bet kada galite peržiūrėti ignoruotų elementų sąrašą (mygtukas „**Ignoruoti elementai**“) ir atkurti bet kurį iš jų su „**Atkurti**“ arba „**Atkurti viską**“.
+1. Atidarykite kategorijos „**Išsami informacija**“.
+2. Spustelėkite „**Pažymėti kaip tvarkinga**“.
+3. Pasirinkite elementą, tada „**Ignoruoti**“.
+
+Ignoruotas įspėjimas dingsta iš ataskaitos ir nebeturi įtakos įvertinimui. Mygtukas „**Ignoruoti elementai**“ bet kada parodo sąrašą: „**Atkurti**“ grąžina vieną į analizę, „**Atkurti viską**“ grąžina visus.
 
 ## Dažniausiai užduodami klausimai {#faq}
+
+### Kaip sužinoti, ar mano Discord serveris gerai apsaugotas?
+
+Paleiskite RaidProtect komandą `/audit`. Ji patikrina serverio konfigūraciją, roles ir kanalus, tada pateikia įvertinimą iš 100: nuo 90 jis puikus, žemiau 40 kritinis. Reikia leidimo `Administratorius`.
+
+### Kaip apsaugoti Discord serverį?
+
+Pradėkite nuo dalykų, kuriuos auditas tikrina: patikros lygis „**Vidutinis**“ ar aukštesnis, atviro turinio filtras, įjungtas visiems nariams, dviejų veiksnių autentifikavimas moderavimui ir jokių jautrių leidimų `@everyone`. Tada apsaugokite administratoriaus roles su [Authentication Manager](./authentication-manager.mdx).
+
+### Kokius leidimus Discord reikia atimti iš `@everyone`?
+
+Visus, skirtus valdyti ar moderuoti, nes jais naudojasi kiekvienas serverio narys: Administratorius, Tvarkyti serverį, Tvarkyti roles, Tvarkyti kanalus, Tvarkyti webhooks, Tvarkyti žinutes, Tvarkyti gijas, Tvarkyti slapyvardžius, Tvarkyti išraiškas, Tvarkyti renginius, Blokuoti narius, Šalinti narius, Laikinai apriboti narius, Peržiūrėti audito žurnalą ir Minėti `@everyone`. Tai [mažiausių privilegijų](/learn/least-privilege) principas. Auditas jas randa patikrinime „**`@everyone` leidimai**“, o mygtukas „**Taisyti**“ jas pašalina. Jis tikrina ir `@everyone` suteiktus leidimus kiekviename kanale atskirai.
+
+### Kodėl auditas rodo „Neišsami analizė“?
+
+RaidProtect nemato kai kurių jūsų serverio kanalų. Jie neanalizuojami, o įvertinimas apima tik likusią dalį. Suteikite RaidProtect prieigą prie šių kanalų, tada spustelėkite „**Atnaujinti**“.
 
 ### Kodėl pakanka patikros lygio „Vidutinis“?
 
 Lygis „Vidutinis“ jau atmeta paskyras, sukurtas prieš mažiau nei 5 minutes, o tai blokuoja daugumą vienkartinių paskyrų. Todėl būtent šį lygį pritaiko mygtukas „**Taisyti**“.
 
-### Kodėl auditas nepašalina kanalų leidimų iš mano administratorių rolių?
+### Kodėl auditas nepašalina kanalų leidimų iš mano administratoriaus rolių?
 
 Discord nepaiso kanalo leidimų rolės, turinčios Administratoriaus leidimą. Mes juos išvardijame atskirai, jų nešalindami: jie vėl įsigalios, jei ši rolė prarastų Administratoriaus leidimą.
 
-### Ar galiu neįtraukti kanalo į perteklinių leidimų analizę?
+### Ar galiu išskirti kanalą iš perteklinių leidimų analizės?
 
 Taip: perteklinių leidimų sąraše spustelėkite „**Ignoruoti**“ šalia kanalo. Jis nebeįskaičiuojamas į įvertinimą, ir galite jį atkurti iš ignoruotų elementų.

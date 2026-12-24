@@ -1,33 +1,44 @@
 ---
-title: Discord pažymėtos paskyros
-description: "RaidProtect baudžia paskyras, kurias Discord pažymi kaip šlamšto siuntėjas arba kaip turinčias neįprastą PM aktyvumą: karantinas, pašalinimas ar blokavimas, vos paskyrai atvykus."
+title: "Discord šlamšto paskyros: blokuokite jas atvykus"
+sidebar_label: Discord pažymėtos paskyros
+description: "Karantinuokite, pašalinkite ar užblokuokite paskyras, kurias Discord pažymi kaip šlamšto siuntėjas, vos joms prisijungus prie Jūsų Discord serverio."
 ---
 
-Discord kai kurias paskyras pažymi kaip šlamšto siuntėjas, bet leidžia joms jungtis prie serverių. RaidProtect funkcija **Discord pažymėtos paskyros**, skirta tik [Premium](/lt/premium) serveriams, taiko sankciją šioms paskyroms: joms atvykus ir vos tik jau esantis narys pažymimas.
+Discord pažymi kai kurias paskyras kaip šlamšto siuntėjas, bet leidžia joms jungtis prie serverių. Su funkcija **Discord pažymėtos paskyros** RaidProtect taiko šioms paskyroms sankciją: joms atvykus ir kai tik jau esantis narys pažymimas.
 
 <PremiumCard only />
 
-## ❓ Kaip tai veikia {#working}
+<InBrief>
 
-RaidProtect skaito žymas, kurias Discord padaro matomas, be papildomos užklausos. Yra dvi žymos, kiekviena su sava sankcija:
+- <BotIcon name="Warning" />**Kam skirta:** pašalinti Discord jau žinomas šlamšto paskyras, kol jos netrukdo Jūsų nariams.
+- <BotIcon name="Sanctions" />**Pagal numatymą:** įjungus funkciją, pažymėta paskyra patenka į karantiną.
+- <BotIcon name="Settings" />**Kur nustatyti:** <SettingsPath to={['Atvykimai', 'Discord pažymėtos paskyros']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />Kaip RaidProtect pastebi pažymėtas paskyras? {#working}
+
+Žymą šioms paskyroms uždeda pats Discord. RaidProtect skaito žymas, kurias Discord padaro matomas, be papildomų užklausų. Jų yra dvi, ir kiekvienai pasirenkate sankciją:
 
 | Žyma | Kas tai | Trukmė |
 |---|---|---|
 | „**Paskyra pažymėta kaip šlamšto siuntėja**“ | Discord paslepia paskyros žinutes už perspėjimo. | Žyma lieka, kol Discord ją pašalina. |
 | „**Neįprastas PM aktyvumas**“ | Paskyra masiškai siunčia privačias žinutes. | Discord ją pašalina pats, dažnai po kelių valandų. |
 
-:::info Tik beta
-Žyma „**Neįprastas PM aktyvumas**“ prieinama tik RaidProtect beta versijoje.
-:::
+<ExperimentCard title="Neįprastas PM aktyvumas">
 
-## 🛠️ Konfigūravimas {#config}
+Ši žyma yra eksperimentas, prieinamas tik RaidProtect beta versijoje.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />Sankcijų konfigūravimas {#config}
 
 1. Įveskite [komandą `/settings`](../setup.md#settings).
 2. Atidarykite skirtuką „**Atvykimai**“.
 3. Spustelėkite „**Konfigūruoti**“ šalia „**Discord pažymėtos paskyros**“.
 4. Įjunkite funkciją, tada pasirinkite kiekvienos žymos sankciją.
 
-Veikti pažymėtų paskyrų atžvilgiu leidžiama tik Premium serveriuose: be Premium ekraną galima peržiūrėti, bet jokia sankcija netaikoma.
+Be Premium ekranas lieka peržiūrimas, bet jokia sankcija netaikoma.
 
 ### Sankcijos {#actions}
 
@@ -49,9 +60,29 @@ Sankcijos rodomos [`/sanctions`](./sanctions.mdx#search) su moderatoriumi „**D
 - **botai**;
 - **komanda**: nariai, turintys leidimą „**Tvarkyti serverį**“ arba „**Tvarkyti žinutes**“ (administratoriai taip pat apsaugoti).
 
-RaidProtect rolė turi būti **aukščiau** už aukščiausią nario rolę, o RaidProtect turi turėti atitinkamą leidimą („**Tvarkyti roles**“, „**Šalinti narius**“ arba „**Blokuoti narius**“). Kitaip sankcija netaikoma.
+### Reikalingi leidimai {#permissions}
+
+RaidProtect rolė turi būti **aukščiau** už aukščiausią nario rolę, o RaidProtect turi turėti sankcijai tinkamą leidimą. Kitaip sankcija netaikoma.
+
+| Sankcija | RaidProtect leidimas |
+|---|---|
+| Karantinas | „**Valdyti roles**“ |
+| Pašalinimas | „**Išmesti narius**“ |
+| Blokavimas | „**Blokuoti narius**“ |
 
 ## Dažnai užduodami klausimai {#faq}
+
+### Kaip blokuoti šlamšto paskyras Discord?
+
+Su [Premium](/premium) serveriu `/settings` skirtuke „**Atvykimai**“ įjunkite „**Discord pažymėtos paskyros**“, tada pasirinkite karantiną, pašalinimą ar blokavimą. Sankcija taikoma vos paskyrai atvykus. Nariams, kurie siunčia šlamštą, bet Discord nepažymėti, naudokite [anti-spam](./anti-spam.mdx).
+
+### Kodėl Discord pažymi paskyrą kaip šlamšto siuntėją?
+
+Tai sprendžia Discord, ne RaidProtect. Šlamšto siuntėju pažymėtos paskyros žinutės paslepiamos už įspėjimo. Žyma „**Neįprastas PM aktyvumas**“ skirta paskyroms, kurios masiškai siunčia privačias žinutes.
+
+### Ar RaidProtect gali pašalinti šlamšto žymą?
+
+Ne, tai gali tik Discord. RaidProtect panaikina karantiną, kai žyma išnyksta.
 
 ### Kodėl pažymėtam nariui nepritaikoma sankcija?
 

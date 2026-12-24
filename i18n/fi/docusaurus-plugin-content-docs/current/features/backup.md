@@ -1,37 +1,51 @@
 ---
-title: Varmuuskopiot
-description: "Varmuuskopioi Discord-palvelimesi RaidProtectilla (kanavat, roolit, oikeudet, asetukset, emojit), palauta se raidin jälkeen ja peruuta jäsenen tekemät muutokset muutamalla napsautuksella."
+title: "Discord-palvelimen varmuuskopio: luo ja palauta"
+sidebar_label: Varmuuskopiot
+description: "Varmuuskopioi Discord-palvelimesi RaidProtectilla ja palauta se raidin jälkeen tai peruuta jäsenen tekemät muutokset muutamalla napsautuksella."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-Raid, kaapattu tiimitili vai vahinko? Komennolla `/backup` palautat palvelimesi entiseen tilaansa tekemättä kaikkea käsin uudelleen.
+Raidi, kaapattu tiimitili vai vahinko? RaidProtectin varmuuskopiolla palautat Discord-palvelimesi ennalleen ilman, että kaikkea tarvitsee tehdä käsin uudelleen.
+
+<BackupMockup />
+
+<InBrief>
+
+- <BotIcon name="Backup" />**Mihin tämä on:** saada kanavat, roolit ja niiden oikeudet takaisin raidin tai virheen jälkeen.
+- <BotIcon name="Time" />**Oletus:** automaattinen varmuuskopio antaa palata 2 päivää taaksepäin. Se käynnistyy ensimmäisellä `/backup`-komennollasi.
+- <BotIcon name="Settings" />**Mistä löydät:** `/backup` tai <SettingsPath to={['Työkalut', 'Varmuuskopiot']} />
+
+</InBrief>
 
 | Tilanteesi | Mitä tehdä |
 | --- | --- |
-| Jäsen on sotkenut kaiken tai kanava poistettiin vahingossa | [Palaa ajassa taaksepäin](#undo): vain valitsemasi muutokset perutaan. |
+| Jäsen rikkoi kaiken, tai kanava poistettiin vahingossa | [Palaa taaksepäin](#undo): vain valitut muutokset perutaan. |
 | Koko palvelin on kärsinyt | [Palauta varmuuskopio](#restore): palvelin palaa tietyn päivän tilaan. |
 | Valmistelet suurta muutosta | [Luo varmuuskopio](#create) ennen aloittamista. |
 
-## ❓ Miten tämä toimii? {#working}
+## <BotIcon name="Info" />Miten se toimii? {#working}
 
-RaidProtect säilyttää puolestasi kaksi asiaa:
+RaidProtect säilyttää kaksi asiaa puolestasi:
 
-- **Palvelimen tilan** 2 päivän takaa: se on [automaattinen varmuuskopio](#automatic). Se alkaa ensimmäisestä `/backup`-komennostasi.
-- **Jokaisen muutoksen sen jälkeen**, tekijän ja päivämäärän kanssa: näin voit [palata ajassa taaksepäin](#undo). Mitään ei tarvitse ottaa käyttöön.
+- **Palvelimen tila** 2 päivän takaa: tämä on [automaattinen varmuuskopio](#automatic). Se käynnistyy ensimmäisellä `/backup`-komennollasi.
+- **Jokainen sen jälkeen tehty muutos** tekijöineen ja päivämäärineen: tämä mahdollistaa [taaksepäin palaamisen](#undo). Mitään ei tarvitse ottaa käyttöön.
 
-Voit lisätä omia varmuuskopioita. RaidProtect ei koskaan palauta mitään omin päin: **esikatselu** näyttää, mikä muuttuu, eikä mikään liiku ennen kuin olet vahvistanut.
+Voit lisätä niiden rinnalle omia varmuuskopioita. RaidProtect ei koskaan palauta mitään itsestään: **esikatselu** näyttää, mikä muuttuu, eikä mikään liiku ennen kuin vahvistat.
 
-Kaikki tapahtuu komennossa `/backup` tai kohdassa `/settings` > Työkalut > Varmuuskopiot. Kokeile napsauttamalla painikkeita:
+<Command name="/backup" />
+
+Kaikki tapahtuu tässä komennossa. Kokeile napsauttamalla painikkeita:
 
 <Settings start="backup" />
 
-## 💾 Varmuuskopion luominen {#create}
+## <BotIcon name="Backup" />Luo varmuuskopio {#create}
 
 1. Napsauta `/backup`-näkymässä ”**Luo**”.
 2. Anna sille nimi ja lähetä.
 
-Se säilyy, kunnes poistat sen. Sinulla voi olla **1 varmuuskopio** tai **5** <PremiumTag />-tilauksella
+Se säilyy, kunnes poistat sen. Sinulla on oikeus **1 varmuuskopioon**, tai **5**:een <PremiumTag />-palvelimella.
 
 | Tallentuu | Ei tallennu |
 | --- | --- |
@@ -44,11 +58,11 @@ Se säilyy, kunnes poistat sen. Sinulla voi olla **1 varmuuskopio** tai **5** <P
 
 Napsauta ”**Avaa**”, niin näet, mitä varmuuskopio sisältää ja mikä palvelimella on muuttunut sen jälkeen. Valikosta ”**…**” voit nimetä sen uudelleen tai poistaa sen.
 
-## 🕒 Automaattinen varmuuskopio {#automatic}
+## <BotIcon name="Time" />Automaattinen varmuuskopio {#automatic}
 
 Jokaisella palvelimella on yksi. Se etenee joka päivä, jotta sinulla on aina tuore tila saatavilla, vaikka et olisi koskaan luonut varmuuskopiota.
 
-**Avaa `/backup` kerran jo nyt**: se käynnistää varmuuskopion.
+**Avaa `/backup` kerran heti nyt**: se käynnistää sen.
 
 | | Ilman Premiumia | <PremiumTag /> |
 | --- | --- | --- |
@@ -65,7 +79,7 @@ RaidProtect lukee palvelintasi heti sen jälkeen, kun `/backup` on avattu ensimm
 
 </details>
 
-## ⏪ Palaaminen ajassa taaksepäin {#undo}
+## <BotIcon name="Rollback" />Palaa taaksepäin {#undo}
 
 Taaksepäin palaaminen peruu **vain valitsemasi muutokset**. Muu palvelin pysyy ennallaan.
 
@@ -83,11 +97,11 @@ Taaksepäin palaaminen peruu **vain valitsemasi muutokset**. Muu palvelin pysyy 
 2. Valitse kohdassa ”**Suodata jäsenen mukaan**” hänen tilinsä.
 3. Kerro kohdassa ”**Suodata ajanjakson mukaan**”, milloin kaikki alkoi.
 
-Kaikki, mitä hän on sen jälkeen muuttanut, on jo valittu: sinun tarvitsee vain tarkistaa esikatselu.
+Kaikki, mitä hän on sen jälkeen muuttanut, on jo valittu: jäljellä on vain esikatselun tarkistus.
 
 ### Suodattimet {#undo-filters}
 
-Kolme suodatinta voi yhdistää. Tarkkaa ajanjaksoa varten napsauta ”**Valitse päivämäärät…**” ja kirjoita vain `14/12 18:00`, `eilen 18:00` tai `3 tuntia sitten`.
+Kolme suodatinta toimivat yhdessä. Tarkan ajanjakson saat napsauttamalla ”**Valitse päivämäärät…**” ja kirjoittamalla esimerkiksi `14/12 18:00`, `eilen 18:00` tai `3 tuntia sitten`.
 
 Yksi taaksepäin palaaminen peruu **enintään 500 muutosta**. Jos niitä on enemmän, aloita toinen tai [palauta varmuuskopio](#restore).
 
@@ -102,7 +116,7 @@ Yksi taaksepäin palaaminen peruu **enintään 500 muutosta**. Jos niitä on ene
 | Lisätyt botit, kutsut, ketjut ja AutoMod-säännöt | |
 
 :::warning
-Uudelleen luotu kanava palaa **ilman viestejään**. Uudelleen luodun webhookin osoite vaihtuu: korvaa vanha kaikkialla, missä sitä käytit.
+Uudelleen luotu kanava palaa **ilman viestejään**. Uudelleen luodun webhookin osoite muuttuu: korvaa vanha osoite kaikkialla, missä sitä käytit.
 :::
 
 <details>
@@ -110,7 +124,7 @@ Uudelleen luotu kanava palaa **ilman viestejään**. Uudelleen luodun webhookin 
 
 Esikatselu kertoo, kuinka monta muutosta jätetään pois ja miksi:
 
-- palvelin on jo entisellään;
+- palvelin on jo ennallaan;
 - muokattua kanavaa tai roolia ei enää ole: valitse myös sen poisto, niin saat sen takaisin;
 - rooli on RaidProtectin roolin yläpuolella: nosta RaidProtectin roolia ja napsauta sitten ”**Päivitä**”;
 - sen perumiseen puuttuu tietoja.
@@ -124,7 +138,7 @@ RaidProtect lukee muutokset Discordin tarkastuslokista: se tarvitsee oikeuden �
 
 </details>
 
-## ♻️ Varmuuskopion palauttaminen {#restore}
+## <BotIcon name="Refresh" />Palauta varmuuskopio {#restore}
 
 1. Napsauta `/backup`-näkymässä varmuuskopion vieressä ”**Avaa**” ja sitten ”**Palauta**”.
 2. Valitse [tila](#modes).
@@ -136,11 +150,11 @@ RaidProtect lukee muutokset Discordin tarkastuslokista: se tarvitsee oikeuden �
 
 | Tila | Luo puuttuvat uudelleen | Palauttaa muokatut ennalleen | Poistaa uudet |
 | --- | :---: | :---: | :---: |
-| **Luo puuttuvat uudelleen** | ✅ | ❌ | ❌ |
-| **Luo uudelleen ja palauta** | ✅ | ✅ | ❌ |
-| **Korvaa palvelin** | ✅ | ✅ | ✅ |
+| **Luo puuttuvat uudelleen** | Kyllä | Ei | Ei |
+| **Luo uudelleen ja palauta** | Kyllä | Kyllä | Ei |
+| **Korvaa palvelin** | Kyllä | Kyllä | Kyllä |
 
-Jos olet epävarma, pidä ”**Luo uudelleen ja palauta**”: mitään ei poisteta.
+Jos epäröit, valitse ”**Luo uudelleen ja palauta**”: mitään ei poisteta.
 
 :::danger
 ”**Korvaa palvelin**” -tilaa ei voi perua. Poistettu kanava menettää viestinsä, ja poistettu rooli poistuu sen jäseniltä. RaidProtect pyytää siksi kirjoittamaan palvelimen nimen ennen aloittamista.
@@ -158,8 +172,8 @@ Esikatselussa ”**Elementit**”-valikosta voit valita vain tietyt roolit, kana
 | Rooli on RaidProtectin roolin yläpuolella | Nosta RaidProtectin roolia ja napsauta sitten ”**Päivitä**”. |
 | Rooli on omasi yläpuolella | Pyydä omistajaa tai ylempänä olevaa jäsentä. |
 | RaidProtectilla ei ole oikeutta, joka pitäisi antaa takaisin | Anna se RaidProtectin roolille. |
-| Kanava säätää oikeutta ”**Hallinnoi käyttöoikeuksia**” | Anna RaidProtectille oikeus ”**Ylläpitäjä**”: Discord vaatii sen. |
-| Se on botin tai tehostusten rooli | Ei mitään: vain Discord voi luoda sen uudelleen. |
+| Kanavalla on asetus ”**Hallinnoi oikeuksia**” | Anna RaidProtectille oikeus ”**Ylläpitäjä**”: Discord vaatii sen. |
+| Kyseessä on botin tai tehostusten rooli | Ei mitään: vain Discord voi luoda sen uudelleen. |
 
 RaidProtect ei koskaan poista omia rooliaan eikä yhteisöpalvelimen sääntökanavaa ja päivityskanavaa.
 
@@ -168,7 +182,7 @@ RaidProtect ei koskaan poista omia rooliaan eikä yhteisöpalvelimen sääntöka
 <details>
 <summary>Esikatselu mainitsee vaaralliset oikeudet?</summary>
 
-Rooli saa arkaluonteisia oikeuksia, joskus jopa **kaikki palvelimen jäsenet** (@everyone). Jatka vain, jos tiedät, mistä ne tulevat.
+Rooli saa arkaluonteisia oikeuksia, joskus jopa **kaikki palvelimen jäsenet** (`@everyone`). Jatka vain, jos tiedät, mistä ne tulevat.
 
 </details>
 
@@ -179,29 +193,29 @@ RaidProtect ei kopioi kuvia. Ne palautuvat niin kauan kuin Discord säilyttää 
 
 </details>
 
-## ⏳ Toiminnon aikana {#progress}
+## <BotIcon name="Activity" />Toiminnon aikana {#progress}
 
-RaidProtect tekee muutokset yksi kerrallaan. Voit sulkea viestin: kaikki jatkuu, ja yhteenveto saapuu [RaidProtectin lokeihin](./moderation.mdx#logs). Voit myös peruuttaa, mutta jo tehty pysyy tehtynä.
+RaidProtect tekee muutokset yksi kerrallaan. Voit sulkea viestin: kaikki jatkuu, ja yhteenveto tulee [RaidProtectin lokeihin](./moderation.mdx#logs). Voit myös perua, mutta jo tehty jää voimaan.
 
 <details>
 <summary>Miksi se ei käynnisty heti?</summary>
 
-Palvelimella toimii vain yksi toiminto kerrallaan, ja kaikki palvelimet jakavat yhteisen jonon. Palvelin, joka on jo tehnyt paljon muutoksia viimeisen tunnin aikana, odottaa myös hieman: näkymä kertoo aloitusajan, ja kaikki käynnistyy ilman, että sinun tarvitsee tehdä mitään. [Premium](/fi/premium)-palvelimet pääsevät edelle ja etenevät nopeammin.
+Palvelimella pyörii vain yksi toiminto kerrallaan, ja jono on yhteinen kaikille palvelimille. Myös palvelin, joka on tehnyt paljon muutoksia tunnin sisällä, odottaa hetken: näkymä kertoo aloitusajan, ja kaikki käynnistyy ilman sinua. [Premium](/premium)-palvelimet menevät edelle ja etenevät nopeammin.
 
 </details>
 
 <details>
 <summary>Tuloksessa on epäonnistumisia?</summary>
 
-Tulos kertoo jokaisen epäonnistumisen syyn. Korjaa se, mikä estää, ja käynnistä sitten esikatselu uudelleen: se näyttää vain sen, mitä on vielä jäljellä.
+Tulos kertoo jokaisen epäonnistumisen syyn. Korjaa se, mikä estää, ja käynnistä esikatselu uudelleen: se näyttää vain sen, mikä on vielä tekemättä.
 
 </details>
 
 ### RaidProtectin asetukset seuraavat mukana {#rewire}
 
-Poistettiinko lokikanava tai jail-rooli ja luotiin se uudelleen? RaidProtect käyttää uutta versiota, eikä sinun tarvitse säätää mitään. Ainoa poikkeus: jos [captchan](./captcha.md) kanava oli kadonnut, ota captcha uudelleen käyttöön kohdassa `/settings`.
+Poistettu ja uudelleen luotu lokikanava tai Jail-rooli? RaidProtect käyttää uutta versiota, eikä mitään tarvitse säätää. Vain yksi poikkeus: jos [captchan](./captcha.md) kanava oli kadonnut, ota captcha uudelleen käyttöön `/settings`-komennossa.
 
-## 🔐 Kuka voi palauttaa? {#access}
+## <BotIcon name="Key" />Kuka voi palauttaa? {#access}
 
 Oletuksena **vain palvelimen omistaja** voi palauttaa, palata ajassa taaksepäin tai poistaa varmuuskopion. Hän voi sallia sen kaikille ylläpitäjille kohdassa `/backup` > ”**Kuka voi palauttaa**”.
 
@@ -211,6 +225,28 @@ Ylläpitäjät voivat aina luoda varmuuskopion ja nähdä muutosluettelon.
 Kaapattu ylläpitäjätili voisi korvata koko palvelimen. Avaa palautus vain, jos luotat jokaiseen ylläpitäjään.
 :::
 
-## 📜 Historia {#history}
+## <BotIcon name="AuditLogs" />Historia {#history}
 
-`/backup`-näkymän ”**Historia**”-painike näyttää 10 viimeisintä palautusta ja ajassa taaksepäin paluuta: kuka, milloin ja tulos. [Palvelimen lokit](./logs.md) kirjaavat myös jokaisen luodun tai poistetun varmuuskopion.
+”**Historia**”-painike komennossa `/backup` näyttää 10 viimeisintä palautusta ja taaksepäin palaamista: kuka, milloin ja tulos. [Palvelimen lokit](./logs.md) kirjaavat myös jokaisen luodun tai poistetun varmuuskopion.
+
+## Usein kysytyt kysymykset {#faq}
+
+### Miten poistetun Discord-kanavan saa takaisin?
+
+Käytä `/backup` ja avaa ”**Automaattinen varmuuskopio**”. Napsauta ”**Näytä muutokset**”, valitse kanavan poisto, tarkista esikatselu ja napsauta sitten ”**Peruuta muutokset**”. Kanava luodaan uudelleen oikeuksineen mutta ilman viestejä. Voit palata 2 päivää taaksepäin, [Premiumilla](/premium) 30. Oletuksena [vain palvelimen omistaja](#access) voi tehdä sen.
+
+### Saako poistetun Discord-kanavan viestit takaisin?
+
+Ei. Varmuuskopio sisältää palvelimen kanavat, roolit, oikeudet ja asetukset, ei koskaan viestejä. Uudelleen luotu kanava palaa tyhjänä.
+
+### Miten Discord-palvelimesta tehdään varmuuskopio?
+
+Käytä `/backup`, napsauta ”**Luo**”, anna varmuuskopiolle nimi ja lähetä. Se säilyy, kunnes poistat sen. Lisäksi RaidProtect päivittää automaattisen varmuuskopion joka päivä, kun olet avannut `/backup` kerran.
+
+### Mitä tehdä, jos tiimin tili on kaapattu?
+
+Poista ensin jäseneltä oikeudet tai anna hänelle porttikielto. Avaa sitten `/backup`-komennossa ”**Automaattinen varmuuskopio**” ja suodata muutokset kyseisen jäsenen mukaan: voit [perua kaiken, minkä hän on muuttanut](#undo-member), koskematta muuhun palvelimeen.
+
+### Onko palvelimen varmuuskopio ilmainen?
+
+Kyllä. Sinulla on oikeus 1 itse luotuun varmuuskopioon sekä automaattiseen varmuuskopioon, joka ulottuu 2 päivän taakse. [Premiumilla](/premium) pääset 5 varmuuskopioon ja 30 päivään, ja toimintosi menevät jonossa edelle.

@@ -1,36 +1,55 @@
 ---
-title: Huijauskuvat
-description: "RaidProtectin huijauksentorjunta ScamLens tunnistaa ja poistaa huijauskuvat Discord-palvelimeltasi automaattisesti. Oletuksena käytössä, ilman asetuksia."
+title: "Discordin huijauksentorjunta: estä huijauskuvat"
+sidebar_label: Huijauskuvat
+description: "ScamLens, RaidProtectin huijauksentorjunta, poistaa huijauskuvat Discord-palvelimeltasi ja rankaisee kaapattuja tilejä. Oletuksena käytössä."
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect suojaa palvelintasi automaattisesti **huijauskuvilta** (kryptohuijaukset, väärennetyt arvonnat, väärennetyt kasinomainokset). Tämän suojauksen nimi on **ScamLens**: se analysoi lähetetyt kuvat, poistaa ne, jotka ovat tunnettuja huijauksia, ja rankaisee viestin lähettänyttä tiliä (usein [kaapattu tili](/fi/learn/token-grabber)).
+Discord-palvelimesi jäsen julkaisee yhtäkkiä väärän lahjajaon tai kasinomainoksen: usein [kaapattu tili](/learn/token-grabber) levittää huijausta. **ScamLens**, RaidProtectin huijauksentorjunta, analysoi julkaistut kuvat, poistaa tunnetut **huijauskuvat** ja rankaisee tiliä, joka ne lähetti.
 
 <AntiScamMockup />
 
-:::tip Asetuksia ei tarvita
-ScamLens on **käytössä oletuksena heti, kun RaidProtect saapuu palvelimellesi**. Olet suojattu välittömästi ilman mitään asetuksia.
-:::
+<InBrief>
 
-## ❓ Miten se toimii? {#working}
+- <BotIcon name="ScamLens" />**Mihin sitä käytetään:** poistamaan huijauskuvat (kryptohuijaukset, väärät lahjajaot, väärät kasinomainokset), ennen kuin jäsen jää ansaan.
+- <BotIcon name="Time" />**Oletuksena:** käytössä heti, kun RaidProtect saapuu palvelimellesi, ilman asetuksia.
+- <BotIcon name="Settings" />**Mistä sen asetukset löytyvät:** <SettingsPath to={['Suojaus', 'Automod', 'Kuvat']} />
 
-ScamLens vertaa jokaista lähetettyä kuvaa tunnettuihin huijauksiin, myös viestiin muokkaamalla lisättyjä kuvia: ne analysoidaan kuten uuden viestin kuvat. Viestien tekstiä ei käytetä huijauksen tunnistamiseen. Sitä käytetään vain muokatun huijausviestin kopioiden löytämiseen: sama teksti, jonka sama kirjoittaja on lähettänyt muille kanaville, poistetaan viestin mukana.
+</InBrief>
 
-Löydetyn vastaavuuden mukaan:
+## <BotIcon name="ScamLens" />Miten se toimii? {#working}
 
-- **Varma vastaavuus**: viesti **poistetaan** heti ja sen kirjoittaja **saa rangaistuksen**. Rangaistuslokissa mainitaan kanava, jota asia koski.
-- **Epävarma vastaavuus**: viesti poistetaan **varmuuden vuoksi** ilman rangaistusta. Näin poistetut saman jäsenen viestit muodostavat **tapauksen**, joka kuvataan yhdessä moderointilokissa: se lähtee minuutin kuluttua ensimmäisestä viestistä, ellei jäsentä ole sillä välin rangaistu, ja täydentyy sitten jokaisella uudella viestillä (kohteena olleet kanavat, spoilerilla piilotetut kuvat). Sen painikkeet ”**Rankaise**” ja ”**Ohita**” antavat tiimisi päättää, oikeudella `Aseta jäsenille aikakatkaisu`. Jos ScamLens vahvistaa huijauksen 15 minuutin kuluessa viimeisestä viestistä, rangaistus annetaan itsestään ja kirjataan lokiin.
-- **Huijaus vahvistettu myöhemmin**: RaidProtect poistaa viestin mutta ei rankaise itse. Moderointilokiesi kortti ilmoittaa suunnitellun rangaistuksen painikkeilla ”**Rankaise**” ja ”**Ohita**”. Päättämiseen tarvitaan oikeus `Aseta jäsenille aikakatkaisu`. Kun lähetyksestä on kulunut yli 24 tuntia, korttia ei lähetetä.
+ScamLens vertaa jokaista julkaistua kuvaa tunnettuihin huijauksiin. Viestiä muokaten lisätyt kuvat analysoidaan kuten uuden viestin kuvat.
 
-Rangaistuksen syy on ”Huijaus (kryptokuvat) havaittu”. [Premium](/fi/premium)-palvelimella rangaistu jäsen saa myös yksityisviestin.
+Jatko riippuu tuloksesta:
+
+| Tulos | Viesti | Kirjoittaja |
+|---|---|---|
+| **Varma osuma** | Poistetaan heti | Rangaistaan. Rangaistuslokissa kerrotaan, mikä kanava oli kyseessä. |
+| **Epävarma osuma** | Poistetaan varmuuden vuoksi | Ei välitöntä rangaistusta: [tiimisi ratkaisee](#incident). |
+| **Huijaus vahvistettu myöhemmin** | Poistetaan siinä vaiheessa | Ei automaattista rangaistusta: [tiimisi ratkaisee](#confirmed-later). |
+
+Rangaistuksen syy on ”Huijaus (kryptokuvat) havaittu”. <PremiumTag />-palvelimella rangaistu jäsen saa myös yksityisviestin.
+
+Viestien tekstiä ei käytetä huijauksen tunnistamiseen. Sitä käytetään vain muokatun huijausviestin kopioiden löytämiseen: sama teksti, jonka sama kirjoittaja on julkaissut muilla kanavilla, poistetaan sen mukana.
 
 ScamLens käsittelee vain **kuvia**. Muunlaista spämmiä hallitsevat [Anti-spam](./anti-spam.mdx) ja [HoneyPot](./honeypot.md).
 
-## 🔧 ScamLensin määritys {#config}
+### Epävarma osuma {#incident}
 
-ScamLens säädetään **Automod**-moduulissa ”**Suojaus**”-välilehdellä, ”**Kuvasuodatin**”-näkymässä.
+Saman jäsenen varmuuden vuoksi poistetut viestit muodostavat **tapauksen**, joka kuvataan yhdessä moderointilokissa. Se lähtee minuutin kuluttua ensimmäisestä viestistä, ellei jäsentä ole sillä välin rangaistu. Se täydentyy sitten jokaisella uudella viestillä: kosketetut kanavat ja spoilerilla piilotetut kuvat.
+
+Lokin painikkeet ”**Rankaise**” ja ”**Ohita**” antavat tiimisi ratkaista asian oikeudella `Aseta jäsenille aikakatkaisu`. Jos ScamLens vahvistaa huijauksen 15 minuutin kuluessa viimeisestä viestistä, rangaistus annetaan itsestään ja merkitään lokiin.
+
+### Huijaus vahvistettu myöhemmin {#confirmed-later}
+
+RaidProtect poistaa viestin mutta ei rankaise itse. Moderointilokeissasi oleva kortti kertoo suunnitellun rangaistuksen, ja siinä on painikkeet ”**Rankaise**” ja ”**Ohita**”. Ratkaisemiseen tarvitaan oikeus `Aseta jäsenille aikakatkaisu`. Kun lähettämisestä on kulunut yli 24 tuntia, korttia ei lähetetä.
+
+## <BotIcon name="Settings" />ScamLensin määrittäminen {#config}
+
+ScamLens on yksi [Automodin](./automod.md) suodattimista. Sitä säädetään ”**Kuvasuodatin**”-näkymässä.
 
 1. Anna [komento `/settings`](../setup.md#settings).
 2. Avaa ”**Suojaus**”-välilehti.
@@ -45,34 +64,38 @@ Napsauta ”**Kuvasuodatin**”-näkymässä oikeassa yläkulmassa ”**Poista k
 
 ### Rangaistuksen ja sen keston valinta {#sanction}
 
-Valitse ”**Käytettävä rangaistus**”-valitsimesta:
-- ”**Oletus**”: [HoneyPotisi](./honeypot.md#sanction) rangaistus, jos se on käytössä, muuten aikakatkaisu (Timeout);
-- tai tietty rangaistus: porttikielto, Softban, Jail, poisto palvelimelta, Mute, aikakatkaisu tai varoitus.
+| Valitsin | Mahdolliset valinnat | ”**Oletus**” |
+|---|---|---|
+| ”**Käytettävä rangaistus**” | Porttikielto, Softban, Jail, Poisto, Aikakatkaisu tai Varoitus | [HoneyPotisi](./honeypot.md#sanction) rangaistus, jos se on käytössä, muuten aikakatkaisu |
+| ”**Rangaistuksen kesto**” | 5 minuuttia, 1 tunti, 1 päivä tai ”**Mukautettu arvo**” (esimerkiksi `30m`, `2h`, `7d`) | HoneyPotisi kesto, jos se on käytössä, muuten **1 päivä** |
 
-Valitse ”**Rangaistuksen kesto**”-valitsimesta 5 minuuttia, 1 tunti, 1 päivä tai ”**Mukautettu arvo**” (esimerkiksi `30m`, `2h`, `7d`). Vaihtoehto ”**Oletus**” seuraa HoneyPotisi kestoa, jos se on käytössä, muuten **1 päivää**. Tässä valittu kesto on ScamLensin oma, riippumaton Anti-spamista ja HoneyPotista. Se koskee myös myöhemmin annettuja rangaistuksia.
+Tässä valittu kesto on ScamLensin oma, riippumaton Anti-spamista ja HoneyPotista. Se koskee myös myöhemmin tulleita rangaistuksia.
 
-:::info
-- **Jail** tai **Mute** ilman määritettyä roolia muuttuu **aikakatkaisuksi**.
-- Rangaistuksesta kertova julkinen viesti noudattaa [Anti-spamin](./anti-spam.mdx#public-message) asetusta ”**Julkinen rangaistusviesti**”, ja Premiumilla sen voi poistaa käytöstä.
-:::
+- **Jail** ilman määritettyä roolia muuttuu **aikakatkaisuksi**.
+- Jos palvelimellasi on [Mute-rooli](./sanctions.mdx#mute), [Mute-kynnystäsi](./sanctions.mdx#mute-threshold) pidempi aikakatkaisu toteutetaan sillä.
+- Rangaistuksesta kertova julkinen viesti noudattaa [Anti-spamin](./anti-spam.mdx#public-message) asetusta ”**Julkinen rangaistusviesti**”, ja sen voi poistaa käytöstä <PremiumTag />-palvelimilla.
 
-## 🗂️ Kuvaluettelo <span className="badge-premium">Premium</span> {#catalog}
+## <BotIcon name="Custom" />Kuvaluettelo <span className="badge-premium">Premium</span> {#catalog}
 
-Globaalin ”Crypto Scam” -luettelon lisäksi, jota ylläpidämme itse ja jota sovelletaan kaikilla palvelimilla, [Premium](/fi/premium)-palvelimet voivat estää **omia kuviaan** sisällöstä riippumatta: väärennettyjen Nitro-tarjousten kuvakaappauksia, yhteisöösi kohdistuvan huijauksen kuvia, palvelimellasi kiellettyjä kuvia…
+Yleinen ”Crypto Scam” -luettelo, jota ylläpidämme itse, on käytössä kaikilla palvelimilla.
 
-**Rajat:** 2 listaa palvelinta kohti, 10 kuvaa kerrallaan.
+<PremiumCard only compact>
+
+Tämän luettelon lisäksi voit estää **omia kuviasi**, sisällöstä riippumatta: väärän Nitron kuvakaappaukset, yhteisöäsi kohdistuvan huijauksen kuvat, palvelimellasi kielletyt kuvat…
+
+**Rajat:** 2 listaa palvelinta kohti, 10 kuvaa per lähetys.
+
+</PremiumCard>
 
 ### Listan luonti {#lists}
 
-1. Anna [komento `/settings`](../setup.md#settings).
-2. Avaa ”**Suojaus**”-välilehti.
-3. Napsauta ”**Automod**”-kohdan vieressä olevaa ”**Määritä**”-painiketta.
-4. Napsauta ”**Kuvat**”-kohdan vieressä olevaa ”**Määritä**”-painiketta.
-5. Napsauta kohdassa ”**Kuvaluettelo**” ”**Luo lista**” ja anna sille nimi.
-6. Valitse listan ”**Tarkistuskanava**”.
-7. Napsauta ”**Lisää kuvia**” ja lähetä enintään 10 kuvaa. Tulos kertoo lisätyt kuvat, liitetyt muunnelmat, ohitetut kaksoiskappaleet ja hylätyt kuvat.
+<SettingsPath to={['Suojaus', 'Automod', 'Kuvat', "Kuvaluettelo"]} />
 
-Listan kuvat poistetaan heti, kun ne ilmestyvät uudelleen palvelimellesi, ja niiden kirjoittaja saa edellä valitun rangaistuksen tai listan oman rangaistuksen, jos olet antanut sellaisen (katso alla). Rangaistuksen syy nimeää listan (Kuva listalta ”_nimi_”). Ilman rangaistusta poisto kirjataan moderointilokeihisi kanavan ja listan kanssa.
+1. Napsauta ”**Luo lista**” ja anna sille nimi.
+2. Valitse listan ”**Tarkistuskanava**”.
+3. Napsauta ”**Lisää kuvia**” ja lähetä enintään 10 kuvaa. Tulos kertoo lisätyt kuvat, liitetyt muunnelmat, ohitetut kaksoiskappaleet ja hylätyt kuvat.
+
+Listan kuvat poistetaan heti, kun ne ilmestyvät uudelleen palvelimellesi, ja niiden kirjoittaja saa [suodattimen rangaistuksen](#sanction) tai [listan oman rangaistuksen](#list-sanction), jos olet antanut sellaisen. Rangaistuksen syy nimeää listan (”Listan ”_nimi_” kuva”). Ilman rangaistusta poisto kirjataan moderointilokeihisi kanavan ja listan kera.
 
 ### Listan rangaistus {#list-sanction}
 
@@ -80,27 +103,28 @@ Jokaisella listalla on oma näkymänsä. Napsauta listan vieressä ”**Määrit
 
 ### Listan poisto {#delete-list}
 
-Listan näkymässä ”**Poista lista**” poistaa sen vahvistuksen jälkeen: sen vertailukuvia ei enää tunnisteta, ja sen oma rangaistus katoaa. Jo annetut rangaistukset säilyvät. Tämä on pysyvää. Premiumilla luotu lista voidaan poistaa myös tilauksen päätyttyä.
+Listan näkymässä ”**Poista lista**” poistaa listan vahvistuksen jälkeen. Se on lopullista: sen vertailukuvia ei enää tunnisteta ja sen oma rangaistus katoaa. Jo annetut rangaistukset säilyvät. Premiumilla luodun listan voi poistaa, vaikka tilaus olisi päättynyt.
 
 ### Tarkistuskanava {#review}
 
 Kun kuva muistuttaa listasi kuvaa ilman varmaa vastaavuutta, ilmoitamme siitä listan **tarkistuskanavalla** (”Tarkistus vaaditaan: lista …”) kahden painikkeen kera:
-- ”**Vahvista, kielletty**”: kuva liitetään luetteloon, viesti poistetaan ja sen kirjoittaja saa rangaistuksen;
+
+- ”**Vahvista, kielletty**”: kuva liitetään luetteloon, viesti poistetaan ja sen kirjoittajaa rangaistaan.
 - ”**Hylkää, harmiton**”: tämä kuva ei enää laukaise tarkistusta.
 
-Ratkaiseminen vaatii oikeuden `Hallinnoi palvelinta`. Ilman tarkistuskanavaa epävarmat vastaavuudet jäävät hiljaisiksi.
+Ratkaisemiseen tarvitaan oikeus `Hallinnoi palvelinta`. Ilman tarkistuskanavaa et saa tietoa epävarmoista osumista.
 
-## 📊 Läpinäkyvyys {#reports}
+## <BotIcon name="Activity" />Läpinäkyvyys {#reports}
 
 Jokainen ScamLensin estämä huijaus:
 
-- näkyy palvelimesi [Läpinäkyvyyden yhteenvedoissa](./transparency.md#recaps) (”X huijausta estetty ScamLensillä”);
-- lasketaan [HoneyPotin](./honeypot.md) merkittyjen tilien laskuriin;
+- näkyy palvelimesi [Läpinäkyvyyden yhteenvedoissa](./transparency.md#recaps) (”X ScamLensin estämää huijausta”);
+- lasketaan [HoneyPotin](./honeypot.md) ilmoitettujen tilien laskuriin;
 - vahvistaa **kaikkien RaidProtectia käyttävien palvelinten** suojaa.
 
 ### Kuukausiraporttimme {#recaps}
 
-Julkaisemme joka kuukausi **[Uhkasään](/blog/tags/threats)**, julkisen katsauksen ScamLensin toimintaan. Luvut ovat kumulatiivisia [lanseerauksesta 14. helmikuuta 2026](/blog/scamlens-early-activation) alkaen ja koskevat kaikkia RaidProtectin suojaamia palvelimia:
+Julkaisemme joka kuukausi **[Uhkasään](/blog/tags/threats)**, julkisen katsauksen ScamLensin toiminnasta. Luvut ovat kertyneet [käynnistyksestä 14. helmikuuta 2026](/blog/scamlens-early-activation) alkaen kaikilta RaidProtectin suojaamilta palvelimilta:
 
 | Raportti | Poistetut huijauskuvat | Tunnistetut kaapatut tilit |
 |---|---|---|
@@ -111,6 +135,22 @@ Julkaisemme joka kuukausi **[Uhkasään](/blog/tags/threats)**, julkisen katsauk
 
 ## Usein kysytyt kysymykset {#faq}
 
+### Miten estän huijauskuvat Discordissa?
+
+Lisää RaidProtect palvelimellesi: ScamLens on käytössä heti sen saavuttua. Se poistaa tunnetut huijauskuvat ja rankaisee tiliä, joka niitä julkaisee, ilman asetuksia.
+
+### Miksi palvelimeni jäsen julkaisee kasino- tai kryptokuvia?
+
+Hänen tilinsä on usein [kaapattu](/learn/token-grabber): joku muu käyttää sitä huijauksen levittämiseen. ScamLens poistaa nämä kuvat ja [rankaisee tiliä](#sanction).
+
+### Onko ScamLens ilmainen?
+
+Kyllä. Tunnettujen huijauskuvien tunnistus, poisto ja rangaistus ovat ilmaisia ja käytössä oletuksena. Vain [kuvaluettelo](#catalog), jolla estetään omia kuviasi, on varattu [Premium](/premium)-palvelimille.
+
+### Miten estän tietyn kuvan Discord-palvelimellani?
+
+[Premiumilla](/premium) luo [kuvalista](#lists) ja lisää kuva siihen. Se poistetaan heti, kun se ilmestyy uudelleen palvelimellesi, ja sen kirjoittaja saa valitsemasi rangaistuksen.
+
 ### Pitääkö ScamLens määrittää?
 
 Ei. ScamLens on käytössä oletuksena heti, kun RaidProtect saapuu palvelimellesi. Olet suojattu välittömästi ilman mitään asetuksia.
@@ -119,10 +159,10 @@ Ei. ScamLens on käytössä oletuksena heti, kun RaidProtect saapuu palvelimelle
 
 Ei, ScamLens käsittelee vain kuvia. Oletuksena se estää tunnetut huijauskuvat. Premium-palvelimet voivat lisätä siihen myös omia kuviaan kuvaluettelon avulla. Muunlaista spämmiä hallitsevat [Anti-spam](./anti-spam.mdx) ja [HoneyPot](./honeypot.md).
 
-### Minkä rangaistuksen huijauskuva saa?
+### Mikä rangaistus huijauskuvasta annetaan?
 
-Oletuksena ScamLens käyttää [HoneyPotisi](./honeypot.md#sanction) rangaistusta ja kestoa tai yhden päivän aikakatkaisua, jos HoneyPot ei ole käytössä. Voit valita toisen rangaistuksen ja keston kohdassa /settings, Suojaus-välilehti, Automod-moduuli, Kuvasuodatin-näkymä.
+Oletuksena ScamLens antaa [HoneyPotisi](./honeypot.md#sanction) rangaistuksen ja keston tai yhden päivän aikakatkaisun, jos HoneyPot ei ole käytössä. Voit valita toisen rangaistuksen ja keston `/settings`-komennossa, Suojaus-välilehdellä, Automod-moduulissa, Kuvasuodatin-näkymässä.
 
-### Miten ScamLensin saa pois käytöstä?
+### Miten poistan ScamLensin käytöstä?
 
-Napsauta kohdassa /settings, Suojaus-välilehdellä, Automodin vieressä ”Määritä”, sitten Kuvien vieressä, ja käytä Kuvasuodatin-näkymän oikeassa yläkulmassa olevaa kytkintä.
+Avaa `/settings`, Suojaus-välilehti, napsauta ”**Määritä**” Automodin vieressä ja sitten Kuvien vieressä, ja käytä Kuvasuodatin-näkymän oikean yläkulman kytkintä.

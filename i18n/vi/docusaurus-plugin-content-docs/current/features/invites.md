@@ -1,15 +1,23 @@
 ---
-title: Lời mời
-description: "Lệnh /invites của RaidProtect hiển thị các lời mời của máy chủ Discord của bạn so với giới hạn 1 000, kèm thống kê của chúng, tạo các lời mời nâng cao và giữ máy chủ dưới giới hạn."
+title: "Lời mời Discord: theo dõi, giới hạn và dọn dẹp"
+sidebar_label: Lời mời
+description: "Xem ai đang mời người vào máy chủ Discord, tạo lời mời tùy chỉnh và giữ dưới giới hạn 1 000 lời mời với lệnh /invites."
 ---
 
-Discord không chấp nhận quá **1 000 lời mời** mỗi máy chủ: khi đạt đến con số này, không ai có thể tạo thêm nữa, kể cả thành viên lẫn đối tác của bạn. Lệnh `/invites` cho bạn biết máy chủ của bạn đang ở mức nào, ai tạo lời mời và lời mời nào thực sự được dùng, đồng thời tạo các lời mời với những thiết lập mà giao diện của Discord không cung cấp.
+Một máy chủ Discord không thể có quá **1 000 lời mời**: khi đạt con số này, không ai tạo thêm được nữa, cả thành viên lẫn đối tác của bạn. Lệnh `/invites` của RaidProtect cho bạn thấy máy chủ đang ở mức nào, ai tạo lời mời và lời mời nào thực sự được dùng. Lệnh cũng tạo lời mời với những thiết lập mà giao diện Discord không có.
 
-Dùng lệnh: ```/invites```
+<InBrief>
 
-Phản hồi là tạm thời: chỉ mình bạn thấy, và không nhắc đến ai trong đó. Lệnh mặc định yêu cầu quyền **Quản lý máy chủ**, và RaidProtect cũng cần quyền này để đọc các lời mời.
+- <BotIcon name="Invite" />**Công dụng:** theo dõi lời mời của máy chủ, tạo lời mời tùy chỉnh và xóa những lời mời không còn dùng.
+- <BotIcon name="Settings" />**Lệnh:** `/invites`
 
-## 📊 Thống kê lời mời {#stats}
+</InBrief>
+
+<Command name="/invites" />
+
+Chỉ bạn thấy phản hồi, và không ai được nhắc đến trong đó. RaidProtect cũng cần quyền **Quản lý máy chủ** để đọc các lời mời.
+
+## <BotIcon name="Activity" />Thống kê lời mời {#stats}
 
 Bảng “**Lời mời của máy chủ**” hiển thị số lời mời của máy chủ trên tổng 1 000. Khi máy chủ sắp chạm hoặc đã chạm giới hạn, một khung thông báo điều đó và nhắc bạn xóa các lời mời không cần thiết trong Cài đặt máy chủ > Lời mời.
 
@@ -27,12 +35,14 @@ Bên dưới, mục “**Thống kê**” cho biết chi tiết:
 Một biểu đồ hiển thị số lời mời được tạo mỗi ngày trong 15 ngày gần nhất, kèm tổng số, khoảng thời gian và ngày cao điểm. Dữ liệu được đọc từ nhật ký kiểm tra của Discord, nên các lời mời đã bị xóa sau đó cũng được tính. Nếu thiếu quyền **Xem nhật ký kiểm tra của máy chủ**, RaidProtect chỉ thấy các lời mời còn hoạt động, và biểu đồ sẽ ghi rõ điều này.
 
 :::tip
-Có nhiều lời mời không hết hạn và chưa từng được dùng? Chính chúng làm đầy giới hạn. Hãy xóa chúng trong Cài đặt máy chủ > Lời mời, và thay vào đó hãy tạo các lời mời có thời hạn. [Giới hạn tự động](#auto-limit) sẽ lo việc này cho bạn.
+Nhiều lời mời không hết hạn và chưa từng được dùng? Chính chúng lấp đầy giới hạn. Hãy xóa chúng trong Cài đặt máy chủ > Lời mời, và tạo các lời mời có hạn thay thế. [Giới hạn tự động](#auto-limit) <PremiumTag /> sẽ làm việc này giúp bạn.
 :::
 
-## ➕ Tạo một lời mời {#create}
+## <BotIcon name="Invite" />Tạo lời mời {#create}
 
-Nút “**Tạo lời mời**”, bên cạnh tiêu đề của bảng, mở một trình chỉnh sửa. Hãy chỉnh lời mời bằng các menu của nó, rồi nhấp vào “**Tạo**”.
+Nút “**Tạo lời mời**”, cạnh tiêu đề của bảng, mở một trình chỉnh sửa. Đặt lời mời bằng các menu của nó, rồi nhấp “**Tạo**”. Nút bị mờ khi máy chủ đã đạt 1 000 lời mời.
+
+Bạn cần quyền **Tạo lời mời** trong kênh đã chọn, và RaidProtect cũng cần quyền đó.
 
 | Thiết lập | Lựa chọn |
 |---|---|
@@ -51,38 +61,38 @@ Sau khi lời mời được tạo, RaidProtect tóm tắt các thiết lập c�
 Một lời mời không bao giờ cấp một vai trò mang quyền nhạy cảm (quản trị viên, quản lý, kiểm duyệt…), kể cả khi chính chủ sở hữu tạo lời mời: [kiểm tra bảo mật](./audit.md) sẽ báo ngay một lời mời như vậy. Trình chỉnh sửa từ chối vai trò đó và nêu tên các quyền liên quan.
 :::
 
-:::info
-Để tạo một lời mời, bạn cần quyền **Tạo lời mời** trong kênh đã chọn, và RaidProtect cũng vậy. Nút bị làm mờ khi máy chủ đã đạt 1 000 lời mời.
-:::
+## <BotIcon name="Filter" />Giới hạn tự động <span className="badge-premium">Premium</span> {#auto-limit}
 
-## 🔢 Giới hạn tự động <span className="badge-premium">Premium</span> {#auto-limit}
+<PremiumCard only compact>
 
-Khi đã đạt 1 000 lời mời, không ai có thể tạo thêm nữa: không phải thành viên muốn rủ một người bạn vào kênh thoại của mình, không phải đội ngũ của bạn, cũng không phải đối tác của bạn. Giới hạn tự động giữ máy chủ dưới mức 1 000 của Discord: ai cũng vẫn có thể tạo lời mời khi cần, mà không ai phải dọn dẹp.
+Giới hạn tự động giữ máy chủ dưới mức 1 000 lời mời của Discord. Thành viên muốn mời một người bạn vào kênh thoại, đội ngũ của bạn hay đối tác vẫn luôn tạo được lời mời, mà không ai phải dọn dẹp.
 
 Trong bảng của `/invites`, hãy chọn giới hạn trong bộ chọn của mục “**Giới hạn tự động**”: “**Đã tắt**” *(mặc định)*, tối đa 999, 990 hoặc 950 lời mời.
 
 Khi vượt giới hạn, mỗi lời mời mới sẽ xóa một lời mời cũ, dù lời mời đó được tạo bằng `/invites`, từ Discord hay bởi một bot khác:
 
-- **lời mời cũ nhất và ít được dùng nhất bị xóa trước.** Một lời mời đã 300 ngày tuổi và chưa từng được dùng sẽ bị xóa trước rất lâu so với một lời mời cùng tuổi đã được dùng 50 lần;
-- **không bao giờ bị xóa**: URL tùy chỉnh, lời mời chưa đầy một ngày tuổi, lời mời của RaidProtect cho máy chủ của bạn, và lời mời vừa được tạo.
+- **Lời mời cũ nhất và ít được dùng nhất bị xóa trước.** Một lời mời 300 ngày tuổi và chưa từng được dùng sẽ bị xóa trước xa một lời mời cùng tuổi đã được dùng 50 lần.
+- **Không bao giờ bị xóa**: URL tùy chỉnh, lời mời dưới một ngày tuổi, lời mời của RaidProtect cho máy chủ của bạn, và lời mời vừa được tạo.
 
 Mỗi lần xóa đều được ghi vào nhật ký kiểm tra của Discord. Nếu bạn có một kênh [nhật ký](./logs.md) máy chủ, RaidProtect sẽ tóm tắt mỗi lượt tại đó: các lời mời đã bị xóa, và số lời mời vẫn còn vượt giới hạn vì không có đủ lời mời đủ cũ.
 
-:::tip
-Máy chủ đã vượt giới hạn bạn chọn? Bảng sẽ cho biết: ở lần tạo lời mời tiếp theo, RaidProtect sẽ xóa các lời mời cũ nhất và ít được dùng nhất để quay về dưới giới hạn.
-:::
+Máy chủ đã vượt giới hạn bạn chọn? Bảng sẽ cho biết: ở lần tạo tiếp theo, RaidProtect sẽ xóa các lời mời cũ nhất và ít được dùng nhất để quay về mức đó. Nếu thiếu quyền **Quản lý máy chủ**, bot không thể xóa lời mời nào, và bảng sẽ báo điều đó.
 
-:::warning
-Nếu thiếu quyền **Quản lý máy chủ**, RaidProtect không thể xóa lời mời nào, và bảng sẽ báo điều đó.
-:::
+</PremiumCard>
 
-## 🛡️ Chống spam lời mời {#antispam}
+## <BotIcon name="AntispamWhite" />Chống spam lời mời {#antispam}
 
-Một thành viên tạo quá nhiều lời mời trong thời gian ngắn sẽ bị phạt, và các lời mời trong loạt đó bị xóa. Thiết lập này mở được từ `/invites` hoặc từ chống spam trong `/settings`: xem [Chống spam lời mời](./anti-spam.mdx#invites).
+Một thành viên tạo nhiều lời mời trong thời gian ngắn? Chống spam có thể xử lý. Thiết lập mở từ `/invites` hoặc từ phần chống spam của `/settings`.
 
-## 🧹 Prune lời mời <span className="badge-experiment">Thử nghiệm</span> {#prune}
+<FeatureCard icon="AntispamWhite" to="/docs/features/anti-spam#invites">
 
-Prune đang được thử nghiệm trên một số máy chủ. Nút “**Prune**”, bên dưới bảng, xóa cùng lúc các lời mời thỏa **tất cả** điều kiện đã chọn:
+Thành viên tạo quá nhiều lời mời trong thời gian ngắn sẽ bị xử phạt, và các lời mời họ vừa tạo liên tiếp sẽ bị xóa.
+
+</FeatureCard>
+
+## <BotIcon name="Trash" />Dọn lời mời (prune) <span className="badge-experiment">Thử nghiệm</span> {#prune}
+
+Prune là một đợt dọn dẹp lời mời quy mô lớn. Tính năng đang được thử trên một vài máy chủ. Nút “**Prune**”, bên dưới bảng, xóa cùng lúc các lời mời đáp ứng **tất cả** điều kiện bạn chọn:
 
 | Điều kiện | Lời mời được chọn |
 |---|---|
@@ -95,12 +105,28 @@ Prune đang được thử nghiệm trên một số máy chủ. Nút “**Prune
 
 “**Xem trước**” đếm các lời mời bị ảnh hưởng và hiển thị một vài lời mời trong số đó, kèm người tạo, lượt dùng và kênh của chúng. Không có gì bị xóa trước khi bạn nhấp vào “**Xóa N lời mời**”. Việc xóa vẫn tiếp tục dù bạn đóng tin nhắn: bản tóm tắt sẽ gửi vào tin nhắn và vào nhật ký của máy chủ. URL tùy chỉnh không bao giờ bị xóa.
 
-| | Miễn phí | <span className="badge-premium">Premium</span> |
+| | Miễn phí | <PremiumTag /> |
 |---|---|---|
 | Tần suất | Một lượt prune mỗi tuần | Một lượt prune mỗi ngày |
 | Số lời mời mỗi lượt prune | Tối đa 100: ít được dùng nhất trước, rồi đến cũ nhất | Không giới hạn |
 
 ## Câu hỏi thường gặp {#faq}
+
+### Máy chủ Discord có thể có bao nhiêu lời mời?
+
+Tối đa 1 000. Dùng `/invites` để xem máy chủ của bạn đã có bao nhiêu, và bao nhiêu lời mời chưa từng được dùng.
+
+### Làm sao biết ai mời được nhiều người nhất trên máy chủ Discord?
+
+Dùng `/invites` và xem “**Người tạo nhiều nhất**”: mục này hiển thị 3 thành viên đã đưa nhiều người vào nhất. Bạn cũng có thể xếp hạng họ theo số lời mời đã tạo.
+
+### Làm sao tạo lời mời Discord cấp vai trò?
+
+Trong `/invites`, nhấp “**Tạo lời mời**”, chọn các vai trò trong “**Vai trò cấp khi vào**”, rồi nhấp “**Tạo**”. Các vai trò mang quyền nhạy cảm bị từ chối.
+
+### Làm sao xóa các lời mời Discord không cần thiết?
+
+Thủ công, trong Cài đặt máy chủ > Lời mời. Với [Premium](/premium), [giới hạn tự động](#auto-limit) sẽ xóa các lời mời cũ nhất và ít được dùng nhất khi máy chủ vượt con số bạn chọn.
 
 ### Điều gì xảy ra khi một máy chủ đạt 1 000 lời mời?
 

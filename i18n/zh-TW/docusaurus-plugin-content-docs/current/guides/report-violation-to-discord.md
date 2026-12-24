@@ -1,35 +1,41 @@
 ---
-title: 向 Discord 檢舉違規行為
-description: "在 Discord 上遇到惡意使用者？學習如何向 Discord 檢舉，讓對方從源頭受到處罰。"
+title: "如何向 Discord 檢舉訊息或帳號"
+sidebar_label: 向 Discord 檢舉違規
+description: "向 Discord 檢舉訊息或帳號：哪些違規該檢舉、如何蒐證、怎麼填表，以及會收到什麼回覆。"
 ---
-在 Discord 上遇到惡意使用者嗎？請檢舉他，讓他受到處罰。
 
-在 Discord 上，有些使用者並不懷好意。如果他們的行為對社群特別有害，建議**向 Discord 信任與安全團隊檢舉**。若違規屬實，該使用者可能面臨從警告到帳號刪除的處罰。😖 
+有使用者騷擾您的成員、散布非法內容或公開私人資訊嗎？封鎖他能保護您的伺服器，但他的帳號在其他地方仍然可用。請向 Discord 的**信任與安全**團隊檢舉：違規屬實時，他可能會被警告，最嚴重會被刪除帳號。
 
-## 🧐 應該檢舉哪些類型的違規？ {#types-of-violations}
+## <BotIcon name="Warning" />哪些違規該檢舉？ {#types-of-violations}
 
-當然，並非所有類型的違規都會導致帳號被刪除。應受處罰的行為都記載於 Discord 的[**社群守則**](https://discord.com/guidelines)（以及[服務條款](https://discord.com/terms)，不過後者更像是法律術語，而不是真正清楚的規範）。對於不想閱讀長篇內容的人來說，檢舉頁面上的檢舉類型清單是很好的摘要。
+- **應向 Discord 檢舉**：**危害社群**的行為（垃圾訊息、宣傳非法內容等）以及**嚴重侵害個人**的行為（公開個資、騷擾）。
+- **不必經過 Discord 處理**：較輕微的行為，可以將使用者從您的伺服器**封鎖**，或在整個 Discord [封鎖他](https://support.discordapp.com/hc/zh-tw/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9)。
+- **如果您不是伺服器的管理員**：也請通知該伺服器的管理團隊，他們有責任處理。
 
-一般而言，**危害社群**的行為（垃圾訊息、宣傳非法內容等）或**嚴重侵害使用者**的行為（肉搜、騷擾）都應該檢舉。
+Discord 的規則寫在[社群守則](https://discord.com/guidelines)中。[服務條款](https://discord.com/terms)更偏法律用語，也比較難讀。想快速了解的話，檢舉表單中的檢舉類型清單就是不錯的摘要。
 
-對於不那麼極端的行為，**建議優先使用停權**（在伺服器內）或[封鎖](https://support.discordapp.com/hc/fr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9)（在整個 Discord）。如果您不是事發伺服器的管理員，請毫不猶豫地向該伺服器的管理團隊回報，他們有責任採取行動。
+## <BotIcon name="Search" />蒐集證據 {#recover-evidences}
 
-## 🕵️ 蒐集證據 {#recover-evidences}
+您至少需要一個**訊息連結**，有的話越多越好。**螢幕截圖沒有用**，因為太容易偽造。
 
-要進行檢舉，您需要提供證據。首先請注意，**螢幕截圖沒有用**，因為很容易被偽造。您必須提供一個（或多個，更好）訊息連結。
+在您想檢舉的訊息上：
 
-**這些連結非常容易取得**。在符合您想檢舉之違規行為的訊息上，執行右鍵 > 複製訊息連結（電腦版），或長按 > 分享 > 複製到剪貼簿（手機版）。
+- **在電腦上**：按右鍵 > 「**複製訊息連結**」。
+- **在手機上**：長按 > 「**分享**」 > 「**複製到剪貼簿**」。
 
-## 📪 向*信任與安全*團隊檢舉違規 {#report-to-tns}
+## <BotIcon name="Report" />送出檢舉 {#report-to-tns}
 
-檢舉非常簡單，只需幾分鐘。首先，前往**專用表單**，連結為 [**https://dis.gd/report**](https://dis.gd/report)。
+檢舉只需要幾分鐘：
+
+1. 開啟 Discord 的表單：**[dis.gd/report](https://dis.gd/report)**。
+2. 選擇檢舉類型。**需要填寫的資訊會依您的選擇而不同。**
+3. 將訊息連結貼到指定位置。如果還有其他連結，請加在說明中。
+4. 盡可能完整地描述事實，並保持禮貌，然後送出。
 
 ![Discord 檢舉的截圖](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
 
-根據所選擇的檢舉類型，**會要求填寫不同的資訊**。請將上一步取得的訊息連結填入正確的欄位（其他連結則可選擇寫在說明中）。請盡可能**詳盡完整**，並別忘了基本的禮貌。😇 
+### Discord 的回覆 {#discord-response}
 
-### 📨 Discord 的回覆 {#discord-response}
-
-檢舉後幾天內（通常不到一週），您應該會收到 Discord 以**電子郵件寄來的回覆**。請注意，您無法得知被檢舉的使用者是否受到處罰，或受到何種處罰。😒
+Discord 會在幾天後**以電子郵件回覆**您，通常不到一週。他們不會告訴您該使用者是否受到處罰，也不會說明如何處罰。
 
 ![Discord 回覆的截圖](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)

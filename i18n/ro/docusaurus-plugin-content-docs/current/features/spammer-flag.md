@@ -1,33 +1,44 @@
 ---
-title: Conturi marcate de Discord
-description: "RaidProtect sancționează conturile pe care Discord le marchează ca spammeri sau cu activitate neobișnuită în mesaje private: carantină, excludere sau ban, din momentul sosirii contului."
+title: "Conturi spammer pe Discord: blochează-le la intrare"
+sidebar_label: Conturi marcate de Discord
+description: "Pune în carantină, exclude sau interzice accesul conturilor marcate de Discord ca spammeri, de îndată ce intră pe serverul tău Discord."
 ---
 
-Discord marchează unele conturi ca spammeri, dar le lasă să intre pe servere. Funcția **Conturi marcate de Discord** din RaidProtect, rezervată serverelor [Premium](/ro/premium), aplică o sancțiune acestor conturi: la sosirea lor și imediat ce un membru deja prezent este marcat.
+Discord marchează anumite conturi ca spammeri, dar le lasă să intre pe servere. Cu funcția **Conturi marcate de Discord**, RaidProtect aplică o sancțiune acestor conturi: la intrare și de îndată ce un membru deja prezent este marcat.
 
 <PremiumCard only />
 
-## ❓ Cum funcționează {#working}
+<InBrief>
 
-RaidProtect citește marcajele pe care Discord le face vizibile, fără nicio cerere suplimentară. Există două marcaje, fiecare cu sancțiunea ei:
+- <BotIcon name="Warning" />**La ce folosește:** îndepărtează conturile spammer deja cunoscute de Discord înainte să-ți deranjeze membrii.
+- <BotIcon name="Sanctions" />**Implicit:** odată funcția activată, un cont marcat este pus în carantină.
+- <BotIcon name="Settings" />**Unde se reglează:** <SettingsPath to={['Sosiri', 'Conturi marcate de Discord']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />Cum recunoaște RaidProtect conturile marcate? {#working}
+
+Discord însuși pune un marcaj pe aceste conturi. RaidProtect citește marcajele pe care Discord le face vizibile, fără nicio cerere suplimentară. Există două, iar tu alegi o sancțiune pentru fiecare:
 
 | Marcaj | Ce este | Durată |
 |---|---|---|
 | „**Cont marcat ca spammer**” | Discord ascunde mesajele contului în spatele unui avertisment. | Marcajul rămâne până când Discord îl retrage. |
 | „**Activitate neobișnuită în mesaje private**” | Contul trimite mesaje private în masă. | Discord îl retrage singur, adesea în câteva ore. |
 
-:::info Doar în beta
-Marcajul „**Activitate neobișnuită în mesaje private**” este disponibil doar în versiunea beta a RaidProtect.
-:::
+<ExperimentCard title="Activitate neobișnuită în mesaje private">
 
-## 🛠️ Configurare {#config}
+Acest marcaj este un experiment, disponibil doar în versiunea beta a RaidProtect.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />Configurează sancțiunile {#config}
 
 1. Folosește [comanda `/settings`](../setup.md#settings).
 2. Deschide fila „**Sosiri**”.
 3. Apasă „**Configurează**” lângă „**Conturi marcate de Discord**”.
 4. Activează funcția, apoi alege sancțiunea fiecărui marcaj.
 
-Acțiunea asupra conturilor marcate este rezervată serverelor Premium: fără Premium, ecranul poate fi consultat, dar nicio sancțiune nu este aplicată.
+Fără Premium, ecranul poate fi consultat, dar nu se aplică nicio sancțiune.
 
 ### Sancțiunile {#actions}
 
@@ -49,9 +60,29 @@ Sancțiunile apar în [`/sanctions`](./sanctions.mdx#search) cu moderatorul „*
 - **boții**;
 - **echipa**: membrii care au permisiunea „**Gestionează serverul**” sau „**Gestionează mesajele**” (administratorii sunt acoperiți și ei).
 
-Rolul RaidProtect trebuie să fie **deasupra** celui mai înalt rol al membrului, iar RaidProtect trebuie să aibă permisiunea corespunzătoare („**Gestionează rolurile**”, „**Exclude membri**” sau „**Interzice accesul membrilor**”). Altfel, sancțiunea nu este aplicată.
+### Permisiuni necesare {#permissions}
+
+Rolul RaidProtect trebuie să fie **deasupra** celui mai înalt rol al membrului, iar RaidProtect trebuie să aibă permisiunea care corespunde sancțiunii. Altfel, sancțiunea nu este aplicată.
+
+| Sancțiune | Permisiunea RaidProtect |
+|---|---|
+| Carantină | „**Gestionează rolurile**” |
+| Excludere | „**Exclude membri**” |
+| Ban | „**Interzice accesul membrilor**” |
 
 ## Întrebări frecvente {#faq}
+
+### Cum blochez conturile spammer pe Discord?
+
+Cu un server [Premium](/premium), activează „**Conturi marcate de Discord**” în fila „**Sosiri**” din `/settings`, apoi alege carantina, excluderea sau banul. Sancțiunea se aplică de la sosirea contului. Pentru membrii care fac spam fără să fie marcați de Discord, folosește [anti-spamul](./anti-spam.mdx).
+
+### De ce marchează Discord un cont ca spammer?
+
+Decide Discord, nu RaidProtect. Un cont marcat ca spammer are mesajele ascunse în spatele unui avertisment. Marcajul „**Activitate neobișnuită în mesaje private**” vizează conturile care trimit mesaje private în masă.
+
+### Poate RaidProtect să retragă un marcaj de spam?
+
+Nu, doar Discord îl poate retrage. RaidProtect ridică carantina când marcajul dispare.
 
 ### De ce un membru marcat nu este sancționat?
 

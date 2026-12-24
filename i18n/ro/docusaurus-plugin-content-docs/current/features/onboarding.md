@@ -1,19 +1,31 @@
 ---
-title: Sosiri și bun venit
-description: "Mesajul de bun venit RaidProtect îi întâmpină pe noii membri ai serverului tău Discord, le dă rolurile și filtrează conturile prea recente."
+title: "Mesaj de bun venit Discord și roluri automate"
+sidebar_label: Sosiri și bun venit
+description: "Întâmpină noii membri ai serverului tău Discord cu un mesaj și un card, dă-le un rol automat și filtrează conturile create recent."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-Funcția de **bun venit** RaidProtect se ocupă de noii membri ai serverului tău Discord din clipa în care sosesc: un **mesaj de bun venit** cu un card pe numele lor, **roluri automate** și o **vârstă minimă a contului** care ține la distanță conturile create pentru ocazie, adesea folosite în [raiduri](/ro/learn/discord-raid). Aceste trei setări se află în fila „**Sosiri**” din `/settings`, lângă [captcha](./captcha.md) și [Auto RaidMode](./raid-mode.md).
+Un membru nou care ajunge pe serverul tău Discord trebuie să se simtă așteptat și să primească rolul potrivit, fără ca cineva din echipă să se ocupe de asta. RaidProtect îi trimite un **mesaj de bun venit** cu un card pe numele lui și îi dă **rolurile automate**. Controlează și **boții** adăugați și ține la distanță **conturile create pentru ocazie**, folosite des la [raiduri](/learn/discord-raid).
 
-## ❓ Cum funcționează? {#working}
+<InBrief>
 
-Când un utilizator intră pe serverul tău, [modul anti-raid](./raid-mode.md#action), [vârsta minimă a contului](#minage), apoi [captcha](./captcha.md) se aplică înainte de admiterea lui. Odată admis, primește [rolurile automate](#autorole) și [mesajul de bun venit](#welcome-message).
+- <BotIcon name="User" />**La ce folosește:** întâmpină fiecare membru nou, îi dă rolurile și refuză conturile prea recente.
+- <BotIcon name="Time" />**Implicit:** niciun mesaj de bun venit cât timp nu ai ales un canal.
+- <BotIcon name="Settings" />**Unde îl reglezi:** <SettingsPath to={['Sosiri']} />, lângă [captcha](./captcha.md) și [Auto RaidMode](./raid-mode.md).
 
-## 👋 Mesajul de bun venit {#welcome-message}
+</InBrief>
 
-Mesajul de bun venit este trimis în canalul ales de tine când un membru este admis pe server. Conține un **card de bun venit** generat pentru fiecare membru (avatarul lui, „Bun venit pe” urmat de numele serverului și numărul lui de membru, fără a număra boții), precedat de textul tău, dacă ai scris unul. Pentru a recunoaște boții, RaidProtect are nevoie de permisiunea **Gestionează serverul**: fără ea, ecranul mesajului de bun venit te avertizează, iar numărul de pe card, ca și `{server.human_count}`, numără și boții.
+## <BotIcon name="User" />Ce se întâmplă când sosește un membru? {#working}
+
+RaidProtect verifică mai întâi contul, apoi îl întâmpină. Un cont refuzat nu primește deci nici rol automat, nici mesaj de bun venit.
+
+1. **Controlează sosirea.** [Modul raid](./raid-mode.md#action), [vârsta minimă a contului](#minage), apoi [captcha](./captcha.md) se aplică, dacă sunt active.
+2. **Întâmpină membrul.** Odată admis, membrul primește [rolurile automate](#autorole) și [mesajul de bun venit](#welcome-message).
+
+## <BotIcon name="ChannelText" />Mesaj de bun venit {#welcome-message}
+
+Mesajul de bun venit este trimis în canalul ales de tine când un membru este admis pe server. Conține textul tău, dacă ai scris unul, și un **card de bun venit** generat pentru fiecare membru: avatarul lui, „Bun venit pe” urmat de numele serverului și numărul lui de membru, fără a număra boții.
 
 <Settings start="welcome" />
 
@@ -24,25 +36,25 @@ Mesajul de bun venit este trimis în canalul ales de tine când un membru este a
 3. Fă clic pe „**Configurează**”, lângă „**Mesaj de bun venit**”.
 4. În „**Canal de bun venit**”, alege canalul text în care va fi trimis mesajul. Alegerea unui canal activează mesajul.
 
-Butonul „**Elimină canalul**”, afișat sub selector când un canal este ales, îl elimină: mesajul nu mai este atunci postat public, iar doar cardul de bun venit din [Activity-ul captcha](./captcha.md#activity) rămâne activ.
+Canalul de bun venit nu poate fi cel al captcha, al jail-ului, al HoneyPot sau al DISCON. Dacă canalul este șters, setarea este golită.
 
 Comutatorul din dreapta sus a ecranului activează sau dezactivează mesajul de bun venit. O previzualizare a mesajului apare sub ecran și se actualizează la fiecare modificare.
 
+Butonul „**Elimină canalul**”, afișat sub selector când un canal este ales, îl elimină: mesajul nu mai este atunci postat public, iar doar cardul de bun venit din [Activity-ul captcha](./captcha.md#activity) rămâne activ.
+
 :::info
-Canalul de bun venit nu poate fi cel al captcha, al jail-ului, al HoneyPot sau al DISCON. Dacă canalul este șters, setarea este golită.
+Ca să recunoască boții, RaidProtect are nevoie de permisiunea **Gestionează serverul**. Fără ea, ecranul mesajului de bun venit te avertizează, iar numărul de pe card, ca și `{server.human_count}`, numără și boții.
 :::
 
 ### Text și variabile {#welcome-text}
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Sosiri**”.
-3. Fă clic pe „**Configurează**”, lângă „**Mesaj de bun venit**”.
-4. În „**Conținutul mesajului**”, fă clic pe „**Text**”.
-5. Scrie mesajul în „**Mesajul 1**” (cel mult 400 de caractere per mesaj), apoi validează. Lasă toate câmpurile goale ca să trimiți doar cardul: mesajul pleacă atunci fără text, iar cardul și [butoanele](#welcome-buttons) apar singure, fără bara colorată.
+<SettingsPath to={['Sosiri', 'Mesaj de bun venit', 'Conținutul mesajului', 'Text']} />
+
+Scrie mesajul în „**Mesajul 1**” (cel mult 400 de caractere pe mesaj), apoi validează. Lasă toate câmpurile goale ca să trimiți doar cardul: mesajul pleacă atunci fără text, iar cardul și [butoanele](#welcome-buttons) apar singure, fără bara de culoare.
 
 <SettingsModal name="welcomeText" />
 
-**Mai multe mesaje alese aleatoriu:** completează și „**Mesajul 2**” ca să diversifici întâmpinarea. Fiecare sosire primește unul dintre mesajele completate, ales aleatoriu, iar previzualizarea ecranului îl arată pe primul. Ai 2 mesaje în versiunea gratuită, 4 cu [Premium](/ro/premium) („**Mesajul 3 (Premium)**” și „**Mesajul 4 (Premium)**”).
+**Mai multe mesaje alese aleatoriu:** completează și „**Mesajul 2**” ca să diversifici întâmpinarea. Fiecare sosire primește unul dintre mesajele completate, ales aleatoriu, iar previzualizarea ecranului îl arată pe primul. Ai 2 mesaje în versiunea gratuită, 4 cu [Premium](/premium) („**Mesajul 3 (Premium)**” și „**Mesajul 4 (Premium)**”).
 
 Atât timp cât nu ai setat niciodată un text, mesajul îl folosește pe cel implicit, „Bun venit `{user.mention}` pe **`{server.name}`**! 🎉”, în limba serverului. Poți folosi aceste variabile:
 
@@ -64,106 +76,124 @@ Atât timp cât nu ai setat niciodată un text, mesajul îl folosește pe cel im
 
 ### Aspect {#welcome-look}
 
-Butonul „**Aspect**”, din „**Conținutul mesajului**”, deschide o fereastră cu două setări:
+<SettingsPath to={['Sosiri', 'Mesaj de bun venit', 'Conținutul mesajului', 'Aspect']} />
+
+Butonul „**Aspect**” deschide o fereastră cu două setări:
 
 <SettingsModal name="welcomeLook" />
 
 | Setare | Alegeri |
 |---|---|
 | „**Formatul mesajului**” | „**Embed**” *(implicit)*: formatul clasic, textul și cardul într-un embed. „**Componente V2**”: textul, cardul și butoanele într-un singur bloc, cu noul aspect al Discord. |
-| „**Fundalul cardului**” | „**RaidProtect**” *(implicit)*: gradientul RaidProtect. „**Uni deschis**” sau „**Uni închis**”: un fundal uni, fără gradient. „**Culoare personalizată**” (**Premium**): culoarea ta preferată, cu selectorul de culori „**Culoarea fundalului (premium)**”. |
+| „**Fundalul cardului**” | „**RaidProtect**” *(implicit)*: gradientul RaidProtect. „**Uni deschis**” sau „**Uni închis**”: un fundal uni, fără gradient. „**Culoare personalizată**” (<PremiumTag />): culoarea aleasă de tine, cu selectorul de culori „**Culoarea fundalului (premium)**”. |
 
 Fără Premium, o culoare personalizată nu este salvată, dar celelalte alegeri ale tale sunt.
 
 ### Opțiuni {#welcome-mention}
 
+<SettingsPath to={['Sosiri', 'Mesaj de bun venit', 'Opțiuni']} />
+
 Rândul „**Opțiuni**” rezumă opțiunile mesajului. Fă clic pe „**Setează**” ca să le schimbi într-o fereastră:
 
 <SettingsModal name="welcomeOptions" />
 
-- „**Menționează membrul**”, bifată implicit: mențiunea lui îl notifică la postarea mesajului său de bun venit. Menționează doar nou-veniții, niciodată @everyone sau rolurile.
-- „**Șterge mesajul de bun venit dacă membrul pleacă repede**”, debifată implicit: dacă membrul părăsește serverul în 30 de minute (24 de ore cu [Premium](/ro/premium)), mesajul lui de bun venit este șters. Plecările în grup, de exemplu după un raid, sunt tratate împreună.
+- „**Menționează membrul**”, bifată implicit: mențiunea lui îl notifică la postarea mesajului său de bun venit. Menționează doar nou-veniții, niciodată `@everyone` sau rolurile.
+- „**Șterge mesajul de bun venit dacă membrul pleacă repede**”, debifată implicit: dacă membrul părăsește serverul în 30 de minute (24 de ore cu [Premium](/premium)), mesajul lui de bun venit este șters. Plecările în grup, de exemplu după un raid, sunt tratate împreună.
 
 ### Butoane {#welcome-buttons}
 
-Poți adăuga sub mesaj butoane care duc către un canal al serverului, de exemplu „Citește regulamentul”.
+<SettingsPath to={['Sosiri', 'Mesaj de bun venit', 'Gestionează butoanele']} />
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Sosiri**”.
-3. Fă clic pe „**Configurează**”, lângă „**Mesaj de bun venit**”.
-4. În „**Gestionează butoanele**”, alege „**Adaugă un buton**”.
-5. Dă un nume butonului, alege canalul de legat și, dacă dorești, un **emoji**: un emoji standard sau un emoji al acestui server (`<:nume:id>`, `:nume:` sau ID-ul lui). Un emoji invalid nu împiedică salvarea: butonul este creat fără emoji.
+Poți adăuga sub mesaj butoane care duc la un canal al serverului, de exemplu „Citește regulamentul”. Alege „**Adaugă un buton**”, dă-i un nume și alege canalul de legat.
+
+Îi poți da și un **emoji**: un emoji standard sau un emoji al acestui server (`<:nume:id>`, `:nume:` sau identificatorul lui). Un emoji invalid nu împiedică salvarea: butonul este creat fără emoji.
 
 Pentru a modifica sau a șterge un buton, selectează-l în aceeași listă.
 
 Dacă serverul tău are un Ghid al serverului cu acțiuni, „**Gestionează butoanele**” propune și „**Adaugă din ghidul serverului**” („Preia acțiunile din ghidul serverului tău”). O fereastră „**Butoanele ghidului serverului**” listează acțiunile ghidului: fiecare acțiune bifată devine un buton către canalul ei, cu titlul și emoji-ul ei. Un buton deja existent pentru același canal este înlocuit. Totalul rămâne în limita de mai jos: peste ea, nu se salvează nimic și un mesaj indică maximul.
 
-**Limite:** 2 butoane în versiunea gratuită, 4 butoane în versiunea [premium](/ro/premium). Dacă Premium expiră, rămân afișate doar primele 2 butoane.
+**Limite:** 2 butoane în versiunea gratuită, 4 butoane în versiunea [premium](/premium). Dacă Premium expiră, rămân afișate doar primele 2 butoane.
 
 ### Culoare <span className="badge-premium">Premium</span> {#welcome-color}
 
-Cu [Premium](/ro/premium), fă clic pe „**Culoare**” în „**Conținutul mesajului**” ca să alegi culoarea barei din stânga mesajului: o culoare RaidProtect din listă sau orice culoare cu selectorul de culori „**Culoare personalizată**”. Dacă o schimbi, înlocuiește culoarea aleasă din listă. Fără o alegere, mesajul preia culoarea poreclei botului, dacă l-ai [personalizat](/ro/premium), altfel culoarea implicită. Cardul de bun venit este nuanțat cu aceeași culoare.
+<PremiumCard only compact>
+
+Dă mesajului de bun venit culoarea ta: bara din stânga și cardul primesc aceeași nuanță.
+
+În „**Conținutul mesajului**”, fă clic pe „**Culoare**”, apoi ia o culoare din listă sau alege-o pe a ta cu „**Culoare personalizată**”.
+
+Fără o alegere, mesajul ia culoarea [botului tău personalizat](/premium), altfel culoarea implicită.
+
+</PremiumCard>
 
 ### Aflux și raiduri {#welcome-raid}
 
 - **Grupare:** când sosesc mulți membri deodată, sosirile sunt grupate ca să nu inunde canalul.
 - **Pauză în timpul unui raid:** atât timp cât [modul anti-raid](./raid-mode.md) al RaidProtect sau [Join lock](./join-lock.mdx) este activ, nu se trimite niciun mesaj de bun venit.
 
-## 🏷️ Roluri automate {#autorole}
+## <BotIcon name="Role" />Roluri automate {#autorole}
 
 Rolurile automate sunt date fiecărui membru nou din clipa sosirii sau după reușita [captcha](./captcha.md), dacă acesta este activ. Ele înlocuiesc vechiul rol automat al captcha, a cărui setare a fost preluată automat.
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Sosiri**”.
-3. Fă clic pe „**Configurează**”, lângă „**Roluri automate**”.
-4. Selectează unul sau mai multe roluri.
+<SettingsPath to={['Sosiri', 'Roluri automate']} />
 
-Pentru a retrage toate rolurile automate, fă clic pe „**Resetează**”.
+Selectează unul sau mai multe roluri. Ca să scoți toate rolurile automate, apasă pe „**Resetează**”.
 
 <Settings start="autorole" />
 
-**Limite:** 3 roluri în versiunea gratuită, 10 roluri în versiunea [premium](/ro/premium).
+**Limite:** 3 roluri în versiunea gratuită, 10 roluri în versiunea [premium](/premium).
+
+**Alege roluri fără permisiuni:** un rol dat la sosire nu ar trebui să acorde nicio putere. RaidProtect refuză:
+
+- rolurile gestionate de o integrare;
+- rolurile plasate deasupra rolului lui sau al tău;
+- rolurile care dau o permisiune de moderare;
+- rolul neverificat al captcha.
+
+Te avertizează dacă un rol ales primește permisiuni mai târziu. Când un rol ales are permisiuni refuzate, mesajul de eroare propune un buton „**Retrage aceste permisiuni**” („**Remediază @rol**” dacă sunt mai multe roluri) care le retrage în locul tău. Condițiile sunt aceleași ca la [Rolul de Tag](./tag-role.md): permisiunea **Gestionează rolurile**, rolul plasat mai sus și nicio permisiune pe care nu o ai tu însuți.
 
 :::warning
-Alege roluri fără permisiuni: un rol dat la sosire nu ar trebui să acorde nicio putere. RaidProtect refuză rolurile gestionate de o integrare, pe cele aflate deasupra rolului lui sau al tău, pe cele care dau o permisiune de moderare și rolul neverificat al captcha. Te avertizează dacă un rol ales primește permisiuni mai târziu. Când un rol ales are permisiuni refuzate, caseta de eroare propune un buton „**Retrage aceste permisiuni**” („**Remediază @rol**” dacă sunt mai multe roluri) care le retrage în locul tău, cu aceleași condiții ca pentru [Rolul de Tag](./tag-role.md): permisiunea **Gestionează rolurile**, rol aflat mai sus și nicio permisiune pe care nu o ai tu însuți.
-:::
-:::info
 Dacă serverul tău folosește un alt bot pentru rolul automat, acesta riscă să dea rolul înainte de captcha. Înlocuiește-l cu rolurile automate RaidProtect.
 :::
 
-## 🤖 Sosirea boților {#bots}
+## <BotIcon name="Bots" />Sosirea boților {#bots}
 
-Acesta este **antibotul** RaidProtect: controlează boții care intră pe serverul tău.
+**Antibotul** RaidProtect controlează boții care se alătură serverului tău.
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Sosiri**”.
-3. Fă clic pe „**Configurează**”, lângă „**Boți**”.
+<SettingsPath to={['Sosiri', 'Boți']} />
 
-- **Rolurile boților**: date fiecărui bot din clipa sosirii, **în locul** [rolurilor automate](#autorole). Fără un rol ales, boții primesc rolurile automate. **Limite:** 1 rol în versiunea gratuită, 15 cu [Premium](/ro/premium).
-- **Exclude boții neautorizați**: orice bot adăugat este exclus, în afară de cazul în care a fost [autorizat](#bypass-bot) înainte. Dezactivat implicit.
-- **Gestionarea sosirii boților**: cine poate activa sau dezactiva excluderea și autoriza un bot cu `/bypass bot`: „**Doar proprietarul**”, „**Administratori autentificați**” (permisiunea Administrator și o sesiune [Authentication Manager](./authentication-manager.mdx) deschisă pe server) sau „**Administratori**” (permisiunea Administrator este suficientă). Proprietarul serverului poate oricând, și doar el schimbă această setare. Implicit: doar proprietarul pe serverele care aveau deja RaidProtect, administratori autentificați pe cele noi.
+- **Rolurile boților:** date fiecărui bot de la sosire, **în locul** [rolurilor automate](#autorole). Fără rol ales, boții primesc rolurile automate. **Limite:** 1 rol în versiunea gratuită, 15 cu [Premium](/premium).
+- **Exclude boții neautorizați:** orice bot adăugat este exclus, în afară de cazul în care a fost [autorizat](#bypass-bot) înainte. Dezactivat implicit.
+- **Gestionarea sosirii boților:** cine poate activa sau dezactiva excluderea și autoriza un bot cu `/bypass bot`.
 
-RaidProtect refuză rolurile gestionate de o integrare, pe cele aflate deasupra rolului lui sau al tău și pe cele care dau permisiunea **Administrator**. Un rol cu o permisiune de moderare este acceptat, cu un avertisment: rezervă-l boților de încredere.
+| Gestionarea sosirii boților | Cine o poate face |
+|---|---|
+| „**Doar proprietarul**” | Proprietarul serverului. |
+| „**Administratori autentificați**” | Membrii cu permisiunea Administrator și o sesiune [Authentication Manager](./authentication-manager.mdx) deschisă pe server. |
+| „**Administratori**” | Membrii cu permisiunea Administrator, fără sesiune. |
+
+Implicit, doar proprietarul pe serverele care aveau deja RaidProtect și administratorii autentificați pe cele noi. Proprietarul serverului poate oricând, și doar el schimbă această setare.
+
+Pentru rolurile boților, RaidProtect refuză rolurile gestionate de o integrare, pe cele plasate deasupra rolului lui sau al tău și pe cele care dau permisiunea **Administrator**. Un rol cu o permisiune de moderare este acceptat, cu un avertisment: rezervă-l boților de încredere.
 
 ### Autorizarea unui bot {#bypass-bot}
 
-Folosește comanda: ```/bypass bot [bot]```
+<Command name="/bypass bot [bot]" />
 
-Înlocuiește `[bot]` cu botul de autorizat: va putea intra pe server **o singură dată**, în următoarele 10 minute, fără să fie exclus. Fără bot, comanda listează boții autorizați în prezent. Fiecare autorizare este notată în logurile tale.
+Această comandă urmează [gestionarea sosirii boților](#bots): implicit, trebuie să fii proprietarul serverului sau un administrator autentificat. Înlocuiește `[bot]` cu botul de autorizat: va putea intra pe server **o singură dată**, în următoarele 10 minute, fără să fie exclus. Fără bot, comanda listează boții autorizați în prezent. Fiecare autorizare este notată în loguri.
 
 :::info
 RaidProtect are nevoie de permisiunea „**Exclude membri**” și de un rol deasupra celui al botului ca să îl excludă. Altfel, logul indică acest lucru, iar botul rămâne.
 :::
 
-## 🎂 Vârsta minimă a contului {#minage}
+## <BotIcon name="Calendar" />Vârsta minimă a contului {#minage}
 
-Pentru a întări securitatea, poți cere o vârstă minimă pentru conturile Discord ale noilor membri. Conturile create chiar înainte de un raid nu trec de poartă. Filtrul se aplică la fiecare sosire.
+Raidurile folosesc adesea conturi create chiar înainte. Cere o vârstă minimă pentru conturile Discord ale membrilor noi: conturile prea recente sunt excluse sau puse în așteptare. Filtrul se aplică la fiecare sosire, nu doar în timpul unui raid.
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Sosiri**”.
-3. Fă clic pe „**Configurează**”, lângă „**Vârsta minimă a contului**”.
-4. În „**Vârsta minimă a contului**”, alege 2 ore, 12 ore, 1 zi sau 2 zile ori o „**Valoare personalizată**” (de exemplu `0y 3d 1h`, cel mult 10 ani).
-5. În „**Acțiune**”, alege ce se întâmplă cu conturile prea recente.
+<SettingsPath to={['Sosiri', 'Vârsta minimă a contului']} />
+
+1. În „**Vârsta minimă a contului**”, alege 2 ore, 12 ore, 1 zi sau 2 zile, ori o „**Valoare personalizată**” (de exemplu `0y 3d 1h`, cel mult 10 ani).
+2. În „**Acțiune**”, alege ce se întâmplă cu conturile prea recente.
 
 Pentru a dezactiva filtrul, fă clic pe „**Resetează**”. RaidProtect are nevoie de permisiunea `KICK_MEMBERS`.
 
@@ -179,18 +209,40 @@ Pentru a dezactiva filtrul, fă clic pe „**Resetează**”. RaidProtect are ne
 
 Contul primește un mesaj privat cu data de la care va avea acces la server. Excluderile, carantinele și ban-urile sunt notate în canalul de loguri.
 
-:::info
-- „**Carantină până la vârsta cerută**” cere un Rol de Jail, configurat în fila „**Moderare**” > „**Sancțiuni**”. Fără el, RaidProtect îți propune să îl configurezi sau să revii la „**Ban până la vârsta cerută**”: contul iese de pe server, iar banul lui este ridicat automat la data potrivită.
+Două acțiuni cer o altă setare:
+
+- „**Carantină până la vârsta cerută**” cere un rol Jail, configurat în fila „**Moderare**” > „**Sancțiuni**”. Fără el, RaidProtect îți propune să îl configurezi sau să alegi în schimb „**Ban până la vârsta cerută**”: contul iese de pe server, iar banul lui este ridicat automat la data potrivită.
 - „**Reține la intrare**” cere un [captcha](./captcha.md) activ.
-:::
 
-### 🎫 Bypass pentru vârsta minimă {#bypass-minage}
+### Autorizarea unui cont prea recent {#bypass-minage}
 
-Folosește comanda: ```/bypass minage [user]```
+<Command name="/bypass minage [user]" />
 
-Înlocuiește `[user]` cu [ID-ul](../guides/id.mdx) dorit; acesta va avea 10 minute ca să intre pe server fără să fie blocat de vârsta cerută. Poți folosi comanda și fără a specifica un utilizator, pentru a afla lista actuală a utilizatorilor cu bypass. Ea ridică și carantina unui cont prea recent. `/unjail` nu o ridică: indică comanda de folosit.
+Înlocuiește `[user]` cu [ID-ul](../guides/id.mdx) membrului: are 10 minute ca să intre pe server fără să fie blocat de vârsta cerută. Fără utilizator, comanda afișează lista utilizatorilor autorizați în acest moment.
+
+Comanda ridică și carantina unui cont prea recent. `/unjail` nu o ridică: îți indică comanda de folosit.
 
 ## Întrebări frecvente {#faq}
+
+### Cum pun un mesaj de bun venit pe Discord?
+
+Cu RaidProtect, dă `/settings`, deschide fila „**Sosiri**” și apasă pe „**Configurează**” lângă „**Mesaj de bun venit**”. Alege un canal: mesajul este activat, cu un text implicit și un card pe numele membrului. Poți apoi schimba [textul](#welcome-text), [aspectul](#welcome-look) și [butoanele](#welcome-buttons).
+
+### Cum dau automat un rol membrilor noi pe Discord?
+
+În `/settings`, deschide fila „**Sosiri**”, apasă pe „**Configurează**” lângă „**Roluri automate**” și selectează rolurile. Fiecare membru nou le primește de la sosire sau după reușita [captcha](./captcha.md), dacă este activ.
+
+### De ce nu se trimite mesajul de bun venit?
+
+Verifică dacă comutatorul este activat și dacă un canal este ales: dacă canalul a fost șters, setarea este golită. Cu un captcha, mesajul pleacă doar după reușita captcha. Este pus în pauză și în timpul unui raid sau al unui [Join lock](./join-lock.mdx).
+
+### Cum împiedic adăugarea de boți pe un server Discord?
+
+Activează „**Exclude boții neautorizați**” în setările [sosirii boților](#bots): orice bot adăugat este exclus, în afară de cazul în care l-ai autorizat înainte cu `/bypass bot [bot]`.
+
+### Este mesajul de bun venit gratuit?
+
+Da, cu cardul, 2 mesaje alese aleatoriu și 2 butoane. [Premium](/premium) trece la 4 mesaje și 4 butoane și adaugă culoarea mesajului și o culoare personalizată pentru fundalul cardului.
 
 ### Când este trimis mesajul de bun venit?
 

@@ -1,33 +1,44 @@
 ---
-title: Von Discord markierte Konten
-description: "RaidProtect sanktioniert Konten, die Discord als Spammer oder mit ungewöhnlicher DM-Aktivität markiert: Quarantäne, Kick oder Bann, sobald das Konto beitritt."
+title: "Discord-Spammer-Konten beim Beitritt blockieren"
+sidebar_label: Von Discord markierte Konten
+description: "Setzen Sie Konten, die Discord als Spammer markiert, in Quarantäne, kicken oder bannen Sie sie, sobald sie Ihrem Discord-Server beitreten."
 ---
 
-Discord markiert bestimmte Konten als Spammer, lässt sie aber Server betreten. Die Funktion **Von Discord markierte Konten** von RaidProtect, [Premium](/de/premium)-Servern vorbehalten, wendet auf diese Konten eine Sanktion an: bei ihrem Beitritt und sobald ein bereits anwesendes Mitglied markiert wird.
+Discord markiert manche Konten als Spammer, lässt sie aber Servern beitreten. Mit der Funktion **Von Discord markierte Konten** wendet RaidProtect eine Sanktion auf diese Konten an: bei ihrem Beitritt und sobald ein bereits anwesendes Mitglied markiert wird.
 
 <PremiumCard only />
 
-## ❓ Funktionsweise {#working}
+<InBrief>
 
-RaidProtect liest die Markierungen, die Discord sichtbar macht, ohne zusätzliche Anfrage. Es gibt zwei Markierungen, jede mit ihrer eigenen Sanktion:
+- <BotIcon name="Warning" />**Wozu sie dient:** Spammer-Konten, die Discord schon kennt, fernhalten, bevor sie Ihre Mitglieder stören.
+- <BotIcon name="Sanctions" />**Standardmäßig:** Ist die Funktion aktiviert, wird ein markiertes Konto in Quarantäne gesetzt.
+- <BotIcon name="Settings" />**Wo Sie sie einstellen:** <SettingsPath to={['Ankünfte', 'Von Discord markierte Konten']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />Wie erkennt RaidProtect markierte Konten? {#working}
+
+Discord setzt diese Markierung selbst auf die Konten. RaidProtect liest die Markierungen, die Discord sichtbar macht, ohne zusätzliche Anfrage. Es gibt zwei, und Sie wählen für jede eine Sanktion:
 
 | Markierung | Was es ist | Dauer |
 |---|---|---|
 | „**Konto als Spammer markiert**“ | Discord blendet die Nachrichten des Kontos hinter einer Warnung aus. | Die Markierung bleibt, bis Discord sie entfernt. |
 | „**Ungewöhnliche DM-Aktivität**“ | Das Konto verschickt massenhaft private Nachrichten. | Discord entfernt sie von selbst, oft nach einigen Stunden. |
 
-:::info Nur Beta
-Die Markierung „**Ungewöhnliche DM-Aktivität**“ ist nur in der Beta-Version von RaidProtect verfügbar.
-:::
+<ExperimentCard title="Ungewöhnliche DM-Aktivität">
 
-## 🛠️ Konfiguration {#config}
+Diese Markierung ist ein Experiment und nur in der Beta-Version von RaidProtect verfügbar.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />Die Sanktionen einstellen {#config}
 
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Ankünfte**“.
 3. Klicken Sie neben „**Von Discord markierte Konten**“ auf „**Konfigurieren**“.
 4. Aktivieren Sie die Funktion und wählen Sie dann die Sanktion jeder Markierung.
 
-Auf markierte Konten zu reagieren ist Premium-Servern vorbehalten: Ohne Premium bleibt der Bildschirm einsehbar, aber es wird keine Sanktion angewendet.
+Ohne Premium lässt sich der Bildschirm ansehen, aber es wird keine Sanktion angewendet.
 
 ### Die Sanktionen {#actions}
 
@@ -49,9 +60,29 @@ Die Sanktionen erscheinen in [`/sanctions`](./sanctions.mdx#search) mit dem Mode
 - die **Bots**;
 - das **Team**: die Mitglieder mit der Berechtigung „**Server verwalten**“ oder „**Nachrichten verwalten**“ (Administratoren sind ebenfalls abgedeckt).
 
-Die Rolle von RaidProtect muss **über** der höchsten Rolle des Mitglieds stehen, und RaidProtect muss die entsprechende Berechtigung haben („**Rollen verwalten**“, „**Mitglieder kicken**“ oder „**Mitglieder bannen**“). Andernfalls wird die Sanktion nicht angewendet.
+### Erforderliche Berechtigungen {#permissions}
+
+Die Rolle von RaidProtect muss **über** der höchsten Rolle des Mitglieds stehen, und RaidProtect muss die zur Sanktion passende Berechtigung haben. Sonst wird die Sanktion nicht angewendet.
+
+| Sanktion | Berechtigung von RaidProtect |
+|---|---|
+| Quarantäne | „**Rollen verwalten**“ |
+| Kick | „**Mitglieder kicken**“ |
+| Bann | „**Mitglieder bannen**“ |
 
 ## Häufig gestellte Fragen {#faq}
+
+### Wie blockiere ich Spammer-Konten auf Discord?
+
+Aktivieren Sie bei einem [Premium](/premium)-Server „**Von Discord markierte Konten**“ im Tab „**Ankünfte**“ von `/settings` und wählen Sie dann Quarantäne, Kick oder Bann. Die Sanktion gilt ab dem Beitritt des Kontos. Für Mitglieder, die spammen, ohne von Discord markiert zu sein, nutzen Sie den [Antispam](./anti-spam.mdx).
+
+### Warum markiert Discord ein Konto als Spammer?
+
+Das entscheidet Discord, nicht RaidProtect. Bei einem als Spammer markierten Konto werden die Nachrichten hinter einer Warnung ausgeblendet. Die Markierung „**Ungewöhnliche DM-Aktivität**“ zielt auf Konten, die massenhaft private Nachrichten senden.
+
+### Kann RaidProtect eine Spam-Markierung entfernen?
+
+Nein, nur Discord kann sie entfernen. RaidProtect hebt die Quarantäne auf, wenn die Markierung verschwindet.
 
 ### Warum wird ein markiertes Mitglied nicht sanktioniert?
 

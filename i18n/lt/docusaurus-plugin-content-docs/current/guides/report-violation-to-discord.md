@@ -1,35 +1,41 @@
 ---
-title: Pranešimas apie pažeidimą Discord
-description: "Sutikote piktavalį naudotoją Discord? Sužinokite, kaip apie jį pranešti Discord, kad jis būtų nubaustas iš šaltinio."
+title: "Kaip pranešti Discord apie žinutę ar paskyrą"
+sidebar_label: Pranešimas apie pažeidimą Discord
+description: "Pranešti Discord apie žinutę ar paskyrą: kokius pažeidimus nurodyti, kokius įrodymus surinkti, kaip užpildyti formą ir kokio atsakymo laukti."
 ---
-Sutikote piktavalį naudotoją Discord? Praneškite apie jį, kad jis būtų nubaustas.
 
-Discord kai kurie naudotojai nebūtinai turi gerų ketinimų. Jei jų elgesys ypač kenkia bendruomenei, rekomenduojama **apie jį pranešti Discord Trust & Safety komandai**. Jei pažeidimas pasitvirtina, naudotojui gresia sankcijos nuo įspėjimo iki paskyros ištrynimo. 😖 
+Naudotojas priekabiauja prie jūsų narių, platina neteisėtą turinį ar skelbia privačią informaciją? Užblokavus jį apsaugomas jūsų serveris, bet jo paskyra kitur lieka aktyvi. Praneškite apie jį Discord **Trust & Safety** komandai: jei pažeidimas pasitvirtins, naudotojui gresia įspėjimas, o rimtais atvejais ir paskyros ištrynimas.
 
-## 🧐 Apie kokio tipo pažeidimus pranešti? {#types-of-violations}
+## <BotIcon name="Warning" />Apie kokius pažeidimus pranešti? {#types-of-violations}
 
-Žinoma, ne už visų tipų pažeidimus paskyra ištrinama. Baustini elgesio atvejai aprašyti **Discord [Bendruomenės gairėse](https://discord.com/guidelines)** (taip pat [Naudojimo sąlygose](https://discord.com/terms), bet tai labiau teisinė kalba nei tikros aiškios nuorodos). Pranešimų tipų sąrašas pranešimų puslapyje yra labai gera santrauka tiems, kurie nemėgsta skaityti.
+- **Pranešti Discord:** apie elgesį, **kenkiantį bendruomenei** (šlamštas, neteisėto turinio reklama), ir **rimtą žalą žmogui** (doksingas, priekabiavimas).
+- **Spręsti be Discord:** dėl mažiau rimto elgesio **užblokuokite** naudotoją savo serveryje arba [užblokuokite jį](https://support.discordapp.com/hc/lt/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) visame Discord.
+- **Jei nesate serverio moderatorius:** praneškite ir serverio moderavimo komandai, kuri privalo imtis veiksmų.
 
-Paprastai reikėtų pranešti apie elgesį, **kenkiantį bendruomenei** (šlamštas, neteisėto turinio reklama ir pan.), arba **sunkiai pažeidžiantį naudotoją** (doxxing, priekabiavimas).
+Discord taisyklės aprašytos jo [Bendruomenės gairėse](https://discord.com/guidelines). [Naudojimo sąlygos](https://discord.com/terms) yra juridiškesnės ir sunkiau skaitomos. Greitai susipažinti padeda pranešimo formoje pateiktas pranešimų tipų sąrašas.
 
-Mažiau kraštutiniais atvejais **verčiau naudokite užblokavimą** (serveryje) arba [blokavimą](https://support.discordapp.com/hc/fr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) (visame Discord). Jei nesate serverio, kuriame vyksta veiksmai, moderatorius, nedvejodami praneškite apie tai to serverio moderavimo komandai, kuri privalo imtis veiksmų.
+## <BotIcon name="Search" />Surinkite įrodymus {#recover-evidences}
 
-## 🕵️ Įrodymų surinkimas {#recover-evidences}
+Reikia bent vienos **žinutės nuorodos**, o jei galite, kelių. **Ekrano nuotraukos nepadeda**: jas pernelyg lengva suklastoti.
 
-Norint pateikti pranešimą, reikia įrodymų. Visų pirma atkreipkite dėmesį, kad **ekrano kopijos nieko nereiškia**, nes jas labai lengva suklastoti. Būtinai reikės vienos (arba kelių, dar geriau) žinučių nuorodų.
+Ant žinutės, apie kurią norite pranešti:
 
-**Šias garsiąsias nuorodas gauti labai lengva**. Ant žinutės, atitinkančios pažeidimą, apie kurį norite pranešti, paspauskite dešinįjį pelės klavišą > Kopijuoti žinutės nuorodą (kompiuteryje) arba ilgai paspauskite > Bendrinti > Kopijuoti į iškarpinę (mobiliajame). 
+- **Kompiuteryje:** dešinysis pelės klavišas > „**Kopijuoti žinutės nuorodą**“.
+- **Mobiliajame:** ilgai paspauskite > „**Bendrinti**“ > „**Kopijuoti į iškarpinę**“.
 
-## 📪 Pranešimas _Trust & Safety_ komandai {#report-to-tns}
+## <BotIcon name="Report" />Pateikite pranešimą {#report-to-tns}
 
-Pranešimą pateikti labai lengva, tai užtrunka vos kelias minutes. Pirmiausia atidarykite **specialią formą**, paspaudę nuorodą **https://dis.gd/report**.
+Pranešimas užtrunka kelias minutes:
+
+1. Atidarykite Discord formą: **https://dis.gd/report**.
+2. Pasirinkite pranešimo tipą. **Prašoma informacija priklauso nuo pasirinkimo.**
+3. Įklijuokite žinutės nuorodą į tam skirtą vietą. Jei turite daugiau nuorodų, pridėkite jas į aprašą.
+4. Aprašykite įvykį kuo išsamiau ir mandagiai, tada išsiųskite.
 
 ![Discord pranešimo ekrano kopija](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
 
-Priklausomai nuo pasirinkto pranešimo tipo, **bus prašoma skirtingos informacijos**. Ankstesniame žingsnyje gautą žinutės nuorodą įrašykite į tinkamą vietą (o kitas, jei yra, aprašyme). Nedvejodami pateikite **kuo išsamesnę informaciją** ir nepamirškite elementarių mandagumo taisyklių. 😇 
+### Discord atsakymas {#discord-response}
 
-### 📨 Discord atsakymas {#discord-response}
-
-Po kelių dienų nuo pranešimo, paprastai per mažiau nei savaitę, turėtumėte gauti **atsakymą el. paštu** iš Discord. Atkreipkite dėmesį, kad nesužinosite, kokios sankcijos buvo (ar nebuvo) pritaikytos pranešto naudotojo atžvilgiu. 😒
+Discord **atsako el. paštu** po kelių dienų, paprastai per savaitę. Jis nepasakys, ar naudotojas buvo nubaustas ir kaip.
 
 ![Discord atsakymo ekrano kopija](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)

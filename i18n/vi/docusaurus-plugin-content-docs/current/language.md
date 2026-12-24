@@ -1,56 +1,21 @@
 ---
-title: Ngôn ngữ
-description: "Đổi ngôn ngữ của RaidProtect cho phù hợp với cộng đồng của bạn: bot nói mọi ngôn ngữ của Discord, hoặc theo ngôn ngữ của máy chủ của bạn."
+title: "Đổi ngôn ngữ của RaidProtect"
+sidebar_label: Ngôn ngữ
+description: "Đổi ngôn ngữ của RaidProtect trên máy chủ Discord: 30 ngôn ngữ, gồm tiếng Việt, hoặc tự động theo ngôn ngữ của máy chủ."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect cho phép bạn chọn ngôn ngữ mà bot sử dụng để phù hợp nhất với cộng đồng Discord của bạn.
+RaidProtect nói mọi ngôn ngữ của Discord. Bạn chọn ngôn ngữ mà thành viên thấy trong các tin nhắn công khai của bot, hoặc để bot theo ngôn ngữ của máy chủ.
 
-**Tin nhắn công khai:** ngôn ngữ đã cấu hình được áp dụng cho các tin nhắn công khai mà RaidProtect gửi trên máy chủ của bạn (nhật ký, captcha, báo cáo, v.v.).
+- **Tin nhắn công khai** (nhật ký, captcha, báo cáo…): hiển thị bằng ngôn ngữ đã chọn cho máy chủ.
+- **Tin nhắn riêng hoặc tạm thời**: giữ nguyên ngôn ngữ của người dùng bot.
 
-**Tin nhắn tạm thời:** các tin nhắn riêng tư hoặc tạm thời vẫn hiển thị bằng ngôn ngữ của người dùng đang tương tác với bot.
-
-## 🌐 Danh sách ngôn ngữ được hỗ trợ {#supported}
-
-- **Tiếng Pháp**
-- **Tiếng Anh**
-- **Tiếng Tây Ban Nha**
-- **Tiếng Đức**
-- **Tiếng Bồ Đào Nha (Brazil)**
-- **Tiếng Ý**
-- **Tiếng Thổ Nhĩ Kỳ**
-- **Tiếng Việt**
-- **Tiếng Indonesia**
-- **Tiếng Séc**
-- **Tiếng Đan Mạch**
-- **Tiếng Croatia**
-- **Tiếng Litva**
-- **Tiếng Hungary**
-- **Tiếng Hà Lan**
-- **Tiếng Na Uy**
-- **Tiếng Ba Lan**
-- **Tiếng Romania**
-- **Tiếng Phần Lan**
-- **Tiếng Thụy Điển**
-- **Tiếng Nhật**
-- **Tiếng Trung giản thể**
-- **Tiếng Trung phồn thể**
-- **Tiếng Hàn**
-- **Tiếng Nga**
-- **Tiếng Ukraina**
-- **Tiếng Bulgaria**
-- **Tiếng Hy Lạp**
-- **Tiếng Hindi**
-- **Tiếng Thái**
-
-Đây là tất cả ngôn ngữ của Discord: thành viên dùng tiếng Anh (Anh) hoặc tiếng Tây Ban Nha (Mỹ Latinh) sẽ nhận tiếng Anh hoặc tiếng Tây Ban Nha.
-
-## ⚙️ Đổi ngôn ngữ của bot {#change}
+## <BotIcon name="Settings" />Đổi ngôn ngữ của bot {#change}
 
 1. Dùng [lệnh `/settings`](./setup.md#settings).
 2. Trong thẻ “**Chung**”, nhấp vào “**Chỉnh sửa**” bên cạnh “**Ngôn ngữ**”.
-3. Chọn ngôn ngữ mong muốn, rồi xác nhận. Các ngôn ngữ dùng bảng chữ cái Latinh nằm trong danh sách đầu tiên, các ngôn ngữ còn lại (tiếng Nhật, tiếng Trung, tiếng Hàn, tiếng Nga, tiếng Ukraina, tiếng Bulgaria, tiếng Hy Lạp, tiếng Hindi, tiếng Thái) nằm trong danh sách thứ hai, “**Ngôn ngữ khác**”.
+3. Chọn ngôn ngữ bạn muốn, rồi xác nhận. Các ngôn ngữ dùng bảng chữ cái Latin nằm trong danh sách đầu, các ngôn ngữ còn lại nằm trong danh sách thứ hai, “**Ngôn ngữ khác**”.
 
 <SettingsModal name="lang" />
 
@@ -60,6 +25,23 @@ Thay đổi có hiệu lực ngay lập tức và xuất hiện trong nhật ký
 
 Tùy chọn đầu tiên, “**Theo ngôn ngữ máy chủ**”, lấy ngôn ngữ chính được đặt trong cài đặt Cộng đồng của Discord. Đây là thiết lập mặc định.
 
-:::info
-Hỗ trợ ngôn ngữ của RaidProtect không ngừng phát triển! Hãy [đề xuất](https://suggestions.raidprotect.bot) những ngôn ngữ bạn muốn thấy trên bot hoặc [bình chọn](https://suggestions.raidprotect.bot) cho các ngôn ngữ đã được đề xuất để chúng được thêm vào.
-:::
+## <BotIcon name="Language" />Các ngôn ngữ hiện có {#supported}
+
+| Danh sách | Ngôn ngữ |
+|---|---|
+| **Bảng chữ cái Latin** | Tiếng Pháp, Anh, Tây Ban Nha, Đức, Bồ Đào Nha (Brazil), Ý, Thổ Nhĩ Kỳ, Việt, Indonesia, Séc, Đan Mạch, Croatia, Litva, Hungary, Hà Lan, Na Uy, Ba Lan, Romania, Phần Lan, Thụy Điển |
+| “**Ngôn ngữ khác**” | Tiếng Nhật, Trung giản thể, Trung phồn thể, Hàn, Nga, Ukraina, Bulgaria, Hy Lạp, Hindi, Thái |
+
+Thành viên dùng tiếng Anh (Anh) hoặc tiếng Tây Ban Nha (Mỹ Latinh) sẽ nhận tiếng Anh hoặc tiếng Tây Ban Nha.
+
+Thiếu một ngôn ngữ? [Hãy đề xuất hoặc bình chọn](https://suggestions.raidprotect.bot) cho những ngôn ngữ đã có.
+
+## Câu hỏi thường gặp {#faq}
+
+### Làm sao đổi RaidProtect sang tiếng Việt?
+
+Trong `/settings`, thẻ “**Chung**”, nhấp “**Chỉnh sửa**” bên cạnh “**Ngôn ngữ**”, rồi chọn tiếng Việt. Bạn cũng có thể chọn ngôn ngữ trong lúc cài đặt, bằng `/setup`.
+
+### Vì sao bot trả lời tôi bằng ngôn ngữ khác với máy chủ?
+
+Các phản hồi riêng hoặc tạm thời hiển thị bằng ngôn ngữ của người dùng bot, không phải của máy chủ. Chỉ các tin nhắn công khai theo ngôn ngữ đã chọn trong `/settings`.

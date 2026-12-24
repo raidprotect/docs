@@ -1,44 +1,49 @@
 ---
-title: Captcha (Verifica)
-description: "Il captcha di RaidProtect blocca i selfbot e i raid: ogni nuovo membro deve dimostrare di essere umano prima di accedere al tuo server Discord."
+title: "Captcha Discord: verificare i nuovi membri"
+sidebar_label: Captcha (Verifica)
+description: "Aggiungi un captcha all'ingresso del tuo server Discord: ogni nuovo membro dimostra di essere umano e raid e selfbot restano fuori."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import CaptchaMockup from '@site/src/components/DiscordMessage/mockups/captcha';
 
+I [raid](/learn/discord-raid) e i [selfbot](/learn/self-bot) fanno entrare account automatici sul tuo server Discord. Il **captcha** di RaidProtect li ferma all'ingresso: ogni nuovo membro deve risolvere un piccolo puzzle prima di accedere ai tuoi canali. È facoltativo, e scegli tu quando imporlo: a ogni arrivo, solo durante un raid, o anche per gli account sospetti.
+
 <CaptchaMockup />
 
-Il **captcha** di RaidProtect chiede a ogni nuovo membro di risolvere un piccolo puzzle prima di accedere al tuo server Discord, il che blocca i [selfbot](/it/learn/self-bot) e i [raid](/it/learn/discord-raid) filtrando gli account che non sono umani.
+<InBrief>
 
-È una delle funzionalità più popolari di RaidProtect, e resta del tutto facoltativa. Scegli tu quando imporlo: a ogni arrivo, solo durante un raid, o anche per gli account sospetti.
+- <BotIcon name="CaptchaWhite" />**A cosa serve:** far entrare gli umani e bloccare gli account automatici prima del loro primo messaggio.
+- <BotIcon name="Time" />**Predefinito:** una volta attivato, si applica a ogni arrivo, con 3 tentativi e 30 secondi per risolvere il puzzle.
+- <BotIcon name="Settings" />**Dove impostarlo:** <SettingsPath to={['Arrivi', 'Captcha']} />
 
-:::tip Perché un captcha?
-Un raid si basa quasi sempre su account usa e getta, creati in serie e che entrano tutti in pochi secondi. Un essere umano risolve un piccolo puzzle senza sforzo; uno script non ci riesce, o si fa scoprire. Il captcha ferma quindi questi account **prima** che possano scrivere un solo messaggio.
-:::
+</InBrief>
 
-## ❓ Funzionamento del captcha {#working}
+## <BotIcon name="CaptchaWhite" />Come funziona il captcha? {#working}
 
-Il captcha si basa su un ruolo **@Non verificato** e un canale **#verifica**. Quando un utente si unisce al tuo server:
-- **Messa in attesa:** gli diamo il ruolo **@Non verificato**, che limita il suo accesso al solo canale **#verifica**. Vi viene menzionato, poi la menzione viene eliminata: così ritrova il canale.
-- **Prova:** nel canale, clicca sul pulsante “**Verifica**” del messaggio “**Sistema di verifica**” e risolve un puzzle nell'[Activity RaidProtect](#activity), senza lasciare Discord. Se hai scelto il [tastierino in Discord](#keypad), digita invece un codice mostrato in un'immagine.
-- **Superata:** il ruolo **@Non verificato** viene rimosso e il membro accede al server. I suoi [ruoli automatici](./onboarding.md#autorole) e il [messaggio di benvenuto](./onboarding.md#welcome-message) partono in quel momento.
-- **Fallita:** quando esaurisce i tentativi, viene espulso, messo in jail o bloccato per qualche minuto prima di poter riprovare, secondo la tua impostazione. Ogni ciclo di tentativi esauriti viene annotato sul membro, anche se lascia il server (anche dopo un tentativo sbagliato): un [secondo fallimento in meno di 24 h](#lock) blocca il captcha per 24 h.
-- **Log:** ogni arrivo viene registrato nel canale dei log con la data di creazione dell'account, così come i successi, i fallimenti e i tempi scaduti. Il log di un successo indica la prova superata (“**Puzzle dell'Activity**”, “**Tastierino in Discord**” o “**Codice inserito**”) e il tempo impiegato.
-- **Diagnosi:** RaidProtect individua da solo i problemi di permessi, di visibilità del canale nel [Processo di benvenuto](../guides/onboarding.md) di Discord e le falle del ruolo **@Non verificato**, e propone di correggerli.
+Un raid si basa quasi sempre su account usa e getta, creati in serie, che entrano tutti in pochi secondi. Un umano risolve un piccolo puzzle senza sforzo; uno script non ci riesce, o si fa notare. Il captcha ferma quindi questi account **prima** che possano scrivere un solo messaggio.
 
-Il messaggio “**Sistema di verifica**” resta al suo posto per tutti i nuovi arrivati: un solo messaggio, sempre lo stesso, e nessuno può scrivere in **#verifica**. Il suo pulsante “**Translate**” lo traduce nella lingua del membro. Se il messaggio viene eliminato, RaidProtect lo ripubblica da solo al prossimo arrivo, all'apertura della schermata Captcha o con `/display`.
+Si basa su un ruolo **@Non verificato** e un canale **#verifica**. Quando un utente entra nel tuo server:
 
-:::info
-**Nessuna espulsione per impostazione predefinita.** Un captcha nuovo non espelle i membri che non lo risolvono: restano sul server, senza accesso, fino alla loro verifica. Puoi impostare un [tempo prima dell'espulsione](#timeout).
-:::
+1. **Aspetta all'ingresso.** Gli diamo il ruolo **@Non verificato**, che limita il suo accesso al solo canale **#verifica**. Viene menzionato lì, poi la menzione viene eliminata: così ritrova il canale.
+2. **Supera la prova.** Clicca sul pulsante “**Verifica**” del messaggio “**Sistema di verifica**” e risolve un puzzle nell'[Activity RaidProtect](#activity), senza lasciare Discord. Se hai scelto il [tastierino in Discord](#keypad), digita invece un codice mostrato in un'immagine.
+3. **Se riesce, entra.** Il ruolo **@Non verificato** viene tolto e il membro accede al server. A quel punto riceve i suoi [ruoli automatici](./onboarding.md#autorole) e il suo [messaggio di benvenuto](./onboarding.md#welcome-message).
+4. **Se esaurisce i tentativi, viene sanzionato.** In base alla [tua impostazione](#difficulty), viene espulso, messo in jail o bloccato per qualche minuto prima di poter riprovare. Un [secondo fallimento in meno di 24 ore](#lock) blocca il captcha per 24 ore.
+
+**Un membro che non tenta il captcha non viene espulso per impostazione predefinita.** Resta sul server, senza accesso, finché non viene verificato. Puoi impostare un [tempo prima dell'espulsione](#timeout).
+
+**Il messaggio “Sistema di verifica”** è lo stesso per tutti i nuovi arrivati, e nessuno può scrivere in **#verifica**. Il suo pulsante “**Translate**” lo traduce nella lingua del membro. Se il messaggio viene eliminato, RaidProtect lo ripubblica da solo al prossimo arrivo, all'apertura della schermata Captcha o con `/display`.
+
+**Nei log**, ogni arrivo viene registrato con la data di creazione dell'account, insieme a successi, fallimenti e tempi scaduti. Il log di un successo indica la prova superata (“**Puzzle dell'Activity**”, “**Tastierino in Discord**” o “**Codice inserito**”) e il tempo impiegato.
+
 :::warning
-**Gestione dei permessi:** i permessi del ruolo **@Non verificato** sono configurati automaticamente da RaidProtect. Puoi rinominare il ruolo e il canale, ma non eliminarli. RaidProtect ha bisogno dei permessi `KICK_MEMBERS` e `MANAGE_ROLES`, e deve essere posizionato sopra il ruolo **@Non verificato**.
+RaidProtect imposta da solo i permessi del ruolo **@Non verificato**. Puoi rinominare il ruolo e il canale, ma non eliminarli. RaidProtect ha bisogno dei permessi `KICK_MEMBERS` e `MANAGE_ROLES`, e deve essere posizionato sopra il ruolo **@Non verificato**.
 :::
 
 ### Il puzzle nell'Activity {#activity}
 
-Il pulsante “**Verifica**” apre l'**Activity RaidProtect**: il membro risolve un piccolo puzzle direttamente in Discord, sia da computer sia da mobile, nei colori del tuo server e con i link dei canali del tuo [Processo di benvenuto](../guides/onboarding.md). Su un server [Premium](/it/premium) che ha un'icona, questa compare al posto del logo RaidProtect. Una volta verificato, vi scopre la sua [scheda di benvenuto](./onboarding.md#welcome-message).
+Il pulsante “**Verifica**” apre l'**Activity RaidProtect**: il membro risolve un piccolo puzzle direttamente in Discord, sia da computer sia da mobile, nei colori del tuo server e con i link dei canali del tuo [Processo di benvenuto](../guides/onboarding.md). Su un server [Premium](/premium) che ha un'icona, questa compare al posto del logo RaidProtect. Una volta verificato, vi scopre la sua [scheda di benvenuto](./onboarding.md#welcome-message).
 
 L'Activity sceglie a caso una delle sue due prove, tra quelle selezionate nella [Difficoltà](#difficulty):
 
@@ -56,7 +61,6 @@ Durante un raid, o per un membro che ha appena fallito, l'Activity può proporre
 - **Revisione da parte del tuo team:** in caso di dubbio, il membro resta bloccato all'ingresso, senza un tempo che scorre, e il tuo team riceve un rapporto automatico del captcha. Arriva nel canale delle [segnalazioni](./reports.md), in mancanza nei [log del captcha](#logs), in mancanza nei log del server. Una volta preso in carico, il rapporto propone “**Lascia entrare**”, “**Collega a un altro membro**” (con l'[Identity Update](#activity-alts)) e “**Rifiuta**”, che applica la tua azione di fallimento del captcha (espulsione, jail o blocco): il menu delle sanzioni non compare.
 - **Jail dopo tentativi esauriti:** questo jail non ha durata e apre anche un rapporto di revisione. “**Lascia entrare**” toglie il jail e convalida il membro; altrimenti sanzionalo.
 - **Consenso rifiutato:** se il passaggio di [consenso](#consent) viene mostrato e il membro rifiuta che il suo dispositivo venga verificato, subisce l'azione di fallimento come dopo dei tentativi esauriti (espulsione, jail o blocco).
-- **Cancellazione dei dati:** un membro può chiedere la cancellazione dei suoi dati di verifica a [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Rifà allora il captcha, e le sue sanzioni restano.
 
 </details>
 
@@ -66,7 +70,7 @@ Su alcuni dispositivi l'Activity non si avvia. Dopo qualche secondo, il membro r
 
 ### Il tastierino in Discord {#keypad}
 
-Alcuni membri esitano ad aprire un'Activity, che scambiano per una truffa. Puoi proporre loro invece un captcha che resta interamente in Discord: nel selettore “**Stato**”, scegli “**Tastierino in Discord (sconsigliato)**”.
+Alcuni membri esitano ad aprire un'Activity, che scambiano per una truffa. Puoi proporre loro invece un codice da digitare su un tastierino, in un messaggio Discord: nel selettore “**[Stato](#display-mode)**”, scegli “**Tastierino in Discord (sconsigliato)**”.
 
 - Il pulsante “**Verifica**” invia al membro, in un messaggio effimero, un'immagine con un codice di 5 caratteri (cifre e lettere dalla A alla F) e un tastierino di 16 tasti, mescolati a ogni captcha. “**Cancella**” ricomincia l'inserimento.
 - Il codice viene valutato una volta completo. Un codice sbagliato costa un tentativo, con gli stessi [tentativi e la stessa azione di fallimento](#difficulty) del puzzle.
@@ -83,7 +87,7 @@ Passare dall'Activity al tastierino, o viceversa, lascia al suo posto il messagg
 
 RaidProtect non recupera l'indirizzo IP dei membri che superano il captcha, e l'Activity lo mostra lei stessa al membro.
 
-- **Verifica del dispositivo:** per individuare gli automi e i doppi account, l'Activity verifica il dispositivo del membro. Ciò che rileviamo serve a riconoscere un dispositivo già visto, non a sapere chi lo usa. Il passaggio che informa il membro e gli chiede il consenso si imposta con il [consenso](#consent).
+Per individuare gli automi e i doppi account, l'Activity verifica il dispositivo del membro. Ciò che rileviamo serve a riconoscere un dispositivo già visto, non a sapere chi lo usa. Il passaggio che informa il membro e gli chiede il consenso si imposta con il [consenso](#consent).
 
 <details>
 <summary>Cosa rileva RaidProtect, e cosa non rileva</summary>
@@ -93,7 +97,9 @@ RaidProtect non recupera l'indirizzo IP dei membri che superano il captcha, e l'
 
 </details>
 
-Un membro può chiedere la cancellazione dei suoi dati di verifica a [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Per capire i diversi modi di verificare i membri, leggi il nostro articolo su [il captcha e la verifica su Discord](/it/learn/captcha-discord).
+Un membro può chiedere la cancellazione dei suoi dati di verifica scrivendo a [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Deve allora rifare il captcha, e le sue sanzioni restano.
+
+Per capire i diversi modi di verificare i membri, leggi il nostro articolo sul [captcha e la verifica su Discord](/learn/captcha-discord).
 
 ### Doppi account individuati dal captcha <span className="badge-experiment">Sperimentazione</span> {#activity-alts}
 
@@ -112,13 +118,11 @@ Ti vengono mostrati solo gli account del tuo server: non viene detto nulla degli
 
 <ExperimentCard title="Identity Update">
 
-L'individuazione dei doppi account fa parte dell'**Identity Update**, in fase di sperimentazione: non è ancora disponibile su tutti i server.
+L'**Identity Update** è un esperimento riservato ai server <PremiumTag />.
 
 </ExperimentCard>
 
-## 🚪 Come configurare il captcha? {#config}
-
-L'attivazione del captcha è semplice e rapida.
+## <BotIcon name="Settings" />Come configurare il captcha? {#config}
 
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Arrivi**”.
@@ -126,11 +130,13 @@ L'attivazione del captcha è semplice e rapida.
 4. Scegli il canale in cui verranno svolti i captcha, oppure usa il pulsante “**Crearne uno per me**”.
 5. Clicca su “**Attivare**”. Il ruolo **@Non verificato** viene creato e i suoi permessi vengono impostati in tutti i canali.
 
-Il captcha parte con attivazione **Permanente**, con 3 tentativi, 30 secondi per risolvere il puzzle e senza tempo prima dell'espulsione. Regoli poi ogni impostazione dalla schermata Captcha, di cui le sezioni seguenti seguono l'ordine, dall'alto in basso.
+Il captcha parte con attivazione **Permanente**, con 3 tentativi, 30 secondi per risolvere il puzzle e nessun tempo prima dell'espulsione. Poi cambi ogni impostazione su questa stessa schermata. Le sezioni qui sotto la seguono dall'alto in basso.
 
 <Settings start="captcha" />
 
 ### Stato {#display-mode}
+
+<SettingsPath to={['Arrivi', 'Captcha', 'Stato']} />
 
 Il selettore “**Stato**” accende o spegne il captcha:
 
@@ -146,6 +152,8 @@ Perché il captcha sia discreto fuori dai raid, imposta piuttosto la sua [attiva
 :::
 
 ### Attivazione {#trigger}
+
+<SettingsPath to={['Arrivi', 'Captcha', 'Attivazione']} />
 
 Il selettore “**Attivazione**” sceglie quando i nuovi arrivati superano il captcha:
 
@@ -166,7 +174,9 @@ L'attivazione **Intelligente** valuta il profilo di ogni nuovo arrivato. Un memb
 
 ### Difficoltà {#difficulty}
 
-La riga “**Difficoltà**” riassume queste impostazioni. Clicca su “**Modifica**” accanto per cambiarle in una finestra.
+<SettingsPath to={['Arrivi', 'Captcha', 'Difficoltà']} />
+
+Clicca su “**Modifica**” accanto alla riga “**Difficoltà**”, che riassume queste impostazioni, per cambiarle in una finestra.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -177,13 +187,13 @@ La riga “**Difficoltà**” riassume queste impostazioni. Clicca su “**Modif
 | “**Tempo di risoluzione**” | Disattivato, 15, 30 o 45 secondi, 1, 2, 3 o 5 minuti: il tempo concesso per risolvere il puzzle, conteggiato dalla prima prova | 30 secondi |
 | “**Prove proposte**” | “**Puzzle**” (trascinare il pezzo al suo posto) e “**Collegare i punti**”, almeno una: ogni nuova prova viene scelta a caso tra quelle selezionate. Solo con l'Activity | Entrambe |
 
-:::info
-La scelta “**Tentativi esauriti: Jail**” mette il membro in [jail](./sanctions.mdx#jail) invece di espellerlo. Serve per questo un Ruolo Jail configurato nella scheda “**Moderazione**” > “**Sanzioni**”. La scelta “**Tentativi esauriti: Blocca 10 min**” mantiene il membro sul server: attende 10 minuti, poi ricomincia con tentativi nuovi.
-:::
+Quando i tentativi sono esauriti:
 
-:::note
-Qualunque sia l'azione scelta, un secondo ciclo di tentativi esauriti in meno di 24 h blocca il captcha per 24 h: vedi il [blocco di 24 h](#lock).
-:::
+- “**Tentativi esauriti: Espellere**” fa uscire il membro dal server.
+- “**Tentativi esauriti: Jail**” mette il membro in [jail](./sanctions.mdx#jail). Serve per questo un ruolo di Jail, configurato nella scheda “**Moderazione**” > “**Sanzioni**”.
+- “**Tentativi esauriti: Blocca 10 min**” tiene il membro sul server: aspetta 10 minuti, poi ricomincia con tentativi nuovi.
+
+In tutti e tre i casi, un secondo ciclo di tentativi esauriti in meno di 24 ore fa scattare il [blocco di 24 ore](#lock).
 
 :::tip Esempio di impostazione
 Per un server community aperto a tutti, mantieni l'attivazione **Permanente**, 3 tentativi e 30 secondi, con “**Tentativi esauriti: Blocca 10 min**”: un vero membro che sbaglia riprova subito, mentre uno script perde tempo. Per un server più chiuso, in cui si entra soprattutto su invito, preferisci l'attivazione **Automatica**: il captcha si impone solo durante un raid o un'allerta DISCON elevata, secondo l'[Auto RaidMode](./raid-mode.md#action).
@@ -191,9 +201,11 @@ Per un server community aperto a tutti, mantieni l'attivazione **Permanente**, 3
 
 ### Promemoria ai non verificati <span className="badge-premium">Premium</span> {#reminder}
 
-Un membro che non ha risolto il captcha spesso se ne dimentica. Con il [Premium](/it/premium), RaidProtect glielo ricorda: nei giorni scelti, menziona il ruolo **@Non verificato** nel canale del captcha, poi elimina il messaggio uno o due secondi dopo. Ogni membro che non lo ha risolto riceve una notifica che lo riporta al captcha, senza che il canale conservi tracce.
+<PremiumCard only compact>
 
-Clicca su “**Promemoria**”, accanto alla riga “**Promemoria ai non verificati**”, per impostarlo in una finestra:
+Un membro che non ha risolto il captcha spesso se ne dimentica. RaidProtect glielo ricorda: nei giorni scelti, menziona il ruolo **@Non verificato** nel canale del captcha, poi elimina il suo messaggio da uno a due secondi dopo. Ogni membro che non l'ha risolto riceve una notifica che lo riporta al captcha, senza che il canale conservi tracce.
+
+In <SettingsPath to={['Arrivi', 'Captcha', 'Promemoria ai non verificati']} />, clicca su “**Promemoria**” per impostarlo in una finestra:
 
 | Impostazione | Valori |
 |---|---|
@@ -203,9 +215,11 @@ Clicca su “**Promemoria**”, accanto alla riga “**Promemoria ai non verific
 
 L'orario di invio cambia ogni giorno all'interno della fascia, secondo il [fuso orario del server](./transparency.md#recap-schedule). Non viene inviato nulla se nessun membro ha il ruolo **@Non verificato**. Se RaidProtect non può scrivere nel canale del captcha, la riga “**Promemoria ai non verificati**” mostra un avviso e indica i permessi mancanti.
 
+</PremiumCard>
+
 ### Blocco di 24 h al secondo fallimento {#lock}
 
-Ogni ciclo di tentativi esauriti viene annotato sul membro, anche se lascia poi il server; viene conteggiato anche un membro che se ne va dopo un tentativo sbagliato. Un **secondo fallimento in meno di 24 h** blocca il captcha per 24 h: il membro non può più riprovare, nemmeno uscendo e rientrando nel server.
+Ogni ciclo di tentativi esauriti viene registrato sul membro, anche se poi lascia il server; viene conteggiato anche un membro che se ne va dopo un tentativo fallito. Un **secondo fallimento in meno di 24 ore** blocca il captcha per 24 ore: il membro non può più riprovare, nemmeno lasciando il server e rientrando.
 
 - Con l'azione “**Blocca**”, il blocco viene prolungato fino alla fine del blocco di 24 h, e il log di fallimento lo indica.
 - Un captcha superato cancella il blocco.
@@ -213,17 +227,19 @@ Ogni ciclo di tentativi esauriti viene annotato sul membro, anche se lascia poi 
 
 ### Tempo prima dell'espulsione {#timeout}
 
-Il selettore “**Tempo prima dell'espulsione**” propone “**Disattivato**” (predefinito), 5, 15 o 30 minuti, 1 ora, oppure un “**Valore personalizzato**” da 30 secondi a 1 ora, fino a 24 ore con il [Premium](/it/premium). Questo tempo viene contato dall'arrivo del membro: se non è verificato in tempo, subisce la tua azione di fallimento (espulsione, jail o blocco). La scadenza sopravvive a un riavvio del bot.
+<SettingsPath to={['Arrivi', 'Captcha', "Tempo prima dell'espulsione"]} />
+
+Questo tempo viene conteggiato dall'arrivo del membro: se non viene verificato in tempo, subisce la tua azione di fallimento (espulsione, jail o blocco). La scadenza viene mantenuta anche se il bot si riavvia.
+
+Scegli “**Disattivato**” (predefinito), 5, 15 o 30 minuti, 1 ora, oppure un “**Valore personalizzato**” da 30 secondi a 1 ora, fino a 24 ore con il <PremiumTag />. Un tempo da 15 a 30 minuti lascia a un vero membro il tempo di tornare su Discord e superare il captcha, e fa uscire gli account che non torneranno mai.
 
 :::warning
 Con il tempo disattivato, gli account non verificati restano sul server e possono scrivere nei MP ai tuoi membri. Imposta un tempo, oppure chiudi i MP con la [Chiusura dei MP](./dm-lock.mdx). Oltre i 15 minuti, la schermata ti chiede anche di attivare la Chiusura dei MP: per tutto questo tempo, gli account non verificati restano sul server.
 :::
 
-:::tip Quale tempo scegliere?
-Un tempo da 15 a 30 minuti lascia a un vero membro il tempo di tornare su Discord e superare il captcha, eliminando al contempo gli account che non torneranno mai.
-:::
-
 ### Consenso dell'Activity {#consent}
+
+<SettingsPath to={['Arrivi', 'Captcha', "Consenso dell'Activity"]} />
 
 Prima del puzzle, l'Activity può mostrare un passaggio che informa il membro sui dati rilevati e gli chiede il consenso. Il selettore “**Consenso dell'Activity**” sceglie a chi viene mostrato:
 
@@ -236,19 +252,19 @@ Un membro che rifiuta subisce la tua azione di fallimento, come dopo dei tentati
 
 ### Log {#logs}
 
-Se il tuo server è popolare, i log legati al captcha possono ingombrare il tuo canale di log principale. Per inviarli in un altro canale, clicca su “**Modifica**” accanto al canale di verifica, poi scegline uno in “**Log del captcha**”, sotto quel canale. Senza un canale scelto, vanno nel canale dei log del server. Ritrovi questa impostazione anche nella scheda “**Utilità**” > “**Log RaidProtect**”, alla riga “**Captcha**”.
+Se il tuo server è popolare, i log del captcha possono ingombrare il tuo canale di log principale. Per inviarli in un altro canale, apri <SettingsPath to={['Arrivi', 'Captcha', 'Canale di verifica']} />, clicca su “**Modifica**”, poi scegline uno in “**Log del captcha**”, sotto il canale di verifica. Senza un canale scelto, vanno nel canale dei log del server. Ritrovi questa impostazione anche nella scheda “**Utilità**” > “**Log di RaidProtect**”, alla riga “**Captcha**”.
 
 Il canale del captcha non può ricevere log, perché i membri non verificati vi hanno accesso: RaidProtect rifiuta di sceglierlo come canale dei log, e rifiuta un canale che riceve log come canale del captcha.
 
 ### Avvisi della schermata Captcha {#alerts}
 
-La schermata Captcha mostra dei riquadri quando qualcosa impedisce alla verifica di funzionare bene:
+RaidProtect individua da solo i problemi di permessi, un canale di verifica invisibile nel [Processo di benvenuto](../guides/onboarding.md) di Discord e le falle del ruolo **@Non verificato**. La schermata Captcha li mostra in riquadri e propone di correggerli:
 
 <details>
 <summary>I quattro avvisi possibili e come risolverli</summary>
 
 - **Canale invisibile all'arrivo:** il canale di verifica non è in nessun canale predefinito del Processo di benvenuto Discord. Clicca su “**Sposta in** _categoria_” o “**Crea una nuova categoria**” perché lo correggiamo, oppure segui la [guida al Processo di benvenuto](../guides/onboarding.md).
-- **Falle del ruolo @Non verificato:** ruoli assegnati dal Processo di benvenuto Discord insieme a **@Non verificato** aggirano la verifica, il ruolo **@Non verificato** porta dei permessi, **@everyone** ha il permesso `ADMINISTRATOR`, oppure dei canali restano visibili ai membri in verifica (o in jail). Il pulsante “**Correggi**” chiude i canali interessati. Se è voluto, “**Segna come OK**” mantiene l'avviso spento, come le eccezioni dell'[audit](./audit.md#ignore).
+- **Falle del ruolo @Non verificato:** ruoli assegnati dal Processo di benvenuto Discord insieme a **@Non verificato** aggirano la verifica, il ruolo **@Non verificato** porta dei permessi, `@everyone` ha il permesso `ADMINISTRATOR`, oppure dei canali restano visibili ai membri in verifica (o in jail). Il pulsante “**Correggi**” chiude i canali interessati. Se è voluto, “**Segna come OK**” mantiene l'avviso spento, come le eccezioni dell'[audit](./audit.md#ignore).
 - **Livello di verifica Alto:** questo livello Discord fa attendere 10 minuti prima di poter scrivere. Il captcha filtra già l'ingresso: il livello consigliato con il captcha è **Medio**.
 - **Permessi mancanti:** RaidProtect ha bisogno di `KICK_MEMBERS` e `MANAGE_ROLES`.
 
@@ -262,38 +278,38 @@ Non c'è nulla da attivare: un membro del tuo team già verificato (il proprieta
 
 Il pulsante “**Testa il captcha**”, in cima alla schermata Captcha, apre anch'esso l'Activity allo stesso modo (stesso permesso richiesto), anche prima di aver scelto un canale di verifica.
 
-## ✨ Funzionalità aggiuntive {#additional-features}
+## <BotIcon name="Role" />Dare un ruolo dopo il captcha {#autorole}
 
-### Ruolo automatico {#autorole}
+<Anchor id="additional-features" />Quando il captcha è attivo, i [ruoli automatici](./onboarding.md#autorole) vengono dati dopo il suo superamento. Si impostano in <SettingsPath to={['Arrivi', 'Ruoli automatici']} /> e non più nel captcha. Puoi sceglierne più d'uno, e la tua vecchia impostazione vi è stata ripresa automaticamente.
 
-Il ruolo automatico non si regola più nel captcha: è passato ai [Ruoli automatici](./onboarding.md#autorole) della scheda “**Arrivi**”, che accettano più ruoli. La tua vecchia impostazione vi è stata ripresa automaticamente. Quando il captcha è attivo, questi ruoli vengono assegnati dopo il superamento del captcha.
+Mettici il ruolo che apre i tuoi canali. Se i tuoi canali sono riservati a questo ruolo, un account che non è stato verificato non li vede.
 
-:::tip Assegna il ruolo membro dopo la verifica
-Metti nei ruoli automatici quello che apre i tuoi canali: viene assegnato solo al superamento del captcha, quindi un account che non è stato verificato non vede i tuoi canali, se sono riservati a quel ruolo.
-:::
+## <BotIcon name="User" />Rimandare un membro al captcha {#reverify}
 
-### Rimandare un membro al captcha {#reverify}
+Un account ti sembra sospetto dopo il suo arrivo, o è entrato prima che attivassi il captcha? Rimandalo al captcha:
 
-Un account ti sembra sospetto dopo il suo arrivo, o è stato verificato prima che attivassi il captcha? Rimandalo al captcha:
+<Command name="/reverify (member) [reason]" />
 
-- con il comando ```/reverify (membro) [motivo]```;
-- oppure con un clic destro sul membro: **App** → **Invia al captcha**.
+Puoi anche fare clic destro sul membro: **App** → **Invia al captcha**.
 
 Il membro perde i suoi ruoli, riceve **@Non verificato** e rifà la verifica come un nuovo arrivato. Se la supera, i suoi ruoli gli vengono restituiti. Se fallisce, si applica la tua regola di fallimento (espulsione, jail o blocco), così come il [tempo prima dell'espulsione](#timeout). Il rinvio viene registrato nella sua fedina come sanzione “**Rinvio al captcha**”.
 
-Serve il permesso `Escludere temporaneamente i membri`, e RaidProtect ha bisogno di `Gestire i ruoli` e `Espellere i membri`. Il rinvio è rifiutato per il proprietario del server, per un membro il cui ruolo più alto è pari o superiore al tuo, per un membro già in verifica e per un membro in jail: togli prima il suo jail, altrimenti superare il captcha gli restituirebbe l'accesso che il jail gli toglie.
+RaidProtect ha bisogno dei permessi **Gestire i ruoli** ed **Espellere i membri**. Il rinvio viene rifiutato per:
 
-### Bypass del captcha {#bypass}
+- il proprietario del server;
+- un membro il cui ruolo più alto è al tuo livello o sopra;
+- un membro già in verifica;
+- un membro in jail: togli prima il suo jail, altrimenti superare il captcha gli restituirebbe l'accesso che il jail gli toglie.
 
-Usa il comando: ```/bypass captcha [utente]```
+## <BotIcon name="Key" />Far entrare un membro senza captcha {#bypass}
 
-Sostituisci `[utente]` con l'[ID](../guides/id.mdx) desiderato: avrà 10 minuti per unirsi al server senza dover risolvere il captcha. Se l'utente è già presente, il captcha verrà risolto automaticamente. Puoi anche usare il comando senza specificare un utente per conoscere l'elenco attuale degli utenti in bypass.
+Un partner, un ospite o un moderatore appena reclutato deve entrare senza aspettare? Esentalo dal captcha:
 
-:::tip Per chi usarlo?
-Per una persona di fiducia che deve entrare senza aspettare: un partner, un ospite, un moderatore che hai appena reclutato. Avvisala di entrare nei 10 minuti successivi al comando.
-:::
+<Command name="/bypass captcha [utente]" />
 
-## 🤝 Captcha e anti-raid, meglio insieme {#raid}
+Sostituisci `[utente]` con il suo [ID](../guides/id.mdx). Ha 10 minuti per entrare nel server senza risolvere il captcha: avvisalo. Se è già presente, il captcha viene risolto automaticamente. Senza utente, il comando mostra l'elenco degli utenti esentati in questo momento.
+
+## <BotIcon name="AntiraidWhite" />Usare il captcha con l'anti-raid {#raid}
 
 Il captcha lavora con le altre protezioni degli arrivi:
 - **[Auto RaidMode](./raid-mode.md#action):** con l'azione “**Mandare al captcha**”, i nuovi arrivati di un'ondata passano il captcha invece di essere espulsi. Con “**Captcha congelato durante il raid**”, aspettano dietro il captcha e lo superano dopo l'ondata.
@@ -302,13 +318,33 @@ Il captcha lavora con le altre protezioni degli arrivi:
 
 ## Domande frequenti {#faq}
 
+### Come mettere un captcha sul proprio server Discord?
+
+Aggiungi RaidProtect al tuo server, poi usa `/settings`, apri la scheda “**Arrivi**” e clicca su “**Configurare**” accanto a “**Captcha**”. Scegli un canale di verifica, o lascia che RaidProtect ne crei uno, poi clicca su “**Attivare**”. Il ruolo **@Non verificato** e i suoi permessi vengono creati per te.
+
+### Il captcha di RaidProtect è gratuito?
+
+Sì. Il [Premium](/premium) aggiunge delle opzioni: il [promemoria ai non verificati](#reminder), un [tempo prima dell'espulsione](#timeout) fino a 24 ore e l'icona del tuo server nell'Activity.
+
+### Perché i nuovi membri non vedono il canale di verifica?
+
+Controlla che il canale faccia parte dei canali predefiniti del Processo di benvenuto di Discord. Se non è così, la schermata Captcha mostra un [avviso](#alerts) e ti propone di spostarlo in una categoria o di crearne una. Puoi anche seguire la [guida al Processo di benvenuto](../guides/onboarding.md).
+
+### Il captcha raccoglie l'indirizzo IP dei membri?
+
+No. L'Activity si apre in Discord e passa dal suo proxy, che non ci trasmette l'indirizzo IP. Vale anche per la verifica nel browser. Vedi [Privacy](#privacy).
+
+### Come far passare il captcha a un membro già presente?
+
+Usa `/reverify (member)`, oppure un clic destro sul membro e poi **App** → **Invia al captcha**. Perde i suoi ruoli per il tempo della verifica e li ritrova se la supera.
+
 ### Quanto tempo si ha per risolvere il captcha?
 
-Il membro ha 3 tentativi per impostazione predefinita (da 1 a 10) e 30 secondi per impostazione predefinita per risolvere il puzzle (disattivabile, fino a 5 minuti), conteggiati dalla prima prova. Nessun tempo di espulsione viene applicato per impostazione predefinita, ma puoi impostarne uno fino a 1 ora (24 ore con il [Premium](/it/premium)).
+Il membro ha 3 tentativi per impostazione predefinita (da 1 a 10) e 30 secondi per impostazione predefinita per risolvere il puzzle (disattivabile, fino a 5 minuti), conteggiati dalla prima prova. Nessun tempo di espulsione viene applicato per impostazione predefinita, ma puoi impostarne uno fino a 1 ora (24 ore con il [Premium](/premium)).
 
 ### Cosa succede se un membro fallisce il captcha?
 
-Quando esaurisce i tentativi, viene espulso dal server, oppure messo in jail o bloccato per 10 minuti prima di poter riprovare se lo hai scelto. Ogni ciclo esaurito viene annotato sul membro, anche se lascia il server, dopo un tentativo sbagliato come all'esaurimento dei tentativi: se fallisce una seconda volta in meno di 24 h, il captcha viene bloccato per 24 h e non può più riprovare, nemmeno uscendo e rientrando. Un captcha superato cancella il blocco. Vedi il [blocco di 24 h](#lock).
+Quando esaurisce i tentativi, viene espulso dal server, oppure messo in jail o bloccato 10 minuti prima di poter riprovare, se l'hai scelto. Se fallisce una seconda volta in meno di 24 ore, il captcha viene bloccato per 24 ore e non può più riprovare, nemmeno lasciando il server e rientrando. Un successo cancella il blocco. Vedi il [blocco di 24 ore](#lock).
 
 ### I membri non verificati vengono espulsi automaticamente?
 

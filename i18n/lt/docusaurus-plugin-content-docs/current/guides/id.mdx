@@ -1,99 +1,85 @@
 ---
-title: ID naudojimas
-description: "Sužinokite, kaip gauti Discord ID (naudotojo, kanalo, žinutės) per kūrėjo režimą, kad galėtumėte jį naudoti RaidProtect komandose."
+title: "Kaip rasti Discord ID (naudotojo, kanalo, serverio)"
+sidebar_label: ID naudojimas
+description: "Raskite naudotojo, kanalo, serverio ar žinutės Discord ID per kūrėjo režimą kompiuteryje ir mobiliajame, kad galėtumėte jį naudoti RaidProtect komandose."
 ---
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Discord ID yra unikalūs numeriai, leidžiantys tiksliai atpažinti kiekvieną Discord naudotoją, kanalą, serverį ar žinutę. Tai patikimas ir nuolatinis būdas identifikuoti platformos elementus.
+Discord ID yra unikalus numeris, suteikiamas kiekvienam naudotojui, kanalui, serveriui ir žinutei. Skirtingai nei slapyvardis, jis niekada nesikeičia. Norėdami jį nukopijuoti, pirmiausia įjunkite Discord kūrėjo režimą.
 
-:::note Nauda moderavimui
-Discord ID naudojimas ypač naudingas moderavimo veiksmams, nes leidžia:
-- **Bausti nesantį naudotoją**: užblokuoti asmenį, kuris išėjo iš serverio
-- **Išvengti klaidų**: tiksliai atpažinti reikiamą asmenį, net jei slapyvardžiai panašūs
-- **Išsaugoti pėdsaką**: ID niekada nesikeičia, skirtingai nei slapyvardžiai
-- **Spręsti konfliktus**: aiškus atpažinimas, kai vardai su specialiaisiais simboliais
-:::
+Moderuojant ID leidžia:
+- **nubausti nebesantį**: užblokuoti žmogų, kuris jau paliko serverį;
+- **pasirinkti tinkamą žmogų**, net kai keli nariai turi panašius slapyvardžius ar daug specialiųjų simbolių;
+- **išsaugoti pėdsaką**: narys gali pakeisti slapyvardį, bet ne ID.
 
-## Kūrėjo režimo įjungimas
+## <BotIcon name="Settings" />Kūrėjo režimo įjungimas {#developer-mode}
 
-Kad galėtumėte naudoti Discord ID, reikia įjungti kūrėjo režimą.
+<Anchor id="activation-du-mode-développeur" />Be šio režimo Discord nerodo ID kopijavimo parinkties.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="desktop" label="Discord Desktop/Web" default>
 
-    1. **Atidarykite naudotojo nustatymus**
-    - Paspauskite krumpliaračio piktogramą ⚙️ sąsajos apatiniame kairiajame kampe
-
-    2. **Eikite į išplėstinius nustatymus**
-    - Šoniniame meniu atidarykite skirtuką **Išplėstiniai**
-
-    3. **Įjunkite kūrėjo režimą**
-    - Įjunkite parinktį **„Kūrėjo režimas“** paspausdami jungiklį
-    - Įjungus jungiklis turi pasidaryti mėlynas
+    1. **Atidarykite naudotojo nustatymus**: spustelėkite krumpliaračio piktogramą apatiniame kairiajame kampe.
+    2. **Atidarykite skirtuką „Išplėstiniai“** šoninėje juostoje.
+    3. **Įjunkite parinktį „Kūrėjo režimas“.** Jungiklis pasidaro mėlynas.
 
   </TabItem>
   <TabItem value="mobile" label="Discord Mobile">
 
-    1. **Atidarykite naudotojo nustatymus**
-    - Bakstelėkite savo avatarą apačioje dešinėje
-    - Bakstelėkite krumpliaračio piktogramą ⚙️ sąsajos viršuje dešinėje
-
-    2. **Eikite į išplėstinius nustatymus**
-    - Slinkite ir bakstelėkite **„Išplėstiniai“**
-
-    3. **Įjunkite kūrėjo režimą**
-    - Įjunkite parinktį **„Kūrėjo režimas“**
+    1. **Atidarykite naudotojo nustatymus**: bakstelėkite savo avatarą apačioje dešinėje, tada krumpliaračio piktogramą viršuje dešinėje.
+    2. **Atidarykite „Išplėstiniai“**, slinkdami sąrašą.
+    3. **Įjunkite parinktį „Kūrėjo režimas“.**
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## ID kopijavimas
+## <BotIcon name="ID" />ID kopijavimas {#copier-un-identifiant}
 
-Įjungus kūrėjo režimą, galite nukopijuoti bet kurio elemento ID:
+Pasirinkite, kieno ID norite:
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="user" label="Naudotojo ID" default>
 
-    - **Dešiniuoju pelės klavišu** paspauskite avatarą arba naudotojo vardą
-    - Pasirinkite **„Kopijuoti naudotojo ID“**
+    1. Spustelėkite **dešiniuoju pelės klavišu** avatarą ar naudotojo vardą.
+    2. Spustelėkite „**Kopijuoti naudotojo ID**“.
 
   </TabItem>
   <TabItem value="channel" label="Kanalo ID">
 
-    - **Dešiniuoju pelės klavišu** paspauskite kanalo pavadinimą kanalų sąraše
-    - Pasirinkite **„Kopijuoti kanalo ID“**
+    1. Spustelėkite **dešiniuoju pelės klavišu** kanalo pavadinimą kanalų sąraše.
+    2. Spustelėkite „**Kopijuoti kanalo ID**“.
 
   </TabItem>
   <TabItem value="server" label="Serverio ID">
 
-    - **Dešiniuoju pelės klavišu** paspauskite serverio pavadinimą viršuje kairėje
-    - Pasirinkite **„Kopijuoti serverio ID“**
+    1. Spustelėkite **dešiniuoju pelės klavišu** serverio pavadinimą viršuje kairėje.
+    2. Spustelėkite „**Kopijuoti serverio ID**“.
 
   </TabItem>
   <TabItem value="message" label="Žinutės ID">
 
-    - **Dešiniuoju pelės klavišu** paspauskite žinutę
-    - Pasirinkite **„Kopijuoti žinutės ID“**
+    1. Spustelėkite **dešiniuoju pelės klavišu** žinutę.
+    2. Spustelėkite „**Kopijuoti žinutės ID**“.
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## Naudojimas su RaidProtect
+## <BotIcon name="SupportsCommand" />ID naudojimas su RaidProtect {#utilisation-avec-raidprotect}
 
-ID galima naudoti RaidProtect komandose vietoj paminėjimų:
+RaidProtect komandose įklijuokite ID vietoje paminėjimo:
 
 - [`/ban user:123456789012345678 reason:Serverio taisyklių pažeidimas`](../features/moderation#ban)
 - [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
 - [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
 - [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
 
-:::info
-Naudotoją galite užblokuoti pagal jo Discord ID, net jei jis neprisijungęs ar nėra jūsų serveryje.
+:::tip
+Naudotoją galite užblokuoti pagal ID, net jei jis neprisijungęs arba nėra jūsų serveryje.
 :::

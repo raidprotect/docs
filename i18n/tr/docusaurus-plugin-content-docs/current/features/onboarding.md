@@ -1,19 +1,31 @@
 ---
-title: Katılımlar ve karşılama
-description: "RaidProtect'in karşılaması Discord sunucunuzun yeni üyelerine hoş geldin der, onlara rollerini verir ve çok yeni hesapları filtreler."
+title: "Discord karşılama mesajı ve otomatik rol botu"
+sidebar_label: Katılımlar ve karşılama
+description: "Discord sunucunuza gelen üyeleri mesaj ve kartla karşılayın, otomatik rol verin ve yeni açılmış hesapları filtreleyin."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect'in **karşılaması**, Discord sunucunuzun yeni üyeleriyle katıldıkları andan itibaren ilgilenir: adlarına hazırlanmış bir kartla bir **karşılama mesajı**, **otomatik roller** ve genellikle [baskınlar](/tr/learn/discord-raid) sırasında kullanılan, o iş için oluşturulmuş hesapları uzak tutan bir **minimum hesap yaşı**. Bu üç ayar, `/settings` komutunun “**Katılımlar**” sekmesinde, [captcha](./captcha.md) ve [Otomatik RaidMode](./raid-mode.md)'un yanında bulunur.
+Sunucunuza yeni gelen bir üye kendini beklenmiş hissetmeli ve doğru rolü ekipten kimse uğraşmadan almalıdır. RaidProtect ona adına hazırlanmış bir kartla bir **karşılama mesajı** gönderir ve **otomatik rollerini** verir. Ayrıca eklenen **botları** denetler ve [baskınlarda](/learn/discord-raid) sık kullanılan, **o iş için açılmış hesapları** uzak tutar.
 
-## ❓ Nasıl çalışır? {#working}
+<InBrief>
 
-Bir kullanıcı sunucunuza katıldığında, kabul edilmeden önce [baskın modu](./raid-mode.md#action), [minimum hesap yaşı](#minage) ve ardından [captcha](./captcha.md) uygulanır. Kabul edildikten sonra [otomatik rollerini](#autorole) ve [karşılama mesajını](#welcome-message) alır.
+- <BotIcon name="User" />**Ne işe yarar:** her yeni üyeyi karşılar, rollerini verir ve çok yeni hesapları reddeder.
+- <BotIcon name="Time" />**Varsayılan:** bir kanal seçmediğiniz sürece karşılama mesajı yoktur.
+- <BotIcon name="Settings" />**Nereden ayarlanır:** <SettingsPath to={['Katılımlar']} />, [captcha](./captcha.md) ve [Auto RaidMode](./raid-mode.md) ile aynı yerde.
 
-## 👋 Karşılama mesajı {#welcome-message}
+</InBrief>
 
-Karşılama mesajı, bir üye sunucuya kabul edildiğinde seçtiğiniz kanala gönderilir. Her üye için oluşturulan bir **karşılama kartı** içerir (avatarı, “Hoş geldiniz:” ve ardından sunucunun adı, ayrıca botlar hariç üye numarası); bir metin yazdıysanız kartın öncesinde o metin yer alır. Botları ayırt etmek için RaidProtect'in **Sunucuyu Yönet** iznine ihtiyacı vardır: o olmadan karşılama mesajı ekranı sizi uyarır ve kartın numarası ile `{server.human_count}` botları da sayar.
+## <BotIcon name="User" />Bir üye geldiğinde ne olur? {#working}
+
+RaidProtect önce hesabı kontrol eder, sonra karşılar. Reddedilen bir hesap bu yüzden ne otomatik rol ne de karşılama mesajı alır.
+
+1. **Katılımı denetler.** Etkinlerse [baskın modu](./raid-mode.md#action), [minimum hesap yaşı](#minage) ve ardından [captcha](./captcha.md) uygulanır.
+2. **Üyeyi karşılar.** Kabul edildikten sonra üye [otomatik rollerini](#autorole) ve [karşılama mesajını](#welcome-message) alır.
+
+## <BotIcon name="ChannelText" />Karşılama mesajı {#welcome-message}
+
+Karşılama mesajı, bir üye sunucuya kabul edildiğinde seçtiğiniz kanala gönderilir. Yazdıysanız metninizi ve her üye için oluşturulan bir **karşılama kartı** içerir: avatarı, “Hoş geldin” ve ardından sunucunun adı, ve botlar sayılmadan üye numarası.
 
 <Settings start="welcome" />
 
@@ -24,25 +36,25 @@ Karşılama mesajı, bir üye sunucuya kabul edildiğinde seçtiğiniz kanala g�
 3. “**Karşılama mesajı**” yanındaki “**Yapılandır**” düğmesine tıklayın.
 4. “**Karşılama kanalı**” içinde mesajın gönderileceği metin kanalını seçin. Bir kanal seçmek mesajı etkinleştirir.
 
-Bir kanal seçiliyken seçicinin altında görünen “**Kanalı kaldır**” düğmesi kanalı kaldırır: mesaj artık herkese açık olarak gönderilmez, yalnızca [captcha Activity'sinin](./captcha.md#activity) karşılama kartı etkin kalır.
+Karşılama kanalı; captcha, jail, HoneyPot veya DISCON kanalı olamaz. Kanal silinirse ayar boşaltılır.
 
 Ekranın sağ üstündeki anahtar, karşılama mesajını etkinleştirir veya devre dışı bırakır. Mesajın bir önizlemesi ekranın altında görüntülenir ve her değişiklikte güncellenir.
 
+Bir kanal seçiliyken seçicinin altında görünen “**Kanalı kaldır**” düğmesi kanalı kaldırır: mesaj artık herkese açık olarak gönderilmez, yalnızca [captcha Activity'sinin](./captcha.md#activity) karşılama kartı etkin kalır.
+
 :::info
-Karşılama kanalı; captcha, jail, HoneyPot veya DISCON kanalı olamaz. Kanal silinirse ayar boşaltılır.
+Botları ayırt etmek için RaidProtect'in **Sunucuyu Yönet** iznine ihtiyacı vardır. Bu izin olmadan karşılama mesajı ekranı sizi uyarır ve kartın numarası ile `{server.human_count}` botları da sayar.
 :::
 
 ### Metin ve değişkenler {#welcome-text}
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Katılımlar**” sekmesini açın.
-3. “**Karşılama mesajı**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Mesaj içeriği**” içinde “**Metin**”e tıklayın.
-5. Mesajınızı “**Mesaj 1**” alanına yazın (mesaj başına en fazla 400 karakter), ardından onaylayın. Yalnızca kartı göndermek için tüm alanları boş bırakın: mesaj o zaman metinsiz gider, kart ve [düğmeler](#welcome-buttons) renk çubuğu olmadan tek başına görüntülenir.
+<SettingsPath to={['Katılımlar', 'Karşılama mesajı', 'Mesaj içeriği', 'Metin']} />
+
+Mesajınızı “**Mesaj 1**” alanına yazın (mesaj başına en fazla 400 karakter), sonra onaylayın. Yalnızca kartı göndermek için tüm alanları boş bırakın: mesaj metinsiz gider, kart ve [düğmeler](#welcome-buttons) renk çubuğu olmadan tek başına görünür.
 
 <SettingsModal name="welcomeText" />
 
-**Rastgele seçilen birden fazla mesaj:** karşılamayı çeşitlendirmek için “**Mesaj 2**” alanını da doldurun. Her yeni üye, doldurulmuş mesajlardan birini rastgele alır; ekrandaki önizleme ilkini gösterir. Ücretsiz sürümde 2 mesajınız, [Premium](/tr/premium) ile 4 mesajınız olur (“**Mesaj 3 (Premium)**” ve “**Mesaj 4 (Premium)**”).
+**Rastgele seçilen birden fazla mesaj:** karşılamayı çeşitlendirmek için “**Mesaj 2**” alanını da doldurun. Her yeni üye, doldurulmuş mesajlardan birini rastgele alır; ekrandaki önizleme ilkini gösterir. Ücretsiz sürümde 2 mesajınız, [Premium](/premium) ile 4 mesajınız olur (“**Mesaj 3 (Premium)**” ve “**Mesaj 4 (Premium)**”).
 
 Metni hiç ayarlamadığınız sürece mesaj, sunucunun dilinde varsayılan metni, “**`{server.name}`** sunucusuna hoş geldin `{user.mention}`! 🎉” mesajını kullanır. Şu değişkenleri kullanabilirsiniz:
 
@@ -64,106 +76,124 @@ Metni hiç ayarlamadığınız sürece mesaj, sunucunun dilinde varsayılan metn
 
 ### Görünüm {#welcome-look}
 
-“**Mesaj içeriği**” içindeki “**Görünüm**” düğmesi, iki ayar içeren bir pencere açar:
+<SettingsPath to={['Katılımlar', 'Karşılama mesajı', 'Mesaj içeriği', 'Görünüm']} />
+
+“**Görünüm**” düğmesi iki ayarlı bir pencere açar:
 
 <SettingsModal name="welcomeLook" />
 
 | Ayar | Seçenekler |
 |---|---|
 | “**Mesaj biçimi**” | “**Embed**” *(varsayılan)*: klasik biçim, metin ve kart bir embed içinde. “**Bileşenler V2**”: Discord'un yeni düzeniyle metin, kart ve düğmeler tek bir blokta. |
-| “**Kart arka planı**” | “**RaidProtect**” *(varsayılan)*: RaidProtect gradyanı. “**Düz açık**” veya “**Düz koyu**”: gradyansız, düz bir arka plan. “**Özel renk**” (**Premium**): “**Arka plan rengi (premium)**” renk seçicisiyle belirlediğiniz, istediğiniz renk. |
+| “**Kart arka planı**” | “**RaidProtect**” *(varsayılan)*: RaidProtect gradyanı. “**Düz açık**” veya “**Düz koyu**”: gradyansız düz bir arka plan. “**Özel renk**” (<PremiumTag />): seçtiğiniz renk, “**Arka plan rengi (premium)**” renk seçicisiyle. |
 
 Premium olmadan özel bir renk kaydedilmez, ancak diğer seçimleriniz kaydedilir.
 
 ### Seçenekler {#welcome-mention}
 
+<SettingsPath to={['Katılımlar', 'Karşılama mesajı', 'Seçenekler']} />
+
 “**Seçenekler**” satırı mesajın seçeneklerini özetler. Bunları bir pencerede değiştirmek için “**Ayarla**”ya tıklayın:
 
 <SettingsModal name="welcomeOptions" />
 
-- “**Üyeyi etiketle**”, varsayılan olarak işaretli: etiketleme, karşılama mesajı gönderildiğinde üyeye bildirim gönderir. Yalnızca gelenleri etiketler, asla @everyone'ı veya rolleri etiketlemez.
-- “**Üye çabuk ayrılırsa karşılamayı sil**”, varsayılan olarak işaretsiz: üye 30 dakika içinde (Premium ile 24 saat) sunucudan ayrılırsa karşılama mesajı silinir. Raid sonrası gibi toplu ayrılmalar birlikte işlenir.
+- “**Üyeyi etiketle**”, varsayılan olarak işaretli: etiketleme, karşılama mesajı gönderildiğinde üyeye bildirim gönderir. Yalnızca gelenleri etiketler, asla `@everyone`'ı veya rolleri etiketlemez.
+- “**Üye çabuk ayrılırsa karşılamayı sil**”, varsayılan olarak işaretsiz: üye 30 dakika içinde ([Premium](/premium) ile 24 saat) sunucudan ayrılırsa karşılama mesajı silinir. Raid sonrası gibi toplu ayrılmalar birlikte işlenir.
 
 ### Düğmeler {#welcome-buttons}
 
-Mesajın altına, sunucunun bir kanalına götüren düğmeler ekleyebilirsiniz; örneğin “Kuralları oku”.
+<SettingsPath to={['Katılımlar', 'Karşılama mesajı', 'Düğmeleri yönet']} />
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Katılımlar**” sekmesini açın.
-3. “**Karşılama mesajı**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Düğmeleri yönet**” içinde “**Düğme ekle**”yi seçin.
-5. Düğmeye bir ad verin, bağlanacak kanalı ve dilerseniz bir **emoji** seçin: standart bir emoji ya da bu sunucunun bir emojisi (`<:ad:id>`, `:ad:` veya kimliği). Geçersiz bir emoji kaydı engellemez: düğme emojisiz oluşturulur.
+Mesajın altına sunucudaki bir kanala giden düğmeler ekleyebilirsiniz, örneğin “Kuralları oku”. “**Düğme ekle**”yi seçin, ona bir ad verin ve bağlanacak kanalı seçin.
+
+Ona bir **emoji** de verebilirsiniz: standart bir emoji ya da bu sunucunun bir emojisi (`<:nom:id>`, `:nom:` veya kimliği). Geçersiz bir emoji kaydı engellemez: düğme emojisiz oluşturulur.
 
 Bir düğmeyi düzenlemek veya silmek için aynı listeden seçin.
 
 Sunucunuzda eylemleri olan bir sunucu rehberi (Server Guide) varsa “**Düğmeleri yönet**” ayrıca “**Sunucu rehberinden ekle**” (« Sunucu rehberinizin eylemlerini alır ») seçeneğini sunar. “**Sunucu rehberi düğmeleri**” penceresi rehberin eylemlerini listeler: işaretlenen her eylem, başlığı ve emojisiyle kendi kanalına giden bir düğme olur. Aynı kanal için zaten var olan bir düğmenin yerine geçer. Toplam, aşağıdaki sınırın içinde kalır: aşıldığında hiçbir şey kaydedilmez ve bir mesaj üst sınırı belirtir.
 
-**Sınırlar:** ücretsiz sürümde 2 düğme, [premium](/tr/premium) sürümde 4 düğme. Premium sona ererse yalnızca ilk 2 düğme görüntülenmeye devam eder.
+**Sınırlar:** ücretsiz sürümde 2 düğme, [premium](/premium) sürümde 4 düğme. Premium sona ererse yalnızca ilk 2 düğme görüntülenmeye devam eder.
 
 ### Renk <span className="badge-premium">Premium</span> {#welcome-color}
 
-[Premium](/tr/premium) ile mesajın solundaki çubuğun rengini seçmek için “**Mesaj içeriği**” içinde “**Renk**”e tıklayın: listeden bir RaidProtect rengi ya da “**Özel renk**” renk seçicisiyle istediğiniz herhangi bir renk. Değiştirirseniz listedeki rengin yerine geçer. Seçim yapılmazsa mesaj, [özelleştirdiyseniz](/tr/premium) botun takma ad rengini, aksi halde varsayılan rengi kullanır. Karşılama kartı aynı renkle tonlanır.
+<PremiumCard only compact>
+
+Karşılama mesajına kendi renginizi verin: soldaki çubuk ve kart aynı tonu alır.
+
+“**Mesaj içeriği**” bölümünde “**Renk**” seçeneğine tıklayın, ardından listeden bir renk alın veya “**Özel renk**” ile kendi renginizi seçin.
+
+Seçim yapmazsanız mesaj [özelleştirilmiş botunuzun](/premium) rengini, o da yoksa varsayılan rengi alır.
+
+</PremiumCard>
 
 ### Yoğun katılım ve baskınlar {#welcome-raid}
 
 - **Gruplama:** çok sayıda üye aynı anda geldiğinde, kanalı doldurmamak için katılımlar gruplanır.
 - **Baskın sırasında duraklatma:** RaidProtect'in [baskın modu](./raid-mode.md) veya [Join lock](./join-lock.mdx) etkin olduğu sürece hiçbir karşılama mesajı gönderilmez.
 
-## 🏷️ Otomatik roller {#autorole}
+## <BotIcon name="Role" />Otomatik roller {#autorole}
 
 Otomatik roller, her yeni üyeye katılır katılmaz ya da etkinse [captcha](./captcha.md)'nın başarıyla geçilmesinden sonra verilir. Ayarı otomatik olarak aktarılan eski captcha otomatik rolünün yerini alırlar.
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Katılımlar**” sekmesini açın.
-3. “**Otomatik roller**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. Bir veya daha fazla rol seçin.
+<SettingsPath to={['Katılımlar', 'Otomatik roller']} />
 
-Tüm otomatik rolleri kaldırmak için “**Sıfırla**”ya tıklayın.
+Bir veya birkaç rol seçin. Tüm otomatik rolleri kaldırmak için “**Sıfırla**”ya tıklayın.
 
 <Settings start="autorole" />
 
-**Sınırlar:** ücretsiz sürümde 3 rol, [premium](/tr/premium) sürümde 10 rol.
+**Sınırlar:** ücretsiz sürümde 3 rol, [premium](/premium) sürümde 10 rol.
+
+**İzinsiz roller seçin:** katılımda verilen bir rol hiçbir yetki vermemelidir. RaidProtect şunları reddeder:
+
+- bir entegrasyonun yönettiği roller;
+- RaidProtect'in ya da sizin rolünüzün üstündeki roller;
+- moderasyon izni veren roller;
+- captcha'nın doğrulanmamış rolü.
+
+Seçilen bir rol sonradan izin kazanırsa sizi uyarır. Seçilen bir rol reddedilen izinler taşıdığında hata kutusu, onları sizin yerinize kaldıran bir “**Bu izinleri kaldır**” düğmesi (birden fazla rol varsa “**@rol rolünü düzelt**”) sunar. Koşullar [Etiket rolü](./tag-role.md) ile aynıdır: **Rolleri Yönet** izni, daha yüksekte bir rol ve sizin kendinizde olmayan bir izin olmaması.
 
 :::warning
-İzinsiz roller seçin: katılımda verilen bir rol hiçbir yetki vermemelidir. RaidProtect, bir entegrasyon tarafından yönetilen rolleri, kendi rolünün veya sizin rolünüzün üstündeki rolleri, moderasyon izni veren rolleri ve captcha'nın doğrulanmamış rolünü reddeder. Seçilen bir rol sonradan izin kazanırsa sizi uyarır. Seçilen bir rolde reddedilen izinler varsa hata kutusu, bu izinleri sizin yerinize kaldıran bir “**Bu izinleri kaldır**” düğmesi (birden fazla rol varsa “**@rolü düzelt**”) sunar; koşullar [Etiket Rolü](./tag-role.md) ile aynıdır: **Rolleri Yönet** izni, daha yukarıda bir rol ve sizin sahip olmadığınız bir izin olmaması.
-:::
-:::info
 Sunucunuz otomatik rolü için başka bir bot kullanıyorsa rolü captcha'dan önce verebilir. Onu RaidProtect'in otomatik rolleriyle değiştirin.
 :::
 
-## 🤖 Botların gelişi {#bots}
+## <BotIcon name="Bots" />Botların katılımı {#bots}
 
-Bu, RaidProtect'in **antibot** özelliğidir: sunucunuza katılan botları denetler.
+RaidProtect'in **antibot** özelliği sunucunuza katılan botları denetler.
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Katılımlar**” sekmesini açın.
-3. “**Botlar**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+<SettingsPath to={['Katılımlar', 'Botlar']} />
 
-- **Botların rolleri**: her bota geldiği anda [otomatik rollerin](#autorole) **yerine** verilir. Rol seçilmezse botlar otomatik rolleri alır. **Sınırlar:** ücretsiz sürümde 1 rol, [Premium](/tr/premium) ile 15 rol.
-- **İzin verilmeyen botları at**: önceden [izin verilmediyse](#bypass-bot) eklenen her bot atılır. Varsayılan olarak devre dışıdır.
-- **Bot girişi yönetimi**: atmayı kimin açıp kapatabileceği ve `/bypass bot` ile bir bota kimin izin verebileceği: “**Yalnızca sahip**”, “**Kimliği doğrulanmış yöneticiler**” (Yönetici izni ve sunucuda açık bir [Authentication Manager](./authentication-manager.mdx) oturumu) veya “**Yöneticiler**” (Yönetici izni yeterlidir). Sunucu sahibi bunu her zaman yapabilir ve bu ayarı yalnızca o değiştirir. Varsayılan: RaidProtect'in zaten bulunduğu sunucularda yalnızca sahip, yeni sunucularda kimliği doğrulanmış yöneticiler.
+- **Botların rolleri:** her bota gelir gelmez, [otomatik rollerin](#autorole) **yerine** verilir. Rol seçilmezse botlar otomatik rolleri alır. **Sınırlar:** ücretsiz sürümde 1 rol, [Premium](/premium) ile 15.
+- **İzinsiz botları at:** eklenen her bot, daha önce [izin verilmediyse](#bypass-bot) atılır. Varsayılan olarak devre dışıdır.
+- **Bot katılımının yönetimi:** atmayı kimin açıp kapatabileceği ve `/bypass bot` ile bir bota izin verebileceği.
 
-RaidProtect, bir entegrasyon tarafından yönetilen rolleri, kendi rolünün veya sizin rolünüzün üstündeki rolleri ve **Yönetici** iznini veren rolleri reddeder. Moderasyon izni olan bir rol bir uyarıyla kabul edilir: onu güvendiğiniz botlara ayırın.
+| Bot katılımının yönetimi | Kim yapabilir |
+|---|---|
+| “**Yalnızca sahip**” | Sunucu sahibi. |
+| “**Kimliği doğrulanmış yöneticiler**” | Yönetici iznine sahip ve sunucuda açık bir [Authentication Manager](./authentication-manager.mdx) oturumu olan üyeler. |
+| “**Yöneticiler**” | Yönetici iznine sahip, oturumsuz üyeler. |
+
+Varsayılan olarak, RaidProtect'in zaten bulunduğu sunucularda yalnızca sahip, yeni sunucularda kimliği doğrulanmış yöneticiler. Sunucu sahibi her zaman yapabilir ve bu ayarı yalnızca o değiştirir.
+
+Botların rolleri için RaidProtect, bir entegrasyonun yönettiği rolleri, RaidProtect'in ya da sizin rolünüzün üstündekileri ve **Yönetici** izni verenleri reddeder. Moderasyon izni olan bir rol bir uyarıyla kabul edilir: onu güvenilir botlara ayırın.
 
 ### Bir bota izin verme {#bypass-bot}
 
-Şu komutu kullanın: ```/bypass bot [bot]```
+<Command name="/bypass bot [bot]" />
 
-`[bot]` yerine izin verilecek botu yazın: bot, sonraki 10 dakika içinde sunucuya atılmadan **bir kez** katılabilir. Bot belirtilmezse komut, şu anda izin verilen botları listeler. Her izin loglarınıza kaydedilir.
+Bu komut [bot katılımının yönetimini](#bots) izler: varsayılan olarak sunucu sahibi ya da kimliği doğrulanmış bir yönetici olmalısınız. `[bot]` yerine izin verilecek botu yazın: sunucuya sonraki 10 dakika içinde **bir kez** katılabilir ve atılmaz. Bot olmadan komut, şu anda izin verilen botları listeler. Her izin loglarınıza kaydedilir.
 
 :::info
 RaidProtect'in bir botu atabilmesi için “**Üyeleri At**” iznine ve o botun rolünün üstünde bir role ihtiyacı vardır. Aksi halde log bunu belirtir ve bot kalır.
 :::
 
-## 🎂 Minimum hesap yaşı {#minage}
+## <BotIcon name="Calendar" />Minimum hesap yaşı {#minage}
 
-Güvenliği artırmak için yeni üyelerin Discord hesapları için bir minimum yaş isteyebilirsiniz. Bir baskından hemen önce oluşturulan hesaplar kapıdan geçemez. Filtre her katılımda uygulanır.
+Baskınlarda çoğu zaman az önce açılmış hesaplar kullanılır. Yeni üyelerin Discord hesapları için bir minimum yaş isteyin: çok yeni hesaplar atılır ya da beklemeye alınır. Filtre yalnızca baskın sırasında değil, her katılımda uygulanır.
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Katılımlar**” sekmesini açın.
-3. “**Minimum hesap yaşı**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Minimum hesap yaşı**” içinde 2 saat, 12 saat, 1 gün veya 2 günü ya da bir “**Özel değer**” seçin (örneğin `0y 3d 1h`, en fazla 10 yıl).
-5. “**Eylem**” içinde çok yeni hesaplara ne olacağını seçin.
+<SettingsPath to={['Katılımlar', 'Minimum hesap yaşı']} />
+
+1. “**Minimum hesap yaşı**” alanında 2 saat, 12 saat, 1 gün veya 2 gün seçin ya da bir “**Özel değer**” girin (örneğin `0y 3d 1h`, en fazla 10 yıl).
+2. “**Eylem**” alanında çok yeni hesaplara ne olacağını seçin.
 
 Filtreyi devre dışı bırakmak için “**Sıfırla**”ya tıklayın. RaidProtect'in `KICK_MEMBERS` iznine ihtiyacı vardır.
 
@@ -179,18 +209,40 @@ Filtreyi devre dışı bırakmak için “**Sıfırla**”ya tıklayın. RaidPro
 
 Hesap, sunucuya erişim kazanacağı tarihi içeren bir özel mesaj alır. Atmalar, karantinalar ve yasaklamalar log kanalına kaydedilir.
 
-:::info
-- “**Gerekli yaşa kadar karantina**”, “**Moderasyon**” > “**Cezalar**” sekmesinde yapılandırılan bir Jail rolü gerektirir. Onsuz RaidProtect, onu yapılandırmanızı ya da “**Gerekli yaşa kadar yasakla**”ya geçmenizi önerir: hesap sunucudan çıkar ve yasağı doğru tarihte otomatik olarak kaldırılır.
+İki eylem için başka bir ayar gerekir:
+
+- “**Gerekli yaşa kadar karantina**”, “**Moderasyon**” > “**Yaptırımlar**” sekmesinde ayarlanan bir Jail rolü ister. Rol yoksa RaidProtect size onu ayarlamayı ya da bunun yerine “**Gerekli yaşa kadar yasakla**” seçmeyi önerir: hesap sunucudan çıkar ve yasağı doğru tarihte kendiliğinden kalkar.
 - “**Girişte tut**”, etkin bir [captcha](./captcha.md) gerektirir.
-:::
 
-### 🎫 Minimum yaş bypass'ı {#bypass-minage}
+### Çok yeni bir hesaba izin verme {#bypass-minage}
 
-Şu komutu kullanın: ```/bypass minage [kullanıcı]```
+<Command name="/bypass minage [kullanıcı]" />
 
-`[kullanıcı]` yerine istediğiniz [kimliği](../guides/id.mdx) yazın; bu kullanıcı gerekli yaşa takılmadan sunucuya katılmak için 10 dakikaya sahip olur. Komutu kullanıcı belirtmeden de kullanarak geçerli bypass kullanıcıları listesini öğrenebilirsiniz. Komut, çok yeni bir hesabın karantinasını da kaldırır. `/unjail` onu kaldırmaz: kullanılacak komutu belirtir.
+`[kullanıcı]` yerine üyenin [kimliğini](../guides/id.mdx) yazın: yaşı yüzünden engellenmeden sunucuya katılmak için 10 dakikası vardır. Kullanıcı olmadan komut, o anda izin verilen kullanıcıların listesini gösterir.
+
+Komut, çok yeni bir hesabın karantinasını da kaldırır. `/unjail` kaldırmaz: kullanılacak komutu belirtir.
 
 ## Sık sorulan sorular {#faq}
+
+### Discord'da karşılama mesajı nasıl eklenir?
+
+RaidProtect ile `/settings` yazın, “**Katılımlar**” sekmesini açın ve “**Karşılama mesajı**” yanındaki “**Yapılandır**”a tıklayın. Bir kanal seçin: mesaj, varsayılan bir metin ve üyenin adına bir kartla etkinleşir. Sonra [metni](#welcome-text), [görünümü](#welcome-look) ve [düğmeleri](#welcome-buttons) değiştirebilirsiniz.
+
+### Discord'da yeni üyelere otomatik rol nasıl verilir?
+
+`/settings` içinde “**Katılımlar**” sekmesini açın, “**Otomatik roller**” yanındaki “**Yapılandır**”a tıklayın ve rolleri seçin. Her yeni üye bunları gelir gelmez, ya da etkinse [captcha](./captcha.md) başarıyla geçildikten sonra alır.
+
+### Karşılama mesajı neden gönderilmiyor?
+
+Anahtarın açık olduğunu ve bir kanalın seçildiğini kontrol edin: kanal silindiyse ayar boşaltılır. Captcha varsa mesaj yalnızca captcha geçildikten sonra gider. Baskın ya da [Join lock](./join-lock.mdx) sırasında da duraklatılır.
+
+### Discord sunucusunda bot eklenmesi nasıl engellenir?
+
+[Bot katılımı](#bots) ayarlarında “**İzinsiz botları at**”ı etkinleştirin: eklenen her bot atılır, siz ona önceden `/bypass bot [bot]` ile izin vermediyseniz.
+
+### Karşılama mesajı ücretsiz mi?
+
+Evet: kart, rastgele seçilen 2 mesaj ve 2 düğmeyle. [Premium](/premium) 4 mesaj ve 4 düğmeye çıkarır; ayrıca mesaj rengini ve kart arka planı için özel bir renk ekler.
 
 ### Karşılama mesajı ne zaman gönderilir?
 

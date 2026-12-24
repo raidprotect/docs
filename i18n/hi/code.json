@@ -3290,7 +3290,7 @@
     "message": "Arthur का वेरिफ़िकेशन हो गया और वह सर्वर में आ गया!"
   },
   "mockup.captcha.inputPlaceholder": {
-    "message": "#verification पर मैसेज भेजें"
+    "message": "#वेरिफ़िकेशन पर मैसेज भेजें"
   },
   "mockup.lock.title": {
     "message": "चैनल लॉक कर दिया गया है।"
@@ -9220,7 +9220,7 @@
     "message": "मेंशन करने के लिए रोल"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "लिंक वाले मैसेज ब्लॉक करता है, सिवाय आपके अनुमत डोमेन के। सिलेक्टर का GIF भी लिंक गिना जाता है: GIF पास करने के लिए `tenor.com` को अनुमति दें।"
+    "message": "लिंक वाले मैसेज ब्लॉक करता है, सिवाय आपके अनुमत डोमेन और टिक किए गए GIF साइटों के।"
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord लिंक वाले हर मैसेज को रोकता है, सिवाय आपके अनुमत डोमेन के। यह मैसेज का « लिंक » नियम है।"
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "14/12 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 हफ़्ता"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 हफ़्ते"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 हफ़्ते"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 महीना"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 महीने"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 महीने"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 महीने"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 साल"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 घंटे"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 दिन"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 स्तर"
+  },
+  "mockup.v2.policies.name": {
+    "message": "मॉडरेशन नीतियाँ"
+  },
+  "mockup.v2.policies.description": {
+    "message": "किसी मेंबर की सज़ाएँ बढ़ती जाने पर RaidProtect क्या करता है।"
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "सज़ाओं का एस्केलेशन"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "टीम, RaidProtect और AutoMod की सज़ाएँ गिनी जाती हैं। किसी स्तर की लगाई सज़ा नहीं गिनी जाती।"
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "गिनती की अवधि"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "इस अवधि के बाद सज़ा नहीं गिनी जाती। हटाई गई सज़ा भी नहीं गिनी जाती।"
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "स्तर"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "एक स्तर सिर्फ़ एक बार लागू होता है, जब मेंबर की सज़ाओं की संख्या उस स्तर की संख्या तक पहुँचती है। उसके बाद का काम अगला स्तर करता है।"
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "RaidProtect के सुझाए स्तर: इन्हें बदलें या हटाएँ। एस्केलेशन बंद रहने तक कुछ लागू नहीं होता।"
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "स्तर जोड़ें"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "स्तर बदलें या हटाएँ"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "जब कोई मेंबर गिनती की अवधि में इतनी सज़ाओं तक पहुँचता है, तो RaidProtect उस पर इस स्तर की सज़ा एक ही बार लगाता है। एक साथ कई स्तर पूरे हों तो सबसे भारी स्तर ही लागू होता है।"
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "गिनी जाने वाली सज़ा का प्रकार: टीम की, RaidProtect की या AutoMod की दी हुई।"
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "स्तर तक पहुँचने के लिए मेंबर को ऐसी कितनी सज़ाएँ मिलनी चाहिए।"
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "स्तर पूरा होने पर RaidProtect क्या लगाता है, और अगर अवधि हो तो कितनी।"
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "सिर्फ़ इस अवधि में मिली सज़ाएँ गिनी जाती हैं।"
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "सर्वर वाली (1 महीना)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "1 घंटे तक। इससे लंबा टाइमआउट म्यूट गिना जाता है।"
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "और 1 घंटे से लंबे टाइमआउट, जो म्यूट रोल से लगते हैं।"
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "सेव करें"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "स्तर बदलें"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "गिनी जाने वाली सज़ा"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "सज़ाओं की संख्या"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "लगाई जाने वाली सज़ा"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "सज़ा की अवधि"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "हटाएँ"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "1 घंटे से ऊपर यह म्यूट रोल से लगता है"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "अनुमत GIF और इमेज साइटें"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "Discord में चुना गया GIF इन्हीं साइटों में से किसी का लिंक होता है: टिक हटाने पर वह ब्लॉक हो जाता है।"
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "कोई नहीं: GIF ब्लॉक होंगे"
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "**{server.name}** में स्वागत है {user.mention}! 🎉"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "इनवाइट बंद हैं और लहर के अकाउंट किक किए जा रहे हैं। इसे बंद करने के लिए यह कमांड चलाएँ"
+  },
+  "featureCard.experiment": {
+    "message": "प्रयोग"
+  },
+  "featureCard.cta": {
+    "message": "सुविधा देखें"
+  },
+  "faq.expandAll": {
+    "message": "सब खोलें"
+  },
+  "command.permission": {
+    "message": "ज़रूरी परमिशन:"
+  },
+  "command.open": {
+    "message": "ब्योरा देखने के लिए क्लिक करें"
+  },
+  "sanctionColors.permanent": {
+    "message": "स्थायी"
+  },
+  "sanctionColors.temporary": {
+    "message": "अस्थायी"
+  },
+  "sanctionColors.oneOff": {
+    "message": "एकबारगी"
+  },
+  "sanctionColors.lifted": {
+    "message": "सज़ा हटाई गई"
+  },
+  "sanctionColors.mass": {
+    "message": "सामूहिक कार्रवाई"
+  },
+  "inBrief.title": {
+    "message": "संक्षेप में"
+  },
+  "mockup.v2.native.description": {
+    "message": "तीन फ़िल्टर जिन्हें Discord मैसेज भेजे जाने से पहले ख़ुद लागू करता है, RaidProtect से सेट किए जाते हैं। Discord हर सर्वर पर हर प्रकार का सिर्फ़ एक रखता है।"
   }
 }

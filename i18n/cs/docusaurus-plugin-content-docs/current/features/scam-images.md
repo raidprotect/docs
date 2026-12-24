@@ -1,36 +1,55 @@
 ---
-title: Podvodné obrázky
-description: "ScamLens, ochrana RaidProtectu proti podvodům, automaticky odhaluje a maže podvodné obrázky na vašem serveru Discordu. Aktivní ve výchozím nastavení, bez konfigurace."
+title: "Anti-scam pro Discord: blokování podvodných obrázků"
+sidebar_label: Podvodné obrázky
+description: "ScamLens, anti-scam RaidProtectu, maže podvodné obrázky z vašeho Discord serveru a sankcionuje napadené účty. Je zapnutý hned od začátku."
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect váš server automaticky chrání před **podvodnými obrázky** (krypto podvody, falešné giveaway, falešné nabídky kasin). Tato ochrana se jmenuje **ScamLens**: analyzuje zveřejněné obrázky, maže ty, které jsou známými podvody, a sankcionuje účet, ze kterého zpráva přišla (často [napadený účet](/cs/learn/token-grabber)).
+Člen vašeho Discord serveru najednou pošle falešný giveaway nebo reklamu na kasino: často je to [napadený účet](/learn/token-grabber), který šíří podvod. **ScamLens**, anti-scam RaidProtectu, analyzuje odeslané obrázky, maže známé **podvodné obrázky** a sankcionuje účet, který je poslal.
 
 <AntiScamMockup />
 
-:::tip Není třeba nic nastavovat
-ScamLens je **zapnutý ve výchozím nastavení, hned jak RaidProtect přijde na váš server**. Jste chráněni okamžitě, bez jakéhokoli nastavování.
-:::
+<InBrief>
 
-## ❓ Jak to funguje? {#working}
+- <BotIcon name="ScamLens" />**K čemu to je:** odstranit podvodné obrázky (krypto, falešné giveaway, falešné reklamy na kasina), než na ně někdo naletí.
+- <BotIcon name="Time" />**Ve výchozím stavu:** zapnuto, jakmile RaidProtect přijde na váš server, bez jakéhokoli nastavování.
+- <BotIcon name="Settings" />**Kde to nastavit:** <SettingsPath to={['Ochrana', 'Automod', 'Obrázky']} />
 
-ScamLens porovnává každý zveřejněný obrázek se známými podvody, včetně obrázků přidaných do zprávy její úpravou: analyzují se stejně jako obrázky nové zprávy. Text zpráv se k rozpoznání podvodu nepoužívá. Slouží jen k nalezení kopií upraveného podvodného sdělení: stejný text zveřejněný stejným autorem v jiných kanálech se smaže spolu s ním.
+</InBrief>
 
-Podle nalezené shody:
+## <BotIcon name="ScamLens" />Jak to funguje? {#working}
 
-- **Jistá shoda:** zpráva se okamžitě **smaže** a její autor je **sankcionován**. Log sankce uvádí dotčený kanál.
-- **Nejistá shoda:** zpráva se smaže **pro jistotu**, bez sankce. Takto smazané zprávy jednoho člena tvoří jeden **incident**, popsaný v jediném moderátorském logu: odešle se minutu po první zprávě, pokud člen mezitím nebyl sankcionován, a poté se doplňuje s každou další zprávou (dotčené kanály, obrázky skryté jako spoiler). Tlačítka „**Sankcionovat**“ a „**Ignorovat**“ nechají rozhodnout váš tým, s oprávněním `Časově omezit členy`. Pokud ScamLens podvod potvrdí do 15 minut po poslední zprávě, sankce se uplatní sama a zapíše se do logu.
-- **Podvod potvrzený později:** RaidProtect zprávu smaže, ale sám nesankcionuje. Karta ve vašich moderátorských lozích ukáže plánovanou sankci s tlačítky „**Sankcionovat**“ a „**Ignorovat**“. K rozhodnutí je potřeba oprávnění `Časově omezit členy`. Po 24 hodinách od odeslání se žádná karta neodešle.
+ScamLens porovnává každý odeslaný obrázek se známými podvody. Obrázky přidané do zprávy při úpravě se analyzují stejně jako obrázky nové zprávy.
 
-Důvod sankce je „Zjištěn podvod (obrázky s kryptem)“. Na serveru s [Premium](/cs/premium) dostane sankcionovaný člen i soukromou zprávu.
+Další postup závisí na výsledku:
+
+| Výsledek | Zpráva | Autor |
+|---|---|---|
+| **Jistá shoda** | Okamžitě smazána | Sankcionován. Log sankce uvádí dotčený kanál. |
+| **Nejistá shoda** | Smazána pro jistotu | Žádná okamžitá sankce: [rozhodne váš tým](#incident). |
+| **Podvod potvrzen později** | V tu chvíli smazána | Žádná automatická sankce: [rozhodne váš tým](#confirmed-later). |
+
+Důvod sankce je „Zjištěn podvod (obrázky s kryptem)“. Na serveru s <PremiumTag /> dostane sankcionovaný člen i soukromou zprávu.
+
+Text zpráv se k rozpoznání podvodu nepoužívá. Slouží jen k nalezení kopií upravené podvodné zprávy: stejný text poslaný stejným autorem do jiných kanálů se smaže spolu s ní.
 
 ScamLens se stará jen o **obrázky**. Ostatní druhy spamu řeší [Anti-spam](./anti-spam.mdx) a [HoneyPot](./honeypot.md).
 
-## 🔧 Nastavení ScamLens {#config}
+### Nejistá shoda {#incident}
 
-ScamLens se nastavuje v modulu **Automod** na záložce „**Ochrana**“, na obrazovce „**Filtr obrázků**“.
+Zprávy téhož člena smazané pro jistotu tvoří jeden **incident**, popsaný v jediném moderačním logu. Odešle se minutu po první zprávě, pokud člen mezitím nebyl sankcionován. Pak se doplňuje s každou novou zprávou: dotčené kanály, obrázky skryté jako spoiler.
+
+Tlačítky „**Sankcionovat**“ a „**Ignorovat**“ v logu necháte rozhodnout svůj tým, s oprávněním `Časově omezit členy`. Pokud ScamLens potvrdí podvod do 15 minut od poslední zprávy, sankce se uplatní sama a zapíše se do logu.
+
+### Podvod potvrzen později {#confirmed-later}
+
+RaidProtect zprávu smaže, ale sám nesankcionuje. Karta ve vašich moderačních logech uvádí plánovanou sankci, s tlačítky „**Sankcionovat**“ a „**Ignorovat**“. K rozhodnutí je potřeba oprávnění `Časově omezit členy`. Po 24 hodinách od odeslání se žádná karta neodešle.
+
+## <BotIcon name="Settings" />Nastavení ScamLens {#config}
+
+ScamLens je jedním z filtrů [Automodu](./automod.md). Nastavuje se na obrazovce „**Filtr obrázků**“.
 
 1. Použijte [příkaz `/settings`](../setup.md#settings).
 2. Otevřete záložku „**Ochrana**“.
@@ -45,34 +64,38 @@ Na obrazovce „**Filtr obrázků**“ klikněte vpravo nahoře na „**Vypnout*
 
 ### Volba sankce a její doby {#sanction}
 
-Ve výběru „**Použitá sankce**“ zvolte:
-- „**Výchozí**“: sankci vašeho [HoneyPotu](./honeypot.md#sanction), pokud je aktivní, jinak časový limit (Timeout);
-- nebo konkrétní sankci: Ban, Softban, Jail, Vyhození, Mute, Timeout nebo Varování.
+| Výběr | Možnosti | „**Výchozí**“ |
+|---|---|---|
+| „**Použitá sankce**“ | Ban, Softban, Jail, Vyhození, Timeout nebo Varování | Sankce vašeho [HoneyPotu](./honeypot.md#sanction), pokud je zapnutý, jinak timeout |
+| „**Délka sankce**“ | 5 minut, 1 hodina, 1 den nebo „**Vlastní hodnota**“ (například `30m`, `2h`, `7d`) | Délka vašeho HoneyPotu, pokud je zapnutý, jinak **1 den** |
 
-Ve výběru „**Délka sankce**“ zvolte 5 minut, 1 hodinu, 1 den nebo „**Vlastní hodnota**“ (například `30m`, `2h`, `7d`). Možnost „**Výchozí**“ se řídí délkou vašeho HoneyPotu, pokud je aktivní, jinak **1 den**. Zde zvolená doba platí jen pro ScamLens, nezávisle na Anti-spamu a HoneyPotu. Uplatní se i na sankce, které přijdou později.
+Zde zvolená délka patří jen ScamLens, nezávisle na Anti-spamu a HoneyPotu. Platí i pro sankce, které dorazí později.
 
-:::info
-- **Jail** nebo **Mute** bez nastavené role se změní na **Timeout**.
-- Veřejná zpráva oznamující sankci se řídí nastavením „**Veřejná zpráva o sankci**“ v [Anti-spamu](./anti-spam.mdx#public-message), které lze v Premium vypnout.
-:::
+- **Jail** bez nastavené role se změní na **Timeout**.
+- Pokud má váš server [roli Mute](./sanctions.mdx#mute), timeout delší než váš [práh mute](./sanctions.mdx#mute-threshold) jde přes tuto roli.
+- Veřejná zpráva oznamující sankci se řídí nastavením „**Veřejná zpráva o sankci**“ v [Anti-spamu](./anti-spam.mdx#public-message), které jde vypnout s <PremiumTag />.
 
-## 🗂️ Katalog obrázků <span className="badge-premium">Premium</span> {#catalog}
+## <BotIcon name="Custom" />Katalog obrázků <span className="badge-premium">Premium</span> {#catalog}
 
-Kromě globálního katalogu „Crypto Scam“, který spravujeme my a který platí na všech serverech, mohou servery s [Premium](/cs/premium) blokovat **vlastní obrázky**, ať obsahují cokoli: snímky falešného Nitra, vizuály podvodu zaměřeného na vaši komunitu, obrázky zakázané na vašem serveru…
+Globální katalog „Crypto Scam“, který spravujeme my, se uplatňuje na všech serverech.
 
-**Limity:** 2 seznamy na server, 10 obrázků na jedno nahrání.
+<PremiumCard only compact>
+
+Kromě tohoto katalogu můžete blokovat **vlastní obrázky**, ať obsahují cokoli: snímky falešného Nitra, vizuály podvodu zaměřeného na vaši komunitu, obrázky zakázané na vašem serveru…
+
+**Limity:** 2 seznamy na server, 10 obrázků na jedno nahrání.
+
+</PremiumCard>
 
 ### Vytvoření seznamu {#lists}
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Ochrana**“.
-3. Klikněte na „**Nastavit**“ vedle „**Automod**“.
-4. Klikněte na „**Nastavit**“ vedle „**Obrázky**“.
-5. V části „**Katalog obrázků**“ klikněte na „**Vytvořit seznam**“ a pojmenujte ho.
-6. Zvolte „**Kanál pro ověřování**“ seznamu.
-7. Klikněte na „**Přidat obrázky**“ a pošlete až 10 obrázků. Výsledek uvádí přidané obrázky, přiřazené varianty, ignorované duplicity a odmítnuté obrázky.
+<SettingsPath to={['Ochrana', 'Automod', 'Obrázky', 'Katalog obrázků']} />
 
-Obrázky ze seznamu se smažou, jakmile se na vašem serveru znovu objeví, a jejich autor dostane sankci zvolenou výše, nebo sankci seznamu, pokud jste mu nějakou dali (viz níže). Důvod sankce uvádí název seznamu („Obrázek ze seznamu ‚_název_‘“). Bez sankce se smazání zapíše do vašich moderačních logů s kanálem a seznamem.
+1. Klikněte na „**Vytvořit seznam**“ a pojmenujte ho.
+2. Zvolte „**Kanál pro ověřování**“ seznamu.
+3. Klikněte na „**Přidat obrázky**“ a pošlete až 10 obrázků. Výsledek uvádí přidané obrázky, přiřazené varianty, ignorované duplicity a odmítnuté obrázky.
+
+Obrázky ze seznamu se smažou, jakmile se na vašem serveru znovu objeví, a jejich autor dostane [sankci filtru](#sanction), nebo [sankci seznamu](#list-sanction), pokud jste mu nějakou dali. Důvod sankce uvádí seznam („Obrázek ze seznamu ‚_název_‘“). Bez sankce se smazání zapíše do vašich moderačních logů s kanálem a seznamem.
 
 ### Sankce seznamu {#list-sanction}
 
@@ -80,49 +103,66 @@ Každý seznam má vlastní obrazovku. Klikněte na „**Nastavit**“ vedle sez
 
 ### Smazání seznamu {#delete-list}
 
-Na obrazovce seznamu ho „**Smazat seznam**“ po potvrzení vymaže: jeho referenční obrázky se už nezjišťují a jeho vlastní sankce zmizí. Už udělené sankce zůstávají. Je to nevratné. Seznam vytvořený v Premium lze smazat i po skončení předplatného.
+Na obrazovce seznamu ho „**Smazat seznam**“ po potvrzení odstraní. Je to nevratné: jeho referenční obrázky se už nezjišťují a jeho vlastní sankce zmizí. Již udělené sankce zůstávají. Seznam vytvořený s Premium jde smazat i po skončení předplatného.
 
 ### Kanál pro ověřování {#review}
 
 Když obrázek připomíná obrázek z vašeho seznamu, ale shoda není jistá, nahlásíme ho v **kanálu pro ověřování** seznamu („Nutné ověření: seznam …“) se dvěma tlačítky:
-- „**Potvrdit, je zakázaný**“: obrázek se přidá do katalogu, zpráva se smaže a její autor je sankcionován;
+
+- „**Potvrdit, je zakázaný**“: obrázek se zařadí do katalogu, zpráva se smaže a její autor je sankcionován.
 - „**Zamítnout, je v pořádku**“: tento obrázek už ověření nespustí.
 
-K rozhodnutí je potřeba oprávnění `Spravovat server`. Bez kanálu pro ověřování zůstávají nejisté shody tiché.
+K rozhodnutí je potřeba oprávnění `Spravovat server`. Bez kanálu pro ověřování se o nejistých shodách nedozvíte.
 
-## 📊 Transparentnost {#reports}
+## <BotIcon name="Activity" />Transparentnost {#reports}
 
 Každý podvod zablokovaný ScamLens:
 
-- se objeví v [přehledech Transparentnosti](./transparency.md#recaps) vašeho serveru („X podvodů zablokovaných ScamLens“);
-- se započítá do počítadla nahlášených účtů [HoneyPotu](./honeypot.md);
-- posílí ochranu **všech serverů**, které RaidProtect používají.
+- objeví se v [přehledech Transparentnosti](./transparency.md#recaps) vašeho serveru („X podvodů zablokovaných ScamLens“);
+- započítá se do počítadla nahlášených účtů [HoneyPotu](./honeypot.md);
+- posiluje ochranu **všech serverů**, které používají RaidProtect.
 
 ### Naše měsíční zprávy {#recaps}
 
-Každý měsíc zveřejňujeme **[Předpověď hrozeb](/blog/tags/threats)**, veřejný přehled činnosti ScamLens. Čísla jsou kumulativní od [spuštění 14. února 2026](/blog/scamlens-early-activation) a týkají se všech serverů chráněných RaidProtectem:
+Každý měsíc zveřejňujeme **[Počasí hrozeb](/blog/tags/threats)**, veřejné shrnutí aktivity ScamLens. Kumulativní čísla od [spuštění 14. února 2026](/blog/scamlens-early-activation) na všech serverech chráněných RaidProtectem:
 
 | Zpráva | Smazané podvodné obrázky | Identifikované napadené účty |
 |---|---|---|
-| [Přehled po 1 měsíci](/blog/scamlens-1-month-recap) *(březen 2026)* | 260 000 | 15 000 |
+| [Shrnutí po 1 měsíci](/blog/scamlens-1-month-recap) *(březen 2026)* | 260 000 | 15 000 |
 | [Duben 2026](/blog/threat-weather-april-2026) | 1 400 000 | 40 000 |
 | [Květen 2026](/blog/threat-weather-may-2026) | 2 300 000 | 80 000 |
 | [Červen 2026](/blog/threat-weather-june-2026) | 4 000 000 | 160 000 |
 
 ## Často kladené otázky {#faq}
 
-### Musím ScamLens nastavovat?
+### Jak zablokovat podvodné obrázky na Discordu?
+
+Přidejte RaidProtect na svůj server: ScamLens se zapne hned po příchodu. Maže známé podvodné obrázky a sankcionuje účet, který je posílá, bez jakéhokoli nastavování.
+
+### Proč člen mého serveru posílá obrázky kasin nebo kryptoměn?
+
+Jeho účet je často [napadený](/learn/token-grabber): někdo jiný ho používá k šíření podvodu. ScamLens tyto obrázky maže a [sankcionuje účet](#sanction).
+
+### Je ScamLens zdarma?
+
+Ano. Zjišťování známých podvodných obrázků, mazání a sankce jsou zdarma a ve výchozím stavu zapnuté. Jen [katalog obrázků](#catalog) pro blokování vlastních obrázků je vyhrazen serverům s [Premium](/premium).
+
+### Jak zablokovat konkrétní obrázek na svém serveru Discord?
+
+S [Premium](/premium) vytvořte [seznam obrázků](#lists) a přidejte do něj obrázek. Smaže se, jakmile se na vašem serveru znovu objeví, a jeho autor dostane sankci podle vašeho výběru.
+
+### Musí se ScamLens nastavovat?
 
 Ne. ScamLens je zapnutý ve výchozím nastavení, hned jak RaidProtect přijde na váš server. Jste chráněni okamžitě, bez jakéhokoli nastavování.
 
-### Blokuje ScamLens i něco jiného než obrázky?
+### Blokuje ScamLens i něco jiného než obrázky?
 
 Ne, ScamLens se stará jen o obrázky. Ve výchozím nastavení blokuje známé podvodné obrázky. Servery s Premium mohou přidat i vlastní obrázky díky katalogu obrázků. Ostatní druhy spamu řeší [Anti-spam](./anti-spam.mdx) a [HoneyPot](./honeypot.md).
 
-### Jaká sankce se na podvodný obrázek uplatní?
+### Jaká sankce se za podvodný obrázek uděluje?
 
-Ve výchozím nastavení ScamLens uplatní sankci a dobu vašeho [HoneyPotu](./honeypot.md#sanction), nebo Timeout na jeden den, pokud HoneyPot není zapnutý. Jinou sankci a jinou dobu můžete zvolit v /settings, na záložce Ochrana, v modulu Automod, na obrazovce Filtr obrázků.
+Ve výchozím stavu ScamLens uplatní sankci a délku vašeho [HoneyPotu](./honeypot.md#sanction), nebo jednodenní timeout, pokud HoneyPot zapnutý není. Jinou sankci a délku můžete zvolit v `/settings`, záložka Ochrana, modul Automod, obrazovka Filtr obrázků.
 
-### Jak ScamLens vypnu?
+### Jak vypnout ScamLens?
 
-V /settings na záložce Ochrana klikněte na „Nastavit“ vedle Automodu, pak vedle Obrázků a použijte přepínač vpravo nahoře na obrazovce Filtr obrázků.
+V `/settings`, záložka Ochrana, klikněte na „**Nastavit**“ vedle Automodu a pak vedle Obrázků a použijte přepínač vpravo nahoře na obrazovce Filtr obrázků.

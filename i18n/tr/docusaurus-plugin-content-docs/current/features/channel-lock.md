@@ -1,6 +1,7 @@
 ---
-title: Kanal kilitleme
-description: "RaidProtect'in /lock komutu, bir kanalı anında kilitleyerek mesaj gönderilmesini geçici olarak veya kilit açılana kadar engeller."
+title: "Discord kanalını kilitleme: /lock ve /unlock"
+sidebar_label: Kanal kilitleme
+description: "/lock ile bir Discord kanalını ya da kategorisini kilitleyin: seçtiğiniz süre boyunca veya /unlock'a kadar kimse yazamaz."
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';
@@ -8,68 +9,87 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 {/* <ChannelLockMockup /> : şimdilik gizli */}
 
-Bazen kullanıcıların mesaj göndermesini engellemek için bir kanalı geçici olarak kilitlemek gerekir. Kilitleme komutu sayesinde bu çocuk oyuncağı haline gelir!
+Kızışan bir tartışma, spam, görünür kalması gereken bir duyuru mu? `/lock` ile bir Discord kanalını kilitlersiniz: üyeler kanalı okumaya devam eder ama yazamaz. `/unlock` ile ya da seçtiğiniz süre sonunda kendiliğinden yeniden açılır.
 
-## 🔒 Bir kanalı kilitleme {#lock}
+<InBrief>
 
-Şu komutu kullanın: ```/lock [#channel] [duration] [reason] [--silent]```
+- <BotIcon name="Locking" />**Ne işe yarar:** ortalık sakinleşene kadar üyelerin bir kanala ya da kategoriye yazmasını engeller.
+- <BotIcon name="Time" />**Varsayılan:** süre vermezseniz kanal `/unlock` kullanılana kadar kilitli kalır.
+- <BotIcon name="SupportsCommand" />**Komutlar:** `/lock` ve `/unlock`
 
-Bu komut, hedeflenen kanalda **@everyone** rolünden mesaj gönderme ve alt başlıklarda mesaj gönderme izinlerini kaldırır; böylece tüm kullanıcıların orada yazmasını engeller.
+</InBrief>
 
-- `[#channel]` yerine kilitlenecek kanalın etiketini veya [kimliğini](../guides/id.mdx) yazın. Kanal belirtilmezse komutu verdiğiniz kanalı kilitleriz. Metin, duyuru, ses, forum, medya, sahne kanalları ve kategoriler kabul edilir; alt başlıklar kabul edilmez.
-- Kanalın neden kilitlendiğini belirtmek için `[reason]` yerine bir sebep yazın (örn.: *sohbet temizliği*, *önemli duyuru* vb.).
-- Kanalda hiçbir şey duyurulmaması için `--silent` ekleyin: onayı yalnızca siz alırsınız.
+## <BotIcon name="Locking" />Bir kanalı kilitleme {#lock}
 
-:::info
-Aynı kanal 10 dakikada yalnızca bir kez kilitlenebilir.
+<Command name="/lock [#channel] [duration] [reason] [--silent]" />
+
+RaidProtect, `@everyone` rolünden kanalda ve alt başlıklarında mesaj gönderme iznini kaldırır.
+
+- **`[#channel]`**: kanalın etiketi veya [kimliği](../guides/id.mdx). Kanal vermezseniz komutu kullandığınız kanalı kilitleriz.
+- **`[duration]`**: kanalın kilidi bu sürenin ardından [kendiliğinden açılır](#lock-duration).
+- **`[reason]`**: kanalın neden kilitlendiği (*sohbet temizliği*, *önemli duyuru*…).
+- **`--silent`**: kanalda hiçbir şey duyurulmaz, onayı yalnızca siz alırsınız.
+
+Komut metin, duyuru, ses, forum, medya, sahne kanallarını ve kategorileri kabul eder, alt başlıkları kabul etmez. Aynı kanal 10 dakikada yalnızca bir kez kilitlenebilir.
+
+:::warning
+`/lock` yalnızca `@everyone` rolüne etki eder. Herkesin sahip olduğu bir rolün bu kanalda yazmak için açık izni varsa, o rolün üyeleri konuşmaya devam eder: bu izni kaldırın.
+
+Ekibinizin rolleri için ise bu izin yararlıdır: ekip bir `/lock` sırasında söz hakkını korur. [Denetim](./audit.md) bunu artık gereksiz olarak bildirmez.
 :::
-
-### Bir kategoriyi kilitleme {#lock-category}
-
-Bir kategoriyi kilitlemek, görünür tüm kanallarını da (alt başlıklar hariç) tek seferde kilitler; kategori üzerinde `/unlock` ise hepsinin kilidini birlikte açar. Yazmaya zaten kapalı bir kanal (kurallar, duyurular) kilitlemede de kilidi açmada da olduğu gibi bırakılır. Bir kategorinin geçici kilidi sona erdiğinde, tek bir log satırı kategoriyi ve kilidi açılan kanal sayısını belirtir.
 
 ### Geçici kilitleme {#lock-duration}
 
-`[duration]` parametresi, belirtilen süreden sonra **kanalın kilidini otomatik olarak açmayı** sağlar (örn. `15m`, `1h`, `2d`). Kanalın kilidini elle açmayı düşünmeden hızlıca sakinleştirme için yararlıdır. Süre, bir yaptırımın azami süresiyle sınırlıdır.
+`15m`, `1h` ya da `2d` gibi bir `[duration]` ekleyin; RaidProtect **kanalın kilidini otomatik olarak açar**. Bunu düşünmenize gerek kalmaz. Süre, bir yaptırımın en uzun süresini aşamaz.
 
-## 🔓 Bir kanalın kilidini açma {#unlock}
+### Bir kategoriyi kilitleme {#lock-category}
 
-Şu komutu kullanın: ```/unlock [#channel] [reason] [--silent]```
+Kanal yerine bir kategori verin: görünür tüm kanalları (alt başlıklar hariç) tek seferde kilitlenir ve kategoride `/unlock` hepsinin kilidini birlikte açar.
 
-Bu komut, **@everyone** rolünün mesaj gönderme izinlerini kilitlemeden önceki haline geri yükler ve kullanıcıların yeniden orada yazmasına olanak tanır. Kanalın neden açıldığını belirtmek için `[reason]` yerine bir sebep yazın (örn.: *tartışma yeniden açıldı*, *duyuru bitti* vb.). `--silent` ile kanalda hiçbir şey duyurulmaz.
+Yazmaya zaten kapalı bir kanal (kurallar, duyurular) kilitlemede de kilit açmada da olduğu gibi bırakılır. Bir kategorinin geçici kilidi sona erdiğinde tek bir log satırı kategoriyi ve kilidi açılan kanal sayısını belirtir.
 
-:::warning
-Kilitlemenin düzgün çalışması için herkese açık hiçbir rolün bu kanalda açıkça yazma izni olmamalıdır. Aksi halde bu rollere sahip üyeler yine konuşabilir. Ekibinizin rolleri için konmuş izinler ise yararlıdır: bir `/lock` sırasında söz hakkını ekipte tutarlar ve [denetim](./audit.md) bunları artık gereksiz olarak bildirmez.
-:::
-:::info
-`lock` ve `unlock` komutları [ön ekle kullanılabilir](../guides/prefix.md). “**Mesajları Yönet**” iznini gerektirirler. RaidProtect'in kanalın izinlerini değiştirmek için “**Kanalları Yönet**” ve “**Rolleri Yönet**” izinlerine ihtiyacı vardır.
-:::
+## <BotIcon name="Key" />Bir kanalın kilidini açma {#unlock}
 
-## ✏️ Asma kilit yapılandırması {#config}
+<Command name="/unlock [#channel] [reason] [--silent]" />
 
-Kilitli kanalların bir asma kilitle yeniden adlandırılıp adlandırılmayacağını seçebilirsiniz: `/lock` bu durumda kanalı `🔒-kanal-adi` olarak yeniden adlandırır, `/unlock` ise ön eki kaldırır. Böylece kanalın durumu doğrudan kanal listesinde görülür. Bu seçenek **varsayılan olarak devre dışıdır**.
+RaidProtect, `@everyone` için mesaj gönderme izinlerini kilitlemeden önceki haline getirir. Bir `[reason]` verebilirsiniz (*tartışma yeniden açıldı*, *duyuru tamamlandı*…). `--silent` ile kanalda hiçbir şey duyurulmaz.
 
-Asma kilidi etkinleştirmek veya devre dışı bırakmak için:
+`/lock` ve `/unlock` [önekle de kullanılabilir](../guides/prefix.md). Kanalın izinlerini değiştirmek için RaidProtect'in “**Kanalları Yönet**” ve “**Rolleri Yönet**” izinlerine ihtiyacı vardır.
+
+## <BotIcon name="Settings" />Kanal adında asma kilit gösterme {#config}
+
+Bu seçenekle `/lock` kanalı `🔒-kanal-adi` olarak yeniden adlandırır ve `/unlock` asma kilidi kaldırır. Üyeleriniz kanalın durumunu doğrudan listede görür. Seçenek **varsayılan olarak devre dışıdır**.
+
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Araçlar**” sekmesini açın.
-3. “**Salon kilidi**” yanındaki “**Etkinleştir**”e (veya “**Devre dışı bırak**”a) tıklayın. Düğme bir anahtar gibi çalışır, tek bir tık yeter.
+3. “**Salon kilidi**” yanındaki “**Etkinleştir**” (ya da “**Devre dışı bırak**”) düğmesine tıklayın.
 
 <Settings start="home:utilities" />
 
-:::info
 Yeniden adlandırma “**Kanalları Yönet**” iznini gerektirir.
-:::
 
 ## Sık sorulan sorular {#faq}
 
-### Bulunduğumuz kanaldan başka bir kanal kilitlenebilir mi?
+### Discord'da bir kanal nasıl kilitlenir?
+
+Kapatılacak kanalda `/lock` yazın ya da başka bir kanaldan `/lock #kanal` yazın. Siz `/unlock` yapana kadar üyeler orada yazamaz. “**Mesajları Yönet**” izni gerekir.
+
+### Bir Discord kanalı geçici olarak nasıl kilitlenir?
+
+Komuta bir süre ekleyin, örneğin `/lock #genel 1h`. RaidProtect süre sonunda kanalın kilidini kendiliğinden açar.
+
+### Bulunduğunuz kanaldan başka bir kanal kilitlenebilir mi?
 
 Evet, kanalı ilk argüman olarak belirtin: `/lock #genel 30m Baskın sürüyor`.
 
-### Bazı üyeler kilitli bir kanalda neden hâlâ yazabiliyor?
+### Aynı anda birden fazla kanal nasıl kilitlenir?
 
-Kilitleme söz hakkını yalnızca @everyone rolünden kaldırır. Bu kanalda yazmak için açık izni olan bir rol bunu korur.
+Kanalları bir kategoride toplayın ve kategoriyi `/lock` ile kilitleyin: görünür tüm kanalları tek seferde kilitlenir. Bir saldırı sırasında tüm sunucuda söz hakkını kesmek için bunun yerine [DISCON](./discon.md) seviyesini 1'e alın.
 
-### Kilitli kanalların adına nasıl asma kilit eklenir?
+### Kilitli bir kanalda neden bazı üyeler hâlâ yazabiliyor?
 
-`/settings` içinde Araçlar sekmesinde “**Salon kilidi**” seçeneğini etkinleştirin. Seçenek varsayılan olarak devre dışıdır.
+Kilitleme söz hakkını yalnızca `@everyone` rolünden kaldırır. Bu kanalda yazmak için açık izni olan bir rol bunu korur.
+
+### Kilitli kanalların adına asma kilit nasıl eklenir?
+
+`/settings` içinde Araçlar sekmesinde “Salon kilidi” seçeneğini etkinleştirin. Seçenek varsayılan olarak devre dışıdır.

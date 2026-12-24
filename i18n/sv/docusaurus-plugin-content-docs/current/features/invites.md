@@ -1,15 +1,23 @@
 ---
-title: Inbjudningar
-description: "RaidProtects kommando /invites visar serverns Discord-inbjudningar mot gränsen på 1 000, med statistik, skapar avancerade inbjudningar och håller servern under gränsen."
+title: "Discord-inbjudningar: spårning, gräns och rensning"
+sidebar_label: Inbjudningar
+description: "Se vem som bjuder in till din Discord-server, skapa skräddarsydda inbjudningar och håll dig under gränsen på 1 000 med kommandot /invites."
 ---
 
-Discord tillåter inte fler än **1 000 inbjudningar** per server: när det antalet är nått kan ingen skapa fler, varken dina medlemmar eller dina partner. Kommandot `/invites` visar hur din server ligger till, vem som skapar inbjudningarna och vilka som verkligen används, och skapar inbjudningar med inställningar som Discord inte erbjuder i sitt gränssnitt.
+En Discord-server kan inte ha fler än **1 000 inbjudningar**: när gränsen är nådd kan ingen skapa fler, varken dina medlemmar eller dina partner. RaidProtects kommando `/invites` visar hur din server ligger till, vem som skapar inbjudningarna och vilka som verkligen används. Det skapar också inbjudningar med inställningar som Discord inte erbjuder i sitt gränssnitt.
 
-Använd kommandot: ```/invites```
+<InBrief>
 
-Svaret är efemärt: bara du ser det, och ingen nämns i det. Kommandot kräver som standard behörigheten **Hantera server**, och RaidProtect behöver den också för att läsa inbjudningarna.
+- <BotIcon name="Invite" />**Vad det gör:** följer serverns inbjudningar, skapar skräddarsydda och tar bort de som inte används längre.
+- <BotIcon name="Settings" />**Kommandot:** `/invites`
 
-## 📊 Statistik för inbjudningar {#stats}
+</InBrief>
+
+<Command name="/invites" />
+
+Bara du ser svaret, och ingen nämns i det. RaidProtect behöver också behörigheten **Hantera server** för att läsa inbjudningarna.
+
+## <BotIcon name="Activity" />Statistik över inbjudningar {#stats}
 
 Panelen ”**Serverns inbjudningar**” visar antalet inbjudningar på servern av 1 000. När servern närmar sig gränsen, eller har nått den, visas en ruta som säger det och påminner om att ta bort onödiga inbjudningar under Serverinställningar > Inbjudningar.
 
@@ -27,12 +35,14 @@ Under den beskriver avsnittet ”**Statistik**”:
 Ett diagram visar de inbjudningar som skapats varje dag under de senaste 15 dagarna, med totalen, perioden och dagen för toppen. Det läses ur Discords granskningslogg, så inbjudningar som har tagits bort sedan dess räknas också. Utan behörigheten **Visa granskningslogg** ser RaidProtect bara de inbjudningar som fortfarande är aktiva, och diagrammet säger det.
 
 :::tip
-Många inbjudningar som saknar utgångsdatum och aldrig har använts? Det är de som fyller gränsen. Ta bort dem under Serverinställningar > Inbjudningar och skapa i stället inbjudningar som går ut. Den [automatiska gränsen](#auto-limit) sköter det åt dig.
+Har du många inbjudningar utan utgångsdatum som aldrig har använts? Det är de som fyller gränsen. Ta bort dem under Serverinställningar > Inbjudningar och skapa i stället inbjudningar som går ut. Den [automatiska gränsen](#auto-limit) <PremiumTag /> sköter det åt dig.
 :::
 
-## ➕ Skapa en inbjudan {#create}
+## <BotIcon name="Invite" />Skapa en inbjudan {#create}
 
-Knappen ”**Skapa en inbjudan**”, bredvid panelens rubrik, öppnar en redigerare. Ställ in inbjudan med menyerna och klicka sedan på ”**Skapa**”.
+Knappen ”**Skapa en inbjudan**”, bredvid panelens rubrik, öppnar en redigerare. Ställ in inbjudan med menyerna och klicka sedan på ”**Skapa**”. Knappen är gråad när servern har nått 1 000 inbjudningar.
+
+Du behöver behörigheten **Skapa inbjudan** i den valda kanalen, och RaidProtect behöver den också.
 
 | Inställning | Val |
 |---|---|
@@ -51,38 +61,38 @@ När inbjudan är skapad sammanfattar RaidProtect dess inställningar: kanal, ut
 En inbjudan ger aldrig en roll som har en känslig behörighet (administratör, hantering, moderering …), inte ens när det är ägaren som skapar den: [säkerhetsgranskningen](./audit.md) skulle genast flagga en sådan inbjudan. Redigeraren nekar rollen och anger vilka behörigheter det gäller.
 :::
 
-:::info
-För att skapa en inbjudan behöver du behörigheten **Skapa inbjudan** i den valda kanalen, och det behöver RaidProtect också. Knappen är gråad när servern har nått 1 000 inbjudningar.
-:::
+## <BotIcon name="Filter" />Automatisk gräns <span className="badge-premium">Premium</span> {#auto-limit}
 
-## 🔢 Automatisk gräns <span className="badge-premium">Premium</span> {#auto-limit}
+<PremiumCard only compact>
 
-När de 1 000 inbjudningarna är nådda kan ingen skapa fler: varken medlemmen som vill få med en vän i sin röstkanal, ditt team eller dina partner. Den automatiska gränsen håller servern under Discords 1 000: alla kan alltid skapa en inbjudan när de behöver, utan att någon behöver städa.
+Den automatiska gränsen håller servern under Discords 1 000 inbjudningar. En medlem som vill ta med en vän till sin röstkanal, ditt team eller dina partner kan alltid skapa en inbjudan, utan att någon behöver städa.
 
 I panelen för `/invites` väljer du gränsen i väljaren i avsnittet ”**Automatisk gräns**”: ”**Av**” *(standard)*, högst 999, 990 eller 950 inbjudningar.
 
 Över gränsen tar varje ny inbjudan bort en gammal, oavsett om den skapades med `/invites`, från Discord eller av en annan bot:
 
-- **de äldsta och minst använda försvinner först.** En inbjudan som är 300 dagar gammal och aldrig använd försvinner långt före en inbjudan av samma ålder som har använts 50 gånger;
-- **tas aldrig bort:** den anpassade URL:en, en inbjudan som är yngre än en dag, RaidProtects inbjudan till din server och den som just har skapats.
+- **De äldsta och minst använda försvinner först.** En inbjudan som är 300 dagar gammal och aldrig har använts försvinner långt före en inbjudan av samma ålder som har använts 50 gånger.
+- **Tas aldrig bort:** den anpassade URL:en, en inbjudan som är yngre än en dag, RaidProtects inbjudan till din server och den som just har skapats.
 
 Varje borttagning noteras i Discords granskningslogg. Om du har en kanal för serverns [loggar](./logs.md) sammanfattar RaidProtect varje rensning där: de inbjudningar som tagits bort och hur många som ligger kvar över gränsen för att det inte fanns tillräckligt gamla inbjudningar.
 
-:::tip
-Ligger servern redan över den valda gränsen? Panelen visar det: vid nästa skapande tar RaidProtect bort de äldsta och minst använda för att komma tillbaka under gränsen.
-:::
+Ligger servern redan över den valda gränsen? Panelen anger det: vid nästa skapande tar RaidProtect bort de äldsta och minst använda för att komma tillbaka under den. Utan behörigheten **Hantera server** kan boten inte ta bort någon inbjudan, och panelen säger det.
 
-:::warning
-Utan behörigheten **Hantera server** kan RaidProtect inte ta bort några inbjudningar, och panelen säger det.
-:::
+</PremiumCard>
 
-## 🛡️ Antispam för inbjudningar {#antispam}
+## <BotIcon name="AntispamWhite" />Antispam för inbjudningar {#antispam}
 
-En medlem som skapar för många inbjudningar på kort tid sanktioneras, och inbjudningarna från skuren raderas. Inställningen öppnas från `/invites` eller från antispam i `/settings`: se [Antispam för inbjudningar](./anti-spam.mdx#invites).
+Skapar en medlem många inbjudningar på kort tid? Antispam kan ta hand om det. Inställningen öppnas från `/invites` eller från antispam i `/settings`.
 
-## 🧹 Prune av inbjudningar <span className="badge-experiment">Experiment</span> {#prune}
+<FeatureCard icon="AntispamWhite" to="/docs/features/anti-spam#invites">
 
-Prune testas på några servrar. Knappen ”**Prune**”, under panelen, tar bort på en gång de inbjudningar som uppfyller **alla** valda villkor:
+En medlem som skapar för många inbjudningar på kort tid sanktioneras, och de inbjudningar hen just har skapat i följd tas bort.
+
+</FeatureCard>
+
+## <BotIcon name="Trash" />Prune av inbjudningar <span className="badge-experiment">Experiment</span> {#prune}
+
+Prune är en storstädning av inbjudningar. Den testas på några servrar. Knappen ”**Prune**”, under panelen, tar bort på en gång de inbjudningar som uppfyller **alla** valda villkor:
 
 | Villkor | Vad det väljer ut |
 |---|---|
@@ -95,12 +105,28 @@ Prune testas på några servrar. Knappen ”**Prune**”, under panelen, tar bor
 
 ”**Förhandsvisning**” räknar de berörda inbjudningarna och visar några av dem, med skapare, användningar och kanal. Ingenting tas bort innan du klickar på ”**Ta bort N inbjudningar**”. Borttagningen fortsätter även om du stänger meddelandet: sammanfattningen kommer i meddelandet och i serverns loggar. Den anpassade URL:en tas aldrig bort.
 
-| | Gratis | <span className="badge-premium">Premium</span> |
+| | Gratis | <PremiumTag /> |
 |---|---|---|
 | Frekvens | En prune per vecka | En prune per dag |
 | Inbjudningar per prune | Högst 100: de minst använda, sedan de äldsta | Ingen gräns |
 
 ## Vanliga frågor {#faq}
+
+### Hur många inbjudningar kan en Discord-server ha?
+
+Högst 1 000. Kör `/invites` för att se hur många din server redan har, och hur många som aldrig har använts.
+
+### Hur ser jag vem som bjuder in flest personer på en Discord-server?
+
+Kör `/invites` och titta på ”**Främsta skaparna**”: avsnittet visar de 3 medlemmar som har fått flest personer att komma. Du kan också rangordna dem efter antal skapade inbjudningar.
+
+### Hur skapar jag en Discord-inbjudan som ger en roll?
+
+Klicka på ”**Skapa en inbjudan**” i `/invites`, välj rollerna under ”**Roller som ges vid ankomst**” och klicka sedan på ”**Skapa**”. Roller med en känslig behörighet nekas.
+
+### Hur tar jag bort onödiga Discord-inbjudningar?
+
+För hand, under Serverinställningar > Inbjudningar. Med [Premium](/premium) tar den [automatiska gränsen](#auto-limit) bort de äldsta och minst använda när servern går över det valda antalet.
 
 ### Vad händer när en server når 1 000 inbjudningar?
 

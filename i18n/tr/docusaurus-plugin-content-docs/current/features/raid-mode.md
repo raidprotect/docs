@@ -1,150 +1,166 @@
 ---
-title: Anti-raid
-description: "RaidProtect'in baskın modu, şüpheli bir dalga algılanır algılanmaz otomatik olarak Discord sunucunuza yönelik toplu katılımları anında engeller."
+title: "Discord anti-raid botu: sunucunuzu koruyun"
+sidebar_label: Baskın modu
+description: "RaidProtect'in anti-raid özelliği Discord sunucunuza gelen hesap dalgalarını algılar ve otomatik olarak engeller. Ayarlar, komutlar ve sık sorulan sorular."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
-
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 
-{/* <RaidModeMockup /> : 3.5.0'dan itibaren kullanım dışı (baskın modunun tek eylemi olarak atmayı gösteriyor) */}
+Bir [Discord baskını](/learn/discord-raid), sunucunuza birkaç saniye içinde katılıp onu spamlayan ya da üyelerinizi taciz eden bir hesap dalgasıdır. RaidProtect'in **anti-raid** özelliği bu dalgayı fark eder ve hiçbir moderatör çevrimiçi olmasa bile kendiliğinden durdurur. Botun gelenlere ne yapacağını siz seçersiniz: davetleri engellemek, onları atmak ya da [captcha](./captcha.md)'ya göndermek.
 
-## Baskın modu {#raid-mode}
+<RaidModeMockup />
 
-RaidProtect'in **baskın modu**, bir [şüpheli katılım dalgası](/tr/learn/discord-raid) sırasında sunucunuza katılmaya çalışan yeni kullanıcıları en fazla 24 saat boyunca ele alan bir acil durum özelliğidir. Koruma botumuz bir dalga algıladığında onu kendiliğinden etkinleştirir, ayrıca elle de başlatabilirsiniz. Gelenlere ne yapacağımızı siz seçersiniz: davetleri engellemek, onları atmak ya da [captcha](./captcha.md)'ya göndermek. Sunucuyu yeni üyelere kalıcı olarak kapatmak için [`/joinlock` komutunu](./join-lock.mdx) kullanın.
+<InBrief>
 
-### ❓ Baskın modu nasıl çalışır? {#working}
+- <BotIcon name="AntiraidWhite" />**Ne işe yarar:** toplu hesap akışını durdurur, dalga geçtikten sonra sunucuyu yeniden açar.
+- <BotIcon name="Time" />**Varsayılan:** 10 saniyede 10 katılımda devreye girer ve 5 dakika sürer.
+- <BotIcon name="Settings" />**Nereden ayarlanır:** <SettingsPath to={['Katılımlar', 'Otomatik RaidMode']} />
 
-- **Algılama:** **Otomatik RaidMode**, aynı anda çok fazla kullanıcı sunucunuza katıldığında baskın modunu etkinleştirir. Varsayılan olarak 10 saniyede 10 katılımda tetiklenir.
-- **Tepki:** baskın modu sırasında gelenler, seçtiğiniz [baskın sırasındaki eyleme](#action) göre ele alınır. Modu tetikleyen dalganın hesapları da ele alınır: atılır ya da captcha eylemleriyle captcha'nın arkasına geri gönderilir.
-- **Bitiş:** baskın modu, [yapılandırılan süre](#duration) sonunda, varsayılan olarak 5 dakika sonra kendiliğinden kapanır.
-- **Loglar:** her etkinleştirme ve devre dışı bırakmada log kanalına bir mesaj gönderilir.
-- **Karşılama:** [karşılama mesajı](./onboarding.md#welcome-message), karşılama kanalını doldurmamak için dalga boyunca susar.
+</InBrief>
 
-:::warning
-“**Davetleri kilitle**” eylemiyle (varsayılan), Discord'un topluluk özellikleri baskın modu için vazgeçilmezdir. [Sunucunuzda topluluğun etkinleştirildiğini kontrol etmek için rehberimizi izleyin.](../guides/community.md) Diğer eylemler topluluk olmadan çalışır.
-:::
+## <BotIcon name="AntiraidWhite" />Anti-raid nasıl çalışır? {#raid-mode}
 
-#### Etkinleştirme {#enable}
+<Anchor id="working" />Bir baskın sırasında hesaplar, moderatörlerinizin onları yasaklayabileceğinden daha hızlı gelir. RaidProtect bu yüzden onları tek tek işlemez: sunucuyu tüm katılımlara aynı anda etki eden **baskın moduna** alır.
 
-Atma iznine sahip bir kullanıcı baskın modunu elle etkinleştirebilir.
+1. **Dalgayı algılar.** **Otomatik RaidMode** katılımları 10 saniye boyunca sayar. Eşiğinizi aşarsa baskın modunu etkinleştirir.
+2. **Gelenleri engeller.** Varsayılan olarak Discord davetleri kapatır. [Başka bir eylem](#action) seçebilirsiniz.
+3. **Dalgayı işler.** İçeri girmiş hesaplar atılır, ya da bir captcha eylemi seçtiyseniz captcha'nın arkasına gönderilir.
+4. **Sunucuyu yeniden açar.** Baskın modu, [seçtiğiniz süre](#duration) sonunda kapanır, en fazla 24 saat.
 
-Şu komutu kullanın: ```/raidmode [status] [duration]```
+Log kanalınızdaki bir mesaj her etkinleştirmeyi ve her devre dışı bırakmayı bildirir. [Karşılama mesajı](./onboarding.md#welcome-message) bu sürede duraklatılır, böylece karşılama kanalı dolmaz.
 
-- Seçenek olmadan komut, baskın modunun durumunu etkinleştirmek veya devre dışı bırakmak için bir düğmeyle birlikte gösterir.
-- `[status]` yerine etkinleştirmek için **True**, devre dışı bırakmak için **False** yazın.
-- `[duration]` yerine istediğiniz süreyi yazın (örneğin `30m` veya `2h`, en fazla 24 saat). Süre yoksa Otomatik RaidMode'unkini kullanırız.
-
-Etkinleştirmeyi bildirmek için log kanalına otomatik olarak bir mesaj gönderilir. Elle başlatılan baskın modu, Otomatik RaidMode ile aynı [eylemi](#action) uygular.
-
-#### Devre dışı bırakma {#disable}
-
-Baskın modu, süresi sonunda kendiliğinden devre dışı kalır. Tehdit ortadan kalktıktan sonra `/raidmode` komutuyla daha erken de durdurabilirsiniz. 😇
-
-:::info
-`raidmode` komutu [ön ekle kullanılabilir](../guides/prefix.md).
-:::
-
-### 🚨 Otomatik baskın modunun yapılandırması {#config}
-
-Sunucunuz sıklıkla aynı anda çok sayıda yeni üye alıyorsa yanlış pozitifleri önlemek için eşiği değiştirmek akıllıca olur. Tüm ayarlar aynı ekranda bulunur.
+## <BotIcon name="Settings" />Otomatik anti-raid'i ayarlama {#config}
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Katılımlar**” sekmesini açın.
 3. “**Otomatik RaidMode**” yanındaki “**Yapılandır**” düğmesine tıklayın.
+4. Sağ üstteki anahtarla etkinleştirin.
 
-Ekranın sağ üstündeki anahtar, Otomatik RaidMode'u etkinleştirir veya devre dışı bırakır. RaidProtect'in `MANAGE_GUILD` iznine ihtiyacı vardır.
+Aşağıdaki tüm ayarlar bu ekrandadır. RaidProtect'in **Sunucuyu Yönet** iznine ihtiyacı vardır.
 
 <Settings start="antiraid" />
 
-#### Üye eşiği {#threshold}
+### Katılım sayısı {#threshold}
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Katılımlar**” sekmesini açın.
-3. “**Otomatik RaidMode**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Üye sayısı / 10 saniye**” içinde 10, 15, 20 veya 30 üyeyi ya da bir “**Özel değer**” seçin.
+<SettingsPath to={['Katılımlar', 'Otomatik RaidMode', 'Üye sayısı / 10 saniye']} />
 
-Eşik, 10 saniyelik bir pencerede sayılır. Varsayılan değer 10 üyedir.
+10 saniyede 10, 15, 20 ya da 30 üye seçin, ya da bir “**Özel değer**”. 10 ile 20 arası çoğu sunucuya uygundur. Sunucunuza sık sık çok sayıda üye aynı anda katılıyorsa bu sayıyı yükseltin: aksi halde basit bir duyuru ya da bir ortaklık, baskın olmadığı halde baskın modunu tetikleyebilir (yanlış alarm).
 
-:::note
-Sistemin iyi çalışması için 10 saniyede 10 ile 20 üye arasında bir değer öneriyoruz.
-:::
+### Süre {#duration}
 
-#### Baskın modunun süresi {#duration}
+<SettingsPath to={['Katılımlar', 'Otomatik RaidMode', 'Devre dışı kalma öncesi süre']} />
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Katılımlar**” sekmesini açın.
-3. “**Otomatik RaidMode**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Devre dışı kalma öncesi süre**” içinde 1, 2, 5 veya 10 dakikayı ya da 10 saniye ile 24 saat arasında bir “**Özel değer**” seçin (örneğin `5m 30s`).
+1, 2, 5 ya da 10 dakika seçin, ya da 10 saniye ile 24 saat arasında bir “**Özel değer**” (örneğin `5m 30s`). Varsayılan olarak baskın modu 5 dakika sürer.
 
-Varsayılan süre 5 dakikadır.
+### Baskın sırasındaki eylem {#action}
 
-#### Baskın sırasındaki eylem {#action}
+<SettingsPath to={['Katılımlar', 'Otomatik RaidMode', 'Baskın sırasındaki eylem']} />
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Katılımlar**” sekmesini açın.
-3. “**Otomatik RaidMode**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Baskın sırasındaki eylem**” içinde gelenlere uygulanacak eylemi seçin.
-
-| Eylem | Gelenler üzerindeki etki | Kullanılabilirlik |
+| Eylem | Yeni hesaplara ne olur | Kullanılabilirlik |
 |---|---|---|
-| “**Davetleri kilitle**” (varsayılan) | Discord sunucunun davetlerini kapatır, yeni kimse giremez. | Ücretsiz, topluluk gerekli |
-| “**Gelenleri at**” | Her gelen atılır ve baskın modu devre dışı kaldıktan sonra geri dönmeye davet eden bir özel mesaj alır. | [Premium](/tr/premium) |
-| “**Captcha'ya gönder**” | Gelenler atılmak yerine captcha'yı geçer. | Ücretsiz, etkin captcha gerekli |
-| “**Baskın boyunca captcha dondurulur**” | Gelenler captcha'nın arkasında bekler ve dalgadan sonra onu geçer. | Ücretsiz, etkin captcha gerekli |
-
-:::tip
-Captcha eylemleriyle [captcha tetiklemesini](./captcha.md#trigger) **Otomatik** olarak ayarlayın: böylece captcha yalnızca baskınlar sırasında uygulanır ve gelenleriniz geri kalan zamanlarda doğrudan girer.
-:::
-
-#### Atma modu <span className="badge-premium">Premium</span> {#kick-mode}
-
-Eski “**Atma modu**” anahtarı, [baskın sırasındaki eylemin](#action) “**Gelenleri at**” eylemi haline geldi. Yalnızca [**Premium**](/tr/premium) sunuculara ayrılmıştır ve Discord topluluğu olmadan çalışır. Premium sona ererse eylem “**Davetleri kilitle**”ye döner. Aynı şekilde, captcha'sı kullanılamayan bir captcha eylemi normal moda döner (dalga atılır, ardından davetler kilitlenir), asla atmaya dönmez.
-
-#### DM'leri otomatik kapatma {#close-dm}
-
-**Otomatik RaidMode**'u, etkinleştiği anda **sunucunun DM'lerini otomatik olarak kapatacak** şekilde yapılandırabilirsiniz. Bu, bir baskın sırasında ek bir koruma katmanı sağlar: yeni hesaplar üyelerinize özelden ulaşarak onları [phishing](/tr/learn/token-grabber) veya dolandırıcılıkla kandıramaz.
-
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Katılımlar**” sekmesini açın.
-3. “**Otomatik RaidMode**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**DM'leri kapat**” yanındaki “**Etkinleştir**”e tıklayın.
-
-Baskın modu sona erdiğinde DM'ler önceki yapılandırmalarına döner.
-
-:::info
-Bu seçenek yalnızca Discord'un güvenlik eylemlerinden geçen “**Davetleri kilitle**” eylemiyle uygulanır. [Kalıcı DM Kapatma](./dm-lock.mdx)'yı tamamlar: kalıcı kapatma olmadan DM'ler yalnızca etkin bir baskın sırasında kapalıdır.
-:::
-
-### 🎫 Baskın modu bypass'ı {#bypass-raid}
-
-Bir baskın sürerken meşru bir üye mi bekliyorsunuz? Baskın moduna rağmen katılmasına izin verin:
-
-Şu komutu kullanın: ```/bypass raid [kullanıcı]```
-
-`[kullanıcı]` yerine istediğiniz [kimliği](../guides/id.mdx) yazın; bu kullanıcı baskın modu tarafından atılmadan sunucuya katılmak için 10 dakikaya sahip olur. Komutu kullanıcı belirtmeden de kullanarak geçerli bypass kullanıcıları listesini öğrenebilirsiniz (aynı anda en fazla 7 kullanıcı).
+| “**Davetleri kilitle**” (varsayılan) | Discord sunucunun davetlerini kapatır, kimse giremez. | Ücretsiz, topluluk gerekli |
+| “**Gelenleri at**” | Her gelen atılır, baskından sonra geri dönmeye davet eden bir özel mesaj alır. | <PremiumTag /> |
+| “**Captcha'ya gönder**” | Gelenlerin girmek için captcha'yı geçmesi gerekir. | Ücretsiz, etkin captcha gerekli |
+| “**Baskın boyunca captcha dondurulur**” | Gelenler captcha'yı geçmeden önce dalganın bitmesini bekler. | Ücretsiz, etkin captcha gerekli |
 
 :::warning
-Baskın modu bypass'ı yalnızca “**Gelenleri at**” eylemiyle uygulanır: davet düzeyinde engellenen bir kullanıcı bypass edilemez. Captcha eylemleriyle bunun yerine [captcha bypass'ını](./captcha.md#bypass) kullanın.
+“**Davetleri kilitle**” Discord'un topluluk özelliklerini gerektirir. [Sunucunuzda topluluğun etkin olduğunu kontrol edin.](../guides/community.md) Diğer eylemler bunlar olmadan çalışır.
+
+Captcha kullanılamazken bir captcha eylemi seçerseniz RaidProtect dalgayı atar, ardından davetleri engeller.
 :::
 
-## Minimum yaş {#minage}
+:::tip
+Bir captcha eylemiyle [captcha tetiklemesini](./captcha.md#trigger) **Otomatik** olarak ayarlayın: yeni üyeleriniz captcha'yı yalnızca bir baskın sırasında geçer.
+:::
 
-Minimum hesap yaşının, [Katılımlar ve karşılama](./onboarding.md#minage) sayfasında kendi bölümü vardır: kıdem ayarı, eylem seçimi (atma, gerekli yaşa kadar jail, girişte tutma) ve bypass.
+#### Gelenleri at <span className="badge-premium">Premium</span> {#kick-mode}
 
-### 🎂 Minimum hesap yaşı bypass'ı {#bypass-minage}
+<PremiumCard only compact>
 
-`/bypass minage [kullanıcı]` komutunu kullanın; [minimum yaş bypass'ında](./onboarding.md#bypass-minage) ayrıntılıdır.
+“**Gelenleri at**” eylemi Discord topluluğu olmadan çalışır. Eski “**Atma modu**” anahtarının yerini alır. Premium sona ererse eylem “**Davetleri kilitle**”ye döner.
+
+</PremiumCard>
+
+### Baskın sırasında DM'leri kapatma {#close-dm}
+
+<SettingsPath to={['Katılımlar', 'Otomatik RaidMode', "DM'leri kapat"]} />
+
+Baskıncılar genellikle geçişlerinden yararlanıp üyelerinize özel mesajla [dolandırıcılık](/learn/token-grabber) ve kimlik avı gönderir. Bu seçenekle, Otomatik RaidMode etkinleştiği anda sunucu üyeleri arası DM'ler kapanır ve sona erdiğinde önceki ayarına döner.
+
+Yalnızca “**Davetleri kilitle**” eylemiyle uygulanır. DM'leri kalıcı olarak kapatmak için [DM Kapatma](./dm-lock.mdx) özelliğini kullanın.
+
+## <BotIcon name="Alert" />Baskın modunu elle etkinleştirme ya da durdurma {#enable}
+
+Eşiğin altında bir baskının başladığını görüyor ya da bir saldırı bekliyor musunuz? Algılamayı beklemeyin.
+
+<Command name="/raidmode [status] [duration]" />
+
+- **Seçenek vermezseniz** komut, baskın modunun durumunu etkinleştirmek ya da durdurmak için bir düğmeyle gösterir.
+- <Anchor id="disable" />**`[status]`**: etkinleştirmek için `True`, durdurmak için `False`.
+- **`[duration]`**: örneğin `30m` ya da `2h`, en fazla 24 saat. Süre vermezseniz Otomatik RaidMode'un süresi uygulanır.
+
+Elle açılan baskın modu, Otomatik RaidMode ile aynı [eylemi](#action) uygular. Komut [önekle de kullanılabilir](../guides/prefix.md).
+
+Sunucuyu yeni üyelere 24 saatten uzun kapatmak için bunun yerine `/joinlock` ile [Katılım Kilidi](./join-lock.mdx) özelliğini kullanın.
+
+## <BotIcon name="User" />Baskın sırasında bir üyenin girmesine izin verme {#bypass-raid}
+
+Güvendiğiniz biri mi geliyor? Ona atılmadan sunucuya katılması için 10 dakika tanıyın.
+
+<Command name="/bypass raid [kullanıcı]" />
+
+`[kullanıcı]` yerine kişinin [kimliğini](../guides/id.mdx) yazın. Kullanıcı vermezseniz komut, izin verilen üyelerin listesini gösterir; aynı anda en fazla 7 üye olabilir.
+
+:::warning
+Bu komut yalnızca “**Gelenleri at**” eylemiyle işe yarar. Davetler engellenmişse Discord kimsenin girmesine izin vermez. Bir captcha eylemiyle [captcha bypass'ını](./captcha.md#bypass) kullanın.
+:::
+
+## <BotIcon name="Calendar" />Çok yeni hesapları reddetme {#minage}
+
+Baskınlar çoğu zaman aynı gün oluşturulmuş hesaplar kullanır. Bunları yalnızca bir dalga sırasında değil, yıl boyunca reddedebilirsiniz.
+
+<FeatureCard icon="Calendar" title="Minimum hesap yaşı" to="/docs/features/onboarding#minage">
+
+Gereken yaşı ve çok genç hesaplara ne olacağını seçin: atma, gereken yaşa kadar karantina ya da captcha'nın arkasında bekletme.
+
+</FeatureCard>
+
+### Yeni bir hesaba izin verme {#bypass-minage}
+
+<Command name="/bypass minage [kullanıcı]" />
+
+Her şey [minimum yaş bypass'ında](./onboarding.md#bypass-minage) anlatılmıştır.
 
 ## Sık sorulan sorular {#faq}
 
+### Discord sunucum baskın yiyor, ne yapmalı?
+
+Katılımları durdurmak için hemen `/raidmode` ile baskın modunu etkinleştirin. İçeri girmiş baskıncılar spam yapıyorsa hedef kanalları [`/lock`](./channel-lock.md) ile kilitleyin ya da `@everyone` rolünün yazma hakkını kaldırmak için [DISCON](./discon.md) seviyesini 1'e alın. Sakinlik dönünce kalan hesapları yasaklayın ve etkilenen kanalları ya da rolleri [yedeklerle](./backup.md) onarın.
+
+### Discord sunucusu baskınlara karşı nasıl korunur?
+
+Otomatik RaidMode'u etkinleştirin, bir [minimum hesap yaşı](./onboarding.md#minage) isteyin ve girişe bir [captcha](./captcha.md) ekleyin. [Anti-spam](./anti-spam.mdx) yine de geçenlerin mesajlarıyla ilgilenir.
+
+### RaidProtect'in anti-raid'i ücretsiz mi?
+
+Evet. Otomatik algılama, `/raidmode` komutu, davet engelleme ve iki captcha eylemi ücretsizdir. Yalnızca “**Gelenleri at**” eylemi [Premium](/premium) sunuculara ayrılmıştır.
+
+### Baskın modu baskın olmadan etkinleşti, nasıl önlenir?
+
+Çok sayıda üye aynı anda katıldı, örneğin bir duyurudan sonra. `/raidmode` ile durdurun, ardından Otomatik RaidMode ayarlarında [katılım sayısını](#threshold) artırın.
+
+### Anti-raid ile anti-spam arasındaki fark nedir?
+
+Anti-raid **katılımları** izler: sunucuya katılan bir hesap dalgasını durdurur. [Anti-spam](./anti-spam.mdx) **mesajları** izler: çok fazla mesaj gönderen bir üyeye yaptırım uygular.
+
 ### Baskın modu otomatik olarak etkinleşir mi?
 
-Evet. Varsayılan olarak 10 kullanıcı sunucunuza 10 saniyede katıldığında baskın modunu etkinleştiririz. Bu eşik, Otomatik RaidMode ayarlarında yapılandırılabilir.
+Evet. Varsayılan olarak sunucunuza 10 saniyede 10 kullanıcı katıldığında baskın modunu etkinleştiririz. Bu eşik Otomatik RaidMode ayarlarından yapılandırılabilir.
 
 ### Baskın modu yeni gelenlere ne yapar?
 
-Seçilen eyleme bağlıdır: davetleri engellemek (varsayılan), gelenleri atmak ([Premium](/tr/premium)), onları captcha'ya göndermek veya dalga bitene kadar dondurulmuş bir captcha'nın arkasında bekletmek.
+Seçilen eyleme bağlıdır: davetleri engellemek (varsayılan), gelenleri atmak ([Premium](/premium)), onları captcha'ya göndermek veya dalga bitene kadar dondurulmuş bir captcha'nın arkasında bekletmek.
 
 ### Baskın modu elle nasıl etkinleştirilir?
 
@@ -152,7 +168,7 @@ Atma iznine sahip bir kullanıcı `/raidmode` komutunu çalıştırır. Ardında
 
 ### Baskın modu kendiliğinden devre dışı kalır mı?
 
-Evet. `/raidmode` içinde seçilen süreden sonra, yoksa Otomatik RaidMode'un süresinden sonra (varsayılan 5 dakika, en fazla 24 saat) kapanır. Aynı komutla daha erken de durdurabilirsiniz.
+Evet. `/raidmode` içinde seçilen sürenin ardından ya da yoksa Otomatik RaidMode'un süresinin ardından (varsayılan 5 dakika, en fazla 24 saat) kapanır. Aynı komutla daha erken durdurabilirsiniz.
 
 ### Discord topluluğunu etkinleştirmek gerekir mi?
 
@@ -160,4 +176,4 @@ Yalnızca Discord'un davet kapatmasını kullanan “**Davetleri kilitle**” ey
 
 ### Bir baskın sırasında meşru bir üyenin katılmasına izin verilebilir mi?
 
-Evet, eylem “**Gelenleri at**” olduğunda `/bypass raid [kullanıcı]` komutuyla: üyenin atılmadan katılmak için 10 dakikası vardır (aynı anda en fazla 7 bypass kullanıcısı). Captcha eylemleriyle `/bypass captcha [kullanıcı]` komutunu kullanın.
+Evet, eylem “**Gelenleri at**” olduğunda `/bypass raid [kullanıcı]` komutuyla: üye atılmadan katılmak için 10 dakikaya sahip olur (aynı anda en fazla 7 bypass kullanıcısı). Captcha eylemleriyle `/bypass captcha [kullanıcı]` kullanın.

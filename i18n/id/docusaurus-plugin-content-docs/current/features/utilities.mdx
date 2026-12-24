@@ -1,6 +1,7 @@
 ---
-title: Utilitas
-description: "Kenali perintah utilitas RaidProtect yang mempermudah pengelolaan server Discord kamu sehari-hari."
+title: "Perintah utilitas Discord: userinfo, prune, kanal"
+sidebar_label: Utilitas
+description: "Perintah utilitas RaidProtect untuk mengelola server Discord: duplikasi kanal, keluarkan anggota tidak aktif, lihat kartu info anggota atau peran."
 ---
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
@@ -9,42 +10,57 @@ import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Fitur tambahan untuk menyederhanakan pengelolaan server kamu. 🔧
+Menduplikasi kategori, mengeluarkan anggota tidak aktif, mengetahui siapa yang bisa melihat sebuah kanal, atau memeriksa undangan: perintah RaidProtect ini menghemat pekerjaan manual di server Discord kamu.
 
-Selain fitur utama seperti captcha, anti-spam, atau anti-raid, RaidProtect menyediakan beberapa alat pendukung yang bisa membuat pengelolaan server kamu semakin lancar.
+| Kamu ingin… | Perintah |
+|---|---|
+| Menyalin kanal atau kategori | [`/channel duplicate`](#channel-duplicate) |
+| Mengosongkan semua pesan di sebuah kanal | [`/channel clear`](#channel-clear) |
+| Mengetahui siapa yang punya akses ke kanal | [`/channel info`](#channel-info) |
+| Melihat kartu info pengguna | [`/userinfo`](#userinfo) |
+| Mengeluarkan anggota tidak aktif | [`/prune`](#prune) |
+| Melarang seseorang memakai RaidProtect | [`/block add`](#block) |
+| Melihat sanksi yang dijatuhkan Discord pada sebuah akun | [`/discord-sanctions`](#discord-sanctions) |
+| Melihat sanksimu sendiri | [`/my-sanctions`](#my-sanctions) |
+| Menemukan izin berbahaya pada sebuah peran | [`/roleinfo`](#roleinfo) |
+| Mengkhususkan emoji untuk peran tertentu | [`/emojis roles`](#emojis-roles) |
+| Melihat informasi server | [`/serverinfo`](#serverinfo) |
+| Memeriksa undangan sebelum mengkliknya | [`/inviteinfo`](#inviteinfo) |
+| Mengetahui data apa yang kami simpan | [`/privacy`](#privacy) |
+| Memberi masukan atau melaporkan bug | [`/feedback`](#feedback) |
 
-## 📋 Menduplikasi kanal {#channel-duplicate}
+Halaman ini juga menjelaskan [cache pesan](#message-cache) yang dibutuhkan `/snipe`, dan [mini-game beranda RaidProtect](#activity-home).
 
-Perintah `/channel duplicate` memungkinkanmu menduplikasi sebuah kanal sepenuhnya, termasuk semua pengaturan, izin, dan konfigurasinya. Fitur ini melampaui fitur bawaan Discord, yang tidak bisa menduplikasi **kategori** dan **beberapa pengaturan khusus** seperti tag pada kanal forum.
+## <BotIcon name="LogChannelTextCreated" />Menduplikasi kanal {#channel-duplicate}
 
-Gunakan perintah: ```/channel duplicate (#channel)```
+Discord tidak bisa menduplikasi **kategori**, maupun **beberapa pengaturan** seperti tag kanal forum. Perintah ini menyalin seluruh kanal.
+
+<Command name="/channel duplicate (#channel)" />
 
 Ganti `(#channel)` dengan sebutan atau [ID](../guides/id.mdx) kanal yang ingin diduplikasi.
 
-### 🎯 Fitur {#duplicate-features}
+### Yang disalin {#duplicate-features}
 
-Perintah ini menduplikasi semua elemen berikut:
-
-- **Nama kanal**
-- **Izin** (peran dan pengguna)
-- **Tipe kanal** (teks, suara, forum, dan sebagainya)
+- **Nama** kanal
+- **Izin** peran dan pengguna
+- **Tipe** kanal (teks, suara, forum, dan lain-lain)
 - **Pengaturan khusus** sesuai tipe kanal
-- **Posisi** di dalam kategori (jika ada)
+- **Posisi** dalam kategori, jika kanal punya posisi
 
-### ⚙️ Konfigurasi RaidProtect {#duplicate-config}
+### Jika RaidProtect sudah memakai kanal ini {#duplicate-config}
 
-Saat kamu menduplikasi kanal yang memiliki konfigurasi internal RaidProtect, bot otomatis menawarkan untuk:
+Jika kanal dipakai oleh sebuah pengaturan RaidProtect, bot menawarkan untuk:
 
-- **Mengganti** konfigurasi yang ada agar memakai kanal baru
-- **Menduplikasi** konfigurasi agar kedua kanal tetap terkonfigurasi
+- **mengganti** konfigurasi yang ada, agar memakai kanal baru;
+- **menduplikasi** konfigurasi, agar kedua kanal tetap terkonfigurasi.
 
-**Contoh**: jika kamu menduplikasi kanal log, RaidProtect akan menawarkan untuk memperbarui konfigurasinya agar kanal baru menjadi kanal log, atau mempertahankan kedua kanal sebagai kanal yang terkonfigurasi sesuai pilihanmu.
+Misalnya, jika kamu menduplikasi kanal log, kamu memilih apakah log dikirim ke kanal baru atau kedua kanal tetap terkonfigurasi.
 
-## 🗑️ Menghapus dan membuat ulang kanal {#channel-clear}
+## <BotIcon name="Refresh" />Menghapus dan membuat ulang kanal {#channel-clear}
 
-Perintah `/channel clear` memungkinkanmu menghapus sebuah kanal lalu membuatnya ulang persis sama, dengan mempertahankan pengaturan, izin, dan konfigurasi RaidProtect-nya.
+Perintah ini menghapus sebuah kanal lalu membuatnya ulang persis sama, dengan pengaturan, izin, dan konfigurasi RaidProtect-nya.
 
-Gunakan perintah: ```/channel clear (#channel)```
+<Command name="/channel clear (#channel)" />
 
 Ganti `(#channel)` dengan sebutan atau [ID](../guides/id.mdx) kanal yang ingin dibuat ulang.
 
@@ -52,175 +68,55 @@ Ganti `(#channel)` dengan sebutan atau [ID](../guides/id.mdx) kanal yang ingin d
 Pesan dan webhook di kanal akan dihapus secara permanen. Kamu akan dimintai konfirmasi sebelum perintah dijalankan.
 :::
 
-## 🧹 Memangkas anggota {#prune}
+## <BotIcon name="ChannelText" />Informasi kanal {#channel-info}
 
-Perintah `/prune` memungkinkanmu mengeluarkan anggota yang tidak aktif dari server lewat menu interaktif.
+Kartu kanal menunjukkan siapa yang bisa melihatnya, penimpaan izin tiap peran (izin khusus kanal tersebut), dan modul RaidProtect yang memakainya.
 
-Gunakan perintah: ```/prune [duration]```
+<Command name="/channel info [#channel]" />
 
-Ganti `[duration]` dengan jumlah hari tidak aktif yang kamu inginkan, dari 1 sampai 30. Bot menampilkan menu interaktif yang memungkinkanmu:
-- Memilih lama ketidakaktifan
-- Menyertakan atau mengecualikan peran tertentu
-- Melihat jumlah anggota yang terdampak sebelum konfirmasi
+Tanpa kanal, kartu yang tampil adalah kanal tempat kamu menjalankan perintah. Balasannya bersifat ephemeral: hanya kamu yang melihatnya. Perintah ini dibatasi 5 kartu per menit per anggota.
 
-Teks konfirmasi menunjukkan siapa yang benar-benar akan dikeluarkan:
+Kartu ini menampilkan:
 
-| Mode | Tanpa peran terpilih | Dengan peran terpilih |
-|---|---|---|
-| **Sertakan** | Hanya anggota tidak aktif **tanpa peran apa pun** | Anggota tidak aktif yang **tidak punya peran lain** selain yang dipilih |
-| **Kecualikan** | Semua anggota tidak aktif, **apa pun perannya** | Anggota tidak aktif yang **tidak punya satu pun peran** yang dipilih |
+- **Identitas kanal**: tipe (teks, suara, pengumuman, forum, media, panggung, kategori, atau utas), kategori atau kanal induk, tanggal pembuatan, topik, mode lambat, dan menurut tipenya batas anggota, bitrate, wilayah, tag, jumlah pesan, atau pengarsipan utas. Pengaturan yang nonaktif tidak ditampilkan.
+- **Diarsipkan**, **Dikunci**, **Dibatasi usia**, dan **Disinkronkan dengan kategori**, hanya jika berlaku.
+- **Akses**: terlihat oleh semua anggota atau privat, lalu penimpaan izin peran (izin berbahaya dicetak tebal), 3 yang pertama dan tombol “**Lihat N penimpaan izin**” untuk sisanya. Penimpaan izin anggota hanya dihitung.
+- **Peringatan**: **pengaturan rusak** jika RaidProtect memakai kanal tanpa bisa melihat atau menulis di dalamnya, dan peringatan jika `@everyone` memiliki izin berbahaya di kanal tersebut.
+- **Dipakai oleh RaidProtect**: pengaturan yang memakai kanal (captcha, log, selamat datang, laporan, HoneyPot, DISCON, dan sebagainya), serta [`/lock`](./channel-lock.md#lock) atau [`/slowmode`](./moderation.mdx#slowmode) yang sedang berjalan.
 
-:::info
-Perintah `/prune` khusus untuk administrator. Hanya 100 peran terendah yang ditawarkan; anggota yang punya peran lebih tinggi otomatis dikecualikan. Di server yang mewajibkan izin **Administrator** untuk memangkas anggota (fitur komunitas) menurut Discord, RaidProtect juga harus memilikinya.
-:::
-
-![Tangkapan layar perintah prune](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
-
-## 🚫 Memblokir pengguna {#block}
-
-Perintah `/block` memungkinkanmu mencegah seorang pengguna memakai fitur tertentu RaidProtect di server kamu (misalnya mengirim laporan atau menerima peran tag).
-
-Saat memblokir atau membuka blokir, RaidProtect meminta kamu memilih fitur yang terkait:
-
-| Tipe | Efek |
-|---|---|
-| **Semua interaksi** | Memblokir semua interaksi dengan bot |
-| **Laporan** | Pengguna tidak bisa lagi membuat [laporan](./reports.md) |
-| **Peran Tag** | Pengguna tidak bisa lagi menerima [peran tag](./tag-role.md) |
-
-### Memblokir pengguna {#block-add}
-
-Gunakan perintah: ```/block add [@user] [reason]```
-
-### Membuka blokir pengguna {#block-remove}
-
-Gunakan perintah: ```/block remove [@user] [reason]```
-
-### Menampilkan daftar pengguna yang diblokir {#block-list}
-
-Gunakan perintah: ```/block list```
-
-## 📢 Panel informasi {#display}
-
-Lihat [halaman khusus panel informasi](./display.mdx) untuk mengetahui lebih lanjut tentang perintah `/display public` dan [`/display staff`](./display.mdx#staff).
-
-## 📜 Sanksi saya {#my-sanctions}
-
-Perintah `/my-sanctions` memungkinkan anggota melihat sanksi mereka sendiri di server, sesuai [tingkat privasi](./sanctions.mdx#sanctions-privacy) yang diatur oleh administrator.
-
-Gunakan perintah: ```/my-sanctions```
+[Log](./logs.md#families) yang terkait dengan kanal atau utas punya tombol “**Kanal**” yang membuka kartu ini, dibatasi 10 pembukaan per menit per anggota.
 
 :::info
-Perintah ini juga bisa diakses lewat tombol **Lihat sanksi saya** pada [panel informasi](./display.mdx) jika fitur itu diaktifkan.
+Kanal yang tidak bisa kamu lihat, kanal di server lain, dan kanal yang sudah dihapus mendapat balasan yang sama: RaidProtect tidak membocorkan bahwa sebuah kanal privat ada. Utas privat hanya untuk moderator.
 :::
 
-## 🏠 Informasi server {#serverinfo}
+## <BotIcon name="LogUserInfo" />Informasi pengguna {#userinfo}
 
-Perintah `/serverinfo` menampilkan **informasi server saat ini**: nama, pemilik, tanggal pembuatan, jumlah anggota, level boost, fitur yang aktif, dan sebagainya.
+Sebuah akun terlihat mencurigakan? Kartunya menampilkan tanggal pembuatan akun dan, jika ada di server kamu, tanggal bergabung dan perannya.
 
-Gunakan perintah: ```/serverinfo```
+<Command name="/userinfo [user]" />
 
-:::info
-Perintah `serverinfo` [bisa dipakai dengan awalan](../guides/prefix.md) (alias `ginfo`). Perintah ini hanya berfungsi di server yang sudah memasang RaidProtect.
-:::
+Ganti `[user]` dengan sebutan atau [ID](../guides/id.mdx) yang diinginkan. Perintah `userinfo` juga [bisa dipakai lewat prefiks](../guides/prefix.md) (alias `ui`). Jika kamu menambahkan RaidProtect ke akun Discord kamu, perintah ini bisa dipakai di DM dan grup privat.
 
-## 🔗 Informasi undangan {#inviteinfo}
-
-Perintah `/inviteinfo` menganalisis undangan Discord sebelum kamu mengkliknya: berguna untuk memeriksa kemitraan, iklan, atau tautan yang diterima lewat DM.
-
-Gunakan perintah: ```/inviteinfo (invite)```
-
-Ganti `(invite)` dengan kode atau tautan undangan (misalnya `discord.gg/raidprotect`).
-
-Untuk undangan server, kami menampilkan antara lain:
-
-- **Server**: nama, lencana dan tag, ID, jumlah anggota dan anggota online, tingkat verifikasi, level dan boost.
-- **Undangan**: kanal tujuan (teks, suara, atau panggung), pembuatnya, jumlah penggunaan, tanggal kedaluwarsa, dan peran yang diberikan saat bergabung.
-- **Tema dan game** yang ditonjolkan server (game bisa diklik).
-- **Profil aktivitas**: jam ramai dan sepi, serta keteraturannya.
-- Tombol “**Gabung ke server**”.
-
-Undangan teman, grup privat, aktivitas, dan siaran langsung juga dikenali. Untuk undangan server kamu sendiri, lihat [`/invites`](./invites.md).
-
-:::info
-Di server, balasannya bersifat ephemeral dan perintah ini secara default meminta izin “**Kelola Pesan**”. Jika kamu menambahkan RaidProtect ke akun Discord kamu, kamu juga bisa memakai `/inviteinfo` di DM dan grup privat: balasannya lalu terlihat di percakapan. Perintah `inviteinfo` [bisa dipakai dengan awalan](../guides/prefix.md) (alias `ii`).
-:::
-
-## 🔐 Data kamu di server ini {#privacy}
-
-Perintah `/privacy` menampilkan apa yang disimpan RaidProtect di server kamu. Perintah ini terbuka untuk semua anggota dan balasannya hanya terlihat olehmu.
-
-Gunakan perintah: ```/privacy```
-
-- **Selalu**: konfigurasi yang dipilih di `/settings` (disimpan selama RaidProtect ada di server) dan sanksi (anggota, moderator, alasan, dan tanggal) untuk riwayat moderasi.
-- **Sesuai pengaturanmu**: pesan (30 menit, 24 jam di Premium, di memori, tidak pernah ditulis ke basis data) jika anti-spam, laporan, atau [cache pesan](#message-cache) aktif; laporan (pelapor, alasan, dan salinan pesan yang dilaporkan) jika diaktifkan.
-
-Balasannya mengarahkan ke kebijakan privasi kami, yang merinci durasi penyimpanan, pembagian data, dan hak-hakmu.
-
-## 🗂️ Cache pesan {#message-cache}
-
-Cache menyimpan **pesan terbaru di memori**, tidak pernah ditulis ke basis data: **30 menit** di versi gratis, **24 jam** di [Premium](/id/premium). Cache ini menyuplai perintah [`/snipe`](./moderation.mdx#snipe) dan bagian snipe dari `/modview`. Tanpanya, perintah-perintah itu tidak menemukan pesan yang dihapus.
-
-1. Jalankan [perintah `/settings`](../setup.md#settings).
-2. Buka tab “**Utilitas**”.
-3. Klik “**Aktifkan**” di samping “**Cache pesan**”.
-
-<Settings start="home:utilities" />
-
-:::info
-Cache pesan **nonaktif secara default**. Cache ini otomatis aktif, dan tidak bisa dimatikan, saat [anti-spam](./anti-spam.mdx) atau [laporan](./reports.md) aktif: fitur-fitur itu perlu membaca pesan. Tombolnya lalu tampil abu-abu.
-:::
-
-## 💬 Memberi masukan {#feedback}
-
-Perintah `/feedback` memungkinkan kamu **membagikan masukan, saran, atau laporan bug** langsung dari Discord, tanpa perlu bergabung ke server dukungan. Di server, perintah ini secara default meminta izin “**Kelola Pesan**”; perintah ini juga berfungsi di DM dengan RaidProtect.
-
-Gunakan perintah: ```/feedback```
-
-Pilih jenis masukan, lalu isi jendela yang terbuka:
-
-- **Saran**: kami mengarahkan kamu ke halaman saran.
-- **Laporkan bug**: pilih kategorinya (anti-spam, anti-raid, captcha, sanksi, Authentication Manager, konfigurasi, perintah, log, lainnya); laporanmu diteruskan ke tim kami.
-- **Masukan umum**: beri nilai pengalamanmu dari 1 sampai 5.
-- **Pujian**.
-
-## 🎮 Beranda RaidProtect {#activity-home}
-
-Tombol “**Launch**” RaidProtect membuka **beranda RaidProtect** di Activity Discord. Beranda ini berfungsi di server kamu, di DM dengan bot, dan dari RaidProtect yang ditambahkan ke akun Discord kamu. Tidak ada yang diposting di kanal.
-
-- **Demo**: perlindungan kami beraksi di kanal Discord mini (anti-spam, anti-raid, captcha, dan kanal jebakan [HoneyPot](./honeypot.md)).
-- **Mini-game**: Firewall, tempat kamu membela ikon server dari gelombang robot, Snek, Ban Hammer, dan Quick sort.
-- **Papan peringkat**: untuk setiap game, sepuluh pemain terbaik di server kamu dan di semua server, beserta peringkatmu.
-
-## 👤 Informasi pengguna {#userinfo}
-
-Perintah `/userinfo` memungkinkan kamu mendapatkan informasi terperinci tentang seorang pengguna.
-
-Gunakan perintah: ```/userinfo [user]```
-
-Ganti `[user]` dengan sebutan atau ID yang diinginkan.
-
-:::info
-Perintah `userinfo` [bisa dipakai dengan awalan](../guides/prefix.md) (alias `ui`). Jika kamu menambahkan RaidProtect ke akun Discord kamu, kamu juga bisa memakainya di DM dan grup privat.
-:::
-
-### 📋 Informasi yang ditampilkan {#displayed-userinfo}
+### Untuk semua pengguna Discord {#displayed-userinfo}
 
 - **Tanggal pembuatan akun** Discord
-- **Foto profil** pengguna
+- **Foto profil**
 - **Banner profil**
-- **Lencana profil**
-  - Lencana Nitro, Booster, Quest, dan Nama Pengguna Lama tidak ditampilkan.
+- **Lencana profil**, kecuali lencana Nitro, Booster, Quest, dan Nama Lama
 
+### Untuk anggota server kamu {#displayed-memberinfo}
 
-### 🎭 Informasi tentang anggota server {#displayed-memberinfo}
-
-Jika targetnya adalah anggota server, informasi tambahannya mencakup:
+Kartu juga menampilkan:
 
 - **Tanggal bergabung ke server**
 - **Nama panggilan di server**
 - **Jumlah peran** dan **daftar 6 peran pertama**
-- **Kategori izin** (hanya terlihat oleh moderator):
+- **Kategori izin** (hanya terlihat oleh moderator)
+- **Flag anggota** (hanya terlihat oleh moderator)
+
+**Kategori izin** merangkum apa yang bisa dilakukan anggota di server:
+
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="Animator" default>
@@ -282,7 +178,10 @@ Jika targetnya adalah anggota server, informasi tambahannya mencakup:
 </Tabs>
 </SeparatedBox>
 
-- **Flag anggota** (hanya terlihat oleh moderator):
+**Flag anggota** adalah indikasi dari Discord, ditampilkan sebagai ikon:
+
+<details>
+<summary>Lihat arti setiap flag anggota</summary>
 
 | **Flag**                                 | **Emoji**                                                                                                              | **Arti**                                                          |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -297,62 +196,151 @@ Jika targetnya adalah anggota server, informasi tambahannya mencakup:
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Pengguna dapat melewati verifikasi server.                        |
 | `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Akun ditandai sebagai spammer atau aktivitas tidak biasa terdeteksi. Lihat [Akun yang ditandai Discord](./spammer-flag.md). |
 
-## 🎨 Informasi peran {#roleinfo}
+</details>
 
-Perintah `/roleinfo` menampilkan kartu informasi sebuah peran di server, termasuk izin berbahaya yang diterimanya lewat penimpaan izin kanal, yang tidak pernah ditampilkan oleh daftar peran Discord.
+## <BotIcon name="Filter" />Mengeluarkan anggota tidak aktif {#prune}
 
-Gunakan perintah: ```/roleinfo [role]```
+Perintah ini mengeluarkan sekaligus anggota yang tidak online selama jangka waktu tertentu. Discord menyebutnya “memangkas” anggota.
 
-Balasannya bersifat ephemeral: hanya kamu yang melihatnya. Semua orang bisa menjalankan perintah ini, dengan batas 5 kartu per menit per anggota, tetapi sebagian isi kartu hanya untuk moderator (pemilik, atau anggota yang punya izin **Administrator**, izin pengelolaan, atau izin moderasi).
+<Command name="/prune [duration]" />
+
+Ganti `[duration]` dengan jumlah hari tidak aktif yang diinginkan, dari 1 sampai 30. Bot menampilkan menu tempat kamu bisa:
+
+- memilih durasi tidak aktif;
+- menyertakan atau mengecualikan peran;
+- melihat jumlah anggota yang terdampak sebelum konfirmasi.
+
+![Menu perintah /prune RaidProtect untuk memangkas anggota tidak aktif](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
+
+Teks konfirmasi menunjukkan siapa yang benar-benar akan dikeluarkan:
+
+| Mode | Tanpa peran terpilih | Dengan peran terpilih |
+|---|---|---|
+| **Sertakan** | Hanya anggota tidak aktif **tanpa peran apa pun** | Anggota tidak aktif yang **tidak punya peran lain** selain yang dipilih |
+| **Kecualikan** | Semua anggota tidak aktif, **apa pun perannya** | Anggota tidak aktif yang **tidak punya satu pun peran** yang dipilih |
+
+Hanya 100 peran terendah yang ditawarkan. Anggota yang punya peran lebih tinggi otomatis dikecualikan.
+
+:::info
+Perintah `/prune` hanya untuk administrator. Di server yang mewajibkan izin **Administrator** dari Discord untuk memangkas anggota (fitur komunitas), RaidProtect juga harus memilikinya.
+:::
+
+## <BotIcon name="Block" />Memblokir pengguna {#block}
+
+Ada pengguna yang menyalahgunakan laporan atau fitur RaidProtect lainnya? Kamu bisa melarangnya memakai fitur itu di server kamu. Saat memblokir atau membuka blokir, kamu memilih fitur yang terkait:
+
+| Tipe | Efek |
+|---|---|
+| **Semua interaksi** | Memblokir semua interaksi dengan bot |
+| **Laporan** | Pengguna tidak bisa lagi membuat [laporan](./reports.md) |
+| **Peran Tag** | Pengguna tidak bisa lagi menerima [peran tag](./tag-role.md) |
+
+### Memblokir pengguna {#block-add}
+
+<Command name="/block add [@user] [reason]" />
+
+### Membuka blokir pengguna {#block-remove}
+
+<Command name="/block remove [@user] [reason]" />
+
+### Menampilkan daftar pengguna yang diblokir {#block-list}
+
+<Command name="/block list" />
+
+## <BotIcon name="Discord" />Sanksi dari Discord {#discord-sanctions}
+
+Discord sendiri bisa menjatuhkan sanksi pada sebuah akun, dan mempublikasikannya untuk mematuhi [regulasi Eropa](https://transparency.dsa.ec.europa.eu/). Perintah ini menampilkan sanksi milik seorang pengguna.
+
+<Command name="/discord-sanctions [@user]" />
+
+Ganti `[@user]` dengan sebutan atau ID yang diinginkan. Perintah ini juga bisa diakses dengan klik kanan pada profil, lewat **`Aplikasi`** lalu **`Discord Sanctions`**.
+
+Tanpa pengguna, perintah menampilkan statistik keamanan global Discord selama 7 hari terakhir (tab “**Kategori**”, “**Deteksi**”, dan “**Penindakan**”).
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="Laporan ditemukan" default>
+
+![Laporan yang ditemukan oleh perintah /discord-sanctions RaidProtect](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="Tidak ada laporan ditemukan">
+
+![Balasan /discord-sanctions saat tidak ada laporan](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+Perintah ini menampilkan laporan yang dikeluarkan antara 22 Agustus 2024 dan 14 Agustus 2025. Informasi ini langsung dari Discord dan **tidak bisa diubah** oleh RaidProtect.
+:::
+
+### Informasi yang ditampilkan {#displayed-sanctions}
+
+Setiap laporan menampilkan **tanggal penerbitan**, **tipe konten**, **tipe sanksi**, dan **flag**-nya.
+
+**Tipe sanksi:**
+
+| **Sanksi**                               | **Emoji**                                                                                                              | **Arti**                                                          |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Konten yang diposting pengguna telah dihapus.                     |
+| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | Akun pengguna telah dibatasi.                                     |
+| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | Akun pengguna telah ditangguhkan.                                 |
+| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | Akun pengguna telah dihapus.                                      |
+
+**Flag sanksi:**
+
+| **Flag**                                 | **Emoji**                                                                                                              | **Arti**                                                          |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Sanksi dijatuhkan karena konten ilegal.                           |
+| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Sanksi dijatuhkan melalui deteksi otomatis.                       |
+
+## <BotIcon name="Sanctions" />Melihat sanksi sendiri {#my-sanctions}
+
+Setiap anggota bisa melihat sanksinya sendiri di server, sesuai [tingkat privasi](./sanctions.mdx#sanctions-privacy) yang diatur administrator.
+
+<Command name="/my-sanctions" />
+
+Jika fitur ini aktif, tombol “**Lihat sanksi saya**” pada [panel informasi](./display.mdx) membuka daftar yang sama.
+
+## <BotIcon name="Role" />Informasi peran {#roleinfo}
+
+Sebuah peran bisa mendapat izin berbahaya hanya di satu kanal, lewat penimpaan izin. Daftar peran Discord tidak pernah menunjukkannya, tetapi kartu RaidProtect menunjukkannya.
+
+<Command name="/roleinfo (@&role)" />
+
+Balasannya bersifat ephemeral: hanya kamu yang melihatnya. Siapa pun bisa menjalankan perintah ini, dibatasi 5 kartu per menit per anggota, tetapi sebagian kartu hanya untuk moderator (pemilik, atau anggota dengan izin **Administrator**, izin pengelolaan, atau izin moderasi).
 
 **Untuk semua orang:**
 
 - **Nama**, sebutan, dan ID, **ikon** atau emoji
 - **Tanggal pembuatan** dan **jumlah anggota** (tidak pernah daftar anggotanya)
 - **Warna** atau gradasi
-- **Posisi** di daftar peran, dengan keterangan “di atas RaidProtect” atau “di bawah RaidProtect”
+- **Posisi** dalam daftar peran, dengan keterangan “di atas RaidProtect” atau “di bawah RaidProtect”
 - **Asal**: peran dari bot, integrasi, boost, langganan, atau peran tertaut
 - **Ditampilkan terpisah** dan **Bisa di-mention**, hanya jika berlaku
 - **Izin berbahaya**: jumlahnya, dan jumlah kanal tempat peran memiliki penimpaan izin
 
 **Untuk moderator, ditambah:**
 
-- **Peringatan** di bagian atas kartu: **pengaturan rusak** (peran dipakai oleh modul RaidProtect tetapi posisinya di atas peran RaidProtect, sehingga RaidProtect tidak bisa memberikan maupun mencabutnya), peran **di atas RaidProtect** (RaidProtect tidak bisa memberi sanksi kepada anggota yang memilikinya), peran yang **bisa di-mention semua orang**.
+- **Peringatan** di bagian atas kartu:
+  - **pengaturan rusak**: peran dipakai oleh modul RaidProtect tetapi berada di atas peran RaidProtect, sehingga RaidProtect tidak bisa memberikan atau mencabutnya;
+  - peran **di atas RaidProtect**: RaidProtect tidak bisa menjatuhkan sanksi pada anggota yang memilikinya;
+  - peran yang **bisa di-mention oleh semua orang**.
 - Rincian **izin berbahaya** dan **izin lainnya**.
-- **Penimpaan izin kanal**: 3 yang pertama, dengan yang memberikan izin berbahaya di urutan teratas, lalu tombol “**Lihat N penimpaan izin**” yang mengirim daftar lengkapnya.
+- **Penimpaan izin kanal**: 3 yang pertama, dengan yang memberi izin berbahaya di urutan teratas, lalu tombol “**Lihat N penimpaan izin**” yang mengirim daftar lengkapnya.
 - **Dipakai oleh RaidProtect**: pengaturan yang memakai peran ini (captcha, peran otomatis, peran bot, jail, mute, Peran Tag, peran bertugas, peran tepercaya untuk laporan, peran yang diabaikan, dan sebagainya), dengan tautan ke masing-masing, maksimal 10 baris.
 
-:::info
-Perintah `roleinfo` [bisa dipakai dengan awalan](../guides/prefix.md) (alias `ri`), hanya di server. [Log](./logs.md#families) yang terkait dengan peran memiliki tombol “**Peran**” yang membuka kartu ini, dengan batas 10 pembukaan per menit per anggota.
-:::
+Perintah `roleinfo` juga [bisa dipakai lewat prefiks](../guides/prefix.md) (alias `ri`), hanya di server. [Log](./logs.md#families) yang terkait dengan peran punya tombol “**Peran**” yang membuka kartu ini, dibatasi 10 pembukaan per menit per anggota.
 
-## 📺 Informasi kanal {#channel-info}
-
-Perintah `/channel info` menampilkan kartu informasi sebuah kanal: siapa yang bisa melihatnya, penimpaan izin tiap peran, dan modul RaidProtect yang memakainya.
-
-Gunakan perintah: ```/channel info [#channel]```
-
-Tanpa kanal, kartu yang tampil adalah kartu kanal tempat kamu menjalankan perintah. Balasannya bersifat ephemeral. Seperti perintah `/channel` lainnya, perintah ini secara default meminta izin **Kelola Kanal**, dan dibatasi 5 kartu per menit per anggota.
-
-Kartu ini menampilkan:
-
-- **Identitas kanal**: tipe (teks, suara, pengumuman, forum, media, panggung, kategori, atau utas), kategori atau kanal induk, tanggal pembuatan, topik, mode lambat, dan menurut tipenya batas anggota, bitrate, wilayah, tag, jumlah pesan, atau pengarsipan utas. Pengaturan yang nonaktif tidak ditampilkan.
-- **Diarsipkan**, **Dikunci**, **Dibatasi usia**, dan **Disinkronkan dengan kategori**, hanya jika berlaku.
-- **Akses**: terlihat oleh semua anggota atau privat, lalu penimpaan izin peran (izin berbahaya dicetak tebal), 3 yang pertama dan tombol “**Lihat N penimpaan izin**” untuk sisanya. Penimpaan izin anggota hanya dihitung.
-- **Peringatan**: **pengaturan rusak** jika RaidProtect memakai kanal tanpa bisa melihat atau menulis di dalamnya, dan peringatan jika **@everyone** memiliki izin berbahaya di kanal tersebut.
-- **Dipakai oleh RaidProtect**: pengaturan yang memakai kanal (captcha, log, selamat datang, laporan, HoneyPot, DISCON, dan sebagainya), serta [`/lock`](./channel-lock.md#lock) atau [`/slowmode`](./moderation.mdx#slowmode) yang sedang berjalan.
-
-:::info
-Kanal yang tidak bisa kamu lihat, kanal dari server lain, dan kanal yang sudah dihapus mendapat balasan yang sama: RaidProtect tidak mengungkapkan bahwa sebuah kanal privat ada. Utas privat hanya untuk moderator. [Log](./logs.md#families) yang terkait dengan kanal atau utas memiliki tombol “**Kanal**” yang membuka kartu ini, dengan batas 10 pembukaan per menit per anggota.
-:::
-
-## 😀 Emoji server {#emojis}
+## <BotIcon name="Emoji" />Emoji server {#emojis}
 
 Perintah `/emojis` menampilkan kartu informasi sebuah emoji dan mengatur peran mana yang boleh memakainya. Perintah ini mengikuti izin default Discord, **Kelola Ekspresi**, yang bisa kamu sesuaikan di Integrasi server. Balasannya bersifat ephemeral.
 
 ### Kartu emoji {#emojis-info}
 
-Gunakan perintah: ```/emojis info (emoji)```
+<Command name="/emojis info (emoji)" />
 
 Ganti `(emoji)` dengan emoji server (disarankan saat mengetik), namanya, ID-nya, atau tempel langsung sebuah emoji. Kartu ini menampilkan:
 
@@ -363,76 +351,135 @@ Ganti `(emoji)` dengan emoji server (disarankan saat mengetik), namanya, ID-nya,
 - Peringatan jika emoji **tidak tersedia**, karena server kehilangan level boost yang memberi slotnya.
 - Tombol “**Buka gambar**” dan “**Kelola akses**”, yang terakhir membuka `/emojis roles`.
 
-Emoji yang ditempel dari server lain mendapat kartu ringkas, dan emoji default Discord mendapat kartunya sendiri. Perintah ini dibatasi 5 penggunaan per menit per anggota; tombol “**Emoji**” pada log, 10 pembukaan per menit.
+Emoji yang ditempel dari server lain mendapat kartu singkat, dan emoji bawaan Discord punya kartunya sendiri. Perintah ini dibatasi 5 penggunaan per menit per anggota.
 
-### Peran sebuah emoji {#emojis-roles}
+[Log](./logs.md#families) yang terkait dengan emoji punya tombol “**Emoji**” yang membuka kartunya, dibatasi 10 pembukaan per menit.
 
-Gunakan perintah: ```/emojis roles (emoji)```
+### Mengkhususkan emoji untuk peran tertentu {#emojis-roles}
 
-Discord memungkinkan kamu mengkhususkan emoji kustom untuk peran tertentu, tetapi tanpa antarmuka untuk melakukannya. Dengan `/emojis roles`:
+Discord memungkinkan emoji kustom dikhususkan untuk peran tertentu, tetapi tidak punya layar untuk mengaturnya. Perintah ini menyediakannya.
+
+<Command name="/emojis roles (emoji)" />
 
 1. Di “**Siapa yang bisa memakainya**”, pilih “**Hanya peran ini**” atau “**Semua kecuali peran ini**”.
 2. Pilih perannya.
 3. Klik “**Simpan**”, yang aktif begitu pilihan berubah.
 
-Dengan “**Semua kecuali peran ini**”, RaidProtect memberi akses ke semua peran lain di server: anggota yang juga memiliki peran lain tetap punya akses, dan anggota tanpa peran apa pun kehilangannya. Jika tidak ada peran yang dipilih, semua orang bisa memakai emoji itu. Perintah ini dibatasi 5 penggunaan per menit per anggota, dan pendaftaran 3 per menit.
+Dengan “**Semua kecuali peran ini**”, RaidProtect memberi akses ke semua peran lain di server: anggota yang juga punya peran lain tetap punya akses, dan anggota tanpa peran apa pun kehilangannya. Tanpa peran terpilih, semua orang bisa memakai emoji.
+
+Perintah ini dibatasi 5 penggunaan per menit per anggota, dan penyimpanan 3 kali per menit.
 
 :::info
-Kamu membutuhkan izin **Kelola Ekspresi**, begitu juga RaidProtect. Emoji yang dikelola oleh integrasi (misalnya Twitch) tidak bisa dikhususkan: Discord tidak mengizinkannya. [Log](./logs.md#families) yang terkait dengan emoji memiliki tombol “**Emoji**” yang membuka kartunya.
+Kamu membutuhkan izin **Kelola Ekspresi**, begitu juga RaidProtect. Emoji yang dikelola integrasi (misalnya Twitch) tidak bisa dikhususkan: Discord tidak mengizinkannya.
 :::
 
-## ⚖️ Sanksi Discord {#discord-sanctions}
+## <BotIcon name="Info" />Informasi server {#serverinfo}
 
-Perintah `/discord-sanctions` memungkinkan kamu melihat **sanksi yang dijatuhkan oleh Discord** terhadap seorang pengguna, sesuai [regulasi Eropa](https://transparency.dsa.ec.europa.eu/).
+Kartu server tempat kamu berada: nama, pemilik, tanggal pembuatan, jumlah anggota, level boost, fitur yang aktif, dan lain-lain.
 
-Gunakan perintah: ```/discord-sanctions [@user]```
+<Command name="/serverinfo" />
 
-Ganti `[@user]` dengan sebutan atau ID yang diinginkan. Perintah ini juga bisa diakses dengan klik kanan pada profil, lewat **`Aplikasi`** lalu **`Discord Sanctions`**. Tanpa pengguna, perintah ini menampilkan statistik keamanan global Discord selama 7 hari terakhir (tab “**Kategori**”, “**Deteksi**”, dan “**Penindakan**”).
+Perintah `serverinfo` juga [bisa dipakai lewat prefiks](../guides/prefix.md) (alias `ginfo`). Perintah ini hanya berfungsi di server yang memasang RaidProtect.
 
-### 📋 Informasi yang ditampilkan {#displayed-sanctions}
+## <BotIcon name="Invite" />Informasi undangan {#inviteinfo}
 
-- **Jenis sanksi**:
+Kemitraan, iklan, atau tautan yang diterima lewat DM? Analisis undangannya sebelum mengkliknya.
 
-| **Sanksi**                               | **Emoji**                                                                                                              | **Arti**                                                          |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Konten yang diposting pengguna telah dihapus.                     |
-| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | Akun pengguna telah dibatasi.                                     |
-| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | Akun pengguna telah ditangguhkan.                                 |
-| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | Akun pengguna telah dihapus.                                      |
+<Command name="/inviteinfo (invite)" />
 
-- **Tanggal penjatuhan**
-- **Jenis konten**
-- **Flag sanksi**:
+Ganti `(invite)` dengan kode atau tautan undangan (misalnya `discord.gg/raidprotect`).
 
-| **Flag**                                 | **Emoji**                                                                                                              | **Arti**                                                          |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Sanksi dijatuhkan karena konten ilegal.                           |
-| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Sanksi dijatuhkan melalui deteksi otomatis.                       |
+Untuk undangan server, kami menampilkan antara lain:
 
-<SeparatedBox>
-<Tabs>
-  <TabItem value="reports-found" label="Laporan ditemukan" default>
+- **Server**: nama, lencana dan tag, ID, jumlah anggota dan anggota online, tingkat verifikasi, level dan boost.
+- **Undangan**: kanal tujuan (teks, suara, atau panggung), pembuatnya, jumlah penggunaan, tanggal kedaluwarsa, dan peran yang diberikan saat bergabung.
+- **Tema dan game** yang ditonjolkan server (game bisa diklik).
+- **Profil aktivitas**: jam ramai dan sepi, serta keteraturannya.
+- Tombol “**Gabung ke server**”.
 
-![Tangkapan layar Sanksi Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+Undangan teman, grup privat, aktivitas, dan siaran langsung juga dikenali. Untuk undangan server kamu sendiri, lihat [`/invites`](./invites.md).
 
-  </TabItem>
-  <TabItem value="reports-not-found" label="Tidak ada laporan ditemukan">
+Di server, balasannya bersifat ephemeral. Jika kamu menambahkan RaidProtect ke akun Discord kamu, kamu juga bisa memakai `/inviteinfo` di DM dan grup privat: balasannya lalu terlihat di percakapan. Perintah `inviteinfo` [bisa dipakai lewat prefiks](../guides/prefix.md) (alias `ii`).
 
-![Tangkapan layar Sanksi Discord tanpa laporan](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+## <BotIcon name="Time" />Cache pesan {#message-cache}
 
-  </TabItem>
-</Tabs>
-</SeparatedBox>
+Untuk menemukan pesan yang dihapus, RaidProtect harus sudah menyimpannya sebelum dihapus. Cache pesan menyimpan **pesan terbaru di memori**, tidak pernah ditulis ke database: **30 menit** di versi gratis, **24 jam** di <PremiumTag />. Tanpanya, perintah [`/snipe`](./moderation.mdx#snipe) dan bagian snipe di `/modview` tidak menemukan pesan apa pun.
 
-:::note
-Perintah ini memungkinkan kamu melihat laporan yang dikeluarkan antara 22 Agustus 2024 dan 14 Agustus 2025. Informasi ini disediakan langsung oleh Discord dan **tidak bisa diubah** oleh RaidProtect.
-:::
+1. Jalankan [perintah `/settings`](../setup.md#settings).
+2. Buka tab “**Utilitas**”.
+3. Klik “**Aktifkan**” di samping “**Cache pesan**”.
+
+<Settings start="home:utilities" />
+
+Cache pesan **nonaktif secara default**. Cache ini otomatis aktif, dan tidak bisa dimatikan, saat [anti-spam](./anti-spam.mdx) atau [laporan](./reports.md) aktif: fitur-fitur itu perlu membaca pesan. Tombolnya lalu tampil abu-abu.
+
+## <BotIcon name="Display" />Panel informasi {#display}
+
+<FeatureCard icon="Display" to="/docs/features/display">
+
+Publikasikan panel bertombol di kanal kamu: `/display public` untuk anggota, `/display staff` untuk tim kamu.
+
+</FeatureCard>
+
+## <BotIcon name="Key" />Data kamu di server ini {#privacy}
+
+Setiap anggota bisa melihat apa yang disimpan RaidProtect di server. Balasannya hanya terlihat oleh kamu.
+
+<Command name="/privacy" />
+
+- **Selalu**: konfigurasi yang dipilih di `/settings` (disimpan selama RaidProtect ada di server) dan sanksi (anggota, moderator, alasan, dan tanggal) untuk riwayat moderasi.
+- **Sesuai pengaturan kamu**:
+  - pesan, jika anti-spam, laporan, atau [cache pesan](#message-cache) aktif: 30 menit, 24 jam di Premium, di memori, tidak pernah ditulis ke database;
+  - laporan (pembuat, alasan, dan salinan pesan yang dilaporkan), jika diaktifkan.
+
+Balasannya mengarahkan ke kebijakan privasi kami, yang merinci durasi penyimpanan, pembagian data, dan hak-hakmu.
+
+## <BotIcon name="Support" />Memberi masukan {#feedback}
+
+Bagikan masukan, saran, atau bug langsung dari Discord, tanpa bergabung ke server dukungan.
+
+<Command name="/feedback" />
+
+Perintah ini juga berfungsi di DM dengan RaidProtect. Pilih jenis masukan, lalu isi jendela yang terbuka:
+
+- **Saran**: kami mengarahkan kamu ke halaman saran.
+- **Laporkan bug**: pilih kategori (anti-spam, anti-raid, captcha, sanksi, Authentication Manager, konfigurasi, perintah, log, lainnya); laporanmu diteruskan ke tim kami.
+- **Masukan umum**: nilai pengalamanmu dari 1 sampai 5.
+- **Pujian**.
+
+## <BotIcon name="Activity" />Beranda RaidProtect {#activity-home}
+
+Tombol “**Launch**” RaidProtect membuka **beranda RaidProtect** di Activity Discord. Beranda ini berfungsi di server kamu, di DM dengan bot, dan dari RaidProtect yang ditambahkan ke akun Discord kamu. Tidak ada yang diposting di kanal.
+
+- **Demo**: perlindungan kami beraksi di kanal Discord mini (anti-spam, anti-raid, captcha, dan kanal jebakan [HoneyPot](./honeypot.md)).
+- **Mini-game**: Firewall, tempat kamu membela ikon server dari gelombang robot, Snek, Ban Hammer, dan Sortir Cepat.
+- **Papan peringkat**: untuk setiap game, sepuluh pemain terbaik di server kamu dan di semua server, beserta posisimu.
 
 ## Pertanyaan umum {#faq}
 
-### Mengapa `/snipe` tidak menemukan pesan apa pun?
+### Bagaimana cara mengeluarkan anggota tidak aktif dari server Discord?
 
-`/snipe` membaca pesan yang disimpan di memori selama 30 menit (24 jam dengan [Premium](/id/premium)). Aktifkan [cache pesan](#message-cache) di tab Utilitas pada `/settings`, atau aktifkan anti-spam atau laporan, yang mengaktifkannya secara otomatis.
+Jalankan `/prune`, pilih durasi tidak aktif 1 sampai 30 hari, lalu peran yang disertakan atau dikecualikan. RaidProtect menampilkan jumlah anggota yang terdampak sebelum meminta konfirmasi.
+
+### Siapa yang bisa memakai `/prune`?
+
+Secara default hanya administrator. Pratinjau menunjukkan jumlah anggota yang terdampak sebelum pengeluaran apa pun.
+
+### Bagaimana cara menduplikasi kategori di Discord?
+
+Discord tidak mengizinkannya, tetapi RaidProtect bisa: jalankan `/channel duplicate` dengan sebutan atau [ID](../guides/id.mdx) kategori. Nama, izin, dan pengaturannya disalin.
+
+### Bagaimana cara menghapus semua pesan di kanal Discord?
+
+Jalankan `/channel clear`: kanal dihapus lalu dibuat ulang persis sama, tanpa pesannya. Ini permanen, dan webhook kanal ikut hilang. Untuk menghapus sebagian pesan saja, pakai [`/clear`](./moderation.mdx#clear).
+
+### Bagaimana cara melihat tanggal pembuatan akun Discord?
+
+Jalankan `/userinfo` dengan sebutan atau [ID](../guides/id.mdx) akun. Kartu menampilkan tanggal pembuatannya, dan tanggal bergabung jika dia anggota server kamu.
+
+### Mengapa `/snipe` tidak menemukan pesan?
+
+`/snipe` membaca pesan yang disimpan di memori selama 30 menit (24 jam di [Premium](/premium)). Aktifkan [cache pesan](#message-cache) di tab Utilitas pada `/settings`, atau aktifkan anti-spam atau laporan, yang otomatis mengaktifkannya.
 
 ### Bagaimana cara memeriksa undangan Discord sebelum bergabung ke server?
 
@@ -440,8 +487,4 @@ Gunakan `/inviteinfo` dengan kode atau tautan undangan: kami menampilkan server,
 
 ### Apa yang disimpan RaidProtect di server saya?
 
-Perintah `/privacy` merincinya: konfigurasi dan sanksi secara permanen, dan sesuai pengaturanmu pesan di memori (30 menit, 24 jam di Premium) serta laporan.
-
-### Siapa yang bisa memakai `/prune`?
-
-Secara default hanya administrator. Pratinjau menunjukkan jumlah anggota yang terdampak sebelum pengeluaran apa pun.
+Perintah `/privacy` merincinya: konfigurasi dan sanksi disimpan secara permanen, dan sesuai pengaturan kamu, pesan di memori (30 menit, 24 jam di Premium) serta laporan.

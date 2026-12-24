@@ -1,6 +1,7 @@
 ---
-title: Araçlar
-description: "Discord sunucunuzun günlük yönetimini kolaylaştırmak için RaidProtect'in yardımcı komutlarını keşfedin."
+title: "Discord faydalı komutlar: userinfo, prune, kanal kopyalama"
+sidebar_label: Araçlar
+description: "Discord sunucunuzu yönetmek için RaidProtect komutları: kanalı kopyalama, etkin olmayanları atma, üye veya rol kartını görme."
 ---
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
@@ -9,42 +10,57 @@ import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Sunucunuzun yönetimini basitleştirmek için ek özellikler. 🔧
+Bir kategoriyi kopyalamak, etkin olmayan üyeleri atmak, bir kanalı kimlerin görebildiğini öğrenmek ya da bir daveti doğrulamak: RaidProtect'in bu komutları, bunları Discord sunucunuzda elle yapmaktan sizi kurtarır.
 
-Captcha, anti-spam veya anti-raid gibi ana özelliklere ek olarak RaidProtect, sunucunuzun yönetimini daha da akıcı hale getirebilecek birkaç ikincil araç sunar.
+| Şunu yapmak istiyorsanız… | Komut |
+|---|---|
+| Bir kanalı veya kategoriyi kopyalamak | [`/channel duplicate`](#channel-duplicate) |
+| Bir kanalın tüm mesajlarını silmek | [`/channel clear`](#channel-clear) |
+| Bir kanala kimlerin eriştiğini öğrenmek | [`/channel info`](#channel-info) |
+| Bir kullanıcının kartını görmek | [`/userinfo`](#userinfo) |
+| Etkin olmayan üyeleri atmak | [`/prune`](#prune) |
+| Birinin RaidProtect'i kullanmasını engellemek | [`/block add`](#block) |
+| Discord'un bir hesaba verdiği yaptırımları görmek | [`/discord-sanctions`](#discord-sanctions) |
+| Kendi yaptırımlarınızı görüntülemek | [`/yaptirimlarim`](#my-sanctions) |
+| Bir rolün tehlikeli izinlerini tespit etmek | [`/roleinfo`](#roleinfo) |
+| Bir emojiyi belirli rollere ayırmak | [`/emojis roles`](#emojis-roles) |
+| Sunucu bilgilerini görmek | [`/serverinfo`](#serverinfo) |
+| Tıklamadan önce bir daveti doğrulamak | [`/inviteinfo`](#inviteinfo) |
+| Hangi verileri sakladığımızı öğrenmek | [`/privacy`](#privacy) |
+| Görüş bildirmek veya hata bildirmek | [`/feedback`](#feedback) |
 
-## 📋 Bir kanalı çoğaltma {#channel-duplicate}
+Bu sayfa ayrıca `/snipe` için gerekli olan [mesaj önbelleğini](#message-cache) ve [RaidProtect ana sayfasındaki mini oyunları](#activity-home) da tanıtır.
 
-`/channel duplicate` komutu, bir kanalı tüm ayarları, izinleri ve yapılandırmalarıyla eksiksiz biçimde çoğaltmanızı sağlar. Böylece Discord'un **kategorileri** ve forum kanallarının etiketleri gibi **bazı özel ayarları** çoğaltmaya izin vermeyen yerel işlevini aşar.
+## <BotIcon name="LogChannelTextCreated" />Bir kanalı kopyalama {#channel-duplicate}
 
-Şu komutu kullanın: ```/channel duplicate (#channel)```
+Discord **kategorileri** ve forum kanallarının etiketleri gibi **bazı ayarları** kopyalamaya izin vermez. Bu komut kanalı eksiksiz kopyalar.
+
+<Command name="/channel duplicate (#channel)" />
 
 `(#channel)` yerine çoğaltılacak kanalın etiketini veya [kimliğini](../guides/id.mdx) yazın.
 
-### 🎯 Özellikler {#duplicate-features}
+### Kopyalananlar {#duplicate-features}
 
-Bu komut aşağıdaki öğelerin tamamını çoğaltır:
+- Kanalın **adı**
+- Rollerin ve kullanıcıların **izinleri**
+- Kanalın **türü** (metin, ses, forum vb.)
+- Kanal türüne **özgü ayarlar**
+- Varsa kategorideki **konumu**
 
-- **Kanalın adı**
-- **İzinler** (roller ve kullanıcılar)
-- **Kanal türü** (metin, ses, forum vb.)
-- Kanal türüne göre **özel ayarlar**
-- Kategorideki **konum** (varsa)
+### RaidProtect bu kanalı zaten kullanıyorsa {#duplicate-config}
 
-### ⚙️ RaidProtect yapılandırmaları {#duplicate-config}
+Kanal bir RaidProtect ayarı için kullanılıyorsa bot size şunu sunar:
 
-RaidProtect'in dahili yapılandırmalarına sahip bir kanalı çoğalttığınızda bot size otomatik olarak şunları önerir:
+- yeni kanalı kullanmak için mevcut yapılandırmayı **değiştirmek**;
+- iki kanalı da yapılandırılmış tutmak için yapılandırmayı **çoğaltmak**.
 
-- Yeni kanalı kullanmak için mevcut yapılandırmayı **Değiştir**
-- İki kanalı da yapılandırılmış tutmak için yapılandırmayı **Çoğalt**
+Örneğin log kanalını çoğaltırsanız logların yeni kanala geçmesini mi, yoksa iki kanalın da yapılandırılmış kalmasını mı istediğinizi seçersiniz.
 
-**Örnek**: Log kanalını çoğaltırsanız RaidProtect, yeni kanalın log kanalı olması için yapılandırmayı güncellemeyi veya tercihinize göre iki kanalı da yapılandırılmış tutmayı önerir.
+## <BotIcon name="Refresh" />Bir kanalı silip yeniden oluşturma {#channel-clear}
 
-## 🗑️ Bir kanalı silip yeniden oluşturma {#channel-clear}
+Bu komut bir kanalı siler ve ayarları, izinleri ve RaidProtect yapılandırmalarıyla birlikte aynen yeniden oluşturur.
 
-`/channel clear` komutu, bir kanalı silmenizi ve ayarlarını, izinlerini ve RaidProtect yapılandırmalarını koruyarak aynısını yeniden oluşturmanızı sağlar.
-
-Şu komutu kullanın: ```/channel clear (#channel)```
+<Command name="/channel clear (#channel)" />
 
 `(#channel)` yerine yeniden oluşturulacak kanalın etiketini veya [kimliğini](../guides/id.mdx) yazın.
 
@@ -52,180 +68,60 @@ RaidProtect'in dahili yapılandırmalarına sahip bir kanalı çoğalttığını
 Kanalın mesajları ve webhook'ları kalıcı olarak silinecektir. Yürütmeden önce sizden onay istenecektir.
 :::
 
-## 🧹 Üyeleri çıkarma {#prune}
+## <BotIcon name="ChannelText" />Bir kanalın bilgileri {#channel-info}
 
-`/prune` komutu, etkileşimli bir menü aracılığıyla sunucunuzdaki etkin olmayan üyeleri atmanızı sağlar.
+Kanal kartı, kanalı kimlerin görebildiğini, her rolün geçersiz kılmalarını (kanala özgü izinlerini) ve kanalı kullanan RaidProtect modüllerini gösterir.
 
-Şu komutu kullanın: ```/prune [duration]```
+<Command name="/channel info [#channel]" />
 
-`[duration]` yerine istediğiniz etkinsizlik gün sayısını yazın, 1 ile 30 arasında. Bot, şunları yapmanızı sağlayan etkileşimli bir menü gösterir:
-- Etkinsizlik süresini seçmek
-- Belirli rolleri dahil etmek veya hariç tutmak
-- Onaydan önce etkilenen üye sayısını görmek
+Kanal belirtmezseniz kart, komutu yazdığınız kanala aittir. Yanıt geçicidir: yalnızca siz görürsünüz. Komut, üye başına dakikada 5 kartla sınırlıdır.
 
-Onay metni, kimin gerçekten gideceğini belirtir:
+Kart şunları gösterir:
 
-| Mod | Seçili rol yokken | Roller seçiliyken |
-|---|---|---|
-| **Dahil et** | Yalnızca **hiçbir rolü olmayan** etkin olmayan üyeler | Seçilenler **dışında hiçbir rolü olmayan** etkin olmayan üyeler |
-| **Hariç tut** | **Rolleri ne olursa olsun** tüm etkin olmayan üyeler | Seçilen rollerin **hiçbirine sahip olmayan** etkin olmayan üyeler |
+- **Kanalın kimliği**: tür (metin, ses, duyuru, forum, medya, sahne, kategori veya alt başlık), kategori veya üst kanal, oluşturulma tarihi, konu, yavaş mod ve türe göre üye sınırı, bit hızı, bölge, etiketler, mesaj sayısı veya bir alt başlığın arşivlenmesi. Devre dışı bir ayar gösterilmez.
+- **Arşivlenmiş**, **Kilitli**, **Yaş sınırlı** ve **Kategoriyle eşitlenmiş**, yalnızca durum buysa.
+- **Erişim**: tüm üyelere görünür veya özel, ardından rollerin geçersiz kılmaları (tehlikeli izinler kalın yazılır), ilk 3 tanesi ve kalanlar için “**N geçersiz kılmanın tümünü gör**” düğmesi. Üyelerin geçersiz kılmaları yalnızca sayılır.
+- **Uyarılar**: RaidProtect kanalı göremeden veya ona yazamadan kullandığında **bozuk bir ayar**, ve `@everyone` kanalda tehlikeli bir izne sahip olduğunda bir uyarı.
+- **RaidProtect tarafından kullanılıyor**: kanalı kullanan ayarlar (captcha, loglar, karşılama, bildirimler, HoneyPot, DISCON…) ve devam eden bir [`/lock`](./channel-lock.md#lock) veya [`/slowmode`](./moderation.mdx#slowmode).
 
-:::info
-`/prune` komutu yöneticilere ayrılmıştır. Yalnızca en alttaki 100 rol önerilir; daha yüksek bir role sahip üyeler baştan hariç tutulur. Discord'un üyeleri çıkarmak için **Yönetici** iznini zorunlu kıldığı bir sunucuda (topluluk özelliği) RaidProtect'in de buna sahip olması gerekir.
-:::
-
-![prune komutunun ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
-
-## 🚫 Kullanıcıları engelleme {#block}
-
-`/block` komutu, bir kullanıcının sunucunuzda RaidProtect'in bazı özelliklerini kullanmasını engellemenizi sağlar (örneğin bildirim göndermek veya etiket rolünü almak).
-
-Engelleme veya engel kaldırma sırasında RaidProtect, ilgili özellikleri seçmenizi önerir:
-
-| Tür | Etki |
-|---|---|
-| **Tüm etkileşimler** | Botla tüm etkileşimleri engeller |
-| **Bildirimler** | Kullanıcı artık [bildirim](./reports.md) yapamaz |
-| **Etiket Rolü** | Kullanıcı artık [etiket rolünü](./tag-role.md) alamaz |
-
-### Bir kullanıcıyı engelleme {#block-add}
-
-Şu komutu kullanın: ```/block add [@user] [sebep]```
-
-### Bir kullanıcının engelini kaldırma {#block-remove}
-
-Şu komutu kullanın: ```/block remove [@user] [sebep]```
-
-### Engellenen kullanıcıları listeleme {#block-list}
-
-Şu komutu kullanın: ```/block list```
-
-## 📢 Bilgi panelleri {#display}
-
-Bilgi panelleri hakkında daha fazla bilgi için [bilgi panellerine ayrılmış sayfaya](./display.mdx) bakın; `/display public` ve [`/display staff`](./display.mdx#staff) komutları orada anlatılır.
-
-## 📜 Yaptırımlarım {#my-sanctions}
-
-`/yaptirimlarim` komutu, üyelerin sunucudaki kendi yaptırımlarını, yöneticilerin yapılandırdığı [gizlilik düzeyine](./sanctions.mdx#sanctions-privacy) göre görüntülemesini sağlar.
-
-Şu komutu kullanın: ```/yaptirimlarim```
+Bir kanala veya alt başlığa bağlı [loglarda](./logs.md#families), bu kartı açan bir “**Kanal**” düğmesi bulunur; üye başına dakikada 10 açılışla sınırlıdır.
 
 :::info
-Bu komuta, özellik etkinse [bilgi panellerindeki](./display.mdx) **Yaptırımlarımı görüntüle** düğmesiyle de erişilebilir.
+Göremediğiniz bir kanal, başka bir sunucudaki kanal ve silinmiş bir kanal aynı yanıtı alır: RaidProtect özel bir kanalın var olduğunu açığa çıkarmaz. Özel alt başlıklar moderatörlere ayrılmıştır.
 :::
 
-## 🏠 Sunucu bilgileri {#serverinfo}
+## <BotIcon name="LogUserInfo" />Bir kullanıcının bilgileri {#userinfo}
 
-`/serverinfo` komutu, **geçerli sunucunun bilgilerini** gösterir: ad, sahibi, oluşturulma tarihi, üye sayısı, boost seviyesi, etkin özellikler vb.
+Bir hesap size şüpheli mi geliyor? Kartı, oluşturulma tarihini ve hesap sunucunuzdaysa katılma tarihini ve rollerini verir.
 
-Şu komutu kullanın: ```/serverinfo```
+<Command name="/userinfo [user]" />
 
-:::info
-`serverinfo` komutu [ön ekle kullanılabilir](../guides/prefix.md) (takma ad `ginfo`). Yalnızca RaidProtect'in kurulu olduğu bir sunucuda çalışır.
-:::
+`[user]` yerine istediğiniz kullanıcının etiketini veya [kimliğini](../guides/id.mdx) yazın. `userinfo` komutu [önekle de kullanılabilir](../guides/prefix.md) (takma ad: `ui`). RaidProtect'i Discord hesabınıza eklerseniz bunu DM'de ve özel gruplarda da kullanabilirsiniz.
 
-## 🔗 Bir davetin bilgileri {#inviteinfo}
-
-`/inviteinfo` komutu, siz tıklamadan önce bir Discord davetini analiz eder: bir ortaklığı, bir reklamı veya DM ile alınan bir bağlantıyı doğrulamak için yararlıdır.
-
-Şu komutu kullanın: ```/inviteinfo (invite)```
-
-`(invite)` yerine davetin kodunu veya bağlantısını yazın (örn. `discord.gg/raidprotect`).
-
-Bir sunucu daveti için özellikle şunları gösteririz:
-
-- **Sunucu**: ad, rozet ve etiket, kimlik, üye ve çevrimiçi üye sayısı, doğrulama düzeyi, seviye ve boostlar.
-- **Davet**: hedef kanal (metin, ses veya konferans), oluşturan, kullanım sayısı, sona erme tarihi, katılımda verilen roller.
-- Sunucunun öne çıkardığı **temalar ve oyunlar** (oyunlar tıklanabilir).
-- **Bir etkinlik profili**: yoğun ve sakin saatler, düzenlilik.
-- Bir “**Sunucuya katıl**” düğmesi.
-
-Arkadaş, özel grup, etkinlik ve canlı yayın davetleri de tanınır. Kendi sunucunuzun davetleri için [`/invites`](./invites.md) sayfasına bakın.
-
-:::info
-Bir sunucuda yanıt geçicidir ve komut varsayılan olarak “**Mesajları Yönet**” iznini gerektirir. RaidProtect'i Discord hesabınıza eklerseniz `/inviteinfo` komutunu DM'de ve özel gruplarda da kullanabilirsiniz: yanıt bu durumda konuşmada görünür. `inviteinfo` komutu [ön ekle kullanılabilir](../guides/prefix.md) (takma ad `ii`).
-:::
-
-## 🔐 Bu sunucudaki verileriniz {#privacy}
-
-`/privacy` komutu, RaidProtect'in sunucunuzda neleri sakladığını gösterir. Tüm üyelere açıktır ve yanıt yalnızca sizin tarafınızdan görülebilir.
-
-Şu komutu kullanın: ```/privacy```
-
-- **Her zaman**: `/settings` içinde seçilen yapılandırma (RaidProtect sunucuda olduğu sürece saklanır) ve moderasyon geçmişi için yaptırımlar (üye, moderatör, sebep ve tarihler).
-- **Ayarlarınıza göre**: anti-spam, bildirimler veya [mesaj önbelleği](#message-cache) etkinse mesajlar (30 dakika, Premium'da 24 saat, bellekte, asla veritabanına yazılmaz); etkinse bildirimler (yazar, sebep ve bildirilen mesajın kopyası).
-
-Yanıt, süreleri, paylaşımı ve haklarınızı ayrıntılandıran gizlilik politikamıza yönlendirir.
-
-## 🗂️ Mesaj önbelleği {#message-cache}
-
-Önbellek, **son mesajları bellekte** tutar, asla veritabanına yazılmaz: ücretsiz sürümde **30 dakika**, [Premium](/tr/premium)'da **24 saat**. [`/snipe`](./moderation.mdx#snipe) komutunu ve `/modview`'in snipe bölümünü besler. Onsuz bu komutlar silinmiş hiçbir mesaj bulamaz.
-
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Araçlar**” sekmesini açın.
-3. “**Mesaj önbelleği**” yanındaki “**Etkinleştir**”e tıklayın.
-
-<Settings start="home:utilities" />
-
-:::info
-Önbellek **varsayılan olarak devre dışıdır**. [Anti-spam](./anti-spam.mdx) veya [bildirimler](./reports.md) etkin olduğunda kendiliğinden etkinleşir ve kapatılamaz: bu özelliklerin mesajları okuması gerekir. Düğme o zaman gri görünür.
-:::
-
-## 💬 Görüş bildirme {#feedback}
-
-`/feedback` komutu, destek sunucusuna katılmanıza gerek kalmadan doğrudan Discord'dan **bir görüş, öneri veya hata bildirimi paylaşmanızı** sağlar. Bir sunucuda varsayılan olarak “**Mesajları Yönet**” iznini gerektirir; RaidProtect ile DM'de de çalışır.
-
-Şu komutu kullanın: ```/feedback```
-
-Geri bildirim türünü seçin, ardından açılan pencereyi doldurun:
-
-- **Öneri**: sizi öneri sayfasına yönlendiririz.
-- **Hata bildir**: kategoriyi seçin (anti-spam, anti-raid, captcha, yaptırımlar, Authentification Manager, yapılandırma, komutlar, loglar, diğer); bildiriminiz ekibimize iletilir.
-- **Genel görüş**: deneyiminizi 1 ile 5 arasında puanlayın.
-- **Övgü**.
-
-## 🎮 RaidProtect ana sayfası {#activity-home}
-
-RaidProtect'in “**Launch**” düğmesi, Discord Activity içinde **RaidProtect ana sayfasını** açar. Sunucunuzda, botla DM'de ve Discord hesabınıza eklenen RaidProtect'ten çalışır. Kanala hiçbir şey gönderilmez.
-
-- **Demolar**: korumalarımız minyatür bir Discord kanalında iş başında (anti-spam, anti-raid, captcha ve [HoneyPot](./honeypot.md) tuzak kanalı).
-- **Mini oyunlar**: sunucunuzun simgesini robot dalgalarına karşı savunduğunuz Güvenlik Duvarı, Snek, Ban Hammer ve Hızlı Ayıklama.
-- **Sıralamalar**: her oyun için sunucunuzun ve tüm sunucuların en iyi on oyuncusu, sizin sıranızla birlikte.
-
-## 👤 Kullanıcı bilgileri {#userinfo}
-
-`/userinfo` komutu, bir kullanıcı hakkında ayrıntılı bilgi almanızı sağlar.
-
-Şu komutu kullanın: ```/userinfo [user]```
-
-`[user]` yerine istediğiniz etiketi veya kimliği yazın.
-
-:::info
-`userinfo` komutu [ön ekle kullanılabilir](../guides/prefix.md) (takma ad `ui`). RaidProtect'i Discord hesabınıza eklerseniz komutu DM'de ve özel gruplarda da kullanabilirsiniz.
-:::
-
-### 📋 Gösterilen bilgiler {#displayed-userinfo}
+### Tüm Discord kullanıcıları için {#displayed-userinfo}
 
 - Discord **hesabının oluşturulma tarihi**
-- Kullanıcının **profil fotoğrafı**
+- **Profil fotoğrafı**
 - **Profil banner'ı**
-- **Profil rozetleri**
-  - Nitro, Booster, Görev ve Eski ad rozetleri gösterilmez.
+- **Profil rozetleri**, Nitro, Booster, Görev ve Eski ad rozetleri hariç
 
+### Sunucunuzun bir üyesi için {#displayed-memberinfo}
 
-### 🎭 Sunucu üyesi hakkında bilgiler {#displayed-memberinfo}
-
-Hedef sunucunun bir üyesiyse ek bilgiler şunları içerir:
+Kart ayrıca şunları gösterir:
 
 - **Sunucuya katılma tarihi**
 - **Sunucudaki takma ad**
 - **Rol sayısı** ve **ilk 6 rolün listesi**
-- **İzin kategorisi** (yalnızca moderatörlere görünür):
+- **İzin kategorisi** (yalnızca moderatörler görür)
+- **Üye flag'leri** (yalnızca moderatörler görür)
+
+**İzin kategorisi**, üyenin sunucuda neler yapabildiğini özetler:
+
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="Animatör" default>
 
-    **Animatör** kategorisi, üye aşağıdaki izinlerden **en az birine** sahipse gösterilir:
+    Üye aşağıdaki izinlerden **en az birine** sahipse **Animatör** kategorisi gösterilir:
 
     - `MANAGE_EXPRESSIONS`
     - `CREATE_GUILD_EXPRESSIONS`
@@ -234,7 +130,7 @@ Hedef sunucunun bir üyesiyse ek bilgiler şunları içerir:
   </TabItem>
   <TabItem value="moderator" label="Moderatör">
 
-    **Moderatör** kategorisi, üye aşağıdaki izinlerden **en az birine** sahipse gösterilir:
+    Üye aşağıdaki izinlerden **en az birine** sahipse **Moderatör** kategorisi gösterilir:
 
     - `KICK_MEMBERS`
     - `BAN_MEMBERS`
@@ -248,7 +144,7 @@ Hedef sunucunun bir üyesiyse ek bilgiler şunları içerir:
   </TabItem>
   <TabItem value="manager" label="Sorumlu">
 
-    **Sorumlu** kategorisi, üye aşağıdaki izinlerden **en az birine** sahipse gösterilir:
+    Üye aşağıdaki izinlerden **en az birine** sahipse **Sorumlu** kategorisi gösterilir:
 
     - `MANAGE_GUILD`
     - `MANAGE_ROLES`
@@ -260,7 +156,7 @@ Hedef sunucunun bir üyesiyse ek bilgiler şunları içerir:
   </TabItem>
   <TabItem value="supervisor" label="Denetçi">
 
-    **Denetçi** kategorisi, üye `ADMINISTRATOR` iznine sahip olmadan **aşağıdaki üç izne aynı anda** sahipse gösterilir:
+    Üye `ADMINISTRATOR` olmadan aşağıdaki **üç izne aynı anda** sahipse **Denetçi** kategorisi gösterilir:
 
     - `MANAGE_GUILD`
     - `MANAGE_ROLES`
@@ -269,7 +165,7 @@ Hedef sunucunun bir üyesiyse ek bilgiler şunları içerir:
   </TabItem>
   <TabItem value="admin" label="Yönetici">
 
-    **Yönetici** kategorisi, üye şu izne sahipse gösterilir:
+    Üye şu izne sahipse **Yönetici** kategorisi gösterilir:
 
     - `ADMINISTRATOR`
 
@@ -282,7 +178,10 @@ Hedef sunucunun bir üyesiyse ek bilgiler şunları içerir:
 </Tabs>
 </SeparatedBox>
 
-- **Üye flag'leri** (yalnızca moderatörlere görünür):
+**Üye flag'leri**, Discord'un simge olarak gösterilen belirtileridir:
+
+<details>
+<summary>Her üye flag'inin anlamını gör</summary>
 
 | **Flag'ler**                             | **Emojiler**                                                                                                           | **Anlamları**                                                     |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -297,62 +196,151 @@ Hedef sunucunun bir üyesiyse ek bilgiler şunları içerir:
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | Kullanıcı sunucunun doğrulamasını atlayabilir.                    |
 | `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | Hesap spam yapan olarak işaretlendi veya olağandışı etkinlik algılandı. Bkz. [Discord tarafından işaretlenen hesaplar](./spammer-flag.md). |
 
-## 🎨 Bir rolün bilgileri {#roleinfo}
+</details>
 
-`/roleinfo` komutu, sunucudaki bir rolün kartını görüntüler; buna rolün kanal geçersiz kılmalarında aldığı, Discord'un rol listesinin hiçbir zaman göstermediği tehlikeli izinler de dahildir.
+## <BotIcon name="Filter" />Etkin olmayan üyeleri atma {#prune}
 
-Şu komutu kullanın: ```/roleinfo [role]```
+Bu komut, belirli bir süredir giriş yapmamış üyeleri tek seferde atar. Discord buna üyeleri “budamak” der.
 
-Yanıt geçicidir: yalnızca siz görürsünüz. Komutu herkes kullanabilir, üye başına dakikada 5 kartla sınırlı olarak, ancak kartın bir kısmı moderatörlere ayrılmıştır (sunucu sahibi veya **Yönetici** iznine, bir yönetim iznine ya da bir moderasyon iznine sahip bir üye).
+<Command name="/prune [duration]" />
+
+`[duration]` yerine istediğiniz etkin olmama süresini gün olarak yazın, 1 ile 30 arası. Bot, şunları yapabileceğiniz bir menü gösterir:
+
+- etkin olmama süresini seçmek;
+- rolleri dahil etmek veya hariç tutmak;
+- onaylamadan önce etkilenen üye sayısını görmek.
+
+![RaidProtect'in /prune komutunun etkin olmayan üyeleri budama menüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
+
+Onay metni, kimin gerçekten gideceğini belirtir:
+
+| Mod | Seçili rol yokken | Roller seçiliyken |
+|---|---|---|
+| **Dahil et** | Yalnızca **hiçbir rolü olmayan** etkin olmayan üyeler | Seçilenler **dışında hiçbir rolü olmayan** etkin olmayan üyeler |
+| **Hariç tut** | **Rolleri ne olursa olsun** tüm etkin olmayan üyeler | Seçilen rollerin **hiçbirine sahip olmayan** etkin olmayan üyeler |
+
+Yalnızca en alttaki 100 rol önerilir. Daha yüksek bir role sahip üyeler baştan hariç tutulur.
+
+:::info
+`/prune` komutu yöneticilere ayrılmıştır. Discord'un üyeleri budamak için **Yönetici** iznini zorunlu kıldığı bir sunucuda (topluluk özelliği), RaidProtect'in de bu izne sahip olması gerekir.
+:::
+
+## <BotIcon name="Block" />Bir kullanıcıyı engelleme {#block}
+
+Bir kullanıcı bildirimleri ya da RaidProtect'in başka bir özelliğini kötüye mi kullanıyor? Sunucunuzda bunları kullanmasını engelleyebilirsiniz. Engellerken veya engeli kaldırırken ilgili özellikleri seçersiniz:
+
+| Tür | Etki |
+|---|---|
+| **Tüm etkileşimler** | Botla tüm etkileşimleri engeller |
+| **Bildirimler** | Kullanıcı artık [bildirim](./reports.md) yapamaz |
+| **Etiket Rolü** | Kullanıcı artık [etiket rolünü](./tag-role.md) alamaz |
+
+### Bir kullanıcıyı engelleme {#block-add}
+
+<Command name="/block add [@user] [sebep]" />
+
+### Bir kullanıcının engelini kaldırma {#block-remove}
+
+<Command name="/block remove [@user] [sebep]" />
+
+### Engellenen kullanıcıları listeleme {#block-list}
+
+<Command name="/block list" />
+
+## <BotIcon name="Discord" />Discord'un verdiği yaptırımlar {#discord-sanctions}
+
+Discord bir hesaba kendisi yaptırım uygulayabilir ve bu yaptırımları [Avrupa mevzuatına](https://transparency.dsa.ec.europa.eu/) uymak için yayımlar. Bu komut, bir kullanıcının yaptırımlarını gösterir.
+
+<Command name="/discord-sanctions [@user]" />
+
+`[@user]` yerine istediğiniz kullanıcının etiketini veya kimliğini yazın. Komuta, bir profile sağ tıklayıp **`Uygulamalar`** ve ardından **`Discord Sanctions`** yoluyla da erişilir.
+
+Kullanıcı belirtilmezse son 7 güne ait Discord'un genel güvenlik istatistiklerini gösterir (“**Kategoriler**”, “**Tespit**” ve “**Uygulama**” sekmeleri).
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="Bulunan raporlar" default>
+
+![RaidProtect'in /discord-sanctions komutuyla bulunan raporlar](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="Rapor bulunamadı">
+
+![Hiç rapor olmadığında /discord-sanctions yanıtı](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+Komut, 22 Ağustos 2024 ile 14 Ağustos 2025 arasında yayımlanan raporları görüntülemenizi sağlar. Bu bilgiler doğrudan Discord tarafından sağlanır ve RaidProtect tarafından **değiştirilemez**.
+:::
+
+### Gösterilen bilgiler {#displayed-sanctions}
+
+Her rapor **yayımlanma tarihini**, **içerik türünü**, **yaptırım türünü** ve **flag'lerini** belirtir.
+
+**Yaptırım türü:**
+
+| **Yaptırımlar**                          | **Emojiler**                                                                                                           | **Anlamları**                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Kullanıcının paylaştığı bir içerik silindi.                       |
+| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | Kullanıcı hesabı kısıtlandı.                                      |
+| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | Kullanıcı hesabı askıya alındı.                                   |
+| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | Kullanıcı hesabı silindi.                                         |
+
+**Yaptırım flag'leri:**
+
+| **Flag'ler**                             | **Emojiler**                                                                                                           | **Anlamları**                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Yasa dışı içerik nedeniyle uygulanan yaptırım.                     |
+| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Otomatik algılama yoluyla uygulanan yaptırım.                     |
+
+## <BotIcon name="Sanctions" />Kendi yaptırımlarınızı görüntüleme {#my-sanctions}
+
+Her üye, yöneticilerin ayarladığı [gizlilik düzeyine](./sanctions.mdx#sanctions-privacy) göre sunucudaki kendi yaptırımlarını görüntüleyebilir.
+
+<Command name="/yaptirimlarim" />
+
+Özellik etkinse [bilgi panellerindeki](./display.mdx) “**Yaptırımlarımı görüntüle**” düğmesi aynı listeyi açar.
+
+## <BotIcon name="Role" />Bir rolün bilgileri {#roleinfo}
+
+Bir rol, tek bir kanalda bir geçersiz kılma ile tehlikeli izinler alabilir. Discord'un rol listesi bunu hiçbir zaman göstermez, RaidProtect kartı gösterir.
+
+<Command name="/roleinfo (@&role)" />
+
+Yanıt geçicidir: yalnızca siz görürsünüz. Herkes komutu kullanabilir, üye başına dakikada 5 kartla sınırlı olmak üzere, ancak kartın bir kısmı moderatörlere ayrılmıştır (sahip, ya da **Yönetici** iznine, bir yönetim iznine veya bir moderasyon iznine sahip üye).
 
 **Herkes için:**
 
 - **Ad**, etiket ve kimlik, **simge** veya emoji
 - **Oluşturulma tarihi** ve **üye sayısı** (üye listesi asla gösterilmez)
 - **Renk** veya gradyan
-- Rol listesindeki **konumu**, “RaidProtect'in üstünde” veya “RaidProtect'in altında” ibaresiyle
+- Rol listesindeki **konum**, “RaidProtect'in üstünde” veya “RaidProtect'in altında” ifadesiyle
 - **Kaynak**: bir botun, bir entegrasyonun, takviyelerin, bir aboneliğin rolü veya bağlantılı rol
 - **Ayrı gösterilir** ve **Etiketlenebilir**, yalnızca durum buysa
 - **Tehlikeli izinler**: sayıları ve rolün bir geçersiz kılmaya sahip olduğu kanal sayısı
 
 **Moderatörler için ayrıca:**
 
-- Kartın üstündeki **uyarılar**: **bozuk bir ayar** (rol bir RaidProtect modülünde kullanılıyor ama RaidProtect'in rolünün üstünde yer alıyor, bu yüzden RaidProtect onu ne verebilir ne de alabilir), **RaidProtect'in üstünde** bir rol (RaidProtect bu role sahip bir üyeye yaptırım uygulayamaz), **herkesin etiketleyebildiği** bir rol.
+- Kartın en üstünde **uyarılar**:
+  - **bozuk bir ayar**: rol bir RaidProtect modülü için kullanılıyor ama RaidProtect'in rolünün üstünde, bu yüzden RaidProtect onu ne verebilir ne de alabilir;
+  - **RaidProtect'in üstünde** bir rol: RaidProtect bu rolü taşıyan bir üyeye yaptırım uygulayamaz;
+  - **herkes tarafından etiketlenebilen** bir rol.
 - **Tehlikeli izinlerin** ve **diğer izinlerin** ayrıntısı.
-- **Kanal geçersiz kılmaları**: ilk 3 tanesi, tehlikeli bir izin verenler başta olmak üzere, ardından tam listeyi gönderen bir “**N geçersiz kılmanın tümünü gör**” düğmesi.
+- **Kanal geçersiz kılmaları**: ilk 3 tanesi, tehlikeli bir izin verenler başta olmak üzere, ardından tam listeyi gönderen “**N geçersiz kılmanın tümünü gör**” düğmesi.
 - **RaidProtect tarafından kullanılıyor**: rolü kullanan ayarlar (captcha, otomatik roller, bot rolleri, jail, mute, Etiket Rolü, görevde rolü, bildirimlerin güvenilir rolü, yok sayılan roller…), her birine bir bağlantıyla, en fazla 10 satır.
 
-:::info
-`roleinfo` komutu [ön ekle kullanılabilir](../guides/prefix.md) (takma ad `ri`), yalnızca bir sunucuda. Bir role bağlı [logların](./logs.md#families) bu kartı açan bir “**Rol**” düğmesi vardır; bu düğme üye başına dakikada 10 açılışla sınırlıdır.
-:::
+`roleinfo` komutu yalnızca bir sunucuda [önekle de kullanılabilir](../guides/prefix.md) (takma ad: `ri`). Bir role bağlı [loglarda](./logs.md#families), bu kartı açan bir “**Rol**” düğmesi bulunur; üye başına dakikada 10 açılışla sınırlıdır.
 
-## 📺 Bir kanalın bilgileri {#channel-info}
-
-`/channel info` komutu bir kanalın kartını görüntüler: kanalı kimlerin görebildiği, her rolün geçersiz kılmaları ve onu kullanan RaidProtect modülleri.
-
-Şu komutu kullanın: ```/channel info [#channel]```
-
-Kanal belirtilmezse kart, komutu kullandığınız kanalın kartıdır. Yanıt geçicidir. Diğer `/channel` komutları gibi varsayılan olarak **Kanalları Yönet** iznini gerektirir ve üye başına dakikada 5 kartla sınırlıdır.
-
-Kart şunları gösterir:
-
-- **Kanalın kimliği**: tür (metin, ses, duyuru, forum, medya, sahne, kategori veya alt başlık), kategori veya üst kanal, oluşturulma tarihi, konu, yavaş mod ve türe göre üye sınırı, bit hızı, bölge, etiketler, mesaj sayısı veya bir alt başlığın arşivlenmesi. Devre dışı bir ayar gösterilmez.
-- **Arşivlenmiş**, **Kilitli**, **Yaş sınırlı** ve **Kategoriyle eşitlenmiş**, yalnızca durum buysa.
-- **Erişim**: tüm üyelere görünür veya özel, ardından rollerin geçersiz kılmaları (tehlikeli izinler kalın), ilk 3 tanesi ve geri kalanı için bir “**N geçersiz kılmanın tümünü gör**” düğmesi. Üye geçersiz kılmaları yalnızca sayılır.
-- **Uyarılar**: RaidProtect kanalı göremeden veya ona yazamadan kullandığında **bozuk bir ayar**, ve **@everyone** kanalda tehlikeli bir izne sahip olduğunda bir uyarı.
-- **RaidProtect tarafından kullanılıyor**: kanalı kullanan ayarlar (captcha, loglar, karşılama, bildirimler, HoneyPot, DISCON…) ve devam eden bir [`/lock`](./channel-lock.md#lock) veya [`/slowmode`](./moderation.mdx#slowmode).
-
-:::info
-Göremediğiniz bir kanal, başka bir sunucunun kanalı ve silinmiş bir kanal aynı yanıtı alır: RaidProtect özel bir kanalın var olduğunu açığa çıkarmaz. Özel alt başlıklar moderatörlere ayrılmıştır. Bir kanala veya bir alt başlığa bağlı [logların](./logs.md#families) bu kartı açan bir “**Kanal**” düğmesi vardır; bu düğme üye başına dakikada 10 açılışla sınırlıdır.
-:::
-
-## 😀 Sunucu emojileri {#emojis}
+## <BotIcon name="Emoji" />Sunucu emojileri {#emojis}
 
 `/emojis` komutu bir emojinin kartını görüntüler ve onu hangi rollerin kullanabileceğini ayarlar. Discord'un varsayılan izni olan **İfadeleri Yönet** iznini izler; bunu sunucunun Entegrasyonlar bölümünden değiştirebilirsiniz. Yanıtlar geçicidir.
 
 ### Bir emojinin kartı {#emojis-info}
 
-Şu komutu kullanın: ```/emojis info (emoji)```
+<Command name="/emojis info (emoji)" />
 
 `(emoji)` yerine bir sunucu emojisi (yazarken önerilir), adını, kimliğini yazın ya da doğrudan bir emoji yapıştırın. Kart şunları gösterir:
 
@@ -363,85 +351,140 @@ Göremediğiniz bir kanal, başka bir sunucunun kanalı ve silinmiş bir kanal a
 - Sunucu, emojinin yuvasını sağlayan boost seviyesini kaybettiği için emoji **kullanılamıyor** olduğunda bir uyarı.
 - “**Görseli aç**” ve `/emojis roles` komutunu açan “**Erişimi yönet**” düğmeleri.
 
-Başka bir sunucudan yapıştırılan bir emoji kısaltılmış bir kart, Discord'un varsayılan bir emojisi ise kendine özgü bir kart alır. Komut üye başına dakikada 5 kullanımla sınırlıdır; loglardaki “**Emoji**” düğmesi ise dakikada 10 açılışla.
+Başka bir sunucudan yapıştırılan bir emoji kısaltılmış bir kart alır, Discord'un varsayılan emojisi ise kendi kartını. Komut, üye başına dakikada 5 kullanımla sınırlıdır.
 
-### Bir emojinin rolleri {#emojis-roles}
+Bir emojiye bağlı [loglarda](./logs.md#families), kartını açan bir “**Emoji**” düğmesi bulunur; üye başına dakikada 10 açılışla sınırlıdır.
 
-Şu komutu kullanın: ```/emojis roles (emoji)```
+### Bir emojiyi belirli rollere ayırma {#emojis-roles}
 
-Discord, özel bir emojiyi belirli rollere ayırmaya izin verir, ancak bunu yapacak bir arayüz sunmaz. `/emojis roles` ile:
+Discord, özel bir emojiyi belirli rollere ayırmaya izin verir ama bunun için bir ekran sunmaz. Bu komut bir ekran açar.
+
+<Command name="/emojis roles (emoji)" />
 
 1. “**Kimler kullanabilir**” bölümünde “**Yalnızca bu roller**” veya “**Bu roller hariç herkes**” seçeneğini seçin.
 2. Rolleri seçin.
 3. Seçim değiştiği anda etkinleşen “**Kaydet**” düğmesine tıklayın.
 
-“**Bu roller hariç herkes**” ile RaidProtect erişimi sunucunun diğer tüm rollerine verir: başka bir role de sahip olan üye erişimini korur, hiç rolü olmayan üye ise erişimi kaybeder. Hiçbir rol seçilmezse emojiyi herkes kullanabilir. Komut üye başına dakikada 5 kullanımla, kayıtlar ise dakikada 3 ile sınırlıdır.
+“**Bu roller hariç herkes**” ile RaidProtect erişimi sunucunun diğer tüm rollerine verir: başka bir rol de taşıyan üye erişimi korur, hiç rolü olmayan üye kaybeder. Hiç rol seçilmezse herkes emojiyi kullanabilir.
+
+Komut, üye başına dakikada 5 kullanımla, kayıtlar ise dakikada 3 ile sınırlıdır.
 
 :::info
-**İfadeleri Yönet** iznine sizin de, RaidProtect'in de sahip olması gerekir. Bir entegrasyon tarafından yönetilen emojiler (örneğin Twitch) ayrılamaz: Discord buna izin vermez. Bir emojiye bağlı [logların](./logs.md#families), kartını açan bir “**Emoji**” düğmesi vardır.
+**İfadeleri Yönet** izni gerekir, RaidProtect'in de buna sahip olması gerekir. Bir entegrasyonun (örneğin Twitch) yönettiği emojiler ayrılamaz: Discord buna izin vermez.
 :::
 
-## ⚖️ Discord yaptırımları {#discord-sanctions}
+## <BotIcon name="Info" />Sunucu bilgileri {#serverinfo}
 
-`/discord-sanctions` komutu, [Avrupa düzenlemesi](https://transparency.dsa.ec.europa.eu/) uyarınca bir kullanıcıya karşı **Discord tarafından verilen yaptırımları** görüntülemenizi sağlar.
+İçinde bulunduğunuz sunucunun kartı: ad, sahip, oluşturulma tarihi, üye sayısı, boost seviyesi, etkin özellikler vb.
 
-Şu komutu kullanın: ```/discord-sanctions [@user]```
+<Command name="/serverinfo" />
 
-`[@user]` yerine istediğiniz etiketi veya kimliği yazın. Komuta ayrıca bir profile sağ tıklayarak, **`Uygulamalar`** ve ardından **`Discord Yaptırımları`** üzerinden de erişilebilir. Kullanıcı belirtilmezse Discord'un son 7 güne ait genel güvenlik istatistiklerini gösterir (“**Kategoriler**”, “**Tespit**” ve “**Uygulama**” sekmeleri).
+`serverinfo` komutu [önekle de kullanılabilir](../guides/prefix.md) (takma ad: `ginfo`). Yalnızca RaidProtect'in kurulu olduğu bir sunucuda çalışır.
 
-### 📋 Gösterilen bilgiler {#displayed-sanctions}
+## <BotIcon name="Invite" />Bir davetin bilgileri {#inviteinfo}
 
-- **Yaptırım türü**:
+Bir ortaklık, bir reklam ya da DM'den gelen bir bağlantı mı? Tıklamadan önce daveti inceleyin.
 
-| **Yaptırımlar**                          | **Emojiler**                                                                                                           | **Anlamları**                                                     |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | Kullanıcının paylaştığı bir içerik silindi.                       |
-| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | Kullanıcı hesabı kısıtlandı.                                      |
-| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | Kullanıcı hesabı askıya alındı.                                   |
-| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | Kullanıcı hesabı silindi.                                         |
+<Command name="/inviteinfo (invite)" />
 
-- **Veriliş tarihi**
-- **İçerik türü**
-- **Yaptırım flag'leri**:
+`(invite)` yerine davetin kodunu veya bağlantısını yazın (örn. `discord.gg/raidprotect`).
 
-| **Flag'ler**                             | **Emojiler**                                                                                                           | **Anlamları**                                                     |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | Yasa dışı içerik nedeniyle uygulanan yaptırım.                    |
-| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | Otomatik algılama yoluyla uygulanan yaptırım.                     |
+Bir sunucu daveti için özellikle şunları gösteririz:
 
-<SeparatedBox>
-<Tabs>
-  <TabItem value="reports-found" label="Bulunan raporlar" default>
+- **Sunucu**: ad, rozet ve etiket, kimlik, üye ve çevrimiçi üye sayısı, doğrulama düzeyi, seviye ve boostlar.
+- **Davet**: hedef kanal (metin, ses veya konferans), oluşturan, kullanım sayısı, sona erme tarihi, katılımda verilen roller.
+- Sunucunun öne çıkardığı **temalar ve oyunlar** (oyunlar tıklanabilir).
+- **Bir etkinlik profili**: yoğun ve sakin saatler, düzenlilik.
+- Bir “**Sunucuya katıl**” düğmesi.
 
-![Discord Yaptırımları ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+Arkadaş, özel grup, etkinlik ve canlı yayın davetleri de tanınır. Kendi sunucunuzun davetleri için [`/invites`](./invites.md) sayfasına bakın.
 
-  </TabItem>
-  <TabItem value="reports-not-found" label="Rapor bulunamadı">
+Bir sunucuda yanıt geçicidir. RaidProtect'i Discord hesabınıza eklerseniz `/inviteinfo` komutunu DM'de ve özel gruplarda da kullanabilirsiniz: yanıt o zaman sohbette görünür. `inviteinfo` komutu [önekle kullanılabilir](../guides/prefix.md) (takma ad: `ii`).
 
-![Bulunamayan Discord Yaptırımları ekran görüntüsü](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+## <BotIcon name="Time" />Mesaj önbelleği {#message-cache}
 
-  </TabItem>
-</Tabs>
-</SeparatedBox>
+Silinmiş bir mesajı bulabilmek için RaidProtect'in onu silinmeden önce saklamış olması gerekir. Önbellek bu yüzden **son mesajları bellekte** tutar, hiçbir zaman veritabanına yazmaz: ücretsiz sürümde **30 dakika**, <PremiumTag /> sunucularda **24 saat**. Önbellek olmadan [`/snipe`](./moderation.mdx#snipe) komutu ve `/modview` içindeki snipe bölümü hiçbir mesaj bulamaz.
 
-:::note
-Komut, 22 Ağustos 2024 ile 14 Ağustos 2025 arasında verilen raporları görüntülemeyi sağlar. Bu bilgiler doğrudan Discord tarafından sağlanır ve RaidProtect tarafından **değiştirilemez**.
-:::
+1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
+2. “**Araçlar**” sekmesini açın.
+3. “**Mesaj önbelleği**” yanındaki “**Etkinleştir**”e tıklayın.
+
+<Settings start="home:utilities" />
+
+Önbellek **varsayılan olarak devre dışıdır**. [Anti-spam](./anti-spam.mdx) veya [bildirimler](./reports.md) etkin olduğunda kendiliğinden etkinleşir ve kapatılamaz: bu özelliklerin mesajları okuması gerekir. Düğme o zaman gri görünür.
+
+## <BotIcon name="Display" />Bilgi panelleri {#display}
+
+<FeatureCard icon="Display" to="/docs/features/display">
+
+Kanallarınızda düğmeli paneller yayınlayın: üyeleriniz için `/display public`, ekibiniz için `/display staff`.
+
+</FeatureCard>
+
+## <BotIcon name="Key" />Bu sunucudaki verileriniz {#privacy}
+
+Her üye, RaidProtect'in sunucuda neleri sakladığını görebilir. Yanıtı yalnızca siz görürsünüz.
+
+<Command name="/privacy" />
+
+- **Her zaman**: `/settings` içinde seçilen yapılandırma (RaidProtect sunucuda olduğu sürece saklanır) ve moderasyon geçmişi için yaptırımlar (üye, moderatör, sebep ve tarihler).
+- **Ayarlarınıza göre**:
+  - mesajlar, anti-spam, bildirimler veya [mesaj önbelleği](#message-cache) etkinse: 30 dakika, Premium'da 24 saat, bellekte, hiçbir zaman veritabanına yazılmaz;
+  - bildirimler (yazar, gerekçe ve bildirilen mesajın kopyası), etkinse.
+
+Yanıt, süreleri, paylaşımı ve haklarınızı ayrıntılandıran gizlilik politikamıza yönlendirir.
+
+## <BotIcon name="Support" />Görüş bildirme {#feedback}
+
+Discord'dan çıkmadan, destek sunucusuna katılmadan bir görüş, öneri veya hata paylaşın.
+
+<Command name="/feedback" />
+
+Komut RaidProtect ile DM'de de çalışır. Geri bildirim türünü seçin, ardından açılan pencereyi doldurun:
+
+- **Öneri**: sizi öneri sayfasına yönlendiririz.
+- **Hata bildirme**: kategoriyi seçin (anti-spam, anti-raid, captcha, yaptırımlar, Authentication Manager, yapılandırma, komutlar, loglar, diğer); bildiriminiz ekibimize iletilir.
+- **Genel geri bildirim**: deneyiminizi 1 ile 5 arasında puanlayın.
+- **Övgü**.
+
+## <BotIcon name="Activity" />RaidProtect ana sayfası {#activity-home}
+
+RaidProtect'in “**Launch**” düğmesi, Discord Activity içinde **RaidProtect ana sayfasını** açar. Sunucunuzda, botla DM'de ve Discord hesabınıza eklenen RaidProtect'ten çalışır. Kanala hiçbir şey gönderilmez.
+
+- **Demolar**: korumalarımızın minyatür bir Discord kanalında iş başında hali (anti-spam, anti-raid, captcha ve [HoneyPot](./honeypot.md) tuzak kanalı).
+- **Mini oyunlar**: sunucunuzun simgesini robot dalgalarına karşı savunduğunuz Güvenlik Duvarı, Snek, Ban Hammer ve Hızlı Ayıklama.
+- **Sıralamalar**: her oyun için sunucunuzdaki ve tüm sunuculardaki en iyi on oyuncu, sizin sıranızla birlikte.
 
 ## Sık sorulan sorular {#faq}
 
+### Etkin olmayan üyeler bir Discord sunucusundan nasıl atılır?
+
+`/prune` yazın, 1 ile 30 gün arasında bir etkin olmama süresi seçin, ardından dahil edilecek veya hariç tutulacak rolleri seçin. RaidProtect, onay istemeden önce etkilenen üye sayısını gösterir.
+
+### `/prune` komutunu kim kullanabilir?
+
+Varsayılan olarak yalnızca yöneticiler. Bir önizleme, herhangi bir atmadan önce etkilenen üye sayısını gösterir.
+
+### Discord'da bir kategori nasıl kopyalanır?
+
+Discord buna izin vermez ama RaidProtect verir: kategorinin etiketi veya [kimliği](../guides/id.mdx) ile `/channel duplicate` yazın. Adı, izinleri ve ayarları kopyalanır.
+
+### Bir Discord kanalındaki tüm mesajlar nasıl silinir?
+
+`/channel clear` yazın: kanal silinir, ardından mesajları olmadan aynen yeniden oluşturulur. Bu kalıcıdır ve kanalın webhook'ları da kaybolur. Mesajların yalnızca bir kısmını silmek için [`/clear`](./moderation.mdx#clear) kullanın.
+
+### Bir Discord hesabının oluşturulma tarihi nasıl görülür?
+
+Hesabın etiketi veya [kimliği](../guides/id.mdx) ile `/userinfo` yazın. Kart oluşturulma tarihini ve hesap sunucunuzun üyesiyse katılma tarihini gösterir.
+
 ### `/snipe` neden hiçbir mesaj bulamıyor?
 
-`/snipe`, 30 dakika boyunca (Premium'da 24 saat) bellekte tutulan mesajları okur. `/settings` komutunun Araçlar sekmesinde [mesaj önbelleğini](#message-cache) etkinleştirin ya da onu kendiliğinden etkinleştiren anti-spam'i veya bildirimleri etkinleştirin.
+`/snipe`, bellekte 30 dakika boyunca tutulan mesajları okur ([Premium](/premium) için 24 saat). `/settings` içindeki Araçlar sekmesinden [mesaj önbelleğini](#message-cache) etkinleştirin ya da onu kendiliğinden etkinleştiren anti-spam veya bildirimleri açın.
 
 ### Bir sunucuya katılmadan önce bir Discord daveti nasıl doğrulanır?
 
 Davetin kodu veya bağlantısıyla `/inviteinfo` komutunu kullanın: sunucuyu, oluşturanını, etkinliğini ve katılımda verilen rolleri gösteririz.
 
-### RaidProtect sunucumda neleri saklıyor?
+### RaidProtect sunucumda neleri saklar?
 
-`/privacy` komutu bunu ayrıntılandırır: yapılandırma ve yaptırımlar kalıcı olarak, ayarlarınıza göre de bellekteki mesajlar (30 dakika, Premium'da 24 saat) ve bildirimler.
-
-### `/prune` komutunu kim kullanabilir?
-
-Varsayılan olarak yalnızca yöneticiler. Bir önizleme, herhangi bir atmadan önce etkilenen üye sayısını gösterir.
+`/privacy` komutu bunu ayrıntılı gösterir: yapılandırma ve yaptırımlar kalıcı olarak, ayarlarınıza göre de bellekteki mesajlar (30 dakika, Premium'da 24 saat) ve bildirimler.

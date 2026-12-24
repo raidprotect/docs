@@ -1,54 +1,68 @@
 ---
-title: Contas duplicadas
-description: "As contas duplicadas do RaidProtect vinculam as contas de uma mesma pessoa no seu servidor Discord: banir uma bane as outras, sem possibilidade de burlar a sanção."
+title: "Contas duplicadas no Discord: detectar e sancionar"
+sidebar_label: Contas duplicadas
+description: "Detecte contas duplicadas no seu servidor Discord, vincule-as com /alt e impeça um membro banido de voltar com uma segunda conta."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-As **contas duplicadas** permitem que sua equipe declare que várias contas do Discord pertencem a uma mesma pessoa. As [sanções](./sanctions.mdx) de uma se estendem então às outras: um membro banido não volta mais com uma segunda conta para burlar a sanção.
+Você bane um membro do seu servidor Discord, e ele volta no dia seguinte com uma segunda conta. As **contas duplicadas** do RaidProtect permitem que sua equipe declare que várias contas pertencem à mesma pessoa. As [sanções](./sanctions.mdx) de uma se estendem então às outras.
 
 <ExperimentCard title="Identity Update">
 
-As contas duplicadas fazem parte da **Identity Update**, em experimentação e já disponível em beta.
+A **Identity Update** é um experimento exclusivo para servidores <PremiumTag />.
 
 </ExperimentCard>
 
-## ❓ Como funciona? {#working}
+<InBrief>
 
-- **Um grupo por pessoa**: um grupo reúne as contas que sua equipe considera como uma mesma pessoa. Os grupos são próprios do seu servidor: nada é compartilhado com outros servidores.
-- **Sanções compartilhadas** ([Premium](/pt/premium)): o banimento, a expulsão, o mute, o jail e o timeout se estendem às outras contas do grupo, de acordo com o [modo](#modes) que você escolher para cada sanção. A sanção continua no nome da conta visada, as outras recebem o status dela. Ela nunca se estende às contas que moderam o servidor (administração, gerenciamento do servidor, banimento, expulsão ou castigo de membros), ao dono nem aos bots. Sem Premium, as contas são vinculadas e consultadas, mas nenhuma sanção se estende: o log da sanção cita então as outras contas do membro.
-- **Remoção em comum**: remover a sanção de uma das contas, qualquer que seja, a remove para todas, com ou sem Premium.
+- <BotIcon name="User" />**Para que serve:** vincular as contas de uma mesma pessoa, para que ela não escape das sanções.
+- <BotIcon name="Alert" />**Padrão:** no captcha, uma provável conta duplicada alerta sua equipe; o bot só vincula sozinho as contas com confiança “**Forte**”.
+- <BotIcon name="Settings" />**Onde configurar:** <SettingsPath to={['Moderação', 'Contas duplicadas']} />
+
+</InBrief>
+
+## <BotIcon name="User" />Como funcionam as contas duplicadas? {#working}
+
+Um **grupo** reúne as contas que sua equipe considera como uma mesma pessoa. Os grupos são próprios do seu servidor: nada é compartilhado com outros servidores. Uma conta entra em um grupo de duas formas:
+
+- **Pela sua equipe**, com o [comando `/alt`](#alt).
+- **Pelo captcha**: a [Activity do captcha](./captcha.md#activity-alts) pode vincular sozinha duas contas com certeza de serem a mesma pessoa, ou [alertar sua equipe](#alerts) sobre um vínculo provável. Ela se baseia no dispositivo, [nunca no endereço IP](#ip).
+
+Depois que as contas são vinculadas:
+
+- **Sanções compartilhadas** <PremiumTag />: banimento, expulsão, mute, jail e timeout se estendem às outras contas do grupo, conforme o [modo](#modes) que você escolhe para cada sanção. A sanção continua no nome da conta visada, as outras recebem o status dela. Os timeouts e mutes aplicados pelo AutoMod do Discord também se estendem.
+- **Remoção conjunta**: remover a sanção de qualquer uma das contas a remove para todas.
 - **Busca agrupada**: [buscar as sanções](./sanctions.mdx#search) de uma conta também mostra as das outras contas do grupo.
-- **AutoMod do Discord**: os timeouts e mutes aplicados pelo AutoMod do Discord também se estendem às contas vinculadas.
-- **Detectadas pelo captcha**: a [Activity do captcha](./captcha.md#activity-alts) pode vincular por conta própria duas contas que tem certeza de serem a mesma pessoa, ou [alertar sua equipe](#alerts) sobre um vínculo provável. Ela se baseia no dispositivo, [nunca no endereço IP](#ip).
 - **Logs**: os vínculos, as remoções e as mudanças de conta principal são registrados nos [logs de moderação](./moderation.mdx#logs). O log de uma sanção cita as contas vinculadas com o nome de usuário delas e, no formato embed, traz um botão “**Contas vinculadas**” que abre o painel `/alt` do membro sancionado.
 
-**Limites:** nenhum no número de contas por grupo nem no número de grupos. Uma sanção se estende a **10 contas vinculadas** de uma vez: as seguintes são sancionadas na próxima mensagem ou na chegada, e o botão abaixo da sanção as sanciona na hora.
+Uma sanção **nunca** se estende às contas que moderam o servidor (administração, gerenciamento do servidor, banimento, expulsão ou castigo de membros), ao dono nem aos bots.
 
-## 🔗 Vincular contas com /alt {#alt}
+**Limites:** nenhum quanto ao número de contas por grupo nem ao número de grupos. Uma sanção se estende a **10 contas vinculadas** de uma vez: as seguintes são sancionadas na próxima mensagem ou na chegada, e o botão sob a sanção as sanciona imediatamente.
 
-Use o comando: ```/alt [membro] [outra]```
+## <BotIcon name="Invite" />Vincular contas com /alt {#alt}
 
-- Sem opção: exibe a lista dos grupos de contas vinculadas do servidor. O botão “**Vincular contas**” vincula ali dois membros do servidor, ou duas contas ausentes por meio de seus IDs.
-- Com `[membro]`: exibe o grupo dessa conta, ou essa conta sozinha se ela não estiver vinculada a nenhuma outra. Cada conta aparece ali com seu estado (banida do servidor, no servidor, fora do servidor, em quarentena), com a conta principal no topo.
-- Com `[membro]` e `[outra]`: vincula diretamente as duas contas, declaradas como a mesma pessoa.
+<Command name="/alt [membro] [outra]" />
 
-Se uma das contas do grupo já estiver banida ([Premium](/pt/premium)), as contas vinculadas compartilham um mesmo banimento: o RaidProtect propõe “**Banir também**” as outras contas, “**Remover o banimento**” da conta banida para todas, ou decidir “**Mais tarde**”.
+- **Sem opção**, o comando mostra a lista dos grupos de contas vinculadas do servidor. O botão “**Vincular contas**” vincula ali dois membros do servidor, ou duas contas ausentes pelos IDs.
+- **Com `[membro]`**, mostra o grupo dessa conta, ou só essa conta se ela não estiver vinculada a nenhuma outra. Cada conta aparece com seu estado (banida do servidor, no servidor, fora do servidor, em quarentena), a conta principal em primeiro.
+- **Com `[membro]` e `[outra]`**, vincula diretamente as duas contas, declaradas como a mesma pessoa.
 
-Substitua `[membro]` e `[outra]` pela menção ou pelo [ID](../guides/id.mdx) das contas desejadas. Os bots não podem ser vinculados.
+Substitua `[membro]` e `[outra]` pela menção ou pelo [ID](../guides/id.mdx) das contas desejadas. Os bots não podem ser vinculados. Os botões do `/alt` exigem a mesma permissão que o comando.
 
-A partir do painel de um grupo:
+Se uma das contas do grupo já estiver banida, as contas vinculadas compartilham o mesmo ban <PremiumTag />. O RaidProtect propõe “**Banir também**” as outras contas, “**Remover o banimento**” da conta banida para todas, ou decidir “**Mais tarde**”.
 
-- “**Vincular um membro**” adiciona uma conta ao grupo: um membro do servidor, ou o ID do Discord de uma conta ausente do servidor.
-- Cada conta tem seu menu “...”: “**Conta principal**” a torna a conta que permanece quando [Uma conta por pessoa](#single-account) está ativo, “**Abrir o /alt dela**” exibe o painel dela e “**Remover do grupo**” desfaz o vínculo. Uma conta removida deixa de ser tratada como a mesma pessoa, mas se tiver sido banida com o grupo, continua banida.
+### Gerenciar um grupo {#manage-group}
+
+No painel de um grupo, “**Vincular um membro**” adiciona uma conta: um membro do servidor, ou o ID do Discord de uma conta ausente do servidor. Cada conta também tem seu menu « ... »:
+
+- “**Conta principal**” a torna a conta que permanece quando [Uma conta por pessoa](#single-account) está ativo.
+- “**Abrir o /alt dela**” mostra o painel dela.
+- “**Remover do grupo**” desfaz o vínculo. Uma conta removida deixa de ser tratada como a mesma pessoa, mas se foi banida junto com o grupo, continua banida.
 
 Você também encontra as contas vinculadas de um membro na [visão de moderação `/modview`](./moderation.mdx#modview), com o botão “**Gerenciar**”.
 
-:::info
-O comando `/alt` e seus botões exigem a permissão **Banir membros**.
-:::
-
-## 🛠️ Configuração das contas duplicadas {#config}
+## <BotIcon name="Settings" />Configuração das contas duplicadas {#config}
 
 1. Use o [comando `/settings`](../setup.md#settings).
 2. Abra a aba “**Moderação**”.
@@ -56,16 +70,17 @@ O comando `/alt` e seus botões exigem a permissão **Banir membros**.
 
 <Settings start="alts" />
 
-A tela abre com a configuração gratuita [Uma conta por pessoa](#single-account), e depois vêm as sanções das contas vinculadas, marcadas como Premium onde forem.
+A tela abre no ajuste [Uma conta por pessoa](#single-account), seguido das sanções das contas vinculadas.
 
 ### Sanções das contas vinculadas <span className="badge-premium">Premium</span> {#modes}
 
-Para cada sanção, escolha como ela se estende ao grupo:
+<SettingsPath to={['Moderação', 'Contas duplicadas', 'Sanções das contas vinculadas']} />
 
-1. Na tela Contas duplicadas, clique em “**Editar**” ao lado de “**Sanções das contas vinculadas**”.
-2. Na janela, escolha um modo para cada sanção.
+<PremiumCard only compact>
 
-O seletor “**Definir tudo como…**” da tela aplica o mesmo modo a todas as sanções de uma só vez.
+Para cada sanção, escolha como ela se estende ao grupo: clique em “**Editar**”, depois escolha um modo para cada uma. O seletor “**Definir tudo como…**” da tela aplica o mesmo modo a todas as sanções de uma vez.
+
+</PremiumCard>
 
 <SettingsModal name="altsModes" />
 
@@ -78,19 +93,21 @@ O seletor “**Definir tudo como…**” da tela aplica o mesmo modo a todas as 
 
 ### Sanção em grupo {#group-sanction}
 
-Quando uma sanção se estende a várias contas, ela aparece no histórico ([`/sanctions`](./sanctions.mdx#search), `/modview`) como **uma única sanção em grupo** (por exemplo “**Banimento em grupo**”), que lista as contas envolvidas (“**Contas**”) com o estado de cada uma. Cada conta mantém a sua própria linha, marcada “Faz parte da sanção em grupo”. Cancelar, excluir ou modificar (motivo, duração) a sanção em grupo age em todas as contas ao mesmo tempo. Uma conta consulta apenas a sua própria linha em `/minhas-sancoes`.
+Quando uma sanção se estende a várias contas, o histórico ([`/sanctions`](./sanctions.mdx#search), `/modview`) mostra **uma única sanção de grupo**, por exemplo “**Banimento em grupo**”. Ela lista as contas envolvidas (“**Contas**”) com o estado de cada uma.
+
+- Cancelar, excluir ou editar (motivo, duração) a sanção de grupo age sobre todas as contas ao mesmo tempo.
+- Cada conta mantém sua própria linha, marcada “Faz parte da sanção em grupo”. É a única que ela vê em `/minhas-sanções`.
 
 ### Sanção de evasão {#evasion}
 
-A sanção de evasão se aplica a uma conta vinculada pega no modo “**Armadilha**”: ela chega ao servidor ou escreve nele durante a sanção de seu grupo.
+<SettingsPath to={['Moderação', 'Contas duplicadas', 'Sanção de evasão']} />
 
-1. Na tela Contas duplicadas, clique em “**Editar**” ao lado de “**Sanção de evasão**”.
-2. Na janela, escolha a “**Sanção**” e, se necessário, sua “**Duração**”.
-
-<SettingsModal name="altsEvasion" />
+Ela se aplica a uma conta vinculada tratada no modo “**Armadilha**”: ela entra no servidor ou escreve nele durante a sanção do grupo. Clique em “**Editar**”, depois escolha a “**Sanção**” e, se necessário, a “**Duração**”:
 
 - “**Resto da sanção**” *(padrão)*: a conta compartilha a sanção do grupo até o fim, sem sanção em seu nome.
 - **Uma sanção** (Banimento, Expulsão, Mute, Jail ou Timeout): ela é aplicada em seu nome, com sua própria duração, e depois vale para todo o grupo. Um mute ou um jail volta se a conta sair do servidor e entrar de novo. Deixe a duração vazia para uma sanção definitiva (ex.: `1h`, `3d`, `2w`).
+
+<SettingsModal name="altsEvasion" />
 
 :::info
 Um timeout sempre exige uma duração, de no máximo 28 dias. O mute e o jail exigem que seu [cargo](./sanctions.mdx#config) esteja configurado.
@@ -98,12 +115,9 @@ Um timeout sempre exige uma duração, de no máximo 28 dias. O mute e o jail ex
 
 ### Uma conta por pessoa {#single-account}
 
-Com essa configuração, gratuita como a detecção pelo captcha, apenas a **conta principal** de cada grupo circula no servidor. As outras contas são colocadas em **quarentena** com o [cargo de jail](./sanctions.mdx#jail) (sanção “**Quarentena**” no histórico). Elas saem dela por conta própria se se tornarem a conta principal ou se forem removidas do grupo.
+<SettingsPath to={['Moderação', 'Contas duplicadas', 'Uma conta por pessoa']} />
 
-1. Use o [comando `/settings`](../setup.md#settings).
-2. Abra a aba “**Moderação**”.
-3. Clique em “**Configurar**” ao lado de “**Contas duplicadas**”.
-4. Clique em “**Ativar**” ao lado de “**Uma conta por pessoa**”.
+Clique em “**Ativar**” para que só a **conta principal** de cada grupo circule no servidor. As outras contas são colocadas em **quarentena** com o [cargo de jail](./sanctions.mdx#jail) (sanção “**Quarentena**” no histórico). Elas saem sozinhas se virarem a conta principal ou forem removidas do grupo.
 
 :::info
 Essa configuração exige um [cargo Jail](./sanctions.mdx#jail). Se não houver, uma janela propõe “**Ativar e configurar o jail**”: a configuração é ativada, e as contas secundárias são colocadas em quarentena assim que o cargo existir.
@@ -115,12 +129,14 @@ O RaidProtect registra se um vínculo veio da sua equipe ou do bot (o [captcha](
 
 ### Alertas de conta duplicada {#alerts}
 
-No captcha, um recém-chegado provavelmente ligado a um membro do seu servidor alerta sua equipe, que vincula ou não. Um vínculo criado automaticamente não alerta. Um membro que você sanciona e para o qual o RaidProtect conhece contas duplicadas prováveis também é sinalizado a você, na confirmação da sanção ou por um alerta “**Conta duplicada provável: … (membro sancionado)**”.
+<SettingsPath to={['Moderação', 'Contas duplicadas', 'Alertas de conta duplicada']} />
 
-1. Use o [comando `/settings`](../setup.md#settings).
-2. Abra a aba “**Moderação**”.
-3. Clique em “**Configurar**” ao lado de “**Contas duplicadas**”.
-4. Na linha “**Alertas de conta duplicada**”, clique em “**Limites**” ou “**Canal e cargo**”. O resumo da linha descreve cada limite e nomeia o canal e o cargo.
+Sua equipe é alertada em dois casos:
+
+- **No captcha**, quando um recém-chegado provavelmente está ligado a um membro do seu servidor. Sua equipe escolhe vincular ou não. Um vínculo feito automaticamente não alerta.
+- **Em uma sanção**, quando o RaidProtect conhece prováveis contas duplicadas do membro sancionado. Elas são indicadas na confirmação da sanção ou por um alerta “**Provável conta duplicada: … (membro punido)**”.
+
+Clique em “**Limites**” ou “**Canal e cargo**” para ajustar esses alertas. O resumo da linha descreve cada limite e cita o canal e o cargo.
 
 **Limites:**
 
@@ -131,21 +147,37 @@ No captcha, um recém-chegado provavelmente ligado a um membro do seu servidor a
 
 O limite de alerta permanece estritamente inferior ao limite de vínculo automático.
 
-**Canal e cargo:** escolha o “**Canal de alerta**” (opcional: caso contrário, o canal das [denúncias](./reports.md), depois os logs do captcha, sem menção) e a “**Menção**”: um cargo, @everyone ou @here. As caixas “**Criar o canal**” e “**Criar o cargo**” deixam o RaidProtect criar um canal #alertas-contas-duplicadas, fechado para @everyone, e um cargo “Alertas contas duplicadas”; uma caixa marcada prevalece sobre o canal ou o cargo selecionado. O cargo é avisado no primeiro suspeito, depois a cada 5 alertas ou a cada hora.
+**Canal e cargo:**
 
-Em um alerta, cada conta provável tem sua linha e seu menu “...”: “**Vincular**” ou “**Mantida sem vínculo**” para uma dúvida, “**Desvincular**” ou “**Mantida vinculada**” para um vínculo criado automaticamente. Uma escolha substitui o menu pelo resultado e pelo nome de quem decidiu; o alerta é tratado quando todas as suas linhas o são.
+- “**Canal de alerta**”: opcional. Sem canal escolhido, os alertas vão para o canal das [denúncias](./reports.md), depois para os logs do captcha, sem menção.
+- “**Menção**”: um cargo, `@everyone` ou `@here`. O cargo é avisado no primeiro suspeito, depois a cada 5 alertas ou a cada hora.
+- “**Criar o canal**” e “**Criar o cargo**”: o RaidProtect cria um canal #alertas-contas-duplicadas, fechado para `@everyone`, e um cargo “Alertas contas duplicadas”. Uma caixa marcada prevalece sobre o canal ou o cargo selecionado.
+
+**Tratar um alerta:** cada conta provável tem sua linha e seu menu « ... ». Escolha “**Vincular**” ou “**Manter sem vínculo**” para uma dúvida, “**Desvincular**” ou “**Manter vinculada**” para um vínculo feito automaticamente. Uma escolha substitui o menu pelo resultado e pelo nome de quem decidiu; o alerta é tratado quando todas as suas linhas são.
 
 ## Perguntas frequentes {#faq}
+
+### Como saber se um membro tem uma conta duplicada no Discord?
+
+Com o [captcha](./captcha.md#activity-alts) do RaidProtect, um recém-chegado provavelmente controlado pela mesma pessoa que um membro do seu servidor é sinalizado à sua equipe. Para ver as contas já vinculadas a um membro, use `/alt` com a menção ou o [ID](../guides/id.mdx) dele.
+
+### Como impedir que um membro banido volte com outra conta?
+
+Vincule as contas dele com `/alt`. No modo “**Imediato**”, banir uma bane também todas as outras, mesmo as que não estão no servidor. A extensão das sanções é reservada aos servidores [Premium](/premium).
+
+### Como proibir contas duplicadas em um servidor Discord?
+
+Ative [Uma conta por pessoa](#single-account): só a conta principal de cada grupo mantém acesso ao servidor, as outras são colocadas em quarentena com o cargo de jail. O ajuste age sobre as contas vinculadas, pela sua equipe ou pelo captcha.
 
 ### As contas duplicadas são compartilhadas entre servidores?
 
 Não. Os grupos são próprios do seu servidor e nada é compartilhado com outros servidores.
 
-### O RaidProtect usa o endereço IP para detectar as contas duplicadas? {#ip}
+### O RaidProtect usa o endereço IP para detectar contas duplicadas? {#ip}
 
-Não. Nunca obtemos o endereço IP: o bot não o recebe do Discord, e a [Activity do captcha](./captcha.md#privacy) passa pelo proxy do Discord, que não o repassa. As contas duplicadas são vinculadas pela sua equipe com `/alt`, ou detectadas pela verificação do dispositivo, feita com o consentimento do membro. Um vínculo que se baseia apenas no dispositivo nunca é aplicado automaticamente: ele é proposto à sua equipe. Para saber mais, leia nosso artigo sobre [o captcha e a verificação no Discord](/pt/learn/captcha-discord#alts).
+Não. Nunca obtemos o endereço IP: o bot não o recebe do Discord, e a [Activity do captcha](./captcha.md#privacy) passa pelo proxy do Discord, que não o repassa. As contas duplicadas são vinculadas pela sua equipe com `/alt`, ou detectadas pela verificação do dispositivo, feita com o consentimento do membro. Um vínculo que se baseia apenas no dispositivo nunca é aplicado automaticamente: ele é proposto à sua equipe. Para saber mais, leia nosso artigo sobre [o captcha e a verificação no Discord](/learn/captcha-discord#alts).
 
-### O que acontece quando eu removo o banimento de uma das contas?
+### O que acontece quando removo o banimento de uma das contas?
 
 Remover a sanção de uma das contas a remove para todas as contas do grupo.
 

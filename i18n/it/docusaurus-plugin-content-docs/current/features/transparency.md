@@ -1,17 +1,34 @@
 ---
-title: Trasparenza
-description: "La Trasparenza di RaidProtect mostra ai tuoi membri come viene moderato il server: riepiloghi periodici, modlog pubblico e comando /transparency."
+title: "Trasparenza della moderazione su Discord"
+sidebar_label: Trasparenza
+description: "Mostra ai tuoi membri come viene moderato il tuo server Discord: riepiloghi regolari, sanzioni pubblicate in un canale e comando /transparency."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import TransparencyMockup from '@site/src/components/DiscordMessage/mockups/transparency';
+
+Su un server Discord, i tuoi membri non vedono cosa fa il tuo team di moderazione. La **Trasparenza** di RaidProtect glielo mostra, senza che tu debba scrivere alcun resoconto.
 
 <TransparencyMockup />
 
-La Trasparenza permette di mostrare ai tuoi membri come viene moderato il server. Si basa su tre elementi complementari: dei **riepiloghi di moderazione periodici**, un **modlog pubblico** e il **comando `/transparency`**.
+<InBrief>
 
-## 🛠️ Configurazione della Trasparenza {#config}
+- <BotIcon name="Search" />**A cosa serve:** mostrare ai tuoi membri quante sanzioni vengono prese, quali, e da chi se lo desideri.
+- <BotIcon name="Settings" />**Dove impostarlo:** <SettingsPath to={['Moderazione', 'Trasparenza']} />
+
+</InBrief>
+
+## <BotIcon name="Info" />Come funziona la Trasparenza? {#working}
+
+Ha tre parti, che puoi combinare:
+
+| Parte | Cosa vedono i tuoi membri |
+|---|---|
+| [Riepiloghi periodici](#recaps) | Un riassunto numerico della moderazione, pubblicato a intervalli regolari in un canale. |
+| [Modlog pubblico](#modlog) | Ogni azione di moderazione, una per una, in un canale. |
+| [Comando `/transparency`](#command) | L'ultimo rapporto, mostrato a richiesta. |
+
+## <BotIcon name="Settings" />Configurare la Trasparenza {#config}
 
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Moderazione**”.
@@ -21,22 +38,29 @@ La schermata ti dà accesso ai “**Riepiloghi periodici**”, al “**Modlog pu
 
 <Settings start="transparency" />
 
-## 📊 Riepiloghi periodici {#recaps}
+## <BotIcon name="Calendar" />Riepiloghi periodici {#recaps}
 
-Un riepilogo è un sommario aggregato delle azioni di moderazione, pubblicato automaticamente in un canale secondo la frequenza scelta.
+Un riepilogo è un riassunto numerico delle azioni di moderazione, pubblicato automaticamente in un canale alla frequenza scelta. Contiene:
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Moderazione**”.
-3. Clicca su “**Configurare**” accanto a “**Trasparenza**”.
-4. Clicca su “**Configurare**” accanto a “**Riepiloghi periodici**”.
-5. Clicca su “**Aggiungi**” accanto a uno slot libero.
-6. Si apre la schermata del nuovo riepilogo: regola la sua **frequenza**, il suo **canale** di pubblicazione, eventualmente un ruolo da **menzionare**, poi clicca su “**Attivare**” a destra del titolo.
+- il **numero totale di azioni di moderazione** nel periodo;
+- il dettaglio per tipo di sanzione (ban, softban, espulsioni, timeout, mute, imprigionamenti, avvertimenti e altre azioni);
+- il numero di **truffe bloccate da [ScamLens](./scam-images.md)**;
+- la ripartizione tra azioni **automatiche** e azioni **del team**.
+
+### Creare un riepilogo {#create-recap}
+
+<SettingsPath to={['Moderazione', 'Trasparenza', 'Riepiloghi periodici']} />
+
+1. Clicca su “**Aggiungi**” accanto a uno slot libero.
+2. Si apre la schermata del nuovo riepilogo: imposta la sua **frequenza**, il **canale** di pubblicazione, eventualmente un ruolo da **menzionare**, poi clicca su “**Attivare**” a destra del titolo.
 
 Per tornare più tardi su un riepilogo, clicca su “**Modifica**” accanto a esso nell'elenco.
 
 <Settings start="recaps" />
 
-Un nuovo riepilogo viene creato disattivato, settimanale, pubblicato verso le 08:00, nel canale del modlog pubblico. Le frequenze disponibili sono: **Settimanale** (predefinita), **Ogni due settimane**, **Mensile**, **Trimestrale** e **Annuale**. Due riepiloghi con la stessa frequenza non possono essere pubblicati nello stesso canale.
+Un nuovo riepilogo viene creato disattivato. Per impostazione predefinita, è settimanale e pubblicato verso le 08:00 nel canale del modlog pubblico.
+
+Le frequenze disponibili sono: **Settimanale**, **Ogni due settimane**, **Mensile**, **Trimestrale** e **Annuale**. Due riepiloghi con la stessa frequenza non possono essere pubblicati nello stesso canale.
 
 Dalla schermata di un riepilogo, puoi anche:
 
@@ -45,13 +69,7 @@ Dalla schermata di un riepilogo, puoi anche:
 - cliccare su “**Alimentare /transparency**” per renderlo la fonte del [comando `/transparency`](#command);
 - eliminarlo con “**Elimina**”.
 
-Il riepilogo contiene:
-- il **numero totale di azioni di moderazione** nel periodo;
-- il dettaglio per tipo di sanzione (bandi, softban, espulsioni, timeout, mute, imprigionamenti, avvertimenti e altre azioni);
-- il numero di **truffe bloccate da [ScamLens](./scam-images.md)**;
-- la ripartizione tra azioni **automatiche** e azioni **del team**.
-
-**Limiti:** 1 riepilogo nella versione gratuita, 5 riepiloghi nella versione [Premium](/it/premium) (per esempio un riepilogo settimanale per il team e un riepilogo mensile pubblico).
+Hai diritto a **1 riepilogo**, oppure **5** con <PremiumTag /> (per esempio un riepilogo settimanale per il team e uno mensile pubblico).
 
 ### Orario di pubblicazione {#recap-schedule}
 
@@ -63,50 +81,59 @@ Il riepilogo contiene:
 | Versione | Momento di pubblicazione |
 |---|---|
 | Gratuita | In una fascia di 12 ore a partire dall'ora scelta |
-| [Premium](/it/premium) | Verso l'ora scelta, con un'approssimazione di 1 ora |
+| <PremiumTag /> | Verso l'ora scelta, con un'ora di approssimazione |
 
-L'ora scelta segue il **fuso orario del server**, ricordato sotto la riga “**Orario**”. Si regola una sola volta per tutto il server, nella scheda “**Generale**”:
+L'ora scelta segue il **fuso orario del server**, richiamato sotto la riga “**Orario**”. Si imposta una sola volta per tutto il server:
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Generale**”.
-3. Clicca su “**Modifica**” accanto a “**Fuso orario**”.
-4. Scegli il tuo scostamento in “**Fuso (UTC)**”, oppure inserisci un “**Fuso orario personalizzato**” come `Europe/Rome`, che ha la precedenza e gestisce automaticamente l'ora legale.
+<SettingsPath to={['Generale', 'Fuso orario']} />
+
+Clicca su “**Modifica**”, poi scegli il tuo scarto orario in “**Fuso (UTC)**”, oppure inserisci un “**Timezone personalizzato**” come `Europe/Paris`, che ha la priorità e gestisce automaticamente l'ora legale.
 
 <SettingsModal name="timezone" />
 
-## 📢 Modlog pubblico {#modlog}
+## <BotIcon name="Logs" />Modlog pubblico {#modlog}
 
 Il modlog pubblico pubblica **ogni azione di moderazione** in un canale visibile ai tuoi membri, con solo le informazioni che scegli di mostrare.
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Moderazione**”.
-3. Clicca su “**Configurare**” accanto a “**Trasparenza**”.
-4. Clicca su “**Configurare**” accanto a “**Modlog pubblico**”.
-5. Seleziona un canale, oppure clicca su “**Crearne uno per me**” (RaidProtect crea il canale `public-modlog`, in sola lettura per @everyone).
-6. In “**Informazioni mostrate**”, scegli: “**Motivo**”, “**Moderatore**”, “**Durata**”, “**Membro sanzionato**” (predefinito: Motivo e Durata).
-7. In “**Sanzioni pubblicate**”, scegli: “**Manuali (team)**” e/o “**Automatiche (RaidProtect)**” (predefinito: entrambe).
-8. Clicca su “**Attivare**” a destra del titolo della schermata.
+<SettingsPath to={['Moderazione', 'Trasparenza', 'Modlog pubblico']} />
+
+1. Seleziona un canale, oppure clicca su “**Crearne uno per me**” (RaidProtect crea il canale `public-modlog`, in sola lettura per `@everyone`).
+2. In “**Informazioni mostrate**”, scegli: “**Motivo**”, “**Moderatore**”, “**Durata**”, “**Membro sanzionato**” (predefinito: Motivo e Durata).
+3. In “**Sanzioni pubblicate**”, scegli: “**Manuali (team)**” e/o “**Automatiche (RaidProtect)**” (predefinito: entrambe).
+4. Clicca su “**Attivare**” a destra del titolo della schermata.
 
 <Settings start="modlog" />
 
-Quando l'azione è automatica e la visualizzazione del moderatore è attivata, il modlog indica “RaidProtect” al posto del nome del moderatore.
+Quando l'azione è automatica e la visualizzazione del moderatore è attiva, il modlog indica “RaidProtect” al posto del nome del moderatore.
 
 I messaggi del modlog non notificano nessuno: né il membro sanzionato né il moderatore ricevono una menzione.
 
-## 📜 Il comando `/transparency` {#command}
+## <BotIcon name="Search" />Il comando `/transparency` {#command}
 
-Usa il comando: ```/transparency```
+<Command name="/transparency" />
 
-Permette a qualsiasi membro di consultare l'**ultimo rapporto di trasparenza** del periodo concluso (risposta effimera, visibile solo al membro).
+Qualsiasi membro può usarlo per consultare l'**ultimo rapporto di trasparenza**, quello dell'ultimo periodo concluso. Solo lui vede la risposta.
 
 - Il comando deve essere attivato con l'interruttore “**Comando /transparency**” della schermata Trasparenza.
 - Se hai più riepiloghi, il pulsante “**Alimentare /transparency**” su un riepilogo lo designa come la fonte usata dal comando. Questo riepilogo è contrassegnato da una ⭐ nell'elenco.
 
 ## Domande frequenti {#faq}
 
+### Come mostrare le sanzioni ai propri membri su Discord?
+
+Attiva il [modlog pubblico](#modlog): RaidProtect pubblica ogni azione di moderazione nel canale che preferisci, con le informazioni che spunti. Per mostrare solo dei numeri, programma invece un [riepilogo periodico](#recaps).
+
+### La Trasparenza è gratuita?
+
+Sì. La versione gratuita comprende 1 riepilogo, pubblicato in una fascia di 12 ore. Il [Premium](/premium) permette di programmarne 5, pubblicati con un'ora di approssimazione.
+
+### Il membro sanzionato riceve una notifica dal modlog pubblico?
+
+No. I messaggi del modlog non menzionano né il membro sanzionato né il moderatore.
+
 ### Quanti riepiloghi posso programmare?
 
-Uno solo nella versione gratuita, fino a cinque con il [Premium](/it/premium).
+Uno solo nella versione gratuita, fino a cinque con il [Premium](/premium).
 
 ### A che ora viene pubblicato il riepilogo?
 

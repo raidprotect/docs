@@ -1,36 +1,55 @@
 ---
-title: Bedrägeribilder
-description: "ScamLens, RaidProtects bedrägeriskydd, upptäcker och raderar automatiskt bedrägeribilder på din Discord-server. Aktivt som standard, utan konfiguration."
+title: "Anti-scam på Discord: blockera bedrägeribilder"
+sidebar_label: Bedrägeribilder
+description: "ScamLens, RaidProtects anti-scam, tar bort bedrägeribilder från din Discord-server och sanktionerar kapade konton. Aktivt som standard."
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect skyddar automatiskt din server mot **bedrägeribilder** (kryptobedrägerier, falska giveaways, falska kasinoerbjudanden). Skyddet heter **ScamLens**: det analyserar de bilder som läggs upp, raderar de som är kända bedrägerier och sanktionerar kontot bakom meddelandet (ofta ett [kapat konto](/sv/learn/token-grabber)).
+En medlem på din Discord-server postar plötsligt en falsk giveaway eller en kasinoreklam: det är ofta ett [kapat konto](/learn/token-grabber) som sprider ett bedrägeri. **ScamLens**, RaidProtects anti-scam, analyserar postade bilder, tar bort kända **bedrägeribilder** och sanktionerar kontot som skickade dem.
 
 <AntiScamMockup />
 
-:::tip Ingen konfiguration behövs
-ScamLens är **aktiverat som standard så fort RaidProtect kommer till din server**. Du är skyddad direkt, utan att ställa in något.
-:::
+<InBrief>
 
-## ❓ Så fungerar det {#working}
+- <BotIcon name="ScamLens" />**Vad den gör:** tar bort bedrägeribilder (krypto, falska giveaways, falska kasinokampanjer) innan en medlem hinner gå i fällan.
+- <BotIcon name="Time" />**Som standard:** aktivt så fort RaidProtect kommer till din server, utan att du ställer in något.
+- <BotIcon name="Settings" />**Var den ställs in:** <SettingsPath to={['Skydd', 'Automod', 'Bilder']} />
 
-ScamLens jämför varje bild som läggs upp med kända bedrägerier, även bilder som läggs till i ett meddelande genom att redigera det: de analyseras som bilderna i ett nytt meddelande. Meddelandenas text används inte för att känna igen ett bedrägeri. Den används bara för att hitta kopior av ett ändrat bedrägerimeddelande: samma text som samma författare har lagt upp i andra kanaler raderas tillsammans med det.
+</InBrief>
 
-Beroende på vilken träff som hittas:
+## <BotIcon name="ScamLens" />Hur fungerar det? {#working}
 
-- **Säker träff:** meddelandet **raderas** omedelbart och dess författare **sanktioneras**. Sanktionsloggen anger vilken kanal det gällde.
-- **Osäker träff:** meddelandet raderas **som en försiktighetsåtgärd**, utan sanktion. Meddelanden som raderas så från samma medlem bildar en **incident**, som beskrivs i en enda modereringslogg: den skickas en minut efter det första meddelandet, om inte medlemmen har sanktionerats under tiden, och kompletteras sedan vid varje nytt meddelande (berörda kanaler, bilder dolda som spoiler). Dess knappar ”**Sanktionera**” och ”**Ignorera**” låter ditt team avgöra, med behörigheten `Moderera medlemmar`. Om ScamLens bekräftar bedrägeriet inom 15 minuter efter det sista meddelandet tillämpas sanktionen av sig själv och noteras i loggen.
-- **Bedrägeri bekräftat senare:** RaidProtect raderar meddelandet men sanktionerar inte av sig själv. Ett kort i dina modereringsloggar anger den planerade sanktionen, med knapparna ”**Sanktionera**” och ”**Ignorera**”. Du behöver behörigheten `Moderera medlemmar` för att avgöra. Efter 24 timmar från att meddelandet skickades skickas inget kort.
+ScamLens jämför varje postad bild med kända bedrägerier. Bilder som läggs till i ett meddelande genom redigering analyseras som i ett nytt meddelande.
 
-Sanktionens orsak är ”Bedrägeri (kryptobilder) upptäckt”. På en [Premium](/sv/premium)-server får den sanktionerade medlemmen också ett DM.
+Vad som händer beror på resultatet:
+
+| Resultat | Meddelande | Författare |
+|---|---|---|
+| **Säker träff** | Tas bort direkt | Sanktioneras. Sanktionsloggen anger den berörda kanalen. |
+| **Osäker träff** | Tas bort som försiktighetsåtgärd | Ingen omedelbar sanktion: [ditt team avgör](#incident). |
+| **Bedrägeri som bekräftas senare** | Tas bort när det sker | Ingen automatisk sanktion: [ditt team avgör](#confirmed-later). |
+
+Sanktionsorsaken är ”Bedrägeri (kryptobilder) upptäckt”. På en <PremiumTag />-server får den sanktionerade medlemmen också ett privat meddelande.
+
+Meddelandets text används inte för att känna igen ett bedrägeri. Den används bara för att hitta kopior av ett redigerat bedrägerimeddelande: samma text som samma författare postat i andra kanaler tas bort tillsammans med det.
 
 ScamLens hanterar bara **bilder**. Andra typer av spam hanteras av [Antispam](./anti-spam.mdx) och [HoneyPot](./honeypot.md).
 
-## 🔧 Konfigurera ScamLens {#config}
+### Osäker träff {#incident}
 
-ScamLens ställs in i modulen **Automod** under fliken ”**Skydd**”, på skärmen ”**Bildfilter**”.
+Meddelanden från samma medlem som tagits bort som försiktighetsåtgärd bildar ett **ärende**, beskrivet i en enda modereringslogg. Den skickas en minut efter det första meddelandet, om inte medlemmen har sanktionerats under tiden. Den kompletteras sedan för varje nytt meddelande: berörda kanaler, bilder dolda som spoiler.
+
+Knapparna ”**Sanktionera**” och ”**Ignorera**” i loggen låter ditt team avgöra, med behörigheten `Tidsgränsa medlemmar`. Om ScamLens bekräftar bedrägeriet inom 15 minuter efter det sista meddelandet tillämpas sanktionen av sig själv och noteras i loggen.
+
+### Bedrägeri som bekräftas senare {#confirmed-later}
+
+RaidProtect tar bort meddelandet men sanktionerar inte själv. Ett kort i dina modereringsloggar visar den planerade sanktionen, med knapparna ”**Sanktionera**” och ”**Ignorera**”. Du behöver behörigheten `Tidsgränsa medlemmar` för att avgöra. Efter 24 timmar från att meddelandet skickades skickas inget kort.
+
+## <BotIcon name="Settings" />Ställ in ScamLens {#config}
+
+ScamLens är ett av filtren i [Automod](./automod.md). Det ställs in på skärmen ”**Bildfilter**”.
 
 1. Kör [kommandot `/settings`](../setup.md#settings).
 2. Öppna fliken ”**Skydd**”.
@@ -45,34 +64,38 @@ På skärmen ”**Bildfilter**” klickar du på ”**Avaktivera**” (eller ”
 
 ### Välj sanktion och varaktighet {#sanction}
 
-I väljaren ”**Tillämpad sanktion**” väljer du:
-- ”**Standard**”: sanktionen från din [HoneyPot](./honeypot.md#sanction) om den är aktiv, annars en timeout;
-- eller en bestämd sanktion: Ban, Softban, Jail, Kick, Mute, Timeout eller Varning.
+| Väljare | Möjliga val | ”**Standard**” |
+|---|---|---|
+| ”**Tillämpad sanktion**” | Bannlysning, Softban, Jail, Kick, Timeout eller Varning | Sanktionen från din [HoneyPot](./honeypot.md#sanction) om den är aktiv, annars en Timeout |
+| ”**Sanktionens varaktighet**” | 5 minuter, 1 timme, 1 dag eller ”**Eget värde**” (till exempel `30m`, `2h`, `7d`) | Varaktigheten från din HoneyPot om den är aktiv, annars **1 dag** |
 
-I väljaren ”**Sanktionens varaktighet**” väljer du 5 minuter, 1 timme, 1 dag eller ”**Eget värde**” (till exempel `30m`, `2h`, `7d`). Alternativet ”**Standard**” följer din HoneyPots varaktighet om den är aktiv, annars **1 dag**. En varaktighet som väljs här gäller bara ScamLens, oberoende av Antispam och HoneyPot. Den gäller också sanktioner som kommer i efterhand.
+En varaktighet som väljs här gäller bara ScamLens, oberoende av Antispam och HoneyPot. Den gäller också sanktioner som kommer i efterhand.
 
-:::info
-- En **Jail** eller **Mute** utan konfigurerad roll blir en **Timeout**.
-- Det offentliga meddelandet som tillkännager sanktionen följer inställningen ”**Offentligt sanktionsmeddelande**” i [Antispam](./anti-spam.mdx#public-message), som kan stängas av med Premium.
-:::
+- En **Jail** utan konfigurerad roll blir en **Timeout**.
+- Om din server har en [Mute-roll](./sanctions.mdx#mute) går en timeout som är längre än din [Mute-tröskel](./sanctions.mdx#mute-threshold) via den rollen.
+- Det offentliga meddelandet som tillkännager sanktionen följer inställningen ”**Offentligt sanktionsmeddelande**” i [Antispam](./anti-spam.mdx#public-message), som kan inaktiveras med <PremiumTag />.
 
-## 🗂️ Bildkatalog <span className="badge-premium">Premium</span> {#catalog}
+## <BotIcon name="Custom" />Bildkatalog <span className="badge-premium">Premium</span> {#catalog}
 
-Utöver den globala katalogen ”Crypto Scam”, som vi sköter och som gäller på alla servrar, kan [Premium](/sv/premium)-servrar blockera **sina egna bilder**, oavsett innehåll: skärmbilder av falska Nitro, bilder från ett bedrägeri som riktar sig mot din community, bilder som är förbjudna på din server …
+Den globala katalogen ”Crypto Scam”, som vi sköter, tillämpas på alla servrar.
+
+<PremiumCard only compact>
+
+Utöver den här katalogen kan du blockera **dina egna bilder**, oavsett innehåll: skärmbilder av falsk Nitro, bilder från ett bedrägeri som riktar sig mot ditt community, bilder som är förbjudna på din server …
 
 **Gränser:** 2 listor per server, 10 bilder per uppladdning.
 
+</PremiumCard>
+
 ### Skapa en lista {#lists}
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Skydd**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Automod**”.
-4. Klicka på ”**Konfigurera**” bredvid ”**Bilder**”.
-5. Under ”**Bildkatalog**” klickar du på ”**Skapa en lista**” och ger den ett namn.
-6. Välj listans ”**Kontrollkanal**”.
-7. Klicka på ”**Lägg till bilder**” och skicka upp till 10 bilder. Resultatet anger vilka bilder som lagts till, vilka varianter som kopplats ihop, vilka dubbletter som ignorerats och vilka bilder som nekats.
+<SettingsPath to={['Skydd', 'Automod', 'Bilder', 'Bildkatalog']} />
 
-Bilderna i en lista raderas så fort de dyker upp igen på din server, och deras författare får den sanktion som valts ovan, eller listans egen om du har gett den en (se nedan). Sanktionens orsak nämner listan (”Bild från listan ”_namn_””). Utan sanktion noteras raderingen i dina modereringsloggar, med kanal och lista.
+1. Klicka på ”**Skapa en lista**” och ge den ett namn.
+2. Välj listans ”**Kontrollkanal**”.
+3. Klicka på ”**Lägg till bilder**” och skicka upp till 10 bilder. Resultatet anger de bilder som lagts till, de varianter som kopplats, ignorerade dubbletter och nekade bilder.
+
+Bilderna i en lista tas bort så fort de dyker upp igen på din server, och författaren får [filtrets sanktion](#sanction), eller [listans egen](#list-sanction) om du gett den en. Sanktionsorsaken nämner listan (”Bild från listan _namn_”). Utan sanktion noteras borttagningen i dina modereringsloggar, med kanal och lista.
 
 ### Listans sanktion {#list-sanction}
 
@@ -80,27 +103,28 @@ Varje lista har en egen skärm. Klicka på ”**Ställ in**” bredvid listan oc
 
 ### Radera en lista {#delete-list}
 
-På listans skärm raderar ”**Radera listan**” den efter bekräftelse: dess referensbilder upptäcks inte längre och dess egen sanktion försvinner. Sanktioner som redan har tillämpats ligger kvar. Det går inte att ångra. En lista som skapats med Premium kan raderas även när prenumerationen har tagit slut.
+På listans skärm raderar ”**Radera listan**” den efter bekräftelse. Det är slutgiltigt: dess referensbilder upptäcks inte längre och dess egen sanktion försvinner. Redan utdelade sanktioner finns kvar. En lista som skapats med Premium kan raderas även när prenumerationen har upphört.
 
 ### Kontrollkanal {#review}
 
 När en bild liknar en bild i din lista utan att det är en säker träff flaggar vi den i listans **kontrollkanal** (”Kontroll krävs: listan …”), med två knappar:
-- ”**Bekräfta, det är förbjudet**”: bilden går in i katalogen, meddelandet raderas och dess författare sanktioneras;
+
+- ”**Bekräfta, det är förbjudet**”: bilden går in i katalogen, meddelandet tas bort och författaren sanktioneras.
 - ”**Avfärda, det är okej**”: den här bilden utlöser inte längre någon kontroll.
 
-Du behöver behörigheten `Hantera server` för att avgöra. Utan kontrollkanal förblir osäkra träffar tysta.
+Du behöver behörigheten `Hantera server` för att avgöra. Utan kontrollkanal blir du inte varnad för osäkra träffar.
 
-## 📊 Transparens {#reports}
+## <BotIcon name="Activity" />Transparens {#reports}
 
 Varje bedrägeri som ScamLens blockerar:
 
-- visas i serverns [sammanfattningar i Transparens](./transparency.md#recaps) (”X bedrägerier blockerade av ScamLens”);
-- räknas i räknaren för markerade konton i [HoneyPot](./honeypot.md);
+- visas i serverns [Transparens-sammanställningar](./transparency.md#recaps) (”X bedrägerier blockerade av ScamLens”);
+- räknas i räknaren för anmälda konton i [HoneyPot](./honeypot.md);
 - stärker skyddet för **alla servrar** som använder RaidProtect.
 
 ### Våra månadsrapporter {#recaps}
 
-Varje månad publicerar vi **[Hotvädret](/blog/tags/threats)**, en offentlig sammanställning av ScamLens aktivitet. Siffrorna är ackumulerade sedan [lanseringen den 14 februari 2026](/blog/scamlens-early-activation), över alla servrar som skyddas av RaidProtect:
+Varje månad publicerar vi **[Hotrapporten](/blog/tags/threats)**, en offentlig sammanställning av ScamLens aktivitet. Siffrorna är ackumulerade sedan [lanseringen den 14 februari 2026](/blog/scamlens-early-activation), för alla servrar som skyddas av RaidProtect:
 
 | Rapport | Raderade bedrägeribilder | Identifierade kapade konton |
 |---|---|---|
@@ -111,7 +135,23 @@ Varje månad publicerar vi **[Hotvädret](/blog/tags/threats)**, en offentlig sa
 
 ## Vanliga frågor {#faq}
 
-### Måste jag konfigurera ScamLens?
+### Hur blockerar jag bedrägeribilder på Discord?
+
+Lägg till RaidProtect på din server: ScamLens är aktiverat från start. Det tar bort kända bedrägeribilder och sanktionerar kontot som postar dem, utan att du ställer in något.
+
+### Varför postar en medlem på min server kasino- eller kryptobilder?
+
+Kontot är ofta [kapat](/learn/token-grabber): någon annan använder det för att sprida bedrägeriet. ScamLens tar bort bilderna och [sanktionerar kontot](#sanction).
+
+### Är ScamLens gratis?
+
+Ja. Upptäckt av kända bedrägeribilder, borttagning och sanktion är gratis och aktiva som standard. Bara [bildkatalogen](#catalog), för att blockera dina egna bilder, är reserverad för [Premium](/premium)-servrar.
+
+### Hur blockerar jag en specifik bild på min Discord-server?
+
+Med [Premium](/premium) skapar du en [bildlista](#lists) och lägger till bilden. Den tas bort så fort den dyker upp igen på din server, och författaren får den sanktion du valt.
+
+### Måste jag ställa in ScamLens?
 
 Nej. ScamLens är aktiverat som standard så fort RaidProtect kommer till din server. Du är skyddad direkt, utan att ställa in något.
 
@@ -121,8 +161,8 @@ Nej, ScamLens hanterar bara bilder. Som standard blockerar det kända bedrägeri
 
 ### Vilken sanktion tillämpas på en bedrägeribild?
 
-Som standard tillämpar ScamLens sanktionen och varaktigheten från din [HoneyPot](./honeypot.md#sanction), eller en Timeout på en dag om HoneyPot inte är aktiverat. Du kan välja en annan sanktion och en annan varaktighet i /settings, fliken Skydd, modulen Automod, skärmen Bildfilter.
+Som standard tillämpar ScamLens sanktionen och varaktigheten från din [HoneyPot](./honeypot.md#sanction), eller en Timeout på en dag om HoneyPot inte är aktiverat. Du kan välja en annan sanktion och varaktighet i `/settings`, fliken Skydd, modulen Automod, skärmen Bildfilter.
 
 ### Hur inaktiverar jag ScamLens?
 
-I /settings, fliken Skydd, klickar du på ”Konfigurera” bredvid Automod, sedan bredvid Bilder, och använder reglaget uppe till höger på skärmen Bildfilter.
+I `/settings`, fliken Skydd, klicka på ”**Konfigurera**” bredvid Automod och sedan bredvid Bilder, och använd omkopplaren uppe till höger på skärmen Bildfilter.

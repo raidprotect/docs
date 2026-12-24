@@ -9220,7 +9220,7 @@
     "message": "Roll att nämna"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Blockerar meddelanden som innehåller en länk, utom till dina tillåtna domäner. En GIF från väljaren räknas som en länk: tillåt `tenor.com` för att släppa igenom GIF:ar."
+    "message": "Blockerar meddelanden som innehåller en länk, utom till dina tillåtna domäner och de markerade GIF-sajterna."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord nekar alla meddelanden som innehåller en länk, utom till dina tillåtna domäner. Det är meddelanderegeln ”Länkar”."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "14/12 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 vecka"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 veckor"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 veckor"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 månad"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 månader"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 månader"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 månader"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 år"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 timmar"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 dagar"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 nivåer"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Modereringspolicyer"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Vad RaidProtect gör när en medlems sanktioner hopar sig."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Eskalering av sanktioner"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Teamets, RaidProtects och AutoMods sanktioner räknas. De som en nivå tillämpar räknas inte."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Räkneperiod"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Efter den tiden räknas en sanktion inte längre. En hävd sanktion räknas inte heller."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Nivåer"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "En nivå tillämpas en gång, när medlemmen når dess antal sanktioner. Därefter är det nästa nivå som gäller."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Nivåer som RaidProtect föreslår: ändra eller ta bort dem. Inget tillämpas så länge eskaleringen är avstängd."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Lägg till en nivå"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Ändra eller ta bort en nivå"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "När en medlem når det här antalet sanktioner under räkneperioden tillämpar RaidProtect nivåns sanktion, en enda gång. Om flera nivåer nås samtidigt gäller bara den tyngsta."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Typen av sanktion som räknas: given av teamet, av RaidProtect eller av AutoMod."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Hur många av dessa sanktioner medlemmen måste få för att nå nivån."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Vad RaidProtect tillämpar när nivån nås, därefter varaktigheten om sanktionen har någon."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Bara sanktioner som getts under den här tiden räknas."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Serverns (1 månad)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Upp till 1 timme. Längre än så räknas en timeout som en mute."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "Och timeouts på över 1 timme, som ges via Mute-rollen."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Spara"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Ändra nivån"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Sanktion som räknas"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Antal sanktioner"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Sanktion som tillämpas"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Sanktionens varaktighet"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Ta bort"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Över 1 timme ges den via Mute-rollen"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Tillåtna GIF- och bildsajter"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "En GIF från Discords väljare är en länk till någon av de här sajterna: om den är avmarkerad blockeras den."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Ingen: GIF:ar blockeras"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Inbjudningarna är stängda och kontona i vågen kickas. För att inaktivera det, använd kommandot"
+  },
+  "featureCard.experiment": {
+    "message": "Experiment"
+  },
+  "featureCard.cta": {
+    "message": "Se funktionen"
+  },
+  "faq.expandAll": {
+    "message": "Visa alla"
+  },
+  "command.permission": {
+    "message": "Behörighet som krävs:"
+  },
+  "command.open": {
+    "message": "Klicka för att se detaljerna"
+  },
+  "sanctionColors.permanent": {
+    "message": "Permanent"
+  },
+  "sanctionColors.temporary": {
+    "message": "Tillfällig"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Engångs"
+  },
+  "sanctionColors.lifted": {
+    "message": "Hävd sanktion"
+  },
+  "sanctionColors.mass": {
+    "message": "Massåtgärd"
+  },
+  "inBrief.title": {
+    "message": "Kort sagt"
+  },
+  "mockup.v2.native.description": {
+    "message": "Tre filter som Discord själv tillämpar innan meddelandet skickas, inställda från RaidProtect. Discord tillåter bara ett av varje per server."
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Välkommen {user.mention} till **{server.name}**! 🎉"
   }
 }

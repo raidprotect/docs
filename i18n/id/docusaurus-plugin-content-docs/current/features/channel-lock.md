@@ -1,6 +1,7 @@
 ---
-title: Penguncian kanal
-description: "Perintah /lock dari RaidProtect mengunci kanal seketika untuk mencegah pengiriman pesan, sementara atau sampai kuncinya dibuka."
+title: "Kunci kanal Discord: /lock dan /unlock"
+sidebar_label: Penguncian kanal
+description: "Kunci kanal Discord atau satu kategori penuh dengan /lock: tak ada yang bisa menulis, selama durasi pilihanmu atau sampai /unlock."
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';
@@ -8,68 +9,87 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 {/* <ChannelLockMockup /> : disembunyikan untuk sementara */}
 
-Kadang kamu perlu mengunci kanal untuk sementara agar pengguna tidak bisa mengirim pesan di dalamnya. Dengan perintah penguncian, semuanya jadi mudah!
+Perdebatan yang memanas, spam, atau pengumuman yang harus tetap terlihat? Dengan `/lock`, kamu mengunci kanal Discord: anggota masih bisa membacanya, tetapi tidak bisa menulis. Kanal dibuka lagi dengan `/unlock`, atau otomatis setelah durasi pilihanmu.
 
-## 🔒 Mengunci kanal {#lock}
+<InBrief>
 
-Gunakan perintah: ```/lock [#channel] [duration] [reason] [--silent]```
+- <BotIcon name="Locking" />**Gunanya:** mencegah anggota menulis di kanal atau kategori sampai suasana tenang kembali.
+- <BotIcon name="Time" />**Awalnya:** kanal tetap terkunci sampai `/unlock`, kecuali kamu memberi durasi.
+- <BotIcon name="SupportsCommand" />**Perintahnya:** `/lock` dan `/unlock`
 
-Perintah ini mencabut izin mengirim pesan dan mengirim pesan di utas dari peran **@everyone** di kanal yang dituju, sehingga semua pengguna tidak bisa memposting di sana.
+</InBrief>
 
-- Ganti `[#channel]` dengan sebutan atau [ID](../guides/id.mdx) kanal yang ingin dikunci. Tanpa kanal, kami mengunci kanal tempat kamu menjalankan perintah. Kanal teks, pengumuman, suara, forum, media, stage, dan kategori diterima; utas tidak.
-- Ganti `[reason]` untuk menjelaskan kenapa kanal dikunci (misalnya *bersih-bersih chat*, *pengumuman penting*, dll.).
-- Tambahkan `--silent` agar tidak ada yang diumumkan di kanal: hanya kamu yang menerima konfirmasi.
+## <BotIcon name="Locking" />Mengunci kanal {#lock}
 
-:::info
-Satu kanal yang sama hanya bisa dikunci sekali setiap 10 menit.
+<Command name="/lock [#channel] [duration] [reason] [--silent]" />
+
+RaidProtect mencabut dari peran `@everyone` izin mengirim pesan di kanal dan di utasnya.
+
+- **`[#channel]`**: mention atau [ID](../guides/id.mdx) kanal. Tanpa kanal, kami mengunci kanal tempat kamu menjalankan perintah.
+- **`[duration]`**: kanal [terbuka sendiri](#lock-duration) setelah waktu itu.
+- **`[reason]`**: kenapa kanal dikunci (*bersih-bersih chat*, *pengumuman penting*…).
+- **`--silent`**: tidak ada pengumuman di kanal, hanya kamu yang menerima konfirmasi.
+
+Perintah ini menerima kanal teks, pengumuman, suara, forum, media, panggung, dan kategori, tetapi bukan utas. Satu kanal hanya bisa dikunci sekali setiap 10 menit.
+
+:::warning
+`/lock` hanya bekerja pada `@everyone`. Jika sebuah peran yang dimiliki semua orang punya izin eksplisit untuk menulis di kanal itu, anggotanya tetap bisa mengobrol: cabut izin itu darinya.
+
+Untuk peran timmu, justru izin itu berguna: staf tetap bisa bicara saat `/lock`. [Audit](./audit.md) tidak lagi menandainya sebagai berlebihan.
 :::
-
-### Mengunci kategori {#lock-category}
-
-Mengunci sebuah kategori juga mengunci semua kanalnya yang terlihat (kecuali utas) sekaligus, dan `/unlock` pada kategori membuka kuncinya bersamaan. Kanal yang sudah tertutup untuk menulis (aturan, pengumuman) dibiarkan apa adanya, baik saat dikunci maupun saat dibuka. Saat penguncian kategori sementara berakhir, satu baris log menyebutkan kategori dan jumlah kanal yang dibuka kuncinya.
 
 ### Penguncian sementara {#lock-duration}
 
-Parameter `[duration]` memungkinkan **kanal dibuka kuncinya secara otomatis** setelah durasi yang ditentukan (misalnya `15m`, `1h`, `2d`). Berguna untuk menenangkan suasana dengan cepat tanpa perlu ingat membuka kunci kanal secara manual. Durasinya dibatasi sampai durasi maksimum sebuah sanksi.
+Tambahkan `[duration]`, misalnya `15m`, `1h`, atau `2d`, dan RaidProtect **membuka kunci kanal secara otomatis**. Kamu tidak perlu mengingatnya. Durasi tidak boleh melebihi durasi maksimum sebuah sanksi.
 
-## 🔓 Membuka kunci kanal {#unlock}
+### Mengunci kategori {#lock-category}
 
-Gunakan perintah: ```/unlock [#channel] [reason] [--silent]```
+Berikan kategori sebagai ganti kanal: semua kanalnya yang terlihat (kecuali utas) dikunci sekaligus, dan `/unlock` pada kategori membukanya bersama-sama.
 
-Perintah ini mengembalikan izin mengirim pesan untuk peran **@everyone** seperti sebelum penguncian, sehingga pengguna bisa memposting lagi. Ganti `[reason]` untuk menjelaskan kenapa kunci kanal dibuka (misalnya *diskusi dibuka kembali*, *pengumuman selesai*, dll.). Dengan `--silent`, tidak ada yang diumumkan di kanal.
+Kanal yang sudah tertutup untuk menulis (peraturan, pengumuman) dibiarkan apa adanya, saat dikunci maupun dibuka. Saat penguncian sementara sebuah kategori berakhir, satu baris log menyebut kategori dan jumlah kanal yang dibuka.
 
-:::warning
-Agar penguncian berfungsi dengan benar, tidak boleh ada peran yang terbuka untuk semua orang dengan izin eksplisit untuk menulis di kanal itu. Jika ada, anggota dengan peran tersebut tetap bisa mengobrol. Sebaliknya, izin khusus yang kamu atur untuk peran timmu berguna: izin itu membuat staf tetap bisa bicara saat `/lock`, dan [audit](./audit.md) tidak lagi menandainya sebagai berlebihan.
-:::
-:::info
-Perintah `lock` dan `unlock` [bisa dipakai lewat awalan](../guides/prefix.md). Keduanya membutuhkan izin “**Kelola Pesan**”. RaidProtect membutuhkan izin “**Kelola Kanal**” dan “**Kelola Peran**” untuk mengubah izin kanal.
-:::
+## <BotIcon name="Key" />Membuka kunci kanal {#unlock}
 
-## ✏️ Pengaturan gembok {#config}
+<Command name="/unlock [#channel] [reason] [--silent]" />
 
-Kamu bisa memilih apakah kanal yang dikunci diganti namanya dengan gembok: `/lock` lalu mengganti nama kanal menjadi `🔒-nama-kanal`, dan `/unlock` menghapus awalannya. Dengan begitu status kanal terlihat langsung di daftar kanal. Opsi ini **nonaktif secara default**.
+RaidProtect mengembalikan ke `@everyone` izin mengirim pesan seperti sebelum dikunci. Kamu bisa memberi `[reason]` (*diskusi dibuka lagi*, *pengumuman selesai*…). Dengan `--silent`, tidak ada pengumuman di kanal.
 
-Untuk mengaktifkan atau menonaktifkan gembok:
+`/lock` dan `/unlock` juga [bisa dipakai dengan prefiks](../guides/prefix.md). Untuk mengubah izin kanal, RaidProtect membutuhkan “**Kelola Kanal**” dan “**Kelola Peran**”.
+
+## <BotIcon name="Settings" />Menampilkan gembok di nama kanal {#config}
+
+Dengan opsi ini, `/lock` mengganti nama kanal menjadi `🔒-nama-kanal` dan `/unlock` menghapus gemboknya. Anggotamu melihat status kanal langsung di daftar. Opsi ini **nonaktif secara default**.
+
 1. Jalankan [perintah `/settings`](../setup.md#settings).
 2. Buka tab “**Utilitas**”.
-3. Klik “**Aktifkan**” (atau “**Nonaktifkan**”) di samping “**Penguncian kanal**”. Tombolnya berfungsi seperti sakelar, satu klik sudah cukup.
+3. Klik “**Aktifkan**” (atau “**Nonaktifkan**”) di samping “**Penguncian kanal**”.
 
 <Settings start="home:utilities" />
 
-:::info
 Penggantian nama membutuhkan izin “**Kelola Kanal**”.
-:::
 
 ## Pertanyaan umum {#faq}
 
-### Bisakah mengunci kanal selain kanal tempat kita berada?
+### Bagaimana cara mengunci kanal di Discord?
+
+Ketik `/lock` di kanal yang mau ditutup, atau `/lock #kanal` dari kanal lain. Anggota tidak bisa menulis di sana sampai kamu menjalankan `/unlock`. Izin “**Kelola Pesan**” diperlukan.
+
+### Bagaimana cara mengunci kanal Discord untuk sementara?
+
+Tambahkan durasi pada perintah, misalnya `/lock #umum 1h`. RaidProtect membuka kunci kanal sendiri di akhir.
+
+### Bisakah mengunci kanal selain yang sedang dipakai?
 
 Bisa, tulis kanalnya sebagai argumen pertama: `/lock #umum 30m Raid sedang berlangsung`.
 
+### Bagaimana cara mengunci beberapa kanal sekaligus?
+
+Kelompokkan dalam satu kategori lalu kunci kategorinya dengan `/lock`: semua kanalnya yang terlihat dikunci sekaligus. Untuk membungkam seluruh server saat serangan, naikkan [DISCON](./discon.md) ke level 1.
+
 ### Kenapa sebagian anggota masih bisa menulis di kanal yang terkunci?
 
-Penguncian hanya mencabut hak bicara dari peran @everyone. Peran yang punya izin eksplisit untuk menulis di kanal itu tetap memilikinya.
+Penguncian hanya mencabut hak bicara dari peran `@everyone`. Peran yang punya izin eksplisit untuk menulis di kanal itu tetap memilikinya.
 
-### Bagaimana menambahkan gembok pada nama kanal yang terkunci?
+### Bagaimana cara menambahkan gembok ke nama kanal yang terkunci?
 
 Di `/settings`, tab Utilitas, aktifkan “Penguncian kanal”. Opsi ini nonaktif secara default.

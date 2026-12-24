@@ -1,113 +1,124 @@
 ---
-title: Cài đặt
-description: "Cài đặt và cấu hình RaidProtect trên máy chủ Discord của bạn chỉ trong vài phút, với trình hướng dẫn /setup rồi đến bảng điều khiển /settings."
+title: "Cài đặt bot RaidProtect cho máy chủ Discord"
+sidebar_label: Cài đặt
+description: "Cài RaidProtect cho máy chủ Discord trong vài phút: trình hướng dẫn /setup bật các biện pháp bảo vệ khuyến nghị, /settings chỉnh phần còn lại."
 ---
 
 import Head from '@docusaurus/Head';
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <Head>
-  <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Cấu hình RaidProtect trên một máy chủ Discord","description":"Cài đặt và cấu hình bot bảo vệ RaidProtect bằng các lệnh /setup và /settings.","step":[{"@type":"HowToStep","position":1,"name":"Chạy /setup","text":"Gõ /setup trong một kênh nơi bot đang hoạt động để mở trình hướng dẫn cài đặt."},{"@type":"HowToStep","position":2,"name":"Chọn các mô-đun","text":"Chọn các tính năng cần cài đặt trong menu “Chọn các mô-đun để cài đặt”, rồi nhấp vào “Bật”."},{"@type":"HowToStep","position":3,"name":"Xác nhận bản tóm tắt","text":"Bot hiển thị bản tóm tắt những gì nó sẽ tạo và kích hoạt. Nhấp lại vào “Bật” để áp dụng."},{"@type":"HowToStep","position":4,"name":"Tinh chỉnh bằng /settings","text":"Dùng /settings bất cứ lúc nào: bảng điều khiển gom các thiết lập vào năm thẻ, Chung, Thành viên mới, Bảo vệ, Kiểm duyệt và Tiện ích."}]}).replace(/</g, '\\u003c')}</script>
+  <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Cài đặt RaidProtect trên máy chủ Discord","description":"Cài đặt và cấu hình bot bảo vệ RaidProtect bằng các lệnh /setup và /settings.","step":[{"@type":"HowToStep","position":1,"name":"Chạy /setup","text":"Gõ /setup trong một kênh nơi bot hoạt động để mở trình hướng dẫn cài đặt."},{"@type":"HowToStep","position":2,"name":"Chọn các biện pháp bảo vệ","text":"Duyệt qua các phần Chung, Thành viên mới, Bảo vệ và Kiểm duyệt. Các biện pháp khuyến nghị cho máy chủ của bạn đã được đánh dấu sẵn: hãy điều chỉnh chúng."},{"@type":"HowToStep","position":3,"name":"Xác nhận bản tóm tắt","text":"Bot hiển thị bản tóm tắt những gì nó sẽ tạo, sửa và thiết lập. Nhấp “Cài đặt” để áp dụng."},{"@type":"HowToStep","position":4,"name":"Điều chỉnh bằng /settings","text":"Dùng /settings bất cứ lúc nào: bảng điều khiển gom các thiết lập vào năm thẻ, Chung, Thành viên mới, Bảo vệ, Kiểm duyệt và Tiện ích."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-RaidProtect được cấu hình bằng hai lệnh: [`/setup`](#install), một trình hướng dẫn cài đặt các biện pháp bảo vệ thiết yếu cùng một lúc, và [`/settings`](#settings), bảng điều khiển nơi bạn chỉnh mọi thứ còn lại vào bất cứ lúc nào. Hướng dẫn này giải thích cách sử dụng chúng.
+Bạn vừa thêm RaidProtect vào máy chủ Discord? Hai lệnh là đủ để cấu hình: [`/setup`](#install) cài một lượt các biện pháp bảo vệ khuyến nghị, và [`/settings`](#settings) cho phép bạn chỉnh mọi thứ sau đó, bất cứ lúc nào. Bot chưa có trên máy chủ của bạn? Hãy [mời bot](https://raidprotect.bot/invite) trước.
 
-## Bắt đầu từ đâu {#etapes}
+## <BotIcon name="Info" />Bắt đầu từ đâu {#etapes}
 
-Với một máy chủ bắt đầu từ con số không, đây là thứ tự được khuyên dùng:
+Với một máy chủ mới hoàn toàn, hãy làm theo thứ tự này:
 
-1. **Chạy [`/setup`](#install)** và chọn các mô-đun cần cài đặt. RaidProtect tạo kênh nhật ký, các kênh và vai trò cần thiết, rồi áp dụng thay đổi sau một bản tóm tắt.
-2. **Mở thẻ “Thành viên mới” của [`/settings`](#settings)**: chỉnh [captcha](./features/captcha.md), [Auto RaidMode](./features/raid-mode.md) và [việc chào đón thành viên mới](./features/onboarding.md).
-3. **Mở thẻ “Kiểm duyệt”**: kiểm tra kênh nhật ký và các [hình phạt](./features/sanctions.mdx) (vai trò jail và mute).
-4. **Chỉnh [chống spam](./features/anti-spam.mdx)** trong thẻ “Bảo vệ”: một mẫu có sẵn là đủ để bắt đầu.
+1. **Kiểm tra vị trí của bot.** RaidProtect cần quyền **Quản trị viên** và một vai trò ngang với các quản trị viên: bot không thể xử phạt các thành viên [nằm trên nó](#hierarchy).
+2. **Chạy [`/setup`](#install)** và chọn các biện pháp bảo vệ cần cài. RaidProtect tạo kênh nhật ký, các kênh và vai trò cần thiết, sau khi cho bạn xem bản tóm tắt.
+3. **Chỉnh phần thành viên mới** trong thẻ “**Thành viên mới**” của [`/settings`](#settings): [captcha](./features/captcha.md), [Auto RaidMode](./features/raid-mode.md) và [chào đón thành viên mới](./features/onboarding.md).
+4. **Chỉnh hình phạt** trong thẻ “**Kiểm duyệt**”: [vai trò jail và mute](./features/sanctions.mdx). [Kênh nhật ký](./features/moderation.mdx#logs) của RaidProtect được kiểm tra trong thẻ “**Tiện ích**”.
+5. **Chỉnh [chống spam](./features/anti-spam.mdx)** trong thẻ “**Bảo vệ**”: một thiết lập sẵn là đủ để bắt đầu.
 
 :::info Cộng đồng Discord
-[Chế độ Cộng đồng](./guides/community.md) của Discord chỉ được yêu cầu bởi một vài thiết lập, như việc chặn lời mời của Auto RaidMode và [đóng tin nhắn riêng](./features/dm-lock.mdx). Captcha hoạt động mà không cần nó.
+Chỉ một vài thiết lập cần [chế độ Cộng đồng](./guides/community.md) của Discord, như việc chặn lời mời của Auto RaidMode và [Đóng tin nhắn riêng](./features/dm-lock.mdx). Captcha hoạt động mà không cần.
 :::
 
-## Cài đặt có hướng dẫn {#install}
+## <BotIcon name="Succeed" />Cài các biện pháp bảo vệ bằng /setup {#install}
 
-Lệnh `/setup` chỉ dành cho quản trị viên. Nó cài đặt cùng một lúc các mô-đun bạn chọn, với các giá trị mặc định đã được kiểm chứng mà sau đó bạn sẽ tinh chỉnh trong `/settings`.
+<Command name="/setup" />
 
-### 🔧 Chọn các mô-đun {#recommended}
+Trình hướng dẫn dẫn bạn đi qua từng phần. Không có gì được tạo hay sửa trước bản tóm tắt cuối cùng, trừ ngôn ngữ, vốn được áp dụng ngay khi bạn chọn.
 
-1. Dùng lệnh `/setup`.
-2. Trong menu “**Chọn các mô-đun để cài đặt**”, chọn các tính năng mong muốn: Lệnh bằng tin nhắn, Auto RaidMode, Captcha, Tuổi tối thiểu của tài khoản, Chống spam, Báo cáo, Vai trò Tag, Đóng tin nhắn riêng và HoneyPot. Các mô-đun đã bật sẽ được đánh dấu sẵn.
-3. Nhấp vào “**Bật**”.
-4. Bot tóm tắt những gì nó sẽ tạo hoặc tái sử dụng. Nhấp lại vào “**Bật**” để áp dụng, hoặc vào “**Quay lại**” để sửa lựa chọn.
+### Làm theo trình hướng dẫn {#recommended}
 
-<Settings start="setup" />
+{/* <Settings start="setup" /> : lỗi thời từ bản 3.6.0 (hiển thị danh sách mô-đun cũ, đã được trình hướng dẫn thay thế) */}
 
-Khi bạn xác nhận, RaidProtect:
+1. <Anchor id="wizard" />Dùng lệnh `/setup`. Nếu RaidProtect thiếu quyền, hoặc nếu có vai trò nằm trên vai trò của nó, trình hướng dẫn sẽ báo. Khi nút “**Kiểm tra lại**” xuất hiện, hãy sửa rồi nhấp vào nút đó.
+2. Duyệt qua các phần **Chung**, **Thành viên mới**, **Bảo vệ** và **Kiểm duyệt** bằng “**Tiếp theo**”. Trong mỗi phần, đánh dấu các biện pháp bảo vệ bạn muốn. Để xem tất cả trên một màn hình, nhấp “**Xem rút gọn**”.
+3. Nhấp “**Tiếp tục**” để hiển thị bản tóm tắt những gì sẽ được tạo, sửa hoặc thiết lập.
+4. Nhấp “**Cài đặt**” để áp dụng.
 
-- tạo kênh `#raidprotect-logs` nếu chưa có, hiển thị với các quản trị viên và người đã thêm bot;
-- gỡ các quyền nguy hiểm khỏi `@everyone` (Quản trị viên, Cấm, Đuổi, Quản lý máy chủ, kênh, vai trò, tin nhắn, webhook và luồng, Nhắc đến @everyone, Loại trừ tạm thời);
-- bật từng mô-đun đã chọn với giá trị mặc định: tiền tố `?`, Auto RaidMode ở mức 10 thành viên trong 10 giây, captcha với kênh `#xác-minh` và vai trò `@Chưa xác minh`, tuổi tối thiểu 6 giờ, bật chống spam và báo cáo, vai trò `@Tag`, đóng tin nhắn riêng, kênh bẫy của [HoneyPot](./features/honeypot.md).
+Trình hướng dẫn đã đánh dấu sẵn các biện pháp bảo vệ khuyến nghị cho máy chủ của bạn, dựa theo quy mô, việc máy chủ có công khai, có bật cộng đồng hay có tag không, và cho bạn biết lý do. Dưới đây là những gì mỗi phần đề xuất, cùng thiết lập khởi đầu:
 
-:::tip Tắt một mô-đun
-Bỏ chọn một mô-đun trong `/setup` không tắt nó. Để tắt một tính năng, hãy dùng [`/settings`](#settings).
+| Phần | Biện pháp bảo vệ | Thiết lập khởi đầu |
+|---|---|---|
+| **Chung** | [Ngôn ngữ](./language.md) của máy chủ | Ngôn ngữ của máy chủ Discord của bạn |
+| | [Lệnh bằng tin nhắn](./guides/prefix.md) | Tiền tố `?` |
+| **Thành viên mới** | [Auto RaidMode](./features/raid-mode.md) | 10 thành viên trong 10 giây |
+| | [Captcha](./features/captcha.md) | Kênh `#xác-minh` và vai trò `@Chưa xác minh` |
+| | [Tuổi tối thiểu của tài khoản](./features/onboarding.md#minage) | 6 giờ |
+| | [Tin nhắn chào mừng](./features/onboarding.md#welcome-message) | Trong kênh bạn chọn |
+| **Bảo vệ** | [Chống spam](./features/anti-spam.mdx) | Đã bật |
+| | [Máy chủ khác](./features/automod.md#servers) | Xóa các lời mời đến máy chủ khác |
+| | [HoneyPot](./features/honeypot.md) | Một kênh bẫy |
+| | [Slowmode phòng ngừa](./features/slowmode.md) <PremiumTag /> | Trên kênh bạn chọn |
+| | [Đóng tin nhắn riêng](./features/dm-lock.mdx) | Đã bật |
+| **Kiểm duyệt** | [Báo cáo](./features/reports.md) | Đã bật |
+| | [Vai trò Tag](./features/tag-role.md) | Vai trò `@Tag` |
+
+[DISCON](./features/discon.md) cũng được giải thích trong trình hướng dẫn: nó luôn hoạt động, không có gì để cài. Còn [vai trò tự động](./features/onboarding.md#autorole) thì không có ở đó: hãy chỉnh chúng trong thẻ “**Thành viên mới**” của `/settings`.
+
+### Những gì RaidProtect thay đổi trên máy chủ của bạn {#changes}
+
+Ngoài các biện pháp bảo vệ đã chọn, quá trình cài đặt:
+
+- **tạo kênh `#raidprotect-logs`** nếu chưa có, hiển thị với quản trị viên và người đã thêm bot;
+- **gỡ khỏi `@everyone` các quyền nguy hiểm**: Quản trị viên, Cấm, Đuổi, Quản lý máy chủ, kênh, vai trò, tin nhắn, webhook và luồng, Đề cập `@everyone`, Loại trừ tạm thời.
+
+Cuối cùng, bản xem trước của [kiểm tra bảo mật](./features/audit.md) cho bạn thấy những gì còn có thể cải thiện. Các lối tắt cho phép bạn thử captcha, tùy chỉnh tin nhắn chào mừng hoặc mở toàn bộ thiết lập.
+
+### Chạy lại /setup sau này {#rerun}
+
+Bạn có thể chạy lại `/setup` trên một máy chủ đã cấu hình, hoặc để làm tiếp một bước bị lỗi. Các biện pháp bảo vệ đang hoạt động đã được đánh dấu sẵn và không bị làm lại: bảng captcha hiện có và Đóng tin nhắn riêng đang bật được giữ nguyên.
+
+:::warning Tắt một biện pháp bảo vệ
+Bỏ đánh dấu một biện pháp bảo vệ trong `/setup` không tắt nó. Để tắt, hãy vào [`/settings`](#settings).
 :::
 
-[Vai trò tự động và tin nhắn chào mừng](./features/onboarding.md) không thuộc trình hướng dẫn: hãy chỉnh chúng trong thẻ “**Thành viên mới**” của `/settings`.
+## <BotIcon name="Settings" />Thay đổi cấu hình bằng /settings {#settings}
 
-### 🧭 Trình hướng dẫn cài đặt mới {#wizard}
+<Command name="/settings" />
 
-Một trình hướng dẫn `/setup` mới thay danh sách mô-đun bằng một lộ trình có hướng dẫn:
+Lệnh này mở bảng điều khiển của RaidProtect, trong một tin nhắn tạm thời chỉ mình bạn thấy.
 
-- **Từng phần một**: Chung (kèm ngôn ngữ của máy chủ), Người mới vào, Bảo vệ và Kiểm duyệt, mỗi lần một bước. Một **chế độ xem rút gọn** gom tất cả vào một màn hình duy nhất, chỉ cách một cú nhấp.
-- **Đề xuất phù hợp**: tùy theo quy mô máy chủ, máy chủ công khai hay cộng đồng, hoặc có tag hay không, trình hướng dẫn đánh dấu sẵn các biện pháp bảo vệ được khuyên dùng và nói rõ lý do.
-- **Nhiều mô-đun hơn**: [tin nhắn chào mừng](./features/onboarding.md#welcome-message) (kèm kênh của nó), bộ lọc [Máy chủ khác](./features/automod.md#servers) xóa các lời mời đến máy chủ khác, và [slowmode phòng ngừa](./features/slowmode.md) ([Premium](/vi/premium)) trên kênh bạn chọn. [DISCON](./features/discon.md) cũng được giải thích ở đó: nó luôn hoạt động, không cần cài đặt gì.
-- **Một bước kiểm tra trước khi bắt đầu**: trình hướng dẫn báo các quyền RaidProtect còn thiếu và các vai trò nằm trên vai trò của nó, kèm nút “**Kiểm tra lại**”.
-- **Một bản tóm tắt** những gì sẽ được tạo, sửa đổi hoặc thiết lập. Không có gì được áp dụng trước khi bạn nhấp “**Cài đặt**”.
-- **Máy chủ đã được cấu hình thì được kiểm tra, không làm lại**: bảng captcha hiện có và chức năng đóng tin nhắn riêng đang bật được giữ nguyên.
-- **Và sau đó**: bản xem trước của [kiểm tra bảo mật](./features/audit.md) kết thúc quá trình cài đặt, kèm các lối tắt để thử captcha, tùy chỉnh tin nhắn chào mừng hoặc mở tất cả thiết lập. Một bước bị lỗi có thể làm lại bằng cách chạy lại `/setup`.
+### Bảng điều khiển {#menu}
 
-## Chỉnh sửa cấu hình {#settings}
-
-Lệnh `/settings` mở bảng điều khiển của RaidProtect. Lệnh này chỉ dành cho quản trị viên và hiển thị dưới dạng tin nhắn tạm thời, chỉ mình bạn thấy.
-
-### 🔍 Bảng điều khiển {#menu}
-
-Các thiết lập được sắp xếp trong năm thẻ:
-
-- **Chung**: [ngôn ngữ](./language.md), [lệnh bằng tin nhắn](./guides/prefix.md), [quyền](./guides/prefix.md#permissions), múi giờ của máy chủ và [thứ bậc vai trò](#hierarchy).
-- **Thành viên mới**: [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [tuổi tối thiểu của tài khoản](./features/onboarding.md#minage), [vai trò tự động](./features/onboarding.md#autorole) và [tin nhắn chào mừng](./features/onboarding.md#welcome-message).
-- **Bảo vệ**: [DISCON](./features/discon.md), [chống spam](./features/anti-spam.mdx), [Automod](./features/automod.md) ([bộ lọc hình ảnh](./features/scam-images.md), [liên kết](./features/automod.md#links), [máy chủ khác](./features/automod.md#servers) và [phần mở rộng tệp](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [slowmode phòng ngừa](./features/slowmode.md), [Authentification Manager](./features/authentication-manager.mdx) và [đóng tin nhắn riêng](./features/dm-lock.mdx).
-- **Kiểm duyệt**: [hình phạt](./features/sanctions.mdx), [tài khoản phụ](./features/alt-accounts.md)\*, nhật ký, [báo cáo](./features/reports.md) và [minh bạch](./features/transparency.md).
-- **Tiện ích**: [vai trò tag](./features/tag-role.md), [khóa kênh](./features/channel-lock.md), [vai trò đang trực](./features/moderation.mdx#onduty) và lưu đệm tin nhắn.
-
-\* Thuộc Identity Update, đang thử nghiệm và đã có sẵn trong bản beta.
-
-Mỗi dòng hiển thị giá trị hiện tại của thiết lập và một nút: “**Cấu hình**” mở một màn hình riêng, “**Chỉnh sửa**” mở một cửa sổ nhập liệu. Mọi thay đổi được áp dụng ngay lập tức.
-
-`/settings` vẫn mở được dù RaidProtect thiếu quyền **Quản lý kênh** hoặc **Quản lý vai trò**. Mỗi hành động cần các quyền này (“**Tạo một cái cho tôi**”, bật captcha hoặc chọn kênh của nó, kênh HoneyPot, jail, báo cáo) sẽ từ chối và nêu các quyền còn thiếu. Trên màn hình captcha, bộ chọn kênh và các nút “**Tạo**” và “**Bật**” bị làm mờ chừng nào RaidProtect chưa có **Đuổi thành viên** và **Quản lý vai trò**.
-
-Sau một bản cập nhật, một huy hiệu **Mới** báo trong hai tuần các thiết lập vừa xuất hiện, cũng như thẻ của chúng chừng nào bạn chưa mở nó.
-
-Hãy khám phá bảng điều khiển bên dưới, các nút đều có thể nhấp:
+Hãy khám phá bên dưới, các nút đều bấm được:
 
 <Settings start="home:arrivals" />
 
-:::info Tính năng Premium
-Các màn hình dành riêng cho [Premium](/vi/premium) vẫn có thể xem được.
-:::
+Mỗi dòng hiển thị giá trị hiện tại của thiết lập và một nút: “**Cấu hình**” mở một màn hình riêng, “**Chỉnh sửa**” mở một cửa sổ nhập liệu. Mọi thay đổi được áp dụng ngay lập tức.
 
-### 🕒 Múi giờ {#timezone}
+| Thẻ | Những gì bạn chỉnh ở đó |
+|---|---|
+| **Chung** | [Ngôn ngữ](./language.md), [lệnh bằng tin nhắn](./guides/prefix.md), [quyền](./guides/prefix.md#permissions), [múi giờ](#timezone) của máy chủ và [thứ bậc vai trò](#hierarchy) |
+| **Thành viên mới** | [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [tuổi tối thiểu của tài khoản](./features/onboarding.md#minage), [vai trò tự động](./features/onboarding.md#autorole) và [tin nhắn chào mừng](./features/onboarding.md#welcome-message) |
+| **Bảo vệ** | [DISCON](./features/discon.md), [chống spam](./features/anti-spam.mdx), [Automod](./features/automod.md) ([bộ lọc hình ảnh](./features/scam-images.md), [liên kết](./features/automod.md#links), [máy chủ khác](./features/automod.md#servers) và [phần mở rộng tệp](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [slowmode phòng ngừa](./features/slowmode.md), [Authentication Manager](./features/authentication-manager.mdx) và [Đóng tin nhắn riêng](./features/dm-lock.mdx) |
+| **Kiểm duyệt** | [Hình phạt](./features/sanctions.mdx), [chính sách kiểm duyệt](./features/sanctions.mdx#escalation), [tài khoản phụ](./features/alt-accounts.md) (Identity Update, tính năng thử nghiệm dành riêng cho máy chủ Premium), [nhật ký máy chủ](./features/logs.md), [báo cáo](./features/reports.md) và [minh bạch](./features/transparency.md) |
+| **Tiện ích** | [Sao lưu](./features/backup.md), [vai trò tag](./features/tag-role.md), [khóa kênh](./features/channel-lock.md), [vai trò trực ca](./features/moderation.mdx#onduty), [nhật ký RaidProtect](./features/moderation.mdx#logs) và lưu đệm tin nhắn |
 
-Múi giờ được dùng cho mọi thứ RaidProtect đăng vào giờ cố định, như [bản tóm tắt minh bạch](./features/transparency.md#recaps).
+Các màn hình dành riêng cho [Premium](/premium) vẫn xem được. Sau mỗi lần cập nhật, một chấm **Mới** đánh dấu trong hai tuần các thiết lập vừa xuất hiện, cùng với thẻ của chúng chừng nào bạn chưa mở thẻ đó.
 
-1. Dùng lệnh `/settings`.
-2. Trong thẻ “**Chung**”, nhấp vào “**Chỉnh sửa**” bên cạnh “**Múi giờ**”.
-3. Chọn chênh lệch UTC của bạn, hoặc nhập một mã múi giờ như `Europe/Paris` để giờ mùa hè được xử lý tự động.
+<details>
+<summary>Một nút bị làm xám hoặc một hành động bị từ chối</summary>
 
-Nếu không thiết lập, máy chủ dùng UTC.
+`/settings` vẫn mở được dù RaidProtect không có quyền **Quản lý kênh** hoặc **Quản lý vai trò**. Mỗi hành động cần chúng (“**Tạo một cái cho tôi**”, bật captcha hoặc chọn kênh của nó, kênh HoneyPot, jail, báo cáo) sẽ từ chối và nêu tên các quyền còn thiếu.
 
-### 🪜 Thứ bậc vai trò {#hierarchy}
+Trên màn hình captcha, bộ chọn kênh và các nút “**Tạo**” và “**Bật**” bị làm xám chừng nào RaidProtect chưa có **Đuổi thành viên** và **Quản lý vai trò**.
 
-Discord chỉ cho phép bot quản lý các vai trò nằm dưới vai trò cao nhất của nó. Với một vai trò nằm trên RaidProtect, nó không thể cấp, gỡ vai trò đó, cũng không thể xử phạt thành viên đang có vai trò đó. Màn hình “**Thứ bậc vai trò**” giúp bạn nắm rõ tình hình:
+</details>
 
-1. Dùng lệnh `/settings`.
-2. Trong thẻ “**Chung**”, nhấp vào “**Kiểm tra**” bên cạnh “**Thứ bậc vai trò**”.
+### Thứ bậc vai trò {#hierarchy}
+
+Discord chỉ cho bot quản lý các vai trò nằm dưới vai trò cao nhất của nó. Nếu một vai trò nằm trên RaidProtect, bot không thể cấp, gỡ hay xử phạt thành viên đang có vai trò đó. Màn hình “**Thứ bậc vai trò**” cho bạn thấy các vai trò liên quan:
+
+<SettingsPath to={['Chung', 'Thứ bậc vai trò']} />
+
+Nhấp “**Kiểm tra**”.
 
 <Settings start="hierarchy" />
 
@@ -115,42 +126,67 @@ Màn hình cho biết vị trí của vai trò cao nhất của RaidProtect, sau
 
 - **Cài đặt không thể hoạt động**: các vai trò nằm trên RaidProtect mà nó lại cần cấp hoặc gỡ, như vai trò jail hoặc một vai trò tự động, kèm thiết lập sử dụng vai trò đó.
 - **Vai trò nằm trên RaidProtect**: mỗi vai trò kèm số thành viên của nó. RaidProtect không thể xử phạt các thành viên này.
-- **Vai trò do tích hợp quản lý**: vai trò của một bot, của lượt tăng cường hoặc của một gói đăng ký. Không ai cấp chúng thủ công; khi nằm trên RaidProtect, chúng chỉ khiến RaidProtect không thể xử phạt các thành viên đang có chúng.
+- **Vai trò do tích hợp quản lý**: vai trò của một bot, của boost hoặc của một gói đăng ký. Không ai cấp chúng bằng tay; khi nằm trên RaidProtect, chúng chỉ ngăn bot xử phạt các thành viên đang có chúng.
 
-Để khắc phục, hãy mở Cài đặt máy chủ > Vai trò, kéo vai trò của RaidProtect lên trên các vai trò nó cần quản lý, rồi nhấp vào “**Kiểm tra lại**”. “**Cách đưa RaidProtect lên cao hơn**” nhắc lại các bước này.
+**Để sửa**, hãy mở Cài đặt máy chủ > Vai trò và kéo vai trò của RaidProtect lên trên các vai trò mà nó cần quản lý. Sau đó nhấp “**Kiểm tra lại**”. “**Cách đưa RaidProtect lên cao hơn**” nhắc lại các bước này.
 
 :::info
 Bạn chỉ có thể di chuyển một vai trò xuống dưới vai trò cao nhất của chính mình, trừ khi bạn là chủ sở hữu máy chủ.
 :::
 
-### 🔄 Đặt lại một tham số {#reset}
+### Múi giờ {#timezone}
 
-1. Đi đến tham số mong muốn.
-2. Nhấp vào “**Đặt lại**”.
+<SettingsPath to={['Chung', 'Múi giờ']} />
 
-Việc đặt lại được áp dụng ngay, không cần xác nhận. Chỉ những thao tác có tính phá hủy, như xóa captcha, mới yêu cầu bạn xác nhận.
+Múi giờ dùng cho mọi nội dung RaidProtect đăng vào giờ cố định, như [bản tóm tắt minh bạch](./features/transparency.md#recaps). Nhấp “**Chỉnh sửa**”, rồi chọn độ lệch UTC của bạn, hoặc nhập mã múi giờ như `Europe/Paris` để giờ mùa hè được xử lý tự động. Nếu chưa thiết lập, máy chủ dùng UTC.
 
-### 🎨 Tùy chỉnh bot <span className="badge-premium">Premium</span> {#customize}
+### Đặt lại một thiết lập {#reset}
+
+Mở thiết lập trong `/settings`, rồi nhấp “**Đặt lại**”. Thiết lập được đặt lại ngay, không cần xác nhận. Chỉ các hành động phá hủy, như xóa captcha, mới yêu cầu bạn xác nhận.
+
+### Tùy chỉnh bot <span className="badge-premium">Premium</span> {#customize}
+
+<PremiumCard only compact>
 
 Nút “**Tùy chỉnh**”, ở cuối bảng điều khiển, thay đổi diện mạo của RaidProtect trên máy chủ của bạn: biệt danh, ảnh đại diện, biểu ngữ, phông chữ, hiệu ứng và màu của biệt danh.
 
+Ảnh được chấp nhận ở định dạng PNG, JPEG, GIF hoặc WebP, tối đa 10 MB. Nếu Premium kết thúc, ảnh đại diện, biểu ngữ và kiểu biệt danh trở về của RaidProtect; biệt danh được giữ lại.
+
+</PremiumCard>
+
 <Settings start="customize" />
 
-Các hình ảnh được chấp nhận ở định dạng PNG, JPEG, GIF hoặc WebP, tối đa 10 MB. Nếu Premium kết thúc, ảnh đại diện, biểu ngữ và kiểu biệt danh sẽ trở về mặc định của RaidProtect; biệt danh được giữ lại.
+## <BotIcon name="Search" />Nên cấu hình thế nào cho máy chủ của bạn? {#quelle-config}
 
-## Cấu hình nào cho máy chủ của bạn? {#quelle-config}
+Trình hướng dẫn `/setup` đã bao quát phần cốt lõi. Để đi xa hơn, hoặc để chuẩn bị cài đặt cùng một AI, hãy bắt đầu từ điều khiến bạn lo ngại:
 
-Trình hướng dẫn `/setup` đã bao quát những điều thiết yếu. Nếu bạn bắt đầu từ con số không, hoặc đang chuẩn bị cài đặt cùng một AI, hãy tìm điều phù hợp với máy chủ của bạn: mỗi nhu cầu dẫn đến tính năng đáp ứng nó.
-
-- **Các [đợt raid](/vi/learn/discord-raid), những đợt tài khoản ùa vào cùng lúc**: [Auto RaidMode](./features/raid-mode.md) chặn hoặc lọc người vào trong suốt cuộc tấn công, và [DISCON](./features/discon.md) cho phép bạn siết chặt toàn bộ máy chủ chỉ với một cú nhấp.
-- **[Spam](/vi/learn/spam-discord), quảng cáo, liên kết lừa đảo**: [chống spam](./features/anti-spam.mdx) tự động xử phạt, và [HoneyPot](./features/honeypot.md) bẫy các tài khoản spam.
-- **Các [bot](/vi/learn/self-bot) vào hàng loạt**: [captcha](./features/captcha.md) bắt mỗi người mới vào chứng minh mình là con người, và [tuổi tối thiểu của tài khoản](./features/onboarding.md#minage) loại các tài khoản mới tạo hôm qua.
-- **Lừa đảo bằng hình ảnh** (giveaway giả, phishing): [bộ lọc hình ảnh](./features/scam-images.md) phát hiện và xóa chúng.
-- **Nguy cơ [nuke](/vi/learn/discord-nuke) hoặc tài khoản đội ngũ bị chiếm**: áp dụng [nguyên tắc đặc quyền tối thiểu](/vi/learn/least-privilege) và [Authentification Manager](./features/authentication-manager.mdx).
-- **Một cộng đồng có thể giúp bạn kiểm duyệt**: bật [báo cáo](./features/reports.md).
+| Vấn đề của bạn | Cần chỉnh gì |
+|---|---|
+| Các [đợt raid](/learn/discord-raid): từng đợt tài khoản ập vào cùng lúc | [Auto RaidMode](./features/raid-mode.md) chặn hoặc lọc người vào trong lúc bị tấn công. [DISCON](./features/discon.md) cho phép bạn siết chặt cả máy chủ chỉ bằng một cú nhấp. |
+| [Spam](/learn/spam-discord), quảng cáo, liên kết lừa đảo | [Chống spam](./features/anti-spam.mdx) tự động xử phạt. [HoneyPot](./features/honeypot.md) bẫy các tài khoản spam. |
+| [Bot](/learn/self-bot) vào hàng loạt | [Captcha](./features/captcha.md) bắt mỗi người vào chứng minh mình là người thật. [Tuổi tối thiểu của tài khoản](./features/onboarding.md#minage) loại các tài khoản mới tạo hôm trước. |
+| Lừa đảo bằng hình ảnh (giveaway giả, phishing) | [Bộ lọc hình ảnh](./features/scam-images.md) phát hiện và xóa chúng. |
+| Nguy cơ bị [nuke](/learn/discord-nuke) hoặc tài khoản đội ngũ bị chiếm | Áp dụng [nguyên tắc đặc quyền tối thiểu](/learn/least-privilege) và dùng [Authentication Manager](./features/authentication-manager.mdx). |
+| Một cộng đồng có thể giúp bạn kiểm duyệt | Bật [báo cáo](./features/reports.md). |
 
 Sau đó hãy điều chỉnh [hình phạt](./features/sanctions.mdx) (đuổi, timeout, cấm, jail) cho phù hợp với máy chủ của bạn.
 
-:::info Gặp vấn đề về cấu hình?
-Nếu bạn gặp sự cố, hãy xem mục [Sự cố](./guides/malfunctions.md) hoặc tham gia [máy chủ hỗ trợ](https://raidprotect.bot/discord) của chúng tôi để được giúp đỡ.
-:::
+Gặp vấn đề về cấu hình? Xem [sự cố thường gặp](./guides/malfunctions.md) hoặc tham gia [máy chủ hỗ trợ](https://raidprotect.bot/discord) của chúng tôi.
+
+## Câu hỏi thường gặp {#faq}
+
+### Làm sao để thêm RaidProtect vào máy chủ Discord?
+
+[Mời RaidProtect](https://raidprotect.bot/invite) từ trang web chính thức của chúng tôi, cấp cho bot quyền Quản trị viên, rồi chạy `/setup`. Có những bản sao của bot lưu hành dưới cùng tên: đừng đi qua liên kết khác.
+
+### Ai dùng được /setup và /settings?
+
+Cả hai lệnh chỉ dành cho quản trị viên máy chủ.
+
+### Vì sao RaidProtect cần quyền Quản trị viên?
+
+Quyền này cho phép bot tự động kiểm duyệt mọi kênh của bạn. Hãy đặt vai trò của bot ngang với vai trò của các quản trị viên: Discord không cho bot xử phạt một thành viên có vai trò nằm trên vai trò của nó.
+
+### Làm sao để tắt một tính năng của RaidProtect?
+
+Mở `/settings`, vào thẻ của tính năng và tắt nó. Chạy lại `/setup` và bỏ đánh dấu biện pháp bảo vệ là chưa đủ.

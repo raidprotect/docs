@@ -1,67 +1,64 @@
 ---
-title: Security audit
-description: "RaidProtect's /audit command analyzes your Discord server's security, spots configuration weaknesses and offers to fix them in one click."
+title: "Discord server security audit: check your server"
+sidebar_label: Security audit
+description: "Check your Discord server's security with /audit: a score out of 100, a list of weaknesses and a button to fix most of them."
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 
+One permission too many on `@everyone` or an [unprotected administrator role](/learn/least-privilege) is enough to put a Discord server at risk, and these weaknesses easily go unnoticed. RaidProtect's **security audit** analyzes your server's configuration, lists the weaknesses and offers to fix most of them in one click.
+
 <AuditMockup />
 
-The `/audit` command analyzes your Discord server's configuration and identifies security flaws: overly permissive permissions, insufficient verification level, [unprotected administrator roles](/en/learn/least-privilege), etc. It then offers to fix most issues in one click.
+<InBrief>
 
-Use the command: ```/audit```
+- <BotIcon name="Search" />**What it's for:** spotting your server's dangerous settings and fixing them.
+- <BotIcon name="TrendingUp" />**Result:** a score out of 100 and a grade, from S to E.
+- <BotIcon name="SupportsCommand" />**Command:** `/audit`
 
-:::info
-The command is restricted to members with the `Administrator` permission. The report is only visible to you (ephemeral response).
-:::
+</InBrief>
 
-## ❓ How the audit works {#working}
+## <BotIcon name="Search" />Run the security audit {#working}
 
-RaidProtect gives your server an **overall score out of 100**, along with a grade (from **S** to **E**) and a rating: **Excellent** (90 and above), **Good** (70 and above), **Needs improvement** (40 and above) or **Critical** (below 40).
+<Command name="/audit" />
 
-The report is split into three categories, each with its own score:
+Only you can see the report (ephemeral reply). RaidProtect gives your server an **overall score out of 100**, with a grade (from **S** to **E**) and a rating:
 
-- **Server configuration**
-- **Roles**
-- **Channels**
+| Score | Rating |
+|---|---|
+| 90 and above | **Excellent** |
+| 70 and above | **Good** |
+| 40 and above | **Needs improvement** |
+| Below 40 | **Critical** |
 
-Click a category's "**Details**" button to see the result of each check, then "**Back**" to return to the report. The "**Refresh**" button re-runs the analysis after your changes.
+The report is split into three categories, each with its own score: **Server configuration**, **Roles** and **Channels**.
+
+- "**Details**" shows the result of each check in a category.
+- "**Back**" returns to the report.
+- "**Refresh**" re-runs the analysis after your changes.
 
 ### Checks performed {#checks}
 
-| Category | Check |
-|---|---|
-| Server configuration | **Verification level** |
-| Server configuration | **Explicit content filter** |
-| Server configuration | **Two-factor authentication for moderation** |
-| Server configuration | **Default notifications** |
-| Server configuration | **Raid alerts** |
-| Server configuration | **DM Lock (public server)** * |
-| Server configuration | **Number of bots** * |
-| Roles | **@everyone permissions** |
-| Roles | **Self-assignable roles** |
-| Roles | **Roles granted by invites** |
-| Roles | **Administrator roles** |
-| Roles | **Administrator bots** * |
-| Channels | **Channel permissions for @everyone** |
-| Channels | **Redundant channel permissions** |
-| Channels | **Team role speaking allows** * |
-| Channels | **Old webhooks** * |
+**Informational** checks appear in the report but do not affect the score.
 
-Checks marked with a `*` are **advisory**: they appear in the report but do not affect the score. **DM Lock (public server)** only appears on community or public servers.
+| Category | Count toward the score | Informational |
+|---|---|---|
+| **Server configuration** | Verification level, explicit content filter, two-factor authentication (2FA) for moderation, default notifications, raid alerts | DM Lock (public server), number of bots |
+| **Roles** | `@everyone` permissions, self-assignable roles, roles granted by invites, administrator roles | Administrator bots |
+| **Channels** | Channel permissions for `@everyone`, redundant channel permissions | Team roles' speaking allowances, old webhooks |
 
 A few details on these checks:
 
-- **Self-assignable roles**: these are roles a member obtains without a moderator, with their source: Discord's Onboarding Process, RaidProtect's [auto role](./onboarding.md#autorole), boost, subscription, integration or linked role.
-- **Team role speaking allows**: a role that carries a moderation permission and that has, on some channels, speaking overrides (write, speak...) already covered elsewhere. We keep them, because they let the team keep speaking during a [`/lock`](./channel-lock.md) or at level 1 of [DISCON](./discon.md). Just check that each listed role really is a team role: otherwise, it escapes lockdowns.
+- **DM Lock (public server)**: only appears on Community or public servers.
+- **Self-assignable roles**: roles a member gets without a moderator. The report shows their source: Discord onboarding, RaidProtect's [auto role](./onboarding.md#autorole), boost, subscription, integration or linked role.
+- **Team roles' speaking allowances**: a role that has a moderation permission and, on some channels, speaking allowances (write, speak...) already covered elsewhere. We keep them, because they let the team speak during a [`/lock`](./channel-lock.md) or at DISCON level 1 ([DISCON](./discon.md)). Check that every listed role really is a team role: otherwise, it escapes lockdowns.
 
-If RaidProtect is missing permissions it needs to work properly, a dedicated warning is displayed in addition to the score. A check that requires a missing permission (for example Manage Webhooks) is flagged as not evaluated.
+### When the audit can't see everything {#incomplete}
 
-:::info
-If RaidProtect cannot see some channels of your server, the report displays an "**Incomplete analysis**" box: these channels are not analyzed and the score only covers the rest.
-:::
+- **Missing permission:** if RaidProtect lacks permissions it needs to work properly, a warning appears next to the score. A check that requires a missing permission (for example Manage Webhooks) is flagged as not evaluated.
+- **Invisible channel:** if RaidProtect can't see some channels, the report shows an "**Incomplete analysis**" box. These channels are not analyzed and the score only covers the rest.
 
-## 🔧 Fix flaws in one click {#fix}
+## <BotIcon name="Custom" />Fix weaknesses in one click {#fix}
 
 Checks that can be fixed automatically display a "**Fix**" button:
 
@@ -70,7 +67,7 @@ Checks that can be fixed automatically display a "**Fix**" button:
 | Verification level | Sets the server's verification level to **Medium** ("Medium" or higher passes, "Low" gives a warning, "None" a failure) |
 | Explicit content filter | Enables the filter for **all members** |
 | Default notifications | Sets default notifications to **@mentions only** |
-| @everyone permissions | Removes sensitive permissions from the @everyone role |
+| `@everyone` permissions | Removes sensitive permissions from the `@everyone` role |
 | Redundant channel permissions | Opens the list of channels to clean up, then "**Fix all**" |
 
 For **administrator roles**, there is no automatic fix: the audit offers to protect them with the "**Integrate**" or "**Integrate all**" buttons, which add them to the [Authentification Manager](./authentication-manager.mdx).
@@ -81,7 +78,7 @@ To apply the fixes, RaidProtect must have the `Manage Server` and `Manage Roles`
 
 ### Redundant channel permissions {#redundant}
 
-A channel permission is **redundant** when it changes nothing: it is already granted at the server level, already granted by the channel's @everyone permission, or it is a denial with no effect. It then has to be changed in several places to really take effect, which creates blind spots.
+A channel permission is **redundant** when it changes nothing: it is already granted at the server level, already granted by the channel's `@everyone` permission, or it is a denial with no effect. The day you want to change it, you have to edit it in several places for it to really apply, and it is easy to forget one.
 
 The list details, channel by channel, each permission and the reason why it is redundant:
 
@@ -91,13 +88,33 @@ The list details, channel by channel, each permission and the reason why it is r
 
 The analysis takes into account lockdowns in progress, by [`/lock`](./channel-lock.md) or by [DISCON](./discon.md).
 
-## ✅ Dismiss a deliberate alert {#ignore}
+## <BotIcon name="Success" />Dismiss a deliberate alert {#ignore}
 
-Some alerts reflect deliberate choices: a trusted administrator role, a permission knowingly left to `@everyone`, and so on. The "**Mark as OK**" button, available in a category's details, lets you choose an item and then "**Ignore**" it.
+Some alerts reflect deliberate choices: a trusted administrator role, a permission knowingly left to `@everyone`, and so on.
 
-A dismissed alert disappears from the report and no longer counts against your score. You can review the list of dismissed items at any time (the "**Ignored items**" button) and restore any of them with "**Restore**" or "**Restore all**".
+1. Open the category's "**Details**".
+2. Click "**Mark as OK**".
+3. Choose the item, then "**Ignore**".
+
+A dismissed alert disappears from the report and no longer counts against your score. The "**Ignored items**" button shows the list at any time: "**Restore**" puts one back in the analysis, "**Restore all**" puts them all back.
 
 ## Frequently asked questions {#faq}
+
+### How do I know if my Discord server is secure?
+
+Run RaidProtect's `/audit` command. It checks the server configuration, roles and channels, then gives a score out of 100: from 90 it is excellent, below 40 it is critical. You need the `Administrator` permission.
+
+### How do I secure my Discord server?
+
+Start with what the audit checks: a verification level of "**Medium**" or higher, the explicit content filter on for all members, two-factor authentication required for moderation and no sensitive permission on `@everyone`. Then protect your administrator roles with the [Authentication Manager](./authentication-manager.mdx).
+
+### Which permissions should I remove from `@everyone` on Discord?
+
+All the ones used to manage or moderate, because every member of the server benefits from them: Administrator, Manage Server, Manage Roles, Manage Channels, Manage Webhooks, Manage Messages, Manage Threads, Manage Nicknames, Manage Expressions, Manage Events, Ban Members, Kick Members, Timeout Members, View Audit Log and Mention `@everyone`. This is the [least privilege](/learn/least-privilege) principle. The audit spots them in the "**`@everyone` permissions**" check, and the "**Fix**" button removes them. It also checks the permissions given to `@everyone` channel by channel.
+
+### Why does the audit show "Incomplete analysis"?
+
+RaidProtect can't see some channels of your server. They are not analyzed and the score only covers the rest. Give RaidProtect access to these channels, then click "**Refresh**".
 
 ### Why is the "Medium" verification level enough?
 

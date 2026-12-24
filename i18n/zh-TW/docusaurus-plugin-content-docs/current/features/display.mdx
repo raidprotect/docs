@@ -1,47 +1,57 @@
 ---
-title: 資訊面板
-description: "RaidProtect 的 /display 指令可在您的 Discord 伺服器上建立並管理公開資訊面板與工作人員專用面板。"
+title: "為成員打造的 Discord 資訊面板"
+sidebar_label: 資訊面板
+description: "在 Discord 伺服器發布資訊面板，向成員說明私訊、處罰與檢舉，也有專為管理團隊設計的面板。"
 ---
 
 import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
+為什麼私訊被鎖定？哪裡可以查看自己的處罰？怎麼檢舉某個人？**資訊面板**會在伺服器的頻道中回答這些問題，並附上可以立即操作的按鈕。用 `/display` 指令建立，RaidProtect 會幫您發布。
+
 <DisplayMockup />
 
-`/display` 指令讓您建立並管理由 RaidProtect 在您伺服器上發布的資訊面板。它分為兩個部分：
+<InBrief>
 
-- `/display public`：給成員看的面板（私訊鎖定、處罰、檢舉……）。
-- `/display staff`：僅供您團隊使用的面板（[DISCON](./discon.md)、獲取角色、文件、在勤）。
+- <BotIcon name="DisplayWhite" />**用途**：在頻道中告知成員，或為團隊提供工作用的按鈕。
+- <BotIcon name="Settings" />**指令**：`/display public` 與 `/display staff`
 
-使用指令：```/display public``` 或 ```/display staff```
+</InBrief>
 
-:::info
-這兩個子指令都需要「**管理伺服器**」權限。
-:::
+## <BotIcon name="DisplayWhite" />面板如何運作？ {#working}
 
-## ❓ 運作方式 {#working}
+每個面板都是機器人在您指定頻道中發布的訊息。它佔用一個欄位，有各自的內容與功能。面板分為兩種，各有專屬指令。
 
-每個資訊面板都由機器人發布在您選擇的頻道中。您有多個欄位可用來建立彼此獨立的面板，每個面板各有自己的內容和功能。
+<Command name="/display public" />
 
-:::info
-**公開面板的限制**：免費版 2 個欄位，[Premium](/zh-TW/premium) 版 4 個，另加 1 個保留給監禁內容的欄位。[驗證碼](./captcha.md)的面板不佔用欄位。
-:::
+給成員看的面板：私訊鎖定、處罰、檢舉等。
 
-## 📄 內容類型 {#content}
+<Command name="/display staff" />
+
+只給團隊看的面板：[DISCON](./discon.md)、領取角色、文件、值班。
+
+| 欄位 | 免費 | <PremiumTag /> | 另外保留 |
+|---|---|---|---|
+| 公開面板 | 2 | 4 | 1 個給監禁內容 |
+| 工作人員面板 | 1 | 4 | 1 個給 [DISCON](./discon.md) 面板 |
+
+[驗證碼](./captcha.md)的面板不佔用欄位。
+
+## <BotIcon name="Info" />內容類型 {#content}
 
 每個公開面板可以包含以下一種或多種內容：
 
-- **私訊鎖定**：告知成員[私訊鎖定](./dm-lock.mdx)的狀態。顯示私訊是否已鎖定，並說明只有好友、工作人員、機器人以及先前的聯絡人才能傳送私訊。
-- **監禁**：顯示給被監禁成員的訊息，說明因違反規則，他們對伺服器的存取已受到限制。
-- **處罰**：告知成員如何透過 `/my-sanctions` 指令查看個人的處罰紀錄。
-- **檢舉**：說明成員如何透過 `/report` 指令或右鍵的情境選單檢舉使用者或訊息。
+- **私訊鎖定**：告知成員[私訊鎖定](./dm-lock.mdx)的狀態。顯示私訊是否被鎖定，並說明只有好友、工作人員、機器人與先前聯絡過的人可以傳送私訊。
+- **監禁**：向被監禁的成員顯示訊息，說明他們因為沒有遵守規則，伺服器存取權已受限。
+- **處罰**：告訴成員如何用 `/my-sanctions` 指令查看自己的處罰紀錄。
+- **檢舉**：說明成員如何透過 `/report` 指令或內容選單（右鍵）檢舉使用者或訊息。
 
-## ⚙️ 功能 {#features}
+## <BotIcon name="Custom" />功能 {#features}
 
 除了內容之外，每個公開面板還可以啟用互動功能：
 
-- **翻譯**：新增一個按鈕，讓成員能將面板翻譯成 Discord 支援的所有語言。
-- **檢視處罰**：新增「**檢視我的處罰**」按鈕，讓成員能直接查看自己的處罰。
-- **檢舉**：新增「**檢舉成員**」按鈕，可快速檢舉某位使用者。
+- **翻譯**：新增一個按鈕，讓成員用 Discord 支援的所有語言翻譯面板。
+- **檢視處罰**：新增「**檢視我的處罰**」按鈕，讓成員直接查看自己的處罰。
+- **檢舉**：新增「**檢舉成員**」按鈕，可快速檢舉使用者。
 
 ### 不使用容器顯示 {#plain}
 
@@ -49,22 +59,20 @@ import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
 {/* TODO: Ajouter une capture d'écran de /display public */}
 
-## 📌 保留欄位 {#reserved-slot}
+## <BotIcon name="Pin" />保留欄位 {#reserved-slot}
 
 部分面板由其所屬模組管理，而不是由 `/display` 管理：
 
-- **監禁**：最後一個公開欄位保留給監禁內容。其頻道只能在 `/settings` 的「**管理**」分頁中，依序進入「**處罰**」，再到 [Jail](./sanctions.mdx#jail)（「**修改頻道**」）進行設定。不過，您仍可從 `/display public` 為它新增內容和功能。
-- **驗證碼**：[驗證碼](./captcha.md)的面板由驗證碼本身張貼與移除（`/settings` 的「**新成員加入**」分頁，「**驗證碼**」）。無法從 `/display` 建立或刪除它。
+- **監禁**：最後一個公開欄位保留給監禁內容。其頻道只能在 <SettingsPath to={['管理', '處罰', '監禁']} /> 中用「**修改頻道**」設定（[參見監禁](./sanctions.mdx#jail)）。不過，您仍可從 `/display public` 為它新增內容與功能。
+- **驗證碼**：[驗證碼](./captcha.md)的面板由驗證碼本身發布與移除（<SettingsPath to={['新成員加入', '驗證碼']} />）。無法從 `/display` 建立或刪除。
 - **DISCON**：[DISCON](./discon.md#panel) 面板佔用 `/display staff` 的保留欄位。其頻道只能透過 `/discon` 設定。
 
-## 🛡️ 工作人員面板 {#staff}
+## <BotIcon name="User" />工作人員面板 {#staff}
 
-`/display staff` 指令管理專為您的團隊設計的面板，需發布在工作人員專用的頻道中。
+`/display staff` 指令管理給團隊使用的面板，請發布在工作人員專用頻道中。您有 1 個欄位，使用 <PremiumTag /> 則有 4 個，另外還有 [DISCON](./discon.md) 的欄位。
 
-使用指令：```/display staff```
-
-:::info
-**工作人員面板的限制**：免費版 1 個欄位，[Premium](/zh-TW/premium) 版 4 個，另加 1 個保留給 [DISCON](./discon.md) 面板的欄位。
+:::warning
+工作人員面板的按鈕不會檢查點擊者的權限：**頻道的存取權限就是控管方式**。請只將它們發布在您團隊專用的頻道中。
 :::
 
 ### 工作人員專屬內容 {#staff-content}
@@ -72,30 +80,38 @@ import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 每個工作人員內容都會自動在面板上加入其按鈕：
 
 - **DISCON**：伺服器的危險等級及其五個按鈕。此內容保留給 DISCON 欄位，由 [DISCON 設定](./discon.md#config)管理。您可以從 `/display staff` 為這個面板新增其他內容。
-- **獲取角色**：一個按鈕，可開啟受 [Authentification Manager](./authentication-manager.mdx#auth) 保護的角色選擇，與 `/auth` 指令相同。
+- **獲取角色**：一個按鈕，可開啟受 [Authentication Manager](./authentication-manager.mdx#auth) 保護的角色選擇，與 `/auth` 指令相同。
 - **文件**：一個通往管理文件的按鈕，以及常用指令的提示（`/modview`、`/sanctions`、`/clear`）。
 - **值班中**：一個按鈕，可新增或移除[在勤角色](./moderation.mdx#onduty)，與 `/onduty` 指令相同。
 
 **翻譯**功能在工作人員面板上同樣可用。
 
-:::warning
-工作人員面板的按鈕不會檢查點擊者的權限：**頻道的存取權限就是控管方式**。請只將它們發布在您團隊專用的頻道中。
-:::
+## <BotIcon name="Refresh" />更新面板 {#update}
 
-## 🔄 更新面板 {#update}
+當您變更機器人語言，或 RaidProtect 更新了面板內容時，會有標示提醒哪些面板已過期。請在該欄位的「...」選單中選擇「**更新**」。
 
-當您變更機器人語言，或 RaidProtect 更新了面板內容時，會有標示提示哪些面板尚未更新。此時您可以在該欄位的「...」選單中選擇「**更新**」來更新面板。
-
-## ✏️ 編輯或刪除面板 {#edit}
+## <BotIcon name="Settings" />編輯或刪除面板 {#edit}
 
 在 `/display public` 或 `/display staff` 選單中，每個已使用的欄位都有一個「...」選單，可用於：
 
-- **編輯**：變更面板的頻道、內容、功能或[不使用容器顯示](#plain)的設定。
-- **刪除**：將面板從頻道中移除並釋放欄位。
+- **編輯**：變更面板的頻道、內容、功能或[不使用容器顯示](#plain)。
+- **刪除**：將面板從頻道移除並釋出欄位。
 
 保留欄位（監禁、DISCON）的頻道，請從其所屬模組中修改。
 
 ## 常見問題 {#faq}
+
+### 如何在 Discord 建立資訊面板？
+
+執行 `/display public`，再選擇頻道、內容與功能。RaidProtect 會把面板發布到該頻道。您需要「**管理伺服器**」權限。
+
+### 如何移除面板的外框與色條？
+
+建立或編輯面板時，勾選「**不使用容器顯示**」。此設定只影響該面板。
+
+### 成員可以用自己的語言閱讀面板嗎？
+
+可以，只要啟用**翻譯**功能。成員就能用按鈕將面板翻譯成 Discord 支援的所有語言。
 
 ### `/display public` 與 `/display staff` 有什麼差別？
 
@@ -103,7 +119,7 @@ import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
 ### 我可以建立多少個面板？
 
-公開面板：免費版 2 個，Premium 版 4 個，另加監禁欄位。工作人員面板：免費版 1 個，Premium 版 4 個，另加 DISCON 欄位。
+公開面板：免費 2 個，[Premium](/premium) 4 個，另加監禁欄位。工作人員面板：免費 1 個，Premium 4 個，另加 DISCON 欄位。
 
 ### 為什麼我無法刪除驗證碼或 DISCON 的面板？
 

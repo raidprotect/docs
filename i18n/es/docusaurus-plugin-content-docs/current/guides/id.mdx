@@ -1,99 +1,85 @@
 ---
-title: Uso de identificadores
-description: "Aprende a obtener un ID de Discord (usuario, canal, mensaje) con el modo desarrollador, para usarlo en los comandos de RaidProtect."
+title: "Cómo encontrar un ID de Discord (identificador)"
+sidebar_label: Uso de identificadores
+description: "Encuentra el ID de un usuario, un canal, un servidor o un mensaje de Discord con el modo desarrollador, en ordenador y en móvil."
 ---
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Los identificadores de Discord son números únicos que te permiten identificar con precisión cada usuario, canal, servidor o mensaje en Discord. Proporcionan una forma confiable y permanente de identificar elementos en la plataforma.
+Un identificador de Discord (o ID) es un número único que se da a cada usuario, canal, servidor y mensaje. No cambia nunca, a diferencia de un apodo. Para copiarlo, primero hay que activar el modo desarrollador de Discord.
 
-:::note Utilidad para la moderación
-Usar identificadores de Discord es particularmente útil para acciones de moderación porque te permite:
-- **Sancionar a un usuario ausente**: Banear a alguien que ha salido del servidor
-- **Evitar errores**: Identificar con precisión a la persona correcta incluso con nombres de usuario similares
-- **Mantener un registro**: Los identificadores nunca cambian, a diferencia de los nombres de usuario
-- **Resolver conflictos**: Identificación clara en caso de caracteres especiales
-:::
+En moderación, el identificador te permite:
+- **sancionar a un ausente**: banear a alguien que ya ha salido del servidor;
+- **apuntar a la persona correcta**, aunque varios miembros tengan un apodo parecido o lleno de caracteres especiales;
+- **dejar constancia**: el miembro puede cambiar de apodo, pero no de identificador.
 
-## Activar el modo desarrollador
+## <BotIcon name="Settings" />Activar el modo desarrollador {#developer-mode}
 
-Necesitas activar el modo desarrollador para usar los identificadores de Discord.
+<Anchor id="activation-du-mode-développeur" />Sin este modo, Discord no muestra la opción para copiar un identificador.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="desktop" label="En Discord Escritorio/Web" default>
 
-    1. **Abre la configuración de usuario**
-    - Haz clic en el icono de engranaje en la esquina inferior izquierda de la interfaz
-
-    2. **Accede a la configuración avanzada**
-    - En la barra lateral, navega a la pestaña **Avanzado**
-
-    3. **Activa el modo desarrollador**
-    - Activa la opción “**Modo desarrollador**” haciendo clic en el interruptor
-    - El botón debería ponerse azul una vez activado
+    1. **Abre los ajustes de usuario**: haz clic en el icono de engranaje, abajo a la izquierda.
+    2. **Abre la pestaña “Avanzado”** en la barra lateral.
+    3. **Activa la opción “Modo desarrollador”.** El botón se pone azul.
 
   </TabItem>
   <TabItem value="mobile" label="En Discord Móvil">
 
-    1. **Abre la configuración de usuario**
-    - Toca tu avatar en la esquina inferior derecha
-    - Toca el icono de engranaje en la esquina superior derecha de la interfaz
-
-    2. **Accede a la configuración avanzada**
-    - Desplázate hacia abajo y toca “**Avanzado**”
-
-    3. **Activa el modo desarrollador**
-    - Activa la opción “**Modo desarrollador**”
+    1. **Abre los ajustes de usuario**: toca tu avatar, abajo a la derecha, y luego el icono de engranaje, arriba a la derecha.
+    2. **Abre “Avanzado”**, desplazando la lista.
+    3. **Activa la opción “Modo desarrollador”.**
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## Copiar un identificador
+## <BotIcon name="ID" />Copiar un identificador {#copier-un-identifiant}
 
-Una vez que el modo desarrollador esté activado, puedes copiar el identificador de cualquier elemento:
+Elige de qué quieres el identificador:
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="user" label="ID de usuario" default>
 
-    - **Haz clic derecho** en el avatar o nombre de usuario
-    - Selecciona “**Copiar ID de usuario**”
+    1. Haz **clic derecho** en el avatar o en el nombre de usuario.
+    2. Haz clic en “**Copiar ID de usuario**”.
 
   </TabItem>
   <TabItem value="channel" label="ID de canal">
 
-    - **Haz clic derecho** en el nombre del canal en la lista de canales
-    - Selecciona “**Copiar ID de canal**”
+    1. Haz **clic derecho** en el nombre del canal, en la lista de canales.
+    2. Haz clic en “**Copiar ID de canal**”.
 
   </TabItem>
   <TabItem value="server" label="ID de servidor">
 
-    - **Haz clic derecho** en el nombre del servidor en la esquina superior izquierda
-    - Selecciona “**Copiar ID de servidor**”
+    1. Haz **clic derecho** en el nombre del servidor, arriba a la izquierda.
+    2. Haz clic en “**Copiar ID de servidor**”.
 
   </TabItem>
   <TabItem value="message" label="ID de mensaje">
 
-    - **Haz clic derecho** en un mensaje
-    - Selecciona “**Copiar ID de mensaje**”
+    1. Haz **clic derecho** en el mensaje.
+    2. Haz clic en “**Copiar ID de mensaje**”.
 
   </TabItem>
 </Tabs>
 </SeparatedBox>
 
-## Uso con RaidProtect
+## <BotIcon name="SupportsCommand" />Usar un identificador con RaidProtect {#utilisation-avec-raidprotect}
 
-Los identificadores se pueden usar en los comandos de RaidProtect en lugar de menciones:
+En los comandos de RaidProtect, pega el identificador en lugar de la mención:
 
 - [`/ban user:123456789012345678 reason:Incumplimiento de las reglas del servidor`](../features/moderation#ban)
 - [`/clear amount:100 user:123456789012345678`](../features/moderation#clear)
 - [`/userinfo user:123456789012345678`](../features/utilities#userinfo)
 - [`/bypass minage user:123456789012345678`](../features/onboarding#bypass-minage)
 
-:::info
-Puedes banear a un usuario usando su identificador de Discord, incluso si no está en línea o no está presente en tu servidor.
+:::tip
+Puedes banear a un usuario con su identificador aunque no esté conectado o no esté en tu servidor.
 :::

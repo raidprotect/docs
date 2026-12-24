@@ -1,33 +1,44 @@
 ---
-title: Discord 標記的帳號
-description: "RaidProtect 會處罰 Discord 標記為垃圾訊息發送者或私訊活動異常的帳號：隔離、踢出或停權，從帳號加入時就生效。"
+title: "Discord 垃圾訊息帳號：加入時自動封鎖"
+sidebar_label: Discord 標記的帳號
+description: "當 Discord 標記的垃圾訊息帳號加入伺服器時，自動隔離、踢出或停權。"
 ---
 
-Discord 會將某些帳號標記為垃圾訊息發送者，但仍允許它們加入伺服器。RaidProtect 的**Discord 標記的帳號**功能僅限 [Premium](/zh-TW/premium) 伺服器使用，會對這些帳號施加處罰：在它們加入時，以及已在伺服器中的成員被標記時。
+Discord 會標記部分垃圾訊息帳號，卻仍讓它們加入伺服器。透過 **Discord 標記的帳號** 功能，RaidProtect 會處罰這些帳號：在它們加入時，以及已在伺服器內的成員被標記時。
 
 <PremiumCard only />
 
-## ❓ 運作方式 {#working}
+<InBrief>
 
-RaidProtect 會讀取 Discord 公開的標記，無需額外請求。共有兩種標記，各有自己的處罰：
+- <BotIcon name="Warning" />**用途：** 在已知的垃圾訊息帳號打擾成員之前先將其隔開。
+- <BotIcon name="Sanctions" />**預設：** 啟用功能後，被標記的帳號會被隔離。
+- <BotIcon name="Settings" />**設定位置：** <SettingsPath to={['新成員加入', 'Discord 標記的帳號']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />RaidProtect 如何辨識被標記的帳號？ {#working}
+
+這些標記是 Discord 自己加在帳號上的。RaidProtect 讀取 Discord 公開的標記，不需額外請求。標記共有兩種，您可以為每一種選擇處罰：
 
 | 標記 | 說明 | 持續時間 |
 |---|---|---|
 | 「**帳號被標記為垃圾訊息發送者**」 | Discord 會在警告後面隱藏該帳號的訊息。 | 標記會一直保留，直到 Discord 移除。 |
 | 「**異常的私訊活動**」 | 該帳號大量傳送私人訊息。 | Discord 會自行移除，通常在數小時內。 |
 
-:::info 僅限 Beta
-「**異常的私訊活動**」標記僅在 RaidProtect 的 Beta 版本中提供。
-:::
+<ExperimentCard title="異常私訊活動">
 
-## 🛠️ 設定 {#config}
+此標記為實驗性功能，僅在 RaidProtect 的 Beta 版提供。
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />設定處罰 {#config}
 
 1. 使用 [`/settings` 指令](../setup.md#settings)。
 2. 開啟「**新成員加入**」分頁。
 3. 點擊「**Discord 標記的帳號**」旁的「**設定**」。
 4. 啟用此功能，然後為每種標記選擇處罰。
 
-對被標記帳號採取行動僅限 Premium 伺服器：沒有 Premium 時，畫面仍可查看，但不會施加任何處罰。
+沒有 Premium 時，畫面仍可查看，但不會施加任何處罰。
 
 ### 處罰 {#actions}
 
@@ -49,9 +60,29 @@ RaidProtect 會讀取 Discord 公開的標記，無需額外請求。共有兩�
 - **機器人**；
 - **團隊**：擁有「**管理伺服器**」或「**管理訊息**」權限的成員（管理員也包含在內）。
 
-RaidProtect 的角色必須**高於**該成員最高的角色，且 RaidProtect 必須擁有對應的權限（「**管理角色**」、「**踢出成員**」或「**停權成員**」）。否則不會施加處罰。
+### 所需權限 {#permissions}
+
+RaidProtect 的角色必須**高於**該成員最高的角色，且 RaidProtect 必須擁有對應處罰的權限。否則不會施加處罰。
+
+| 處罰 | RaidProtect 所需權限 |
+|---|---|
+| 隔離 | 「**管理角色**」 |
+| 踢出 | 「**踢出成員**」 |
+| 停權 | 「**停權成員**」 |
 
 ## 常見問題 {#faq}
+
+### 如何封鎖 Discord 上的垃圾訊息帳號？
+
+使用 [Premium](/premium) 伺服器，在 `/settings` 的「**新成員加入**」分頁啟用「**Discord 標記的帳號**」，再選擇隔離、踢出或停權。帳號一加入就會受到處罰。若成員發送垃圾訊息但未被 Discord 標記，請使用[防洗版](./anti-spam.mdx)。
+
+### Discord 為什麼會把帳號標記為垃圾訊息發送者？
+
+這是 Discord 的決定，與 RaidProtect 無關。被標記為垃圾訊息發送者的帳號，其訊息會被隱藏在警告後面。「**異常私訊活動**」標記針對的是大量傳送私人訊息的帳號。
+
+### RaidProtect 能移除垃圾訊息標記嗎？
+
+不能，只有 Discord 能移除。標記消失時，RaidProtect 會解除隔離。
 
 ### 為什麼被標記的成員沒有受到處罰？
 

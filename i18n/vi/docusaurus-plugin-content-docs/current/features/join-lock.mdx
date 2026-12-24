@@ -1,67 +1,84 @@
 ---
-title: Đóng tham gia
-description: "Đóng tham gia của RaidProtect chặn lâu dài các lượt vào mới trên máy chủ Discord của bạn, vượt qua giới hạn 24 giờ của Discord."
+title: "Đóng máy chủ Discord với thành viên mới"
+sidebar_label: Đóng tham gia
+description: "Đóng máy chủ Discord với thành viên mới lâu tùy ý bằng /joinlock, không bị giới hạn 24 giờ của Discord."
 ---
 
 import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
 
 {/* <JoinLockMockup /> : masquée pour le moment */}
 
-Tính năng **Đóng tham gia** (hay join lock) của RaidProtect đóng cửa với những người mới vào máy chủ cho đến khi bạn tắt nó, vượt qua giới hạn gốc của Discord vốn chỉ cho phép chặn này trong 24 giờ thông qua hành động an ninh mạng “Tạm dừng lượt tham gia”.
+Discord cho phép tạm dừng lượt vào, nhưng chỉ trong 24 giờ: sau đó bạn phải làm lại bằng tay. **Đóng tham gia** (hay join lock) của RaidProtect đóng máy chủ Discord với thành viên mới cho đến khi bạn tắt nó.
 
-## 🚦 Trường hợp sử dụng và khuyến nghị {#recommendations}
+<InBrief>
 
-- **Máy chủ riêng tư và đóng kín:** Đóng tham gia đặc biệt được khuyên dùng cho các máy chủ phải giữ riêng tư và không muốn có thêm người mới (máy chủ doanh nghiệp, đội nhóm nhỏ, nhóm riêng tư).
-- **Máy chủ của đội ngũ:** Cho các máy chủ dành riêng cho đội kiểm duyệt hoặc quản trị, nơi chỉ những thành viên được phép mới có quyền truy cập.
-- **Máy chủ doanh nghiệp hoặc chuyên môn:** Cho các tổ chức dùng Discord nội bộ và muốn đảm bảo chỉ các nhân viên hiện tại mới truy cập được máy chủ.
-- **Cộng đồng có quy mô giới hạn:** Cho các máy chủ đã đạt quy mô tối đa mong muốn và không muốn nhận thêm thành viên mới một cách lâu dài.
+- <BotIcon name="Block" />**Công dụng:** không cho ai vào nữa, trong thời gian không giới hạn.
+- <BotIcon name="Time" />**Mặc định:** tắt, chỉ bật bằng tay.
+- <BotIcon name="SupportsCommand" />**Lệnh:** `/joinlock`
 
-## ❓ Cách Đóng tham gia hoạt động {#working}
+</InBrief>
 
-Chừng nào Đóng tham gia còn bật, RaidProtect áp dụng cho những người vào [hành động trong đợt tấn công](./raid-mode.md#action) mà bạn đã chọn cho Auto RaidMode. Khác với tính năng gốc của Discord vốn cần gia hạn thủ công mỗi 24 giờ, việc chặn kéo dài không cần can thiệp cho đến khi bạn tắt nó.
+## <BotIcon name="User" />Khi nào nên đóng máy chủ? {#recommendations}
 
-| Hành động trong đợt tấn công | Hiệu lực của Đóng tham gia |
-|---|---|
-| “**Khoá lời mời**” (mặc định) | Các lời mời của máy chủ bị vô hiệu hóa: không ai vào được nữa. |
-| “**Đuổi những người vào**” ([Premium](/vi/premium)) | Mỗi người vào bị đuổi và nhận một tin nhắn riêng cho biết lượt vào đã đóng. |
-| “**Gửi tới captcha**” | Những người vào **có thể vào sau khi giải [captcha](./captcha.md)**: vì vậy máy chủ không bị đóng. |
-| “**Captcha bị đóng băng trong đợt tấn công**” | Những người vào chờ sau captcha chừng nào Đóng tham gia còn bật. |
+- **Máy chủ riêng tư:** một nhóm riêng hoặc đội nhỏ, không chờ thêm ai vào.
+- **Máy chủ đội ngũ:** chỉ các thành viên đã được phép của đội kiểm duyệt hoặc quản trị mới được truy cập.
+- **Máy chủ doanh nghiệp:** bạn dùng Discord nội bộ và chỉ nhân viên hiện tại mới được vào máy chủ.
+- **Cộng đồng giới hạn quy mô:** máy chủ đã đạt quy mô bạn muốn.
+
+Để chặn một đợt tài khoản trong vài phút hoặc vài giờ, hãy dùng [chế độ raid](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />Cách hoạt động {#working}
+
+Đóng tham gia áp dụng cho người mới vào [hành động trong đợt tấn công](./raid-mode.md#action) mà bạn đã chọn cho Auto RaidMode. Chính hành động này quyết định máy chủ có thật sự đóng hay không:
+
+| Hành động trong đợt tấn công | Điều xảy ra với thành viên mới | Máy chủ đóng? |
+|---|---|---|
+| “**Khoá lời mời**” (mặc định) | Lời mời của máy chủ bị vô hiệu hóa, không ai vào được. | Có |
+| “**Đuổi những người vào**” <PremiumTag /> | Mỗi người vào bị đuổi, kèm một tin nhắn riêng báo rằng lượt vào đã đóng. | Có |
+| “**Captcha bị đóng băng trong đợt tấn công**” | Người mới vào chờ sau captcha chừng nào Đóng tham gia còn hoạt động. | Có |
+| “**Gửi tới captcha**” | Người mới vào **vào được sau khi giải [captcha](./captcha.md)**. | Không |
+
+Các thành viên đã có mặt không thấy gì khác. [Tin nhắn chào mừng](./onboarding.md#welcome-message) bị tạm dừng chừng nào Đóng tham gia còn hoạt động.
 
 :::warning
-Với một máy chủ phải thực sự đóng kín, hãy chọn “**Khoá lời mời**”, “**Đuổi những người vào**” hoặc “**Captcha bị đóng băng trong đợt tấn công**”. Với “**Gửi tới captcha**”, Đóng tham gia chỉ đơn thuần bắt những người vào phải qua captcha.
-:::
-:::info
-Các thành viên đã có mặt trên máy chủ vẫn hoạt động và có thể tiếp tục dùng máy chủ bình thường. [Tin nhắn chào mừng](./onboarding.md#welcome-message) im lặng chừng nào Đóng tham gia còn bật.
-:::
-:::warning
-Với hành động “**Khoá lời mời**”, các chức năng cộng đồng của Discord là không thể thiếu cho Đóng tham gia. [Hãy làm theo hướng dẫn của chúng tôi để kiểm tra việc bật cộng đồng trên máy chủ của bạn.](../guides/community.md) Các hành động khác hoạt động mà không cần cộng đồng.
+“**Khoá lời mời**” cần các tính năng cộng đồng của Discord. [Hãy kiểm tra cộng đồng đã được bật trên máy chủ của bạn.](../guides/community.md) Các hành động khác chạy được mà không cần nó.
 :::
 
-## 🚩 Cấu hình Đóng tham gia {#config}
+## <BotIcon name="Settings" />Bật hoặc tắt Đóng tham gia {#config}
 
-Dùng lệnh: ```/joinlock [status]```
+<Command name="/joinlock [status]" />
 
-- Không có tùy chọn, lệnh hiển thị trạng thái của Đóng tham gia kèm một nút “**Bật**” hoặc “**Tắt**”.
-- Hãy thay `[status]` bằng **True** để bật hoặc **False** để tắt trực tiếp.
+- **Không có tùy chọn**, lệnh hiển thị trạng thái của Đóng tham gia, kèm nút “**Bật**” hoặc “**Tắt**”.
+- **`[status]`**: `True` để bật, `False` để tắt trực tiếp.
 
 ![Ảnh chụp màn hình lệnh /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
 
-Lệnh yêu cầu quyền **Quản lý máy chủ**, và một tin nhắn được đăng trong kênh nhật ký mỗi khi trạng thái thay đổi.
+Một tin nhắn được đăng trong kênh nhật ký mỗi khi trạng thái thay đổi. Lệnh này cũng [dùng được bằng tiền tố](../guides/prefix.md).
+
+Để đổi điều xảy ra với thành viên mới: <SettingsPath to={['Thành viên mới', 'Auto RaidMode', 'Hành động trong đợt tấn công']} />
 
 :::info
-Lệnh `joinlock` có thể [dùng qua tiền tố](../guides/prefix.md). Chừng nào Đóng tham gia còn bật, [lệnh `/raidmode`](./raid-mode.md#enable) không khả dụng: hãy tắt Đóng tham gia trước.
+Chừng nào Đóng tham gia còn hoạt động, [lệnh `/raidmode`](./raid-mode.md#enable) không dùng được: hãy tắt Đóng tham gia trước.
 :::
 
 ## Câu hỏi thường gặp {#faq}
 
+### Làm sao ngăn thành viên mới vào một máy chủ Discord?
+
+Dùng `/joinlock` và nhấp vào “**Bật**”. Theo mặc định, lời mời của máy chủ bị vô hiệu hóa và không ai vào được nữa. Cần quyền “**Quản lý máy chủ**”.
+
+### Có thể đóng máy chủ Discord trong bao lâu?
+
+Lâu tùy bạn. Hành động bảo mật của Discord dừng sau 24 giờ; Đóng tham gia vẫn hoạt động cho đến khi bạn tắt nó, không cần gia hạn.
+
 ### Khác gì với chế độ raid?
 
-[Chế độ raid](./raid-mode.md) là tạm thời (tối đa 24 giờ) và có thể tự bật trong một đợt người vào ồ ạt. Đóng tham gia được bật thủ công và giữ nguyên cho đến khi bạn tắt nó.
+[Chế độ raid](./raid-mode.md) là tạm thời (tối đa 24 giờ) và có thể tự bật trong một đợt tấn công. Đóng tham gia được bật bằng tay và giữ nguyên cho đến khi bạn tắt nó.
 
 ### Có cần bật cộng đồng Discord không?
 
 Chỉ khi hành động trong đợt tấn công của Auto RaidMode là “**Khoá lời mời**”. Với các hành động khác, Đóng tham gia hoạt động mà không cần cộng đồng.
 
-### Thành viên mới có còn vào được không?
+### Thành viên mới còn vào được không?
 
 Không, với “**Khoá lời mời**”, “**Đuổi những người vào**” hoặc “**Captcha bị đóng băng trong đợt tấn công**”. Với “**Gửi tới captcha**”, họ vào sau khi giải captcha.

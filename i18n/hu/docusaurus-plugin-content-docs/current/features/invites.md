@@ -1,15 +1,23 @@
 ---
-title: Meghívók
-description: "A RaidProtect /invites parancsa megmutatja a Discord-szervered meghívóit az 1000-es korláthoz képest, statisztikákkal, haladó meghívókat hoz létre, és a korlát alatt tartja a szervert."
+title: "Discord meghívók: követés, korlát és takarítás"
+sidebar_label: Meghívók
+description: "Nézd meg, ki hív embereket a Discord szerveredre, készíts egyedi meghívókat, és maradj az 1000-es korlát alatt a /invites paranccsal."
 ---
 
-A Discord szerverenként legfeljebb **1000 meghívót** fogad el: ha ez a szám megvan, senki sem hozhat létre újat, sem a tagjaid, sem a partnereid. A `/invites` parancs megmutatja, hol tart a szervered, ki hozza létre a meghívókat, és melyiket használják tényleg, valamint olyan beállításokkal hoz létre meghívókat, amilyeneket a Discord a saját felületén nem kínál.
+Egy Discord szerveren legfeljebb **1000 meghívó** lehet: ha elérted ezt a számot, senki sem hozhat létre újat, sem a tagjaid, sem a partnereid. A RaidProtect `/invites` parancsa megmutatja, hol tart a szervered, ki hozza létre a meghívókat, és melyiket használják valóban. Olyan beállításokkal is készít meghívót, amelyeket a Discord a saját felületén nem kínál.
 
-Használd a parancsot: ```/invites```
+<InBrief>
 
-A válasz ideiglenes: csak te látod, és senkit sem említ meg benne. A parancs alapból a **Szerver kezelése** jogosultságot kéri, és a RaidProtectnek is szüksége van rá a meghívók olvasásához.
+- <BotIcon name="Invite" />**Mire jó:** a szerver meghívóinak követése, egyedi meghívók létrehozása, és a feleslegesek törlése.
+- <BotIcon name="Settings" />**A parancs:** `/invites`
 
-## 📊 Meghívóstatisztikák {#stats}
+</InBrief>
+
+<Command name="/invites" />
+
+A választ csak te látod, és senkit sem említ meg. A RaidProtectnek is szüksége van a **Szerver kezelése** jogosultságra a meghívók olvasásához.
+
+## <BotIcon name="Activity" />Meghívó-statisztikák {#stats}
 
 A „**A szerver meghívói**” panel megmutatja a szerver meghívóinak számát az 1000-ből. Ha a szerver közeledik a korláthoz vagy elérte, egy figyelmeztetés jelzi ezt, és emlékeztet, hogy töröld a felesleges meghívókat a Szerverbeállítások > Meghívások részen.
 
@@ -27,12 +35,14 @@ Alatta a „**Statisztikák**” szakasz részletezi:
 Egy grafikon megmutatja az elmúlt 15 napban naponta létrehozott meghívókat, az összeggel, az időszakkal és a csúcsnappal. A Discord auditnaplójából olvassuk, így a közben törölt meghívók is beleszámítanak. Az **Auditnapló megtekintése** jogosultság nélkül a RaidProtect csak a még aktív meghívókat látja, és a grafikon ezt jelzi.
 
 :::tip
-Sok a lejárat nélküli, soha nem használt meghívó? Ezek töltik meg a korlátot. Töröld őket a Szerverbeállítások > Meghívások részen, és inkább lejáró meghívókat hozz létre. Az [automatikus korlát](#auto-limit) ezt elintézi helyetted.
+Rengeteg lejárat nélküli, soha nem használt meghívó van? Ezek töltik meg a korlátot. Töröld őket a Szerverbeállítások > Meghívások részen, és inkább lejáró meghívókat hozz létre. Az [automatikus korlát](#auto-limit) <PremiumTag /> ezt helyetted elvégzi.
 :::
 
-## ➕ Meghívó létrehozása {#create}
+## <BotIcon name="Invite" />Meghívó létrehozása {#create}
 
-A panel címe melletti „**Meghívó létrehozása**” gomb megnyit egy szerkesztőt. Állítsd be a meghívót a menüivel, majd kattints a „**Létrehozás**” gombra.
+A panel címe melletti „**Meghívó létrehozása**” gomb megnyit egy szerkesztőt. Állítsd be a meghívót a menüivel, majd kattints a „**Létrehozás**” gombra. A gomb szürke, ha a szerver elérte az 1000 meghívót.
+
+Szükséged van a **Meghívó létrehozása** jogosultságra a kiválasztott csatornában, és a RaidProtectnek is.
 
 | Beállítás | Lehetőségek |
 |---|---|
@@ -51,38 +61,38 @@ A meghívó létrehozása után a RaidProtect összefoglalja a beállításait: 
 A meghívó sosem ad érzékeny jogosultsággal (adminisztrátori, kezelési, moderációs…) rendelkező szerepkört, még akkor sem, ha a tulajdonos hozza létre: a [biztonsági audit](./audit.md) azonnal jelezné az ilyen meghívót. A szerkesztő elutasítja a szerepkört, és megnevezi az érintett jogosultságokat.
 :::
 
-:::info
-Meghívó létrehozásához szükséged van a **Meghívó létrehozása** jogosultságra a választott csatornán, és a RaidProtectnek is. A gomb szürke, ha a szerver elérte az 1000 meghívót.
-:::
+## <BotIcon name="Filter" />Automatikus korlát <span className="badge-premium">Premium</span> {#auto-limit}
 
-## 🔢 Automatikus korlát <span className="badge-premium">Prémium</span> {#auto-limit}
+<PremiumCard only compact>
 
-Ha az 1000 meghívó megvan, senki sem hozhat létre újat: sem a tag, aki a barátját a hangcsatornájába akarja hívni, sem a csapatod, sem a partnereid. Az automatikus korlát a Discord 1000-es határa alatt tartja a szervert: bárki létrehozhat meghívót, amikor szüksége van rá, anélkül hogy bárkinek takarítania kellene.
+Az automatikus korlát a szervert a Discord 1000 meghívós határa alatt tartja. Az a tag, aki egy barátját a hangcsatornájába akarja hívni, a csapatod és a partnereid mindig létrehozhatnak meghívót, anélkül hogy bárkinek takarítania kellene.
 
 A `/invites` panelen válaszd ki a korlátot az „**Automatikus korlát**” szakasz választójában: „**Kikapcsolva**” *(alapértelmezett)*, legfeljebb 999, 990 vagy 950 meghívó.
 
 A korlát felett minden új meghívó töröl egy régit, akár a `/invites` paranccsal, akár a Discordból, akár egy másik bottal hozták létre:
 
-- **a legrégebbiek és a legkevésbé használtak mennek először.** Egy 300 napos, soha nem használt meghívó jóval előbb törlődik, mint egy ugyanilyen idős, de 50-szer használt;
-- **sosem törlődik**: az egyedi URL, az egy napnál fiatalabb meghívó, a RaidProtect meghívója a szerveredhez, és a most létrehozott meghívó.
+- **A legrégebbiek és a legkevésbé használtak mennek először.** Egy 300 napos, soha nem használt meghívó jóval előbb törlődik, mint egy ugyanilyen idős, 50-szer használt.
+- **Soha nem törlődik:** az egyedi URL, az egy napnál fiatalabb meghívó, a RaidProtect meghívója a szerveredhez, és az éppen létrehozott meghívó.
 
 Minden törlés bekerül a Discord auditnaplójába. Ha van a szervernek [naplócsatornája](./logs.md), a RaidProtect ott összefoglalja minden futást: a törölt meghívókat, és hogy hány maradt a korlát felett, mert nem volt elég régi meghívó.
 
-:::tip
-A szerver már átlépi a választott korlátot? A panel jelzi: a következő létrehozáskor a RaidProtect törli a legrégebbi és legkevésbé használt meghívókat, hogy visszatérjen alá.
-:::
+Már túllépi a szerver a választott korlátot? A panel jelzi: a következő létrehozáskor a RaidProtect törli a legrégebbieket és a legkevésbé használtakat, hogy visszatérjen alá. A **Szerver kezelése** jogosultság nélkül nem tud meghívót törölni, és a panel ezt jelzi.
 
-:::warning
-A **Szerver kezelése** jogosultság nélkül a RaidProtect nem tud meghívót törölni, és a panel ezt jelzi.
-:::
+</PremiumCard>
 
-## 🛡️ Meghívó-antispam {#antispam}
+## <BotIcon name="AntispamWhite" />Meghívók antispamja {#antispam}
 
-Az a tag, aki rövid idő alatt túl sok meghívót hoz létre, szankciót kap, és a hullám meghívói törlődnek. A beállítás az `/invites` parancsból vagy a `/settings` Anti-spamjából nyílik meg: lásd [Meghívó-antispam](./anti-spam.mdx#invites).
+Egy tag rövid idő alatt sok meghívót hoz létre? Az antispam kezelheti. A beállítás a `/invites` parancsból vagy a `/settings` antispam részéből nyílik meg.
 
-## 🧹 Meghívók prune-ja <span className="badge-experiment">Kísérlet</span> {#prune}
+<FeatureCard icon="AntispamWhite" to="/docs/features/anti-spam#invites">
 
-A prune néhány szerveren tesztelés alatt áll. A panel alatti „**Prune**” gomb egyszerre törli azokat a meghívókat, amelyek **minden** kiválasztott feltételnek megfelelnek:
+Az a tag, aki rövid idő alatt túl sok meghívót hoz létre, szankciót kap, és az egymás után éppen létrehozott meghívói törlődnek.
+
+</FeatureCard>
+
+## <BotIcon name="Trash" />Meghívók prune-ja <span className="badge-experiment">Kísérlet</span> {#prune}
+
+A prune a meghívók nagytakarítása. Néhány szerveren tesztelés alatt áll. A panel alatti „**Prune**” gomb egyszerre törli azokat a meghívókat, amelyek **minden** kiválasztott feltételnek megfelelnek:
 
 | Feltétel | Mit tart meg |
 |---|---|
@@ -95,12 +105,28 @@ A prune néhány szerveren tesztelés alatt áll. A panel alatti „**Prune**”
 
 Az „**Előnézet**” megszámolja az érintett meghívókat, és néhányat megmutat a létrehozójukkal, felhasználásaikkal és csatornájukkal. Semmi nem törlődik, amíg nem kattintasz a „**N meghívó törlése**” gombra. A törlés akkor is folytatódik, ha bezárod az üzenetet: az összefoglaló az üzenetben és a szerver naplóiban érkezik meg. Az egyedi URL sosem törlődik.
 
-| | Ingyenes | <span className="badge-premium">Prémium</span> |
+| | Ingyenes | <PremiumTag /> |
 |---|---|---|
 | Gyakoriság | Hetente egy prune | Naponta egy prune |
 | Meghívók prune-onként | Legfeljebb 100: a legkevésbé használtak, majd a legrégebbiek | Korlát nélkül |
 
 ## Gyakori kérdések {#faq}
+
+### Hány meghívója lehet egy Discord szervernek?
+
+Legfeljebb 1000. Futtasd a `/invites` parancsot, hogy lásd, mennyi van már, és hányat nem használtak soha.
+
+### Honnan tudom, ki hívja a legtöbb embert egy Discord szerveren?
+
+Futtasd a `/invites` parancsot, és nézd a „**Legaktívabb létrehozók**” szakaszt: a 3 tagot mutatja, aki a legtöbb embert hozta. Rangsorolhatod őket a létrehozott meghívók száma szerint is.
+
+### Hogyan hozhatok létre szerepkört adó Discord meghívót?
+
+A `/invites` parancsban kattints a „**Meghívó létrehozása**” gombra, válaszd ki a szerepköröket az „**Érkezéskor kapott szerepkörök**” mezőben, majd kattints a „**Létrehozás**” gombra. Az érzékeny jogosultságot hordozó szerepköröket elutasítja.
+
+### Hogyan törölhetem a felesleges Discord meghívókat?
+
+Kézzel, a Szerverbeállítások > Meghívások részen. A [Premiummal](/premium) az [automatikus korlát](#auto-limit) törli a legrégebbieket és a legkevésbé használtakat, ha a szerver túllépi a választott számot.
 
 ### Mi történik, ha a szerver eléri az 1000 meghívót?
 
@@ -116,7 +142,7 @@ Igen: létrehozáskor töltsd ki a felhasználók listáját az azonosítóikkal
 
 ### A kitiltott tag meghívói aktívak maradnak?
 
-Igen, amíg valaki nem törli őket: továbbra is hoznak embereket. A RaidProtect [törölheti a szankcionált tag meghívóit](./sanctions.mdx#delete-invites), kérésre, vagy Prémiummal a tetszőleges szankciók után.
+Igen, amíg valaki nem törli őket: továbbra is hoznak embereket. A RaidProtect [törölheti a szankcionált tag meghívóit](./sanctions.mdx#delete-invites), kérésre, vagy Premiummal a tetszőleges szankciók után.
 
 ### Hogyan ellenőrizhetek egy másik szerver meghívóját?
 

@@ -3290,7 +3290,7 @@
     "message": "Arthur ellenőrizve lett, és csatlakozott a szerverhez!"
   },
   "mockup.captcha.inputPlaceholder": {
-    "message": "Üzenet: #ellenőrzés"
+    "message": "Üzenet: #ellenorzes"
   },
   "mockup.lock.title": {
     "message": "A csatorna zárolva van."
@@ -3461,7 +3461,7 @@
     "message": "Alkalmazások"
   },
   "mockup.modview.ctxOpen": {
-    "message": "ModView megnyitása"
+    "message": "Modview megnyitása"
   },
   "mockup.raidmode.joined": {
     "message": "csatlakozott a szerverhez."
@@ -9220,7 +9220,7 @@
     "message": "Megemlítendő szerepkör"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Blokkolja a hivatkozást tartalmazó üzeneteket, kivéve az engedélyezett domainekre mutatókat. A választóból származó GIF is hivatkozásnak számít: engedélyezd a `tenor.com` domaint, hogy a GIF-ek átmenjenek."
+    "message": "Blokkolja a hivatkozást tartalmazó üzeneteket, kivéve az engedélyezett domainekre és a bejelölt GIF-oldalakra mutatókat."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "A Discord elutasít minden hivatkozást tartalmazó üzenetet, kivéve az engedélyezett domainekre mutatókat. Ez az üzenetek „Hivatkozások” szabálya."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "2026-12-14 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 hét"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 hét"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 hét"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 hónap"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 hónap"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 hónap"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 hónap"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 év"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 óra"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 nap"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 fokozat"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Moderálási irányelvek"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Mit tesz a RaidProtect, amikor egy tag szankciói felgyűlnek."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Szankciók eszkalációja"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "A csapat, a RaidProtect és az AutoMod szankciói számítanak. Amelyeket egy fokozat alkalmaz, azok nem."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Beszámítási időszak"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Ennyi idő után a szankció már nem számít. A feloldott szankció sem számít."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Fokozatok"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Egy fokozat egyszer érvényesül, amikor a tag eléri a fokozathoz beállított szankciószámot. Efölött a következő fokozat jön."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "A RaidProtect által javasolt fokozatok: módosítsd vagy töröld őket. Az eszkaláció kikapcsolt állapotában semmi sem érvényesül."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Fokozat hozzáadása"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Fokozat módosítása vagy eltávolítása"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Amikor egy tag eléri ezt a szankciószámot a beszámítási időszakon belül, a RaidProtect egyszer alkalmazza rá a fokozat szankcióját. Ha több fokozatot is egyszerre ér el, csak a legsúlyosabb érvényesül."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "A számolt szankció típusa: a csapat, a RaidProtect vagy az AutoMod által kiosztott."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Hány ilyen szankciót kell kapnia a tagnak a fokozat eléréséhez."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Amit a RaidProtect a fokozat elérésekor alkalmaz, majd az időtartama, ha van neki."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Csak az ezen az időn belül kapott szankciók számítanak."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "A szerveré (1 hónap)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Legfeljebb 1 óra. Efölött az időkorlát némításnak számít."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "És a 1 óra fölötti időkorlátok, amelyek a némítás szerepkörön át mennek."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Mentés"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Fokozat módosítása"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Számolt szankció"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Szankciók száma"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Alkalmazott szankció"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "A szankció időtartama"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Eltávolítás"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "1 óra fölött a némítás szerepkörön keresztül megy"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Engedélyezett GIF- és képoldalak"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "A Discordban választott GIF az egyik ilyen oldalra mutató hivatkozás: ha nincs bejelölve, blokkolódik."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Egyik sem: a GIF-ek blokkolva vannak"
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Üdv {user.mention} a(z) **{server.name}** szerveren! 🎉"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "A meghívók le vannak zárva, a hullám fiókjait kirúgja a rendszer. A kikapcsoláshoz használd a parancsot"
+  },
+  "featureCard.experiment": {
+    "message": "Kísérleti"
+  },
+  "featureCard.cta": {
+    "message": "Funkció megtekintése"
+  },
+  "faq.expandAll": {
+    "message": "Összes kinyitása"
+  },
+  "command.permission": {
+    "message": "Szükséges jogosultság:"
+  },
+  "command.open": {
+    "message": "Kattints a részletekért"
+  },
+  "sanctionColors.permanent": {
+    "message": "Végleges"
+  },
+  "sanctionColors.temporary": {
+    "message": "Ideiglenes"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Egyszeri"
+  },
+  "sanctionColors.lifted": {
+    "message": "Feloldott szankció"
+  },
+  "sanctionColors.mass": {
+    "message": "Tömeges művelet"
+  },
+  "inBrief.title": {
+    "message": "Röviden"
+  },
+  "mockup.v2.native.description": {
+    "message": "Három szűrő, amelyet maga a Discord alkalmaz az üzenet elküldése előtt, a RaidProtectből beállítva. A Discord mindegyikből csak egyet tart meg szerverenként."
   }
 }

@@ -1,56 +1,21 @@
 ---
-title: Dil
-description: "RaidProtect'in dilini topluluğunuza uyacak şekilde değiştirin: bot Discord'un tüm dillerini konuşur ya da sunucunuzun dilini takip eder."
+title: "RaidProtect'in dilini değiştirme"
+sidebar_label: Dil
+description: "RaidProtect'in dilini Discord sunucunuzda değiştirin: Türkçe dahil 30 dil ya da sunucunuzun dilini otomatik takip etme."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect, botun kullandığı dili seçmenize olanak tanır; böylece Discord topluluğunuza en iyi şekilde uyum sağlar.
+RaidProtect, Discord'un desteklediği tüm dilleri konuşur. Üyelerinizin herkese açık mesajlarında hangi dili göreceğini siz seçersiniz ya da botun sunucunuzun dilini takip etmesine izin verirsiniz.
 
-**Herkese açık mesajlar:** yapılandırılan dil, RaidProtect'in sunucunuzda gönderdiği herkese açık mesajlara (loglar, captcha, bildirimler vb.) uygulanır.
+- **Herkese açık mesajlar** (loglar, captcha, bildirimler…): sunucu için seçilen dilde görünür.
+- **Özel veya geçici mesajlar**: botu kullanan kişinin dilinde kalır.
 
-**Geçici mesajlar:** özel veya geçici mesajlar, botla etkileşime giren kullanıcının dilinde görüntülenmeye devam eder.
-
-## 🌐 Desteklenen dillerin listesi {#supported}
-
-- **Fransızca**
-- **İngilizce**
-- **İspanyolca**
-- **Almanca**
-- **Brezilya Portekizcesi**
-- **İtalyanca**
-- **Türkçe**
-- **Vietnamca**
-- **Endonezce**
-- **Çekçe**
-- **Danca**
-- **Hırvatça**
-- **Litvanca**
-- **Macarca**
-- **Felemenkçe**
-- **Norveççe**
-- **Lehçe**
-- **Romence**
-- **Fince**
-- **İsveççe**
-- **Japonca**
-- **Basitleştirilmiş Çince**
-- **Geleneksel Çince**
-- **Korece**
-- **Rusça**
-- **Ukraynaca**
-- **Bulgarca**
-- **Yunanca**
-- **Hintçe**
-- **Tayca**
-
-Bunlar Discord'un tüm dilleridir: İngiliz İngilizcesini veya Latin Amerika İspanyolcasını kullanan bir üye İngilizce veya İspanyolca yanıt alır.
-
-## ⚙️ Botun dilini değiştirme {#change}
+## <BotIcon name="Settings" />Botun dilini değiştirme {#change}
 
 1. [`/settings` komutunu](./setup.md#settings) çalıştırın.
 2. “**Genel**” sekmesinde, “**Dil**” yanındaki “**Düzenle**” düğmesine tıklayın.
-3. İstediğiniz dili seçin, ardından onaylayın. Latin alfabesini kullanan diller ilk listede, diğerleri (Japonca, Çince, Korece, Rusça, Ukraynaca, Bulgarca, Yunanca, Hintçe, Tayca) ikinci listede, “**Diğer diller**” altında yer alır.
+3. İstediğiniz dili seçin, ardından onaylayın. Latin alfabesini kullanan diller ilk listede, diğerleri “**Diğer diller**” adlı ikinci listededir.
 
 <SettingsModal name="lang" />
 
@@ -60,6 +25,23 @@ Değişiklik anında uygulanır ve sunucunun loglarında görünür.
 
 İlk seçenek olan “**Sunucunun dilini takip et**”, Discord'un Topluluk ayarlarında tanımlanan ana dili kullanır. Bu, varsayılan ayardır.
 
-:::info
-RaidProtect'in dil desteği sürekli gelişiyor! Botta görmek istediğiniz dilleri [önerin](https://suggestions.raidprotect.bot) ya da önerilen dillere [oy verin](https://suggestions.raidprotect.bot); böylece eklenmelerini sağlayabilirsiniz.
-:::
+## <BotIcon name="Language" />Desteklenen diller {#supported}
+
+| Liste | Diller |
+|---|---|
+| **Latin alfabesi** | Fransızca, İngilizce, İspanyolca, Almanca, Brezilya Portekizcesi, İtalyanca, Türkçe, Vietnamca, Endonezce, Çekçe, Danca, Hırvatça, Litvanca, Macarca, Felemenkçe, Norveççe, Lehçe, Rumence, Fince, İsveççe |
+| “**Diğer diller**” | Japonca, Basitleştirilmiş Çince, Geleneksel Çince, Korece, Rusça, Ukraynaca, Bulgarca, Yunanca, Hintçe, Tayca |
+
+İngiliz İngilizcesi ya da Latin Amerika İspanyolcası kullanan bir üye İngilizce ya da İspanyolca alır.
+
+Bir dil mi eksik? [Önerin veya oy verin](https://suggestions.raidprotect.bot), zaten önerilmiş olanlar için.
+
+## Sık sorulan sorular {#faq}
+
+### RaidProtect'i Türkçe nasıl yaparım?
+
+`/settings` içinde “**Genel**” sekmesinde “**Dil**” yanındaki “**Düzenle**”ye tıklayın, ardından Türkçeyi seçin. Dili kurulum sırasında `/setup` ile de seçebilirsiniz.
+
+### Bot neden bana sunucunun dilinden farklı bir dilde yanıt veriyor?
+
+Özel veya geçici yanıtlar sunucunun değil, botu kullanan kişinin dilinde görünür. Yalnızca herkese açık mesajlar `/settings` içinde seçilen dili takip eder.

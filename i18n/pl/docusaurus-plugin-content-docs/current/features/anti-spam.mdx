@@ -1,6 +1,7 @@
 ---
-title: Anti-spam
-description: "Anti-spam RaidProtect automatycznie wykrywa i karze spam na Twoim serwerze Discord: flood, linki, wzmianki, selfboty i spam na wielu kanałach."
+title: "Anty-spam na Discordzie: automatyczna blokada spamu"
+sidebar_label: Anti-spam
+description: "Anti-spam RaidProtect sam karze za spam na Twoim serwerze Discord: flood, linki, wzmianki, selfboty. Ustawienia, kary i wyjątki."
 ---
 
 import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
@@ -10,36 +11,45 @@ import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+Jedno konto, które [spamuje](/learn/spam-discord), potrafi w kilka sekund zalać kanał Discorda: lawina wiadomości, kopiuj-wklej, linki, masowe wzmianki. **Anti-spam** RaidProtect wykrywa takie konto i automatycznie je karze, bez udziału moderatora. Rozpoznaje też [selfboty](/learn/self-bot) i spam rozłożony na kilka kanałów.
+
 <AntiSpamMockup />
 
-**Anti-spam** RaidProtect automatycznie wykrywa i karze [spam](/pl/learn/spam-discord) na Twoim serwerze Discord: serie wiadomości, zalany ekran, kopiuj-wklej, linki, masowe wzmianki, [selfboty](/pl/learn/self-bot) i spam rozproszony na wiele kanałów. Po włączeniu zajmuje się wszystkim bez konieczności interwencji moderatora.
+<InBrief>
 
-## ❓ Jak działa anti-spam? {#working}
+- <BotIcon name="AntispamWhite" />**Do czego służy:** do karania członka, który wysyła zbyt wiele wiadomości albo tworzy zbyt wiele wątków lub zaproszeń.
+- <BotIcon name="Time" />**Domyślnie:** jest wyłączony. Po włączeniu używa [presetu Standardowy](#presets).
+- <BotIcon name="Settings" />**Gdzie ustawić:** <SettingsPath to={['Ochrona', 'Anti-spam']} />
 
-Analizujemy każdą wiadomość, porównując ją z ostatnimi wiadomościami jej autora.
+</InBrief>
 
-- **Dziesięć wyzwalaczy**: każdy typ spamu ma własny wyzwalacz (spam, flood, pliki, duplikaty, linki, wzmianki, selfbot, komendy zewnętrzne, wiadomości zablokowane przez AutoMod, wiele kanałów). Szczegóły są w [tabeli wyzwalaczy](#triggers).
-- **Cztery rodziny**: wyzwalacze są pogrupowane według charakteru (**Nadmiar**, **Spam**, **Zautomatyzowane** i **Spam na wielu kanałach**), co pozwala ustawić kary kilkoma kliknięciami.
-- **Wygrywa najsurowsza kara**: gdy spam uruchamia kilka wyzwalaczy naraz, stosujemy najsurowszą karę.
-- **Jasny powód**: powód kary wskazuje wykryty typ spamu.
-- **Logi**: każda kara trafia na Twój kanał logów razem z usuniętymi wiadomościami (zobacz [logi](#logs)).
+## <BotIcon name="AntispamWhite" />Jak działa anti-spam? {#working}
 
-Anti-spam jest **domyślnie wyłączony**. Włącza się podczas [komendy `/setup`](../setup.md), jeśli go zaznaczysz, albo w dowolnym momencie z `/settings`.
+Pojedyncza wiadomość to nie spam: liczy się powtarzanie. Porównujemy więc każdą wiadomość z ostatnimi wiadomościami jej autora.
 
-## 🛡️ Konfiguracja anti-spamu {#config}
+1. **Rozpoznaje rodzaj spamu.** Dziesięć wyzwalaczy pilnuje po jednym rodzaju spamu: zbyt wielu wiadomości, linków, wzmianek, skopiowanych wiadomości… Szczegóły są w [tabeli wyzwalaczy](#triggers).
+2. **Wybiera karę.** Wyzwalacze są pogrupowane w cztery rodziny (**Nadmiar**, **Spam**, **Zautomatyzowane** i **Spam na wielu kanałach**), a każda rodzina ma własną karę. Jeśli spam uruchamia kilka wyzwalaczy naraz, wygrywa najsurowsza kara.
+3. **Karze członka.** Powód kary wskazuje wykryty rodzaj spamu.
+4. **Powiadamia Ciebie.** Kara trafia na Twój [kanał logów](#logs) razem z usuniętymi wiadomościami.
 
-Anti-spam znajduje się w zakładce „**Ochrona**” komendy `/settings`. Jego ekran to menu z jedną pozycją na każdy typ spamu:
+## <BotIcon name="Settings" />Konfiguracja anti-spamu {#config}
 
-- „**Wiadomości**”: spam na kanałach (flood, duplikaty, linki, wzmianki, selfboty…). Jego ekran zawiera przełącznik, kary, preset, domyślny czas, publiczną wiadomość o karze i symulację.
-- „**Wątki i posty**”: tworzenie wątków i postów na forum w serii (zobacz [Antyspam wątków](#threads)).
-- „**Zaproszenia**”: tworzenie zaproszeń w serii (zobacz [Antyspam zaproszeń](#invites)).
-- „**Dołączenia**”: masowymi dołączeniami zajmuje się [Auto RaidMode](./raid-mode.md), który otwiera ten przycisk.
+Ekran anti-spamu to menu, w którym każdy rodzaj spamu ma swoją pozycję:
 
-Pod pozycjami „**Ignorowane**” zbiera kanały, role i członków, których nie pilnuje żaden anti-spam z menu.
+| Pozycja | Co pilnuje |
+|---|---|
+| „**Wiadomości**” | Spam na kanałach: flood, duplikaty, linki, wzmianki, selfboty… |
+| „**Wątki i posty**” | Tworzenie wątków i postów na forum w lawinie (zobacz [Anti-spam wątków](#threads)). |
+| „**Zaproszenia**” | Tworzenie zaproszeń w lawinie (zobacz [Anti-spam zaproszeń](#invites)). |
+| „**Dołączenia**” | Masowe dołączenia. Przycisk otwiera [Auto RaidMode](./raid-mode.md), który się tym zajmuje. |
+
+Pod tymi pozycjami „**Zignoruj**” zbiera [kanały, role i członków](#ignore), których żaden anti-spam z menu nie pilnuje.
 
 <Settings start="antispam" />
 
 ### Włączanie lub wyłączanie anti-spamu {#toggle}
+
+Anti-spam możesz zaznaczyć podczas [komendy `/setup`](../setup.md) albo włączyć w dowolnej chwili:
 
 1. Użyj [komendy `/settings`](../setup.md#settings).
 2. Otwórz zakładkę „**Ochrona**”.
@@ -47,9 +57,17 @@ Pod pozycjami „**Ignorowane**” zbiera kanały, role i członków, których 
 4. Kliknij „**Konfiguruj**” obok „**Wiadomości**”.
 5. Kliknij „**Włącz**” (lub „**Wyłącz**”) w prawym górnym rogu ekranu.
 
+Ekran „**Wiadomości**” zbiera przełącznik, kary, preset, domyślny czas trwania, publiczną wiadomość o karze i symulację.
+
+:::warning Wymagane uprawnienia
+Anti-spam nikogo nie karze, jeśli RaidProtect nie ma jednocześnie uprawnień `Banuj członków`, `Wyrzucaj członków` i `Moderuj członków`.
+:::
+
 ### Wybór presetu {#presets}
 
-Najprościej ustawić anti-spam, wybierając **preset**. Ustawia on od razu karę dla każdej rodziny:
+<SettingsPath to={['Ochrona', 'Anti-spam', 'Wiadomości', 'Wybierz preset']} />
+
+**Preset** od razu ustawia karę każdej rodziny. To najprostszy sposób na skonfigurowanie anti-spamu:
 
 | Preset | Nadmiar | Spam | Zautomatyzowane | Spam na wielu kanałach |
 |---|---|---|---|---|
@@ -57,51 +75,41 @@ Najprościej ustawić anti-spam, wybierając **preset**. Ustawia on od razu kar�
 | **Standardowy** *(domyślny)* | Timeout | Timeout | Jail | Jail |
 | **Surowy** *(niezalecany)* | Softban | Ban | Ban | Ban |
 
-Preset **Łagodny** nigdy nie wyrzuca ani nie banuje: najwyżej timeout lub jail.
+**Łagodny** i **Standardowy** zatrzymują członka bez wyrzucania go: jeśli anti-spam się pomyli, nie traci on miejsca na serwerze. Jail bez skonfigurowanej roli zamienia się w Timeout.
 
-Domyślnie RaidProtect zatrzymuje członka bez wyrzucania go: fałszywy alarm nie kosztuje go miejsca na serwerze. Jail bez skonfigurowanej roli zamienia się w Timeout. Serwer, który wybrał własną karę, ją zachowuje, a serwery korzystające już z presetu Surowy zachowują ban dla kont zautomatyzowanych.
-
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Ochrona**”.
-3. Kliknij „**Konfiguruj**” obok „**Anti-spam**”.
-4. Kliknij „**Konfiguruj**” obok „**Wiadomości**”.
-5. Wybierz preset w selektorze „**Wybierz preset**”.
+Serwer, który wybrał własną karę, ją zachowuje, a serwery już na Surowym zachowują bana kont zautomatyzowanych.
 
 Selektor wyświetla „**Własne**”, gdy Twoje ustawienia nie pasują do żadnego presetu. W takim przypadku zastosowanie presetu nadpisuje Twoje ustawienia: prosimy o potwierdzenie, zaznaczając „**Rozumiem, zastosuj preset**”. Czasy właściwe dla niektórych wyzwalaczy wracają wtedy do [domyślnego czasu trwania](#duration).
 
 <SettingsModal name="antispamPreset" />
 
-### Zarządzanie ignorowanymi kanałami, rolami i członkami {#ignore}
+### Ignorowanie kanału, roli lub członka {#ignore}
 
-Możesz wyłączyć niektóre kanały, role lub członków z nadzoru anti-spamu.
+<SettingsPath to={['Ochrona', 'Anti-spam', 'Zignoruj']} />
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Ochrona**”.
-3. Kliknij „**Konfiguruj**” obok „**Anti-spam**”.
-4. W sekcji „**Ignorowane**” wybierz wyjątki w selektorach „**Ignorowane kanały**”, „**Ignorowane role**” i „**Ignorowani członkowie**” (maksymalnie 25 w każdym).
+Wybierz wyjątki w selektorach „**Ignorowane kanały**”, „**Ignorowane role**” i „**Ignorowani członkowie**” (po 25 w każdym).
 
 Selektor kanałów przyjmuje **kategorie** (wszystkie ich kanały są wtedy ignorowane), a także kanały głosowe, sceny i fora. Wątki podążają za swoim kanałem nadrzędnym.
 
-:::info Kto jest ignorowany automatycznie?
-- Kanały, których nazwa zawiera „**spam**” (w przypadku wątku liczy się nazwa kanału nadrzędnego). Przełącznik „**Ignoruj kanały „spam”**” w sekcji „**Ignorowane**” pozwala je też monitorować.
-- Członkowie, których RaidProtect nie może moderować (rola wyższa niż jego).
-- **Staff** (uprawnienie `Administrator`, `Zarządzaj serwerem` lub `Zarządzaj wiadomościami`), **dopóki żadna rola ani żaden członek nie jest ignorowany**. Gdy tylko dodasz rolę lub członka do listy, liczy się wyłącznie ta lista: członkowie staffu, których na niej nie ma, mogą wtedy zostać ukarani. Wiersz pod selektorami pokazuje, który z tych dwóch przypadków obowiązuje.
+RaidProtect domyślnie ignoruje:
+
+- **Kanały, których nazwa zawiera „spam”.** W przypadku wątku liczy się nazwa kanału nadrzędnego. Przełącznik **Ignoruj kanały „spam”** pod „**Zignoruj**” pozwala je też pilnować.
+- **Członków, których RaidProtect nie może moderować**, bo ich rola jest wyżej niż jego.
+- **Staff** (uprawnienie `Administrator`, `Zarządzaj serwerem` lub `Zarządzaj wiadomościami`), dopóki nie zignorowano żadnej roli ani żadnego członka.
+
+:::warning Twój staff może zostać ukarany
+Gdy tylko dodasz rolę lub członka do listy, liczy się wyłącznie ta lista: członkowie staffu, których na niej nie ma, mogą zostać ukarani. Wiersz pod selektorami pokazuje, który z tych dwóch przypadków obowiązuje.
 :::
 
-### Konfiguracja kar dla wyzwalaczy {#triggers}
+### Wybór kary dla każdego rodzaju spamu {#triggers}
 
-Szczegóły kar otwierają się z ekranu „**Wiadomości**”.
+<SettingsPath to={['Ochrona', 'Anti-spam', 'Wiadomości', 'Kary']} />
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Ochrona**”.
-3. Kliknij „**Konfiguruj**” obok „**Anti-spam**”.
-4. Kliknij „**Konfiguruj**” obok „**Wiadomości**”.
-5. Kliknij „**Zobacz szczegóły**” po prawej stronie „**Kary**”.
-6. Kliknij „**Edytuj**” obok rodziny do ustawienia, a potem wybierz „**Kara**” i w razie potrzeby „**Czas trwania**”.
+Kliknij „**Zobacz szczegóły**” po prawej stronie „**Kary**”, a potem „**Edytuj**” obok rodziny, którą chcesz ustawić. Wybierz „**Kara**” i w razie potrzeby „**Czas trwania**”. Aby przywrócić wszystkie kary domyślne, kliknij „**Zresetuj**” w prawym górnym rogu tego ekranu.
 
 <Settings start="antispamSanctions" />
 
-Każda rodzina zbiera wyzwalacze tego samego charakteru. Oto wyzwalacze, które wykrywamy, wraz z ich domyślną karą (preset **Standardowy**):
+Każda rodzina zbiera wyzwalacze tego samego rodzaju. Oto, co wykrywamy, razem z karą domyślną (preset **Standardowy**):
 
 | Rodzina | Wyzwalacz | Co jest wykrywane | Kara domyślna |
 |---|---|---|---|
@@ -111,42 +119,34 @@ Każda rodzina zbiera wyzwalacze tego samego charakteru. Oto wyzwalacze, które 
 | **Spam** | Spam duplikatów | Wiadomości skopiowane i wklejone lub prawie identyczne | Timeout |
 | **Spam** | Spam linków | Masowe wysyłanie linków (zaproszenie Discorda liczy się jako link, nawet bez `https://`, kilka sekcji tej samej strony liczy się tylko raz, a pozostałe linki Discorda i GIF-y są neutralne) | Timeout |
 | **Spam** | Spam wzmianek | Masowe wzmianki | Timeout |
-| **Zautomatyzowane** | Spam z selfbota | Używanie [selfbotów](/pl/learn/self-bot) do spamowania | Jail |
-| **Zautomatyzowane** | Spam zewnętrznych komend | Używanie [komend zewnętrznych](/pl/learn/server-raidable) do spamowania | Jail |
+| **Zautomatyzowane** | Spam z selfbota | Używanie [selfbotów](/learn/self-bot) do spamowania | Jail |
+| **Zautomatyzowane** | Spam zewnętrznych komend | Używanie [komend zewnętrznych](/learn/server-raidable) do spamowania | Jail |
 | **Zautomatyzowane** | Spam zablokowanych wiadomości (AutoMod) | Powtarzające się wiadomości zablokowane przez [AutoMod Discorda](#automod) | Jail |
 | *(osobno)* | Spam na wielu kanałach | Ta sama wiadomość opublikowana na kilku kanałach w krótkim czasie | Jail |
 
-:::info Spam na wielu kanałach
-**Spam na wielu kanałach** jest szczególny: jego kara zastępuje karę pierwotnego wyzwalacza, gdy spam obejmuje kilka kanałów, ale tylko jeśli jest surowsza. Wyłączenie go wyłącza też cały nadzór na poziomie serwera.
-:::
+Spam **na wielu kanałach** jest szczególny: gdy spam dotyka kilku kanałów, jego kara zastępuje karę pierwotnego wyzwalacza, ale tylko jeśli jest surowsza. Jego wyłączenie wyłącza też cały nadzór na poziomie serwera.
 
-Oto **[dostępne kary](/pl/learn/discord-sanctions)** dla każdej rodziny lub wyzwalacza:
+Oto [dostępne kary](/learn/discord-sanctions) dla każdej rodziny lub wyzwalacza:
 
-- **Ostrzeżenie (Warn)**: wysyła członkowi ostrzeżenie.
-- **Timeout**: wycisza członka na określony czas (maksymalnie 28 dni, limit Discorda).
-- **Mute**: nadaje [rolę Mute](./sanctions.mdx#mute) skonfigurowaną na Twoim serwerze.
-- **Jail**: nadaje [rolę Jail](./sanctions.mdx#jail) skonfigurowaną na Twoim serwerze.
-- **Wyrzucenie (Kick)**: wyrzuca członka z serwera.
-- **Softban**: banuje, a zaraz potem odbanowuje członka, co usuwa jego wiadomości.
-- **Ban**: banuje członka.
-- **Wyłącz**: całkowicie wyłącza wyzwalacz, żadna kara nie jest stosowana.
+| Kara | Co spotyka członka |
+|---|---|
+| **Ostrzeżenie (Warn)** | Dostaje ostrzeżenie. |
+| **Timeout** | Jest wyciszony na określony czas. Jeśli Twój serwer ma [rolę Mute](./sanctions.mdx#mute), timeout dłuższy niż Twój [próg mute](./sanctions.mdx#mute-threshold) przechodzi przez tę rolę. Bez tej roli Discord ogranicza go do 28 dni. |
+| **Jail** | Dostaje [rolę Jail](./sanctions.mdx#jail) skonfigurowaną na Twoim serwerze. |
+| **Wyrzucenie (Kick)** | Zostaje wyrzucony z serwera. |
+| **Softban** | Zostaje zbanowany, a od razu potem odbanowany, co usuwa jego wiadomości. |
+| **Ban (Ban)** | Zostaje zbanowany. |
+| **Wyłącz** | Nic: wyzwalacz jest całkowicie wyłączony. |
 
 :::info
-**Jail** lub **Mute** bez skonfigurowanej roli zamienia się w **Timeout**: ekran pokazuje to jako „**→ Timeout**”. Pamiętaj, aby ustawić te role w zakładce „**Moderacja**”, w module „**Kary**”.
+Gdy **Jail** zamienia się w **Timeout** z braku skonfigurowanej roli, ekran pokazuje to jako „**→ Timeout**”. Pamiętaj, żeby ustawić tę rolę w zakładce „**Moderacja**”, w module „**Kary**”.
 :::
-
-Aby przywrócić wszystkie kary domyślne, kliknij „**Zresetuj**” w prawym górnym rogu ekranu kar.
 
 #### Tryb zaawansowany: ustawianie każdego wyzwalacza {#advanced}
 
-Jeśli chcesz innej kary tylko dla jednego wyzwalacza (na przykład banować za spam linków, ale zostawić Softban dla wzmianek), przejdź do trybu zaawansowanego.
+<SettingsPath to={['Ochrona', 'Anti-spam', 'Wiadomości', 'Kary', 'Tryb zaawansowany']} />
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Ochrona**”.
-3. Kliknij „**Konfiguruj**” obok „**Anti-spam**”.
-4. Kliknij „**Konfiguruj**” obok „**Wiadomości**”.
-5. Kliknij „**Zobacz szczegóły**”, a potem „**Tryb zaawansowany**”.
-6. Wybierz jeden lub kilka wyzwalaczy w „**Wybierz wyzwalacze do zmiany**”, a potem ustaw ich karę i czas trwania.
+Chcesz innej kary tylko dla jednego wyzwalacza, na przykład banować za spam linków, ale zostawić Softban za wzmianki? Kliknij „**Zobacz szczegóły**”, a potem „**Tryb zaawansowany**”. Wybierz jeden lub kilka wyzwalaczy w „**Wybierz wyzwalacze do zmiany**”, a potem ustaw ich karę i czas trwania.
 
 <SettingsModal name="antispamFamily" />
 
@@ -154,129 +154,113 @@ Tryb zaawansowany pozostaje wyświetlany, dopóki jakaś rodzina ma różne usta
 
 #### Czas trwania kar {#duration}
 
-Kary, które mają czas trwania (mute, timeout, jail), używają **domyślnego czasu trwania**, ustawionego na 1 godzinę. Możesz go zmienić dla całego anti-spamu albo nadać własny czas rodzinie lub wyzwalaczowi.
+<SettingsPath to={['Ochrona', 'Anti-spam', 'Wiadomości', 'Domyślny czas trwania']} />
 
-**Domyślny czas trwania:**
+Timeout i jail używają **domyślnego czasu trwania**, ustawionego na 1 godzinę. Aby zmienić go w całym anti-spamie, wybierz Permanentnie, 5 minut, 1 godzinę lub 1 dzień albo „**Wartość niestandardowa**”, żeby wpisać własny (na przykład `30m`, `2h`, `7d`).
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Ochrona**”.
-3. Kliknij „**Konfiguruj**” obok „**Anti-spam**”.
-4. Kliknij „**Konfiguruj**” obok „**Wiadomości**”.
-5. Wybierz czas w selektorze „**Domyślny czas trwania**” (Permanentnie, 5 minut, 1 godzina lub 1 dzień) albo „**Wartość niestandardowa**”, aby wpisać własny (na przykład `30m`, `2h`, `7d`).
+Aby nadać **osobny czas trwania rodzinie lub wyzwalaczowi**, wybierz „**Czas trwania**” w oknie otwartym przez „**Edytuj**” (albo przez tryb zaawansowany) lub wpisz „**Własny czas trwania**”. Opcja „**Domyślny (czas globalny)**” wraca do domyślnego czasu trwania.
 
-**Własny czas trwania dla rodziny lub wyzwalacza:** w oknie otwieranym przez „**Edytuj**” (lub przez tryb zaawansowany) wybierz „**Czas trwania**” albo wpisz „**Własny czas trwania**”. Opcja „**Domyślny (czas globalny)**” wraca do domyślnego czasu trwania.
-
-:::info
 - Własny czas trwania musi wynosić **co najmniej 1 minutę**.
-- „**Permanentnie**” przy Timeout jest skracane do 28 dni, czyli maksimum dozwolonego przez Discord.
+- „**Permanentnie**” przy Timeout jest skracane do 28 dni, czyli maksimum dozwolonego przez Discord, chyba że skonfigurowano [rolę Mute](./sanctions.mdx#mute-threshold): wtedy ona przejmuje działanie.
 - Czas trwania jest ignorowany dla kar, które go nie mają (ostrzeżenie, wyrzucenie, softban, ban).
 - Gdy przejmuje spam na wielu kanałach, obowiązuje jego czas trwania.
-:::
 
 ### Publiczna wiadomość o karze <span className="badge-premium">Premium</span> {#public-message}
 
-Domyślnie każda kara anti-spamu jest ogłaszana **publiczną wiadomością** na kanale (na przykład „członek został wyciszony”). Serwery [Premium](/pl/premium) mogą ją ukryć, aby moderacja była dyskretniejsza.
+Domyślnie każda kara anti-spamu jest ogłaszana **publiczną wiadomością** na kanale (na przykład „członek został wyciszony”).
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Ochrona**”.
-3. Kliknij „**Konfiguruj**” obok „**Anti-spam**”.
-4. Kliknij „**Konfiguruj**” obok „**Wiadomości**”.
-5. Kliknij „**Wyłącz**” obok „**Publiczna wiadomość o karze**”.
+<PremiumCard only compact>
 
-:::info
+Możesz ukryć tę wiadomość, by moderacja była dyskretniejsza: <SettingsPath to={['Ochrona', 'Anti-spam', 'Wiadomości', 'Publiczna wiadomość o karze']} />, a potem kliknij „**Wyłącz**”.
+
 To ustawienie jest wspólne z [filtrem obrazów ScamLens](./scam-images.md): jego wyłączenie ukrywa też ogłoszenia o usuniętych obrazach oszustw.
-:::
 
-## 🧵 Antyspam wątków {#threads}
+</PremiumCard>
 
-Członek, który w krótkim czasie tworzy zbyt wiele wątków lub postów na forum, otrzymuje wybraną przez Ciebie karę. Wątki z serii są usuwane, tak samo jak te, które utworzy w ciągu kolejnych 5 minut.
+## <BotIcon name="ChannelText" />Anti-spam wątków {#threads}
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Ochrona**”.
-3. Kliknij „**Konfiguruj**” obok „**Anti-spam**”.
-4. Kliknij „**Konfiguruj**” obok „**Wątki i posty**”.
-5. Kliknij „**Włącz**”, a potem ustaw „**Próg**” i „**Kara**”.
+Członek, który tworzy zbyt wiele wątków lub postów na forum w krótkim czasie, dostaje wybraną przez Ciebie karę. Wątki z lawiny są usuwane, tak samo jak te, które utworzy w ciągu kolejnych 5 minut.
 
-- **Próg**: 3, 5, 10 lub 20 wątków i postów utworzonych przez jednego członka w 60 sekund. Domyślnie 5.
-- **Kara**: możliwe są wszystkie kary, domyślnie jail. Przy karze z czasem trwania wybierz go lub wpisz własny (minimum 1 minuta). „**Tylko usunięcie wątków**” usuwa wątki bez karania członka.
+<SettingsPath to={['Ochrona', 'Anti-spam', 'Wątki i posty']} />
 
-Kanały, role i członkowie ignorowani przez anti-spam obowiązują tutaj: wątek podąża za swoim kanałem lub forum. Dopóki żadna rola ani żaden członek nie jest ignorowany, zespół serwera nie jest brany pod uwagę, a uprawnienie `Zarządzaj wątkami` liczy się jako zespół. Boty i właściciel serwera nigdy nie są brani pod uwagę.
+Kliknij „**Włącz**”, a potem ustaw:
+
+- **„Próg”**: 3, 5, 10 lub 20 wątków i postów utworzonych przez tego samego członka w 60 sekund. Domyślnie 5.
+- **„Kara”**: możliwe są wszystkie kary, domyślnie jail. Przy karze z czasem trwania wybierz go albo wpisz własny (co najmniej 1 minuta). „**Tylko usunięcie wątków**” usuwa wątki bez karania członka.
+
+[Ignorowane kanały, role i członkowie](#ignore) anti-spamu obowiązują tutaj też: wątek podąża za swoim kanałem lub forum. Dopóki nie zignorowano żadnej roli ani członka, zespół serwera nie jest brany na cel, a uprawnienie `Zarządzaj wątkami` liczy się jak przynależność do zespołu. Boty i właściciel serwera nigdy nie są brani na cel.
 
 :::warning Wymagane uprawnienie
 Bez uprawnienia `Zarządzaj wątkami` RaidProtect nie może usunąć wątków z serii i nie widzi wątków prywatnych.
 :::
 
-## 🔗 Antyspam zaproszeń {#invites}
+## <BotIcon name="Invite" />Anti-spam zaproszeń {#invites}
 
-Członek, który w krótkim czasie tworzy zbyt wiele zaproszeń, otrzymuje wybraną przez Ciebie karę. Zaproszenia z serii są usuwane, tak samo jak te, które utworzy w ciągu kolejnych 5 minut.
+Członek, który tworzy zbyt wiele zaproszeń w krótkim czasie, dostaje wybraną przez Ciebie karę. Zaproszenia z lawiny są usuwane, tak samo jak te, które utworzy w ciągu kolejnych 5 minut.
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Ochrona**”.
-3. Kliknij „**Konfiguruj**” obok „**Anti-spam**”.
-4. Kliknij „**Konfiguruj**” obok „**Zaproszenia**”.
-5. Kliknij „**Włącz**”, a potem ustaw „**Próg**”, „**Boty**” i „**Kara**”.
+<SettingsPath to={['Ochrona', 'Anti-spam', 'Zaproszenia']} />
+
+Kliknij „**Włącz**”, a potem ustaw:
+
+- **„Próg”**: 3, 5, 10 lub 20 zaproszeń utworzonych przez tego samego członka w 60 sekund albo dowolna liczba od 2 do 50. Domyślnie 5.
+- **„Boty”**: bot, który tworzy zaproszenia (śledzenie zaproszeń, partnerstwa), jest domyślnie ignorowany. Możesz liczyć go tak jak członków: jego uprawnienia już go wtedy nie chronią, chroni go tylko „**Zignoruj**” i rola nad rolą RaidProtect.
+- **„Kara”**: możliwe są wszystkie kary, domyślnie jail. Przy karze z czasem trwania wybierz go albo wpisz własny (co najmniej 1 minuta). „**Tylko usunięcie zaproszeń**” usuwa zaproszenia bez karania członka.
+
+[Ignorowane kanały, role i członkowie](#ignore) anti-spamu obowiązują tutaj też. Dopóki nie zignorowano żadnej roli ani członka, zespół serwera nie jest brany na cel. Właściciel serwera nigdy nie jest brany na cel.
 
 Ten sam ekran otwiera się też z [komendy `/invites`](./invites.md), razem z [automatycznym limitem](./invites.md#auto-limit) zaproszeń. Oba ustawienia są niezależne: limit utrzymuje serwer poniżej wybranej liczby zaproszeń, a anti-spam karze tego, kto tworzy ich zbyt wiele naraz.
-
-- **Próg**: 3, 5, 10 lub 20 zaproszeń utworzonych przez jednego członka w 60 sekund albo dowolna liczba od 2 do 50. Domyślnie 5.
-- **Boty**: bot, który tworzy zaproszenia (śledzenie zaproszeń, partnerstwa), jest domyślnie ignorowany. Możesz liczyć go jak członków: jego uprawnienia już go wtedy nie chronią, chronią go tylko „**Ignorowane**” i rola powyżej roli RaidProtect.
-- **Kara**: możliwe są wszystkie kary, domyślnie jail. Przy karze z czasem trwania wybierz go lub wpisz własny (minimum 1 minuta). „**Tylko usunięcie zaproszeń**” usuwa zaproszenia bez karania członka.
-
-Kanały, role i członkowie ignorowani przez anti-spam obowiązują tutaj. Dopóki żadna rola ani żaden członek nie jest ignorowany, zespół serwera nie jest brany pod uwagę. Właściciel serwera nigdy nie jest brany pod uwagę.
 
 :::warning Wymagane uprawnienia
 - Bez uprawnienia `Zarządzaj kanałami` Discord nie powiadamia RaidProtect o utworzonych zaproszeniach: anti-spam niczego nie widzi.
 - Bez uprawnienia `Zarządzaj serwerem` RaidProtect nie może usunąć zaproszeń z serii.
 :::
 
-## 🔎 Symulacja spamu {#simulation}
+## <BotIcon name="Search" />Symulacja spamu {#simulation}
 
-Członek spamował i nie został ukarany, a może wręcz przeciwnie, członek został ukarany niesłusznie? **Symulacja** mówi Ci, czy anti-spam zadziałałby w konkretnej sytuacji i dlaczego.
+Członek spamował, a nie został ukarany, albo odwrotnie: ukarano go niesłusznie? **Symulacja** mówi, czy anti-spam uruchomiłby się w konkretnej sytuacji i dlaczego.
 
-1. Użyj [komendy `/settings`](../setup.md#settings).
-2. Otwórz zakładkę „**Ochrona**”.
-3. Kliknij „**Konfiguruj**” obok „**Anti-spam**”.
-4. Kliknij „**Konfiguruj**” obok „**Wiadomości**”.
-5. Kliknij „**Symuluj**”.
-6. Wybierz „**Członek do przetestowania**”, „**Kanał do przetestowania**” i „**Typ spamu**”.
+<SettingsPath to={['Ochrona', 'Anti-spam', 'Wiadomości', 'Symuluj']} />
+
+Wybierz „**Członek do przetestowania**”, „**Kanał do przetestowania**” i „**Typ spamu**”.
 
 <SettingsModal name="antispamSimulate" />
 
-Symulacja sprawdza uprawnienia, wyjątki i przewidzianą karę.
+Symulacja sprawdza uprawnienia, wyjątki i przewidzianą karę. Wynik pokazuje:
 
-Wynik wskazuje też **szczyt z ostatniej godziny** dla tego członka, jako procent progu, a następnie werdykt i karę, która zostałaby zastosowana.
+- **szczyt z ostatniej godziny** dla tego członka, jako procent progu;
+- werdykt i karę, która zostałaby zastosowana.
 
-:::warning Wymagane uprawnienia
-Anti-spam nikogo nie karze, jeśli RaidProtect nie ma jednocześnie uprawnień `Banuj członków`, `Wyrzucaj członków` i `Moderuj członków`.
-:::
+## <BotIcon name="Bots" />AutoMod Discorda {#automod}
 
-## 🤖 AutoMod Discorda {#automod}
+**AutoMod Discorda** blokuje wiadomości według Twoich reguł. RaidProtect korzysta z niego na dwa sposoby:
 
-RaidProtect współpracuje z **AutoModem Discorda**:
+- **Karanie za powtarzanie**: gdy członek wysyła kolejne zablokowane wiadomości, wyzwalacz „**Spam zablokowanych wiadomości (AutoMod)**” karze go (rodzina **Zautomatyzowane**). W tym celu reguła AutoMod musi wysyłać **alerty** na kanał, który RaidProtect widzi: właśnie dzięki tym alertom wykrywamy zablokowane wiadomości.
+- **Odnotowywanie każdej zablokowanej wiadomości**: jeśli kary są włączone na Twoim serwerze, każda wiadomość zablokowana przez regułę AutoMod jest zapisywana jako ostrzeżenie w historii członka, chyba że reguła już nakłada timeout. Członek nie dostaje wiadomości prywatnej o tym ostrzeżeniu. Więcej na stronie [kar](./sanctions.mdx).
 
-- **Spam zablokowanych wiadomości**: gdy kolejne wiadomości członka są blokowane przez Twoje reguły AutoMod, wyzwalacz „**Spam zablokowanych wiadomości (AutoMod)**” go karze (rodzina **Zautomatyzowane**). Aby to działało, reguła AutoMod musi wysyłać swoje **alerty** na kanał, który RaidProtect może widzieć: dzięki tym alertom wykrywamy zablokowane wiadomości.
-- **Ostrzeżenie przy każdej zablokowanej wiadomości**: jeśli kary są aktywne na Twoim serwerze, każda wiadomość zablokowana przez regułę AutoMod jest zapisywana jako ostrzeżenie w historii członka, chyba że reguła stosuje już timeout. Członek nie dostaje wiadomości prywatnej o tym ostrzeżeniu. Więcej szczegółów na stronie o [karach](./sanctions.mdx).
+## <BotIcon name="Time" />Prewencyjny slowmode <span className="badge-premium">Premium</span> {#slowmode}
 
-## 🐢 Prewencyjny slowmode <span className="badge-premium">Premium</span> {#slowmode}
+<FeatureCard premium icon="Time" to="/docs/features/slowmode">
 
-Aby uspokoić bardzo aktywny kanał bez karania kogokolwiek, [prewencyjny slowmode](./slowmode.md) (Premium) automatycznie dostosowuje tryb powolny Twoich kanałów do tempa wiadomości.
+Kanał szaleje, choć nikt nie spamuje? Tryb powolny Twoich kanałów dostosowuje się sam do tempa wiadomości, bez karania nikogo.
 
-## 📑 Logi anti-spamu {#logs}
+</FeatureCard>
+
+## <BotIcon name="Logs" />Logi anti-spamu {#logs}
 
 Każda kara jest wysyłana na Twój kanał logów, z typem spamu jako powodem. Przy wszystkich karach poza ostrzeżeniem dołączany jest plik z usuniętymi wiadomościami: możesz go pobrać lub rozwinąć.
 
-Przy wątkach i zaproszeniach log wskazuje członka i wymienia, co zostało usunięte. Jeśli członek utworzy kolejne w ciągu następnych 5 minut, drugi log wymienia także je.
+W przypadku wątków i zaproszeń log podaje członka i wymienia, co zostało usunięte. Jeśli członek utworzy kolejne w ciągu 5 minut, drugi log wymienia także je.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="Zwinięte" default>
 
-![Zrzut ekranu logów anti-spamu](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
+![Log anti-spamu RaidProtect ze zwiniętym plikiem usuniętych wiadomości](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
 
   </TabItem>
   <TabItem value="moderator" label="Rozwinięte">
 
-![Zrzut ekranu rozwiniętych logów anti-spamu](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
+![Log anti-spamu RaidProtect z rozwiniętą listą usuniętych wiadomości](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
 
   </TabItem>
 </Tabs>
@@ -284,22 +268,34 @@ Przy wątkach i zaproszeniach log wskazuje członka i wymienia, co zostało usun
 
 ## Często zadawane pytania {#faq}
 
+### Jak zablokować spam na serwerze Discord?
+
+Dodaj RaidProtect, a potem włącz anti-spam w `/settings`, w zakładce „**Ochrona**”. Automatycznie karze członków, którzy wysyłają zbyt wiele wiadomości, linków, plików lub wzmianek. [HoneyPot](./honeypot.md) uzupełnia ochronę, łapiąc konta spamujące w pułapkę.
+
+### Czy anti-spam RaidProtect jest darmowy?
+
+Tak. Wykrywanie, presety i wybór kar są darmowe. Tylko ukrycie [publicznej wiadomości o karze](#public-message) i [prewencyjny slowmode](./slowmode.md) są zarezerwowane dla serwerów [Premium](/premium).
+
 ### Czy anti-spam działa bez konfiguracji?
 
-Wystarczy go włączyć, podczas komendy `/setup` lub w `/settings`, w zakładce Ochrona. Używa wtedy presetu Standardowy, który pasuje do większości serwerów. Potem możesz zmienić preset lub dostosować każdą rodzinę.
+Wystarczy go włączyć, podczas komendy `/setup` albo w `/settings`, w zakładce „**Ochrona**”. Używa wtedy presetu Standardowy, który pasuje do większości serwerów. Potem możesz zmienić preset albo dostosować każdą rodzinę.
 
-### Czy anti-spam ma poziomy bezpieczeństwa (wysoki, średni, niski)?
+### Dlaczego bot nie ukarał spamującego członka?
+
+Użyj [symulacji](#simulation): sprawdza uprawnienia RaidProtect, hierarchię ról, wyjątki, kanał i karę dla danego rodzaju spamu, a potem pokazuje szczyt aktywności członka względem progu. Jeśli testujesz na własnym koncie, to często normalne: staff jest domyślnie ignorowany.
+
+### Czym różni się anti-spam od AutoMod Discorda?
+
+AutoMod Discorda blokuje wiadomości, które łamią Twoje reguły. Anti-spam patrzy na powtarzanie i karze członka. Oba działają razem: członek, który wysyła kolejne wiadomości zablokowane przez [AutoMod](#automod), zostaje ukarany przez anti-spam.
+
+### Czy anti-spam ma poziomy zabezpieczeń (wysoki, średni, niski)?
 
 Nie ma poziomu czułości: anti-spam jest włączony albo wyłączony. Są za to trzy presety kar (Łagodny, Standardowy i Surowy), a każda rodzina lub wyzwalacz może dostać własną karę.
 
-### Czy można wyłączyć niektóre kanały lub członków z anti-spamu?
+### Czy można wykluczyć niektóre kanały lub członków z anti-spamu?
 
-Tak, możesz ignorować konkretne kanały, kategorie, role lub członków. Kanały, których nazwa zawiera „spam”, są ignorowane automatycznie. Staff (Administrator, Zarządzaj serwerem, Zarządzaj wiadomościami) jest ignorowany, dopóki nie dodasz do listy żadnej roli ani żadnego członka.
+Tak, możesz [ignorować](#ignore) wybrane kanały, kategorie, role lub członków. Kanały, których nazwa zawiera „spam”, są ignorowane automatycznie. Staff (Administrator, Zarządzaj serwerem, Zarządzaj wiadomościami) jest ignorowany, dopóki nie dodasz do listy żadnej roli ani członka.
 
 ### Czy można wybrać karę stosowaną za spam?
 
-Tak. Wybierz preset, ustaw karę dla każdej rodziny albo przejdź do trybu zaawansowanego, aby ustawić każdy wyzwalacz, od ostrzeżenia po bana. Możesz też całkowicie wyłączyć wyzwalacz i nadać każdemu własny czas trwania.
-
-### Dlaczego członek nie został ukarany?
-
-Użyj [symulacji](#simulation): sprawdza ona uprawnienia RaidProtect, hierarchię ról, wyjątki, kanał i karę dla typu spamu, a następnie pokazuje szczyt aktywności członka w stosunku do progu.
+Tak. Wybierz [preset](#presets), ustaw karę każdej rodziny albo przejdź do [trybu zaawansowanego](#advanced), by ustawić każdy wyzwalacz, od ostrzeżenia po bana. Możesz też całkowicie wyłączyć wyzwalacz i nadać każdemu osobny czas trwania.

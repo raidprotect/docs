@@ -1,46 +1,56 @@
 ---
-title: Panouri de informare
-description: "Comanda /display din RaidProtect creează și gestionează panouri de informare publice și panouri rezervate echipei pe serverul tău Discord."
+title: "Panouri de informare Discord pentru membrii tăi"
+sidebar_label: Panouri de informare
+description: "Publică pe serverul tău Discord panouri care le explică membrilor mesajele private, sancțiunile și raportările, plus altele pentru echipa ta."
 ---
 
 import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
+De ce sunt mesajele private blocate? Unde îți vezi sancțiunile? Cum raportezi pe cineva? Un **panou de informare** răspunde la aceste întrebări într-un canal al serverului tău Discord, cu butoane pentru a acționa pe loc. Îl creezi cu comanda `/display`, iar RaidProtect îl publică.
+
 <DisplayMockup />
 
-Comanda `/display` îți permite să creezi și să gestionezi panourile de informare publicate de RaidProtect pe serverul tău. Are două părți:
+<InBrief>
 
-- `/display public`: panouri pentru membrii tăi (blocarea mesajelor private, sancțiuni, raportare…).
-- `/display staff`: panouri rezervate echipei tale ([DISCON](./discon.md), preluarea unui rol, documentație, începerea serviciului).
+- <BotIcon name="DisplayWhite" />**La ce folosește:** să îți informezi membrii într-un canal sau să oferi echipei butoane pentru a lucra.
+- <BotIcon name="Settings" />**Comenzile:** `/display public` și `/display staff`
 
-Folosește comanda: ```/display public``` sau ```/display staff```
+</InBrief>
 
-:::info
-Ambele subcomenzi cer permisiunea „**Gestionează serverul**”.
-:::
+## <BotIcon name="DisplayWhite" />Cum funcționează panourile? {#working}
 
-## ❓ Cum funcționează {#working}
+Fiecare panou este un mesaj publicat de bot în canalul ales de tine. Ocupă un loc, cu propriul conținut și propriile funcții. Există două feluri, fiecare cu comanda ei.
 
-Fiecare panou de informare este publicat de bot într-un canal ales de tine. Ai mai multe locuri disponibile pentru a crea panouri independente, fiecare cu conținutul și funcțiile sale.
+<Command name="/display public" />
 
-:::info
-**Limitele panourilor publice:** 2 locuri în versiunea gratuită, 4 în versiunea [premium](/ro/premium), plus 1 loc rezervat conținutului Închisoare. Panoul [captcha](./captcha.md) nu ocupă niciun loc.
-:::
+Panouri pentru membrii tăi: blocarea mesajelor private, sancțiuni, raportare…
 
-## 📄 Tipuri de conținut {#content}
+<Command name="/display staff" />
+
+Panouri rezervate echipei tale: [DISCON](./discon.md), preluarea unui rol, documentație, începerea serviciului.
+
+| Locuri | Gratuit | <PremiumTag /> | În plus, rezervat |
+|---|---|---|---|
+| Panouri publice | 2 | 4 | 1 pentru conținutul Închisoare |
+| Panouri pentru echipă | 1 | 4 | 1 pentru panoul [DISCON](./discon.md) |
+
+Panoul [captcha](./captcha.md) nu ocupă niciun loc.
+
+## <BotIcon name="Info" />Tipuri de conținut {#content}
 
 Fiecare panou public poate conține unul sau mai multe dintre următoarele conținuturi:
 
-- **Blocare mesaje private**: informează membrii despre starea [blocării mesajelor private](./dm-lock.mdx). Arată dacă mesajele private sunt blocate sau nu și explică faptul că doar prietenii, echipa, boții și contactele anterioare pot trimite mesaje private.
-- **Închisoare**: afișează un mesaj pentru membrii aflați în jail, care le spune că accesul la server a fost limitat după încălcarea regulilor.
-- **Sancțiuni**: arată membrilor cum să își consulte istoricul sancțiunilor personale prin comanda `/my-sanctions`.
-- **Raportare**: explică membrilor cum să raporteze un utilizator sau un mesaj prin comanda `/report` sau prin meniul contextual (clic dreapta).
+- **Blocarea mesajelor private**: informează membrii despre starea [blocării mesajelor private](./dm-lock.mdx). Arată dacă mesajele private sunt blocate sau nu și explică faptul că doar prietenii, echipa, boții și contactele anterioare pot trimite mesaje private.
+- **Închisoare**: afișează un mesaj pentru membrii aflați în jail, spunându-le că accesul lor la server a fost limitat pentru că nu au respectat regulile.
+- **Sancțiuni**: arată membrilor cum să își vadă istoricul sancțiunilor personale cu comanda `/my-sanctions`.
+- **Raportare**: explică membrilor cum să raporteze un utilizator sau un mesaj cu comanda `/report` sau cu meniul contextual (clic dreapta).
 
-## ⚙️ Funcții {#features}
+## <BotIcon name="Custom" />Funcții {#features}
 
 Pe lângă conținut, fiecare panou public poate activa funcții interactive:
 
-- **Traducere**: adaugă un buton care le permite membrilor să traducă panoul în toate limbile acceptate de Discord.
-- **Acces la sancțiuni**: adaugă un buton „**Vezi sancțiunile mele**” prin care membrii își pot consulta direct sancțiunile.
+- **Traducere**: adaugă un buton cu care membrii pot traduce panoul în toate limbile acceptate de Discord.
+- **Acces la sancțiuni**: adaugă un buton „**Vezi sancțiunile mele**” cu care membrii își văd direct sancțiunile.
 - **Raportare**: adaugă un buton „**Raportează un membru**” pentru a raporta rapid un utilizator.
 
 ### Afișează fără container {#plain}
@@ -49,22 +59,20 @@ Pentru ca un panou să se integreze în canalul tău, fără chenar și fără b
 
 {/* TODO: Adaugă o captură de ecran a lui /display public */}
 
-## 📌 Locuri rezervate {#reserved-slot}
+## <BotIcon name="Pin" />Locuri rezervate {#reserved-slot}
 
 Unele panouri sunt gestionate de modulul lor, nu de `/display`:
 
-- **Închisoare**: ultimul loc public este rezervat conținutului Închisoare. Canalul său se setează doar în `/settings`, fila „**Moderare**”, „**Sancțiuni**”, apoi [Jail](./sanctions.mdx#jail) („**Modifică canalul**”). În schimb, poți adăuga acolo conținut și funcții din `/display public`.
-- **Captcha**: panoul [captcha](./captcha.md) este pus și scos chiar de captcha (`/settings`, fila „**Sosiri**”, „**Captcha**”). Nu poate fi nici creat, nici șters din `/display`.
+- **Închisoare**: ultimul loc public este rezervat conținutului Închisoare. Canalul său se setează doar din <SettingsPath to={['Moderare', 'Sancțiuni', 'Jail']} />, cu „**Modifică canalul**” ([vezi închisoarea](./sanctions.mdx#jail)). Poți totuși adăuga conținuturi și funcții din `/display public`.
+- **Captcha**: panoul [captcha](./captcha.md) este pus și scos chiar de captcha (<SettingsPath to={['Sosiri', 'Captcha']} />). Nu poate fi creat și nici șters din `/display`.
 - **DISCON**: panoul [DISCON](./discon.md#panel) ocupă locul rezervat din `/display staff`. Canalul său se setează doar cu `/discon`.
 
-## 🛡️ Panouri pentru echipă {#staff}
+## <BotIcon name="User" />Panouri pentru echipă {#staff}
 
-Comanda `/display staff` gestionează panouri destinate echipei tale, de publicat în canale rezervate echipei.
+Comanda `/display staff` gestionează panouri destinate echipei tale, de publicat în canale rezervate echipei. Ai dreptul la 1 loc, sau 4 cu <PremiumTag />, plus cel al [DISCON](./discon.md).
 
-Folosește comanda: ```/display staff```
-
-:::info
-**Limitele panourilor pentru echipă:** 1 loc în versiunea gratuită, 4 în versiunea [premium](/ro/premium), plus 1 loc rezervat panoului [DISCON](./discon.md).
+:::warning
+Butoanele panourilor pentru echipă nu verifică permisiunile celui care apasă: **accesul la canal ține loc de control**. Publică-le doar în canale rezervate echipei tale.
 :::
 
 ### Conținuturi rezervate echipei {#staff-content}
@@ -78,24 +86,32 @@ Fiecare conținut pentru echipă adaugă automat butonul său în panou:
 
 Funcția **Traducere** este disponibilă și pe panourile pentru echipă.
 
-:::warning
-Butoanele panourilor pentru echipă nu verifică permisiunile celui care apasă: **accesul la canal ține loc de control**. Publică-le doar în canale rezervate echipei tale.
-:::
+## <BotIcon name="Refresh" />Actualizarea panourilor {#update}
 
-## 🔄 Actualizarea panourilor {#update}
+Când schimbi limba botului sau când RaidProtect actualizează conținutul panourilor, un indicator le semnalează pe cele care nu sunt la zi. Alege atunci „**Actualizează**” din meniul „...” al locului lor.
 
-Când schimbi limba botului sau când RaidProtect actualizează conținutul panourilor, un indicator le marchează pe cele care nu sunt la zi. Alege apoi „**Actualizează**” din meniul „...” al locului lui pentru a reîmprospăta panoul.
-
-## ✏️ Modifică sau șterge un panou {#edit}
+## <BotIcon name="Settings" />Modifică sau șterge un panou {#edit}
 
 Din meniul `/display public` sau `/display staff`, fiecare loc ocupat are un meniu „...” pentru:
 
-- **Modifică**: schimbă canalul, conținutul, funcțiile sau [afișarea fără container](#plain) a panoului.
-- **Șterge**: scoate panoul din canal și eliberează locul.
+- **Modifică**: schimbi canalul, conținutul, funcțiile sau [afișarea fără container](#plain) a panoului.
+- **Șterge**: scoți panoul din canal și eliberezi locul.
 
 Canalul locurilor rezervate (Închisoare, DISCON) se modifică din modulul lor.
 
 ## Întrebări frecvente {#faq}
+
+### Cum creezi un panou de informare pe Discord?
+
+Rulează `/display public`, apoi alege canalul, conținutul și funcțiile panoului. RaidProtect îl publică în acel canal. Ai nevoie de permisiunea **Gestionează serverul**.
+
+### Cum scoți chenarul și bara de culoare dintr-un panou?
+
+Bifează „**Afișează fără container**” când creezi sau modifici panoul. Setarea se aplică doar acelui panou.
+
+### Pot membrii să citească un panou în limba lor?
+
+Da, dacă activezi funcția **Traducere**. Un buton le permite atunci să traducă panoul în toate limbile acceptate de Discord.
 
 ### Care este diferența dintre `/display public` și `/display staff`?
 
@@ -103,7 +119,7 @@ Canalul locurilor rezervate (Închisoare, DISCON) se modifică din modulul lor.
 
 ### Câte panouri pot crea?
 
-Publice: 2 panouri în versiunea gratuită, 4 în premium, plus locul Închisoare. Pentru echipă: 1 panou în versiunea gratuită, 4 în premium, plus locul DISCON.
+Public: 2 panouri în versiunea gratuită, 4 în [Premium](/premium), plus locul Închisoare. Pentru echipă: 1 panou în versiunea gratuită, 4 în Premium, plus locul DISCON.
 
 ### De ce nu pot șterge panoul captcha sau DISCON?
 

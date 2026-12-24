@@ -9220,7 +9220,7 @@
     "message": "要提及的身分組"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "封鎖含有連結的訊息，您允許的網域除外。選擇器中的 GIF 也算連結：允許 `tenor.com` 即可放行 GIF。"
+    "message": "封鎖含有連結的訊息，您允許的網域與已勾選的 GIF 網站除外。"
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord 會拒絕任何含有連結的訊息，您允許的網域除外。這是訊息的「連結」規則。"
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "昨天 18 點"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 週"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 週"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 週"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 個月"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 個月"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 個月"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 個月"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 年"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 小時"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 天"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 個階段"
+  },
+  "mockup.v2.policies.name": {
+    "message": "管理政策"
+  },
+  "mockup.v2.policies.description": {
+    "message": "當成員的處罰累積時，RaidProtect 會採取的動作。"
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "處罰升級"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "團隊、RaidProtect 和 AutoMod 的處罰都會計入，但階段所套用的處罰不計入。"
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "計算期限"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "超過此期限的處罰不再計入。已解除的處罰也不計入。"
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "階段"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "每個階段只會在成員達到其處分次數時套用一次，超過之後交由下一個階段處理。"
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "這些是 RaidProtect 建議的階段：可修改或移除。處罰升級停用時不會套用任何階段。"
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "新增階段"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "編輯或移除階段"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "當成員在計算期限內達到此處罰次數時，RaidProtect 會對其套用此階段的處罰，且只套用一次。若同時達到多個階段，只會套用最重的一個。"
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "要計次的處罰類型，來源可以是團隊、RaidProtect 或 AutoMod。"
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "成員需要收到多少次這類處罰才會達到此階段。"
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "達到此階段時 RaidProtect 套用的處罰，若有時長則一併設定。"
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "只有在此期間內收到的處罰才會計入。"
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "沿用伺服器的設定（1 個月）"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "最長 1 小時。超過時，超時會視為禁言。"
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "以及超過 1 小時 的超時，這類超時改由禁言身分組處理。"
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "儲存"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "編輯階段"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "計次的處罰"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "處罰次數"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "套用的處罰"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "處罰時長"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "移除"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "超過 1 小時 時，改由禁言身分組處理"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "允許的 GIF 與圖片網站"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "在 Discord 中選取的 GIF 是這些網站之一的連結：取消勾選後，該網站的 GIF 會被封鎖。"
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "無：GIF 一律封鎖"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "邀請已關閉，同一波加入的帳號會被踢出。若要停用，請使用指令"
+  },
+  "featureCard.experiment": {
+    "message": "實驗中"
+  },
+  "featureCard.cta": {
+    "message": "查看功能"
+  },
+  "faq.expandAll": {
+    "message": "全部展開"
+  },
+  "command.permission": {
+    "message": "所需權限："
+  },
+  "command.open": {
+    "message": "點擊查看詳情"
+  },
+  "sanctionColors.permanent": {
+    "message": "永久"
+  },
+  "sanctionColors.temporary": {
+    "message": "暫時"
+  },
+  "sanctionColors.oneOff": {
+    "message": "一次性"
+  },
+  "sanctionColors.lifted": {
+    "message": "處罰已解除"
+  },
+  "sanctionColors.mass": {
+    "message": "大量操作"
+  },
+  "inBrief.title": {
+    "message": "重點摘要"
+  },
+  "mockup.v2.native.description": {
+    "message": "三個由 Discord 在訊息送出前自行套用的過濾器，可從 RaidProtect 設定。每個伺服器每種過濾器 Discord 只保留一個。"
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "歡迎 {user.mention} 來到 **{server.name}**！ 🎉"
   }
 }

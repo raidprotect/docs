@@ -1,36 +1,41 @@
 ---
-title: Authentification Manager
-description: "RaidProtect 的 Authentification Manager 通过真正的身份验证保护对敏感角色的访问：Passkey、PIN 码和 OTP。"
+title: "保护 Discord 管理员身份组：双重验证"
+sidebar_label: Authentication Manager
+description: "保护 Discord 服务器的管理员身份组：成员用 Passkey、2FA 验证码或 PIN 验证身份，会话结束后收回身份组。"
 ---
 
 import AuthenticationManagerMockup from '@site/src/components/DiscordMessage/mockups/authentication-manager';
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
-<AuthenticationManagerMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 
-RaidProtect 的 **Authentification Manager**（AM）通过真正的身份验证来保护对您最敏感的 Discord 角色的访问。借助 Passkey（WebAuthn）、PIN 码和 OTP，成员只有在通过身份验证后才能获得[敏感角色](/zh-CN/learn/least-privilege)，而且仅限一段有限的时间。在 Discord 中，该模块显示的名称为“**身份验证管理器**”。
+如果管理员的 Discord 账号被盗，攻击者就能拿到他在服务器上的全部权限。RaidProtect 的 **Authentication Manager**（AM）用双重验证保护您[最敏感的身份组](/learn/least-privilege)：成员必须先用 Passkey、2FA 验证码（OTP）或 PIN 码证明身份才能获得身份组，而且只在限定时间内有效。在 Discord 中，该模块显示为“**身份验证管理器**”。
 
-## ❓ Authentification Manager 如何运作？ {#working}
+<AuthenticationManagerMockup />
 
-Authentification Manager 基于**受保护的角色**和**临时会话**。当管理员用 AM 保护某个角色时：
+<InBrief>
+
+- <BotIcon name="AuthManagerWhite" />**用途：** 只在通过身份验证后才授予敏感身份组，会话结束时再收回。
+- <BotIcon name="Time" />**默认：** 会话持续 10 分钟，要求 A 级（2FA 验证码）。
+- <BotIcon name="Settings" />**在哪里设置：** <SettingsPath to={['防护', '身份验证管理器']} />
+
+</InBrief>
+
+## <BotIcon name="AuthManagerWhite" />Authentication Manager 如何运作？ {#working}
+
+Authentication Manager 基于**受保护的身份组**和**临时会话**。管理员保护某个身份组后：
 
 1. 该 Discord 角色不再被永久授予：必须通过身份验证才能获得。
-2. 获授权的成员使用 `/auth` 命令（或[工作人员面板](./display.mdx#staff)上的“**获取角色**”按钮）进行身份验证。
-3. 系统会按该角色设定的时长创建一个**临时会话**。
-4. 会话到期时，我们会自动移除该角色。
-
-:::info
-每位成员必须先通过 `/auth-profile` 创建自己的**身份验证档案**，才能进行身份验证。
-:::
+2. 每位获准的成员用 `/auth-profile` 创建一次自己的**身份验证档案**。没有档案就无法通过验证。
+3. 需要身份组时，成员用 `/auth` 命令验证身份，或点击[工作人员面板](./display.mdx#staff)中的“**获取身份组**”按钮。
+4. **临时会话**开始，时长由该身份组设定。
+5. 会话到期时，我们会自动收回该身份组。
 
 会话期间，成员的 Discord 操作（封禁、删除消息、置顶、修改频道等）会连同其目标一并记录在 AM 的日志中：您可以清楚地知道每个受保护的角色都做了什么。
 
-## 🔐 安全级别 {#grades}
+## <BotIcon name="TrendingUp" />安全级别 {#grades}
 
 每种身份验证方式都对应一个**安全级别**。每个受保护的角色都要求成员达到最低级别。
 
@@ -43,11 +48,9 @@ Authentification Manager 基于**受保护的角色**和**临时会话**。当�
 | <Icon src="/img/icons/RankD.svg" alt="icon RankD" title=":securityRankD:"/> | 6 位或以上的普通 PIN      |
 | <Icon src="/img/icons/RankE.svg" alt="icon RankE" title=":securityRankE:"/> | 4 位或以上的普通 PIN      |
 
-:::tip
-系统会自动采用您已配置的各种方式中最高的级别。例如，如果您有一个普通 PIN（D 级）和一个 Passkey（S 级），您的级别就是 **S**。
-:::
+您的级别取决于您最好的那种方式。例如，同时有普通 PIN（D 级）和 Passkey（S 级）时，您的级别是 **S**。
 
-## 🛡️ 身份验证方式 {#methods}
+## <BotIcon name="Key" />身份验证方式 {#methods}
 
 <SeparatedBox>
 <Tabs>
@@ -72,7 +75,7 @@ OTP 采用 TOTP（基于时间的一次性密码）标准，兼容各类身份�
 </TabItem>
 <TabItem value="passkey" label="Passkey（WebAuthn）">
 
-Passkey 提供最高的安全级别（S 级）。身份验证在浏览器中通过以下方式完成：
+Passkey 对应最高级别（S）。验证在浏览器中通过以下方式完成：
 
 - **指纹**或**面部识别**（Touch ID、Face ID、Windows Hello）。
 - **实体安全密钥**（YubiKey 等）。
@@ -83,9 +86,11 @@ Passkey 提供最高的安全级别（S 级）。身份验证在浏览器中通�
 </Tabs>
 </SeparatedBox>
 
-## 👤 身份验证档案（`/auth-profile`） {#auth-profile}
+## <BotIcon name="User" />身份验证档案（`/auth-profile`） {#auth-profile}
 
-`/auth-profile` 命令用于管理您的个人身份验证档案。它可在任何服务器和私信中使用，且您的档案在所有地方都是同一个。
+<Command name="/auth-profile" />
+
+此命令用于管理您个人的身份验证档案。它可在任何服务器和私信中使用，您的档案在各处都相同。
 
 <Settings start="authProfile" />
 
@@ -121,31 +126,27 @@ Passkey 提供最高的安全级别（S 级）。身份验证在浏览器中通�
 “**我忘记了验证方式**”按钮会彻底重置您的账号。此操作会：
 
 - 删除您所有的身份验证方式（PIN、2FA、Passkey）；
-- 停用您在所有服务器上对受保护角色的访问权限；
+- 停用您在所有服务器上对受保护身份组的访问权限；
 - 要求您重新配置一切。
 
 :::danger
 此操作不可撤销。您所有的访问权限都会被立即撤销。
 :::
 
-## 🔑 身份验证（`/auth`） {#auth}
+## <BotIcon name="Locking" />进行身份验证（`/auth`） {#auth}
 
-`/auth` 命令用于验证身份以获取受保护的角色。
+<Command name="/auth [role]" />
 
-使用命令：```/auth [role]```
+此命令用于通过验证来获得受保护的身份组。
 
 ### 身份验证流程 {#auth-flow}
 
 1. 在服务器上使用 `/auth` 命令，或在工作人员面板中点击“**获取角色**”。
 2. 菜单会显示可用的角色及其所需级别和会话时长。
-3. 选择一个或多个角色（最多 10 个）。只需按其中要求最高的级别验证一次，即可开启全部角色。
+3. 选择一个或多个身份组（最多 10 个）。只有您被分配了[**已启用**](#member-status)状态的身份组才会出现。只需一次验证，按其中要求最高的那个来，就能打开全部身份组。
 4. 在达到该角色级别要求的方式中选择一种身份验证方式。
 5. 完成验证（PIN、OTP 或 Passkey）。
 6. 验证成功后，我们会授予您这一个或多个 Discord 角色，并为每个角色创建一个会话。这些会话会记入 Authentification Manager 的日志。
-
-:::info
-只有您被分配且状态为**已启用**的角色才会出现在菜单中。
-:::
 
 ### 管理会话 {#sessions}
 
@@ -156,25 +157,27 @@ Passkey 提供最高的安全级别（S 级）。身份验证在浏览器中通�
 
 ### 安全性 {#auth-security}
 
+反复失败会拦住试图猜测您验证码的人：
+
 - **警告**：失败达到 3 次时，会出现警告消息。
 - **锁定**：失败 5 次后，您的账号将被锁定 1 小时。
 - **重置**：失败 10 次后，您的账号将被重置，所有访问权限都会被撤销。
 
-## ⚙️ 服务器配置 {#auth-settings}
-
-Authentification Manager 的配置面板有两种打开方式：
+## <BotIcon name="Settings" />服务器配置 {#auth-settings}
 
 1. 使用 [`/settings` 命令](../setup.md#settings)。
 2. 打开“**防护**”选项卡。
 3. 点击“**身份验证管理器**”旁边的“**配置**”。
 
-面板随后会取代控制面板，并带有“**返回**”按钮，可返回“防护”选项卡。您也可以直接使用 `/auth-settings` 命令，它会打开同一个面板。
+随后该面板会取代仪表盘，并带有“**返回**”按钮，可回到“防护”选项卡。
 
 <Settings start="auth" />
 
-:::info
-`/auth-settings` 命令默认仅限管理员使用。若要让非管理员的管理者也能使用，请在**服务器设置 > 整合 > RaidProtect** 中为其授权。
-:::
+有一条命令可以直接打开同一个面板：
+
+<Command name="/auth-settings" />
+
+要让非管理员的管理者也能使用它，请在**服务器设置 > 整合 > RaidProtect** 中为其授权。
 
 ### 权限 {#permissions}
 
@@ -188,13 +191,13 @@ Authentification Manager 的配置面板有两种打开方式：
 
 既不是所有者也不是管理员的管理者，每次打开面板都必须通过身份验证。我们会向其提供达到**管理者最低级别**的方式：“**使用 PIN 验证身份**”、“**使用 OTP 验证身份**”或“**使用 Passkey 验证身份**”。增强 PIN 需在按键打乱的数字键盘上输入。
 
-适用与 `/auth` 相同的保护措施：失败 3 次起发出警告，失败 5 次锁定一小时，失败 10 次重置账号。
+失败的处理方式[与 `/auth` 相同](#auth-security)：警告、锁定一小时，然后重置账号。
 
 ### 服务器设置 {#server-settings}
 
 点击“**服务器设置**”旁边的“**编辑**”，打开“**服务器身份验证配置**”窗口：
 
-- **默认会话时长**：新角色的建议时长，格式为 `30m`、`2h` 或 `1d`。免费版最长 8 小时，[Premium](/zh-CN/premium) 版最长 24 小时。默认值：10 分钟。
+- **默认会话时长**：新身份组建议的时长，格式如 `30m`、`2h` 或 `1d`。免费版最长 8 小时，<PremiumTag /> 服务器最长 24 小时。默认：10 分钟。
 - **默认最低级别**：新角色的建议级别。默认值：A。
 - **管理者最低级别**：管理者打开面板必须达到的级别。默认值：A。
 - **Webhook URL（留空以清除）**：接收 AM 日志的 Discord Webhook（可选）。仅接受 Discord Webhook 的 URL。
@@ -203,11 +206,9 @@ Authentification Manager 的配置面板有两种打开方式：
 
 ### “角色”选项卡 {#roles-tab}
 
-“角色”选项卡会列出您受保护的角色，以及它们的级别、会话时长和用户数量。在选项卡下方，“**最近的会话**”区块会显示最新的一个会话，“**查看全部**”则打开所有会话的列表。
+“身份组”选项卡列出您受保护的身份组，以及其级别、会话时长和用户数量。
 
-:::info
-**上限：** 免费版 3 个角色，[Premium](/zh-CN/premium) 版 10 个角色。已停用的角色仍然占用一个位置。
-:::
+**上限：** 免费版 3 个身份组，<PremiumTag /> 服务器 10 个。已停用的身份组仍占用名额。
 
 #### 添加角色 {#add-role}
 
@@ -234,13 +235,13 @@ Authentification Manager 的配置面板有两种打开方式：
 
 :::tip
 如果您的角色在成员列表中是**单独显示**的，请选择“**创建独立的权限角色**”：您的成员始终保留可见的角色，而敏感权限只在通过身份验证的会话期间授予。
-
-使用独立角色时，显示角色的频道管理权限也会转移到 `🔑` 角色。对于管理员角色，“**会话外保留所有频道的查看权限**”选项会让显示角色在会话之外仍能查看所有频道；没有该选项时，失去管理员权限后它将看不到任何频道。
 :::
+
+使用独立身份组时，展示身份组上的频道管理权限也会转移到 `🔑` 身份组。对于管理员身份组，“**会话之外保留所有频道的查看权限**”选项会让展示身份组在会话之外仍能看到所有频道；不勾选时，没有管理员权限就什么也看不到。
 
 #### 通过 `/audit` 保护管理员角色 {#audit-bulk}
 
-[审计](./audit.md)中对管理员角色的检查提供“**全部接入**”：您可以一次性保护尚未受保护的管理员角色，每批最多 5 个角色，且以您的空闲位置为限。只会提供位于 RaidProtect 之下和您最高角色之下的角色。
+[审计](./audit.md)中对管理员身份组的检查提供“**全部接入**”：一次性保护尚未受保护的管理员身份组，每批最多 5 个身份组，且不超过您的空闲名额。只提供位于 RaidProtect 之下、且低于您最高身份组的身份组。
 
 #### 编辑角色 {#edit-role}
 
@@ -258,9 +259,7 @@ Authentification Manager 的配置面板有两种打开方式：
 
 “用户”选项卡会列出至少关联了一个受保护角色的成员，以及他们的级别、角色数量和管理者状态。
 
-:::info
-**上限：** 免费版 20 名用户，[Premium](/zh-CN/premium) 版 50 名用户。
-:::
+**上限：** 免费版 20 个用户，<PremiumTag /> 服务器 50 个。
 
 #### 添加用户 {#add-user}
 
@@ -268,11 +267,7 @@ Authentification Manager 的配置面板有两种打开方式：
 2. 点击“**添加**”。
 3. 选择要为其分配的**用户**和**身份验证角色**。
 
-该成员会收到一条私信：如果其级别足够，他可以立即使用该角色，否则会被邀请设置一种级别足够的方式。
-
-:::info
-邀请的发送受到限制，以防止刷屏。被拦下的邀请可稍后在成员的详情页重新发送。
-:::
+该成员会收到私信：如果其级别足够，可以立即使用该身份组；否则会被邀请设置达到足够级别的方式。邀请有数量限制以防刷屏：被拦下的邀请可以稍后在该成员的页面中重新发送。
 
 #### 用户详情页与状态 {#member-status}
 
@@ -299,7 +294,7 @@ Authentification Manager 的配置面板有两种打开方式：
 
 ### 会话 {#sessions-tab}
 
-没有专门的选项卡：“角色”选项卡中的“**最近的会话**”区块显示最新的会话，“**查看全部**”会打开服务器所有会话的列表及其状态（有效、已过期、已撤销）。“**查看**”会显示某个会话的详情及其最近的操作。
+会话没有单独的选项卡。在面板选项卡下方，“**最近会话**”区块显示最新的一次会话，“**查看全部**”会打开服务器所有会话的列表及其状态（有效、已过期、已撤销）。“**查看**”会显示某个会话的详情及其最近的操作。
 
 ### 新成员引导保护 {#onboarding-protection}
 
@@ -307,30 +302,46 @@ Authentification Manager 的配置面板有两种打开方式：
 
 ### Premium 到期 {#premium-end}
 
-[Premium](/zh-CN/premium) 订阅结束时，超出 3 个的已启用角色会被自动停用（保留最早的），超过 8 小时的会话时长会被调整为 8 小时。
+[Premium](/premium) 订阅结束时，超出 3 个的已启用角色会被自动停用（保留最早的），超过 8 小时的会话时长会被调整为 8 小时。
 
 ## 常见问题 {#faq}
+
+### 如何保护 Discord 服务器的管理员身份组？
+
+把它们添加到 Authentication Manager：身份组不再被永久授予，每位管理员都必须通过验证，才能在一次会话期间获得它。如需一次保护多个，请用 `/audit` 运行[安全审计](./audit.md#fix)，然后点击“**全部接入**”（每批最多 5 个身份组）。
+
+### 如何防止被盗的管理员账号破坏服务器？
+
+不要让敏感权限一直授予在账号上。有了受保护的身份组，控制了 Discord 账号的攻击者还必须通过该成员的 Passkey、2FA 验证码或 PIN，才能拿到身份组。失败 5 次后，档案会被锁定 1 小时；失败 10 次后，其所有访问权限都会被撤销。
+
+### Authentication Manager 是免费的吗？
+
+是的，可保护 3 个身份组、20 个用户，会话最长 8 小时。[Premium](/premium) 服务器可为 50 个用户保护 10 个身份组，会话最长 24 小时。
+
+### 每个服务器都要单独验证吗？
+
+您的档案只需创建一次：`/auth-profile` 在所有服务器通用。会话则在身份组所在的服务器上通过 `/auth` 开启。
 
 ### 有哪些身份验证方式？
 
 共有三种方式：PIN 码（普通或增强）、OTP（符合 TOTP 标准的 2FA 验证码）和 Passkey（WebAuthn）。Passkey 提供最高的安全级别（S 级）。
 
-### 在哪里配置 Authentification Manager？
+### 在哪里配置 Authentication Manager？
 
-在 `/settings` 的“防护”选项卡中，点击“身份验证管理器”旁边的“配置”，或直接使用 `/auth-settings` 命令。
+在 `/settings` 的“防护”选项卡中，点击“**身份验证管理器**”旁边的“**配置**”，或者直接使用 `/auth-settings` 命令。
 
 ### 会话到期时会发生什么？
 
 我们会自动移除该成员的受保护角色。他需要用 `/auth` 重新验证身份才能再次获得，或在会话到期之前延长会话。
 
-### 如果我忘记了验证方式怎么办？
+### 忘记验证信息怎么办？
 
-在您的 `/auth-profile` 档案中，“我忘记了验证方式”按钮会彻底重置您的账号：所有方式都会被删除，访问权限也会被撤销。此操作不可撤销，需要完全重新配置。
+在您的 `/auth-profile` 档案中，点击“**我忘记了验证方式**”按钮会彻底重置您的账号：您所有的方式都会被删除，访问权限被撤销。此操作不可撤销，需要完整地重新配置。
 
-### 可以用 Authentification Manager 保护多少个角色？
+### 用 Authentication Manager 最多能保护多少个身份组？
 
-免费版可保护 3 个角色，Premium 版可保护 10 个角色，对应的用户数量分别为 20 名和 50 名。会话时长在免费版最长 8 小时，在 Premium 版最长 24 小时。
+免费版可保护 3 个身份组，[Premium](/premium) 服务器可保护 10 个。已停用的身份组仍计入这一上限。
 
-### 管理者可以修改所有内容吗？
+### 管理者可以修改一切吗？
 
 不可以。管理者每次打开面板都必须通过身份验证，只能管理位于其下的角色和用户，且不能修改服务器配置。

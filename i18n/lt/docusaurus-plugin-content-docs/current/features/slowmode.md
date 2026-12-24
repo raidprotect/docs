@@ -1,23 +1,34 @@
 ---
-title: Prevencinis slowmode
-description: "RaidProtect prevencinis slowmode automatiškai koreguoja jūsų Discord serverio kanalų lėtąjį režimą, kad žinučių srautas išliktų aiškus."
+title: "Automatinis Discord slowmode: kanalo lėtinimas"
+sidebar_label: Prevencinis slowmode
+description: "Prevencinis slowmode pats reguliuoja Discord kanalų lėtąjį režimą: padidina, kai žinutės plūsta per greitai, ir sumažina, kai kanalas aprimsta."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect **prevencinis slowmode**, skirtas tik [Premium](/lt/premium) serveriams, automatiškai koreguoja jūsų kanalų [lėtąjį režimą](./moderation.mdx#slowmode), kad būtų išlaikytas nustatytas **žinučių srautas** per minutę. Kai kanalas įsisiūbuoja (skelbimas, tiesioginė transliacija, naujų narių antplūdis, [reido](/lt/learn/discord-raid) pradžia), lėtąjį režimą padidiname; kai nurimsta, vėl sumažiname. Jūsų moderatoriams nebereikia stebėti pokalbio ir derinti jo rankiniu būdu.
+Skelbimas, tiesioginė transliacija, naujų narių antplūdis ar [reido](/learn/discord-raid) pradžia, ir kanalas slenka per greitai, kad būtų galima skaityti. RaidProtect **prevencinis slowmode** tada automatiškai pritaiko jūsų Discord kanalų [lėtąjį režimą](./moderation.mdx#slowmode): padidina, kai kanalas įkaista, ir sumažina, kai aprimsta. Moderatoriams nebereikia jo derinti rankiniu būdu.
 
 <PremiumCard only />
 
-## ❓ Kaip tai veikia? {#working}
+<InBrief>
 
-- **Žinučių srautas**: kiekvienam reguliuojamam kanalui pasirenkate, kiek žinučių per minutę jis gali gauti (pagal numatytuosius nustatymus 30). Viršijus šią ribą lėtasis režimas pats padidėja.
-- **Ribos**: lėtasis režimas visada lieka tarp **minimalaus slowmode** ir **maksimalaus slowmode**, kuriuos nustatėte kanalui.
-- **Nuolatinis koregavimas**: lėtąjį režimą koreguojame pagal tikrąjį srautą, o kanalui įsisiūbavus jis iškart padidėja.
-- **Palaipsnis mažinimas**: kanalui nurimus, lėtasis režimas pamažu grįžta link minimumo.
-- **Audito žurnalas**: kiekvienas pakeitimas turi priežastį „Automatinis slowmode“.
+- <BotIcon name="Time" />**Kam skirtas:** išlaikyti kanalą įskaitomą, kai plūsta daug žinučių, nieko nebaudžiant.
+- <BotIcon name="Filter" />**Numatytieji nustatymai:** 30 žinučių per minutę, lėtasis režimas nuo 0 sekundžių iki 2 minučių.
+- <BotIcon name="Settings" />**Kur nustatyti:** <SettingsPath to={['Apsauga', 'Prevencinis slowmode']} />
 
-## 🛠️ Prevencinio slowmode konfigūravimas {#config}
+</InBrief>
+
+## <BotIcon name="Time" />Kaip veikia prevencinis slowmode? {#working}
+
+Fiksuotas lėtasis režimas trukdo visiems, kai kanalas ramus, ir gali nepakakti, kai jis įkaista. Todėl RaidProtect jį pritaiko pagal tikrą išsiųstų žinučių skaičių.
+
+1. **Jūs nustatote srautą.** Kiekvienam reguliuojamam kanalui pasirenkate, kiek žinučių per minutę jis gali gauti (numatyta 30).
+2. **Lėtasis režimas didėja.** Kai tik kanalas viršija šį srautą, iškart padidiname laiką tarp dviejų to paties nario žinučių.
+3. **Jis mažėja.** Kai kanalas aprimsta, lėtasis režimas pamažu grįžta prie minimumo.
+
+Lėtasis režimas visada lieka tarp kanalui nustatyto **minimalaus slowmode** ir **maksimalaus slowmode**. Discord audito žurnale kiekvienas pakeitimas turi priežastį „Automatinis slowmode“.
+
+## <BotIcon name="Settings" />Prevencinio slowmode nustatymas {#config}
 
 ### Reguliuojamo kanalo pridėjimas {#add}
 
@@ -25,29 +36,27 @@ RaidProtect **prevencinis slowmode**, skirtas tik [Premium](/lt/premium) serveri
 2. Atidarykite skirtuką „**Apsauga**“.
 3. Paspauskite „**Konfigūruoti**“ šalia „**Prevencinis slowmode**“.
 4. Paspauskite „**Pridėti**“ šalia laisvos vietos.
-5. Pasirinkite kanalą (teksto, skelbimų, balso ar scenos kanalas: balso kanalo lėtasis režimas reguliuoja jo integruotą teksto kanalą).
+5. Pasirinkite kanalą: tekstinį, skelbimų, balso ar scenos.
 
 <Settings start="slowmode" />
 
-**Limitai:** 6 reguliuojami kanalai serveryje.
+Viename serveryje galite reguliuoti **6 kanalus**. Balso kanale lėtasis režimas taikomas jo integruotam tekstiniam kanalui.
 
-:::warning Reikalingi leidimai
+:::warning Reikalingas leidimas
 RaidProtect kiekviename reguliuojamame kanale turi turėti leidimą `Tvarkyti kanalus`.
 :::
 
 ### Kanalo nustatymas {#channel}
 
-1. Įvykdykite [komandą `/settings`](../setup.md#settings).
-2. Atidarykite skirtuką „**Apsauga**“.
-3. Paspauskite „**Konfigūruoti**“ šalia „**Prevencinis slowmode**“.
-4. Paspauskite „**Keisti**“ šalia kanalo.
-5. Pasirinkite „**Žinučių srautas**“, „**Minimalus slowmode**“ ir „**Maksimalus slowmode**“.
+<SettingsPath to={['Apsauga', 'Prevencinis slowmode']} />
+
+Paspauskite „**Keisti**“ šalia kanalo, tada pasirinkite „**Žinučių srautas**“, „**Minimalus slowmode**“ ir „**Maksimalus slowmode**“.
 
 <Settings start="slowmodeChannel" />
 
 | Nustatymas | Siūlomos reikšmės | Numatytoji |
 |---|---|---|
-| **Žinučių srautas** | nuo 5 iki 120 žinučių per minutę | 30 žinučių per min. |
+| **Žinučių srautas** | nuo 5 iki 120 žinučių per minutę | 30 žinučių per minutę |
 | **Minimalus slowmode** | nuo 0 iki 10 sekundžių | 0 sekundžių (be minimumo) |
 | **Maksimalus slowmode** | nuo 5 sekundžių iki 10 minučių | 2 minutės |
 
@@ -56,28 +65,37 @@ Jei reikiamos reikšmės sąraše nėra, paspauskite „**Pritaikyti**“ ir įv
 <SettingsModal name="slowmodeCustom" />
 
 Kanalo ekrane taip pat galite:
-- sustabdyti arba vėl paleisti reguliavimą jungikliu viršuje dešinėje. Sustabdžius reguliavimą kanalo lėtasis režimas nustatomas į 0;
-- paspausti „**Taikyti visiems reguliuojamiems kanalams**“, kad šie nustatymai būtų nukopijuoti visiems jūsų reguliuojamiems kanalams;
-- paspausti „**Ištrinti**“, kad vieta būtų atlaisvinta.
 
-## 🕒 Prevencinis slowmode ir komanda /slowmode {#manual}
+- **sustabdyti ar vėl paleisti reguliavimą** jungikliu viršuje dešinėje. Jį išjungus kanalo lėtasis režimas nustatomas į 0;
+- **nukopijuoti šiuos nustatymus** į visus reguliuojamus kanalus per „**Taikyti visiems reguliuojamiems kanalams**“;
+- **atlaisvinti vietą** per „**Ištrinti**“.
 
-Jei moderatorius naudoja [komandą `/slowmode`](./moderation.mdx#slowmode) reguliuojamame kanale, pritaikoma jo rankiniu būdu nurodyta reikšmė, o **automatinis reguliavimas tam kanalui išjungiamas**. Apie tai pranešama žinute. Norėdami vėl paleisti reguliavimą, įjunkite jį kanalo ekrane per `/settings`.
+## <BotIcon name="ChannelText" />Lėtasis režimas rankiniu būdu su /slowmode {#manual}
+
+Jei moderatorius naudoja [komandą `/slowmode`](./moderation.mdx#slowmode) reguliuojamame kanale, pritaikoma jo reikšmė ir tam kanalui **automatinis reguliavimas išjungiamas**. Apie tai pateikiamas pranešimas. Norėdami jį vėl paleisti, įjunkite jį kanalo ekrane per `/settings`.
 
 ## Dažniausiai užduodami klausimai {#faq}
 
-### Kuo prevencinis slowmode skiriasi nuo antispam?
+### Kaip nustatyti automatinį slowmode Discord?
+
+Su [Premium](/premium) serveriu atidarykite `/settings`, skirtuką „**Apsauga**“, tada „**Prevencinis slowmode**“ ir [pridėkite kanalą](#add). Toliau RaidProtect pritaiko lėtąjį režimą pagal žinučių per minutę skaičių.
+
+### Ar prevencinis slowmode nemokamas?
+
+Ne, jis skirtas tik [Premium](/premium) serveriams. [Komanda `/slowmode`](./moderation.mdx#slowmode), kuri rankiniu būdu nustato kanalo lėtąjį režimą, šio apribojimo neturi.
+
+### Kokia didžiausia slowmode trukmė Discord?
+
+6 valandos tarp dviejų žinučių: tai Discord riba. Naudodami prevencinį slowmode, kiekvienam kanalui pasirenkate maksimumą, numatyta 2 minutės.
+
+### Kuo skiriasi prevencinis slowmode ir antispam?
 
 [Antispam](./anti-spam.mdx) baudžia šlamštą siunčiančius narius. Prevencinis slowmode nieko nebaudžia: jis sulėtina visą kanalą, kai bendras srautas tampa per didelis, kad pokalbis išliktų aiškus.
 
 ### Kiek kanalų galima reguliuoti?
 
-Iki 6 kanalų serveryje, kiekvienas su savo žinučių srautu ir ribomis.
-
-### Ar prevencinis slowmode nemokamas?
-
-Ne, jis skirtas tik Premium serveriams.
+Iki 6 kanalų viename serveryje, kiekvienas su savo žinučių srautu, minimumu ir maksimumu.
 
 ### Kas nutinka, jei lėtąjį režimą nustatau rankiniu būdu?
 
-Komanda /slowmode pritaiko jūsų reikšmę ir išjungia automatinį to kanalo reguliavimą. Galite jį vėl įjungti per /settings, skirtuke Apsauga, Prevencinis slowmode.
+Komanda `/slowmode` pritaiko jūsų reikšmę ir išjungia automatinį to kanalo reguliavimą. Galite jį vėl įjungti `/settings`, skirtuke „**Apsauga**“, „**Prevencinis slowmode**“.

@@ -1,92 +1,98 @@
 ---
-title: Prijave
-description: "RaidProtectov sustav prijava omogućuje vašoj zajednici da prijavi sumnjive sadržaje i članove, uz jasno upravljanje za vaše moderatore."
+title: "Prijava na Discordu: neka vaši članovi dojavljuju"
+sidebar_label: Prijave
+description: "Neka članovi na vašem Discord poslužitelju prijave poruku ili profil. Moderatori dobivaju upozorenje i obrađuju ga iz jednog kanala."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import ReportsMockup from '@site/src/components/DiscordMessage/mockups/reports';
+
+Vaši moderatori ne mogu stalno čitati sve kanale vašeg Discord poslužitelja, ali vaši članovi vide probleme. S **prijavama** RaidProtecta upozoravaju vaš tim na sumnjivu poruku ili člana desnim klikom, gumbom ili naredbom `/report`. Svako upozorenje stiže u kanal u kojem ga moderatori mogu obraditi i sankcionirati.
 
 <ReportsMockup />
 
-RaidProtectov sustav prijava omogućuje vašoj zajednici da u nekoliko klikova prijavi vašim moderatorima svaku sumnjivu poruku ili člana, desnim klikom, namjenskim gumbom ili naredbom `/report`. Može se podesiti tako da vaš tim što učinkovitije obrađuje prijave.
+<InBrief>
 
-## ❓ Kako funkcioniraju prijave? {#working}
-Članovi mogu prijaviti sadržaj na 4 glavna načina.
+- <BotIcon name="Report" />**Čemu služi:** na jednom mjestu prima sve što članovi smatraju sumnjivim.
+- <BotIcon name="ChannelText" />**Zadano:** upozorenja stižu u vaš opći kanal zapisnika i spominju `@here`.
+- <BotIcon name="Settings" />**Gdje se podešava:** <SettingsPath to={['Moderacija', 'Prijave']} />
 
-1. **Desni klik na poruku**
-Član može desnim klikom kliknuti poruku za koju smatra da krši pravila, odabrati **`Aplikacije`**, a zatim kliknuti **`Prijavi poruku`**. Otvara se prozor u kojem navodi razlog prijave.
+</InBrief>
 
-2. **Desni klik na profil**
-Na isti način član može desnim klikom kliknuti profil koji smatra problematičnim, odabrati **`Aplikacije`**, a zatim kliknuti **`Prijavi korisnika`**. Otvara se prozor u kojem može navesti što prijavljuje (profilna slika, korisničko ime, biografija, aktivnost u glasovnom kanalu, aktivnost u privatnim porukama) i razlog. Prozor nudi i „**Poruke na poslužitelju**“: nit prijave tada preuzima posljednje poruke kanala, **uključujući obrisane poruke** (označene kao obrisane, a prijavljeni član podebljano), unutar razdoblja [poruka u memoriji](./logs.md#cache) (30 minuta, 24 sata uz Premium).
+## <BotIcon name="Report" />Kako prijaviti poruku ili člana? {#working}
 
-3. **Gumb na informativnoj ploči**
-Ako je funkcija „Prijave“ uključena na [informativnoj ploči (`/display public`)](./display.mdx), gumb „**Prijavi člana**“ dostupan je izravno ispod ploče i omogućuje članovima da brzo prijave korisnika.
+Kad su prijave [uključene](#config), vaši članovi imaju 4 načina. Nakon desnog klika ili naredbe otvara se prozor u koji upisuju razlog.
 
-4. **Slash naredba**
-Članovi mogu prijaviti korisnika i naredbom **`/report`** u bilo kojem kanalu poslužitelja.
+1. **Desni klik na poruku:** odaberite „**Aplikacije**“, zatim „**Prijavi poruku**“.
+2. **Desni klik na profil:** odaberite „**Aplikacije**“, zatim „**Prijavi korisnika**“.
+3. **Gumb na informativnoj ploči:** ako je značajka „Prijava“ uključena na [ploči `/display public`](./display.mdx), gumb „**Prijavi člana**“ prikazuje se izravno ispod ploče.
+4. **Naredba `/report`:** može se upotrijebiti u bilo kojem kanalu poslužitelja.
 
-Koristite naredbu: ```/report (member)```
+<Command name="/report (member)" />
 
-Zamijenite `(member)` željenim korisnikom. Razlog se zatim upisuje u prozoru, kao kod desnog klika na profil.
+Zamijenite `(member)` željenim korisnikom.
+
+### Što član može prijaviti {#content}
+
+Za člana, prijavljenog desnim klikom na profil ili naredbom `/report`, prozor pita i što je problematično: profilna slika, korisničko ime, biografija, aktivnost u glasovnom kanalu ili aktivnost u privatnim porukama.
+
+Nudi i „**Poruke na poslužitelju**“. Nit prijave tada preuzima posljednje poruke kanala, **uključujući obrisane**: označene su kao obrisane, a prijavljeni član prikazan je podebljano. RaidProtect seže onoliko daleko koliko i [poruke u memoriji](./logs.md#cache): 30 minuta ili 24 sata na <PremiumTag /> poslužitelju.
 
 :::info
-Uključivanje prijava uključuje i [predmemoriranje poruka](./moderation.mdx#snipe): RaidProtect čuva poruke u memoriji 30 minuta (24 sata uz [Premium](/hr/premium)) kako bi prijavljeni sadržaj priložio upozorenju.
+Uključivanjem prijava uključuje se i [spremanje poruka u memoriju](./moderation.mdx#snipe): zahvaljujući njemu prijavljeni sadržaj može se priložiti upozorenju.
 :::
 
-## 🚩 Podešavanje prijava {#config}
-
-Prijave stižu u **kanal prijava**. Ako ga ne odaberete, šalju se u vaš opći kanal zapisnika. Sve postavke nalaze se na jednom zaslonu:
+## <BotIcon name="Settings" />Podešavanje prijava {#config}
 
 1. Pokrenite [naredbu `/settings`](../setup.md#settings).
 2. Otvorite karticu „**Moderacija**“.
 3. Kliknite „**Podesi**“ pokraj „**Prijave**“.
 4. Kliknite „**Uključi**“ desno od naslova zaslona kako biste uključili sustav prijava.
 
+Sve postavke u nastavku nalaze se na ovom zaslonu.
+
 <Settings start="reports" />
 
 ### Podešavanje kanala {#config-channel}
 
-1. Pokrenite [naredbu `/settings`](../setup.md#settings).
-2. Otvorite karticu „**Moderacija**“.
-3. Kliknite „**Podesi**“ pokraj „**Prijave**“.
-4. Kliknite „**Uredi**“ pokraj „**Primanje prijava**“.
-5. U prozoru odaberite željeni kanal (_npr. #prijave ili #reports_) ili označite „**Stvori kanal umjesto mene**“ kako bi RaidProtect stvorio privatni kanal `prijave`.
+<SettingsPath to={['Moderacija', 'Prijave', 'Primanje prijava']} />
+
+Kliknite „**Izmijeni**“, zatim odaberite željeni kanal (_npr. #prijave ili #reports_). Možete i označiti „**Stvori kanal umjesto mene**“ da RaidProtect stvori privatni kanal `prijave`.
 
 Ako ne odaberete nijedan kanal ili odaberete kanal zapisnika, prijave prate vaš opći kanal zapisnika.
 
 <SettingsModal name="reportChannel" />
 
+:::warning
+Kanal mora biti rezerviran za moderatore i administratore kako bi se prijave ispravno obrađivale.
+:::
+
 ### Podešavanje uloge za obavijesti {#config-role}
 
-1. Pokrenite [naredbu `/settings`](../setup.md#settings).
-2. Otvorite karticu „**Moderacija**“.
-3. Kliknite „**Podesi**“ pokraj „**Prijave**“.
-4. Kliknite „**Uredi**“ pokraj „**Uloga za obavijesti**“.
-5. U prozoru odaberite željenu ulogu (_npr. @Moderator ili @Obavijesti o prijavama_) ili označite „**Drugo spominjanje**“: `@everyone`, `@here` ili „**Stvori ulogu umjesto mene**“ (RaidProtect stvara ulogu `Nova prijava`).
+<SettingsPath to={['Moderacija', 'Prijave', 'Uloga za obavijesti']} />
+
+Kliknite „**Izmijeni**“, zatim odaberite ulogu koju treba spomenuti (_npr. @Moderator ili @Notifs reports_) ili označite „**Drugo spominjanje**“: `@everyone`, `@here` ili „**Stvori ulogu umjesto mene**“ (RaidProtect stvara ulogu `Nova prijava`).
 
 Bez podešene uloge spominje se `@here`.
 
 <SettingsModal name="reportRole" />
 
-:::warning
-Kanal mora biti rezerviran za moderatore i administratore kako bi se prijave ispravno obrađivale.
-:::
-
 ### Grupiranje prijava {#group}
 
-Prekidač „**Grupiranje**“ određuje kako se prikazuje više prijava protiv istog člana:
+<SettingsPath to={['Moderacija', 'Prijave', 'Grupiranje']} />
 
-- **Uključeno** *(zadano)*: prijave protiv istog člana grupiraju se u jedno upozorenje.
-- **Isključeno**: svaka prijava stvara vlastito zasebno upozorenje.
+Kad se više prijava odnosi na istog člana, možete ih primati zajedno ili odvojeno. Kliknite „**Uključi**“ ili „**Isključi**“:
 
-Kliknite „**Uključi**“ ili „**Isključi**“ pokraj „**Grupiranje**“ na zaslonu Prijave.
+- **Uključeno** *(zadano)*: grupiraju se u jedno upozorenje. Sljedeće prijave dodaju se u njega, na primjer „**3 poruke & 1 profil prijavila su 2 korisnika**“.
+- **Isključeno**: svaka prijava stvara svoje upozorenje.
 
 <a id="config-notify"></a>
 
 ### Obavijest podnositelju {#notify}
 
-Gumb „**Uredi**“ pokraj „**Obavijest podnositelju**“ otvara prozor u kojem birate što član koji je podnio prijavu prima u privatnoj poruci nakon što je njegova prijava obrađena:
+<SettingsPath to={['Moderacija', 'Prijave', 'Obavijest podnositelju']} />
+
+Kliknite „**Izmijeni**“ da odaberete što član koji je podnio prijavu prima u privatnoj poruci nakon što je prijava obrađena:
 
 | Razina | Učinak |
 |---|---|
@@ -103,81 +109,95 @@ Podnositelj prima samo jednu poruku po prijavi, čak i ako je grupirana s drugim
 
 ### Uloga od povjerenja <span className="badge-premium">Premium</span> {#trusted-role}
 
-„**Uloga od povjerenja**“ omogućuje vašim najpouzdanijim članovima da odmah djeluju u hitnom slučaju: kad član s tom ulogom podnese prijavu, može označiti opciju „**Preventivna radnja**“ kako bi prijavljenom korisniku dao **preventivno privremeno isključivanje od 24 sata**, dok moderator ne obradi prijavu.
+<SettingsPath to={['Moderacija', 'Prijave', 'Uloga od povjerenja']} />
 
-1. Pokrenite [naredbu `/settings`](../setup.md#settings).
-2. Otvorite karticu „**Moderacija**“.
-3. Kliknite „**Podesi**“ pokraj „**Prijave**“.
-4. Kliknite „**Uredi**“ pokraj „**Uloga od povjerenja**“.
-5. U prozoru odaberite ulogu ili označite „**Stvori ulogu umjesto mene**“ (RaidProtect stvara ulogu `Pouzdani podnositelj`). Ostavite polje prazno kako biste isključili ulogu od povjerenja.
+<PremiumCard only compact>
+
+„**Uloga od povjerenja**“ omogućuje vašim najpouzdanijim članovima da u hitnom slučaju odmah djeluju. Kad član s tom ulogom podnese prijavu, može označiti „**Preventivna radnja**“: prijavljeni korisnik dobiva **preventivni timeout od 24 sata** dok moderator ne obradi prijavu.
+
+Kliknite „**Izmijeni**“, zatim odaberite ulogu ili označite „**Stvori ulogu umjesto mene**“ (RaidProtect stvara ulogu `Pouzdani podnositelj`). Ostavite polje prazno da isključite ulogu od povjerenja.
 
 Kako radi preventivno privremeno isključivanje:
 
-- Preventivno privremeno isključivanje je **tiho**: prijavljeni korisnik ne prima privatnu poruku dok moderator ne potvrdi sankciju.
+- Timeout je **tih**: prijavljeni korisnik ne prima privatnu poruku dok moderator ne potvrdi sankciju.
 - Njegov je razlog „**Preventivna sankcija:**“, iza čega slijedi razlog prijave.
 - Ako se prijava odnosi na poruku, ona se briše.
 - Upozorenje se označava kao hitno: ispred spominjanja stoji „**🛑 Hitna prijava**“.
 - Sankcija je vezana uz prijavu: moderator koji je obrađuje može je potvrditi ili poništiti.
 
-:::info
-Ova je funkcija rezervirana za [**Premium**](/hr/premium) poslužitelje.
-:::
+</PremiumCard>
 
 ### Reputacija podnositelja {#bad-reporters}
 
-Gumb „**Uredi**“ pokraj „**Lažni podnositelji**“ otvara prozor „**Reputacija podnositelja**“, koji omogućuje djelovanje na članove čije se prijave redovito odbijaju:
+<SettingsPath to={['Moderacija', 'Prijave', 'Lažni podnositelji']} />
 
-- **Prag**: broj odbijenih prijava prije radnje (3, 5, 6, 10 ili 15; zadano „**Isključeno**“).
-- **Razdoblje**: razdoblje izračuna (7, 14, 30, 60 ili 90 dana; zadano 30 dana).
-- **Radnja** nakon što se prag dosegne:
-  - „**Obavijestiti moderatore**“ *(zadano)*: šalje se upozorenje s gumbom „**Blokiraj prijave**“ i gumbom za sankciju (npr. „**Upozori podnositelja**“).
-  - „**Automatski blokirati**“: član više ne može slati prijave.
-  - „**Automatski sankcionirati**“: primjenjuje se podešena sankcija.
-  - „**Blokirati i sankcionirati**“: spaja prethodne dvije radnje.
-- **Sankcija**: sankcija koja se primjenjuje na lažnog podnositelja (zadano Upozorenje, Privremeno isključivanje, Mute, Izbacivanje ili Ban).
+Neki članovi prijavljuju pogrešno, iznova i iznova. Kliknite „**Izmijeni**“ da otvorite prozor „**Reputacija podnositelja**“ i odlučite što učiniti kad je previše njihovih prijava odbijeno:
+
+| Postavka | Uloga | Vrijednosti | Zadano |
+|---|---|---|---|
+| **Prag** | Broj odbijenih prijava prije radnje | 3, 5, 6, 10 ili 15 | „**Isključeno**“ |
+| **Razdoblje** | Razdoblje izračuna | 7, 14, 30, 60 ili 90 dana | 30 dana |
+| **Radnja** | Što se događa kad se prag dosegne | Vidi u nastavku | „**Obavijestiti moderatore**“ |
+| **Sankcija** | Sankcija primijenjena na lažnog podnositelja | Upozorenje, timeout, izbacivanje ili ban | Upozorenje |
+
+Moguće radnje:
+
+- „**Obavijestiti moderatore**“: šalje se upozorenje s gumbom „**Blokiraj prijave**“ i gumbom za sankciju (npr. „**Upozori podnositelja**“).
+- „**Automatski blokirati**“: član više ne može slati prijave.
+- „**Automatski sankcionirati**“: primjenjuje se podešena sankcija.
+- „**Blokirati i sankcionirati**“: spaja prethodne dvije radnje.
 
 <SettingsModal name="reportBad" />
 
+Člana možete i sami u bilo kojem trenutku blokirati za prijave [naredbom `/block`](./utilities.mdx#block).
+
 :::info
-Bez podešene [uloge za mute](./sanctions.mdx#mute) sankcija Mute pretvara se u privremeno isključivanje.
+Ako vaš poslužitelj ima [ulogu Mute](./sanctions.mdx#mute), privremeno isključivanje dulje od vašeg [praga mutea](./sanctions.mdx#mute-threshold) ide preko te uloge.
 :::
 
-:::tip
-Člana možete i ručno blokirati za prijave u bilo kojem trenutku [naredbom `/block`](./utilities.mdx#block).
-:::
-
-## Upravljanje prijavama {#manage}
+## <BotIcon name="Sanctions" />Obrada prijava {#manage}
 
 Svaka prijava stiže u podešeni kanal kao upozorenje s nekoliko radnji:
 
-- **🙋 Preuzmi:** Kliknite „**Preuzmi**“ kako biste drugim moderatorima naznačili da se bavite ovom prijavom. Gumb tada postaje „**Preuzeto**“.
-
-- **✅ Riješeno:** Ako je prijava opravdana, ali nije potrebna nikakva sankcija (stvar je riješena na drugi način: opomena, poruku je obrisao njezin autor...), kliknite „**Riješeno**“. Prijava se označava kao prihvaćena, bez sankcioniranja prijavljenog korisnika. Za sankcioniranje radije koristite izbornik „**Sankcioniraj ovog člana…**“ u nastavku.
-
-- **❌ Odbij:** Ako prijava nije opravdana, kliknite „**Odbij**“. Odbijanja se broje za [reputaciju podnositelja](#bad-reporters).
-
-- **⚖️ Sankcioniraj:** Izbornik „**Sankcioniraj ovog člana…**“, dostupan nakon što je prijava preuzeta, omogućuje da prijavljenom korisniku izravno primijenite sankciju, bez napuštanja kanala prijava.
-
-Kad je [grupiranje](#group) uključeno, sljedeće prijave protiv istog člana dodaju se postojećem upozorenju (na primjer „**3 poruke i 1 profil prijavilo 2 korisnika**“) umjesto da stvaraju novo.
+- „**Preuzmi**“ javlja ostalim moderatorima da se vi bavite tom prijavom. Gumb tada postaje „**Preuzeto**“.
+- „**Sankcioniraj ovog člana…**“ izbornik je dostupan kad se prijava preuzme. Izravno primjenjuje sankciju na prijavljenog korisnika, bez napuštanja kanala prijava.
+- „**Riješeno**“ označava prijavu kao prihvaćenu, bez sankcioniranja prijavljenog korisnika. Upotrijebite ga ako je prijava opravdana, ali je situacija već riješena: opomena, poruku je obrisao autor...
+- „**Odbij**“ odbacuje neopravdanu prijavu. Odbijanja se računaju za [reputaciju podnositelja](#bad-reporters).
 
 :::note
-Pobrinite se da su vaši moderatori dobro uvježbani za korištenje ove funkcije i potaknite svoje aktivne članove da je koriste odgovorno!
+Pobrinite se da vaši moderatori znaju koristiti ove radnje i potičite aktivne članove da prijavljuju odgovorno.
 :::
 
 ## Često postavljana pitanja {#faq}
 
 ### Kako prijaviti člana ili poruku?
 
-Član može desnim klikom kliknuti poruku ili profil, odabrati „Aplikacije“, a zatim „Prijavi poruku“ ili „Prijavi korisnika“. Može se poslužiti i gumbom informativne ploče ili naredbom `/report (member)` u bilo kojem kanalu: razlog se zatim upisuje u prozoru.
+Član može desnim klikom kliknuti poruku ili profil, odabrati „**Aplikacije**“, a zatim „**Prijavi poruku**“ ili „**Prijavi korisnika**“. Može i upotrijebiti gumb na informativnoj ploči ili naredbu `/report (member)` u bilo kojem kanalu: razlog se zatim upisuje u prozoru.
+
+### Kako dodati gumb za prijavu na Discord poslužitelj?
+
+Izradite [informativnu ploču](./display.mdx) naredbom `/display public` i uključite značajku „Prijava“. Gumb „**Prijavi člana**“ prikazuje se ispod ploče, u kanalu po vašem izboru.
 
 ### Kamo stižu prijave?
 
 Šalju se u kanal prijava koji podesite ili, ako ga nema, u vaš opći kanal zapisnika. Taj kanal mora biti rezerviran za moderatore i administratore kako bi se prijave ispravno obrađivale.
 
-### Koja se uloga spominje uz svaku prijavu?
+### Koja se uloga spominje pri svakoj prijavi?
 
 Uloga za obavijesti koju podesite ili `@everyone`. Bez postavke RaidProtect spominje `@here`.
 
+### Obavještava li se član koji prijavljuje o ishodu?
+
+Da, zadano: nakon što je njegova prijava obrađena, prima privatnu poruku. Možete mu javiti i ishod te ime moderatora ili ne slati ništa, postavkom [Obavijest podnositelju](#notify).
+
+### Mogu li se vidjeti obrisane poruke prijavljenog člana?
+
+Da, ako se prijava odnosi na „**Poruke na poslužitelju**“: nit preuzima posljednje poruke kanala, uključujući obrisane, unutar 30 minuta (24 sata na [Premium](/premium) poslužitelju).
+
 ### Kako ograničiti lažne prijave?
 
-Postavka „Lažni podnositelji“ djeluje na članove čije se prijave redovito odbijaju. Određujete prag i razdoblje izračuna, a zatim radnju: obavijestiti moderatore, blokirati prijave, sankcionirati ili oboje. Člana možete i ručno blokirati [naredbom `/block`](./utilities.mdx#block).
+Postavka „**Lažni podnositelji**“ djeluje na članove čije se prijave redovito odbijaju. Određujete prag i razdoblje izračuna, zatim radnju: obavijestiti moderatore, blokirati prijave, sankcionirati ili oboje. Člana možete blokirati i ručno [naredbom `/block`](./utilities.mdx#block).
+
+### Jesu li prijave RaidProtecta besplatne?
+
+Da. Samo su [uloga od povjerenja](#trusted-role) i produljenje memorije poruka na 24 sata rezervirani za [Premium](/premium) poslužitelje.

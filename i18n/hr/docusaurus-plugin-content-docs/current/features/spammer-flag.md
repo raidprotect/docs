@@ -1,33 +1,44 @@
 ---
-title: Računi koje je označio Discord
-description: "RaidProtect sankcionira račune koje Discord označi kao spamere ili s neobičnom aktivnošću u privatnim porukama: karantena, izbacivanje ili ban, čim račun stigne."
+title: "Spameri na Discordu: blokirajte ih pri dolasku"
+sidebar_label: Računi koje je označio Discord
+description: "Stavite u karantenu, izbacite ili banujte račune koje Discord označava kao spamere, čim se pridruže vašem Discord poslužitelju."
 ---
 
-Discord neke račune označava kao spamere, ali im i dalje dopušta pridruživanje poslužiteljima. Funkcija **Računi koje je označio Discord** u RaidProtectu, rezervirana za [Premium](/hr/premium) poslužitelje, primjenjuje sankciju na te račune: pri dolasku i čim se označi član koji je već na poslužitelju.
+Discord neke račune označava kao spamere, ali im dopušta ulazak na poslužitelje. Uz značajku **Računi koje je označio Discord** RaidProtect sankcionira te račune: pri dolasku i čim se već prisutan član označi.
 
 <PremiumCard only />
 
-## ❓ Kako radi {#working}
+<InBrief>
 
-RaidProtect čita oznake koje Discord čini vidljivima, bez dodatnog upita. Postoje dvije oznake, svaka sa svojom sankcijom:
+- <BotIcon name="Warning" />**Čemu služi:** uklanjanju spam računa koje Discord već poznaje prije nego što smetaju vašim članovima.
+- <BotIcon name="Sanctions" />**Zadano:** kad je značajka uključena, označeni račun stavlja se u karantenu.
+- <BotIcon name="Settings" />**Gdje se podešava:** <SettingsPath to={['Dolasci', 'Računi koje je Discord označio']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />Kako RaidProtect prepoznaje označene račune? {#working}
+
+Oznaku na te račune stavlja sam Discord. RaidProtect čita oznake koje Discord čini vidljivima, bez dodatnih upita. Postoje dvije, a za svaku birate sankciju:
 
 | Oznaka | Što je to | Trajanje |
 |---|---|---|
 | „**Račun označen kao spamer**“ | Discord skriva poruke računa iza upozorenja. | Oznaka traje dok je Discord ne ukloni. |
-| „**Neobična aktivnost u privatnim porukama**“ | Račun masovno šalje privatne poruke. | Discord je sam uklanja, često nakon nekoliko sati. |
+| „**Neuobičajena aktivnost privatnih poruka**“ | Račun masovno šalje privatne poruke. | Discord je sam uklanja, često nakon nekoliko sati. |
 
-:::info Samo beta
-Oznaka „**Neobična aktivnost u privatnim porukama**“ dostupna je samo u beta verziji RaidProtecta.
-:::
+<ExperimentCard title="Neuobičajena aktivnost privatnih poruka">
 
-## 🛠️ Postavljanje {#config}
+Ova je oznaka eksperimentalna i dostupna samo u beta verziji RaidProtecta.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />Podešavanje sankcija {#config}
 
 1. Izvršite [naredbu `/settings`](../setup.md#settings).
 2. Otvorite karticu „**Dolasci**“.
 3. Kliknite „**Podesi**“ pokraj „**Računi koje je označio Discord**“.
 4. Uključite funkciju, a zatim odaberite sankciju za svaku oznaku.
 
-Djelovanje na označene račune rezervirano je za Premium poslužitelje: bez Premiuma zaslon se može pregledavati, ali se nijedna sankcija ne primjenjuje.
+Bez Premiuma zaslon se može pregledavati, ali se nijedna sankcija ne primjenjuje.
 
 ### Sankcije {#actions}
 
@@ -49,9 +60,29 @@ Sankcije se pojavljuju u [`/sanctions`](./sanctions.mdx#search) s moderatorom �
 - **botovi**;
 - **tim**: članovi koji imaju dopuštenje „**Upravljanje poslužiteljem**“ ili „**Upravljanje porukama**“ (administratori su također obuhvaćeni).
 
-Uloga RaidProtecta mora biti **iznad** najviše uloge člana, a RaidProtect mora imati odgovarajuće dopuštenje („**Upravljanje ulogama**“, „**Izbacivanje članova**“ ili „**Zabrana članova**“). Inače se sankcija ne primjenjuje.
+### Potrebna dopuštenja {#permissions}
+
+RaidProtectova uloga mora biti **iznad** najviše uloge člana, a RaidProtect mora imati dopuštenje koje odgovara sankciji. Inače se sankcija ne primjenjuje.
+
+| Sankcija | Dopuštenje RaidProtecta |
+|---|---|
+| Karantena | „**Upravljanje ulogama**” |
+| Izbacivanje | „**Izbacivanje članova**” |
+| Ban | „**Zabrana članova**” |
 
 ## Često postavljana pitanja {#faq}
+
+### Kako blokirati spam račune na Discordu?
+
+S [Premium](/premium) poslužiteljem uključite „**Računi koje je Discord označio**” na kartici „**Dolasci**” u `/settings`, zatim odaberite karantenu, izbacivanje ili ban. Sankcija se primjenjuje čim račun stigne. Za članove koji spamiraju a da ih Discord nije označio upotrijebite [anti-spam](./anti-spam.mdx).
+
+### Zašto Discord označava račun kao spamera?
+
+To odlučuje Discord, a ne RaidProtect. Računu označenom kao spamer poruke se skrivaju iza upozorenja. Oznaka „**Neuobičajena aktivnost privatnih poruka**” cilja račune koji masovno šalju privatne poruke.
+
+### Može li RaidProtect ukloniti oznaku spama?
+
+Ne, može je ukloniti samo Discord. RaidProtect ukida karantenu kad oznaka nestane.
 
 ### Zašto označeni član nije sankcioniran?
 

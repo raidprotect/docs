@@ -1,45 +1,52 @@
 ---
-title: Community inschakelen
-description: "Schakel Community van Discord in op je server om de beveiligingsinstellingen vrij te spelen die RaidProtect nodig heeft: DM's sluiten, raidmodus en meer."
+title: "De community inschakelen op een Discord-server"
+sidebar_label: Community inschakelen
+description: "Schakel de community op je Discord-server in vier stappen in, om het sluiten van DM's en het blokkeren van uitnodigingen van RaidProtect te ontgrendelen."
 ---
 
-Door Community in te schakelen komen verschillende geavanceerde beveiligingsinstellingen van Discord beschikbaar, die sommige functies van RaidProtect nodig hebben:
-- [DM's sluiten](../features/dm-lock.mdx) (**DM Lock**);
+De community is een modus van Discord die extra beveiligingsinstellingen op je server ontgrendelt. Sommige beveiligingen van RaidProtect steunen erop. Deze gids laat zien hoe je haar inschakelt.
+
+De community is nodig voor:
+- het [sluiten van DM's](../features/dm-lock.mdx);
 - de [raidmodus](../features/raid-mode.md) en de [Joinlock](../features/join-lock.mdx), **alleen** met de actie tijdens de raid “**Uitnodigingen blokkeren**” (de standaardinstelling).
 
 De [captcha](../features/captcha.md) en de andere acties van de raidmodus (“**Nieuwkomers kicken**”, “**Naar de captcha sturen**”, “**Captcha bevroren tijdens de raid**”) werken zonder Community.
 
-## 🚦 Vereisten {#requirement}
+## <BotIcon name="ServerOwner" />Voor je begint {#requirement}
 
-- Beheerder zijn van de Discord-server.
+Je moet beheerder zijn van de Discord-server.
 
-## 🚩 De communityfuncties inschakelen {#steps}
+## <BotIcon name="Succeed" />De community inschakelen {#steps}
 
-1. **Open de instellingen van je server**
-   - Klik linksboven op de naam van de server > “Serverinstellingen”.
+1. **Open de instellingen van je server.** Klik linksboven op de naam van de server en dan op “**Serverinstellingen**”.
 
-2. **Ga naar het gedeelte “Community”**
-   - Ga in de zijbalk naar het tabblad **Community inschakelen** en klik op **Aan de slag**.
+2. **Open het tabblad “Community inschakelen”** in de zijbalk en klik dan op “**Aan de slag**”. Heet het tabblad “**Overzicht van de community**”, dan is ze al ingeschakeld: je hoeft niets te doen.
 
-:::note
-Als Community al is ingeschakeld op je server, heet dit gedeelte **Community-overzicht**.
-:::
+   ![Schermafbeelding van het inschakelen van de Discord-community](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
 
-3. **Volg de installatiewizard**
-   - Schakel e-mailverificatie in voor alle leden.
-   - Schakel het filter voor expliciete inhoud in.
-   - Stel een regelskanaal en een aankondigingskanaal in.
-   - Accepteer de richtlijnen voor communityservers.
+3. **Volg de assistent van Discord**:
+   - schakel de verificatie per e-mail in voor alle leden;
+   - schakel het filter voor expliciete inhoud in;
+   - kies een regelkanaal en een aankondigingskanaal;
+   - accepteer de richtlijnen voor communityservers.
 
-4. **Rond de configuratie af**
-   - Klik op “Instelling voltooien”. De badge “Community” verschijnt op je server zodra de activering is afgerond.
+4. **Klik op “Instellingen voltooien”.** De badge “Community” verschijnt dan op je server.
 
-![Schermafbeelding van het inschakelen van Discord Community](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
+## <BotIcon name="Settings" />De beveiliging van RaidProtect inschakelen {#use}
 
-## 💡 De modules DM Lock en raidmodus gebruiken na het inschakelen {#use}
+Is de community actief? Stel nu de beveiliging in die haar nodig had, met het [commando `/settings`](../setup.md#settings):
 
-1. Gebruik het [commando `/settings`](../setup.md#settings).
-2. Open voor [DM's sluiten](../features/dm-lock.mdx) het tabblad “**Bescherming**” en klik op “**Bewerken**” naast “**DM's sluiten**”.
-3. Open voor de [raidmodus](../features/raid-mode.md#config) het tabblad “**Aankomsten**” en klik op “**Configureren**” naast “**Auto RaidMode**”.
+- **[Sluiten van DM's](../features/dm-lock.mdx)**: <SettingsPath to={['Bescherming', "DM's sluiten"]} />, knop “**Bewerken**”.
+- **[Raidmodus](../features/raid-mode.md#config)**: <SettingsPath to={['Aankomsten', 'Auto RaidMode']} />, knop “**Configureren**”.
 
 Als een kader je vroeg om Community in te schakelen, klik dan op “**Vernieuwen**”: het verdwijnt zodra Community is ingeschakeld.
+
+## Veelgestelde vragen {#faq}
+
+### Maakt het inschakelen van de community de Discord-server openbaar?
+
+Nee. Discord vermeldt dat op de pagina om haar in te schakelen: de community maakt je server niet zichtbaar in de zoekresultaten van Serververkenning.
+
+### Kan ik RaidProtect gebruiken zonder de community in te schakelen?
+
+Ja. De [captcha](../features/captcha.md) werkt zonder, en de [raidmodus](../features/raid-mode.md#action) ook, als je een andere actie kiest dan “**Uitnodigingen blokkeren**”. Het [sluiten van DM's](../features/dm-lock.mdx) vraagt wel altijd om de community.

@@ -1,6 +1,7 @@
 ---
-title: 工具
-description: "探索 RaidProtect 的工具指令，讓您日常管理 Discord 伺服器更輕鬆。"
+title: "Discord 實用指令：userinfo、prune、頻道"
+sidebar_label: 工具
+description: "RaidProtect 的實用指令：複製頻道、踢出不活躍成員、檢視成員或身分組資訊卡。"
 ---
 
 import SeparatedBox from '@site/src/components/SeparatedBox';
@@ -9,223 +10,118 @@ import TabItem from '@theme/TabItem';
 import Icon from "@site/src/components/Icon";
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-額外的功能，讓伺服器管理更簡單。🔧
+複製分類、踢出不活躍成員、查看誰能看到某個頻道，或檢查邀請：RaidProtect 的這些指令讓您不必在 Discord 伺服器上手動處理。
 
-除了驗證碼、Antispam 或防突襲等主要功能之外，RaidProtect 還提供多項次要工具，讓您的伺服器管理更加順暢。
+| 您想要… | 指令 |
+|---|---|
+| 複製頻道或分類 | [`/channel duplicate`](#channel-duplicate) |
+| 清空頻道中的所有訊息 | [`/channel clear`](#channel-clear) |
+| 查看誰能存取某個頻道 | [`/channel info`](#channel-info) |
+| 檢視使用者的資訊卡 | [`/userinfo`](#userinfo) |
+| 踢出不活躍成員 | [`/prune`](#prune) |
+| 禁止某人使用 RaidProtect | [`/block add`](#block) |
+| 查看 Discord 對某個帳號的處罰 | [`/discord-sanctions`](#discord-sanctions) |
+| 檢視您自己的處罰 | [`/my-sanctions`](#my-sanctions) |
+| 找出身分組的危險權限 | [`/roleinfo`](#roleinfo) |
+| 將表情符號限定給特定身分組 | [`/emojis roles`](#emojis-roles) |
+| 檢視伺服器資訊 | [`/serverinfo`](#serverinfo) |
+| 點擊前先檢查邀請 | [`/inviteinfo`](#inviteinfo) |
+| 了解我們保留哪些資料 | [`/privacy`](#privacy) |
+| 提供意見或回報錯誤 | [`/feedback`](#feedback) |
 
-## 📋 複製頻道 {#channel-duplicate}
+本頁也介紹 `/snipe` 所需的[訊息快取](#message-cache)，以及 [RaidProtect 首頁的小遊戲](#activity-home)。
 
-`/channel duplicate` 指令讓您完整複製一個頻道，包括其所有設定、權限與組態。這超越了 Discord 原生功能的限制：原生功能無法複製**分類**以及**某些特定設定**，例如論壇頻道的標籤。
+## <BotIcon name="LogChannelTextCreated" />複製頻道 {#channel-duplicate}
 
-使用指令：```/channel duplicate (#channel)```
+Discord 無法複製**分類**，也無法複製**部分設定**，例如論壇頻道的標籤。這個指令會完整複製頻道。
+
+<Command name="/channel duplicate (#channel)" />
 
 將 `(#channel)` 替換為要複製的頻道的提及或 [ID](../guides/id.mdx)。
 
-### 🎯 功能 {#duplicate-features}
+### 複製的內容 {#duplicate-features}
 
-此指令會複製以下所有項目：
+- 頻道的**名稱**
+- 身分組與使用者的**權限**
+- 頻道的**類型**（文字、語音、論壇等）
+- 該頻道類型專屬的**設定**
+- 在分類中的**位置**（若頻道有所屬分類）
 
-- **頻道名稱**
-- **權限**（角色與使用者）
-- **頻道類型**（文字、語音、論壇等）
-- 依頻道類型而定的**特定設定**
-- 在分類中的**位置**（如適用）
+### 當 RaidProtect 已在使用該頻道時 {#duplicate-config}
 
-### ⚙️ RaidProtect 設定 {#duplicate-config}
+當頻道被用於 RaidProtect 的某項設定時，機器人會讓您選擇：
 
-當您複製的頻道帶有 RaidProtect 的內部設定時，機器人會自動提議：
+- **取代**現有設定，改用新頻道；
+- **複製**設定，讓兩個頻道都保有設定。
 
-- **替換**現有設定，改用新的頻道
-- **複製**設定，讓兩個頻道都保留設定
+例如複製紀錄頻道時，您可以選擇讓紀錄改送到新頻道，或兩個頻道都保留設定。
 
-**範例**：如果您複製紀錄頻道，RaidProtect 會提議更新其設定，讓新頻道成為紀錄頻道，或依您的偏好讓兩個頻道都保留設定。
+## <BotIcon name="Refresh" />刪除並重建頻道 {#channel-clear}
 
-## 🗑️ 刪除並重新建立頻道 {#channel-clear}
+這個指令會刪除頻道，並依原樣重建，包含其設定、權限與 RaidProtect 的設定。
 
-`/channel clear` 指令讓您刪除頻道並原樣重新建立，同時保留其設定、權限與 RaidProtect 的組態。
+<Command name="/channel clear (#channel)" />
 
-使用指令：```/channel clear (#channel)```
-
-將 `(#channel)` 替換為要重新建立的頻道的提及或 [ID](../guides/id.mdx)。
+將 `(#channel)` 替換為要重建的頻道的提及或 [ID](../guides/id.mdx)。
 
 :::warning
 頻道中的訊息與 Webhook 將被永久刪除。執行前會要求您確認。
 :::
 
-## 🧹 清理成員 {#prune}
+## <BotIcon name="ChannelText" />頻道資訊 {#channel-info}
 
-`/prune` 指令讓您透過互動式選單踢出伺服器中的不活躍成員。
+頻道資訊卡會顯示誰能看到它、各身分組的權限覆寫（該頻道專屬的權限），以及使用它的 RaidProtect 模組。
 
-使用指令：```/prune [duration]```
+<Command name="/channel info [#channel]" />
 
-將 `[duration]` 替換為想要的不活躍天數，從 1 到 30。機器人會顯示互動式選單，讓您可以：
-- 選擇不活躍的時長
-- 納入或排除特定角色
-- 在確認前查看受影響的成員數量
+若未指定頻道，資訊卡就是您執行指令所在頻道的資訊。回覆為臨時訊息：只有您看得到。每位成員每分鐘最多可查看 5 張資訊卡。
 
-確認文字會說明實際會被清理的對象：
+資訊卡會顯示：
 
-| 模式 | 未選擇角色時 | 選擇了角色時 |
-|---|---|---|
-| **包含** | 僅**沒有任何角色**的不活躍成員 | **除了所選角色之外沒有其他角色**的不活躍成員 |
-| **排除** | 所有不活躍成員，**不論其角色為何** | **沒有任何所選角色**的不活躍成員 |
+- **頻道的基本資料**：類型（文字、語音、公告、論壇、媒體、舞台、分類或討論串）、所屬分類或上層頻道、建立日期、主題、慢速模式，並依類型顯示成員上限、位元率、地區、標籤、訊息數或討論串的封存狀態。已停用的設定不會顯示。
+- **已封存**、**已鎖定**、**年齡限制**與**與類別同步**，僅在符合時顯示。
+- **存取權**：所有成員皆可見或為私人，接著是身分組的權限覆寫（危險權限以粗體顯示），先列出前 3 項，其餘由「**檢視 N 項權限覆寫**」按鈕顯示。成員的權限覆寫只計算數量。
+- **警示**：當 RaidProtect 使用此頻道卻無法檢視或在其中發言時顯示**設定異常**，以及當 `@everyone` 在此頻道擁有危險權限時的警示。
+- **RaidProtect 的使用情形**：使用此頻道的設定（驗證碼、紀錄、歡迎、檢舉、HoneyPot、DISCON……），以及進行中的 [`/lock`](./channel-lock.md#lock) 或 [`/slowmode`](./moderation.mdx#slowmode)。
 
-:::info
-`/prune` 指令僅限管理員使用。只會提供位階最低的 100 個角色；擁有更高位階角色的成員會被直接排除。在 Discord 要求擁有**管理員**權限才能移除成員的伺服器上（社群功能），RaidProtect 也必須擁有該權限。
-:::
-
-![prune 指令的截圖](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
-
-## 🚫 封鎖使用者 {#block}
-
-`/block` 指令讓您阻止某位使用者在您的伺服器上使用 RaidProtect 的某些功能（例如：提出檢舉或獲得標籤角色）。
-
-在封鎖或解除封鎖時，RaidProtect 會讓您選擇相關的功能：
-
-| 類型 | 效果 |
-|---|---|
-| **所有互動** | 封鎖與機器人的所有互動 |
-| **檢舉** | 使用者將無法再提出[檢舉](./reports.md) |
-| **標籤角色** | 使用者將無法再獲得[標籤角色](./tag-role.md) |
-
-### 封鎖使用者 {#block-add}
-
-使用指令：```/block add [@user] [reason]```
-
-### 解除封鎖使用者 {#block-remove}
-
-使用指令：```/block remove [@user] [reason]```
-
-### 列出被封鎖的使用者 {#block-list}
-
-使用指令：```/block list```
-
-## 📢 資訊面板 {#display}
-
-請參閱[資訊面板專頁](./display.mdx)，進一步了解 `/display public` 與 [`/display staff`](./display.mdx#staff) 指令。
-
-## 📜 我的處罰 {#my-sanctions}
-
-`/my-sanctions` 指令讓成員查看自己在伺服器上的處罰，依管理員所設定的[隱私等級](./sanctions.mdx#sanctions-privacy)而定。
-
-使用指令：```/my-sanctions```
+與頻道或討論串相關的[紀錄](./logs.md#families)有一個「**頻道**」按鈕可開啟此資訊卡，每位成員每分鐘最多開啟 10 次。
 
 :::info
-若已啟用該功能，也可以透過[資訊面板](./display.mdx)上的**檢視我的處罰**按鈕使用此指令。
+您無法看到的頻道、其他伺服器的頻道與已刪除的頻道，會得到相同的回覆：RaidProtect 不會透露私人頻道的存在。私人討論串僅限管理人員查看。
 :::
 
-## 🏠 伺服器資訊 {#serverinfo}
+## <BotIcon name="LogUserInfo" />使用者資訊 {#userinfo}
 
-`/serverinfo` 指令會顯示**目前伺服器的資訊**：名稱、擁有者、建立日期、成員數、加成等級、已啟用的功能等。
+覺得某個帳號可疑嗎？它的資訊卡會顯示建立日期，若對方在您的伺服器上，還會顯示加入日期與身分組。
 
-使用指令：```/serverinfo```
+<Command name="/userinfo [user]" />
 
-:::info
-`serverinfo` 指令[可使用前綴執行](../guides/prefix.md)（別名 `ginfo`）。它只能在安裝了 RaidProtect 的伺服器上運作。
-:::
+將 `[user]` 替換為想查詢的使用者的提及或 [ID](../guides/id.mdx)。`userinfo` 指令也能[用前綴使用](../guides/prefix.md)（別名 `ui`）。若您將 RaidProtect 新增到您的 Discord 帳號，也能在私訊與私人群組中使用。
 
-## 🔗 邀請資訊 {#inviteinfo}
-
-`/inviteinfo` 指令讓您在點擊前先分析 Discord 邀請：適合用來確認合作夥伴關係、廣告，或透過私訊收到的連結。
-
-使用指令：```/inviteinfo (invite)```
-
-將 `(invite)` 替換為邀請的代碼或連結（例如 `discord.gg/raidprotect`）。
-
-對於伺服器邀請，我們會顯示：
-
-- **伺服器**：名稱、徽章與標籤、ID、成員數與線上成員數、驗證等級、加成等級與加成次數。
-- **邀請**：目的地頻道（文字、語音或會議）、建立者、使用次數、到期日期、加入時授予的角色。
-- 伺服器所強調的**主題與遊戲**（遊戲可點擊）。
-- **活躍度概況**：高峰與低谷時段、規律性。
-- 一個「**加入伺服器**」按鈕。
-
-好友邀請、私人群組邀請、活動邀請與直播邀請也能被辨識。若是您自己伺服器的邀請，請參閱 [`/invites`](./invites.md)。
-
-:::info
-在伺服器中，回覆為臨時訊息，且此指令預設需要「**管理訊息**」權限。如果您將 RaidProtect 新增到您的 Discord 帳號，也可以在私訊和私人群組中使用 `/inviteinfo`：此時回覆會顯示在對話中。`inviteinfo` 指令[可使用前綴執行](../guides/prefix.md)（別名 `ii`）。
-:::
-
-## 🔐 您在此伺服器上的資料 {#privacy}
-
-`/privacy` 指令會顯示 RaidProtect 在您的伺服器上保留的資料。它對所有成員開放，且回覆僅您自己看得到。
-
-使用指令：```/privacy```
-
-- **一律保留**：在 `/settings` 中選擇的設定（只要 RaidProtect 在伺服器上就會保留），以及用於管理紀錄的處罰（成員、管理人員、原因與日期）。
-- **依您的設定而定**：若 Antispam、檢舉或[訊息快取](#message-cache)處於啟用狀態，則會保留訊息（30 分鐘，Premium 為 24 小時，存於記憶體中，絕不寫入資料庫）；若啟用了檢舉，則會保留檢舉（作者、原因與被檢舉訊息的副本）。
-
-回覆會連結到我們的隱私權政策，其中詳列了保留期限、共享方式與您的權利。
-
-## 🗂️ 訊息快取 {#message-cache}
-
-快取會**將近期訊息保留在記憶體中**，絕不寫入資料庫：免費版 **30 分鐘**，[Premium](/zh-TW/premium) 版 **24 小時**。它為 [`/snipe`](./moderation.mdx#snipe) 指令以及 `/modview` 的 snipe 部分提供資料。沒有它，這些指令就找不到任何已刪除的訊息。
-
-1. 使用 [`/settings` 指令](../setup.md#settings)。
-2. 開啟「**工具**」分頁。
-3. 點擊「**訊息快取**」旁的「**啟用**」。
-
-<Settings start="home:utilities" />
-
-:::info
-快取**預設為停用**。當 [Antispam](./anti-spam.mdx) 或[檢舉](./reports.md)處於啟用狀態時，它會自動啟用且無法關閉：這些功能需要讀取訊息。此時按鈕會呈現灰色。
-:::
-
-## 💬 提供意見回饋 {#feedback}
-
-`/feedback` 指令讓您直接在 Discord 中**分享意見、建議或回報錯誤**，無需加入支援伺服器。在伺服器中，它預設需要「**管理訊息**」權限；它也能在與 RaidProtect 的私訊中使用。
-
-使用指令：```/feedback```
-
-選擇回饋的類型，然後填寫開啟的視窗：
-
-- **建議**：我們會將您導向建議頁面。
-- **錯誤回報**：選擇類別（Antispam、防突襲、驗證碼、處罰、Authentification Manager、設定、指令、紀錄、其他）；您的回報會轉交給我們的團隊。
-- **綜合意見回饋**：以 1 到 5 分為您的體驗評分。
-- **好評**。
-
-## 🎮 RaidProtect 首頁 {#activity-home}
-
-RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidProtect 首頁**。它可以在您的伺服器上、與機器人的私訊中，以及從新增到您 Discord 帳號的 RaidProtect 使用。不會在頻道中發布任何內容。
-
-- **示範**：我們的防護在迷你 Discord 頻道中實際運作的樣子（Antispam、防突襲、驗證碼，以及 [HoneyPot](./honeypot.md) 的陷阱頻道）。
-- **小遊戲**：防火牆（抵擋一波波機器人，守護您的伺服器圖示）、Snek、Ban Hammer 與快速分類。
-- **排行榜**：每個遊戲都會顯示您伺服器與所有伺服器的前十名玩家，以及您的名次。
-
-## 👤 使用者資訊 {#userinfo}
-
-`/userinfo` 指令讓您取得使用者的詳細資訊。
-
-使用指令：```/userinfo [user]```
-
-將 `[user]` 替換為想要的提及或 ID。
-
-:::info
-`userinfo` 指令[可使用前綴執行](../guides/prefix.md)（別名 `ui`）。如果您將 RaidProtect 新增到您的 Discord 帳號，也可以在私訊和私人群組中使用。
-:::
-
-### 📋 顯示的資訊 {#displayed-userinfo}
+### 適用於所有 Discord 使用者 {#displayed-userinfo}
 
 - Discord **帳號建立日期**
-- 使用者的**頭像**
+- **大頭貼**
 - **個人檔案橫幅**
-- **個人檔案徽章**
-  - Nitro、Booster、任務和舊名稱徽章不會顯示。
+- **個人檔案徽章**，但不含 Nitro、加成、任務與舊名稱徽章
 
+### 適用於您伺服器的成員 {#displayed-memberinfo}
 
-### 🎭 伺服器成員的資訊 {#displayed-memberinfo}
-
-如果對象是伺服器成員，額外的資訊包括：
+資訊卡還會額外顯示：
 
 - **加入伺服器的日期**
 - **在伺服器上的暱稱**
 - **角色數量**與**前 6 個角色的清單**
-- **權限類別**（僅管理人員可見）：
+- **權限類別**（僅管理人員可見）
+- **成員旗標**（僅管理人員可見）
+
+**權限類別**概述該成員在伺服器上能做什麼：
+
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="活動主持" default>
 
-    若成員擁有以下權限中的**至少一項**，就會顯示**活動主持**類別：
+    若成員擁有以下**至少一項**權限，就會顯示**活動主持**類別：
 
     - `MANAGE_EXPRESSIONS`
     - `CREATE_GUILD_EXPRESSIONS`
@@ -234,7 +130,7 @@ RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidPro
   </TabItem>
   <TabItem value="moderator" label="管理人員">
 
-    若成員擁有以下權限中的**至少一項**，就會顯示**管理人員**類別：
+    若成員擁有以下**至少一項**權限，就會顯示**管理人員**類別：
 
     - `KICK_MEMBERS`
     - `BAN_MEMBERS`
@@ -248,7 +144,7 @@ RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidPro
   </TabItem>
   <TabItem value="manager" label="管理者">
 
-    若成員擁有以下權限中的**至少一項**，就會顯示**管理者**類別：
+    若成員擁有以下**至少一項**權限，就會顯示**管理者**類別：
 
     - `MANAGE_GUILD`
     - `MANAGE_ROLES`
@@ -260,7 +156,7 @@ RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidPro
   </TabItem>
   <TabItem value="supervisor" label="主管">
 
-    成員**同時**擁有**以下三項權限**、但沒有 `ADMINISTRATOR` 時，會顯示**主管**類別：
+    若成員**同時擁有以下三項權限**，且沒有 `ADMINISTRATOR`，就會顯示**主管**類別：
 
     - `MANAGE_GUILD`
     - `MANAGE_ROLES`
@@ -269,7 +165,7 @@ RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidPro
   </TabItem>
   <TabItem value="admin" label="管理員">
 
-    成員擁有以下權限時，會顯示**管理員**類別：
+    若成員擁有以下權限，就會顯示**管理員**類別：
 
     - `ADMINISTRATOR`
 
@@ -282,7 +178,10 @@ RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidPro
 </Tabs>
 </SeparatedBox>
 
-- **成員旗標**（僅管理人員可見）：
+**成員旗標**是 Discord 提供的標示，以圖示呈現：
+
+<details>
+<summary>查看各個成員旗標的意義</summary>
 
 | **旗標**                                 | **表情符號**                                                                                                           | **意義**                                                          |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -297,62 +196,151 @@ RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidPro
 | `BYPASSES_VERIFICATION`                  | <Icon src="/img/icons/BypassVerification.svg" alt="icon BypassVerification" title=":BypassVerification:"/>             | 使用者可以略過伺服器的驗證。                                      |
 | `SPAMMER`                                | <Icon src="/img/icons/UnusualAccountActivity.svg" alt="icon UnusualAccountActivity" title=":UnusualAccountActivity:"/> | 帳號被標記為垃圾訊息發送者，或偵測到異常活動。請見[Discord 標記的帳號](./spammer-flag.md)。 |
 
-## 🎨 身分組資訊 {#roleinfo}
+</details>
 
-`/roleinfo` 指令會顯示伺服器中某個身分組的資訊卡，包括它在頻道權限覆寫中獲得的危險權限，也就是 Discord 的身分組清單從不顯示的那些權限。
+## <BotIcon name="Filter" />踢出不活躍成員 {#prune}
 
-使用指令：```/roleinfo [role]```
+這個指令會一次踢出一段時間未上線的成員。Discord 稱之為「清理」成員。
 
-回覆為臨時訊息：只有您看得到。所有人都可以使用此指令（每位成員每分鐘最多 5 張資訊卡），但資訊卡的一部分僅限管理人員查看（擁有者，或擁有**管理員**權限、某項管理權限或某項管制權限的成員）。
+<Command name="/prune [duration]" />
+
+將 `[duration]` 替換為不活躍的天數，範圍為 1 到 30。機器人會顯示一個選單，讓您：
+
+- 選擇不活躍的天數；
+- 包含或排除某些身分組；
+- 在確認前查看受影響的成員數量。
+
+![RaidProtect 的 /prune 指令選單，用於清理不活躍成員](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-prune.webp)
+
+確認文字會說明實際會被清理的對象：
+
+| 模式 | 未選擇角色時 | 選擇了角色時 |
+|---|---|---|
+| **包含** | 僅**沒有任何角色**的不活躍成員 | **除了所選角色之外沒有其他角色**的不活躍成員 |
+| **排除** | 所有不活躍成員，**不論其角色為何** | **沒有任何所選角色**的不活躍成員 |
+
+只會提供位階最低的 100 個身分組。擁有更高身分組的成員會自動被排除。
+
+:::info
+`/prune` 指令僅限管理員使用。若伺服器因社群功能而要求 Discord 的**管理員**權限才能清理成員，RaidProtect 也必須擁有該權限。
+:::
+
+## <BotIcon name="Block" />封鎖使用者 {#block}
+
+有使用者濫用檢舉或 RaidProtect 的其他功能嗎？您可以禁止他在您的伺服器上使用。封鎖或解除封鎖時，您可以選擇適用的功能：
+
+| 類型 | 效果 |
+|---|---|
+| **所有互動** | 封鎖與機器人的所有互動 |
+| **檢舉** | 使用者將無法再提出[檢舉](./reports.md) |
+| **標籤角色** | 使用者將無法再獲得[標籤角色](./tag-role.md) |
+
+### 封鎖使用者 {#block-add}
+
+<Command name="/block add [@user] [reason]" />
+
+### 解除封鎖使用者 {#block-remove}
+
+<Command name="/block remove [@user] [reason]" />
+
+### 列出被封鎖的使用者 {#block-list}
+
+<Command name="/block list" />
+
+## <BotIcon name="Discord" />Discord 的處罰 {#discord-sanctions}
+
+Discord 本身也能處罰帳號，並依[歐盟法規](https://transparency.dsa.ec.europa.eu/)公開這些處罰。這個指令會顯示某位使用者的處罰紀錄。
+
+<Command name="/discord-sanctions [@user]" />
+
+將 `[@user]` 替換為想查詢的使用者的提及或 ID。也可以在個人檔案上按右鍵，選擇 **`應用程式`**，再選擇 **`Discord 處罰`**。
+
+若未指定使用者，則會顯示 Discord 過去 7 天的整體安全統計（「**類別**」、「**偵測**」與「**處置**」分頁）。
+
+<SeparatedBox>
+<Tabs>
+  <TabItem value="reports-found" label="找到報告" default>
+
+![RaidProtect 的 /discord-sanctions 指令找到的報告](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+
+  </TabItem>
+  <TabItem value="reports-not-found" label="找不到報告">
+
+![沒有任何報告時 /discord-sanctions 的回覆](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+
+  </TabItem>
+</Tabs>
+</SeparatedBox>
+
+:::note
+此指令可查詢 2024 年 8 月 22 日至 2025 年 8 月 14 日之間發布的報告。這些資訊直接由 Discord 提供，RaidProtect **無法修改**。
+:::
+
+### 顯示的資訊 {#displayed-sanctions}
+
+每份報告都會標示**發布日期**、**內容類型**、**處罰類型**及其**旗標**。
+
+**處罰類型：**
+
+| **處罰**                                 | **表情符號**                                                                                                           | **意義**                                                          |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | 使用者發布的內容已被刪除。                                        |
+| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | 使用者帳號已被限制。                                              |
+| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | 使用者帳號已被暫停。                                              |
+| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | 使用者帳號已被刪除。                                              |
+
+**處罰旗標：**
+
+| **旗標**                                 | **表情符號**                                                                                                           | **意義**                                                          |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | 因違法內容而施加的處罰。                                          |
+| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | 透過自動偵測而施加的處罰。                                        |
+
+## <BotIcon name="Sanctions" />檢視自己的處罰 {#my-sanctions}
+
+每位成員都能在伺服器上檢視自己的處罰，依管理員設定的[隱私等級](./sanctions.mdx#sanctions-privacy)而定。
+
+<Command name="/my-sanctions" />
+
+若此功能已啟用，[資訊面板](./display.mdx)中的「**檢視我的處罰**」按鈕會開啟同一份清單。
+
+## <BotIcon name="Role" />身分組資訊 {#roleinfo}
+
+身分組可能只在單一頻道中，透過權限覆寫獲得危險權限。Discord 的身分組清單完全不會顯示這點，但 RaidProtect 的資訊卡會。
+
+<Command name="/roleinfo (@&role)" />
+
+回覆為臨時訊息：只有您看得到。所有人都能使用這個指令，每位成員每分鐘最多可查看 5 張資訊卡，但部分內容僅限管理人員查看（擁有者，或擁有**管理員**權限、管理權限或管理人員權限的成員）。
 
 **所有人皆可查看：**
 
 - **名稱**、提及與 ID、**圖示**或表情符號
 - **建立日期**與**成員數**（絕不顯示成員清單）
 - **顏色**或漸層
-- 在身分組清單中的**位置**，並註明「高於 RaidProtect」或「低於 RaidProtect」
+- 在身分組清單中的**位置**，並標示「高於 RaidProtect」或「低於 RaidProtect」
 - **來源**：機器人、整合、加成、訂閱的身分組，或連結身分組
 - **分開顯示**與**可提及**，僅在符合時顯示
 - **危險權限**：其數量，以及該身分組設有權限覆寫的頻道數量
 
 **管理人員另可查看：**
 
-- 資訊卡頂端的**警示**：**設定異常**（RaidProtect 的某個模組使用此身分組，但其位置高於 RaidProtect 的身分組，因此 RaidProtect 無法授予或移除它）、**高於 RaidProtect** 的身分組（RaidProtect 無法處罰擁有此身分組的成員）、**所有人皆可提及**的身分組。
+- 資訊卡頂端的**警示**：
+  - **設定異常**：該身分組用於 RaidProtect 的某個模組，但位階高於 RaidProtect 的身分組，因此 RaidProtect 無法授予或移除它；
+  - 身分組**高於 RaidProtect**：RaidProtect 無法處罰擁有該身分組的成員；
+  - 身分組**所有人皆可提及**。
 - **危險權限**與**其他權限**的詳細內容。
-- **頻道權限覆寫**：前 3 項（授予危險權限的排在最前面），接著是「**檢視全部 N 項權限覆寫**」按鈕，會傳送完整清單。
+- **頻道的權限覆寫**：先列出前 3 項（授予危險權限的排在最前），其餘由「**檢視 N 項權限覆寫**」按鈕送出完整清單。
 - **RaidProtect 的使用情形**：使用此身分組的設定（驗證碼、自動身分組、機器人身分組、監禁、禁言、標籤身分組、在勤身分組、檢舉的信任身分組、忽略的身分組……），每項都附有連結，最多 10 行。
 
-:::info
-`roleinfo` 指令[可使用前綴執行](../guides/prefix.md)（別名 `ri`），僅限在伺服器中使用。與身分組相關的[紀錄](./logs.md#families)附有「**身分組**」按鈕，可開啟此資訊卡，每位成員每分鐘最多開啟 10 次。
-:::
+`roleinfo` 指令也能[用前綴使用](../guides/prefix.md)（別名 `ri`），僅限在伺服器中。與身分組相關的[紀錄](./logs.md#families)有一個「**身分組**」按鈕可開啟此資訊卡，每位成員每分鐘最多開啟 10 次。
 
-## 📺 頻道資訊 {#channel-info}
-
-`/channel info` 指令會顯示頻道的資訊卡：誰能看到它、每個身分組的權限覆寫，以及使用它的 RaidProtect 模組。
-
-使用指令：```/channel info [#channel]```
-
-若未指定頻道，則顯示您使用指令所在頻道的資訊卡。回覆為臨時訊息。和其他 `/channel` 指令一樣，此指令預設需要**管理頻道**權限，且每位成員每分鐘最多 5 張資訊卡。
-
-資訊卡會顯示：
-
-- **頻道的基本資料**：類型（文字、語音、公告、論壇、媒體、舞台、分類或討論串）、所屬分類或上層頻道、建立日期、主題、慢速模式，並依類型顯示成員上限、位元率、地區、標籤、訊息數或討論串的封存狀態。已停用的設定不會顯示。
-- **已封存**、**已鎖定**、**年齡限制**與**與類別同步**，僅在符合時顯示。
-- **存取權**：所有成員皆可見或私人，接著是各身分組的權限覆寫（危險權限以粗體顯示），列出前 3 項，其餘可透過「**檢視全部 N 項權限覆寫**」按鈕查看。成員的權限覆寫只會計數。
-- **警示**：當 RaidProtect 使用此頻道卻無法檢視或在其中發言時顯示**設定異常**，以及當 **@everyone** 在此頻道擁有危險權限時的警示。
-- **RaidProtect 的使用情形**：使用此頻道的設定（驗證碼、紀錄、歡迎、檢舉、HoneyPot、DISCON……），以及進行中的 [`/lock`](./channel-lock.md#lock) 或 [`/slowmode`](./moderation.mdx#slowmode)。
-
-:::info
-您無法檢視的頻道、其他伺服器的頻道和已刪除的頻道都會得到相同的回覆：RaidProtect 不會透露私人頻道的存在。私人討論串僅限管理人員查看。與頻道或討論串相關的[紀錄](./logs.md#families)附有「**頻道**」按鈕，可開啟此資訊卡，每位成員每分鐘最多開啟 10 次。
-:::
-
-## 😀 伺服器表情符號 {#emojis}
+## <BotIcon name="Emoji" />伺服器表情符號 {#emojis}
 
 `/emojis` 指令會顯示表情符號的資訊卡，並設定哪些身分組可以使用它。此指令沿用 Discord 的預設權限**管理表情**，您可以在伺服器的整合設定中調整。回覆為臨時訊息。
 
 ### 表情符號資訊卡 {#emojis-info}
 
-使用指令：```/emojis info (emoji)```
+<Command name="/emojis info (emoji)" />
 
 將 `(emoji)` 替換為伺服器的表情符號（輸入時會提供建議）、其名稱、其 ID，或直接貼上表情符號。資訊卡會顯示：
 
@@ -363,85 +351,140 @@ RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidPro
 - 當表情符號**無法使用**時的警示，原因是伺服器已失去提供其欄位的加成等級。
 - 「**開啟圖片**」與「**管理存取權**」按鈕，後者會開啟 `/emojis roles`。
 
-從其他伺服器貼上的表情符號會得到精簡版資訊卡，Discord 預設表情符號則有其專屬的資訊卡。此指令限制為每位成員每分鐘 5 次；紀錄中的「**表情符號**」按鈕則限制為每分鐘開啟 10 次。
+從其他伺服器貼上的表情符號只會得到精簡的資訊卡，Discord 的預設表情符號則有專屬的資訊卡。每位成員每分鐘最多使用此指令 5 次。
 
-### 表情符號的身分組 {#emojis-roles}
+與表情符號相關的[紀錄](./logs.md#families)有一個「**表情符號**」按鈕可開啟其資訊卡，每位成員每分鐘最多開啟 10 次。
 
-使用指令：```/emojis roles (emoji)```
+### 將表情符號限定給特定身分組 {#emojis-roles}
 
-Discord 允許將自訂表情符號保留給特定身分組，但沒有提供設定的介面。透過 `/emojis roles`：
+Discord 允許將自訂表情符號限定給特定身分組，但沒有提供操作畫面。這個指令為您開啟一個。
+
+<Command name="/emojis roles (emoji)" />
 
 1. 在「**可使用者**」中，選擇「**僅限這些身分組**」或「**除這些身分組外所有人**」。
 2. 選擇身分組。
 3. 點擊「**儲存**」，選擇一有變更此按鈕就會啟用。
 
-選擇「**除這些身分組外所有人**」時，RaidProtect 會把存取權授予伺服器的其他所有身分組：同時擁有其他身分組的成員會保有存取權，而沒有任何身分組的成員則會失去存取權。若未選擇任何身分組，所有人都可以使用此表情符號。此指令限制為每位成員每分鐘 5 次，儲存則限制為每分鐘 3 次。
+選擇「**除這些身分組外所有人**」時，RaidProtect 會讓伺服器上所有其他身分組都能使用：同時擁有其他身分組的成員仍可使用，沒有任何身分組的成員則無法使用。若未選擇任何身分組，所有人都能使用該表情符號。
+
+此指令每位成員每分鐘最多使用 5 次，儲存每分鐘最多 3 次。
 
 :::info
-您需要**管理表情**權限，RaidProtect 也是如此。由整合管理的表情符號（例如 Twitch）無法被保留：Discord 不允許。與表情符號相關的[紀錄](./logs.md#families)附有「**表情符號**」按鈕，可開啟其資訊卡。
+您需要**管理表情**權限，RaidProtect 也需要。由整合管理的表情符號（例如 Twitch）無法限定身分組：Discord 不允許。
 :::
 
-## ⚖️ Discord 處罰 {#discord-sanctions}
+## <BotIcon name="Info" />伺服器資訊 {#serverinfo}
 
-`/discord-sanctions` 指令讓您依據[歐盟法規](https://transparency.dsa.ec.europa.eu/)，查看 **Discord 對某位使用者發出的處罰**。
+您所在伺服器的資訊卡：名稱、擁有者、建立日期、成員數、加成等級、已啟用的功能等。
 
-使用指令：```/discord-sanctions [@user]```
+<Command name="/serverinfo" />
 
-將 `[@user]` 替換為想要的提及或 ID。也可以在個人檔案上按右鍵，透過 **`應用程式`** 再選擇 **`Discord 處罰`** 來使用此指令。若未指定使用者，則會顯示 Discord 最近 7 天的全球安全統計（「**類別**」、「**偵測**」與「**處置**」分頁）。
+`serverinfo` 指令也能[用前綴使用](../guides/prefix.md)（別名 `ginfo`）。它只能在已安裝 RaidProtect 的伺服器上使用。
 
-### 📋 顯示的資訊 {#displayed-sanctions}
+## <BotIcon name="Invite" />邀請資訊 {#inviteinfo}
 
-- **處罰類型**：
+合作夥伴、廣告，或私訊收到的連結？點擊之前先分析這個邀請。
 
-| **處罰**                                 | **表情符號**                                                                                                           | **意義**                                                          |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `CONTENT_DELETED`                        | <Icon src="/img/icons/ContentDeleted.svg" alt="icon ContentDeleted" title=":iconTrash:"/>                              | 使用者發布的內容已被刪除。                                        |
-| `RESTRICTED`                             | <Icon src="/img/icons/AccountRestricted.svg" alt="icon AccountRestricted" title=":iconRestricted:"/>                   | 使用者帳號已被限制。                                              |
-| `ACCOUNT_SUSPENDED`                      | <Icon src="/img/icons/AccountSuspended.svg" alt="icon AccountSuspended" title=":iconSuspended:"/>                      | 使用者帳號已被暫停。                                              |
-| `ACCOUNT_TERMINATED`                     | <Icon src="/img/icons/AccountTerminated.svg" alt="icon AccountTerminated" title=":iconTerminated:"/>                   | 使用者帳號已被刪除。                                              |
+<Command name="/inviteinfo (invite)" />
 
-- **發出日期**
-- **內容類型**
-- **處罰旗標**：
+將 `(invite)` 替換為邀請的代碼或連結（例如 `discord.gg/raidprotect`）。
 
-| **旗標**                                 | **表情符號**                                                                                                           | **意義**                                                          |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `ILLEGAL_CONTENT`                        | <Icon src="/img/icons/IllegalContent.svg" alt="icon IllegalContent" title=":iconIllegal:"/>                            | 因非法內容而施加的處罰。                                          |
-| `AUTOMATED_DETECTION`                    | <Icon src="/img/icons/AutomatedDetection.svg" alt="icon AutomatedDetection" title=":iconBots:"/>                       | 透過自動偵測而施加的處罰。                                        |
+對於伺服器邀請，我們會顯示：
 
-<SeparatedBox>
-<Tabs>
-  <TabItem value="reports-found" label="找到報告" default>
+- **伺服器**：名稱、徽章與標籤、ID、成員數與線上成員數、驗證等級、加成等級與加成次數。
+- **邀請**：目的地頻道（文字、語音或會議）、建立者、使用次數、到期日期、加入時授予的角色。
+- 伺服器所強調的**主題與遊戲**（遊戲可點擊）。
+- **活躍度概況**：高峰與低谷時段、規律性。
+- 一個「**加入伺服器**」按鈕。
 
-![Discord 處罰的截圖](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-found.webp)
+好友邀請、私人群組邀請、活動邀請與直播邀請也能被辨識。若是您自己伺服器的邀請，請參閱 [`/invites`](./invites.md)。
 
-  </TabItem>
-  <TabItem value="reports-not-found" label="找不到報告">
+在伺服器中，回覆為臨時訊息。若您將 RaidProtect 新增到您的 Discord 帳號，也可以在私訊與私人群組中使用 `/inviteinfo`：此時回覆會顯示在對話中。`inviteinfo` 指令可以[用前綴使用](../guides/prefix.md)（別名 `ii`）。
 
-![找不到 Discord 處罰的截圖](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-ds-report-not-found.webp)
+## <BotIcon name="Time" />訊息快取 {#message-cache}
 
-  </TabItem>
-</Tabs>
-</SeparatedBox>
+要找回被刪除的訊息，RaidProtect 必須在刪除前就保留了它。因此快取會把**近期訊息保存在記憶體中**，絕不寫入資料庫：免費版保存 **30 分鐘**，<PremiumTag /> 則為 **24 小時**。沒有快取，[`/snipe`](./moderation.mdx#snipe) 指令與 `/modview` 的 snipe 部分就找不到任何訊息。
 
-:::note
-此指令可查看 2024 年 8 月 22 日至 2025 年 8 月 14 日之間發出的報告。這些資訊直接由 Discord 提供，RaidProtect **無法修改**。
-:::
+1. 使用 [`/settings` 指令](../setup.md#settings)。
+2. 開啟「**工具**」分頁。
+3. 點擊「**訊息快取**」旁的「**啟用**」。
+
+<Settings start="home:utilities" />
+
+快取**預設為停用**。當 [Antispam](./anti-spam.mdx) 或[檢舉](./reports.md)處於啟用狀態時，它會自動啟用且無法關閉：這些功能需要讀取訊息。此時按鈕會呈現灰色。
+
+## <BotIcon name="Display" />資訊面板 {#display}
+
+<FeatureCard icon="Display" to="/docs/features/display">
+
+在您的頻道發布附按鈕的面板：`/display public` 給成員，`/display staff` 給您的團隊。
+
+</FeatureCard>
+
+## <BotIcon name="Key" />您在此伺服器上的資料 {#privacy}
+
+任何成員都能查看 RaidProtect 在伺服器上保留了什麼。回覆只有您看得到。
+
+<Command name="/privacy" />
+
+- **一律保留**：在 `/settings` 中選擇的設定（只要 RaidProtect 在伺服器上就會保留），以及用於管理紀錄的處罰（成員、管理人員、原因與日期）。
+- **依您的設定而定**：
+  - 訊息：若啟用了 Antispam、檢舉或[訊息快取](#message-cache)，保存 30 分鐘（Premium 為 24 小時），存放於記憶體，絕不寫入資料庫；
+  - 檢舉（作者、原因與被檢舉訊息的副本），若已啟用。
+
+回覆會連結到我們的隱私權政策，其中詳列了保留期限、共享方式與您的權利。
+
+## <BotIcon name="Support" />提供意見 {#feedback}
+
+直接在 Discord 分享意見、建議或錯誤，不必加入支援伺服器。
+
+<Command name="/feedback" />
+
+此指令也能在與 RaidProtect 的私訊中使用。選擇回饋類型，然後填寫彈出的視窗：
+
+- **建議**：我們會將您導向建議頁面。
+- **回報錯誤**：選擇類別（Antispam、防突襲、驗證碼、處罰、身份驗證管理器、設定、指令、紀錄、其他），您的回報會轉交給我們的團隊。
+- **一般回饋**：以 1 到 5 分評價您的使用體驗。
+- **好評**。
+
+## <BotIcon name="Activity" />RaidProtect 首頁 {#activity-home}
+
+RaidProtect 的「**Launch**」按鈕會在 Discord Activity 中開啟 **RaidProtect 首頁**。它可以在您的伺服器上、與機器人的私訊中，以及從新增到您 Discord 帳號的 RaidProtect 使用。不會在頻道中發布任何內容。
+
+- **示範**：我們的防護實際運作的畫面，位於迷你的 Discord 頻道中（Antispam、防突襲、驗證碼，以及 [HoneyPot](./honeypot.md) 的陷阱頻道）。
+- **小遊戲**：防火牆（保護您的伺服器圖示，抵禦一波波機器人）、Snek、Ban Hammer 與快速分類。
+- **排行榜**：每款遊戲都有您伺服器與所有伺服器的前十名玩家，並顯示您的名次。
 
 ## 常見問題 {#faq}
 
+### 如何踢出 Discord 伺服器中不活躍的成員？
+
+使用 `/prune`，選擇 1 到 30 天的不活躍期間，再選擇要包含或排除的身分組。RaidProtect 會在要求您確認前，先顯示受影響的成員數量。
+
+### 誰能使用 `/prune`？
+
+預設僅限管理員。在任何踢出動作之前，預覽會顯示受影響的成員數量。
+
+### 如何在 Discord 上複製分類？
+
+Discord 做不到，但 RaidProtect 可以：使用 `/channel duplicate`，帶上分類的提及或 [ID](../guides/id.mdx)。它的名稱、權限與設定都會被複製。
+
+### 如何刪除 Discord 頻道中的所有訊息？
+
+使用 `/channel clear`：頻道會被刪除並依原樣重建，但不含訊息。此動作無法復原，頻道的 Webhook 也會一併遺失。若只想刪除部分訊息，請使用 [`/clear`](./moderation.mdx#clear)。
+
+### 如何查看 Discord 帳號的建立日期？
+
+使用 `/userinfo`，帶上帳號的提及或 [ID](../guides/id.mdx)。資訊卡會顯示建立日期，若對方是您伺服器的成員，也會顯示加入日期。
+
 ### 為什麼 `/snipe` 找不到任何訊息？
 
-`/snipe` 會讀取在記憶體中保留的訊息，時間為 30 分鐘（[Premium](/zh-TW/premium) 為 24 小時）。請在 `/settings` 的「工具」分頁中啟用[訊息快取](#message-cache)，或啟用 Antispam 或檢舉，它們會自動啟用快取。
+`/snipe` 讀取保存在記憶體中 30 分鐘（[Premium](/premium) 為 24 小時）的訊息。請在 `/settings` 的「工具」分頁啟用[訊息快取](#message-cache)，或啟用 Antispam 或檢舉，它們會自動啟用快取。
 
-### 如何在加入伺服器前確認 Discord 邀請？
+### 如何在加入前檢查 Discord 邀請？
 
 使用 `/inviteinfo` 並帶上邀請的代碼或連結：我們會顯示伺服器、其建立者、活躍度，以及加入時授予的角色。
 
 ### RaidProtect 在我的伺服器上保留了什麼？
 
-`/privacy` 指令有詳細說明：設定與處罰會永久保留，並依您的設定保留記憶體中的訊息（30 分鐘，Premium 為 24 小時）與檢舉。
-
-### 誰可以使用 `/prune`？
-
-預設僅限管理員。在任何踢出動作之前，預覽會顯示受影響的成員數量。
+`/privacy` 指令會詳細說明：設定與處罰會永久保留，並依您的設定保留記憶體中的訊息（30 分鐘，Premium 為 24 小時）與檢舉。

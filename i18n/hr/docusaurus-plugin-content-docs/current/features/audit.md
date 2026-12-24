@@ -1,67 +1,64 @@
 ---
-title: Sigurnosna revizija
-description: "RaidProtectova naredba /audit analizira sigurnost vašeg Discord poslužitelja, otkriva propuste u podešavanju i nudi njihov ispravak jednim klikom."
+title: "Sigurnosna revizija Discord poslužitelja: provjera"
+sidebar_label: Revizija
+description: "Provjerite sigurnost svog Discord poslužitelja naredbom /audit: ocjena od 100, popis propusta i gumb koji većinu ispravlja."
 ---
 
 import AuditMockup from '@site/src/components/DiscordMessage/mockups/audit';
 
+Jedno suvišno dopuštenje za `@everyone` ili [nezaštićena administratorska uloga](/learn/least-privilege) dovoljni su da ugroze Discord poslužitelj, a takvi se propusti lako previde. **Sigurnosna revizija** RaidProtecta analizira konfiguraciju Vašeg poslužitelja, navodi propuste i nudi da većinu ispravite jednim klikom.
+
 <AuditMockup />
 
-Naredba `/audit` analizira podešavanje vašeg Discord poslužitelja i otkriva sigurnosne propuste: pretjerano popustljiva dopuštenja, nedovoljnu razinu provjere, [nezaštićene administratorske uloge](/hr/learn/least-privilege) itd. Zatim nudi ispravak većine problema jednim klikom.
+<InBrief>
 
-Upotrijebite naredbu: ```/audit```
+- <BotIcon name="Search" />**Čemu služi:** pronalazi opasne postavke poslužitelja i ispravlja ih.
+- <BotIcon name="TrendingUp" />**Rezultat:** ocjena od 100 i razred, od S do E.
+- <BotIcon name="SupportsCommand" />**Naredba:** `/audit`
 
-:::info
-Naredba je rezervirana za članove s dopuštenjem `Administrator`. Izvještaj vidite samo vi (privremeni odgovor).
-:::
+</InBrief>
 
-## ❓ Kako radi revizija {#working}
+## <BotIcon name="Search" />Pokretanje sigurnosne revizije {#working}
 
-RaidProtect vašem poslužitelju dodjeljuje **ukupni rezultat od 100**, uz ocjenu (od **S** do **E**) i procjenu: **Izvrsno** (90 i više), **Dobro** (70 i više), **Treba poboljšati** (40 i više) ili **Kritično** (manje od 40).
+<Command name="/audit" />
 
-Izvještaj je podijeljen u tri kategorije, svaka sa svojim rezultatom:
+Izvještaj vidite samo Vi (privremeni odgovor). RaidProtect Vašem poslužitelju dodjeljuje **ukupnu ocjenu od 100**, uz razred (od **S** do **E**) i procjenu:
 
-- **Konfiguracija poslužitelja**
-- **Uloge**
-- **Kanali**
+| Ocjena | Procjena |
+|---|---|
+| 90 i više | **Izvrsno** |
+| 70 i više | **Dobro** |
+| 40 i više | **Treba poboljšati** |
+| Manje od 40 | **Kritično** |
 
-Kliknite gumb „**Detalji**“ neke kategorije kako biste vidjeli rezultat svake provjere, a zatim „**Natrag**“ za povratak na izvještaj. Gumb „**Osvježi**“ ponovno pokreće analizu nakon vaših izmjena.
+Izvještaj je podijeljen u tri kategorije, svaka sa svojom ocjenom: **Konfiguracija poslužitelja**, **Uloge** i **Kanali**.
+
+- „**Detalji**“ prikazuje rezultat svake provjere u kategoriji.
+- „**Natrag**“ vraća na izvještaj.
+- „**Osvježi**“ ponovno pokreće analizu nakon Vaših izmjena.
 
 ### Provedene provjere {#checks}
 
-| Kategorija | Provjera |
-|---|---|
-| Konfiguracija poslužitelja | **Razina provjere** |
-| Konfiguracija poslužitelja | **Filtar eksplicitnog sadržaja** |
-| Konfiguracija poslužitelja | **Dvofaktorska autentifikacija (2FA) za moderaciju** |
-| Konfiguracija poslužitelja | **Zadane obavijesti** |
-| Konfiguracija poslužitelja | **Upozorenja o raidu** |
-| Konfiguracija poslužitelja | **DM Lock (javni poslužitelj)** * |
-| Konfiguracija poslužitelja | **Broj botova** * |
-| Uloge | **Dopuštenja uloge @everyone** |
-| Uloge | **Uloge koje si članovi sami dodjeljuju** |
-| Uloge | **Uloge koje dodjeljuju pozivnice** |
-| Uloge | **Administratorske uloge** |
-| Uloge | **Botovi administratori** * |
-| Kanali | **Dopuštenja kanala za @everyone** |
-| Kanali | **Suvišna dopuštenja kanala** |
-| Kanali | **Odobrenja govora za uloge tima** * |
-| Kanali | **Stari webhookovi** * |
+**Informativne** provjere pojavljuju se u izvještaju, ali ne utječu na ocjenu.
 
-Provjere označene s `*` su **informativne**: pojavljuju se u izvještaju, ali ne utječu na rezultat. **DM Lock (javni poslužitelj)** pojavljuje se samo na poslužiteljima zajednice ili javnim poslužiteljima.
+| Kategorija | Ulaze u ocjenu | Informativne |
+|---|---|---|
+| **Konfiguracija poslužitelja** | Razina provjere, filtar eksplicitnog sadržaja, dvofaktorska autentifikacija (2FA) za moderaciju, zadane obavijesti, upozorenja o raidu | DM Lock (javni poslužitelj), broj botova |
+| **Uloge** | Dopuštenja uloge `@everyone`, uloge koje se mogu samostalno dodijeliti, uloge dodijeljene pozivnicama, administratorske uloge | Administratorski botovi |
+| **Kanali** | Dopuštenja kanala za `@everyone`, suvišna dopuštenja kanala | Dopuštenja za govor uloga tima, stari webhookovi |
 
 Nekoliko pojašnjenja o tim provjerama:
 
-- **Uloge koje si članovi sami dodjeljuju:** riječ je o ulogama koje član dobiva bez moderatora, uz njihov izvor: Discordov doček, [automatska uloga](./onboarding.md#autorole) RaidProtecta, boost, pretplata, integracija ili povezana uloga.
-- **Odobrenja govora za uloge tima:** uloga koja nosi dopuštenje moderacije i koja na nekim kanalima ima odobrenja govora (pisanje, govor…) koja su već pokrivena drugdje. Zadržavamo ih jer ostavljaju riječ timu tijekom [`/lock`](./channel-lock.md) ili na razini 1 [DISCON-a](./discon.md). Samo provjerite je li svaka navedena uloga doista uloga tima: ako nije, izmiče zaključavanjima.
+- **DM Lock (javni poslužitelj):** pojavljuje se samo na poslužiteljima zajednice ili javnim poslužiteljima.
+- **Uloge koje se mogu samostalno dodijeliti:** uloge koje član dobiva bez moderatora. Izvještaj navodi njihov izvor: Discordov doček, [automatska uloga](./onboarding.md#autorole) RaidProtecta, boost, pretplata, integracija ili povezana uloga.
+- **Dopuštenja za govor uloga tima:** uloga s moderatorskim dopuštenjem koja na nekim kanalima ima dopuštenja za govor (pisanje, govorenje…) koja su već pokrivena drugdje. Zadržavamo ih jer timu ostavljaju riječ tijekom [`/lock`](./channel-lock.md) ili na razini 1 [DISCON-a](./discon.md). Provjerite je li svaka navedena uloga doista uloga tima: u suprotnom izmiče zaključavanjima.
 
-Ako RaidProtectu nedostaju dopuštenja za ispravan rad, uz rezultat se prikazuje posebno upozorenje. Provjera koja traži nedostajuće dopuštenje (na primjer Upravljanje webhookovima) označava se kao neprocijenjena.
+### Kad revizija ne vidi sve {#incomplete}
 
-:::info
-Ako RaidProtect ne vidi neke kanale vašeg poslužitelja, izvještaj prikazuje okvir „**Nepotpuna analiza**“: ti kanali se ne analiziraju, a rezultat se odnosi samo na ostalo.
-:::
+- **Nedostaje dopuštenje:** ako RaidProtectu za ispravan rad nedostaju dopuštenja, uz ocjenu se prikazuje upozorenje. Provjera koja traži dopuštenje koje nedostaje (na primjer Upravljanje webhookovima) označava se kao neprocijenjena.
+- **Nevidljiv kanal:** ako RaidProtect ne vidi neke kanale, izvještaj prikazuje okvir „**Nepotpuna analiza**“. Ti kanali nisu analizirani, a ocjena se odnosi samo na ostatak.
 
-## 🔧 Ispravak propusta jednim klikom {#fix}
+## <BotIcon name="Custom" />Ispravljanje propusta jednim klikom {#fix}
 
 Provjere koje se mogu automatski ispraviti prikazuju gumb „**Ispravi**“:
 
@@ -70,7 +67,7 @@ Provjere koje se mogu automatski ispraviti prikazuju gumb „**Ispravi**“:
 | Razina provjere | Postavlja razinu provjere poslužitelja na **Srednja** („Srednja“ ili viša je prihvaćena, „Niska“ daje upozorenje, „Nema“ neuspjeh) |
 | Filtar eksplicitnog sadržaja | Uključuje filtar za **sve članove** |
 | Zadane obavijesti | Postavlja zadane obavijesti na **samo @spominjanja** |
-| Dopuštenja uloge @everyone | Uklanja osjetljiva dopuštenja uloge @everyone |
+| Dopuštenja uloge `@everyone` | Uklanja osjetljiva dopuštenja uloge `@everyone` |
 | Suvišna dopuštenja kanala | Otvara popis kanala za čišćenje, zatim „**Ispravi sve**“ |
 
 Za **administratorske uloge** ne postoji automatski ispravak: revizija vam nudi da ih zaštitite gumbima „**Uključi**“ ili „**Uključi sve**“, koji ih dodaju u [Authentication Manager](./authentication-manager.mdx).
@@ -81,7 +78,7 @@ Za primjenu ispravaka RaidProtect mora imati dopuštenja `Upravljanje poslužite
 
 ### Suvišna dopuštenja kanala {#redundant}
 
-Dopuštenje kanala je **suvišno** kad ništa ne mijenja: već je odobreno na razini poslužitelja, već ga odobrava dopuštenje @everyone kanala ili je riječ o uskrati bez učinka. Tada ga treba izmijeniti na više mjesta da bi doista djelovalo, što stvara slijepe točke.
+Dopuštenje kanala **suvišno** je kad ništa ne mijenja: već je dodijeljeno na razini poslužitelja, već ga daje dopuštenje `@everyone` tog kanala ili je riječ o zabrani bez učinka. Kad ga jednom poželite promijeniti, treba ga izmijeniti na više mjesta da bi doista djelovalo, a lako je zaboraviti neko od njih.
 
 Popis po kanalima detaljno navodi svako dopuštenje i razlog zašto je suvišno:
 
@@ -91,19 +88,39 @@ Popis po kanalima detaljno navodi svako dopuštenje i razlog zašto je suvišno:
 
 Analiza uzima u obzir zaključavanja u tijeku, putem [`/lock`](./channel-lock.md) ili [DISCON-a](./discon.md).
 
-## ✅ Odbacivanje namjernog upozorenja {#ignore}
+## <BotIcon name="Success" />Zanemarivanje namjernog upozorenja {#ignore}
 
-Neka upozorenja odgovaraju svjesnim odlukama: pouzdana administratorska uloga, dopuštenje namjerno ostavljeno za `@everyone` itd. Gumb „**Označi kao u redu**“, dostupan u detaljima kategorije, omogućuje odabir stavke, a zatim njezino „**Zanemari**“.
+Neka upozorenja odgovaraju svjesnim odlukama: pouzdana administratorska uloga, dopuštenje namjerno ostavljeno za `@everyone` i slično.
 
-Zanemareno upozorenje nestaje iz izvještaja i više ne utječe na vaš rezultat. U svakom trenutku možete pogledati popis zanemarenih stavki (gumb „**Zanemarene stavke**“) i vratiti bilo koju od njih s „**Vrati**“ ili „**Vrati sve**“.
+1. Otvorite „**Detalje**“ kategorije.
+2. Kliknite „**Označi kao u redu**“.
+3. Odaberite stavku, zatim „**Zanemari**“.
+
+Zanemareno upozorenje nestaje iz izvještaja i više ne utječe na ocjenu. Gumb „**Zanemarene stavke**“ u svakom trenutku prikazuje njihov popis: „**Vrati**“ vraća jednu u analizu, „**Vrati sve**“ vraća sve.
 
 ## Često postavljana pitanja {#faq}
 
-### Zašto je razina provjere „Srednja“ dovoljna?
+### Kako saznati je li moj Discord poslužitelj dobro zaštićen?
+
+Pokrenite RaidProtectovu naredbu `/audit`. Ona provjerava konfiguraciju poslužitelja, uloge i kanale te daje ocjenu od 100: od 90 je izvrsna, ispod 40 je kritična. Potrebno je dopuštenje `Administrator`.
+
+### Kako zaštititi Discord poslužitelj?
+
+Počnite s onim što revizija provjerava: razina provjere „**Srednja**“ ili viša, filtar eksplicitnog sadržaja uključen za sve članove, dvofaktorska autentifikacija obavezna za moderaciju i nijedno osjetljivo dopuštenje za `@everyone`. Zatim zaštitite svoje administratorske uloge s pomoću [Authentication Managera](./authentication-manager.mdx).
+
+### Koja dopuštenja treba oduzeti ulozi `@everyone` na Discordu?
+
+Sva koja služe za upravljanje ili moderaciju, jer ih koristi svaki član poslužitelja: Administrator, Upravljanje poslužiteljem, Upravljanje ulogama, Upravljanje kanalima, Upravljanje webhookovima, Upravljanje porukama, Upravljanje nitima, Upravljanje nadimcima, Upravljanje izrazima, Upravljanje događajima, Banovanje članova, Izbacivanje članova, Stavljanje članova na timeout, Pregled zapisnika revizije i Spominjanje `@everyone`. To je načelo [najmanjih ovlasti](/learn/least-privilege). Revizija ih pronalazi u provjeri „**Dopuštenja uloge `@everyone`**“, a gumb „**Ispravi**“ ih uklanja. Provjerava i dopuštenja koja su `@everyone` dodijeljena kanal po kanal.
+
+### Zašto revizija prikazuje „Nepotpuna analiza“?
+
+RaidProtect ne vidi neke kanale Vašeg poslužitelja. Oni nisu analizirani, a ocjena se odnosi samo na ostatak. Dajte RaidProtectu pristup tim kanalima, zatim kliknite „**Osvježi**“.
+
+### Zašto je dovoljna razina provjere „Srednja“?
 
 Razina „Srednja“ već odbija račune stvorene prije manje od 5 minuta, što blokira većinu jednokratnih računa. Zato je to razina koju primjenjuje gumb „**Ispravi**“.
 
-### Zašto revizija ne uklanja dopuštenja kanala mojih administratorskih uloga?
+### Zašto revizija ne uklanja dopuštenja kanala mojim administratorskim ulogama?
 
 Discord zanemaruje dopuštenja kanala uloge koja ima Administratora. Navodimo ih zasebno i ne uklanjamo: ponovno će djelovati ako ta uloga izgubi Administratora.
 

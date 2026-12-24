@@ -1,58 +1,75 @@
 ---
-title: Bloqueo de acceso
-description: "El Bloqueo de acceso de RaidProtect cierra de forma duradera las nuevas llegadas a tu servidor de Discord, más allá del límite nativo de 24 horas de Discord."
+title: "Cerrar un servidor de Discord a nuevos miembros"
+sidebar_label: Bloqueo de acceso
+description: "Cierra tu servidor de Discord a los nuevos miembros todo el tiempo que quieras con /joinlock, sin el límite de 24 horas que impone Discord."
 ---
 
 import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
 
 {/* <JoinLockMockup /> : oculta por el momento */}
 
-La función **Bloqueo de acceso** (o join lock) de RaidProtect cierra el acceso a las nuevas llegadas al servidor hasta que la desactives, superando así la limitación nativa de Discord que solo permite este bloqueo durante 24 horas mediante la acción de ciberseguridad “Pausar las llegadas”.
+Discord permite pausar las llegadas, pero solo durante 24 horas: después hay que volver a hacerlo a mano. El **Bloqueo de acceso** (o join lock) de RaidProtect cierra tu servidor de Discord a los nuevos miembros hasta que lo desactives.
 
-## 🚦 Casos de uso y recomendaciones {#recommendations}
+<InBrief>
 
-- **Servidores privados y cerrados:** El Bloqueo de acceso está especialmente recomendado para los servidores que deben permanecer privados y no desean ninguna nueva llegada (servidores de empresa, equipos restringidos, grupos privados).
-- **Servidores de staff:** Para los servidores dedicados al equipo de moderación o de administración, donde solo los miembros autorizados deben tener acceso.
-- **Servidores de empresa o profesionales:** Para las organizaciones que usan Discord de forma interna y quieren garantizar que solo los empleados actuales puedan acceder al servidor.
-- **Comunidades de tamaño limitado:** Para los servidores que han alcanzado el tamaño máximo deseado y ya no quieren aceptar nuevos miembros de forma permanente.
+- <BotIcon name="Block" />**Para qué sirve:** no dejar entrar a nadie, durante un tiempo ilimitado.
+- <BotIcon name="Time" />**Por defecto:** desactivado, solo se activa a mano.
+- <BotIcon name="SupportsCommand" />**El comando:** `/joinlock`
 
-## ❓ Cómo funciona el Bloqueo de acceso {#working}
+</InBrief>
 
-Mientras el Bloqueo de acceso esté activo, RaidProtect aplica a los recién llegados la [acción durante el raid](./raid-mode.md#action) que hayas elegido para el Auto RaidMode. A diferencia de la función nativa de Discord que requiere una renovación manual cada 24 horas, el bloqueo dura sin intervención hasta que lo desactives.
+## <BotIcon name="User" />¿Cuándo cerrar tu servidor? {#recommendations}
 
-| Acción durante el raid | Efecto del Bloqueo de acceso |
-|---|---|
-| “**Bloquear las invitaciones**” (por defecto) | Las invitaciones del servidor se desactivan: nadie nuevo entra. |
-| “**Expulsar a quienes llegan**” ([Premium](/es/premium)) | Cada recién llegado es expulsado y recibe un mensaje privado que le indica que las llegadas están cerradas. |
-| “**Enviar al captcha**” | Los recién llegados **pueden entrar tras resolver el [captcha](./captcha.md)**: el servidor no queda por tanto cerrado. |
-| “**Captcha congelado durante el raid**” | Los recién llegados esperan tras el captcha mientras el Bloqueo de acceso esté activo. |
+- **Servidor privado:** un grupo privado o un equipo reducido que no espera nuevas llegadas.
+- **Servidor de staff:** solo los miembros ya autorizados del equipo de moderación o administración deben tener acceso.
+- **Servidor de empresa:** usas Discord internamente y solo los empleados actuales deben acceder al servidor.
+- **Comunidad de tamaño limitado:** el servidor ha alcanzado el tamaño que querías.
+
+Para detener una oleada de cuentas durante unos minutos o unas horas, usa mejor el [modo raid](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />¿Cómo funciona? {#working}
+
+El Bloqueo de acceso aplica a los recién llegados la [acción durante el raid](./raid-mode.md#action) que hayas elegido para el Auto RaidMode. Es esa acción, por tanto, la que decide si el servidor está realmente cerrado:
+
+| Acción durante el raid | Qué les pasa a los nuevos miembros | ¿Servidor cerrado? |
+|---|---|---|
+| “**Bloquear las invitaciones**” (por defecto) | Las invitaciones del servidor se desactivan y nadie entra. | Sí |
+| “**Expulsar a quienes llegan**” <PremiumTag /> | Cada recién llegado es expulsado y recibe un mensaje privado que le indica que las llegadas están cerradas. | Sí |
+| “**Captcha congelado durante el raid**” | Los recién llegados esperan tras el captcha mientras el Bloqueo de acceso esté activo. | Sí |
+| “**Enviar al captcha**” | Los recién llegados **entran tras resolver el [captcha](./captcha.md)**. | No |
+
+Los miembros que ya están no notan ninguna diferencia. El [mensaje de bienvenida](./onboarding.md#welcome-message) se pausa mientras el Bloqueo de acceso esté activo.
 
 :::warning
-Para un servidor que debe permanecer realmente cerrado, elige “**Bloquear las invitaciones**”, “**Expulsar a quienes llegan**” o “**Captcha congelado durante el raid**”. Con “**Enviar al captcha**”, el Bloqueo de acceso se limita a imponer el captcha a los recién llegados.
-:::
-:::info
-Los miembros que ya están presentes en el servidor permanecen activos y pueden seguir usando el servidor normalmente. El [mensaje de bienvenida](./onboarding.md#welcome-message) se calla mientras el Bloqueo de acceso esté activo.
-:::
-:::warning
-Con la acción “**Bloquear las invitaciones**”, las funciones comunitarias de Discord son indispensables para el Bloqueo de acceso. [Sigue nuestra guía para verificar la activación de la comunidad en tu servidor.](../guides/community.md) Las demás acciones funcionan sin la comunidad.
+“**Bloquear las invitaciones**” requiere las funciones de comunidad de Discord. [Comprueba que la comunidad está activada en tu servidor.](../guides/community.md) Las demás acciones funcionan sin ella.
 :::
 
-## 🚩 Configuración del Bloqueo de acceso {#config}
+## <BotIcon name="Settings" />Activar o desactivar el Bloqueo de acceso {#config}
 
-Usa el comando: ```/joinlock [status]```
+<Command name="/joinlock [status]" />
 
-- Sin opción, el comando muestra el estado del Bloqueo de acceso con un botón “**Activar**” o “**Desactivar**”.
-- Reemplaza `[status]` con **True** para activarlo o **False** para desactivarlo directamente.
+- **Sin opción**, el comando muestra el estado del Bloqueo de acceso, con un botón “**Activar**” o “**Desactivar**”.
+- **`[status]`**: `True` para activarlo y `False` para desactivarlo directamente.
 
 ![Captura de pantalla del comando /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
 
-El comando requiere el permiso **Gestionar servidor**, y se publica un mensaje en el canal de logs con cada cambio de estado.
+Se publica un mensaje en el canal de logs en cada cambio de estado. El comando también se [puede usar con prefijo](../guides/prefix.md).
+
+Para cambiar lo que les pasa a los nuevos miembros: <SettingsPath to={['Llegadas', 'Auto RaidMode', 'Acción durante el raid']} />
 
 :::info
-El comando `joinlock` es [utilizable mediante prefijo](../guides/prefix.md). Mientras el Bloqueo de acceso esté activo, el [comando `/raidmode`](./raid-mode.md#enable) no está disponible: desactiva primero el Bloqueo de acceso.
+Mientras el Bloqueo de acceso esté activo, el [comando `/raidmode`](./raid-mode.md#enable) no está disponible: desactiva primero el Bloqueo de acceso.
 :::
 
 ## Preguntas frecuentes {#faq}
+
+### ¿Cómo impedir que entren nuevos miembros en un servidor de Discord?
+
+Haz `/joinlock` y haz clic en “**Activar**”. Por defecto, las invitaciones del servidor se desactivan y nadie más puede entrar. Necesitas el permiso “**Gestionar servidor**”.
+
+### ¿Cuánto tiempo se puede cerrar un servidor de Discord?
+
+Todo el que quieras. La acción de seguridad de Discord se detiene a las 24 horas; el Bloqueo de acceso sigue activo hasta que lo desactives, sin renovarlo.
 
 ### ¿Qué diferencia hay con el modo raid?
 

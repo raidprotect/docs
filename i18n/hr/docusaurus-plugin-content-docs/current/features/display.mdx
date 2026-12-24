@@ -1,47 +1,57 @@
 ---
-title: Informativne ploče
-description: "RaidProtectova naredba /display izrađuje i upravlja javnim informativnim pločama i pločama namijenjenima samo osoblju na Vašem Discord poslužitelju."
+title: "Informativne ploče na Discordu za Vaše članove"
+sidebar_label: Informativne ploče
+description: "Objavite na svom Discord poslužitelju ploče koje članovima objašnjavaju privatne poruke, sankcije i prijave, te druge ploče za osoblje."
 ---
 
 import DisplayMockup from '@site/src/components/DiscordMessage/mockups/display';
 
+Zašto su privatne poruke zatvorene? Gdje vidjeti svoje sankcije? Kako nekoga prijaviti? **Informativna ploča** odgovara na ta pitanja u kanalu Vašeg Discord poslužitelja, s gumbima za trenutačnu radnju. Izrađujete je naredbom `/display`, a RaidProtect je objavljuje.
+
 <DisplayMockup />
 
-Naredba `/display` omogućuje Vam izradu informativnih ploča koje RaidProtect objavljuje na Vašem poslužitelju i upravljanje njima. Ima dva dijela:
+<InBrief>
 
-- `/display public`: ploče za Vaše članove (zatvaranje privatnih poruka, sankcije, prijavljivanje…).
-- `/display staff`: ploče rezervirane za Vaš tim ([DISCON](./discon.md), preuzimanje uloge, dokumentacija, stupanje na dužnost).
+- <BotIcon name="DisplayWhite" />**Čemu služi:** obavještava članove u kanalu ili timu daje gumbe za rad.
+- <BotIcon name="Settings" />**Naredbe:** `/display public` i `/display staff`
 
-Koristite naredbu: ```/display public``` ili ```/display staff```
+</InBrief>
 
-:::info
-Obje podnaredbe zahtijevaju dopuštenje „**Upravljanje poslužiteljem**”.
-:::
+## <BotIcon name="DisplayWhite" />Kako ploče rade? {#working}
 
-## ❓ Kako funkcionira {#working}
+Svaka ploča je poruka koju bot objavljuje u kanalu po Vašem izboru. Zauzima jedno mjesto, sa svojim sadržajem i funkcijama. Postoje dvije vrste, a svaka ima svoju naredbu.
 
-Svaku informativnu ploču bot objavljuje u kanalu po Vašem izboru. Na raspolaganju imate više mjesta za izradu neovisnih ploča, svaku sa svojim sadržajem i funkcijama.
+<Command name="/display public" />
 
-:::info
-**Ograničenja javnih ploča:** 2 mjesta u besplatnoj verziji, 4 u [premium](/hr/premium) verziji, plus 1 mjesto rezervirano za sadržaj Zatvora. Ploča [captche](./captcha.md) ne troši mjesto.
-:::
+Ploče za Vaše članove: zatvaranje privatnih poruka, sankcije, prijava…
 
-## 📄 Vrste sadržaja {#content}
+<Command name="/display staff" />
+
+Ploče rezervirane za Vaš tim: [DISCON](./discon.md), preuzimanje uloge, dokumentacija, stupanje na dužnost.
+
+| Mjesta | Besplatno | <PremiumTag /> | Dodatno rezervirano |
+|---|---|---|---|
+| Javne ploče | 2 | 4 | 1 za sadržaj Zatvor |
+| Ploče za osoblje | 1 | 4 | 1 za ploču [DISCON](./discon.md) |
+
+Ploča [captche](./captcha.md) ne zauzima mjesto.
+
+## <BotIcon name="Info" />Vrste sadržaja {#content}
 
 Svaka javna ploča može sadržavati jedan ili više sljedećih sadržaja:
 
-- **Zaključavanje privatnih poruka**: Obavještava članove o stanju [zatvaranja privatnih poruka](./dm-lock.mdx). Prikazuje jesu li privatne poruke zaključane ili ne i objašnjava da privatne poruke mogu slati samo prijatelji, osoblje, botovi i raniji kontakti.
-- **Zatvor**: Prikazuje poruku namijenjenu članovima u jailu, u kojoj piše da im je pristup poslužitelju ograničen zbog kršenja pravila.
-- **Sankcije**: Pokazuje članovima kako pregledati povijest vlastitih sankcija naredbom `/my-sanctions`.
-- **Prijava**: Objašnjava članovima kako prijaviti korisnika ili poruku naredbom `/report` ili kontekstnim izbornikom (desni klik).
+- **Zaključavanje privatnih poruka:** obavještava članove o stanju [zatvaranja privatnih poruka](./dm-lock.mdx). Prikazuje jesu li privatne poruke zaključane i objašnjava da ih mogu slati samo prijatelji, osoblje, botovi i raniji kontakti.
+- **Zatvor:** prikazuje poruku za članove u jailu kako bi im rekla da im je pristup poslužitelju ograničen jer nisu poštovali pravila.
+- **Sankcije:** pokazuje članovima kako pregledati povijest svojih sankcija naredbom `/my-sanctions`.
+- **Prijava:** objašnjava članovima kako prijaviti korisnika ili poruku naredbom `/report` ili kontekstnim izbornikom (desni klik).
 
-## ⚙️ Funkcije {#features}
+## <BotIcon name="Custom" />Funkcije {#features}
 
 Uz sadržaj, svaka javna ploča može uključiti interaktivne funkcije:
 
-- **Prijevod**: Dodaje gumb koji članovima omogućuje da ploču prevedu na sve jezike koje Discord podržava.
-- **Pristup sankcijama**: Dodaje gumb „**Pregledaj moje sankcije**” koji članovima omogućuje da izravno pregledaju svoje sankcije.
-- **Prijava**: Dodaje gumb „**Prijavi člana**” za brzu prijavu korisnika.
+- **Prijevod:** dodaje gumb kojim članovi mogu prevesti ploču na sve jezike koje Discord podržava.
+- **Pristup sankcijama:** dodaje gumb „**Pregledaj moje sankcije**“ kojim članovi izravno pregledavaju svoje sankcije.
+- **Prijava:** dodaje gumb „**Prijavi člana**“ za brzu prijavu korisnika.
 
 ### Prikaži bez spremnika {#plain}
 
@@ -49,22 +59,20 @@ Da se ploča stopi s vašim kanalom, bez okvira i trake u boji, označite „**P
 
 {/* TODO: Dodati snimku zaslona naredbe /display public */}
 
-## 📌 Rezervirana mjesta {#reserved-slot}
+## <BotIcon name="Pin" />Rezervirana mjesta {#reserved-slot}
 
 Neke ploče ne vodi `/display`, nego njihov modul:
 
-- **Zatvor**: zadnje javno mjesto rezervirano je za sadržaj Zatvora. Njegov se kanal postavlja isključivo u `/settings`, na kartici „**Moderacija**”, „**Sankcije**”, zatim [Jail](./sanctions.mdx#jail) („**Uredi kanal**”). Međutim, sadržaj i funkcije možete mu dodavati iz `/display public`.
-- **Captcha**: ploču [captche](./captcha.md) postavlja i uklanja sama captcha (`/settings`, kartica „**Dolasci**”, „**Captcha**”). Ne može se ni izraditi ni izbrisati iz `/display`.
+- **Zatvor:** posljednje javno mjesto rezervirano je za sadržaj Zatvor. Njegov se kanal podešava isključivo u <SettingsPath to={['Moderacija', 'Sankcije', 'Jail']} /> opcijom „**Izmijeni kanal**“ ([vidi zatvor](./sanctions.mdx#jail)). Sadržaje i funkcije možete mu ipak dodavati iz `/display public`.
+- **Captcha:** ploču [captche](./captcha.md) sama captcha postavlja i uklanja (<SettingsPath to={['Dolasci', 'Captcha']} />). Ne može se izraditi ni obrisati iz `/display`.
 - **DISCON**: ploča [DISCON](./discon.md#panel) zauzima rezervirano mjesto naredbe `/display staff`. Njezin se kanal postavlja isključivo naredbom `/discon`.
 
-## 🛡️ Ploče za osoblje {#staff}
+## <BotIcon name="User" />Ploče za osoblje {#staff}
 
-Naredba `/display staff` upravlja pločama namijenjenima Vašem timu, koje treba objaviti u kanalima rezerviranima za osoblje.
+Naredba `/display staff` upravlja pločama namijenjenima Vašem timu, koje se objavljuju u kanalima rezerviranima za osoblje. Imate pravo na 1 mjesto, ili 4 uz <PremiumTag />, plus ono za [DISCON](./discon.md).
 
-Koristite naredbu: ```/display staff```
-
-:::info
-**Ograničenja ploča za osoblje:** 1 mjesto u besplatnoj verziji, 4 u [premium](/hr/premium) verziji, plus 1 mjesto rezervirano za ploču [DISCON](./discon.md).
+:::warning
+Gumbi ploča za osoblje ne provjeravaju dopuštenja osobe koja klikne: **kontrolu zapravo obavlja pristup kanalu**. Objavljujte ih samo u kanalima rezerviranima za Vaš tim.
 :::
 
 ### Sadržaji rezervirani za osoblje {#staff-content}
@@ -78,24 +86,32 @@ Svaki sadržaj za osoblje automatski ploči dodaje svoj gumb:
 
 Funkcija **Prijevod** dostupna je i na pločama za osoblje.
 
-:::warning
-Gumbi ploča za osoblje ne provjeravaju dopuštenja osobe koja klikne: **kontrolu zapravo obavlja pristup kanalu**. Objavljujte ih samo u kanalima rezerviranima za Vaš tim.
-:::
+## <BotIcon name="Refresh" />Ažuriranje ploča {#update}
 
-## 🔄 Ažuriranje ploča {#update}
+Kad promijenite jezik bota ili RaidProtect ažurira sadržaj ploča, oznaka upozorava na ploče koje nisu ažurne. Tada u izborniku „...“ njihova mjesta odaberite „**Ažuriraj**“.
 
-Kad promijenite jezik bota ili RaidProtect ažurira sadržaj ploča, pokazatelj označava ploče koje nisu ažurne. Tada u izborniku „...“ njezina mjesta odaberite „**Ažuriraj**“ da osvježite ploču.
-
-## ✏️ Uređivanje ili brisanje ploče {#edit}
+## <BotIcon name="Settings" />Izmjena ili brisanje ploče {#edit}
 
 U izborniku `/display public` ili `/display staff` svako zauzeto mjesto ima izbornik „...“ za:
 
-- **Uredi**: Promijeniti kanal, sadržaj, funkcije ili [prikaz bez spremnika](#plain) ploče.
-- **Izbriši**: Ukloniti ploču iz kanala i osloboditi mjesto.
+- **Izmijeni:** promjena kanala, sadržaja, funkcija ili [prikaza bez spremnika](#plain) ploče.
+- **Obriši:** uklanja ploču iz kanala i oslobađa mjesto.
 
 Kanal rezerviranih mjesta (Zatvor, DISCON) mijenja se iz njihova modula.
 
 ## Često postavljana pitanja {#faq}
+
+### Kako izraditi informativnu ploču na Discordu?
+
+Pokrenite `/display public`, zatim odaberite kanal, sadržaj i funkcije ploče. RaidProtect je objavljuje u tom kanalu. Potrebno je dopuštenje **Upravljanje poslužiteljem**.
+
+### Kako ukloniti okvir i traku u boji s ploče?
+
+Označite „**Prikaži bez spremnika**“ kad izrađujete ili uređujete ploču. Postavka mijenja samo tu ploču.
+
+### Mogu li članovi čitati ploču na svom jeziku?
+
+Da, ako uključite funkciju **Prijevod**. Gumb im tada omogućuje da ploču prevedu na sve jezike koje Discord podržava.
 
 ### Po čemu se `/display public` razlikuje od `/display staff`?
 
@@ -103,7 +119,7 @@ Kanal rezerviranih mjesta (Zatvor, DISCON) mijenja se iz njihova modula.
 
 ### Koliko ploča mogu izraditi?
 
-Javne: 2 ploče u besplatnoj verziji, 4 u premiumu, plus mjesto Zatvora. Za osoblje: 1 ploča u besplatnoj verziji, 4 u premiumu, plus mjesto DISCON-a.
+Javno: 2 ploče u besplatnoj verziji, 4 u [Premiumu](/premium), plus mjesto Zatvor. Za osoblje: 1 ploča u besplatnoj verziji, 4 u Premiumu, plus mjesto DISCON.
 
 ### Zašto ne mogu izbrisati ploču captche ili DISCON-a?
 

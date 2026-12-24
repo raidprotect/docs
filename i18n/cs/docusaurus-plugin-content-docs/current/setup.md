@@ -1,113 +1,124 @@
 ---
-title: Instalace
-description: "Nainstalujte a nastavte RaidProtect na svém serveru Discord za pár minut pomocí průvodce /setup a poté ovládacího panelu /settings."
+title: "Instalace RaidProtectu na Discord server"
+sidebar_label: Instalace
+description: "Nainstalujte RaidProtect na svůj Discord server během pár minut: průvodce /setup zapne doporučené ochrany a /settings upraví zbytek."
 ---
 
 import Head from '@docusaurus/Head';
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <Head>
-  <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Nastavení RaidProtectu na serveru Discord","description":"Instalace a nastavení ochranného bota RaidProtect pomocí příkazů /setup a /settings.","step":[{"@type":"HowToStep","position":1,"name":"Spusťte /setup","text":"Napište /setup do kanálu, kde bot funguje, a otevřete instalačního průvodce."},{"@type":"HowToStep","position":2,"name":"Vyberte moduly","text":"V nabídce „Vyberte moduly k instalaci“ zvolte funkce, které chcete nainstalovat, a klikněte na „Zapnout“."},{"@type":"HowToStep","position":3,"name":"Potvrďte souhrn","text":"Bot zobrazí souhrn toho, co vytvoří a zapne. Kliknutím znovu na „Zapnout“ ho použijete."},{"@type":"HowToStep","position":4,"name":"Upravte nastavení pomocí /settings","text":"Příkaz /settings můžete použít kdykoli: ovládací panel seskupuje nastavení do pěti záložek, Obecné, Příchody, Ochrana, Moderace a Nástroje."}]}).replace(/</g, '\\u003c')}</script>
+  <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Instalace RaidProtectu na Discord server","description":"Instalace a nastavení ochranného bota RaidProtect pomocí příkazů /setup a /settings.","step":[{"@type":"HowToStep","position":1,"name":"Spustit /setup","text":"Zadejte /setup v kanálu, kde je bot aktivní, a otevře se instalační průvodce."},{"@type":"HowToStep","position":2,"name":"Vybrat ochrany","text":"Projděte sekce Obecné, Příchody, Ochrana a Moderace. Doporučené ochrany pro váš server jsou už zaškrtnuté: upravte je podle sebe."},{"@type":"HowToStep","position":3,"name":"Potvrdit shrnutí","text":"Bot zobrazí shrnutí toho, co vytvoří, změní a nastaví. Kliknutím na „Nainstalovat“ ho použijete."},{"@type":"HowToStep","position":4,"name":"Upravit v /settings","text":"Použijte /settings kdykoli: ovládací panel seskupuje nastavení do pěti záložek, Obecné, Příchody, Ochrana, Moderace a Nástroje."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-RaidProtect se nastavuje dvěma příkazy: [`/setup`](#install), průvodcem, který najednou nainstaluje základní ochrany, a [`/settings`](#settings), ovládacím panelem, kde můžete kdykoli upravit všechno ostatní. Tento návod vysvětluje, jak je používat.
+Právě jste přidali RaidProtect na svůj Discord server? K nastavení stačí dva příkazy: [`/setup`](#install) nainstaluje najednou doporučené ochrany a [`/settings`](#settings) vám pak umožní všechno upravit, kdykoli budete chtít. Bot ještě na vašem serveru není? Nejdřív ho [pozvěte](https://raidprotect.bot/invite).
 
-## Kde začít {#etapes}
+## <BotIcon name="Info" />Čím začít {#etapes}
 
-Pro server, který začíná od nuly, doporučujeme tento postup:
+U serveru, který začíná od nuly, postupujte v tomto pořadí:
 
-1. **Spusťte [`/setup`](#install)** a vyberte moduly k instalaci. RaidProtect vytvoří kanál s logy, potřebné kanály a role a po zobrazení souhrnu změny použije.
-2. **Otevřete záložku „Příchody“ v [`/settings`](#settings)**: nastavte [captchu](./features/captcha.md), [Auto RaidMode](./features/raid-mode.md) a [uvítání nových členů](./features/onboarding.md).
-3. **Otevřete záložku „Moderace“**: zkontrolujte kanál s logy a [sankce](./features/sanctions.mdx) (role jailu a mute).
-4. **Nastavte [anti-spam](./features/anti-spam.mdx)** na záložce „Ochrana“: na začátek stačí předvolba.
+1. **Zkontrolujte pozici bota.** RaidProtect potřebuje oprávnění **Administrátor** a roli na úrovni rolí administrátorů: nemůže sankcionovat členy [umístěné nad ním](#hierarchy).
+2. **Spusťte [`/setup`](#install)** a vyberte ochrany, které chcete nainstalovat. RaidProtect po zobrazení shrnutí vytvoří kanál pro logy a potřebné kanály a role.
+3. **Nastavte příchody** v záložce „**Příchody**“ příkazu [`/settings`](#settings): [captcha](./features/captcha.md), [Auto RaidMode](./features/raid-mode.md) a [přivítání nových členů](./features/onboarding.md).
+4. **Nastavte sankce** v záložce „**Moderace**“: [role pro jail a mute](./features/sanctions.mdx). [Kanál logů](./features/moderation.mdx#logs) RaidProtectu zkontrolujete v záložce „**Nástroje**“.
+5. **Nastavte [anti-spam](./features/anti-spam.mdx)** v záložce „**Ochrana**“: na začátek stačí jedna předvolba.
 
 :::info Komunita na Discordu
-[Komunitní režim](./guides/community.md) Discordu vyžaduje jen několik nastavení, například blokování pozvánek v Auto RaidMode a [uzavření soukromých zpráv](./features/dm-lock.mdx). Captcha funguje i bez něj.
+Jen několik nastavení vyžaduje [komunitní režim](./guides/community.md) Discordu, například blokování pozvánek v Auto RaidMode a [uzavření soukromých zpráv](./features/dm-lock.mdx). Captcha funguje i bez něj.
 :::
 
-## Řízená instalace {#install}
+## <BotIcon name="Succeed" />Instalace ochran příkazem /setup {#install}
 
-Příkaz `/setup` je vyhrazen administrátorům. Najednou nainstaluje moduly, které si vyberete, s osvědčenými výchozími hodnotami, které pak upravíte v `/settings`.
+<Command name="/setup" />
 
-### 🔧 Výběr modulů {#recommended}
+Průvodce vás provede sekci po sekci. Nic se nevytvoří ani nezmění před závěrečným shrnutím, kromě jazyka, který se použije hned po výběru.
 
-1. Spusťte příkaz `/setup`.
-2. V nabídce „**Vyberte moduly k instalaci**“ zvolte požadované funkce: Příkazy ve zprávách, Auto RaidMode, Captcha, Minimální stáří účtu, Anti-spam, Nahlášení, Role podle tagu, Uzavření soukromých zpráv a HoneyPot. Moduly, které už jsou zapnuté, jsou předem zaškrtnuté.
-3. Klikněte na „**Zapnout**“.
-4. Bot shrne, co vytvoří nebo znovu použije. Kliknutím znovu na „**Zapnout**“ změny použijete, kliknutím na „**Zpět**“ upravíte výběr.
+### Postup s průvodcem {#recommended}
 
-<Settings start="setup" />
+{/* <Settings start="setup" /> : zastaralé od verze 3.6.0 (zobrazuje starý seznam modulů, nahrazený průvodcem) */}
 
-Po potvrzení RaidProtect:
+1. <Anchor id="wizard" />Zadejte příkaz `/setup`. Pokud RaidProtectu chybí oprávnění nebo jsou nad jeho rolí jiné role, průvodce vás upozorní. Když se zobrazí tlačítko „**Zkontrolovat znovu**“, problém opravte a klikněte na něj.
+2. Projděte sekce **Obecné**, **Příchody**, **Ochrana** a **Moderace** tlačítkem „**Další**“. V každé zaškrtněte požadované ochrany. Chcete-li vidět všechno na jedné obrazovce, klikněte na „**Stručný pohled**“.
+3. Kliknutím na „**Pokračovat**“ zobrazíte shrnutí toho, co se vytvoří, změní nebo nastaví.
+4. Kliknutím na „**Nainstalovat**“ ho použijete.
 
-- vytvoří kanál `#raidprotect-logs`, pokud neexistuje; vidí ho administrátoři a osoba, která bota přidala;
-- odebere roli `@everyone` nebezpečná oprávnění (Administrátor, Zabanovat členy, Vyhodit členy, Spravovat server, kanály, role, zprávy, webhooky a vlákna, Zmiňovat @everyone, @here a všechny role, Časově omezit členy);
-- zapne každý vybraný modul s výchozími hodnotami: prefix `?`, Auto RaidMode při 10 členech za 10 sekund, captcha s kanálem `#ověření` a rolí `@Neověřený`, minimální stáří účtu 6 hodin, zapnutý anti-spam a nahlášení, role `@Tag`, uzavření soukromých zpráv, kanál-past [HoneyPotu](./features/honeypot.md).
+Průvodce už zaškrtává ochrany doporučené pro váš server podle jeho velikosti, podle toho, zda je veřejný, komunitní nebo má tag, a vysvětlí proč. Co nabízí každá sekce a s jakým výchozím nastavením:
 
-:::tip Vypnutí modulu
-Zrušení zaškrtnutí modulu v `/setup` ho nevypne. Chcete-li funkci vypnout, použijte [`/settings`](#settings).
+| Sekce | Ochrana | Výchozí nastavení |
+|---|---|---|
+| **Obecné** | [Jazyk](./language.md) serveru | Jazyk vašeho Discord serveru |
+| | [Příkazy ve zprávách](./guides/prefix.md) | Prefix `?` |
+| **Příchody** | [Auto RaidMode](./features/raid-mode.md) | 10 členů za 10 sekund |
+| | [Captcha](./features/captcha.md) | Kanál `#overeni` a role `@Neověřený` |
+| | [Minimální stáří účtu](./features/onboarding.md#minage) | 6 hodin |
+| | [Uvítací zpráva](./features/onboarding.md#welcome-message) | V kanálu podle vašeho výběru |
+| **Ochrana** | [Anti-spam](./features/anti-spam.mdx) | Zapnutý |
+| | [Jiné servery](./features/automod.md#servers) | Maže pozvánky na jiné servery |
+| | [HoneyPot](./features/honeypot.md) | Jeden návnadový kanál |
+| | [Preventivní slowmode](./features/slowmode.md) <PremiumTag /> | V kanálu podle vašeho výběru |
+| | [Uzavření soukromých zpráv](./features/dm-lock.mdx) | Zapnuté |
+| **Moderace** | [Nahlášení](./features/reports.md) | Zapnutá |
+| | [Role podle tagu](./features/tag-role.md) | Role `@Tag` |
+
+[DISCON](./features/discon.md) průvodce také vysvětluje: je vždy aktivní a není co instalovat. [Automatické role](./features/onboarding.md#autorole) v něm naopak nejsou: nastavte je v záložce „**Příchody**“ příkazu `/settings`.
+
+### Co RaidProtect na vašem serveru změní {#changes}
+
+Kromě vybraných ochran instalace:
+
+- **vytvoří kanál `#raidprotect-logs`**, pokud neexistuje, viditelný pro administrátory a pro osobu, která přidala bota;
+- **odebere `@everyone` nebezpečná oprávnění**: Administrátor, Zabanovat členy, Vyhodit členy, Spravovat server, kanály, role, zprávy, webhooky a vlákna, Zmínit `@everyone`, Časově omezit členy.
+
+Na konci vám náhled [bezpečnostního auditu](./features/audit.md) ukáže, co se ještě dá zlepšit. Zkratky vám umožní vyzkoušet captchu, upravit uvítací zprávu nebo otevřít všechna nastavení.
+
+### Opětovné spuštění /setup {#rerun}
+
+`/setup` můžete spustit znovu na už nastaveném serveru, nebo když chcete navázat na neúspěšný krok. Aktivní ochrany jsou už zaškrtnuté a nedělají se znovu: stávající panel captchy i už zapnuté uzavření soukromých zpráv zůstanou zachovány.
+
+:::warning Vypnutí ochrany
+Odškrtnutí ochrany v `/setup` ji nevypne. Vypnete ji v [`/settings`](#settings).
 :::
 
-[Automatické role a uvítací zpráva](./features/onboarding.md) součástí průvodce nejsou: nastavte je na záložce „**Příchody**“ v `/settings`.
+## <BotIcon name="Settings" />Změna nastavení příkazem /settings {#settings}
 
-### 🧭 Nový instalační průvodce {#wizard}
+<Command name="/settings" />
 
-Nový průvodce `/setup` nahrazuje seznam modulů řízeným postupem:
+Tento příkaz otevře ovládací panel RaidProtectu v dočasné zprávě, kterou vidíte jen vy.
 
-- **Sekci po sekci**: Obecné (včetně jazyka serveru), Příchody, Ochrana a Moderace, vždy jeden krok. **Stručný pohled** shromáždí všechno na jedné obrazovce, na jedno kliknutí.
-- **Návrhy na míru**: podle velikosti serveru, podle toho, zda je veřejný, komunitní nebo má tag, průvodce předem zaškrtne doporučené ochrany a vysvětlí proč.
-- **Více modulů**: [uvítací zpráva](./features/onboarding.md#welcome-message) (s kanálem), filtr [Jiné servery](./features/automod.md#servers), který maže pozvánky na jiné servery, a [preventivní pomalý režim](./features/slowmode.md) ([Premium](/cs/premium)) v kanálu, který si zvolíte. [DISCON](./features/discon.md) je tu vysvětlen: je vždy aktivní, nic se neinstaluje.
-- **Kontrola před začátkem**: upozorní na oprávnění, která RaidProtectu chybí, a na role umístěné nad ním, s tlačítkem „**Zkontrolovat znovu**“.
-- **Souhrn** toho, co se vytvoří, změní nebo nastaví. Nic se nepoužije před kliknutím na „**Nainstalovat**“.
-- **Už nastavený server se kontroluje, nepřepisuje**: stávající panel captchy i už zapnuté uzavření soukromých zpráv zůstanou zachovány.
-- **A potom**: instalaci uzavírá náhled [bezpečnostního auditu](./features/audit.md) se zkratkami pro vyzkoušení captchy, úpravu uvítací zprávy nebo otevření všech nastavení. Neúspěšný krok zopakujete novým spuštěním `/setup`.
+### Ovládací panel {#menu}
 
-## Změna nastavení {#settings}
-
-Příkaz `/settings` otevře ovládací panel RaidProtectu. Je vyhrazen administrátorům a zobrazí se jako dočasná soukromá zpráva, kterou vidíte jen vy.
-
-### 🔍 Ovládací panel {#menu}
-
-Nastavení jsou uspořádána do pěti záložek:
-
-- **Obecné**: [jazyk](./language.md), [příkazy ve zprávách](./guides/prefix.md), [oprávnění](./guides/prefix.md#permissions), časové pásmo serveru a [hierarchie rolí](#hierarchy).
-- **Příchody**: [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [minimální stáří účtu](./features/onboarding.md#minage), [automatické role](./features/onboarding.md#autorole) a [uvítací zpráva](./features/onboarding.md#welcome-message).
-- **Ochrana**: [DISCON](./features/discon.md), [anti-spam](./features/anti-spam.mdx), [Automod](./features/automod.md) ([filtr obrázků](./features/scam-images.md), [odkazy](./features/automod.md#links), [jiné servery](./features/automod.md#servers) a [přípony souborů](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [preventivní pomalý režim](./features/slowmode.md), [Authentication Manager](./features/authentication-manager.mdx) a [uzavření soukromých zpráv](./features/dm-lock.mdx).
-- **Moderace**: [sankce](./features/sanctions.mdx), [duplicitní účty](./features/alt-accounts.md)\*, logy, [nahlášení](./features/reports.md) a [transparentnost](./features/transparency.md).
-- **Nástroje**: [role podle tagu](./features/tag-role.md), [uzamčení kanálu](./features/channel-lock.md), [role ve službě](./features/moderation.mdx#onduty) a cache zpráv.
-
-\* Součást Identity Update, která je ve zkušebním provozu a už je dostupná v betě.
-
-Každý řádek zobrazuje aktuální hodnotu nastavení a tlačítko: „**Nastavit**“ otevře samostatnou obrazovku, „**Upravit**“ otevře okno pro zadání. Každá změna se projeví okamžitě.
-
-`/settings` se otevře, i když RaidProtect nemá oprávnění **Spravovat kanály** nebo **Spravovat role**. Každá akce, která je potřebuje („**Vytvořit jeden za mě**“, zapnutí captchy nebo výběr jejího kanálu, kanál HoneyPotu, jailu, nahlášení), pak odmítne a uvede chybějící oprávnění. Na obrazovce captchy jsou výběr kanálu a tlačítka „**Vytvořit**“ a „**Zapnout**“ zašedlé, dokud RaidProtect nemá **Vyhodit členy** a **Spravovat role**.
-
-Po aktualizaci označí štítek **Novinka** dva týdny nově přidaná nastavení a také jejich záložku, dokud ji neotevřete.
-
-Prohlédněte si ovládací panel níže, tlačítka jsou klikací:
+Prohlédněte si ho níže, tlačítka jsou klikací:
 
 <Settings start="home:arrivals" />
 
-:::info Funkce Premium
-Obrazovky vyhrazené pro [Premium](/cs/premium) lze prohlížet i bez něj.
-:::
+Každý řádek zobrazuje aktuální hodnotu nastavení a tlačítko: „**Nastavit**“ otevře samostatnou obrazovku, „**Upravit**“ otevře okno pro zadání. Každá změna se projeví okamžitě.
 
-### 🕒 Časové pásmo {#timezone}
+| Záložka | Co v ní nastavujete |
+|---|---|
+| **Obecné** | [Jazyk](./language.md), [příkazy ve zprávách](./guides/prefix.md), [oprávnění](./guides/prefix.md#permissions), [časové pásmo](#timezone) serveru a [hierarchie rolí](#hierarchy) |
+| **Příchody** | [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [minimální stáří účtu](./features/onboarding.md#minage), [automatické role](./features/onboarding.md#autorole) a [uvítací zpráva](./features/onboarding.md#welcome-message) |
+| **Ochrana** | [DISCON](./features/discon.md), [anti-spam](./features/anti-spam.mdx), [AutoMod](./features/automod.md) ([filtr obrázků](./features/scam-images.md), [odkazy](./features/automod.md#links), [jiné servery](./features/automod.md#servers) a [přípony souborů](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [preventivní slowmode](./features/slowmode.md), [Authentication Manager](./features/authentication-manager.mdx) a [uzavření soukromých zpráv](./features/dm-lock.mdx) |
+| **Moderace** | [Sankce](./features/sanctions.mdx), [moderační politiky](./features/sanctions.mdx#escalation), [vedlejší účty](./features/alt-accounts.md) (Identity Update, experiment vyhrazený pro servery Premium), [logy serveru](./features/logs.md), [nahlášení](./features/reports.md) a [transparentnost](./features/transparency.md) |
+| **Nástroje** | [Zálohy](./features/backup.md), [role podle tagu](./features/tag-role.md), [uzamčení kanálu](./features/channel-lock.md), [role ve službě](./features/moderation.mdx#onduty), [logy RaidProtectu](./features/moderation.mdx#logs) a ukládání zpráv do mezipaměti |
 
-Časové pásmo se používá pro všechno, co RaidProtect zveřejňuje v pevný čas, například [přehledy transparentnosti](./features/transparency.md#recaps).
+Obrazovky vyhrazené pro [Premium](/premium) si můžete prohlédnout. Po aktualizaci označí štítek **Nové** dva týdny nastavení, která právě přibyla, a také jejich záložku, dokud ji neotevřete.
 
-1. Spusťte příkaz `/settings`.
-2. Na záložce „**Obecné**“ klikněte na „**Upravit**“ vedle položky „**Časové pásmo**“.
-3. Vyberte posun od UTC nebo zadejte identifikátor pásma, například `Europe/Prague`, aby se letní čas řešil automaticky.
+<details>
+<summary>Tlačítko je zašedlé nebo je akce odmítnuta</summary>
 
-Bez nastavení je server v UTC.
+`/settings` se otevře, i když RaidProtect nemá oprávnění **Spravovat kanály** nebo **Spravovat role**. Každá akce, která je potřebuje („**Vytvořit jeden za mě**“, zapnutí captchy nebo výběr jejího kanálu, kanál HoneyPotu, jailu, nahlášení), pak odmítne a uvede chybějící oprávnění.
 
-### 🪜 Hierarchie rolí {#hierarchy}
+Na obrazovce captchy jsou výběr kanálu a tlačítka „**Vytvořit**“ a „**Zapnout**“ zašedlá, dokud RaidProtect nemá **Vyhodit členy** a **Spravovat role**.
 
-Discord dovoluje botovi spravovat jen role umístěné pod jeho nejvyšší rolí. Roli nad RaidProtectem nemůže ani udělit, ani odebrat, ani sankcionovat člena, který ji má. Obrazovka „**Hierarchie**“ udělá přehled:
+</details>
 
-1. Spusťte příkaz `/settings`.
-2. Na záložce „**Obecné**“ klikněte na „**Ověřit**“ vedle položky „**Hierarchie**“.
+### Hierarchie rolí {#hierarchy}
+
+Discord dovoluje botovi spravovat jen role pod jeho nejvyšší rolí. Je-li nějaká role nad RaidProtectem, bot ji nemůže přidělit ani odebrat a nemůže sankcionovat člena, který ji má. Obrazovka „**Hierarchie**“ ukáže, kterých rolí se to týká:
+
+<SettingsPath to={['Obecné', 'Hierarchie']} />
+
+Klikněte na „**Zkontrolovat**“.
 
 <Settings start="hierarchy" />
 
@@ -115,42 +126,67 @@ Obrazovka ukáže pozici nejvyšší role RaidProtectu a poté:
 
 - **Nastavení, která nemohou fungovat**: role nad RaidProtectem, které přesto musí udělovat nebo odebírat, například role jailu nebo automatická role, spolu s nastavením, které je používá.
 - **Role nad RaidProtectem**: každá s počtem členů. RaidProtect tyto členy nemůže sankcionovat.
-- **Role spravované integrací**: role bota, boostů nebo předplatného. Nikdo je neuděluje ručně; nad RaidProtectem mu jen brání sankcionovat členy, kteří je mají.
+- **Role spravované integrací**: role bota, boostů nebo předplatného. Nikdo je nepřiděluje ručně; nad RaidProtectem mu jen brání sankcionovat členy, kteří je mají.
 
-Chcete-li to opravit, otevřete Nastavení serveru > Role, přetáhněte roli RaidProtectu nad role, které má spravovat, a klikněte na „**Zkontrolovat znovu**“. Tlačítko „**Jak RaidProtect posunout výše**“ tyto kroky připomene.
+**Oprava:** otevřete Nastavení serveru > Role a přetáhněte roli RaidProtectu nad role, které má spravovat. Pak klikněte na „**Zkontrolovat znovu**“. „**Jak RaidProtect posunout výše**“ tyto kroky připomene.
 
 :::info
 Roli můžete přesunout jen pod svou vlastní nejvyšší roli, pokud nejste vlastníkem serveru.
 :::
 
-### 🔄 Obnovení nastavení {#reset}
+### Časové pásmo {#timezone}
 
-1. Přejděte na požadované nastavení.
-2. Klikněte na „**Obnovit**“.
+<SettingsPath to={['Obecné', 'Časové pásmo']} />
 
-Obnovení se projeví hned, bez potvrzení. Potvrzení vyžadují jen destruktivní akce, například smazání captchy.
+Používá se u všeho, co RaidProtect zveřejňuje v pevný čas, například u [přehledů transparentnosti](./features/transparency.md#recaps). Klikněte na „**Upravit**“ a vyberte svůj posun UTC, nebo zadejte identifikátor pásma, například `Europe/Prague`, aby se letní čas řešil automaticky. Bez nastavení je server v UTC.
 
-### 🎨 Přizpůsobení bota <span className="badge-premium">Premium</span> {#customize}
+### Resetování nastavení {#reset}
+
+Otevřete nastavení v `/settings` a klikněte na „**Resetovat**“. Resetuje se okamžitě, bez potvrzení. Potvrzení vyžadují jen destruktivní akce, například smazání captchy.
+
+### Přizpůsobení bota <span className="badge-premium">Premium</span> {#customize}
+
+<PremiumCard only compact>
 
 Tlačítko „**Přizpůsobit**“ ve spodní části ovládacího panelu mění vzhled RaidProtectu na vašem serveru: přezdívku, avatar, banner, písmo, efekt a barvy přezdívky.
 
+Podporované obrázky jsou PNG, JPEG, GIF nebo WebP, do 10 MB. Po skončení Premia se avatar, banner a styl přezdívky vrátí k těm RaidProtectu; přezdívka se zachová.
+
+</PremiumCard>
+
 <Settings start="customize" />
 
-Podporované obrázky jsou ve formátu PNG, JPEG, GIF nebo WebP, do 10 MB. Pokud Premium skončí, avatar, banner a styl přezdívky se vrátí k těm od RaidProtectu; přezdívka zůstane zachována.
+## <BotIcon name="Search" />Jaké nastavení pro váš server? {#quelle-config}
 
-## Jaké nastavení pro váš server? {#quelle-config}
+Průvodce `/setup` pokryje to hlavní. Chcete-li jít dál, nebo si instalaci připravit s pomocí AI, vyjděte z toho, co vás trápí:
 
-Průvodce `/setup` už pokrývá to nejdůležitější. Pokud začínáte od nuly nebo si instalaci připravujete s umělou inteligencí, najděte, co odpovídá vašemu serveru: každá potřeba odkazuje na funkci, která ji řeší.
-
-- **[Raidy](/cs/learn/discord-raid), vlny účtů, které přijdou najednou**: [Auto RaidMode](./features/raid-mode.md) po dobu útoku blokuje nebo filtruje příchody a [DISCON](./features/discon.md) vám umožní zpřísnit celý server jedním kliknutím.
-- **[Spam](/cs/learn/spam-discord), reklama, podvodné odkazy**: [anti-spam](./features/anti-spam.mdx) sankcionuje automaticky a [HoneyPot](./features/honeypot.md) chytá spamové účty do pasti.
-- **[Boti](/cs/learn/self-bot), kteří se připojují hromadně**: [captcha](./features/captcha.md) nutí každého nově příchozího prokázat, že je člověk, a [minimální stáří účtu](./features/onboarding.md#minage) odfiltruje účty vytvořené včera.
-- **Obrazové podvody** (falešné giveaway, phishing): [filtr obrázků](./features/scam-images.md) je rozpozná a smaže.
-- **Riziko [nuku](/cs/learn/discord-nuke) nebo napadené účty týmu**: uplatněte [princip nejmenších oprávnění](/cs/learn/least-privilege) a [Authentication Manager](./features/authentication-manager.mdx).
-- **Komunita, která vám může pomáhat s moderováním**: zapněte [nahlášení](./features/reports.md).
+| Váš problém | Co nastavit |
+|---|---|
+| [Raidy](/learn/discord-raid): vlny účtů, které přijdou najednou | [Auto RaidMode](./features/raid-mode.md) zablokuje nebo filtruje příchody po dobu útoku. [DISCON](./features/discon.md) vám umožní zpřísnit celý server jedním kliknutím. |
+| [Spam](/learn/spam-discord), reklamy, podvodné odkazy | [Anti-spam](./features/anti-spam.mdx) sankcionuje automaticky. [HoneyPot](./features/honeypot.md) chytá spamové účty do pasti. |
+| [Boti](/learn/self-bot), kteří se připojují hromadně | [Captcha](./features/captcha.md) nutí každého příchozího dokázat, že je člověk. [Minimální stáří účtu](./features/onboarding.md#minage) odfiltruje účty vytvořené den předtím. |
+| Podvody v obrázcích (falešné giveaway, phishing) | [Filtr obrázků](./features/scam-images.md) je odhalí a smaže. |
+| Riziko [nuke](/learn/discord-nuke) nebo napadené účty týmu | Uplatněte [princip nejmenších oprávnění](/learn/least-privilege) a použijte [Authentication Manager](./features/authentication-manager.mdx). |
+| Komunita, která vám může pomáhat s moderováním | Zapněte [nahlášení](./features/reports.md). |
 
 Poté upravte [sankce](./features/sanctions.mdx) (vyhození, timeout, ban, jail) podle svého serveru.
 
-:::info Problém s nastavením?
-Pokud narazíte na potíže, podívejte se do sekce [Poruchy](./guides/malfunctions.md) nebo se připojte k našemu [serveru podpory](https://raidprotect.bot/discord), kde vám pomůžeme.
-:::
+Potíže s nastavením? Podívejte se na [poruchy](./guides/malfunctions.md) nebo se připojte na náš [server podpory](https://raidprotect.bot/discord).
+
+## Často kladené otázky {#faq}
+
+### Jak přidat RaidProtect na Discord server?
+
+[Pozvěte RaidProtect](https://raidprotect.bot/invite) z našeho oficiálního webu, udělte mu oprávnění Administrátor a spusťte `/setup`. Pod stejným jménem kolují kopie bota: nepoužívejte jiný odkaz.
+
+### Kdo může používat /setup a /settings?
+
+Oba příkazy jsou vyhrazené pro administrátory serveru.
+
+### Proč RaidProtect potřebuje oprávnění Administrátor?
+
+Díky němu může automaticky moderovat všechny vaše kanály. Umístěte také jeho roli na úroveň rolí administrátorů: Discord mu nedovolí sankcionovat člena, jehož role je nad jeho vlastní.
+
+### Jak vypnout funkci RaidProtectu?
+
+Otevřete `/settings`, přejděte do záložky dané funkce a vypněte ji. Nestačí znovu spustit `/setup` a ochranu odškrtnout.

@@ -1,250 +1,268 @@
 ---
-title: Moderáció
-description: "A RaidProtect moderációs parancsai (ban, kick, mute, jail, warn) és a központosított ModView segít a moderátoraidnak a Discord-szervered kezelésében."
+title: "Discord moderációs parancsok: kitiltás, kirúgás, mute"
+sidebar_label: Moderálás
+description: "A RaidProtect összes Discord moderációs parancsa: ban, kick, mute, jail, warn, üzenettörlés, jegyzetek és a tag teljes adatlapja."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 import ModerationMockup from '@site/src/components/DiscordMessage/mockups/moderation';
 
-{/* <ModerationMockup /> : elavult a 3.5.0-ban (a szankcióválasztó és a „Modview megnyitása” menü feliratai) */}
-
 import Icon from "@site/src/components/Icon";
 
-A moderátoraid munkájának megkönnyítésére a RaidProtect nagyon praktikus moderációs parancsokat tartalmaz, amelyekkel közvetlenül használhatod a Discord natív funkcióit, például a felhasználók **[kitiltását](/hu/learn/discord-sanctions)** és **kirúgását**.
+Egy tag sértegeti a többieket, spamel vagy kijátssza a szabályaidat: a moderátoraidnak gyorsan kell reagálniuk, és az egész csapatnak tudnia kell, mi történt. A RaidProtect **moderációs parancsaival** figyelmeztethetsz, némíthatsz, kirúghatsz vagy [kitilthatsz](/learn/discord-sanctions) egy tagot a Discord-szervereden. A tag privátüzenetben megkapja az indokot, a szankciót pedig rögzítjük a [szankciók előzményeiben](./sanctions.mdx) és a naplókban.
 
-Ezeken a műveleteken túl a RaidProtect privát üzenetet küld a szankcionált felhasználónak, amelyben elmagyarázza a szankció okát, és ezt a [szankciók előzményei](./sanctions.mdx) és a szerver naplói között is rögzíti, hogy követni tudd.
+<InBrief>
 
-:::info
-A szankcióparancsok (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`...), valamint a `/nick`, a `/clear` és a `/slowmode` [előtaggal is használhatók](../guides/prefix). A `/modview`, a `/note`, a `/snipe` és az `/onduty` nem.
-:::
+- <BotIcon name="Sanctions" />**Mire jó:** tag szankcionálása, adatlapjának megtekintése és csatorna takarítása.
+- <BotIcon name="Support" />**Alapértelmezés szerint:** a szankcionált személy privátüzenetben értesítést kap, kivéve a `--silent` opciónál.
+- <BotIcon name="ModView" />**Hol kezdd:** a `/modview` megnyitja a tag adatlapját, egy menüvel a szankcionáláshoz.
 
-:::info
-Minden szankcióparancs elfogadja a `[--silent]` opciót, hogy a célpont ne kapjon értesítést privát üzenetben. Az értesítő privát üzenetek (kirúgás, softban, ideiglenes kitiltás) tartalmaznak egy gombot a szerver meghívójával.
+</InBrief>
 
-A `/ban`, a `/tempban`, a `/softban`, a `/kick`, a `/jail` és a `/tempjail` a `[--delete-invites]` opciót is elfogadja: a szankció alkalmazása után a RaidProtect [törli a tag által létrehozott meghívókat](./sanctions.mdx#delete-invites). Az opció nélkül a szerver beállítása dönt.
-:::
+| Szeretnéd… | Parancs |
+|---|---|
+| Megnézni, mit tud a csapat egy tagról | `/modview` |
+| Kitiltani, örökre vagy egy időre | `/ban` |
+| Egy meghackelt fiók üzeneteit törölni a tag kizárása nélkül | `/softban` |
+| Kirúgni egy tagot, aki visszatérhet | `/kick` |
+| Megakadályozni, hogy egy tag írjon | `/mute` |
+| Egy tagot egyetlen csatornába zárni | `/jail` |
+| Figyelmeztetni egy tagot | `/warn` |
+| Jegyzetet hagyni a csapatnak | `/note` |
+| Becenevet módosítani | `/nick` |
+| Több üzenetet törölni | `/clear` |
+| Lassítani egy csatornát | `/slowmode` |
+| Megtalálni egy törölt üzenetet | `/snipe` |
+| Elérhetőként jelezni magadat | `/onduty` |
 
-## 🔍 Egy tag moderációs nézete {#modview}
+## <BotIcon name="SupportsCommand" />A parancsok közös opciói {#options}
 
-A `/modview` parancs egy tagról **központosított moderációs nézetet** nyit meg, egyetlen válaszba gyűjtve:
+Az ezen az oldalon szereplő parancsokban a kerek zárójelben `( )` lévő opció kötelező, a szögletes zárójelben `[ ]` lévő pedig elhagyható.
+
+| Opció | Mit csinál | Parancsok |
+|---|---|---|
+| `(user)` vagy `(user)` | A célzott személy: említése vagy [azonosítója](../guides/id). | Minden, ami valakit céloz |
+| `[reason]` | A szankció indoka. | Minden szankció |
+| `[--silent]` | Nem küld privátüzenetet a célzott személynek. | Minden szankció |
+| `[--delete-invites]` | A szankció alkalmazása után [törli a tag által létrehozott meghívókat](./sanctions.mdx#delete-invites). Az opció nélkül a szerver beállítása dönt. | `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` és `/tempjail` |
+
+Kirúgás, softban vagy ideiglenes kitiltás után a privátüzenet egy gombot tartalmaz egy meghívóval, amellyel visszatérhet a szerverre.
+
+A szankcióparancsok (`/ban`, `/kick`, `/mute`, `/jail`, `/warn`…), valamint a `/nick`, `/clear` és `/slowmode` [előtaggal is használhatók](../guides/prefix). A `/modview`, a `/note`, a `/snipe` és a `/onduty` nem.
+
+## <BotIcon name="ModView" />Egy tag adatlapja a ModView-val {#modview}
+
+Szankcionálás előtt nézd meg, mit tud már a csapat a tagról. A `/modview` mindent egyetlen válaszban összegyűjt.
+
+<Command name="/modview (user) [public]" />
+
+<ModerationMockup animate={false} />
+
+Ezeket találod benne:
 
 - a **legutóbbi szankciói**, az „**Az összes szankció megtekintése**” gombbal;
-- a belső **moderációs jegyzete**, amely a „**Szerkesztés**” gombbal módosítható (lásd a [`/note`](#note) parancsot);
-- az **utolsó törölt üzenete**, az „**Az összes törölt üzenet megtekintése (1 óra)**” linkkel (lásd a [`/snipe`](#snipe) parancsot);
-- a **kapcsolt fiókjai**, ha a szervered hozzáfér a [dupla fiókokhoz](./alt-accounts.md), a „**Kezelés**” gombbal azoknak a moderátoroknak, akik kitilthatnak;
+- a belső **moderációs jegyzete**, amely a „**Szerkesztés**” gombbal módosítható (lásd: [`/note`](#note));
+- a **legutóbb törölt üzenete**, az „**Az összes törölt üzenet megtekintése (1 óra)**” hivatkozással (lásd: [`/snipe`](#snipe));
+- a **kapcsolt fiókjai**, ha a szervered hozzáfér a [másodlagos fiókokhoz](./alt-accounts.md), a „**Kezelés**” gombbal azoknak a moderátoroknak, akik kitilthatnak;
 - a „**Felhasználó szankcionálása**” választó, hogy azonnal cselekedhess.
 
-Használd a parancsot: ```/modview (user) [public]```
+Az adatlap egy profilra jobb kattintással is megnyílik: **Alkalmazások** → **ModView megnyitása**.
 
-Cseréld ki a `(user)` részt a kívánt megemlítésre vagy azonosítóra.
+### Az adatlap közzététele a csapatnak {#modview-public}
 
-A `[public]` opcióval, vagy a lap alatti „**Nyilvánossá tétel**” gombbal [közzéteszed a lapot a csatornában](./sanctions.mdx#public), hogy az egész csapat megnézhesse. Teljes egészében kerül közzétételre: a belső jegyzettel, a kapcsolt fiókokkal és az utolsó törölt üzenettel együtt. A gomb először egy megerősítő ablakot nyit meg, majd törli a privát másolatodat.
+A `[public]` opcióval vagy az adatlap alatti „**Nyilvánossá tétel**” gombbal [közzéteszed az adatlapot a csatornában](./sanctions.mdx#public), hogy az egész csapat lássa. A gomb először megerősítést kér, majd törli a privát másolatodat.
 
-A közzétett lapon a „**Összes szankció megtekintése**” és a „**Jegyzet**” gomb azoknak a tagoknak is megnyílik, akik használhatják a `/sanctions` vagy a `/note` parancsot.
+Az adatlap teljes egészében megjelenik: a belső jegyzettel, a kapcsolt fiókokkal és a legutóbb törölt üzenettel együtt. Az „**Az összes szankció megtekintése**” és a „**Jegyzet**” gombja azoknak a tagoknak is megnyílik, akik használhatják a `/sanctions` vagy a `/note` parancsot.
 
-:::tip
-A parancs a helyi menün keresztül is elérhető: jobb kattintás egy profilra → **Alkalmazások** → **Modview megnyitása**.
-:::
+## <BotIcon name="Sanctions" />Szankcionálás jobb kattintással {#context-menu}
 
-## 🖱️ Szankcionálás a helyi menüből {#context-menu}
+Parancs begépelése nélkül is szankcionálhatsz egy tagot: jobb kattintás a profiljára, majd **Alkalmazások** → **Szankcionálás**. Megnyílik egy ablak:
 
-A slash parancsok mellett egy tagot közvetlenül a profiljáról is szankcionálhatsz jobb kattintással: **Alkalmazások** → **Szankcionálás**.
-
-Ekkor megnyílik egy ablak, amelyben megadhatod:
-- **Szankció típusa**: az alkalmazandó szankció típusa (kötelező).
-- **Időtartam**: egy időtartam kitiltáshoz, időkorláthoz vagy jailbe helyezéshez (opcionális, pl.: `1d 2h 30m`).
+- **Szankció típusa**: az alkalmazandó szankció (kötelező).
+- **Időtartam**: kitiltáshoz, időkorláthoz vagy jailbe helyezéshez (nem kötelező, például `1d 2h 30m`).
 - **Indok**: a szankció oka.
-- **Beállítások**: a „**A szankció legyen csendes**” nem küld privát üzenetet a szankcionált személynek. A „**Meghívóinak törlése**” törli a tag által létrehozott meghívókat kitiltás, softban, kirúgás vagy jailbe helyezés esetén; üres jelölőnégyzetnél a [szerver beállítása](./sanctions.mdx#delete-invites) dönt.
+- **Beállítások**:
+  - A „**A szankció legyen csendes**” nem küld privátüzenetet a szankcionált személynek.
+  - A „**Meghívóinak törlése**” törli a tag által létrehozott meghívókat kitiltás, softban, kirúgás vagy jailbe helyezés esetén. Ha az opció üres, a [szerver beállítása](./sanctions.mdx#delete-invites) dönt.
 
 A felkínált típusok a parancsonkénti (`/ban`, `/softban`, `/jail`, `/kick`, `/mute`, `/warn`) jogosultságaidtól függnek, a Discord Integrációk beállításait is beleértve. A jailbe helyezés csak akkor jelenik meg, ha be van állítva [Jail szerepkör](./sanctions.mdx#jail). Botnál csak a kitiltás, a softban, a kirúgás és az időkorlát kínálható fel.
 
 ## <Icon src="/img/icons/SanctionsBAN.svg" alt="icon SanctionsBAN" title=":iconSanctionsBAN:"/> Felhasználó kitiltása {#ban}
 
-A `/ban` parancs lehetővé teszi, hogy megtiltsd egy felhasználó hozzáférését a szerveredhez, véglegesen vagy meghatározott időre.
+`/ban` megtiltja egy felhasználónak a szervered elérését, véglegesen vagy meghatározott időre.
 
-Használd a parancsot: ```/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+<Command name="/ban (user) [duration] [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
 
-Cseréld ki a `(user)` részt a kívánt megemlítésre vagy azonosítóra, a `[reason]` részt pedig a szankció indokára.
-
-- `[duration]`: ha megadod, a kitiltás ideiglenessé válik (ahogy a [`/tempban`](#tempban) esetében).
-- `[--delete-messages]`: a törlendő előzmények időtartama (például `1h`, `1d`, `7d`). A Discord legfeljebb 7 napra korlátozza a törlést. Ez az opció nélkül a [kitiltáskori üzenettörlés](./sanctions.mdx#ban-delete) értéke érvényes.
-- `[--delete-invites]`: törli a tag által létrehozott meghívókat a szankció alkalmazása után (lásd [A szankcionált tag meghívói](./sanctions.mdx#delete-invites)).
-- `[--silent]`: ne küldjön privát üzenetet a célpontnak.
+- `[duration]`: ha megadod, a kitiltás ideiglenes lesz, mint a [`/tempban`](#tempban) esetében.
+- `[--delete-messages]`: törli a tag friss üzeneteit a választott időtartamra visszamenőleg (például `1h`, `1d`, `7d`). A Discord a törlést 7 napra korlátozza. Az opció nélkül az [Üzenetek törlése kitiltáskor](./sanctions.mdx#ban-delete) beállítás érvényes.
 
 :::tip
-Egy felhasználót a [Discord-azonosítója](../guides/id) alapján is kitilthatsz, akkor is, ha nincs bejelentkezve, vagy nincs a szervereden.
+Kitilthatsz egy felhasználót a [Discord-azonosítója](../guides/id) alapján is, akkor is, ha nincs online vagy nincs a szervereden.
 :::
 
-### <Icon src="/img/icons/SanctionsBANTemp.svg" alt="icon SanctionsBANTemp" title=":iconSanctionsBANTemp:"/>  Felhasználó ideiglenes kitiltása {#tempban}
+### Felhasználó ideiglenes kitiltása {#tempban}
 
-A `/tempban` parancs lehetővé teszi, hogy ideiglenesen megtiltsd egy felhasználó hozzáférését a szerveredhez.
+A `/tempban` a megadott `(duration)` időre megtiltja egy felhasználónak a szervered elérését.
 
-Használd a parancsot: ```/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+<Command name="/tempban (user) (duration) [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
 
-Cseréld ki a `(user)` részt a kívánt megemlítésre vagy azonosítóra, a `(duration)` részt a kitiltás időtartamára, a `[reason]` részt pedig a szankció indokára. A `[--delete-messages]` paraméterrel törölheted a tag üzeneteinek előzményeit (legfeljebb 7 napra visszamenőleg).
+A `[--delete-messages]` a tag friss üzeneteit is törli, legfeljebb 7 napra visszamenőleg.
 
-### <Icon src="/img/icons/SanctionsSOFTBAN.svg" alt="icon SanctionsSOFTBAN" title=":iconSanctionsSOFTBAN:"/> Felhasználó softbanja {#softban}
+### Felhasználó softbanolása {#softban}
 
-A `/softban` parancs kitilt, majd azonnal fel is old egy tagot. Ezzel **törölheted az üzenetei előzményeit**, anélkül hogy véglegesen kizárnád a szerverről: új meghívóval visszatérhet.
+A `/softban` kitilt, majd azonnal vissza is fogad egy tagot. Ez **törli az üzenetei előzményeit** anélkül, hogy véglegesen kizárná: új meghívóval visszatérhet.
 
-Használd a parancsot: ```/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]```
+<Command name="/softban (member) [--delete-messages=duration] [--delete-invites] [--silent] [reason]" />
 
-Cseréld ki a `(member)` részt a kívánt megemlítésre vagy azonosítóra, a `[reason]` részt pedig a szankció indokára. A `[--delete-messages]` paraméterrel kiválaszthatod, mekkora időtartamnyi üzenetet töröljön.
+A `[--delete-messages]` kiválasztja, mennyi időre visszamenőleg törlődjenek az üzenetek.
 
 :::tip
-A softban különösen **feltört fiókoknál** hasznos: kitakarítod a spamet, és felszabadítod a fiókot, anélkül hogy véglegesen kizárnád a tagot, miután az megvédte a fiókját.
+A softban jól használható **meghackelt fiókoknál**: törli a fiók által küldött spamet, a tag pedig visszatérhet, miután biztonságba helyezte a fiókját.
 :::
 
-### <Icon src="/img/icons/SanctionsUNBAN.svg" alt="icon SanctionsUNBAN" title=":iconSanctionsUNBAN:"/> Felhasználó kitiltásának feloldása {#unban}
+### Felhasználó kitiltásának feloldása {#unban}
 
-Az `/unban` parancs lehetővé teszi, hogy feloldd egy korábban kitiltott felhasználó kitiltását, így újra csatlakozhat a szerveredhez.
+Az `/unban` feloldja egy felhasználó kitiltását, így újra csatlakozhat a szervered.
 
-Használd a parancsot: ```/unban (user) [--silent] [reason]```
+<Command name="/unban (user) [--silent] [reason]" />
 
-Cseréld ki a `(user)` részt a kívánt azonosítóra, a `[reason]` részt pedig a kitiltás feloldásának indokára.
+A `(user)` helyére írd be az [azonosítóját](../guides/id).
 
 ## <Icon src="/img/icons/SanctionsKICK.svg" alt="icon SanctionsKICK" title=":iconSanctionsKICK:" /> Felhasználó kirúgása {#kick}
 
-A `/kick` parancs lehetővé teszi, hogy kirúgj egy tagot a szerveredről anélkül, hogy kitiltanád. A felhasználó újra csatlakozhat a szerverhez, ha érvényes meghívója van.
+A `/kick` kirúg egy tagot a szerveredről kitiltás nélkül. Visszatérhet, ha érvényes meghívója van.
 
-Használd a parancsot: ```/kick (member) [--delete-invites] [--silent] [reason]```
-
-Cseréld ki a `(member)` részt a kívánt megemlítésre vagy azonosítóra, a `[reason]` részt pedig a szankció indokára.
+<Command name="/kick (member) [--delete-invites] [--silent] [reason]" />
 
 ## <Icon src="/img/icons/SanctionsTIMEOUT.svg" alt="icon SanctionsTIMEOUT" title=":iconSanctionsTIMEOUT:" /> Felhasználó időkorlátozása (vagy Mute) {#timeout}
 
-A `/mute` parancs lehetővé teszi, hogy ideiglenesen korlátozd egy tag szerveren való interakciós képességét. Ebben az időszakban a tag nem tud üzenetet küldeni, reagálni, hangcsatornához csatlakozni, sem privát üzenetet küldeni a többi tagnak.
+A `/mute` egy időre megakadályozza, hogy egy tag a szerveren bármit tegyen. Nem küldhet üzenetet, nem reagálhat, nem csatlakozhat hangcsatornához, és nem küldhet privátüzenetet más tagoknak.
 
-Használd a parancsot: ```/mute (member) (duration) [--force-timeout] [--silent] [reason]```
+<Command name="/mute (member) (duration) [--force-timeout] [--silent] [reason]" />
 
-Cseréld ki a `(member)` részt a kívánt megemlítésre vagy azonosítóra, a `(duration)` részt a mute időtartamára (pl.: `10m`, `1h`, `1d`), a `[reason]` részt pedig a szankció indokára.
+A `(duration)` helyére írd be a mute hosszát, például `10m`, `1h` vagy `1d`.
 
-:::tip
-A `[--force-timeout]` opció (előtaggal `ft` álnévvel) lehetővé teszi, hogy megkerüld a küszöbszabályt, és kikényszerítsd a Discord időkorlátjának használatát, még ha be is van állítva Mute szerepkör. Az időtartam ilyenkor nem haladhatja meg a 28 napot.
+### Discord-időkorlát vagy Mute szerepkör? {#mute-type}
 
-A [Mute szerepkört](./sanctions.mdx#mute) és a [mute küszöböt](./sanctions.mdx#mute-threshold) a `/settings` parancsban állíthatod be, a „**Moderálás**” lapon, a „**Szankciók**” részen, a „**Mute**” sorban. A beállított küszöb fölött a bot automatikusan a Mute szerepkört alkalmazza a Discord időkorlátja helyett, így a 28 napnál hosszabb időtartamok is lehetségesek.
-:::
+A Discord időkorlátja nem lehet hosszabb 28 napnál. Ennél hosszabbhoz állíts be egy [Mute szerepkört](./sanctions.mdx#mute) és egy [mute-küszöböt](./sanctions.mdx#mute-threshold):
 
-### <Icon src="/img/icons/SanctionsUNTIMEOUT.svg" alt="icon SanctionsUNTIMEOUT" title=":iconSanctionsUNTIMEOUT:" /> Felhasználó időkorlátjának feloldása {#untimeout}
+<SettingsPath to={['Moderálás', 'Szankciók', 'Mute']} />
 
-Az `/unmute` parancs lehetővé teszi, hogy azonnal feloldd egy időkorlátozott tag korlátozásait, így visszanyeri az összes interakciós képességét a szerveren.
+A küszöb fölött a bot automatikusan a Mute szerepkört alkalmazza a Discord-időkorlát helyett.
 
-Használd a parancsot: ```/unmute (member) [--silent] [reason]```
+A `[--force-timeout]` opció (előtaggal `ft` álnév) figyelmen kívül hagyja ezt a küszöböt, és akkor is a Discord-időkorlátot kényszeríti, ha van beállított Mute szerepkör. Ilyenkor az időtartam legfeljebb 28 nap lehet.
 
-Cseréld ki a `(member)` részt a kívánt megemlítésre vagy azonosítóra, a `[reason]` részt pedig az időkorlát feloldásának indokára.
+### Felhasználó időkorlátjának feloldása {#untimeout}
+
+Az `/unmute` azonnal feloldja az időkorlátban vagy mute-ban lévő tag korlátozásait. A tag visszakapja minden interakciós lehetőségét a szerveren.
+
+<Command name="/unmute (member) [--silent] [reason]" />
 
 ## <Icon src="/img/icons/SanctionsJAIL.svg" alt="icon SanctionsJAIL" title=":iconSanctionsJAIL:" /> Felhasználó jailbe helyezése {#jail}
 
-A `/jail` parancs lehetővé teszi, hogy elszigetelj egy tagot egy korlátozó szerepkör megadásával. A Jail a kitiltás alternatívájaként szolgál: a tag nagyon korlátozott hozzáférést tart meg a szerverhez ahelyett, hogy teljesen kizárnák.
+A `/jail` egy korlátozó szerepkör megadásával elszigeteli a tagot. A kitiltás alternatívája: a tag nagyon korlátozott hozzáférést megtart a szerverhez ahelyett, hogy teljesen kizárnánk. A hangcsatornájáról is lecsatlakoztatjuk.
 
-Használd a parancsot: ```/jail (member) [--delete-invites] [--silent] [reason]```
-
-Cseréld ki a `(member)` részt a kívánt megemlítésre vagy azonosítóra, a `[reason]` részt pedig a szankció indokára.
+<Command name="/jail (member) [--delete-invites] [--silent] [reason]" />
 
 :::warning
-A [Jail szerepkört](./sanctions.mdx#jail) be kell állítani a `/settings` parancsban, mielőtt használhatnád ezt a parancsot. Az automatikus modulok viszont időkorlátra váltanak, ha nincs beállítva Jail szerepkör. A jailbe helyezett tag a hangcsatornájáról is le lesz választva.
+Állítsd be a [Jail szerepkört](./sanctions.mdx#jail) a `/settings` parancsban, mielőtt használod ezt a parancsot. Az automatikus modulok időkorlátot alkalmaznak, ha nincs beállított Jail szerepkör.
 :::
 
-### <Icon src="/img/icons/SanctionsJAILTemp.svg" alt="icon SanctionsJAILTemp" title=":iconSanctionsJAILTemp:" /> Felhasználó ideiglenes jailbe helyezése {#tempjail}
+### Felhasználó ideiglenes jailbe helyezése {#tempjail}
 
-A `/tempjail` parancs lehetővé teszi, hogy meghatározott időre jailbe helyezz egy tagot.
+A `/tempjail` a megadott `(duration)` időre jailbe helyez egy tagot.
 
-Használd a parancsot: ```/tempjail (member) (duration) [--delete-invites] [--silent] [reason]```
+<Command name="/tempjail (member) (duration) [--delete-invites] [--silent] [reason]" />
 
-Cseréld ki a `(member)` részt a kívánt megemlítésre vagy azonosítóra, a `(duration)` részt a jailben töltött idő hosszára, a `[reason]` részt pedig a szankció indokára.
+### Felhasználó kiszabadítása {#unjail}
 
-### <Icon src="/img/icons/SanctionsUNJAIL.svg" alt="icon SanctionsUNJAIL" title=":iconSanctionsUNJAIL:" /> Felhasználó kiengedése {#unjail}
+Az `/unjail` elveszi a Jail szerepkört egy tagtól, aki visszakapja a szokásos hozzáférését a szerverhez.
 
-Az `/unjail` parancs lehetővé teszi, hogy elvedd egy tagtól a Jail szerepkört, így visszanyeri a normál hozzáférését a szerverhez.
+<Command name="/unjail (member) [--silent] [reason]" />
 
-Használd a parancsot: ```/unjail (member) [--silent] [reason]```
-
-Cseréld ki a `(member)` részt a kívánt megemlítésre vagy azonosítóra, a `[reason]` részt pedig a kiengedés indokára.
-
-A karanténban lévő tag (minimális fiókkor, Discord-karantén) nincs jailben: az `/unjail` elutasítja, és megmondja, hogyan oldható fel a karanténja.
+A karanténban lévő tag (minimális fiókkor, Discord-karantén) nincs jailben: az `/unjail` elutasítja, és jelzi, hogyan oldható fel a karanténja.
 
 ## <Icon src="/img/icons/SanctionsWARN.svg" alt="icon SanctionsWARN" title=":iconSanctionsWARN:" /> Felhasználó figyelmeztetése {#warn}
 
-A `/warn` parancs lehetővé teszi, hogy hivatalosan figyelmeztess egy tagot a bot által küldött privát üzenetben.
+A `/warn` hivatalosan figyelmeztet egy tagot a bot által küldött privátüzenettel.
 
-Használd a parancsot: ```/warn (member) [--silent] [reason]```
+<Command name="/warn (member) [--silent] [reason]" />
 
-Cseréld ki a `(member)` részt a kívánt megemlítésre vagy azonosítóra, a `[reason]` részt pedig a figyelmeztetés indokára.
+Ha több figyelmeztetés után automatikusan súlyosabb szankciót szeretnél, kapcsold be a [szankciók eszkalációját](./sanctions.mdx#escalation).
 
-## 📝 Moderációs jegyzet {#note}
+## <BotIcon name="Custom" />Moderációs jegyzet {#note}
 
-A `/note` parancs lehetővé teszi, hogy hozzáadd vagy módosítsd egy tag **belső moderációs jegyzetét**, anélkül hogy a [`/modview`](#modview) parancson kellene keresztülmenned. A jegyzetet csak a moderátorok látják.
+A `/note` hozzáadja vagy módosítja egy tag **belső moderációs jegyzetét** a [`/modview`](#modview) használata nélkül. Csak a moderátorok látják.
 
-Használd a parancsot: ```/note (user)```
+<Command name="/note (user)" />
 
-Cseréld ki a `(user)` részt a kívánt megemlítésre vagy azonosítóra. Egy ablak nyílik meg a jegyzet beírásához vagy módosításához, legfeljebb 300 karakterig. A jegyzet hozzáadása, módosítása és törlése rögzül a [moderációs naplókban](#logs).
+Megnyílik egy ablak a jegyzet megírásához, legfeljebb 300 karakterig. A jegyzet hozzáadása, módosítása és törlése bekerül a [moderációs naplókba](#logs).
 
-## 🏷️ Egy tag becenevének módosítása {#nick}
+## <BotIcon name="ID" />Egy tag becenevének módosítása {#nick}
 
-A `/nick` parancs lehetővé teszi, hogy módosítsd egy tag becenevét a szerveren, vagy visszaállítsd.
+A `/nick` módosítja egy tag becenevét a szerveren, vagy visszaállítja.
 
-Használd a parancsot: ```/nick (user) [pseudo]```
+<Command name="/nick (user) [pseudo]" />
 
-Cseréld ki a `(user)` részt a kívánt megemlítésre vagy azonosítóra. A `[pseudo]` paraméter az alkalmazandó új becenév (legfeljebb 32 karakter). Ha elhagyod, a tag beceneve visszaáll.
+A `[pseudo]` az új becenév, legfeljebb 32 karakter. Nélküle a tag beceneve visszaáll.
 
-:::info
-A parancshoz a **Becenevek kezelése** Discord-jogosultság szükséges, és a `nickname`, `rename` és `setnick` álnevekkel is elérhető [előtaggal kiadott parancsként](../guides/prefix). A módosítások rögzülnek a szerver naplóiban.
-:::
+A módosítások bekerülnek a szerver naplóiba. [Előtaggal használt parancsként](../guides/prefix) a `nickname`, `rename` és `setnick` álnevek is működnek.
 
-## 🧹 Üzenetcsoport törlése {#clear}
+## <BotIcon name="Trash" />Üzenetcsoport törlése {#clear}
 
-A `/clear` parancs lehetővé teszi, hogy gyorsan töröld egy szöveges csatorna adott számú üzenetét. Megadhatsz egy felhasználót, hogy csak az ő üzeneteit töröld.
+A `/clear` egyszerre több üzenetet töröl egy szöveges csatornában.
 
-Használd a parancsot: ```/clear (amount) [user]```
+<Command name="/clear (amount) [user]" />
 
-Cseréld ki az `(amount)` részt a törölni kívánt üzenetek számára (2-től 100-ig). Add hozzá a `[user]` részt megemlítéssel vagy azonosítóval, hogy csak az ő üzeneteit célozd a csatornában. Előtaggal a parancs a `clean` álnévre is válaszol.
+- `(amount)`: a törlendő üzenetek száma, 2 és 100 között.
+- `[user]`: ha csak az adott személy üzeneteit szeretnéd törölni a csatornában.
 
-## 🕒 Lassított mód bekapcsolása egy csatornában {#slowmode}
+Előtaggal a parancs a `clean` álnévre is válaszol.
 
-A `/slowmode` parancs lehetővé teszi, hogy bekapcsold vagy módosítsd egy csatorna lassított módját, hogy korlátozd a felhasználók által küldött üzenetek gyakoriságát.
+## <BotIcon name="Time" />Lassú mód bekapcsolása egy csatornában {#slowmode}
 
-Használd a parancsot: ```/slowmode (delay) [duration] [channel] [reason] [--silent]```
+A `/slowmode` bekapcsolja vagy módosítja egy csatorna lassú módját: minden tagnak várnia kell két üzenet között.
 
-- Cseréld ki a `(delay)` részt az egyes üzenetek között kívánt időtartamra (pl.: `5s`, `1m`, `10m`, `1h`, legfeljebb 6 óráig; `0` a kikapcsoláshoz).
-- Add hozzá a `[duration]` részt, hogy a lassított mód ennyi idő után automatikusan kikapcsoljon (pl. `30m`, `2h`).
-- Add hozzá a `[channel]` részt, ha a lassított módot más csatornára szeretnéd alkalmazni, mint ahol a parancsot kiadod.
-- Add hozzá a `--silent` részt, hogy a csatornában semmit se jelentsen be.
-- Add hozzá a `[reason]` részt az indok megadásához, amely rögzül a szerver naplóiban.
+<Command name="/slowmode (delay) [duration] [channel] [reason] [--silent]" />
 
-## 🕵️ Törölt üzenet visszaszerzése {#snipe}
+- `(delay)`: a várakozási idő két üzenet között, például `5s`, `1m`, `10m` vagy `1h`, legfeljebb 6 óra. A `0` kikapcsolja a lassú módot.
+- `[duration]`: ennyi idő után automatikusan kikapcsolja a lassú módot, például `30m` vagy `2h`.
+- `[channel]`: a lassú módot egy másik csatornában alkalmazza, nem abban, ahol a parancsot beírod.
+- `[reason]`: az indok, amely bekerül a szerver naplóiba.
+- `[--silent]`: nem jelent be semmit a csatornában.
 
-A `/snipe` parancs megjeleníti egy csatorna **törölt üzeneteit**, oldalanként, a legújabbtól a legrégebbiig. Addig nyúlik vissza, ameddig a [memóriában lévő üzenetek](./logs.md#cache): **30 percig** az ingyenes verzióban, **24 óráig** a [Premiumban](/hu/premium). A `/modview` snipe része ugyanezt az időablakot követi.
+## <BotIcon name="Search" />Törölt üzenet visszanyerése {#snipe}
 
-Használd a parancsot: ```/snipe [user] [--channel=#channel]```
+A `/snipe` megjeleníti egy csatorna **törölt üzeneteit**, oldalanként, a legújabbtól a legrégebbiig.
 
-- Argumentum nélkül: megjeleníti az aktuális csatorna törölt üzeneteit.
-- A `[user]` megadásával: csak az adott felhasználó törölt üzeneteit jeleníti meg.
-- A `[--channel]` megadásával: más csatornában keres, mint ahol a parancsot kiadod.
+<Command name="/snipe [user] [--channel=#channel]" />
 
-A válaszból **szankcionálhatod egy üzenet szerzőjét**. A válasz csak neked látható.
+- **Opció nélkül**: annak a csatornának a törölt üzenetei, ahol vagy.
+- **`[user]`**: csak az adott személy törölt üzenetei.
+- **`[--channel]`**: egy másik csatornában keres, nem abban, ahol a parancsot beírod.
 
-:::warning
-A `/snipe` csak azokat az üzeneteket látja, amelyeket a RaidProtect a memóriában tart, 30 percig ([Premiummal](/hu/premium) 24 óráig). Csak akkor őrizzük meg őket, ha az „**Üzenetek gyorsítótárazása**” be van kapcsolva (`/settings`, „**Eszközök**” lap, alapértelmezés szerint kikapcsolva), vagy ha az [anti-spam](./anti-spam.mdx) vagy a [jelentések](./reports.md) aktívak, ami automatikusan bekapcsolja: a `/snipe` használata ilyenkor rögzíti a beállítást, amely akkor is aktív marad, ha az anti-spamet és a jelentéseket később kikapcsolják. Ellenkező esetben a parancs jelzi, hogy az üzenetek gyorsítótára ki van kapcsolva, és felajánlja egy adminisztrátornak (vagy egy olyan tagnak, aki használhatja a `/settings` parancsot, ha az Integrációk jogosultságai érvényben vannak) a bekapcsolását.
-:::
+A válaszból, amelyet csak te látsz, **szankcionálhatod** az üzenet szerzőjét.
 
-Az üzenetek gyorsítótárazásának bekapcsolásához:
+### Az üzenetek gyorsítótárazásának bekapcsolása {#snipe-cache}
 
-1. Add ki a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg az „**Eszközök**” lapot.
-3. Kattints a „**Bekapcsolás**” gombra az „**Üzenetek gyorsítótárazása**” mellett.
+A `/snipe` csak azokat az [üzeneteket látja, amelyeket a RaidProtect a memóriában tart](./logs.md#cache): **30 percig**, vagy **24 óráig** <PremiumTag />. A `/modview` snipe része ugyanezt az időtartamot követi. Ezek az üzenetek soha nem íródnak adatbázisba, a `/privacy` parancs pedig megmutatja, mit tárol a RaidProtect a szervereden.
 
-:::info
-Ezek az üzenetek 30 percig ([Premiummal](/hu/premium) 24 óráig) maradnak a memóriában, és soha nem íródnak adatbázisba. A `/privacy` parancs megmutatja, mit tárol a RaidProtect a szervereden.
-:::
+Megőrzésükhöz kapcsold be a gyorsítótárazást, amely alapértelmezés szerint ki van kapcsolva:
 
-## 🟢 Szolgálatban szerepkör {#onduty}
+<SettingsPath to={['Eszközök', 'Üzenetek gyorsítótárazása']} />
 
-A **szolgálatban szerepkör** lehetővé teszi a moderátoraidnak, hogy jelezzék, elérhetők: az `/onduty` paranccsal mindenki szolgálatba lép vagy kilép a szolgálatból, mi pedig hozzáadjuk vagy elvesszük a beállított szerepkört.
+Kattints a „**Bekapcsolás**” gombra a beállítás mellett. Ha az [anti-spam](./anti-spam.mdx) vagy a [jelentések](./reports.md) aktívak, a gyorsítótár már alapból működik: a `/snipe` használata ilyenkor rögzíti a beállítást, amely akkor is aktív marad, ha az anti-spamet és a jelentéseket később kikapcsolják.
 
-Használd a parancsot: ```/onduty```
+Ha a gyorsítótár ki van kapcsolva, a `/snipe` jelzi ezt, és felajánlja a bekapcsolását egy adminisztrátornak, vagy egy olyan tagnak, aki használhatja a `/settings` parancsot, ha az Integrációk jogosultságai érvényben vannak.
 
-A válasz csak neked látható. Ugyanez a hatás elérhető egy [staff panel (`/display staff`)](./display.mdx#staff) „**Szolgálatban**” gombjával is.
+## <BotIcon name="Success" />Szolgálatban szerepkör {#onduty}
+
+A **szolgálatban szerepkör** lehetővé teszi, hogy a moderátoraid jelezzék, elérhetők. A `/onduty` paranccsal mindenki szolgálatba lép vagy kilép, mi pedig hozzáadjuk vagy elvesszük a beállított szerepkört.
+
+<Command name="/onduty" />
+
+A válasz csak neked látható. Egy [staff panel (`/display staff`)](./display.mdx#staff) „**Szolgálatban**” gombja ugyanezt teszi.
 
 ### A szolgálatban szerepkör beállítása {#onduty-config}
 
@@ -255,35 +273,64 @@ A válasz csak neked látható. Ugyanez a hatás elérhető egy [staff panel (`/
 
 <Settings start="onduty" />
 
+A RaidProtectnek rendelkeznie kell a **Szerepkörök kezelése** jogosultsággal, a szolgálatban szerepkör fölé helyezett szerepkörrel, és módosítania kell tudnia ezt a szerepkört.
+
 :::warning
-A szolgálatban szerepkört a moderátoraid maguk veszik fel: nem hordozhat érzékeny jogosultságot. Elutasítjuk azt a szerepkört, amelynek Adminisztrátor, Szerver kezelése, Szerepkörök kezelése, Csatornák kezelése, Webhookok kezelése, Üzenetek kezelése, Szálak kezelése, Kifejezések kezelése, Események kezelése, Tagok kirúgása vagy Tagok kitiltása jogosultsága van. A RaidProtectnek is rendelkeznie kell a **Szerepkörök kezelése** jogosultsággal, a szolgálatban szerepkör fölött elhelyezett szerepkörrel. A hiba alatt a „**Jogosultságok elvétele**” gomb elvonja ezeket a jogosultságokat a szerepkörtől helyetted: ehhez kell a **Szerepkörök kezelése** jogosultság és egy ennél magasabb szerepkör, és nem vehetsz el olyan jogosultságot, amellyel te magad nem rendelkezel. A RaidProtectnek módosítania is kell tudnia ezt a szerepkört.
+A moderátoraid önkiszolgálással veszik fel ezt a szerepkört: nem lehet rajta semmilyen érzékeny jogosultság. Elutasítjuk azt a szerepkört, amelyen Adminisztrátor, Szerver kezelése, Szerepkörök kezelése, Csatornák kezelése, Webhookok kezelése, Üzenetek kezelése, Szálak kezelése, Kifejezések kezelése, Események kezelése, Tagok kirúgása vagy Tagok kitiltása jogosultság van.
+
+A hiba alatt a „**Jogosultságok elvétele**” gomb a helyedben elveszi ezeket a szerepkörtől. Ehhez kell a **Szerepkörök kezelése** jogosultság és egy ennél magasabb szerepkör, és olyan jogosultságot sem vehetsz el, amellyel te magad nem rendelkezel.
 :::
 
-## 📋 Moderációs naplók {#logs}
+## <BotIcon name="Logs" />Moderációs naplók {#logs}
 
-Alapértelmezés szerint a moderációs naplók a RaidProtect általános naplócsatornájába kerülnek. Beállíthatsz külön naplócsatornát, hogy elválaszd a moderációs műveleteket a többi naplótól.
+Alapértelmezés szerint a moderációs naplók a RaidProtect általános naplócsatornájába kerülnek. Adhatsz nekik saját csatornát, hogy elkülönüljenek a többi naplótól.
 
-1. Add ki a [`/settings` parancsot](../setup.md#settings).
-2. Nyisd meg az „**Eszközök**” lapot.
-3. Kattints a „**Beállítás**” gombra a „**RaidProtect-naplók**” mellett.
-4. A „**Moderáció**” választóban válaszd ki azt a csatornát, ahová a moderációs naplók kerülnek, vagy használd a „**Hozz létre egyet nekem**” gombot.
+<SettingsPath to={['Eszközök', 'RaidProtect-naplók', 'Moderáció']} />
+
+Válaszd ki a csatornát a „**Moderáció**” választóban, vagy használd a „**Hozz létre egyet nekem**” gombot.
 
 <Settings start="logs" />
 
-A „**RaidProtect-naplók**” képernyő három csatornát fog össze: „**Általános**”, „**Moderáció**” és „**Captcha**”. Az üresen hagyott „**Moderáció**” vagy „**Captcha**” csatorna a naplóit az általános csatornába irányítja. A „**Passzív moderációs naplók**” kapcsoló azt dönti el, hogy a RaidProtect azokat a műveleteket is naplózza-e, amelyeket a bot használata nélkül hajtottak végre. A csatornáknak, szerepköröknek, tagoknak, üzeneteknek és a hangnak megvannak a saját [szervernaplói](./logs.md), amelyeket a „**Moderálás**” lapon állíthatsz be.
+A „**RaidProtect-naplók**” képernyő három csatornát fog össze: „**Általános**”, „**Moderáció**” és „**Captcha**”. Az üresen hagyott „**Moderáció**” vagy „**Captcha**” csatorna a naplóit az általános csatornába irányítja. A „**Passzív moderációs naplók**” kapcsoló dönti el, hogy a RaidProtect a bot használata nélkül végzett műveleteket is naplózza-e.
 
-Minden, a `/settings` parancsból módosított beállítás nyomot hagy az „**Általános**” naplócsatornában is: „@mod módosította: **Modul › Opció**: előtte → utána.” Ez többek között lefedi a captchát, az anti-spamet, az anti-raidet, a ScamLenst és a képlistákat, a Más szervereket, a HoneyPotot, a megelőző lassított módot, a minimális fiókkort, a szankciókat, a dupla fiókokat, az átláthatósági összefoglalókat, az időzónát és az üzenetek gyorsítótárazását. A RaidProtect által automatikusan kikapcsolt beállítást „automatikusan” jelöli. Semmi sem íródik, ha az érték nem változik.
+A csatornák, szerepkörök, tagok, üzenetek és a hangcsatornák saját [szervernaplókkal](./logs.md) rendelkeznek, amelyeket a „**Moderálás**” lapon állíthatsz be.
+
+### A beállítások változásainak követése {#settings-logs}
+
+A `/settings` parancsból módosított minden beállítás nyomot hagy az „**Általános**” naplócsatornában is: „@modo módosította: **Modul › Opció**: előtte → utána.” A RaidProtect által automatikusan kikapcsolt beállítást „automatikusan” jelöléssel látjuk el. Semmi nem íródik, ha az érték nem változik.
+
+Többek között a captcha, az anti-spam, az anti-raid, a ScamLens és a képlisták, a Más szerverek, a HoneyPot, a megelőző lassú mód, a minimális fiókkor, a szankciók, a másodlagos fiókok, az átláthatósági összegzések, az időzóna és az üzenetek gyorsítótárazása tartozik ide.
 
 ## Gyakori kérdések {#faq}
 
+### Mi a különbség a ban, a kick és a mute között a Discordon?
+
+A **ban** megtiltja a szerver elérését, véglegesen vagy meghatározott időre. A **kick** kirúgja a tagot, aki érvényes meghívóval visszatérhet. A **mute** a szerveren hagyja, de egy időre megakadályozza, hogy írjon, reagáljon és hangcsatornához csatlakozzon.
+
+### Hogyan tiltsak ki ideiglenesen valakit a Discordon?
+
+Használd a `/tempban` parancsot a személlyel és az időtartammal, például `1d` egy napra, vagy adj meg időtartamot a `/ban` parancsnak. A tagnak küldött privátüzenet egy gombot tartalmaz egy meghívóval a visszatéréshez.
+
+### Hogyan töröljek egyszerre több üzenetet a Discordon?
+
+A `/clear` paranccsal, amely után megadod a törlendő üzenetek számát, 2 és 100 között. Adj meg egy felhasználót, ha csak az ő üzeneteit szeretnéd törölni a csatornában.
+
+### Hogyan láthatok egy törölt üzenetet a Discordon?
+
+Add ki a [`/snipe`](#snipe) parancsot az érintett csatornában. Az üzenetet a RaidProtectnek a törlése előtt a memóriában kellett tartania: ehhez kapcsold be az [üzenetek gyorsítótárazását](#snipe-cache).
+
+### Ingyenesek a RaidProtect moderációs parancsai?
+
+Igen. A `/ban`, `/kick`, `/mute`, `/jail`, `/warn` és az oldal többi parancsa ingyenes. A [Premiummal](/premium) a `/snipe` akár 24 órára visszamenőleg is talál üzeneteket 30 perc helyett, és a szankcionált tag meghívói automatikusan törölhetők.
+
 ### Miért nem talál a /snipe egyetlen üzenetet sem?
 
-A RaidProtect csak akkor tartja az üzeneteket a memóriában, ha az üzenetek gyorsítótárazása be van kapcsolva a `/settings` „**Eszközök**” lapján, vagy ha az anti-spam vagy a jelentések aktívak. Csak az utolsó 30 perc üzenetei érhetők el, a [Premiummal](/hu/premium) 24 óráé.
+A RaidProtect csak akkor tartja az üzeneteket a memóriában, ha az üzenetek gyorsítótárazása be van kapcsolva a `/settings` „**Eszközök**” lapján, vagy ha az anti-spam vagy a jelentések aktívak. Csak az utolsó 30 perc üzenetei érhetők el, a [Premiummal](/premium) 24 óráé.
 
-### Milyen jogosultság kell az /onduty használatához?
+### Milyen jogosultság kell a /onduty használatához?
 
 Alapértelmezés szerint az **Üzenetek kezelése** jogosultság. A Discord Integrációiban módosíthatod. Egy adminisztrátornak előbb be kell állítania a szolgálatban szerepkört a `/settings` „**Eszközök**” lapján.
 
-### Kitilthatok egy olyan felhasználót, aki nincs a szervereden?
+### Kitilthatok olyan felhasználót, aki nincs a szerveremen?
 
 Igen, a `/ban` paranccsal és a [Discord-azonosítójával](../guides/id).

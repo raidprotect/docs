@@ -1,44 +1,49 @@
 ---
-title: Captcha (verifisering)
-description: "RaidProtects captcha stopper selfbots og raid: hvert nye medlem må bevise at det er et menneske før det får tilgang til Discord-serveren din."
+title: "Discord-captcha: verifiser nye medlemmer"
+sidebar_label: Captcha (verifisering)
+description: "Sett et captcha ved inngangen til Discord-serveren din: hvert nye medlem må bevise at det er et menneske, og raid og selfbots holdes ute."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import CaptchaMockup from '@site/src/components/DiscordMessage/mockups/captcha';
 
+[Raid](/learn/discord-raid) og [selfbots](/learn/self-bot) sender automatiske kontoer inn på Discord-serveren din. **Captchaet** i RaidProtect stopper dem ved inngangen: hvert nytt medlem må løse et lite puslespill før det får tilgang til kanalene dine. Det er valgfritt, og du velger når det skal kreves: ved hver ankomst, bare under et raid, eller også for mistenkelige kontoer.
+
 <CaptchaMockup />
 
-**Captcha** fra RaidProtect ber hvert nye medlem løse et lite puslespill før det får tilgang til Discord-serveren din. Slik stopper du [selfbots](/no/learn/self-bot) og [raid](/no/learn/discord-raid) ved å filtrere ut kontoer som ikke er mennesker.
+<InBrief>
 
-Det er en av de mest populære funksjonene i RaidProtect, og den er helt valgfri. Du bestemmer når den skal kreves: ved hver ankomst, bare under et raid, eller også for mistenkelige kontoer.
+- <BotIcon name="CaptchaWhite" />**Hva det brukes til:** slippe inn mennesker og blokkere automatiske kontoer før den første meldingen.
+- <BotIcon name="Time" />**Som standard:** når det er slått på, gjelder det ved hver ankomst, med 3 forsøk og 30 sekunder til å løse puslespillet.
+- <BotIcon name="Settings" />**Hvor du stiller det inn:** <SettingsPath to={['Ankomster', 'Captcha']} />
 
-:::tip Hvorfor et captcha?
-Et raid bygger nesten alltid på engangskontoer som er opprettet i serie og som alle blir med i løpet av noen sekunder. Et menneske løser et lite puslespill uten problemer, mens et skript klarer det ikke eller blir avslørt. Captchaet stopper derfor disse kontoene **før** de rekker å skrive en eneste melding.
-:::
+</InBrief>
 
-## ❓ Slik fungerer captchaet {#working}
+## <BotIcon name="CaptchaWhite" />Hvordan fungerer captchaet? {#working}
 
-Captchaet bygger på rollen **@Ikke verifisert** og kanalen **#verifisering**. Når en bruker blir med på serveren din:
-- **Venteposisjon:** brukeren får rollen **@Ikke verifisert**, som begrenser tilgangen til kanalen **#verifisering**. Brukeren blir nevnt der, og nevningen slettes deretter, slik at brukeren finner kanalen igjen.
-- **Oppgave:** i kanalen klikker brukeren på knappen «**Verifiser**» i meldingen «**Verifiseringssystem**» og løser et puslespill i [RaidProtect-Activityen](#activity), uten å forlate Discord. Hvis du har valgt [tastaturet i Discord](#keypad), skriver brukeren i stedet inn en kode som vises i et bilde.
-- **Bestått:** rollen **@Ikke verifisert** fjernes, og medlemmet får tilgang til serveren. [Automatiske roller](./onboarding.md#autorole) og [velkomstmeldingen](./onboarding.md#welcome-message) sendes på dette tidspunktet.
-- **Ikke bestått:** når forsøkene er brukt opp, blir medlemmet kastet ut, satt i jail eller blokkert i noen minutter før et nytt forsøk, avhengig av innstillingen din. Hver runde med oppbrukte forsøk noteres på medlemmet, selv om det forlater serveren (også etter et mislykket forsøk): en [andre feil på under 24 timer](#lock) låser captchaet i 24 timer.
-- **Logger:** hver ankomst noteres i loggkanalen med datoen kontoen ble opprettet, i tillegg til beståtte og mislykkede forsøk og utløpte frister. Loggen for et bestått captcha viser hvilken oppgave som ble løst («**Gåte i Activity**», «**Tastatur i Discord**» eller «**Skrevet kode**») og hvor lang tid det tok.
-- **Diagnose:** RaidProtect oppdager selv problemer med tillatelser, med kanalens synlighet i Discords [onboarding](../guides/onboarding.md) og med lekkasjer av rollen **@Ikke verifisert**, og foreslår å rette dem.
+Et raid bygger nesten alltid på engangskontoer som er opprettet i serie og som alle blir med i løpet av noen sekunder. Et menneske løser et lite puslespill uten problemer, mens et skript klarer det ikke eller blir avslørt. Captchaet stopper derfor disse kontoene **før** de kan skrive en eneste melding.
 
-Meldingen «**Verifiseringssystem**» ligger fast for alle nyankomne: én melding, alltid den samme, og ingen kan skrive i **#verifisering**. Knappen «**Oversett**» oversetter den til medlemmets språk. Hvis meldingen slettes, sender RaidProtect den ut på nytt av seg selv ved neste ankomst, når Captcha-skjermen åpnes, eller med `/display`.
+Det bygger på en rolle **@Ikke verifisert** og en kanal **#verifisering**. Når en bruker blir med på serveren din:
 
-:::info
-**Ingen utkasting som standard.** Et nytt captcha kaster ikke ut medlemmer som ikke løser det: de blir værende på serveren, uten tilgang, helt til de er verifisert. Du kan angi en [frist før utkasting](#timeout).
-:::
+1. **Brukeren venter ved inngangen.** Vi gir brukeren rollen **@Ikke verifisert**, som begrenser tilgangen til kanalen **#verifisering**. Brukeren nevnes der, og omtalen slettes etterpå: slik finner brukeren kanalen.
+2. **Brukeren tar prøven.** Brukeren klikker på knappen «**Verifiser**» i meldingen «**Verifiseringssystem**» og løser et puslespill i [RaidProtect-Activityen](#activity), uten å forlate Discord. Hvis du har valgt [tastaturet i Discord](#keypad), skriver brukeren i stedet inn en kode som vises i et bilde.
+3. **Hvis brukeren består, kommer brukeren inn.** Rollen **@Ikke verifisert** fjernes, og medlemmet får tilgang til serveren. Da får medlemmet [autorollene](./onboarding.md#autorole) og [velkomstmeldingen](./onboarding.md#welcome-message) sin.
+4. **Hvis forsøkene er brukt opp, sanksjoneres brukeren.** Etter [innstillingen din](#difficulty) kastes brukeren ut, settes i jail eller blokkeres noen minutter før et nytt forsøk. [Et andre mislykket forsøk innen 24 timer](#lock) låser captchaet i 24 timer.
+
+**Et medlem som ikke prøver captchaet, kastes ikke ut som standard.** Medlemmet blir værende på serveren, uten tilgang, til det er verifisert. Du kan angi en [frist før utkasting](#timeout).
+
+**Meldingen «Verifiseringssystem»** er den samme for alle nyankomne, og ingen kan skrive i **#verifisering**. Knappen «**Translate**» oversetter den til språket til medlemmet. Hvis meldingen slettes, poster RaidProtect den på nytt av seg selv ved neste ankomst, når Captcha-skjermen åpnes, eller med `/display`.
+
+**I loggene** noteres hver ankomst med datoen kontoen ble opprettet, samt vellykkede forsøk, feil og utløpte frister. Loggen over et vellykket forsøk oppgir prøven som er tatt («**Gåte i Activity**», «**Tastatur i Discord**» eller «**Skrevet kode**») og tiden som gikk med.
+
 :::warning
-**Håndtering av tillatelser:** tillatelsene til rollen **@Ikke verifisert** settes automatisk opp av RaidProtect. Du kan gi rollen og kanalen nye navn, men ikke slett dem. RaidProtect trenger tillatelsene `KICK_MEMBERS` og `MANAGE_ROLES`, og må stå over rollen **@Ikke verifisert**.
+RaidProtect setter selv tillatelsene til rollen **@Ikke verifisert**. Du kan gi rollen og kanalen nye navn, men ikke slett dem. RaidProtect trenger tillatelsene `KICK_MEMBERS` og `MANAGE_ROLES`, og må stå over rollen **@Ikke verifisert**.
 :::
 
 ### Puslespillet i Activity {#activity}
 
-Knappen «**Verifiser**» åpner **RaidProtect-Activityen**: medlemmet løser et lite puslespill rett i Discord, både på datamaskin og mobil, i serverens farger og med kanallenkene fra [onboardingen](../guides/onboarding.md) din. På en [Premium](/no/premium)-server som har et ikon, vises det i stedet for RaidProtect-logoen. Etter verifiseringen får medlemmet se [velkomstkortet](./onboarding.md#welcome-message) sitt der.
+Knappen «**Verifiser**» åpner **RaidProtect-Activityen**: medlemmet løser et lite puslespill rett i Discord, både på datamaskin og mobil, i serverens farger og med kanallenkene fra [onboardingen](../guides/onboarding.md) din. På en [Premium](/premium)-server som har et ikon, vises det i stedet for RaidProtect-logoen. Etter verifiseringen får medlemmet se [velkomstkortet](./onboarding.md#welcome-message) sitt der.
 
 Activityen trekker tilfeldig én av de to oppgavene, blant dem som er avmerket under [Vanskelighetsgrad](#difficulty):
 
@@ -56,7 +61,6 @@ Under et raid, eller for et medlem som nettopp har feilet, kan Activityen gi en 
 - **Gjennomgang av teamet ditt:** ved tvil blir medlemmet stående ved inngangen, uten at noen frist løper, og teamet ditt får en automatisk captcha-rapport. Den havner i kanalen for [rapporter](./reports.md), ellers i [captcha-loggene](#logs), ellers i serverloggene. Når rapporten er tatt hånd om, tilbyr den «**Slipp inn**», «**Koble til et annet medlem**» (med [Identity Update](#activity-alts)) og «**Avslå**», som bruker handlingen du har valgt for mislykket captcha (utkasting, jail eller blokkering): sanksjonsmenyen vises ikke der.
 - **Jail etter brukte forsøk:** denne jailen har ingen varighet og åpner også en gjennomgangsrapport. «**Slipp inn**» opphever jailen og verifiserer medlemmet. Ellers kan du sanksjonere medlemmet.
 - **Samtykke avslått:** hvis [samtykketrinnet](#consent) vises og medlemmet nekter at enheten kontrolleres, får medlemmet handlingen for mislykket captcha, som etter brukte forsøk (utkasting, jail eller blokkering).
-- **Sletting av data:** et medlem kan be om at verifiseringsdataene slettes ved å skrive til [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Medlemmet må da ta captchaet på nytt, og sanksjonene beholdes.
 
 </details>
 
@@ -66,7 +70,7 @@ På noen enheter starter ikke Activityen. Etter noen sekunder får medlemmet da 
 
 ### Tastaturet i Discord {#keypad}
 
-Noen medlemmer nøler med å åpne en Activity fordi de tror det er svindel. Du kan i stedet tilby dem et captcha som holder seg helt i Discord: velg «**Tastatur i Discord (frarådes)**» i valgmenyen «**Status**».
+Noen medlemmer nøler med å åpne en Activity, som de tar for svindel. Du kan i stedet tilby dem en kode som skrives inn på et tastatur, i en Discord-melding: i velgeren «**[Status](#display-mode)**» velger du «**Tastatur i Discord (frarådes)**».
 
 - Knappen «**Verifiser**» sender medlemmet et bilde med en kode på 5 tegn (sifre og bokstaver fra A til F) og et tastatur med 16 taster, som stokkes om for hvert captcha. «**Slett**» tar inntastingen på nytt. Beskjeden er flyktig.
 - Koden vurderes når den er fullstendig. En feil kode koster ett forsøk, med de samme [forsøkene og den samme handlingen ved feil](#difficulty) som puslespillet.
@@ -83,7 +87,7 @@ Hvis du bytter fra Activityen til tastaturet, eller omvendt, blir captcha-meldin
 
 RaidProtect henter ikke IP-adressen til medlemmer som tar captchaet, og Activityen viser dette selv til medlemmet.
 
-- **Kontroll av enheten:** for å oppdage automater og dobbeltkontoer kontrollerer Activityen medlemmets enhet. Det vi registrerer, brukes til å gjenkjenne en enhet vi har sett før, ikke til å finne ut hvem som bruker den. Trinnet som informerer medlemmet og ber om samtykke, stiller du inn under [samtykke](#consent).
+For å oppdage automater og dobbeltkontoer kontrollerer Activityen enheten til medlemmet. Det vi registrerer, brukes til å kjenne igjen en enhet vi har sett før, ikke til å vite hvem som bruker den. Trinnet som informerer medlemmet og ber om samtykke, stilles inn med [samtykket](#consent).
 
 <details>
 <summary>Hva RaidProtect registrerer, og hva det ikke registrerer</summary>
@@ -93,7 +97,9 @@ RaidProtect henter ikke IP-adressen til medlemmer som tar captchaet, og Activity
 
 </details>
 
-Et medlem kan be om at verifiseringsdataene slettes ved å skrive til [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Hvis du vil forstå de ulike måtene å verifisere medlemmer på, kan du lese artikkelen vår om [captcha og verifisering på Discord](/no/learn/captcha-discord).
+Et medlem kan be om at verifiseringsdataene slettes ved å skrive til [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Medlemmet tar da captchaet på nytt, og sanksjonene blir stående.
+
+For å forstå de ulike måtene å verifisere medlemmer på, les artikkelen vår om [captcha og verifisering på Discord](/learn/captcha-discord).
 
 ### Dobbeltkontoer oppdaget av captchaet <span className="badge-experiment">Eksperiment</span> {#activity-alts}
 
@@ -112,13 +118,11 @@ Du får bare se kontoene på serveren din: det sies ingenting om andre servere. 
 
 <ExperimentCard title="Identity Update">
 
-Oppdagelsen av dobbeltkontoer er en del av **Identity Update**, som er på eksperimentstadiet: den er ennå ikke tilgjengelig på alle servere.
+**Identity Update** er et eksperiment kun for <PremiumTag />-servere.
 
 </ExperimentCard>
 
-## 🚪 Slik setter du opp captchaet {#config}
-
-Det er enkelt og raskt å sette opp captchaet.
+## <BotIcon name="Settings" />Hvordan setter jeg opp captchaet? {#config}
 
 1. Kjør [kommandoen `/settings`](../setup.md#settings).
 2. Åpne fanen «**Ankomster**».
@@ -126,11 +130,13 @@ Det er enkelt og raskt å sette opp captchaet.
 4. Velg kanalen der captchaene skal gjennomføres, eller bruk knappen «**Opprett en for meg**».
 5. Klikk på «**Slå på**». Rollen **@Ikke verifisert** opprettes, og tillatelsene settes i alle kanaler.
 
-Captchaet starter utløst **Alltid**, med 3 forsøk, 30 sekunder til å løse puslespillet og uten frist før utkasting. Deretter justerer du hver innstilling fra Captcha-skjermen, og de neste avsnittene følger rekkefølgen der, ovenfra og ned.
+Captchaet starter med utløsingen **Alltid**, med 3 forsøk, 30 sekunder til å løse puslespillet og ingen frist før utkasting. Du endrer deretter hver innstilling på samme skjerm. Delene nedenfor følger den ovenfra og ned.
 
 <Settings start="captcha" />
 
 ### Status {#display-mode}
+
+<SettingsPath to={['Ankomster', 'Captcha', 'Status']} />
 
 Valgmenyen «**Status**» slår captchaet på eller av:
 
@@ -146,6 +152,8 @@ Hvis captchaet skal være diskret utenom raid, kan du heller sette [utløsingen]
 :::
 
 ### Utløsing {#trigger}
+
+<SettingsPath to={['Ankomster', 'Captcha', 'Utløsing']} />
 
 Valgmenyen «**Utløsing**» avgjør når nyankomne tar captchaet:
 
@@ -166,7 +174,9 @@ Utløsingen **Smart** vurderer profilen til hver nyankomne. Et medlem som teamet
 
 ### Vanskelighetsgrad {#difficulty}
 
-Linjen «**Vanskelighetsgrad**» oppsummerer disse innstillingene. Klikk på «**Rediger**» ved siden av for å endre dem i et vindu.
+<SettingsPath to={['Ankomster', 'Captcha', 'Vanskelighetsgrad']} />
+
+Klikk på «**Rediger**» ved siden av linjen «**Vanskelighetsgrad**», som oppsummerer disse innstillingene, for å endre dem i et vindu.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -177,13 +187,13 @@ Linjen «**Vanskelighetsgrad**» oppsummerer disse innstillingene. Klikk på «*
 | «**Løsningstid**» | Deaktivert, 15, 30 eller 45 sekunder, 1, 2, 3 eller 5 minutter: tiden medlemmet får til å løse puslespillet, regnet fra den første oppgaven | 30 sekunder |
 | «**Tilbudte oppgaver**» | «**Puslespill**» (dra brikken til riktig plass) og «**Koble prikkene**», minst én: hver nye oppgave trekkes tilfeldig blant de avmerkede. Bare med Activity | Begge |
 
-:::info
-Valget «**Forsøk brukt opp: Jail**» setter medlemmet i [jail](./sanctions.mdx#jail) i stedet for å kaste det ut. Det krever at jail-rollen er satt opp under fanen «**Moderering**» > «**Sanksjoner**». Valget «**Forsøk brukt opp: Blokker i 10 min**» lar medlemmet bli på serveren: det venter i 10 minutter og begynner deretter på nytt med friske forsøk.
-:::
+Når forsøkene er brukt opp:
 
-:::note
-Uansett hvilken handling du velger, låser en andre runde med oppbrukte forsøk på under 24 timer captchaet i 24 timer: se [24-timerslåsen](#lock).
-:::
+- «**Forsøk brukt opp: Kast ut**» kaster medlemmet ut av serveren.
+- «**Forsøk brukt opp: Jail**» setter medlemmet i [jail](./sanctions.mdx#jail). Det krever en jail-rolle, som settes opp i fanen «**Moderering**» > «**Sanksjoner**».
+- «**Forsøk brukt opp: Blokker i 10 min**» lar medlemmet bli på serveren: medlemmet venter 10 minutter og prøver deretter på nytt med nye forsøk.
+
+I alle tre tilfellene utløser en andre runde med brukte forsøk innen 24 timer [24-timerslåsen](#lock).
 
 :::tip Eksempel på innstilling
 For en åpen fellesskapsserver bør du beholde utløsingen **Alltid**, 3 forsøk og 30 sekunder, med «**Forsøk brukt opp: Blokker i 10 min**»: et ekte medlem som gjør en feil, prøver raskt igjen, mens et skript kaster bort tiden. For en mer lukket server, der man mest blir med via invitasjon, er utløsingen **Automatisk** bedre: captchaet kreves da bare under et raid eller et høyt DISCON-varsel, i henhold til [Auto RaidMode](./raid-mode.md#action).
@@ -191,9 +201,11 @@ For en åpen fellesskapsserver bør du beholde utløsingen **Alltid**, 3 forsø
 
 ### Påminnelse til uverifiserte <span className="badge-premium">Premium</span> {#reminder}
 
-Et medlem som ikke har løst captchaet, glemmer det ofte. Med [Premium](/no/premium) minner RaidProtect medlemmet på det: på dagene du velger, nevner den rollen **@Ikke verifisert** i captcha-kanalen og sletter deretter meldingen ett til to sekunder senere. Hvert medlem som ikke har løst det, får et varsel som leder tilbake til captchaet, uten at kanalen beholder noe spor.
+<PremiumCard only compact>
 
-Klikk på «**Påminnelse**», ved siden av linjen «**Påminnelse til uverifiserte**», for å stille den inn i et vindu:
+Et medlem som ikke har løst captchaet, glemmer det ofte. RaidProtect minner medlemmet på det: på de valgte dagene nevner den rollen **@Ikke verifisert** i captcha-kanalen og sletter deretter meldingen etter ett til to sekunder. Hvert medlem som ikke har løst det, får et varsel som fører tilbake til captchaet, uten at kanalen beholder noe spor.
+
+I <SettingsPath to={['Ankomster', 'Captcha', 'Påminnelse til uverifiserte']} /> klikker du på «**Påminnelse**» for å stille den inn i et vindu:
 
 | Innstilling | Verdier |
 |---|---|
@@ -203,9 +215,11 @@ Klikk på «**Påminnelse**», ved siden av linjen «**Påminnelse til uverifise
 
 Sendetidspunktet varierer fra dag til dag innenfor tidsrommet, i henhold til [serverens tidssone](./transparency.md#recap-schedule). Ingenting sendes hvis ingen medlemmer har rollen **@Ikke verifisert**. Hvis RaidProtect ikke kan skrive i captcha-kanalen, viser linjen «**Påminnelse til uverifiserte**» et varsel og oppgir tillatelsene som mangler.
 
+</PremiumCard>
+
 ### 24-timerslås ved andre feil {#lock}
 
-Hver runde med oppbrukte forsøk noteres på medlemmet, selv om det forlater serveren etterpå; et medlem som drar etter et mislykket forsøk telles også. En **andre feil på under 24 timer** låser captchaet i 24 timer: medlemmet kan ikke prøve igjen, heller ikke ved å forlate serveren og komme tilbake.
+Hver runde med brukte forsøk noteres på medlemmet, selv om medlemmet forlater serveren etterpå. Et medlem som drar etter et mislykket forsøk, telles også. Et **andre mislykket forsøk innen 24 timer** låser captchaet i 24 timer: medlemmet kan ikke prøve på nytt, selv ved å forlate serveren og komme tilbake.
 
 - Med handlingen «**Blokker**» forlenges blokkeringen til låsen er over, og feillogget sier fra om det.
 - Et bestått captcha fjerner låsen.
@@ -213,17 +227,19 @@ Hver runde med oppbrukte forsøk noteres på medlemmet, selv om det forlater ser
 
 ### Frist før utkasting {#timeout}
 
-Valgmenyen «**Frist før utkasting**» tilbyr «**Deaktivert**» (standard), 5, 15 eller 30 minutter, 1 time, eller en «**Egendefinert verdi**» fra 30 sekunder til 1 time, opptil 24 timer med [Premium](/no/premium). Fristen regnes fra medlemmet kommer: hvis medlemmet ikke er verifisert i tide, får det handlingen du har valgt for mislykket captcha (utkasting, jail eller blokkering). Fristen overlever en omstart av boten.
+<SettingsPath to={['Ankomster', 'Captcha', 'Frist før utkasting']} />
+
+Fristen regnes fra medlemmet ankommer: hvis medlemmet ikke er verifisert i tide, får det handlingen du har valgt for mislykket captcha (utkasting, jail eller blokkering). Fristen beholdes selv om boten starter på nytt.
+
+Velg «**Deaktivert**» (standard), 5, 15 eller 30 minutter, 1 time, eller en «**Egendefinert verdi**» fra 30 sekunder til 1 time, opptil 24 timer med <PremiumTag />. En frist på 15 til 30 minutter gir et ekte medlem tid til å komme tilbake til Discord og ta captchaet, og kaster ut kontoene som aldri kommer tilbake.
 
 :::warning
 Når fristen er deaktivert, blir uverifiserte kontoer værende på serveren og kan sende DM til medlemmene dine. Angi en frist, eller steng DM med [Stengte DM](./dm-lock.mdx). Over 15 minutter ber skjermen deg også om å slå på Stengte DM: i hele denne fristen blir uverifiserte kontoer værende på serveren.
 :::
 
-:::tip Hvilken frist bør du velge?
-En frist på 15 til 30 minutter gir et ekte medlem tid til å komme tilbake til Discord og ta captchaet, samtidig som kontoer som aldri kommer tilbake, fjernes.
-:::
-
 ### Samtykke for Activity {#consent}
+
+<SettingsPath to={['Ankomster', 'Captcha', "Samtykke for Activity"]} />
 
 Før puslespillet kan Activityen vise et trinn som informerer medlemmet om dataene som registreres, og ber om samtykke. Valgmenyen «**Samtykke for Activity**» avgjør hvem som får se det:
 
@@ -236,19 +252,19 @@ Et medlem som nekter, får handlingen du har valgt for mislykket captcha, som et
 
 ### Logger {#logs}
 
-Hvis serveren din er populær, kan captcha-loggene fylle opp hovedloggkanalen din. For å sende dem til en annen kanal klikker du på «**Rediger**» ved siden av verifiseringskanalen og velger en i «**Captcha-logger**», under denne kanalen. Uten valgt kanal havner de i serverens loggkanal. Du finner også denne innstillingen under fanen «**Verktøy**» > «**RaidProtect-logger**», på linjen «**Captcha**».
+Hvis serveren din er populær, kan captcha-loggene fylle opp hovedloggkanalen din. For å sende dem til en annen kanal åpner du <SettingsPath to={['Ankomster', 'Captcha', 'Verifiseringskanal']} />, klikker på «**Rediger**» og velger en kanal i «**Captcha-logger**», under verifiseringskanalen. Uten valgt kanal går de til serverens loggkanal. Du finner også denne innstillingen i fanen «**Verktøy**» > «**RaidProtect-logger**», på linjen «**Captcha**».
 
 Captcha-kanalen kan ikke motta logger, fordi uverifiserte medlemmer har tilgang til den: RaidProtect nekter å velge den som loggkanal, og nekter en kanal som mottar logger som captcha-kanal.
 
 ### Varsler på Captcha-skjermen {#alerts}
 
-Captcha-skjermen viser felt når noe hindrer verifiseringen i å fungere som den skal:
+RaidProtect oppdager selv problemer med tillatelser, en verifiseringskanal som er usynlig i Discords [onboarding](../guides/onboarding.md), og lekkasjer av rollen **@Ikke verifisert**. Captcha-skjermen viser dem i bokser og foreslår å rette dem opp:
 
 <details>
 <summary>De fire mulige varslene og hvordan du løser dem</summary>
 
 - **Kanal usynlig ved ankomst:** verifiseringskanalen er ikke blant standardkanalene i Discords onboarding. Klikk på «**Flytt til** _kategori_» eller «**Opprett en ny kategori**» for at vi skal rette det, eller følg [veiledningen om onboarding](../guides/onboarding.md).
-- **Lekkasjer av rollen @Ikke verifisert:** roller som Discords onboarding gir samtidig som **@Ikke verifisert** omgår verifiseringen, rollen **@Ikke verifisert** har tillatelser, **@everyone** har tillatelsen `ADMINISTRATOR`, eller kanaler er fortsatt synlige for medlemmer under verifisering (eller i jail). Knappen «**Rett opp**» stenger de berørte kanalene. Hvis det er med vilje, holder «**Merk som OK**» varselet slått av, som unntakene i [revisjonen](./audit.md#ignore).
+- **Lekkasjer av rollen @Ikke verifisert:** roller som Discords onboarding gir samtidig som **@Ikke verifisert** omgår verifiseringen, rollen **@Ikke verifisert** har tillatelser, `@everyone` har tillatelsen `ADMINISTRATOR`, eller kanaler er fortsatt synlige for medlemmer under verifisering (eller i jail). Knappen «**Rett opp**» stenger de berørte kanalene. Hvis det er med vilje, holder «**Merk som OK**» varselet slått av, som unntakene i [revisjonen](./audit.md#ignore).
 - **Verifiseringsnivået Høy:** dette Discord-nivået gjør at medlemmer må vente 10 minutter før de kan skrive. Captchaet filtrerer allerede inngangen: nivået som anbefales sammen med captcha, er **Middels**.
 - **Manglende tillatelser:** RaidProtect trenger `KICK_MEMBERS` og `MANAGE_ROLES`.
 
@@ -262,38 +278,38 @@ Det er ingenting å slå på: et teammedlem som allerede er verifisert (eieren, 
 
 Knappen «**Test captcha**», øverst på Captcha-skjermen, åpner også Activityen på samme måte (samme tillatelse kreves), også før du har valgt en verifiseringskanal.
 
-## ✨ Tilleggsfunksjoner {#additional-features}
+## <BotIcon name="Role" />Gi en rolle etter captchaet {#autorole}
 
-### Autorolle {#autorole}
+<Anchor id="additional-features" />Når captchaet er aktivt, gis [autorollene](./onboarding.md#autorole) etter at det er bestått. De stilles inn i <SettingsPath to={['Ankomster', 'Automatiske roller']} /> og ikke lenger i captchaet. Du kan velge flere, og den gamle innstillingen din er overført dit automatisk.
 
-Autorollen stilles ikke lenger inn i captchaet: den er flyttet til [Automatiske roller](./onboarding.md#autorole) under fanen «**Ankomster**», som godtar flere roller. Den gamle innstillingen din er overtatt automatisk. Når captchaet er aktivt, gis disse rollene etter at captchaet er bestått.
+Legg rollen som åpner kanalene dine, der. Hvis kanalene dine er forbeholdt den rollen, ser en konto som ikke er verifisert, dem ikke.
 
-:::tip Gi medlemsrollen etter verifiseringen
-Legg rollen som åpner kanalene dine, blant de automatiske rollene: den gis først når captchaet er bestått, så en konto som ikke er verifisert, ser ikke kanalene dine hvis de er forbeholdt denne rollen.
-:::
+## <BotIcon name="User" />Send et medlem tilbake til captchaet {#reverify}
 
-### Send et medlem tilbake til captchaet {#reverify}
+Virker en konto mistenkelig etter at den har ankommet, eller kom den inn før du aktiverte captchaet? Send den tilbake til captchaet:
 
-Virker en konto mistenkelig etter ankomsten, eller ble den verifisert før du slo på captchaet? Send den tilbake til captchaet:
+<Command name="/reverify (member) [reason]" />
 
-- med kommandoen ```/reverify (member) [reason]```;
-- eller med et høyreklikk på medlemmet: **Apper** → **Send til captcha**.
+Du kan også høyreklikke på medlemmet: **Apper** → **Send til captcha**.
 
 Medlemmet mister rollene sine, får **@Ikke verifisert** og tar verifiseringen på nytt som en nyankomne. Hvis medlemmet består, får det rollene sine tilbake. Hvis medlemmet feiler, gjelder regelen din for mislykket captcha (utkasting, jail eller blokkering), i tillegg til [fristen før utkasting](#timeout). Tilbakesendingen lagres i medlemmets saksmappe som en sanksjon av typen «**Sendt tilbake til captcha**».
 
-Du må ha tillatelsen **Gi medlemmer timeout**, og RaidProtect trenger **Administrer roller** og **Kast ut medlemmer**. Tilbakesending nektes for serverens eier, for et medlem hvis høyeste rolle står på samme nivå som din eller over, for et medlem som allerede er under verifisering, og for et medlem i jail: opphev jailen først, ellers ville et bestått captcha gi tilbake tilgangen som jailen fjerner.
+RaidProtect trenger tillatelsene **Administrer roller** og **Kast ut medlemmer**. Tilbakesendingen avvises for:
 
-### Hopp over captchaet (bypass) {#bypass}
+- eieren av serveren,
+- et medlem hvis høyeste rolle står på samme nivå som din eller over,
+- et medlem som allerede er under verifisering,
+- et medlem i jail: opphev først jailen, ellers ville et bestått captcha gi tilbake tilgangen som jailen tar bort.
 
-Bruk kommandoen: ```/bypass captcha [user]```
+## <BotIcon name="Key" />Slipp inn et medlem uten captcha {#bypass}
 
-Erstatt `[user]` med ønsket [ID](../guides/id.mdx). Brukeren får 10 minutter på seg til å bli med på serveren uten å måtte løse captchaet. Hvis brukeren allerede er på serveren, blir captchaet løst automatisk. Du kan også bruke kommandoen uten å oppgi en bruker for å se den gjeldende listen over bypass-brukere.
+En partner, en gjest eller en moderator du nettopp har ansatt, må komme inn uten å vente? Fritak medlemmet fra captchaet:
 
-:::tip Hvem er det for?
-For en person du stoler på som må inn uten å vente: en partner, en gjest, en moderator du nettopp har ansatt. Si fra at personen må bli med innen 10 minutter etter kommandoen.
-:::
+<Command name="/bypass captcha [user]" />
 
-## 🤝 Captcha og anti-raid, bedre sammen {#raid}
+Bytt ut `[user]` med [ID-en](../guides/id.mdx) til brukeren. Brukeren har 10 minutter på seg til å bli med på serveren uten å løse captchaet: si fra til brukeren. Hvis brukeren allerede er på serveren, blir captchaet løst automatisk. Uten bruker viser kommandoen listen over brukere som er fritatt akkurat nå.
+
+## <BotIcon name="AntiraidWhite" />Bruk captchaet sammen med antiraid {#raid}
 
 Captchaet samarbeider med de andre beskyttelsene for ankomster:
 - **[Auto RaidMode](./raid-mode.md#action):** med handlingen «**Send til captcha**» tar nyankomne i en bølge captchaet i stedet for å bli kastet ut. Med «**Captcha på vent under raidet**» venter de bak captchaet og tar det etter bølgen.
@@ -302,13 +318,33 @@ Captchaet samarbeider med de andre beskyttelsene for ankomster:
 
 ## Ofte stilte spørsmål {#faq}
 
+### Hvordan setter jeg et captcha på Discord-serveren min?
+
+Legg RaidProtect til på serveren din, skriv deretter `/settings`, åpne fanen «**Ankomster**» og klikk på «**Konfigurer**» ved siden av «**Captcha**». Velg en verifiseringskanal, eller la RaidProtect opprette en, og klikk deretter på «**Slå på**». Rollen **@Ikke verifisert** og tillatelsene til den opprettes for deg.
+
+### Er RaidProtect-captchaet gratis?
+
+Ja. [Premium](/premium) legger til valg: [påminnelsen til uverifiserte](#reminder), en [frist før utkasting](#timeout) på opptil 24 timer og ikonet til serveren din i Activity.
+
+### Hvorfor ser ikke nye medlemmer verifiseringskanalen?
+
+Sjekk at kanalen er blant standardkanalene i Discords onboarding. Hvis den ikke er det, viser Captcha-skjermen et [varsel](#alerts) og foreslår å flytte den til en kategori eller opprette en. Du kan også følge [veiledningen om onboarding](../guides/onboarding.md).
+
+### Henter captchaet IP-adressen til medlemmene?
+
+Nei. Activityen åpnes i Discord og går via Discords proxy, som ikke gir oss IP-adressen. Det gjelder også verifisering i nettleseren. Se [Personvern](#privacy).
+
+### Hvordan lar jeg et medlem som allerede er på serveren ta captchaet?
+
+Bruk `/reverify (member)`, eller høyreklikk på medlemmet og velg **Apper** → **Send til captcha**. Medlemmet mister rollene sine mens verifiseringen pågår, og får dem tilbake hvis medlemmet består.
+
 ### Hvor lang tid har man på å løse captchaet?
 
-Medlemmet har 3 forsøk som standard (1 til 10) og 30 sekunder som standard til å løse puslespillet (kan deaktiveres, opptil 5 minutter), regnet fra den første oppgaven. Ingen frist før utkasting gjelder som standard, men du kan angi en på opptil 1 time (24 timer med [Premium](/no/premium)).
+Medlemmet har 3 forsøk som standard (1 til 10) og 30 sekunder som standard til å løse puslespillet (kan deaktiveres, opptil 5 minutter), regnet fra den første oppgaven. Ingen frist før utkasting gjelder som standard, men du kan angi en på opptil 1 time (24 timer med [Premium](/premium)).
 
 ### Hva skjer hvis et medlem feiler captchaet?
 
-Når forsøkene er brukt opp, blir medlemmet kastet ut av serveren, eller satt i jail eller blokkert i 10 minutter før et nytt forsøk hvis du har valgt det. Hver brukt opp runde noteres på medlemmet, selv om det forlater serveren, etter et mislykket forsøk som ved oppbrukte forsøk: hvis det feiler en andre gang på under 24 timer, låses captchaet i 24 timer og medlemmet kan ikke prøve igjen, heller ikke ved å forlate serveren og komme tilbake. Et bestått captcha fjerner låsen. Se [24-timerslåsen](#lock).
+Når forsøkene er brukt opp, kastes medlemmet ut av serveren, eller settes i jail eller blokkeres i 10 minutter før et nytt forsøk, hvis du har valgt det. Feiler medlemmet en andre gang innen 24 timer, låses captchaet i 24 timer, og medlemmet kan ikke prøve på nytt, selv ved å forlate serveren og komme tilbake. Et bestått captcha fjerner låsen. Se [24-timerslåsen](#lock).
 
 ### Blir uverifiserte medlemmer kastet ut automatisk?
 

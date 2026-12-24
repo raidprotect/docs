@@ -1,42 +1,47 @@
 ---
-title: DM-Sperre
-description: "Die DM-Sperre von RaidProtect blockiert dauerhaft Direktnachrichten von Ihrem Discord-Server, ein Schutzschild gegen Spam und Betrug."
+title: "Discord DMs zwischen Mitgliedern sperren (DM-Sperre)"
+sidebar_label: DM-Sperre
+description: "Blockieren Sie DMs zwischen Mitgliedern Ihres Discord-Servers gegen Spam und Betrug, ohne die Sperre alle 24 Stunden erneuern zu müssen."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
-
-<DmLockMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Die Funktion **DM-Sperre** von RaidProtect ermöglicht es, den Zugang zu Direktnachrichten (DMs), die vom Server aus gesendet werden, dauerhaft zu schließen und übertrifft damit die native Einschränkung von Discord, die diese Blockierung nur für 24 Stunden über die Sicherheitsaktion „DMs pausieren“ erlaubt.
+Ein bösartiges Konto, das Ihrem Discord-Server beitritt, kann allen Ihren Mitgliedern privat schreiben, außerhalb der Sicht Ihrer Moderatoren. Die **DM-Sperre** von RaidProtect blockiert diese Nachrichten. Discord bietet diese Blockierung für höchstens 24 Stunden an; wir erneuern sie, solange Sie sie aktiv lassen.
 
-## 🚦 Anwendungsfälle und Empfehlungen {#recommendations}
+<DmLockMockup />
 
-- **Server, die Spam oder Belästigung ausgesetzt sind:** Die DM-Sperre wird besonders für öffentliche Communities oder solche mit großem Publikum empfohlen, bei denen das Risiko von DM-Missbrauch erhöht ist.
-- **Temporäre Veranstaltungen oder sensible Zeiträume:** Bei Starts, wichtigen Ankündigungen oder Zeiten mit hohem Andrang (z. B. Wettbewerbe, Aktionen) hilft die Aktivierung der DM-Sperre, [Phishing](/de/learn/token-grabber)- oder Betrugsversuche zu verhindern.
-- **Communities mit jungem Publikum:** Für Server mit einer großen Anzahl von Minderjährigen kann die Einschränkung von DMs die Sicherheit erhöhen und unangemessenes Verhalten verhindern.
-- **Kontinuierlicher Schutz:** Dank Automatisierung gibt es kein Verwundbarkeitsfenster durch eine vergessene manuelle Verlängerung.
+<InBrief>
 
-## ❓ Funktionsweise der DM-Sperre {#working}
+- <BotIcon name="DmlockWhite" />**Wofür:** Spammer und Betrüger daran hindern, Ihren Mitgliedern DMs zu schreiben.
+- <BotIcon name="Settings" />**Wo einstellen:** <SettingsPath to={['Schutz', 'DM-Sperre']} /> oder der Befehl `/dmlock`
 
-RaidProtect erneuert die DM-Blockierung automatisch vor ihrem Ablauf, ohne Verwundbarkeitszeitraum.
+</InBrief>
 
-:::info
-Es bleibt möglich, Nachrichten zu senden und zu empfangen mit:
-- seinen Freunden
-- den Bots
-- dem Staff
-:::
+## <BotIcon name="Alert" />Wann sollte man die DMs sperren? {#recommendations}
+
+- **Öffentlicher oder stark besuchter Server:** Je mehr Mitglieder, desto größer das Risiko von Spam und Belästigung per DM.
+- **Sensibler Zeitraum:** Ein Start, eine wichtige Ankündigung, ein Wettbewerb oder eine Aktion ziehen [Phishing](/learn/token-grabber)- und Betrugsversuche an.
+- **Junge Community:** Auf einem Server mit vielen Minderjährigen hilft die Einschränkung von DMs, unangemessenes Verhalten zu verhindern.
+
+## <BotIcon name="DmlockWhite" />Wie funktioniert das? {#working}
+
+RaidProtect nutzt die Discord-Sicherheitsaktion „DMs pausieren“, die auf 24 Stunden begrenzt ist. Es erneuert sie vor ihrem Ablauf: Die DMs öffnen sich zwischenzeitlich nie wieder, selbst wenn niemand daran denkt.
+
+Ihre Mitglieder können weiterhin DMs austauschen mit:
+- ihren Freunden;
+- Personen, mit denen sie bereits geschrieben haben;
+- Bots;
+- dem Staff-Team.
+
 :::warning
-Die Community-Funktionen von Discord sind für die ordnungsgemäße Funktion der DM-Sperre unerlässlich. [Folgen Sie unserer Anleitung, um die Aktivierung der Community auf Ihrem Server zu überprüfen.](../guides/community.md)
+Die DM-Sperre erfordert die Community-Funktionen von Discord. [Prüfen Sie, ob die Community auf Ihrem Server aktiviert ist.](../guides/community.md)
 :::
 
-## 🚩 Konfiguration der DM-Sperre {#config}
+## <BotIcon name="Settings" />Die DMs sperren {#config}
 
 1. Führen Sie den [Befehl `/settings`](../setup.md#settings) aus.
 2. Öffnen Sie den Tab „**Schutz**“.
@@ -47,22 +52,18 @@ Die Community-Funktionen von Discord sind für die ordnungsgemäße Funktion der
 
 ### Der Befehl /dmlock {#dmlock}
 
-Sie können auch den Befehl verwenden: ```/dmlock```
+<Command name="/dmlock" />
 
-Er öffnet den Bildschirm „**DM-Sperren-Konfiguration**“ mit einem Schalter, um den Schutz zu aktivieren oder zu deaktivieren. Fehlt eine Voraussetzung (Community-Modus oder Berechtigung „**Server verwalten**“), weist ein Kasten darauf hin, und mit der Schaltfläche „**Aktualisieren**“ prüfen Sie nach der Korrektur erneut. Der Befehl ist Mitgliedern mit der Berechtigung „**Server verwalten**“ vorbehalten.
+Der Befehl öffnet den Bildschirm „**DM-Sperren-Konfiguration**“ mit einem Schalter, um den Schutz zu aktivieren oder zu deaktivieren. Fehlt eine Voraussetzung (die Community oder die Berechtigung „**Server verwalten**“), weist ein Kasten darauf hin. Beheben Sie sie und klicken Sie dann auf „**Aktualisieren**“, um erneut zu prüfen.
 
 <Settings start="dmlockCommand" />
 
-## ℹ️ Befehl /dmlock-info {#info}
+## <BotIcon name="Info" />Ihre Mitglieder mit /dmlock-info informieren {#info}
 
-Der Befehl `/dmlock-info` ermöglicht es, die Mitglieder über den aktuellen Status der **DM-Sperre** auf dem Server zu informieren. Er zeigt eine klare Nachricht an, die angibt, ob die Einschränkung **aktiviert** oder **deaktiviert** ist, begleitet von einer erklärenden Erläuterung ihres Nutzens.
+<Command name="/dmlock-info" />
 
-**Ziel:**
-- Erklären, warum DMs eingeschränkt sind (Bekämpfung von Spam, Betrug, Phishing).
-- Verwirrung und wiederkehrende Fragen neuer Mitglieder reduzieren.
-- An die Bedingungen erinnern, unter denen weiterhin per DM kommuniziert werden kann (Freunde, Staff, Bots, bisherige Kontakte).
+Ein neues Mitglied, das keine DM senden kann, fragt womöglich Ihr Team nach dem Grund. Dieser Befehl beantwortet das: Er zeigt, ob die DMs auf dem Server gesperrt oder offen sind, warum (Spam, Betrug, Phishing) und mit wem es weiterhin schreiben kann (Freunde, Staff, Bots, frühere Kontakte).
 
-**Anzeigebeispiel**
 <SeparatedBox>
 <Tabs>
   <TabItem value="enable" label="Aktiviert" default>
@@ -78,7 +79,7 @@ Der Befehl `/dmlock-info` ermöglicht es, die Mitglieder über den aktuellen Sta
 </Tabs>
 </SeparatedBox>
 
-### ⚙️ Bewährte Praktiken
+### Bewährte Praktiken {#bonnes-pratiques}
 
 - Ermutigen Sie aktive Mitglieder, `/dmlock-info` zu verwenden, um Fragen neuer Mitglieder zu beantworten.
 - Zeigen Sie es regelmäßig an oder pinnen Sie es in Ihren Willkommenskanälen an.
@@ -86,7 +87,11 @@ Der Befehl `/dmlock-info` ermöglicht es, die Mitglieder über den aktuellen Sta
 
 ## Häufig gestellte Fragen {#faq}
 
-### Wo aktiviere ich die DM-Sperre?
+### Wie verhindert man, dass sich Mitglieder eines Discord-Servers DMs schicken?
+
+Aktivieren Sie die DM-Sperre mit `/dmlock`. DMs zwischen Mitgliedern, die sich nicht kennen, werden blockiert; Freunde, frühere Kontakte, Bots und das Staff-Team können weiterhin schreiben.
+
+### Wo aktiviert man die DM-Sperre?
 
 In `/settings`, Tab Schutz, indem Sie neben „DM-Sperre“ auf „Bearbeiten“ klicken und dann „Privatnachrichten des Servers sperren“ ankreuzen. Auch der Befehl `/dmlock` öffnet einen eigenen Bildschirm.
 
@@ -98,9 +103,13 @@ Es fehlt eine Voraussetzung: Der Community-Modus von Discord muss auf Ihrem Serv
 
 Solange der Schutz aktiv ist. Discord begrenzt seine Sicherheitsaktion auf 24 Stunden, und wir erneuern sie automatisch, bis Sie die DM-Sperre deaktivieren.
 
-### Können sich die Mitglieder noch per DM schreiben?
+### Können sich Mitglieder noch DMs schreiben?
 
 Ja, wenn sie befreundet sind oder bereits Nachrichten ausgetauscht haben. Auch Bots und das Staff-Team können weiterhin DMs senden.
+
+### Kann man die DMs nur während eines Raids sperren?
+
+Ja, mit der Option [DMs sperren](./raid-mode.md#close-dm) des Auto RaidMode. Die DMs werden gesperrt, wenn der Raid-Modus aktiv wird, und kehren am Ende zu ihrer vorherigen Einstellung zurück. Sie gilt nur mit der Aktion „**Einladungen blockieren**“.
 
 ### Aktiviert der DISCON die DM-Sperre?
 

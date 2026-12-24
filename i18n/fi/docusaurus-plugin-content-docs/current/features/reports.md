@@ -1,92 +1,98 @@
 ---
-title: Ilmoitukset
-description: "RaidProtectin ilmoitusjärjestelmä antaa yhteisösi ilmoittaa epäilyttävästä sisällöstä ja jäsenistä, ja moderaattoreillesi se tarjoaa selkeän hallinnan."
+title: "Discord-ilmoitus: anna jäsenten hälyttää"
+sidebar_label: Ilmoitukset
+description: "Anna jäsentesi ilmoittaa viestistä tai profiilista Discord-palvelimellasi. Moderaattorisi saavat hälytyksen ja käsittelevät sen yhdeltä kanavalta."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import ReportsMockup from '@site/src/components/DiscordMessage/mockups/reports';
+
+Moderaattorisi eivät voi lukea kaikkia Discord-palvelimesi kanavia jatkuvasti, mutta jäsenesi näkevät ongelmat. RaidProtectin **ilmoituksella** he hälyttävät tiimisi epäilyttävästä viestistä tai jäsenestä hiiren kakkospainikkeella, painikkeella tai komennolla `/report`. Jokainen hälytys saapuu kanavalle, jolla moderaattorisi voivat käsitellä sen ja antaa rangaistuksen.
 
 <ReportsMockup />
 
-RaidProtectin ilmoitusjärjestelmä antaa yhteisösi ilmoittaa moderaattoreille minkä tahansa epäilyttävän viestin tai jäsenen muutamalla napsautuksella: hiiren kakkospainikkeella, erillisellä painikkeella tai komennolla `/report`. Se määritetään niin, että tiimisi voi käsitellä ilmoitukset mahdollisimman sujuvasti.
+<InBrief>
 
-## ❓ Miten ilmoitukset toimivat? {#working}
-Jäsenet voivat ilmoittaa sisällöstä neljällä päätavalla.
+- <BotIcon name="Report" />**Mihin sitä käytetään:** saat yhteen paikkaan kaiken, minkä jäsenesi pitävät epäilyttävänä.
+- <BotIcon name="ChannelText" />**Oletus:** hälytykset saapuvat yleiselle lokikanavallesi ja mainitsevat `@here`.
+- <BotIcon name="Settings" />**Mistä se määritetään:** <SettingsPath to={['Moderointi', 'Ilmoitukset']} />
 
-1. **Napsautus hiiren kakkospainikkeella viestiä**
-Jäsen voi napsauttaa hiiren kakkospainikkeella viestiä, jonka hän katsoo rikkovan sääntöjä, valita **`Sovellukset`** ja napsauttaa sitten **`Ilmoita viesti`**. Avautuu ikkuna, jossa hän kertoo ilmoituksen syyn.
+</InBrief>
 
-2. **Napsautus hiiren kakkospainikkeella profiilia**
-Samalla tavalla jäsen voi napsauttaa hiiren kakkospainikkeella profiilia, jota hän pitää ongelmallisena, valita **`Sovellukset`** ja napsauttaa sitten **`Ilmoita käyttäjä`**. Avautuu ikkuna, jossa hän voi tarkentaa, mitä ilmoittaa (profiilikuva, käyttäjänimi, esittely, toiminta äänikanavalla, toiminta yksityisviesteissä) ja mikä on syy. Ikkunassa on myös ”**Viestit palvelimella**”: ilmoituksen ketjuun otetaan silloin kanavan viimeisimmät viestit, **myös poistetut viestit** (merkittyinä poistetuiksi, ilmoitettu jäsen lihavoituna), [muistissa olevien viestien](./logs.md#cache) aikaikkunasta (30 minuuttia, Premiumilla 24 tuntia).
+## <BotIcon name="Report" />Miten viesti tai jäsen ilmoitetaan? {#working}
 
-3. **Painike tietopaneelissa**
-Jos ”Ilmoitus”-ominaisuus on käytössä [tietopaneelissa (`/display public`)](./display.mdx), paneelin alla on suoraan käytettävissä ”**Ilmianna jäsen**”-painike, jolla jäsenet voivat ilmoittaa käyttäjän nopeasti.
+Kun ilmoitukset on [otettu käyttöön](#config), jäsenillä on 4 tapaa. Hiiren kakkospainikkeen tai komennon jälkeen avautuu ikkuna, jossa kerrotaan syy.
 
-4. **Vinoviivakomento**
-Jäsenet voivat ilmoittaa käyttäjän myös komennolla **`/report`** millä tahansa palvelimen kanavalla.
+1. **Kakkospainike viestin päällä:** valitse ”**Sovellukset**” ja sitten ”**Ilmoita viesti**”.
+2. **Kakkospainike profiilin päällä:** valitse ”**Sovellukset**” ja sitten ”**Ilmoita käyttäjä**”.
+3. **Tietopaneelin painike:** jos ”Ilmoitus”-ominaisuus on käytössä [`/display public` -paneelissa](./display.mdx), ”**Ilmianna jäsen**”-painike näkyy suoraan paneelin alla.
+4. **Komento `/report`:** sitä voi käyttää millä tahansa palvelimen kanavalla.
 
-Käytä komentoa: ```/report (member)```
+<Command name="/report (member)" />
 
-Korvaa `(member)` haluamallasi käyttäjällä. Syy kirjoitetaan sen jälkeen ikkunaan, kuten profiilin napsautuksessa hiiren kakkospainikkeella.
+Korvaa `(member)` haluamallasi käyttäjällä.
+
+### Mitä jäsen voi ilmoittaa {#content}
+
+Jäsenen kohdalla, kun ilmoitus tehdään profiilin kakkospainikkeella tai `/report`-komennolla, ikkuna kysyy myös, mikä on ongelma: profiilikuva, käyttäjänimi, esittely, toiminta äänikanavalla tai toiminta yksityisviesteissä.
+
+Se tarjoaa myös vaihtoehdon ”**Viestit palvelimella**”. Ilmoituksen ketjuun otetaan silloin kanavan viimeisimmät viestit, **myös poistetut viestit**: ne merkitään poistetuiksi, ja ilmoitettu jäsen näkyy lihavoituna. RaidProtect palaa yhtä kauas kuin [muistissa olevat viestit](./logs.md#cache) ulottuvat: 30 minuuttia tai 24 tuntia <PremiumTag />-palvelimella.
 
 :::info
-Ilmoitusten käyttöönotto ottaa käyttöön myös [viestien välimuistin](./moderation.mdx#snipe): RaidProtect pitää viestit muistissa 30 minuuttia (24 tuntia [Premiumilla](/fi/premium)), jotta ilmoitettu sisältö voidaan liittää hälytykseen.
+Ilmoitusten käyttöönotto ottaa käyttöön myös [viestien välimuistin](./moderation.mdx#snipe): sen ansiosta ilmoitettu sisältö voidaan liittää hälytykseen.
 :::
 
-## 🚩 Ilmoitusten määritys {#config}
-
-Ilmoitukset saapuvat **ilmoituskanavalle**. Jos et valitse sellaista, ne lähetetään yleiselle lokikanavallesi. Kaikki asetukset ovat samassa näkymässä:
+## <BotIcon name="Settings" />Ilmoitusten määrittäminen {#config}
 
 1. Suorita [komento `/settings`](../setup.md#settings).
 2. Avaa ”**Moderointi**”-välilehti.
 3. Napsauta ”**Määritä**” kohdan ”**Ilmoitukset**” vieressä.
 4. Napsauta ”**Ota käyttöön**” näkymän otsikon oikealla puolella, niin ilmoitusjärjestelmä käynnistyy.
 
+Kaikki alla olevat asetukset ovat tässä näkymässä.
+
 <Settings start="reports" />
 
 ### Määritä kanava {#config-channel}
 
-1. Suorita [komento `/settings`](../setup.md#settings).
-2. Avaa ”**Moderointi**”-välilehti.
-3. Napsauta ”**Määritä**” kohdan ”**Ilmoitukset**” vieressä.
-4. Napsauta ”**Muokkaa**” kohdan ”**Ilmoitusten vastaanotto**” vieressä.
-5. Valitse ikkunassa haluamasi kanava (_esim. #ilmoitukset_) tai valitse ”**Luo kanava puolestani**”, jolloin RaidProtect luo yksityisen kanavan `ilmoitukset`.
+<SettingsPath to={['Moderointi', 'Ilmoitukset', 'Ilmoitusten vastaanotto']} />
+
+Napsauta ”**Muokkaa**” ja valitse haluamasi kanava (_esim. #ilmoitukset tai #reports_). Voit myös valita ”**Luo kanava puolestani**”, jolloin RaidProtect luo yksityisen `ilmoitukset`-kanavan.
 
 Jos et valitse kanavaa tai valitset lokikanavan, ilmoitukset seuraavat yleistä lokikanavaasi.
 
 <SettingsModal name="reportChannel" />
 
+:::warning
+Kanavan on oltava varattu moderaattoreille ja ylläpitäjille, jotta ilmoitusten käsittely onnistuu oikein.
+:::
+
 ### Määritä ilmoitusrooli {#config-role}
 
-1. Suorita [komento `/settings`](../setup.md#settings).
-2. Avaa ”**Moderointi**”-välilehti.
-3. Napsauta ”**Määritä**” kohdan ”**Ilmoitukset**” vieressä.
-4. Napsauta ”**Muokkaa**” kohdan ”**Ilmoitusrooli**” vieressä.
-5. Valitse ikkunassa haluamasi rooli (_esim. @Moderaattori tai @Ilmoitusten seuranta_) tai valitse jokin ”**Muu maininta**”: `@everyone`, `@here` tai ”**Luo rooli puolestani**” (RaidProtect luo roolin `Uusi ilmoitus`).
+<SettingsPath to={['Moderointi', 'Ilmoitukset', 'Ilmoitusrooli']} />
+
+Napsauta ”**Muokkaa**” ja valitse mainittava rooli (_esim. @Moderaattori tai @Ilmoitukset_) tai valitse ”**Muu maininta**”: `@everyone`, `@here` tai ”**Luo rooli puolestani**” (RaidProtect luo roolin `Uusi ilmoitus`).
 
 Ilman määritettyä roolia mainitaan `@here`.
 
 <SettingsModal name="reportRole" />
 
-:::warning
-Kanavan on oltava varattu moderaattoreille ja ylläpitäjille, jotta ilmoitusten käsittely onnistuu oikein.
-:::
-
 ### Ilmoitusten ryhmittely {#group}
 
-”**Ryhmittely**”-kytkin määrää, miten useat samaan jäseneen kohdistuvat ilmoitukset esitetään:
+<SettingsPath to={['Moderointi', 'Ilmoitukset', 'Ryhmittely']} />
 
-- **Käytössä** *(oletus)*: samaan jäseneen kohdistuvat ilmoitukset ryhmitellään yhdeksi hälytykseksi.
-- **Pois käytöstä**: jokainen ilmoitus luo oman erillisen hälytyksensä.
+Kun useat ilmoitukset koskevat samaa jäsentä, voit saada ne yhdessä tai erikseen. Napsauta ”**Ota käyttöön**” tai ”**Poista käytöstä**”:
 
-Napsauta Ilmoitukset-näkymässä ”**Ota käyttöön**” tai ”**Poista käytöstä**” kohdan ”**Ryhmittely**” vieressä.
+- **Käytössä** *(oletus)*: ne ryhmitellään yhdeksi hälytykseksi. Seuraavat ilmoitukset lisätään siihen, esimerkiksi ”**3 viestiä ja 1 profiili ilmoitettu 2 käyttäjältä**”.
+- **Pois käytöstä**: jokainen ilmoitus luo oman hälytyksensä.
 
 <a id="config-notify"></a>
 
 ### Ilmoittajan ilmoitus {#notify}
 
-”**Muokkaa**”-painike kohdan ”**Ilmoittajan ilmoitus**” vieressä avaa ikkunan, jossa valitset, mitä ilmoituksen tehnyt jäsen saa yksityisviestinä, kun hänen ilmoituksensa on käsitelty:
+<SettingsPath to={['Moderointi', 'Ilmoitukset', 'Ilmoittajan ilmoitus']} />
+
+Napsauta ”**Muokkaa**” valitaksesi, mitä ilmoituksen tehnyt jäsen saa yksityisviestinä, kun hänen ilmoituksensa on käsitelty:
 
 | Taso | Vaikutus |
 |---|---|
@@ -103,81 +109,95 @@ Ilmoittaja saa vain yhden viestin ilmoitusta kohti, vaikka se olisi ryhmitelty m
 
 ### Luotettu rooli <span className="badge-premium">Premium</span> {#trusted-role}
 
-”**Luotettu rooli**” antaa luotettavimpien jäsentesi toimia heti hätätilanteessa: kun tämän roolin jäsen tekee ilmoituksen, hän voi valita ”**Ennaltaehkäisevä toimi**” -vaihtoehdon, jolloin ilmoitetulle käyttäjälle annetaan **24 tunnin ennaltaehkäisevä aikakatkaisu**, kunnes moderaattori käsittelee ilmoituksen.
+<SettingsPath to={['Moderointi', 'Ilmoitukset', 'Luotettu rooli']} />
 
-1. Suorita [komento `/settings`](../setup.md#settings).
-2. Avaa ”**Moderointi**”-välilehti.
-3. Napsauta ”**Määritä**” kohdan ”**Ilmoitukset**” vieressä.
-4. Napsauta ”**Muokkaa**” kohdan ”**Luotettu rooli**” vieressä.
-5. Valitse ikkunassa rooli tai valitse ”**Luo rooli puolestani**” (RaidProtect luo roolin `Luotettu ilmoittaja`). Jätä kenttä tyhjäksi, jos haluat poistaa luotetun roolin käytöstä.
+<PremiumCard only compact>
+
+”**Luotettu rooli**” antaa luotettavimpien jäsentesi toimia heti hätätilanteessa. Kun jäsen, jolla on tämä rooli, tekee ilmoituksen, hän voi valita ”**Ennaltaehkäisevä toimi**”: ilmoitettu käyttäjä saa **24 tunnin ennaltaehkäisevän aikakatkaisun**, kunnes moderaattori käsittelee ilmoituksen.
+
+Napsauta ”**Muokkaa**” ja valitse rooli tai valitse ”**Luo rooli puolestani**” (RaidProtect luo roolin `Luotettu ilmoittaja`). Jätä kenttä tyhjäksi poistaaksesi luotetun roolin käytöstä.
 
 Ennaltaehkäisevän aikakatkaisun toiminta:
 
-- Ennaltaehkäisevä aikakatkaisu on **hiljainen**: ilmoitettu käyttäjä ei saa yksityisviestiä, ennen kuin moderaattori on vahvistanut rangaistuksen.
+- Se on **hiljainen**: ilmoitettu käyttäjä ei saa yksityisviestiä, ennen kuin moderaattori on vahvistanut rangaistuksen.
 - Sen syy on ”**Ennaltaehkäisevä rangaistus:**” ja sen perässä ilmoituksen syy.
 - Jos ilmoitus koskee viestiä, viesti poistetaan.
 - Hälytys merkitään kiireelliseksi: maininnan edessä on ”**🛑 Kiireellinen ilmoitus**”.
 - Rangaistus on sidottu ilmoitukseen: sen käsittelevä moderaattori voi vahvistaa tai peruuttaa sen.
 
-:::info
-Tämä ominaisuus on varattu [**Premium**](/fi/premium)-palvelimille.
-:::
+</PremiumCard>
 
 ### Ilmoittajien maine {#bad-reporters}
 
-”**Muokkaa**”-painike kohdan ”**Vääret ilmoittajat**” vieressä avaa ”**Ilmoittajien maine**” -ikkunan, jolla voi puuttua jäseniin, joiden ilmoitukset hylätään säännöllisesti:
+<SettingsPath to={['Moderointi', 'Ilmoitukset', 'Vääret ilmoittajat']} />
 
-- **Kynnys**: hylättyjen ilmoitusten määrä ennen toimintoa (3, 5, 6, 10 tai 15; oletuksena ”**Pois käytöstä**”).
-- **Aikaikkuna**: laskentajakso (7, 14, 30, 60 tai 90 päivää; oletuksena 30 päivää).
-- **Toiminto**, kun kynnys täyttyy:
-  - ”**Ilmoita moderaattoreille**” *(oletus)*: lähetetään hälytys, jossa on ”**Estä ilmoitukset**” -painike ja rangaistuspainike (esim. ”**Varoita ilmoittajaa**”).
-  - ”**Estä automaattisesti**”: jäsen ei voi enää lähettää ilmoituksia.
-  - ”**Rankaise automaattisesti**”: määritetty rangaistus annetaan.
-  - ”**Estä ja rankaise**”: yhdistää kaksi edellistä toimintoa.
-- **Rangaistus**: väärälle ilmoittajalle annettava rangaistus (oletuksena Varoitus, Aikakatkaisu, Mykistys, Poisto palvelimelta tai Porttikielto).
+Jotkut jäsenet ilmoittavat aiheetta kerta toisensa jälkeen. Napsauta ”**Muokkaa**” avataksesi ”**Ilmoittajien maine**”-ikkunan ja päättääksesi, mitä tehdä, kun liian moni heidän ilmoituksistaan hylätään:
+
+| Asetus | Tehtävä | Arvot | Oletus |
+|---|---|---|---|
+| **Raja** | Hylättyjen ilmoitusten määrä ennen toimea | 3, 5, 6, 10 tai 15 | ”**Pois käytöstä**” |
+| **Aikaikkuna** | Laskentajakso | 7, 14, 30, 60 tai 90 päivää | 30 päivää |
+| **Toiminto** | Mitä tapahtuu, kun raja on saavutettu | Katso alla | ”**Ilmoita moderaattoreille**” |
+| **Rangaistus** | Väärälle ilmoittajalle annettava rangaistus | Varoitus, aikakatkaisu, poisto palvelimelta tai porttikielto | Varoitus |
+
+Mahdolliset toiminnot:
+
+- ”**Ilmoita moderaattoreille**”: lähetetään hälytys, jossa on ”**Estä ilmoitukset**”-painike ja rangaistuspainike (esim. ”**Varoita ilmoittajaa**”).
+- ”**Estä automaattisesti**”: jäsen ei voi enää lähettää ilmoituksia.
+- ”**Rankaise automaattisesti**”: määritetty rangaistus annetaan.
+- ”**Estä ja rankaise**”: yhdistää kaksi edellistä toimintoa.
 
 <SettingsModal name="reportBad" />
 
+Voit myös estää jäsenen tekemästä ilmoituksia milloin tahansa [`/block`-komennolla](./utilities.mdx#block).
+
 :::info
-Jos [mykistysroolia](./sanctions.mdx#mute) ei ole määritetty, mykistys muuttuu aikakatkaisuksi.
+Jos palvelimellasi on [Mute-rooli](./sanctions.mdx#mute), [Mute-kynnystäsi](./sanctions.mdx#mute-threshold) pidempi aikakatkaisu toteutetaan sillä.
 :::
 
-:::tip
-Voit myös estää jäsenen ilmoitukset käsin milloin tahansa [komennolla `/block`](./utilities.mdx#block).
-:::
-
-## Hallinnoi ilmoituksia {#manage}
+## <BotIcon name="Sanctions" />Ilmoitusten käsittely {#manage}
 
 Jokainen ilmoitus saapuu määritetylle kanavalle hälytyksenä, jossa on useita toimintoja:
 
-- **🙋 Ota käsittelyyn:** Napsauta ”**Ota käsittelyyn**” kertoaksesi muille moderaattoreille, että hoidat tämän ilmoituksen. Painikkeen nimeksi tulee silloin ”**Käsittelyssä**”.
-
-- **✅ Ratkaistu:** Jos ilmoitus on aiheellinen mutta rangaistusta ei tarvita (asia hoidettu muuten: huomautus, kirjoittaja poisti viestin itse...), napsauta ”**Ratkaistu**”. Ilmoitus merkitään hyväksytyksi ilmoitettua käyttäjää rankaisematta. Jos haluat rangaista, käytä alla olevaa ”**Rankaise tätä jäsentä…**” -valikkoa.
-
-- **❌ Hylkää:** Jos ilmoitus ei ole aiheellinen, napsauta ”**Hylkää**”. Hylkäykset lasketaan [ilmoittajien maineeseen](#bad-reporters).
-
-- **⚖️ Rankaise:** ”**Rankaise tätä jäsentä…**” -valikko, joka on käytettävissä, kun ilmoitus on otettu käsittelyyn, antaa rangaista ilmoitettua käyttäjää suoraan poistumatta ilmoituskanavalta.
-
-Kun [ryhmittely](#group) on käytössä, samaan jäseneen kohdistuvat seuraavat ilmoitukset lisätään olemassa olevaan hälytykseen (esimerkiksi ”**3 viestiä ja 1 profiili ilmoitettu 2 käyttäjän toimesta**”) uuden luomisen sijaan.
+- ”**Ota käsittelyyn**” kertoo muille moderaattoreille, että hoidat tämän ilmoituksen. Painike muuttuu silloin muotoon ”**Käsittelyssä**”.
+- ”**Rankaise tätä jäsentä…**” on valikko, joka on käytettävissä, kun ilmoitus on otettu käsittelyyn. Se antaa ilmoitetulle käyttäjälle rangaistuksen suoraan, poistumatta ilmoituskanavalta.
+- ”**Ratkaistu**” merkitsee ilmoituksen hyväksytyksi rankaisematta ilmoitettua käyttäjää. Käytä sitä, jos ilmoitus on pätevä mutta tilanne on jo hoidettu: huomautus, kirjoittajan itse poistama viesti…
+- ”**Hylkää**” hylkää ilmoituksen, joka ei ole aiheellinen. Hylkäykset lasketaan [ilmoittajien maineeseen](#bad-reporters).
 
 :::note
-Varmista, että moderaattorisi on koulutettu käyttämään tätä ominaisuutta, ja kannusta aktiivisia jäseniäsi käyttämään sitä vastuullisesti!
+Varmista, että moderaattorisi osaavat käyttää näitä toimintoja, ja kannusta aktiivisia jäseniäsi ilmoittamaan vastuullisesti.
 :::
 
 ## Usein kysytyt kysymykset {#faq}
 
-### Miten ilmoitan jäsenen tai viestin?
+### Miten jäsen tai viesti ilmoitetaan?
 
-Jäsen voi napsauttaa hiiren kakkospainikkeella viestiä tai profiilia, valita ”Sovellukset” ja sitten ”Ilmoita viesti” tai ”Ilmoita käyttäjä”. Hän voi myös käyttää tietopaneelin painiketta tai komentoa `/report (member)` millä tahansa kanavalla: syy kirjoitetaan sen jälkeen ikkunaan.
+Jäsen voi napsauttaa viestiä tai profiilia hiiren kakkospainikkeella, valita ”**Sovellukset**” ja sitten ”**Ilmoita viesti**” tai ”**Ilmoita käyttäjä**”. Hän voi myös käyttää tietopaneelin painiketta tai komentoa `/report (jäsen)` millä tahansa kanavalla: syy kirjoitetaan sen jälkeen ikkunaan.
+
+### Miten Discord-palvelimelle lisätään ilmoituspainike?
+
+Luo [tietopaneeli](./display.mdx) komennolla `/display public` ja ota käyttöön ”Ilmoitus”-ominaisuus. ”**Ilmianna jäsen**”-painike näkyy paneelin alla valitsemallasi kanavalla.
 
 ### Minne ilmoitukset saapuvat?
 
 Ne lähetetään määrittämällesi ilmoituskanavalle tai, jos sellaista ei ole, yleiselle lokikanavallesi. Kanavan on oltava varattu moderaattoreille ja ylläpitäjille, jotta ilmoitusten käsittely onnistuu oikein.
 
-### Mikä rooli mainitaan jokaisessa ilmoituksessa?
+### Mikä rooli mainitaan jokaisen ilmoituksen yhteydessä?
 
 Määrittämäsi ilmoitusrooli tai `@everyone`. Ilman asetusta RaidProtect mainitsee `@here`.
 
-### Miten väärien ilmoitusten määrää voi rajoittaa?
+### Saako ilmoittaja tiedon jatkosta?
 
-”Vääret ilmoittajat” -asetus kohdistuu jäseniin, joiden ilmoitukset hylätään säännöllisesti. Määrität kynnyksen ja laskentajakson ja sen jälkeen toiminnon: ilmoita moderaattoreille, estä ilmoitukset, rankaise tai molemmat. Voit myös estää jäsenen käsin [komennolla `/block`](./utilities.mdx#block).
+Kyllä, oletuksena: hän saa yksityisviestin, kun hänen ilmoituksensa on käsitelty. Voit myös kertoa hänelle lopputuloksen ja moderaattorin nimen tai olla lähettämättä mitään [Ilmoittajan ilmoitus](#notify) -asetuksella.
+
+### Voiko ilmoitetun jäsenen poistetut viestit nähdä?
+
+Kyllä, jos ilmoitus koskee kohtaa ”**Viestit palvelimella**”: ketjuun otetaan kanavan viimeisimmät viestit, myös poistetut, enintään 30 minuutin ajalta (24 tuntia [Premium](/premium)-palvelimella).
+
+### Miten vääriä ilmoituksia rajoitetaan?
+
+Asetus ”**Vääret ilmoittajat**” kohdistuu jäseniin, joiden ilmoituksia hylätään säännöllisesti. Määrität rajan ja laskenta-ajan sekä toiminnon: ilmoita moderaattoreille, estä ilmoitukset, rankaise tai molemmat. Voit myös estää jäsenen manuaalisesti [`/block`-komennolla](./utilities.mdx#block).
+
+### Ovatko RaidProtectin ilmoitukset ilmaisia?
+
+Kyllä. Vain [luotettu rooli](#trusted-role) ja viestimuistin pidennys 24 tuntiin on varattu [Premium](/premium)-palvelimille.

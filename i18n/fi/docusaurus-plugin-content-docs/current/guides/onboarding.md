@@ -1,15 +1,16 @@
 ---
-title: Perehdytysprosessi ja captcha
-description: "Määritä Discordin perehdytysprosessi niin, että RaidProtectin captcha toimii: tee vahvistuskanavasta näkyvä uusille jäsenille."
+title: "Discordin perehdytys ja captcha: näin ne toimivat yhdessä"
+sidebar_label: Perehdytysprosessi ja captcha
+description: "Näkyykö vahvistuskanava uusille jäsenille? Määritä Discordin perehdytysprosessi niin, että he pääsevät läpäisemään captchan."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-Jos `#vahvistus`-kanava ei ole oletuksena uusien jäsenten nähtävissä, he eivät pääse [captchan](../features/captcha.md) läpi ja jäävät jumiin. Tämä opas koskee **Discordin perehdytystä** (Palvelimen asetukset > Perehdytys). RaidProtectin tervetuloviestistä ja automaattisista rooleista kerrotaan sivulla [Saapuvat ja tervetulo](../features/onboarding.md).
+Discordin **perehdytys** määrää, mitkä kanavat uudet jäsenet näkevät. Jos `#vahvistus` ei kuulu niihin, he eivät löydä [captchaa](../features/captcha.md) ja jäävät jumiin sisäänkäynnille. Useimmissa tapauksissa RaidProtect korjaa ongelman puolestasi: aloita vaiheesta 1.
 
-Useimmissa tapauksissa RaidProtect korjaa ongelman puolestasi: aloita vaiheesta 1.
+Perehdytys löytyy kohdasta **Palvelimen asetukset** > **Perehdytys**. RaidProtectin tervetuloviestistä ja automaattisista rooleista kerrotaan sivulla [Saapuvat ja tervetulo](../features/onboarding.md).
 
-## 1️⃣ Anna RaidProtectin korjata {#auto-fix}
+## <BotIcon name="Settings" />Vaihe 1: anna RaidProtectin korjata {#auto-fix}
 
 1. Suorita [`/settings`-komento](../setup.md#settings).
 2. Avaa ”**Saapuvat**”-välilehti.
@@ -22,56 +23,49 @@ Kanavan oikeudet säilyvät siirrossa.
 
 <Settings start="captcha" />
 
-:::tip
-Sama näkymä ilmoittaa myös `@Vahvistamaton`-roolin **vuodoista**: Discordin perehdytyksen antamat roolit, jotka ohittavat vahvistuksen, ja kanavat, jotka ovat yhä vahvistuksessa olevien jäsenten nähtävissä. ”**Korjaa**”-painike sulkee kyseiset kanavat. Katso [Captcha-näkymän hälytykset](../features/captcha.md#alerts).
-:::
+Sama näkymä ilmoittaa myös `@Vahvistamaton`-roolin **vuodoista**: Discordin perehdytyksen antama rooli, joka ohittaa vahvistuksen, tai kanava, jonka vahvistuksessa olevat jäsenet yhä näkevät. ”**Korjaa**”-painike sulkee kyseiset kanavat. Katso [Captcha-näkymän hälytykset](../features/captcha.md#alerts).
 
-## 2️⃣ Tarkista kanavan oikeudet {#permissions}
+## <BotIcon name="Key" />Vaihe 2: tarkista kanavan oikeudet {#permissions}
 
 RaidProtect asettaa itse `#vahvistus`-kanavan ja `@Vahvistamaton`-roolin oikeudet. Jos olet muuttanut niitä, tarkista ne:
 
-1. Avaa `#vahvistus`-kanavan asetukset (napsauta hiiren kakkospainikkeella > **Muokkaa kanavaa**).
-2. **Oikeudet**-välilehdellä:
-   - Varmista, että `@everyone` **ei ole** oikeutta nähdä kanavaa.
-   - Tarkista, että `@Vahvistamaton`-roolilla **on** oikeus **Näytä kanava** ja **Lue viestihistoriaa**.
-   - `@Vahvistamaton` **ei saa** voida lähettää viestejä: vahvistus tehdään ”**Vahvista**”-painikkeella.
+1. Napsauta `#vahvistus`-kanavaa hiiren kakkospainikkeella ja valitse ”**Muokkaa kanavaa**”.
+2. Avaa ”**Oikeudet**”-välilehti ja varmista, että:
+   - `@everyone` **ei ole** oikeutta nähdä kanavaa;
+   - `@Vahvistamaton`-roolilla **on** oikeudet **Näytä kanava** ja **Lue viestihistoriaa**;
+   - `@Vahvistamaton` **ei voi** lähettää viestejä. Se on normaalia: vahvistus tehdään ”**Vahvista**”-painikkeella.
 
-## 3️⃣ Tarkista tervetulokategoria {#default-category}
+## <BotIcon name="ChannelText" />Vaihe 3: tarkista oletuskanavat {#default-category}
 
-Jos haluat korjata asian käsin:
+Jos haluat korjata asian käsin ilman vaihetta 1:
 
-1. Siirry kohtaan **Palvelimen asetukset** > **Perehdytys**.
-2. **Oletuskanavat**-osiossa varmista, että kategoria, jossa `#vahvistus` on, on merkitty uusille jäsenille näkyväksi.
-3. Tarvittaessa siirrä `#vahvistus` merkittyyn kategoriaan.
+1. Avaa **Palvelimen asetukset** > **Perehdytys**.
+2. **Oletuskanavat**-osiossa varmista, että kategoria, jossa `#vahvistus` on, on valittu.
+3. Jos ei ole, valitse se tai siirrä `#vahvistus` valittuun kategoriaan.
 4. Tallenna muutokset.
 
 ![Kuvakaappaus tervetulokategorian tarkistuksesta](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-welcome-category.webp)
 
-## 4️⃣ Päivitä asetukset RaidProtectissa {#refresh-config}
+## <BotIcon name="Refresh" />Vaihe 4: käynnistä vahvistus uudelleen RaidProtectissa {#refresh-config}
 
-1. Suorita [`/settings`-komento](../setup.md#settings).
-2. Avaa ”**Saapuvat**”-välilehti.
-3. Napsauta ”**Määritä**” kohdan ”**Captcha**” vieressä.
-4. Jos kehys näkyy yhä, napsauta ”**Päivitä**” käynnistääksesi tarkistuksen uudelleen. Kun kehys katoaa, captcha toimii oikein.
+<SettingsPath to={['Saapujat', 'Captcha']} />
 
-## 5️⃣ Testaa testitilillä {#test-account}
+Jos kehys näkyy yhä, napsauta ”**Päivitä**”. Kun kehys katoaa, captcha toimii oikein.
 
-Varmistaaksesi, että kaikki on asetettu oikein:
+## <BotIcon name="User" />Vaihe 5: testaa toisella tilillä {#test-account}
 
 1. Liity palvelimelle toisella Discord-tilillä.
 2. Tarkista, että `#vahvistus`-kanava näkyy saapuessa.
 3. Napsauta ”**Vahvista**” ja ratkaise palapeli.
-4. Vahvistuksen jälkeen tilillä pitäisi olla pääsy muihin kanaviin.
+4. Tarkista, että tilillä on nyt pääsy muihin kanaviin.
 
-## 🛠️ Yleiset ongelmat ja ratkaisut {#common-issues}
+## <BotIcon name="Warning" />Yleiset ongelmat ja ratkaisut {#common-issues}
 
 | Ongelma | Ratkaisu |
 |---------|----------|
-| 🔴 `#vahvistus`-kanava pysyy näkymättömänä | Napsauta Captcha-näkymässä ”**Siirrä kategoriaan** _kategoria_” tai siirrä kanava Discordin perehdytyksen **merkittyyn kategoriaan**. |
-| 🚫 `@Vahvistamaton`-rooli ei voi kirjoittaa | Normaalia: jäsen napsauttaa ”**Vahvista**”. |
-| 🔓 Vahvistamaton jäsen näkee muita kanavia | Napsauta Captcha-näkymän vuotokehyksessä ”**Korjaa**” ja poista roolit, joita Discordin perehdytys antaa saapuessa. |
-| ❌ Captcha ei toimi muutoksen jälkeen | Napsauta Captcha-näkymässä ”**Päivitä**” (`/settings`-komennon ”**Saapuvat**”-välilehti). |
+| `#vahvistus`-kanava pysyy näkymättömänä | Napsauta Captcha-näkymässä ”**Siirrä kategoriaan** _kategoria_” tai siirrä kanava Discordin perehdytyksen **valittuun kategoriaan**. |
+| `@Vahvistamaton`-rooli ei voi kirjoittaa | Normaalia: jäsen napsauttaa ”**Vahvista**”. |
+| Vahvistamaton jäsen näkee muita kanavia | Napsauta Captcha-näkymän vuotokehyksessä ”**Korjaa**” ja poista roolit, joita Discordin perehdytys antaa saapuessa. |
+| Captcha ei toimi muutoksen jälkeen | Napsauta Captcha-näkymässä ”**Päivitä**”. |
 
----
-
-✅ Näitä vaiheita noudattamalla vahvistusjärjestelmäsi on täysin toimintakunnossa: jäsenet otetaan turvallisesti vastaan ja botit sekä raidit estetään tehokkaasti.
+Muissa captcha-ongelmissa katso [toimintahäiriöt](./malfunctions.md#captcha).

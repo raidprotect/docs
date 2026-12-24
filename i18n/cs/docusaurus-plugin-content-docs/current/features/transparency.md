@@ -1,17 +1,34 @@
 ---
-title: Transparentnost
-description: "Transparentnost od RaidProtectu ukazuje vašim členům, jak se server moderuje: pravidelné přehledy, veřejný modlog a příkaz /transparency."
+title: "Transparentnost moderace na Discordu"
+sidebar_label: Transparentnost
+description: "Ukažte členům, jak se váš Discord server moderuje: pravidelné přehledy, sankce zveřejněné v kanálu a příkaz /transparency."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import TransparencyMockup from '@site/src/components/DiscordMessage/mockups/transparency';
+
+Na Discord serveru vaši členové nevidí, co dělá váš moderátorský tým. **Transparentnost** RaidProtectu jim to ukáže, aniž byste museli psát jakékoli zprávy.
 
 <TransparencyMockup />
 
-Transparentnost umožňuje ukázat vašim členům, jak se server moderuje. Stojí na třech doplňujících se prvcích: **pravidelných přehledech moderace**, **veřejném modlogu** a **příkazu `/transparency`**.
+<InBrief>
 
-## 🛠️ Nastavení Transparentnosti {#config}
+- <BotIcon name="Search" />**K čemu to je:** ukázat členům, kolik sankcí padlo, jaké, a pokud chcete, i kým.
+- <BotIcon name="Settings" />**Kde to nastavit:** <SettingsPath to={['Moderace', 'Transparentnost']} />
+
+</InBrief>
+
+## <BotIcon name="Info" />Jak Transparentnost funguje? {#working}
+
+Má tři části, které můžete kombinovat:
+
+| Část | Co vidí vaši členové |
+|---|---|
+| [Pravidelné přehledy](#recaps) | Číselné shrnutí moderace zveřejňované v kanálu v pravidelných intervalech. |
+| [Veřejný modlog](#modlog) | Každá moderační akce zvlášť v kanálu. |
+| [Příkaz `/transparency`](#command) | Poslední zpráva zobrazená na požádání. |
+
+## <BotIcon name="Settings" />Nastavení Transparentnosti {#config}
 
 1. Použijte [příkaz `/settings`](../setup.md#settings).
 2. Otevřete záložku „**Moderace**“.
@@ -21,22 +38,29 @@ Obrazovka vám zpřístupní „**Pravidelné přehledy**“, „**Veřejný mod
 
 <Settings start="transparency" />
 
-## 📊 Pravidelné přehledy {#recaps}
+## <BotIcon name="Calendar" />Pravidelné přehledy {#recaps}
 
-Přehled je souhrn moderačních akcí, který se automaticky zveřejňuje v kanálu podle zvolené frekvence.
+Přehled je číselné shrnutí moderačních akcí, automaticky zveřejněné v kanálu ve zvolené frekvenci. Obsahuje:
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Moderace**“.
-3. Klikněte na „**Nastavit**“ vedle „**Transparentnost**“.
-4. Klikněte na „**Nastavit**“ vedle „**Pravidelné přehledy**“.
-5. Klikněte na „**Přidat**“ vedle volného místa.
-6. Otevře se obrazovka nového přehledu: nastavte jeho **frekvenci**, **kanál** zveřejnění, případně roli ke **zmínění**, a pak klikněte na „**Zapnout**“ vpravo od nadpisu.
+- **celkový počet moderačních akcí** za dané období;
+- rozdělení podle typu sankce (bany, softbany, vyhození, timeouty, mute, jail, varování a další akce);
+- počet **podvodů zablokovaných [ScamLensem](./scam-images.md)**;
+- rozdělení na **automatické** akce a akce **týmu**.
+
+### Vytvoření přehledu {#create-recap}
+
+<SettingsPath to={['Moderace', 'Transparentnost', 'Pravidelné přehledy']} />
+
+1. Klikněte na „**Přidat**“ vedle volného místa.
+2. Otevře se obrazovka nového přehledu: nastavte jeho **frekvenci**, **kanál** pro zveřejnění, případně roli ke **zmínění** a pak klikněte na „**Zapnout**“ vpravo od názvu.
 
 Chcete-li se k přehledu později vrátit, klikněte v seznamu na „**Upravit**“ vedle něj.
 
 <Settings start="recaps" />
 
-Nový přehled se vytvoří vypnutý, týdenní, zveřejňovaný kolem 08:00 v kanálu veřejného modlogu. Dostupné frekvence jsou: **Týdně** (výchozí), **Každé dva týdny**, **Měsíčně**, **Čtvrtletně** a **Ročně**. Dva přehledy se stejnou frekvencí nelze zveřejňovat ve stejném kanálu.
+Nový přehled se vytvoří vypnutý. Ve výchozím stavu je týdenní a zveřejňuje se kolem 08:00 v kanálu veřejného modlogu.
+
+Dostupné frekvence jsou: **Týdně**, **Každé dva týdny**, **Měsíčně**, **Čtvrtletně** a **Ročně**. Dva přehledy se stejnou frekvencí nelze zveřejňovat ve stejném kanálu.
 
 Na obrazovce přehledu můžete také:
 
@@ -45,13 +69,7 @@ Na obrazovce přehledu můžete také:
 - kliknout na „**Plnit /transparency**“, aby se stal zdrojem [příkazu `/transparency`](#command);
 - „**Smazat**“ ho.
 
-Přehled obsahuje:
-- **celkový počet moderačních akcí** za období;
-- rozpis podle druhu sankce (bany, softbany, vyhození, timeouty, mute, jaily, varování a další akce);
-- počet **podvodů zablokovaných [ScamLens](./scam-images.md)**;
-- rozdělení na **automatické** akce a akce **týmu**.
-
-**Limity:** 1 přehled ve verzi zdarma, 5 přehledů ve verzi [Premium](/cs/premium) (například týdenní přehled pro tým a veřejný měsíční přehled).
+Máte nárok na **1 přehled**, nebo na **5** s <PremiumTag /> (například týdenní přehled pro tým a měsíční veřejný).
 
 ### Čas zveřejnění {#recap-schedule}
 
@@ -63,50 +81,59 @@ Přehled obsahuje:
 | Verze | Okamžik zveřejnění |
 |---|---|
 | Zdarma | V rozmezí 12 h od zvolené hodiny |
-| [Premium](/cs/premium) | Kolem zvolené hodiny, s přesností na 1 h |
+| <PremiumTag /> | Kolem zvolené hodiny, s přesností na 1 h |
 
-Zvolená hodina se řídí **časovým pásmem serveru**, které je uvedeno pod řádkem „**Čas**“. Nastavuje se jednou pro celý server na záložce „**Obecné**“:
+Zvolená hodina se řídí **časovým pásmem serveru**, které připomíná pod řádkem „**Čas**“. Nastavuje se jednou pro celý server:
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Obecné**“.
-3. Klikněte na „**Upravit**“ vedle „**Časové pásmo**“.
-4. Zvolte svůj posun v „**Pásmo (UTC)**“ nebo zadejte „**Vlastní timezone**“, například `Europe/Paris`, která má přednost a automaticky řeší letní čas.
+<SettingsPath to={['Obecné', 'Časové pásmo']} />
+
+Klikněte na „**Upravit**“ a vyberte svůj posun v „**Pásmo (UTC)**“, nebo zadejte „**Vlastní časové pásmo**“, například `Europe/Prague`, které má přednost a automaticky řeší letní čas.
 
 <SettingsModal name="timezone" />
 
-## 📢 Veřejný modlog {#modlog}
+## <BotIcon name="Logs" />Veřejný modlog {#modlog}
 
 Veřejný modlog zveřejňuje **každou moderační akci** v kanálu viditelném pro vaše členy, jen s těmi informacemi, které se rozhodnete zobrazit.
 
-1. Použijte [příkaz `/settings`](../setup.md#settings).
-2. Otevřete záložku „**Moderace**“.
-3. Klikněte na „**Nastavit**“ vedle „**Transparentnost**“.
-4. Klikněte na „**Nastavit**“ vedle „**Veřejný modlog**“.
-5. Vyberte kanál, nebo klikněte na „**Vytvořit jeden za mě**“ (RaidProtect vytvoří kanál `public-modlog`, pro @everyone jen ke čtení).
-6. V části „**Zobrazené informace**“ zvolte: „**Důvod**“, „**Moderátor**“, „**Délka**“, „**Sankcionovaný člen**“ (výchozí: Důvod a Délka).
-7. V části „**Zveřejňované sankce**“ zvolte: „**Ruční (tým)**“ a/nebo „**Automatické (RaidProtect)**“ (výchozí: obojí).
-8. Klikněte na „**Zapnout**“ vpravo od nadpisu obrazovky.
+<SettingsPath to={['Moderace', 'Transparentnost', 'Veřejný modlog']} />
+
+1. Vyberte kanál, nebo klikněte na „**Vytvořit jeden za mě**“ (RaidProtect vytvoří kanál `public-modlog`, jen pro čtení pro `@everyone`).
+2. V „**Zobrazené informace**“ vyberte: „**Důvod**“, „**Moderátor**“, „**Délka**“, „**Sankcionovaný člen**“ (výchozí: Důvod a Délka).
+3. V „**Zveřejňované sankce**“ vyberte: „**Ruční (tým)**“ a/nebo „**Automatické (RaidProtect)**“ (výchozí: obojí).
+4. Klikněte na „**Zapnout**“ vpravo od názvu obrazovky.
 
 <Settings start="modlog" />
 
-Když je akce automatická a zobrazení moderátora je zapnuté, modlog místo jména moderátora uvede „RaidProtect“.
+Když je akce automatická a je zapnuté zobrazení moderátora, modlog uvede „RaidProtect“ místo jména moderátora.
 
 Zprávy modlogu nikoho neupozorňují: sankcionovaný člen ani moderátor nedostanou zmínku.
 
-## 📜 Příkaz `/transparency` {#command}
+## <BotIcon name="Search" />Příkaz `/transparency` {#command}
 
-Použijte příkaz: ```/transparency```
+<Command name="/transparency" />
 
-Umožňuje komukoli z členů zobrazit **poslední zprávu o transparentnosti** za uzavřené období (skrytá odpověď, viditelná jen pro člena).
+Použít ho může kterýkoli člen a zobrazit si **poslední zprávu o transparentnosti**, za poslední uplynulé období. Odpověď vidí jen on.
 
 - Příkaz je nutné zapnout přepínačem „**Příkaz /transparency**“ na obrazovce Transparentnost.
 - Pokud máte víc přehledů, tlačítko „**Plnit /transparency**“ u přehledu ho určí jako zdroj, který příkaz používá. Tento přehled je v seznamu označen ⭐.
 
 ## Často kladené otázky {#faq}
 
+### Jak ukázat členům sankce na Discordu?
+
+Zapněte [veřejný modlog](#modlog): RaidProtect zveřejní každou moderační akci v kanálu podle vaší volby s informacemi, které zaškrtnete. Chcete-li ukázat jen čísla, naplánujte raději [pravidelný přehled](#recaps).
+
+### Je Transparentnost zdarma?
+
+Ano. Bezplatná verze zahrnuje 1 přehled zveřejňovaný v rozmezí 12 hodin. [Premium](/premium) umožňuje naplánovat jich 5, zveřejňovaných s přesností na hodinu.
+
+### Dostane sankcionovaný člen upozornění z veřejného modlogu?
+
+Ne. Zprávy modlogu nezmiňují ani sankcionovaného člena, ani moderátora.
+
 ### Kolik přehledů mohu naplánovat?
 
-Jen jeden ve verzi zdarma, až pět s [Premium](/cs/premium).
+Jen jeden ve verzi zdarma, až pět s [Premium](/premium).
 
 ### V kolik hodin se přehled zveřejní?
 

@@ -1,6 +1,7 @@
 ---
-title: Blocco dei canali
-description: "Il comando /lock di RaidProtect blocca un canale in un istante per impedire l'invio di messaggi, temporaneamente o fino allo sblocco."
+title: "Bloccare un canale Discord: /lock e /unlock"
+sidebar_label: Blocco dei canali
+description: "Blocca un canale Discord o un'intera categoria con /lock: nessuno può più scrivere, per il tempo che scegli o fino a /unlock."
 ---
 
 import ChannelLockMockup from '@site/src/components/DiscordMessage/mockups/channel-lock';
@@ -8,67 +9,86 @@ import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 {/* <ChannelLockMockup /> : masquée pour le moment */}
 
-A volte è necessario bloccare temporaneamente un canale per impedire agli utenti di inviarvi messaggi. Grazie al comando di blocco, diventa un gioco da ragazzi!
+Una discussione che degenera, spam, un annuncio da lasciare in vista? Con `/lock` blocchi un canale Discord: i membri possono ancora leggerlo, ma non più scriverci. Si riapre con `/unlock`, oppure da solo dopo il tempo che scegli.
 
-## 🔒 Bloccare un canale {#lock}
+<InBrief>
 
-Usa il comando: ```/lock [#channel] [duration] [reason] [--silent]```
+- <BotIcon name="Locking" />**A cosa serve:** impedire ai membri di scrivere in un canale o in una categoria, il tempo di far tornare la calma.
+- <BotIcon name="Time" />**Per impostazione predefinita:** il canale resta bloccato fino a `/unlock`, a meno che tu non indichi una durata.
+- <BotIcon name="SupportsCommand" />**I comandi:** `/lock` e `/unlock`
 
-Questo comando toglie al ruolo **@everyone** i permessi di inviare messaggi e di inviare messaggi nei thread, nel canale interessato, impedendo così a tutti gli utenti di scriverci.
+</InBrief>
 
-- Sostituisci `[#channel]` con la menzione o l'[ID](../guides/id.mdx) del canale da bloccare. Senza canale, blocchiamo quello in cui esegui il comando. Sono accettati i canali testuali, di annunci, vocali, forum, media, conferenza e le categorie; i thread no.
-- Sostituisci `[reason]` per indicare perché il canale è bloccato (es.: *pulizia della chat*, *annuncio importante*, ecc.).
-- Aggiungi `--silent` per non annunciare nulla nel canale: solo tu ricevi la conferma.
+## <BotIcon name="Locking" />Bloccare un canale {#lock}
 
-:::info
-Uno stesso canale può essere bloccato solo una volta ogni 10 minuti.
+<Command name="/lock [#channel] [duration] [reason] [--silent]" />
+
+RaidProtect toglie al ruolo `@everyone` il permesso di inviare messaggi nel canale e nei suoi thread.
+
+- **`[#channel]`**: la menzione o l'[ID](../guides/id.mdx) del canale. Senza canale, blocchiamo quello in cui esegui il comando.
+- **`[duration]`**: il canale si [sblocca da solo](#lock-duration) dopo questo tempo.
+- **`[reason]`**: perché il canale è bloccato (*pulizia della chat*, *annuncio importante*…).
+- **`--silent`**: nel canale non viene annunciato nulla, solo tu ricevi la conferma.
+
+Il comando accetta canali testuali, di annunci, vocali, forum, media, stage e le categorie, ma non i thread. Lo stesso canale può essere bloccato una sola volta ogni 10 minuti.
+
+:::warning
+`/lock` agisce solo su `@everyone`. Se un ruolo che hanno tutti ha il permesso esplicito di scrivere in quel canale, i suoi membri potranno continuare a discutere: togli a quel ruolo questo permesso.
+
+Per i ruoli del tuo team, invece, questo permesso è utile: lo staff mantiene la parola durante un `/lock`. L'[audit](./audit.md) non lo segnala più come ridondante.
 :::
-
-### Bloccare una categoria {#lock-category}
-
-Bloccare una categoria blocca anche tutti i suoi canali visibili (thread esclusi) in una volta sola, e `/unlock` sulla categoria li sblocca insieme. Un canale già chiuso alla scrittura (regole, annunci) viene lasciato così com'è, sia al blocco sia allo sblocco. Quando un blocco temporaneo di una categoria scade, una sola riga di log nomina la categoria e il numero di canali sbloccati.
 
 ### Blocco temporaneo {#lock-duration}
 
-Il parametro `[duration]` permette di **sbloccare automaticamente il canale** dopo la durata indicata (per es. `15m`, `1h`, `2d`). Utile per una rapida messa in quiete senza dover pensare a sbloccare il canale manualmente. La durata è limitata alla durata massima di una sanzione.
+Aggiungi una `[duration]`, ad esempio `15m`, `1h` o `2d`, e RaidProtect **sblocca il canale automaticamente**. Non devi pensarci. La durata non può superare la durata massima di una sanzione.
 
-## 🔓 Sbloccare un canale {#unlock}
+### Bloccare una categoria {#lock-category}
 
-Usa il comando: ```/unlock [#channel] [reason] [--silent]```
+Indica una categoria al posto del canale: tutti i suoi canali visibili (thread esclusi) vengono bloccati in un colpo solo, e `/unlock` sulla categoria li sblocca insieme.
 
-Questo comando ripristina al ruolo **@everyone** i permessi di inviare messaggi così com'erano prima del blocco, permettendo di nuovo agli utenti di scriverci. Sostituisci `[reason]` per indicare perché il canale è sbloccato (es.: *discussione riaperta*, *annuncio terminato*, ecc.). Con `--silent`, nel canale non viene annunciato nulla.
+Un canale già chiuso alla scrittura (regole, annunci) viene lasciato com'è, sia al blocco sia allo sblocco. Quando un blocco temporaneo di categoria scade, una sola riga di log indica la categoria e il numero di canali sbloccati.
 
-:::warning
-Perché il blocco funzioni correttamente, nessun ruolo aperto a tutti deve avere un permesso esplicito di scrivere in quel canale. Altrimenti, i membri con quei ruoli potranno comunque discutere. I permessi concessi ai ruoli del tuo team, invece, sono utili: mantengono la parola allo staff durante un `/lock`, e l'[audit](./audit.md) non li segnala più come ridondanti.
-:::
-:::info
-I comandi `lock` e `unlock` sono [utilizzabili tramite prefisso](../guides/prefix.md). Richiedono il permesso “**Gestire i messaggi**”. RaidProtect ha bisogno dei permessi “**Gestire i canali**” e “**Gestire i ruoli**” per modificare i permessi del canale.
-:::
+## <BotIcon name="Key" />Sbloccare un canale {#unlock}
 
-## ✏️ Configurazione del lucchetto {#config}
+<Command name="/unlock [#channel] [reason] [--silent]" />
 
-Puoi scegliere se i canali bloccati vengono rinominati con un lucchetto: `/lock` rinomina allora il canale in `🔒-nome-del-canale`, e `/unlock` toglie il prefisso. Si vede così lo stato del canale direttamente nell'elenco dei canali. Questa opzione è **disattivata per impostazione predefinita**.
+RaidProtect ripristina per `@everyone` i permessi di invio messaggi com'erano prima del blocco. Puoi indicare un `[reason]` (*discussione riaperta*, *annuncio terminato*…). Con `--silent`, nel canale non viene annunciato nulla.
 
-Per attivare o disattivare il lucchetto:
+`/lock` e `/unlock` sono [utilizzabili anche tramite prefisso](../guides/prefix.md). Per modificare i permessi del canale, RaidProtect ha bisogno di “**Gestire i canali**” e “**Gestire i ruoli**”.
+
+## <BotIcon name="Settings" />Mostrare un lucchetto nel nome del canale {#config}
+
+Con questa opzione, `/lock` rinomina il canale in `🔒-nome-del-canale` e `/unlock` toglie il lucchetto. I tuoi membri vedono lo stato del canale direttamente nell'elenco. È **disattivata per impostazione predefinita**.
+
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Utilità**”.
-3. Clicca su “**Attivare**” (o “**Disattivare**”) accanto a “**Blocco canale**”. Il pulsante funziona come un interruttore, basta un semplice clic.
+3. Clicca su “**Attivare**” (o “**Disattivare**”) accanto a “**Blocco canale**”.
 
 <Settings start="home:utilities" />
 
-:::info
 La ridenominazione richiede il permesso “**Gestire i canali**”.
-:::
 
 ## Domande frequenti {#faq}
+
+### Come si blocca un canale su Discord?
+
+Scrivi `/lock` nel canale da chiudere, oppure `/lock #canale` da un altro canale. I membri non possono più scriverci finché non esegui `/unlock`. Serve il permesso “**Gestire i messaggi**”.
+
+### Come bloccare un canale Discord temporaneamente?
+
+Aggiungi una durata al comando, ad esempio `/lock #generale 1h`. RaidProtect sblocca il canale da solo alla fine.
 
 ### Si può bloccare un canale diverso da quello in cui ci si trova?
 
 Sì, indica il canale come primo argomento: `/lock #generale 30m Raid in corso`.
 
+### Come bloccare più canali contemporaneamente?
+
+Mettili in una categoria e blocca la categoria con `/lock`: tutti i suoi canali visibili vengono bloccati in un colpo solo. Per togliere la parola a tutto il server durante un attacco, porta invece il [DISCON](./discon.md) al livello 1.
+
 ### Perché alcuni membri possono ancora scrivere in un canale bloccato?
 
-Il blocco toglie la parola solo al ruolo @everyone. Un ruolo che ha un permesso esplicito di scrivere in quel canale lo mantiene.
+Il blocco toglie la parola solo al ruolo `@everyone`. Un ruolo che ha un permesso esplicito di scrivere in quel canale lo mantiene.
 
 ### Come aggiungere un lucchetto al nome dei canali bloccati?
 

@@ -1,92 +1,98 @@
 ---
-title: Reports
-description: "RaidProtect's report system lets your community flag suspicious content and members, with a clear handling flow for your moderators."
+title: "Discord report system: let your members raise alerts"
+sidebar_label: Reports
+description: "Let your members report a message or a profile on your Discord server. Your moderators get an alert and handle it from a single channel."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import ReportsMockup from '@site/src/components/DiscordMessage/mockups/reports';
+
+Your moderators can't read every channel of your Discord server around the clock, but your members see problems go by. With RaidProtect's **reports**, they alert your team to a suspicious message or member with a right click, a button or the `/report` command. Each alert arrives in a channel where your moderators can handle it and sanction.
 
 <ReportsMockup />
 
-The RaidProtect reporting system lets your community flag any suspicious message or member to your moderators in a few clicks, through a right-click, a dedicated button or the `/report` command. It can be configured to streamline how your team handles reports.
+<InBrief>
 
-## ❓ How do reports work? {#working}
-Members can report content through 4 main methods.
+- <BotIcon name="Report" />**What it's for:** receiving in one place everything your members find suspicious.
+- <BotIcon name="ChannelText" />**By default:** alerts arrive in your general logs channel and mention `@here`.
+- <BotIcon name="Settings" />**Where to set it:** <SettingsPath to={['Moderation', 'Reports']} />
 
-1. **Right-click on a message**
-A member can right-click on a message they believe violates the rules, select **`Apps`**, then click **`Report Message`**. A window opens, in which they state the reason for the report.
+</InBrief>
 
-2. **Right-click on a profile**
-Similarly, a member can right-click on a profile they find problematic, choose **`Apps`**, then click **`Report User`**. A window then opens, allowing them to specify what they are reporting (profile picture, username, bio, voice activity, DM activity) and the reason. The window also offers "**Messages on the server**": the report thread then includes the latest messages of the channel, **deleted messages included** (marked as deleted, the reported member in bold), within the window of the [messages in memory](./logs.md#cache) (30 minutes, 24 hours in Premium).
+## <BotIcon name="Report" />How do you report a message or a member? {#working}
 
-3. **Button on an information panel**
-If the "Reports" feature is enabled on an [information panel (`/display public`)](./display.mdx), a "**Report a member**" button is available directly below the panel, allowing members to quickly report a user.
+Once reports are [enabled](#config), your members have 4 ways to report. After a right click or the command, a window opens to give the reason.
 
-4. **Slash command**
-Members can also report a user via the **`/report`** command in any server channel.
+1. **Right click on a message:** choose "**Apps**", then "**Report Message**".
+2. **Right click on a profile:** choose "**Apps**", then "**Report User**".
+3. **Button on an information panel:** if the "Report" feature is on for a [`/display public` panel](./display.mdx), a "**Report a member**" button appears right below the panel.
+4. **`/report` command:** it can be used in any channel of the server.
 
-Use the command: ```/report (member)```
+<Command name="/report (member)" />
 
-Replace `(member)` with the desired user. The reason is then entered in a window, as with the right-click on a profile.
+Replace `(member)` with the user in question.
+
+### What a member can report {#content}
+
+For a member, reported with a right click on their profile or with `/report`, the window also asks what the problem is: profile picture, username, bio, voice activity or DM activity.
+
+It also offers "**Messages on the server**". The report's thread then includes the latest messages of the channel, **deleted messages included**: they are marked as deleted, and the reported member is shown in bold. RaidProtect goes back as far as the [messages in memory](./logs.md#cache): 30 minutes, or 24 hours on a <PremiumTag /> server.
 
 :::info
-Enabling reports also enables [message caching](./moderation.mdx#snipe): RaidProtect keeps messages in memory for 30 minutes (24 hours with [Premium](/en/premium)) to attach the reported content to the alert.
+Enabling reports also enables [message caching](./moderation.mdx#snipe): it is what lets the reported content be attached to the alert.
 :::
 
-## 🚩 Configuring reports {#config}
-
-Reports arrive in a **report channel**. If you do not choose one, they are sent to your general logs channel. All settings are on a single screen:
+## <BotIcon name="Settings" />Set up reports {#config}
 
 1. Run the [`/settings` command](../setup.md#settings).
 2. Open the "**Moderation**" tab.
 3. Click "**Configure**" next to "**Reports**".
 4. Click "**Enable**" to the right of the screen's title to turn on the reporting system.
 
+All the settings below are on this screen.
+
 <Settings start="reports" />
 
 ### Setting up the channel {#config-channel}
 
-1. Run the [`/settings` command](../setup.md#settings).
-2. Open the "**Moderation**" tab.
-3. Click "**Configure**" next to "**Reports**".
-4. Click "**Edit**" next to "**Receiving reports**".
-5. In the window, select the desired channel (_e.g., #reports_), or check "**Create a channel for me**" so that RaidProtect creates a private `reports` channel.
+<SettingsPath to={['Moderation', 'Reports', 'Receiving reports']} />
+
+Click "**Edit**", then select the channel you want (_e.g. #reports_). You can also check "**Create a channel for me**" so that RaidProtect creates a private `reports` channel.
 
 If you select no channel, or the logs channel, reports follow your general logs channel.
 
 <SettingsModal name="reportChannel" />
 
+:::warning
+The channel should be restricted to moderators and administrators to ensure proper handling of reports.
+:::
+
 ### Configuring the notification role {#config-role}
 
-1. Run the [`/settings` command](../setup.md#settings).
-2. Open the "**Moderation**" tab.
-3. Click "**Configure**" next to "**Reports**".
-4. Click "**Edit**" next to "**Notification role**".
-5. In the window, select the desired role (_e.g., @Moderator or @Report Ping_), or check an "**Other mention**": `@everyone`, `@here` or "**Create a role for me**" (RaidProtect creates the `New report` role).
+<SettingsPath to={['Moderation', 'Reports', 'Notification role']} />
+
+Click "**Edit**", then select the role to mention (_e.g. @Moderator or @Report Ping_), or check an "**Other mention**": `@everyone`, `@here` or "**Create a role for me**" (RaidProtect creates the `New report` role).
 
 Without a configured role, `@here` is mentioned.
 
 <SettingsModal name="reportRole" />
 
-:::warning
-The channel should be restricted to moderators and administrators to ensure proper handling of reports.
-:::
-
 ### Report grouping {#group}
 
-The "**Grouping**" toggle determines how multiple reports targeting the same member are presented:
+<SettingsPath to={['Moderation', 'Reports', 'Grouping']} />
 
-- **Enabled** *(default)*: reports targeting the same member are grouped into a single alert.
-- **Disabled**: each report creates its own separate alert.
+When several reports target the same member, you can receive them together or separately. Click "**Enable**" or "**Disable**":
 
-Click "**Enable**" or "**Disable**" next to "**Grouping**" in the Reports screen.
+- **Enabled** *(default)*: they are grouped in a single alert. Later reports are added to it, for example "**3 messages & 1 profile reported by 2 users**".
+- **Disabled**: each report creates its own alert.
 
 <a id="config-notify"></a>
 
 ### Reporter notification {#notify}
 
-The "**Edit**" button next to "**Reporter notification**" opens a window in which you choose what the member who submitted the report receives by DM once their report is handled:
+<SettingsPath to={['Moderation', 'Reports', 'Reporter notification']} />
+
+Click "**Edit**" to choose what the member who made the report receives by DM once their report is handled:
 
 | Level | Effect |
 |---|---|
@@ -103,74 +109,76 @@ The reporter only receives one message per report, even if it was grouped with o
 
 ### Trusted role <span className="badge-premium">Premium</span> {#trusted-role}
 
-The "**Trusted role**" allows your most reliable members to act immediately in an emergency: when a member with this role submits a report, they can check the "**Preventive action**" option to apply a **preventive 24-hour timeout** to the reported user, until a moderator handles the report.
+<SettingsPath to={['Moderation', 'Reports', 'Trusted role']} />
 
-1. Run the [`/settings` command](../setup.md#settings).
-2. Open the "**Moderation**" tab.
-3. Click "**Configure**" next to "**Reports**".
-4. Click "**Edit**" next to "**Trusted role**".
-5. In the window, select the role, or check "**Create a role for me**" (RaidProtect creates the `Trusted reporter` role). Leave the field empty to disable the trusted role.
+<PremiumCard only compact>
+
+The "**Trusted role**" lets your most reliable members act immediately in an emergency. When a member with this role makes a report, they can check "**Preventive action**": the reported user receives a **preventive 24-hour timeout**, until a moderator handles the report.
+
+Click "**Edit**", then select the role, or check "**Create a role for me**" (RaidProtect creates the `Trusted reporter` role). Leave the field empty to disable the trusted role.
 
 How the preventive timeout works:
 
-- The preventive timeout is **silent**: the reported user does not receive a DM until a moderator has confirmed the sanction.
+- It is **silent**: the reported user receives no DM until a moderator confirms the sanction.
 - Its reason is "**Preventive sanction:**" followed by the report's reason.
 - If the report targets a message, that message is deleted.
 - The alert is marked as urgent: the mention is preceded by "**🛑 Urgent report**".
 - The sanction is tied to the report: the moderator who handles it can confirm or cancel it.
 
-:::info
-This feature is reserved for [**Premium**](/en/premium) servers.
-:::
+</PremiumCard>
 
 ### Reporter reputation {#bad-reporters}
 
-The "**Edit**" button next to "**False reporters**" opens the "**Reporter reputation**" window, which lets you act on members whose reports are regularly rejected:
+<SettingsPath to={['Moderation', 'Reports', 'False reporters']} />
 
-- **Threshold**: number of rejected reports before action (3, 5, 6, 10 or 15; "**Disabled**" by default).
-- **Window**: calculation period (7, 14, 30, 60 or 90 days; 30 days by default).
-- **Action** once the threshold is reached:
-  - "**Notify moderators**" *(default)*: an alert is sent with a "**Block reports**" button and a sanction button (e.g., "**Warn the reporter**").
-  - "**Auto-block**": the member can no longer submit reports.
-  - "**Auto-sanction**": the configured sanction is applied.
-  - "**Block and sanction**": combines the two previous actions.
-- **Sanction**: the sanction applied to the false reporter (Warn by default, Timeout, Mute, Kick or Ban).
+Some members report wrongly, again and again. Click "**Edit**" to open the "**Reporter reputation**" window and decide what to do when too many of their reports are rejected:
+
+| Setting | Role | Values | Default |
+|---|---|---|---|
+| **Threshold** | Number of rejected reports before action | 3, 5, 6, 10 or 15 | "**Disabled**" |
+| **Window** | Calculation period | 7, 14, 30, 60 or 90 days | 30 days |
+| **Action** | What happens once the threshold is reached | See below | "**Notify moderators**" |
+| **Sanction** | The sanction applied to the false reporter | Warning, Timeout, Kick or Ban | Warning |
+
+The possible actions:
+
+- "**Notify moderators**": an alert is sent with the "**Block reports**" button and a sanction button (e.g. "**Warn the reporter**").
+- "**Auto-block**": the member can no longer send reports.
+- "**Auto-sanction**": the configured sanction is applied.
+- "**Block and sanction**": combines the two previous actions.
 
 <SettingsModal name="reportBad" />
 
+You can also block a member from reports yourself at any time with the [`/block` command](./utilities.mdx#block).
+
 :::info
-Without a configured [Mute role](./sanctions.mdx#mute), the Mute sanction falls back to a timeout.
+If your server has a [Mute role](./sanctions.mdx#mute), a timeout longer than your [mute threshold](./sanctions.mdx#mute-threshold) goes through this role.
 :::
 
-:::tip
-You can also manually block a member from reporting at any time with the [`/block` command](./utilities.mdx#block).
-:::
-
-## Managing reports {#manage}
+## <BotIcon name="Sanctions" />Handle reports {#manage}
 
 Each report arrives in the configured channel as an alert with several actions:
 
-- **🙋 Take charge:** Click "**Take charge**" to let other moderators know you are handling this report. The button then becomes "**Taken charge of**".
-
-- **✅ Resolved:** If the report is valid but no sanction is needed (the situation was settled another way: a verbal warning, the message was deleted by its author...), click "**Resolved**". The report is marked as accepted, without sanctioning the reported user. To apply a sanction, use the "**Sanction this member…**" menu below instead.
-
-- **❌ Reject:** If the report is not legitimate, click "**Reject**". Rejections are counted toward the [reporter reputation](#bad-reporters).
-
-- **⚖️ Sanction:** The "**Sanction this member…**" menu, available once someone has taken charge of the report, lets you directly apply a sanction to the reported user, without leaving the report channel.
-
-When [grouping](#group) is enabled, later reports targeting the same member are added to the existing alert (for example "**3 messages & 1 profile reported by 2 users**") instead of creating a new one.
+- "**Take charge**" tells the other moderators you are handling this report. The button then becomes "**Taken charge of**".
+- "**Sanction this member…**" is a menu, available once the report is taken in charge. It applies a sanction directly to the reported user, without leaving the reports channel.
+- "**Resolved**" marks the report as accepted, without sanctioning the reported user. Use it if the report is valid but the situation is already settled: a verbal warning, a message deleted by its author...
+- "**Reject**" dismisses a report that isn't legitimate. Rejections count toward [reporter reputation](#bad-reporters).
 
 :::note
-Make sure your moderators are well trained in using this feature and encourage your active members to use it responsibly!
+Make sure your moderators know how to use these actions, and encourage your active members to report responsibly.
 :::
 
 ## Frequently asked questions {#faq}
 
 ### How do I report a member or a message?
 
-A member can right-click on a message or a profile, choose "Apps" then "Report Message" or "Report User". They can also use the button on an information panel, or the `/report (member)` command in any channel: the reason is then entered in a window.
+A member can right click on a message or a profile, choose "**Apps**" then "**Report Message**" or "**Report User**". They can also use the button on an information panel, or the `/report (member)` command in any channel: the reason is then entered in a window.
 
-### Where do reports go?
+### How do I add a report button on a Discord server?
+
+Create an [information panel](./display.mdx) with `/display public` and enable the "Report" feature. A "**Report a member**" button appears below the panel, in the channel of your choice.
+
+### Where do reports arrive?
 
 They are sent to the report channel you configure, or failing that to your general logs channel. This channel should be restricted to moderators and administrators to ensure reports are handled properly.
 
@@ -178,6 +186,18 @@ They are sent to the report channel you configure, or failing that to your gener
 
 The notification role you configure, or `@everyone`. Without a setting, RaidProtect mentions `@here`.
 
+### Is the reporting member told what happens next?
+
+Yes, by default: they receive a private message when their report has been handled. You can also tell them the outcome and the moderator's name, or send nothing, with the [Reporter notification](#notify) setting.
+
+### Can I see the deleted messages of a reported member?
+
+Yes, if the report covers "**Messages on the server**": the thread includes the latest messages of the channel, including deleted ones, within 30 minutes (24 hours on a [Premium](/premium) server).
+
 ### How do I limit false reports?
 
-The "False reporters" setting acts on members whose reports are regularly rejected. You set a threshold and a calculation window, then an action: notify moderators, block reports, sanction or both. You can also block a member manually with the [`/block` command](./utilities.mdx#block).
+The "**False reporters**" setting acts on members whose reports are regularly rejected. You set a threshold and a calculation window, then an action: notify moderators, block reports, sanction, or both. You can also block a member manually with the [`/block` command](./utilities.mdx#block).
+
+### Are RaidProtect's reports free?
+
+Yes. Only the [trusted role](#trusted-role) and message memory extended to 24 hours are reserved for [Premium](/premium) servers.

@@ -1,67 +1,84 @@
 ---
-title: Join lock
-description: "RaidProtectov Join lock trajno blokira nove dolaske na Vaš Discord poslužitelj, preko Discordove granice od 24 sata."
+title: "Kako zatvoriti Discord poslužitelj za nove članove"
+sidebar_label: Zaključavanje pridruživanja
+description: "Zatvorite Discord poslužitelj za nove članove koliko god želite naredbom /joinlock, bez Discordova ograničenja od 24 sata."
 ---
 
 import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
 
 {/* <JoinLockMockup /> : za sada skriveno */}
 
-RaidProtectova značajka **Join lock** zatvara pristup novim dolascima na poslužitelj dok je ne isključite, čime nadilazi Discordovo izvorno ograničenje koje to blokiranje dopušta samo na 24 sata putem sigurnosne radnje „Pauziraj pozivnice”.
+Discord omogućuje pauziranje dolazaka, ali samo na 24 sata: potom treba ručno ponoviti. RaidProtectovo **Zaključavanje pridruživanja** (join lock) zatvara Vaš Discord poslužitelj za nove članove dok ga ne isključite.
 
-## 🚦 Slučajevi upotrebe i preporuke {#recommendations}
+<InBrief>
 
-- **Privatni i zatvoreni poslužitelji:** Join lock se osobito preporučuje poslužiteljima koji moraju ostati privatni i ne žele nikakve nove dolaske (poslužitelji tvrtki, uski timovi, privatne grupe).
-- **Poslužitelji osoblja:** Za poslužitelje namijenjene moderatorskom ili administratorskom timu, na kojima pristup smiju imati samo ovlašteni članovi.
-- **Poslužitelji tvrtki ili profesionalni poslužitelji:** Za organizacije koje Discord koriste interno i žele osigurati da poslužitelju mogu pristupiti samo sadašnji zaposlenici.
-- **Zajednice ograničene veličine:** Za poslužitelje koji su dosegnuli željenu najveću veličinu i trajno ne žele prihvaćati nove članove.
+- <BotIcon name="Block" />**Čemu služi:** da nitko više ne može ući, na neograničeno vrijeme.
+- <BotIcon name="Time" />**Zadano:** isključeno, uključuje se samo ručno.
+- <BotIcon name="SupportsCommand" />**Naredba:** `/joinlock`
 
-## ❓ Kako funkcionira Join lock {#working}
+</InBrief>
 
-Dok je Join lock uključen, RaidProtect na pridošlice primjenjuje [radnju tijekom raida](./raid-mode.md#action) koju ste odabrali za Auto RaidMode. Za razliku od Discordove izvorne značajke, koja zahtijeva ručno obnavljanje svaka 24 sata, blokada traje bez Vašeg zahvata dok je ne isključite.
+## <BotIcon name="User" />Kada zatvoriti poslužitelj? {#recommendations}
 
-| Radnja tijekom raida | Učinak Join locka |
-|---|---|
-| „**Blokiraj pozivnice**” (zadano) | Pozivnice poslužitelja su onemogućene: nitko novi ne ulazi. |
-| „**Izbaci pridošlice**” ([Premium](/hr/premium)) | Svaka pridošlica se izbacuje i prima privatnu poruku u kojoj piše da su dolasci zatvoreni. |
-| „**Pošalji na captchu**” | Pridošlice **mogu ući nakon što riješe [captchu](./captcha.md)**: poslužitelj dakle nije zatvoren. |
-| „**Captcha zamrznuta tijekom raida**” | Pridošlice čekaju iza captche dok je Join lock uključen. |
+- **Privatni poslužitelj:** privatna grupa ili uski tim koji ne očekuje nove dolaske.
+- **Poslužitelj osoblja:** pristup trebaju imati samo već ovlašteni članovi tima za moderaciju ili administraciju.
+- **Poslužitelj tvrtke:** Discord koristite interno i poslužitelju smiju pristupati samo trenutačni zaposlenici.
+- **Zajednica ograničene veličine:** poslužitelj je dosegnuo veličinu koju ste željeli.
+
+Za zaustavljanje vala računa na nekoliko minuta ili sati radije upotrijebite [raid način](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />Kako radi? {#working}
+
+Zaključavanje pridruživanja na pridošlice primjenjuje [radnju tijekom raida](./raid-mode.md#action) koju ste odabrali za Auto RaidMode. Ta radnja dakle odlučuje je li poslužitelj doista zatvoren:
+
+| Radnja tijekom raida | Što se događa s novim članovima | Poslužitelj zatvoren? |
+|---|---|---|
+| „**Blokiraj pozivnice**” (zadano) | Pozivnice poslužitelja su onemogućene, nitko ne ulazi. | Da |
+| „**Izbaci pridošlice**” <PremiumTag /> | Svaka pridošlica se izbacuje, uz privatnu poruku koja joj javlja da su dolasci zatvoreni. | Da |
+| „**Captcha zamrznuta tijekom raida**” | Pridošlice čekaju iza captche dok je Zaključavanje pridruživanja aktivno. | Da |
+| „**Pošalji na captchu**” | Pridošlice **ulaze nakon što riješe [captchu](./captcha.md)**. | Ne |
+
+Članovi koji su već tu ne vide nikakvu razliku. [Poruka dobrodošlice](./onboarding.md#welcome-message) pauzirana je dok je Zaključavanje pridruživanja aktivno.
 
 :::warning
-Za poslužitelj koji mora ostati doista zatvoren odaberite „**Blokiraj pozivnice**”, „**Izbaci pridošlice**” ili „**Captcha zamrznuta tijekom raida**”. Uz „**Pošalji na captchu**” Join lock se ograničava na to da pridošlicama nameće captchu.
-:::
-:::info
-Članovi koji su već na poslužitelju ostaju aktivni i poslužitelj mogu nastaviti koristiti kao i obično. [Poruka dobrodošlice](./onboarding.md#welcome-message) šuti dok je Join lock uključen.
-:::
-:::warning
-Uz radnju „**Blokiraj pozivnice**” Discordove funkcije zajednice nužne su za Join lock. [Slijedite naš vodič kako biste provjerili je li zajednica uključena na Vašem poslužitelju.](../guides/community.md) Ostale radnje rade i bez zajednice.
+„**Blokiraj pozivnice**” traži Discordove funkcije zajednice. [Provjerite je li zajednica uključena na Vašem poslužitelju.](../guides/community.md) Ostale radnje rade bez nje.
 :::
 
-## 🚩 Postavljanje Join locka {#config}
+## <BotIcon name="Settings" />Uključivanje i isključivanje Zaključavanja pridruživanja {#config}
 
-Koristite naredbu: ```/joinlock [status]```
+<Command name="/joinlock [status]" />
 
-- Bez opcije naredba prikazuje stanje Join locka s gumbom „**Uključi**” ili „**Isključi**”.
-- Zamijenite `[status]` s **True** da ga izravno uključite ili s **False** da ga izravno isključite.
+- **Bez opcije** naredba prikazuje stanje Zaključavanja pridruživanja, s gumbom „**Uključi**” ili „**Isključi**”.
+- **`[status]`**: `True` za uključivanje, `False` za izravno isključivanje.
 
 ![Snimka zaslona naredbe /joinlock](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-join-lock.webp)
 
-Naredba zahtijeva dopuštenje **Upravljanje poslužiteljem**, a pri svakoj promjeni stanja u kanal zapisnika objavljuje se poruka.
+Poruka se objavljuje u kanalu zapisnika pri svakoj promjeni stanja. Naredba se može koristiti i [putem prefiksa](../guides/prefix.md).
+
+Za promjenu onoga što se događa s novim članovima: <SettingsPath to={['Dolasci', 'Auto RaidMode', 'Radnja tijekom raida']} />
 
 :::info
-Naredba `joinlock` [može se koristiti putem prefiksa](../guides/prefix.md). Dok je Join lock uključen, [naredba `/raidmode`](./raid-mode.md#enable) nije dostupna: najprije isključite Join lock.
+Dok je Zaključavanje pridruživanja aktivno, [naredba `/raidmode`](./raid-mode.md#enable) nije dostupna: najprije isključite Zaključavanje pridruživanja.
 :::
 
 ## Često postavljana pitanja {#faq}
 
-### Po čemu se razlikuje od RaidModea?
+### Kako spriječiti nove članove da se pridruže Discord poslužitelju?
 
-[RaidMode](./raid-mode.md) je privremen (najviše 24 sata) i može se uključiti sam tijekom vala dolazaka. Join lock uključuje se ručno i ostaje na snazi dok ga ne isključite.
+Pokrenite `/joinlock` i kliknite „**Uključi**”. Zadano su pozivnice poslužitelja onemogućene i nitko više ne može ući. Potrebno je dopuštenje „**Upravljanje poslužiteljem**”.
+
+### Koliko dugo se Discord poslužitelj može zatvoriti?
+
+Koliko god želite. Discordova sigurnosna radnja prestaje nakon 24 sata; Zaključavanje pridruživanja ostaje aktivno dok ga ne isključite, bez obnavljanja.
+
+### Po čemu se razlikuje od raid načina?
+
+[Raid način](./raid-mode.md) je privremen (najviše 24 sata) i može se uključiti sam tijekom vala. Zaključavanje pridruživanja uključuje se ručno i ostaje na snazi dok ga ne isključite.
 
 ### Treba li uključiti Discordovu zajednicu?
 
 Samo ako je radnja tijekom raida za Auto RaidMode „**Blokiraj pozivnice**”. Uz ostale radnje Join lock radi bez zajednice.
 
-### Mogu li novi članovi i dalje ući?
+### Mogu li novi članovi još ući?
 
 Ne uz „**Blokiraj pozivnice**”, „**Izbaci pridošlice**” ili „**Captcha zamrznuta tijekom raida**”. Uz „**Pošalji na captchu**” ulaze nakon što riješe captchu.

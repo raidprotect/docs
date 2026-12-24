@@ -1,44 +1,49 @@
 ---
-title: Captcha (Verifikasi)
-description: "Captcha RaidProtect memblokir selfbot dan raid: setiap anggota baru harus membuktikan bahwa dirinya manusia sebelum masuk ke server Discord kamu."
+title: "Captcha Discord: verifikasi anggota baru"
+sidebar_label: Captcha (Verifikasi)
+description: "Pasang captcha di pintu masuk server Discord-mu: setiap anggota baru membuktikan dirinya manusia, sehingga raid dan selfbot tertahan di luar."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import CaptchaMockup from '@site/src/components/DiscordMessage/mockups/captcha';
 
+[Raid](/learn/discord-raid) dan [selfbot](/learn/self-bot) memasukkan akun otomatis ke server Discord-mu. **Captcha** RaidProtect menahannya di pintu masuk: setiap anggota baru harus menyelesaikan puzzle kecil sebelum mengakses kanalmu. Fitur ini opsional, dan kamu yang memilih kapan memberlakukannya: setiap kali ada anggota baru, hanya saat raid, atau juga untuk akun yang mencurigakan.
+
 <CaptchaMockup />
 
-**Captcha** RaidProtect meminta setiap anggota baru menyelesaikan puzzle kecil sebelum masuk ke server Discord kamu. Dengan menyaring akun yang bukan manusia, captcha memblokir [selfbot](/id/learn/self-bot) dan [raid](/id/learn/discord-raid).
+<InBrief>
 
-Ini salah satu fitur RaidProtect yang paling populer, dan tetap sepenuhnya opsional. Kamu yang menentukan kapan captcha diwajibkan: setiap ada anggota baru, hanya saat raid, atau juga untuk akun yang mencurigakan.
+- <BotIcon name="CaptchaWhite" />**Kegunaan:** membiarkan manusia masuk dan memblokir akun otomatis sebelum pesan pertamanya.
+- <BotIcon name="Time" />**Default:** setelah diaktifkan, berlaku untuk setiap anggota baru, dengan 3 percobaan dan 30 detik untuk menyelesaikan puzzle.
+- <BotIcon name="Settings" />**Tempat mengaturnya:** <SettingsPath to={['Kedatangan', 'Captcha']} />
 
-:::tip Mengapa perlu captcha?
-Raid hampir selalu memakai akun sekali pakai yang dibuat secara massal dan bergabung bersamaan dalam hitungan detik. Manusia menyelesaikan puzzle kecil tanpa kesulitan, sedangkan skrip tidak sanggup atau akan ketahuan. Captcha menghentikan akun-akun itu **sebelum** mereka sempat mengirim satu pesan pun.
-:::
+</InBrief>
 
-## ❓ Cara kerja captcha {#working}
+## <BotIcon name="CaptchaWhite" />Bagaimana cara kerja captcha? {#working}
 
-Captcha memakai peran **@Belum terverifikasi** dan kanal **#verifikasi**. Saat seorang pengguna bergabung ke server kamu:
-- **Ditahan:** kami memberinya peran **@Belum terverifikasi**, yang membatasi aksesnya hanya ke kanal **#verifikasi**. Dia disebut di sana, lalu sebutannya dihapus, sehingga kanal itu langsung muncul untuknya.
-- **Tantangan:** di kanal tersebut, dia mengklik tombol “**Verifikasi**” pada pesan “**Sistem verifikasi**” lalu menyelesaikan puzzle di [Activity RaidProtect](#activity) tanpa meninggalkan Discord. Jika kamu memilih [keypad di Discord](#keypad), dia mengetik kode yang tampil di dalam gambar.
-- **Berhasil:** peran **@Belum terverifikasi** dicabut dan anggota mendapat akses ke server. [Peran otomatis](./onboarding.md#autorole) dan [pesan selamat datang](./onboarding.md#welcome-message) dikirim pada saat itu.
-- **Gagal:** saat percobaannya habis, dia di-kick, dimasukkan ke jail, atau diblokir beberapa menit sebelum boleh mencoba lagi, sesuai pengaturanmu. Setiap siklus percobaan yang habis dicatat pada anggota, bahkan jika dia meninggalkan server (termasuk setelah satu percobaan yang gagal): [kegagalan kedua dalam 24 jam](#lock) mengunci captcha selama 24 jam.
-- **Log:** setiap kedatangan dicatat di kanal log beserta tanggal pembuatan akun, begitu juga keberhasilan, kegagalan, dan batas waktu yang terlewat. Log keberhasilan menyebutkan tantangan yang diselesaikan (“**Teka-teki Activity**”, “**Tombol angka di Discord**”, atau “**Kode yang diketik**”) dan waktu yang dipakai.
-- **Diagnosis:** RaidProtect mendeteksi sendiri masalah izin, masalah visibilitas kanal di [Onboarding](../guides/onboarding.md) Discord, dan kebocoran peran **@Belum terverifikasi**, lalu menawarkan perbaikannya.
+Raid hampir selalu memakai akun sekali pakai, dibuat massal, dan bergabung semuanya dalam beberapa detik. Manusia menyelesaikan puzzle kecil tanpa susah; skrip tidak bisa, atau ketahuan. Jadi captcha menahan akun-akun ini **sebelum** mereka sempat menulis satu pesan pun.
 
-Pesan “**Sistem verifikasi**” tetap terpasang untuk semua pendatang baru: hanya satu pesan, selalu sama, dan tidak ada yang bisa menulis di **#verifikasi**. Tombol “**Terjemahkan**” pada pesan itu menerjemahkannya ke bahasa anggota. Jika pesan dihapus, RaidProtect memostingnya ulang sendiri saat ada anggota baru berikutnya, saat layar Captcha dibuka, atau lewat `/display`.
+Captcha bertumpu pada peran **@Belum terverifikasi** dan kanal **#verifikasi**. Saat pengguna bergabung ke servermu:
 
-:::info
-**Tidak ada kick secara default.** Captcha baru tidak mengeluarkan anggota yang tidak menyelesaikannya: mereka tetap di server, tanpa akses, sampai terverifikasi. Kamu bisa mengatur [batas waktu sebelum kick](#timeout).
-:::
+1. **Ia menunggu di pintu masuk.** Kami memberinya peran **@Belum terverifikasi**, yang membatasi aksesnya hanya ke kanal **#verifikasi**. Ia disebut di sana, lalu sebutannya dihapus: dengan begitu kanal itu muncul untuknya.
+2. **Ia menjalani tantangan.** Ia mengklik tombol “**Verifikasi**” di pesan “**Sistem verifikasi**” dan menyelesaikan puzzle di [Activity RaidProtect](#activity), tanpa meninggalkan Discord. Jika kamu memilih [keypad di Discord](#keypad), ia mengetik kode yang tampil dalam gambar.
+3. **Jika berhasil, ia masuk.** Peran **@Belum terverifikasi** dicabut dan anggota mendapat akses ke server. Saat itu juga ia menerima [peran otomatis](./onboarding.md#autorole) dan [pesan selamat datang](./onboarding.md#welcome-message)-nya.
+4. **Jika percobaannya habis, ia disanksi.** Sesuai [pengaturanmu](#difficulty), ia di-kick, di-jail, atau diblokir beberapa menit sebelum bisa mencoba lagi. [Kegagalan kedua dalam 24 jam](#lock) mengunci captcha selama 24 jam.
+
+**Anggota yang tidak mencoba captcha tidak di-kick secara default.** Ia tetap berada di server, tanpa akses, sampai terverifikasi. Kamu bisa mengatur [batas waktu sebelum kick](#timeout).
+
+**Pesan “Sistem verifikasi”** sama untuk semua pendatang, dan tidak ada yang bisa menulis di **#verifikasi**. Tombol “**Terjemahkan**”-nya menerjemahkannya ke bahasa anggota. Jika pesan dihapus, RaidProtect memostingnya lagi saat pendatang berikutnya, saat layar Captcha dibuka, atau dengan `/display`.
+
+**Di log**, setiap kedatangan dicatat beserta tanggal pembuatan akun, serta keberhasilan, kegagalan, dan batas waktu yang lewat. Log keberhasilan menyebutkan tantangan yang dilewati (“**Teka-teki Activity**”, “**Keypad di Discord**” atau “**Kode yang diketik**”) dan waktu yang dipakai.
+
 :::warning
-**Pengelolaan izin:** izin peran **@Belum terverifikasi** diatur otomatis oleh RaidProtect. Kamu boleh mengganti nama peran dan kanalnya, tetapi jangan menghapusnya. RaidProtect membutuhkan izin `KICK_MEMBERS` dan `MANAGE_ROLES`, dan harus berada di atas peran **@Belum terverifikasi**.
+RaidProtect mengatur sendiri izin peran **@Belum terverifikasi**. Kamu boleh mengganti nama peran dan kanalnya, tetapi jangan menghapusnya. RaidProtect membutuhkan izin `KICK_MEMBERS` dan `MANAGE_ROLES`, dan harus diletakkan di atas peran **@Belum terverifikasi**.
 :::
 
 ### Puzzle di Activity {#activity}
 
-Tombol “**Verifikasi**” membuka **Activity RaidProtect**: anggota menyelesaikan puzzle kecil langsung di Discord, di komputer maupun di ponsel, dengan warna server kamu dan tautan kanal dari [Onboarding](../guides/onboarding.md) kamu. Di server [Premium](/id/premium) yang punya ikon, ikon itu ditampilkan menggantikan logo RaidProtect. Setelah terverifikasi, anggota melihat [kartu selamat datang](./onboarding.md#welcome-message) di sana.
+Tombol “**Verifikasi**” membuka **Activity RaidProtect**: anggota menyelesaikan puzzle kecil langsung di Discord, di komputer maupun di ponsel, dengan warna server kamu dan tautan kanal dari [Onboarding](../guides/onboarding.md) kamu. Di server [Premium](/premium) yang punya ikon, ikon itu ditampilkan menggantikan logo RaidProtect. Setelah terverifikasi, anggota melihat [kartu selamat datang](./onboarding.md#welcome-message) di sana.
 
 Activity memilih secara acak salah satu dari dua tantangannya, di antara yang dicentang di [Tingkat kesulitan](#difficulty):
 
@@ -56,7 +61,6 @@ Saat raid, atau untuk anggota yang baru saja gagal, Activity bisa menyajikan tan
 - **Ditinjau tim kamu:** jika ada keraguan, anggota tetap tertahan di pintu masuk, tanpa hitung mundur, dan tim kamu menerima laporan captcha otomatis. Laporan itu masuk ke kanal [laporan](./reports.md), atau jika tidak ada, ke [log captcha](#logs), atau jika tidak ada juga, ke log server. Setelah laporan ditangani, tersedia “**Izinkan masuk**”, “**Tautkan ke anggota lain**” (dengan [Identity Update](#activity-alts)), dan “**Tolak**”, yang menerapkan tindakan gagal captcha kamu (kick, jail, atau blokir): menu sanksi tidak ditampilkan di sana.
 - **Jail setelah percobaan habis:** jail ini tidak punya durasi dan juga membuka laporan tinjauan. “**Izinkan masuk**” mencabut jail dan memverifikasi anggota; jika tidak, jatuhkan sanksi kepadanya.
 - **Persetujuan ditolak:** jika langkah [persetujuan](#consent) ditampilkan dan anggota menolak perangkatnya diperiksa, dia dikenai tindakan gagal seperti setelah percobaan habis (kick, jail, atau blokir).
-- **Penghapusan data:** anggota dapat meminta penghapusan data verifikasinya ke [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Setelah itu dia mengulang captcha, dan sanksinya tetap ada.
 
 </details>
 
@@ -66,7 +70,7 @@ Di beberapa perangkat, Activity tidak bisa dijalankan. Setelah beberapa detik, a
 
 ### Keypad di Discord {#keypad}
 
-Sebagian anggota ragu membuka Activity karena mengira itu penipuan. Kamu bisa menawarkan captcha yang sepenuhnya tetap berada di Discord: di pemilih “**Status**”, pilih “**Keypad di Discord (tidak disarankan)**”.
+Sebagian anggota ragu membuka Activity karena mengira itu penipuan. Sebagai gantinya, kamu bisa menawarkan kode yang diketik di keypad, dalam pesan Discord: di pemilih “**[Status](#display-mode)**”, pilih “**Keypad di Discord (tidak disarankan)**”.
 
 - Tombol “**Verifikasi**” mengirimkan kepada anggota, sebagai pesan ephemeral, gambar berisi kode 5 karakter (angka dan huruf A sampai F) serta keypad 16 tombol yang diacak untuk setiap captcha. “**Hapus**” mengulang pengetikan.
 - Kode dinilai setelah lengkap. Kode yang salah memakai satu percobaan, dengan [percobaan dan tindakan gagal](#difficulty) yang sama seperti puzzle.
@@ -83,7 +87,7 @@ Beralih dari Activity ke keypad, atau sebaliknya, membuat pesan captcha tetap di
 
 RaidProtect tidak mengambil alamat IP anggota yang menjalani captcha, dan Activity sendiri menampilkan hal itu kepada anggota.
 
-- **Pemeriksaan perangkat:** untuk mendeteksi otomatisasi dan akun ganda, Activity memeriksa perangkat anggota. Data yang kami baca dipakai untuk mengenali perangkat yang pernah terlihat, bukan untuk mengetahui siapa penggunanya. Langkah yang memberi tahu anggota dan meminta persetujuannya diatur lewat [persetujuan](#consent).
+Untuk mendeteksi otomatisasi dan akun ganda, Activity memeriksa perangkat anggota. Yang kami baca hanya untuk mengenali perangkat yang pernah terlihat, bukan untuk mengetahui siapa yang memakainya. Langkah yang memberi tahu anggota dan meminta persetujuannya diatur lewat [persetujuan](#consent).
 
 <details>
 <summary>Apa yang dibaca RaidProtect, dan apa yang tidak</summary>
@@ -93,7 +97,9 @@ RaidProtect tidak mengambil alamat IP anggota yang menjalani captcha, dan Activi
 
 </details>
 
-Anggota dapat meminta penghapusan data verifikasinya ke [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Untuk memahami berbagai cara memverifikasi anggota, baca artikel kami tentang [captcha dan verifikasi di Discord](/id/learn/captcha-discord).
+Anggota bisa meminta penghapusan data verifikasinya ke [privacy@raidprotect.bot](mailto:privacy@raidprotect.bot). Ia lalu menjalani captcha lagi, dan sanksinya tetap berlaku.
+
+Untuk memahami berbagai cara memverifikasi anggota, baca artikel kami tentang [captcha dan verifikasi di Discord](/learn/captcha-discord).
 
 ### Akun ganda yang terdeteksi captcha <span className="badge-experiment">Eksperimen</span> {#activity-alts}
 
@@ -112,13 +118,11 @@ Hanya akun di server kamu yang ditampilkan: tidak ada yang diungkapkan tentang s
 
 <ExperimentCard title="Identity Update">
 
-Deteksi akun ganda adalah bagian dari **Identity Update**, yang masih dalam eksperimen: belum tersedia di semua server.
+**Identity Update** adalah eksperimen khusus server <PremiumTag />.
 
 </ExperimentCard>
 
-## 🚪 Cara mengatur captcha {#config}
-
-Mengatur captcha itu mudah dan cepat.
+## <BotIcon name="Settings" />Bagaimana cara mengatur captcha? {#config}
 
 1. Jalankan [perintah `/settings`](../setup.md#settings).
 2. Buka tab “**Kedatangan**”.
@@ -126,11 +130,13 @@ Mengatur captcha itu mudah dan cepat.
 4. Pilih kanal tempat captcha akan dijalankan, atau pakai tombol “**Buatkan satu untuk saya**”.
 5. Klik “**Aktifkan**”. Peran **@Belum terverifikasi** dibuat dan izinnya dipasang di semua kanal.
 
-Captcha mulai dengan pemicu **Selalu**, 3 percobaan, 30 detik untuk menyelesaikan puzzle, dan tanpa batas waktu sebelum kick. Setelah itu kamu menyesuaikan tiap pengaturan dari layar Captcha, dan bagian-bagian berikut mengikuti urutannya dari atas ke bawah.
+Captcha dimulai dengan pemicu **Selalu**, 3 percobaan, 30 detik untuk menyelesaikan puzzle, dan tanpa batas waktu sebelum kick. Setelah itu kamu mengubah setiap pengaturan di layar yang sama. Bagian-bagian di bawah mengikutinya dari atas ke bawah.
 
 <Settings start="captcha" />
 
 ### Status {#display-mode}
+
+<SettingsPath to={['Kedatangan', 'Captcha', 'Status']} />
 
 Pemilih “**Status**” menyalakan atau mematikan captcha:
 
@@ -146,6 +152,8 @@ Agar captcha tidak terasa mengganggu di luar masa raid, atur [pemicunya](#trigge
 :::
 
 ### Pemicu {#trigger}
+
+<SettingsPath to={['Kedatangan', 'Captcha', 'Pemicu']} />
 
 Pemilih “**Pemicu**” menentukan kapan pendatang menjalani captcha:
 
@@ -166,7 +174,9 @@ Pemicu **Cerdas** menilai profil setiap pendatang. Anggota yang disetujui secara
 
 ### Tingkat kesulitan {#difficulty}
 
-Baris “**Tingkat kesulitan**” meringkas pengaturan berikut. Klik “**Ubah**” di sampingnya untuk mengubahnya di sebuah jendela.
+<SettingsPath to={['Kedatangan', 'Captcha', 'Tingkat kesulitan']} />
+
+Klik “**Ubah**” di samping baris “**Tingkat kesulitan**”, yang merangkum pengaturan ini, untuk mengubahnya di sebuah jendela.
 
 <SettingsModal name="captchaDifficulty" />
 
@@ -177,13 +187,13 @@ Baris “**Tingkat kesulitan**” meringkas pengaturan berikut. Klik “**Ubah**
 | “**Waktu penyelesaian**” | Nonaktif, 15, 30, atau 45 detik, 1, 2, 3, atau 5 menit: waktu yang diberikan untuk menyelesaikan puzzle, dihitung sejak tantangan pertama | 30 detik |
 | “**Tantangan yang ditawarkan**” | “**Puzzle**” (geser kepingan ke tempatnya) dan “**Hubungkan titik**”, minimal satu: setiap tantangan baru dipilih secara acak di antara yang dicentang. Hanya dengan Activity | Keduanya |
 
-:::info
-Pilihan “**Percobaan habis: Jail**” memasukkan anggota ke [jail](./sanctions.mdx#jail) alih-alih mengeluarkannya. Untuk itu, Peran Jail harus sudah diatur di tab “**Moderasi**” > “**Sanksi**”. Pilihan “**Percobaan habis: Blokir 10 mnt**” membiarkan anggota tetap di server: dia menunggu 10 menit, lalu mulai lagi dengan percobaan baru.
-:::
+Saat percobaan habis:
 
-:::note
-Apa pun tindakan yang dipilih, siklus percobaan habis yang kedua dalam 24 jam mengunci captcha selama 24 jam: lihat [kunci 24 jam](#lock).
-:::
+- “**Percobaan habis: Kick**” mengeluarkan anggota dari server.
+- “**Percobaan habis: Jail**” menaruh anggota di [jail](./sanctions.mdx#jail). Untuk itu dibutuhkan Peran Jail, yang diatur di tab “**Moderasi**” > “**Sanksi**”.
+- “**Percobaan habis: Blokir 10 mnt**” membiarkan anggota tetap di server: ia menunggu 10 menit, lalu mulai lagi dengan percobaan baru.
+
+Dalam ketiga kasus, siklus percobaan kedua yang habis dalam 24 jam memicu [kunci 24 jam](#lock).
 
 :::tip Contoh pengaturan
 Untuk server komunitas yang terbuka bagi semua orang, pertahankan pemicu **Selalu**, 3 percobaan, dan 30 detik, dengan “**Percobaan habis: Blokir 10 mnt**”: anggota asli yang salah bisa segera mencoba lagi, sedangkan skrip hanya membuang waktu. Untuk server yang lebih tertutup, tempat orang terutama masuk lewat undangan, pilih pemicu **Otomatis**: captcha hanya diwajibkan saat raid atau peringatan DISCON tinggi, sesuai [Auto RaidMode](./raid-mode.md#action).
@@ -191,9 +201,11 @@ Untuk server komunitas yang terbuka bagi semua orang, pertahankan pemicu **Selal
 
 ### Pengingat untuk yang belum terverifikasi <span className="badge-premium">Premium</span> {#reminder}
 
-Anggota yang belum menyelesaikan captcha sering melupakannya. Dengan [Premium](/id/premium), RaidProtect mengingatkannya: pada hari yang kamu pilih, bot menyebut peran **@Belum terverifikasi** di kanal captcha, lalu menghapus pesannya satu sampai dua detik kemudian. Setiap anggota yang belum menyelesaikannya menerima notifikasi yang membawanya kembali ke captcha, tanpa meninggalkan jejak di kanal.
+<PremiumCard only compact>
 
-Klik “**Pengingat**”, di samping baris “**Pengingat untuk yang belum terverifikasi**”, untuk mengaturnya di sebuah jendela:
+Anggota yang belum menyelesaikan captcha sering melupakannya. RaidProtect mengingatkannya: pada hari-hari yang dipilih, bot menyebut peran **@Belum terverifikasi** di kanal captcha, lalu menghapus pesannya satu sampai dua detik kemudian. Setiap anggota yang belum menyelesaikannya menerima notifikasi yang membawanya kembali ke captcha, tanpa meninggalkan jejak di kanal.
+
+Di <SettingsPath to={['Kedatangan', 'Captcha', 'Pengingat untuk yang belum terverifikasi']} />, klik “**Pengingat**” untuk mengaturnya di sebuah jendela:
 
 | Pengaturan | Nilai |
 |---|---|
@@ -203,9 +215,11 @@ Klik “**Pengingat**”, di samping baris “**Pengingat untuk yang belum terve
 
 Jam pengiriman berubah setiap hari di dalam rentang waktu itu, sesuai [zona waktu server](./transparency.md#recap-schedule). Tidak ada yang dikirim jika tidak ada anggota yang memiliki peran **@Belum terverifikasi**. Jika RaidProtect tidak bisa menulis di kanal captcha, baris “**Pengingat untuk yang belum terverifikasi**” menampilkan peringatan dan menyebutkan izin yang kurang.
 
+</PremiumCard>
+
 ### Kunci 24 jam pada kegagalan kedua {#lock}
 
-Setiap siklus percobaan yang habis dicatat pada anggota, bahkan jika dia meninggalkan server setelahnya; anggota yang pergi setelah satu percobaan yang gagal juga dihitung. **Kegagalan kedua dalam 24 jam** mengunci captcha selama 24 jam: anggota tidak bisa mencoba lagi, bahkan dengan keluar lalu masuk kembali ke server.
+Setiap siklus percobaan yang habis dicatat pada anggota, bahkan jika ia keluar dari server setelahnya; anggota yang pergi setelah satu percobaan gagal juga dihitung. **Kegagalan kedua dalam 24 jam** mengunci captcha selama 24 jam: anggota tidak bisa mencoba lagi, bahkan jika keluar lalu kembali ke server.
 
 - Dengan tindakan “**Blokir**”, pemblokiran diperpanjang sampai kunci berakhir, dan log kegagalan menyebutkannya.
 - Lulus captcha menghapus kunci.
@@ -213,17 +227,19 @@ Setiap siklus percobaan yang habis dicatat pada anggota, bahkan jika dia meningg
 
 ### Batas waktu sebelum kick {#timeout}
 
-Pemilih “**Batas waktu sebelum kick**” menawarkan “**Nonaktif**” (default), 5, 15, atau 30 menit, 1 jam, atau “**Nilai kustom**” dari 30 detik sampai 1 jam, hingga 24 jam dengan [Premium](/id/premium). Batas waktu ini dihitung sejak anggota bergabung: jika dia tidak terverifikasi tepat waktu, dia dikenai tindakan gagal kamu (kick, jail, atau blokir). Tenggat ini tetap berlaku setelah bot dimulai ulang.
+<SettingsPath to={['Kedatangan', 'Captcha', 'Batas waktu sebelum kick']} />
+
+Batas waktu ini dihitung sejak anggota tiba: jika tidak terverifikasi tepat waktu, ia dikenai tindakan gagal kamu (kick, jail, atau blokir). Tenggat tetap dipertahankan meski bot dimulai ulang.
+
+Pilih “**Nonaktif**” (default), 5, 15, atau 30 menit, 1 jam, atau “**Nilai kustom**” dari 30 detik sampai 1 jam, hingga 24 jam dengan <PremiumTag />. Batas 15 sampai 30 menit memberi waktu bagi anggota asli untuk kembali ke Discord dan menyelesaikan captcha, dan mengeluarkan akun yang tidak akan pernah kembali.
 
 :::warning
 Jika batas waktu dinonaktifkan, akun yang belum terverifikasi tetap berada di server dan bisa mengirim DM ke anggota kamu. Atur batas waktu, atau tutup DM dengan [Penutupan DM](./dm-lock.mdx). Jika lebih dari 15 menit, layar juga meminta kamu mengaktifkan Penutupan DM: selama batas waktu itu, akun yang belum terverifikasi tetap berada di server.
 :::
 
-:::tip Batas waktu mana yang sebaiknya dipilih?
-Batas waktu 15 sampai 30 menit memberi anggota asli waktu untuk kembali ke Discord dan menyelesaikan captcha, sekaligus menyingkirkan akun yang tidak akan pernah kembali.
-:::
-
 ### Persetujuan Activity {#consent}
+
+<SettingsPath to={['Kedatangan', 'Captcha', 'Persetujuan Activity']} />
 
 Sebelum puzzle, Activity bisa menampilkan sebuah langkah yang memberi tahu anggota tentang data yang dibaca dan meminta persetujuannya. Pemilih “**Persetujuan Activity**” menentukan kepada siapa langkah itu ditampilkan:
 
@@ -236,19 +252,19 @@ Anggota yang menolak dikenai tindakan gagal kamu, seperti setelah percobaan habi
 
 ### Log {#logs}
 
-Jika server kamu populer, log terkait captcha bisa memenuhi kanal log utama. Untuk mengirimnya ke kanal lain, klik “**Ubah**” di samping kanal verifikasi, lalu pilih satu di “**Log captcha**”, di bawah kanal itu. Tanpa kanal yang dipilih, log masuk ke kanal log server. Pengaturan ini juga ada di tab “**Utilitas**” > “**Log RaidProtect**”, pada baris “**Captcha**”.
+Jika servermu populer, log captcha bisa memenuhi kanal log utamamu. Untuk mengirimnya ke kanal lain, buka <SettingsPath to={['Kedatangan', 'Captcha', 'Kanal verifikasi']} />, klik “**Ubah**”, lalu pilih satu di “**Log captcha**”, di bawah kanal verifikasi. Tanpa kanal yang dipilih, log masuk ke kanal log server. Pengaturan ini juga ada di tab “**Utilitas**” > “**Log RaidProtect**”, di baris “**Captcha**”.
 
 Kanal captcha tidak bisa menerima log, karena anggota yang belum terverifikasi punya akses ke sana: RaidProtect menolak memilihnya sebagai kanal log, dan menolak kanal yang menerima log sebagai kanal captcha.
 
 ### Peringatan layar Captcha {#alerts}
 
-Layar Captcha menampilkan kotak peringatan saat ada sesuatu yang menghalangi verifikasi berjalan dengan baik:
+RaidProtect mendeteksi sendiri masalah izin, kanal verifikasi yang tidak terlihat di [Onboarding](../guides/onboarding.md) Discord, dan kebocoran peran **@Belum terverifikasi**. Layar Captcha menampilkannya dalam kotak info dan menawarkan perbaikannya:
 
 <details>
 <summary>Empat peringatan yang mungkin muncul dan cara mengatasinya</summary>
 
 - **Kanal tidak terlihat saat anggota tiba:** kanal verifikasi tidak termasuk dalam kanal default mana pun di Onboarding Discord. Klik “**Pindahkan ke** _kategori_” atau “**Buat kategori baru**” agar kami memperbaikinya, atau ikuti [panduan Onboarding](../guides/onboarding.md).
-- **Kebocoran peran @Belum terverifikasi:** peran yang diberikan Onboarding Discord bersamaan dengan **@Belum terverifikasi** melewati verifikasi, peran **@Belum terverifikasi** memiliki izin, **@everyone** memiliki izin `ADMINISTRATOR`, atau ada kanal yang masih terlihat oleh anggota yang sedang diverifikasi (atau yang di jail). Tombol “**Perbaiki**” menutup kanal yang bersangkutan. Jika memang disengaja, “**Tandai sebagai OK**” membuat peringatan tetap mati, seperti pengecualian pada [audit](./audit.md#ignore).
+- **Kebocoran peran @Belum terverifikasi:** peran yang diberikan Onboarding Discord bersamaan dengan **@Belum terverifikasi** melewati verifikasi, peran **@Belum terverifikasi** memiliki izin, `@everyone` memiliki izin `ADMINISTRATOR`, atau ada kanal yang masih terlihat oleh anggota yang sedang diverifikasi (atau yang di jail). Tombol “**Perbaiki**” menutup kanal yang bersangkutan. Jika memang disengaja, “**Tandai sebagai OK**” membuat peringatan tetap mati, seperti pengecualian pada [audit](./audit.md#ignore).
 - **Tingkat verifikasi Tinggi:** tingkat Discord ini membuat anggota menunggu 10 menit sebelum bisa menulis. Captcha sudah menyaring pintu masuk: tingkat yang disarankan bersama captcha adalah **Sedang**.
 - **Izin kurang:** RaidProtect membutuhkan `KICK_MEMBERS` dan `MANAGE_ROLES`.
 
@@ -262,38 +278,38 @@ Tidak ada yang perlu diaktifkan: anggota tim kamu yang sudah terverifikasi (pemi
 
 Tombol “**Uji captcha**”, di bagian atas layar Captcha, juga membuka Activity dengan cara yang sama (izin yang diperlukan sama), termasuk sebelum kanal verifikasi dipilih.
 
-## ✨ Fitur tambahan {#additional-features}
+## <BotIcon name="Role" />Memberi peran setelah captcha {#autorole}
 
-### Peran otomatis {#autorole}
+<Anchor id="additional-features" />Saat captcha aktif, [peran otomatis](./onboarding.md#autorole) diberikan setelah captcha berhasil. Peran ini diatur di <SettingsPath to={['Kedatangan', 'Peran otomatis']} />, bukan lagi di captcha. Kamu bisa memilih beberapa peran, dan pengaturan lamamu sudah dipindahkan ke sana secara otomatis.
 
-Peran otomatis tidak lagi diatur di captcha: peran ini sudah bergabung dengan [Peran otomatis](./onboarding.md#autorole) di tab “**Kedatangan**”, yang menerima beberapa peran. Pengaturan lamamu sudah dipindahkan ke sana secara otomatis. Saat captcha aktif, peran-peran ini diberikan setelah captcha berhasil.
+Taruh di sana peran yang membuka kanalmu. Jika kanalmu hanya terbuka untuk peran itu, akun yang belum terverifikasi tidak melihatnya.
 
-:::tip Berikan peran anggota setelah verifikasi
-Masukkan peran yang membuka kanal-kanal kamu ke dalam peran otomatis: peran itu baru diberikan setelah captcha berhasil, sehingga akun yang belum terverifikasi tidak melihat kanal kamu, jika kanal itu dikhususkan untuk peran tersebut.
-:::
+## <BotIcon name="User" />Mengirim anggota kembali ke captcha {#reverify}
 
-### Mengirim anggota kembali ke captcha {#reverify}
+Sebuah akun tampak mencurigakan setelah masuk, atau sudah masuk sebelum kamu mengaktifkan captcha? Kirim ia kembali ke captcha:
 
-Sebuah akun tampak mencurigakan setelah bergabung, atau sudah terverifikasi sebelum kamu mengaktifkan captcha? Kirim akun itu kembali ke captcha:
+<Command name="/reverify (member) [reason]" />
 
-- dengan perintah ```/reverify (member) [reason]```;
-- atau dengan klik kanan pada anggota: **Aplikasi** → **Kirim ke captcha**.
+Kamu juga bisa mengklik kanan anggota: **Aplikasi** → **Kirim ke captcha**.
 
 Anggota kehilangan perannya, mendapat **@Belum terverifikasi**, dan menjalani verifikasi seperti pendatang baru. Jika berhasil, perannya dikembalikan. Jika gagal, aturan gagal kamu berlaku (kick, jail, atau blokir), begitu juga [batas waktu sebelum kick](#timeout). Pengiriman kembali ini dicatat di catatan sanksinya sebagai sanksi “**Dikirim kembali ke captcha**”.
 
-Izin **Timeout Anggota** diperlukan, dan RaidProtect membutuhkan **Kelola Peran** dan **Kick Anggota**. Pengiriman kembali ditolak untuk pemilik server, untuk anggota yang peran tertingginya setara atau di atas peranmu, untuk anggota yang sedang diverifikasi, dan untuk anggota yang di jail: cabut dulu jail-nya, karena jika tidak, lulus captcha akan mengembalikan akses yang justru dicabut oleh jail.
+RaidProtect membutuhkan izin **Kelola Peran** dan **Kick Anggota**. Pengiriman kembali ditolak untuk:
 
-### Bypass captcha {#bypass}
+- pemilik server;
+- anggota yang peran tertingginya sejajar dengan perananmu atau di atasnya;
+- anggota yang sedang menjalani verifikasi;
+- anggota yang di-jail: cabut dulu jail-nya, jika tidak, lulus captcha akan mengembalikan akses yang dicabut oleh jail.
 
-Gunakan perintah: ```/bypass captcha [user]```
+## <BotIcon name="Key" />Membiarkan anggota masuk tanpa captcha {#bypass}
 
-Ganti `[user]` dengan [ID](../guides/id.mdx) yang diinginkan. Pengguna itu punya waktu 10 menit untuk bergabung ke server tanpa perlu menyelesaikan captcha. Jika pengguna sudah ada di server, captcha diselesaikan otomatis. Kamu juga bisa memakai perintah ini tanpa menentukan pengguna untuk melihat daftar pengguna bypass saat ini.
+Mitra, tamu, atau moderator yang baru direkrut harus masuk tanpa menunggu? Bebaskan ia dari captcha:
 
-:::tip Untuk siapa fitur ini?
-Untuk orang tepercaya yang harus masuk tanpa menunggu: mitra, tamu, atau moderator yang baru kamu rekrut. Beri tahu dia agar bergabung dalam 10 menit setelah perintah dijalankan.
-:::
+<Command name="/bypass captcha [user]" />
 
-## 🤝 Captcha dan anti-raid, lebih baik bersama {#raid}
+Ganti `[user]` dengan [ID](../guides/id.mdx)-nya. Ia punya 10 menit untuk bergabung ke server tanpa menyelesaikan captcha: beri tahu dia. Jika ia sudah ada di server, captcha diselesaikan otomatis. Tanpa pengguna, perintah menampilkan daftar pengguna yang saat ini dibebaskan.
+
+## <BotIcon name="AntiraidWhite" />Memakai captcha bersama anti-raid {#raid}
 
 Captcha bekerja bersama perlindungan lain untuk anggota baru:
 - **[Auto RaidMode](./raid-mode.md#action):** dengan tindakan “**Kirim ke captcha**”, pendatang dalam satu gelombang menjalani captcha alih-alih di-kick. Dengan “**Captcha dibekukan saat raid**”, mereka menunggu di balik captcha dan menyelesaikannya setelah gelombang berlalu.
@@ -302,13 +318,33 @@ Captcha bekerja bersama perlindungan lain untuk anggota baru:
 
 ## Pertanyaan umum {#faq}
 
+### Bagaimana cara memasang captcha di server Discord?
+
+Tambahkan RaidProtect ke servermu, lalu jalankan `/settings`, buka tab “**Kedatangan**” dan klik “**Atur**” di samping “**Captcha**”. Pilih kanal verifikasi, atau biarkan RaidProtect membuatnya, lalu klik “**Aktifkan**”. Peran **@Belum terverifikasi** dan izinnya dibuat untukmu.
+
+### Apakah captcha RaidProtect gratis?
+
+Ya. [Premium](/premium) menambahkan opsi: [pengingat untuk yang belum terverifikasi](#reminder), [batas waktu sebelum kick](#timeout) hingga 24 jam, dan ikon servermu di Activity.
+
+### Mengapa anggota baru tidak melihat kanal verifikasi?
+
+Pastikan kanal itu termasuk kanal default di Onboarding Discord. Jika tidak, layar Captcha menampilkan [peringatan](#alerts) dan menawarkan untuk memindahkannya ke sebuah kategori atau membuat kategori baru. Kamu juga bisa mengikuti [panduan Onboarding](../guides/onboarding.md).
+
+### Apakah captcha mengambil alamat IP anggota?
+
+Tidak. Activity terbuka di dalam Discord dan melewati proksinya, yang tidak meneruskan alamat IP kepada kami. Hal yang sama berlaku untuk verifikasi di browser. Lihat [Privasi](#privacy).
+
+### Bagaimana cara menyuruh anggota yang sudah ada menjalani captcha?
+
+Pakai `/reverify (member)`, atau klik kanan anggota lalu **Aplikasi** → **Kirim ke captcha**. Ia kehilangan perannya selama verifikasi dan mendapatkannya kembali jika berhasil.
+
 ### Berapa lama waktu untuk menyelesaikan captcha?
 
-Anggota mendapat 3 percobaan secara default (1 sampai 10) dan 30 detik secara default untuk menyelesaikan puzzle (bisa dinonaktifkan, hingga 5 menit), dihitung sejak tantangan pertama. Tidak ada batas waktu kick secara default, tetapi kamu bisa mengaturnya hingga 1 jam (24 jam dengan [Premium](/id/premium)).
+Anggota mendapat 3 percobaan secara default (1 sampai 10) dan 30 detik secara default untuk menyelesaikan puzzle (bisa dinonaktifkan, hingga 5 menit), dihitung sejak tantangan pertama. Tidak ada batas waktu kick secara default, tetapi kamu bisa mengaturnya hingga 1 jam (24 jam dengan [Premium](/premium)).
 
 ### Apa yang terjadi jika anggota gagal captcha?
 
-Saat percobaannya habis, dia di-kick dari server, atau dimasukkan ke jail atau diblokir 10 menit sebelum boleh mencoba lagi jika kamu memilih itu. Setiap siklus yang habis dicatat pada anggota, bahkan jika dia meninggalkan server, baik setelah satu percobaan yang gagal maupun saat percobaan habis: jika dia gagal untuk kedua kalinya dalam 24 jam, captcha dikunci 24 jam dan dia tidak bisa mencoba lagi, bahkan dengan keluar lalu masuk kembali. Lulus captcha menghapus kunci. Lihat [kunci 24 jam](#lock).
+Saat percobaannya habis, ia di-kick dari server, atau di-jail atau diblokir 10 menit sebelum bisa mencoba lagi jika kamu memilihnya. Jika ia gagal untuk kedua kalinya dalam 24 jam, captcha dikunci 24 jam dan ia tidak bisa mencoba lagi, bahkan jika keluar lalu kembali. Keberhasilan menghapus kunci. Lihat [kunci 24 jam](#lock).
 
 ### Apakah anggota yang belum terverifikasi di-kick otomatis?
 

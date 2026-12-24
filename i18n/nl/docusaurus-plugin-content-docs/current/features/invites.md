@@ -1,15 +1,23 @@
 ---
-title: Uitnodigingen
-description: "De opdracht /invites van RaidProtect toont de uitnodigingen van je Discord-server tegenover de limiet van 1.000, met statistieken, maakt geavanceerde uitnodigingen en houdt de server onder de limiet."
+title: "Discord-uitnodigingen: beheer, limiet en opruimen"
+sidebar_label: Uitnodigingen
+description: "Zie wie uitnodigt op je Discord-server, maak uitnodigingen op maat en blijf onder de limiet van 1.000 met het commando /invites."
 ---
 
-Discord staat niet meer dan **1.000 uitnodigingen** per server toe: zodra dat aantal is bereikt, kan niemand er nog maken, noch je leden noch je partners. De opdracht `/invites` laat zien waar je server staat, wie de uitnodigingen maakt en welke echt worden gebruikt, en maakt uitnodigingen met instellingen die Discord niet in zijn interface aanbiedt.
+Een Discord-server kan niet meer dan **1.000 uitnodigingen** hebben: zodra dat aantal is bereikt, kan niemand er nog maken, noch je leden noch je partners. Het commando `/invites` van RaidProtect laat zien hoe ver je server is, wie de uitnodigingen maakt en welke echt worden gebruikt. Het maakt ook uitnodigingen met instellingen die Discord niet in zijn interface aanbiedt.
 
-Gebruik de opdracht: ```/invites```
+<InBrief>
 
-Het antwoord is tijdelijk: alleen jij ziet het en er wordt niemand in vermeld. De opdracht vraagt standaard de machtiging **Server beheren**, en RaidProtect heeft die ook nodig om de uitnodigingen te lezen.
+- <BotIcon name="Invite" />**Waarvoor:** de uitnodigingen van de server volgen, ze op maat maken en de overbodige verwijderen.
+- <BotIcon name="Settings" />**Het commando:** `/invites`
 
-## 📊 Statistieken van de uitnodigingen {#stats}
+</InBrief>
+
+<Command name="/invites" />
+
+Alleen jij ziet het antwoord en niemand wordt erin vermeld. RaidProtect heeft ook de machtiging **Server beheren** nodig om uitnodigingen te lezen.
+
+## <BotIcon name="Activity" />Statistieken van uitnodigingen {#stats}
 
 Het paneel “**Uitnodigingen van de server**” toont het aantal uitnodigingen van de server op 1.000. Als de server de limiet nadert of heeft bereikt, meldt een blok dat en herinnert het eraan overbodige uitnodigingen te verwijderen in Serverinstellingen > Uitnodigingen.
 
@@ -27,12 +35,14 @@ Daaronder specificeert de sectie “**Statistieken**”:
 Een grafiek toont de uitnodigingen die elke dag in de laatste 15 dagen zijn gemaakt, met het totaal, de periode en de dag van de piek. Ze wordt gelezen uit het auditlog van Discord, dus ook de sindsdien verwijderde uitnodigingen tellen mee. Zonder de machtiging **Auditlog bekijken** ziet RaidProtect alleen de nog actieve uitnodigingen, en de grafiek meldt dat.
 
 :::tip
-Veel uitnodigingen zonder vervaldatum die nooit zijn gebruikt? Zij vullen de limiet. Verwijder ze in Serverinstellingen > Uitnodigingen en maak liever uitnodigingen die verlopen. De [automatische limiet](#auto-limit) doet dat voor je.
+Veel uitnodigingen zonder vervaldatum die nooit zijn gebruikt? Zij vullen de limiet. Verwijder ze in Serverinstellingen > Uitnodigingen en maak liever uitnodigingen die verlopen. De [automatische limiet](#auto-limit) <PremiumTag /> doet dat voor je.
 :::
 
-## ➕ Een uitnodiging maken {#create}
+## <BotIcon name="Invite" />Een uitnodiging maken {#create}
 
-De knop “**Uitnodiging maken**”, naast de titel van het paneel, opent een editor. Stel de uitnodiging in met de menu's en klik dan op “**Maken**”.
+De knop “**Uitnodiging maken**”, naast de titel van het paneel, opent een editor. Stel de uitnodiging in met de keuzelijsten en klik dan op “**Maken**”. De knop is grijs wanneer de server 1.000 uitnodigingen heeft bereikt.
+
+Je hebt de machtiging **Uitnodiging maken** nodig in het gekozen kanaal, en RaidProtect ook.
 
 | Instelling | Keuzes |
 |---|---|
@@ -51,38 +61,38 @@ Zodra de uitnodiging is gemaakt, vat RaidProtect de instellingen samen: kanaal, 
 Een uitnodiging geeft nooit een rol met een gevoelige machtiging (beheerder, beheer, moderatie…), ook niet als de eigenaar hem maakt: de [beveiligingsaudit](./audit.md) zou zo'n uitnodiging meteen melden. De editor weigert de rol en noemt de betrokken machtigingen.
 :::
 
-:::info
-Om een uitnodiging te maken heb je de machtiging **Uitnodiging maken** nodig in het gekozen kanaal, en RaidProtect ook. De knop is grijs als de server 1.000 uitnodigingen heeft bereikt.
-:::
+## <BotIcon name="Filter" />Automatische limiet <span className="badge-premium">Premium</span> {#auto-limit}
 
-## 🔢 Automatische limiet <span className="badge-premium">Premium</span> {#auto-limit}
+<PremiumCard only compact>
 
-Zodra de 1.000 uitnodigingen zijn bereikt, kan niemand er nog maken: niet het lid dat een vriend in zijn spraakkanaal wil uitnodigen, niet je team en niet je partners. De automatische limiet houdt de server onder de 1.000 van Discord: iedereen kan altijd een uitnodiging maken als dat nodig is, zonder dat iemand hoeft op te ruimen.
+De automatische limiet houdt de server onder de 1.000 uitnodigingen van Discord. Het lid dat een vriend naar zijn spraakkanaal wil halen, je team of je partners kunnen altijd een uitnodiging maken, zonder dat iemand hoeft op te ruimen.
 
 Kies in het paneel van `/invites` de limiet in de keuzelijst van de sectie “**Automatische limiet**”: “**Uitgeschakeld**” *(standaard)*, maximaal 999, 990 of 950 uitnodigingen.
 
 Boven de limiet verwijdert elke nieuwe uitnodiging een oudere, ongeacht of ze met `/invites`, vanuit Discord of door een andere bot is gemaakt:
 
-- **de oudste en minst gebruikte gaan eerst.** Een uitnodiging van 300 dagen oud die nooit is gebruikt, gaat ruim vóór een uitnodiging van dezelfde leeftijd die 50 keer is gebruikt;
-- **nooit verwijderd worden**: de vanity-URL, een uitnodiging van minder dan een dag oud, de uitnodiging van RaidProtect voor je server en de uitnodiging die net is gemaakt.
+- **De oudste en minst gebruikte gaan eerst.** Een uitnodiging van 300 dagen oud die nooit is gebruikt, gaat ruim vóór een uitnodiging van dezelfde leeftijd die 50 keer is gebruikt.
+- **Nooit verwijderd worden**: de aangepaste URL, een uitnodiging van minder dan een dag oud, de uitnodiging van RaidProtect voor je server en de uitnodiging die net is gemaakt.
 
 Elke verwijdering wordt vastgelegd in het auditlog van Discord. Als je een [logkanaal](./logs.md) voor de server hebt, vat RaidProtect daar elke ronde samen: de verwijderde uitnodigingen en hoeveel er boven de limiet blijven bij gebrek aan voldoende oude uitnodigingen.
 
-:::tip
-Zit de server al boven de gekozen limiet? Het paneel geeft dat aan: bij de volgende aanmaak verwijdert RaidProtect de oudste en minst gebruikte uitnodigingen om terug te keren naar de limiet.
-:::
+Overschrijdt de server de gekozen limiet al? Het paneel meldt dat: bij de volgende aanmaak verwijdert RaidProtect de oudste en minst gebruikte uitnodigingen om eronder te komen. Zonder de machtiging **Server beheren** kan hij geen enkele uitnodiging verwijderen en het paneel meldt dat.
 
-:::warning
-Zonder de machtiging **Server beheren** kan RaidProtect geen enkele uitnodiging verwijderen, en het paneel meldt dat.
-:::
+</PremiumCard>
 
-## 🛡️ Uitnodigingsantispam {#antispam}
+## <BotIcon name="AntispamWhite" />Antispam voor uitnodigingen {#antispam}
 
-Een lid dat in korte tijd te veel uitnodigingen aanmaakt, wordt bestraft, en de uitnodigingen van de burst worden verwijderd. De instelling opent vanuit `/invites` of vanuit de antispam van `/settings`: zie [Uitnodigingsantispam](./anti-spam.mdx#invites).
+Maakt een lid in korte tijd veel uitnodigingen? De antispam kan dat afhandelen. De instelling open je vanuit `/invites` of vanuit de antispam in `/settings`.
 
-## 🧹 Uitnodigingen prunen <span className="badge-experiment">Experiment</span> {#prune}
+<FeatureCard icon="AntispamWhite" to="/docs/features/anti-spam#invites">
 
-De prune wordt op enkele servers getest. De knop “**Prune**”, onder het paneel, verwijdert in één keer de uitnodigingen die aan **alle** gekozen voorwaarden voldoen:
+Een lid dat in korte tijd te veel uitnodigingen maakt, wordt gesanctioneerd en de uitnodigingen die het net achter elkaar heeft gemaakt, worden verwijderd.
+
+</FeatureCard>
+
+## <BotIcon name="Trash" />Prune van uitnodigingen <span className="badge-experiment">Experiment</span> {#prune}
+
+De prune is een grote schoonmaak van de uitnodigingen. Hij wordt getest op enkele servers. De knop “**Prune**”, onder het paneel, verwijdert in één keer de uitnodigingen die aan **alle** gekozen voorwaarden voldoen:
 
 | Voorwaarde | Wat ze selecteert |
 |---|---|
@@ -95,12 +105,28 @@ De prune wordt op enkele servers getest. De knop “**Prune**”, onder het pane
 
 “**Voorbeeld**” telt de betrokken uitnodigingen en toont er enkele, met hun maker, hun gebruik en hun kanaal. Er wordt niets verwijderd voordat je op “**N uitnodigingen verwijderen**” klikt. Het verwijderen gaat door, ook als je het bericht sluit: de samenvatting komt in het bericht en in de logs van de server. De vanity-URL wordt nooit verwijderd.
 
-| | Gratis | <span className="badge-premium">Premium</span> |
+| | Gratis | <PremiumTag /> |
 |---|---|---|
 | Frequentie | Eén prune per week | Eén prune per dag |
 | Uitnodigingen per prune | Maximaal 100: de minst gebruikte, dan de oudste | Onbeperkt |
 
 ## Veelgestelde vragen {#faq}
+
+### Hoeveel uitnodigingen kan een Discord-server hebben?
+
+Maximaal 1.000. Voer `/invites` uit om te zien hoeveel je server er al heeft en hoeveel er nooit zijn gebruikt.
+
+### Hoe zie ik wie de meeste mensen uitnodigt op een Discord-server?
+
+Voer `/invites` uit en kijk bij “**Topmakers**”: de sectie toont de 3 leden die de meeste mensen hebben binnengehaald. Je kunt ze ook rangschikken op het aantal gemaakte uitnodigingen.
+
+### Hoe maak ik een Discord-uitnodiging die een rol geeft?
+
+Klik in `/invites` op “**Uitnodiging maken**”, kies de rollen bij “**Rollen bij binnenkomst**” en klik op “**Maken**”. Rollen met een gevoelige machtiging worden geweigerd.
+
+### Hoe verwijder ik overbodige Discord-uitnodigingen?
+
+Met de hand, in Serverinstellingen > Uitnodigingen. Met [Premium](/premium) verwijdert de [automatische limiet](#auto-limit) de oudste en minst gebruikte uitnodigingen wanneer de server het gekozen aantal overschrijdt.
 
 ### Wat gebeurt er als een server 1.000 uitnodigingen bereikt?
 

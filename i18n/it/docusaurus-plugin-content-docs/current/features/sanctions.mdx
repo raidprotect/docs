@@ -1,60 +1,81 @@
 ---
-title: Cronologia delle sanzioni
-description: "La cronologia delle sanzioni di RaidProtect centralizza tutte le tue azioni di moderazione in un database consultabile e modificabile, per un monitoraggio chiaro."
+title: "Cronologia delle sanzioni Discord: fedina ed escalation"
+sidebar_label: Cronologia delle sanzioni
+description: "Ritrova tutte le sanzioni del tuo server Discord: chi, quando, perché. Ricerca, modifica, statistiche ed escalation automatica delle sanzioni."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> masqué temporairement : mockup à améliorer */}
+{/* <SanctionsMockup /> nascosto temporaneamente: mockup da migliorare */}
 
 import Icon from "@site/src/components/Icon";
 
-La cronologia delle sanzioni di RaidProtect ti permette di seguire e gestire tutte le [sanzioni](/it/learn/discord-sanctions) applicate sul tuo server. Questo sistema centralizza tutte le azioni di moderazione in un database consultabile e modificabile, facilitando così il lavoro del tuo team di moderazione.
+Un membro è già stato ammonito? Da chi, e per quale motivo? La **cronologia delle sanzioni** di RaidProtect conserva traccia di tutte le [sanzioni](/learn/discord-sanctions) applicate sul tuo server Discord. Il tuo team di moderazione può consultare la fedina di un membro, correggere una sanzione, e lasciare che l'[escalation](#escalation) sanzioni più duramente i recidivi.
 
-## ❓ Funzionamento della cronologia {#working}
+<InBrief>
 
-La cronologia delle sanzioni registra automaticamente tutte le azioni di moderazione effettuate sul tuo server:
+- <BotIcon name="Sanctions" />**A cosa serve:** sapere chi è stato sanzionato, quando, da chi e perché.
+- <BotIcon name="Time" />**Predefinito:** tutte le sanzioni vengono registrate. L'escalation e l'accesso dei membri alle proprie sanzioni sono disattivati.
+- <BotIcon name="Settings" />**Dove impostarlo:** <SettingsPath to={['Moderazione', 'Sanzioni']} />
 
-- **Sanzioni manuali**: tutti i [comandi di moderazione](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…) vengono registrati nella cronologia.
-- **Sanzioni automatiche**: anche le sanzioni applicate dai nostri moduli di protezione ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) vengono aggiunte alla cronologia.
-- **Bandi, espulsioni e timeout**: le sanzioni applicate senza passare da RaidProtect vengono aggiunte alla cronologia.
-- **AutoMod di Discord**: i timeout applicati dall'AutoMod di Discord vengono registrati. Ogni messaggio bloccato da una regola AutoMod crea anche un **avvertimento** a nome di “**Discord Automod**”, silenzioso (nessun MP), tranne se la regola applica già un timeout. Non viene dato nemmeno quando il membro riceve una sanzione più pesante (timeout, mute, jail, espulsione, softban, bando, quarantena) nei 10 secondi attorno al blocco, per esempio dall'[HoneyPot](./honeypot.md) o dall'[anti-spam](./anti-spam.mdx) per lo stesso messaggio. Il suo motivo indica la regola AutoMod attivata e cita il passaggio bloccato. Questo warn è attivato per impostazione predefinita e si disattiva in “**Opzioni di sincronizzazione**”: esegui il [comando `/settings`](../setup.md#settings), scheda “**Moderazione**”, “**Sanzioni**”, “**Modifica**”, poi deseleziona “**Avvisare l'autore del messaggio bloccato**”.
-- **Notifiche delle sanzioni**: i membri sanzionati ricevono un messaggio privato che li informa della sanzione e del suo motivo. Il bot invia anche una conferma di ricezione dettagliata che conferma lo stato dell'invio: **ricevuto**, **MP chiusi**, **scaduto** o **silenzioso** (quando viene usata l'opzione `[--silent]`). Per kick, softban e ban temporanei, questo messaggio contiene anche un **pulsante con un invito al server** perché il membro possa tornare una volta terminata la sanzione.
+</InBrief>
 
-:::info
-Tutte le sanzioni registrate contengono: l'utente sanzionato, il moderatore responsabile, il motivo (fino a 512 caratteri), la data e l'ora, oltre al tipo di sanzione e se l'utente è stato avvisato.
-:::
+## <BotIcon name="AuditLogs" />Come funziona la cronologia {#working}
 
-## 🔍 Cercare delle sanzioni {#search}
+RaidProtect registra automaticamente le azioni di moderazione effettuate sul tuo server, che passino da lui o no:
 
-Il comando `/sanctions search` ti permette di cercare sanzioni nella cronologia secondo diversi criteri.
+- **Sanzioni manuali**: tutti i [comandi di moderazione](./moderation.mdx) (`/ban`, `/tempban`, `/kick`, `/mute`, `/jail`, `/warn`…).
+- **Sanzioni automatiche**: quelle dei nostri moduli di protezione ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…).
+- **Sanzioni fatte senza RaidProtect**: i bandi, le espulsioni e i timeout applicati in un altro modo.
+- **AutoMod di Discord**: i timeout che applica, e un [avvertimento per messaggio bloccato](#automod-warn).
 
-Usa il comando: ```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
+Ogni sanzione registrata contiene l'utente sanzionato, il moderatore responsabile, il tipo di sanzione, il motivo (fino a 512 caratteri), la data e l'ora, e se l'utente è stato avvisato.
 
-- `[user]`: cercare tutte le sanzioni di un utente specifico. Se questo account fa parte di un gruppo di [doppi account](./alt-accounts.md), compaiono anche le sanzioni degli account collegati.
-- `[moderator]`: cercare tutte le sanzioni applicate da un moderatore specifico.
-- `[type]`: filtrare per tipo di sanzione (Bando, Sbando, Espulsione, Imprigionamento, Rilascio, Quarantena, Timeout, Untimeout, Mute, Unmute, Avvertimento, Rinvio al captcha).
-- `[reason]`: ritrovare una sanzione da una parola o da un passaggio del suo motivo.
-- `[date]`: filtrare per data della sanzione.
-- `[status]`: filtrare per stato della sanzione (Attiva, Scaduta, Annullata).
-- `[moderator_type]`: filtrare per tipo di moderatore (Azioni umane, Azioni Automatizzate, Azioni di RaidProtect, Azioni di Discord, Antispam, Scadenza, Antiscam, HoneyPot, Discord Automod, Discord Expiration).
+### Messaggio privato al membro sanzionato {#notifications}
+
+Il membro sanzionato riceve un messaggio privato con la sanzione e il suo motivo. Per le espulsioni, i softban e i bandi temporanei, questo messaggio contiene anche un **pulsante con un invito al server**, perché il membro possa tornare una volta terminata la sanzione.
+
+RaidProtect conferma poi lo stato di questo invio: **ricevuto**, **MP chiusi**, **scaduto** o **silenzioso** (con l'opzione `[--silent]`).
+
+### Messaggi bloccati dall'AutoMod di Discord {#automod-warn}
+
+Ogni messaggio bloccato da una regola AutoMod crea un **avvertimento** a nome di “**Discord Automod**”. È silenzioso (nessun MP). Il suo motivo nomina la regola attivata e cita il passaggio bloccato.
+
+L'avvertimento non viene dato:
+
+- se la regola applica già un timeout;
+- se il membro riceve una sanzione più pesante (timeout, mute, jail, espulsione, softban, bando, quarantena) nei 10 secondi intorno al blocco, per esempio dall'[HoneyPot](./honeypot.md) o dall'[anti-spam](./anti-spam.mdx) per lo stesso messaggio.
+
+Questa impostazione è attiva per impostazione predefinita. Per disattivarla, clicca su “**Modifica**”, poi deseleziona “**Avvisa l'autore del messaggio bloccato**”:
+
+<SettingsPath to={['Moderazione', 'Sanzioni', 'Opzioni di sincronizzazione']} />
+
+## <BotIcon name="Search" />Cercare delle sanzioni {#search}
+
+`/sanctions search` ritrova delle sanzioni nella cronologia. Puoi combinare più criteri, per esempio tutti i bandi fatti da un moderatore preciso.
+
+<Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
+
+- `[user]`: tutte le sanzioni di un utente. Se questo account fa parte di un gruppo di [doppi account](./alt-accounts.md), compaiono anche le sanzioni degli account collegati.
+- `[moderator]`: tutte le sanzioni applicate da un moderatore.
+- `[type]`: il tipo di sanzione (Bando, Sbando, Espulsione, Imprigionamento, Rilascio, Quarantena, Timeout, Untimeout, Mute, Unmute, Avvertimento, Rinvio al captcha).
+- `[reason]`: una parola o un passaggio del motivo.
+- `[date]`: la data della sanzione.
+- `[status]`: lo [stato](#status) della sanzione (Attiva, Scaduta, Annullata).
+- `[moderator_type]`: chi ha sanzionato (Azioni umane, Azioni Automatizzate, Azioni di RaidProtect, Azioni di Discord, Antispam, Scadenza, Antiscam, HoneyPot, Escalation, Discord Automod, Discord Expiration).
 - `[public]`: [pubblicare i risultati nel canale](#public) invece di tenerli per te.
 
 ![Screenshot della ricerca delle sanzioni](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
 
-:::tip
-Puoi combinare più criteri per affinare la ricerca. Per esempio, cercare tutti i bandi effettuati da un moderatore specifico.
-:::
+## <BotIcon name="Info" />Consultare una sanzione {#info}
 
-## ℹ️ Consultare una sanzione {#info}
+`/sanctions info` mostra tutti i dettagli di una sanzione.
 
-Il comando `/sanctions info` ti permette di ottenere informazioni dettagliate su una sanzione specifica.
+<Command name="/sanctions info (id) [public]" />
 
-Usa il comando: ```/sanctions info (id) [public]```
-
-Sostituisci `(id)` con l'ID della sanzione che vuoi consultare. Aggiungi `[public]` per [pubblicare la scheda nel canale](#public).
+Sostituisci `(id)` con l'ID della sanzione. Aggiungi `[public]` per [pubblicare la scheda nel canale](#public).
 
 ![Screenshot delle informazioni di una sanzione](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
@@ -69,28 +90,28 @@ Nel menu “...” della scheda di un bando in corso (permanente, o temporaneo n
 - L'azione compare solo ai membri che hanno i permessi **Bannare i membri** e **Mettere i membri in timeout**, e al proprietario del server.
 - Serve un [ruolo di jail](#jail) configurato, posizionato sotto il ruolo di RaidProtect. RaidProtect ha bisogno dei permessi **Bannare i membri** e **Gestire i ruoli**.
 
-## 📢 Condividere una risposta con lo staff {#public}
+## <BotIcon name="ChannelText" />Condividere una risposta con il team {#public}
 
 Le risposte di `/sanctions search`, `/sanctions info`, [`/sanctions stats`](#stats) e [`/modview`](./moderation.mdx#modview) sono visibili solo a te. Perché tutto lo staff consulti lo stesso messaggio, pubblicale nel canale:
 
 - con l'opzione `public` del comando: la risposta compare direttamente nel canale;
 - oppure con il pulsante “**Rendi pubblico**” della risposta. Su `/modview` si apre prima una finestra di conferma, poi la tua copia privata viene eliminata.
 
+:::warning
 La risposta pubblicata è completa, non viene nascosto nulla. Su una scheda `/modview`, la nota interna, gli account collegati e l'ultimo messaggio eliminato del membro diventano visibili a tutto il canale: pubblicala in un canale riservato allo staff.
+:::
 
-Sul messaggio pubblicato, solo la persona che ha lanciato il comando può usare i pulsanti, finché può ancora lanciare il comando: i suoi permessi vengono riverificati a ogni clic. Un'eccezione su una scheda [`/modview`](./moderation.mdx#modview) pubblicata: i pulsanti “**Vedi tutte le sanzioni**” e “**Nota**” si aprono anche ai membri che possono lanciare `/sanctions` o `/note`.
+Solo la persona che ha lanciato il comando può usare i pulsanti del messaggio pubblicato, finché può ancora lanciare il comando: i suoi permessi vengono ricontrollati a ogni clic. Un'eccezione su una scheda [`/modview`](./moderation.mdx#modview) pubblicata: i pulsanti “**Vedi tutte le sanzioni**” e “**Nota**” si aprono anche ai membri che possono lanciare `/sanctions` o `/note`.
+
+RaidProtect ha bisogno del permesso **Inviare messaggi** nel canale (**Inviare messaggi nei thread** in un thread). Senza di esso, la risposta resta privata, con un avviso che indica il permesso mancante.
 
 Un motivo troppo lungo per stare nei pulsanti della risposta (soprattutto con emoji composte) viene rifiutato con un messaggio.
 
-:::info
-RaidProtect ha bisogno del permesso **Inviare messaggi** nel canale (**Inviare messaggi nei thread** in un thread). Senza di esso, la risposta resta privata, con un avviso che indica il permesso mancante.
-:::
+## <BotIcon name="TrendingUp" />Statistiche delle sanzioni {#stats}
 
-## 📈 Statistiche delle sanzioni {#stats}
+`/sanctions stats` fa il bilancio delle sanzioni del tuo server su un periodo.
 
-Il comando `/sanctions stats` fa il bilancio delle sanzioni del tuo server in un periodo.
-
-Usa il comando: ```/sanctions stats [period] [moderator] [public]```
+<Command name="/sanctions stats [period] [moderator] [public]" />
 
 - `[period]`: ultimi 7, 14, 30 *(predefinito)* o 90 giorni, oppure ultimi 12 mesi. Un selettore sotto le statistiche permette di cambiarlo.
 - `[moderator]`: solo le sanzioni date da questo moderatore.
@@ -110,39 +131,49 @@ Ci trovi:
 
 Gli ultimi 7 giorni restano sempre disponibili, qualunque sia il numero di sanzioni: utile per seguire un raid in corso. Oltre 100.000 sanzioni, scegli un periodo più breve.
 
-## ✏️ Modificare una sanzione {#edit}
+## <BotIcon name="Custom" />Modificare una sanzione {#edit}
 
-Il comando `/sanctions edit` ti permette di modificare il motivo o la durata di una sanzione esistente, utile per correggere un errore o aggiungere dettagli.
+`/sanctions edit` cambia il motivo o la durata di una sanzione, per correggere un errore o aggiungere dettagli.
 
-Usa il comando: ```/sanctions edit (id) [reason] [duration]```
+<Command name="/sanctions edit (id) [reason] [duration]" />
 
-Sostituisci `(id)` con l'ID della sanzione da modificare, `[reason]` con il nuovo motivo (massimo 512 caratteri) e `[duration]` con la nuova durata (es.: `1d 2h`).
+- `(id)`: l'ID della sanzione da modificare.
+- `[reason]`: il nuovo motivo, 512 caratteri al massimo.
+- `[duration]`: la nuova durata, per esempio `1d 2h`.
 
 ![Screenshot della modifica di una sanzione](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-edit.webp)
 
 :::warning
-La modifica di una sanzione aggiorna il record nella cronologia ma non cambia la sanzione applicata su Discord (per esempio, un utente bannato resterà bannato).
+La modifica aggiorna la cronologia, ma non cambia la sanzione applicata su Discord. Per esempio, un utente bannato resterà bannato.
 :::
 
-## 🗑️ Eliminare una sanzione {#delete}
+## <BotIcon name="Trash" />Eliminare una sanzione {#delete}
 
-Il comando `/sanctions delete` ti permette di eliminare una sanzione dalla cronologia. Questa azione è irreversibile.
+Una sanzione data per errore, o da revocare prima della fine? `/sanctions delete` apre una finestra che ti lascia scegliere:
 
-Usa il comando: ```/sanctions delete (id) [reason]```
+- “**Annullare**” revoca la sanzione e la mantiene nella cronologia, contrassegnata come annullata;
+- “**Annullare ed Eliminare**” la revoca e la cancella dalla cronologia;
+- “**Elimina**” la cancella dalla cronologia senza revocarla.
 
-Sostituisci `(id)` con l'ID della sanzione da eliminare. Il parametro `[reason]` permette di **giustificare l'eliminazione**, che verrà registrata nei log.
+Una sanzione cancellata non può essere ritrovata.
+
+<Command name="/sanctions delete (id) [reason]" />
+
+Sostituisci `(id)` con l'ID della sanzione. `[reason]` **giustifica l'eliminazione** e verrà registrato nei log.
 
 ![Screenshot dell'eliminazione di una sanzione](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
 
-## 🧹 Svuotare una fedina {#clear}
+## <BotIcon name="Backup" />Svuotare una fedina {#clear}
 
-Il comando `/sanctions clear` elimina in un colpo solo la cronologia delle sanzioni di un membro, o quella dell'intero server.
+`/sanctions clear` elimina in una volta la cronologia delle sanzioni di un membro, o quella dell'intero server.
 
-Usa il comando: ```/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]```
+<Command name="/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]" />
 
 - `[user]`: il membro di cui svuoti la fedina. Se lo lasci vuoto, viene svuotata la fedina dell'**intero server**.
 - `[reason]`: il motivo dell'eliminazione, registrato nei log.
 - `[type]`, `[moderator]`, `[moderator_type]` e `[status]`: svuotare solo le sanzioni corrispondenti, con gli stessi filtri di [`/sanctions search`](#search). I filtri scelti vengono ricordati nell'anteprima e nel log.
+
+Svuotare la fedina di un membro richiede il permesso **Gestire il server**.
 
 Prima di qualsiasi eliminazione, un'anteprima mostra il numero di sanzioni eliminate per tipo. Conferma con “**Elimina**”, oppure lascia la fedina com'è.
 
@@ -152,36 +183,30 @@ Svuotare una fedina cancella solo la cronologia, su Discord non viene revocato n
 - i timeout vengono eliminati dalla cronologia: Discord li revoca da solo alla loro scadenza;
 - segnalazioni e note non vengono toccate.
 
-Svuotare la fedina di un membro richiede il permesso **Gestire il server**.
-
 :::warning
 Svuotare la fedina dell'**intero server** è riservato al **proprietario del server**, possibile una volta ogni 24 ore, e definitivo. Per confermare, deve ricopiare il nome del server in una finestra.
 :::
 
-## Stati delle sanzioni {#status}
+## <BotIcon name="Success" />Stati delle sanzioni {#status}
 
-Le sanzioni possono avere diversi stati:
-
-| **Stato**     | **Emoji**                                                                                                                   | **Significati**                                           |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------| --------------------------------------------------------- |
-| `Attiva`      | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/>        | La sanzione è in corso.                                   |
-| `Scaduta`     | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/>     | La sanzione è scaduta.                                    |
-| `Annullata`   | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/>  | La sanzione è stata annullata da un moderatore.           |
-| `Fallita`     | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/>        | La sanzione è fallita (mancanza di permessi).             |
+| **Stato** | **Icona** | **Significato** |
+| --- | --- | --- |
+| `Attiva` | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/> | La sanzione è in corso. |
+| `Scaduta` | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/> | La sanzione è scaduta. |
+| `Annullata` | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/> | La sanzione è stata annullata da un moderatore. |
+| `Fallita` | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/> | La sanzione è fallita (mancanza di permessi). |
 
 ### Gestione dei duplicati {#duplicates}
 
-Quando viene trovata una sanzione attiva e precedente, puoi:
+Se il membro ha già una sanzione attiva quando lo sanzioni, puoi:
 
-- **Unire** le due sanzioni: le durate saranno sommate se possibile e i motivi saranno concatenati.
+- **Unire** le due sanzioni: le durate vengono sommate se possibile e i motivi vengono messi uno dopo l'altro.
 - **Annullare** la sanzione attiva e creare una nuova sanzione.
-- **Sovrascrivere** la sanzione attiva con le informazioni della sanzione digitata.
+- **Sovrascrivere** la sanzione attiva con le informazioni della nuova.
 
 ![Screenshot della gestione degli stati delle sanzioni](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-active-found.webp)
 
-## ⚙️ Configurazione delle sanzioni {#config}
-
-Tutte le impostazioni delle sanzioni si trovano in un'unica schermata. Gli interruttori vi sono raggruppati in due righe, ciascuna regolata in una finestra con “**Modifica**”: “**Opzioni di sincronizzazione**” (la [quarantena Discord](#discord-quarantine) e il warn dei messaggi bloccati dall'AutoMod di Discord) e “**Impostazioni di visibilità**” (la [riservatezza delle sanzioni](#sanctions-privacy) e la [visualizzazione dei media](#show-medias)). La riga “**Pulizia del membro sanzionato**” regola allo stesso modo ciò che viene eliminato dietro un membro sanzionato: [i suoi messaggi](#ban-delete) e [i suoi inviti](#delete-invites).
+## <BotIcon name="Settings" />Configurazione delle sanzioni {#config}
 
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Moderazione**”.
@@ -189,131 +214,128 @@ Tutte le impostazioni delle sanzioni si trovano in un'unica schermata. Gli inter
 
 <Settings start="sanctions" />
 
+Tutte le impostazioni qui sotto si trovano in questa schermata. Alcune sono raggruppate su tre righe, ciascuna impostata in una finestra con “**Modifica**”:
+
+| Riga | Cosa imposta |
+|---|---|
+| “**Opzioni di sincronizzazione**” | La [quarantena Discord](#discord-quarantine) e l'[avvertimento dei messaggi bloccati dall'AutoMod](#automod-warn) |
+| “**Impostazioni di visibilità**” | La [riservatezza delle sanzioni](#sanctions-privacy) e la [visualizzazione dei media](#show-medias) |
+| “**Pulizia del membro sanzionato**” | L'eliminazione dei [suoi messaggi](#ban-delete) e dei [suoi inviti](#delete-invites) |
+
 ### Disattivare le sanzioni {#disable}
 
-Puoi **disattivare completamente il sistema di sanzioni** sul tuo server. Quando le sanzioni sono disattivate, RaidProtect non registra più alcuna sanzione nella cronologia e i comandi correlati non sono disponibili.
+Puoi **disattivare completamente il sistema di sanzioni**. RaidProtect non registra allora più nessuna sanzione nella cronologia e i comandi collegati non sono disponibili.
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Moderazione**”.
-3. Clicca su “**Configurare**” accanto a “**Sanzioni**”.
-4. Clicca su “**Disattivare**” a destra del titolo della schermata (o “**Attivare**” per riaccenderle).
+<SettingsPath to={['Moderazione', 'Sanzioni']} />
 
-### Jail {#jail}
+Clicca su “**Disattivare**” a destra del titolo della schermata, oppure su “**Attivare**” per riaccenderle.
 
-Configura il **Jail** per attivare una sanzione di moderazione tramite ruolo, più restrittiva di un normale mute. Una volta configurato, questo ruolo permette di isolare un membro con permessi fortemente limitati e sblocca l'uso dei comandi [`/jail`](./moderation.mdx#jail) e [`/tempjail`](./moderation.mdx#tempjail).
+### <BotIcon name="Block" />Jail {#jail}
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Moderazione**”.
-3. Clicca su “**Configurare**” accanto a “**Sanzioni**”.
-4. Clicca su “**Modifica**” accanto a “**Jail**”.
-5. Scegli un ruolo esistente nel selettore, oppure clicca su “**Crearne uno per me**”.
+Il **jail** isola un membro con un ruolo dai permessi fortemente limitati. È più restrittivo di un mute classico. Senza ruolo Jail, i comandi [`/jail`](./moderation.mdx#jail) e [`/tempjail`](./moderation.mdx#tempjail) non sono disponibili.
+
+<SettingsPath to={['Moderazione', 'Sanzioni', 'Jail']} />
+
+Clicca su “**Modifica**”, poi scegli un ruolo esistente nel selettore, oppure clicca su “**Crearne uno per me**”.
 
 <Settings start="jail" />
 
-Il pulsante “**Crearne uno per me**” apre una finestra in cui dai un nome al ruolo (per impostazione predefinita `Imprigionato`) e configuri il **canale informativo** destinato ai membri in jail:
+Il pulsante “**Crearne uno per me**” apre una finestra in cui dai un nome al ruolo (per impostazione predefinita `Imprigionato`) e scegli il **canale informativo** destinato ai membri in jail:
 
 - **Selezionare un canale esistente**: mantiene la sua visibilità attuale.
 - **Creare un nuovo canale** indicando un nome (per impostazione predefinita `accesso-limitato`).
 
-Togliamo al ruolo il permesso di vedere i canali del server. Nel canale informativo, i membri in jail possono leggere il messaggio e la cronologia, ma non scrivere, reagire né creare thread. Questo canale corrisponde allo slot riservato nei [pannelli informativi](./display.mdx), gestito automaticamente dalla configurazione Jail.
+Togliamo al ruolo il permesso di vedere i canali del server. Nel canale informativo, i membri in jail possono leggere il messaggio e la cronologia, ma non scrivere, reagire né creare thread. Questo canale corrisponde al segnaposto dei [pannelli informativi](./display.mdx), gestito automaticamente dalla configurazione Jail. Per cambiarlo più tardi, usa il pulsante “**Modificare il canale**” della schermata Jail.
 
-:::info
-Se un ruolo Jail è già configurato, puoi cambiare il canale informativo con il pulsante “**Modificare il canale**” della schermata Jail.
-:::
+I moduli automatici ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [falsi segnalanti](./reports.md#bad-reporters)) propongono Jail anche senza ruolo configurato, con la dicitura “**Non configurato, ripiega su Timeout**”: la sanzione applicata è allora un timeout.
 
 :::warning
-Se il ruolo Jail lascia ancora vedere alcuni canali, la schermata Jail li elenca in un riquadro: nega al ruolo il permesso `Vedere il canale` in questi canali, oppure crea un nuovo ruolo con “**Crearne uno per me**”. Finché sanzioni attive si appoggiano al ruolo Jail o Mute, non puoi cambiarlo: revoca queste sanzioni o attendi che scadano.
-:::
+Se il ruolo Jail lascia ancora vedere alcuni canali, la schermata Jail li elenca in un riquadro: nega al ruolo il permesso `Vedere il canale` in questi canali, oppure crea un nuovo ruolo con “**Crearne uno per me**”.
 
-:::info
-Senza ruolo Jail, i comandi `/jail` e `/tempjail` non sono disponibili. I moduli automatici ([anti-spam](./anti-spam.mdx), [HoneyPot](./honeypot.md), [falsi segnalanti](./reports.md#bad-reporters)) propongono comunque Jail e Mute, con la dicitura “**Non configurato, ripiega su Timeout**”: la sanzione applicata è allora un timeout.
+Finché sanzioni attive si appoggiano al ruolo Jail o Mute, non puoi cambiarlo: revoca queste sanzioni o attendi che scadano.
 :::
 
 #### Ruoli durante il jail {#jail-roles}
 
-Nella schermata Jail, il selettore “**Gestione dei ruoli durante il jail**” controlla cosa fa RaidProtect dei ruoli del membro quando viene imprigionato. Due modalità:
+<SettingsPath to={['Moderazione', 'Sanzioni', 'Jail', 'Gestione dei ruoli durante il jail']} />
+
+Questo selettore decide cosa fa RaidProtect dei ruoli del membro quando viene imprigionato:
 
 - “**Aggiungere il ruolo di jail**” *(predefinita)*: il membro mantiene i suoi ruoli, il ruolo di jail viene aggiunto.
-- “**Sostituire tutti i ruoli**”: **togliamo tutti i ruoli del membro** per la durata dell'imprigionamento e glieli ripristiniamo alla sua liberazione. Più severo, evita che un ruolo con permessi espliciti aggiri le restrizioni del ruolo Jail.
+- “**Sostituire tutti i ruoli**”: **togliamo tutti i ruoli del membro** per la durata dell'imprigionamento e glieli restituiamo alla sua liberazione. È più rigido: un altro ruolo del membro, con permessi espliciti, non può più aggirare le restrizioni del ruolo Jail.
 
 #### Lucchetto sul nickname {#jail-nickname}
 
-Attiva “**Lucchetto sul nickname**” nella schermata Jail per riconoscere a colpo d'occhio i membri imprigionati: al jail, RaidProtect aggiunge 🔒 davanti al nickname del membro e lo rimuove alla sua liberazione. L'impostazione è disattivata per impostazione predefinita.
+<SettingsPath to={['Moderazione', 'Sanzioni', 'Jail', 'Lucchetto sul nickname']} />
+
+Con questa impostazione riconosci a colpo d'occhio i membri imprigionati: al jail, RaidProtect aggiunge 🔒 davanti al nickname del membro, e lo rimuove alla sua liberazione. È disattivata per impostazione predefinita.
 
 RaidProtect ha bisogno del permesso **Gestire i nickname**, e il suo ruolo deve essere sopra il ruolo più alto del membro. Il nickname del proprietario del server non può essere cambiato. Quando il lucchetto non può essere aggiunto o rimosso, RaidProtect ne indica il motivo.
 
-### Quarantena Discord sincronizzata {#discord-quarantine}
+### <BotIcon name="SanctionsQUARANTINE" />Quarantena Discord sincronizzata {#discord-quarantine}
 
-L'AutoMod di Discord può mettere in quarantena un membro il cui profilo infrange una regola (soprannome, tag del server). Con questa impostazione, seguiamo questa quarantena: il membro riceve il **ruolo di jail** e una sanzione **Quarantena** viene registrata nella cronologia, con come motivo ciò che l'AutoMod ha bloccato (soprannome del server, nome visualizzato, nome utente o tag del server). Ne esce non appena Discord revoca la quarantena.
+L'AutoMod di Discord può mettere in quarantena un membro il cui profilo viola una regola (nickname, tag del server). Con questa impostazione, RaidProtect segue questa quarantena: il membro riceve il **ruolo di jail** e una sanzione **Quarantena** viene registrata nella cronologia. Il suo motivo indica cosa ha bloccato l'AutoMod: nickname del server, nome visualizzato, nome utente o tag del server. Il membro ne esce appena Discord revoca la quarantena.
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Moderazione**”.
-3. Clicca su “**Configurare**” accanto a “**Sanzioni**”.
-4. Clicca su “**Modifica**” accanto a “**Opzioni di sincronizzazione**”, poi seleziona “**Sincronizzare la quarantena**” e conferma.
+<SettingsPath to={['Moderazione', 'Sanzioni', 'Opzioni di sincronizzazione']} />
 
-:::info
-Questa impostazione richiede un [ruolo Jail](#jail). Disattivarla libera le quarantene che ha applicato.
-:::
+Clicca su “**Modifica**”, seleziona “**Sincronizza la quarantena**” e conferma. Questa impostazione richiede un [ruolo Jail](#jail). Disattivarla libera le quarantene che ha applicato.
 
-### Pulizia del membro sanzionato {#cleanup}
+### <BotIcon name="Trash" />Pulizia del membro sanzionato {#cleanup}
 
-Nella schermata “**Sanzioni**”, clicca su “**Modifica**” accanto a “**Pulizia del membro sanzionato**”. La finestra che si apre regola ciò che RaidProtect elimina dietro un membro sanzionato: i suoi messaggi al bando e i suoi inviti.
+<SettingsPath to={['Moderazione', 'Sanzioni', 'Pulizia del membro sanzionato']} />
+
+Clicca su “**Modifica**”. La finestra che si apre imposta cosa elimina RaidProtect dopo un membro sanzionato: i suoi messaggi al ban e i suoi inviti.
 
 <SettingsModal name="sanctionsCleanup" />
 
 #### Messaggi eliminati al ban {#ban-delete}
 
-Il selettore “**Messaggi eliminati al ban**” fissa la cronologia eliminata per impostazione predefinita quando un moderatore banna senza specificare una finestra, qualunque sia il punto di accesso: `/ban`, `?ban`, `/tempban`, ma anche i pulsanti di bando delle schede e delle segnalazioni (senza `--delete-messages`), e i bandi estesi agli [account collegati](./alt-accounts.md#modes). I bandi automatici (anti-spam, HoneyPot…) non sono interessati. Scegli “**Nessuna eliminazione**” (predefinita), 1 ora, 6 ore, 12 ore, 1 giorno, 3 giorni o 7 giorni. Un valore indicato nel comando ha la precedenza.
+Il selettore “**Messaggi eliminati al ban**” fissa i messaggi eliminati per impostazione predefinita quando un moderatore banna senza specificare una durata. Scegli “**Nessuna eliminazione**” (predefinito), 1 ora, 6 ore, 12 ore, 1 giorno, 3 giorni o 7 giorni. Un valore dato nel comando prevale.
+
+Si applica ovunque un moderatore possa bannare: `/ban`, `?ban`, `/tempban`, ma anche i pulsanti di bando delle schede e delle segnalazioni (senza `--delete-messages`), e i bandi estesi agli [account collegati](./alt-accounts.md#modes). I bandi automatici (anti-spam, HoneyPot…) non sono interessati.
 
 #### Inviti del membro sanzionato {#delete-invites}
 
 Un membro bannato o espulso mantiene gli inviti che ha creato, e questi continuano a far entrare persone. RaidProtect può eliminarli, una volta applicata la sanzione. Tocca solo gli inviti creati dal membro, e li elimina al ritmo consentito da Discord. Il log della sanzione indica il numero di inviti eliminati.
 
 - **Su richiesta**: l'opzione `delete-invites` di `/ban`, `/tempban`, `/softban`, `/kick`, `/jail` e `/tempjail`, oppure la casella “**Elimina i suoi inviti**” della finestra [Sanzionare](./moderation.mdx#context-menu) del clic destro.
-- **Automaticamente** <span className="badge-premium">Premium</span>: nella finestra, spunta le sanzioni dopo le quali RaidProtect elimina gli inviti (“**Bando**”, “**Softban**”, “**Espulsione**”, “**Imprigionamento**”). Contano anche un bando o un'espulsione fatti da Discord. Nessuna sanzione è spuntata per impostazione predefinita. Senza Premium, la riga mostra “**Solo su richiesta (automatica con premium)**”.
+- **Automaticamente** <PremiumTag />: nella finestra, spunta le sanzioni dopo le quali RaidProtect elimina gli inviti (“**Bando**”, “**Softban**”, “**Espulsione**”, “**Imprigionamento**”). Contano anche un bando o un'espulsione fatti da Discord. Nessuna sanzione è spuntata per impostazione predefinita. Senza Premium, la riga mostra “**Solo su richiesta (automatica con premium)**”.
 
 L'opzione del comando e la casella della finestra Sanzionare hanno la precedenza su questa impostazione.
 
-:::info
 RaidProtect ha bisogno del permesso **Gestire il server** per leggere ed eliminare gli inviti. Senza di esso, il log della sanzione lo segnala.
-:::
 
-### Mute {#mute}
+### <BotIcon name="SanctionsMUTE" />Mute {#mute}
 
-Configura il **ruolo Mute** per usare una sanzione tramite ruolo al posto del timeout Discord per le durate prolungate. Quando la durata del mute supera la soglia definita, il bot assegnerà automaticamente il ruolo Mute al membro interessato invece di applicare un timeout Discord.
+Il timeout di Discord è limitato a 28 giorni. Per le durate più lunghe, configura un **ruolo Mute**: quando la durata di un mute supera la [soglia definita](#mute-threshold), il bot dà questo ruolo al membro invece di applicare un timeout Discord.
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Moderazione**”.
-3. Clicca su “**Configurare**” accanto a “**Sanzioni**”.
-4. Clicca su “**Modifica**” accanto a “**Mute**”.
-5. Scegli un ruolo esistente nel selettore “**Ruolo Mute**”, oppure clicca su “**Crearne uno per me**” (creiamo il ruolo `Muto` e gli togliamo la scrittura in tutti i canali).
+<SettingsPath to={['Moderazione', 'Sanzioni', 'Mute']} />
+
+Clicca su “**Modifica**”, poi scegli un ruolo esistente nel selettore “**Ruolo Mute**”, oppure clicca su “**Crearne uno per me**” (creiamo il ruolo `Muto` e gli togliamo la scrittura in tutti i canali).
+
+<Settings start="mute" />
 
 #### Soglia di Mute {#mute-threshold}
 
+<SettingsPath to={['Moderazione', 'Sanzioni', 'Mute', 'Soglia di Mute']} />
+
 La **soglia di mute** si regola nella stessa schermata del ruolo. Definisce a partire da quale durata il bot usa il ruolo Mute al posto del timeout Discord.
 
-1. Nella schermata Mute, apri il selettore “**Soglia di Mute**”.
-2. Scegli “**Sempre**”, “**1 ora**” (predefinita), “**1 giorno**”, “**Timeout esteso (=28 giorni)**” o “**Valore personalizzato**” (da 0 a 28 giorni, es.: `3g 1h 15m`).
+Scegli “**Sempre**”, “**1 ora**” (predefinita), “**1 giorno**”, “**Timeout esteso (=28 giorni)**” o “**Valore personalizzato**” (da 0 a 28 giorni, per esempio `3g 1h 15m`). “**Sempre**” (un valore di 0) non usa mai il timeout Discord: ogni mute passa dal ruolo.
 
-“**Sempre**” (un valore di 0) non usa mai il timeout Discord: ogni mute passa dal ruolo.
-
-:::info
-Il limite di 28 giorni per il timeout è imposto da Discord. Oltre questa durata, il ruolo Mute viene sistematicamente usato se è configurato. L'opzione `[--force-timeout]` del [comando `/mute`](./moderation.mdx#timeout) forza il timeout Discord nonostante la soglia.
-:::
+Oltre i 28 giorni, il ruolo Mute viene sempre usato se è configurato. L'opzione `[--force-timeout]` del [comando `/mute`](./moderation.mdx#timeout) forza il timeout Discord nonostante la soglia.
 
 :::info
-I **timeout applicati dall'AutoMod di Discord** vengono automaticamente convertiti in mute tramite ruolo se la loro durata supera la soglia configurata, per garantire coerenza con le tue sanzioni manuali.
+La soglia vale per **tutti i timeout**: quelli dei tuoi moderatori, quelli delle protezioni automatiche di RaidProtect ([anti-spam](./anti-spam.mdx), [Automod](./automod.md), [HoneyPot](./honeypot.md), [ScamLens](./scam-images.md)…) e quelli dell'AutoMod di Discord. Per questo queste protezioni non propongono più Mute a parte: scegli un timeout, che oltre la soglia diventa un mute. Una protezione già impostata su Mute lo mantiene.
 :::
 
-### Riservatezza delle Sanzioni {#sanctions-privacy}
+### <BotIcon name="Key" />Riservatezza delle sanzioni {#sanctions-privacy}
 
-Configura il livello di riservatezza delle sanzioni per controllare le informazioni a cui i membri possono accedere riguardo alle **proprie sanzioni**, tramite il comando [`/mie-sanzioni`](./utilities.mdx#my-sanctions) o il pulsante **Consultare le mie sanzioni**.
+Scegli cosa possono vedere i membri delle **proprie sanzioni**, con il comando [`/mie-sanzioni`](./utilities.mdx#my-sanctions) o il pulsante **Consultare le mie sanzioni**.
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Moderazione**”.
-3. Clicca su “**Configurare**” accanto a “**Sanzioni**”.
-4. Clicca su “**Modifica**” accanto a “**Impostazioni di visibilità**”.
-5. Nella finestra, scegli il “**Livello d'accesso**” desiderato:
+<SettingsPath to={['Moderazione', 'Sanzioni', 'Impostazioni di visibilità', "Livello d'accesso"]} />
+
+Clicca su “**Modifica**”, poi scegli il “**Livello d'accesso**”:
 
 | **Livello**                          | **Descrizione**                                                                                     |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
@@ -324,97 +346,162 @@ Configura il livello di riservatezza delle sanzioni per controllare le informazi
 
 <SettingsModal name="sanctionsPrivacy" />
 
-:::note
-Qualunque sia il livello selezionato, **i moderatori conservano un accesso completo** alla cronologia delle sanzioni tramite gli strumenti di moderazione.
-:::
+Qualunque sia il livello, **i moderatori mantengono un accesso completo** alla cronologia delle sanzioni con gli strumenti di moderazione.
 
-### Mostrare i media {#show-medias}
+### <BotIcon name="Display" />Mostrare i media {#show-medias}
 
-Configura la visualizzazione dei media nei motivi delle sanzioni. Quando questa opzione è disattivata (predefinito), i link contenenti le seguenti estensioni vengono automaticamente rimossi dai motivi delle sanzioni quando vengono mostrati ai membri (tramite [`/mie-sanzioni`](./utilities.mdx#my-sanctions) o le notifiche delle sanzioni):
+Questa impostazione decide se i membri vedono i link a immagini e video nel motivo delle loro sanzioni, con [`/mie-sanzioni`](./utilities.mdx#my-sanctions) o nel messaggio privato ricevuto. È disattivata per impostazione predefinita: i link che contengono queste estensioni vengono allora tolti dal motivo mostrato.
 
 `png`, `jpg`, `jpeg`, `gif`, `webp`, `webm`, `mp4`
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Moderazione**”.
-3. Clicca su “**Configurare**” accanto a “**Sanzioni**”.
-4. Clicca su “**Modifica**” accanto a “**Impostazioni di visibilità**”.
-5. Spunta o togli la spunta a “**Mostra le immagini del motivo**”, poi conferma.
+<SettingsPath to={['Moderazione', 'Sanzioni', 'Impostazioni di visibilità']} />
 
-## ✨ Nomi delle sanzioni <span className="badge-premium">Premium</span> {#custom-names}
+Clicca su “**Modifica**”, spunta o deseleziona “**Mostra le immagini del motivo**”, poi conferma.
 
-Con la versione [Premium](/it/premium), puoi personalizzare il nome di ogni tipo di sanzione per adattarlo al vocabolario del tuo server. I nomi personalizzati sostituiscono i nomi predefiniti nei log, nelle ricerche e nei menu. Per ogni tipo, puoi configurare:
+## <BotIcon name="Warning" />Escalation delle sanzioni {#escalation}
 
-- **Nome**: sostituisci il nome predefinito con quello che preferisci, fino a 32 caratteri (es.: “Avvertimento” → “Cartellino Giallo”).
-- **Verbo**: definisci il verbo usato nei messaggi, fino a 32 caratteri (es.: “ammonito”). Se lasciato vuoto, viene usato il nome.
-- **Modalità DM**: scegli la formulazione del messaggio privato inviato al membro sanzionato:
-  - “Sei stato [verbo]” (predefinita)
-  - “Hai ricevuto un [nome]”
+Quando le sanzioni di un membro si accumulano, l'escalation applica la successiva al posto tuo. Per esempio: al 3° avvertimento, un timeout di un'ora, e al 5°, un timeout di un giorno. Ognuno di questi passaggi si chiama **soglia**.
 
-I tipi di sanzione personalizzabili sono: Bando, Softban, Sbando, Espulsione, Imprigionamento, Rilascio, Timeout, Untimeout, Mute, Unmute e Avvertimento.
+L'escalation è disattivata per impostazione predefinita. Per attivarla:
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Moderazione**”.
-3. Clicca su “**Configurare**” accanto a “**Sanzioni**”.
-4. Clicca sul pulsante “**Nomi delle sanzioni**”.
-5. Scegli il tipo di sanzione da personalizzare nel selettore, poi indica il nome, il verbo e la modalità DM nella finestra.
+<SettingsPath to={['Moderazione', 'Politiche di moderazione']} />
+
+RaidProtect propone già delle soglie: tienile, modificale o rimuovile. Clicca poi su “**Attivare**” accanto a “**Escalation delle sanzioni**”.
+
+<Settings start="policies" />
+
+### Impostare una soglia {#escalation-steps}
+
+Clicca su “**Aggiungi una soglia**”, oppure scegli una soglia nel menu “**Modifica o rimuovi una soglia**”.
+
+| Impostazione | Cosa scegli |
+| --- | --- |
+| “**Sanzione conteggiata**” | Avvertimento, timeout, mute o jail. |
+| “**Numero di sanzioni**” | Da 1 a 50. |
+| “**Sanzione applicata**” | Avvertimento, timeout, jail, espulsione, softban o bando, poi la sua durata se ne ha una. |
+| “**Periodo di conteggio**” | Quello del server, oppure un periodo proprio a questa soglia <PremiumTag /> |
+
+Non cambia nulla finché non clicchi su “**Salva**”.
+
+<Settings start="policiesStep" />
+
+:::info
+Per applicare un **mute**, scegli un timeout più lungo della tua [soglia di Mute](#mute-threshold): passa allora dal ruolo Mute. Una soglia che applica il Jail richiede un [ruolo Jail](#jail).
+:::
+
+### Le sanzioni che contano {#escalation-counted}
+
+RaidProtect conta le sanzioni date dal tuo team, da RaidProtect e dall'AutoMod durante il **periodo di conteggio**: 30 giorni per impostazione predefinita, da 7 giorni a 1 anno. Una sanzione arrivata al termine conta ancora.
+
+Non contano:
+
+- una sanzione revocata;
+- una sanzione applicata da una soglia;
+- le sanzioni date all'arrivo di un membro: [captcha](./captcha.md), [età minima dell'account](./onboarding.md#minage) e [Auto RaidMode](./raid-mode.md);
+- una sanzione estesa da un [account collegato](./alt-accounts.md).
+
+### Quando una soglia viene raggiunta {#escalation-reached}
+
+- Una soglia si applica **una sola volta**, quando il membro raggiunge esattamente quel numero di sanzioni. Oltre, tocca alla soglia successiva.
+- Se più soglie vengono raggiunte insieme, si applica solo la più pesante.
+- Una soglia non accorcia mai una sanzione in corso.
+- Il [log della sanzione](#logs) indica la soglia raggiunta e le sanzioni che vi hanno portato.
+
+### Limiti {#escalation-limits}
+
+| | Gratuito | <span className="badge-premium">Premium</span> |
+| --- | --- | --- |
+| **Soglie** | 3 | 10 |
+| **Periodo di conteggio** | Da 7 giorni a 1 anno, in un elenco | Anche il tuo, da 1 giorno a 2 anni |
+| **Periodo proprio per ogni soglia** | No | Sì |
+
+Se il tuo server perde il Premium, le soglie in eccesso e quelle con un periodo proprio restano salvate, ma non si applicano più.
+
+## <BotIcon name="Language" />Nomi delle sanzioni <span className="badge-premium">Premium</span> {#custom-names}
+
+<PremiumCard only compact>
+
+Adatta il nome di ogni tipo di sanzione al vocabolario del tuo server. I tuoi nomi sostituiscono i nomi predefiniti nei log, nelle ricerche e nei menu.
+
+<SettingsPath to={['Moderazione', 'Sanzioni', 'Nomi delle sanzioni']} />
+
+Scegli il tipo di sanzione nel selettore, poi compila la finestra:
+
+- **Nome**: il nome che preferisci, fino a 32 caratteri (per esempio “Avvertimento” → “Cartellino Giallo”).
+- **Verbo**: il verbo usato nei messaggi, fino a 32 caratteri (per esempio “ammonito”). Se lasciato vuoto, viene usato il nome.
+- **Modalità DM**: la formulazione del messaggio privato inviato al membro sanzionato, “Sei stato [verbo]” (predefinita) o “Hai ricevuto un [nome]”.
+
+Puoi personalizzare: Bando, Softban, Sbando, Espulsione, Imprigionamento, Rilascio, Timeout, Untimeout, Mute, Unmute e Avvertimento.
+
+Lascia i campi vuoti per ridare a un tipo di sanzione il suo nome predefinito. Il pulsante “**Reimposta tutto**” azzera tutti i nomi.
+
+I pulsanti “**Esportare**” e “**Importare**” salvano i tuoi nomi in un file JSON, poi li incollano di nuovo (campo “**Incolla il contenuto JSON**”), per esempio per riprenderli su un altro server.
+
+</PremiumCard>
 
 <Settings start="sanctionNames" />
 
-I pulsanti “**Esportare**” e “**Importare**” della schermata permettono di salvare i tuoi nomi in un file JSON e poi di incollarli di nuovo (campo “**Incolla il contenuto JSON**”), per esempio per riprenderli su un altro server.
+## <BotIcon name="Support" />Link di appello <span className="badge-premium">Premium</span> {#appeal}
 
-:::tip
-Lascia vuoti i campi per reimpostare un tipo di sanzione al suo nome predefinito. Il pulsante “**Reimposta tutto**” azzera tutti i nomi.
-:::
-
-## 📨 Link di appello <span className="badge-premium">Premium</span> {#appeal}
+<PremiumCard only compact>
 
 Il **link di appello** permette ai membri sanzionati di contestare la loro sanzione: un pulsante verso il tuo link viene aggiunto ai MP di tutte le sanzioni, tranne gli avvertimenti.
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Moderazione**”.
-3. Clicca su “**Configurare**” accanto a “**Sanzioni**”.
-4. Clicca sul pulsante “**Link di appello**”.
-5. Incolla il tuo link nella finestra, oppure svuota il campo per rimuoverlo.
+<SettingsPath to={['Moderazione', 'Sanzioni', 'Link di appello']} />
 
-Piattaforme accettate: Discord, Google Forms, appeal.gg, Appy, DraftBot e FlaviBot.
+Incolla il tuo link nella finestra, oppure svuota il campo per toglierlo.
 
-:::info
-Il pulsante “**Link di appello**” compare solo sui server [Premium](/it/premium).
-:::
+</PremiumCard>
 
-## 🔗 Doppi account {#alt}
+## <BotIcon name="User" />Doppi account {#alt}
 
-Con l'Identity Update (in fase di sperimentazione, già in beta), gli account che una stessa persona utilizza possono essere collegati con il comando `/alt`: bannarne uno banna gli altri, e ogni sanzione si estende al gruppo secondo le tue impostazioni. Tutto è spiegato nella pagina [Doppi account](./alt-accounts.md).
+<FeatureCard experiment icon="User" to="/docs/features/alt-accounts">
 
-## 📊 Log delle sanzioni {#logs}
+Con l'**Identity Update**, riservata ai server <PremiumTag />, collega gli account della stessa persona con `/alt`: bannare uno banna gli altri, e ogni sanzione si estende al gruppo secondo le tue impostazioni.
 
-Per una migliore organizzazione, puoi configurare un canale di log dedicato specificamente alle sanzioni, separato dai tuoi log generali.
+</FeatureCard>
+
+## <BotIcon name="Logs" />Log delle sanzioni {#logs}
+
+Ogni sanzione lascia una traccia nei tuoi log. Puoi riservare un canale ai log delle sanzioni, separato dai tuoi log generali.
 
 ![Screenshot di un log di sanzione](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs.webp)
 
 ### Configurare il canale di log delle sanzioni {#config-logs}
 
-1. Esegui il [comando `/settings`](../setup.md#settings).
-2. Apri la scheda “**Moderazione**”.
-3. Clicca su “**Configurare**” accanto a “**Sanzioni**”.
-4. Clicca su “**Modifica**” accanto a “**Log**”.
-5. Scegli il canale in cui verranno inviati i log delle sanzioni, oppure usa il pulsante “**Crearne uno per me**”.
+<SettingsPath to={['Moderazione', 'Sanzioni', 'Log']} />
 
-Ritrovi la stessa impostazione, con gli altri canali di log, nella schermata “**Log RaidProtect**” della scheda “**Utilità**” (vedi i [log di moderazione](./moderation.mdx#logs)). Senza canale dedicato, i log delle sanzioni vanno nel canale di log generale.
+Clicca su “**Modifica**”, poi scegli il canale, oppure usa il pulsante “**Crearne uno per me**”. Senza un canale dedicato, i log delle sanzioni vanno nel canale di log generale.
 
-:::note
-L'interruttore “**Log di moderazione passivi**” (attivato per impostazione predefinita) sceglie se RaidProtect registra anche le azioni effettuate senza passare dal bot (ban da Discord, AutoMod di Discord…).
-:::
+Ritrovi la stessa impostazione, con gli altri canali di log, nella schermata “**Log RaidProtect**” della scheda “**Utilità**” (vedi i [log di moderazione](./moderation.mdx#logs)). In questa schermata, l'interruttore “**Log di moderazione passivi**” (attivato per impostazione predefinita) sceglie se RaidProtect registra anche le azioni effettuate senza passare dal bot (ban da Discord, AutoMod di Discord…).
 
 ### Logica dei colori {#logs-color}
 
-![Configurazione dei log delle sanzioni](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs-color.webp)
+Il colore dell'icona indica il tipo di azione: rosso per una sanzione permanente, arancione per una sanzione temporanea, giallo per un'azione puntuale, verde per una sanzione revocata, viola per un'azione di massa.
 
-## 📦 Importare / Esportare delle sanzioni {#import-export}
+<SanctionColors />
 
-RaidProtect ti permette di importare o esportare la cronologia delle sanzioni del tuo server. I pulsanti “**Esportare**” e “**Importare**” della schermata Sanzioni ti indirizzano al nostro [server di supporto](https://raidprotect.bot/discord): contattaci indicando l'invito del tuo server e, per un'importazione, il o i bot di moderazione che utilizzavi.
+## <BotIcon name="Changelog" />Importare / Esportare delle sanzioni {#import-export}
+
+Puoi importare o esportare la cronologia delle sanzioni del tuo server, per esempio se usavi un altro bot di moderazione. I pulsanti “**Esportare**” e “**Importare**” della schermata Sanzioni ti indirizzano al nostro [server di supporto](https://raidprotect.bot/discord): contattaci indicando l'invito del tuo server e, per un'importazione, il o i bot di moderazione che usavi.
 
 ## Domande frequenti {#faq}
+
+### Come vedere la cronologia delle sanzioni di un membro su Discord?
+
+Usa `/sanctions search` con il membro nell'opzione `[user]`: tutte le sue sanzioni compaiono, con il loro motivo e il loro stato. Per una panoramica rapida con le sue ultime sanzioni e la nota del team, usa piuttosto [`/modview`](./moderation.mdx#modview).
+
+### Come eliminare un avvertimento (warn) su Discord?
+
+Recupera il suo ID con `/sanctions search`, poi avvia [`/sanctions delete`](#delete) con questo ID. L'eliminazione è definitiva e il suo motivo viene registrato nei log.
+
+### Come sanzionare automaticamente un membro dopo più avvertimenti?
+
+Attiva l'[escalation delle sanzioni](#escalation) e imposta una soglia: per esempio, un timeout di un'ora al 3° avvertimento. La sanzione si applica da sola quando il membro raggiunge questo numero. L'escalation è disattivata per impostazione predefinita.
+
+### La cronologia delle sanzioni è gratuita?
+
+Sì. La registrazione, la ricerca, la modifica e l'escalation fino a 3 soglie sono gratuite. Il [Premium](/premium) aggiunge i nomi di sanzioni personalizzati, il link di appello, l'eliminazione automatica degli inviti, più soglie e statistiche fino a 100.000 sanzioni.
 
 ### Perché il comando /jail non è disponibile?
 
@@ -430,4 +517,4 @@ Sì, se imposti la [riservatezza delle sanzioni](#sanctions-privacy) su un livel
 
 ### I messaggi bloccati dall'AutoMod di Discord contano come sanzioni?
 
-Sì, per impostazione predefinita: ogni messaggio bloccato crea un avvertimento silenzioso a nome di “**Discord Automod**”, tranne se la regola applica già un timeout o se il membro riceve nello stesso momento una sanzione più pesante. Puoi disattivare questo warn in `/settings`, scheda “**Moderazione**”, “**Sanzioni**”, “**Opzioni di sincronizzazione**”: “**Modifica**”, poi deseleziona “**Avvisare l'autore del messaggio bloccato**”. Questi avvertimenti vengono registrati nei log solo se i log di moderazione passivi sono attivati.
+Sì, per impostazione predefinita: ogni messaggio bloccato crea un avvertimento silenzioso a nome di “**Discord Automod**”, tranne se la regola applica già un timeout o se il membro riceve nello stesso momento una sanzione più pesante. Puoi disattivare questo avvertimento in `/settings`, scheda “**Moderazione**”, “**Sanzioni**”, “**Opzioni di sincronizzazione**”: “**Modifica**”, poi deseleziona “**Avvisa l'autore del messaggio bloccato**”. Questi avvertimenti vengono registrati solo se i log di moderazione passivi sono attivi.

@@ -9220,7 +9220,7 @@
     "message": "Mainittava rooli"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Estää linkin sisältävät viestit, paitsi sallittuihin verkkotunnuksiisi vievät. Valitsimen GIF lasketaan linkiksi: salli `tenor.com`, niin GIFit pääsevät läpi."
+    "message": "Estää linkin sisältävät viestit, paitsi sallittuihin verkkotunnuksiisi vievät ja valitut GIF-sivustot."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord estää jokaisen linkin sisältävän viestin, paitsi sallittuihin verkkotunnuksiisi vievät. Tämä on viestien ”Linkit”-sääntö."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "eilen 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 viikko"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 viikkoa"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 viikkoa"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 kuukausi"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 kuukautta"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 kuukautta"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 kuukautta"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 vuosi"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 tuntia"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 päivää"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 porrasta"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Moderointikäytännöt"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Mitä RaidProtect tekee, kun jäsenen rangaistuksia kertyy."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Rangaistusten eskalaatio"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Tiimin, RaidProtectin ja AutoModin rangaistukset lasketaan. Portaan itse antamia rangaistuksia ei lasketa."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Huomioimisaika"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Tämän ajan jälkeen rangaistusta ei enää lasketa. Peruttua rangaistustakaan ei lasketa."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Portaat"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Porras toteutuu kerran, kun jäsenen rangaistusten määrä saavuttaa sen luvun. Sen jälkeen vuoro siirtyy seuraavalle portaalle."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "RaidProtectin ehdottamat portaat: muokkaa tai poista niitä. Mikään ei toteudu, kun eskalaatio on pois käytöstä."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Lisää porras"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Muokkaa tai poista porras"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Kun jäsen saavuttaa tämän rangaistusmäärän huomioimisajan aikana, RaidProtect antaa hänelle tämän portaan rangaistuksen, vain kerran. Jos useampi porras täyttyy samaan aikaan, vain raskain toteutuu."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Laskettava rangaistustyyppi: tiimin, RaidProtectin tai AutoModin antama."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Kuinka monta näistä rangaistuksista jäsenen on saatava, jotta porras täyttyy."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Mitä RaidProtect tekee, kun porras täyttyy, sekä rangaistuksen kesto, jos sillä on sellainen."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Vain tämän ajan sisällä saadut rangaistukset lasketaan."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Palvelimen oma (1 kuukausi)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Enintään 1 tunnin. Sitä pidempi aikakatkaisu lasketaan mykistykseksi."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "Ja yli 1 tunnin kestävät aikakatkaisut, jotka toteutetaan Mykistysroolilla."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Tallenna"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Muokkaa porrasta"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Laskettava rangaistus"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Rangaistusten määrä"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Annettava rangaistus"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Rangaistuksen kesto"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Poista"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Yli 1 tunnin kestävä toteutetaan Mykistysroolilla"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Sallitut GIF- ja kuvasivustot"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "Discordissa valittu GIF on linkki jollekin näistä sivustoista: jos valinta puuttuu, GIF estetään."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Ei yhtään: GIFit estetään"
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Tervetuloa {user.mention} palvelimelle **{server.name}**! 🎉"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "Kutsut on suljettu, ja aallon tilit poistetaan palvelimelta. Poista se käytöstä komennolla"
+  },
+  "featureCard.experiment": {
+    "message": "Kokeilu"
+  },
+  "featureCard.cta": {
+    "message": "Katso ominaisuus"
+  },
+  "faq.expandAll": {
+    "message": "Avaa kaikki"
+  },
+  "command.permission": {
+    "message": "Vaadittu oikeus:"
+  },
+  "command.open": {
+    "message": "Napsauta nähdäksesi tiedot"
+  },
+  "sanctionColors.permanent": {
+    "message": "Pysyvä"
+  },
+  "sanctionColors.temporary": {
+    "message": "Väliaikainen"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Kertaluonteinen"
+  },
+  "sanctionColors.lifted": {
+    "message": "Poistettu seuraamus"
+  },
+  "sanctionColors.mass": {
+    "message": "Massatoimi"
+  },
+  "inBrief.title": {
+    "message": "Lyhyesti"
+  },
+  "mockup.v2.native.description": {
+    "message": "Kolme suodatinta, joita Discord soveltaa itse ennen viestin lähettämistä ja jotka määrität RaidProtectista. Discord sallii palvelimella vain yhden kutakin."
   }
 }

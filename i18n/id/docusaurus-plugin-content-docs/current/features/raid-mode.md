@@ -1,142 +1,158 @@
 ---
-title: Anti-raid
-description: "Mode raid RaidProtect langsung memblokir kedatangan massal di server Discord kamu, otomatis begitu gelombang mencurigakan terdeteksi."
+title: "Anti-raid Discord: lindungi server dari serangan raid"
+sidebar_label: Anti-raid
+description: "Anti-raid RaidProtect mendeteksi gelombang akun di server Discord kamu dan langsung memblokirnya. Pengaturan, perintah, dan pertanyaan umum."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
-
 import RaidModeMockup from '@site/src/components/DiscordMessage/mockups/raid-mode';
 
-{/* <RaidModeMockup /> : usang sejak 3.5.0 (menampilkan kick sebagai satu-satunya tindakan mode raid) */}
+[Raid Discord](/learn/discord-raid) adalah gelombang akun yang bergabung ke servermu dalam hitungan detik untuk spam atau melecehkan anggota. **Anti-raid** RaidProtect mengenali gelombang itu dan menghentikannya sendiri, bahkan saat tidak ada moderator yang online. Kamu memilih apa yang dilakukan bot pada pendatang: memblokir undangan, meng-kick mereka, atau mengirim mereka ke [captcha](./captcha.md).
 
-## Mode raid {#raid-mode}
+<RaidModeMockup />
 
-**Mode raid** RaidProtect adalah fitur darurat yang menangani pengguna baru yang mencoba bergabung ke servermu selama [gelombang kedatangan yang mencurigakan](/id/learn/discord-raid), paling lama 24 jam. Bot perlindungan kami mengaktifkannya sendiri begitu mendeteksi gelombang, dan kamu juga bisa memicunya secara manual. Kamu memilih apa yang kami lakukan pada para pendatang: memblokir undangan, meng-kick mereka, atau mengirim mereka ke [captcha](./captcha.md). Untuk menutup server bagi anggota baru dalam jangka panjang, gunakan [perintah `/joinlock`](./join-lock.mdx).
+<InBrief>
 
-### ❓ Bagaimana mode raid bekerja? {#working}
+- <BotIcon name="AntiraidWhite" />**Fungsinya:** menghentikan kedatangan massal akun, lalu membuka kembali server setelah gelombang berlalu.
+- <BotIcon name="Time" />**Secara default:** terpicu pada 10 kedatangan dalam 10 detik dan berlangsung 5 menit.
+- <BotIcon name="Settings" />**Pengaturannya di:** <SettingsPath to={['Kedatangan', 'Auto RaidMode']} />
 
-- **Deteksi:** **Auto RaidMode** mengaktifkan mode raid saat terlalu banyak pengguna bergabung ke servermu bersamaan. Secara default, ia terpicu pada 10 kedatangan dalam 10 detik.
-- **Reaksi:** selama mode raid, para pendatang ditangani sesuai [tindakan saat raid](#action) yang kamu pilih. Akun dari gelombang yang memicu mode ini juga ditangani: di-kick, atau dikembalikan ke balik captcha dengan tindakan captcha.
-- **Akhir:** mode raid mati sendiri setelah [durasi yang diatur](#duration), 5 menit secara default.
-- **Log:** sebuah pesan diposting di kanal log setiap kali mode diaktifkan dan dinonaktifkan.
-- **Sambutan:** [pesan selamat datang](./onboarding.md#welcome-message) diam selama gelombang, agar kanal sambutan tidak kebanjiran.
+</InBrief>
 
-:::warning
-Dengan tindakan "**Blokir undangan**" (default), fitur komunitas Discord wajib ada agar mode raid berfungsi. [Ikuti panduan kami untuk memeriksa apakah komunitas aktif di servermu.](../guides/community.md) Tindakan lain berfungsi tanpa komunitas.
-:::
+## <BotIcon name="AntiraidWhite" />Bagaimana cara kerja anti-raid? {#raid-mode}
 
-#### Aktivasi {#enable}
+<Anchor id="working" />Saat raid, akun datang lebih cepat daripada kemampuan moderator mem-ban. Karena itu RaidProtect tidak menanganinya satu per satu: ia mengubah server ke **mode raid**, yang bertindak pada semua kedatangan sekaligus.
 
-Pengguna dengan izin kick bisa mengaktifkan mode raid secara manual.
+1. **Mendeteksi gelombang.** **Auto RaidMode** menghitung kedatangan selama 10 detik. Jika melewati ambangmu, mode raid diaktifkan.
+2. **Memblokir pendatang.** Secara default, Discord menutup undangan. Kamu bisa memilih [tindakan lain](#action).
+3. **Menangani gelombang.** Akun yang sudah masuk di-kick, atau dikembalikan ke balik captcha jika kamu memilih tindakan captcha.
+4. **Membuka kembali server.** Mode raid berhenti setelah [durasi yang dipilih](#duration), maksimal 24 jam.
 
-Gunakan perintah: ```/raidmode [status] [duration]```
+Sebuah pesan di kanal log kamu mengumumkan setiap pengaktifan dan penonaktifan. [Pesan sambutan](./onboarding.md#welcome-message) dijeda selama itu, agar kanal penyambutan tidak penuh.
 
-- Tanpa opsi, perintah menampilkan status mode raid beserta tombol untuk mengaktifkan atau menonaktifkannya.
-- Ganti `[status]` dengan **True** untuk mengaktifkan, **False** untuk menonaktifkan.
-- Ganti `[duration]` dengan durasi yang diinginkan (misalnya `30m` atau `2h`, maksimal 24 jam). Tanpa durasi, kami memakai durasi Auto RaidMode.
-
-Sebuah pesan otomatis diposting di kanal log untuk menandai aktivasi. Mode raid manual menerapkan [tindakan](#action) yang sama dengan Auto RaidMode.
-
-#### Deaktivasi {#disable}
-
-Mode raid mati sendiri di akhir durasinya. Kamu juga bisa menghentikannya lebih awal dengan perintah `/raidmode`, setelah ancaman berlalu. 😇
-
-:::info
-Perintah `raidmode` [bisa dipakai dengan prefiks](../guides/prefix.md).
-:::
-
-### 🚨 Pengaturan mode raid otomatis {#config}
-
-Kalau servermu sering menerima banyak anggota baru sekaligus, sebaiknya ubah ambangnya untuk menghindari positif palsu. Semua pengaturan ada di satu layar.
+## <BotIcon name="Settings" />Mengatur anti-raid otomatis {#config}
 
 1. Jalankan [perintah `/settings`](../setup.md#settings).
 2. Buka tab "**Kedatangan**".
 3. Klik "**Atur**" di samping "**Auto RaidMode**".
+4. Aktifkan dengan sakelar di kanan atas.
 
-Sakelar di kanan atas layar mengaktifkan atau menonaktifkan Auto RaidMode. RaidProtect membutuhkan izin `MANAGE_GUILD`.
+Semua pengaturan di bawah ada di layar ini. RaidProtect butuh izin **Kelola Server**.
 
 <Settings start="antiraid" />
 
-#### Ambang jumlah anggota {#threshold}
+### Jumlah kedatangan {#threshold}
 
-1. Jalankan [perintah `/settings`](../setup.md#settings).
-2. Buka tab "**Kedatangan**".
-3. Klik "**Atur**" di samping "**Auto RaidMode**".
-4. Di "**Jumlah anggota / 10 detik**", pilih 10, 15, 20, atau 30 anggota, atau "**Nilai kustom**".
+<SettingsPath to={['Kedatangan', 'Auto RaidMode', 'Jumlah anggota / 10 detik']} />
 
-Ambang dihitung pada jendela 10 detik. Nilai default-nya adalah 10 anggota.
+Pilih 10, 15, 20, atau 30 anggota dalam 10 detik, atau “**Nilai kustom**”. Antara 10 dan 20 cocok untuk kebanyakan server. Jika di servermu sering banyak anggota datang bersamaan, naikkan angka ini: kalau tidak, sebuah pengumuman atau kemitraan saja bisa memicu mode raid padahal tidak ada raid (positif palsu).
 
-:::note
-Kami menyarankan nilai antara 10 dan 20 anggota dalam 10 detik agar sistem bekerja dengan baik.
-:::
+### Durasi {#duration}
 
-#### Durasi mode raid {#duration}
+<SettingsPath to={['Kedatangan', 'Auto RaidMode', 'Durasi sebelum dinonaktifkan']} />
 
-1. Jalankan [perintah `/settings`](../setup.md#settings).
-2. Buka tab "**Kedatangan**".
-3. Klik "**Atur**" di samping "**Auto RaidMode**".
-4. Di "**Durasi sebelum dinonaktifkan**", pilih 1, 2, 5, atau 10 menit, atau "**Nilai kustom**" dari 10 detik sampai 24 jam (misalnya `5m 30s`).
+Pilih 1, 2, 5, atau 10 menit, atau “**Nilai kustom**” dari 10 detik sampai 24 jam (misalnya `5m 30s`). Secara default, mode raid berlangsung 5 menit.
 
-Durasi default-nya adalah 5 menit.
+### Tindakan saat raid {#action}
 
-#### Tindakan saat raid {#action}
+<SettingsPath to={['Kedatangan', 'Auto RaidMode', 'Tindakan saat raid']} />
 
-1. Jalankan [perintah `/settings`](../setup.md#settings).
-2. Buka tab "**Kedatangan**".
-3. Klik "**Atur**" di samping "**Auto RaidMode**".
-4. Di "**Tindakan saat raid**", pilih tindakan yang diterapkan pada para pendatang.
-
-| Tindakan | Efek pada para pendatang | Ketersediaan |
+| Tindakan | Yang terjadi pada akun baru | Ketersediaan |
 |---|---|---|
-| "**Blokir undangan**" (default) | Discord menutup undangan server, tidak ada yang baru masuk. | Gratis, butuh komunitas |
-| "**Kick pendatang baru**" | Setiap pendatang di-kick dan menerima DM yang mengajaknya kembali setelah mode raid dinonaktifkan. | [Premium](/id/premium) |
-| "**Kirim ke captcha**" | Para pendatang melewati captcha, bukan di-kick. | Gratis, butuh captcha aktif |
-| "**Captcha dibekukan saat raid**" | Para pendatang menunggu di balik captcha dan menyelesaikannya setelah gelombang. | Gratis, butuh captcha aktif |
-
-:::tip
-Dengan tindakan captcha, atur [pemicu captcha](./captcha.md#trigger) ke **Otomatis**: captcha hanya diwajibkan saat raid, dan para pendatang langsung masuk di waktu lainnya.
-:::
-
-#### Mode kick <span className="badge-premium">Premium</span> {#kick-mode}
-
-Sakelar lama "**Mode kick**" kini menjadi tindakan "**Kick pendatang baru**" di [tindakan saat raid](#action). Tindakan ini tetap khusus server [**Premium**](/id/premium) dan berfungsi tanpa komunitas Discord. Kalau Premium berakhir, tindakannya kembali ke "**Blokir undangan**". Begitu juga, tindakan captcha yang captcha-nya tidak bisa dipakai akan jatuh ke mode normal (gelombang di-kick, lalu undangan diblokir), tidak pernah ke kick.
-
-#### Tutup DM otomatis {#close-dm}
-
-Kamu bisa mengatur **Auto RaidMode** agar **menutup DM server secara otomatis** begitu mode ini aktif. Ini menambah satu lapisan perlindungan selama raid: akun-akun baru tidak bisa lagi menghubungi anggotamu secara pribadi untuk me-[phishing](/id/learn/token-grabber) atau menipu mereka.
-
-1. Jalankan [perintah `/settings`](../setup.md#settings).
-2. Buka tab "**Kedatangan**".
-3. Klik "**Atur**" di samping "**Auto RaidMode**".
-4. Klik "**Aktifkan**" di samping "**Tutup DM**".
-
-Saat mode raid berakhir, DM kembali ke pengaturan sebelumnya.
-
-:::info
-Opsi ini hanya berlaku dengan tindakan "**Blokir undangan**", yang memakai tindakan keamanan Discord. Opsi ini melengkapi [Penutupan DM permanen](./dm-lock.mdx): tanpa penutupan permanen, DM hanya ditutup selama raid aktif.
-:::
-
-### 🎫 Bypass mode raid {#bypass-raid}
-
-Kamu menunggu anggota yang sah saat raid sedang berlangsung? Izinkan ia bergabung meski mode raid aktif:
-
-Gunakan perintah: ```/bypass raid [user]```
-
-Ganti `[user]` dengan [ID](../guides/id.mdx) yang diinginkan. Pengguna itu punya 10 menit untuk bergabung ke server tanpa di-kick oleh mode raid. Kamu juga bisa memakai perintah ini tanpa menyebut pengguna untuk melihat daftar pengguna bypass saat ini (maksimal 7 pengguna sekaligus).
+| “**Blokir undangan**” (default) | Discord menutup undangan server, tidak ada yang masuk. | Gratis, butuh komunitas |
+| “**Kick pendatang baru**” | Setiap pendatang di-kick, dengan pesan pribadi yang mengajaknya kembali setelah raid. | <PremiumTag /> |
+| “**Kirim ke captcha**” | Pendatang harus lolos captcha untuk masuk. | Gratis, butuh captcha aktif |
+| “**Captcha dibekukan saat raid**” | Pendatang menunggu gelombang berakhir sebelum mengerjakan captcha. | Gratis, butuh captcha aktif |
 
 :::warning
-Bypass mode raid hanya berlaku dengan tindakan "**Kick pendatang baru**": pengguna yang diblokir di level undangan tidak bisa di-bypass. Dengan tindakan captcha, gunakan [bypass captcha](./captcha.md#bypass).
+“**Blokir undangan**” membutuhkan fitur komunitas Discord. [Pastikan komunitas aktif di servermu.](../guides/community.md) Tindakan lain berfungsi tanpanya.
+
+Jika kamu memilih tindakan captcha padahal captcha tidak bisa dipakai, RaidProtect meng-kick gelombang itu lalu memblokir undangan.
 :::
 
-## Usia minimum {#minage}
+:::tip
+Dengan tindakan captcha, atur [pemicu captcha](./captcha.md#trigger) ke **Otomatis**: anggota barumu hanya mengerjakannya saat raid.
+:::
 
-Usia minimum akun punya bagiannya sendiri di halaman [Kedatangan dan sambutan](./onboarding.md#minage): pengaturan usia akun, pilihan tindakan (kick, jail sampai usia yang disyaratkan, penahanan saat masuk), dan bypass.
+#### Kick pendatang baru <span className="badge-premium">Premium</span> {#kick-mode}
 
-### 🎂 Bypass usia minimum akun {#bypass-minage}
+<PremiumCard only compact>
 
-Gunakan perintah ```/bypass minage [user]```, yang dijelaskan di [bypass usia minimum](./onboarding.md#bypass-minage).
+Tindakan “**Kick pendatang baru**” berfungsi tanpa komunitas Discord. Tindakan ini menggantikan sakelar lama “**Mode kick**”. Jika Premium berakhir, tindakan kembali ke “**Blokir undangan**”.
+
+</PremiumCard>
+
+### Tutup DM saat raid {#close-dm}
+
+<SettingsPath to={['Kedatangan', 'Auto RaidMode', 'Tutup DM']} />
+
+Perusuh raid sering memanfaatkan kesempatan untuk mengirim [penipuan](/learn/token-grabber) dan phishing ke anggotamu lewat pesan pribadi. Dengan opsi ini, DM antaranggota server ditutup begitu Auto RaidMode aktif, dan kembali ke pengaturan sebelumnya saat selesai.
+
+Opsi ini hanya berlaku dengan tindakan “**Blokir undangan**”. Untuk menutup DM secara permanen, gunakan [Penutupan DM](./dm-lock.mdx).
+
+## <BotIcon name="Alert" />Mengaktifkan atau menghentikan mode raid secara manual {#enable}
+
+Melihat raid mulai di bawah ambang, atau menunggu serangan? Jangan tunggu deteksi.
+
+<Command name="/raidmode [status] [duration]" />
+
+- **Tanpa opsi**, perintah menampilkan status mode raid, dengan tombol untuk mengaktifkan atau menghentikannya.
+- <Anchor id="disable" />**`[status]`**: `True` untuk mengaktifkan, `False` untuk menghentikan.
+- **`[duration]`**: misalnya `30m` atau `2h`, maksimal 24 jam. Tanpa durasi, durasi Auto RaidMode yang berlaku.
+
+Mode raid manual menerapkan [tindakan](#action) yang sama dengan Auto RaidMode. Perintah ini juga [bisa dipakai lewat prefiks](../guides/prefix.md).
+
+Untuk menutup server bagi anggota baru lebih dari 24 jam, gunakan [Join lock](./join-lock.mdx) dengan `/joinlock`.
+
+## <BotIcon name="User" />Mengizinkan anggota masuk saat raid {#bypass-raid}
+
+Menunggu orang yang kamu percaya? Beri dia 10 menit untuk bergabung ke server tanpa di-kick.
+
+<Command name="/bypass raid [user]" />
+
+Ganti `[user]` dengan [ID](../guides/id.mdx)-nya. Tanpa pengguna, perintah menampilkan daftar anggota yang diizinkan, maksimal 7 sekaligus.
+
+:::warning
+Perintah ini hanya berguna dengan tindakan “**Kick pendatang baru**”. Jika undangan diblokir, Discord tidak mengizinkan siapa pun masuk. Dengan tindakan captcha, gunakan [bypass captcha](./captcha.md#bypass).
+:::
+
+## <BotIcon name="Calendar" />Menolak akun yang terlalu baru {#minage}
+
+Raid sering memakai akun yang dibuat di hari yang sama. Kamu bisa menolaknya sepanjang tahun, bukan hanya saat ada gelombang.
+
+<FeatureCard icon="Calendar" title="Usia minimum akun" to="/docs/features/onboarding#minage">
+
+Pilih usia yang disyaratkan dan apa yang terjadi pada akun yang terlalu muda: di-kick, dikarantina sampai usia yang disyaratkan, atau menunggu di balik captcha.
+
+</FeatureCard>
+
+### Mengizinkan akun baru {#bypass-minage}
+
+<Command name="/bypass minage [user]" />
+
+Semuanya dijelaskan di [bypass usia minimum](./onboarding.md#bypass-minage).
 
 ## Pertanyaan yang sering diajukan {#faq}
+
+### Server Discord saya kena raid, apa yang harus dilakukan?
+
+Segera aktifkan mode raid dengan `/raidmode` untuk menghentikan kedatangan. Jika perusuh yang sudah masuk melakukan spam, kunci kanal yang diserang dengan [`/lock`](./channel-lock.md), atau naikkan [DISCON](./discon.md) ke level 1 untuk mencabut izin menulis dari `@everyone`. Setelah tenang, ban akun yang tersisa dan perbaiki kanal atau peran yang terdampak dengan [backup](./backup.md).
+
+### Bagaimana cara melindungi server Discord dari raid?
+
+Aktifkan Auto RaidMode, wajibkan [usia minimum akun](./onboarding.md#minage), dan tambahkan [captcha](./captcha.md) di pintu masuk. [Anti-spam](./anti-spam.mdx) menangani pesan dari mereka yang tetap lolos.
+
+### Apakah anti-raid RaidProtect gratis?
+
+Ya. Deteksi otomatis, perintah `/raidmode`, pemblokiran undangan, dan kedua tindakan captcha gratis. Hanya tindakan “**Kick pendatang baru**” yang khusus server [Premium](/premium).
+
+### Mode raid aktif padahal tidak ada raid, bagaimana menghindarinya?
+
+Banyak anggota datang bersamaan, misalnya setelah sebuah pengumuman. Hentikan dengan `/raidmode`, lalu naikkan [jumlah kedatangan](#threshold) di pengaturan Auto RaidMode.
+
+### Apa bedanya anti-raid dan anti-spam?
+
+Anti-raid memantau **kedatangan**: ia menghentikan gelombang akun yang bergabung ke server. [Anti-spam](./anti-spam.mdx) memantau **pesan**: ia memberi sanksi kepada anggota yang mengirim terlalu banyak.
 
 ### Apakah mode raid aktif otomatis?
 
@@ -144,7 +160,7 @@ Ya. Secara default, kami mengaktifkan mode raid begitu 10 pengguna bergabung ke 
 
 ### Apa yang dilakukan mode raid pada pendatang baru?
 
-Itu tergantung tindakan yang dipilih: memblokir undangan (default), meng-kick pendatang ([Premium](/id/premium)), mengirim mereka ke captcha, atau membuat mereka menunggu di balik captcha yang dibekukan sampai gelombang berakhir.
+Itu tergantung tindakan yang dipilih: memblokir undangan (default), meng-kick pendatang ([Premium](/premium)), mengirim mereka ke captcha, atau membuat mereka menunggu di balik captcha yang dibekukan sampai gelombang berakhir.
 
 ### Bagaimana cara mengaktifkan mode raid secara manual?
 
@@ -152,7 +168,7 @@ Pengguna dengan izin kick menjalankan perintah `/raidmode`. Sebuah pesan lalu di
 
 ### Apakah mode raid mati sendiri?
 
-Ya. Ia mati setelah durasi yang dipilih di `/raidmode`, atau kalau tidak ada, setelah durasi Auto RaidMode (5 menit secara default, maksimal 24 jam). Kamu bisa menghentikannya lebih awal dengan perintah yang sama.
+Ya. Mode ini berhenti setelah durasi yang dipilih di `/raidmode`, atau jika tidak ada, setelah durasi Auto RaidMode (5 menit secara default, maksimal 24 jam). Kamu bisa menghentikannya lebih awal dengan perintah yang sama.
 
 ### Apakah komunitas Discord harus diaktifkan?
 
@@ -160,4 +176,4 @@ Hanya untuk tindakan "**Blokir undangan**", yang memakai penutupan undangan Disc
 
 ### Bisakah anggota yang sah dibiarkan bergabung saat raid?
 
-Bisa, dengan perintah `/bypass raid [user]` saat tindakannya "**Kick pendatang baru**": anggota itu punya 10 menit untuk bergabung tanpa di-kick (maksimal 7 pengguna bypass sekaligus). Dengan tindakan captcha, gunakan `/bypass captcha [user]`.
+Ya, dengan perintah `/bypass raid [pengguna]` saat tindakannya “**Kick pendatang baru**”: anggota itu punya 10 menit untuk bergabung tanpa di-kick (maksimal 7 pengguna bypass sekaligus). Dengan tindakan captcha, gunakan `/bypass captcha [pengguna]`.

@@ -1,19 +1,31 @@
 ---
-title: Saapujat ja vastaanotto
-description: "RaidProtectin vastaanotto toivottaa uudet jäsenet tervetulleiksi Discord-palvelimellesi, antaa heille roolit ja suodattaa liian uudet tilit."
+title: "Discordin tervetuloviesti ja automaattiset roolit"
+sidebar_label: Saapuvat ja tervetuloviesti
+description: "Toivota uudet jäsenet tervetulleiksi Discord-palvelimellesi viestillä ja kortilla, anna heille automaattinen rooli ja suodata uudet tilit pois."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtectin **vastaanotto** huolehtii Discord-palvelimesi uusista jäsenistä heti heidän saapuessaan: **tervetuloviesti** ja heidän nimellään varustettu kortti, **automaattiset roolit** sekä **tilin vähimmäisikä**, joka pitää loitolla tilit, jotka on luotu tilaisuutta varten ja joita käytetään usein [raideissa](/fi/learn/discord-raid). Nämä kolme asetusta löytyvät komennon `/settings` välilehdeltä ”**Saapuvat**” [captchan](./captcha.md) ja [Auto RaidModen](./raid-mode.md) vierestä.
+Uuden jäsenen pitää tuntea itsensä odotetuksi Discord-palvelimellasi ja saada oikea rooli, ilman että kenenkään tiimistäsi tarvitsee huolehtia siitä. RaidProtect lähettää hänelle **tervetuloviestin**, jossa on hänen nimellään oleva kortti, ja antaa hänelle **automaattiset roolit**. Se valvoo myös lisättyjä **botteja** ja pitää loitolla **tilit, jotka on luotu tätä tilaisuutta varten** ja joita käytetään usein [raideissa](/learn/discord-raid).
 
-## ❓ Miten tämä toimii? {#working}
+<InBrief>
 
-Kun käyttäjä liittyy palvelimellesi, [raid-tila](./raid-mode.md#action), [tilin vähimmäisikä](#minage) ja sen jälkeen [captcha](./captcha.md) ovat voimassa ennen hänen hyväksymistään. Hyväksymisen jälkeen hän saa [automaattiset roolinsa](#autorole) ja [tervetuloviestinsä](#welcome-message).
+- <BotIcon name="User" />**Mihin sitä käytetään:** toivottamaan jokainen uusi jäsen tervetulleeksi, antamaan hänelle roolit ja hylkäämään liian uudet tilit.
+- <BotIcon name="Time" />**Oletuksena:** tervetuloviestiä ei lähetetä, ennen kuin olet valinnut kanavan.
+- <BotIcon name="Settings" />**Mistä sen asetukset löytyvät:** <SettingsPath to={['Saapuvat']} />, [captchan](./captcha.md) ja [Auto RaidModen](./raid-mode.md) vierestä.
 
-## 👋 Tervetuloviesti {#welcome-message}
+</InBrief>
 
-Tervetuloviesti lähetetään valitsemallesi kanavalle, kun jäsen hyväksytään palvelimelle. Siinä on jokaiselle jäsenelle luotu **tervetulokortti** (hänen avatarinsa, ”Tervetuloa palvelimelle” ja palvelimen nimi sekä hänen jäsennumeronsa ilman botteja), ja sitä edeltää kirjoittamasi teksti, jos olet kirjoittanut sellaisen. Bottien tunnistamiseen RaidProtect tarvitsee oikeuden **Hallinnoi palvelinta**: ilman sitä tervetuloviestin näkymä varoittaa sinua, ja kortin numero sekä `{server.human_count}` laskevat myös botit.
+## <BotIcon name="User" />Mitä tapahtuu, kun jäsen saapuu? {#working}
+
+RaidProtect tarkistaa ensin tilin ja toivottaa sitten tervetulleeksi. Hylätty tili ei siis saa automaattista roolia eikä tervetuloviestiä.
+
+1. **Se valvoo saapumista.** [Raid-tila](./raid-mode.md#action), [tilin vähimmäisikä](#minage) ja sitten [captcha](./captcha.md) toimivat, jos ne ovat käytössä.
+2. **Se toivottaa jäsenen tervetulleeksi.** Kun jäsen on hyväksytty, hän saa [automaattiset roolinsa](#autorole) ja [tervetuloviestinsä](#welcome-message).
+
+## <BotIcon name="ChannelText" />Tervetuloviesti {#welcome-message}
+
+Tervetuloviesti lähetetään valitsemallesi kanavalle, kun jäsen hyväksytään palvelimelle. Siinä on kirjoittamasi teksti, jos olet kirjoittanut sellaisen, ja jokaiselle jäsenelle luotu **tervetulokortti**: hänen avatarinsa, ”Tervetuloa palvelimelle” ja palvelimen nimi sekä hänen jäsennumeronsa, botteja lukuun ottamatta.
 
 <Settings start="welcome" />
 
@@ -24,25 +36,25 @@ Tervetuloviesti lähetetään valitsemallesi kanavalle, kun jäsen hyväksytää
 3. Napsauta ”**Määritä**” kohdan ”**Tervetuloviesti**” vieressä.
 4. Valitse kohdassa ”**Tervetulokanava**” tekstikanava, jolle viesti lähetetään. Kanavan valitseminen ottaa viestin käyttöön.
 
-Painike ”**Poista kanava**”, joka näkyy valitsimen alla, kun kanava on valittu, poistaa kanavan: viestiä ei silloin enää julkaista julkisesti, vain [captchan Activityn](./captcha.md#activity) tervetulokortti pysyy käytössä.
+Tervetulokanava ei voi olla captchan, jailin, HoneyPotin eikä DISCONin kanava. Jos kanava poistetaan, asetus tyhjennetään.
 
 Näkymän oikeassa yläkulmassa oleva kytkin ottaa tervetuloviestin käyttöön tai poistaa sen käytöstä. Viestin esikatselu näkyy näkymän alla ja päivittyy jokaisen muutoksen jälkeen.
 
+Painike ”**Poista kanava**”, joka näkyy valitsimen alla, kun kanava on valittu, poistaa kanavan: viestiä ei silloin enää julkaista julkisesti, vain [captchan Activityn](./captcha.md#activity) tervetulokortti pysyy käytössä.
+
 :::info
-Tervetulokanava ei voi olla captchan, jailin, HoneyPotin eikä DISCONin kanava. Jos kanava poistetaan, asetus tyhjennetään.
+Bottien tunnistamiseen RaidProtect tarvitsee oikeuden **Hallinnoi palvelinta**. Ilman sitä tervetuloviestin näkymä varoittaa siitä, ja kortin numero sekä `{server.human_count}` laskevat myös botit.
 :::
 
 ### Teksti ja muuttujat {#welcome-text}
 
-1. Anna [komento `/settings`](../setup.md#settings).
-2. Avaa välilehti ”**Saapuvat**”.
-3. Napsauta ”**Määritä**” kohdan ”**Tervetuloviesti**” vieressä.
-4. Napsauta kohdassa ”**Viestin sisältö**” ”**Teksti**”.
-5. Kirjoita viestisi kenttään ”**Viesti 1**” (enintään 400 merkkiä viestiä kohden) ja vahvista. Jätä kaikki kentät tyhjiksi, jos haluat lähettää vain kortin: viesti lähtee silloin ilman tekstiä, ja kortti ja [painikkeet](#welcome-buttons) näkyvät yksin ilman värillistä palkkia.
+<SettingsPath to={['Saapuvat', 'Tervetuloviesti', 'Viestin sisältö', 'Teksti']} />
+
+Kirjoita viestisi kohtaan ”**Viesti 1**” (enintään 400 merkkiä viestiä kohti) ja vahvista. Jätä kaikki kentät tyhjiksi, jos haluat lähettää vain kortin: viesti lähtee silloin ilman tekstiä, ja kortti sekä [painikkeet](#welcome-buttons) näkyvät yksinään ilman värillistä palkkia.
 
 <SettingsModal name="welcomeText" />
 
-**Useita satunnaisesti valittavia viestejä:** täytä myös ”**Viesti 2**” vaihdellaksesi vastaanottoa. Jokainen saapuja saa yhden täytetyistä viesteistä satunnaisesti, ja näkymän esikatselu näyttää ensimmäisen. Ilmaisversiossa viestejä on 2 ja [Premiumilla](/fi/premium) 4 (”**Viesti 3 (Premium)**” ja ”**Viesti 4 (Premium)**”).
+**Useita satunnaisesti valittavia viestejä:** täytä myös ”**Viesti 2**” vaihdellaksesi vastaanottoa. Jokainen saapuja saa yhden täytetyistä viesteistä satunnaisesti, ja näkymän esikatselu näyttää ensimmäisen. Ilmaisversiossa viestejä on 2 ja [Premiumilla](/premium) 4 (”**Viesti 3 (Premium)**” ja ”**Viesti 4 (Premium)**”).
 
 Niin kauan kuin et ole koskaan asettanut tekstiä, viesti käyttää oletustekstiä ”Tervetuloa `{user.mention}` palvelimelle **`{server.name}`**! 🎉” palvelimen kielellä. Voit käyttää seuraavia muuttujia:
 
@@ -64,106 +76,124 @@ Niin kauan kuin et ole koskaan asettanut tekstiä, viesti käyttää oletustekst
 
 ### Ulkoasu {#welcome-look}
 
-Painike ”**Ulkoasu**” kohdassa ”**Viestin sisältö**” avaa ikkunan, jossa on kaksi asetusta:
+<SettingsPath to={['Saapuvat', 'Tervetuloviesti', 'Viestin sisältö', 'Ulkoasu']} />
+
+”**Ulkoasu**”-painike avaa ikkunan, jossa on kaksi asetusta:
 
 <SettingsModal name="welcomeLook" />
 
 | Asetus | Vaihtoehdot |
 |---|---|
 | ”**Viestin muoto**” | ”**Embed**” *(oletus)*: perinteinen muoto, teksti ja kortti embedissä. ”**Components V2**”: teksti, kortti ja painikkeet yhdessä lohkossa Discordin uudella ulkoasulla. |
-| ”**Kortin tausta**” | ”**RaidProtect**” *(oletus)*: RaidProtectin liukuväri. ”**Yksivärinen vaalea**” tai ”**Yksivärinen tumma**”: yksivärinen tausta ilman liukuväriä. ”**Mukautettu väri**” (**Premium**): valitsemasi väri värinvalitsimella ”**Taustaväri (premium)**”. |
+| ”**Kortin tausta**” | ”**RaidProtect**” *(oletus)*: RaidProtectin liukuväri. ”**Yksivärinen vaalea**” tai ”**Yksivärinen tumma**”: yksivärinen tausta ilman liukuväriä. ”**Mukautettu väri**” (<PremiumTag />): valitsemasi väri värinvalitsimella ”**Taustaväri (premium)**”. |
 
 Ilman Premiumia mukautettua väriä ei tallenneta, mutta muut valintasi tallennetaan.
 
 ### Asetukset {#welcome-mention}
 
+<SettingsPath to={['Saapuvat', 'Tervetuloviesti', 'Asetukset']} />
+
 Rivi ”**Asetukset**” tiivistää viestin asetukset. Napsauta ”**Säädä**” muuttaaksesi niitä ikkunassa:
 
 <SettingsModal name="welcomeOptions" />
 
-- ”**Mainitse jäsen**”, oletuksena valittu: maininta ilmoittaa jäsenelle, kun hänen tervetuloviestinsä julkaistaan. Se mainitsee vain saapujat, ei koskaan @everyone-ryhmää eikä rooleja.
-- ”**Poista tervetuloviesti, jos jäsen lähtee pian**”, oletuksena ei valittu: jos jäsen poistuu palvelimelta 30 minuutin kuluessa (24 tunnin kuluessa [Premiumilla](/fi/premium)), hänen tervetuloviestinsä poistetaan. Ryhmänä tapahtuvat poistumiset, esimerkiksi raidin jälkeen, käsitellään yhdessä.
+- ”**Mainitse jäsen**”, oletuksena valittu: maininta ilmoittaa jäsenelle, kun hänen tervetuloviestinsä julkaistaan. Se mainitsee vain saapujat, ei koskaan `@everyone`-ryhmää eikä rooleja.
+- ”**Poista tervetuloviesti, jos jäsen lähtee pian**”, oletuksena ei valittu: jos jäsen poistuu palvelimelta 30 minuutin kuluessa (24 tunnin kuluessa [Premiumilla](/premium)), hänen tervetuloviestinsä poistetaan. Ryhmänä tapahtuvat poistumiset, esimerkiksi raidin jälkeen, käsitellään yhdessä.
 
 ### Painikkeet {#welcome-buttons}
 
-Voit lisätä viestin alle painikkeita, jotka johtavat palvelimen kanavalle, esimerkiksi ”Lue säännöt”.
+<SettingsPath to={['Saapuvat', 'Tervetuloviesti', 'Hallinnoi painikkeita']} />
 
-1. Anna [komento `/settings`](../setup.md#settings).
-2. Avaa välilehti ”**Saapuvat**”.
-3. Napsauta ”**Määritä**” kohdan ”**Tervetuloviesti**” vieressä.
-4. Valitse kohdassa ”**Hallinnoi painikkeita**” ”**Lisää painike**”.
-5. Anna painikkeelle nimi, valitse linkitettävä kanava ja halutessasi **emoji**: tavallinen emoji tai tämän palvelimen emoji (`<:nimi:tunnus>`, `:nimi:` tai sen tunnus). Virheellinen emoji ei estä tallennusta: painike luodaan ilman emojia.
+Viestin alle voi lisätä painikkeita, jotka johtavat palvelimen kanavalle, esimerkiksi ”Lue säännöt”. Valitse ”**Lisää painike**”, anna sille nimi ja valitse kanava, johon se linkittää.
+
+Voit antaa sille myös **emojin**: tavallisen emojin tai tämän palvelimen emojin (`<:nimi:id>`, `:nimi:` tai sen tunnus). Virheellinen emoji ei estä tallennusta: painike luodaan ilman emojia.
 
 Painikkeen muokkaamiseksi tai poistamiseksi valitse se samasta luettelosta.
 
 Jos palvelimellasi on palvelinopas (Server Guide), jossa on toimintoja, ”**Hallinnoi painikkeita**” tarjoaa myös vaihtoehdon ”**Lisää palvelinoppaasta**” (”Käyttää palvelinoppaasi toimintoja”). Ikkuna ”**Palvelinoppaan painikkeet**” luettelee oppaan toiminnot: jokaisesta valitusta toiminnosta tulee painike sen kanavalle, toiminnon otsikolla ja emojilla. Jo olemassa oleva painike samalle kanavalle korvataan. Kokonaismäärä pysyy alla olevassa rajassa: sen ylittyessä mitään ei tallenneta, ja viesti ilmoittaa enimmäismäärän.
 
-**Rajat:** 2 painiketta ilmaisversiossa, 4 painiketta [premium](/fi/premium)-versiossa. Jos Premium päättyy, vain kaksi ensimmäistä painiketta jää näkyviin.
+**Rajat:** 2 painiketta ilmaisversiossa, 4 painiketta [premium](/premium)-versiossa. Jos Premium päättyy, vain kaksi ensimmäistä painiketta jää näkyviin.
 
 ### Väri <span className="badge-premium">Premium</span> {#welcome-color}
 
-[Premiumilla](/fi/premium) napsauta kohdassa ”**Viestin sisältö**” ”**Väri**” valitaksesi viestin vasemmalla puolella olevan palkin värin: luettelosta RaidProtectin väri tai mikä tahansa väri värinvalitsimella ”**Mukautettu väri**”. Jos muutat sitä, se korvaa luettelon värin. Ilman valintaa viesti käyttää botin lempinimen väriä, jos olet [mukauttanut](/fi/premium) sen, muuten oletusväriä. Tervetulokortti saa saman värisävyn.
+<PremiumCard only compact>
+
+Anna tervetuloviestille oma värisi: vasemman reunan palkki ja kortti saavat saman sävyn.
+
+Napsauta kohdassa ”**Viestin sisältö**” kohtaa ”**Väri**” ja ota väri luettelosta tai valitse omasi kohdasta ”**Mukautettu väri**”.
+
+Jos et valitse mitään, viesti saa [mukautetun bottisi](/premium) värin tai muuten oletusvärin.
+
+</PremiumCard>
 
 ### Tulva ja raidit {#welcome-raid}
 
 - **Ryhmittely:** kun monta jäsentä saapuu samaan aikaan, saapumiset ryhmitellään, jotta kanava ei täyty.
 - **Tauko raidin aikana:** niin kauan kuin RaidProtectin [raid-tila](./raid-mode.md) tai [Join lock](./join-lock.mdx) on käytössä, tervetuloviestejä ei lähetetä.
 
-## 🏷️ Automaattiset roolit {#autorole}
+## <BotIcon name="Role" />Automaattiset roolit {#autorole}
 
 Automaattiset roolit annetaan jokaiselle uudelle jäsenelle heti saapumisen yhteydessä tai [captchan](./captcha.md) läpäisyn jälkeen, jos se on käytössä. Ne korvaavat captchan entisen automaattisen roolin, jonka asetus on siirretty automaattisesti.
 
-1. Anna [komento `/settings`](../setup.md#settings).
-2. Avaa välilehti ”**Saapuvat**”.
-3. Napsauta ”**Määritä**” kohdan ”**Automaattiset roolit**” vieressä.
-4. Valitse yksi tai useampi rooli.
+<SettingsPath to={['Saapuvat', 'Automaattiset roolit']} />
 
-Poistaaksesi kaikki automaattiset roolit napsauta ”**Palauta**”.
+Valitse yksi tai useampi rooli. Poistaaksesi kaikki automaattiset roolit napsauta ”**Palauta**”.
 
 <Settings start="autorole" />
 
-**Rajat:** 3 roolia ilmaisversiossa, 10 roolia [premium](/fi/premium)-versiossa.
+**Rajat:** 3 roolia ilmaisversiossa, 10 roolia [premium](/premium)-versiossa.
+
+**Valitse roolit ilman oikeuksia:** saapuessa annettu rooli ei saisi antaa mitään valtaa. RaidProtect hylkää:
+
+- integraation hallinnoimat roolit;
+- roolit, jotka ovat sen tai sinun oman roolisi yläpuolella;
+- roolit, jotka antavat moderointioikeuden;
+- captchan vahvistamattoman roolin.
+
+Se varoittaa, jos valittu rooli saa oikeuksia myöhemmin. Kun valitulla roolilla on hylättyjä oikeuksia, virheruudussa on painike ”**Poista nämä oikeudet**” (”**Korjaa @rooli**”, jos rooleja on useita), joka poistaa ne puolestasi. Ehdot ovat samat kuin [Tagirooleilla](./tag-role.md): oikeus **Hallinnoi rooleja**, korkeammalla oleva rooli eikä oikeutta, jota sinulla ei itselläsi ole.
 
 :::warning
-Valitse roolit ilman oikeuksia: saapuessa annettavan roolin ei pitäisi antaa mitään valtaa. RaidProtect hylkää integraation hallinnoimat roolit, roolit, jotka ovat sen oman tai sinun roolisi yläpuolella, roolit, jotka antavat moderointioikeuden, sekä captchan vahvistamattoman roolin. Se varoittaa sinua, jos valittu rooli saa myöhemmin oikeuksia. Kun valitulla roolilla on kiellettyjä oikeuksia, virheilmoituksessa on painike ”**Poista nämä oikeudet**” (”**Korjaa @rooli**”, jos rooleja on useita), joka poistaa ne puolestasi samoilla ehdoilla kuin [tagiroolin](./tag-role.md) kohdalla: oikeus **Hallinnoi rooleja**, korkeammalla oleva rooli, eikä oikeutta, jota sinulla itselläsi ei ole.
-:::
-:::info
 Jos palvelimesi käyttää automaattiseen rooliinsa toista bottia, se saattaa antaa roolin ennen captchaa. Korvaa se RaidProtectin automaattisilla rooleilla.
 :::
 
-## 🤖 Bottien saapuminen {#bots}
+## <BotIcon name="Bots" />Bottien saapuminen {#bots}
 
-Tämä on RaidProtectin **antibot**: se valvoo palvelimellesi liittyviä botteja.
+RaidProtectin **antibot** valvoo palvelimellesi liittyviä botteja.
 
-1. Anna [komento `/settings`](../setup.md#settings).
-2. Avaa välilehti ”**Saapuvat**”.
-3. Napsauta ”**Määritä**” kohdan ”**Botit**” vieressä.
+<SettingsPath to={['Saapuvat', 'Botit']} />
 
-- **Bottien roolit**: annetaan jokaiselle botille heti saapuessa **[automaattisten roolien](#autorole) sijaan**. Jos roolia ei ole valittu, botit saavat automaattiset roolit. **Rajat:** 1 rooli ilmaisversiossa, 15 [Premiumilla](/fi/premium).
-- **Poista luvattomat botit**: jokainen lisätty botti poistetaan palvelimelta, ellei sitä ole [sallittu](#bypass-bot) etukäteen. Oletuksena pois käytöstä.
-- **Bottien saapumisen hallinta**: kuka voi ottaa poiston käyttöön tai pois käytöstä ja sallia botin komennolla `/bypass bot`: ”**Vain omistaja**”, ”**Todennetut ylläpitäjät**” (Ylläpitäjä-oikeus ja palvelimella avoin [Authentication Manager](./authentication-manager.mdx) -istunto) tai ”**Ylläpitäjät**” (Ylläpitäjä-oikeus riittää). Palvelimen omistaja voi aina, ja vain hän muuttaa tätä asetusta. Oletus: vain omistaja palvelimilla, joilla RaidProtect oli jo, todennetut ylläpitäjät uusilla.
+- **Bottien roolit:** annetaan jokaiselle botille heti saapuessa [automaattisten roolien](#autorole) **sijaan**. Ilman valittua roolia botit saavat automaattiset roolit. **Rajat:** 1 rooli ilmaisversiossa, 15 [Premiumilla](/premium).
+- **Poista luvattomat botit:** jokainen lisätty botti poistetaan, ellei sitä ole [sallittu](#bypass-bot) etukäteen. Oletuksena pois käytöstä.
+- **Bottien saapumisen hallinta:** kuka voi ottaa poiston käyttöön tai pois käytöstä ja sallia botin komennolla `/bypass bot`.
 
-RaidProtect hylkää integraation hallinnoimat roolit, roolit, jotka ovat sen oman tai sinun roolisi yläpuolella, sekä roolit, jotka antavat oikeuden **Ylläpitäjä**. Rooli, jolla on moderointioikeus, hyväksytään varoituksen kanssa: varaa se luotettaville boteille.
+| Bottien saapumisen hallinta | Kuka sen voi tehdä |
+|---|---|
+| ”**Vain omistaja**” | Palvelimen omistaja. |
+| ”**Todennetut ylläpitäjät**” | Jäsenet, joilla on Ylläpitäjä-oikeus ja avoin [Authentication Manager](./authentication-manager.mdx) -istunto palvelimella. |
+| ”**Ylläpitäjät**” | Jäsenet, joilla on Ylläpitäjä-oikeus, ilman istuntoa. |
+
+Oletuksena se on vain omistaja palvelimilla, joilla RaidProtect oli jo, ja todennetut ylläpitäjät uusilla. Palvelimen omistaja voi sen aina, ja vain hän muuttaa tätä asetusta.
+
+Bottien rooleiksi RaidProtect hylkää integraation hallinnoimat roolit, sen tai sinun oman roolisi yläpuolella olevat roolit sekä roolit, jotka antavat oikeuden **Ylläpitäjä**. Moderointioikeuden sisältävä rooli hyväksytään varoituksella: varaa se luotettaville boteille.
 
 ### Botin salliminen {#bypass-bot}
 
-Käytä komentoa: ```/bypass bot [bot]```
+<Command name="/bypass bot [bot]" />
 
-Korvaa `[bot]` sallittavalla botilla: se voi liittyä palvelimelle **kerran** seuraavien 10 minuutin aikana ilman, että se poistetaan. Ilman bottia komento luettelee tällä hetkellä sallitut botit. Jokainen lupa kirjataan lokeihisi.
+Tämä komento noudattaa [bottien saapumisen hallintaa](#bots): oletuksena sinun on oltava palvelimen omistaja tai todennettu ylläpitäjä. Korvaa `[bot]` sallittavalla botilla: se voi liittyä palvelimelle **kerran** seuraavan 10 minuutin aikana ilman, että se poistetaan. Ilman bottia komento luettelee tällä hetkellä sallitut botit. Jokainen lupa kirjataan lokeihisi.
 
 :::info
 RaidProtect tarvitsee oikeuden ”**Poista jäseniä palvelimelta**” ja botin roolin yläpuolella olevan roolin poistaakseen botin. Muuten loki kertoo siitä ja botti jää.
 :::
 
-## 🎂 Tilin vähimmäisikä {#minage}
+## <BotIcon name="Calendar" />Tilin vähimmäisikä {#minage}
 
-Turvallisuuden parantamiseksi voit vaatia uusien jäsenten Discord-tileille vähimmäisiän. Juuri ennen raidia luodut tilit eivät pääse sisään. Suodatin koskee jokaista saapumista.
+Raideissa käytetään usein juuri ennen luotuja tilejä. Vaadi uusien jäsenten Discord-tileiltä vähimmäisikä: liian uudet tilit poistetaan tai pidätetään. Suodatin koskee jokaista saapumista, ei vain raidin aikana.
 
-1. Anna [komento `/settings`](../setup.md#settings).
-2. Avaa välilehti ”**Saapuvat**”.
-3. Napsauta ”**Määritä**” kohdan ”**Tilin vähimmäisikä**” vieressä.
-4. Valitse kohdassa ”**Tilin vähimmäisikä**” 2 tuntia, 12 tuntia, 1 päivä tai 2 päivää tai ”**Mukautettu arvo**” (esimerkiksi `0v 3d 1h`, enintään 10 vuotta).
-5. Valitse kohdassa ”**Toiminto**”, mitä liian uusille tileille tapahtuu.
+<SettingsPath to={['Saapuvat', 'Tilin vähimmäisikä']} />
+
+1. Valitse kohdassa ”**Tilin vähimmäisikä**” 2 tuntia, 12 tuntia, 1 päivä tai 2 päivää tai ”**Mukautettu arvo**” (esimerkiksi `0y 3d 1h`, enintään 10 vuotta).
+2. Valitse kohdassa ”**Toiminto**”, mitä liian uusille tileille tapahtuu.
 
 Poistaaksesi suodattimen käytöstä napsauta ”**Palauta**”. RaidProtect tarvitsee oikeuden `KICK_MEMBERS`.
 
@@ -179,18 +209,40 @@ Poistaaksesi suodattimen käytöstä napsauta ”**Palauta**”. RaidProtect tar
 
 Tili saa yksityisviestin päivästä, jolloin sillä on pääsy palvelimelle. Poistot, karanteenit ja porttikiellot kirjataan lokikanavalle.
 
-:::info
-- ”**Karanteeni vaadittuun ikään asti**” vaatii jail-roolin, joka määritetään välilehdellä ”**Moderointi**” > ”**Rangaistukset**”. Ilman sitä RaidProtect ehdottaa sen määrittämistä tai vaihtoehtoa ”**Porttikielto vaadittuun ikään asti**”: tili poistuu palvelimelta ja sen porttikielto puretaan automaattisesti oikeana päivänä.
+Kaksi toimintoa vaatii toisen asetuksen:
+
+- ”**Karanteeni vaadittuun ikään asti**” vaatii Jail-roolin, joka määritetään välilehdellä ”**Moderointi**” > ”**Rangaistukset**”. Ilman sitä RaidProtect ehdottaa sen määrittämistä tai valitsemaan sen sijaan ”**Porttikielto vaadittuun ikään asti**”: tili poistuu palvelimelta ja sen porttikielto poistuu automaattisesti oikeana päivänä.
 - ”**Pidätä sisäänkäynnillä**” vaatii käytössä olevan [captchan](./captcha.md).
-:::
 
-### 🎫 Vähimmäisiän ohitus {#bypass-minage}
+### Liian uuden tilin salliminen {#bypass-minage}
 
-Käytä komentoa: ```/bypass minage [user]```
+<Command name="/bypass minage [user]" />
 
-Korvaa `[user]` halutulla [tunnuksella](../guides/id.mdx): hänellä on 10 minuuttia aikaa liittyä palvelimelle ilman, että vaadittu ikä estää häntä. Voit myös käyttää komentoa määrittämättä käyttäjää nähdäksesi ohituksen saaneiden käyttäjien nykyisen luettelon. Komento purkaa myös liian uuden tilin karanteenin. `/unjail` ei pura sitä: se kertoo, mitä komentoa on käytettävä.
+Korvaa `[user]` jäsenen [tunnuksella](../guides/id.mdx): hänellä on 10 minuuttia aikaa liittyä palvelimelle, ilman että vaadittu ikä estää häntä. Ilman käyttäjää komento näyttää tällä hetkellä sallittujen käyttäjien luettelon.
+
+Komento poistaa myös liian uuden tilin karanteenin. `/unjail` ei poista sitä: se kertoo, mitä komentoa on käytettävä.
 
 ## Usein kysytyt kysymykset {#faq}
+
+### Miten Discordiin saa tervetuloviestin?
+
+RaidProtectilla anna `/settings`, avaa välilehti ”**Saapuvat**” ja napsauta ”**Määritä**” kohdan ”**Tervetuloviesti**” vieressä. Valitse kanava: viesti otetaan käyttöön oletustekstillä ja jäsenen nimellä olevalla kortilla. Voit sitten muuttaa [tekstiä](#welcome-text), [ulkoasua](#welcome-look) ja [painikkeita](#welcome-buttons).
+
+### Miten Discordissa annetaan rooli automaattisesti uusille jäsenille?
+
+Avaa `/settings`-komennossa välilehti ”**Saapuvat**”, napsauta ”**Määritä**” kohdan ”**Automaattiset roolit**” vieressä ja valitse roolit. Jokainen uusi jäsen saa ne heti saapuessaan tai [captchan](./captcha.md) läpäistyään, jos se on käytössä.
+
+### Miksi tervetuloviestiä ei lähetetä?
+
+Tarkista, että kytkin on päällä ja että kanava on valittu: jos kanava on poistettu, asetus tyhjennetään. Captchan kanssa viesti lähtee vasta captchan läpäisyn jälkeen. Se on myös tauolla raidin tai [Join lockin](./join-lock.mdx) aikana.
+
+### Miten estän bottien lisäämisen Discord-palvelimelle?
+
+Ota käyttöön ”**Poista luvattomat botit**” [bottien saapumisen](#bots) asetuksissa: jokainen lisätty botti poistetaan, ellet ole sallinut sitä ennen komennolla `/bypass bot [botti]`.
+
+### Onko tervetuloviesti ilmainen?
+
+Kyllä, kortin, 2 satunnaisesti valittavan viestin ja 2 painikkeen kanssa. [Premium](/premium) nostaa määrän 4 viestiin ja 4 painikkeeseen sekä lisää viestin värin ja mukautetun värin kortin taustalle.
 
 ### Milloin tervetuloviesti lähetetään?
 

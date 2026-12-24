@@ -1,72 +1,73 @@
 ---
-title: Kvarovi
-description: "Imate problem s RaidProtectom? Ovdje pronađite rješenja za najčešće kvarove kako biste svoj bot vratili u red."
+title: "RaidProtect ne radi: što učiniti?"
+sidebar_label: Kvarovi
+description: "Pogreška naredbe, antispam ne reagira, captcha zaobiđena: rješenja za najčešće probleme RaidProtecta na Discordu."
 ---
 
-Imate problem s RaidProtectom? Rješenje se sigurno nalazi ovdje.
+RaidProtect prikazuje pogrešku, ne sankcionira spamera ili pušta članove bez captche? Ova stranica okuplja najčešće probleme na Discord poslužitelju i način njihova rješavanja.
 
-Ponekad se dogodi da sve ne radi kako treba. Ovo su **najčešći problemi** na koje možete naići i način na koji ih riješiti. 🤗 
+Prvo provjerite dvije stvari, korisne u većini slučajeva u nastavku:
+- RaidProtect ima dopuštenje **Administrator**;
+- njegova je uloga na razini administratorskih uloga. Zaslon [„**Hijerarhija**”](../setup.md#hierarchy) u `/settings` navodi uloge koje su iznad njega.
 
-Ako ova stranica ne daje odgovor na problem koji imate, [**slobodno se obratite našoj podršci**](https://raidprotect.bot/discord), koja će vam rado pomoći!
+Ako vašeg problema nema na ovoj stranici ili rješenje nije dovoljno, [obratite se našoj podršci](https://raidprotect.bot/discord).
 
 ## Bot prikazuje pogrešku kad izvršim naredbu {#commands}
 
-Ako se naredba ne izvrši uspješno, **RaidProtect može prikazati pogrešku** umjesto očekivanog rezultata. U većini slučajeva poruka sadrži uputu, ali može biti i općenitija. Evo kako riješiti taj problem u većini slučajeva. 🧐 
+Poruka o pogrešci često kaže što nije u redu, ali može biti i općenitija. Pokušajte ovim redom:
 
-- **Učinite što je navedeno.** Neke pogreške jasno objašnjavaju problem. Ako bot od vas traži da nešto učinite, učinite to.
+1. **Slijedite što piše.** Ako bot od vas traži da nešto učinite, učinite to.
+2. **Provjerite parametre naredbe.** U [popisu naredbi](../commands.mdx) pogledajte kako se piše. Uglate zagrade (`[]`) ne treba tipkati.
+3. **Provjerite dopuštenja bota**: dopuštenje **Administrator** i ulogu na razini administratorskih uloga.
+4. **Ponovite naredbu.** Problem može biti prolazan.
 
-- **Provjerite parametre naredbe.** Moguće je da je naredba jednostavno pogrešno napisana, pogledajte u pomoći kako se koristi. Ne zaboravite da se uglate zagrade ([]) ne upisuju.
-
-- **Provjerite dopuštenja bota.** Bot mora imati dopuštenje **Administrator** i biti na razini administratora u redoslijedu uloga.
-
-- **Ponovno pokušajte naredbu.** Ponekad se problem riješi sam od sebe, a da se ne zna zašto.
-
-Ako i dalje dobivate pogrešku unatoč tim savjetima, [obratite se našoj podršci](https://raidprotect.bot/discord) kako bismo vam mogli pomoći. 🤝 
+Pogreška ostaje? [Obratite se našoj podršci](https://raidprotect.bot/discord).
 
 ## Kanal zapisnika bota nije se sam izradio {#logs}
 
-Kako bi vas obavijestio o radnjama koje poduzima, RaidProtectu je potreban kanal zapisnika. Taj se kanal automatski izrađuje kad se bot prvi put pridruži, ali ponekad se nijedan kanal ne izradi. Evo kako to ispraviti. ⚙️ 
+RaidProtect vas o svojim radnjama obavještava u kanalu zapisnika. Izrađuje ga kad prvi put uđe na vaš poslužitelj. Ako kanal ne postoji:
 
-- **Provjerite je li bot doista Administrator.** Za ispravan rad bota potrebno mu je dati dopuštenje Administrator. Ako to nije učinjeno, otvorite postavke uloga i dodijelite to dopuštenje ulozi RaidProtect. Preostaje vam ručno inicijalizirati bota kako bi sve radilo (vidi odmah ispod)!
+1. **Dodijelite botu dopuštenje Administrator.** Otvorite postavke uloga svog poslužitelja i dodijelite ga ulozi RaidProtect.
+2. **Ponovno pokrenite instalaciju** [naredbom `/setup`](../setup.md#install): uz nju se izrađuje i kanal zapisnika.
+3. **Sami odaberite kanal** ako ništa ne pomaže: <SettingsPath to={['Alati', 'Zapisnici RaidProtecta']} />, gumb „**Postavi**”.
 
-- **Provjerite je li bot ispravno inicijaliziran.** To se normalno radi automatski, ali inicijalizaciju možete prisiliti [naredbom `/setup`](../setup.md#install). Kanal zapisnika trebao bi se izraditi automatski.
-
-- **Ručno odredite kanal.** Ako ništa ne pomaže, bez panike, kanal zapisnika možete odabrati sami! Pokrenite [naredbu `/settings`](../setup.md#settings), otvorite karticu „**Alati**“, a zatim kliknite „**Podesi**“ pored „**Zapisnici RaidProtecta**“. Tamo možete odabrati opći kanal i, ako želite, jedan kanal posvećen moderaciji i drugi captchi: ako ih ostavite praznima, ta se dva vraćaju na opći kanal.
+Na tom zaslonu birate opći kanal i, po želji, kanal za moderiranje i još jedan za captchu. Ako ih ostavite praznima, ta dva koriste opći kanal.
 
 ## Korisnik je slao spam, ali ga bot nije sankcionirao {#anti-spam}
 
-[Anti-spam](../features/anti-spam.mdx) jedna je od glavnih RaidProtectovih funkcija i može biti neugodno ako ne radi. No budite mirni, većinu vremena nije riječ ni o čemu ozbiljnom. 😇 
+Počnite simulacijom. Na zaslonu „**Poruke**” [antispama](../features/anti-spam.mdx) kliknite „**Simuliraj**”. Za zadanog člana, kanal i vrstu spama RaidProtect vam kaže bi li se antispam aktivirao, a ako ne, zašto (modul isključen, kanal ili uloga zanemareni, član iznad bota…). [Naredba `/feedback`](../features/utilities.mdx#feedback) nudi istu dijagnostiku kad prijavljujete grešku antispama.
 
-- **Ako anti-spam traži da se spam prekine**, ali ne sankcionira, to je najvjerojatnije zbog nedostatka dopuštenja. Sjetite se, bot mora imati dopuštenje Administrator i biti na razini administratora u redoslijedu uloga. Zaslon [„**Hijerarhija**“](../setup.md#hierarchy) u `/settings` navodi uloge postavljene iznad njega.
+Mogući uzroci:
 
-- **Provjerite podešavanje anti-spama.** Glupo je, ali neki zaboravljaju da su zanemarili neki kanal. Kanal čiji naziv sadrži „spam“ također se uvijek zanemaruje.
+- **Bot traži prestanak spama, ali ne sankcionira.** Vjerojatno mu nedostaje dopuštenje: mora biti Administrator, s ulogom na razini administratorskih uloga. Zaslon [„**Hijerarhija**”](../setup.md#hierarchy) u `/settings` navodi uloge koje su iznad njega.
+- **Kanal je zanemaren.** Provjerite zanemarene kanale u postavkama antispama. Kanal čije ime sadrži „spam” također se zanemaruje dok je prekidač „**Zanemari kanale „spam“**” [uključen](../features/anti-spam.mdx#ignore).
+- **Spamer je član osoblja.** Članovi s dopuštenjem Administrator, Upravljanje poslužiteljem ili Upravljanje porukama zanemaruju se dok sami niste zanemarili nijednu ulogu ni člana. Ako antispam testirate na vlastitom poslužitelju, možda vas neće otkriti.
+- **Spam je prekratak.** Antispam reagira na količinu poruka, a ne na jednu poruku.
+- **Sankcija je isključena.** Provjerite sankciju dotičnog [okidača](../features/anti-spam.mdx#triggers).
 
-- **Pokrenite simulaciju.** Na zaslonu „**Poruke**“ anti-spama gumb „**Simuliraj**“ za zadanog člana, kanal i vrstu spama kaže bi li se anti-spam aktivirao, a ako ne, zašto (modul isključen, kanal ili uloga zanemareni, član iznad bota…). [Naredba `/feedback`](../features/utilities.mdx#feedback) nudi tu dijagnostiku i kad prijavljujete bug anti-spama.
-
-- **Provjerite dopuštenja pošiljatelja spama.** Članovi osoblja (Administrator, Upravljanje poslužiteljem, Upravljanje porukama) zanemaruju se sve dok sami niste zanemarili nijednu ulogu ni člana. Ako anti-spam testirate na vlastitom poslužitelju, može vas stoga ne otkriti.
-
-- **Je li spam dovoljno dug?** Anti-spam reagira na količinu poruka, a ne na izoliranu poruku. Ne budite prenagljeni i provjerite da sankcija odgovarajućeg [okidača](../features/anti-spam.mdx#triggers) nije isključena.
-
-Ako se unatoč tome spam i dalje ne otkriva, [obratite nam se na našem poslužitelju podrške](https://raidprotect.bot/discord) i priložite **snimku zaslona problema**.
+Ako se spam i dalje ne otkriva, [obratite nam se na našem poslužitelju podrške](https://raidprotect.bot/discord) uz **snimku zaslona problema**.
 
 ## Korisnici ulaze na poslužitelj bez prolaska captche {#captcha}
 
-Taj je problem relativno čest, ali ovisi o **podešavanju vašeg poslužitelja**. Pogledajmo kako ga ispraviti. 🏥 
+Uzrok se najčešće nalazi u **postavkama vašeg poslužitelja**:
 
-- **Imate li automatsku ulogu?** Ako ste podesili bota (koji nije RaidProtect) da novim pridošlicama na vašem poslužitelju daje ulogu, to može ometati captchu. Zamijenite ga [RaidProtectovim automatskim ulogama](../features/onboarding.md#autorole), koje se daju nakon uspješne captche.
+- **Je li captcha uključena?** To je neobavezna značajka. Uključite je u <SettingsPath to={['Dolasci', 'Captcha']} />, slijedeći [stranicu o captchi](../features/captcha.md#config).
+- **Koji je njezin okidač?** Na „**Automatsko**” captcha se primjenjuje samo tijekom raida ili na visokoj razini [DISCON](../features/discon.md): ostalo vrijeme pridošlice ulaze izravno. Odaberite „**Uvijek**” da svaka pridošlica prolazi captchu.
+- **Dodjeljuje li neki drugi bot ulogu pri dolasku?** Ta uloga može otvoriti vaše kanale prije captche. Zamijenite je [automatskim ulogama RaidProtecta](../features/onboarding.md#autorole), koje se dodjeljuju nakon uspješne captche.
+- **Zaobilazi li je neka uloga ili kanal?** Zaslon captche prijavljuje kanale koje uloga provjere još vidi i uloge koje daju pristup poslužitelju bez prolaska captche, uz gumb za ispravak.
 
-- **Jeste li uključili captchu?** To je neobavezna funkcija: uključite je na kartici „**Dolasci**“ u [`/settings`](../setup.md#settings). Za više informacija pogledajte [stranicu posvećenu captchi](../features/captcha.md#config).
-
-- **Kako je podešeno pokretanje?** Kad je „**Automatsko**“, captcha se primjenjuje samo tijekom raida ili visoke razine [DISCON-a](../features/discon.md): ostalo vrijeme pridošlice ulaze izravno. Odaberite „**Uvijek**“ da svaka pridošlica prolazi captchu.
-
-- **Zaobilazi li je neka uloga ili kanal?** Zaslon captche navodi kanale koje uloga provjere još vidi i uloge koje daju pristup poslužitelju bez prolaska captche, s gumbom za ispravak.
+Kanal za provjeru se ne prikazuje novim članovima? Slijedite vodič [Discord onboarding i captcha](./onboarding.md).
 
 ## Naredba /snipe ne pronalazi nijednu poruku {#snipe}
 
-[Naredba `/snipe`](../features/moderation.mdx#snipe) čita poruke koje RaidProtect drži u memoriji 30 minuta (24 sata uz [Premium](/hr/premium)). Bez aktivnog anti-spama ili prijava to je predmemoriranje prema zadanim postavkama isključeno: uključite „**Predmemorija poruka**“ na kartici „**Alati**“ u [`/settings`](../setup.md#settings). Mogu se pronaći samo poruke izbrisane nakon što je uključeno.
+[Naredba `/snipe`](../features/moderation.mdx#snipe) čita poruke koje RaidProtect drži u memoriji 30 minuta (24 sata na [Premiumu](/premium)). Bez aktivnog antispama ili prijava prema zadanim se postavkama ništa ne čuva.
+
+Uključite „**Predmemorija poruka**” u <SettingsPath to={['Alati', 'Predmemorija poruka']} />. Mogu se pronaći samo poruke izbrisane nakon uključivanja.
 
 ## Korisnici i dalje mogu govoriti kad zaključam kanal {#lock}
 
-Naredba za zaključavanje djeluje čarobno, ali ima i svoje slabosti. Kao što je [navedeno u ovoj dokumentaciji](../features/channel-lock.md#lock), naredba **djeluje samo na ulogu @everyone**. To znači da ako u kanalu koji želite zaključati neka uloga izričito ima dopuštenje za govor, moći će govoriti unatoč tome. Slika govori više od tisuću riječi, pa evo kako to izgleda u praksi. 🔍 
+[Naredba `/lock`](../features/channel-lock.md#lock) **djeluje samo na ulogu `@everyone`**. Ako neka druga uloga ima izričito dopuštenje pisanja u tom kanalu, njezini članovi i dalje mogu govoriti.
+
+U dopuštenjima kanala za tu ulogu vratite „**Slanje poruka**” na kosu crtu (/) umjesto zelene kvačice:
 
 ![Snimka zaslona podešavanja zaključavanja kanala](../../../../en/docusaurus-plugin-content-docs/current/assets/lock-channel-messages-raidprotect.png)

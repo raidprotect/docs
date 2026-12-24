@@ -1,36 +1,55 @@
 ---
-title: Dolandırıcılık görselleri
-description: "RaidProtect'in dolandırıcılık karşıtı koruması ScamLens, Discord sunucunuzdaki dolandırıcılık görsellerini otomatik olarak algılar ve siler. Varsayılan olarak etkin, yapılandırma gerektirmez."
+title: "Discord anti-scam: dolandırıcılık görsellerini engelleyin"
+sidebar_label: Dolandırıcılık görselleri
+description: "RaidProtect'in anti-scam'i ScamLens, Discord sunucunuzdaki dolandırıcılık görsellerini siler ve ele geçirilmiş hesapları cezalandırır. Varsayılan olarak açık."
 ---
 
 import AntiScamMockup from '@site/src/components/DiscordMessage/mockups/anti-scam';
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect sunucunuzu **dolandırıcılık görsellerine** (kripto dolandırıcılıkları, sahte çekilişler, sahte kumarhane promosyonları) karşı otomatik olarak korur. Bu korumanın adı **ScamLens**'tir: gönderilen görselleri analiz eder, bilinen dolandırıcılıkları siler ve mesajın kaynağı olan hesaba (çoğunlukla bir [ele geçirilmiş hesap](/tr/learn/token-grabber)) yaptırım uygular.
+Discord sunucunuzdaki bir üye aniden sahte bir çekiliş ya da bir kumarhane promosyonu paylaşır: çoğu zaman dolandırıcılık yayan [ele geçirilmiş bir hesaptır](/learn/token-grabber). RaidProtect'in anti-scam'i **ScamLens**, paylaşılan görselleri analiz eder, bilinen **dolandırıcılık görsellerini** siler ve onları gönderen hesabı cezalandırır.
 
 <AntiScamMockup />
 
-:::tip Yapılandırma gerekmez
-ScamLens, **RaidProtect sunucunuza geldiği anda varsayılan olarak etkinleşir**. Hiçbir şey yapılandırmadan hemen korunursunuz.
-:::
+<InBrief>
 
-## ❓ Nasıl çalışır? {#working}
+- <BotIcon name="ScamLens" />**Ne işe yarar:** dolandırıcılık görsellerini (kripto, sahte çekilişler, sahte kumarhane promosyonları) bir üye tuzağa düşmeden kaldırır.
+- <BotIcon name="Time" />**Varsayılan:** RaidProtect sunucunuza geldiği anda etkindir, hiçbir şey ayarlamanız gerekmez.
+- <BotIcon name="Settings" />**Nereden ayarlanır:** <SettingsPath to={['Koruma', 'Automod', 'Görseller']} />
 
-ScamLens, gönderilen her görseli bilinen dolandırıcılıklarla karşılaştırır; bir mesaj düzenlenerek eklenen görseller de buna dahildir: bunlar yeni bir mesajınkiler gibi analiz edilir. Mesajların metni bir dolandırıcılığı tanımak için kullanılmaz. Yalnızca düzenlenmiş bir dolandırıcılık mesajının kopyalarını bulmak için kullanılır: aynı yazarın başka kanallarda gönderdiği aynı metin, onunla birlikte silinir.
+</InBrief>
 
-Bulunan eşleşmeye göre:
+## <BotIcon name="ScamLens" />Nasıl çalışır? {#working}
 
-- **Kesin eşleşme**: mesaj hemen **silinir** ve yazarına **yaptırım uygulanır**. Yaptırım logu etkilenen kanalı belirtir.
-- **Belirsiz eşleşme**: mesaj **önlem olarak** silinir, yaptırım uygulanmaz. Bir üyenin bu şekilde silinen mesajları tek bir **olay** oluşturur ve tek bir moderasyon logunda anlatılır: log, ilk mesajdan bir dakika sonra gönderilir (üyeye bu arada yaptırım uygulandıysa daha erken), ardından her yeni mesajda tamamlanır (etkilenen kanallar, spoiler olarak gizlenmiş görseller). “**Yaptırım uygula**” ve “**Yok say**” düğmeleri ekibinizin karar vermesini sağlar; bunun için `Üyeleri Geçici Olarak Sustur` izni gerekir. ScamLens dolandırıcılığı son mesajdan sonraki 15 dakika içinde doğrularsa yaptırım kendiliğinden uygulanır ve loga not edilir.
-- **Daha sonra doğrulanan dolandırıcılık**: RaidProtect mesajı siler ama kendiliğinden yaptırım uygulamaz. Moderasyon loglarınızdaki bir kart, öngörülen yaptırımı “**Yaptırım uygula**” ve “**Yok say**” düğmeleriyle gösterir. Karar vermek için `Üyeleri Geçici Olarak Sustur` izni gerekir. Gönderimden 24 saat sonra hiçbir kart gönderilmez.
+ScamLens paylaşılan her görseli bilinen dolandırıcılıklarla karşılaştırır. Bir mesaj düzenlenerek eklenen görseller, yeni bir mesajınki gibi analiz edilir.
 
-Yaptırım gerekçesi “Dolandırıcılık (Kripto Görselleri) tespit edildi” olur. [Premium](/tr/premium) bir sunucuda yaptırım uygulanan üye ayrıca özel mesaj alır.
+Sonrası sonuca bağlıdır:
+
+| Sonuç | Mesaj | Yazar |
+|---|---|---|
+| **Kesin eşleşme** | Hemen silinir | Cezalandırılır. Yaptırım logu etkilenen kanalı belirtir. |
+| **Belirsiz eşleşme** | Önlem olarak silinir | Hemen yaptırım yok: [ekibiniz karar verir](#incident). |
+| **Sonradan doğrulanan dolandırıcılık** | O anda silinir | Otomatik yaptırım yok: [ekibiniz karar verir](#confirmed-later). |
+
+Yaptırım gerekçesi “Dolandırıcılık (Kripto Görselleri) tespit edildi”dir. <PremiumTag /> bir sunucuda, cezalandırılan üye ayrıca bir özel mesaj alır.
+
+Mesajların metni bir dolandırıcılığı tanımak için kullanılmaz. Yalnızca düzenlenmiş bir dolandırıcılık mesajının kopyalarını bulmaya yarar: aynı yazarın başka kanallarda paylaştığı aynı metin onunla birlikte silinir.
 
 ScamLens yalnızca **görsellerle** ilgilenir. Diğer spam türleri [Anti-spam](./anti-spam.mdx) ve [HoneyPot](./honeypot.md) tarafından yönetilir.
 
-## 🔧 ScamLens'i yapılandırma {#config}
+### Belirsiz eşleşme {#incident}
 
-ScamLens, “**Koruma**” sekmesindeki **Automod** modülünde, “**Görsel filtresi**” ekranında ayarlanır.
+Aynı üyenin önlem olarak silinen mesajları, tek bir moderasyon logunda anlatılan bir **olay** oluşturur. İlk mesajdan bir dakika sonra gönderilir, üye bu arada cezalandırılmadıysa. Ardından her yeni mesajla tamamlanır: etkilenen kanallar, spoiler ile gizlenen görseller.
+
+Logdaki “**Yaptırım uygula**” ve “**Yok say**” düğmeleri kararı ekibinize bırakır; `Üyeleri Geçici Olarak Sustur` izni gerekir. ScamLens son mesajdan sonraki 15 dakika içinde dolandırıcılığı doğrularsa yaptırım kendiliğinden uygulanır ve logda belirtilir.
+
+### Sonradan doğrulanan dolandırıcılık {#confirmed-later}
+
+RaidProtect mesajı siler ama kendiliğinden yaptırım uygulamaz. Moderasyon loglarınızdaki bir kart, “**Yaptırım uygula**” ve “**Yok say**” düğmeleriyle öngörülen yaptırımı gösterir. Karar vermek için `Üyeleri Geçici Olarak Sustur` izni gerekir. Gönderimden 24 saat sonra hiçbir kart gönderilmez.
+
+## <BotIcon name="Settings" />ScamLens'i ayarlama {#config}
+
+ScamLens, [Automod](./automod.md) filtrelerinden biridir. “**Görsel filtresi**” ekranından ayarlanır.
 
 1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
 2. “**Koruma**” sekmesini açın.
@@ -45,34 +64,38 @@ ScamLens, “**Koruma**” sekmesindeki **Automod** modülünde, “**Görsel fi
 
 ### Yaptırımı ve süresini seçme {#sanction}
 
-“**Uygulanan ceza**” seçicisinde şunu seçin:
-- “**Varsayılan**”: etkinse [HoneyPot](./honeypot.md#sanction)'unuzun yaptırımı, değilse geçici bir uzaklaştırma (Timeout);
-- ya da belirli bir yaptırım: Yasaklama, Softban, Jail, Atma, Mute, Timeout veya Uyarı.
+| Seçici | Olası seçenekler | “**Varsayılan**” |
+|---|---|---|
+| “**Uygulanan yaptırım**” | Yasaklama, Softban, Jail, Atma, Timeout ya da Uyarı | Etkinse [HoneyPot](./honeypot.md#sanction) yaptırımınız, değilse geçici dışlama (Timeout) |
+| “**Yaptırımın süresi**” | 5 dakika, 1 saat, 1 gün ya da “**Özel değer**” (örneğin `30m`, `2h`, `7d`) | Etkinse HoneyPot sürenizi, değilse **1 gün** |
 
-“**Yaptırım süresi**” seçicisinde 5 dakika, 1 saat, 1 gün veya “**Özel değer**” seçin (örneğin `30m`, `2h`, `7d`). “**Varsayılan**” seçeneği, etkinse HoneyPot'unuzun süresini, değilse **1 gün**ü izler. Buradan seçilen süre ScamLens'e özeldir, Anti-spam ve HoneyPot'tan bağımsızdır. Daha sonra gelen yaptırımlara da uygulanır.
+Burada seçilen süre ScamLens'e özgüdür, Anti-spam ve HoneyPot'tan bağımsızdır. Daha sonra gelen yaptırımlara da uygulanır.
 
-:::info
-- Rolü yapılandırılmamış bir **Jail** veya **Mute** bir **Timeout** olur.
-- Yaptırımı duyuran herkese açık mesaj, Premium'da devre dışı bırakılabilen [Anti-spam](./anti-spam.mdx#public-message)'in “**Herkese açık ceza mesajı**” ayarını izler.
-:::
+- Rolü yapılandırılmamış bir **Jail** bir **Timeout** olur.
+- Sunucunuzda bir [Mute rolü](./sanctions.mdx#mute) varsa, [mute eşiğinizden](./sanctions.mdx#mute-threshold) uzun bir timeout bu rol üzerinden uygulanır.
+- Yaptırımı duyuran herkese açık mesaj, [Anti-spam](./anti-spam.mdx#public-message) içindeki “**Herkese açık yaptırım mesajı**” ayarını izler; <PremiumTag /> ile devre dışı bırakılabilir.
 
-## 🗂️ Görsel kataloğu <span className="badge-premium">Premium</span> {#catalog}
+## <BotIcon name="Custom" />Görsel kataloğu <span className="badge-premium">Premium</span> {#catalog}
 
-Bizim yönettiğimiz ve tüm sunucularda uygulanan “Crypto Scam” genel kataloğuna ek olarak, [Premium](/tr/premium) sunucular içeriği ne olursa olsun **kendi görsellerini** engelleyebilir: sahte Nitro ekran görüntüleri, topluluğunuzu hedefleyen bir dolandırıcılığın görselleri, sunucunuzda yasak görseller…
+Bizim yönettiğimiz genel “Crypto Scam” kataloğu tüm sunucularda uygulanır.
+
+<PremiumCard only compact>
+
+Bu kataloğa ek olarak, içeriği ne olursa olsun **kendi görsellerinizi** de engelleyebilirsiniz: sahte Nitro ekran görüntüleri, topluluğunuzu hedefleyen bir dolandırıcılığın görselleri, sunucunuzda yasak görseller…
 
 **Sınırlar:** sunucu başına 2 liste, gönderim başına 10 görsel.
 
+</PremiumCard>
+
 ### Bir liste oluşturma {#lists}
 
-1. [`/settings` komutunu](../setup.md#settings) çalıştırın.
-2. “**Koruma**” sekmesini açın.
-3. “**Automod**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-4. “**Görseller**” yanındaki “**Yapılandır**” düğmesine tıklayın.
-5. “**Görsel kataloğu**” içinde “**Bir liste oluştur**”a tıklayın ve ona bir ad verin.
-6. Listenin “**Doğrulama kanalı**”nı seçin.
-7. “**Görsel ekle**”ye tıklayın ve en fazla 10 görsel gönderin. Sonuç; eklenen görselleri, bağlanan varyantları, yok sayılan kopyaları ve reddedilen görselleri belirtir.
+<SettingsPath to={['Koruma', 'Automod', 'Görseller', 'Görsel kataloğu']} />
 
-Bir listedeki görseller sunucunuzda yeniden göründükleri anda silinir ve yazarları yukarıda seçilen yaptırımı alır; listeye kendi yaptırımını verdiyseniz o uygulanır (aşağıya bakın). Yaptırımın sebebi listenin adını belirtir (“"_ad_" listesindeki görsel”). Yaptırım yoksa silme, kanal ve listeyle birlikte moderasyon loglarınıza kaydedilir.
+1. “**Bir liste oluştur**”a tıklayın ve ona bir ad verin.
+2. Listenin “**Doğrulama kanalı**”nı seçin.
+3. “**Görsel ekle**”ye tıklayın ve en fazla 10 görsel gönderin. Sonuç eklenen görselleri, bağlanan varyantları, yok sayılan yinelenenleri ve reddedilen görselleri belirtir.
+
+Bir listedeki görseller sunucunuzda yeniden göründüğü anda silinir ve yazarı [filtrenin yaptırımını](#sanction) alır, ya da ona bir yaptırım verdiyseniz [listenin yaptırımını](#list-sanction). Yaptırımın gerekçesi listeyi belirtir (“_ad_ listesindeki görsel”). Yaptırım yoksa silme, kanal ve liste ile birlikte moderasyon loglarınıza yazılır.
 
 ### Bir listenin yaptırımı {#list-sanction}
 
@@ -80,49 +103,66 @@ Her listenin kendi ekranı vardır. Listenin yanındaki “**Ayarla**”ya tıkl
 
 ### Bir listeyi silme {#delete-list}
 
-Listenin ekranında “**Listeyi sil**” onaydan sonra listeyi siler: referans görselleri artık algılanmaz ve listeye özel yaptırımı kalkar. Uygulanmış yaptırımlar kalır. Bu işlem geri alınamaz. Premium ile oluşturulan bir liste, abonelik bittikten sonra bile silinebilir.
+Listenin ekranında “**Listeyi sil**” onaydan sonra listeyi siler. Bu kalıcıdır: referans görselleri artık algılanmaz ve listeye özel yaptırımı kalkar. Uygulanmış yaptırımlar kalır. Premium ile oluşturulmuş bir liste, abonelik bittikten sonra bile silinebilir.
 
 ### Doğrulama kanalı {#review}
 
 Bir görsel, kesin eşleşme olmadan listenizdeki bir görsele benzediğinde, onu listenin **doğrulama kanalında** (“Doğrulama gerekli: … listesi”) iki düğmeyle bildiririz:
-- “**Onayla, yasak**”: görsel kataloğa katılır, mesaj silinir ve yazarına yaptırım uygulanır;
+
+- “**Onayla, yasak**”: görsel kataloğa eklenir, mesaj silinir ve yazarı cezalandırılır.
 - “**Reddet, temiz**”: bu görsel artık bir doğrulamayı tetiklemez.
 
-Karar vermek için `Sunucuyu Yönet` izni gerekir. Doğrulama kanalı yoksa belirsiz eşleşmeler sessiz kalır.
+`Sunucuyu Yönet` izni karar vermek için gereklidir. Doğrulama kanalı yoksa belirsiz eşleşmelerden haberdar olmazsınız.
 
-## 📊 Şeffaflık {#reports}
+## <BotIcon name="Activity" />Şeffaflık {#reports}
 
 ScamLens tarafından engellenen her dolandırıcılık:
 
-- sunucunuzun [Şeffaflık özetlerinde](./transparency.md#recaps) görünür (“ScamLens tarafından X engellenen dolandırıcılık”);
-- [HoneyPot](./honeypot.md)'ın bildirilen hesap sayacına sayılır;
+- sunucunuzun [Şeffaflık özetlerinde](./transparency.md#recaps) görünür (“ScamLens tarafından engellenen X dolandırıcılık”);
+- [HoneyPot](./honeypot.md)'un bildirilen hesap sayacına dahil edilir;
 - RaidProtect kullanan **tüm sunucuların** korumasını güçlendirir.
 
 ### Aylık raporlarımız {#recaps}
 
-Her ay ScamLens'in etkinliğinin herkese açık bir değerlendirmesi olan **[Tehdit Havası](/tr/blog/tags/threats)**'nı yayınlıyoruz. [14 Şubat 2026'daki lansmandan](/tr/blog/scamlens-early-activation) itibaren, RaidProtect tarafından korunan tüm sunucularda kümülatif rakamlar:
+Her ay, ScamLens etkinliğinin herkese açık bir değerlendirmesi olan **[Tehdit Hava Durumu](/blog/tags/threats)** yayımlarız. Rakamlar, RaidProtect'in koruduğu tüm sunucularda [14 Şubat 2026'daki lansmandan](/blog/scamlens-early-activation) bu yana birikimlidir:
 
 | Rapor | Silinen dolandırıcılık görselleri | Tespit edilen ele geçirilmiş hesaplar |
 |---|---|---|
-| [1 aylık değerlendirme](/tr/blog/scamlens-1-month-recap) *(Mart 2026)* | 260.000 | 15.000 |
-| [Nisan 2026](/tr/blog/threat-weather-april-2026) | 1.400.000 | 40.000 |
-| [Mayıs 2026](/tr/blog/threat-weather-may-2026) | 2.300.000 | 80.000 |
-| [Haziran 2026](/tr/blog/threat-weather-june-2026) | 4.000.000 | 160.000 |
+| [1 aylık özet](/blog/scamlens-1-month-recap) *(Mart 2026)* | 260.000 | 15.000 |
+| [Nisan 2026](/blog/threat-weather-april-2026) | 1.400.000 | 40.000 |
+| [Mayıs 2026](/blog/threat-weather-may-2026) | 2.300.000 | 80.000 |
+| [Haziran 2026](/blog/threat-weather-june-2026) | 4.000.000 | 160.000 |
 
 ## Sık sorulan sorular {#faq}
 
-### ScamLens'i yapılandırmak gerekir mi?
+### Discord'da dolandırıcılık görselleri nasıl engellenir?
+
+RaidProtect'i sunucunuza ekleyin: ScamLens geldiği anda etkinleşir. Bilinen dolandırıcılık görsellerini siler ve onları paylaşan hesabı, hiçbir şey ayarlamadan cezalandırır.
+
+### Sunucumdaki bir üye neden kumarhane ya da kripto görselleri paylaşıyor?
+
+Hesabı çoğu zaman [ele geçirilmiştir](/learn/token-grabber): başka biri dolandırıcılığı yaymak için onu kullanıyordur. ScamLens bu görselleri siler ve [hesabı cezalandırır](#sanction).
+
+### ScamLens ücretsiz mi?
+
+Evet. Bilinen dolandırıcılık görsellerinin algılanması, silinmesi ve cezalandırılması ücretsizdir ve varsayılan olarak etkindir. Yalnızca kendi görsellerinizi engellemeye yarayan [görsel kataloğu](#catalog) [Premium](/premium) sunuculara ayrılmıştır.
+
+### Sunucumdaki belirli bir görsel nasıl engellenir?
+
+[Premium](/premium) ile bir [görsel listesi](#lists) oluşturup görseli ekleyin. Görsel sunucunuzda yeniden göründüğü anda silinir ve yazarı sizin seçtiğiniz yaptırımı alır.
+
+### ScamLens'i ayarlamak gerekir mi?
 
 Hayır. ScamLens, RaidProtect sunucunuza geldiği anda varsayılan olarak etkinleşir. Hiçbir şey yapılandırmadan hemen korunursunuz.
 
-### ScamLens görsellerden başka bir şeyi engeller mi?
+### ScamLens görseller dışında bir şeyi engeller mi?
 
 Hayır, ScamLens yalnızca görsellerle ilgilenir. Varsayılan olarak bilinen dolandırıcılık görsellerini engeller. Premium sunucular görsel kataloğu sayesinde kendi görsellerini de ekleyebilir. Diğer spam türleri [Anti-spam](./anti-spam.mdx) ve [HoneyPot](./honeypot.md) tarafından yönetilir.
 
 ### Bir dolandırıcılık görseline hangi yaptırım uygulanır?
 
-Varsayılan olarak ScamLens, [HoneyPot](./honeypot.md#sanction)'unuzun yaptırımını ve süresini ya da HoneyPot etkin değilse bir günlük Timeout uygular. /settings içinde Koruma sekmesi, Automod modülü, Görsel filtresi ekranından başka bir yaptırım ve süre seçebilirsiniz.
+Varsayılan olarak ScamLens, [HoneyPot](./honeypot.md#sanction)'unuzun yaptırımını ve süresini uygular; HoneyPot etkin değilse bir günlük Timeout uygular. `/settings` içinde Koruma sekmesi, Automod modülü, Görsel filtresi ekranından başka bir yaptırım ve süre seçebilirsiniz.
 
 ### ScamLens nasıl devre dışı bırakılır?
 
-/settings içinde Koruma sekmesinde Automod yanındaki “**Yapılandır**” düğmesine, ardından Görseller yanındakine tıklayın ve Görsel filtresi ekranının sağ üstündeki anahtarı kullanın.
+`/settings` içinde Koruma sekmesinde Automod'un yanındaki “**Yapılandır**”a, ardından Görseller'in yanındakine tıklayın ve Görsel filtresi ekranının sağ üstündeki anahtarı kullanın.

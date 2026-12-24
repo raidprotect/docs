@@ -1,15 +1,23 @@
 ---
-title: Pozivnice
-description: "RaidProtectova naredba /invites prikazuje pozivnice vašeg Discord poslužitelja u odnosu na ograničenje od 1.000, s njihovom statistikom, izrađuje napredne pozivnice i održava poslužitelj ispod ograničenja."
+title: "Pozivnice na Discordu: praćenje, ograničenje i čišćenje"
+sidebar_label: Pozivnice
+description: "Saznajte tko poziva na vaš Discord poslužitelj, izradite pozivnice po mjeri i ostanite ispod ograničenja od 1.000 naredbom /invites."
 ---
 
-Discord ne prihvaća više od **1.000 pozivnica** po poslužitelju: kad se taj broj dosegne, nitko ih više ne može izrađivati, ni vaši članovi ni vaši partneri. Naredba `/invites` pokazuje gdje je vaš poslužitelj, tko izrađuje pozivnice i koje se zaista koriste, a izrađuje i pozivnice s postavkama koje Discord ne nudi u svojem sučelju.
+Discord poslužitelj ne može imati više od **1.000 pozivnica**: kad se taj broj dosegne, nitko ih više ne može izrađivati, ni vaši članovi ni partneri. Naredba `/invites` RaidProtecta pokazuje vam kako stoji vaš poslužitelj, tko izrađuje pozivnice i koje se doista koriste. Izrađuje i pozivnice s postavkama koje Discord ne nudi u svom sučelju.
 
-Upotrijebite naredbu: ```/invites```
+<InBrief>
 
-Odgovor je privremen: vidite ga samo vi i u njemu se nitko ne spominje. Naredba prema zadanim postavkama traži dopuštenje **Upravljanje poslužiteljem**, a RaidProtectu je ono potrebno i za čitanje pozivnica.
+- <BotIcon name="Invite" />**Čemu služi:** prati pozivnice poslužitelja, izrađuje ih po mjeri i briše one koje više ne služe.
+- <BotIcon name="Settings" />**Naredba:** `/invites`
 
-## 📊 Statistika pozivnica {#stats}
+</InBrief>
+
+<Command name="/invites" />
+
+Odgovor vidite samo vi i nitko se u njemu ne spominje. RaidProtectu je također potrebno dopuštenje **Upravljanje poslužiteljem** da bi čitao pozivnice.
+
+## <BotIcon name="Activity" />Statistika pozivnica {#stats}
 
 Ploča „**Pozivnice poslužitelja**“ prikazuje broj pozivnica poslužitelja od 1.000. Kad se poslužitelj približi ograničenju ili ga dosegne, okvir to javlja i podsjeća da treba izbrisati nepotrebne pozivnice u Postavkama poslužitelja > Pozivnice.
 
@@ -27,12 +35,14 @@ Ispod toga odjeljak „**Statistika**“ detaljno prikazuje:
 Grafikon prikazuje pozivnice izrađene svaki dan u zadnjih 15 dana, s ukupnim brojem, razdobljem i danom vrhunca. Čita se iz Discordova zapisnika revizije, pa se računaju i pozivnice izbrisane u međuvremenu. Bez dopuštenja **Pregled zapisnika revizije** RaidProtect vidi samo pozivnice koje su još aktivne, a grafikon to navodi.
 
 :::tip
-Mnogo pozivnica bez isteka koje nikad nisu iskorištene? Upravo one pune ograničenje. Izbrišite ih u Postavkama poslužitelja > Pozivnice, a umjesto njih izradite pozivnice koje istječu. [Automatsko ograničenje](#auto-limit) to radi umjesto vas.
+Mnogo pozivnica bez isteka koje nikad nisu iskorištene? One pune ograničenje. Izbrišite ih u Postavkama poslužitelja > Pozivnice i radije izrađujte pozivnice koje istječu. [Automatsko ograničenje](#auto-limit) <PremiumTag /> to radi umjesto vas.
 :::
 
-## ➕ Izrada pozivnice {#create}
+## <BotIcon name="Invite" />Izrada pozivnice {#create}
 
-Gumb „**Izradi pozivnicu**“, pored naslova ploče, otvara uređivač. Podesite pozivnicu njegovim izbornicima, a zatim kliknite „**Izradi**“.
+Gumb „**Izradi pozivnicu**“ pokraj naslova ploče otvara uređivač. Postavite pozivnicu njegovim izbornicima, a zatim kliknite „**Izradi**“. Gumb je zasivljen kad poslužitelj dosegne 1.000 pozivnica.
+
+Potrebno vam je dopuštenje **Izrada pozivnice** u odabranom kanalu, a potrebno je i RaidProtectu.
 
 | Postavka | Izbori |
 |---|---|
@@ -51,38 +61,38 @@ Kad je pozivnica izrađena, RaidProtect sažima njezine postavke: kanal, istek, 
 Pozivnica nikad ne daje ulogu koja nosi osjetljivo dopuštenje (administrator, upravljanje, moderacija…), čak i ako je izrađuje vlasnik: [sigurnosna revizija](./audit.md) odmah bi označila takvu pozivnicu. Uređivač odbija ulogu i navodi dopuštenja o kojima je riječ.
 :::
 
-:::info
-Za izradu pozivnice potrebno je dopuštenje **Izrada pozivnice** u odabranom kanalu, a potrebno je i RaidProtectu. Gumb je zasivljen kad poslužitelj dosegne 1.000 pozivnica.
-:::
+## <BotIcon name="Filter" />Automatsko ograničenje <span className="badge-premium">Premium</span> {#auto-limit}
 
-## 🔢 Automatsko ograničenje <span className="badge-premium">Premium</span> {#auto-limit}
+<PremiumCard only compact>
 
-Kad se dosegne 1.000 pozivnica, nitko ih više ne može izrađivati: ni član koji želi dovesti prijatelja u svoj glasovni kanal, ni vaš tim, ni vaši partneri. Automatsko ograničenje drži poslužitelj ispod Discordovih 1.000: svatko i dalje može izraditi pozivnicu kad mu zatreba, a nitko ne mora čistiti.
+Automatsko ograničenje drži poslužitelj ispod Discordovih 1.000 pozivnica. Član koji želi dovesti prijatelja u svoj glasovni kanal, vaš tim ili vaši partneri uvijek mogu izraditi pozivnicu, a nitko ne mora čistiti.
 
 U ploči `/invites` odaberite ograničenje u izborniku odjeljka „**Automatsko ograničenje**“: „**Isključeno**“ *(zadano)*, najviše 999, 990 ili 950 pozivnica.
 
 Iznad ograničenja svaka nova pozivnica briše jednu staru, bez obzira na to je li izrađena putem `/invites`, iz Discorda ili drugim botom:
 
-- **najstarije i najmanje korištene odlaze prve.** Pozivnica stara 300 dana koja nikad nije iskorištena odlazi znatno prije pozivnice iste starosti iskorištene 50 puta;
-- **nikad se ne brišu:** prilagođeni URL, pozivnica mlađa od jednog dana, RaidProtectova pozivnica za vaš poslužitelj i ona koja je upravo izrađena.
+- **Prve odlaze najstarije i najmanje korištene.** Pozivnica stara 300 dana koja nikad nije iskorištena odlazi mnogo prije pozivnice iste starosti iskorištene 50 puta.
+- **Nikad se ne brišu:** prilagođeni URL, pozivnica mlađa od jednog dana, RaidProtectova pozivnica za vaš poslužitelj i ona koja je upravo izrađena.
 
 Svako brisanje bilježi se u Discordovu zapisniku revizije. Ako imate kanal [zapisnika](./logs.md) poslužitelja, RaidProtect u njemu sažima svaki prolaz: izbrisane pozivnice i koliko ih ostaje iznad ograničenja zbog nedostatka dovoljno starih pozivnica.
 
-:::tip
-Poslužitelj već premašuje odabrano ograničenje? Ploča to navodi: pri sljedećoj izradi RaidProtect će izbrisati najstarije i najmanje korištene pozivnice kako bi se vratio ispod ograničenja.
-:::
+Poslužitelj već premašuje odabrano ograničenje? Ploča to navodi: pri sljedećoj izradi RaidProtect će izbrisati najstarije i najmanje korištene pozivnice kako bi se vratio ispod njega. Bez dopuštenja **Upravljanje poslužiteljem** ne može izbrisati nijednu pozivnicu, a ploča to javlja.
 
-:::warning
-Bez dopuštenja **Upravljanje poslužiteljem** RaidProtect ne može izbrisati nijednu pozivnicu, a ploča to navodi.
-:::
+</PremiumCard>
 
-## 🛡️ Anti-spam pozivnica {#antispam}
+## <BotIcon name="AntispamWhite" />Antispam pozivnica {#antispam}
 
-Član koji u kratkom roku stvori previše pozivnica sankcionira se, a pozivnice iz navale se brišu. Postavka se otvara iz `/invites` ili iz anti-spama u `/settings`: vidi [Anti-spam pozivnica](./anti-spam.mdx#invites).
+Član izrađuje mnogo pozivnica u kratkom roku? Antispam se može pobrinuti za to. Postavka se otvara iz `/invites` ili iz antispama u `/settings`.
 
-## 🧹 Prune pozivnica <span className="badge-experiment">Eksperiment</span> {#prune}
+<FeatureCard icon="AntispamWhite" to="/docs/features/anti-spam#invites">
 
-Prune se testira na nekoliko poslužitelja. Gumb „**Prune**“, ispod ploče, odjednom briše pozivnice koje ispunjavaju **sve** odabrane uvjete:
+Član koji u kratkom roku izradi previše pozivnica sankcionira se, a pozivnice koje je upravo uzastopno izradio brišu se.
+
+</FeatureCard>
+
+## <BotIcon name="Trash" />Prune pozivnica <span className="badge-experiment">Eksperiment</span> {#prune}
+
+Prune je veliko čišćenje pozivnica. Testira se na nekoliko poslužitelja. Gumb „**Prune**“, ispod ploče, odjednom briše pozivnice koje ispunjavaju **sve** odabrane uvjete:
 
 | Uvjet | Što zadržava |
 |---|---|
@@ -95,12 +105,28 @@ Prune se testira na nekoliko poslužitelja. Gumb „**Prune**“, ispod ploče, 
 
 „**Pregled**“ broji pozivnice na koje se odnosi i prikazuje nekoliko njih, s njihovim autorom, korištenjima i kanalom. Ništa se ne briše prije klika na „**Izbriši: N pozivnica**“. Brisanje se nastavlja čak i ako zatvorite poruku: sažetak stiže u poruci i u zapisnicima poslužitelja. Prilagođeni URL nikad se ne briše.
 
-| | Besplatno | <span className="badge-premium">Premium</span> |
+| | Besplatno | <PremiumTag /> |
 |---|---|---|
 | Učestalost | Jedan prune tjedno | Jedan prune dnevno |
 | Pozivnice po pruneu | Najviše 100: najmanje korištene, zatim najstarije | Bez ograničenja |
 
 ## Često postavljana pitanja {#faq}
+
+### Koliko pozivnica može imati Discord poslužitelj?
+
+Najviše 1.000. Pokrenite `/invites` da vidite koliko ih vaš poslužitelj već ima i koliko ih nikad nije iskorišteno.
+
+### Kako saznati tko poziva najviše ljudi na Discord poslužitelju?
+
+Pokrenite `/invites` i pogledajte „**Najaktivniji autori**“: odjeljak prikazuje 3 člana koja su dovela najviše ljudi. Možete ih rangirati i prema broju izrađenih pozivnica.
+
+### Kako izraditi Discord pozivnicu koja daje ulogu?
+
+U `/invites` kliknite „**Izradi pozivnicu**“, odaberite uloge u „**Uloge dodijeljene pri dolasku**“, a zatim kliknite „**Izradi**“. Uloge s osjetljivim dopuštenjem se odbijaju.
+
+### Kako izbrisati nepotrebne Discord pozivnice?
+
+Ručno, u Postavkama poslužitelja > Pozivnice. Uz [Premium](/premium) [automatsko ograničenje](#auto-limit) briše najstarije i najmanje korištene pozivnice kad poslužitelj premaši odabrani broj.
 
 ### Što se događa kad poslužitelj dosegne 1.000 pozivnica?
 

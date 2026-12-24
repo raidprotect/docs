@@ -1,6 +1,7 @@
 ---
-title: Anti-spam
-description: "RaidProtect anti-spam automatski otkriva i sankcionira spam na vašem Discord poslužitelju: flood, poveznice, spominjanja, selfbotove i spam u više kanala."
+title: "Anti-spam za Discord: automatska blokada spama"
+sidebar_label: Anti-spam
+description: "Anti-spam RaidProtecta sam sankcionira spam na vašem Discord poslužitelju: flood, poveznice, spominjanja, selfbotove. Postavke, sankcije i iznimke."
 ---
 
 import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
@@ -10,36 +11,45 @@ import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+Jedan račun koji [spama](/learn/spam-discord) može za nekoliko sekundi zatrpati Discord kanal: poruke u naletima, kopiraj-zalijepi, poveznice, masovna spominjanja. **Anti-spam** RaidProtecta prepoznaje taj račun i automatski ga sankcionira, bez ikakve intervencije moderatora. Prepoznaje i [selfbotove](/learn/self-bot) te spam raširen na više kanala.
+
 <AntiSpamMockup />
 
-RaidProtect **anti-spam** automatski otkriva i sankcionira [spam](/hr/learn/spam-discord) na vašem Discord poslužitelju: poruke u naletu, zaslon preplavljen porukama, kopiranje i lijepljenje, poveznice, masovna spominjanja, [selfbotove](/hr/learn/self-bot) i spam raširen na više kanala. Kad se uključi, sve rješava sam, bez potrebe da moderator ikad intervenira.
+<InBrief>
 
-## ❓ Kako radi anti-spam? {#working}
+- <BotIcon name="AntispamWhite" />**Čemu služi:** sankcionira člana koji šalje previše poruka ili stvara previše niti ili pozivnica.
+- <BotIcon name="Time" />**Zadano:** isključen je. Kad se uključi, koristi [predložak Standardno](#presets).
+- <BotIcon name="Settings" />**Gdje se podešava:** <SettingsPath to={['Zaštita', 'Anti-spam']} />
 
-Svaku poruku analiziramo uspoređujući je s nedavnim porukama njezina autora.
+</InBrief>
 
-- **Deset okidača**: svaka vrsta spama ima vlastiti okidač (spam, flood, datoteke, duplikati, poveznice, spominjanja, selfbot, vanjske naredbe, poruke koje je blokirao AutoMod, spam u više kanala). Pojedinosti su u [tablici okidača](#triggers).
-- **Četiri obitelji**: okidači su grupirani prema prirodi (**Pretjerivanje**, **Spam**, **Automatizirano** i **Spam u više kanala**), što omogućuje podešavanje sankcija u nekoliko klikova.
-- **Prevladava najstroža sankcija**: kad spam prijeđe prag više okidača istodobno, primjenjujemo najjaču sankciju.
-- **Jasan razlog**: razlog sankcije navodi vrstu otkrivenog spama.
-- **Zapisnici**: svaka se sankcija šalje u vaš kanal zapisnika zajedno s izbrisanim porukama (vidi [zapisnike](#logs)).
+## <BotIcon name="AntispamWhite" />Kako radi anti-spam? {#working}
 
-Anti-spam je **prema zadanim postavkama isključen**. Uključuje se tijekom [naredbe `/setup`](../setup.md) ako ga označite ili u bilo kojem trenutku iz `/settings`.
+Jedna izolirana poruka nije spam: važno je ponavljanje. Zato svaku poruku uspoređujemo s nedavnim porukama njezina autora.
 
-## 🛡️ Postavljanje anti-spama {#config}
+1. **Prepoznaje vrstu spama.** Deset okidača nadzire po jednu vrstu spama: previše poruka, poveznice, spominjanja, kopirane poruke... Pojedinosti su u [tablici okidača](#triggers).
+2. **Bira sankciju.** Okidači su podijeljeni u četiri obitelji (**Pretjerivanje**, **Spam**, **Automatizirano** i **Spam u više kanala**), a svaka obitelj ima svoju sankciju. Ako spam aktivira više okidača odjednom, prevladava najstroža sankcija.
+3. **Sankcionira člana.** Razlog sankcije navodi otkrivenu vrstu spama.
+4. **Obavještava vas.** Sankcija se šalje u vaš [kanal zapisnika](#logs) zajedno s obrisanim porukama.
 
-Anti-spam se nalazi na kartici „**Zaštita**“ u `/settings`. Njegov zaslon je izbornik s jednim unosom po vrsti spama:
+## <BotIcon name="Settings" />Podešavanje anti-spama {#config}
 
-- „**Poruke**“: spam u kanalima (flood, duplikati, poveznice, spominjanja, selfbotovi…). Njegov zaslon okuplja prekidač, sankcije, predložak, zadano trajanje, javnu poruku o sankciji i simulaciju.
-- „**Niti i objave**“: izrada niti i objava na forumu u navali (vidi [Anti-spam niti](#threads)).
-- „**Pozivnice**“: izrada pozivnica u navali (vidi [Anti-spam pozivnica](#invites)).
-- „**Dolasci**“: masovnim dolascima upravlja [Auto RaidMode](./raid-mode.md), koji se otvara gumbom.
+Zaslon anti-spama je izbornik s po jednim unosom za svaku vrstu spama:
 
-Ispod unosa „**Zanemari**“ okuplja kanale, uloge i članove koje nijedan anti-spam iz izbornika ne nadzire.
+| Unos | Što nadzire |
+|---|---|
+| „**Poruke**“ | Spam u kanalima: flood, duplikate, poveznice, spominjanja, selfbotove... |
+| „**Niti i objave**“ | Stvaranje niti i objava na forumu u naletima (vidi [Anti-spam niti](#threads)). |
+| „**Pozivnice**“ | Stvaranje pozivnica u naletima (vidi [Anti-spam pozivnica](#invites)). |
+| „**Dolasci**“ | Masovni dolasci. Gumb otvara [Auto RaidMode](./raid-mode.md), koji se time bavi. |
+
+Ispod unosa „**Zanemari**“ okuplja [kanale, uloge i članove](#ignore) koje nijedan anti-spam iz izbornika ne nadzire.
 
 <Settings start="antispam" />
 
 ### Uključivanje ili isključivanje anti-spama {#toggle}
+
+Anti-spam možete označiti tijekom [naredbe `/setup`](../setup.md) ili ga uključiti u bilo kojem trenutku:
 
 1. Upišite [naredbu `/settings`](../setup.md#settings).
 2. Otvorite karticu „**Zaštita**“.
@@ -47,9 +57,17 @@ Ispod unosa „**Zanemari**“ okuplja kanale, uloge i članove koje nijedan an
 4. Kliknite „**Podesi**“ pored „**Poruke**“.
 5. Kliknite „**Uključi**“ (ili „**Isključi**“) u gornjem desnom kutu zaslona.
 
+Zaslon „**Poruke**“ okuplja prekidač, sankcije, predložak, zadano trajanje, javnu poruku o sankciji i simulaciju.
+
+:::warning Potrebna dopuštenja
+Anti-spam nikoga ne sankcionira ako RaidProtect nema istodobno dopuštenja `Zabrana članova`, `Izbacivanje članova` i `Privremeno isključivanje članova`.
+:::
+
 ### Odabir predloška {#presets}
 
-Najlakši način za postavljanje anti-spama je odabrati **predložak**. On odjednom određuje sankciju svake obitelji:
+<SettingsPath to={['Zaštita', 'Anti-spam', 'Poruke', 'Odaberite predložak']} />
+
+**Predložak** odjednom određuje sankciju svake obitelji. To je najjednostavniji način podešavanja anti-spama:
 
 | Predložak | Pretjerivanje | Spam | Automatizirano | Spam u više kanala |
 |---|---|---|---|---|
@@ -57,51 +75,41 @@ Najlakši način za postavljanje anti-spama je odabrati **predložak**. On odjed
 | **Standardno** *(zadano)* | Timeout | Timeout | Jail | Jail |
 | **Strogo** *(ne preporučuje se)* | Softban | Ban | Ban | Ban |
 
-Predložak **Blago** nikad ne izbacuje niti banira: najviše timeout ili jail.
+**Blago** i **Standardno** zadržavaju člana bez izbacivanja: ako se anti-spam prevari, član ne gubi mjesto na poslužitelju. Jail bez podešene uloge postaje timeout.
 
-Prema zadanim postavkama RaidProtect zadržava člana bez njegova izbacivanja: lažno pozitivan rezultat ne košta ga mjesta na poslužitelju. Jail bez postavljene uloge postaje Timeout. Poslužitelj koji je odabrao vlastitu sankciju zadržava je, a poslužitelji koji su već na Strogom zadržavaju ban automatiziranih računa.
-
-1. Upišite [naredbu `/settings`](../setup.md#settings).
-2. Otvorite karticu „**Zaštita**“.
-3. Kliknite „**Podesi**“ pored „**Anti-spam**“.
-4. Kliknite „**Podesi**“ pored „**Poruke**“.
-5. Odaberite predložak u biraču „**Odaberite predložak**“.
+Poslužitelj koji je odabrao vlastitu sankciju zadržava je, a poslužitelji koji su već na Strogom zadržavaju ban automatiziranih računa.
 
 Birač prikazuje „**Prilagođeno**“ kad vaše postavke ne odgovaraju nijednom predlošku. U tom slučaju primjena predloška prepisuje vaše postavke: tražimo da to potvrdite označivanjem „**Razumijem, primijeni predložak**“. Trajanja specifična za neke okidače tada se vraćaju na [zadano trajanje](#duration).
 
 <SettingsModal name="antispamPreset" />
 
-### Upravljanje zanemarenim kanalima, ulogama i članovima {#ignore}
+### Zanemarivanje kanala, uloge ili člana {#ignore}
 
-Možete izuzeti određene kanale, uloge ili članove iz nadzora anti-spama.
+<SettingsPath to={['Zaštita', 'Anti-spam', 'Zanemari']} />
 
-1. Upišite [naredbu `/settings`](../setup.md#settings).
-2. Otvorite karticu „**Zaštita**“.
-3. Kliknite „**Podesi**“ pored „**Anti-spam**“.
-4. Pod „**Zanemari**“ odaberite izuzeća u biračima „**Zanemareni kanali**“, „**Zanemarene uloge**“ i „**Zanemareni članovi**“ (najviše 25 u svakom).
+Iznimke odaberite u odabirnicima „**Zanemareni kanali**“, „**Zanemarene uloge**“ i „**Zanemareni članovi**“ (najviše 25 u svakom).
 
 Birač kanala prihvaća **kategorije** (svi njihovi kanali tada se zanemaruju), kao i glasovne kanale, pozornice i forume. Niti slijede svoj nadređeni kanal.
 
-:::info Tko se zanemaruje automatski?
-- Kanali čiji naziv sadrži „**spam**“ (za nit se uzima naziv nadređenog kanala). Prekidač „**Zanemari kanale „spam“**“, pod „**Zanemari**“, omogućuje da se i oni nadziru.
-- Članovi koje RaidProtect ne može moderirati (uloga viša od njegove).
-- **Osoblje** (dopuštenje `Administrator`, `Upravljanje poslužiteljem` ili `Upravljanje porukama`), **dok god nijedna uloga ni član nisu zanemareni**. Čim na popis dodate ulogu ili člana, vrijedi samo taj popis: članovi osoblja koji se na njemu ne nalaze tada mogu biti sankcionirani. Redak ispod birača pokazuje koji se od ta dva slučaja primjenjuje.
+RaidProtect automatski zanemaruje:
+
+- **Kanale u čijem nazivu stoji „spam“.** Za nit se računa naziv nadređenog kanala. Prekidač „**Zanemari kanale „spam“**“, ispod „**Zanemari**“, omogućuje da se nadziru i oni.
+- **Članove koje RaidProtect ne može moderirati**, jer je njihova uloga viša od njegove.
+- **Osoblje** (dopuštenje `Administrator`, `Upravljanje poslužiteljem` ili `Upravljanje porukama`), sve dok niste zanemarili nijednu ulogu ni člana.
+
+:::warning Vaše osoblje može biti sankcionirano
+Čim na popis dodate ulogu ili člana, vrijedi samo taj popis: članovi osoblja koji nisu na njemu mogu biti sankcionirani. Redak ispod odabirnika pokazuje koji se od ta dva slučaja primjenjuje.
 :::
 
-### Postavljanje sankcija po okidaču {#triggers}
+### Odabir sankcije za svaku vrstu spama {#triggers}
 
-Pojedinosti sankcija otvaraju se sa zaslona „**Poruke**“.
+<SettingsPath to={['Zaštita', 'Anti-spam', 'Poruke', 'Sankcije']} />
 
-1. Upišite [naredbu `/settings`](../setup.md#settings).
-2. Otvorite karticu „**Zaštita**“.
-3. Kliknite „**Podesi**“ pored „**Anti-spam**“.
-4. Kliknite „**Podesi**“ pored „**Poruke**“.
-5. Kliknite „**Prikaži detalje**“ desno od „**Sankcije**“.
-6. Kliknite „**Uredi**“ pored obitelji koju želite podesiti, zatim odaberite „**Sankcija**“ i, ako je potrebno, „**Trajanje**“.
+Kliknite „**Prikaži detalje**“ desno od „**Sankcije**“, zatim „**Izmijeni**“ pokraj obitelji koju želite podesiti. Odaberite „**Sankcija**“ i, po potrebi, „**Trajanje**“. Da biste sve sankcije vratili na zadano, kliknite „**Vrati na zadano**“ gore desno na tom zaslonu.
 
 <Settings start="antispamSanctions" />
 
-Svaka obitelj okuplja okidače iste prirode. Ovo su okidači koje otkrivamo, sa zadanom sankcijom (predložak **Standardno**):
+Svaka obitelj okuplja okidače iste prirode. Evo što otkrivamo, sa zadanom sankcijom (predložak **Standardno**):
 
 | Obitelj | Okidač | Što se otkriva | Zadana sankcija |
 |---|---|---|---|
@@ -111,42 +119,34 @@ Svaka obitelj okuplja okidače iste prirode. Ovo su okidači koje otkrivamo, sa 
 | **Spam** | Spam duplikata | Kopirane i zalijepljene ili gotovo identične poruke | Timeout |
 | **Spam** | Spam poveznica | Masovno slanje poveznica (Discord pozivnica računa se kao poveznica, čak i bez `https://`, više odjeljaka iste stranice računa se samo jednom, ostale Discord poveznice i GIF-ovi ostaju neutralni) | Timeout |
 | **Spam** | Spam spominjanja | Masovna spominjanja | Timeout |
-| **Automatizirano** | Spam selfbotom | Korištenje [selfbotova](/hr/learn/self-bot) za spamanje | Jail |
-| **Automatizirano** | Spam vanjskih naredbi | Korištenje [vanjskih naredbi](/hr/learn/server-raidable) za spamanje | Jail |
+| **Automatizirano** | Spam selfbotom | Korištenje [selfbotova](/learn/self-bot) za spamanje | Jail |
+| **Automatizirano** | Spam vanjskih naredbi | Korištenje [vanjskih naredbi](/learn/server-raidable) za spamanje | Jail |
 | **Automatizirano** | Spam blokiranih poruka (AutoMod) | Ponovljene poruke koje je blokirao [Discordov AutoMod](#automod) | Jail |
 | *(zasebno)* | Spam u više kanala | Ista poruka objavljena u više kanala u kratkom vremenu | Jail |
 
-:::info Spam u više kanala
-**Spam u više kanala** je poseban: njegova sankcija zamjenjuje sankciju izvornog okidača kad spam pogodi više kanala, i to samo ako je stroža. Njegovo isključivanje prekida i svaki nadzor na razini poslužitelja.
-:::
+**Spam u više kanala** poseban je: kad spam pogodi više kanala, njegova sankcija zamjenjuje sankciju izvornog okidača, ali samo ako je stroža. Njegovo isključivanje prekida i sav nadzor na razini poslužitelja.
 
-Ovo su **[dostupne sankcije](/hr/learn/discord-sanctions)** za svaku obitelj ili okidač:
+Evo [dostupnih sankcija](/learn/discord-sanctions) za svaku obitelj ili okidač:
 
-- **Upozorenje (Warn)**: šalje članu upozorenje.
-- **Timeout**: utišava člana na određeno vrijeme (najviše 28 dana, ograničenje Discorda).
-- **Mute**: dodjeljuje [ulogu Mute](./sanctions.mdx#mute) postavljenu na vašem poslužitelju.
-- **Jail**: dodjeljuje [ulogu Jail](./sanctions.mdx#jail) postavljenu na vašem poslužitelju.
-- **Izbacivanje (Kick)**: izbacuje člana s poslužitelja.
-- **Softban**: banira pa odmah odbanira člana, čime se brišu njegove poruke.
-- **Ban**: banira člana.
-- **Isključi**: potpuno prekida okidač, nijedna se sankcija ne primjenjuje.
+| Sankcija | Što se događa s članom |
+|---|---|
+| **Upozorenje (Warn)** | Dobiva upozorenje. |
+| **Timeout** | Utišan je na određeno vrijeme. Ako vaš poslužitelj ima [ulogu Mute](./sanctions.mdx#mute), timeout dulji od vašeg [praga mutea](./sanctions.mdx#mute-threshold) ide preko te uloge. Bez te uloge Discord ga ograničava na 28 dana. |
+| **Jail** | Dobiva [ulogu Jail](./sanctions.mdx#jail) podešenu na vašem poslužitelju. |
+| **Izbacivanje (Kick)** | Izbačen je s poslužitelja. |
+| **Softban** | Banira se pa odmah odbanira, čime mu se brišu poruke. |
+| **Ban** | Banira se. |
+| **Isključi** | Ništa: okidač je potpuno isključen. |
 
 :::info
-**Jail** ili **Mute** bez postavljene uloge postaje **Timeout**: zaslon to označava s „**→ Timeout**“. Postavite te uloge na kartici „**Moderacija**“, modul „**Sankcije**“.
+Kad **Jail** postane **Timeout** zbog nepodešene uloge, zaslon to označava s „**→ Timeout**“. Ulogu podesite na kartici „**Moderacija**“, u modulu „**Sankcije**“.
 :::
-
-Da sve sankcije vratite na zadane, kliknite „**Vrati na zadano**“ u gornjem desnom kutu zaslona sankcija.
 
 #### Napredni način: podešavanje svakog okidača {#advanced}
 
-Ako želite drukčiju sankciju samo za jedan okidač (na primjer banirati spam poveznicama, a za spominjanja zadržati Softban), prijeđite u napredni način.
+<SettingsPath to={['Zaštita', 'Anti-spam', 'Poruke', 'Sankcije', 'Napredni način']} />
 
-1. Upišite [naredbu `/settings`](../setup.md#settings).
-2. Otvorite karticu „**Zaštita**“.
-3. Kliknite „**Podesi**“ pored „**Anti-spam**“.
-4. Kliknite „**Podesi**“ pored „**Poruke**“.
-5. Kliknite „**Prikaži detalje**“, zatim „**Napredni način**“.
-6. Odaberite jedan ili više okidača u „**Odaberite okidače za izmjenu**“, zatim podesite njihovu sankciju i trajanje.
+Želite drugačiju sankciju samo za jedan okidač, na primjer banirati spam poveznicama, a za spominjanja zadržati softban? Kliknite „**Prikaži detalje**“, zatim „**Napredni način**“. U „**Odaberite okidače za izmjenu**“ odaberite jedan ili više okidača, zatim podesite njihovu sankciju i trajanje.
 
 <SettingsModal name="antispamFamily" />
 
@@ -154,129 +154,113 @@ Napredni način ostaje prikazan dok god neka obitelj ima različite postavke ovi
 
 #### Trajanje sankcija {#duration}
 
-Sankcije koje imaju trajanje (mute, timeout, jail) koriste **zadano trajanje**, postavljeno na 1 sat. Možete ga promijeniti za cijeli anti-spam ili dati vlastito trajanje obitelji ili okidaču.
+<SettingsPath to={['Zaštita', 'Anti-spam', 'Poruke', 'Zadano trajanje']} />
 
-**Zadano trajanje:**
+Timeout i jail koriste **zadano trajanje**, postavljeno na 1 sat. Da ga promijenite u cijelom anti-spamu, odaberite Trajno, 5 minuta, 1 sat ili 1 dan, ili „**Prilagođena vrijednost**“ da upišete svoje (na primjer `30m`, `2h`, `7d`).
 
-1. Upišite [naredbu `/settings`](../setup.md#settings).
-2. Otvorite karticu „**Zaštita**“.
-3. Kliknite „**Podesi**“ pored „**Anti-spam**“.
-4. Kliknite „**Podesi**“ pored „**Poruke**“.
-5. Odaberite trajanje u biraču „**Zadano trajanje**“ (Trajno, 5 minuta, 1 sat ili 1 dan) ili „**Prilagođena vrijednost**“ da upišete vlastito (na primjer `30m`, `2h`, `7d`).
+Da biste dali **trajanje specifično za obitelj ili okidač**, odaberite „**Trajanje**“ u prozoru koji otvara „**Izmijeni**“ (ili napredni način) ili upišite „**Vlastito trajanje**“. Opcija „**Zadano (globalno trajanje)**“ vraća na zadano trajanje.
 
-**Vlastito trajanje za obitelj ili okidač:** u prozoru koji otvara „**Uredi**“ (ili napredni način) odaberite „**Trajanje**“ ili upišite „**Vlastito trajanje**“. Opcija „**Zadano (globalno trajanje)**“ vraća se na zadano trajanje.
-
-:::info
-- Vlastito trajanje mora biti **najmanje 1 minutu**.
-- „**Trajno**“ za Timeout svodi se na 28 dana, najviše što Discord dopušta.
+- Prilagođeno trajanje mora biti **najmanje 1 minuta**.
+- „**Trajno**“ na timeoutu svodi se na 28 dana, najviše što Discord dopušta, osim ako je podešena [uloga Mute](./sanctions.mdx#mute-threshold): tada ona preuzima.
 - Trajanje se zanemaruje za sankcije koje ga nemaju (upozorenje, izbacivanje, softban, ban).
 - Kad spam u više kanala preuzme, primjenjuje se njegovo trajanje.
-:::
 
 ### Javna poruka o sankciji <span className="badge-premium">Premium</span> {#public-message}
 
-Prema zadanim postavkama svaka sankcija anti-spama objavljuje se **javnom porukom** u kanalu (na primjer „član je utišan“). [Premium](/hr/premium) poslužitelji mogu je sakriti radi diskretnije moderacije.
+Zadano se svaka sankcija anti-spama objavljuje **javnom porukom** u kanalu (na primjer „član je utišan“).
 
-1. Upišite [naredbu `/settings`](../setup.md#settings).
-2. Otvorite karticu „**Zaštita**“.
-3. Kliknite „**Podesi**“ pored „**Anti-spam**“.
-4. Kliknite „**Podesi**“ pored „**Poruke**“.
-5. Kliknite „**Isključi**“ pored „**Javna poruka o sankciji**“.
+<PremiumCard only compact>
 
-:::info
+Tu poruku možete sakriti radi diskretnije moderacije: <SettingsPath to={['Zaštita', 'Anti-spam', 'Poruke', 'Javna poruka o sankciji']} />, zatim kliknite „**Isključi**“.
+
 Ova se postavka dijeli s [filtrom slika ScamLens](./scam-images.md): njezino isključivanje skriva i objave o izbrisanim slikama prijevare.
-:::
 
-## 🧵 Anti-spam niti {#threads}
+</PremiumCard>
 
-Član koji u kratkom roku stvori previše niti ili objava na forumu dobiva sankciju po vašem izboru. Niti iz navale se brišu, kao i one koje stvori u sljedećih 5 minuta.
+## <BotIcon name="ChannelText" />Anti-spam niti {#threads}
 
-1. Upišite [naredbu `/settings`](../setup.md#settings).
-2. Otvorite karticu „**Zaštita**“.
-3. Kliknite „**Podesi**“ pored „**Anti-spam**“.
-4. Kliknite „**Podesi**“ pored „**Niti i objave**“.
-5. Kliknite „**Uključi**“, zatim podesite „**Prag**“ i „**Sankcija**“.
+Član koji u kratkom vremenu stvori previše niti ili objava na forumu dobiva sankciju po vašem izboru. Niti iz naleta se brišu, kao i one koje stvori u sljedećih 5 minuta.
 
-- **Prag**: 3, 5, 10 ili 20 niti i objava koje isti član stvori u 60 sekundi. Zadano je 5.
-- **Sankcija**: moguće su sve sankcije, zadano je jail. Za sankciju s trajanjem odaberite trajanje ili upišite vlastito (najmanje 1 minuta). „**Samo brisanje niti**“ briše niti bez sankcioniranja člana.
+<SettingsPath to={['Zaštita', 'Anti-spam', 'Niti i objave']} />
 
-Kanali, uloge i članovi zanemareni u anti-spamu ovdje vrijede: nit prati svoj kanal ili forum. Dok nijedna uloga ni član nisu zanemareni, tim poslužitelja nije meta, a dopuštenje **Upravljanje nitima** računa se kao tim. Botovi i vlasnik poslužitelja nikad nisu meta.
+Kliknite „**Uključi**“, zatim podesite:
+
+- **„Prag“**: 3, 5, 10 ili 20 niti i objava koje isti član stvori u 60 sekundi. Zadano 5.
+- **„Sankcija“**: moguće su sve sankcije, zadano jail. Za sankciju koja ima trajanje odaberite ga ili upišite vlastito (najmanje 1 minuta). „**Samo brisanje niti**“ briše niti bez sankcioniranja člana.
+
+[Zanemareni kanali, uloge i članovi](#ignore) anti-spama vrijede i ovdje: nit slijedi svoj kanal ili forum. Dok god nijedna uloga ni član nisu zanemareni, tim poslužitelja nije na meti, a dopuštenje `Upravljanje nitima` računa se kao tim. Botovi i vlasnik poslužitelja nikad nisu na meti.
 
 :::warning Potrebno dopuštenje
-Bez dopuštenja **Upravljanje nitima** RaidProtect ne može izbrisati niti iz navale, a privatne niti ne vidi.
+Bez dopuštenja `Upravljanje nitima` RaidProtect ne može izbrisati niti iz navale, a privatne niti ne vidi.
 :::
 
-## 🔗 Anti-spam pozivnica {#invites}
+## <BotIcon name="Invite" />Anti-spam pozivnica {#invites}
 
-Član koji u kratkom roku stvori previše pozivnica dobiva sankciju po vašem izboru. Pozivnice iz navale se brišu, kao i one koje stvori u sljedećih 5 minuta.
+Član koji u kratkom vremenu stvori previše pozivnica dobiva sankciju po vašem izboru. Pozivnice iz naleta se brišu, kao i one koje stvori u sljedećih 5 minuta.
 
-1. Upišite [naredbu `/settings`](../setup.md#settings).
-2. Otvorite karticu „**Zaštita**“.
-3. Kliknite „**Podesi**“ pored „**Anti-spam**“.
-4. Kliknite „**Podesi**“ pored „**Pozivnice**“.
-5. Kliknite „**Uključi**“, zatim podesite „**Prag**“, „**Botovi**“ i „**Sankcija**“.
+<SettingsPath to={['Zaštita', 'Anti-spam', 'Pozivnice']} />
+
+Kliknite „**Uključi**“, zatim podesite:
+
+- **„Prag“**: 3, 5, 10 ili 20 pozivnica koje isti član stvori u 60 sekundi, ili broj po vašem izboru između 2 i 50. Zadano 5.
+- **„Botovi“**: bot koji stvara pozivnice (praćenje pozivnica, partnerstva) zadano se zanemaruje. Možete ga računati kao članove: njegova ga dopuštenja tada više ne štite, štite ga samo „**Zanemari**“ i uloga iznad RaidProtectove.
+- **„Sankcija“**: moguće su sve sankcije, zadano jail. Za sankciju koja ima trajanje odaberite ga ili upišite vlastito (najmanje 1 minuta). „**Samo brisanje pozivnica**“ briše pozivnice bez sankcioniranja člana.
+
+[Zanemareni kanali, uloge i članovi](#ignore) anti-spama vrijede i ovdje. Dok god nijedna uloga ni član nisu zanemareni, tim poslužitelja nije na meti. Vlasnik poslužitelja nikad nije na meti.
 
 Isti zaslon otvara se i iz [naredbe `/invites`](./invites.md), zajedno s [automatskim ograničenjem](./invites.md#auto-limit) pozivnica. Dvije postavke su neovisne: ograničenje drži poslužitelj ispod određenog broja pozivnica, a anti-spam sankcionira tko ih stvori previše odjednom.
 
-- **Prag**: 3, 5, 10 ili 20 pozivnica koje isti član stvori u 60 sekundi, ili broj po vašem izboru između 2 i 50. Zadano je 5.
-- **Botovi**: bot koji izrađuje pozivnice (praćenje pozivnica, partnerstva) zadano se zanemaruje. Možete ga računati kao članove: njegova ga dopuštenja tada više ne štite, štite ga samo „**Zanemari**“ i uloga iznad RaidProtecta.
-- **Sankcija**: moguće su sve sankcije, zadano je jail. Za sankciju s trajanjem odaberite trajanje ili upišite vlastito (najmanje 1 minuta). „**Samo brisanje pozivnica**“ briše pozivnice bez sankcioniranja člana.
-
-Kanali, uloge i članovi zanemareni u anti-spamu ovdje vrijede. Dok nijedna uloga ni član nisu zanemareni, tim poslužitelja nije meta. Vlasnik poslužitelja nikad nije meta.
-
 :::warning Potrebna dopuštenja
-- Bez dopuštenja **Upravljanje kanalima** Discord ne javlja RaidProtectu izrađene pozivnice: anti-spam ništa ne vidi.
-- Bez dopuštenja **Upravljanje poslužiteljem** RaidProtect ne može izbrisati pozivnice iz navale.
+- Bez dopuštenja `Upravljanje kanalima` Discord ne javlja RaidProtectu izrađene pozivnice: anti-spam ništa ne vidi.
+- Bez dopuštenja `Upravljanje poslužiteljem` RaidProtect ne može izbrisati pozivnice iz navale.
 :::
 
-## 🔎 Simulacija spama {#simulation}
+## <BotIcon name="Search" />Simulacija spama {#simulation}
 
-Je li član spamao, a nije sankcioniran, ili je pak član neopravdano sankcioniran? **Simulacija** vam govori bi li se anti-spam pokrenuo u određenoj situaciji i zašto.
+Član je spamao bez sankcije ili je, naprotiv, član pogrešno sankcioniran? **Simulacija** vam govori bi li se anti-spam aktivirao u određenoj situaciji i zašto.
 
-1. Upišite [naredbu `/settings`](../setup.md#settings).
-2. Otvorite karticu „**Zaštita**“.
-3. Kliknite „**Podesi**“ pored „**Anti-spam**“.
-4. Kliknite „**Podesi**“ pored „**Poruke**“.
-5. Kliknite „**Simuliraj**“.
-6. Odaberite „**Član za testiranje**“, „**Kanal za testiranje**“ i „**Vrsta spama**“.
+<SettingsPath to={['Zaštita', 'Anti-spam', 'Poruke', 'Simuliraj']} />
+
+Odaberite „**Član za testiranje**“, „**Kanal za testiranje**“ i „**Vrsta spama**“.
 
 <SettingsModal name="antispamSimulate" />
 
-Simulacija provjerava dopuštenja, izuzeća i predviđenu sankciju.
+Simulacija provjerava dopuštenja, izuzeća i predviđenu sankciju. Rezultat navodi:
 
-Rezultat prikazuje i **vrhunac u zadnjem satu** za tog člana, kao postotak praga, zatim presudu i sankciju koja bi se primijenila.
+- **vrhunac u zadnjem satu** za tog člana, u postotku praga;
+- presudu i sankciju koja bi se primijenila.
 
-:::warning Potrebna dopuštenja
-Anti-spam nikoga ne sankcionira ako RaidProtect nema istodobno dopuštenja `Zabrana članova`, `Izbacivanje članova` i `Privremeno isključivanje članova`.
-:::
+## <BotIcon name="Bots" />Discordov AutoMod {#automod}
 
-## 🤖 Discordov AutoMod {#automod}
+**Discordov AutoMod** blokira poruke prema vašim pravilima. RaidProtect ga koristi na dva načina:
 
-RaidProtect radi s **Discordovim AutoModom**:
+- **Sankcioniranje ponavljanja**: kad član nanizava blokirane poruke, okidač „**Spam blokiranih poruka (AutoMod)**“ sankcionira ga (obitelj **Automatizirano**). Za to pravilo AutoModa mora slati svoja **upozorenja** u kanal koji RaidProtect može vidjeti: upravo po tim upozorenjima prepoznajemo blokirane poruke.
+- **Bilježenje svake blokirane poruke**: ako su sankcije aktivne na vašem poslužitelju, svaka poruka koju blokira pravilo AutoModa upisuje se kao upozorenje u povijest člana, osim ako pravilo već primjenjuje timeout. Član za to upozorenje ne prima privatnu poruku. Više pojedinosti na stranici o [sankcijama](./sanctions.mdx).
 
-- **Spam blokiranih poruka**: kad član niže poruke koje blokiraju vaša pravila AutoModa, okidač „**Spam blokiranih poruka (AutoMod)**“ sankcionira ga (obitelj **Automatizirano**). Za to pravilo AutoModa mora slati svoja **upozorenja** u kanal koji RaidProtect može vidjeti: zahvaljujući tim upozorenjima uočavamo blokirane poruke.
-- **Upozorenje za svaku blokiranu poruku**: ako su sankcije na vašem poslužitelju uključene, svaka poruka koju blokira pravilo AutoModa bilježi se kao upozorenje u povijesti člana, osim ako pravilo već primjenjuje timeout. Član za to upozorenje ne prima privatnu poruku. Više pojedinosti na stranici o [sankcijama](./sanctions.mdx).
+## <BotIcon name="Time" />Preventivni slowmode <span className="badge-premium">Premium</span> {#slowmode}
 
-## 🐢 Preventivni slowmode <span className="badge-premium">Premium</span> {#slowmode}
+<FeatureCard premium icon="Time" to="/docs/features/slowmode">
 
-Da biste smirili vrlo aktivan kanal bez sankcioniranja ikoga, [preventivni slowmode](./slowmode.md) (Premium) automatski prilagođava usporeni način vaših kanala prema brzini poruka.
+Kanal se pretrpa iako nitko ne spama? Usporeni način vaših kanala sam se prilagođava njihovu protoku poruka, bez sankcioniranja ikoga.
 
-## 📑 Zapisnici anti-spama {#logs}
+</FeatureCard>
+
+## <BotIcon name="Logs" />Zapisnici anti-spama {#logs}
 
 Svaka sankcija šalje se u vaš kanal zapisnika, s vrstom spama kao razlogom. Za sve sankcije osim upozorenja prilaže se datoteka s izbrisanim porukama: možete je preuzeti ili proširiti.
 
-Za niti i pozivnice zapisnik navodi člana i popisuje što je izbrisano. Ako član stvori još koju u sljedećih 5 minuta, drugi zapisnik i njih popisuje.
+Za niti i pozivnice zapisnik navodi člana i popisuje što je obrisano. Ako član u sljedećih 5 minuta stvori nove, drugi zapisnik popisuje i njih.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="Sažeto" default>
 
-![Snimka zaslona zapisnika anti-spama](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
+![Zapisnik anti-spama RaidProtecta sa sažetom datotekom obrisanih poruka](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam.webp)
 
   </TabItem>
   <TabItem value="moderator" label="Prošireno">
 
-![Snimka zaslona proširenih zapisnika anti-spama](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
+![Zapisnik anti-spama RaidProtecta s proširenim popisom obrisanih poruka](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-logs-anti-spam-expand.webp)
 
   </TabItem>
 </Tabs>
@@ -284,22 +268,34 @@ Za niti i pozivnice zapisnik navodi člana i popisuje što je izbrisano. Ako čl
 
 ## Često postavljana pitanja {#faq}
 
-### Radi li anti-spam bez postavljanja?
+### Kako blokirati spam na Discord poslužitelju?
 
-Dovoljno ga je uključiti, tijekom naredbe `/setup` ili u `/settings`, na kartici Zaštita. Tada koristi predložak Standardno, koji odgovara većini poslužitelja. Zatim možete promijeniti predložak ili podesiti svaku obitelj.
+Dodajte RaidProtect, zatim uključite anti-spam u `/settings`, na kartici „**Zaštita**“. Automatski sankcionira članove koji šalju previše poruka, poveznica, datoteka ili spominjanja. [HoneyPot](./honeypot.md) dopunjuje zaštitu hvatajući spam račune u zamku.
+
+### Je li anti-spam RaidProtecta besplatan?
+
+Da. Otkrivanje, predlošci i izbor sankcija su besplatni. Samo su skrivanje [javne poruke o sankciji](#public-message) i [preventivni slowmode](./slowmode.md) rezervirani za [Premium](/premium) poslužitelje.
+
+### Radi li anti-spam bez podešavanja?
+
+Dovoljno ga je uključiti, tijekom naredbe `/setup` ili u `/settings`, na kartici „**Zaštita**“. Tada koristi predložak Standardno, koji odgovara većini poslužitelja. Zatim možete promijeniti predložak ili prilagoditi svaku obitelj.
+
+### Zašto bot nije sankcionirao člana koji spama?
+
+Upotrijebite [simulaciju](#simulation): ona provjerava dopuštenja RaidProtecta, hijerarhiju uloga, izuzeća, kanal i sankciju za vrstu spama, zatim navodi vrhunac aktivnosti člana u odnosu na prag. Ako testirate sa svojim računom, to je često normalno: osoblje se zadano zanemaruje.
+
+### Koja je razlika između anti-spama i Discordova AutoModa?
+
+Discordov AutoMod blokira poruke koje krše vaša pravila. Anti-spam promatra ponavljanje i sankcionira člana. Njih dvoje rade zajedno: član koji nanizava poruke blokirane [AutoModom](#automod) sankcionira se anti-spamom.
 
 ### Ima li anti-spam razine sigurnosti (visoka, srednja, niska)?
 
 Nema razine osjetljivosti: anti-spam se uključuje ili isključuje. Međutim, nude se tri predloška sankcija (Blago, Standardno i Strogo), a svaka obitelj ili okidač može dobiti vlastitu sankciju.
 
-### Mogu li se određeni kanali ili članovi izuzeti iz anti-spama?
+### Mogu li se neki kanali ili članovi isključiti iz anti-spama?
 
-Da, možete zanemariti određene kanale, kategorije, uloge ili članove. Kanali čiji naziv sadrži „spam“ automatski se zanemaruju. Osoblje (Administrator, Upravljanje poslužiteljem, Upravljanje porukama) zanemaruje se dok god na popis niste dodali nijednu ulogu ni člana.
+Da, možete [zanemariti](#ignore) određene kanale, kategorije, uloge ili članove. Kanali u čijem nazivu stoji „spam“ zanemaruju se automatski. Osoblje (Administrator, Upravljanje poslužiteljem, Upravljanje porukama) zanemaruje se dok god na popis niste dodali nijednu ulogu ni člana.
 
-### Mogu li odabrati sankciju koja se primjenjuje na spam?
+### Mogu li birati sankciju koja se primjenjuje na spam?
 
-Da. Odaberite predložak, podesite sankciju svake obitelji ili prijeđite u napredni način da podesite svaki okidač, od upozorenja do bana. Okidač možete i potpuno isključiti te svakome dati vlastito trajanje.
-
-### Zašto član nije sankcioniran?
-
-Upotrijebite [simulaciju](#simulation): ona provjerava dopuštenja RaidProtecta, hijerarhiju uloga, izuzeća, kanal i sankciju vrste spama, a zatim prikazuje vrhunac aktivnosti člana u odnosu na prag.
+Da. Odaberite [predložak](#presets), podesite sankciju svake obitelji ili prijeđite u [napredni način](#advanced) da podesite svaki okidač, od upozorenja do bana. Možete i potpuno isključiti okidač i svakom dati vlastito trajanje.

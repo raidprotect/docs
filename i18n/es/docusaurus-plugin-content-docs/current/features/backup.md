@@ -1,37 +1,51 @@
 ---
-title: Copias de seguridad
-description: "Haz copias de seguridad de tu servidor de Discord con RaidProtect (canales, roles, permisos, ajustes, emojis), restáuralo tras un raid y deshaz los cambios de un miembro en unos clics."
+title: "Copia de seguridad de servidor de Discord: crear y restaurar"
+sidebar_label: Copias de seguridad
+description: "Haz copias de seguridad de tu servidor de Discord con RaidProtect, restáuralo tras un raid y deshaz los cambios de un miembro en unos clics."
 ---
 
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
+import BackupMockup from '@site/src/components/DiscordMessage/mockups/backup';
 
-¿Un raid, una cuenta del staff hackeada o un error de manipulación? Con `/backup`, dejas tu servidor como estaba, sin rehacerlo todo a mano.
+¿Un raid, una cuenta del staff hackeada o un error de manipulación? Con la copia de seguridad de RaidProtect, dejas tu servidor de Discord como estaba, sin rehacerlo todo a mano.
+
+<BackupMockup />
+
+<InBrief>
+
+- <BotIcon name="Backup" />**Para qué sirve:** recuperar tus canales, tus roles y sus permisos después de un raid o de un error.
+- <BotIcon name="Time" />**Por defecto:** una copia automática te permite remontarte 2 días. Empieza con tu primer `/backup`.
+- <BotIcon name="Settings" />**Dónde encontrarla:** `/backup`, o <SettingsPath to={['Utilidades', 'Copias de seguridad']} />
+
+</InBrief>
 
 | Tu situación | Qué hacer |
 | --- | --- |
-| Un miembro lo ha roto todo, o un canal se eliminó por error | [Volver atrás](#undo): solo se deshacen los cambios que elijas. |
+| Un miembro lo ha roto todo, o se ha eliminado un canal por error | [Volver atrás](#undo): solo se deshacen los cambios elegidos. |
 | Todo el servidor está afectado | [Restaurar una copia de seguridad](#restore): el servidor recupera el estado de un día concreto. |
 | Preparas un cambio importante | [Crea una copia de seguridad](#create) antes de empezar. |
 
-## ❓ ¿Cómo funciona? {#working}
+## <BotIcon name="Info" />¿Cómo funciona? {#working}
 
 RaidProtect guarda dos cosas por ti:
 
 - **El estado del servidor** de hace 2 días: es la [copia automática](#automatic). Empieza con tu primer `/backup`.
-- **Cada cambio hecho desde entonces**, con su autor y su fecha: es lo que permite [volver atrás](#undo). No hay nada que activar.
+- **Cada cambio hecho desde entonces**, con su autor y su fecha: es lo que permite [volver atrás](#undo). No hay que activar nada.
 
-Puedes añadir tus propias copias. RaidProtect nunca restaura nada por sí solo: una **vista previa** muestra lo que va a cambiar, y nada se mueve hasta que confirmes.
+Puedes añadir tus propias copias. RaidProtect nunca restaura nada por su cuenta: una **vista previa** muestra lo que va a cambiar y nada se mueve hasta que confirmes.
 
-Todo ocurre en `/backup`, o en `/settings` > Utilidades > Copias de seguridad. Haz clic en los botones para probarlo:
+<Command name="/backup" />
+
+Todo ocurre en este comando. Haz clic en los botones para probar:
 
 <Settings start="backup" />
 
-## 💾 Crear una copia de seguridad {#create}
+## <BotIcon name="Backup" />Crear una copia de seguridad {#create}
 
 1. En `/backup`, haz clic en “**Crear**”.
 2. Ponle un nombre y envíalo.
 
-Se conserva hasta que la elimines. Tienes derecho a **1 copia**, o a **5** con <PremiumTag />
+Se guarda hasta que la elimines. Tienes derecho a **1 copia**, o a **5** con <PremiumTag />.
 
 | Se guarda | No se guarda |
 | --- | --- |
@@ -44,7 +58,7 @@ Se conserva hasta que la elimines. Tienes derecho a **1 copia**, o a **5** con <
 
 Haz clic en “**Abrir**” para ver lo que contiene una copia y lo que ha cambiado en el servidor desde entonces. El menú “**…**” permite renombrarla o eliminarla.
 
-## 🕒 La copia automática {#automatic}
+## <BotIcon name="Time" />La copia automática {#automatic}
 
 Hay una por servidor. Avanza cada día, para que siempre tengas un estado reciente a mano, aunque nunca hayas creado una copia.
 
@@ -65,7 +79,7 @@ RaidProtect está leyendo tu servidor, justo después de abrir `/backup` por pri
 
 </details>
 
-## ⏪ Volver atrás {#undo}
+## <BotIcon name="Rollback" />Volver atrás {#undo}
 
 Volver atrás deshace **solo los cambios que elijas**. El resto del servidor no se mueve.
 
@@ -83,11 +97,11 @@ Volver atrás deshace **solo los cambios que elijas**. El resto del servidor no 
 2. En “**Filtrar por miembro**”, elige su cuenta.
 3. En “**Filtrar por periodo**”, indica cuándo empezó todo.
 
-Todo lo que ha cambiado desde entonces ya está marcado: solo queda comprobar la vista previa.
+Todo lo que ha cambiado desde entonces ya está marcado: solo queda revisar la vista previa.
 
 ### Los filtros {#undo-filters}
 
-Los tres filtros se combinan. Para un periodo concreto, haz clic en “**Elegir fechas…**” y escribe simplemente `14/12 18:00` o `ayer 18:00`.
+Los tres filtros se combinan. Para un periodo concreto, haz clic en “**Elegir fechas…**” y escribe, por ejemplo, `14/12 18:00` o `ayer 18:00`.
 
 Al volver atrás se deshacen **500 cambios como máximo**. Si hay más, lanza una segunda vez, o [restaura una copia de seguridad](#restore).
 
@@ -108,7 +122,7 @@ Un canal recreado vuelve **sin sus mensajes**. Un webhook recreado cambia de dir
 <details>
 <summary>¿Un cambio marcado no aparece en la vista previa?</summary>
 
-La vista previa indica cuántos cambios se dejan de lado, y por qué:
+La vista previa indica cuántos cambios se dejan de lado y por qué:
 
 - el servidor ya está como antes;
 - el canal o el rol modificado ya no existe: marca también su eliminación para recuperarlo;
@@ -120,11 +134,11 @@ La vista previa indica cuántos cambios se dejan de lado, y por qué:
 <details>
 <summary>¿La lista de cambios está vacía?</summary>
 
-RaidProtect lee los cambios en el registro de auditoría de Discord: necesita el permiso “**Ver registro de auditoría**”. No hace falta activar los [logs](./logs.md).
+RaidProtect lee los cambios en el registro de auditoría de Discord: necesita el permiso “**Ver el registro de auditoría**”. No hace falta activar los [logs](./logs.md).
 
 </details>
 
-## ♻️ Restaurar una copia de seguridad {#restore}
+## <BotIcon name="Refresh" />Restaurar una copia de seguridad {#restore}
 
 1. En `/backup`, haz clic en “**Abrir**” junto a una copia y luego en “**Restaurar**”.
 2. Elige un [modo](#modes).
@@ -136,11 +150,11 @@ RaidProtect lee los cambios en el registro de auditoría de Discord: necesita el
 
 | Modo | Recrea lo que falta | Deja como estaba lo que ha cambiado | Elimina lo que es nuevo |
 | --- | :---: | :---: | :---: |
-| **Recrear lo que falta** | ✅ | ❌ | ❌ |
-| **Recrear y restablecer** | ✅ | ✅ | ❌ |
-| **Reemplazar el servidor** | ✅ | ✅ | ✅ |
+| **Recrear lo que falta** | Sí | No | No |
+| **Recrear y restablecer** | Sí | Sí | No |
+| **Reemplazar el servidor** | Sí | Sí | Sí |
 
-Si dudas, quédate con “**Recrear y restablecer**”: no se elimina nada.
+Si tienes dudas, quédate con “**Recrear y restablecer**”: no se elimina nada.
 
 :::danger
 “**Reemplazar el servidor**” no se puede deshacer. Un canal eliminado pierde sus mensajes, y un rol eliminado se quita a sus miembros. Por eso RaidProtect te pide copiar el nombre del servidor antes de empezar.
@@ -158,7 +172,7 @@ En la vista previa, el menú “**Elementos**” permite elegir solo algunos rol
 | El rol está por encima del de RaidProtect | Sube el rol de RaidProtect y haz clic en “**Actualizar**”. |
 | El rol está por encima del tuyo | Pídeselo al propietario, o a un miembro situado más arriba. |
 | RaidProtect no tiene el permiso que debe devolver | Dáselo al rol de RaidProtect. |
-| Un canal ajusta “**Gestionar permisos**” | Da el permiso “**Administrador**” a RaidProtect: Discord lo exige. |
+| Un canal tiene “**Gestionar permisos**” | Da el permiso “**Administrador**” a RaidProtect: Discord lo exige. |
 | Es el rol de un bot o de los boosts | Nada: solo Discord puede recrearlo. |
 
 RaidProtect nunca elimina sus propios roles, ni el canal de reglas y el de actualizaciones de un servidor de comunidad.
@@ -168,7 +182,7 @@ RaidProtect nunca elimina sus propios roles, ni el canal de reglas y el de actua
 <details>
 <summary>¿La vista previa habla de permisos peligrosos?</summary>
 
-Un rol va a recibir permisos sensibles, a veces incluso **todos los miembros del servidor** (@everyone). Continúa solo si sabes de dónde vienen.
+Un rol va a recibir permisos sensibles, a veces incluso **todos los miembros del servidor** (`@everyone`). Continúa solo si sabes de dónde vienen.
 
 </details>
 
@@ -179,29 +193,29 @@ RaidProtect no copia las imágenes. Vuelven mientras Discord conserve el archivo
 
 </details>
 
-## ⏳ Durante la operación {#progress}
+## <BotIcon name="Activity" />Durante la operación {#progress}
 
-RaidProtect hace los cambios uno por uno. Puedes cerrar el mensaje: todo continúa, y el resumen llega a los [logs de RaidProtect](./moderation.mdx#logs). También puedes cancelar, pero lo que ya está hecho se queda como está.
+RaidProtect hace los cambios uno a uno. Puedes cerrar el mensaje: todo continúa y el resumen llega a los [logs de RaidProtect](./moderation.mdx#logs). También puedes cancelar, pero lo que ya se ha hecho se queda.
 
 <details>
 <summary>¿Por qué no empieza enseguida?</summary>
 
-Solo corre una operación a la vez por servidor, y hay una cola compartida entre todos los servidores. Un servidor que ya ha hecho muchos cambios en una hora también espera un poco: la pantalla indica la hora de inicio, y todo arranca sin ti. Los servidores [Premium](/es/premium) pasan primero y van más rápido.
+Solo se ejecuta una operación a la vez por servidor y se comparte una cola entre todos los servidores. Un servidor que ya ha hecho muchos cambios en una hora también espera un poco: la pantalla indica la hora de inicio y todo arranca sin ti. Los servidores [Premium](/premium) pasan delante y van más rápido.
 
 </details>
 
 <details>
 <summary>¿Hay fallos en el resultado?</summary>
 
-El resultado da el motivo de cada fallo. Corrige lo que bloquea y vuelve a lanzar la vista previa: solo muestra lo que queda por hacer.
+El resultado indica el motivo de cada fallo. Corrige lo que bloquea y vuelve a lanzar la vista previa: solo muestra lo que queda por hacer.
 
 </details>
 
 ### Tus ajustes de RaidProtect siguen {#rewire}
 
-¿Un canal de logs o un rol de jail eliminado y luego recreado? RaidProtect usa la nueva versión, sin nada que ajustar. Una sola excepción: si el canal del [captcha](./captcha.md) había desaparecido, vuelve a activar el captcha en `/settings`.
+¿Se ha eliminado y vuelto a crear un canal de logs o un rol de jail? RaidProtect usa la nueva versión, sin que tengas que ajustar nada. Única excepción: si el canal del [captcha](./captcha.md) había desaparecido, vuelve a activar el captcha en `/settings`.
 
-## 🔐 ¿Quién puede restaurar? {#access}
+## <BotIcon name="Key" />¿Quién puede restaurar? {#access}
 
 Por defecto, **solo el propietario del servidor** puede restaurar, volver atrás o eliminar una copia. Puede autorizarlo a todos los administradores en `/backup` > “**Quién puede restaurar**”.
 
@@ -211,6 +225,28 @@ Los administradores siempre pueden crear una copia y ver la lista de cambios.
 Una cuenta de administrador hackeada podría reemplazar todo el servidor. Abre la restauración solo si confías en cada administrador.
 :::
 
-## 📜 Historial {#history}
+## <BotIcon name="AuditLogs" />Historial {#history}
 
 El botón “**Historial**” de `/backup` muestra las 10 últimas restauraciones y vueltas atrás: quién, cuándo y el resultado. Los [logs del servidor](./logs.md) también anotan cada copia creada o eliminada.
+
+## Preguntas frecuentes {#faq}
+
+### ¿Cómo recuperar un canal de Discord eliminado?
+
+Haz `/backup` y abre la “**Copia automática**”. Haz clic en “**Ver los cambios**”, marca la eliminación del canal, revisa la vista previa y haz clic en “**Volver atrás**”. El canal se recrea con sus permisos, pero sin sus mensajes. Puedes remontarte 2 días, 30 con [Premium](/premium). Por defecto, [solo el propietario del servidor](#access) puede hacerlo.
+
+### ¿Se pueden recuperar los mensajes de un canal de Discord eliminado?
+
+No. Una copia contiene los canales, los roles, los permisos y los ajustes del servidor, nunca los mensajes. Un canal recreado vuelve vacío.
+
+### ¿Cómo hacer una copia de seguridad de mi servidor de Discord?
+
+Haz `/backup`, haz clic en “**Crear**”, ponle un nombre a la copia y envíalo. Se guarda hasta que la elimines. Además, RaidProtect actualiza una copia automática cada día, en cuanto hayas abierto `/backup` una vez.
+
+### ¿Qué hacer si una cuenta del staff ha sido hackeada?
+
+Quítale primero los permisos al miembro, o banéalo. Después, en `/backup`, abre la “**Copia automática**” y filtra los cambios por ese miembro: puedes [deshacer todo lo que ha cambiado](#undo-member) sin tocar el resto del servidor.
+
+### ¿La copia de seguridad del servidor es gratuita?
+
+Sí. Tienes derecho a 1 copia creada por ti, además de la copia automática que remonta 2 días. Con [Premium](/premium), pasas a 5 copias y a 30 días, y tus operaciones pasan delante en la cola.

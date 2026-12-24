@@ -1,42 +1,47 @@
 ---
-title: Chiusura dei MP
-description: "La Chiusura dei MP di RaidProtect blocca in modo duraturo i messaggi privati provenienti dal tuo server Discord, uno scudo contro spam e truffe."
+title: "Bloccare i MP tra i membri di un server Discord"
+sidebar_label: Chiusura dei MP
+description: "Blocca i MP tra i membri del tuo server Discord per fermare spam e truffe, senza dover rinnovare il blocco ogni 24 ore."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import DmLockMockup from '@site/src/components/DiscordMessage/mockups/dm-lock';
-
-<DmLockMockup />
-
 import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-La funzionalità **Chiusura dei MP** di RaidProtect permette di chiudere in modo permanente l'accesso ai messaggi privati (MP) inviati dal server, superando così il limite nativo di Discord che permette questo blocco solo per 24 ore tramite l'azione di cybersicurezza “**Metti in pausa i MP**”.
+Un account malevolo che entra nel tuo server Discord può scrivere in messaggio privato a tutti i tuoi membri, fuori dalla vista dei moderatori. La **Chiusura dei MP** di RaidProtect blocca questi messaggi. Discord offre questo blocco per un massimo di 24 ore; noi lo rinnoviamo finché lo tieni attivo.
 
-## 🚦 Casi d'uso e raccomandazioni {#recommendations}
+<DmLockMockup />
 
-- **Server esposti a spam o molestie:** La Chiusura dei MP è particolarmente consigliata per le community pubbliche o con un grande pubblico, dove i rischi di abusi tramite MP sono maggiori.
-- **Eventi temporanei o periodi sensibili:** In occasione di lanci, annunci importanti o periodi di forte affluenza (es.: concorsi, promozioni), attivare la Chiusura dei MP permette di prevenire i tentativi di [phishing](/it/learn/token-grabber) o di truffa.
-- **Community con un pubblico giovane:** Per i server che contano un gran numero di minorenni, limitare i MP può rafforzare la sicurezza e prevenire comportamenti inappropriati.
-- **Protezione continua:** Grazie all'automazione, non c'è alcuna finestra di vulnerabilità legata alla dimenticanza del rinnovo manuale.
+<InBrief>
 
-## ❓ Funzionamento della Chiusura dei MP {#working}
+- <BotIcon name="DmlockWhite" />**A cosa serve:** impedire a spammer e truffatori di scrivere in MP ai tuoi membri.
+- <BotIcon name="Settings" />**Dove si regola:** <SettingsPath to={['Protezione', 'Chiusura dei MP']} /> o il comando `/dmlock`
 
-RaidProtect rinnova automaticamente il blocco dei MP prima della sua scadenza, senza alcun periodo di vulnerabilità.
+</InBrief>
 
-:::info
-Resta possibile inviare e ricevere messaggi con:
-- i propri amici
-- i bot
-- lo staff
-:::
+## <BotIcon name="Alert" />Quando chiudere i MP? {#recommendations}
+
+- **Server pubblico o molto frequentato:** più membri ci sono, più è alto il rischio di spam e molestie in MP.
+- **Periodo delicato:** un lancio, un annuncio importante, un concorso o una promozione attirano tentativi di [phishing](/learn/token-grabber) e di truffa.
+- **Community giovane:** su un server con molti minorenni, limitare i MP aiuta a prevenire comportamenti inappropriati.
+
+## <BotIcon name="DmlockWhite" />Come funziona? {#working}
+
+RaidProtect usa l'azione di sicurezza di Discord “Metti in pausa i MP”, limitata a 24 ore. La rinnova prima che scada: i MP non si riaprono mai nel frattempo, anche se nessuno ci pensa.
+
+I tuoi membri possono comunque scambiarsi MP con:
+- i propri amici;
+- le persone con cui hanno già scambiato messaggi;
+- i bot;
+- lo staff.
+
 :::warning
-Le funzioni della community di Discord sono indispensabili al buon funzionamento della Chiusura dei MP. [Segui la nostra guida per verificare l'attivazione della community sul tuo server.](../guides/community.md)
+La Chiusura dei MP richiede le funzioni community di Discord. [Verifica che la community sia attivata sul tuo server.](../guides/community.md)
 :::
 
-## 🚩 Configurazione della Chiusura dei MP {#config}
+## <BotIcon name="Settings" />Chiudere i MP {#config}
 
 1. Esegui il [comando `/settings`](../setup.md#settings).
 2. Apri la scheda “**Protezione**”.
@@ -47,22 +52,18 @@ Le funzioni della community di Discord sono indispensabili al buon funzionamento
 
 ### Comando /dmlock {#dmlock}
 
-Puoi anche usare il comando: ```/dmlock```
+<Command name="/dmlock" />
 
-Apre la schermata “**Configurazione dei MP chiusi**”, con un interruttore per attivare o disattivare la protezione. Se manca un prerequisito (modalità Community o permesso “**Gestire il server**”), un riquadro te lo indica e il pulsante “**Aggiornare**” ti permette di verificare di nuovo dopo la correzione. Il comando è riservato ai membri che hanno il permesso “**Gestire il server**”.
+Il comando apre la schermata “**Configurazione dei MP chiusi**”, con un interruttore per attivare o disattivare la protezione. Se manca un prerequisito (la community o il permesso “**Gestire il server**”), un riquadro te lo indica. Correggilo, poi clicca su “**Aggiornare**” per verificare di nuovo.
 
 <Settings start="dmlockCommand" />
 
-## ℹ️ Comando /dmlock-info {#info}
+## <BotIcon name="Info" />Avvisare i tuoi membri con /dmlock-info {#info}
 
-Il comando `/dmlock-info` permette di informare i membri sullo stato attuale della **Chiusura dei MP** sul server. Mostra un messaggio chiaro che indica se la restrizione è **attivata** o **disattivata**, accompagnato da una spiegazione didattica sulla sua utilità.
+<Command name="/dmlock-info" />
 
-**Obiettivo:**
-- Spiegare perché i MP sono limitati (lotta contro spam, truffe, phishing).
-- Ridurre la confusione e le domande ricorrenti dei nuovi membri.
-- Ricordare le condizioni per continuare a scambiarsi MP (amici, staff, bot, contatti precedenti).
+Un nuovo membro che non riesce a inviare un MP rischia di chiedere il perché al tuo team. Questo comando gli risponde: mostra se i MP sono chiusi o aperti sul server, perché (spam, truffe, phishing) e con chi può ancora scambiare messaggi (amici, staff, bot, vecchi contatti).
 
-**Esempio di visualizzazione**
 <SeparatedBox>
 <Tabs>
   <TabItem value="enable" label="Attivato" default>
@@ -78,15 +79,19 @@ Il comando `/dmlock-info` permette di informare i membri sullo stato attuale del
 </Tabs>
 </SeparatedBox>
 
-### ⚙️ Buone pratiche
+### Buone pratiche {#bonnes-pratiques}
 
-- Invita i membri attivi a usare `/dmlock-info` per rispondere alle domande dei nuovi membri.
-- Mostralo regolarmente oppure fissalo nei tuoi canali di benvenuto.
-- Combinalo con le tue regole o i tuoi annunci per ricordare la politica anti-spam del server.
+- Invita i membri attivi a usare `/dmlock-info` per rispondere alle domande dei nuovi.
+- Mostra il messaggio regolarmente, oppure fissalo nei canali di benvenuto.
+- Uniscilo alle tue regole o ai tuoi annunci per ricordare la politica anti-spam del server.
 
 ## Domande frequenti {#faq}
 
-### Dove si attiva la Chiusura dei MP?
+### Come impedire ai membri di un server Discord di scriversi in MP?
+
+Attiva la Chiusura dei MP con `/dmlock`. I MP tra membri che non si conoscono vengono bloccati; amici, vecchi contatti, bot e staff possono comunque scrivere.
+
+### Dove attivare la Chiusura dei MP?
 
 In `/settings`, scheda Protezione, cliccando su “Modifica” accanto a “Chiusura dei MP”, poi spuntando “Chiudi i messaggi privati del server”. Anche il comando `/dmlock` apre una schermata dedicata.
 
@@ -94,13 +99,17 @@ In `/settings`, scheda Protezione, cliccando su “Modifica” accanto a “Chiu
 
 Manca un prerequisito: la modalità Community di Discord deve essere attivata sul tuo server, e RaidProtect deve avere il permesso “Gestire il server”.
 
-### Per quanto tempo i MP restano chiusi?
+### Per quanto tempo restano chiusi i MP?
 
 Finché la protezione è attiva. Discord limita la sua azione di sicurezza a 24 ore, e noi la rinnoviamo automaticamente finché non disattivi la Chiusura dei MP.
 
-### I membri possono ancora scriversi nei MP?
+### I membri possono ancora scriversi in MP?
 
 Sì, se sono amici o hanno già scambiato messaggi. Anche i bot e lo staff possono sempre inviare MP.
+
+### Si possono chiudere i MP solo durante un raid?
+
+Sì, con l'opzione [Chiudere i MP](./raid-mode.md#close-dm) dell'Auto RaidMode. I MP si chiudono quando la modalità raid si attiva e tornano all'impostazione precedente alla fine. Si applica solo con l'azione “**Bloccare gli inviti**”.
 
 ### Il DISCON attiva la Chiusura dei MP?
 

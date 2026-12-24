@@ -1,54 +1,68 @@
 ---
-title: Conturi duble
-description: "Conturile duble din RaidProtect leagă conturile aceleiași persoane pe serverul tău Discord: banul unuia se aplică și celorlalte, fără ocolire."
+title: "Conturi duble pe Discord: depistează-le și sancționează-le"
+sidebar_label: Conturi duble
+description: "Depistează conturile duble de pe serverul tău Discord, leagă-le cu /alt și împiedică un membru cu ban să revină cu un al doilea cont."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-**Conturile duble** permit echipei tale să declare că mai multe conturi Discord aparțin aceleiași persoane. [Sancțiunile](./sanctions.mdx) unuia se extind atunci la celelalte: un membru cu ban nu mai revine cu un al doilea cont pentru a ocoli sancțiunea.
+Banezi un membru de pe serverul tău Discord, iar el revine a doua zi cu un al doilea cont. **Conturile duble** din RaidProtect îi permit echipei tale să declare că mai multe conturi aparțin aceleiași persoane. [Sancțiunile](./sanctions.mdx) unuia se extind apoi la celelalte.
 
 <ExperimentCard title="Identity Update">
 
-Conturile duble fac parte din **Identity Update**, aflat în experimentare și deja disponibil în beta.
+**Identity Update** este un experiment rezervat serverelor <PremiumTag />.
 
 </ExperimentCard>
 
-## ❓ Cum funcționează? {#working}
+<InBrief>
 
-- **Un grup pe persoană**: un grup adună conturile pe care echipa ta le consideră o singură persoană. Grupurile sunt proprii serverului tău: nimic nu este partajat cu alte servere.
-- **Sancțiuni partajate** ([Premium](/ro/premium)): banul, excluderea, mute-ul, jail-ul și timeout-ul se extind la celelalte conturi ale grupului, în funcție de [modul](#modes) pe care îl alegi pentru fiecare sancțiune. Sancțiunea rămâne pe numele contului vizat, iar celelalte primesc statutul ei. Ea nu se extinde niciodată la conturile care moderează serverul (administrare, gestionarea serverului, ban, excludere sau timeout pentru membri), la proprietar sau la boți. Fără Premium, conturile se leagă și se consultă, dar nicio sancțiune nu se extinde: logul sancțiunii citează atunci celelalte conturi ale membrului.
-- **Ridicare comună**: ridicarea sancțiunii unuia dintre conturi, oricare ar fi el, o ridică pentru toate, cu sau fără Premium.
+- <BotIcon name="User" />**La ce folosește:** leagă conturile aceleiași persoane, ca să nu-și ocolească sancțiunile.
+- <BotIcon name="Alert" />**Implicit:** la captcha, un cont dublu probabil alertează echipa ta; botul leagă singur doar conturile cu încrederea „**Puternic**”.
+- <BotIcon name="Settings" />**Unde se reglează:** <SettingsPath to={['Moderare', 'Conturi duble']} />
+
+</InBrief>
+
+## <BotIcon name="User" />Cum funcționează conturile duble? {#working}
+
+Un **grup** adună conturile pe care echipa ta le consideră aceeași persoană. Grupurile sunt proprii serverului tău: nimic nu este partajat cu alte servere. Un cont intră într-un grup în două moduri:
+
+- **De către echipa ta**, cu [comanda `/alt`](#alt).
+- **De către captcha**: [Activity-ul captcha](./captcha.md#activity-alts) poate lega singur două conturi sigure că sunt aceeași persoană sau poate [alerta echipa ta](#alerts) despre o legătură probabilă. Se sprijină pe dispozitiv, [niciodată pe adresa IP](#ip).
+
+Odată conturile legate:
+
+- **Sancțiuni partajate** <PremiumTag />: banul, excluderea, mute-ul, jailul și timeout-ul se extind la celelalte conturi ale grupului, în funcție de [modul](#modes) pe care îl alegi pentru fiecare sancțiune. Sancțiunea rămâne pe numele contului vizat, celelalte primesc starea ei. Timeout-urile și mute-urile puse de AutoMod-ul Discord se extind și ele.
+- **Ridicare comună**: ridicarea sancțiunii unuia dintre conturi, oricare ar fi, o ridică pentru toate.
 - **Căutare grupată**: [căutarea sancțiunilor](./sanctions.mdx#search) unui cont le arată și pe cele ale celorlalte conturi din grup.
-- **AutoMod-ul Discord**: timeouturile și mute-urile aplicate de AutoMod-ul Discord se extind și ele la conturile legate.
-- **Depistate de captcha**: [Activity-ul captcha](./captcha.md#activity-alts) poate lega singur două conturi sigur aparținând aceleiași persoane sau [poate alerta echipa ta](#alerts) în cazul unei legături probabile. Se bazează pe dispozitiv, [niciodată pe adresa IP](#ip).
 - **Loguri**: legăturile, scoaterile și schimbările de cont principal sunt înregistrate în [logurile de moderare](./moderation.mdx#logs). Logul unei sancțiuni citează conturile legate cu numele lor de utilizator și, în format embed, are un buton „**Conturi legate**” care deschide panoul `/alt` al membrului sancționat.
 
-**Limite:** niciuna pentru numărul de conturi dintr-un grup sau pentru numărul de grupuri. O sancțiune se extinde la **10 conturi legate** deodată: următoarele sunt sancționate la următorul lor mesaj sau la sosire, iar butonul de sub sancțiune le sancționează imediat.
+O sancțiune nu se extinde **niciodată** la conturile care moderează serverul (administrare, gestionarea serverului, interzicerea accesului, excluderea sau suspendarea membrilor), la proprietar sau la boți.
 
-## 🔗 Leagă conturi cu /alt {#alt}
+**Limite:** niciuna pentru numărul de conturi dintr-un grup sau numărul de grupuri. O sancțiune se extinde la **10 conturi legate** deodată: următoarele sunt sancționate la următorul lor mesaj sau la sosire, iar butonul de sub sancțiune le sancționează imediat.
 
-Folosește comanda: ```/alt [user] [other]```
+## <BotIcon name="Invite" />Leagă conturi cu /alt {#alt}
 
-- Fără opțiuni: afișează lista grupurilor de conturi legate ale serverului. Butonul „**Leagă conturi**” leagă acolo doi membri ai serverului sau două conturi absente de pe server, prin identificatorii lor.
-- Cu `[user]`: afișează grupul acelui cont sau doar acel cont, dacă nu este legat de niciun altul. Fiecare cont apare acolo cu starea lui (cu ban pe server, pe server, nu este pe server, în carantină), contul principal fiind primul.
-- Cu `[user]` și `[other]`: leagă direct cele două conturi, declarate ca aceeași persoană.
+<Command name="/alt [user] [other]" />
 
-Dacă unul dintre conturile grupului are deja ban ([Premium](/ro/premium)), conturile legate împart același ban: RaidProtect îți propune să „**Dă ban și celorlalte**”, să „**Ridică banul**” contului cu ban pentru toate sau să decizi „**Mai târziu**”.
+- **Fără opțiuni**, comanda afișează lista grupurilor de conturi legate ale serverului. Butonul „**Leagă conturi**” leagă acolo doi membri ai serverului sau două conturi absente, după ID.
+- **Cu `[user]`**, afișează grupul acelui cont, sau doar contul respectiv dacă nu este legat de niciun altul. Fiecare cont apare cu starea lui (cu ban pe server, pe server, nu este pe server, în carantină), contul principal primul.
+- **Cu `[user]` și `[other]`**, leagă direct cele două conturi, declarate ca aceeași persoană.
 
-Înlocuiește `[user]` și `[other]` cu mențiunea sau [identificatorul](../guides/id.mdx) conturilor dorite. Boții nu pot fi legați.
+Înlocuiește `[user]` și `[other]` cu mențiunea sau [ID-ul](../guides/id.mdx) conturilor dorite. Boții nu pot fi legați. Butoanele din `/alt` cer aceeași permisiune ca și comanda.
 
-Din panoul unui grup:
+Dacă unul dintre conturile grupului are deja ban, conturile legate împart același ban <PremiumTag />. RaidProtect îți propune să „**Dai ban și celorlalte**”, să „**Ridici banul**” contului cu ban pentru toate sau să decizi „**Mai târziu**”.
 
-- „**Leagă un membru**” adaugă un cont în grup: un membru al serverului sau identificatorul Discord al unui cont absent de pe server.
-- Fiecare cont are meniul lui „...”: „**Cont principal**” îl face contul care rămâne când [Un singur cont pe persoană](#single-account) este activ, „**Deschide /alt-ul lui**” îi afișează panoul, iar „**Scoate din grup**” rupe legătura. Un cont scos nu mai este tratat ca aceeași persoană, dar dacă a primit ban împreună cu grupul, banul rămâne.
+### Gestionează un grup {#manage-group}
+
+Din panoul unui grup, „**Leagă un membru**” adaugă un cont: un membru al serverului sau ID-ul Discord al unui cont absent de pe server. Fiecare cont are și meniul lui „...”:
+
+- „**Cont principal**” îl face contul care rămâne atunci când [Un singur cont pe persoană](#single-account) este activ.
+- „**Deschide /alt-ul lui**” afișează panoul lui.
+- „**Scoate din grup**” rupe legătura. Un cont scos nu mai este tratat ca aceeași persoană, dar dacă a primit ban odată cu grupul, rămâne cu ban.
 
 Conturile legate ale unui membru le găsești și în [vizualizarea de moderare `/modview`](./moderation.mdx#modview), cu butonul „**Gestionează**”.
 
-:::info
-Comanda `/alt` și butoanele ei cer permisiunea **Interzice accesul membrilor**.
-:::
-
-## 🛠️ Configurarea conturilor duble {#config}
+## <BotIcon name="Settings" />Configurarea conturilor duble {#config}
 
 1. Rulează [comanda `/settings`](../setup.md#settings).
 2. Deschide fila „**Moderare**”.
@@ -56,16 +70,17 @@ Comanda `/alt` și butoanele ei cer permisiunea **Interzice accesul membrilor**.
 
 <Settings start="alts" />
 
-Ecranul se deschide cu setarea gratuită [Un singur cont pe persoană](#single-account), apoi urmează sancțiunile conturilor legate, marcate Premium acolo unde sunt.
+Ecranul se deschide pe setarea [Un singur cont pe persoană](#single-account), apoi urmează sancțiunile conturilor legate.
 
 ### Sancțiunile conturilor legate <span className="badge-premium">Premium</span> {#modes}
 
-Pentru fiecare sancțiune, alege cum se extinde la grup:
+<SettingsPath to={['Moderare', 'Conturi duble', 'Sancțiunile conturilor legate']} />
 
-1. Pe ecranul Conturi duble, apasă pe „**Modifică**” lângă „**Sancțiunile conturilor legate**”.
-2. În fereastră, alege un mod pentru fiecare sancțiune.
+<PremiumCard only compact>
 
-Selectorul „**Setează tot pe…**” de pe ecran aplică același mod tuturor sancțiunilor deodată.
+Pentru fiecare sancțiune, alege cum se extinde la grup: apasă „**Modifică**”, apoi alege un mod pentru fiecare. Selectorul „**Setează tot pe…**” de pe ecran aplică același mod tuturor sancțiunilor deodată.
+
+</PremiumCard>
 
 <SettingsModal name="altsModes" />
 
@@ -78,19 +93,21 @@ Selectorul „**Setează tot pe…**” de pe ecran aplică același mod tuturor
 
 ### Sancțiune de grup {#group-sanction}
 
-Când o sancțiune se extinde la mai multe conturi, ea apare în istoric ([`/sanctions`](./sanctions.mdx#search), `/modview`) ca **o singură sancțiune de grup** (de exemplu „**Ban de grup**”), care enumeră conturile vizate („**Conturi**”) cu starea fiecăruia. Fiecare cont își păstrează propriul rând, marcat „Face parte din sancțiunea de grup”. Anularea, ștergerea sau modificarea (motiv, durată) sancțiunii de grup acționează asupra tuturor conturilor deodată. Un cont vede doar propriul rând în `/my-sanctions`.
+Când o sancțiune se extinde la mai multe conturi, istoricul ([`/sanctions`](./sanctions.mdx#search), `/modview`) afișează **o singură sancțiune de grup**, de exemplu „**Ban de grup**”. Ea listează conturile vizate („**Conturi**”) cu starea fiecăruia.
+
+- Anularea, ștergerea sau modificarea (motiv, durată) sancțiunii de grup acționează asupra tuturor conturilor deodată.
+- Fiecare cont își păstrează propriul rând, marcat „Face parte din sancțiunea de grup”. Este singurul pe care îl vede în `/my-sanctions`.
 
 ### Sancțiune de ocolire {#evasion}
 
-Sancțiunea de ocolire se aplică unui cont legat prins în modul „**Capcană**”: el sosește pe server sau scrie pe el în timpul sancțiunii grupului său.
+<SettingsPath to={['Moderare', 'Conturi duble', 'Sancțiune de ocolire']} />
 
-1. Pe ecranul Conturi duble, apasă pe „**Modifică**” lângă „**Sancțiune de ocolire**”.
-2. În fereastră, alege „**Sancțiune**” și, dacă este nevoie, „**Durată**”.
-
-<SettingsModal name="altsEvasion" />
+Se aplică unui cont legat tratat în modul „**Capcană**”: ajunge pe server sau scrie pe el în timpul sancțiunii grupului său. Apasă „**Modifică**”, apoi alege „**Sancțiunea**” și, la nevoie, „**Durata**” ei:
 
 - „**Restul sancțiunii**” *(implicit)*: contul împarte sancțiunea grupului până la sfârșitul ei, fără o sancțiune pe numele lui.
 - **O sancțiune** (Ban, Excludere, Mute, Jail sau Timeout): ea este aplicată pe numele lui, cu durata ei proprie, și apoi este valabilă pentru tot grupul. Un mute sau un jail revine dacă contul părăsește serverul și apoi intră din nou. Lasă durata goală pentru o sancțiune permanentă (ex.: `1h`, `3d`, `2w`).
+
+<SettingsModal name="altsEvasion" />
 
 :::info
 Un timeout cere întotdeauna o durată, de cel mult 28 de zile. Mute-ul și jail-ul cer ca [rolul](./sanctions.mdx#config) lor să fie configurat.
@@ -98,12 +115,9 @@ Un timeout cere întotdeauna o durată, de cel mult 28 de zile. Mute-ul și jail
 
 ### Un singur cont pe persoană {#single-account}
 
-Cu această setare, gratuită ca și depistarea prin captcha, doar **contul principal** al fiecărui grup circulă pe server. Celelalte conturi sunt puse în **carantină** cu [rolul de jail](./sanctions.mdx#jail) (sancțiunea „**Carantină**” în istoric). Ele ies singure din carantină dacă devin contul principal sau dacă sunt scoase din grup.
+<SettingsPath to={['Moderare', 'Conturi duble', 'Un singur cont pe persoană']} />
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă pe „**Configurează**” lângă „**Conturi duble**”.
-4. Apasă pe „**Activează**” lângă „**Un singur cont pe persoană**”.
+Apasă „**Activează**” pentru ca doar **contul principal** al fiecărui grup să circule pe server. Celelalte conturi sunt puse în **carantină** cu [rolul de jail](./sanctions.mdx#jail) (sancțiunea „**Carantină**” în istoric). Ies singure din ea dacă devin contul principal sau dacă sunt scoase din grup.
 
 :::info
 Această setare cere un [rol Jail](./sanctions.mdx#jail). Dacă nu există niciunul, o fereastră îți propune „**Activează și configurează jailul**”: setarea este activată, iar conturile secundare sunt puse în carantină de îndată ce rolul există.
@@ -115,12 +129,14 @@ RaidProtect reține dacă o legătură vine de la echipa ta sau de la bot ([capt
 
 ### Alerte de cont dublu {#alerts}
 
-La captcha, o persoană care sosește și care este probabil legată de un membru al serverului tău alertează echipa, care leagă sau nu. O legătură pusă din oficiu nu alertează. Un membru pe care îl sancționezi și pentru care RaidProtect cunoaște conturi duble probabile îți este semnalat și el, în confirmarea sancțiunii sau printr-o alertă „**Cont dublu probabil: … (membru sancționat)**”.
+<SettingsPath to={['Moderare', 'Conturi duble', 'Alerte de cont dublu']} />
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă pe „**Configurează**” lângă „**Conturi duble**”.
-4. Pe rândul „**Alerte de cont dublu**”, apasă pe „**Praguri**” sau pe „**Canal și rol**”. Rezumatul rândului descrie fiecare prag și numește canalul și rolul.
+Echipa ta este alertată în două cazuri:
+
+- **La captcha**, când un nou sosit este probabil legat de un membru al serverului tău. Echipa ta alege dacă leagă sau nu. O legătură pusă din oficiu nu alertează.
+- **La o sancțiune**, când RaidProtect cunoaște conturi duble probabile ale membrului sancționat. Ți le semnalează în confirmarea sancțiunii sau printr-o alertă „**Cont dublu probabil: … (membru sancționat)**”.
+
+Apasă „**Praguri**” sau „**Canal și rol**” pentru a seta aceste alerte. Rezumatul rândului descrie fiecare prag și numește canalul și rolul.
 
 **Praguri:**
 
@@ -131,11 +147,27 @@ La captcha, o persoană care sosește și care este probabil legată de un membr
 
 Pragul de alertă rămâne strict mai mic decât pragul de legare automată.
 
-**Canal și rol:** alege „**Canal de alertă**” (opțional: în lipsă, canalul [rapoartelor](./reports.md), apoi logurile captcha, fără mențiune) și „**Mențiune**”: un rol, @everyone sau @here. Casetele „**Creează canalul**” și „**Creează rolul**” lasă RaidProtect să creeze un canal #alerte-conturi-duble, închis pentru @everyone, și un rol „Alerte conturi duble”; o casetă bifată are prioritate față de canalul sau rolul selectat. Rolul este avertizat la primul suspect, apoi la fiecare 5 alerte sau în fiecare oră.
+**Canal și rol:**
 
-Într-o alertă, fiecare cont probabil are rândul și meniul lui „...”: „**Leagă**” sau „**Păstrează nelegat**” pentru o îndoială, „**Desparte**” sau „**Păstrează legat**” pentru o legătură pusă din oficiu. O alegere înlocuiește meniul cu rezultatul și cu numele celui care a decis; alerta este tratată când toate rândurile ei sunt tratate.
+- „**Canal de alertă**”: opțional. Fără canal ales, alertele ajung în canalul [rapoartelor](./reports.md), apoi în logurile captcha, fără mențiune.
+- „**Mențiune**”: un rol, `@everyone` sau `@here`. Rolul este anunțat la primul suspect, apoi la fiecare 5 alerte sau în fiecare oră.
+- „**Creează canalul**” și „**Creează rolul**”: RaidProtect creează un canal #alerte-conturi-duble, închis pentru `@everyone`, și un rol „Alerte conturi duble”. O casetă bifată are prioritate față de canalul sau rolul selectat.
+
+**Tratează o alertă:** fiecare cont probabil are rândul și meniul lui „...”. Alege „**Leagă**” sau „**Păstrează nelegat**” pentru o îndoială, „**Desparte**” sau „**Păstrează legat**” pentru o legătură pusă din oficiu. O alegere înlocuiește meniul cu rezultatul și numele celui care a decis; alerta este tratată când toate rândurile ei sunt tratate.
 
 ## Întrebări frecvente {#faq}
+
+### Cum aflu dacă un membru are un cont dublu pe Discord?
+
+Cu [captcha](./captcha.md#activity-alts) din RaidProtect, un nou sosit probabil ținut de aceeași persoană ca un membru al serverului tău este semnalat echipei tale. Pentru a vedea conturile deja legate de un membru, folosește `/alt` cu mențiunea sau [ID-ul](../guides/id.mdx) lui.
+
+### Cum împiedic un membru cu ban să revină cu alt cont?
+
+Leagă-i conturile cu `/alt`. În modul „**Imediat**”, banul dat unuia îl dă și tuturor celorlalte, chiar și celor care nu sunt pe server. Extinderea sancțiunilor este rezervată serverelor [Premium](/premium).
+
+### Cum interzic conturile duble pe un server Discord?
+
+Activează [Un singur cont pe persoană](#single-account): doar contul principal al fiecărui grup păstrează accesul la server, celelalte sunt puse în carantină cu rolul Jail. Setarea acționează asupra conturilor legate, de echipa ta sau de captcha.
 
 ### Sunt conturile duble partajate între servere?
 
@@ -143,7 +175,7 @@ Nu. Grupurile sunt proprii serverului tău și nimic nu este partajat cu alte se
 
 ### Folosește RaidProtect adresa IP pentru a depista conturile duble? {#ip}
 
-Nu. Nu preluăm niciodată adresa IP: botul nu o primește de la Discord, iar [Activity-ul captcha](./captcha.md#privacy) trece prin proxy-ul Discord, care nu o transmite. Conturile duble sunt legate de echipa ta cu `/alt` sau depistate prin verificarea dispozitivului, făcută cu acordul membrului. O legătură care se bazează doar pe dispozitiv nu este niciodată aplicată din oficiu: ea este propusă echipei tale. Pentru a afla mai multe, citește articolul nostru despre [captcha și verificarea pe Discord](/ro/learn/captcha-discord#alts).
+Nu. Nu preluăm niciodată adresa IP: botul nu o primește de la Discord, iar [Activity-ul captcha](./captcha.md#privacy) trece prin proxy-ul Discord, care nu o transmite. Conturile duble sunt legate de echipa ta cu `/alt` sau depistate prin verificarea dispozitivului, făcută cu acordul membrului. O legătură care se bazează doar pe dispozitiv nu este niciodată aplicată din oficiu: ea este propusă echipei tale. Pentru a afla mai multe, citește articolul nostru despre [captcha și verificarea pe Discord](/learn/captcha-discord#alts).
 
 ### Ce se întâmplă când ridic banul unuia dintre conturi?
 

@@ -1,113 +1,124 @@
 ---
-title: Instalasi
-description: "Pasang dan atur RaidProtect di server Discord kamu hanya dalam beberapa menit, dengan wizard /setup lalu dasbor /settings."
+title: "Cara memasang RaidProtect di server Discord"
+sidebar_label: Instalasi
+description: "Pasang RaidProtect di server Discord kamu dalam hitungan menit: wizard /setup mengaktifkan perlindungan yang disarankan, /settings mengatur sisanya."
 ---
 
 import Head from '@docusaurus/Head';
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <Head>
-  <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Mengatur RaidProtect di server Discord","description":"Memasang dan mengatur bot perlindungan RaidProtect dengan perintah /setup dan /settings.","step":[{"@type":"HowToStep","position":1,"name":"Jalankan /setup","text":"Ketik /setup di kanal tempat bot aktif untuk membuka wizard instalasi."},{"@type":"HowToStep","position":2,"name":"Pilih modul","text":"Pilih fitur yang ingin dipasang di menu \"Pilih modul yang akan dipasang\", lalu klik \"Aktifkan\"."},{"@type":"HowToStep","position":3,"name":"Periksa ringkasan","text":"Bot menampilkan ringkasan apa saja yang akan dibuat dan diaktifkan. Klik \"Aktifkan\" sekali lagi untuk menerapkannya."},{"@type":"HowToStep","position":4,"name":"Sesuaikan dengan /settings","text":"Gunakan /settings kapan saja: dasbor mengelompokkan pengaturan dalam lima tab, Umum, Kedatangan, Perlindungan, Moderasi, dan Utilitas."}]}).replace(/</g, '\\u003c')}</script>
+  <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Cara memasang RaidProtect di server Discord","description":"Memasang dan mengatur bot perlindungan RaidProtect dengan perintah /setup dan /settings.","step":[{"@type":"HowToStep","position":1,"name":"Jalankan /setup","text":"Ketik /setup di kanal tempat bot aktif untuk membuka wizard instalasi."},{"@type":"HowToStep","position":2,"name":"Pilih perlindungan","text":"Telusuri bagian Umum, Anggota baru, Perlindungan, dan Moderasi. Perlindungan yang disarankan untuk servermu sudah dicentang: sesuaikan sesuai kebutuhan."},{"@type":"HowToStep","position":3,"name":"Konfirmasi ringkasan","text":"Bot menampilkan ringkasan apa yang akan dibuat, diubah, dan diatur. Klik “Pasang” untuk menerapkannya."},{"@type":"HowToStep","position":4,"name":"Sesuaikan dengan /settings","text":"Gunakan /settings kapan saja: dasbor mengelompokkan pengaturan dalam lima tab, Umum, Kedatangan, Perlindungan, Moderasi, dan Utilitas."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-RaidProtect diatur dengan dua perintah: [`/setup`](#install), wizard yang memasang perlindungan penting sekaligus, dan [`/settings`](#settings), dasbor tempat kamu mengatur semua yang lain kapan saja. Panduan ini menjelaskan cara menggunakannya.
+Baru saja menambahkan RaidProtect ke server Discord kamu? Dua perintah sudah cukup untuk mengaturnya: [`/setup`](#install) memasang perlindungan yang disarankan sekaligus, dan [`/settings`](#settings) memungkinkan kamu mengatur semuanya kapan pun. Bot belum ada di servermu? [Undang bot](https://raidprotect.bot/invite) dulu.
 
-## Mulai dari mana {#etapes}
+## <BotIcon name="Info" />Mulai dari mana {#etapes}
 
-Untuk server yang baru dimulai dari nol, ini urutan yang disarankan:
+Untuk server yang baru dimulai, ikuti urutan ini:
 
-1. **Jalankan [`/setup`](#install)** dan pilih modul yang akan dipasang. RaidProtect membuat kanal log, kanal, dan peran yang diperlukan, lalu menerapkan perubahan setelah menampilkan ringkasan.
-2. **Buka tab "Kedatangan" di [`/settings`](#settings)**: atur [captcha](./features/captcha.md), [Auto RaidMode](./features/raid-mode.md), dan [sambutan anggota baru](./features/onboarding.md).
-3. **Buka tab "Moderasi"**: periksa kanal log dan [sanksi](./features/sanctions.mdx) (peran jail dan mute).
-4. **Atur [anti-spam](./features/anti-spam.mdx)** di tab "Perlindungan": satu preset sudah cukup untuk memulai.
+1. **Periksa posisi bot.** RaidProtect butuh izin **Administrator** dan peran sejajar dengan peran administrator: ia tidak bisa memberi sanksi kepada anggota yang [posisinya di atasnya](#hierarchy).
+2. **Jalankan [`/setup`](#install)** dan pilih perlindungan yang akan dipasang. RaidProtect membuat kanal log, kanal, dan peran yang dibutuhkan, setelah menunjukkan ringkasan kepadamu.
+3. **Atur kedatangan** di tab “**Kedatangan**” pada [`/settings`](#settings): [captcha](./features/captcha.md), [Auto RaidMode](./features/raid-mode.md), dan [penyambutan anggota baru](./features/onboarding.md).
+4. **Atur sanksi** di tab “**Moderasi**”: [peran jail dan mute](./features/sanctions.mdx). [Kanal log](./features/moderation.mdx#logs) RaidProtect diperiksa di tab “**Utilitas**”.
+5. **Atur [anti-spam](./features/anti-spam.mdx)** di tab “**Perlindungan**”: satu preset sudah cukup untuk memulai.
 
 :::info Komunitas Discord
-[Mode Komunitas](./guides/community.md) Discord hanya diperlukan oleh beberapa pengaturan, seperti pemblokiran undangan di Auto RaidMode dan [penutupan DM](./features/dm-lock.mdx). Captcha tetap berfungsi tanpanya.
+Hanya beberapa pengaturan yang butuh [mode Komunitas](./guides/community.md) Discord, seperti pemblokiran undangan Auto RaidMode dan [penutupan DM](./features/dm-lock.mdx). Captcha berfungsi tanpanya.
 :::
 
-## Instalasi terpandu {#install}
+## <BotIcon name="Succeed" />Memasang perlindungan dengan /setup {#install}
 
-Perintah `/setup` hanya untuk administrator. Perintah ini memasang modul yang kamu pilih sekaligus, dengan nilai default yang sudah teruji dan bisa kamu sesuaikan nanti di `/settings`.
+<Command name="/setup" />
 
-### 🔧 Memilih modul {#recommended}
+Wizard memandu kamu bagian demi bagian. Tidak ada yang dibuat atau diubah sebelum ringkasan akhir, kecuali bahasa, yang langsung berlaku begitu kamu memilihnya.
 
-1. Jalankan perintah `/setup`.
-2. Di menu "**Pilih modul yang akan dipasang**", pilih fitur yang kamu inginkan: Perintah lewat pesan, Auto RaidMode, Captcha, Usia minimum akun, Anti-spam, Laporan, Peran Tag, Penutupan DM, dan HoneyPot. Modul yang sudah aktif sudah tercentang.
-3. Klik "**Aktifkan**".
-4. Bot merangkum apa yang akan dibuat atau dipakai ulang. Klik "**Aktifkan**" sekali lagi untuk menerapkan, atau "**Kembali**" untuk mengubah pilihan.
+### Mengikuti wizard {#recommended}
 
-<Settings start="setup" />
+{/* <Settings start="setup" /> : usang sejak 3.6.0 (menampilkan daftar modul lama, digantikan wizard) */}
 
-Setelah dikonfirmasi, RaidProtect akan:
+1. <Anchor id="wizard" />Jalankan perintah `/setup`. Jika RaidProtect kekurangan izin, atau ada peran yang berada di atas perannya, wizard akan memberi tahu. Saat tombol “**Periksa ulang**” muncul, perbaiki lalu klik tombol itu.
+2. Telusuri bagian **Umum**, **Anggota baru**, **Perlindungan**, dan **Moderasi** dengan “**Berikutnya**”. Di tiap bagian, centang perlindungan yang kamu inginkan. Untuk melihat semuanya di satu layar, klik “**Tampilan ringkas**”.
+3. Klik “**Lanjutkan**” untuk menampilkan ringkasan apa yang akan dibuat, diubah, atau diatur.
+4. Klik “**Pasang**” untuk menerapkannya.
 
-- membuat kanal `#raidprotect-logs` jika belum ada, yang terlihat oleh administrator dan orang yang menambahkan bot;
-- mencabut izin berbahaya dari `@everyone` (Administrator, Ban Anggota, Kick Anggota, Kelola Server, Kelola Kanal, Kelola Peran, Kelola Pesan, Kelola Webhook, Kelola Utas, Sebut @everyone, @here, dan Semua Peran, Timeout Anggota);
-- mengaktifkan setiap modul yang dipilih dengan nilai defaultnya: prefiks `?`, Auto RaidMode pada 10 anggota dalam 10 detik, captcha dengan kanal `#verifikasi` dan peran `@Belum terverifikasi`, usia minimum 6 jam, anti-spam dan laporan aktif, peran `@Tag`, penutupan DM, serta kanal jebakan [HoneyPot](./features/honeypot.md).
+Wizard sudah mencentang perlindungan yang disarankan untuk servermu, sesuai ukurannya, apakah publik, komunitas, atau punya tag, dan menjelaskan alasannya. Berikut isi tiap bagian, beserta pengaturan awalnya:
 
-:::tip Menonaktifkan modul
-Menghapus centang modul di `/setup` tidak menonaktifkannya. Untuk mematikan sebuah fitur, gunakan [`/settings`](#settings).
+| Bagian | Perlindungan | Pengaturan awal |
+|---|---|---|
+| **Umum** | [Bahasa](./language.md) server | Bahasa server Discord kamu |
+| | [Perintah lewat pesan](./guides/prefix.md) | Prefiks `?` |
+| **Anggota baru** | [Auto RaidMode](./features/raid-mode.md) | 10 anggota dalam 10 detik |
+| | [Captcha](./features/captcha.md) | Kanal `#verifikasi` dan peran `@Belum terverifikasi` |
+| | [Usia minimum akun](./features/onboarding.md#minage) | 6 jam |
+| | [Pesan sambutan](./features/onboarding.md#welcome-message) | Di kanal pilihanmu |
+| **Perlindungan** | [Anti-spam](./features/anti-spam.mdx) | Aktif |
+| | [Server lain](./features/automod.md#servers) | Menghapus undangan ke server lain |
+| | [HoneyPot](./features/honeypot.md) | Satu kanal jebakan |
+| | [Slowmode preventif](./features/slowmode.md) <PremiumTag /> | Di kanal pilihanmu |
+| | [Penutupan DM](./features/dm-lock.mdx) | Aktif |
+| **Moderasi** | [Laporan](./features/reports.md) | Aktif |
+| | [Peran Tag](./features/tag-role.md) | Peran `@Tag` |
+
+[DISCON](./features/discon.md) juga dijelaskan di wizard: ia selalu aktif, tidak ada yang perlu dipasang. [Peran otomatis](./features/onboarding.md#autorole) tidak ada di sana: atur di tab “**Kedatangan**” pada `/settings`.
+
+### Apa yang diubah RaidProtect di servermu {#changes}
+
+Selain perlindungan yang dipilih, instalasi ini:
+
+- **membuat kanal `#raidprotect-logs`** jika belum ada, yang terlihat oleh administrator dan orang yang menambahkan bot;
+- **mencabut izin berbahaya dari `@everyone`**: Administrator, Ban, Kick, Kelola Server, kanal, peran, pesan, webhook, dan thread, Mention `@everyone`, Timeout.
+
+Di akhir, pratinjau [audit keamanan](./features/audit.md) menunjukkan apa lagi yang bisa ditingkatkan. Pintasan memungkinkan kamu menguji captcha, menyesuaikan pesan sambutan, atau membuka semua pengaturan.
+
+### Menjalankan /setup lagi nanti {#rerun}
+
+Kamu bisa menjalankan `/setup` lagi di server yang sudah diatur, atau untuk melanjutkan langkah yang gagal. Perlindungan yang aktif sudah tercentang dan tidak dibuat ulang: panel captcha yang ada dan penutupan DM yang sudah aktif tetap dipertahankan.
+
+:::warning Menonaktifkan perlindungan
+Menghapus centang perlindungan di `/setup` tidak menonaktifkannya. Untuk mematikannya, gunakan [`/settings`](#settings).
 :::
 
-[Peran otomatis dan pesan selamat datang](./features/onboarding.md) tidak termasuk dalam wizard: atur keduanya di tab "**Kedatangan**" pada `/settings`.
+## <BotIcon name="Settings" />Mengubah konfigurasi dengan /settings {#settings}
 
-### 🧭 Wizard instalasi baru {#wizard}
+<Command name="/settings" />
 
-Wizard `/setup` yang baru menggantikan daftar modul dengan alur terpandu:
+Perintah ini membuka dasbor RaidProtect, dalam pesan sementara yang hanya terlihat olehmu.
 
-- **Bagian demi bagian**: Umum (dengan bahasa server), Anggota baru, Perlindungan, dan Moderasi, satu langkah dalam satu waktu. **Tampilan ringkas** menyatukan semuanya di satu layar, cukup satu klik.
-- **Saran yang disesuaikan**: berdasarkan ukuran server, apakah server publik, berkomunitas, atau punya tag, wizard mencentang perlindungan yang disarankan dan menjelaskan alasannya.
-- **Lebih banyak modul**: [pesan selamat datang](./features/onboarding.md#welcome-message) (beserta kanalnya), filter [Server lain](./features/automod.md#servers) yang menghapus undangan ke server lain, dan [slowmode preventif](./features/slowmode.md) ([Premium](/id/premium)) di kanal pilihanmu. [DISCON](./features/discon.md) dijelaskan di sana: fitur ini selalu aktif, tanpa perlu memasang apa pun.
-- **Pemeriksaan sebelum mulai**: wizard menunjukkan izin yang belum dimiliki RaidProtect dan peran yang berada di atas perannya, lengkap dengan tombol "**Periksa ulang**".
-- **Ringkasan** dari apa yang akan dibuat, diubah, atau diatur. Tidak ada yang diterapkan sebelum kamu menekan "**Pasang**".
-- **Server yang sudah diatur diperiksa, bukan diulang**: panel captcha yang sudah ada dan penutupan DM yang sudah aktif tetap dipertahankan.
-- **Setelah itu**: pratinjau [audit keamanan](./features/audit.md) menutup instalasi, dengan pintasan untuk mencoba captcha, mengkustomisasi pesan selamat datang, atau membuka semua pengaturan. Langkah yang gagal bisa diulang dengan menjalankan `/setup` lagi.
+### Dasbor {#menu}
 
-## Mengubah konfigurasi {#settings}
-
-Perintah `/settings` membuka dasbor RaidProtect. Perintah ini hanya untuk administrator dan muncul sebagai pesan pribadi sementara yang hanya terlihat olehmu.
-
-### 🔍 Dasbor {#menu}
-
-Pengaturan dikelompokkan dalam lima tab:
-
-- **Umum**: [bahasa](./language.md), [perintah lewat pesan](./guides/prefix.md), [izin](./guides/prefix.md#permissions), zona waktu server, dan [hierarki peran](#hierarchy).
-- **Kedatangan**: [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [usia minimum akun](./features/onboarding.md#minage), [peran otomatis](./features/onboarding.md#autorole), dan [pesan selamat datang](./features/onboarding.md#welcome-message).
-- **Perlindungan**: [DISCON](./features/discon.md), [anti-spam](./features/anti-spam.mdx), [AutoMod](./features/automod.md) ([filter gambar](./features/scam-images.md), [tautan](./features/automod.md#links), [server lain](./features/automod.md#servers), dan [ekstensi file](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [slowmode preventif](./features/slowmode.md), [Authentification Manager](./features/authentication-manager.mdx), dan [penutupan DM](./features/dm-lock.mdx).
-- **Moderasi**: [sanksi](./features/sanctions.mdx), [akun ganda](./features/alt-accounts.md)\*, log, [laporan](./features/reports.md), dan [transparansi](./features/transparency.md).
-- **Utilitas**: [peran tag](./features/tag-role.md), [kunci kanal](./features/channel-lock.md), [peran bertugas](./features/moderation.mdx#onduty), dan penyimpanan pesan dalam cache.
-
-\* Bagian dari Identity Update, masih dalam uji coba dan sudah tersedia di beta.
-
-Setiap baris menampilkan nilai pengaturan saat ini dan sebuah tombol: "**Atur**" membuka layar khusus, "**Ubah**" membuka jendela isian. Setiap perubahan langsung berlaku.
-
-`/settings` tetap terbuka meskipun RaidProtect tidak memiliki izin **Kelola Kanal** atau **Kelola Peran**. Setiap tindakan yang membutuhkannya ("**Buatkan satu untuk saya**", mengaktifkan captcha atau memilih kanalnya, kanal HoneyPot, jail, dan laporan) akan ditolak dengan menyebutkan izin yang kurang. Di layar captcha, pemilih kanal serta tombol "**Buat**" dan "**Aktifkan**" nonaktif selama RaidProtect belum memiliki **Kick Anggota** dan **Kelola Peran**.
-
-Setelah pembaruan, lencana **Baru** menandai pengaturan yang baru hadir selama dua minggu, begitu juga tab-nya selama belum kamu buka.
-
-Jelajahi dasbor di bawah ini, tombolnya bisa diklik:
+Coba di bawah ini, tombolnya bisa diklik:
 
 <Settings start="home:arrivals" />
 
-:::info Fitur Premium
-Layar yang khusus [Premium](/id/premium) tetap bisa dilihat.
-:::
+Setiap baris menampilkan nilai pengaturan saat ini dan sebuah tombol: "**Atur**" membuka layar khusus, "**Ubah**" membuka jendela isian. Setiap perubahan langsung berlaku.
 
-### 🕒 Zona waktu {#timezone}
+| Tab | Yang kamu atur di sana |
+|---|---|
+| **Umum** | [Bahasa](./language.md), [perintah lewat pesan](./guides/prefix.md), [izin](./guides/prefix.md#permissions), [zona waktu](#timezone) server, dan [hierarki peran](#hierarchy) |
+| **Kedatangan** | [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [usia minimum akun](./features/onboarding.md#minage), [peran otomatis](./features/onboarding.md#autorole), dan [pesan sambutan](./features/onboarding.md#welcome-message) |
+| **Perlindungan** | [DISCON](./features/discon.md), [anti-spam](./features/anti-spam.mdx), [AutoMod](./features/automod.md) ([filter gambar](./features/scam-images.md), [tautan](./features/automod.md#links), [server lain](./features/automod.md#servers), dan [ekstensi file](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [slowmode preventif](./features/slowmode.md), [Authentication Manager](./features/authentication-manager.mdx), dan [penutupan DM](./features/dm-lock.mdx) |
+| **Moderasi** | [Sanksi](./features/sanctions.mdx), [kebijakan moderasi](./features/sanctions.mdx#escalation), [akun ganda](./features/alt-accounts.md) (Identity Update, eksperimen khusus server Premium), [log server](./features/logs.md), [laporan](./features/reports.md), dan [transparansi](./features/transparency.md) |
+| **Utilitas** | [Backup](./features/backup.md), [peran tag](./features/tag-role.md), [penguncian kanal](./features/channel-lock.md), [peran bertugas](./features/moderation.mdx#onduty), [log RaidProtect](./features/moderation.mdx#logs), dan cache pesan |
 
-Zona waktu dipakai untuk semua yang diposting RaidProtect pada jam tertentu, seperti [rekap transparansi](./features/transparency.md#recaps).
+Layar yang khusus [Premium](/premium) tetap bisa dilihat. Setelah pembaruan, lencana **Baru** menandai pengaturan yang baru datang selama dua minggu, begitu juga tabnya selama belum kamu buka.
 
-1. Jalankan perintah `/settings`.
-2. Di tab "**Umum**", klik "**Ubah**" di samping "**Zona waktu**".
-3. Pilih selisih UTC kamu, atau masukkan pengenal zona waktu seperti `Europe/Paris` agar waktu musim panas diatur otomatis.
+<details>
+<summary>Tombol abu-abu atau tindakan ditolak</summary>
 
-Tanpa pengaturan, server memakai UTC.
+`/settings` tetap terbuka meski RaidProtect tidak punya izin **Kelola Kanal** atau **Kelola Peran**. Setiap tindakan yang membutuhkannya (“**Buatkan satu untuk saya**”, mengaktifkan captcha atau memilih kanalnya, kanal HoneyPot, jail, laporan) akan ditolak dengan menyebut izin yang kurang.
 
-### 🪜 Hierarki peran {#hierarchy}
+Di layar captcha, pemilih kanal serta tombol “**Buat**” dan “**Aktifkan**” berwarna abu-abu selama RaidProtect belum punya **Kick Anggota** dan **Kelola Peran**.
 
-Discord hanya mengizinkan bot mengelola peran yang berada di bawah peran tertingginya. Untuk peran yang berada di atas RaidProtect, bot tidak bisa memberikannya, mencabutnya, atau memberi sanksi kepada anggota yang memilikinya. Layar "**Hierarki**" menunjukkan keadaannya:
+</details>
 
-1. Jalankan perintah `/settings`.
-2. Di tab "**Umum**", klik "**Periksa**" di samping "**Hierarki**".
+### Hierarki peran {#hierarchy}
+
+Discord hanya mengizinkan bot mengelola peran yang berada di bawah peran tertingginya. Jika sebuah peran ada di atas RaidProtect, bot tidak bisa memberikan atau mencabutnya, ataupun memberi sanksi kepada anggota yang memilikinya. Layar “**Hierarki**” menunjukkan peran yang bermasalah:
+
+<SettingsPath to={['Umum', 'Hierarki']} />
+
+Klik “**Periksa**”.
 
 <Settings start="hierarchy" />
 
@@ -115,42 +126,67 @@ Layar ini menunjukkan posisi peran tertinggi RaidProtect, lalu:
 
 - **Pengaturan yang tidak bisa berfungsi**: peran di atas RaidProtect yang justru harus diberikan atau dicabutnya, seperti peran jail atau peran otomatis, beserta pengaturan yang memakainya.
 - **Peran di atas RaidProtect**: masing-masing dengan jumlah anggotanya. RaidProtect tidak bisa memberi sanksi kepada anggota ini.
-- **Peran yang dikelola oleh integrasi**: peran milik bot, boost, atau langganan. Tidak ada yang memberikannya secara manual; jika berada di atas RaidProtect, peran ini hanya menghalanginya memberi sanksi kepada anggota yang memilikinya.
+- **Peran yang dikelola integrasi**: peran milik bot, boost, atau langganan. Tidak ada yang memberikannya secara manual; jika berada di atas RaidProtect, peran ini hanya mencegahnya memberi sanksi kepada anggota yang memilikinya.
 
-Untuk memperbaikinya, buka Pengaturan Server > Peran, seret peran RaidProtect ke atas peran yang harus dikelolanya, lalu klik "**Periksa ulang**". "**Cara menaikkan RaidProtect**" mengingatkan langkah-langkah ini.
+**Untuk memperbaiki**, buka Pengaturan Server > Peran, lalu seret peran RaidProtect ke atas peran yang harus dikelolanya. Setelah itu klik “**Periksa ulang**”. “**Cara menaikkan RaidProtect**” mengingatkan langkah-langkah ini.
 
 :::info
 Kamu hanya bisa memindahkan peran ke posisi di bawah peran tertinggimu sendiri, kecuali kamu pemilik server.
 :::
 
-### 🔄 Mereset pengaturan {#reset}
+### Zona waktu {#timezone}
 
-1. Buka pengaturan yang kamu inginkan.
-2. Klik "**Setel ulang**".
+<SettingsPath to={['Umum', 'Zona waktu']} />
 
-Reset langsung berlaku, tanpa konfirmasi. Hanya tindakan yang merusak, seperti menghapus captcha, yang meminta konfirmasi.
+Zona waktu dipakai untuk semua yang dipublikasikan RaidProtect pada jam tertentu, seperti [rekap transparansi](./features/transparency.md#recaps). Klik “**Ubah**”, lalu pilih selisih UTC kamu, atau masukkan pengenal zona waktu seperti `Europe/Paris` agar waktu musim panas diatur otomatis. Tanpa pengaturan, server memakai UTC.
 
-### 🎨 Mengkustomisasi bot <span className="badge-premium">Premium</span> {#customize}
+### Mengatur ulang pengaturan {#reset}
+
+Buka pengaturan di `/settings`, lalu klik “**Setel ulang**”. Pengaturan langsung diatur ulang, tanpa konfirmasi. Hanya tindakan yang merusak, seperti menghapus captcha, yang meminta konfirmasi.
+
+### Menyesuaikan bot <span className="badge-premium">Premium</span> {#customize}
+
+<PremiumCard only compact>
 
 Tombol "**Kustomisasi**" di bagian bawah dasbor mengubah tampilan RaidProtect di servermu: nama panggilan, avatar, banner, font, serta efek dan warna nama panggilan.
 
+Gambar yang diterima berformat PNG, JPEG, GIF, atau WebP, hingga 10 MB. Jika Premium berakhir, avatar, banner, dan gaya nama panggilan kembali ke bawaan RaidProtect; nama panggilannya dipertahankan.
+
+</PremiumCard>
+
 <Settings start="customize" />
 
-Gambar yang diterima berformat PNG, JPEG, GIF, atau WebP, hingga 10 MB. Jika Premium berakhir, avatar, banner, dan gaya nama panggilan kembali seperti milik RaidProtect; nama panggilan tetap dipertahankan.
+## <BotIcon name="Search" />Konfigurasi apa untuk servermu? {#quelle-config}
 
-## Konfigurasi apa untuk servermu? {#quelle-config}
+Wizard `/setup` sudah mencakup yang utama. Untuk melangkah lebih jauh, atau menyiapkan instalasi dengan bantuan AI, mulailah dari apa yang kamu khawatirkan:
 
-Wizard `/setup` sudah mencakup hal-hal penting. Jika kamu mulai dari nol, atau menyiapkan instalasi dengan bantuan AI, cari yang sesuai dengan servermu: setiap kebutuhan menunjuk ke fitur yang menjawabnya.
-
-- **[Raid](/id/learn/discord-raid), gelombang akun yang masuk sekaligus**: [Auto RaidMode](./features/raid-mode.md) memblokir atau menyaring anggota baru selama serangan berlangsung, dan [DISCON](./features/discon.md) memungkinkanmu memperketat seluruh server dengan satu klik.
-- **[Spam](/id/learn/spam-discord), iklan, tautan penipuan**: [anti-spam](./features/anti-spam.mdx) memberi sanksi secara otomatis, dan [HoneyPot](./features/honeypot.md) menjebak akun spam.
-- **[Bot](/id/learn/self-bot) yang bergabung secara massal**: [captcha](./features/captcha.md) membuat setiap anggota baru membuktikan bahwa dirinya manusia, dan [usia minimum akun](./features/onboarding.md#minage) menyingkirkan akun yang baru dibuat kemarin.
-- **Penipuan berbentuk gambar** (giveaway palsu, phishing): [filter gambar](./features/scam-images.md) mendeteksi dan menghapusnya.
-- **Risiko [nuke](/id/learn/discord-nuke) atau akun staf yang diretas**: terapkan [hak akses minimum](/id/learn/least-privilege) dan [Authentification Manager](./features/authentication-manager.mdx).
-- **Komunitas yang bisa membantumu memoderasi**: aktifkan [laporan](./features/reports.md).
+| Masalahmu | Yang perlu diatur |
+|---|---|
+| [Raid](/learn/discord-raid): gelombang akun yang masuk sekaligus | [Auto RaidMode](./features/raid-mode.md) memblokir atau menyaring kedatangan selama serangan. [DISCON](./features/discon.md) memungkinkan kamu memperketat seluruh server dengan satu klik. |
+| [Spam](/learn/spam-discord), iklan, tautan penipuan | [Anti-spam](./features/anti-spam.mdx) memberi sanksi otomatis. [HoneyPot](./features/honeypot.md) menjebak akun spam. |
+| [Bot](/learn/self-bot) yang bergabung secara massal | [Captcha](./features/captcha.md) membuat setiap pendatang membuktikan bahwa ia manusia. [Usia minimum akun](./features/onboarding.md#minage) menyingkirkan akun yang baru dibuat kemarin. |
+| Penipuan berbentuk gambar (giveaway palsu, phishing) | [Filter gambar](./features/scam-images.md) mendeteksi dan menghapusnya. |
+| Risiko [nuke](/learn/discord-nuke) atau akun staf yang diretas | Terapkan [hak akses minimum](/learn/least-privilege) dan gunakan [Authentication Manager](./features/authentication-manager.mdx). |
+| Komunitas yang bisa membantu kamu memoderasi | Aktifkan [laporan](./features/reports.md). |
 
 Setelah itu, sesuaikan [sanksi](./features/sanctions.mdx) (kick, timeout, ban, jail) dengan servermu.
 
-:::info Ada masalah konfigurasi?
-Jika kamu mengalami masalah, lihat bagian [Gangguan](./guides/malfunctions.md) atau bergabunglah dengan [server dukungan](https://raidprotect.bot/discord) kami untuk mendapatkan bantuan.
-:::
+Ada masalah konfigurasi? Lihat [kendala](./guides/malfunctions.md) atau bergabunglah ke [server dukungan](https://raidprotect.bot/discord) kami.
+
+## Pertanyaan umum {#faq}
+
+### Bagaimana cara menambahkan RaidProtect ke server Discord?
+
+[Undang RaidProtect](https://raidprotect.bot/invite) dari situs resmi kami, beri izin Administrator, lalu jalankan `/setup`. Ada salinan bot yang beredar dengan nama yang sama: jangan lewat tautan lain.
+
+### Siapa yang bisa memakai /setup dan /settings?
+
+Kedua perintah ini hanya untuk administrator server.
+
+### Kenapa RaidProtect butuh izin Administrator?
+
+Izin ini memungkinkannya memoderasi semua kanalmu secara otomatis. Letakkan juga perannya sejajar dengan peran administrator: Discord tidak mengizinkannya memberi sanksi kepada anggota yang perannya berada di atas perannya.
+
+### Bagaimana cara menonaktifkan fitur RaidProtect?
+
+Buka `/settings`, masuk ke tab fitur tersebut, lalu nonaktifkan. Menjalankan `/setup` lagi dan menghapus centang perlindungan tidak cukup.

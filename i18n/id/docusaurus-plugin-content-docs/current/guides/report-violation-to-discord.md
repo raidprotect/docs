@@ -1,35 +1,41 @@
 ---
-title: Laporkan pelanggaran ke Discord
-description: "Bertemu pengguna jahat di Discord? Pelajari cara melaporkannya ke Discord agar ia ditindak dari sumbernya."
+title: "Laporkan pesan atau akun ke Discord"
+sidebar_label: Laporkan pelanggaran ke Discord
+description: "Laporkan pesan atau akun ke Discord: pelanggaran apa yang dilaporkan, bukti yang dikumpulkan, cara mengisi formulir, dan balasan yang bisa diharapkan."
 ---
-Bertemu pengguna jahat di Discord? Laporkan dia agar ia diberi sanksi.
 
-Di Discord, ada pengguna yang tidak selalu berniat baik. Jika perilakunya sangat merugikan komunitas, sebaiknya **laporkan dia ke tim Trust & Safety Discord**. Jika pelanggarannya terbukti, pengguna itu bisa terkena sanksi mulai dari peringatan sampai penghapusan akun. 😖
+Ada pengguna yang melecehkan anggota kamu, menyebarkan konten ilegal, atau memposting informasi pribadi? Mem-ban-nya melindungi server kamu, tetapi akunnya tetap aktif di tempat lain. Laporkan ke tim **Trust & Safety** Discord: jika pelanggarannya terbukti, dia bisa mendapat peringatan, bahkan akunnya dihapus.
 
-## 🧐 Pelanggaran apa saja yang perlu dilaporkan? {#types-of-violations}
+## <BotIcon name="Warning" />Pelanggaran apa yang dilaporkan? {#types-of-violations}
 
-Tentu saja, tidak semua jenis pelanggaran berujung pada penghapusan akun. Perilaku yang bisa dihukum dijelaskan dalam **[Pedoman Komunitas](https://discord.com/guidelines) Discord** (juga dalam [Ketentuan Layanan](https://discord.com/terms), tetapi isinya lebih mirip bahasa hukum yang berbelit daripada panduan yang jelas). Daftar jenis laporan di halaman pelaporan adalah ringkasan yang sangat bagus bagi yang malas membaca.
+- **Laporkan ke Discord:** perilaku yang **merugikan komunitas** (spam, promosi konten ilegal…) dan **pelanggaran berat terhadap seseorang** (doxxing, pelecehan).
+- **Selesaikan tanpa Discord:** untuk perilaku yang tidak terlalu berat, **ban** pengguna dari server kamu, atau [blokir](https://support.discordapp.com/hc/id/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) di seluruh Discord.
+- **Jika kamu bukan moderator server:** beri tahu juga tim moderasinya, yang wajib bertindak.
 
-Pada umumnya, perilaku yang **merugikan komunitas** (spam, promosi konten ilegal, dll.) atau **membahayakan pengguna lain secara serius** (doxxing, pelecehan) perlu dilaporkan.
+Aturan Discord dijelaskan dalam [Pedoman Komunitas](https://discord.com/guidelines)-nya. [Ketentuan Layanan](https://discord.com/terms) lebih bersifat hukum dan kurang mudah dibaca. Agar cepat, daftar jenis laporan di formulir pelaporan adalah ringkasan yang baik.
 
-Untuk perilaku yang tidak terlalu ekstrem, **utamakan ban** (di satu server) atau [blokir](https://support.discordapp.com/hc/fr/articles/217916488-Blocage-et-param%C3%A8tres-de-confidentialit%C3%A9) (di seluruh Discord). Jika kamu bukan moderator di server tempat kejadiannya, jangan ragu melaporkannya ke tim moderasi server tersebut, yang wajib bertindak.
+## <BotIcon name="Search" />Mengumpulkan bukti {#recover-evidences}
 
-## 🕵️ Mengumpulkan bukti {#recover-evidences}
+Kamu butuh setidaknya satu **tautan pesan**, dan beberapa jika bisa. **Tangkapan layar tidak berguna**: terlalu mudah dipalsukan.
 
-Untuk membuat laporan, kamu butuh bukti. Pertama, perhatikan bahwa **tangkapan layar tidak berguna**, karena sangat mudah dipalsukan. Kamu wajib menyertakan satu (atau beberapa, lebih baik lagi) tautan pesan.
+Pada pesan yang ingin kamu laporkan:
 
-**Tautan ini sangat mudah didapat**. Pada pesan yang berisi pelanggaran yang ingin kamu laporkan, pilih Klik kanan > Salin Tautan Pesan (di komputer) atau Tekan lama > Bagikan > Salin ke papan klip (di ponsel).
+- **Di komputer:** klik kanan > “**Salin Tautan Pesan**”.
+- **Di ponsel:** tekan lama > “**Bagikan**” > “**Salin ke papan klip**”.
 
-## 📪 Laporkan pelanggaran ke tim _Trust & Safety_ {#report-to-tns}
+## <BotIcon name="Report" />Mengirim laporan {#report-to-tns}
 
-Membuat laporan sangat mudah dan hanya butuh beberapa menit. Pertama, buka **formulir khusus** lewat tautan **https://dis.gd/report**.
+Melapor hanya butuh beberapa menit:
+
+1. Buka formulir Discord: **https://dis.gd/report**.
+2. Pilih jenis laporan. **Informasi yang diminta berbeda** sesuai pilihanmu.
+3. Tempel tautan pesan di kolom yang disediakan. Jika kamu punya tautan lain, tambahkan di deskripsi.
+4. Jelaskan kejadiannya selengkap mungkin dan tetap sopan, lalu kirim.
 
 ![Tangkapan layar laporan Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-report.png)
 
-Tergantung jenis laporan yang dipilih, **informasi yang diminta akan berbeda**. Isi tautan pesan yang kamu dapat di langkah sebelumnya pada kolom yang sesuai (dan tautan lainnya, jika ada, di deskripsi). Jangan ragu menulis **selengkap mungkin**, dan jangan lupa sopan santun dasar. 😇
+### Balasan dari Discord {#discord-response}
 
-### 📨 Balasan dari Discord {#discord-response}
-
-Beberapa hari setelah laporanmu (biasanya dalam waktu kurang dari seminggu), kamu akan menerima **balasan lewat e-mail** dari Discord. Perlu diingat bahwa kamu tidak akan bisa mengetahui sanksi apa yang dijatuhkan (atau tidak) kepada pengguna yang dilaporkan. 😒
+Discord **membalas lewat e-mail** beberapa hari kemudian, biasanya dalam waktu kurang dari seminggu. Discord tidak akan memberi tahu apakah pengguna itu disanksi, atau bagaimana.
 
 ![Tangkapan layar balasan Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/discord-reply.png)

@@ -9220,7 +9220,7 @@
     "message": "Te vermelden rol"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "Blokkeert berichten met een link, behalve naar je toegestane domeinen. Een GIF uit de kiezer telt als link: sta `tenor.com` toe om GIF's door te laten."
+    "message": "Blokkeert berichten met een link, behalve naar je toegestane domeinen en de aangevinkte GIF-sites."
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord weigert elk bericht met een link, behalve naar je toegestane domeinen. Dit is de berichtregel “Links”."
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "gisteren 18:00"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 week"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 weken"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 weken"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 maand"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 maanden"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 maanden"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 maanden"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 jaar"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 uur"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 dagen"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 stappen"
+  },
+  "mockup.v2.policies.name": {
+    "message": "Moderatiebeleid"
+  },
+  "mockup.v2.policies.description": {
+    "message": "Wat RaidProtect doet als de sancties van een lid zich opstapelen."
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "Escalatie van sancties"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "Sancties van het team, van RaidProtect en van AutoMod tellen mee. Sancties die een stap zelf toepast, tellen niet mee."
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "Telperiode"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "Na deze termijn telt een sanctie niet meer mee. Een opgeheven sanctie telt ook niet mee."
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "Stappen"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "Een stap wordt één keer toegepast, zodra het lid het aantal sancties van die stap bereikt. Daarna is de volgende stap aan de beurt."
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "Stappen voorgesteld door RaidProtect: pas ze aan of verwijder ze. Er wordt niets toegepast zolang de escalatie is uitgeschakeld."
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "Stap toevoegen"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "Een stap bewerken of verwijderen"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "Zodra een lid dit aantal sancties bereikt binnen de telperiode, past RaidProtect de sanctie van deze stap eenmalig toe. Worden er meerdere stappen tegelijk bereikt, dan geldt alleen de zwaarste."
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "Het type sanctie dat wordt geteld, gegeven door het team, door RaidProtect of door AutoMod."
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "Hoeveel van deze sancties het lid moet krijgen om de stap te bereiken."
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "Wat RaidProtect toepast zodra de stap is bereikt, en de duur ervan als die er is."
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "Alleen sancties die in deze periode zijn gegeven, tellen mee."
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "Die van de server (1 maand)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "Tot 1 uur. Een langere time-out telt als mute."
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "En time-outs van meer dan 1 uur, die via de muterol lopen."
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "Opslaan"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "Stap bewerken"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "Getelde sanctie"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "Aantal sancties"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "Toegepaste sanctie"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "Duur van de sanctie"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "Verwijderen"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "Boven 1 uur loopt hij via de muterol"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "Toegestane GIF- en afbeeldingssites"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "Een GIF uit de kiezer van Discord is een link naar een van deze sites: uitgevinkt wordt hij geblokkeerd."
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "Geen: GIF's worden geblokkeerd"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "De uitnodigingen zijn gesloten en de accounts van de golf worden gekickt. Gebruik het commando om het uit te schakelen"
+  },
+  "featureCard.experiment": {
+    "message": "Experimenteel"
+  },
+  "featureCard.cta": {
+    "message": "Bekijk de functie"
+  },
+  "faq.expandAll": {
+    "message": "Alles uitklappen"
+  },
+  "command.permission": {
+    "message": "Vereiste permissie:"
+  },
+  "command.open": {
+    "message": "Klik voor de details"
+  },
+  "sanctionColors.permanent": {
+    "message": "Permanent"
+  },
+  "sanctionColors.temporary": {
+    "message": "Tijdelijk"
+  },
+  "sanctionColors.oneOff": {
+    "message": "Eenmalig"
+  },
+  "sanctionColors.lifted": {
+    "message": "Sanctie opgeheven"
+  },
+  "sanctionColors.mass": {
+    "message": "Massa-actie"
+  },
+  "inBrief.title": {
+    "message": "In het kort"
+  },
+  "mockup.v2.native.description": {
+    "message": "Drie filters die Discord zelf toepast, voordat het bericht wordt verstuurd, ingesteld vanuit RaidProtect. Discord bewaart er per server maar één van elk."
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "Welkom {user.mention} op **{server.name}**! 🎉"
   }
 }

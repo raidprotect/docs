@@ -1,56 +1,21 @@
 ---
-title: Jezik
-description: "Promijenite jezik RaidProtecta kako bi odgovarao vašoj zajednici: bot govori sve jezike Discorda ili prati jezik vašeg poslužitelja."
+title: "Promjena jezika RaidProtecta na Discord poslužitelju"
+sidebar_label: Jezik
+description: "Promijenite jezik RaidProtecta na svom Discord poslužitelju: 30 jezika, među njima hrvatski, ili automatsko praćenje jezika poslužitelja."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-RaidProtect vam omogućuje da odaberete jezik koji bot koristi kako bi se što bolje prilagodio vašoj Discord zajednici.
+RaidProtect govori sve jezike Discorda. Birate jezik koji Vaši članovi vide u javnim porukama bota ili mu dopuštate da prati jezik Vašeg poslužitelja.
 
-**Javne poruke:** postavljeni jezik primjenjuje se na javne poruke koje RaidProtect šalje na vaš poslužitelj (zapisnici, captcha, prijave itd.).
+- **Javne poruke** (zapisnici, captcha, prijave…): prikazuju se na jeziku odabranom za poslužitelj.
+- **Privatne ili privremene poruke**: ostaju na jeziku osobe koja koristi bota.
 
-**Privremene poruke:** privatne ili privremene poruke prikazuju se na jeziku korisnika koji komunicira s botom.
-
-## 🌐 Popis podržanih jezika {#supported}
-
-- **Francuski**
-- **Engleski**
-- **Španjolski**
-- **Njemački**
-- **Brazilski portugalski**
-- **Talijanski**
-- **Turski**
-- **Vijetnamski**
-- **Indonezijski**
-- **Češki**
-- **Danski**
-- **Hrvatski**
-- **Litavski**
-- **Mađarski**
-- **Nizozemski**
-- **Norveški**
-- **Poljski**
-- **Rumunjski**
-- **Finski**
-- **Švedski**
-- **Japanski**
-- **Pojednostavljeni kineski**
-- **Tradicionalni kineski**
-- **Korejski**
-- **Ruski**
-- **Ukrajinski**
-- **Bugarski**
-- **Grčki**
-- **Hindski**
-- **Tajlandski**
-
-To su svi jezici Discorda: član koji koristi britanski engleski ili latinoamerički španjolski dobiva engleski ili španjolski.
-
-## ⚙️ Promjena jezika bota {#change}
+## <BotIcon name="Settings" />Promjena jezika bota {#change}
 
 1. Izvršite [naredbu `/settings`](./setup.md#settings).
 2. Na kartici „**Općenito**“ kliknite „**Uredi**“ pokraj „**Jezik**“.
-3. Odaberite željeni jezik, a zatim potvrdite. Jezici s latiničnim pismom nalaze se na prvom popisu, ostali (japanski, kineski, korejski, ruski, ukrajinski, bugarski, grčki, hindski, tajlandski) na drugom, „**Ostali jezici**“.
+3. Odaberite željeni jezik i potvrdite. Jezici s latinicom nalaze se na prvom popisu, ostali na drugom, „**Ostali jezici**“.
 
 <SettingsModal name="lang" />
 
@@ -60,6 +25,23 @@ Promjena je trenutačna i pojavljuje se u zapisnicima poslužitelja.
 
 Prva opcija, „**Prati jezik poslužitelja**“, preuzima glavni jezik određen u postavkama zajednice na Discordu. To je zadana postavka.
 
-:::info
-Jezična podrška RaidProtecta stalno se razvija! [Predložite](https://suggestions.raidprotect.bot) jezike koje želite vidjeti na botu ili [glasajte](https://suggestions.raidprotect.bot) za predložene jezike kako bi ih se dodalo.
-:::
+## <BotIcon name="Language" />Dostupni jezici {#supported}
+
+| Popis | Jezici |
+|---|---|
+| **Latinica** | Francuski, engleski, španjolski, njemački, brazilski portugalski, talijanski, turski, vijetnamski, indonezijski, češki, danski, hrvatski, litavski, mađarski, nizozemski, norveški, poljski, rumunjski, finski, švedski |
+| „**Ostali jezici**“ | Japanski, pojednostavljeni kineski, tradicionalni kineski, korejski, ruski, ukrajinski, bugarski, grčki, hindski, tajlandski |
+
+Član koji koristi britanski engleski ili latinoamerički španjolski dobiva engleski ili španjolski.
+
+Nedostaje Vam neki jezik? [Predložite ga ili glasajte](https://suggestions.raidprotect.bot) za one koji su već predloženi.
+
+## Česta pitanja {#faq}
+
+### Kako postaviti RaidProtect na hrvatski?
+
+U `/settings`, na kartici „**Općenito**“, kliknite „**Uredi**“ pokraj „**Jezik**“ i odaberite hrvatski. Jezik možete odabrati i tijekom instalacije naredbom `/setup`.
+
+### Zašto mi bot odgovara na drugom jeziku od onog poslužitelja?
+
+Privatni ili privremeni odgovori prikazuju se na jeziku osobe koja koristi bota, a ne na jeziku poslužitelja. Samo javne poruke slijede jezik odabran u `/settings`.

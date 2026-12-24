@@ -1,113 +1,124 @@
 ---
-title: Diegimas
-description: "Įdiekite ir sukonfigūruokite RaidProtect savo Discord serveryje per kelias minutes: pirmiausia su /setup vedliu, paskui su /settings valdymo skydeliu."
+title: "RaidProtect diegimas Discord serveryje"
+sidebar_label: Diegimas
+description: "Įdiekite RaidProtect Discord serveryje per kelias minutes: vedlys /setup įjungia rekomenduojamas apsaugas, o /settings sureguliuoja likusį."
 ---
 
 import Head from '@docusaurus/Head';
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <Head>
-  <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Kaip sukonfigūruoti RaidProtect Discord serveryje","description":"Įdiekite ir sukonfigūruokite apsaugos botą RaidProtect komandomis /setup ir /settings.","step":[{"@type":"HowToStep","position":1,"name":"Paleiskite /setup","text":"Kanale, kuriame botas aktyvus, įveskite /setup, kad atsidarytų diegimo vedlys."},{"@type":"HowToStep","position":2,"name":"Pasirinkite modulius","text":"Meniu „Pasirinkite diegiamus modulius“ pažymėkite norimas funkcijas, tada spustelėkite „Įjungti“."},{"@type":"HowToStep","position":3,"name":"Patvirtinkite santrauką","text":"Botas parodo santrauką, ką sukurs ir įjungs. Dar kartą spustelėkite „Įjungti“, kad tai pritaikytumėte."},{"@type":"HowToStep","position":4,"name":"Koreguokite per /settings","text":"/settings galite naudoti bet kada: valdymo skydelyje nustatymai suskirstyti į penkis skirtukus: Bendra, Atvykimai, Apsauga, Moderavimas ir Įrankiai."}]}).replace(/</g, '\\u003c')}</script>
+  <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"RaidProtect diegimas Discord serveryje","description":"RaidProtect apsaugos boto diegimas ir konfigūravimas su komandomis /setup ir /settings.","step":[{"@type":"HowToStep","position":1,"name":"Paleiskite /setup","text":"Kanale, kuriame botas aktyvus, įveskite /setup, kad atsidarytų diegimo vedlys."},{"@type":"HowToStep","position":2,"name":"Pasirinkite apsaugas","text":"Peržiūrėkite skyrius Bendra, Atvykimai, Apsauga ir Moderavimas. Jūsų serveriui rekomenduojamos apsaugos jau pažymėtos: pakoreguokite jas."},{"@type":"HowToStep","position":3,"name":"Patvirtinkite suvestinę","text":"Botas parodo suvestinę, ką sukurs, pakeis ir nustatys. Spustelėkite „Įdiegti“, kad ją pritaikytumėte."},{"@type":"HowToStep","position":4,"name":"Sureguliuokite su /settings","text":"Naudokite /settings bet kada: valdymo skydelyje nustatymai sugrupuoti į penkis skirtukus: Bendra, Atvykimai, Apsauga, Moderavimas ir Įrankiai."}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-RaidProtect konfigūruojamas dviem komandomis: [`/setup`](#install) yra vedlys, kuris vienu kartu įdiegia svarbiausias apsaugas, o [`/settings`](#settings) yra valdymo skydelis, kuriame bet kada nustatysite visa kita. Šiame gide paaiškinama, kaip jais naudotis.
+Ką tik įtraukėte RaidProtect į savo Discord serverį? Jam sukonfigūruoti pakanka dviejų komandų: [`/setup`](#install) iš karto įdiegia rekomenduojamas apsaugas, o [`/settings`](#settings) vėliau leidžia sureguliuoti viską, kada tik norite. Boto dar nėra Jūsų serveryje? Pirmiausia [pakvieskite jį](https://raidprotect.bot/invite).
 
-## Nuo ko pradėti {#etapes}
+## <BotIcon name="Info" />Nuo ko pradėti {#etapes}
 
-Serveriui, kuris pradedamas nuo nulio, rekomenduojama tokia tvarka:
+Serveriui, kuris pradedamas nuo nulio, laikykitės šios eilės:
 
-1. **Paleiskite [`/setup`](#install)** ir pasirinkite diegiamus modulius. RaidProtect sukuria žurnalų kanalą, reikalingus kanalus ir roles, o po santraukos pritaiko pakeitimus.
-2. **Atidarykite [`/settings`](#settings) skirtuką „Atvykimai“**: nustatykite [captcha](./features/captcha.md), [Auto RaidMode](./features/raid-mode.md) ir [naujų narių sutikimą](./features/onboarding.md).
-3. **Atidarykite skirtuką „Moderavimas“**: patikrinkite žurnalų kanalą ir [sankcijas](./features/sanctions.mdx) (jail ir mute rolės).
-4. **Nustatykite [anti-spam](./features/anti-spam.mdx)** skirtuke „Apsauga“: pradžiai pakanka vieno iš paruoštų nustatymų rinkinių.
+1. **Patikrinkite boto vietą.** RaidProtect reikia leidimo **Administratorius** ir rolės tame pačiame lygyje kaip administratorių: jis negali bausti narių, [esančių aukščiau už jį](#hierarchy).
+2. **Paleiskite [`/setup`](#install)** ir pasirinkite diegiamas apsaugas. Parodęs suvestinę, RaidProtect sukuria žurnalų kanalą bei reikalingus kanalus ir roles.
+3. **Sureguliuokite atvykimus** [`/settings`](#settings) skirtuke „**Atvykimai**“: [captcha](./features/captcha.md), [Auto RaidMode](./features/raid-mode.md) ir [naujų narių sutikimą](./features/onboarding.md).
+4. **Sureguliuokite sankcijas** skirtuke „**Moderavimas**“: [jail ir mute rolės](./features/sanctions.mdx). RaidProtect [žurnalų kanalą](./features/moderation.mdx#logs) patikrinsite skirtuke „**Įrankiai**“.
+5. **Sureguliuokite [anti-spam](./features/anti-spam.mdx)** skirtuke „**Apsauga**“: pradžiai pakanka iš anksto paruošto nustatymo.
 
 :::info Discord bendruomenė
-Discord [bendruomenės režimo](./guides/community.md) reikalauja tik kai kurie nustatymai, pavyzdžiui, Auto RaidMode kvietimų blokavimas ir [PM užrakinimas](./features/dm-lock.mdx). Captcha veikia ir be jo.
+Tik kelios funkcijos reikalauja Discord [Bendruomenės režimo](./guides/community.md), pavyzdžiui, Auto RaidMode kvietimų blokavimas ir [PM užrakinimas](./features/dm-lock.mdx). Captcha veikia ir be jo.
 :::
 
-## Vedamas diegimas {#install}
+## <BotIcon name="Succeed" />Apsaugų diegimas su /setup {#install}
 
-Komanda `/setup` skirta tik administratoriams. Ji vienu kartu įdiegia Jūsų pasirinktus modulius su išbandytomis numatytosiomis reikšmėmis, kurias vėliau galėsite koreguoti per `/settings`.
+<Command name="/setup" />
 
-### 🔧 Modulių pasirinkimas {#recommended}
+Vedlys veda Jus skyrius po skyriaus. Iki galutinės suvestinės nieko nesukuriama ir nekeičiama, išskyrus kalbą, kuri pritaikoma, kai tik ją pasirenkate.
 
-1. Paleiskite komandą `/setup`.
-2. Meniu „**Pasirinkite diegiamus modulius**“ pažymėkite norimas funkcijas: Komandos žinutėmis, Auto RaidMode, Captcha, Mažiausias paskyros amžius, Anti-spam, Pranešimai, Tag rolė, PM užrakinimas ir HoneyPot. Jau įjungti moduliai pažymėti iš anksto.
-3. Spustelėkite „**Įjungti**“.
-4. Botas apibendrina, ką sukurs arba naudos pakartotinai. Spustelėkite „**Įjungti**“ dar kartą, kad pritaikytumėte, arba „**Atgal**“, kad pakeistumėte pasirinkimą.
+### Vedlio eiga {#recommended}
 
-<Settings start="setup" />
+{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
 
-Patvirtinus RaidProtect:
+1. <Anchor id="wizard" />Paleiskite komandą `/setup`. Jei RaidProtect trūksta leidimų arba virš jo rolės yra kitų rolių, vedlys Jus perspės. Kai rodomas mygtukas „**Patikrinti iš naujo**“, pataisykite ir spustelėkite jį.
+2. Mygtuku „**Toliau**“ peržiūrėkite skyrius **Bendra**, **Atvykimai**, **Apsauga** ir **Moderavimas**. Kiekviename pažymėkite norimas apsaugas. Kad viską matytumėte viename ekrane, spustelėkite „**Suglaustas vaizdas**“.
+3. Spustelėkite „**Tęsti**“, kad pamatytumėte suvestinę, ką sukurs, pakeis ar nustatys.
+4. Spustelėkite „**Įdiegti**“, kad ją pritaikytumėte.
 
-- sukuria kanalą `#raidprotect-logs`, jei jo nėra; jį mato administratoriai ir asmuo, pridėjęs botą;
-- atima iš `@everyone` pavojingus leidimus (Administratorius, Blokuoti narius, Šalinti narius, Tvarkyti serverį, kanalus, roles, žinutes, webhooks ir gijas, Minėti @everyone, Laikinai apriboti narius);
-- įjungia kiekvieną pasirinktą modulį su numatytosiomis reikšmėmis: prefiksas `?`, Auto RaidMode nuo 10 narių per 10 sekundžių, captcha su kanalu `#patikra` ir role `@Nepatikrintas`, mažiausias paskyros amžius 6 valandos, anti-spam ir pranešimai įjungti, rolė `@Tag`, PM užrakinimas, [HoneyPot](./features/honeypot.md) spąstų kanalas.
+Vedlys jau pažymi Jūsų serveriui rekomenduojamas apsaugas pagal jo dydį, ar jis viešas, bendruomeninis ar turi žymą, ir paaiškina kodėl. Štai ką siūlo kiekvienas skyrius ir koks pradinis nustatymas:
 
-:::tip Modulio išjungimas
-Modulio žymės nuėmimas `/setup` jo neišjungia. Norėdami sustabdyti funkciją, naudokite [`/settings`](#settings).
+| Skyrius | Apsauga | Pradinis nustatymas |
+|---|---|---|
+| **Bendra** | Serverio [kalba](./language.md) | Jūsų Discord serverio kalba |
+| | [Komandos žinutėmis](./guides/prefix.md) | Prefiksas `?` |
+| **Atvykimai** | [Auto RaidMode](./features/raid-mode.md) | 10 narių per 10 sekundžių |
+| | [Captcha](./features/captcha.md) | Kanalas `#patikra` ir rolė `@Nepatikrintas` |
+| | [Minimalus paskyros amžius](./features/onboarding.md#minage) | 6 valandos |
+| | [Sveikinimo žinutė](./features/onboarding.md#welcome-message) | Jūsų pasirinktame kanale |
+| **Apsauga** | [Anti-spam](./features/anti-spam.mdx) | Įjungta |
+| | [Kiti serveriai](./features/automod.md#servers) | Ištrina kvietimus į kitus serverius |
+| | [HoneyPot](./features/honeypot.md) | Vienas spąstų kanalas |
+| | [Prevencinis slowmode](./features/slowmode.md) <PremiumTag /> | Jūsų pasirinktame kanale |
+| | [PM užrakinimas](./features/dm-lock.mdx) | Įjungtas |
+| **Moderavimas** | [Pranešimai](./features/reports.md) | Įjungti |
+| | [Žymos rolė](./features/tag-role.md) | Rolė `@Tag` |
+
+[DISCON](./features/discon.md) taip pat paaiškintas vedlyje: jis visada aktyvus, nieko diegti nereikia. [Automatinių rolių](./features/onboarding.md#autorole) ten nėra: sureguliuokite jas `/settings` skirtuke „**Atvykimai**“.
+
+### Ką RaidProtect pakeičia Jūsų serveryje {#changes}
+
+Be pasirinktų apsaugų, diegimas:
+
+- **sukuria kanalą `#raidprotect-logs`**, jei jo nėra, matomą administratoriams ir boto pridėjusiam asmeniui;
+- **atima iš `@everyone` pavojingus leidimus**: Administratorius, Blokuoti narius, Išmesti narius, Valdyti serverį, kanalus, roles, žinutes, webhook'us ir gijas, Minėti `@everyone`, Laikinai apriboti narius.
+
+Pabaigoje [saugumo audito](./features/audit.md) apžvalga parodo, ką dar galima pagerinti. Nuorodos leidžia išbandyti captcha, pritaikyti sveikinimo žinutę ar atidaryti visus nustatymus.
+
+### Vėl paleisti /setup {#rerun}
+
+`/setup` galite paleisti iš naujo jau sukonfigūruotame serveryje arba norėdami tęsti nepavykusį žingsnį. Aktyvios apsaugos jau pažymėtos ir nekartojamos: esamas captcha skydelis ir jau aktyvus PM užrakinimas išsaugomi.
+
+:::warning Apsaugos išjungimas
+Nuimti apsaugos žymę `/setup` neišjungia jos. Norėdami ją išjungti, naudokite [`/settings`](#settings).
 :::
 
-[Automatinės rolės ir sveikinimo žinutė](./features/onboarding.md) į vedlį neįeina: nustatykite jas `/settings` skirtuke „**Atvykimai**“.
+## <BotIcon name="Settings" />Konfigūracijos keitimas su /settings {#settings}
 
-### 🧭 Naujas diegimo vedlys {#wizard}
+<Command name="/settings" />
 
-Naujas `/setup` vedlys modulių sąrašą pakeičia vedama eiga:
+Ši komanda atidaro RaidProtect valdymo skydelį laikinoje žinutėje, kurią matote tik Jūs.
 
-- **Skyrius po skyriaus**: Bendra (kartu su serverio kalba), Atvykimai, Apsauga ir Moderavimas, po vieną žingsnį. **Suglaustas vaizdas** viską sujungia viename ekrane, vienu paspaudimu.
-- **Pasiūlymai pagal Jūsų serverį**: atsižvelgdamas į serverio dydį, ar jis viešas, ar bendruomenės, ar turi tag, vedlys iš anksto pažymi rekomenduojamas apsaugas ir paaiškina kodėl.
-- **Daugiau modulių**: [sveikinimo žinutė](./features/onboarding.md#welcome-message) (su jos kanalu), filtras [Kiti serveriai](./features/automod.md#servers), kuris ištrina kvietimus į kitus serverius, ir [prevencinis slowmode](./features/slowmode.md) ([Premium](/lt/premium)) Jūsų pasirinktame kanale. [DISCON](./features/discon.md) taip pat paaiškinamas čia: jis visada aktyvus, nieko neįdiegus.
-- **Patikra prieš pradedant**: vedlys nurodo RaidProtect trūkstamus leidimus ir roles, esančias aukščiau už jo rolę, su mygtuku „**Patikrinti iš naujo**“.
-- **Santrauka** to, kas bus sukurta, pakeista ar nustatyta. Nieko netaikoma, kol nespustelėsite „**Įdiegti**“.
-- **Jau sukonfigūruotas serveris patikrinamas, o ne daromas iš naujo**: esamas captcha skydelis ir jau įjungtas PM užrakinimas paliekami.
-- **O toliau**: diegimą užbaigia [saugumo audito](./features/audit.md) apžvalga, su nuorodomis, kad išbandytumėte captcha, pritaikytumėte sveikinimo žinutę arba atidarytumėte visus nustatymus. Nepavykusį žingsnį galima tęsti vėl paleidus `/setup`.
+### Valdymo skydelis {#menu}
 
-## Konfigūracijos keitimas {#settings}
-
-Komanda `/settings` atidaro RaidProtect valdymo skydelį. Ji skirta tik administratoriams ir rodoma kaip laikina privati žinutė, matoma tik Jums.
-
-### 🔍 Valdymo skydelis {#menu}
-
-Nustatymai suskirstyti į penkis skirtukus:
-
-- **Bendra**: [kalba](./language.md), [komandos žinutėmis](./guides/prefix.md), [leidimai](./guides/prefix.md#permissions), serverio laiko juosta ir [rolių hierarchija](#hierarchy).
-- **Atvykimai**: [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [mažiausias paskyros amžius](./features/onboarding.md#minage), [automatinės rolės](./features/onboarding.md#autorole) ir [sveikinimo žinutė](./features/onboarding.md#welcome-message).
-- **Apsauga**: [DISCON](./features/discon.md), [anti-spam](./features/anti-spam.mdx), [Automod](./features/automod.md) ([paveikslėlių filtras](./features/scam-images.md), [nuorodos](./features/automod.md#links), [kiti serveriai](./features/automod.md#servers) ir [failų plėtiniai](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [prevencinis slowmode](./features/slowmode.md), [Authentication Manager](./features/authentication-manager.mdx) ir [PM užrakinimas](./features/dm-lock.mdx).
-- **Moderavimas**: [sankcijos](./features/sanctions.mdx), [dvigubos paskyros](./features/alt-accounts.md)\*, žurnalai, [pranešimai](./features/reports.md) ir [skaidrumas](./features/transparency.md).
-- **Įrankiai**: [Tag rolė](./features/tag-role.md), [kanalo užrakinimas](./features/channel-lock.md), [budėjimo rolė](./features/moderation.mdx#onduty) ir žinučių talpyklos naudojimas.
-
-\* Įeina į Identity Update, kuris dar bandomas ir jau prieinamas beta versijoje.
-
-Kiekvienoje eilutėje rodoma dabartinė nustatymo reikšmė ir mygtukas: „**Konfigūruoti**“ atidaro atskirą ekraną, „**Keisti**“ atidaro įvesties langą. Kiekvienas pakeitimas pritaikomas iškart.
-
-`/settings` atsidaro net tada, kai RaidProtect trūksta leidimų **Tvarkyti kanalus** ar **Tvarkyti roles**. Kiekvienas veiksmas, kuriam jie reikalingi („**Sukurti man**“, captcha įjungimas ar jo kanalo pasirinkimas, HoneyPot, jail ar pranešimų kanalas), tuomet atsisako ir įvardija trūkstamus leidimus. Captcha ekrane kanalo parinkiklis ir mygtukai „**Sukurti**“ bei „**Įjungti**“ būna pilki, kol RaidProtect neturi leidimų **Šalinti narius** ir **Tvarkyti roles**.
-
-Po atnaujinimo ženklelis **Nauja** dvi savaites žymi ką tik atsiradusius nustatymus, o jų skirtuką žymi tol, kol jo neatidarote.
-
-Išbandykite valdymo skydelį žemiau, mygtukai spaudžiami:
+Išbandykite jį žemiau, mygtukai veikia:
 
 <Settings start="home:arrivals" />
 
-:::info Premium funkcijos
-[Premium](/lt/premium) skirtus ekranus vis tiek galima peržiūrėti.
-:::
+Kiekvienoje eilutėje rodoma dabartinė nustatymo reikšmė ir mygtukas: „**Konfigūruoti**“ atidaro atskirą ekraną, „**Keisti**“ atidaro įvesties langą. Kiekvienas pakeitimas pritaikomas iškart.
 
-### 🕒 Laiko juosta {#timezone}
+| Skirtukas | Ką ten reguliuojate |
+|---|---|
+| **Bendra** | Serverio [kalba](./language.md), [komandos žinutėmis](./guides/prefix.md), [leidimai](./guides/prefix.md#permissions), [laiko juosta](#timezone) ir [rolių hierarchija](#hierarchy) |
+| **Atvykimai** | [Auto RaidMode](./features/raid-mode.md), [captcha](./features/captcha.md), [minimalus paskyros amžius](./features/onboarding.md#minage), [automatinės rolės](./features/onboarding.md#autorole) ir [sveikinimo žinutė](./features/onboarding.md#welcome-message) |
+| **Apsauga** | [DISCON](./features/discon.md), [anti-spam](./features/anti-spam.mdx), [AutoMod](./features/automod.md) ([vaizdų filtras](./features/scam-images.md), [nuorodos](./features/automod.md#links), [kiti serveriai](./features/automod.md#servers) ir [failų plėtiniai](./features/automod.md#files)), [HoneyPot](./features/honeypot.md), [prevencinis slowmode](./features/slowmode.md), [Authentification Manager](./features/authentication-manager.mdx) ir [PM užrakinimas](./features/dm-lock.mdx) |
+| **Moderavimas** | [Sankcijos](./features/sanctions.mdx), [moderavimo politikos](./features/sanctions.mdx#escalation), [dvigubos paskyros](./features/alt-accounts.md) (Identity Update, eksperimentas tik Premium serveriams), [serverio žurnalai](./features/logs.md), [pranešimai](./features/reports.md) ir [skaidrumas](./features/transparency.md) |
+| **Įrankiai** | [Atsarginės kopijos](./features/backup.md), [žymos rolė](./features/tag-role.md), [kanalo užrakinimas](./features/channel-lock.md), [budėjimo rolė](./features/moderation.mdx#onduty), [RaidProtect žurnalai](./features/moderation.mdx#logs) ir žinučių kaupimas talpykloje |
 
-Laiko juosta naudojama visam, ką RaidProtect skelbia nustatytu laiku, pavyzdžiui, [skaidrumo santraukoms](./features/transparency.md#recaps).
+[Premium](/premium) skirti ekranai lieka peržiūrimi. Po atnaujinimo ženkliukas **Naujas** dvi savaites žymi ką tik atsiradusius nustatymus ir jų skirtuką, kol jo neatidarote.
 
-1. Paleiskite komandą `/settings`.
-2. Skirtuke „**Bendra**“ spustelėkite „**Keisti**“ šalia „**Laiko juosta**“.
-3. Pasirinkite savo UTC poslinkį arba įveskite laiko juostos identifikatorių, pavyzdžiui, `Europe/Paris`, kad vasaros laikas būtų tvarkomas automatiškai.
+<details>
+<summary>Mygtukas pilkas arba veiksmas atmestas</summary>
 
-Jei nieko nenustatyta, serveris naudoja UTC.
+`/settings` atsidaro net tada, kai RaidProtect trūksta leidimų **Valdyti kanalus** ar **Valdyti roles**. Kiekvienas veiksmas, kuriam jie reikalingi („**Sukurti man vieną**“, captcha įjungimas ar jo kanalo pasirinkimas, HoneyPot, jail ar pranešimų kanalas), tuomet atsisako ir įvardija trūkstamus leidimus.
 
-### 🪜 Rolių hierarchija {#hierarchy}
+Captcha ekrane kanalo pasirinkimo laukas ir mygtukai „**Sukurti**“ bei „**Įjungti**“ būna pilki, kol RaidProtect neturi leidimų **Išmesti narius** ir **Valdyti roles**.
 
-Discord leidžia botui tvarkyti tik roles, esančias žemiau jo aukščiausios rolės. Rolės, esančios aukščiau už RaidProtect, jis negali nei suteikti, nei atimti, negali ir bausti ją turinčio nario. Ekranas „**Hierarchija**“ parodo padėtį:
+</details>
 
-1. Paleiskite komandą `/settings`.
-2. Skirtuke „**Bendra**“ spustelėkite „**Patikrinti**“ šalia „**Hierarchija**“.
+### Rolių hierarchija {#hierarchy}
+
+Discord leidžia botui valdyti tik roles, esančias žemiau jo aukščiausios rolės. Jei rolė yra aukščiau už RaidProtect, botas negali jos nei suteikti, nei atimti, nei bausti ją turinčio nario. Ekrane „**Hierarchija**“ matote susijusias roles:
+
+<SettingsPath to={['Bendra', 'Hierarchija']} />
+
+Spustelėkite „**Patikrinti**“.
 
 <Settings start="hierarchy" />
 
@@ -115,42 +126,67 @@ Ekrane nurodoma aukščiausios RaidProtect rolės vieta, o toliau:
 
 - **Nustatymai, kurie negali veikti**: roles aukščiau už RaidProtect, kurias jis vis dėlto turi suteikti ar atimti, pavyzdžiui, jail rolė ar automatinė rolė, kartu su nustatymu, kuris jas naudoja.
 - **Rolės aukščiau už RaidProtect**: kiekviena su narių skaičiumi. RaidProtect negali bausti šių narių.
-- **Integracijos valdomos rolės**: boto, boost ar prenumeratos rolės. Niekas jų neskiria rankiniu būdu; jei jos aukščiau už RaidProtect, jos tik neleidžia bausti jas turinčių narių.
+- **Integracijos valdomos rolės**: boto, boostų ar prenumeratos rolės. Niekas jų nesuteikia rankiniu būdu; būdamos aukščiau už RaidProtect, jos tik neleidžia bausti jas turinčių narių.
 
-Norėdami pataisyti, atidarykite Serverio nustatymai > Rolės, nuvilkite RaidProtect rolę aukščiau už roles, kurias jis turi tvarkyti, tada spustelėkite „**Patikrinti iš naujo**“. „**Kaip pakelti RaidProtect**“ primena šiuos žingsnius.
+**Kad ištaisytumėte**, atidarykite Serverio nustatymai > Rolės ir nutempkite RaidProtect rolę aukščiau už roles, kurias jis turi valdyti. Tada spustelėkite „**Patikrinti iš naujo**“. „**Kaip pakelti RaidProtect**“ primena šiuos žingsnius.
 
 :::info
 Rolę galite perkelti tik žemiau savo aukščiausios rolės, nebent esate serverio savininkas.
 :::
 
-### 🔄 Nustatymo atstatymas {#reset}
+### Laiko juosta {#timezone}
 
-1. Pereikite prie norimo nustatymo.
-2. Spustelėkite „**Atstatyti**“.
+<SettingsPath to={['Bendra', 'Laiko juosta']} />
 
-Atstatymas pritaikomas iškart, be patvirtinimo. Patvirtinti reikia tik destruktyvius veiksmus, pavyzdžiui, captcha ištrynimą.
+Ji naudojama viskam, ką RaidProtect skelbia tam tikru laiku, pavyzdžiui, [skaidrumo suvestinėms](./features/transparency.md#recaps). Spustelėkite „**Keisti**“, tada pasirinkite savo UTC poslinkį arba įveskite laiko juostos identifikatorių, pavyzdžiui `Europe/Vilnius`, kad vasaros laikas būtų tvarkomas automatiškai. Be nustatymo serveris naudoja UTC.
 
-### 🎨 Boto pritaikymas <span className="badge-premium">Premium</span> {#customize}
+### Nustatymo atstatymas {#reset}
+
+Atidarykite nustatymą `/settings`, tada spustelėkite „**Atstatyti**“. Jis atstatomas iškart, be patvirtinimo. Patvirtinti reikia tik destruktyviems veiksmams, pavyzdžiui, captcha ištrynimui.
+
+### Boto pritaikymas <span className="badge-premium">Premium</span> {#customize}
+
+<PremiumCard only compact>
 
 Mygtukas „**Pritaikyti**“ valdymo skydelio apačioje keičia RaidProtect išvaizdą Jūsų serveryje: slapyvardį, avatarą, reklajuostę, šriftą, slapyvardžio efektą ir spalvas.
 
+Palaikomi vaizdai PNG, JPEG, GIF ar WebP formatu, iki 10 MB. Pasibaigus Premium, avataras, reklajuostė ir slapyvardžio stilius grįžta prie RaidProtect numatytųjų; slapyvardis išsaugomas.
+
+</PremiumCard>
+
 <Settings start="customize" />
 
-Priimami PNG, JPEG, GIF ar WebP paveikslėliai iki 10 MB. Pasibaigus Premium, avataras, reklajuostė ir slapyvardžio stilius grįžta į RaidProtect numatytuosius; slapyvardis išlaikomas.
+## <BotIcon name="Search" />Kokia konfigūracija tinka Jūsų serveriui? {#quelle-config}
 
-## Kokia konfigūracija tinka Jūsų serveriui? {#quelle-config}
+Vedlys `/setup` jau apima svarbiausius dalykus. Norėdami eiti toliau arba pasiruošti diegimą su DI, pradėkite nuo to, kas Jus neramina:
 
-Vedlys `/setup` jau apima svarbiausia. Jei pradedate nuo nulio arba diegimą rengiate su dirbtiniu intelektu, raskite, kas atitinka Jūsų serverį: kiekvienas poreikis nurodo jį atliepiančią funkciją.
-
-- **[Reidai](/lt/learn/discord-raid), staiga užplūstančios paskyrų bangos**: [Auto RaidMode](./features/raid-mode.md) atakos metu blokuoja ar filtruoja atvykimus, o [DISCON](./features/discon.md) leidžia vienu paspaudimu sugriežtinti visą serverį.
-- **[Šlamštas](/lt/learn/spam-discord), reklama, sukčių nuorodos**: [anti-spam](./features/anti-spam.mdx) baudžia automatiškai, o [HoneyPot](./features/honeypot.md) sugauna šlamšto paskyras.
-- **Masiškai prisijungiantys [botai](/lt/learn/self-bot)**: [captcha](./features/captcha.md) priverčia kiekvieną naujoką įrodyti, kad jis žmogus, o [mažiausias paskyros amžius](./features/onboarding.md#minage) atmeta vakar sukurtas paskyras.
-- **Sukčiavimas paveikslėliais** (netikri giveaway, phishing): [paveikslėlių filtras](./features/scam-images.md) juos aptinka ir ištrina.
-- **[Nuke](/lt/learn/discord-nuke) rizika arba nulaužtos personalo paskyros**: taikykite [mažiausių privilegijų principą](/lt/learn/least-privilege) ir [Authentication Manager](./features/authentication-manager.mdx).
-- **Bendruomenė, kuri gali padėti moderuoti**: įjunkite [pranešimus](./features/reports.md).
+| Jūsų problema | Ką nustatyti |
+|---|---|
+| [Reidai](/learn/discord-raid): paskyrų bangos, atvykstančios iš karto | [Auto RaidMode](./features/raid-mode.md) blokuoja ar filtruoja atvykimus atakos metu. [DISCON](./features/discon.md) leidžia sugriežtinti visą serverį vienu spustelėjimu. |
+| [Šlamštas](/learn/spam-discord), reklama, sukčiavimo nuorodos | [Anti-spam](./features/anti-spam.mdx) baudžia automatiškai. [HoneyPot](./features/honeypot.md) sugauna šlamšto paskyras. |
+| [Botai](/learn/self-bot), masiškai jungiantys prie serverio | [Captcha](./features/captcha.md) priverčia kiekvieną atvykėlį įrodyti, kad jis žmogus. [Minimalus paskyros amžius](./features/onboarding.md#minage) atmeta vakar sukurtas paskyras. |
+| Sukčiavimas paveikslėliais (netikri giveaway, phishing) | [Vaizdų filtras](./features/scam-images.md) juos aptinka ir ištrina. |
+| [Nuke](/learn/discord-nuke) rizika ar nulaužtos darbuotojų paskyros | Taikykite [mažiausių privilegijų principą](/learn/least-privilege) ir naudokite [Authentification Manager](./features/authentication-manager.mdx). |
+| Bendruomenė, galinti padėti moderuoti | Įjunkite [pranešimus](./features/reports.md). |
 
 Tada pritaikykite [sankcijas](./features/sanctions.mdx) (pašalinimą, timeout, užblokavimą, jail) savo serveriui.
 
-:::info Konfigūravimo problema?
-Jei kilo problemų, peržiūrėkite skyrių [Gedimai](./guides/malfunctions.md) arba prisijunkite prie mūsų [palaikymo serverio](https://raidprotect.bot/discord) ir gaukite pagalbos.
-:::
+Konfigūracijos problema? Peržiūrėkite [gedimus](./guides/malfunctions.md) arba prisijunkite prie mūsų [pagalbos serverio](https://raidprotect.bot/discord).
+
+## Dažni klausimai {#faq}
+
+### Kaip pridėti RaidProtect į Discord serverį?
+
+[Pakvieskite RaidProtect](https://raidprotect.bot/invite) iš mūsų oficialios svetainės, suteikite jam leidimą Administratorius, tada paleiskite `/setup`. Pasaulyje sklando boto kopijų su tuo pačiu pavadinimu: nenaudokite jokios kitos nuorodos.
+
+### Kas gali naudoti /setup ir /settings?
+
+Abi komandos skirtos tik serverio administratoriams.
+
+### Kodėl RaidProtect reikia leidimo Administratorius?
+
+Jis leidžia automatiškai moderuoti visus Jūsų kanalus. Taip pat padėkite jo rolę tame pačiame lygyje kaip administratorių: Discord neleidžia bausti nario, kurio rolė yra aukščiau už boto.
+
+### Kaip išjungti RaidProtect funkciją?
+
+Atidarykite `/settings`, eikite į funkcijos skirtuką ir ją išjunkite. Paleisti `/setup` iš naujo ir nuimti apsaugos žymę nepakanka.

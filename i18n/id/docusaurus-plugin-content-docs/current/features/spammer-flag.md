@@ -1,33 +1,44 @@
 ---
-title: Akun yang ditandai Discord
-description: "RaidProtect menyanksi akun yang ditandai Discord sebagai spammer atau dengan aktivitas DM tidak biasa: karantina, kick, atau ban, begitu akun bergabung."
+title: "Akun spammer Discord: blokir saat bergabung"
+sidebar_label: Akun yang ditandai Discord
+description: "Karantina, kick, atau ban akun yang ditandai Discord sebagai spammer, begitu mereka bergabung ke server Discord kamu."
 ---
 
-Discord menandai beberapa akun sebagai spammer, tetapi tetap membiarkannya bergabung ke server. Fitur **Akun yang ditandai Discord** dari RaidProtect, khusus server [Premium](/id/premium), menerapkan sanksi pada akun-akun ini: saat mereka bergabung, dan begitu seorang anggota yang sudah ada ditandai.
+Discord menandai sebagian akun sebagai spammer, tetapi tetap membiarkan mereka bergabung ke server. Dengan fitur **Akun yang ditandai Discord**, RaidProtect menjatuhkan sanksi pada akun-akun ini: saat mereka bergabung, dan begitu seorang anggota yang sudah ada ditandai.
 
 <PremiumCard only />
 
-## ❓ Cara kerja {#working}
+<InBrief>
 
-RaidProtect membaca tanda yang dibuat terlihat oleh Discord, tanpa permintaan tambahan. Ada dua tanda, masing-masing dengan sanksinya sendiri:
+- <BotIcon name="Warning" />**Fungsinya:** menyingkirkan akun spammer yang sudah dikenal Discord sebelum mengganggu anggotamu.
+- <BotIcon name="Sanctions" />**Secara default:** setelah fitur diaktifkan, akun yang ditandai dikarantina.
+- <BotIcon name="Settings" />**Pengaturannya di:** <SettingsPath to={['Kedatangan', 'Akun yang ditandai Discord']} />
+
+</InBrief>
+
+## <BotIcon name="Warning" />Bagaimana RaidProtect mengenali akun yang ditandai? {#working}
+
+Discord sendiri yang memasang tanda pada akun-akun ini. RaidProtect membaca tanda yang diperlihatkan Discord, tanpa permintaan tambahan. Ada dua jenis, dan kamu memilih sanksi untuk masing-masing:
 
 | Tanda | Artinya | Durasi |
 |---|---|---|
 | “**Akun ditandai sebagai spammer**” | Discord menyembunyikan pesan akun itu di balik sebuah peringatan. | Tanda bertahan sampai Discord menghapusnya. |
-| “**Aktivitas DM tidak biasa**” | Akun mengirim pesan pribadi secara massal. | Discord menghapusnya sendiri, sering kali dalam beberapa jam. |
+| “**Aktivitas DM tidak wajar**” | Akun mengirim pesan pribadi secara massal. | Discord menghapusnya sendiri, sering kali dalam beberapa jam. |
 
-:::info Hanya beta
-Tanda “**Aktivitas DM tidak biasa**” hanya tersedia di versi beta RaidProtect.
-:::
+<ExperimentCard title="Aktivitas DM tidak wajar">
 
-## 🛠️ Pengaturan {#config}
+Tanda ini masih eksperimen, hanya tersedia di versi beta RaidProtect.
+
+</ExperimentCard>
+
+## <BotIcon name="Settings" />Mengatur sanksi {#config}
 
 1. Jalankan [perintah `/settings`](../setup.md#settings).
 2. Buka tab “**Kedatangan**”.
 3. Klik “**Atur**” di samping “**Akun yang ditandai Discord**”.
 4. Aktifkan fitur ini, lalu pilih sanksi untuk setiap tanda.
 
-Bertindak atas akun yang ditandai khusus untuk server Premium: tanpa Premium, layar tetap bisa dilihat, tetapi tidak ada sanksi yang diterapkan.
+Tanpa Premium, layar ini tetap bisa dilihat, tetapi tidak ada sanksi yang diterapkan.
 
 ### Sanksi {#actions}
 
@@ -49,9 +60,29 @@ Sanksi muncul di [`/sanctions`](./sanctions.mdx#search) dengan moderator “**Ta
 - **bot**;
 - **tim**: anggota yang memiliki izin “**Kelola Server**” atau “**Kelola Pesan**” (administrator juga tercakup).
 
-Peran RaidProtect harus **di atas** peran tertinggi anggota, dan RaidProtect harus memiliki izin yang sesuai (“**Kelola Peran**”, “**Kick Anggota**”, atau “**Ban Anggota**”). Jika tidak, sanksi tidak diterapkan.
+### Izin yang dibutuhkan {#permissions}
+
+Peran RaidProtect harus berada **di atas** peran tertinggi anggota, dan RaidProtect harus punya izin yang sesuai dengan sanksinya. Jika tidak, sanksi tidak diterapkan.
+
+| Sanksi | Izin RaidProtect |
+|---|---|
+| Karantina | “**Kelola Peran**” |
+| Kick | “**Kick Anggota**” |
+| Ban | “**Ban Anggota**” |
 
 ## Pertanyaan umum {#faq}
+
+### Bagaimana cara memblokir akun spammer di Discord?
+
+Dengan server [Premium](/premium), aktifkan “**Akun yang ditandai Discord**” di tab “**Kedatangan**” pada `/settings`, lalu pilih karantina, kick, atau ban. Sanksi diterapkan begitu akun bergabung. Untuk anggota yang spam tanpa ditandai Discord, gunakan [anti-spam](./anti-spam.mdx).
+
+### Kenapa Discord menandai akun sebagai spammer?
+
+Discord yang memutuskannya, bukan RaidProtect. Pesan akun yang ditandai spammer disembunyikan di balik peringatan. Tanda “**Aktivitas DM tidak wajar**” menyasar akun yang mengirim pesan pribadi secara massal.
+
+### Bisakah RaidProtect mencabut tanda spam?
+
+Tidak, hanya Discord yang bisa mencabutnya. RaidProtect mencabut karantina saat tandanya hilang.
 
 ### Kenapa anggota yang ditandai tidak disanksi?
 

@@ -1,15 +1,23 @@
 ---
-title: Einladungen
-description: "Der Befehl /invites von RaidProtect zeigt die Einladungen Ihres Discord-Servers im Verhältnis zum Limit von 1.000 mit ihren Statistiken an, erstellt erweiterte Einladungen und hält den Server unter dem Limit."
+title: "Discord-Einladungen: Tracking, Limit und Aufräumen"
+sidebar_label: Einladungen
+description: "Sehen Sie, wer auf Ihrem Discord-Server einlädt, erstellen Sie maßgeschneiderte Einladungen und bleiben Sie mit dem Befehl /invites unter dem Limit von 1.000."
 ---
 
-Discord erlaubt höchstens **1.000 Einladungen** pro Server: Ist diese Zahl erreicht, kann niemand mehr eine erstellen, weder Ihre Mitglieder noch Ihre Partner. Der Befehl `/invites` zeigt Ihnen, wo Ihr Server steht, wer die Einladungen erstellt und welche wirklich genutzt werden, und erstellt Einladungen mit Einstellungen, die Discord in seiner Oberfläche nicht anbietet.
+Ein Discord-Server kann nicht mehr als **1.000 Einladungen** haben: Ist diese Zahl erreicht, kann niemand mehr welche erstellen, weder Ihre Mitglieder noch Ihre Partner. Der Befehl `/invites` von RaidProtect zeigt Ihnen, wo Ihr Server steht, wer die Einladungen erstellt und welche wirklich genutzt werden. Er erstellt auch Einladungen mit Einstellungen, die Discord in seiner Oberfläche nicht anbietet.
 
-Verwenden Sie den Befehl: ```/invites```
+<InBrief>
 
-Die Antwort ist ephemer: Nur Sie sehen sie, und niemand wird darin erwähnt. Der Befehl erfordert standardmäßig die Berechtigung **Server verwalten**, und RaidProtect braucht sie ebenfalls, um die Einladungen zu lesen.
+- <BotIcon name="Invite" />**Wofür:** die Einladungen des Servers verfolgen, maßgeschneiderte erstellen und nicht mehr genutzte löschen.
+- <BotIcon name="Settings" />**Der Befehl:** `/invites`
 
-## 📊 Statistiken der Einladungen {#stats}
+</InBrief>
+
+<Command name="/invites" />
+
+Nur Sie sehen die Antwort, und niemand wird darin erwähnt. Auch RaidProtect braucht die Berechtigung **Server verwalten**, um die Einladungen zu lesen.
+
+## <BotIcon name="Activity" />Statistiken der Einladungen {#stats}
 
 Das Panel „**Einladungen des Servers**“ zeigt die Anzahl der Einladungen des Servers von 1.000 an. Nähert sich der Server dem Limit oder hat er es erreicht, weist ein Hinweis darauf hin und erinnert daran, unnötige Einladungen unter Servereinstellungen > Einladungen zu löschen.
 
@@ -27,12 +35,14 @@ Darunter schlüsselt der Abschnitt „**Statistiken**“ auf:
 Ein Diagramm zeigt die an jedem Tag der letzten 15 Tage erstellten Einladungen mit der Gesamtzahl, dem Zeitraum und dem Tag der Spitze. Es wird aus dem Audit-Log von Discord gelesen, daher zählen auch inzwischen gelöschte Einladungen. Ohne die Berechtigung **Audit-Log anzeigen** sieht RaidProtect nur die noch aktiven Einladungen, und das Diagramm weist darauf hin.
 
 :::tip
-Viele Einladungen ohne Ablauf, die nie verwendet wurden? Genau sie füllen das Limit. Löschen Sie sie unter Servereinstellungen > Einladungen und erstellen Sie stattdessen Einladungen, die ablaufen. Das [automatische Limit](#auto-limit) übernimmt das für Sie.
+Viele Einladungen ohne Ablauf, die nie verwendet wurden? Sie füllen das Limit. Löschen Sie sie unter Servereinstellungen > Einladungen und erstellen Sie lieber Einladungen, die ablaufen. Das [automatische Limit](#auto-limit) <PremiumTag /> übernimmt das für Sie.
 :::
 
-## ➕ Eine Einladung erstellen {#create}
+## <BotIcon name="Invite" />Eine Einladung erstellen {#create}
 
-Die Schaltfläche „**Einladung erstellen**“ neben dem Titel des Panels öffnet einen Editor. Stellen Sie die Einladung mit seinen Menüs ein und klicken Sie dann auf „**Erstellen**“.
+Die Schaltfläche „**Einladung erstellen**“ neben dem Titel des Panels öffnet einen Editor. Stellen Sie die Einladung mit seinen Menüs ein und klicken Sie dann auf „**Erstellen**“. Die Schaltfläche ist ausgegraut, wenn der Server 1.000 Einladungen erreicht hat.
+
+Sie brauchen die Berechtigung **Einladung erstellen** im gewählten Kanal, und RaidProtect braucht sie ebenfalls.
 
 | Einstellung | Auswahl |
 |---|---|
@@ -51,38 +61,38 @@ Sobald die Einladung erstellt ist, fasst RaidProtect ihre Einstellungen zusammen
 Eine Einladung vergibt nie eine Rolle mit einer sensiblen Berechtigung (Administrator, Verwaltung, Moderation…), selbst wenn der Eigentümer sie erstellt: Das [Sicherheitsaudit](./audit.md) würde eine solche Einladung sofort melden. Der Editor lehnt die Rolle ab und nennt die betroffenen Berechtigungen.
 :::
 
-:::info
-Um eine Einladung zu erstellen, brauchen Sie die Berechtigung **Einladung erstellen** im gewählten Kanal, und RaidProtect ebenfalls. Die Schaltfläche ist ausgegraut, wenn der Server 1.000 Einladungen erreicht hat.
-:::
+## <BotIcon name="Filter" />Automatisches Limit <span className="badge-premium">Premium</span> {#auto-limit}
 
-## 🔢 Automatisches Limit <span className="badge-premium">Premium</span> {#auto-limit}
+<PremiumCard only compact>
 
-Sind die 1.000 Einladungen erreicht, kann niemand mehr eine erstellen: weder das Mitglied, das einen Freund in seinen Sprachkanal holen will, noch Ihr Team, noch Ihre Partner. Das automatische Limit hält den Server unter den 1.000 von Discord: Jeder kann weiterhin eine Einladung erstellen, wenn er eine braucht, ohne dass jemand aufräumen muss.
+Das automatische Limit hält den Server unter den 1.000 Einladungen von Discord. Ein Mitglied, das einen Freund in seinen Sprachkanal holen will, Ihr Team oder Ihre Partner können weiterhin eine Einladung erstellen, ohne dass jemand aufräumen muss.
 
 Wählen Sie im Panel von `/invites` das Limit in der Auswahl des Abschnitts „**Automatisches Limit**“: „**Deaktiviert**“ *(Standard)*, höchstens 999, 990 oder 950 Einladungen.
 
 Oberhalb des Limits löscht jede neue Einladung eine alte, egal ob sie mit `/invites`, über Discord oder von einem anderen Bot erstellt wurde:
 
-- **die ältesten und am wenigsten verwendeten gehen zuerst.** Eine 300 Tage alte, nie verwendete Einladung geht lange vor einer gleich alten Einladung, die 50-mal verwendet wurde;
-- **nie gelöscht werden**: die eigene URL, eine Einladung, die jünger als ein Tag ist, die Einladung von RaidProtect für Ihren Server und die gerade erstellte.
+- **Die ältesten und am wenigsten genutzten gehen zuerst.** Eine 300 Tage alte, nie verwendete Einladung geht weit vor einer gleich alten, die 50 Mal verwendet wurde.
+- **Nie gelöscht werden:** die eigene URL, eine Einladung, die jünger als ein Tag ist, die Einladung von RaidProtect für Ihren Server und die gerade erstellte.
 
 Jede Löschung wird im Audit-Log von Discord festgehalten. Wenn Sie einen Kanal für die [Logs](./logs.md) des Servers haben, fasst RaidProtect dort jeden Durchgang zusammen: die gelöschten Einladungen und wie viele über dem Limit bleiben, weil es nicht genug ältere Einladungen gibt.
 
-:::tip
-Der Server liegt bereits über dem gewählten Limit? Das Panel zeigt es an: Bei der nächsten Erstellung löscht RaidProtect die ältesten und am wenigsten verwendeten Einladungen, um wieder darunter zu kommen.
-:::
+Der Server liegt schon über dem gewählten Limit? Das Panel zeigt es an: Bei der nächsten Erstellung löscht RaidProtect die ältesten und am wenigsten genutzten, um darunter zu kommen. Ohne die Berechtigung **Server verwalten** kann es keine Einladung löschen, und das Panel weist darauf hin.
 
-:::warning
-Ohne die Berechtigung **Server verwalten** kann RaidProtect keine Einladung löschen, und das Panel weist darauf hin.
-:::
+</PremiumCard>
 
-## 🛡️ Anti-Spam für Einladungen {#antispam}
+## <BotIcon name="AntispamWhite" />Anti-Spam für Einladungen {#antispam}
 
-Ein Mitglied, das in kurzer Zeit zu viele Einladungen erstellt, wird sanktioniert, und die Einladungen der Serie werden gelöscht. Die Einstellung öffnet sich über `/invites` oder über den Anti-Spam in `/settings`: siehe [Anti-Spam für Einladungen](./anti-spam.mdx#invites).
+Ein Mitglied erstellt in kurzer Zeit viele Einladungen? Der Anti-Spam kann sich darum kümmern. Die Einstellung öffnet sich über `/invites` oder über den Anti-Spam in `/settings`.
 
-## 🧹 Prune der Einladungen <span className="badge-experiment">Experiment</span> {#prune}
+<FeatureCard icon="AntispamWhite" to="/docs/features/anti-spam#invites">
 
-Der Prune wird auf einigen Servern getestet. Die Schaltfläche „**Prune**“ unter dem Panel löscht auf einmal die Einladungen, die **alle** gewählten Bedingungen erfüllen:
+Ein Mitglied, das in kurzer Zeit zu viele Einladungen erstellt, wird sanktioniert, und die Einladungen, die es gerade nacheinander erstellt hat, werden gelöscht.
+
+</FeatureCard>
+
+## <BotIcon name="Trash" />Prune der Einladungen <span className="badge-experiment">Experiment</span> {#prune}
+
+Der Prune ist ein großes Aufräumen der Einladungen. Er wird auf einigen Servern getestet. Die Schaltfläche „**Prune**“ unter dem Panel löscht auf einmal die Einladungen, die **alle** gewählten Bedingungen erfüllen:
 
 | Bedingung | Was sie erfasst |
 |---|---|
@@ -95,12 +105,28 @@ Der Prune wird auf einigen Servern getestet. Die Schaltfläche „**Prune**“ u
 
 „**Vorschau**“ zählt die betroffenen Einladungen und zeigt einige davon mit ihrem Ersteller, ihren Verwendungen und ihrem Kanal. Nichts wird gelöscht, bevor Sie auf „**N Einladungen löschen**“ klicken. Die Löschung läuft weiter, auch wenn Sie die Nachricht schließen: Die Zusammenfassung erscheint in der Nachricht und in den Logs des Servers. Die eigene URL wird nie gelöscht.
 
-| | Kostenlos | <span className="badge-premium">Premium</span> |
+| | Kostenlos | <PremiumTag /> |
 |---|---|---|
 | Häufigkeit | Ein Prune pro Woche | Ein Prune pro Tag |
 | Einladungen pro Prune | Höchstens 100: die am wenigsten verwendeten, dann die ältesten | Unbegrenzt |
 
 ## Häufig gestellte Fragen {#faq}
+
+### Wie viele Einladungen kann ein Discord-Server haben?
+
+Höchstens 1.000. Geben Sie `/invites` ein, um zu sehen, wie viele Ihr Server schon hat und wie viele nie genutzt wurden.
+
+### Wie sehe ich, wer auf einem Discord-Server die meisten Leute einlädt?
+
+Geben Sie `/invites` ein und sehen Sie sich „**Häufigste Ersteller**“ an: Der Abschnitt zeigt die 3 Mitglieder, die die meisten Leute gebracht haben. Sie können sie auch nach der Anzahl der erstellten Einladungen ordnen.
+
+### Wie erstelle ich eine Discord-Einladung, die eine Rolle vergibt?
+
+Klicken Sie in `/invites` auf „**Einladung erstellen**“, wählen Sie die Rollen unter „**Rollen beim Beitritt**“ und klicken Sie dann auf „**Erstellen**“. Rollen mit einer sensiblen Berechtigung werden abgelehnt.
+
+### Wie lösche ich unnötige Discord-Einladungen?
+
+Von Hand unter Servereinstellungen > Einladungen. Mit [Premium](/premium) löscht das [automatische Limit](#auto-limit) die ältesten und am wenigsten genutzten, wenn der Server die gewählte Zahl überschreitet.
 
 ### Was passiert, wenn ein Server 1.000 Einladungen erreicht?
 

@@ -1,23 +1,34 @@
 ---
-title: Slowmode preventivo
-description: "O slowmode preventivo do RaidProtect ajusta automaticamente o modo lento dos canais do seu servidor Discord para manter um fluxo de mensagens legível."
+title: "Slowmode automático do Discord: desacelere um canal"
+sidebar_label: Slowmode preventivo
+description: "O slowmode preventivo ajusta sozinho o modo lento dos seus canais Discord: sobe quando as mensagens se acumulam rápido demais e desce quando tudo se acalma."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-O **slowmode preventivo** do RaidProtect, reservado aos servidores [Premium](/pt/premium), ajusta automaticamente o [modo lento](./moderation.mdx#slowmode) dos seus canais para manter um **ritmo de mensagens** por minuto. Quando um canal dispara (anúncio, live, afluxo de novos membros, início de [raid](/pt/learn/discord-raid)), aumentamos o modo lento; quando ele se acalma, nós o reduzimos. Seus moderadores não precisam mais vigiar o chat para ajustá-lo manualmente.
+Um anúncio, uma live, uma enxurrada de novos membros ou o início de um [raid](/learn/discord-raid), e o canal rola rápido demais para ser lido. O **slowmode preventivo** do RaidProtect ajusta então automaticamente o [modo lento](./moderation.mdx#slowmode) dos seus canais Discord: ele sobe quando um canal dispara e desce quando se acalma. Seus moderadores não precisam mais ajustá-lo à mão.
 
 <PremiumCard only />
 
-## ❓ Como funciona? {#working}
+<InBrief>
 
-- **Um ritmo de mensagens**: para cada canal regulado, você escolhe quantas mensagens por minuto ele pode receber (30 por padrão). Acima disso, o modo lento sobe sozinho.
-- **Limites**: o modo lento permanece sempre entre o **slowmode mínimo** e o **slowmode máximo** que você definiu para o canal.
-- **Um ajuste contínuo**: ajustamos o modo lento de acordo com o fluxo real, e ele sobe imediatamente quando um canal dispara.
-- **Uma descida progressiva**: quando o canal se acalma, o modo lento volta aos poucos para o mínimo.
-- **Registro de auditoria**: cada mudança traz o motivo “Slowmode automático”.
+- <BotIcon name="Time" />**Para que serve:** manter um canal legível quando chegam muitas mensagens, sem sancionar ninguém.
+- <BotIcon name="Filter" />**Padrão:** 30 mensagens por minuto, com um modo lento entre 0 segundo e 2 minutos.
+- <BotIcon name="Settings" />**Onde configurar:** <SettingsPath to={['Proteção', 'Slowmode preventivo']} />
 
-## 🛠️ Configuração do slowmode preventivo {#config}
+</InBrief>
+
+## <BotIcon name="Time" />Como funciona o slowmode preventivo? {#working}
+
+Um modo lento fixo atrapalha todo mundo quando o canal está calmo, e pode não bastar quando ele dispara. Por isso o RaidProtect o adapta ao número de mensagens realmente enviadas.
+
+1. **Você define um ritmo.** Para cada canal regulado, você escolhe quantas mensagens por minuto ele pode receber (30 por padrão).
+2. **O modo lento sobe.** Assim que o canal ultrapassa esse ritmo, aumentamos na hora o intervalo entre duas mensagens de um mesmo membro.
+3. **Ele desce.** Quando o canal se acalma, o modo lento volta aos poucos ao mínimo.
+
+O modo lento fica sempre entre o **slowmode mínimo** e o **slowmode máximo** que você definiu para o canal. No registro de auditoria do Discord, cada mudança traz o motivo “Slowmode automático”.
+
+## <BotIcon name="Settings" />Configurar o slowmode preventivo {#config}
 
 ### Adicionar um canal regulado {#add}
 
@@ -25,23 +36,21 @@ O **slowmode preventivo** do RaidProtect, reservado aos servidores [Premium](/pt
 2. Abra a aba “**Proteção**”.
 3. Clique em “**Configurar**” ao lado de “**Slowmode preventivo**”.
 4. Clique em “**Adicionar**” ao lado de um espaço livre.
-5. Escolha o canal (canal de texto, de anúncios, de voz ou de palco: o modo lento de um canal de voz regula o seu canal de texto integrado).
+5. Escolha o canal: de texto, de anúncios, de voz ou de palco.
 
 <Settings start="slowmode" />
 
-**Limites:** 6 canais regulados por servidor.
+Você pode regular **6 canais** por servidor. Para um canal de voz, o modo lento se aplica ao chat de texto integrado dele.
 
-:::warning Permissões necessárias
+:::warning Permissão necessária
 O RaidProtect deve ter a permissão `Gerenciar canais` em cada canal regulado.
 :::
 
 ### Ajustar um canal {#channel}
 
-1. Use o [comando `/settings`](../setup.md#settings).
-2. Abra a aba “**Proteção**”.
-3. Clique em “**Configurar**” ao lado de “**Slowmode preventivo**”.
-4. Clique em “**Editar**” ao lado do canal.
-5. Escolha o “**Ritmo de mensagens**”, o “**Slowmode mínimo**” e o “**Slowmode máximo**”.
+<SettingsPath to={['Proteção', 'Slowmode preventivo']} />
+
+Clique em “**Editar**” ao lado do canal, depois escolha o “**Ritmo de mensagens**”, o “**Slowmode mínimo**” e o “**Slowmode máximo**”.
 
 <Settings start="slowmodeChannel" />
 
@@ -56,28 +65,37 @@ Para um valor que não esteja na lista, clique em “**Personalizar**” e infor
 <SettingsModal name="slowmodeCustom" />
 
 Na tela de um canal, você também pode:
-- pausar ou retomar a regulação com o interruptor no canto superior direito. Pausar a regulação coloca o modo lento do canal em 0;
-- clicar em “**Aplicar a todos os canais regulados**” para copiar essas configurações para todos os seus canais regulados;
-- clicar em “**Excluir**” para liberar o espaço.
 
-## 🕒 Slowmode preventivo e comando /slowmode {#manual}
+- **desligar ou religar a regulação** com o interruptor no canto superior direito. Desligá-la volta o modo lento do canal a 0;
+- **copiar esses ajustes** para todos os seus canais regulados com “**Aplicar a todos os canais regulados**”;
+- **liberar o espaço** com “**Excluir**”.
 
-Se um moderador usar o [comando `/slowmode`](./moderation.mdx#slowmode) em um canal regulado, o valor manual dele é aplicado e a **regulação automática é desativada** para esse canal. Uma mensagem indica isso. Para retomar a regulação, reative-a na tela do canal em `/settings`.
+## <BotIcon name="ChannelText" />Ajustar o modo lento à mão com /slowmode {#manual}
+
+Se um moderador usa o [comando `/slowmode`](./moderation.mdx#slowmode) em um canal regulado, o valor dele é aplicado e a **regulação automática é desativada** nesse canal. Uma mensagem avisa. Para retomá-la, reative-a na tela do canal em `/settings`.
 
 ## Perguntas frequentes {#faq}
+
+### Como colocar um slowmode automático no Discord?
+
+Com um servidor [Premium](/premium), abra `/settings`, aba “**Proteção**”, depois “**Slowmode preventivo**”, e [adicione um canal](#add). O RaidProtect ajusta então o modo lento conforme o número de mensagens por minuto.
+
+### O slowmode preventivo é gratuito?
+
+Não, ele é reservado aos servidores [Premium](/premium). O [comando `/slowmode`](./moderation.mdx#slowmode), que ajusta à mão o modo lento de um canal, não é afetado.
+
+### Qual é a duração máxima do slowmode no Discord?
+
+6 horas entre duas mensagens: é o limite do Discord. Com o slowmode preventivo, você escolhe o máximo de cada canal, 2 minutos por padrão.
 
 ### Qual a diferença entre o slowmode preventivo e o anti-spam?
 
 O [anti-spam](./anti-spam.mdx) sanciona os membros que fazem spam. O slowmode preventivo não sanciona ninguém: ele desacelera todo um canal quando o fluxo global fica alto demais, para manter uma conversa legível.
 
-### Quantos canais é possível regular?
+### Quantos canais podem ser regulados?
 
-Até 6 canais por servidor, cada um com seu ritmo de mensagens e seus limites.
+Até 6 canais por servidor, cada um com seu ritmo de mensagens, seu mínimo e seu máximo.
 
-### O slowmode preventivo é gratuito?
+### O que acontece se eu ajustar o modo lento à mão?
 
-Não, ele é reservado aos servidores Premium.
-
-### O que acontece se eu ajustar o modo lento manualmente?
-
-O comando /slowmode aplica o seu valor e desativa a regulação automática desse canal. Você pode reativá-la em /settings, aba Proteção, Slowmode preventivo.
+O comando `/slowmode` aplica o seu valor e desativa a regulação automática desse canal. Você pode reativá-la em `/settings`, aba “**Proteção**”, “**Slowmode preventivo**”.

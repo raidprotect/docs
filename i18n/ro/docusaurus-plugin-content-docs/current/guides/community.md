@@ -1,45 +1,52 @@
 ---
-title: Activează Comunitatea
-description: "Activează Comunitatea Discord pe serverul tău pentru a debloca setările de securitate de care are nevoie RaidProtect: blocarea mesajelor private, modul anti-raid și altele."
+title: "Activează Comunitatea pe un server Discord"
+sidebar_label: Activează Comunitatea
+description: "Activează Comunitatea pe serverul tău Discord în patru pași, ca să deblochezi blocarea mesajelor private și blocarea invitațiilor din RaidProtect."
 ---
 
-Activarea Comunității face disponibile mai multe setări avansate de securitate din Discord, de care au nevoie unele funcții RaidProtect:
-- [Blocarea mesajelor private](../features/dm-lock.mdx) (**DM Lock**);
+Comunitatea este un mod Discord care deblochează setări de securitate suplimentare pe serverul tău. Unele protecții RaidProtect se bazează pe ea. Acest ghid îți arată cum să o activezi.
+
+Comunitatea este necesară pentru:
+- [Blocarea mesajelor private](../features/dm-lock.mdx);
 - [modul anti-raid](../features/raid-mode.md) și [Join Lock](../features/join-lock.mdx), **doar** cu acțiunea în timpul raidului „**Blochează invitațiile**” (setarea implicită).
 
 [Captcha](../features/captcha.md) și celelalte acțiuni ale modului anti-raid („**Exclude noii sosiți**”, „**Trimite la captcha**”, „**Captcha înghețat în timpul raidului**”) funcționează fără Comunitate.
 
-## 🚦 Cerințe {#requirement}
+## <BotIcon name="ServerOwner" />Înainte să începi {#requirement}
 
-- Să fii administrator al serverului Discord.
+Trebuie să fii administrator al serverului Discord.
 
-## 🚩 Activează funcțiile de comunitate {#steps}
+## <BotIcon name="Succeed" />Activează Comunitatea {#steps}
 
-1. **Deschide setările serverului tău**
-   - Apasă numele serverului din stânga sus > „Setări server”.
+1. **Deschide setările serverului tău.** Apasă numele serverului din stânga sus, apoi „**Setări server**”.
 
-2. **Mergi la secțiunea „Comunitate”**
-   - În bara laterală, deschide fila **Activează comunitatea**, apoi apasă **Începe**.
+2. **Deschide fila „Activează comunitatea”**, în bara laterală, apoi apasă „**Începe**”. Dacă fila se numește „**Prezentare generală a comunității**”, Comunitatea este deja activată: nu ai nimic de făcut.
 
-:::note
-Dacă Comunitatea este deja activată pe serverul tău, secțiunea se va numi **Prezentare generală a comunității**.
-:::
+   ![Captură de ecran a activării Comunității Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
 
-3. **Urmează asistentul de activare**
-   - Activează verificarea prin e-mail pentru toți membrii.
-   - Activează filtrul pentru conținut explicit.
-   - Configurează un canal de reguli și un canal de anunțuri.
-   - Acceptă ghidul de utilizare al serverelor de comunitate.
+3. **Urmează asistentul Discord**:
+   - activează verificarea prin e-mail pentru toți membrii;
+   - activează filtrul pentru conținut explicit;
+   - alege un canal de reguli și un canal de anunțuri;
+   - acceptă ghidul de utilizare al serverelor de comunitate.
 
-4. **Încheie configurarea**
-   - Apasă „Finalizează configurarea”. Insigna „Comunitate” va apărea pe serverul tău după ce activarea este finalizată.
+4. **Apasă „Finalizează configurarea”.** Insigna „Comunitate” apare apoi pe serverul tău.
 
-![Captură de ecran a activării Comunității Discord](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-enable-community.webp)
+## <BotIcon name="Settings" />Activează protecțiile RaidProtect {#use}
 
-## 💡 Folosește modulele DM Lock și modul anti-raid după activare {#use}
+Comunitatea este activă? Reglează acum protecțiile care aveau nevoie de ea, cu [comanda `/settings`](../setup.md#settings):
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Pentru [Blocarea mesajelor private](../features/dm-lock.mdx), deschide fila „**Protecție**” și apasă „**Modifică**” lângă „**Blocarea mesajelor private**”.
-3. Pentru [modul anti-raid](../features/raid-mode.md#config), deschide fila „**Sosiri**” și apasă „**Configurează**” lângă „**Auto RaidMode**”.
+- **[Blocarea mesajelor private](../features/dm-lock.mdx)**: <SettingsPath to={['Protecție', 'Blocarea mesajelor private']} />, butonul „**Modifică**”.
+- **[Modul raid](../features/raid-mode.md#config)**: <SettingsPath to={['Sosiri', 'Auto RaidMode']} />, butonul „**Configurează**”.
 
 Dacă un chenar îți cerea să activezi Comunitatea, apasă „**Reîmprospătează**”: dispare odată ce Comunitatea este activată.
+
+## Întrebări frecvente {#faq}
+
+### Face activarea Comunității serverul Discord public?
+
+Nu. Discord precizează asta pe pagina de activare: Comunitatea nu face serverul tău vizibil în căutările din Descoperirea serverelor.
+
+### Pot folosi RaidProtect fără să activez Comunitatea?
+
+Da. [Captcha](../features/captcha.md) funcționează fără ea, iar [modul raid](../features/raid-mode.md#action) la fel, dacă alegi altă acțiune decât „**Blochează invitațiile**”. [Blocarea mesajelor private](../features/dm-lock.mdx) cere însă mereu Comunitatea.

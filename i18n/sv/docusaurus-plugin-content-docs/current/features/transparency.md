@@ -1,17 +1,34 @@
 ---
-title: Transparens
-description: "RaidProtects Transparens visar dina medlemmar hur servern modereras: periodiska sammanfattningar, offentlig modlogg och kommandot /transparency."
+title: "Transparens i moderering på Discord"
+sidebar_label: Transparens
+description: "Visa dina medlemmar hur din Discord-server modereras: regelbundna sammanfattningar, sanktioner publicerade i en kanal och kommandot /transparency."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import TransparencyMockup from '@site/src/components/DiscordMessage/mockups/transparency';
+
+På en Discord-server ser medlemmarna inte vad ditt modereringsteam gör. RaidProtects **Transparens** visar dem det, utan att du behöver skriva några rapporter.
 
 <TransparencyMockup />
 
-Med Transparens kan du visa dina medlemmar hur servern modereras. Den bygger på tre delar som kompletterar varandra: **periodiska modereringssammanfattningar**, en **offentlig modlogg** och **kommandot `/transparency`**.
+<InBrief>
 
-## 🛠️ Konfigurera Transparens {#config}
+- <BotIcon name="Search" />**Vad den gör:** visar dina medlemmar hur många sanktioner som ges, vilka, och av vem om du vill.
+- <BotIcon name="Settings" />**Var du ställer in den:** <SettingsPath to={['Moderering', 'Transparens']} />
+
+</InBrief>
+
+## <BotIcon name="Info" />Hur fungerar Transparens? {#working}
+
+Den har tre delar som du kan kombinera:
+
+| Del | Vad dina medlemmar ser |
+|---|---|
+| [Periodiska sammanfattningar](#recaps) | En sammanfattning i siffror av moderingen, publicerad med jämna mellanrum i en kanal. |
+| [Offentlig modlogg](#modlog) | Varje modereringsåtgärd, en i taget, i en kanal. |
+| [Kommandot `/transparency`](#command) | Den senaste rapporten, visad på begäran. |
+
+## <BotIcon name="Settings" />Ställ in Transparens {#config}
 
 1. Kör [kommandot `/settings`](../setup.md#settings).
 2. Öppna fliken ”**Moderering**”.
@@ -21,22 +38,29 @@ Skärmen ger dig tillgång till ”**Periodiska sammanfattningar**”, ”**Offe
 
 <Settings start="transparency" />
 
-## 📊 Periodiska sammanfattningar {#recaps}
+## <BotIcon name="Calendar" />Periodiska sammanfattningar {#recaps}
 
-En sammanfattning är en samlad översikt över modereringsåtgärder, som publiceras automatiskt i en kanal med den frekvens du har valt.
+En sammanfattning visar modereringsåtgärderna i siffror och publiceras automatiskt i en kanal med den frekvens du väljer. Den innehåller:
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Moderering**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Transparens**”.
-4. Klicka på ”**Konfigurera**” bredvid ”**Periodiska sammanfattningar**”.
-5. Klicka på ”**Lägg till**” bredvid en ledig plats.
-6. Skärmen för den nya sammanfattningen öppnas: ställ in dess **frekvens**, **kanalen** den publiceras i och eventuellt en roll att **nämna**, och klicka sedan på ”**Aktivera**” till höger om rubriken.
+- det **totala antalet modereringsåtgärder** under perioden,
+- fördelningen per typ av sanktion (bannlysningar, softbans, utkastningar, timeouts, mutes, fängslanden, varningar och andra åtgärder),
+- antalet **bluffar som blockerats av [ScamLens](./scam-images.md)**,
+- fördelningen mellan **automatiska** åtgärder och åtgärder **från teamet**.
+
+### Skapa en sammanfattning {#create-recap}
+
+<SettingsPath to={['Moderering', 'Transparens', 'Periodiska sammanfattningar']} />
+
+1. Klicka på ”**Lägg till**” bredvid en ledig plats.
+2. Skärmen för den nya sammanfattningen öppnas: ställ in dess **frekvens** och **kanal** för publicering, eventuellt en roll att **omnämna**, och klicka sedan på ”**Aktivera**” till höger om rubriken.
 
 För att gå tillbaka till en sammanfattning senare klickar du på ”**Ändra**” bredvid den i listan.
 
 <Settings start="recaps" />
 
-En ny sammanfattning skapas avaktiverad, veckovis, publicerad vid ungefär 08:00, i den offentliga modloggens kanal. Frekvenserna som finns är: **Varje vecka** (standard), **Varannan vecka**, **Varje månad**, **Varje kvartal** och **Varje år**. Två sammanfattningar med samma frekvens kan inte publiceras i samma kanal.
+En ny sammanfattning skapas avaktiverad. Som standard är den veckovis och publiceras vid ungefär 08:00 i kanalen för den offentliga modloggen.
+
+Tillgängliga frekvenser är: **Varje vecka**, **Varannan vecka**, **Varje månad**, **Varje kvartal** och **Varje år**. Två sammanfattningar med samma frekvens kan inte publiceras i samma kanal.
 
 Från en sammanfattnings skärm kan du också:
 
@@ -45,13 +69,7 @@ Från en sammanfattnings skärm kan du också:
 - klicka på ”**Källa för /transparency**” för att göra den till källa för [kommandot `/transparency`](#command);
 - ”**Radera**” den.
 
-Sammanfattningen innehåller:
-- det **totala antalet modereringsåtgärder** under perioden;
-- uppdelningen per typ av sanktion (bans, softbans, kickar, timeouts, mutes, jails, varningar och andra åtgärder);
-- antalet **bedrägerier som blockerats av [ScamLens](./scam-images.md)**;
-- fördelningen mellan **automatiska** åtgärder och åtgärder **från teamet**.
-
-**Gränser:** 1 sammanfattning i den gratis versionen, 5 sammanfattningar med [Premium](/sv/premium) (till exempel en veckosammanfattning för teamet och en offentlig månadssammanfattning).
+Du har rätt till **1 sammanfattning**, eller **5** med <PremiumTag /> (till exempel en veckosammanfattning för teamet och en offentlig månadssammanfattning).
 
 ### Publiceringstid {#recap-schedule}
 
@@ -63,50 +81,59 @@ Sammanfattningen innehåller:
 | Version | Tidpunkt för publicering |
 |---|---|
 | Gratis | Inom ett fönster på 12 timmar från den valda tiden |
-| [Premium](/sv/premium) | Vid ungefär den valda tiden, inom en timme |
+| <PremiumTag /> | Vid den valda tiden, inom en timme |
 
-Den valda tiden följer **serverns tidszon**, som visas under raden ”**Tid**”. Den ställs in en enda gång för hela servern, under fliken ”**Allmänt**”:
+Den valda tiden följer **serverns tidszon**, som visas under raden ”**Tid**”. Den ställs in en enda gång för hela servern:
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Allmänt**”.
-3. Klicka på ”**Ändra**” bredvid ”**Tidszon**”.
-4. Välj din förskjutning i ”**Tidszon (UTC)**”, eller ange en ”**Egen tidszon (valfritt)**” som `Europe/Paris`, som går före och hanterar sommartid automatiskt.
+<SettingsPath to={['Allmänt', 'Tidszon']} />
+
+Klicka på ”**Ändra**” och välj sedan din förskjutning under ”**Tidszon (UTC)**”, eller ange en ”**Egen tidszon**” som `Europe/Paris`, som har företräde och hanterar sommartid automatiskt.
 
 <SettingsModal name="timezone" />
 
-## 📢 Offentlig modlogg {#modlog}
+## <BotIcon name="Logs" />Offentlig modlogg {#modlog}
 
 Den offentliga modloggen publicerar **varje modereringsåtgärd** i en kanal som dina medlemmar kan se, med bara den information du väljer att visa.
 
-1. Kör [kommandot `/settings`](../setup.md#settings).
-2. Öppna fliken ”**Moderering**”.
-3. Klicka på ”**Konfigurera**” bredvid ”**Transparens**”.
-4. Klicka på ”**Konfigurera**” bredvid ”**Offentlig modlogg**”.
-5. Välj en kanal, eller klicka på ”**Skapa en åt mig**” (RaidProtect skapar kanalen `offentlig-modlogg`, skrivskyddad för @everyone).
-6. Under ”**Visad information**” väljer du: ”**Orsak**”, ”**Moderator**”, ”**Varaktighet**”, ”**Sanktionerad medlem**” (som standard: Orsak och Varaktighet).
-7. Under ”**Publicerade sanktioner**” väljer du: ”**Manuella (teamet)**” och/eller ”**Automatiska (RaidProtect)**” (som standard: båda).
-8. Klicka på ”**Aktivera**” till höger om skärmens rubrik.
+<SettingsPath to={['Moderering', 'Transparens', 'Offentlig modlogg']} />
+
+1. Välj en kanal, eller klicka på ”**Skapa en åt mig**” (RaidProtect skapar kanalen `public-modlog`, skrivskyddad för `@everyone`).
+2. Under ”**Visad information**” väljer du: ”**Orsak**”, ”**Moderator**”, ”**Varaktighet**”, ”**Sanktionerad medlem**” (som standard: Orsak och Varaktighet).
+3. Under ”**Publicerade sanktioner**” väljer du: ”**Manuella (teamet)**” och/eller ”**Automatiska (RaidProtect)**” (som standard: båda).
+4. Klicka på ”**Aktivera**” till höger om skärmens rubrik.
 
 <Settings start="modlog" />
 
-När åtgärden är automatisk och visningen av moderatorn är på anger modloggen ”RaidProtect” i stället för moderatorns namn.
+När åtgärden är automatisk och visning av moderator är aktiverad anger modloggen ”RaidProtect” i stället för moderatorns namn.
 
 Modloggens meddelanden aviserar ingen: varken den sanktionerade medlemmen eller moderatorn får något omnämnande.
 
-## 📜 Kommandot `/transparency` {#command}
+## <BotIcon name="Search" />Kommandot `/transparency` {#command}
 
-Använd kommandot: ```/transparency```
+<Command name="/transparency" />
 
-Det låter vilken medlem som helst läsa den **senaste transparensrapporten** för den avslutade perioden (efemärt svar, bara synligt för medlemmen).
+Alla medlemmar kan använda det för att se den **senaste transparensrapporten**, den för den senaste avslutade perioden. Bara medlemmen själv ser svaret.
 
 - Kommandot måste aktiveras med reglaget ”**Kommandot /transparency**” på skärmen Transparens.
 - Om du har flera sammanfattningar pekar knappen ”**Källa för /transparency**” på en sammanfattning ut den som den källa kommandot använder. Den sammanfattningen är markerad med en ⭐ i listan.
 
 ## Vanliga frågor {#faq}
 
+### Hur visar jag sanktioner för mina medlemmar på Discord?
+
+Aktivera den [offentliga modloggen](#modlog): RaidProtect publicerar varje modereringsåtgärd i den kanal du väljer, med den information du kryssar i. Vill du bara visa siffror kan du i stället schemalägga en [periodisk sammanfattning](#recaps).
+
+### Är Transparens gratis?
+
+Ja. Den gratis versionen innehåller 1 sammanfattning, publicerad inom ett fönster på 12 timmar. Med [Premium](/premium) kan du schemalägga 5, publicerade inom en timme.
+
+### Får den sanktionerade medlemmen en avisering från den offentliga modloggen?
+
+Nej. Modloggens meddelanden omnämner varken den sanktionerade medlemmen eller moderatorn.
+
 ### Hur många sammanfattningar kan jag schemalägga?
 
-Bara en i den gratis versionen, upp till fem med [Premium](/sv/premium).
+Bara en i den gratis versionen, upp till fem med [Premium](/premium).
 
 ### Vilken tid publiceras sammanfattningen?
 

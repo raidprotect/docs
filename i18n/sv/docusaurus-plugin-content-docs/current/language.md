@@ -1,56 +1,21 @@
 ---
-title: Språk
-description: "Ändra RaidProtects språk så att det passar din community: boten talar alla Discords språk, eller följer språket på din server."
+title: "Byt språk i RaidProtect på Discord"
+sidebar_label: Språk
+description: "Byt språk för RaidProtect på din Discord-server: 30 språk, bland annat svenska, eller låt boten följa serverns språk automatiskt."
 ---
 
 import { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
-Med RaidProtect kan du välja vilket språk boten använder, så att det passar din Discord-community så bra som möjligt.
+RaidProtect talar alla Discords språk. Du väljer vilket språk dina medlemmar ser i botens offentliga meddelanden, eller låter boten följa serverns språk.
 
-**Offentliga meddelanden:** det konfigurerade språket gäller för de offentliga meddelanden som RaidProtect skickar på din server (loggar, captcha, anmälningar osv.).
+- **Offentliga meddelanden** (loggar, captcha, anmälningar …): de visas på det språk som är valt för servern.
+- **Privata eller tillfälliga meddelanden**: de förblir på språket hos den som använder boten.
 
-**Efemära meddelanden:** privata eller tillfälliga meddelanden visas fortfarande på språket för den användare som interagerar med boten.
-
-## 🌐 Lista över språk som stöds {#supported}
-
-- **Franska**
-- **Engelska**
-- **Spanska**
-- **Tyska**
-- **Brasiliansk portugisiska**
-- **Italienska**
-- **Turkiska**
-- **Vietnamesiska**
-- **Indonesiska**
-- **Tjeckiska**
-- **Danska**
-- **Kroatiska**
-- **Litauiska**
-- **Ungerska**
-- **Nederländska**
-- **Norska**
-- **Polska**
-- **Rumänska**
-- **Finska**
-- **Svenska**
-- **Japanska**
-- **Förenklad kinesiska**
-- **Traditionell kinesiska**
-- **Koreanska**
-- **Ryska**
-- **Ukrainska**
-- **Bulgariska**
-- **Grekiska**
-- **Hindi**
-- **Thailändska**
-
-Det är alla Discords språk: en medlem som använder brittisk engelska eller latinamerikansk spanska får engelska eller spanska.
-
-## ⚙️ Ändra botens språk {#change}
+## <BotIcon name="Settings" />Byt botens språk {#change}
 
 1. Kör [kommandot `/settings`](./setup.md#settings).
 2. På fliken ”**Allmänt**” klickar du på ”**Ändra**” bredvid ”**Språk**”.
-3. Välj önskat språk och bekräfta sedan. Språk med latinskt alfabet finns i den första listan, de andra (japanska, kinesiska, koreanska, ryska, ukrainska, bulgariska, grekiska, hindi, thailändska) i den andra, ”**Andra språk**”.
+3. Välj önskat språk och bekräfta. Språk med latinskt alfabet finns i den första listan, de andra i den andra, ”**Andra språk**”.
 
 <SettingsModal name="lang" />
 
@@ -60,6 +25,23 @@ Det är alla Discords språk: en medlem som använder brittisk engelska eller la
 
 Det första alternativet, ”**Följ serverns språk**”, använder det huvudspråk som är angivet i Discords Community-inställningar. Det är standardinställningen.
 
-:::info
-RaidProtects språkstöd utvecklas hela tiden! [Föreslå](https://suggestions.raidprotect.bot) språk som du vill se på boten, eller [rösta](https://suggestions.raidprotect.bot) på föreslagna språk för att få dem tillagda.
-:::
+## <BotIcon name="Language" />Tillgängliga språk {#supported}
+
+| Lista | Språk |
+|---|---|
+| **Latinskt alfabet** | Franska, engelska, spanska, tyska, brasiliansk portugisiska, italienska, turkiska, vietnamesiska, indonesiska, tjeckiska, danska, kroatiska, litauiska, ungerska, nederländska, norska, polska, rumänska, finska, svenska |
+| ”**Andra språk**” | Japanska, förenklad kinesiska, traditionell kinesiska, koreanska, ryska, ukrainska, bulgariska, grekiska, hindi, thailändska |
+
+En medlem som använder brittisk engelska eller latinamerikansk spanska får engelska respektive spanska.
+
+Saknas ett språk? [Föreslå det eller rösta](https://suggestions.raidprotect.bot) på de som redan föreslagits.
+
+## Vanliga frågor {#faq}
+
+### Hur ställer jag in RaidProtect på svenska?
+
+Öppna `/settings`, fliken ”**Allmänt**”, klicka på ”**Ändra**” bredvid ”**Språk**” och välj svenska. Du kan också välja språk under installationen, med `/setup`.
+
+### Varför svarar boten mig på ett annat språk än serverns?
+
+Privata eller tillfälliga svar visas på språket hos den som använder boten, inte på serverns språk. Bara de offentliga meddelandena följer språket som valts i `/settings`.

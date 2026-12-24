@@ -1,17 +1,34 @@
 ---
-title: Transparență
-description: "Transparența RaidProtect arată membrilor tăi cum este moderat serverul: rezumate periodice, modlog public și comanda /transparency."
+title: "Transparența moderării pe Discord"
+sidebar_label: Transparență
+description: "Arată-le membrilor cum este moderat serverul tău Discord: rezumate periodice, sancțiuni publicate într-un canal și comanda /transparency."
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
-
 import TransparencyMockup from '@site/src/components/DiscordMessage/mockups/transparency';
+
+Pe un server Discord, membrii tăi nu văd ce face echipa de moderare. **Transparența** din RaidProtect le arată, fără să scrii tu vreun raport.
 
 <TransparencyMockup />
 
-Transparența îți permite să arăți membrilor tăi cum este moderat serverul. Se bazează pe trei elemente complementare: **rezumate periodice de moderare**, un **modlog public** și **comanda `/transparency`**.
+<InBrief>
 
-## 🛠️ Configurarea Transparenței {#config}
+- <BotIcon name="Search" />**La ce folosește:** le arată membrilor câte sancțiuni se dau, care, și de către cine, dacă vrei.
+- <BotIcon name="Settings" />**Unde o reglezi:** <SettingsPath to={['Moderare', 'Transparență']} />
+
+</InBrief>
+
+## <BotIcon name="Info" />Cum funcționează Transparența? {#working}
+
+Are trei părți, pe care le poți combina:
+
+| Parte | Ce văd membrii tăi |
+|---|---|
+| [Rezumate periodice](#recaps) | Un rezumat cu cifre al moderării, publicat la intervale regulate într-un canal. |
+| [Modlog public](#modlog) | Fiecare acțiune de moderare, una câte una, într-un canal. |
+| [Comanda `/transparency`](#command) | Ultimul raport, afișat la cerere. |
+
+## <BotIcon name="Settings" />Configurează Transparența {#config}
 
 1. Rulează [comanda `/settings`](../setup.md#settings).
 2. Deschide fila „**Moderare**”.
@@ -21,22 +38,29 @@ Ecranul îți dă acces la „**Rezumate periodice**”, la „**Modlog public**
 
 <Settings start="transparency" />
 
-## 📊 Rezumate periodice {#recaps}
+## <BotIcon name="Calendar" />Rezumate periodice {#recaps}
 
-Un rezumat este o sinteză agregată a acțiunilor de moderare, publicată automat într-un canal, după frecvența aleasă.
+Un rezumat este o sinteză cu cifre a acțiunilor de moderare, publicată automat într-un canal, cu frecvența aleasă. Conține:
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă „**Configurează**” lângă „**Transparență**”.
-4. Apasă „**Configurează**” lângă „**Rezumate periodice**”.
-5. Apasă „**Adaugă**” lângă un loc liber.
-6. Se deschide ecranul noului rezumat: setează **frecvența**, **canalul** de publicare și, eventual, un rol de **menționat**, apoi apasă „**Activează**” în dreapta titlului.
+- **numărul total de acțiuni de moderare** din perioadă;
+- detaliul pe tip de sancțiune (banuri, softbanuri, kick-uri, timeout-uri, mute-uri, jail-uri, avertismente și alte acțiuni);
+- numărul de **escrocherii blocate de [ScamLens](./scam-images.md)**;
+- repartizarea între acțiunile **automate** și cele **ale echipei**.
+
+### Creează un rezumat {#create-recap}
+
+<SettingsPath to={['Moderare', 'Transparență', 'Rezumate periodice']} />
+
+1. Apasă „**Adaugă**” lângă un loc liber.
+2. Se deschide ecranul noului rezumat: reglează **frecvența**, **canalul** de publicare, eventual un rol de **menționat**, apoi apasă „**Activează**” în dreapta titlului.
 
 Ca să revii mai târziu asupra unui rezumat, apasă „**Modifică**” lângă el în listă.
 
 <Settings start="recaps" />
 
-Un rezumat nou este creat dezactivat, săptămânal, publicat în jurul orei 08:00, în canalul modlogului public. Frecvențele disponibile sunt: **Săptămânal** (implicit), **La două săptămâni**, **Lunar**, **Trimestrial** și **Anual**. Două rezumate cu aceeași frecvență nu pot fi publicate în același canal.
+Un rezumat nou este creat dezactivat. Implicit, este săptămânal și publicat în jur de 08:00 în canalul modlogului public.
+
+Frecvențele disponibile sunt: **Săptămânal**, **La două săptămâni**, **Lunar**, **Trimestrial** și **Anual**. Două rezumate cu aceeași frecvență nu pot fi publicate în același canal.
 
 Din ecranul unui rezumat, poți și:
 
@@ -45,13 +69,7 @@ Din ecranul unui rezumat, poți și:
 - să apeși „**Alimentează /transparency**” ca să îl faci sursa [comenzii `/transparency`](#command);
 - să îl „**Ștergi**”.
 
-Rezumatul conține:
-- **numărul total de acțiuni de moderare** din perioadă;
-- detaliul pe tipuri de sancțiune (banuri, softbanuri, excluderi, timeouturi, mute-uri, jailuri, avertismente și alte acțiuni);
-- numărul de **înșelătorii blocate de [ScamLens](./scam-images.md)**;
-- repartizarea între acțiunile **automate** și cele **ale echipei**.
-
-**Limite:** 1 rezumat în versiunea gratuită, 5 rezumate în versiunea [Premium](/ro/premium) (de exemplu un rezumat săptămânal pentru echipă și un rezumat lunar public).
+Ai dreptul la **1 rezumat**, sau la **5** cu <PremiumTag /> (de exemplu un rezumat săptămânal pentru echipă și unul lunar public).
 
 ### Ora de publicare {#recap-schedule}
 
@@ -63,29 +81,26 @@ Rezumatul conține:
 | Versiune | Momentul publicării |
 |---|---|
 | Gratuită | Într-un interval de 12 h începând de la ora aleasă |
-| [Premium](/ro/premium) | În jurul orei alese, cu o marjă de 1 h |
+| <PremiumTag /> | În jurul orei alese, cu o marjă de 1 h |
 
-Ora aleasă urmează **fusul orar al serverului**, amintit sub rândul „**Oră**”. Acesta se setează o singură dată pentru tot serverul, în fila „**General**”:
+Ora aleasă urmează **fusul orar al serverului**, amintit sub rândul „**Oră**”. Se reglează o singură dată pentru tot serverul:
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**General**”.
-3. Apasă „**Modifică**” lângă „**Fus orar**”.
-4. Alege decalajul tău în „**Fus (UTC)**” sau scrie un „**Timezone personalizat**” precum `Europe/Paris`, care are prioritate și gestionează automat ora de vară.
+<SettingsPath to={['General', 'Fus orar']} />
+
+Apasă „**Modifică**”, apoi alege decalajul în „**Fus (UTC)**” sau introdu un „**Timezone personalizat**” precum `Europe/Paris`, care are prioritate și gestionează automat ora de vară.
 
 <SettingsModal name="timezone" />
 
-## 📢 Modlog public {#modlog}
+## <BotIcon name="Logs" />Modlog public {#modlog}
 
 Modlogul public publică **fiecare acțiune de moderare** într-un canal vizibil pentru membrii tăi, cu doar informațiile pe care alegi să le afișezi.
 
-1. Rulează [comanda `/settings`](../setup.md#settings).
-2. Deschide fila „**Moderare**”.
-3. Apasă „**Configurează**” lângă „**Transparență**”.
-4. Apasă „**Configurează**” lângă „**Modlog public**”.
-5. Selectează un canal sau apasă „**Creează unul pentru mine**” (RaidProtect creează canalul `public-modlog`, doar pentru citire pentru @everyone).
-6. În „**Informații afișate**”, alege: „**Motiv**”, „**Moderator**”, „**Durată**”, „**Membru sancționat**” (implicit: Motiv și Durată).
-7. În „**Sancțiuni publicate**”, alege: „**Manuale (echipă)**” și/sau „**Automate (RaidProtect)**” (implicit: ambele).
-8. Apasă „**Activează**” în dreapta titlului ecranului.
+<SettingsPath to={['Moderare', 'Transparență', 'Modlog public']} />
+
+1. Selectează un canal sau apasă „**Creează unul pentru mine**” (RaidProtect creează canalul `public-modlog`, doar pentru citire pentru `@everyone`).
+2. În „**Informații afișate**”, alege: „**Motiv**”, „**Moderator**”, „**Durată**”, „**Membru sancționat**” (implicit: Motiv și Durată).
+3. În „**Sancțiuni publicate**”, alege: „**Manuale (echipă)**” și/sau „**Automate (RaidProtect)**” (implicit: ambele).
+4. Apasă „**Activează**” în dreapta titlului ecranului.
 
 <Settings start="modlog" />
 
@@ -93,20 +108,32 @@ Când acțiunea este automată și afișarea moderatorului este activată, modlo
 
 Mesajele modlogului nu notifică pe nimeni: nici membrul sancționat, nici moderatorul nu primesc vreo mențiune.
 
-## 📜 Comanda `/transparency` {#command}
+## <BotIcon name="Search" />Comanda `/transparency` {#command}
 
-Folosește comanda: ```/transparency```
+<Command name="/transparency" />
 
-Permite oricărui membru să consulte **ultimul raport de transparență** al perioadei încheiate (răspuns efemer, vizibil doar pentru membru).
+Orice membru o poate folosi pentru a consulta **ultimul raport de transparență**, cel al ultimei perioade încheiate. Doar el vede răspunsul.
 
 - Comanda trebuie activată cu comutatorul „**Comanda /transparency**” de pe ecranul Transparență.
 - Dacă ai mai multe rezumate, butonul „**Alimentează /transparency**” de pe un rezumat îl desemnează ca sursă folosită de comandă. Acest rezumat este marcat cu o ⭐ în listă.
 
 ## Întrebări frecvente {#faq}
 
+### Cum arăt sancțiunile membrilor mei pe Discord?
+
+Activează [modlogul public](#modlog): RaidProtect publică fiecare acțiune de moderare în canalul ales, cu informațiile pe care le bifezi. Dacă vrei să arăți doar cifre, programează mai bine un [rezumat periodic](#recaps).
+
+### Este Transparența gratuită?
+
+Da. Versiunea gratuită include 1 rezumat, publicat într-un interval de 12 ore. [Premium](/premium) permite programarea a 5, publicate cu o marjă de o oră.
+
+### Primește membrul sancționat o notificare de la modlogul public?
+
+Nu. Mesajele modlogului nu menționează nici membrul sancționat, nici moderatorul.
+
 ### Câte rezumate pot programa?
 
-Unul singur în versiunea gratuită, până la cinci cu [Premium](/ro/premium).
+Unul singur în versiunea gratuită, până la cinci cu [Premium](/premium).
 
 ### La ce oră este publicat rezumatul?
 

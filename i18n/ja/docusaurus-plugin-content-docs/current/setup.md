@@ -1,113 +1,124 @@
 ---
-title: インストール
-description: "/setup ウィザードと /settings ダッシュボードを使って、数分で Discord サーバーに RaidProtect をインストールし、設定します。"
+title: "Discord に RaidProtect を導入する方法"
+sidebar_label: インストール
+description: "/setup で推奨の保護を一括で有効にし、/settings で細かく調整。数分で RaidProtect を導入できます。"
 ---
 
 import Head from '@docusaurus/Head';
 import Settings from '@site/src/components/DiscordMessage/mockups/v2';
 
 <Head>
-  <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Discord サーバーで RaidProtect を設定する","description":"/setup コマンドと /settings コマンドで、保護ボット RaidProtect をインストールして設定します。","step":[{"@type":"HowToStep","position":1,"name":"/setup を実行する","text":"ボットが有効なチャンネルで /setup と入力し、インストールウィザードを開きます。"},{"@type":"HowToStep","position":2,"name":"モジュールを選ぶ","text":"「インストールするモジュールを選択」メニューでインストールしたい機能を選び、「有効化」をクリックします。"},{"@type":"HowToStep","position":3,"name":"概要を確認する","text":"ボットが作成・有効化する内容の概要を表示します。もう一度「有効化」をクリックして適用します。"},{"@type":"HowToStep","position":4,"name":"/settings で調整する","text":"/settings はいつでも使えます。ダッシュボードでは設定が 5 つのタブ（全般、参加、保護、モデレーション、ユーティリティ）にまとめられています。"}]}).replace(/</g, '\\u003c')}</script>
+  <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"HowTo","name":"Discord サーバーに RaidProtect を導入する","description":"/setup と /settings で、保護ボット RaidProtect を導入して設定します。","step":[{"@type":"HowToStep","position":1,"name":"/setup を実行する","text":"ボットが使えるチャンネルで /setup と入力し、セットアップウィザードを開きます。"},{"@type":"HowToStep","position":2,"name":"保護を選ぶ","text":"「全般」「参加」「保護」「モデレーション」の各セクションを順に確認します。サーバーに合う推奨の保護は最初からオンになっているので、必要に応じて調整します。"},{"@type":"HowToStep","position":3,"name":"まとめを確認する","text":"ボットが作成、変更、設定する内容のまとめを表示します。「インストール」をクリックして適用します。"},{"@type":"HowToStep","position":4,"name":"/settings で調整する","text":"/settings はいつでも使えます。ダッシュボードは「全般」「参加」「保護」「モデレーション」「ユーティリティ」の 5 つのタブに分かれています。"}]}).replace(/</g, '\\u003c')}</script>
 </Head>
 
-RaidProtect は 2 つのコマンドで設定します。基本的な保護をまとめてインストールするウィザード [`/setup`](#install) と、それ以外のすべてをいつでも調整できるダッシュボード [`/settings`](#settings) です。このガイドでは、その使い方を説明します。
+RaidProtect を Discord サーバーに追加しましたか？設定に必要なコマンドは 2 つだけです。[`/setup`](#install) は推奨の保護をまとめて導入し、[`/settings`](#settings) では、あとからいつでもすべての設定を変更できます。まだサーバーにボットがない場合は、先に[招待](https://raidprotect.bot/invite)してください。
 
-## どこから始めるか {#etapes}
+## <BotIcon name="Info" />最初にやること {#etapes}
 
-ゼロから始めるサーバーには、次の順序をおすすめします。
+ゼロから始めるサーバーでは、次の順番で進めてください。
 
-1. **[`/setup`](#install) を実行**して、インストールするモジュールを選びます。RaidProtect がログチャンネルと必要なチャンネル・ロールを作成し、概要を確認したうえで変更を適用します。
-2. **[`/settings`](#settings) の「参加」タブを開き**、[キャプチャ](./features/captcha.md)、[オート RaidMode](./features/raid-mode.md)、[新規メンバーのウェルカム](./features/onboarding.md)を設定します。
-3. **「モデレーション」タブを開き**、ログチャンネルと[処罰](./features/sanctions.mdx)（Jail とミュートのロール）を確認します。
-4. 「保護」タブで<strong>[スパム対策](./features/anti-spam.mdx)を設定</strong>します。始めるにはプリセットで十分です。
+1. **ボットのロール位置を確認する。** RaidProtect には**管理者**権限と、管理者と同じ高さのロールが必要です。[自分より上にいる](#hierarchy)メンバーは処罰できません。
+2. **[`/setup`](#install) を実行**し、導入する保護を選びます。まとめを確認したあと、RaidProtect がログ用チャンネルと必要なチャンネル、ロールを作成します。
+3. **参加の設定をする。** [`/settings`](#settings) の「**参加**」タブで、[キャプチャ](./features/captcha.md)、[Auto RaidMode](./features/raid-mode.md)、[新規メンバーの歓迎](./features/onboarding.md)を設定します。
+4. **処罰を設定する。** 「**モデレーション**」タブで、[Jail ロールとミュートロール](./features/sanctions.mdx)を設定します。RaidProtect の[ログチャンネル](./features/moderation.mdx#logs)は、「**ユーティリティ**」タブで確認できます。
+5. **[スパム対策](./features/anti-spam.mdx)を設定する。** 「**保護**」タブで、まずはプリセットを選べば十分です。
 
 :::info Discord コミュニティ
-Discord の[コミュニティモード](./guides/community.md)が必要なのは、オート RaidMode の招待ブロックや [DM の遮断](./features/dm-lock.mdx)など、一部の設定だけです。キャプチャはコミュニティなしでも動作します。
+一部の設定だけが Discord の[コミュニティ機能](./guides/community.md)を必要とします。Auto RaidMode の招待ブロックや [DM の遮断](./features/dm-lock.mdx)などです。キャプチャは、コミュニティ機能なしで使えます。
 :::
 
-## ガイド付きインストール {#install}
+## <BotIcon name="Succeed" />/setup で保護を導入する {#install}
 
-`/setup` コマンドは管理者専用です。選んだモジュールを、実績のある既定値でまとめてインストールします。その後 `/settings` で調整できます。
+<Command name="/setup" />
 
-### 🔧 モジュールを選ぶ {#recommended}
+ウィザードがセクションごとに案内します。最後のまとめを確認するまでは何も作成・変更されません。ただし言語だけは、選んだ時点で反映されます。
 
-1. `/setup` コマンドを実行します。
-2. 「**インストールするモジュールを選択**」メニューで、希望する機能（メッセージコマンド、オート RaidMode、キャプチャ、アカウントの最低作成日数、スパム対策、通報、タグロール、DM の遮断、ハニーポット）を選びます。すでに有効なモジュールには、あらかじめチェックが入っています。
-3. 「**有効化**」をクリックします。
-4. ボットが、作成または再利用する内容をまとめて表示します。適用するにはもう一度「**有効化**」を、選択を変更するには「**戻る**」をクリックします。
+### ウィザードの流れ {#recommended}
 
-<Settings start="setup" />
+{/* <Settings start="setup" /> : obsolète depuis la 3.6.0 (montre l'ancienne liste de modules, remplacée par l'assistant) */}
 
-確定すると、RaidProtect は次のことを行います。
+1. <Anchor id="wizard" />`/setup` を実行します。RaidProtect に足りない権限があるときや、RaidProtect より上にロールがあるときは、ウィザードが知らせます。「**再チェック**」ボタンが表示されたら、問題を直してからクリックします。
+2. 「**次へ**」で、**全般**、**参加**、**保護**、**モデレーション**の各セクションを順に進みます。それぞれ、導入したい保護にチェックを入れます。1 画面ですべて確認するには、「**コンパクト表示**」をクリックします。
+3. 「**続行**」をクリックすると、作成・変更・設定される内容のまとめが表示されます。
+4. 「**インストール**」をクリックして適用します。
 
-- `#raidprotect-logs` チャンネルが存在しなければ作成します。管理者とボットを追加した人にだけ表示されます。
-- `@everyone` から危険な権限（管理者、BAN、キック、サーバー管理、チャンネル・ロール・メッセージ・ウェブフック・スレッドの管理、@everyone のメンション、メンバーのタイムアウト）を外します。
-- 選んだ各モジュールを既定値で有効にします。プレフィックス `?`、オート RaidMode は 10 秒間に 10 人、キャプチャは `#認証` チャンネルと `@未認証` ロール、アカウントの最低作成日数は 6 時間、スパム対策と通報を有効化、`@Tag` ロール、DM の遮断、[ハニーポット](./features/honeypot.md)の罠チャンネル。
+ウィザードは、サーバーの規模、公開サーバーかコミュニティサーバーか、タグがあるかどうかに応じて、推奨の保護をあらかじめオンにし、その理由も表示します。各セクションで提案される内容と、初期設定は次のとおりです。
 
-:::tip モジュールを無効にする
-`/setup` でモジュールのチェックを外しても、無効にはなりません。機能を停止するには、[`/settings`](#settings) を使ってください。
+| セクション | 保護 | 初期設定 |
+|---|---|---|
+| **全般** | サーバーの[言語](./language.md) | Discord サーバーの言語 |
+| | [メッセージコマンド](./guides/prefix.md) | プレフィックス `?` |
+| **参加** | [Auto RaidMode](./features/raid-mode.md) | 10 秒間に 10 人 |
+| | [キャプチャ](./features/captcha.md) | チャンネル `#認証` とロール `@未認証` |
+| | [アカウントの最低年齢](./features/onboarding.md#minage) | 6 時間 |
+| | [ウェルカムメッセージ](./features/onboarding.md#welcome-message) | 選んだチャンネル |
+| **保護** | [スパム対策](./features/anti-spam.mdx) | 有効 |
+| | [他のサーバー](./features/automod.md#servers) | 他サーバーへの招待を削除 |
+| | [HoneyPot](./features/honeypot.md) | 罠チャンネル 1 つ |
+| | [予防スローモード](./features/slowmode.md) <PremiumTag /> | 選んだチャンネル |
+| | [DM の遮断](./features/dm-lock.mdx) | 有効 |
+| **モデレーション** | [通報](./features/reports.md) | 有効 |
+| | [タグロール](./features/tag-role.md) | ロール `@Tag` |
+
+[DISCON](./features/discon.md) もウィザードで説明されます。常に有効なので、導入するものはありません。[自動ロール](./features/onboarding.md#autorole)はウィザードに含まれません。`/settings` の「**参加**」タブで設定してください。
+
+### RaidProtect がサーバーに加える変更 {#changes}
+
+選んだ保護に加えて、インストールでは次のことを行います。
+
+- **`#raidprotect-logs` チャンネルを作成**します（なければ）。管理者と、ボットを追加した人だけに表示されます。
+- **`@everyone` から危険な権限を外します**。管理者、メンバーのBAN、メンバーのキック、サーバーの管理、チャンネル・ロール・メッセージ・Webhook・スレッドの管理、`@everyone` へのメンション、メンバーのタイムアウトです。
+
+最後に、[セキュリティ監査](./features/audit.md)のプレビューで、まだ改善できる点を確認できます。ショートカットから、キャプチャのテストやウェルカムメッセージのカスタマイズ、すべての設定の表示ができます。
+
+### あとから /setup をやり直す {#rerun}
+
+設定済みのサーバーでも `/setup` をもう一度実行できます。失敗した手順をやり直すときにも使えます。有効な保護はすでにチェックされていて、再作成されません。設置済みのキャプチャパネルと、有効な DM の遮断は、そのまま残ります。
+
+:::warning 保護を無効にするには
+`/setup` でチェックを外しても、保護は無効になりません。無効にするには、[`/settings`](#settings) を使ってください。
 :::
 
-[自動ロールとようこそメッセージ](./features/onboarding.md)はウィザードに含まれていません。`/settings` の「**参加**」タブで設定してください。
+## <BotIcon name="Settings" />/settings で設定を変更する {#settings}
 
-### 🧭 新しいインストールウィザード {#wizard}
+<Command name="/settings" />
 
-新しい `/setup` ウィザードでは、モジュール一覧に代わって、ガイド付きの流れでインストールを進めます。
+このコマンドは、RaidProtect のダッシュボードを、あなただけに表示される一時的なメッセージで開きます。
 
-- **セクションごと**：全般（サーバーの言語を含む）、参加、保護、モデレーションを、1 ステップずつ進めます。**コンパクト表示**では、すべてを 1 つの画面にまとめて、ワンクリックで進められます。
-- **状況に合わせた提案**：サーバーの規模、公開サーバーかどうか、コミュニティサーバーかどうか、タグがあるかどうかに応じて、おすすめの保護機能にあらかじめチェックを入れ、その理由も表示します。
-- **より多くのモジュール**：[ようこそメッセージ](./features/onboarding.md#welcome-message)（チャンネルを含む）、他サーバーへの招待を削除する[他のサーバー](./features/automod.md#servers)フィルター、選んだチャンネルへの[予防スローモード](./features/slowmode.md)（[Premium](/ja/premium)）。[DISCON](./features/discon.md) についてもここで説明されます。何もインストールしなくても常に有効です。
-- **開始前のチェック**：RaidProtect に不足している権限や、RaidProtect より上に配置されているロールを通知し、「**再チェック**」ボタンを表示します。
-- 作成、変更、設定される内容の**概要**。「**インストール**」を押すまで、何も適用されません。
-- **設定済みのサーバーは、やり直さずに確認だけ**：すでにあるキャプチャのパネルや、有効な DM の遮断はそのまま維持されます。
-- **その後**：[セキュリティ監査](./features/audit.md)のプレビューでインストールが終わり、キャプチャのテスト、ようこそメッセージのカスタマイズ、すべての設定を開くためのショートカットが表示されます。失敗したステップは、`/setup` を再実行すればやり直せます。
+### ダッシュボード {#menu}
 
-## 設定を変更する {#settings}
-
-`/settings` コマンドは、RaidProtect のダッシュボードを開きます。管理者専用で、あなたにだけ見える一時的なプライベートメッセージとして表示されます。
-
-### 🔍 ダッシュボード {#menu}
-
-設定は 5 つのタブに整理されています。
-
-- **全般**：[言語](./language.md)、[メッセージコマンド](./guides/prefix.md)、[権限](./guides/prefix.md#permissions)、サーバーのタイムゾーン、[ロール階層](#hierarchy)。
-- **参加**：[オート RaidMode](./features/raid-mode.md)、[キャプチャ](./features/captcha.md)、[アカウントの最低作成日数](./features/onboarding.md#minage)、[自動ロール](./features/onboarding.md#autorole)、[ようこそメッセージ](./features/onboarding.md#welcome-message)。
-- **保護**：[DISCON](./features/discon.md)、[スパム対策](./features/anti-spam.mdx)、[Automod](./features/automod.md)（[画像フィルター](./features/scam-images.md)、[リンク](./features/automod.md#links)、[他のサーバー](./features/automod.md#servers)、[ファイルの拡張子](./features/automod.md#files)）、[ハニーポット](./features/honeypot.md)、[予防スローモード](./features/slowmode.md)、[Authentification Manager](./features/authentication-manager.mdx)、[DM の遮断](./features/dm-lock.mdx)。
-- **モデレーション**：[処罰](./features/sanctions.mdx)、[複数アカウント](./features/alt-accounts.md)\*、ログ、[通報](./features/reports.md)、[透明性](./features/transparency.md)。
-- **ユーティリティ**：[タグロール](./features/tag-role.md)、[チャンネルロック](./features/channel-lock.md)、[勤務中ロール](./features/moderation.mdx#onduty)、メッセージのキャッシュ。
-
-\* Identity Update の一部で、試験運用中、すでにベータで利用できます。
-
-各行には、設定の現在の値とボタンが表示されます。「**設定**」は専用の画面を開き、「**編集**」は入力ウィンドウを開きます。変更はすべて即座に反映されます。
-
-RaidProtect に**チャンネルの管理**または**ロールの管理**の権限がなくても、`/settings` は開きます。これらが必要な操作（「**代わりに作成する**」、キャプチャの有効化やチャンネルの選択、HoneyPot・Jail・通報のチャンネル）は、不足している権限を示して拒否されます。キャプチャの画面では、RaidProtect に**メンバーをキック**と**ロールの管理**の権限がない間、チャンネルのセレクターと「**作成**」「**有効にする**」ボタンが無効になります。
-
-アップデート後の 2 週間は、追加されたばかりの設定に**新着**バッジが表示されます。そのタブも、開くまでバッジが付きます。
-
-下のダッシュボードを試してみてください。ボタンはクリックできます。
+下で試してみてください。ボタンはクリックできます。
 
 <Settings start="home:arrivals" />
 
-:::info Premium 機能
-[Premium](/ja/premium) 専用の画面も、閲覧はできます。
-:::
+各行には、設定の現在の値とボタンが表示されます。「**設定**」は専用の画面を開き、「**編集**」は入力ウィンドウを開きます。変更はすべて即座に反映されます。
 
-### 🕒 タイムゾーン {#timezone}
+| タブ | 設定できる内容 |
+|---|---|
+| **全般** | サーバーの[言語](./language.md)、[メッセージコマンド](./guides/prefix.md)、[権限](./guides/prefix.md#permissions)、[タイムゾーン](#timezone)、[ロール階層](#hierarchy) |
+| **参加** | [Auto RaidMode](./features/raid-mode.md)、[キャプチャ](./features/captcha.md)、[アカウントの最低年齢](./features/onboarding.md#minage)、[自動ロール](./features/onboarding.md#autorole)、[ウェルカムメッセージ](./features/onboarding.md#welcome-message) |
+| **保護** | [DISCON](./features/discon.md)、[スパム対策](./features/anti-spam.mdx)、[AutoMod](./features/automod.md)（[画像フィルター](./features/scam-images.md)、[リンク](./features/automod.md#links)、[他のサーバー](./features/automod.md#servers)、[ファイルの拡張子](./features/automod.md#files)）、[HoneyPot](./features/honeypot.md)、[予防スローモード](./features/slowmode.md)、[Authentification Manager](./features/authentication-manager.mdx)、[DM の遮断](./features/dm-lock.mdx) |
+| **モデレーション** | [処罰](./features/sanctions.mdx)、[モデレーションポリシー](./features/sanctions.mdx#escalation)、[複数アカウント](./features/alt-accounts.md)（Identity Update。Premium サーバー限定の試験機能）、[サーバーのログ](./features/logs.md)、[通報](./features/reports.md)、[透明性](./features/transparency.md) |
+| **ユーティリティ** | [バックアップ](./features/backup.md)、[タグロール](./features/tag-role.md)、[チャンネルロック](./features/channel-lock.md)、[勤務中ロール](./features/moderation.mdx#onduty)、[RaidProtect のログ](./features/moderation.mdx#logs)、メッセージのキャッシュ |
 
-タイムゾーンは、[透明性のまとめ](./features/transparency.md#recaps)など、RaidProtect が決まった時刻に投稿するあらゆるものに使われます。
+[Premium](/premium) 限定の画面も、閲覧はできます。アップデート後の 2 週間は、追加されたばかりの設定に「**新規**」バッジが表示されます。タブを開くまでは、そのタブにもバッジが付きます。
 
-1. `/settings` コマンドを実行します。
-2. 「**全般**」タブで、「**タイムゾーン**」の横にある「**編集**」をクリックします。
-3. UTC オフセットを選ぶか、`Europe/Paris` のようなタイムゾーン識別子を入力すると、夏時間が自動で処理されます。
+<details>
+<summary>ボタンがグレーアウトしている、または操作が拒否される</summary>
 
-設定しない場合、サーバーは UTC になります。
+RaidProtect に「**チャンネルの管理**」や「**ロールの管理**」の権限がなくても、`/settings` は開きます。これらの権限が必要な操作（「**代わりに作成する**」、キャプチャの有効化やチャンネルの選択、HoneyPot・Jail・通報のチャンネル）は、足りない権限を示して拒否されます。
 
-### 🪜 ロール階層 {#hierarchy}
+キャプチャの画面では、RaidProtect に「**メンバーをキック**」と「**ロールの管理**」の権限がないあいだ、チャンネルのセレクターと「**作成**」「**有効にする**」ボタンがグレーアウトします。
 
-Discord では、ボットは自身の最上位ロールより下にあるロールしか管理できません。RaidProtect より上にあるロールは、付与も削除もできず、そのロールを持つメンバーを処罰することもできません。「**ロール階層**」画面で状況を確認できます。
+</details>
 
-1. `/settings` コマンドを実行します。
-2. 「**全般**」タブで、「**ロール階層**」の横にある「**確認**」をクリックします。
+### ロール階層 {#hierarchy}
+
+Discord では、ボットが管理できるのは、自分の最上位ロールより下のロールだけです。RaidProtect より上にあるロールは、付与も削除もできず、そのロールを持つメンバーを処罰することもできません。「**ロール階層**」画面で、影響を受けるロールを確認できます。
+
+<SettingsPath to={['全般', 'ロール階層']} />
+
+「**確認**」をクリックします。
 
 <Settings start="hierarchy" />
 
@@ -115,42 +126,67 @@ Discord では、ボットは自身の最上位ロールより下にあるロー
 
 - **機能しない設定**：RaidProtect が付与または削除する必要があるのに RaidProtect より上にあるロール（Jail ロールや自動ロールなど）と、それを使っている設定。
 - **RaidProtect より上のロール**：それぞれのメンバー数とともに表示されます。RaidProtect はこれらのメンバーを処罰できません。
-- **連携サービスが管理するロール**：ボット、ブースト、サブスクリプションのロールです。手動で付与されることはなく、RaidProtect より上にあると、そのロールを持つメンバーを処罰できなくなるだけです。
+- **連携サービスが管理するロール**：ボット、ブースト、サブスクリプションのロールです。手動で付与する人はいません。RaidProtect より上にあると、そのロールを持つメンバーを処罰できなくなるだけです。
 
-修正するには、サーバー設定 > ロール を開き、RaidProtect のロールを管理が必要なロールより上にドラッグしてから、「**再確認**」をクリックします。「**RaidProtect のロールを上げるには**」でこの手順を確認できます。
+**修正するには**、サーバー設定 > ロールを開き、RaidProtect のロールを、管理が必要なロールより上にドラッグします。そのあと「**再確認**」をクリックします。「**RaidProtect を上に移動する方法**」で、この手順を確認できます。
 
 :::info
 サーバーの所有者でない限り、ロールは自分の最上位ロールより下にしか移動できません。
 :::
 
-### 🔄 設定をリセットする {#reset}
+### タイムゾーン {#timezone}
 
-1. 目的の設定に移動します。
-2. 「**リセット**」をクリックします。
+<SettingsPath to={['全般', 'タイムゾーン']} />
 
-リセットは確認なしで即座に適用されます。キャプチャの削除など、破壊的な操作だけが確認を求めます。
+[透明性のまとめ](./features/transparency.md#recaps)のように、RaidProtect が決まった時刻に投稿するものに使われます。「**編集**」をクリックし、UTC との差を選ぶか、`Europe/Paris` のようなタイムゾーン ID を入力すると、夏時間が自動で処理されます。未設定のサーバーは UTC です。
 
-### 🎨 ボットをカスタマイズする <span className="badge-premium">Premium</span> {#customize}
+### 設定をリセットする {#reset}
+
+`/settings` で設定を開き、「**リセット**」をクリックします。確認なしで、すぐにリセットされます。キャプチャの削除のような取り返しのつかない操作だけは、確認が求められます。
+
+### ボットをカスタマイズする <span className="badge-premium">Premium</span> {#customize}
+
+<PremiumCard only compact>
 
 ダッシュボード下部の「**カスタマイズ**」ボタンで、サーバー上での RaidProtect の見た目（ニックネーム、アバター、バナー、フォント、ニックネームの効果と色）を変更できます。
 
+使える画像は PNG、JPEG、GIF、WebP で、10 MB までです。Premium が終了すると、アバター、バナー、ニックネームのスタイルは RaidProtect の標準に戻りますが、ニックネームはそのまま残ります。
+
+</PremiumCard>
+
 <Settings start="customize" />
 
-使える画像は PNG、JPEG、GIF、WebP で、10 MB までです。Premium が終了すると、アバター、バナー、ニックネームのスタイルは RaidProtect のものに戻ります。ニックネームは維持されます。
+## <BotIcon name="Search" />サーバーに合う設定は？ {#quelle-config}
 
-## サーバーに合う設定は？ {#quelle-config}
+`/setup` ウィザードで、基本はひととおり設定できます。さらに進めたいときや、AI を使って導入を準備したいときは、困っていることから探してください。
 
-`/setup` ウィザードで基本的な部分はすでにカバーされます。ゼロから始める場合や、AI を使ってインストールを準備する場合は、ご自身のサーバーに当てはまるものを探してください。それぞれの必要性に対応する機能を紹介しています。
-
-- **[レイド](/ja/learn/discord-raid)、大量のアカウントが一気に押し寄せる**：[オート RaidMode](./features/raid-mode.md) が攻撃の間、参加をブロックまたはフィルターし、[DISCON](./features/discon.md) ならワンクリックでサーバー全体を強化できます。
-- **[スパム](/ja/learn/spam-discord)、宣伝、詐欺リンク**：[スパム対策](./features/anti-spam.mdx)が自動で処罰し、[ハニーポット](./features/honeypot.md)がスパムアカウントを罠にかけます。
-- **[ボット](/ja/learn/self-bot)の大量参加**：[キャプチャ](./features/captcha.md)で新規参加者全員に人間であることを証明させ、[アカウントの最低作成日数](./features/onboarding.md#minage)で前日に作られたアカウントを排除します。
-- **画像による詐欺**（偽のプレゼント企画、フィッシング）：[画像フィルター](./features/scam-images.md)が検出して削除します。
-- **[ヌーク](/ja/learn/discord-nuke)のリスクや、運営アカウントの乗っ取り**：[最小権限](/ja/learn/least-privilege)と[Authentification Manager](./features/authentication-manager.mdx)を適用してください。
-- **モデレーションを手伝ってくれるコミュニティ**：[通報](./features/reports.md)を有効にしてください。
+| 困りごと | 設定すること |
+|---|---|
+| [レイド](/learn/discord-raid)：アカウントが一気に押し寄せる | [Auto RaidMode](./features/raid-mode.md) が、攻撃のあいだ参加をブロックまたは制限します。[DISCON](./features/discon.md) なら、サーバー全体をワンクリックで強化できます。 |
+| [スパム](/learn/spam-discord)、宣伝、詐欺リンク | [スパム対策](./features/anti-spam.mdx)が自動で処罰します。[HoneyPot](./features/honeypot.md) は、スパムアカウントを罠にかけます。 |
+| [ボット](/learn/self-bot)の大量参加 | [キャプチャ](./features/captcha.md)で、参加者全員に人間であることを証明させます。[アカウントの最低年齢](./features/onboarding.md#minage)で、前日に作られたアカウントを弾けます。 |
+| 画像による詐欺（偽のプレゼント企画、フィッシング） | [画像フィルター](./features/scam-images.md)が検出して削除します。 |
+| [ヌーク](/learn/discord-nuke)の危険や、スタッフのアカウント乗っ取り | [最小権限](/learn/least-privilege)を徹底し、[Authentification Manager](./features/authentication-manager.mdx) を使います。 |
+| モデレーションを手伝ってくれるコミュニティがある | [通報](./features/reports.md)を有効にします。 |
 
 その後、[処罰](./features/sanctions.mdx)（キック、タイムアウト、BAN、Jail）をサーバーに合わせて調整します。
 
-:::info 設定に問題がありますか？
-問題が発生した場合は、[不具合](./guides/malfunctions.md)のセクションをご覧になるか、[サポートサーバー](https://raidprotect.bot/discord)に参加してサポートを受けてください。
-:::
+設定で困ったときは、[トラブル対処](./guides/malfunctions.md)を見るか、[サポートサーバー](https://raidprotect.bot/discord)に参加してください。
+
+## よくある質問 {#faq}
+
+### RaidProtect を Discord サーバーに追加するには？
+
+公式サイトから [RaidProtect を招待](https://raidprotect.bot/invite)し、管理者権限を付与して、`/setup` を実行します。同じ名前のボットのコピーが出回っているので、ほかのリンクは使わないでください。
+
+### /setup と /settings は誰が使えますか？
+
+どちらのコマンドも、サーバーの管理者だけが使えます。
+
+### RaidProtect に管理者権限が必要なのはなぜですか？
+
+すべてのチャンネルを自動でモデレートするためです。RaidProtect のロールは、管理者のロールと同じ高さに置いてください。Discord は、自分より上のロールを持つメンバーを処罰することを許しません。
+
+### RaidProtect の機能を無効にするには？
+
+`/settings` を開き、その機能のタブで無効にします。`/setup` をやり直してチェックを外すだけでは、無効になりません。

@@ -1,60 +1,81 @@
 ---
-title: 处罚记录
-description: "RaidProtect 的处罚记录将您所有的管理操作集中到一个可查询、可修改的数据库中，便于清晰地跟进。"
+title: "Discord 处罚记录：查看历史与自动升级"
+sidebar_label: 处罚记录
+description: "查看 Discord 服务器的所有处罚：谁、何时、为什么。支持搜索、修改、统计和自动升级。"
 ---
 
 import Settings, { SettingsModal } from '@site/src/components/DiscordMessage/mockups/v2';
 
 import SanctionsMockup from '@site/src/components/DiscordMessage/mockups/sanctions';
 
-{/* <SanctionsMockup /> masqué temporairement : mockup à améliorer */}
+{/* <SanctionsMockup /> 暂时隐藏：示意图有待改进 */}
 
 import Icon from "@site/src/components/Icon";
 
-RaidProtect 的处罚记录可让您跟踪和管理服务器上执行的所有[处罚](/zh-CN/learn/discord-sanctions)。该系统将所有管理操作集中到一个可查询、可修改的数据库中，从而方便您的管理团队开展工作。
+某位成员以前被警告过吗？是谁警告的，原因是什么？RaidProtect 的**处罚记录**会保存您 Discord 服务器上执行的所有[处罚](/learn/discord-sanctions)。您的管理团队可以查看成员的记录、更正处罚，并让[处罚升级](#escalation)对屡犯者施加更重的处罚。
 
-## ❓ 记录的工作原理 {#working}
+<InBrief>
 
-处罚记录会自动记录您服务器上执行的所有管理操作：
+- <BotIcon name="Sanctions" />**用途：** 了解谁被处罚、何时、由谁处罚以及原因。
+- <BotIcon name="Time" />**默认设置：** 所有处罚都会被记录。处罚升级以及成员查看自己的处罚均为停用状态。
+- <BotIcon name="Settings" />**设置位置：** <SettingsPath to={['管理', '处罚']} />
 
-- **手动处罚**：所有[管理命令](./moderation.mdx)（`/ban`、`/tempban`、`/kick`、`/mute`、`/jail`、`/warn` 等）都会被记录。
-- **自动处罚**：我们的防护模块（[Antispam](./anti-spam.mdx)、[HoneyPot](./honeypot.md)、[ScamLens](./scam-images.md) 等）所执行的处罚同样会被加入记录。
-- **封禁、踢出和超时**：不经过 RaidProtect 而执行的处罚也会被加入记录。
-- **Discord 的 AutoMod**：Discord 的 AutoMod 施加的超时会被记录。AutoMod 规则每拦截一条消息，还会以“**Discord Automod**”的名义创建一条静默的**警告**（不发私信），除非该规则已经施加了超时。如果该成员在拦截前后 10 秒内受到更重的处罚（超时、禁言、监禁、踢出、软封禁、封禁、隔离），例如因同一条消息被 [HoneyPot](./honeypot.md) 或 [Antispam](./anti-spam.mdx) 处罚，也不会创建该警告。其原因会写明触发的 AutoMod 规则，并引用被拦截的内容。此警告默认启用，可在“**同步选项**”中关闭：使用 [`/settings` 命令](../setup.md#settings)，进入“**管理**”选项卡 > “**处罚**” > “**修改**”，然后取消勾选“**警告被拦截消息的作者**”。
-- **处罚通知**：被处罚的成员会收到一条私信，告知处罚及其原因。机器人还会发送详细的送达回执，确认发送状态：**已收到**、**私信已关闭**、**已过期**或**静默**（使用 `[--silent]` 选项时）。对于踢出、软封禁和临时封禁，这条消息还包含一个**带有服务器邀请的按钮**，以便成员在处罚结束后可以回来。
+</InBrief>
 
-:::info
-所有记录的处罚都包含：被处罚的用户、负责的管理员、原因（最多 512 个字符）、日期和时间，以及处罚类型和是否已通知用户。
-:::
+## <BotIcon name="AuditLogs" />处罚记录是如何运作的？ {#working}
 
-## 🔍 搜索处罚 {#search}
+无论是否经由 RaidProtect，它都会自动记录您服务器上执行的管理操作：
 
-`/sanctions search` 命令可让您按不同条件在记录中搜索处罚。
+- **手动处罚**：所有[管理命令](./moderation.mdx)（`/ban`、`/tempban`、`/kick`、`/mute`、`/jail`、`/warn`……）。
+- **自动处罚**：我们的防护模块执行的处罚（[Antispam](./anti-spam.mdx)、[HoneyPot](./honeypot.md)、[ScamLens](./scam-images.md)……）。
+- **未经 RaidProtect 执行的处罚**：通过其他方式执行的封禁、踢出和超时。
+- **Discord AutoMod**：它施加的超时，以及[每条被拦截消息对应的一次警告](#automod-warn)。
 
-使用命令：```/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]```
+每条处罚记录都包含：被处罚的用户、负责的管理员、处罚类型、原因（最多 512 个字符）、日期和时间，以及该用户是否已收到通知。
 
-- `[user]`：搜索某位特定用户的所有处罚。如果该账号属于某个[多账号](./alt-accounts.md)分组，则关联账号的处罚也会显示。
-- `[moderator]`：搜索某位特定管理员执行的所有处罚。
-- `[type]`：按处罚类型筛选（封禁、解封、踢出、监禁、解除监禁、隔离、超时、解除超时、禁言、解除禁言、警告、重新发送至验证码）。
-- `[reason]`：通过原因中的某个词或片段找到处罚。
-- `[date]`：按处罚日期筛选。
-- `[status]`：按处罚状态筛选（生效中、已过期、已取消）。
-- `[moderator_type]`：按管理员类型筛选（人工操作、自动化操作、RaidProtect 操作、Discord 操作、Antispam、自动过期、Antiscam、HoneyPot、Discord Automod、Discord 自动过期）。
+### 给被处罚成员的私信 {#notifications}
+
+被处罚的成员会收到一条私信，写明处罚及其原因。对于踢出、软封禁和临时封禁，这条私信还会包含一个**带服务器邀请的按钮**，让成员在处罚结束后可以回来。
+
+随后 RaidProtect 会确认这次发送的状态：**已送达**、**私信已关闭**、**已过期**，或**静默**（使用 `[--silent]` 选项时）。
+
+### Discord AutoMod 拦截的消息 {#automod-warn}
+
+每条被 AutoMod 规则拦截的消息，都会以“**Discord Automod**”的名义生成一次**警告**。它是静默的（不发私信）。其原因会写明触发的规则，并引用被拦截的内容。
+
+以下情况不会给出警告：
+
+- 该规则本身已经施加了超时；
+- 成员在拦截前后 10 秒内受到了更重的处罚（超时、禁言、监禁、踢出、软封禁、封禁、隔离），例如同一条消息被 [HoneyPot](./honeypot.md) 或 [Antispam](./anti-spam.mdx) 处理。
+
+该设置默认启用。要关闭它，请点击“**编辑**”，然后取消勾选“**警告被拦截消息的发送者**”：
+
+<SettingsPath to={['管理', '处罚', '同步选项']} />
+
+## <BotIcon name="Search" />搜索处罚 {#search}
+
+`/sanctions search` 可在历史记录中查找处罚。您可以组合多个条件，例如某位管理员执行的所有封禁。
+
+<Command name="/sanctions search [user] [moderator] [type] [reason] [date] [status] [moderator_type] [public]" />
+
+- `[user]`：某个用户的所有处罚。如果该账号属于某个[多账号](./alt-accounts.md)分组，关联账号的处罚也会显示。
+- `[moderator]`：某位管理员执行的所有处罚。
+- `[type]`：处罚类型（封禁、解封、踢出、监禁、解除监禁、隔离、超时、解除超时、禁言、解除禁言、警告、重新发送至验证码）。
+- `[reason]`：原因中的某个词或片段。
+- `[date]`：处罚的日期。
+- `[status]`：处罚的[状态](#status)（生效中、已过期、已取消）。
+- `[moderator_type]`：处罚来源（人工操作、自动化操作、RaidProtect 操作、Discord 操作、Antispam、自动过期、Antiscam、HoneyPot、处罚升级、Discord Automod、Discord 自动过期）。
 - `[public]`：将结果[发布到频道中](#public)，而不是仅自己可见。
 
 ![处罚搜索截图](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-search.webp)
 
-:::tip
-您可以组合多个条件来缩小搜索范围。例如，搜索某位特定管理员执行的所有封禁。
-:::
+## <BotIcon name="Info" />查看处罚详情 {#info}
 
-## ℹ️ 查看处罚 {#info}
+`/sanctions info` 会显示某条处罚的全部详情。
 
-`/sanctions info` 命令可让您获取某条特定处罚的详细信息。
+<Command name="/sanctions info (id) [public]" />
 
-使用命令：```/sanctions info (id) [public]```
-
-将 `(id)` 替换为您要查看的处罚的 ID。添加 `[public]` 可[将详情发布到频道中](#public)。
+请把 `(id)` 换成处罚的 ID。加上 `[public]` 可[把详情发布到频道中](#public)。
 
 ![处罚信息截图](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-info.webp)
 
@@ -69,28 +90,28 @@ RaidProtect 的处罚记录可让您跟踪和管理服务器上执行的所有[�
 - 只有拥有“**封禁成员**”和“**禁言成员**”权限的成员以及服务器所有者才能看到该操作。
 - 需要已配置[监禁角色](#jail)，且该角色位于 RaidProtect 的角色之下。RaidProtect 需要“**封禁成员**”和“**管理角色**”权限。
 
-## 📢 与团队共享回复 {#public}
+## <BotIcon name="ChannelText" />与团队分享回复 {#public}
 
 `/sanctions search`、`/sanctions info`、[`/sanctions stats`](#stats) 和 [`/modview`](./moderation.mdx#modview) 的回复仅您自己可见。若要让整个团队查看同一条消息，可以将它们发布到频道中：
 
 - 使用命令的 `public` 选项：回复会直接显示在频道中；
 - 或使用回复中的“**公开**”按钮。在 `/modview` 上，会先打开一个确认窗口，然后删除您的私人副本。
 
+:::warning
 发布的回复是完整的，不会隐藏任何内容。在 `/modview` 视图中，成员的内部备注、关联账号和最近被删除的消息会对整个频道可见：请将其发布在仅限团队的频道中。
+:::
 
-在发布的消息上，只有执行命令的人才能使用按钮，前提是他仍能执行该命令：每次点击都会重新检查其权限。发布的 [`/modview`](./moderation.mdx#modview) 视图是个例外：“**查看全部处罚**”和“**备注**”按钮也对可以使用 `/sanctions` 或 `/note` 的成员开放。
+只有执行命令的人才能使用已发布消息中的按钮，且前提是他仍有权执行该命令：每次点击都会重新检查其权限。已发布的 [`/modview`](./moderation.mdx#modview) 档案有一个例外：能执行 `/sanctions` 或 `/note` 的成员也可以使用“**查看全部处罚**”和“**备注**”按钮。
+
+RaidProtect 需要频道中的“**发送消息**”权限（在子区中则需要“**在子区中发送消息**”权限）。没有该权限时，回复会保持私密，并显示一条指明缺失权限的警告。
 
 理由过长、无法放入回复按钮中时（尤其是包含组合表情符号时），会被拒绝并给出提示消息。
 
-:::info
-RaidProtect 需要频道中的“**发送消息**”权限（在子区中则需要“**在子区中发送消息**”权限）。没有该权限时，回复会保持私密，并显示一条指明缺失权限的警告。
-:::
+## <BotIcon name="TrendingUp" />处罚统计 {#stats}
 
-## 📈 处罚统计 {#stats}
+`/sanctions stats` 会汇总您服务器在某个时间段内的处罚情况。
 
-`/sanctions stats` 命令会汇总您的服务器在某个时间段内的处罚。
-
-使用命令：```/sanctions stats [period] [moderator] [public]```
+<Command name="/sanctions stats [period] [moderator] [public]" />
 
 - `[period]`：最近 7、14、30 *（默认）* 或 90 天，或最近 12 个月。统计下方的选择器可切换时间段。
 - `[moderator]`：只统计该管理员作出的处罚。
@@ -110,41 +131,51 @@ RaidProtect 需要频道中的“**发送消息**”权限（在子区中则需�
 
 无论处罚数量多少，最近 7 天始终可查看：足以跟进正在进行的突袭。超过 100,000 条处罚时，请选择更短的时间段。
 
-## ✏️ 修改处罚 {#edit}
+## <BotIcon name="Custom" />修改处罚 {#edit}
 
-`/sanctions edit` 命令可让您修改现有处罚的原因或时长，便于纠正错误或补充细节。
+`/sanctions edit` 可更改处罚的原因或时长，用来更正错误或补充细节。
 
-使用命令：```/sanctions edit (id) [reason] [duration]```
+<Command name="/sanctions edit (id) [reason] [duration]" />
 
-将 `(id)` 替换为要修改的处罚的 ID，将 `[reason]` 替换为新的原因（最多 512 个字符），将 `[duration]` 替换为新的时长（例如：`1d 2h`）。
+- `(id)`：要修改的处罚的 ID。
+- `[reason]`：新的原因，最多 512 个字符。
+- `[duration]`：新的时长，例如 `1d 2h`。
 
 ![处罚修改截图](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-edit.webp)
 
 :::warning
-修改处罚会更新记录中的条目，但不会改变在 Discord 上已执行的处罚（例如，被封禁的用户仍将处于封禁状态）。
+修改只会更新历史记录，不会改变 Discord 上已执行的处罚。例如，被封禁的用户仍然处于封禁状态。
 :::
 
-## 🗑️ 删除处罚 {#delete}
+## <BotIcon name="Trash" />删除处罚 {#delete}
 
-`/sanctions delete` 命令可让您从记录中删除一条处罚。此操作不可撤销。
+处罚是误给的，或需要提前解除？`/sanctions delete` 会打开一个窗口供您选择：
 
-使用命令：```/sanctions delete (id) [reason]```
+- “**取消**”会解除处罚，并将其保留在历史记录中，标记为已取消；
+- “**取消并删除**”会解除处罚，并将其从历史记录中抹去；
+- “**删除**”只将其从历史记录中抹去，不解除处罚。
 
-将 `(id)` 替换为要删除的处罚的 ID。`[reason]` 参数用于**说明删除的理由**，该理由会记录在日志中。
+被抹去的处罚无法找回。
+
+<Command name="/sanctions delete (id) [reason]" />
+
+请把 `(id)` 换成处罚的 ID。`[reason]` 用来**说明删除的理由**，并会记录在日志中。
 
 ![处罚删除截图](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-delete.webp)
 
-## 🧹 清空处罚记录 {#clear}
+## <BotIcon name="Backup" />清空处罚记录 {#clear}
 
-`/sanctions clear` 命令可一次性删除某个成员的处罚记录，或整个服务器的处罚记录。
+`/sanctions clear` 可一次性删除某位成员的处罚历史，或整个服务器的处罚历史。
 
-使用命令：```/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]```
+<Command name="/sanctions clear [user] [reason] [type] [moderator] [moderator_type] [status]" />
 
 - `[user]`：要清空其处罚记录的成员。留空时，将清空**整个服务器**的处罚记录。
 - `[reason]`：删除的理由，会记录在日志中。
 - `[type]`、`[moderator]`、`[moderator_type]` 和 `[status]`：只清空符合条件的处罚，筛选条件与 [`/sanctions search`](#search) 相同。所选的筛选条件会在预览和日志中注明。
 
-删除之前，预览会按类型列出将被删除的处罚数量。点击“**删除**”确认，或点击“**保留记录**”保持原样。
+清空某个成员的处罚记录需要“**管理服务器**”权限。
+
+删除之前，预览会按类型列出将被删除的处罚数量。点击“**删除**”确认，或保持原样。
 
 清空处罚记录只会删除历史，不会在 Discord 上解除任何处罚：
 
@@ -152,36 +183,30 @@ RaidProtect 需要频道中的“**发送消息**”权限（在子区中则需�
 - 超时会从记录中删除：Discord 会在其结束时自动解除；
 - 举报和备注不受影响。
 
-清空某个成员的处罚记录需要“**管理服务器**”权限。
-
 :::warning
 清空**整个服务器**的处罚记录仅限**服务器所有者**操作，每 24 小时只能执行一次，且不可撤销。确认时，所有者需要在窗口中输入服务器名称。
 :::
 
-## 处罚状态 {#status}
+## <BotIcon name="Success" />处罚状态 {#status}
 
-处罚可以有不同的状态：
-
-| **状态**    | **表情符号**                                                                                                                  | **含义**                                        |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------| --------------------------------------------------------- |
-| `生效中`      | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/>        | 处罚正在进行中。                                 |
-| `已过期`      | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/>     | 处罚已过期。                                  |
-| `已取消`      | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/>  | 处罚已被管理员取消。              |
-| `执行失败`      | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/>        | 处罚执行失败（缺少权限）。             |
+| **状态** | **图标** | **含义** |
+| --- | --- | --- |
+| `生效中` | <Icon src="/img/icons/SanctionStatusACTIVE.svg" alt="icon SanctionStatusACTIVE" title=":iconSanctionStatusACTIVE:"/> | 处罚正在进行中。 |
+| `已过期` | <Icon src="/img/icons/SanctionStatusEXPIRED.svg" alt="icon SanctionStatusEXPIRED" title=":iconSanctionStatusEXPIRED:"/> | 处罚已过期。 |
+| `已取消` | <Icon src="/img/icons/SanctionStatusCANCELED.svg" alt="icon SanctionStatusCANCELED" title=":iconSanctionStatusCANCELED:"/> | 处罚已被管理员取消。 |
+| `失败` | <Icon src="/img/icons/SanctionStatusFAILED.svg" alt="icon SanctionStatusFAILED" title=":iconSanctionStatusFAILED:"/> | 处罚执行失败（缺少权限）。 |
 
 ### 处理重复处罚 {#duplicates}
 
-当发现一条生效中的、更早的处罚时，您可以：
+如果您处罚某位成员时，他已有生效中的处罚，您可以：
 
-- **合并**两条处罚：时长会尽可能相加，原因会合并在一起。
+- **合并**两条处罚：时长尽可能相加，原因依次连接。
 - **取消**生效中的处罚并创建新的处罚。
-- 用所输入处罚的信息**覆盖**生效中的处罚。
+- **覆盖**生效中的处罚，改用新处罚的信息。
 
 ![处罚状态处理截图](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-active-found.webp)
 
-## ⚙️ 处罚设置 {#config}
-
-处罚的所有设置都在同一个界面中。其中的开关被归入两行，每一行都通过“**编辑**”在窗口中设置：“**同步选项**”（[Discord 隔离](#discord-quarantine)，以及对被 Discord AutoMod 拦截的消息发出警告）和“**可见性设置**”（[处罚隐私](#sanctions-privacy)和[媒体显示](#show-medias)）。“**清理被处罚的成员**”一行以同样的方式设置在被处罚成员身后要删除的内容：[其消息](#ban-delete)和[其邀请](#delete-invites)。
+## <BotIcon name="Settings" />处罚的设置 {#config}
 
 1. 使用 [`/settings` 命令](../setup.md#settings)。
 2. 打开“**管理**”选项卡。
@@ -189,131 +214,128 @@ RaidProtect 需要频道中的“**发送消息**”权限（在子区中则需�
 
 <Settings start="sanctions" />
 
+下面所有设置都在这个界面中。其中一些归并为三行，每一行都通过“**编辑**”在弹出窗口中设置：
+
+| 行 | 设置内容 |
+|---|---|
+| “**同步选项**” | [Discord 隔离](#discord-quarantine)和 [AutoMod 拦截消息的警告](#automod-warn) |
+| “**可见性设置**” | [处罚隐私](#sanctions-privacy)和[媒体显示](#show-medias) |
+| “**清理被处罚的成员**” | 删除[其消息](#ban-delete)和[其邀请](#delete-invites) |
+
 ### 停用处罚 {#disable}
 
-您可以在服务器上**完全停用处罚系统**。停用处罚后，RaidProtect 不再在记录中保存任何处罚，相关命令也将不可用。
+您可以**完全停用处罚系统**。此后 RaidProtect 不再向历史记录写入任何处罚，相关命令也将无法使用。
 
-1. 使用 [`/settings` 命令](../setup.md#settings)。
-2. 打开“**管理**”选项卡。
-3. 点击“**处罚**”旁边的“**配置**”。
-4. 点击界面标题右侧的“**停用**”（或点击“**启用**”重新打开）。
+<SettingsPath to={['管理', '处罚']} />
 
-### 监禁 {#jail}
+点击界面标题右侧的“**停用**”；要重新开启，请点击“**启用**”。
 
-配置**监禁**可启用一种基于角色的管理处罚，其限制性比普通禁言更强。配置完成后，该角色可将成员隔离在权限被严格限制的状态，并解锁 [`/jail`](./moderation.mdx#jail) 和 [`/tempjail`](./moderation.mdx#tempjail) 命令的使用。
+### <BotIcon name="Block" />监禁 {#jail}
 
-1. 使用 [`/settings` 命令](../setup.md#settings)。
-2. 打开“**管理**”选项卡。
-3. 点击“**处罚**”旁边的“**配置**”。
-4. 点击“**监禁**”旁边的“**编辑**”。
-5. 在选择器中选择一个现有角色，或点击“**帮我创建一个**”。
+**监禁**用一个权限被大幅限制的角色来隔离成员，比普通禁言更严格。没有监禁角色时，[`/jail`](./moderation.mdx#jail) 和 [`/tempjail`](./moderation.mdx#tempjail) 命令不可用。
+
+<SettingsPath to={['管理', '处罚', '监禁']} />
+
+点击“**编辑**”，然后在选择器中选一个现有角色，或点击“**帮我创建一个**”。
 
 <Settings start="jail" />
 
-“**帮我创建一个**”按钮会打开一个窗口，您可以在其中为角色命名（默认为 `被监禁`），并配置面向被监禁成员的**信息频道**：
+“**帮我创建一个**”按钮会打开一个窗口，您可以在其中为角色命名（默认为 `被监禁`），并选择面向被监禁成员的**信息频道**：
 
 - **选择现有频道**：它保持当前的可见性。
 - **创建新频道**，并填写名称（默认为 `受限访问`）。
 
-我们会移除该角色查看服务器频道的权限。在信息频道中，被监禁的成员可以阅读消息和历史记录，但不能发言、添加表情回应或创建子区。该频道对应[信息面板](./display.mdx)中的保留位置，由监禁配置自动管理。
+我们会移除该角色查看服务器频道的权限。在信息频道中，被监禁的成员可以阅读消息和历史记录，但不能发言、添加表情回应或创建子区。该频道对应[信息面板](./display.mdx)中的保留位置，由监禁配置自动管理。以后要更改，请使用监禁界面的“**修改频道**”按钮。
 
-:::info
-如果已经配置了监禁角色，您可以通过监禁界面的“**修改频道**”按钮更改信息频道。
-:::
+自动模块（[Antispam](./anti-spam.mdx)、[HoneyPot](./honeypot.md)、[虚假举报者](./reports.md#bad-reporters)）即使没有配置监禁角色也会提供监禁，并注明“**未配置，回退为 超时**”：此时执行的处罚是超时。
 
 :::warning
-如果监禁角色仍能看到某些频道，监禁界面会在提示框中列出这些频道：请在这些频道中拒绝它的 `查看频道` 权限，或通过“**帮我创建一个**”创建一个新角色。只要仍有生效中的处罚依赖于监禁角色或禁言角色，您就无法更换它们：请先解除这些处罚，或等待它们到期。
-:::
+如果监禁角色仍能看到某些频道，监禁界面会在提示框中列出这些频道：请在这些频道中拒绝它的 `查看频道` 权限，或通过“**帮我创建一个**”创建一个新角色。
 
-:::info
-没有监禁角色时，`/jail` 和 `/tempjail` 命令不可用。自动模块（[Antispam](./anti-spam.mdx)、[HoneyPot](./honeypot.md)、[虚假举报者](./reports.md#bad-reporters)）仍会提供监禁和禁言，并注明“**未配置，回退为 超时**”：此时执行的处罚是超时。
+只要仍有生效中的处罚依赖于监禁角色或禁言角色，您就无法更换它们：请先解除这些处罚，或等待它们到期。
 :::
 
 #### 监禁时的角色 {#jail-roles}
 
-在监禁界面中，“**监禁时的角色处理**”选择器控制 RaidProtect 在成员被监禁时如何处理其角色。有两种模式：
+<SettingsPath to={['管理', '处罚', '监禁', '监禁时的身份组处理']} />
+
+该选择器决定成员被监禁时，RaidProtect 如何处理其身份组：
 
 - “**添加监禁角色**”*（默认）*：成员保留其角色，并添加监禁角色。
-- “**替换所有角色**”：我们会在监禁期间**移除成员的所有角色**，并在其被释放时恢复。更为严格，可避免带有明确权限的角色绕过监禁角色的限制。
+- “**替换所有身份组**”：我们会在监禁期间**移除成员的所有身份组**，并在其被释放时恢复。更为严格，可避免成员的其他带有明确权限的身份组绕过监禁角色的限制。
 
 #### 昵称加锁 {#jail-nickname}
 
-在监禁界面中启用“**昵称加锁**”，即可一眼认出被监禁的成员：成员被监禁时，RaidProtect 会在其昵称前加上 🔒，并在其被释放时移除。该设置默认停用。
+<SettingsPath to={['管理', '处罚', '监禁', '昵称加锁']} />
+
+启用该设置后，您一眼就能认出被监禁的成员：监禁时，RaidProtect 会在成员昵称前加上 🔒，释放时再移除。默认停用。
 
 RaidProtect 需要“**管理昵称**”权限，且其角色必须高于该成员的最高角色。服务器所有者的昵称无法更改。当无法加上或移除 🔒 时，RaidProtect 会说明原因。
 
-### 同步 Discord 隔离 {#discord-quarantine}
+### <BotIcon name="SanctionsQUARANTINE" />同步 Discord 隔离 {#discord-quarantine}
 
-Discord 的 AutoMod 可以隔离个人资料（昵称、服务器标签）违反规则的成员。启用此设置后，我们会跟踪这一隔离：该成员会获得**监禁角色**，并在记录中添加一条**隔离**处罚，原因为 AutoMod 拦截的内容（服务器昵称、显示名称、用户名或服务器标签）。一旦 Discord 解除隔离，他就会随之脱离。
+Discord 的 AutoMod 可以隔离个人资料违反规则的成员（昵称、服务器标签）。启用该设置后，RaidProtect 会跟随这次隔离：成员会获得**监禁角色**，历史记录中会记录一条**隔离**处罚。其原因会写明 AutoMod 拦截的内容：服务器昵称、显示名称、用户名或服务器标签。Discord 一解除隔离，成员就会恢复。
 
-1. 使用 [`/settings` 命令](../setup.md#settings)。
-2. 打开“**管理**”选项卡。
-3. 点击“**处罚**”旁边的“**配置**”。
-4. 点击“**同步选项**”旁边的“**修改**”，然后勾选“**同步隔离**”并确认。
+<SettingsPath to={['管理', '处罚', '同步选项']} />
 
-:::info
-此设置要求已有[监禁角色](#jail)。将其停用会释放由它施加的隔离。
-:::
+点击“**编辑**”，勾选“**同步隔离**”并确认。该设置需要[监禁角色](#jail)。停用它会解除由它施加的隔离。
 
-### 清理被处罚的成员 {#cleanup}
+### <BotIcon name="Trash" />清理被处罚的成员 {#cleanup}
 
-在“**处罚**”界面中，点击“**清理被处罚的成员**”旁边的“**编辑**”。打开的窗口用于设置 RaidProtect 在被处罚成员身后删除的内容：封禁时删除其消息，以及删除其邀请。
+<SettingsPath to={['管理', '处罚', '清理被处罚的成员']} />
+
+点击“**编辑**”。打开的窗口用来设置 RaidProtect 在成员受罚后清理什么：封禁时的消息和其邀请。
 
 <SettingsModal name="sanctionsCleanup" />
 
 #### 封禁时删除的消息 {#ban-delete}
 
-“**封禁时删除的消息**”选择器用于设置管理员封禁且未指定时间窗口时默认删除的历史消息，无论入口是什么：`/ban`、`?ban`、`/tempban`，也包括档案和举报中的封禁按钮（不带 `--delete-messages`），以及扩展到[关联账号](./alt-accounts.md#modes)的封禁。自动封禁（Antispam、HoneyPot 等）不受影响。可选择“**不删除**”（默认）、1 小时、6 小时、12 小时、1 天、3 天或 7 天。命令中给出的值优先。
+“**封禁时删除的消息**”选择器规定了管理员封禁成员却未指定时长时，默认删除哪些消息。可选“**不删除**”（默认）、1 小时、6 小时、12 小时、1 天、3 天或 7 天。命令中给出的值优先。
+
+凡是管理员能封禁的地方都适用：`/ban`、`?ban`、`/tempban`，以及档案和举报中的封禁按钮（不带 `--delete-messages`），还有延伸到[关联账号](./alt-accounts.md#modes)的封禁。自动封禁（Antispam、HoneyPot……）不受影响。
 
 #### 被处罚成员的邀请 {#delete-invites}
 
 被封禁或踢出的成员仍保留其创建的邀请，这些邀请会继续把人带进服务器。RaidProtect 可以在处罚执行后删除它们。它只处理该成员创建的邀请，并按 Discord 允许的速度删除。处罚日志会给出被删除邀请的数量。
 
 - **按需删除**：`/ban`、`/tempban`、`/softban`、`/kick`、`/jail` 和 `/tempjail` 的 `delete-invites` 选项，或右键菜单[“处罚用户”](./moderation.mdx#context-menu)窗口中的“**删除其邀请**”复选框。
-- **自动删除** <span className="badge-premium">Premium</span>：在窗口中勾选 RaidProtect 在执行后删除邀请的处罚（“**封禁**”、“**软封禁**”、“**踢出**”、“**监禁**”）。直接在 Discord 中进行的封禁或踢出也算在内。默认不勾选任何处罚。没有 Premium 时，该行显示“**仅限手动（自动删除需高级版）**”。
+- **自动删除** <PremiumTag />：在窗口中勾选 RaidProtect 在执行后删除邀请的处罚（“**封禁**”、“**软封禁**”、“**踢出**”、“**监禁**”）。直接在 Discord 中进行的封禁或踢出也算在内。默认不勾选任何处罚。没有 Premium 时，该行显示“**仅限手动（自动删除需高级版）**”。
 
 命令选项和“处罚用户”窗口中的复选框优先于此设置。
 
-:::info
 RaidProtect 需要**管理服务器**权限才能读取和删除邀请。缺少该权限时，处罚日志会注明。
-:::
 
-### 禁言 {#mute}
+### <BotIcon name="SanctionsMUTE" />禁言 {#mute}
 
-配置**禁言角色**，以便对较长的时长使用基于角色的处罚，取代 Discord 超时。当禁言时长超过所设阈值时，机器人会自动为相关成员授予禁言角色，而不是施加 Discord 超时。
+Discord 的超时上限为 28 天。对于更长的时长，请配置**禁言角色**：当禁言时长超过[所设阈值](#mute-threshold)时，机器人会给成员授予该角色，而不是施加 Discord 超时。
 
-1. 使用 [`/settings` 命令](../setup.md#settings)。
-2. 打开“**管理**”选项卡。
-3. 点击“**处罚**”旁边的“**配置**”。
-4. 点击“**禁言**”旁边的“**编辑**”。
-5. 在“**禁言角色**”选择器中选择一个现有角色，或点击“**帮我创建一个**”（我们会创建 `被禁言` 角色，并移除它在所有频道中的发言权）。
+<SettingsPath to={['管理', '处罚', '禁言']} />
+
+点击“**编辑**”，然后在“**禁言身份组**”选择器中选一个现有角色，或点击“**帮我创建一个**”（我们会创建 `被禁言` 角色，并移除它在所有频道中的发言权）。
+
+<Settings start="mute" />
 
 #### 禁言阈值 {#mute-threshold}
 
+<SettingsPath to={['管理', '处罚', '禁言', '禁言阈值']} />
+
 **禁言阈值**与角色在同一个界面中设置。它规定了从多长的时长起，机器人使用禁言角色而不是 Discord 超时。
 
-1. 在禁言界面中，打开“**禁言阈值**”选择器。
-2. 选择“**始终**”、“**1 小时**”（默认）、“**1 天**”、“**延长超时（=28 天）**”或“**自定义值**”（0 到 28 天，例如：`3d 1h 15m`）。
+可选“**始终**”、“**1 小时**”（默认）、“**1 天**”、“**延长超时（=28 天）**”或“**自定义值**”（0 到 28 天，例如 `3d 1h 15m`）。“**始终**”（值为 0）从不使用 Discord 超时：每次禁言都通过角色执行。
 
-“**始终**”（取值为 0）则从不使用 Discord 超时：每一次禁言都通过角色实现。
-
-:::info
-超时的 28 天上限由 Discord 规定。超过这一时长后，如果已配置禁言角色，则一律使用禁言角色。[`/mute` 命令](./moderation.mdx#timeout)的 `[--force-timeout]` 选项可无视阈值，强制使用 Discord 超时。
-:::
+超过 28 天时，只要已配置禁言角色，就一律使用它。[`/mute` 命令](./moderation.mdx#timeout)的 `[--force-timeout]` 选项可无视阈值，强制使用 Discord 超时。
 
 :::info
-**Discord AutoMod 施加的超时**，如果时长超过所配置的阈值，会被自动转换为角色禁言，以便与您的手动处罚保持一致。
+该阈值适用于**所有超时**：管理员施加的、RaidProtect 自动防护（[Antispam](./anti-spam.mdx)、[Automod](./automod.md)、[HoneyPot](./honeypot.md)、[ScamLens](./scam-images.md) 等）施加的，以及 Discord AutoMod 施加的。因此，这些防护不再单独提供禁言选项：选择超时即可，超过阈值后会变为禁言。已经设为禁言的防护会保留原设置。
 :::
 
-### 处罚隐私 {#sanctions-privacy}
+### <BotIcon name="Key" />处罚隐私 {#sanctions-privacy}
 
-配置处罚的隐私级别，以控制成员通过 [`/my-sanctions`](./utilities.mdx#my-sanctions) 命令或**查看我的处罚**按钮可以查看到有关**自己处罚**的哪些信息。
+选择成员能看到**自己处罚**的哪些内容，可通过 [`/my-sanctions`](./utilities.mdx#my-sanctions) 命令或**查看我的处罚**按钮查看。
 
-1. 使用 [`/settings` 命令](../setup.md#settings)。
-2. 打开“**管理**”选项卡。
-3. 点击“**处罚**”旁边的“**配置**”。
-4. 点击“**可见性设置**”旁边的“**编辑**”。
-5. 在窗口中，选择所需的“**访问级别**”：
+<SettingsPath to={['管理', '处罚', '可见性设置', '访问级别']} />
+
+点击“**编辑**”，然后选择“**访问级别**”：
 
 | **级别**                           | **说明**                                                                                     |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
@@ -324,97 +346,162 @@ RaidProtect 需要**管理服务器**权限才能读取和删除邀请。缺少�
 
 <SettingsModal name="sanctionsPrivacy" />
 
-:::note
-无论选择哪个级别，**管理员始终拥有完整的访问权限**，可通过管理工具查看处罚记录。
-:::
+无论哪个级别，**管理员始终可以完整访问**处罚历史，使用管理工具即可。
 
-### 显示媒体 {#show-medias}
+### <BotIcon name="Display" />显示媒体 {#show-medias}
 
-配置处罚原因中媒体的显示方式。停用此选项时（默认），向成员显示处罚原因时（通过 [`/my-sanctions`](./utilities.mdx#my-sanctions) 或处罚通知），包含以下扩展名的链接会被自动从原因中移除：
+该设置决定成员通过 [`/my-sanctions`](./utilities.mdx#my-sanctions) 或收到的私信查看处罚原因时，能否看到其中的图片和视频链接。默认关闭：此时含有以下扩展名的链接会从显示的原因中移除。
 
 `png`、`jpg`、`jpeg`、`gif`、`webp`、`webm`、`mp4`
 
-1. 使用 [`/settings` 命令](../setup.md#settings)。
-2. 打开“**管理**”选项卡。
-3. 点击“**处罚**”旁边的“**配置**”。
-4. 点击“**可见性设置**”旁边的“**编辑**”。
-5. 勾选或取消勾选“**显示原因中的图片**”，然后确认。
+<SettingsPath to={['管理', '处罚', '可见性设置']} />
 
-## ✨ 处罚名称 <span className="badge-premium">Premium</span> {#custom-names}
+点击“**编辑**”，勾选或取消勾选“**显示原因中的图片**”，然后确认。
 
-使用 [Premium](/zh-CN/premium) 版，您可以自定义每种处罚类型的名称，使其贴合您服务器的用语。自定义名称会取代日志、搜索和菜单中的默认名称。对于每种类型，您可以配置：
+## <BotIcon name="Warning" />处罚升级 {#escalation}
 
-- **名称**：用您选择的名称替换默认名称，最多 32 个字符（例如：“警告” → “黄牌”）。
-- **动词**：设置消息中使用的动词，最多 32 个字符（例如：“被罚黄牌”）。如果留空，则使用名称。
-- **私信模式**：选择发给被处罚成员的私信的措辞：
-  - “您已[动词]”（默认）
-  - “您收到了一次[名称]”
+当成员的处罚累积时，处罚升级会替您执行下一个处罚。例如：第 3 次警告时超时 1 小时，第 5 次时超时 1 天。这样的每一级称为一个**档位**。
+
+处罚升级默认停用。启用方法：
+
+<SettingsPath to={['管理', '管理策略']} />
+
+RaidProtect 已提供一些档位：您可以保留、修改或移除它们。然后点击“**处罚升级**”旁边的“**启用**”。
+
+<Settings start="policies" />
+
+### 设置档位 {#escalation-steps}
+
+点击“**添加档位**”，或在“**修改或移除档位**”菜单中选择一个档位。
+
+| 设置 | 可选内容 |
+| --- | --- |
+| “**计数的处罚**” | 警告、超时、禁言或监禁。 |
+| “**处罚次数**” | 1 到 50。 |
+| “**执行的处罚**” | 警告、超时、监禁、踢出、软封禁或封禁；如果该处罚有时长，还需设置时长。 |
+| “**计数时限**” | 服务器的计数时限，或该档位自己的时限 <PremiumTag /> |
+
+点击“**保存**”之前，任何内容都不会改变。
+
+<Settings start="policiesStep" />
+
+:::info
+要执行**禁言**，请选择比您的[禁言阈值](#mute-threshold)更长的超时：它会改由禁言角色执行。执行监禁的档位需要[监禁角色](#jail)。
+:::
+
+### 哪些处罚会计数 {#escalation-counted}
+
+RaidProtect 会统计在**计数时限**内由您的团队、RaidProtect 和 AutoMod 施加的处罚：默认 30 天，可设为 7 天到 1 年。已经到期的处罚仍然计数。
+
+以下处罚不计数：
+
+- 已解除的处罚；
+- 档位执行的处罚；
+- 成员加入时受到的处罚：[验证码](./captcha.md)、[账号最低年龄](./onboarding.md#minage)和 [Auto RaidMode](./raid-mode.md)；
+- 从[关联账号](./alt-accounts.md)扩展而来的处罚。
+
+### 达到档位时 {#escalation-reached}
+
+- 每个档位**只生效一次**，即成员的处罚次数正好达到该数量时。超出之后，由下一个档位接手。
+- 若同时达到多个档位，只执行最重的一个。
+- 档位绝不会缩短正在进行中的处罚。
+- [处罚日志](#logs)会注明达到的档位以及导致达到该档位的处罚。
+
+### 上限 {#escalation-limits}
+
+| | 免费版 | <span className="badge-premium">Premium</span> |
+| --- | --- | --- |
+| **档位** | 3 | 10 |
+| **计数时限** | 7 天到 1 年，从列表中选择 | 也可自定，1 天到 2 年 |
+| **每个档位单独设置时限** | 否 | 是 |
+
+如果您的服务器失去 Premium，超出上限的档位和单独设置了时限的档位仍会保存，但不再生效。
+
+## <BotIcon name="Language" />处罚名称 <span className="badge-premium">Premium</span> {#custom-names}
+
+<PremiumCard only compact>
+
+让每种处罚类型的名称贴合您服务器的用语。您的名称会取代日志、搜索和菜单中的默认名称。
+
+<SettingsPath to={['管理', '处罚', '处罚名称']} />
+
+在选择器中选择处罚类型，然后填写窗口：
+
+- **名称**：您选择的名称，最多 32 个字符（例如：“警告” → “黄牌”）。
+- **动词**：消息中使用的动词，最多 32 个字符（例如：“被罚黄牌”）。如果留空，则使用名称。
+- **私信模式**：发给被处罚成员的私信的措辞，“您已[动词]”（默认）或“您收到了一次[名称]”。
 
 可自定义的处罚类型有：封禁、软封禁、解封、踢出、监禁、解除监禁、超时、解除超时、禁言、解除禁言和警告。
 
-1. 使用 [`/settings` 命令](../setup.md#settings)。
-2. 打开“**管理**”选项卡。
-3. 点击“**处罚**”旁边的“**配置**”。
-4. 点击“**处罚名称**”按钮。
-5. 在选择器中选择要自定义的处罚类型，然后在窗口中填写名称、动词和私信模式。
+将字段留空即可让该处罚类型恢复默认名称。“**全部重置**”按钮会清空所有名称。
+
+“**导出**”和“**导入**”按钮会把您的名称保存为 JSON 文件，再粘贴回来（“**粘贴 JSON 内容**”字段），例如用于在另一台服务器上沿用。
+
+</PremiumCard>
 
 <Settings start="sanctionNames" />
 
-界面上的“**导出**”和“**导入**”按钮可让您将名称保存为 JSON 文件，之后再粘贴回来（“**粘贴 JSON 内容**”字段），例如用于在另一个服务器上沿用这些名称。
+## <BotIcon name="Support" />申诉链接 <span className="badge-premium">Premium</span> {#appeal}
 
-:::tip
-将字段留空即可把某种处罚类型重置为默认名称。“**全部重置**”按钮会将所有名称清零。
-:::
-
-## 📨 申诉链接 <span className="badge-premium">Premium</span> {#appeal}
+<PremiumCard only compact>
 
 **申诉链接**让被处罚的成员可以对处罚提出异议：除警告外，所有处罚的私信中都会加入一个指向您链接的按钮。
 
-1. 使用 [`/settings` 命令](../setup.md#settings)。
-2. 打开“**管理**”选项卡。
-3. 点击“**处罚**”旁边的“**配置**”。
-4. 点击“**申诉链接**”按钮。
-5. 在窗口中粘贴您的链接，或清空输入框以移除。
+<SettingsPath to={['管理', '处罚', '申诉链接']} />
 
-支持的平台：Discord、Google Forms、appeal.gg、Appy、DraftBot 和 FlaviBot。
+在窗口中粘贴您的链接；清空该字段即可移除。
 
-:::info
-“**申诉链接**”按钮仅出现在 [Premium](/zh-CN/premium) 服务器上。
-:::
+</PremiumCard>
 
-## 🔗 多账号 {#alt}
+## <BotIcon name="User" />多账号 {#alt}
 
-借助 Identity Update（处于实验阶段，目前已有测试版），同一个人使用的账号可以通过 `/alt` 命令关联：封禁其中一个，其余也会被封禁，每种处罚都会按您的设置扩展到整个分组。详细说明请参阅[多账号](./alt-accounts.md)页面。
+<FeatureCard experiment icon="User" to="/docs/features/alt-accounts">
 
-## 📊 处罚日志 {#logs}
+借助仅限 <PremiumTag /> 服务器的 **Identity Update**，您可以用 `/alt` 关联同一个人的账号：封禁其中一个就会封禁其他账号，每次处罚也会按您的设置延伸到整个分组。
 
-为了更好地管理，您可以配置一个专门用于处罚的日志频道，与通用日志分开。
+</FeatureCard>
+
+## <BotIcon name="Logs" />处罚日志 {#logs}
+
+每次处罚都会在日志中留下记录。您可以单独设一个频道用于处罚日志，与常规日志分开。
 
 ![处罚日志截图](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs.webp)
 
 ### 配置处罚日志频道 {#config-logs}
 
-1. 使用 [`/settings` 命令](../setup.md#settings)。
-2. 打开“**管理**”选项卡。
-3. 点击“**处罚**”旁边的“**配置**”。
-4. 点击“**日志**”旁边的“**编辑**”。
-5. 选择用于发送处罚日志的频道，或使用“**帮我创建一个**”按钮。
+<SettingsPath to={['管理', '处罚', '日志']} />
 
-您也可以在“**实用工具**”选项卡的“**RaidProtect 日志**”界面中，与其他日志频道一起找到同样的设置（参见[管理日志](./moderation.mdx#logs)）。没有专用频道时，处罚日志会发送到通用日志频道。
+点击“**编辑**”，然后选择频道，或使用“**帮我创建一个**”按钮。没有专用频道时，处罚日志会发到常规日志频道。
 
-:::note
-“**被动管理日志**”开关（默认启用）用于选择 RaidProtect 是否也记录不经过机器人而执行的操作（在 Discord 中封禁、Discord 的 AutoMod 等）。
-:::
+同样的设置也在“**实用工具**”选项卡的“**RaidProtect 日志**”界面中，与其他日志频道在一起（参见[管理日志](./moderation.mdx#logs)）。在该界面中，“**被动管理日志**”开关（默认启用）决定 RaidProtect 是否也记录不经过机器人执行的操作（Discord 中的封禁、Discord AutoMod……）。
 
 ### 颜色逻辑 {#logs-color}
 
-![处罚日志配置](../../../../en/docusaurus-plugin-content-docs/current/assets/rp-sanctions-logs-color.webp)
+图标的颜色表示操作类型：红色为永久处罚，橙色为临时处罚，黄色为一次性操作，绿色为已解除的处罚，紫色为批量操作。
 
-## 📦 导入 / 导出处罚 {#import-export}
+<SanctionColors />
 
-RaidProtect 允许您导入或导出服务器的处罚记录。处罚界面中的“**导出**”和“**导入**”按钮会引导您前往我们的[支持服务器](https://raidprotect.bot/discord)：请联系我们，并提供您服务器的邀请链接；如果是导入，还需说明您之前使用的管理机器人。
+## <BotIcon name="Changelog" />导入 / 导出处罚 {#import-export}
+
+您可以导入或导出服务器的处罚历史，例如您之前使用过其他管理机器人。处罚界面的“**导出**”和“**导入**”按钮会引导您前往[支持服务器](https://raidprotect.bot/discord)：请联系我们，并提供您服务器的邀请链接；如果是导入，还请告知您使用过的管理机器人。
 
 ## 常见问题 {#faq}
+
+### 如何在 Discord 上查看某位成员的处罚历史？
+
+使用 `/sanctions search`，并在 `[user]` 选项中填入该成员：其所有处罚会连同原因和状态一起显示。想快速了解他最近的处罚和团队的备注，请改用 [`/modview`](./moderation.mdx#modview)。
+
+### 如何在 Discord 上删除警告（warn）？
+
+先用 `/sanctions search` 获取其 ID，再用该 ID 执行 [`/sanctions delete`](#delete)。删除是永久的，其理由会记录在日志中。
+
+### 如何在多次警告后自动处罚成员？
+
+启用[处罚升级](#escalation)并设置一个档位：例如第 3 次警告时超时 1 小时。成员达到该次数时，处罚会自动执行。处罚升级默认停用。
+
+### 处罚记录是免费的吗？
+
+是的。记录、搜索、修改以及最多 3 个档位的处罚升级都是免费的。[Premium](/premium) 提供自定义处罚名称、申诉链接、自动删除邀请、更多档位，以及最多 100,000 条处罚的统计。
 
 ### 为什么 /jail 命令不可用？
 
@@ -430,4 +517,4 @@ RaidProtect 允许您导入或导出服务器的处罚记录。处罚界面中�
 
 ### Discord 的 AutoMod 拦截的消息算作处罚吗？
 
-默认算：每条被拦截的消息都会以“**Discord Automod**”的名义创建一条静默警告，除非该规则已经施加了超时，或该成员同时受到了更重的处罚。您可以在 `/settings` 的“**管理**”选项卡 > “**处罚**” > “**同步选项**”中关闭此警告：点击“**修改**”，然后取消勾选“**警告被拦截消息的作者**”。只有启用被动管理日志时，这些警告才会被记录到日志中。
+默认是的：每条被拦截的消息都会以“**Discord Automod**”的名义生成一条静默警告，除非该规则已施加超时，或成员同时受到了更重的处罚。您可以在 `/settings` 的“**管理**”选项卡 >“**处罚**”>“**同步选项**”中关闭该警告：点击“**编辑**”，然后取消勾选“**警告被拦截消息的发送者**”。这些警告只有在启用被动管理日志时才会被记录。

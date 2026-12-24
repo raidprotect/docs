@@ -3290,7 +3290,7 @@
     "message": "Arthur ผ่านการยืนยันและเข้าร่วมเซิร์ฟเวอร์แล้ว!"
   },
   "mockup.captcha.inputPlaceholder": {
-    "message": "ส่งข้อความใน #การยืนยัน"
+    "message": "ส่งข้อความใน #verification"
   },
   "mockup.lock.title": {
     "message": "ล็อกช่องแล้ว"
@@ -3461,7 +3461,7 @@
     "message": "แอป"
   },
   "mockup.modview.ctxOpen": {
-    "message": "เปิด ModView"
+    "message": "เปิด Modview"
   },
   "mockup.raidmode.joined": {
     "message": "เข้าร่วมเซิร์ฟเวอร์"
@@ -9220,7 +9220,7 @@
     "message": "บทบาทที่จะกล่าวถึง"
   },
   "mockup.v2.automod.links.block.description": {
-    "message": "บล็อกข้อความที่มีลิงก์ ยกเว้นลิงก์ไปยังโดเมนที่คุณอนุญาต GIF จากตัวเลือกนับเป็นลิงก์: อนุญาต `tenor.com` เพื่อให้ GIF ผ่านได้"
+    "message": "บล็อกข้อความที่มีลิงก์ ยกเว้นลิงก์ไปยังโดเมนที่คุณอนุญาตและเว็บไซต์ GIF ที่เลือกไว้"
   },
   "mockup.v2.automod.links.block.hint": {
     "message": "Discord ปฏิเสธข้อความที่มีลิงก์ทุกข้อความ ยกเว้นลิงก์ไปยังโดเมนที่คุณอนุญาต นี่คือกฎ “ลิงก์” ของข้อความ"
@@ -10568,5 +10568,170 @@
   },
   "mockup.v2.backup.sample.from": {
     "message": "yesterday 6pm"
+  },
+  "mockup.v2.policies.week": {
+    "message": "1 สัปดาห์"
+  },
+  "mockup.v2.policies.weeks2": {
+    "message": "2 สัปดาห์"
+  },
+  "mockup.v2.policies.weeks4": {
+    "message": "4 สัปดาห์"
+  },
+  "mockup.v2.policies.month1": {
+    "message": "1 เดือน"
+  },
+  "mockup.v2.policies.months2": {
+    "message": "2 เดือน"
+  },
+  "mockup.v2.policies.months3": {
+    "message": "3 เดือน"
+  },
+  "mockup.v2.policies.months6": {
+    "message": "6 เดือน"
+  },
+  "mockup.v2.policies.year1": {
+    "message": "1 ปี"
+  },
+  "mockup.v2.policies.hours6": {
+    "message": "6 ชั่วโมง"
+  },
+  "mockup.v2.policies.days3": {
+    "message": "3 วัน"
+  },
+  "mockup.v2.policies.summary": {
+    "message": "3 ขั้น"
+  },
+  "mockup.v2.policies.name": {
+    "message": "นโยบายการดูแล"
+  },
+  "mockup.v2.policies.description": {
+    "message": "สิ่งที่ RaidProtect ทำเมื่อบทลงโทษของสมาชิกสะสม"
+  },
+  "mockup.v2.policies.escalation.field": {
+    "message": "การเพิ่มระดับบทลงโทษ"
+  },
+  "mockup.v2.policies.escalation.hint": {
+    "message": "นับบทลงโทษจากทีมงาน จาก RaidProtect และจาก AutoMod แต่ไม่นับบทลงโทษที่ขั้นใดขั้นหนึ่งใช้"
+  },
+  "mockup.v2.policies.window.field": {
+    "message": "ช่วงเวลาที่นับ"
+  },
+  "mockup.v2.policies.window.hint": {
+    "message": "พ้นช่วงเวลานี้แล้วจะไม่นับบทลงโทษ บทลงโทษที่ถูกยกเลิกก็ไม่นับเช่นกัน"
+  },
+  "mockup.v2.policies.steps.field": {
+    "message": "ขั้น"
+  },
+  "mockup.v2.policies.steps.hint": {
+    "message": "แต่ละขั้นทำงานครั้งเดียว เมื่อสมาชิกถึงจำนวนที่ตั้งไว้ของขั้นนั้น หลังจากนั้นจะเป็นหน้าที่ของขั้นถัดไป"
+  },
+  "mockup.v2.policies.steps.suggested": {
+    "message": "ขั้นที่ RaidProtect แนะนำ: แก้ไขหรือนำออกได้ จะไม่มีอะไรทำงานจนกว่าจะเปิดการเพิ่มระดับบทลงโทษ"
+  },
+  "mockup.v2.policies.steps.add": {
+    "message": "เพิ่มขั้น"
+  },
+  "mockup.v2.policies.steps.editPlaceholder": {
+    "message": "แก้ไขหรือนำขั้นออก"
+  },
+  "mockup.v2.policies.step.description": {
+    "message": "เมื่อสมาชิกได้รับบทลงโทษถึงจำนวนนี้ภายในช่วงเวลาที่นับ RaidProtect จะใช้บทลงโทษของขั้นนี้หนึ่งครั้ง หากถึงหลายขั้นพร้อมกัน จะใช้เฉพาะขั้นที่หนักที่สุด"
+  },
+  "mockup.v2.policies.step.onHint": {
+    "message": "ประเภทบทลงโทษที่จะนับ ไม่ว่าจากทีมงาน จาก RaidProtect หรือจาก AutoMod"
+  },
+  "mockup.v2.policies.step.countHint": {
+    "message": "จำนวนบทลงโทษที่สมาชิกต้องได้รับเพื่อให้ถึงขั้นนี้"
+  },
+  "mockup.v2.policies.step.sanctionHint": {
+    "message": "สิ่งที่ RaidProtect ทำเมื่อถึงขั้นนี้ และระยะเวลา หากบทลงโทษนั้นมี"
+  },
+  "mockup.v2.policies.step.windowHint": {
+    "message": "นับเฉพาะบทลงโทษที่ได้รับภายในช่วงเวลานี้"
+  },
+  "mockup.v2.policies.step.serverWindow": {
+    "message": "ตามเซิร์ฟเวอร์ (1 เดือน)"
+  },
+  "mockup.v2.policies.step.countedTimeout": {
+    "message": "ไม่เกิน 1 ชั่วโมง หากนานกว่านั้น Timeout จะนับเป็นการปิดเสียง"
+  },
+  "mockup.v2.policies.step.countedMute": {
+    "message": "และ Timeout ที่นานกว่า 1 ชั่วโมง ซึ่งใช้บทบาท Mute"
+  },
+  "mockup.v2.policies.step.save": {
+    "message": "บันทึก"
+  },
+  "mockup.v2.policies.modal.editTitle": {
+    "message": "แก้ไขขั้น"
+  },
+  "mockup.v2.policies.modal.on": {
+    "message": "บทลงโทษที่นับ"
+  },
+  "mockup.v2.policies.modal.count": {
+    "message": "จำนวนบทลงโทษ"
+  },
+  "mockup.v2.policies.modal.sanction": {
+    "message": "บทลงโทษที่ใช้"
+  },
+  "mockup.v2.policies.modal.duration": {
+    "message": "ระยะเวลาของบทลงโทษ"
+  },
+  "mockup.v2.policies.modal.remove": {
+    "message": "นำออก"
+  },
+  "mockup.v2.timeoutMutes": {
+    "message": "เกิน 1 ชั่วโมง จะใช้บทบาท Mute แทน"
+  },
+  "mockup.v2.automod.links.block.gifs.name": {
+    "message": "เว็บไซต์ GIF และรูปภาพที่อนุญาต"
+  },
+  "mockup.v2.automod.links.block.gifs.hint": {
+    "message": "GIF ที่เลือกใน Discord คือลิงก์ไปยังเว็บไซต์เหล่านี้ หากไม่ได้เลือก จะถูกบล็อก"
+  },
+  "mockup.v2.automod.links.block.gifs.none": {
+    "message": "ไม่มี: GIF ทั้งหมดถูกบล็อก"
+  },
+  "mockup.v2.welcome.textExample": {
+    "message": "ยินดีต้อนรับ {user.mention} สู่ **{server.name}**! 🎉"
+  },
+  "mockup.raidmode.bodyPaused": {
+    "message": "คำเชิญถูกปิดและบัญชีในกลุ่มเรดจะถูกเตะ หากต้องการปิดใช้งาน ให้ใช้คำสั่ง"
+  },
+  "featureCard.experiment": {
+    "message": "ทดลอง"
+  },
+  "featureCard.cta": {
+    "message": "ดูฟีเจอร์"
+  },
+  "faq.expandAll": {
+    "message": "ขยายทั้งหมด"
+  },
+  "command.permission": {
+    "message": "สิทธิ์ที่ต้องใช้:"
+  },
+  "command.open": {
+    "message": "คลิกเพื่อดูรายละเอียด"
+  },
+  "sanctionColors.permanent": {
+    "message": "ถาวร"
+  },
+  "sanctionColors.temporary": {
+    "message": "ชั่วคราว"
+  },
+  "sanctionColors.oneOff": {
+    "message": "ครั้งเดียว"
+  },
+  "sanctionColors.lifted": {
+    "message": "ยกเลิกบทลงโทษแล้ว"
+  },
+  "sanctionColors.mass": {
+    "message": "การดำเนินการแบบกลุ่ม"
+  },
+  "inBrief.title": {
+    "message": "สรุปสั้นๆ"
+  },
+  "mockup.v2.native.description": {
+    "message": "ตัวกรองสามตัวที่ Discord ใช้เองก่อนส่งข้อความ ตั้งค่าจาก RaidProtect Discord เก็บไว้เพียงตัวกรองชนิดละหนึ่งตัวต่อเซิร์ฟเวอร์"
   }
 }
