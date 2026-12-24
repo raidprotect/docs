@@ -100,7 +100,7 @@ ScamLens がブロックした詐欺は、すべて次のように扱われま�
 
 ### 月次レポート {#recaps}
 
-毎月、ScamLens の活動を公開レポートにまとめた**[脅威の天気予報](/blog/tags/threats)**を公開しています。[2026 年 2 月 14 日のローンチ](/blog/scamlens-early-activation)以降の累計で、RaidProtect が保護するすべてのサーバーの数字です。
+毎月、ScamLens の活動を公開レポートにまとめた[**脅威の天気予報**](/blog/tags/threats)を公開しています。[2026 年 2 月 14 日のローンチ](/blog/scamlens-early-activation)以降の累計で、RaidProtect が保護するすべてのサーバーの数字です。
 
 | レポート | 削除した詐欺画像 | 特定した乗っ取りアカウント |
 |---|---|---|
