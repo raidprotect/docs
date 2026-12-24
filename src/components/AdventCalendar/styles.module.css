@@ -38,7 +38,8 @@
   position: fixed;
   left: 1rem;
   bottom: 1rem;
-  z-index: 300;
+  /* Sous la barre de navigation, dont fait partie le menu mobile. */
+  z-index: calc(var(--ifm-z-index-fixed) - 1);
   display: flex;
   align-items: center;
   gap: 0.6rem;

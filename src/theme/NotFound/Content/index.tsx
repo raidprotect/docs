@@ -1,12 +1,14 @@
 import React, {type ReactNode} from 'react';
 import clsx from 'clsx';
 import Translate from '@docusaurus/Translate';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import type {Props} from '@theme/NotFound/Content';
 import Heading from '@theme/Heading';
 import SearchHero from '@theme/SearchHero';
 import styles from './styles.module.css';
 
 export default function NotFoundContent({className}: Props): ReactNode {
+  const homeUrl = useBaseUrl('/');
   return (
     <main className={clsx('container margin-vert--xl', className)}>
       <div className="row">
@@ -32,7 +34,7 @@ export default function NotFoundContent({className}: Props): ReactNode {
           </div>
           <div className={styles.buttonList}>
             {/* "btn-primary button-row w-button" */}
-            <a href="/" className={clsx(styles.primaryButton, styles.button)}>
+            <a href={homeUrl} className={clsx(styles.primaryButton, styles.button)}>
               <Translate
                 id="theme.NotFound.backToHome"
                 description="Back to home button on 404 page">

@@ -1,14 +1,10 @@
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import siteConfig from '@generated/docusaurus.config';
 
 // Badges des titres, du sommaire et de la sidebar : infobulle au survol, l'étoile mène à /premium.
 const BADGE_SELECTOR = '.badge-premium, .badge-experiment';
 
 let tooltip: HTMLDivElement | null = null;
-
-function premiumUrl(): string {
-  const lang = document.documentElement.lang.split('-')[0];
-  return lang && lang !== 'fr' ? `/${lang}/premium` : '/premium';
-}
 
 function findBadge(target: EventTarget | null, selector = BADGE_SELECTOR): Element | null {
   return (target as Element | null)?.closest?.(selector) ?? null;
@@ -47,7 +43,7 @@ if (ExecutionEnvironment.canUseDOM) {
       event.preventDefault();
       event.stopPropagation();
       hideTooltip();
-      window.location.assign(premiumUrl());
+      window.location.assign(`${siteConfig.baseUrl}premium`);
     },
     true,
   );

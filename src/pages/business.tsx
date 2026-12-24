@@ -2,7 +2,7 @@ import React, {type ReactNode, useEffect, useRef, useState} from 'react';
 import Layout from '@theme/Layout';
 import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {localizedRedirectUrl} from '@site/src/utils/links';
+import {localizedAppointmentUrl} from '@site/src/utils/links';
 import TierBadge from '@site/src/components/TierBadge';
 import styles from './business.module.css';
 
@@ -550,7 +550,7 @@ export default function Business(): ReactNode {
     i18n: {currentLocale, defaultLocale},
     siteConfig: {url: siteUrl},
   } = useDocusaurusContext();
-  const appointmentUrl = localizedRedirectUrl(siteUrl, currentLocale, defaultLocale, '/appointment');
+  const appointmentUrl = localizedAppointmentUrl(siteUrl, currentLocale, defaultLocale);
   // Chiffres réels (best-effort) : servis par le domaine en prod, absents en
   // local — on retombe alors sur les valeurs de repli des STATS.
   const [counts, setCounts] = useState<Counts | null>(null);
