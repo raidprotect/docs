@@ -1,6 +1,7 @@
 ---
-title: Anti-spam
-description: "L'anti-spam de RaidProtect détecte et sanctionne automatiquement le spam sur votre serveur Discord : flood, liens, mentions, selfbots et spam multisalon."
+title: "Anti-spam Discord : bloquer le spam automatiquement"
+sidebar_label: Anti-spam
+description: "L'anti-spam de RaidProtect sanctionne tout seul le spam sur votre serveur Discord : flood, liens, mentions, selfbots. Réglages, sanctions et exceptions."
 ---
 
 import AntiSpamMockup from '@site/src/components/DiscordMessage/mockups/anti-spam';
@@ -10,36 +11,45 @@ import SeparatedBox from '@site/src/components/SeparatedBox';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+Un seul compte qui [spamme](/learn/spam-discord) peut noyer un salon Discord en quelques secondes : messages en rafale, copier-coller, liens, mentions massives. L'**anti-spam** de RaidProtect repère ce compte et le sanctionne automatiquement, sans qu'un modérateur ait à intervenir. Il reconnaît aussi les [selfbots](/learn/self-bot) et le spam réparti sur plusieurs salons.
+
 <AntiSpamMockup />
 
-L'**anti-spam** de RaidProtect détecte et sanctionne automatiquement le [spam](/learn/spam-discord) sur votre serveur Discord : messages en rafale, écran inondé, copier-coller, liens, mentions massives, [selfbots](/learn/self-bot) et spam réparti sur plusieurs salons. Une fois activé, il s'occupe de tout sans qu'un modérateur ait à intervenir.
+<InBrief>
 
-## ❓ Comment fonctionne l'anti-spam ? {#working}
+- <BotIcon name="AntispamWhite" />**À quoi ça sert :** sanctionner un membre qui envoie trop de messages, ou qui crée trop de fils ou d'invitations.
+- <BotIcon name="Time" />**Par défaut :** il est désactivé. Une fois activé, il utilise le [préréglage Standard](#presets).
+- <BotIcon name="Settings" />**Où le régler :** <SettingsPath to={['Protection', 'Anti-spam']} />
 
-Nous analysons chaque message en le comparant aux messages récents de son auteur.
+</InBrief>
 
-- **Dix déclencheurs** : chaque type de spam a son propre déclencheur (spam, flood, fichiers, duplicatas, liens, mentions, selfbot, commandes externes, messages bloqués par l'AutoMod, multisalon). Le détail est dans le [tableau des déclencheurs](#triggers).
-- **Quatre familles** : les déclencheurs sont regroupés par nature (**Excès**, **Spam**, **Automatisé** et **Spam multisalon**), ce qui permet de régler les sanctions en quelques clics.
-- **La sanction la plus sévère l'emporte** : quand un spam franchit plusieurs déclencheurs à la fois, nous appliquons la sanction la plus forte.
-- **Motif clair** : la raison de la sanction indique le type de spam détecté.
-- **Logs** : chaque sanction est envoyée dans votre salon de logs avec les messages supprimés (voir [les logs](#logs)).
+## <BotIcon name="AntispamWhite" />Comment fonctionne l'anti-spam ? {#working}
 
-L'anti-spam est **désactivé par défaut**. Il s'active pendant la [commande `/setup`](../setup.md) si vous le cochez, ou à tout moment depuis `/settings`.
+Un message isolé n'est pas du spam : c'est la répétition qui compte. Nous comparons donc chaque message aux messages récents de son auteur.
 
-## 🛡️ Configuration de l'anti-spam {#config}
+1. **Il reconnaît le type de spam.** Dix déclencheurs surveillent chacun un type de spam : trop de messages, liens, mentions, messages copiés… Le détail est dans le [tableau des déclencheurs](#triggers).
+2. **Il choisit la sanction.** Les déclencheurs sont regroupés en quatre familles (**Excès**, **Spam**, **Automatisé** et **Spam multisalon**), et chaque famille a sa sanction. Si un spam franchit plusieurs déclencheurs à la fois, la sanction la plus sévère l'emporte.
+3. **Il sanctionne le membre.** La raison de la sanction indique le type de spam détecté.
+4. **Il vous prévient.** La sanction est envoyée dans votre [salon de logs](#logs) avec les messages supprimés.
 
-L'anti-spam se trouve dans l'onglet “**Protection**” de `/settings`. Son écran est un menu, avec une entrée par type de spam :
+## <BotIcon name="Settings" />Configurer l'anti-spam {#config}
 
-- “**Messages**” : le spam dans les salons (flood, doublons, liens, mentions, selfbots…). Son écran regroupe l'interrupteur, les sanctions, le préréglage, la durée par défaut, le message public de sanction et la simulation.
-- “**Fils et posts**” : la création de fils et de posts de forum en rafale (voir [Anti-spam des fils](#threads)).
-- “**Invitations**” : la création d'invitations en rafale (voir [Anti-spam des invitations](#invites)).
-- “**Arrivées**” : les arrivées en masse sont gérées par l'[Auto RaidMode](./raid-mode.md), que le bouton ouvre.
+L'écran de l'anti-spam est un menu, avec une entrée par type de spam :
 
-Sous les entrées, “**Ignorer**” réunit les salons, rôles et membres qu'aucun anti-spam du menu ne surveille.
+| Entrée | Ce qu'elle surveille |
+|---|---|
+| “**Messages**” | Le spam dans les salons : flood, doublons, liens, mentions, selfbots… |
+| “**Fils et posts**” | La création de fils et de posts de forum en rafale (voir [Anti-spam des fils](#threads)). |
+| “**Invitations**” | La création d'invitations en rafale (voir [Anti-spam des invitations](#invites)). |
+| “**Arrivées**” | Les arrivées en masse. Le bouton ouvre l'[Auto RaidMode](./raid-mode.md), qui s'en occupe. |
+
+Sous les entrées, “**Ignorer**” réunit les [salons, rôles et membres](#ignore) qu'aucun anti-spam du menu ne surveille.
 
 <Settings start="antispam" />
 
 ### Activer ou désactiver l'anti-spam {#toggle}
+
+Vous pouvez cocher l'anti-spam pendant la [commande `/setup`](../setup.md), ou l'activer à tout moment :
 
 1. Faites la [commande `/settings`](../setup.md#settings).
 2. Ouvrez l'onglet “**Protection**”.
@@ -47,9 +57,17 @@ Sous les entrées, “**Ignorer**” réunit les salons, rôles et membres qu'au
 4. Cliquez sur “**Configurer**” à côté de “**Messages**”.
 5. Cliquez sur “**Activer**” (ou “**Désactiver**”) en haut à droite de l'écran.
 
+L'écran “**Messages**” regroupe l'interrupteur, les sanctions, le préréglage, la durée par défaut, le message public de sanction et la simulation.
+
+:::warning Permissions requises
+L'anti-spam ne sanctionne personne si RaidProtect n'a pas à la fois les permissions `Bannir des membres`, `Expulser des membres` et `Exclure temporairement des membres`.
+:::
+
 ### Choisir un préréglage {#presets}
 
-Le plus simple pour régler l'anti-spam est de choisir un **préréglage**. Il fixe d'un coup la sanction de chaque famille :
+<SettingsPath to={['Protection', 'Anti-spam', 'Messages', 'Choisir un préréglage']} />
+
+Un **préréglage** fixe d'un coup la sanction de chaque famille. C'est le plus simple pour régler l'anti-spam :
 
 | Préréglage | Excès | Spam | Automatisé | Spam multisalon |
 |---|---|---|---|---|
@@ -57,51 +75,41 @@ Le plus simple pour régler l'anti-spam est de choisir un **préréglage**. Il f
 | **Standard** *(par défaut)* | Timeout | Timeout | Jail | Jail |
 | **Strict** *(non recommandé)* | Softban | Bannissement | Bannissement | Bannissement |
 
-Le préréglage **Souple** n'expulse et ne bannit jamais : au plus un timeout ou le jail.
+**Souple** et **Standard** retiennent le membre sans le renvoyer : si l'anti-spam se trompe, il ne perd pas sa place sur le serveur. Un Jail sans rôle configuré devient un Timeout.
 
-Par défaut, RaidProtect retient le membre sans le renvoyer : un faux positif ne lui coûte pas sa place sur le serveur. Un Jail sans rôle configuré devient un Timeout. Un serveur qui avait choisi sa propre sanction la garde, et les serveurs déjà sur Strict gardent le bannissement des comptes automatisés.
-
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Protection**”.
-3. Cliquez sur “**Configurer**” à côté de “**Anti-spam**”.
-4. Cliquez sur “**Configurer**” à côté de “**Messages**”.
-5. Choisissez un préréglage dans le sélecteur “**Choisir un préréglage**”.
+Un serveur qui avait choisi sa propre sanction la garde, et les serveurs déjà sur Strict gardent le bannissement des comptes automatisés.
 
 Le sélecteur affiche “**Personnalisé**” quand vos réglages ne correspondent à aucun préréglage. Dans ce cas, appliquer un préréglage écrase vos réglages : nous vous demandons de confirmer en cochant “**J'ai compris, appliquer le préréglage**”. Les durées propres à certains déclencheurs repartent alors sur la [durée par défaut](#duration).
 
 <SettingsModal name="antispamPreset" />
 
-### Gérer les salons, rôles et membres ignorés {#ignore}
+### Ignorer un salon, un rôle ou un membre {#ignore}
 
-Vous pouvez exclure certains salons, rôles ou membres de la surveillance anti-spam.
+<SettingsPath to={['Protection', 'Anti-spam', 'Ignorer']} />
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Protection**”.
-3. Cliquez sur “**Configurer**” à côté de “**Anti-spam**”.
-4. Sous “**Ignorer**”, choisissez vos exemptions dans les sélecteurs “**Salon(s) ignoré(s)**”, “**Rôle(s) ignoré(s)**” et “**Membre(s) ignoré(s)**” (25 au maximum chacun).
+Choisissez vos exemptions dans les sélecteurs “**Salon(s) ignoré(s)**”, “**Rôle(s) ignoré(s)**” et “**Membre(s) ignoré(s)**” (25 au maximum chacun).
 
 Le sélecteur de salons accepte les **catégories** (tous leurs salons sont alors ignorés), ainsi que les salons vocaux, les scènes et les forums. Les fils suivent leur salon parent.
 
-:::info Qui est ignoré automatiquement ?
-- Les salons dont le nom contient “**spam**” (pour un fil, c'est le nom du salon parent qui compte). L'interrupteur “**Ignorer les salons « spam »**”, sous “**Ignorer**”, permet de les surveiller aussi.
-- Les membres que RaidProtect ne peut pas modérer (rôle plus haut que le sien).
-- Le **staff** (permission `Administrateur`, `Gérer le serveur` ou `Gérer les messages`), **tant qu'aucun rôle ni membre n'est ignoré**. Dès que vous ajoutez un rôle ou un membre à la liste, seule cette liste compte : les membres du staff qui n'y figurent pas peuvent alors être sanctionnés. Une ligne sous les sélecteurs indique lequel des deux cas s'applique.
+RaidProtect ignore d'office :
+
+- **Les salons dont le nom contient “spam”.** Pour un fil, c'est le nom du salon parent qui compte. L'interrupteur “**Ignorer les salons « spam »**”, sous “**Ignorer**”, permet de les surveiller aussi.
+- **Les membres que RaidProtect ne peut pas modérer**, parce que leur rôle est plus haut que le sien.
+- **Le staff** (permission `Administrateur`, `Gérer le serveur` ou `Gérer les messages`), tant que vous n'avez ignoré aucun rôle ni membre.
+
+:::warning Votre staff peut être sanctionné
+Dès que vous ajoutez un rôle ou un membre à la liste, seule cette liste compte : les membres du staff qui n'y figurent pas peuvent être sanctionnés. Une ligne sous les sélecteurs indique lequel des deux cas s'applique.
 :::
 
-### Configurer les sanctions par déclencheur {#triggers}
+### Choisir la sanction de chaque type de spam {#triggers}
 
-Le détail des sanctions s'ouvre depuis l'écran “**Messages**”.
+<SettingsPath to={['Protection', 'Anti-spam', 'Messages', 'Sanctions']} />
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Protection**”.
-3. Cliquez sur “**Configurer**” à côté de “**Anti-spam**”.
-4. Cliquez sur “**Configurer**” à côté de “**Messages**”.
-5. Cliquez sur “**Voir les détails**” à droite de “**Sanctions**”.
-6. Cliquez sur “**Modifier**” à côté de la famille à régler, puis choisissez la “**Sanction**” et, si besoin, la “**Durée**”.
+Cliquez sur “**Voir les détails**” à droite de “**Sanctions**”, puis sur “**Modifier**” à côté de la famille à régler. Choisissez la “**Sanction**” et, si besoin, la “**Durée**”. Pour remettre toutes les sanctions par défaut, cliquez sur “**Réinitialiser**” en haut à droite de cet écran.
 
 <Settings start="antispamSanctions" />
 
-Chaque famille regroupe des déclencheurs de même nature. Voici les déclencheurs que nous détectons, avec leur sanction par défaut (préréglage **Standard**) :
+Chaque famille regroupe des déclencheurs de même nature. Voici ce que nous détectons, avec la sanction par défaut (préréglage **Standard**) :
 
 | Famille | Déclencheur | Ce qui est détecté | Sanction par défaut |
 |---|---|---|---|
@@ -116,37 +124,29 @@ Chaque famille regroupe des déclencheurs de même nature. Voici les déclencheu
 | **Automatisé** | Spam de messages bloqués (AutoMod) | Messages à répétition bloqués par l'[AutoMod de Discord](#automod) | Jail |
 | *(à part)* | Spam multisalon | Le même message posté dans plusieurs salons en peu de temps | Jail |
 
-:::info Spam multisalon
-Le **Spam multisalon** est particulier : sa sanction remplace celle du déclencheur d'origine quand le spam touche plusieurs salons, uniquement si elle est plus sévère. Le désactiver coupe aussi toute la surveillance à l'échelle du serveur.
-:::
+Le **Spam multisalon** est particulier : quand le spam touche plusieurs salons, sa sanction remplace celle du déclencheur d'origine, uniquement si elle est plus sévère. Le désactiver coupe aussi toute la surveillance à l'échelle du serveur.
 
-Voici les **[sanctions disponibles](/learn/discord-sanctions)** pour chaque famille ou déclencheur :
+Voici les [sanctions disponibles](/learn/discord-sanctions) pour chaque famille ou déclencheur :
 
-- **Avertissement (Warn)** : envoie un avertissement au membre.
-- **Timeout** : rend le membre muet pendant une durée définie (28 jours au maximum, limite de Discord).
-- **Mute** : donne le [rôle Mute](./sanctions.mdx#mute) configuré sur votre serveur.
-- **Jail** : donne le [rôle Jail](./sanctions.mdx#jail) configuré sur votre serveur.
-- **Expulsion (Kick)** : expulse le membre du serveur.
-- **Softban** : bannit puis débannit immédiatement le membre, ce qui supprime ses messages.
-- **Bannissement (Ban)** : bannit le membre.
-- **Désactiver** : coupe complètement le déclencheur, aucune sanction n'est appliquée.
+| Sanction | Ce qui arrive au membre |
+|---|---|
+| **Avertissement (Warn)** | Il reçoit un avertissement. |
+| **Timeout** | Il est muet pendant une durée définie. Si votre serveur a un [rôle Mute](./sanctions.mdx#mute), un timeout plus long que votre [seuil de mute](./sanctions.mdx#mute-threshold) passe par ce rôle. Sans ce rôle, Discord le limite à 28 jours. |
+| **Jail** | Il reçoit le [rôle Jail](./sanctions.mdx#jail) configuré sur votre serveur. |
+| **Expulsion (Kick)** | Il est expulsé du serveur. |
+| **Softban** | Il est banni puis débanni immédiatement, ce qui supprime ses messages. |
+| **Bannissement (Ban)** | Il est banni. |
+| **Désactiver** | Rien : le déclencheur est complètement coupé. |
 
 :::info
-Un **Jail** ou un **Mute** sans rôle configuré devient un **Timeout** : l'écran l'indique avec “**→ Timeout**”. Pensez à régler ces rôles dans l'onglet “**Modération**”, module “**Sanctions**”.
+Quand un **Jail** devient un **Timeout** faute de rôle configuré, l'écran l'indique avec “**→ Timeout**”. Pensez à régler ce rôle dans l'onglet “**Modération**”, module “**Sanctions**”.
 :::
-
-Pour remettre toutes les sanctions par défaut, cliquez sur “**Réinitialiser**” en haut à droite de l'écran des sanctions.
 
 #### Mode avancé : régler chaque déclencheur {#advanced}
 
-Si vous voulez une sanction différente pour un seul déclencheur (par exemple bannir le spam de liens mais garder un Softban pour les mentions), passez en mode avancé.
+<SettingsPath to={['Protection', 'Anti-spam', 'Messages', 'Sanctions', 'Mode avancé']} />
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Protection**”.
-3. Cliquez sur “**Configurer**” à côté de “**Anti-spam**”.
-4. Cliquez sur “**Configurer**” à côté de “**Messages**”.
-5. Cliquez sur “**Voir les détails**”, puis sur “**Mode avancé**”.
-6. Choisissez un ou plusieurs déclencheurs dans “**Sélectionner les déclencheurs à modifier**”, puis réglez leur sanction et leur durée.
+Vous voulez une sanction différente pour un seul déclencheur, par exemple bannir le spam de liens mais garder un Softban pour les mentions ? Cliquez sur “**Voir les détails**”, puis sur “**Mode avancé**”. Choisissez un ou plusieurs déclencheurs dans “**Sélectionner les déclencheurs à modifier**”, puis réglez leur sanction et leur durée.
 
 <SettingsModal name="antispamFamily" />
 
@@ -154,129 +154,113 @@ Le mode avancé reste affiché tant qu'une famille a des réglages différents s
 
 #### Durée des sanctions {#duration}
 
-Les sanctions qui ont une durée (mute, timeout, jail) utilisent la **durée par défaut**, fixée à 1 heure. Vous pouvez la changer pour tout l'anti-spam, ou donner une durée propre à une famille ou à un déclencheur.
+<SettingsPath to={['Protection', 'Anti-spam', 'Messages', 'Durée par défaut']} />
 
-**Durée par défaut :**
+Le timeout et le jail utilisent la **durée par défaut**, fixée à 1 heure. Pour la changer dans tout l'anti-spam, choisissez Permanent, 5 minutes, 1 heure ou 1 jour, ou “**Valeur personnalisée**” pour saisir la vôtre (par exemple `30m`, `2h`, `7d`).
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Protection**”.
-3. Cliquez sur “**Configurer**” à côté de “**Anti-spam**”.
-4. Cliquez sur “**Configurer**” à côté de “**Messages**”.
-5. Choisissez une durée dans le sélecteur “**Durée par défaut**” (Permanent, 5 minutes, 1 heure ou 1 jour), ou “**Valeur personnalisée**” pour saisir la vôtre (par exemple `30m`, `2h`, `7d`).
+Pour donner une **durée propre à une famille ou à un déclencheur**, choisissez une “**Durée**” dans la fenêtre ouverte par “**Modifier**” (ou par le mode avancé), ou saisissez une “**Durée personnalisée**”. L'option “**Par défaut (durée globale)**” revient à la durée par défaut.
 
-**Durée propre à une famille ou à un déclencheur :** dans la fenêtre ouverte par “**Modifier**” (ou par le mode avancé), choisissez une “**Durée**”, ou saisissez une “**Durée personnalisée**”. L'option “**Par défaut (durée globale)**” revient à la durée par défaut.
-
-:::info
-- Une durée personnalisée doit faire **1 minute minimum**.
-- “**Permanent**” sur un Timeout est ramené à 28 jours, le maximum autorisé par Discord.
+- Une durée personnalisée doit faire **1 minute minimum**.
+- “**Permanent**” sur un Timeout est ramené à 28 jours, le maximum autorisé par Discord, sauf si un [rôle Mute](./sanctions.mdx#mute-threshold) est configuré : il prend alors le relais.
 - La durée est ignorée pour les sanctions qui n'en ont pas (avertissement, expulsion, softban, bannissement).
 - Quand le spam multisalon prend le relais, c'est sa durée qui s'applique.
-:::
 
 ### Message public de sanction <span className="badge-premium">Premium</span> {#public-message}
 
-Par défaut, chaque sanction de l'anti-spam est annoncée par un **message public** dans le salon (par exemple « membre a été mute »). Les serveurs [Premium](/premium) peuvent le masquer pour une modération plus discrète.
+Par défaut, chaque sanction de l'anti-spam est annoncée par un **message public** dans le salon (par exemple « membre a été mute »).
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Protection**”.
-3. Cliquez sur “**Configurer**” à côté de “**Anti-spam**”.
-4. Cliquez sur “**Configurer**” à côté de “**Messages**”.
-5. Cliquez sur “**Désactiver**” à côté de “**Message public de sanction**”.
+<PremiumCard only compact>
 
-:::info
+Vous pouvez masquer ce message pour une modération plus discrète : <SettingsPath to={['Protection', 'Anti-spam', 'Messages', 'Message public de sanction']} />, puis cliquez sur “**Désactiver**”.
+
 Ce réglage est partagé avec le [filtre d'images ScamLens](./scam-images.md) : le désactiver masque aussi les annonces des images d'arnaque supprimées.
-:::
 
-## 🧵 Anti-spam des fils {#threads}
+</PremiumCard>
 
-Un membre qui crée trop de fils ou de posts de forum en peu de temps reçoit la sanction de votre choix. Les fils de la rafale sont supprimés, comme ceux qu'il crée dans les 5 minutes qui suivent.
+## <BotIcon name="ChannelText" />Anti-spam des fils {#threads}
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Protection**”.
-3. Cliquez sur “**Configurer**” à côté de “**Anti-spam**”.
-4. Cliquez sur “**Configurer**” à côté de “**Fils et posts**”.
-5. Cliquez sur “**Activer**”, puis réglez le “**Seuil**” et la “**Sanction**”.
+Un membre qui crée trop de fils ou de posts de forum en peu de temps reçoit la sanction de votre choix. Les fils de la rafale sont supprimés, comme ceux qu'il crée dans les 5 minutes qui suivent.
 
-- **Seuil** : 3, 5, 10 ou 20 fils et posts créés par un même membre en 60 secondes. 5 par défaut.
-- **Sanction** : toutes les sanctions sont possibles, jail par défaut. Pour une sanction qui a une durée, choisissez-la ou saisissez la vôtre (1 minute minimum). “**Fils supprimés seulement**” supprime les fils sans sanctionner le membre.
+<SettingsPath to={['Protection', 'Anti-spam', 'Fils et posts']} />
 
-Les salons, rôles et membres ignorés de l'anti-spam valent ici : un fil suit son salon ou son forum. Tant qu'aucun rôle ni membre n'est ignoré, l'équipe du serveur n'est pas visée, et la permission `Gérer les fils` compte comme l'équipe. Les bots et le propriétaire du serveur ne sont jamais visés.
+Cliquez sur “**Activer**”, puis réglez :
+
+- **Le “Seuil”** : 3, 5, 10 ou 20 fils et posts créés par un même membre en 60 secondes. 5 par défaut.
+- **La “Sanction”** : toutes les sanctions sont possibles, jail par défaut. Pour une sanction qui a une durée, choisissez-la ou saisissez la vôtre (1 minute minimum). “**Fils supprimés seulement**” supprime les fils sans sanctionner le membre.
+
+Les [salons, rôles et membres ignorés](#ignore) de l'anti-spam valent ici : un fil suit son salon ou son forum. Tant qu'aucun rôle ni membre n'est ignoré, l'équipe du serveur n'est pas visée, et la permission `Gérer les fils` compte comme l'équipe. Les bots et le propriétaire du serveur ne sont jamais visés.
 
 :::warning Permission requise
 Sans la permission `Gérer les fils`, RaidProtect ne peut pas supprimer les fils de la rafale, et il ne voit pas les fils privés.
 :::
 
-## 🔗 Anti-spam des invitations {#invites}
+## <BotIcon name="Invite" />Anti-spam des invitations {#invites}
 
-Un membre qui crée trop d'invitations en peu de temps reçoit la sanction de votre choix. Les invitations de la rafale sont supprimées, comme celles qu'il crée dans les 5 minutes qui suivent.
+Un membre qui crée trop d'invitations en peu de temps reçoit la sanction de votre choix. Les invitations de la rafale sont supprimées, comme celles qu'il crée dans les 5 minutes qui suivent.
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Protection**”.
-3. Cliquez sur “**Configurer**” à côté de “**Anti-spam**”.
-4. Cliquez sur “**Configurer**” à côté de “**Invitations**”.
-5. Cliquez sur “**Activer**”, puis réglez le “**Seuil**”, les “**Bots**” et la “**Sanction**”.
+<SettingsPath to={['Protection', 'Anti-spam', 'Invitations']} />
+
+Cliquez sur “**Activer**”, puis réglez :
+
+- **Le “Seuil”** : 3, 5, 10 ou 20 invitations créées par un même membre en 60 secondes, ou un nombre de votre choix entre 2 et 50. 5 par défaut.
+- **Les “Bots”** : un bot qui crée des invitations (suivi d'invitations, partenariats) est ignoré par défaut. Vous pouvez le compter comme les membres : ses permissions ne le protègent alors plus, seuls “**Ignorer**” et un rôle au-dessus de celui de RaidProtect le font.
+- **La “Sanction”** : toutes les sanctions sont possibles, jail par défaut. Pour une sanction qui a une durée, choisissez-la ou saisissez la vôtre (1 minute minimum). “**Invitations supprimées seulement**” supprime les invitations sans sanctionner le membre.
+
+Les [salons, rôles et membres ignorés](#ignore) de l'anti-spam valent ici. Tant qu'aucun rôle ni membre n'est ignoré, l'équipe du serveur n'est pas visée. Le propriétaire du serveur n'est jamais visé.
 
 Le même écran s'ouvre depuis la [commande `/invites`](./invites.md), avec la [limite automatique](./invites.md#auto-limit) des invitations. Les deux réglages sont indépendants : la limite garde le serveur sous un nombre d'invitations, l'anti-spam sanctionne qui en crée trop d'un coup.
-
-- **Seuil** : 3, 5, 10 ou 20 invitations créées par un même membre en 60 secondes, ou un nombre de votre choix entre 2 et 50. 5 par défaut.
-- **Bots** : un bot qui crée des invitations (suivi d'invitations, partenariats) est ignoré par défaut. Vous pouvez le compter comme les membres : ses permissions ne le protègent alors plus, seuls “**Ignorer**” et un rôle au-dessus de celui de RaidProtect le font.
-- **Sanction** : toutes les sanctions sont possibles, jail par défaut. Pour une sanction qui a une durée, choisissez-la ou saisissez la vôtre (1 minute minimum). “**Invitations supprimées seulement**” supprime les invitations sans sanctionner le membre.
-
-Les salons, rôles et membres ignorés de l'anti-spam valent ici. Tant qu'aucun rôle ni membre n'est ignoré, l'équipe du serveur n'est pas visée. Le propriétaire du serveur n'est jamais visé.
 
 :::warning Permissions requises
 - Sans la permission `Gérer les salons`, Discord ne signale pas à RaidProtect les invitations créées : l'anti-spam ne voit rien.
 - Sans la permission `Gérer le serveur`, RaidProtect ne peut pas supprimer les invitations de la rafale.
 :::
 
-## 🔎 Simuler un spam {#simulation}
+## <BotIcon name="Search" />Simuler un spam {#simulation}
 
-Un membre a spammé sans être sanctionné, ou au contraire un membre a été sanctionné à tort ? La **simulation** vous dit si l'anti-spam se déclencherait dans une situation précise, et pourquoi.
+Un membre a spammé sans être sanctionné, ou au contraire un membre a été sanctionné à tort ? La **simulation** vous dit si l'anti-spam se déclencherait dans une situation précise, et pourquoi.
 
-1. Faites la [commande `/settings`](../setup.md#settings).
-2. Ouvrez l'onglet “**Protection**”.
-3. Cliquez sur “**Configurer**” à côté de “**Anti-spam**”.
-4. Cliquez sur “**Configurer**” à côté de “**Messages**”.
-5. Cliquez sur “**Simuler**”.
-6. Choisissez le “**Membre à tester**”, le “**Salon à tester**” et le “**Type de spam**”.
+<SettingsPath to={['Protection', 'Anti-spam', 'Messages', 'Simuler']} />
+
+Choisissez le “**Membre à tester**”, le “**Salon à tester**” et le “**Type de spam**”.
 
 <SettingsModal name="antispamSimulate" />
 
-La simulation vérifie les permissions, les exemptions et la sanction prévue.
+La simulation vérifie les permissions, les exemptions et la sanction prévue. Le résultat indique :
 
-Le résultat indique aussi le **pic de la dernière heure** pour ce membre, en pourcentage du seuil, puis le verdict et la sanction qui serait appliquée.
+- le **pic de la dernière heure** pour ce membre, en pourcentage du seuil ;
+- le verdict et la sanction qui serait appliquée.
 
-:::warning Permissions requises
-L'anti-spam ne sanctionne personne si RaidProtect n'a pas à la fois les permissions `Bannir des membres`, `Expulser des membres` et `Exclure temporairement des membres`.
-:::
+## <BotIcon name="Bots" />AutoMod de Discord {#automod}
 
-## 🤖 AutoMod de Discord {#automod}
+L'**AutoMod de Discord** bloque les messages selon vos règles. RaidProtect s'en sert de deux façons :
 
-RaidProtect travaille avec l'**AutoMod de Discord** :
+- **Sanctionner la répétition** : quand un membre enchaîne les messages bloqués, le déclencheur “**Spam de messages bloqués (AutoMod)**” le sanctionne (famille **Automatisé**). Pour cela, la règle AutoMod doit envoyer ses **alertes** dans un salon que RaidProtect peut voir : c'est grâce à ces alertes que nous repérons les messages bloqués.
+- **Noter chaque message bloqué** : si les sanctions sont actives sur votre serveur, chaque message bloqué par une règle AutoMod est enregistré comme un avertissement dans l'historique du membre, sauf si la règle applique déjà un timeout. Le membre ne reçoit pas de message privé pour cet avertissement. Plus de détails sur la page des [sanctions](./sanctions.mdx).
 
-- **Spam de messages bloqués** : quand un membre enchaîne les messages bloqués par vos règles AutoMod, le déclencheur “**Spam de messages bloqués (AutoMod)**” le sanctionne (famille **Automatisé**). Pour cela, la règle AutoMod doit envoyer ses **alertes** dans un salon que RaidProtect peut voir : c'est grâce à ces alertes que nous repérons les messages bloqués.
-- **Avertissement à chaque message bloqué** : si les sanctions sont actives sur votre serveur, chaque message bloqué par une règle AutoMod est enregistré comme un avertissement dans l'historique du membre, sauf si la règle applique déjà un timeout. Le membre ne reçoit pas de message privé pour cet avertissement. Plus de détails sur la page des [sanctions](./sanctions.mdx).
+## <BotIcon name="Time" />Slowmode préventif <span className="badge-premium">Premium</span> {#slowmode}
 
-## 🐢 Slowmode préventif <span className="badge-premium">Premium</span> {#slowmode}
+<FeatureCard premium icon="Time" to="/docs/features/slowmode">
 
-Pour calmer un salon très actif sans sanctionner personne, le [slowmode préventif](./slowmode.md) (Premium) ajuste automatiquement le mode lent de vos salons selon leur débit de messages.
+Un salon s'emballe sans que personne ne spamme ? Le mode lent de vos salons s'ajuste tout seul selon leur débit de messages, sans sanctionner personne.
 
-## 📑 Logs de l'anti-spam {#logs}
+</FeatureCard>
+
+## <BotIcon name="Logs" />Logs de l'anti-spam {#logs}
 
 Chaque sanction est envoyée dans votre salon de logs, avec le type de spam comme motif. Pour toutes les sanctions sauf l'avertissement, un fichier contenant les messages supprimés est joint : vous pouvez le télécharger ou le déplier.
 
-Pour les fils et les invitations, le log nomme le membre et liste ce qui a été supprimé. Si le membre en crée d'autres dans les 5 minutes qui suivent, un second log les liste à leur tour.
+Pour les fils et les invitations, le log nomme le membre et liste ce qui a été supprimé. Si le membre en crée d'autres dans les 5 minutes qui suivent, un second log les liste à leur tour.
 
 <SeparatedBox>
 <Tabs>
   <TabItem value="animator" label="Réduit" default>
 
-![Capture d'écran des logs de anti-spam](../assets/rp-logs-anti-spam.webp)
+![Log de l'anti-spam RaidProtect avec le fichier des messages supprimés réduit](../assets/rp-logs-anti-spam.webp)
 
   </TabItem>
-  <TabItem value="moderator" label="Dépliés">
+  <TabItem value="moderator" label="Déplié">
 
-![Capture d'écran des logs de anti-spam dépliés](../assets/rp-logs-anti-spam-expand.webp)
+![Log de l'anti-spam RaidProtect avec la liste des messages supprimés dépliée](../assets/rp-logs-anti-spam-expand.webp)
 
   </TabItem>
 </Tabs>
@@ -284,22 +268,34 @@ Pour les fils et les invitations, le log nomme le membre et liste ce qui a été
 
 ## Questions fréquentes {#faq}
 
-### L'anti-spam fonctionne-t-il sans configuration ?
+### Comment bloquer le spam sur un serveur Discord ?
 
-Il suffit de l'activer, pendant la commande `/setup` ou dans `/settings`, onglet Protection. Il utilise alors le préréglage Standard, qui convient à la plupart des serveurs. Vous pouvez ensuite changer de préréglage ou ajuster chaque famille.
+Ajoutez RaidProtect, puis activez l'anti-spam dans `/settings`, onglet “**Protection**”. Il sanctionne automatiquement les membres qui envoient trop de messages, de liens, de fichiers ou de mentions. Le [HoneyPot](./honeypot.md) complète la protection en piégeant les comptes de spam.
 
-### L'anti-spam a-t-il des niveaux de sécurité (haut, moyen, bas) ?
+### L'anti-spam de RaidProtect est-il gratuit ?
+
+Oui. La détection, les préréglages et le choix des sanctions sont gratuits. Seuls le masquage du [message public de sanction](#public-message) et le [slowmode préventif](./slowmode.md) sont réservés aux serveurs [Premium](/premium).
+
+### L'anti-spam fonctionne-t-il sans configuration ?
+
+Il suffit de l'activer, pendant la commande `/setup` ou dans `/settings`, onglet “**Protection**”. Il utilise alors le préréglage Standard, qui convient à la plupart des serveurs. Vous pouvez ensuite changer de préréglage ou ajuster chaque famille.
+
+### Pourquoi le bot n'a-t-il pas sanctionné un membre qui spamme ?
+
+Utilisez la [simulation](#simulation) : elle vérifie les permissions de RaidProtect, la hiérarchie des rôles, les exemptions, le salon et la sanction du type de spam, puis indique le pic d'activité du membre par rapport au seuil. Si vous testez avec votre propre compte, c'est souvent normal : le staff est ignoré par défaut.
+
+### Quelle est la différence entre l'anti-spam et l'AutoMod de Discord ?
+
+L'AutoMod de Discord bloque les messages qui enfreignent vos règles. L'anti-spam regarde la répétition et sanctionne le membre. Les deux fonctionnent ensemble : un membre qui enchaîne les messages bloqués par l'[AutoMod](#automod) est sanctionné par l'anti-spam.
+
+### L'anti-spam a-t-il des niveaux de sécurité (haut, moyen, bas) ?
 
 Pas de niveau de sensibilité : l'anti-spam s'active ou se désactive. En revanche, trois préréglages de sanctions sont proposés (Souple, Standard et Strict), et chaque famille ou déclencheur peut recevoir sa propre sanction.
 
-### Peut-on exclure certains salons ou membres de l'anti-spam ?
+### Peut-on exclure certains salons ou membres de l'anti-spam ?
 
-Oui, vous pouvez ignorer des salons, des catégories, des rôles ou des membres précis. Les salons dont le nom contient « spam » sont ignorés automatiquement. Le staff (Administrateur, Gérer le serveur, Gérer les messages) est ignoré tant que vous n'avez ajouté aucun rôle ni membre à la liste.
+Oui, vous pouvez [ignorer](#ignore) des salons, des catégories, des rôles ou des membres précis. Les salons dont le nom contient « spam » sont ignorés automatiquement. Le staff (Administrateur, Gérer le serveur, Gérer les messages) est ignoré tant que vous n'avez ajouté aucun rôle ni membre à la liste.
 
-### Peut-on choisir la sanction appliquée au spam ?
+### Peut-on choisir la sanction appliquée au spam ?
 
-Oui. Choisissez un préréglage, réglez la sanction de chaque famille, ou passez en mode avancé pour régler chaque déclencheur, de l'avertissement au bannissement. Vous pouvez aussi désactiver complètement un déclencheur et donner une durée propre à chacun.
-
-### Pourquoi un membre n'a-t-il pas été sanctionné ?
-
-Utilisez la [simulation](#simulation) : elle vérifie les permissions de RaidProtect, la hiérarchie des rôles, les exemptions, le salon et la sanction du type de spam, puis indique le pic d'activité du membre par rapport au seuil.
+Oui. Choisissez un [préréglage](#presets), réglez la sanction de chaque famille, ou passez en [mode avancé](#advanced) pour régler chaque déclencheur, de l'avertissement au bannissement. Vous pouvez aussi désactiver complètement un déclencheur et donner une durée propre à chacun.

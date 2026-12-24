@@ -1,67 +1,84 @@
 ---
-title: Fermeture des Jointures
-description: "La Fermeture des Jointures de RaidProtect bloque durablement les nouvelles arrivées sur votre serveur Discord, au-delà de la limite de 24 heures de Discord."
+title: "Fermer un serveur Discord aux nouveaux membres"
+sidebar_label: Fermeture des Jointures
+description: "Fermez votre serveur Discord aux nouveaux membres aussi longtemps que vous voulez avec /joinlock, sans la limite de 24 heures imposée par Discord."
 ---
 
 import JoinLockMockup from '@site/src/components/DiscordMessage/mockups/join-lock';
 
 {/* <JoinLockMockup /> : masquée pour le moment */}
 
-La fonctionnalité **Fermeture des Jointures** (ou join lock) de RaidProtect ferme l'accès aux nouvelles arrivées sur le serveur jusqu'à ce que vous la désactiviez, surpassant ainsi la limitation native de Discord qui ne permet ce blocage que pour 24 heures via l'action de cybersécurité "Mettre les arrivées en pause".
+Discord permet de mettre les arrivées en pause, mais pour 24 heures seulement : il faut ensuite recommencer à la main. La **Fermeture des Jointures** (ou join lock) de RaidProtect ferme votre serveur Discord aux nouveaux membres jusqu'à ce que vous la désactiviez.
 
-## 🚦 Cas d'usage et recommandations {#recommendations}
+<InBrief>
 
-- **Serveurs privés et fermés :** La Fermeture des Jointures est particulièrement recommandée pour les serveurs qui doivent rester privés et ne souhaitent aucune nouvelle arrivée (serveurs d'entreprise, équipes restreintes, groupes privés).
-- **Serveurs de staff :** Pour les serveurs dédiés à l'équipe de modération ou d'administration, où seuls les membres autorisés doivent avoir accès.
-- **Serveurs d'entreprise ou professionnels :** Pour les organisations qui utilisent Discord en interne et veulent garantir que seuls les employés actuels peuvent accéder au serveur.
-- **Communautés à taille limitée :** Pour les serveurs qui ont atteint leur taille maximale souhaitée et ne veulent plus accepter de nouveaux membres de façon permanente.
+- <BotIcon name="Block" />**À quoi ça sert :** ne plus laisser entrer personne, pour une durée illimitée.
+- <BotIcon name="Time" />**Par défaut :** désactivée, elle ne s'active qu'à la main.
+- <BotIcon name="SupportsCommand" />**La commande :** `/joinlock`
 
-## ❓ Fonctionnement de la Fermeture des Jointures {#working}
+</InBrief>
 
-Tant que la Fermeture des Jointures est active, RaidProtect applique aux arrivants l'[action pendant le raid](./raid-mode.md#action) que vous avez choisie pour l'Auto RaidMode. Contrairement à la fonctionnalité native de Discord qui nécessite un renouvellement manuel toutes les 24 heures, le blocage dure sans intervention jusqu'à ce que vous le désactiviez.
+## <BotIcon name="User" />Quand fermer votre serveur ? {#recommendations}
 
-| Action pendant le raid | Effet de la Fermeture des Jointures |
-|---|---|
-| “**Bloquer les invitations**” (par défaut) | Les invitations du serveur sont désactivées : personne de nouveau n'entre. |
-| “**Expulser les arrivants**” ([Premium](/premium)) | Chaque arrivant est expulsé et reçoit un message privé lui indiquant que les arrivées sont fermées. |
-| “**Envoyer au captcha**” | Les arrivants **peuvent entrer après avoir résolu le [captcha](./captcha.md)** : le serveur n'est donc pas fermé. |
-| “**Captcha gelé pendant le raid**” | Les arrivants attendent derrière le captcha tant que la Fermeture des Jointures est active. |
+- **Serveur privé :** un groupe privé ou une équipe restreinte, qui n'attend aucune nouvelle arrivée.
+- **Serveur de staff :** seuls les membres déjà autorisés de l'équipe de modération ou d'administration doivent y avoir accès.
+- **Serveur d'entreprise :** vous utilisez Discord en interne et seuls les employés actuels doivent accéder au serveur.
+- **Communauté à taille limitée :** le serveur a atteint la taille que vous vouliez.
+
+Pour arrêter une vague de comptes pendant quelques minutes ou quelques heures, utilisez plutôt le [mode raid](./raid-mode.md).
+
+## <BotIcon name="AntiraidWhite" />Comment ça marche ? {#working}
+
+La Fermeture des Jointures applique aux arrivants l'[action pendant le raid](./raid-mode.md#action) que vous avez choisie pour l'Auto RaidMode. C'est donc cette action qui décide si le serveur est vraiment fermé :
+
+| Action pendant le raid | Ce qui arrive aux nouveaux membres | Serveur fermé ? |
+|---|---|---|
+| “**Bloquer les invitations**” (par défaut) | Les invitations du serveur sont désactivées, personne n'entre. | Oui |
+| “**Expulser les arrivants**” <PremiumTag /> | Chaque arrivant est expulsé, avec un message privé qui lui indique que les arrivées sont fermées. | Oui |
+| “**Captcha gelé pendant le raid**” | Les arrivants attendent derrière le captcha tant que la Fermeture des Jointures est active. | Oui |
+| “**Envoyer au captcha**” | Les arrivants **entrent après avoir résolu le [captcha](./captcha.md)**. | Non |
+
+Les membres déjà présents ne voient aucune différence. Le [message de bienvenue](./onboarding.md#welcome-message) est mis en pause tant que la Fermeture des Jointures est active.
 
 :::warning
-Pour un serveur qui doit rester vraiment fermé, choisissez “**Bloquer les invitations**”, “**Expulser les arrivants**” ou “**Captcha gelé pendant le raid**”. Avec “**Envoyer au captcha**”, la Fermeture des Jointures se contente d'imposer le captcha aux arrivants.
-:::
-:::info
-Les membres déjà présents sur le serveur restent actifs et peuvent continuer à utiliser le serveur normalement. Le [message de bienvenue](./onboarding.md#welcome-message) se tait tant que la Fermeture des Jointures est active.
-:::
-:::warning
-Avec l'action “**Bloquer les invitations**”, les fonctions communautaires de Discord sont indispensables à la Fermeture des Jointures. [Suivez notre guide pour vérifier l'activation de la communauté sur votre serveur.](../guides/community.md) Les autres actions fonctionnent sans la communauté.
+“**Bloquer les invitations**” demande les fonctions communautaires de Discord. [Vérifiez que la communauté est activée sur votre serveur.](../guides/community.md) Les autres actions fonctionnent sans.
 :::
 
-## 🚩 Configuration de la Fermeture des Jointures {#config}
+## <BotIcon name="Settings" />Activer ou désactiver la Fermeture des Jointures {#config}
 
-Utilisez la commande : ```/joinlock [status]```
+<Command name="/joinlock [status]" />
 
-- Sans option, la commande affiche l'état de la Fermeture des Jointures avec un bouton “**Activer**” ou “**Désactiver**”.
-- Remplacez `[status]` par **True** pour l'activer ou **False** pour la désactiver directement.
+- **Sans option**, la commande affiche l'état de la Fermeture des Jointures, avec un bouton “**Activer**” ou “**Désactiver**”.
+- **`[status]`** : `True` pour l'activer, `False` pour la désactiver directement.
 
 ![Capture d'écran de la commande /joinlock](../assets/rp-join-lock.webp)
 
-La commande demande la permission **Gérer le serveur**, et un message est posté dans le salon de logs à chaque changement d'état.
+Un message est posté dans le salon de logs à chaque changement d'état. La commande est aussi [utilisable par préfixe](../guides/prefix.md).
+
+Pour changer ce qui arrive aux nouveaux membres : <SettingsPath to={['Arrivées', 'Auto RaidMode', 'Action pendant le raid']} />
 
 :::info
-La commande `joinlock` est [utilisable par préfixe](../guides/prefix.md). Tant que la Fermeture des Jointures est active, la [commande `/raidmode`](./raid-mode.md#enable) est indisponible : désactivez d'abord la Fermeture des Jointures.
+Tant que la Fermeture des Jointures est active, la [commande `/raidmode`](./raid-mode.md#enable) est indisponible : désactivez d'abord la Fermeture des Jointures.
 :::
 
 ## Questions fréquentes {#faq}
 
-### Quelle différence avec le mode raid ?
+### Comment empêcher de nouveaux membres de rejoindre un serveur Discord ?
 
-Le [mode raid](./raid-mode.md) est temporaire (24 heures au maximum) et peut s'activer tout seul pendant une vague. La Fermeture des Jointures s'active à la main et reste en place jusqu'à ce que vous la désactiviez.
+Faites `/joinlock` et cliquez sur “**Activer**”. Par défaut, les invitations du serveur sont désactivées et plus personne ne peut entrer. Il faut la permission “**Gérer le serveur**”.
 
-### Faut-il activer la communauté Discord ?
+### Combien de temps peut-on fermer un serveur Discord ?
+
+Aussi longtemps que vous le voulez. L'action de sécurité de Discord s'arrête au bout de 24 heures ; la Fermeture des Jointures reste active jusqu'à ce que vous la désactiviez, sans renouvellement à faire.
+
+### Quelle différence avec le mode raid ?
+
+Le [mode raid](./raid-mode.md) est temporaire (24 heures au maximum) et peut s'activer tout seul pendant une vague. La Fermeture des Jointures s'active à la main et reste en place jusqu'à ce que vous la désactiviez.
+
+### Faut-il activer la communauté Discord ?
 
 Seulement si l'action pendant le raid de l'Auto RaidMode est “**Bloquer les invitations**”. Avec les autres actions, la Fermeture des Jointures fonctionne sans la communauté.
 
-### Les nouveaux membres peuvent-ils encore entrer ?
+### Les nouveaux membres peuvent-ils encore entrer ?
 
 Non avec “**Bloquer les invitations**”, “**Expulser les arrivants**” ou “**Captcha gelé pendant le raid**”. Avec “**Envoyer au captcha**”, ils entrent après avoir résolu le captcha.
